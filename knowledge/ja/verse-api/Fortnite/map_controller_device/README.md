@@ -1,0 +1,23 @@
+# map_controller_device
+
+> 要約: マップとミニマップの挙動を制御するデバイス。`agent` ごとの有効化は自動でも行える。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Used to control the behavior of the map & minimap.
+# Activation for a given `agent` can occur automatically via the device's *Activate Automatically* user option, by the `agent` entering and exiting the device's volume if using the *Activate on Trigger* user option, or via events from other devices or verse.
+# When more than one map controller is activated for a given `agent`, the one with the highest *Map Priority* user option applies.
+map_controller_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Activate](Activate.md) | Adds the map controller to the provided `Agent`'s map controller stack. If multiple map controllers are active for an `a |
+| [Deactivate](Deactivate.md) | Removes the map controller from the provided `Agent`'s map controller stack. The next highest priority active map contro |
+| [Enable](Enable.md) | Enables the device. Enabling the device will allow it to be activated, both by incoming events, and by trigger if using |
+| [Disable](Disable.md) | Disables the device. Disabling the device will deactivate it for all `agents` in the experience, turn off the trigger fu |
+| [SetCaptureBoxSize](SetCaptureBoxSize.md) | Sets the *Capture Box Size* (in meters). *Capture Box Size* refers to the length and width of the area used for both the |
+| [GetCaptureBoxSize](GetCaptureBoxSize.md) | Returns the *Capture Box Size* (in meters). |

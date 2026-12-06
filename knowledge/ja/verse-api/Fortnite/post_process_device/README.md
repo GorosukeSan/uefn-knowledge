@@ -1,0 +1,29 @@
+# post_process_device
+
+> 要約: Post Process Volume ではなくクリエイティブデバイスを通して、プレイヤーにポストプロセスエフェクトを適用するデバイス。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Used to apply Post Process Effects to players through the creative device rather than a Post Process Volume.
+post_process_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `BlendingInCompleteEvent` | `BlendingInCompleteEvent<public>:listenable(?agent) = external {}` | Signaled when a blend in event has finished. Sends the `agent` that used this device. |
+| `BlendingOutCompleteEvent` | `BlendingOutCompleteEvent<public>:listenable(?agent) = external {}` | Signaled when a blend out event has finished. Sends the `agent` that used this device. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enables this device only for the instigating `Agent`. |
+| [Disable](Disable.md) | Disables this device only for the instigating `Agent`. |
+| [BlendIn](BlendIn.md) | Starts blending in the post process effect to the set strength only for the instigating `Agent`. |
+| [BlendInForAll](BlendInForAll.md) | Starts blending in the post process effect to the set strength for all players. |
+| [BlendOut](BlendOut.md) | Starts blending out the post process effect to 0 strength only for the instigating `Agent`. |
+| [BlendOutForAll](BlendOutForAll.md) | Starts blending out the post process effect to 0 strength for all players. |
+| [Reset](Reset.md) | Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`. |
+| [ResetForAll](ResetForAll.md) | Resets to the starting strength, ending any ongoing blending for all players. |

@@ -1,0 +1,15 @@
+# vehicle_spawner_drivable_reboot_van_device.IsEnabledRevive
+
+> 要約: 復活シートが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Succeeds if the revival seat is enabled, fails if it's disabled.
+IsEnabledRevive<public>()<transacts><decides>:void = external {}
+```
+
+## 性質（宣言から）
+- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
+- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される

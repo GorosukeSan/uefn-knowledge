@@ -1,0 +1,17 @@
+# equip_item_result
+
+> 要約: アイテム装備の結果を表すクラス。対象の `Item` を持つ。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+
+## 宣言
+```verse
+equip_item_result<native><public> := class<epic_internal>:
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `Item` | `Item<native><public>:entity` |  |
+
+## 注意点
+- `<epic_internal>` のためユーザーコードからは直接使えない。

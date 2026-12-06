@@ -1,0 +1,17 @@
+# cosmetic_loadout_component.OnAddedToScene
+
+> 要約: Applies the authored loadout through the same path a runtime change takes.
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+
+## 宣言
+```verse
+# Applies the authored loadout through the same path a runtime change takes.
+OnAddedToScene<override>():void = external {}
+```
+
+## 性質（宣言から）
+- 基底の関数の上書き
+- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
+
+## 実機での挙動
+（未検証）

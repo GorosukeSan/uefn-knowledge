@@ -1,0 +1,19 @@
+# roly_poly.SetHealth
+
+> 要約: ローリーポリーの体力を `Health` に設定する。値は 1.0 から `GetMaxHealth` の範囲に制限される。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Sets the health state of the Roly Poly to 'Health'.
+# * Health state will be clamped between 1.0 and 'GetMaxHealth'.
+# * Health state cannot be directly set to 0.0. To eliminate the Roly Poly, use the 'Dismiss' function on the spawner instead.
+SetHealth<override>(Health:float)<transacts>:void = external {}
+```
+
+## 性質（宣言から）
+- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
+- 基底の関数の上書き
+
+## 注意点
+- 体力を直接 0.0 にはできない。倒すにはスポナー側の `Dismiss` を使う。

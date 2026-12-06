@@ -1,0 +1,23 @@
+# tag_view
+
+> 要約: 旧タグ API のタグを問い合わせられるコレクションを表すインターフェース。代わりに `has_tags` インターフェースを使う。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation/Tags`
+
+## 宣言
+```verse
+@deprecated {Message := "`tag_view` is part of the old tag API. Use the `has_tags` interface instead."}
+# A queryable collection of tags.
+tag_view<native><public> := interface<epic_internal>:
+```
+
+- `@deprecated {Message := "`tag_view` is part of the old tag API. Use the `has_tags` interface instead."}`: 非推奨
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Has](Has.md) | Determine if TagToCheck is present in this container, also checking against parent tags {"A.1"}.Has("A") will return Tru |
+| [HasAny](HasAny.md) | Checks if this container contains ANY of the tags in the specified container, also checks against parent tags {"A.1"}.Ha |
+| [HasAll](HasAll.md) | Checks if this container contains ALL of the tags in the specified container, also checks against parent tags {"A.1","B. |
+
+## 注意点
+- 非推奨: `has_tags` インターフェースを使う。

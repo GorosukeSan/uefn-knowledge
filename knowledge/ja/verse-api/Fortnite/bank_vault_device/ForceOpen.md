@@ -1,0 +1,17 @@
+# bank_vault_device.ForceOpen
+
+> 要約: 残りの弱点を壊して扉を開ける（OpenEvent）。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Destroys the remaining weakpoints and opens the vault door. Requires the device to be enabled.
+ForceOpen<override>():void = external {}
+```
+
+## 性質（宣言から）
+- 基底の関数の上書き
+- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `OpenEvent を購読して ForceOpen → 1 秒後` → `openEvents=1 sequence=false index=none`

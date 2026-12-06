@@ -1,0 +1,36 @@
+# sight_detector_component
+
+> Summary: Marks an entity as something that can see. HalfAngle, Range, and NearClipRadius together define the sight cone, aligned along the entity's Forward axis.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+
+## Declaration
+```verse
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Marks an entity as something that can see.
+# HalfAngle, Range, and NearClipRadius together define the sight cone, aligned along the entity's Forward axis.
+sight_detector_component<native><public> := class<final_super>(component):
+```
+
+- `@available {MinUploadedAtFNVersion := 4310}` (usable in projects uploaded with v43.10 or later)
+- `@experimental`: experimental feature. Cannot be used on published islands
+
+## Fields
+| Field | Declaration | Description (digest) |
+| --- | --- | --- |
+| `HalfAngle` `@editable` | `var HalfAngle<native><public>:float` | Cone half-angle in radians. Clamped between `0.0` and `pi`. |
+| `Range` `@editable` | `var Range<native><public>:float` | Cone length in centimeters. |
+| `HysteresisAngle` `@editable` | `var HysteresisAngle<native><public>:float = external {}` | Additional radians beyond HalfAngle before an Active detection transitions to Inactive. |
+| `HysteresisRange` `@editable` | `var HysteresisRange<native><public>:float = external {}` | Additional centimeters beyond Range before an Active detection transitions to Inactive. |
+| `NearClipRadius` `@editable` | `var NearClipRadius<native><public>:float = external {}` | Radius in centimeters around the sensor within which emitters are not perceived. |
+
+## Functions
+| Function | Description (digest) |
+| --- | --- |
+| [OnBeginSimulation](OnBeginSimulation.md) |  |
+| [OnSimulate](OnSimulate.md) |  |
+| [OnEndSimulation](OnEndSimulation.md) |  |
+| [Subscribe](Subscribe.md) | Subscribes Receiver to sight events. When a `sight_detection_event` from this detector passes Filter, it is sent down to |
+
+## Notes
+- Experimental (`@experimental`) feature.

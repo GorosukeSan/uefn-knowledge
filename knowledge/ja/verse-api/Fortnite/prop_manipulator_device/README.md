@@ -1,0 +1,32 @@
+# prop_manipulator_device
+
+> 要約: 指定したエリア内の1つ以上のプロップのプロパティ（可視性や破壊可否など）を操作するデバイス。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Used to manipulate the properties of one or more props in a specified area (e.g. Visibility/Destructibility).
+prop_manipulator_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `DamagedEvent` | `DamagedEvent<public>:listenable(agent) = external {}` | Signaled when props affected by this device are damaged. Sends the `agent` that damaged the prop. |
+| `DestroyedEvent` | `DestroyedEvent<public>:listenable(agent) = external {}` | Signaled when props affected by this device are destroyed. Sends the `agent` that destroyed the prop. |
+| `HarvestingEvent` | `HarvestingEvent<public>:listenable(agent) = external {}` | Signaled when prop resource nodes affected by this device are harvested. Sends the `agent` that harvested resources from the prop. |
+| `ResourceDepletionEvent` | `ResourceDepletionEvent<public>:listenable(agent) = external {}` | Signaled when prop resource nodes affected by this device are completely depleted of energy. Sends the `agent` that depleted the prop's energy. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enables this device. |
+| [Disable](Disable.md) | Disables this device. |
+| [ShowProps](ShowProps.md) | Shows all props affected by this device. |
+| [HideProps](HideProps.md) | Hides all props affected by this device. |
+| [ExhaustResources](ExhaustResources.md) | Empties the resources of all props affected by this device. |
+| [RestockResources](RestockResources.md) | Restocks the resources of all props affected by this device. |
+| [RestoreHealth](RestoreHealth.md) | Restores health of all props affected by this device. |
+| [SetResourceOverridesActive](SetResourceOverridesActive.md) | Sets the *Override Resource* option to *Yes*. |
+| [DisableResourceNodeOverrides](DisableResourceNodeOverrides.md) | Sets the *Override Resource* option to *No*. |

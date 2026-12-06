@@ -1,0 +1,53 @@
+# Checks the pages on every push and pull request, and publishes the search GUI to GitHub Pages
+# from the default branch. One-time setup: Settings -> Pages -> Build and deployment -> Source: "GitHub Actions".
+name: check-and-pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.event_name }}   # pull requests never hold up a deployment from main
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the search index
+        run: python tools/build_index.py
+      - name: Mechanical checks
+        run: python tools/check_docs.py
+      - name: Assemble the site
+        run: python tools/build_site.py _site
+      - name: Offline zip and skill zips (served from downloads/)
+        run: |
+          python tools/build_site.py _offline --zip _site/downloads/uefn-knowledge-offline.zip
+          python tools/build_skill.py _site/downloads
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          path: _site
+
+  deploy:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

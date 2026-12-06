@@ -1,0 +1,40 @@
+# Devices.SpawnProp
+
+> 要約: `creative_prop_asset` から `creative_prop` を指定した位置・回転（cm単位）にスポーンする。アセットの相対スケールが適用される。`creative_prop` の可否と `spawn_prop_result` のタプルを返す。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The relative scale defined in the `creative_prop_asset` will be applied upon spawn.
+# Returns tuple:
+# 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+# 1: Success or failure results.
+SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotation:(/UnrealEngine.com/Temporary/SpatialMath:)rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)
+
+# Spawns a `creative_prop` at the specified `Transform`. `Units are in cm.
+# Returns tuple:
+# 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+# 1: Success or failure results.
+SpawnProp<native><public>(Asset:creative_prop_asset, Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<transacts>:tuple(?creative_prop, spawn_prop_result)
+
+@available {MinUploadedAtFNVersion := 4400}
+# Spawns a `creative_prop` at the specified `Transform`. Units are in cm.
+# Returns tuple:
+# 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+# 1: Success or failure results.
+SpawnProp<native><public>(Asset:creative_prop_asset, Transform:(/Verse.org/SpatialMath:)transform)<transacts>:tuple(?creative_prop, spawn_prop_result)
+
+@available {MinUploadedAtFNVersion := 4400}
+# Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The relative scale defined in the `creative_prop_asset` will be applied upon spawn.
+# Returns tuple:
+# 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
+# 1: Success or failure results.
+SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)
+```
+
+- オーバーロード: 4 個
+
+## 性質（宣言から）
+- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
+- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）

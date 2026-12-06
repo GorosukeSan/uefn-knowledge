@@ -1,0 +1,16 @@
+# storm_controller_device.GenerateStorm
+
+> Summary: Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+
+## Declaration
+```verse
+# Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`.
+GenerateStorm<public>():void = external {}
+```
+
+## Properties (from the declaration)
+- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
+
+## Notes
+- When using `GenerateStorm`, *Generate Storm On Game Start* must be set to *No*.

@@ -1,0 +1,16 @@
+# tracker_device.AssignToAll
+
+> 要約: 全員にこのトラッカーを割り当てる。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Assigns this device to all valid `agent`s.
+AssignToAll<public>():void = external {}
+```
+
+## 性質（宣言から）
+- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `AssignToAll → GetActiveAgents の数とプレイヤー数` → `activeAgents=1 players=1`

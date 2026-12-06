@@ -1,0 +1,45 @@
+# tracker_device
+
+> 要約: agent ごとの目標（数を数える課題）を作って HUD に出すデバイス。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Allows creation and HUD tracking of custom objectives for `agent`s to complete.
+tracker_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `CompleteEvent` | `CompleteEvent<public>:listenable(agent) = external {}` | Signaled when the tracked value reaches `GetTarget` for an `agent`. Sends the `agent` that reached `GetTarget` for their tracked value. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Reset](Reset.md) | Resets the progress for `Agent` (and any `agent`s sharing progress). |
+| [Assign](Assign.md) | Assigns the device to `Agent` (and any `agent`s sharing progress). |
+| [AssignToAll](AssignToAll.md) | Assigns this device to all valid `agent`s. |
+| [Remove](Remove.md) | Removes this device from `Agent` (and any `agent`s sharing progress). |
+| [RemoveFromAll](RemoveFromAll.md) | Removes this device from all valid `agent`s. |
+| [Complete](Complete.md) | The objective immediately completes. |
+| [Increment](Increment.md) | Increases the tracked value by *Amount to Change on Received Signal* for `Agent`. |
+| [Decrement](Decrement.md) | Decrease the tracked value by *Amount to Change on Received Signal* for `Agent`. |
+| [IncreaseTargetValue](IncreaseTargetValue.md) | Increases the target value for `Agent` by 1. |
+| [DecreaseTargetValue](DecreaseTargetValue.md) | Decreases the target value for `Agent` by 1. |
+| [Save](Save.md) | Saves tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
+| [Load](Load.md) | Loads tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
+| [LoadForAll](LoadForAll.md) | Loads tracked progress for all valid `agent`s. Only valid if *Use Persistence* is set to *Use*. |
+| [ClearPersistence](ClearPersistence.md) | Clears tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
+| [SetDescriptionText](SetDescriptionText.md) | Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 64 character l |
+| [SetTarget](SetTarget.md) | Sets the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= TargetValue <= 100 |
+| [GetTarget](GetTarget.md) | Returns the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= GetTarget <= 10 |
+| [SetValue](SetValue.md) | Sets the current tracked value for the device for all active players. |
+| [GetValue](GetValue.md) | Returns the current total tracked value for all players. |
+| [SetTitleText](SetTitleText.md) | Sets the title for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 32 character limit |
+| [IsActive](IsActive.md) | Is true if `Agent` currently has the tracker active. |
+| [HasReachedTarget](HasReachedTarget.md) | Is true if `Agent` has reached the *TargetValue* for the tracker. |
+| [GetActiveAgents](GetActiveAgents.md) | Returns an array of agents that currently have this tracker active. |
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `置いたままの GetTarget / GetValue() / GetActiveAgents` → `target=10 value=0 active=1`

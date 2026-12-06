@@ -1,0 +1,24 @@
+# loot_weight_calculator
+
+> Summary: Calculates the selection weight of a `weighted_loot_entry`. Override `GetWeight` in a subclass to vary an entry's weight based on the `loot_context`.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+
+## Declaration
+```verse
+@available {MinUploadedAtFNVersion := 4310}
+@experimental
+# Calculates the selection weight of a `weighted_loot_entry`.
+# Override `GetWeight` in a subclass to vary an entry's weight based on the `loot_context`.
+loot_weight_calculator<public> := class<abstract>:
+```
+
+- `@available {MinUploadedAtFNVersion := 4310}` (usable in projects uploaded with v43.10 or later)
+- `@experimental`: experimental feature. Cannot be used on published islands
+
+## Functions
+| Function | Description (digest) |
+| --- | --- |
+| [GetWeight](GetWeight.md) | Returns the selection weight of the owning entry for `Context`, evaluated once per call to SelectLoot. Entries with a we |
+
+## Notes
+- Experimental (`@experimental`) feature.

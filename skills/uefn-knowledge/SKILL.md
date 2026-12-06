@@ -1,0 +1,39 @@
+---
+name: uefn-knowledge
+description: Solve UEFN / Verse problems from a reviewed bilingual knowledge base. Use for Verse compile errors, Scene Graph, UI, devices, save data, MCP and Python editor work.
+---
+
+# UEFN / Verse knowledge
+
+A reviewed knowledge base for Unreal Editor for Fortnite (UEFN) and Verse: problem-solving pages
+(symptom → cause → fix, with type-checked samples) and a per-function Verse API reference. Every page
+has an English and a Japanese version at the same path under `knowledge/en/` and `knowledge/ja/`.
+
+Base folder: `${CLAUDE_PLUGIN_ROOT}` (below, `knowledge/...` and `tools/...` are relative to it).
+
+## When to use
+- A Verse build error (an error number such as 3512, 3506, 3593) or a warning.
+- How to write or structure something in Verse / Scene Graph (components, events, lifecycle, concurrency, failure and transactions).
+- UI (UMG, Verse-only UI), cameras, input, audio, VFX; devices, players, items, health, NPCs, save data, publishing, version migration.
+- Driving the UEFN editor with MCP or Python, safe build / save / revision-control steps.
+- One API's exact declaration, whether it can fail, and what it did in the editor.
+
+## How to answer
+1. **Use the user's language**: `knowledge/ja/` for Japanese, otherwise `knowledge/en/`.
+2. **Find pages** (pick one):
+   - Search: `python "${CLAUDE_PLUGIN_ROOT}/tools/search.py" --lang en "3512 suspends"` (or `python3`). Options: `--lang ja`, `--api` (API reference only), `--no-api` (know-how only), `-n 20`, `--json`. Only the Python standard library is needed.
+   - Or grep: `grep -ril "3512" "${CLAUDE_PLUGIN_ROOT}/knowledge/en/uefn"`.
+   - Or browse: `knowledge/en/README.md` ("where to start" table) and each category's `_Index.md`.
+   - One API: `knowledge/en/verse-api/<package>/<type>/<Function>.md`, e.g. `knowledge/en/verse-api/Verse/entity/FindSweepHits.md`.
+3. **Read the page, header first.** `Applies to:` is the UEFN version it was checked on. If the user is on a newer version, treat the page as a strong hint and confirm names and signatures in the user's own Verse digest before relying on them.
+4. **Respect the confidence markers** (full table: `CONVENTIONS.md`; Japanese: `CONVENTIONS.ja.md`):
+   - `Verified`: use as is.
+   - `Build-verified`: types and syntax are right; runtime behaviour is not proven.
+   - `Partially verified` / `Unverified`: say it needs confirming, and propose how to check it.
+   - `Disputed`: recommend the approach that works either way; do not state either side as fact.
+   - `Declaration only`: only the digest declaration is known.
+5. **"Not available as of vXX"** means exactly that. Do not say something can never be done.
+6. **Code**: samples marked "type-checked, v44.00" compile as written. `# fragment` blocks show a shape only; `# NG:` blocks are the wrong way. Names in samples are role names, not real APIs, unless they appear in a Declaration or are standard Verse / UEFN identifiers. Follow the page's Verse style (failure contexts, `<transacts>` / `<decides>` / `<suspends>`, no side effects in `if` conditions).
+7. **Cite** the page path you used, e.g. `knowledge/en/uefn/01_VerseLanguage/FailableRollback.md`, so the user can open it.
+
+If nothing matches, say so and fall back to general knowledge, clearly marked as not from the knowledge base.

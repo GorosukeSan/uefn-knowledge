@@ -1,0 +1,40 @@
+# SpatialMath.DistanceSquared
+
+> Summary: Returns the squared Euclidean distance between `V1` and `V2`.
+> Applies to: UEFN v44.00 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+
+## Declaration
+```verse
+# Returns the squared Euclidean distance between `V1` and `V2`.
+DistanceSquared<public>(V1:vector3, V2:vector3)<reads>:float = external {}
+```
+
+## Properties (from the declaration)
+- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
+
+## Specification
+- The effect of all four is `<reads>` (the one where `Sqrt` is `<reads>`, and the Squared version that does not use Sqrt, are also `<reads>`).
+- If the sum of squares exceeds the range of double, the result is Inf (when the component difference exceeds about 1e154). The difference between Infs is NaN.
+
+## Behavior in the editor
+- Partially verified (v44.00, in the editor): `DistanceSquared of the origin and (L=3,U=4,F=12)` → `169.000000`
+
+## Notes
+- Write a radius comparison as `DistanceSquared(A, B) <= R * R`.
+- `/UnrealEngine.com` version: [UnrealEngine/SpatialMath/DistanceSquared](../../UnrealEngine/SpatialMath/DistanceSquared.md).
+
+## Example
+```verse
+using { /Verse.org/SpatialMath }
+
+# 半径 R 以内か（平方根を使わない）
+IsWithin(A:vector3, B:vector3, R:float)<reads><decides>:void =
+    DistanceSquared(A, B) <= R * R
+
+# 高さを無視した半径チェック
+IsWithinHorizontal(A:vector3, B:vector3, R:float)<reads><decides>:void =
+    DistanceSquaredForwardLeft(A, B) <= R * R
+
+HorizontalGap(A:vector3, B:vector3)<reads>:float = DistanceForwardLeft(A, B)
+Gap(A:vector3, B:vector3)<reads>:float = Distance(A, B)
+```

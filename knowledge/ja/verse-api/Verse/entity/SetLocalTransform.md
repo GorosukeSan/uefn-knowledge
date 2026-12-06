@@ -1,0 +1,18 @@
+# entity.SetLocalTransform
+
+> 要約: 親（または origin）基準の transform を設定する。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+
+## 宣言
+```verse
+# Sets the local transform of this entity, in the case the entity does not have a transform_component it will create one and set its local transform
+(InEntity:entity).SetLocalTransform<native><public>(NewLocalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:void
+```
+
+## 性質（宣言から）
+- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
+- 拡張関数: `entity` の値に対して `X.SetLocalTransform(...)` と呼ぶ
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `子の Local を (0,0,50) にしてから親を (10,2000,0) へ動かす` → `global=(L=10.000000,U=2000.000000,F=50.000000)`
+- 片側だけ確認（v44.00 実機）: `子を SetGlobalTransform で置いてから親を動かし、子の Local が変わらず Global が追従するかを見る` → `local=(L=50.000000,U=0.000000,F=30.000000) global=(L=60.000000,U=2000.000000,F=30.000000)` — 2方向目: Local (0,0,50) のあと親を動かすと Global が追従

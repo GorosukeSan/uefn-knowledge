@@ -1,0 +1,20 @@
+# Marketplace.GetPurchasedEntitlements
+
+> Summary: DEPRECATED - Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/Fortnite.com/Marketplace`
+
+## Declaration
+```verse
+@available {MinUploadedAtFNVersion := 3800}
+@deprecated {Message := "Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead."}
+# DEPRECATED - Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead.
+(/Fortnite.com/Marketplace:)GetPurchasedEntitlements<public>(Player:player, entitlement_type:subtype((/UnrealEngine.com/Marketplace:)entitlement))<suspends>:[]tuple(entitlement_type, int) = external {}
+```
+
+## Properties (from the declaration)
+- Async (call it in a `<suspends>` context or with `spawn`)
+- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
+- `@deprecated {Message := "Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead."}`: deprecated
+
+## Notes
+- Deprecated: use the one with the same name in the `/UnrealEngine.com/Marketplace` module.

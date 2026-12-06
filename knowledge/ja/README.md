@@ -1,0 +1,32 @@
+# ナレッジ目次（日本語）
+
+UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各カテゴリの `_Index.md` に 1 行要約つきの一覧がある。キーワードで探すときはリポジトリ直下の `search.html` を開く。
+
+## 読み方
+1. 下の「作業別の入口」か、カテゴリの `_Index.md` からページを選ぶ。
+2. ページ冒頭の `要約` と `対象`（確かめた UEFN の版）・`確かさ` を読む。使っている UEFN がそれより新しければ、API の名前と宣言を手元の digest で確かめる。
+3. 本文の印（`確認済み`・`未検証`・`要確認` など）の意味は [CONVENTIONS.ja.md](../../CONVENTIONS.ja.md)。
+
+## 作業別の入口
+| 作業・症状 | 最初に読む |
+|---|---|
+| Verse を書く（全般） | [CodingConventions](uefn/01_VerseLanguage/CodingConventions.md) → [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) → [EffectSpecifiersAndNoRollback](uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md) → [ConcurrencyRules](uefn/01_VerseLanguage/ConcurrencyRules.md) |
+| コンパイルエラーの番号から原因を知る | [CompileErrorCodes](uefn/01_VerseLanguage/CompileErrorCodes.md) |
+| 「成功が返るのに値や位置が変わらない」 | [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) |
+| 消費と付与を「全部成功か全部取り消し」にしたい | [AtomicTransactions](uefn/01_VerseLanguage/AtomicTransactions.md) |
+| イベント・購読・タスクの終わらせ方 | [EventAndTaskSemantics](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [SubscriptionLifecycle](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [RaceSyncBranch](uefn/01_VerseLanguage/RaceSyncBranch.md) |
+| セーブデータ（永続化）を設計する | [SaveDataPatterns](uefn/01_VerseLanguage/SaveDataPatterns.md) → [PersistableTypeRules](uefn/01_VerseLanguage/PersistableTypeRules.md) → [WeakMapScopes](uefn/01_VerseLanguage/WeakMapScopes.md) |
+| 公開済みの島のコードを変える | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
+| 古い版のコードを新しい UEFN に移す | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
+| entity / component の組み方を決める | [ComponentLifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [OneComponentPerBasePerEntity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [SceneEventRouting](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
+| 1 つの API の宣言・失敗するか・実機での挙動を確かめる | [Verse API リファレンス](verse-api/README.md) |
+
+## カテゴリ
+| カテゴリ | 内容 | 状態 |
+|---|---|---|
+| [01 Verse 言語](uefn/01_VerseLanguage/_Index.md) | 失敗コンテキストと巻き戻し、エフェクト指定子、並行処理、イベント、永続化、型設計、コンパイルエラー番号、版の移行 | 公開 |
+| [02 Scene Graph の設計](uefn/02_SceneGraphDesign/_Index.md) | entity / component の構成、ライフサイクル、イベント配送、実行時の生成 | 公開 |
+| 03 UI・演出 | UMG、HUD、入力、カメラ、オーディオ、VFX | 準備中 |
+| 04 ゲームプレイ・プラットフォーム | デバイス、参加・退出・ラウンド、チーム、アイテム、公開 | 準備中 |
+| 05 ツール・AI との協働 | UEFN の MCP・Python、PCG、ビルドと保存の安全手順 | 準備中 |
+| [Verse API リファレンス](verse-api/README.md) | 型・関数ごとの宣言、宣言から分かる性質、実機での挙動 | 公開 |

@@ -1,0 +1,29 @@
+# damage_volume_device
+
+> 要約: `agent`・乗り物・クリーチャーにダメージを与えられるエリアのボリュームを指定するデバイス。`effect_volume_device` を継承する。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Used to specify an area volume which can damage `agent`s, vehicles, and creatures.
+damage_volume_device<public> := class<concrete><final>(effect_volume_device):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `AgentEntersEvent` | `AgentEntersEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` enters the volume. Sends the `agent` entering the volume. |
+| `AgentExitsEvent` | `AgentExitsEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` exits the volume. Sends the `agent` exiting the volume. |
+| `PropEnterEvent` | `PropEnterEvent<public>:listenable(creative_prop) = external {}` | Signaled when a `creative_prop` enters the device volume. |
+| `PropExitEvent` | `PropExitEvent<public>:listenable(creative_prop) = external {}` | Signaled when a `creative_prop` exits the device volume. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [UpdateSelectedClass](UpdateSelectedClass.md) | Updates *Selected Class* to `Agent`'s class. |
+| [UpdateSelectedTeam](UpdateSelectedTeam.md) | Updates *Selected Team* to `Agent`'s team. |
+| [SetDamage](SetDamage.md) | Sets the damage to be applied each tick within the volume. `Damage` is clamped between `1` and `500`. |
+| [GetDamage](GetDamage.md) | Returns the damage to be applied each tick within the volume. |
+| [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the zone. |
+| [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |

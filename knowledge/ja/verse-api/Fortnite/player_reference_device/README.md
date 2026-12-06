@@ -1,0 +1,32 @@
+# player_reference_device
+
+> 要約: 撃破数や被撃破数などの `agent` の統計を、他のデバイスや `agent` に中継するデバイス。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+# Used to relay `agent` statistics to other devices and `agent`s. Can transmit statistics such as elimination count, eliminated count, or scores when certain conditions are met. Can also project a hologram of the `agent` and display text that can be altered in various positions and curvatures.
+player_reference_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | Signaled when this device is activated. Sends the `agent` stored in the device. |
+| `TrackedStatChangedEvent` | `TrackedStatChangedEvent<public>:listenable(agent) = external {}` | Signaled when a stat tracked by this device is updated. Sends the `agent` stored in the device. |
+| `AgentUpdatedEvent` | `AgentUpdatedEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this device is updated. Sends the new `agent` stored in the device. |
+| `AgentUpdateFailsEvent` | `AgentUpdateFailsEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this fails to be updated. Sends the `agent` that attempted to be stored in this device. |
+| `AgentReplacedEvent` | `AgentReplacedEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this device is replaced. Sends the new `agent` stored in the device. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enables this device. |
+| [Disable](Disable.md) | Disables this device. |
+| [Activate](Activate.md) | Ends the round/game. |
+| [Register](Register.md) | Registers `Agent` as the `agent` being tracked by this device. |
+| [Clear](Clear.md) | Clears the state of this device. |
+| [IsReferenced](IsReferenced.md) | Is true when `Agent` is the player being referenced by the device. |
+| [GetAgent](GetAgent.md) | Returns the `agent` currently referenced by the device. |
+| [GetStatValue](GetStatValue.md) | Returns the stat value that this device is currently tracking |

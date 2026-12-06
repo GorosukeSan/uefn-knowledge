@@ -1,0 +1,19 @@
+# fort_shield
+
+> 要約: Fortnite の「シールド」ヘルスプールを表すクラス。識別は `fort_shield_tag` に固定される。`health_pool_entry` を継承する。
+> 対象: UEFN v44.00 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
+> 実機では確かめていない（根拠は digest の宣言と説明）。
+
+## 宣言
+```verse
+@available {MinUploadedAtFNVersion := 4300}
+# The Fortnite Shield health pool; identity is fixed to fort_shield_tag.
+fort_shield<native><public> := class<concrete><final>(health_pool_entry):
+```
+
+- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `Tag` | `Tag<override>:health_pool_tag = external {}` |  |

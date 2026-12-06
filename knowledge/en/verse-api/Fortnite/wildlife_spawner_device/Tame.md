@@ -1,0 +1,16 @@
+# wildlife_spawner_device.Tame
+
+> Summary: Tames wildlife, making them AI partners of `Agent`.
+> Applies to: UEFN v44.00 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+
+## Declaration
+```verse
+# Tames wildlife, making them AI partners of `Agent`.
+Tame<public>(Agent:agent):void = external {}
+```
+
+## Properties (from the declaration)
+- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
+
+## Behavior in the editor
+- Partially verified (v44.00, in the editor): `Spawn → subscribe to TamedEvent and Tame(P)` → `tamedEvents=1`

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knowledge Search</title>
+<meta name="description" content="Search UEFN / Verse problem-solving notes in English and Japanese. UEFN / Verse の問題解決ノートを日英で検索。">
+<style>
+:root{
+  --bg:#f7f7f5;--panel:#ffffff;--text:#1d1d1b;--muted:#6b6b66;--line:#e2e1dc;
+  --accent:#2f5fd0;--accent-soft:#e6edfb;--mark:#ffe58a;--code:#f1f0ec;--chip:#efeee9;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17181a;--panel:#1f2023;--text:#e7e6e1;--muted:#9a9a93;--line:#33343a;
+  --accent:#7fa2ff;--accent-soft:#263150;--mark:#7a6316;--code:#2a2b30;--chip:#2b2c31;
+}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:15px;margin:0;white-space:nowrap;width:150px;flex:none}
+.search{flex:1;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);min-width:0}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font:inherit;font-size:15px;padding:8px 0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;flex:none}
+.seg button{width:56px;border:0;background:transparent;color:var(--muted);font:inherit;padding:6px 0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+select{width:190px;flex:none;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;padding:6px 8px}
+main{flex:1;display:flex;min-height:0}
+#results{width:400px;flex:none;overflow:auto;border-right:1px solid var(--line);background:var(--panel)}
+#status{padding:8px 14px;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);height:34px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hit{display:block;padding:10px 14px;border-bottom:1px solid var(--line);cursor:pointer;color:inherit;text-decoration:none}
+.hit:hover{background:var(--bg)}
+.hit[aria-selected=true]{background:var(--accent-soft)}
+.hit .t{font-weight:600}
+.hit .m{font-size:11px;color:var(--muted);display:flex;gap:6px;margin:2px 0}
+.chip{background:var(--chip);border-radius:4px;padding:0 6px}
+.chip.fz{color:var(--accent)}
+.hit .s{font-size:12.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+#viewer{flex:1;overflow:auto;padding:22px 34px;min-width:0}
+#viewer .bar{display:flex;gap:8px;align-items:center;margin-bottom:14px;font-size:12px;color:var(--muted)}
+#viewer .bar .path{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+#viewer .bar button{width:120px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font:inherit;padding:4px 0;cursor:pointer}
+#viewer .bar button:disabled{opacity:.4;cursor:default}
+article{max-width:900px}
+article h1{font-size:22px;line-height:1.35;margin:.2em 0 .6em}
+article h2{font-size:18px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:1.6em}
+article h3{font-size:15.5px;margin-top:1.3em}
+article h4{font-size:14px}
+article pre{background:var(--code);padding:10px 12px;border-radius:6px;overflow:auto;font-size:12.5px;line-height:1.5}
+article code{font-family:ui-monospace,Consolas,"BIZ UDGothic",monospace;font-size:.92em}
+article :not(pre)>code{background:var(--code);padding:1px 4px;border-radius:4px}
+article blockquote{margin:0 0 1em;padding:6px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 6px 6px 0}
+article blockquote p{margin:.2em 0}
+article table{border-collapse:collapse;margin:1em 0;display:block;overflow:auto}
+article th,article td{border:1px solid var(--line);padding:4px 8px;vertical-align:top;text-align:left}
+article th{background:var(--chip)}
+article a{color:var(--accent)}
+article a.missing{color:var(--muted);text-decoration:line-through dotted}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+.browse h3{margin:18px 0 6px;font-size:13px;color:var(--muted)}
+kbd{border:1px solid var(--line);border-radius:4px;padding:0 4px;font-size:11px}
+@media (max-width:860px){
+  header{flex-wrap:wrap}header h1{width:auto}select{width:100%}
+  main{flex-direction:column}#results{width:auto;height:45%;border-right:0;border-bottom:1px solid var(--line)}
+  #viewer{padding:16px}
+}
+  article img.shot{max-width:100%;height:auto;border:1px solid var(--line, #8884);border-radius:6px;margin:.4em 0;display:block}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="appTitle">Knowledge Search</h1>
+  <label class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false">
+  </label>
+  <div class="seg" role="group" aria-label="language">
+    <button data-lang="ja">日本語</button><button data-lang="en">EN</button><button data-lang="all">ALL</button>
+  </div>
+  <select id="cat"></select>
+</header>
+<main>
+  <section id="results" aria-label="results"><div id="status"></div><div id="list"></div></section>
+  <section id="viewer" aria-label="page"></section>
+</main>
+<script src="search-index.js"></script>
+<script src="search-index-api.js"></script>
+<script>
+"use strict";
+// Know-how pages carry their Markdown in the index; Verse API pages carry only a short text and are fetched when opened.
+const PAGES = [...((window.SEARCH_INDEX && window.SEARCH_INDEX.pages) || []),
+               ...((window.SEARCH_INDEX_API && window.SEARCH_INDEX_API.pages) || [])]
+  .map(p => (p.md = p.lines ? p.lines.join("\n") : null, p));
+const UI = {
+  ja:{title:"ナレッジ検索",ph:"キーワード（例: 3512、巻き戻し、weak_map、ロールバック）",allCat:"すべてのカテゴリ",
+      found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,none:"見つかりません。言葉を短くするか、別の言い方で試してください。",
+      browse:"目次から探す",fuzzy:"あいまい",other:"English で開く",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
+      hint:"<kbd>/</kbd> で検索、<kbd>↑</kbd><kbd>↓</kbd> で選ぶ、<kbd>Enter</kbd> で開く",missing:"まだ公開されていないページ",fetchFail:"このページを読み込めませんでした。ファイルを直接開いているときは、zip 版（API ページの .js 入り）を使うか、<code>python -m http.server</code> で開いてください。下のリンクから Markdown を開けます。"},
+  en:{title:"Knowledge Search",ph:"Keywords (e.g. 3512, rollback, weak_map, subscribe)",allCat:"All categories",
+      found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,none:"No results. Try fewer or different words.",
+      browse:"Browse by index",fuzzy:"fuzzy",other:"日本語で開く",noIndex:"search-index.js is missing. Run tools/build_index.py.",
+      hint:"<kbd>/</kbd> to search, <kbd>↑</kbd><kbd>↓</kbd> to select, <kbd>Enter</kbd> to open",missing:"Not published yet",fetchFail:"This page could not be loaded. When opening the file directly from disk, use the zip edition (which includes .js copies of the API pages) or serve the folder with <code>python -m http.server</code>. The Markdown is linked below."},
+};
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- normalisation: NFKC, lower case, katakana -> hiragana, long vowel mark kept
+function norm(s){
+  return s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+function plain(md){
+  return md.replace(/```[^\n]*\n/g,"\n").replace(/```/g,"").replace(/^#+\s*/gm,"").replace(/^>\s?/gm,"")
+           .replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[*_`|]/g," ").replace(/[ \t]+/g," ");
+}
+function bigrams(s){
+  const out = new Set(); const t = s.replace(/\s+/g," ");
+  for (let i = 0; i < t.length - 1; i++){ const b = t.substr(i,2); if (b.trim().length === 2) out.add(b); }
+  return out;
+}
+function lev(a,b,max){
+  if (Math.abs(a.length-b.length) > max) return max+1;
+  let prev = Array.from({length:b.length+1},(_,i)=>i);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++){
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return max+1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+// ---------- prepare
+const DOCS = PAGES.map((p,i) => {
+  const body = plain(p.md ?? p.text ?? "");
+  const d = { i, p, title:norm(p.title), summary:norm(p.summary), heads:norm(p.headings.join(" \n ")), body:norm(body), raw:body };
+  d.bTitle = bigrams(d.title); d.bHeads = bigrams(d.heads); d.bSummary = bigrams(d.summary); d.bBody = bigrams(d.body);
+  return d;
+});
+const VOCAB = new Map();   // ascii word -> Set(doc index)
+DOCS.forEach(d => { for (const w of (d.title+" "+d.heads+" "+d.summary+" "+d.body).match(/[a-z][a-z0-9_]{2,}/g) || []){
+  if (!VOCAB.has(w)) VOCAB.set(w,new Set()); VOCAB.get(w).add(d.i);
+}});
+const BY_PATH = new Map(PAGES.map((p,i)=>[p.path,i]));
+
+// ---------- search
+function countOcc(hay, n){ let c = 0, k = 0; while ((k = hay.indexOf(n,k)) !== -1 && c < 6){ c++; k += n.length; } return c; }
+function scoreTerm(d, t, fuzzyWords){
+  let s = 0;
+  if (d.title.includes(t)) s += 10;
+  if (d.title === t || d.title.endsWith("." + t)) s += 15;   // an API page named exactly after the term
+  if (d.heads.includes(t)) s += 6;
+  if (d.summary.includes(t)) s += 5;
+  const c = countOcc(d.body, t); if (c) s += 1 + c*0.4;
+  if (s) return {s, fuzzy:false};
+  // fuzzy 1: bigram coverage (works for Japanese and for typos inside long words)
+  // (only for terms with non-ASCII characters: numbers and ASCII words use edit distance below)
+  const bg = /[^\x00-\x7f]/.test(t) ? bigrams(t) : new Set();
+  if (bg.size >= 2){
+    const cover = set => { let n = 0; bg.forEach(b => { if (set.has(b)) n++; }); return n / bg.size; };
+    const f = Math.max(cover(d.bTitle)*6, cover(d.bHeads)*4, cover(d.bSummary)*3, cover(d.bBody)*1.5);
+    const need = bg.size >= 4 ? 0.7 : 0.99;
+    const best = Math.max(cover(d.bTitle), cover(d.bHeads), cover(d.bSummary), cover(d.bBody));
+    if (best >= need) s = f*0.6;
+  }
+  // fuzzy 2: words of the vocabulary within a small edit distance, scored like exact matches
+  if (fuzzyWords) for (const w of fuzzyWords){
+    if (!VOCAB.get(w).has(d.i)) continue;
+    const r = scoreTerm(d, w, null);
+    if (r) s = Math.max(s, r.s*0.7);
+  }
+  return s ? {s, fuzzy:true} : null;
+}
+function fuzzyVocab(t){
+  if (!/^[a-z][a-z0-9_]{3,}$/.test(t)) return null;
+  const max = t.length <= 6 ? 1 : 2, words = [];
+  for (const w of VOCAB.keys()){ if (w !== t && lev(t,w,max) <= max) words.push(w); }
+  return words;
+}
+function search(q){
+  const terms = norm(q).split(/[\s　]+/).filter(Boolean);
+  if (!terms.length) return null;
+  const fv = terms.map(fuzzyVocab);
+  const res = [];
+  for (const d of DOCS){
+    if (!visible(d.p)) continue;
+    let total = 0, matched = 0, fuzzy = false;
+    terms.forEach((t,k) => { const r = scoreTerm(d,t,fv[k]); if (r){ total += r.s; matched++; fuzzy ||= r.fuzzy; } });
+    if (!matched) continue;
+    if (d.p.index) total *= 0.6;              // tables of contents rank below topic pages
+    res.push({d, score: total * (matched === terms.length ? 1 : 0.25*matched/terms.length), all: matched === terms.length, fuzzy});
+  }
+  const full = res.filter(r=>r.all);
+  const out = (full.length >= 3 ? full : res).sort((a,b)=>b.score-a.score);
+  return {terms, hits: out.slice(0,200), fuzzy: out.some(r=>r.fuzzy)};
+}
+
+// ---------- state & filters
+let lang = localStorage.getItem("ks.lang") || (navigator.language.startsWith("ja") ? "ja" : "en");
+let uiLang = lang === "en" ? "en" : "ja";
+let current = null, selected = -1, lastHits = [];
+function visible(p){ const c = $("#cat").value; return (lang === "all" || p.lang === lang) && (!c || p.area+"/"+p.category === c); }
+
+function fillCategories(){
+  const keep = $("#cat").value;
+  const cats = [...new Set(PAGES.filter(p=>lang==="all"||p.lang===lang).filter(p=>p.category).map(p=>p.area+"/"+p.category))].sort();
+  $("#cat").innerHTML = `<option value="">${UI[uiLang].allCat}</option>` + cats.map(c=>`<option value="${esc(c)}">${esc(c.replace("/"," / "))}</option>`).join("");
+  if (cats.includes(keep)) $("#cat").value = keep;
+}
+function applyLang(){
+  uiLang = lang === "en" ? "en" : "ja";
+  document.documentElement.lang = uiLang;
+  document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.lang===lang));
+  $("#appTitle").textContent = UI[uiLang].title; document.title = UI[uiLang].title;
+  $("#q").placeholder = UI[uiLang].ph;
+  fillCategories();
+}
+
+// ---------- rendering of the results list
+function snippet(d, terms){
+  const low = norm(d.raw); let at = -1, len = 0;
+  for (const t of terms){ const k = low.indexOf(t); if (k !== -1 && (at === -1 || k < at)){ at = k; len = t.length; } }
+  if (at === -1) return esc(d.p.summary || d.raw.slice(0,160));
+  const from = Math.max(0, at-50), text = d.raw.slice(from, at+len+110).replace(/\s+/g," ");
+  return (from ? "…" : "") + highlight(text, terms);
+}
+function highlight(text, terms){
+  const low = norm(text); const marks = [];
+  for (const t of terms){ let k = 0; while ((k = low.indexOf(t,k)) !== -1){ marks.push([k,k+t.length]); k += t.length; } }
+  marks.sort((a,b)=>a[0]-b[0]); let out = "", pos = 0;
+  for (const [a,b] of marks){ if (a < pos) continue; out += esc(text.slice(pos,a)) + "<mark>" + esc(text.slice(a,b)) + "</mark>"; pos = b; }
+  return out + esc(text.slice(pos));
+}
+function renderList(){
+  const q = $("#q").value.trim(), t = UI[uiLang], list = $("#list");
+  if (!PAGES.length){ $("#status").textContent = ""; list.innerHTML = `<p class="empty">${t.noIndex}</p>`; return; }
+  const r = search(q);
+  if (!r){ renderBrowse(); return; }
+  lastHits = r.hits; selected = -1;
+  $("#status").textContent = r.hits.length ? t.found(r.hits.length, r.fuzzy) : t.none;
+  list.innerHTML = r.hits.map((h,n) => {
+    const p = h.d.p;
+    return `<a class="hit" data-i="${h.d.i}" data-n="${n}" href="#p=${encodeURIComponent(p.path)}">
+      <div class="t">${highlight(p.title, r.terms)}</div>
+      <div class="m"><span class="chip">${esc(p.lang.toUpperCase())}</span><span class="chip">${esc(p.category||p.area)}</span>${h.fuzzy?`<span class="chip fz">${t.fuzzy}</span>`:""}</div>
+      <div class="s">${snippet(h.d, r.terms)}</div></a>`;
+  }).join("");
+}
+function renderBrowse(){
+  const t = UI[uiLang];
+  const idx = DOCS.filter(d => visible(d.p) && d.p.index);
+  lastHits = idx.map(d=>({d})); selected = -1;
+  $("#status").innerHTML = t.hint;
+  $("#list").innerHTML = `<div class="browse" style="padding:0 14px"><h3>${t.browse}</h3></div>` + idx.map((d,n)=>
+    `<a class="hit" data-i="${d.i}" data-n="${n}" href="#p=${encodeURIComponent(d.p.path)}"><div class="t">${esc(d.p.title)}</div>
+     <div class="m"><span class="chip">${esc(d.p.lang.toUpperCase())}</span><span class="chip">${esc(d.p.path.replace(/\/[^/]+$/,""))}</span></div></a>`).join("");
+}
+
+// ---------- tiny Markdown renderer (headings, lists, tables, code, quotes, links)
+function inline(s, base){
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_,c)=>{ codes.push(c); return "\u0000"+(codes.length-1)+"\u0000"; });
+  const imgs = [];
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_,alt,src)=>{ imgs.push(image(esc(alt),src,base)); return "\u0001"+(imgs.length-1)+"\u0001"; });
+  s = esc(s)
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,txt,href)=>link(txt,href,base));
+  return s.replace(/\u0000(\d+)\u0000/g,(_,n)=>"<code>"+esc(codes[+n])+"</code>").replace(/\u0001(\d+)\u0001/g,(_,n)=>imgs[+n]);
+}
+function resolve(base, href){
+  const parts = base.split("/"); parts.pop();
+  for (const seg of href.split("/")){ if (seg === "..") parts.pop(); else if (seg !== ".") parts.push(seg); }
+  return parts.join("/");
+}
+// 画像はサイトの根元から解決する（ページは knowledge/ の下、画像は assets/ の下）
+function image(alt, src, base){
+  src = src.replace(/&amp;/g,"&");
+  const url = /^https?:/.test(src) ? src : resolve("knowledge/" + base, src);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener"><img class="shot" src="${esc(url)}" alt="${alt}" title="${alt}" loading="lazy"></a>`;
+}
+function link(txt, href, base){
+  href = href.replace(/&amp;/g,"&");
+  if (/^https?:/.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener">${txt}</a>`;
+  const [file, frag] = href.split("#"); const target = file ? resolve(base, file) : base;
+  if (BY_PATH.has(target)) return `<a href="#p=${encodeURIComponent(target)}${frag?"&h="+encodeURIComponent(frag):""}">${txt}</a>`;
+  return `<a class="missing" title="${esc(UI[uiLang].missing)}">${txt}</a>`;
+}
+function slug(s){ return norm(s).replace(/[^\p{L}\p{N}\s_-]/gu,"").trim().replace(/\s+/g,"-"); }
+function md2html(md, base){
+  const lines = md.replace(/\r/g,"").split("\n"); let html = "", i = 0;
+  const isTable = k => /^\s*\|/.test(lines[k]||"") && /^\s*\|?\s*:?-{2,}/.test(lines[k+1]||"");
+  while (i < lines.length){
+    const l = lines[i];
+    if (/^```/.test(l)){ const buf = []; i++; while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]); i++;
+      html += `<pre><code>${esc(buf.join("\n"))}</code></pre>`; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))){ const n = m[1].length; html += `<h${n} id="${esc(slug(m[2]))}">${inline(m[2],base)}</h${n}>`; i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)){ html += "<hr>"; i++; continue; }
+    if (isTable(i)){
+      const row = s => s.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim());
+      const head = row(lines[i]); i += 2; let body = "";
+      while (i < lines.length && /^\s*\|/.test(lines[i])){ body += "<tr>"+row(lines[i]).map(c=>`<td>${inline(c,base)}</td>`).join("")+"</tr>"; i++; }
+      html += `<table><thead><tr>${head.map(c=>`<th>${inline(c,base)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`; continue;
+    }
+    if (/^>/.test(l)){ const buf = []; while (i < lines.length && /^>/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/,""));
+      html += "<blockquote>"+buf.map(b=>`<p>${inline(b,base)}</p>`).join("")+"</blockquote>"; continue; }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(l)){
+      // nested lists by indentation
+      const stack = []; let out = "";
+      while (i < lines.length && (/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && stack.length))){
+        const li = lines[i]; const mm = li.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (!mm){ out += " " + inline(li.trim(),base); i++; continue; }
+        const ind = mm[1].length, tag = /\d/.test(mm[2]) ? "ol" : "ul";
+        while (stack.length && ind < stack[stack.length-1].ind){ out += `</li></${stack.pop().tag}>`; }
+        if (!stack.length || ind > stack[stack.length-1].ind){ out += `<${tag}>`; stack.push({ind,tag}); }
+        else out += "</li>";
+        out += "<li>" + inline(mm[3],base); i++;
+      }
+      while (stack.length) out += `</li></${stack.pop().tag}>`;
+      html += out; continue;
+    }
+    if (!l.trim()){ i++; continue; }
+    const buf = [l]; i++;
+    while (i < lines.length && lines[i].trim() && !/^(#|```|>|\s*([-*+]|\d+\.)\s|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
+    html += `<p>${inline(buf.join(" "),base)}</p>`;
+  }
+  return html;
+}
+function markText(root, terms){
+  if (!terms.length) return null;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  let first = null;
+  for (const node of nodes){
+    const html = highlight(node.nodeValue, terms);
+    if (!html.includes("<mark>")) continue;
+    const span = document.createElement("span"); span.innerHTML = html; node.replaceWith(span);
+    first ||= span.querySelector("mark");
+  }
+  return first;
+}
+function otherLangPath(p){ return p.replace(/^(ja|en)\//, (_,l)=> (l==="ja"?"en":"ja")+"/"); }
+// API ページは開くときに読む。http なら fetch、ファイルを直接開いたとき（zip 版）は横に置いた .js を <script> で読む
+const PAGE_WAIT = new Map();
+window.__PAGE = (path, md) => { const w = PAGE_WAIT.get(path); if (w){ PAGE_WAIT.delete(path); w(md); } };
+async function loadPageText(path){
+  if (location.protocol !== "file:"){
+    const r = await fetch("knowledge/" + path);
+    if (r.ok) return await r.text();
+  }
+  return await new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    PAGE_WAIT.set(path, md => { s.remove(); resolve(md); });
+    s.onerror = () => { PAGE_WAIT.delete(path); s.remove(); reject(new Error("no " + path + ".js")); };
+    s.src = "knowledge/" + path.split("/").map(encodeURIComponent).join("/") + ".js";
+    document.head.appendChild(s);
+  });
+}
+async function openPage(path, heading){
+  const i = BY_PATH.get(path); const v = $("#viewer");
+  if (i === undefined){ v.innerHTML = `<p class="empty">${esc(UI[uiLang].none)}</p>`; return; }
+  current = path; const p = PAGES[i], other = otherLangPath(path);
+  if (p.md === null){
+    try {
+      p.md = await loadPageText(p.path);
+    } catch (e) {
+      v.innerHTML = `<p class="empty">${UI[uiLang].fetchFail}</p><p class="empty"><a href="knowledge/${esc(p.path)}" target="_blank" rel="noopener">${esc(p.path)}</a></p>`;
+      return;
+    }
+    if (current !== path) return;   // another page was opened while this one was loading
+  }
+  if (lang !== "all" && p.lang !== lang){   // keep the list in the language of the page being read
+    lang = p.lang; localStorage.setItem("ks.lang", lang); applyLang(); renderList();
+  }
+  v.innerHTML = `<div class="bar"><a class="path" href="knowledge/${esc(p.path)}" target="_blank" rel="noopener" title="Markdown">${esc(p.path)}</a>
+    <button id="swap" ${BY_PATH.has(other)?"":"disabled"}>${p.lang==="ja"?UI.ja.other:UI.en.other}</button></div>
+    <article>${md2html(p.md, p.path)}</article>`;
+  $("#swap").onclick = () => { location.hash = "p="+encodeURIComponent(other); };
+  const terms = norm($("#q").value.trim()).split(/[\s　]+/).filter(Boolean);
+  const first = markText(v.querySelector("article"), terms);
+  const h = heading && document.getElementById(slug(heading));
+  const target = h || first;
+  if (target) target.scrollIntoView({block:"center"}); else v.scrollTo(0,0);
+  document.querySelectorAll(".hit").forEach(a=>a.setAttribute("aria-selected", PAGES[+a.dataset.i].path===path));
+}
+
+// ---------- events
+function fromHash(){
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.has("q") && h.get("q") !== $("#q").value){ $("#q").value = h.get("q"); renderList(); }
+  if (h.has("p")) openPage(h.get("p"), h.get("h"));
+}
+let timer = 0;
+$("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
+  renderList(); history.replaceState(null,"","#q="+encodeURIComponent($("#q").value)+(current?"&p="+encodeURIComponent(current):""));
+}, 120); });
+$("#cat").addEventListener("change", renderList);
+document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem("ks.lang",lang); applyLang(); renderList(); });
+$("#list").addEventListener("click", e => { const a = e.target.closest(".hit"); if (!a) return; e.preventDefault();
+  const p = PAGES[+a.dataset.i].path; history.pushState(null,"","#q="+encodeURIComponent($("#q").value)+"&p="+encodeURIComponent(p)); openPage(p); });
+window.addEventListener("hashchange", fromHash);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== $("#q")){ e.preventDefault(); $("#q").focus(); $("#q").select(); return; }
+  const hits = [...document.querySelectorAll(".hit")]; if (!hits.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault(); selected = Math.max(0, Math.min(hits.length-1, selected + (e.key==="ArrowDown"?1:-1)));
+    hits.forEach((a,n)=>a.setAttribute("aria-selected", n===selected)); hits[selected].scrollIntoView({block:"nearest"});
+  } else if (e.key === "Enter" && selected >= 0){ hits[selected].click(); }
+});
+applyLang(); renderList(); fromHash();
+if (!current) $("#viewer").innerHTML = `<p class="empty">${UI[uiLang].hint}</p>`;
+$("#q").focus();
+</script>
+</body>
+</html>

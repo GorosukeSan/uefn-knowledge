@@ -1,0 +1,14 @@
+# creative_prop.GetLinearVelocity
+
+> Summary: Returns a ‘creative_prop’s linear velocity in meters/second.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Not observed in the editor; based on the declaration and its description in the digest.
+
+## Declaration
+```verse
+# Returns a ‘creative_prop’s linear velocity in meters/second.
+GetLinearVelocity<native><public>()<reads>:(/Verse.org/SpatialMath:)vector3
+```
+
+## Properties (from the declaration)
+- `<reads>`: Reads the state (cannot be called from a `<computes>` function)

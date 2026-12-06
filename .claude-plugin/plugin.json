@@ -1,0 +1,8 @@
+{
+  "name": "uefn-knowledge",
+  "version": "0.1.0",
+  "description": "Reviewed bilingual (English / Japanese) knowledge base for UEFN and Verse: problem-solving pages and a Verse API reference, with a search tool.",
+  "author": { "name": "GorosukeSan" },
+  "repository": "https://github.com/GorosukeSan/uefn-knowledge",
+  "license": "MIT"
+}

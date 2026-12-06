@@ -1,0 +1,89 @@
+# overlord_spire_device
+
+> 要約: さまざまなアビリティでプレイヤーを攻撃する、ボス級の環境エンカウンターを作るデバイス。`has_spire_functionality` などを継承する。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# A boss-like environmental encounter that will attack players with different abilities
+overlord_spire_device<public> := class<concrete><final>(creative_device_base, has_spire_functionality):
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `ActivationDistance` | `var ActivationDistance<override>:float = external {}` | Determines the distance where approaching players activate the Spire. * Values are clamped between `500.0` and `10000.0` cm |
+| `ActivateEvent` | `ActivateEvent<override>:listenable(?agent) = external {}` | Triggers when the Spire becomes activated from players entering the `Activation Distance` |
+| `DeactivateEvent` | `DeactivateEvent<override>:listenable(tuple()) = external {}` | Triggers when the Spire becomes deactivated, either from players leaving the `Activation Distance` |
+| `DestroyEvent` | `DestroyEvent<override>:listenable(?agent) = external {}` | Triggers when the Spire is destroyed from damage or events * Includes the `agent` that destroyed it, if any. |
+| `MaxHealth` | `var MaxHealth<override>:float = external {}` | The maximum health of this Spire. |
+| `Health` | `var Health<override>:float = external {}` | The Spire's current health. Clamped between 0 and `MaxHealth`. * Setting this value does nothing if the Spire is destroyed. |
+| `ShowMapIcon` | `var ShowMapIcon<override>:logic = external {}` | Determines if a Spire-specific icon should be displayed on the map while the Spire is spawned |
+| `SpawnEvent` | `SpawnEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire is spawned, either from players entering the `Activation Distance` or by events. |
+| `MinimumTimeBetweenAbilities` | `var MinimumTimeBetweenAbilities<public>:float = external {}` | Determines the minimum amount of time that the Spire must wait to use another ability after previously using one * The actual time to wait after each ability is |
+| `MaximumTimeBetweenAbilities` | `var MaximumTimeBetweenAbilities<public>:float = external {}` | Determines the maximum amount of time that the Spire must wait to use another ability after previously using one * The actual time to wait after each ability is |
+| `IsBeamAttackEnabled` | `var IsBeamAttackEnabled<public>:logic = external {}` | Determines if the Spire is able to use the beam attack. Setting this to false will not interrupt the attack if it is currently in progress. |
+| `BeamCooldownTime` | `var BeamCooldownTime<public>:float = external {}` | Determines the amount of time that the Spire must wait to use the beam attack after previously using it * Values are clamped between `0.0` and `60.0` seconds |
+| `BeamDuration` | `var BeamDuration<public>:float = external {}` | Determines how long the Spire takes to complete the beam attack * Values are clamped between `1.0` and `60.0` seconds |
+| `BeamArc` | `var BeamArc<public>:float = external {}` | Determines the distance/angle that the beam will travel * Values are clamped between `0.0` and `360.0` degrees |
+| `BeamDamagePerSecondToPlayers` | `var BeamDamagePerSecondToPlayers<public>:float = external {}` | Determines how much total damage the beam attack does per second to players. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is applie |
+| `BeamDamagePerSecondToVehicles` | `var BeamDamagePerSecondToVehicles<public>:float = external {}` | Determines how much total damage the beam attack does per second to vehicles. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is appli |
+| `BeamDamagePerSecondToBuildings` | `var BeamDamagePerSecondToBuildings<public>:float = external {}` | Determines how much total damage the beam attack does per second to buildings. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is appl |
+| `BeamDamagePerSecondToWildlife` | `var BeamDamagePerSecondToWildlife<public>:float = external {}` | Determines how much total damage the beam attack does per second to wildlife. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is appli |
+| `BeamDamagePerSecondToCreatures` | `var BeamDamagePerSecondToCreatures<public>:float = external {}` | Determines how much total damage the beam attack does per second to creatures. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is appl |
+| `BeamDamagePerSecondToGuards` | `var BeamDamagePerSecondToGuards<public>:float = external {}` | Determines how much total damage the beam attack does per second to guards. * Values are clamped between `0.0` and `1000.0` * A portion of the damage is applied |
+| `BeginBeamEvent` | `BeginBeamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire begins charging up its beam attack |
+| `EndBeamEvent` | `EndBeamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire finishes shooting its beam attack |
+| `IsHomingProjectileAttackEnabled` | `var IsHomingProjectileAttackEnabled<public>:logic = external {}` | Determines if the Spire is able to use the homing projectile attack. Setting this to false will not interrupt the attack if it is currently in progress. |
+| `NumberOfHomingProjectiles` | `var NumberOfHomingProjectiles<public>:int = external {}` | Determines the number of homing projectiles that can be fired per attack. * Values are clamped between `1` and `20` projectiles |
+| `HomingProjectileMaxSpeed` | `var HomingProjectileMaxSpeed<public>:float = external {}` | Determines the maximum speed that homing projectiles can accelerate to. * Values are clamped between `100.0` and `5000.0` meters per second |
+| `HomingProjectileCooldownTime` | `var HomingProjectileCooldownTime<public>:float = external {}` | Determines the amount of time that the Spire must wait to use the homing projectile attack after previously using it * Values are clamped between `0.0` and `60. |
+| `HomingProjectileDamageToPlayers` | `var HomingProjectileDamageToPlayers<public>:float = external {}` | Determines how much total damage the homing projectile attack does to players. * Values are clamped between `0.0` and `10000.0` |
+| `HomingProjectileDamageToVehicles` | `var HomingProjectileDamageToVehicles<public>:float = external {}` | Determines how much total damage the homing projectile attack does to vehicles. * Values are clamped between `0.0` and `10000.0` |
+| `HomingProjectileDamageToBuildings` | `var HomingProjectileDamageToBuildings<public>:float = external {}` | Determines how much total damage the homing projectile attack does to buildings. * Values are clamped between `0.0` and `10000.0` |
+| `HomingProjectileDamageWildlife` | `var HomingProjectileDamageWildlife<public>:float = external {}` | Determines how much total damage the homing projectile attack does to wildlife. * Values are clamped between `0.0` and `10000.0` |
+| `HomingProjectileDamageCreatures` | `var HomingProjectileDamageCreatures<public>:float = external {}` | Determines how much total damage the homing projectile attack does to creatures. * Values are clamped between `0.0` and `10000.0` |
+| `HomingProjectileDamageToGuards` | `var HomingProjectileDamageToGuards<public>:float = external {}` | Determines how much total damage the homing projectile attack does to guards. * Values are clamped between `0.0` and `10000.0` |
+| `BeginHomingProjectileEvent` | `BeginHomingProjectileEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire starts spawning homing projectiles to fire |
+| `EndHomingProjectileEvent` | `EndHomingProjectileEvent<public>:listenable(tuple()) = external {}` | Triggers when the last homing projectile has exploded |
+| `IsSlamAttackEnabled` | `var IsSlamAttackEnabled<public>:logic = external {}` | Determines if the Spire is able to use the slam attack. Setting this to false will not interrupt the attack if it is currently in progress. |
+| `SlamCooldownTime` | `var SlamCooldownTime<public>:float = external {}` | Determines the amount of time the Spire must wait to use the slam attack after previously using it * Values are clamped between `0.0` and `60.0` seconds |
+| `SlamInitialRadius` | `var SlamInitialRadius<public>:float = external {}` | Determines the radius that the slam attack initially affects before the shockwave spreads. * Values are clamped between `100.0` and `1000.0` meters |
+| `SlamShockwaveMaxRadius` | `var SlamShockwaveMaxRadius<public>:float = external {}` | Determines the maximum radius that the slam attack's shockwave can spread * Values are clamped between `100.0` and `5000.0` meters |
+| `SlamShockwaveDuration` | `var SlamShockwaveDuration<public>:float = external {}` | Determines the time it takes for the slam attack's shockwave to reach the maximum radius. * Values are clamped between `1.0` and `30.0` seconds |
+| `SlamRecoveryTime` | `var SlamRecoveryTime<public>:float = external {}` | Determines the amount of time it takes for the Spire to recover from the slam attack. * Values are clamped between `0.0` and `60.0` seconds * The higher the val |
+| `SlamAttackDamageToPlayers` | `var SlamAttackDamageToPlayers<public>:float = external {}` | Determines how much total damage the slam attack does to players. * Values are clamped between `0.0` and `10000.0` |
+| `SlamAttackDamageToVehicles` | `var SlamAttackDamageToVehicles<public>:float = external {}` | Determines how much total damage the slam attack does to vehicles. * Values are clamped between `0.0` and `10000.0` |
+| `SlamAttackDamageToBuildings` | `var SlamAttackDamageToBuildings<public>:float = external {}` | Determines how much total damage the slam attack does to buildings. * Values are clamped between `0.0` and `10000.0` |
+| `SlamAttackDamageWildlife` | `var SlamAttackDamageWildlife<public>:float = external {}` | Determines how much total damage the slam attack does to wildlife. * Values are clamped between `0.0` and `10000.0` |
+| `SlamAttackDamageCreatures` | `var SlamAttackDamageCreatures<public>:float = external {}` | Determines how much total damage the slam attack does to creatures. * Values are clamped between `0.0` and `10000.0` |
+| `SlamAttackDamageToGuards` | `var SlamAttackDamageToGuards<public>:float = external {}` | Determines how much total damage the slam attack does to guards. * Values are clamped between `0.0` and `10000.0` |
+| `BeginSlamEvent` | `BeginSlamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire begins its slam attack |
+| `EndSlamEvent` | `EndSlamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire has finished recovering from the slam attack |
+| `BeginSlamRecoverEvent` | `BeginSlamRecoverEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire begins trying to recover from the slam attack, when the appendage weakpoint is stuck in the ground. |
+| `EndSlamRecoverEvent` | `EndSlamRecoverEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire finishes recovering from the slam attack and the appendage weakpoint is no longer stuck in the ground. |
+| `IsScreamAttackEnabled` | `var IsScreamAttackEnabled<public>:logic = external {}` | Determines if the Spire is able to perform the scream attack. * The scream is an ability used when the spire drops below a health threshold. It performs an anim |
+| `BeginScreamEvent` | `BeginScreamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire begins to perform the scream. |
+| `EndScreamEvent` | `EndScreamEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire has finished performing the scream |
+| `TargetChangeEvent` | `TargetChangeEvent<public>:listenable(agent) = external {}` | Triggers when the Spire's player target is changed to a different player |
+| `WaitForAllProjectilesToSpawnBeforeNextAttack` | `var WaitForAllProjectilesToSpawnBeforeNextAttack<public>:logic = external {}` | Succeeds if the Spire must wait until all projectiles have spawned before moving on to the next attack * Fails if the Spire will move on to the next attack when |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enable the device, causing the Spire to become activated when players are within the `Activation Distance`. * Does nothi |
+| [Disable](Disable.md) | Disable the device which causes the Spire to become deactivated, stopping the behaviors and attacks, as well as preventi |
+| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled. Fails if the Spire is disabled. While disabled, the Spire is deactivated and will not |
+| [IsActivated](IsActivated.md) | If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated will react to enemies |
+| [Spawn](Spawn.md) | Spawns the Spire, causing it to become visible and enabling collision *  Does nothing if the Spire is already spawned or |
+| [IsSpawned](IsSpawned.md) | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
+| [Destroy](Destroy.md) | Sets the Spire's health to zero, destroying it. *  Does nothing if the Spire has not spawned or is already destroyed. |
+| [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire's health has reached 0. Fails otherwise |
+| [Reset](Reset.md) | Resets the Spire to its initial state. |
+| [SetTarget](SetTarget.md) | Sets the main target of the Spire, causing the Spire to focus attacks on the 'TargetAgent' while they are within the `Ac |
+| [ClearTarget](ClearTarget.md) | Removes the target set from `SetTarget` and allows the Spire to return to its normal targeting pattern |
+| [ShowClouds](ShowClouds.md) | Fades in the preview clouds above where the Spire spawns. |
+| [HideClouds](HideClouds.md) | Fades out the preview clouds above where the Spire spawns. |
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `攻撃を切ったあとの状態（出現・起動・破壊・有効・体力）` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`

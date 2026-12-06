@@ -1,0 +1,16 @@
+# color_block.SetOpacity
+
+> 要約: 色ブロックの不透明度（0〜1）を設定する。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 宣言
+```verse
+# Sets the widgets's opacity.
+SetOpacity<native><public>(InOpacity:type {_X:float where 0.000000 <= _X, _X <= 1.000000}):void
+```
+
+## 性質（宣言から）
+- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `color_block の SetOpacity(0.25) / SetDesiredSize → Get` → `opacity=0.250000 size=(X=10.000000,Y=20.000000)`

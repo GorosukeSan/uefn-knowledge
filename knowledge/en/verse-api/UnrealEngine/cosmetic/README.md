@@ -1,0 +1,25 @@
+# cosmetic
+
+> Summary: cosmetic
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/UnrealEngine.com/Characters/Cosmetics`
+
+## Declaration
+```verse
+cosmetic<native><public> := class<abstract><unique><castable>:
+```
+
+## Fields
+| Field | Declaration | Description (digest) |
+| --- | --- | --- |
+| `Styles` `@editable` | `Styles<native><public>:[cosmetic_style]castable_concrete_subtype(cosmetic_prefab) = external {}` | The prefab that presents this cosmetic in each style. The DefaultCosmeticStyle prefab's description_component and icon_component are the cosmetic's display data |
+
+## Functions
+| Function | Description (digest) |
+| --- | --- |
+| [GetName](GetName.md) | Display name, read from the default style's prefab. |
+| [GetDescription](GetDescription.md) | Full description, read from the default style's prefab. |
+| [GetShortDescription](GetShortDescription.md) | Short description, read from the default style's prefab. |
+| [GetIcon](GetIcon.md) | Icon, if the default style's prefab has one. |
+
+## Behavior in the editor
+(Unverified)

@@ -1,0 +1,28 @@
+# fishing_zone_device
+
+> Summary: Used to add fishing mechanics to experiences, such as: * Fishing competitions between players. * Collecting fish as a resource. * Fishing minigames with their own rewards.
+> Applies to: UEFN v44.00 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Not observed in the editor; based on the declaration and its description in the digest.
+
+## Declaration
+```verse
+# Used to add fishing mechanics to experiences, such as:
+# * Fishing competitions between players.
+# * Collecting fish as a resource.
+# * Fishing minigames with their own rewards.
+fishing_zone_device<public> := class<concrete><final>(creative_device_base):
+```
+
+## Fields
+| Field | Declaration | Description (digest) |
+| --- | --- | --- |
+| `CaughtEvent` | `CaughtEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` catches a fish. Sends the `agent` that caught the fish. |
+| `EmptyEvent` | `EmptyEvent<public>:listenable(agent) = external {}` | Signaled when all items have been caught and removed. Sends the `agent` that caught the last fish. |
+
+## Functions
+| Function | Description (digest) |
+| --- | --- |
+| [Enable](Enable.md) | Enables this device. |
+| [Disable](Disable.md) | Disables this device. |
+| [Reset](Reset.md) | Resets the number of available uses for this device back to *Uses Allowed*. |
+| [Restock](Restock.md) | Returns all caught and removed items to the inventory. This only works when *Pool Type* is set to *Device Inventory*. |

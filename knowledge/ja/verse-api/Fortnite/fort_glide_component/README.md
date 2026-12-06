@@ -1,0 +1,44 @@
+# fort_glide_component
+
+> 要約: グライダーの設定と有効・無効。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+
+## 宣言
+```verse
+@available {MinUploadedAtFNVersion := 4300}
+# Component encapsulating a deployable glider providing steerable, speed-limited descent
+fort_glide_component<native><public> := class<final_super><epic_internal>(component, enableable):
+```
+
+- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `LateralFriction` `@editable` | `var<private> LateralFriction<native><public>:float = external {}` | Horizontal friction applied while gliding, damping lateral drift. |
+| `MaxLateralSpeed` `@editable` | `var<private> MaxLateralSpeed<native><public>:float = external {}` | Maximum horizontal speed while gliding, in cm/s. |
+| `TerminalVelocity` `@editable` | `var<private> TerminalVelocity<native><public>:float = external {}` | Maximum downward speed while gliding, in cm/s. |
+| `GliderRedeploy` `@editable` | `var<private> GliderRedeploy<native><public>:logic = external {}` | If true, the glider can be redeployed mid-air when the character is at a sufficient height. |
+| `MinimumDeployHeight` `@editable` | `var<private> MinimumDeployHeight<native><public>:float = external {}` | Minimum height above the ground at which the glider can be deployed, in cm. |
+| `AutoDeployHeight` `@editable` | `var<private> AutoDeployHeight<native><public>:float = external {}` | Height above the ground at which the glider deploys automatically, in cm. |
+| `EnterGlideEvent` | `EnterGlideEvent<native><public>:listenable(entity) = external {}` |  |
+| `ExitGlideEvent` | `ExitGlideEvent<native><public>:listenable(entity) = external {}` |  |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [SetLateralFriction](SetLateralFriction.md) |  |
+| [SetMaxLateralSpeed](SetMaxLateralSpeed.md) |  |
+| [SetTerminalVelocity](SetTerminalVelocity.md) |  |
+| [SetGliderRedeploy](SetGliderRedeploy.md) |  |
+| [SetMinimumDeployHeight](SetMinimumDeployHeight.md) |  |
+| [SetAutoDeployHeight](SetAutoDeployHeight.md) |  |
+| [Enable](Enable.md) |  |
+| [Disable](Disable.md) |  |
+| [IsEnabled](IsEnabled.md) |  |
+
+## 実機での挙動
+- 片側だけ確認（v43.12 実機）: `fort_glide_component の IsEnabled` → `no component`
+
+## 注意点
+- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。既定のキャラクターでは使われていない。自分で `AddComponents` して効くのか、特定の機能専用なのかは未検証。

@@ -1,0 +1,15 @@
+# Marketplace.MakePriceVBucks
+
+> 要約: V-Bucks の価格を作る（GetPriceVBucks で読み戻せる）。
+> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Marketplace`
+
+## 宣言
+```verse
+MakePriceVBucks<native><public>(Amount:float)<converges>:price_vbucks
+```
+
+## 性質（宣言から）
+- `<converges>`: 必ず終わる純粋な計算
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `MakePriceVBucks(500) / (-1) / (1.5) を読み戻す` → `500.000000 neg=-1.000000 frac=1.500000`
