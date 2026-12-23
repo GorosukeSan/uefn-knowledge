@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.7.3 (2026-12-23)
+- `uefn`: handlers for `listenable(tuple())` are written without parameters, because the empty tuple means no arguments (HealthPipeline).
+
 ## v0.7.2 (2026-12-23)
 - `uefn`: removed unverified and very specific notes from several pages, and made examples more general.
 

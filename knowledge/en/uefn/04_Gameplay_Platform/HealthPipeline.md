@@ -116,7 +116,7 @@ guard_component<public> := class<final_super>(component):
 
 ### 4. Death and Excess
 - When a pool runs out, `IsAlive[]` fails and `OnDied` arrives. The part that does not fit in the pool goes into `Result.Excess` (500 damage gave 1 Excess entry. Partially verified (v43.00)).
-- `OnDied` is a `listenable(tuple())`, so the handler takes `(:tuple()):void`.
+- `OnDied` is a `listenable(tuple())`. The empty tuple means no arguments, so write the handler as `():void`.
 
 Keep the `cancelable` of the subscription and cancel it at the end (type-checked, v44.00).
 
@@ -138,7 +138,7 @@ death_watch_component<public> := class<final_super>(component):
             Subscription.Cancel()
         (super:)OnEndSimulation()
 
-    OnTargetDied(:tuple()):void =
+    OnTargetDied():void =
         Print("Broken")
 ```
 

@@ -162,11 +162,11 @@ death_watch_component<public> := class<final_super>(component):
             Subscription.Cancel()
         (super:)OnEndSimulation()
 
-    OnTargetDied(:tuple()):void =
+    OnTargetDied():void =
         Print("Broken")
 ```
 
-プールが尽きると`IsAlive[]`が失敗し、`OnDied`が届きます。`OnDied`は`listenable(tuple())`なので、ハンドラは`(:tuple()):void`で受けます。`cancelable`は保持しておいて、終了時に解除しましょう。
+プールが尽きると`IsAlive[]`が失敗し、`OnDied`が届きます。`OnDied`は`listenable(tuple())`です。空のタプルは引数無しを表すので、ハンドラは引数無しの`():void`で書きます。`cancelable`は保持しておいて、終了時に解除しましょう。
 
 プールに入りきらなかった分は`Result.Excess`に入ります。500ダメージでは、Excessが1件ありました。
 
