@@ -1,0 +1,50 @@
+# healing_cactus_device
+
+> 要約: 破裂させると近くのプレイヤーを回復する実がなる、回復サボテンを作るデバイス。
+> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Use to create a cactus with healing fruits that can be burst to heal nearby players.
+healing_cactus_device<public> := class<concrete><final>(creative_device_base):
+    # Triggers when the plant grows.
+    GrowEvent<public>:listenable(tuple()) = external {}
+
+    # Triggers when the plant bursts, passing in the triggering `agent`.
+    BurstEvent<public>:listenable(?agent) = external {}
+
+    # Enables the device to allow interaction and let it grow.
+    Enable<public>():void = external {}
+
+    # Disables the device to prevent interaction and growth.
+    Disable<public>():void = external {}
+
+    # Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`.
+    # If someone is too close, the plant won't grow until they move away.
+    Grow<public>():void = external {}
+
+    # Burst the plant if the device is enabled, passing in the triggering `agent`.
+    # If there is no triggering `agent`, players will only be healed if `Heal Targets` is set to `Everyone`.
+    Burst<public>(Agent:agent):void = external {}
+
+    # Burst the plant if the device is enabled, passing in the triggering `agent`.
+    # If there is no triggering `agent`, players will only be healed if `Heal Targets` is set to `Everyone`.
+    Burst<public>():void = external {}
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | Triggers when the plant grows. |
+| `BurstEvent` | `BurstEvent<public>:listenable(?agent) = external {}` | Triggers when the plant bursts, passing in the triggering `agent`. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enables the device to allow interaction and let it grow. |
+| [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
+| [Grow](Grow.md) | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If |
+| [Burst](Burst.md) | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players |
+
+## 実機での挙動
+<!-- CHK:BEGIN -->

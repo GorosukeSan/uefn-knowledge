@@ -1,0 +1,2066 @@
+{
+ "uefn/01_VerseLanguage/CodingConventions": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-first-step/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-first-step/",
+   "title": "はじめての Verse",
+   "titleEn": "Your first Verse code"
+  }
+ ],
+ "uefn/06_Samples/CoinPickup": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/respawn-pickup/",
+   "urlEn": "https://library.gorosuke.net/en/works/respawn-pickup/",
+   "title": "また現れるアイテム",
+   "titleEn": "Respawning pickup"
+  }
+ ],
+ "uefn/06_Samples/StateMachine": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/round-flow/",
+   "urlEn": "https://library.gorosuke.net/en/works/round-flow/",
+   "title": "ラウンドの進行",
+   "titleEn": "Round flow"
+  }
+ ],
+ "verse-api/Fortnite/collectible_object_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  }
+ ],
+ "verse-api/Fortnite/text_block/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/countdown-hud/",
+   "urlEn": "https://library.gorosuke.net/en/works/countdown-hud/",
+   "title": "残り時間の表示",
+   "titleEn": "Countdown HUD"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/distance-guide/",
+   "urlEn": "https://library.gorosuke.net/en/works/distance-guide/",
+   "title": "目的地までの距離",
+   "titleEn": "Distance to goal"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/toast-queue/",
+   "urlEn": "https://library.gorosuke.net/en/works/toast-queue/",
+   "title": "順番に出る知らせ",
+   "titleEn": "Toast queue"
+  }
+ ],
+ "verse-api/UnrealEngine/canvas_slot/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/countdown-hud/",
+   "urlEn": "https://library.gorosuke.net/en/works/countdown-hud/",
+   "title": "残り時間の表示",
+   "titleEn": "Countdown HUD"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/distance-guide/",
+   "urlEn": "https://library.gorosuke.net/en/works/distance-guide/",
+   "title": "目的地までの距離",
+   "titleEn": "Distance to goal"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/toast-queue/",
+   "urlEn": "https://library.gorosuke.net/en/works/toast-queue/",
+   "title": "順番に出る知らせ",
+   "titleEn": "Toast queue"
+  }
+ ],
+ "verse-api/Fortnite/item_granter_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/coin-rush/",
+   "urlEn": "https://library.gorosuke.net/en/works/coin-rush/",
+   "title": "コイン集めのミニゲーム",
+   "titleEn": "Coin rush minigame"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/hold-area/",
+   "urlEn": "https://library.gorosuke.net/en/works/hold-area/",
+   "title": "陣取り",
+   "titleEn": "Hold the area"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/checkpoint-run/",
+   "urlEn": "https://library.gorosuke.net/en/works/checkpoint-run/",
+   "title": "チェックポイントのコース",
+   "titleEn": "Checkpoint course"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/tag-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/tag-game/",
+   "title": "鬼ごっこ",
+   "titleEn": "Tag game"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/last-standing/",
+   "urlEn": "https://library.gorosuke.net/en/works/last-standing/",
+   "title": "最後の 1 人が勝ち",
+   "titleEn": "Last player standing"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SystemKitFolderConvention": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/uefn-verse-library/",
+   "urlEn": "https://library.gorosuke.net/en/works/uefn-verse-library/",
+   "title": "UEFN Verse Library（部品集）",
+   "titleEn": "UEFN Verse Library"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/ArchitectureComparison": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/uefn-verse-library/",
+   "urlEn": "https://library.gorosuke.net/en/works/uefn-verse-library/",
+   "title": "UEFN Verse Library（部品集）",
+   "titleEn": "UEFN Verse Library"
+  }
+ ],
+ "uefn/06_Samples/CaptureZone": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hold-area/",
+   "urlEn": "https://library.gorosuke.net/en/works/hold-area/",
+   "title": "陣取り",
+   "titleEn": "Hold the area"
+  }
+ ],
+ "verse-api/Fortnite/fort_team_collection/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hold-area/",
+   "urlEn": "https://library.gorosuke.net/en/works/hold-area/",
+   "title": "陣取り",
+   "titleEn": "Hold the area"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/team-balancer/",
+   "urlEn": "https://library.gorosuke.net/en/works/team-balancer/",
+   "title": "チームの人数をそろえる",
+   "titleEn": "Team balancer"
+  }
+ ],
+ "verse-api/Fortnite/volume_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hold-area/",
+   "urlEn": "https://library.gorosuke.net/en/works/hold-area/",
+   "title": "陣取り",
+   "titleEn": "Hold the area"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/player-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/player-zone/",
+   "title": "範囲に入った・出たを知る",
+   "titleEn": "Player zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/area-effect/",
+   "urlEn": "https://library.gorosuke.net/en/works/area-effect/",
+   "title": "回復する場所・ダメージを受ける場所",
+   "titleEn": "Healing and damage zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/sliding-door/",
+   "urlEn": "https://library.gorosuke.net/en/works/sliding-door/",
+   "title": "近づくと開く扉",
+   "titleEn": "Automatic sliding door"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/push-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/push-zone/",
+   "title": "風・動く歩道",
+   "titleEn": "Wind and moving walkway"
+  }
+ ],
+ "verse-api/Fortnite/fort_playspace/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hold-area/",
+   "urlEn": "https://library.gorosuke.net/en/works/hold-area/",
+   "title": "陣取り",
+   "titleEn": "Hold the area"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/round-flow/",
+   "urlEn": "https://library.gorosuke.net/en/works/round-flow/",
+   "title": "ラウンドの進行",
+   "titleEn": "Round flow"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/tag-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/tag-game/",
+   "title": "鬼ごっこ",
+   "titleEn": "Tag game"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/last-standing/",
+   "urlEn": "https://library.gorosuke.net/en/works/last-standing/",
+   "title": "最後の 1 人が勝ち",
+   "titleEn": "Last player standing"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/vanishing-floor/",
+   "urlEn": "https://library.gorosuke.net/en/works/vanishing-floor/",
+   "title": "乗ると消える床",
+   "titleEn": "Vanishing floor"
+  }
+ ],
+ "uefn/06_Samples/CheckpointRespawn": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/checkpoint-run/",
+   "urlEn": "https://library.gorosuke.net/en/works/checkpoint-run/",
+   "title": "チェックポイントのコース",
+   "titleEn": "Checkpoint course"
+  }
+ ],
+ "verse-api/Fortnite/teleporter_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/checkpoint-run/",
+   "urlEn": "https://library.gorosuke.net/en/works/checkpoint-run/",
+   "title": "チェックポイントのコース",
+   "titleEn": "Checkpoint course"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-teleporter-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-teleporter-device/",
+   "title": "テレポーターを動かす",
+   "titleEn": "Teleporter device"
+  }
+ ],
+ "verse-api/Fortnite/fort_character/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/checkpoint-run/",
+   "urlEn": "https://library.gorosuke.net/en/works/checkpoint-run/",
+   "title": "チェックポイントのコース",
+   "titleEn": "Checkpoint course"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/jump-pad/",
+   "urlEn": "https://library.gorosuke.net/en/works/jump-pad/",
+   "title": "ジャンプ台",
+   "titleEn": "Jump pad"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/area-effect/",
+   "urlEn": "https://library.gorosuke.net/en/works/area-effect/",
+   "title": "回復する場所・ダメージを受ける場所",
+   "titleEn": "Healing and damage zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/push-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/push-zone/",
+   "title": "風・動く歩道",
+   "titleEn": "Wind and moving walkway"
+  }
+ ],
+ "verse-api/Fortnite/trigger_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/checkpoint-run/",
+   "urlEn": "https://library.gorosuke.net/en/works/checkpoint-run/",
+   "title": "チェックポイントのコース",
+   "titleEn": "Checkpoint course"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/round-flow/",
+   "urlEn": "https://library.gorosuke.net/en/works/round-flow/",
+   "title": "ラウンドの進行",
+   "titleEn": "Round flow"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/jump-pad/",
+   "urlEn": "https://library.gorosuke.net/en/works/jump-pad/",
+   "title": "ジャンプ台",
+   "titleEn": "Jump pad"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/vanishing-floor/",
+   "urlEn": "https://library.gorosuke.net/en/works/vanishing-floor/",
+   "title": "乗ると消える床",
+   "titleEn": "Vanishing floor"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/GameLoopStepPattern": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/round-flow/",
+   "urlEn": "https://library.gorosuke.net/en/works/round-flow/",
+   "title": "ラウンドの進行",
+   "titleEn": "Round flow"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/VolumeZoneDesign": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/player-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/player-zone/",
+   "title": "範囲に入った・出たを知る",
+   "titleEn": "Player zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/area-effect/",
+   "urlEn": "https://library.gorosuke.net/en/works/area-effect/",
+   "title": "回復する場所・ダメージを受ける場所",
+   "titleEn": "Healing and damage zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-trigger-volume/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-trigger-volume/",
+   "title": "踏んだ・入った・出たを知る",
+   "titleEn": "Triggers and volumes"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-sweep-hits/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-sweep-hits/",
+   "title": "前にあるものを調べる",
+   "titleEn": "Check what is ahead"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/PlayerStateAndZoneMembership": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/player-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/player-zone/",
+   "title": "範囲に入った・出たを知る",
+   "titleEn": "Player zone"
+  }
+ ],
+ "uefn/06_Samples/ChoiceMenu": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  }
+ ],
+ "uefn/03_UI_Presentation/WidgetLayeringAndVisibility": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  }
+ ],
+ "verse-api/Fortnite/button_quiet/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  }
+ ],
+ "verse-api/UnrealEngine/text_justification/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  }
+ ],
+ "verse-api/Fortnite/button_loud/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-button/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-button/",
+   "title": "画面のボタンを待つ",
+   "titleEn": "Wait for a UI button"
+  }
+ ],
+ "verse-api/UnrealEngine/color_block/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/toast-queue/",
+   "urlEn": "https://library.gorosuke.net/en/works/toast-queue/",
+   "title": "順番に出る知らせ",
+   "titleEn": "Toast queue"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/progress-bar/",
+   "urlEn": "https://library.gorosuke.net/en/works/progress-bar/",
+   "title": "横に伸びるゲージ",
+   "titleEn": "Progress bar"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  }
+ ],
+ "verse-api/UnrealEngine/overlay_slot/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/confirm-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/confirm-dialog/",
+   "title": "はい・いいえの確認",
+   "titleEn": "Confirm dialog"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/toast-queue/",
+   "urlEn": "https://library.gorosuke.net/en/works/toast-queue/",
+   "title": "順番に出る知らせ",
+   "titleEn": "Toast queue"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/progress-bar/",
+   "urlEn": "https://library.gorosuke.net/en/works/progress-bar/",
+   "title": "横に伸びるゲージ",
+   "titleEn": "Progress bar"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  }
+ ],
+ "verse-api/Fortnite/hud_message_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/tag-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/tag-game/",
+   "title": "鬼ごっこ",
+   "titleEn": "Tag game"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/last-standing/",
+   "urlEn": "https://library.gorosuke.net/en/works/last-standing/",
+   "title": "最後の 1 人が勝ち",
+   "titleEn": "Last player standing"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wallet-shop/",
+   "urlEn": "https://library.gorosuke.net/en/works/wallet-shop/",
+   "title": "コインをためて買う店",
+   "titleEn": "Coin shop"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/daily-bonus/",
+   "urlEn": "https://library.gorosuke.net/en/works/daily-bonus/",
+   "title": "1 日 1 回のごほうび",
+   "titleEn": "Daily bonus"
+  }
+ ],
+ "uefn/06_Samples/WaveSpawner": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  }
+ ],
+ "verse-api/Fortnite/guard_spawner_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  }
+ ],
+ "verse-api/Fortnite/creative_prop/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/wave-defense/",
+   "urlEn": "https://library.gorosuke.net/en/works/wave-defense/",
+   "title": "敵の襲撃を防ぐ",
+   "titleEn": "Wave defense"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/vanishing-floor/",
+   "urlEn": "https://library.gorosuke.net/en/works/vanishing-floor/",
+   "title": "乗ると消える床",
+   "titleEn": "Vanishing floor"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/sliding-door/",
+   "urlEn": "https://library.gorosuke.net/en/works/sliding-door/",
+   "title": "近づくと開く扉",
+   "titleEn": "Automatic sliding door"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/hover-spin/",
+   "urlEn": "https://library.gorosuke.net/en/works/hover-spin/",
+   "title": "回りながら浮かぶ",
+   "titleEn": "Hover and spin"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/gather-gate/",
+   "urlEn": "https://library.gorosuke.net/en/works/gather-gate/",
+   "title": "人数がそろうと開く門",
+   "titleEn": "Gate that needs several players"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/EliminationRespawnAndEndCondition": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/last-standing/",
+   "urlEn": "https://library.gorosuke.net/en/works/last-standing/",
+   "title": "最後の 1 人が勝ち",
+   "titleEn": "Last player standing"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/elimination-streak/",
+   "urlEn": "https://library.gorosuke.net/en/works/elimination-streak/",
+   "title": "続けて倒した数のごほうび",
+   "titleEn": "Elimination streak rewards"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-spawn-respawn/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-spawn-respawn/",
+   "title": "出現と復活",
+   "titleEn": "Spawning and respawning"
+  }
+ ],
+ "uefn/06_Samples/JumpPad": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/jump-pad/",
+   "urlEn": "https://library.gorosuke.net/en/works/jump-pad/",
+   "title": "ジャンプ台",
+   "titleEn": "Jump pad"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SceneGraphItemPatterns": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/inventory-utilities/",
+   "urlEn": "https://library.gorosuke.net/en/works/inventory-utilities/",
+   "title": "インベントリの便利関数",
+   "titleEn": "Inventory utilities"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/current-item-count-sg/",
+   "urlEn": "https://library.gorosuke.net/en/works/current-item-count-sg/",
+   "title": "アイテムの所持数を数える",
+   "titleEn": "Count an item in the inventory"
+  }
+ ],
+ "uefn/01_VerseLanguage/AtomicTransactions": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/inventory-utilities/",
+   "urlEn": "https://library.gorosuke.net/en/works/inventory-utilities/",
+   "title": "インベントリの便利関数",
+   "titleEn": "Inventory utilities"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wallet-shop/",
+   "urlEn": "https://library.gorosuke.net/en/works/wallet-shop/",
+   "title": "コインをためて買う店",
+   "titleEn": "Coin shop"
+  }
+ ],
+ "verse-api/UnrealEngine/inventory_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/inventory-utilities/",
+   "urlEn": "https://library.gorosuke.net/en/works/inventory-utilities/",
+   "title": "インベントリの便利関数",
+   "titleEn": "Inventory utilities"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/required-item-interactable-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/required-item-interactable-component/",
+   "title": "アイテムが必要なインタラクト",
+   "titleEn": "Interactable that requires items"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/current-item-count-sg/",
+   "urlEn": "https://library.gorosuke.net/en/works/current-item-count-sg/",
+   "title": "アイテムの所持数を数える",
+   "titleEn": "Count an item in the inventory"
+  }
+ ],
+ "verse-api/Verse/stackable_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/inventory-utilities/",
+   "urlEn": "https://library.gorosuke.net/en/works/inventory-utilities/",
+   "title": "インベントリの便利関数",
+   "titleEn": "Inventory utilities"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/required-item-interactable-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/required-item-interactable-component/",
+   "title": "アイテムが必要なインタラクト",
+   "titleEn": "Interactable that requires items"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/current-item-count-sg/",
+   "urlEn": "https://library.gorosuke.net/en/works/current-item-count-sg/",
+   "title": "アイテムの所持数を数える",
+   "titleEn": "Count an item in the inventory"
+  }
+ ],
+ "uefn/06_Samples/TimedPlatforms": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/vanishing-floor/",
+   "urlEn": "https://library.gorosuke.net/en/works/vanishing-floor/",
+   "title": "乗ると消える床",
+   "titleEn": "Vanishing floor"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-show-hide/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-show-hide/",
+   "title": "見せる・隠す・通り抜ける",
+   "titleEn": "Show, hide and pass through"
+  }
+ ],
+ "verse-api/Verse/mesh_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/vanishing-floor/",
+   "urlEn": "https://library.gorosuke.net/en/works/vanishing-floor/",
+   "title": "乗ると消える床",
+   "titleEn": "Vanishing floor"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/wallet-shop/",
+   "urlEn": "https://library.gorosuke.net/en/works/wallet-shop/",
+   "title": "コインをためて買う店",
+   "titleEn": "Coin shop"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/gather-gate/",
+   "urlEn": "https://library.gorosuke.net/en/works/gather-gate/",
+   "title": "人数がそろうと開く門",
+   "titleEn": "Gate that needs several players"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/respawn-pickup/",
+   "urlEn": "https://library.gorosuke.net/en/works/respawn-pickup/",
+   "title": "また現れるアイテム",
+   "titleEn": "Respawning pickup"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/light-memory-puzzle/",
+   "urlEn": "https://library.gorosuke.net/en/works/light-memory-puzzle/",
+   "title": "光る順番を覚える",
+   "titleEn": "Memory sequence puzzle"
+  }
+ ],
+ "uefn/06_Samples/LeaderboardSort": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-sort/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-sort/",
+   "title": "並べ替え",
+   "titleEn": "Sorting"
+  }
+ ],
+ "uefn/06_Samples/ScoreHud": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  }
+ ],
+ "verse-api/UnrealEngine/player_ui/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/distance-guide/",
+   "urlEn": "https://library.gorosuke.net/en/works/distance-guide/",
+   "title": "目的地までの距離",
+   "titleEn": "Distance to goal"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  }
+ ],
+ "verse-api/UnrealEngine/stack_box/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  }
+ ],
+ "verse-api/UnrealEngine/stack_box_slot/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  }
+ ],
+ "verse-api/UnrealEngine/horizontal_alignment/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/score-ranking/",
+   "urlEn": "https://library.gorosuke.net/en/works/score-ranking/",
+   "title": "得点の順位表",
+   "titleEn": "Score ranking"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/progress-bar/",
+   "urlEn": "https://library.gorosuke.net/en/works/progress-bar/",
+   "title": "横に伸びるゲージ",
+   "titleEn": "Progress bar"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  }
+ ],
+ "uefn/06_Samples/ItemShop": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/wallet-shop/",
+   "urlEn": "https://library.gorosuke.net/en/works/wallet-shop/",
+   "title": "コインをためて買う店",
+   "titleEn": "Coin shop"
+  }
+ ],
+ "uefn/06_Samples/CountdownHud": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/countdown-hud/",
+   "urlEn": "https://library.gorosuke.net/en/works/countdown-hud/",
+   "title": "残り時間の表示",
+   "titleEn": "Countdown HUD"
+  }
+ ],
+ "uefn/06_Samples/DailyBonus": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/daily-bonus/",
+   "urlEn": "https://library.gorosuke.net/en/works/daily-bonus/",
+   "title": "1 日 1 回のごほうび",
+   "titleEn": "Daily bonus"
+  }
+ ],
+ "uefn/06_Samples/DialogBox": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  }
+ ],
+ "verse-api/Fortnite/button_regular/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  }
+ ],
+ "verse-api/UnrealEngine/player_ui_slot/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-button/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-button/",
+   "title": "画面のボタンを待つ",
+   "titleEn": "Wait for a UI button"
+  }
+ ],
+ "verse-api/UnrealEngine/ui_input_mode/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/quiz-dialog/",
+   "urlEn": "https://library.gorosuke.net/en/works/quiz-dialog/",
+   "title": "選択肢のあるクイズ",
+   "titleEn": "Multiple-choice quiz"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-button/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-button/",
+   "title": "画面のボタンを待つ",
+   "titleEn": "Wait for a UI button"
+  }
+ ],
+ "uefn/06_Samples/SpeedZone": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/area-effect/",
+   "urlEn": "https://library.gorosuke.net/en/works/area-effect/",
+   "title": "回復する場所・ダメージを受ける場所",
+   "titleEn": "Healing and damage zone"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/push-zone/",
+   "urlEn": "https://library.gorosuke.net/en/works/push-zone/",
+   "title": "風・動く歩道",
+   "titleEn": "Wind and moving walkway"
+  }
+ ],
+ "uefn/06_Samples/TweenMove": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/sliding-door/",
+   "urlEn": "https://library.gorosuke.net/en/works/sliding-door/",
+   "title": "近づくと開く扉",
+   "titleEn": "Automatic sliding door"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-creative-prop-move/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-creative-prop-move/",
+   "title": "プロップを動かす",
+   "titleEn": "Move a prop"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-easing/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-easing/",
+   "title": "動きに緩急を付ける",
+   "titleEn": "Easing"
+  }
+ ],
+ "uefn/06_Samples/RotatingObstacle": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hover-spin/",
+   "urlEn": "https://library.gorosuke.net/en/works/hover-spin/",
+   "title": "回りながら浮かぶ",
+   "titleEn": "Hover and spin"
+  }
+ ],
+ "uefn/03_UI_Presentation/PropMotionPresentation": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/hover-spin/",
+   "urlEn": "https://library.gorosuke.net/en/works/hover-spin/",
+   "title": "回りながら浮かぶ",
+   "titleEn": "Hover and spin"
+  }
+ ],
+ "uefn/06_Samples/CountdownStart": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/gather-gate/",
+   "urlEn": "https://library.gorosuke.net/en/works/gather-gate/",
+   "title": "人数がそろうと開く門",
+   "titleEn": "Gate that needs several players"
+  }
+ ],
+ "uefn/06_Samples/PressurePlates": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/gather-gate/",
+   "urlEn": "https://library.gorosuke.net/en/works/gather-gate/",
+   "title": "人数がそろうと開く門",
+   "titleEn": "Gate that needs several players"
+  }
+ ],
+ "verse-api/Fortnite/billboard_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/gather-gate/",
+   "urlEn": "https://library.gorosuke.net/en/works/gather-gate/",
+   "title": "人数がそろうと開く門",
+   "titleEn": "Gate that needs several players"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-billboard/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-billboard/",
+   "title": "看板の文を書き換える",
+   "titleEn": "Billboard text"
+  }
+ ],
+ "uefn/06_Samples/MovingPlatform": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/patrol-mover/",
+   "urlEn": "https://library.gorosuke.net/en/works/patrol-mover/",
+   "title": "目印を順番に巡る",
+   "titleEn": "Patrol between waypoints"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-language/array": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/array-utilities/",
+   "urlEn": "https://library.gorosuke.net/en/works/array-utilities/",
+   "title": "配列の便利関数",
+   "titleEn": "Array utilities"
+  }
+ ],
+ "uefn/06_Samples/ProgressBarHud": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/distance-guide/",
+   "urlEn": "https://library.gorosuke.net/en/works/distance-guide/",
+   "title": "目的地までの距離",
+   "titleEn": "Distance to goal"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/progress-bar/",
+   "urlEn": "https://library.gorosuke.net/en/works/progress-bar/",
+   "title": "横に伸びるゲージ",
+   "titleEn": "Progress bar"
+  }
+ ],
+ "uefn/06_Samples/VoteSelect": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/vote-box/",
+   "urlEn": "https://library.gorosuke.net/en/works/vote-box/",
+   "title": "投票で決める",
+   "titleEn": "Vote"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/TeleportAndStasis": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/safe-random-teleport/",
+   "urlEn": "https://library.gorosuke.net/en/works/safe-random-teleport/",
+   "title": "誰もいない場所へテレポート",
+   "titleEn": "Safe random teleport"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-stasis/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-stasis/",
+   "title": "動けなくする・守る・隠す",
+   "titleEn": "Freeze, protect and hide a character"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-character-teleport/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-character-teleport/",
+   "title": "位置と速さを変える",
+   "titleEn": "Position and velocity"
+  }
+ ],
+ "uefn/06_Samples/NoRepeatRandom": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/safe-random-teleport/",
+   "urlEn": "https://library.gorosuke.net/en/works/safe-random-teleport/",
+   "title": "誰もいない場所へテレポート",
+   "titleEn": "Safe random teleport"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-random/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-random/",
+   "title": "乱数",
+   "titleEn": "Random numbers"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/RuntimeEntityConstruction": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/prefab-spawner/",
+   "urlEn": "https://library.gorosuke.net/en/works/prefab-spawner/",
+   "title": "プレハブを出し続ける",
+   "titleEn": "Prefab spawner"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-entity-create/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-entity-create/",
+   "title": "entity をコードで作る",
+   "titleEn": "Create an entity in code"
+  }
+ ],
+ "uefn/06_Samples/ObjectPool": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/prefab-spawner/",
+   "urlEn": "https://library.gorosuke.net/en/works/prefab-spawner/",
+   "title": "プレハブを出し続ける",
+   "titleEn": "Prefab spawner"
+  }
+ ],
+ "verse-api/Fortnite/creative_prop_asset/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/prefab-spawner/",
+   "urlEn": "https://library.gorosuke.net/en/works/prefab-spawner/",
+   "title": "プレハブを出し続ける",
+   "titleEn": "Prefab spawner"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-spawn-prop/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-spawn-prop/",
+   "title": "プロップを出す・消す",
+   "titleEn": "Spawn and remove a prop"
+  }
+ ],
+ "uefn/06_Samples/TimeAttack": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/best-time-save/",
+   "urlEn": "https://library.gorosuke.net/en/works/best-time-save/",
+   "title": "自己ベストを保存する",
+   "titleEn": "Save the best time"
+  }
+ ],
+ "uefn/01_VerseLanguage/SaveDataPatterns": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/best-time-save/",
+   "urlEn": "https://library.gorosuke.net/en/works/best-time-save/",
+   "title": "自己ベストを保存する",
+   "titleEn": "Save the best time"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-save-data/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-save-data/",
+   "title": "セーブの最小の形",
+   "titleEn": "Save data basics"
+  }
+ ],
+ "uefn/06_Samples/SwitchSequence": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/light-memory-puzzle/",
+   "urlEn": "https://library.gorosuke.net/en/works/light-memory-puzzle/",
+   "title": "光る順番を覚える",
+   "titleEn": "Memory sequence puzzle"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/button-order-puzzle/",
+   "urlEn": "https://library.gorosuke.net/en/works/button-order-puzzle/",
+   "title": "順番に押すボタン",
+   "titleEn": "Button order puzzle"
+  }
+ ],
+ "verse-api/Fortnite/customizable_light_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/light-memory-puzzle/",
+   "urlEn": "https://library.gorosuke.net/en/works/light-memory-puzzle/",
+   "title": "光る順番を覚える",
+   "titleEn": "Memory sequence puzzle"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-find-by-tag/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-find-by-tag/",
+   "title": "タグで仕掛けを探す",
+   "titleEn": "Find devices by tag"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-light-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-light-component/",
+   "title": "ライトの明るさと色",
+   "titleEn": "Light intensity and color"
+  }
+ ],
+ "uefn/01_VerseLanguage/SpatialMathTypes": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/look-at-player/",
+   "urlEn": "https://library.gorosuke.net/en/works/look-at-player/",
+   "title": "近くの人の方を向く",
+   "titleEn": "Look at the nearest player"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-rotation/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-rotation/",
+   "title": "回転を作る・重ねる",
+   "titleEn": "Rotation"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-vector-math/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-vector-math/",
+   "title": "距離・向き・前か後ろか",
+   "titleEn": "Distance, direction and facing"
+  }
+ ],
+ "verse-api/Fortnite/elimination_manager_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/elimination-streak/",
+   "urlEn": "https://library.gorosuke.net/en/works/elimination-streak/",
+   "title": "続けて倒した数のごほうび",
+   "titleEn": "Elimination streak rewards"
+  }
+ ],
+ "uefn/06_Samples/ToastQueue": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/toast-queue/",
+   "urlEn": "https://library.gorosuke.net/en/works/toast-queue/",
+   "title": "順番に出る知らせ",
+   "titleEn": "Toast queue"
+  }
+ ],
+ "uefn/06_Samples/WeightedLoot": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/weighted-random/",
+   "urlEn": "https://library.gorosuke.net/en/works/weighted-random/",
+   "title": "当たりやすさを決めるくじ",
+   "titleEn": "Weighted random"
+  }
+ ],
+ "verse-api/UnrealEngine/vertical_alignment/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/progress-bar/",
+   "urlEn": "https://library.gorosuke.net/en/works/progress-bar/",
+   "title": "横に伸びるゲージ",
+   "titleEn": "Progress bar"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/PlayerLeaveCleanup": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/once-per-player/",
+   "urlEn": "https://library.gorosuke.net/en/works/once-per-player/",
+   "title": "1 人 1 回だけ受け取れる",
+   "titleEn": "Once per player"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-player-join-leave/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-player-join-leave/",
+   "title": "参加と退出",
+   "titleEn": "Players joining and leaving"
+  }
+ ],
+ "uefn/06_Samples/CooldownPerPlayer": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/agent-cooldown/",
+   "urlEn": "https://library.gorosuke.net/en/works/agent-cooldown/",
+   "title": "人ごとの待ち時間",
+   "titleEn": "Per-player cooldown"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/AbilityEffects": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  }
+ ],
+ "verse-api/UnrealEngine/ability_effect_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  }
+ ],
+ "verse-api/UnrealEngine/cancel_reason/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  }
+ ],
+ "verse-api/UnrealEngine/ability_context/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  }
+ ],
+ "verse-api/UnrealEngine/ability_effect/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  }
+ ],
+ "verse-api/Verse/scene_event/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/abilitysystem/",
+   "urlEn": "https://library.gorosuke.net/en/works/abilitysystem/",
+   "title": "能力（ability）で掛ける効果",
+   "titleEn": "Effects with the ability system"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-scene-event/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-scene-event/",
+   "title": "scene_event で知らせる",
+   "titleEn": "Send a scene_event"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SubscriptionAndCancelables": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/subscription-bag/",
+   "urlEn": "https://library.gorosuke.net/en/works/subscription-bag/",
+   "title": "購読をまとめて外す",
+   "titleEn": "Subscription bag"
+  }
+ ],
+ "uefn/01_VerseLanguage/SubscriptionLifecycle": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/subscription-bag/",
+   "urlEn": "https://library.gorosuke.net/en/works/subscription-bag/",
+   "title": "購読をまとめて外す",
+   "titleEn": "Subscription bag"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-event-await-subscribe/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-event-await-subscribe/",
+   "title": "Await と Subscribe",
+   "titleEn": "Await and Subscribe"
+  }
+ ],
+ "uefn/01_VerseLanguage/SpawnGenerationGuard": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/combo-counter/",
+   "urlEn": "https://library.gorosuke.net/en/works/combo-counter/",
+   "title": "続けた回数を数える",
+   "titleEn": "Combo counter"
+  }
+ ],
+ "uefn/06_Samples/KeyAndDoor": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/required-item-interactable-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/required-item-interactable-component/",
+   "title": "アイテムが必要なインタラクト",
+   "titleEn": "Interactable that requires items"
+  }
+ ],
+ "verse-api/Verse/basic_interactable_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/required-item-interactable-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/required-item-interactable-component/",
+   "title": "アイテムが必要なインタラクト",
+   "titleEn": "Interactable that requires items"
+  }
+ ],
+ "verse-api/UnrealEngine/add_item_result/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  }
+ ],
+ "verse-api/Verse/change_stack_size_result/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  }
+ ],
+ "verse-api/UnrealEngine/remove_item_result/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/item-value-changed-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/item-value-changed-device/",
+   "title": "所持数の変化を見張る",
+   "titleEn": "Watch item count changes"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/EditableDesign": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-editable/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-editable/",
+   "title": "エディタで変えられる設定",
+   "titleEn": "Settings you can change in the editor"
+  }
+ ],
+ "verse-language/editable": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-editable/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-editable/",
+   "title": "エディタで変えられる設定",
+   "titleEn": "Settings you can change in the editor"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/PlaytestVerificationAndLogging": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-log/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-log/",
+   "title": "ログで動きを調べる",
+   "titleEn": "Logging and debugging"
+  }
+ ],
+ "verse-api/UnrealEngine/log_channel/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-log/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-log/",
+   "title": "ログで動きを調べる",
+   "titleEn": "Logging and debugging"
+  }
+ ],
+ "verse-api/UnrealEngine/log_level/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-log/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-log/",
+   "title": "ログで動きを調べる",
+   "titleEn": "Logging and debugging"
+  }
+ ],
+ "uefn/01_VerseLanguage/CustomEventsAndAwaitLoops": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-custom-event/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-custom-event/",
+   "title": "自分のイベントを作る",
+   "titleEn": "Make your own event"
+  }
+ ],
+ "uefn/01_VerseLanguage/EventAndTaskSemantics": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-custom-event/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-custom-event/",
+   "title": "自分のイベントを作る",
+   "titleEn": "Make your own event"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-rush-task/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-rush-task/",
+   "title": "rush と task",
+   "titleEn": "rush and tasks"
+  }
+ ],
+ "verse-language/rush": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-rush-task/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-rush-task/",
+   "title": "rush と task",
+   "titleEn": "rush and tasks"
+  }
+ ],
+ "uefn/01_VerseLanguage/ControlFlowPitfalls": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-loops/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-loops/",
+   "title": "for と loop",
+   "titleEn": "for and loop"
+  }
+ ],
+ "verse-language/for": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-loops/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-loops/",
+   "title": "for と loop",
+   "titleEn": "for and loop"
+  }
+ ],
+ "uefn/01_VerseLanguage/RaceSyncBranch": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-concurrency/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-concurrency/",
+   "title": "sync・race・branch・spawn",
+   "titleEn": "sync, race, branch and spawn"
+  }
+ ],
+ "uefn/01_VerseLanguage/ConcurrencyRules": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-concurrency/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-concurrency/",
+   "title": "sync・race・branch・spawn",
+   "titleEn": "sync, race, branch and spawn"
+  }
+ ],
+ "uefn/06_Samples/SaveProgress": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-save-data/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-save-data/",
+   "title": "セーブの最小の形",
+   "titleEn": "Save data basics"
+  }
+ ],
+ "uefn/01_VerseLanguage/EqualityAndNumericPitfalls": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-number/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-number/",
+   "title": "数の計算",
+   "titleEn": "Numbers"
+  }
+ ],
+ "uefn/01_VerseLanguage/FailableRollback": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-failure-rollback/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-failure-rollback/",
+   "title": "失敗と巻き戻し",
+   "titleEn": "Failure and rollback"
+  }
+ ],
+ "verse-language/failure": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-failure-rollback/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-failure-rollback/",
+   "title": "失敗と巻き戻し",
+   "titleEn": "Failure and rollback"
+  }
+ ],
+ "verse-language/struct": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-struct-tuple/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-struct-tuple/",
+   "title": "struct と tuple",
+   "titleEn": "Structs and tuples"
+  }
+ ],
+ "verse-language/tuple": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-struct-tuple/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-struct-tuple/",
+   "title": "struct と tuple",
+   "titleEn": "Structs and tuples"
+  }
+ ],
+ "verse-language/string": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-string/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-string/",
+   "title": "文字列",
+   "titleEn": "Strings"
+  }
+ ],
+ "uefn/01_VerseLanguage/MutabilityAndContainers": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-option-array-map/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-option-array-map/",
+   "title": "option・array・map",
+   "titleEn": "option, array and map"
+  }
+ ],
+ "uefn/01_VerseLanguage/AccessSpecifiers": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-module-access/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-module-access/",
+   "title": "モジュールと見せる範囲",
+   "titleEn": "Modules and access"
+  }
+ ],
+ "uefn/01_VerseLanguage/NameResolutionAndModules": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-module-access/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-module-access/",
+   "title": "モジュールと見せる範囲",
+   "titleEn": "Modules and access"
+  }
+ ],
+ "uefn/01_VerseLanguage/ClassAndTypeDesign": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-cast/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-cast/",
+   "title": "型を確かめて変換する",
+   "titleEn": "Casting types"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-class-interface/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-class-interface/",
+   "title": "クラスの派生と interface",
+   "titleEn": "Classes and interfaces"
+  }
+ ],
+ "verse-language/castable": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-cast/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-cast/",
+   "title": "型を確かめて変換する",
+   "titleEn": "Casting types"
+  }
+ ],
+ "verse-language/enum": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-enum-case/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-enum-case/",
+   "title": "enum と case",
+   "titleEn": "enum and case"
+  }
+ ],
+ "verse-language/case": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-enum-case/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-enum-case/",
+   "title": "enum と case",
+   "titleEn": "enum and case"
+  }
+ ],
+ "verse-language/interface": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-class-interface/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-class-interface/",
+   "title": "クラスの派生と interface",
+   "titleEn": "Classes and interfaces"
+  }
+ ],
+ "verse-language/where": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-generics/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-generics/",
+   "title": "どの型でも使える関数とクラス",
+   "titleEn": "Generic functions and classes"
+  }
+ ],
+ "verse-language/type": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-generics/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-generics/",
+   "title": "どの型でも使える関数とクラス",
+   "titleEn": "Generic functions and classes"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/RealTimeClockAndSchedule": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-time-date/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-time-date/",
+   "title": "経った時間と今の時刻",
+   "titleEn": "Elapsed time and clock"
+  }
+ ],
+ "uefn/01_VerseLanguage/LocalizedMessages": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-message-localize/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-message-localize/",
+   "title": "訳せる文（message）",
+   "titleEn": "Localized text (message)"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-billboard/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-billboard/",
+   "title": "看板の文を書き換える",
+   "titleEn": "Billboard text"
+  }
+ ],
+ "verse-language/localizes": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-message-localize/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-message-localize/",
+   "title": "訳せる文（message）",
+   "titleEn": "Localized text (message)"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-player-join-leave/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-player-join-leave/",
+   "title": "参加と退出",
+   "titleEn": "Players joining and leaving"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-round-events/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-round-events/",
+   "title": "ラウンドの始まりと終わり",
+   "titleEn": "Round start and end"
+  }
+ ],
+ "verse-api/Fortnite/player_spawner_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-spawn-respawn/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-spawn-respawn/",
+   "title": "出現と復活",
+   "titleEn": "Spawning and respawning"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/HealthPipeline": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-character-health/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-character-health/",
+   "title": "体力とシールド",
+   "titleEn": "Health and shield"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-damage-events/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-damage-events/",
+   "title": "ダメージと回復を知る",
+   "titleEn": "Damage and healing events"
+  }
+ ],
+ "verse-api/Fortnite/damage_result/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-damage-events/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-damage-events/",
+   "title": "ダメージと回復を知る",
+   "titleEn": "Damage and healing events"
+  }
+ ],
+ "verse-api/Fortnite/stasis_args/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-stasis/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-stasis/",
+   "title": "動けなくする・守る・隠す",
+   "titleEn": "Freeze, protect and hide a character"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/ItemsInventoryAndClassSetup": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-item-granter/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-item-granter/",
+   "title": "アイテムを渡す",
+   "titleEn": "Grant items"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SceneGraphInputSubscription": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-player-input/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-player-input/",
+   "title": "キー入力を受け取る",
+   "titleEn": "Player input"
+  }
+ ],
+ "verse-api/Fortnite/team_attitude/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-teams/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-teams/",
+   "title": "チームを調べる・移す",
+   "titleEn": "Teams"
+  }
+ ],
+ "uefn/06_Samples/RoundScore": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-score-end-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-score-end-game/",
+   "title": "スコアとゲームの終わり",
+   "titleEn": "Score and end of game"
+  }
+ ],
+ "verse-api/Fortnite/end_game_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-score-end-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-score-end-game/",
+   "title": "スコアとゲームの終わり",
+   "titleEn": "Score and end of game"
+  }
+ ],
+ "verse-api/Fortnite/score_manager_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-score-end-game/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-score-end-game/",
+   "title": "スコアとゲームの終わり",
+   "titleEn": "Score and end of game"
+  }
+ ],
+ "uefn/01_VerseLanguage/TimerAndPlayable": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-timer-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-timer-device/",
+   "title": "タイマーの仕掛けを動かす",
+   "titleEn": "Timer device"
+  }
+ ],
+ "verse-api/Fortnite/timer_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-timer-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-timer-device/",
+   "title": "タイマーの仕掛けを動かす",
+   "titleEn": "Timer device"
+  }
+ ],
+ "uefn/06_Samples/TeleportGate": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-teleporter-device/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-teleporter-device/",
+   "title": "テレポーターを動かす",
+   "titleEn": "Teleporter device"
+  }
+ ],
+ "verse-api/Fortnite/map_indicator_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-objective/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-objective/",
+   "title": "目的地への矢印と進み具合",
+   "titleEn": "Objective arrow and progress"
+  }
+ ],
+ "verse-api/Fortnite/tracker_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-objective/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-objective/",
+   "title": "目的地への矢印と進み具合",
+   "titleEn": "Objective arrow and progress"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/TagAndInterfaceDiscovery": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-find-by-tag/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-find-by-tag/",
+   "title": "タグで仕掛けを探す",
+   "titleEn": "Find devices by tag"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/NpcSpawnerDevices": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-npc-behavior/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-npc-behavior/",
+   "title": "NPC の動きを作る",
+   "titleEn": "NPC behavior"
+  }
+ ],
+ "verse-api/Fortnite/npc_actions_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-npc-behavior/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-npc-behavior/",
+   "title": "NPC の動きを作る",
+   "titleEn": "NPC behavior"
+  }
+ ],
+ "verse-api/Fortnite/npc_behavior/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-npc-behavior/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-npc-behavior/",
+   "title": "NPC の動きを作る",
+   "titleEn": "NPC behavior"
+  }
+ ],
+ "uefn/03_UI_Presentation/CameraDevices": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-camera/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-camera/",
+   "title": "カメラを切り替える",
+   "titleEn": "Switch cameras"
+  }
+ ],
+ "verse-api/Fortnite/gameplay_camera_fixed_point_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-camera/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-camera/",
+   "title": "カメラを切り替える",
+   "titleEn": "Switch cameras"
+  }
+ ],
+ "verse-api/Fortnite/gameplay_camera_orbit_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-camera/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-camera/",
+   "title": "カメラを切り替える",
+   "titleEn": "Switch cameras"
+  }
+ ],
+ "uefn/03_UI_Presentation/CinematicSequenceDevice": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-cinematic-sequence/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-cinematic-sequence/",
+   "title": "演出（シーケンス）を流す",
+   "titleEn": "Play a cinematic sequence"
+  }
+ ],
+ "verse-api/Fortnite/cinematic_sequence_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-cinematic-sequence/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-cinematic-sequence/",
+   "title": "演出（シーケンス）を流す",
+   "titleEn": "Play a cinematic sequence"
+  }
+ ],
+ "uefn/04_Gameplay_Platform/CreativePropAssetsAndSpawn": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-spawn-prop/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-spawn-prop/",
+   "title": "プロップを出す・消す",
+   "titleEn": "Spawn and remove a prop"
+  }
+ ],
+ "uefn/03_UI_Presentation/AudioDevices": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-sound/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-sound/",
+   "title": "音を鳴らす",
+   "titleEn": "Play a sound"
+  }
+ ],
+ "verse-api/Verse/sound_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-sound/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-sound/",
+   "title": "音を鳴らす",
+   "titleEn": "Play a sound"
+  }
+ ],
+ "verse-api/Fortnite/audio_player_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-sound/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-sound/",
+   "title": "音を鳴らす",
+   "titleEn": "Play a sound"
+  }
+ ],
+ "uefn/03_UI_Presentation/PlayerWidgetLifecycle": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-text/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-text/",
+   "title": "画面に文字を出す",
+   "titleEn": "Show text on screen"
+  }
+ ],
+ "uefn/03_UI_Presentation/VerseOnlyUI": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-layout/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-layout/",
+   "title": "UI の並べ方",
+   "titleEn": "UI layout"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  },
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-button/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-button/",
+   "title": "画面のボタンを待つ",
+   "titleEn": "Wait for a UI button"
+  }
+ ],
+ "verse-api/Fortnite/slider_regular/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-ui-slider/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-ui-slider/",
+   "title": "スライダーで数を選ぶ",
+   "titleEn": "Slider"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/ComponentLifecycle": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-component-lifecycle/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-component-lifecycle/",
+   "title": "component が動く順番",
+   "titleEn": "Component lifecycle"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/ManagerAndRegistryLookup": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-find-components/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-find-components/",
+   "title": "component を探す",
+   "titleEn": "Find components"
+  }
+ ],
+ "uefn/03_UI_Presentation/NiagaraAndCharacterVFX": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-particle/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-particle/",
+   "title": "パーティクルを出す",
+   "titleEn": "Play a particle effect"
+  }
+ ],
+ "verse-api/Verse/particle_system_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-particle/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-particle/",
+   "title": "パーティクルを出す",
+   "titleEn": "Play a particle effect"
+  }
+ ],
+ "verse-api/Fortnite/vfx_spawner_device/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-particle/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-particle/",
+   "title": "パーティクルを出す",
+   "titleEn": "Play a particle effect"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SceneEventRouting": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-scene-event/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-scene-event/",
+   "title": "scene_event で知らせる",
+   "titleEn": "Send a scene_event"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/SceneEventConsumption": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-scene-event/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-scene-event/",
+   "title": "scene_event で知らせる",
+   "titleEn": "Send a scene_event"
+  }
+ ],
+ "uefn/01_VerseLanguage/FrameTimingAndSleep": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-tick-events/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-tick-events/",
+   "title": "毎フレームの処理",
+   "titleEn": "Per-frame updates"
+  }
+ ],
+ "verse-api/Fortnite/animation_mode/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-api/Verse/ease_in_out_cubic_bezier_easing_function/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-api/Fortnite/keyframe_delta/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-api/Verse/pingpong_keyframed_movement_playback_mode/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-api/Verse/keyframed_movement_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "verse-api/Verse/keyframed_movement_delta/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-keyframed-movement/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-keyframed-movement/",
+   "title": "キーフレームで動かす",
+   "titleEn": "Keyframed movement"
+  }
+ ],
+ "uefn/03_UI_Presentation/LightingAndNonLumen": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-light-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-light-component/",
+   "title": "ライトの明るさと色",
+   "titleEn": "Light intensity and color"
+  }
+ ],
+ "verse-api/Verse/sphere_light_component/README": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-light-component/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-light-component/",
+   "title": "ライトの明るさと色",
+   "titleEn": "Light intensity and color"
+  }
+ ],
+ "uefn/02_SceneGraphDesign/InteractableComponentFixes": [
+  {
+   "url": "https://library.gorosuke.net/ja/works/api-interactable/",
+   "urlEn": "https://library.gorosuke.net/en/works/api-interactable/",
+   "title": "インタラクトを受け取る",
+   "titleEn": "Receive interactions"
+  }
+ ]
+}

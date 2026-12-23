@@ -1,0 +1,39 @@
+# @experimental
+
+> Summary: `@experimental` marks experimental APIs in the digests; you cannot apply it. Code using them type-checks, but the island may not be publishable.
+> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+
+## Syntax
+```verse
+# fragment (as seen in a digest; you cannot write this)
+@experimental
+```
+
+## Where it can be used
+- Classes, structs, data, functions, enums and enumerators, interfaces, type aliases, attributes, modules (`Source-read`).
+
+## Rules
+- Writing it yourself is V3593.
+- Code using an experimental API type-checks. Publishing may be blocked (`Unverified`: how far this applies in the current version).
+- Such APIs can be removed or renamed without notice and often change shape when released.
+- The marker changes between versions, so check the digest of the version you use.
+- Keep parts that depend on them separable ([publish compatibility](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)).
+
+## Samples
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+experimental_demo_device := class(creative_device):
+    # Before publishing, check the digest for @experimental on the APIs you use
+    OnBegin<override>()<suspends>:void =
+        Print("check the digest before publishing")
+```
+
+## Common mistakes
+- Assuming a successful type check means the island can be published.
+
+## Related
+[available](available.md) / [deprecated](deprecated.md) / [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

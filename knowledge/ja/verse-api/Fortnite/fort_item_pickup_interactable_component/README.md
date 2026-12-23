@@ -1,0 +1,46 @@
+# fort_item_pickup_interactable_component
+
+> 要約: エンティティに付けると、インタラクトしたときにエージェントのインベントリへ追加できるようになるコンポーネント。`basic_interactable_component` を継承する。
+> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Itemization`
+
+## 宣言
+```verse
+@available {MinUploadedAtFNVersion := 4040}
+# Place this component onto an entity to allow it to be added to an agent inventory on interaction. The owning entity should have an item_component and a mesh_component. This component expects the interacting agent to have a subentity with an inventory_component.
+fort_item_pickup_interactable_component<native><public> := class(basic_interactable_component):
+    OnAddedToScene<override>():void = external {}
+
+    OnRemovingFromScene<override>():void = external {}
+
+    Enable<override>():void = external {}
+
+    Disable<override>():void = external {}
+
+    CanInteract<native><override>(Agent:agent)<decides><reads>:void
+
+    EnableItemInteraction<protected>():void = external {}
+
+    DisableItemInteraction<protected>():void = external {}
+
+    OnInteractionSucceeded<protected>(Agent:agent):void = external {}
+
+    GetInteractorInventory<public>(Agent:agent)<transacts><decides>:inventory_component = external {}
+```
+
+- `@available {MinUploadedAtFNVersion := 4040}`（v40.40 以降にアップロードしたプロジェクトで使える）
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [OnAddedToScene](OnAddedToScene.md) |  |
+| [OnRemovingFromScene](OnRemovingFromScene.md) |  |
+| [Enable](Enable.md) |  |
+| [Disable](Disable.md) |  |
+| [CanInteract](CanInteract.md) |  |
+| [EnableItemInteraction](EnableItemInteraction.md) |  |
+| [DisableItemInteraction](DisableItemInteraction.md) |  |
+| [OnInteractionSucceeded](OnInteractionSucceeded.md) |  |
+| [GetInteractorInventory](GetInteractorInventory.md) |  |
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: `held_item_template の pickup の既定値（Cooldown / InteractableDuration / SuccessLimit）` → `default enabledBeforeScene=f cooldown=none duration=none successLimit=none interacting=0`

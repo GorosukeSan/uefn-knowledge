@@ -1,0 +1,64 @@
+# Changelog
+
+## v0.7.2 (2026-12-23)
+- `uefn`: removed unverified and very specific notes from several pages, and made examples more general.
+
+## v0.7.0 (2026-12-23)
+- The site can show unlisted pages: encrypted in this repository, opened only with a link that carries the key.
+
+## v0.6.1 (2026-12-23)
+- Verse code on the site uses the same colors as the official Verse extension for VS Code.
+- Links inside code are underlined only on hover or keyboard focus.
+- Fix: `search.html` was cut off in v0.6.0, so the site could not be built.
+
+## v0.6.0 (2026-12-23)
+- `verse-api`: the declaration of a type now lists every public member with its description, not only the first line.
+- `verse-api`: names in declarations are links. A function opens its page, a field jumps to its row in the table (and back), a type opens its page.
+- Fix: blank lines inside code were missing on the site.
+
+## v0.5.1 (2026-12-23)
+- Fix: samples now cancel their event subscriptions, and samples that kept old state after a restart reset it first.
+- Fix: samples that hide or change something put it back when they end (coin, door, vanishing floor, invisible wall).
+- Fix: variations and fragments that did not match the sample they belong to, and facts missing from one language.
+- Verse API reference: the character movement components (`fort_locomotion_component` and six others) now mention the v44.10 record that the default character has them; the `SetKeyframes` example passes a zero `Scale`.
+
+## v0.5.0 (2026-12-23)
+- `uefn/06_Samples`: all 36 pages now explain why the code is written the way it is (failure and rollback, `for` conditions, lifetimes, what to use as a key).
+- Samples: conditions are merged, nested or used as `for` filters on purpose, and the pages say why.
+- Fix: CountdownStart no longer starts when a player leaves in the last second.
+- Fix: `SortBy` was described as failable.
+
+## v0.4.0 (2026-12-23)
+- Pages that match a finished sample on library.gorosuke.net now link to it at the bottom ("See finished code"), in Japanese and English. The table is `tools/library-links.json`.
+
+## v0.3.1 (2026-12-23)
+- Fix: the contents panel can be scrolled on phones.
+
+## v0.3.0 (2026-12-23)
+- New category `uefn/06_Samples`: 36 complete Verse samples (movement, coins and items, game flow, gimmicks, on-screen UI, reusable parts), each with how to place it and variations.
+- New pages: StandardEntities, PlayerEntity, CallOrder, MeshCollision, MeshPartHandle, AbilityParticles, DeviceReplacement, HandPosition, InventorySlots, PlayerStandardInfo.
+- Complete samples added to 34 existing pages that had none.
+
+## v0.2.1 (2026-12-23)
+- Second read-through of the Japanese pages: unclear sentences, explanations that did not match their code, and header lines that pointed to markers now gathered in `確認したこと`.
+- Fixed: `type` (an out-of-range constant is V3509 in a variable or argument, V3510 as a return value), `for` / `sync` / `rush` / `race` (only `for` takes a range), `using` (alias name in the example).
+
+## v0.2.0 (2026-12-23)
+- The site moved to https://knowledge.gorosuke.net/ (the old github.io addresses redirect). New design shared with learn.gorosuke.net and library.gorosuke.net.
+- Every page now has its own address with its text in the HTML, a title and description, a share card, Japanese / English alternates and a sitemap (`tools/prerender.mjs`). Old `#p=...` links still open the same page.
+- Know-how brought up to UEFN v44.10, with new pages in `uefn/01`–`05` (Perception API, ability effects, timelines and performance patterns, chat channels, publishing and payouts, darkness and scan effects, and more).
+- New area `verse-language/`: Verse types, syntax and specifiers, one page each, with type-checked samples.
+- New area `ue6/`: Scene Graph, PCG, Dataflow and plugins in the UE6 development branch, explained in our own words.
+- Verse API reference regenerated from the v44.10 digest, with more observed behaviour.
+- Fixed: code blocks inside lists were shown broken.
+
+## v0.1.0 (2026-12-07)
+- First structure: README / AGENTS / CONVENTIONS in English and Japanese, offline search GUI (`search.html`), index builder and mechanical checks.
+- GitHub Pages: workflow that checks the pages and deploys the search GUI (`tools/build_site.py`).
+- Added category `uefn/01_VerseLanguage` (Verse language, 33 pages) in both languages.
+- Added category `uefn/02_SceneGraphDesign` (Scene Graph design, 34 pages) in both languages.
+- Complete code samples that pass the Verse type checker (marked "type-checked, v44.00"), with "in this case" variants; other snippets are marked as fragments or bad examples.
+- Added the Verse API reference (`verse-api/`, 3,137 pages per language) and a separate search index for it.
+- Added categories `uefn/03_UI_Presentation` (33 pages), `uefn/04_Gameplay_Platform` (32 pages) and `uefn/05_Tooling_AIWorkflow` (39 pages) in both languages.
+- Offline zip edition: unzip and open `index.html`; Verse API pages load without a server.
+- AI use: Claude Code plugin (`.claude-plugin/`, `skills/uefn-knowledge/`), claude.ai skill zips (`tools/build_skill.py`) and a command-line search (`tools/search.py`).

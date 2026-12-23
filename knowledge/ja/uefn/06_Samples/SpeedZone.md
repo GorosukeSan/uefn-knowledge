@@ -1,0 +1,165 @@
+# 範囲に入っている間だけ速くする
+
+> 要約: ダッシュ床やぬかるみのように、範囲の中にいる間だけ走る速さを変えたいときに使います。
+> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+
+## サンプル
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Verse }
+
+# 元の速さと、戻す先
+speed_record := struct:
+    Locomotion:fort_locomotion_component
+    RunSpeed:float
+
+# 範囲のメッシュと同じ entity に付ける
+speed_zone_component<public> := class<final_super>(component):
+    # 走る速さに掛ける倍率
+    @editable
+    SpeedMultiplier:float = 1.5
+
+    # 体（キャラクターの entity）ごとの記録。復帰すると体は別の物になる
+    var Records:[entity]speed_record = map{}
+    var Subscriptions:[]cancelable = array{}
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            set Subscriptions = array:
+                Mesh.EntityEnteredEvent.Subscribe(OnEntered)
+                Mesh.EntityExitedEvent.Subscribe(OnExited)
+
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        # 中に人がいるまま消えるときも、速さを戻す
+        for (Body -> Record : Records, Body.IsInScene[]):
+            Record.Locomotion.SetRunSpeed(Record.RunSpeed)
+        set Records = map{}
+        (super:)OnEndSimulation()
+
+    OnEntered(Other:entity):void =
+        if:
+            Locomotion := Other.GetComponent[fort_locomotion_component]
+            not Records[Other]
+        then:
+            Record := speed_record{Locomotion := Locomotion, RunSpeed := Locomotion.RunSpeed}
+            if (set Records[Other] = Record):
+                Locomotion.SetRunSpeed(Record.RunSpeed * SpeedMultiplier)
+
+    OnExited(Other:entity):void =
+        if (Record := Records[Other]):
+            Record.Locomotion.SetRunSpeed(Record.RunSpeed)
+            Remove(Other)
+
+    # 倒れたり抜けたりして、もうシーンにいない体の分も一緒に消す
+    Remove(Body:entity):void =
+        var Kept:[entity]speed_record = map{}
+        for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
+            if (set Kept[Key] = Value) {}
+        set Records = Kept
+```
+
+## 全体の流れ
+1. 範囲のメッシュの入場と退出を購読します。
+2. 入ったら、今の`RunSpeed`を記録してから倍率を掛けます。
+3. 出たら記録の値に戻し、記録を消します。
+4. componentが終わるときは、中に残っている体の速さも戻します。
+
+このサンプルは「借りて返す」形です。変える側が元の値を持ち、返す道を全部用意します。返す道は退出イベントと`OnEndSimulation`の2つで、どちらも同じ記録を読みます。
+
+## 解説
+### 元の速さをstructで記録する
+```verse
+# 断片
+speed_record := struct:
+    Locomotion:fort_locomotion_component
+    RunSpeed:float
+```
+戻す値を固定（たとえば550）にすると、ほかの仕掛けで変えた速さが消えてしまいます。入った時点の値を覚えて、それを返します。
+
+`RunSpeed`には入った時点の数値が写るので、後から速さを変えても記録は変わりません。一方`Locomotion`はcomponentへの参照です。`struct`をコピーしても同じcomponentを指すので、mapから取り出した記録でその体を操作できます（[struct](../../verse-language/struct.md)）。
+
+### 鍵は人ではなく体
+```verse
+# 断片
+    var Records:[entity]speed_record = map{}
+```
+範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。人で覚えると、退出イベントが来なかったときに前の体の記録が残り、次に入ったときに「もう覚えている」と飛ばされます。体を鍵にすれば、新しい体は新しい記録になります。
+
+### 二重に掛けないことと、記録してから掛けること
+```verse
+# 断片
+        if:
+            Locomotion := Other.GetComponent[fort_locomotion_component]
+            not Records[Other]
+        then:
+```
+入場イベントが同じ体で2回来たとき、そのまま処理すると変えた後の値を「元の速さ」として上書きしてしまいます。`not Records[Other]`が、それを防ぐ条件です。
+
+`set Records[Other] = Record`を`then`の中の`if`にしているのは、書けたときだけ速さを変えるためです。記録の無いまま速くなると、戻す手がかりがありません。
+
+### mapの作り直しで、いない体も掃除する
+```verse
+# 断片
+        for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
+            if (set Kept[Key] = Value) {}
+```
+ここで使えるmapにはキーを消す書き方が無いので、残す分だけを新しいmapに入れます（[map](../../verse-language/map.md)）。倒れた体や抜けた人の体は退出イベントが来ないことがあるので、ついでに「シーンにいる」も条件にしています。外れた要素には何もしないため、判定は`for`の条件に置き、mapへの書き込みだけを本体にします。安い比較を先に書いています。
+
+### 終了時にも返す
+`OnEndSimulation`では、購読を解除してから、シーンに残っている体の速さを戻します。これが無いと、範囲のentityが消えた瞬間に中にいた人は、変わった速さのまま残ります。購読は自動では外れないので、`cancelable`を持っておいて解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+
+## 置き方
+
+1. 範囲にするentityを置き、mesh_componentを付けます。コリジョンのプロファイルは、重なりを通すもの（Overlap）にします。
+2. 同じentityに`speed_zone_component`を足します。
+3. `SpeedMultiplier`を入れます。1より大きければ速く、小さければ遅くなります。
+
+## 「こうしたい」のとき
+
+### 遅くなる沼にしたい
+
+`SpeedMultiplier`を0.5などにします。コードはそのままです。
+
+### 後ろ向きの移動も変えたい
+
+`RunSpeed`は前へ走るときの速さです。後ろ向きなどは`JogSpeed`側なので、同じように覚えて書き換えます。
+
+```verse
+# 断片
+Locomotion.SetJogSpeed(Locomotion.JogSpeed * SpeedMultiplier)
+```
+
+### デバイスの効果で速くしたい
+
+movement_modulator_deviceを`@editable`で受けられる場所では、入ったときに`ApplyMovementSpeed`、出たときに`ClearMovementSpeed`でも作れます。`using { /Fortnite.com/Devices }`と、`@editable`の`Modulator:movement_modulator_device`を足して使います。
+
+```verse
+# 断片
+if (Agent := Other.GetComponent[possessable_component].Agent?):
+    Boost := movement_modulator_speed{SpeedMultiplier := 1.5, Duration := 600.0}
+    Modulator.ApplyMovementSpeed(Agent, Boost)
+# 出たとき
+if (Agent := Other.GetComponent[possessable_component].Agent?):
+    Modulator.ClearMovementSpeed(Agent)
+```
+
+## 気をつけること
+
+- ダッシュ（スプリント）の速さは`fort_sprint_component`の`SprintSpeed`で、このコードでは変わりません。
+- 2つの範囲が重なると、後の範囲は変えた後の値を「元の速さ」として覚えます。範囲は重ねないでください。
+- 範囲の中にスポーンした人には、入場イベントが来ません。重なりの設定と合わせて[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)を見てください。
+- プレイヤーのキャラクターにこのcomponentが付いていることはv44.10で確認されていますが、値を変えて実際の動きが変わるかは、このページではまだ確認していません。
+
+## 確認したこと
+- 型チェックで確認（v44.10）: サンプルと断片のコード。
+- 未検証: UEFN での動き。
+
+## 関連
+[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) ／ [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [JumpPad](JumpPad.md)

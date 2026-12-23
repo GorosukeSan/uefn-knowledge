@@ -1,0 +1,51 @@
+# rush
+
+> Summary: `rush` starts two or more async expressions concurrently and continues with the value of the first to finish. The other arms keep running, but stop when the current task ends or is cancelled.
+> Applies to: UEFN v44.00 | Confidence: Verified
+
+## Syntax
+| Form | Result |
+|---|---|
+| `X := rush:` with two or more async expressions below | OK |
+| An immediate expression as an arm | V3538 |
+| `return` in an arm | OK |
+| Iteration form `rush(I := 2..4): W(I)` | V3552 |
+| In a non-`<suspends>` function | V3512 |
+
+## Rules
+- The result type is the common type of the arms (only [sync](sync.md) gives a tuple).
+- The value comes from the first arm to finish; on the same tick, the one written first (Partially verified).
+- Every arm is always started, even when the first finishes without waiting.
+- The remaining arms run to the end alongside the statements after rush, and their defers run normally.
+- The remaining arms are children of the current task.
+  - They keep running after the function containing rush returns, while the same task continues.
+  - Outer cancellation (such as losing a race) stops them and runs their defers.
+  - Inside a spawned task they are cancelled when that task ends.
+
+## Observed behaviour
+A UEFN live session (v44.00, VerseVM) matched the standalone runtime (Verified).
+- The remaining arms run while the current task continues.
+- When a spawned task ends right after rush, the remaining arm stops.
+
+## Samples
+(type-checked, v44.00)
+```verse
+using { /Verse.org/Simulation }
+
+Ping(Delay:float, Id:int)<suspends>:int =
+    Sleep(Delay)
+    Id
+
+# Uses the Id that returns first; the slower one keeps running
+FirstReply()<suspends>:int =
+    rush:
+        Ping(0.5, 1)
+        Ping(1.0, 2)
+```
+
+## Common mistakes
+- Using rush at the end of a spawned task and expecting the rest to finish. [spawn](spawn.md) them instead.
+- Expecting losing arms to stop as in [race](race.md).
+
+## Related
+- [race](race.md) / [sync](sync.md) / [branch](branch.md) / [spawn](spawn.md) / [suspends](suspends.md)

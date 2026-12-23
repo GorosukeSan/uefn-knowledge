@@ -1,0 +1,163 @@
+// Write the hosted site: one HTML file per page, with its text, share card tags and structured data.
+//   node tools/prerender.mjs <site folder>      (called by tools/build_site.py; needs only Node)
+// The Markdown renderer and the page layout are the ones in search.html, so both always look the same.
+import fs from "node:fs";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const OUT = path.resolve(process.argv[2]);
+const ORIGIN = "https://knowledge.gorosuke.net", NAME = "UEFN Knowledge";
+const read = f => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
+const write = (f, text) => { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), {recursive:true}); fs.writeFileSync(to, text); };
+const tag = text => createHash("sha1").update(text).digest("hex").slice(0, 10);
+
+// ---------- take search.html apart
+const html = read("search.html");
+const css = html.match(/<style>\n?([\s\S]*?)<\/style>/)[1];
+const app = html.match(/<script>\n?([\s\S]*?)<\/script>/)[1];
+const icon = html.match(/<link rel="icon"[^>]*>/)[0];
+const body = html.slice(html.indexOf("<body>") + 6, html.indexOf('<script src="search-index.js">')).trim();
+if (!css || !app || !body) throw new Error("search.html has changed shape");
+
+// ---------- run its functions here. Anything that touches the browser goes to a stand-in that does nothing
+const nothing = new Proxy(function(){}, {get:(_, k) => k === Symbol.toPrimitive ? () => "" : nothing, apply:() => nothing, set:() => true});
+const cut = app.indexOf("// ---------- start");
+if (cut < 0) throw new Error("search.html: the start section was not found");
+const kit = new Function("window", "document", "location", "history", "localStorage", "navigator", "matchMedia", "addEventListener",
+  app.slice(0, cut) + "\nreturn {addPages, PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use(l){ lang = l; }};")(
+  {SITE:"/"}, nothing, nothing, nothing, nothing, {language:"ja"}, () => nothing, () => {});
+const {PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use} = kit;
+for (const [file, name] of [["search-index.js", "SEARCH_INDEX"], ["search-index-api.js", "SEARCH_INDEX_API"]]){
+  const window = {}; new Function("window", read(file))(window); kit.addPages(window[name].pages);
+}
+// finished code on library.gorosuke.net that belongs to a page. The table is written by that site's tool (atlas refs)
+const LIBRARY = JSON.parse(read("tools/library-links.json"));
+for (const p of PAGES){
+  const works = LIBRARY[p.path.slice(3, -3)];
+  if (works) p.library = works.map(w => p.lang === "en" ? {title:w.titleEn, url:w.urlEn} : {title:w.title, url:w.url});
+}
+// what the browser gets: titles for the contents tree at once, texts for searching when the search box is used; one language only
+const files = {};
+for (const lang of ["ja", "en"]){
+  const own = PAGES.filter(p => p.lang === lang), clean = ({md, library, ...p}) => p;
+  const nav = own.map(p => ({path:p.path, lang, title:p.title, ...(p.index ? {index:true, lines:p.lines} : {}), ...(p.library ? {library:p.library} : {})}));
+  files[lang] = {nav:"window.NAV=" + JSON.stringify(nav) + ";\n", search:"window.SEARCH_INDEX=" + JSON.stringify({pages:own.map(clean)}) + ";\n"};
+  for (const k of ["nav", "search"]){ write(`${k}-${lang}.js`, files[lang][k]); files[lang][k] = `/${k}-${lang}.js?v=${tag(files[lang][k])}`; }
+}
+
+// extra/: pages that are published but not listed. Reached by their address, by links between them, and by web search
+const HIDDEN = [];
+for (const lang of ["ja", "en"]){
+  const base = path.join(ROOT, "knowledge", lang, "extra");
+  if (fs.existsSync(base)) for (const f of fs.readdirSync(base, {recursive:true})) if (String(f).endsWith(".md")){
+    const p = `${lang}/extra/${String(f).replace(/\\/g, "/")}`, md = read("knowledge/" + p);
+    HIDDEN.push({path:p, lang, title:(md.match(/^# (.+)$/m) || [, p])[1], summary:(md.match(/^> (?:要約|Summary): (.+)$/m) || [, ""])[1], headings:[], lines:md.split("\n")});
+  }
+}
+kit.addPages(HIDDEN);
+
+// ---------- one HTML page
+const script = 'window.SITE="/";\n' + app;
+write("app.css", css); write("app.js", script);
+const v = {css:tag(css), app:tag(script)};
+const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">`;
+const json = x => JSON.stringify(x).replace(/</g, "\\u003c");
+const clip = (s, n) => [...s].length > n ? [...s].slice(0, n - 1).join("") + "…" : s;
+const plain = s => bare(s).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
+const card = (lang, b) => { const f = `assets/og/${lang}-${b ? b.id.replace(/\//g, "-") : "home"}.png`; return fs.existsSync(path.join(ROOT, f)) ? "/" + f : `/assets/og/${lang}-home.png`; };
+
+function page({lang, title, desc, address, pair, image, index = true, unlisted, start, alone, main, view, graph}){
+  const full = title === NAME ? NAME : `${title} | ${NAME}`, abs = ORIGIN + address;
+  const links = pair ? Object.entries(pair).map(([l, to]) => `<link rel="alternate" hreflang="${l}" href="${ORIGIN + to}">`).join("\n") : "";
+  return `<!DOCTYPE html>
+<html lang="${lang}"${view === "doc" ? ' class="docs"' : ""} data-search="${files[lang].search}"${start ? ` data-start="${esc(start)}"` : ""}${alone ? " data-alone" : ""}>
+<head>
+<meta charset="utf-8">
+${CSP}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="${unlisted ? "noindex, nofollow, noarchive" : index ? "max-image-preview:large" : "noindex, follow"}">
+${unlisted ? '<meta name="referrer" content="no-referrer">' : ""}
+${address ? `<link rel="canonical" href="${abs}">` : ""}
+${links}
+<meta property="og:type" content="${view === "doc" ? "article" : "website"}">
+<meta property="og:site_name" content="${NAME}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${abs}">
+<meta property="og:locale" content="${lang === "ja" ? "ja_JP" : "en_US"}">
+<meta property="og:image" content="${ORIGIN + image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(title)}">
+<meta name="twitter:card" content="summary_large_image">
+${icon}
+<link rel="stylesheet" href="/app.css?v=${v.css}">
+${graph ? `<script type="application/ld+json">${json({"@context":"https://schema.org", "@graph":graph})}</script>` : ""}
+<script defer src="${files[lang].nav}"></script>
+${unlisted ? `<script defer src="/unlisted.js?v=${unlisted}"></script>` : ""}
+<script defer src="/app.js?v=${v.app}"></script>
+</head>
+<body>
+${body.replace('<div class="shell--wide" id="shell">', `<div class="shell--${view === "doc" ? "docs" : "wide"}" id="shell">`)
+      .replace('<main id="main" tabindex="-1"></main>', () => `<main id="main" tabindex="-1">${main}</main>`)
+      .replace('id="brand" href="#"', `id="brand" href="${lang === "en" ? "/en/" : "/"}"`)}
+</body>
+</html>
+`.replace(/^[\s\S]*?<\/head>/, head => head.replace(/\n{2,}/g, "\n"));   // only the head: blank lines inside code stay
+}
+
+// ---------- know-how, language and API pages
+const rows = [], lists = new Map();
+const publisher = {"@type":"Person", name:"Gorosuke", url:"https://learn.gorosuke.net/"};
+let count = 0;
+for (const p of PAGES){
+  use(p.lang);
+  const b = bookOf(p), api = p.path.includes("/verse-api/"), other = otherLangPath(p.path);
+  p.md ??= read("knowledge/" + p.path);
+  const key = p.lang + (b ? b.id : "");
+  if (!lists.has(key)) lists.set(key, b ? chapters(b) : []);
+  const address = url(p.path), title = plain(p.title) + (api && b ? (p.lang === "ja" ? " - Verse API" : " - Verse API") : "");
+  const summary = plain(p.summary || ""), desc = clip(summary && summary !== plain(p.title) ? summary : `${plain(p.title)}: ${b ? b[p.lang][1] : UI[p.lang].lead}`, p.lang === "ja" ? 120 : 170);
+  // function pages that only repeat the declaration stay out of search engines; type pages and observed ones go in
+  const index = !(api && !p.path.endsWith("/README.md") && /^> (実機では確かめていない|Not observed)/m.test(p.md));
+  const pair = BY_PATH.has(other) ? {[p.lang]:address, [p.lang === "ja" ? "en" : "ja"]:url(other)} : null;
+  const crumbs = [[NAME, p.lang === "en" ? "/en/" : "/"], ...(b && p.path !== `${p.lang}/${b.id}/${b.home}` ? [[b[p.lang][0], url(`${p.lang}/${b.id}/${b.home}`)]] : []), [plain(p.title), address]];
+  const graph = index && [{"@type":"TechArticle", headline:clip(plain(p.title), 110), description:desc, inLanguage:p.lang, url:ORIGIN + address, image:ORIGIN + card(p.lang, b), author:publisher, publisher},
+    {"@type":"BreadcrumbList", itemListElement:crumbs.map(([name, to], i) => ({"@type":"ListItem", position:i + 1, name, item:ORIGIN + to}))}];
+  const file = address.slice(1) + (address.endsWith("/") ? "index.html" : ".html");
+  write(file, page({lang:p.lang, title, desc, address, pair, index, start:p.path, alone:!pair, image:card(p.lang, b), main:docHtml(p, lists.get(key)), view:"doc", graph}));
+  if (index) rows.push([address, pair]);
+  if (api) p.md = null;
+  count++;
+}
+
+// ---------- top pages, address not found, sitemap
+const home = {ja:"/", en:"/en/"};
+for (const lang of ["ja", "en"]){
+  use(lang);
+  const desc = lang === "ja" ? "UEFN・Verse・Scene Graph・UE6 の「何が起きるか・なぜか・どう直すか」を、エラー番号・API・症状から引けるノート。Verse の文法と API のリファレンス付き。"
+    : "Notes on what happens in UEFN, Verse, Scene Graph and UE6, why it happens and how to fix it. Search by error number, API or symptom. With Verse language and API references.";
+  const pair = {...home, "x-default":"/"}, graph = [{"@type":"WebSite", name:NAME, url:ORIGIN + home[lang], description:desc, inLanguage:lang, publisher}];
+  const text = page({lang, title:NAME, desc, address:home[lang], pair, image:card(lang), main:homeHtml(), view:"home", graph});
+  write(home[lang].slice(1) + "index.html", text);
+  if (lang === "ja") write("search.html", text);          // old address
+  rows.unshift([home[lang], pair]);
+}
+use("ja");
+// Unlisted pages: unlisted/<id>.txt is encrypted, and the key is only in the link (/ja/unlisted#<id>.<key>), so nothing here can read it
+const viewer = read("tools/unlisted-view.js");
+write("unlisted.js", viewer);
+for (const l of ["ja", "en"]) write(`${l}/unlisted.html`, page({lang:l, title:NAME, desc:l === "ja" ? "限定公開のページ" : "Unlisted page", address:`/${l}/unlisted`, unlisted:tag(viewer), start:`${l}/unlisted.md`, image:card(l), main:"", view:"doc"}));
+if (fs.existsSync(path.join(ROOT, "unlisted"))) for (const f of fs.readdirSync(path.join(ROOT, "unlisted"))) if (/^[0-9a-f]{16}\.txt$/.test(f)) write(`unlisted/${f}`, read(`unlisted/${f}`));
+write("404.html", page({lang:"ja", title:"ページが見つかりません", desc:"Page not found", address:"", image:card("ja"), index:false, main:`<p class="empty">${UI.ja.noPage} / ${UI.en.noPage}</p>`, view:"search"}));
+write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.map(([to, pair]) =>
+  `<url><loc>${esc(ORIGIN + to)}</loc>${Object.entries(pair || {}).map(([l, x]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(ORIGIN + x)}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
+write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /knowledge/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
+console.log(`${count} pages, ${rows.length} in the sitemap`);

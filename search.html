@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
+<title>UEFN Knowledge</title>
+<meta name="description" content="UEFN と Verse の「何が起きるか・なぜか・どう直すか」を日英で引けるノート。Problem-solving notes and a Verse API reference for UEFN, in Japanese and English.">
+<link rel="canonical" href="https://knowledge.gorosuke.net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UEFN Knowledge">
+<meta property="og:title" content="UEFN Knowledge">
+<meta property="og:description" content="UEFN と Verse の問題解決ノートと Verse API リファレンス（日本語 / English）">
+<meta property="og:url" content="https://knowledge.gorosuke.net/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%232b6e53%22/%3E%3Cpath%20d%3D%22M8%209h9M8%2014h6M8%2019h5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2219.5%22%20cy%3D%2218.5%22%20r%3D%224.5%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22/%3E%3Cpath%20d%3D%22m23%2022%203%203%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+/* 色と寸法は learn.gorosuke.net / library.gorosuke.net とそろえる */
+:root{
+  color-scheme:light;
+  --bg:#ffffff;--surface:#f4f6f9;--line:#dbe1e9;--line-strong:#8794a8;--text:#1a2230;--muted:#59667a;
+  --accent:#0b57c2;--here:#e3edfc;--mark:#ffe58a;--code-inline:#edf0f5;
+  --code-bg:#0c1220;--code-text:#d4d4d4;
+  --bar:3.5rem;
+  --font:"Hiragino Sans","Noto Sans JP","Yu Gothic Medium","Yu Gothic",Meiryo,system-ui,sans-serif;
+  --mono:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,"BIZ UDGothic",monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  color-scheme:dark;
+  --bg:#111722;--surface:#182030;--line:#2b3649;--line-strong:#66758e;--text:#dfe5ee;--muted:#9aa7ba;
+  --accent:#84b6ff;--here:#1f3353;--mark:#6b5710;--code-inline:#222c3e;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 1.5rem);scrollbar-gutter:stable}
+body{margin:0;background:var(--bg);color:var(--text);font:1rem/1.85 var(--font);overflow-wrap:anywhere}
+h1,h2,h3,h4{line-height:1.45;text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:.2em}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main:focus{outline:none}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.icon{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:30;padding:.5rem 1rem;background:var(--bg)}
+.skip:focus{top:.5rem}
+[hidden]{display:none!important}
+
+/* 上のバー */
+.topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;height:var(--bar);padding:0 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:.6rem;color:inherit;font-weight:700;text-decoration:none;white-space:nowrap}
+.brand svg{width:1.6rem;height:1.6rem;flex:none}
+.iconbtn{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
+.iconbtn:hover{background:var(--surface)}
+.topbar .menu{display:none}
+.searchbox{position:relative;margin-left:auto;display:flex;align-items:center;width:26rem;min-width:0}
+.searchbox .icon{position:absolute;left:.65rem;width:1rem;color:var(--muted);pointer-events:none}
+.searchbox input{width:100%;height:2.25rem;padding:0 2rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:.9rem}
+.searchbox input::-webkit-search-cancel-button{display:none}
+.searchbox input::placeholder{color:var(--muted);opacity:1}
+kbd{padding:0 .4rem;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:.75rem/1.4 var(--mono)}
+.searchbox kbd{position:absolute;right:.6rem;pointer-events:none}
+.searchbox input:focus~kbd,.searchbox input:not(:placeholder-shown)~kbd{display:none}
+.langbtn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;width:6.5rem;height:2.25rem;flex:none;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font-size:.85rem;cursor:pointer}
+.langbtn:hover{background:var(--surface);color:var(--text)}
+.langbtn .icon{width:1rem;height:1rem}
+
+/* 割り付け */
+.shell--docs{display:grid;grid-template-columns:18rem minmax(0,1fr);max-width:90rem;margin:0 auto}
+.shell--wide{max-width:66rem;margin:0 auto;padding:0 1.25rem}
+.shell--wide .drawer{display:none}
+main{min-height:calc(100vh - var(--bar));padding:2.5rem 0 5rem}
+.shell--docs main{display:grid;grid-template-columns:minmax(0,48rem) 14rem;justify-content:center;gap:3.5rem;padding-inline:2.5rem}
+.drawer{position:sticky;top:var(--bar);align-self:start;height:calc(100vh - var(--bar));overflow-y:auto;overscroll-behavior:contain;padding:1.75rem 1rem 3rem 1.25rem;border-right:1px solid var(--line)}
+.drawer__bar,.backdrop{display:none}
+
+/* 左の目次 */
+.tree{font-size:.88rem;line-height:1.55}
+.tree ol{margin:0;padding:0;list-style:none}
+.tree a,.tree summary{display:flex;gap:.6em;padding:.35rem .6rem;border-radius:5px;color:inherit;text-decoration:none}
+.tree a:hover,.tree summary:hover{background:var(--surface)}
+.tree a[aria-current]{background:var(--here);color:var(--accent);font-weight:700}
+.tree__top{margin:0 0 .75rem;font-size:1rem;font-weight:700}
+.tree summary{font-weight:600;cursor:pointer;list-style:none}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary .icon{width:1rem;height:1rem;margin:.25em 0 0 auto;color:var(--muted)}
+.tree details[open]>summary .icon{transform:rotate(90deg)}
+.tree details ol{margin:.15rem 0 .6rem 1rem;padding-left:.5rem;border-left:1px solid var(--line)}
+
+/* 現在地と本文 */
+.crumbs{display:flex;flex-wrap:wrap;margin:0 0 .5rem;color:var(--muted);font-size:.85rem}
+.crumbs>*+*::before{content:"/";margin:0 .5em;color:var(--muted);display:inline-block}
+.crumbs a{color:inherit;text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.article{min-width:0}
+.entry>*{margin-block:0 1.4rem}
+.entry h1{margin:0 0 1.5rem;font-size:clamp(1.5rem,1.15rem + 1.4vw,2rem)}
+.entry h2{margin:3.25rem 0 1.1rem;font-size:1.45rem}
+.entry h3{margin:2.25rem 0 .8rem;font-size:1.15rem}
+.entry h4{margin:1.75rem 0 .6rem;font-size:1rem}
+.entry :is(ul,ol){padding-left:1.5rem}
+.entry li+li{margin-top:.35rem}
+.entry li>:is(ul,ol){margin-top:.35rem}
+.entry li>pre{margin:.7rem 0}
+.entry blockquote{margin-inline:0;padding:.1rem 0 .1rem 1.25rem;border-left:3px solid var(--line);color:var(--muted)}
+.entry blockquote p{margin:.4rem 0}
+.entry h1+blockquote{margin-bottom:2.5rem;padding:1rem 1.5rem;border:0;border-radius:8px;background:var(--surface);color:var(--text);font-size:.93rem}
+.entry h1+blockquote p+p{margin-top:.7rem;color:var(--muted);font-size:.85rem}
+.entry hr{border:0;border-top:1px solid var(--line)}
+.table{overflow-x:auto}
+.code pre a,.table code a{color:inherit;text-decoration:none;text-underline-offset:.25em}
+.code pre a:is(:hover,:focus-visible),.table code a:is(:hover,:focus-visible){text-decoration:underline 1px}
+tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-offset:2px;border-radius:2px}
+.table table{border-collapse:collapse;font-size:.92rem}
+.table :is(th,td){min-width:6em;padding:.55rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.table thead th{border-bottom:2px solid var(--line)}
+.entry :not(pre)>code,.result code{padding:.15em .4em;border-radius:4px;background:var(--code-inline);font:.88em var(--mono)}
+.entry a.missing{color:var(--muted);text-decoration:underline dotted}
+.entry img.shot{display:block;max-width:100%;height:auto;margin:.4em 0;border:1px solid var(--line);border-radius:6px}
+.code{position:relative}
+.entry pre{max-width:100%;margin:0;padding:1.1rem 1.25rem;overflow-x:auto;border-radius:8px;background:var(--code-bg);color:var(--code-text);font:.875rem/1.7 var(--mono);tab-size:4}
+.entry pre code{font:inherit;overflow-wrap:normal}
+.entry pre mark{color:#fff;background:#6b5710}
+.code__copy{position:absolute;top:.5rem;right:.5rem;width:6rem;height:1.9rem;border:1px solid #3a465c;border-radius:5px;background:#1a2436;color:#cbd5e4;font-size:.75rem;cursor:pointer;opacity:0}
+.code:hover .code__copy,.code__copy:focus-visible{opacity:1}
+@media (hover:none){.code__copy{opacity:1}}
+/* verse-color:begin */
+.v-c{color:#77b06b}.v-s{color:#c09077}.v-e{color:#b89047}.v-n{color:#c2ddb4}.v-u{color:#92a788}.v-k{color:#569cd6}.v-o{color:#77afaf}.v-m{color:#8499b7}.v-f{color:#e5c2ff}.v-v{color:#b9d6ff}.v-x{color:#f44747}
+/* verse-color:end */
+
+/* ページ内目次 */
+.toc{font-size:.85rem;line-height:1.55}
+.toc ol{margin:0;padding:0;list-style:none}
+.toc a{display:block;padding:.3rem 0;color:var(--muted);text-decoration:none}
+.toc a:hover{color:var(--text)}
+.toc__3{padding-left:1rem}
+.toc--side{position:sticky;top:calc(var(--bar) + 2.5rem);align-self:start;max-height:calc(100vh - var(--bar) - 5rem);overflow-y:auto}
+.toc--side p{margin:0 0 .5rem;font-weight:700}
+.toc--side a[aria-current]{color:var(--accent);font-weight:700}
+.toc--inline{display:none;margin-bottom:2rem;padding:.6rem 1rem;border:1px solid var(--line);border-radius:8px}
+.toc--inline summary{font-weight:700;cursor:pointer}
+
+/* 記事の末尾 */
+.library{margin:3rem 0 0;padding:1rem 1.25rem;border:1px solid var(--line);border-radius:8px}
+.library h2{margin:0 0 .4rem;font-size:1rem}
+.library ul{margin:0;padding:0;list-style:none}
+.library li{padding:.25rem 0}
+.library a{color:var(--accent)}
+.source{margin:3rem 0 0;color:var(--muted);font-size:.85rem}
+.source a{color:inherit}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.pager a{display:block;padding:.9rem 1.1rem;border:1px solid var(--line);border-radius:8px;color:inherit;line-height:1.6;text-decoration:none}
+.pager a:hover{border-color:var(--accent)}
+.pager__label{display:block;color:var(--muted);font-size:.8rem}
+.pager__next{grid-column:2;text-align:right}
+
+/* トップの一覧 */
+.intro{margin:.5rem 0 2.75rem;max-width:44rem}
+.intro h1{margin:0;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.15rem)}
+.intro p{margin:.5rem 0 0;color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr));gap:1rem;margin:0;padding:0;list-style:none}
+.cats li{display:grid}
+.cat{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr;align-items:baseline;gap:.35rem .7rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:8px;color:inherit;text-decoration:none}
+.cat:hover{border-color:var(--accent);background:var(--surface)}
+.cat::before{content:"";align-self:center;width:.5rem;height:1.25rem;border-radius:2px;background:var(--cover)}
+.cat__title{font-size:1.08rem;font-weight:700;line-height:1.5}
+.cat__count{min-width:4.5rem;color:var(--muted);font-size:.8rem;text-align:right}
+.cat__note{grid-column:2/-1;color:var(--muted);font-size:.88rem;line-height:1.7}
+.section{margin:3.5rem 0 1rem;font-size:1.3rem}
+.section:first-of-type{margin-top:0}
+.tasks a{white-space:normal}
+.tasks td:first-child{min-width:16em}
+
+/* 検索結果 */
+.searchhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.5rem}
+.searchhead h1{margin:0;font-size:1.45rem}
+.searchhead select{width:17rem;max-width:100%;height:2.5rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);font-size:.9rem}
+.status{margin:0 0 1rem;color:var(--muted);font-size:.88rem}
+.result{display:block;max-width:48rem;padding:1.25rem .9rem;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.result:hover,.result.on{background:var(--surface)}
+.result h2{margin:.15rem 0;color:var(--accent);font-size:1.12rem}
+.result p{margin:.25rem 0 0;color:var(--muted);font-size:.9rem;line-height:1.75}
+.result .where{margin:0;font-size:.8rem}
+.result mark{color:var(--text)}
+.more{min-height:44px;margin-top:1rem;padding:.4rem 1.5rem;border:1px solid var(--line-strong);border-radius:6px;background:none;cursor:pointer}
+.more:hover{border-color:var(--accent)}
+.empty{margin:0;color:var(--muted)}
+
+.footer{display:flex;flex-wrap:wrap;gap:.5rem 2rem;padding:1.5rem 1.25rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.footer a{color:inherit;text-decoration:none}
+.footer a:hover{color:var(--accent);text-decoration:underline}
+.footer p{flex-basis:100%;margin:0}
+
+@media (max-width:80rem){
+  .shell--docs main{grid-template-columns:minmax(0,48rem)}
+  .toc--side{display:none}.toc--inline{display:block}
+}
+@media (max-width:60rem){
+  .topbar{gap:.5rem;padding:0 .75rem}
+  .docs .topbar .menu{display:inline-grid}
+  .shell--docs{display:block}
+  .shell--docs main{padding-inline:1.25rem}
+  .shell--docs .drawer{position:fixed;inset:0 auto 0 0;z-index:20;align-self:stretch;width:min(20rem,86vw);height:auto;max-height:100dvh;padding:.5rem 1rem 3rem;background:var(--bg);visibility:hidden;transform:translateX(-100%);transition:transform .2s,visibility .2s}
+  .drawer-open .shell--docs .drawer{visibility:visible;transform:none;transition:transform .2s}
+  .drawer__bar{display:flex;justify-content:flex-end}
+  .drawer-open .backdrop{position:fixed;inset:0;z-index:15;display:block;background:rgb(0 0 0/.5)}
+  .drawer-open{overflow:hidden}
+}
+@media (max-width:40rem){
+  .brand span{display:none}
+  .searchbox{flex:1;width:auto}
+  .searchbox input{padding-right:.5rem;font-size:1rem}
+  .searchbox kbd{display:none}
+  .langbtn{width:5.2rem}
+  .cats{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .tasks td:first-child{min-width:10em}
+  .pager{grid-template-columns:1fr}.pager__next{grid-column:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.topbar,.drawer,.toc,.pager,.footer,.code__copy{display:none!important}.shell--docs,.shell--docs main{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip"></a>
+<header class="topbar">
+  <button class="iconbtn menu" id="menu" type="button" aria-controls="drawer" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" id="brand" href="#" aria-label="UEFN Knowledge"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2b6e53"/><path d="M8 9h9M8 14h6M8 19h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="18.5" r="4.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="m23 22 3 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>UEFN Knowledge</span></a>
+  <label class="searchbox">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"/></svg>
+    <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder=" "><kbd>/</kbd>
+  </label>
+  <button class="langbtn" id="lang" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
+</header>
+<div class="shell--wide" id="shell">
+  <nav class="drawer" id="drawer">
+    <div class="drawer__bar"><button class="iconbtn" id="closeMenu" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="tree" id="tree"></div>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div class="backdrop" id="backdrop"></div>
+<footer class="footer" id="footer"></footer>
+<script src="search-index.js"></script>
+<script>
+"use strict";
+const REPO = "https://github.com/GorosukeSan/uefn-knowledge";
+const ROOT_DOCS = new Set(["README.md","README.ja.md","AGENTS.md","CONVENTIONS.md","CONVENTIONS.ja.md","CHANGELOG.md","LICENSE"]);
+const UI = {
+  ja:{ph:"エラー番号・API・症状で探す",lead:"UEFN と Verse で「何が起きるか・なぜか・どう直すか」を引けるノートです。",
+      notes:"ノウハウ",api:"Verse リファレンス",ue6:"UE6（開発版）",tasks:"困りごとから探す",toc:"このページの内容",chapters:"目次",menu:"目次を開く",close:"目次を閉じる",skip:"本文へ移動",
+      result:"検索結果",allCat:"すべての分類",count:n=>`${n} ページ`,found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,
+      none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",other:"English",
+      loading:"読み込んでいます…",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
+      missing:"まだ公開されていないページ",prev:"前のページ",next:"次のページ",rest:"そのほか",overview:"概要",
+      copy:"コピー",copied:"コピー済み",failed:"失敗",source:"このページの Markdown",library:"完成したコードを見る（Verse Library）",noPage:"ページが見つかりません。",
+      fetchFail:"このページを読み込めませんでした。ファイルを直接開いているときは、zip 版（API ページの .js 入り）を使うか、<code>python -m http.server</code> で開いてください。",
+      conv:"確かさの印の意味",unofficial:"非公式のノートです。Epic Games とは関係がなく、承認も受けていません。"},
+  en:{ph:"Search by error number, API or symptom",lead:"Notes on what happens in UEFN and Verse, why it happens, and how to fix it.",
+      notes:"Know-how",api:"Verse reference",ue6:"UE6 (development branch)",tasks:"Start from your problem",toc:"On this page",chapters:"Contents",menu:"Open contents",close:"Close contents",skip:"Skip to content",
+      result:"Search results",allCat:"All categories",count:n=>`${n} pages`,found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,
+      none:"No results. Try fewer or different words.",more:"Show more",other:"日本語",
+      loading:"Loading…",noIndex:"search-index.js is missing. Run tools/build_index.py.",
+      missing:"Not published yet",prev:"Previous",next:"Next",rest:"More",overview:"Overview",
+      copy:"Copy",copied:"Copied",failed:"Failed",source:"Markdown of this page",library:"See finished code (Verse Library)",noPage:"Page not found.",
+      fetchFail:"This page could not be loaded. When opening the file directly from disk, use the zip edition (which includes .js copies of the API pages) or serve the folder with <code>python -m http.server</code>.",
+      conv:"What the confidence markers mean",unofficial:"Unofficial notes, not affiliated with or endorsed by Epic Games."},
+};
+const BOOKS = [
+  {id:"uefn/01_VerseLanguage",home:"_Index.md",cover:"#1f5fae",ja:["Verse 言語","失敗と巻き戻し、エフェクト指定子、並行処理、イベント、永続化、型の設計、エラー番号。"],en:["Verse language","Failure and rollback, effect specifiers, concurrency, events, persistence, type design, error codes."]},
+  {id:"uefn/02_SceneGraphDesign",home:"_Index.md",cover:"#2b6e53",ja:["Scene Graph の設計","entity と component の組み方、ライフサイクル、イベントの届け方、実行時の生成。"],en:["Scene Graph design","Structuring entities and components, lifecycle, event routing, runtime spawning."]},
+  {id:"uefn/03_UI_Presentation",home:"_Index.md",cover:"#8a3b52",ja:["UI と演出","UMG、Verse だけの UI、入力、カメラ、アニメーション、音、VFX。"],en:["UI and presentation","UMG, Verse-only UI, input, cameras, animation, audio, VFX."]},
+  {id:"uefn/04_Gameplay_Platform",home:"_Index.md",cover:"#5a4a9c",ja:["ゲームプレイ","プレイヤーとラウンド、体力、アイテム、仕掛け、NPC、セーブ、公開。"],en:["Gameplay and platform","Players and rounds, health, items, devices, NPCs, saving, publishing."]},
+  {id:"uefn/05_Tooling_AIWorkflow",home:"_Index.md",cover:"#8a5a1c",ja:["ツールと AI","UEFN の MCP、Python での自動化、ビルドと保存の手順、AI との進め方。"],en:["Tools and AI","UEFN MCP, Python automation, build and save procedures, working with AI."]},
+  {id:"uefn/06_Samples",home:"_Index.md",cover:"#3c6a8f",ja:["サンプル集","コピーして使える Verse。ジャンプ台、コイン、ショップ、ウェーブ、投票、HUD など。"],en:["Samples","Verse you can copy: jump pads, coins, shops, waves, votes, HUDs and more."]},
+  {id:"verse-language",home:"_Index.md",cover:"#1d6b7c",ja:["Verse の文法","型・構文・指定子を 1 つずつ。書き方、決まり、サンプル、よくある間違い。"],en:["Verse language items","Types, syntax and specifiers one by one: how to write them, rules, samples, common mistakes."]},
+  {id:"ue6/SceneGraph",home:"_Index.md",cover:"#7a3f86",ja:["UE6: Scene Graph","UE6 開発版の entity・component・prefab・当たり判定と、UEFN との違い。"],en:["UE6: Scene Graph","Entities, components, prefabs and collision in the UE6 development branch, and how UEFN differs."]},
+  {id:"ue6/Features",home:"_Index.md",cover:"#5b661e",ja:["UE6: UEFN と共通の機能","PCG と Dataflow の使い方と仕組み。"],en:["UE6: features shared with UEFN","How to use PCG and Dataflow, and how they work."]},
+  {id:"ue6/Plugins",home:"_Index.md",cover:"#46607a",ja:["UE6: プラグイン","GAS、Mass、StateTree、Niagara、Mover、Iris など。"],en:["UE6: plugins","GAS, Mass, StateTree, Niagara, Mover, Iris and more."]},
+  {id:"verse-api/Verse",home:"README.md",cover:"#1d6b7c",ja:["/Verse.org","言語の土台と Scene Graph の型・関数。1 つにつき 1 ページ。"],en:["/Verse.org","Core language and Scene Graph types and functions, one page each."]},
+  {id:"verse-api/Fortnite",home:"README.md",cover:"#a0432c",ja:["/Fortnite.com","仕掛け、キャラクター、チーム、UI など Fortnite の型・関数。"],en:["/Fortnite.com","Devices, characters, teams, UI and other Fortnite types and functions."]},
+  {id:"verse-api/UnrealEngine",home:"README.md",cover:"#474f5e",ja:["/UnrealEngine.com","画面の部品、座標の計算、診断などの型・関数。"],en:["/UnrealEngine.com","Widgets, spatial math, diagnostics and related types and functions."]},
+];
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const bare = s => s.replace(/`/g,"");
+const ARROW = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+// Two kinds of addresses. The hosted site (window.SITE = "/", set by tools/build_site.py) has one real URL per page,
+// /ja/uefn/.../Page, so pages can be shared and found by search engines. Opened from disk: #p=page&h=heading.
+const SITE = window.SITE || "";
+const pagePath = p => p.replace(/(^|\/)_Index\.md$/,"$1").replace(/(\/[^/]+\/)README\.md$/,"$1").replace(/\.md$/,"");
+const url = (p,h) => SITE ? SITE + pagePath(p) + (h ? "#" + encodeURIComponent(slug(h)) : "") : "#p=" + encodeURIComponent(p) + (h ? "&h=" + encodeURIComponent(h) : "");
+const homeUrl = () => SITE ? (lang === "en" ? "/en/" : "/") : "#";
+function docAt(pathname){          // address -> page path ("" for a top page)
+  let s; try { s = decodeURIComponent(pathname).replace(/^\//,"").replace(/\.html$/,""); } catch (e) { return pathname; }
+  if (["","index","search","en/","ja/"].includes(s)) return "";
+  if (!s.endsWith("/")) return s + ".md";
+  return s + (/\/verse-api\//.test(s) ? "README.md" : "_Index.md");
+}
+
+// ---------- normalisation: NFKC, lower case, katakana -> hiragana, long vowel mark kept
+function norm(s){
+  return s.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+function plain(md){
+  return md.replace(/```[^\n]*\n/g,"\n").replace(/```/g,"").replace(/^#+\s*/gm,"").replace(/^>\s?/gm,"")
+           .replace(/\[([^\]]*)\]\([^)]*\)/g,"$1").replace(/[*_`|]/g," ").replace(/[ \t]+/g," ");
+}
+function bigrams(s){
+  const out = new Set(); const t = s.replace(/\s+/g," ");
+  for (let i = 0; i < t.length - 1; i++){ const b = t.substr(i,2); if (b.trim().length === 2) out.add(b); }
+  return out;
+}
+function lev(a,b,max){
+  if (Math.abs(a.length-b.length) > max) return max+1;
+  let prev = Array.from({length:b.length+1},(_,i)=>i);
+  for (let i = 1; i <= a.length; i++){
+    const cur = [i]; let best = i;
+    for (let j = 1; j <= b.length; j++){
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+      if (cur[j] < best) best = cur[j];
+    }
+    if (best > max) return max+1;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+
+// ---------- pages. The API index is large and arrives after the first paint.
+const PAGES = [], DOCS = [], BY_PATH = new Map(), VOCAB = new Map();   // VOCAB: ascii word -> Set(doc index)
+let vocabDone = 0, apiReady = false, searchReady = !SITE;
+const lazy = (d, name, make) => Object.defineProperty(d, name, {configurable:true, get(){ const v = make(); Object.defineProperty(d, name, {value:v}); return v; }});
+function addPages(list){
+  for (const p of list || []){
+    p.md = p.lines ? p.lines.join("\n") : null;      // API pages carry only a short text and are fetched when opened
+    const i = PAGES.length, raw = plain(p.md ?? p.text ?? "");
+    const d = {i, p, raw, title:norm(p.title), summary:norm(p.summary || ""), heads:norm((p.headings || []).join(" \n ")), body:norm(raw)};
+    lazy(d,"bTitle",()=>bigrams(d.title)); lazy(d,"bHeads",()=>bigrams(d.heads));
+    lazy(d,"bSummary",()=>bigrams(d.summary)); lazy(d,"bBody",()=>bigrams(d.body));
+    PAGES.push(p); DOCS.push(d); BY_PATH.set(p.path, i);
+  }
+}
+function fillVocab(){
+  for (; vocabDone < DOCS.length; vocabDone++){
+    const d = DOCS[vocabDone];
+    for (const w of (d.title+" "+d.heads+" "+d.summary+" "+d.body).match(/[a-z][a-z0-9_]{2,}/g) || []){
+      if (!VOCAB.has(w)) VOCAB.set(w,new Set()); VOCAB.get(w).add(d.i);
+    }
+  }
+}
+
+// The hosted site starts with titles only (nav-ja.js); the texts for searching come when the search box is used.
+let searchLoad = null;
+function loadSearch(){
+  return searchLoad ||= new Promise(done => {
+    const s = document.createElement("script"); s.src = document.documentElement.dataset.search;
+    s.onload = () => { PAGES.length = DOCS.length = vocabDone = 0; BY_PATH.clear(); VOCAB.clear(); addPages(window.SEARCH_INDEX.pages); searchReady = true; done(true); };
+    s.onerror = () => { searchLoad = null; s.remove(); done(false); };
+    document.head.append(s);
+  });
+}
+
+// ---------- search
+function countOcc(hay, n){ let c = 0, k = 0; while ((k = hay.indexOf(n,k)) !== -1 && c < 6){ c++; k += n.length; } return c; }
+function scoreTerm(d, t, fuzzyWords){
+  let s = 0;
+  if (d.title.includes(t)) s += 10;
+  if (d.title === t || d.title.endsWith("." + t)) s += 15;   // an API page named exactly after the term
+  if (d.heads.includes(t)) s += 6;
+  if (d.summary.includes(t)) s += 5;
+  const c = countOcc(d.body, t); if (c) s += 1 + c*0.4;
+  if (s) return {s, fuzzy:false};
+  // fuzzy 1: bigram coverage (works for Japanese and for typos inside long words)
+  // (only for terms with non-ASCII characters: numbers and ASCII words use edit distance below)
+  const bg = /[^\x00-\x7f]/.test(t) ? bigrams(t) : new Set();
+  if (bg.size >= 2){
+    const cover = set => { let n = 0; bg.forEach(b => { if (set.has(b)) n++; }); return n / bg.size; };
+    const f = Math.max(cover(d.bTitle)*6, cover(d.bHeads)*4, cover(d.bSummary)*3, cover(d.bBody)*1.5);
+    const need = bg.size >= 4 ? 0.7 : 0.99;
+    const best = Math.max(cover(d.bTitle), cover(d.bHeads), cover(d.bSummary), cover(d.bBody));
+    if (best >= need) s = f*0.6;
+  }
+  // fuzzy 2: words of the vocabulary within a small edit distance, scored like exact matches
+  if (fuzzyWords) for (const w of fuzzyWords){
+    if (!VOCAB.get(w).has(d.i)) continue;
+    const r = scoreTerm(d, w, null);
+    if (r) s = Math.max(s, r.s*0.7);
+  }
+  return s ? {s, fuzzy:true} : null;
+}
+function fuzzyVocab(t){
+  if (!/^[a-z][a-z0-9_]{3,}$/.test(t)) return null;
+  fillVocab();
+  const max = t.length <= 6 ? 1 : 2, words = [];
+  for (const w of VOCAB.keys()){ if (w !== t && lev(t,w,max) <= max) words.push(w); }
+  return words;
+}
+function search(q){
+  const terms = norm(q).split(/[\s　]+/).filter(Boolean);
+  if (!terms.length) return null;
+  const fv = terms.map(fuzzyVocab);
+  const res = [];
+  for (const d of DOCS){
+    if (!visible(d.p)) continue;
+    let total = 0, matched = 0, fuzzy = false;
+    terms.forEach((t,k) => { const r = scoreTerm(d,t,fv[k]); if (r){ total += r.s; matched++; fuzzy ||= r.fuzzy; } });
+    if (!matched) continue;
+    if (d.p.index) total *= 0.6;              // tables of contents rank below topic pages
+    res.push({d, score: total * (matched === terms.length ? 1 : 0.25*matched/terms.length), all: matched === terms.length, fuzzy});
+  }
+  const full = res.filter(r=>r.all);
+  const out = (full.length >= 3 ? full : res).sort((a,b)=>b.score-a.score);
+  return {terms, hits: out.slice(0,200), fuzzy: out.some(r=>r.fuzzy)};
+}
+
+
+// ---------- state
+let lang = SITE ? document.documentElement.lang : (() => { let v = null; try { v = localStorage.getItem("ks.lang"); } catch (e) {}
+  return v === "ja" || v === "en" ? v : (navigator.language.startsWith("ja") ? "ja" : "en"); })();
+let cat = "", view = "", current = null, selected = -1, lastY = 0, routed = null;
+let first404 = null, first = true;                                    // the first page after loading
+const scrolls = new Map();
+const bookOf = p => BOOKS.find(b => p.path.startsWith(p.lang + "/" + b.id + "/"));
+const bookName = b => b[lang][0];
+function visible(p){ return p.lang === lang && (!cat || bookOf(p)?.id === cat); }
+function applyLang(){
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  $("#q").placeholder = t.ph; $("#q").setAttribute("aria-label", t.ph);
+  $("#lang span").textContent = t.other; $("#lang").lang = lang === "ja" ? "en" : "ja";
+  $("#menu").setAttribute("aria-label", t.menu); $("#closeMenu").setAttribute("aria-label", t.close);
+  $("#drawer").setAttribute("aria-label", t.chapters); $("#skip").textContent = t.skip;
+  $("#brand").href = homeUrl();
+  $("#footer").innerHTML = `<a href="https://learn.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Juku</a><a href="https://library.gorosuke.net/${lang}/">Verse Library</a><a href="${REPO}">GitHub</a>
+    <a href="${REPO}/blob/main/${lang === "ja" ? "CONVENTIONS.ja.md" : "CONVENTIONS.md"}">${t.conv}</a><p>${t.unofficial}</p>`;
+}
+function setLang(l){ lang = l; try { localStorage.setItem("ks.lang", l); } catch (e) {} applyLang(); }
+function setView(name){
+  view = name;
+  document.documentElement.classList.toggle("docs", name === "doc");
+  $("#shell").className = name === "doc" ? "shell--docs" : "shell--wide";
+  setDrawer(false);
+}
+
+// ---------- top page
+function renderHome(){
+  setView("home"); current = null; document.title = "UEFN Knowledge"; $("#main").innerHTML = homeHtml();
+}
+function homeHtml(){
+  const t = UI[lang], counts = new Map();
+  PAGES.forEach(p => { if (p.lang === lang && !p.index){ const k = bookOf(p)?.id; counts.set(k, (counts.get(k) || 0) + 1); } });
+  const top = BY_PATH.get(lang + "/README.md");
+  const table = top === undefined ? "" : (md2html(PAGES[top].md, PAGES[top].path).match(/<div class="table">[\s\S]*?<\/div>/) || [""])[0];
+  return `<div class="intro"><h1>UEFN Knowledge</h1><p>${t.lead}</p></div>
+    ${[[["uefn/"], t.notes], [["verse-"], t.api], [["ue6/"], t.ue6]].map(([head, name]) => `<h2 class="section">${name}</h2><ul class="cats">${BOOKS.filter(b => b.id.startsWith(head[0])).map(b => `<li><a class="cat" style="--cover:${b.cover}" href="${url(lang + "/" + b.id + "/" + b.home)}">
+      <span class="cat__title">${esc(b[lang][0])}</span><span class="cat__count">${counts.has(b.id) ? t.count(counts.get(b.id)) : ""}</span>
+      <span class="cat__note">${esc(b[lang][1])}</span></a></li>`).join("")}</ul>`).join("")}
+    ${table ? `<h2 class="section">${t.tasks}</h2><div class="tasks">${table}</div>` : ""}`;
+}
+
+// ---------- search results
+function snippet(d, terms){
+  const low = norm(d.raw); let at = -1, len = 0;
+  for (const t of terms){ const k = low.indexOf(t); if (k !== -1 && (at === -1 || k < at)){ at = k; len = t.length; } }
+  if (at === -1) return esc(d.p.summary || d.raw.slice(0,160));
+  const from = Math.max(0, at-50), text = d.raw.slice(from, at+len+110).replace(/\s+/g," ");
+  return (from ? "…" : "") + highlight(text, terms);
+}
+function highlight(text, terms){
+  const low = norm(text); const marks = [];
+  for (const t of terms){ let k = 0; while ((k = low.indexOf(t,k)) !== -1){ marks.push([k,k+t.length]); k += t.length; } }
+  marks.sort((a,b)=>a[0]-b[0]); let out = "", pos = 0;
+  for (const [a,b] of marks){ if (a < pos) continue; out += esc(text.slice(pos,a)) + "<mark>" + esc(text.slice(a,b)) + "</mark>"; pos = b; }
+  return out + esc(text.slice(pos));
+}
+
+let shown = 30, found = null;
+function renderSearch(q){
+  setView("search"); current = null; selected = -1;
+  const t = UI[lang]; document.title = q + " | UEFN Knowledge";
+  if (!searchReady){ loadSearch().then(ok => { if (ok) route(); else if (view === "search") $(".status").textContent = t.failed; }); found = null; } else found = search(q);
+  $("#main").innerHTML = `<div class="searchhead"><h1>${t.result}</h1><select id="cat" aria-label="${t.allCat}"><option value="">${t.allCat}</option>
+    ${BOOKS.map(b => `<option value="${b.id}">${esc(bookName(b))}</option>`).join("")}</select></div>
+    <p class="status" role="status">${apiReady && searchReady ? (found && found.hits.length ? t.found(found.hits.length, found.fuzzy) : t.none) : t.loading}</p><div id="list"></div>`;
+  $("#cat").value = cat;
+  $("#cat").onchange = e => { cat = e.target.value; shown = 30; renderSearch(q); $("#cat").focus(); };
+  renderHits(q);
+}
+function renderHits(q){
+  if (!found) return;
+  const t = UI[lang];
+  $("#list").innerHTML = found.hits.slice(0, shown).map(h => { const p = h.d.p, b = bookOf(p);
+    return `<a class="result" href="${SITE ? url(p.path) + "#q=" + encodeURIComponent(q) : "#q=" + encodeURIComponent(q) + "&p=" + encodeURIComponent(p.path)}"><p class="where">${esc(b ? bookName(b) : t.overview)}</p>
+      <h2>${highlight(bare(p.title), found.terms)}</h2><p>${snippet(h.d, found.terms)}</p></a>`; }).join("")
+    + (found.hits.length > shown ? `<button class="more" id="more" type="button">${t.more}</button>` : "");
+  const more = $("#more");
+  if (more) more.onclick = () => { const at = shown; shown += 30; renderHits(q); document.querySelectorAll(".result")[at]?.focus({preventScroll:true}); };
+}
+
+// ---------- contents tree
+const short = p => { const s = bare(p.title).replace(/\s*[（(].*$/,""); return s || bare(p.title); };
+function chapters(b){
+  // know-how: the sections of _Index.md. API: one group per type
+  const base = lang + "/" + b.id + "/", out = [], used = new Set();
+  if (b.home === "_Index.md"){
+    const idx = PAGES[BY_PATH.get(base + b.home)];
+    for (const l of idx ? idx.md.split("\n") : []){
+      const h = l.match(/^##\s+(.+)$/); if (h){ out.push({name:bare(h[1]), pages:[]}); continue; }
+      const m = l.match(/^\s*(?:[-*]|\|)\s*\[[^\]]*\]\(([^)#\s]+\.md)\)/); if (!m || !out.length) continue;
+      const i = BY_PATH.get(resolve(base + b.home, m[1]));
+      if (i !== undefined && !used.has(i) && PAGES[i].path.startsWith(base)){ used.add(i); out[out.length-1].pages.push(PAGES[i]); }
+    }
+    const rest = PAGES.filter((p,i) => p.path.startsWith(base) && !p.index && !used.has(i));
+    if (rest.length) out.push({name:UI[lang].rest, pages:rest});
+    return out.filter(c => c.pages.length);
+  }
+  const groups = new Map();
+  for (const p of PAGES){
+    if (!p.path.startsWith(base) || p.path === base + b.home) continue;
+    const key = p.path.slice(base.length).split("/").slice(0,-1).join("/") || p.path;
+    if (!groups.has(key)) groups.set(key, {name:key.split("/").pop().replace(/\.md$/,""), pages:[]});
+    groups.get(key).pages[p.path.endsWith("/README.md") ? "unshift" : "push"](p);
+  }
+  return [...groups.values()].sort((a,b) => a.name.toLowerCase() < b.name.toLowerCase() ? -1 : 1);
+}
+function renderTree(b, path){
+  if (!b){ $("#tree").innerHTML = `<ol>${BOOKS.map(k => `<li><a href="${url(lang + "/" + k.id + "/" + k.home)}">${esc(bookName(k))}</a></li>`).join("")}</ol>`; return []; }
+  const home = lang + "/" + b.id + "/" + b.home, list = chapters(b);
+  const item = (p, c) => { const name = p.path.endsWith("/README.md") ? UI[lang].overview : short(p).startsWith(c.name + ".") ? short(p).slice(c.name.length + 1) : short(p);
+    return `<li><a href="${url(p.path)}"${p.path === path ? ' aria-current="page"' : ""}>${esc(name)}</a></li>`; };
+  $("#tree").innerHTML = `<p class="tree__top"><a href="${url(home)}"${home === path ? ' aria-current="page"' : ""}>${esc(bookName(b))}</a></p><ol>` + list.map(c => {
+    const here = c.pages.some(p => p.path === path);
+    if (c.pages.length === 1 && b.home !== "_Index.md") return `<li><a href="${url(c.pages[0].path)}"${here ? ' aria-current="page"' : ""}>${esc(c.name)}</a></li>`;
+    return `<li><details${here || b.home === "_Index.md" ? " open" : ""}><summary>${esc(c.name)}${ARROW}</summary><ol>${c.pages.map(p => item(p, c)).join("")}</ol></details></li>`;
+  }).join("") + "</ol>";
+  return list;
+}
+function showCurrent(){
+  const box = $("#drawer"), a = box.querySelector("[aria-current]"); if (!a) return;
+  const o = box.getBoundingClientRect(), r = a.getBoundingClientRect();
+  if (r.top < o.top || r.bottom > o.bottom) box.scrollTop += r.top - o.top - o.height / 3;
+}
+const narrow = matchMedia("(max-width: 60rem)");
+function setDrawer(open){
+  const was = document.documentElement.classList.contains("drawer-open");
+  document.documentElement.classList.toggle("drawer-open", open);
+  $("#menu").setAttribute("aria-expanded", String(open)); $("#drawer").inert = narrow.matches && !open;
+  if (open){ showCurrent(); $("#closeMenu").focus(); } else if (was && view === "doc") $("#menu").focus();
+}
+
+// ---------- small Markdown renderer (headings, lists, tables, code, quotes, links)
+function inline(s, base){
+  const codes = [];
+  s = s.replace(/`([^`]+)`/g, (_,c)=>{ codes.push(c); return "\u0000"+(codes.length-1)+"\u0000"; });
+  const imgs = [];
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_,alt,src)=>{ imgs.push(image(esc(alt),src,base)); return "\u0001"+(imgs.length-1)+"\u0001"; });
+  s = esc(s)
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g,"$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,(_,txt,href)=>link(txt,href,base));
+  return s.replace(/\u0000(\d+)\u0000/g,(_,n)=>"<code>"+esc(codes[+n])+"</code>").replace(/\u0001(\d+)\u0001/g,(_,n)=>imgs[+n]);
+}
+function resolve(base, href){
+  const parts = base.split("/"); parts.pop();
+  for (const seg of href.split("/")){ if (seg === "..") parts.pop(); else if (seg !== ".") parts.push(seg); }
+  return parts.join("/");
+}
+// 画像はサイトの根元から解決する（ページは knowledge/ の下、画像は assets/ の下）
+function image(alt, src, base){
+  src = src.replace(/&amp;/g,"&");
+  const url = /^https?:/.test(src) ? src : SITE + resolve("knowledge/" + base, src);
+  return `<a href="${esc(url)}" target="_blank" rel="noopener"><img class="shot" src="${esc(url)}" alt="${alt}" title="${alt}" loading="lazy"></a>`;
+}
+function link(txt, href, base){
+  href = href.replace(/&amp;/g,"&");
+  if (/^https?:/.test(href)) return `<a href="${esc(href)}" target="_blank" rel="noopener">${txt}</a>`;
+  const [file, frag] = href.split("#"); const target = file ? resolve(base, file) : base;
+  if (BY_PATH.has(target)) return `<a href="${url(target, frag)}">${txt}</a>`;
+  if (ROOT_DOCS.has(target)) return `<a href="${REPO}/blob/main/${target}" target="_blank" rel="noopener">${txt}</a>`;
+  return `<a class="missing" title="${esc(UI[lang].missing)}">${txt}</a>`;
+}
+function slug(s){ return norm(s).replace(/[^\p{L}\p{N}\s_-]/gu,"").trim().replace(/\s+/g,"-"); }
+// verse-color:begin
+const VERSE_COLORS = {
+  comment: "#77b06b", string: "#c09077", escape: "#b89047", number: "#c2ddb4", unit: "#92a788",
+  keyword: "#569cd6", operator: "#77afaf", mark: "#8499b7", define: "#e5c2ff", name: "#b9d6ff", invalid: "#f44747",
+};
+// class names in the HTML: v-c, v-s, ...
+const VERSE_CLASS = {comment:"c", string:"s", escape:"e", number:"n", unit:"u", keyword:"k", operator:"o", mark:"m", define:"f", name:"v", invalid:"x"};
+const verseTokens = (() => {
+  const CLOSE = {"(":")", "[":"]", "{":"}"};
+  const re = s => new RegExp(s, "y");
+  const AFTER = /(?:^|[({[\-&;,+*/|<=>.]|:\)|(?:^|\W)(?:var|ref|alias|live|in|is|do|then|until|else|of|at|return|yield|break|continue)|\W(?:over|while|upon|next|where))$/;
+  const AFTER_VAR = /(?:^|\W)(?:var|ref|alias|live)$/;
+  const IDENT = re("[A-Za-z_]\\w*(?:'(?:(?!<#|#>|[\\\\{}\"'])[ -~])*')?"), LABEL = "/\\w[\\w\\-.]*(?:@\\w[\\w\\-.]*)?",
+    PATH = re(LABEL + "(?:/(?:\\(" + LABEL + "(?:/[A-Za-z_]\\w*)*:\\))?[A-Za-z_]\\w*)*"),
+    NUMBER = re("0x[0-9A-Fa-f]+|(?!0o|0u)\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?"), UNIT = re("%|[A-Za-z_]\\w*"),
+    CHAR = re("'(?:.|$)(?:'(?!')|$)|0[ou][0-9A-Fa-f]+"), CHAR_ESCAPE = re("'(\\\\(?:<(?!#)|[rnt'\"\\\\{}#<>&~]))'"), ESCAPE = re("\\\\(?:<(?!#)|[rnt'\"\\\\{}#<>&~]|$)"),
+    TEXT = re("[\\-\\[\\]&`~!@#$%^*()+=|:;',.?/A-Za-z0-9_ ]+"),
+    LOGIC = re("(?:and|or|not)\\b"), BLOCK = re("(?:with|do|until|catch|then|else|of|at|is)\\b"), LEAVE = re("(?:return|yield|break|continue)\\b"),
+    CLAUSE = re("(?:over|when|where|while|next)\\b"), SETTER = re("(?:var|set|ref|alias|live)\\b"),
+    TYPE_END = re("=>|[:@,;)\\]}]|(?:over|when|where|while|next|in|is|with|do|until|catch|then|else|of|at)\\b");
+  const OPERATOR = re("\\.\\.|=>|[+\\-*/]=|->|<>|<=|>=|=(?!=)|[|+\\-*/<>]"), INVALID = re("#>|\\.\\d+|!=|==|[`~$)}\\]\\\\]");
+  const at = (r, s, i) => { r.lastIndex = i; const m = r.exec(s); return m ? m[0] : ""; };
+
+  // ---- how far a run of specifiers, arguments and spaces reaches, starting at i
+  const blockComment = (s, i) => { let n = 0; for (; i < s.length; i++) { if (s.startsWith("<#", i)) { n++; i++; } else if (s.startsWith("#>", i)) { i++; if (!--n) return i + 1; } } return -1; };
+  function quoted(s, i) {
+    const q = s[i];
+    for (i++; i < s.length; i++) {
+      if (s[i] === q) return i + 1;
+      if (s[i] === "\\") i++;
+      else if (q === '"' && s[i] === "{") { const e = run(s, i + 1, SUFFIX, ""); if (s[e] !== "}") return -1; i = e; }
+    }
+    return -1;
+  }
+  const SUFFIX = {word: null, plain: /[\s^?]/, angle: /\w/, inner: /[\w\-&^.%+*/,;>:@=!|?]/};
+  const SPEC = {word: re("(?!(?:and|or|not|where|in|is|of|at)\\W)[A-Za-z_]\\w*|[0-9/][\\w.@]+"), plain: /[\s^&?]/, angle: null, inner: /[-&^.%+*/,;>:@=!|?]/};
+  function run(s, i, rule, extra) {
+    while (i < s.length) {
+      const c = s[i]; let e = -1, t;
+      if (s.startsWith("<#", i)) e = blockComment(s, i);
+      else if (rule.plain.test(c)) e = i + 1;
+      else if (rule.word && (t = at(rule.word, s, i))) e = i + t.length;
+      else if (!rule.word && (t = at(LINK, s, i))) e = i + t.length;
+      else if (c === "'" || c === '"') e = quoted(s, i);
+      else if (c === "<") { const b = run(s, i + 1, rule, rule.angle ? "angle" : ""); if (s[b] === ">") e = b + 1; }
+      else if (CLOSE[c]) { const b = run(s, i + 1, rule, "inner"); if (b < s.length && ")]}".includes(s[b])) e = b + 1; }
+      if (e < 0 && extra && rule[extra].test(c)) e = i + 1;
+      if (e < 0 && extra === "inner" && c === "<" && i + 1 < s.length && s[i + 1] !== "#") e = i + 2;
+      if (e < 0) return i;
+      i = e;
+    }
+    return i;
+  }
+  const LINK = re("(?:&|->)\\s*[A-Za-z_]\\w*|->");
+
+  /** Splits the source into [kind, text]. kind is "" for plain text. Joining every text gives the source back */
+  return src => {
+    const out = [];
+    const put = (kind, text) => { const last = out[out.length - 1]; if (last && last[0] === kind) last[1] += text; else if (text) out.push([kind, text]); };
+    const stack = [{mode:"code", close:""}];      // code | type (after a colon) | string | comment
+    let deep = -1;                                // indent of a <#> comment
+    src.split("\n").forEach((s, n) => {
+      if (n) put("", "\n");
+      if (deep >= 0) {
+        if (!s.trim()) { put("", s); return; }
+        if (s.length - s.trimStart().length > deep) { put("comment", s); return; }
+        deep = -1;
+      }
+      let i = 0, left = -1;                       // left: where a type part has just ended
+      const take = (kind, t) => { put(kind, t); i += t.length; };
+      while (i < s.length) {
+        const top = stack[stack.length - 1], c = s[i]; let t;
+        if (top.mode === "comment") {
+          if (s.startsWith("<#", i) && s[i + 2] !== ">") { stack.push({mode:"comment"}); take("comment", "<#"); }
+          else if (s.startsWith("#>", i) && s[i - 1] !== "<") { stack.pop(); take("comment", "#>"); }
+          else take("comment", c);
+          continue;
+        }
+        if (s.startsWith("<#>", i)) { deep = Math.floor((s.length - s.trimStart().length) / 4) * 4; take("comment", s.slice(i)); break; }
+        if (s.startsWith("<#", i)) { stack.push({mode:"comment"}); take("comment", "<#"); continue; }
+        if (top.mode === "string") {
+          if (c === '"') { take("string", c); stack.pop(); }
+          else if (c === "{") { take("escape", c); stack.push({mode:"code", close:"}", kind:"escape"}); }
+          else if ((t = at(ESCAPE, s, i))) take("escape", t);
+          else if ((t = at(TEXT, s, i))) { const cut = t.search(/.<#/); take("string", cut < 0 ? t : t.slice(0, cut + 1)); }
+          else take("", c);
+          continue;
+        }
+        if (/\s/.test(c)) { take("", c); continue; }
+
+        const before = s.slice(0, i).replace(/[\s^?]+$/, ""), type = top.mode === "type", fresh = !/\w/.test(c) || !/\w/.test(s[i - 1] || "");
+        if (type) {
+          if (c === "=" && s[i + 1] !== ">") { stack.pop(); take("mark", c); continue; }
+          if (/[+\-*/]/.test(c) && s[i + 1] === "=") { stack.pop(); take("mark", c + "="); continue; }
+          if (fresh && at(TYPE_END, s, i)) { stack.pop(); left = i; continue; }
+          if ((t = at(SETTER, s, i))) { take("mark", t); continue; }
+        } else if (c === top.close) { stack.pop(); take(top.kind || "", c); continue; }
+
+        if ((t = at(LOGIC, s, i))) { take("operator", t); continue; }
+        if (/[:.]/.test(c) && /^\s*(?:#|$)/.test(s.slice(i + 1))) { take("mark", c); continue; }
+        if ((c === "." && /\s/.test(s[i + 1])) || c === "@" || c === "&") { take("mark", c); continue; }
+        if ((t = at(BLOCK, s, i))) { take("mark", t); continue; }
+        if (!type) {
+          if ((t = at(LEAVE, s, i))) { take("keyword", t); continue; }
+          if ((left === i ? /(?:\w\s|[)\]}])$/ : /(?:\w\s+|[)\]}]\s*)$/).test(s.slice(0, i)) && (t = at(CLAUSE, s, i))) { take("mark", t); continue; }
+        }
+        const word = at(IDENT, s, i);
+        if (word) {
+          const e = run(s, i + word.length, SUFFIX, "");
+          if ((AFTER.test(before) && /^(?::|in\W|is\W)\s*(?![)#\s]|$)/.test(s.slice(e))) || (AFTER_VAR.test(before) && s[e] === "=")) { take("define", word); continue; }
+        }
+        if (!type) {
+          if (c === ":" && s[i + 1] !== ")") { take("mark", c); stack.push({mode:"type"}); continue; }
+          if ((t = at(SETTER, s, i)) || /^in\b/.test(s.slice(i))) {
+            if (!/^\w+\s*(?:#|$)/.test(s.slice(i))) stack.push({mode:"type"});
+            if (!t) take("mark", "in"); else take("mark", t);
+            continue;
+          }
+        }
+        if (c === "#" && s[i + 1] !== ">") { take("comment", s.slice(i)); break; }
+        if ((t = at(NUMBER, s, i))) { take("number", t); take("unit", at(UNIT, s, i)); continue; }
+        if ((t = at(CHAR_ESCAPE, s, i))) { put("string", "'"); put("escape", t.slice(1, -1)); put("string", "'"); i += t.length; continue; }
+        if ((t = at(CHAR, s, i))) { take("string", t); continue; }
+        if (c === "'") { take("invalid", s.slice(i).match(/^'[^']*'?/)[0]); continue; }
+        if (c === "/" && AFTER.test(before) && (t = at(PATH, s, i))) { take("keyword", t); continue; }
+        if (c === '"') { take("string", c); stack.push({mode:"string"}); continue; }
+        if (word) { take("name", word); continue; }
+        if (c === "." && (t = at(IDENT, s, i + 1))) { take("name", c + t); continue; }
+        if (CLOSE[c]) { take("", c); stack.push({mode:"code", close:CLOSE[c]}); continue; }
+        if (c === "<" && !/[=#>]/.test(s[i + 1] || "")) { const e = run(s, i + 1, SPEC, ""); if (s[e] === ">") { take("mark", s.slice(i, e + 1)); continue; } }
+        if (type) { take("", c); continue; }
+        if ((t = at(OPERATOR, s, i))) take("operator", t);
+        else if (c === ";" || c === ",") take("mark", c);
+        else if ((t = at(INVALID, s, i))) take("invalid", t);
+        else take("", c);
+      }
+      // a type part and a string end with the line
+      while (["type", "string"].includes(stack[stack.length - 1].mode)) stack.pop();
+    });
+    return out;
+  };
+})();
+// verse-color:end
+// names in the API reference lead somewhere: a type to its page, a function in a declaration to its page, a field to its row in the table (and back)
+const API = {ja:null, en:null};
+let members = null;        // fields declared on the page being drawn
+function apiType(name, base){
+  const own = API[lang] ||= PAGES.reduce((all, p) => { const m = p.lang === lang && p.path.match(/\/verse-api\/([^/]+)\/(?:.*\/)?([a-z]\w*)\/README\.md$/); if (m) (all.get(m[2]) || all.set(m[2], []).get(m[2])).push(p.path); return all; }, new Map());
+  const found = own.get(name); if (!found) return "";
+  const to = found.find(p => p.split("/")[2] === base.split("/")[2]) || found[0];
+  return to === base ? "" : url(to);
+}
+const spot = (kind, name) => slug(kind + "-" + name);
+function names(text, base, from, at){
+  return text.replace(/[A-Za-z_]\w*|[^A-Za-z_]+/g, (w, i) => {
+    if (!/^[A-Za-z_]/.test(w)) return esc(w);
+    const known = at && at.get(from + i), to = known ? known.to : apiType(w, base);
+    return to ? `<a${known && known.id ? ` id="${known.id}"` : ""} href="${esc(to)}">${w}</a>` : w;
+  });
+}
+function declared(src, base){          // where each member's name stands in a declaration
+  const at = new Map(), fns = new Set();
+  members = new Set();
+  for (const m of src.matchAll(/^( {4}(?:var(?:<[^>\n]*>)*\s+)?(?:\(\/[^)\n]*:\))?)([A-Za-z_]\w*)((?:<[^>\n]*>)*)([(:]?)/gm)){
+    const [, lead, name, , next] = m, i = m.index + lead.length, page = resolve(base, name + ".md");
+    if (next === "(") { if (BY_PATH.has(page)) at.set(i, {to:url(page)}); }
+    else if (next === ":" && !members.has(name)){ members.add(name); at.set(i, {to:url(base, spot("field", name)), id:spot("declared", name)}); }
+  }
+  return at;
+}
+function code(lines, info, base, declaration){
+  const src = lines.join("\n"), api = base && base.includes("/verse-api/"), at = declaration && declared(src, base); let html = "", pos = 0;
+  const text = (s, from) => api ? names(s, base, from, at) : esc(s);
+  // names link to their page in the API reference, whatever their color is
+  const LINKED = {"":1, name:1, define:1};
+  for (const [kind, t] of /^verse/i.test(info) ? verseTokens(src) : [["raw", src]]){
+    const body = LINKED[kind] ? text(t, pos) : esc(t);
+    html += VERSE_CLASS[kind] ? `<span class="v-${VERSE_CLASS[kind]}">${body}</span>` : body; pos += t.length;
+  }
+  return `<div class="code"><pre><code>${html}</code></pre><button class="code__copy" type="button">${UI[lang].copy}</button></div>`;
+}
+function md2html(md, base){
+  const lines = md.replace(/\r/g,"").split("\n"); let html = "", i = 0, part = "";
+  const api = base.includes("/verse-api/");
+  members = null;
+  const isTable = k => /^\s*\|/.test(lines[k]||"") && /^\s*\|?\s*:?-{2,}/.test(lines[k+1]||"");
+  const FENCE = /^(\s*)(`{3,})\s*(\S*)/;
+  const fence = () => {
+    const [, pad, ticks, info] = lines[i++].match(FENCE), buf = [];
+    while (i < lines.length && !lines[i].trim().startsWith(ticks)) buf.push(lines[i].slice(0, pad.length).trim() ? lines[i] : lines[i].slice(pad.length)), i++;
+    i++; return code(buf, info, base, api && !members && base.endsWith("/README.md") && /^(宣言|Declaration)$/.test(part));
+  };
+  while (i < lines.length){
+    const l = lines[i];
+    if (FENCE.test(l)){ html += fence(); continue; }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*)$/))){ const n = m[1].length; part = m[2]; html += `<h${n} id="${esc(slug(m[2]))}">${inline(m[2],base)}</h${n}>`; i++; continue; }
+    if (/^\s*(-{3,}|\*{3,})\s*$/.test(l)){ html += "<hr>"; i++; continue; }
+    if (isTable(i)){
+      const row = s => s.trim().replace(/^\||\|$/g,"").split(/(?<!\\)\|/).map(c=>c.trim());
+      const head = row(lines[i]); i += 2; let body = "";
+      while (i < lines.length && /^\s*\|/.test(lines[i])){ 
+        const cells = row(lines[i++]), field = api && /^(宣言|Declaration)$/.test(head[1]) && (cells[0].match(/^`(\w+)`/) || [])[1];
+        body += `<tr${field && members && members.has(field) ? ` id="${spot("field", field)}"` : ""}>` + cells.map((c, k) => {
+          let out = inline(c, base);
+          if (field && k === 0 && members && members.has(field)) out = out.replace(/<code>\w+<\/code>/, all => `<a href="${url(base, spot("declared", field))}">${all}</a>`);
+          if (field && k === 1) out = out.replace(/^<code>[\s\S]*<\/code>$/, () => `<code>${names(c.slice(1, -1), base, 0)}</code>`);
+          return `<td>${out}</td>`; }).join("") + "</tr>"; }
+      html += `<div class="table"><table><thead><tr>${head.map(c=>`<th>${inline(c,base)}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>`; continue;
+    }
+    if (/^>/.test(l)){ const buf = []; while (i < lines.length && /^>/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/,""));
+      html += "<blockquote>"+buf.map(b=>`<p>${inline(b,base)}</p>`).join("")+"</blockquote>"; continue; }
+    if (/^\s*([-*+]|\d+\.)\s+/.test(l)){
+      // nested lists by indentation
+      const stack = []; let out = "";
+      while (i < lines.length && (/^\s*([-*+]|\d+\.)\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && stack.length))){
+        const li = lines[i]; const mm = li.match(/^(\s*)([-*+]|\d+\.)\s+(.*)$/);
+        if (!mm && FENCE.test(li)){ out += fence(); continue; }
+        if (!mm){ out += " " + inline(li.trim(),base); i++; continue; }
+        const ind = mm[1].length, tag = /\d/.test(mm[2]) ? "ol" : "ul";
+        while (stack.length && ind < stack[stack.length-1].ind){ out += `</li></${stack.pop().tag}>`; }
+        if (!stack.length || ind > stack[stack.length-1].ind){ const n = parseInt(mm[2]); out += tag === "ol" && n > 1 ? `<ol start="${n}">` : `<${tag}>`; stack.push({ind,tag}); }
+        else out += "</li>";
+        out += "<li>" + inline(mm[3],base); i++;
+      }
+      while (stack.length) out += `</li></${stack.pop().tag}>`;
+      html += out; continue;
+    }
+    if (!l.trim()){ i++; continue; }
+    const buf = [l]; i++;
+    while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|\s*```|>|\s*([-*+]|\d+\.)\s|\s*\|)/.test(lines[i])) buf.push(lines[i++]);
+    html += `<p>${inline(buf.join(" "),base)}</p>`;
+  }
+  return html;
+}
+function markText(root, terms){
+  if (!terms.length) return null;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  let first = null;
+  for (const node of nodes){
+    const html = highlight(node.nodeValue, terms);
+    if (!html.includes("<mark>")) continue;
+    const span = document.createElement("span"); span.innerHTML = html; node.replaceWith(span);
+    first ||= span.querySelector("mark");
+  }
+  return first;
+}
+
+// ---------- one page
+function otherLangPath(p){ return p.replace(/^(ja|en)\//, (_,l)=> (l==="ja"?"en":"ja")+"/"); }
+// API ページは開くときに読む。http なら fetch、ファイルを直接開いたとき（zip 版）は横に置いた .js を <script> で読む
+const PAGE_WAIT = new Map();
+window.__PAGE = (path, md) => { const w = PAGE_WAIT.get(path); if (w){ PAGE_WAIT.delete(path); w(md); } };
+async function loadPageText(path){
+  if (location.protocol !== "file:"){
+    const r = await fetch(SITE + "knowledge/" + path);
+    if (r.ok) return await r.text();
+  }
+  return await new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    PAGE_WAIT.set(path, md => { s.remove(); resolve(md); });
+    s.onerror = () => { PAGE_WAIT.delete(path); s.remove(); reject(new Error("no " + path + ".js")); };
+    s.src = "knowledge/" + path.split("/").map(encodeURIComponent).join("/") + ".js";
+    document.head.appendChild(s);
+  });
+}
+
+async function renderDoc(path, heading, q, restore){
+  const i = BY_PATH.get(path), t0 = UI[lang];
+  // extra/ pages are not in the contents or the search: their text is only in their own HTML, so moving to one loads it
+  if (i === undefined && SITE && /^(ja|en)\/extra\//.test(path) && path !== first404){
+    if (!first) return location.reload();
+    current = path; setView("doc"); renderTree(null, path); return settle(heading, q, restore);
+  }
+  if (i === undefined){
+    setView("search"); document.title = "UEFN Knowledge"; current = path;
+    $("#main").innerHTML = `<p class="empty">${apiReady ? t0.noPage : t0.loading}</p>`; return;
+  }
+  const p = PAGES[i];
+  if (p.lang !== lang) setLang(p.lang);
+  const t = UI[lang]; current = path;
+  if (SITE && first){                                // the page came with its text: only add the contents tree
+    setView("doc"); renderTree(bookOf(p), path); return settle(heading, q, restore);
+  }
+  if (p.md === null){
+    try { p.md = await loadPageText(p.path); }
+    catch (e){ if (current === path){ setView("search"); $("#main").innerHTML = `<p class="empty">${t.fetchFail}</p>`; } return; }
+    if (current !== path) return;                    // another page was opened while this one was loading
+  }
+  setView("doc"); document.title = bare(p.title) + " | UEFN Knowledge";
+  $("#main").innerHTML = docHtml(p, renderTree(bookOf(p), path));
+  settle(heading, q, restore);
+}
+function settle(heading, q, restore){
+  showCurrent();
+  const mark = markText($(".entry"), norm(q).split(/[\s　]+/).filter(Boolean));
+  const h = heading && document.getElementById(slug(heading));
+  if (h && h.matches("tr,.code a")) h.classList.add("here");
+  if (restore !== null) scrollTo(0, restore);
+  else if (h) h.scrollIntoView(h.matches("tr,.code a") ? {block:"center"} : true);
+  else if (mark && mark.getBoundingClientRect().top + scrollY > innerHeight) mark.scrollIntoView({block:"center"});
+  else if (!first) scrollTo(0, 0);
+  markToc();
+}
+function docHtml(p, list){
+  const t = UI[lang], path = p.path, b = bookOf(p), chapter = list.find(c => c.pages.includes(p));
+  const flat = b && b.home === "_Index.md" ? list.flatMap(c => c.pages) : [], at = flat.indexOf(p);
+  const link = (x, label, cls) => x ? `<a class="${cls}" href="${url(x.path)}"><span class="pager__label">${label}</span>${esc(short(x))}</a>` : "";
+  const heads = [];
+  const body = md2html(p.md, p.path).replace(/<h([23]) id="([^"]*)">([\s\S]*?)<\/h\1>/g, (all,n,id,html) => { heads.push({n,id,text:html.replace(/<[^>]+>/g,"")}); return all; });
+  const toc = `<ol>${heads.map(h => `<li class="toc__${h.n}"><a href="${url(path, h.id.replace(/&amp;/g,"&"))}" data-id="${h.id}">${h.text}</a></li>`).join("")}</ol>`;
+  return `<article class="article">
+    <nav class="crumbs">${b ? `<span><a href="${url(lang + "/" + b.id + "/" + b.home)}">${esc(bookName(b))}</a></span>${chapter ? `<span>${esc(chapter.name)}</span>` : ""}` : `<span>${/\/extra\//.test(path) ? esc(path.split("/")[2]) : t.overview}</span>`}</nav>
+    <div class="entry">${heads.length > 1 ? body.replace("<h2", () => `<details class="toc toc--inline"><summary>${t.toc}</summary>${toc}</details><h2`) : body}</div>
+    ${p.library ? `<nav class="library" aria-labelledby="library"><h2 id="library">${t.library}</h2><ul>${p.library.map(w => `<li><a href="${esc(w.url)}">${esc(w.title)}</a></li>`).join("")}</ul></nav>` : ""}
+    <p class="source"><a href="${SITE}knowledge/${esc(p.path)}" target="_blank" rel="noopener">${t.source}</a></p>
+    ${at >= 0 ? `<nav class="pager">${link(flat[at-1], t.prev, "pager__prev")}${link(flat[at+1], t.next, "pager__next")}</nav>` : ""}
+    </article>${heads.length > 1 ? `<nav class="toc toc--side" aria-label="${t.toc}"><p>${t.toc}</p>${toc}</nav>` : "<div></div>"}`;
+}
+function markToc(){
+  const links = [...document.querySelectorAll(".toc--side a")]; if (!links.length) return;
+  let on = links.findLastIndex(a => { const h = document.getElementById(a.dataset.id); return h && h.getBoundingClientRect().top < 120; });
+  if (on > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 4) on = links.length - 1;
+  links.forEach((a,i) => i === on ? a.setAttribute("aria-current","true") : a.removeAttribute("aria-current"));
+}
+
+// ---------- routing. On disk: #q=words, #p=page&h=heading, #q=words&p=page. Hosted: /page#heading, /page#q=words, /#q=words
+function route(){
+  if (routed !== null) scrolls.set(routed, lastY);
+  let hash = location.hash, h = new URLSearchParams(/^#[qph]=/.test(hash) ? hash.slice(1) : ""), p = h.get("p"), heading = h.get("h");
+  if (SITE){
+    if (p) return location.replace(url(p, heading) + (h.get("q") && !heading ? "#q=" + encodeURIComponent(h.get("q")) : ""));   // addresses of the old site
+    p = docAt(location.pathname);
+    if (hash && !h.has("q")) try { heading = decodeURIComponent(hash.slice(1)); } catch (e) {}
+  }
+  if (/^(ja|en)\/unlisted\.md$/.test(p) && window.showUnlisted) return showUnlisted(p);      // tools/unlisted-view.js, only on those two pages
+  const q = (h.get("q") || "").trim(), key = location.pathname + hash;
+  const back = history.state && history.state.seen, y = back ? scrolls.get(key) ?? 0 : null;
+  if (!back) history.replaceState({seen:1}, "", hash || location.pathname + location.search);
+  routed = key;
+  if (document.activeElement !== $("#q")) $("#q").value = h.get("q") || "";
+  if (!PAGES.length){ setView("home"); $("#main").innerHTML = `<p class="empty">${UI[lang].noIndex}</p>`; return; }
+  if (p){ renderDoc(p, heading, q, y); first = false; return; }
+  if (SITE && first && !q){ setView("home"); first = false; return; }
+  first = false; shown = 30;
+  if (q) renderSearch(q); else renderHome();
+  scrollTo(0, y ?? 0);
+}
+function go(to){ if (SITE){ lastY = scrollY; history.pushState(null, "", to); route(); } else location.hash = to; }
+if (SITE) document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if (!a || a.target || a.hasAttribute("download") || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+  const u = new URL(a.href);
+  if (u.origin !== location.origin || (docAt(u.pathname) && !BY_PATH.has(docAt(u.pathname)))) return;
+  e.preventDefault(); go(u.pathname + u.hash);
+});
+let timer = 0;
+$("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
+  const v = $("#q").value, next = v.trim() ? (SITE ? homeUrl() : "") + "#q=" + encodeURIComponent(v) : SITE ? homeUrl() : location.pathname + location.search;
+  if (view === "doc" && !v.trim()) return;           // clearing the box does not close the page being read
+  history[view === "search" ? "replaceState" : "pushState"](null, "", next); route();
+}, 120); });
+addEventListener(SITE ? "popstate" : "hashchange", route);
+addEventListener("scroll", () => { lastY = scrollY; requestAnimationFrame(markToc); }, {passive:true});
+$("#lang").onclick = () => {
+  const other = lang === "ja" ? "en" : "ja", y = scrollY;
+  if (SITE){
+    try { localStorage.setItem("ks.lang", other); } catch (e) {}
+    location.href = view === "doc" && current && !("alone" in document.documentElement.dataset) ? url(otherLangPath(current)) + (/\/unlisted\.md$/.test(current) ? location.hash : "") : (other === "en" ? "/en/" : "/") + location.hash; return;
+  }
+  setLang(other);
+  if (view === "doc" && current && BY_PATH.has(otherLangPath(current))) location.hash = url(otherLangPath(current));
+  else { route(); scrollTo(0, y); }
+};
+$("#skip").onclick = e => { e.preventDefault(); $("#main").focus(); };
+$("#menu").onclick = () => setDrawer(true);
+$("#closeMenu").onclick = $("#backdrop").onclick = () => setDrawer(false);
+narrow.addEventListener("change", () => setDrawer(false));
+$("#main").addEventListener("click", async e => {
+  const a = e.target.closest(".code__copy"); if (!a) return;
+  const t = UI[lang];
+  try { await navigator.clipboard.writeText(a.previousElementSibling.textContent); a.textContent = t.copied; } catch (err) { a.textContent = t.failed; }
+  setTimeout(() => { a.textContent = t.copy; }, 1500);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.documentElement.classList.contains("drawer-open")) return setDrawer(false);
+  const typing = e.target.closest && e.target.closest("input,textarea,select");
+  if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey){ e.preventDefault(); $("#q").focus(); $("#q").select(); return; }
+  if (view !== "search" || e.isComposing || (typing && e.target !== $("#q"))) return;
+  const hits = [...document.querySelectorAll(".result")]; if (!hits.length) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp"){
+    e.preventDefault(); selected = Math.max(0, Math.min(hits.length-1, selected + (e.key === "ArrowDown" ? 1 : -1)));
+    hits.forEach((a,n) => a.classList.toggle("on", n === selected)); hits[selected].scrollIntoView({block:"nearest"});
+  } else if (e.key === "Enter" && selected >= 0 && e.target === $("#q")) { $("#q").blur(); hits[selected].click(); }
+});
+
+// ---------- start
+history.scrollRestoration = "manual";
+if (SITE){
+  let kept = null; try { kept = localStorage.getItem("ks.lang"); } catch (e) {}
+  if (kept === "en" && location.pathname === "/" && lang === "ja") location.replace("/en/" + location.hash);
+  if (docAt(location.pathname) && !document.documentElement.dataset.start){ first404 = docAt(location.pathname); first = false; }      // 404 page
+  addPages(window.NAV); apiReady = true; applyLang(); route();
+  $("#q").addEventListener("focus", loadSearch, {once:true});
+} else {
+  addPages(window.SEARCH_INDEX && window.SEARCH_INDEX.pages);
+  applyLang(); route();
+  const s = document.createElement("script");
+  s.src = "search-index-api.js";
+  s.onload = s.onerror = () => {
+    addPages(window.SEARCH_INDEX_API && window.SEARCH_INDEX_API.pages); apiReady = true;
+    if (view === "home") renderHome();
+    else if (view === "search"){ const y = scrollY; route(); if (!current) scrollTo(0, y); }
+  };
+  document.body.append(s);
+}
+</script>
+</body>
+</html>

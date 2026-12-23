@@ -1,0 +1,29 @@
+# texture_block.GetTint
+
+> 要約: 画像に適用している色味（`color`）を返す。
+> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 宣言
+```verse
+# Gets the tint applied to the image.
+GetTint<native><public>():color
+```
+
+## 性質（宣言から）
+- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
+
+## 実機での挙動
+- 片側だけ確認（v44.00 実機）: 既定は白だが、読み返しは (1.000018, 0.999926, 0.999927) で、ちょうど 1 にはならない。色を = で比べない。
+
+## 仕様（宣言）
+- `color` は `/Verse.org/Colors` の型で、ACES 2065-1 色空間の線形 RGB（digest）。`NamedColors.Red` や sRGB で作った色を設定して読み戻すと、見慣れた 0〜1 の値ではなく ACES に変換された値が返る（実機）。
+
+## 例
+```verse
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+Read(Block:texture_block):color =
+    Block.GetTint()
+```

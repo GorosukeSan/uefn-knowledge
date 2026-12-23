@@ -1,0 +1,66 @@
+# rng_device
+
+> 要約: 最小値と最大値の間で乱数を生成するデバイス。生成値が勝利値以上なら `WinEvent`、未満なら `LoseEvent` を発する。最大値・最小値が出たときのイベントもある。
+> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+
+## 宣言
+```verse
+# Used to generate random numbers between a minimum and maximum value. Events are signaled when numbers are generated.
+# * *Value Limit 1* is the minimum value for generation.
+# * *Value Limit 2* is the maximum value for generation.
+rng_device<public> := class<concrete><final>(creative_device_base):
+    # Signaled when the generated number >= *Winning Value*.
+    WinEvent<public>:listenable(tuple()) = external {}
+
+    # Signaled when the generated number < *Winning Value*.
+    LoseEvent<public>:listenable(tuple()) = external {}
+
+    # Signaled when the generated number = maximum.
+    RolledMaxEvent<public>:listenable(tuple()) = external {}
+
+    # Signaled when the generated number = minimum.
+    RolledMinEvent<public>:listenable(tuple()) = external {}
+
+    # Enables this device.
+    Enable<public>():void = external {}
+
+    # Disables this device.
+    Disable<public>():void = external {}
+
+    # Randomly generate a number between *Value Limit 1* and *Value Limit 2*.
+    #  * If the number is >= *Winning Value* then `WinEvent` is fired.
+    #  * If the number is < *Winning Value* then `LoseEvent` is fired.
+    #  * If the number = minimum then `RolledMinEvent` is fired.
+    #  * If the number = maximum then `RolledMaxEvent` is fired.
+    #  * `Agent` is used as the Instigator of the roll event.
+    Activate<public>(Agent:agent):void = external {}
+
+    # Randomly roll a number within the configured min + max value range.
+    #  * If the number is >= *Winning Value* then `WinEvent` is fired.
+    #  * If the number is < *Winning Value* then `LoseEvent` is fired.
+    #  * If the number = minimum then `RolledMinEvent` is fired.
+    #  * If the number = maximum then `RolledMaxEvent` is fired.
+    Activate<public>():void = external {}
+
+    # Cancels the active number generation.
+    Cancel<public>():void = external {}
+```
+
+## フィールド
+| フィールド | 宣言 | digest の説明 |
+| --- | --- | --- |
+| `WinEvent` | `WinEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number >= *Winning Value*. |
+| `LoseEvent` | `LoseEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number < *Winning Value*. |
+| `RolledMaxEvent` | `RolledMaxEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number = maximum. |
+| `RolledMinEvent` | `RolledMinEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number = minimum. |
+
+## 関数
+| 関数 | digest の説明 |
+| --- | --- |
+| [Enable](Enable.md) | Enables this device. |
+| [Disable](Disable.md) | Disables this device. |
+| [Activate](Activate.md) | Randomly generate a number between *Value Limit 1* and *Value Limit 2*. * If the number is >= *Winning Value* then `WinE |
+| [Cancel](Cancel.md) | Cancels the active number generation. |
+
+## 実機での挙動
+<!-- CHK:BEGIN -->

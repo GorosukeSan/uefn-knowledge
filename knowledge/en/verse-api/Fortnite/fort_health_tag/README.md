@@ -1,0 +1,13 @@
+# fort_health_tag
+
+> Summary: Identity tag for the Fortnite Health health pool.
+> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortHealthPipeline`
+
+## Declaration
+```verse
+@available {MinUploadedAtFNVersion := 4300}
+# Identity tag for the Fortnite Health health pool.
+fort_health_tag<native><public> := class<final>(health_pool_tag):
+```
+
+- `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)

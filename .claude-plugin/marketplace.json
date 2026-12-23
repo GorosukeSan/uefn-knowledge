@@ -1,0 +1,12 @@
+{
+  "name": "uefn-knowledge",
+  "owner": { "name": "GorosukeSan" },
+  "description": "UEFN / Verse knowledge base as a Claude Code plugin",
+  "plugins": [
+    {
+      "name": "uefn-knowledge",
+      "source": "./",
+      "description": "Reviewed bilingual knowledge base for UEFN and Verse with a search tool."
+    }
+  ]
+}
