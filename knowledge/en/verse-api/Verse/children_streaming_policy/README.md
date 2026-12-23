@@ -1,7 +1,7 @@
 # children_streaming_policy
 
 > Summary: Child entities client streaming modes
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # spawn
 
 > Summary: `spawn{F()}` starts a `<suspends>` function as a separate task and returns a `task(t)`; the caller does not wait. The body is a single call of a `<suspends>` function, and the task is not stopped by cancelling the caller.
-> Applies to: UEFN v44.00 | Confidence: Verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Code | Result |
@@ -25,10 +25,10 @@
 - For work you need to stop, do not spawn it: put it in a [race](race.md) arm, or use [branch](branch.md) (stops when the current task ends).
 - To run steps in sequence, put them in a `<suspends>` function and call that.
 - For a number of concurrent jobs known only at run time, collect spawned tasks in an array with `for` and `Await()` them in order.
-- `Sleep(0.0)` waits for the next update, `Sleep(Inf)` returns only when cancelled, and a negative value returns without waiting (digest comment).
+- `Sleep(0.0)` waits for the next update, `Sleep(Inf)` returns only when cancelled, and a negative value returns without waiting, according to the digest comment.
 
 ## Observed behaviour
-A UEFN live session (v44.00, VerseVM) matched the standalone runtime (Verified).
+The following hold in a UEFN live session (v44.00, VerseVM).
 - Right after spawn, the task runs to its first wait before the next statement.
 - A task spawned inside a losing race arm is not stopped.
 

@@ -1,7 +1,7 @@
 # capsule_light_component
 
 > Summary: A `capsule_light_component` emits light in all directions into the scene from a capsule shaped source with a specified radius and length. A radius and length of 0 makes it a point light. You can use these to simulate any kind of light sources that emit in all directions and need an elongated source shape, such as a long light bulb.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

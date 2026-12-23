@@ -1,7 +1,7 @@
 # where
 
 > Summary: `where` declares type parameters and their constraints, written after the parameters as in `F(X:t where t:subtype(comparable))`; types are inferred from the arguments.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -28,7 +28,7 @@ G(A:t, B:u where t:type, u:type):t
 - Use it for helpers independent of the element type, or to return the same type that was passed.
 
 ## Observed behaviour
-- A generic function and class behave the same in a UEFN live session (v44.10) (Verified).
+- A generic function and class behave the same in a UEFN live session (v44.10).
 
 ## Samples
 (type-checked, v44.10)

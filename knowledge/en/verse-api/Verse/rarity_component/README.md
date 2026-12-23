@@ -1,7 +1,7 @@
 # rarity_component
 
 > Summary: Component that denotes the rarity of an entity.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

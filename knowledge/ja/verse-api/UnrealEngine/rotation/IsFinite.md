@@ -1,7 +1,7 @@
 # rotation.IsFinite
 
 > 要約: （旧来の rotation）成分がすべて有限なら成功し、その回転を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `rotation` の値に対して `X.IsFinite(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `単位回転 / Yaw90 の IsFinite[]` → `identity=ok yaw90=ok`
+- v44.00: `単位回転 / Yaw90 の IsFinite[]` → `identity=ok yaw90=ok`
 
 ## 注意点
 - `/Verse.org/SpatialMath` 版: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/IsFinite.md)。

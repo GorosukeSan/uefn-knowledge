@@ -1,7 +1,7 @@
 # weighted_loot_pool.GetOptions
 
 > Summary: Returns this pool's entries, in the order `SelectLoot` considers them.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetOptions<public>()<reads>:[]weighted_loot_entry = external {}
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `When empty / after adding a and b` → `empty=0 two=2 firstIsA=t`
+- v44.00: `When empty / after adding a and b` → `empty=0 two=2 firstIsA=t`
 
 ## Example
 ```verse

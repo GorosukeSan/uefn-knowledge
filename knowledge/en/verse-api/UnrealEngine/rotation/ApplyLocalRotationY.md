@@ -1,7 +1,7 @@
 # rotation.ApplyLocalRotationY
 
 > Summary: Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Y axis to `InitialRotation`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -16,10 +16,10 @@
 ## Specification
 - All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
-- Partially verified (sign): in-editor record (X → (0, 0, -1) for local Y 90 on Yaw 90, Pitch = -90).
+- in-editor record (X → (0, 0, -1) for local Y 90 on Yaw 90, Pitch = -90).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate X by Yaw90 with a local Y axis of 90 degrees / by the identity rotation with local Y 90 degrees` → `yaw90+localY90: X->(X=0.000000,Y=0.000000,Z=-1.000000) ypr=(90.000000,-90.000000,0.000000) | id+localY90: X->(X=0.000000,Y=0.000000,Z=-1.000000)`
+- v44.00: `Rotate X by Yaw90 with a local Y axis of 90 degrees / by the identity rotation with local Y 90 degrees` → `yaw90+localY90: X->(X=0.000000,Y=0.000000,Z=-1.000000) ypr=(90.000000,-90.000000,0.000000) | id+localY90: X->(X=0.000000,Y=0.000000,Z=-1.000000)`
 
 ## Notes
 - **The sign is opposite to `ApplyPitch`**: `R.ApplyLocalRotationY(a)` is the same rotation as `R.ApplyPitch(-a)`. A positive angle pitches the nose down.

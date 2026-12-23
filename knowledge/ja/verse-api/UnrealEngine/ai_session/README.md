@@ -1,7 +1,7 @@
 # ai_session
 
 > 要約: AI セッションの状態（会話履歴、固定エントリ、登録された機能）を管理するクラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

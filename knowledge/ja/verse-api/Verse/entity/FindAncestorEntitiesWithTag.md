@@ -1,7 +1,7 @@
 # entity.FindAncestorEntitiesWithTag
 
 > 要約: 祖先から、指定した tag の型を持つ entity を列挙する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@
 - 拡張関数: `entity` の値に対して `X.FindAncestorEntitiesWithTag(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `孫 G から FindAncestorEntitiesWithTag（G・K・P に tag a）→ 件数（自分を含むか）` → `2`
-- 確認済み（v44.00 実機、作った木から決まる件数と、祖先・子孫の別の検索の件数）: `祖先の検索 4 種と子孫の検索 2 種を、GetParent / GetEntities を自分でたどった数と比べる` → `manualUp=3 ancestors=3 firstIsSelf=0 ancComponents=2 ancWithComponent=2 ancWithTag=1 descComponents=3 descWithComponent=3`
+- v44.00: `孫 G から FindAncestorEntitiesWithTag（G・K・P に tag a）→ 件数（自分を含むか）` → `2`
+- v44.00: `祖先の検索 4 種と子孫の検索 2 種を、GetParent / GetEntities を自分でたどった数と比べる` → `manualUp=3 ancestors=3 firstIsSelf=0 ancComponents=2 ancWithComponent=2 ancWithTag=1 descComponents=3 descWithComponent=3`
 
 ## 仕様
 - 自分は含まない（UEFN 実機の記録: G・K・P にタグを付け、G から探して 2 件）。

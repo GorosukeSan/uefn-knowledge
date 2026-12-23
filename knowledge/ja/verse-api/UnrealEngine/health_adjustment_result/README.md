@@ -1,7 +1,7 @@
 # health_adjustment_result
 
 > 要約: 処理された体力調整イベントの結果。プールごとの結果 `Results` と余り `Excess` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

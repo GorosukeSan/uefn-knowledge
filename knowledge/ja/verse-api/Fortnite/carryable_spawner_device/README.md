@@ -1,7 +1,7 @@
 # carryable_spawner_device
 
 > 要約: 持ち運べるオブジェクトを体験内にスポーンするデバイス。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -162,5 +162,5 @@ carryable_spawner_device<public> := class<concrete><final>(creative_device_base,
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: エディタのアセットから配置すると、置いたときのスクリプトのエラー（CurrentMinigame を読めない）が返るが、デバイスは置かれていて動く。持たせている間の Despawn で IsSpawned は 0 になる
+- v44.00: エディタのアセットから配置すると、置いたときのスクリプトのエラー（CurrentMinigame を読めない）が返るが、デバイスは置かれていて動く。持たせている間の Despawn で IsSpawned は 0 になる
 <!-- CHK:BEGIN -->

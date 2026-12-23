@@ -1,7 +1,7 @@
 # creature_placer_device.SpawnAt
 
 > 要約: 指定位置にクリーチャーをスポーンし、スポーンした `agent` を返す。最大スポーン数に達していれば false を返す。回転を省略するとデバイスの回転を使う。ロードに時間がかかるため待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,9 +13,6 @@ SpawnAt<public>(Position:(/Verse.org/SpatialMath:)vector3, ?Rotation:?(/Verse.or
 
 ## 性質（宣言から）
 - 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

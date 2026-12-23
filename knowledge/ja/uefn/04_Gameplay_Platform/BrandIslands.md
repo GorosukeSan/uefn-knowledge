@@ -1,7 +1,7 @@
 # ブランド島（ブランドのアセットで作る島）の始め方・切り替え・公開
 
 > 要約: ブランドのアセットを使う島を作りたい、今の島のブランドを切り替えたい。そんなときの手順と、戻せなくなる期間などの注意点をまとめます。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## 始める前に
 
@@ -70,9 +70,6 @@ UEFNだけの素材は、隠れる小道具のLlamataun、音楽（1曲につき
 - ディスガイズキット: 50種以上。攻撃かダメージで解除
 - エアストライク
 
-## 確認したこと
-- 公式ドキュメント（2026-12-17に確認）: この記事の条件・日数・手順は、すべて公式ドキュメントの記載です。
-
 ## 関連
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)（公開と収益の仕組み）
-- 公式ドキュメント（2026-12-17に確認）: [ブランドの素材を使う](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite)、[ブランド島への変換](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite)、[Star Warsの島](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [ブランドの素材を使う](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite)、[ブランド島への変換](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite)、[Star Warsの島](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)

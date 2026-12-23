@@ -1,7 +1,7 @@
 # progress_objective.GetProgress
 
 > Summary: Returns progress in `"X / Y"` format.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ GetProgress<override><native><final>()<reads>:message
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetProgress on a progress_objective with RequiredProgress 10 (Localize to text)` → `initial=[0 / 10] after3=[3 / 10] fields: progress=3.000000 required=10.000000`
-- Partially verified (v44.00, in the editor): `Progress 1 / Required 3` → `text=1 / 3`
+- v44.00: `GetProgress on a progress_objective with RequiredProgress 10 (Localize to text)` → `initial=[0 / 10] after3=[3 / 10] fields: progress=3.000000 required=10.000000`
+- v44.00: `Progress 1 / Required 3` → `text=1 / 3`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # guard_awareness_component.GetAlertLevel
 
 > 要約: 指定した`Target`に対する現在の警戒レベル`guard_alert_level`を返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

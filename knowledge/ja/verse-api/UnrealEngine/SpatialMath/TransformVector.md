@@ -1,7 +1,7 @@
 # SpatialMath.TransformVector
 
 > 要約: （旧来の型）transform をベクトルに適用する（NoScale は拡大縮小を除く）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -14,10 +14,10 @@ TransformVector<public>(InTransform:(/UnrealEngine.com/Temporary/SpatialMath:)tr
 
 ## 仕様
 - **移動も足す**（点として変換する）。
-- 片側だけ確認（v43.12 実機）: 移動 X10・Yaw 90・拡大 2 で X → (10,2,0)。
+- v43.12: 移動 X10・Yaw 90・拡大 2 で X → (10,2,0)。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `移動 X10・Yaw90・拡大 2 の transform で X を変換` → `TransformVector=(X=10.000000,Y=2.000000,Z=0.000000) NoScale=(X=10.000000,Y=1.000000,Z=0.000000)`
+- v44.00: `移動 X10・Yaw90・拡大 2 の transform で X を変換` → `TransformVector=(X=10.000000,Y=2.000000,Z=0.000000) NoScale=(X=10.000000,Y=1.000000,Z=0.000000)`
 
 ## 注意点
 - 拡大率を無視するなら [TransformVectorNoScale](TransformVectorNoScale.md)。

@@ -1,7 +1,7 @@
 # option (`?t`)
 
 > Summary: `?t` holds either one value of type t or nothing (`false`). Create it with `option{expr}` and unwrap it with `X?` (fails if empty). Inside `option{}` is a failure context, so a failing expression gives `false`.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Goal | Code |
@@ -29,8 +29,8 @@
 - For `??int`, `option{false}` succeeds on the outer `?` and fails on the inner; `false` fails at the outer.
 
 ## Observed behaviour
-- Binding with `?`, emptying with `set`, and nested options behave the same in a UEFN live session (v44.10) (Verified).
-- When a condition containing a `set` of `var Op:?int = false` fails, `Op` stays empty (Verified, v44.00).
+- Binding with `?`, emptying with `set`, and nested options behave the same in a UEFN live session (v44.10).
+- When a condition containing a `set` of `var Op:?int = false` fails, `Op` stays empty (v44.00).
 
 ## Samples
 (type-checked, v44.00)

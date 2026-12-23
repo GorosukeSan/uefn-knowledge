@@ -1,7 +1,7 @@
 # classifiable_subset.Contains
 
 > 要約: その型（または子クラス）の要素が入っていれば成功する（@experimental）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@
 - 拡張関数: `classifiable_subset` の値に対して `X.Contains(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `{a, child} の classifiable_subset で Contains[a / c / parent / child / tag]` → `a=t c=f parent=t child=t tag=t`
+- v44.00: `{a, child} の classifiable_subset で Contains[a / c / parent / child / tag]` → `a=t c=f parent=t child=t tag=t`
 
 ## 例
 ```verse

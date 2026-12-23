@@ -1,7 +1,7 @@
 # cinematic_sequence_device.Play
 
 > Summary: Plays the sequence. This will only work when the device is set to *Everyone*
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Play<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play() → position after 0.5 seconds, Play(P) → position after 0.5 seconds` → `play(): time=NaN frame=0 rate=1.000000 | play(P) called: time=NaN frame=0 rate=1.000000`
+- v44.00: `Play() → position after 0.5 seconds, Play(P) → position after 0.5 seconds` → `play(): time=NaN frame=0 rate=1.000000 | play(P) called: time=NaN frame=0 rate=1.000000`
 <!-- CHK:BEGIN -->
 
 ## Notes

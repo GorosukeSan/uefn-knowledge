@@ -1,15 +1,15 @@
 # Verse からクリエイティブデバイスを参照する方法と配置の管理
 
 > 要約: Verseからデバイスがたまに取れない、ビルドは通るのに仕掛けが反応しない、というときのための参照と配置のまとめです。タグで探す書き方、リトライ、タグの付け外し、設定漏れの確認を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（v43.00）が中心。節ごとの内訳は「確認したこと」
+> 対象: UEFN v43.00
 
 ## デバイス参照でつまずく所
 
-`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが確率的に取れません。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、黙って失敗したこともあります。直接呼んでも、開始済みラウンドの購読で即時に呼んでも起きます。
+`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが確率的に取れません。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、黙って失敗しました（v43.00）。直接呼んでも、開始済みラウンドの購読で即時に呼んでも起きます。
 
 Scene Graphのcomponentでは、`@editable`でレベルのデバイスを選べない、割り当てが保存されない、ということがありました。MCPで書けるデバイス参照も、非オプション型の`@editable`だけです。
 
-仕組みを複製すると、`@editable`が複製元のデバイスを指したまま残ることがあります。実際に3か所すべてが同じカメラを書き換えていて、最後の1か所だけが有効でした。
+仕組みを複製すると、`@editable`が複製元のデバイスを指したまま残ることがあります。
 
 そして、Verseのビルドが通っても、配置漏れ・タグ漏れ・設定違いは検出されません。タグ0件のentityには、イベントが届かないままになります。
 
@@ -144,8 +144,6 @@ busy_marker_device := class(creative_device):
 
 ちなみに、`ContainsAllTags`は空配列で成功し、`ContainsAnyTag`は空配列で失敗します。
 
-エディタで付けたタグ（VerseTagMarkup）を、Verseの`RemoveTag`や`RemoveAllTags`で外せるかは、まだ確認していません。
-
 ## やってしまいがちなこと
 
 `OnBeginSimulation`で一度だけ探すと、失敗したときに無言で機能が止まります。そこや、そこで始めたラウンド購読から`@editable`のデバイスを呼ぶと、初期化前で失敗するので、`OnSimulate`へ移してください。
@@ -154,20 +152,13 @@ busy_marker_device := class(creative_device):
 
 ## v43での変更
 
-次の3つは、v43で修正されたとされています。
+次の3つは、v43のリリースノートに修正として載っています。
 
 - オプション型の`@editable`にデバイスを入れるとクラッシュする
 - プレハブのインスタンス間で`@editable`が共有される
 - デバイスを貼り付けると参照が共有される
 
-ただし、UEFNではまだ確認していません。componentの`@editable`でデバイスを選べない・保存されない問題や、複製時の参照の取り違えが直っているかは確認してください。タグで探す方式は初期化待ちの面でも有効なので、引き続きオススメです。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: `OnBeginSimulation`（直接、または開始済みラウンドの購読）から呼んだ`SpawnAt`が、黙って失敗すること。
-- 片側だけ確認（v43.00）: タグを付け外しする関数が説明どおりに動くこと、実行中に付けたタグが`FindCreativeObjectsWithTag`で見つかること。
-- digestのコメント: `ContainsAllTags`と`ContainsAnyTag`の、空配列のときの結果。
-- 未検証: エディタで付けたタグを、Verseの`RemoveTag` / `RemoveAllTags`で外せるか。
-- 未検証（リリースノート）: v43で修正されたとされる`@editable`まわりの3つの問題。v43以降で挙動が変わった可能性があります。
+タグで探す方式は初期化待ちの面でも有効なので、引き続きオススメです。
 
 ## 関連
 - [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md)

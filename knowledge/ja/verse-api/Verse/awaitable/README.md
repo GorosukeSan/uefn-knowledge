@@ -1,7 +1,7 @@
 # awaitable
 
 > 要約: 待機できる `payload` を持つイベントが実装するパラメトリックなインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Concurrency`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Concurrency`
 
 ## 宣言
 ```verse

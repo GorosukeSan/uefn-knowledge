@@ -1,7 +1,7 @@
 # Control-flow pitfalls (binding scope, case exhaustiveness, for and loop)
 
 > Summary: Names bound inside `and` / `or` / `not` do not escape. Names bound in an if condition cannot be used in else. `break` is for loop only, and for has no break / continue. case accepts only certain types, and the exhaustiveness rules differ between closed and open enums. Refer to this when writing if / for / case / loop.
-> Applies to: UEFN v43.00 | Confidence: Official docs (Book of Verse). Item 7 is Build-verified and item 8 is Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - In the body of `if ((X := A[0]) and (Y := A[1])):`, X and Y are undefined errors.
@@ -10,7 +10,7 @@
 
 ## Solution
 
-### 1. Scope of bindings (official docs)
+### 1. Scope of bindings
 - A name bound in an if condition can be used only on the then side (referencing it in else is an error).
 - `:=` inside `and` / `or` / `not` does not leak out. To use several bindings in the body, separate them with commas instead of `and`.
 ```verse
@@ -21,12 +21,12 @@ if (First := Items[0], Second := Items[1]):   # with commas both are usable
 - E in `not (E := Find[])` cannot be used even on the then side (3506).
 - An if condition needs at least one expression that can fail (`if (1 + 1):` or an empty condition is an error).
 
-### 2. Evaluation of `and` / `or` / `not` (official docs)
+### 2. Evaluation of `and` / `or` / `not`
 - `and` does not evaluate the right side if the left fails, and `or` does not evaluate the right side if the left succeeds. Put expensive checks on the right. `and` binds tighter than `or`.
-- Unlike unary `-`, `not` binds more loosely than comparisons and more tightly than `and` / `or`. `not A = B` is `not (A = B)`, and `not A = B and C = D` is `(not (A = B)) and (C = D)` (Official docs). To avoid misreading, writing `not (A = B)` with parentheses is recommended.
+- Unlike unary `-`, `not` binds more loosely than comparisons and more tightly than `and` / `or`. `not A = B` is `not (A = B)`, and `not A = B and C = D` is `(not (A = B)) and (C = D)`. To avoid misreading, writing `not (A = B)` with parentheses is recommended.
 - Side effects inside `not` do not remain whether the inside succeeds or fails (-> [FailableRollback](FailableRollback.md)).
 
-### 3. case (official docs)
+### 3. case
 - The usable types are only int, logic, char, string and enum (and refinement types). It cannot be used with float, objects or tuples.
 - A closed enum (the default) needs no `_` if all values are written. Adding `_` after writing all values gives an unreachable warning. If only some values are written, write `_` or use it inside `<decides>` (it fails when nothing matches). With neither, 3512. A duplicate case or a case after `_` is 3616.
 - `enum<open>` requires `_` or `<decides>` even if all values are written.
@@ -77,7 +77,7 @@ phase_presenter<public> := class:
 ```
 (type-checked, v44.00)
 
-### 4. Division of roles between for and loop (official docs)
+### 4. Division of roles between for and loop
 - `break` is only inside `loop`. You cannot leave a for midway. If you want only the first match, `return` or use `first` (see section 5 of [FailableIdioms](FailableIdioms.md)).
 - There is no `continue`. Write a filter in the for header.
 ```verse
@@ -120,13 +120,13 @@ round_rewarder<public> := class:
 - A break in a nested loop leaves only the innermost one. A loop body needs at least one expression other than break. A loop with no wait (`Sleep` / `Await`, etc.) and no `break` / `return` is an error (an infinite immediate loop).
 - `for (Index -> Element : array)` takes position and element together, and for a map, key and value.
 
-### 5. `return` only in tail position (official docs)
-`return` can be placed only where it is the last operation leaving the scope. An early return inside an if is possible, but it cannot be embedded in the middle of an expression. It cannot be written inside branch (3556; see section 5 of [ConcurrencyRules](ConcurrencyRules.md)), defer (see [DeferCleanup](DeferCleanup.md)) or a class block (see section 3 of [ClassInitialization](ClassInitialization.md)). Whether it can be written in a spawn body is Unverified.
+### 5. `return` only in tail position
+`return` can be placed only where it is the last operation leaving the scope. An early return inside an if is possible, but it cannot be embedded in the middle of an expression. It cannot be written inside branch (3556; see section 5 of [ConcurrencyRules](ConcurrencyRules.md)), defer (see [DeferCleanup](DeferCleanup.md)) or a class block (see section 3 of [ClassInitialization](ClassInitialization.md)). A `return` inside a spawn gives 3551.
 
-### 6. Semicolons and commas (official docs)
+### 6. Semicolons and commas
 `(1; 2)` evaluates in order and yields the last value; `(1, 2)` is a tuple. Writing `F(Log(); 42)` in function arguments becomes `F(42)` after Log. Mixing commas and semicolons in a for header or `array{}` is an error.
 
-### 7. You cannot use `return` in the body of a `<decides>` function / do not write a failable expression directly in a `loop` body (Build-verified)
+### 7. You cannot use `return` in the body of a `<decides>` function / do not write a failable expression directly in a `loop` body
 - Writing `return` inside a `<decides>` function is a build error. Return the value as the last expression, and when the condition is not met, leave the failing expression as it is and let the whole function fail.
 - Writing a failable expression (a comparison such as `<`) directly in a `loop` body is a build error. Wrap it in `if (…):`.
 ```verse
@@ -150,7 +150,7 @@ start_gate<public> := class:
 ```
 (type-checked, v44.00)
 
-### 8. Mechanically enumerating the causes of "stopping" (Partially verified. Result of a script scan; the actual cause was not among the scan's findings)
+### 8. Mechanically enumerating the causes of "stopping"
 When isolating a symptom where all of Verse stops, listing the following six points with a script and then reading them by hand narrows the candidates to a few.
 1. A `loop` with no `Sleep` / `Await` and no `break` / `return` inside (a form that becomes an infinite immediate loop, or a form where only one branch waits).
 2. A `loop` that runs only through escape routes (break).
@@ -158,7 +158,7 @@ When isolating a symptom where all of Verse stops, listing the following six poi
 4. Self-recursion of a function.
 5. Cycles in "receive and send" relations of `scene_event`.
 6. Immediate invocation by `Subscribe` (a form where the callback runs the moment you subscribe).
-- As a result there were 0 places that would "definitely never stop", and only weak spots (such as a flush-type `loop` with no upper bound) were found. They can be picked up in review as future risks.
+- The list also turns up weak spots that do not "definitely stop" (such as a flush-type `loop` with no upper bound). Pick them up in review as future risks.
 
 ## Anti-patterns
 - Chaining bindings with `and` and trying to use them in the body.

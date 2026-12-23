@@ -1,7 +1,7 @@
 # cinematic_sequence_device.Pause
 
 > Summary: Pauses the sequence.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Pause<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play → Pause → position after 0.5 seconds` → `atPause=NaN 0.5sLater=NaN`
+- v44.00: `Play → Pause → position after 0.5 seconds` → `atPause=NaN 0.5sLater=NaN`
 <!-- CHK:BEGIN -->
 
 ## Example

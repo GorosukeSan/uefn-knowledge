@@ -1,7 +1,7 @@
 # entity.GetComponents
 
 > 要約: 付いている全 component の配列を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,9 +14,9 @@ GetComponents<native><final><public>()<reads><predicts>:[]component
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `entity{} の GetComponents().Length` → `0`
-- 片側だけ確認（v44.00 実機）: `SetGlobalTransform しただけの entity の GetComponents` → `2 transform=true`
-- 片側だけ確認（v44.00 実機）: `何もしない → GetGlobalTransform（読むだけ）→ SetLocalTransform の順に GetComponents().Length を読む` → `initial=0 afterGet=0 afterSetLocal=2 transform=t globalBefore=(L=0.000000,U=0.000000,F=0.000000)` — 2方向目: SetGlobalTransform しただけで 2（transform あり）
+- v44.00: `entity{} の GetComponents().Length` → `0`
+- v44.00: `SetGlobalTransform しただけの entity の GetComponents` → `2 transform=true`
+- v44.00: `何もしない → GetGlobalTransform（読むだけ）→ SetLocalTransform の順に GetComponents().Length を読む` → `initial=0 afterGet=0 afterSetLocal=2 transform=t globalBefore=(L=0.000000,U=0.000000,F=0.000000)` — 2方向目: SetGlobalTransform しただけで 2（transform あり）
 
 ## 仕様
 - 同じ基底系列（`<final_super>` の下）の component は 1 つの entity に 1 つしか入らない（digest の `component` の説明）。同じ系列を 2 つ付けても、2 つ目はシーンに入らない（UEFN 実機の記録）。

@@ -1,7 +1,7 @@
 # entity_prefab
 
 > 要約: エディターで定義されたプレハブへの参照型。生成されたダイジェストコードだけが参照すべきものとされる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

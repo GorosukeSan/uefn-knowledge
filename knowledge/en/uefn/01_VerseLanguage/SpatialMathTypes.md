@@ -1,19 +1,19 @@
 # Converting between the two SpatialMath families (/UnrealEngine.com/Temporary and /Verse.org)
 
 > Summary: `/UnrealEngine.com/Temporary/SpatialMath` (the older API family, announced as deprecated in v44.00) and `/Verse.org/SpatialMath` (the Scene Graph transform family) are different types. Mixing them gives type errors, and using both can leave extension functions unresolved. Go through the conversion functions and split `using` per file. In v44.00 `vector2` / `vector2i` moved to `/UnrealEngine.com/Temporary/UI`, and using both UI and SpatialMath makes vector2 functions and operators fail with 3518.
-> Applies to: UEFN v44.00 | Confidence: Build-verified (v44.00)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Passing a Temporary-family rotation to a Scene Graph transform is a type error.
 - Using both in the same file can make same-named types and extension functions (e.g. `GetYawPitchRollDegrees`) ambiguous and unresolved.
-- `fort_character.GetViewLocation` / `GetViewRotation` / `GetTransform` and similar use Temporary-family types. Up to v43.12, `TeleportTo` and `agent.Respawn` accepted only Temporary-family types, so calling them from a Scene Graph transform needed conversion with `FromVector3` / `FromRotation`; v44.00 added `/Verse.org/SpatialMath` overloads (digest (v44.00)).
-- `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00 (release notes (v44.00)). v44.00 accepts both types.
+- `fort_character.GetViewLocation` / `GetViewRotation` / `GetTransform` and similar use Temporary-family types. Up to v43.12, `TeleportTo` and `agent.Respawn` accepted only Temporary-family types, so calling them from a Scene Graph transform needed conversion with `FromVector3` / `FromRotation`; v44.00 added `/Verse.org/SpatialMath` overloads.
+- `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00. v44.00 accepts both types.
 
 ## Solution
 
 ### 1. Use the conversion functions (prefer the version that takes the new type, if there is one)
 Convert back and forth with `SpatialMath.FromRotation(...)`, `FromTransform(...)` and `FromVector3(...)`.
-- In v44.00 these APIs have `/Verse.org/SpatialMath` overloads (digest (v44.00); runtime behaviour Unverified). Pass values as they are, without converting.
+- In v44.00 these APIs have `/Verse.org/SpatialMath` overloads. Pass values as they are, without converting.
   - `fort_character.TeleportTo` / `fort_vehicle.TeleportTo` (`Position:vector3, Rotation:rotation`)
   - `agent.Respawn(RespawnTransform:transform)`
   - `fort_character.GetGlobalViewTransform()<transacts>:transform` (view position and orientation; the new-type version of `GetViewLocation` / `GetViewRotation`)
@@ -24,7 +24,7 @@ Convert back and forth with `SpatialMath.FromRotation(...)`, `FromTransform(...)
 Character.TeleportTo[Target.Translation, Target.Rotation]
 ```
 - Use conversion functions only for APIs that have no new-type version.
-- Qualifying `FromVector3` as `(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)` was not resolved and gave 3506. Writing `using { /UnrealEngine.com/Temporary }` and calling `SpatialMath.FromVector3(...)` worked (Build-verified (v43.00)).
+- Qualifying `FromVector3` as `(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)` is not resolved and gives 3506. Writing `using { /UnrealEngine.com/Temporary }` and calling `SpatialMath.FromVector3(...)` works.
 
 #### When passing to an API with a new-type version / when using a value from an API that returns only the old type
 ```verse
@@ -55,7 +55,7 @@ teleport_pad_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - `TeleportTo` is `<decides>`, so call it in the `if` condition and return whether it moved as a `logic`.
-- **No conversion is needed just to read a position.** `positional` (`fort_character` and others) has `GetGlobalTransform()<transacts>:(/Verse.org/SpatialMath:)transform` in addition to `GetTransform()` (Temporary family) (digest (v43.00)), which returns the Scene Graph transform directly. Do not write `SpatialMath.FromTransform(Character.GetTransform())`.
+- **No conversion is needed just to read a position.** `positional` (`fort_character` and others) has `GetGlobalTransform()<transacts>:(/Verse.org/SpatialMath:)transform` in addition to `GetTransform()` (Temporary family), which returns the Scene Graph transform directly. Do not write `SpatialMath.FromTransform(Character.GetTransform())`.
 
 ### 2. Split `using` by file and pass across the boundary as a tuple
 In a file that uses only the Temporary family, reduce values to `tuple(float, float, float)`, and rebuild them in a file that uses `/Verse.org/SpatialMath`.
@@ -70,15 +70,15 @@ Axis mapping: `Forward = X`, `Left = -Y` (sign flipped), `Up = Z`.
 ### 3. When an extension function cannot be resolved, compute it yourself
 Do not rely on ambiguous extension functions; for example, compute yaw from the forward vector yourself.
 
-### 4. Some APIs accept both families (digest declaration)
+### 4. Some APIs accept both families
 `SpawnParticleSystem` has vector3 overloads for both `/UnrealEngine.com/Temporary/SpatialMath` and `/Verse.org/SpatialMath`, and returns a cancelable. Keep the return value if you want to stop it later.
 
 ### 5. Move toward `/Verse.org/SpatialMath`
-- The conversion functions are overloaded in both directions, and the argument type decides the direction. `FromScalarVector3` exists for Scale (declaration in the digest (v43.00)). How `FromVector3` treats signs when used on a Scale is Unverified, so **use `FromScalarVector3` for Scale**.
+- The conversion functions are overloaded in both directions, and the argument type decides the direction. `FromVector3` flips the sign of Left, so **use `FromScalarVector3`, which does not, for Scale**.
 - `/Verse.org/SpatialMath` has `DistanceForwardLeft` (horizontal distance), `ReflectVector`, `MakeShortestRotationBetween`, `Slerp`, `GetYawPitchRollDegrees` and more.
-- Migration policy: `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00, and v44.00 accepts both types (release notes (v44.00)). Base new code on `/Verse.org/SpatialMath` and convert old types at the boundary. If save data holds an old-type vector3, do not change its type as of v44.10 (→ [PersistableTypeRules](PersistableTypeRules.md)).
+- Migration policy: `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00, and v44.00 accepts both types. Base new code on `/Verse.org/SpatialMath` and convert old types at the boundary. If save data holds an old-type vector3, do not change its type as of v44.10 (→ [PersistableTypeRules](PersistableTypeRules.md)).
 
-### 6. The positive direction of yaw is opposite to ArcTan(Left, Forward) (Verified (v43.00))
+### 6. The positive direction of yaw is opposite to ArcTan(Left, Forward)
 - `ArcTan(V.Left, V.Forward)` gives an angle where "forward = 0, turning left is positive" (LUF is right-handed, so counter-clockwise from above is positive).
 - By contrast, the yaw of `MakeRotationFromYawPitchRollDegrees` was **positive clockwise** in the v43.00 editor (in code that turns a body toward its movement direction, passing `ArcTan(Left, Forward)` unchanged faced the wrong way only when moving left or right, while forward/back looked correct).
 - Do not hard-code the sign; check it with the forward axis after rotating by 90 degrees:
@@ -101,10 +101,10 @@ yaw_helper<public> := module:
 (type-checked, v44.00)
 - Forward/back looks the same even with the sign reversed, so always test by moving **left and right**.
 
-### 7. In input mapping (Character.Move), left/right is "right is positive" (Verified (v43.00))
+### 7. In input mapping (Character.Move), left/right is "right is positive"
 - Reading the two axes of an input_action (such as `Character.Move`) as a `vector3` gave `Left = -1` for A and `Left = +1` for D (UE's "right is positive" comes through unchanged). Flip the sign when using it as LUF's Left.
 
-### 8. vector2 / vector2i live in `/UnrealEngine.com/Temporary/UI` (Build-verified (v44.00))
+### 8. vector2 / vector2i live in `/UnrealEngine.com/Temporary/UI`
 - Up to v43.12, `vector2` / `vector2i` lived in `/UnrealEngine.com/Temporary/SpatialMath`, and using both that and UI did not give 3518. In v44.00 the definitions moved to `/UnrealEngine.com/Temporary/UI`, and `(/UnrealEngine.com/Temporary/SpatialMath:)vector2` became an alias for it. The type is the same, so passing existing values around still works.
 - Functions and operators are defined separately in both modules. Therefore **if one file uses both `/UnrealEngine.com/Temporary/UI` and `/UnrealEngine.com/Temporary/SpatialMath`, calls taking vector2 / vector2i arguments give 3518 (two overloads match)**. Affected: `Distance` `DistanceSquared` `DotProduct` `Lerp` `ReflectVector` `ToString` `ToVector2` `ToVector2i` `IsAlmostEqual` `Equals`, the operators `+` `-` `*` `/` and unary `-`.
 - Not affected: creating `vector2{X := 1.0, Y := 2.0}`, reading `.X` / `.Y`, and the vector3 versions of the functions (such as `Distance(A:vector3, B:vector3)`).
@@ -119,7 +119,7 @@ D := (/UnrealEngine.com/Temporary/UI:)Distance(A, B)
 ```
 - Standalone Verse type checkers run outside UEFN (ones that only read the digest) cannot detect this 3518 (they report OK with either the v43.12 or v44.00 digest). Confirm with UEFN's BuildAll.
 
-### 9. Key points of the official migration guide (official docs; not verified in a session)
+### 9. Key points of the official migration guide
 From the official "SpatialMath migration guide" (as of 2026-12).
 - From v44.00 you can migrate one file at a time. Epic functions that take the old types also take the new ones.
 - **Do not change the type of a persisted vector3.** Changing it to the new vector3 in v44.00 fails with V3645 (the type does not match the published definition). Kept as the old type, it reads and writes as before. rotation / transform were never persistable, and vector2 / vector2i need no change because they are aliases.

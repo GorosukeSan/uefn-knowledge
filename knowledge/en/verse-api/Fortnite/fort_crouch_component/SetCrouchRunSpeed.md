@@ -1,7 +1,7 @@
 # fort_crouch_component.SetCrouchRunSpeed
 
 > Summary: fort_crouch_component.SetCrouchRunSpeed
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -12,10 +12,10 @@ SetCrouchRunSpeed<native><public>(NewCrouchRunSpeed:float)<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_crouch_component.SetCrouchRunSpeed(333.0) → read CrouchRunSpeed back → restore` → `before=250.000000 afterSet=333.000000 restored=250.000000`
+- v44.00: `fort_crouch_component.SetCrouchRunSpeed(333.0) → read CrouchRunSpeed back → restore` → `before=250.000000 afterSet=333.000000 restored=250.000000`
 
 ## Specification (declarations)
-- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest). How values outside this range passed to `SetCrouchRunSpeed` are handled is not verified in the editor.
+- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest).
 
 ## Example
 ```verse

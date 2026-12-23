@@ -1,7 +1,7 @@
 # SpatialMath (module-level functions and values)
 
 > Summary: SpatialMath (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Values
 | Name | Declaration | Description (digest) |
@@ -78,7 +78,7 @@ FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealE
 - Angles: this differs by function. [MakeRotation](MakeRotation.md) uses radians (left-handed sign: a positive angle around +Z turns X → Y), [MakeRotationFromYawPitchRollDegrees](MakeRotationFromYawPitchRollDegrees.md) uses degrees, [AngularDistance](AngularDistance.md) returns radians, and [ToString](ToString.md) writes degrees.
 
 ## Conversions between the two SpatialMath modules
-- There is no unit conversion. A Y / Left of 0.0 does not become -0.0. Partially verified (v43.12, in the editor).
+- There is no unit conversion. A Y / Left of 0.0 does not become -0.0.
 
 ## Correspondence with /Verse.org/SpatialMath
 | This module | /Verse.org/SpatialMath | Difference |

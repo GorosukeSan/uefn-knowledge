@@ -1,7 +1,7 @@
 # Brand islands (islands built with brand assets): starting, switching and publishing
 
-> Summary: how to start an island that uses assets from a brand partnered with Epic (Creative and UEFN), add a brand to an existing island, change brands (Switch Brand), the publishing requirements and the effect on engagement payout. Includes how to spawn characters on Star Wars islands. Conditions and day counts are from the official documentation (checked 2026-12-17).
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Summary: how to start an island that uses assets from a brand partnered with Epic (Creative and UEFN), add a brand to an existing island, change brands (Switch Brand), the publishing requirements and the effect on engagement payout. Includes how to spawn characters on Star Wars islands.
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Adding a brand changes the publishing rules and the engagement payout scheme. Switching is also time-limited. If you assume you can simply remove it later, you can be locked in for 30 days.
@@ -40,4 +40,4 @@
 
 ## Related
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md) (publishing and revenue)
-- Official documentation (checked 2026-12-17): [Accessing brand content](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite), [Converting your island into a brand island](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite), [Working with Star Wars islands](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)
+- Official documentation (as of 2026-12-17): [Accessing brand content](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite), [Converting your island into a brand island](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite), [Working with Star Wars islands](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)

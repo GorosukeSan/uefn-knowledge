@@ -1,7 +1,7 @@
 # do
 
 > Summary: `do` starts the body of a `for`, either in the one-line form `for (...) do expr` or as `for:` plus `do:`. No other control expression takes it.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

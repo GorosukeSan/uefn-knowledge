@@ -1,7 +1,7 @@
 # Separating logic from visuals (state-change event → visual component)
 
 > Summary: A logic component knows nothing about meshes, materials or VFX and only sends a "changed" event to its own entity. A separate component attached to the same entity receives it and draws. This is essential when separating a shared library from project-specific visuals. The same idea applies when mass-producing visuals with PCG: do not attach logic to PCG output, but place it on a separate entity ([05_Tooling_AIWorkflow/PcgAndSceneGraph](../05_Tooling_AIWorkflow/PcgAndSceneGraph.md)).
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If you write visuals directly into logic, the library cannot be shared between projects and you touch the logic every time you swap the visuals.

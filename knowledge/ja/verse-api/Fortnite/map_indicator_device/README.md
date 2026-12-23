@@ -1,7 +1,7 @@
 # map_indicator_device
 
 > 要約: ミニマップと全体マップにカスタムの注目地点やマーカーを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -27,6 +27,3 @@ map_indicator_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates an objective pulse at `Agent`'s location pointing toward this device. |
 | [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse at `Agent`'s location. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

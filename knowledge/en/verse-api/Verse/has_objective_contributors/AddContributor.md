@@ -1,7 +1,7 @@
 # has_objective_contributors.AddContributor
 
 > Summary: Records `Agent` as a contributor.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AddContributor<native_callable><public>(Agent:agent)<transacts>:void = external 
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddContributor twice with the same player → Contributors.Length` → `after1=1 after2=2`
+- v44.00: `AddContributor twice with the same player → Contributors.Length` → `after1=1 after2=2`
 
 ## Specification (declarations)
 - Digest: "records as many times as `AddContributor` is called" (`Contributors` gets 1 item per call). Adding the same agent twice gives 2 items (the editor record is above).

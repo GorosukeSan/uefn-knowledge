@@ -1,7 +1,7 @@
 # powerup_device
 
 > Summary: Base class for various powerup devices offering common events like `ItemPickedUpEvent`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -69,9 +69,6 @@ powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
 | [Pickup](Pickup.md) | Grants this powerup to `Agent`. |
 | [Clear](Clear.md) | Removes the powerup effect from `Agent`. |
 | [ClearForAll](ClearForAll.md) | Removes the powerup effect without an agent reference. Requires *Apply To* set to *All Players*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

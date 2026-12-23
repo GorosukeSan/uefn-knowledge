@@ -1,7 +1,7 @@
 # Game.GetFortRoundManager
 
 > 要約: シミュレーションエンティティから`fort_round_manager`を返す。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `entity` の値に対して `X.GetFortRoundManager(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `シミュレーション entity と、作っただけの entity で GetFortRoundManager[]` → `fromSim=ok fromNew=fail`
+- v44.00: `シミュレーション entity と、作っただけの entity で GetFortRoundManager[]` → `fromSim=ok fromNew=fail`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # npc_behavior.FindCreativeObjectsWithTag
 
 > 要約: `tag_type`のタグを持つすべてのクリエイティブオブジェクトを`generator(creative_object_interface)`として返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

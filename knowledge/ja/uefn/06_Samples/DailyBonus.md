@@ -1,7 +1,7 @@
 # 1日1回だけのログインボーナス（日本時間）
 
 > 要約: 日本時間の0時で切り替わる、1人1日1回の報酬を作りたいときに使います。受け取った日は保存されます。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -117,7 +117,7 @@ TryClaimToday(Player:player)<decides><transacts>:void =
 `GrantItem`は巻き戻せないので、条件の中の`TryClaimToday`には含められません。そこで先に記録を確定させています。二重に渡ることは防げる代わりに、渡せなかった日の取り直しはできない順番です。granterに登録が無いと、その日の分は何も渡らずに終わります。
 
 ### 購読はdeferで解除する
-`OnBegin`は`Sleep(Inf)`で止めておき、終わるときに`defer`で購読を解除します。Verse VMを使わないセッションでは、止められたときに一番外側の`defer`が走らない場合があります（UEFNでは未確認）。確実に外す形は[ItemShop](ItemShop.md)で説明しています。
+`OnBegin`は`Sleep(Inf)`で止めておき、終わるときに`defer`で購読を解除します。`OnEnd`で解除する形は[ItemShop](ItemShop.md)で説明しています。
 
 ## 置き方
 1. `daily_bonus_device`をレベルに1つ置きます。
@@ -141,10 +141,6 @@ JstOffsetSeconds:float = 14400.0
 - `GetSecondsSinceEpoch`は、同じフレーム・同じトランザクションの中では同じ値を返します。日の判定にはそれで十分です。
 - 公開した後は、保存する型の形を自由に変えられません。項目は最初によく考えて決めましょう。
 - セーブの`weak_map`は、数に上限があります。ほかのセーブがある場合は1つにまとめます（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。型チェッカーは永続変数の上限の設定が無いため、その1件だけは除いて判定しています。
-- 未検証: UEFN での動き。
 
 ## 関連
 - [GetSecondsSinceEpochのAPI](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)

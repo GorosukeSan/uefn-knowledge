@@ -1,7 +1,7 @@
 # damage_volume_device
 
 > 要約: `agent`・乗り物・クリーチャーにダメージを与えられるエリアのボリュームを指定するデバイス。`effect_volume_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -57,6 +57,3 @@ damage_volume_device<public> := class<concrete><final>(effect_volume_device):
 | [GetDamage](GetDamage.md) | Returns the damage to be applied each tick within the volume. |
 | [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the zone. |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

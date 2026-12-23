@@ -1,7 +1,7 @@
 # quest.OnAbandon
 
 > Summary: Called when a participant abandons this quest.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<native><native_callable><protected>(Participant:quest_participant, Inf
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Order of calls for Join → Abandon` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Order of calls for Join → Abandon` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## Specification (declarations)
 - Editor record: on Abandon the call order is `OnAbandon` of the collection → `OnAbandon` of the participant → `OnAbandon` of the quest (the reverse of Join).

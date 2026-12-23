@@ -1,7 +1,7 @@
 # ShieldPotion_BR_PreSeason_Rare
 
 > Summary: LegacyShieldPotion_BR_PreSeason_Rare
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Items`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
 
 ## Declaration
 ```verse

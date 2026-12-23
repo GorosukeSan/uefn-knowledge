@@ -1,7 +1,7 @@
 # entity.GetEntities
 
 > 要約: 直下の子 entity の配列を返す（孫は含まない）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,10 +16,9 @@ GetEntities<native><final><public>()<reads>:[]entity
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `子 1・孫 1 の entity の GetEntities().Length` → `1`
-- 片側だけ確認（v44.00 実機）: `A, B, C の順に足したときの GetEntities() の並び` → `ABC`
-- 片側だけ確認（v44.00 実機）: `子 1・孫 1 で、GetEntities() の長さと再帰の子孫数、孫の GetParent[] が親か子かを比べる` → `direct=1 descAll=3 gParentIsK=t gParentIsP=f` — 2方向目: GetEntities().Length が 1（孫は含まない）
-- 確認済み（v44.00 実機、2 方向: 数と、孫からの GetParent・子孫の再帰の数）
+- v44.00: `子 1・孫 1 の entity の GetEntities().Length` → `1`
+- v44.00: `A, B, C の順に足したときの GetEntities() の並び` → `ABC`
+- v44.00: `子 1・孫 1 で、GetEntities() の長さと再帰の子孫数、孫の GetParent[] が親か子かを比べる` → `direct=1 descAll=3 gParentIsK=t gParentIsP=f` — 2方向目: GetEntities().Length が 1（孫は含まない）
 
 ## 仕様
 - 子を RemoveFromParent で外すと、次の `GetEntities()` から消える。外した子の孫は子に付いたまま（UEFN 実機の記録）。

@@ -1,7 +1,7 @@
 # day_sequence_device.IsEnabled
 
 > 要約: 有効なら成功し、無効なら失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `IsEnabled → Disable → IsEnabled → Enable → IsEnabled → FadeOut → FadeIn` → `start=1 disable=0 enable=1`
+- v44.00: `IsEnabled → Disable → IsEnabled → Enable → IsEnabled → FadeOut → FadeIn` → `start=1 disable=0 enable=1`
 
 ## 例
 ```verse

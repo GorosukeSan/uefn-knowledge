@@ -1,7 +1,7 @@
 # fort_character.IsActive
 
 > 要約: `fort_character` がワールド内にいて倒されていなければ成功する（`<decides>`）。非アクティブだと多くのキャラクター操作は黙って失敗するため、その場合を扱いたいなら `IsActive` で確認する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsActive<public>()<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `スポーンして立っている状態で各 Is〜[]` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0 vulnerable=1`
+- v44.00: `スポーンして立っている状態で各 Is〜[]` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0 vulnerable=1`
 <!-- CHK:BEGIN -->
 
 ## 注意点

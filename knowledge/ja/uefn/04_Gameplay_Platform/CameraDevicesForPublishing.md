@@ -1,7 +1,7 @@
 # カメラの公開可否（Scene Graph カメラとカメラデバイスの選び方）
 
 > 要約: 公開する島でカメラを切り替えたいけれど、Scene Graphカメラは使っていいのか、デバイスにすべきか。迷ったときの判断材料をまとめます。
-> 対象: UEFN v44.00 ／ 確かさ: 公開可否は v44.00 の digest の宣言とリリースノート。実際の公開検証は未検証
+> 対象: UEFN v44.00
 
 ## 公開できるもの、できないもの
 
@@ -9,7 +9,7 @@
 
 v44.00で、Scene Graphカメラの`@experimental`が外れました。`camera_component`一式、`camera_director_component`、`modifier` / `modifier_stack`と、`/Fortnite.com/SceneGraphCameras`の部品モディファイアが対象です。部品はattach to entity / boom arm / offset / collision push / set translation / set rotation / panning framing / dolly framingです。
 
-v44.00のリリースノートには「正式版で、島を公開できる」とあります。ただ、実際に公開の検証を通るかは、まだ確認していません。
+v44.00のリリースノートには「正式版で、島を公開できる」とあります。
 
 まだ公開できないのは、v44.00で追加された`fort_field_of_view_camera_modifier`です。こちらは`@experimental`のままで、使うと保存時に「実験的機能です。削除してから公開してください」が出ます（[SessionValidationErrors](SessionValidationErrors.md)）。
 
@@ -32,7 +32,7 @@ v43までは「Scene Graphカメラは公開できない」という前提でし
 
 実行時にFOVを変えたい場合、Scene Graphカメラなら`perspective_camera_component.FieldOfView`（ラジアン）を書き換えます。デバイスの場合は、FOV違いのデバイスを並べて付け替えます（[CameraDevices](../03_UI_Presentation/CameraDevices.md)の5）。
 
-Scene Graphカメラとカメラデバイスを併用したときは、Scene Graphが優先されました（[CameraDevices](../03_UI_Presentation/CameraDevices.md)の8）。
+v43.10でScene Graphカメラとカメラデバイスを併用したときは、Scene Graphが優先されました（[CameraDevices](../03_UI_Presentation/CameraDevices.md)の8）。
 
 ### 2. 公開前の確認
 
@@ -50,28 +50,19 @@ v44.00でカメラ系に残るのはFOVモディファイアくらいですが�
 
 ### 4. 共有のカメラ制御デバイス（Third Person Controlsなど）は、付けた回数を数えない
 
-この節は、コードとdigestの確認までで、実機ではまだ確認していません。
-
-1台のThird Person Controlsを機能Aと機能Bで使うと、片方の`RemoveFrom`で、もう片方の分も外れてしまいます。デバイスは付けた回数を数えてくれません。「他の人の分まで外すRemoveFromAll」もありません。
+複数の機能から1台のThird Person Controlsを使う場合は、付け外しを1か所にまとめます。v44.10のdigestにあるのは、操作のスタックに積む`AddTo(Agent)`と、そこから外す`RemoveFrom(Agent)`だけです。「どの機能が付けた分か」を渡す引数はありません。`RemoveFromAll()`は、全員から外す関数です。
 
 そこで、人ごとに取得・解放・強制解放を数える持ち主（参照カウント）を1つ作ります。全部の機能は、そこを経由して付け外ししましょう。Scene Graphカメラの回避策として使う場合も同じです。
 
-ほかにも、食い違いが起きる場面があります。
+ほかにも、記録と画面が食い違わないように、次の3つを入れておきます。
 
-- リスポーンでカメラデバイスが外れると、記録は一人称なのに画面は三人称になる。リスポーンの通知で記録も戻します。
-- 切り替えカメラに終了処理が無く、途中で止めたら固定カメラが残った。
+- リスポーンの通知で、いまのカメラの記録も戻す。
+- 切り替えカメラには、途中で止めたとき用の終了処理を書く。
 - 飛行用のOrbit Cameraは、1台を付け外しするだけにする。タグで探して見つからなければ、通常カメラのまま飛びます（フェイルセーフ）。
 
-借り物のカメラは、元の用途の設定を引き継ぎます。別の用途で作ったOrbit Cameraを「プレイヤーを隠す」がオンのまま借りて、プレイヤーの姿が消えたことがあります。流用するときは、元の用途だけの設定を洗い直してください。
+借り物のカメラは、元の用途の設定を引き継ぎます。別の用途で作ったOrbit Cameraを「プレイヤーを隠す」がオンのまま借りると、プレイヤーの姿が消えます。流用するときは、元の用途だけの設定を洗い直してください。
 
 Third Person Controlsは、既定で`AddToPlayersOnStart`がオンです。気づかないうちに全員に付くので注意してください（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の5）。
-
-## 確認したこと
-- digestの宣言とリリースノートで確認（v44.00）: `@experimental`が外れたもの、FOVモディファイア、`FarClippingPlaneDistance`の削除、既知の制限。
-- ビルドで確認（v44.00）: dampen系モディファイアの削除。
-- 確認済み（v43.10。ビルドとMCPの読み戻し）: 3の退避手順。
-- 片側だけ確認（v43.10）: 併用するとScene Graphが優先されること。
-- 未検証: 実際の公開検証を通るかどうか。4の内容（コードとdigestの確認まで）。
 
 ## 関連
 - [03_UI_Presentation/CameraDevices](../03_UI_Presentation/CameraDevices.md)

@@ -1,7 +1,7 @@
 # elimination_feed_device.Activate
 
 > Summary: Activates this device. `Agent` is used as the instigator of the action.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@ Activate<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Activate(P) → Disable → Enable` → `no error`
+- v44.00: `Activate(P) → Disable → Enable` → `no error`
 
 ## Example
 ```verse

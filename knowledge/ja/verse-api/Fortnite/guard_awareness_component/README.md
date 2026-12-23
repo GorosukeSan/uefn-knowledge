@@ -1,7 +1,7 @@
 # guard_awareness_component
 
 > 要約: Fortnite ガードの知覚を管理するコンポーネント。`npc_awareness_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

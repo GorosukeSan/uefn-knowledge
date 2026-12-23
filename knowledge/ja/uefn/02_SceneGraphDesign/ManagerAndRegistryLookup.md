@@ -1,7 +1,7 @@
 # Manager / Registry の探し方と依存の表明
 
 > 要約: 「世界に1つ」のマネージャーや親のcomponentを探すコードがあちこちに散らばって、どれが返るか分からない。そんなときのための、探し方のまとめ方と、見つからない場合の扱い方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.00
 
 ## 探し方がばらつくと困る
 
@@ -113,7 +113,7 @@ Forget(Agent:agent):void =
 
 `var M:manager_component = manager_component{Entity := entity{}}`でいったん初期化しておきます。そして開始時に、`set M = Entity.GetComponent[...] or Err("…がありません")`を実行します。
 
-構成のミスにすぐ気付けますが、本番では避けます。この書き方はまだ確かめていません。
+構成のミスにすぐ気付けますが、本番では避けます。`Err`は回復できない実行時エラーで、同じデバイスから始めたほかの処理も止まるためです（[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10）。
 
 ### 9. 失敗分岐は黙らせない
 
@@ -126,12 +126,6 @@ Forget(Agent:agent):void =
 他のManagerの`OnBeginSimulation`や`OnSimulate`の初期化より後に動かしたくて、`Sleep(0.1)`で待つ書き方もあります。これでは順番は保証されません。
 
 この場合は、相手に「準備できた」イベントを出してもらって、こちらはそれをAwaitします。[PerPlayerEntityPattern](PerPlayerEntityPattern.md)の共通の原則3と、[04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)のリトライも参考になります。
-
-## 確認したこと
-- ビルドで確認（v43.00）: `first`はブロック形だけ使えること。
-- コードは型チェック済みです（v44.00）。
-- `FindDescendantComponents`の順が未規定なことと、起点のentityも含むことは、digestの宣言が元です。
-- 未検証: 8のダミー初期化とErrを使う方法。
 
 ## 関連
 - [SceneEventRouting](SceneEventRouting.md)

@@ -1,7 +1,7 @@
 # SpatialMath.TransformVector
 
 > Summary: Makes a `vector3` by applying `InTransform` to `InVector`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -14,10 +14,10 @@ TransformVector<public>(InTransform:(/UnrealEngine.com/Temporary/SpatialMath:)tr
 
 ## Specification
 - **It also adds the translation** (the vector is transformed as a point).
-- Partially verified (v43.12, in the editor): translation X10, Yaw 90, scale 2 gives X → (10,2,0).
+- v43.12: translation X10, Yaw 90, scale 2 gives X → (10,2,0).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Transform X with a transform of translation X10, Yaw90 and scale 2` → `TransformVector=(X=10.000000,Y=2.000000,Z=0.000000) NoScale=(X=10.000000,Y=1.000000,Z=0.000000)`
+- v44.00: `Transform X with a transform of translation X10, Yaw90 and scale 2` → `TransformVector=(X=10.000000,Y=2.000000,Z=0.000000) NoScale=(X=10.000000,Y=1.000000,Z=0.000000)`
 
 ## Notes
 - To ignore the scale, use [TransformVectorNoScale](TransformVectorNoScale.md).

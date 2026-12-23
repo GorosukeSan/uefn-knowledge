@@ -1,7 +1,7 @@
 # occupancy_component.Disable
 
 > 要約: 無効にする。無効の occupancy_component は占有できない（今の占有者はそのまま）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Disable<native><override>():void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `X で占有中に Disable → Y で Occupy → Vacate して Enable` → `withOcc[en=f can=t occupant=some] disabled[en=f can=t occupant=none] occ=fail enabled[en=t can=t occupant=none]`
+- v44.00: `X で占有中に Disable → Y で Occupy → Vacate して Enable` → `withOcc[en=f can=t occupant=some] disabled[en=f can=t occupant=none] occ=fail enabled[en=t can=t occupant=none]`
 
 ## 仕様
 - 実機: 占有中に `Disable` すると `en=f occupant=some`（占有者は残る）。`Vacate` した後も無効のまま別の entity で `Occupy` すると失敗した（`occ=fail`）。

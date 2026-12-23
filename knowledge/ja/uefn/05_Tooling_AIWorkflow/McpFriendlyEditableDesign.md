@@ -1,11 +1,11 @@
 # MCP で設定できる @editable の設計（デバイス参照・配列・入れ子の回避）
 
 > 要約: AIやスクリプトにMCPで値を入れさせたいのに、配列や入れ子の`@editable`に値が入らない、とならないための型の選び方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（型ごとの実測は [McpEditableTypeMatrix](McpEditableTypeMatrix.md)）
+> 対象: UEFN v43.00
 
 MCPで値を流し込む前提のVerse componentやデバイスは、`@editable`の型を「MCPで書ける形」に寄せておくのがオススメです。どうしても書けない型を使う場合は、エディタ作業として残す手順を最初から用意しておきます。
 
-このページの`SetComponentProperty`はv43.xの手順です。v44.00の一覧には無いので、型ごとの結果は`ObjectToolset`経由で確かめ直してください（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+このページの`SetComponentProperty`はv43.xの手順です。v44.00の一覧には無く、componentを`ObjectToolset`の`instance`に渡して書きます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
 
 ## 書きにくい型
 
@@ -101,7 +101,7 @@ Verseのコードに既定値を書いておき、同じキーが`@editable`側�
 
 ### 7. 既存プロジェクトでMCPから設定しにくい欄を減らす
 
-`@editable`を全部洗い出すと、MCPで入れにくいのは、Verseクラスやアセットの配列、デバイスの配列、数値や文字の配列でした。方針は「配列は1要素 = 1子entity＋component」「デバイスの配列はタグで探す」で、今の配置値をMCPで読んでから移します。
+`@editable`を全部洗い出して、MCPで入れにくい欄を拾います。Verseクラスやアセットの配列、デバイスの配列、数値や文字の配列です。方針は「配列は1要素 = 1子entity＋component」「デバイスの配列はタグで探す」で、今の配置値をMCPで読んでから移します。
 
 置いてある値は、配置側ではなくプレハブ側が持っていることがあります。過去の値は、リビジョン管理の古い版から取り出して戻せます。
 
@@ -111,14 +111,9 @@ Verseクラスの配列を持つ設定の塊を別の場所にもう1つ作り�
 
 ## やりがちな失敗
 
-自動化する前提のcomponentに、`[]my_class`や`?device`の`@editable`を足してしまうことがあります。**自動生成のコードはこの形に流れやすいです**（この傾向はまだ確認していません）。「`@editable`は非option、配列は子entity」を決まりにして、lintで数えましょう。
+自動化する前提のcomponentに、`[]my_class`や`?device`の`@editable`を足してしまうことがあります。「`@editable`は非option、配列は子entity」を決まりにして、lintで数えましょう。
 
 `SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスは黙って無視されます。また、コードの既定値だけにして、エディタで差し替える口を消さないようにしましょう。
-
-## 確認したこと
-- 片側だけ確認（v43.00のエディタ）: 未設定のアセット参照・デバイス参照にrefPathを渡して書けること。
-- 片側だけ確認（v43.10）: 7の、MCPで設定しにくい欄の洗い出しと置き換え方。
-- 未検証: 自動生成のコードが配列やoptionの`@editable`に流れやすいという傾向。
 
 ## 関連
 - [McpEditableTypeMatrix](McpEditableTypeMatrix.md)

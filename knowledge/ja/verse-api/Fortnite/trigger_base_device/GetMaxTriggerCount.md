@@ -1,7 +1,7 @@
 # trigger_base_device.GetMaxTriggerCount
 
 > 要約: このデバイスがトリガーできる最大回数を返す。`0` は回数に上限がないことを表す。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetMaxTriggerCount<public>()<transacts>:int = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、読み返しと、上限で止まったイベント数）: `SetMaxTriggerCount(2) → Trigger ×3（発動数を数える）→ Reset → 残り → 0 に戻す` → `max0=0 remain0=0 | max2=2 remain=2 | after1=1 | after3=0 events=2 | afterReset=2 eventsAfterResetTrigger=3`
+- v44.00: `SetMaxTriggerCount(2) → Trigger ×3（発動数を数える）→ Reset → 残り → 0 に戻す` → `max0=0 remain0=0 | max2=2 remain=2 | after1=1 | after3=0 events=2 | afterReset=2 eventsAfterResetTrigger=3`
 <!-- CHK:BEGIN -->
 
 ## 例

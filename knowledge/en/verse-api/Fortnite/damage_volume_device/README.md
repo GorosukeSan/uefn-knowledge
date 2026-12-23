@@ -1,7 +1,7 @@
 # damage_volume_device
 
 > Summary: Used to specify an area volume which can damage `agent`s, vehicles, and creatures.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -57,6 +57,3 @@ damage_volume_device<public> := class<concrete><final>(effect_volume_device):
 | [GetDamage](GetDamage.md) | Returns the damage to be applied each tick within the volume. |
 | [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the zone. |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

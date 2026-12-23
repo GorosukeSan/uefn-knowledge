@@ -1,7 +1,7 @@
 # sight_data
 
 > 要約: 視覚の知覚データ。明瞭さ `Clarity`、位置 `Position`、検出者の位置 `DetectorPosition` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

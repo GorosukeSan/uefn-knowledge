@@ -1,7 +1,7 @@
 # Verse.operator'+'
 
 > Summary: Returns a new set that is the union of all elements in `InSetL` set and `InSetR`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -27,7 +27,7 @@ operator'+'<public>(Lhs:string, Rhs:diagnostic)<computes>:diagnostic = external 
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Contains of {a} + {b}` → `a=ok b=ok`
+- v44.00: `Contains of {a} + {b}` → `a=ok b=ok`
 
 ## Specification
 ### Numeric `+` (built-ins not listed in the digest)

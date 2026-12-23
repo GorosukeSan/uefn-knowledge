@@ -1,7 +1,7 @@
 # Finding entities (Find functions) and streaming (UE6)
 
-> Summary: FindDescendantEntities includes the starting entity and has no defined order. Ancestor searches stop below the simulation_entity. Streaming is enabled only for a level_entity with a streaming_component, and streamed entities go through the normal lifecycle.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Summary: FindDescendantEntities includes the starting entity and has no defined order. Ancestor searches go up to and include the simulation_entity. Streaming is enabled only for a level_entity with a streaming_component, and streamed entities go through the normal lifecycle.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -16,10 +16,10 @@ Two systems: searching the tree for entities and components (EntityRegistry), an
 | `FindDescendantComponents(type)` | Includes its own | |
 | `FindAncestorEntities(type)` | No | |
 | `FindAncestorEntitiesWithComponent(type)` | No | |
-| `FindAncestorComponents(type)` | No (Unverified) | |
-| `FindDescendantEntitiesWithTag(tag)` | Unverified | Search by tag |
+| `FindAncestorComponents(type)` | No | |
+| `FindDescendantEntitiesWithTag(tag)` | Yes | Search by tag. When started from the simulation_entity, the result does not include it |
 
-All return something you can iterate, and **order is not guaranteed**. Count descendants excluding yourself (Unverified):
+All return something you can iterate, and **order is not guaranteed**. Count descendants excluding yourself:
 
 ```verse
 using { /Verse.org/Verse }
@@ -43,9 +43,9 @@ child_counter_component<public> := class<final_super>(component):
 ### Search
 
 - On the server, a per-type index is built for each simulation_entity, speeding up searches and `SendDown`.
-- Clients get no index, so they presumably take the slower full traversal (Unverified).
+- Clients get no index, so they walk the whole tree.
 - If the starting entity is already destroyed, the result is empty.
-- Ancestor searches follow `GetParent`, so they stop below the simulation_entity (Unverified).
+- Ancestor searches walk up the parents to the simulation_entity, include it, and go no higher.
 
 ### Streaming
 
@@ -60,7 +60,7 @@ child_counter_component<public> := class<final_super>(component):
 
 - Do not assume the first result is the nearest or the first added.
 - Descendant search results include the starting entity.
-- Loading may take more than one frame; do not assume everything is present at start (Unverified).
+- Cells are added within a time budget, so loading may spread over several frames. Do not assume everything is present at start.
 
 ## Related
 

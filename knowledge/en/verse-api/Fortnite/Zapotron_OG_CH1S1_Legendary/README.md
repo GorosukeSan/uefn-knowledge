@@ -1,7 +1,7 @@
 # Zapotron_OG_CH1S1_Legendary
 
 > Summary: Deprecated. Please use Zapotron_OG_CH1S2_Legendary instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Weapons`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Weapons`
 
 ## Declaration
 ```verse

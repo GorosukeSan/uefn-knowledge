@@ -1,7 +1,7 @@
 # interface
 
 > Summary: An `interface` defines the methods and fields an implementer must provide. A class can implement any number; interfaces can inherit interfaces. Methods with bodies and fields with defaults are allowed.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -26,7 +26,7 @@ c := class(name):
 - The qualifier `(i:)F()` does not call the parent implementation (warning V2003); use `(super:)`.
 
 ## Observed behaviour
-- `Verified` (v44.10): default implementations, overrides and default fields work through the interface type.
+- v44.10: default implementations, overrides and default fields work through the interface type.
 
 ## Samples
 (type-checked, v44.10)

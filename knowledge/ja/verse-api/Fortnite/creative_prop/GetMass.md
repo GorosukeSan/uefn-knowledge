@@ -1,7 +1,7 @@
 # creative_prop.GetMass
 
 > 要約: `creative_prop` の質量をキログラムで返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetMass<native><public>()<reads>:float
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `GetDynamic の既定・GetMass → 2m 上へ TeleportTo → SetDynamic(true) → GetDynamic と 1 秒で落ちた高さ` → `valid=1 dynamic0=0 mass=38.841908 set->dynamic=0 fell=0.000000`
+- v44.00: `GetDynamic の既定・GetMass → 2m 上へ TeleportTo → SetDynamic(true) → GetDynamic と 1 秒で落ちた高さ` → `valid=1 dynamic0=0 mass=38.841908 set->dynamic=0 fell=0.000000`
 
 ## 例
 ```verse

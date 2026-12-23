@@ -1,7 +1,7 @@
 # volume_device
 
 > 要約: エージェントがボリュームに出入りするのを追跡するデバイス。`AgentEntersEvent`・`AgentExitsEvent` に加え、プロップの出入りのイベントも持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,6 +39,3 @@ volume_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
 | [IsInVolume](IsInVolume.md) | Succeeds when `Agent` is in the volume. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

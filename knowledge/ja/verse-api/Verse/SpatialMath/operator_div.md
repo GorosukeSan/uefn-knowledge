@@ -1,7 +1,7 @@
 # SpatialMath.operator'/'
 
 > 要約: Makes a `vector3` by dividing the components of `Left` by `Right`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -36,7 +36,7 @@
 | `/` | vector3 | vector3 | 成分ごとの商 | `<computes>` |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0,1,0)/0.0 と (0,4,0)/(1,2,1)` → `{Forward = NaN, Left = NaN, Up = Inf} {Forward = 0.000000, Left = 0.000000, Up = 2.000000}`
+- v44.00: `(0,1,0)/0.0 と (0,4,0)/(1,2,1)` → `{Forward = NaN, Left = NaN, Up = Inf} {Forward = 0.000000, Left = 0.000000, Up = 2.000000}`
 
 ## 注意点
 - 長さで割って正規化するときは、長さが 0 だと NaN が混ざる（[MakeUnitVector](../vector3/MakeUnitVector.md) と同じ）。結果を [IsFinite](../vector3/IsFinite.md) で確かめるか、割る前に 0 を除く。

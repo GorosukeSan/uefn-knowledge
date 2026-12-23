@@ -1,7 +1,7 @@
 # player.IsActive
 
 > 要約: プレイヤーがゲームに参加中なら成功（weak_map のキーに使える状態）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsActive<native><public>()<decides><reads>:void
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `参加中のプレイヤーで IsActive[]` → `active`
+- v44.00: `参加中のプレイヤーで IsActive[]` → `active`
 
 ## 仕様
 - NPC の agent や、すでに抜けたプレイヤーに対しては失敗する（digest の説明: 「joined the game and not yet left」）。

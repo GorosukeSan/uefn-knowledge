@@ -1,7 +1,7 @@
 # powerup_device.Clear
 
 > Summary: Removes the powerup effect from `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ Clear<public>(Agent:agent):void = external {}
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 - `@available {MinUploadedAtFNVersion := 4120}` (usable in projects uploaded with v41.20 or later)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

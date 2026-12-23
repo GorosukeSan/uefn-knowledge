@@ -1,7 +1,7 @@
 # party_member_info
 
 > 要約: パーティメンバーごとの情報を表すクラス（`member_info_interface` を継承）。将来のバージョンでフィールドが追加される可能性がある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Social`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Social`
 
 ## 宣言
 ```verse

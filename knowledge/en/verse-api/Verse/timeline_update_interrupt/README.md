@@ -1,7 +1,7 @@
 # timeline_update_interrupt
 
 > Summary: Class that indicates the reason behind why a timeline's update was interrupted.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse
@@ -11,6 +11,3 @@ timeline_update_interrupt<native><public> := class:
 ```
 
 - `@available {MinUploadedAtFNVersion := 4410}` (usable in projects uploaded with v44.10 or later)
-
-## Behavior in the editor
-(Unverified)

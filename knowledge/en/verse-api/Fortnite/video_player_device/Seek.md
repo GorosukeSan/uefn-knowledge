@@ -1,7 +1,7 @@
 # video_player_device.Seek
 
 > Summary: Seeks to the *Triggered Seek Time*. Caution: The stream will pause while the video buffers when seeking.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Seek<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `TakeControl → Restart → Seek → EnterFullScreen(P) → ExitFullScreen → MakePIPFullScreen → MakePIPDefaultSize → HidePIP → DisableCollision → EnableCollision → ReleaseControl → EndForAll → Disable → Enable` → `no error`
+- v44.00: `TakeControl → Restart → Seek → EnterFullScreen(P) → ExitFullScreen → MakePIPFullScreen → MakePIPDefaultSize → HidePIP → DisableCollision → EnableCollision → ReleaseControl → EndForAll → Disable → Enable` → `no error`
 
 ## Notes
 - While seeking, the stream pauses while the video is buffered.

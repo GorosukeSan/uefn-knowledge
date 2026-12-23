@@ -1,7 +1,7 @@
 # hearing_data
 
 > Summary: Hearing perception data.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

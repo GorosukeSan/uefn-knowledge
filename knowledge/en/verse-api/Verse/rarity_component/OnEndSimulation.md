@@ -1,7 +1,7 @@
 # rarity_component.OnEndSimulation
 
 > Summary: rarity_component.OnEndSimulation
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ OnEndSimulation<override>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveFromParent an entity with a rarity_component whose Rarity is epic` → `rarityAfterRemove=epic inScene=false`
+- v44.00: `RemoveFromParent an entity with a rarity_component whose Rarity is epic` → `rarityAfterRemove=epic inScene=false`
 
 ## Specification
 - Even after `RemoveFromParent` on an entity with `Rarity` set to `epic`, `Rarity` stays `epic` and `inScene=false` (UEFN editor record). The value is not lost after removal.

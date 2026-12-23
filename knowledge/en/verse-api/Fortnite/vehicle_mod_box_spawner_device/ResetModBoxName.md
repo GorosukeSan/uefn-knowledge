@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.ResetModBoxName
 
 > Summary: Reset the names of this device's mod boxes, if the name has been customized.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ResetModBoxName<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ResetModBoxName()` → `no error`
+- v44.00: `ResetModBoxName()` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

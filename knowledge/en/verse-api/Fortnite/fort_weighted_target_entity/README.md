@@ -1,7 +1,7 @@
 # fort_weighted_target_entity
 
 > Summary: A target entity paired with the weight it contributes to a framing calculation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/SceneGraphCameras`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # capture_area_device.DeactivateObjectivePulse
 
 > Summary: Deactivates the objective pulse for this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ DeactivateObjectivePulse<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DeactivateObjectivePulse` → `no error`
+- v44.00: `DeactivateObjectivePulse` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

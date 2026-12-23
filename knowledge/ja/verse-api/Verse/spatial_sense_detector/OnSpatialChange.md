@@ -1,7 +1,7 @@
 # spatial_sense_detector.OnSpatialChange
 
 > 要約: 対になる emitter との重なりが変わったときに呼ばれる（上書き用）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnSpatialChange<native_callable><protected>(Emitter:spatial_sense_emitter, State
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `OnSpatialChange を上書きした detector で、emitter を置く → RemoveFromEntity` → `onSpatialChange=[Active,Active,Active,Active,Active,Active,Active,Inactive]`
+- v44.00: `OnSpatialChange を上書きした detector で、emitter を置く → RemoveFromEntity` → `onSpatialChange=[Active,Active,Active,Active,Active,Active,Active,Inactive]`
 
 ## 仕様
 - 実機: `OnSpatialChange` を上書きした hearing detector に emitter を置くと `Active` が繰り返し報告され、`RemoveFromEntity` すると最後に `Inactive` が来た。

@@ -1,7 +1,7 @@
 # Marketplace.ShowOffersDialog
 
 > Summary: DEPRECATED - Use `ShowOffersDialog` from the /UnrealEngine.com/Marketplace module instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Marketplace`
 
 ## Declaration
 ```verse

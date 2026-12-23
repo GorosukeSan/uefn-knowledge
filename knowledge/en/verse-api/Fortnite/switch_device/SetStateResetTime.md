@@ -1,7 +1,7 @@
 # switch_device.SetStateResetTime
 
 > Summary: Updates the *State Reset Time* for the device, in seconds, clamped to the Min and Max defined in the device. This will not apply to any state reset timers currently in effect. Set to 0.0 to disable the State Reset Time. Set to less than 0.0 to reset to default.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -22,7 +22,7 @@ SetStateResetTime<public>(Agent:agent, Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetStateResetTime(3.0) / SetStateResetTime(P, 4.0) → GetStateResetTime` → `before=-1.000000 after=3.000000 agent=4.000000 global=4.000000`
+- v44.00: `SetStateResetTime(3.0) / SetStateResetTime(P, 4.0) → GetStateResetTime` → `before=-1.000000 after=3.000000 agent=4.000000 global=4.000000`
 <!-- CHK:BEGIN -->
 
 ## Notes

@@ -1,7 +1,7 @@
 # healing_cactus_device.Burst
 
 > Summary: Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players will only be healed if `Heal Targets` is set to `Everyone`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,9 +18,6 @@ Burst<public>():void = external {}
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

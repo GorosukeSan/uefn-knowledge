@@ -1,7 +1,7 @@
 # Character（モジュール直下の関数・値）
 
 > 要約: `Character` モジュール。遠隔武器・リロード・ジャンプ・インタラクトなどの入力アクションを値として持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Input/Character`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Input/Character`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

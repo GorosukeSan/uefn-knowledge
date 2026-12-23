@@ -1,7 +1,7 @@
 # Procedure to remove experimental / deprecated APIs from code and the level
 
 > Summary: How to remove APIs that became experimental or epic_internal without breaking components that are already placed. Match the digest's `@experimental` mechanically, keep the class and `@editable` and comment out only the body, delete prefab-derived entities from the prefab itself, and back up the asset side outside Content because a code rollback does not cover it.
-> Applies to: UEFN v43.12 | Confidence: Partially verified
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - Experimental features block publishing (a Scene Graph camera in a production path prevents publishing). In v43.10, the Scene Graph camera's `fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier` became `epic_internal` (3593), and the argument of `AddModifier` changed to a single `modifier(camera_state)` (3509).
@@ -11,7 +11,7 @@
 
 ### 1. Find usages mechanically from the digest
 - Extract the `@experimental` declarations from the latest API list (the digest) and match them against all `.verse` files. Exclude false hits on your own variables with the same name.
-- A name that is not in the digest is read as the nearest real name (example: the requested "fixed-point camera device" is `gameplay_camera_fixed_point_device` / `gameplay_camera_orbit_device` in the digest). Write the reinterpretation in the record.
+- A name that is not in the digest is read as the nearest real name (example: the "fixed-point camera" device is `gameplay_camera_fixed_point_device` in the digest). Write the reinterpretation in the record.
 
 ### 2. Do not delete classes, `@editable` fields or enums; comment out only the body
 - Comment out only the part that calls the API, and report "disabled" with `Print` when it stops being used. Add a marker so you can restore it later with grep.
@@ -31,11 +31,11 @@
 ### 5. Changes on the asset side do not come back with a code rollback
 - Even on the premise of "roll back and restore later", changes to assets such as prefabs and external actors do not come back with a Verse rollback. Save the original files, keeping the folder structure, under `_Backup/<name>/` (**outside Content**; not part of packaging) and attach a `files.txt`. Align both the code rollback and the asset restoration.
 - A rollback erases every change "from the chosen point onward". Unrelated fixes added after the removal (a save-variable fix, a key assignment) are erased with it. If there are fixes you want to keep, use a method that restores only the marked places without rolling back.
-- For large deletions (an alternative implementation of flight, many packages related to Orbit), move them to `backup/<name_date>` before deleting. If the policy is reversed, set the old version aside too and append a "restored" entry to the change history.
+- For large deletions that span many packages, move them to `backup/<name_date>` before deleting. If the policy is reversed, set the old version aside too and append a "restored" entry to the change history.
 
 ### 6. Related checks
 - A reused part inherits settings specific to its original use, so re-check those settings when you reuse it.
-- A `weak_map(player, …)` directly under a module becomes persistent data (found as a side effect of the experimental removal work; detect it before publishing).
+- A `weak_map(player, …)` directly under a module becomes persistent data. Before publishing, check that you have not created one unintentionally.
 
 ## Anti-patterns
 - Deleting classes and `@editable` fields that can no longer be used all at once.

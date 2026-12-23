@@ -1,7 +1,7 @@
 # map_layer.IsEnabled
 
 > Summary: Succeeds if this layer is enabled. Fails if it is disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ IsEnabled<override><native>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEnabled of the registered layer → Disable → Enable, and IsActiveFor[P] when P is put in the group` → `noMember en=1 act=0 | addMember=ok en=1 act=1 | disabled en=0 act=1 | enabled en=1 act=1 | memberRemoved en=1 act=0 | layerRemoved act=0`
-- Partially verified (v44.00, in the editor): it stays successful with no players in the group, after removal and after unregistering. It fails only after Disable.
+- v44.00: `IsEnabled of the registered layer → Disable → Enable, and IsActiveFor[P] when P is put in the group` → `noMember en=1 act=0 | addMember=ok en=1 act=1 | disabled en=0 act=1 | enabled en=1 act=1 | memberRemoved en=1 act=0 | layerRemoved act=0`
+- v44.00: it stays successful with no players in the group, after removal and after unregistering. It fails only after Disable.
 
 ## Example
 ```verse

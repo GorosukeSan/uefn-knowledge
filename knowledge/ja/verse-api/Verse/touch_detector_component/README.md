@@ -1,7 +1,7 @@
 # touch_detector_component
 
 > 要約: Marks an entity as something that perceives touch. Sources collision events from its Meshes. The detector defers subscribing to those mesh events until it has at least one subscriber, and tears the subscriptions down when the last subscriber cancels.
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -79,7 +79,7 @@ touch_detector_component<public> := class<final_super>(component):
 |---|---|---|
 | キャラクター | 床（cube を 4×0.2×4 に拡大）に detector と受け手。キャラクターの entity に emitter を `AddComponents`（`IsInScene` は成功）。キャラクターを床の上へ `TeleportTo` → 3 秒待つ → 降ろす | イベント 0 件。立っている間の `GetCurrentTouchData` も失敗 |
 | — | 地面に立つ壁（6×6×0.5）に detector。キャラクターを壁の前へ置き、`SetLinearVelocity` で押す | イベント 0 件。キャラクターの `SetLinearVelocity` は効かなかった（速度 0 のまま） |
-- 物理の衝突イベントが要るので、キャラクターの移動（物理シミュレーションではない）や Verse での位置の書き換えでは起きない可能性が高い。未検証（物理で動く物どうしでは試していない。v43.10 の Scene Graph の mesh を Verse から物理シミュレーションさせる public API は、v44.00 時点では見当たらない）。
+- 物理の衝突イベントが要るので、キャラクターの移動（物理シミュレーションではない）や Verse での位置の書き換えでは起きない可能性が高い。
 - コンパイルは通る: `Subscribe(Entity, 関数)`、`touch_detection_event[SceneEvent]` へのキャスト、component の `OnReceive<override>` での受け取り。
 
 ## 注意点

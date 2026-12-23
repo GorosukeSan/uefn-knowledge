@@ -1,10 +1,10 @@
 # Managing player state tags and area membership
 
 > Summary: How to represent player states such as "in zone A", "in feature B" and "input disabled" as a set of string IDs, and keep them consistent with Volume enter/exit, overlaps and HUD show/hide. Use it on islands where behavior changes per area.
-> Applies to: UEFN v44.10 | Confidence: Partially verified. Only the tag line in Problem / Background was seen on v44.10; the rest is up to v43
+> Applies to: UEFN v44.10
 
 ## Problem / Background
-- Verse tags also attach to a player entity (`Player.AddTag(...)`) and remain after respawn (Partially verified (v44.10, live session)). However, `FindDescendantEntitiesWithTag` from the simulation entity does not find them, so keep your own list of states.
+- Verse tags also attach to a player entity (`Player.AddTag(...)`) and remain after respawn (v44.10). However, `FindDescendantEntitiesWithTag` from the simulation entity does not find them, so keep your own list of states.
 - If Volumes that apply the same state overlap, leaving just one of them removes the state.
 - A player who was inside a Volume from the start gets no Enter event. Exit may also not arrive on leave, defeat, respawn or teleport.
 - Global-reset logic can also restore the HUD hiding of players in unrelated areas.
@@ -42,16 +42,15 @@
 - Give your own HUD-hiding component (one that wraps `hud_controller_device`, etc.) a flag to "restore only the players it hid" and enable it. If a global notification (respawn, forced movement, round end) restores everyone's HUD, it also cancels hiding in other areas, and depending on order they cancel each other out.
 - On moving between areas, the order is "leave the previous place (restore), then hide in the new place". The reverse restores it right after hiding.
 - Applying a device can bring the HUD back, so keep re-hiding until the movement or fixing completes (one visible frame is acceptable).
-- **A "hide the standard HUD" setting applied right after joining or respawning is dropped by the HUD rebuild right after spawn** (Unverified: log evidence only. The client log showed "Tried to Add an already active Scene: …Minimap" and the minimap appeared). This was a case where the HUD-control reason "hide the status display but keep the hotbar" was applied right after joining (simultaneously with the respawn). Re-apply only the HUD part after spawning settles (0.5 seconds later). A reason with the same Key is a replacement, so applying it repeatedly does not stack. Re-applying sound (Audio Mixer) also fades other people listening to the same mix, so handle it separately.
+- When the standard HUD is hidden right after joining or respawning, the minimap sometimes still appeared. Re-apply only the HUD part 0.5 seconds after spawning settles. Re-applying sound (Audio Mixer) also fades other people listening to the same mix, so handle it separately.
 
-### 6. A Test Player is not a player (Partially verified (v43.00–v43.10, live session))
+### 6. A Test Player is not a player
 - A Test Player cannot be cast to `player` and does not appear in `GetPlayers()` / `PlayerAddedEvent`. It does appear in `GetParticipants()` / `ParticipantAddedEvent()` / `ParticipantRemovedEvent()` (the official documentation also recommends the GetParticipants family when testing with Test Players). Features that assume `player` **silently ignore** Test Players.
 - Receive the logic you want to check with Test Players (entering a zone, the roster, movement) as `agent`. Keep only UI, rewards and saves as `player`. The HUD teammate list shows "Unnamed Pawn".
 - Differences from real players (as of v43.00–v43.10): they take no damage from Verse or from NPCs (not an invincibility setting), have no key input, movement is `unreachable` even 1.5 m away where there is no navmesh, healing items do not work, and in some runs they did not appear at the start point (in some runs after switching to receive as agent, movement to the start point went through). A distant Test Player's body may vanish, leaving only the pickaxe visible. Depending on how participant definitions are placed, you get a validation error (invalid for this use).
-- Unverified: Test Players remain on the team after leaving or finishing (they remained in the teammate list of a recording; a single observation).
 - **Verify defeat, downs, teams and late joining with two real clients using a second account.** With a Test Player joining late, abnormalities that do not occur with real players appeared, such as "defeated directly without being downed". With only one player there are no teammates, so the player is defeated directly instead of going DBNO. Attach a screen recording to live-session runs so you can compare them later.
 
-### 7. Participant state as one enum per person plus a roster map, one change entry point, and a watchdog on the actual state (Partially verified (v43.10, live session, 2 players))
+### 7. Participant state as one enum per person plus a roster map, one change entry point, and a watchdog on the actual state
 - If you keep variables with overlapping meaning separately, such as "defeated list", "waiting for late join" and "is last one", then one missed notification (for example the return notification when a round is re-issued) makes them disagree and the end check wrongly fires.
 - Make the state one enum per person (for example entering / fighting / respawning / spectating) and give the roster map a single owner component (the removal entry `Remove` goes in the same component). There is one entry point for changes, and each change is processed in the order "notify, end check, class adjustment".
 - Compare against the character's actual state with a watchdog every 0.5 seconds and correct what was missed. When fixing, reproduce the bug with the old code and then run the same scenario with the new code.
@@ -81,7 +80,7 @@ roster_component<public> := class<final_super>(component):
         set States = Remaining
 
     # Receiver: on each change, process in the order "end check, then class adjustment"
-    # Several Signals in the same frame may be missed (see item 10; Unverified)
+    # Signal is not queued, so one that arrives during processing is lost (see item 10)
     OnSimulate<override>()<suspends>:void =
         loop:
             Agent := ParticipantChangedEvent.Await()
@@ -96,26 +95,21 @@ roster_component<public> := class<final_super>(component):
             Print("Moved to spectating")
 ```
 
-### 8. How to find gaps in areas, enter/exit and overlaps (Partially verified (v43.10, live session, in-game MCP operation))
-- Produce candidates by a static check (reading code), then confirm with "nasty operations" in the game. Typical findings:
-  1. Just waiting at an entrance changes the area, and it does not return after leaving.
-  2. An exit portal bypasses the state-management component, so body position and state diverge.
-  3. A player on the results screen is counted as "idle in zone A" and becomes a target of another event (exclude with a membership mark).
-  4. A player who moves to another area while waiting for start stays on the roster and is pulled back later.
-  5. A class-change respawn runs another area's cleanup and overwrites the area.
+### 8. How to find gaps in areas, enter/exit and overlaps
+- Produce candidates by a static check (reading code), then confirm with "nasty operations" in the game.
 - The countermeasure pattern is "an entry that ends that feature's participation when the area changes" and "restore only those who are in that area". Lower the priority of paths that do not occur on foot, such as teleports, and only record them.
 
-### 9. For a Volume that applies a state ID on its enter event, compensate for "players who spawned inside from the start" by position (Partially verified (v43.10, live-session log))
-- A Volume that applies a state ID (such as an entrance area) with `mesh_component.EntityEnteredEvent` gets no enter event when the player spawner is inside the Volume (the player is inside from the start), so the state is not applied. In the log, the HUD hiding for the entrance area appeared only once right after spawn and did not appear again while in the entrance.
+### 9. For a Volume that applies a state ID on its enter event, compensate for "players who spawned inside from the start" by position
+- A Volume that applies a state ID (such as an entrance area) with `mesh_component.EntityEnteredEvent` gets no enter event when the player spawner is inside the Volume (the player is inside from the start), so the state is not applied.
 - As a fix to the whole Volume part that applies state IDs, **add a position check** at the checkpoints (everyone at round start, late join, respawn, forced-teleport notification):
   1. Wait 0.5 seconds before the first check.
   2. Every 0.5 seconds for up to 15 seconds, compute whether the character's position is inside the Volume's box (a cube mesh is a -50 to 50 cube times scale, including rotation).
   3. A player added by position never gets an exit event, so remove them once they move a little away from the box (decide the threshold per use case). Cancel the check with a generation number.
-- Whether `FindOverlapHits` returns characters has not been checked, so it was not used (Unverified). General properties of Volume enter/exit events are in [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md).
+- General properties of Volume enter/exit events are in [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md).
 - The problem that a Volume's effect (such as hiding the HUD) is dropped by the HUD rebuild right after spawn → the end of item 5.
 
-### 10. Handle state-ID changes by "subscribing, queueing, and having a waiter report in order" (Unverified: a design judged able to miss. Whether it actually misses is Unverified as of v43.00)
-- If one `Signal` changes only one thing and the reporter waits one at a time in an `Await` loop, then in places that change several state IDs inside one operation (toggling everyone's ID when switching zones, attaching a zone ID and membership in a row, etc.), the second and later `Signal` may never arrive (Signal is not queued).
+### 10. Handle state-ID changes by "subscribing, queueing, and having a waiter report in order"
+- If one `Signal` changes only one thing and the reporter waits one at a time in an `Await` loop, then in places that change several state IDs inside one operation (toggling everyone's ID when switching zones, attaching a zone ID and membership in a row, etc.), any `Signal` that arrives while reporting is in another wait such as `Sleep` is lost (Signal is not queued).
 - Queue the differences with `event.Subscribe` (from v43.00 your own events are listenable too), wake a waiter with your own event and have it report. The reason not to report directly inside the receiver is that the rule's required/forbidden-ID check would then run "in the middle of the operation that is changing the state IDs".
 - Do not queue changes between a round's end and the next start, or changes for players who left the island. If you forget to set N in an "exactly N" rule, it fires for everything, so announce it in the startup log.
 

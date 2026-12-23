@@ -1,7 +1,7 @@
 # event
 
 > Summary: A *recurring*, successively signaled parametric `event` with a `payload` allowing a simple mechanism to coordinate between concurrent tasks.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -37,5 +37,5 @@ event<native><public>(t:type) := class(signalable(t), awaitable(t), @available {
 | [Subscribe](Subscribe.md) | Registers `Callback` to be invoked each time `Signal` is called. Call `Cancel` on the returned `cancelable` to unregiste |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Signal(9) first, then Await (cut off after 0.3 seconds)` → `awaitAfterSignal=-1`
-- Partially verified (v44.00, in the editor): `Signal(7) on another branch during Await` → `await=7`
+- v44.00: `Signal(9) first, then Await (cut off after 0.3 seconds)` → `awaitAfterSignal=-1`
+- v44.00: `Signal(7) on another branch during Await` → `await=7`

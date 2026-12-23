@@ -1,7 +1,7 @@
 # item_component.Equip
 
 > 要約: アイテムを装備する。結果は result。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -17,12 +17,12 @@ Equip<final><native><public>()<transacts>:result(false, []equip_item_error)
 - `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
 
 ## 挙動のまとめ
-- 2 回続けて Equip しても 2 回とも成功し、EquipItemEvent は 1 回だけ（確認済み（v44.00 実機）: 2 回目も成功）。
+- 2 回続けて Equip しても 2 回とも成功し、EquipItemEvent は 1 回だけ（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `インベントリに入れた item を Equip` → `equip=ok isEquipped=true equippedItems=1`
-- 片側だけ確認（v44.00 実機）: `インベントリに入れていない item を Equip` → `equipOutsideInventory=error`
-- 片側だけ確認（v44.00 実機）: `Equip を 2 回（2 回目の結果とイベントの回数）` → `first=ok second=ok events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
+- v44.00: `インベントリに入れた item を Equip` → `equip=ok isEquipped=true equippedItems=1`
+- v44.00: `インベントリに入れていない item を Equip` → `equipOutsideInventory=error`
+- v44.00: `Equip を 2 回（2 回目の結果とイベントの回数）` → `first=ok second=ok events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
 
 ## 例
 ```verse

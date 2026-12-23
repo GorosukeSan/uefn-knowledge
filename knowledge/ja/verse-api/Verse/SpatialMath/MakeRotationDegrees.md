@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationDegrees
 
 > 要約: Degrees version of `MakeRotationRadians`
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -21,8 +21,8 @@ MakeRotationDegrees<public>(Axis:vector3, Angle:float)<reads><predicts>:rotation
 - 角度が NaN・Inf なら NaN の回転。1e30 のような大きな角度は有限の回転になる。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Up 軸 90 度で Forward を回す` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} ypr=(-90.000000,0.000000,0.000000)`
-- 確認済み（v44.00 実機、三角関数で手計算したベクトルとの一致）: `度 / ラジアン版・YPR / Euler 版で作った回転を、三角関数で手計算したベクトルと比べる` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Up 軸 90 度で Forward を回す` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} ypr=(-90.000000,0.000000,0.000000)`
+- v44.00: `度 / ラジアン版・YPR / Euler 版で作った回転を、三角関数で手計算したベクトルと比べる` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## 注意点
 - Yaw とは向きが逆。`MakeRotationDegrees(Up, 90)` は左を向き、`MakeRotationFromYawPitchRollDegrees(90, 0, 0)` は右を向く。

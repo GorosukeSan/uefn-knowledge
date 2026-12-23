@@ -1,7 +1,7 @@
 # teleporter_device.Activate
 
 > Summary: Teleport `Agent` to the target group using this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@ Activate<public>(Prop:creative_prop):void = external {}
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → IsEnabled → Teleport(player) → Enable → IsEnabled → Teleport → move back → Activate → move back (distance to the teleporter)` → `dist0=6748.520507 disabled(enabled=0) teleport->dist=6748.520507 enabled(enabled=1) teleport->dist=77.149998 activate->dist=6748.520507 back=6748.520507`
+- v44.00: `Disable → IsEnabled → Teleport(player) → Enable → IsEnabled → Teleport → move back → Activate → move back (distance to the teleporter)` → `dist0=6748.520507 disabled(enabled=0) teleport->dist=6748.520507 enabled(enabled=1) teleport->dist=77.149998 activate->dist=6748.520507 back=6748.520507`
 <!-- CHK:BEGIN -->
 
 ## Example

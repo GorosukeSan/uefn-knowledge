@@ -1,7 +1,7 @@
 # any
 
 > Summary: `any` is the supertype of all types. Anything can be passed to it, but afterwards it cannot be compared, formatted or cast back.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -17,7 +17,7 @@ F(X:any):void
 - It cannot be compared with `=` (V3509) and cannot be a map key (it can be a map value).
 - It cannot be interpolated into a string (`"{X}"` is V3509) and has no members (V3506).
 - An array mixing int and string is inferred as `[]comparable`; it also fits a `[]any` variable.
-- Unrelated types in `if` branches or `or` may widen to `any`.
+- `if` branches or `or` with classes that share no parent have type `any`.
 - `any` cannot be used as a definition name (V3514).
 
 Use it only where values are passed through without being inspected. For generic code that keeps the type use `X:t where t:type` ([where](where.md)); if you need comparison use [comparable](comparable.md).

@@ -1,7 +1,7 @@
 # constructor
 
 > Summary: `<constructor>` marks a function that creates a class instance. Its body is an archetype, which allows validated construction and delegation to another constructor.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,7 +25,7 @@ MakeItem<constructor>(Value:int)<transacts> := item:
 | Writing fields after delegating | V3690 (write them first) |
 
 - When a subclass delegates to the parent's constructor, write its own fields first.
-- Fields written before delegating are not overwritten by the delegate (`Partially verified`; [class initialization](../uefn/01_VerseLanguage/ClassInitialization.md)).
+- Fields written before delegating are not overwritten by the delegate ([class initialization](../uefn/01_VerseLanguage/ClassInitialization.md)).
 
 ## Samples
 (type-checked, v44.10)

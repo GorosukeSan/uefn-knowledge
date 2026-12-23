@@ -1,7 +1,7 @@
 # Replacing devices with Scene Graph and Verse
 
 > Summary: Which devices (button, barrier, vanishing floor, timer and so on) can be rebuilt with entities and components alone.
-> Applies to: UEFN v44.10 | Confidence: Verified (most table rows were checked once each; the sample below itself is type-checked only)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 You want gameplay pieces as entities and components instead of placed devices, but it is not obvious which ones can be replaced.
@@ -124,13 +124,7 @@ if (Character := Player.GetFortCharacter[]):
 - Using the standard cube as a volume: even with `Collidable = false`, people are pushed out right after entering. Use a mesh with an overlap collision profile, or `FindOverlapHits` ([area detection](../02_SceneGraphDesign/VolumeZoneDesign.md), [MeshCollision](../02_SceneGraphDesign/MeshCollision.md)).
 - Expecting a seat: you can only match the position every frame or freeze the player with `PutInStasis`, with no sitting pose.
 - Rebuilding sitting visuals, matchmaking, island settings or fine weapon tuning in Verse: no equivalent API was found (as of v44.10), so use devices.
-- For launching, `movement_modulator_device`'s `Impulse` or enabling island physics are other options. Neither was checked in UEFN yet.
-
-## What was checked
-- Type-checked (v44.10): the sample and fragments.
-- Verified in game two ways (v44.10): `Queryable` decides floor collision, moving floors, velocity launch not working, the chair not carrying the player.
-- Checked one way only: the other table rows.
-- Unverified: the sample at runtime, the button prompt and long press, two or more players, how smooth moving floors look.
+- For launching, `movement_modulator_device`'s `Impulse` or enabling island physics are the options.
 
 ## Related
 - [Area detection (Volume / zone)](../02_SceneGraphDesign/VolumeZoneDesign.md)

@@ -1,7 +1,7 @@
 # struct
 
 > Summary: A `struct` is a value type holding data only, copied on assignment and argument passing. It has no methods, no `var` fields and no inheritance.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -27,7 +27,7 @@ pair := struct{X:int = 0, Y:int = 0}
 - Use it for data such as coordinates or settings that the receiver should not change. To share modifications use a [class](class.md).
 
 ## Observed behaviour
-Checked in a UEFN live session (v44.10) (Verified).
+The following hold in a UEFN live session (v44.10).
 - Changing S1 after `S2 := S1` leaves S2 unchanged.
 - A class reference stored in a struct is shared.
 

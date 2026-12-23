@@ -1,7 +1,7 @@
 # grind_rail_device
 
 > Summary: Used to create customizable Grind Rails.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ grind_rail_device<public> := class<concrete><final>(creative_device_base):
 | [SetRailColor](SetRailColor.md) | Sets the color of the Grind Rail. |
 | [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
 | [Show](Show.md) | Make this track visible. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

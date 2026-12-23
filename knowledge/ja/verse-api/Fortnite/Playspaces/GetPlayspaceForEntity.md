@@ -1,7 +1,7 @@
 # Playspaces.GetPlayspaceForEntity
 
 > 要約: このエンティティに関連づいた`fort_playspace`を返す。エンティティがシーンにいない場合は失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Playspaces`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Playspaces`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `entity` の値に対して `X.GetPlayspaceForEntity(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーのキャラクターの entity・シーンに入れた entity・入れていない entity で GetPlayspaceForEntity[] → GetPlayers の数（デバイスの GetPlayspace では 1）` → `char=ok(players=1) inScene=ok(players=1) offScene=fail`
+- v44.00: `プレイヤーのキャラクターの entity・シーンに入れた entity・入れていない entity で GetPlayspaceForEntity[] → GetPlayers の数（デバイスの GetPlayspace では 1）` → `char=ok(players=1) inScene=ok(players=1) offScene=fail`
 
 ## 例
 ```verse

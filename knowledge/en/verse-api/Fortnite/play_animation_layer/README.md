@@ -1,7 +1,7 @@
 # play_animation_layer
 
 > Summary: The body layer an animation plays on.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Animation/PlayAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
 
 ## Declaration
 ```verse

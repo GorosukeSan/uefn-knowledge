@@ -1,7 +1,7 @@
 # Failure, decides and rollback
 
 > Summary: A Verse expression either returns a value or fails. Failable expressions are only allowed in failure contexts (`if` conditions, left of `or`, `not`, `for` parentheses, `<decides>` bodies and so on), and on failure the var writes made there are rolled back.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 ```verse
@@ -31,7 +31,8 @@ if (Y := F[X]):                            # called with square brackets
 
 ### Rollback
 - Rolled back: local vars, class var fields, array elements and appends, map inserts and updates, replacing an object held in a var.
-- Not rolled back: elapsed time and log output. Output from a failed condition may be prefixed `(Rolling Back)` (`Partially verified`).
+- Not rolled back: elapsed time and log output. Output from a failed condition may be prefixed `(Rolling Back)`.
+- Moving a character with `TeleportTo`, or moving an entity, is undone in the same way ([rollback in failure contexts](../uefn/01_VerseLanguage/FailableRollback.md)).
 - However deep the call chain, all writes along the way are undone on failure.
 - Only that failure context is undone. A failing inner `if` leaves the successful writes of the outer one.
 - Writes inside `for` parentheses are rolled back per element.
@@ -41,11 +42,10 @@ if (Y := F[X]):                            # called with square brackets
 - A function with only `<decides>` is still no_rollback and cannot be called from `if` (V3512). Add `<computes>`, `<reads>` or `<transacts>` ([effects](effects.md)).
 - Functions with no specifier, `spawn` and `<suspends>` functions cannot be called in a failure context; get the result first, then test it.
 - UEFN's `Print` is `<transacts>`, so it can appear in an `if` condition.
-- Whether native writes such as moving Scene Graph entities or adding components are rolled back is `Unverified`.
 
 ## Observed behaviour
-- `Verified` (v44.00): after `if (set O.N = 5, 1 > 2) {}` the value is unchanged; array and map additions do not remain; `set` inside a `block` in a condition is undone.
-- `Verified` (v44.00): a runtime error inside `if` stops instead of taking `else`.
+- v44.00: after `if (set O.N = 5, 1 > 2) {}` the value is unchanged; array and map additions do not remain; `set` inside a `block` in a condition is undone.
+- v44.00: a runtime error inside `if` stops instead of taking `else`.
 
 ## Samples
 (type-checked, v44.10)

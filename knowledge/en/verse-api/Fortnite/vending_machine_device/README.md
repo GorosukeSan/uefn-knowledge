@@ -1,7 +1,7 @@
 # vending_machine_device
 
 > Summary: Holds and spawns items, with an optional cost for each item. Can hold up to three items, and `agent`s can cycle between these by hitting the machine with their pickaxe.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -36,6 +36,3 @@ vending_machine_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [CycleToNextItem](CycleToNextItem.md) | Cycles the screen to show the next item. |
 | [SpawnItem](SpawnItem.md) | Spawns an item. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

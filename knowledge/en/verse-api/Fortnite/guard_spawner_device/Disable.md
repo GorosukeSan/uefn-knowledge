@@ -1,7 +1,7 @@
 # guard_spawner_device.Disable
 
 > Summary: Disables this device. Guards will despawn if *Despawn Guards When Disabled* is set.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → Spawn → number of GetAgents` → `spawnWhileDisabled agents=0`
+- v44.00: `Disable → Spawn → number of GetAgents` → `spawnWhileDisabled agents=0`
 <!-- CHK:BEGIN -->
 
 ## Example

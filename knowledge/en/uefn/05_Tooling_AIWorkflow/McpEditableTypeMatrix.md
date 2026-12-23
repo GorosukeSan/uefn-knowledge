@@ -1,10 +1,10 @@
 # MCP write support per @editable type (measured on v43.00)
 
 > Summary: The master list of results from writing a Verse component's @editable fields per type through MCP (EntityToolset / ObjectToolset) and reading them back. It covers materials, meshes, textures, Niagara, entities, components, devices, class references, nested classes and arrays. Check it before deciding the types of components that will be filled automatically. Design guidance is in [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md).
-> Applies to: UEFN v43.00 | Confidence: Partially verified (37 fields were lined up on a test component and checked with `SetComponentProperty` → `GetComponentProperty`, reading the wrapper back with `ObjectToolset.GetProperties` where needed. Sections 5 and 6 are from the v43.10 editor)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- In v44.00, `SetComponentProperty` is not in the tool list. Re-check the per-type results through `ObjectToolset` ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- The results on this page are for `SetComponentProperty` on v43.00. The v44.00 tool list does not have it; pass the component as `instance` to `ObjectToolset` instead ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
 - On v42, unset asset references and device references could not be created through MCP and needed human editor work. Behavior changed in v43.00, so every type was measured again.
 - `SetComponentProperty` may return no error even when the write failed (nested classes). You do not notice the failure unless you read it back.
 
@@ -13,9 +13,9 @@
 ### 1. How to write (common)
 - `EntityToolset.SetComponentProperty {component, propertyName: <Verse name>, value: <JSON string>}`.
 - For reference types (assets, entities, components, actors, classes), pass `{"refPath": "<path>"}` as JSON in `value`.
-- Read back with `GetComponentProperty`. For asset and device types it returns the refPath of the wrapper sub-object, so read that object with `ObjectToolset.GetProperties` (`assetForEditor` for assets, `savedActor` for devices). The wrapper name is `__verse_0x…` for asset types with a default value and `<component>.Assets_<type>_0` for option asset types (such as `?texture`). A tool that diffs values must convert both forms to the real path before comparing (otherwise it says "different" every time. Partially verified (v43.00 editor)).
+- Read back with `GetComponentProperty`. For asset and device types it returns the refPath of the wrapper sub-object, so read that object with `ObjectToolset.GetProperties` (`assetForEditor` for assets, `savedActor` for devices). The wrapper name is `__verse_0x…` for asset types with a default value and `<component>.Assets_<type>_0` for option asset types (such as `?texture`). A tool that diffs values must convert both forms to the real path before comparing (otherwise it says "different" every time).
 
-### 2. Result list (Partially verified (v43.00 editor))
+### 2. Result list
 Legend: ○ written with `SetComponentProperty` and the read-back matches / △ can be written by another means / × cannot be written
 
 | Type | Declaration example | Result | Value / note |
@@ -44,18 +44,19 @@ Legend: ○ written with `SetComponentProperty` and the read-back matches / △ 
 | Array of devices | `@editable P:[]audio_player_device = array{}` | × | "not valid audio_player_device" |
 | Array of Verse class instances | `@editable P:[]my_settings = array{}` | × | The elements are null |
 
-### 3. Compile-time constraints (Build-verified (v43.00))
+### 3. Compile-time constraints
 - An @editable without an initial value (for example `RMaterial:material`) needs `<public>` (error 3593, because it cannot be constructed if its access is narrower than the constructor).
 - A component cannot be `<concrete>` (the base `Entity` member has no initial value, error 3519). → An @editable of `concrete_subtype(component)` cannot hold a default value. Use `subtype(component)` or `concrete_subtype(entity)`.
 - `creative_device_base` is an abstract class, so `creative_device_base{}` cannot be written as a default (error 3571).
 - Creating a material generates a `material` subclass on the Verse side with the same name as the material, and its parameters become `@editable var`. For Niagara, two things are generated: the subclass `NS_X` of `particle_system_component` and `NS_X_asset:particle_system`.
 
-### 4. Unverified (v43.10)
-- Whether written values survive saving and reloading (not done because it involves saving the level; the `creative_prop_asset` in section 6 was not saved).
-- Whether the value Verse reads at runtime (in a session) matches.
-- sound_wave (searching for SoundWave was also rejected by the AssetToolset class filter). animation_sequence is confirmed in section 5.
+### 4. Saving, and SoundWave
+- A matching read-back and surviving in the saved file are different things. The `creative_prop_asset` in section 6 reads back but is not saved. After writing, save the level and also look at the value after reloading.
+- sound_wave: searching for SoundWave is rejected by the AssetToolset class filter (v43.10).
 
-### 5. Additional measurements (Partially verified (v43.10 editor))
+### 5. Additional measurements
+Sections 5 and 6 are results from the v43.10 editor.
+
 - **When writing a device reference with `ObjectToolset.SetProperties`**, putting an actor path directly into the field fails with "is not valid <device type> for property '__verse_0x…_<Field>'". The field's value is the wrapper object, and the real thing is its `savedActor`. Write with a dotted key `{"<field>.savedActor": "<actor path>"}` on the component, or use the wrapper's refPath as `instance` and write `savedActor`. Read back by reading the wrapper's `savedActor`. The argument names of `ObjectToolset` are `instance`, `values` (a JSON string) and `properties` (not `object`).
 ```python
 # fragment
@@ -70,7 +71,7 @@ call("EditorToolset.ObjectToolset", "GetProperties", {"instance": w["counter90"]
 - After `RenameEntity`, the paths of the entity and its components change. Calling with an old reference gives "is not valid BaseComponent". Re-acquire references after renaming.
 - A Verse behavior inside an NPC definition (under the character modifier) cannot be passed to the `Component` argument of `EntityToolset`; it gives "not valid BaseComponent". Inside a prefab it can be read with the refPath `<pkg>.Default__<Name>_C:...`.
 
-### 6. `creative_prop_asset` is not saved even if written (Partially verified (v43.10 editor))
+### 6. `creative_prop_asset` is not saved even if written
 - Writing `@editable P:creative_prop_asset = DefaultCreativePropAsset` with `SetComponentProperty` / `ObjectToolset` (the `_C` of the prop BP into `assetForEditor` of the wrapper `Devices_creative_prop_asset`) / Python can be read back in the editor, but it does not go into the saved file, and after reloading it returned to the default (the pink box). Passing the BP directly gives a type mismatch, and the default object is rejected by the "asset reference policy". All of 8 or more approaches failed, and only what was entered in the Details panel was saved. The same field inside a Prefab behaves the same.
 - Check whether it was saved not by reading back but by whether `<BP name>_C` is in the binary of the saved file (.umap / the .uasset of the external actor).
 - On the other hand, a reference to a `creative_prop` placed in the level (`@editable P:creative_prop`) is a `savedActor` wrapper just like devices, and passing the actor path survived saving and reloading (all of the ones tried).

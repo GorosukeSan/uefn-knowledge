@@ -1,7 +1,7 @@
 # sight_detector_component.OnBeginSimulation
 
 > 要約: シミュレーション開始時に呼ばれる（視界の検出を始める）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ OnBeginSimulation<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `emitter を置いた後で detector を entity に付ける → イベント` → `beforeAdd=[] afterAdd=[]`
+- v44.00: `emitter を置いた後で detector を entity に付ける → イベント` → `beforeAdd=[] afterAdd=[]`
 
 ## 仕様
 - 実機: emitter を置いた後で detector を entity に付けても、受け取ったイベントは前後とも `[]`。

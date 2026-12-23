@@ -1,7 +1,7 @@
 # nitro_hoop_device.GetCooldownDelay
 
 > 要約: クールダウンの遅延時間を秒で返す。クールダウンの発動からクールダウンフェーズに入るまでの遅延。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -11,9 +11,6 @@ GetCooldownDelay<public>():float = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

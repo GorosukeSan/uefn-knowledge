@@ -1,7 +1,7 @@
 # hud_message_device
 
 > Summary: Used to show custom HUD messages to one or more `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -66,6 +66,3 @@ hud_message_device<public> := class<concrete><final>(creative_device_base):
 | [GetDisplayTime](GetDisplayTime.md) | Returns the time (in seconds) for which the HUD message will be displayed. `0.0` means the message is displayed persiste |
 | [SetText](SetText.md) | Sets the *Message* to be displayed when the HUD message is activated. `Text` is clamped to 150 characters. |
 | [ClearAllMessages](ClearAllMessages.md) | Clears all queued *Messages* from all players that are affected by this HUD Message Device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

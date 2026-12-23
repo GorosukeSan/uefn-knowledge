@@ -1,7 +1,7 @@
 # アクセス指定子（既定は internal・読み書きの分離・経路全体の可視性）
 
 > 要約: 別のモジュールから呼ぶとエラーになるときや、外から勝手に書き換えられたくないフィールドがあるときに読む、公開範囲の決め方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント（節 6 を除く）
+> 対象: UEFN v43.00
 
 指定子ごとのページ: [public](../../verse-language/public.md) / [internal](../../verse-language/internal.md) / [protected](../../verse-language/protected.md) / [private](../../verse-language/private.md) / [scoped](../../verse-language/scoped.md)
 
@@ -17,7 +17,7 @@
 
 指定子を書かなかったものは、クラスのメンバーも含めてinternal（同じモジュール内だけ）になります。privateではありません。他のモジュールから使うものには、`<public>`を付けてあげましょう。
 
-指定子なしのものを外から使うとエラーになります。番号はv44.10の型チェッカーでは「Invalid access」の3593ですが、3506「Unknown identifier」とする記録もあります。こちらはUEFNのビルドでは確かめていません。
+指定子なしのものを外から使うと、v44.10の型チェッカーでは3593の「Invalid access of internal data」になります。
 
 classの`<private>`や`<protected>`を外から使った場合も、「Invalid access of private / protected data」（3593）になります。
 
@@ -69,7 +69,7 @@ walletのBalanceは、`var<private> Balance<public>`と書いてあります。�
 
 型エイリアスに付けられるのは`<public>`と`<internal>`だけです。また、internalの型をpublicなエイリアスにすることはできません。
 
-特定のモジュールにだけ公開する`<scoped{...}>`や、getter / setterアクセサもあります。ただ、UEFNのユーザーコードで使えるかはまだ確認していません。
+特定のモジュールにだけ公開したい場合は、`<scoped{M1, M2}>`のように書きます。v44.10の型チェッカーでは、自分で作ったモジュールにも使えて、書いていないモジュールから触ると3593になります。
 
 ### 5. 公開範囲は狭く始める
 
@@ -109,13 +109,6 @@ task_runnerは型としては外に見えるので、戻り値や引数の型に
 読み取りだけ公開したい場合は、`var<private> X<public>`ではなく`var<internal> X<public>`のように、コンストラクター以上の範囲にしてあげてください。
 
 ちなみに、`<internal>`のメンバーは同じSystemモジュールのKitサブモジュール（サブフォルダ）からも見えます。System内の補助関数や内部イベントは`<internal>`で大丈夫で、Kitのために`<public>`にする必要はありません。
-
-## 確認したこと
-- 公式ドキュメントで確認: 節1から節5の決まり。
-- ビルドで確認（v44.10）: classの`<private>` / `<protected>`を外から使うと3593になること、既定値のあるフィールドならコンストラクターより狭くできること。
-- 要確認: 指定子なし（internal）を外から使ったときのエラー番号（3593か3506か）。
-- 片側だけ確認: 節6の書き方。v43.00のdigestに対して外部の型チェッカーで確認しただけで、UEFNのビルドでは確認していません。
-- 未検証（v43.00時点）: `<scoped{...}>`とgetter / setterアクセサがユーザーコードで使えるかどうか。
 
 ## 関連
 - [NameResolutionAndModules](NameResolutionAndModules.md)

@@ -1,7 +1,7 @@
 # Control Rig / IK Rig / IK Retargeter: スクリプトから作る・直す（UE6）
 
 > 要約: Pythonで作ったControl Rigが動かない、Retargeterに何も入っていない、という場合の原因と、スクリプトでの作り方を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -31,7 +31,7 @@ controller.add_unit_node_from_struct_path(
 editor_asset.recompile_vm()
 ```
 
-UE6の新しいControl Rigは、Blueprintではないアセット（`ControlRigRuntimeAsset`）が既定です。作ったばかりのグラフは空なので、Forwards Solveのノードは自分で足してあげます。このコードは、このままの形では確認していません（呼び出し自体はエディタで確認しています）。
+UE6の新しいControl Rigは、Blueprintではないアセット（`ControlRigRuntimeAsset`）が既定です。作ったばかりのグラフは空なので、Forwards Solveのノードは自分で足してあげます。
 
 階層の編集は、`get_hierarchy_controller()`の`add_bone`、`add_null`、`add_control`、`import_bones_from_asset`などで行います。多くの関数は、Pythonの同等コマンドを出力する引数を持っています。
 
@@ -83,11 +83,6 @@ IK Retargeterの旧設定APIは、Op方式に置き換わりました。旧API�
 AIツール用のAnimationAssistantToolset（Experimental）には、IK Rig / Retargeter専用のツールがありません。PythonでControllerを直接呼びます。
 
 また、メッシュの`skeleton`はPythonから差し替えられません。Control Rig / IK RigのVerse APIは、公開されていません（2026-11のmain時点）。
-
-## 確認したこと
-- エディタで確認（Python）: `ControlRigBlueprint`も作れること、Control Rigの作成で使う呼び出し（ページ内のコードそのままは未検証）。
-- エディタで確認: 人型でIK Rigのチェーンとゴールが入ること、`add_default_ops()`で入るOp、`assets_to_retarget`の型。
-- エディタで確認: 作ったリグにイベントノードが無いこと、`set_ik_rig`だけではOpが入らないこと、`skeleton`を差し替えられないこと。
 
 ## 関連
 

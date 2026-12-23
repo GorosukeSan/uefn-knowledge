@@ -1,7 +1,7 @@
 # fort_loot_pool_food_box
 
 > Summary: Rolls the loot of a Fortnite food box.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/LootPools`
 
 ## Declaration
 ```verse

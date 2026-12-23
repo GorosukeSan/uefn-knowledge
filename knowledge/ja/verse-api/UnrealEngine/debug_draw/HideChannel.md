@@ -1,7 +1,7 @@
 # debug_draw.HideChannel
 
 > 要約: そのチャンネルの描画を隠す（描いたものは消えない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ HideChannel<native><public>()<transacts>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `描く → HideChannel → 隠したまま描く → ShowChannel` → `no error`
+- v44.00: `描く → HideChannel → 隠したまま描く → ShowChannel` → `no error`
 
 ## 例
 ```verse

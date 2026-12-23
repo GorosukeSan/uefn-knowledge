@@ -1,7 +1,7 @@
 # Random (module-level functions and values)
 
 > Summary: Random (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Random`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Random`
 
 ## Functions
 | Function | Description (digest) |

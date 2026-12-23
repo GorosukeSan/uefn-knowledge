@@ -1,7 +1,7 @@
 # button_device.SetInteractionText
 
 > Summary: Sets the text that displays when an `agent` is close to this button and looks at it. `Text` is limited to `64` characters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetInteractionText<public>(Text:message):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetInteractionText("Probe") → empty message` → `no error`
+- v44.00: `SetInteractionText("Probe") → empty message` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Notes

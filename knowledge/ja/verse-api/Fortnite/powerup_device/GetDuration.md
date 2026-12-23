@@ -1,7 +1,7 @@
 # powerup_device.GetDuration
 
 > 要約: このパワーアップが適用されたプレイヤーに対して有効な時間*Duration*を返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -11,9 +11,6 @@ GetDuration<public>()<transacts>:float = external {}
 
 ## 性質（宣言から）
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

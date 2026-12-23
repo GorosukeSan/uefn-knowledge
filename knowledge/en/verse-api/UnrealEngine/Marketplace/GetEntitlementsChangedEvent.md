@@ -1,7 +1,7 @@
 # Marketplace.GetEntitlementsChangedEvent
 
 > Summary: Used to listen for entitlement change events during a game session. Runtime error if `entitlement` is used directly.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetEntitlementsChangedEvent<native><public>(Player:player, entitlement_type:subt
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to GetEntitlementsChangedEvent(P, entitlement) and wait 0.2 seconds` → `subscribed ok, eventsWithoutChange=0`
+- v44.00: `Subscribe to GetEntitlementsChangedEvent(P, entitlement) and wait 0.2 seconds` → `subscribed ok, eventsWithoutChange=0`
 
 ## Example
 ```verse

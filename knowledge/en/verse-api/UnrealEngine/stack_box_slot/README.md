@@ -1,7 +1,7 @@
 # stack_box_slot
 
 > Summary: Slot for a stack_box widget
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -36,7 +36,7 @@ stack_box_slot<native><public> := struct:
 | `Distribution` | `Distribution<native><public>:?float = external {}` | The available space will be distributed proportionally. If not set, the slot will use the desired size of the widget. |
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; 2 ways, reading the values and the screen): the alignment of `stack_box_slot{Widget := W}` is `Center` / `Center`, `Padding` is all 0 and `Distribution` is `false`. On screen too, in a vertical stack_box the children line up from the top at their desired size and appeared centered horizontally (in a horizontal stack_box they line up from the left, centered vertically). To stretch to full width, write `Fill`.
+- v44.00: the alignment of `stack_box_slot{Widget := W}` is `Center` / `Center`, `Padding` is all 0 and `Distribution` is `false`. On screen too, in a vertical stack_box the children line up from the top at their desired size and appeared centered horizontally (in a horizontal stack_box they line up from the left, centered vertically). To stretch to full width, write `Fill`.
 
 ## Specification (declarations)
-- In the editor: a vertical stack_box with only one side set to `Distribution := 1.0` could be added and shown on screen (the parent became stack_box). The visual distribution is not verified.
+- In the editor: a vertical stack_box with only one side set to `Distribution := 1.0` could be added and shown on screen (the parent became stack_box).

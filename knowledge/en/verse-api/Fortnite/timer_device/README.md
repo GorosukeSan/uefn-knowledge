@@ -1,7 +1,7 @@
 # timer_device
 
 > Summary: Provides a way to keep track of the time something has taken, either for scoreboard purposes, or to trigger actions. It can be configured in several ways, either acting as a countdown to an event that is triggered at the end, or as a stopwatch for an action that needs to be completed before a set time runs out.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -172,5 +172,5 @@ timer_device<public> := class<concrete><final>(creative_device_base):
 | [IsStatePerAgent](IsStatePerAgent.md) | Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being track |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetMaxDuration / GetActiveDuration / IsStatePerAgent as placed` → `max=60.000000 active=60.000000 perAgent=false`
+- v44.00: `GetMaxDuration / GetActiveDuration / IsStatePerAgent as placed` → `max=60.000000 active=60.000000 perAgent=false`
 <!-- CHK:BEGIN -->

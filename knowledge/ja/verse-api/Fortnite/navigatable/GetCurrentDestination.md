@@ -1,7 +1,7 @@
 # navigatable.GetCurrentDestination
 
 > 要約: キャラクターの現在の目的地を`vector3`で返す。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ GetCurrentDestination<public>()<transacts><decides>:(/UnrealEngine.com/Temporary
 - `@deprecated {Message := "Use `npc_actions_component.GetCurrentDestination` instead."}`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 移動の途中（0.5 秒後）に成功した
+- v44.00: 移動の途中（0.5 秒後）に成功した
 
 ## 注意点
 - 非推奨：`npc_actions_component.GetCurrentDestination`を使う。

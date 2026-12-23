@@ -1,7 +1,7 @@
 # navigatable.NavigateTo
 
 > 要約: 指定した`Target`へ向かって移動する。完了まで待機し（`<suspends>`）、`navigation_result`を返す。`?MovementType`・`?ReachRadius`・`?AllowPartialPath`で挙動を指定できる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ NavigateTo<public>(Target:navigation_target, ?MovementType:movement_type = exter
 - `@deprecated {Message := "Use `npc_actions_component.NavigateTo` instead."}`: 非推奨
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、戻り値 Reached と、位置の差）: `AI スポナー（既定）の NPC で前へ 400cm、ReachRadius 50` → Reached、325cm 動き目標まで 75cm
+- v44.00: `AI スポナー（既定）の NPC で前へ 400cm、ReachRadius 50` → Reached、325cm 動き目標まで 75cm
 
 ## 注意点
 - 非推奨：`npc_actions_component.NavigateTo`を使う。

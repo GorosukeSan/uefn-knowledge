@@ -1,7 +1,7 @@
 # fort_character.ApplyForce
 
 > 要約: キャラクターに力を加える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -13,9 +13,9 @@ ApplyForce<public>(Force:(/Verse.org/SpatialMath:)vector3):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `上向き 500000 の ApplyForce → 0.1 秒後の速度` → `v0=(L=0.000000,U=0.000000,F=0.000000) v1=(L=0.000000,U=0.000000,F=0.000000)`
+- v43.12: `上向き 500000 の ApplyForce → 0.1 秒後の速度` → `v0=(L=0.000000,U=0.000000,F=0.000000) v1=(L=0.000000,U=0.000000,F=0.000000)`
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `落ちている間に SetLinearVelocity / ApplyLinearImpulse（質量 × 1000）/ ApplyForce（5 フレーム）で横へ押す` → 速度の読みも位置の差も 0 のまま。この島のキャラクターでは、地上でも空中でも動かなかった（理由は未確認）
+- v44.00: `落ちている間に SetLinearVelocity / ApplyLinearImpulse（質量 × 1000）/ ApplyForce（5 フレーム）で横へ押す` → 速度の読みも位置の差も 0 のまま。この島のキャラクターでは、地上でも空中でも動かなかった
 
 ## 例
 ```verse

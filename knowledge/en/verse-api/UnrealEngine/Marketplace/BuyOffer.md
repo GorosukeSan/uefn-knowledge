@@ -1,7 +1,7 @@
 # Marketplace.BuyOffer
 
 > Summary: Displays the Epic purchase UI to the player to purchase the `Offer`. Returns true if an offer was purchased.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse

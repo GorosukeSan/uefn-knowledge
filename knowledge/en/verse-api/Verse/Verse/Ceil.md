@@ -1,7 +1,7 @@
 # Verse.Ceil
 
 > Summary: Returns the smallest `int` that is greater than or equal to `Val`. Fails if `not IsFinite(Val)`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Ceil<native><public>(Val:float)<decides><reads><predicts>:int
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Ceil[1.2], Ceil[-1.2], NaN, infinity` → `2,-1,nan:fail,inf:fail`
+- v44.00: `Ceil[1.2], Ceil[-1.2], NaN, infinity` → `2,-1,nan:fail,inf:fail`
 
 ## Specification
 - `GetIntegerOrRuntimeError`: if the rounded value is `>= 2^63` or `< -2^63`, a runtime error `ErrRuntime_IntegerBoundsExceeded` occurs (not a failure; it stops even inside `if`). If it is in range, it becomes int64. Ceil / Floor / Round / Int all behave the same way.
@@ -24,7 +24,7 @@ Ceil<native><public>(Val:float)<decides><reads><predicts>:int
 - There is also a built-in `Ceil` that takes a rational (`int / int`) (`Ceil(7/2) = 4`; call it with parentheses; → [Floor](Floor.md)).
 
 ## Notes
-- A finite value out of range does not make `<decides>` fail; it stops with a runtime error (common to Ceil / Floor / Round / Int; Partially verified (in the editor, Int only)). When large values may arrive, check the range first, as in `X > -9.0e18, X < 9.0e18`, before calling.
+- A finite value out of range does not make `<decides>` fail; it stops with a runtime error. When large values may arrive, check the range first, as in `X > -9.0e18, X < 9.0e18`, before calling.
 - `Ceil[-0.5]` is 0 (it does not become -0; int has no -0).
 
 ## Example

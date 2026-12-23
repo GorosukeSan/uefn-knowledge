@@ -1,7 +1,7 @@
 # fort_overshield_tag
 
 > Summary: Identity tag for the Fortnite Overshield health pool.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortHealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortHealthPipeline`
 
 ## Declaration
 ```verse

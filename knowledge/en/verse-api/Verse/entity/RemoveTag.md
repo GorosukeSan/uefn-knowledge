@@ -1,7 +1,7 @@
 # entity.RemoveTag
 
 > Summary: Removes the tag instance associated with the `tag_key`, succeeds if an instance was removed, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,9 +16,8 @@ RemoveTag<override><native><final>(Key:tag_key)<transacts><decides>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveTag K1 twice (keep K2)` → `first=ok again=fail stillContains=true`
-- Partially verified (v44.00, in the editor): `Boundary input of passing another entity's tag_key (Y.RemoveTag[X's key]), and RemoveTag on the owner afterward` → `Y.RemoveTag(KX)=fail yHas=t xHas=t X.RemoveTag(KX)=ok Y.RemoveTag(KY)=ok` — second direction: calling RemoveTag twice on K1 gave first=ok, again=fail
-- Verified (v44.00, in the editor; 2 ways: success of RemoveTag and ContainsTag for the remaining tags)
+- v44.00: `RemoveTag K1 twice (keep K2)` → `first=ok again=fail stillContains=true`
+- v44.00: `Boundary input of passing another entity's tag_key (Y.RemoveTag[X's key]), and RemoveTag on the owner afterward` → `Y.RemoveTag(KX)=fail yHas=t xHas=t X.RemoveTag(KX)=ok Y.RemoveTag(KY)=ok` — second direction: calling RemoveTag twice on K1 gave first=ok, again=fail
 
 ## Specification
 - Only the 1 item the key points to is removed. The tag type is not looked at, so another tag of the same type (another key) stays (matches the UEFN editor record).

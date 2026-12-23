@@ -1,7 +1,7 @@
 # reboot_van_device
 
 > Summary: Allow players to bring eliminated teammates back into the game.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -70,6 +70,3 @@ reboot_van_device<public> := class<concrete><final>(creative_device_base, reboot
 | [EnableReboot](EnableReboot.md) | Enable the device. |
 | [DisableReboot](DisableReboot.md) | Disable the device. |
 | [IsEnabledReboot](IsEnabledReboot.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # fort_leashable.ClearLeash
 
 > 要約: 現在のリーシュ（係留）を解除する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

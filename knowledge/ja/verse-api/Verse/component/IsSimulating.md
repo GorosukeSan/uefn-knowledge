@@ -1,7 +1,7 @@
 # component.IsSimulating
 
 > 要約: component がシミュレーション中（OnBeginSimulation 後、OnEndSimulation 前）なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -17,10 +17,10 @@ IsSimulating<native><final><public>()<decides><reads>:void
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `AddComponents 直後の IsSimulating[]` → `true`
+- v44.00: `AddComponents 直後の IsSimulating[]` → `true`
 
 ## 仕様
-- 同じ `AddComponents` の配列で、尋ねる側を相手より前に並べた場合、尋ねる側の `OnBeginSimulation` の中で相手に `IsSimulating[]` を呼ぶと失敗した（相手はまだ開始前）。相手を先に並べると成功した（確認済み（v43.00 実機））。並び順に頼らず、`OnSimulate` の冒頭の `Sleep(0.0)` の後で確認する。
+- 同じ `AddComponents` の配列で、尋ねる側を相手より前に並べた場合、尋ねる側の `OnBeginSimulation` の中で相手に `IsSimulating[]` を呼ぶと失敗した（相手はまだ開始前）。相手を先に並べると成功した（v43.00）。並び順に頼らず、`OnSimulate` の冒頭の `Sleep(0.0)` の後で確認する。
 
 ## 例
 ```verse

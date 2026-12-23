@@ -1,7 +1,7 @@
 # damage_args
 
 > 要約: Fortnite オブジェクトの共通ダメージ関数に渡すパラメーターをまとめた構造体。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

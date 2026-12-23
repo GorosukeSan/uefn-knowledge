@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.GetCurrentIndex
 
 > Summary: Returns the current index `int` in the device's list of mod boxes. This value is set whenever the device spawns a new mod box. * The device's list starts with `0` for Custom List Mod 1. * If *Possible Mods* is not set to `Custom List` or the device has never spawned a mod box, `int` will be `-1`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetCurrentIndex<public>()<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetCurrentIndex` → `index=-1`
+- v44.00: `GetCurrentIndex` → `index=-1`
 <!-- CHK:BEGIN -->
 
 ## Example

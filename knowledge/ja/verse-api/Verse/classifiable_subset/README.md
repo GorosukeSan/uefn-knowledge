@@ -1,7 +1,7 @@
 # classifiable_subset
 
 > 要約: 型で問い合わせられる要素の集まり（@experimental）。MakeClassifiableSubset で作り、+ で合わせられる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -27,4 +27,4 @@ classifiable_subset<native><public>(element_type:type) := class<final><computes>
 | [FilterByType](FilterByType.md)（拡張） | Returns a new set that contains all the elements in `InSet` that are of type `element_type`. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空の集合、{a} + {parent} の和集合で Contains` → `empty.tag=f union.a=t union.parent=t union.child=f`
+- v44.00: `空の集合、{a} + {parent} の和集合で Contains` → `empty.tag=f union.a=t union.parent=t union.child=f`

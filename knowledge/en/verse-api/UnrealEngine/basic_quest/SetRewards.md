@@ -1,7 +1,7 @@
 # basic_quest.SetRewards
 
 > Summary: Writes `Rewards` and refreshes what this quest shows in the quest UI.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SetRewards<override><native><final>(InRewards:[]quest_reward)<transacts>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Make Rewards two entries → Complete with fail (nothing should be given)` → `rewards=2 completeFail=0`
+- v44.00: `Make Rewards two entries → Complete with fail (nothing should be given)` → `rewards=2 completeFail=0`
 
 ## Example
 ```verse

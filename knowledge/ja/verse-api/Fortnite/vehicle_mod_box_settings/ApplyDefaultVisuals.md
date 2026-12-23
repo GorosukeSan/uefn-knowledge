@@ -1,7 +1,7 @@
 # vehicle_mod_box_settings.ApplyDefaultVisuals
 
 > 要約: モッドボックスの見た目の設定をリセットし、関連付けられたモッドボックスを既定の（カスタマイズされていない）見た目に戻す。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ ApplyDefaultVisuals<public>()<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ModBoxOverallSettings: PaintColor・IconScale を設定 → ApplyDefaultVisuals[] → 読み返し。ModBoxCustomListSettings の数` → `default 00 scale=1.000000 | set 00 scale=1.000000 | apply=0 00 scale=1.000000 | customList=0`
+- v44.00: `ModBoxOverallSettings: PaintColor・IconScale を設定 → ApplyDefaultVisuals[] → 読み返し。ModBoxCustomListSettings の数` → `default 00 scale=1.000000 | set 00 scale=1.000000 | apply=0 00 scale=1.000000 | customList=0`
 
 ## 注意点
 - カスタムリストのエントリが `Empty Slot` に設定されている場合は失敗する。

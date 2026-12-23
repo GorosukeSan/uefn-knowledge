@@ -1,7 +1,7 @@
 # input_events
 
 > Summary: Input_events is a container for user input events which can be subscribed to. * Use the 'GetPlayerInput' and 'GetInputEvents' functions to retrieve an input_events object for a given player. * Low-level notifications of current user input: BeginDetectEvent, DetectionOngoingEvent, and EndDetectEvent. * High-level notifications of triggered events: TriggerActivationEvent and CancelActivationEvent.  /—----------<-------\ BeginDetectEvent -> DetectionOngoingEvent -> TriggerActivationEvent -> EndDetectEvent /\                         /\                                            / \---------------------> CancelActivationEvent ----------------------/
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse

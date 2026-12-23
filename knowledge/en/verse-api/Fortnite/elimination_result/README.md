@@ -1,7 +1,7 @@
 # elimination_result
 
 > Summary: Result data for `fort_character` elimination events.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device
 
 > 要約: 車両 MOD の入った箱を出すデバイス。車両で箱に当たると MOD が付く。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -216,5 +216,5 @@ vehicle_mod_box_spawner_device<public> := class<concrete><final>(creative_device
 | [ResetPlayerTooltip](ResetPlayerTooltip.md) | Reset the text of the tooltip that appears when a player gets close to the mod box without a vehicle, if it's been custo |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの状態（有効・出現・番号・出現回数・タイマー）` → `enabled=true spawned=true index=-1 count=1 initial=0.000000 respawn=30.000000 timer=0.000000`
+- v44.00: `置いたままの状態（有効・出現・番号・出現回数・タイマー）` → `enabled=true spawned=true index=-1 count=1 initial=0.000000 respawn=30.000000 timer=0.000000`
 <!-- CHK:BEGIN -->

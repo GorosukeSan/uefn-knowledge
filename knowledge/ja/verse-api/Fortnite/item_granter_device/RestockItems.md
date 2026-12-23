@@ -1,7 +1,7 @@
 # item_granter_device.RestockItems
 
 > 要約: デバイスの在庫を開始時の数量に戻す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ RestockItems<public>():void = external {}
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `RestockItems → GetItemGrantCountAtIndex` → `counts[0..3]=3,3,3,3`
+- v44.00: `RestockItems → GetItemGrantCountAtIndex` → `counts[0..3]=3,3,3,3`
 
 ## 例
 ```verse

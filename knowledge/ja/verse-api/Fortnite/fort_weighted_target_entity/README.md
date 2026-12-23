@@ -1,7 +1,7 @@
 # fort_weighted_target_entity
 
 > 要約: フレーミング計算で使う、重みつきのターゲットエンティティを表す構造体。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
 
 ## 宣言
 ```verse

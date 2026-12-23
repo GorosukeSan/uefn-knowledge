@@ -1,7 +1,7 @@
 # creative_object.SetGlobalTransform
 
 > Summary: Sets the global transform of this object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetGlobalTransform<public>(NewGlobalTransform:(/Verse.org/SpatialMath:)transform
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `SetGlobalTransform(Forward+70) → GetGlobalTransform and GetTransform → put it back` → `dF=70.000000 tempMoved=70.000000,0.000000 back=0.000000` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `SetGlobalTransform(Forward+70) → GetGlobalTransform and GetTransform → put it back` → `dF=70.000000 tempMoved=70.000000,0.000000 back=0.000000`
 
 ## Example
 ```verse

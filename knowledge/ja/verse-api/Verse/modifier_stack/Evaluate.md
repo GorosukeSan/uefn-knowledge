@@ -1,7 +1,7 @@
 # modifier_stack.Evaluate
 
 > 要約: 入力をスタックの modifier に順に通した値を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -14,8 +14,8 @@ Evaluate<override>(InValue:t)<reads>:t = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空のスタック、×2 → +1 → +1 で 3 を評価` → `empty(3)=3 mul2_add1_add1(3)=8`
-- 片側だけ確認（v44.00 実機）: `modifier_stack を別の stack に modifier として入れる` → `nested (3+1)*10=40`
+- v44.00: `空のスタック、×2 → +1 → +1 で 3 を評価` → `empty(3)=3 mul2_add1_add1(3)=8`
+- v44.00: `modifier_stack を別の stack に modifier として入れる` → `nested (3+1)*10=40`
 
 ## 例
 ```verse

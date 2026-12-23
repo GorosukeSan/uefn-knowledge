@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetAllowAimDownSightsDuringReload
 
 > 要約: リロード中のADSを許可するかを`logic`で設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ SetAllowAimDownSightsDuringReload<native><public>(Val:logic):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetAllowAimDownSightsDuringReload(反転) → AllowAimDownSightsDuringReload を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=1 toggled=0 inScene: default=1 toggled=0 `
+- v44.00: `SetAllowAimDownSightsDuringReload(反転) → AllowAimDownSightsDuringReload を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=1 toggled=0 inScene: default=1 toggled=0 `
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # collectible_object_device
 
 > 要約: 収集アイテムをワールドに置くデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -37,6 +37,3 @@ collectible_object_device<public> := class<concrete><final>(creative_device_base
 | [Hide](Hide.md) | Makes the collectible invisible. |
 | [Respawn](Respawn.md) | Immediately respawns the object for the instigating agent. This will be affected by the option *Consume If Collected By* |
 | [RespawnForAll](RespawnForAll.md) | Immediately respawns the object for all agents. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

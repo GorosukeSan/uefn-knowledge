@@ -1,7 +1,7 @@
 # showable
 
 > 要約: 表示・非表示を切り替えられるインスタンスを持つクラスが実装するインターフェース。`Show` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

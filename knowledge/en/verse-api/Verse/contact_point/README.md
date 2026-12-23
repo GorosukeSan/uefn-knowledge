@@ -1,7 +1,7 @@
 # contact_point
 
 > Summary: contact_point
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -41,7 +41,7 @@ contact_point<native><public> := struct<epic_internal>:
 ```
 
 ## Fields
-| Field | Description (guessed from the name because the digest has no comment; unverified) |
+| Field | Description (guessed from the name because the digest has no comment) |
 |---|---|
 | `ContactPosition` | World position of the contact point |
 | `ContactNormal` | Normal of the contact surface |

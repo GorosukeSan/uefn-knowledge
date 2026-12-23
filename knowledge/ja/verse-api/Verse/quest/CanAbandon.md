@@ -1,7 +1,7 @@
 # quest.CanAbandon
 
 > 要約: `Participant` がこのクエストを放棄してよいときに成功する。`Info` は外れるメンバーシップが持っていた参加情報。既定では成功し、エラーを返すと拒否になる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanAbandon<native><native_callable><public>(Participant:quest_participant, Info:
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Join 後、既定の CanAbandon → 拒否に上書きして Abandon` → `default=ok abandon=error(2;) coll.quests=1(this=1) coll.participants=1(this=1) log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin]`
+- v44.00: `Join 後、既定の CanAbandon → 拒否に上書きして Abandon` → `default=ok abandon=error(2;) coll.quests=1(this=1) coll.participants=1(this=1) log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin]`
 
 ## 例
 ```verse

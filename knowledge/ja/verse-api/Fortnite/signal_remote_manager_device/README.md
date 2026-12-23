@@ -1,7 +1,7 @@
 # signal_remote_manager_device
 
 > 要約: Signal Remote アイテムが送る Primary / Secondary シグナルにカスタム応答を設定するデバイス。`PrimarySignalEvent` と `SecondarySignalEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -33,6 +33,3 @@ signal_remote_manager_device<public> := class<concrete><final>(creative_device_b
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

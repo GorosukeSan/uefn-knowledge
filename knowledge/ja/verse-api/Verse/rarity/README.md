@@ -1,7 +1,7 @@
 # rarity
 
 > 要約: レア度の基底クラス（Color を持つ）。子クラスほど高いレア度。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@ rarity<native><public> := class<castable><concrete><unique><allocates>:
 | `Color` `@editable` | `Color<native><public>:color = external {}` |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `rarity{} と common_rarity{} の Color` → `rarity=(R=0.215864,G=0.215845,B=0.215845) common=(R=0.215864,G=0.215845,B=0.215845)`
+- v44.00: `rarity{} と common_rarity{} の Color` → `rarity=(R=0.215864,G=0.215845,B=0.215845) common=(R=0.215864,G=0.215845,B=0.215845)`
 
 ## 例
 ```verse

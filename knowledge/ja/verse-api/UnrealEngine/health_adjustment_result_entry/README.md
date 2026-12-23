@@ -1,7 +1,7 @@
 # health_adjustment_result_entry
 
 > 要約: 1つのプールに適用された調整の一部分。変化量 `HealthDelta`、プールのタグ `PoolTag`、カテゴリ `Categories` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

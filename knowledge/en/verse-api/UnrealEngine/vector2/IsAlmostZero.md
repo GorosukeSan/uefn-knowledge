@@ -1,7 +1,7 @@
 # vector2.IsAlmostZero
 
 > Summary: Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@
 - There is no default tolerance (pass it every time).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0.001,0) with tolerances 0.01 / 0.0001, and zero with tolerance 0` → `loose=ok tight=fail zeroTol0=ok`
+- v44.00: `(0.001,0) with tolerances 0.01 / 0.0001, and zero with tolerance 0` → `loose=ok tight=fail zeroTol0=ok`
 
 ## Notes
 - A negative tolerance always fails.

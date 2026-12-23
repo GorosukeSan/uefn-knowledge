@@ -1,7 +1,7 @@
 # UI（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `UI`。メニュー操作（`MenuNavigationMapping`：次/前のタブ・ページ、戻る）やインベントリ操作（`InventoryMenuMapping`：使う・調べる・並べ替え・捨てるなど）の入力マッピングを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input/UI`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

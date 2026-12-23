@@ -1,7 +1,7 @@
 # basic_lootable_component.RemoveLootPool
 
 > Summary: Removes the first occurrence of `Pool` from this component's loot pools. Fails if `Pool` is not one of this component's loot pools.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ RemoveLootPool<public>(Pool:loot_pool)<transacts><decides>:void = external {}
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Add a pool for a and a pool for b, remove a → remove it again → SelectLoot` → `remove=ok again=fail left=1 select=n=1 a=0 b=1`
+- v44.00: `Add a pool for a and a pool for b, remove a → remove it again → SelectLoot` → `remove=ok again=fail left=1 select=n=1 a=0 b=1`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # cinematic_sequence_device.Pause
 
 > 要約: シーケンスを一時停止する。`Agent` を指定するオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Pause<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Play → Pause → 0.5 秒後の位置` → `atPause=NaN 0.5sLater=NaN`
+- v44.00: `Play → Pause → 0.5 秒後の位置` → `atPause=NaN 0.5sLater=NaN`
 <!-- CHK:BEGIN -->
 
 ## 例

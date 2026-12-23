@@ -1,7 +1,7 @@
 # creative_device_asset
 
 > 要約: クリエイティブデバイスを表す内部用のアセット型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

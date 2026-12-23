@@ -1,7 +1,7 @@
 # player_reference_device
 
 > 要約: 撃破数や被撃破数などの `agent` の統計を、他のデバイスや `agent` に中継するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -72,6 +72,3 @@ player_reference_device<public> := class<concrete><final>(creative_device_base):
 | [IsReferenced](IsReferenced.md) | Is true when `Agent` is the player being referenced by the device. |
 | [GetAgent](GetAgent.md) | Returns the `agent` currently referenced by the device. |
 | [GetStatValue](GetStatValue.md) | Returns the stat value that this device is currently tracking |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

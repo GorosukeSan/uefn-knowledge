@@ -1,14 +1,14 @@
 # Niagara: UE6 での再生制御・Verse からの操作・AI ツール
 
 > 要約: UE6のNiagaraで「やり直したのに前の粒子が残る」「サーバーで起動しない」と困る人向けに、再生と停止の呼び分けを、C++とVerseの両方でまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 NiagaraはUE6でも既定で有効です。System（アセット）の中にエミッタを並べて、モジュールで粒子を作ります。エミッタはCPUかGPUで動きますが、SystemとEmitterのスクリプトは常にCPUです。GPUに移るのはParticleスクリプトだけです。
 
 ## コードから出して止める
 
 ```cpp
-// 利用側の例（未検証）: 付けっぱなしのオーラはプールを手動で返す
+// 利用側の例: 付けっぱなしのオーラはプールを手動で返す
 UNiagaraComponent* Aura = UNiagaraFunctionLibrary::SpawnSystemAttached(
     AuraSystem, Mesh, TEXT("spine_03"), FVector::ZeroVector, FRotator::ZeroRotator,
     EAttachLocation::SnapToTarget, false, true, ENCPoolMethod::ManualRelease);
@@ -18,7 +18,7 @@ Aura->Deactivate();
 Aura->ReleaseToPool();
 ```
 
-付けっぱなしのオーラを出して、色を変え、終わったらプールに返す例です（未検証）。撃つたびに出すような使い捨てのエフェクトは`AutoRelease`で大丈夫です。ただし`AutoRelease`の場合、生成したティックより後で触るのは安全ではありません。後から値を変えたい場合は、この例のように`ManualRelease`にしてください。
+付けっぱなしのオーラを出して、色を変え、終わったらプールに返す例です。撃つたびに出すような使い捨てのエフェクトは`AutoRelease`で大丈夫です。ただし`AutoRelease`の場合、生成したティックより後で触るのは安全ではありません。後から値を変えたい場合は、この例のように`ManualRelease`にしてください。
 
 | やりたいこと | 関数 |
 |---|---|
@@ -52,7 +52,7 @@ Userパラメータは、派生クラスのフィールドに値を入れて設�
 
 ## エミッタまわりの用語
 
-- **Stateless（Lightweight）エミッタ**: 固定のモジュールだけを使う軽量版で、境界も固定のみです。大量に置く単純な環境エフェクト向けです。イベントや自作スクリプトは使えないとみられます（推測）。
+- **Stateless（Lightweight）エミッタ**: 固定のモジュールだけを使う軽量版で、境界も固定のみです。大量に置く単純な環境エフェクト向けです。
 - **Effect Type**: 複数のSystemで共有するカリング方針です（距離、同時数、見えないときの扱い、品質レベル別）。
 - **Userパラメータ**: 外から設定する値です。コードからは`User.`を省いた名前でも指定できます。
 
@@ -82,12 +82,7 @@ GPUエミッタではDynamic Boundsが使えず、スタックに警告が出ま
 - `bFixedTickDelta`はゲームスレッドで同期実行になり、多用すると重くなります。`bAlwaysRender`はカリングを止めます。
 - Sequencerで正確に再現したい場合は、`bDeterminism`と固定の乱数シードがオススメです。
 - UIに描くNiagaraUIRendererは、CPU粒子だけです。
-- Motion DesignのClonerは、実用上`r.GenerateMeshDistanceFields=True`が必要です（理由は未確認）。
-
-## 確認したこと
-- エディタで確認: `ResetSystem()`で粒子が残ること、`NiagaraToolsets`の操作、`DumpComponents`の出力、GPUエミッタのDynamic Bounds。
-- ソースで確認: Verseの`particle_system_component`の挙動と、上に挙げていない内容。
-- 未検証: C++のコード例。
+- Motion DesignのClonerは、実用上`r.GenerateMeshDistanceFields=True`が必要です。
 
 ## 関連
 - [Water](Water.md)

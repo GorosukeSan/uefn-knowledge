@@ -1,7 +1,7 @@
 # creative_device
 
 > 要約: カスタムクリエイティブデバイスを作るために継承する基底クラス。継承したクラスは次回の Verse ビルド後に UEFN のコンテンツブラウザに現れる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -103,6 +103,3 @@ creative_device<native><public> := class<concrete>(creative_object_interface):
 | [ContainsAnyTag](ContainsAnyTag.md) | Succeeds if at least one of the types in `tag_types` is found on this device, fails otherwise. Note that this means that |
 | [GetSimulationEntity](GetSimulationEntity.md)（拡張） | Returns the simulation entity at the root of the experience this `creative_device` is operating within. * The simulation |
 | [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md)（拡張） | Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find any |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

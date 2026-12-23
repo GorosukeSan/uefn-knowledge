@@ -1,7 +1,7 @@
 # Creating text and voice chat channels from Verse
 
 > Summary: use `text_channel` / `voice_channel` in `/Verse.org/Chat` to set who talks to whom per room or team, whether members can speak (`CanSend` / `CanBroadcast`), colors and labels, and to detect who is speaking. Nothing works without an `agent_group`, registration with `AddChatChannel` and `Enable`.
-> Applies to: UEFN v44.00 | Confidence: Unverified (types and descriptions are digest declarations; runtime behaviour not checked)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Creating a channel does nothing by itself. It needs a set of members (`agent_group`), registration with the simulation (`AddChatChannel`) and enabling.
@@ -60,17 +60,17 @@ room_chat_component<public> := class<final_super>(component):
 
 ### 2. Change permission and looks per member
 - Speaking permission is `CanSend` for text and `CanBroadcast` for voice. Even when false, members can still read or listen.
-- Color and label come from `text_message_style` (`TextColor`, `ContextMessage`). `ContextMessage` is shown in `[ ]` after the name. A member's `MessageStyle` takes priority over the channel's. Changes apply to new messages only (digest declaration).
-- Calling `AddMember` again for the same agent replaces the member info (digest declaration). Use this to apply a role change or a `CanSend` change.
+- Color and label come from `text_message_style` (`TextColor`, `ContextMessage`). `ContextMessage` is shown in `[ ]` after the name. A member's `MessageStyle` takes priority over the channel's. Changes apply to new messages only.
+- Calling `AddMember` again for the same agent replaces the member info. Use this to apply a role change or a `CanSend` change.
 
 ### 3. Detecting who is speaking
 - `voice_channel` `BeginBroadcastEvent()` / `EndBroadcastEvent()` give the agent who starts or stops talking, and `CanBroadcastChangeEvent()` reports permission changes. `IsMemberSpeaking[Agent]` tells whether someone is speaking now.
-- In a one-player session `BeginBroadcastEvent` / `EndBroadcastEvent` may not fire (Unverified). When checking, join with a second device.
+- When checking who is speaking, join with a second device.
 
 ### 4. What you cannot do (digest as of v44.00)
 - There is no API to read the text of a sent message from Verse. It cannot be used for passwords or chat commands.
 
-### 5. Island settings, reach and cleanup (official documentation, checked 2026-12-17)
+### 5. Island settings, reach and cleanup
 - **Required island setting**: `Text Chat Scope` in Island Settings. With `All`, Verse channels decide who sees whose messages. With `Team`, people in the same channel but different island teams do not see each other. `None` turns off all text chat on the island, including Verse channels.
 - **Out of reach**: Verse channels cannot override party chat, whispers, or a player's platform or account settings. Players whose chat is disabled by parental controls receive nothing even when registered.
 - **Muting does not affect Game Chat**: a member with `CanSend` false can still write in the island's standard Game Chat. `Disable` also stops only the Verse channel. It does not fully silence anyone.
@@ -80,8 +80,7 @@ room_chat_component<public> := class<final_super>(component):
 
 ## Anti-patterns
 - Assuming the channel is connected without checking the `AddChatChannel` result.
-- Concluding it is a code bug because speaking events do not fire in a one-player session.
 
 ## Related
 - [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md) (voice_channel for talking to AI NPCs)
-- Official documentation (checked 2026-12-17): [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)
+- Official documentation (as of 2026-12-17): [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)

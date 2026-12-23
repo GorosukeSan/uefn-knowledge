@@ -1,7 +1,7 @@
 # healable.Heal
 
 > 要約: 回復する（最大値まで）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse
@@ -19,8 +19,8 @@ Heal<public>(Args:healing_args):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `体力 10 にして Heal(25)` → `10+25=35.000000`
-- 確認済み（v44.00 実機、Get の読みの差と、イベントが渡す量）: `体力 150/200・シールド 40/150 にして Damage(60) → Heal(70)` → 130 / 0（DamagedShieldEvent 40・DamagedEvent 20）→ 200 / 0（HealedEvent 70）
+- v43.12: `体力 10 にして Heal(25)` → `10+25=35.000000`
+- v44.00: `体力 150/200・シールド 40/150 にして Damage(60) → Heal(70)` → 130 / 0（DamagedShieldEvent 40・DamagedEvent 20）→ 200 / 0（HealedEvent 70）
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # boost_pad_rocketracing_device
 
 > Summary: A boost pad that applies speed to Rocket Racing Vehicles driving over it.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -31,6 +31,3 @@ boost_pad_rocketracing_device<public> := class<concrete><final>(creative_device_
 | [Enable](Enable.md) | Enable this device. While enabled, this applies speed to Rocket Racing Vehicles driving over it. |
 | [Disable](Disable.md) | Disable this device. While disabled, this will not affect Rocket Racing Vehicles driving over it. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

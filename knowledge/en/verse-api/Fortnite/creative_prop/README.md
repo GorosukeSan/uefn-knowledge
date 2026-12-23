@@ -1,7 +1,7 @@
 # creative_prop
 
 > Summary: A Fortnite prop that has been placed or spawned in the island.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -92,6 +92,3 @@ creative_prop<native><public> := class<concrete><final>(creative_object, invalid
 | [GetDynamic](GetDynamic.md) | Get whether a ‘creative_prop’ is dynamic (affected by physics functions). |
 | [SetDynamic](SetDynamic.md) | Set whether a ‘creative_prop’ is dynamic (affected by physics functions). Will not do anything if physics is disabled OR |
 | [GetAnimationController](GetAnimationController.md) (extension) | Returns an `animation_controller` used to animate `Prop`. Only a subset of `creative_prop` types can be animated, though |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

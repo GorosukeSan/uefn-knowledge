@@ -1,7 +1,7 @@
 # health_component.GetHealthPools
 
 > 要約: 持っている体力プール（health_pool_entry）の配列を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetHealthPools<public>()<reads>:[]health_pool_entry = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `付けたばかりの health_component と AddHealthPool 後の GetHealthPools の数` → `fresh=0 afterAdd=1`
+- v44.00: `付けたばかりの health_component と AddHealthPool 後の GetHealthPools の数` → `fresh=0 afterAdd=1`
 
 ## 例
 ```verse

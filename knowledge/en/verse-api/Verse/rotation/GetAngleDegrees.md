@@ -1,7 +1,7 @@
 # rotation.GetAngleDegrees
 
 > Summary: Degrees version of GetAngleRadians
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,10 +21,9 @@
 - Read the axis direction together with [GetAxis](GetAxis.md).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetAngleDegrees() of Yaw 90 / 270, Up axis 200 degrees, and Identity` → `yaw90=90.000000 yaw270=270.000000 axis200=200.000000 identity=0.000000`
-- Partially verified (v44.00, in the editor): `A different construction: R*R*R (270 degrees) made by stacking an Up axis 90 degrees three times, and GetAngleDegrees at 179 / 181 / 359 / -181 degrees (around 180 degrees)` → `compose 3x90: axis=(L=0.000000,U=1.000000,F=0.000000) deg=270.000000 | up179=179.000000 up181=181.000000 up359=359.000000 up-181=181.000000`
-- Partially verified (v44.00, in the editor): `Round trip: read the axis and angle of 270 degrees, rebuild the same rotation, and compare with AngularDistanceDegrees. Also read the Invert'ed rotation and the 90 degrees with the axis flipped` → `up270: axis=(L=0.000000,U=1.000000,F=0.000000) deg=270.000000 | rebuild(axis,deg) distanceDeg=0.000000 | invert: axis=(L=0.000000,U=-1.000000,F=0.000000) deg=270.000000 | axis -Up 90: axis=(L=0.000000,U=-1.000000,F=0.000000) deg=90.000000`
-- Verified (v44.00, in the editor; 2 ways: agrees with the angle used to create it, and distance 0 from a rotation rebuilt from the read axis and angle)
+- v44.00: `GetAngleDegrees() of Yaw 90 / 270, Up axis 200 degrees, and Identity` → `yaw90=90.000000 yaw270=270.000000 axis200=200.000000 identity=0.000000`
+- v44.00: `A different construction: R*R*R (270 degrees) made by stacking an Up axis 90 degrees three times, and GetAngleDegrees at 179 / 181 / 359 / -181 degrees (around 180 degrees)` → `compose 3x90: axis=(L=0.000000,U=1.000000,F=0.000000) deg=270.000000 | up179=179.000000 up181=181.000000 up359=359.000000 up-181=181.000000`
+- v44.00: `Round trip: read the axis and angle of 270 degrees, rebuild the same rotation, and compare with AngularDistanceDegrees. Also read the Invert'ed rotation and the 90 degrees with the axis flipped` → `up270: axis=(L=0.000000,U=1.000000,F=0.000000) deg=270.000000 | rebuild(axis,deg) distanceDeg=0.000000 | invert: axis=(L=0.000000,U=-1.000000,F=0.000000) deg=270.000000 | axis -Up 90: axis=(L=0.000000,U=-1.000000,F=0.000000) deg=90.000000`
 
 ## Notes
 - The angle is not normalized to 0–180. A Yaw of 270 degrees returns 270, and a Yaw of -90 degrees returns 90 with the axis reversed.

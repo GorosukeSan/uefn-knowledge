@@ -1,7 +1,7 @@
 # movement_modulator_device.Activate
 
 > Summary: Activates this device's movement effect on `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ Activate<public>(Agent:agent):void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): Activate while disabled does not fire ActivationEvent. After re-enabling, it fires once per call.
-- Partially verified (v44.00, in the editor): `Activate → Disable → Activate → Enable → Activate → DeactivateForAll. Running total of ActivationEvent` → `| activate: act=1 | off: act=1 | activateOff: act=1 | on: act=1 | activateOn: act=2 | deactivateAll: act=2 | activateAgain: act=3 | deactivate: act=3 `
+- v44.00: Activate while disabled does not fire ActivationEvent. After re-enabling, it fires once per call.
+- v44.00: `Activate → Disable → Activate → Enable → Activate → DeactivateForAll. Running total of ActivationEvent` → `| activate: act=1 | off: act=1 | activateOff: act=1 | on: act=1 | activateOn: act=2 | deactivateAll: act=2 | activateAgain: act=3 | deactivate: act=3 `
 
 ## Example
 ```verse

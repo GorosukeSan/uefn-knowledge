@@ -1,7 +1,7 @@
 # timer
 
 > Summary: A `playable` timer whose seconds advance from `StartSeconds` toward `EndSeconds`, driven by a `ReferenceClock`, and scaled by `PlayRate`. Example usage: `TenSecondCountdown := timer{ ReferenceClock:= SecondsSinceEpochClock, StartSeconds := 10.0, EndSeconds := 0.0 }` `OneMinuteTimer := timer{ ReferenceClock:= SecondsSinceEpochClock, EndSeconds := 60.0 }
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -111,4 +111,4 @@ timer<public> := class(clock, playable):
 | [Stop](Stop.md) | Pause, and reset to the initial state. Passes the `Explicit` reason to the `StopEvent`. Does nothing if `not IsPlaying`. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `State and default values of a freshly created timer` → `seconds=0.000000 playing=false paused=false rate=1.000000 start=0.000000 end=Inf`
+- v44.00: `State and default values of a freshly created timer` → `seconds=0.000000 playing=false paused=false rate=1.000000 start=0.000000 end=Inf`

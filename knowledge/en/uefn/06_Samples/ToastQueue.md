@@ -1,7 +1,7 @@
 # Show notifications one at a time
 
 > Summary: For when notifications arrive together and overlap. They are queued in order and each is shown for a set time.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Adding a widget per notification stacks them on top of each other. They need a per-player queue with a limit and cleanup.
@@ -93,6 +93,10 @@ toast_queue_component<public> := class<final_super>(component):
     Drain(Player:player, State:toast_queue_state)<suspends>:void =
         defer:
             set State.Running = false
+        ShowPending(Player, State)
+
+    # Shows notices until the queue is empty or the close signal comes
+    ShowPending(Player:player, State:toast_queue_state)<suspends>:void =
         race:
             State.CloseEvent.Await()
             loop:
@@ -137,7 +141,7 @@ toast_queue_component<public> := class<final_super>(component):
 ### How it flows
 1. When a player is picked up, `Push` adds notices to that player's queue.
 2. If nothing is displaying, exactly one `Drain` is spawned.
-3. `Drain` takes the head, shows it, and ends when the queue is empty.
+3. `ShowPending`, called by `Drain`, takes the head, shows it, and ends when the queue is empty.
 4. A leaver's task is stopped with `CloseEvent` and removed from the map.
 
 Callers only add; only `Drain` knows the order and the gap. However many places call it, there is one display task per player, so notices never overlap.
@@ -196,7 +200,9 @@ The excess is cut after adding, so the newest notices remain. `Slice[]` can fail
 Getting the head is the test for "more to show". Waiting cannot go in a condition, so the condition takes the item and the body shows it. A `Push` that arrives during the wait is read on the next round.
 
 #### Leave no window behind when stopped
-`Drain` races `State.CloseEvent.Await()` against the display loop. If the leave or end signal comes first, the loop is cancelled even in the middle of a `Sleep`, and the `defer` in `ShowOne` removes the widget ([race](../../verse-language/race.md), [defer](../../verse-language/defer.md)).
+`ShowPending` races `State.CloseEvent.Await()` against the display loop. If the leave or end signal comes first, the loop is cancelled even in the middle of a `Sleep`, and the `defer` in `ShowOne` removes the widget ([race](../../verse-language/race.md), [defer](../../verse-language/defer.md)).
+
+The `race` is kept apart from `Drain` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
 
 Removing `State` from the map does not end the running task, which keeps its own reference. That is why `Signal` comes before removal.
 
@@ -241,8 +247,6 @@ It takes a `message`, so declare texts with `<localizes>` ([UI text localization
 If an important notice must not be dropped as old, give it a separate queue or display.
 
 The sample pushes two notices to each player who joins. Change `OnPlayerAdded` for real use.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Subscription lifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)

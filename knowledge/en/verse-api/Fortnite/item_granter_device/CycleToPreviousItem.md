@@ -1,7 +1,7 @@
 # item_granter_device.CycleToPreviousItem
 
 > Summary: Cycles to the previous item. If *Grant on Cycle* is set `Agent` will be granted the item.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ CycleToPreviousItem<public>(Agent:agent):void = external {}
 - The editor values below are results from a granter with no items registered (as placed).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CycleToPreviousItem(P) x3 and how GetItemIndex changes` → `-1->0->0->0`
+- v44.00: `CycleToPreviousItem(P) x3 and how GetItemIndex changes` → `-1->0->0->0`
 
 ## Example
 ```verse

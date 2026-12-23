@@ -1,7 +1,7 @@
 # play_animation_controller.Play
 
 > Summary: Start an animation sequence and obtain an instance to query and manipulate.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Animation/PlayAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
 
 ## Declaration
 ```verse

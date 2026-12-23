@@ -1,7 +1,7 @@
 # fishing_zone_device.Restock
 
 > Summary: Returns all caught and removed items to the inventory. This only works when *Pool Type* is set to *Device Inventory*.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Restock<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Restock → Reset → Disable → Enable` → `no error`
+- v44.00: `Restock → Reset → Disable → Enable` → `no error`
 
 ## Notes
 - Works only when *Pool Type* is *Device Inventory*

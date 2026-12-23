@@ -1,7 +1,7 @@
 # logic (the logic type, `and` / `or` / `not`, `X?`)
 
 > Summary: `logic` is the two-valued type `true` / `false`. `and` / `or` / `not` do not combine logic values; they combine expressions that can fail. Use `L?` to test a logic value and `logic{...}` to turn success or failure into a value.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 - Values: `L:logic = true`, `var Done:logic = false`. As a condition: `if (L?)`, `if (not L?)`.
@@ -32,7 +32,7 @@
 - logic is comparable: `=` / `<>` work and it can be a map key.
 
 ## Observed behaviour
-A UEFN live session (v44.00, VerseVM) gave the same results as the standalone runtime (Verified).
+Results of a UEFN live session (v44.00, VerseVM):
 - A `set` on the failing left side of `or` is already undone when the right side reads it.
 - A `set` inside `not` does not remain, whether the inside succeeds or fails.
 - `F[] or F[]` calls once when the left succeeds; `F[] and F[]` calls twice.

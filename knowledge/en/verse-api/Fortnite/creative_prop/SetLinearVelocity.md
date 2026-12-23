@@ -1,7 +1,7 @@
 # creative_prop.SetLinearVelocity
 
 > Summary: Set a ‘creative_prop’s linear velocity in meters/second. Will not do anything if physics is disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetLinearVelocity<native><public>(LinearVelocity:(/Verse.org/SpatialMath:)vector
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetLinearVelocity(up 800) → GetLinearVelocity after 0.05 seconds and the height gained in 0.2 seconds` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000` — with physics disabled (physics not enabled in the island settings / this prop has no FortPhysicsComponent). As the digest says, "does nothing if physics is disabled": GetDynamic was still false after SetDynamic(true), and velocity, position and orientation did not change
+- v44.00: `SetLinearVelocity(up 800) → GetLinearVelocity after 0.05 seconds and the height gained in 0.2 seconds` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000` — with physics disabled (physics not enabled in the island settings / this prop has no FortPhysicsComponent). As the digest says, "does nothing if physics is disabled": GetDynamic was still false after SetDynamic(true), and velocity, position and orientation did not change
 <!-- CHK:BEGIN -->
 
 ## Notes

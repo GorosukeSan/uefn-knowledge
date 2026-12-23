@@ -1,7 +1,7 @@
 # collision_volume
 
 > Summary: Collision Volumes represent the collision shapes of meshes. They can be detected by Overlap and Sweep queries and generate collisions in the physics simulation.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -33,8 +33,8 @@ collision_volume<native><public> := class<abstract>:
 | [SetLocalTransform](SetLocalTransform.md) | Set the transform of this volume in the space of its owner (usually a component on an entity) |
 
 ## Behavior in the editor
-- Verified (v44.10, in the editor): just creating and placing it, people cannot stand on it and it is not a wall. Use it as a shape to pass to `FindOverlapHits` / `FindSweepHits`. Rewriting `TargetVolume` obtained from a hit result does not change the original mesh (→ MeshCollision)
-- Partially verified (v44.00, in the editor): `Collidable and Queryable for a freshly created collision_sphere / collision_box` → `sphere=(collidable=true,queryable=true) box=(collidable=true,queryable=true)`
+- v44.10: just creating and placing it, people cannot stand on it and it is not a wall. Use it as a shape to pass to `FindOverlapHits` / `FindSweepHits`. Rewriting `TargetVolume` obtained from a hit result does not change the original mesh (→ MeshCollision)
+- v44.00: `Collidable and Queryable for a freshly created collision_sphere / collision_box` → `sphere=(collidable=true,queryable=true) box=(collidable=true,queryable=true)`
 
 ## Specification
 - In the editor: `Collidable` and `Queryable` of a `collision_sphere` / `collision_box` that was only created are both true.

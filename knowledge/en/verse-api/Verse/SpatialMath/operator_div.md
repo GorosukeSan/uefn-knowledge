@@ -1,7 +1,7 @@
 # SpatialMath.operator'/'
 
 > Summary: Makes a `vector3` by dividing the components of `Left` by `Right`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -36,7 +36,7 @@
 | `/` | vector3 | vector3 | Component-wise quotient | `<computes>` |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0,1,0)/0.0 and (0,4,0)/(1,2,1)` → `{Forward = NaN, Left = NaN, Up = Inf} {Forward = 0.000000, Left = 0.000000, Up = 2.000000}`
+- v44.00: `(0,1,0)/0.0 and (0,4,0)/(1,2,1)` → `{Forward = NaN, Left = NaN, Up = Inf} {Forward = 0.000000, Left = 0.000000, Up = 2.000000}`
 
 ## Notes
 - When you normalize by dividing by the length, NaN gets mixed in if the length is 0 (same as [MakeUnitVector](../vector3/MakeUnitVector.md)). Check the result with [IsFinite](../vector3/IsFinite.md), or remove 0 before dividing.

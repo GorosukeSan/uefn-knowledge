@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquared
 
 > 要約: （旧来の型）2 点の距離の 2 乗（vector2 / vector3）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -18,10 +18,10 @@
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 仕様
-- 片側だけ確認（v43.12 実機）: (1,2,3)-(4,6,3) → 25、(0,0)-(3,4) → 25。
+- v43.12: (1,2,3)-(4,6,3) → 25、(0,0)-(3,4) → 25。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `vector3 (1,2,3)-(4,6,3) と vector2 (0,0)-(3,4)` → `v3=25.000000 v2=25.000000`
+- v44.00: `vector3 (1,2,3)-(4,6,3) と vector2 (0,0)-(3,4)` → `v3=25.000000 v2=25.000000`
 
 ## 注意点
 - 半径との比較は `DistanceSquared(A, B) <= R * R` にすると平方根が要らない。

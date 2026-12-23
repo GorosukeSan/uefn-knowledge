@@ -1,7 +1,7 @@
 # Marketplace.GetPriceVBucks
 
 > Summary: Marketplace.GetPriceVBucks
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -12,7 +12,8 @@ GetPriceVBucks<native><public>(P:price_vbucks):float
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPriceVBucks of MakePriceVBucks(0) / (1000000)` → `0=0.000000 1000000=1000000.000000`
+- v44.00: `GetPriceVBucks of MakePriceVBucks(0) / (1000000)` → `0=0.000000 1000000=1000000.000000`
+- v44.10: casting the `Price` of `offer`s set to 100 and 1234 with `price_vbucks[Item.Price]` and passing it → `100.000000` and `1234.000000`
 
 ## Example
 ```verse

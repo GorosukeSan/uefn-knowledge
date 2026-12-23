@@ -1,7 +1,7 @@
 # game_action_instigator
 
 > Summary: Implemented by Fortnite objects that initiate game actions, such as damage and heal. For example, player or agents. Event listeners often use `game_action_instigators` to calculate player damage scores.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # fort_ability_particle_system_element_point
 
 > 要約: タイムライン上の一点でパーティクルシステムを再生する要素。`fort_ability_timeline_element_point` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

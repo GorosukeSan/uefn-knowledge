@@ -1,7 +1,7 @@
 # Easing.CubicBezier
 
 > Summary: Make a cubic bezier interpolation function.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse/Easing`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse/Easing`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ CubicBezier<native><public>(X1:float, Y1:float, X2:float, Y2:float)<converges>:t
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Evaluate CubicBezier(0,0,1,1) and (0.25,0.1,0.25,1.0) at 0.25 (compare with Ease)` → `linearLike(0.25)=0.250000 easeLike(0.25)=0.408511 vsEase=0.408511`
+- v44.00: `Evaluate CubicBezier(0,0,1,1) and (0.25,0.1,0.25,1.0) at 0.25 (compare with Ease)` → `linearLike(0.25)=0.250000 easeLike(0.25)=0.408511 vsEase=0.408511`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # Verse.Sin
 
 > 要約: 正弦（ラジアン）。値は -1〜1。±Inf と NaN は NaN を返す（失敗しない）。大きな値（1.0e300 など）でも引数を正しく縮めて計算する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ Sin<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Sin(π/2)` → `1.000000`
+- v44.00: `Sin(π/2)` → `1.000000`
 
 ## 仕様
 - 宣言のコメント: 有限でない入力（Inf・NaN）では NaN。

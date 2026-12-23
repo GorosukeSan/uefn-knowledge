@@ -1,7 +1,7 @@
 # keyframe_delta
 
 > 要約: キーフレームの絶対位置ではなく差分（デルタ）で指定する構造体。初期位置を基準に扱えるようにする。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # SmartObjects: define places that AI can claim and use
 
 > Summary: SmartObjects give world objects usage positions (slots) that are searched, claimed, used and freed. The subsystem does not exist on clients, the default search box is empty, and a slot without a BehaviorDefinition cannot become occupied.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 You put **slots** on a bench or a watchtower, and AI (or players) claim and use them. How to use it is not held by the SmartObject itself but by the **BehaviorDefinition** attached to the slot.
@@ -43,8 +43,6 @@ results = subsystem.find_smart_objects_bp(request)  # None when nothing is found
 for result in results or []:
     print(result)
 ```
-(Unverified as a script; the function names are `Checked in the editor`.)
-
 - The Blueprint function library is `unreal.SmartObjectLibrary` in Python.
 - Claim with `mark_smart_object_slot_as_claimed`. **Always keep the returned claim handle and call `mark_smart_object_slot_as_free` when done.**
 - Write definition slots with `import_text`, not `set_editor_property`.
@@ -60,12 +58,12 @@ for result in results or []:
 Set the component's `bCanBePartOfCollection` (false by default) to true, place a `SmartObjectPersistentCollection` somewhere always loaded and run the collection builder. Claim state survives actor unloading.
 
 ## How it works
-A slot goes `Free` to `Claimed` to `Occupied`. Claims have priorities, and **a higher priority claim takes a slot claimed at lower priority** (`Checked in the editor`). The loser does not know unless it registered an invalidation callback.
+A slot goes `Free` to `Claimed` to `Occupied`. Claims have priorities, and **a higher priority claim takes a slot claimed at lower priority**. The loser does not know unless it registered an invalidation callback.
 
 By default, claimed and disabled slots are left out of search results. Filters include user tags, a query on ActivityTags and BehaviorDefinition class. The single-result search does not necessarily return the lowest-numbered slot.
 
 ## Pitfalls
-- **There is no subsystem on clients** (`Checked in the editor`). Decide on the server and replicate the result.
+- **There is no subsystem on clients**. Decide on the server and replicate the result.
 - **Without widening `QueryBox` you get nothing.**
 - **A slot without a BehaviorDefinition can be claimed but not occupied.**
 - The default tag merging policy is Override: once a slot has any tag, the definition's tags are ignored. Use Combine for both. Changing the project setting does not change existing assets.

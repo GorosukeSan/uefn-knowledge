@@ -1,7 +1,7 @@
 # agent_group_interface.GetMemberMap
 
 > Summary: Get the members of this agent group with their member info
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/AgentGroup`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/AgentGroup`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetMemberMap<native_callable><public>()<reads>:[agent]member_info
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Hold an agent_group as the agent_group_interface type and GetMemberMap after AddMember (also the number of events)` → `viaInterface size=1 score=7 afterRemove=0 addEv=1 removeEv=1`
+- v44.00: `Hold an agent_group as the agent_group_interface type and GetMemberMap after AddMember (also the number of events)` → `viaInterface size=1 score=7 afterRemove=0 addEv=1 removeEv=1`
 
 ## Specification
 - The return value is a map keyed by `agent`. Convert back to a player with `player[A]`.

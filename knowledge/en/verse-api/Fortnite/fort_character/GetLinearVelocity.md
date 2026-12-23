@@ -1,7 +1,7 @@
 # fort_character.GetLinearVelocity
 
 > Summary: Returns a ‘fort_character’s linear velocity in meters/second.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ GetLinearVelocity<public>()<reads>:(/Verse.org/SpatialMath:)vector3
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetLinearVelocity while standing still` → `standing=(L=0.000000,U=0.000000,F=0.000000)`
+- v44.00: `GetLinearVelocity while standing still` → `standing=(L=0.000000,U=0.000000,F=0.000000)`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `TeleportTo 20 m up and let it fall` → the speed measured from position differences is about -1061cm/s, but GetLinearVelocity Up is about -8.6. Note: the falling speed could not be read as is (reason not verified)
+- v44.00: `TeleportTo 20 m up and let it fall` → the speed measured from position differences is about -1061cm/s, but GetLinearVelocity Up is about -8.6. Note: the falling speed could not be read as is
 
 ## Example
 ```verse

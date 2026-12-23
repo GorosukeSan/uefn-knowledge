@@ -1,7 +1,7 @@
 # fort_team_collection
 
 > Summary: Collection used to manage `team`s and `agent`s on those teams. Use `fort_playspace.GetTeamCollection()` to get the `team_collection` for the active experience.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Teams`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Teams`
 
 ## Declaration
 ```verse

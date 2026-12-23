@@ -1,8 +1,7 @@
 # Marketplace (module-level functions and values)
 
 > Summary: Marketplace (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Functions
 | Function | Description (digest) |

@@ -1,7 +1,7 @@
 # nitro_barrel_spawner_device.AllowRespawn
 
 > Summary: Allows the barrel to respawn after it explodes, waiting *RespawnDelay* seconds.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ AllowRespawn<public>():void = external {}
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

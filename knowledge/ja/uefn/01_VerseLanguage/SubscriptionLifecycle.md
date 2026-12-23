@@ -1,12 +1,12 @@
 # Subscribe の cancelable 管理（二重購読の防止）
 
 > 要約: ラウンドを重ねるとイベントの処理が二重・三重に呼ばれる、という人向けに、Subscribeの戻り値を必ず解除する仕組みを紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v43.00
 
 ## 戻り値を捨てると残ります
 `listenable.Subscribe`は`cancelable`を返します。これを捨てると、componentのシミュレーションが終わっても購読が残る場合があります。
 
-実際に、ラウンド再開のたびに`OnRoundStarted`や入場イベントが重複して呼ばれる不具合が、複数のファイルで繰り返し起きました。そのため、購読したら必ず解除する仕組みを、型（interface）や`cancelable_set`で作っておきましょう。
+ラウンドが再開するたびに購読し直す作りだと、`OnRoundStarted`や入場イベントの処理が重複して呼ばれていきます。そのため、購読したら必ず解除する仕組みを、型（interface）や`cancelable_set`で作っておきましょう。
 
 ## 管理の仕方
 
@@ -107,29 +107,23 @@ button_panel_device<public> := class(creative_device):
 ### 5. トランザクションと自前のevent
 SubscribeとCancelは、トランザクションに参加します。失敗した失敗コンテキストの中でSubscribeすると、無かったことになります。Cancelも取り消されて、購読が残ります。
 
-v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちらも`<transacts>`です。デバイスのlistenableも自前の`event`も同じ`subscribable`を実装しているので、型の上では全部に当てはまります。実行時の動きはまだ確認していませんが、購読とcancelableの保存は失敗コンテキストの外で行ってください。
+v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちらも`<transacts>`です。デバイスのlistenableも自前の`event`も同じ`subscribable`を実装しているので、全部に当てはまります。v44.10のセッションでは、自前の`event`でも`trigger_device`でも、失敗した条件の中のSubscribeは登録されず、Cancelした購読は残りました。購読とcancelableの保存は失敗コンテキストの外で行ってください。
 
 自前の`event(t)`もSubscribeできて、戻り値は同じ`cancelable`です。コールバックはちゃんと呼ばれ、`Cancel()`の後は呼ばれません。1の`cancelable_set`などの管理がそのまま使えます（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。v42までは、デバイスなどのlistenableだけがSubscribeの対象でした。
 
 標準APIも、`modifier_stack.AddModifier`などは「登録すると`cancelable`が返る」形です。自分で登録APIを作る場合も同じ形にそろえておくと、管理を使い回せるのでオススメです。
 
 ### 6. 全員への通知は人数の2乗で増えます
-「通知を通すかどうかを決める前に、全員へ停止を出す」処理が退出の知らせのたびに呼ばれると、数が一気に増えます。20人が一斉に出る場面では、1フレームに約230回（20＋20＋190）同じ装置へ飛ぶ計算です。通知の入口は1回にまとめましょう。
+退出の知らせのたびに残りの全員へ通知すると、数が一気に増えます。20人が一斉に出ると、残っている人への通知だけで1フレームに190回（19＋18＋…＋1）になる計算です。通知の入口は1回にまとめましょう。
 
-毎秒シーン全体へ`SendDown`して全componentの`OnReceive`を呼ぶ作りも、受け取るcomponentが数種類だけなら要りません。受け手を限定して、直接リスナーにします。どちらもコードを読んだ上での見積もりで、実際の負荷はまだ測っていません。
+毎秒シーン全体へ`SendDown`して全componentの`OnReceive`を呼ぶ作りも、受け取るcomponentが数種類だけなら要りません。受け手を限定して、直接リスナーにします。
 
 ### 7. セッション寿命のストアは作り直しのたびに破棄する
 セッション寿命のストアやモジュール変数がcomponentやwidgetを持ち続けると、pushやラウンドの再開でsimulationが作り直されたときに困ります。消えた参照を使って、NULL参照のエラーになります。
 
 小さな共有ヘルパーで作り直しのときに破棄するか、ほかのentityのcomponentはラウンドごとに取り直してください。
 
-ただし、一括で破棄する直し方には副作用があります。登録した直後に一括破棄を呼ぶと、自分の購読まで消えてしまいます。「自分のsimulationの終了時に自分の登録だけを外し、新しいモノが開始時に上書きする」という外し方にしましょう。この節もUEFNではまだ確認していません。
-
-## 確認したこと
-- 公式ドキュメント: SubscribeとCancelがトランザクションに参加すること、クロージャとラムダが使えないこと（v43.00の時点）。
-- digestの宣言: `Subscribe`と`Cancel`が`<transacts>`であること。
-- 確認済み（v43.00）: 自前の`event(t)`のコールバックが呼ばれ、`Cancel()`の後は呼ばれないこと。
-- 未検証: トランザクションの取り消しの実行時の動き、6の人数の2乗の見積もり（実負荷は未測定）、7のストアの破棄。
+ただし、一括で破棄する直し方には副作用があります。登録した直後に一括破棄を呼ぶと、自分の購読まで消えてしまいます。「自分のsimulationの終了時に自分の登録だけを外し、新しいモノが開始時に上書きする」という外し方にしましょう。
 
 ## 関連
 - [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)

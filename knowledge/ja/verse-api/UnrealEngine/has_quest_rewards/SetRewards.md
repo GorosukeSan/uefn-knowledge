@@ -1,7 +1,7 @@
 # has_quest_rewards.SetRewards
 
 > 要約: 報酬のリストを置き換える。何も付与されず、イベントも発火しない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetRewards<native_callable><public>(InRewards:[]quest_reward)<transacts>:void = 
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetRewards の前後の Rewards.Length` → `before=0 after=2 granted=0`
+- v44.00: `SetRewards の前後の Rewards.Length` → `before=0 after=2 granted=0`
 
 ## 例
 ```verse

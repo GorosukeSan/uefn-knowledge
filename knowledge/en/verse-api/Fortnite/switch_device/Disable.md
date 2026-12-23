@@ -1,7 +1,7 @@
 # switch_device.Disable
 
 > Summary: Disables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `TurnOn(P) / SetState(true) while disabled` → `turnOnWhileDisabled=off setStateWhileDisabled=off`
+- v44.00: `TurnOn(P) / SetState(true) while disabled` → `turnOnWhileDisabled=off setStateWhileDisabled=off`
 <!-- CHK:BEGIN -->
 
 ## Example

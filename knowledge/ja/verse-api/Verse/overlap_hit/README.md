@@ -1,7 +1,7 @@
 # overlap_hit
 
 > 要約: 重なりの結果 1 件（Source / Target の component・体積・transform）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -74,5 +74,5 @@ overlap_hit<native><public> := struct<epic_internal>:
 - [entity.FindOverlapHits](../entity/FindOverlapHits.md) / [sweep_hit](../sweep_hit/README.md) / `MeshPartHandle`
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: プレイヤーの根に置いた球の Overlap で、プレイヤーのヒットは 1 件だけ（TargetComponent = キャラ entity の transform_component、TargetVolume は 4 つの公開の形のどれにもキャストできない置き物）。
-- 片側だけ確認（v44.00 実機）: `体積で調べた overlap_hit の中身（B に当たったもの）` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`
+- v44.00: プレイヤーの根に置いた球の Overlap で、プレイヤーのヒットは 1 件だけ（TargetComponent = キャラ entity の transform_component、TargetVolume は 4 つの公開の形のどれにもキャストできない置き物）。
+- v44.00: `体積で調べた overlap_hit の中身（B に当たったもの）` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`

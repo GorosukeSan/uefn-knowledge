@@ -1,7 +1,7 @@
 # char / char32
 
 > Summary: `char` is one UTF-8 byte (0–255); `char32` is one Unicode code point. `'a'` is a `char`, `'é'` is a `char32`, and neither can be assigned to the other.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -23,10 +23,10 @@
 - `"{C}"` with a `char32` variable is V3509 (a literal such as `'é'` written directly is accepted).
 
 ### Built-in conversion extension methods
-`ToCodeUnit()` (char to int), `ToCodePoint()` (char32 to int), `ToChar[]` / `ToChar32[]` (from int; out of range and surrogates fail), `ToAsciiChar32[]` (succeeds only for 0–127) and `ToChars()` (char32 to UTF-8 `[]char`) work in the type checker and the standalone runtime. The v44.10 digests do not declare them; whether they work in UEFN is `Unverified`.
+`ToCodeUnit()` (char to int), `ToCodePoint()` (char32 to int), `ToChar[]` / `ToChar32[]` (from int; out of range and surrogates fail), `ToAsciiChar32[]` (succeeds only for 0–127) and `ToChars()` (char32 to UTF-8 `[]char`) belong to Verse in the UE6 development branch. The v44.10 digests do not declare them.
 
 ## Observed behaviour
-- `Verified` (v44.10): `'a' = "a"` fails, `'a' = "a"[0]` succeeds, `'a' = 97` fails, `'a' = 0o61` succeeds.
+- v44.10: `'a' = "a"` fails, `'a' = "a"[0]` succeeds, `'a' = 97` fails, `'a' = 0o61` succeeds.
 
 ## Samples
 (type-checked, v44.10)

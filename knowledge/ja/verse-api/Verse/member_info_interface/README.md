@@ -1,7 +1,7 @@
 # member_info_interface
 
 > 要約: エージェントグループでメンバー情報として使えることを示すインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/AgentGroup`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
 
 ## 宣言
 ```verse

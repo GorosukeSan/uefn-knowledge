@@ -1,7 +1,7 @@
 # rotation.IsFinite
 
 > Summary: Returns `Rotation` if it does not contain `NaN`, `Inf` or `-Inf`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.IsFinite(...)` on a value of `rotation`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsFinite[] of the identity rotation / Yaw90` → `identity=ok yaw90=ok`
+- v44.00: `IsFinite[] of the identity rotation / Yaw90` → `identity=ok yaw90=ok`
 
 ## Notes
 - `/Verse.org/SpatialMath` version: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/IsFinite.md).

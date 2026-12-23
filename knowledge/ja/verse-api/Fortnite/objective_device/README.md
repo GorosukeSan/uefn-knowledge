@@ -1,7 +1,7 @@
 # objective_device
 
 > 要約: 目標として選べる、壊せるデバイスの一覧を提供するデバイス。`healthful`・`damageable` などを実装する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -74,5 +74,5 @@ objective_device<public> := class<concrete><final>(creative_device_base, healthf
 | [SetInvulnerable](SetInvulnerable.md) | Sets the device either invulnerable or damageable |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの体力` → `health=100.000000/100.000000`
+- v44.00: `置いたままの体力` → `health=100.000000/100.000000`
 <!-- CHK:BEGIN -->

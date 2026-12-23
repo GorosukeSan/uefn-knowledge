@@ -1,7 +1,7 @@
 # fort_loot_pool_ammo_box_rare
 
 > Summary: Rolls the loot of a rare Fortnite ammo box, the upgraded version an ammo box can spawn as.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/LootPools`
 
 ## Declaration
 ```verse

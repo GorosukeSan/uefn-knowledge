@@ -1,7 +1,7 @@
 # rift_point_volume_device
 
 > Summary: The Rift Point volume is used to interface with and manage the Rift Point item, and provides an area that enables players to plant the item to create search and destroy style gameplay.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -72,6 +72,3 @@ rift_point_volume_device<public> := class<concrete><final>(creative_device_base,
 | [Enable](Enable.md) | Enables the device, allowing the Rift Point to be planted. |
 | [Disable](Disable.md) | Disables the device, preventing the Rift Point from being planted. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it’s disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

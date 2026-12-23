@@ -1,7 +1,7 @@
 # billboard_device.GetShowBorder
 
 > 要約: デバイスの枠が有効なら `true` を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetShowBorder<public>()<transacts>:logic = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetTextSize・GetShowBorder の既定 → SetTextSize(48)・SetShowBorder(反転) → 読み返し → SetText・ShowText・HideText・UpdateDisplay → 戻す` → `size0=12 set48=24 setNeg=8 border0=0 toggled=1`
+- v44.00: `GetTextSize・GetShowBorder の既定 → SetTextSize(48)・SetShowBorder(反転) → 読み返し → SetText・ShowText・HideText・UpdateDisplay → 戻す` → `size0=12 set48=24 setNeg=8 border0=0 toggled=1`
 <!-- CHK:BEGIN -->
 
 ## 例

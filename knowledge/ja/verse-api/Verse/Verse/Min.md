@@ -1,7 +1,7 @@
 # Verse.Min
 
 > 要約: Returns the minimum of `X` and `Y`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ Min<public>(X:float, Y:float)<computes><predicts>:float = external {}
 - `<computes>`: 純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Min(3,-2), Min(1.5,2.5), Min(NaN,1.0)` → `-2 1.500000 nan=NaN`
+- v44.00: `Min(3,-2), Min(1.5,2.5), Min(NaN,1.0)` → `-2 1.500000 nan=NaN`
 
 ## 仕様
 ```verse

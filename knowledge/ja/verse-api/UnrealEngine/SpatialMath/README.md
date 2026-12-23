@@ -1,7 +1,7 @@
 # SpatialMath（モジュール直下の関数・値）
 
 > 要約: SpatialMath（モジュール直下の関数・値）
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |
@@ -78,7 +78,7 @@ FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealE
 - 角度: 関数ごとに違う。[MakeRotation](MakeRotation.md) はラジアン（左手系の符号: +Z まわりの正の角度で X → Y）、[MakeRotationFromYawPitchRollDegrees](MakeRotationFromYawPitchRollDegrees.md) は度、[AngularDistance](AngularDistance.md) はラジアンを返す、[ToString](ToString.md) は度で書く。
 
 ## 2 つの SpatialMath の変換
-- 単位の変換は無い。0.0 の Y / Left は -0.0 にしない。片側だけ確認（v43.12 実機）。
+- 単位の変換は無い。0.0 の Y / Left は -0.0 にしない。
 
 ## /Verse.org/SpatialMath との対応
 | この module | /Verse.org/SpatialMath | 違い |

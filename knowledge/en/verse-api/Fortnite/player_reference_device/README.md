@@ -1,7 +1,7 @@
 # player_reference_device
 
 > Summary: Used to relay `agent` statistics to other devices and `agent`s. Can transmit statistics such as elimination count, eliminated count, or scores when certain conditions are met. Can also project a hologram of the `agent` and display text that can be altered in various positions and curvatures.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -72,6 +72,3 @@ player_reference_device<public> := class<concrete><final>(creative_device_base):
 | [IsReferenced](IsReferenced.md) | Is true when `Agent` is the player being referenced by the device. |
 | [GetAgent](GetAgent.md) | Returns the `agent` currently referenced by the device. |
 | [GetStatValue](GetStatValue.md) | Returns the stat value that this device is currently tracking |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

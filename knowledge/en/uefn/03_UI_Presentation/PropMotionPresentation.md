@@ -1,7 +1,7 @@
 # Motion for appearing, disappearing and floating
 
 > Summary: How to add short motion effects, such as a spawned object popping in or snapping out, or a small prop floating gently. Appearing and disappearing use scale easing; floating uses a looping `keyframe_delta` animation.
-> Applies to: UEFN v44.00 | Confidence: Official docs (digest declarations)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Spawning or deleting instantly looks abrupt.
@@ -82,12 +82,12 @@ shrink_out_component<public> := class<final_super>(component):
 
 ### 2. Floating a creative_prop: an AnimationController keyframe_delta loop
 - On `Prop.GetAnimationController[]`, call `SetAnimation(..., ?Mode := animation_mode.Loop)` with two `keyframe_delta` (a rise and a fall, Z plus and minus, EaseInOut), then `Play()`.
-- Because Verse does not move it every frame, the stutter at the server update interval does not appear (Unverified: a design expectation; the presence of stutter was not compared in a live session).
+- Verse does not have to move it every frame.
 - v44.00 added `keyframe_delta.DeltaTransform:(/Verse.org/SpatialMath:)transform`, and `DeltaLocation` / `DeltaRotation` (types of the old `Temporary/SpatialMath`) now have default values (digest (v44.00)). When writing new code, pass only `DeltaTransform` and you avoid the old SpatialMath types. When both are passed, translation is added, rotation applies the `DeltaTransform` rotation after `DeltaRotation`, and scale is multiplied. With `Loop`, make the totals of translation and rotation 0.
 
 ```verse
 # fragment: only the rise. The fall is the same shape with the sign of Z reversed; inside the branch where `GetAnimationController[]` succeeds, put the two in an array and pass it to `SetAnimation`
-# Rise (an example of the v44.00 and later style. Unverified: the in-game look was not checked)
+# Rise  (an example of the v44.00 and later style)
 Up := keyframe_delta:
     DeltaTransform := (/Verse.org/SpatialMath:)transform{Translation := (/Verse.org/SpatialMath:)vector3{Up := 30.0}}
     Time := 1.0
@@ -95,13 +95,13 @@ Up := keyframe_delta:
 ```
 - Up to v43.12, `keyframe_delta` required `DeltaLocation` / `DeltaRotation` (types of `/UnrealEngine.com/Temporary/SpatialMath`) and had no `DeltaTransform`.
 
-### 3. Use a prop's Death Particles for the effect at the moment it breaks (Unverified: public information from 2023)
-- Put an effect into "Death Particles" in the prop's Blueprint and it plays in place when damage destroys the prop. No Verse is needed.
-- To make it breakable, enable the health setting on a Prop Manipulator device and enter a value, then place the device touching the target prop or cover it with a zone. A zone also affects other props inside it (see [SequencerSessionBehavior](SequencerSessionBehavior.md), section 3).
+### 3. Use a prop's Death Particles for the effect at the moment it breaks
+- No Verse is needed to play an effect at the moment a prop breaks. In the prop's Blueprint, set "Can Be Damaged" to Yes, search for "effects" in the Blueprint Class Editor, and choose an effect for "Death Particles". A sound (Death Sound) can be chosen in the same place (official documentation).
+- To set the prop's health, set "Modify Prop Health" on a Prop Manipulator device to Yes and enter "Prop Health", then place the device touching the target prop or cover it with a zone. A zone also affects other props inside it (see [SequencerSessionBehavior](SequencerSessionBehavior.md), section 3).
 
-### 4. For moving floors and rotating obstacles that should push players, use the prop mover (Unverified: public information from 2025)
-- Objects moved by a level sequence reportedly may not push players and can end up overlapping them. For objects that should push, try `prop_mover_device` first. Its collision seems generous, so fine near-miss hit detection is likely difficult.
-- Rotation can be set too. Choosing a reference in "Select Prop" lets you place the axis away from the prop. The axis and pivot are visible in the editor. Whether to repeat is near the bottom of the settings.
+### 4. For moving floors and rotating obstacles that should push players, use the prop mover
+- To push players with a moving object, use `prop_mover_device`. "On Player Collision Behavior" chooses what happens on contact: Continue (keep going), Stop, Reverse or Push (force the player out of the way). "Player Damage On Collision" is 10 by default, so set it to 0 if you only want to push (official documentation).
+- To rotate, set Movement Mode to Rotation. It cannot move and rotate at the same time. With "Prop Selection" set to From Reference, you specify the prop by reference. "Rotation Pivot Point" chooses the center of rotation: Object Pivot, Object Center or Prop Mover Position.
 
 ## Anti-patterns
 - Keep counting an object mid-disappearance as alive.

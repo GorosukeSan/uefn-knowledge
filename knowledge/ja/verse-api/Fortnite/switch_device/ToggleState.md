@@ -1,7 +1,7 @@
 # switch_device.ToggleState
 
 > 要約: オン・オフを入れ替える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ ToggleState<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `オフから ToggleState(P) ×2 → 状態とイベント数` → `toggle1=on toggle2=off onEvents=1 offEvents=1`
+- v44.00: `オフから ToggleState(P) ×2 → 状態とイベント数` → `toggle1=on toggle2=off onEvents=1 offEvents=1`
 <!-- CHK:BEGIN -->
 
 ## 例

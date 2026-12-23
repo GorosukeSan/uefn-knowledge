@@ -1,7 +1,7 @@
 # fort_overshield
 
 > Summary: The Fortnite Overshield health pool; identity is fixed to fort_overshield_tag.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortHealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortHealthPipeline`
 
 ## Declaration
 ```verse

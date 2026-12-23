@@ -1,7 +1,7 @@
 # debug_draw_channel
 
 > Summary: debug_draw_channel is the base class used to define debug draw channels.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse

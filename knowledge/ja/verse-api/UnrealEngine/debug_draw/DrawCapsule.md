@@ -1,7 +1,7 @@
 # debug_draw.DrawCapsule
 
 > 要約: カプセルを描く。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ DrawCapsule<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Ro
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `高さ 200・半径 40 の DrawCapsule` → `no error`
+- v44.00: `高さ 200・半径 40 の DrawCapsule` → `no error`
 
 ## 例
 ```verse

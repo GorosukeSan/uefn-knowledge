@@ -1,7 +1,7 @@
 # map_texture_source
 
 > Summary: Map image taken from a texture.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -21,4 +21,4 @@ map_texture_source<native><public> := class<final>(map_source):
 | `Image` | `Image<native><public>:texture` | Texture to show as the map. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): the imported texture appeared with its color and orientation unchanged. The top of the image is the +X side (visual check only).
+- v44.00: the imported texture appeared with its color and orientation unchanged. The top of the image is the +X side (visual check only).

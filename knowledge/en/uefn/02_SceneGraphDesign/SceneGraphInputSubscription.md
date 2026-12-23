@@ -1,7 +1,7 @@
 # Scene Graph Input (entities receive input as scene_events; experimental in v44.00)
 
 > Summary: How to use Scene Graph Input, added in v44.00, and what to watch for. Subscribe an entity with `player_input.Subscribe(entity, priority)`, receive `logic_input_event` and the like in a component's `OnReceive`, and let the higher-priority receiver consume the event so it does not flow down. In v44.00 it is `@experimental` and cannot be used in an island you publish, so in a published island keep using the existing `GetInputEvents` subscriptions.
-> Applies to: UEFN v44.00 | Confidence: Official docs (the v44.00 digest declarations and release notes; runtime behaviour was not checked)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Existing input awaited or subscribed to each event from `GetPlayerInput[Player]` → `AddInputMapping` → `GetInputEvents(Action)`, and when screens (menus, HUD) and game controls competed for the same input, you had to manage the order yourself.
@@ -64,7 +64,7 @@ menu_input_component<public> := class<final_super>(component):
 - Comparing input actions with `=` can fail even for the same action. Do not rely on comparison to tell actions apart, for example by giving each receiving component its own action to handle.
 - The `Left` component of `Move` is positive when moving right (UE's "right is positive" is kept; same as step 7 of [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)).
 
-### 4. Notes from the official documentation (official docs; not observed in the editor)
+### 4. Notes from the official documentation
 - **Consume affects only one event (one phase).** Consuming `TriggerActivation` still lets the other phases of the same press reach lower priorities. To block completely, consume every phase. Consumed events also do not reach `GetInputEvents` delegates (if you keep press/release state, do not consume `EndDetect`).
 - **To react once per press, use `BeginDetect`.** `TriggerActivation` of `Character.Jump` arrives twice, on press (`Value` true) and release (false). The lifecycle starts with `BeginDetect` and ends with `EndDetect` (activated) or `CancelActivation` (not activated).
 - **Cancelling the last hold of `AddMapping` removes the mapping from the player.** The built-in `Character.TraversalMapping` is no exception: remove it and the player cannot move or jump. Keep holds on `Character` module mappings while the player is playing.
@@ -74,7 +74,7 @@ menu_input_component<public> := class<final_super>(component):
 - `PlayerRemovedEvent` can also arrive at session start. Check `not Player.IsActive[]` before cleanup.
 - Actions available only with Fortnite's standard controls reach nothing unless a mapping containing them is enabled with `AddMapping`.
 - The v44.00 release notes also announce fixes such as inputs being lost on packet loss.
-- The official example compares actions with `Event.Action = Character.Jump`. This conflicts with "comparing with `=` can fail" above (disputed).
+- The official example compares actions with `Event.Action = Character.Jump`. Because of the limitation in 3, do not rely on this form in v44.00.
 
 ## Anti-patterns
 - Building UI input on Scene Graph Input in a published island (experimental in v44.00).

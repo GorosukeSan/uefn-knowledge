@@ -1,7 +1,7 @@
 # creative_prop.GetLinearVelocity
 
 > 要約: `creative_prop` の線形速度をメートル/秒で返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetLinearVelocity<native><public>()<reads>:(/Verse.org/SpatialMath:)vector3
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `SetLinearVelocity(上 800) → 0.05 秒後の GetLinearVelocity と 0.2 秒で上がった高さ` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000`
+- v44.00: `SetLinearVelocity(上 800) → 0.05 秒後の GetLinearVelocity と 0.2 秒で上がった高さ` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000`
 
 ## 例
 ```verse

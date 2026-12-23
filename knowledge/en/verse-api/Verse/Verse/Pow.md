@@ -1,7 +1,7 @@
 # Verse.Pow
 
 > Summary: Returns `A` to the power of `B`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Pow<native><public>(A:float, B:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Pow(2,10), Pow(-8,1/3), Pow(0,0)` → `1024.000000 NaN 1.000000`
+- v44.00: `Pow(2,10), Pow(-8,1/3), Pow(0,0)` → `1024.000000 NaN 1.000000`
 
 ## Specification
 ```cpp

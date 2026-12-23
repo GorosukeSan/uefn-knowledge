@@ -1,7 +1,7 @@
 # weak_map
 
 > Summary: A map that only allows reading and writing one entry at a time: no counting, iterating or reading the whole. It is the only type allowed as a module-level `var`, keyed by `session` or `player`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -23,7 +23,7 @@ var W:weak_map(int, int) = map{}
 | Reading a missing key | Fails |
 
 - `session` and `GetSession()` need `using { /Verse.org/Simulation }`.
-- `weak_map(player, T)` is treated as save data; a project may have up to 6 persistent vars (checked in a v43.00 build). The type checker has no persistence settings and reports V3502 for this form.
+- `weak_map(player, T)` is treated as save data; a project may have up to 6 persistent vars (v43.00 build). The type checker outside UEFN has no persistence settings and reports V3502 for this form.
 - Keep runtime-only data in `weak_map(session, T)`.
 - To visit every entry, keep a list in a separate array or map.
 

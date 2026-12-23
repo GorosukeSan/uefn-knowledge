@@ -1,7 +1,7 @@
 # offer_interactable_component.CanInteract
 
 > Summary: offer_interactable_component.CanInteract
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanInteract<native><native_callable><override>(Agent:agent)<decides><reads>:void
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Outside the scene → attach to an entity, 0.3 seconds → CanInteract, InteractMessage, SucceededEventHandle → Disable (no purchase operation)` → `offScene can=ok handle=none | inScene can=ok handle=some msg=Inspect offer name / <img id="MTXIcon"/> 100 | disabled can=ok`
+- v44.00: `Outside the scene → attach to an entity, 0.3 seconds → CanInteract, InteractMessage, SucceededEventHandle → Disable (no purchase operation)` → `offScene can=ok handle=none | inScene can=ok handle=some msg=Inspect offer name / <img id="MTXIcon"/> 100 | disabled can=ok`
 
 ## Example
 ```verse

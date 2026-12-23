@@ -1,7 +1,7 @@
 # creative_object_interface.GetTags
 
 > Summary: Returns a queryable `tag_view` which can be used to query the tags on `CreativeObject`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

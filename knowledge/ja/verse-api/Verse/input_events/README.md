@@ -1,7 +1,7 @@
 # input_events
 
 > 要約: 購読できるユーザー入力イベントのコンテナ。起動・キャンセルなどのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse

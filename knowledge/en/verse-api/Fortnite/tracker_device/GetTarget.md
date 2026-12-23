@@ -1,7 +1,7 @@
 # tracker_device.GetTarget
 
 > Summary: Returns the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= GetTarget <= 10000`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetTarget<public>()<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTarget as placed` → `10`
+- v44.00: `GetTarget as placed` → `10`
 <!-- CHK:BEGIN -->
 
 ## Example

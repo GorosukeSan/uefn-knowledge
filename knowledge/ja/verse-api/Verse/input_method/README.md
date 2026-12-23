@@ -1,7 +1,7 @@
 # input_method
 
 > 要約: プレイヤーが現在好んでいる入力方法を表す列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse

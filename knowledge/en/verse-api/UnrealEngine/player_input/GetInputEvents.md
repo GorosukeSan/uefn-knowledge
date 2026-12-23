@@ -1,7 +1,7 @@
 # player_input.GetInputEvents
 
 > Summary: player_input.GetInputEvents
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/ControlInput`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/ControlInput`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ GetInputEvents<native><public>(ActionToBind:input_action(t) where t:type):(/Unre
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddInputMapping(TraversalMapping) → Space twice → RemoveInputMapping → Space twice` → 4 ActivationTriggeredEvent and 2 JumpedEvent → 0 of both after removal
+- v44.00: `AddInputMapping(TraversalMapping) → Space twice → RemoveInputMapping → Space twice` → 4 ActivationTriggeredEvent and 2 JumpedEvent → 0 of both after removal
 
 ## Example
 ```verse

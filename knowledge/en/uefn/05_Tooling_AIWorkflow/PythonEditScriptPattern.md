@@ -1,7 +1,7 @@
 # A pattern for Python scripts that change a level (preview/apply, preflight, single transaction, idempotent)
 
 > Summary: A safe structure for bulk-changing a level with in-UEFN Python (or scripts run through MCP): identify targets, resolve everything up front, apply so that one Undo reverts it, and design so that running twice does not break anything. A template for having an AI write change scripts.
-> Applies to: UEFN v44.00 | Confidence: Partially verified (section 8 was checked by MCP execution on v44.00; the patterns in 1-7 come from real work up to v43.00, and no item changed on v44.00 has been found)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Searching for targets by label changes the wrong actor when names collide or were renamed.
@@ -68,7 +68,7 @@ def read_first_property(actor, candidates):
 
 ### 8. Write results to a file; in MCP, return them as the script's last expression
 - Write results to txt / JSON so the AI can read them.
-- When run through MCP `execute_python`, on v44.00 **the value of the last expression is returned as the result** (strings as is, anything else as JSON). `print` goes to the Output Log (LogPython) and is not in the result (partially verified, v44.00). Collect the preview plan or the apply counts in a dict and put it on the last line of the script. Up to v43.x the last expression's value was not returned, and results were received via `print` / log / file.
+- When run through MCP `execute_python`, on v44.00 **the value of the last expression is returned as the result** (strings as is, anything else as JSON). `print` goes to the Output Log (LogPython) and is not in the result. Collect the preview plan or the apply counts in a dict and put it on the last line of the script. Up to v43.x the last expression's value was not returned, and results were received via `print` / log / file.
 ```python
 # Fragment (`MODE`, `resolved`, `unresolved` and `changed` are built by the caller)
 import unreal, json          # imports at top level only (not inside functions)

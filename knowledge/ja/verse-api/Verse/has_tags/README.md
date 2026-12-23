@@ -1,7 +1,7 @@
 # has_tags
 
 > 要約: tag を足し・外し・調べる interface。entity、creative_device などの creative object が実装する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -44,4 +44,4 @@ has_tags<native><public> := interface<epic_internal>:
 | [ContainsAnyTag](ContainsAnyTag.md) | Succeeds if at least of the types in `tag_types` is found in this container, fails otherwise. Note that this means that |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `entity と creative_device を []has_tags に入れて同じ手順で AddTag / ContainsTag` → `entity,device=tt`
+- v44.00: `entity と creative_device を []has_tags に入れて同じ手順で AddTag / ContainsTag` → `entity,device=tt`

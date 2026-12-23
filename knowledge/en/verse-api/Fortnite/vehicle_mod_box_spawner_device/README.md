@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device
 
 > Summary: Used to spawn customizable boxes containing vehicle mods. Hit a box with a vehicle to apply the mod.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -216,5 +216,5 @@ vehicle_mod_box_spawner_device<public> := class<concrete><final>(creative_device
 | [ResetPlayerTooltip](ResetPlayerTooltip.md) | Reset the text of the tooltip that appears when a player gets close to the mod box without a vehicle, if it's been custo |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `State as placed (enabled, spawned, index, spawn count, timer)` → `enabled=true spawned=true index=-1 count=1 initial=0.000000 respawn=30.000000 timer=0.000000`
+- v44.00: `State as placed (enabled, spawned, index, spawn count, timer)` → `enabled=true spawned=true index=-1 count=1 initial=0.000000 respawn=30.000000 timer=0.000000`
 <!-- CHK:BEGIN -->

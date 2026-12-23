@@ -1,7 +1,7 @@
 # earth_sprite_device
 
 > Summary: Use to create a sprite that players can trade in a weapon for a random legendary weapon or a custom item list.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,6 +61,3 @@ earth_sprite_device<public> := class<concrete><final>(creative_device_base, enab
 | [Show](Show.md) | Makes the Earth Sprite visible. |
 | [EnableTradingForPlayer](EnableTradingForPlayer.md) | Allows a `agent` to trade, and will reset the `agent`'s trade count for this Sprite. |
 | [DisableTradingForPlayer](DisableTradingForPlayer.md) | Prevents the `agent` from trading. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # execution_listenable
 
 > 要約: 物理フェーズなどからの DeltaTime ベースのコールバックを購読・待機できる `listenable(float)`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

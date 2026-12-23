@@ -1,7 +1,7 @@
 # internal
 
 > 要約: 別のモジュールから使おうとしたらV3593になった、というときの原因になる`<internal>`を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -43,7 +43,7 @@ tokenは型が`<public>`で、`class<internal>`なので、モジュールの外
 
 別のモジュールや、親から子モジュールのinternalを使おうとするとV3593です。別のモジュールから使う定義には、`<public>`を付け忘れないようにしましょう。
 
-このときのエラー番号は版で違う可能性があり、まだ確認していません（[アクセス指定子](../uefn/01_VerseLanguage/AccessSpecifiers.md)）。
+ほかの指定子との違いは[アクセス指定子](../uefn/01_VerseLanguage/AccessSpecifiers.md)にまとめています。
 
 ## 付けられる場所
 
@@ -52,9 +52,6 @@ tokenは型が`<public>`で、`class<internal>`なので、モジュールの外
 `var<internal> X<public>`とすると、外から読むことはできますが、`set`はV3509になります。
 
 publicな関数の戻り値をinternalの型にするとV3593です。型の別名に付けられるのは、`<public>`か`<internal>`だけです。
-
-## 確認したこと
-- 未検証: 別のモジュールから使えないときのエラー番号が、版で違わないかどうか。
 
 ## 関連
 [public](public.md) ／ [private](private.md) ／ [protected](protected.md) ／ [scoped](scoped.md) ／ [AccessSpecifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md)

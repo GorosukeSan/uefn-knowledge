@@ -1,7 +1,7 @@
 # archetype
 
 > 要約: classやstructの値を作るときに、`=`で書いてエラーになった、別のフィールドを参照できなかった、という所をまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -67,9 +67,6 @@ MakeSquareは、一辺の長さから正方形のboxを作る関数です。こ�
 `<constructor>`を付けた関数は、`MakePoint(1)`の形で呼びます。`MakePoint<constructor>(1)`と書けるのは、アーキタイプや別のコンストラクタの中だけで、外で書くとV3627になります。
 
 コンストラクタへ委譲する前に書いたフィールドは、そのまま残ります（[クラスの初期化](../uefn/01_VerseLanguage/ClassInitialization.md)）。
-
-## 確認したこと
-- 確認済み（v44.10）: フィールドが、宣言順ではなく書いた順に評価されること。
 
 ## 関連
 [class](class.md) ／ [struct](struct.md) ／ [let](let.md) ／ [named_argument](named_argument.md) ／ [constructor](constructor.md) ／ [クラスの初期化](../uefn/01_VerseLanguage/ClassInitialization.md)

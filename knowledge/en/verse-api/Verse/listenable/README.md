@@ -1,7 +1,7 @@
 # listenable
 
 > Summary: A parametric interface combining `awaitable` and `subscribable`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -17,4 +17,4 @@ listenable<native><public>(payload:type) := interface(awaitable(payload), subscr
 | [Verse_listenable_Variance_Inherited](Verse_listenable_Variance_Inherited.md) |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe and Await to event(int) as listenable(int) → Signal(4)` → `await=4 sum=0` (different from the expected `await=4 sum=4`)
+- v44.00: `Subscribe and Await to event(int) as listenable(int) → Signal(4)` → `await=4 sum=0` (different from the expected `await=4 sum=4`)

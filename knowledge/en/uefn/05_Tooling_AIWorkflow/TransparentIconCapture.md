@@ -1,7 +1,7 @@
 # Making transparent-background icons by capturing through MCP
 
 > Summary: To turn devices, items, materials and Niagara into transparent-background PNG icons (such as an inventory-style list), solve alpha per pixel from 4 images: black and white backgrounds, each with a clean plate (no subject). Also covers capturing game view vs. editor view, avoiding blur, and stopping auto exposure.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (captured and checked in the v43.00 editor; not compared against the look on a device)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Getting alpha from only a black and a white background leaves the screen edges semi-transparent because of the vignette (dark screen edges) on the white background.
@@ -24,11 +24,11 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
     rgb = (Ib - (1.0 - a)[..., None] * Pb) / np.maximum(a, eps)[..., None]
     return np.clip(rgb, 0, 1), a
 ```
-- Semi-transparent edges, emission, translucent materials and Niagara also came out without a background fringe.
+- Semi-transparent edges, emission, translucent materials and Niagara also come out without a background fringe (v43.00).
 
 ### 2. Capture at high resolution and downscale (against blur)
-- The cause of blur was isolated by comparing captures across resolution, anti-aliasing and texture streaming. The main cause was the capture resolution; streaming was irrelevant.
-- Order: capture at 4096px -> downscale to 2048px -> solve alpha -> export at 1024 / 512px. This resolved it. Downscale before solving alpha (it also reduces noise).
+- The cause of blur was isolated by comparing captures across resolution, anti-aliasing and texture streaming. The main cause was the capture resolution; streaming is irrelevant.
+- Order: capture at 4096px -> downscale to 2048px -> solve alpha -> export at 1024 / 512px. This resolves it. Downscale before solving alpha (it also reduces noise).
 
 ### 3. Decide the framing in two passes
 - On the first pass, capture with a camera computed from the bounds and measure the range the subject actually covers (where alpha is set). On the second pass, move the camera in to fit that range.
@@ -39,10 +39,10 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
 |---|---|---|---|
 | Game view | Scene capture (off-screen capture) | What players see | Editor-only displays (such as a spawner's humanoid hologram) are not captured |
 | Editor view | Viewport capture (`CaptureEditorViewport`) | Editor-only displays are captured too | FOV fixed at 90 degrees. Resolution is capped at the viewport's vertical pixel count (for example 912px). To capture larger, enlarge the viewport |
-- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UefnPythonBasics](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (it was 2 when checked). This made the 4 images match in brightness.
+- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UefnPythonBasics](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (2 on v43.00). This makes the 4 images match in brightness. In the fragment below, replace `read_cvar` and `write_cvar` with your own functions that read and write a console variable.
 
 ```python
-# Fragment, unverified (`read_cvar` / `write_cvar` are your own functions that read and write a console variable; the API name for this in UEFN is Unverified)
+# Fragment (`read_cvar` / `write_cvar` are your own functions that read and write a console variable)
 original = read_cvar("r.EyeAdaptationQuality")   # note the original value before capturing (it was 2 when checked)
 write_cvar("r.EyeAdaptationQuality", 0)          # 0 only while capturing
 try:
@@ -54,7 +54,7 @@ finally:
 
 ### 5. Checking the result
 - Make and look at a preview of the transparent PNG over a dark background and a light background (using only one can miss edge bleed).
-- Reject mechanically first by numbers (empty image, blown-out highlights, subject area), then look at the images by eye. Cut-off ground and objects from the neighbouring capture position bleeding in were not found by numbers.
+- Reject mechanically first by numbers (empty image, blown-out highlights, subject area), then look at the images by eye. Cut-off ground and objects from the neighbouring capture position bleeding in are not found by numbers.
 
 ## Anti-patterns
 - Getting alpha from only a black and a white image (the screen edges stay semi-transparent).

@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetBulletTracer
 
 > Summary: fort_trace_weapon_component.SetBulletTracer
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetBulletTracer<native><public>(Val:?particle_system):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetBulletTracer(false) → read back BulletTracer → restore (outside / inside the scene)` → `offScene: default=1 setFalse=0 inScene: default=1 setFalse=0 `
+- v44.00: `SetBulletTracer(false) → read back BulletTracer → restore (outside / inside the scene)` → `offScene: default=1 setFalse=0 inScene: default=1 setFalse=0 `
 
 ## Example
 ```verse

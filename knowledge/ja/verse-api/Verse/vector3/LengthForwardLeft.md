@@ -1,7 +1,7 @@
 # vector3.LengthForwardLeft
 
 > 要約: Returns the length of `V` as if `V.Up = 0.0`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - `/UnrealEngine.com` 版では水平版の名前が `LengthXY` / `LengthSquaredXY`（→ [UnrealEngine/vector3](../../UnrealEngine/vector3/README.md)）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(L=3,U=100,F=4).LengthForwardLeft()` → `5.000000`
+- v44.00: `(L=3,U=100,F=4).LengthForwardLeft()` → `5.000000`
 
 ## 注意点
 - 長さの比較だけなら `LengthSquared()` と `R * R` を比べる（`Sqrt` がいらず、`<computes>` で書ける）。

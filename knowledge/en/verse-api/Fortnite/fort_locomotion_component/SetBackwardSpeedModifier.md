@@ -1,7 +1,7 @@
 # fort_locomotion_component.SetBackwardSpeedModifier
 
 > Summary: fort_locomotion_component.SetBackwardSpeedModifier
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,10 +13,10 @@ SetBackwardSpeedModifier<native><override>(NewBackwardSpeedModifier:float)<trans
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_locomotion_component.SetBackwardSpeedModifier(0.4) → read BackwardSpeedModifier back → restore` → `before=0.650000 afterSet=0.400000 restored=0.650000`
+- v44.00: `fort_locomotion_component.SetBackwardSpeedModifier(0.4) → read BackwardSpeedModifier back → restore` → `before=0.650000 afterSet=0.400000 restored=0.650000`
 
 ## Specification (declarations)
-- The `@editable_number` of that field is minimum 0.000000 and maximum 1.000000 (digest). How values outside this range passed to `SetBackwardSpeedModifier` are handled is not verified in the editor.
+- The `@editable_number` of that field is minimum 0.000000 and maximum 1.000000 (digest).
 
 ## Example
 ```verse

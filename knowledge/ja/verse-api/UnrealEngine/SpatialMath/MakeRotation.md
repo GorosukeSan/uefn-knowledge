@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotation
 
 > 要約: （旧来の型）軸と角度（ラジアン、左手系）から回転を作る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -16,10 +16,10 @@ MakeRotation<native><public>(Axis:(/UnrealEngine.com/Temporary/SpatialMath:)vect
 
 ## 仕様
 - 角度はラジアン。左手系の符号: +Z まわりの正の角度で +X（前）が +Y（右）へ回る。
-- 片側だけ確認（v43.12 実機）: Z 軸 90 度で X → (0,1,0)、YawPitchRoll = (90,0,0)。
+- v43.12: Z 軸 90 度で X → (0,1,0)、YawPitchRoll = (90,0,0)。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Z 軸 90 度で X を回す` → `rotateX=(X=0.000000,Y=1.000000,Z=0.000000) ypr=(90.000000,0.000000,0.000000)`
+- v44.00: `Z 軸 90 度で X を回す` → `rotateX=(X=0.000000,Y=1.000000,Z=0.000000) ypr=(90.000000,0.000000,0.000000)`
 
 ## 注意点
 - `/Verse.org/SpatialMath` の [MakeRotationRadians](../../Verse/SpatialMath/MakeRotationRadians.md) は右手系で符号が逆（Up まわりの正の角度で Forward → Left）。さらに長さ 0 の軸では NaN の回転になる（そのページの実機での記録）。

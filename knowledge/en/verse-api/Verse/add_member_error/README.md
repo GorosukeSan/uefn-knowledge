@@ -1,7 +1,7 @@
 # add_member_error
 
 > Summary: Base class for all errors returned from agent_group.AddMember.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/AgentGroup`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/AgentGroup`
 
 ## Declaration
 ```verse

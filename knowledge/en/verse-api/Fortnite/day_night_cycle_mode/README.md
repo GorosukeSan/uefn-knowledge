@@ -1,7 +1,7 @@
 # day_night_cycle_mode
 
 > Summary: Used with `day_sequence_device.DayNightCycleMode` to define how the device controls the day/night cycle time.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

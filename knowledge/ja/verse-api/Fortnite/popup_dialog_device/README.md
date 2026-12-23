@@ -1,7 +1,7 @@
 # popup_dialog_device
 
 > 要約: プレイヤーに情報を伝える HUD のテキストボックスを作り、プレイヤーの選択に応じた返答を設定できるデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -90,6 +90,3 @@ popup_dialog_device<public> := class<concrete><final>(creative_device_base):
 | [GetDescriptionText](GetDescriptionText.md) | Returns the *Description* text for this popup. |
 | [SetTitleText](SetTitleText.md) | Sets the *Title* text for this popup. `Text` should be no more than `32` characters. |
 | [GetTitleText](GetTitleText.md) | Returns the *Title* text for this popup. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

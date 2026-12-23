@@ -1,7 +1,7 @@
 # has_quest_presentation.SetCategories
 
 > 要約: `Categories` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SetCategories<final><native_callable><public>(InCategories:[]quest_category)<tra
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `has_quest_presentation を実装した quest: SetShowNotification・SetAllowFavorite・SetCategories → 読み返し → 元に戻す` → `000 -> 112 -> 000 (notify,favorite,categories)`
+- v44.00: `has_quest_presentation を実装した quest: SetShowNotification・SetAllowFavorite・SetCategories → 読み返し → 元に戻す` → `000 -> 112 -> 000 (notify,favorite,categories)`
 
 ## 例
 ```verse

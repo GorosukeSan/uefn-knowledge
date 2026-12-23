@@ -1,7 +1,7 @@
 # reads
 
 > Summary: The `<reads>` effect specifier allows reading mutable state such as vars. It does not allow writing or allocating.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

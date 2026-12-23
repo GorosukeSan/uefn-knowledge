@@ -1,7 +1,7 @@
 # timed_objective_device
 
 > Summary: Configures game modes where players can start or stop timers to advance gameplay objectives, such as Attack/Defend Bomb objectives.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -85,6 +85,3 @@ timed_objective_device<public> := class<concrete><final>(creative_device_base):
 | [Resume](Resume.md) | Resumes the objective with `Agent` acting as the user the interacted this device. |
 | [Restart](Restart.md) | Restarts the objective with `Agent` acting as the user the interacted this device. |
 | [Complete](Complete.md) | Completes the objective with `Agent` acting as the user the interacted this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

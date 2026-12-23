@@ -1,7 +1,7 @@
 # classifiable_subset
 
 > Summary: A `classifiable_subset` is a container that holds a set of elements. A classifiable_subset can hold multiple elements of the same type.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -27,4 +27,4 @@ classifiable_subset<native><public>(element_type:type) := class<final><computes>
 | [FilterByType](FilterByType.md) (extension) | Returns a new set that contains all the elements in `InSet` that are of type `element_type`. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Contains on an empty set and on the union of {a} + {parent}` → `empty.tag=f union.a=t union.parent=t union.child=f`
+- v44.00: `Contains on an empty set and on the union of {a} + {parent}` → `empty.tag=f union.a=t union.parent=t union.child=f`

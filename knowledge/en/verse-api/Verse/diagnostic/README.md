@@ -1,7 +1,7 @@
 # diagnostic
 
 > Summary: An opaque diagnostic message that only shows up in diagnostic logs. The format of the diagnostic may change at any time without warning and may not be inspected by Verse code.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -11,4 +11,4 @@ diagnostic<native><public> := class<computes><epic_internal>:
 ```
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Print ToDiagnostic(1) + ToDiagnostic("two") + " three"` → `printed`
+- v44.00: `Print ToDiagnostic(1) + ToDiagnostic("two") + " three"` → `printed`

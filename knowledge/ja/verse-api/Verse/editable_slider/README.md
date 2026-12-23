@@ -1,7 +1,7 @@
 # editable_slider
 
 > 要約: スライダーで編集する数値フィールド用の `editable`。最小値・最大値・刻み・指数・マウス感度などを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse

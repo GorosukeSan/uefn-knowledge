@@ -1,7 +1,7 @@
 # billboard_device
 
 > 要約: 看板にカスタムのテキストメッセージを表示するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -43,6 +43,3 @@ billboard_device<public> := class<concrete><final>(creative_device_base):
 | [SetText](SetText.md) | Sets the device *Text*. |
 | [SetTextSize](SetTextSize.md) | Sets the *Text Size* of the device *Text*. Clamped to range [8, 24]. |
 | [GetTextSize](GetTextSize.md) | Returns the *Text Size* of the device *Text*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

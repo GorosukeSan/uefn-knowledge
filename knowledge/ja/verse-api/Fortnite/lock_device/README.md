@@ -1,7 +1,7 @@
 # lock_device
 
 > 要約: ドアの状態とアクセス可否をカスタマイズするデバイス。ドアが付いたアセットでのみ動作する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -35,6 +35,3 @@ lock_device<public> := class<concrete><final>(creative_device_base):
 | [Open](Open.md) | Opens the door. `Agent` is the instigator of the action. |
 | [Close](Close.md) | Closes the door. `Agent` is the instigator of the action. |
 | [ToggleOpened](ToggleOpened.md) | Toggles between `Open` and `Close`. `Agent` is the instigator of the action. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

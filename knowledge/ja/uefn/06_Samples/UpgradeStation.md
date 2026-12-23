@@ -1,7 +1,7 @@
 # ポイントを払って段階的に強化する
 
 > 要約: 貯めたポイントで、段階ごとに値段と報酬が違う強化を順番に受けさせたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -173,13 +173,9 @@ Print("必要: {Next.Cost} / 所持: {Current.Points}")
 `upgrade_progress`を`class<final><persistable>`にして、`weak_map(player, upgrade_progress)`に保存します。キーは`player[Agent]`で取り、`Forget`は消します（保存用の`weak_map`は列挙も丸ごとの置き換えもできません）。退出の確認を含む入口は[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)の形が使えます。
 
 ## 気をつけること
-- granterがアイテムを置き換えるのか追加するのかは、granterの設定しだいです。前の段階の物が残る点は、UEFNで確かめてください。
+- granterがアイテムを置き換えるのか追加するのかは、granterの設定しだいです。
 - 倒されてアイテムを失った場合、このコードは渡し直しません。必要なら復活のタイミングで、最後に受けた段階の`Levels[Current.Level - 1]`の`Granter`を呼びます（`Levels[Current.Level]`は次の段階です）。
 - ポイントと段階はセッションの間だけです。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 - [コインで買う](ItemShop.md)

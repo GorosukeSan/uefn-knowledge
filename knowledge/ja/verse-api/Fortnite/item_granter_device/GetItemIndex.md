@@ -1,7 +1,7 @@
 # item_granter_device.GetItemIndex
 
 > 要約: このデバイスが作動時に付与する現在のアイテムのインデックスを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ GetItemIndex<public>()<transacts>:int = external {}
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetItemIndex` → `0`
-- 片側だけ確認（v44.00 実機）: `GetItemIndex: Disable 中の CycleToNextItem・SetNextItem(-1)・RestockItems の後` → `index start=0 disabledCycleNext=-1 setNextMinus1=-1 afterRestock=-1`
+- v44.00: `GetItemIndex` → `0`
+- v44.00: `GetItemIndex: Disable 中の CycleToNextItem・SetNextItem(-1)・RestockItems の後` → `index start=0 disabledCycleNext=-1 setNextMinus1=-1 afterRestock=-1`
 
 ## 例
 ```verse

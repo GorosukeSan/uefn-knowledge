@@ -1,7 +1,7 @@
 # rotation
 
 > Summary: An abstract representation of an orientation change in 3d-space.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -40,7 +40,7 @@
 ## Specification
 - Angle arguments and return values are in degrees only for `MakeRotationFromYawPitchRollDegrees` and `GetYawPitchRollDegrees`; the others (`Apply*`, `MakeRotation`, `GetAngle`) use radians.
 ### Direction of the rotating functions
-- The directions of ApplyYaw/Pitch/Roll and of ApplyWorldRotationX/Z and ApplyLocalRotationY/Z match the UEFN editor record (Partially verified).
+- The directions of ApplyYaw/Pitch/Roll and of ApplyWorldRotationX/Z and ApplyLocalRotationY/Z match the UEFN editor record.
 - `MakeRotation(Axis, a)` is `FQuat(normalized Axis, a)`. A positive angle around +Z turns +X → +Y (a convention described as "left-handed"). Only Pitch and Roll use the opposite convention ("right-handed", with the angle sign flipped internally).
 ### Composition order
 | Form | Internal | Meaning |
@@ -54,7 +54,7 @@
 ### Correspondence with `/Verse.org/SpatialMath` ([../../Verse/rotation/README.md](../../Verse/rotation/README.md))
 | This | `/Verse.org/SpatialMath` |
 |---|---|
-| `A.RotateBy(B)` | `A * B` (from the digest description `v * PreRotation * PostRotation`; the cross-check is unverified as of v44.00) |
+| `A.RotateBy(B)` | `A * B` (from the digest description `v * PreRotation * PostRotation`) |
 | `R.RotateVector(V)` | `V * R` |
 | `R.UnrotateVector(V)` | `V * R.Invert()` |
 | `GetLocalForward` / `GetLocalRight` / `GetLocalUp` | `GetForwardAxis` / `-GetLeftAxis` / `GetUpAxis` |

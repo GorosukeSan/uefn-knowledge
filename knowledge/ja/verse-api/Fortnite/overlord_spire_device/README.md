@@ -1,7 +1,7 @@
 # overlord_spire_device
 
 > 要約: さまざまなアビリティでプレイヤーを攻撃する、ボス級の環境エンカウンターを作るデバイス。`has_spire_functionality` などを継承する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -345,5 +345,5 @@ overlord_spire_device<public> := class<concrete><final>(creative_device_base, ha
 | [HideClouds](HideClouds.md) | Fades out the preview clouds above where the Spire spawns. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `攻撃を切ったあとの状態（出現・起動・破壊・有効・体力）` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
+- v44.00: `攻撃を切ったあとの状態（出現・起動・破壊・有効・体力）` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
 <!-- CHK:BEGIN -->

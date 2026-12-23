@@ -1,7 +1,7 @@
 # playable.Pause
 
 > Summary: Pause updating. Calling Pause() when IsPaused = true should do nothing.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Pause<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play → 0.2 seconds → Pause twice → seconds after 0.3 seconds` → `paused(playing=true paused=true) secAtPause=0.201000 sec0.3sLater=0.201000 ev play=1 pause=1 resume=0 stop=[Explicit;]`
+- v44.00: `Play → 0.2 seconds → Pause twice → seconds after 0.3 seconds` → `paused(playing=true paused=true) secAtPause=0.201000 sec0.3sLater=0.201000 ev play=1 pause=1 resume=0 stop=[Explicit;]`
 
 ## Example
 ```verse

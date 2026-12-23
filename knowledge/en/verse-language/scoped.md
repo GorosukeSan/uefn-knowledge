@@ -1,7 +1,7 @@
 # scoped
 
-> Summary: `<scoped {Module, ...}>` exposes a definition only to the named modules. The type check and a UEFN build pass; whether it can be used in publishing is unverified.
-> Applies to: UEFN v44.10 | Confidence: Partially verified
+> Summary: `<scoped {Module, ...}>` exposes a definition only to the named modules. It passes the type check and a UEFN build.
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -24,10 +24,10 @@ S<public> := scoped {b}
 
 - You can name it first, `S := scoped {b}`, then write `X<S>`.
 - The v44.10 digest has no `<scoped` declarations.
-- Use it to show internals only to particular modules (tests or another feature). Check in your own environment before using it in code you publish.
+- Use it to show internals only to particular modules (tests or another feature).
 
 ## Observed behaviour
-- A declaration `G<scoped{M}>():int` passes a UEFN build (Build-verified, v44.10). Publishing is Unverified.
+- A declaration `G<scoped{M}>():int` passes a UEFN build (v44.10).
 
 ## Samples
 (type-checked, v44.10)

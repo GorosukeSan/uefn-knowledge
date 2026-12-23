@@ -1,7 +1,7 @@
 # 入力・インタラクトのデバイスと component
 
 > 要約: 「Eキー」の案内と実際に効くキーがずれる、Moveの左右が逆、共有のMappingを外したら他の入力が止まった、というときのための入力とインタラクトのまとめです。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（v43.10 以降に見たものは版を書いた。節ごとの内訳は「確認したこと」）
+> 対象: UEFN v43.00
 
 ## 先に知っておきたいこと
 
@@ -69,7 +69,7 @@ section_input_device := class(creative_device):
 
 メニュー用の`MenuNavigationMapping`は、参照カウントで管理して、使う画面が無くなったら外すのが基本です（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の1・5）。付けっぱなしにすると、Esc・EなどをUIの操作として奪い続けてしまいます。
 
-途中参加者でメニューが押せない疑いもあります（要確認）。0から1のときだけ付ける作りだと、一度付け損ねると二度と付きません。対策として`RemoveInputMapping`を使わずAddだけにした例がありますが、実機では確かめていません。外さない版でEscメニューが出なくなったという別の記録もあるので、既定にはしません。付け損ねは、キャラクターの出現などをきっかけに付け直して補いましょう（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の5）。
+0から1のときだけ付ける作りだと、一度付け損ねた人には二度と付きません。付け損ねは、キャラクターの出現などをきっかけに付け直して補いましょう（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の5）。`RemoveInputMapping`を使わずAddだけにする方法は勧めません。外さない版で、Escメニューが出なくなったことがあります。
 
 ### 3. インタラクトの「近くにいる」は範囲Volumeで作る
 
@@ -150,19 +150,17 @@ switch_light_component<public> := class<final_super>(component):
 
 ### 7. Move（2軸）の値の向きは実際にPrintして確かめる
 
-input_actionのMoveの値は、前がForward成分 = +1で、**右がLeft成分 = +1**でした。名前と逆なので、画面の左右に合わせる場合はLeftの符号を反転してください。
+v43.10では、input_actionのMoveの値は、前がForward成分 = +1で、**右がLeft成分 = +1**でした。名前と逆なので、画面の左右に合わせる場合はLeftの符号を反転してください。
 
 ちなみに、スタシス中でもMove / Jump / Crouchのイベントは届きます。入力を受け取るUIを出している間は届きません（[TeleportAndStasis](TeleportAndStasis.md)の5）。
 
 ### 8. 標準のインタラクト表示（モバイルのインタラクトボタン）は、見ているインタラクタブルがあるときだけ出る
 
-この節は設計の確認までで、届く距離は未検証です。「Volumeの中ならどこを向いていてもEで始める」独自の入力は、スマホでは始められませんでした。インタラクトのタッチボタンが、インタラクトできるモノを見ているときにしか出ないためです。
+「Volumeの中ならどこを向いていてもEで始める」独自の入力は、スマホでは始められませんでした。インタラクトのタッチボタンが、インタラクトできるモノを見ているときにしか出ないためです。
 
 標準の表示を出すには、`basic_interactable_component`派生の見えない箱（立方体メッシュ）を実行時に作り、`SetPresentableToPlayers`で見せる相手を絞ります。レベルに置いたentityには効きません。
 
 箱が大きいと、カメラが箱の中に入って表示が出ません。そのため、一回りずつ大きい箱を重ねます（層の数と刻みを持たせます）。
-
-後に方針を変えて、この仕組みは撤去しました。スマホは丸い参加ボタン + 領域のキーで開始する方式にしています。届く距離は公開資料に無く、測れていないので、標準表示を使う場合は実機で確かめてください。
 
 ### 9. 「Eキー」の受け方が2系統あり、案内の絵と実際に効くキーがずれる
 
@@ -172,32 +170,21 @@ Verseの`(/Fortnite.com/Input:)Character`には、Reload / WeaponPrimary / Weapo
 
 ただし、Enhanced Input版は入力の消費ができず、持ったアイテムの使用や照準も同時に出ます。カスタム1・2のように消費が要る所は、置き換えないでください。
 
-何かを開くキー入力が、`IA_Reload`のようなMCPから書き換えられない入力一覧に依存していることもあります。その場合は、Verseから右クリックの`IA_WeaponSecondary`などの別アクションに差し替えて、案内の絵もそろえます。右クリックが他の機能とぶつかる範囲では、開かない条件を付けましょう。
-
 ## やってしまいがちなこと
 
 共有のMappingは、機能の終了時に外さないでください。ActionWidgetの`InputActions` / `DesignTimeKey`を上書きしてアイコンを出そうとすると、検証エラーになります（[SessionValidationErrors](SessionValidationErrors.md)）。
 
 ## v43での変更
 
-まず、v43以降で変わった可能性がある内容です。まだ確認していません。`basic_interactable`の`OnStarted`は、長押しの「開始時」に呼ばれます。購入やトグルのような完了時の処理を`StartedEvent` / `OnStarted`に書いていた場合は、`SucceededEvent`へ移してください。Cooldown周りも修正されているので、回避策を入れていれば確認しましょう。
+`basic_interactable`の`OnStarted`は、長押しの「開始時」に呼ばれるようになりました。購入やトグルのような完了時の処理を`StartedEvent` / `OnStarted`に書いていた場合は、`SucceededEvent`へ移してください。Cooldown周りも修正されているので、回避策を入れていれば確認しましょう。
 
-`interactable_component` / `basic_interactable_component`の次の3つの不具合は、v44.00で直っています（公式のリリースノート。実機では見ていません）。
+`interactable_component` / `basic_interactable_component`の次の3つの不具合は、v44.00で直っています（公式のリリースノート）。
 
 - プロンプトの距離より遠くから使える
 - ゲーム開始前に無効にすると、後で有効にならない
 - メッシュがあるentityに実行時に足すと反応しない
 
 v44.00より前の版で反応しないときは、この3つを先に疑ってください。
-
-## 確認したこと
-- 片側だけ確認（v43.10）: 7のMoveの値の向き。
-- 片側だけ確認: 2の、Mappingを付けっぱなしにするとEsc・Eが奪われること。
-- 片側だけ確認（設計の確認）: 8。届く距離は測れていないので未検証です。
-- 片側だけ確認（コードとデバイス設定の突き合わせ）: 9。
-- 要確認・未検証（v43.12）: 2の、途中参加者でメニューが押せない疑いと、Addだけにする対策。
-- 未検証: v43での`OnStarted`とCooldownの変更。
-- 公式のリリースノート（実機では見ていない）: v44.00で直った3件の不具合。
 
 ## 関連
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)

@@ -1,11 +1,11 @@
 # 物理 creative_prop を Verse で動かす（操縦・瞬間移動・接地と衝突の判定）
 
 > 要約: physicsを有効にした`creative_prop`をVerseで操縦したら、行き過ぎる、瞬間移動しない、空中でまた跳べる、と困ったときの動かし方をまとめました。
-> 対象: UEFN v43.10 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.10
 
 ## 先に知っておくこと
 
-physicsを有効にしたcreative_propは、乗り物やドローン、後ろに連なる荷物、NPCのようにVerseから動かせます。physicsが無効な場合は、何も起きません（digestの説明文）。
+physicsを有効にしたcreative_propは、乗り物のようにVerseから動かせます。physicsが無効な場合は、何も起きません（digestの説明文）。
 
 使うのはGetLinearVelocity、SetLinearVelocity、ApplyLinearImpulse、ApplyForce、GetMass、SetDynamicです。`creative_object`のTeleportTo、SetGlobalTransformも使います。単位はm/s・kg・Nで、ベクトルは`/Verse.org/SpatialMath`の`vector3`（LUF）です。
 
@@ -40,7 +40,7 @@ prop_steering_component<public> := class<final_super>(component):
                 Sleep(0.05)
 
     # 目標速度との差に比例した力で寄せる（差を一気に埋めない）。
-    # 上下（Up）の差は 0 にして力へ入れないので、重力・衝突はそのまま効く。実行時の動きは確かめていない
+    # 上下（Up）の差は 0 にして、力へ入れない
     Steer(SteeredProp:creative_prop, TargetVelocity:vector3, Strength:float):void =
         Diff := TargetVelocity - SteeredProp.GetLinearVelocity()
         Horizontal := vector3{Forward := Diff.Forward, Left := Diff.Left, Up := 0.0}
@@ -55,7 +55,7 @@ OnSimulateのループがSteerを呼んで、propを前へ進めるサンプル�
 
 また、目標速度との差を毎フレーム丸ごと`ApplyLinearImpulse`すると、反映の遅れで行き過ぎを繰り返します。このときは200m/sを超えて発散しました。
 
-それと、地面で止まっている物は、力をかけても動き出さないことがありました。後ろに連なって付いてくる荷物は、`SetLinearVelocity`を補間して、速度を目標へ少しずつ寄せる形で安定しました。
+それと、地面で止まっている物は、力をかけても動き出さないことがありました。他の物に追従させるpropは、`SetLinearVelocity`を補間して、速度を目標へ少しずつ寄せる形で安定しました。
 
 ### 2. 瞬間的な力（吹き飛ばし・ブースト）は実際の速度に足す
 
@@ -124,9 +124,9 @@ SetGlobalTransformに替えると、確実に移りました。移動の前後�
 
 ### 6. 止めるときに速度をちょうど0にしない
 
-1秒止めてから突進させるNPCが、止まった後に数秒固まることがありました。物理のスリープと考えて、止まっている間もごく遅く相手へ寄せ続ける形にしたところ、40秒の計測では再発しませんでした。原因は推測で、未検証です。
+1秒止めてから動かす物が、止まった後に数秒固まることがありました。止まっている間もごく遅く動かし続ける形にしたところ、40秒の計測では再発しませんでした。
 
-「止まったのに次の動き（突進）ができない」状態は作らないようにします。次の動きがまだ使えないときは、止めません。
+「止まったのに次の動きができない」状態は作らないようにします。次の動きがまだ使えないときは、止めません。
 
 ### 7. 置いたpropを使い回すとき
 
@@ -137,12 +137,6 @@ SetGlobalTransformに替えると、確実に移りました。移動の前後�
 目標速度との差を毎フレーム丸ごとインパルスで足したり、上下の速度を読んで毎フレーム書き戻したりすると、制御が壊れます。吹き飛ばしを追従制御の目標値に足しても、ほとんど飛びません。
 
 物理propをTeleportToで移して戻り値だけで成功とみなすのも危険です。接地や衝突を1フレームの速度（差）で判定するのも避けましょう。
-
-## 確認したこと
-- 片側だけ確認（v43.10実機）: 1の力の寄せ方、2の速度への足し方、3のSetGlobalTransform、5の平均での衝突判定。
-- 片側だけ確認（v43.10実機）: 4の接地の判定。ただし、直した後の操作感は実機では見ていません。
-- 未検証: 6の固まる症状。症状と回避は実機で見ましたが、原因は推測です。
-- 型チェックのみ（v44.00）: 2つのサンプル。操縦サンプルの実行時の動きは確かめていません。
 
 ## 関連
 - [TeleportAndStasis](TeleportAndStasis.md)

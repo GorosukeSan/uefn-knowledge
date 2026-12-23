@@ -1,7 +1,7 @@
 # sense_detection_event
 
 > Summary: Common fields on every sense detection event.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

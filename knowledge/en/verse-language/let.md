@@ -1,7 +1,7 @@
 # let (intermediate values inside an archetype)
 
 > Summary: `let` is a clause inside an archetype (`type{...}`) that declares intermediate values used by the fields. It cannot be used in a function body or at module level (V3502 / V3560).
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -27,7 +27,7 @@ p:
 Both the braced and the indented forms work. Use it when several fields share one computed value or an expression gets long. Binding a local before the archetype is also fine.
 
 ## Observed behaviour
-- The form `p: let: T := 2` passes a UEFN build (Build-verified, v44.10).
+- The form `p: let: T := 2` passes a UEFN build (v44.10).
 
 ## Samples
 (type-checked, v44.10)

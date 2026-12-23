@@ -1,7 +1,7 @@
 # animation_mode
 
 > Summary: Animation play modes.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices/CreativeAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # input_trigger_device
 
 > Summary: Used to listen for the player activating or releasing certain inputs. The input is defined by the *Input* option. Players can configure the key for the input in the Creative Input Actions section of the Keyboard Settings.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,4 +61,4 @@ input_trigger_device<public> := class<concrete><final>(creative_device_base):
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): pressing E with ApplyInput delivered PressedEvent (once). IsHeld read inside the handler failed.
+- v44.00: pressing E with ApplyInput delivered PressedEvent (once). IsHeld read inside the handler failed.

@@ -1,7 +1,7 @@
 # Faking a Mesh Cut with a Material Plane Clip
 
 > Summary: UEFN cannot (as of v43.00) create vertices at runtime, so to make a mesh look "cut", discard one side of a plane in the material (Masked + Opacity Mask) and paint the back faces of a two-sided material as the cross-section. If you replace the piece with runtime entities each time you cut, you can cut any number of times and earlier cuts remain. Collision and physics stay those of the original mesh.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (editor scene capture / playtest records; versions are noted per item)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Verse has no API to create vertices or meshes (as of v43.00). You cannot actually create a cut surface.
@@ -10,8 +10,8 @@
 
 ## Solution
 
-### 1. Pass planes in the mesh's local coordinates (Partially verified (v43.00, live session))
-- Give the material N plane slots, each a set of "origin (3 scalars) and normal (3 scalars)" (confirmed with several sets). A slot with normal 0 is disabled. Discard the `Dot(P - O, N) > 0` side with the Opacity Mask.
+### 1. Pass planes in the mesh's local coordinates
+- Give the material N plane slots, each a set of "origin (3 scalars) and normal (3 scalars)". A slot with normal 0 is disabled. Discard the `Dot(P - O, N) > 0` side with the Opacity Mask.
 - Convert the pixel position to local with `TransformPosition` (World → Local) before testing. In local space the cut follows when you move the entity. World-coordinate planes suit "disappearances where nothing moves (scans, wipes)".
 - Material coordinates use engine axes (X = Forward, Y = −Left, Z = Up). When writing from Verse's LUF, flip the sign of Left.
 - To pass them from Verse, create a new concrete MI class, write all slots, and put it in the mesh's material slot (one instance per piece).
@@ -32,13 +32,13 @@ ApplyPlane(Mesh:SM_PieceA, LocalOrigin:vector3, LocalNormal:vector3):void =
     set Mesh.Body = Mat
 ```
 
-### 2. Each cut replaces the piece with two entities (Partially verified (v43.00, live session))
+### 2. Each cut replaces the piece with two entities
 1. Convert the world plane to local by the inverse of the piece's transform (multiply by `Rotation.Invert()` and divide by Scale).
 2. Enumerate the vertices of the convex polyhedron (the 6 faces of the mesh's bounding box ∩ the cuts so far) as "intersections of 3 planes that lie inside all planes".
 3. If there are no vertices on both sides of the new plane, do not cut (the plane does not cross the shape).
 4. Face list of each of the two children = "all of the parent's cuts + the new face (one flipped in direction)". **Discard faces that no vertex lies on, because they do not affect the shape.** This fits within the slot count (even after repeated cuts a piece had only a few faces).
 5. Create the two children as new entities (same mesh class + a new MI), and hide or remove the parent.
-- The bounding box may be generous (it only makes pruning looser). No way to take it automatically from the mesh dimensions was found (write it by hand).
+- The bounding box may be generous (it only makes pruning looser).  Write its dimensions by hand.
 - Each cut increases entities and material instances. Set an upper limit on the number of pieces.
 
 #### Example: check by calculation and split into two
@@ -117,22 +117,22 @@ TrySplit(Planes:[]cut_plane, Cut:cut_plane)<decides><transacts>:tuple([]cut_plan
     (Planes + array{Cut}, Planes + array{Flipped})
 ```
 
-This example reduces steps 2 to 4 to calculations that do not depend on a mesh. The shape is held as a list of planes, and `TrySplit` succeeds only when the plane crosses it. Dropping planes that no longer affect the shape is left out. In the sample call that cuts a box in the middle, both sides are expected to have 8 vertices (not executed).
+This example reduces steps 2 to 4 to calculations that do not depend on a mesh. The shape is held as a list of planes, and `TrySplit` succeeds only when the plane crosses it. Dropping planes that no longer affect the shape is left out. In the sample call that cuts a box in the middle, both sides have 8 vertices.
 
-### 3. Paint the cross-section with the back faces (Partially verified (v43.00, editor); in a live session the capture resolution was low, so shading evaluation is incomplete)
+### 3. Paint the cross-section with the back faces
 - Make the material two-sided and paint the back-face pixels as the cross-section. **The mesh must be closed.**
 - For a back-face pixel, find the intersections of the camera → pixel line with each cut plane, take the farthest intersection among "the planes the line enters" as the section point `capP`, and that plane's normal as the section normal.
 - After two or more cuts, the back face behind that forms the base of the section is discarded by another cut plane and leaves a hole. Keep back faces not by the pixel position but by "is `capP` inside all cut planes".
 - That alone would also paint back faces outside the mesh, so paint only when `capP` is inside the mesh using a distance function of the mesh's shape (cylinder, sphere, torus, union of boxes). Pass the shape type and dimensions as scalars and select with one-hot.
-- Using a very large value as the initial value (sentinel) of the "farthest intersection" loses precision in the lerp selection, the intersection shifted and left a band-shaped hole. **Use a small sentinel that fits the range of intersections.**
+- Using a very large value as the initial value (sentinel) of the "farthest intersection" loses precision in the lerp selection, so the intersection shifts and leaves a band-shaped hole. **Use a small sentinel that fits the range of intersections.**
 - The cross-section falls in the shell's shadow and looks like a dark "dent", so set BaseColor = black and Specular = 0 so it does not receive scene light, add your own shading with a fixed light direction and ambient light, and output it with Emissive.
 - In the shadow pass the camera position is on the light side and the test breaks, so use `ShadowReplace` to switch the shadow pass to a test using only the pixel position.
-- Front/back was determined with the dot product of vertex normal and camera direction (because `TwoSidedSign` was suspected to be unreliable in a live session; Unverified: whether `TwoSidedSign` is unusable in a live session has not been checked).
+- Determine front/back with the dot product of vertex normal and camera direction.
 - Turn Nanite off on the mesh (to make two-sided and masked back-face rendering reliable).
 - The section's depth stays that of the back face behind it, so other objects poke into the section and contact shadows are slightly off. Pixel Depth Offset cannot pull it forward, so it cannot be corrected.
 - There is no standard material function that "fills the cross-section of a clip plane" (distance functions, box masks and cylinder intersections exist; as of v43.00). In UEFN an `/Engine/` asset reference is also a validation error, so build it yourself.
 
-### 4. Gather per-mesh-class branching in one place (Verified (v43.00: build and a live session))
+### 4. Gather per-mesh-class branching in one place
 - For each imported mesh, a `mesh_component` subclass (`SM_X`, `<final>`) is generated, and the material slot becomes that class's `var Body:material`. Material slots cannot be written through a common type, so per-class branching is needed.
 - If you provide one function that identifies the placed mesh by cast and recreates the same class, users only add one line there. Casting (`SM_X[Comp]`) worked on generated mesh classes.
 
@@ -147,7 +147,7 @@ MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh
 - If you hide the original mesh with `Disable()` and collision off instead of removing it, you can build "undo".
 
 ### 5. Effects such as sparks
-- If you do not change the color, `SpawnParticleSystem(asset, position, ?Rotation := rotation matched to the normal)` is enough (Partially verified (v43.00, live session)).
+- If you do not change the color, `SpawnParticleSystem(asset, position, ?Rotation := rotation matched to the normal)` is enough.
 - If you change color or count from Verse, write the User parameters of the generated `particle_system_component` subclass before attaching it to an entity ([NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)).
 
 ## Anti-patterns

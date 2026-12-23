@@ -1,7 +1,7 @@
 # complete_objective_reason
 
 > 要約: 目標が完了した理由を表す抽象クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

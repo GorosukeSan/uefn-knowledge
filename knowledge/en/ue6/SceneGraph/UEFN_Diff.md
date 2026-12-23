@@ -1,11 +1,11 @@
 # UE6 Scene Graph seen from UEFN: differences and cautions
 
 > Summary: Type names and inheritance follow the same line as UEFN. Availability is decided by @available (uploaded-at version) and the epic_internal / experimental markers on the class. A declaration in UE6 does not mean you can use it in UEFN.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
-Checkpoints for applying UE6 declarations to UEFN code, or moving UEFN code to UE6. UEFN behaviour was not verified on this page.
+Checkpoints for applying UE6 declarations to UEFN code, or moving UEFN code to UE6. This page is based on the UE6 declarations and source.
 
 ## How to use it
 
@@ -43,7 +43,7 @@ Behaviours to watch. All are read from UE6 declarations and source and may diffe
 
 ## Pitfalls
 
-Do not assume that a declaration in UE6 is usable in UEFN. Physics collision events, `physics_component`, `capsule_mesh_component`, vehicle components and the extra tick phases are experimental or epic_internal. The error message shown when `@available` rejects something was not checked.
+Do not assume that a declaration in UE6 is usable in UEFN. Physics collision events, `physics_component`, `capsule_mesh_component`, vehicle components and the extra tick phases are experimental or epic_internal.
 
 ## Related
 

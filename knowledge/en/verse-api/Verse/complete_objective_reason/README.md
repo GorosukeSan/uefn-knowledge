@@ -1,7 +1,7 @@
 # complete_objective_reason
 
 > Summary: Why an objective completed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

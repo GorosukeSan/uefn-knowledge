@@ -1,7 +1,7 @@
 # epic_internal
 
 > 要約: digestにある型や関数を使ったらV3593になった、というときの原因の`<epic_internal>`について紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## digestに出てくる形
 ```verse

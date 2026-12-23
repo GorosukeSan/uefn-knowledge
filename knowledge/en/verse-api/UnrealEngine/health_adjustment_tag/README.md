@@ -1,7 +1,7 @@
 # health_adjustment_tag
 
 > Summary: Base tag type categorizing health adjustments.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

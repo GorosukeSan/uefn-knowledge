@@ -1,7 +1,7 @@
 # fort_item_pickup_interactable_component.GetInteractorInventory
 
 > Summary: fort_item_pickup_interactable_component.GetInteractorInventory
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -16,4 +16,4 @@ GetInteractorInventory<public>(Agent:agent)<transacts><decides>:inventory_compon
 - Calling it on a player returned the untyped root inventory_component.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The kind of inventory returned by GetInteractorInventory[P]` → `interactorInventory=plain`
+- v44.00: `The kind of inventory returned by GetInteractorInventory[P]` → `interactorInventory=plain`

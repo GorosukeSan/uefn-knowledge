@@ -1,7 +1,7 @@
 # switch_device
 
 > 要約: オン・オフを切り替えて、つないだデバイスを動かすスイッチ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -164,5 +164,5 @@ switch_device<public> := class<concrete><final>(creative_device_base):
 | [GetCurrentResetTime](GetCurrentResetTime.md) | Returns the time, in seconds, before the switch will reset itself to default. Returns -1.0 if *Store State Per Player* i |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの状態・設定` → `state=off perAgent=false interaction=0.000000 resetTime=-1.000000 currentReset=-1.000000`
+- v44.00: `置いたままの状態・設定` → `state=off perAgent=false interaction=0.000000 resetTime=-1.000000 currentReset=-1.000000`
 <!-- CHK:BEGIN -->

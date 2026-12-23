@@ -1,7 +1,7 @@
 # Devices.SpawnProp
 
 > Summary: Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The relative scale defined in the `creative_prop_asset` will be applied upon spawn. Returns tuple: 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases. 1: Success or failure results.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -39,7 +39,7 @@ SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/Verse.org/Spatia
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SpawnProp (Verse transform) with DefaultCreativePropAsset → result. Also try NaN in the position and outside the island (1e8cm)` → `default=1/Ok nan=0/InvalidSpawnPoint far=1/Ok`
+- v44.00: `SpawnProp (Verse transform) with DefaultCreativePropAsset → result. Also try NaN in the position and outside the island (1e8cm)` → `default=1/Ok nan=0/InvalidSpawnPoint far=1/Ok`
 
 ## Example
 ```verse

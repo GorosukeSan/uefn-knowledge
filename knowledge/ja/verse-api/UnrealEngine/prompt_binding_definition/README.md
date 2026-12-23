@@ -1,7 +1,7 @@
 # prompt_binding_definition
 
 > 要約: セッションに登録する機能を記述する構造体。`Name` と `Description` がモデルに渡される。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

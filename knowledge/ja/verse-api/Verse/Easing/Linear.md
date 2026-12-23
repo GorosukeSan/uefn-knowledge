@@ -1,7 +1,7 @@
 # Easing.Linear
 
 > 要約: 線形のイージング（入力をそのまま返す）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse/Easing`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse/Easing`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Linear<native_callable><public>(Value:float)<reads><predicts>:float = external {
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Linear(0.25), (1.5), (-0.5)` → `0.250000 1.500000 -0.500000`
+- v44.00: `Linear(0.25), (1.5), (-0.5)` → `0.250000 1.500000 -0.500000`
 
 ## 例
 ```verse

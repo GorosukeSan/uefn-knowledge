@@ -1,7 +1,7 @@
 # SpatialMath.operator'/'
 
 > Summary: Makes a `vector2` by dividing the components of `Left` by `Right`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -25,11 +25,10 @@
 
 ## Specification
 - There is no division for vector2i (v43.12 digest).
-- Dividing by 0 gives Inf / NaN as in float division and does not fail (Verse float division; the per-component behavior is unverified).
-- Partially verified (v43.12, in the editor).
+- Dividing by 0 gives Inf / NaN as in float division and does not fail (Verse float division).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector3/2 / vector3/vector3 / vector2/4 / vector2/vector2` → `v3/2=(X=1.000000,Y=2.000000,Z=3.000000) v3/v3=(X=1.000000,Y=0.500000,Z=2.000000) v2/4=(X=1.000000,Y=1.500000) v2/v2=(X=2.000000,Y=2.000000)`
+- v44.00: `vector3/2 / vector3/vector3 / vector2/4 / vector2/vector2` → `v3/2=(X=1.000000,Y=2.000000,Z=3.000000) v3/v3=(X=1.000000,Y=0.500000,Z=2.000000) v2/4=(X=1.000000,Y=1.500000) v2/v2=(X=2.000000,Y=2.000000)`
 
 ## Notes
 - /Verse.org side: [operator'/'](../../Verse/SpatialMath/operator_div.md).

@@ -1,7 +1,7 @@
 # ziggy_voice
 
 > 要約: ペルソナの音声合成に使う声モデル `ziggy_voice`（`voice_model` を継承）。声質は「Cinematic, High, Natural」。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

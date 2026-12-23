@@ -1,7 +1,7 @@
 # pinball_flipper_device
 
 > Summary: Used to move, damage, and give scores to players that interact with it. By default, it is activated by any player touching its front face, which rotates it counterclockwise and knocks those players away from it and slightly upward.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -32,6 +32,3 @@ pinball_flipper_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Causes `Agent` to activate this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

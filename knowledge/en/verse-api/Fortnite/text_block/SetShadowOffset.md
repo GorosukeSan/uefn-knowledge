@@ -1,7 +1,7 @@
 # text_block.SetShadowOffset
 
 > Summary: Sets the direction the shadow is cast.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetShadowOffset<native><public>(InShadowOffset:?(/UnrealEngine.com/Temporary/UI:
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default → (2,3) → false` → `default=none set=(X=2.000000,Y=3.000000) cleared=none`
-- Verified (v44.00, in the editor; Get read back and the screen before and after): screen: a shadow offset to the lower right
+- v44.00: `Default → (2,3) → false` → `default=none set=(X=2.000000,Y=3.000000) cleared=none`
+- v44.00: screen: a shadow offset to the lower right
 
 ## Example
 ```verse

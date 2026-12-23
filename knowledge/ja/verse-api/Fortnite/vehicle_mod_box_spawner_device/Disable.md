@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.Disable
 
 > 要約: デバイスを無効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,9 +14,9 @@ Disable<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Disable → IsEnabled、無効のまま DespawnBox → SpawnBox` → `enabledAfterDisable=false spawnWhileDisabled=(spawnedEvents=0 index=-99 spawned=true)`
-- 片側だけ確認（v44.00 実機）: `出ている箱を Disable し、消して SpawnModBoxByIndex(1) し、BoxSpawnedEvent と IsSpawned を見る` → `spawnedBeforeDisable=true spawnedAfterDisable=true | disabled SpawnModBoxByIndex(1): events=0 spawned=true`
-- 片側だけ確認（v44.00 実機）: `無効の間の GetSpawnCount と、Enable 後に出し直したときの BoxSpawnedEvent を見る（対照）` → `disabled: spawnCount=3->3 spawned=true | afterEnable respawn=[spawnedEvents=1 index=-1] spawnCount=4`
+- v44.00: `Disable → IsEnabled、無効のまま DespawnBox → SpawnBox` → `enabledAfterDisable=false spawnWhileDisabled=(spawnedEvents=0 index=-99 spawned=true)`
+- v44.00: `出ている箱を Disable し、消して SpawnModBoxByIndex(1) し、BoxSpawnedEvent と IsSpawned を見る` → `spawnedBeforeDisable=true spawnedAfterDisable=true | disabled SpawnModBoxByIndex(1): events=0 spawned=true`
+- v44.00: `無効の間の GetSpawnCount と、Enable 後に出し直したときの BoxSpawnedEvent を見る（対照）` → `disabled: spawnCount=3->3 spawned=true | afterEnable respawn=[spawnedEvents=1 index=-1] spawnCount=4`
 <!-- CHK:BEGIN -->
 
 ## 注意点

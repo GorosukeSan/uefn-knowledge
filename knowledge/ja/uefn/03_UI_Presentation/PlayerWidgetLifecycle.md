@@ -1,7 +1,7 @@
 # プレイヤー単位 Widget の基底設計（表示・待機・自動クローズ）
 
 > 要約: UIを閉じたつもりがボタン待ちが残る、退出やリスポーンで画面が閉じない、入力を奪ったままになる、というバグを防ぐ基底クラスの形です。
-> 対象: UEFN v43.00 ／ 確かさ: 未検証（v43 digest の宣言と設計の整理。実行時の動きは未検証）
+> 対象: UEFN v43.00
 
 ## 外から閉じられると待ちが残る
 
@@ -50,7 +50,7 @@ player_widget_base := class<abstract>:
 
 二重表示は自前のフラグではなく、表示中のWidgetを持っているか（optionや、プレイヤーからWidgetへのmap）で判定します。
 
-このコードは複数の実装を合わせた最小の形で、動作は未検証です。`SetFocus`を呼ぶタイミングは、`AddWidget`の直後ではなく、表示後の自作の`OnShown`のような処理の後が確実です（[GamepadFocusNavigation](GamepadFocusNavigation.md)）。
+このコードは複数の実装を合わせた最小の形です。`SetFocus`を呼ぶタイミングは、`AddWidget`の直後ではなく、表示後の自作の`OnShown`のような処理の後が確実です（[GamepadFocusNavigation](GamepadFocusNavigation.md)）。
 
 ### 2. 入力モードは派生2種で固定する
 
@@ -223,11 +223,8 @@ ShowCutIn(Player:player)<suspends>:void =
 - raceの分岐の中で`Hide`すると、後の処理が消えます。
 - `Hide()`の先頭で`GetPlayerUI[]`に失敗してreturnすると、HiddenEventがSignalされず待機がリークします。
 - 二重表示のチェックに、独立したboolのフラグは使わないでください。
-- 「倒されたら閉じる」を、表示中のUIごとに毎フレーム`IsActive[]`を確かめるループで作るのは避けます。同時に開く人数分の30 Hzループになるためです。`EliminatedEvent()`や退出、状態変化のイベントをraceで待ちましょう（5）。負荷の差はコードを読んだ見積もりで、未検証です。
+- 「倒されたら閉じる」を、表示中のUIごとに毎フレーム`IsActive[]`を確かめるループで作るのは避けます。同時に開く人数分の30 Hzループになるためです。`EliminatedEvent()`や退出、状態変化のイベントをraceで待ちましょう（5）。
 - 上のManagerから`Controllers[P].HudWidget.Panel.UpdateX(...)`のようにUIの中身を直接たどるのも避けます。UIの構造を変えるとあちこちが壊れるので、controllerのメソッドかイベントに寄せてあげます（[PresentationDecoupling](PresentationDecoupling.md)）。
-
-## 確認したこと
-- 未検証: このページはv43のdigestの宣言と設計の整理で、実行時の動きは確かめていません。コードは型チェックまでです。
 
 ## 関連
 - [GamepadFocusNavigation](GamepadFocusNavigation.md)

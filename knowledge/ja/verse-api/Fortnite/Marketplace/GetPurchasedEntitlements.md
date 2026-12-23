@@ -1,7 +1,7 @@
 # Marketplace.GetPurchasedEntitlements
 
 > 要約: `Player`が購入済みの`entitlement_type`の権利を、型と個数のタプルの配列で返す。完了まで待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - `@deprecated {Message := "Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead."}`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `型 entitlement で、Fortnite と UnrealEngine の GetPurchasedEntitlements` → `fn=0 ue=0`
+- v44.00: `型 entitlement で、Fortnite と UnrealEngine の GetPurchasedEntitlements` → `fn=0 ue=0`
 
 ## 注意点
 - 非推奨：`/UnrealEngine.com/Marketplace`モジュールの同名のものを使う。

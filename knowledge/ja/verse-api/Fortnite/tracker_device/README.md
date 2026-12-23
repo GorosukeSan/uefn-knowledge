@@ -1,7 +1,7 @@
 # tracker_device
 
 > 要約: agent ごとの目標（数を数える課題）を作って HUD に出すデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -134,5 +134,5 @@ tracker_device<public> := class<concrete><final>(creative_device_base):
 | [GetActiveAgents](GetActiveAgents.md) | Returns an array of agents that currently have this tracker active. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの GetTarget / GetValue() / GetActiveAgents` → `target=10 value=0 active=1`
+- v44.00: `置いたままの GetTarget / GetValue() / GetActiveAgents` → `target=10 value=0 active=1`
 <!-- CHK:BEGIN -->

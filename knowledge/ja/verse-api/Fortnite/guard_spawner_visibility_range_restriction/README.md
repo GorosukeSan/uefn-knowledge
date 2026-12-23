@@ -1,7 +1,7 @@
 # guard_spawner_visibility_range_restriction
 
 > 要約: `guard_spawner_device.VisibilityRangeRestriction` で、ガードが `VisibilityRange` をどう使うかを決める列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

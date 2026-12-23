@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.TryApplyModByVehicle
 
 > 要約: 番号の MOD を車両に直接付ける。付けられなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ TryApplyModByVehicle<public>(Index:int, Vehicle:fort_vehicle)<transacts><decides
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `車の Vehicle に TryApplyModByVehicle[0 / 1 / -1, V] → ModAppliedEvent の回数` → `no vehicle`
+- v44.00: `車の Vehicle に TryApplyModByVehicle[0 / 1 / -1, V] → ModAppliedEvent の回数` → `no vehicle`
 <!-- CHK:BEGIN -->
 
 ## 例

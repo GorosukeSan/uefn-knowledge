@@ -1,7 +1,7 @@
 # weighted_loot_entry_pool
 
 > Summary: A `weighted_loot_entry` that returns the loot selected from a nested `loot_pool`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

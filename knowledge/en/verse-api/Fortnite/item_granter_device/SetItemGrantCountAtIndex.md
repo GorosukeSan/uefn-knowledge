@@ -1,7 +1,7 @@
 # item_granter_device.SetItemGrantCountAtIndex
 
 > Summary: Sets the number of items this Item Granter will award for the item at the specified `ItemIndex`. `Count` must be greater than 0. If *Cycle Behavior* is *Stop*, `ItemIndex` is clamped to the number of items in the Item Granter. If *Cycle Behavior* is *Wrap*, `ItemIndex` is modulo'd to the number of items in the Item Granter.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,8 +19,8 @@ SetItemGrantCountAtIndex<public>(ItemIndex:int, Count:int):void = external {}
 - The editor values below are results from a granter with no items registered (as placed).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetItemGrantCountAtIndex(0, 3) → Get, also for the out-of-range index 50` → `index0 0->3 index50 set3 -> 3`
-- Partially verified (v44.00, in the editor): `SetItemGrantCountAtIndex with 0 / -2 / 7 → Get, and out-of-range index 1000` → `set0=0 setMinus2=0 set7at2=7 at1000=7`
+- v44.00: `SetItemGrantCountAtIndex(0, 3) → Get, also for the out-of-range index 50` → `index0 0->3 index50 set3 -> 3`
+- v44.00: `SetItemGrantCountAtIndex with 0 / -2 / 7 → Get, and out-of-range index 1000` → `set0=0 setMinus2=0 set7at2=7 at1000=7`
 
 ## Notes
 - `Count` must be greater than 0.

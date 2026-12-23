@@ -1,7 +1,7 @@
 # overlay
 
 > Summary: Overlay is a container consisting of widgets stacked on top of each other.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -29,5 +29,5 @@ overlay<native><public> := class<final>(widget):
 | [RemoveWidget](RemoveWidget.md) | Removes a slot containing the given widget |
 
 ## Specification (declarations)
-- `overlay` is a container that stacks its children. The description of `AddWidget` says "the slot is added at the end" (digest). A child added later should be drawn in front (as with the UMG overlay), but this is not verified in the editor.
+- `overlay` is a container that stacks its children. The description of `AddWidget` says "the slot is added at the end" (digest).
 - `Slots:[]overlay_slot` is read-only and used only for initialization. `Slots` is not updated even after `AddWidget` / `RemoveWidget` (in the editor: Slots stays 0 after AddWidget, and the 1 put in at initialization stays 1).

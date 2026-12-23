@@ -1,7 +1,7 @@
 # entitlement_quest_reward.OnGrant
 
 > Summary: Skips memberships whose participant is not a player agent.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

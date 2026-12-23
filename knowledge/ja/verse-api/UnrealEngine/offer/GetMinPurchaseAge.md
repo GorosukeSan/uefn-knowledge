@@ -1,7 +1,7 @@
 # offer.GetMinPurchaseAge
 
 > 要約: オファーの提供を地域や最低年齢で制限するために上書きするメソッド。国コード・地域コード・プラットフォームを受け取り、その地域での最低購入年齢を返す。販売を許可しない場合は失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -29,7 +29,7 @@ GetMinPurchaseAge<native_callable><public>(CountryCode:string, SubdivisionCode:s
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `override していない offer と、JP だけ 18 を返す override の offer で GetMinPurchaseAge` → `base JP=0 US-CA=0 empty=0 | override JP=18 US-CA=fail empty=fail`
+- v44.00: `override していない offer と、JP だけ 18 を返す override の offer で GetMinPurchaseAge` → `base JP=0 US-CA=0 empty=0 | override JP=18 US-CA=fail empty=fail`
 
 ## 注意点
 - 最低年齢が地域ごとの最高年齢より高い場合、そのオファーは提供されない。

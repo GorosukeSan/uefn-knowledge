@@ -1,7 +1,7 @@
 # collision_volume.SetLocalTransform
 
 > 要約: 体積の、持ち主（entity の component など）に対するローカル transform を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetLocalTransform<public>(NewLocalTransform:(/Verse.org/SpatialMath:)transform)<
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `単体の collision_sphere に SetLocalTransform → GetLocalTransform` → `(L=1.000000,U=2.000000,F=3.000000)`
+- v44.00: `単体の collision_sphere に SetLocalTransform → GetLocalTransform` → `(L=1.000000,U=2.000000,F=3.000000)`
 
 ## 例
 ```verse

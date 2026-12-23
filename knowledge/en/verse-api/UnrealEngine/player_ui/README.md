@@ -1,7 +1,7 @@
 # player_ui
 
 > Summary: The main interface for adding and removing `widget`s to a player's UI.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # bank_vault_device.GetWeakpointCount
 
 > Summary: Gets the total number of weakpoints.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetWeakpointCount<override>():int = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetWeakpointCount` → `5`
+- v44.00: `GetWeakpointCount` → `5`
 <!-- CHK:BEGIN -->
 
 ## Example

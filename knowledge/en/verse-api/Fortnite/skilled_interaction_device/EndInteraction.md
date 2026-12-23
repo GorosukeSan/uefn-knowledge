@@ -1,7 +1,7 @@
 # skilled_interaction_device.EndInteraction
 
 > Summary: Cancels the interaction, if in progress, for the provided `agent`. Does not clear the queue of any agent awaiting interaction
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,9 +19,6 @@ EndInteraction<public>(Agents:[]agent)<transacts><decides>:void = external {}
 ## Properties (from the declaration)
 - Can fail (call it with `[]`, and use it in a failure context such as `if`)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - The queue of pending interactions is not cleared.

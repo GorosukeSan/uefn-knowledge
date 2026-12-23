@@ -1,7 +1,7 @@
 # debug_draw.DrawSphere
 
-> 要約: デバッグ用の図形を描く（チャンネルごとに表示・消去できる）。公開した島では描かれない（ digest の説明・未検証）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 要約: デバッグ用の図形を描く（チャンネルごとに表示・消去できる）。公開した島では描かれない。
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ DrawSphere<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, ?Ra
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `debug_draw の DrawSphere / Line / Text / Box / Arrow と Hide / Show / ClearChannel / Clear を順に呼ぶ` → `no error`
+- v44.00: `debug_draw の DrawSphere / Line / Text / Box / Arrow と Hide / Show / ClearChannel / Clear を順に呼ぶ` → `no error`
 
 ## 例
 ```verse

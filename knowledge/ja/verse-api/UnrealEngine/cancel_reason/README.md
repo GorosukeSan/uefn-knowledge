@@ -1,7 +1,7 @@
 # cancel_reason
 
 > 要約: エフェクトが終了した理由を示す軽量なタグ（抽象クラス）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Abilities`
 
 ## 宣言
 ```verse

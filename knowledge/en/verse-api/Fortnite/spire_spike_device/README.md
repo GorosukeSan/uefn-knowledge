@@ -1,7 +1,7 @@
 # spire_spike_device
 
 > Summary: A Destroyable environment prop that when destroyed, drops loot. When players approach the Spire Spike, they start a countdown to a knockback ability. When players are knocked back, they do not receive damage from the knockback ability or take fall damage. They can destroy structures near the knockback location. Damaging the spike can also start the countdown to the knockback or restart the countdown if it is already started.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -102,6 +102,3 @@ spire_spike_device<public> := class<concrete><final>(creative_device_base):
 | [IsSpawned](IsSpawned.md) | Returns if Spire Spike is currently spawned. |
 | [Knockback](Knockback.md) | Force the Spire Spike to trigger its knockback ability immediately. |
 | [ChargeKnockback](ChargeKnockback.md) | Force begins the knockback charge timer. Will restart the charge timer if already active. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

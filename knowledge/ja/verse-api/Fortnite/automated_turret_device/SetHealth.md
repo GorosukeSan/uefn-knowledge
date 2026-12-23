@@ -1,7 +1,7 @@
 # automated_turret_device.SetHealth
 
 > 要約: 体力を設定する（最大体力で頭打ちになるかも見る）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetHealth<override>(Health:float)<transacts>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetHealth(最大の半分) / SetHealth(最大 + 100) → GetHealth` → `max=2000.000000 setHalf=1000.000000 setOverMax=2000.000000`
+- v44.00: `SetHealth(最大の半分) / SetHealth(最大 + 100) → GetHealth` → `max=2000.000000 setHalf=1000.000000 setOverMax=2000.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

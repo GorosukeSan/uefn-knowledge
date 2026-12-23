@@ -1,7 +1,7 @@
 # entitlement
 
 > Summary: An entitlement that is tracked by the commerce system.  * A player may only have one `entitlement` if the entitlement is not consumable. * A player may have `MaxCount` of a consumable entitlement. * Your derived type must be <concrete> to be used by the purchase system. * If the entitlement you are selling gives players a meaningful advantage in your island, you must set ConsequentialToGameplay to true.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse

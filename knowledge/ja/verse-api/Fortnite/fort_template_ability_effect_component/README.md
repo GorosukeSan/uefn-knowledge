@@ -1,7 +1,7 @@
 # fort_template_ability_effect_component
 
 > 要約: テンプレートのアビリティ効果用コンポーネント。`ability_effect_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

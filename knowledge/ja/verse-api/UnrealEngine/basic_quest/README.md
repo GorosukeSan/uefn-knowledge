@@ -1,7 +1,7 @@
 # basic_quest
 
 > 要約: `Objective` が完了すると自動で完了し、報酬を付与する抽象クエスト。`quest`・`has_objective`・`has_quest_rewards` を継承・実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

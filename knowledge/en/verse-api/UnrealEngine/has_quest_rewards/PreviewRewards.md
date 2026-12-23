@@ -1,7 +1,7 @@
 # has_quest_rewards.PreviewRewards
 
 > Summary: Returns what `GrantRewards` would grant right now. A reward whose `CanGrant` refuses is omitted, and an empty list is a reward that pays nobody.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ PreviewRewards<final><public>(Memberships:[](/Verse.org:)Progression.quest_membe
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `PreviewRewards with Rewards = [Rw]` → `preview=1 granted=0`
+- v44.00: `PreviewRewards with Rewards = [Rw]` → `preview=1 granted=0`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # chat_channel.IsEnabled
 
 > Summary: chat_channel.IsEnabled
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Put a voice_channel in a variable of type chat_channel: default → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
+- v44.00: `Put a voice_channel in a variable of type chat_channel: default → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
 
 ## Example
 ```verse

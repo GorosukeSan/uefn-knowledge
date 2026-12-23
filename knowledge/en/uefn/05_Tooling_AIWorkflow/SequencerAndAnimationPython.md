@@ -1,7 +1,7 @@
 # Constraints and procedures when handling Sequencer and animation with Python
 
-> Summary: Cautions when using in-UEFN Python for Sequencer key editing that MCP cannot do, and for generating animations and poses across different skeletons. On v43.00 MCP has Sequencer Toolsets (`animation_toolset.*`) and basic track and key operations can be done there (see "Sequencer editing" in [McpCapabilityMatrix](McpCapabilityMatrix.md)). Check first whether that is enough. An IK Retargeter Toolset was not in the list as of v43.00.
-> Applies to: UEFN v43.12 | Confidence: Partially verified (each section carries its own marker; mostly editor observation)
+> Summary: Cautions when using in-UEFN Python for Sequencer key editing that MCP cannot do, and for generating animations and poses across different skeletons. On v43.00 MCP has Sequencer Toolsets (`animation_toolset.*`) and basic track and key operations can be done there (see "Sequencer editing" in [McpCapabilityMatrix](McpCapabilityMatrix.md)). Check first whether that is enough. The v43.00 list has no IK Retargeter Toolset.
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - The key times of the Sequencer Gameplay Event track cannot be read from Python.
@@ -13,7 +13,7 @@
 ## Solution
 
 ### Sequencer
-- Create a level sequence in Python and hand it to the device (partially verified, v43.00):
+- Create a level sequence in Python and hand it to the device:
   ```python
   # Fragment (`device` is the cinematic sequence device actor)
   import unreal
@@ -25,7 +25,7 @@
   ```
   - The Sequence of a cinematic sequence device cannot be chosen with MCP `SetClassicDeviceOption` (the allowed values come back empty). Python `set_editor_property("sequence", ...)` works.
   - At runtime `GetSequenceLength()` returned the length (seconds) set by `set_playback_end_seconds` (3.5 for 3.5 seconds).
-  - `EditorAssetLibrary` is an old library and is listed as deprecated in [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md). It is used here in the form that was confirmed in UEFN.
+  - `EditorAssetLibrary` is an old library and is listed as deprecated in [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md). It is used here in the form that was run in UEFN.
 - Standardise the procedure: a trial run that only shows what would change -> back up the target asset -> real run -> read back.
 - Wrap the real run in `ScopedEditorTransaction` (without it, Ctrl+Z cannot undo).
 - Check the level's precondition values before running, and stop if the sequencer is open and the values are preview values.
@@ -33,8 +33,10 @@
 - When a position channel is needed, add an Additive section and delete default values of unused channels (such as scale 1).
 - To prepare for stopping midway, design so that a re-run reuses existing leftover keys (no duplicate additions).
 
-### Extra quirks when writing keys from Python (partially verified, v43.10-v43.12)
-- **Pass times as ticks** (at a resolution of 24000, 1 frame = 800 ticks). Passing the time of a material parameter key as frames was treated as ticks, and a large frame number was saved near frame 3. Re-entering with `x800` and reading back confirmed the intended times. There was also a case where a half-written script stopped midway, so only the values went in and the sequence did not change. Read back times and values as numbers and compare before saving.
+### Extra quirks when writing keys from Python
+This is what was seen on v43.10-v43.12.
+
+- **Pass times as ticks** (at a resolution of 24000, 1 frame = 800 ticks). Passing the time of a material parameter key as frames is treated as ticks, and a large frame number is saved within the first few frames. Multiply by 800 to get the intended times. A half-written script can also stop midway, so that only the values go in and the sequence does not change. Read back times and values as numbers and compare before saving.
 
 ```python
 TICKS_PER_FRAME = 800  # at a resolution of 24000, 1 frame = 800 ticks
@@ -43,15 +45,17 @@ def frame_to_tick(frame):
     return frame * TICKS_PER_FRAME
 ```
 
-- **If you rewrite only the values, recompute the curve tangents too.** Even with the tangent mode on Auto they are not recomputed, and the tangents from the old trajectory remain. The curve overshot and returned between keys, the per-frame speed swung widely, and the bones jittered. Re-enter tangents from the difference of neighbouring keys, and check the speed swing by tracing the curve every half frame.
-- **Changing the parent makes world-coordinate keys be read as relative and jump.** After moving an object under a different parent, the world coordinates in the Transform key were read as relative and the object flew far away. Even without keys, the initial value of the transform track can decide the position. Measure by "measuring the offset from the parent in the sequencer".
-- **If left open in the sequencer**, the colour and visibility of actors read from Python and saving placed objects pick up that sequence's preview values (unverified: no case of it actually being saved; an operational note). After making changes through Sequencer, close the sequencer before saving. Things shown by quality setting (shown only on Low / Medium) should be returned by setting the quality level back to Epic (the highest). A "pre-check comparing against the placed values" also reads the preview values if a different sequence is open.
-- For things Python cannot read (such as Gameplay Event key times) see section 6 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md). Visibility-toggle keys can work in the editor but not in a device session (reason unknown). For setups that toggle visibility, make confirmation in a device session part of the definition of done.
+- **If you rewrite only the values, recompute the curve tangents too.** Even with the tangent mode on Auto they are not recomputed, and the tangents from the old trajectory remain. The curve then overshoots and returns between keys, the per-frame speed swings, and the bones jitter. Re-enter tangents from the difference of neighbouring keys, and check the speed swing by tracing the curve every half frame.
+- **Changing the parent makes world-coordinate keys be read as relative and jump.** After moving an object under a different parent, the world coordinates in the Transform key are read as relative and the object flies far away. Even without keys, the initial value of the transform track can decide the position. Measure by "measuring the offset from the parent in the sequencer".
+- **If left open in the sequencer**, the colour and visibility of actors read from Python are that sequence's preview values. After making changes through Sequencer, close the sequencer before saving. Things shown by quality setting (shown only on Low / Medium) should be returned by setting the quality level back to Epic (the highest). A "pre-check comparing against the placed values" also reads the preview values if a different sequence is open.
+- For things Python cannot read (such as Gameplay Event key times) see section 6 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md). Visibility-toggle keys can work in the editor but not in a device session. For setups that toggle visibility, make confirmation in a device session part of the definition of done.
 - Reading the range of a section with no keys raises an exception (`Section does not have a start frame`). Exclude sections without a range with try when reading.
 
 ### Generating animation (do not change the source asset)
+This is a fragment that creates an animation with UE's Python API. Before using it, check with `hasattr` that UEFN's `unreal` has the same classes and functions.
+
 ```python
-# Fragment, unverified (these are not APIs confirmed to exist in UEFN; `asset_tools`, `tracks`, `rate` and `n` are undefined)
+# Fragment (UE Python API; `asset_tools`, `tracks`, `rate` and `n` are undefined)
 anim = asset_tools.create_asset(name, folder, unreal.AnimSequence, unreal.AnimSequenceFactory())
 ctrl = anim.get_editor_property("controller")
 ctrl.open_bracket("generate")

@@ -1,7 +1,7 @@
 # player_input
 
 > Summary: The per-player input manager. Get one for a player with 'GetPlayerInput', then use it to:   * Turn input mappings on or off for that player with 'AddInputMapping' / 'RemoveInputMapping'.   * Get the 'input_events' object for an 'input_action' with 'GetInputEvents', and subscribe to its events to react to that input. An input_action only generates events for a player while at least one input_mapping that references it is active on that player.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse

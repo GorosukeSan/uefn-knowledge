@@ -1,7 +1,7 @@
 # play_animation_instance.Await
 
 > 要約: アニメーションが完了または中断されるまで待機し、`play_animation_result`を返す（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

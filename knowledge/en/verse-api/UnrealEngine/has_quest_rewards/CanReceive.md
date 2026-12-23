@@ -1,7 +1,7 @@
 # has_quest_rewards.CanReceive
 
 > Summary: Succeeds if `Membership` may receive `Reward` from this quest; the default accepts everyone. A refusal drops that membership from that reward's list and is not an error.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ CanReceive<public>(Membership:(/Verse.org:)Progression.quest_membership, Reward:
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanReceive with one membership and Rw` → `default=ok`
+- v44.00: `CanReceive with one membership and Rw` → `default=ok`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # The order in which component and inventory callbacks run
 
 > Summary: Measured call order, for when OnBeginSimulation runs twice and work gets duplicated, or you are not sure where equip logic belongs.
-> Applies to: UEFN v44.10 | Confidence: Verified (order of AddItem, RemoveItem and Equip; unequip on elimination and re-equip on respawn). The rest was checked once. The sample code is type-checked only and was not run in UEFN in this form
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Adding, removing and equipping each trigger several hooks and events. All of them finish in the same frame, before the function you called returns.
@@ -62,7 +62,7 @@ Subscribing naively would add one subscription per call. The code cancels the pr
 3. `AddItem` it into an inventory and `Equip` it.
 
 ### The order
-| Operation | Order |
+| Operation | Order (measured in a v44.10 session with one player) |
 |---|---|
 | `AddEntities` / `AddComponents` | `OnAddedToScene` on all → `OnBeginSimulation` and the start of `OnSimulate` one by one → first tick next frame |
 | `RemoveFromParent` / `RemoveFromEntity` | `OnSimulate` canceled (`defer`) → `OnEndSimulation` → `OnRemovingFromScene` after all are done |
@@ -83,7 +83,7 @@ Parents started before children, and children ended first. The order within one 
 - Moving to another inventory sends `ChangeInventoryEvent` twice: from the source to none, then from none to the destination.
 
 ### Elimination and respawn (player hotbar)
-The item is unequipped inside the call that eliminates the player. It stays in the hotbar and its components keep running. After about 3.7 seconds the player respawns and the same item is equipped again automatically.
+The item is unequipped inside the call that eliminates the player. It stays in the hotbar and its components keep running. When the player respawns, about 3.7 seconds later in this measurement, the same item is equipped again automatically.
 
 Nothing is called on components added to the player itself. They do attach to inventory entities (those with `inventory_component`) and keep running through elimination and respawn.
 
@@ -124,12 +124,6 @@ hook_log_component<public> := class<final_super>(component):
 ```
 
 Attach it to a parent and a child entity with different Labels and follow the log. Try `RemoveFromParent` and moving to another parent too.
-
-### What was confirmed
-- Verified (v44.10): the order for `AddItem`, `RemoveItem` and `Equip`; elimination unequips and respawn re-equips; components do not attach to a player.
-- Checked once (one player): the other rows.
-- Type-checked (v44.10): the sample code.
-- Unverified: the samples as assembled here (including how the light turns on), two or more players, across rounds, real weapons.
 
 ## Anti-patterns
 - Writing one-time setup in the `OnBeginSimulation` of an item component. Use `AddItemEvent` or `ChangeInventoryEvent`.

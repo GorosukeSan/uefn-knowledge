@@ -1,7 +1,7 @@
 # physics_boulder_device
 
 > Summary: Physics boulder that can be dislodged and damage `agent`s, vehicles, creatures, and structures.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ physics_boulder_device<public> := class<concrete><final>(physics_object_base_dev
 | [DestroyBase](DestroyBase.md) | Destroys the boulder's base. |
 | [ReleaseRollingBoulder](ReleaseRollingBoulder.md) | Releases the boulder sitting on the base, if there is one. |
 | [DestroyRollingBoulder](DestroyRollingBoulder.md) | Destroys the current rolling boulder. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

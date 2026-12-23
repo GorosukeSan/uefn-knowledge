@@ -1,7 +1,7 @@
 # service_station_device.Damage
 
 > Summary: Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage. Use `Damage(:damage_args):void` when damage is being applied from a known instigator and source.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,9 +18,6 @@ Damage<override>(Args:damage_args):void = external {}
 ## Properties (from the declaration)
 - Overriding base functions
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

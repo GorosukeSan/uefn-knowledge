@@ -1,7 +1,7 @@
 # archetype
 
 > Summary: An archetype expression builds a class or struct value by listing field names and values, as in `point{X := 1}`. Omitted fields take their defaults.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -24,7 +24,7 @@ point{let{A := 2}, X := A, Y := A * 2}     # shared intermediate value
 - Fields written before delegating to a constructor keep their values ([class initialization](../uefn/01_VerseLanguage/ClassInitialization.md)).
 
 ## Observed behaviour
-- `Verified` (v44.10): fields are evaluated in the order written, not in declaration order.
+- v44.10: fields are evaluated in the order written, not in declaration order.
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # cinematic_sequence_device.SetPlayRate
 
 > Summary: Set the playback rate of the sequence.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetPlayRate<public>(PlayRate:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetPlayRate(2.0) → GetPlayRate, then restore` → `before=1.000000 after=2.000000`
+- v44.00: `SetPlayRate(2.0) → GetPlayRate, then restore` → `before=1.000000 after=2.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

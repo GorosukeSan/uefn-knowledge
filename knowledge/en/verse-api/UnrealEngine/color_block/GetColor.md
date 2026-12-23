@@ -1,7 +1,7 @@
 # color_block.GetColor
 
 > Summary: Gets the widget's color.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetColor<native><public>():color
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetColor with the default / DefaultColor := Red` → `default=(R=1.000018,G=0.999926,B=0.999927) defaultRed=(R=0.439638,G=0.089699,B=0.017510)`
+- v44.00: `GetColor with the default / DefaultColor := Red` → `default=(R=1.000018,G=0.999926,B=0.999927) defaultRed=(R=0.439638,G=0.089699,B=0.017510)`
 
 ## Specification (declarations)
 - `color` is of type `/Verse.org/Colors`, linear RGB in the ACES 2065-1 color space (digest). If you set a color made with `NamedColors.Red` or sRGB and read it back, you get values converted to ACES, not the familiar 0 to 1 values (in the editor).

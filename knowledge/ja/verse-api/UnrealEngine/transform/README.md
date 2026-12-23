@@ -1,7 +1,7 @@
 # transform
 
 > 要約: スケール・回転・平行移動をこの順で適用した組み合わせを表す構造体 `transform`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@
 ### `/Verse.org/SpatialMath` との対応
 
 ## 注意点
-- `/Verse.org` の transform は `transform{}` の Scale が (1, 1, 1) と UEFN 実機で確かめられている（[../../Verse/transform/README.md](../../Verse/transform/README.md) の）。こちらの `transform{}` の既定値は未検証。
+- `/Verse.org` の transform は `transform{}` の Scale が (1, 1, 1) と UEFN 実機で確かめられている（[../../Verse/transform/README.md](../../Verse/transform/README.md) の）。
 
 ## 例
 ```verse

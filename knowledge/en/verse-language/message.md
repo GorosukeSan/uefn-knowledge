@@ -1,7 +1,7 @@
 # message (the type for translatable text)
 
 > Summary: `message` is the type of translatable text, created only by definitions marked `<localizes>`. It is distinct from `string` and is what display APIs take. It cannot be compared with `=` or concatenated with `+`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -17,7 +17,7 @@ Score<localizes>(Value:int):message = "Score: {Value}"
 | Right-hand side `"a" + "b"` | V3638 (one literal only) |
 | Embedding an expression such as `{N + 1}` | V3652 |
 | Parameter of class type or `logic` | V3509 |
-| A name that is not a parameter, `{Nope}` | Passes the type check (per Official docs it appears as written) |
+| A name that is not a parameter, `{Nope}` | Passes the type check (it appears as written) |
 | Putting a `string` where a `message` is expected | V3510 |
 | `message{}` | V3593 |
 | `+` / `=` between messages | V3509 (concatenate with `Join`) |
@@ -25,7 +25,7 @@ Score<localizes>(Value:int):message = "Score: {Value}"
 | Building a parameterized message in a `<computes>` function | V3512 (parameterless constants can be read) |
 | Naming a definition `message` | V3588 |
 
-Use it for text players see, such as UI and notifications. Define one complete sentence instead of joining fragments (Official docs). int arguments are formatted with digit grouping (Official docs).
+Use it for text players see, such as UI and notifications. Define one complete sentence instead of joining fragments. int arguments are formatted with digit grouping.
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # final
 
 > Summary: `<final>` forbids inheritance, override or reassignment. It applies to classes, methods and fields.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -26,7 +26,7 @@ limits := class<final>:       # cannot be derived
 - Overwriting a `<final>` field in an archetype or subclass is V3568.
 - A `<final>` field without a default, or a `<final>` function without a body, is V3673.
 - A field initializer may refer to a previously declared `<final>` field (V3502 if it is not final).
-- A `<persistable>` class must be `<final>` (V3663 in the UEFN build; a type checker tool may let it through).
+- A `<persistable>` class must be `<final>` (V3663 in the UEFN build; the type checker outside UEFN lets it through).
 - Non-final can become final after publishing, but not the reverse.
 
 ## Samples

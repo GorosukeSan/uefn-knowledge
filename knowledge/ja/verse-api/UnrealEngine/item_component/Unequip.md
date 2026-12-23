@@ -1,7 +1,7 @@
 # item_component.Unequip
 
 > 要約: 装備を外す。結果は result。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -17,12 +17,12 @@ Unequip<final><native><public>()<transacts>:result(false, []unequip_item_error)
 - `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
 
 ## 挙動のまとめ
-- 装備していないときの Unequip も成功する（エラーにならない）。digest の「装備していなければ失敗」と合わない（確認済み（v44.00 実機）: 2 回目も成功）。
+- 装備していないときの Unequip も成功する（エラーにならない）。digest の「装備していなければ失敗」と合わない（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Equip → Unequip ×2` → `unequip=ok again=ok isEquipped=false`
-- 片側だけ確認（v44.00 実機）: `装備していないときの Unequip と、装備後の Unequip のイベント` → `notEquipped=ok equipped=ok isEquipped=f events: add=1 remove=0 equip=1 unequip=1 changeInv=1(none->Inv) changeEq=2(f)`
-- 片側だけ確認（v44.00 実機）: `インベントリの外の item で Unequip（エラーの数）` → `outsideInventory=error(1)`
+- v44.00: `Equip → Unequip ×2` → `unequip=ok again=ok isEquipped=false`
+- v44.00: `装備していないときの Unequip と、装備後の Unequip のイベント` → `notEquipped=ok equipped=ok isEquipped=f events: add=1 remove=0 equip=1 unequip=1 changeInv=1(none->Inv) changeEq=2(f)`
+- v44.00: `インベントリの外の item で Unequip（エラーの数）` → `outsideInventory=error(1)`
 
 ## 例
 ```verse

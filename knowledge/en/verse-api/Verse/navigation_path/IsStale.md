@@ -1,7 +1,7 @@
 # navigation_path.IsStale
 
 > Summary: Succeeds if the world along this path changed after the path was found, so the path may be out of date and a new `FindPath` call may return a different one. This is when `StaleEvent` fires. Fails if nothing along the path has changed yet.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ IsStale<public>()<transacts><decides>:void = external {}
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Compute a path → IsStale right after → place a large cube in the middle of the path → does StaleEvent arrive within 3 seconds? → IsStale` → `no path`
+- v44.00: `Compute a path → IsStale right after → place a large cube in the middle of the path → does StaleEvent arrive within 3 seconds? → IsStale` → `no path`
 
 ## Specification
 - UEFN editor record: when a path between identical points succeeded, `IsStale` right after failed (`stale=f`). It is not stale right after creation.

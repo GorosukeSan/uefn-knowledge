@@ -1,7 +1,7 @@
 # Verse.Concatenate
 
 > Summary: Makes a flattened `array` by concatenating the elements of `Arrays`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ Concatenate<public>(Arrays:[][]t where t:type)<computes>:[]t = external {}
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Concatenate({{1},{},{2,3}})` → `[1,2,3]`
-- Verified (v44.00, in the editor; agrees with joining with +): `Compare Join, Concatenate with joining by +. ToDiagnostic and string interpolation` → `join=1 joinLen=5 concat=1 one=1 empty=0`
+- v44.00: `Concatenate({{1},{},{2,3}})` → `[1,2,3]`
+- v44.00: `Compare Join, Concatenate with joining by +. ToDiagnostic and string interpolation` → `join=1 joinLen=5 concat=1 one=1 empty=0`
 
 ## Example
 ```verse

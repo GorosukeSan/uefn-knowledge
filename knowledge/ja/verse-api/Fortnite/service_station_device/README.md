@@ -1,7 +1,7 @@
 # service_station_device
 
 > 要約: 車両の給油と修理を自動で行うサービスステーションのデバイス。体力・ダメージ・有効化に対応し、車両の入退場や給油・修理の開始と終了のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -87,6 +87,3 @@ service_station_device<public> := class<concrete><final>(creative_device_base, h
 | [Disable](Disable.md) | Disable this object. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
 | [IsAnyVehicleInside](IsAnyVehicleInside.md) | Check if any vehicle is inside the service station. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

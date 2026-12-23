@@ -1,7 +1,7 @@
 # keyframed_movement_component.HasValidAnimation
 
 > Summary: Is there a valid set of playable keyframes?
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ HasValidAnimation<native><public>()<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Before setting → set one → set again with an empty array` → `noKeyframes=invalid afterSet=valid afterEmptySet=valid`
+- v44.00: `Before setting → set one → set again with an empty array` → `noKeyframes=invalid afterSet=valid afterEmptySet=valid`
 
 ## Specification
 - Calling `SetKeyframes` with an empty array does not clear `Keyframes` (after `StopInternal(false)` it returns with `RelativeKeyframes.IsEmpty()`; `Reset` is after that). If there was an earlier valid sequence it stays successful (UEFN editor record: `afterEmptySet=valid`).

@@ -1,7 +1,7 @@
 # cinematic_sequence_device.Play
 
 > 要約: シーケンスを再生する。デバイスが *Everyone* に設定されている場合のみ動作する。`Agent` を指定するオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Play<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Play() → 0.5 秒後、Play(P) → 0.5 秒後の位置` → `play(): time=NaN frame=0 rate=1.000000 | play(P) called: time=NaN frame=0 rate=1.000000`
+- v44.00: `Play() → 0.5 秒後、Play(P) → 0.5 秒後の位置` → `play(): time=NaN frame=0 rate=1.000000 | play(P) called: time=NaN frame=0 rate=1.000000`
 <!-- CHK:BEGIN -->
 
 ## 注意点

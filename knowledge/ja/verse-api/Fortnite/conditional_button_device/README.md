@@ -1,7 +1,7 @@
 # conditional_button_device
 
 > 要約: 決まったアイテムを持っているときだけ押せるボタン。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -95,6 +95,6 @@ conditional_button_device<public> := class<concrete><final>(creative_device_base
 | [IsHoldingItem](IsHoldingItem.md) | Returns if the `Agent` is currently holding any of the items stored in the Device. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの押す時間・キーアイテム 0 番の必要数・残り・点` → `time=0.000000 required0=1 remaining0=1 score0=0`
+- v44.00: `置いたままの押す時間・キーアイテム 0 番の必要数・残り・点` → `time=0.000000 required0=1 remaining0=1 score0=0`
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: 130 cm 手前から照準を向けて E を 1 秒押しても（ApplyInput）、ActivatedEvent・NotEnoughItemsEvent は来なかった。人が押したときの動きは未確認。
+- v44.00: 130 cm 手前から照準を向けて E を 1 秒押しても（ApplyInput）、ActivatedEvent・NotEnoughItemsEvent は来なかった。

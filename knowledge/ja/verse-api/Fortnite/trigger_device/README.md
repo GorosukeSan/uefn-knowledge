@@ -1,7 +1,7 @@
 # trigger_device
 
 > 要約: 他のリンクされたデバイスへイベントを中継するデバイス。`agent` が作動させると `TriggeredEvent` を発し、作動した `agent` を送る（いない場合は `false`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -27,6 +27,3 @@ trigger_device<public> := class<concrete><final>(trigger_base_device):
 | 関数 | digest の説明 |
 | --- | --- |
 | [Trigger](Trigger.md) | Triggers this device with `Agent` being passed as the `agent` that triggered the action. Use an `agent` reference when t |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

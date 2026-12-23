@@ -1,7 +1,7 @@
 # unique
 
 > Summary: `<unique>` on a class or interface lets `=` test for the same instance, and allows map keys.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -30,7 +30,7 @@ i := interface<unique>:
 - `agent`, `player`, `fort_character` and others have it. Use it to tell individuals apart (keys for per-player state, register and unregister). Data where equal values are interchangeable should be a struct.
 
 ## Observed behaviour
-- The same instance compares equal and a different instance with equal contents does not, also inside `comparable` variables and structs; `Find` and map keys work (Verified, v44.10).
+- The same instance compares equal and a different instance with equal contents does not, also inside `comparable` variables and structs; `Find` and map keys work (v44.10).
 
 ## Samples
 (type-checked, v44.10)

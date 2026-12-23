@@ -1,7 +1,7 @@
 # camera_body
 
 > 要約: 物理カメラのボディ（センサーの大きさとずれ mm・ISO・シャッター速度）。@experimental。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -40,9 +40,9 @@ camera_body<native><public> := class<computes>:
 | `ShutterSpeed` | `ShutterSpeed<native><public>:float = external {}` | Camera shutter speed, as the time in seconds the shutter stays open for each frame. Only affects exposure while the camera state's `PhysicalCameraWeight` is abo |
 
 ## 挙動のまとめ
-- 既定値: センサー 24 × 13.5 mm・オフセット (0, 0)・ISO 100・シャッター 0.016667 秒（1/60）（片側だけ確認（v44.00 実機））。
-- 全フィールドを指定して作り、`CloneCameraBody` した複製も同じ値（36 × 24、ISO 800、1/500 秒）（片側だけ確認（v44.00 実機））。
+- 既定値: センサー 24 × 13.5 mm・オフセット (0, 0)・ISO 100・シャッター 0.016667 秒（1/60）（v44.00）。
+- 全フィールドを指定して作り、`CloneCameraBody` した複製も同じ値（36 × 24、ISO 800、1/500 秒）（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `camera_body{} の既定値` → `sensor=24.000000x13.500000 offset=(0.000000,0.000000) iso=100.000000 shutter=0.016667`
-- 片側だけ確認（v44.00 実機）: `camera_body の全フィールドを指定して読む・CloneCameraBody` → `set=(36.000000x24.000000 off=1.500000,-2.000000 iso=800.000000 shutter=0.002000) clone=(36.000000x24.000000 iso=800.000000 shutter=0.002000)`
+- v44.00: `camera_body{} の既定値` → `sensor=24.000000x13.500000 offset=(0.000000,0.000000) iso=100.000000 shutter=0.016667`
+- v44.00: `camera_body の全フィールドを指定して読む・CloneCameraBody` → `set=(36.000000x24.000000 off=1.500000,-2.000000 iso=800.000000 shutter=0.002000) clone=(36.000000x24.000000 iso=800.000000 shutter=0.002000)`

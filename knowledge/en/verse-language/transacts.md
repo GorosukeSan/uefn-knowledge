@@ -1,7 +1,7 @@
 # transacts
 
 > Summary: The `<transacts>` effect specifier allows reading, writing and allocating state, and marks the function as rollback-capable (not no_rollback). It cannot be combined with `<computes>`, `<reads>`, `<writes>` or `<allocates>`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

@@ -1,7 +1,7 @@
 # basic_interactable_component
 
 > Summary: An interactable component with a composable feature set.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

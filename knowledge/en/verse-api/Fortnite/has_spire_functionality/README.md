@@ -1,7 +1,7 @@
 # has_spire_functionality
 
 > Summary: An interface for shared functionality between different spire devices
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

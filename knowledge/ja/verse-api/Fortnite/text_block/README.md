@@ -1,7 +1,7 @@
 # text_block
 
 > 要約: ユーザーにテキストを表示するテキストブロックウィジェット（`text_base` を継承）。影の向き・色・不透明度の初期値を指定するフィールドを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse

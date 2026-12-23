@@ -1,7 +1,7 @@
 # Easing.EaseInOut
 
 > Summary: Ease-in-out interpolation function. `EaseInOut` animations are similar to `Ease` but the start and end animation speed is symmetric.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse/Easing`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse/Easing`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ EaseInOut<native_callable><public>(Value:float)<reads>:float = external {}
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `EaseInOut(0.25), (0.5)` → `0.129162 0.500000`
+- v44.00: `EaseInOut(0.25), (0.5)` → `0.129162 0.500000`
 
 ## Specification
 - The difference from the result of `CubicBezier(0.42, 0.0, 0.58, 1.0)` is 0 (UEFN, in the editor).

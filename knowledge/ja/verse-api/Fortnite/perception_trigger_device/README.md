@@ -1,7 +1,7 @@
 # perception_trigger_device
 
 > 要約: `agent` とデバイスの間の視線に基づいて出力イベントを発火する、特殊な `trigger_base_device`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -51,6 +51,3 @@ perception_trigger_device<public> := class<concrete><final>(trigger_base_device)
 | [IsPerceived](IsPerceived.md) | Succeeds when `Agent` is registered to this checkpoint. |
 | [GetLookingAtDeviceAgents](GetLookingAtDeviceAgents.md) | Returns an array of agents that are currently of the class defined by this device. |
 | [IsLookingAtDevice](IsLookingAtDevice.md) | Succeeds when `Agent` is registered to this checkpoint. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

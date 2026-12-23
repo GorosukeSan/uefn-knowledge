@@ -1,7 +1,7 @@
 # SpatialMath.MakeComponentWiseDeltaRotation
 
 > Summary: Makes a new `rotation` from the component wise subtraction of the Euler angle components in `RotationA` by the Euler angle components in `RotationB` and ensures the returned value is normalized.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -14,10 +14,10 @@ MakeComponentWiseDeltaRotation<native><public>(RotationA:(/UnrealEngine.com/Temp
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Specification
-- Partially verified (v43.12 editor record): (100,10,0) - (30,5,0) → (70,5,0).
+- v43.12: (100,10,0) - (30,5,0) → (70,5,0).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(100,10,0) - (30,5,0)` → `delta=(70.000000,5.000000,0.000000)`
+- v44.00: `(100,10,0) - (30,5,0)` → `delta=(70.000000,5.000000,0.000000)`
 
 ## Notes
 - To get "the rotation that brings A onto B", use [MakeShortestRotationBetween](MakeShortestRotationBetween.md); for just the angle difference, use [AngularDistance](AngularDistance.md).

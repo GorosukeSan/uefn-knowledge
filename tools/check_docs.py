@@ -27,21 +27,21 @@ LANGS = ("ja", "en")
 
 # Japanese pages use everyday headings chosen per page; only the closing sections are fixed (CONVENTIONS.ja.md)
 HEAD = {
-    "ja": {"summary": r"^> 要約: \S", "applies": r"^> 対象: UEFN v\d+\.\d+[^／\n]*／ ?確かさ: \S",
+    "ja": {"summary": r"^> 要約: \S", "applies": r"^> 対象: UEFN v\d+\.\d+",
            "sections": ["## 関連"]},
-    "en": {"summary": r"^> Summary: \S", "applies": r"^> Applies to: UEFN v\d+\.\d+[^|\n]* \| Confidence: \S",
+    "en": {"summary": r"^> Summary: \S", "applies": r"^> Applies to: UEFN v\d+\.\d+",
            "sections": ["## Problem / Background", "## Solution"]},
 }
 # verse-language/ (one language item per page) and ue6/ (UE6 development branch) have their own page shapes
 AREA_HEAD = {
     "verse-language": {"ja": {"applies": HEAD["ja"]["applies"], "sections": ["## 関連"]},
                        "en": {"applies": HEAD["en"]["applies"], "sections": ["## Samples"]}},
-    "ue6": {"ja": {"applies": r"^> 対象: UE6 開発版（main、\d{4}-\d\d） ?／ ?確かさ: \S", "sections": ["## 関連"]},
-            "en": {"applies": r"^> Applies to: UE6 development branch \(main, \d{4}-\d\d\) \| Confidence: \S", "sections": ["## What it does"]}},
-    "extra": {"ja": {"applies": r"^> 対象: \S.* ／ 確かさ: \S", "sections": []},
-              "en": {"applies": r"^> Applies to: \S.* \| Confidence: \S", "sections": []}},
+    "ue6": {"ja": {"applies": r"^> 対象: UE6 開発版（main、\d{4}-\d\d）", "sections": ["## 関連"]},
+            "en": {"applies": r"^> Applies to: UE6 development branch \(main, \d{4}-\d\d\)", "sections": ["## What it does"]}},
+    "extra": {"ja": {"applies": r"^> 対象: \S", "sections": []},
+              "en": {"applies": r"^> Applies to: \S", "sections": []}},
 }
-OPTIONAL_ORDER = {"ja": ["## 確認したこと", "## 関連"],
+OPTIONAL_ORDER = {"ja": ["## 関連"],
                   "en": ["## Problem / Background", "## Solution", "## Anti-patterns", "## Related"]}
 FORBIDDEN = {
     "local path": re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\]|[\\]Users[\\]"),
@@ -51,6 +51,9 @@ FORBIDDEN = {
     "dropped section": re.compile(r"^## (変更履歴|出典|Change ?log|Sources?)\s*$", re.M | re.I),
     "old marker": re.compile(r"⚠"),
 }
+# The site states facts and carries no confidence markers (CONVENTIONS.md). Checked outside code.
+MARKER = re.compile(r"／ ?確かさ[:：]|\| Confidence:|^## 確認したこと|確認済み（|片側だけ確認|（未検証[）・、]|・未検証）"
+                    r"|\bPartially verified\b|\((?:Unv|V|v|unv)erified\b|\bBuild-verified\b|\bStandalone-verified\b", re.M)
 API_SECTION = {"ja": "## 宣言", "en": "## Declaration"}
 CJK = re.compile(r"[぀-ヿ㐀-鿿！-｠]")
 LINK = re.compile(r"\]\(([^)\s#]+)(#[^)]*)?\)")
@@ -85,7 +88,7 @@ def check() -> tuple[list[str], list[str]]:
                 if not re.search(spec["summary"], text, re.M):
                     errors.append(f"{where}: missing summary line")
                 if not re.search(spec["applies"], text, re.M):
-                    errors.append(f"{where}: missing or malformed 'applies to / confidence' line")
+                    errors.append(f"{where}: missing or malformed 'applies to' line")
                 if API_SECTION[lang] not in text and p.name != "README.md":  # module READMEs list members only
                     errors.append(f"{where}: missing section '{API_SECTION[lang]}'")
             elif topic:
@@ -93,7 +96,7 @@ def check() -> tuple[list[str], list[str]]:
                 if not re.search(spec["summary"], text, re.M):
                     errors.append(f"{where}: missing summary line")
                 if not re.search(spec["applies"], text, re.M):
-                    errors.append(f"{where}: missing or malformed 'applies to / confidence' line")
+                    errors.append(f"{where}: missing or malformed 'applies to' line")
                 heads = re.findall(r"^## .+$", text, re.M)
                 for s in spec["sections"]:
                     # a heading may carry a note in brackets, e.g. "## 解決策（全方式共通）"
@@ -109,6 +112,8 @@ def check() -> tuple[list[str], list[str]]:
                     line = text.count("\n", 0, m.start()) + 1
                     errors.append(f"{where}:{line}: {name}: {m.group(0)!r}")
             prose = strip_code(text)
+            for m in MARKER.finditer(prose):
+                errors.append(f"{where}: confidence marker: {m.group(0)!r}")
             if lang == "en":
                 for m in CJK.finditer(prose):
                     line = text.count("\n", 0, text.find(m.group(0))) + 1

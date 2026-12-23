@@ -1,7 +1,7 @@
 # stasis_args
 
 > 要約: `fort_character.PutInStasis` に渡すパラメータの構造体。ステイシス中に旋回・落下・エモートを許可するかを指定する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse

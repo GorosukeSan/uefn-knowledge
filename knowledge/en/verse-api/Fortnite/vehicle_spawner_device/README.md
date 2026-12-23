@@ -1,7 +1,7 @@
 # vehicle_spawner_device
 
 > Summary: Base class for various specialized vehicle spawners which allow specific vehicle types to be spawned and configured with specialized options.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -68,9 +68,6 @@ vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device
 | [AssignDriver](AssignDriver.md) | Sets `agent` as the vehicle's driver. |
 | [DestroyVehicle](DestroyVehicle.md) | Destroys the vehicle if it exists. |
 | [RespawnVehicle](RespawnVehicle.md) | Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

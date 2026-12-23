@@ -1,7 +1,7 @@
 # timer.Stop
 
 > Summary: Pause, and reset to the initial state. Passes the `Explicit` reason to the `StopEvent`. Does nothing if `not IsPlaying`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ Stop<override>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Stop before Play → Play 0.2 seconds → Stop (seconds, state, and the reason for StopEvent)` → `stopBeforePlay=[] afterStop seconds=0.000000 playing=false paused=false stops=[Explicit]`
+- v44.00: `Stop before Play → Play 0.2 seconds → Stop (seconds, state, and the reason for StopEvent)` → `stopBeforePlay=[] afterStop seconds=0.000000 playing=false paused=false stops=[Explicit]`
 
 ## Example
 ```verse

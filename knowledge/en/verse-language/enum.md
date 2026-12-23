@@ -1,7 +1,7 @@
 # enum
 
 > Summary: An `enum` is a type whose value is one of a list of names, written `type.Name`. Exhaustiveness in `case` differs between closed (default) enums and `enum<open>`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,7 +25,7 @@ event_kind := enum<open>{Start, Stop}     # values can be added after publishing
 - An enumerator that clashes with a reserved or outer name can be qualified: `enum{(direction:)Start, B}`.
 
 ## Observed behaviour
-- `Verified` (v44.10): case on enum values, enums as map keys, `Find`.
+- v44.10: case on enum values, enums as map keys, `Find`.
 
 ## Samples
 (type-checked, v44.10)

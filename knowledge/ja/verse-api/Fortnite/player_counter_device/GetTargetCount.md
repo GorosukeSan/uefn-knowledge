@@ -1,7 +1,7 @@
 # player_counter_device.GetTargetCount
 
 > 要約: 目標人数を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetTargetCount<public>()<transacts>:int = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの GetTargetCount` → `2`
+- v44.00: `置いたままの GetTargetCount` → `2`
 <!-- CHK:BEGIN -->
 
 ## 例

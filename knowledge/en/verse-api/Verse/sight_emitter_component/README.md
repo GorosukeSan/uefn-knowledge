@@ -1,7 +1,7 @@
 # sight_emitter_component
 
 > Summary: Marks an entity as something that can be seen.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # teleporter_device.ResetLinkToTarget
 
 > Summary: Resets the currently selected destination teleporter, and selects an eligible destination. If the target is a *Teleporter Group*, this may be another randomly chosen `teleporter_device` from that group.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ResetLinkToTarget<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
+- v44.00: `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

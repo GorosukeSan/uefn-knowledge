@@ -1,7 +1,7 @@
 # Verse.MakeClassifiableSubset
 
 > Summary: Constructs a `classifiable_subset` containing the `InElements`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ MakeClassifiableSubset<native><public>(InElements:[]t where t:type)<converges>:c
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Build from two instances of a, and Contains[a] / [b] / [base]` → `a=ok b=fail base=ok`
+- v44.00: `Build from two instances of a, and Contains[a] / [b] / [base]` → `a=ok b=fail base=ok`
 
 ## Example
 ```verse

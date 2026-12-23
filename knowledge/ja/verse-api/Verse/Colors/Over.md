@@ -1,7 +1,7 @@
 # Colors.Over
 
 > 要約: アルファ合成（CA1 を CA2 の上に重ねる）。結果のアルファが 0 なら失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Colors`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Colors`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ Over<public>(CA1:color_alpha, CA2:color_alpha)<decides><reads>:color_alpha = ext
 - `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `半透明の赤を青の上に Over / 透明同士` → `redOverBlue=(0.500000,0.000000,0.500000,1.000000) clear=fail`
+- v44.00: `半透明の赤を青の上に Over / 透明同士` → `redOverBlue=(0.500000,0.000000,0.500000,1.000000) clear=fail`
 
 ## 例
 ```verse

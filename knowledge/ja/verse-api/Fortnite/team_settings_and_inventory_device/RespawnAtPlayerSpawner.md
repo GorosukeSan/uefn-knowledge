@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.RespawnAtPlayerSpawner
 
 > 要約: 条件（チーム一致、優先度、敵との距離など）に最も合う `player_spawner_device` から `Player` をスポーンさせる。生存中のプレイヤーに対する挙動は *Should Respawn Alive Players* 設定に従う。`SpawnerGroup` でスポナーを指定するオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,9 +20,6 @@ RespawnAtPlayerSpawner<public>(Player:player, SpawnerGroup:[]player_spawner_devi
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - 有効なスポナーが見つからない場合は、スカイダイブでリスポーンする。

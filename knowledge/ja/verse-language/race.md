@@ -1,7 +1,7 @@
 # race
 
 > 要約: 何秒か待っても終わらなければ打ち切りたい、先に起きたほうで進めたい、というときの`race`を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 確認済み
+> 対象: UEFN v44.00
 
 ## 時間の上限を付ける
 （型チェック済み・v44.00）
@@ -31,6 +31,8 @@ WithTimeout(Seconds:float)<suspends>:?int =
 
 後片付けは`defer`に書きます。勝った腕の分が先に走り、続いて負けた腕の分が後に書いたものから（LIFOの順で）走ります。すべて、raceの後の文より前に終わります。deferの中では`<suspends>`の関数を呼べません（[defer](defer.md)）。
 
+Verse VMを使わないセッションでは、負けた腕が、`defer`と同じ関数に書いた別の`race`・`sync`・`rush`で待っていた場合、その`defer`は実行されません（v44.10）。
+
 ただし、腕の中で`spawn`したタスクは、腕が負けても止まりません（[spawn](spawn.md)）。一方、腕の中の[branch](branch.md)は止まります。
 
 ## 同時に終わったとき
@@ -52,12 +54,6 @@ WithTimeout(Seconds:float)<suspends>:?int =
 | 腕の中の`break`（外側にloop） | V3581 |
 
 腕で`return`すると、他の腕はキャンセルされて関数を抜けます。ループを抜けたい場合は、raceの結果を見てから`break`してください。
-
-## 確認したこと
-UEFNのセッション（v44.00、VerseVM）でも、単体の実行環境と同じ結果でした。
-- 確認済み: deferは、勝った腕の分が先で、負けた腕は後に書いたものから走ること。
-- 確認済み: 同時に終わると、先に書いた腕が勝つこと。
-- 確認済み: 先頭の腕が待たずに終わると、後の腕は始まらないこと。
 
 ## 関連
 - [sync](sync.md) / [rush](rush.md) / [branch](branch.md) / [suspends](suspends.md)

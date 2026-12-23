@@ -1,7 +1,7 @@
 # map_controller_device.SetCaptureBoxSize
 
 > 要約: *Capture Box Size*（メートル）を設定する。マップのキャプチャ画像と起動トリガーの両方に使う領域の縦横の長さ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ SetCaptureBoxSize<public>(Size:float):void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `（置いた装置で取り直し）GetCaptureBoxSize → Set(5000)・(-10)・(0) → 読み返し → 戻す → Activate(P) → Deactivate(P) → Disable → Enable` → `default=51.200000 set5000=2500.000000 setNeg=25.000000 set0=25.000000`
+- v44.00: `（置いた装置で取り直し）GetCaptureBoxSize → Set(5000)・(-10)・(0) → 読み返し → 戻す → Activate(P) → Deactivate(P) → Disable → Enable` → `default=51.200000 set5000=2500.000000 setNeg=25.000000 set0=25.000000`
 
 ## 注意点
 - 値は`25.0`から`2500.0`メートルの範囲に収められる。

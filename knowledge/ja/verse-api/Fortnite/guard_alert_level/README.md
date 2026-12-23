@@ -1,7 +1,7 @@
 # guard_alert_level
 
 > 要約: Fortnite ガードの警戒レベルを表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

@@ -1,9 +1,9 @@
 # UEFN から見た UE6 の Scene Graph の違いと注意点
 
 > 要約: UE6の宣言を読んでUEFNのコードに生かしたい、またはUEFNのコードをUE6へ持っていきたい人向けです。UE6の宣言にあっても、UEFNで使えるとは限りません。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
-型の名前と継承は、UEFNと同じ系統です。ただし、使えるかどうかは`@available`（アップロード時の版）と、クラスの`epic_internal` / `experimental`で決まります。このページでは、UEFN側の挙動は確かめていません。
+型の名前と継承は、UEFNと同じ系統です。ただし、使えるかどうかは`@available`（アップロード時の版）と、クラスの`epic_internal` / `experimental`で決まります。このページの内容は、UE6の宣言とソースを読んだものです。
 
 ## 新しいAPIを使う前に確認すること
 
@@ -42,7 +42,7 @@ v44.00以降の条件では、entity自身がoriginです。従来の`entity_ori
 
 ## UEFNで使える前提にしないもの
 
-衝突の物理イベント、`physics_component`、`capsule_mesh_component`、乗り物系のコンポーネント、追加のTickフェーズは、実験的またはepic_internalです。ちなみに、`@available`で弾かれたときに出るエラー文は未確認です。
+衝突の物理イベント、`physics_component`、`capsule_mesh_component`、乗り物系のコンポーネント、追加のTickフェーズは、実験的またはepic_internalです。
 
 ## 関連
 

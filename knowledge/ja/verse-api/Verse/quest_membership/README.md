@@ -1,7 +1,7 @@
 # quest_membership
 
 > 要約: クエストと参加者を参加情報とともに結び付ける記録クラス。`Quest`・`Participant`・`Info` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SpawnLastChosenMod
 
 > 要約: 最後に選ばれた MOD の箱を出す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SpawnLastChosenMod<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SpawnModBoxByIndex(2) → DespawnBox → SpawnLastChosenMod` → `spawnedEvents=1 eventIndex=-1 spawned=true`
+- v44.00: `SpawnModBoxByIndex(2) → DespawnBox → SpawnLastChosenMod` → `spawnedEvents=1 eventIndex=-1 spawned=true`
 <!-- CHK:BEGIN -->
 
 ## 例

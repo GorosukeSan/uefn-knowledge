@@ -1,7 +1,7 @@
 # 当たった相手が誰かをhandleから調べる
 
 > 要約: FindOverlapHitsやFindSweepHitsの結果から、当たった相手のentityやメッシュ、それがどのプレイヤーかを取り出したい場合のまとめです。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（実機で確かめたのはv43.12とv44.00のプレイセッション、1人）。サンプルコードは型チェックまでで、UEFNでは動かしていません
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -63,7 +63,7 @@ entity_handle                          … GetEntity[]
 `overlap_hit`と`sweep_hit`は、`SourceMeshHandle`（自分側）と`TargetMeshHandle`（相手側）を持っています。
 
 ### 何が取れるか
-| 状況 | SourceMeshHandle | TargetMeshHandle |
+| 状況（v43.12のセッション、1人） | SourceMeshHandle | TargetMeshHandle |
 |---|---|---|
 | entity同士（`FindOverlapHits()` / `FindSweepHits(D)`） | 自分のメッシュと自分 | 相手のメッシュと相手 |
 | 球などの形を渡した場合 | `GetComponent[]`は失敗します | 相手による |
@@ -73,7 +73,7 @@ entity_handle                          … GetEntity[]
 形を渡したOverlapでは、`SourceMeshHandle.GetEntity[]`はsimulation entityを返しました。呼んだentityではありません。
 
 ### プレイヤーに当たったとき
-プレイヤー1人につき、返るhandleは1つです。頭や胴のような部位や、衣装ごとには分かれません。当たる形は半径約32cm、中心から上下約75cmのカプセル1つ分とみなせます。
+v44.00のセッションで1人のプレイヤーに当てると、返るhandleは1つです。頭や胴のような部位や、衣装ごとには分かれません。当たる形は半径約32cm、中心から上下約75cmのカプセル1つ分でした。当たった位置から計算した大きさです。
 
 手に持ったアイテムは、アイテムのentityと`mesh_component`を持つ別のhandleになります。
 
@@ -120,13 +120,7 @@ forward_probe_component<public> := class<final_super>(component):
 ## 気をつけること
 - 相手の`Queryable`がfalseだったり、`Disable()`中だったりすると当たりません。`Collidable`がfalseでも当たります。
 - 子entityのメッシュは、親から呼んだ当たり判定の自分側には使われません。メッシュのない親から呼んでも0件でした。
-- `touch_detector_component`（`@experimental`）も`collision_hit`でhandleをくれます。ただ、キャラクターを乗せたり隣に置いたりしてもイベントは来ませんでした（v43.12）。理由はまだ分かっていません。
-
-## 確認したこと
-- 片側だけ確認（v43.12、1人）: 「何が取れるか」の表、handleの型と制限、当たらない条件、touchのイベントが来なかったこと。
-- 片側だけ確認（v44.00、1人）: プレイヤーに当たったときのhandleの数と中身、カプセルの大きさ（当たった位置からの計算）。
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: サンプルを組み立てた形のままでの動き、2人以上、しゃがみやエモート中の当たりの形。
+- `touch_detector_component`（`@experimental`）も`collision_hit`でhandleをくれます。ただ、v43.12でキャラクターを乗せたり隣に置いたりしても、イベントは来ませんでした。公式ドキュメントでは、プレイヤーとNPCのキャラクターはScene Graphの衝突イベントを出さないとされています（[PerceptionApi](PerceptionApi.md)の6）。
 
 ## 関連
 - [MeshCollision](MeshCollision.md)

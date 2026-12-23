@@ -1,7 +1,7 @@
 # button_quiet
 
 > Summary: Text button with quiet styling applied.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse

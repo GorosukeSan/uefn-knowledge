@@ -1,7 +1,7 @@
 # progress_objective
 
 > Summary: Tracks numeric progress toward a required threshold; complete when `Progress >= RequiredProgress`. A commanded `Complete()` succeeds at any progress and does not advance it.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

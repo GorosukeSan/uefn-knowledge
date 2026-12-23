@@ -1,7 +1,7 @@
 # spatial_sense_detector.RegisterDetector
 
 > Summary: Enrolls this detector in the perception system so it can perceive emitters. Fails if the implementer is not a `component`, or is already enrolled. Cancel the returned cancelable to unenroll.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ RegisterDetector<final><public>()<transacts><decides>:cancelable = external {}
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RegisterDetector[] with a hearing detector attached in the scene → Cancel the returned cancelable and again` → `afterAdd=ok afterCancelOwn=ok`
+- v44.00: `RegisterDetector[] with a hearing detector attached in the scene → Cancel the returned cancelable and again` → `afterAdd=ok afterCancelOwn=ok`
 
 ## Specification
 - In the editor: `RegisterDetector[]` succeeds on a hearing detector attached to the scene, and registering again after doing `Cancel` on the returned `cancelable` also succeeds (`afterAdd=ok afterCancelOwn=ok`).

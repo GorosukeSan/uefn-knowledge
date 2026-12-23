@@ -1,7 +1,7 @@
 # Marketplace.ConsumeEntitlement
 
 > 要約: `Player`の`entitlement_type`の権利を`Count`個消費する。完了まで待機し（`<suspends>`）、結果を`logic`で返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 宣言
 ```verse

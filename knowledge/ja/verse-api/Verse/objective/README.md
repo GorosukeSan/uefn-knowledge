@@ -1,7 +1,7 @@
 # objective
 
 > 要約: `Inactive`・`Active`・`Complete` のライフサイクルを持つ追跡可能な作業単位。状態 `State` と完了・進捗・有効化・無効化のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

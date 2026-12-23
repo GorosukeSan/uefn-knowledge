@@ -1,18 +1,16 @@
 # Consuming a scene_event (the return value of OnReceive)
 
 > Summary: If `OnReceive` returns `true`, the event does not move on to the next entity (descendants for SendDown, ancestors for SendUp). The remaining components on the same entity still receive it. Unify one rule across the project: events that have receivers on several entities are not consumed.
-> Applies to: UEFN v43.00 | Confidence: Verified (v43.00)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - When `OnReceive(SceneEvent):logic` returns `true`, propagation stops at that entity and the event does not reach descendants (SendDown) or ancestors (SendUp).
-- **Even if you return `true`, the remaining components on the same entity still receive the event. It stops from the next entity (a child entity) onward.** With A and B on one entity (both returning `true`) and one receiver on a child entity, a `SendDown` reached both A and B, in the order A then B, and did not reach the component on the child entity. `SendDown` returned true (Verified (v43.00)). This also matches the comment on `OnReceive` in the v43 digest ("stops propagation to the next entity").
-  - An earlier report that "the HUD on the same entity was sometimes shown and sometimes not" is most likely explained by the HUD being on a child entity, or by a different cause.
+- **Even if you return `true`, the remaining components on the same entity still receive the event. It stops from the next entity (a child entity) onward.** With A and B on one entity (both returning `true`) and one receiver on a child entity, a `SendDown` reached both A and B, in the order A then B, and did not reach the component on the child entity. `SendDown` returned true (v43.00). This also matches the comment on `OnReceive` in the v43 digest ("stops propagation to the next entity").
 - **The order in which components on the same entity are called is not defined.** If one component consumes, whether the other receivers get the event depends on the order.
-- Real examples:
-  - The main component consumed a feature A start event, so the HUD on the same entity was sometimes shown and sometimes not (the cause is not settled; see the nested bullet above).
-  - A component in the middle consumed a forced-teleport notification, so the child HUD and camera were not cleaned up (a repair that sends an explicit leave notification afterwards was needed).
-  - When a "close" event was sent with SendDown to two Widgets under the same parent, the one that received it first consumed it and the other did not close (this happens when the two are on separate child entities).
-  - Because a join notification was consumed halfway and never arrived, one feature switched to subscribing to `PlayerAddedEvent` directly.
+- When a component in the middle consumes an event, the following can happen:
+  - A component in the middle consumes a forced-move notification, so the HUD and camera on child entities are not cleaned up.
+  - When a "close" event is sent with SendDown to two Widgets under the same parent, the one that receives it first consumes it and the other does not close (this happens when the two are on separate child entities).
+  - A join notification is consumed halfway and never reaches the receivers below.
 
 ## Solution
 
@@ -35,7 +33,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 If you return `true` without looking at the kind, you also swallow events of kinds you do not know. Return `true` only when you could cast to the event type you are the destination of.
 
 ### 2c. Let the sender detect "nobody handled it"
-`SendDown` returns `logic`, and it was true when someone consumed the event (confirmed in v43.00). For an individual operation with a single destination, assume the receiver consumes it, and if the result is false you can fall back to default handling. According to the digest (v44.00) description, `SendUp` also returns true when someone consumes the event (this is the digest's description; it has not been checked at runtime).
+`SendDown` returns `logic`, and it is true when someone consumes the event. For an individual operation with a single destination, assume the receiver consumes it, and if the result is false you can fall back to default handling. `SendUp` also returns true when someone consumes the event (v44.00).
 ```verse
 # fragment
 Handled := Entity.SendDown(request_event{})

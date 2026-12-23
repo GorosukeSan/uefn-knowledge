@@ -1,7 +1,7 @@
 # Temporary.SortBy
 
 > Summary: Stably sort `Array` using `Less` where `Less` succeeding indicates `Left` should precede `Right`
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SortBy<native><public>((Array:[]t, Less:type {_(:t, :t)<computes><decides>:void}
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SortBy({3,1,2,1}, A < B)` → `[1,1,2,3]`
+- v44.00: `SortBy({3,1,2,1}, A < B)` → `[1,1,2,3]`
 
 ## Example
 ```verse

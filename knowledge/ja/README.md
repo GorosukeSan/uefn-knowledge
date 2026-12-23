@@ -4,8 +4,8 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 
 ## 読み方
 1. 下の「作業別の入口」か、カテゴリの `_Index.md` からページを選ぶ。
-2. ページ冒頭の `要約` と `対象`（確かめた UEFN の版）・`確かさ` を読む。使っている UEFN がそれより新しければ、API の名前と宣言を手元の digest で確かめる。
-3. 本文の印（`確認済み`・`未検証`・`要確認` など）の意味は [CONVENTIONS.ja.md](../../CONVENTIONS.ja.md)。
+2. ページ冒頭の `要約` と `対象`（確かめた UEFN の版）を読む。使っている UEFN がそれより新しければ、API の名前と宣言を手元の digest で確かめる。
+3. ページの書き方の決まりは [CONVENTIONS.ja.md](../../CONVENTIONS.ja.md)。
 
 ## 作業別の入口
 | 作業・症状 | 最初に読む |
@@ -20,9 +20,7 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | 公開済みの島のコードを変える | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
 | 古い版のコードを新しい UEFN に移す | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
 | entity / component の組み方を決める | [ComponentLifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [OneComponentPerBasePerEntity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [SceneEventRouting](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
-| 1 つの API の宣言・失敗するか・実機での挙動を確かめる | [Verse の文法](verse-language/_Index.md) | 型・構文・指定子を 1 つずつ（書き方、決まり、サンプル、よくある間違い） | 公開 |
-| [UE6: Scene Graph](ue6/SceneGraph/_Index.md)・[UEFN と共通の機能](ue6/Features/_Index.md)・[プラグイン](ue6/Plugins/_Index.md) | UE6 開発版の使い方と仕組み（UEFN で同じになるとは限らない） | 公開 |
-| [Verse API リファレンス](verse-api/README.md) |
+| 1 つの API の宣言・失敗するか・実機での挙動を確かめる | [Verse API リファレンス](verse-api/README.md) |
 
 ## カテゴリ
 | カテゴリ | 内容 | 状態 |
@@ -34,3 +32,5 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | [05 ツール・AI との協働](uefn/05_Tooling_AIWorkflow/_Index.md) | UEFN の MCP・Python、PCG、ビルドと保存の安全手順 | 公開 |
 | [06 サンプル集](uefn/06_Samples/_Index.md) | コピーして 1 ファイルとして使える Verse | 公開 |
 | [Verse API リファレンス](verse-api/README.md) | 型・関数ごとの宣言、宣言から分かる性質、実機での挙動 | 公開 |
+| [Verse の文法](verse-language/_Index.md) | 型・構文・指定子を 1 つずつ（書き方、決まり、サンプル、よくある間違い） | 公開 |
+| [UE6: Scene Graph](ue6/SceneGraph/_Index.md)・[UEFN と共通の機能](ue6/Features/_Index.md)・[プラグイン](ue6/Plugins/_Index.md) | UE6 開発版の使い方と仕組み（UEFN で同じになるとは限らない） | 公開 |

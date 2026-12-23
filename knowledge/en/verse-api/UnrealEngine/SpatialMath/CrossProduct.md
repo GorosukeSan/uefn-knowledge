@@ -1,7 +1,7 @@
 # SpatialMath.CrossProduct
 
 > Summary: Returns the cross product of `V1` and `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -14,10 +14,10 @@
 
 ## Specification
 - The axes follow UE: X = forward, Y = right, Z = up (left-handed), so `X × Y = Z` is "forward × right = up".
-- Partially verified (v43.12, in the editor): X×Y=(0,0,1), Y×X=(0,0,-1), X×X=0.
+- v43.12: X×Y=(0,0,1), Y×X=(0,0,-1), X×X=0.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `X×Y / Y×X / X×X` → `XxY=(X=0.000000,Y=0.000000,Z=1.000000) YxX=(X=0.000000,Y=0.000000,Z=-1.000000) XxX=(X=0.000000,Y=0.000000,Z=0.000000)`
+- v44.00: `X×Y / Y×X / X×X` → `XxY=(X=0.000000,Y=0.000000,Z=1.000000) YxX=(X=0.000000,Y=0.000000,Z=-1.000000) XxX=(X=0.000000,Y=0.000000,Z=0.000000)`
 
 ## Notes
 - `FromVector3(CrossProduct(A, B))` gives the same result as [CrossProductLeftHanded](../../Verse/SpatialMath/CrossProductLeftHanded.md)`(FromVector3(A), FromVector3(B))` of `/Verse.org/SpatialMath` (matches the in-editor record).

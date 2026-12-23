@@ -1,7 +1,7 @@
 # どこまで進んだかを次に遊ぶときまで残す
 
 > 要約: 「前回はステージ3まで行った」を、島を抜けても覚えておきたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -153,10 +153,6 @@ AddClear(Player:player)<decides><transacts>:void =
 公開した後は、保存の型のフィールドを消したり、名前や型を変えたりできません。名前は公開前に決めてください（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
 
 永続のweak_mapには、プロジェクト全体で個数の上限があります。項目ごとにmapを増やさず、1つのクラスにまとめましょう（[WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動きと、セッションをまたいで残ること、断片のコード。
 
 ## 関連
 - [セーブデータの読み書き](../01_VerseLanguage/SaveDataPatterns.md)

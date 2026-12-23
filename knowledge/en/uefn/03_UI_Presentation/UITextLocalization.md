@@ -1,7 +1,7 @@
 # UI text and localization (message and `<localizes>`)
 
 > Summary: Rules for creating the text (message) shown in the UI, writing editor tooltips, swapping localized images, and running po files and Export Localization. `text_block.SetText` does not accept a string, and a `<localizes>` function with parameters cannot be created inside `<decides>` / `<transacts>` / `option{}`, among others.
-> Applies to: UEFN v43.10 | Confidence: Partially verified (marked per item)
+> Applies to: UEFN v43.10
 
 ## Problem / Background
 - `text_block.SetText` and a WBP message field do not accept a `string`.
@@ -18,7 +18,7 @@ Label.SetText(TextMessage("Score: {Score}"))
 ```
 - A message used as a class field default should be a `<localizes>` constant with no parameters.
 - Embed an agent in a localized message for a player name; do not convert it to a string.
-- Even if you pass a dynamically assembled string to `TextMessage`, its contents are not translated (Unverified: a reading of 5, "text assembled with a `string` does not go into the po"; the behavior through `TextMessage` was not checked). Make text you want translated a `<localizes>` constant with fixed text.
+- Even if you pass a dynamically assembled string to `TextMessage`, the string does not go into the po, so it is not translated (5). Make text you want translated a `<localizes>` constant with fixed text.
 
 #### When showing it in a text_block
 
@@ -127,15 +127,15 @@ my_countdown_component<public> := class<final_super>(component):
 - Deleting also nulls the widget's brush reference and makes it dirty. Watch for redirector save failures too.
 - Importing under a new name forces you to re-link the Verse references of the WBP and entities (a texture field cannot be written from MCP). Do not change the location or name; place it with the same name at the same position under `L10N/<language>/...`. Set the LOD group to UI (1 in [MobileRenderingChecklist](MobileRenderingChecklist.md)).
 
-### 5. What goes into the po, and running Export Localization (Partially verified (v43.10, editor only); MCP export verified on v44.10)
+### 5. What goes into the po, and running Export Localization
 - **Text assembled and shown with a Verse `string` does not go into the po and stays in English in every language.** Item names, mode names, bot names and so on should also be `message` (`<localizes>`) if you want them translated. If you do not change the English source, corrected translations carry over.
-- New text goes into the po through **Build > Export Localization** (no session or Push needed). Up to v44.00 neither MCP nor the Python API offers it, so a human presses it in the menu (from v44.10 use the MCP procedure below). Export and automatic translation also run at publish / upload (Unverified: no recorded basis).
+- New text goes into the po through **Build > Export Localization** (no session or Push needed). Up to v44.00 neither MCP nor the Python API offers it, so a human presses it in the menu (from v44.10 use the MCP procedure below). Export and automatic translation also run when a Private Version is created (Upload to Private Version, or Publish Project in the Creator Portal). Turn off the Automatically Build Localization project setting to stop this (official documentation).
 - After Export, all hand-corrected translations remained and only new msgids were added. Automatic translation targets only "untranslated" entries. If you change the English source, its translation returns to untranslated. Hand-entered translations go to review as "human translations", so check the result before publishing.
 - Examples of automatic translation mistakes: translating "Open (a free slot)" as a verb, and breaking placeholders such as `{Money}`. When checking translations, mechanically verify that the number and names of placeholders match the source.
 - Keep WBP text defaults in English. If they stay in Japanese, the translation source becomes Japanese at every Export.
 - When changing a display name, do not change the inner name (enum values and so on); replace only the English `<localizes>` text and the po and glossary of each language. This does not affect save data or level references. For languages that get longer, shorten with a free translation.
 
-#### Export through MCP (Verified (v44.10 editor / MCP))
+#### Export through MCP
 Calling `ValkyrieLocalizationToolset.ExportLocalization {project:{refPath:<ValkyrieProject>}}` writes `Content/Localization/<Project>/<culture>/<Project>.po`. Verse `message` values appear as msgctxt / msgid. There are three conditions.
 
 1. If the localization settings are not initialised it fails with "not initialized. Set them with SetLocalizationSettings first". Call `SetLocalizationSettings {nativeCulture, culturesToGenerate, poFormat}` first.

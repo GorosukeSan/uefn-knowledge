@@ -1,7 +1,7 @@
 # item_granter_device.GetItemGrantCountAtIndex
 
 > 要約: 指定した`Index`のアイテムについて、付与される個数を返す。`Index`が無効なら0を返す。*Cycle Behavior*が*Stop*なら`Index`は範囲内に収められ、*Wrap*なら剰余で折り返される。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@ GetItemGrantCountAtIndex<public>(Index:int)<transacts>:int = external {}
 - `<transacts>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetItemGrantCountAtIndex(0〜3 / -1)` → `[0..3]=3,3,3,3 -1=3`
+- v44.00: `GetItemGrantCountAtIndex(0〜3 / -1)` → `[0..3]=3,3,3,3 -1=3`
 
 ## 例
 ```verse

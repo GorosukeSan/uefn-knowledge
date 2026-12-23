@@ -1,7 +1,7 @@
 # offer_interactable_component
 
 > 要約: `interactable_component` を継承するオファー用のインタラクション。成功イベントのハンドル `SucceededEventHandle` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # hud_message_device.SetText
 
 > Summary: Sets the *Message* to be displayed when the HUD message is activated. `Text` is clamped to 150 characters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetText<public>(Text:message):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetText → Show(player) → 0.5 seconds → Hide → ClearAllMessages` → `no error`
+- v44.00: `SetText → Show(player) → 0.5 seconds → Hide → ClearAllMessages` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Notes

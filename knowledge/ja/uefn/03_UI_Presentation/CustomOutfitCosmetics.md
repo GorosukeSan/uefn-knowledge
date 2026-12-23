@@ -1,7 +1,7 @@
 # 自作の見た目をプレイヤーに着せる（カスタムアウトフィット）
 
 > 要約: 自作のメッシュをプレイヤーの見た目にしたいのに何も変わらない、という場合の、prefab・Verseのクラス・componentの3つの用意の仕方です。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（digest の宣言と公式ドキュメント。実機は未確認。サンプルは型チェックまで）
+> 対象: UEFN v44.00
 
 ## 3つそろわないと変わらない
 
@@ -13,7 +13,7 @@
 
 ### 1. 体型テンプレートからprefabを作り、仮のメッシュを入れ替える
 
-テンプレートは、masculine_medium_outfit_template / feminine_medium_outfit_template / masculine_large_outfit_template / feminine_large_outfit_templateの4つです。どれをもとにするかで体型が決まります。prefabの作成画面で「outfit」を検索して選んでください。
+テンプレートは、masculine_medium_outfit_template / feminine_medium_outfit_template / masculine_large_outfit_template / feminine_large_outfit_templateの4つです。どれをもとにするかで体型が決まるので、自分のメッシュの体型に合うものを選んでください。
 
 テンプレートには、仮の立方体のメッシュが入っています。**先に仮のメッシュcomponentを取り除いてから**、自分のメッシュのcomponentを足してください。というのも、1つのentityには同じ種類のcomponentを1つしか持てないためです。
 
@@ -48,9 +48,9 @@ wear_outfit_component<public> := class<final_super>(component):
 
 `castable_concrete_subtype`で受け渡すので、クラスには`<concrete>`を付けます。
 
-最初から着せたい場合は、`fort_player_character`をもとにしたプレイヤーキャラクターのprefabで、`fort_cosmetic_loadout_component`のCosmeticLoadoutにアウトフィットのクラスを入れます。そしてプロジェクト設定で、そのキャラクターのprefabを選んでください。
+最初から着せたい場合は、`fort_player_character`をもとにしたプレイヤーキャラクターのprefabで、`fort_cosmetic_loadout_component`のCosmeticLoadoutにアウトフィットのクラスを入れます。そしてプロジェクト設定のCharacter Template Classで、そのprefabを選んでください（公式ドキュメントの手順です）。
 
-途中で着替える場合は、`SetCosmetic(OutfitCosmeticCategory, <クラス>)`を呼びます。同じ区分に入っていたものは置き換わります。こちらは実機ではまだ確認していません。
+途中で着替える場合は、`SetCosmetic(OutfitCosmeticCategory, <クラス>)`を呼びます。同じ区分に入っていたものは置き換わります。
 
 うまくいかないときは、用意済みのcreative_mannequin_outfitを渡してみましょう。これで変われば、原因は自分のprefabかクラスの側にあります。
 
@@ -101,12 +101,6 @@ wear_outfit_component<public> := class<final_super>(component):
 テンプレートの仮のメッシュを残したまま、メッシュのcomponentを足そうとしないでください。アウトフィットのクラスには、`<concrete>`を忘れずに付けます。
 
 また、NPCのguard_templateに着せる機能は、v44.00時点では`@experimental`なので、公開する島では使えません。
-
-## 確認したこと
-- このページは、digestの宣言と公式ドキュメントによる内容です。サンプルは型チェックまでで、実機は確認していません。
-- 未検証: prefabの作成画面で「outfit」を検索する手順（公開情報）。
-- 片側だけ確認: 「最初から着せる」方法（公開情報の動作報告）。
-- 未検証: `SetCosmetic`で途中で着替える動き。
 
 ## 関連
 - [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)

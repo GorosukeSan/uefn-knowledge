@@ -1,7 +1,7 @@
 # npc_behavior.OnEnd
 
 > Summary: This function is called when the NPC is removed from the simulation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ OnEnd<native_callable><public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Specification (declarations)
-- The digest description says it is called when the NPC is removed from the simulation. Its relation to work started with `OnBegin` is inferred from the digest description and not verified in the editor.<!-- extra -->
+- The digest description says it is called when the NPC is removed from the simulation.
 
 ## Example
 ```verse

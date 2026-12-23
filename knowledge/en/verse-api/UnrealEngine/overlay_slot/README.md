@@ -1,7 +1,7 @@
 # overlay_slot
 
 > Summary: Slot for an overlay widget
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -31,4 +31,4 @@ overlay_slot<native><public> := struct:
 | `Padding` | `Padding<native><public>:margin = external {}` | Empty distance in pixels that surrounds the widget inside the slot. Assumes 1080p resolution. |
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; 2 ways, reading the values and the screen): the alignment of `overlay_slot{Widget := W}` is `Center` / `Center`, and `Padding` is all 0. On screen too, an 80x40 inside a 400x200 overlay appeared centered both ways. To lay a background over the whole area, write `Fill` / `Fill`.
+- v44.00: the alignment of `overlay_slot{Widget := W}` is `Center` / `Center`, and `Padding` is all 0. On screen too, an 80x40 inside a 400x200 overlay appeared centered both ways. To lay a background over the whole area, write `Fill` / `Fill`.

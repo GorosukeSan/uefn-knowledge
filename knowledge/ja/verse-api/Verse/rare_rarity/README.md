@@ -1,7 +1,7 @@
 # rare_rarity
 
 > 要約: レア（uncommon_rarity の子）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ rare_rarity<public> := class<allocates>(uncommon_rarity):
 | `Color` | `Color<override>:color = external {}` |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `rare_rarity の Color と uncommon_rarity へのキャスト` → `color=(R=0.177392,G=0.096786,B=0.870880) isUncommon=true`
+- v44.00: `rare_rarity の Color と uncommon_rarity へのキャスト` → `color=(R=0.177392,G=0.096786,B=0.870880) isUncommon=true`
 
 ## 例
 ```verse

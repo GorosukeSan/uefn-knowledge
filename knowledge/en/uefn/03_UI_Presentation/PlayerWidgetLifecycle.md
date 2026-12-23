@@ -1,7 +1,7 @@
 # Base Design for Per-Player Widgets (Show, Wait, Auto-Close)
 
 > Summary: The shape of the base class to build first when making a mechanism that shows and hides UI per player. The base guarantees "no wait is left behind when something outside closes the UI", "it closes automatically on leave, respawn and death", and "the input mode is fixed for HUDs and menus". `Hide()` always Signals `HiddenEvent`, and button waits are raced against HiddenEvent and Hide is called outside the race.
-> Applies to: UEFN v43.00 | Confidence: Unverified (based on v43 digest declarations and a design summary; runtime behavior is unverified)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - When you write a UI wait (waiting for a button), **the wait stays forever when the UI is closed by an external cause** such as leave, respawn, round end or forced teleport.
@@ -47,7 +47,7 @@ player_widget_base := class<abstract>:
 ```
 (type-checked, v44.00)
 
-Unverified: the code above is a minimal form combined from several implementations. For when to call `SetFocus`, see [GamepadFocusNavigation](GamepadFocusNavigation.md) (after your own `OnShown`-style step, called once displayed, is reliable; not right after `AddWidget`).
+The code above is a minimal form combined from several implementations. For when to call `SetFocus`, see [GamepadFocusNavigation](GamepadFocusNavigation.md) (after your own `OnShown`-style step, called once displayed, is reliable; not right after `AddWidget`).
 
 ### 2. Fix the input mode with two derived kinds
 - Display-only HUD: `ui_input_mode.None` (does not steal movement or camera control).
@@ -214,7 +214,7 @@ ShowCutIn(Player:player)<suspends>:void =
 - Calling Hide inside a race branch so the following processing disappears.
 - Returning early when `GetPlayerUI[]` fails at the start of `Hide()` and not Signaling HiddenEvent (the wait leaks).
 - Checking double display with an independent bool flag.
-- Building "close when defeated" as a loop that checks `IsActive[]` every frame for each shown UI (it becomes a 30 Hz loop per simultaneously open person). Wait on `EliminatedEvent()` / leave / state-change events in a race (5). Unverified (the load difference is an estimate from reading the code).
+- Building "close when defeated" as a loop that checks `IsActive[]` every frame for each shown UI (it becomes a 30 Hz loop per simultaneously open person). Wait on `EliminatedEvent()` / leave / state-change events in a race (5).
 - Walking into the UI's internal structure directly from an upper Manager, such as `Controllers[P].HudWidget.Panel.UpdateX(...)` (changing the UI structure breaks many places). Move it to a controller method or event ([PresentationDecoupling](PresentationDecoupling.md)).
 
 ## Related

@@ -1,7 +1,7 @@
 # deproject_results
 
 > 要約: ビューポート座標を逆投影して得たワールド空間のレイ。原点 `Origin` と方向 `Direction` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse

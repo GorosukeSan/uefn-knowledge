@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquared
 
 > Summary: Returns the squared Euclidean distance between `V1` and `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -18,10 +18,10 @@
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Specification
-- Partially verified (v43.12, in the editor): (1,2,3)-(4,6,3) → 25, (0,0)-(3,4) → 25.
+- v43.12: (1,2,3)-(4,6,3) → 25, (0,0)-(3,4) → 25.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector3 (1,2,3)-(4,6,3) and vector2 (0,0)-(3,4)` → `v3=25.000000 v2=25.000000`
+- v44.00: `vector3 (1,2,3)-(4,6,3) and vector2 (0,0)-(3,4)` → `v3=25.000000 v2=25.000000`
 
 ## Notes
 - When comparing with a radius, using `DistanceSquared(A, B) <= R * R` avoids the need for a square root.

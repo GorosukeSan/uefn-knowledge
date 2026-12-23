@@ -1,7 +1,7 @@
 # fort_hurdle_component.IsEnabled
 
 > Summary: fort_hurdle_component.IsEnabled
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsEnabled<native><override>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_hurdle_component: IsEnabled → Disable → IsEnabled → Enable → IsEnabled` → `default=t afterDisable=f afterEnable=t`
+- v44.00: `fort_hurdle_component: IsEnabled → Disable → IsEnabled → Enable → IsEnabled` → `default=t afterDisable=f afterEnable=t`
 
 ## Example
 ```verse

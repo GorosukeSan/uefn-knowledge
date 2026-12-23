@@ -1,7 +1,7 @@
 # float
 
 > 要約: 64 ビットの浮動小数点数。0 での割り算や Inf・NaN の扱い。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -15,10 +15,10 @@
 | [IsAlmostZero](IsAlmostZero.md)（拡張） | Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Floor(-1.5)・Round(±2.5)・Int(-1.7)・Floor(Inf)・Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
-- 片側だけ確認（v44.00 実機）: `1/0・-1/0・0/0・Inf・NaN = NaN・オーバーフロー・1/3 の表示` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
-- 片側だけ確認（v44.00 実機）: `境界の入力: 0.5 刻みの値（0.5〜4.5、負の値）、2.5 の前後、計算で作った 5/2 と -7/2 を Round` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
-- 片側だけ確認（v44.00 実機）: `別の関数と比べる: Int を正負の値で、Floor / Ceil と並べる（0 向きの切り捨てなら負の値で Ceil と同じ）` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
+- v44.00: `Floor(-1.5)・Round(±2.5)・Int(-1.7)・Floor(Inf)・Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
+- v44.00: `1/0・-1/0・0/0・Inf・NaN = NaN・オーバーフロー・1/3 の表示` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
+- v44.00: `境界の入力: 0.5 刻みの値（0.5〜4.5、負の値）、2.5 の前後、計算で作った 5/2 と -7/2 を Round` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
+- v44.00: `別の関数と比べる: Int を正負の値で、Floor / Ceil と並べる（0 向きの切り捨てなら負の値で Ceil と同じ）` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
 
 ## 仕様
 ### 値の範囲と特別な値

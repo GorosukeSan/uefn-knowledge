@@ -1,7 +1,7 @@
 # VanguardBurstRifle_BR_CH7S3_Rare
 
 > 要約: 非推奨のエンティティクラス（`entity` を継承）。代わりに `SurgicalBurstRifle_BR_CH7S3_Rare` を使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Weapons`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Weapons`
 
 ## 宣言
 ```verse

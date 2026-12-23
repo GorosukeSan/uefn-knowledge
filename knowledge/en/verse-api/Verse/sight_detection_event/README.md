@@ -1,7 +1,7 @@
 # sight_detection_event
 
 > Summary: Perception event for Sight.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

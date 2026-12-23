@@ -1,7 +1,7 @@
 # @deprecated
 
 > Summary: `@deprecated` marks a definition that should no longer be used. You see it in the digests but cannot apply it. Using such a definition gives warning V2009 with the migration message.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -11,14 +11,14 @@
 ```
 
 ## Where it can be used
-- Classes, structs, data, functions, enums and enumerators, interfaces, attributes, type aliases, modules (`Source-read`).
+- Classes, structs, data, functions, enums and enumerators, interfaces, attributes, type aliases, modules.
 
 ## Rules
 - Writing it yourself is V3593.
 - Code using a deprecated definition compiles, with warning V2009 and the `Message` text.
-- `Message` is optional. A definition with a discontinuation version (`DiscontinuedAtFNVersion`) becomes an error from that version on, and then `Message` is required (`Source-read`).
+- `Message` is optional. A definition with a discontinuation version (`DiscontinuedAtFNVersion`) becomes an error from that version on, and then `Message` is required.
 - The replacement is named in `Message`.
-- Changing deprecation in an override is V3706 (`Source-read`).
+- In the compiler source, changing deprecation in an override reports V3706.
 
 ## Samples
 (type-checked, v44.10)

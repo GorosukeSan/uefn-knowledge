@@ -1,7 +1,7 @@
 # collision_point
 
 > Summary: A collision point.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -10,7 +10,7 @@ collision_point<native><public> := class<concrete>(collision_element):
 ```
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `FindOverlapHits with a collision_point placed inside and outside B` → `inside=hits=10 hitOther=true withSourceComponent=0 outside=hits=0 hitOther=false withSourceComponent=0`
+- v44.00: `FindOverlapHits with a collision_point placed inside and outside B` → `inside=hits=10 hitOther=true withSourceComponent=0 outside=hits=0 hitOther=false withSourceComponent=0`
 
 ## Specification
 - UEFN editor record: with the point inside B, 10 results; outside, 0. Even without volume you can check "whether the point is inside the other".

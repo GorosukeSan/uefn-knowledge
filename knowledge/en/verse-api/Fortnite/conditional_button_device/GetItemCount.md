@@ -1,7 +1,7 @@
 # conditional_button_device.GetItemCount
 
 > Summary: Returns how many items an `Agent` has of the item stored at `KeyItemIndex`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetItemCount<public>(Agent:agent, KeyItemIndex:int):int = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetItemCount(P, 0 / 1) (no items given)` → `0=0 1=0`
+- v44.00: `GetItemCount(P, 0 / 1) (no items given)` → `0=0 1=0`
 <!-- CHK:BEGIN -->
 
 ## Example

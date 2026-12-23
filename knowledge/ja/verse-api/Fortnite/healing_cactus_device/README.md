@@ -1,7 +1,7 @@
 # healing_cactus_device
 
 > 要約: 破裂させると近くのプレイヤーを回復する実がなる、回復サボテンを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -45,6 +45,3 @@ healing_cactus_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
 | [Grow](Grow.md) | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If |
 | [Burst](Burst.md) | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

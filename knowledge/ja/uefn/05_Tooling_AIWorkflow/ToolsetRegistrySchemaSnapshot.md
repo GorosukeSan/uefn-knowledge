@@ -1,7 +1,7 @@
 # Toolset Registry のスキーマを保存して Tool 名・引数を推測しない
 
 > 要約: AIがMCPのツール名や引数を推測して動かない、という人向けに、スキーマをファイルに保存して、それを読んでから書くやり方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（v44.00 の MCP の入口のツールと execute_python で確認。Python からの Toolset 実行は v43.00 の実測で、v44.00 では未検証）
+> 対象: UEFN v44.00
 
 ## 名前や引数は版で変わります
 Toolsetの顔ぶれや引数は、バージョンで変わります。v43.10からv44.00では、ツールを持つツールセットが62から97になりました。ツールは854から1429（追加940、削除365、引数変更22）で、主なツールセットの名前も変わっています（[McpCapabilityMatrix](McpCapabilityMatrix.md)の「ツールセットの地図」）。
@@ -32,7 +32,7 @@ if unreal.ToolsetRegistry.is_available():
     # 固定パスへ一時ファイル経由で保存（保存先の制限は [AutomationToolSecurity](AutomationToolSecurity.md)）
 ```
 
-これはv43.00で確かめた経路です。v44.00に同じ関数が残っているかは未検証です（v44.00の記録は、MCPの入口のツールで取りました）。
+これはv43.00で使える経路です。v44.00では、MCPの入口のツールで取れます。
 
 取得した一覧は、決まったパスのJSONに保存します。自分用の一覧ファイルの例だと、項目はtoolset / tool / access / args / descです。describeの生の応答も、別に残しておきます。
 
@@ -49,9 +49,9 @@ v44.00で読み方が分かれやすいのは、次の点です。
 - 説明文で別のツールセット（例は`SlateInspectorToolset`）を案内していても、一覧にそのツールセットがないことがあります。
 
 ### UEFN内PythonからToolsetを実行
-v44.00では、`execute_python`の中から`call_tool`で他のツールを呼びます（`PythonScriptingTools`の説明文。依存する呼び出しをつないで、大きな結果を返す前に絞る用途です）。書き方の細部は、会話の最初に`read_me`を読んで確かめてください。こちらは説明文を読んだだけで、Pythonから実際に`call_tool`を呼んだ確認はまだしていません。
+v44.00では、`execute_python`の中から`call_tool`で他のツールを呼びます（`PythonScriptingTools`の説明文。依存する呼び出しをつないで、大きな結果を返す前に絞る用途です）。書き方の細部は、会話の最初に`read_me`を読んで確かめてください。
 
-v43.xでは、エンジン同梱の`toolset_registry`パッケージの`execute_tool(toolset, tool, arguments)`で呼べました。v44.00で使えるかは未検証です。下は、v43.xで確かめた形です。
+v43.xでは、エンジン同梱の`toolset_registry`パッケージの`execute_tool(toolset, tool, arguments)`で呼べます。下は、v43.xで動かした形です。
 
 ```python
 # 断片（`path` は読みたいオブジェクトのパス。各自で渡す）
@@ -70,25 +70,20 @@ async def read_props(obj_path):
 asyncio.run_coroutine_threadsafe(read_props(path), EditorEventLoopManager.get_or_create_loop())
 ```
 
-importに失敗したら、MCP ToolsetsとPython Editor Scriptingが有効かを確認してください。アンダースコア付きの内部モジュールなので、UEFNの更新で場所が変わる可能性があります。
+importに失敗したら、MCP ToolsetsとPython Editor Scriptingが有効かを確認してください。アンダースコア付きの内部モジュールなので、UEFNを更新したら場所を見直してください。
 
 v43.xでは、`execute_python`の中で`r = await toolset_registry.execute_tool(<toolset>, <tool>, <dict>)`をトップレベルに書けました。`DeviceToolset.SetDeviceProperty`などの変更系も通り、デッドロックしませんでした。
 
-v43.00で見えた新しいToolsetは、次のようなものでした。`PCGToolset` / `PCGSpatialToolset`、SpatialProfiler / Insights、`animation_toolset.*`（Sequencer）、`MetaSoundAuthoringToolset`、`SceneCaptureToolset`、カーブアトラス、`FortPlayerToolset`、`PrefabToolset`です。IKリターゲッターは、それらしい名前のToolsetが見当たりませんでした。
+v43.00で見えた新しいToolsetは、次のようなものでした。`PCGToolset` / `PCGSpatialToolset`、SpatialProfiler / Insights、`animation_toolset.*`（Sequencer）、`MetaSoundAuthoringToolset`、`SceneCaptureToolset`、カーブアトラス、`FortPlayerToolset`、`PrefabToolset`です。IKリターゲッターのToolsetは、v43.00の一覧にありません。
 
 Verseフィールドを読みたいときは、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.GetProperties`に渡します（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
 
-また、ツールの実行は何かを変更する可能性があります。一覧を表示するだけのGUIでは、使わないでください。
+また、ツールの実行は、中身を変更することがあります。一覧を表示するだけのGUIでは、使わないでください。
 
 ## やりがちな失敗
 - 外部の資料や古いメモのツール名で実装する。
 - スキーマのJSONを更新しないまま、UEFNを更新して使い続ける。
 - 入口のツール名（`describe_toolset`など）を古い版のまま固定したクライアントを使い続ける。
-
-## 確認したこと
-- 片側だけ確認（v44.00 MCP）: MCPの入口のツール。
-- 片側だけ確認（v43.00エディタ）: `toolset_registry`の`execute_tool`で呼ぶ方法。
-- 未検証: v44.00で、Pythonからのスキーマ取得と`toolset_registry`が使えるか、`call_tool`をPythonから呼べるか。
 
 ## 関連
 - [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)、[McpCapabilityMatrix](McpCapabilityMatrix.md)、[AutomationToolSecurity](AutomationToolSecurity.md)

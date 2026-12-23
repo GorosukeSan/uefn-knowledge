@@ -1,7 +1,7 @@
 # vector3.LengthSquared
 
 > Summary: Returns the squared length of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - In the `/UnrealEngine.com` version, the horizontal versions are named `LengthXY` / `LengthSquaredXY` (→ [UnrealEngine/vector3](../../UnrealEngine/vector3/README.md)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(3,4,12).LengthSquared()` → `169.000000`
+- v44.00: `(3,4,12).LengthSquared()` → `169.000000`
 
 ## Notes
 - To compare only lengths, compare `LengthSquared()` and `R * R` (no `Sqrt` is needed, and it can be written with `<computes>`).

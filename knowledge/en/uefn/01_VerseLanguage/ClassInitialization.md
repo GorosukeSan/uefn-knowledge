@@ -1,46 +1,45 @@
 # Class initialization (field initializers, block, archetypes, constructors)
 
-> Summary: Field initializers (default values) cannot call functions, except the standard `MakeProxyListenable` (3582). Put values that need computation in `block:` or a `<constructor>` function. The v43.00 feature "an initializer can reference a previously declared `<final>` field" is a separate rule from the ban on function calls; function calls were not unblocked. Refer to this when writing initial values for class fields or code that depends on initialization order.
-> Applies to: UEFN v43.00 | Confidence: Official docs (section 8 is Partially verified, section 9 is Build-verified; each item carries its own marker)
+> Summary: Field initializers (default values) cannot call functions, except standard `<converges>` functions such as `MakeProxyListenable` (3582). Put values that need computation in `block:` or a `<constructor>` function. The v43.00 feature "an initializer can reference a previously declared `<final>` field" is a separate rule from the ban on function calls; function calls were not unblocked. Refer to this when writing initial values for class fields or code that depends on initialization order.
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- `var Data:foo = MakeFoo()` gives 3582 ("divergent calls cannot define data-members") whatever MakeFoo's effects are. It is the same for a pure `<computes>` function (official docs; the reason is that "a call that cannot be proven to terminate cannot define a data member").
+- `var Data:foo = MakeFoo()` gives 3582 ("divergent calls cannot define data-members") whatever MakeFoo's effects are. It is the same for a pure `<computes>` function, because a call that cannot be proven to terminate cannot define a data member.
 - Inside an archetype (`x{...}`) you cannot `set`; each field is initialized exactly once with `:=`.
-- The execution order of `block:` in an inherited class is reversed depending on the runtime environment.
+- The official docs and v44.10 sessions disagree on the execution order of `block:` in an inherited class.
 - The v43.00 release notes say "a field initializer can reference a previously declared, non-`@editable` `<final>` field", which is easy to confuse with the 3582 rule above.
 
 ## Solution
 
-### 1. What can be written in an initializer (official docs)
+### 1. What can be written in an initializer
 | Allowed | Not allowed |
 |---|---|
-| Literals, archetype construction (`foo{}`, `array{}`, `map{}`, `false`) | Calling functions or methods (3582; not allowed whatever the effects; except the standard `MakeProxyListenable`) |
+| Literals, archetype construction (`foo{}`, `array{}`, `map{}`, `false`) | Calling your own functions or methods (3582; not allowed whatever the effects) |
 | (v43 and later) referencing a previously declared, non-`@editable` `<final>` field | Fields of the supertype, referencing itself (still not allowed in v43) |
-| Calling the standard `MakeProxyListenable` (Unverified: not checked whether other standard functions behave the same) | Calling your own functions |
-| Built-in operators (`+` `*` on int, float and so on) | Operators defined on your own types (`operator'+'` and so on; treated as function calls, 3582) |
+| Calling a standard `<converges>` function (`MakeProxyListenable`, `MakeColorFromHex` and so on) | Calling a standard function without `<converges>` (`Sqrt`, `ToString` and so on; 3582) |
+| Built-in operators (`+` `*` on int, float and so on) | Operators defined on your own types, and operators such as `+` on vector3 (treated as function calls, 3582) |
 | | `set` (including inside archetypes) |
 
 ### 2. "Cannot call functions" and "v43 `<final>` field reference" are separate rules
 | | Ban on function calls (3582) | v43.00 `<final>` field reference |
 |---|---|---|
 | What it restricts | **Function calls** inside an initializer | **Reading another field** of the same instance inside an initializer |
-| Reason | Termination cannot be proven (official docs) | To avoid reading fields whose value is not fixed at initialization time (Unverified; inference) |
-| What is allowed | Only the standard `MakeProxyListenable` (other standard functions are Unverified) | Only fields that meet the three conditions: declared earlier, `<final>`, non-`@editable` |
+| What is allowed | Only standard `<converges>` functions | Only fields that meet the three conditions: declared earlier, `<final>`, non-`@editable` |
 
-- A `<final>` field cannot be overridden in an archetype (`foo{X := 1}`) and requires a default value (official docs). So its value is fixed at declaration. A non-`<final>` field can be overwritten at construction, an `@editable` field receives the editor value later, and a supertype field can be overridden by a subclass. The v43 condition can be read as excluding these three (Unverified; inference).
-- Write code on the assumption that the only things you can call in an initializer are standard `<converges>` functions (such as `MakeProxyListenable`) (Unverified; the official wording of 3582 is "divergent calls", i.e. calls that may not terminate). `<converges>` cannot be put on your own functions (official docs), so **passing a referenced value to your own function is still 3582 in v43 and later**. You can pass it to `MakeProxyListenable` (other standard `<converges>` functions are Unverified) (-> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
-- Operators (Official docs; not checked with a UEFN build): built-in operators (`+` `*` on int, float and so on) can be used in an initializer. Operators you define on your own types (`operator'+'` and so on; see [OverloadRules](OverloadRules.md)) count as function calls and give 3582. Operators of standard API types (such as vector3) may give 3582 too (Unverified).
+- A `<final>` field cannot be overridden in an archetype (`foo{X := 1}`) and requires a default value. So its value is fixed at declaration. A non-`<final>` field can be overwritten at construction, an `@editable` field receives the editor value later, and a supertype field can be overridden by a subclass. These three still cannot be referenced in an initializer in v43 and later.
+- The only functions you can call in an initializer are standard ones marked `<converges>` in the digest, such as `MakeProxyListenable`. With the v44.10 type checker, `MakeColorFromHex` and `MakeRotationFromYawPitchRollDegrees` pass, while `Sqrt` and `ToString`, which have no `<converges>`, give 3582. `<converges>` cannot be put on your own functions, so **passing a referenced value to your own function is still 3582 in v43 and later**. You can pass it to `MakeProxyListenable` (-> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
+- Operators: built-in operators (`+` `*` on int, float and so on) can be used in an initializer. Operators you define on your own types (`operator'+'` and so on; see [OverloadRules](OverloadRules.md)) count as function calls and give 3582. With the v44.10 type checker, `+` on vector3 also gives 3582, while operators marked `<converges>` in the digest, such as `*` on color, can be used.
 ```verse
 # fragment
 grid := class:
     Columns<final>:int = 8
     Rows<final>:int = 4
-    Cells:int = Columns * Rows          # Allowed from v43 (built-in operator; Unverified in a UEFN build)
+    Cells:int = Columns * Rows          # Allowed from v43 (built-in operator)
     # Area:int = Multiply(Columns, Rows) # function call not allowed (3582)
 ```
 - Values obtained at runtime (such as `GetComponent[...]`) still cannot be obtained in an initializer in v43 and later. A dummy initialization plus `set` in `block:` / `OnBegin` is still needed (-> step 5 of [OutcomeTypes](OutcomeTypes.md)).
 
-### 3. Put values that need computation in `block:` (official docs)
+### 3. Put values that need computation in `block:`
 ```verse
 using { /Verse.org/Simulation }
 
@@ -75,14 +74,14 @@ level_display<public> := class:
 - Make functions called from a block `<transacts>`. Without a specifier they are treated as no_rollback and give an error (-> step 6 of [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
 - Only a class can have a block (not an interface, struct or module).
 - A block cannot exceed the effects declared on the class. Writing `set` in the block of a `class<computes>` is an error. To set state, make the class unspecified or `<transacts>`.
-- With inheritance, the Verse VM runs the subclass block first and the Blueprint VM runs the superclass block first. **Do not write code that depends on the execution order of blocks.**
-- A block runs every time an instance is created and takes part in the same transaction as the creation. If the place where you create it is a failure context, the block's side effects can also be rolled back. If you put no_rollback processing in a block, the class can no longer be created in a failure context (Unverified; inferred from the effect rules).
+- With inheritance, the superclass block ran first in v44.10 sessions, both with and without the Verse VM. The official docs, however, say the Verse VM runs the subclass block first. **Do not write code that depends on the execution order of blocks.**
+- A block runs every time an instance is created and takes part in the same transaction as the creation. If you create the instance in a failure context and a later condition fails, the block's side effects are rolled back too.
 - Avoid mutual dependencies between default values.
 
 ### 4. You cannot `set` inside an archetype. Use `let:` for shared intermediate values
 Each archetype field is assigned exactly once with `:=`. When several fields use the same computed result, put a `let:` clause inside the archetype (only declarations can be written there).
 
-### 5. Validated creation with a `<constructor>` function (official docs)
+### 5. Validated creation with a `<constructor>` function
 ```verse
 using { /Verse.org/Simulation }
 
@@ -111,7 +110,7 @@ ticket_office<public> := class:
 (type-checked, v44.00)
 - It can fail (`<decides>`), can be overloaded, and cannot take `<suspends>`.
 - A subclass constructor initializes its own fields first and delegates to the parent constructor last.
-- **Fields written before delegating to another constructor of the same class remain.** Even if the delegate writes the same field, the value written first wins. Verified (v43.00). This differs from the official docs' "initialization before delegation is ignored", but treat actual behaviour as the reference. The build also passes.
+- **Fields written before delegating to another constructor of the same class remain.** Even if the delegate writes the same field, the value written first wins. The official docs say "initialization before delegation is ignored", but in a v43.00 session the value written first remained.
 ```verse
 # fragment
 probe_data := class:
@@ -126,7 +125,7 @@ MakeQ<constructor>(X:int) := probe_data:
 # Result of MakeQ(1): A = 1, B = 99 (B is not overwritten by the delegate's 1)
 ```
 - So the save-data pattern of "delegate to a copy constructor while overwriting only some fields" (-> step 2 of [SaveDataPatterns](SaveDataPatterns.md)) can be used as is.
-- This also works with the standard clone constructors. v43's `CloneCameraLens` / `CloneCameraBody` / `CloneCameraState` (copies of camera values) give a copy with the same values as the original when called as is. Writing only the fields you want to change before the delegation produced a copy that differs only there (Verified (v43.00). In the example below only the focal length is 85mm and the rest, such as the aperture, keep the original values). For camera usage see `../03_UI_Presentation`.
+- This also works with the standard clone constructors. v43's `CloneCameraLens` / `CloneCameraBody` / `CloneCameraState` (copies of camera values) give a copy with the same values as the original when called as is. Writing only the fields you want to change before the delegation produced a copy that differs only there (in the example below only the focal length is 85mm and the rest, such as the aperture, keep the original values). For camera usage see `../03_UI_Presentation`.
 ```verse
 # fragment
 MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
@@ -134,20 +133,20 @@ MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
     CloneCameraLens<constructor>(Src)
 ```
 
-### 6. Effects put on a class or interface are the "effects of creation" (official docs)
+### 6. Effects put on a class or interface are the "effects of creation"
 - A specification such as `class<computes>` / `struct<transacts>` states the effects allowed at creation time.
 - `class<decides>` / `class<suspends>` is 3512. `<converges>` on a parametric class is 3565. For creation that can fail, write a `<constructor>` function as `<transacts><decides>`.
 - A class that inherits `interface<transacts>` needs at least `<transacts>` (`class<computes>(that_interface)` is an error).
 
-### 7. `<concrete>` requires a default value for every field (official docs)
+### 7. `<concrete>` requires a default value for every field
 When you inherit a field without a default value from an interface, you must write the value as well, such as `Field<override>:int = 0`, otherwise 3519. The same applies to var and function-typed fields. A subclass of a concrete class need not be concrete.
 
-### 8. In a component's `OnBeginSimulation` / `OnSimulate`, fetch only "your own entity and its descendants" (Partially verified. A convention adopted in practice)
+### 8. In a component's `OnBeginSimulation` / `OnSimulate`, fetch only "your own entity and its descendants"
 - Processing that fetches from other entities, such as `Find`-style calls, the parent, `Playspace` and device references, waits until after the round has started (start event), when everyone's initialization is finished. Hold what you fetched from elsewhere as an `option` of "already fetched?", check it before use, and re-fetch or leave a log if not yet.
 - Put the pre-check tooling first as shared parts: a function that waits until the dependency component is found while logging, and a function that records failures in an "initialization failures" list. Reading that list prevents silent stalls, and in an end-to-end test 0 entries can be the pass criterion.
 - The transform of an entity that joins the scene later (for example right after spawning a prefab) is the origin. For nearby searches and position-dependent initialization, retry and delay until it is found.
 
-### 9. When you add a Verse field to UMG, give an initial value where it is constructed (3600) (Build-verified)
+### 9. When you add a Verse field to UMG, give an initial value where it is constructed (3600)
 - Adding a color- or material-typed field to a widget gives 3600 where the widget is created, because there is no initial value. Initialize it in the function that constructs it. If you make the icon a texture parameter of a material, the circular cut-out can also be done on the material side.
 
 ## Anti-patterns

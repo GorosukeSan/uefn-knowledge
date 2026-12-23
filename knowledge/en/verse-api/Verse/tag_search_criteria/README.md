@@ -1,7 +1,7 @@
 # tag_search_criteria
 
 > Summary: Advanced tag search criteria
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -32,4 +32,4 @@ tag_search_criteria<native><public> := class:
 | `SortType` | `SortType<native><public>:tag_search_sort_type = external {}` | Flag to request sorting the results by tag. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default values of tag_search_criteria{}` → `required=0 preferred=0 exclusion=0 sorted=true`
+- v44.00: `Default values of tag_search_criteria{}` → `required=0 preferred=0 exclusion=0 sorted=true`

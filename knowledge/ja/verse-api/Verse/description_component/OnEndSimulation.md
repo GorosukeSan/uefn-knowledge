@@ -1,7 +1,7 @@
 # description_component.OnEndSimulation
 
 > 要約: シミュレーション終了時に呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Presentation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Presentation`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ OnEndSimulation<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `RemoveFromEntity の後の状態と値、GetComponent で見つかるか` → `afterRemove(inScene=false simulating=false) desc="probe description" found=false`
+- v44.00: `RemoveFromEntity の後の状態と値、GetComponent で見つかるか` → `afterRemove(inScene=false simulating=false) desc="probe description" found=false`
 
 ## 例
 ```verse

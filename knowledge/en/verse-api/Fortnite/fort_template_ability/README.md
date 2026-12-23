@@ -1,7 +1,7 @@
 # fort_template_ability
 
 > Summary: fort_template_ability
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse
@@ -46,4 +46,4 @@ fort_template_ability<native><public> := class(ability(ability_context, fort_tem
 | [OnRep_SpecHandle](OnRep_SpecHandle.md) |  |
 
 ## Behavior in the editor
-- With Verse alone you can pass the asset and show it on a character's body part. `EndTime := Inf` finishes immediately (verified (v44.10, in the editor)). → AbilityParticles
+- With Verse alone you can pass the asset and show it on a character's body part. `EndTime := Inf` finishes immediately (v44.10). → AbilityParticles

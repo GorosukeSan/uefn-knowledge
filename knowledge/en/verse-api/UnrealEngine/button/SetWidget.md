@@ -1,7 +1,7 @@
 # button.SetWidget
 
 > Summary: Sets the child widget slot.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetWidget<native><public>(InSlot:button_slot):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Create with T1 in a Slot, swap to T2 with SetWidget, and check the parent` → `initial child parent=none | after SetWidget: old=none new=same slotField=T1`
+- v44.00: `Create with T1 in a Slot, swap to T2 with SetWidget, and check the parent` → `initial child parent=none | after SetWidget: old=none new=same slotField=T1`
 
 ## Specification (declarations)
 - In the editor: the parent of the new replacement content became `button`, and the parent of the old content became none. The old content is not destroyed and can be reused in another container.

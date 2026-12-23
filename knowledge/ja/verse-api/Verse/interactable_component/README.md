@@ -1,7 +1,7 @@
 # interactable_component
 
 > 要約: 一般的なインタラクションを扱うコンポーネント（`enableable` を実装）。開始・成功・キャンセルのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

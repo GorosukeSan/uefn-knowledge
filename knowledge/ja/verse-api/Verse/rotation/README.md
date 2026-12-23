@@ -1,7 +1,7 @@
 # rotation
 
 > 要約: An abstract representation of an orientation change in 3d-space.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -69,7 +69,7 @@ rotation<native><public> := struct<concrete><predicts><uht_comparable>:
 - `/UnrealEngine.com/Temporary/SpatialMath` にも `rotation` がある（X/Y/Z の座標、→ [UnrealEngine/rotation](../../UnrealEngine/rotation/README.md)）。別の型なので、変換は [FromRotation](../../UnrealEngine/SpatialMath/FromRotation.md)（両方向の多重定義）を使う。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `rotation の = 比較（Identity と YPR(0,0,0) / YPR(360,0,0)）と ToString` → `identityEq=true yaw360Eq=true str={Axis = {Forward = 0.000000, Left = 0.000000, Up = -1.000000}, Angle = 90.000000}`
+- v44.00: `rotation の = 比較（Identity と YPR(0,0,0) / YPR(360,0,0)）と ToString` → `identityEq=true yaw360Eq=true str={Axis = {Forward = 0.000000, Left = 0.000000, Up = -1.000000}, Angle = 90.000000}`
 
 ## 注意点
 - `=` は四元数をそのまま比べる。軸と角度で 360 度回した回転（四元数が -1 倍）や、計算の丸めが違う回転は、同じ向きでも false になる。「同じ向きか」は `AngularDistanceDegrees(A, B) < 許容値` で比べる。

@@ -1,7 +1,7 @@
 # spire_spike_device
 
 > 要約: 破壊すると戦利品を落とす、破壊可能な環境プロップのデバイス。プレイヤーが近づくとノックバック攻撃を行い、ノックバックや破壊のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -102,6 +102,3 @@ spire_spike_device<public> := class<concrete><final>(creative_device_base):
 | [IsSpawned](IsSpawned.md) | Returns if Spire Spike is currently spawned. |
 | [Knockback](Knockback.md) | Force the Spire Spike to trigger its knockback ability immediately. |
 | [ChargeKnockback](ChargeKnockback.md) | Force begins the knockback charge timer. Will restart the charge timer if already active. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

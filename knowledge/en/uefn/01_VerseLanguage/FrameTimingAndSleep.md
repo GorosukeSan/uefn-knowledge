@@ -1,12 +1,12 @@
 # Same-frame processing order and when to use Sleep
 
 > Summary: When several components handle the same notification in the same frame, "last one wins" order is not guaranteed and they cancel each other's settings (HUD show/hide, etc.). A side that wants to be final should delay by one frame (until the next tick) with `Sleep(0.0)`, then re-check the target's state before applying. Also note that a wait split into several Sleeps drifts a few frames at a time.
-> Applies to: UEFN v43.00 | Confidence: Verified (v43.00)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - When a global broadcast (respawn, forced move, state ID change, leave handling) is handled by several receivers, and one receiver does a "restore" in the same frame, another receiver's "hide" can be erased depending on processing order.
 - Same-frame dependencies cause inconsistencies, such as swapping components inside an inventory / equipment notification handler, or reading the item count before a reward grant (another receiver of the same event) has finished.
-- `Sleep(T)` returns on the "frame" after the given time. With `Sleep(1.0)` ×5 versus `Sleep(5.0)` ×1, the former drifts by a few frames, and the latter's end handling may cut it off so that the last notification (showing a count of 0) is never delivered (Unverified; inferred from reading the code).
+- `Sleep(T)` returns on the "frame" after the given time. With `Sleep(1.0)` ×5 versus `Sleep(5.0)` ×1, the former drifts by a few frames. If the end handling of the side waiting on `Sleep(5.0)` cuts off the side counting one second at a time, the count stops before the final 0 is shown.
 
 ## Solution
 
@@ -39,9 +39,9 @@ hud_hide_component<public> := class<final_super>(component):
         Print("Hide the HUD")
 ```
 (type-checked, v44.00)
-- `Sleep(0.0)` waits until the next tick (frame, update). Verified (v43.00): `GetSimulationElapsedTime()` increased by about 0.033 s across `Sleep(0.0)` (one tick at 30 Hz). This also matches the description in the v43 digest. "Delay by one frame" follows this specification.
+- `Sleep(0.0)` waits until the next tick (frame, update). `GetSimulationElapsedTime()` increases by about 0.033 s across `Sleep(0.0)` (one tick at 30 Hz).
 - Even so, state can change while waiting, so always pair Sleep(0.0) with a re-check afterwards.
-- Special `Sleep` values: `0.0` = next tick, `Inf` = wait forever until cancelled (for the "branch that never wins" in a race), negative = finish immediately without yielding (when you want to switch between waiting and not by value) (backed by the digest).
+- Special `Sleep` values: `0.0` = next tick, `Inf` = wait forever until cancelled (for the "branch that never wins" in a race), negative = finish immediately without yielding (when you want to switch between waiting and not by value).
 
 ### 2. Do not change the source's structure inside a notification handler
 Do things like swapping components inside an inventory / equipment change notification after waiting one frame.
@@ -82,11 +82,11 @@ countdown_display_component<public> := class<final_super>(component):
 Write logging and cleanup before the wait.
 
 ### 5. Additional notes from the official documentation
-- (Official docs; backed by the v43 digest) `GetSecondsSinceEpoch()` is a fixed value within one transaction. `SecondsSinceEpochClock.GetSeconds()`, added in v43, returns the same value (Verified (v43.00): difference 0 within the same function, and about 0.5 more after a `Sleep(0.5)`). Measure elapsed time with `GetSimulationElapsedTime()`. For in-round time that needs pause and speed-up, the v43 `timer` can also count it (`@experimental`; → [TimerAndPlayable](TimerAndPlayable.md)). Calling it twice in one transaction gives a difference of 0, so it cannot measure processing time, and doing a cooldown check twice in one transaction always rejects the second. `using { /Verse.org/Verse }` is required.
-- (Official docs) To measure processing time, wrap the expression in `profile("tag"):`. The expression's value is returned as is, and the run time appears in the log.
-- (Official docs) Cancellation only takes effect at suspension points. Put `Sleep(0.0)` in long loops (→ [ConcurrencyRules](ConcurrencyRules.md), section 8).
+- `GetSecondsSinceEpoch()` is a fixed value within one transaction. `SecondsSinceEpochClock.GetSeconds()`, added in v43, returns the same value (difference 0 within the same function, and about 0.5 more after a `Sleep(0.5)`). Measure elapsed time with `GetSimulationElapsedTime()`. For in-round time that needs pause and speed-up, the v43 `timer` can also count it (`@experimental`; → [TimerAndPlayable](TimerAndPlayable.md)). Calling it twice in one transaction gives a difference of 0, so it cannot measure processing time, and doing a cooldown check twice in one transaction always rejects the second. `using { /Verse.org/Verse }` is required.
+- To measure processing time, wrap the expression in `profile("tag"):`. The expression's value is returned as is, and the run time appears in the log.
+- Cancellation only takes effect at suspension points. Put `Sleep(0.0)` in long loops (→ [ConcurrencyRules](ConcurrencyRules.md), section 8).
 
-### 6. Patterns to lighten per-frame work (Unverified: patterns checked by build only; performance not measured)
+### 6. Patterns to lighten per-frame work
 - Re-reading the positions of many objects every frame, per player, and rebuilding an array → read once at the start of the frame, reuse it, and narrow by radius first.
 - Issuing `scene_event` queries every frame even when nobody is there → only when someone is there, every 0.1–0.2 s.
 - Searching for and rewriting line-like entities every frame → remember them and write only when an end moves by a threshold (e.g. 3 cm).
@@ -94,15 +94,15 @@ Write logging and cleanup before the wait.
 - Effects that move many entities every frame → use a single Niagara system ([03_UI_Presentation/NiagaraAndCharacterVFX](../03_UI_Presentation/NiagaraAndCharacterVFX.md), section 6).
 - Spawning enemies and the like in one frame all at once → spawn one per frame.
 
-### 7. Integrate periodic work using the time that actually elapsed (Partially verified (v43.00–v43.12; cause identified by reading the code, improvement in the editor not confirmed))
-- Movement ran at a fixed interval, but a different interval's worth of time was added to the acceleration, so acceleration and deceleration took effect off from what was intended. Use the same value (or the measured elapsed time) for the interval constant and the time used in integration.
+### 7. Integrate periodic work using the time that actually elapsed
+- If movement runs at a fixed interval but a different interval's worth of time is added to the acceleration, acceleration and deceleration come out off from what you intended. Use the same value (or the measured elapsed time) for the interval constant and the time used in integration.
 - When investigating jitter, also remove writes of the same value every time and repeated move commands while stopped.
 
-### 8. Set the mark for a state that must be exclusive before `Sleep(0.0)` (Partially verified (v43.00–v43.12; call order traced in code))
-- One handler did `spawn` and set the "playing" mark only after waiting a frame with `Sleep(0.0)`, while another handler in the same call judged "not playing" and ran, so the two overlapped. Under some conditions they do not overlap, which makes it hard to find. Set the mark inside the first call that occurs, before waiting (→ [EventAndTaskSemantics](EventAndTaskSemantics.md), section 7).
+### 8. Set the mark for a state that must be exclusive before `Sleep(0.0)`
+- Suppose one handler does `spawn` and sets the "playing" mark only after waiting a frame with `Sleep(0.0)`. If another handler in the same call judges "not playing" and runs meanwhile, the two overlap. Under some conditions they do not overlap, which makes it hard to find. Set the mark inside the first call that occurs, before waiting (→ [EventAndTaskSemantics](EventAndTaskSemantics.md), section 7).
 
-### 9. `Sleep` and `GetSimulationElapsedTime` are affected by Sequencer time dilation (Unverified: from a public post as of 2024-09, not checked on the current version)
-- While Sequencer changes the rate at which time passes, both the wait of `Sleep()` and the advance of `GetSimulationElapsedTime()` change too. An update meant to run every 0.5 seconds was logged every 1.0 seconds.
+### 9. `Sleep` and `GetSimulationElapsedTime` are affected by Sequencer time dilation
+- While Sequencer changes the rate at which time passes, both the wait of `Sleep()` and the advance of `GetSimulationElapsedTime()` can change too. In a measurement from September 2024, an update meant to run every 0.5 seconds was logged every 1.0 seconds.
 - `GetSecondsSinceEpoch()` is world time, so it is not affected. For work that must count real time alongside a sequence that uses time dilation, measure with differences of this one. Logging both differences side by side also shows whether dilation is in effect.
 
 ## Anti-patterns

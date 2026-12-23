@@ -1,7 +1,7 @@
 # bank_vault_device.GetActiveWeakpointIndex
 
 > 要約: 今の弱点の番号（0 から）を返す。無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetActiveWeakpointIndex<override>()<transacts><decides>:int = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `StartSequence の前後で GetActiveWeakpointIndex[]` → `beforeStart=none afterStart=0`
+- v44.00: `StartSequence の前後で GetActiveWeakpointIndex[]` → `beforeStart=none afterStart=0`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # persona_component.SetPersonality
 
 > Summary: persona_component.SetPersonality
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetPersonality<native><public>(NewPersonality:message)<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetPersonality[text] / [empty], and Localize Personality` → `set=ok empty=ok field=[]`
-- Verified (v44.00, in the editor; success of SetPersonality and Personality read back): `SetPersonality[text] → Localize Personality → SetPersonality[other text] → Localize → SetPersonality[empty] → Localize` → `default=[] | set1=ok [A cheerful shopkeeper.] | set2=ok [A grumpy guard.] | empty=ok []`
+- v44.00: `SetPersonality[text] / [empty], and Localize Personality` → `set=ok empty=ok field=[]`
+- v44.00: `SetPersonality[text] → Localize Personality → SetPersonality[other text] → Localize → SetPersonality[empty] → Localize` → `default=[] | set1=ok [A cheerful shopkeeper.] | set2=ok [A grumpy guard.] | empty=ok []`
 
 ## Example
 ```verse

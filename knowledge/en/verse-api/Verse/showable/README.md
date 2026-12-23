@@ -1,7 +1,7 @@
 # showable
 
 > Summary: Implemented by classes whose instances can change visibility to be shown or hidden.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse

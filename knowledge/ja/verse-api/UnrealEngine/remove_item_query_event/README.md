@@ -1,7 +1,7 @@
 # remove_item_query_event
 
 > 要約: アイテム削除を拒否できる `scene_event`。インベントリからその祖先へ上向きに送られる。`Item`・`Inventory`・`Errors` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

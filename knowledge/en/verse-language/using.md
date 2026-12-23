@@ -1,7 +1,7 @@
 # using
 
 > Summary: `using` lets you write a module's names without qualification, at the top of a file. Inside a function, naming a local value lets you read its members by name alone.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -23,7 +23,7 @@ Alias := import(/Verse.org/Simulation)
 | A child module written before its parent | V3506 (`using { P.C }` at once also works) |
 | `using` as a definition name | V3514 |
 
-- `using` applies only to its file; repeat it in each file (Official docs).
+- `using` applies only to its file; repeat it in each file.
 - An `import` alias is used like `Alias.Sleep(1.0)`.
 - `Sleep` needs `/Verse.org/Simulation`; the type name `task` needs `/Verse.org/Concurrency`.
 

@@ -1,7 +1,7 @@
 # cosmetic
 
 > 要約: cosmetic
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言
 ```verse
@@ -36,6 +36,3 @@ cosmetic<native><public> := class<abstract><unique><castable>:
 | [GetDescription](GetDescription.md) | Full description, read from the default style's prefab. |
 | [GetShortDescription](GetShortDescription.md) | Short description, read from the default style's prefab. |
 | [GetIcon](GetIcon.md) | Icon, if the default style's prefab has one. |
-
-## 実機での挙動
-（未検証）

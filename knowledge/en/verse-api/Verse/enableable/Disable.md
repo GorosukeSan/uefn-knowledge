@@ -1,7 +1,7 @@
 # enableable.Disable
 
 > Summary: Disable this object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable as an enableable (twice) → IsEnabled and CanInteract` → `afterDisable=off twice=off canInteract=false`
+- v44.00: `Disable as an enableable (twice) → IsEnabled and CanInteract` → `afterDisable=off twice=off canInteract=false`
 
 ## Specification
 - Types in the digest that can be disabled: `interactable_component` and 6 other SceneGraph components, 13 character movement components and 17 devices.

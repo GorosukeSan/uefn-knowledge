@@ -1,7 +1,7 @@
 # camera_component
 
 > 要約: カメラの物理的な本体・レンズや撮影上の特性を表す抽象コンポーネント。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -43,14 +43,14 @@ camera_component<native><public> := class<final_super><abstract>(component):
 | [GetEnterTransition](GetEnterTransition.md) | Get transition to use when entering this camera mode from `SourceCamera`. Only used if `GetExitTransition` of `SourceCam |
 
 ## 挙動のまとめ
-- `NearClippingPlaneDistance:?float` の既定は 4 種とも `false`（未設定 = 既定の設定を使う）（片側だけ確認（v44.00 実機））。
-- `NearClippingPlaneDistance` は `option{5.0}` / `option{-3.0}` / `false` をそのまま読み返せた。負の値も弾かない（片側だけ確認（v44.00 実機））。
-- 1 つの entity に perspective と orthographic を 1 回の AddComponents で両方渡すと、camera_component は 1 つしか付かず、後の orthographic は `GetComponent` で見つからない（片側だけ確認（v44.00 実機）。同じ型の系統は 1 entity に 1 つ）。
-- component が持つ `CameraModifiers` の `Evaluate` は、入力の RenderLocation をカメラの entity の位置で置き換えて返した（入力 Up=1 → entity の位置 (0, 2000, -800)）（片側だけ確認（v44.00 実機））。
+- `NearClippingPlaneDistance:?float` の既定は 4 種とも `false`（未設定 = 既定の設定を使う）（v44.00）。
+- `NearClippingPlaneDistance` は `option{5.0}` / `option{-3.0}` / `false` をそのまま読み返せた。負の値も弾かない（v44.00）。
+- 1 つの entity に perspective と orthographic を 1 回の AddComponents で両方渡すと、camera_component は 1 つしか付かず、後の orthographic は `GetComponent` で見つからない（v44.00）。
+- component が持つ `CameraModifiers` の `Evaluate` は、入力の RenderLocation をカメラの entity の位置で置き換えて返した（入力 Up=1 → entity の位置 (0, 2000, -800)）（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `4 種のカメラの NearClippingPlaneDistance の既定値` → `persp=none ortho=none phys=none director=none`
-- 片側だけ確認（v44.00 実機）: `perspective の NearClippingPlaneDistance に 5 / -3 / false を set して読み返す` → `set5=5.000000 setMinus3=-3.000000 setFalse=none`
-- 片側だけ確認（v44.00 実機）: `perspective の CameraModifiers（component が持つ stack）に Up+100 を積んで Evaluate（入力 Up=1）` → `empty=(0.000000,2000.000000,-800.000000) withShift=(0.000000,2000.000000,-800.000000) afterCancel=(0.000000,2000.000000,-800.000000)`
-- 片側だけ確認（v44.00 実機）: `entity に付いた camera_component の数と、4 種のキャスト` → `cameraComponentsOnEntity=1 isCam0=t directorIsCam=t perspIsDirector=f`
-- 片側だけ確認（v44.00 実機）: `1 つの entity に perspective と orthographic を両方 AddComponents` → `sameEntityTwoKinds cameraComponents=1 getPersp=t getOrtho=f`
+- v44.00: `4 種のカメラの NearClippingPlaneDistance の既定値` → `persp=none ortho=none phys=none director=none`
+- v44.00: `perspective の NearClippingPlaneDistance に 5 / -3 / false を set して読み返す` → `set5=5.000000 setMinus3=-3.000000 setFalse=none`
+- v44.00: `perspective の CameraModifiers（component が持つ stack）に Up+100 を積んで Evaluate（入力 Up=1）` → `empty=(0.000000,2000.000000,-800.000000) withShift=(0.000000,2000.000000,-800.000000) afterCancel=(0.000000,2000.000000,-800.000000)`
+- v44.00: `entity に付いた camera_component の数と、4 種のキャスト` → `cameraComponentsOnEntity=1 isCam0=t directorIsCam=t perspIsDirector=f`
+- v44.00: `1 つの entity に perspective と orthographic を両方 AddComponents` → `sameEntityTwoKinds cameraComponents=1 getPersp=t getOrtho=f`

@@ -1,7 +1,7 @@
 # debug_draw.DrawCylinder
 
 > Summary: Draws a cylinder at the named location, and using the provided draw parameters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ DrawCylinder<public>(Start:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, En
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DrawCylinder with length 200 and radius 30` → `no error`
+- v44.00: `DrawCylinder with length 200 and radius 30` → `no error`
 
 ## Example
 ```verse

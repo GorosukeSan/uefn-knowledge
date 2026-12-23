@@ -1,7 +1,7 @@
 # creative_prop.Dispose
 
 > 要約: `creative_prop` を破棄し、島から取り除く。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Dispose<native><override>():void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、IsValid と IsDisposed の両方）: `IsValid・IsDisposed → Dispose → 0.1 秒後に IsValid・IsDisposed` → `before valid=1 disposed=0 | after valid=0 disposed=1`
+- v44.00: `IsValid・IsDisposed → Dispose → 0.1 秒後に IsValid・IsDisposed` → `before valid=1 disposed=0 | after valid=0 disposed=1`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # interactable_component.CanInteract
 
 > Summary: Returns whether the specified agent can interact.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanInteract<native><native_callable><public>(Agent:agent)<decides><reads>:void
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanInteract on a player (enabled / after Disable)` → `enabled=ok disabled=fail`
+- v44.00: `CanInteract on a player (enabled / after Disable)` → `enabled=ok disabled=fail`
 
 ## Specification
 - Fails after `Disable` and returns to success with `Enable` (UEFN editor record).

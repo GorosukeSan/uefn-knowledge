@@ -1,7 +1,7 @@
 # carryable_spawner_device.SetCarryableMesh
 
 > 要約: キャリアブルのメッシュを設定する。スポーン済みなら即時反映され、以後スポーンするものにも適用される。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -12,9 +12,6 @@ SetCarryableMesh<public>(Mesh:mesh):void = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

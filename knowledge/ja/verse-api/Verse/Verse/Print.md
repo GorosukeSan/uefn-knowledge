@@ -1,7 +1,7 @@
 # Verse.Print
 
 > 要約: Print 用のログに `Message` を書き、クライアント画面に `Color` で `Duration` 秒表示する。`string` / `message` / `diagnostic` を受け取る。Duration の既定は 2.0 秒、Color の既定は `NamedColors.White`。効果は `<transacts>` で、`<computes>` の関数からは呼べない。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

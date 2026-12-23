@@ -1,7 +1,7 @@
 # objective.OnComplete
 
 > 要約: この目標が完了した後に呼ばれる。複数回呼ばれることがある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnComplete<native><native_callable><protected>(Reason:complete_objective_reason)
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate → Complete(fail) で OnComplete の理由と State` → `log=[OnActivate(state=Active),OnComplete(fail,state=Complete)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
+- v44.00: `Activate → Complete(fail) で OnComplete の理由と State` → `log=[OnActivate(state=Active),OnComplete(fail,state=Complete)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
 
 ## 例
 ```verse

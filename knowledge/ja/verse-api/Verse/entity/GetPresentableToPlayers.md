@@ -1,7 +1,7 @@
 # entity.GetPresentableToPlayers
 
 > 要約: 表示を許すプレイヤーの一覧を返す。false は全員。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@
 - 拡張関数: `entity` の値に対して `X.GetPresentableToPlayers(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `何もしていない entity の GetPresentableToPlayers()` → `false(all)`
-- 片側だけ確認（v44.00 実機）: `GetParent を根までたどった entity と GetSimulationEntity・GetSession・GetPresentableToPlayers の読み` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
+- v44.00: `何もしていない entity の GetPresentableToPlayers()` → `false(all)`
+- v44.00: `GetParent を根までたどった entity と GetSimulationEntity・GetSession・GetPresentableToPlayers の読み` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
 
 ## 仕様
 - 戻り値は `?[]player`。`false` は全員に表示、配列が入っていればそのプレイヤーだけ（空配列 = 誰にも表示しない）。digest の説明。

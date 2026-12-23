@@ -1,7 +1,7 @@
 # SpatialMath.IsAlmostEqual
 
 > Summary: Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -23,7 +23,7 @@
 - In the v43.12 digest, `/Verse.org/SpatialMath` of `IsAlmostEqual` exists only for vector3 (there is no rotation version as of v43.12; to compare rotations use `Distance` / `AngularDistance*` → [rotation](../rotation/README.md)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0,1,0) and (0,1.005,0)` → `ok`
+- v44.00: `(0,1,0) and (0,1.005,0)` → `ok`
 
 ## Notes
 - Use this rather than `=` when you want to absorb floating-point error (0.1+0.2 and 0.3 do not match with `=`).

@@ -1,7 +1,7 @@
 # loot_roll_calculator
 
 > Summary: Calculates how many selections a `weighted_loot_pool` makes in a single call to `SelectLoot`. Override `GetRollCount` in a subclass to vary the number of selections based on the `loot_context`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

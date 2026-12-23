@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.TryApplyModByAgent
 
 > 要約: agent が乗っている車両に MOD を付ける。乗っていなければ失敗する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ TryApplyModByAgent<public>(Index:int, Agent:agent)<transacts><decides>:void = ex
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `車に乗っていないプレイヤーで TryApplyModByAgent[0, P]` → `inVehicle=false apply=fail`
+- v44.00: `車に乗っていないプレイヤーで TryApplyModByAgent[0, P]` → `inVehicle=false apply=fail`
 <!-- CHK:BEGIN -->
 
 ## 例

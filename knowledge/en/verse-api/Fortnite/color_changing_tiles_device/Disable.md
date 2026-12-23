@@ -1,7 +1,7 @@
 # color_changing_tiles_device.Disable
 
 > Summary: Disables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Disable<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `SetTeam(P) → Hide → Show → Reset → Disable → Enable` → `no error`
+- v44.00: `SetTeam(P) → Hide → Show → Reset → Disable → Enable` → `no error`
 
 ## Example
 ```verse

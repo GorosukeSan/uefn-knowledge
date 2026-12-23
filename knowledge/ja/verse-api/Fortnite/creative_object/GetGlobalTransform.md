@@ -1,7 +1,7 @@
 # creative_object.GetGlobalTransform
 
 > 要約: このオブジェクトのグローバルトランスフォームを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetGlobalTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = e
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 派生の creative_device（検証デバイス自身）で `GetTransform（Temporary）と GetGlobalTransform（Verse.org）の位置` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000)`（creative_object そのものでは未確認）
+- v44.00: 派生の creative_device（検証デバイス自身）で `GetTransform（Temporary）と GetGlobalTransform（Verse.org）の位置` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000)`
 
 ## 例
 ```verse

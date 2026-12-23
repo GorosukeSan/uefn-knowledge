@@ -1,7 +1,7 @@
 # Marketplace.RestrictPaidRandomItems
 
 > Summary: Informs if usage of paid random items is restricted for `Player` due to platform, territory, age, or user configuration restrictions.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ RestrictPaidRandomItems<native><public>(Player:player)<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RestrictPaidRandomItems / RestrictDirectPromptsToPurchase on a player` → `random=allowed prompts=allowed`
+- v44.00: `RestrictPaidRandomItems / RestrictDirectPromptsToPurchase on a player` → `random=allowed prompts=allowed`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # roly_poly
 
 > 要約: `roly_poly_spawner_device` からスポーンするローリーポーリー。位置・体力・回復・ダメージの各インターフェースを実装し、`Energy`（0〜100 に丸められる）を取得・設定できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # concrete
 
 > 要約: 型を差し替えて敵などを生成したいときに使う`<concrete>`の話です。付け忘れると`concrete_subtype`に入らずエラーになります。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -54,13 +54,10 @@ settings := struct<concrete>:
 ## concrete_subtypeから生成するとき
 `concrete_subtype(c)`の値`T`から`T{}`で作れるのは、`T`がclassのフィールドにあるときです。関数の引数で受けた`T`は、UEFNのビルドでV3545になります。
 
-また、`<concrete>`の無いclassは、全フィールドに既定値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。型チェックツールは、この2つを通すことがあるので気を付けてください。
+また、`<concrete>`の無いclassは、全フィールドに既定値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。UEFNの外の型チェッカーは、この2つを通すので気を付けてください。
 
 ## デバイスや@editableとの関係
-`creative_device`は`<concrete>`なので、派生classのフィールドにも既定値が要ります。`@editable`で編集するstructも`<concrete>`にしておきましょう。
-
-## 確認したこと
-- 確認済み（v44.10）: フィールドに持った型から、`T{}`で生成できること。
+`creative_device`は`<concrete>`です。v43系の型チェッカーでは、派生classに既定値の無いフィールドがあるとV3519になります。既定値を書いておきましょう。`@editable`で編集するstructも`<concrete>`にしておきましょう。
 
 ## 関連
 [abstract](abstract.md) ／ [castable](castable.md) ／ [editable](editable.md) ／ [subtype](subtype.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

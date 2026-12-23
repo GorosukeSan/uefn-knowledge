@@ -1,7 +1,7 @@
 # slider_regular
 
 > 要約: テキスト値付きのスライダーウィジェット。スライダーと進行バーと値を表示する。初期値・最小値・最大値・刻み幅の `Default…` フィールドを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # Colors.Over
 
 > Summary: Blend colors `CA1` and `CA2` with `CA1` over `CA2` using two non-premultiplied `color_alpha` values. Alpha components are clamped between `0.0` and `1.0`. Fails if the value of both clamped Alpha components are `0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ Over<public>(CA1:color_alpha, CA2:color_alpha)<decides><reads>:color_alpha = ext
 - `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Over of a semi-transparent red on blue / of transparent over transparent` → `redOverBlue=(0.500000,0.000000,0.500000,1.000000) clear=fail`
+- v44.00: `Over of a semi-transparent red on blue / of transparent over transparent` → `redOverBlue=(0.500000,0.000000,0.500000,1.000000) clear=fail`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # button_device.SetMaxTriggerCount
 
 > Summary: Sets the maximum amount of times this button can be interacted with before it will be disabled. * `MaxCount` must be between `0` and `10000`. * `0` indicates no limit on trigger count.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SetMaxTriggerCount<public>(MaxCount:int):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; read back with both GetMaxTriggerCount and GetTriggerCountRemaining, including negative values): `The getter at default / after SetMaxTriggerCount(3) / after (-5)` → `max0=0 remain0=0 max3=3 remain3=3 maxNeg=0`
+- v44.00: `The getter at default / after SetMaxTriggerCount(3) / after (-5)` → `max0=0 remain0=0 max3=3 remain3=3 maxNeg=0`
 <!-- CHK:BEGIN -->
 
 ## Notes

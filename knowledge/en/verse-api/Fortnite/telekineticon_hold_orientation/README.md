@@ -1,7 +1,7 @@
 # telekineticon_hold_orientation
 
 > Summary: Used with `telekineticon_component.HoldOrientation` to determine the object`s rotation when held.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Items`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
 
 ## Declaration
 ```verse

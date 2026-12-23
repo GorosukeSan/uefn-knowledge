@@ -1,7 +1,7 @@
 # roly_poly
 
 > Summary: Roly Poly spawned from the 'roly_poly_spawner_device'
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

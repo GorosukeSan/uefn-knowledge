@@ -1,7 +1,7 @@
 # teleporter_device.IsEnabled
 
 > Summary: teleporter_device.IsEnabled
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,11 +14,11 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `IsEnabled → Disable → Enable` → `default=on afterDisable=off`
-- Verified (v44.00, in the editor; IsEnabled and whether Teleport moves the player): after `Disable()`, IsEnabled fails and Teleport does not move them; after `Enable()`, it succeeds and Teleport moves them to the teleporter position
+- v43.12: `IsEnabled → Disable → Enable` → `default=on afterDisable=off`
+- v44.00: after `Disable()`, IsEnabled fails and Teleport does not move them; after `Enable()`, it succeeds and Teleport moves them to the teleporter position
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Read IsEnabled after Enable, Disable and 2 times each (right after and 0.3 seconds later)` → `| start: now=1 later=1 | off: now=0 later=0 | off2: now=0 later=0 | on: now=1 later=1 | on2: now=1 later=1 `
-- Partially verified (v44.00, in the editor): the new state can be read right after Enable / Disable (in the same process). Calling twice in a row changes nothing.
+- v44.00: `Read IsEnabled after Enable, Disable and 2 times each (right after and 0.3 seconds later)` → `| start: now=1 later=1 | off: now=0 later=0 | off2: now=0 later=0 | on: now=1 later=1 | on2: now=1 later=1 `
+- v44.00: the new state can be read right after Enable / Disable (in the same process). Calling twice in a row changes nothing.
 
 ## Example
 ```verse

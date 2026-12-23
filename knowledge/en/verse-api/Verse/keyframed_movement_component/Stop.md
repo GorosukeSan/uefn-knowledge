@@ -1,7 +1,7 @@
 # keyframed_movement_component.Stop
 
 > Summary: Stop and reset transform to the initial state. Subsequently calling Play() will begin the animation anew.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Stop<native><public>(BlendOutTime:float):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Stop() a 1-second movement at 0.3 seconds → position (does it go back or stay in place?)` → `afterStop=30.056195 after0.3s=30.056195 playing=false paused=false`
+- v44.00: `Stop() a 1-second movement at 0.3 seconds → position (does it go back or stay in place?)` → `afterStop=30.056195 after0.3s=30.056195 playing=false paused=false`
 
 ## Specification
 - `StopInternal` pushes the current local transform onto the `HaltAt` command, and if playing or paused does `SetContextualTransform(HaltTransform)` (that is, stays at the current pose), `SetPlaying(false)`, `CurrentAnimationTimestamp = 0`. Unlike the digest description "reset transform to the initial state", the pose does not return to the start (matches the UEFN editor record).

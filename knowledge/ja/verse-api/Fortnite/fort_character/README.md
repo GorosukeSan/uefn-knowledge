@@ -1,7 +1,7 @@
 # fort_character
 
 > 要約: Main API implemented by Fortnite characters.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -149,9 +149,9 @@ fort_character<native><public> := interface<unique><epic_internal>(positional, h
 | [GetPlayAnimationController](GetPlayAnimationController.md)（拡張） | Get the play_animation_controller for the specified character. |
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `キャラクターの entity に付いている component の種類` → `other,transform,other,other,other,other,other`
-- 片側だけ確認（v43.12 実機）: `player（agent の entity）とキャラクターの entity に付いている component の種類` → `player(agent)=other,other,other | character=other,transform,other,other,other,other,other | playerChildren=1`
+- v43.12: `キャラクターの entity に付いている component の種類` → `other,transform,other,other,other,other,other`
+- v43.12: `player（agent の entity）とキャラクターの entity に付いている component の種類` → `player(agent)=other,other,other | character=other,transform,other,other,other,other,other | playerChildren=1`
 <!-- CHK:BEGIN -->
 
 ## 注意点
-- `GetEntity[]` が返す entity は、リスポーンのたびに別の物になる（確認済み（v44.10 実機））。付けた tag・子・component は引き継がれない。`fort_character` そのものは同じ物のままで、取っておいた値も `EliminatedEvent` の購読も使い続けられる。そのため、`fort_character` を比べるだけでは復帰に気づけない（`IsActive[]` の途切れか、entity の違いで見る）。→ PlayerEntity
+- `GetEntity[]` が返す entity は、リスポーンのたびに別の物になる（v44.10）。付けた tag・子・component は引き継がれない。`fort_character` そのものは同じ物のままで、取っておいた値も `EliminatedEvent` の購読も使い続けられる。そのため、`fort_character` を比べるだけでは復帰に気づけない（`IsActive[]` の途切れか、entity の違いで見る）。→ PlayerEntity

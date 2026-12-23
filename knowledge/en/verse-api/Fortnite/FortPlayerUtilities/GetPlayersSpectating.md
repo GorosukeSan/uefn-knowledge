@@ -1,7 +1,7 @@
 # FortPlayerUtilities.GetPlayersSpectating
 
 > Summary: Returns an `[]player`s currently spectating `InPlayer`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/FortPlayerUtilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortPlayerUtilities`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - Extension function: call `X.GetPlayersSpectating(...)` on a value of `player`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `While alive with only 1 player: GetSpectatedAgent[], GetSpectators(), GetPlayersSpectating()` → `spectated=fail spectators=0 playersSpectating=0`
+- v44.00: `While alive with only 1 player: GetSpectatedAgent[], GetSpectators(), GetPlayersSpectating()` → `spectated=fail spectators=0 playersSpectating=0`
 
 ## Example
 ```verse

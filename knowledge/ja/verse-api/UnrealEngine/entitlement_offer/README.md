@@ -1,7 +1,7 @@
 # entitlement_offer
 
 > 要約: 個々の `entitlement` を購入可能にする `offer`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

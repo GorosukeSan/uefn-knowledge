@@ -1,7 +1,7 @@
 # playable
 
 > Summary: This interface describes any abstract playable object in Verse that has Play/Pause/Resume/Stop semantics
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse

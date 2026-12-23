@@ -1,7 +1,7 @@
 # entity.FindDescendantEntitiesWithTag
 
 > 要約: 自分を含む子孫から、指定した tag の型を持つ entity を列挙する（順序は不定）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,9 +16,8 @@
 - 拡張関数: `entity` の値に対して `X.FindDescendantEntitiesWithTag(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `自分・子・孫に tag a、もう 1 つの子には無し → 件数` → `3`
-- 片側だけ確認（v44.00 実機）: `tag を付けたのが孫と別の枝の子だけ（間の子は無し）の木で、件数を ContainsTag の再帰で数えた件数と比べる` → `find=2 manual=2` — 2方向目: 自分・子・孫に tag a → 3
-- 確認済み（v44.00 実機、2 方向: 予想した件数と、ContainsTag の再帰で数えた件数）
+- v44.00: `自分・子・孫に tag a、もう 1 つの子には無し → 件数` → `3`
+- v44.00: `tag を付けたのが孫と別の枝の子だけ（間の子は無し）の木で、件数を ContainsTag の再帰で数えた件数と比べる` → `find=2 manual=2` — 2方向目: 自分・子・孫に tag a → 3
 
 ## 仕様
 - 総当たりの経路では、最初に `InEntity` 自身を判定する。自分が型に合えば結果に入る（UEFN 実機の記録: 自分・子・孫に付けて 3 件）。

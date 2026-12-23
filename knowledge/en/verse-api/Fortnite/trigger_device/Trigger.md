@@ -1,7 +1,7 @@
 # trigger_device.Trigger
 
 > Summary: Triggers this device with `Agent` being passed as the `agent` that triggered the action. Use an `agent` reference when this device is setup to require one (for instance, you want to trigger the device only with a particular `agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Trigger<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Subscribe to TriggeredEvent and Trigger()` → `events=1`
+- v43.12: `Subscribe to TriggeredEvent and Trigger()` → `events=1`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device
 
 > Summary: Provides team and inventory configurations that go beyond the choices the My Island settings provide. Can also be used to customize individual devices and create variations in team setup.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -78,6 +78,3 @@ team_settings_and_inventory_device<public> := class<concrete><final>(creative_de
 | [RemoveTemporaryMemberFromTeam](RemoveTemporaryMemberFromTeam.md) | Removes the `agent` from its Temporary Team. Decides based on whether the `agent` was on a Temporary Team. This will ret |
 | [RemoveTemporaryMembersFromTeam](RemoveTemporaryMembersFromTeam.md) | Returns all temporary team members for this Device's Team Setting Value back to their original Teams. If the device is c |
 | [RespawnAtPlayerSpawner](RespawnAtPlayerSpawner.md) | Spawn `Player` from the most appropriate `player_spawner_device` available (team match, highest priority, enemy proximit |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

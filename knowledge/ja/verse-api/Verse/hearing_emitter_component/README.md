@@ -1,7 +1,7 @@
 # hearing_emitter_component
 
 > 要約: エンティティが聞かれる対象であることを示すコンポーネント（`spatial_sense_emitter` を実装）。受動的な発信の有効化 `PassiveEmissionEnabled` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

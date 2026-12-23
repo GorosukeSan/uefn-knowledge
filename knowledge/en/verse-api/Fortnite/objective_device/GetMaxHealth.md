@@ -1,7 +1,7 @@
 # objective_device.GetMaxHealth
 
 > Summary: objective_device.GetMaxHealth
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetMaxHealth<override>()<transacts>:float = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetMaxHealth` → `100.000000`
+- v44.00: `GetMaxHealth` → `100.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

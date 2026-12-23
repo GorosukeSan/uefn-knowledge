@@ -1,7 +1,7 @@
 # Perception API（Scene Graph の視覚・聴覚・触覚。v44.00 では experimental）
 
 > 要約: NPCの「見る・聞く・触れる」を距離計算で自作している人向けに、Perception APIの使い方と、検出されない条件やv44.00の破壊的な変更を紹介します。experimentalなので、使った島は公開できません。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（perception-with-scene-graph と v43.10・v44.00 のリリースノート。実機では確かめていない）
+> 対象: UEFN v44.00
 
 ## 何ができるのか
 
@@ -104,7 +104,7 @@ detectorのメッシュが、`touch_emitter_component`を持つentityかその�
 
 `Meshes`を空にすると、自分のentityの`mesh_component`を使います。乗り物のように複数のメッシュを見たい場合は、`Meshes`に並べます。
 
-注意点として、**v43.10 / v44.00では、プレイヤーとNPCのキャラクターは触覚で検出できません。** Scene Graphの衝突イベントを出さないためです。keyframeで動かしたentityも、衝突イベントを出しません。
+注意点として、公式ドキュメントでは、**v43.10 / v44.00では、プレイヤーとNPCのキャラクターは触覚で検出できません。** Scene Graphの衝突イベントを出さないためです。keyframeで動かしたentityも、衝突イベントを出しません。
 
 コインに触れたら取る、という使い方では、コインを消すとInactiveが来ます。これを無視する分岐を書いておきましょう。
 
@@ -135,10 +135,6 @@ emitterの`GetRepresentedEntity`は`entity_handle`を返します。上書きす
 メッシュの無いemitterとdetectorは互いを検出しないので、そこを思い込まないようにしましょう。触覚でプレイヤーやNPCの接触を取るのも、v44.00では効きません。`OnSpatialChange`の中で`SendDown`するのも避けてください。
 
 もう一つ、v43.xの書き方のままv44.00に上げるのも危険です。`DetectedEntity`をそのままentityとして使う書き方や、detectorのcomponentに現在のデータを聞く書き方が当てはまります。
-
-## 確認したこと
-- このページの内容は、公式ドキュメント（perception-with-scene-graphと、v43.10・v44.00のリリースノート）が元です。実機では確かめていません。
-- コードは型チェック済みです（v44.10）。
 
 ## 関連
 - [CustomNpcPerception](CustomNpcPerception.md)

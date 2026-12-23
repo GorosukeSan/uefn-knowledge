@@ -1,7 +1,7 @@
 # air_vent_device
 
 > Summary: Used to boost `agent`s, vehicles, and other objects upwards into the air.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -23,6 +23,3 @@ air_vent_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Activates this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

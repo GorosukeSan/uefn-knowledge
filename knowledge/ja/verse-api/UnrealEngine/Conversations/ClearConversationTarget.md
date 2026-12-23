@@ -1,7 +1,7 @@
 # Conversations.ClearConversationTarget
 
 > 要約: プレイヤーの会話相手を外す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@
 - 拡張関数: `player` の値に対して `X.ClearConversationTarget(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `会話相手のいないプレイヤーで ClearConversationTarget ×2` → `no error, after=none`
+- v44.00: `会話相手のいないプレイヤーで ClearConversationTarget ×2` → `no error, after=none`
 
 ## 例
 ```verse

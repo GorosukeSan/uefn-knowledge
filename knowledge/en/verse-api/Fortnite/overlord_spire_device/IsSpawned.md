@@ -1,7 +1,7 @@
 # overlord_spire_device.IsSpawned
 
 > Summary: Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsSpawned<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsSpawned[]` → `true`
+- v44.00: `IsSpawned[]` → `true`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # input_trigger_device.Enable
 
 > 要約: このデバイスを有効にする。デバイスの条件を満たすプレイヤーからの入力を受け付ける。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Enable<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `IsHeld(P) → Register(P) → IsHeld → Unregister → UnregisterAll → Disable → Enable（入力なし）` → `held0=0 afterRegister=0`
+- v44.00: `IsHeld(P) → Register(P) → IsHeld → Unregister → UnregisterAll → Disable → Enable（入力なし）` → `held0=0 afterRegister=0`
 <!-- CHK:BEGIN -->
 
 ## 例

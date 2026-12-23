@@ -1,7 +1,7 @@
 # keyframed_movement_playback_mode
 
 > Summary: Controls how the animation plays back.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse

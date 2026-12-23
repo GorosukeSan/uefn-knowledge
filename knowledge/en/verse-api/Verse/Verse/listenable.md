@@ -1,7 +1,7 @@
 # Verse.listenable
 
 > Summary: A parameterless interface combining `awaitable` and `subscribable`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse

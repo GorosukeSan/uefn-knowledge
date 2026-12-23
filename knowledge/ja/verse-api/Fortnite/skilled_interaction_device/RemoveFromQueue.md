@@ -1,7 +1,7 @@
 # skilled_interaction_device.RemoveFromQueue
 
 > 要約: 指定した `Agents` をキューから取り除き、取り除いた数を返す。`AllEntries` で、そのエージェントの全エントリを削除するかどうかを選ぶ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,9 +13,6 @@ RemoveFromQueue<public>(Agents:[]agent, AllEntries:logic):int = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - インタラクションは終了しない。

@@ -1,7 +1,7 @@
 # rng_device
 
 > Summary: Used to generate random numbers between a minimum and maximum value. Events are signaled when numbers are generated. * *Value Limit 1* is the minimum value for generation. * *Value Limit 2* is the maximum value for generation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,6 +61,3 @@ rng_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Randomly generate a number between *Value Limit 1* and *Value Limit 2*. * If the number is >= *Winning Value* then `WinE |
 | [Cancel](Cancel.md) | Cancels the active number generation. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,8 +1,7 @@
 # UnrealEngine (`/UnrealEngine.com`) API index
 
 > Summary: UnrealEngine (`/UnrealEngine.com`) API index
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: 
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module:
 
 ### `/UnrealEngine.com/Progression`
 - [entitlement_quest_reward](entitlement_quest_reward/README.md) (class, 1 function)

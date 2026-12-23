@@ -1,7 +1,7 @@
 # castable
 
 > 要約: 「ダメージ用のメッセージだけ数える」のように型そのものを渡して判定したいときの`<castable>`と、付け忘れや付けすぎの注意点です。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -51,7 +51,7 @@ F(Kind:castable_subtype(key), Value:key)<computes><decides>:key =
 ## 要るとき・要らないとき
 普通のダウンキャスト`derived[X]`には、`<castable>`は要りません。
 
-必要になるのは、`castable_subtype(c)`に入れるclassです。付いていないと、UEFNのビルドでV3509になります。型チェックツールは通すことがあるので気を付けてください。
+必要になるのは、`castable_subtype(c)`に入れるclassです。付いていないと、UEFNのビルドでV3509になります。UEFNの外の型チェッカーは通すので気を付けてください。
 
 サブクラスはcastableを引き継ぐので、子の型もそのまま`castable_subtype(base)`に渡せます。`FindDescendantComponents`などのcomponentの検索にも、`castable_subtype(component)`を渡せます。
 

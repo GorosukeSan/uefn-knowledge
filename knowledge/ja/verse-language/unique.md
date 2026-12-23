@@ -1,7 +1,7 @@
 # unique
 
 > 要約: 「同じインスタンスかどうか」を比べたい、mapのキーにしたい、というときに付ける`<unique>`を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -21,7 +21,7 @@ Lookup(Table:[token]int, Key:token)<computes><decides>:int =
 
 `token`に`<unique>`を付けているので、`A = B`で同じインスタンスかを調べられます。Lookupのように、mapのキーにすることもできます。
 
-中身の`Value`が同じでも、別に作ったインスタンスなら比較は失敗します。プレイヤーごとの状態のキーや、登録と解除など、個体を区別したい場面で使います。
+中身の`Value`が同じでも、別に作ったインスタンスなら比較は失敗します。`comparable`の変数やstructに入れても同じで、配列の`Find`でも使えます。プレイヤーごとの状態のキーや、登録と解除など、個体を区別したい場面で使います。
 
 ## 書き方
 ```verse
@@ -48,9 +48,6 @@ i := interface<unique>:
 ## 公開後は増やせない
 
 公開したあとで、uniqueでないclassをuniqueに変えることはできません。逆に外すのは大丈夫です。後から比べたくなりそうなclassは、公開前に決めておきましょう。
-
-## 確認したこと
-- 確認済み（v44.10）: 実機で、同じインスタンスは`=`が成功し、中身が同じ別のインスタンスは失敗すること。`comparable`の変数やstructに入れても同じで、`Find`とmapのキーにも使えること。
 
 ## 関連
 - [allocates](allocates.md) / [persistable](persistable.md) / [map](map.md) / [comparison](comparison.md)

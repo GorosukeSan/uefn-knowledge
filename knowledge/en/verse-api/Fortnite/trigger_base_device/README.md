@@ -1,7 +1,7 @@
 # trigger_base_device
 
 > Summary: Base class for various specialized trigger devices. See also: * `trigger_device` * `perception_trigger_device` * `attribute_evaluator_device`
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -55,9 +55,6 @@ trigger_base_device<public> := class<abstract><epic_internal>(creative_device_ba
 | [GetResetDelay](GetResetDelay.md) | Gets the time (in seconds) before the device can be triggered again (if `MaxTrigger` count allows). |
 | [SetTransmitDelay](SetTransmitDelay.md) | Sets the time (in seconds) which must pass after triggering, before this device informs other external devices that it h |
 | [GetTransmitDelay](GetTransmitDelay.md) | Gets the time (in seconds) which must pass after triggering, before this device informs other external devices that it h |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

@@ -1,7 +1,7 @@
 # equipped_sidekick_component.GetOwningAgent
 
 > 要約: このサイドキックを所有する `agent` を返す。取得できなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

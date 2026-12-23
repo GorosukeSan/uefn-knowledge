@@ -1,7 +1,7 @@
 # text_block.SetShadowOpacity
 
 > Summary: Sets the opacity of the shadow.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetShadowOpacity<native><public>(InOpacity:type {_X:float where 0.000000 <= _X, 
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Default shadow offset of text_block and SetShadowOpacity(0.5)` → `offsetDefault=none opacity=0.500000`
-- Verified (v44.00, in the editor; Get read back and the screen before and after): screen: the shadow appeared at 1.0
+- v43.12: `Default shadow offset of text_block and SetShadowOpacity(0.5)` → `offsetDefault=none opacity=0.500000`
+- v44.00: screen: the shadow appeared at 1.0
 
 ## Example
 ```verse

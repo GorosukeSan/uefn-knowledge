@@ -1,7 +1,7 @@
 # player_input
 
 > 要約: プレイヤーごとの入力管理クラス。旧モジュールのもので、代わりに `/Verse.org/Input` の `player_input` を使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/ControlInput`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/ControlInput`
 
 ## 宣言
 ```verse

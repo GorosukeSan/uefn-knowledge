@@ -1,7 +1,7 @@
 # guard_spawner_device
 
 > 要約: 見回りをして他の agent を襲うガードを出すデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -215,5 +215,5 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawn a guard at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns th |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの数・上限・名前・設定値` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`
+- v44.00: `置いたままの数・上限・名前・設定値` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`
 <!-- CHK:BEGIN -->

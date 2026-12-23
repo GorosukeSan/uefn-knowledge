@@ -1,7 +1,7 @@
 # entitlement_quest_reward
 
 > Summary: Grants an entitlement to each eligible participant.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

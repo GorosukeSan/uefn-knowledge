@@ -1,7 +1,7 @@
 # advanced_storm_beacon_device
 
 > Summary: Used in conjunction with `advanced_storm_controller_device` to customize individual storm phases.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -29,6 +29,3 @@ advanced_storm_beacon_device<public> := class<concrete><final>(creative_device_b
 | --- | --- |
 | [TeleportTo](TeleportTo.md) | Teleports the `advanced_storm_beacon_device` to the specified `Position` and `Rotation`. Existing storms will not target |
 | [MoveTo](MoveTo.md) | Moves the `advanced_storm_beacon_device` to the specified `Position` and `Rotation` over the specified time, in seconds. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

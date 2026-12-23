@@ -1,7 +1,7 @@
 # creature_placer_device
 
 > 要約: 指定位置にクリーチャーをスポーンするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -40,6 +40,3 @@ creature_placer_device<public> := class<concrete><final>(creative_device_base):
 | [Spawn](Spawn.md) | Spawns the creature. |
 | [Despawn](Despawn.md) | Despawns the creature. |
 | [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

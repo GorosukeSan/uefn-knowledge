@@ -1,7 +1,7 @@
 # has_quest_rewards
 
 > 要約: 報酬リスト `Rewards` を持つクエストが実装するインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

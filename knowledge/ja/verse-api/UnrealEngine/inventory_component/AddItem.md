@@ -1,7 +1,7 @@
 # inventory_component.AddItem
 
 > 要約: アイテム（item_component を持つ entity）をインベントリに入れる。結果は result（成功なら追加・変更されたアイテム）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,16 +16,16 @@ AddItem<native><final><public>(Item:entity, ?AllowMergeItems:logic = external {}
 - `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
 
 ## 挙動のまとめ
-- 同じ item をもう一度 AddItem しても成功し、イベントは増えない（確認済み（v44.00 実機）: items=1 と イベントが 1 回のまま）。
+- 同じ item をもう一度 AddItem しても成功し、イベントは増えない（v44.00、items=1 と イベントが 1 回のまま）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空のインベントリに item 1 つを AddItem` → `ok=added=1 modified=0 items=1 parentIsInvEntity=true`
-- 片側だけ確認（v44.00 実機）: `同じ item を 2 回 AddItem` → `first=ok second=ok items=1`
-- 片側だけ確認（v44.00 実機）: `item_component の無い entity を AddItem` → `plain=error items=0`
-- 片側だけ確認（v44.00 実機）: `AddItem の戻り値の AddedItems と、AddItemEvent / ChangeInventoryEvent` → `ret=added=1 modified=0 addedIsItem=t events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- 片側だけ確認（v44.00 実機）: `同じ item を 2 回 AddItem（2 回目のエラーの数とイベント）` → `first=ok second=ok events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- 片側だけ確認（v44.00 実機）: `AllowMergeItems := false / true で item を 2 つ入れる（重ねられない普通の item）` → `noMerge=ok merge=ok added=1 modified=0 items=2`
-- 片側だけ確認（v44.00 実機）: `インベントリ A に入っている item を、別のインベントリ B に AddItem` → `addToInv=ok moveToOther=ok parent=other invItems=0 events: add=1 remove=1 equip=0 unequip=0 changeInv=2(none->other) changeEq=0(?)`
+- v44.00: `空のインベントリに item 1 つを AddItem` → `ok=added=1 modified=0 items=1 parentIsInvEntity=true`
+- v44.00: `同じ item を 2 回 AddItem` → `first=ok second=ok items=1`
+- v44.00: `item_component の無い entity を AddItem` → `plain=error items=0`
+- v44.00: `AddItem の戻り値の AddedItems と、AddItemEvent / ChangeInventoryEvent` → `ret=added=1 modified=0 addedIsItem=t events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `同じ item を 2 回 AddItem（2 回目のエラーの数とイベント）` → `first=ok second=ok events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `AllowMergeItems := false / true で item を 2 つ入れる（重ねられない普通の item）` → `noMerge=ok merge=ok added=1 modified=0 items=2`
+- v44.00: `インベントリ A に入っている item を、別のインベントリ B に AddItem` → `addToInv=ok moveToOther=ok parent=other invItems=0 events: add=1 remove=1 equip=0 unequip=0 changeInv=2(none->other) changeEq=0(?)`
 
 ## 例
 ```verse

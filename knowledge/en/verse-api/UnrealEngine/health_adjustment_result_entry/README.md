@@ -1,7 +1,7 @@
 # health_adjustment_result_entry
 
 > Summary: A slice of an adjustment as applied to one pool. Categories carries the entry's direction - damage_tag when the pool was damaged, healing_tag when it was healed - alongside the adjustment's tags.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

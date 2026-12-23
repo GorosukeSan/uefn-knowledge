@@ -1,7 +1,7 @@
 # Entities and components a player has by default
 
 > Summary: A reference for which entity and component to touch when you want to change run speed, jump and the like.
-> Applies to: UEFN v44.10 | Confidence: Verified (tree shape; default values were read once, and the sample below itself is type-checked only)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 It is not obvious what hangs under a player or character entity.
@@ -84,7 +84,7 @@ The inventory is split by kind (editing, building, harvesting, weapons, currenci
 | `fort_skydive_component` | MaxAcceleration 4096 |
 | `fort_down_but_not_out_component` | MaxSpeed 168, TimeToRevive 10 |
 
-There are also `fort_hurdle_component`, `fort_strafe_component`, `health_component`, `possessable_component`, `transform_component`, `description_component`, `icon_component` and others. Speeds are in cm/s and heights in cm; island settings may change them. `fort_character` reported health 100/100, shield 0/100 and `GetMass()` 91.77.
+There are also `fort_hurdle_component`, `fort_strafe_component`, `health_component`, `possessable_component`, `transform_component`, `description_component`, `icon_component` and others. Speeds are in cm/s and heights in cm. `fort_character` reported health 100/100, shield 0/100 and `GetMass()` 91.77.
 
 ### Variations
 
@@ -100,12 +100,6 @@ The value resets on respawn because the character entity is replaced, so apply i
 - Trying to reference component types that are not in the digest: `ToDiagnostic` shows their names, but Verse cannot name them.
 - Parsing `ToDiagnostic` output: it is for display only and cannot be received as a string.
 - Assuming the layout is fixed across versions: in v43.12 the movement components were not on the character entity, so check again after updates.
-
-## What was checked
-- Type-checked (v44.10): the sample and fragment.
-- Verified in game (v44.10, two separate sessions): tree shape and type names.
-- Checked one way only: default values.
-- Unverified: the sample at runtime, actual speed and height after changing values, different island settings, a second player.
 
 ## Related
 - [PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)

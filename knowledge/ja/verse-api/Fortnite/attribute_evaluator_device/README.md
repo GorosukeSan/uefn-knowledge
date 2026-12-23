@@ -1,7 +1,7 @@
 # attribute_evaluator_device
 
 > 要約: 他デバイスからの信号を受けたとき、`agent` が設定した条件をすべて満たすかを調べて、`PassEvent` か `FailEvent` に信号を送る分岐デバイス。`trigger_base_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -29,6 +29,3 @@ attribute_evaluator_device<public> := class<concrete><final>(trigger_base_device
 | 関数 | digest の説明 |
 | --- | --- |
 | [EvaluateAgent](EvaluateAgent.md) | Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), a |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

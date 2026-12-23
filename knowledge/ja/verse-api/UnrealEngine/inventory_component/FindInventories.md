@@ -1,7 +1,7 @@
 # inventory_component.FindInventories
 
 > 要約: このインベントリの中にある（入れ子の）インベントリを generator で返す。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,13 +16,13 @@ FindInventories<native><final><public>()<reads>:generator(inventory_component)
 - `@available {MinUploadedAtFNVersion := 2930}`（v29.30 以降にアップロードしたプロジェクトで使える）
 
 ## 挙動のまとめ
-- 2 段（Inv > A > B）で FindInventories 2・GetInventories 1（確認済み（v44.00 実機）: 3 段で深さの分だけ増える）。
+- 2 段（Inv > A > B）で FindInventories 2・GetInventories 1（v44.00、3 段で深さの分だけ増える）。
 - `<reads>`。
 - プレイヤーの根のインベントリの下には 9 つの fort インベントリ（GetInventories で 9）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `入れ子のインベントリを 1 つ持つ Inv で FindInventories と GetInventories の数` → `find=1 get=1 subAdded=ok`
-- 片側だけ確認（v44.00 実機）: `Inv > A > B と 2 段に入れ子にして FindInventories / GetInventories` → `depth2: find=2 get=1`
+- v44.00: `入れ子のインベントリを 1 つ持つ Inv で FindInventories と GetInventories の数` → `find=1 get=1 subAdded=ok`
+- v44.00: `Inv > A > B と 2 段に入れ子にして FindInventories / GetInventories` → `depth2: find=2 get=1`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # A door only key holders can open
 
 > Summary: Use this when only players who picked up the key can open a door, and the door closes again after a while.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Checking for the key after the interaction shows a usable prompt to players who cannot open the door.
@@ -172,11 +172,8 @@ In the door's `OnSimulate`, receive `Agent := SucceededEvent.Await()`, unwrap `M
 Remove the `defer` block and the `Sleep`, and `Await` once instead of looping. If the `defer` stays, the door closes right after opening.
 
 ## Anti-patterns
-- What happens to a player standing where the door closes is not verified in UEFN.
 - Up to v43.12, `interactable_component` had bugs that made it unresponsive ([InteractableComponentFixes](../02_SceneGraphDesign/InteractableComponentFixes.md)).
 - The code looks only one level up for the parent. Putting the key or door under another entity makes nothing happen.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [interactable_component API](../../verse-api/Verse/interactable_component/README.md)

@@ -1,7 +1,7 @@
 # Safety rules for building automation tools and GUIs
 
 > Summary: The prohibitions and output-location limits to follow when building Python GUIs, automation scripts or screen-capture scripts.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - An automation script runs inside the editor with strong privileges. If values from a settings JSON are executed as code or paths, unintended changes and outbound transfers can happen.

@@ -1,7 +1,7 @@
 # log_channel
 
 > 要約: ログチャンネルを定義するための基底クラス（抽象）。ログへの出力時にチャンネルを指定する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse

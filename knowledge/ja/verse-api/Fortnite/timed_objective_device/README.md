@@ -1,7 +1,7 @@
 # timed_objective_device
 
 > 要約: プレイヤーがタイマーを開始・停止して目標を進める（攻撃/防衛の爆弾など）ゲームモードを構成するデバイス。開始・終了・一時停止・再開・再スタート・完了のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -85,6 +85,3 @@ timed_objective_device<public> := class<concrete><final>(creative_device_base):
 | [Resume](Resume.md) | Resumes the objective with `Agent` acting as the user the interacted this device. |
 | [Restart](Restart.md) | Restarts the objective with `Agent` acting as the user the interacted this device. |
 | [Complete](Complete.md) | Completes the objective with `Agent` acting as the user the interacted this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

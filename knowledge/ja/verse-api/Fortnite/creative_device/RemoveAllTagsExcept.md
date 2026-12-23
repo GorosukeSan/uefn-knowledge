@@ -1,7 +1,7 @@
 # creative_device.RemoveAllTagsExcept
 
 > 要約: `tag_type` 以外のタグインスタンスをすべて削除する。1つでも削除できれば成功し、なければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -24,7 +24,7 @@ RemoveAllTagsExcept<override><native><final>(tag_types:[]castable_subtype(tag))<
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、ContainsTag で消えたタグと残ったタグ）: `AddTag a・b・c → RemoveAllTagsExcept[probe_tag_b] → ContainsTag a / b / c → 後始末` → `removed=1 a=0 b=1 c=0`
+- v44.00: `AddTag a・b・c → RemoveAllTagsExcept[probe_tag_b] → ContainsTag a / b / c → 後始末` → `removed=1 a=0 b=1 c=0`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # navigation_path_segment
 
 > Summary: One segment of a path, from `Start` to `End`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -28,9 +28,6 @@ navigation_path_segment<public> := class<unique><castable><epic_internal>:
 | --- | --- | --- |
 | `Start` | `Start<public>:navigation_point` | Where this segment starts. |
 | `End` | `End<public>:navigation_point` | Where this segment ends. |
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - UEFN editor record: when start and destination are the same point, with `segs=1` the start and end have the same coordinates (`L=-3.28, U=102.85, F=-245.80`).

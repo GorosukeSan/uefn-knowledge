@@ -1,7 +1,7 @@
 # add_channel_error
 
 > Summary: Error returned when a channel cannot be added via the `AddChatChannel` function.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # automated_turret_device
 
 > Summary: Used to create a customizable turret that can search for nearby targets.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -115,5 +115,5 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 | [SetTargetRange](SetTargetRange.md) | Sets the range in meters at which the turret will target to `Range`. This is clamped between `2.0` and `100.0` meters. S |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Health and target as placed` → `health=2000.000000/2000.000000 target=none`
+- v44.00: `Health and target as placed` → `health=2000.000000/2000.000000 target=none`
 <!-- CHK:BEGIN -->

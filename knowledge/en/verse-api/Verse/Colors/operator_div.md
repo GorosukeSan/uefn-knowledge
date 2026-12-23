@@ -1,7 +1,7 @@
 # Colors.operator'/'
 
 > Summary: Makes an ACES 2065-1 `color` from each component of `c` divided by `factor`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@
 - `<converges>`: A pure computation that always terminates
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `White / 2.0, / 0.0, / 0` → `half=(0.500009) zero=fail intZero=fail`
+- v44.00: `White / 2.0, / 0.0, / 0` → `half=(0.500009) zero=fail intZero=fail`
 
 ## Example
 ```verse

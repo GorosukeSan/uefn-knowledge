@@ -1,7 +1,7 @@
 # touch_detection_event
 
 > Summary: Touch perception event. DetectionState is Active on the first mesh_part contact with an emitter, Inactive when the last separates. TouchData is a snapshot fixed at the transition; for values tracking the ongoing contact call Detector.GetCurrentTouchData during Active. Cast an incoming scene_event via touch_detection_event[E] for typed access.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -65,7 +65,7 @@ sense_detection_state<native><public> := enum<open>:
 | `Detector` | The detector that sensed it |
 | `TouchData` | The contact at the moment the state changed ([touch_data](../touch_data/README.md)). The latest value during contact is `Detector.GetCurrentTouchData[Emitter]` |
 
-## How to receive (build-verified (v43.12, in the editor))
+## How to receive (v43.12)
 ```verse
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Touch := touch_detection_event[SceneEvent]):

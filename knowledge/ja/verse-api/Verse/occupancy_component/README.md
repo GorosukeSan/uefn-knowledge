@@ -1,7 +1,7 @@
 # occupancy_component
 
 > 要約: A component that lets its entity be occupied by one other entity, and possessed by that occupant's agent.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -56,7 +56,7 @@ occupancy_component<native><public> := class<final_super>(possessable_component,
 | [CanOccupy](CanOccupy.md) | Reports whether this component can be occupied, i.e. not disabled or already occupied. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `OccupiedEvent / VacatedEvent を Subscribe して Occupy → Vacate（届いた回数と相手）` → `occupied=1 sameComp=t vacated=1 sameComp=t`
+- v44.00: `OccupiedEvent / VacatedEvent を Subscribe して Occupy → Vacate（届いた回数と相手）` → `occupied=1 sameComp=t vacated=1 sameComp=t`
 
 ## 仕様
 - 実機: `OccupiedEvent` / `VacatedEvent` を `Subscribe` して `Occupy` → `Vacate` すると、それぞれ 1 回、相手の component は自分自身だった（`occupied=1 sameComp=t vacated=1 sameComp=t`）。

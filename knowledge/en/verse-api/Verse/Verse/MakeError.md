@@ -1,7 +1,7 @@
 # Verse.MakeError
 
 > Summary: Verse.MakeError
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ MakeError<public>(Result:error_type where error_type:type)<computes>:result(fals
 - `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetSuccess / GetError with MakeError(probe_error{Code := 3})` → `success=fail error=3`
-- Verified (v44.00, in the editor; only one of GetSuccess and GetError succeeds, and the value matches what was passed): `Read MakeSuccess / MakeError values with both GetSuccess and GetError (does only one succeed?)` → `success: get=5 err=fail | error: get=fail err=bad`
+- v44.00: `GetSuccess / GetError with MakeError(probe_error{Code := 3})` → `success=fail error=3`
+- v44.00: `Read MakeSuccess / MakeError values with both GetSuccess and GetError (does only one succeed?)` → `success: get=5 err=fail | error: get=fail err=bad`
 
 ## Example
 ```verse

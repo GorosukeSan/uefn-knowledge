@@ -1,7 +1,7 @@
 # Characters.GetFortCharacter
 
 > Summary: Returns the `fort_character` for `InAgent`. Fails if `InAgent` is not a `fort_character`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetFortCharacter(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; the character obtained twice from the same target matches, and the reverse GetAgent matches): `P.GetFortCharacter[] twice → same object?, is GetAgent P?, IsActive → a plain entity has none (agents only)` → `same=1 agentIsP=1 active=1 players=1`
+- v44.00: `P.GetFortCharacter[] twice → same object?, is GetAgent P?, IsActive → a plain entity has none (agents only)` → `same=1 agentIsP=1 active=1 players=1`
 
 ## Example
 ```verse

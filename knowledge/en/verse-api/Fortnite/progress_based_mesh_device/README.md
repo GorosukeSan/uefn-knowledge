@@ -1,7 +1,7 @@
 # progress_based_mesh_device
 
 > Summary: This device is used to associate changes in progression with a mesh transition. As the device's progression changes, it will transition between a set of defined meshes. The ThresholdMesh field can be found under the 'Visuals' category on an instance of a progress_based_mesh_device in Unreal Editor Fortnite.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -58,6 +58,3 @@ progress_based_mesh_device<public> := class<concrete><final>(creative_device_bas
 | `EmptyEvent` | `EmptyEvent<public>:listenable(tuple()) = external {}` | This event is fired whenever 'CurrentProgress' reaches 0. |
 | `ProgressChangeEvent` | `ProgressChangeEvent<public>:listenable(float) = external {}` | This event is fired whenever 'CurrentProgress' value gets changed, whether through direct modification, or as a result of the Progress or Regress state. |
 | `ProgressThresholdCrossEvent` | `ProgressThresholdCrossEvent<public>:listenable(float) = external {}` | # This event fires whenever this device changes meshes as a result of 'CurrentProgress' value causing a new Threshold to be met. The ThresholdMeshe field can be |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

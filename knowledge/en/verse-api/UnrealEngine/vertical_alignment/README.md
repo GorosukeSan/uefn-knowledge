@@ -1,7 +1,7 @@
 # vertical_alignment
 
 > Summary: `widget` vertical alignment mode.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -18,4 +18,4 @@ vertical_alignment<native><public> := enum:
 ```
 
 ## Specification (declarations)
-- When `Orientation` of `stack_box` is `Vertical`, the main axis is vertical. `Distribution` is how the main-axis space is divided, and `VerticalAlignment` is the position within the area received by `Distribution` (read from the digest's "alignment comes after the area is made"; not verified in the editor).
+- When `Orientation` of `stack_box` is `Vertical`, the main axis is vertical. `Distribution` is how the main-axis space is divided, and `VerticalAlignment` is the position within the area received by `Distribution` (read from the digest's "alignment comes after the area is made").

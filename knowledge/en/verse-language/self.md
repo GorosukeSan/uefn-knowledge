@@ -1,7 +1,7 @@
 # Self
 
 > Summary: `Self` refers to the instance inside a method. It starts with a capital (lowercase `self` is V3506). It cannot be used in module-level or extension functions.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

@@ -1,7 +1,7 @@
 # Choosing among template islands and Feature Examples, and the flashing rules
 
 > Summary: an index of what the Creative template islands and the UEFN Project Browser Feature Examples and Game Examples teach, plus the photosensitivity (flashing) rules on the official Game Examples page.
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - If you do not know which template demonstrates what, you rebuild from scratch. Templates show mechanics and are not meant to be published as they are (similar islands get less exposure in Discover, see [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)).
@@ -31,8 +31,8 @@ Intro to UEFN (asset museum), Animation (Animated Mesh device, Control Rig, Sequ
 | Village Starter | How to build your own game mode |
 | Verse - Procedural Building | A building system written entirely in Verse ([ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md)) |
 
-### 4. Photosensitivity (rule from the official documentation, checked 2026-12-17)
-- No element may **flash more than 3 times per second** (up to 6 light/dark changes per second).
+### 4. Photosensitivity
+- The official Game Examples page sets this rule: no element may **flash more than 3 times per second** (up to 6 light/dark changes per second).
 - Keep flashing areas small. The guideline is a total area of at most one quarter of a 10-degree field square (341×256 pixels on a 15 to 17 inch 1024×768 display viewed from 22 to 26 inches).
 - Check flashing, strobing and pulsing parts with an online measuring tool.
 
@@ -41,4 +41,4 @@ Intro to UEFN (asset museum), Animation (Animated Mesh device, Control Rig, Sequ
 - Adding flashing effects (Niagara, lights, UI) without measuring their rate.
 
 ## Related
-- Official documentation (checked 2026-12-17): [Template islands](https://dev.epicgames.com/documentation/fortnite/template-islands-in-fortnite-creative), [Feature Examples](https://dev.epicgames.com/documentation/fortnite/unreal-editor-for-fortnite-feature-examples), [Game Examples](https://dev.epicgames.com/documentation/fortnite/build-a-game-in-unreal-editor-for-fortnite)
+- Official documentation (as of 2026-12-17): [Template islands](https://dev.epicgames.com/documentation/fortnite/template-islands-in-fortnite-creative), [Feature Examples](https://dev.epicgames.com/documentation/fortnite/unreal-editor-for-fortnite-feature-examples), [Game Examples](https://dev.epicgames.com/documentation/fortnite/build-a-game-in-unreal-editor-for-fortnite)

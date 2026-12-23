@@ -1,7 +1,7 @@
 # interactable_component.Disable
 
 > Summary: Disable interaction with the component. Disabled components do not provide interaction prompts.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Disable<native><override>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable interactable_component{} → IsEnabled, CanInteract, Start, InteractMessage` → `isEnabled=off canInteract=fail start=fail msg="Can't Interact" started=0 succeeded=0 canceled=0`
+- v44.00: `Disable interactable_component{} → IsEnabled, CanInteract, Start, InteractMessage` → `isEnabled=off canInteract=fail start=fail msg="Can't Interact" started=0 succeeded=0 canceled=0`
 
 ## Specification
 - After Disable, `IsEnabled[]` fails, and `CanInteract[]` and `Start[]` fail too. StartedEvent / SucceededEvent / CanceledEvent never fire (UEFN editor record).

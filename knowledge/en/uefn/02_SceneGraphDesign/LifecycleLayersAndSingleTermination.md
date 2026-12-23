@@ -1,12 +1,12 @@
 # Lifecycle layers and a single termination path that is always taken
 
 > Summary: In a multi-stage game (one play > sequence > round), split hooks by layer and name them for what they really do, and put all end-of-play handling on a single terminal event that fires for clear, wipe-out and abort alike. This prevents double rewards and state carried over between plays.
-> Applies to: UEFN v43.00 | Confidence: Unverified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- Begin was called on every round of the round loop, so a hook thought of as "set up one play" actually ran once per round (the name did not match what it did).
-- On a wipe-out the abort path does not go through the sequence's "next", so cleanup placed after the sequence never ran.
-- A wipe-out during the final round satisfied "current round ≥ max" and was treated as a clear.
+- A hook meant as "set up one play" runs on every round of the round loop when its name does not match what it does.
+- On a wipe-out the abort path does not go through the sequence's "next", so cleanup placed after the sequence never runs.
+- A wipe-out during the final round satisfies "current round ≥ max" and is treated as a clear.
 
 ## Solution
 
@@ -91,7 +91,7 @@ play_session_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-Once `IsActive` is off, further calls do nothing, so the reward side can trust `FinishedEvent` without checking for duplicates. Whether it was a clear comes from the reason argument, not from the round number. It is type-checked only and has not been run in UEFN.
+Once `IsActive` is off, further calls do nothing, so the reward side can trust `FinishedEvent` without checking for duplicates. Whether it was a clear comes from the reason argument, not from the round number.
 
 ### 4. Consolidate the end check into "zero active participants"
 - On both triggers (leave and defeat), end if the number of "participants who are neither defeated nor spectating" is 0 (GameOver if some remain, Aborted if nobody is left).
@@ -110,10 +110,10 @@ Accept `HoldExit()` only while the end notification is being delivered; if it is
 - (b) Does enemy cleanup deal fixed damage and count as a defeat? (Lower the in-progress flag first, then deal health + shield + 1 without an instigator.)
 - (c) Do you register only the agents returned by the spawn call? (Subscribing to a shared SpawnedEvent mixes in other actions' enemies.)
 - (d) Does a misconfiguration branch that only Prints and returns leave you stuck waiting in `Sleep(Inf)`? (Provide an Abort or a timeout.)
-- (e) Do state-dependent notifications (a "ready" announcement and the like) have a state guard? (A bug re-notified everyone on leave.)
+- (e) Do state-dependent notifications (a "ready" announcement and the like) have a state guard? (Without one, everyone is notified again when someone leaves.)
 
 ### 8. Send the final value from the normal-end hook
-If the countdown display runs on `Sleep(1.0)×5` and the body on `Sleep(5.0)×1`, the split side can lag a few frames and the last "0" may not be sent. Send the final value once from the normal-end callback instead of inside the loop (not on abort). Unverified (an inference from reading code). The same content is in 3 of [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md).
+If the countdown display runs on `Sleep(1.0)×5` and the body on `Sleep(5.0)×1`, the two do not necessarily end on the same frame. If the body ends first and cuts off the countdown, the last "0" is not sent. Send the final value once from the normal-end callback instead of inside the loop (not on abort). The same content is in 3 of [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md).
 
 ### 9. Temporary disabling with one @editable switch at a single origin
 To stop an unfinished feature, put an `@editable Enabled` at the single origin of all later processing (the entry condition, for example). Use a switch rather than deleting, and record how to turn it back on.

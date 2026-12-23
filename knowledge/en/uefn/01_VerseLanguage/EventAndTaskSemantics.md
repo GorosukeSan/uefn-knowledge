@@ -1,7 +1,7 @@
 # Semantics of event and task (Signal is not queued)
 
 > Summary: A basic `event(t)` is a rendezvous, not a mailbox. A Signal sent when nobody is awaiting is lost. If you wait for a reply, set up the wait before the Signal (spawn runs in place up to its first suspension). A `task(t)` is obtained only through spawn, and Await caches the result; do not Await a task that may be cancelled directly. Refer to this when building notifications with your own events (for Await loops and v43 Subscribe see [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
-> Applies to: UEFN v43.00 | Confidence: Official docs (the Signal behavior in section 1 is Verified (v43.00); sections 6 and 8 are Unverified and section 7 is Partially verified; each item carries its own marker)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If the order is "Signal, then the other side Awaits", the notification is lost and the waiter waits forever.
@@ -11,16 +11,16 @@
 ## Solution
 
 ### 1. Signal is not queued
-- A Signal sent when nobody is awaiting is discarded (official docs).
+- A Signal sent when nobody is awaiting is discarded.
 - A Signal that arrives while an Await loop is processing is lost. For notifications that must not be missed, record the state (a variable) before Signal and have the waiter read the state when it wakes (-> "requests that arrive while running are naturally ignored" in step 4 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md) relies on this property).
-- A task that newly `Await`s during a `Signal` is not woken by that Signal and waits for the next one (declared in the digest).
-- From v43, callbacks registered with Subscribe are also called **synchronously** inside `Signal` (from the description of `signalable.Signal` in the digest). Right after `Signal`, the value written by the callback is visible (Verified (v43.00)).
-- One Signal resumes **all tasks that Awaited before that Signal**, concurrently, in the order they started waiting. Each task runs until its next wait and then yields to the next (from the description of `event.Signal` in the v43 digest). Verified (v43.00): three tasks awaiting an `event()` all resumed on a single Signal.
-  - The Book of Verse says "one Signal wakes one", but it disagrees with the digest, so we do not adopt it (priority of information: digest > official docs).
+- A task that newly `Await`s during a `Signal` is not woken by that Signal and waits for the next one.
+- From v43, callbacks registered with Subscribe are also called **synchronously** inside `Signal`. Right after `Signal`, the value written by the callback is visible.
+- According to the digest, one Signal resumes **all tasks that Awaited before that Signal**, concurrently, in the order they started waiting. Each task runs until its next wait and then yields to the next.
+  - The Book of Verse says "one Signal wakes one", but in a v43.00 session three tasks awaiting an `event()` all resumed on a single Signal.
   - If you want to process one at a time (a work queue), do not use an event; push requests into an array and let a single waiter take them out in order.
-- Signalling the same event again from inside a waiter's processing (including coming back via another event) makes the handling of the remaining waiters of the outer Signal hard to predict (Unverified). Avoid designs that loop through chains of Signals.
+- Avoid signalling the same event again from inside a waiter's processing (including coming back via another event). It causes loops through chains of Signals. In a Verse runtime outside UEFN, the other waiters woken by the same Signal had not yet returned to their next Await, so they did not receive the nested Signal.
 
-### 2. When waiting for a reply, set up the wait first (official docs)
+### 2. When waiting for a reply, set up the wait first
 The body of a spawn runs **in place** up to its first suspension point (before the caller moves on), so if you write `spawn{Reply.Await()}` first, the wait is already in place before you Signal Request.
 ```verse
 using { /Verse.org/Simulation }
@@ -49,9 +49,9 @@ price_query_component<public> := class<final_super>(component):
             ReplyEvent.Signal(Count * 100)
 ```
 (type-checked, v44.00)
-- What looked in a real project like "the spawned processing runs later than the caller" was the part after the first wait of the spawned processing (-> step 4 of [SpawnGenerationGuard](SpawnGenerationGuard.md)). The part before the first wait runs synchronously.
+- What looks like "the spawned processing runs later than the caller" is the part after the first wait of the spawned processing (-> step 4 of [SpawnGenerationGuard](SpawnGenerationGuard.md)). The part before the first wait runs synchronously.
 
-### 3. Separate producer and consumer authority by type (official docs)
+### 3. Separate producer and consumer authority by type
 `event(t)` implements `awaitable(t)` and `signalable(t)` (and, from v43, `listenable(t)`). Passing it as `awaitable(t)` / `listenable(t)` to the consumer and as `signalable(t)` to the producer turns a wrong operation (Signal from the consumer side) into 3506. All of these exist in standard modules, so declaring the same names yourself gives an ambiguity error.
 ```verse
 using { /Verse.org/Simulation }
@@ -79,13 +79,13 @@ counter_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - `awaitable` lives in `/Verse.org/Concurrency`, so that using is required.
-To make an event you expose externally impossible to Signal, use `MakeProxyListenable` (v43; -> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). The proxy's Await / Subscribe receive values at the same timing as the original event (Verified (v43.00)).
+To make an event you expose externally impossible to Signal, use `MakeProxyListenable` (v43; -> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). The proxy's Await / Subscribe receive values at the same timing as the original event.
 
-### 4. `task(t)` (official docs)
+### 4. `task(t)`
 - A `task(t)` can be obtained only through `spawn` (`T:task(int) = spawn{Compute()}`).
 - One task can be Awaited from several places, and when it completes they resume in the order they started waiting. Awaiting an already completed task returns the same value immediately, so you may call it any number of times.
-- **Do not Await a task that may be cancelled directly.** The Book of Verse says "Awaiting a cancelled task propagates the cancellation to the caller", but because `task.Cancel` cannot be called from user code (below), this form cannot be tried directly in UEFN, so it is Unverified (v43.00). As a precaution, prepare an event that the task Signals on both completion and interruption (Signal inside `defer`) and wait for that with a race.
-- Querying the state (Completed / Canceled, etc.) and `task.Cancel()` are `<epic_internal>` and unavailable to users. Calling `task.Cancel` in v43.00 gives 3593 (Build-verified (v43.00)). Manage "has it finished" with your own `var` and `defer`. For a task you want to stop, structure it so that a branch that Awaits and a branch for a stop event race.
+- **Do not Await a task that may be cancelled directly.** The Book of Verse says "Awaiting a cancelled task propagates the cancellation to the caller". Prepare an event that the task Signals on both completion and interruption (Signal inside `defer`) and wait for that with a race.
+- Querying the state (Completed / Canceled, etc.) and `task.Cancel()` are unavailable to users. Calling `task.Cancel` gives 3593 in v43.00, and 3506 in v44.10 because the digest does not have it. Manage "has it finished" with your own `var` and `defer`. For a task you want to stop, structure it so that a branch that Awaits and a branch for a stop event race.
 - To join several tasks, Await each of them inside sync.
 ```verse
 using { /Verse.org/Simulation }
@@ -106,6 +106,10 @@ job_component<public> := class<final_super>(component):
     Worker()<suspends>:void =
         defer:
             WorkerFinished.Signal()   # defer runs even if cancelled
+        WorkUntilStopped()
+
+    # keep the race in a different function from the defer (so the defer also runs without the Verse VM)
+    WorkUntilStopped()<suspends>:void =
         race:
             StopEvent.Await()         # stop from outside
             DoWork()
@@ -113,22 +117,21 @@ job_component<public> := class<final_super>(component):
     DoWork()<suspends>:void =
         Sleep(5.0)
 ```
-(type-checked, v44.00)
+(type-checked, v44.10)
 
 ### 5. Sharing and subscribing to state
 - From v43 you can register several handlers with `Subscribe` on `event` itself (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). The Book of Verse's `subscribable_event` is `<epic_internal>` and unusable.
 - An event that returns immediately to waiters arriving after it was Signalled once (a sticky type) is not in the v43.00 digest. For now build one yourself with `var Done:logic` + `event`.
 
-### 6. Check that the `Await` side has no "exit path that sends no notification" (Unverified. A shape found by reading code; not confirmed in the editor)
+### 6. Check that the `Await` side has no "exit path that sends no notification"
 - While one side waits for a completion event, there is a pattern where the UI disappears through respawn, defeat, forced movement and so on, the completion event is never sent, and the waiting side stops forever. For code that waits on an event, review (a) whether a notification is sent on exit paths other than closing (interruption, leaving), and (b) whether there is a timeout.
-- Checklist items of the same kind: players who join midway are counted differently so the condition is met early; a flag for testing remains in production.
 
-### 7. When several processes run on the same signal, the order depends on subscription order (Partially verified. The order was determined from log timestamps)
-- An entry point that returns "moved" after only "scheduling the move" finishes before the plan is carried out and the plan is dropped, if another subscriber (a stage switch) runs on the same signal. State "once accepted it always completes" as the contract of the entry point (write it in the interface comment). Make the method chosen by the caller (move as is / drop at the destination, etc.) a parameter, and keep the "in progress" state inside the entry point.
+### 7. When several processes run on the same signal, the order depends on subscription order
+- Suppose an entry point returns "done" after only scheduling the work. If another subscriber that switches the state runs first on the same signal, the scheduled work is dropped without being carried out. State "once accepted it always completes" as the contract of the entry point (write it in the interface comment). If there are several methods, let the caller choose one with a parameter, and keep the "in progress" state inside the entry point.
 - Put a state mark meant to be exclusive (such as "event in progress") in the first call that happens, before entering a wait. If you put it after `Sleep(0.0)`, another flow can slip through the check during that one frame (-> step 8 of [FrameTimingAndSleep](FrameTimingAndSleep.md)).
 
-### 8. When one Signal causes several changes, receive them with `Subscribe` and push them into your own queue (Unverified. A design judged to be able to drop notifications; dropping was not observed in the editor)
-- In a place where one process changes many states in succession (attaching and detaching everyone's identifiers on a stage switch, attaching an area identifier and membership in succession, etc.), a reporter that waits one at a time in an `Await` loop may miss the second and later Signals (-> 1).
+### 8. When one Signal causes several changes, receive them with `Subscribe` and push them into your own queue
+- Sometimes one process changes state many times in succession. If the loop goes straight from one `Await` to the next, three Signals sent in a row all arrived in a v44.10 session. But if reporting includes another wait such as `Sleep`, Signals sent during it are missed (-> 1).
 - Push the differences into a queue with `event.Subscribe` (listenable since v43.00), wake the waiter with your own event and report in order. If you report directly inside the receiver, the decision is made "while the state is being changed".
 
 ## Anti-patterns

@@ -1,7 +1,7 @@
 # wilds_plant_device
 
 > 要約: プレイヤーが起爆して打ち上げられる爆発する実を持つ植物を作るデバイス。成長・爆発・打ち上げのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -57,6 +57,3 @@ wilds_plant_device<public> := class<concrete><final>(creative_device_base):
 | [Explode](Explode.md) | Detonates the plant if the device is enabled. |
 | [SetInfiniteRegrowths](SetInfiniteRegrowths.md) | Sets whether the plant can always regrow after launching a projectile or being destroyed. |
 | [SetMaximumRegrowths](SetMaximumRegrowths.md) | Sets how many times the plant can regrow after launching a projectile or being destroyed. * This applies across the devi |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

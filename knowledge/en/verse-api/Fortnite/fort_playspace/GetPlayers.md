@@ -1,7 +1,7 @@
 # fort_playspace.GetPlayers
 
 > Summary: Get all human `player`s that are in the current `fort_playspace`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetPlayers<public>()<transacts>:[]player
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Number of GetPlayers / GetParticipants` → `players=1 participants=1`
+- v43.12: `Number of GetPlayers / GetParticipants` → `players=1 participants=1`
 
 ## Example
 ```verse

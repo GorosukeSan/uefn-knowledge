@@ -1,7 +1,7 @@
 # text_block
 
 > Summary: Text block widget. Displays text to the user.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse

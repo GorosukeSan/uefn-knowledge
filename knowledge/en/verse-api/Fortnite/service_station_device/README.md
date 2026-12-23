@@ -1,7 +1,7 @@
 # service_station_device
 
 > Summary: A one stop automated refueling and repairing station for your vehicles.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -87,6 +87,3 @@ service_station_device<public> := class<concrete><final>(creative_device_base, h
 | [Disable](Disable.md) | Disable this object. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
 | [IsAnyVehicleInside](IsAnyVehicleInside.md) | Check if any vehicle is inside the service station. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

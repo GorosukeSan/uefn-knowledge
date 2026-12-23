@@ -1,7 +1,7 @@
 # entity.FindOverlapHits
 
 > Summary: Find all objects in the scene that currently overlap this entity.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -36,16 +36,16 @@
 | Overlapping position | ② `A.FindOverlapHits(Transform)` (a position overlapping B) | 1 result (B). Source = A's mesh; A itself is not returned |
 | — | ③ `A.FindOverlapHits(Transform, collision_sphere{Radius := 30.0})` (where A and B overlap) | 2 hits (B and **A itself**). `SourceComponent` is false, `SourceMeshHandle.GetComponent[]` fails, and `SourceMeshHandle.GetEntity[]` is the **simulation entity**. The same whether called from B or from the simulation entity |
 | Child overlap | ② A parent P with a mesh, moved to where only the child overlaps (the parent's mesh does not overlap the target) | 0 results. The child entity's mesh is not used |
-- Partially verified (v44.00, in the editor): `A.FindOverlapHits() on cubes A and B overlapped with an offset of 50` → `hits=4 hitOther=true withSourceComponent=4`
-- Partially verified (v44.00, in the editor): `FindOverlapHits(transform) when A is placed far away (Up+5000)` → `hits=0 hitOther=false withSourceComponent=0`
-- Partially verified (v44.00, in the editor): `Place a collision_sphere of radius 10 at the center of B and FindOverlapHits(transform, volume)` → `hits=9 hitOther=true withSourceComponent=0`
-- Partially verified (v44.00, in the editor): `FindOverlapHits() of the character entity itself (no volume; the Source side handle)` → `charEntity.FindOverlapHits() n=0 `
-- Partially verified (v44.00, in the editor): `FindOverlapHits() / FindSweepHits(300 down) of the player (agent) entity` → `playerEntity overlap=0 sweepDown=0`
-- Verified (v44.00, in the editor; whether they overlap as determined by center distance agrees at 4 distances): `Compare FindOverlapHits for two meshes (100 cm cubes) with the overlap expected from the distance between centres` → `d50.000000:1 d90.000000:1 d110.000000:0 d300.000000:0 `
+- v44.00: `A.FindOverlapHits() on cubes A and B overlapped with an offset of 50` → `hits=4 hitOther=true withSourceComponent=4`
+- v44.00: `FindOverlapHits(transform) when A is placed far away (Up+5000)` → `hits=0 hitOther=false withSourceComponent=0`
+- v44.00: `Place a collision_sphere of radius 10 at the center of B and FindOverlapHits(transform, volume)` → `hits=9 hitOther=true withSourceComponent=0`
+- v44.00: `FindOverlapHits() of the character entity itself (no volume; the Source side handle)` → `charEntity.FindOverlapHits() n=0 `
+- v44.00: `FindOverlapHits() / FindSweepHits(300 down) of the player (agent) entity` → `playerEntity overlap=0 sweepDown=0`
+- v44.00: `Compare FindOverlapHits for two meshes (100 cm cubes) with the overlap expected from the distance between centres` → `d50.000000:1 d90.000000:1 d110.000000:0 d300.000000:0 `
 
 ## Notes
 - ③ "only decides the field", so to exclude yourself, remove yourself (`GetEntity[]` / `TargetComponent.Entity`) from the result.
-- ② used only the entity's own mesh and not the meshes of child entities (v43.12, in the editor). ① is probably the same (unverified for ①). This does not match the "compound inputs (like an entity hierarchy)" comment of `overlap_hit`. To test with multiple meshes, call it once for each entity that has a mesh.
+- This does not match the "compound inputs (like an entity hierarchy)" comment of `overlap_hit`. To test with multiple meshes, call it once for each entity that has a mesh.
 - Floors are also returned as overlaps. Sweep is better suited to checking a destination.
 - Targets are Scene Graph entities and creative_prop. A StaticMesh actor placed in the level is not returned (`UEFN\Knowhow\Knowledge\02_SceneGraphDesign\SceneGraphApiConstraints.md`).
 

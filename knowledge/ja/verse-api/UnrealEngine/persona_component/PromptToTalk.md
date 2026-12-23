@@ -1,7 +1,7 @@
 # persona_component.PromptToTalk
 
 > 要約: 指示（`Instructions`）でセッションに問いかけ、その結果をチャンネルへ音声で話させる。割り込みルールで送信できない場合や、ペルソナがチャンネルにいない場合は失敗する（`<decides>`）。`PromptInterrupt` を取るオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

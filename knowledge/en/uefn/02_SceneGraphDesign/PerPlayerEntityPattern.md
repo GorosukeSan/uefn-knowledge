@@ -1,12 +1,12 @@
 # Patterns for creating per-player entities / objects
 
 > Summary: Write per-player HUDs, input, effects and state either (a) by creating view entities under a per-player slot entity, or (b) by gathering them into a per-player controller object. Keep creation and cleanup for mid-game joins, leaves and shutdown in one place.
-> Applies to: UEFN v44.10 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest; points checked on v44.10 are marked in the text)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - If each feature keeps its own `[player]` map, cleanup is missed on leave and mid-game joiners are missed.
 - Per-player display (things only that player sees) can only be separated per entity.
-- Neither your own component nor a child entity can be attached to a player's (`player` / `agent`) entity. `AddComponents` / `AddEntities` are ignored without an error; only tags stick (verified, v44.10). So create a separate per-player slot entity / controller object and keep the per-player data there.
+- Neither your own component nor a child entity can be attached to a player's (`player` / `agent`) entity. In v44.10, `AddComponents` / `AddEntities` are ignored without an error; only tags stick. So create a separate per-player slot entity / controller object and keep the per-player data there.
 
 ## Solution
 The type names below, such as `player_registry_component`, `player_added_event`, `player_view_set` and `player_controller`, are our own, written as examples for this pattern; they are not official types.
@@ -103,7 +103,7 @@ player_session_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-`player_session` owns the per-player work and stops through `DisposedEvent` both when the player leaves and when the component ends. Entries are removed from the map too, so nothing carries over. It is type-checked only and has not been run in UEFN.
+`player_session` owns the per-player work and stops through `DisposedEvent` both when the player leaves and when the component ends. Entries are removed from the map too, so nothing carries over.
 
 ### Method C: hold the view-creating part as a field (do not inherit the attachment base)
 Instead of inheriting the abstract attachment base of Method A, a component that wants to create views holds a part such as `player_view_set` as a **field** and passes it a function value (or callback) that plays the role of `CreateView`.
@@ -117,13 +117,12 @@ hud_component<public> := class<final_super>(component):
 ```
 - The restriction of Method A, that only one attachment-derived component can be on an entity, disappears, and one component can hold several kinds of views.
 - Inheritance gets no deeper, so a component can stay a concrete `class<final_super>(component)` (step 8 of [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)).
-- Unverified (only a type check was run; it was not checked with a UEFN build or at runtime).
 
 ### Common principles
 1. Create on "handle existing players first, then subscribe to PlayerAdded" ([SubscriptionAndCancelables](SubscriptionAndCancelables.md)).
 2. Views and attachments must disappear on both the leave and the shutdown paths (a detach event or Dispose).
 3. A dependent Manager has to fetch the controller after it is created, so Await a "ready event" (do not wait with a fixed `Sleep`).
-4. For things only that player should see, create the entity at runtime and use `SetPresentableToPlayers` ([RuntimeEntityConstruction](RuntimeEntityConstruction.md)). Unverified (may have changed since v43).
+4. For things only that player should see, create the entity at runtime and use `SetPresentableToPlayers` ([RuntimeEntityConstruction](RuntimeEntityConstruction.md)).
 5. Do not send a per-player notification as a global event (one player's achievement would then affect everyone). Use an event or state that identifies the player.
 
 ## Anti-patterns

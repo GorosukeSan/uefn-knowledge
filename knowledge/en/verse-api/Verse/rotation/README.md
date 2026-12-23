@@ -1,7 +1,7 @@
 # rotation
 
 > Summary: An abstract representation of an orientation change in 3d-space.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -69,7 +69,7 @@ rotation<native><public> := struct<concrete><predicts><uht_comparable>:
 - `/UnrealEngine.com/Temporary/SpatialMath` also has `rotation` (X/Y/Z coordinates; see [UnrealEngine/rotation](../../UnrealEngine/rotation/README.md)). It is a different type, so for conversion use [FromRotation](../../UnrealEngine/SpatialMath/FromRotation.md) (overloaded in both directions).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `= comparison of rotations (Identity vs. YPR(0,0,0) / YPR(360,0,0)) and ToString` → `identityEq=true yaw360Eq=true str={Axis = {Forward = 0.000000, Left = 0.000000, Up = -1.000000}, Angle = 90.000000}`
+- v44.00: `= comparison of rotations (Identity vs. YPR(0,0,0) / YPR(360,0,0)) and ToString` → `identityEq=true yaw360Eq=true str={Axis = {Forward = 0.000000, Left = 0.000000, Up = -1.000000}, Angle = 90.000000}`
 
 ## Notes
 - `=` compares quaternions as they are. A rotation made by turning 360 degrees with an axis and angle (the quaternion is multiplied by -1), or one with different rounding in the calculation, gives false even if it faces the same way. Compare "same orientation" with `AngularDistanceDegrees(A, B) < tolerance`.

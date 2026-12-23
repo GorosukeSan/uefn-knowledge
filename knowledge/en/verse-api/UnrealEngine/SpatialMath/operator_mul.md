@@ -1,7 +1,7 @@
 # SpatialMath.operator'*'
 
 > Summary: Makes a `vector2` by component-wise multiplication of `Left` and `Right`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -34,10 +34,9 @@
 
 ## Specification
 - There is no vector2 × vector2, vector2i × vector2i or vector2i × float (v43.12 digest).
-- Partially verified (v43.12, in the editor).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector3*2 / 2*vector3 / vector3*vector3 / vector2*0.5 / vector2i*3` → `v3*2=(X=2.000000,Y=4.000000,Z=6.000000) 2*v3=(X=2.000000,Y=4.000000,Z=6.000000) v3*v3=(X=2.000000,Y=6.000000,Z=12.000000) v2*0.5=(X=2.000000,Y=3.000000) 3*v2=(X=3.000000,Y=6.000000) v2i*3=(X=6,Y=-9)`
+- v44.00: `vector3*2 / 2*vector3 / vector3*vector3 / vector2*0.5 / vector2i*3` → `v3*2=(X=2.000000,Y=4.000000,Z=6.000000) 2*v3=(X=2.000000,Y=4.000000,Z=6.000000) v3*v3=(X=2.000000,Y=6.000000,Z=12.000000) v2*0.5=(X=2.000000,Y=3.000000) 3*v2=(X=3.000000,Y=6.000000) v2i*3=(X=6,Y=-9)`
 
 ## Notes
 - There is no operator that applies a rotation to a vector (on the UE side it is `Rotation.RotateVector(V)`). On the /Verse.org side, `V * Rotation` and `V * Transform` are operators ([operator'*'](../../Verse/SpatialMath/operator_mul.md)).

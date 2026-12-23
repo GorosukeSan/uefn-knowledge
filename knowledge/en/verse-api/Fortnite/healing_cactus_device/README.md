@@ -1,7 +1,7 @@
 # healing_cactus_device
 
 > Summary: Use to create a cactus with healing fruits that can be burst to heal nearby players.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -45,6 +45,3 @@ healing_cactus_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
 | [Grow](Grow.md) | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If |
 | [Burst](Burst.md) | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

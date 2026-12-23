@@ -1,7 +1,7 @@
 # text_overflow_policy
 
 > 要約: テキストがはみ出したときの扱い（クリップ、省略記号など）を表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

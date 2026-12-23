@@ -1,7 +1,7 @@
 # entity.ContainsAllTags
 
 > 要約: 配列の型が全部付いていれば成功。空の配列なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ ContainsAllTags<override><native><final>(tag_types:[]castable_subtype(tag))<deci
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a だけ付いた entity で ContainsAllTags（空 / a / a,b）` → `empty=ok a=ok ab=fail`
-- 確認済み（v44.00 実機、互いの結果と、親からの FindDescendantEntitiesWithTag の件数が一致）: `ContainsTag / ContainsAnyTag / ContainsAllTags と、親からの FindDescendantEntitiesWithTag・外した後の数を比べる` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
+- v44.00: `a だけ付いた entity で ContainsAllTags（空 / a / a,b）` → `empty=ok a=ok ab=fail`
+- v44.00: `ContainsTag / ContainsAnyTag / ContainsAllTags と、親からの FindDescendantEntitiesWithTag・外した後の数を比べる` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
 
 ## 例
 ```verse

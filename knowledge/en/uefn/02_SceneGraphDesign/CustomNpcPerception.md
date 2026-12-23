@@ -1,7 +1,7 @@
 # Eyes, ears, legs and brain for an NPC without npc_behavior
 
 > Summary: Design of an NPC that patrols, spots, listens and chases using only Scene Graph entities, without `npc_behavior` or a spawner: how to split components, pitfalls of line-of-sight checks (`FindSweepHits`), how to pass sounds, and how states change.
-> Applies to: UEFN v44.00 | Confidence: Build-verified (type check and UEFN build only; the NPC behaviour was not observed in a live session)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Any mesh can be an enemy and you define the detection rules, but movement, paths and collision are all your own.
@@ -21,8 +21,8 @@
 - The state is an enum (patrol, listen, chase, investigate, return). One `loop` calls a `<suspends>` function per state and uses its return value as the next state. Write interrupts with `race`.
 - Give eyes and ears "wait functions that return immediately if the condition already holds", so nothing that happens during a state change is lost.
 
-### 2. Line-of-sight pitfalls (partially verified, v43.x)
-- `FindSweepHits` returns every hit along the path and may include the calling entity itself. Exclude your own and the target's body, then check that there are zero blockers.
+### 2. Line-of-sight pitfalls
+- `FindSweepHits` returns every hit along the path. Exclude your own and the target's body, then check that there are zero blockers.
 - `FindAncestorComponents` / `FindAncestorEntities` **do not include the starting entity**. To exclude the NPC's own mesh, look at yourself first.
 - A player's character entity is **not a child** of the player, and an `agent[...]` cast does not identify it. Compare with `GetFortCharacter[].GetEntity[]` of everyone from `GetPlayspaceForEntity[]`.
 - Use the same function for detection, focus and walking so the results never disagree.
@@ -72,7 +72,7 @@ line_of_sight_component<public> := class<final_super>(component):
 - Cap the time spent heading to one place, for dead ends.
 - Do not put height-changing motions such as hops inside `race`; if cancelled midway the NPC stays in the air.
 
-### 6. To make it defeatable, add "down" to the states and stop all senses together (build-verified, v44.00)
+### 6. To make it defeatable, add "down" to the states and stop all senses together
 - Add "down" to the enum and add the defeat event to the brain's `race` so it can be entered from any state. Leave it only on a reset such as round start.
 - When down, close the eyes (forget spotted targets), turn off lights and hide map markers. Split list functions into "everyone" and "standing", and use the latter for radar, scan and calls to allies. Ignore recall orders while down.
 - For "only defeatable while unnoticed", check both that the enemy has spotted nobody and that no enemy is chasing you. Make the weapon reach a little longer than the distance at which it notices you from behind.

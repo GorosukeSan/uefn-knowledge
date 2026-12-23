@@ -1,7 +1,7 @@
 # quest_participant.OnJoin
 
 > Summary: Called after this participant has joined `Quest`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnJoin<native><native_callable><protected>(Quest:quest, Info:quest_participant_i
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Join Q with Contribute=false and Q2 with the default` → `log=[Q.OnJoin(c=0o=1r=1),P.OnJoin(c=0o=1r=1),C.OnJoin,Q2.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Join Q with Contribute=false and Q2 with the default` → `log=[Q.OnJoin(c=0o=1r=1),P.OnJoin(c=0o=1r=1),C.OnJoin,Q2.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## Specification (declarations)
 - Editor record: on Join the call order is quest → participant → collection.

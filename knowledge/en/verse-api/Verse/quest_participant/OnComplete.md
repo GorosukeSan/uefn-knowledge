@@ -1,7 +1,7 @@
 # quest_participant.OnComplete
 
 > Summary: Called after a quest this participant is in has completed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnComplete<native><native_callable><protected>(Quest:quest, Info:quest_participa
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Activate → Complete(succeed) with two participants` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,Q.OnComplete(succeed),P.OnComplete(succeed),P.OnComplete(succeed),C.OnComplete(succeed)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Activate → Complete(succeed) with two participants` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,Q.OnComplete(succeed),P.OnComplete(succeed),P.OnComplete(succeed),C.OnComplete(succeed)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## Specification (declarations)
 - Editor record: with 2 participants in the same quest, it is called once per participant (2 times in total), then `OnComplete` of the collection once (`Q.OnComplete, P, P, C.OnComplete`).

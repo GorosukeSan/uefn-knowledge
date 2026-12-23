@@ -1,7 +1,7 @@
 # capture_area_device.GetRadius
 
 > 要約: 占領エリアの半径（m）を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetRadius<public>()<reads>:float = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの GetRadius` → `0.250000`
+- v44.00: `置いたままの GetRadius` → `0.250000`
 <!-- CHK:BEGIN -->
 
 ## 例

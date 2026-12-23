@@ -1,7 +1,7 @@
 # vote_option_interface.CastVote
 
 > 要約: `Agent` の票をこの選択肢に投じようと試みる。投票グループが投票を開始していて、`Agent` に残り票があれば成功し、なければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ CastVote<public>(Agent:agent)<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、投票数・HasAgentVoted の変化と、投票のイベント）: `vote_option_device を vote_option_interface で受け、BeginVote の前と後の CastVote[P]・HasAgentVoted・GetVoteCount・GetVoteGroup・GetOptionDescription → EndVote` → `beforeBegin cast=0 count=0 | after has=0 cast=1 has=1 count=1 group=some desc=[] ev=cast`
+- v44.00: `vote_option_device を vote_option_interface で受け、BeginVote の前と後の CastVote[P]・HasAgentVoted・GetVoteCount・GetVoteGroup・GetOptionDescription → EndVote` → `beforeBegin cast=0 count=0 | after has=0 cast=1 has=1 count=1 group=some desc=[] ev=cast`
 
 ## 例
 ```verse

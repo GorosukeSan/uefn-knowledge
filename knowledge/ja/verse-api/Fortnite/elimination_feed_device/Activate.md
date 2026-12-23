@@ -1,7 +1,7 @@
 # elimination_feed_device.Activate
 
 > 要約: このデバイスを作動させる。`Agent` を実行の instigator とするオーバーロードと、引数なしのオーバーロードがある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@ Activate<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Activate(P) → Disable → Enable` → `no error`
+- v44.00: `Activate(P) → Disable → Enable` → `no error`
 
 ## 例
 ```verse

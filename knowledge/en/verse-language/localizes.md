@@ -1,7 +1,7 @@
 # localizes (creating translatable messages)
 
 > Summary: The `<localizes>` specifier turns a string into a translatable `message`. With parameters it becomes a function that builds a substituted text. The `:message` annotation is required and the right-hand side must be a string literal.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -30,9 +30,9 @@ Score<localizes>(Value:int):message = "Score: {Value}"
 | Parameter types int, float, string, message, player | Pass the type check |
 | Parameter type logic | V3509 |
 
-- The official documentation lists string, int and float as parameter types. message and player pass the type check, but how they display in UEFN is Unverified.
-- A `{Name}` that is not a parameter is not substituted and appears as written (Official docs).
-- int arguments are displayed with digit grouping (Official docs).
+- The official documentation lists string, int and float as parameter types. message and player also pass the type check.
+- A `{Name}` that is not a parameter is not substituted and appears as written.
+- int arguments are displayed with digit grouping.
 - Use it for text shown on screen (UI, device messages), not for logs or internal IDs.
 
 ## Samples

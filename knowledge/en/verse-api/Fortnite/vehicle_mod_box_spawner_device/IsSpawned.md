@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.IsSpawned
 
 > Summary: Check if this device currently has a spawned mod box.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsSpawned<public>()<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SpawnBox → IsSpawned → DespawnBox → IsSpawned` → `afterSpawn=true afterDespawn=false`
+- v44.00: `SpawnBox → IsSpawned → DespawnBox → IsSpawned` → `afterSpawn=true afterDespawn=false`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # branch
 
 > Summary: `branch:` starts its body as a child task running alongside the caller and continues without waiting. It returns no value, stops when the current task ends or is cancelled, and is not allowed in loops.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 ```verse
@@ -26,15 +26,14 @@ branch:
 - The body runs immediately up to its first wait, then execution continues after the `branch`.
 - The body keeps running after the enclosing function returns normally, as long as the same task continues.
 - When the task ends or is stopped (for example by losing a `race`), the body is cancelled and its `defer` runs.
-- Failure is not allowed in the body (`Source-read`).
+- Failure is not allowed in the body. A bare failable expression such as `A[3]` is V3512.
 - Unlike [spawn](spawn.md) (not stopped by the caller's cancellation, a single call only), `branch` is a child of the current task and can contain a block.
 - If you need the result, `spawn` and `Await()`, or use [sync](sync.md).
 
 ## Observed behaviour
-- `Verified` (v44.00): the body runs to the end after the function has returned.
-- `Verified` (v44.00): a `branch` inside a spawned task is cancelled, running `defer`, when that task ends.
-- `Verified` (v44.00): when the enclosing work loses a `race`, the body is cancelled.
-- Stopping when tasks such as `OnBegin` end is `Unverified`.
+- v44.00: the body runs to the end after the function has returned.
+- v44.00: a `branch` inside a spawned task is cancelled, running `defer`, when that task ends.
+- v44.00: when the enclosing work loses a `race`, the body is cancelled.
 
 ## Samples
 (type-checked, v44.10)

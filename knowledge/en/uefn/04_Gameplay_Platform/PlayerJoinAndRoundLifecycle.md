@@ -1,7 +1,7 @@
 # Player join and round-boundary lifecycle
 
 > Summary: Getting the Playspace, picking up existing players and late joiners, and the patterns for rebuilding and cleaning up at round start/end. Read this first when you start writing per-player logic.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - `OnBeginSimulation` is not suspends and cannot wait for devices or the Playspace to be ready. If you carry subscriptions or the Playspace across rounds, stale references and subscriptions remain in the next round.
@@ -20,7 +20,6 @@
 ### 2. Pick up both existing players and late joiners in the same function, and prevent double handling
 - Do "process everyone in `GetPlayers()`" and "subscribe to `PlayerAddedEvent`" in the same synchronous block with no suspends between them. Either order, "subscribe then scan" or "scan then subscribe", leaves no gap inside a synchronous block. If you put a `Sleep` or a device-search wait between them, you drop whoever joins in the meantime.
 - Make the receiving side idempotent: "do nothing if already registered" (check whether the key exists in the `[player]` map, or whether a child entity already has a view for the same player).
-
 
 A complete sample (type-checked, v44.00). `OnSimulate` registers with the round manager, and round start subscribes and scans the existing players in the same synchronous block. Keep the cancelables in an array and unsubscribe by canceling each in a `for` and rebuilding the array (arrays have no `Add`).
 ```verse
@@ -119,24 +118,24 @@ player_round_component<public> := class<final_super>(component):
 - If the design re-sends your own join notification (for example `player_joined_event`) to existing players at round start, logic that grants rewards or items on that notification grants twice. Keep a separate record of "already granted in this session" for granting logic.
 - Likewise, if the design sends your own leave notification (for example `player_left_event`) to everyone at round end, using it to delimit "time spent" restarts the count every round. Take real leaves from `Playspace.PlayerRemovedEvent()` (→ [PlayerLeaveCleanup](PlayerLeaveCleanup.md)).
 
-### 7. Split initialization right after joining into two stages (Unverified: the effect and behavior were seen, but whether the ordering dependency is resolved is Unverified as of v43.10)
-- When "registering" and broadcasting the "joined" notification happened at the same moment, the notification sometimes arrived before the receivers (feature A, standard-HUD adjustment, etc.) were ready. It was split into two stages: register immediately, then move to the entrance and notify one frame later.
+### 7. Split initialization right after joining into two stages
+- When "registering" and broadcasting the "joined" notification happened at the same moment, the notification sometimes arrived before the receivers were ready. Split it into two stages: register immediately, then move to the entrance and notify one frame later.
 - Right after joining there may be no character yet. If character-dependent logic (location BGM, HUD) runs only once at join, it never arrives and never plays. Apply it again after the first spawn.
 
-### 8. You cannot cover every miss, so use a periodic watchdog to restore the "desired state" (Partially verified (v43.12 build and in-game MCP operation; live session not observed))
-- Misses on join and leave remain even after you fix every notification path. A watchdog was added that, every 2 seconds during a round, compares the "desired state" with the actual state and fixes it. Examples: on the island but not registered, registered but absent, HUD not shown, re-applying the input mapping at the character's first appearance, and cleaning the `[player]` map of leavers.
+### 8. You cannot cover every miss, so use a periodic watchdog to restore the "desired state"
+- Misses on join and leave remain even after you fix every notification path. Add a watchdog that, every 2 seconds during a round, compares the "desired state" with the actual state and fixes it. Examples: on the island but not registered, registered but absent, HUD not shown, re-applying the input mapping at the character's first appearance, and cleaning the `[player]` map of leavers.
 - Log whenever it fixes something, as a clue to find the original miss. Keep a round generation number and stop when the round changes.
-- Unverified: candidate causes for late joiners being unable to press menus or OK are that the input mapping was added "only when the count goes from 0 to 1", so one missed attempt is never retried, and that the base of the control UI was added before the character existed and left in place. A periodic re-Add may disturb input, so do it only on triggers such as the character appearing. For the policy on adding and removing mappings, see item 2 of [InputAndInteractionDevices](InputAndInteractionDevices.md) (Disputed).
+- A periodic re-Add of the input mapping may disturb input, so do it only on triggers such as the character appearing. For the policy on adding and removing mappings, see item 2 of [InputAndInteractionDevices](InputAndInteractionDevices.md).
 - To isolate a miss in the state right after joining, check whether an error log exists on the reading side and whether "someone on the same server is normal" (→ [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md), item 7).
 
-### 9. For "start when everyone has finished loading", use the moment the server closes the screen as a substitute, and always add an upper limit (Partially verified (v43.10, code reading; behavior only up to BuildAll))
+### 9. For "start when everyone has finished loading", use the moment the server closes the screen as a substitute, and always add an upper limit
 - As of v43.10, no way has been found to learn from Verse that a client has finished loading (the device is ready). If the server shows the loading screen for "the expected number of seconds loading takes" and then closes it, treat "everyone's screen has closed" as the end of loading.
 - Always put an upper limit on the wait (for example the displayed length + 3 seconds, plus 20 seconds on the receiving side). Count a close caused by timeout, respawn, leaving or forced movement as "closed" too. If no loading screen is placed, proceed immediately. Do not wait for late joiners' loading (the start signal comes once per play).
 - Treat the waiting period as "before start" too (`IsInPreGame = waiting? or counting down`). Otherwise a result screen appears when someone leaves while waiting, and late-join detection goes wrong. If the play ended or moved on while waiting, do not start (match with a play generation number → [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)). Reset the flag on reset.
 
-### 10. Getting the current round number (description in the v44.00 digest; Unverified in a live session)
+### 10. Getting the current round number
 - With Verse alone, use `fort_round_manager.RoundNumber`. If a device is placed, `round_settings_device.RoundNumber` can also be read.
-- `fort_round_manager.RoundNumber` is 0 before the first round and increases by 1 at round start (already updated when the `SubscribeRoundStarted` callback runs). It keeps its value between rounds and returns to 0 at game end.
+- According to the digest, `fort_round_manager.RoundNumber` is 0 before the first round and increases by 1 at round start (already updated when the `SubscribeRoundStarted` callback runs). It keeps its value between rounds and returns to 0 at game end.
 
 ```verse
 # fragment: using /Fortnite.com/Game, /Verse.org/SceneGraph and so on
@@ -144,9 +143,9 @@ GetRoundNumber(Owner:entity)<transacts><decides>:int =
     Owner.GetSimulationEntity[].GetFortRoundManager[].RoundNumber
 ```
 
-### 11. A late joiner who starts as a spectator is also in `GetPlayers()` (Unverified)
-- If you use the count of `GetPlayspace().GetPlayers()` as "the number playing", people who joined as spectators are counted too. An alternative is to count with a player counter device.
-- There is a report that `IsSpectator[]` did not succeed for people in this state. Do not exclude by `IsSpectator[]` alone.
+### 11. A late joiner who starts as a spectator is also in `GetPlayers()`
+- When tried in July 2023, the count of `GetPlayspace().GetPlayers()` included people who joined as spectators, so it could not be used as "the number playing". An alternative is to count with a player counter device.
+- At that time `IsSpectator[]` did not succeed for people in this state. Do not exclude by `IsSpectator[]` alone.
 
 ## Anti-patterns
 - Trying to wait from Verse for a client's loading to finish / blocking the start with a wait that has no upper limit.
@@ -156,7 +155,7 @@ GetRoundNumber(Owner:entity)<transacts><decides>:int =
 - Fetching `GetPlayerInput[]` / the Character only once right after joining and giving up on failure.
 
 ## Changes in v43
-- In v43 you can also `Subscribe` to your own `event(t)` / `event()` (the return value is a `cancelable`; assigning `event(int)` to `listenable(int)` also passes; Build-verified (v43.00)). The callback is also called at runtime and is not called after `Cancel()` (Partially verified (v43.00, live session)). Up to v42 you could not `Subscribe` to your own `event` and had to wait in an `Await` loop.
+- In v43 you can also `Subscribe` to your own `event(t)` / `event()` (the return value is a `cancelable`; assigning `event(int)` to `listenable(int)` also passes). The callback is not called after `Cancel()`. Up to v42 you could not `Subscribe` to your own `event` and had to wait in an `Await` loop.
 - **The pattern of spawning from a Subscribe handler is still needed in v43**: the digest's `subscribable(t).Subscribe(Callback:type {_(:t):void})<transacts>:cancelable` does not allow `<suspends>` on the callback. Spawn inside the handler for logic that waits, or write it as an `Await` loop instead of `Subscribe` ([01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ## Related

@@ -1,7 +1,7 @@
 # loot_weight_calculator.GetWeight
 
 > 要約: 抽選の重みを返す（派生クラスで決める）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetWeight<public>(Context:loot_context)<transacts>:float
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetWeight が 3.0 を返す派生クラス` → `custom=3.000000`
+- v44.00: `GetWeight が 3.0 を返す派生クラス` → `custom=3.000000`
 
 ## 注意点
 - 公式ドキュメントでは、`weighted_loot_entry.WeightCalculator` の既定は `loot_weight_calculator_fixed{Weight := 1.0}`。重み 0.0 以下のエントリは選ばれず、`Inf` は常に選ばれる（`MaxSelectionCount` が無ければ毎回）。`MaxSelectionCount` が 0 のエントリも選ばれない（実機ではない）。

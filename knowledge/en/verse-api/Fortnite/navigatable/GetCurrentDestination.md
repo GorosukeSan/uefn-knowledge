@@ -1,7 +1,7 @@
 # navigatable.GetCurrentDestination
 
 > Summary: Return the current destination of the character
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GetCurrentDestination<public>()<transacts><decides>:(/UnrealEngine.com/Temporary
 - `@deprecated {Message := "Use `npc_actions_component.GetCurrentDestination` instead."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): succeeded in the middle of the movement (after 0.5 seconds)
+- v44.00: succeeded in the middle of the movement (after 0.5 seconds)
 
 ## Notes
 - Deprecated: use `npc_actions_component.GetCurrentDestination`.

@@ -1,7 +1,7 @@
 # UI.ShowHUDElements
 
 > Summary: Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().ShowElements()`. Shows a set of HUD elements.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Extension function: call `X.ShowHUDElements(...)` on a value of `player_ui`
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `HideHUDElements / ShowHUDElements / ResetHUDElementVisibility of player_ui` → `no error`
+- v43.12: `HideHUDElements / ShowHUDElements / ResetHUDElementVisibility of player_ui` → `no error`
 
 ## Example
 ```verse

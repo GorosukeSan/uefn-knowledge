@@ -1,7 +1,7 @@
 # fort_swim_component.SetSwimSpeed
 
 > Summary: fort_swim_component.SetSwimSpeed
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -12,10 +12,10 @@ SetSwimSpeed<native><public>(NewSwimSpeed:float)<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_swim_component.SetSwimSpeed(450.0) → read back SwimSpeed → restore` → `before=300.000000 afterSet=450.000000 restored=300.000000`
+- v44.00: `fort_swim_component.SetSwimSpeed(450.0) → read back SwimSpeed → restore` → `before=300.000000 afterSet=450.000000 restored=300.000000`
 
 ## Specification (declarations)
-- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest). How values outside this range passed to `SetSwimSpeed` are handled is not verified in the editor.
+- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest).
 
 ## Example
 ```verse

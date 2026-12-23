@@ -1,7 +1,7 @@
 # Map.GetMapLayers
 
 > 要約: Returns the registered map layers on the simulation entity. They are the live layers, only the concrete `member_info` is erased.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@
 - 拡張関数: `entity` の値に対して `X.GetMapLayers(...)` と呼ぶ
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、AddMapLayer / RemoveMapLayer の戻り値と一致）: 登録の前 0、登録の後 1、外した後 0。ワールドにない entity では 0。
-- 片側だけ確認（v44.00 実機）: 2 つの entity に 2 枚と 1 枚を登録すると、どちらの entity から読んでも 3。シミュレーション entity から読んでも同じ数。
+- v44.00: 登録の前 0、登録の後 1、外した後 0。ワールドにない entity では 0。
+- v44.00: 2 つの entity に 2 枚と 1 枚を登録すると、どちらの entity から読んでも 3。シミュレーション entity から読んでも同じ数。
 
 ## 例
 ```verse

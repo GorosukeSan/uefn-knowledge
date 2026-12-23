@@ -1,7 +1,7 @@
 # storm_controller_device
 
 > Summary: Base class for various specialized storm devices. See also: * `basic_storm_controller_device` * `advanced_storm_controller_device`
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -45,9 +45,6 @@ storm_controller_device<public> := class<abstract><epic_internal>(creative_devic
 | [DestroyStorm](DestroyStorm.md) | Destroys the storm. |
 | [TeleportTo](TeleportTo.md) | Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the |
 | [MoveTo](MoveTo.md) | Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Exis |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

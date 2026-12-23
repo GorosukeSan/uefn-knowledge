@@ -1,7 +1,7 @@
 # Show each player their score on screen
 
 > Summary: For when points should appear on the player's own screen right away. A score label sits at the top right and is rewritten when points change.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A score HUD needs one label per player, has to change only when the score changes, and has to drop the data of players who leave.
@@ -218,8 +218,6 @@ Scores last only for the session. Keeping them needs save data.
 If other HUD parts are on screen, keep them from overlapping ([Widget layering and visibility](../03_UI_Presentation/WidgetLayeringAndVisibility.md)).
 
 If `GetPlayerUI` fails right after a player joins, that player gets no score display. If you see that, wait a moment and call `OnPlayerAdded` again.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Per-player widget base design](../03_UI_Presentation/PlayerWidgetLifecycle.md)

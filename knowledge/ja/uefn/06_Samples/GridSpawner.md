@@ -1,7 +1,7 @@
 # 格子状に並べて作る
 
 > 要約: 床のマス目や的の並びなど、同じ物を縦横に何個も置きたいときのサンプルです。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -179,13 +179,9 @@ CenteredTransform(Row:int, Column:int)<reads>:transform =
 
 cubeの大きさに対して`Spacing`が小さいと、重なります。
 
-子entityを持つプレハブを`CellPrefab`に入れると、`OnBeginSimulation`の中で動かしたときに子が付いてこないことがあります（[OnBeginSimulation](../../verse-api/Verse/component/OnBeginSimulation.md)）。見た目が1か所に重なったら、最初の`Build`を`OnSimulate`の`Sleep(0.0)`の後へ移してください。
+子entityを持つプレハブも`CellPrefab`に入れられます。v44.10のセッションでは、`OnBeginSimulation`から作っても、子は親と一緒に正しい位置へ並びました。v43.00では、`OnBeginSimulation`の中で動かすと子が付いてきませんでした（[OnBeginSimulation](../../verse-api/Verse/component/OnBeginSimulation.md)）。
 
-`PrefabType{}`は型チェックを通りますが、エディタのビルドは試していません。V3545が出たら[クラスと型の設計](../01_VerseLanguage/ClassAndTypeDesign.md)の6を見てください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコードと、「こうしたい」の断片（サンプルに組み込んで確認）。
-- 未検証: UEFNでの見た目、cubeの大きさ、多数生成したときの負荷。
+`CellPrefab`は、このサンプルのようにクラスのフィールドに持ってください。関数の引数で受けた型に`T{}`と書くと、v43.00のエディタのビルドではV3545になります（[クラスと型の設計](../01_VerseLanguage/ClassAndTypeDesign.md)の6）。
 
 ## 関連
 - [RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

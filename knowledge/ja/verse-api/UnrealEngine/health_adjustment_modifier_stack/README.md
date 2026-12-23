@@ -1,7 +1,7 @@
 # health_adjustment_modifier_stack
 
 > 要約: 体力調整モディファイアを順番に適用するスタック。それ自体もモディファイアなので入れ子にできる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

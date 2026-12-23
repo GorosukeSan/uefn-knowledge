@@ -1,7 +1,7 @@
 # capture_area_device
 
 > 要約: 入ったプレイヤーで効果を起こすエリア。チームで占領したり、持っている間に点を入れたり、アイテムを届ける場所にしたりできる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -147,5 +147,5 @@ capture_area_device<public> := class<concrete><final>(creative_device_base):
 | [IsInArea](IsInArea.md) | Is true when `Agent` is in the Capture Area. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの半径・高さ・中の agent 数` → `radius=0.250000 height=0.250000 agentsInVolume=0`
+- v44.00: `置いたままの半径・高さ・中の agent 数` → `radius=0.250000 height=0.250000 agentsInVolume=0`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # Verse.Sqrt
 
 > Summary: Returns the square root of `X` if `X >= 0.0`. Returns `NaN` if `X < 0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ Sqrt<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Sqrt(9.0), Sqrt(-1.0)` → `3.000000 neg=NaN`
+- v44.00: `Sqrt(9.0), Sqrt(-1.0)` → `3.000000 neg=NaN`
 
 ## Specification
 - A negative value gives NaN, as with C's `sqrt` (the declaration comment says "Returns `NaN` if `X < 0.0`").

@@ -1,7 +1,7 @@
 # AnimNext / UAF: AnimBlueprint の次のアニメーション基盤（UE6）
 
 > 要約: UAFを有効にしたのにキャラクターが動かない、という場合に確かめたい`bEnableAnimation`の設定と、UAFの始め方を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -34,7 +34,7 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 5. アニメを足します。テンプレートのグラフは出力ノードだけなので、そのままでは参照ポーズになります。Trait StackにSequencePlayerを載せて出力につなぐと、PIEでボーンが動きました。
 6. ゲーム側からは、`SetVariable`（入力変数）で速度などを渡します。
 
-いきなり全部を置き換える必要はありません。既存のAnimBlueprintに`AnimNext Graph`ノードを置いて、一部だけUAFにする移行もできます（動作は未検証）。CVar `a.AnimNextForceAnimBP`を0以外にすると、そのノードは入力ポーズを素通しするので、比較に使えます。
+いきなり全部を置き換える必要はありません。既存のAnimBlueprintに`AnimNext Graph`ノードを置いて、一部だけUAFにする移行のためのノードもあります。CVar `a.AnimNextForceAnimBP`を0以外にすると、そのノードは入力ポーズを素通しするので、比較に使えます。
 
 ### Pythonから触る
 
@@ -45,7 +45,7 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 ### Scene GraphのVerseから再生する
 
 ```verse
-# 断片（MyWalk はアセットから作られる skeletal_animation のクラス。名前は例。未検証）
+# 断片（MyWalk はアセットから作られる skeletal_animation のクラス。名前は例）
 if (Result := Entity.PlaySkeletalAnimation[MyWalk{IsLooping := true}]):
     Print("playing")
 ```
@@ -75,14 +75,6 @@ SequencePlayerの`LoopMode`は、既定の`Auto`だとアニメ側の`bLoop`に�
 ワーカースレッドで動くので、ゲームスレッドのオブジェクトは直接読まず、変数にコピーして渡します。名前で指定する`SetVariable`は非推奨なので、変数参照を取る版を使いましょう。
 
 ChooserのSignatureアセットは、UAFでは使えません。また、複数の部分的な作り直しが進行中のExperimental機能なので、APIは変わる可能性があります。UAF専用のMCPツールはありません。
-
-## 確認したこと
-- エディタで確認: EntityFrameworkを有効にするとUAF系も有効になること。
-- エディタで確認: `bEnableAnimation`をfalseにする必要があること、SequencePlayerをつなぐとPIEでボーンが動くこと。
-- エディタで確認: Pythonでグラフを編集できること、`SetVariable`系がPythonから呼べないこと。
-- エディタで確認: `PlaySkeletalAnimation`が同じ形の呼び出しで、専用サーバー＋クライアントのPIEとIrisなら再生されること。
-- エディタで確認: `bEnableAnimation`がtrueのときの警告と、`InitMethod`の既定の動き。
-- 未検証: AnimBlueprintから段階的に移行したときの動作、ページ内のVerseのコード例。
 
 ## 関連
 

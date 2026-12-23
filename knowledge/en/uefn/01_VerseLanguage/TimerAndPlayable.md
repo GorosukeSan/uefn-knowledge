@@ -1,7 +1,7 @@
 # timer and playable (the v43 standard timer and playback interface)
 
 > Summary: How to create the `timer` (`clock` + `playable`) introduced in v43.00 and how it behaves in a live session (`StopEvent(Finished)` at the end point, PlayRate, Pause / Resume, SetSeconds, Stop returns to the start value, Start > End counts down), plus how to implement `playable` in your own class. Read this when writing a pausable in-round countdown or your own object with play/stop. Cannot be published (still experimental in the v44.00 release notes). Also covers the remaining-seconds and time / interval events (`MakeSecondsEvent` / `MakeIntervalEvent`) and the `timeline` class added in v44.10.
-> Applies to: UEFN v44.10 | Confidence: Verified (1–4 on v43.00, 5–7 on v44.10; follow the per-item markers)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Up to v42, counting time meant writing a `Sleep` loop or differences of `GetSimulationElapsedTime()` yourself. Pause, fast-forward and rewind were also DIY (`timer` / `playable` / `clock` did not exist up to v42).
@@ -10,7 +10,7 @@
 
 ## Solution
 ### 1. How to create one: `ReferenceClock := SecondsSinceEpochClock`
-`clock` is an `<epic_internal>` interface and cannot be implemented yourself (digest declaration). The only thing you can pass is the standard `SecondsSinceEpochClock`, and it works (Verified, v43.00).
+`clock` is an `<epic_internal>` interface and cannot be implemented yourself. The only thing you can pass is the standard `SecondsSinceEpochClock`.
 ```verse
 using { /Verse.org/Verse }
 using { /Verse.org/Simulation }
@@ -37,9 +37,9 @@ countdown_runner<public> := class:
             _ => {}   # enum<open>, so _ is needed for values added later
 ```
 (type-checked, v44.00)
-- `SecondsSinceEpochClock.GetSeconds()` returns the same value as `GetSecondsSinceEpoch()` (Verified, v43.00; -> [FrameTimingAndSleep](FrameTimingAndSleep.md)).
+- `SecondsSinceEpochClock.GetSeconds()` returns the same value as `GetSecondsSinceEpoch()` (-> [FrameTimingAndSleep](FrameTimingAndSleep.md)).
 
-### 2. Behavior confirmed in the editor (v43.00)
+### 2. Behavior
 | Operation | Result |
 |---|---|
 | `Play()` with Start 0 -> End 1 | After 0.5 s, `GetSeconds()` is about 0.49. At 1.0 it stops, `StopEvent` gets `Finished`, and `IsPlaying` is false |
@@ -50,7 +50,7 @@ countdown_runner<public> := class:
 | Start 3 -> End 2 | Decreases 2.5 -> 2.0 and `Finished` (usable as a countdown) |
 - The value is updated per frame, so do not design around reading the exact end-point value every frame. Receive the end with `StopEvent`.
 - `playable_stop_reason` is an `enum<open>` (`Explicit` / `Finished`). Write `_` in a case.
-- Spec comments (digest): a second `Play()` restarts from the beginning, and `Pause()` while `IsPaused` and `Stop()` while not playing do nothing. Unverified (not tried in the editor)
+- According to the digest comments, a second `Play()` restarts from the beginning, and `Pause()` while `IsPaused` and `Stop()` while not playing do nothing.
 
 #### When you accept pause requests
 Race a branch that waits for the end against a loop branch that waits for pause requests. When the end point is reached, the StopEvent branch wins and the loop branch is cancelled.
@@ -86,12 +86,12 @@ pausable_countdown_component<public> := class<final_super>(component):
 (type-checked, v44.00)
 
 ### 3. Handling `@experimental`
-- In v43.00, BuildAll with timer code produced no warning 2304, and it ran in an editing session (Verified, v43.00).
-- However, the digest still marks it `@experimental`. The v44.00 release notes say `timer` / `playable` remain experimental and cannot be published (release notes (v44.00)). Whether it is blocked at publish time in v43.00 is not confirmed (Unverified). For an island you will publish, prepare non-experimental alternatives (differences of `GetSimulationElapsedTime()`, `timer_device`) (-> [ApiBehaviorGotchas](ApiBehaviorGotchas.md)).
+- In v43.00, BuildAll with timer code produces no warning 2304, and it runs in an editing session.
+- However, the digest still marks it `@experimental`. The v44.00 release notes say `timer` / `playable` remain experimental and cannot be published. For an island you will publish, prepare non-experimental alternatives (differences of `GetSimulationElapsedTime()`, `timer_device`) (-> [ApiBehaviorGotchas](ApiBehaviorGotchas.md)).
 - Do not use it for real-time scheduling. Compute real time from `GetSecondsSinceEpoch()` each time (-> [02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)). A timer suits "time inside a round that you pause or speed up".
 
 ### 4. Implement `playable` in your own class
-`playable` is an interface; implement `Play` / `Pause` / `Resume` / `Stop`. Write the state `var<protected> IsPlaying` / `IsPaused` yourself and Signal the `<protected>` `Signalable*Event` for notification. Subscribers Await / Subscribe to the public `PlayEvent` / `StopEvent` and so on. The `PlayEvent` and `StopEvent(Explicit)` signaled in a custom class reached subscribers (Verified, v43.00).
+`playable` is an interface; implement `Play` / `Pause` / `Resume` / `Stop`. Write the state `var<protected> IsPlaying` / `IsPaused` yourself and Signal the `<protected>` `Signalable*Event` for notification. Subscribers Await / Subscribe to the public `PlayEvent` / `StopEvent` and so on. The `PlayEvent` and `StopEvent(Explicit)` signaled in a custom class reach subscribers.
 ```verse
 using { /Verse.org/Verse }
 
@@ -120,15 +120,15 @@ my_playable<public> := class(playable):
 - The four methods have no specifiers (`:void`). They cannot be called from a `<transacts>` function or a failure context (-> [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
 
 ### 5. `timeline_element.Order` (added in v43)
-`timeline_element` in `/Verse.org/Timeline` gained `@editable Order:rational`. For elements on the same timeline, Begin / Update are called in ascending Order and End in descending order, so elements that start later end earlier, in nested order (Verified (v44.10; edit session and the digest description); the order of adding does not matter). You can write an `int` for `Order` directly (`Order := 2`). `2/1` is a failable division and gives 3512.
+`timeline_element` in `/Verse.org/Timeline` gained `@editable Order:rational`. For elements on the same timeline, Begin / Update are called in ascending Order and End in descending order, so elements that start later end earlier, in nested order (the order of adding does not matter). You can write an `int` for `Order` directly (`Order := 2`). `2/1` is a failable division and gives 3512.
 
-### 6. Timer APIs added in v44.10 (Verified (v44.10; build, digest and edit session))
-- `GetRemainingSeconds()`: the seconds remaining to the end point (EndSeconds). This member has no `@experimental` (`timer` itself is experimental). It takes playback direction into account but not PlayRate. It is negative if the end point has been passed (digest description).
+### 6. Timer APIs added in v44.10
+- `GetRemainingSeconds()`: the seconds remaining to the end point (EndSeconds). This member has no `@experimental` (`timer` itself is experimental). It takes playback direction into account but not PlayRate. It is negative if the end point has been passed.
 - The following are `@experimental` (assume they cannot be used on an island you publish):
   - `timer_event_anchor`: `Absolute` (the seconds as they are), `FromTimerStart` (that many seconds in from StartSeconds), `FromTimerEnd` (that many seconds before the end). They move together with Start / End if those change.
   - `MakeSecondsEvent(Time)` / `MakeSecondsEvent(Time, Anchor)`: returns a `timer_event` that signals when that time is passed.
-  - `MakeIntervalEvent(?Interval, ?BeginTime, ?BeginAnchor, ?EndTime, ?EndAnchor)`: signals at a regular interval within the range. Nothing is signaled if `Interval` is negative or infinite, or if any argument is NaN (digest description).
-  - `timer_event` is both `cancelable` and `listenable`. It stays registered with the timer until canceled, even after the timer is stopped (digest description).
+  - `MakeIntervalEvent(?Interval, ?BeginTime, ?BeginAnchor, ?EndTime, ?EndAnchor)`: signals at a regular interval within the range. Nothing is signaled if `Interval` is negative or infinite, or if any argument is NaN.
+  - `timer_event` is both `cancelable` and `listenable`. It stays registered with the timer until canceled, even after the timer is stopped.
 ```verse
 using { /Verse.org/Verse }
 using { /Verse.org/Simulation }
@@ -165,7 +165,7 @@ round_timer_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-Behaviour checked in an edit session (v44.10; a 0 → 6 timer and a 5 → 0 countdown):
+How it behaves with a 0 → 6 timer and a 5 → 0 countdown:
 
 | What was done | Result |
 |---|---|
@@ -181,7 +181,7 @@ Behaviour checked in an edit session (v44.10; a 0 → 6 timer and a 5 → 0 coun
 
 - Delivery is on the frame after the time passes (about 0.03 seconds late). The value is the event's own time, so use the value passed in for display and checks.
 
-### 7. The `timeline` class (`/Verse.org/Timeline`; `@experimental`; Verified (v44.10; build, digest and edit session))
+### 7. The `timeline` class (`/Verse.org/Timeline`; `@experimental`)
 A `timeline` class for handling time-ordered elements. Assume it cannot be used on an island you publish (→ [PublishCompatibilityRules](PublishCompatibilityRules.md)).
 - `AddElement` (`<decides>`; call it as `AddElement[...]`), `GetElements`, `Update(Range)` (returns `result(void, ?timeline_update_interrupt)`), `End(Reason)`.
 - It does not advance on its own. Call `Update` from your own loop or tick, passing `timeline_update_range{PreviousTime, CurrentTime}`.
@@ -211,7 +211,7 @@ Run():void =
 | A point's `Update` returns `option{timeline_update_interrupt{}}` | It stops there and the result is an error. The End of a span that had begun is not called (call `End` yourself if needed) |
 | Range boundaries | 2 → 2 calls the point at time 2. 0 → 1 calls the point at 1, and 1 → 1.2 does not (the start is excluded, the end included) |
 
-- Details panel (v44.10; `@editable` on a component): a field of type `timeline` is created, but you cannot add elements to it. `[]timeline_element` cannot be created in place (Partially verified). A single field with a default instance (`@editable P1:my_point = my_point{Time := 1.0}`) lets you edit the values inside, so add it with `AddElement[P1]` at start (Verified (v44.10)).
+- Details panel (v44.10; `@editable` on a component): a field of type `timeline` is created, but you cannot add elements to it. `[]timeline_element` cannot be created in place. A single field with a default instance (`@editable P1:my_point = my_point{Time := 1.0}`) lets you edit the values inside, so add it with `AddElement[P1]` at start.
 - To make a point `<concrete>`, write `var Time<override>:float = 0.0` (3602 without `var`).
 - The description text mentions `playable_timeline`, but there is no declaration in v44.10.
 

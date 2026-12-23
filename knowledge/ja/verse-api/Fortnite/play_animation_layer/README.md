@@ -1,7 +1,7 @@
 # play_animation_layer
 
 > 要約: アニメーションが再生される身体のレイヤーを表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

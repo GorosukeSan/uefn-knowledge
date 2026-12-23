@@ -1,7 +1,7 @@
 # stackable_component.SetMaxStackSize
 
 > Summary: Sets the maximum stack size for this component. If NewMaxStackSize is false, stack size is unlimited. If ClampStackSize is true, StackSize will be clamped to NewMaxStackSize.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetMaxStackSize<final><native><public>(NewMaxStackSize:?int, ?ClampStackSize:log
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Count 8 with Max=5 (no rounding) → Max=3 (with rounding)` → `noClamp=8 clamp=3 max=3`
+- v44.00: `Count 8 with Max=5 (no rounding) → Max=3 (with rounding)` → `noClamp=8 clamp=3 max=3`
 
 ## Specification
 - With a count of 8, `Max=5` (no clamping) leaves `StackSize` at 8, and `Max=3` (with clamping) makes it 3 (UEFN editor record: `noClamp=8 clamp=3 max=3`).

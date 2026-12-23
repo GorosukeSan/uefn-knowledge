@@ -1,7 +1,7 @@
 # guard_actions_component.Tether
 
 > 要約: NPCを指定の位置（`vector3`）または`entity`の周囲に繋ぎ止める。`Radius`はセンチメートル単位。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

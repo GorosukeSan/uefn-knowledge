@@ -1,7 +1,7 @@
 # Adding more weapon hotbar slots
 
 > Summary: `SetMaxSlots` for carrying more than five weapons, and how that differs from what the HUD shows and lets you select.
-> Applies to: UEFN v44.00 | Confidence: Verified (v44.00; the sample below itself is type-checked only)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 The island setting for equipment slots only goes up to 5. You want players to carry more.
@@ -114,14 +114,7 @@ Items you cannot select normally must be equipped from Verse, and you need your 
 - Calling `SetMaxSlots` on other inventory types: only the weapon hotbar has it (V3506).
 - Looking for the hotbar on the player entity itself: it is on a descendant ([PlayerStandardInfo](PlayerStandardInfo.md)).
 - Writing `GetMaxSlots()`: it can fail, so call `GetMaxSlots[]` (V3511 otherwise).
-- Shrinking slots without expecting drops: the overflow falls to the ground (which items fall first was not checked).
-- Assuming the slot count survives respawn: not checked in UEFN yet.
-
-## What was checked
-- Type-checked (v44.10): the sample and fragment.
-- Verified in game (v44.00): capacity with 10 and 20 slots; assault rifles from the 6th are not shown or selectable; `held_item_template` is shown and selectable up to the 8th.
-- Checked one way only (v44.00): overflow dropping.
-- Unverified: the sample at runtime, mixed item types, other weapons.
+- Shrinking slots without expecting drops: the overflow falls to the ground.
 
 ## Related
 - [PlayerStandardInfo](PlayerStandardInfo.md)

@@ -1,7 +1,7 @@
 # automated_turret_device.SetTarget
 
 > 要約: agent を標的にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SetTarget<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `TargetFoundEvent を購読して SetTarget(P) → GetTarget` → `target=none targetFoundEvents=0`（プレイヤーが装置から遠かった。そばへ移して取り直し）
+- v44.00: `TargetFoundEvent を購読して SetTarget(P) → GetTarget` → `target=none targetFoundEvents=0`（プレイヤーが装置から遠かった。そばへ移して取り直し）
 <!-- CHK:BEGIN -->
 
 ## 注意点

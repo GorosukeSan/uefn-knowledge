@@ -1,7 +1,7 @@
 # capture_area_device.ToggleCaptureAllowed
 
 > Summary: Toggles between `AllowCapture` and `DisallowCapture`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ToggleCaptureAllowed<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GiveControl(P) on each ToggleCaptureAllowed` → `toggle1 events=1 toggle2 events=1`
+- v44.00: `GiveControl(P) on each ToggleCaptureAllowed` → `toggle1 events=1 toggle2 events=1`
 <!-- CHK:BEGIN -->
 
 ## Notes

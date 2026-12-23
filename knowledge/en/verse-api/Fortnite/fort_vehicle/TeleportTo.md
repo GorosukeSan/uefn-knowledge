@@ -1,7 +1,7 @@
 # fort_vehicle.TeleportTo
 
 > Summary: Teleports the `fort_vehicle` to the specified `Position` and `Rotation`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Vehicles`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.o
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; success of TeleportTo, change of position and IsInAir): `IsOnGround / IsInAir / IsInWater while stationary → 0.2 seconds after TeleportTo 10m up → 3 seconds after` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
+- v44.00: `IsOnGround / IsInAir / IsInWater while stationary → 0.2 seconds after TeleportTo 10m up → 3 seconds after` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
 
 ## Example
 ```verse

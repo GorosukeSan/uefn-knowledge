@@ -1,7 +1,7 @@
 # health_component.SignalHealed
 
 > Summary: Signals OnHealed and broadcasts the native delegate mirror; native because the underlying event signal is no_rollback.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SignalHealed<native><protected>(Result:health_adjustment_result)<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SignalHealed on a health_component derivative → number of OnHealed calls` → `onHealed=1`
+- v44.00: `SignalHealed on a health_component derivative → number of OnHealed calls` → `onHealed=1`
 
 ## Example
 ```verse

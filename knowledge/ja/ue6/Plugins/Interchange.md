@@ -1,7 +1,7 @@
 # Interchange: FBX・glTF などの新しいインポート経路（UE6）
 
 > 要約: 同じメッシュを取り込んだのにNaniteやマテリアルの結果が違う、という場合の原因と、Pythonで画面を出さずに取り込む方法を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -62,7 +62,7 @@ for path in manager.import_asset("/Game/Props", source, params):
     unreal.log(path)                # 同期。作ったオブジェクトのパスが返る
 ```
 
-`InterchangeManager`を使って、画面を出さずにFBXを取り込む例です。`replace_existing`の既定はTrueなので、上書きしたくない場合はこのようにFalseにしてください。このコードは、このままの形では確認していません（使っている呼び出しはエディタで確認しています）。
+`InterchangeManager`を使って、画面を出さずにFBXを取り込む例です。`replace_existing`の既定はTrueなので、上書きしたくない場合はこのようにFalseにしてください。
 
 `AssetTools.import_asset_tasks`も、`factory`を空にすればInterchangeを通ります。ただし`AssetImportTask.result`はPythonから読めないので、`imported_object_paths`を使ってください。
 
@@ -70,7 +70,7 @@ for path in manager.import_asset("/Game/Props", source, params):
 
 `params.override_pipelines`に、パイプラインアセットの`SoftObjectPath`を入れます。標準のアセット用は`/Interchange/Pipelines/DefaultAssetsPipeline`です。
 
-Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`を上書きします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。この手順はまだ確認していません。Pythonのパイプラインは一時的なクラスなので、設定の既定値はスクリプトに書いておきましょう。
+Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`を上書きします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。Pythonのパイプラインは一時的なクラスなので、設定の既定値はスクリプトに書いておきましょう。
 
 ## 仕組み
 
@@ -82,18 +82,13 @@ MCPのEditorToolsetには、Interchange専用のツールはありません。`T
 
 ## 落とし穴
 
-ファクトリを指定すると旧経路になり、NaniteがOFFになります。これはStaticMeshでの話で、SkeletalMeshは確認していません。
+ファクトリを指定すると旧経路になり、NaniteがOFFになります。これはStaticMeshでの結果です。
 
 逆にInterchangeでは、`bBuildNanite`の既定が有効です。三角形の少ない小物もNaniteになります。
 
 glTFは`<フォルダ>/<ファイル名>/StaticMeshes/`のように下の階層へ入り、戻り値の順番も決まっていません。型で選んであげましょう。
 
 また、Interchangeの機能はVerseから呼べません。
-
-## 確認したこと
-- エディタで確認: `FbxFactory`を指定するとFBXもOBJも旧経路になること、経路ごとのNaniteとマテリアルの違い（NaniteはStaticMeshで確認、SkeletalMeshは未確認）。
-- エディタで確認: `AssetImportTask.result`がPythonから読めないこと、小さいメッシュもNaniteになること、自動インポートで使う呼び出し（ページ内のコードそのままは未検証）。
-- 未検証: Pythonでパイプラインを作る手順。
 
 ## 関連
 

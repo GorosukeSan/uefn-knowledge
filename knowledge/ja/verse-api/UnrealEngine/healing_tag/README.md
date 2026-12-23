@@ -1,7 +1,7 @@
 # healing_tag
 
 > 要約: 調整やその結果エントリが回復であることを示す `health_adjustment_tag`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # cinematic_sequence_device.PlayReverse
 
 > 要約: シーケンスを逆再生する。デバイスが *Everyone* に設定されている場合のみ動作する。`Agent` を指定するオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ PlayReverse<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `最後に置いて PlayReverse → 0.5 秒後の位置` → `start=NaN 0.5sAfterReverse=NaN`
+- v44.00: `最後に置いて PlayReverse → 0.5 秒後の位置` → `start=NaN 0.5sAfterReverse=NaN`
 <!-- CHK:BEGIN -->
 
 ## 注意点

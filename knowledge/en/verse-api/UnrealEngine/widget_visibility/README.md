@@ -1,7 +1,7 @@
 # widget_visibility
 
 > Summary: Used by `widget.SetVisibility` determine how a `widget` is shown in the user interface.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ widget_visibility<native><public> := enum:
 ```
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; agrees in 2 states, not added to the screen and added): `Default → parent Collapsed → parent Hidden → parent Visible → child Collapsed (GetVisibility of child and parent)` → `start child=Visible parent=Visible | parentCollapsed child=Visible parent=Collapsed | parentHidden child=Visible parent=Hidden | parentVisible child=Visible parent=Visible | childCollapsed child=Collapsed parent=Visible`
+- v44.00: `Default → parent Collapsed → parent Hidden → parent Visible → child Collapsed (GetVisibility of child and parent)` → `start child=Visible parent=Visible | parentCollapsed child=Visible parent=Collapsed | parentHidden child=Visible parent=Hidden | parentVisible child=Visible parent=Visible | childCollapsed child=Collapsed parent=Visible`
 
 ## Specification (declarations)
 - `Visible`: visible and also takes up layout space. The default (in the editor: `GetVisibility` of a widget with nothing set is `Visible`).

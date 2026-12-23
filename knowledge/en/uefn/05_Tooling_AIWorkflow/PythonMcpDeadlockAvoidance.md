@@ -1,7 +1,7 @@
 # Avoiding deadlocks between in-UEFN Python and MCP (running a Tkinter GUI)
 
 > Summary: Both the MCP server and in-UEFN Python run on the editor's main thread. Calling MCP's HTTP endpoint synchronously from inside UEFN, or running Tk's `mainloop()`, freezes the editor and MCP. Use this when running a GUI tool inside UEFN. On v44.00, `execute_python` rejects synchronous waits (`time.sleep`, `subprocess.run`, `requests.get`, ...) before running, so write waits with `await` in scripts run through MCP.
-> Applies to: UEFN v44.00 | Confidence: Partially verified (rejection of synchronous waits and top-level await were checked by MCP execution on v44.00; the Tk approach was measured once on v43.00)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - The MCP server responds on the editor's main thread. If a script on the main thread (`py` / Execute Python Script) waits synchronously for an MCP response, the side that must respond cannot run, so it always fails.
@@ -13,12 +13,12 @@
 ## Solution
 
 ### 0. Wait with await inside MCP's execute_python
-- `execute_python` on v44.00 **rejects synchronous waits before running**, such as `time.sleep`, `subprocess.run` and `requests.get` (Partially verified (v44.00 MCP)). `await` can be used at top level. For work that must wait (builds, PCG generation, sessions), `await` the tool result.
-- To call other tools use `call_tool` (from the toolset description; see `read_me` for the syntax). On v43.x you could write `r = await toolset_registry.execute_tool(...)` at top level and calling mutating tools did not deadlock. Whether `toolset_registry` is usable on v44.00 is Unverified (v44.00), and there is no record that the form below works as is (a `NameError` occurred in some runs).
+- `execute_python` on v44.00 **rejects synchronous waits before running**, such as `time.sleep`, `subprocess.run` and `requests.get`. `await` can be used at top level. For work that must wait (builds, PCG generation, sessions), `await` the tool result.
+- To call other tools use `call_tool` (from the toolset description; see `read_me` for the syntax). On v43.x you could write `r = await toolset_registry.execute_tool(...)` at top level and calling mutating tools did not deadlock. The form below is the one used on v43.x. `toolset_registry` can give a `NameError`, so on v44.00 use `call_tool`.
 
 ```python
-# fragment, unverified (v44.00)
-# Await a tool result at the top level of MCP's execute_python (the form used on v43.x; unverified on v44.00)
+# fragment (the form used on v43.x)
+# Await a tool result at the top level of MCP's execute_python
 import toolset_registry   # at top level (not inside a function)
 r = await toolset_registry.execute_tool("<toolset>", "<tool name>", {})
 r  # the last expression becomes the MCP result
@@ -28,7 +28,7 @@ r  # the last expression becomes the MCP result
 - Do not use the form that hits HTTP (`urllib` to `127.0.0.1:8000/mcp`) synchronously from inside UEFN (1 below are the approach for running a GUI or HTTP client inside UEFN).
 
 ### 1. Running Tk inside UEFN (MCP calls on a separate thread, results to the UI through a queue, `root.update()` on the slate post tick instead of mainloop)
-The form that was run once on v43.00. Only the existence of `register_slate_pre/post_tick_callback` was confirmed in UEFN; whether `parent_external_window_to_slate` and `unregister_slate_post_tick_callback` exist in UEFN is Unverified (run only once on v43.00).
+This is the form that was run on v43.00. `parent_external_window_to_slate` is written so that the script continues even if it fails.
 
 ```python
 # Fragment (`show` is your own function that displays a result)

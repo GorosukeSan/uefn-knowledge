@@ -1,7 +1,7 @@
 # float_range
 
 > Summary: A range with a minimum and maximum value. For a value to fall inside of this range, the min value must be less than or equal to the max value.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -23,9 +23,9 @@ float_range<native><public> := struct<concrete>:
 | `Maximum` `@editable` | `Maximum<native><public>:float = external {}` |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default of float_range{} and when created with Minimum > Maximum` → `default=(0.000000,0.000000) reversed=(2.000000,1.000000)`
-- Partially verified (v44.00, in the editor): `A different construction: set Minimum > Maximum on a var with a default value, put it in an array and read it, return it through a function` → `set after default (3.000000,1.000000) | inArray (9.000000,-9.000000) | through function (7.000000,6.000000)`
-- Partially verified (v44.00, in the editor): `Boundary inputs: Minimum = Maximum, reversed order of negative values (-1, -5), and reversed order of Inf and -Inf` → `equal (2.000000,2.000000) | negative reversed (-1.000000,-5.000000) | Inf reversed (Inf,-Inf)`
+- v44.00: `Default of float_range{} and when created with Minimum > Maximum` → `default=(0.000000,0.000000) reversed=(2.000000,1.000000)`
+- v44.00: `A different construction: set Minimum > Maximum on a var with a default value, put it in an array and read it, return it through a function` → `set after default (3.000000,1.000000) | inArray (9.000000,-9.000000) | through function (7.000000,6.000000)`
+- v44.00: `Boundary inputs: Minimum = Maximum, reversed order of negative values (-1, -5), and reversed order of Inf and -Inf` → `equal (2.000000,2.000000) | negative reversed (-1.000000,-5.000000) | Inf reversed (Inf,-Inf)`
 
 ## Specification
 - A struct of `/Verse.org/SceneGraph` (`@experimental`). It has only two fields, `Minimum:float` and `Maximum:float`, and both default to 0.0.

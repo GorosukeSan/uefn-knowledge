@@ -1,7 +1,7 @@
 # hud_message_device.Hide
 
 > Summary: Hides the HUD message.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ Hide<public>(Agent:agent):void = external {}
 - `@available {MinUploadedAtFNVersion := 3100}` (usable in projects uploaded with v31.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetText → Show(player) → 0.5 seconds → Hide` → `no error`
+- v44.00: `SetText → Show(player) → 0.5 seconds → Hide` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

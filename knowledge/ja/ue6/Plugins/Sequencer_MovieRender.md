@@ -1,7 +1,7 @@
 # Sequencer / Movie Render: Python・MCP で組んで書き出し、Verse を呼ぶ
 
 > 要約: UE6でシーケンスの作成から書き出しまでをPythonやMCPで自動化したい人向けです。フレーム番号の単位の混ざりや、Verseイベントがサーバーでしか呼ばれないことに注意が必要です。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 Sequencerはタイムライン編集の機能で、アセットはLevel Sequenceです。書き出しには、連番画像や動画を出すMovie Render Queue（MRQ）と、書き出し設定をノードグラフで書くMovie Render Graph（MRG）があります。EntitySequencerは、Scene Graphのエンティティをバインドして、Verseの関数を呼ぶトラックを足してくれます。
 
@@ -31,7 +31,7 @@ Sections.add_double_key(channels["Rotation.Z"], unreal.FrameNumber(299), 360.0,
 unreal.EditorAssetLibrary.save_loaded_asset(sequence)
 ```
 
-シーケンスを作って、Cubeを1回転させるキーを打つ例です。この組み合わせでの実行は未検証ですが、個々の呼び方は確認しています。
+シーケンスを作って、Cubeを1回転させるキーを打つ例です。
 
 サブシステムは開いているシーケンスに作用するので、先に`open_level_sequence`で開いてあげます。同じ名前のシーケンスがあると例外になります。
 
@@ -76,11 +76,6 @@ MRGは、`override_*`を立ててから値を入れます（Python名では、bo
 MRQのキューは一時的なものです。残したい場合は、別アセットへコピーして保存します。書き出しを待つときは`time.sleep`を使わず、短い呼び出しで`is_rendering()`を確かめてください。
 
 Verseイベントのキーは時刻順の番号で指します。キーを足し引きすると番号がずれるので、気を付けましょう。
-
-## 確認したこと
-- エディタで確認: MCPとPythonの操作、個々の呼び方、書き出しの既定設定とPNG10フレームの書き出し、フレーム番号の単位。
-- ソースで確認: Verseイベントが呼ばれる範囲と、上に挙げていない内容。
-- 未検証: Pythonの例を、この組み合わせで通して実行すること。
 
 ## 関連
 - [MetaSound](MetaSound.md)

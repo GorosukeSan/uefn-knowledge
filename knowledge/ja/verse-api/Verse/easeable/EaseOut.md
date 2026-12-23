@@ -1,7 +1,7 @@
 # easeable.EaseOut
 
 > 要約: イーズアウトを開始する。すでにイーズアウト中、または完全にイーズアウトし終えているときに再度呼んでも何も起きない。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

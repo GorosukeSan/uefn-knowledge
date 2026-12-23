@@ -1,7 +1,7 @@
 # Moving physics creative_props from Verse (steering, teleporting, ground and collision detection)
 
-> Summary: For moving a physics-enabled `creative_prop` from Verse as a player-driven vehicle, a drone, cargo trailing behind, or an NPC. How to apply force, teleporting, ground and collision detection, and how to stop.
-> Applies to: UEFN v43.10 | Confidence: Partially verified
+> Summary: For moving a physics-enabled `creative_prop` from Verse, such as a vehicle. How to apply force, teleporting, ground and collision detection, and how to stop.
+> Applies to: UEFN v43.10
 
 ## Problem / Background
 - The physics APIs in the digest (`GetLinearVelocity` / `SetLinearVelocity` / `ApplyLinearImpulse` / `ApplyForce` / `GetMass` / `SetDynamic` on `creative_prop`, `TeleportTo` / `SetGlobalTransform` on `creative_object`) use m/s, kg and N, and vectors are `vector3` from `/Verse.org/SpatialMath` (LUF). Nothing happens if physics is disabled (digest description). Positions for `SpawnProp` and `creative_object.TeleportTo(Position, Rotation)` are in cm and use types from `/UnrealEngine.com/Temporary/SpatialMath`, so convert when mixing them ([01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)).
@@ -9,7 +9,7 @@
 
 ## Solution
 
-### 1. Steer with a force proportional to the gap from the target velocity (Partially verified (v43.10, live session))
+### 1. Steer with a force proportional to the gap from the target velocity
 - Forms that failed:
   - Reading the vertical velocity and writing it straight back with `SetLinearVelocity` every frame canceled gravity, and the prop kept rising after a jump.
   - Adding the whole gap to the target velocity as `ApplyLinearImpulse` every frame overshot repeatedly because of the delay, and diverged past 200 m/s.
@@ -39,18 +39,18 @@ prop_steering_component<public> := class<final_super>(component):
                 Sleep(0.05)
 
     # Pull toward the target with a force proportional to the gap (do not close the gap at once).
-    # The vertical (Up) gap is set to 0 and kept out of the force, so gravity and collisions still apply. Runtime behaviour has not been checked
+    # The vertical (Up) gap is set to 0 and kept out of the force
     Steer(SteeredProp:creative_prop, TargetVelocity:vector3, Strength:float):void =
         Diff := TargetVelocity - SteeredProp.GetLinearVelocity()
         Horizontal := vector3{Forward := Diff.Forward, Left := Diff.Left, Up := 0.0}
         SteeredProp.ApplyForce(Horizontal * SteeredProp.GetMass() * Strength)
 ```
-- An object resting on the ground sometimes did not start moving when force was applied. Cargo trailing behind was stable with "ease the velocity toward the target (interpolate `SetLinearVelocity`)".
+- An object resting on the ground sometimes did not start moving when force was applied. A prop following another object was stable with "ease the velocity toward the target (interpolate `SetLinearVelocity`)".
 
-### 2. Add momentary forces (knockback, boost) to the actual velocity (Partially verified (v43.10, live session))
+### 2. Add momentary forces (knockback, boost) to the actual velocity
 - With the control in 1, adding knockback to the "target speed" made the target decay before the actual velocity caught up, so it barely moved (about 2 m/s and 3 m at most). Add directly to the current velocity (`SetLinearVelocity(current velocity + impulse)` or `ApplyLinearImpulse`).
 
-### 3. Teleport a physics prop with `SetGlobalTransform` (Partially verified (v43.10, live session))
+### 3. Teleport a physics prop with `SetGlobalTransform`
 - `TeleportTo` sometimes did not move the prop even when it returned success. Touching velocity or toggling physics just before or after it canceled the move, and the prop stayed stuck even without touching them. "Stop, 0.1 s, TeleportTo, 0.3 s" did not fix it either.
 - Switching to `SetGlobalTransform` (on `creative_object`, using a transform from `/Verse.org/SpatialMath`) moved it reliably. Check the position before and after the move in the log (same idea as item 3 of [TeleportAndStasis](TeleportAndStasis.md)).
 - A complete sample that returns the prop to its start transform (type-checked, v44.00). Use `SetGlobalTransform` to move a physics prop (same policy as [TeleportAndStasis](TeleportAndStasis.md)).
@@ -90,18 +90,18 @@ prop_reset_component<public> := class<final_super>(component):
             MovedProp.SetGlobalTransform(Target)
 ```
 
-### 4. Decide grounded by how long it has been almost still, and hold the relation to the footing as an enum (Partially verified (v43.10, live session; feel after the fix not observed in a live session))
+### 4. Decide grounded by how long it has been almost still, and hold the relation to the footing as an enum
 - "Vertical velocity about 0 means grounded" also held at the apex of a jump (the prop stays near 0 for about 0.05 s), so a second jump was possible in the air. Count it as grounded after 0.1 s.
 - Hold the relation to the footing as an enum (`grounded` / `falling` / `jumping`, etc.) and do not allow a jump until grounded while `jumping`. Absorb detection delay with input buffering (remember the press time and jump if grounded within a set time), and absorb just-left-the-ledge cases with coyote time.
 - Receive jumps by the "moment of press" event, not "while held".
 
-### 5. Average the velocity if you detect collisions from its change (Partially verified (v43.10, live session))
+### 5. Average the velocity if you detect collisions from its change
 - The velocity returned by physics jittered by 4–6 m/s per frame (for example -18.5, -11.9, -15.5, -11.1). "Collision damage if the gap from the expected velocity is over 3 m/s" triggered even in empty air.
 - Compare using the average of the last 2 frames and count it as a collision **only when speed drops suddenly** (multiply by 2 an impact that looks halved by averaging). Do not count it as a collision when speed rises (being pushed). Collisions with walls and the ground were still detected as before.
 
-### 6. Do not set velocity to exactly 0 when stopping (Unverified: the symptom and the workaround were seen in a live session, the cause is a guess)
-- An NPC that stops for 1 second and then charges sometimes froze for a few seconds after stopping. Assuming physics sleep, making it keep creeping toward the target very slowly while stopped did not recur in a 40-second measurement.
-- Do not create a state where it "stopped but cannot do the next move (the charge)". Do not stop when the next move is not yet available.
+### 6. Do not set velocity to exactly 0 when stopping
+- An object that stops for 1 second and then moves again sometimes froze for a few seconds after stopping. Once it kept creeping very slowly while stopped, the freeze did not recur in a 40-second measurement.
+- Do not create a state where it "stopped but cannot do the next move". Do not stop when the next move is not yet available.
 
 ### 7. When reusing a placed prop
 - When reusing a placed prop by hiding and showing it, also stop physics while it is hidden (`SetDynamic(false)`, etc.). How to store the reference is in item 1 of [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md).

@@ -1,7 +1,7 @@
 # mesh_component
 
 > Summary: Used to render a `mesh` at the location of this entity. A mesh is a set of polygons that can be used to represent shapes in the world such as: * foliage and terrain decorations * movers (for example, doors and lifts) * procedurally created buildings  Dependencies: * `transform_component` on the entity positions the mesh.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -59,7 +59,7 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 | [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it's disabled. |
 
 ## Behavior in the editor
-- Verified (v44.10, in the editor): `Queryable` decides whether people stand on or collide with it. With only `Collidable = false`, people are stopped (→ MeshCollision)
+- v44.10: `Queryable` decides whether people stand on or collide with it. With only `Collidable = false`, people are stopped (→ MeshCollision)
 
 ## Specification
 - Separate from `Enabled` (the state toggled by `Enable` / `Disable`). UEFN editor record: the values of `Visible` / `Collidable` / `Queryable` are kept after Disable → Enable, and setting `Visible = false` and doing `Enable` does not restore `Visible`.

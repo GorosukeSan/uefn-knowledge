@@ -1,7 +1,7 @@
 # Simulation.Sleep
 
 > 要約: 指定秒だけ待つ。0.0 は次のフレームまで、負の値はすぐ戻る。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ Sleep<native><public>(Seconds:float)<suspends>:void
 - 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Sleep(0.0) と Sleep(-1.0) で進んだ時間` → `zero=0.033396 negative=0.000000`
-- 確認済み（v44.00 実機、2 種類の時計で測った長さが一致）: `Sleep(1.5) の前後で GetSecondsSinceEpoch と GetSimulationElapsedTime の差。Sleep(0.0) と Sleep(-1.0) の進み` → `epoch=1.512000 sim=1.511297 zero=0.033390 negative=0.000000`
+- v44.00: `Sleep(0.0) と Sleep(-1.0) で進んだ時間` → `zero=0.033396 negative=0.000000`
+- v44.00: `Sleep(1.5) の前後で GetSecondsSinceEpoch と GetSimulationElapsedTime の差。Sleep(0.0) と Sleep(-1.0) の進み` → `epoch=1.512000 sim=1.511297 zero=0.033390 negative=0.000000`
 
 ## 例
 ```verse

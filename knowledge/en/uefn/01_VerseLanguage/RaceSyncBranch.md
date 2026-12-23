@@ -1,7 +1,7 @@
 # Using race / sync / branch and where they bite
 
 > Summary: In `race`, the first branch to finish wins and the others are cancelled. If a wait function "cannot get its precondition and returns immediately", the whole race ends immediately, so make wait functions `Sleep(Inf)` on failure so they "never win". Receive the winner's value and do the follow-up outside the race. Refer to this when writing concurrent structures.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If a wait function in a race branch (`AwaitPlayerEliminated` and the like) completes without waiting because `GetFortCharacter[]` failed, a device is unset, or input could not be obtained, the other branch (such as the game body) is cancelled at once and the game ends immediately.
@@ -170,17 +170,17 @@ race_util<public> := module:
             Err("unreachable")   # an unreachable expression to satisfy the return type u. The digest's Err takes a Message argument
 ```
 (type-checked, v44.00)
-`Err()` (no argument) also builds (Build-verified, v43.00). However, the digest declares only `Err(Message:string)` and its runtime behavior is not confirmed, so the example is written as `Err("...")`.
+`Err()` (no argument) also builds. However, the digest declares only `Err(Message:string)`, so the example is written as `Err("...")`.
 
 To know which element won, make `F` an adapter that also returns an ID, such as `tuple(?agent, id)`.
 
-### 7. Additions from the official docs
-- (Official docs) race starts the branches from the top, and as soon as one branch completes without suspending, the race is decided and later branches are not started. The incident in 1 comes from this.
-- (Official docs) For a race with a timeout that returns `option{V}` and `false`, state the return type explicitly as `?t` (otherwise it widens to `comparable` and cannot be unwrapped with `?`). If both branches already have the same type, as with `Cleared` in 2, there is no problem.
-- (Official docs) `rush` does not cancel losing branches. Do not confuse it with race.
-- (Official docs) A branch is cancelled when the enclosing function exits (supports 5). Use spawn for work that must run to the end. Writing branch / rush directly in a loop body gives 3552.
-- (Official docs) sync needs two or more branches that can suspend (3538). The form in 4 works because both are suspends.
-- (Official docs) A `return` written directly in a branch returns from the whole function. At build time: a race as the last expression of a function gives 3534, a `break` in a race branch inside a loop gives 3581, and return / break inside a branch gives 3556 (Build-verified, v43.00 -> [ConcurrencyRules](ConcurrencyRules.md)). Do not write them in branches; receive the winner's value and branch outside.
+### 7. Rules worth knowing
+- race starts the branches from the top, and as soon as one branch completes without suspending, the race is decided and later branches are not started. The incident in 1 comes from this.
+- For a race with a timeout that returns `option{V}` and `false`, state the return type explicitly as `?t` (otherwise it widens to `comparable` and cannot be unwrapped with `?`). If both branches already have the same type, as with `Cleared` in 2, there is no problem.
+- `rush` does not cancel losing branches. Do not confuse it with race.
+- A branch is cancelled when the enclosing function exits. Use spawn for work that must run to the end. Writing branch / rush directly in a loop body gives 3552.
+- sync needs two or more branches that can suspend (3538). The form in 4 works because both are suspends.
+- A `return` written directly in a branch returns from the whole function. At build time: a race as the last expression of a function gives 3534, a `break` in a race branch inside a loop gives 3581, and return / break inside a branch gives 3556 (-> [ConcurrencyRules](ConcurrencyRules.md)). Do not write them in branches; receive the winner's value and branch outside.
 - Details -> [ConcurrencyRules](ConcurrencyRules.md).
 
 ## Anti-patterns

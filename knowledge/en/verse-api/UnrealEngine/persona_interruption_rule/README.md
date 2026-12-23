@@ -1,7 +1,7 @@
 # persona_interruption_rule
 
 > Summary: Defines the way the persona will handle attempts to prompt it while it is processing.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse

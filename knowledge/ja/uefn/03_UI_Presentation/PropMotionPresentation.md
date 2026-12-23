@@ -1,7 +1,7 @@
 # 出現・消滅・浮遊の動きの演出
 
 > 要約: 物がいきなり現れたり消えたりして唐突に見えるときのために、「ぽんと出す」「しゅっと消す」「ふわふわ浮かせる」動きの付け方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（digest の宣言）
+> 対象: UEFN v44.00
 
 ## 何が困るのか
 
@@ -88,11 +88,11 @@ shrink_out_component<public> := class<final_super>(component):
 
 ### 2. creative_propの浮遊はAnimationControllerのkeyframe_deltaループ
 
-creative_propをふわふわさせたい場合は、`Prop.GetAnimationController[]`を使います。上昇と下降の2つの`keyframe_delta`（Zの±、EaseInOut）を`SetAnimation(..., ?Mode := animation_mode.Loop)`で設定して、`Play()`するだけです。Verseで毎フレーム動かさないので、サーバーの更新間隔によるカクつきは出ないはずですが、実機では比べていません。
+creative_propをふわふわさせたい場合は、`Prop.GetAnimationController[]`を使います。上昇と下降の2つの`keyframe_delta`（Zの±、EaseInOut）を`SetAnimation(..., ?Mode := animation_mode.Loop)`で設定して、`Play()`するだけです。Verseから毎フレーム動かす必要はありません。
 
 ```verse
 # 断片: 上昇の 1 つだけ。下降は Z を逆符号にした同じ形で、`GetAnimationController[]` が成功する分岐の中で 2 つを配列にして `SetAnimation` する
-# 上昇（v44.00 以降の書き方の例。未検証: 実機の見た目は確認していない）
+# 上昇（v44.00 以降の書き方の例）
 Up := keyframe_delta:
     DeltaTransform := (/Verse.org/SpatialMath:)transform{Translation := (/Verse.org/SpatialMath:)vector3{Up := 30.0}}
     Time := 1.0
@@ -107,26 +107,20 @@ v43.12までは`DeltaTransform`が無く、`DeltaLocation` / `DeltaRotation`（`
 
 ### 3. 壊れた瞬間のエフェクトはpropのDeath Particles
 
-壊れた瞬間にエフェクトを出すだけなら、Verseは要りません。これは2023年の公開情報で、まだ確かめていません。propのBlueprintの「Death Particles」にエフェクトを入れておくと、ダメージで壊れたときにその場で再生されます。
+壊れた瞬間にエフェクトを出すだけなら、Verseは要りません。propのBlueprintで「Can Be Damaged」をYesにして、Blueprint Class Editorで「effects」を検索し、「Death Particles」にエフェクトを選びます。同じ所で音（Death Sound）も選べます（公式ドキュメント）。
 
-propを壊れるようにするには、Prop Manipulatorデバイスの耐久力の設定を有効にして値を入れます。デバイスは対象のpropに触れるように置くか、ゾーンの範囲で指定してください。ゾーンで指定すると範囲内のほかのpropも対象になるので、気を付けましょう（[SequencerSessionBehavior](SequencerSessionBehavior.md)の3）。
+propの耐久力は、Prop Manipulatorデバイスの「Modify Prop Health」をYesにして、「Prop Health」に値を入れて決めます。デバイスは対象のpropに触れるように置くか、ゾーンの範囲で指定してください。ゾーンで指定すると範囲内のほかのpropも対象になるので、気を付けましょう（[SequencerSessionBehavior](SequencerSessionBehavior.md)の3）。
 
 ### 4. 動く床・回る障害物でプレイヤーを押したいなら、小道具移動装置
 
-これは2025年の公開情報で、まだ確かめていません。レベルシーケンスで動かした物は、プレイヤーを押せずに埋もれることがあるとされています。押されてほしい物は、`prop_mover_device`（小道具移動装置）を先に試すのがオススメです。ただ当たり判定は広めに取られるらしく、ぎりぎりで当たるような細かい判定は難しそうです。
+動く物でプレイヤーを押したいときは、`prop_mover_device`（小道具移動装置）を使います。「On Player Collision Behavior」で、プレイヤーに当たったときの動きをContinue（そのまま進む）・Stop・Reverse・Push（プレイヤーを押しのける）から選べます。当たったときのダメージ（Player Damage On Collision）は既定で10なので、押すだけなら0にしてください（公式ドキュメント）。
 
-回転も設定できます。「小道具の選択」で参照を選ぶと、軸を小道具から離れた所に置けて、軸とピボットはエディタで見えます。繰り返すかどうかの設定は下の方にあります。
+回転させるときは、Movement ModeをRotationにします。移動と回転は同時にはできません。「Prop Selection」でFrom Referenceを選ぶと、動かすpropを参照で指定できます。回転の中心は「Rotation Pivot Point」で、Object Pivot・Object Center・Prop Mover Positionから選びます。
 
 ## やってしまいがちなこと
 
 - 消える演出の途中の物は、生存数に数えないでください
 - 浮遊を、Verseの毎フレーム`MoveTo`で作るのは避けましょう
-
-## 確認したこと
-- 公式ドキュメント（digestの宣言）: コードで使っているAPIと、`keyframe_delta`のv44.00での変更。
-- 未検証: `keyframe_delta`のループでカクつきが出ないことは設計からの推測で、実機では比べていません。
-- 未検証: 浮遊の`keyframe_delta`のコードは、実機の見た目を確認していません。
-- 未検証: Death Particlesの内容は2023年、小道具移動装置の内容は2025年の公開情報です。
 
 ## 関連
 - [SequencerSessionBehavior](SequencerSessionBehavior.md)

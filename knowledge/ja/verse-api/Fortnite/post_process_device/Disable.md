@@ -1,7 +1,7 @@
 # post_process_device.Disable
 
 > 要約: このデバイスを、起動した`Agent`に対してだけ無効にする。`Agent`なしのオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,8 +19,8 @@ Disable<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `BlendIn(P) → 0.3 秒 → BlendOut(P) → BlendInForAll → BlendOutForAll → Reset(P) → ResetForAll → Disable(P) → Enable(P)` → `no error`
-- 片側だけ確認（v44.00 実機）: `BlendInForAll → 3 秒 → BlendOutForAll → 3 秒 → Disable → BlendInForAll → Enable → BlendIn(P) → ResetForAll。完了イベントの累計` → `| inAll: inDone=0 outDone=0 | outAll: inDone=0 outDone=0 | off: inDone=0 outDone=0 | inOff: inDone=0 outDone=0 | on: inDone=0 outDone=0 | inP: inDone=1 outDone=0 | reset: inDone=1 outDone=0 `
+- v44.00: `BlendIn(P) → 0.3 秒 → BlendOut(P) → BlendInForAll → BlendOutForAll → Reset(P) → ResetForAll → Disable(P) → Enable(P)` → `no error`
+- v44.00: `BlendInForAll → 3 秒 → BlendOutForAll → 3 秒 → Disable → BlendInForAll → Enable → BlendIn(P) → ResetForAll。完了イベントの累計` → `| inAll: inDone=0 outDone=0 | outAll: inDone=0 outDone=0 | off: inDone=0 outDone=0 | inOff: inDone=0 outDone=0 | on: inDone=0 outDone=0 | inP: inDone=1 outDone=0 | reset: inDone=1 outDone=0 `
 
 ## 例
 ```verse

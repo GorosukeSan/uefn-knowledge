@@ -1,7 +1,7 @@
 # guard_actions_component.Untether
 
 > 要約: NPCの繋ぎ止めを解除する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

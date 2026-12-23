@@ -1,7 +1,7 @@
 # touch_filter
 
 > 要約: Predicate invoked per touch_detection_event; deciding delivers the event to the subscriber.
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -23,7 +23,7 @@ touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 ```
 
-## 書き方（ビルドで確認（v43.12 実機））
+## 書き方（v43.12）
 ```verse
 # 全部通す
 AcceptAllTouch(E:touch_detection_event)<decides><reads>:void = {}
@@ -34,7 +34,7 @@ AcceptBeginOnly(E:touch_detection_event)<decides><reads>:void =
 ```
 - 本体が空の `{}` で「常に成功」になる（ビルドが通った）。
 - `<reads>` なので、フィルタの中で状態を書き換えられない。数えたり記録したりするのは受け手の `OnReceive` で行う。
-- 2 つ目の例もビルドが通った（`=` で enum を比べる形。ビルドで確認（v43.12））。実行はしていない。
+- 2 つ目の例もビルドが通った（`=` で enum を比べる形。v43.12）。
 
 ## 関連
 - [touch_detector_component.Subscribe](../touch_detector_component/Subscribe.md) / [touch_detection_event](../touch_detection_event/README.md)

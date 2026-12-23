@@ -1,7 +1,7 @@
 # agent_group.AddMember
 
 > 要約: グループに agent を加える。既にいれば、その agent の member info を置き換える（result は成功）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/AgentGroup`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ AddMember<public>(Agent:agent, MemberInfo:member_info)<transacts>:result(void, a
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `同じプレイヤーを 2 回 AddMember → 結果・人数・情報` → `first=ok second=ok size=1 score=4`
+- v44.00: `同じプレイヤーを 2 回 AddMember → 結果・人数・情報` → `first=ok second=ok size=1 score=4`
 
 ## 仕様
 - 同じプレイヤーを 2 回 AddMember しても 2 回とも成功し、人数 1・後の info が残る（`first=ok second=ok size=1 score=4`）。冒頭の要約の「既にいれば失敗」は実際の動きと違う。

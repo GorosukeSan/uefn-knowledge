@@ -1,7 +1,7 @@
 # rarity
 
 > Summary: Rarity may be used by gameplay and presentation systems to classify and rank things.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@ rarity<native><public> := class<castable><concrete><unique><allocates>:
 | `Color` `@editable` | `Color<native><public>:color = external {}` |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Color of rarity{} and common_rarity{}` → `rarity=(R=0.215864,G=0.215845,B=0.215845) common=(R=0.215864,G=0.215845,B=0.215845)`
+- v44.00: `Color of rarity{} and common_rarity{}` → `rarity=(R=0.215864,G=0.215845,B=0.215845) common=(R=0.215864,G=0.215845,B=0.215845)`
 
 ## Example
 ```verse

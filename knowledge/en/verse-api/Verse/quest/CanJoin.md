@@ -1,7 +1,7 @@
 # quest.CanJoin
 
 > Summary: Succeeds if `Participant` may join this quest under `Info`; the default succeeds. Veto by returning errors.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanJoin<native><native_callable><public>(Participant:quest_participant, Info:que
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default CanJoin → override to reject and Join` → `default=ok join=error(1;) coll.quests=1(this=0) coll.participants=0(this=-1) log=[] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Default CanJoin → override to reject and Join` → `default=ok join=error(1;) coll.quests=1(this=0) coll.participants=0(this=-1) log=[] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.StartSpawnTimer
 
 > 要約: 箱を出すまでのタイマーを始める。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ StartSpawnTimer<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `DespawnBox → タイマー 2 秒にして StartSpawnTimer → 0.5 秒後と 2.5 秒後` → `remainingAfter0.5s=1.499095 spawnedAt0.5s=false spawnedAt2.5s=true`
+- v44.00: `DespawnBox → タイマー 2 秒にして StartSpawnTimer → 0.5 秒後と 2.5 秒後` → `remainingAfter0.5s=1.499095 spawnedAt0.5s=false spawnedAt2.5s=true`
 <!-- CHK:BEGIN -->
 
 ## 例

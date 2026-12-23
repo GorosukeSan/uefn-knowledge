@@ -1,7 +1,7 @@
 # FortPlayerUtilities (module-level functions and values)
 
 > Summary: FortPlayerUtilities (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortPlayerUtilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortPlayerUtilities`
 
 ## Functions
 | Function | Description (digest) |

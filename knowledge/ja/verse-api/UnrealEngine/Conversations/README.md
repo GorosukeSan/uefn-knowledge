@@ -1,8 +1,7 @@
 # Conversations（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `Conversations`。直下の関数は 4 個（`ClearConversationTarget`・`GetConversationTarget`・`SetConversationTarget`・`ai_description`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 関数
 | 関数 | digest の説明 |

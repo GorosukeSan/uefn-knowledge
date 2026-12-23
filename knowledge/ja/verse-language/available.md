@@ -1,7 +1,7 @@
 # @available
 
 > 要約: digestにあるはずのAPIが「無い」と言われるときや、`@available`を自分でも使いたくなったときに読むページです。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -34,12 +34,9 @@ version_demo_device := class(creative_device):
 普通のコードでは、このように何も付けずに書けば大丈夫です。どのAPIが見えるかは、島のアップロード版で絞り込まれます。
 
 ## digestで付いているもの
-class、struct、データ、関数、enumとその要素、interface、属性、型エイリアス、モジュールなどに付いています。
+付けられる定義は、class、struct、データ、関数、enumとその要素、interface、属性、型エイリアス、モジュールなどです。
 
-抽象関数やoverrideの版指定が、型や親と矛盾するとV3700 / V3703になります。
-
-## 確認したこと
-- ソースで確認: どの定義に付いているかと、版指定が矛盾したときのV3700 / V3703。
+コンパイラーのソースでは、抽象関数やoverrideの版指定が型や親と矛盾すると、V3700 / V3703を出す作りになっています。
 
 ## 関連
 [experimental](experimental.md) ／ [deprecated](deprecated.md) ／ [NameResolutionAndModules](../uefn/01_VerseLanguage/NameResolutionAndModules.md)

@@ -1,7 +1,7 @@
 # health_pool_entry
 
 > 要約: ダメージ・回復を受ける体力のプール。識別子は `Tag` で、ダメージ用・回復用のモディファイアを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

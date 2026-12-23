@@ -1,7 +1,7 @@
 # interactable_component.OnStarted
 
 > Summary: Called from Start if CanInteract pass successfully to start the interaction. Overriding this function will allow you to create a custom interaction behaviour.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@ OnStarted<native><native_callable><protected>(Agent:agent)<transacts><decides>:v
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Override OnStarted to send only StartedEvent → result of Start, number of calls, and events` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
-- Partially verified (v44.00, in the editor): `The overridden OnStarted fails → result of Start, number of calls (does it roll back) and events` → `start=fail calls=0 started=0 succeeded=0 canceled=0`
+- v44.00: `Override OnStarted to send only StartedEvent → result of Start, number of calls, and events` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
+- v44.00: `The overridden OnStarted fails → result of Start, number of calls (does it roll back) and events` → `start=fail calls=0 started=0 succeeded=0 canceled=0`
 
 ## Specification
 - When it fails, `Start` fails too, and changes made inside `OnStarted` are rolled back (UEFN editor record: `start=fail calls=0 started=0`).

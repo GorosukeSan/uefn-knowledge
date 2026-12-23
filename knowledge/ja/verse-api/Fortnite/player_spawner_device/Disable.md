@@ -1,7 +1,7 @@
 # player_spawner_device.Disable
 
 > 要約: このデバイスを無効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Disable<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `プレイヤーの位置 → SpawnPlayer(P) → 1 秒 → 位置と装置との距離 → Disable → Enable` → `before dist=102.987723 after dist=116.122606 sameChar=1`
+- v44.00: `プレイヤーの位置 → SpawnPlayer(P) → 1 秒 → 位置と装置との距離 → Disable → Enable` → `before dist=102.987723 after dist=116.122606 sameChar=1`
 
 ## 例
 ```verse

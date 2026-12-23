@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetEjectionPortOffset
 
 > Summary: fort_trace_weapon_component.SetEjectionPortOffset
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetEjectionPortOffset<native><public>(Val:(/Verse.org/SpatialMath:)transform):vo
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetEjectionPortOffset(transform of Forward 10) → read back EjectionPortOffset.Translation → restore (outside / inside the scene)` → `offScene: default=(L=-20.290310,U=9.467816,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) inScene: default=(L=-20.290310,U=9.467816,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) `
+- v44.00: `SetEjectionPortOffset(transform of Forward 10) → read back EjectionPortOffset.Translation → restore (outside / inside the scene)` → `offScene: default=(L=-20.290310,U=9.467816,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) inScene: default=(L=-20.290310,U=9.467816,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) `
 
 ## Example
 ```verse

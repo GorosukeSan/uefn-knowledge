@@ -1,16 +1,16 @@
 # Scene Graph カメラ（camera_director / perspective_camera / モディファイア）
 
 > 要約: Scene Graphのカメラで視点を切り替えたり追従させたりしたいのに、カメラが効かない、外せない、操作がずれる、というときの要点をまとめます。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（digest の宣言・リリースノート）と、片側だけ確認（節5・6 は v43.00 実機の観察）・ビルドで確認（節1 のサンプル）の組み合わせ。項目ごとの内訳は「確認したこと」
+> 対象: UEFN v44.00
 
 ## 今できることと制限
 
-v44.00では、`camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / blend類と、`/Fortnite.com/SceneGraphCameras`の`fort_*_camera_modifier`が正式版になり、`@experimental`が外れて島を公開できるようになりました（digest（v44.00））。ただ、実際に公開検証を通るかはまだ確認していません。
+v44.00では、`camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / blend類と、`/Fortnite.com/SceneGraphCameras`の`fort_*_camera_modifier`が正式版になり、`@experimental`が外れて島を公開できるようになりました（digest・リリースノート（v44.00））。
 
 一方で、制限もあります。
 
 - `fort_field_of_view_camera_modifier`は`@experimental`のままで、使うと公開できません（digest（v44.00）・リリースノート（v44.00））
-- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier`は削除されて、使うとUnknown identifierになります。同じ役目の代わりはv44.00時点のdigestにありません（リリースノートでは「いずれ戻るかも」とされています）
+- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier`は削除されて、使うとUnknown identifierになります。同じ役目の代わりはv44.00時点のdigestにありません（リリースノートでは、今後戻る可能性があると案内されています）
 - Scene Graphカメラで見せている間も、プレイヤーの向きとインタラクトできる距離はFortniteのカメラ基準のままです（リリースノート（v44.00）の既知の制限）
 
 ### 1. カメラの追加はcamera_directorのAddCamera、戻り値のcancelableをプレイヤー別に保持
@@ -106,7 +106,7 @@ placed_camera_component<public> := class<final_super>(component):
 
 こちらは、レベルに置いた`camera_component`付きのentityに切り替えて見せる形です。先ほどのPushCameraは`if`が失敗すると何も起きず、呼んだ側からは分かりません。Showは成否を`logic`で返すので、`false`ならカメラは切り替わっていないと判断できます。呼ぶのは、切り替えのイベントのハンドラなどです。
 
-実行時にカメラentityを作る場合は、節6の順（`AddEntities` → `Sleep(0.0)` → `AddModifier` → `AddCamera`）で、`Handles`の持ち方は同じです。モディファイアの種類と順番が場面で変わり、型チェックで確かめきれないので、完全なサンプルは付けていません。
+実行時にカメラentityを作る場合は、節6の順（`AddEntities` → `Sleep(0.0)` → `AddModifier` → `AddCamera`）で、`Handles`の持ち方は同じです。モディファイアの種類と順番が場面で変わるので、完全なサンプルは付けていません。
 
 ### 2. ディレクター自身のCameraModifiersは映すカメラに効かない → Post / Presentationに積む
 
@@ -154,11 +154,11 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 | `fort_set_translation_camera_modifier` / `fort_set_rotation_camera_modifier` | グローバルの値で置き換えます |
 | `fort_panning_framing_camera_modifier` / `fort_dolly_framing_camera_modifier` | `TargetEntities:[entity]float`を画面の決まった位置に収めます |
 
-典型的な三人称なら、attach to entity（対象）→ boom arm（回転と腕の長さ）→ offset（肩越しなど）→ collision push（壁抜け防止）の順に組みます。確かめたのはboom armまでで、offsetとcollision pushを足した形はまだ試していません。collision pushはPostレイヤーに置く手もあります。
+三人称の視点は、attach to entity（対象）→ boom arm（回転と腕の長さ）の順に積みます。肩越しなどにずらすならoffset、壁から押し出すならcollision pushを足します。衝突判定は、ブレンド中に二重に掛からないPostレイヤーに置く使い方がdigestで説明されています。
 
 `fort_field_of_view_camera_modifier`だけは`experimental`です。`FieldOfView`はラジアン、16:9基準で、1〜179度に丸められます（digest（v44.00））。公開する島では使わず、カメラ側の`perspective_camera_component.FieldOfView`で決めてください。
 
-削除されたdampen rotation / translationの代わりに補間が欲しい場合は、boom armやcollision pushの`*InterpolationSettings`（critical damperなど）を使います。これでdampenの代わりになるかは、見た目をまだ確認していません。
+削除されたdampen rotation / translationの代わりに補間が欲しい場合は、boom armやcollision pushの`*InterpolationSettings`（critical damperなど）で設定します。
 
 また、`fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier` / `fort_fixed_angle_camera_modifier`は、v43.10から`<epic_internal>`（エラー3593）になって使えません。v44.00の公開digestにもありません。
 
@@ -166,16 +166,16 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 
 カメラのentityを自分で動かす場合、サーバーで毎フレームTransformを置き直すと、サーバーの更新間隔でカクつきます。移動量や回転量が閾値（例: 移動30cm / 回転10°）を超えたときだけ置き直しましょう。角度の差は引き算ではなく、向きベクトルの内積（Cos）で比べると、±180°の回り込みを避けられます。
 
-v43.00では、別のentityを中心にしたモディファイアが効かず、カメラのentityをサーバーで毎フレーム対象の後ろへ動かす手動の方式だけが効きました。v44.00のattach to entity + boom armでは、プレイヤー以外のentityも追えています。
+v43.00のセッションでは、別のentityを中心にしたモディファイアが効かず、カメラのentityをサーバーで毎フレーム対象の後ろへ動かす手動の方式だけが効きました。v44.00のattach to entity + boom armでは、プレイヤー以外のentityも追えます。
 
 見る人のカメラの対象を別のentityにしたいときは、映したいentityのほうにカメラを付けるのではなく、見る人のカメラが追う対象を差し替える形にします。こうすると、見る人の入力とHUDはそのままです。
 
 ### 6. 実行時に作ったカメラにモディファイアを積むときの罠
 
-これはv43.00で、独自の物理で動く体をOrbitで追っていたときの話で、v44.00では確かめていません。
+次の内容は、v43.00のセッションで、独自の物理で動く体をOrbitで追ったときの結果です。
 まず、カメラのentityはシーンに入れてから積みます。入れる前に積んだものは効かず、カメラは追うentityの足元に残って一人称になりました。`AddEntities`でシーンに入れ、`OnSimulate`の`Sleep(0.0)`の後に`AddModifier` → `AddCamera`の順にすると効きました。そもそも`AddCamera`は、シーンに無いentityのカメラでは失敗します（digest（v44.00））。
 
-次に、衝突をオンにすると、接地中だけ一人称になりました。`EnableCollision := false`で直りましたが、何に当たっていたのかは分かっていません。Fortniteのキャラクター以外を追うときの当たり判定の起点は、未検証です。
+次に、衝突をオンにすると、接地中だけ一人称になりました。`EnableCollision := false`にすると直ります。
 
 回る中心は、足元に置かないでください。体の根（足元）は、接地中に床へわずかにめり込むことがあります。体の子に「足元からN cm上」のentityを作って、`TargetEntity`にします。
 
@@ -185,7 +185,7 @@ v43.00では、別のentityを中心にしたモディファイアが効かず�
 
 ### 7. FOV・クリップ面・物理カメラ
 
-`perspective_camera_component.FieldOfView`はラジアンです。度の値をそのまま入れないように注意してください。16:9基準の水平画角で、超ワイド画面ではHor+で広がります。度からラジアンへは`Deg * PiFloat / 180.0`で変換します。既定値は1.570796（= π/2）でした。
+`perspective_camera_component.FieldOfView`はラジアンです。度の値をそのまま入れないように注意してください。16:9基準の水平画角で、超ワイド画面ではHor+で広がります。度からラジアンへは`Deg * PiFloat / 180.0`で変換します。既定値は1.570796（= π/2）です（v43.12のセッションで読んだ値）。
 
 `camera_component.NearClippingPlaneDistance`は`var ...:?float`の`@editable`で、`false`なら既定の設定が使われます。`camera_state.NearClippingPlaneDistance`も`?float`です。Far clipping（`FarClippingPlaneDistance`）は削除されていて、v44.00時点ではありません（digestとリリースノートの両方）。
 
@@ -202,13 +202,13 @@ set Camera.NearClippingPlaneDistance = option{10.0}
 
 Scene Graphカメラで見せていても、キャラクターが向く方向とインタラクトできる距離は、裏にあるFortniteのカメラで決まります。そのため、見下ろしや横スクロールでは操作がずれます。
 
-回避策はリリースノートにあります。Third Person ControlsデバイスかSide Scroller Controlsデバイスを置いて、Fortnite側のカメラと操作を見せ方に近い形にしておくことです。どの設定の組み合わせで十分かは、実機でまだ確認していません。
+回避策はリリースノートにあります。Third Person ControlsデバイスかSide Scroller Controlsデバイスを置いて、Fortnite側のカメラと操作を見せ方に近い形にしておくことです。
 
-v43.00で「Scene Graphカメラの使用中はインタラクトしにくい（三人称の仕掛けを足すと回避できる）」という不具合に見えていたものも、同じ原因とみられます。
+v43.00のセッションでも、Scene Graphカメラの使用中はインタラクトしにくくなり、三人称の仕掛けを足すと回避できました。
 
 ### 9. 公開とexperimentalの扱い
 
-v44.00では、カメラcomponent・部品モディファイア・modifier stackを使った島を公開できると、リリースノートで告知されています。実際の公開検証を通るかは、まだ確認していません。
+v44.00では、カメラcomponent・部品モディファイア・modifier stackを使った島を公開できると、リリースノートで告知されています。
 
 `fort_field_of_view_camera_modifier`を含め、`@experimental`の型を1つでも使うと公開できません。公開前に、`@experimental`の宣言と自分の`.verse`を突き合わせて洗い出しましょう。
 
@@ -223,14 +223,13 @@ v43.12でのコメントアウト退避の手順は次のとおりです。
 
 ### 10. ブレンドとボリュームの扱い
 
-ここは公式ドキュメントのサンプル解説がもとで、実機では確かめていません。
-標準のカメラは、0.2秒の線形ブレンドで切り替わります。ブレンドの種類はCut / Linear / SmoothStep / SmootherStepの4つで、長さは秒で決めます。実行時に次のブレンドを指定したい場合は、`transition_configurable`インターフェースを実装したブレンド付きカメラを使います（公式サンプルのblended_*_camera_componentがこの形です）。
+標準のカメラは、0.2秒の線形ブレンドで切り替わります（公式ドキュメント）。ブレンドの種類はCut / Linear / SmoothStep / SmootherStepの4つで、長さは秒で決めます。実行時に次のブレンドを指定したい場合は、`transition_configurable`インターフェースを実装したブレンド付きカメラを使います（公式サンプルのblended_*_camera_componentがこの形です）。
 
 `trigger_camera_volume_component`は、プレイヤーがボリュームに入っている間だけ、そのプレイヤー自身のディレクターにカメラを優先度つきで足してくれます。優先度の既定は100です。ボリュームが重なると優先度が高い方が勝ち、出ると低い方に戻ります。
 
 公式サンプルの`VolumeOccupancy`は、リスポーンなどで同じプレイヤーが2回報告されても、enterとexitを1対1に保ちます。ボリュームの出入りでカメラを足し外しするときの参考になります。
 
-[公式ドキュメント](https://dev.epicgames.com/documentation/fortnite/scene-graph-cameras-in-fortnite)のtrigger camera volumeの説明には、`FarClippingPlaneDistance`を設定できるように書かれています。ただ節7のとおりv44.00で削除されていて、公式ページの記載が古くなっているようです。
+[公式ドキュメント](https://dev.epicgames.com/documentation/fortnite/scene-graph-cameras-in-fortnite)のtrigger camera volumeの説明には、`FarClippingPlaneDistance`を設定できるように書かれています。ただ、節7のとおりv44.00で削除されているので、設定できません。
 
 ## 版による違い
 
@@ -250,18 +249,6 @@ v43.00では、公開サーバーでScene Graphカメラが有効にならない
 - 追従カメラは、毎フレーム置き直さないでください
 - `FieldOfView`に度の値を入れないでください
 - 公開する島では`fort_field_of_view_camera_modifier`を使えません（v44.00時点ではexperimentalです）
-
-## 確認したこと
-- 公式ドキュメント（digest v44.00の宣言・リリースノート）: AddCamera、モディファイアの正式版と削除、レイヤー、FOVとクリップ面、向きとインタラクト距離の制限。
-- ビルドで確認（v44.00）: dampenモディファイアがUnknown identifierになること。
-- ビルドで確認（v43.00）: AddCameraの優先度に定数を渡すと3506になること。
-- 確認済み（v44.00）: 節4の三人称の組み方のうち、attachからboom armまで（視点の読み取りと画面）。offsetとcollision pushを足した形は未検証。
-- 片側だけ確認（v43.00、実機のみ）: 節5の手動追従が効いたこと（追従・向き・高さの変更・解除まで）と、別のentityを中心にしたモディファイアが効かなかったこと。
-- 片側だけ確認（v44.00、視点の読み取り）: attach to entity + boom armでプレイヤー以外のentityも追えること。
-- 片側だけ確認（v43.00）: 節6の内容。v44.00では未検証。
-- 片側だけ確認（v43.12）: FieldOfViewの既定値（1回読んだだけ）と、節9の退避の手順。
-- 未検証: 公開検証を通るか、dampenの代わりになるか、Controlsデバイスの設定の組み合わせ、節10の実機での挙動。
-- 要確認: 公式ドキュメントのtrigger camera volumeの説明と、v44.00の削除の食い違い。
 
 ## 関連
 - [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)

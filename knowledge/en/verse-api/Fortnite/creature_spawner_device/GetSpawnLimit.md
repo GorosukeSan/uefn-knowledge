@@ -1,7 +1,7 @@
 # creature_spawner_device.GetSpawnLimit
 
 > Summary: Returns the spawn limit of the device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ GetSpawnLimit<public>()<transacts>:int = external {}
 
 ## Properties (from the declaration)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

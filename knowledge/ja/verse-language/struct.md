@@ -1,7 +1,7 @@
 # struct
 
 > 要約: データをまとめる`struct`はコピーで渡るので、書き換えが元に反映されません。その性質と書き方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -60,10 +60,6 @@ pair := struct{X:int = 0, Y:int = 0}
 `S2 := S1`のあとでS1を変えても、S2は変わりません。コピーを書き換えても、元の配列やmapはそのままです。
 
 ただし、structの中にclassを入れている場合は、そのclassの参照は共有されます。コピーしたstructから中身を書き換えると、元の方にも反映されるというわけです。
-
-## 確認したこと
-- 確認済み（v44.10）: UEFNのセッションで、`S2 := S1`のあとにS1を変えてもS2は変わらないこと。
-- 確認済み（v44.10）: UEFNのセッションで、structに入れたclassの参照は共有されること。
 
 ## 関連
 - [class](class.md) / [tuple](tuple.md) / [set](set.md) / [comparable](comparable.md) / [persistable](persistable.md)

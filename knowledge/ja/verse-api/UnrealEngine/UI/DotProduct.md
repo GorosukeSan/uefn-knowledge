@@ -1,7 +1,7 @@
 # UI.DotProduct
 
 > 要約: 内積（vector2 は float、vector2i は int を返す）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -22,8 +22,8 @@
 - `<computes>`: 純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(3,4)・(1,-2)` → `f=-5.000000 i=-5`
-- 確認済み（v44.00 実機、手計算との一致）: `vector2 の関数・演算子を手計算と比べる` → `distance=1 distance2=1 dot=1 add=11 sub=11 mul=11 div=11 neg=11 lerp=11 reflect=11 toString={x=3.000000,y=-4.000000}`
+- v44.00: `(3,4)・(1,-2)` → `f=-5.000000 i=-5`
+- v44.00: `vector2 の関数・演算子を手計算と比べる` → `distance=1 distance2=1 dot=1 add=11 sub=11 mul=11 div=11 neg=11 lerp=11 reflect=11 toString={x=3.000000,y=-4.000000}`
 
 ## 例
 ```verse

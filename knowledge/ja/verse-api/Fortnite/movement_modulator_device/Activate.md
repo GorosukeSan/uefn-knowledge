@@ -1,7 +1,7 @@
 # movement_modulator_device.Activate
 
 > 要約: このデバイスの移動効果を`Agent`に適用する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,8 +14,8 @@ Activate<public>(Agent:agent):void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: 無効の間の Activate では ActivationEvent は出ない。有効に戻すと呼ぶたびに 1 回出る。
-- 片側だけ確認（v44.00 実機）: `Activate → Disable → Activate → Enable → Activate → DeactivateForAll。ActivationEvent の累計` → `| activate: act=1 | off: act=1 | activateOff: act=1 | on: act=1 | activateOn: act=2 | deactivateAll: act=2 | activateAgain: act=3 | deactivate: act=3 `
+- v44.00: 無効の間の Activate では ActivationEvent は出ない。有効に戻すと呼ぶたびに 1 回出る。
+- v44.00: `Activate → Disable → Activate → Enable → Activate → DeactivateForAll。ActivationEvent の累計` → `| activate: act=1 | off: act=1 | activateOff: act=1 | on: act=1 | activateOn: act=2 | deactivateAll: act=2 | activateAgain: act=3 | deactivate: act=3 `
 
 ## 例
 ```verse

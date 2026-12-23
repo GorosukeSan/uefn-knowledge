@@ -1,7 +1,7 @@
 # Colors.MakeColorFromHSV
 
 > 要約: HSV から color を作る。Hue は度（0〜360）。`MakeColorFromHSV(120.0, 1.0, 1.0)` を MakeHSVFromColor で戻すと (120, 1, 1) になった。返る color の R,G,B はリニアの値なので、sRGB の (0,1,0) そのものにはならない（(0.38, 0.81, 0.11) だった）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Colors`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Colors`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ MakeColorFromHSV<native><public>(Hue:float, Saturation:float, Value:float)<conve
 - `<converges>`: 必ず終わる純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `MakeColorFromHSV(120,1,1) と (0.333,1,1)、MakeHSVFromColor で戻す` → `h120=(0.382988,0.813441,0.111537) h0.333=(0.439803,0.090048,0.017558) hsvBack=(120.000000,1.000000,1.000000)`
+- v44.00: `MakeColorFromHSV(120,1,1) と (0.333,1,1)、MakeHSVFromColor で戻す` → `h120=(0.382988,0.813441,0.111537) h0.333=(0.439803,0.090048,0.017558) hsvBack=(120.000000,1.000000,1.000000)`
 
 ## 注意点
 - Hue は 0〜360 の度。0〜1 に正規化した値を渡すと度として扱われ、ほぼ赤のままになる（`(0.333, 1, 1)` は `(0.439803, 0.090048, 0.017558)`。UEFN 実機）。

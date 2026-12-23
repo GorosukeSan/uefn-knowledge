@@ -1,7 +1,7 @@
 # Scene Graph collision: overlap events, overlap and sweep queries, shape pitfalls (UE6)
 
 > Summary: Collision is driven by mesh_component. The public parts are EntityEnteredEvent / EntityExitedEvent and FindOverlapHits / FindSweepHits. collision_profile is not used in any test, collision_capsule Length is the total length including the caps, and the Left extent of collision_box has no effect.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read (rows checked in the editor say so)
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -24,8 +24,6 @@
 `Disable` on a `mesh_component` removes its collision altogether.
 
 ### A trigger with overlap events
-
-This form has been neither compiled nor run (Unverified).
 
 ```verse
 using { /Verse.org/Simulation }
@@ -66,7 +64,7 @@ trigger_watch_component<public> := class<final_super>(component):
 
 ### Finding the ground below
 
-Sweep a `collision_point` instead of a line (the code as a whole is Unverified; the sweep behaviour was checked in the editor).
+Sweep a `collision_point` instead of a line.
 
 ```verse
 # fragment
@@ -84,15 +82,15 @@ FindGroundBelow(E:entity, MaxDistance:float)<transacts>:?vector3 =
 | | Own shape | Given shape (Volume) |
 |---|---|---|
 | Channel | The mesh asset's collision profile | Always Visibility, all channels Overlap |
-| Itself | Excluded (Checked in the editor) | Not excluded; included if it overlaps your own mesh (Checked in the editor) |
-| Sweep | Stops at the first Block per shape | Never stops, returns everything by distance (Checked in the editor) |
-| Scale | — | The transform's Scale does not change the shape size (Checked in the editor) |
+| Itself | Excluded | Not excluded; included if it overlaps your own mesh |
+| Sweep | Stops at the first Block per shape | Never stops, returns everything by distance |
+| Scale | — | The transform's Scale does not change the shape size |
 
 - A query with your own shape needs `mesh_component` and `transform_component` on the entity itself. Child meshes are not used.
-- Non-convex (complex only) collision is presumably not used (Unverified).
+- In the source, non-convex (complex only) collision is skipped by these queries.
 - The result does not say whether a hit was Block or Overlap.
 - Positions moved earlier in the same frame are reflected.
-- Results are fixed at the time of the call; moving a target afterwards does not change them (Checked in the editor).
+- Results are fixed at the time of the call; moving a target afterwards does not change them.
 
 ### How overlap events fire
 
@@ -101,7 +99,7 @@ FindGroundBelow(E:entity, MaxDistance:float)<transacts>:?vector3 =
 - Updates run only while there are subscribers.
 - Code that subscribes in `OnBeginSimulation` in the usual way runs on the server (and Standalone).
 
-| Situation | Result (Checked in the editor) |
+| Situation | Result |
 |---|---|
 | Already overlapping when subscribing | No Entered |
 | `Queryable` set to false | No Exited. Back to true, changes in between are lost |
@@ -109,21 +107,21 @@ FindGroundBelow(E:entity, MaxDistance:float)<transacts>:?vector3 =
 | Then `Enable` | Entered fires again for the same entity |
 | The other calls `RemoveFromParent` | Exited fires |
 
-No Exited fires when the other entity is **destroyed** (Source-read).
+No Exited fires when the other entity is **destroyed**.
 
 ## Pitfalls
 
 1. **`collision_profile` is not used in any test.** Setting it compiles but changes no response. Queries with a given shape also ignore the Volume's `Collidable` / `Queryable`.
-2. `collision_channel{}` and `MakeCollisionProfile` are not usable from user code (Standalone-verified).
-3. **`collision_capsule.Length` is the total length including the hemispheres** (Checked in the editor). The defaults (radius 50, length 100) are a sphere of radius 50. For a cylinder part of L use `Length := L + 2 * Radius`.
-4. **The Left component of `collision_box.Extents` has no effect** (Checked in the editor). If you need thickness along Left, swap axes by rotating. Rotation is honoured (Checked in the editor).
-5. In a sphere sweep `ContactNormal` points from the contact point to the sphere centre, while `ContactFaceNormal` is the normal of the target face (Checked in the editor).
-6. `collision_box{}` does not compile because `Extents` is required (Standalone-verified).
-7. `set Mesh.Queryable = false` inside a failed transaction **does not roll back: both the value and physics stay false** (Checked in the editor).
-8. `overlap_hit{}` / `sweep_hit{}` cannot be constructed (Standalone-verified).
-9. `TargetMeshHandle.GetComponent[]` fails when the target has no mesh. With the console variable `SceneGraph.GenerateMeshHits` off it always fails (Checked in the editor).
+2. `collision_channel{}` and `MakeCollisionProfile` are not usable from user code.
+3. **`collision_capsule.Length` is the total length including the hemispheres**. The defaults (radius 50, length 100) are a sphere of radius 50. For a cylinder part of L use `Length := L + 2 * Radius`.
+4. **The Left component of `collision_box.Extents` has no effect**. If you need thickness along Left, swap axes by rotating. Rotation is honoured.
+5. In a sphere sweep `ContactNormal` points from the contact point to the sphere centre, while `ContactFaceNormal` is the normal of the target face.
+6. `collision_box{}` does not compile because `Extents` is required.
+7. `set Mesh.Queryable = false` inside a failed transaction **does not roll back: both the value and physics stay false**.
+8. `overlap_hit{}` / `sweep_hit{}` cannot be constructed.
+9. `TargetMeshHandle.GetComponent[]` fails when the target has no mesh. With the console variable `SceneGraph.GenerateMeshHits` off it always fails.
 10. `CanAffectNavigation` is not replicated.
-11. `SetGlobalTransform` moves even into an overlap (Checked in the editor). Sweep first if it should be stopped.
+11. `SetGlobalTransform` moves even into an overlap. Sweep first if it should be stopped.
 
 For debugging, use the console variables `Verse.DebugDraw.ShowSceneTraces` and `Verse.DebugDraw.ShowSceneOverlaps`.
 

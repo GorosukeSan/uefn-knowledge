@@ -1,7 +1,7 @@
 # character_device
 
 > Summary: Used to configure a single interactive mannequin, that can visualize characters, clothing, and perform emotes.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -40,9 +40,6 @@ character_device<public> := class<concrete>(creative_device_base):
 | [Show](Show.md) | Shows this device. |
 | [Hide](Hide.md) | Hides this device. |
 | [PlayEmote](PlayEmote.md) | Plays an emote on the character created by this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - According to the official docs, the character can be interacted with only when Interact Type is Send Event Only (default Do Not Interact). Only then do Interaction Text (up to 150 characters) and Interact Time appear. To use `InteractedWithEvent`, set Interact Type to Send Event Only first.

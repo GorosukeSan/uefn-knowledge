@@ -1,7 +1,7 @@
 # Colors.operator'/'
 
 > 要約: （color / 数）各成分を割る。0 で割ると失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Colors`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Colors`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@
 - `<converges>`: 必ず終わる純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `白 / 2.0、/ 0.0、/ 0` → `half=(0.500009) zero=fail intZero=fail`
+- v44.00: `白 / 2.0、/ 0.0、/ 0` → `half=(0.500009) zero=fail intZero=fail`
 
 ## 例
 ```verse

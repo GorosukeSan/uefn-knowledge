@@ -1,7 +1,7 @@
 # keyframed_movement_component.SetKeyframes
 
 > Summary: Stop any ongoing animation, sets the animation path and rebases it relative to the actor's current transform. Does not start playing until you call Play().
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetKeyframes<native><public>(RelativeKeyframes:[]keyframed_movement_delta, Playb
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `HasValidAnimation, Duration, and IsPlaying before and after SetKeyframes` → `beforeSet=invalid afterSet=valid duration=0.500000 playing=false`
-- Partially verified (v44.00, in the editor): `Up+100 / 0.3 seconds with pingpong → position after 0.45 seconds` → `pingpong@0.45s up=44.178037 playing=true`
+- v44.00: `HasValidAnimation, Duration, and IsPlaying before and after SetKeyframes` → `beforeSet=invalid afterSet=valid duration=0.500000 playing=false`
+- v44.00: `Up+100 / 0.3 seconds with pingpong → position after 0.45 seconds` → `pingpong@0.45s up=44.178037 playing=true`
 
 ## Specification
 - If `PlaybackMode` is `OneShot`, `Duration` (`?float`) holds the total of the segments; if `Loop` / `PingPong`, it is empty (UEFN editor record: `duration=0.500000`).

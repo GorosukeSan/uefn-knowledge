@@ -1,7 +1,7 @@
 # decides
 
 > Summary: `<decides>` is the effect specifier of a function that may fail. It is called with square brackets (`F[]`) and only inside a failure context.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,8 +25,8 @@ Use(G(:int)<computes><decides>:int)             # allowed on function types
 - Use `not F[]` for "if it fails" and `option{F[1]}` to turn failure into a `?t` value.
 
 ## Observed behaviour
-- `Verified` (v44.10): `set` in a failed function is rolled back and kept on success.
-- `Verified` (v44.10): when the third condition of an `if` fails, the `set` of the first two is rolled back before else runs.
+- v44.10: `set` in a failed function is rolled back and kept on success.
+- v44.10: when the third condition of an `if` fails, the `set` of the first two is rolled back before else runs.
 
 ## Samples
 (type-checked, v44.10)

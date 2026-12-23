@@ -1,7 +1,7 @@
 # AI.GetNPCBehavior
 
 > Summary: Returns the `npc_behavior` for `InAgent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetNPCBehavior(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetNPCBehavior[] on AI Spawner (default settings) NPCs and on the player` → both fail. This NPC has no npc_actions_component, guard_actions_component or guard_awareness_component; the old API GetNavigatable, GetFocusInterface and GetPlayAnimationController succeed, and GetFortLeashable fails
+- v44.00: `GetNPCBehavior[] on AI Spawner (default settings) NPCs and on the player` → both fail. This NPC has no npc_actions_component, guard_actions_component or guard_awareness_component; the old API GetNavigatable, GetFocusInterface and GetPlayAnimationController succeed, and GetFortLeashable fails
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # if
 
 > 要約: `if (Flag)`がエラーになる、条件が失敗した後の値はどうなるのか、といった`if`の決まりを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -76,10 +76,6 @@ DoubleFirstは、先頭の要素があれば2倍にして返し、空の配列�
 elseの無い`if`の値は`void`なので、`:int`の関数でそのまま返すとV3510です。
 
 thenがint、elseがfloatの場合は型が`comparable`になり、これも`:int`で返すとV3510になります。thenとelseの型はそろえておきましょう。
-
-## 確認したこと
-- 確認済み（v44.00）: `if (set O.N = 1, set O.N += 10, O.N > 100) {}`の後、値は元のままであること。
-- 確認済み（v44.10）: `else if`の連なりと、値を返す`if`が使えること。
 
 ## 関連
 [failure](failure.md) ／ [decides](decides.md) ／ [case](case.md) ／ [then_else](then_else.md) ／ [logic](logic.md)

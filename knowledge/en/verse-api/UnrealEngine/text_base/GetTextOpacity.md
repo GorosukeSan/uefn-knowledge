@@ -1,7 +1,7 @@
 # text_base.GetTextOpacity
 
 > Summary: Gets the opacity of the displayed text.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetTextOpacity<native><public>():type {_X:float where 0.000000 <= _X, _X <= 1.00
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTextOpacity with the default / DefaultTextOpacity := 0.4` → `default=1.000000 default0.4=0.400000`
+- v44.00: `GetTextOpacity with the default / DefaultTextOpacity := 0.4` → `default=1.000000 default0.4=0.400000`
 
 ## Specification (declarations)
 - In the editor: the default is 1.0. Created with `DefaultTextOpacity := 0.4`, it is 0.4.

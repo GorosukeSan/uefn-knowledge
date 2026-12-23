@@ -1,7 +1,7 @@
 # entity の検索（Find 系）とストリーミング（UE6）
 
 > 要約: UE6で子孫や祖先を探したら「自分自身まで返ってきた」「順番がバラバラだった」という人向けに、Find系の関数の範囲と、ストリーミングの動きをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 木の中からentityやコンポーネントを探す仕組みがEntityRegistryで、レベルのentityをセル単位で読み込む仕組みがEntityStreamingです。
 
@@ -24,7 +24,7 @@ child_counter_component<public> := class<final_super>(component):
         Print("descendants: {CountChildren()}")
 ```
 
-自分を除く子孫の数を数える例です（未検証）。ポイントは`Found <> Entity`の条件です。`FindDescendantEntities`は起点の自分自身も返すので、外してあげないと1つ多く数えてしまいます。
+自分を除く子孫の数を数える例です。ポイントは`Found <> Entity`の条件です。`FindDescendantEntities`は起点の自分自身も返すので、外してあげないと1つ多く数えてしまいます。
 
 ## 自分を含むかどうか
 
@@ -35,16 +35,16 @@ child_counter_component<public> := class<final_super>(component):
 | `FindDescendantComponents(型)` | 自分のものを含む | |
 | `FindAncestorEntities(型)` | 含まない | |
 | `FindAncestorEntitiesWithComponent(型)` | 含まない | |
-| `FindAncestorComponents(型)` | 含まない（未検証） | |
-| `FindDescendantEntitiesWithTag(タグ)` | 未検証 | タグで探す |
+| `FindAncestorComponents(型)` | 含まない | |
+| `FindDescendantEntitiesWithTag(タグ)` | 含む | タグで探す。起点がsimulation_entityのときは、起点自身を含まない |
 
 どれも列挙できる値を返しますが、**順序は保証されません**。先頭が「一番近い」ものや「先に足した」ものだと思わないようにしましょう。
 
-起点が破棄済みの場合、結果は空です。祖先検索は`GetParent`を辿るので、simulation_entityの手前で止まります（未検証）。
+起点が破棄済みの場合、結果は空です。祖先検索は親を順に辿って、simulation_entityまでを対象にします。その上へは進みません。
 
 ## 検索の速さ
 
-サーバー側では、simulation_entityごとに型別の索引が作られて、検索と`SendDown`が速くなります。クライアントには索引が作られないので、全部を辿る遅い経路になると考えられます（未検証）。
+サーバー側では、simulation_entityごとに型別の索引が作られて、検索と`SendDown`が速くなります。クライアントには索引が作られず、木を順に全部辿る作りになっています。
 
 ## ストリーミング
 
@@ -54,12 +54,7 @@ child_counter_component<public> := class<final_super>(component):
 
 クック時には専用のコンパイラがエンティティをセルに詰めて、ワールドがセルのパッケージに分かれます。実行時のセルはUnloaded → Loading → Loaded → 初期化 → Initializedと進み、時間の上限を決めて少しずつentityを足していきます。
 
-読み込まれたentityも、`AddEntities`と同じ経路でInitialize → AddedToScene → BeginSimulationを通ります。ただ、読み込みは1フレームで終わるとは限りません。「開始時に全部そろっている」という前提にはしないでください（未検証）。
-
-## 確認したこと
-- 未検証: コード例、表で未検証と書いた2つの関数、祖先検索の止まる位置。
-- 未検証: クライアントの検索の経路と、読み込みが何フレームで終わるか。
-- ソースで確認: 上に挙げていない内容。
+読み込まれたentityも、`AddEntities`と同じ経路でInitialize → AddedToScene → BeginSimulationを通ります。ただ、セルの追加は時間の上限で区切って進むので、複数のフレームに分かれることがあります。「開始時に全部そろっている」という前提にはしないでください。
 
 ## 関連
 

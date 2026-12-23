@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquared
 
 > 要約: Returns the squared Euclidean distance between `V1` and `V2`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ DistanceSquared<public>(V1:vector3, V2:vector3)<reads><predicts>:float = externa
 - 2 乗の合計が double の範囲を超えると Inf（成分の差が約 1e154 を超えるとき）。Inf どうしの差は NaN。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `原点と (L=3,U=4,F=12) の DistanceSquared` → `169.000000`
+- v44.00: `原点と (L=3,U=4,F=12) の DistanceSquared` → `169.000000`
 
 ## 注意点
 - 半径の比較は `DistanceSquared(A, B) <= R * R` と書く。

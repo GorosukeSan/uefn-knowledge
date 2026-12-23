@@ -1,7 +1,7 @@
 # array.Find
 
 > Summary: Returns the first index whose element in `Input` equals `ElementToFind`. Fails if ElementToFind does not exist in the array.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.Find(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Find[20] / Find[99]` → `20=1 99=fail`
+- v44.00: `Find[20] / Find[99]` → `20=1 99=fail`
 
 ## Example
 ```verse

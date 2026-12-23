@@ -1,7 +1,7 @@
 # basic_quest.CanComplete
 
 > 要約: このクエストを完了できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanComplete` のエラーを連結して返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanComplete<override><native><native_callable>(Reason:(/Verse.org:)Progression.c
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate の前と後の CanComplete(succeed)` → `beforeActivate=ok active=ok`
+- v44.00: `Activate の前と後の CanComplete(succeed)` → `beforeActivate=ok active=ok`
 
 ## 例
 ```verse

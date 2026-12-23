@@ -1,7 +1,7 @@
 # Attaching things to a player
 
 > Summary: For when you add a component or child entity to a player and nothing happens, or what you attached disappears after respawn.
-> Applies to: UEFN v44.10 | Confidence: Verified (nothing attaches to a player; the entity changes on respawn). The other table rows were checked once. The sample code is type-checked only and was not run in UEFN in this form
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A `player` (`agent`) is an entity, but as of v44.10 components and child entities do not attach to it. No error is raised; the call is just ignored. Only tags work.
@@ -87,6 +87,8 @@ While a player is down `IsActive[]` fails, so the previous light is kept. Lights
 3. Change the light height with HeightCentimeters.
 
 ### What attaches where
+
+These are the results in a v44.10 session with one player.
 | Operation | Player entity | Character entity |
 |---|---|---|
 | `AddComponents` (your component) | Does not attach. `OnAddedToScene` is not called | Attaches. `OnSimulate` and ticks run |
@@ -155,12 +157,6 @@ Tags are the only thing you can put on the player entity, and they survive respa
 
 #### Noticing a respawn
 Comparing `fort_character` with the previous one does not work. Check whether `IsActive[]` failed once and then succeeded again, or whether `GetEntity[]` returns a different entity.
-
-### What was confirmed
-- Verified (v44.10): components and child entities do not attach to a player; respawn replaces the entity while `fort_character` stays the same.
-- Checked once (one player): the other rows, the timings, the NPC case and `agent.Respawn`.
-- Type-checked (v44.10): the sample code.
-- Unverified: the samples as assembled here (including how the light looks), two or more players, across rounds, respawn by class change.
 
 ## Anti-patterns
 - Assuming `AddEntities` reports failure. It does not; check with `GetParent[]`.

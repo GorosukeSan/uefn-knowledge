@@ -1,7 +1,7 @@
 # proxy_listenable.Await
 
 > Summary: Await the signal of the underlying listenable.Identical in behavior to awaiting the underlying listenable directly if it were accessible.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Await<override>()<suspends>:payload = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Signal(8) on the original event while awaiting a proxy` → `await=8`
+- v44.00: `Signal(8) on the original event while awaiting a proxy` → `await=8`
 
 ## Example
 ```verse

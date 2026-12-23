@@ -1,7 +1,7 @@
 # text_button_base
 
 > 要約: テキスト付きボタンの共通抽象基底クラス。表示テキストの初期値（`DefaultText`）とトリガーとなる入力アクションを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse

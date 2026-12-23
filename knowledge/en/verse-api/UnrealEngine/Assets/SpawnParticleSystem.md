@@ -1,7 +1,7 @@
 # Assets.SpawnParticleSystem
 
 > Summary: Assets.SpawnParticleSystem
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Assets`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Assets`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ SpawnParticleSystem<native><public>(Asset:particle_system, Position:(/Verse.org/
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play the weapon's MuzzleFlash (particle_system) in front of the player 20 times at 0.5 s intervals, then Cancel` → no error. It does not show in the 1 screenshot taken, and the appearance is not verified
+- v44.00: `Play the weapon's MuzzleFlash (particle_system) in front of the player 20 times at 0.5 s intervals, then Cancel` → no error.
 
 ## Example
 ```verse

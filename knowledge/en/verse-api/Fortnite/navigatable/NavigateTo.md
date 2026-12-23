@@ -1,7 +1,7 @@
 # navigatable.NavigateTo
 
 > Summary: Navigate toward the specified target
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ NavigateTo<public>(Target:navigation_target, ?MovementType:movement_type = exter
 - `@deprecated {Message := "Use `npc_actions_component.NavigateTo` instead."}`: deprecated
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; return value Reached and the position difference): `400 cm forward with an AI Spawner (default) NPC, ReachRadius 50` → Reached, moved 325cm to 75cm from the target
+- v44.00: `400 cm forward with an AI Spawner (default) NPC, ReachRadius 50` → Reached, moved 325cm to 75cm from the target
 
 ## Notes
 - Deprecated: use `npc_actions_component.NavigateTo`.

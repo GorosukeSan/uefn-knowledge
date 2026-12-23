@@ -1,7 +1,7 @@
 # basic_interactable_component
 
 > 要約: 機能を組み合わせて使えるインタラクタブルコンポーネント（`interactable_component` を継承）。操作中のエージェント `InteractingAgents` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

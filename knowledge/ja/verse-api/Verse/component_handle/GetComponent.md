@@ -1,7 +1,7 @@
 # component_handle.GetComponent
 
 > 要約: handle が指す component を型 `t` で返す。`mesh_part_handle` では当たったメッシュ（`mesh_component`）。体積を渡したクエリの Source 側と、メッシュでない相手（キャラクターなど）の Target 側では失敗する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph/component_handle(t)`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/component_handle(t)`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetComponent<public>()<decides><reads>:t = external {}
 
 ## 失敗・効果
 - `<decides>`。`<reads>` なので `<computes>` からは呼べない、`<transacts>` からは呼べる。
-- 失敗するとき（確認済み（v43.12 実機））:
+- 失敗するとき（v43.12）:
   - 体積（`collision_sphere` / `collision_point` など）を渡したクエリの `SourceMeshHandle`。このとき `SourceComponent` も false。
   - 相手がメッシュでない component のときの `TargetMeshHandle`（キャラクターに当てた）。`GetEntity[]` は成功する。
 - 成功し続けるとき: 相手をシーンから外した後。返った component の `IsInScene[]` は失敗した。

@@ -1,7 +1,7 @@
 # gameplay_camera_device
 
 > Summary: Used to update the camera's current viewpoint and rotation based on current camera mode.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -41,7 +41,7 @@ gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device
 - The view was checked with `fort_character.GetGlobalViewTransform()` (the number of camera_component among the player's descendants stays 1 whichever device is added; a device camera does not appear as a Scene Graph camera_component).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Verse types (casts) of the 4 devices of /CRD_CameraModes` → `first=first_person fixedPoint=fixed_point orbit=orbit persp=fixed_angle`
+- v44.00: `Verse types (casts) of the 4 devices of /CRD_CameraModes` → `first=first_person fixedPoint=fixed_point orbit=orbit persp=fixed_angle`
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

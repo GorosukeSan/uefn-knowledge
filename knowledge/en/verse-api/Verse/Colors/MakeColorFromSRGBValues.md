@@ -1,7 +1,7 @@
 # Colors.MakeColorFromSRGBValues
 
 > Summary: Makes an ACES 2065-1 `color` from the integer sRGB components `Red`, `Green`, and `Blue`. Valid sRGB component values are between '0' and '255', inclusive.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ MakeColorFromSRGBValues<native><public>((local:)Red:int, (local:)Green:int, (loc
 - `<converges>`: A pure computation that always terminates
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `MakeColorFromSRGBValues(255,128,0) and out-of-range (300,-5,0)` → `(0.522310,0.265289,0.041586) over=(0.637827,0.131251,0.025550)`
+- v44.00: `MakeColorFromSRGBValues(255,128,0) and out-of-range (300,-5,0)` → `(0.522310,0.265289,0.041586) over=(0.637827,0.131251,0.025550)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # chase_voice
 
 > Summary: Comic, High, Natural
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse

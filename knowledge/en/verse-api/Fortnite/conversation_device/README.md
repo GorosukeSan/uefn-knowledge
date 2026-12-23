@@ -1,7 +1,7 @@
 # conversation_device
 
 > Summary: Used to set and trigger conversations made via the Conversation Graph. The conversation triggered is assigned to the device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -109,6 +109,3 @@ conversation_device<public> := class<concrete><final>(creative_device_base, enab
 | [ShowConversation](ShowConversation.md) | Show the conversation UI for an 'agent'. This will work with Box and Custom UI. |
 | [HideConversation](HideConversation.md) | Hide the conversation UI for an 'agent'. Responses cannot be selected while the UI is hidden. This will work with Box an |
 | [GetActiveConversationsCount](GetActiveConversationsCount.md) | Returns the count of currently-active conversations with this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

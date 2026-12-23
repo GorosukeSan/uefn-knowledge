@@ -1,7 +1,7 @@
 # bank_vault_device.GetActiveWeakpointHealth
 
 > Summary: Get active weakpoint's health. If there is no active weakpoint, returns false.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetActiveWeakpointHealth<override>()<transacts><decides>:float = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetActiveWeakpointHealth[] before StartSequence, after 1 second, and after 2 seconds` → `beforeStart=none 1s=750.000000 2s=750.000000`
+- v44.00: `GetActiveWeakpointHealth[] before StartSequence, after 1 second, and after 2 seconds` → `beforeStart=none 1s=750.000000 2s=750.000000`
 <!-- CHK:BEGIN -->
 
 ## Notes

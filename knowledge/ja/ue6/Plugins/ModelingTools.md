@@ -1,7 +1,7 @@
 # Modeling Mode / Geometry Script: エディタでメッシュを作る・スクリプトで作る
 
 > 要約: UE6のエディタの中でメッシュを作りたい、Pythonで自動で作りたい人向けです。作ったものが自動保存されない、原点が底面でずれる、などの引っかかる所もまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 UE6では、Geometry Scriptが正式版で、Modeling Modeとツール群はBetaです。仕組みは3つの層に分かれています。
 
@@ -71,11 +71,7 @@ UE6では、DynamicMeshの付属属性を名前とスコープのキーで引く
 
 `create_new_static_mesh_asset_from_mesh`で作ったメッシュは、Naniteが既定で無効です。[Interchange](Interchange.md)の取り込みは既定で有効なので、同じつもりでいると違いが出ます。
 
-アセット化の関数はエディタ専用で、パッケージ版では使えません。VerseにはDynamicMeshやGeometry ScriptのAPIが見当たらないので、Scene Graphで使う場合は先にStatic Meshアセットにしてあげます（推測）。
-
-## 確認したこと
-- エディタで確認: PythonでStatic Meshを作る例、MCPのGeometryToolset、原点とNaniteの注意。
-- ソースで確認: `GeneratedDynamicMeshActor`、UE6の変更点と、上に挙げていない内容。
+アセット化の関数はエディタ専用で、パッケージ版では使えません。VerseにはDynamicMeshやGeometry ScriptのAPIが見当たらないので、Scene Graphで使う場合は先にStatic Meshアセットにしてあげます。
 
 ## 関連
 - [Interchange](Interchange.md)

@@ -1,6 +1,6 @@
 # 01 Verse language — index
 
-Verse language rules and pitfalls. Each page starts with a summary, the UEFN version it was checked on, and its confidence. To start from an error number, open [CompileErrorCodes](CompileErrorCodes.md).
+Verse language rules and pitfalls. Each page starts with a summary and the UEFN version it applies to. To start from an error number, open [CompileErrorCodes](CompileErrorCodes.md).
 
 ## Failure, transactions and effects
 - [FailableRollback](FailableRollback.md) — Rollback in failure contexts (do not call side effects inside an if condition or not)

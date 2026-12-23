@@ -1,7 +1,7 @@
 # Quirks when building and capturing Niagara through MCP
 
 > Summary: Pitfalls and workarounds when creating, placing and capturing Niagara systems with `NiagaraToolset_System` / `NiagaraToolset_Component`: template contents, material usage flags, greyed-out inputs, internal enum names, re-initialising after a rebuild, and the editor pausing when it is in the background.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (v43.00; repeated use of one method: build in the editor and capture)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Niagara made through MCP kept showing "nothing visible", "stray white particles", "drawn with the default material" or "gone after rebuilding", and each had a different cause.
@@ -27,7 +27,7 @@
 
 ### 4. Re-initialising placed instances
 - If you rebuild a system by removing and re-adding emitters, placed components stay in their old state and emit nothing. Set the system again with `NiagaraToolset_Component.SetSystem` (`bResetExistingOverrideParameters: true`). **Setting the same system is rejected**, so set a different system first and then switch back.
-- In one case, after rebuilding an asset that was already placed, a single-mesh-particle emitter stopped rendering and the cause could not be identified. Rather than overwriting, **create a separately named asset per version**; it is easier to compare and roll back. `Delete` fails for an asset in use.
+- After rebuilding an asset that is already placed, a single-mesh-particle emitter can stop rendering. Rather than overwriting, **create a separately named asset per version**; it is easier to compare and roll back. `Delete` fails for an asset in use.
 
 ### 5. Capturing at a chosen time
 - If the editor window is not in front, the editor stops real-time updates and the Niagara simulation stops too. With off-screen capture (SceneCapture) you only get the few frames right after it stopped.
@@ -42,8 +42,8 @@ def advance_to(niagara_component, seconds):
 
 - Editor Python crashed the editor once during a call (v43.00, null reference, when called right after a restart). Keep capture-helper Python minimal and make sure the stage (backdrop, camera) can be rebuilt from saved data.
 
-### MCP `AddModule` inserts "after" the module you specify (partially verified, v43.10)
-- It inserts after the module given in `moduleName`. When order affects the look, specify the module name at the position you want. When changing a Niagara emitter from Python, the modified flag may not be set, so call `modify()` before saving (section 8 of [McpWriteVerification](McpWriteVerification.md)).
+### MCP `AddModule` inserts "after" the module you specify
+- On v43.10, it inserts after the module given in `moduleName`. When order affects the look, specify the module name at the position you want. When changing a Niagara emitter from Python, the modified flag may not be set, so call `modify()` before saving (section 8 of [McpWriteVerification](McpWriteVerification.md)).
 
 ## Anti-patterns
 - Creating from DefaultSystem and adding particles as is (the Fountain's white particles get mixed in).

@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquaredForwardLeft
 
 > 要約: Returns the squared 2-D Euclidean distance between `V1` and `V2` by ignoring their difference in `Up`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -17,8 +17,8 @@ DistanceSquaredForwardLeft<public>(V1:vector3, V2:vector3)<reads><predicts>:floa
 - 2 乗の合計が double の範囲を超えると Inf（成分の差が約 1e154 を超えるとき）。Inf どうしの差は NaN。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `原点と (L=3,U=4,F=12) の DistanceSquaredForwardLeft` → `153.000000`
-- 片側だけ確認（v44.00 実機）: `Up が大きく違う 2 点（水平差 3,4）` → `25.000000`
+- v44.00: `原点と (L=3,U=4,F=12) の DistanceSquaredForwardLeft` → `153.000000`
+- v44.00: `Up が大きく違う 2 点（水平差 3,4）` → `25.000000`
 
 ## 注意点
 - `/UnrealEngine.com` 版は [UnrealEngine/SpatialMath/DistanceSquaredXY](../../UnrealEngine/SpatialMath/DistanceSquaredXY.md)。

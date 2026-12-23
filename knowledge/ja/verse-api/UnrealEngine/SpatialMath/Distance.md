@@ -1,7 +1,7 @@
 # SpatialMath.Distance
 
 > 要約: （旧来の型）rotation 版は 2 つの回転の「距離」（`1 - |q1·q2|`、0〜1）。vector2 / vector3 版は 2 点のユークリッド距離。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -24,7 +24,7 @@
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(3,4,12) の Length / LengthXY / DistanceXY / Dot / Cross / MakeUnitVector / ゼロの MakeUnitVector` → `len=13.000000 xy=5.000000 distXY=5.000000 dot=3.000000 cross=(X=0.000000,Y=0.000000,Z=1.000000) unit=(X=0.230769,Y=0.307692,Z=0.923077) zeroUnit=fail`
+- v44.00: `(3,4,12) の Length / LengthXY / DistanceXY / Dot / Cross / MakeUnitVector / ゼロの MakeUnitVector` → `len=13.000000 xy=5.000000 distXY=5.000000 dot=3.000000 cross=(X=0.000000,Y=0.000000,Z=1.000000) unit=(X=0.230769,Y=0.307692,Z=0.923077) zeroUnit=fail`
 
 ## 注意点
 - 角度で比べたいときは [AngularDistance](AngularDistance.md)（ラジアン）を使う。

@@ -1,7 +1,7 @@
 # Conversations.ai_description
 
 > 要約: `Description` から `ai_description_attribute` を作るコンストラクタ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

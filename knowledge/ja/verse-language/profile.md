@@ -1,7 +1,7 @@
 # profile（処理時間をログに出す）
 
 > 要約: この処理が重いのかを数字で確かめたい、というときに使える`profile`と、測り方で気をつける所を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 確認済み
+> 対象: UEFN v44.00
 
 ## 書き方
 ```verse
@@ -10,7 +10,7 @@ profile("find enemies"):
     for (E : Enemies) { Check(E) }
 ```
 
-`profile("名前"):`で囲んだブロックの処理時間が、`名前 1.234500 ms`の形でログに出ます。ログのチャンネルはVerseProfileで、1回通るごとに1行です。
+`profile("名前"):`で囲んだブロックの処理時間が、`名前 1.234500 ms`の形でログに出ます。ログのチャンネルはVerseProfileで、1回通るごとに1行です。VerseVMとBPVMのどちらのセッションでも同じように出ます。
 
 ## 使用例
 （型チェック済み・v44.00）
@@ -35,7 +35,7 @@ SumAll(Items:[]int)<transacts>:int =
 
 ## 囲むと遅くなる書き方があります
 
-VerseVMでは、ブロックの外の配列へ`set A += array{X}`を4,000回すると、`profile`の中で42 msかかりました。一方、`profile`で囲まずに`<suspends>`の関数へ直接書くと、16,000回でも1フレームに収まりました。
+v44.00のVerseVMのセッションでは、ブロックの外の配列へ`set A += array{X}`を4,000回すると、`profile`の中で42 msかかりました。一方、`profile`で囲まずに`<suspends>`の関数へ直接書くと、16,000回でも1フレームに収まりました。
 
 配列への追加の速さは、`profile`の結果だけで判断しないでください。
 
@@ -46,10 +46,6 @@ VerseVMでは、ブロックの外の配列へ`set A += array{X}`を4,000回す�
 GetSecondsSinceEpochの差も代わりになりません。同じフレームの中では進まず、0になります。
 
 また、Printを大量に出すとVerseのログが間引かれて一部が欠けるので、測るときは減らしてください。
-
-## 確認したこと
-- 確認済み: VerseVMとBPVMの両方のセッションで、ログに1行ずつ出ること。
-- 片側だけ確認: VerseVMで、`profile`で囲むと配列への追加が遅くなること。
 
 ## 関連
 - [effects](effects.md) / [suspends](suspends.md) / [for](for.md)

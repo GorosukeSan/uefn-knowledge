@@ -1,7 +1,7 @@
 # conditional_button_device.GetItemScore
 
 > Summary: Returns the score to be awarded for a key item.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetItemScore<public>(KeyItemIndex:int)<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetItemScore(0 / 1)` → `0=0 1=0`
+- v44.00: `GetItemScore(0 / 1)` → `0=0 1=0`
 <!-- CHK:BEGIN -->
 
 ## Example

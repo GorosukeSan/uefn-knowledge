@@ -1,7 +1,7 @@
 # float
 
 > 要約: `0.1 + 0.2 = 0.3`が失敗する、intを足すとエラーになる、といった`float`の扱いで困りやすい所を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -60,10 +60,6 @@ float_demo_device := class(creative_device):
 表示した文字列どうしで値を比べると、6桁に丸まった後の比較になってしまいます。
 
 `ToString(float)`と`"{X}"`は`<reads>`なので、`<computes>`の関数で使うとV3512です。
-
-## 確認したこと
-- 確認済み（v44.10）: 文字列化でちょうど中間の値は偶数へ丸めること。
-- 確認済み（v44.00）: `-0.0`で割ると`+Inf`になること、`-0.0 = 0.0`が成功すること、`{-0.0}`が`0.000000`になること。
 
 ## 関連
 [Inf](Inf.md) ／ [NaN](NaN.md) ／ [int](int.md) ／ [arithmetic](arithmetic.md) ／ [comparison](comparison.md) ／ [rational](rational.md)

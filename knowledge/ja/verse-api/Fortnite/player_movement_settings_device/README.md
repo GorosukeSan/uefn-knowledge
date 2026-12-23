@@ -1,7 +1,7 @@
 # player_movement_settings_device
 
 > 要約: 移動モードごとに、プレイヤーキャラクターの移動設定を更新するデバイス。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -52,6 +52,3 @@ player_movement_settings_device<public> := class<concrete><final>(creative_devic
 | [RemoveFromAll](RemoveFromAll.md) | Removes the movement settings from all the active agents. |
 | [GetPriority](GetPriority.md) | Returns the priority of the device, the active device in the highest priority will be applied to the provided agents. |
 | [GetRegisteredAgents](GetRegisteredAgents.md) | Returns the player agents registered to this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # down_but_not_out_device.Down
 
 > Summary: Sets the `Agent` to the `down but not out` player state.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ Down<public>(Agent:agent):void = external {}
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

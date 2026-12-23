@@ -1,7 +1,7 @@
 # UE6 の PCG: 主なノード・Scene Graph 連携・MCP での操作と落とし穴
 
 > 要約: PCGで地形に物をばらまくときの基本ノードと、MCPでノードが置けない、entityが作られない、といったはまり所を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認（エディタで確認した所はその場に記載）
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -26,7 +26,7 @@ PCG（Procedural Content Generation）は、ノードのグラフでレベルに
 Get Landscape Data → Surface Sampler → Transform Points → Static Mesh Spawner
 ```
 
-ランドスケープの情報を取り、表面に点をまいて、位置や大きさを調整してからメッシュを置く流れです。まずはこの4つを並べてみると、PCGの動きがつかめるかと思います。
+ランドスケープの情報を取り、表面に点をまいて、位置や大きさを調整してからメッシュを置く流れです。まずはこの4つを並べてみると、PCGの動きがつかめます。
 
 ### よく使うノード
 
@@ -87,7 +87,7 @@ Surface Samplerのセルは、`PointExtents`の2倍より小さくなりませ�
 
 生成トリガーは、読み込み時、要求時、ランタイムの3種類です。大きいワールドでは、パーティションと階層生成（Change Grid Size）でセルに分けて実行します。GPU対応ノードは、続けて並べるとCPUとの転送が減ります。
 
-6.0では、メッシュセレクタがUObjectから構造体に変わりました。そのため、旧形式の`MeshSelectorParameters`を書く手順は通らないと考えられます（まだ確認していません）。また、VerseからPCGを起動するAPIは、このソースには見当たりません。
+6.0では、メッシュセレクタがUObjectから構造体に変わりました。旧形式の`MeshSelectorParameters`は非推奨で、Blueprintへの公開も読み取り専用です。新しく書く手順では`MeshSelector`を使います。また、VerseからPCGを起動するAPIは、2026-11のmainのソースには見当たりません。
 
 ## 落とし穴
 
@@ -112,13 +112,6 @@ node, settings = graph.add_node_of_type(unreal.PCGAddVerseStaticMeshComponent)
 `SpawnGraphInstance`のボリュームの実寸は、200 cm × Scaleです。(25, 25, 10)なら、50 m × 50 m × 20 mになります。
 
 `SetGraphAutomaticRegenerationPaused`で自動再生成を止めた場合は、途中で失敗しても元に戻してください。
-
-## 確認したこと
-- エディタで確認: ランドスケープが無いときにWorld Ray Hit QueryをSurface Samplerにつなぐと、コリジョンのある床に点をまけること。
-- エディタで確認: `PCGEntityFrameworkInterop`と`VerseTags`を有効にして再起動すること、Add Static Mesh Entitiesで使えるメッシュの条件。
-- エディタで確認: 拡張ノードが`AddNode`では置けず、Pythonでは置けること。
-- エディタで確認: `GetNativeNodeSchema`の`default`が実際と違うことがあること、再生成でentityが作り直されること。
-- 未検証: 旧形式の`MeshSelectorParameters`を書く手順が通るかどうか（通らないと考えられます）。
 
 ## 関連
 

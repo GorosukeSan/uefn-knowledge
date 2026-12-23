@@ -1,7 +1,7 @@
 # timer_device.GetActiveDuration
 
 > Summary: Returns the remaining time (in seconds) on the timer for `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ GetActiveDuration<public>()<transacts>:float = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Start with 10 seconds → GetActiveDuration() and GetActiveDuration(P) after 0.5 seconds` → `global=9.499094 agent=9.499094`
+- v44.00: `Start with 10 seconds → GetActiveDuration() and GetActiveDuration(P) after 0.5 seconds` → `global=9.499094 agent=9.499094`
 <!-- CHK:BEGIN -->
 
 ## Example

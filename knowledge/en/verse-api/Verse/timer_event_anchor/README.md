@@ -1,7 +1,7 @@
 # timer_event_anchor
 
 > Summary: Defines the positional semantics of a time value passed to `timer.MakeSecondsEvent` or `timer.MakeIntervalEvent`. Positive values defined from the start or the end of the timer always lie inside its range regardless of Start/End ordering, and move relative to `StartSeconds` or `EndSeconds` if they change while the timer is playing.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -23,6 +23,3 @@ timer_event_anchor<public> := enum:
 
 - `@available {MinUploadedAtFNVersion := 4410}` (usable in projects uploaded with v44.10 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
-
-## Behavior in the editor
-(Unverified)

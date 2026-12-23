@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetMaxRange
 
 > 要約: 武器の最大射程を`float`で設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ SetMaxRange<native><public>(Val:float):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、代表の値と負の値をシーンの外・中の 2 つの状態で読み返し）: `SetMaxRange(2.5)・(-1.0) → MaxRange を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=27500.000000 set2.5=2.500000 setNeg=0.000000 inScene: default=27500.000000 set2.5=2.500000 setNeg=0.000000 `
+- v44.00: `SetMaxRange(2.5)・(-1.0) → MaxRange を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=27500.000000 set2.5=2.500000 setNeg=0.000000 inScene: default=27500.000000 set2.5=2.500000 setNeg=0.000000 `
 
 ## 例
 ```verse

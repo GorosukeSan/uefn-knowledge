@@ -1,12 +1,12 @@
 # Survey the real values of `@editable` fields placed in the level and remove unused settings and features
 
 > Summary: "Off everywhere" or "safe to delete" can be claimed only when three directions agree: the real values in the level (MCP), the saved files (`.uasset` scan), and the routes that write values from outside (CSV / Python). Comparing placed values with the code defaults also finds leftover test values. When removing, first detach the component from the level, save, and only then delete the class.
-> Applies to: UEFN v43.12 | Confidence: Partially verified
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - Feature toggles (`logic`) and setting values in `@editable` fields keep growing without anyone knowing whether they are used or whether the placed value differs from the default.
 - The `__verse_0x<hash>_<name>` that appears in a `.uasset` is **only the fields changed from their default value**. An `@editable` with no override is not lost even if you delete it or rename it.
-- A placed value may be checked in as a hand-entered test value (a count field went 20 → 300 → 2 and was checked in as 2).
+- A placed value may be checked in as a hand-entered test value.
 
 ## Solution
 
@@ -19,8 +19,8 @@
 - Classify the results as A (whole component is off), B (part of the feature is off), B' (switching between approaches), C (for debugging).
 
 ### 2. Compare placed values with the code defaults
-- Comparing the numeric fields of every placed Verse part with the code defaults produced many differences. Once classified, leftover test values were a small minority, and the count field was returned to its original value.
-- Likewise, list every empty reference field. Only a few were forgotten settings; the rest were optional settings where empty = default behavior.
+- Compare the numeric fields of every placed Verse part with the code defaults, and sort the differences into "intended tuning" and "leftover test values". Return leftover test values to their original values.
+- Likewise, list every empty reference field and sort them into "forgotten settings" and "optional settings where empty = default behavior".
 - Among empty-reference `option` fields, change the type only for those where "unset = self / default". Use "an option is used only when unset = off, and unset is reported with `Print`" (from v43.00, references of concrete option types can also be written through MCP. Keep device references non-option. [McpEditableTypeMatrix](McpEditableTypeMatrix.md)).
 
 ### 3. Order of removal: level → save → class
@@ -31,18 +31,18 @@
 - **When a past decision and the current instruction disagree**, prefer the new instruction and narrow the scope of the old rule when writing it down ("keep unused" → "keep only features that are on but not used"). Make the disagreement explicit to the user.
 
 ### 4. When a value has two places, first check which one is used
-- The same definition exists in two systems (an array of Verse classes and a component on a child entity), and the reader uses only one of them. Fixing the first changed nothing on screen, and work that later rewrote only the second turned out to be on the unused side. In a design that keeps both, write "which side takes priority" in code comments and the README, and make confirmation in the level (reading through MCP) part of the procedure.
-- There is an example where a value like size silently moved from an asset (the Scale of an NPC definition) to a Verse multiplier. Cross-check from four directions: code, CSV, assets and prefabs, plus past work records. The history of the change is often missing from the records.
+- The same definition can exist in two systems (an array of Verse classes and a component on a child entity) while the reader uses only one of them. In that case, fixing the unused side changes nothing on screen. In a design that keeps both, write "which side takes priority" in code comments and the README, and make confirmation in the level (reading through MCP) part of the procedure.
+- A value like size can live on the asset side (such as the Scale of an NPC definition) or in a Verse multiplier. Cross-check from four directions: code, CSV, assets and prefabs, plus past work records.
 - In a change that removes a settings column, add to the conversion script a compatibility guard that stops with an error telling you to "remove the column" when it reads the old format. Confirm with grep that no leftovers remain in explanation rows, samples, the README and the index.
 
 ### 5. Do not pile settings onto the consumer; split them into another component
 - Do not pile the settings of a feature onto the component that uses them. Split them into a separate component (like a component that holds only movement settings), and use defaults / feature off when it is not attached. You can choose the feature by attaching or not attaching it.
-- There is also a case where the base class was dropped in favor of one class + an `enum` (state).
+- You can also use one class + an `enum` (state) instead of a base class.
 
 ## Anti-patterns
 - Judging "off everywhere" from MCP current values alone (without looking at saved values in `.uasset` or CSV / Python).
 - Deleting only the class while the component is still attached.
-- Trusting setting values written in past records (there are cases where the actual level differed).
+- Trusting setting values written in past records (the actual level can differ).
 
 ## Related
 - [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)

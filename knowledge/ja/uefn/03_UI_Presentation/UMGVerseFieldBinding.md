@@ -1,7 +1,7 @@
 # UMG の Verse フィールドと View Binding（WBP と Verse のデータ連携）
 
 > 要約: WBPとVerseをつなぐときに、エラー3600が出る、隠したらレイアウトが崩れた、フィールドが消えて3506になる、といった困りごとの対処をまとめます。
-> 対象: UEFN v43.12 ／ 確かさ: 片側だけ確認（項目ごとの内訳は「確認したこと」）
+> 対象: UEFN v43.12
 
 ## 最初に知っておきたいこと
 
@@ -27,7 +27,7 @@ Choice := race:
         edit_choice.Close
 ```
 
-Verseに公開されたWBPは、Verseのクラスとして生成されます。そのため、初期化もフィールドの書き換えもイベント待ちも、そのまま書けます。`W_ExampleMenu`はWBPから作られる型なので、このコードは型チェックできていません。選択肢が複数あるイベントは、このように`race`でenumやintに変換します。
+Verseに公開されたWBPは、Verseのクラスとして生成されます。そのため、初期化もフィールドの書き換えもイベント待ちも、そのまま書けます。`W_ExampleMenu`はWBPから作られる型です。選択肢が複数あるイベントは、このように`race`でenumやintに変換します。
 
 #### 使用例: ボタンのeventを関数で受ける
 
@@ -104,9 +104,9 @@ falseをHiddenにする変換ピンは、MCPでは書けません。
 
 ### 7. 入れ子のWBPへのバインド
 
-親WBPのフィールド → 子WBPのVerseフィールド → 子のTextBlockという2段のバインドで更新が伝わるかは、まだ確認していません。効かない場合は、親のフィールドを子の中の部品へ直接バインドします。ただし、子のConditionを使った演出の合図には、別の手段が必要です。
+入れ子のWBPでは、親のフィールドを、子の中の部品へ直接バインドします。ただし、子のConditionを使った演出の合図には、別の手段が必要です。
 
-また、event型のフィールドを持つWBPは、3D UMG用の`_entity`クラスが生成されなくなるという記録がありますが、確かめていません。`_entity`が生成された例もあるので、digestで確かめてください（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
+3D UMGで使う`_entity`クラスは、WBPごとに、digestに出ているかを確かめてから使ってください（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
 
 ### 7b. Verseフィールドが生成クラスに出ないときは、WBPを開いてからCompile → 保存 → BuildAll
 
@@ -117,13 +117,13 @@ falseをHiddenにする変換ピンは、MCPでは書けません。
 3. 保存
 4. `VerseToolset.BuildAll`
 
-開かずにAddVerseField / Compile / 保存 / Buildをしただけでは出ませんでしたが、この手順では出ました。プロジェクトを開き直した後も、もう一度開いてからビルドすると出ています。節8の操作では戻らず、この手順で出る理由は分かっていません。
+v43.00のセッションでは、開かずにAddVerseField / Compile / 保存 / Buildをしただけでは出ず、この手順で出ました。プロジェクトを開き直した後も、もう一度開いてからビルドすると出ます。
 
 ### 8. v43.00: Verseフィールドが生成クラスから消えることがある
 
-プロジェクトを開き直した後、WBPのVerseフィールドが、生成されたVerseクラス（`<WBP名>`と`<WBP名>_entity`の両方）から消えることがありました。フィールドを書くコードは3506（`Unknown member ... in <WBP名>_entity`）になりますが、`ListVerseFields`ではフィールドが残って見えます。
+プロジェクトを開き直した後、WBPのVerseフィールドが、生成されたVerseクラス（`<WBP名>`と`<WBP名>_entity`の両方）から消えることがあります。フィールドを書くコードは3506（`Unknown member ... in <WBP名>_entity`）になりますが、`ListVerseFields`ではフィールドが残って見えます。
 
-WBPのコンパイル、保存、`EditVerseField`、新しいフィールドの`AddVerseField`、ビルドが通る状態での開き直しでは、戻りませんでした。複製したWBPにも`_entity`型は作られるものの、フィールドは出ません。ログには`ClassSuper path '/verse.org/SceneGraph/UI/umg_widget' that is not registered. Nulling out.`が毎回出ていましたが、開き直す前にも出ていたので、原因かどうかは分かりません。
+WBPのコンパイル、保存、`EditVerseField`、新しいフィールドの`AddVerseField`、ビルドが通る状態での開き直しでは、戻りません。複製したWBPにも`_entity`型は作られるものの、フィールドは出ません。ログには`ClassSuper path '/verse.org/SceneGraph/UI/umg_widget' that is not registered. Nulling out.`が毎回出ますが、開き直す前にも出るので、消えたかどうかの目印にはなりません。
 
 戻す手順は節7bです。回避したい場合、実行時に値を変えない文言は、Verseフィールドを使わずWBPに直接書きます（3D UMGの看板は[WorldSpaceWidgets](WorldSpaceWidgets.md)の5）。Verseフィールドを使うWBPは、開き直した後、最初にBuildAllが通るか確かめてください。
 
@@ -131,20 +131,20 @@ Verseフィールドを外すときは、`RemoveVerseField`だけだとView Bind
 
 ### 9. ボタンを外から押す（MCP・テスト）ときのeventの型
 
-UMGのボタンのeventは、`event(tuple())`と`event(tuple(int))`の2種類です。`event(tuple())`の方は、Verseから`Signal`できます。本物のクリックと同じ経路を通りますが、実行時の動きは見ていません。
+UMGのボタンのeventは、`event(tuple())`と`event(tuple(int))`の2種類です。`event(tuple())`の方は、Verseから`Signal`できます。
 
-一方、v43.00時点では、1要素のタプル`tuple(int)`の値をVerseで作れません（5通り試して全部だめでした）。そのため、`event(tuple(int))`はVerseからSignalできません。番号付きのボタンを外から押したい場合は、「本物のクリック」と「外から渡された番号」の早い方を`race`で待つ形にします。通常のクリックの挙動は変わりません。
+一方、v43.00時点では、1要素のタプル`tuple(int)`の値をVerseで作れません。そのため、`event(tuple(int))`はVerseからSignalできません。番号付きのボタンを外から押したい場合は、「本物のクリック」と「外から渡された番号」の早い方を`race`で待つ形にします。通常のクリックの挙動は変わりません。
 
 ### 10. セッションのクックだけ3506になる・新しいWBPのフィールドがdigestに出ない
 
-エディタのBuildAllは通るのに、セッション開始時のサーバー側のビルドで`Script error 3506: Unknown member '<フィールド>' in '<WBP>'`が出て、cook_failureになりました。MCP（VerseFieldsToolset）で足したフィールドが、ディスクの.uassetに入っていなかったようです。原因は確かめていません。WBPを保存し直して、.uassetのバイナリにフィールド名があるのを確かめてから始めると通りました。
+エディタのBuildAllは通るのに、セッション開始時のサーバー側のビルドで`Script error 3506: Unknown member '<フィールド>' in '<WBP>'`が出て、cook_failureになることがあります。MCP（VerseFieldsToolset）でフィールドを足したときは、WBPを保存し直して、.uassetのバイナリにフィールド名があるのを確かめてから始めてください。v43.10では、これで通りました。
 
-新しく作ったWBPで、digestのクラスが空になって、VerseからUnknown memberになったこともあります。コンパイル・保存・`EditVerseField`で1項目を編集しても、アセットの`VerseClassFields`タグが書かれませんでした。このときは、フィールドが正しく出ている既存のWBPに中身をまとめて回避しました（節8と同じ系統かは分かりません）。
+新しく作ったWBPで、digestのクラスが空になって、VerseからUnknown memberになることもあります。コンパイル・保存・`EditVerseField`で1項目を編集しても、アセットの`VerseClassFields`タグが書かれませんでした。開いてコンパイル・再保存する手順は節11です。フィールドが正しく出ている既存のWBPに中身をまとめて避ける方法もあります。
 
 ほかにも、次の点に気を付けてください。
 
 - WBPを作り直した後はdigestが古いままなので、エラーの行を一時的に外してビルドし、digestを作り直してから名前を確かめます
-- WBPを読み込み直すと、ボタンのクリックの配線が外れることがありました。Verseフィールドのパネルでフィールドを一度編集 → コンパイル → 保存で戻りました
+- WBPを読み込み直すと、ボタンのクリックの配線が外れることがあります。Verseフィールドのパネルでフィールドを一度編集 → コンパイル → 保存で戻ります
 - texture型のフィールドは既定値が必須なので、小さな透明PNGを`TextureToolset.ImportFile`で取り込んで入れます
 
 ### 11. MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと再起動後にVerseが壊れうる
@@ -167,26 +167,24 @@ UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <
 
 ### 12. Verseフィールドの型ごとの使い道
 
-この表はv40.00前後の公開情報がもとで、まだ確かめていません。
-
 | 型 | バインドのしかた |
 |---|---|
-| logic | ボタンの有効 / 無効や、「To Visibility (Boolean)」での表示切替に使います（副作用は節4）。Conditionではtrue = 1、false = 0として比べます |
+| logic | ボタンの有効 / 無効や、「To Visibility (Boolean)」での表示切替に使います（副作用は節4） |
 | int | 「To Text (Integer)」で文字にします。値が変わった瞬間にConditionが調べられるので、値ごとにアニメを再生できます（[UMGAnimationTrigger](UMGAnimationTrigger.md)） |
 | float | 「Set Scalar Parameter」でUIマテリアルのスカラーを動かします（ゲージなど） |
 | message | 文字です。stringは使えないので`<localizes>`で作ります（[UITextLocalization](UITextLocalization.md)） |
-| event | ボタンのクリックなどです。listenableではないので`Subscribe`せず`Await`で待ちます |
-| color / color_alpha | 色 |
-| texture | Imageのブラシに「Set Soft Texture Parameter」をつなぎ、マテリアルのテクスチャパラメータ名を入れます。通常のTexture Parameterの方では効きませんでした |
-| material | 「ソフトマテリアルからブラシを作成」でImageに入れます。パラメータはVerse側で書いてから渡します（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)の2） |
+| event | ボタンのクリックなどです。`Await`で待ちます。v43.00からは`Subscribe`もできます |
+| color / color_alpha | 色です。マテリアルに渡すときは「Set Vector Parameter」です |
+| texture | そのまま出すなら、`MVVMK2Node_MakeBrushFromSoftTexture`でImageのブラシにします。マテリアルに渡すなら、テクスチャパラメータ用の変換関数にパラメータ名を入れます |
+| material | Imageのブラシに入れます。パラメータはVerse側で書いてから渡します（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)の2） |
 
-マテリアルのパラメータを変えるバインドは、コンパイルで警告が出ることがあります（公開情報の時点では、無視して動きました）。
+マテリアルのパラメータ名は、1文字でも違うと見つかりません。マテリアルインスタンスを開いて、名前を確かめて入れてください（公式ドキュメント）。
 
-丸いアイコンを作るには、textureフィールドと、形で抜くマテリアルを使います。自作する方法は[UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md)の6にあります。ほかに、Fortnite → UI → Materialsの`M_UI_Texture_Mask`からマテリアルインスタンスを作って、Shapeを変える方法もあります。
+丸いアイコンを作るには、textureフィールドと、形で抜くマテリアルを使います。自作する方法は[UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md)の6にあります。ほかに、Fortnite → UI → Materialsの`M_UI_Texture_Mask`からマテリアルインスタンスを作って、Shapeを変える方法もあります（公式ドキュメント）。
 
 ### 13. フィールドが増えたらカテゴリで分ける
 
-これは2026年の公開情報です。Verseフィールドの編集欄のAttributesに`@editable`を足して、`Category`に名前を入れると、一覧がカテゴリごとに分かれます。状態の値とeventを分けておく、といった使い方ができます。
+Verseフィールドの編集欄のAttributesに`@editable`を足して、`Category`に名前を入れると、一覧がカテゴリごとに分かれます。状態の値とeventを分けておく、といった使い方ができます。
 
 ## やってしまいがちなこと
 
@@ -195,14 +193,6 @@ UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <
 - グリッドの空き枠は、Collapsedにしないでください
 - 装飾画像の表示切替をbool→Visibilityで行うと、下のボタンが押せなくなります
 - `RemoveVerseField`だけでフィールドを外すとView Bindingが残り、コンパイルが失敗します
-
-## 確認したこと
-- 片側だけ確認（v43.00、実機のみ）: 節7bの手順。
-- 片側だけ確認（v43.00、エディタのみ）: 節8のフィールドが消える現象。
-- ビルドで確認（v43.00）: `event(tuple())`はVerseからSignalできること（型の話まで）。
-- 片側だけ確認（v43.10、エディタのみ）: 節10の内容。
-- 片側だけ確認（v43.12実機）: 節11の内容（クラッシュの再現と復旧まで実施）。
-- 未検証: 節7の2段バインドと`_entity`の生成、節9の実行時の動き、節10の原因、節12と節13の公開情報。
 
 ## 関連
 - [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)

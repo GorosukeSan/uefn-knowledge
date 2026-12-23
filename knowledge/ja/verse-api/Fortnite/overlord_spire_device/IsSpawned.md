@@ -1,7 +1,7 @@
 # overlord_spire_device.IsSpawned
 
 > 要約: スパイアがスポーン済みなら成功する。破壊済み、または未スポーンなら失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsSpawned<override>()<transacts><decides>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `IsSpawned[]` → `true`
+- v44.00: `IsSpawned[]` → `true`
 <!-- CHK:BEGIN -->
 
 ## 例

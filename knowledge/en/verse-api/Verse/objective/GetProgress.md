@@ -1,7 +1,7 @@
 # objective.GetProgress
 
 > Summary: Returns a `message` describing progress, for example `"3 / 10"`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetProgress<native><native_callable><public>()<reads>:message
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Localize before and after advancing an overridden GetProgress twice` → `before="0 / 10" after2="2 / 10"`
+- v44.00: `Localize before and after advancing an overridden GetProgress twice` → `before="0 / 10" after2="2 / 10"`
 
 ## Specification (declarations)
 - The return type is `message`. It cannot be converted to `string` with `ToString(...)` or `"{...}"`, which gives V3509 (`ToString` has no form that takes `message`). To make a string, use `Localize(O.GetProgress())` (the editor record uses this form too).

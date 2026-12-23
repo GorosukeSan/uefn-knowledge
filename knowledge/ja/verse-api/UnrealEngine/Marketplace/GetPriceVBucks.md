@@ -1,7 +1,7 @@
 # Marketplace.GetPriceVBucks
 
 > 要約: price_vbucks の V-Bucks の額を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -12,7 +12,8 @@ GetPriceVBucks<native><public>(P:price_vbucks):float
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `MakePriceVBucks(0) / (1000000) を GetPriceVBucks` → `0=0.000000 1000000=1000000.000000`
+- v44.00: `MakePriceVBucks(0) / (1000000) を GetPriceVBucks` → `0=0.000000 1000000=1000000.000000`
+- v44.10: 価格を 100 と 1234 にした `offer` の `Price` を `price_vbucks[Item.Price]` でキャストして渡す → `100.000000` と `1234.000000`
 
 ## 例
 ```verse

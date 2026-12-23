@@ -1,7 +1,7 @@
 # fort_template_ability_effect_component.OnEndUse
 
 > Summary: fort_template_ability_effect_component.OnEndUse
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse

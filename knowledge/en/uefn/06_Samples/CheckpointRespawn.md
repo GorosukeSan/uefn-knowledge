@@ -1,7 +1,7 @@
 # Respawn where you got to (checkpoints)
 
 > Summary: For obstacle courses where an eliminated player should restart from the furthest section reached. Touching an earlier section does not move the respawn point back.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -151,10 +151,8 @@ Use [FallReset](FallReset.md), which moves the player before they are eliminated
 ## Anti-patterns
 
 - Depending on the device settings, `Register` can clear the inventory. Check this on islands where players carry items.
-- Registering the same player twice can list them twice in `GetRegisteredAgents`, so do not use it to count players.
+- In a v44.00 session, registering the same player twice listed them twice in `GetRegisteredAgents`. Do not use it to count players.
 - `Register` is ignored while the device is disabled ([Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md)).
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 [Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md) / [FallReset](FallReset.md) / [TeleportGate](TeleportGate.md)

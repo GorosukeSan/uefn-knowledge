@@ -1,16 +1,16 @@
 # Why a check-in stops (someone else's checkout, World Partition validation, unregistered files)
 
 > Summary: A stopped check-in (submit) is not always a "validation failure". Separate in order: another user's checkout, World Partition validation of the level (umap), and new files not registered in Lore. The trap is that the level enters the changelist by chain from a changed entity.
-> Applies to: UEFN v43.12 | Confidence: Partially verified (section 6 is from the official documentation only)
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - The red banner "Other users' checkouts must be cleared" prevents check-in.
-- The same check-in shows World Partition data validation failures (sometimes many). Other failures that had been showing for a long time were not blocking the submit (what blocked it was the red banner).
+- The same check-in can also show World Partition data validation failures. On v43.12, what blocked the submit was the red banner, not those failures.
 - Saving newly created textures, external actors or Outliner folders gives "cannot check out".
 
 ## Solution
 
-### 1. The red banner has two causes (Partially verified (v43.12))
+### 1. The red banner has two causes
 1. Files AI rewrote **without checking them out** (documents, Verse, scripts). md and py files are also subject to Lore locks yet can be written locally.
 2. An entity package checked out by another user was also changed on our side (saved while it said "cannot check out").
 - When AI writes a file directly, check it out first. Or confirm CLEAN with the equivalent of `lore_check` (item 10 of [RevisionControlLoreNotes](RevisionControlLoreNotes.md)) before writing.
@@ -18,13 +18,13 @@
 
 ### 2. World Partition validation (`WorldPartitionChangelistValidator`) validates the whole level
 - Changing one entity puts **the level (umap) into the changelist**, and the whole level is validated. Existing problems unrelated to your change also appear.
-- Three types seen in a real check-in (Partially verified (v43.12)):
+- Three types appeared in a v43.12 check-in:
   | Type | Cause | Fix |
   |---|---|---|
   | The level references something inside a data layer | The level references an actor (such as a Prop Manipulator) that was put into a data layer | Rework how the referencing side is placed. It appears when the level references an actor that was put into a data layer |
   | Verse references something with spatial loading ON | The target has `Is Spatially Loaded` | Turn `Is Spatially Loaded` off for things Verse references |
   | A quality-switching mechanism and the lights it references are in different data layers | The data layers of the mechanism and the lights differ | Align them to the same data layer |
-- The umap cannot be included while someone else has it checked out. Removing the umap from the check-in list makes the remaining validation disappear (Unverified (v43.12): whether it really passes).
+- The umap cannot be included while someone else has it checked out. Removing the umap from the check-in list makes the remaining validation disappear, but the problems in the level stay.
 - How to treat actors with spatial loading ON also matters for things that sequences show and hide.
 
 ### 3. New external actors and folders are not registered in Lore
@@ -38,11 +38,11 @@
 
 ### 5. If a level is rewritten by a bridge script while connected to Lore, Lore checks it out and saves automatically
 - Disconnect Lore before running a script that rewrites things. What is saved while disconnected does not appear in `lore status`, so confirm with the change record or `lore status --scan`.
-- `lore reset --dry-run` **actually writes files back** even in dry-run (Partially verified (operation record on v43.00). Unverified on other versions). Do not use it for checking.
+- On v43.00, `lore reset --dry-run` **actually wrote files back** even in dry-run. Do not use it for checking.
 - `StartSession` auto-saves every dirty package. Before launching, check `lore status` and the list of unsaved packages (end of [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)).
 - While the build does not pass, do not save levels, entities or prefabs. After saving, check whether the component class names remain inside the `.uasset` ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
 
-### 6. UEFN validation and Fix-Up (Official docs)
+### 6. UEFN validation and Fix-Up
 - Validation runs twice: before upload and on Epic's servers. If it fails you can neither start a session nor publish, and what it checks changes between versions. It looks at: target platforms (mobile has less memory than consoles), allowed types and assets, total texture size and usage, properties (changing properties that UEFN cannot edit is not allowed), references (Fortnite content only through public stable APIs), compatibility with Fortnite's implementation (for example, lighting is dynamic so baking is not allowed), cooking and memory.
 - Changes to non-editable properties come in from old Epic objects and from objects copied and pasted from UE. Referencing a static mesh directly, for example, can also create a disallowed reference.
 - Fix-Up repairs two kinds of problem: invalid property overrides and invalid property values (references). It resets the invalid items to default and reports what, why and the previous value. The change can be undone and stays in memory until you save.

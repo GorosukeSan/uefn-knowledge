@@ -1,7 +1,7 @@
 # fort_strafeable
 
 > 要約: Implemented by movement components whose ground speed depends on the angle between the movement direction and the character's facing. Applies while jogging or running; walking keeps full speed.
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -30,6 +30,3 @@ fort_strafeable<native><public> := interface<epic_internal>:
 | --- | --- |
 | [SetSidewaysSpeedModifier](SetSidewaysSpeedModifier.md) |  |
 | [SetBackwardSpeedModifier](SetBackwardSpeedModifier.md) |  |
-
-## 実機での挙動
-（未検証）

@@ -1,7 +1,7 @@
 # timer_device.SetActiveDuration
 
 > 要約: タイマーの残り時間（秒）を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ SetActiveDuration<public>(Time:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `SetMaxDuration(30) / SetActiveDuration(10) → Get` → `max=30.000000 active=10.000000 perAgent=false`
+- v43.12: `SetMaxDuration(30) / SetActiveDuration(10) → Get` → `max=30.000000 active=10.000000 perAgent=false`
 <!-- CHK:BEGIN -->
 
 ## 例

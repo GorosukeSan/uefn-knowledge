@@ -1,7 +1,7 @@
 # movement_modulator_device.ClearMovementSpeed
 
 > 要約: Clears movement speed effects from the provided `Agent` applied by this device. This does not affect velocity or impulses.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ ClearMovementSpeed<public>(Agent:agent):void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Activate(P) → ApplyMovementSpeed(P, 3 つの値) → ClearMovementSpeed → Deactivate(P) → DeactivateForAll → Disable → Enable` → `no error`
+- v44.00: `Activate(P) → ApplyMovementSpeed(P, 3 つの値) → ClearMovementSpeed → Deactivate(P) → DeactivateForAll → Disable → Enable` → `no error`
 
 ## 例
 ```verse

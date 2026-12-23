@@ -1,7 +1,7 @@
 # fort_character.ReleaseFromStasis
 
 > 要約: `fort_character` をスタシスから解放する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -13,9 +13,9 @@ ReleaseFromStasis<public>()<transacts>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `PutInStasis → SetLinearVelocity(上 1500) → 0.3 秒の上昇量 → Release → もう一度` → `inStasisRose=0.000000 releasedRose=0.000000`
+- v44.00: `PutInStasis → SetLinearVelocity(上 1500) → 0.3 秒の上昇量 → Release → もう一度` → `inStasisRose=0.000000 releasedRose=0.000000`
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `空中で PutInStasis → 0.5 秒 → ReleaseFromStasis → 0.5 秒` → 落下 0cm → 305cm
+- v44.00: `空中で PutInStasis → 0.5 秒 → ReleaseFromStasis → 0.5 秒` → 落下 0cm → 305cm
 
 ## 例
 ```verse

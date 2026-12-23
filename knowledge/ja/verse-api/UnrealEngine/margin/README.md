@@ -1,7 +1,7 @@
 # margin
 
 > 要約: `widget` と隣接要素との外側の間隔を各辺ごとに指定する構造体。`Left`・`Top`・`Right`・`Bottom` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -31,4 +31,4 @@ margin<native><public> := struct<concrete><computes>:
 
 ## 仕様（宣言）
 - `MakeCanvasSlot` で `?Size` を渡すと `Offsets` は `(Position.X, Position.Y, Size.X, Size.Y)` になる（実機: offsets=(L=100,T=50,R=200,B=40)）。Right と Bottom に入るのは右端・下端の座標ではなく、幅と高さ。
-- `margin` の 4 つは `float` なので、NaN や Inf も型としては入る。実機での扱いは未確認。
+- `margin` の 4 つは `float` なので、NaN や Inf も型としては入る。

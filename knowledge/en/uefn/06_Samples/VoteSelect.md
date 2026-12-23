@@ -1,7 +1,7 @@
 # Let players vote on the stage or rules
 
 > Summary: For choosing the next stage or rule by vote. Buttons are the choices, and the most voted one runs after voting closes.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A button event only says who pressed it, not which choice it stands for. Votes also need to be limited to one per player, and ties need a rule.
@@ -199,8 +199,6 @@ Without this, all choices tie at 0 votes and one is drawn at random.
 ## Anti-patterns
 - Fewer triggers than buttons. Nothing happens when the missing number wins.
 - Voting again next round without resetting. `OnBegin` empties `Votes` and enables the buttons for this reason. To vote several times in one game, do the same and subscribe again. See [player join and round lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Start once enough players have joined](CountdownStart.md)

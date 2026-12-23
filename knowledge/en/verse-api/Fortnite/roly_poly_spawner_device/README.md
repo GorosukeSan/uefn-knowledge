@@ -1,7 +1,7 @@
 # roly_poly_spawner_device
 
 > Summary: Device for spawning a Roly Poly
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -127,6 +127,3 @@ roly_poly_spawner_device<public> := class<concrete><final>(creative_device_base,
 | [Dismiss](Dismiss.md) | Dismiss the active Roly Poly if present. If 'AutomaticRespawn' is true, a respawn timer for 'RespawnDelay' seconds will |
 | [Ride](Ride.md) | Attempt to set 'agent' as the spawned Roly Poly's rider. |
 | [GetActiveRolyPoly](GetActiveRolyPoly.md) |  |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

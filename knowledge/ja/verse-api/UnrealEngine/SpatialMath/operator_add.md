@@ -1,7 +1,7 @@
 # SpatialMath.operator'+'
 
 > 要約: （旧来の型）ベクトルの足し算（vector2 / vector2i / vector3）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -22,10 +22,9 @@
 
 ## 仕様
 - ベクトル + float のオーバーロードは無い（v43.12 digest）。
-- 片側だけ確認（v43.12 実機）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `vector3 (1,2,3)+(10,20,30) / vector2 / vector2i` → `v3=(X=11.000000,Y=22.000000,Z=33.000000) v2=(X=1.500000,Y=-2.000000) v2i=(X=-4,Y=9)`
+- v44.00: `vector3 (1,2,3)+(10,20,30) / vector2 / vector2i` → `v3=(X=11.000000,Y=22.000000,Z=33.000000) v2=(X=1.500000,Y=-2.000000) v2i=(X=-4,Y=9)`
 
 ## 注意点
 - 型の違うベクトル（UE の vector3 と /Verse.org の vector3）は足せない。先に [FromVector3](FromVector3.md) で揃える。

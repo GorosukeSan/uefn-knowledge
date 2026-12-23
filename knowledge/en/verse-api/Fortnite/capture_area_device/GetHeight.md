@@ -1,7 +1,7 @@
 # capture_area_device.GetHeight
 
 > Summary: Returns the *Capture Height* (in meters) of the capture area.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetHeight<public>()<reads>:float = external {}
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetHeight as placed` → `0.250000`
+- v44.00: `GetHeight as placed` → `0.250000`
 <!-- CHK:BEGIN -->
 
 ## Example

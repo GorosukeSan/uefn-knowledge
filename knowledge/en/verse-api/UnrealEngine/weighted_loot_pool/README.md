@@ -1,7 +1,7 @@
 # weighted_loot_pool
 
 > Summary: A `loot_pool` that makes weighted random selections from its entries. Entries with higher weights are selected more often. `RollCalculator` determines how many independent selections are made in a single call to `SelectLoot`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

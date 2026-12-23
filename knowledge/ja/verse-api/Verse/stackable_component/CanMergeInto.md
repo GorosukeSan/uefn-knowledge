@@ -1,7 +1,7 @@
 # stackable_component.CanMergeInto
 
 > 要約: この entity を相手へ合流できるなら成功。自分自身へは常に失敗。両方向で確かめる必要がある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanMergeInto<native_callable><public>(TargetEntity:entity)<decides><reads>:void 
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `basic_stackable 同士 / 自分 / stackable の無い entity へ CanMergeInto` → `AtoB=ok self=fail toPlain=fail`
+- v44.00: `basic_stackable 同士 / 自分 / stackable の無い entity へ CanMergeInto` → `AtoB=ok self=fail toPlain=fail`
 
 ## 仕様
 - `basic_stackable_component` 同士は成功、自分自身は失敗、`stackable_component` の無い entity は失敗（UEFN 実機の記録: `AtoB=ok self=fail toPlain=fail`）。

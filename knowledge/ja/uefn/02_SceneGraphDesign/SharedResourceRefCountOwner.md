@@ -1,13 +1,13 @@
 # 共有デバイス・共有設定の「持ち主」を 1 つ作る（人ごとの参照カウント）
 
 > 要約: 1台のデバイスを2つの仕組みで使っていて、片方で「外す」をしたら、もう片方の分まで外れてしまう。そんなときのために、人ごとに付けた回数を数える「持ち主」を作る方法を紹介します。
-> 対象: UEFN v43.12 ／ 確かさ: 未検証（コード読みとログの確認まで。実機のプレイ確認は無い）
+> 対象: UEFN v43.12
 
 ## 外すと他の分まで外れる
 
-例えば、三人称操作の制御デバイス1台を、2つの場所で共有して使っていたとします。このとき片方でRemoveFromを呼ぶと、もう片方の分まで外れてしまいました。
+例えば、三人称操作の制御デバイス1台を、2つの仕組みで共有するとします。このとき片方でRemoveFromを呼ぶと、もう片方の分まで外れてしまいます。
 
-v44.00時点では、デバイスが付けた回数を数えるAPIは見当たりません（未検証）。「他の人の分まで外すRemoveFromAll」に当たるAPIも同じです。
+v44.10のdigestで`gameplay_controls_device`にあるのは、`Enable`と`Disable`のほかは、`AddTo`、`AddToAll`、`RemoveFrom`、`RemoveFromAll`だけです。付けた回数を読む関数はありません。`RemoveFromAll`は、全員の分を外します。
 
 全体に効くミックスのような、後勝ちの共有設定も同じで、順番しだいで上書きされます。登録を外した側に掛け直しが走ることもあるので、詳しくは[EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)の3を見てください。
 
@@ -70,21 +70,11 @@ shared_device_ownerが「持ち主」です。0から1になったときだけ�
 
 ### 3. 入力の対応付け（Mapping）にも同じ形がある
 
-UIの入力対応付け（input_mapping）も、表示している間だけ参照カウントで付け外すのが基本です。詳しくは[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の1と5にまとめています。付けっぱなしにすると、EscやEがUI側に取られてしまいます。
-
-「外さずに、出すたびに付け直す」という書き方もあります。途中参加で一度付け損ねると二度と付かない、という問題への対応の候補ですが、実機では確かめていません。
-
-もしこちらを採るなら、参照カウントはそのまま使ってください。キャラクターの出現などをきっかけに、付け直されるかを確かめる形にします（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の5）。
+UIの入力対応付け（input_mapping）も、表示している間だけ参照カウントで付け外すのが基本です。詳しくは[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の1と5にまとめています。v43.12では、付けっぱなしにすると、EscやEがUI側に取られてしまいます。
 
 ## やってしまいがちな書き方
 
 共有デバイスを複数のsystemが直接付け外しすると、片方がもう片方の分まで外してしまいます。付け外しは、必ず持ち主を通してください。
-
-## 確認したこと
-- 未検証: このページの持ち主の作り方は、コード読みとログの確認までで、実機のプレイでは確かめていません。コードはv44.00で型チェック済みです。
-- 未検証: デバイスが付けた回数を数えるAPIや、RemoveFromAllに当たるAPIが無いこと（v43.12のドキュメントとコード読み）。
-- 片側だけ確認: 入力対応付けを付けっぱなしにするとEsc / EがUI側に取られること（v43.12の実機）。
-- 未検証: 「出すたびに付け直す」書き方。
 
 ## 関連
 - [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)

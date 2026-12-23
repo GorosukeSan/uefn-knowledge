@@ -1,7 +1,7 @@
 # SpatialMath.DistanceForwardLeft
 
 > Summary: Returns the 2-D Euclidean distance between `V1` and `V2` by ignoring the difference in `Up`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ DistanceForwardLeft<public>(V1:vector3, V2:vector3)<reads><predicts>:float = ext
 - If the sum of squares exceeds the range of double, the result is Inf (when the component difference exceeds about 1e154). The difference between Infs is NaN.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0,0,0) and (3,100,4)` → `5.000000 sq=25.000000`
+- v44.00: `(0,0,0) and (3,100,4)` → `5.000000 sq=25.000000`
 
 ## Notes
 - Same as "distance after setting Up to 0". Not suited to cases where gravity is not along Up (tilted floors, etc.).

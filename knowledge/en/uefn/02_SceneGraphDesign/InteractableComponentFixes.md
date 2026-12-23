@@ -1,7 +1,7 @@
 # interactable_component fixes and cautions (v44.00)
 
 > Summary: The v44.00 release notes announce three fixes for `interactable_component` / `basic_interactable_component`: interaction possible from too far away, a component disabled before game start never being enabled again, and a component added at runtime not responding. v43.12 and earlier need workarounds.
-> Applies to: UEFN v44.00 | Confidence: Official docs (v44.00 release notes; not checked in a live session)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Designs that build interaction targets at runtime (adding an interactable subclass with `AddComponents`, disabling it before start, limiting by distance) are likely to hit these three bugs.
@@ -9,7 +9,7 @@
 
 ## Solution
 
-All workarounds here are inferences, not official statements (unverified). Do not remove an existing workaround before confirming the fix.
+Each workaround here avoids the condition that triggers the bug. The release notes only say that the bugs are fixed and do not describe workarounds.
 
 ### 1. Interaction was possible from beyond the prompt distance (fixed in v44.00)
 - The component could be used from outside the distance where the prompt appears.

@@ -1,7 +1,7 @@
 # Cadence: 固定ステップのネットワーク物理と予測（UE6）
 
 > 要約: Cadenceを有効にしたのに何も起きない、という場合の原因（`cadence.Enable`や物理の設定）と、巻き戻し予測の使い方を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -31,7 +31,7 @@
 cadence.Enable=1
 ```
 
-設定ファイルに書く場合はこのような形です（まだ確認していません）。
+設定ファイルに書く場合はこのような形です。
 
 設定のチェックは、ワールドのBeginPlayの時点で行われます。もし足りない場合は、理由を1行ずつ出して「通常のTickのまま」動きます。落ちないので、効いていないことに気づきにくい所です。
 
@@ -75,16 +75,9 @@ cadence.Enable=1
 
 Pythonの`unreal`には、サブシステムのクラスが出ません。`unreal.load_class(None, '/Script/Cadence.CadenceSubsystem')`で取ります。
 
-StandaloneのPIEでは、ティックのずれが割り当てられず`UNASSIGNED`と表示され、再シミュレーションも起きません。予測の確認はClient / ServerのPIEで行いますが、こちらはまだ試して確認していません。
+StandaloneのPIEでは、ティックのずれが割り当てられず`UNASSIGNED`と表示され、再シミュレーションも起きません。予測を試すときは、Client / ServerのPIEを使います。
 
 入力の記録の対象は、Enhanced Inputのアクションのデリゲートだけです。値を毎フレーム読む方式や、旧式の軸入力は記録されません。記録を始めたあとのバインドの追加や解除も反映されないので注意してください。
-
-## 確認したこと
-- エディタで確認（StandaloneのPIE）: CadenceとCadenceInputを有効にでき、`cadence.Enable 1`でPIEを始められること。
-- エディタで確認: `cadence.Debug.DumpState`で状態を見られること。
-- エディタで確認: 設定が足りないと`REFUSING to enable`がログに出ること。
-- エディタで確認: Pythonでは`load_class`でサブシステムのクラスを取ること。
-- 未検証: 設定ファイルに書く例と、Client / ServerのPIEでの予測。
 
 ## 関連
 

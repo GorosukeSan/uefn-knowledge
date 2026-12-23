@@ -1,7 +1,7 @@
 # elimination_result
 
 > 要約: `fort_character` のエリミネーションイベントの結果データ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

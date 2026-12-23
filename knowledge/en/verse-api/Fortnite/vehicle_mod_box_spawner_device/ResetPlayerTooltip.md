@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.ResetPlayerTooltip
 
 > Summary: Reset the text of the tooltip that appears when a player gets close to the mod box without a vehicle, if it's been customized.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ResetPlayerTooltip<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ResetPlayerTooltip()` → `no error`
+- v44.00: `ResetPlayerTooltip()` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

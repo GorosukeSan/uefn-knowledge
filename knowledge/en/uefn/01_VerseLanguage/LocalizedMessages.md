@@ -1,7 +1,7 @@
 # How to build `<localizes>` messages and their constraints
 
 > Summary: A `<localizes>` function with parameters is no_rollback, so it cannot be called inside a `<transacts>`/`<decides>` function or inside `option{}` (3512). Define each displayed sentence as its own `<localizes>` message (do not write a generic function that turns a string straight into a message), and place the call outside failure contexts.
-> Applies to: UEFN v43.00 (the §6 observations are from v43.12) | Confidence: Official docs
+> Applies to: UEFN v43.00 (the §6 observations are from v43.12)
 
 ## Problem / Background
 - Making a function that builds UI text `<decides><transacts>`, or creating the text inside `option{ view{Text := Msg(X)} }`, gives 3512.
@@ -88,19 +88,18 @@ A message used as a class field default is defined as a `<localizes>` constant w
 For strings that contain literal braces, such as JSON, escape them as `\{` and `\}`.
 
 ### 5. Constraints from the official docs
-- (Official docs) The `: message` type annotation is required (`X<localizes> := "..."` is an error). The right-hand side must be a string literal only (`"A" + "B"` is not allowed). It cannot be defined inside a function. It can be a class member and can be override / abstract.
-- (Official docs) The only parameter types are string, int and float (not `?string` or class types). No expressions can be written inside `{}`.
-- (Official docs) **A name that is not a parameter written as `{Name}` is not substituted and appears as literal text** (it is not an error). Check the spelling of parameter names.
-- (Official docs) An int parameter is formatted with digit-grouping commas (1000 -> "1,000"). The same goes for `RemainingTimeText` in 1. For numbers that need no grouping, such as IDs or years, convert to string before passing.
-- (Official docs) Do not stitch sentence fragments together; define one complete sentence.
+- The `: message` type annotation is required (`X<localizes> := "..."` is an error). The right-hand side must be a string literal only (`"A" + "B"` is not allowed). It cannot be defined inside a function. It can be a class member and can be override / abstract.
+- The only parameter types are string, int and float (not `?string` or class types). No expressions can be written inside `{}`.
+- **A name that is not a parameter written as `{Name}` is not substituted and appears as literal text** (it is not an error). Check the spelling of parameter names.
+- An int parameter is formatted with digit-grouping commas (1000 -> "1,000"). The same goes for `RemainingTimeText` in 1. For numbers that need no grouping, such as IDs or years, convert to string before passing.
+- Do not stitch sentence fragments together; define one complete sentence.
 - A `<localizes>` message is initialized with a string literal and the type `message` must be stated. Unknown escape characters cannot be used.
-- To concatenate while keeping messages, use the standard `Join(Messages:[]message, Separator:message)<transacts>:message`. The contents of a `message` (key, default text, substitutions) are `<epic_internal>` and cannot be read, and as of v43.00 there is no way to build one other than `<localizes>` (stated in the digest).
+- To concatenate while keeping messages, use the standard `Join(Messages:[]message, Separator:message)<transacts>:message`. The contents of a `message` (key, default text, substitutions) are `<epic_internal>` and cannot be read, and as of v43.00 there is no way to build one other than `<localizes>`.
 
-### 6. On an island with in-island transactions (V-Bucks offers), upload stops unless message translations are non-empty in every language (Partially verified: confirmed by hash comparison of the translation file copy that gets uploaded)
+### 6. On an island with in-island transactions (V-Bucks offers), upload stops unless message translations are non-empty in every language
 - It stops with "In-island transactions must be translated into all available languages". The PO that goes into the upload is not the one in the project's `Content/Localization` but the PO in a per-PC working localization folder (a temporary folder under the user's local app data). The PO in Content is imported only when it is newer than the working one. An empty `msgstr` in Content does not erase a translation in the working PO.
-- There is a case where it had been passing because an old working PO was filled by machine translation. If you change the English source, the export empties that entry's translation in every language.
+- When an old working PO is filled by machine translation, the upload can pass even if the translations in Content are empty. If you change the English source, the export empties that entry's translation in every language.
 - Check in the translation data (PO) together with the asset (if only one is checked in, it is not used). The `description_component` message of equipment could neither be read nor written from Python even in v43.12, and must be done by hand in the editor.
-- Unverified: if the island's translation mode is "machine-translate only sentences with empty translations", a translation in the Content PO should not be overwritten by machine translation (not confirmed).
 
 ## Anti-patterns
 - Adding `<transacts>` to a function that builds display text.

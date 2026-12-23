@@ -1,7 +1,7 @@
 # SpatialMath.MakeShortestRotationBetween
 
 > Summary: Makes the smallest angular `rotation` from `InitialVector` to `FinalVector` two vectors of arbitrary length such that: `InitialVector * MakeShortestRotationBetween(InitialVector, FinalVector) = FinalVector` and `MakeShortestRotationBetween(InitialVector, FinalVector)?.GetAngleRadians()` is as small as possible.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -24,8 +24,8 @@ MakeShortestRotationBetween<native><public>(InitialVector:vector3, FinalVector:v
 - The rotation-to-rotation version is not in the v43.12 digest.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate Forward by the shortest rotation from Forward → Left` → `result={Forward = -0.000000, Left = 1.000000, Up = 0.000000} angle=90.000000`
-- Verified (v44.00, in the editor; the result of applying the rotation and the angle from ArcCos of the dot product): `Compare the result of applying the rotation between 2 oblique vectors, and its angle with the ArcCos of the dot product` → `vector=1 angle=1`
+- v44.00: `Rotate Forward by the shortest rotation from Forward → Left` → `result={Forward = -0.000000, Left = 1.000000, Up = 0.000000} angle=90.000000`
+- v44.00: `Compare the result of applying the rotation between 2 oblique vectors, and its angle with the ArcCos of the dot product` → `vector=1 angle=1`
 
 ## Notes
 - For the opposite direction, the rotation axis is fixed to one determined by the input direction (the opposite of Forward turns around the Up axis, and the opposite of Up turns around the Left axis). When flipping a character's orientation, an axis that turns it upside down may be chosen, so use `MakeRotationDegrees(axis, 180.0)` when you want to choose the axis.

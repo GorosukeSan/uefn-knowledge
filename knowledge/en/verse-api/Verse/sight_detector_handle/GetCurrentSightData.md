@@ -1,7 +1,7 @@
 # sight_detector_handle.GetCurrentSightData
 
 > Summary: Returns the current sight_data for the given emitter as seen by this detector. Fails if the detector is not currently detecting the given emitter.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetCurrentSightData<public>(Emitter:component_handle(sight_emitter_component))<t
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Box 500 ahead / after setting PassiveEmissionEnabled to false` → `inCone=clarity=1.000000 pos=(L=-1200.000000,U=2000.000000,F=500.000000) passiveOff=fail`
+- v44.00: `Box 500 ahead / after setting PassiveEmissionEnabled to false` → `inCone=clarity=1.000000 pos=(L=-1200.000000,U=2000.000000,F=500.000000) passiveOff=fail`
 
 ## Specification
 - In the editor: succeeds for a box 500 ahead (`clarity=1.000000 pos=(L=-1200,U=2000,F=500)`), and fails after `PassiveEmissionEnabled` is set to false (`passiveOff=fail`).

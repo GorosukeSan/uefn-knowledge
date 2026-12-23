@@ -1,7 +1,7 @@
 # native_callable (functions called by the engine)
 
 > Summary: `<native_callable>` marks a Verse implementation that the engine (C++) calls. Users cannot add it, but use it in effect when overriding `OnBegin` and the like.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 The digest form (not writable by users) and the user-side override.
@@ -14,7 +14,7 @@ OnBegin<override>()<suspends>:void =
 ```
 
 ## Where it can be used
-- Functions (Epic's code only; Source-read).
+- Functions (Epic's code only).
 
 ## Rules
 - Writing it on a user function gives V3593 and V3553.

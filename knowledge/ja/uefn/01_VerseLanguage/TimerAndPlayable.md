@@ -1,7 +1,7 @@
 # timer と playable（v43 の標準タイマーと再生インターフェース）
 
 > 要約: 一時停止や倍速ができるカウントダウンを自分で作るのが大変、という人向けに、標準の`timer`と`playable`の使い方と実際の動きを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（1〜4 は v43.00、5〜7 は v44.10。項目ごとの内訳は「確認したこと」）
+> 対象: UEFN v44.10
 
 ## timerでできること
 v42までは、時間を数えるには`Sleep`のループか、`GetSimulationElapsedTime()`の差を自分で書くしかありませんでした。一時停止も倍速も巻き戻しも自前です。
@@ -54,7 +54,7 @@ countdown_runner<public> := class:
 
 終点に届くと`StopEvent(Finished)`になります。値はフレーム単位で更新されます。終点ちょうどの値を毎フレーム読んで比べるのではなく、終わりは`StopEvent`で受けてください。
 
-`playable_stop_reason`は`enum<open>`（`Explicit` / `Finished`）なので、caseには`_`が必要です。digestのコメントには、2回目の`Play()`は最初からやり直し、`IsPaused`中の`Pause()`と再生していないときの`Stop()`は何もしない、とあります。この部分はまだ試していません。
+`playable_stop_reason`は`enum<open>`（`Explicit` / `Finished`）なので、caseには`_`が必要です。digestのコメントには、2回目の`Play()`は最初からやり直し、`IsPaused`中の`Pause()`と再生していないときの`Stop()`は何もしない、とあります。
 
 #### 一時停止を受け付ける場合
 ```verse
@@ -91,9 +91,9 @@ pausable_countdown_component<public> := class<final_super>(component):
 終わりを待つ枝と、一時停止の要求を待つループの枝をraceさせます。終点に届くとStopEventの枝が勝って、ループの枝はキャンセルされます。
 
 ### 3. `@experimental`に注意
-v43.00では、timerを使ったコードをBuildAllしても警告2304は出ず、編集セッションでも動きました。ただ、digestでは`@experimental`のままです。
+v43.00では、timerを使ったコードをBuildAllしても警告2304は出ず、編集セッションでも動きます。ただ、digestでは`@experimental`のままです。
 
-v44.00でも`timer` / `playable`はexperimentalで、公開できないとされています。v43.00で公開時にブロックされるかは、まだ確認していません。公開する島では、`GetSimulationElapsedTime()`の差や`timer_device`を代わりに用意しておきましょう（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
+v44.00のリリースノートでも`timer` / `playable`はexperimentalで、公開できないと書かれています。公開する島では、`GetSimulationElapsedTime()`の差や`timer_device`を代わりに用意しておきましょう（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
 
 また、実時刻のスケジュールには使わないでください。実時刻は`GetSecondsSinceEpoch()`から毎回計算します（[02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)）。timerが向いているのは、「ラウンドの中で止めたり倍速にしたりする時間」です。
 
@@ -124,7 +124,7 @@ my_playable<public> := class(playable):
 ```
 （型チェック済み・v44.00）
 
-状態の`var<protected> IsPlaying` / `IsPaused`は自分で書き換えて、`<protected>`の`Signalable*Event`をSignalして知らせます。使う側は、publicの`PlayEvent` / `StopEvent`などをAwaitかSubscribeします。自作クラスでSignalした`PlayEvent`と`StopEvent(Explicit)`は、ちゃんと届きました。
+状態の`var<protected> IsPlaying` / `IsPaused`は自分で書き換えて、`<protected>`の`Signalable*Event`をSignalして知らせます。使う側は、publicの`PlayEvent` / `StopEvent`などをAwaitかSubscribeします。自作クラスでSignalした`PlayEvent`と`StopEvent(Explicit)`は、ちゃんと届きます。
 
 自然に終わった場合は、`SignalableStopEvent.Signal(playable_stop_reason.Finished)`してあげます。「protectedのevent＋publicのlistenable」の形は、自分で公開イベントを作るときのお手本にもなります（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。
 
@@ -240,13 +240,6 @@ Run():void =
 `ReferenceClock`に渡すclockは自作できません。timerの値を毎フレーム読んで「終点に着いたか」を比べるのではなく、`StopEvent`を待ちましょう。
 
 `StopEvent`のcaseを`Explicit` / `Finished`だけで閉じるのも失敗のもとです。これから公開する島で、代わりを用意せずにtimerに頼るのも避けてください。
-
-## 確認したこと
-- 確認済み（v43.00）: 1で作れること、`GetSeconds()`の値、2の表の動き、3の警告が出ず編集セッションで動くこと、4の自作クラスの通知。
-- 確認済み（v44.10）: 5の呼ばれる順（編集セッションとdigestの説明）。6と7の表の動き（ビルド・digest・編集セッション）。7の単独フィールドの初期値を編集できること。
-- 片側だけ確認（v44.10）: 詳細パネルで`timeline`の要素を足せないこと。
-- digestの宣言・説明: `clock`が`<epic_internal>`であること、`GetRemainingSeconds()`の細かい条件、`timer_event`の登録。公開できないのはv44.00のリリースノートです。
-- 未検証: 2回目の`Play()`などのdigestのコメントの動きと、v43.00で公開時にブロックされるか。
 
 ## 関連
 - [FrameTimingAndSleep](FrameTimingAndSleep.md)

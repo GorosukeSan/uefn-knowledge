@@ -1,7 +1,7 @@
 # creative_prop.GetDynamic
 
 > 要約: `creative_prop` がダイナミック（物理関数の影響を受ける状態）かどうかを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetDynamic<native><public>()<reads>:logic
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetDynamic(false) → GetDynamic → SetLinearVelocity(上 800) → 速度と位置の変化` → `dynamic=0 v=(L=0.000000,U=0.000000,F=0.000000) moved=0.000000` — 物理が無効の状態（島の設定で物理を有効にしていない／この prop に FortPhysicsComponent が無い）。digest の「physics が無効なら何もしない」どおり、SetDynamic(true) の後も GetDynamic は false で、速度・位置・向きは変わらなかった
+- v44.00: `SetDynamic(false) → GetDynamic → SetLinearVelocity(上 800) → 速度と位置の変化` → `dynamic=0 v=(L=0.000000,U=0.000000,F=0.000000) moved=0.000000` — 物理が無効の状態（島の設定で物理を有効にしていない／この prop に FortPhysicsComponent が無い）。digest の「physics が無効なら何もしない」どおり、SetDynamic(true) の後も GetDynamic は false で、速度・位置・向きは変わらなかった
 <!-- CHK:BEGIN -->
 
 ## 例

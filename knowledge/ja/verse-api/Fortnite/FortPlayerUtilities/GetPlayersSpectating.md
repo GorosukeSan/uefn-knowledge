@@ -1,7 +1,7 @@
 # FortPlayerUtilities.GetPlayersSpectating
 
 > 要約: `InPlayer` を観戦している `player` の配列を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@
 - 拡張関数: `player` の値に対して `X.GetPlayersSpectating(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `1 人だけで生きているとき: GetSpectatedAgent[]・GetSpectators()・GetPlayersSpectating()` → `spectated=fail spectators=0 playersSpectating=0`
+- v44.00: `1 人だけで生きているとき: GetSpectatedAgent[]・GetSpectators()・GetPlayersSpectating()` → `spectated=fail spectators=0 playersSpectating=0`
 
 ## 例
 ```verse

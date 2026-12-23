@@ -1,7 +1,7 @@
 # Marketplace.RestrictPaidRandomItems
 
 > Summary: DEPRECATED - Use `RestrictPaidRandomItems` from the /UnrealEngine.com/Marketplace module instead.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@
 - `@deprecated {Message := "Use `RestrictPaidRandomItems` from the /UnrealEngine.com/Marketplace module instead."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RestrictPaidRandomItems and RestrictDirectPromptsToPurchase of Fortnite and UnrealEngine for this player` → `paidRandom fn=not ue=not | directPrompts fn=not ue=not`
+- v44.00: `RestrictPaidRandomItems and RestrictDirectPromptsToPurchase of Fortnite and UnrealEngine for this player` → `paidRandom fn=not ue=not | directPrompts fn=not ue=not`
 
 ## Notes
 - Deprecated: use the one with the same name in the `/UnrealEngine.com/Marketplace` module.

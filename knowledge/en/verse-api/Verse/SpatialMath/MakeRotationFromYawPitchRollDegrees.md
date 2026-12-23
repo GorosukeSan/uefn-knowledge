@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationFromYawPitchRollDegrees
 
 > Summary: Degrees version of `MakeRotationFromYawPitchRollRadians`
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,8 +20,8 @@ MakeRotationFromYawPitchRollDegrees<native><public>(YawAngle:float, PitchAngle:f
 - To read back, see [GetYawPitchRollDegrees](../rotation/GetYawPitchRollDegrees.md). Handling near Pitch ±90 is described there.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate Forward and Left by Yaw 90 (which way do they face)` → `fwd*rot={Forward = 0.000000, Left = -1.000000, Up = 0.000000} left*rot={Forward = 1.000000, Left = 0.000000, Up = 0.000000}`
-- Verified (v44.00, in the editor; agrees with vectors calculated by hand with trigonometry): `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Rotate Forward and Left by Yaw 90 (which way do they face)` → `fwd*rot={Forward = 0.000000, Left = -1.000000, Up = 0.000000} left*rot={Forward = 1.000000, Left = 0.000000, Up = 0.000000}`
+- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## Notes
 - The positive direction of Yaw is clockwise (clockwise seen from above). Opposite to `MakeRotationDegrees(Up, angle)` and Euler's Up.

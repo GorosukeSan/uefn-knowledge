@@ -1,7 +1,7 @@
 # party_member_info
 
 > Summary: Per-member info for party members. Can be extended with additional fields in future versions.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Social`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Social`
 
 ## Declaration
 ```verse

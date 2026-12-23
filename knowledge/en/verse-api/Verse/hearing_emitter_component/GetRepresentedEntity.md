@@ -1,7 +1,7 @@
 # hearing_emitter_component.GetRepresentedEntity
 
 > Summary: Returns the entity this emitter attributes perceptions to. Override for dynamic attribution. Defaults to the emitter's own entity.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetRepresentedEntity<public>()<transacts>:entity_handle = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Whether GetRepresentedEntity() is its own entity` → `self=true`
+- v44.00: `Whether GetRepresentedEntity() is its own entity` → `self=true`
 
 ## Specification
 - In the editor: the result of the call is your own entity (`self=true`).

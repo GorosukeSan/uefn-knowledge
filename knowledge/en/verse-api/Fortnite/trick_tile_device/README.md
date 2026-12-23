@@ -1,7 +1,7 @@
 # trick_tile_device
 
 > Summary: A trap device that destroys the tile it's placed on when activated.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -75,6 +75,3 @@ trick_tile_device<public> := class<concrete><final>(creative_device_base):
 | [Trigger](Trigger.md) | Triggers the device, removing the associated tile. |
 | [TeleportTo](TeleportTo.md) | Teleports the `trick_tile_device` to the specified `Position` and `Rotation`. Only the trigger will teleport, the target |
 | [MoveTo](MoveTo.md) | Moves the `trick_tile_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Only the t |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

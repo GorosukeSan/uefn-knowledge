@@ -1,7 +1,7 @@
 # Marketplace.ConsumeEntitlement
 
 > 要約: 消費可能な `entitlement` を消費する。消費不可の場合や、`Player` が要求された `Count` 分を所有していない場合は失敗する。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

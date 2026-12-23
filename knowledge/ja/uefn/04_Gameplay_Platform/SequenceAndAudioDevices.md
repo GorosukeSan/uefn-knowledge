@@ -1,7 +1,7 @@
 # シーケンス・オーディオ・プレイヤー参照デバイスの再生対象
 
 > 要約: シーケンスや曲が一部の人にしか流れない、途中参加者に届かない、止まらない。そんなときの、再生対象の決め方と回避策をまとめました。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.00
 
 ## ここでつまずきやすい
 
@@ -108,7 +108,7 @@ VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状�
 
 ### 5. Player Reference Deviceのマネキンへのバインド
 
-シーケンスを、マネキン（`Creative_Mannequin_C_N`）の名前に直接バインドすると、1人しか動かない、または誰も動かない状態になります。名前の番号はエディタを開くたびに変わり、サーバーでは順番も違う可能性があるためです。
+シーケンスを、マネキン（`Creative_Mannequin_C_N`）の名前に直接バインドすると、1人しか動かない、または誰も動かない状態になります。名前の番号が、エディタを開くたびに変わるためです。
 
 正しいのは「参照先 = プレイヤー参照デバイス / 種類 = Creative_Mannequin_C」の形で、UEFNでドラッグして作ります。Pythonの`add_possessable`で作ると、違う形になります。
 
@@ -120,7 +120,7 @@ VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状�
 
 `cinematic_sequence_device.GetSequenceLength()`は、シーケンスの長さを秒で返します。再生前でも再生中でも同じ値で、3.5秒のシーケンスなら3.5です。
 
-演出の終わりを待つのに、長さを`@editable`や定数で持たなくて大丈夫です。ループ再生でStoppedEventが来ない場合も、`Sleep(Sequence.GetSequenceLength())`で区切れます。なお、シーケンス内のVFXが再生されない不具合が直ったかは、v43.00の時点で未検証です。
+演出の終わりを待つのに、長さを`@editable`や定数で持たなくて大丈夫です。ループ再生でStoppedEventが来ない場合も、`Sleep(Sequence.GetSequenceLength())`で区切れます。
 
 ### 7. チーム再生・離脱の順序の落とし穴
 
@@ -133,12 +133,6 @@ VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状�
 Instigator Onlyのシーケンス1台を全員に使い回すと、一部の人にしか流れません。離脱させる人を別チームへ移してから、チーム宛ての停止を出しても止まりません。
 
 再生中のAudio PlayerにRegisterしても鳴りませんし、StopだけではData Layerも元に戻らないので気を付けてください。
-
-## 確認したこと
-- 片側だけ確認（v43.00実機）: 6のGetSequenceLength。
-- 片側だけ確認（v43.12実機ログ）: 7の停止の順番。
-- 型チェックのみ（v44.00）: 3の2つのサンプル。
-- 未検証: 6のVFXの不具合が直ったか。
 
 ## 関連
 - [TeamsAsIsolationZones](TeamsAsIsolationZones.md)

@@ -1,7 +1,7 @@
 # health_pool_tag
 
 > Summary: Pool identity: define one subclass per pool type and set an instance as the pool's Tag. Conditional matching and result entries reference pools by it.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

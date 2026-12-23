@@ -1,7 +1,7 @@
 # button_slot
 
 > Summary: Slot for button widget.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -29,4 +29,4 @@ button_slot<native><public> := struct:
 | `Padding` | `Padding<native><public>:margin = external {}` | Empty distance in pixels that surrounds the widget inside the slot. Assumes 1080p resolution. |
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; 2 ways, reading the values and the screen): the alignment of `button_slot{Widget := W}` is `Center` / `Center`, and `Padding` is all 0. On screen too, an 80x40 inside a 400x200 button appeared centered both ways.
+- v44.00: the alignment of `button_slot{Widget := W}` is `Center` / `Center`, and `Padding` is all 0. On screen too, an 80x40 inside a 400x200 button appeared centered both ways.

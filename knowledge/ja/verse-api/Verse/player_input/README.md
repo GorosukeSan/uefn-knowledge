@@ -1,7 +1,7 @@
 # player_input
 
 > 要約: プレイヤーごとの入力マネージャー。`GetPlayerInput` で取得し、好みの入力方法 `PreferredInputMethod` や使える入力デバイス `AvailableInputDevices` を扱える。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse

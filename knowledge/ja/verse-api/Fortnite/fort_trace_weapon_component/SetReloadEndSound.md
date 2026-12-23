@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetReloadEndSound
 
 > 要約: リロード終了時に鳴らす`sound_wave`の配列を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ SetReloadEndSound<native><public>(Val:[]sound_wave):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetReloadEndSound(array{}) → ReloadEndSound.Length を読み返す → 戻す（シーンの外 / 中）` → `offScene: defaultLen=1 setEmptyLen=0 restoredLen=1 inScene: defaultLen=1 setEmptyLen=0 restoredLen=1 `
+- v44.00: `SetReloadEndSound(array{}) → ReloadEndSound.Length を読み返す → 戻す（シーンの外 / 中）` → `offScene: defaultLen=1 setEmptyLen=0 restoredLen=1 inScene: defaultLen=1 setEmptyLen=0 restoredLen=1 `
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # spatial_sense_detector
 
 > Summary: Paired with a `spatial_sense_emitter`, implement this interface on a `component` to mark it as a sense detector. Detects from a point at the entity's transform. A `mesh_component` can be added to the entity to define a detection volume. A detector detects a sense when either an emitter is inside a detector's volume or a detector is inside an emitter's volume. On detection, `OnSpatialChange` is invoked.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

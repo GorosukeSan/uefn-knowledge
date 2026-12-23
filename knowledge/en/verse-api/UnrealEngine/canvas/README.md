@@ -1,7 +1,7 @@
 # canvas
 
 > Summary: Canvas is a container widget that allows for arbitrary positioning of widgets in the canvas' slots.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse

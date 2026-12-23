@@ -1,7 +1,7 @@
 # switch_device.GetInteractionTime
 
 > Summary: Returns the *Interaction Time* required to activate this device (in seconds).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetInteractionTime<public>()<transacts>:float = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetInteractionTime as placed` → `0.000000`
+- v44.00: `GetInteractionTime as placed` → `0.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

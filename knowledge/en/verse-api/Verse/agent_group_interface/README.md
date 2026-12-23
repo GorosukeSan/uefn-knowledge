@@ -1,7 +1,7 @@
 # agent_group_interface
 
 > Summary: Interface that defines a class as providing an agent group.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/AgentGroup`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/AgentGroup`
 
 ## Declaration
 ```verse

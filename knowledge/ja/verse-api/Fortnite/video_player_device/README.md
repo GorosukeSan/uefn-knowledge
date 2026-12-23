@@ -1,7 +1,7 @@
 # video_player_device
 
 > 要約: 厳選された動画をゲーム内スクリーンやプレイヤーの HUD に表示するデバイス。`StreamStartedEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -75,6 +75,3 @@ video_player_device<public> := class<concrete><final>(creative_device_base):
 | [Seek](Seek.md) | Seeks to the *Triggered Seek Time*. Caution: The stream will pause while the video buffers when seeking. |
 | [TakeControl](TakeControl.md) | Stops the currently playing stream and starts the custom stream with the audio only playing from this device. *Stream Pr |
 | [ReleaseControl](ReleaseControl.md) | If any streaming device has forced control of the stream, this will release it and play the highest priority stream in l |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

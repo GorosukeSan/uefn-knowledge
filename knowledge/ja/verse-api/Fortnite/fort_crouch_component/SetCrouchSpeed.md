@@ -1,8 +1,7 @@
 # fort_crouch_component.SetCrouchSpeed
 
 > 要約: しゃがみ移動の速度を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse

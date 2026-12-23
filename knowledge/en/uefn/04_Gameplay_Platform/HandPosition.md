@@ -1,7 +1,7 @@
 # Getting a player's hand position in Verse
 
 > Summary: Whether the animated hand position can be read, and what to use instead.
-> Applies to: UEFN v44.00 | Confidence: Verified (v44.00; the sample is an approximation and type-checked only)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 You want to put something at the player's hand as it animates. As of v44.00 no way to read that position from Verse was found.
@@ -98,13 +98,7 @@ The view is often a better reference than the hand for aiming.
 ## Anti-patterns
 - Trusting the item position right after equip. Once, on the first equip of a session, it was 100 cm straight above the character. Wait a little and reject values that look unattached.
 - Reading `GetGlobalViewTransform` immediately after a teleport: the first read returned the old position.
-- Assuming the offset holds for every version or item. It was measured with `held_item_template` on v44.00.
-
-## What was checked
-- Type-checked (v44.10): the sample code.
-- Verified in game (v44.00): the offset stays constant while idle and across pose changes; crouching changes the height offset.
-- Checked one way only (v44.00): the value (-40, -1, 8) cm itself.
-- Unverified: the sample at runtime, values during emotes or while playing an animation asset.
+- Assuming the offset holds for every version or item. It was measured with `held_item_template` on v44.00, so measure again for other items.
 
 ## Related
 - [MeshPartHandle](../02_SceneGraphDesign/MeshPartHandle.md)

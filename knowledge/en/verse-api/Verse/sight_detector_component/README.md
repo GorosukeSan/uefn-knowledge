@@ -1,7 +1,7 @@
 # sight_detector_component
 
 > Summary: Marks an entity as something that can see. HalfAngle, Range, and NearClipRadius together define the sight cone, aligned along the entity's Forward axis.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

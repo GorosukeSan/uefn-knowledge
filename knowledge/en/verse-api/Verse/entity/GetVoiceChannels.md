@@ -1,7 +1,7 @@
 # entity.GetVoiceChannels
 
 > Summary: Returns the `voice_channel`s registered on the simulation this `entity` belongs to
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.GetVoiceChannels(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Number of voice and text channels for the player and the simulation entity` → `voice=1 text=0 sim=1`
+- v44.00: `Number of voice and text channels for the player and the simulation entity` → `voice=1 text=0 sim=1`
 
 ## Specification
 - UEFN editor record: calling with either the player or the simulation entity gives the same count (`voice=1 sim=1`). It is per simulation; calling with the player entity looks at the same simulation.

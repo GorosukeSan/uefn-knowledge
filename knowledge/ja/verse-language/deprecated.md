@@ -1,7 +1,7 @@
 # @deprecated
 
 > 要約: ビルドは通るのに警告V2009が出る、というときの原因の`@deprecated`と、移行先の調べ方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## digestに出てくる形
 ```verse
@@ -40,12 +40,9 @@ Messageは任意です。ただし、廃止する版（DiscontinuedAtFNVersion�
 
 ## 付いている場所
 
-class、struct、データ、関数、enumとその要素、interface、属性、型エイリアス、モジュールに付いています。
+付けられる定義は、class、struct、データ、関数、enumとその要素、interface、属性、型エイリアス、モジュールです。
 
-また、非推奨の指定をoverrideで変えるとV3706になります。
-
-## 確認したこと
-- ソースで確認: 付いている定義の種類、廃止する版が指定されたものの扱い、overrideで指定を変えるとV3706になること。
+また、コンパイラーのソースでは、非推奨の指定をoverrideで変えるとV3706を出す作りになっています。
 
 ## 関連
 [experimental](experimental.md) ／ [available](available.md) ／ [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

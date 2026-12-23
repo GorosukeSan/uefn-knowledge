@@ -1,7 +1,7 @@
 # NaN (not-a-number float)
 
 > Summary: Verse folds all NaNs into one value, and `NaN = NaN` succeeds (the opposite of IEEE). `<` and `>` fail. `Max` / `Min` / `Clamp` return NaN. Test with `X = NaN`.
-> Applies to: UEFN v44.00 | Confidence: Verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 - `NaN` and `-NaN` are float values. `0.0 / 0.0`, `Inf - Inf`, `Inf * 0.0` and `Sqrt(-1.0)` also produce NaN (without failing).
@@ -21,7 +21,7 @@
 | `map{NaN => 1}[0.0/0.0]` | found |
 
 ## Observed behaviour
-The comparisons, printing, functions such as `Max`, failing conversions and map keys above gave the same results in a UEFN live session (v44.00, VerseVM) (Verified).
+The comparisons, printing, functions such as `Max`, failing conversions and map keys above are the results of a UEFN live session (v44.00, VerseVM).
 
 ## Samples
 (type-checked, v44.00)

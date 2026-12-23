@@ -1,7 +1,7 @@
 # spatial_sense_emitter
 
 > 要約: `spatial_sense_detector` と対で、コンポーネントに実装して空間的な感覚の発信源であることを示すインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

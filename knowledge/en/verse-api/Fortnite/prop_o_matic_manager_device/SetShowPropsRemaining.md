@@ -1,7 +1,7 @@
 # prop_o_matic_manager_device.SetShowPropsRemaining
 
 > Summary: Toggle showing the props remaining on the UI.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ SetShowPropsRemaining<public>(On:logic):void = external {}
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

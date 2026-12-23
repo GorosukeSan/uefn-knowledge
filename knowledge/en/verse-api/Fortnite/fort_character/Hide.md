@@ -1,7 +1,7 @@
 # fort_character.Hide
 
 > Summary: Sets this `fort_character` visibility to invisible.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Hide<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Hide → Show` → `no error`
+- v43.12: `Hide → Show` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example
@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 
-# キャラクターを隠す / 見せる（当たり判定などへの影響は 未検証）。
+# キャラクターを隠す / 見せる。
 hide_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -1,7 +1,7 @@
 # rational (the result of integer division)
 
 > Summary: `int / int` yields a rational and fails on division by zero. All you can do with it is `=` / `<>` and turn it back into int with `Floor` / `Ceil`. There is no arithmetic and no ordering.
-> Applies to: UEFN v44.10 | Confidence: Verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 | Code | Result |
@@ -36,7 +36,7 @@ There is no `<`, and you cannot define `operator'<'` yourself.
 | `A/B` less than `C/D` | `A * D < C * B` (reverse if `B * D` is negative) |
 
 ## Observed behaviour
-Checked in a UEFN live session (v44.10) (Verified).
+The following hold in a UEFN live session (v44.10).
 - `4 / 2 = 2` and `1 / 2 = 2 / 4` succeed; `1 / 2 = 0.5` and `4 / 2 = 2.0` fail.
 - Round half up with `Floor((2 * A + B) / (2 * B))`: 5/2 → 3, -5/2 → -2.
 - `var R:rational = 2` accepts `1 / 3` later.

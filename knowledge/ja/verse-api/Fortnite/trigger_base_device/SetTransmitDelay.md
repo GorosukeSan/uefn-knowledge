@@ -1,7 +1,7 @@
 # trigger_base_device.SetTransmitDelay
 
 > 要約: トリガー後、他の外部デバイスにトリガーされたことを通知するまでに経過する必要のある時間（秒）を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetTransmitDelay<public>(Time:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、読み返しと、イベントが遅れて届く）: `GetResetDelay / GetTransmitDelay の既定 → SetTransmitDelay(0.5) → 読み返し → Trigger の 0.2 秒後と 0.8 秒後のイベント数 → 0 に戻す` → `resetDefault=0.000000 transmitDefault=0.000000 set0.5=0.500000 eventsAt0.2=0 eventsAt0.8=1`
+- v44.00: `GetResetDelay / GetTransmitDelay の既定 → SetTransmitDelay(0.5) → 読み返し → Trigger の 0.2 秒後と 0.8 秒後のイベント数 → 0 に戻す` → `resetDefault=0.000000 transmitDefault=0.000000 set0.5=0.500000 eventsAt0.2=0 eventsAt0.8=1`
 <!-- CHK:BEGIN -->
 
 ## 例

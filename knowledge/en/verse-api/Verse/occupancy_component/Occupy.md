@@ -1,7 +1,7 @@
 # occupancy_component.Occupy
 
 > Summary: Occupies this with NewOccupant. Fails if this this component is disabled, already occupied.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Occupy<final><public>(NewOccupant:entity)<transacts><decides>:void = external {}
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Occupy by X → Occupy by Y (second time) → Occupy by its own entity` → `now[en=t can=t occupant=some] occ1=ok after[en=t can=t occupant=some] occ2=fail self=fail`
+- v44.00: `Occupy by X → Occupy by Y (second time) → Occupy by its own entity` → `now[en=t can=t occupant=some] occ1=ok after[en=t can=t occupant=some] occ2=fail self=fail`
 
 ## Specification
 - In the editor: `OccupiedEvent` once with `Occupy`, and the other component is itself.

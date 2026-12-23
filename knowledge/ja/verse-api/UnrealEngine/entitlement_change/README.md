@@ -1,7 +1,7 @@
 # entitlement_change
 
 > 要約: 数量が変化したエンタイトルメントを表すパラメトリッククラス。対象 `Entitlement`、数量 `Quantity`、変化量 `Change` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

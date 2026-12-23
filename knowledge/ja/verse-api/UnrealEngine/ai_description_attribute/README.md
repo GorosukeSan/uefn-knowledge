@@ -1,7 +1,7 @@
 # ai_description_attribute
 
 > 要約: 説明文 `Description` を持つ、AI 向けの説明用アトリビュート（`attribute` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

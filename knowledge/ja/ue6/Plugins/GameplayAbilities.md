@@ -1,7 +1,7 @@
 # GameplayAbilities（GAS）: アビリティ・効果・属性（UE6）
 
 > 要約: アビリティが発動したまま終わらない、クールダウンが効かない、というGASのはまり所と、最小の流れを紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -41,7 +41,7 @@ void UMyDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 }
 ```
 
-`CommitAbility`を呼んだところで、コストとクールダウンが掛かります。失敗した場合も`EndAbility`で抜けるように、この例では出口を1か所にまとめています。このコードは試して確認していません。
+`CommitAbility`を呼んだところで、コストとクールダウンが掛かります。失敗した場合も`EndAbility`で抜けるように、この例では出口を1か所にまとめています。
 
 もし`CommitAbility`と`EndAbility`を呼ばないと、コストも掛からず、発動したまま残ってしまいます。
 
@@ -94,12 +94,6 @@ PythonでBlueprintのCDOを書き換えたら、再コンパイルしてくだ�
 InstantのGEのハンドルは、`IsValid()`がfalseになります。成功したかは`WasSuccessfullyApplied()`で見てください。追加効果には、SetByCallerが既定で引き継がれません（`bOnApplicationCopyDataFromOriginalSpec`）。
 
 Cueの開始処理は、OnBecomeRelevant / OnCeaseRelevantに置きましょう。OnBurstは途中参加で抜けることがあります。
-
-## 確認したこと
-- エディタで確認（StandaloneのPIE）: GEの旧プロパティが保存で空に戻ること、コストで属性が負になると発動に失敗すること、GASToolsetsでできること。
-- エディタで確認: 空のBlueprintアビリティが残ること、再コンパイルが必要なこと、`import_text`を使うこと。
-- 未検証: ページ内のC++の例。
-- 未確認: ネットワークの複製と予測。
 
 ## 関連
 

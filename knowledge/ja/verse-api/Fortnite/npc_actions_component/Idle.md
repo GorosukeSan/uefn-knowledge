@@ -1,7 +1,7 @@
 # npc_actions_component.Idle
 
 > 要約: 指定した時間（`?Duration`）だけ何もせず待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # uncommon_rarity
 
 > 要約: アンコモン（common_rarity の子）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ uncommon_rarity<public> := class<allocates>(common_rarity):
 | `Color` | `Color<override>:color = external {}` |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `uncommon_rarity の Color と common_rarity へのキャスト` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
+- v44.00: `uncommon_rarity の Color と common_rarity へのキャスト` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
 
 ## 例
 ```verse

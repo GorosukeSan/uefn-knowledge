@@ -1,7 +1,7 @@
 # camera_projection_mode
 
 > 要約: カメラの投影方法（Perspective / Orthographic）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -20,5 +20,5 @@ camera_projection_mode<native><public> := enum<open>:
 - `<native><public>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `camera_state の ProjectionMode（指定したとき / 既定）` → `set=Orthographic default=Perspective`
-- 片側だけ確認（v44.00 実機）: `Orthographic の camera_state を基底 modifier に通して ProjectionMode と幅` → `ortho=Orthographic width=300.000000 equalPersp=f`
+- v44.00: `camera_state の ProjectionMode（指定したとき / 既定）` → `set=Orthographic default=Perspective`
+- v44.00: `Orthographic の camera_state を基底 modifier に通して ProjectionMode と幅` → `ortho=Orthographic width=300.000000 equalPersp=f`

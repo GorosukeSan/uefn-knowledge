@@ -1,7 +1,7 @@
 # ai_action_error_type
 
 > 要約: AI アクションが失敗した結果の種類を表す列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

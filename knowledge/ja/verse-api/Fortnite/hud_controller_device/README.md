@@ -1,7 +1,7 @@
 # hud_controller_device
 
 > 要約: プレイヤーまたはチームに対して、HUD の一部を表示・非表示にするデバイス。`hud_message_device` などと併用する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -35,6 +35,3 @@ hud_controller_device<public> := class<concrete><final>(creative_device_base):
 | [UpdateAffectedTeam](UpdateAffectedTeam.md) | Sets the *Affected Team* option to `Agent`'s team. |
 | [ResetAffectedClass](ResetAffectedClass.md) | Resets the *Affected Class* option to its starting value. |
 | [ResetAffectedTeam](ResetAffectedTeam.md) | Resets the *Affected Team* option to its starting value. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # ai_session.Prompt
 
 > 要約: persona の AI セッションに問いかけ、答えを指定した型で受け取る。失敗は ai_error（timeout / throttled / moderated / character_limit）で返る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Prompt<native><public>((local:)Prompt:message, response_type:type)<suspends>:res
 - `@available {MinUploadedAtFNVersion := 4100}`（v41.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: 答えの型に `string` を渡して呼ぶと、その場で回復できない実行時エラーになり、セッションの Verse がすべて止まった。メッセージは `ErrRuntime_Internal: An internal runtime error occurred. (Structured data request failed - Disallowed type.)`（`RegisterAction` で普通の class を渡したときと同じ）。型チェックは通る。
+- v43.12: 答えの型に `string` を渡して呼ぶと、その場で回復できない実行時エラーになり、セッションの Verse がすべて止まった。メッセージは `ErrRuntime_Internal: An internal runtime error occurred. (Structured data request failed - Disallowed type.)`（`RegisterAction` で普通の class を渡したときと同じ）。型チェックは通る。
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # npc_sidekick_component
 
 > 要約: NPC のサイドキックの機能を管理するコンポーネント。`sidekick_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

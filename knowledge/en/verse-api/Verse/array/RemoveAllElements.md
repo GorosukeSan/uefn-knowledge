@@ -1,7 +1,7 @@
 # array.RemoveAllElements
 
 > Summary: Makes an `array` by removing all elements that equal `ElementToRemove` from `Input`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - Extension function: call `X.RemoveAllElements(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveAllElements(20) / (99)` → `20=[10,30] 99=[10,20,30,20]`
+- v44.00: `RemoveAllElements(20) / (99)` → `20=[10,30] 99=[10,20,30,20]`
 
 ## Example
 ```verse

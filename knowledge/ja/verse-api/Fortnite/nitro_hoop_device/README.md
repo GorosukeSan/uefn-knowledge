@@ -1,7 +1,7 @@
 # nitro_hoop_device
 
 > 要約: プレイヤーや乗り物を加速させ、ニトロを与える炎のフープを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -80,6 +80,3 @@ nitro_hoop_device<public> := class<concrete><final>(creative_device_base):
 | [SetDefaultCooldownDuration](SetDefaultCooldownDuration.md) | Set the default duration of the cooldown state to `Seconds`. * `Seconds` is clamped between `1.0` and `60.0`. |
 | [GetCooldownDelay](GetCooldownDelay.md) | Return the duration of the cooldown delay in seconds. This is the delay between triggering a cooldown and entering the c |
 | [SetCooldownDelay](SetCooldownDelay.md) | Set the duration of the cooldown delay to `Seconds`. This is the delay between triggering a cooldown and entering the co |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

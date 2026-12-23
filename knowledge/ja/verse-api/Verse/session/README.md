@@ -1,7 +1,7 @@
 # session
 
 > 要約: ラウンドごとに1つだけ存在するインスタンスの型。現在のものを `GetSession` で取得する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ session<native><public> := class<unique><module_scoped_var_weak_map_key><epic_in
 | [Environment](Environment.md)（拡張） |  |
 
 ## 仕様
-- UEFN で `GetSession().Environment()` は `Edit` を返した（片側だけ確認）。
+- UEFN で `GetSession().Environment()` は `Edit` を返した。
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

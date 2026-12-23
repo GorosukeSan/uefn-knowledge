@@ -1,7 +1,7 @@
 # camera_mode_blend
 
 > Summary: Configurable blend between two camera modes.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,4 +13,4 @@ camera_mode_blend<native><public> := class<concrete>:
 - `@available {MinUploadedAtFNVersion := 4110}` (usable in projects uploaded with v41.10 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Create each camera_mode_blend and tell the kind by casting` → `base=base pop=pop linear=linear smooth=smoothstep smoother=smootherstep orbit=orbit`
+- v44.00: `Create each camera_mode_blend and tell the kind by casting` → `base=base pop=pop linear=linear smooth=smoothstep smoother=smootherstep orbit=orbit`

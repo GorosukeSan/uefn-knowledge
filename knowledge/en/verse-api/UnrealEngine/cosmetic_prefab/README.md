@@ -1,7 +1,7 @@
 # cosmetic_prefab
 
 > Summary: The entity prefab for a cosmetic. Its icon_component and description_component provide the cosmetic's icon, name and descriptions.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Characters/Cosmetics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## Declaration
 ```verse
@@ -26,6 +26,3 @@ cosmetic_prefab<native><public> := class<concrete>(entity):
 | `CosmeticComponent` | `CosmeticComponent<native><public>:cosmetic_component = external {}` | Marks the entity as a cosmetic. |
 | `IconComponent` | `IconComponent<native><public>:icon_component = external {}` | Provides the icon representing this cosmetic. |
 | `DescriptionComponent` | `DescriptionComponent<native><public>:description_component = external {}` | Provides the name and descriptions of this cosmetic. |
-
-## Behavior in the editor
-(Unverified)

@@ -1,7 +1,7 @@
 # Turning markers and pending decisions into a review UI with a VS Code extension (design)
 
 > Summary: a design for listing, diffing and approving or rejecting AI "unverified" markers and pending decisions in a VS Code extension, with human changes in the same review queue. State lives in the code so the process works without the extension.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design proposal; check in your environment before building)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - As markers grow, grep alone makes tracking open IDs and reviewing per-block diffs tedious.

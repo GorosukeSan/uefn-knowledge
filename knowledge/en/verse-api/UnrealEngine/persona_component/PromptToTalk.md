@@ -1,7 +1,7 @@
 # persona_component.PromptToTalk
 
 > Summary: Prompts the session with instructions and speaks the result to the channel parameter. Fails if the interrupt rule prevents the prompt being submitted or the persona isn't in a channel.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse

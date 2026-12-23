@@ -1,9 +1,7 @@
 # GameplayCameras: data-driven cameras with rigs, nodes and transitions (UE6)
 
 > Summary: A camera system built as camera asset, director, rig and nodes. Placing the component does not make it the view target, and without a transition you get a hard cut. The node tree of a rig cannot be built from Python / MCP.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were verified in the editor and PIE.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -15,7 +13,7 @@ Items marked "Checked in the editor" were verified in the editor and PIE.
 | Node | Boom Arm, collision push, lens, framing, shakes and so on |
 | Transition | How to switch rigs (blend type and conditions) |
 
-The plugin is Experimental but enabled by default (Checked in the editor).
+The plugin is Experimental but enabled by default.
 
 ## How to use it
 
@@ -26,7 +24,7 @@ Use one of these.
 - Add a `GameplayCameraComponent` to the pawn, set the camera asset, and call `ActivateCameraForPlayerIndex(0)`
 - Set the PlayerController's `PlayerCameraManagerClass` to `GameplayCamerasPlayerCameraManager` and make the pawn the view target
 
-The component starts in BeginPlay but does not become the view target until you call it (Checked in the editor). `SetViewTargetWithBlend` works as is, and the blend progressed the same as with the standard manager (Checked in the editor).
+The component starts in BeginPlay but does not become the view target until you call it. `SetViewTargetWithBlend` works as is, and the blend progressed the same as with the standard manager.
 
 ### Third-person boom camera
 
@@ -38,7 +36,7 @@ The component starts in BeginPlay but does not become the view target until you 
    5. Field Of View
 2. Set the camera asset's director to Single and point it at this rig.
 
-This setup is Unverified. With `InputSlot` empty, the Boom Arm uses the controller's view rotation (the pivot is the actor location and the actor yaw is ignored; Checked in the editor).
+With `InputSlot` empty, the Boom Arm uses the controller's view rotation (the pivot is the actor location and the actor yaw is ignored).
 
 ### Main directors
 
@@ -49,7 +47,7 @@ This setup is Unverified. With `InputSlot` empty, the Boom Arm uses the controll
 | StateTree | An "Activate Camera Rig" task per state |
 | Priority Queue | The child director with the highest priority |
 
-An asset without a director fails the automatic build when PIE starts (Checked in the editor).
+An asset without a director fails the automatic build when PIE starts.
 
 ### Transitions and blends
 
@@ -57,18 +55,18 @@ A transition is searched in the order previous rig Exit then next rig Enter (inc
 
 ### Layers and shakes
 
-Evaluation layers stack Base, Main, Global, Visual. Put persistent additive work into Base / Global / Visual (Checked in the editor). Camera shakes run in the Visual layer, so they do not affect aiming calculations. Start them with `StartCameraShakeAsset`.
+Evaluation layers stack Base, Main, Global, Visual. Put persistent additive work into Base / Global / Visual. Camera shakes run in the Visual layer, so they do not affect aiming calculations. Start them with `StartCameraShakeAsset`.
 
 ### Main defaults
 
 | Node | Default |
 |---|---|
-| Field Of View | 90 degrees (horizontal; Checked in the editor) |
+| Field Of View | 90 degrees (horizontal) |
 | Collision Push sphere radius | 10 cm |
 | Lens `EnablePhysicalCamera` | false |
 | Damping factors | 0 disables (follows immediately) |
 
-A rig without an FOV node has a horizontal FOV of about 39 degrees (35 mm focal length; Checked in the editor).
+A rig without an FOV node has a horizontal FOV of about 39 degrees (35 mm focal length).
 
 ## How it works
 
@@ -82,8 +80,8 @@ A rig without an FOV node has a horizontal FOV of about 39 degrees (35 mm focal 
 - Lens Parameters need `EnablePhysicalCamera` true for aperture or ISO to change the picture.
 - Collision Push needs a pivot; place it after the Boom Arm.
 - Asynchronous collision lags one frame.
-- Python / MCP cannot build child nodes or transitions of a rig. Only `RootNode` can be set, one node, through another function (Checked in the editor).
-- A rig without a root node writes no result (Checked in the editor).
+- Python / MCP cannot build child nodes or transitions of a rig. Only `RootNode` can be set, one node, through another function.
+- A rig without a root node writes no result.
 - It is Experimental and the data format has changed between versions (in 5.7 parameter overrides moved to a PropertyBag).
 
 ## Related

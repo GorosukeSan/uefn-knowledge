@@ -1,7 +1,7 @@
 # epic_internal
 
 > Summary: `<epic_internal>` is the access specifier reserved for Epic's own code. You cannot write it; when a digest shows it, that operation is not available to you.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

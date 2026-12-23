@@ -1,7 +1,7 @@
 # Spawn entities in a grid
 
 > Summary: A sample for placing many copies of the same thing in rows and columns, such as floor tiles or targets.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -186,11 +186,9 @@ The count multiplies: 20 by 20 is 400 entities, so start small and check the cos
 
 Remove the old holder before rebuilding, which is why `Build` calls `Clear` first. A `Spacing` smaller than the mesh makes cells overlap.
 
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: the look in UEFN, the cube size, and the cost of many entities.
+`CellPrefab` can also be a prefab with child entities. In v44.10 sessions, the children lined up correctly with their parents even when built from `OnBeginSimulation`. In v43.00, children stayed behind when the prefab was moved inside `OnBeginSimulation` ([OnBeginSimulation](../../verse-api/Verse/component/OnBeginSimulation.md)).
 
-If `CellPrefab` is a prefab with child entities, the children may stay behind when it is moved inside `OnBeginSimulation` ([OnBeginSimulation](../../verse-api/Verse/component/OnBeginSimulation.md)). If everything piles up in one spot, move the first `Build` after a `Sleep(0.0)` in `OnSimulate`.
-
-`PrefabType{}` passes the type check, but the editor build has not been tried. If V3545 appears, see step 6 of [Class and type design](../01_VerseLanguage/ClassAndTypeDesign.md).
+Keep `CellPrefab` in a class field, as this sample does. Writing `T{}` on a type received as a function parameter gives V3545 in the v43.00 editor build (step 6 of [Class and type design](../01_VerseLanguage/ClassAndTypeDesign.md)).
 
 ## Related
 - [RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

@@ -1,7 +1,7 @@
 # Verse.Lerp
 
 > 要約: From から To へ Parameter で線形補間する。Parameter が 0〜1 の外でも外挿する（`Lerp(0, 10, 2) = 20`、`Lerp(0, 10, -0.5) = -5`）。式は `From*(1 - Parameter) + To*Parameter` で、Parameter が 0 / 1 のとき From / To がちょうど返る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ Lerp<native><public>(From:float, To:float, Parameter:float)<reads><predicts>:flo
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Lerp(0,10,0.25), Lerp(0,10,1.5)` → `2.500000 out=15.000000`
+- v44.00: `Lerp(0,10,0.25), Lerp(0,10,1.5)` → `2.500000 out=15.000000`
 
 ## 仕様
 - `From + (To - From) * Parameter` の形と違い、`To - From` を作らないので、`Lerp(1.0e308, -1.0e308, 0.5)` でもあふれずに 0 になる。

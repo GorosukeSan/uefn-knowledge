@@ -1,7 +1,7 @@
 # Map.RemoveMapLayer
 
 > Summary: Removes a `map_layer` from the simulation entity. Returns an error if the layer is not registered.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -16,9 +16,9 @@
 - Extension function: call `X.RemoveMapLayer(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetMapLayers and IsActiveFor when the entity with the layer is RemoveFromParent-ed (leaves the world)` → `inWorld n=1 act=1 | afterRemoveFromParent n=0 act=1`
-- Verified (v44.00, in the editor; return value and the number of GetMapLayers): succeeds for a registered layer, errors after removal and for an unregistered layer.
-- Verified (v44.00, in the editor; return value and IsActiveFor): it could be removed even from an entity different from the one used to register.
+- v44.00: `GetMapLayers and IsActiveFor when the entity with the layer is RemoveFromParent-ed (leaves the world)` → `inWorld n=1 act=1 | afterRemoveFromParent n=0 act=1`
+- v44.00: succeeds for a registered layer, errors after removal and for an unregistered layer.
+- v44.00: it could be removed even from an entity different from the one used to register.
 
 ## Example
 ```verse

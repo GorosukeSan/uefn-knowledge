@@ -1,7 +1,7 @@
 # comparable
 
 > Summary: `comparable` is the collective type of values that can be compared with `=` and `<>`. It is required for map keys and search arguments.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -20,7 +20,7 @@ G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 - Overloads on comparable and a unique class are ambiguous ([overload rules](../uefn/01_VerseLanguage/OverloadRules.md)).
 
 ## Observed behaviour
-- `Verified` (v44.10): `1/2 = 0.5`, `option{1} = 1` and `true = 1` compile and always fail.
+- v44.10: `1/2 = 0.5`, `option{1} = 1` and `true = 1` compile and always fail.
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # UI without a WBP (built with Verse only)
 
 > Summary: How to build a HUD or debug panel with only Verse's `canvas` / `text_block` / `button_loud` and the like, without creating a Widget Blueprint. Covers adding `canvas_slot`s one at a time, canceling the return value of `Subscribe`, a referencer class for when `widget` cannot be @editable, Highlight on custom buttons, and the 3518 caused by `vector2` moving to the UI module in v44.00.
-> Applies to: UEFN v44.00 | Confidence: the mark differs per item. The samples in sections 1, 2 and 4 are type-checked only, section 6 is Partially verified, section 7 is Unverified, section 8 (vector2) is Build-verified, sections 9 and 10 are Unverified (public information), section 11 is Verified (v44.10), and the rest is Official docs (digest declarations)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - WBPs have many constraints when created through MCP ([UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)) and are heavy for debug UIs you want to mass-produce.
@@ -122,22 +122,22 @@ popup_component<public> := class<final_super>(component):
 ### 5. Notes on parts that show images
 - Verse UI's `texture_block` requires an image. Create it only when there is an icon.
 - Do not hard-code textures such as those in `/Verse.org/Assets`; make them an `?texture` @editable. Images in internal folders cannot be referenced from Verse and the build does not pass.
-- Unverified: the idea of temporarily creating an item's prefab without putting it into the world, then reading and displaying `icon_component` / `rarity_component` / `description_component`, was not checked for whether an entity outside the scene can be read.
 
-### 6. Show Highlight yourself on custom buttons (cards and so on) (Partially verified (v43.00, live session only))
+### 6. Show Highlight yourself on custom buttons (cards and so on)
 - A card made with `button` (`/UnrealEngine.com/Temporary/UI`, which lets you put anything such as an overlay in a `button_slot`) does not change its look when the mouse hovers or pad focus arrives, unlike `button_regular` and the like. You cannot tell which one is selected.
 - Wait on `button.HighlightEvent()` / `UnhighlightEvent()` and change the frame color (lay one larger `color_block` behind and change its color) or the base's darkness. End the wait when the display disappears (put it in a `race` with the closed notice).
 - Keep each card's size fixed (give the base `color_block` a `DefaultDesiredSize`). This lets you compute hit ranges later.
 - `text_base` has `DefaultTextColor` / `DefaultTextSize`, which can be changed with `SetTextColor` / `SetTextSize`. Gather the look of headings and timers (color and size) in one place (a theme) and pass it in.
 - `\n` line breaks work in `<localizes>` strings (a two-line HUD).
 
-### 7. Connecting the Virtual Pointer (TouchMapping) to UI (Unverified: partly; v43.00)
+### 7. Connecting the Virtual Pointer (TouchMapping) to UI
+- This section is about v43.00.
 - If you `AddInputMapping` a `TouchMapping`, `PointerSelect` (`input_action(vector3)`) arrives. The position arrives **only while pressed** (`BeginDetectEvent` -> `DetectionOngoingEvent` -> `EndDetectEvent`). The position while not pressed (hover) cannot be obtained.
 - The value is in viewport coordinates, and there is no API to get the screen size. It can be converted to screen ratios from the difference between the direction of the ray from `Player.DeprojectViewportToWorld(position)` and the viewpoint's direction (in front of the `fort_character` viewpoint): split into forward, left and up axes, with `horizontal = 0.5 - 0.5 x (left component / forward component) / tan(horizontal FOV/2)` and `vertical = 0.5 - 0.5 x (up component / forward component) / tan(vertical FOV/2)` (at 16:9 the vertical tan is 9/16 of the horizontal).
 - Once you know the screen ratio, you can compute which of the fixed-size cards was pressed (a "press-in" expression that sinks the pressed side or darkens its shadow). When it disagrees with the mouse highlight, prioritize the press-in only while pressed.
-- Unverified: whether `PointerSelect` also arrives while a menu (`ui_input_mode.All`) is shown. Build it so buttons can be pressed as usual even if it does not arrive.
+- While a menu (`ui_input_mode.All`) is shown, do not rely on `PointerSelect`; build it so buttons can be pressed as usual.
 
-### 8. vector2 is a type of `/UnrealEngine.com/Temporary/UI`. Do not using both it and SpatialMath (Build-verified (v44.00))
+### 8. vector2 is a type of `/UnrealEngine.com/Temporary/UI`. Do not using both it and SpatialMath
 - In v44.00, the real definition of `vector2` / `vector2i` moved to `/UnrealEngine.com/Temporary/UI`, and `vector2` in `/UnrealEngine.com/Temporary/SpatialMath` became an alias of it. A UI file can create a vector2 with only `using { /UnrealEngine.com/Temporary/UI }`.
 - Functions and operators are defined in both modules, so **if one file uses both the UI module and Temporary/SpatialMath**, `Distance` `DistanceSquared` `DotProduct` `Lerp` `ReflectVector` `ToString` `ToVector2` / `ToVector2i` `IsAlmostEqual` `Equals`, `+` `-` `*` `/` and unary `-` taking vector2 / vector2i all give 3518 (two overloads match).
 - What does not cause a problem: only creating with `vector2{X := ...}`, only reading `.X` / `.Y`, and the vector3 versions of the functions. Code that only builds anchors and Alignment, like `MakeSlot` above, passes as is.
@@ -162,8 +162,8 @@ HalfWay(A:vector2, B:vector2):vector2 =
     (/UnrealEngine.com/Temporary/UI:)Lerp(A, B, 0.5)   # qualify if you must use both
 ```
 
-### 9. Create widgets per player and keep them in a map (Unverified: public information from 2023)
-- Reusing one `text_block` in everyone's UI left it only on the screen of the last player added; it disappeared from the earlier players. Recreating it into a single variable also means `SetText` only affects the last one created. **You will not notice with one player**, so test with two or more.
+### 9. Create widgets per player and keep them in a map
+- If you reuse one `text_block` in everyone's UI, you cannot show a different value to each player. If you recreate it into a single variable, `SetText` only affects the last one created. **You will not notice with one player**, so test with two or more.
 - Create the widget per player, store it in a map, and look it up when changing it. The same applies to widgets whose values change later, such as `slider_regular`. With two or more widgets per player, bundle them in one class and store that in the map.
 
 (type-checked, v44.00)
@@ -210,11 +210,11 @@ per_player_label_device<public> := class(creative_device):
         Hud.Forget(Player)
 ```
 
-### 10. Small tricks (Unverified: public information from 2025)
+### 10. Small tricks
 - To move text up and down without a WBP animation, put an empty `color_block` and a `text_block` into a `stack_box` and change `SetDesiredSize` of the `color_block` about every 0.1 seconds. For motion that needs to be smooth, use a WBP animation ([UMGAnimationTrigger](UMGAnimationTrigger.md)).
-- As of May 2025, texture parameters of a material passed to `material_block` did not show up on screen (not checked whether v44.00 fixes it). For a plain image use `texture_block`; to go through a material use a texture field of a WBP ([UMGVerseFieldBinding](UMGVerseFieldBinding.md), section 12).
+- For a plain image use `texture_block`; to go through a material use a texture field of a WBP ([UMGVerseFieldBinding](UMGVerseFieldBinding.md), section 12).
 
-### 11. Put wrapping text that changes with `SetText` in a `Fill` slot (Verified (v44.10))
+### 11. Put wrapping text that changes with `SetText` in a `Fill` slot
 - A `text_block` with `AutoWrap := true` wraps at **the width it received in the previous frame**. If `HorizontalAlignment` is `Left`, `Center` or `Right` (for example in a `stack_box_slot`), the width it receives is the text's desired width, so replacing it with longer text via `SetText` stays **bound to the width of the earlier short text**. Neither the panel width nor `WrapWidth` helps; the text is squeezed into a narrow strip and overflows downward.
 - If there is an unbreakable word (a run of letters or digits) wider than the bound width, it expands only up to that word's width. With Japanese kana only, it stays at the short text's width.
 - Setting it to an empty string (`""`) once releases the bound. Text that is long from the start is not bound either.

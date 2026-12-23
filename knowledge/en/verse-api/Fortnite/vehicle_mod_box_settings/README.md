@@ -1,7 +1,7 @@
 # vehicle_mod_box_settings
 
 > Summary: Settings for vehicle mod boxes, used with vehicle_mod_box_spawner_device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

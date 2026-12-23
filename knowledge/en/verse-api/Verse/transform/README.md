@@ -1,7 +1,7 @@
 # transform
 
 > Summary: A combination of scale, rotation, and translation, applied in that order.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -49,8 +49,8 @@ transform<native><public> := struct<concrete><computes><predicts><uht_comparable
 - The entity's position is held in this type by `transform_component` of `/Verse.org/SceneGraph` and others.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of transform{} and ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
-- Partially verified (v44.00, in the editor): `Apply a transform with Translation F+100, Yaw 90, and Scale 2 to the point (F=1) (is the order scale → rotate → translate?)` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
+- v44.00: `Defaults of transform{} and ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
+- v44.00: `Apply a transform with Translation F+100, Yaw 90, and Scale 2 to the point (F=1) (is the order scale → rotate → translate?)` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
 
 ## Notes
 - `transform{}` is the "do nothing" transform (`V * transform{} = V`).

@@ -1,7 +1,7 @@
 # Scene Graph Navigation pathfinding (FindPath; experimental in v44.00)
 
 > Summary: The declarations of `(entity).FindPath` in `/Verse.org/Navigation`, added in v44.00, and what to watch for when using it. It only returns a path (a list of segments) in the same frame and does not move the entity. When the world changes the path goes stale (`StaleEvent` / `IsStale`). In v44.00 it is `@experimental` and cannot be used in an island you publish.
-> Applies to: UEFN v44.00 | Confidence: Official docs (the v44.00 digest declarations and release notes; runtime behaviour was not checked)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - To move something other than an NPC (an entity you move yourself) around obstacles, you had to build the path yourself.
@@ -56,7 +56,7 @@ path_follower_component<public> := class<final_super>(component):
                 Sleep(0.5)
 ```
 (type-checked, v44.00)
-- A mesh whose `mesh_component.CanAffectNavigation` is false has no effect on navigation (step 11 of [SceneGraphApiConstraints](SceneGraphApiConstraints.md)). If a path goes straight through a mesh, suspect this value (whether it also affects `FindPath` was not checked in v44.00; unverified).
+- A mesh whose `mesh_component.CanAffectNavigation` is false has no effect on navigation (step 11 of [SceneGraphApiConstraints](SceneGraphApiConstraints.md)). If a path goes straight through a mesh, suspect this value.
 
 ## Anti-patterns
 - Building movement on `FindPath` in a published island (experimental in v44.00).

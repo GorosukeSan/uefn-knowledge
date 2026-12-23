@@ -1,7 +1,7 @@
 # item_component.GetParentInventory
 
 > Summary: Returns the inventory_component this item currently resides in. Fails if it cannot find a valid parent inventory.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ GetParentInventory<native><final><public>()<decides><reads>:inventory_component
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetParentInventory before and after AddItem` → `before=none after=Inv`
-- Partially verified (v44.00, in the editor): `GetParentInventory after AddItem → RemoveItem, and the item's parent entity` → `inInv=Inv afterRemove=none parentEntity=none`
+- v44.00: `GetParentInventory before and after AddItem` → `before=none after=Inv`
+- v44.00: `GetParentInventory after AddItem → RemoveItem, and the item's parent entity` → `inInv=Inv afterRemove=none parentEntity=none`
 
 ## Example
 ```verse

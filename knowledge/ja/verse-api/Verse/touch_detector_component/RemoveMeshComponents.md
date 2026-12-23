@@ -1,7 +1,7 @@
 # touch_detector_component.RemoveMeshComponents（@experimental）
 
 > 要約: 衝突を拾う mesh_component を外す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception/touch_detector_component`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception/touch_detector_component`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ RemoveMeshComponents<public>(TargetMeshes:[]mesh_component)<transacts>:void = ex
 - 戻り値なし。含まれていない mesh を渡しても何も起きない。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `自分の cube の mesh を使っている detector から、その mesh を外す（2 回）` → `before=1 afterRemove=0 removeAgain=0`
+- v44.00: `自分の cube の mesh を使っている detector から、その mesh を外す（2 回）` → `before=1 afterRemove=0 removeAgain=0`
 
 ## 仕様
 - 戻り値は `void`。含まれていない mesh を渡してもエラーにならない（実機の `removeAgain=0`）。

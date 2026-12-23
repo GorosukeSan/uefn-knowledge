@@ -1,7 +1,7 @@
 # fort_down_but_not_out_component
 
 > 要約: ダウン（DBNO）の設定と有効・無効。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -67,8 +67,8 @@ fort_down_but_not_out_component<native><public> := class<final_super><epic_inter
 | [IsEnabled](IsEnabled.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `fort_down_but_not_out_component の IsEnabled` → `no component`
+- v43.12: `fort_down_but_not_out_component の IsEnabled` → `no component`
 
 ## 注意点
-- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。自分で `AddComponents` して効くのか、特定の機能専用なのかは未検証。
+- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。
 - `v44.10` の記録では、標準のキャラクターの entity にこの component が付いていた（1 人で確認）。

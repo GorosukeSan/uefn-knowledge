@@ -1,7 +1,7 @@
 # debug_draw.DrawText
 
 > 要約: 3D 空間の位置に文字を描く。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ DrawText<public>(Text:string, Position:(/UnrealEngine.com/Temporary/SpatialMath:
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `FontScale 2 の DrawText と空文字の DrawText` → `no error`
+- v44.00: `FontScale 2 の DrawText と空文字の DrawText` → `no error`
 
 ## 例
 ```verse

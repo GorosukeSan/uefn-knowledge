@@ -1,7 +1,7 @@
 # creative_prop.GetAnimationController
 
 > Summary: Returns an `animation_controller` used to animate `Prop`. Only a subset of `creative_prop` types can be animated, though this may change in the future. A few examples of props that cannot be animated yet are: * Walls attached to buildings * Treasure chests * Loot llamas
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@
 - Extension function: call `X.GetAnimationController(...)` on a value of `creative_prop`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetAnimationController[] of a placed wooden crate prop` → `ok`
+- v44.00: `GetAnimationController[] of a placed wooden crate prop` → `ok`
 <!-- CHK:BEGIN -->
 
 ## Notes

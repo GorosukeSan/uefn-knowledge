@@ -1,7 +1,7 @@
 # execution_listenable.Await
 
 > 要約: 次の TickEvents の段階まで待ち、DeltaTime を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Await<native><override>()<suspends>:float
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `OnSimulate で TickEvents.PrePhysics.Await() の戻り値` → `awaitDelta=0.033396`
+- v44.00: `OnSimulate で TickEvents.PrePhysics.Await() の戻り値` → `awaitDelta=0.033396`
 
 ## 仕様
 - 1 フレームだけ待ちたいときの手段として使える（`Sleep(0.0)` の代わり）。戻り値がそのまま DeltaTime（UEFN 実機: `awaitDelta=0.033396`）。

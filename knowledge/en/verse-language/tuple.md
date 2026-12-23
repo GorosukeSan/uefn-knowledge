@@ -1,7 +1,7 @@
 # tuple
 
 > Summary: A value type grouping a fixed number of possibly different types, like `(1, "a", 2.5)`. Take elements with `T(0)` (parentheses and an integer literal); the range is checked at compile time.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Goal | Code |
@@ -27,7 +27,7 @@
 - It can be a map key (not if it contains an array).
 
 ## Observed behaviour
-Checked in UEFN live sessions (v44.00, v44.10) (Verified): element access, assignment to an array, spreading into parameters.
+Element access, assignment to an array and spreading into parameters work in UEFN live sessions (v44.00, v44.10).
 
 ## Samples
 (type-checked, v44.00)

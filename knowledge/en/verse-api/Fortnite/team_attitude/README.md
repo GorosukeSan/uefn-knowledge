@@ -1,7 +1,7 @@
 # team_attitude
 
 > Summary: A generic set of team attitudes. Use this enum to model relationship behavior between your experience's agents/teams.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Teams`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Teams`
 
 ## Declaration
 ```verse

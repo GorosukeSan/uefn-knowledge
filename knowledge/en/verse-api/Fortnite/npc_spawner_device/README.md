@@ -1,7 +1,7 @@
 # npc_spawner_device
 
 > Summary: Used to spawn NPCs made with Character Definition asset.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -60,6 +60,3 @@ npc_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [DespawnAll](DespawnAll.md) | Despawns all characters. If set, `Instigator` will be considered as the eliminator of those characters. |
 | [SpawnAt](SpawnAt.md) | Spawn a NPC at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns the |
 | [GetAgents](GetAgents.md) | Get all agents created by this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

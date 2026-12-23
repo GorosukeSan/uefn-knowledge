@@ -1,7 +1,7 @@
 # conditional_button_device.IsHoldingItem
 
 > 要約: agent がキーアイテムのどれか（番号を渡すとその番号）を持っていれば成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ IsHoldingItem<public>(Agent:agent, KeyItemIndex:int)<transacts><decides>:void = 
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `IsHoldingItem[P] / IsHoldingItem[P, 0]（何も持たせていない）` → `any=false index0=false`
+- v44.00: `IsHoldingItem[P] / IsHoldingItem[P, 0]（何も持たせていない）` → `any=false index0=false`
 <!-- CHK:BEGIN -->
 
 ## 例

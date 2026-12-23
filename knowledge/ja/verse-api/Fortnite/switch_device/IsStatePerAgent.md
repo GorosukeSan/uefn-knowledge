@@ -1,7 +1,7 @@
 # switch_device.IsStatePerAgent
 
 > 要約: agent ごとに状態を持つ設定なら成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsStatePerAgent<public>()<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの IsStatePerAgent[]` → `false`
+- v44.00: `置いたままの IsStatePerAgent[]` → `false`
 <!-- CHK:BEGIN -->
 
 ## 例

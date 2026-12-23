@@ -1,7 +1,7 @@
 # Verse.Log
 
 > Summary: Returns the base `B` logarithm of `X`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ Log<public>(B:float, X:float)<reads><predicts>:float = external {}
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Log(10,1000), Log(2,8)` → `3.000000 3.000000`
-- Verified (v44.00, in the editor; agrees with the inverse function and the defining formula): `Compare Exp and Log with each other's inverse and Pow, and hyperbolic / trigonometric functions with their defining formulas` → `exp/pow=1 log(exp)=1 log2(8)=1 sinh=1 cosh=1 tanh=1 artanh=1 tan=1 arccos=1 arccosVsArcSin=1 sgn=1-101`
+- v44.00: `Log(10,1000), Log(2,8)` → `3.000000 3.000000`
+- v44.00: `Compare Exp and Log with each other's inverse and Pow, and hyperbolic / trigonometric functions with their defining formulas` → `exp/pow=1 log(exp)=1 log2(8)=1 sinh=1 cosh=1 tanh=1 artanh=1 tan=1 arccos=1 arccosVsArcSin=1 sgn=1-101`
 
 ## Specification
 ```verse

@@ -1,7 +1,7 @@
 # equip_item_result
 
 > 要約: アイテム装備の結果を表すクラス。対象の `Item` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

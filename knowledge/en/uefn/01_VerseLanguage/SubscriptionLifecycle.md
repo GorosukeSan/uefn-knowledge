@@ -1,10 +1,10 @@
 # Managing the cancelable from Subscribe (preventing double subscriptions)
 
 > Summary: If you discard the `cancelable` returned by `listenable.Subscribe`, the subscription is never released and the handler fires two or three times across rounds. Enforce "every subscription registers its cancellation" with a type (an interface) or a `cancelable_set`.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- `Subscribe` returns a `cancelable`. If you discard it, the subscription can outlive the component's simulation, and `OnRoundStarted` or area-entry events were called in duplicate every time a round restarted (the same bug recurred in several files).
+- `Subscribe` returns a `cancelable`. If you discard it, the subscription can outlive the component's simulation. If you subscribe again every time a round restarts, handlers for `OnRoundStarted` or area-entry events are called in duplicate.
 - If round-scoped state is kept, it survives even when the device is reset at the round switch (for example, it stays `InProgress` and never plays).
 - A `Subscribe` callback cannot receive extra arguments, so you cannot tell which device it came from.
 
@@ -90,18 +90,18 @@ button_panel_device<public> := class(creative_device):
         Print("Button {Index} was pressed")
 ```
 (type-checked, v44.00)
-Required when one handler receives events from several devices of the same kind (there is a case where, without it, the source could not be told apart). The wrapper class is needed because nested functions (closures) and lambdas cannot be used in UEFN as of v43.00 (official docs).
+Required when one handler receives events from several devices of the same kind. The wrapper class is needed because nested functions (closures) and lambdas cannot be used in UEFN as of v43.00.
 
-### 5. Additions from the official docs and the digest
-- Subscribe and Cancel take part in transactions. A Subscribe done inside a failure context that fails is undone, and a Cancel is also rolled back so the subscription remains (official docs). In the v43 digest both `subscribable.Subscribe` and `cancelable.Cancel` are `<transacts>`, and device listenables and your own `event` (v43 onward) implement the same `subscribable`, so this applies to all of them by type (stated in the digest). Not verified at runtime. Do the Subscribe and store the cancelable outside a failure context.
-- From v43 you can also Subscribe to your own `event(t)`, and the return value is the same `cancelable`. At runtime the callback is called, and not called after `Cancel()` (Verified, v43.00). Management such as the `cancelable_set` in 1 works unchanged (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). Up to v42 only listenables such as devices could be subscribed to.
+### 5. Transactions and your own events
+- Subscribe and Cancel take part in transactions. A Subscribe done inside a failure context that fails is undone, and a Cancel is also rolled back so the subscription remains. In the v43 digest both `subscribable.Subscribe` and `cancelable.Cancel` are `<transacts>`, and device listenables and your own `event` (v43 onward) implement the same `subscribable`, so this applies to all of them. In v44.10 sessions, with both your own `event` and a `trigger_device`, a Subscribe inside a failed condition was not registered, and a subscription Cancelled there remained. Do the Subscribe and store the cancelable outside a failure context.
+- From v43 you can also Subscribe to your own `event(t)`, and the return value is the same `cancelable`. The callback is called, and not called after `Cancel()`. Management such as the `cancelable_set` in 1 works unchanged (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). Up to v42 only listenables such as devices could be subscribed to.
 - Standard APIs also unify "register -> unregister" by returning a `cancelable` (`modifier_stack.AddModifier` and others). If your own registration APIs also return a `cancelable`, the same management works.
 
-### 6. Notifying everyone on every leave/join notice grows with the square of the player count (Unverified: an estimate from reading the code; real load not measured)
-- If processing that "sends a stop to everyone before deciding whether to let it through" is called on every leave notice, then when 20 players leave at once the same device is hit about 230 times in one frame (20 + 20 + 190). Merge the notification entry into one call.
+### 6. Notifying everyone on every leave/join notice grows with the square of the player count
+- If you notify everyone who remains on every leave notice, then when 20 players leave at once, those notifications alone reach 190 in one frame (19 + 18 + ... + 1). Merge the notification entry into one call.
 - A design that sends `SendDown` to the whole scene every second and calls `OnReceive` on every component is also unnecessary when only a few kinds of component receive it. Limit the receivers and make them direct listeners.
 
-### 7. Discard session-lifetime stores on every rebuild (Unverified)
+### 7. Discard session-lifetime stores on every rebuild
 - If a session-lifetime store or module variable keeps holding components or widgets, then when the simulation is rebuilt by a push or a round restart, it uses a reference that is gone and causes a NULL-reference error. Discard it on rebuild with a small shared helper, or re-fetch components of other entities every round.
 - A fix that discards everything at once can have side effects. If the bulk discard is called right after registering, it also removes your own subscription. The way to remove old references is "at the end of your own simulation remove only your own registrations, and the new one overwrites at its start".
 

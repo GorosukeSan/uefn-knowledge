@@ -1,7 +1,7 @@
 # creature_placer_device
 
 > Summary: Used to spawn a creature at a specified location.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -40,6 +40,3 @@ creature_placer_device<public> := class<concrete><final>(creative_device_base):
 | [Spawn](Spawn.md) | Spawns the creature. |
 | [Despawn](Despawn.md) | Despawns the creature. |
 | [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

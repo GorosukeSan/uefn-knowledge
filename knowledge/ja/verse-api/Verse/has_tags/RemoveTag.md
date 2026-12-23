@@ -1,7 +1,7 @@
 # has_tags.RemoveTag
 
 > 要約: AddTag の tag_key でその 1 個を外す。外せたら成功、無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ RemoveTag<native_callable><public>(Key:tag_key)<transacts><decides>:void
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `X の AddTag の key を、同じ型の tag を持つ別の entity Y で RemoveTag` → `keyFromXonY=fail Y=t X=t`
+- v44.00: `X の AddTag の key を、同じ型の tag を持つ別の entity Y で RemoveTag` → `keyFromXonY=fail Y=t X=t`
 
 ## 例
 ```verse

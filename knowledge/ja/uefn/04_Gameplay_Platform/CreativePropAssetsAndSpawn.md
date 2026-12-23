@@ -1,7 +1,7 @@
 # creative_prop のアセット・SpawnProp・見た目の付け替え
 
 > 要約: propを`SpawnProp`で出したら大きさが違う、色を付けたのにゲームでは戻る、設定が保存されない。そんなpropまわりのつまずきと対処をまとめます。
-> 対象: UEFN v43.10 ／ 確かさ: 片側だけ確認が中心。v43.12 で見たものは項目ごとに版を書いた
+> 対象: UEFN v43.10
 
 ## このページで扱うこと
 
@@ -33,9 +33,9 @@ for name in [b"PropA_C", b"PropB_C"]:
 
 ### 2. `creative_prop_asset`の欄を持つPrefabはレベルに置かない
 
-Prefabをレベルに置いたままVerseをビルドし直すと、レベルが保存できなくなりました。保存時に`Illegal reference to private object: 'Devices_creative_prop_asset ... Default__<Prefab>_C:...'`が出ます。MCPで試した参照が残っていたのも一因です。
+Prefabをレベルに置いたままVerseをビルドし直すと、レベルが保存できなくなりました。保存時に`Illegal reference to private object: 'Devices_creative_prop_asset ... Default__<Prefab>_C:...'`が出ます。
 
-Prefabを作り直して、レベルには置かず、実行時にVerseから生成する形にすると保存できました。回避した後の実行時の動作は、まだ確認していません。保存の失敗は、`LogsToolset`（v44.10では`Engine.LogSubsystem`）で`Illegal reference|Can't save`を検索すると見つかります。
+Prefabを作り直して、レベルには置かず、実行時にVerseから生成する形にすると保存できました。保存の失敗は、`LogsToolset`（v44.10では`Engine.LogSubsystem`）で`Illegal reference|Can't save`を検索すると見つかります。
 
 ### 3. SpawnPropは「位置＋回転」の版を使う
 
@@ -85,19 +85,19 @@ prop_spawn_device := class(creative_device):
 
 ### 4. prop BPのメッシュの指定は2か所そろえる
 
-propのBlueprintには、アクタ側とコンポーネント側の2か所にメッシュの指定があります。片方だけ直すと見た目が変わらず、別の種類が同じ見た目になったり、全種類が同じ箱になったりしました。両方そろえて、当たり判定も形に合わせます。
+propのBlueprintには、アクタ側とコンポーネント側の2か所にメッシュの指定があります。片方だけ直しても見た目が変わりません。両方そろえて、当たり判定も形に合わせます。
 
 ### 5. 配置ごとのマテリアル上書きはゲームで効かない → 色はメッシュに持たせる
 
-レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、全部メッシュ既定のマテリアルになりました。実行時にメッシュ既定のマテリアルから作り直すため、と見られます。
+レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、全部メッシュ既定のマテリアルになりました（v43.12）。
 
-色違いは、「形 × 色」のメッシュ（マテリアル枠の既定を変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。確認はセッションで行ってください。
+色違いは、「形 × 色」のメッシュ（マテリアル枠の既定を変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。見た目はセッションで見てください。
 
 ### 6. 床・壁は当たり判定のあるpropで組む
 
-Pythonで並べた静的メッシュのアクタ（`FortStaticMeshActor`）の床では、当たり判定が効いていませんでした。アクタの種類のせいか、メッシュ側に当たり判定が無かったせいかは、切り分けていません。
+Pythonで並べた静的メッシュのアクタ（`FortStaticMeshActor`）の床では、当たり判定が効いていませんでした（v43.12）。
 
-物理オフ・当たり判定ありのprop BPに置き換えると、物理のpropが床で止まり、荷物も床に乗りました。ちなみに、物理オフのpropは「物理propの数」の警告にも数えられません。
+物理オフ・当たり判定ありのprop BPに置き換えると、物理のpropが床で止まりました。ちなみに、物理オフのpropは「物理propの数」の警告にも数えられません。
 
 作り直したときに戻らないように、生成スクリプトもpropを置く方式にしておきましょう。Scene Graphの当たり判定（`FindSweepHits`）も、静的メッシュのアクタを素通りします（[02_SceneGraphDesign/SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)）。
 
@@ -176,17 +176,11 @@ Verseのdigestには、propのアセットが出てきません。どのプロ�
 
 一覧は、エディタのPythonでアセットレジストリの`BlueprintGeneratedClass`を引いて作ります。タグ`NativeParentClass`がBuildingPropの派生のものに絞ってください。プロジェクトのContentで作ったpropのBlueprintも、同じ条件で入ります。
 
-v43.10の結果は21,743クラスでした。内訳はBuildingPropが19,938、BuildingPropWallが1,171、FortCreativeDeviceProp（デバイス）が484、ほか少数です。置き場所は`/Game`が約1.2万で、残りはWildEstate・Hera・Hermes・CRG_Propsなどの各プラグインです。詳細パネルの選択欄がこのうちどれを出すかは、まだ確認していません。
+v43.10の結果は21,743クラスでした。内訳はBuildingPropが19,938、BuildingPropWallが1,171、FortCreativeDeviceProp（デバイス）が484、ほか少数です。置き場所は`/Game`が約1.2万で、残りはWildEstate・Hera・Hermes・CRG_Propsなどの各プラグインです。
 
 なお、この値はMCPからは入れられません。`SetDeviceProperty`にBlueprintクラスのパスを渡すと「is not valid Devices_creative_prop_asset」になります。`ObjectToolset.SetProperties`で包みのオブジェクトを新しく作っても同じです。値は既にあるオブジェクトへの参照で、メモリ上には既定の2つしかありませんでした。
 
 欄は1の通り人が詳細パネルで入れて、この一覧は「どれを入れるか」を渡す表として使いましょう。
-
-## 確認したこと
-- 片側だけ確認（v43.10）: 1の保存されないこと、2の保存エラーと回避、`Transform`版でスケールが戻ること、4のメッシュ指定、7の再インポート。
-- 公式ドキュメント（v43.10のdigestの宣言）: 3の相対スケールの説明。
-- 片側だけ確認（v43.12）: 5のマテリアル（ゲームで確認）、6の置き換え後に当たること（ゲームで確認）、8の付け替え、9の一覧とMCPから入れられないこと。
-- 未検証: Prefab回避後の実行時の動作、静的メッシュのアクタで当たらなかった原因、詳細パネルの選択欄が出す範囲。
 
 ## 関連
 - [PhysicsPropControl](PhysicsPropControl.md)

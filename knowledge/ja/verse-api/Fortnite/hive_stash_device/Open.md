@@ -1,7 +1,7 @@
 # hive_stash_device.Open
 
 > 要約: ハイブスタッシュを開く。スポナーが紐づいていればそれを作動させ、出てきた`agent`を救出する。`ShouldPlayRescuedAnimation`が`true`なら、救出時に降りるアニメーションを再生する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -12,9 +12,6 @@ Open<public>():void = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

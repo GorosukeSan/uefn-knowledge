@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetWeaponFireSound
 
 > Summary: fort_trace_weapon_component.SetWeaponFireSound
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetWeaponFireSound<native><public>(Val:[]sound_wave):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetWeaponFireSound(array{}) → read back WeaponFireSound.Length → restore (outside / inside the scene)` → `offScene: defaultLen=3 setEmptyLen=0 restoredLen=3 inScene: defaultLen=3 setEmptyLen=0 restoredLen=3 `
+- v44.00: `SetWeaponFireSound(array{}) → read back WeaponFireSound.Length → restore (outside / inside the scene)` → `offScene: defaultLen=3 setEmptyLen=0 restoredLen=3 inScene: defaultLen=3 setEmptyLen=0 restoredLen=3 `
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # race_checkpoint_device
 
 > 要約: `race_manager_device` と組み合わせ、プレイヤーが通るべき経路を定義するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -42,6 +42,3 @@ race_checkpoint_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [SetAsCurrentCheckpoint](SetAsCurrentCheckpoint.md) | Sets this checkpoint as the current checkpoint for `Agent`. This only functions if `Agent` has not already passed this c |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

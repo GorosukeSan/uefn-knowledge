@@ -1,7 +1,7 @@
 # npc_behavior.FindCreativeObjectsWithTag
 
 > Summary: Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find anything if called on an `npc_behavior` that is not simulating.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

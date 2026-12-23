@@ -1,7 +1,7 @@
 # entitlement_offer
 
 > Summary: An `entitlement_offer` allows an individual `entitlement` to be purchased.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse

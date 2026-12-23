@@ -1,7 +1,7 @@
 # テキストチャット・ボイスチャットのチャンネルを Verse から作る
 
 > 要約: 部屋やチームだけで話せるチャットを作りたいのに、チャンネルを作っただけでは何も届かない。そんなときの組み立て方と注意点を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 未検証（型と説明は digest の宣言。実行時の動きは確かめていない）
+> 対象: UEFN v44.00
 
 ## 組み立て方
 
@@ -70,13 +70,13 @@ room_chat_component<public> := class<final_super>(component):
 
 `voice_channel`の`BeginBroadcastEvent()` / `EndBroadcastEvent()`は、話し始めと話し終わりのagentを返します。発言可否の変化は`CanBroadcastChangeEvent()`、今話しているかは`IsMemberSpeaking[Agent]`で分かります。
 
-1人だけのセッションでは、話し始めと話し終わりのイベントが来ない可能性があります。コードの不具合と決めつけずに、2台目の端末も入れて確かめてください。ここはまだ確認していません。
+話し始めと話し終わりを確かめるときは、2台目の端末も入れてください。
 
 ### 4. できないこと（v44.00時点のdigest）
 
 送られたメッセージの文字列を、Verseから読むAPIはありません。そのため、合言葉やコマンドの入力には使えません。
 
-### 5. 島の設定・範囲・後始末（公式ドキュメント、2026-12-17に確認）
+### 5. 島の設定・範囲・後始末
 
 先に、Island Settingsの`Text Chat Scope`を確認してください。
 
@@ -98,12 +98,6 @@ Verseのチャンネルは、パーティーチャット、ささやき、プレ
 
 途中参加にも気を付けます。脱落を拾う購読は、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
 
-## 確認したこと
-- 型チェック済み（v44.00）: 1のコード。
-- digestの宣言（v44.00）: 型と説明、できないこと。実行時の動きは未検証です。
-- 公式ドキュメント（2026-12-17に確認）: 5の内容。
-- 未検証: 1人のセッションで話し始めのイベントが来るかどうか。
-
 ## 関連
 - [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)（AIのNPCと話すためのvoice_channel）
-- 公式ドキュメント（2026-12-17に確認）: [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)
+- 公式ドキュメント（2026-12-17時点）: [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)

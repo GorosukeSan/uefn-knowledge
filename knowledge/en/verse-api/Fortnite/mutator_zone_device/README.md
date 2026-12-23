@@ -1,7 +1,7 @@
 # mutator_zone_device
 
 > Summary: Used to specify a zone where custom gameplay effects can be applied (e.g. gravity, no build, no weapons).
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -51,6 +51,3 @@ mutator_zone_device<public> := class<concrete><final>(effect_volume_device):
 | [UpdateSelectedTeam](UpdateSelectedTeam.md) | Updates *Selected Team* to `Agent`'s team. |
 | [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the zone. |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

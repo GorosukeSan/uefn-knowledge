@@ -1,7 +1,7 @@
 # trigger_base_device
 
 > 要約: 各種トリガーデバイスの基底クラス。派生に `trigger_device` や `perception_trigger_device` などがある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -55,9 +55,6 @@ trigger_base_device<public> := class<abstract><epic_internal>(creative_device_ba
 | [GetResetDelay](GetResetDelay.md) | Gets the time (in seconds) before the device can be triggered again (if `MaxTrigger` count allows). |
 | [SetTransmitDelay](SetTransmitDelay.md) | Sets the time (in seconds) which must pass after triggering, before this device informs other external devices that it h |
 | [GetTransmitDelay](GetTransmitDelay.md) | Gets the time (in seconds) which must pass after triggering, before this device informs other external devices that it h |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードから直接継承・利用できない。

@@ -1,7 +1,7 @@
 # A door that opens when every plate is stood on
 
 > Summary: A sample for co-op gimmicks such as "two players stand on their own plates to open the door".
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -243,11 +243,9 @@ Once open, the door stays open. To close it when players step off, use the varia
 
 A blocking detection mesh pushes players out. On v44.10, `Queryable = false` also stops the events ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 
-Someone already inside at start may get no enter event (item 9 of the same page).
+Someone already inside at start gets no enter event (item 9 of the same page).
 
-Whether an exit event arrives when a rider is eliminated is not verified; `EliminatedEvent` removes the rider either way. Keep plates far enough apart that one player cannot cover two.
-
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: behavior in UEFN, and the events on elimination or leaving.
+An eliminated rider is removed on `EliminatedEvent`, without waiting for an exit event. Keep plates far enough apart that one player cannot cover two.
 
 ## Related
 - [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)

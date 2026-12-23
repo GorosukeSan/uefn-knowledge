@@ -1,7 +1,7 @@
 # inventory_component.CanAddItemDistribute
 
 > 要約: AddItemDistribute できるかだけを調べる（入れない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@
 - 拡張関数: `inventory_component` の値に対して `X.CanAddItemDistribute(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `入れ子のインベントリを持つ Inv で CanAddItemDistribute` → `can=ok invItemsAfter=1 subItemsAfter=0 parentInv=none`
-- 片側だけ確認（v44.00 実機）: `入れ子の無いインベントリで CanAddItemDistribute（item / item_component なし）` → `item=ok plain=error itemsAfter=0`
+- v44.00: `入れ子のインベントリを持つ Inv で CanAddItemDistribute` → `can=ok invItemsAfter=1 subItemsAfter=0 parentInv=none`
+- v44.00: `入れ子の無いインベントリで CanAddItemDistribute（item / item_component なし）` → `item=ok plain=error itemsAfter=0`
 
 ## 例
 ```verse

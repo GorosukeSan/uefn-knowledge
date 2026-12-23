@@ -1,7 +1,7 @@
 # SpatialMath.operator'-'
 
 > Summary: Makes a `vector2` by component-wise subtraction of `Right` from `Left`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,10 +21,9 @@
 - `<computes>`: pure computation
 
 ## Specification
-- Partially verified (v43.12, in the editor).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector3 (1,2,3)-(10,20,30) / vector2 / vector2i` → `v3=(X=-9.000000,Y=-18.000000,Z=-27.000000) v2=(X=0.500000,Y=6.000000) v2i=(X=6,Y=-5)`
+- v44.00: `vector3 (1,2,3)-(10,20,30) / vector2 / vector2i` → `v3=(X=-9.000000,Y=-18.000000,Z=-27.000000) v2=(X=0.500000,Y=6.000000) v2i=(X=6,Y=-5)`
 
 ## Notes
 - On the /Verse.org side: [operator'-'](../../Verse/SpatialMath/operator_sub.md).

@@ -1,7 +1,7 @@
 # creative_prop
 
 > 要約: 島に配置された、またはスポーンされた Fortnite のプロップ。`creative_object` と `invalidatable` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -92,6 +92,3 @@ creative_prop<native><public> := class<concrete><final>(creative_object, invalid
 | [GetDynamic](GetDynamic.md) | Get whether a ‘creative_prop’ is dynamic (affected by physics functions). |
 | [SetDynamic](SetDynamic.md) | Set whether a ‘creative_prop’ is dynamic (affected by physics functions). Will not do anything if physics is disabled OR |
 | [GetAnimationController](GetAnimationController.md)（拡張） | Returns an `animation_controller` used to animate `Prop`. Only a subset of `creative_prop` types can be animated, though |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

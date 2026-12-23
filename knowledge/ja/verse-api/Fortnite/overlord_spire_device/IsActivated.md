@@ -1,7 +1,7 @@
 # overlord_spire_device.IsActivated
 
 > 要約: スパイアが起動していれば成功し、停止していれば失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ IsActivated<override>()<transacts><decides>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `起動距離 0 での IsActivated[]` → `false`
+- v44.00: `起動距離 0 での IsActivated[]` → `false`
 <!-- CHK:BEGIN -->
 
 ## 例

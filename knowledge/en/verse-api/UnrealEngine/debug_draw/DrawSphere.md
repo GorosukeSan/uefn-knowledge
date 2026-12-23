@@ -1,7 +1,7 @@
 # debug_draw.DrawSphere
 
 > Summary: Draws a sphere at the named location, and using the provided draw parameters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ DrawSphere<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, ?Ra
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Call DrawSphere / Line / Text / Box / Arrow of debug_draw, then Hide / Show / ClearChannel / Clear, in order` → `no error`
+- v44.00: `Call DrawSphere / Line / Text / Box / Arrow of debug_draw, then Hide / Show / ClearChannel / Clear, in order` → `no error`
 
 ## Example
 ```verse

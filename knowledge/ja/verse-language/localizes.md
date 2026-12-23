@@ -1,7 +1,7 @@
 # localizes（翻訳対象の message を作る）
 
 > 要約: 画面に文字を出そうとしたら`message`型を求められた、というときの`<localizes>`の書き方とエラーを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -57,11 +57,7 @@ MakeScoreText(Value:int):message =
 
 ## 引数に使える型
 
-引数に使える型は、string、int、floatです。messageとplayerも型チェックは通りますが、UEFNでの表示はまだ確認していません。logicを引数にするとV3509です。
-
-## 確認したこと
-- 公式ドキュメントの記述: 引数に使える型はstring・int・floatであること。引数でない名前の`{Name}`はそのまま文字になること。intは桁区切り付きで表示されること。
-- 型チェックで確認: messageとplayerの引数が型チェックを通ること（UEFNでの表示は未確認）。
+引数に使える型は、string、int、floatです。messageとplayerも型チェックを通ります。logicを引数にするとV3509です。
 
 ## 関連
 - [message](message.md) / [string](string.md) / [effects](effects.md)

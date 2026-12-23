@@ -1,7 +1,7 @@
 # conversation_device
 
 > 要約: Conversation Graph で作った会話を設定・開始するデバイス。`enableable` を実装し、割り当てた会話が起動する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -109,6 +109,3 @@ conversation_device<public> := class<concrete><final>(creative_device_base, enab
 | [ShowConversation](ShowConversation.md) | Show the conversation UI for an 'agent'. This will work with Box and Custom UI. |
 | [HideConversation](HideConversation.md) | Hide the conversation UI for an 'agent'. Responses cannot be selected while the UI is hidden. This will work with Box an |
 | [GetActiveConversationsCount](GetActiveConversationsCount.md) | Returns the count of currently-active conversations with this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

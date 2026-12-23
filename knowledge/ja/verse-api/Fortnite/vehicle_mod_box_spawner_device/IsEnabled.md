@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.IsEnabled
 
 > 要約: デバイスが有効なら成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの IsEnabled[]` → `true`
+- v44.00: `置いたままの IsEnabled[]` → `true`
 <!-- CHK:BEGIN -->
 
 ## 例

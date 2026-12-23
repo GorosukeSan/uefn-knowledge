@@ -1,7 +1,7 @@
 # prop_manipulator_device
 
 > 要約: 指定したエリア内の1つ以上のプロップのプロパティ（可視性や破壊可否など）を操作するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -71,6 +71,3 @@ prop_manipulator_device<public> := class<concrete><final>(creative_device_base):
 | [RestoreHealth](RestoreHealth.md) | Restores health of all props affected by this device. |
 | [SetResourceOverridesActive](SetResourceOverridesActive.md) | Sets the *Override Resource* option to *Yes*. |
 | [DisableResourceNodeOverrides](DisableResourceNodeOverrides.md) | Sets the *Override Resource* option to *No*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

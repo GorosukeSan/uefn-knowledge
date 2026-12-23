@@ -1,7 +1,7 @@
 # classifiable_subset.ContainsAll
 
 > 要約: 配列の型が全部入っていれば成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@
 - 拡張関数: `classifiable_subset` の値に対して `X.ContainsAll(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a だけの集合で ContainsAll[a] / [a,b] / []` → `a=ok ab=fail empty=ok`
+- v44.00: `a だけの集合で ContainsAll[a] / [a,b] / []` → `a=ok ab=fail empty=ok`
 
 ## 例
 ```verse

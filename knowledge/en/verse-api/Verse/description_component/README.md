@@ -1,8 +1,7 @@
 # description_component
 
 > Summary: Component that holds the details for an entity, such as name and description.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Presentation`
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Presentation`
 
 ## Declaration
 ```verse

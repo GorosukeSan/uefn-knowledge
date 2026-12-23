@@ -1,7 +1,7 @@
 # automated_turret_device.SetDamage
 
 > 要約: 1 発のダメージを設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetDamage<public>(Damage:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetDamage(0.0)` → `no error`
+- v44.00: `SetDamage(0.0)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

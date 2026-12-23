@@ -1,7 +1,7 @@
 # item_spawner_device.SetTimeBetweenSpawns
 
 > Summary: Sets the *Time Between Spawns* (in seconds) after an item is collected before the next is spawned, if this device has *Respawn Item on Timer* enabled (see `SetEnableRespawnTimer`)
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetTimeBetweenSpawns<public>(Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; read back a typical value and a negative value (negative becomes 0)): `Defaults of GetTimeBetweenSpawns and GetEnableRespawnTimer → SetTimeBetweenSpawns(4), (-1) → SetEnableRespawnTimer(inverted) → read back → restore` → `time0=10.000000 set4=4.000000 setNeg=0.000000 respawn0=1 toggled=0`
+- v44.00: `Defaults of GetTimeBetweenSpawns and GetEnableRespawnTimer → SetTimeBetweenSpawns(4), (-1) → SetEnableRespawnTimer(inverted) → read back → restore` → `time0=10.000000 set4=4.000000 setNeg=0.000000 respawn0=1 toggled=0`
 
 ## Example
 ```verse

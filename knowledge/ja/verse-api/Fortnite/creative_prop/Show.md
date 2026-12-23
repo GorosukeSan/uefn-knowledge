@@ -1,7 +1,7 @@
 # creative_prop.Show
 
 > 要約: `creative_prop` をワールドに表示し、衝突を有効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Show<native><public>()<transacts>:void
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Hide → 0.3 秒 → Show` → `no error valid=1`
+- v44.00: `Hide → 0.3 秒 → Show` → `no error valid=1`
 
 ## 例
 ```verse

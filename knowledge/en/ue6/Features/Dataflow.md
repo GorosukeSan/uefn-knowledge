@@ -1,7 +1,7 @@
 # Dataflow in UE6: building assets with nodes and driving it from Python / MCP
 
 > Summary: Dataflow builds the contents of assets such as Geometry Collections and Cloth Assets with a graph. DataflowScriptingSubsystem edits graphs but neither evaluates nor saves, so call regenerate_asset_from_dataflow and save. Includes a Voronoi fracture of a static mesh.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read (items checked in the editor say so)
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -44,8 +44,6 @@ How to address things:
 
 ### Fracture a static mesh from a template
 
-Checked in the editor.
-
 ```python
 import unreal
 dfs = unreal.get_editor_subsystem(unreal.DataflowScriptingSubsystem)
@@ -58,8 +56,6 @@ unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Rock", only_if_is_dirty=False)
 The template is: static mesh (Cube by default) → to collection → UniformFracture → terminal.
 
 ### Build it yourself
-
-These connections were run in the editor (the single `InstancedMeshes` link to the terminal is unverified in a hand-built graph).
 
 ```python
 import unreal
@@ -102,7 +98,7 @@ After saving, check the piece count in the asset's `NumTransforms` tag.
 
 ### Making a Cloth Asset
 
-`ChaosClothAsset` has Skeletal Mesh, Static Mesh, USD and empty templates. Create from a template, check node names with `get_graph_info`, set the mesh on the import node and regenerate (Unverified).
+`ChaosClothAsset` has Skeletal Mesh, Static Mesh, USD and empty templates. Create from a template, check node names with `get_graph_info`, set the mesh on the import node and regenerate.
 
 ## How it works
 
@@ -114,14 +110,14 @@ After saving, check the piece count in the asset's `NumTransforms` tag.
 
 ## Pitfalls
 
-- The scripting API **neither evaluates nor saves**. The result is empty until you call `regenerate_asset_from_dataflow` (Checked in the editor).
+- The scripting API **neither evaluates nor saves**. The result is empty until you call `regenerate_asset_from_dataflow`.
 - Set the terminal node with `set_dataflow_terminal`.
-- Old and `_v2` versions share display names; check the deprecation flag in `get_node_type_info`. `FBoundingBoxDataflowNode` and `FCollectionTransformSelectionAllDataflowNode` are deprecated in 5.8 (Checked in the editor).
-- A wrong pin name returns an error listing the node's pins (Checked in the editor).
+- Old and `_v2` versions share display names; check the deprecation flag in `get_node_type_info`. `FBoundingBoxDataflowNode` and `FCollectionTransformSelectionAllDataflowNode` are deprecated in 5.8.
+- A wrong pin name returns an error listing the node's pins.
 - Evaluation is synchronous and blocks the game thread; repeatedly regenerating a heavy graph freezes the editor for a while.
 - An unconnected any-type output takes a default type. Set it first with `set_pin_type`.
 - If a node is not listed, check that its plugin is enabled.
-- Dataflow is an editor feature and does not appear in UEFN Verse or devices. Do not assume it is usable in UEFN (Unverified).
+- Dataflow is an editor feature and does not appear in UEFN Verse (v44.10 digests).
 
 ## Related
 

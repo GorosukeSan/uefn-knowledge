@@ -1,7 +1,7 @@
 # fishing_zone_device
 
 > 要約: 釣り大会や魚をリソースとして集めるといった釣りの仕組みを体験に加えるデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -44,6 +44,3 @@ fishing_zone_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Reset](Reset.md) | Resets the number of available uses for this device back to *Uses Allowed*. |
 | [Restock](Restock.md) | Returns all caught and removed items to the inventory. This only works when *Pool Type* is set to *Device Inventory*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

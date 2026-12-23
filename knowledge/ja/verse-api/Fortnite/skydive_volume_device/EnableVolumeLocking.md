@@ -1,7 +1,7 @@
 # skydive_volume_device.EnableVolumeLocking
 
 > 要約: ボリューム内ロックを有効にして、いったん入ったユーザーがボリュームから出られないようにする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ EnableVolumeLocking<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `外で IsInVolume・GetAgentsInVolume → 中へ TeleportTo → 0.5 秒 → 同じもの・イベント → 元へ戻す → 0.5 秒 → 同じもの・イベント → EnableVolumeLocking → DisableVolumeLocking` → `outside in=0 n=0 | inside in=1 n=1 ev=enter,occupied | back in=0 n=0 ev=exit,emptied`
+- v44.00: `外で IsInVolume・GetAgentsInVolume → 中へ TeleportTo → 0.5 秒 → 同じもの・イベント → 元へ戻す → 0.5 秒 → 同じもの・イベント → EnableVolumeLocking → DisableVolumeLocking` → `outside in=0 n=0 | inside in=1 n=1 ev=enter,occupied | back in=0 n=0 ev=exit,emptied`
 
 ## 例
 ```verse

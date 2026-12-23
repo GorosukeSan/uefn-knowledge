@@ -1,7 +1,7 @@
 # fort_character.SprintedEvent
 
 > Summary: Signaled when this `fort_character` changes sprint state. Sends `tuple` payload: - 0: the `fort_character` that changed sprint state. - 1: `true` if the character is sprinting. `false` if the character stopped sprinting.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,9 +14,6 @@ SprintedEvent<public>():listenable(tuple(fort_character, logic))
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

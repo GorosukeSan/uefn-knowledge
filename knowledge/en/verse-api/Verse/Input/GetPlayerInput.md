@@ -1,7 +1,7 @@
 # Input.GetPlayerInput
 
 > Summary: Access input-related data and settings for a player.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GetPlayerInput<native><public>(Player:player)<transacts><decides>:player_input
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPlayerInput[] on a player` → `ok`
+- v44.00: `GetPlayerInput[] on a player` → `ok`
 
 ## Example
 ```verse

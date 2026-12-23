@@ -1,7 +1,7 @@
 # text_channel.Enable
 
 > Summary: Allows users to communicate on the channel.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Enable<override><native>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → Enable a registered text_channel` → `add=ok afterDisable=off afterEnable=on remove=ok`
+- v44.00: `Disable → Enable a registered text_channel` → `add=ok afterDisable=off afterEnable=on remove=ok`
 
 ## Example
 ```verse

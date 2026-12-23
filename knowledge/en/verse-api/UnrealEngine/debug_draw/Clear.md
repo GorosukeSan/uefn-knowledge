@@ -1,7 +1,7 @@
 # debug_draw.Clear
 
 > Summary: Clears all debug draw from this debug_draw instance.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Clear<native><public>()<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Draw with Persistent and Clear x2, draw with debug_draw without a Channel and Clear` → `no error`
+- v44.00: `Draw with Persistent and Clear x2, draw with debug_draw without a Channel and Clear` → `no error`
 
 ## Example
 ```verse

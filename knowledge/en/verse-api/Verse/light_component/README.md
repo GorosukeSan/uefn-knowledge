@@ -1,7 +1,7 @@
 # light_component
 
 > Summary: Base class for light components in the SceneGraph.  Dependencies: * `transform_component` on the entity positions the light.  Examples of components implementing `light_component`: * `directional_light_component` * `capsule_light_component` * `sphere_light_component` * `rect_light_component` * `spot_light_component`
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

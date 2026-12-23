@@ -1,7 +1,7 @@
 # basic_interactable_component.InteractMessage
 
 > Summary: basic_interactable_component.InteractMessage
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ InteractMessage<override>(Agent:agent)<decides><reads>:message = external {}
 - `@available {MinUploadedAtFNVersion := 4020}` (usable in projects uploaded with v40.20 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default InteractMessage (enabled / after Disable)` → `enabled="Interact" disabled="Cannot Interact"`
+- v44.00: `Default InteractMessage (enabled / after Disable)` → `enabled="Interact" disabled="Cannot Interact"`
 
 ## Specification
 - The default text is `Interact` when enabled and `Cannot Interact` after Disable (UEFN editor record). The parent base (`interactable_component{}`) has `Interact` / `Can't Interact`, differing in the apostrophe.

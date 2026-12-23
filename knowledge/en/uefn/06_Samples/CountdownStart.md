@@ -1,7 +1,7 @@
 # Start with a countdown once enough players have joined
 
 > Summary: For games that start before everyone is in. It waits for a minimum number of players, counts down, and goes back to waiting if players drop below that number.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 If the game starts as soon as the first player loads, late joiners miss the opening. Waiting once is not enough either, because someone can leave during the countdown.
@@ -159,8 +159,6 @@ Only the player check is removed. Use this when leaving players do not matter.
 ## Anti-patterns
 - Checking the player count only once in `OnBegin`. Not everyone may be in yet. See [player join and round lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
 - Leaving the device `@editable` fields empty. Calls then do nothing.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [First to N points wins](RoundScore.md)

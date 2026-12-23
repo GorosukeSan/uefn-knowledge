@@ -1,7 +1,7 @@
 # inventory_component.CanAddItem
 
 > Summary: Returns a failure reason (such as being full) if the provided item entity cannot be added. Does not consider sub-inventories.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@
 - Extension function: call `X.CanAddItem(...)` on a value of `inventory_component`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanAddItem on an empty inventory` → `can=ok itemsAfter=0`
-- Partially verified (v44.00, in the editor): `CanAddItem: empty / an item already in / an entity without item_component. Does CanAddItem fire no event?` → `empty=ok alreadyIn=ok noItemComponent=error eventsFromCanAdd: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `CanAddItem on an empty inventory` → `can=ok itemsAfter=0`
+- v44.00: `CanAddItem: empty / an item already in / an entity without item_component. Does CanAddItem fire no event?` → `empty=ok alreadyIn=ok noItemComponent=error eventsFromCanAdd: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
 
 ## Example
 ```verse

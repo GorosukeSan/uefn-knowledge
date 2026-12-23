@@ -1,7 +1,7 @@
 # continue
 
 > 要約: ループで要素を飛ばそうと`continue`を書くとエラーになります。代わりに`for`のフィルタか`if`を使う書き方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 飛ばしたいときの書き方
 ```verse
@@ -46,9 +46,6 @@ continue_demo_device := class(creative_device):
 `continue := 1`のように名前に使ってもV3101になります。同じように予約されている語には`yield`があります。
 
 また、代わりに`return`を使うと、関数全体が終わってしまうので注意してください。
-
-## 確認したこと
-- ビルドで確認（v44.10）: UEFNのビルドでも、`continue`はV3101になること。
 
 ## 関連
 [for](for.md) ／ [loop](loop.md) ／ [break](break.md)

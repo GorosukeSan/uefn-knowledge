@@ -1,7 +1,7 @@
 # interactable_component.SignalSucceedEvent
 
 > 要約: SucceededEvent を送る（派生クラスから呼ぶ）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SignalSucceedEvent<native><protected>(Agent:agent)<transacts>:void
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `OnStarted の中で SignalStartEvent → SignalSucceedEvent` → `start=ok calls=1 started=1 succeeded=1 canceled=0`
+- v44.00: `OnStarted の中で SignalStartEvent → SignalSucceedEvent` → `start=ok calls=1 started=1 succeeded=1 canceled=0`
 
 ## 仕様
 - `OnStarted` の中で `SignalStartEvent` に続けて呼ぶと、StartedEvent 1 回・SucceededEvent 1 回が出る（UEFN 実機の記録）。

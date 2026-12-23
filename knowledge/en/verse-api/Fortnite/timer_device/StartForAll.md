@@ -1,7 +1,7 @@
 # timer_device.StartForAll
 
 > Summary: Starts the timer for all `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ StartForAll<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `StartForAll → GetActiveDuration after 0.5 seconds` → `after0.5s=9.499083`
+- v44.00: `StartForAll → GetActiveDuration after 0.5 seconds` → `after0.5s=9.499083`
 <!-- CHK:BEGIN -->
 
 ## Example

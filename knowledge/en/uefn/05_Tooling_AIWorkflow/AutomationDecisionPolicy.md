@@ -1,7 +1,7 @@
 # Order for deciding how to automate (MCP → UEFN Python → human editor work)
 
 > Summary: The order for deciding whether an operation is done through MCP, in-UEFN Python, or by hand. Use it as a guide when choosing how to automate.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (whether each individual operation is possible is in [McpCapabilityMatrix](McpCapabilityMatrix.md))
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Some operations can be done through MCP, in-UEFN Python, or by hand, and without a decided way to choose, scripts get written by guessing and break things.

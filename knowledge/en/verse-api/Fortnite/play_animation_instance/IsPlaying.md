@@ -1,7 +1,7 @@
 # play_animation_instance.IsPlaying
 
 > Summary: Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Animation/PlayAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
 
 ## Declaration
 ```verse

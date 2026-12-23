@@ -1,7 +1,7 @@
 # Verse.Err
 
 > Summary: Halts the Verse runtime with error `Message`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,8 @@ Err<native><public>(Message:string)<computes><predicts>:false
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (UEFN, in the editor (VerseVM, v44.00)): neither `Print` on the line after `Err` nor `Print` inside the reserved defer appeared. `Print` after the last suspend (including lines before `Err`) had `(Rolling Back)` attached in the output (the running transaction is rolled back)
+- v44.00: neither `Print` on the line after `Err` nor `Print` inside the reserved defer appeared. `Print` after the last suspend (including lines before `Err`) had `(Rolling Back)` attached in the output (the running transaction is rolled back)
+- v44.10: calling `Err` inside a spawned task also stopped the caller and another task spawned earlier from the same device, without running their defer. Loops in another component and another device kept running until the error window was closed
 
 ## Example
 ```verse

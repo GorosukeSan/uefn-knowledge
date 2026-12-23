@@ -1,7 +1,7 @@
 # component.IsSimulating
 
 > Summary: Succeeds if the component is currently simulating. * After `OnBeginSimulation` is called this call succeeds. * After `OnEndSimulation` is called this call fails.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -17,10 +17,10 @@ IsSimulating<native><final><public>()<decides><reads>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsSimulating[] right after AddComponents` → `true`
+- v44.00: `IsSimulating[] right after AddComponents` → `true`
 
 ## Specification
-- In the same `AddComponents` array, with the asker placed before the other, calling `IsSimulating[]` on the other inside the asker's `OnBeginSimulation` failed (the other has not started yet). Placing the other first succeeded (verified (v43.00, in the editor)). Do not rely on the order; check after `Sleep(0.0)` at the start of `OnSimulate`.
+- In the same `AddComponents` array, with the asker placed before the other, calling `IsSimulating[]` on the other inside the asker's `OnBeginSimulation` failed (the other has not started yet). Placing the other first succeeded (v43.00). Do not rely on the order; check after `Sleep(0.0)` at the start of `OnSimulate`.
 
 ## Example
 ```verse

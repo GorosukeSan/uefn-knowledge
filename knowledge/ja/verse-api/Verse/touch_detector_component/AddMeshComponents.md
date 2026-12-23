@@ -1,7 +1,7 @@
 # touch_detector_component.AddMeshComponents（@experimental）
 
 > 要約: 衝突を拾う mesh_component を足す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception/touch_detector_component`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception/touch_detector_component`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ AddMeshComponents<public>(NewMeshes:[]mesh_component)<transacts>:void = external
 - 戻り値なし。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `mesh の無い entity の detector に別の cube の mesh を足す（同じものを 2 回）` → `before=0 afterAdd=1 afterAddSame=2`
+- v44.00: `mesh の無い entity の detector に別の cube の mesh を足す（同じものを 2 回）` → `before=0 afterAdd=1 afterAddSame=2`
 
 ## 例
 ```verse

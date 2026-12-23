@@ -1,7 +1,7 @@
 # scout_spire_device.IsSpawned
 
 > Summary: Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ IsSpawned<override>()<transacts><decides>:void = external {}
 - Can fail (call it with `[]`, and use it in a failure context such as `if`)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 - Overriding base functions
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

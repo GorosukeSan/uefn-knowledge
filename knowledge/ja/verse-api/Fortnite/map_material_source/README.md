@@ -1,7 +1,7 @@
 # map_material_source
 
 > 要約: Map image taken from a material.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -21,4 +21,4 @@ map_material_source<native><public> := class<final>(map_source):
 | `Material` | `Material<native><public>:material` | Material to show as the map. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: UI 用のマテリアルの色がそのまま出て、半透明の分は後ろが透けた。パラメータのあるマテリアルは `M_Map{}` と作って渡す（目視のみ）。
+- v44.00: UI 用のマテリアルの色がそのまま出て、半透明の分は後ろが透けた。パラメータのあるマテリアルは `M_Map{}` と作って渡す（目視のみ）。

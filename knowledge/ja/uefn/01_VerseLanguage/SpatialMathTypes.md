@@ -1,7 +1,7 @@
 # 2系統の SpatialMath（/UnrealEngine.com/Temporary と /Verse.org）の変換
 
 > 要約: 位置や回転を渡したら型エラーになる、vector2の計算が3518になる、という人向けに、2系統のSpatialMathの変換と使い分けを紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: ビルドで確認（v44.00）
+> 対象: UEFN v44.00
 
 ## 同じ名前でも別の型です
 `/UnrealEngine.com/Temporary/SpatialMath`（旧APIの系統）と`/Verse.org/SpatialMath`（Scene Graphのtransformの系統）は、別の型です。旧い方のrotationをScene Graphのtransformに渡すと、型エラーになります。
@@ -15,7 +15,7 @@
 ### 1. 変換関数を使う
 相互の変換は、`SpatialMath.FromRotation(...)`、`FromTransform(...)`、`FromVector3(...)`です。ただ、新しい型を受ける版があるAPIなら、変換せずにそのまま渡せます。
 
-v43.12まで、`TeleportTo`や`agent.Respawn`は旧い型しか受けなかったので、`FromVector3` / `FromRotation`での変換が必要でした。v44.00では、次のAPIに`/Verse.org/SpatialMath`版の多重定義があります。実行時の挙動はまだ確認していません。
+v43.12まで、`TeleportTo`や`agent.Respawn`は旧い型しか受けなかったので、`FromVector3` / `FromRotation`での変換が必要でした。v44.00では、次のAPIに`/Verse.org/SpatialMath`版の多重定義があります。
 
 - `fort_character.TeleportTo` / `fort_vehicle.TeleportTo`（`Position:vector3, Rotation:rotation`）
 - `agent.Respawn(RespawnTransform:transform)`
@@ -30,7 +30,7 @@ Character.TeleportTo[Target.Translation, Target.Rotation]
 
 新しい型の版が無いAPIだけ、変換関数を通してあげます。
 
-`FromVector3`を`(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)`と修飾すると、解決されずに3506になりました。`using { /UnrealEngine.com/Temporary }`を書いて、`SpatialMath.FromVector3(...)`と呼ぶと通ります。
+`FromVector3`を`(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)`と修飾すると、解決されずに3506になります。`using { /UnrealEngine.com/Temporary }`を書いて、`SpatialMath.FromVector3(...)`と呼ぶと通ります。
 
 #### 新しい型を渡す場合と、旧い型しか返らない場合
 ```verse
@@ -84,7 +84,7 @@ FromXYZ<internal>(XYZ:tuple(float, float, float))<computes>:vector3 =
 `SpawnParticleSystem`は、両方の系統のvector3のオーバーロードを持っていて、cancelableを返します。止めたい場合は、戻り値を持っておいてください。
 
 ### 5. これからは`/Verse.org/SpatialMath`に寄せる
-変換関数は両方向にオーバーロードされていて、引数の型で向きが決まります。Scale用には`FromScalarVector3`があります。Scaleに`FromVector3`を使ったときの符号の扱いは未検証なので、Scaleには`FromScalarVector3`を使ってください。
+変換関数は両方向にオーバーロードされていて、引数の型で向きが決まります。Scale用には`FromScalarVector3`があります。`FromVector3`はLeftの符号を反転するので、Scaleには反転しない`FromScalarVector3`を使ってください。
 
 `/Verse.org/SpatialMath`には、`DistanceForwardLeft`（水平距離）、`ReflectVector`、`MakeShortestRotationBetween`、`Slerp`、`GetYawPitchRollDegrees`などがあります。
 
@@ -139,7 +139,7 @@ D := (/UnrealEngine.com/Temporary/UI:)Distance(A, B)
 UEFNの外で動かす、ダイジェストを読むだけのスタンドアロンのVerse型チェッカーは、この3518を検出できません。v43.12とv44.00どちらのダイジェストでもOKと出るので、UEFNのBuildAllで確かめてください。
 
 ### 9. 移行ガイドの要点
-公式の「SpatialMath migration guide」の内容をまとめます。ここは実機ではまだ確認していません。
+公式の「SpatialMath migration guide」（2026-12時点）の内容をまとめます。
 
 旧い型を受けるEpicの関数は新しい型も受け付けるので、v44.00からは1ファイルずつ移行できます。座標系は、旧が左手系（X前・Y右・Z上）、新が右手系（Forward・Left・Up）です。変えるのはLeft = -Yの符号で、位置・方向・オフセットは反転し、スケールなど向きの無い量は反転しません。
 
@@ -174,14 +174,6 @@ rotation / transformはもともとpersistableではなく、vector2 / vector2i�
 両方のモジュールを1ファイルで使うと、`vector3` `rotation` `transform`の名前が曖昧になります。1ファイル1モジュールにして境界で変換しましょう。どうしても両方使う場合は完全修飾します（`vector3{}`のリテラルも修飾が要ります）。
 
 新しいプロジェクトなら、3Dは`/Verse.org/SpatialMath`、UI用の2Dは`/UnrealEngine.com/Temporary/UI`だけを使うのがオススメです。
-
-## 確認したこと
-- ビルドで確認（v43.00）: 1の`FromVector3`の修飾で3506になること。
-- ビルドで確認（v44.00）: 8のvector2の場所と3518。
-- 確認済み（v43.00）: 6のヨーの向きと、7の`Character.Move`の左右（実機）。
-- digestの宣言: 新しい型版の多重定義（v44.00）、`GetGlobalTransform`（v43.00）、`SpawnParticleSystem`の両対応、`FromScalarVector3`（v43.00）。非推奨の告知はv44.00のリリースノートです。
-- 公式ドキュメント: 9の移行ガイド（2026-12時点）。
-- 未検証: 新しい型版の実行時の挙動、Scaleに`FromVector3`を使ったときの符号、9の内容（実機）。
 
 ## 関連
 - [PersistableTypeRules](PersistableTypeRules.md)

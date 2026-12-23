@@ -1,7 +1,7 @@
 # occupancy_component.Vacate
 
 > 要約: 占有者を外す。占有されていないときは何もしない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Vacate<final><public>()<transacts>:void = external {}
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `X で Occupy → Vacate → Y で Occupy、空の状態で Vacate を 2 回` → `vacated[en=t can=t occupant=none] reocc=ok empty_vacate=done`
+- v44.00: `X で Occupy → Vacate → Y で Occupy、空の状態で Vacate を 2 回` → `vacated[en=t can=t occupant=none] reocc=ok empty_vacate=done`
 
 ## 仕様
 - 実機: X で `Occupy` → `Vacate` で `occupant=none`、別の entity で `Occupy` は成功。空の状態で `Vacate` を 2 回呼んでもエラーにならない。

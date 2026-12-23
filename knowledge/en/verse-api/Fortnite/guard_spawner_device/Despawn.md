@@ -1,7 +1,7 @@
 # guard_spawner_device.Despawn
 
 > Summary: Despawns guards.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Despawn<public>(Instigator:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Number of GetAgents after each of Spawn → Despawn() → Spawn → Despawn(P)` → `spawned=1 despawn()=0 spawned=1 despawn(P)=0`
+- v44.00: `Number of GetAgents after each of Spawn → Despawn() → Spawn → Despawn(P)` → `spawned=1 despawn()=0 spawned=1 despawn(P)=0`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # switch_device.GetCurrentState
 
 > Summary: Succeeds if the current state of this switch is on, fails otherwise. Use this overload  of `GetCurrentState` when this device has *Store State Per Player* set to *Yes*.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ GetCurrentState<public>()<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetState(false) → GetCurrentState[] / GetCurrentState[P]` → `global=off agent=off`
+- v44.00: `SetState(false) → GetCurrentState[] / GetCurrentState[P]` → `global=off agent=off`
 <!-- CHK:BEGIN -->
 
 ## Example

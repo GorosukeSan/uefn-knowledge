@@ -1,7 +1,7 @@
 # hive_stash_device
 
 > Summary: A strange organic object that may have something or someone inside of it.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -137,6 +137,3 @@ hive_stash_device<public> := class<concrete><final>(creative_device_base, enable
 | [IsOpen](IsOpen.md) | Succeeds if the hive stash is currently open, fails otherwise. |
 | [RescueAgent](RescueAgent.md) | Teleport `Agent` to the hive stash. If `ShouldPlayRescuedAnimation` is `true`, they will play a short animation to get o |
 | [Reset](Reset.md) | Reset the hive stash. This closes it, sets it to full health, and sets `ShouldPlayRescuedAnimation`, `CanBeDamaged`, `Ca |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

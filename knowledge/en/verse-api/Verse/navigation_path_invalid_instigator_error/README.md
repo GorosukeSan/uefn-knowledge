@@ -1,7 +1,7 @@
 # navigation_path_invalid_instigator_error
 
 > Summary: `Instigator` is gone or not in the scene.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ navigation_path_invalid_instigator_error<public> := class<computes><epic_interna
 
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - UEFN editor record: even with a non-character entity (just created, not put in the scene) as `Instigator`, `start_non_navigable` was returned instead of this type. This type has not appeared in the editor.

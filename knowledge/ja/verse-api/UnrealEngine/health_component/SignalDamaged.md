@@ -1,7 +1,7 @@
 # health_component.SignalDamaged
 
 > 要約: OnDamaged を出す（protected。派生クラスから呼ぶ）。プールは変わらない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SignalDamaged<native><protected>(Result:health_adjustment_result)<transacts>:voi
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `health_component の派生で SignalDamaged → OnDamaged の回数とプールの値` → `onDamaged=1 hp=100.000000`
+- v44.00: `health_component の派生で SignalDamaged → OnDamaged の回数とプールの値` → `onDamaged=1 hp=100.000000`
 
 ## 例
 ```verse

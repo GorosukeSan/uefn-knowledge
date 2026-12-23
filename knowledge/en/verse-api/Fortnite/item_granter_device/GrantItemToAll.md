@@ -1,7 +1,7 @@
 # item_granter_device.GrantItemToAll
 
 > Summary: Grants an item without requiring an agent reference. This only works when *Receiving Players* is set to *All* or *Team Index*.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,10 +16,9 @@ GrantItemToAll<public>():void = external {}
 ## Behavior summary
 - The editor values below are results from a granter with no items registered (as placed).
 - 0 events, and the number of items the player has does not change.
-- Since it grants to everyone, ItemGrantedEvent is thought to fire once per player (Unverified).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to the event and GrantItemToAll` → `granted=0 withCount=0 lastCount=-99 index=0`
+- v44.00: `Subscribe to the event and GrantItemToAll` → `granted=0 withCount=0 lastCount=-99 index=0`
 
 ## Notes
 - Works only when *Receiving Players* is *All* or *Team Index*.

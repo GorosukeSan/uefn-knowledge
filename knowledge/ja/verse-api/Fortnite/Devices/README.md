@@ -1,7 +1,7 @@
 # Devices（モジュール直下の関数・値）
 
 > 要約: `Devices` モジュール。エディターで指定する `creative_prop_asset` 変数の既定値 `DefaultCreativePropAsset` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

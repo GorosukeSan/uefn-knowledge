@@ -1,7 +1,7 @@
 # campfire_device
 
 > Summary: Used to place a campfire in the world that an `agent` can use to heal themselves.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -72,6 +72,3 @@ campfire_device<public> := class<concrete><final>(creative_device_base):
 | [AddWood](AddWood.md) | Adds wood to this device. |
 | [Light](Light.md) | Lights this device. |
 | [Extinguish](Extinguish.md) | Extinguishes this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

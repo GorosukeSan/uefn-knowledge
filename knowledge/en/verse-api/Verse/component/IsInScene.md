@@ -1,7 +1,7 @@
 # component.IsInScene
 
 > Summary: Succeeds if the component is currently in the scene. * After `OnAddedToScene` is called this call succeeds. * After `OnRemovingFromScene` is called this call fails.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -17,9 +17,9 @@ IsInScene<native><final><public>()<decides><reads><predicts>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsInScene[] of a component that was only created` → `false`
-- Partially verified (v44.00, in the editor): `How a component attached to entity{} changes before adding to the scene → after adding → after RemoveFromParent` → `detached=f attached=t removed=f` — second direction: a component that was only created is false
-- Verified (v44.00, in the editor; agrees with both entity.IsInScene and the lifecycle record): `Record component.IsInScene, entity.IsInScene and IsSimulating inside and outside the callbacks (before adding → after adding → after removing)` → `before=00 in=11 after=00 log=added:110,sim:111,end:111,removing:110 ticks=4 endTicks=4`
+- v44.00: `IsInScene[] of a component that was only created` → `false`
+- v44.00: `How a component attached to entity{} changes before adding to the scene → after adding → after RemoveFromParent` → `detached=f attached=t removed=f` — second direction: a component that was only created is false
+- v44.00: `Record component.IsInScene, entity.IsInScene and IsSimulating inside and outside the callbacks (before adding → after adding → after removing)` → `before=00 in=11 after=00 log=added:110,sim:111,end:111,removing:110 ticks=4 endTicks=4`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # stack_box
 
 > 要約: ウィジェットを縦または横に並べるスタックボックスのコンテナ。スロットの一覧と向き `Orientation` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

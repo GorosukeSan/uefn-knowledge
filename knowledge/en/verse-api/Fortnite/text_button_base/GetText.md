@@ -1,7 +1,7 @@
 # text_button_base.GetText
 
 > Summary: Gets the text currently in the widget.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetText<native><public>():string
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Receive button_loud / regular / quiet as text_button_base, GetText → SetText → GetText → SetText(empty)` → `loud one>two>[] default=one | regular one>two>[] default=one | quiet one>two>[] default=one`
+- v44.00: `Receive button_loud / regular / quiet as text_button_base, GetText → SetText → GetText → SetText(empty)` → `loud one>two>[] default=one | regular one>two>[] default=one | quiet one>two>[] default=one`
 
 ## Example
 ```verse

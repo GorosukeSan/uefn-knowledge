@@ -1,7 +1,7 @@
 # healthful
 
 > 要約: 体力の状態を持ち、倒されうる Fortnite オブジェクトが実装するインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

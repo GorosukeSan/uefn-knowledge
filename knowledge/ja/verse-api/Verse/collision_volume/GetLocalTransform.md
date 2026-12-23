@@ -1,7 +1,7 @@
 # collision_volume.GetLocalTransform
 
 > 要約: 体積のローカル transform を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetLocalTransform<public>()<transacts>:(/Verse.org/SpatialMath:)transform = exte
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `作っただけの collision_box の GetLocalTransform` → `(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000)`
+- v44.00: `作っただけの collision_box の GetLocalTransform` → `(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000)`
 
 ## 仕様
 - 実機: 作っただけの `collision_box` の `GetLocalTransform` は位置 `(0, 0, 0)`、スケール `(1, 1, 1)`。

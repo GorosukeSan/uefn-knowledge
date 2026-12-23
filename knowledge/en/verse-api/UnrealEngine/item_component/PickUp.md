@@ -1,7 +1,7 @@
 # item_component.PickUp
 
 > Summary: Fails if this item is already in an inventory, or the inventory cannot accept the item.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -17,8 +17,8 @@ PickUp<native><public>(Inventory:inventory_component)<transacts><decides>:void
 - A held item placed in the world is picked up by the player with `fort_item_pickup_interactable_component` (from Verse it can also be put in with PickUp).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `PickUp[Inv] an item placed in the scene` → `pickup=ok items=1`
-- Partially verified (v44.00, in the editor): `PickUp[Inv] an item put out with Drop[] → again (does it fail because it is already in?)` → `pickUp=ok again=ok parent=Inv events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `PickUp[Inv] an item placed in the scene` → `pickup=ok items=1`
+- v44.00: `PickUp[Inv] an item put out with Drop[] → again (does it fail because it is already in?)` → `pickUp=ok again=ok parent=Inv events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # button_device.GetInteractionTime
 
 > 要約: このデバイスを作動させるのに必要な操作時間（秒）を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetInteractionTime<public>()<transacts>:float = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、既定・代表値・負の値を読み返し）: `既定 / SetInteractionTime(2.5) / (-1.0) の後の GetInteractionTime` → `default=0.000000 set2.5=2.500000 setNeg=0.000000`
+- v44.00: `既定 / SetInteractionTime(2.5) / (-1.0) の後の GetInteractionTime` → `default=0.000000 set2.5=2.500000 setNeg=0.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

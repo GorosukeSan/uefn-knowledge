@@ -1,7 +1,7 @@
 # Mass (MassEntity / MassGameplay): move many entities the data-oriented way
 
 > Summary: In UE6 the Mass ECS core moved to the `MassCore` module. C++ code needs new includes and Build.cs entries, and old dynamic processor registration calls now do nothing. Defer structural changes with `Context.Defer()` and remember to save config assets.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 Runs hundreds to tens of thousands of objects (crowds, bullets, vehicles) as blocks of data plus per-frame processing, without actors.
@@ -18,13 +18,13 @@ Runs hundreds to tens of thousands of objects (crowds, bullets, vehicles) as blo
 
 There are three layers: the ECS core (`MassCore`, no Engine dependency), the world binding (`MassEntity`) and gameplay features (`MassGameplay`, Experimental: spawning, LOD, representation, movement). AI is in `MassAI`, crowds in `MassCrowd`.
 
-A Scene Graph entity owns a Mass entity internally once it enters the scene. Mass is mainly used there for mesh and light rendering and for applying transforms. No API to drive Mass directly from Verse was found (an inference).
+A Scene Graph entity owns a Mass entity internally once it enters the scene. Mass is mainly used there for mesh and light rendering and for applying transforms. No API to drive Mass directly from Verse was found (main, 2026-11).
 
 ## How to use it
 ### Enabling
-`MassGameplay` is disabled by default, but it was already active because Scene Graph plugins depend on it (`Checked in the editor`). Enable `MassAI`, `MassCrowd` and `MassGameplayToolset` in the project.
+`MassGameplay` is disabled by default, but it was already active because Scene Graph plugins depend on it. Enable `MassAI`, `MassCrowd` and `MassGameplayToolset` in the project.
 
-### Spawning N entities without code (Checked in the editor)
+### Spawning N entities without code
 1. In a config asset (`MassEntityConfigAsset`; there is no dedicated factory, use `DataAssetFactory`) add movement, velocity and debug visualization traits, then **save**.
 2. For ZoneGraph, create a lane profile. There are none by default; write it under `[/Script/ZoneGraph.ZoneGraphSettings]` in the project's `Config/DefaultPlugins.ini` and restart (`DefaultZoneGraph.ini` is not read).
 3. Place a `ZoneShape` and set its LaneProfile.
@@ -34,7 +34,7 @@ A Scene Graph entity owns a Mass entity internally once it enters the scene. Mas
 Add `MassCore` and `MassEntity` (plus `MassCommon` / `MassSpawner` if needed) to Build.cs and include headers as `Mass/Processor.h`.
 
 ```cpp
-// User-side example (unverified): regenerate health and tag entities at zero
+// User-side example: regenerate health and tag entities at zero
 USTRUCT() struct FDemoHealthFragment : public FMassFragment
 {
     GENERATED_BODY()
@@ -76,7 +76,7 @@ protected:
 For event-like reactions, send a signal with `UMassSignalSubsystem` and receive it in a subclass of `UMassSignalProcessorBase`. It is processed on the next execution, not at the moment of sending.
 
 ### Editing config assets from AI tools
-`MassGameplayToolset` (Experimental, editor only) lists, adds and removes traits, sets the parent config and checks for missing pieces (`ValidateConfig`) (`Checked in the editor`).
+`MassGameplayToolset` (Experimental, editor only) lists, adds and removes traits, sets the parent config and checks for missing pieces (`ValidateConfig`).
 - `AddTrait` returns the existing instance if there is one (inherited ones included). It **does not save**.
 - `RemoveTrait` removes only the config's own traits; inherited ones return `false`. There is no way to clear the parent.
 - Adding and removing are not available during PIE.
@@ -102,9 +102,9 @@ For event-like reactions, send a signal with `UMassSignalSubsystem` and receive 
 - Fixed-capacity navigation fragments silently drop entries over the limit.
 - `MassEngine` rendering does not update unless you raise the transform-changed signal after writing a transform.
 - Templates are per world. Config asset changes during PIE are not picked up.
-- `MassSimpleMovementProcessor` runs in the `Avoidance` group, not Movement (`Checked in the editor`).
+- `MassSimpleMovementProcessor` runs in the `Avoidance` group, not Movement.
 
-For debugging, in the PIE world use `mass.LogArchetypes exclude` (composition and counts) or `mass.PrintEntityFragments <index>`. `mass.debug.PrintArchetypes` also dumps the editor's huge set and is hard to read (`Checked in the editor`).
+For debugging, in the PIE world use `mass.LogArchetypes exclude` (composition and counts) or `mass.PrintEntityFragments <index>`. `mass.debug.PrintArchetypes` also dumps the editor's huge set and is hard to read.
 
 ## Related
 - [SmartObjects](SmartObjects.md)

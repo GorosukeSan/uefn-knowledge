@@ -1,7 +1,7 @@
 # vehicle_spawner_device
 
 > 要約: 特定の車両タイプをスポーン・設定する各種車両スポナーの基底クラス。搭乗・降車、スポーン、車両破壊などのイベントと、スポーンした `Vehicle` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -68,9 +68,6 @@ vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device
 | [AssignDriver](AssignDriver.md) | Sets `agent` as the vehicle's driver. |
 | [DestroyVehicle](DestroyVehicle.md) | Destroys the vehicle if it exists. |
 | [RespawnVehicle](RespawnVehicle.md) | Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードから直接継承・利用できない。

@@ -1,7 +1,7 @@
 # sentry_device
 
 > 要約: スポーンした場所で、範囲に入ったプレイヤーを通常は攻撃するAIボットを生成するデバイス。警戒・攻撃・撃破などのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -87,6 +87,3 @@ sentry_device<public> := class<concrete><final>(creative_device_base):
 | [EnableAlert](EnableAlert.md) | Puts the sentry into the alert state. |
 | [Target](Target.md) | Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry. |
 | [ResetAlertCooldown](ResetAlertCooldown.md) | Resets the alert state. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

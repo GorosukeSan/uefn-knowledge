@@ -1,7 +1,7 @@
 # voice_channel.IsMemberSpeaking
 
 > Summary: Checks to see if a given member is speaking on the `voice_channel`. Fails if the agent is not a member of the channel, or is not currently speaking.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ IsMemberSpeaking<native><public>(Agent:agent)<decides><reads>:void
 - `@available {MinUploadedAtFNVersion := 4220}` (usable in projects uploaded with v42.20 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `When not a member / after making it a member and registering (not speaking)` → `notMember=fail add=ok member=fail`
+- v44.00: `When not a member / after making it a member and registering (not speaking)` → `notMember=fail add=ok member=fail`
 
 ## Example
 ```verse

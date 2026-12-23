@@ -1,7 +1,7 @@
 # health_adjustment_modifier_stack
 
 > Summary: An ordered stack of health adjustment modifiers. Itself a modifier, so stacks nest; the Pre/PostEvaluate broadcasts forward evaluation state down the chain.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

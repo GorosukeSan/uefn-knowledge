@@ -1,7 +1,7 @@
 # quest_collection.OnAbandon
 
 > 要約: このコレクション内のクエストを参加者が放棄したときに呼ばれる。`SetCollection` でクエストが外へ移されたときは呼ばれない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ OnAbandon<native><native_callable><protected>(Membership:quest_membership)<trans
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Join → Abandon で collection の OnAbandon` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] coll.quests=1(this=0) coll.participants=0(this=-1) ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Join → Abandon で collection の OnAbandon` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] coll.quests=1(this=0) coll.participants=0(this=-1) ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## 仕様（宣言）
 - 実機の記録: Abandon では collection が最初に呼ばれ、その後 participant、quest の順。

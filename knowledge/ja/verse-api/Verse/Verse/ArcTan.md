@@ -1,7 +1,7 @@
 # Verse.ArcTan
 
 > 要約: 逆正接（ラジアン）。1 引数版は -π/2〜π/2、2 引数版 `ArcTan(Y, X)` は点 (X, Y) の角度を -π より大きく π 以下で返す（**Y が先**）。`ArcTan(0.0, 0.0) = 0.0`。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -23,7 +23,7 @@ ArcTan<native><public>(Y:float, X:float)<reads><predicts>:float
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ArcTan(1), ArcTan(1, -1)` → `0.785398 two=2.356194`
+- v44.00: `ArcTan(1), ArcTan(1, -1)` → `0.785398 two=2.356194`
 
 ## 仕様
 - `FMath::Atan2` は `X == 0 && Y == 0` なら 0 を返し、それ以外は C の `atan2`。

@@ -1,7 +1,7 @@
 # hearing_detector_component
 
 > 要約: エンティティが音を聞けることを示すコンポーネント（`spatial_sense_detector` を実装）。発生源の種類 `EmitterType` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

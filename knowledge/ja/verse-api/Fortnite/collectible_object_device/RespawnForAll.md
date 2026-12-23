@@ -1,7 +1,7 @@
 # collectible_object_device.RespawnForAll
 
 > 要約: すべての `agent` 向けにオブジェクトを即座にリスポーンする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ RespawnForAll<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Hide → Show → Respawn(P) → RespawnForAll` → `no error`
+- v44.00: `Hide → Show → Respawn(P) → RespawnForAll` → `no error`
 
 ## 例
 ```verse

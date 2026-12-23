@@ -1,7 +1,7 @@
 # logic（logic 型、`and` / `or` / `not`、`X?`）
 
 > 要約: `if (L)`と書いたらエラーになる、`not`の中で呼んだ関数の変更が消える、といった`logic`まわりの戸惑いを解消します。
-> 対象: UEFN v44.00 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.00
 
 ## 値と条件の書き方
 
@@ -70,12 +70,6 @@ logicの値どうしを計算するときは、このように`logic{A? and B?}`
 classのlogicフィールドに既定値が無いと、生成で値を渡さない場合にV3600になります。名前付き引数の既定値にもできます（`F(?Flag:logic = false)`）。
 
 logicはcomparableなので、`=` / `<>`で比べられ、mapのキーにもできます。
-
-## 確認したこと
-UEFNのセッション（v44.00、VerseVM）でも、単体の実行環境と同じ結果でした。
-- 確認済み: `or`の左で`set`してから失敗すると、右を見る時点で値は戻っていること。
-- 確認済み: `not`の中の`set`は、中が成功しても失敗しても残らないこと。
-- 確認済み: `F[] or F[]`は左が成功すると1回だけ、`F[] and F[]`は2回呼ばれること。
 
 ## 関連
 - [false / true](false_true.md) / [and](and.md) / [or](or.md) / [not](not.md) / [option](option.md) / [failure](failure.md)

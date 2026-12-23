@@ -1,7 +1,7 @@
 # npc_behavior
 
 > 要約: カスタムの NPC 挙動を作るために継承する抽象クラス。キャラクター定義アセット内でキャラクターに指定できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

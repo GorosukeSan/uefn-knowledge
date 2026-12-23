@@ -1,7 +1,7 @@
 # Devices.FindCreativeObjectsWithTag
 
 > Summary: Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find anything if called on an `entity` that is not in the scene.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -22,7 +22,7 @@
 - `@deprecated {Message := "Use the overload that takes a tag type instead of a tag instance."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `With a tag attached nowhere, search by type / search by value (from an entity)` → `byType=0 byValue=0`
+- v44.00: `With a tag attached nowhere, search by type / search by value (from an entity)` → `byType=0 byValue=0`
 
 ## Notes
 - The overload that takes a tag instance is deprecated

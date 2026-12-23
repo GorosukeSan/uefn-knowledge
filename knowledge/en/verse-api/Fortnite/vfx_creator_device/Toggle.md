@@ -1,7 +1,7 @@
 # vfx_creator_device.Toggle
 
 > Summary: Toggles between `Begin` and `End`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Toggle<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Toggle() ×2 → Toggle(P) ×2` → `no error`
+- v44.00: `Toggle() ×2 → Toggle(P) ×2` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

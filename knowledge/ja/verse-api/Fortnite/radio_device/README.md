@@ -1,7 +1,7 @@
 # radio_device
 
 > 要約: `creative_device_base` を継承するラジオデバイス。デバイス自身、または登録した1人以上の `agent` に厳選された音楽を再生する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,6 +39,3 @@ radio_device<public> := class<concrete><final>(creative_device_base):
 | [UnregisterAll](UnregisterAll.md) | Removes all previously registered agents as targets for the Radio to play audio from |
 | [Show](Show.md) | Shows this device in the world. |
 | [Hide](Hide.md) | Hides this device from the world. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

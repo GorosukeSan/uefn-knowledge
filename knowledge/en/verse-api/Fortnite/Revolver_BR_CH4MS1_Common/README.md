@@ -1,7 +1,7 @@
 # Revolver_BR_CH4MS1_Common
 
 > Summary: Deprecated. Please use Revolver_OG_CH1S1_Common instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Weapons`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Weapons`
 
 ## Declaration
 ```verse

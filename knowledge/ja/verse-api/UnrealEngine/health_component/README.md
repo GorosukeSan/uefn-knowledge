@@ -1,7 +1,7 @@
 # health_component
 
 > 要約: 既定の体力コンポーネント。順序付きの体力プールに対してダメージと回復の `scene_event` を処理する。ダメージ・回復のモディファイアや `OnDamaged`・`OnHealed`・`OnDied` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

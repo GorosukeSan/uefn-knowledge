@@ -54,7 +54,6 @@
 ## 検証・公開・版の移行
 - [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md) — 実機検証とログの取り方
 - [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md) — デバッグ機能の出し分けと公開前の安全策
-- [ShowcaseBuildFromExistingIsland](ShowcaseBuildFromExistingIsland.md) — 既存の島から別版を作る
 - [ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md) — Verse だけで作る建築システム（Procedural Building テンプレートの設計）
 - [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md) — テンプレート島・Feature Examples の使い分けと、点滅の規則
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md) — 公開の流れ・Discover の評価・収益の仕組み（Creator Portal）

@@ -1,7 +1,7 @@
 # basic_lootable_component.AddLootPool
 
 > 要約: 抽選に使うプールを足す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ AddLootPool<public>(Pool:loot_pool)<transacts>:void = external {}
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a を 2 回出すプールと b を 1 回出すプールを足して SelectLoot` → `pools=2 select=n=3 a=2 b=1`
+- v44.00: `a を 2 回出すプールと b を 1 回出すプールを足して SelectLoot` → `pools=2 select=n=3 a=2 b=1`
 
 ## 例
 ```verse

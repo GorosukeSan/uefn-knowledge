@@ -1,7 +1,7 @@
 # SpatialMath.operator'+'
 
 > 要約: Makes a `vector3` by component-wise addition of `Left` and `Right`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -29,7 +29,7 @@
 | `/` | vector3 | vector3 | 成分ごとの商 | `<computes>` |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(1,2,3) + (10,20,30)（L,U,F の順）` → `(L=11.000000,U=22.000000,F=33.000000)`
+- v44.00: `(1,2,3) + (10,20,30)（L,U,F の順）` → `(L=11.000000,U=22.000000,F=33.000000)`
 
 ## 注意点
 - `/UnrealEngine.com` 版は [UnrealEngine/SpatialMath/operator_add](../../UnrealEngine/SpatialMath/operator_add.md)。2 つの SpatialMath の vector3 は別の型で、混ぜて足せない（変換は [FromVector3](../../UnrealEngine/SpatialMath/FromVector3.md)）。

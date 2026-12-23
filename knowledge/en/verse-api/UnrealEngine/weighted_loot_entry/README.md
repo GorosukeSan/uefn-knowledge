@@ -1,7 +1,7 @@
 # weighted_loot_entry
 
 > Summary: A single option in a `weighted_loot_pool`. Holds a selection weight and an optional limit on how many times the entry can be selected in a single call to `SelectLoot`. Concrete subclasses define the loot that is returned when the entry is selected.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

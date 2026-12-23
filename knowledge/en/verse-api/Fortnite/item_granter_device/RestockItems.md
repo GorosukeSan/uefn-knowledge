@@ -1,7 +1,7 @@
 # item_granter_device.RestockItems
 
 > Summary: Restocks this device back to its starting inventory count.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ RestockItems<public>():void = external {}
 - The editor values below are results from a granter with no items registered (as placed).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RestockItems → GetItemGrantCountAtIndex` → `counts[0..3]=3,3,3,3`
+- v44.00: `RestockItems → GetItemGrantCountAtIndex` → `counts[0..3]=3,3,3,3`
 
 ## Example
 ```verse

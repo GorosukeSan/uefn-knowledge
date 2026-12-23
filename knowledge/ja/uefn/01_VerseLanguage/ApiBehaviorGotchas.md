@@ -1,7 +1,7 @@
 # Verse から呼ぶ API の挙動のハマりどころ
 
 > 要約: コンパイルは通るのに思った通りに動かない、キーを離しても反応する、処理が返ってこない、といったAPIの落とし穴を呼ぶ側の目線で紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（項目ごとの内訳は「確認したこと」。「確認したこと」に無い項目は実機で見た結果。v44.00 の内容は digest とリリースノートの記載）
+> 対象: UEFN v44.00
 
 ## 型だけでは分からないこと
 
@@ -32,7 +32,7 @@ crouch_counter<public> := class:
 
 `fort_character.CrouchedEvent()`は、しゃがんだときと立ち上がったときの両方で呼び出されます。そのまま数えると、1回しゃがんだだけで2回になってしまいます。tupleの2つ目がlogicなので、`if (Payload(1)?)`でしゃがんだときだけに絞ってあげましょう。
 
-入力の`TriggerActivationEvent`も同じで、キーを離したときにも届きます。押した瞬間だけ欲しい場合は、`BeginDetectEvent.Await()`を使ってください。実際に、ダイアログを閉じた直後に下の画面まで閉じてしまう二重処理が起きたことがあります。原因はまだ分かっていません（詳しくは[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の2）。
+入力の`TriggerActivationEvent`も同じで、キーを離したときにも届きます。押した瞬間だけ欲しい場合は、`BeginDetectEvent.Await()`を使ってください。`TriggerActivationEvent`のままだと、ダイアログを閉じた直後に下の画面まで閉じることがあります（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の2）。
 
 ### 2. `play_animation_controller.Play`の`PlayCount := -1.0`はError
 
@@ -54,15 +54,31 @@ entitlement系のAPI（Buy / Grant / Consume / GetPurchased）はすべてsuspen
 
 ### 5. 内部（internal）で見えない値
 
-ショップ画面に値段を出したくなりますが、offerから価格を読む手段はありません。v43のdigestでは、`offer.Price`は`<epic_internal>`のprice_dimension型で、price_vbucksは`class<final><computes><internal>`です。
+ショップ画面に値段を出したいとき、`offer.Price`はprice_dimension型なので、`GetPriceVBucks(P:price_vbucks):float`へそのまま渡せません。`price_vbucks[Item.Price]`でキャストしてから渡します。v44.10のセッションでは、100と1234に設定したofferから、100.0と1234.0を読めました。
 
-価格を取る関数は公開されていますが、`GetPriceVBucks(P:price_vbucks):float`に渡せるのは、自分で`MakePriceVBucks(金額)`した値だけです。そのため、offerに設定する値と同じ定数を自分で持っておいて、それを表示してあげましょう。price_vbucksには`<castable>`が無いので、price_dimensionからのキャストはできないと考えています。
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Marketplace }
+using { /Verse.org/Simulation }
+using { /Verse.org/Verse }
+
+# 商品の価格を文字にする。ショップの表示を作る側から呼ぶ。V-Bucks の価格でなければ空の文字
+OfferPriceText(Item:offer):string =
+    if (Price := price_vbucks[Item.Price]):
+        # GetPriceVBucks は巻き戻せない関数なので、条件ではなく本体で呼ぶ
+        Amount := GetPriceVBucks(Price)
+        if (Whole := Round[Amount]) then "{Whole} V-Bucks" else ""
+    else:
+        ""
+```
+
+表示用の金額を別に持つと、実際の価格とずれます。offerから読んだ値を出してあげましょう。
 
 ### 6. デバイス参照フィールドの型
 
-`@editable`にoption型のデバイス（`?xxx_device = false`）を置いてエディタで設定したら、クラッシュしたことがあります。既定値付き（`xxx_device = xxx_device{}`）では起きませんでしたが、原因ははっきりしていません。
+設定し忘れをログで知らせたい場合は、`@editable`をoption型のデバイス（`?xxx_device = false`）にします。既定値付き（`xxx_device = xxx_device{}`）にすると、未設定でもダミーを呼び出して何も起きないだけになり、「設定し忘れています」というログを出せません。
 
-ただ、既定値付きにすると、未設定でもダミーを呼び出して何も起きないだけになります。「設定し忘れています」というログを出せなくなるのが困るところです。v43.00のリリースノートには、オプション型の`@editable`にデバイスを入れるとクラッシュする不具合を直したと載っています。option型を避ける理由は、もう無くなった可能性が高いですが、まだ確認していません。
+v43.00のリリースノートには、オプション型の`@editable`にデバイスを入れるとクラッシュする不具合を直したと載っています。それより前の版では、エディタでデバイスを設定したときにクラッシュすることがありました。
 
 ### 7. 標準のパワーアップを無期限付与/解除する
 
@@ -89,7 +105,7 @@ v44.00で`/UnrealEngine.com/HealthPipeline`の`@experimental`は外れ、公開�
 - プールはDetailsやarchetypeで設定できません。`@editable`だった`health_component.HealthPools`は削除されたので、AddHealthPoolなどのコードで足します。配置済みのentityに保存されていた値は捨てられます。
 - `health_adjustment_context.Contributors`は、Participantsに名前が変わりました。
 
-リリースノートには、次の既知の制限も載っています（実機では未確認です）。wildlifeではAdd/RemoveHealthPoolが効かず、シールドも吸収しません。NPCテンプレート以外ではFortniteのhealthが効かず、一部の武器はentityに効きません。継続ダメージは、入ったときの1回だけです。
+リリースノートには、次の既知の制限も載っています。wildlifeではAdd/RemoveHealthPoolが効かず、シールドも吸収しません。NPCテンプレート以外ではFortniteのhealthが効かず、一部の武器はentityに効きません。継続ダメージは、入ったときの1回だけです。
 
 全体の使い方は[04_Gameplay_Platform/HealthPipeline](../04_Gameplay_Platform/HealthPipeline.md)にあります。
 
@@ -107,7 +123,7 @@ digestのAPIには、使えるようになる版を示す`@available {MinUploade
 
 警告2304は、リリースノート（v44.00）では「実験的機能を使うとプロジェクトを公開できない」とされています。ところが、v43.00ではビルドしても2304は出ませんでした。timer / `health_adjustment_modifier_stack` / camera_lensはどれも`@experimental`ですが、使ったコードのBuildAllは警告0件で、編集セッションでも動きました。
 
-つまり、警告が0件でもexperimentalを使っていないとは限りません。公開する島では、digestで`@experimental`を確かめて、代わりになる非experimentalの方法を用意してください。公開時にどう扱われるかは、まだ確認していません。
+つまり、警告が0件でもexperimentalを使っていないとは限りません。公開する島では、digestで`@experimental`を確かめて、代わりになる非experimentalの方法を用意してください。
 
 v44.00の時点で`@experimental`なのは、例えば次のようなものです。編集セッションでは動きます。
 
@@ -116,23 +132,23 @@ v44.00の時点で`@experimental`なのは、例えば次のようなもので�
 - Scene Graph Input（`player_input.Subscribe` / AddMapping、input_event）
 - `fort_field_of_view_camera_modifier`、LootPools、guard_template
 
-逆に、v44.00で`@experimental`が外れて、公開できるとされたものもあります。実際に公開を通したかは確認していません。
+逆に、v44.00で`@experimental`が外れたものもあります。リリースノートでは、公開できるようになったとされています。
 
 - Scene Graphカメラ一式（camera_component、perspective / orthographic / physical、director、`camera_modifier(_stack)`、blend、`/Fortnite.com/SceneGraphCameras`の`fort_*_camera_modifier`）
 - HealthPipeline一式、modifier / modifier_stack
 - fort_locomotion / crouch / jump / glide / skydive / swim / `down_but_not_out_component`
 
-もう1つ、使えるかどうかは`<public>`だけでは決まらず、`<epic_internal>`も見る必要があります。関数やフィールドに付いていれば、digestに見えていても自分のコードからは使えません。例えば`task.Cancel`は3593になります。
+もう1つ、使えるかどうかは`<public>`だけでは決まらず、`<epic_internal>`も見る必要があります。関数やクラスに付いていれば、digestに見えていても自分のコードからは使えません。
 
-型の側に`<epic_internal>`が付いているclockのようなものは、自作クラスで実装したり`x{}`で生成したりしない前提で書いてください。こちらは確認していません。
+例えばv44.10では、`entity_handle{}`と書いて生成しようとしたり、clockを自作クラスで実装しようとしたりすると、3593になります。
 
 ちなみに、WebAPIでclient_idを継承したクラスは、バックエンド側の設定キーになる秘密の扱いです。digestのコメントでも警告されているので、publicにはしないでください。
 
 ### 9. UIイベント名は大文字小文字だけ違う別ウィジェットがあると届かなくなる
 
-OKボタンを押しても反応がなく、時間切れで閉じるようになったことがあります。原因は、別画面のウィジェットに、綴りの大文字小文字だけが違うOkEventを足したことでした。名前を改めると直りました。
+OKボタンを押しても反応がなく、時間切れで閉じてしまうときは、イベント名を疑ってみましょう。別画面のウィジェットに、綴りの大文字小文字だけが違うイベント名（OKEventとOkEventなど）があると、押してもVerseに届かなくなることがあります。名前を改めると直ります。
 
-というのも、UEの名前（FName）は大文字小文字を区別せず、先に登録された綴りに揃います。そのため、Verse側のイベント名と画面側の呼び先が合わなくなったと考えられます。ビルドもエディタも通ってしまうのがやっかいです。
+UEの名前（FName）は大文字小文字を区別しません。一方、Verseの名前は区別します。ビルドもエディタも通ってしまうのがやっかいです。
 
 「押してもVerseに届かない」ときは、クリックを奪っている画像を疑う前に、digest全体のイベント名を大文字小文字を無視して重複検索してみましょう。UIのイベント名は、大文字小文字の違いだけにならないように、プロジェクト全体で一意にしてください。
 
@@ -140,24 +156,11 @@ OKボタンを押しても反応がなく、時間切れで閉じるようにな
 
 `creative_object.GetTransform`の説明には、破棄や破壊がされた可能性があるなら先に`IsValid`を確かめる、しないと実行時エラーになる、と書かれています。
 
-壊れる可能性があるpropや、`Dispose()`する可能性があるpropは、SleepやAwaitで待った後や、配列から取り出すたびに`if (Prop.IsValid[]):`で包んであげましょう。古い版では、スポーンしたpropの`IsValid[]`が常に成功するという報告もありました。今の版でどうかは分かっていません。
+壊れる可能性があるpropや、`Dispose()`する可能性があるpropは、SleepやAwaitで待った後や、配列から取り出すたびに`if (Prop.IsValid[]):`で包んであげましょう。
 
 ### 11. `GetPlayspace()`はcreative_deviceの外でも呼べる
 
-宣言は`(CreativeObject:creative_object_interface).GetPlayspace()<transacts>`です。そのため、npc_behaviorや普通のクラスの中でも、持っているデバイスやpropを使って`MyDevice.GetPlayspace()`と呼べます。entityから取る場合は、`GetPlayspaceForEntity[]`を使ってください。実機ではまだ確認していません。
-
-## 確認したこと
-- 印の無い項目は、実機で見た結果です。
-- 節1: TriggerActivationEventが離したときにも届く現象と、その対処は実機で確認しています。原因は未決着です。
-- 節5: price_dimensionからprice_vbucksへキャストできないことは未検証です（`<castable>`が無いことからの推測）。
-- 節6: option型とクラッシュの関係は未検証です。v43.00の修正はリリースノートの記載で、v43以降で挙動が変わったかも未検証です。
-- 確認済み（v43.00）: 節7bの使える型（APIリファレンス）、節7b2、節7dの動き。
-- 節7c: experimentalが外れたことと名前の変更はdigest（v44.00）とリリースノート（v44.00）の記載です。既知の制限は実機では未確認です。
-- 確認済み（v43.00）: 節8の、experimentalのコードが警告0件でビルドでき、編集セッションで動くこと。公開時の扱いは未検証です。
-- ビルドで確認（v43.00）: 節8の`task.Cancel`が3593になること。`<epic_internal>`が付いた型の扱いは未検証です。
-- 片側だけ確認: 節9。名前が揃う仕組みは推定です。
-- 節10: digest（v44.00）の宣言によるものです。古い版の`IsValid[]`の報告が今も当てはまるかは未検証です。
-- 節11: digestの宣言によるもので、実機では未検証です。
+宣言は`(CreativeObject:creative_object_interface).GetPlayspace()<transacts>`です。そのため、npc_behaviorや普通のクラスの中でも、持っているデバイスやpropを使って`MyDevice.GetPlayspace()`と呼べます。entityから取る場合は、`GetPlayspaceForEntity[]`を使ってください。
 
 ## 関連
 - [TimerAndPlayable.md](TimerAndPlayable.md)

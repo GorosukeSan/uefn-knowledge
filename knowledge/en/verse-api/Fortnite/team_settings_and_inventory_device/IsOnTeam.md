@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.IsOnTeam
 
 > Summary: Is true if `Agent` is on *Team*.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsOnTeam<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; GetTeamMembers, IsOnTeam and GetTeam of fort_team_collection agree): `Count of GetTeamMembers and IsOnTeam(P), compared with GetTeam of fort_team_collection` → `members=1 isOnTeam=1 playerTeamIndex0=0`
+- v44.00: `Count of GetTeamMembers and IsOnTeam(P), compared with GetTeam of fort_team_collection` → `members=1 isOnTeam=1 playerTeamIndex0=0`
 <!-- CHK:BEGIN -->
 
 ## Example

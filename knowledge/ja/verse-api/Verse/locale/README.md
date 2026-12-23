@@ -1,7 +1,7 @@
 # locale
 
 > 要約: メッセージのローカライズに使う `locale` 構造体。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

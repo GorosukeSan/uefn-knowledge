@@ -1,7 +1,7 @@
 # AI 作業記録の定型（依頼ごとの記録・判断待ち・自己レビュー・引継ぎ Todo）
 
 > 要約: AIのセッションが変わるたびに、何を変えて何が未確認なのか分からなくなる人向けの、作業記録の書き方です。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（1 つのプロジェクトでの運用経験）
+> 対象: UEFN v43.00
 
 ## はじめに
 
@@ -77,9 +77,6 @@ IDごとに、未検証 / 承認 / 却下 / 削除済み / 置換済み（後続
 ## やってしまいがちなこと
 
 記録の`status`だけを見て、「未検証はもう無い」と判断しないようにします。差し戻すときも記録ファイルは削除せず、「実装しました」で終える前に判断待ちを書いてください。
-
-## 確認したこと
-- 片側だけ確認: ここの書式は、1つのプロジェクトでの運用経験です。
 
 ## 関連
 - [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)、[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)、[AiProjectHealthAudit](AiProjectHealthAudit.md)

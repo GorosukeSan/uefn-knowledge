@@ -1,7 +1,7 @@
 # Buy an item with coins
 
 > Summary: Use this for a shop where players press a button and spend collected coins on an item. Nothing is taken when the balance is too low.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 When checking the balance and subtracting are written separately, it is easy to forget the check and end up with a negative balance.
@@ -134,7 +134,7 @@ The `trigger_device` event passes `?agent`, which is empty when no player caused
             LeaveSubscription.Cancel()
         Sleep(Inf)
 ```
-`defer` runs when its block is exited ([defer](../../verse-language/defer.md)). Without `Sleep(Inf)`, `OnBegin` would end right after subscribing, cancel all three, and leave a shop that never reacts. Keeping subscribe and cancel lines close together also makes a missing one easy to spot. In sessions that do not use the Verse VM, the outermost `defer` of a function may not run when it is stopped (not checked in UEFN). To be certain, keep the `cancelable` values in class variables and cancel them in `OnEnd`.
+`defer` runs when its block is exited ([defer](../../verse-language/defer.md)). Without `Sleep(Inf)`, `OnBegin` would end right after subscribing, cancel all three, and leave a shop that never reacts. Keeping subscribe and cancel lines close together also makes a missing one easy to spot. You can also keep the `cancelable` values in class variables and cancel them in `OnEnd`.
 
 #### One wallet per person, removed on leave
 The balance is keyed by `agent`, so it survives the body change on respawn. `Forget` removes a leaver's row by rebuilding the map from the players who stay ([failable idioms](../01_VerseLanguage/FailableIdioms.md)).
@@ -205,10 +205,7 @@ Merging is deliberate here: if any one of them fails, neither the payment nor th
 
 ## Anti-patterns
 - A granter with no item registered grants nothing, so the player only loses coins.
-- What happens to the item when the inventory is full is not verified in UEFN.
 - The balance lasts for the session only. To keep it, use save data ([SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Items and inventory](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

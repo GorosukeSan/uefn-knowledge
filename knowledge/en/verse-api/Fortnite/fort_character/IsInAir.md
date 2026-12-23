@@ -1,7 +1,7 @@
 # fort_character.IsInAir
 
 > Summary: Succeeds if this `fort_character` is standing in the air.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,9 +14,9 @@ IsInAir<public>()<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `TeleportTo the character 20m up and call Is...[] after 0.1 seconds (in the air) → after 2 seconds (landed)` → `air=1 falling=1 ground=0 velUp=-7.645139 | later air=0 ground=1`
+- v44.00: `TeleportTo the character 20m up and call Is...[] after 0.1 seconds (in the air) → after 2 seconds (landed)` → `air=1 falling=1 ground=0 velUp=-7.645139 | later air=0 ground=1`
 <!-- CHK:BEGIN -->
-- Verified (v44.00, in the editor; function value and whether it was falling as measured from position): `TeleportTo 20 m up and let it fall` → 1 while falling, 0 after landing
+- v44.00: `TeleportTo 20 m up and let it fall` → 1 while falling, 0 after landing
 
 ## Example
 ```verse

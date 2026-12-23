@@ -1,7 +1,7 @@
 # race
 
 > Summary: `race` starts two or more async expressions concurrently and returns the value of the first to finish. Losing arms are cancelled at their next suspension point and their defers run. On a tie the arm written first wins.
-> Applies to: UEFN v44.00 | Confidence: Verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Form | Result |
@@ -24,11 +24,12 @@
 - Tasks started with `spawn` inside an arm are not stopped when the arm loses ([spawn](spawn.md)). A [branch](branch.md) inside an arm is.
 - `return` in an arm cancels the others and leaves the function.
 - Put cleanup in defer. `<suspends>` functions cannot be called inside defer ([defer](defer.md)).
+- In sessions that do not use the Verse VM, the `defer` of a losing arm does not run if the arm was waiting in another `race`, `sync` or `rush` written in the same function as that `defer` (v44.10).
 - Do not rely on the first statements of later arms (such as a start signal). [rush](rush.md) starts every arm.
 - To leave a loop, inspect the race result and then `break`.
 
 ## Observed behaviour
-A UEFN live session (v44.00, VerseVM) matched the standalone runtime (Verified).
+The following hold in a UEFN live session (v44.00, VerseVM).
 - Winner's defer, then losers' from the last written.
 - On a tie, the arm written first wins.
 - When the first arm finishes without waiting, later arms never start.

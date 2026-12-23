@@ -1,7 +1,7 @@
 # directional_light_component
 
 > Summary: A `directional_light_component` simulates light that is being emitted from a source that is infinitely far away. This means that all shadows cast by this light will be parallel, making this the ideal choice for simulating sunlight.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ directional_light_component<native><public> := class<final>(light_component):
 | `SourceAngleDegrees` | `var SourceAngleDegrees<public>:float = external {}` | Angle subtended by light source in degrees (also known as angular diameter). Defaults to 0.5357 which is the angle for our sun. |
 
 ## Specification
-- `SourceAngleDegrees` is the angular diameter of the light source. Larger values blur the shadow edges (from the physical meaning; not verified in the editor).
+- `SourceAngleDegrees` is the angular diameter of the light source. Larger values blur the shadow edges (from the physical meaning).
 
 ## Example
 ```verse

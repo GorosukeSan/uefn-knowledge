@@ -1,7 +1,7 @@
 # InputPriorities (module-level functions and values)
 
 > Summary: InputPriorities (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input/InputPriorities`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input/InputPriorities`
 
 ## Values
 | Name | Declaration | Description (digest) |
@@ -12,6 +12,3 @@
 | `Game` | `Game<public>:rational = external {}` | Primary gameplay interaction. Lowest predefined priority. |
 
 ## Functions
-
-## Behavior in the editor
-(Unverified)

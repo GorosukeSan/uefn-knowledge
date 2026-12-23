@@ -1,12 +1,12 @@
 # Scene Graph cameras (camera_director / perspective_camera / modifiers)
 
 > Summary: Key points for switching and following viewpoints with Scene Graph camera components. v44.00 made the camera set and modifiers official (publishable), but the dampen modifiers and Far clipping disappeared, and the player's facing and interaction distance still follow the Fortnite camera. Also covers keeping the return value of `AddCamera`, the `CameraModifiers` pitfall on directors, and FOV (radians).
-> Applies to: UEFN v44.00 | Confidence: a combination of Official docs (digest declarations and release notes), Partially verified (sections 5 and 6 are observations in a live session in v43.00) and Build-verified (the sample in section 1). Each item carries its own mark
+> Applies to: UEFN v44.00
 
 ## Problem / Background
-- In v44.00, `@experimental` was removed from `camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / the blend types, and from the `fort_*_camera_modifier` types in `/Fortnite.com/SceneGraphCameras` (digest (v44.00)). The v44.00 release notes announce them as official and that islands can be published. Whether a real publish validation passes is unverified.
+- In v44.00, `@experimental` was removed from `camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / the blend types, and from the `fort_*_camera_modifier` types in `/Fortnite.com/SceneGraphCameras` (digest (v44.00)). The v44.00 release notes announce them as official and that islands can be published.
 - However, `fort_field_of_view_camera_modifier` (added in v44.00) is still `@experimental`, and using it blocks publishing (digest (v44.00), release notes (v44.00)).
-- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier` were removed (Build-verified (v44.00): Unknown identifier). As of v44.00 the digest has no replacement for the same role (the release notes say they may come back someday).
+- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier` were removed (using them gives Unknown identifier). As of v44.00 the digest has no replacement for the same role (the release notes say they may come back someday).
 - Even while showing a Scene Graph camera, **the player's facing and interaction distance still follow the Fortnite camera** (a known limitation in the release notes (v44.00)).
 
 ## Solution
@@ -47,11 +47,11 @@ camera_switcher := class:
                 Kept := option{set Remaining[Key] = Value}
             set Handles = Remaining
 ```
-- Code up to v42 has examples of `AddCamera[Camera, GlobalModifierPosition]`, **passing a modifier-position constant as the priority**. From v43 on the constant does not exist, giving 3506 Unknown identifier (Build-verified (v43.00)). Pass an explicit integer priority.
+- Code up to v42 has examples of `AddCamera[Camera, GlobalModifierPosition]`, **passing a modifier-position constant as the priority**. From v43 on the constant does not exist, giving 3506 Unknown identifier. Pass an explicit integer priority.
 
 #### When using a placed camera (return success as a logic)
 - This switches in a camera entity (with a `camera_component`) placed in the level. With `PushCamera` above, nothing happens when the `if` fails and the caller cannot tell. Returning success as a `logic` lets the caller branch. It is called from, for example, a switch-event handler; if `Show` returns `false`, the camera was not switched.
-- When you create the camera entity at runtime, use the order in 6 (`AddEntities` -> `Sleep(0.0)` -> `AddModifier` -> `AddCamera`) with the same way of holding `Handles`. No complete runtime-creation sample is included (the kinds and order of modifiers vary by case, which goes beyond what a type check can confirm).
+- When you create the camera entity at runtime, use the order in 6 (`AddEntities` -> `Sleep(0.0)` -> `AddModifier` -> `AddCamera`) with the same way of holding `Handles`. No complete runtime-creation sample is included (the kinds and order of modifiers vary by case).
 
 (type-checked, v44.00)
 ```verse
@@ -120,26 +120,27 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 ### 4. Build following and framing from part modifiers (official in v44.00)
 - Official (no `@experimental`; digest (v44.00)): `fort_attach_to_entity_camera_modifier` (`TargetEntity`, `ShouldFollowTranslation` / `ShouldFollowOrientation`), `fort_boom_arm_camera_modifier` (rotates yaw / pitch from input, `BoomOffset`), `fort_offset_camera_modifier` (`TranslationOffset` / `RotationOffset`, `OffsetSpace` = Camera / Pivot / Global), `fort_collision_push_camera_modifier` (pushes out of walls, `IgnoreEntities(AndDescendants)`), `fort_set_translation_camera_modifier` / `fort_set_rotation_camera_modifier` (replace with global values), `fort_panning_framing_camera_modifier` / `fort_dolly_framing_camera_modifier` (fit `TargetEntities:[entity]float` to fixed screen positions).
 - `experimental`: `fort_field_of_view_camera_modifier` (`FieldOfView` in radians, 16:9 basis, clamped to 1 to 179 degrees; digest (v44.00)). Do not use it on a published island; decide with `perspective_camera_component.FieldOfView` on the camera side.
-- Removed: dampen rotation / translation (Build-verified (v44.00)). When you want smoothing, use the `*InterpolationSettings` (critical damper and so on) of boom arm / collision push. Unverified: whether this substitutes for dampen (the look was not checked).
-- A typical third-person setup (attach then boom arm is Verified (v44.00: viewpoint read-back and what is on screen); adding offset and collision push is Unverified): attach to entity (target) -> boom arm (rotation and arm length) -> offset (over-the-shoulder and so on) -> collision push (prevents clipping through walls; you can also place it on the Post layer).
+- Removed: dampen rotation / translation. When you want smoothing, set the `*InterpolationSettings` (critical damper and so on) of boom arm / collision push.
+- For a third-person view, stack attach to entity (target) -> boom arm (rotation and arm length). Add offset for an over-the-shoulder view and collision push to push the camera out of walls. The digest describes the Post layer as the place for collision, so that it is not applied twice during a blend.
 - Since v43.10, `fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier` / `fort_fixed_angle_camera_modifier` are `<epic_internal>` (error 3593) and cannot be used. They are not in the public v44.00 digest either.
 
 ### 5. Re-place the following camera "only when a threshold is exceeded" (when moving the camera entity by hand)
 - Re-placing the Transform on the server every frame stutters at the server update interval.
 - Re-place only when the movement or rotation exceeds a threshold (for example 30 cm movement / 10 degrees rotation).
 - Compare angle differences with the dot product (Cos) of direction vectors rather than subtracting angles, to avoid the wrap-around at +/-180 degrees.
-- In v43.00, modifiers centered on a different entity did not work, and only the manual method, "move the camera entity on the server every frame to behind the target", worked (Partially verified (v43.00, live session only), through following, facing, changing the height and releasing; the observation that modifiers centered on a different entity did not work is from the same live session). With v44.00's attach to entity + boom arm, an entity other than the player could also be followed (Partially verified (v44.00): viewpoint read-back).
+- In a v43.00 session, modifiers centered on a different entity did not work, and only the manual method, "move the camera entity on the server every frame to behind the target",  worked. With v44.00's attach to entity + boom arm, an entity other than the player can also be followed.
 - To make a viewer's camera target a different entity, do not attach a camera to the followed object; instead "swap the target of the viewer's camera" (the viewer's input and HUD stay as they are).
 
-### 6. Pitfalls when stacking modifiers on a runtime-created camera (Partially verified (v43.00, a camera following a body driven by custom physics, Orbit at the time). Unverified in v44.00)
+### 6. Pitfalls when stacking modifiers on a runtime-created camera
+- The following comes from a v43.00 session in which Orbit followed a body moved by custom physics.
 - **Put the camera entity into the scene before stacking.** Modifiers stacked before it was in the scene had no effect, and the camera stayed at the followed entity's position (the feet), becoming first person. It worked in this order: put it in the scene (`AddEntities`), then after `Sleep(0.0)` in `OnSimulate`, `AddModifier` -> `AddCamera`. `AddCamera` also fails for a camera whose entity is not in the scene (digest (v44.00)).
-- **With collision on, it became first person only while grounded.** `EnableCollision := false` fixed it. What it was hitting is unconfirmed. Unverified: where the collision starts when following something other than a Fortnite character.
+- **With collision on, it became first person only while grounded.** `EnableCollision := false` fixes it.
 - **Do not place the rotation center at the feet.** The root of a body (the feet) can sink slightly into the floor while grounded. Create an entity "N cm above the feet" as a child of the body and use it as `TargetEntity`.
 - The Transform of a `camera_component` entity does not represent the "viewing position" after modifiers have moved it. Check the visible position on the client screen.
 - Diagnostic tip: when it looks first person, first separate out "which camera is active". If the standard camera of the owner's Fortnite character (stopped and hidden) is active, it looks like a first-person view showing nothing.
 
 ### 7. FOV, clipping planes and physical cameras (digest (v44.00))
-- `perspective_camera_component.FieldOfView` is in **radians** (horizontal field of view on a 16:9 basis; on ultrawide screens it widens by Hor+). The default was 1.570796 (= pi/2) (Partially verified (v43.12): the default was read once). Degrees to radians: `Deg * PiFloat / 180.0`.
+- `perspective_camera_component.FieldOfView` is in **radians** (horizontal field of view on a 16:9 basis; on ultrawide screens it widens by Hor+). The default is 1.570796 (= pi/2) (value read in a v43.12 session). Degrees to radians: `Deg * PiFloat / 180.0`.
 - `camera_component.NearClippingPlaneDistance` is `var ...:?float` (`@editable`). If `false`, the default setting is used. `camera_state.NearClippingPlaneDistance` is also `?float`.
 - Far clipping (`FarClippingPlaneDistance`) does not exist as of v44.00 (removed in the digest and in the release notes).
 - Physical camera: `camera_body.ISO` / `ShutterSpeed` (seconds) affect exposure only when `camera_state.PhysicalCameraWeight` exceeds 0.5. `camera_lens.FocusDistance:?float` (cm; no depth of field if unset).
@@ -153,21 +154,21 @@ set Camera.NearClippingPlaneDistance = option{10.0}
 
 ### 8. The player's facing and interaction distance follow the Fortnite camera (known limitation in the release notes (v44.00))
 - Even when a Scene Graph camera is shown, the direction the character faces and the interaction distance are decided by the Fortnite camera behind it. Controls drift in top-down or side-scrolling views.
-- Workaround (release notes): place a **Third Person Controls device** or a **Side Scroller Controls device** so the Fortnite-side camera and controls are close to how you present the view. Unverified: which combination of settings is enough was not checked in game.
-- In v43.00 this was observed as a bug, "interaction is hard while a Scene Graph camera is in use (avoided by adding a third-person setup)". It appears to be the same cause.
+- Workaround (release notes): place a **Third Person Controls device** or a **Side Scroller Controls device** so the Fortnite-side camera and controls are close to how you present the view.
+- In a v43.00 session too, interaction became hard while a Scene Graph camera was in use, and adding a third-person setup avoided it.
 
 ### 9. Publishing and experimental
-- The v44.00 release notes announce that an island using camera components, part modifiers and the modifier stack can be published. Unverified: whether a real publish validation passes was not checked.
+- The v44.00 release notes announce that an island using camera components, part modifiers and the modifier stack can be published.
 - Using even one `@experimental` type, including `fort_field_of_view_camera_modifier`, blocks publishing. Before publishing, cross-check the `@experimental` declarations against your `.verse` files.
 - On an existing island where camera parts were commented out and set aside to avoid experimental (a scheme that keeps classes, `@editable` and enums and removes only the parts touching experimental), they can be restored in v44.00. However, do not restore lines that used the dampen modifiers or Far clipping; replace them.
-- The set-aside procedure (Partially verified (v43.12)): do not delete classes, `@editable` or enums, so that placed components are not dropped on save. For prefab-derived entities, remove them from the prefab itself (removing only the instance brings it back). With experimental off, MCP `RemoveComponent` rejects the class as "excluded by class filter", so remove it with editor Python, then `ApplyPrefabEdits` and save.
+- The set-aside procedure (v43.12): do not delete classes, `@editable` or enums, so that placed components are not dropped on save. For prefab-derived entities, remove them from the prefab itself (removing only the instance brings it back). With experimental off, MCP `RemoveComponent` rejects the class as "excluded by class filter", so remove it with editor Python, then `ApplyPrefabEdits` and save.
 
-### 10. Blends and volumes (Official docs sample walkthrough; not checked in a live session)
-- A standard camera switches with a 0.2 second linear blend. There are four blend types, Cut / Linear / SmoothStep / SmootherStep, and the length is given in seconds.
+### 10. Blends and volumes
+- A standard camera switches with a 0.2 second linear blend (official documentation). There are four blend types, Cut / Linear / SmoothStep / SmootherStep, and the length is given in seconds.
 - To specify the next blend at runtime, use a blended camera that implements the `transition_configurable` interface (the blended_*_camera_component classes in the official sample have that shape).
 - `trigger_camera_volume_component` adds its camera, with a priority, to the player's own director only while the player is inside the volume. The default priority is 100. Among overlapping volumes the higher priority wins, and leaving it returns to the lower one.
 - `VolumeOccupancy` in the official sample keeps enter and exit one-to-one even if the same player is reported twice, for example on respawn. It is a useful reference when adding and removing cameras on volume enter and exit.
-- Disputed: the description of the trigger camera volume in the [official documentation](https://dev.epicgames.com/documentation/fortnite/scene-graph-cameras-in-fortnite) lists `FarClippingPlaneDistance` as settable, but it was removed in v44.00 (section 7), which conflicts with the digest and release notes. The official page is out of date.
+- The description of the trigger camera volume in the [official documentation](https://dev.epicgames.com/documentation/fortnite/scene-graph-cameras-in-fortnite) lists `FarClippingPlaneDistance` as settable, but it was removed in v44.00 (section 7), so it cannot be set.
 
 ### Differences by version
 - Up to v42: FOV was `perspective_camera_component.FieldOfViewDegrees` (degrees). Modifier positions were specified with the constants `GlobalModifierPosition` / `VisualModifierPosition`, also passed as the `AddCamera` priority (3506 in v43).

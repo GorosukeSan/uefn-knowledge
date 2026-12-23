@@ -1,7 +1,7 @@
 # fort_ability_span
 
 > Summary: Runs custom Verse logic over a window of the ability timeline, on the server. Subclass it and override AbilitySpanStarted and AbilitySpanStopped, then add the subclass to an ability. Do not add fort_ability_span itself: it does nothing on its own.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse
@@ -24,4 +24,4 @@ fort_ability_span<native><public> := class(fort_ability_timeline_element_span):
 | [AbilitySpanStopped](AbilitySpanStopped.md) | Called when the timeline reaches EndTime, or when the ability ends first (including for an EndTime of Inf). Canceled whe |
 
 ## Behavior in the editor
-- `AbilitySpanStarted` is called in the frame after `Use`, and `AbilitySpanStopped` is called on timeout or inside `Cancel`. When stopping, the ongoing `AbilitySpanStarted` is canceled first (verified (v44.10, in the editor)). → AbilityParticles
+- `AbilitySpanStarted` is called in the frame after `Use`, and `AbilitySpanStopped` is called on timeout or inside `Cancel`. When stopping, the ongoing `AbilitySpanStarted` is canceled first (v44.10). → AbilityParticles

@@ -1,7 +1,7 @@
 # healable.HealedEvent
 
 > Summary: Signaled when healing is applied to the `healable` object.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ HealedEvent<public>():listenable(healing_result)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Set health to 50 and Heal(10) → HealedEvent` → `healedEvents=1`
-- Verified (v44.00, in the editor; the difference of Get readings and the amounts passed by events): `Set health to 150/200 and shield to 40/150, then Damage(60) → Heal(70)` → 130 / 0 (DamagedShieldEvent 40, DamagedEvent 20) → 200 / 0 (HealedEvent 70)
+- v44.00: `Set health to 50 and Heal(10) → HealedEvent` → `healedEvents=1`
+- v44.00: `Set health to 150/200 and shield to 40/150, then Damage(60) → Heal(70)` → 130 / 0 (DamagedShieldEvent 40, DamagedEvent 20) → 200 / 0 (HealedEvent 70)
 
 ## Example
 ```verse

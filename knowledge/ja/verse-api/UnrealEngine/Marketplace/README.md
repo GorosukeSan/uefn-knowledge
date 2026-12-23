@@ -1,8 +1,7 @@
 # Marketplace（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `Marketplace`。直下の関数は 10 個（`BuyOffer`・`ConsumeEntitlement`・`GetEntitlementsChangedEvent`・`GetPriceVBucks`・`GetPurchasedEntitlements`・`GrantEntitlement`・`MakePriceVBucks`・`RestrictDirectPromptsToPurchase`など）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 関数
 | 関数 | digest の説明 |

@@ -1,7 +1,7 @@
 # skeletal_animation.Evaluate
 
 > Summary: skeletal_animation.Evaluate
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Evaluate<native><override>(InValue:skeleton)<reads>:skeleton
 - Overriding base functions
 
 ## Behavior in the editor
-- Not tested in the editor (v44.00): no way for user code to create the skeleton value for the argument has been found as of v44.00.
+- No way for user code to create the skeleton value for the argument has been found as of v44.00.
 
 ## Example
 ```verse

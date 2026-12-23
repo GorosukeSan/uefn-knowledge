@@ -1,7 +1,7 @@
 # objective.SignalProgressEvent
 
 > Summary: Signals `ProgressEvent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SignalProgressEvent<native><final><protected>()<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SignalProgressEvent twice without starting → number of ProgressEvent` → `activateEv=0 deactivateEv=0 completeEv=0 progressEv=0 state=Inactive`
+- v44.00: `SignalProgressEvent twice without starting → number of ProgressEvent` → `activateEv=0 deactivateEv=0 completeEv=0 progressEv=0 state=Inactive`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # day_night_cycle_mode
 
 > 要約: `day_sequence_device.DayNightCycleMode` で、デバイスが昼夜サイクルの時刻をどう制御するかを決める列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # Characters.GetInstigator
 
 > Summary: Returns a `game_action_instigator` interface for `InAgent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - Extension function: call `X.GetInstigator(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetInstigator → whether GetInstigatorAgent is the same player` → `back=same`
+- v44.00: `GetInstigator → whether GetInstigatorAgent is the same player` → `back=same`
 
 ## Example
 ```verse

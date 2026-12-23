@@ -1,7 +1,7 @@
 # easing_function
 
 > 要約: イージング関数の基底クラス（Evaluate で入力 0〜1 → 出力）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ easing_function<native><public> := class<abstract><computes><epic_internal>:
 | [Evaluate](Evaluate.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `easing_function として 3 種類を 0 と 1 で Evaluate` → `ends(0/1)=0.000000/1.000000 0.000000/1.000000 0.000000/1.000000 `
+- v44.00: `easing_function として 3 種類を 0 と 1 で Evaluate` → `ends(0/1)=0.000000/1.000000 0.000000/1.000000 0.000000/1.000000 `
 
 ## 例
 ```verse

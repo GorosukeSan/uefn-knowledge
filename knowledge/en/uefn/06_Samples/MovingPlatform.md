@@ -1,7 +1,7 @@
 # A platform that moves back and forth
 
 > Summary: For a platform or lift built from a Scene Graph entity that goes and returns, pausing at both ends.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -126,7 +126,7 @@ Mover.Play()
 
 #### Stop partway
 
-`Pause()` stops and `Play()` resumes from there. `Stop()` also leaves the platform where it is (checked once in game on v44.00), but where the next `Play()` starts from has not been checked. Use `Pause()` to keep the range.
+`Pause()` stops and `Play()` resumes from there. In a v44.00 session, `Stop()` also left the platform where it was, but the next `Play()` begins the animation anew instead of resuming ([Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)). Use `Pause()` to keep the range.
 
 ```verse
 # fragment
@@ -135,10 +135,8 @@ Mover.Pause()
 
 ## Anti-patterns
 
-- A standing player was carried along on a one-way 600 cm move (v44.10, one player. [DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)). Repeated round trips and two or more riders have not been confirmed.
+- In a v44.10 session with one player on it, the platform carried the player along on a one-way 600 cm move ([DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)).
 - See also [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) for platforms with collision.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) / [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) / [FallReset](FallReset.md)

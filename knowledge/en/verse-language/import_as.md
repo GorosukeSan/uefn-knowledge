@@ -1,7 +1,7 @@
 # @import_as
 
 > Summary: `@import_as` tells which engine-side type a digest type stands for. You cannot apply it.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

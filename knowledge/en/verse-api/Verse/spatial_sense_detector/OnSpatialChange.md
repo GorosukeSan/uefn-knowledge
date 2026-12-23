@@ -1,7 +1,7 @@
 # spatial_sense_detector.OnSpatialChange
 
 > Summary: Fires on overlap changes between this detector and a paired emitter.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnSpatialChange<native_callable><protected>(Emitter:spatial_sense_emitter, State
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `With a detector that overrides OnSpatialChange, place the emitter → RemoveFromEntity` → `onSpatialChange=[Active,Active,Active,Active,Active,Active,Active,Inactive]`
+- v44.00: `With a detector that overrides OnSpatialChange, place the emitter → RemoveFromEntity` → `onSpatialChange=[Active,Active,Active,Active,Active,Active,Active,Inactive]`
 
 ## Specification
 - In the editor: placing an emitter on a hearing detector that overrides `OnSpatialChange`, `Active` was reported repeatedly, and after `RemoveFromEntity`, `Inactive` came last.

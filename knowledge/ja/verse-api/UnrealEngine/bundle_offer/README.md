@@ -1,7 +1,7 @@
 # bundle_offer
 
 > 要約: 複数の `offer` を1つの購入可能なオファーにまとめる `bundle_offer`。含まれるオファーの一覧 `Offers` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

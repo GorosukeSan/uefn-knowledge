@@ -1,7 +1,7 @@
 # creative_device.MoveTo
 
 > Summary: Moves the `creative_device` to the specified `Position` and `Rotation` over the specified time, in seconds. If an animation is currently playing on the `creative_device` it will be stopped and put into the `AnimationNotSet` state.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -23,7 +23,7 @@ MoveTo<public>(Transform:(/Verse.org/SpatialMath:)transform, OverTime:float)<sus
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; the MoveTo result and the change of GetTransform): `Result of MoveTo(X+100, 0.5 s) and the change in GetTransform → TeleportTo to put it back` → `result=reached dx=100.000000 back=ok dxBack=0.000000`
+- v44.00: `Result of MoveTo(X+100, 0.5 s) and the change in GetTransform → TeleportTo to put it back` → `result=reached dx=100.000000 back=ok dxBack=0.000000`
 <!-- CHK:BEGIN -->
 
 ## Notes

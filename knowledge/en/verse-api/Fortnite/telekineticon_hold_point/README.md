@@ -1,7 +1,7 @@
 # telekineticon_hold_point
 
 > Summary: Used with `telekineticon_component.HoldPoint` to determine where on an object the object is held.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Items`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
 
 ## Declaration
 ```verse

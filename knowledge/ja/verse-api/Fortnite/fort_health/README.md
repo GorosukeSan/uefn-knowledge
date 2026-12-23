@@ -1,7 +1,7 @@
 # fort_health
 
 > 要約: Fortnite の「体力」ヘルスプールを表すクラス。識別は `fort_health_tag` に固定される。`health_pool_entry` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
 
 ## 宣言
 ```verse

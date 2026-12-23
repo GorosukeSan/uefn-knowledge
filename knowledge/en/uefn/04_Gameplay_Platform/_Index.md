@@ -54,7 +54,6 @@ Players joining and leaving, health and elimination, items, devices, NPCs, save 
 ## Testing, publishing and migration
 - [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md) — Live-session verification and how to take logs
 - [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md) — Separating debug features and pre-publish safeguards
-- [ShowcaseBuildFromExistingIsland](ShowcaseBuildFromExistingIsland.md) — Making a separate version from an existing island
 - [ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md) — A building system written only in Verse (design of the Procedural Building template)
 - [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md) — Choosing among template islands and Feature Examples, and the flashing rules
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md) — Publishing flow, Discover ranking and revenue (Creator Portal)

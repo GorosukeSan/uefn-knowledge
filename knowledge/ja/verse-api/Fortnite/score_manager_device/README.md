@@ -1,7 +1,7 @@
 # score_manager_device
 
 > 要約: 体験内のトリガーでスコアを操作するデバイス。最大トリガー回数に達したときの `MaxTriggersEvent` や、スコア出力の `ScoreOutputEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -83,6 +83,3 @@ score_manager_device<public> := class<concrete><final>(creative_device_base):
 | [GetScoreAward](GetScoreAward.md) | Returns the score to be awarded by the next activation. |
 | [SetToAgentScore](SetToAgentScore.md) | Sets the score to be awarded by the next activation to `Agent`'s current score. |
 | [GetCurrentScore](GetCurrentScore.md) | Returns the current score for `Agent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # navigation_path_start_non_navigable_error
 
 > Summary: There is currently no navigable point at the start.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ navigation_path_start_non_navigable_error<public> := class<computes><epic_intern
 
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - UEFN editor record: with the player entity as `Instigator`, finding a path 400cm forward from the feet gave this type (`error=start_non_navigable`). That level has no navmesh.

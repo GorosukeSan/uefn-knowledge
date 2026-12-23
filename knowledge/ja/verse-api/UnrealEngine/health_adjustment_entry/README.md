@@ -1,7 +1,7 @@
 # health_adjustment_entry
 
 > 要約: 適用する体力の変化量 `HealthDelta` と、調整の種類を表すカテゴリ `Categories` をまとめたクラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

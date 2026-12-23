@@ -1,7 +1,7 @@
 # 制御構文の落とし穴（束縛のスコープ・case の網羅・for と loop）
 
 > 要約: ifの中で作った名前が使えない、forから途中で抜けられない、caseの`_`が要る・要らないで迷う、というときに読む制御構文の決まりです。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント（Book of Verse）。7 はビルドで確認、8 は片側だけ確認
+> 対象: UEFN v43.00
 
 ## つまずきやすいところ
 
@@ -130,7 +130,7 @@ forのヘッダでは`var`を宣言できません。生成子を並べると直
 
 `return`は、スコープを抜ける最後の操作になる位置にしか置けません。ifの中で早めにreturnすることはできますが、式の途中には埋め込めません。
 
-branch（3556。[ConcurrencyRules](ConcurrencyRules.md)の5）、defer（[DeferCleanup](DeferCleanup.md)）、classのblock（[ClassInitialization](ClassInitialization.md)の3）の中にも書けません。spawnの本体に書けるかは、まだ確認していません。
+branch（3556。[ConcurrencyRules](ConcurrencyRules.md)の5）、defer（[DeferCleanup](DeferCleanup.md)）、classのblock（[ClassInitialization](ClassInitialization.md)の3）の中にも書けません。spawnの中に`return`を書いた場合は、3551になります。
 
 ### 6. セミコロンとカンマ
 
@@ -174,17 +174,11 @@ Verse全体が止まってしまうときは、次の6つをスクリプトで�
 5. `scene_event`を「受けて送る」関係が輪になっているもの。
 6. `Subscribe`した瞬間にコールバックが走る形。
 
-実際に走査したときは「必ず止まる」箇所は0件で、上限の無いflush型の`loop`のような弱い所が見つかりました。実際の原因は走査に出たものではありませんでしたが、将来のリスクをレビューで拾うのには使えます。
+「必ず止まる」とは言えない弱い所（上限の無いflush型の`loop`など）も、この一覧で見つかります。将来のリスクとして、レビューで拾っておきましょう。
 
 ## やってしまいがちな書き方
 
 束縛を`and`でつないで本体で使おうとする、forの中でbreakやcontinueを探す、open enumのcaseに「全部並べたから大丈夫」と`_`を書かない。この3つは先ほどの決まりに引っかかります。
-
-## 確認したこと
-- 公式ドキュメント（Book of Verse）で確認: 節1から節6。
-- ビルドで確認: 節7。
-- 片側だけ確認: 節8。スクリプトで走査した結果で、実際の原因は走査に出たものではありませんでした。
-- 未検証: 節5の、spawnの本体に`return`を書けるかどうか。
 
 ## 関連
 - [FailableRollback.md](FailableRollback.md)

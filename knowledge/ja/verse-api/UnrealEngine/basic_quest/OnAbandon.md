@@ -1,7 +1,7 @@
 # basic_quest.OnAbandon
 
 > 要約: 参加者がこのクエストを放棄したときに呼ばれる。`OnJoin` の逆で、`agent_quest_participant` の所属が `Objective` へ行った貢献を取り下げる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<override><native><native_callable>(Participant:(/Verse.org:)Progressio
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate → Join → Abandon` → `log=[activate,join,abandon]`
+- v44.00: `Activate → Join → Abandon` → `log=[activate,join,abandon]`
 
 ## 例
 ```verse

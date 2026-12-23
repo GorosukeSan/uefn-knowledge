@@ -1,7 +1,7 @@
 # unequip_item_query_event
 
 > 要約: アイテム装備解除時に使う `scene_event`で、装備解除を拒否できる。`Item` と `Errors` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

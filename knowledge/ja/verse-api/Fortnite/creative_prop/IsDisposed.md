@@ -1,7 +1,7 @@
 # creative_prop.IsDisposed
 
 > 要約: このオブジェクトが `Dispose()` や外部要因で破棄されていれば成功する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsDisposed<native><final><public>()<transacts><decides>:void
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、IsValid と IsDisposed・ほかの getter が一致）: レベルに置いていない既定の `creative_prop{}` では `IsDisposed[]` が成功し `IsValid[]` は失敗する。`Dispose()` を呼んでも状態は同じで、エラーにならない
+- v44.00: レベルに置いていない既定の `creative_prop{}` では `IsDisposed[]` が成功し `IsValid[]` は失敗する。`Dispose()` を呼んでも状態は同じで、エラーにならない
 <!-- CHK:BEGIN -->
 
 ## 例

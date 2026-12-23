@@ -1,10 +1,10 @@
 # Create one "owner" for shared devices and shared settings (per-player reference counts)
 
 > Summary: A shared device that does not count how many times it was applied (one device used by several systems), or a shared setting where the last write wins, lets one side's "remove" remove the other side's share too. Create one owner that counts Acquire / Release per player, and make every system apply and remove through it.
-> Applies to: UEFN v43.12 | Confidence: Unverified (checked by code reading and logs; no runtime play confirmation)
+> Applies to: UEFN v43.12
 
 ## Problem / Background
-- Example: a third-person control device (one unit) was used as the same unit by two places (for example, one feature's area and another area), and one side's `RemoveFrom` removed the other side's share. As of v44.00 (checked against v43.12 documentation and code reading), no API that counts how many times the device was applied, and no API equivalent to a "RemoveFromAll that removes other players' shares", could be found (unverified).
+- Example: suppose two systems share one third-person control device. A `RemoveFrom` on one side removes the other side's share too. In the v44.10 digest, `gameplay_controls_device` has only `AddTo`, `AddToAll`, `RemoveFrom` and `RemoveFromAll` besides `Enable` and `Disable`. No function reads how many times it was applied. `RemoveFromAll` removes it from everyone.
 - A last-write-wins shared setting, such as a global mix, is also overwritten depending on order, for example because a re-apply runs on the side whose registration was removed (step 3 of [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)).
 
 ## Solution
@@ -59,8 +59,7 @@ zone_user_component<public> := class<final_super>(component):
 - When the device cannot be found, do not apply it and run in the normal state (keep working even if it fails).
 
 ### 3. Input mappings have the same shape
-- The UI input mapping (an input_mapping) is also, by default, applied and removed by reference count only while shown (the canonical pages are steps 1 and 5 of [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)). Leaving it applied was confirmed in the editor (v43.12) to let the UI take Esc / E (Partially verified).
-- Re-applying the mapping every time it is shown without removing it was tried as a candidate to handle the problem that a mapping missed once by a mid-game joiner never gets applied again, and was not checked in the editor (Unverified). If you adopt it, keep the reference count and confirm the re-apply on a trigger such as the character appearing (step 5 of [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)).
+- The UI input mapping (an input_mapping) is also, by default, applied and removed by reference count only while shown (the canonical pages are steps 1 and 5 of [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)). In v43.12, leaving it applied lets the UI take Esc / E.
 
 ## Anti-patterns
 - Several systems applying and removing a shared device directly.

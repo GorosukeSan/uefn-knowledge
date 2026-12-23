@@ -1,7 +1,7 @@
 # CollisionProfiles (module-level functions and values)
 
 > Summary: CollisionProfiles (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/CollisionProfiles`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/CollisionProfiles`
 
 ## Values
 | Name | Declaration | Description (digest) |
@@ -18,7 +18,7 @@
 ## Functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Each profile's own channel, and the response when each profile's Channel is the other side (I/O/B, in the same order as the table rows)` → `StationaryIgnoreAll[stationary]=IIIIIIII StationaryOverlapAll[stationary]=OOOOOOOO StationaryBlockAll[stationary]=BBBBBBBB DynamicIgnoreAll[dynamic]=IIIIIIII DynamicOverlapAll[dynamic]=OOOOOOOO DynamicBlockAll[dynamic]=BBBBBBBB StationaryBlockVisible[stationary]=BBBBBBBI VisibilityOverlapAll[visibility]=OOOOOOOO `
+- v44.00: `Each profile's own channel, and the response when each profile's Channel is the other side (I/O/B, in the same order as the table rows)` → `StationaryIgnoreAll[stationary]=IIIIIIII StationaryOverlapAll[stationary]=OOOOOOOO StationaryBlockAll[stationary]=BBBBBBBB DynamicIgnoreAll[dynamic]=IIIIIIII DynamicOverlapAll[dynamic]=OOOOOOOO DynamicBlockAll[dynamic]=BBBBBBBB StationaryBlockVisible[stationary]=BBBBBBBI VisibilityOverlapAll[visibility]=OOOOOOOO `
 
 ## Specification
 - UEFN editor record: looking at the 8 by their own channels, `StationaryIgnoreAll` / `DynamicIgnoreAll` are `I` for all 8 channels, `...OverlapAll` are all `O`, `...BlockAll` are all `B`. `StationaryBlockVisible` is `BBBBBBBI` (only the last visibility is Ignore), and `VisibilityOverlapAll` are all `O`. Matches the table above.

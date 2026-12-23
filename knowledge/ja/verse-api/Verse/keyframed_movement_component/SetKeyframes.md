@@ -1,7 +1,7 @@
 # keyframed_movement_component.SetKeyframes
 
 > 要約: 相対キーフレーム（移動量・時間・イージング）と再生モードを設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse
@@ -13,8 +13,8 @@ SetKeyframes<native><public>(RelativeKeyframes:[]keyframed_movement_delta, Playb
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetKeyframes の前後で HasValidAnimation・Duration・IsPlaying` → `beforeSet=invalid afterSet=valid duration=0.500000 playing=false`
-- 片側だけ確認（v44.00 実機）: `pingpong で Up+100 / 0.3 秒 → 0.45 秒後の位置` → `pingpong@0.45s up=44.178037 playing=true`
+- v44.00: `SetKeyframes の前後で HasValidAnimation・Duration・IsPlaying` → `beforeSet=invalid afterSet=valid duration=0.500000 playing=false`
+- v44.00: `pingpong で Up+100 / 0.3 秒 → 0.45 秒後の位置` → `pingpong@0.45s up=44.178037 playing=true`
 
 ## 仕様
 - `PlaybackMode` が `OneShot` なら `Duration`（`?float`）に区間の合計が入り、`Loop` / `PingPong` なら空になる（UEFN 実機の記録: `duration=0.500000`）。

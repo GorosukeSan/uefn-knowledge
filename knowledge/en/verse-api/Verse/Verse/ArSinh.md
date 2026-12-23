@@ -1,7 +1,7 @@
 # Verse.ArSinh
 
 > Summary: Returns the inverse hyperbolic sine of `X` if `IsFinite(X)`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ ArSinh<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ArSinh(1)` → `0.881374`
+- v44.00: `ArSinh(1)` → `0.881374`
 
 ## Example
 ```verse

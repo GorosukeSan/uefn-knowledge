@@ -1,7 +1,7 @@
 # audio_player_device.Disable
 
 > 要約: このデバイスを無効にする。他のデバイスからのトリガーを受け付けなくなり、再生中の音声も止まる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Register(P) → Play(P) → 0.3 秒 → Stop(P) → Hide → Show → Unregister(P) → UnregisterAll → Disable → Enable` → `no error`
+- v44.00: `Register(P) → Play(P) → 0.3 秒 → Stop(P) → Hide → Show → Unregister(P) → UnregisterAll → Disable → Enable` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

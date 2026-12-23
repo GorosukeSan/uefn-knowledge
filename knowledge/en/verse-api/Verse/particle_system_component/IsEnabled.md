@@ -1,7 +1,7 @@
 # particle_system_component.IsEnabled
 
 > Summary: Succeeds if the component is enabled, fails if it’s disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override><native>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `With the first particle_system_component in the level: default → Disable → Enable (restore at the end)` → `none in level`
+- v44.00: `With the first particle_system_component in the level: default → Disable → Enable (restore at the end)` → `none in level`
 
 ## Example
 ```verse

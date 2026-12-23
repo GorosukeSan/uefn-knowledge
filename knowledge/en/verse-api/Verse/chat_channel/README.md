@@ -1,7 +1,7 @@
 # chat_channel
 
 > Summary: chat_channel
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse

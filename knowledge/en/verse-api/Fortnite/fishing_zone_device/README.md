@@ -1,7 +1,7 @@
 # fishing_zone_device
 
 > Summary: Used to add fishing mechanics to experiences, such as: * Fishing competitions between players. * Collecting fish as a resource. * Fishing minigames with their own rewards.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -44,6 +44,3 @@ fishing_zone_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Reset](Reset.md) | Resets the number of available uses for this device back to *Uses Allowed*. |
 | [Restock](Restock.md) | Returns all caught and removed items to the inventory. This only works when *Pool Type* is set to *Device Inventory*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

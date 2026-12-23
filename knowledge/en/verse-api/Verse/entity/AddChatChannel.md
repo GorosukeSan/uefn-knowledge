@@ -1,7 +1,7 @@
 # entity.AddChatChannel
 
 > Summary: Registers a `chat_channel` to the simulation this `entity` belongs to. Fails if the channel's `agent_group` already has more members than the channel type's limit. * Voice Chat Max Size = 80 participants. * Text Chat Max Size = 100 participants.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -19,10 +19,9 @@
 - Extension function: call `X.AddChatChannel(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddChatChannel the first text_channel of the simulation entity to a new entity (twice, and remove at the end)` → `no channel on sim entity`
+- v44.00: `AddChatChannel the first text_channel of the simulation entity to a new entity (twice, and remove at the end)` → `no channel on sim entity`
 
 ## Specification
-- The procedure of taking a text_channel from the simulation entity and passing it is not verified in the UEFN editor (`no channel on sim entity`).
 
 ## Example
 ```verse

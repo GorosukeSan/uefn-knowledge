@@ -1,7 +1,7 @@
 # scene_event のルーティング（SendUp / SendDown / 直接呼び出しの使い分け）
 
 > 要約: イベントを送ったのに相手に届かず、エラーも出ない。そんな人向けに、`SendUp`と`SendDown`が届く範囲と、直接呼び出しや`event`との使い分けを紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.00
 
 ## 兄弟には届かない
 
@@ -9,7 +9,7 @@ component同士で何かを知らせたい場合、手段はいくつかあり�
 
 ここで大事なのが、届く範囲です。`Entity.SendUp(E)`は自分のentityから祖先へ、`Entity.SendDown(E)`は自分のentityから子孫へだけ伝わります。**兄弟のentityや別の枝には一切届きません**。エラーも出ないので、気づきにくいです。
 
-実際にあった失敗例です。SimulationEntity直下に置いたプレイヤー管理componentが、`Entity.SendDown(撃破イベント)`していました。兄弟の機能の下には1件も届かず、「一人プレイで撃破されてもゲームオーバーにならない」バグになりました。
+たとえば、SimulationEntity直下に置いた管理componentが、`Entity.SendDown(撃破イベント)`したとします。兄弟のentityの下には1件も届かず、撃破に反応するはずの機能が動きません。
 
 もう一つ、OnBeginSimulationのときにタグ検索で宛先entityをキャッシュして送る方式も要注意です。後から実行時に生成されたentity（武器など）には届きません。
 
@@ -95,7 +95,7 @@ NotifySelf():void =
 |---|---|
 | 送り手が受け手を知らない、または受け手が増える可能性がある（Volumeの入退場、結果を報酬・リザルト・分析が受ける、価格変化を価格表示が受ける） | scene_eventをSendUp / SendDownします（受け手は消費しません） |
 | 受け手が1つに決まっていて、関数を呼ぶだけ | 祖先探索やワールド探索で辿って直接呼びます（[ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)） |
-| 同じ親の下に同種の受け手が複数あり、特定の1つだけ動かしたい（Widgetが2つある等） | 起動時に`FindDescendantComponents`で集めて直接呼びます（SendDownだと両方開きます。2つが別々の子entityにあると、閉じる通知は先に受けた方が消費してしまいます。同じentityのcomponent同士なら、消費しても両方に届きました） |
+| 同じ親の下に同種の受け手が複数あり、特定の1つだけ動かしたい（Widgetが2つある等） | 起動時に`FindDescendantComponents`で集めて直接呼びます（SendDownだと両方開きます。2つが別々の子entityにあると、閉じる通知は先に受けた方が消費してしまいます。同じentityのcomponent同士なら、消費しても両方に届きます） |
 | 局所的な1対1（Widget → 対象機能等） | 通常の`event(tuple(player, ...))`を使います |
 | 実行時生成のentityも含めて誰でも購読したい | 管理componentに公開`event(T)`を持たせて、scene_eventと**二本立て**にします |
 
@@ -110,7 +110,7 @@ player_registry_component<public> := class<final_super>(component):
 
 受け手は`OnSimulate`で、`loop: Payload := Registry.StateChangedEvent.Await() ...`のように待ちます。
 
-v43からは、自前の`event(t)`も`Subscribe`できます。cancelableが返り、実行時にコールバックが呼ばれて、Cancelした後は呼ばれません。v42までは3506になってできず、Awaitで受けるしかありませんでした。
+v43.00からは、自前の`event(t)`も`Subscribe`できます。cancelableが返り、実行時にコールバックが呼ばれて、Cancelした後は呼ばれません。v42までは3506になってできず、Awaitで受けるしかありませんでした。
 
 購読する場合は、cancelableを寿命ごとに管理してください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
 
@@ -151,10 +151,6 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 「受け手は1つ」と決めつけてscene_eventで特定の処理を起動すると、後で受け手が増えたときに二重実行や取り合いになります。宛先をタグ検索で一度だけキャッシュして、実行時生成のentityに届かないまま放置するのも避けてください。
 
 武器などの所有者を、OnSimulateの冒頭で1回だけ解決するのも危険です。祖先を辿ってagentを探す自前ヘルパーなどは、インベントリに入る前だと失敗して、ずっと無効になります。イベントのたびに解決し直してください。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 自前の`event(t)`の`Subscribe`の動き、同じentityのcomponent同士なら消費しても両方に届くこと、8の言い換えの形。
-- digestの宣言: `FindDescendant*`が自分のentityも含むこと。
 
 ## 関連
 - [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)

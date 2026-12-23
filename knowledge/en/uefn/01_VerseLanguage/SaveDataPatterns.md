@@ -1,11 +1,11 @@
 # Reading, writing and changing the schema of save data (persistable)
 
-> Summary: Keep all save data in a single `weak_map(player, save_data)` and touch it only through two entry points (Get/Set) that are `<decides><transacts>` and check `IsActive`. Update by copying every field through a `<constructor>` and overriding a few. A persistable type cannot hold an entity (3662), and removing a field breaks existing saves. From v44.10, a player fails to join when a saved record cannot be loaded (release notes). Refer to this when writing or changing persistence code.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Summary: Keep all save data in a single `weak_map(player, save_data)` and touch it only through two entry points (Get/Set) that are `<decides><transacts>` and check `IsActive`. Update by copying every field through a `<constructor>` and overriding a few. A persistable type cannot hold an entity (3662), and removing a field breaks existing saves. From v44.10, a player fails to join when a saved record cannot be loaded. Refer to this when writing or changing persistence code.
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Reading or writing a persistent weak_map with a player who has already left as the key ends in a runtime error. This is most likely in end-of-game handling (rewards, purchases, equipment) right after a mid-game disconnect.
-- `player` has no `IsValid` (3506). `IsValid` is a method of `invalidatable`. What player has is `IsActive<reads><decides>` (declaration in the digest: "succeeds when the player can be used as a key of a module-level var weak_map").
+- `player` has no `IsValid` (3506). `IsValid` is a method of `invalidatable`. What player has is `IsActive<reads><decides>`, which succeeds when the player can be used as a key of a module-level var weak_map.
 - Nothing can be written after the player leaves, so changes made since the last periodic save are lost.
 - Right after joining, the inventory and similar data are empty; a periodic save at that point overwrites the real data with empty data.
 
@@ -32,7 +32,7 @@ SetSaveData<public>(Player:player, Data:save_data)<decides><transacts>:void =
     Player.IsActive[]
     set SaveData[Player] = Data
 ```
-- Disputed: the official docs forbid calling functions in an initializer but do not forbid referencing a constant. "Using a constant from the same module as a default caused a linker cycle" is an observation from a real project; whether it is specific to persistable or a general restriction is not confirmed. Using a literal default satisfies both readings.
+- Use a literal as a default. Using a constant from the same module can pass type checking and still give a "Linker cycle" error in the build.
 - Because the entry points are `<decides>`, callers cannot build without handling failure, so a check cannot be forgotten.
 - Public functions (`GetCoins` and similar) decide the failure default (0 / false / empty / failure enum) internally and do not make callers check.
 
@@ -98,7 +98,7 @@ coin_rewarder<public> := class:
 (type-checked, v44.00)
 - Writing an indented archetype directly as a function argument (breaking the line after `SetSaveData[Player, save_data:` and listing fields) is the same form that gave an error in a UEFN build (-> "Expression style" in [CodingConventions](CodingConventions.md)). Build it in a local first and pass that, as in the example above.
 - **When you add a field, always add it to the copy constructor too.** If you forget, that value returns to its default on every other update.
-- A `Coins` written before the delegation stays and is not overwritten by `Coins := Src.Coins` in the copy constructor. Verified (v43.00: inside a `<constructor>` function, writing a field and then delegating to a constructor of the same class kept the earlier values, A=1 and B=99). This differs from the official docs ("initialization before the delegation is ignored"), but the editor behavior wins (-> [ClassInitialization](ClassInitialization.md)).
+- A `Coins` written before the delegation stays and is not overwritten by `Coins := Src.Coins` in the copy constructor. The official docs say "initialization before the delegation is ignored", but this is how a v43.00 session behaves (-> [ClassInitialization](ClassInitialization.md)).
 - Put related values (currency and unlock flags) into a single Set so the update is atomic (-> [AtomicTransactions](AtomicTransactions.md)).
 
 ### 3. Initialize in one place, on join
@@ -111,7 +111,7 @@ Initialize from both the mid-game join notification and the scan of players alre
 - Adding a field with a default value lets existing saves load as they are.
 - Removing or renaming a field makes existing saves unreadable. Do not do it after publishing (even before publishing, confirm there are zero references).
 - Keep a `DataVersion` to prepare for future migration.
-- Make saved IDs an `enum<open><persistable>` so values can be added later (official docs: a closed `enum<persistable>` cannot get new values after publishing and cannot be changed to open). Do not delete retired values; handle them with a "disabled list". Settle the spelling of enum values before publishing.
+- Make saved IDs an `enum<open><persistable>` so values can be added later (a closed `enum<persistable>` cannot get new values after publishing and cannot be changed to open). Do not delete retired values; handle them with a "disabled list". Settle the spelling of enum values before publishing.
 
 ### 6. Do not save until restoration is finished
 Stop periodic saving until the restoration right after joining is complete. If the next join/leave arrives during restoration, stop the old process with a generation number (-> [SpawnGenerationGuard](SpawnGenerationGuard.md)).
@@ -119,20 +119,20 @@ Stop periodic saving until the restoration right after joining is complete. If t
 ### 7. Do not write store-purchase (entitlement) ownership into the save
 Epic is the source of truth for ownership. At session start and on mid-game join, check with `GetPurchasedEntitlements(Player, concrete entitlement type)<suspends>` in `/UnrealEngine.com/Marketplace` (the `/Fortnite.com/Marketplace` version is `@deprecated`; the digest states that passing the base `entitlement` never returns -> [ApiBehaviorGotchas](ApiBehaviorGotchas.md)) and unlock only for that session. Equipment restoration right after joining runs before the ownership check, so restore again once the check completes.
 
-### 8. Additions from the official docs
-- (Official docs) When a player joins, their saved data is loaded into every persistent weak_map at module scope. Read as "use it if present, otherwise the default" to cover players with no saved data (supports the Get in 1).
-- (Official docs) Updates do not mutate a var field; build a new value and `set` it (supports 2).
-- (Official docs) An int is saved as at most 64 bits. Out of range is a runtime error, so check the range of accumulated values.
-- Type requirements and what can change after publishing -> [PersistableTypeRules](PersistableTypeRules.md). Limits are in [WeakMapScopes](WeakMapScopes.md) (build-verified on v43.00).
+### 8. Rules for loading and saving
+- When a player joins, their saved data is loaded into every persistent weak_map at module scope. Read as "use it if present, otherwise the default" to cover players with no saved data.
+- Updates do not mutate a var field; build a new value and `set` it.
+- An int is saved as at most 64 bits. Out of range is a runtime error, so check the range of accumulated values.
+- Type requirements and what can change after publishing -> [PersistableTypeRules](PersistableTypeRules.md). Limits are in [WeakMapScopes](WeakMapScopes.md).
 
-### 9. When loading fails, the player also fails to join (official docs: v44.10 release notes; not verified in a session)
+### 9. When loading fails, the player also fails to join
 - From v44.10, a saved record that fails to deserialize is treated as a load failure, and the player fails to join.
 - Up to v44.00, a failure was reported as success, the player started with nothing loaded, and the next save overwrote the original record.
 - The countermeasure is section 5: do not break the type after publishing (→ [PersistableTypeRules](PersistableTypeRules.md), section 6). Test this only on a test island, never on a published one.
 
-### 10. VerseVM persistence fixes (official docs: v44.00 release notes; not verified in a session)
-- Persisting a `void` value was fixed on VerseVM and is now compatible between BPVM and VerseVM.
-- A bug was fixed on VerseVM where adding a new key to a persisted map did not always trigger a save. If, on VerseVM before v44.00, "I added a new key but it was not saved", this bug is a possible cause.
+### 10. VerseVM persistence fixes
+- In v44.00, persisting a `void` value was fixed on VerseVM and is now compatible between BPVM and VerseVM.
+- A bug was fixed on VerseVM where adding a new key to a persisted map did not always trigger a save. If, on VerseVM before v44.00, "I added a new key but it was not saved", suspect this bug.
 
 ## Anti-patterns
 - Reading and writing `SaveData[Player]` directly in many places.

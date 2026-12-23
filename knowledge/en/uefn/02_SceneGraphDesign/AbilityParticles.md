@@ -1,7 +1,7 @@
 # Attach a Niagara effect to hands or head with Verse only
 
 > Summary: How to show an effect on a player's body part that follows their movement, without preparing prefabs or items in the editor.
-> Applies to: UEFN v44.10 | Confidence: Verified (the technique and the in-game behavior; the sample below itself is type-checked only)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 You have one Niagara asset and want it on a player's hand or head. Spawning a component on the character only places it at the root, so it does not follow the bones.
@@ -115,7 +115,7 @@ Building Verse after creating `NS_Foo` generates two names.
 | `NS_Foo` | class derived from `particle_system_component` | add it to an entity |
 | `NS_Foo_asset` | a `particle_system` value | the ability's `ParticleSystem`, a weapon's `MuzzleFlash`, and so on |
 
-| Tried | Result |
+| Tried (v44.10, one player) | Result |
 |---|---|
 | Head, `EndTime := 6.0` | Particles came from the head and disappeared after 6 seconds |
 | Both hands, `EndTime := 100000.0` | Both appeared and followed arm motion and teleport; `Cancel` removed them |
@@ -150,12 +150,7 @@ The ability has no way to pass User Parameters (public API as of v44.10). Add `N
 - Particle direction follows the bone. An effect that goes up flew sideways when put on the head, so adjust the direction in the asset.
 - A subclass of `fort_ability_point` or `fort_ability_span` also needs `Cancel<override>()<transacts>:void`, or it fails to compile (V3591).
 - `fort_template_ability` cannot be passed to `AddItemAbility` of `fort_item_ability_component` (V3509). To tie it to an item, call `Use` and `Cancel` from the item's `ChangeEquippedEvent` ([CallOrder](CallOrder.md)).
-
-## What was checked
-- Type-checked (v44.10): the sample code.
-- Verified in game (v44.10, one player): it works from Verse only, attaches to body parts, ends by time or `Cancel`, and `EndTime := Inf` ends at once.
-- Checked one way only: a custom ability that derives from `ability` can be passed to `AddItemAbility`, but it did not start by itself on equip.
-- Unverified: the button sample at runtime, how others see it, while sprinting, many at once, feet and chest.
+- A custom ability that derives from `ability` can be passed to `AddItemAbility`, but in v44.10 it did not start by itself on equip.
 
 ## Related
 - [PlayerEntity](PlayerEntity.md)

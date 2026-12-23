@@ -1,7 +1,7 @@
 # clock
 
 > Summary: A clock is an object that represents a current time.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ clock<native><public> := interface<computes><epic_internal>:
 | [GetSeconds](GetSeconds.md) | Get the current time from this clock |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Timer B with timer A as its ReferenceClock → does B stop when A is Paused` → `B(ref A) after0.3s=0.301000 afterApaused0.3s=0.301000`
+- v44.00: `Timer B with timer A as its ReferenceClock → does B stop when A is Paused` → `B(ref A) after0.3s=0.301000 afterApaused0.3s=0.301000`
 
 ## Notes
 - If you Pause the source of a timer set to ReferenceClock, the timers that follow it also stop (the seconds do not increase while the source is stopped).

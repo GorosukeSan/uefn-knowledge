@@ -1,7 +1,7 @@
 # debug_draw_channel
 
 > 要約: デバッグ描画のチャンネルを定義するための基底クラス（抽象）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse

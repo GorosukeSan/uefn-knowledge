@@ -1,7 +1,7 @@
 # fort_dampen_translation_camera_modifier
 
 > 要約: 臨界減衰ばねでカメラの移動を滑らかにするカメラモディファイア。各軸は独立して減衰する。`camera_modifier` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
 
 ## 宣言
 ```verse

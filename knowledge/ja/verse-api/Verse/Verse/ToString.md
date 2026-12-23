@@ -1,7 +1,7 @@
 # Verse.ToString
 
 > 要約: float / int / char / string を文字列にする。float は C の `printf("%f")` と同じ形（小数点以下 6 桁、指数表記なし）で、NaN は `NaN`、Inf は `Inf`、-Inf は `-Inf`。int はそのまま 10 進。文字列の中の `"{X}"` も同じ関数を通る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -25,7 +25,7 @@ ToString<native><public>(Character:char)<computes><predicts>:string
 - `<computes>`: 純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ToString(1.5), (0.1), (-3), (1.0e20), NaN, 無限大` → `f=1.500000 f2=0.100000 i=-3 big=100000000000000000000.000000 nan=NaN inf=Inf`
+- v44.00: `ToString(1.5), (0.1), (-3), (1.0e20), NaN, 無限大` → `f=1.500000 f2=0.100000 i=-3 big=100000000000000000000.000000 nan=NaN inf=Inf`
 
 ## 仕様
   - NaN → `NaN`、+Inf → `Inf`、-Inf → `-Inf`。

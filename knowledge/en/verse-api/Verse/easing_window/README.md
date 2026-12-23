@@ -1,7 +1,7 @@
 # easing_window
 
 > Summary: An easing function combined with a relative time window
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

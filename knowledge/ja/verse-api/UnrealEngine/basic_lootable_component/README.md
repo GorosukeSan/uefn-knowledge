@@ -1,7 +1,7 @@
 # basic_lootable_component
 
 > 要約: ルートプールと選択の仕組みを持つ `lootable_component`。選択時にルートプールを呼び出してルートを返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

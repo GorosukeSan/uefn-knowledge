@@ -1,7 +1,7 @@
 # creature_spawner_device
 
 > 要約: 指定した間隔で、カスタマイズ可能な種類のクリーチャーを1ウェーブ以上スポーンするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -52,6 +52,3 @@ creature_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [DestroySpawner](DestroySpawner.md) | Destroys this device. |
 | [EliminateCreatures](EliminateCreatures.md) | Eliminates all creatures spawned by this device. |
 | [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

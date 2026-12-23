@@ -1,7 +1,7 @@
 # Easing.EaseOut
 
 > 要約: ゆっくり終わるイージング。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse/Easing`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse/Easing`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ EaseOut<native_callable><public>(Value:float)<reads>:float = external {}
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `EaseOut(0.25), (0.5)` → `0.378138 0.684643`
+- v44.00: `EaseOut(0.25), (0.5)` → `0.378138 0.684643`
 
 ## 例
 ```verse

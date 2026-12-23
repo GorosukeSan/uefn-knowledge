@@ -1,7 +1,7 @@
 # entity_origin
 
 > Summary: class to provide alternative origin to the 'transform_component' as an entity
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

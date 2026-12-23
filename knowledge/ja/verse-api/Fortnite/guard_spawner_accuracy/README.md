@@ -1,7 +1,7 @@
 # guard_spawner_accuracy
 
 > 要約: `guard_spawner_device.Accuracy` で、NPC が標的を撃つときの精度を決める列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

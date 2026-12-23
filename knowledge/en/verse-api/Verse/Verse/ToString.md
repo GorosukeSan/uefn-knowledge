@@ -1,7 +1,7 @@
 # Verse.ToString
 
 > Summary: Makes a `string` representation of `Val`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@ ToString<native><public>(Character:char)<computes><predicts>:string
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ToString(1.5), (0.1), (-3), (1.0e20), NaN, infinity` → `f=1.500000 f2=0.100000 i=-3 big=100000000000000000000.000000 nan=NaN inf=Inf`
+- v44.00: `ToString(1.5), (0.1), (-3), (1.0e20), NaN, infinity` → `f=1.500000 f2=0.100000 i=-3 big=100000000000000000000.000000 nan=NaN inf=Inf`
 
 ## Specification
   - NaN → `NaN`, +Inf → `Inf`, -Inf → `-Inf`.

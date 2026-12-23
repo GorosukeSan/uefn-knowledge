@@ -1,7 +1,7 @@
 # movement_types（モジュール直下の関数・値）
 
 > 要約: `movement_types` モジュール。`Walking` と `Running` を値として持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI/movement_types`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI/movement_types`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

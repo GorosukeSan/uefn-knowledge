@@ -1,7 +1,7 @@
 # Verse.IsAlmostEqual
 
 > Summary: Succeeds if `Val1` and `Val2` are within `AbsoluteTolerance` of each other.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<computes>
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(1.0, 1.005) / (1.0, 1.1) with a tolerance of 0.01` → `ok fail`
+- v44.00: `(1.0, 1.005) / (1.0, 1.1) with a tolerance of 0.01` → `ok fail`
 
 ## Specification
 ```verse

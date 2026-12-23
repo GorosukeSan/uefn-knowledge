@@ -1,7 +1,7 @@
 # sight_emitter_component
 
 > 要約: エンティティが見られる対象であることを示すコンポーネント。可視点 `VisibilityPoints` と受動的な発信の有効化を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

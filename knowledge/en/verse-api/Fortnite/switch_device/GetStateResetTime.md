@@ -1,7 +1,7 @@
 # switch_device.GetStateResetTime
 
 > Summary: Returns the value of *State Reset Time*, in seconds, for the device. Returns -1.0 if *State Reset Time* is not used.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ GetStateResetTime<public>(Agent:agent)<transacts>:float = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetStateResetTime() / (P) as placed` → `global=-1.000000 agent=-1.000000`
+- v44.00: `GetStateResetTime() / (P) as placed` → `global=-1.000000 agent=-1.000000`
 <!-- CHK:BEGIN -->
 
 ## Notes

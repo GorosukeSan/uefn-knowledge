@@ -1,7 +1,7 @@
 # castable
 
 > Summary: `<castable>` lets the type of a class or interface be held as a value (`castable_subtype(t)`) and used for runtime type checks `T[X]`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -20,7 +20,7 @@ F(Kind:castable_subtype(key), Value:key)<computes><decides>:key =
 
 ## Rules
 - An ordinary downcast `derived[X]` does not need `<castable>`.
-- A class used in `castable_subtype(c)` must be `<castable>`; otherwise the UEFN build reports V3509 (a type checker tool may let it through).
+- A class used in `castable_subtype(c)` must be `<castable>`; otherwise the UEFN build reports V3509 (the type checker outside UEFN lets it through).
 - Subclasses inherit castability, so a child type can be passed as `castable_subtype(base)`.
 - Component searches such as `FindDescendantComponents` take `castable_subtype(component)`.
 - `castable_concrete_subtype(c)` is both castable and concrete.

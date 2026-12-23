@@ -1,7 +1,7 @@
 # Narrowing specifiers as far as possible (narrow in bulk, let the compiler send back)
 
 > Summary: narrow Verse effect specifiers (`<transacts>` → `<reads>` → `<computes>`) and access specifiers (`<public>` → `<internal>`) in bulk, then revert only where compile errors appear (3512, 3593, 3532, 3502 and others). Includes a table of what to revert and which definitions must not be narrowed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (done once on a project of about 1,000 files)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Over-wide specifiers, such as `<transacts>` on read-only functions or `<public>` definitions only used inside their module, cannot be fixed by hand one at a time. How far you can narrow depends on call relations, so guessing misses.

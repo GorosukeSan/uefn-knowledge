@@ -1,7 +1,7 @@
 # 失敗・decides・ロールバック
 
 > 要約: 途中で条件を満たさなかったのに書き換えた値はどうなるのか、V3512はなぜ出るのか、という失敗の仕組みを紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.00
 
 ## 書き方
 ```verse
@@ -70,9 +70,9 @@ failure_demo_device := class(creative_device):
 
 戻るのは、ローカルのvar、classのvarフィールド、配列の要素と追加、mapの追加と更新、varに入れたオブジェクトの差し替えです。呼び出しが何段深くても、失敗すれば途中の書き込みは全部戻ります。
 
-一方、経過した時間とログへの出力は戻りません。失敗した条件の中の出力には、`(Rolling Back)`が付くことがあります。
+`TeleportTo`でのキャラクターの移動や、entityの移動も同じで、条件が失敗すると取り消されます（[失敗コンテキストでの巻き戻し](../uefn/01_VerseLanguage/FailableRollback.md)）。
 
-Scene Graphの移動やcomponentの追加のような、ネイティブの書き込みが戻るかどうかは、UEFNではまだ確認していません。
+一方、経過した時間とログへの出力は戻りません。失敗した条件の中の出力には、`(Rolling Back)`が付くことがあります。
 
 ## 戻る範囲に注意
 
@@ -91,12 +91,6 @@ Scene Graphの移動やcomponentの追加のような、ネイティブの書き
 失敗コンテキストでは、指定子の無い関数、`spawn`、`<suspends>`の関数も呼べません。先に外で呼んで結果を受けてから、条件で調べます。
 
 UEFNのPrintは`<transacts>`なので、`if`の条件に書けます。
-
-## 確認したこと
-- 確認済み（v44.00）: `if (set O.N = 5, 1 > 2) {}`の後の値は元のままで、配列・mapへの追加も残らないこと。条件の中の`block`の`set`も戻ること。
-- 確認済み（v44.00）: 実行時エラーは`if`の中でも`else`に行かず止まること。
-- 片側だけ確認: 失敗した条件の中の出力に`(Rolling Back)`が付くこと。
-- 未検証: Scene Graphの移動やcomponentの追加などの書き込みが戻るかどうか。
 
 ## 関連
 [decides](decides.md) ／ [if](if.md) ／ [logic](logic.md) ／ [option](option.md) ／ [effects](effects.md) ／ [FailableRollback](../uefn/01_VerseLanguage/FailableRollback.md) ／ [FailableIdioms](../uefn/01_VerseLanguage/FailableIdioms.md)

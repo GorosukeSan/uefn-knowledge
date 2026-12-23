@@ -1,7 +1,7 @@
 # conversation_device.GetActiveConversationsCount
 
 > Summary: Returns the count of currently-active conversations with this device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ GetActiveConversationsCount<public>()<transacts>:int = external {}
 
 ## Properties (from the declaration)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

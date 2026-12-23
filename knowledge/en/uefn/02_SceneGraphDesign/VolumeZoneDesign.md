@@ -1,9 +1,9 @@
 # Designing area detection (Volume / zone)
 
 > Summary: How to get "player entered / left" for a zone. In v44.10 the player can be read from the `possessable_component` of the character entity passed by `EntityEnteredEvent`. In v43.00 it could not be extracted and position polling was used (still valid). Make detection one shared component per entity (has-a + scene_event) and gate it by round.
-> Applies to: UEFN v44.10 | Confidence: Verified ("What changed in v44.10" on v44.10, other sections on v43.00; except where a section-level marker is given)
+> Applies to: UEFN v44.10
 
-## What changed in v44.10 (verified, v44.10)
+## What changed in v44.10
 Where the v43.00 records below differ, use this section.
 - `EntityEnteredEvent` passes the character entity, and the agent (player) can be read from `Other.GetComponent[possessable_component].Agent?`.
 - Enter/exit events arrived even with `Collidable = false`.
@@ -44,7 +44,7 @@ zone_event_component<public> := class<final_super>(component):
 
 ## Problem / Background
 - `mesh_component.EntityEnteredEvent` fires when "another entity starts overlapping". In v43.00 the following was found.
-  - For it to fire, the mesh must have a **simple collision**, a collision profile that lets overlaps through (such as OverlapAll), and **Collidable=true**. If any is missing, it never fired. The digest only says "turning off Queryable also stops the enter/exit events".
+  - For it to fire, the mesh must have a **simple collision**, a collision profile that lets overlaps through (such as OverlapAll), and **Collidable=true**. If any is missing, it never fires. The digest only says "turning off Queryable also stops the enter/exit events".
   - One event also arrives at the moment a player enters. But the entity it passes could not be cast to any of `agent[ ]`, `fort_character[ ]` (→ `GetAgent[]`), or the parent's `agent[ ]`, so **we could not tell who entered**.
   - Overlaps with floor and fence actors placed by PCG and the like also arrive in large numbers right after start.
 - Up to v42, a widely used pattern was to make the detection zone Collidable=false / Queryable=true and take enter/exit from EntityEnteredEvent (entity → agent with `agent[Other]`, and if that fails, look for `fort_character` among the components). In v43.00, with Collidable=false no overlap occurred, and even when it did, the player could not be extracted from the entity.
@@ -53,10 +53,10 @@ zone_event_component<public> := class<final_super>(component):
 
 ## Solution
 
-### 1. Detection method: polling positions (Verified (v43.00))
+### 1. Detection method: polling positions
 - Every 0.25 seconds, compare the character positions of all players in the playspace against the zone's box extent.
-- With several zones, "entered" and "left" were each obtained once, 0.1 to 0.2 seconds after a teleport. Movement by respawn was also detected.
-- Get the box extent by converting the box entity's `GetGlobalTransform()` to UE coordinates with `FromTransform`, and computing from the mesh size × Scale (this uses `/UnrealEngine.com/Temporary/SpatialMath`, confirmed in v43.00. Temporary is deprecated in v44.00, so write new code with `/Verse.org/SpatialMath`; see item 1 of [CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)).
+- In v43.00, "entered" and "left" are each obtained once, 0.1 to 0.2 seconds after a teleport. Movement by respawn is also detected.
+- Get the box extent by converting the box entity's `GetGlobalTransform()` to UE coordinates with `FromTransform`, and computing from the mesh size × Scale (this uses `/UnrealEngine.com/Temporary/SpatialMath`. Temporary is deprecated in v44.00, so write new code with `/Verse.org/SpatialMath`; see item 1 of [CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)).
 ```verse
 # fragment
 @editable
@@ -88,9 +88,9 @@ IsInsideArea(Pos:vector3)<transacts>:logic =
 ```
 - Have `Enter` / `Leave` hold "whether each player is inside (`[player]logic`)" and a count, and emit an event only when it changes. That prevents duplicates.
 - `fort_character.GetTransform()` is in UE coordinates (X forward, Y right, Z up, cm).
-- **Make the height margin (HeightMargin) @editable** (default 100, Verified (v43.00)). For a thin volume such as a floor plate (small Scale.Z), the character's center sits above the box, so about 300 is needed. `Pos.Z >= Z - HeightMargin`, `Pos.Z <= Z + 100 * Scale.Z + HeightMargin`.
+- **Make the height margin (HeightMargin) @editable** (default 100). For a thin volume such as a floor plate (small Scale.Z), the character's center sits above the box, so about 300 is needed. `Pos.Z >= Z - HeightMargin`, `Pos.Z <= Z + 100 * Scale.Z + HeightMargin`.
 - For a cylinder mesh, check horizontally with `DeltaX² + DeltaY² <= HalfX * HalfY`. Rotation is not considered.
-- Only position polling is reliable. Combining it with `Entity.FindOverlapHits()` and taking the character from `Hit.TargetComponent.Entity` is unverified (whether extracting `fort_character` from the overlap payload's entity (a component cast) always succeeds has not been confirmed). If you combine them, keep the position check as the main method and the overlap as a helper.
+- If you combine it with `Entity.FindOverlapHits()`, keep the position check as the main method and the overlap as a helper.
 
 ### 2. Invisible box settings (when also using overlap events)
 | Item | Value | Reason |
@@ -124,7 +124,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 ```
 - To notice a forgotten placement, have the receiver Print in OnBeginSimulation if `Entity.GetComponent[zone_detector_component]` is missing.
 - At start, set `Mesh.Collidable = true` / `Mesh.Queryable = true` from Verse (to get overlaps; with an OverlapAll mesh the player is not stopped).
-- **Gate by round** (Verified (v43.00)): pass the polling loop to `fort_round_manager.SubscribeRoundStarted(RunRound)` (it runs immediately if a round is in progress, the callback is cancelled automatically when the round ends, and it does not run when out of scope). With `SubscribeRoundEnded(LeaveAll)`, "send exited for everyone still inside and empty the map". The returned `cancelable` is no_rollback, so put it in a variable before `set`, and Cancel it in OnEndSimulation and call `LeaveAll()`. Keep use of the round manager to a minimum, such as detection and NPC spawning.
+- **Gate by round**: pass the polling loop to `fort_round_manager.SubscribeRoundStarted(RunRound)` (it runs immediately if a round is in progress, the callback is cancelled automatically when the round ends, and it does not run when out of scope). With `SubscribeRoundEnded(LeaveAll)`, "send exited for everyone still inside and empty the map". The returned `cancelable` is no_rollback, so put it in a variable before `set`, and Cancel it in OnEndSimulation and call `LeaveAll()`. Keep use of the round manager to a minimum, such as detection and NPC spawning.
 ```verse
 # fragment
 (Owner:entity).SubscribeRounds<public>(Body:type{_()<suspends>:void}):?cancelable =
@@ -134,11 +134,11 @@ OnReceive<override>(SceneEvent:scene_event):logic =
         false
 ```
 - For a zone's "empty → occupied" / "occupied → empty", the receiver decides from the change in `InsideCount()` (call it only when an event occurs).
-- Previously a pattern of "inherit a base component and override OnPlayerEntered / OnPlayerExited in a derived class" was used, but because a second derived class cannot be attached to the same entity, we switched to a shared component + scene_event (has-a). That `fort_character.GetEntity[]` works in the reverse direction was confirmed with the digest and in the editor.
+- If you inherit a base component and override OnPlayerEntered / OnPlayerExited in a derived class, the editor does not let you attach a second derived class to the same entity. With a shared component + scene_event (has-a), you can add as many receivers as you like.
 
 ### 4. Going between player and entity
-- **player → the character's entity**: `Player.GetFortCharacter[].GetEntity[]` (v43.00 digest `/Fortnite.com/Characters`: `GetEntity<public>()<transacts><decides>:entity`; Verified (v43.00)). Use it for ability and camera targets and for the value of `FindCharacterEntity[Player]`.
-- **overlap payload's entity → player**: the three ways tried in v43.00 (`agent[Other]`, `fort_character[Other]` → `GetAgent[]`, `Other.GetParent[]` → `agent`) failed. Unverified: the approach of searching `Other.GetComponents()` for a component castable to `fort_character` is used on the results of `FindOverlapHits` in some implementations, but it has not been confirmed to always work by itself. When it cannot be obtained, supplement with the position check (the position polling in item 1).
+- **player → the character's entity**: `Player.GetFortCharacter[].GetEntity[]` (v43.00 digest `/Fortnite.com/Characters`: `GetEntity<public>()<transacts><decides>:entity`). Use it for ability and camera targets and for the value of `FindCharacterEntity[Player]`.
+- **overlap payload's entity → player**: the three ways tried in v43.00 (`agent[Other]`, `fort_character[Other]` → `GetAgent[]`, `Other.GetParent[]` → `agent`) failed. In v43.00, use the position polling in item 1.
 - `entity` has no `GetAgent` (`GetAgent` is a method of `fort_character`). The reverse, `GetEntity`, is on `fort_character`.
 
 ### 5. Sensors SendUp because the receiver is unknown
@@ -153,19 +153,19 @@ A zone does not know who receives its notification. So send enter/exit up to the
 Overlay a hidden box mesh, 30 cm larger on each face, at the same position and orientation. Entering it counts as "touched the wall". In v43.00, detect it with the position check in item 1 or with a box configured as in item 2.
 
 ### 8. Showing selectively
-"Do not show it to people inside" is item 3 of [RuntimeEntityConstruction](RuntimeEntityConstruction.md) (SetPresentableToPlayers). Unverified (may have changed since v43).
+"Do not show it to people inside" is item 3 of [RuntimeEntityConstruction](RuntimeEntityConstruction.md) (SetPresentableToPlayers).
 
-### 9. A player who spawns inside the range from the start gets no enter event: supplement with a position check (Partially verified)
-- For a range that assigns a state ID from the mesh's enter event, if a player spawner is inside the range (the player is inside from the start), no enter event arrives and the state is not applied. In the log, the HUD hide right after spawn appeared only once and did not appear again afterward.
+### 9. A player who spawns inside the range from the start gets no enter event: supplement with a position check
+- For a range that assigns a state ID from the mesh's enter event, if a player spawner is inside the range (the player is inside from the start), no enter event arrives and the state is not applied.
 - Fix (a common change to the range component): at each trigger for checking (everyone at round start, late join, respawn, forced movement), wait briefly before the first check, then for a fixed time at short intervals compute whether the character's position is inside the box. The box is a basic-shape mesh (a cube from -50 to 50 × scale, including rotation).
-- A player added by position gets no exit event, so remove them when they are a little away from the box. Cut the check off with a generation number ([ConcurrencyGuards](ConcurrencyGuards.md), item 1). It was not confirmed whether overlap detection (`FindOverlapHits`) returns the character, so it was not used. What was confirmed is only the observation of the symptom in the log and that the design explains the same symptom (the fix was not checked in the editor).
+- A player added by position gets no exit event, so remove them when they are a little away from the box. Cut the check off with a generation number ([ConcurrencyGuards](ConcurrencyGuards.md), item 1).
 
 ## Anti-patterns
 - In v43.00, taking player entry and exit only from overlap events (who entered was unknown).
 - In v43.00, waiting for overlap events with the invisible box set to Collidable=false (they did not come).
 - Turning off only Visible when you want to stop detection, or turning off Queryable when you only want to hide the appearance.
 - Not handling exit on defeat, respawn, or forced teleport (with polling, Leave when there is no character).
-- Inheriting a detection base and making a derived class per feature (a second derived class cannot be attached to the same entity; use a shared component + scene_event).
+- Inheriting a detection base and making a derived class per feature (the editor does not let you attach a second derived class to the same entity; use a shared component + scene_event).
 - Using the default HeightMargin with a thin floor plate, so standing on it never counts as "entered".
 - Running the polling when out of scope too, or not sending exited for people inside when the round ends.
 

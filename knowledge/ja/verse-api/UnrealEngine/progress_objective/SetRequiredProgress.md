@@ -1,7 +1,7 @@
 # progress_objective.SetRequiredProgress
 
 > 要約: 必要な進み具合を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@ SetRequiredProgress<native><final><public>(InRequiredProgress:float)<transacts>:
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate して進み 4 のまま SetRequiredProgress(4)` → `required=4.000000 progress=4.000000 stateAfterLoweringTo4=Complete text=[4 / 4]`
-- 片側だけ確認（v44.00 実機）: `Progress 2 にしてから RequiredProgress を 1 に下げる → -5 にする` → `required=1.000000 progressAfterLower=1.000000 negRequired=0.000000`
+- v44.00: `Activate して進み 4 のまま SetRequiredProgress(4)` → `required=4.000000 progress=4.000000 stateAfterLoweringTo4=Complete text=[4 / 4]`
+- v44.00: `Progress 2 にしてから RequiredProgress を 1 に下げる → -5 にする` → `required=1.000000 progressAfterLower=1.000000 negRequired=0.000000`
 
 ## 注意点
 - 進み具合が 4 のとき SetRequiredProgress(4) にすると、その場で State が Complete になる。

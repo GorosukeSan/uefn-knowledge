@@ -1,7 +1,7 @@
 # Map (module-level functions and values)
 
 > Summary: Map (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Functions
 | Function | Description (digest) |
@@ -11,4 +11,4 @@
 | [GetMapLayers](GetMapLayers.md) | Returns the registered map layers on the simulation entity. They are the live layers, only the concrete `member_info` is |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): the list of registration, priority, value limits and appearance is summarized → MapLayer.
+- v44.00: the list of registration, priority, value limits and appearance is summarized → MapLayer.

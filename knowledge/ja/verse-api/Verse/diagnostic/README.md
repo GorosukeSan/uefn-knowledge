@@ -1,7 +1,7 @@
 # diagnostic
 
 > 要約: ログにだけ出る不透明な診断メッセージ（diagnostic 同士・string と + でつなげる）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -11,4 +11,4 @@ diagnostic<native><public> := class<computes><epic_internal>:
 ```
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ToDiagnostic(1) + ToDiagnostic("two") + " three" を Print` → `printed`
+- v44.00: `ToDiagnostic(1) + ToDiagnostic("two") + " three" を Print` → `printed`

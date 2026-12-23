@@ -1,7 +1,7 @@
 # Editor launch parameters and migrating assets between UE and UEFN
 
 > Summary: use the UEFN launch parameters (`-ValkyrieProject` `-ValkyrieMap` `-ABSLOG` `-unattended`) to open a project or map directly, choose the log location and launch from scripts without stopping. Which directions the Migration Tool supports between UE and UEFN and what cannot be moved.
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Launching UEFN from scripts or automation stops at the project browser or dialogs.
@@ -9,7 +9,7 @@
 
 ## Solution
 
-### 1. Launch parameters (official documentation, checked 2026-12-17)
+### 1. Launch parameters
 - Two ways. In the Epic Games Launcher, open Manage on the Unreal Editor for Fortnite tile, enable Launch Options and write arguments in the launch argument field (the standard way). Or run the executable directly; direct launch can cause problems with updates or sign-in, so use it only when needed, for example from scripts.
 - Separate arguments with spaces, and quote values containing spaces. Names are case-insensitive.
 
@@ -22,7 +22,7 @@
 
 - Example: `-unattended -ValkyrieProject="<full path to .uefnproject>" -ValkyrieMap=<map name> -ABSLOG="<folder>\<name>.log"`
 
-### 2. Moving between UE and UEFN with the Migration Tool (official documentation, checked 2026-12-17)
+### 2. Moving between UE and UEFN with the Migration Tool
 - Steps: right-click a folder or asset in the Content Browser. For a folder (or folders mixed with assets) use **Migrate...**, for assets **Asset Actions > Migrate...**. Choose the destination `Content` folder, check the items in the Asset Report and press OK. You are asked whether to save unsaved items.
 - Supported directions: UE → UE (same or newer version), UE → UEFN, UEFN → UEFN (same or newer). **You cannot move from a newer version to an older one** (assets appear in the Content Browser but cannot be opened or edited). Contents of brand IP folders cannot be moved.
 - Requirements: the source is a UEFN or UE project from UE 5.1 or later. The destination is the latest Fortnite UEFN, or UE 5.1 or later, and must be the project's `Content` folder.
@@ -38,4 +38,4 @@
 
 ## Related
 - [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md), [AutomationToolSecurity](AutomationToolSecurity.md), [PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)
-- Official documentation (checked 2026-12-17): [Editor launch parameters](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite), [Migrating assets](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)
+- Official documentation (as of 2026-12-17): [Editor launch parameters](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite), [Migrating assets](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)

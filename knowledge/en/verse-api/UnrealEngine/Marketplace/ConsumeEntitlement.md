@@ -1,7 +1,7 @@
 # Marketplace.ConsumeEntitlement
 
 > Summary: Consumes a consumable `entitlement`. Fails if: * The `entitlement` is not consumable. * The `Player` does not own requested `Count` of `entitlement`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse

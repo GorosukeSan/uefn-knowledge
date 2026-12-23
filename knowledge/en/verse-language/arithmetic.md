@@ -1,7 +1,7 @@
 # Arithmetic
 
 > Summary: Arithmetic works on operands of the same type; only `*` mixes int and float. `int / int` yields a rational (fails on division by zero), `float / float` never fails. There is no `%`, `^` or `++`; use `Mod[]` and `Quotient[]`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 | Expression | Result type / error |
@@ -32,8 +32,8 @@
 - For your own types you can define `operator'+'` or `prefix'-'` as module-level functions. Defining `+` does not enable `set X += Y` (V3509), and comparison operators cannot be defined (V3514) ([overload rules](../uefn/01_VerseLanguage/OverloadRules.md)).
 
 ## Observed behaviour
-- `Verified` (v44.00): `-2 * 3 + 10 - 2 - 3` is -1 and `-7.0 / 2.0` is -3.5, same as in the standalone runtime.
-- `Verified` (v44.10): user-defined `+` and unary `-` behave as expected.
+- v44.00: `-2 * 3 + 10 - 2 - 3` is -1 and `-7.0 / 2.0` is -3.5.
+- v44.10: user-defined `+` and unary `-` run in a live session.
 
 ## Samples
 (type-checked, v44.10)

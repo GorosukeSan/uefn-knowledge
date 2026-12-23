@@ -1,7 +1,7 @@
 # shooting_range_target_track_device
 
 > 要約: プレイヤーが撃って様々なイベントを起こせる、カスタマイズ可能なポップアップターゲットを並べたトラックのデバイス。ブルズアイヒットやノックダウンなどのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -97,5 +97,5 @@ shooting_range_target_track_device<public> := class<concrete><final>(creative_de
 | [MoveToStart](MoveToStart.md) | Starts the target moving toward the start of the track. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `PopUp → PopUpEvent / PopDownEvent の回数` → `popUp→ popUp=0 popDown=0`
+- v44.00: `PopUp → PopUpEvent / PopDownEvent の回数` → `popUp→ popUp=0 popDown=0`
 <!-- CHK:BEGIN -->

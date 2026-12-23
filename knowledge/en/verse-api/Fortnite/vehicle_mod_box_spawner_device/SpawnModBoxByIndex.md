@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SpawnModBoxByIndex
 
 > Summary: Spawn the mod box at `Index` in the device's list. If a mod box is already spawned, despawn that first without triggering `BoxDestroyEvent`. * The first index in the list is `0` for Custom List Mod 1. * Does nothing if this device is disabled, *Possible Mods* is not set to `Custom List`, or `Index` is invalid.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SpawnModBoxByIndex<public>(Index:int):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DespawnBox → SpawnModBoxByIndex(1)` → `spawnedEvents=0 eventIndex=-99 current=-1 spawned=false`
+- v44.00: `DespawnBox → SpawnModBoxByIndex(1)` → `spawnedEvents=0 eventIndex=-99 current=-1 spawned=false`
 <!-- CHK:BEGIN -->
 
 ## Notes

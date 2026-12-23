@@ -1,7 +1,7 @@
 # stasis_args
 
 > Summary: Parameters for `fort_character.PutInStasis` function.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse

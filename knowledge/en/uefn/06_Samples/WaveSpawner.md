@@ -1,7 +1,7 @@
 # Spawn enemies in waves and advance when a wave is cleared
 
 > Summary: For defense-style "next wave after all are eliminated". An NPC spawner produces a set number, and the survivors are counted before moving on.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 The wave logic has to know how many enemies are still alive. Counting spawn requests instead of actual spawns can leave the wave waiting for enemies that never appeared.
@@ -183,10 +183,8 @@ They neither wait nor start the next wave; they change the number by one and fin
 Each wave has one more enemy. Also check the spawner limit on how many can exist at once.
 
 ## Anti-patterns
-- Having no way out when an enemy gets stuck or falls. The alive count never drops; add the time limit variation. Whether `EliminatedEvent` arrives for NPCs removed by falling has not been checked.
+- Having no way out when an enemy gets stuck or falls. The alive count never drops; add the time limit variation.
 - Handling an NPC immediately after spawning. See [NPC spawners and NPC control](../04_Gameplay_Platform/NpcSpawnerDevices.md).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [NPC spawners and NPC control](../04_Gameplay_Platform/NpcSpawnerDevices.md)

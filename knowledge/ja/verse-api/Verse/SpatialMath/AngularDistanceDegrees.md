@@ -1,7 +1,7 @@
 # SpatialMath.AngularDistanceDegrees
 
 > 要約: Degrees version of `AngularDistanceRadians`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -20,8 +20,8 @@ AngularDistanceDegrees<public>(Rotation1:rotation, Rotation2:rotation)<reads><pr
 - [Distance](Distance.md)（`1 - |内積|`、0〜1）とは単位が違う。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `単位回転と Up 軸 270 度の差（最短なら 90）` → `90.000000`
-- 確認済み（v44.00 実機、向きの内積の ArcCos・合成した回転の角度との一致）: `2 つの回転の角距離を、A.Invert() を掛けた回転の角度・向きの内積の ArcCos と比べる` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
+- v44.00: `単位回転と Up 軸 270 度の差（最短なら 90）` → `90.000000`
+- v44.00: `2 つの回転の角距離を、A.Invert() を掛けた回転の角度・向きの内積の ArcCos と比べる` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
 
 ## 注意点
 - `GetAngleDegrees()` は 0〜360 を返すが、この関数は最短側の 0〜180 を返す。

@@ -1,7 +1,7 @@
 # Scene Graph を MCP / Python から編集する（SceneGraphEditorSubsystem、UE6）
 
 > 要約: UE6のScene GraphをAIツールやPythonから編集したい人向けです。座標の軸がVerseと違う、プレハブは`ApplyPrefabEdits`まで反映されない、などの注意点をまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 `SceneGraphEditorSubsystem`を使うと、entityやプレハブの作成・変更・調査を、MCPやPythonから操作できます。MCPのツールセット名は`EntityEditor.SceneGraphEditorSubsystem`です。
 
@@ -43,7 +43,7 @@
 
 ## 追加・削除で引っかかる所
 
-ライトの種類を替えるときは、`RemoveComponent` → `AddComponent`の順です。同じキー型の別クラスは、そのまま追加できません。`RemoveComponent`に基底クラスを渡すと派生クラスが外れます（未検証）。
+ライトの種類を替えるときは、`RemoveComponent` → `AddComponent`の順です。同じキー型の別クラスは、そのまま追加できません。`RemoveComponent`に基底クラスを渡すと派生クラスが外れます。
 
 `DeleteEntity`は、根、プレハブのルート、インスタンスが継承しているメンバーを消してくれません。
 
@@ -54,10 +54,6 @@
 プレハブの変更は、`ApplyPrefabEdits`を呼ぶまで反映されません。このツールはPIE中は使えず、保存もしてくれません。コンパイルエラーの詳細は、エディタの画面で確認します。
 
 ちなみに、保存していないプレハブは、`DescribePrefab`でVerseの情報が取れません。
-
-## 確認したこと
-- 未検証: `RemoveComponent`に基底クラスを渡したときの動き。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 

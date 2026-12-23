@@ -1,7 +1,7 @@
 # @import_as
 
 > 要約: digestの型に付いている`@import_as`は何なのか、自分のコードに書けるのかを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## digestに出てくる形
 ```verse

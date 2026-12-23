@@ -1,7 +1,7 @@
 # cubic_bezier_easing_function
 
 > Summary: Cubic bezier easing function. See CubicBezierEasingFunctions for some basic easing values.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse

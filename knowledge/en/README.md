@@ -4,8 +4,8 @@ Problem-solving notes for UEFN and Verse. One topic per file; each category's `_
 
 ## How to read
 1. Pick a page from "Where to start" below or from a category's `_Index.md`.
-2. Read the `Summary`, `Applies to` (the UEFN version it was checked on) and `Confidence` lines at the top. If your UEFN is newer, confirm API names and declarations in your local digest files.
-3. The markers in the text (`Verified`, `Unverified`, `Disputed`, …) are explained in [CONVENTIONS.md](../../CONVENTIONS.md).
+2. Read the `Summary` and `Applies to` (the UEFN version it was checked on) lines at the top. If your UEFN is newer, confirm API names and declarations in your local digest files.
+3. The writing rules for these pages are in [CONVENTIONS.md](../../CONVENTIONS.md).
 
 ## Where to start
 | Task or symptom | Read first |
@@ -20,9 +20,7 @@ Problem-solving notes for UEFN and Verse. One topic per file; each category's `_
 | Changing code of an island that is already published | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
 | Porting code from an older UEFN version | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
 | Decide how to build entities and components | [ComponentLifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [OneComponentPerBasePerEntity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [SceneEventRouting](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
-| Check one API: its declaration, whether it can fail, how it behaves | [Verse language items](verse-language/_Index.md) | Types, syntax and specifiers one by one (how to write them, rules, samples, common mistakes) | Published |
-| [UE6: Scene Graph](ue6/SceneGraph/_Index.md), [features shared with UEFN](ue6/Features/_Index.md), [plugins](ue6/Plugins/_Index.md) | How to use the UE6 development branch and how it works (UEFN may behave differently) | Published |
-| [Verse API reference](verse-api/README.md) |
+| Check one API: its declaration, whether it can fail, how it behaves | [Verse API reference](verse-api/README.md) |
 
 ## Categories
 | Category | Contents | Status |
@@ -34,3 +32,5 @@ Problem-solving notes for UEFN and Verse. One topic per file; each category's `_
 | [05 Tooling and AI workflow](uefn/05_Tooling_AIWorkflow/_Index.md) | UEFN MCP and Python, PCG, safe build and save procedures | Published |
 | [06 Samples](uefn/06_Samples/_Index.md) | Verse you can copy as one file | Published |
 | [Verse API reference](verse-api/README.md) | Declaration, properties from the declaration and observed behaviour, per type and function | Published |
+| [Verse language items](verse-language/_Index.md) | Types, syntax and specifiers one by one (how to write them, rules, samples, common mistakes) | Published |
+| [UE6: Scene Graph](ue6/SceneGraph/_Index.md), [features shared with UEFN](ue6/Features/_Index.md), [plugins](ue6/Plugins/_Index.md) | How to use the UE6 development branch and how it works (UEFN may behave differently) | Published |

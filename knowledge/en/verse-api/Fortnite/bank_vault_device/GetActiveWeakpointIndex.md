@@ -1,7 +1,7 @@
 # bank_vault_device.GetActiveWeakpointIndex
 
 > Summary: Gets the active weakpoint's index starting at `0`, regardless of device's enabled state. Returns false if there is no active weakpoint, such as when the sequence is not active or directly after a weakpoint is destroyed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetActiveWeakpointIndex<override>()<transacts><decides>:int = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetActiveWeakpointIndex[] before and after StartSequence` → `beforeStart=none afterStart=0`
+- v44.00: `GetActiveWeakpointIndex[] before and after StartSequence` → `beforeStart=none afterStart=0`
 <!-- CHK:BEGIN -->
 
 ## Example

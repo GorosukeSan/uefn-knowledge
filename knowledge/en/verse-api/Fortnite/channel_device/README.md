@@ -1,7 +1,7 @@
 # channel_device
 
 > Summary: Sends an Event for every signal it receives. A simple relay to connect multiple devices together. It can also broadcast an event to the playspace and listen for any other channel devices broadcasting to the playspace.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -25,6 +25,3 @@ channel_device<public> := class<concrete><final>(creative_device_base):
 | Function | Description (digest) |
 | --- | --- |
 | [Transmit](Transmit.md) | Calls `ReceivedTransmitEvent`, optionally with `Agent` as the instigator. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

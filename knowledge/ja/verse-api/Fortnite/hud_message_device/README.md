@@ -1,7 +1,7 @@
 # hud_message_device
 
 > 要約: 1人以上の `agent` にカスタムの HUD メッセージを表示するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -66,6 +66,3 @@ hud_message_device<public> := class<concrete><final>(creative_device_base):
 | [GetDisplayTime](GetDisplayTime.md) | Returns the time (in seconds) for which the HUD message will be displayed. `0.0` means the message is displayed persiste |
 | [SetText](SetText.md) | Sets the *Message* to be displayed when the HUD message is activated. `Text` is clamped to 150 characters. |
 | [ClearAllMessages](ClearAllMessages.md) | Clears all queued *Messages* from all players that are affected by this HUD Message Device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

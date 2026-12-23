@@ -1,7 +1,7 @@
 # lootable_component.SelectLoot
 
 > Summary: Returns loot entities, as determined by `Instigator`. Fails if a loot selection cannot be made.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SelectLoot<public>(Instigator:?entity)<transacts><decides>:[]entity
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SelectLoot[false] and GetComponent[lootable_component] with the lootable_component type` → `viaBaseType: n=2(a=1,b=1,other=0) seen: instigator=none owner=set | GetComponent[lootable_component]=found`
+- v44.00: `SelectLoot[false] and GetComponent[lootable_component] with the lootable_component type` → `viaBaseType: n=2(a=1,b=1,other=0) seen: instigator=none owner=set | GetComponent[lootable_component]=found`
 
 ## Example
 ```verse

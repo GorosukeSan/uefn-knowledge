@@ -1,7 +1,7 @@
 # health_adjustment_modifier
 
 > 要約: 個々の調整エントリを評価して変更後のエントリを返すモディファイア（`modifier(health_adjustment_entry)` を継承）。`Context`・`Target`・`Pool` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

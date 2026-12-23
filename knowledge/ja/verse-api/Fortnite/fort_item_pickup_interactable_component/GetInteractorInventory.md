@@ -1,7 +1,7 @@
 # fort_item_pickup_interactable_component.GetInteractorInventory
 
 > 要約: `Agent` の `inventory_component` を返す。取得できなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,4 +16,4 @@ GetInteractorInventory<public>(Agent:agent)<transacts><decides>:inventory_compon
 - プレイヤーで呼ぶと、種類の付かない根の inventory_component が返った。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetInteractorInventory[P] が返すインベントリの種類` → `interactorInventory=plain`
+- v44.00: `GetInteractorInventory[P] が返すインベントリの種類` → `interactorInventory=plain`

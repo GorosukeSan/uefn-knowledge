@@ -1,7 +1,7 @@
 # vector2
 
 > 要約: `float` 成分を持つ2次元ベクトルの構造体。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

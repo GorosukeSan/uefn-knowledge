@@ -1,7 +1,7 @@
 # gameplay_camera_device.Disable
 
 > 要約: このデバイスを無効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Disable した固定点のデバイスで AddTo（無効のとき切り替わるか）` → `disabled before[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] addToWhileDisabled[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] after[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
+- v44.00: `Disable した固定点のデバイスで AddTo（無効のとき切り替わるか）` → `disabled before[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] addToWhileDisabled[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] after[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
 
 ## 例
 ```verse

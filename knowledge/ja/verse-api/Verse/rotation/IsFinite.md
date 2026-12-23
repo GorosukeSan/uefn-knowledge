@@ -1,7 +1,7 @@
 # rotation.IsFinite
 
 > 要約: Returns `Rotation` if it does not contain `NaN`, `Inf` or `-Inf`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -19,8 +19,8 @@
 - NaN の回転でも `GetAxis()` は -Forward、`GetAngleDegrees()` は有限の値（0 や 90）を返すことがあるので、確かめるにはこの関数を使う。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `IdentityRotation().IsFinite[]` → `ok`
-- 確認済み（v44.00 実機、NaN の回転だけ失敗し、当てたベクトルの IsFinite も失敗）: `Euler・YPR（度 / ラジアン）の読み戻しで回転を作り直し、ベクトルに当てて比べる。IsFinite は NaN の回転でも` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
+- v44.00: `IdentityRotation().IsFinite[]` → `ok`
+- v44.00: `Euler・YPR（度 / ラジアン）の読み戻しで回転を作り直し、ベクトルに当てて比べる。IsFinite は NaN の回転でも` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
 
 ## 例
 ```verse

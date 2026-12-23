@@ -1,7 +1,7 @@
 # SpatialMath.Distance
 
 > 要約: Returns the distance between `Rotation1` and `Rotation2`. The result will be between: * `0.0`, representing equivalent rotations and * `1.0` representing rotations which are 180 degrees apart (i.e., the shortest rotation between them is 180 degrees around some axis).
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -26,7 +26,7 @@ Distance<public>(V1:vector3, V2:vector3)<reads><predicts>:float = external {}
 - 2 乗の合計が double の範囲を超えると Inf（成分の差が約 1e154 を超えるとき）。Inf どうしの差は NaN。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `回転 0 と 180 度の Distance、点 (0,0,0)-(3,4,0) の Distance` → `rot=1.000000 vec=5.000000`
+- v44.00: `回転 0 と 180 度の Distance、点 (0,0,0)-(3,4,0) の Distance` → `rot=1.000000 vec=5.000000`
 
 ## 注意点
 - 比べるだけなら [DistanceSquared](DistanceSquared.md) と `R*R` を比べると `Sqrt` がいらない。

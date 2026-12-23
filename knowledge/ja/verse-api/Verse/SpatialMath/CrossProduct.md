@@ -1,7 +1,7 @@
 # SpatialMath.CrossProduct
 
 > 要約: Returns the right-handed cross product of `V1` and `V2`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -25,10 +25,10 @@ CrossProduct<public>(V1:vector3, V2:vector3)<reads><predicts>:vector3 = external
 | Up × Forward | +Left | −Left |
 - 座標との関係: `/Verse.org` の vector3 は UE のワールド（X 前・Y 右・Z 上）の Y を反転して Left にしたもの。UE の `FVector` の外積は X×Y=Z、つまり Forward×Right=Up で、Left で書き直すと Forward×Left=−Up。このため **UE（/UnrealEngine.com 版 `CrossProduct`）と同じ向きの結果になるのは `CrossProductLeftHanded` の方**。式からの導出（`diag(1,-1,1)` の行列式が −1）で、UEFN 実機で 2 つを並べて比べてはいない。
 - 平行・同じベクトルどうしは (0,0,0)。0 ベクトルの判定はしない（失敗しない）。
-- **片側だけ確認**（UEFN 実機）: Forward×Left は `CrossProduct` で +Up、`CrossProductLeftHanded` で −Up。
+- Forward×Left は `CrossProduct` で +Up、`CrossProductLeftHanded` で −Up。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Forward × Left を 2 つの関数で` → `cross={Forward = 0.000000, Left = 0.000000, Up = 1.000000} leftHanded={Forward = 0.000000, Left = 0.000000, Up = -1.000000}`
+- v44.00: `Forward × Left を 2 つの関数で` → `cross={Forward = 0.000000, Left = 0.000000, Up = 1.000000} leftHanded={Forward = 0.000000, Left = 0.000000, Up = -1.000000}`
 
 ## 注意点
 - UE（X/Y/Z）のコードから移植するときは、UE の `CrossProduct` と同じ向きになるのは [CrossProductLeftHanded](CrossProductLeftHanded.md)。そのまま `CrossProduct` に置き換えると法線の向きが逆になる。

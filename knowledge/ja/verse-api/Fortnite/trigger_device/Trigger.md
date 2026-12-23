@@ -1,7 +1,7 @@
 # trigger_device.Trigger
 
 > 要約: トリガーを発動する（TriggeredEvent が出る。agent を渡すとその agent が発動したことになる）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Trigger<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `TriggeredEvent を購読して Trigger()` → `events=1`
+- v43.12: `TriggeredEvent を購読して Trigger()` → `events=1`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # emp_volume_hazard_rocketracing_device
 
 > 要約: Rocket Racing の乗り物を減速させる設定可能な EMP ボリューム型ハザード。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -31,6 +31,3 @@ emp_volume_hazard_rocketracing_device<public> := class<concrete><final>(creative
 | [Enable](Enable.md) | Enable this device. While enabled, this slows Rocket Racing Vehicles. |
 | [Disable](Disable.md) | Disable this device. While disabled, this has no effect on Rocket Racing Vehicles. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

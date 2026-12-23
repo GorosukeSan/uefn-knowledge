@@ -1,7 +1,7 @@
 # fort_loot_pool_chest_rare
 
 > Summary: Rolls the loot of a rare Fortnite chest, the upgraded version a regular chest can spawn as.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/LootPools`
 
 ## Declaration
 ```verse

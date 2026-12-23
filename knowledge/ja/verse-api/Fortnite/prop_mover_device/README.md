@@ -1,7 +1,7 @@
 # prop_mover_device
 
 > 要約: 建物やプロップを動かし、さまざまな衝突イベントへの反応をカスタマイズするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -96,6 +96,3 @@ prop_mover_device<public> := class<concrete><final>(creative_device_base):
 | [GetTargetDistance](GetTargetDistance.md) | Returns the total distance (in meters) that the prop will move. |
 | [SetTargetSpeed](SetTargetSpeed.md) | Sets the speed (in meters per second) at which the prop will move to its destination. |
 | [GetTargetSpeed](GetTargetSpeed.md) | Returns the speed (in meters per second) at which the prop mover will move the prop to its destination. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

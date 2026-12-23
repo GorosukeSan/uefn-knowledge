@@ -1,7 +1,7 @@
 # quest_collection
 
 > Summary: The source of truth for quest participation. Home quests in one collection per scope: per player, per team or shared by the whole session. * Per player: each player's own quest log and achievements. * Per team: a team's missions, joined by a team participant. * Shared: one collection every participant joins for a server-wide goal.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

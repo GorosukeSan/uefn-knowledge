@@ -1,7 +1,7 @@
 # fort_hurdle_component
 
 > 要約: Component encapsulating traversal over low obstacles at full forward speed
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -46,6 +46,3 @@ fort_hurdle_component<native><public> := class<final_super><epic_internal>(compo
 | [Enable](Enable.md) |  |
 | [Disable](Disable.md) |  |
 | [IsEnabled](IsEnabled.md) |  |
-
-## 実機での挙動
-（未検証）

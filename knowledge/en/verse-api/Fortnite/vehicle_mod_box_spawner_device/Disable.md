@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.Disable
 
 > Summary: Disable the device and clear any active spawn timer. While disabled, it will be hidden and vehicle mod boxes will not spawn.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,9 +14,9 @@ Disable<override>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → IsEnabled, DespawnBox → SpawnBox while still disabled` → `enabledAfterDisable=false spawnWhileDisabled=(spawnedEvents=0 index=-99 spawned=true)`
-- Partially verified (v44.00, in the editor): `Disable a box that is out, remove it, SpawnModBoxByIndex(1), and check BoxSpawnedEvent and IsSpawned` → `spawnedBeforeDisable=true spawnedAfterDisable=true | disabled SpawnModBoxByIndex(1): events=0 spawned=true`
-- Partially verified (v44.00, in the editor): `GetSpawnCount while disabled, and BoxSpawnedEvent when respawning after Enable (control)` → `disabled: spawnCount=3->3 spawned=true | afterEnable respawn=[spawnedEvents=1 index=-1] spawnCount=4`
+- v44.00: `Disable → IsEnabled, DespawnBox → SpawnBox while still disabled` → `enabledAfterDisable=false spawnWhileDisabled=(spawnedEvents=0 index=-99 spawned=true)`
+- v44.00: `Disable a box that is out, remove it, SpawnModBoxByIndex(1), and check BoxSpawnedEvent and IsSpawned` → `spawnedBeforeDisable=true spawnedAfterDisable=true | disabled SpawnModBoxByIndex(1): events=0 spawned=true`
+- v44.00: `GetSpawnCount while disabled, and BoxSpawnedEvent when respawning after Enable (control)` → `disabled: spawnCount=3->3 spawned=true | afterEnable respawn=[spawnedEvents=1 index=-1] spawnCount=4`
 <!-- CHK:BEGIN -->
 
 ## Notes

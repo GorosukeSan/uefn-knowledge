@@ -1,7 +1,7 @@
 # shieldable
 
 > 要約: シールドを持つ Fortnite オブジェクトが実装するインターフェース。シールドは体力状態を変えずに受けるダメージを肩代わりする防護手段。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

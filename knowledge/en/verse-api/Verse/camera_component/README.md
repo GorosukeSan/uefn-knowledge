@@ -1,7 +1,7 @@
 # camera_component
 
 > Summary: Represents the physical body, lens of the camera and other cinematographic qualities, such as sensor size, aspect ratio lock/constraint, focal length, focus distance, post-process settings, etc.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -43,14 +43,14 @@ camera_component<native><public> := class<final_super><abstract>(component):
 | [GetEnterTransition](GetEnterTransition.md) | Get transition to use when entering this camera mode from `SourceCamera`. Only used if `GetExitTransition` of `SourceCam |
 
 ## Behavior summary
-- The default of `NearClippingPlaneDistance:?float` is `false` (unset = use the default settings) for all 4 kinds (partially verified (v44.00, in the editor)).
-- `NearClippingPlaneDistance` could read back `option{5.0}` / `option{-3.0}` / `false` as is. It does not reject negative values either (partially verified (v44.00, in the editor)).
-- Passing both perspective and orthographic to one entity in one AddComponents attaches only one camera_component, and the later orthographic is not found with `GetComponent` (partially verified (v44.00, in the editor). Only one of the same type family per entity).
-- v44.00 of `Evaluate` held by the `CameraModifiers` component returned the input with RenderLocation replaced by the camera entity's position (input Up=1 → entity position (0, 2000, -800)) (partially verified (v44.00, in the editor)).
+- The default of `NearClippingPlaneDistance:?float` is `false` (unset = use the default settings) for all 4 kinds (v44.00).
+- `NearClippingPlaneDistance` could read back `option{5.0}` / `option{-3.0}` / `false` as is. It does not reject negative values either (v44.00).
+- Passing both perspective and orthographic to one entity in one AddComponents attaches only one camera_component, and the later orthographic is not found with `GetComponent` (v44.00).
+- v44.00 of `Evaluate` held by the `CameraModifiers` component returned the input with RenderLocation replaced by the camera entity's position (input Up=1 → entity position (0, 2000, -800)) (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default NearClippingPlaneDistance of the 4 camera kinds` → `persp=none ortho=none phys=none director=none`
-- Partially verified (v44.00, in the editor): `set NearClippingPlaneDistance of perspective to 5 / -3 / false and read back` → `set5=5.000000 setMinus3=-3.000000 setFalse=none`
-- Partially verified (v44.00, in the editor): `Stack Up+100 on CameraModifiers of perspective (the stack the component holds) and Evaluate (input Up=1)` → `empty=(0.000000,2000.000000,-800.000000) withShift=(0.000000,2000.000000,-800.000000) afterCancel=(0.000000,2000.000000,-800.000000)`
-- Partially verified (v44.00, in the editor): `Number of camera_component attached to an entity, and casts to the 4 kinds` → `cameraComponentsOnEntity=1 isCam0=t directorIsCam=t perspIsDirector=f`
-- Partially verified (v44.00, in the editor): `AddComponents both perspective and orthographic to one entity` → `sameEntityTwoKinds cameraComponents=1 getPersp=t getOrtho=f`
+- v44.00: `Default NearClippingPlaneDistance of the 4 camera kinds` → `persp=none ortho=none phys=none director=none`
+- v44.00: `set NearClippingPlaneDistance of perspective to 5 / -3 / false and read back` → `set5=5.000000 setMinus3=-3.000000 setFalse=none`
+- v44.00: `Stack Up+100 on CameraModifiers of perspective (the stack the component holds) and Evaluate (input Up=1)` → `empty=(0.000000,2000.000000,-800.000000) withShift=(0.000000,2000.000000,-800.000000) afterCancel=(0.000000,2000.000000,-800.000000)`
+- v44.00: `Number of camera_component attached to an entity, and casts to the 4 kinds` → `cameraComponentsOnEntity=1 isCam0=t directorIsCam=t perspIsDirector=f`
+- v44.00: `AddComponents both perspective and orthographic to one entity` → `sameEntityTwoKinds cameraComponents=1 getPersp=t getOrtho=f`

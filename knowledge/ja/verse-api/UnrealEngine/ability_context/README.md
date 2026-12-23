@@ -1,7 +1,7 @@
 # ability_context
 
 > 要約: アビリティの起動時に渡されるデータ。誰が発動したか（`Instigator`）、誰が協力したか（`Participants`）、何に当たったか（`Targets`）を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Abilities`
 
 ## 宣言
 ```verse

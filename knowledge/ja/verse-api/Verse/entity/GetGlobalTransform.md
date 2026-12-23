@@ -1,7 +1,7 @@
 # entity.GetGlobalTransform
 
 > 要約: ワールド空間の transform を返す。transform_component が無ければ単位 transform（または親のもの）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,8 +14,8 @@
 - 拡張関数: `entity` の値に対して `X.GetGlobalTransform(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `entity{} の GetGlobalTransform().Translation` → `(L=0.000000,U=0.000000,F=0.000000)`
-- 確認済み（v44.00 実機、倍率 → 回転 → 平行移動の手計算と、Local * 親の Global の合成の両方と一致）: `回転と倍率つきの親 > 子: 子の Global を、Local * 親の Global の合成と手計算（倍率 → 回転 → 平行移動）で比べる。GetTransform は SetOrigin の前後で` → `byHand=1 byMul=1 rot=1 scale=2.000000 getTransform vs local=0[{Forward = 0.000000, Left = 114.000000, Up = 1012.000000}/{Forward = 7.000000, Left = 5.000000, Up = 6.000000}] hasOrigin=0`
+- v44.00: `entity{} の GetGlobalTransform().Translation` → `(L=0.000000,U=0.000000,F=0.000000)`
+- v44.00: `回転と倍率つきの親 > 子: 子の Global を、Local * 親の Global の合成と手計算（倍率 → 回転 → 平行移動）で比べる。GetTransform は SetOrigin の前後で` → `byHand=1 byMul=1 rot=1 scale=2.000000 getTransform vs local=0[{Forward = 0.000000, Left = 114.000000, Up = 1012.000000}/{Forward = 7.000000, Left = 5.000000, Up = 6.000000}] hasOrigin=0`
 
 ## 例
 ```verse

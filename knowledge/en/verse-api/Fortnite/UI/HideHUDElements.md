@@ -1,7 +1,7 @@
 # UI.HideHUDElements
 
 > Summary: Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().HideElements()`. Hides a set of HUD elements.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -17,8 +17,8 @@
 - Extension function: call `X.HideHUDElements(...)` on a value of `player_ui`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `HideHUDElements → ResetHUDElementVisibility` → `no error`
-- Partially verified (v44.00, in the editor): screen: only the minimap disappeared
+- v44.00: `HideHUDElements → ResetHUDElementVisibility` → `no error`
+- v44.00: screen: only the minimap disappeared
 
 ## Notes
 - Deprecated. Use `fort_playspace.GetHUDController().HideElements()` instead.

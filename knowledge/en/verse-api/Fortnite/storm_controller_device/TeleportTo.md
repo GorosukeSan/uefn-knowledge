@@ -1,7 +1,7 @@
 # storm_controller_device.TeleportTo
 
 > Summary: Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the new location, but newly generated storms will.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -20,9 +20,6 @@ TeleportTo<override>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transfo
 - Can fail (call it with `[]`, and use it in a failure context such as `if`)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 - Overriding base functions
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

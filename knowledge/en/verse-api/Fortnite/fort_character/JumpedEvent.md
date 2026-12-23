@@ -1,7 +1,7 @@
 # fort_character.JumpedEvent
 
 > Summary: Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ JumpedEvent<public>():listenable(fort_character)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to JumpedEvent / CrouchedEvent / SprintedEvent for 1 second (no input; float with SetLinearVelocity)` → `jumpedWithoutInput=0 crouchEv=0 sprintEv=0`
+- v44.00: `Subscribe to JumpedEvent / CrouchedEvent / SprintedEvent for 1 second (no input; float with SetLinearVelocity)` → `jumpedWithoutInput=0 crouchEv=0 sprintEv=0`
 <!-- CHK:BEGIN -->
 
 ## Example

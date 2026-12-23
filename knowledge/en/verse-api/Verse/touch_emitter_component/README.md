@@ -1,7 +1,7 @@
 # touch_emitter_component
 
 > Summary: Marks an entity as something that can be touched. Placement matters: collisions look upward through the scene graph from the colliding entity to find the nearest ancestor bearing a touch_emitter_component; a collision with no touch_emitter anywhere in the ancestry fires no event.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -44,7 +44,7 @@ touch_emitter_component<public> := class<final_super>(component):
 
 ## Where it goes
 - Even when a child mesh collided, the parent's emitter is used if the parent has one. One emitter can cover all descendant meshes.
-- Although it is `class<final_super>`, you can create a subclass in Verse and return a different entity with `GetRepresentedEntity<override>` (Verified (v43.12, in the editor); build-verified). `touch_detector_component` can also be subclassed.
+- Although it is `class<final_super>`, you can create a subclass in Verse and return a different entity with `GetRepresentedEntity<override>` (v43.12). `touch_detector_component` can also be subclassed.
 
 ## Behavior in the editor (v43.12)
 - It could be attached to the character's entity (`fort_character.GetEntity[]`) with `AddComponents`, and `IsInScene[]` succeeded. No touch event fired for that character.

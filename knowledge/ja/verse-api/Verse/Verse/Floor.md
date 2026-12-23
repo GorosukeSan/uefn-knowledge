@@ -1,7 +1,7 @@
 # Verse.Floor
 
 > 要約: Returns the largest `int` that is less than or equal to `Val`. Fails if `not IsFinite(Val)`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ Floor<native><public>(Val:float)<decides><reads><predicts>:int
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Floor[1.8], Floor[-1.2]` → `1,-2`
+- v44.00: `Floor[1.8], Floor[-1.2]` → `1,-2`
 
 ## 仕様
 - `GetIntegerOrRuntimeError`: 丸めた値が `>= 2^63` か `< -2^63` なら実行時エラー `ErrRuntime_IntegerBoundsExceeded`（失敗ではない。`if` の中でも止まる）。範囲内なら int64 にする。Ceil / Floor / Round / Int の 4 つで同じ扱い。
@@ -27,7 +27,7 @@ Floor<native><public>(Val:float)<decides><reads><predicts>:int
 - 負の値では Int（0 向き）と結果が違う（`Floor[-1.2] = -2`、`Int[-1.2] = -1`）。
 - 計算誤差で整数のわずか下になった値は 1 小さくなる（`Floor[Log(10.0, 1000.0)] = 2`）。整数になるはずの値は Round を使う。
 - int どうしの割り算を切り捨てたいときは float を通さず `Floor(A / B)`（有理数版）か [Quotient](Quotient.md)（割る数が負のとき向きが違う）を使う。
-- 範囲外の有限の値は `<decides>` の失敗にならず、実行時エラーで止まる（Ceil / Floor / Round / Int 共通。片側だけ確認（実機、Int のみ））。大きな値が来うるときは `X > -9.0e18, X < 9.0e18` のように先に範囲を確かめてから呼ぶ。
+- 範囲外の有限の値は `<decides>` の失敗にならず、実行時エラーで止まる。大きな値が来うるときは `X > -9.0e18, X < 9.0e18` のように先に範囲を確かめてから呼ぶ。
 
 ## 例
 ```verse

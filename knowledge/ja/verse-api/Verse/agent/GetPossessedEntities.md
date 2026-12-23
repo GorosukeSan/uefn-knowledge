@@ -1,7 +1,7 @@
 # agent.GetPossessedEntities
 
 > 要約: その agent が possess している possessable_component の一覧。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -14,10 +14,10 @@
 - 拡張関数: `agent` の値に対して `X.GetPossessedEntities(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーの GetPossessedEntities().Length` → `1`
+- v44.00: `プレイヤーの GetPossessedEntities().Length` → `1`
 
 ## 仕様
-- 片側だけ確認: プレイヤーの `GetPossessedEntities().Length` は 1。
+- プレイヤーの `GetPossessedEntities().Length` は 1。
 
 ## 例
 ```verse

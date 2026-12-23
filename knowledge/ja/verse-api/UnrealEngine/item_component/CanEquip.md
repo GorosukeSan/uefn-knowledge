@@ -1,7 +1,7 @@
 # item_component.CanEquip
 
 > 要約: Equip できるかだけを調べる（装備しない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -15,10 +15,10 @@
 - 拡張関数: `item_component` の値に対して `X.CanEquip(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `インベントリの外 / 中 / 装備済みで CanEquip` → `outside=error inInventory=ok alreadyEquipped=ok isEquipped=true`
-- 片側だけ確認（v44.00 実機）: `実際の Equip と比べる: 装備済みのアイテムで CanEquip が成功しても、本物の Equip をもう一度呼んだ結果はどうか（装備数も）` → `not equipped: can=ok | Equip#1=ok then can=ok | Equip#2 (already equipped)=ok isEquipped=true equippedItems=1`
-- 片側だけ確認（v44.00 実機）: `別の状態: 装備→解除した後、インベントリから外した後（外にある状態に戻るか）、別のインベントリへ移した後の CanEquip` → `Equip->Unequip: can=ok | RemoveItem from Inv: can=error | in 2nd inventory: can=ok Equip=ok equippedIn1=0 equippedIn2=1`
-- 片側だけ確認（v44.00 実機）: `RemoveItem で外に出した item の CanEquip（エラーの数）` → `afterRemove canEquip=error(1)`
+- v44.00: `インベントリの外 / 中 / 装備済みで CanEquip` → `outside=error inInventory=ok alreadyEquipped=ok isEquipped=true`
+- v44.00: `実際の Equip と比べる: 装備済みのアイテムで CanEquip が成功しても、本物の Equip をもう一度呼んだ結果はどうか（装備数も）` → `not equipped: can=ok | Equip#1=ok then can=ok | Equip#2 (already equipped)=ok isEquipped=true equippedItems=1`
+- v44.00: `別の状態: 装備→解除した後、インベントリから外した後（外にある状態に戻るか）、別のインベントリへ移した後の CanEquip` → `Equip->Unequip: can=ok | RemoveItem from Inv: can=error | in 2nd inventory: can=ok Equip=ok equippedIn1=0 equippedIn2=1`
+- v44.00: `RemoveItem で外に出した item の CanEquip（エラーの数）` → `afterRemove canEquip=error(1)`
 
 ## 注意点
 - すでに装備済みのアイテムでも CanEquip は成功する。

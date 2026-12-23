@@ -1,7 +1,7 @@
 # mutator_zone_device
 
 > 要約: 重力・建築禁止・武器禁止など、カスタムのゲームプレイ効果を適用できるゾーンを指定するデバイス。`effect_volume_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -51,6 +51,3 @@ mutator_zone_device<public> := class<concrete><final>(effect_volume_device):
 | [UpdateSelectedTeam](UpdateSelectedTeam.md) | Updates *Selected Team* to `Agent`'s team. |
 | [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the zone. |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

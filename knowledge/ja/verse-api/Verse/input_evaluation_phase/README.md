@@ -1,7 +1,7 @@
 # input_evaluation_phase
 
 > 要約: The phase of an input_action's evaluation lifecycle. Each input action progresses through these phases from BeginDetect to EndDetect. The names match the events on input_events:  /-----------<-------\ BeginDetect -> DetectionOngoing -> TriggerActivation -> EndDetect /\                         /\                                            / \---------------------> CancelActivation ----------------------/
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse
@@ -28,6 +28,3 @@ input_evaluation_phase<native><public> := enum:
 
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 - `@experimental`: 実験的機能。公開する島では使えない
-
-## 実機での挙動
-（未検証）

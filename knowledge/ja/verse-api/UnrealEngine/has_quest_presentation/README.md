@@ -1,7 +1,7 @@
 # has_quest_presentation
 
 > 要約: クエストの表示設定を制御するためにクエストに実装するインターフェース。通知表示、お気に入りの可否、カテゴリを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

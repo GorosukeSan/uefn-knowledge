@@ -1,7 +1,7 @@
 # basic_quest.SetRewards
 
 > 要約: `Rewards` を書き込み、クエスト UI に表示される内容を更新する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SetRewards<override><native><final>(InRewards:[]quest_reward)<transacts>:void
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Rewards を 2 つにする → fail で Complete（配られないはず）` → `rewards=2 completeFail=0`
+- v44.00: `Rewards を 2 つにする → fail で Complete（配られないはず）` → `rewards=2 completeFail=0`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # spot_light_component
 
 > 要約: 一点から円錐状に光を放つスポットライトコンポーネント（`light_component` を継承）。強度・減衰半径・光源半径・内外の円錐角を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # hud_message_device.GetDisplayTime
 
 > Summary: Returns the time (in seconds) for which the HUD message will be displayed. `0.0` means the message is displayed persistently.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetDisplayTime<public>()<transacts>:float = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; read back the default, a typical value and a negative value): `GetDisplayTime at default / after SetDisplayTime(4.0) / after (-2.0)` → `default=5.000000 set4=4.000000 setNeg=-1.000000`
+- v44.00: `GetDisplayTime at default / after SetDisplayTime(4.0) / after (-2.0)` → `default=5.000000 set4=4.000000 setNeg=-1.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

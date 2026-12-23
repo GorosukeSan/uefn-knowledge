@@ -1,7 +1,7 @@
 # FortPlayerUtilities.Respawn
 
 > Summary: Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/FortPlayerUtilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortPlayerUtilities`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Respawn(current position + 200 forward) on a living player → position` → `before=(L=-3.283064,U=102.849461,F=-245.795120) after=(L=-10.700413,U=161.942686,F=-45.795120) sameChar=t`
+- v44.00: `Respawn(current position + 200 forward) on a living player → position` → `before=(L=-3.283064,U=102.849461,F=-245.795120) after=(L=-10.700413,U=161.942686,F=-45.795120) sameChar=t`
 
 ## Example
 ```verse

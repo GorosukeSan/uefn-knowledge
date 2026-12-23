@@ -1,7 +1,7 @@
 # item_component.Drop
 
 > Summary: Removes the item from its inventory and places it in the simulation world. Works on orphaned items i.e. outside the world or any inventory. Fails if the item is already a pickup. The transform of the item will not be altered except to unparent it from any inventory.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -21,12 +21,12 @@
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior summary
-- **Dropping again also succeeded** (the digest says "fails if already in the world") (verified (v44.00, in the editor): 2 ways, the version with a position and the one without).
+- **Dropping again also succeeded** (the digest says "fails if already in the world") (v44.00, 2 ways, the version with a position and the one without).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Drop[] an item from the inventory` → `drop=ok items=0 parentInv=none`
-- Partially verified (v44.00, in the editor): `Drop[WorldTransform] at a specified position → Drop again` → `dropAt=ok pos=(L=333.000000,U=0.000000,F=0.000000) inScene=t parentInv=none dropAgain=ok events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- Partially verified (v44.00, in the editor): `Drop[] an item that is in nothing (outside the scene) → again` → `orphanDrop=ok inScene=t again=ok`
+- v44.00: `Drop[] an item from the inventory` → `drop=ok items=0 parentInv=none`
+- v44.00: `Drop[WorldTransform] at a specified position → Drop again` → `dropAt=ok pos=(L=333.000000,U=0.000000,F=0.000000) inScene=t parentInv=none dropAgain=ok events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `Drop[] an item that is in nothing (outside the scene) → again` → `orphanDrop=ok inScene=t again=ok`
 
 ## Example
 ```verse

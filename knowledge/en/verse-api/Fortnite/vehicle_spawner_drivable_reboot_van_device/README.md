@@ -1,7 +1,7 @@
 # vehicle_spawner_drivable_reboot_van_device
 
 > Summary: vehicle_spawner_drivable_reboot_van_device
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -86,6 +86,3 @@ vehicle_spawner_drivable_reboot_van_device<public> := class<concrete><final>(veh
 | [EnableRevive](EnableRevive.md) | Enable the revival seat. |
 | [DisableRevive](DisableRevive.md) | Disable the revival seat. |
 | [IsEnabledRevive](IsEnabledRevive.md) | Succeeds if the revival seat is enabled, fails if it's disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

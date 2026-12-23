@@ -1,7 +1,7 @@
 # fort_character.IsCrouching
 
 > Summary: Succeeds if this `fort_character` is crouching.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsCrouching<public>()<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Each state while standing, and the number of times CrouchedEvent was received in a 1 second subscription (no input)` → `falling=0 glide=0 fly=0 water=0 crouch=0 dbno=0 air=0 ground=1 crouchEvents=0`
+- v44.00: `Each state while standing, and the number of times CrouchedEvent was received in a 1 second subscription (no input)` → `falling=0 glide=0 fly=0 water=0 crouch=0 dbno=0 air=0 ground=1 crouchEvents=0`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # basic_quest.OnJoin
 
 > Summary: Called when a participant joins this quest; enrolls `agent_quest_participant` memberships as `Objective` contributors when `Info` has `Contribute` and that `Objective` tracks them.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnJoin<override><native><native_callable>(Participant:(/Verse.org:)Progression.q
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Join → Abandon` → `log=[join,abandon]`
+- v44.00: `Join → Abandon` → `log=[join,abandon]`
 
 ## Example
 ```verse

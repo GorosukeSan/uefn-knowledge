@@ -1,7 +1,7 @@
 # touch_detector_handle
 
 > Summary: Handle to a `touch_detector_component`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -20,6 +20,3 @@ touch_detector_handle<public> := class<computes><final><epic_internal>(component
 | Function | Description (digest) |
 | --- | --- |
 | [GetCurrentTouchData](GetCurrentTouchData.md) | Return the latest touch_data cached for Emitter. Succeeds while the detector has an open contact with it, fails otherwis |
-
-## Behavior in the editor
-(Unverified)

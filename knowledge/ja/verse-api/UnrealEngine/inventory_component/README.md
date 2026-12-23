@@ -1,7 +1,7 @@
 # inventory_component
 
 > 要約: アイテムを保持するコンポーネント。アイテムの追加・削除・装備・装備解除のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

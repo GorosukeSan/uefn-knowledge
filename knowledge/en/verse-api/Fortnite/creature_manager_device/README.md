@@ -1,7 +1,7 @@
 # creature_manager_device
 
 > Summary: Used to customize one creature type at a time. Place multiple `creature_manager_device`s for each type of creature on your island. Changing properties will respect the `Affected Creatures` property of the device. If `Affected Creatures` is set to `New Pawns Only`, only new spawns will get the changed property values. If set to `New and Existing Pawns`, all creatures spawned from this device and new ones will have the new properties.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -66,6 +66,3 @@ creature_manager_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

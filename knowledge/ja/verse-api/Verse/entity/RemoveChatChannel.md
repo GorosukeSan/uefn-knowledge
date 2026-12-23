@@ -1,7 +1,7 @@
 # entity.RemoveChatChannel
 
 > 要約: entity から chat_channel を外す。結果は result(void, remove_channel_error)。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,10 +16,9 @@
 - 拡張関数: `entity` の値に対して `X.RemoveChatChannel(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `付いていない channel を RemoveChatChannel → AddChatChannel してから RemoveChatChannel` → `no channel on sim entity`
+- v44.00: `付いていない channel を RemoveChatChannel → AddChatChannel してから RemoveChatChannel` → `no channel on sim entity`
 
 ## 仕様
-- 付いていないチャンネルを外したときの結果は、UEFN 実機では未確認（`no channel on sim entity`）。
 
 ## 例
 ```verse

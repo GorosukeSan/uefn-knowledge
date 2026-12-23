@@ -1,7 +1,7 @@
 # fort_hud_controller.ResetElementsForPlayer
 
 > Summary: Resets the player-specific visibility rules of a set of HUD elements for a single player. Note: This will not reset rules that have been set by means other than the 'PerPlayer' functions.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ ResetElementsForPlayer<public>(Player:player, HUDElements:[]hud_element_identifi
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `player_hud_identifier_all: HideElementsForPlayer → ResetElementsForPlayer` → `no error`
-- Partially verified (v44.00, in the editor): screen: checked on the minimap, it disappeared / came back as specified (per-player settings are restored with `ResetElementsForPlayer`)
+- v43.12: `player_hud_identifier_all: HideElementsForPlayer → ResetElementsForPlayer` → `no error`
+- v44.00: screen: checked on the minimap, it disappeared / came back as specified (per-player settings are restored with `ResetElementsForPlayer`)
 
 ## Example
 ```verse

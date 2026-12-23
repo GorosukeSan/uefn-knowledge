@@ -1,7 +1,7 @@
 # rotation.IsFinite
 
 > Summary: Returns `Rotation` if it does not contain `NaN`, `Inf` or `-Inf`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -19,8 +19,8 @@
 - Even for a NaN rotation, `GetAxis()` may return -Forward and `GetAngleDegrees()` may return a finite value (0 or 90), so use this function to check.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IdentityRotation().IsFinite[]` → `ok`
-- Verified (v44.00, in the editor; only the NaN rotation fails, and IsFinite of a vector it was applied to fails too): `Rebuild the rotation from the Euler and YPR values read back (degrees / radians), apply it to a vector and compare. IsFinite also with a NaN rotation` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
+- v44.00: `IdentityRotation().IsFinite[]` → `ok`
+- v44.00: `Rebuild the rotation from the Euler and YPR values read back (degrees / radians), apply it to a vector and compare. IsFinite also with a NaN rotation` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
 
 ## Example
 ```verse

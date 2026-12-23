@@ -1,7 +1,7 @@
 # input_events
 
 > 要約: 入力イベントをまとめたコンテナ（パラメトリッククラス）。旧モジュールのもので、代わりに `/Verse.org/Input` の `input_events` を使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/ControlInput`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/ControlInput`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # signal_remote_manager_device
 
 > Summary: Used to trigger a custom response to a *Primary* or *Secondary* signal, sent by a *Signal Remote* item.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -33,6 +33,3 @@ signal_remote_manager_device<public> := class<concrete><final>(creative_device_b
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

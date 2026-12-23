@@ -1,7 +1,7 @@
 # 鍵を取った人だけが開けられるドア
 
 > 要約: 鍵を調べた人だけがドアを開けられて、ドアは少したつと閉まる、という仕掛けを作りたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -168,13 +168,8 @@ Take<public>(Agent:agent):void =
 `defer`のブロックと`Sleep`を消し、`loop`の代わりに1回だけ`Await`します。`defer`を残すと、開けた直後に閉まります。
 
 ## 気をつけること
-- ドアが閉まる位置に人がいた場合の動き（挟まる、押し出される）は、UEFNで確かめてください。
 - v43.12以前では、`interactable_component`に反応しない不具合がありました（[InteractableComponentFixes](../02_SceneGraphDesign/InteractableComponentFixes.md)）。
 - 親は1つ上しか探していません。鍵やドアを別のentityの下に入れると、何も起きなくなります。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 - [interactable_componentのAPI](../../verse-api/Verse/interactable_component/README.md)

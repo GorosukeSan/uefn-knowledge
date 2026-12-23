@@ -1,7 +1,7 @@
 # bank_vault_device.GetActiveWeakpointHealth
 
 > 要約: 今の弱点の体力を返す。無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetActiveWeakpointHealth<override>()<transacts><decides>:float = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `StartSequence の前・1 秒後・2 秒後の GetActiveWeakpointHealth[]` → `beforeStart=none 1s=750.000000 2s=750.000000`
+- v44.00: `StartSequence の前・1 秒後・2 秒後の GetActiveWeakpointHealth[]` → `beforeStart=none 1s=750.000000 2s=750.000000`
 <!-- CHK:BEGIN -->
 
 ## 注意点

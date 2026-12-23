@@ -1,8 +1,7 @@
 # description_component
 
 > 要約: エンティティの名前や説明などの詳細を保持するコンポーネント。`Name`・`Description`・`ShortDescription` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Presentation`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Presentation`
 
 ## 宣言
 ```verse

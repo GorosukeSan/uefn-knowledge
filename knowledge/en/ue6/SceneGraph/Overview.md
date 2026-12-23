@@ -1,7 +1,7 @@
 # Scene Graph in UE6: an overview of the EntityFramework plugin
 
 > Summary: In the UE6 development branch, Scene Graph lives in the EntityFramework plugin, split into modules for entities and components, built-in components, the actor bridge, streaming, queries and editor APIs. How to enable it and in what order to read these pages.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 

@@ -1,7 +1,7 @@
 # timer_device.Resume
 
 > 要約: 止めたタイマーを再開する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Resume<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Start → Pause → Resume → 0.5 秒後` → `atPause=9.699452 0.5sAfterResume=9.198540`
+- v44.00: `Start → Pause → Resume → 0.5 秒後` → `atPause=9.699452 0.5sAfterResume=9.198540`
 <!-- CHK:BEGIN -->
 
 ## 例

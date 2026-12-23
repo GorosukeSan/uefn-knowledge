@@ -1,7 +1,7 @@
 # Running Sponsored Row campaigns
 
-> Summary: eligibility, numeric limits, the second-price auction, payment, interaction with island updates and conditions that stop a campaign that puts your island in Discover's Sponsored Row. Numbers are from the official documentation (checked 2026-12-17) and change easily.
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Summary: eligibility, numeric limits, the second-price auction, payment, interaction with island updates and conditions that stop a campaign that puts your island in Discover's Sponsored Row. Numbers are from the official documentation (as of 2026-12-17) and change easily.
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Campaigns are created in Creator Portal. They are invisible from code or UEFN, but island updates, ownership transfers and payment problems stop them, so know them when operating published islands.
@@ -51,4 +51,4 @@
 
 ## Related
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
-- Official documentation (checked 2026-12-17): [Campaign FAQs](https://dev.epicgames.com/documentation/fortnite/campaign-faqs-in-fortnite)
+- Official documentation (as of 2026-12-17): [Campaign FAQs](https://dev.epicgames.com/documentation/fortnite/campaign-faqs-in-fortnite)

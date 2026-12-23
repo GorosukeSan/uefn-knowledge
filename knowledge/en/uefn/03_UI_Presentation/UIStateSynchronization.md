@@ -1,7 +1,7 @@
 # Synchronizing UI with game state (missed updates, same-frame overwrites, multi-cause visibility)
 
 > Summary: Principles for keeping the UI correct against game state (held coins, progress, participant list and so on). Treat a notification as a cue to re-read, send the show-UI event first, beat a same-frame "revert" by delaying one frame, and decide multi-cause visibility with an OR in one place.
-> Applies to: UEFN v43.00 | Confidence: Unverified (design principles)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If a change happens between reading the first value and starting to wait for notifications, it is missed.

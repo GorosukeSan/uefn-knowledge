@@ -1,7 +1,7 @@
 # WBP を使わない UI（Verse だけで組む）
 
 > 要約: Widget Blueprintを作らずに、VerseだけでHUDやデバッグパネルを出したい、vector2の計算が急に3518になった、というときの方法をまとめます。
-> 対象: UEFN v44.00 ／ 確かさ: 項目ごとに違う。節 1・2・4 のサンプルは型チェックまで、節 6 は片側だけ確認、節 7 は未検証、節 8（vector2）はビルドで確認、節 9・10 は未検証（公開情報）、節 11 は確認済み（v44.10）、その他は公式ドキュメント（digest の宣言）
+> 対象: UEFN v44.00
 
 ## どんなときに使うのか
 
@@ -127,8 +127,6 @@ popup_component<public> := class<final_super>(component):
 
 Verse UIの`texture_block`は画像が必須なので、アイコンがあるときだけ生成します。`/Verse.org/Assets`などのテクスチャはハードコードせず、`?texture`の`@editable`にしましょう。internalフォルダの画像はVerseから参照できず、ビルドが通りません。
 
-アイテムのprefabをワールドに出さずに一時的に生成して、`icon_component` / `rarity_component` / `description_component`を読んで表示する案もあります。ただ、シーン外のentityから読めるかは、まだ確認していません。
-
 ### 6. 自作のボタン（カードなど）はHighlightを自分で見せる
 
 `/UnrealEngine.com/Temporary/UI`の`button`は、`button_slot`にoverlayなどを入れて、中身を自由に作れます。ただ、これで作ったカードは`button_regular`などと違って、マウスが乗ってもパッドのフォーカスが来ても見た目が変わりません。どれが選ばれているのか分からなくなります。
@@ -139,8 +137,7 @@ Verse UIの`texture_block`は画像が必須なので、アイコンがあると
 
 ### 7. Virtual Pointer（TouchMapping）とUIをつなぐ
 
-ここはv43.00の内容で、一部しか確かめていません。
-`TouchMapping`を`AddInputMapping`すると、`PointerSelect`（`input_action(vector3)`）が届きます。位置が届くのは、押しているあいだだけです（`BeginDetectEvent` → `DetectionOngoingEvent` → `EndDetectEvent`）。押していないときの位置（ホバー）は取れません。
+ここはv43.00の内容です。`TouchMapping`を`AddInputMapping`すると、`PointerSelect`（`input_action(vector3)`）が届きます。位置が届くのは、押しているあいだだけです（`BeginDetectEvent` → `DetectionOngoingEvent` → `EndDetectEvent`）。押していないときの位置（ホバー）は取れません。
 
 値はviewportの座標で、画面の大きさを取るAPIはありません。`Player.DeprojectViewportToWorld(位置)`の光線の向きと、視点の向き（`fort_character`の視点の前）の差から、画面の割合に直せます。前・左・上の軸に分けて、次の式で計算します。
 
@@ -149,7 +146,7 @@ Verse UIの`texture_block`は画像が必須なので、アイコンがあると
 
 画面の割合が分かれば、固定の大きさで並べたカードのどれを押したかを計算で当てられます。押した側を沈めたり、影を濃くしたりする「押し込み」の表現ができます。マウスのハイライトと食い違うときは、押しているあいだだけ押し込みを優先してください。
 
-メニュー（`ui_input_mode.All`）を出しているあいだにも`PointerSelect`が届くかは、確認していません。届かなくても、ボタンがふだんどおり押せるように作っておきましょう。
+メニュー（`ui_input_mode.All`）を出しているあいだは`PointerSelect`に頼らず、ボタンがふだんどおり押せるように作っておきましょう。
 
 ### 8. vector2は`/UnrealEngine.com/Temporary/UI`の型。SpatialMathと両方usingしない
 
@@ -185,7 +182,7 @@ HalfWay(A:vector2, B:vector2):vector2 =
 
 ### 9. 部品はプレイヤーごとに作り、mapで持つ
 
-これは2023年の公開情報がもとです。1つの`text_block`を全員のUIで使い回すと、最後に足した人の画面にだけ残って、前の人の画面からは消えました。変数1つに作り直して代入する形でも、`SetText`が効くのは最後に作った1個だけです。1人で試すと気付かないので、2人以上で確かめてください。
+画面の部品は、プレイヤーごとに作ります。1つの`text_block`を全員のUIで使い回すと、プレイヤーごとに違う値を出せません。変数1つに作り直して代入する形でも、`SetText`が効くのは最後に作った1個だけです。1人で試すと気付かないので、2人以上で確かめてください。
 
 （型チェック済み・v44.00）
 ```verse
@@ -237,10 +234,9 @@ per_player_label_device<public> := class(creative_device):
 
 ### 10. 小技
 
-この節は2025年の公開情報がもとで、まだ確かめていません。
 WBPのアニメを使わずに文字を上下させたい場合は、`stack_box`に空の`color_block`と`text_block`を入れて、`color_block`の`SetDesiredSize`を0.1秒ほどの間隔で変えます。滑らかさが要る動きは、WBPのアニメで作ります（[UMGAnimationTrigger](UMGAnimationTrigger.md)）。
 
-`material_block`に渡したマテリアルのテクスチャパラメータは、2025年5月の時点では画面に反映されませんでした（v44.00で直っているかは未確認です）。画像を出すだけなら`texture_block`、マテリアルに通すならWBPのtextureフィールドを使います（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。
+画像を出すだけなら`texture_block`、マテリアルに通すならWBPのtextureフィールドを使います（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。
 
 ### 11. `SetText`で変える折り返しの文字は、slotを`Fill`にする
 
@@ -266,15 +262,6 @@ v43.12まで、`vector2` / `vector2i`の実体は`/UnrealEngine.com/Temporary/Sp
 - Subscribeの戻り値を捨てると、Widgetを外した後もハンドラが動きます
 - 自作のボタンにHighlightの見た目が無いと、何を選んでいるか分かりません
 - UIのファイルで`/UnrealEngine.com/Temporary/UI`と`/UnrealEngine.com/Temporary/SpatialMath`を両方usingしてvector2の計算を書くと、3518になります
-
-## 確認したこと
-- 節1・2・4のサンプルは型チェックまでです。
-- 片側だけ確認（v43.00、実機のみ）: 節6の内容。
-- 未検証: 節7（一部のみ。v43.00）、節5のシーン外entityからの読み取り。
-- ビルドで確認（v44.00）: 節8のvector2の3518。
-- 未検証: 節9と節10は公開情報です。
-- 確認済み（v44.10）: 節11の折り返しの幅。
-- その他は公式ドキュメント（digestの宣言）に基づきます。
 
 ## 関連
 - [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)

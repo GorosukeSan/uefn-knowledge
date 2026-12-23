@@ -1,7 +1,7 @@
 # animated_mesh_device
 
 > 要約: スケルタルメッシュを選んでスポーンし、特定のアニメーションを再生するよう設定するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,6 +23,3 @@ animated_mesh_device<public> := class<concrete><final>(creative_device_base):
 | [Play](Play.md) | Starts or resumes playback of the animation. |
 | [Pause](Pause.md) | Pauses playback of the animation. |
 | [PlayReverse](PlayReverse.md) | Starts or resumes reverse playback of the animation. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

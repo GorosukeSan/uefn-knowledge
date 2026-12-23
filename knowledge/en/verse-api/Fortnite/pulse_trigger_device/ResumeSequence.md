@@ -1,7 +1,7 @@
 # pulse_trigger_device.ResumeSequence
 
 > Summary: This function is deprecated. Use `ResumePulse` instead of this. Resumes the damage sequence from the last position where it was stopped.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ ResumeSequence<public>():void = external {}
 - `@deprecated {Message := "Use `ResumePulse` instead."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Begin → End → ResumeSequence → End` → `no error`
+- v44.00: `Begin → End → ResumeSequence → End` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Notes

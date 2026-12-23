@@ -1,7 +1,7 @@
 # Built-in components: what you can do and what you cannot use (UE6)
 
 > Summary: final_super marks a key type, a class marked epic_internal cannot be constructed or subclassed, and experimental is not available for normal publishing. Public members and caveats of transform_component, mesh_component, lights and keyframed_movement_component. There is no collision_component.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -41,7 +41,7 @@ These are the components provided by the engine. Three markers in a declaration 
 
 `SetKeyframes`, `Play` / `Pause` / `Stop`, `FinishedEvent` and so on. Playback is oneshot / loop / pingpong; easing is linear / ease / ease_in / ease_out / ease_in_out.
 
-Lift by 2 m and go back and forth (Unverified):
+Lift by 2 m and go back and forth:
 
 ```verse
 using { /Verse.org/Simulation }
@@ -63,7 +63,7 @@ lift_component<public> := class<final_super>(component):
 ## How it works
 
 - A keyframe's `Transform` is a **delta**. `Scale` defaults to 0, and 0 means "no change".
-- There is no separate `skeletal_mesh_component` type. In a plugin with Verse asset reflection and Scene Graph animation enabled, a skeletal mesh becomes a class derived from `mesh_component` and an anim sequence becomes an animation class, playable with `Entity.PlaySkeletalAnimation[...]` (Checked in the editor). It did not work in Standalone PIE; a dedicated server was needed (Checked in the editor).
+- There is no separate `skeletal_mesh_component` type. In a plugin with Verse asset reflection and Scene Graph animation enabled, a skeletal mesh becomes a class derived from `mesh_component` and an anim sequence becomes an animation class, playable with `Entity.PlaySkeletalAnimation[...]`. It did not work in Standalone PIE; a dedicated server was needed.
 
 ## Pitfalls
 

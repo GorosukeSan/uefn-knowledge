@@ -1,7 +1,7 @@
 # player_movement_settings_device.GetRegisteredAgents
 
 > 要約: このデバイスに登録されているプレイヤーの`agent`を配列で返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -11,9 +11,6 @@ GetRegisteredAgents<public>()<reads>:[]agent = external {}
 
 ## 性質（宣言から）
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

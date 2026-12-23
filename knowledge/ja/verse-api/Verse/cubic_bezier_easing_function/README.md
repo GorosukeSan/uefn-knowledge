@@ -1,7 +1,7 @@
 # cubic_bezier_easing_function
 
 > 要約: 3次ベジェのイージング関数（`easing_function` を継承）。基本的な値は `CubicBezierEasingFunctions` を参照。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse

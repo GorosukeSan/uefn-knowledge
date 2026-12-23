@@ -1,7 +1,7 @@
 # vector2.IsFinite
 
 > 要約: （旧来の vector2）成分がすべて有限なら成功し、そのベクトルを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -24,7 +24,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(1,2) と (Inf,0) の IsFinite[]` → `finite=ok inf=fail`
+- v44.00: `(1,2) と (Inf,0) の IsFinite[]` → `finite=ok inf=fail`
 
 ## 注意点
 - 戻り値は入力と同じ値。`if (F := V.IsFinite[])` の形で、確かめた値をそのまま使える。

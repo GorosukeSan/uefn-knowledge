@@ -1,7 +1,7 @@
 # storm_controller_device.MoveTo
 
 > 要約: `storm_controller_device` を、指定した `Position` と `Rotation` へ `OverTime` 秒かけて移動する。既存のストームは新しい位置を目標にしないが、新たに生成されるストームは目標にする。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,9 +19,6 @@ MoveTo<override>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, 
 ## 性質（宣言から）
 - 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
 - 基底の関数の上書き
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

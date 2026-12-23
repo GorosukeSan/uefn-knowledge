@@ -1,7 +1,7 @@
 # Easing.CubicBezier
 
 > 要約: 3 次ベジェのイージング関数を作る（CSS の cubic-bezier と同じ 4 つの値）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse/Easing`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse/Easing`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ CubicBezier<native><public>(X1:float, Y1:float, X2:float, Y2:float)<converges>:t
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `CubicBezier(0,0,1,1) と (0.25,0.1,0.25,1.0) を 0.25 で評価（Ease と比較）` → `linearLike(0.25)=0.250000 easeLike(0.25)=0.408511 vsEase=0.408511`
+- v44.00: `CubicBezier(0,0,1,1) と (0.25,0.1,0.25,1.0) を 0.25 で評価（Ease と比較）` → `linearLike(0.25)=0.250000 easeLike(0.25)=0.408511 vsEase=0.408511`
 
 ## 例
 ```verse

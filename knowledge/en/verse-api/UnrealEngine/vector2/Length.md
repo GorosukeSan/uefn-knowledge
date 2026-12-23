@@ -1,7 +1,7 @@
 # vector2.Length
 
 > Summary: Returns the length of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -24,7 +24,7 @@
 - Effect: `<reads>`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Length of (3,4) / (0,0) / (-5,12)` → `5.000000 0.000000 13.000000`
+- v44.00: `Length of (3,4) / (0,0) / (-5,12)` → `5.000000 0.000000 13.000000`
 
 ## Notes
 - If you only compare, `LengthSquared` is enough (you can omit `Sqrt`).

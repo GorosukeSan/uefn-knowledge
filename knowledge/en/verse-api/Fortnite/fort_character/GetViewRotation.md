@@ -1,7 +1,7 @@
 # fort_character.GetViewRotation
 
 > Summary: Returns the rotation where this `fort_character` is looking or aiming at.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ GetViewRotation<public>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)r
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `GetViewLocation and the character's position` → `viewLoc=(X=-459.000000,Y=126.000000,Z=171.000000) charLoc=(X=-245.795120,Y=3.283064,Z=102.849461)`
+- v43.12: `GetViewLocation and the character's position` → `viewLoc=(X=-459.000000,Y=126.000000,Z=171.000000) charLoc=(X=-245.795120,Y=3.283064,Z=102.849461)`
 <!-- CHK:BEGIN -->
-- Verified (v44.00, in the editor; the forward directions of the Verse and UE versions match after mapping the axes, and also match the ray through the screen center): `Compare the view transform, the UE version of the view, and screen conversion` → match
+- v44.00: `Compare the view transform, the UE version of the view, and screen conversion` → match
 
 ## Example
 ```verse

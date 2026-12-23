@@ -1,7 +1,7 @@
 # Show progress as a bar
 
 > Summary: For showing how far along collecting or capturing is. A bar with a percentage appears at the bottom of the screen.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A progress bar should resize without being rebuilt, accept values from other code, and be cleaned up per player.
@@ -220,8 +220,6 @@ The demo rewrites every 0.1 seconds until the bar is full. In your own code, cal
 A player's bar is created on the first `SetProgress` call for that player. If you delete `OnSimulate`, call it once with the current value for late joiners too, or they see no bar.
 
 The bar width is a fixed pixel value. Check that it reads well on a mobile screen.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [UI state synchronization](../03_UI_Presentation/UIStateSynchronization.md)

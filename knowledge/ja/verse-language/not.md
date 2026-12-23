@@ -1,7 +1,7 @@
 # not
 
 > 要約: 「まだ持っていなければ」のような反対の条件を書きたい、でも`not Flag`はエラーになる、というときの`not`の使い方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -46,9 +46,6 @@ Toggleのように、logicを反転した値が欲しい場合は`logic{not A?}`
 | `not`を定義の名前にする | V3100 |
 
 `not not A?`は書けます。
-
-## 確認したこと
-- 確認済み（v44.10）: `not`の中の`set`が残らないことと、`not not`で成功した後の`set`が、UEFNのセッションでも同じだったこと。
 
 ## 関連
 - [and](and.md) / [or](or.md) / [logic](logic.md) / [failure](failure.md)

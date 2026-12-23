@@ -1,7 +1,7 @@
 # vector3
 
 > 要約: `float` 成分 3 つ（`Forward`・`Left`・`Up`、既定値 0.0）の struct。UE のワールドの X・−Y・Z にあたる（LUF）。`<persistable>` で、`=` で比べられる。演算子は `+ - * /` と前置 `-`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse

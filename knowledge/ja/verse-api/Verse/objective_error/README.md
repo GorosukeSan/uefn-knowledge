@@ -1,7 +1,7 @@
 # objective_error
 
 > 要約: 目標のライフサイクル呼び出しを受け付けられないときに返されるエラー（抽象クラス）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

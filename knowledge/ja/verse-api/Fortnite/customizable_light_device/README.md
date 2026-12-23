@@ -1,7 +1,7 @@
 # customizable_light_device
 
 > 要約: ゲーム内イベントに応じて色や明るさを操作できる照明を作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -43,6 +43,3 @@ customizable_light_device<public> := class<concrete><final>(creative_device_base
 | [Toggle](Toggle.md) | Toggles between `TurnOn` and `TurnOff`. |
 | [DimLight](DimLight.md) | Dims the light by *Dimming Amount*. |
 | [UndimLight](UndimLight.md) | Brightens the light by *Dimming Amount*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

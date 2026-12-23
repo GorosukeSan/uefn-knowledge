@@ -1,7 +1,7 @@
 # ai_session.RegisterAction
 
 > 要約: AI が呼べる動作（名前・説明・出力の型・コールバック）を persona の AI セッションに登録する。返り値の cancelable で登録を外す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ RegisterAction<native><public>(Definition:prompt_binding_definition, Required:lo
 - `@available {MinUploadedAtFNVersion := 4120}`（v41.20 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: 出力の型に普通の class（`string` のフィールド 1 つ、`@ai_description` 付き）を渡すと、呼んだ時点で回復できない実行時エラーになり、セッションの Verse がすべて止まる。メッセージは `ErrRuntime_Internal: An internal runtime error occurred. (Structured data request failed - Disallowed type.)`。型チェックは通る。
+- v43.12: 出力の型に普通の class（`string` のフィールド 1 つ、`@ai_description` 付き）を渡すと、呼んだ時点で回復できない実行時エラーになり、セッションの Verse がすべて止まる。メッセージは `ErrRuntime_Internal: An internal runtime error occurred. (Structured data request failed - Disallowed type.)`。型チェックは通る。
 
 ## 例
 ```verse

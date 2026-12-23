@@ -1,7 +1,7 @@
 # collision_profile
 
 > Summary: A collision profile determines how a volume interacts with other volumes for Overlap queries, Sweep queries, and physics simulation. When two volumes are being tested to see how they interact, the algorithm looks like this: GetInteraction(A:collision_profile, B:collision_profile):collision_interaction = InteractionA = B.GetChannelInteraction(A.Channel) InteractionB = A.GetChannelInteraction(B.Channel) return Min(InteractionA, InteractionB)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -30,7 +30,7 @@ collision_profile<native><public> := class<concrete>:
 | `GetChannelInteraction` | `GetChannelInteraction<native><public>:collision_channel_to_interaction = external {}` | How the owning object should interact with other objects.GetChannelInteraction is a function which maps a collision_channel to a collision_interaction. It can b |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default CollisionProfile of collision_sphere{} (channel and responses)` → `sphereDefault=[stationary] vsStationary=B vsDynamic=B`
+- v44.00: `Default CollisionProfile of collision_sphere{} (channel and responses)` → `sphereDefault=[stationary] vsStationary=B vsDynamic=B`
 
 ## Specification
 - The response of 2 volumes is `Min(B.GetChannelInteraction(A.Channel), A.GetChannelInteraction(B.Channel))`, as the digest describes. `Min` is in enum order (Ignore < Overlap < Block), and the smaller wins. UEFN editor record: `stationaryBlockAll vs dynamic=B`, `dynamicIgnoreAll vs stationary=I`.

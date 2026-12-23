@@ -1,7 +1,7 @@
 # rotation.GetAngleRadians
 
 > 要約: Returns the radians of right-handed `rotation` around the axis of `rotation`. See also `GetAxis`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -23,10 +23,9 @@
 - 軸の向きは [GetAxis](GetAxis.md) と組で読む。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Yaw 90 / -90 / 270 / Identity の GetAngleRadians()` → `yaw90=1.570796 yawM90=1.570796 yaw270=4.712389 identity=0.000000`
-- 片側だけ確認（v44.00 実機）: `別の作り方: MakeRotationRadians で Up 軸 1.5π、π+0.1、2π-0.1 を作って GetAngleRadians（度の GetAngleDegrees との整合も）` → `radians ctor up1.5pi: axis=(L=0.000000,U=1.000000,F=0.000000) rad=4.712389 | up(pi+0.1)=3.241593 up(2pi-0.1)=6.183185 | deg vs rad*180/pi: 270.000000 vs 270.000000`
-- 片側だけ確認（v44.00 実機）: `別の作り方: 140 度を 2 回重ねた 280 度、270 度の Invert、Slerp(Identity, 270 度, 1.0) の GetAngleRadians` → `140x2 composed: axis=(L=0.000000,U=1.000000,F=0.000000) rad=4.886922 | invert of up270: axis=(L=0.000000,U=-1.000000,F=0.000000) rad=4.712389 | slerp(id, up270, 1.0): axis=(L=0.000000,U=-1.000000,F=0.000000) rad=1.570796`
-- 確認済み（v44.00 実機、2 方向: 作った角度との一致と、度版の値からの換算）
+- v44.00: `Yaw 90 / -90 / 270 / Identity の GetAngleRadians()` → `yaw90=1.570796 yawM90=1.570796 yaw270=4.712389 identity=0.000000`
+- v44.00: `別の作り方: MakeRotationRadians で Up 軸 1.5π、π+0.1、2π-0.1 を作って GetAngleRadians（度の GetAngleDegrees との整合も）` → `radians ctor up1.5pi: axis=(L=0.000000,U=1.000000,F=0.000000) rad=4.712389 | up(pi+0.1)=3.241593 up(2pi-0.1)=6.183185 | deg vs rad*180/pi: 270.000000 vs 270.000000`
+- v44.00: `別の作り方: 140 度を 2 回重ねた 280 度、270 度の Invert、Slerp(Identity, 270 度, 1.0) の GetAngleRadians` → `140x2 composed: axis=(L=0.000000,U=1.000000,F=0.000000) rad=4.886922 | invert of up270: axis=(L=0.000000,U=-1.000000,F=0.000000) rad=4.712389 | slerp(id, up270, 1.0): axis=(L=0.000000,U=-1.000000,F=0.000000) rad=1.570796`
 
 ## 注意点
 - 角度は 0〜π に正規化されない。Yaw 270 度は 4.712389、Yaw -90 度は軸が反対向きの 1.570796 を返す。

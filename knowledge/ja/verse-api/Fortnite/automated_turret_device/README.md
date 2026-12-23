@@ -1,7 +1,7 @@
 # automated_turret_device
 
 > 要約: 近くの標的を探して撃つタレット。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -115,5 +115,5 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 | [SetTargetRange](SetTargetRange.md) | Sets the range in meters at which the turret will target to `Range`. This is clamped between `2.0` and `100.0` meters. S |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの体力と標的` → `health=2000.000000/2000.000000 target=none`
+- v44.00: `置いたままの体力と標的` → `health=2000.000000/2000.000000 target=none`
 <!-- CHK:BEGIN -->

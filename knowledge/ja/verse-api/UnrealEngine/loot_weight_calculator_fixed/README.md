@@ -1,7 +1,7 @@
 # loot_weight_calculator_fixed
 
 > 要約: すべての `loot_context` に対して同じウェイトを返す `loot_weight_calculator`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

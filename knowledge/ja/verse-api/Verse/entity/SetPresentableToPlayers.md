@@ -1,7 +1,7 @@
 # entity.SetPresentableToPlayers
 
 > 要約: 表示を許すプレイヤーを設定する。false で全員、option{array{}} で誰にも見せない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,9 +16,9 @@
 - 拡張関数: `entity` の値に対して `X.SetPresentableToPlayers(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `option{array{}} を設定して読み返す` → `list(0)`
-- 片側だけ確認（v44.00 実機）: `親に option{array{}} を設定 → 子の GetPresentableToPlayers()` → `child false(all)`
-- 片側だけ確認（v44.00 実機）: `GetParent を根までたどった entity と GetSimulationEntity・GetSession・GetPresentableToPlayers の読み` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
+- v44.00: `option{array{}} を設定して読み返す` → `list(0)`
+- v44.00: `親に option{array{}} を設定 → 子の GetPresentableToPlayers()` → `child false(all)`
+- v44.00: `GetParent を根までたどった entity と GetSimulationEntity・GetSession・GetPresentableToPlayers の読み` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
 
 ## 仕様
 - 親に設定しても、子の `GetPresentableToPlayers()` は `false` のまま（UEFN 実機の記録）。子に個別の設定は付かない。

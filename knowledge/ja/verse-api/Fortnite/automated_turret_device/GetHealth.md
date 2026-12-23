@@ -1,7 +1,7 @@
 # automated_turret_device.GetHealth
 
 > 要約: 今の体力を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetHealth<override>()<transacts>:float = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetHealth` → `2000.000000`
+- v44.00: `GetHealth` → `2000.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

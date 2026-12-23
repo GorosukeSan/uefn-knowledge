@@ -1,7 +1,7 @@
 # change_equipped_result
 
 > 要約: 装備変更の結果を表すクラス。対象の `ItemComponent` と装備されたかどうか `IsItemEquipped` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

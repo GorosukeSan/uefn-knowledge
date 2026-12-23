@@ -1,7 +1,7 @@
 # fort_vehicle_seat
 
 > Summary: Represents a seat in a `fort_vehicle`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Vehicles`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
 
 ## Declaration
 ```verse

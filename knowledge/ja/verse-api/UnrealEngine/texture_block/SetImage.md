@@ -1,7 +1,7 @@
 # texture_block.SetImage
 
 > 要約: 描画する画像を `InImage` に設定する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

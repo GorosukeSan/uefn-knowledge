@@ -1,7 +1,7 @@
 # var
 
 > Summary: `var Name:type = initial` defines a changeable variable or field. `X := expr` is an immutable binding. Change values with [set](set.md).
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 ```verse

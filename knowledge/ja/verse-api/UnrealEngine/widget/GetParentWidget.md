@@ -1,7 +1,7 @@
 # widget.GetParentWidget
 
 > 要約: 親の widget を返す。親がなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetParentWidget<native><public>()<transacts><decides>:widget
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `canvas に入れる前 / 入れた後 / 外した後の GetParentWidget` → `alone=none inCanvas=same afterRemove=none`
+- v44.00: `canvas に入れる前 / 入れた後 / 外した後の GetParentWidget` → `alone=none inCanvas=same afterRemove=none`
 
 ## 仕様（宣言）
 - 戻り値は `widget`（直接の親）。画面に足していない widget や、根の widget は失敗する（digest。実機: canvas に入れる前は none）。

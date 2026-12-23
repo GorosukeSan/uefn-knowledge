@@ -1,7 +1,7 @@
 # camera_component.GetExitTransition
 
 > 要約: このカメラから DestinationCamera へ切り替わるときの遷移を返す（既定は失敗し、行き先の GetEnterTransition が使われる）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -17,11 +17,11 @@ GetExitTransition<native_callable><public>(DestinationCamera:camera_component)<t
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 挙動のまとめ
-- 既定の実装は常に失敗する（確認済み（v44.00 実機）: perspective→orthographic・orthographic→perspective、physical→perspective・director→perspective・自分自身）。
+- 既定の実装は常に失敗する（v44.00、perspective→orthographic・orthographic→perspective、physical→perspective・director→perspective・自分自身）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `perspective / orthographic の既定の GetExitTransition` → `persp->ortho=fail ortho->persp=fail`
-- 片側だけ確認（v44.00 実機）: `physical・director・自分自身への GetExitTransition` → `phys->persp=fail director->persp=fail persp->self=fail`
+- v44.00: `perspective / orthographic の既定の GetExitTransition` → `persp->ortho=fail ortho->persp=fail`
+- v44.00: `physical・director・自分自身への GetExitTransition` → `phys->persp=fail director->persp=fail persp->self=fail`
 
 ## 例
 ```verse

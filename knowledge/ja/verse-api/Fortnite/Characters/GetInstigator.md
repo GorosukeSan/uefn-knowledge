@@ -1,7 +1,7 @@
 # Characters.GetInstigator
 
 > 要約: `InAgent` の `game_action_instigator` インターフェースを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@
 - 拡張関数: `agent` の値に対して `X.GetInstigator(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetInstigator → GetInstigatorAgent が同じプレイヤーか` → `back=same`
+- v44.00: `GetInstigator → GetInstigatorAgent が同じプレイヤーか` → `back=same`
 
 ## 例
 ```verse

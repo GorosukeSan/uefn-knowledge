@@ -1,7 +1,7 @@
 # result
 
 > Summary: Implemented by classes that provide a result for an operation, which can fail or be successful
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -27,4 +27,4 @@ result<native><public>(success_type:type, error_type:type) := interface<computes
 | [GetError](GetError.md) | Returns the error data of the specified type. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Put MakeSuccess(3) / MakeError("e") in a variable of result(int, string) and read it` → `R1=ok 3 R2=err e`
+- v44.00: `Put MakeSuccess(3) / MakeError("e") in a variable of result(int, string) and read it` → `R1=ok 3 R2=err e`

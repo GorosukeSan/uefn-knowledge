@@ -1,7 +1,7 @@
 # spawn
 
 > 要約: 終わるのを待たずに、関数を裏で動かしたいときの`spawn`を紹介します。呼び出し元がキャンセルされても止まりません。
-> 対象: UEFN v44.00 ／ 確かさ: 確認済み
+> 対象: UEFN v44.00
 
 ## 使用例
 （型チェック済み・v44.00）
@@ -72,10 +72,6 @@ StartCountdownは、Countdownを別のタスクとして始めて、`task(int)`�
 何個動かすかが実行時に決まる場合は、`for`で`spawn`して、taskを配列に集めます。あとは順番に`Await()`すれば、全部の終わりを待てます。
 
 ちなみに、digestの説明では、`Sleep(0.0)`は次の更新まで待ちます。`Sleep(Inf)`はキャンセルされるまで戻らず、負の値を渡すと待たずに戻ります。
-
-## 確認したこと
-- 確認済み（v44.00、VerseVM）: UEFNのセッションでも単体の実行環境と同じく、`spawn`の直後はタスクが最初の待ちまで進んでから次の文になること。
-- 確認済み（v44.00、VerseVM）: `race`で負けた腕の中で`spawn`したタスクは止まらないこと。
 
 ## 関連
 - [suspends](suspends.md) / [sync](sync.md) / [race](race.md) / [rush](rush.md) / [branch](branch.md) / [effects](effects.md)

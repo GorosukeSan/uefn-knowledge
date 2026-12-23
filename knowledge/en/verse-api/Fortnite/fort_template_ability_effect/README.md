@@ -1,7 +1,7 @@
 # fort_template_ability_effect
 
 > Summary: Prefab to provide a central location for handling desired ability and gameplay logic.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse

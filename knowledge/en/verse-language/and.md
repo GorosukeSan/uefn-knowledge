@@ -1,7 +1,7 @@
 # and
 
 > Summary: `and` succeeds when both failable operands succeed; its value is that of the right operand. For `logic` values write `A? and B?`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -19,8 +19,8 @@ ExprA and ExprB
 - `&&` does not exist (V3100). `and` cannot be used as a definition name (V3514).
 
 ## Observed behaviour
-- `Verified` (v44.10): operands are evaluated left to right and the value is the right one.
-- `Verified` (v44.10): the right side is not evaluated when the left side fails.
+- v44.10: operands are evaluated left to right and the value is the right one.
+- v44.10: the right side is not evaluated when the left side fails.
 
 ## Samples
 (type-checked, v44.10)

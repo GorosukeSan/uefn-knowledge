@@ -1,7 +1,7 @@
 # Centralizing cleanup with defer
 
-> Summary: `defer:` runs when its scope exits (normal end, cancellation after losing a race, component removal, session end). Use it to gather game-loop teardown, release of re-entry flags and restoring displays in one place. However, there is a case where the defer of a function called as a race branch did not run, so put cleanup you cannot afford to miss outside the race.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Summary: `defer:` runs when its scope exits (normal end, cancellation after losing a race, component removal, session end). Use it to gather game-loop teardown, release of re-entry flags and restoring displays in one place. However, in sessions that do not use the Verse VM, a defer does not run if the task is stopped while waiting in a race, sync or rush written in the same function, so move the race into its own function.
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Writing cleanup for each exit path (clear / fail / leave / session end / component removed) leaves gaps.
@@ -32,6 +32,10 @@ challenge_component<public> := class<final_super>(component):
             ShowStatus("")
             set Challenger = false
         ShowStatus("Challenge in progress")
+        AwaitGameEnd(Agent)
+
+    # keep the race in a different function from the defer
+    AwaitGameEnd(Agent:agent)<suspends>:void =
         race:
             RunGameBody()
             AwaitChallengerLeft(Agent)
@@ -48,8 +52,8 @@ challenge_component<public> := class<final_super>(component):
     ShowStatus(Text:string):void =
         Print(Text)
 ```
-(type-checked, v44.00)
-The defer runs whichever way it ends, so teardown is centralized (a function called as a race branch had a case where it did not run; see section 4).
+(type-checked, v44.10)
+The defer runs whichever way it ends, so teardown is centralized. The `race` is split out into `AwaitGameEnd` so that the `defer` in `RunGame` also runs when the component is removed and the task is stopped midway (see section 4).
 
 ### 2. A defer at the top of OnSimulate = a hook for component removal and session end
 ```verse
@@ -70,13 +74,15 @@ blink_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - Write the defer in the body after the condition succeeds, not inside the if condition (inside the condition, a failure cancels the registration itself → 4).
+- The only wait here is `Sleep`, so the defer can sit in the same function. If you wait with `race` or `sync`, move that wait into its own function.
+
 Use it for hiding a laser, `RemoveFromParent` of spawned entities, restoring colors, and so on. Verify by removing the component during a session.
 
 ### 3. Restore state flags within a stage with defer too
 Right after `set Running = true`, write `defer: set Running = false`. Notifications from outside the stage (such as an NPC being defeated) can then be ignored with `Running?`.
 
 ### 4. defer as specified by the official docs
-- (Official docs) defer runs when the **nearest scope** (an if branch, each iteration of for / loop, a block, each branch of race / spawn) exits, not the function. If there are several, they run **starting from the last written** (LIFO).
+- defer runs when the **nearest scope** (an if branch, each iteration of for / loop, a block, each branch of race / spawn) exits, not the function. If there are several, they run **starting from the last written** (LIFO).
 ```verse
 # fragment
 Run()<suspends>:void =
@@ -86,12 +92,20 @@ Run()<suspends>:void =
         Print("runs first")
     Sleep(1.0)
 ```
-- (Official docs) It also runs on return, cancellation after losing a race, and cancellation of a spawned task. If you write the release defer right after acquiring, it is released even when the timeout side wins.
-  - Disputed (the official docs say it runs; in v43.00 there was a case in the editor where it did not; partially verified): when a function called as a `race` branch (and waiting in another `race` inside it) was stopped because another branch of the outer `race` finished first, the defer registered at the top of that function did not run (the Print inside the defer did not appear and the cleanup was not done). The defer in the outer `block:` of the same code (the side that left normally after the race finished) did run. How far this extends (nesting depth, whether the branch is a `<suspends>` function) is unconfirmed.
-  - How to write it for now: for cleanup you cannot afford to miss (releasing an input assignment, detaching a camera, restoring a flag), do not acquire it inside a race branch and restore it with a defer there; acquire it outside the race and restore it with a defer in a scope that exits normally after the race, or in a statement after the race.
-- (Official docs) **If the enclosing failure context fails and rolls back, the defer registration itself is undone and it does not run.** Do not put a cleanup defer inside an if condition or a `<decides>` function.
-- (Official docs) Inside a defer you cannot write suspends calls (such as Sleep; 3512), failable expressions, `return` or break, and an empty defer is an error. `<transacts>` work and `spawn` are allowed, so do asynchronous cleanup by spawning from inside the defer.
-- Whether defer runs when processing is aborted by a runtime error (such as overflow) is not confirmed (Unverified). Do not rely on defer as "cleanup after a runtime error".
+- It also runs on return, cancellation after losing a race, and cancellation of a spawned task. If you write the release defer right after acquiring, it is released even when the timeout side wins.
+- Sessions that do not use the Verse VM (BPVM) behave differently. Whether the defer runs depends on where the task was waiting when it was stopped (v44.10).
+
+| Where it was waiting when stopped | Without the Verse VM | With the Verse VM |
+|---|---|---|
+| `Sleep` written in the same function as the `defer` | Runs | Runs |
+| Inside another function it called | Runs | Runs |
+| `race`, `sync` or `rush` written in the same function as the `defer` | **Does not run** | Runs |
+
+- The same applies when it loses an outer `race` and when `OnSimulate` is stopped because the entity left the scene. If it is stopped at a `Sleep` after the `race` has finished, the defer runs.
+- For cleanup you cannot afford to miss (releasing an input assignment, detaching a camera, restoring a flag), do not write the `race` directly in the function that has the `defer`. Move only the `race` into its own function and call it from there, as in the sample in section 1.
+- **If the enclosing failure context fails and rolls back, the defer registration itself is undone and it does not run.** Do not put a cleanup defer inside an if condition or a `<decides>` function.
+- Inside a defer you cannot write suspends calls (such as Sleep; 3512), failable expressions, `return` or break, and an empty defer is an error. `<transacts>` work and `spawn` are allowed, so do asynchronous cleanup by spawning from inside the defer.
+- Do not rely on defer for cleanup when processing is aborted by a runtime error (such as overflow).
 ```verse
 # fragment
 RunRound()<suspends>:void =

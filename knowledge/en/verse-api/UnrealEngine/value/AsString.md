@@ -1,7 +1,7 @@
 # value.AsString
 
 > Summary: Retrieve an object value or fail if value is not a string
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/JSON`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/JSON`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AsString<native><public>()<transacts><decides>:string
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AsString of ["a\nb", "\u3042", 1]` → `esc=len3 unicode=あ num=fail`
+- v44.00: `AsString of ["a\nb", "\u3042", 1]` → `esc=len3 unicode=あ num=fail`
 
 ## Example
 ```verse

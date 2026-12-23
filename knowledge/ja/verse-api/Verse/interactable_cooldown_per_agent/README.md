@@ -1,7 +1,7 @@
 # interactable_cooldown_per_agent
 
 > 要約: agent ごとのクールダウン（Duration 秒）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -43,7 +43,7 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 | [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | Get the remaining per agent cooldown duration in seconds, for the agent supplied. Returns zero when that agent has no co |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `interactable_cooldown_per_agent{} の既定値` → `default=(duration=0.000000)`
+- v44.00: `interactable_cooldown_per_agent{} の既定値` → `default=(duration=0.000000)`
 
 ## 仕様
 - 宣言は `class<concrete>`（digest）。`interactable_cooldown_per_agent{}` で作れ、既定は `Duration` = 0.0（UEFN 実機の記録）。`basic_interactable_component` の `CooldownPerAgent` に持たせる。

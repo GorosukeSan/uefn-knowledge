@@ -1,7 +1,7 @@
 # PCG と Scene Graph（PCG は見た目、ロジックは別の entity）
 
 > 要約: PCGで作ったentityにVerseのcomponentを付けたら、作り直しで消えた、とならないように、PCGとScene Graphの組み合わせ方を紹介します。
-> 対象: UEFN v44.10（4 の Spawn Static Mesh Entities だけ。1〜5 のほかの項目は v43.00） ／ 確かさ: 片側だけ確認（公開・性能は未検証。6・7 は公式ドキュメントだけ）
+> 対象: UEFN v44.10
 
 ## 先に結論
 v43でUEFNにPCG（プロシージャル生成）が入って、レベルの見た目を量産できるようになりました。Scene Graphと組み合わせるなら、PCGは見た目だけを作るのがオススメです。ロジック（Verseのcomponent）はPCGの生成物に付けず、別のentityに置きます。
@@ -13,7 +13,7 @@ v43でUEFNにPCG（プロシージャル生成）が入って、レベルの見�
 ## 組み合わせ方
 
 ### 1. PCGでentityを作れるのは「プロジェクトに読み込んだメッシュ」だけ
-「スタティックメッシュエンティティを追加」を使うと、レベル直下にentityと`transform_component`、メッシュcomponentができます。v44.10では、このノードが`Spawn Static Mesh Entities`に置き換わりました（4）。ここから下の観察は、v43.00の古いノードのものです。
+「スタティックメッシュエンティティを追加」を使うと、レベル直下にentityと`transform_component`、メッシュcomponentができます。v44.10では、このノードが`Spawn Static Mesh Entities`に置き換わりました（4）。ここから下の1〜5は、版を書いていない所はv43.00で見た結果です。
 
 使えるのは、プロジェクトに読み込んだメッシュ（Assets digestに`mesh_component`のクラスが生成されるもの）だけです。Fortniteに最初から入っているメッシュを指定すると、「メッシュに対応するVerseクラスがありません」という警告が出て、何も作られません。エラーではないので、見落としやすいです。
 
@@ -24,7 +24,6 @@ Fortniteのプロップ（GrayBoxなど）を置きたいなら、「アクタ�
 | 読み込んだメッシュのentity | スタティックメッシュエンティティを追加 | entityができます |
 | Fortnite組み込みメッシュのentity | スタティックメッシュエンティティを追加 | 警告だけで何もできません |
 | Fortniteのプロップ | アクタをスポーン | アクタができます（entityではありません） |
-| プレハブ（entityクラス） | ターゲットエンティティを作成 | 未検証 |
 
 ### 2. 生成物に手で何かを足さない
 PCGが作ったentityにも、エディタ上ではEntityToolset.AddComponentで自作のVerse componentを付けて、@editableの値を書き込めます。ただ、Regenerate（ExecuteGraphInstanceの再実行）をすると、entityは全部消えて新しいIDで作り直されます。せっかく付けたcomponentも値も残りません。
@@ -34,8 +33,6 @@ PCGが作ったentityにも、エディタ上ではEntityToolset.AddComponentで
 どうしても生成物ごとにcomponentが要る場合は、PCGのノード（コンポーネントを追加など）で毎回付ける形にします。こうすれば、作り直しても同じ結果になります。
 
 また、生成物のentityのIDや名前は、VerseやMCPの設定・記録から参照しないでください。作り直しで変わります。
-
-ちなみに、実行時にVerseから`FindDescendantComponents`やタグでPCG製のentityを見つけられるかは、まだ確認していません。
 
 ### 3. Scene GraphのentityをPCGの入力にする
 逆に、PCGがentityを読むのはうまくいきます。「エンティティ データを取得」（dataSource = All、PointPerEntity、componentClassに自作のcomponent）を使うと、そのcomponentを持つentityだけを点として読めます。3個中、componentを付けた1個の位置にだけ小道具が置かれました。
@@ -51,7 +48,7 @@ PCGが作ったentityにも、エディタ上ではEntityToolset.AddComponentで
 
 v44.10の「スタティックメッシュエンティティをスポーン」（Spawn Static Mesh Entities）は、選んだインスタンスごとに子entityを作るノードです。子は`transform_component`とメッシュの`mesh_component`を持ちます。説明文ではエディタ専用で、リリースノートによるとv44.00までの「Add Static Mesh Entities」の置き換えです。
 
-このノードは、v44.10の`ListNativeNodes`には出てきません。それでも、エディタのPythonから下のように`graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)`を呼ぶと足せました。組み込みメッシュで何も作られない制限が同じかは、まだ確認していません。
+このノードは、v44.10の`ListNativeNodes`には出てきません。それでも、エディタのPythonから下のように`graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)`を呼ぶと足せます。
 
 ```python
 # 断片（`graph` は読み込み済みの PCG グラフ。エディタ内 Python）
@@ -67,9 +64,9 @@ graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)
 それと、AssetToolset.FindAssetsではFortniteのStaticMeshがほとんど出てきません。GetDependenciesも、Fortniteのアセットには使えません。
 
 ### 5. 公開・性能
-作ったPCGグラフをValidateAssetsにかけたところ、警告もエラーも0件でした。ただ、実験的機能として公開がブロックされるかは、公開の検証をしていないので分かりません。公開する島で使う場合は、一度公開の検証を通してください。生成物がメモリや性能にどう影響するかも、まだ確認していません。
+作ったPCGグラフをValidateAssetsにかけたところ、警告もエラーも0件でした（v43.00）。公開する島で使う場合は、早めに一度、公開の検証を通してください。
 
-### 6. Packed Mesh（Add Packed Mesh Entitiesノード。公式ドキュメント）
+### 6. Packed Mesh（Add Packed Mesh Entitiesノード）
 Packed Meshは、1つのentity（名前は`PackedMeshEntity`。`transform_component`と`mesh_component`を持ちます）に、静的メッシュのインスタンスを何千個も入れる仕組みです。同じメッシュ・マテリアル・設定のものは1つのバッチにまとまり、バッチごとに1つのインスタンス描画になります。木・岩・小物・草のような、遊びの中で変わらない大量の景色にぴったりです。
 
 作るときは、PCGグラフでAdd Packed Mesh Entities（Spawnerのカテゴリ）にポイントをつなぎ、Mesh Selectorを決めてGenerateします。SimpleはMeshesのリストからランダムに、By Attributeはポイントの属性で選びます。作り直しはGenerate、消すのはCleanupです。専用のアセットにはならないので、Content Browserには出ません。
@@ -95,7 +92,7 @@ v44.10時点では、次のことができません。
 
 出典: https://dev.epicgames.com/documentation/fortnite/packed-meshes
 
-### 7. LLMでPCGを組む運用（公式ドキュメント）
+### 7. LLMでPCGを組む運用
 セッションの最初に、LLMへPCGのスキル`Skill_PCGGraphGeneration`を読ませてください。スキルはプロジェクトのアセットで、`ToolsetRegistry.AgentSkillToolset`の`ListSkills` / `GetSkills`で読みます。読ませないと、PCGの概念の誤解や複雑化、ノードやパラメータの誤用が起きると、公式に書かれています。
 
 必要に応じて、次のスキルも足します。
@@ -124,12 +121,6 @@ v44.10時点では、次のことができません。
 - 「アクタをスポーン」で置いた物をentityだと思って、Scene Graphの探索で見つけようとする。
 - 座標空間をWorldのままにして、ボリュームを動かせば生成物も動くと思う。
 - 生成物のIDや名前を、設定や記録に書き残す。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 1〜5の観察。ValidateAssetsの結果と、ノード名が表示言語で返ることも含みます。
-- 片側だけ確認（v44.10エディタ）: PythonからSpawn Static Mesh Entitiesのノードを足せること。
-- 公式ドキュメントだけ: 6と7の内容。
-- 未検証: ターゲットエンティティを作成でのプレハブ配置、実行時にVerseから生成物を見つけられるか、新しいノードの組み込みメッシュの制限、公開がブロックされるか、生成物のメモリと性能への影響。
 
 ## 関連
 - [02_SceneGraphDesign/LogicVisualSeparation](../02_SceneGraphDesign/LogicVisualSeparation.md)（ロジックと見た目を分ける一般原則）

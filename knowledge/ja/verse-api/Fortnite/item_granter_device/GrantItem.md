@@ -1,7 +1,7 @@
 # item_granter_device.GrantItem
 
 > 要約: `Agent`にアイテムを付与する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,11 +14,11 @@ GrantItem<public>(Agent:agent):void = external {}
 
 ## 挙動のまとめ
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
-- 呼んでもプレイヤーの持ち物の数は変わらない（16 → 16）、ItemGrantedEvent も 0 回（確認済み（v44.00 実機）: 2 方向）。
+- 呼んでもプレイヤーの持ち物の数は変わらない（16 → 16）、ItemGrantedEvent も 0 回（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ItemGrantedEvent / GrantItemWithCountEvent を購読して GrantItem(P)` → `granted=0 withCount=0 lastCount=-99 index=0`
-- 片側だけ確認（v44.00 実機）: `アイテムの入っていない granter で GrantItem / GrantItemIndex / GrantItemToAll → プレイヤーの持ち物の数（イベントの代わりの 2 方向目）` → `items before=16 afterGrant=16 afterIndexAndAll=16 grantedEvents=0`
+- v44.00: `ItemGrantedEvent / GrantItemWithCountEvent を購読して GrantItem(P)` → `granted=0 withCount=0 lastCount=-99 index=0`
+- v44.00: `アイテムの入っていない granter で GrantItem / GrantItemIndex / GrantItemToAll → プレイヤーの持ち物の数（イベントの代わりの 2 方向目）` → `items before=16 afterGrant=16 afterIndexAndAll=16 grantedEvents=0`
 
 ## 例
 ```verse

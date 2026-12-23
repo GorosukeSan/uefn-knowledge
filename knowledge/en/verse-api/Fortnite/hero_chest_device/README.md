@@ -1,7 +1,7 @@
 # hero_chest_device
 
 > Summary: An indestructible chest that can be locked and unlocked.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -97,6 +97,3 @@ hero_chest_device<public> := class<concrete><final>(creative_device_base, enable
 | [IsLocked](IsLocked.md) | Succeeds if the chest is locked for `Agent`. |
 | [Reset](Reset.md) | Close the chest, refresh its loot, and set the chest to its default locked state for everyone. * The default locked stat |
 | [GetRankAsString](GetRankAsString.md) | Returns the chest rank as a `string`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

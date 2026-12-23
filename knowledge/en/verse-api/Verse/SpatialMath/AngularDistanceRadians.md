@@ -1,7 +1,7 @@
 # SpatialMath.AngularDistanceRadians
 
 > Summary: Returns the smallest angular distance between `Rotation1` and `Rotation2` in radians.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -22,8 +22,8 @@ AngularDistanceRadians<native><public>(Rotation1:rotation, Rotation2:rotation)<r
 - The unit is different from [Distance](Distance.md) (`1 - |dot product|`, 0 to 1).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AngularDistanceRadians of Identity and Yaw 90 / 270 / 180 / Identity` → `yaw90=1.570796 yaw270=1.570796 yaw180=3.141593 same=0.000000`
-- Verified (v44.00, in the editor; agrees with ArcCos of the direction dot product and the angle of the composed rotation): `Compare the angular distance of 2 rotations with the angle of the rotation multiplied by A.Invert() and with the ArcCos of the dot product of the directions` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
+- v44.00: `AngularDistanceRadians of Identity and Yaw 90 / 270 / 180 / Identity` → `yaw90=1.570796 yaw270=1.570796 yaw180=3.141593 same=0.000000`
+- v44.00: `Compare the angular distance of 2 rotations with the angle of the rotation multiplied by A.Invert() and with the ArcCos of the dot product of the directions` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
 
 ## Notes
 - Judge "same orientation" by comparing with a tolerance using this function rather than `=` (`=` distinguishes q and -q).

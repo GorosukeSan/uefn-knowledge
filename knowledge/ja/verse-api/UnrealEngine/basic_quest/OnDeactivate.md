@@ -1,7 +1,7 @@
 # basic_quest.OnDeactivate
 
 > 要約: このクエストが無効化されたときに呼ばれ、それを `Objective` へ伝える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnDeactivate<override><native><native_callable>()<transacts>:void
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate → Deactivate` → `deactivate=ok log=[activate,deactivate]`
+- v44.00: `Activate → Deactivate` → `deactivate=ok log=[activate,deactivate]`
 
 ## 例
 ```verse

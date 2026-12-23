@@ -1,7 +1,7 @@
 # value.AsArray
 
 > Summary: Retrieve an array value or fail if value is not a json array
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/JSON`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/JSON`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AsArray<native><public>()<transacts><decides>:[]value
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Length, nesting, and AsArray of {} for [1, [2,3], {}]` → `len=3 nested=2 objAsArray=fail`
+- v44.00: `Length, nesting, and AsArray of {} for [1, [2,3], {}]` → `len=3 nested=2 objAsArray=fail`
 
 ## Example
 ```verse

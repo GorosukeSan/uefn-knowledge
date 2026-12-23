@@ -1,7 +1,7 @@
 # customizable_light_device
 
 > Summary: Used to create a light which can have its color and brightness manipulated in response to in-game events.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ customizable_light_device<public> := class<concrete><final>(creative_device_base
 | [Toggle](Toggle.md) | Toggles between `TurnOn` and `TurnOff`. |
 | [DimLight](DimLight.md) | Dims the light by *Dimming Amount*. |
 | [UndimLight](UndimLight.md) | Brightens the light by *Dimming Amount*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

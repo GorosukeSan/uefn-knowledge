@@ -1,7 +1,7 @@
 # Character Animation Playback (play_animation_controller)
 
 > Summary: Pitfalls when playing animations (poses, emotes, stances) on a character from Verse. `?PlayCount := -1.0` (infinite) gives `play_animation_state.Error` right after starting. `play_animation_instance` has (as of v44.00) no pause and no way to queue the next animation. `Stop()` alone can leave the pose behind. Playing in the same frame as stasis (`PutInStasis`) is interrupted immediately.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (live-session / build records; versions are noted per item)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - `Play(..., ?PlayCount := -1.0)` (infinite) gives `play_animation_state.Error` right after starting.
@@ -13,7 +13,7 @@
 
 ### 1. Do not use an infinite loop; use a large finite count
 - Use a finite `PlayCount` such as 1000.0–10000.0 and call `Stop()` when no longer needed.
-- There was a case where code with -1 as the default happened to work because the level overrode it. Make the default finite too.
+- Code with -1 as the default can happen to work because the level overrides it. Make the default finite too.
 
 ### 1b. Get the `Controller` on the calling side
 - The `play_animation_controller` that the samples below take as an argument is obtained with `fort_character.GetPlayAnimationController[]` (`<decides>`). It fails when there is no character (for example while respawning), so use it as an `if` condition and play only when you got one.
@@ -106,10 +106,10 @@ pose_holder := class:
 - Playing in the same frame as `PutInStasis` gives Interrupted. Wait for the pose-start delay before playing.
 - Conversely, on the side that completes the show, "wait one frame, then stasis" to order it with other components' cleanup.
 
-### 9. If Play returns Error right after, retry without blend and log the failure reason (Partially verified (v43.10, live-session logs))
+### 9. If Play returns Error right after, retry without blend and log the failure reason
 - A `Play` with a blend setting can return Error (`PlayCount = -1` is also Error). Check the result right after `Play`, retry without blend on error, and log the state. Do not build it so the failure reason is not logged.
-- A custom playback part made for single playback gave Error in a live session with the default `PlayCount` of -1. Pass a positive value (such as 1000) for `PlayCount`.
-- An upper-body layer is "upper body only while the character is moving", and is expected not to work while sitting and being carried; bake the arms into the running animation (Unverified).
+- When you make your own part for single playback, do not leave its default `PlayCount` at -1 either. Pass a positive value such as 1000.
+- The digest describes the upper-body layer (`UpperBody`) as playing on the upper body when the character is in motion.
 (type-checked, v44.00)
 ```verse
 using { /Fortnite.com/Animation/PlayAnimation }

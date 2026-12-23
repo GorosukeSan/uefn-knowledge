@@ -1,7 +1,7 @@
 # explosive_device.Reset
 
 > 要約: このデバイスをリセットする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Hide → Show → Explode(P) → 1 秒 → ExplodedEvent → Reset → Explode(P) → 1 秒 → ExplodedEvent の回数` → `first=1 secondWithoutReset=1 afterReset=2`
+- v44.00: `Hide → Show → Explode(P) → 1 秒 → ExplodedEvent → Reset → Explode(P) → 1 秒 → ExplodedEvent の回数` → `first=1 secondWithoutReset=1 afterReset=2`
 
 ## 例
 ```verse

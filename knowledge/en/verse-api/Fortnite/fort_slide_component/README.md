@@ -1,7 +1,7 @@
 # fort_slide_component
 
 > Summary: Component encapsulating a momentum-preserving slide with optional slide-kick functionality
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -49,6 +49,3 @@ fort_slide_component<native><public> := class<final_super><epic_internal>(compon
 | [Enable](Enable.md) |  |
 | [Disable](Disable.md) |  |
 | [IsEnabled](IsEnabled.md) |  |
-
-## Behavior in the editor
-(Unverified)

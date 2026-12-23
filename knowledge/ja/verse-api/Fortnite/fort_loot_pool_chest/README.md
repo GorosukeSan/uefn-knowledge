@@ -1,7 +1,7 @@
 # fort_loot_pool_chest
 
 > 要約: 通常の Fortnite チェストのルートを抽選する `loot_pool`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/LootPools`
 
 ## 宣言
 ```verse

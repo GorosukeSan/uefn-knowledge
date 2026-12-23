@@ -1,7 +1,7 @@
 # has_quest_rewards
 
 > Summary: Implemented by quests that carry a reward list.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

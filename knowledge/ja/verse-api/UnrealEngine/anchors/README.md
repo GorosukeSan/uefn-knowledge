@@ -1,7 +1,7 @@
 # anchors
 
 > 要約: `widget` の親に対する位置とサイズを決めるアンカーを表す構造体。最小側 `Minimum` と最大側 `Maximum` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

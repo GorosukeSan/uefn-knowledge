@@ -1,7 +1,7 @@
 # abstract
 
 > 要約: そのままでは生成させたくない基底クラスを作りたい、というときの指定子`abstract`の使い方と、よく出るエラーを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -64,9 +64,6 @@ abstractでないclassに本体の無いメソッドを書くとV3591です。�
 親に本体があるメソッドは、子のoverrideから`(super:)F()`で呼べます。
 
 公開した後に`<abstract>`を外すのは互換ですが、付けるのは非互換です（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
-
-## 確認したこと
-- ビルドで確認（v44.10）: `<final>`との併用が書けること。
 
 ## 関連
 [final](final.md) ／ [concrete](concrete.md) ／ [castable](castable.md) ／ [override](override.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

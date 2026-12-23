@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationFromYawPitchRollRadians
 
 > Summary: Makes a `rotation` by applying a pre-rotation of `YawAngle` followed by `PitchAngle` and then `RollAngle`, in that order: * *yaw* is right-handed rotation about the Down axis, * *pitch* is right-handed rotation about the Right axis, * *roll* is right-handed rotation about the Forward axis.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -23,9 +23,9 @@ MakeRotationFromYawPitchRollRadians<public>(YawAngle:float, PitchAngle:float, Ro
 - To read back, see [GetYawPitchRollDegrees](../rotation/GetYawPitchRollDegrees.md). Handling near Pitch ±90 is described there.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Make Yaw / Pitch / Roll π/2 each and apply to F / L / U` → `yaw=F->(L=-1.000000,U=0.000000,F=0.000000) L->(L=0.000000,U=0.000000,F=1.000000) U->(L=0.000000,U=1.000000,F=0.000000) | pitch=F->(L=0.000000,U=1.000000,F=0.000000) L->(L=1.000000,U=0.000000,F=0.000000) U->(L=0.000000,U=0.000000,F=-1.000000) | roll=F->(L=0.000000,U=0.000000,F=1.000000) L->(L=0.000000,U=1.000000,F=0.000000) U->(L=-1.000000,U=0.000000,F=0.000000)`
-- Partially verified (v44.00, in the editor): `Build with (π/6, π/9, π/18) and read back with GetYawPitchRollDegrees` → `ypr=(30.000000,20.000000,10.000000)`
-- Verified (v44.00, in the editor; agrees with vectors calculated by hand with trigonometry): `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Make Yaw / Pitch / Roll π/2 each and apply to F / L / U` → `yaw=F->(L=-1.000000,U=0.000000,F=0.000000) L->(L=0.000000,U=0.000000,F=1.000000) U->(L=0.000000,U=1.000000,F=0.000000) | pitch=F->(L=0.000000,U=1.000000,F=0.000000) L->(L=1.000000,U=0.000000,F=0.000000) U->(L=0.000000,U=0.000000,F=-1.000000) | roll=F->(L=0.000000,U=0.000000,F=1.000000) L->(L=0.000000,U=1.000000,F=0.000000) U->(L=-1.000000,U=0.000000,F=0.000000)`
+- v44.00: `Build with (π/6, π/9, π/18) and read back with GetYawPitchRollDegrees` → `ypr=(30.000000,20.000000,10.000000)`
+- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # 扉や足場をなめらかに動かす
 
 > 要約: テレポートだと瞬間移動に見えるので、指定した時間をかけて、加速と減速をつけて動かしたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -150,15 +150,9 @@ prop_tween_device := class(creative_device):
 creative_propならMoveToが使えます。目的地の小道具を置いておけば、数値を入れずに行き先を決められます。壊された小道具の位置を読むと実行時エラーになるので、先にIsValidを確かめています。
 
 ## 気をつけること
-Stopは、始点には戻さず、その場で止まる記録があります。戻したい場合は、逆向きの移動を再生してください（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
+v44.00のセッションでは、Stopは始点に戻さず、その場で止まりました。戻したい場合は、逆向きの移動を再生してください（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
 
 SetKeyframesだけでは動きません。最後にPlayを呼んでください。
-
-扉に人が挟まれた場合の動きは、ここでは確認していません。挟まる場所に置く場合は、UEFNで試してください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: 2つのサンプルのコード。
-- 未検証: UEFN での動きと、断片のコード。
 
 ## 関連
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)

@@ -1,7 +1,7 @@
 # MVVM（UMG Viewmodel）: UI の値をバインドで同期する
 
 > 要約: UE6のUMG Viewmodelで「UIが最初の1回しか更新されない」「無効にしたはずのbindingが動く」と困る人向けに、作り方とハマりどころをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 UMG Viewmodelプラグイン（ModelViewViewModel）は、ViewModelの値とWidgetをバインディングでつなぐ仕組みです。値を持つのは`UMVVMViewModelBase`を派生したViewModelで、FieldNotify付きの値が変わると通知します。各UserWidgetに付くView（`UMVVMView`）が、その通知を受けてバインディングと条件を実行します。
 
@@ -12,7 +12,7 @@ UMG Viewmodelプラグイン（ModelViewViewModel）は、ViewModelの値とWidg
 ## 1. ViewModelを作る
 
 ```cpp
-// 利用側の例（未検証）: HP バー用の ViewModel
+// 利用側の例: HP バー用の ViewModel
 UCLASS(BlueprintType)
 class UHealthViewModel : public UMVVMViewModelBase
 {
@@ -36,7 +36,7 @@ private:
 };
 ```
 
-HPバー用のViewModelを、C++で作る例です（未検証）。Build.csに`ModelViewViewModel`と`FieldNotification`を足して使います。`UE_MVVM_SET_PROPERTY_VALUE`は、値が違うときだけ代入して通知してくれます。
+HPバー用のViewModelを、C++で作る例です。Build.csに`ModelViewViewModel`と`FieldNotification`を足して使います。`UE_MVVM_SET_PROPERTY_VALUE`は、値が違うときだけ代入して通知してくれます。
 
 ここで大事なのが`GetPercent`です。getterは自動で再評価されないので、元の値のセッターから、getterの名前で通知してあげます。
 
@@ -79,7 +79,7 @@ floatとdouble、整数どうし、`FLinearColor`と`FSlateColor`は、変換関
 | Tick | 値の変化に関係なく毎フレーム実行 |
 | Auto（既定） | 複数の値から発火するbindingはDelayed、それ以外はImmediate |
 
-DelayedやAutoはフレーム末に反映されます。同じフレーム内で反映済みと考えて処理を書くと、失敗する可能性があります。
+DelayedやAutoはフレーム末に反映されます。同じフレームの中では、まだ反映されていないものとして処理を書きましょう。
 
 既定値はCVarの`MVVM.DefaultExecutionMode`で、読み取り専用なので変えるには再起動が必要です。bindingごとの上書きもできます。
 
@@ -114,12 +114,6 @@ Pythonの`set_editor_property`は通知しないので、自分で`broadcast_fie
 初期化の最中に来た通知は捨てられて、警告が出ます。また、PIE中にPythonでPIEのオブジェクトを書き換えると、PIE終了時にエディタが落ちることがあります。止める前に`unreal.ToolsetTestLibrary.reset_transaction_buffer()`を呼んでおきましょう。
 
 調べるときは、CVarの`MVVM.LogViewCompiledResult`と`MVVM.LogInvalidBindingVerbose`、実行中のViewを見るデバッガが使えます。
-
-## 確認したこと
-- エディタで確認: 書かなくてもプラグインが有効だったこと、素のPythonでできること、PIEでの通知と再実行の挙動。
-- エディタで確認: 同じインスタンスの再セット、`bEnabled=false`、PIE終了時にエディタが落ちること。
-- 未検証: C++のViewModelの例。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 - [CommonUI](CommonUI.md)

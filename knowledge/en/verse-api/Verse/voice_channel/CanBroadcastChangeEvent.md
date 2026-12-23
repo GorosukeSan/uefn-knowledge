@@ -1,7 +1,7 @@
 # voice_channel.CanBroadcastChangeEvent
 
 > Summary: Signalled when a member's `CanBroadcast` changes while they hold one of the channel's slots. Returns a subscribable with a payload of the member and their new `CanBroadcast` value.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ CanBroadcastChangeEvent<public>():listenable(tuple(agent, logic)) = external {}
 - `@available {MinUploadedAtFNVersion := 4220}` (usable in projects uploaded with v42.20 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `After registering, set CanBroadcast of the member info to false / re-add with the default info → event counts and values` → `afterSetVar=1(false) afterReAdd=1(false)`
+- v44.00: `After registering, set CanBroadcast of the member info to false / re-add with the default info → event counts and values` → `afterSetVar=1(false) afterReAdd=1(false)`
 
 ## Example
 ```verse

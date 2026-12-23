@@ -1,7 +1,7 @@
 # down_but_not_out_device
 
 > Summary: Used to customize (or prevent) the 'down but not out' player state between 'healthy' and 'removed from game'.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -66,6 +66,3 @@ down_but_not_out_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Down](Down.md) | Sets the `Agent` to the `down but not out` player state. |
 | [Revive](Revive.md) | Sets the `Agent` to the `healthy` player state if they are in the `down but not out` player state. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

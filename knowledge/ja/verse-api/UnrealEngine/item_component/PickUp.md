@@ -1,7 +1,7 @@
 # item_component.PickUp
 
 > 要約: ワールドにあるアイテムを指定したインベントリに入れる。入れられなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -17,8 +17,8 @@ PickUp<native><public>(Inventory:inventory_component)<transacts><decides>:void
 - 世界に置いた held item は `fort_item_pickup_interactable_component` でプレイヤーが拾う（Verse からは PickUp でも入れられる）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `シーンに置いた item を PickUp[Inv]` → `pickup=ok items=1`
-- 片側だけ確認（v44.00 実機）: `Drop[] で出した item を PickUp[Inv] → もう一度（入っているので失敗するか）` → `pickUp=ok again=ok parent=Inv events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `シーンに置いた item を PickUp[Inv]` → `pickup=ok items=1`
+- v44.00: `Drop[] で出した item を PickUp[Inv] → もう一度（入っているので失敗するか）` → `pickUp=ok again=ok parent=Inv events: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
 
 ## 例
 ```verse

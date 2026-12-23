@@ -1,7 +1,7 @@
 # camera_projection_mode
 
 > Summary: Describes the projection mode of a camera: Perspective, or Orthographic.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -20,5 +20,5 @@ camera_projection_mode<native><public> := enum<open>:
 - `<native><public>`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ProjectionMode of camera_state (when specified / default)` → `set=Orthographic default=Perspective`
-- Partially verified (v44.00, in the editor): `ProjectionMode and width when an Orthographic camera_state is passed through a base modifier` → `ortho=Orthographic width=300.000000 equalPersp=f`
+- v44.00: `ProjectionMode of camera_state (when specified / default)` → `set=Orthographic default=Perspective`
+- v44.00: `ProjectionMode and width when an Orthographic camera_state is passed through a base modifier` → `ortho=Orthographic width=300.000000 equalPersp=f`

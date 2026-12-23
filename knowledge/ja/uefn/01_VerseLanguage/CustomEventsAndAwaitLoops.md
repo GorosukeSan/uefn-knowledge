@@ -1,7 +1,7 @@
 # 自前 event の待ち方（Await ループと v43 の Subscribe）と非 suspends ハンドラからの橋渡し
 
 > 要約: 自分で作ったイベントを待ちたい、待てない場所から処理をつなぎたい、外から勝手にSignalされたくない、というときの書き方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 確認済み（v43.00）
+> 対象: UEFN v43.00
 
 ## できることと困るところ
 
@@ -142,7 +142,7 @@ door_alarm_component<public> := class<final_super>(component):
 
 宣言は`MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`です。中身を隠したラッパーを返すので、キャストで元の`event`に戻すこともできません。v42まではこの関数が無く、公開イベントを`Signal`できない形で出す標準の方法がありませんでした。
 
-元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接の購読の両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`race`で待ちを打ち切った直後に読むと、まだ届いていないように見えることがあります。Subscribe側の確認は、`Signal`の後に読んでください。
+元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接の購読の両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`から起きた直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の`Await`の枝が勝って、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
 
 想定される書き方は「非公開の`event`フィールド＋公開の`listenable`フィールド」です。`MakeProxyListenable`は`<converges>`なので初期化式で呼べます。前に宣言した`<final>`で非`@editable`のフィールドを参照できる決まりは、主にここで使います（[ClassInitialization](ClassInitialization.md)）。標準の`playable`インターフェースも同じ形です（[TimerAndPlayable](TimerAndPlayable.md)の4）。
 
@@ -202,13 +202,6 @@ SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 ## やってしまいがちな書き方
 
 `Subscribe`した`cancelable`を捨てる、生の`event`を公開する、`OnReceive`で長い処理をその場でやろうとする、`scene_event`をとりあえず`true`にする。どれも後で困るので、気を付けてください。
-
-## 確認したこと
-- 確認済み（v43.00）: 実行時のSubscribeとCancelの動き、`MakeProxyListenable`経由の受け取り、`OnReceive`が`true`でも同じentityに届くこと、`event()`をAwaitしている3つのタスクが1回の`Signal`で全員再開すること。
-- ビルドで確認（v43.00）: `event(int)` / `event()`のSubscribeや代入が通ること。
-- ビルドで確認（v43.00〜v43.12）: 節8の`event(tuple(int))`に`Signal`できないこと。
-- digestの宣言・説明で確認: `Subscribe`の追加と`@available`、`MakeProxyListenable`、`Signal`の呼び出し順、`OnReceive`の戻り値、`Await`の順番。
-- 公式ドキュメントで確認: 待ち手がいない`Signal`が捨てられること。
 
 ## 関連
 - [ApiBehaviorGotchas](ApiBehaviorGotchas.md)

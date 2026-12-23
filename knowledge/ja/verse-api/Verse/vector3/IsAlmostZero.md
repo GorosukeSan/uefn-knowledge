@@ -1,7 +1,7 @@
 # vector3.IsAlmostZero
 
 > 要約: Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -20,8 +20,8 @@
 - 長さとしては `Tol * √3` まで成功しうる。長さで判定したいときは `V.LengthSquared() <= Tol * Tol`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0.001,-0.005,0) を許容 0.01 / 0.001、(0,0,0) を許容 0` → `tol0.01=ok tol0.001=fail zeroTol0=ok`
-- 片側だけ確認（v44.00 実機）: `成分 0.5 を許容 0.5（境界）、(0,0,0) を許容 -1` → `edge=ok negTol=fail`
+- v44.00: `(0.001,-0.005,0) を許容 0.01 / 0.001、(0,0,0) を許容 0` → `tol0.01=ok tol0.001=fail zeroTol0=ok`
+- v44.00: `成分 0.5 を許容 0.5（境界）、(0,0,0) を許容 -1` → `edge=ok negTol=fail`
 
 ## 注意点
 - [MakeUnitVector](MakeUnitVector.md) の前の 0 チェックに使える（`/UnrealEngine.com` 版の `MakeUnitVector` は中で `IsAlmostZero[1e-8]` を使っている）。

@@ -1,7 +1,7 @@
 # navigatable.Wait
 
 > 要約: 指定した時間（`?Duration`）だけ待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ Wait<public>(?Duration:float = external {})<suspends>:void
 - `@deprecated {Message := "Use `npc_actions_component.Idle` instead."}`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Wait(?Duration := 0.5)` は 0.50 秒で返った
+- v44.00: `Wait(?Duration := 0.5)` は 0.50 秒で返った
 
 ## 注意点
 - 非推奨：`npc_actions_component.Idle`を使う。

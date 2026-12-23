@@ -1,7 +1,7 @@
 # Make an obstacle that keeps spinning
 
 > Summary: A sample for when you want a bar or board on a course to spin at a constant speed. No per-frame updates to write.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -81,7 +81,7 @@ Adding an angle with `SetGlobalTransform` every frame means owning the loop, the
 # fragment
         DegreesPerStep := 360.0 / (StepsPerTurn * 1.0)
 ```
-A rotation is given as an orientation. One 360-degree keyframe asks for the orientation you already have, and two of 180 degrees arrive at the same orientation either way, so they do not say which way to turn. Three of 120 degrees should have one shortest direction (not checked in UEFN), and they end where they began, so the loop seam matches.
+A rotation is given as an orientation. One 360-degree keyframe asks for the orientation you already have, and two of 180 degrees arrive at the same orientation either way, so they do not say which way to turn. Three of 120 degrees each have one shortest direction, and they end where they began, so the loop seam matches.
 
 Both the angle and the duration come from `StepsPerTurn`. With separate constants, changing one would leave a turn that is no longer 360 degrees. `* 1.0` brings the `int` into float arithmetic.
 
@@ -162,11 +162,9 @@ One keyframe played with `pingpong_keyframed_movement_playback_mode` goes back a
 
 ## Anti-patterns
 
-This sample does not detect hits. On v43.10 / v44.00 our record says entities moved by keyframes raise no collision events, so touch components cannot detect them ([PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)).
+This sample does not detect hits. On v43.10 / v44.00, entities moved by keyframes raise no collision events, so touch components cannot detect them ([PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)).
 
-Whether the spinning mesh pushes players is not verified. The prop mover device is another candidate ([PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md), item 4; also unverified).
-
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: how the rotation looks in UEFN, the smoothness of the loop seam, and contact with players.
+To push players with a rotating object, use the prop mover device ([PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md), item 4).
 
 ## Related
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)

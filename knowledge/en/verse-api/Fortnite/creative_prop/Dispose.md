@@ -1,7 +1,7 @@
 # creative_prop.Dispose
 
 > Summary: Destroys the `creative_prop` and remove it from the island.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Dispose<native><override>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; both IsValid and IsDisposed): `IsValid, IsDisposed → Dispose → IsValid, IsDisposed 0.1 s later` → `before valid=1 disposed=0 | after valid=0 disposed=1`
+- v44.00: `IsValid, IsDisposed → Dispose → IsValid, IsDisposed 0.1 s later` → `before valid=1 disposed=0 | after valid=0 disposed=1`
 <!-- CHK:BEGIN -->
 
 ## Example

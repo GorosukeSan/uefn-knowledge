@@ -1,7 +1,7 @@
 # class_selector_ui_device
 
 > Summary: Used to allow players to select their *Class* from a *Class Selector UI*.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -47,6 +47,3 @@ class_selector_ui_device<public> := class<concrete><final>(creative_device_base)
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Show](Show.md) | Show the *Class Selector UI* to `Agent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

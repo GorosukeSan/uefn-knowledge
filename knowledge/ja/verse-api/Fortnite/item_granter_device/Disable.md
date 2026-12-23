@@ -1,7 +1,7 @@
 # item_granter_device.Disable
 
 > 要約: このデバイスを無効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ Disable<public>():void = external {}
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Disable → GrantItem(P) → ItemGrantedEvent の回数` → `grantWhileDisabled: granted=0 withCount=0 lastCount=-99`
+- v44.00: `Disable → GrantItem(P) → ItemGrantedEvent の回数` → `grantWhileDisabled: granted=0 withCount=0 lastCount=-99`
 
 ## 例
 ```verse

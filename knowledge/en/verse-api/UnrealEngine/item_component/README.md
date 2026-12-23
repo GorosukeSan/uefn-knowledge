@@ -1,7 +1,7 @@
 # item_component
 
 > Summary: Anything using this component should be considered an item. Required to interact with inventories.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -71,4 +71,4 @@ item_component<native><public> := class<final_super>(component):
 | [CanUnequip](CanUnequip.md) (extension) |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default Categories of item_component, and when 2 are put in` → `default=0 set=2 firstIsA=t`
+- v44.00: `Default Categories of item_component, and when 2 are put in` → `default=0 set=2 firstIsA=t`

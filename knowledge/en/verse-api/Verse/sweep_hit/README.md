@@ -1,7 +1,7 @@
 # sweep_hit
 
 > Summary: The results of a sweep query. See entity.FindSweepHits(). We will get one sweep_hit for each intersection of any volume in SourceVolumes with any other volume.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -103,5 +103,5 @@ sweep_hit<native><public> := struct<epic_internal>:
 - [entity.FindSweepHits](../entity/FindSweepHits.md) / [overlap_hit](../overlap_hit/README.md)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Sweep a sphere of radius 10 from 300 in front of the cube, 600 along +Forward` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
-- Partially verified (v44.00, in the editor): a point Sweep at the player hits at heights -60 to +70 from the root, and the front-back distance of ContactPosition is 17 to 32 cm (fits the shape of a capsule of radius 32 cm and height ±75 cm). Above +85 cm, and lines offset 40 cm left or right, do not hit.
+- v44.00: `Sweep a sphere of radius 10 from 300 in front of the cube, 600 along +Forward` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
+- v44.00: a point Sweep at the player hits at heights -60 to +70 from the root, and the front-back distance of ContactPosition is 17 to 32 cm (fits the shape of a capsule of radius 32 cm and height ±75 cm). Above +85 cm, and lines offset 40 cm left or right, do not hit.

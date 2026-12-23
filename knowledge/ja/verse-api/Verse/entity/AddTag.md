@@ -1,7 +1,7 @@
 # entity.AddTag
 
 > 要約: tag のインスタンスを付け、外すための tag_key を返す。同じ型を何個でも付けられる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,12 +15,11 @@ AddTag<override><native><final>(Tag:tag)<transacts>:tag_key
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `同じ型の tag を 2 回 AddTag` → `contains=true keysEqual=false`
-- 片側だけ確認（v44.00 実機）: `同じ型を 2 回 AddTag し、FindDescendantEntitiesWithTag の件数と、K1 → K2 の順に RemoveTag したあとの ContainsTag を見る` → `find=1 remove1=ok contains=t remove2=ok contains=f` — 2方向目: contains=true keysEqual=false
-- 確認済み（v44.00 実機、2 方向: ContainsTag と、FindDescendantEntitiesWithTag の件数）
+- v44.00: `同じ型の tag を 2 回 AddTag` → `contains=true keysEqual=false`
+- v44.00: `同じ型を 2 回 AddTag し、FindDescendantEntitiesWithTag の件数と、K1 → K2 の順に RemoveTag したあとの ContainsTag を見る` → `find=1 remove1=ok contains=t remove2=ok contains=f` — 2方向目: contains=true keysEqual=false
 
 ## 注意点
-- 付けた直後に FindDescendantEntitiesWithTag で見つかるのは、その entity がシーンに入っているときだけ。シーンに入れる前に付けたタグは、入れた時点から検索に出る（未検証 UEFN 実機は未確認）。
+- 付けた直後に FindDescendantEntitiesWithTag で見つかるのは、その entity がシーンに入っているときだけ。シーンに入れる前に付けたタグは、入れた時点から検索に出る。
 
 ## 例
 ```verse

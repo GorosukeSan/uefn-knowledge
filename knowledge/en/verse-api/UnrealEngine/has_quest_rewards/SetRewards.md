@@ -1,7 +1,7 @@
 # has_quest_rewards.SetRewards
 
 > Summary: Replaces the reward list; nothing is granted and no event fires.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetRewards<native_callable><public>(InRewards:[]quest_reward)<transacts>:void = 
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rewards.Length before and after SetRewards` → `before=0 after=2 granted=0`
+- v44.00: `Rewards.Length before and after SetRewards` → `before=0 after=2 granted=0`
 
 ## Example
 ```verse

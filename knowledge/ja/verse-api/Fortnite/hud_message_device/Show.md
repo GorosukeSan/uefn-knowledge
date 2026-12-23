@@ -1,7 +1,7 @@
 # hud_message_device.Show
 
 > 要約: HUD メッセージを出す（Message を渡すとその文で出す）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -25,8 +25,8 @@ Show<public>(Message:message, ?DisplayTime:float = external {}):void = external 
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `SetDisplayTime(2) → Show(文, 1 秒) → Hide → ClearAllMessages` → `displayTime=2.000000 (Show/Hide/Clear no error)`
-- 片側だけ確認（v44.00 実機）: `SetText → Show(プレイヤー) → 0.5 秒 → Hide → ClearAllMessages` → `no error`
+- v43.12: `SetDisplayTime(2) → Show(文, 1 秒) → Hide → ClearAllMessages` → `displayTime=2.000000 (Show/Hide/Clear no error)`
+- v44.00: `SetText → Show(プレイヤー) → 0.5 秒 → Hide → ClearAllMessages` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

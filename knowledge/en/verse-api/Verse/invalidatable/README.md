@@ -1,7 +1,7 @@
 # invalidatable
 
 > Summary: Implemented by classes whose instances can become invalid at runtime.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse

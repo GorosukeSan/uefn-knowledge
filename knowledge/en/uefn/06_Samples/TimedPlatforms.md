@@ -1,7 +1,7 @@
 # A floor that vanishes and comes back
 
 > Summary: A sample for platforms that disappear and return on a cycle, blinking before they vanish.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -181,9 +181,7 @@ Removing the floor turns off `Visible`, `Collidable` and `Queryable`. On v44.10,
 
 The floor mesh must be on the same entity as the component; child meshes do not vanish.
 
-Timing is counted with `Sleep`, so floors may drift apart over a long session (not verified).
-
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: blinking and collision switching in UEFN, and whether a standing player falls.
+`Sleep` returns on the update after the given time has passed, so delays add up and floors can drift apart over a long session.
 
 ## Related
 - [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)

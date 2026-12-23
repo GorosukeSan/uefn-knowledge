@@ -1,7 +1,7 @@
 # creative_object.GetSimulationEntity
 
 > Summary: Returns the simulation entity at the root of the experience this `creative_object` is operating within. * The simulation entity is the rootmost entity in an experience. * Fails if this `creative_object` is not operating in a context with a valid SimulationEntity.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Extension function: call `X.GetSimulationEntity(...)` on a value of `creative_object`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `GetSimulationEntity[] of the test device, and the value saved in OnBegin` → `ok hasParent=0 sameAsCached=1` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `GetSimulationEntity[] of the test device, and the value saved in OnBegin` → `ok hasParent=0 sameAsCached=1`
 
 ## Example
 ```verse

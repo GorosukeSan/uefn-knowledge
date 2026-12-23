@@ -1,7 +1,7 @@
 # sidekick_component.PlayReaction
 
 > 要約: サイドキックに指定のリアクションを再生するよう要求する。すぐに再生されるとは限らず、監視には `StartPlayReactionEvent` を使う。サイドキックがそのリアクションを再生できない場合は失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

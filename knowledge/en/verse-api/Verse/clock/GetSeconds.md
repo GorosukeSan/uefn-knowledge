@@ -1,7 +1,7 @@
 # clock.GetSeconds
 
 > Summary: Get the current time from this clock
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetSeconds<public>()<reads>:float
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Difference between SecondsSinceEpochClock.GetSeconds() and GetSecondsSinceEpoch(), and the increase after 0.2 seconds` → `epochClock=1796534327.459000 diffToGetSecondsSinceEpoch=0.000000 after0.2s=0.200000`
+- v44.00: `Difference between SecondsSinceEpochClock.GetSeconds() and GetSecondsSinceEpoch(), and the increase after 0.2 seconds` → `epochClock=1796534327.459000 diffToGetSecondsSinceEpoch=0.000000 after0.2s=0.200000`
 
 ## Specification
 - In `timer`, `GetSeconds` is `<override><final>` (`timer` in the digest). Passing another `timer` to `ReferenceClock` makes that `GetSeconds` the basis (UEFN, in the editor).

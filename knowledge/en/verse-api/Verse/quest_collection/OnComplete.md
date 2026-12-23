@@ -1,7 +1,7 @@
 # quest_collection.OnComplete
 
 > Summary: Called once when a quest in this collection completes.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnComplete<native><native_callable><protected>(Quest:quest, Reason:complete_obje
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Activate with no participants → Complete(fail)` → `noParticipant log=[Q.OnComplete(fail),C.OnComplete(fail)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Activate with no participants → Complete(fail)` → `noParticipant log=[Q.OnComplete(fail),C.OnComplete(fail)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## Specification (declarations)
 - Editor record: it is called on completion even with no participants (`Q.OnComplete(fail),C.OnComplete(fail)`), and for a quest with participants only once at the end. The reason is passed even as `fail_objective_reason`.

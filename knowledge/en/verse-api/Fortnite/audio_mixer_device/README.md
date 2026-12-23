@@ -1,7 +1,7 @@
 # audio_mixer_device
 
 > Summary: Used to manage sound buses via control bus mixes set on the Audio Mixer Device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -31,6 +31,3 @@ audio_mixer_device<public> := class<concrete><final>(creative_device_base):
 | [Register](Register.md) | Adds `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
 | [Unregister](Unregister.md) | Removes `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
 | [UnregisterAll](UnregisterAll.md) | Removes all previously registered `agent`s when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers opti |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

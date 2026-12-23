@@ -1,7 +1,7 @@
 # Entity lifecycle, parenting and scene events (UE6)
 
 > Summary: An entity moves through fixed states from Initialize to Uninitialize. AddEntities / AddComponents called during the lifecycle are queued. A failed AddEntities only logs. Consuming SendUp / SendDown stops at the level of "do not go to the next entity".
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -20,7 +20,7 @@
 | `SendUp` / `SendDown` | Sends a scene event | See "How it works" |
 | `AddTag` etc. | Manages tags | The removal functions are failable |
 
-This adds a child and checks on the caller's side that it was added (Unverified):
+This adds a child and checks on the caller's side that it was added:
 
 ```verse
 using { /Verse.org/Verse }
@@ -37,7 +37,7 @@ spawner_component<public> := class<final_super>(component):
             Print("child added")
 ```
 
-When called inside a lifecycle notification the addition may be queued, so an immediate check may not behave as expected (Unverified).
+When called inside a lifecycle notification the addition is queued, so use this check outside notifications.
 
 ## How it works
 

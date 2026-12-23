@@ -1,7 +1,7 @@
 # basic_lootable_component.GetLootPools
 
 > Summary: Returns this component's loot pools, in the order `SelectLoot` queries them.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetLootPools<public>()<reads>:[]loot_pool = external {}
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `When empty / after adding one` → `empty=0 afterAdd=1 same=t`
+- v44.00: `When empty / after adding one` → `empty=0 afterAdd=1 same=t`
 
 ## Example
 ```verse

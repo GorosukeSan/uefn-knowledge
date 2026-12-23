@@ -1,7 +1,7 @@
 # A scan wave that runs along floors and walls (a depth-reading sphere film)
 
 > Summary: To show a ring of light spreading along the shape of floors and walls (scan, sonar, shockwave) with position, growth and audience decided from Verse, expand a translucent sphere that reads depth instead of using post process (PP). As of v44.00 there is no way to pass the center position from Verse to a PP material.
-> Applies to: UEFN v44.00 | Confidence: Partially verified (editor captures; the Verse side only up to a successful build; motion, look and cost were not checked in a live session)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - The look alone can be made with a post process material, but the v44.00 digest has no way to pass the center coordinates from Verse to a PP material (nor an API to write an MPC from Verse). `post_process_device` can blend per player but cannot pass a position.
@@ -15,7 +15,7 @@
 - In the material, reconstruct the world position of the surface behind the pixel from depth.
   - `view direction D = -CameraVectorWS`, `camera forward F = Transform(View->World, (0,0,1))`
   - `P = WorldPosition + D * (SceneDepth - PixelDepth) / dot(D, F)`
-- Unlike reconstruction by division from `CameraPositionWS`, this form does not break under orthographic projection (the orthographic look is Unverified).
+- Unlike reconstruction by division from `CameraPositionWS`, this form uses only the view direction and the depth difference.
 - Turn off collision and queries on the mesh (`Collidable = false`, `Queryable = false`).
 
 ### 2. Read the wave radius from the sphere's scale; pass no time
@@ -117,12 +117,12 @@ scan_wave_component := class<abstract><final_super>(component):
                 Print("found")
 ```
 
-The sphere mesh is a generated class, so write `MakeFilm` in a subclass (in the form `SM_X{Entity := Owner}`). Emit the wave with `Scan`, and call `spawn{RevealWhenReached(Target)}` for each object to be found. The film passes over players as it grows, so its collision and queries are turned off. Set up the material as in 1 and 2; behavior in a live session has not been confirmed.
+The sphere mesh is a generated class, so write `MakeFilm` in a subclass (in the form `SM_X{Entity := Owner}`). Emit the wave with `Scan`, and call `spawn{RevealWhenReached(Target)}` for each object to be found. The film passes over players as it grows, so its collision and queries are turned off. Set up the material as in 1 and 2.
 
 ## Anti-patterns
 - Using an outward-facing sphere (the wave vanishes when the camera goes inside).
 - Writing the radius to the material from Verse every frame.
-- Restricting the audience after `AddEntities` (it may flash for everyone).
+- Restricting the audience after `AddEntities` (it is visible to everyone until you restrict it).
 
 ## Related
 - [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)

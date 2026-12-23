@@ -1,7 +1,7 @@
 # overlord_spire_device.IsDestroyed
 
 > Summary: Succeeds if this Spire's health has reached 0. Fails otherwise
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsDestroyed<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsDestroyed[]` → `false`
+- v44.00: `IsDestroyed[]` → `false`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # interactable_component.SignalSucceedEvent
 
 > Summary: Fires the SucceededEvent event.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SignalSucceedEvent<native><protected>(Agent:agent)<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SignalStartEvent → SignalSucceedEvent inside OnStarted` → `start=ok calls=1 started=1 succeeded=1 canceled=0`
+- v44.00: `SignalStartEvent → SignalSucceedEvent inside OnStarted` → `start=ok calls=1 started=1 succeeded=1 canceled=0`
 
 ## Specification
 - Calling it right after `SignalStartEvent` inside `OnStarted` fires StartedEvent once and SucceededEvent once (UEFN editor record).

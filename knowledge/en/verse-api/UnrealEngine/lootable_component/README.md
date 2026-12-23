@@ -1,7 +1,7 @@
 # lootable_component
 
 > Summary: A component for entities that can return loot on request.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

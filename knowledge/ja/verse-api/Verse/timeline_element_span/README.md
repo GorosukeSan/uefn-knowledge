@@ -1,7 +1,7 @@
 # timeline_element_span
 
 > 要約: 一定の時間範囲にわたるタイムライン要素の抽象クラス。Begin・Update・End がこの順に呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Timeline`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言
 ```verse

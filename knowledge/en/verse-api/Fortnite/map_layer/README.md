@@ -1,7 +1,7 @@
 # map_layer
 
 > Summary: A map shown to the members of a group in place of the island map: what it shows - `View`, how it looks - `Appearance` and its rank - `Priority`. Layers do not stack. Each agent sees one layer, the enabled one with the highest `Priority` whose group holds them.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -60,7 +60,7 @@ map_layer<native><public>(member_info:subtype(has_map_member_info)) := class<fin
 | [IsActiveFor](IsActiveFor.md) | Succeeds when this layer supplies the map the agent sees. Fails if another source or the island map does. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `set View with Width NaN, 0, -1, Inf and Center NaN → read back View.Width (is it ignored?) → set with a valid value` → `default=10000.000000 NaN=10000.000000 zero=10000.000000 neg=10000.000000 Inf=10000.000000 centerNaN=10000.000000 good=7000.000000 centerF=100.000000`
-- Partially verified (v44.00, in the editor): `Look of map_layer and map_appearance (1 field per step; captured at each step)` → `done`
-- Verified (v44.00, in the editor; AddMapLayer return value and the screen): the View and Appearance of the registered layer appeared on the minimap screen as specified. The full explanation is summarized → MapLayer.
-- Partially verified (v44.00, in the editor): defaults: Priority 0, View Width 500. Putting NaN or Inf in Priority leaves it 0.
+- v44.00: `set View with Width NaN, 0, -1, Inf and Center NaN → read back View.Width (is it ignored?) → set with a valid value` → `default=10000.000000 NaN=10000.000000 zero=10000.000000 neg=10000.000000 Inf=10000.000000 centerNaN=10000.000000 good=7000.000000 centerF=100.000000`
+- v44.00: `Look of map_layer and map_appearance (1 field per step; captured at each step)` → `done`
+- v44.00: the View and Appearance of the registered layer appeared on the minimap screen as specified. The full explanation is summarized → MapLayer.
+- v44.00: defaults: Priority 0, View Width 500. Putting NaN or Inf in Priority leaves it 0.

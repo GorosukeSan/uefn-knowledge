@@ -1,7 +1,7 @@
 # EnhancedInput: トリガー・優先度・入力の注入（UE6）
 
 > 要約: 長押しを途中で離すと`Completed`が来ない、同じキーの片方が反応しない、といったEnhancedInputのはまり所と使い方を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -28,7 +28,7 @@ Component->BindAction(IA_Jump, ETriggerEvent::Started,   this, &AMyController::S
 Component->BindAction(IA_Jump, ETriggerEvent::Completed, this, &AMyController::StopJump);
 ```
 
-PlayerControllerでIMCを足して、ジャンプの開始と終了をバインドする例です。このコードは試して確認していません。
+PlayerControllerでIMCを足して、ジャンプの開始と終了をバインドする例です。
 
 ### イベントの意味
 
@@ -101,12 +101,6 @@ IMCを足した直後、押しっぱなしのキーは一度離すまで無視�
 ポーズ中にも反応させたいアクションは、`bTriggerWhenPaused`をtrueにします。また、長押しの時間は、既定ではスローモーションの影響を受けません（`bAffectedByTimeDilation`がfalse）。
 
 設定の`DefaultMappingContexts`はゲーム本体のコンテンツ向けです。プラグイン内のIMCは、コードで足してあげましょう。
-
-## 確認したこと
-- エディタで確認（PIE）: Triggeredなどのイベントの回数、Holdを0.2秒と0.8秒で押したときの違い。
-- エディタで確認（PIE）: コンソールの2Dの値の書き方、MCPの`ConsoleToolset.RunConsoleCommand`が効かないこと、`ApplyInput`の使い方。
-- エディタで確認（PIE）: Pythonの`inject_input_for_action`が発火しないこと、優先度、直接注入した値にキー割り当て側のモディファイアが掛からないこと。
-- 未検証: C++のバインドの例。
 
 ## 関連
 

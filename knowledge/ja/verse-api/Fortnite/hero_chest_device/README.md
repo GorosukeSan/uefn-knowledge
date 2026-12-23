@@ -1,7 +1,7 @@
 # hero_chest_device
 
 > 要約: 施錠・解錠できる壊せないチェスト。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -97,6 +97,3 @@ hero_chest_device<public> := class<concrete><final>(creative_device_base, enable
 | [IsLocked](IsLocked.md) | Succeeds if the chest is locked for `Agent`. |
 | [Reset](Reset.md) | Close the chest, refresh its loot, and set the chest to its default locked state for everyone. * The default locked stat |
 | [GetRankAsString](GetRankAsString.md) | Returns the chest rank as a `string`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

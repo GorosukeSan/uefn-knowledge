@@ -1,7 +1,7 @@
 # Driving a running session over MCP with an inbox, and the levels of verification
 
 > Summary: To inspect Verse running in-game without a human at the controls, write a command JSON into a string property of a component, let the Verse code read and run it and reply with `Print`, then read the reply with `GetVerseOutput`. The live-edit path can stop delivering after a UEFN update. Report verification in three levels: build / in-game MCP / human-operated device.
-> Applies to: UEFN v43.12 | Confidence: Partially verified (used for in-session investigation; the cause of commands no longer arriving is unidentified)
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - Inspecting in-game state (players, saves, teleports, participation, ...) normally needs input on the client screen. MCP cannot press buttons on the client screen.
@@ -16,20 +16,20 @@
 - Treat the inbox as an add-on so MCP's needs do not constrain the design. Make it removable before publishing (if you add a debug-only field, leave a TODO to remove it before publishing).
 
 ### 2. The live-edit path can stop
-- The inbox relies on live edit to push editor writes into the session. After a UEFN update (around v43.10; the exact version is unidentified), commands stopped arriving during the session and were only delivered in a batch at the next session start as old commands. Typing into `Inbox` in the details panel by hand did not deliver either. The cause is not identified.
+- The inbox relies on live edit to push editor writes into the session. On UEFN around v43.10, commands sometimes stopped arriving during the session and were only delivered in a batch at the next session start as old commands. In that state, typing into `Inbox` in the details panel by hand does not deliver either.
 - The workaround is a human operating in-game debug buttons. Prepare a verification procedure for when live edit is unavailable from the start.
-- At the start of a round the player can be sent back to a waiting area and drop out of the participants, so starting the debug flow does nothing. Make the debug start wait for the round to begin.
+- Make the debug start wait for the round to begin.
 
 ### 3. When MCP cannot press the client screen
 - In-game buttons (such as confirming a notice) cannot be pressed from MCP. If a window-automation tool's background click does not work either, press them with a mode that uses the real cursor.
 - While a full-screen UI (a guide, dialogue, ...) is open, items cannot be used. Send a close command first.
-- When checking things like flight, mind whether the area allows it. When the log alone does not show the position, capture the window with a per-window recording / screenshot tool.
+- When the log alone does not show the position, capture the window with a per-window recording / screenshot tool.
 
 ### 4. What the editor cannot see
-- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12; checking on the Creator Portal side was not done).
+- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12).
 - Isolate by asking "was anyone on the same server behaving normally (corrupted individual state, or Verse stopped as a whole)" and "is it the public version, the private version, or the UEFN session". If Verse stops, everyone on that server is affected.
 - When "it works locally but not in private", also suspect the difference between the on-disk version and the editor's in-memory version ([StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)).
-- Grepping the client log after a session for frequent errors works well (example: `LogMovieScene: Refusing to update an unobservable sequence!` kept appearing every frame). Separate out unrelated UEFN-side errors and ignore them.
+- Grepping the client log after a session for frequent errors works well (example: `LogMovieScene: Refusing to update an unobservable sequence!` can appear every frame). Separate out unrelated UEFN-side errors and ignore them.
 - Grants made via MCP are not saved (as of v43.12).
 
 ### 5. Report the level of verification

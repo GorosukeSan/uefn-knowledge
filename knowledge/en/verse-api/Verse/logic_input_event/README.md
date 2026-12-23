@@ -1,7 +1,7 @@
 # logic_input_event
 
 > Summary: An input_event produced by a logic-valued input_action, such as a button press.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse
@@ -13,6 +13,3 @@ logic_input_event<native><public> := class<epic_internal>(input_event(logic)):
 
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
-
-## Behavior in the editor
-(Unverified)

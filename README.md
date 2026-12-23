@@ -12,7 +12,7 @@ Problem-solving notes for **UEFN (Unreal Editor for Fortnite)** and the **Verse*
 |---|---|
 | Search by keyword, error number or API name (typos are tolerated) | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/), or the **offline zip** (unzip, then double-click `index.html`; no server or network needed). In a clone, `search.html` finds the know-how pages offline; opening Verse API pages needs `python -m http.server` |
 | Browse by topic | [knowledge/en/README.md](knowledge/en/README.md) (日本語: [knowledge/ja/README.md](knowledge/ja/README.md)) |
-| Understand the page format and the confidence markers | [CONVENTIONS.md](CONVENTIONS.md) |
+| Understand the page format | [CONVENTIONS.md](CONVENTIONS.md) |
 | Let an AI assistant solve problems with it | [Use with AI](#use-with-ai) (Claude Code plugin, claude.ai skill, or [AGENTS.md](AGENTS.md) for any agent) |
 
 ## What is inside
@@ -45,7 +45,7 @@ Problem-solving notes for **UEFN (Unreal Editor for Fortnite)** and the **Verse*
 ```
 README.md / README.ja.md      this file
 AGENTS.md                      instructions for AI agents
-CONVENTIONS.md / .ja.md        page format and confidence markers
+CONVENTIONS.md / .ja.md        page format
 search.html + search-index.js  offline search GUI (index is generated)
 search-index-api.js            lighter index for the Verse API reference (pages are fetched when opened)
 knowledge/ja/…  knowledge/en/… the pages (same paths in both languages)

@@ -1,7 +1,7 @@
 # inventory_component.GetInventories
 
 > 要約: このインベントリの中にある（入れ子の）インベントリの一覧。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -18,8 +18,8 @@ GetInventories<native><final><public>()<reads>:[]inventory_component
 - `<reads>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `インベントリ兼アイテムの entity を AddItem → GetInventories` → `addSub=ok inventories=1`
-- 片側だけ確認（v44.00 実機）: `item として入れた Sub と、ただの子 entity に付けたインベントリ Child がある Inv で GetInventories / FindInventories` → `getInventories=2 findInventories=2`
+- v44.00: `インベントリ兼アイテムの entity を AddItem → GetInventories` → `addSub=ok inventories=1`
+- v44.00: `item として入れた Sub と、ただの子 entity に付けたインベントリ Child がある Inv で GetInventories / FindInventories` → `getInventories=2 findInventories=2`
 
 ## 例
 ```verse

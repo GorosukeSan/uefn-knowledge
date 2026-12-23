@@ -1,7 +1,7 @@
 # fort_multi_trace_weapon_component
 
 > 要約: 1発で複数のトレースを行う `trace_weapon_component` のサブタイプ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse

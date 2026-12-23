@@ -1,19 +1,17 @@
 # Layered display and visibility switching (menus, dialogs, interrupt displays)
 
-> Summary: Structure for showing a dialog over a menu, switching pages, and showing an interrupt display over the HUD. From the constraints that only the last-added Widget is displayed when you `AddWidget` several `ui_input_mode.All` Widgets and that the cursor returns to screen center on every `AddWidget` / `RemoveWidget`, it gives criteria for how many to add to `player_ui` and what to switch visibility with.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a v43.00 reading note; no record of the method used to check; marked per item)
+> Summary: How to structure a dialog over a menu, page switching, and an interrupt display over the HUD: how many Widgets to add to `player_ui`, and what to switch visibility with.
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- The following 4 items are unverified (a v43.00 reading note; there is no record of checking them in a live session or the editor).
-- If you `AddWidget` several `ui_input_mode.All` Widgets to `player_ui`, **only the one added last is displayed** (the menu vanishes and only the dialog remains).
-- Every `AddWidget` / `RemoveWidget` **returns the mouse cursor to the screen center** (the same even if you swap the order).
-- Verse's `widget.SetVisibility` **may not take effect** on a UMG Widget Blueprint (WBP). Switching two loaded WBPs with SetVisibility left a state of "nothing visible but input is still captured".
-- Children with the same ZOrder in the same canvas have mixed draw order, and a card in a deep hierarchy came in front of the dialog.
+- A `ui_input_mode.All` Widget consumes all inputs, and a `None` Widget consumes none (digest description).
+- Draw order is decided by ZOrder, and greater values are in front. Inside `player_ui` use the ZOrder of `player_ui_slot`; inside a canvas use the ZOrder of `canvas_slot`.
+- If you stack several screens that take input, or leave the ZOrder equal inside one canvas, you lose track of which one is in front and which one takes the input.
 
 ## Solution
 
 ### 1. Gather an input-mode All screen into "one canvas (or one WBP)"
-- Put the menu, the blocker and the dialog in one canvas and separate the layers explicitly with ZOrder (for example menu 0 / blocker 50 / dialog 100).
+- Put the menu, the blocker and the dialog in one canvas and separate the layers explicitly with ZOrder (for example menu 0 / blocker 50 / dialog 100). Only one screen takes input, so opening, closing and the order are all decided inside this canvas.
 - The blocker is a full-screen translucent `color_block`. But the blocker **stops only the mouse**. So that pad focus does not move to the menu below, set the menu below to `SetEnabled(false)` while the dialog is shown.
 - A canvas itself cannot take focus. When opening and closing, call `SetFocus` directly on the target button.
 
@@ -67,7 +65,7 @@ menu_layers<public> := class:
 ```
 
 ### 2. Do not attach and detach Widgets for screen transitions or advancing conversation lines
-- Switch pages, each conversation line and choices **within one WBP using Verse fields**. Do not rebuild the Widget (avoids the cursor reset to center).
+- Switch pages, each conversation line and choices **within one WBP using Verse fields**. Rewriting the field values is enough; do not rebuild the Widget.
 - If "open" arrives again while it is shown, do not `AddWidget`; only re-apply `SetFocus`.
 
 ### 3. Choose the visibility-switching method by target
@@ -78,7 +76,7 @@ menu_layers<public> := class:
 | A whole WBP (an input-mode None HUD) | add and remove with `canvas.AddWidget` / `RemoveWidget`. Keep the display state yourself |
 | A whole WBP (an input-mode All menu) | do not attach or detach; switch pages within one |
 
-Disputed: for `SetVisibility` on a WBP, there is an observation that it "does not work" and another that it "sometimes does not work", and the condition has not been identified. On the other hand, an implementation that builds a composite preview by switching layers of Verse-made widgets with `SetVisibility` works. Avoid using SetVisibility on a whole WBP.
+Switch a whole WBP with the methods in this table, not with `SetVisibility`. Layers of Verse-made widgets can be switched with `SetVisibility`.
 
 ### 4. An interrupt display that does not steal input: a separate Widget + high ZOrder + InputMode None
 - Do not keep cut-ins and notifications in the main HUD; create them each time with `player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}` and remove them with `defer` (5 in [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)).
@@ -100,18 +98,18 @@ interrupt_view<public> := class:
                 PlayerUI.RemoveWidget(Content)
             Sleep(Seconds)
 ```
-- Avoid positions that overlap the standard Fortnite HUD such as the minimap. Unverified (a v43.00 record): ZOrder may take effect only among Verse UIs, and the order against the standard HUD may be uncontrollable.
+- Avoid positions that overlap the standard Fortnite HUD such as the minimap.
 
 ### 5. Fix the layers of a composite preview with ZOrder and switch only Visible / Collapsed
 - Example: background material preview ZOrder 10 (full-screen anchor), frame preview ZOrder 20, operation UI ZOrder 100. Change only each layer's Visibility according to the selection.
 
 ### 6. Safe zone widget
-- v43.00 added a safe zone widget to UMG (it did not exist up to v42). Consider adopting it for UI placed at the screen edge. Unverified: not used.
+- v43.00 added a safe zone widget to UMG. It keeps custom UI inside the safe area of the screen on console and mobile (release notes (v43.00)). Use it for UI placed at the screen edge.
 
 ## Anti-patterns
-- Adding a dialog with a separate `AddWidget(...All)` (the menu vanishes).
+- Adding a dialog with a separate `AddWidget(...All)`, so that several screens take input.
 - Assuming a blocker `color_block` also stops pad input.
-- Rebuilding the Widget for each conversation line (the cursor jumps to the center each time).
+- Rebuilding the Widget for each conversation line.
 - Keeping two WBPs resident and switching the whole WBP with SetVisibility.
 
 ## Related

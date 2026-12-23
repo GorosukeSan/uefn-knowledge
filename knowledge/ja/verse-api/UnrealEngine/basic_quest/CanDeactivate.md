@@ -1,7 +1,7 @@
 # basic_quest.CanDeactivate
 
 > 要約: このクエストを無効化できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanDeactivate` のエラーを連結して返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanDeactivate<override><native><native_callable>()<reads>:result(void, [](/Verse
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate の前と後の CanDeactivate` → `before=ok afterActivate=ok`
+- v44.00: `Activate の前と後の CanDeactivate` → `before=ok afterActivate=ok`
 
 ## 例
 ```verse

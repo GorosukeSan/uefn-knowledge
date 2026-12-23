@@ -1,7 +1,7 @@
 # UI.HideHUDElements
 
 > 要約: HUD 要素の集合を非表示にする。全プレイヤーに影響する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse
@@ -17,8 +17,8 @@
 - 拡張関数: `player_ui` の値に対して `X.HideHUDElements(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `HideHUDElements → ResetHUDElementVisibility` → `no error`
-- 片側だけ確認（v44.00 実機）: 画面: ミニマップだけが消えた
+- v44.00: `HideHUDElements → ResetHUDElementVisibility` → `no error`
+- v44.00: 画面: ミニマップだけが消えた
 
 ## 注意点
 - 非推奨。代わりに `fort_playspace.GetHUDController().HideElements()` を使う。

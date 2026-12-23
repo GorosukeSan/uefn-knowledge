@@ -1,7 +1,7 @@
 # inventory_component.CanRemoveItem
 
 > 要約: RemoveItem できるかだけを調べる（外さない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@
 - 拡張関数: `inventory_component` の値に対して `X.CanRemoveItem(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `入れる前 / 入れた後の CanRemoveItem` → `notInInventory=error inInventory=ok itemsAfter=1`
-- 片側だけ確認（v44.00 実機）: `装備中の item で CanRemoveItem（外さない・イベントが出ないか）` → `equippedCanRemove=ok stillIn=1 events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
+- v44.00: `入れる前 / 入れた後の CanRemoveItem` → `notInInventory=error inInventory=ok itemsAfter=1`
+- v44.00: `装備中の item で CanRemoveItem（外さない・イベントが出ないか）` → `equippedCanRemove=ok stillIn=1 events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
 
 ## 例
 ```verse

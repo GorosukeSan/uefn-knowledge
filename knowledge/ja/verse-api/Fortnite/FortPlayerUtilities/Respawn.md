@@ -1,7 +1,7 @@
 # FortPlayerUtilities.Respawn
 
 > 要約: `InAgent` のキャラクターを `RespawnPosition` でリスポーンし、`RespawnRotation` のヨー角を適用する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `生きているプレイヤーに Respawn(今の位置 + 前 200) → 位置` → `before=(L=-3.283064,U=102.849461,F=-245.795120) after=(L=-10.700413,U=161.942686,F=-45.795120) sameChar=t`
+- v44.00: `生きているプレイヤーに Respawn(今の位置 + 前 200) → 位置` → `before=(L=-3.283064,U=102.849461,F=-245.795120) after=(L=-10.700413,U=161.942686,F=-45.795120) sameChar=t`
 
 ## 例
 ```verse

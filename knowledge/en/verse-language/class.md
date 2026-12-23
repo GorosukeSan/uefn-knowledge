@@ -1,7 +1,7 @@
 # class
 
 > Summary: A `class` is a reference type with fields and methods. Create it with `c{X := 1}`; assignment shares the same instance. It has at most one parent class and any number of interfaces.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -22,14 +22,14 @@ name := class(parent, iface):
 - A field may be an option of its own type (not possible in a struct).
 - Methods called from parent code dispatch to the actual type's override.
 - Field defaults cannot call functions (V3582). Use `block:` or a [constructor](constructor.md) function for computed values.
-- With inheritance, the order in which the parent's and child's `block:` run is reversed between runtimes (`Official docs`). Do not depend on it.
+- According to the official documentation, the order in which the parent's and child's `block:` run is reversed between runtimes. Do not depend on it.
 - Redefining an interface method without `<override>` is V3523.
 
 For data you want copied as a whole, use [struct](struct.md).
 
 ## Observed behaviour
-- `Verified` (v44.10): override, `super`, `Self`, field override and calls through a base-typed variable.
-- `Verified` (v44.10): casting to the actual child type succeeds and to a sibling type fails.
+- v44.10: override, `super`, `Self`, field override and calls through a base-typed variable.
+- v44.10: casting to the actual child type succeeds and to a sibling type fails.
 
 ## Samples
 (type-checked, v44.10)

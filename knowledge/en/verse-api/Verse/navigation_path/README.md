@@ -1,7 +1,7 @@
 # navigation_path
 
 > Summary: The path one `FindPath` call found. Its segments never change; each call returns a new instance.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -44,9 +44,6 @@ navigation_path<public> := class<epic_internal>:
 | Function | Description (digest) |
 | --- | --- |
 | [IsStale](IsStale.md) | Succeeds if the world along this path changed after the path was found, so the path may be out of date and a new `FindPa |
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - UEFN editor record: when start and destination are the same point, with `segs=1 reach=true stale=f` the start and end of the segment had the same coordinates.

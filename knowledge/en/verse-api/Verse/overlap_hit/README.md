@@ -1,7 +1,7 @@
 # overlap_hit
 
 > Summary: The results of an overlap query. See entity.FindOverlapHits(). We will get one overlap_hit for each intersection of any volume in SourceVolumes with any other volume.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -74,5 +74,5 @@ overlap_hit<native><public> := struct<epic_internal>:
 - [entity.FindOverlapHits](../entity/FindOverlapHits.md) / [sweep_hit](../sweep_hit/README.md) / `MeshPartHandle`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): with an Overlap of a sphere placed at the player root, there is only 1 player hit (TargetComponent = the transform_component of the character entity, and TargetVolume is an opaque object that cannot be cast to any of the 4 public shapes).
-- Partially verified (v44.00, in the editor): `Contents of an overlap_hit found with a volume (the one that hit B)` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`
+- v44.00: with an Overlap of a sphere placed at the player root, there is only 1 player hit (TargetComponent = the transform_component of the character entity, and TargetVolume is an opaque object that cannot be cast to any of the 4 public shapes).
+- v44.00: `Contents of an overlap_hit found with a volume (the one that hit B)` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`

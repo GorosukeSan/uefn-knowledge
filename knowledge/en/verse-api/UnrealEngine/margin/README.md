@@ -1,7 +1,7 @@
 # margin
 
 > Summary: Specifies the gap outside each edge separating a `widget` from its neighbors. Distance is measured in units where `1.0` unit is the width of a pixel at 1080p resolution.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -31,4 +31,4 @@ margin<native><public> := struct<concrete><computes>:
 
 ## Specification (declarations)
 - Passing `?Size` to `MakeCanvasSlot` makes `Offsets` into `(Position.X, Position.Y, Size.X, Size.Y)` (in the editor: offsets=(L=100,T=50,R=200,B=40)). Right and Bottom hold the width and height, not the coordinates of the right and bottom edges.
-- The 4 of `margin` are `float`, so NaN and Inf also fit as types. How they are handled in the editor is not verified.
+- The 4 of `margin` are `float`, so NaN and Inf also fit as types.

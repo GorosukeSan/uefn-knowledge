@@ -1,7 +1,7 @@
 # fort_character.GetPlayAnimationController
 
 > 要約: 指定したキャラクターの `play_animation_controller` を返す。取得できなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `fort_character` の値に対して `X.GetPlayAnimationController(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーの GetPlayAnimationController[]` → `ok`
+- v44.00: `プレイヤーの GetPlayAnimationController[]` → `ok`
 <!-- CHK:BEGIN -->
 
 ## 例

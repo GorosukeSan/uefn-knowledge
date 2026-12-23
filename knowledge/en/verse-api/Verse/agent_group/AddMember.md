@@ -1,7 +1,7 @@
 # agent_group.AddMember
 
 > Summary: Adds `Agent` to this agent group with `MemberInfo`, and signals `AddMemberEvent`. If `Agent` is already a member, replaces its member info with `MemberInfo` and signals `MemberInfoChangeEvent`. Returns `void` if the add or replacement is successful, or an error if it fails.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/AgentGroup`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/AgentGroup`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ AddMember<public>(Agent:agent, MemberInfo:member_info)<transacts>:result(void, a
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddMember the same player twice → result, member count, and info` → `first=ok second=ok size=1 score=4`
+- v44.00: `AddMember the same player twice → result, member count, and info` → `first=ok second=ok size=1 score=4`
 
 ## Specification
 - AddMember of the same player twice succeeds both times, with 1 member and the later info remaining (`first=ok second=ok size=1 score=4`). The "fails if already present" in the summary above differs from actual behavior.

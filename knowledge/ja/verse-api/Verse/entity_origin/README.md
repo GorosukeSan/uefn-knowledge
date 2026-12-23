@@ -1,7 +1,7 @@
 # entity_origin
 
 > 要約: `transform_component` に代わりの原点としてエンティティを与えるクラス（`origin` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

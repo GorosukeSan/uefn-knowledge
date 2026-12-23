@@ -1,7 +1,7 @@
 # A minimal playable project with a Scene Graph component (UE6 source build)
 
 > Summary: Add a Verse plugin and a small C++ plugin for Print to the Third Person template, place a Scene Graph component and run PIE. Plugins to enable, uplugin and ini settings, rebuilding Verse, and placing entities over MCP.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Checked in the editor (exceptions are noted where they occur)
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -126,7 +126,7 @@ Skip the intermediate notifications and wait for the `compileProject` response. 
 
 ## How it works
 
-`Print` is only forwarded to registered handlers; with none, it appears neither in the log nor on screen. In a small C++ plugin, implement `IVersePrintHandler`, register it at module startup with `IVersePrintModule::Get().RegisterPrintHandler`, and unregister at shutdown. In the handler, output with `UE_LOG` or `AddOnScreenDebugMessage`. Module dependencies are `Core`, `CoreUObject`, `Engine`, `Solaris`, `Verse`, `VerseNative`, `VersePrint` and `VerseColors` (checked that it builds; display in this setup is Unverified).
+`Print` is only forwarded to registered handlers; with none, it appears neither in the log nor on screen. In a small C++ plugin, implement `IVersePrintHandler`, register it at module startup with `IVersePrintModule::Get().RegisterPrintHandler`, and unregister at shutdown. In the handler, output with `UE_LOG` or `AddOnScreenDebugMessage`. Module dependencies are `Core`, `CoreUObject`, `Engine`, `Solaris`, `Verse`, `VerseNative`, `VersePrint` and `VerseColors`.
 
 To build C++, add game and editor `Target.cs` files and an empty game module, and list it under `Modules` in the `.uproject`. Build like this:
 

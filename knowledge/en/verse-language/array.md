@@ -1,7 +1,7 @@
 # array
 
 > Summary: `[]t` is a value-type array. `A[I]` fails when out of range, `+` concatenates and `set A[I] = V` updates an element (needs a failure context). Changes made after copying or passing an array do not affect the copy.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 ```verse
@@ -24,14 +24,14 @@ G := array{array{1, 2}, array{3}}     # arrays of arrays; rows may differ in len
 - If the same condition fails later, the element updates are rolled back.
 - `for (I -> X : A)` gives index and element. Growing `A` while iterating does not change the number of iterations.
 - `[]int` cannot be a map key (as of v44.10; string is the exception).
-- Element updates and appends are roughly independent of array size; assigning a whole array copies it (`Partially verified`).
+- Measured in a Verse runtime outside UEFN, the cost of element updates and appends was roughly independent of array size. Assigning a whole array copies it.
 - `string` is an array, so the same rules apply ([string](string.md)).
 
 Use the standard extension methods for removal, insertion and search ([array API](../verse-api/Verse/array/README.md)).
 
 ## Observed behaviour
-- `Verified` (v44.00): updates after `B := A` do not reach `B`; appending during a `for` keeps the initial iteration count.
-- `Verified` (v44.00): out-of-range reads and writes fail and the length does not change.
+- v44.00: updates after `B := A` do not reach `B`; appending during a `for` keeps the initial iteration count.
+- v44.00: out-of-range reads and writes fail and the length does not change.
 
 ## Samples
 (type-checked, v44.10)

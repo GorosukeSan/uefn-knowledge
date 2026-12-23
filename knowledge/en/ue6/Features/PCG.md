@@ -1,7 +1,7 @@
 # PCG in UE6: main nodes, Scene Graph integration, MCP operation and pitfalls
 
 > Summary: Basic PCG nodes for scattering on terrain and their default-value traps, entity generation through PCGEntityFrameworkInterop, and the MCP tool flow. Node names are given by display (localized) name, and entity nodes cannot be placed with AddNode.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read (items checked in the editor say so)
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -41,7 +41,7 @@ Get Landscape Data → Surface Sampler → Transform Points → Static Mesh Spaw
 | Spawn Actor | Collapse / merge PCG only / no merging | Collapsed actors do not remain as actors |
 | Subgraph / Loop / Branch | | Drive conditions from graph parameters |
 
-To exclude steep slopes use Normal To Density → Density Filter; for patchiness use Spatial Noise or Attribute Noise. Without a landscape, connecting a World Ray Hit Query with no input to the `Surface` pin of Surface Sampler scatters points on a floor with collision (Checked in the editor).
+To exclude steep slopes use Normal To Density → Density Filter; for patchiness use Spatial Noise or Attribute Noise. Without a landscape, connecting a World Ray Hit Query with no input to the `Surface` pin of Surface Sampler scatters points on a floor with collision.
 
 ### Building over MCP
 
@@ -61,7 +61,7 @@ The `JsonParams` of `AddNode` is JSON keyed by property name.
 
 ### Generating entities
 
-Enable `PCGEntityFrameworkInterop` (and `VerseTags`) and restart the editor (Checked in the editor).
+Enable `PCGEntityFrameworkInterop` (and `VerseTags`) and restart the editor.
 
 | Node | What it does |
 |---|---|
@@ -80,13 +80,13 @@ Add Static Mesh Entities works **only with meshes covered by Verse asset reflect
 - Generation triggers are on load, on demand and at runtime. According to the bundled guide, runtime generation is not supported in UEFN.
 - Large worlds are split into cells with partitioning and hierarchical generation (Change Grid Size).
 - Keep GPU-capable nodes next to each other to reduce transfers to and from the CPU.
-- In 6.0 mesh selectors changed from UObjects to structs. Old instructions that write `MeshSelectorParameters` presumably fail (Unverified).
-- No API to start PCG from Verse was found in this source.
+- In 6.0 mesh selectors changed from UObjects to structs. The old `MeshSelectorParameters` is deprecated and exposed to Blueprint as read-only; use `MeshSelector` in new instructions.
+- No API to start PCG from Verse was found in the source (main, 2026-11).
 
 ## Pitfalls
 
 - **The name for `AddNode` is the localized display name.** A Japanese editor uses Japanese names. Always use what `ListNativeNodes` returns.
-- Extension nodes such as those in `PCGEntityFrameworkInterop` cannot be placed with `AddNode` (Checked in the editor). Python can place them (Checked in the editor).
+- Extension nodes such as those in `PCGEntityFrameworkInterop` cannot be placed with `AddNode`. Python can place them.
 
 ```python
 import unreal
@@ -94,9 +94,9 @@ graph = unreal.load_asset("/Game/PCG/PCG_Sample")
 node, settings = graph.add_node_of_type(unreal.PCGAddVerseStaticMeshComponent)
 ```
 
-- The `default` values from `GetNativeNodeSchema` may differ from the real ones (shown as 0 or false; Checked in the editor).
+- The `default` values from `GetNativeNodeSchema` may differ from the real ones (shown as 0 or false).
 - `ExecuteGraphInstance` returns immediately; nothing advances unless the editor ticks.
-- Regeneration deletes and recreates the generated ISMs, actors and entities. Manually added components and values are lost, and entity names (IDs) change (checked in the editor for entities).
+- Regeneration deletes and recreates the generated ISMs, actors and entities. Manually added components and values are lost, and entity names (IDs) change.
 - Put logic on separate entities, not on generated ones.
 - The actual size of a `SpawnGraphInstance` volume is 200 cm × Scale: (25, 25, 10) is 50 m × 50 m × 20 m.
 - If you paused with `SetGraphAutomaticRegenerationPaused`, resume even on failure.

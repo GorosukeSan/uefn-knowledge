@@ -1,7 +1,7 @@
 # capture_item_spawner_device
 
 > 要約: 旗などのゲーム目標となるアイテムを1つスポーンして追跡するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -43,6 +43,3 @@ capture_item_spawner_device<public> := class<concrete><final>(creative_device_ba
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

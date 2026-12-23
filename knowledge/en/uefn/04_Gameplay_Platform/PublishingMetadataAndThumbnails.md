@@ -1,7 +1,7 @@
 # Specifications for publishing metadata, thumbnails and videos
 
-> Summary: the Game Details screen of a release submission (title, description, genre, tags, how to play), the four pre-check states for titles and images (Similarity Warning and others), thumbnail types and sizes, and trailer and gameplay video specs. Numbers are from the official documentation (checked 2026-12-17).
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Summary: the Game Details screen of a release submission (title, description, genre, tags, how to play), the four pre-check states for titles and images (Similarity Warning and others), thumbnail types and sizes, and trailer and gameplay video specs. Numbers are from the official documentation (as of 2026-12-17).
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Wrong sizes or formats block submission, and similar content gets less Discover exposure after publishing. For the whole flow see [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md).
@@ -51,4 +51,4 @@ The original developer gets no warning or block. A thumbnail belongs to the deve
 - Trying genres repeatedly (there is a 30-day cooldown).
 
 ## Related
-- Official documentation (checked 2026-12-17): [Game Details screen](https://dev.epicgames.com/documentation/fortnite/game-details-screen-in-fortnite), [Making thumbnails and videos](https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative)
+- Official documentation (as of 2026-12-17): [Game Details screen](https://dev.epicgames.com/documentation/fortnite/game-details-screen-in-fortnite), [Making thumbnails and videos](https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative)

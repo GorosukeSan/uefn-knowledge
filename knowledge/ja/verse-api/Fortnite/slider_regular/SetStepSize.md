@@ -1,7 +1,7 @@
 # slider_regular.SetStepSize
 
 > 要約: コントローラーやキーボードで操作するときの値の刻み幅を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetStepSize<native><public>(InValue:float):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `刻み 2 で SetValue(3.3) / 刻み -1` → `step=2.000000 value3.3=3.300000 negStep=0.000000`
+- v44.00: `刻み 2 で SetValue(3.3) / 刻み -1` → `step=2.000000 value3.3=3.300000 negStep=0.000000`
 
 ## 例
 ```verse

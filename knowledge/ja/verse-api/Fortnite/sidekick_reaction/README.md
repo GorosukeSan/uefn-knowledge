@@ -1,7 +1,7 @@
 # sidekick_reaction
 
 > 要約: Sidekick が再生できるリアクションの一覧を表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

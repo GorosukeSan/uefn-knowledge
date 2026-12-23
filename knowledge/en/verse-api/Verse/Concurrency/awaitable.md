@@ -1,7 +1,7 @@
 # Concurrency.awaitable
 
 > Summary: Concurrency.awaitable
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Concurrency`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Concurrency`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ awaitable<public>() := awaitable(void)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Await spawn{Sleep(0.1)} as awaitable()` → `done`
+- v44.00: `Await spawn{Sleep(0.1)} as awaitable()` → `done`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # tag_view.Has
 
 > 要約: 古い tag API。その tag（または子クラス）が入っていれば成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -14,8 +14,8 @@ Has<public>(TagToCheck:tag)<decides><reads>:void
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `検証デバイスの GetTags().Has[a] を、AddTag（新しい API）の前後で` → `device GetTags().Has before=f afterAddTag=t`
-- 片側だけ確認（v44.00 実機）: `デバイスに子クラスの tag を AddTag → GetTags().Has[親] / Has[子]` → `afterAddChild: hasParent=t hasChild=t`
+- v44.00: `検証デバイスの GetTags().Has[a] を、AddTag（新しい API）の前後で` → `device GetTags().Has before=f afterAddTag=t`
+- v44.00: `デバイスに子クラスの tag を AddTag → GetTags().Has[親] / Has[子]` → `afterAddChild: hasParent=t hasChild=t`
 
 ## 例
 ```verse

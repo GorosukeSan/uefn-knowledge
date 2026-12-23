@@ -1,7 +1,7 @@
 # inventory_component.CanAddItem
 
 > 要約: AddItem できるかだけを調べる（入れない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@
 - 拡張関数: `inventory_component` の値に対して `X.CanAddItem(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空のインベントリで CanAddItem` → `can=ok itemsAfter=0`
-- 片側だけ確認（v44.00 実機）: `CanAddItem: 空 / 入っている item / item_component の無い entity。CanAddItem でイベントが出ないか` → `empty=ok alreadyIn=ok noItemComponent=error eventsFromCanAdd: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `空のインベントリで CanAddItem` → `can=ok itemsAfter=0`
+- v44.00: `CanAddItem: 空 / 入っている item / item_component の無い entity。CanAddItem でイベントが出ないか` → `empty=ok alreadyIn=ok noItemComponent=error eventsFromCanAdd: add=1 remove=0 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
 
 ## 例
 ```verse

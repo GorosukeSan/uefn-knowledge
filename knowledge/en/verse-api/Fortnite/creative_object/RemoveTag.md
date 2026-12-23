@@ -1,7 +1,7 @@
 # creative_object.RemoveTag
 
 > Summary: Removes the tag instance associated with the `tag_key`, succeeds if an instance was removed, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ RemoveTag<override><native><final>(Key:tag_key)<transacts><decides>:void
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag / ContainsAllTags / FindCreativeObjectsWithTag → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag / ContainsAllTags / FindCreativeObjectsWithTag → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # npc_actions_component.Focus
 
 > Summary: Look at the specified location. If LockFocus is false, the action stops once the NPC is facing the position.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

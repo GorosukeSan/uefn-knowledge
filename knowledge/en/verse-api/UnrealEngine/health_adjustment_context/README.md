@@ -1,7 +1,7 @@
 # health_adjustment_context
 
 > Summary: A context object passed through the adjustment pipeline in the scene_event to provide the instigator and participating entities.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

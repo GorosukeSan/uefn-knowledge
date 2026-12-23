@@ -1,7 +1,7 @@
 # capture_area_device
 
 > Summary: Used to create a zone that can trigger effects once players enter it. Can be set up to be capturable by a team, to provide a score while held, or to require a specific item as a drop-off.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -147,5 +147,5 @@ capture_area_device<public> := class<concrete><final>(creative_device_base):
 | [IsInArea](IsInArea.md) | Is true when `Agent` is in the Capture Area. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Radius, height, and number of agents inside, as placed` → `radius=0.250000 height=0.250000 agentsInVolume=0`
+- v44.00: `Radius, height, and number of agents inside, as placed` → `radius=0.250000 height=0.250000 agentsInVolume=0`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # Verse（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `Verse`。UTC 1970年1月1日からの経過秒数を返すグローバルなクロック `SecondsSinceEpochClock` と、円周率 `PiFloat` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |
@@ -62,7 +62,6 @@
 | [Print](Print.md) | Writes `Message` to a dedicated `Print` log while displaying it in `Color` on the client screen for `Duration` seconds. |
 
 ## 仕様
-- ページの状態: 確認済み ✅ 18、片側だけ確認 🔸 26、digest だけ 📝 1、`epic_internal` 🔒 3（2026-12-11 時点の目次の表）。
 
 ## 効果指定子の傾向（digest の宣言、59 件）
 

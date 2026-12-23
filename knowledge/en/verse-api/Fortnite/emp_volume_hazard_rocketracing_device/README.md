@@ -1,7 +1,7 @@
 # emp_volume_hazard_rocketracing_device
 
 > Summary: A configurable EMP Volume Hazard that slows Rocket Racing Vehicles.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -31,6 +31,3 @@ emp_volume_hazard_rocketracing_device<public> := class<concrete><final>(creative
 | [Enable](Enable.md) | Enable this device. While enabled, this slows Rocket Racing Vehicles. |
 | [Disable](Disable.md) | Disable this device. While disabled, this has no effect on Rocket Racing Vehicles. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

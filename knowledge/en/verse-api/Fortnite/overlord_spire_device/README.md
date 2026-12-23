@@ -1,7 +1,7 @@
 # overlord_spire_device
 
 > Summary: A boss-like environmental encounter that will attack players with different abilities
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -345,5 +345,5 @@ overlord_spire_device<public> := class<concrete><final>(creative_device_base, ha
 | [HideClouds](HideClouds.md) | Fades out the preview clouds above where the Spire spawns. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `State after turning attacks off (spawned, active, destroyed, enabled, health)` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
+- v44.00: `State after turning attacks off (spawned, active, destroyed, enabled, health)` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.RemoveTemporaryMembersFromTeam
 
 > 要約: このデバイスの Team Setting Value に対応する一時チームのメンバー全員を、元のチームへ戻す。デバイスが All に設定されている場合は、すべての一時チームのメンバーを元のチームへ戻す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -12,9 +12,6 @@ RemoveTemporaryMembersFromTeam<public>():void = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

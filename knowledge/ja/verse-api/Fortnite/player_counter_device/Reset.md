@@ -1,7 +1,7 @@
 # player_counter_device.Reset
 
 > 要約: Reset を呼んでも、数えている人数と IsCounted は変わらない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,8 +13,8 @@
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Register(P) → Reset → GetCount / IsCounted[P]` → `count=1->1 isCounted=true`
-- 片側だけ確認（v44.00 実機）: `目標人数を変えてから Reset し、目標が戻るか見る（数ではなく目標側）` → `target=2->3->2 count=1`
+- v44.00: `Register(P) → Reset → GetCount / IsCounted[P]` → `count=1->1 isCounted=true`
+- v44.00: `目標人数を変えてから Reset し、目標が戻るか見る（数ではなく目標側）` → `target=2->3->2 count=1`
 <!-- CHK:BEGIN -->
 
 ## 注意点

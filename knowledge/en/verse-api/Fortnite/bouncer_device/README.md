@@ -1,7 +1,7 @@
 # bouncer_device
 
 > Summary: Used to create a bouncer that can launch players, vehicles, and more into the air with optional effects.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -37,6 +37,3 @@ bouncer_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables bouncing on this device, as well as any visual and audio effects. |
 | [Disable](Disable.md) | Disables bouncing on this device, as well as any visual and audio effects. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

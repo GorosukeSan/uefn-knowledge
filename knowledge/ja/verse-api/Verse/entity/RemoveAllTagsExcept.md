@@ -1,7 +1,7 @@
 # entity.RemoveAllTagsExcept
 
 > 要約: 指定した型（配列なら そのどれか）以外の tag を全部外す。1 つも外れなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -21,9 +21,9 @@ RemoveAllTagsExcept<override><native><final>(tag_types:[]castable_subtype(tag))<
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a,b,c から RemoveAllTagsExcept[probe_tag_a] を 2 回` → `single=ok a=t b=f again=fail`
-- 片側だけ確認（v44.00 実機）: `a,b,c から RemoveAllTagsExcept[array{a, b}]` → `arr=ok a=t b=t c=f`
-- 確認済み（v44.00 実機、互いの結果と、親からの FindDescendantEntitiesWithTag の件数が一致）: `ContainsTag / ContainsAnyTag / ContainsAllTags と、親からの FindDescendantEntitiesWithTag・外した後の数を比べる` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
+- v44.00: `a,b,c から RemoveAllTagsExcept[probe_tag_a] を 2 回` → `single=ok a=t b=f again=fail`
+- v44.00: `a,b,c から RemoveAllTagsExcept[array{a, b}]` → `arr=ok a=t b=t c=f`
+- v44.00: `ContainsTag / ContainsAnyTag / ContainsAllTags と、親からの FindDescendantEntitiesWithTag・外した後の数を比べる` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
 
 ## 仕様
 - 成功の条件は単一型・配列とも 消えた件数 − null 参照だった件数 > 0。残すものしか無いときは失敗（UEFN 実機の記録の `again=fail` と合う）。

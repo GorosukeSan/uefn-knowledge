@@ -1,7 +1,7 @@
 # MetaSound: 音をノードグラフで作る（Builder・MCP・Verse の sound_component）
 
 > 要約: UE6でMetaSoundを組んでいて「音が止まらない」「繋いだ線が消えた」「Stopした音が鳴り直せない」と困る人向けに、原因と書き方をまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 MetaSoundは、音をDSPグラフで作る仕組みです。UE6でも既定で有効になっています。
 
@@ -28,8 +28,6 @@ MetaSoundは、音をDSPグラフで作る仕組みです。UE6でも既定で�
 コンストラクタ入力は、音を作るときに1回だけ読まれるので、再生中に変えても効きません。次回以降の既定値は、iniかコンソールの`au.MetaSound.AddDefaultOverride <アセット> <入力> <値>`で上書きできます。再生中の音だけ変えたい場合は`au.MetaSound.SetInputParameter`です。
 
 ## よく使う組み方
-
-次の組み方は、どれも未検証です。
 
 - **ランダムな一発音**: `OnPlay` → `Random (Float)` → Wave Playerの`Pitch Shift`。Wave Playerの`On Finished` → `OnFinished`。
 - **合成のビープ**: `Sine`と`AD Envelope`を掛けて出力し、`On Done` → `OnFinished`。
@@ -106,12 +104,6 @@ Print LogノードはShippingでも消えません。AudioComponentの音量を0
 性能面ではWave Playerのデコードが重いので、聞こえない音は止めるのがオススメです。使わないノードも実行されるので、消しておきます。CPUは`UMetasoundGeneratorHandle`で測れます。
 
 UE5系のC++ノードを移す場合、`FAudioBuffer`の`GetData()` / `Num()`は`GetView()` / `GetOrCreateView()`に置き換えます（6.0で非推奨）。グラフのController系APIは、Builder APIに置き換えます（5.8）。
-
-## 確認したこと
-- エディタで確認: パラメータの警告、Pythonで作る例、`MetaSoundToolset`の操作。
-- エディタで確認: 2本目の接続が置き換わること、音量0でグラフが回らないこと。
-- ソースで確認: `sound_component`の挙動と、上に挙げていない内容。
-- 未検証: 「よく使う組み方」の4つ。
 
 ## 関連
 - [Harmonix](Harmonix.md)

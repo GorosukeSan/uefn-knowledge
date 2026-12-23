@@ -1,7 +1,7 @@
 # UI.Equals
 
 > 要約: 2 つの vector2i が等しければ成功し、その値を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(1,2)=(1,2) / (1,2)=(2,1)` → `same=(X=1,Y=2) diff=fail`
+- v44.00: `(1,2)=(1,2) / (1,2)=(2,1)` → `same=(X=1,Y=2) diff=fail`
 
 ## 例
 ```verse

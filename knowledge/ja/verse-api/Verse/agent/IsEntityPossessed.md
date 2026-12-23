@@ -1,7 +1,7 @@
 # agent.IsEntityPossessed
 
 > 要約: その agent がその possessable_component を possess していれば成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -15,10 +15,10 @@
 - 拡張関数: `agent` の値に対して `X.IsEntityPossessed(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーの GetPossessedEntities()[0] で IsEntityPossessed` → `ownFirst=ok count=1`
+- v44.00: `プレイヤーの GetPossessedEntities()[0] で IsEntityPossessed` → `ownFirst=ok count=1`
 
 ## 仕様
-- 片側だけ確認: プレイヤーの `GetPossessedEntities()[0]` で `IsEntityPossessed` を呼ぶと成功（`ownFirst=ok count=1`）。
+- プレイヤーの `GetPossessedEntities()[0]` で `IsEntityPossessed` を呼ぶと成功（`ownFirst=ok count=1`）。
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # SpatialMath.ToString
 
 > 要約: Makes a `string` representation of `rotation` in axis/degrees format with a right-handed sign convention. `ToString(MakeRotationRadians(vector3{Left:=0.0, Up:=0.0, Forward:=1.0}, PiFloat/2.0))` produces the string: `"{Axis = {Left=0.000000, Up=0.000000, Forward=1.000000}, Angle = 90.000000}"`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -30,7 +30,7 @@
 - 効果は 3 つとも `<reads>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `vector3 と transform{} の ToString` → `v={Forward = 3.000000, Left = 1.000000, Up = 2.000000} t={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
+- v44.00: `vector3 と transform{} の ToString` → `v={Forward = 3.000000, Left = 1.000000, Up = 2.000000} t={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
 
 ## 注意点
 - ログで細かい値を見たいときは 6 桁で丸められる点に注意（差を出して大きくしてから表示する）。

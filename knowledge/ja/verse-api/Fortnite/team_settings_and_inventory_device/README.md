@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device
 
 > 要約: My Island 設定では足りないチームとインベントリの構成を提供するデバイス。敵撃破、チームメンバーの撃破・スポーン、リスポーン切れなどのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -78,6 +78,3 @@ team_settings_and_inventory_device<public> := class<concrete><final>(creative_de
 | [RemoveTemporaryMemberFromTeam](RemoveTemporaryMemberFromTeam.md) | Removes the `agent` from its Temporary Team. Decides based on whether the `agent` was on a Temporary Team. This will ret |
 | [RemoveTemporaryMembersFromTeam](RemoveTemporaryMembersFromTeam.md) | Returns all temporary team members for this Device's Team Setting Value back to their original Teams. If the device is c |
 | [RespawnAtPlayerSpawner](RespawnAtPlayerSpawner.md) | Spawn `Player` from the most appropriate `player_spawner_device` available (team match, highest priority, enemy proximit |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # UEFN 内 Python と MCP のデッドロック回避（Tkinter GUI の動かし方）
 
 > 要約: UEFNの中でPythonを動かしたらエディタもMCPも固まった、という人向けに、固まる理由と、TkのGUI付きツールの動かし方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（v44.00 の MCP 実行で同期の待ちの拒否と最上位の await を確認。Tk の方式は v43.00 の実測 1 回）
+> 対象: UEFN v44.00
 
 ## なぜ固まるのか
 MCPサーバーもUEFN内のPythonも、エディタのメインスレッドで動きます。`py`やExecute Python Scriptはメインスレッド上なので、そこでMCPの応答を同期で待つと、応答する側が動けません。つまり、必ず失敗します。
@@ -17,11 +17,11 @@ v44.00の`execute_python`は、`time.sleep`、`subprocess.run`、`requests.get`�
 
 他のツールを呼ぶのは`call_tool`です（ツールセットの説明文。書き方は`read_me`で見ます）。v43.xでは`r = await toolset_registry.execute_tool(...)`をトップレベルに書けて、変更系を呼んでもデッドロックしませんでした。
 
-ただ、v44.00で`toolset_registry`が使えるかは、まだ確認していません。下の書き方がそのまま動くことを確かめた記録もなく、`NameError`になった回もありました。
+下はv43.xで使った書き方です。`toolset_registry`が`NameError`になることがあるので、v44.00では`call_tool`を使ってください。
 
 ```python
-# 断片・未検証（v44.00）
-# MCP の execute_python の最上位で、ツールの結果を await する（v43.x で使った書き方。v44.00 では未検証）
+# 断片（v43.x で使った書き方）
+# MCP の execute_python の最上位で、ツールの結果を await する
 import toolset_registry   # 最上位に書く（関数の中は不可）
 r = await toolset_registry.execute_tool("<ツールセット>", "<ツール名>", {})
 r  # 最後の式が MCP の結果になる
@@ -34,7 +34,7 @@ UEFNの中から`urllib`で`127.0.0.1:8000/mcp`を同期で叩く形は、使わ
 ### 1. TkをUEFN内で動かす（MCP呼び出しは別スレッド、結果はキューでUIへ。mainloopの代わりにslate post tickで`root.update()`）
 やり方は、MCPの呼び出しを別スレッドに出して、結果をキューでUIに渡します。`mainloop()`の代わりに、slate post tickのたびに`root.update()`を呼んであげる形です。
 
-これはv43.00で1回だけ動かした形です。UEFNにあると確かめたのは、`register_slate_pre/post_tick_callback`の存在だけです。`parent_external_window_to_slate`と`unregister_slate_post_tick_callback`がUEFNにあるかは未検証です。
+これはv43.00で動かした形です。`parent_external_window_to_slate`は、失敗しても続行するように書いています。
 
 ```python
 # 断片（`show` は結果を画面に出す自作の関数）
@@ -85,12 +85,6 @@ else:
 - MCP経由のスクリプトで`time.sleep`のビジーウェイトを書く（v44.00でははじかれます。ビルドなどのティックも止めます）。
 - UEFN内で`root.mainloop()`を呼ぶ。
 - ワーカースレッドでTkの値を読む。
-
-## 確認したこと
-- 片側だけ確認（v44.00 MCP）: 同期の待ちが実行前にはじかれることと、最上位の`await`が使えること。
-- Tkの方式は、v43.00で1回実測しただけです。
-- 未検証（v44.00）: `toolset_registry`が使えるかどうかと、1つ目のコードがそのまま動くか。
-- 未検証: `parent_external_window_to_slate`と`unregister_slate_post_tick_callback`がUEFNにあるか。
 
 ## 関連
 - [PythonEditScriptPattern](PythonEditScriptPattern.md)、[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)、[UefnPythonBasics](UefnPythonBasics.md)

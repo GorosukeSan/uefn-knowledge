@@ -1,7 +1,7 @@
 # has_merge_rules.AllowMergeInto
 
 > 要約: 同じ entity に付けた component でこれを実装すると、CanMergeInto / MergeInto の判定に参加できる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ AllowMergeInto<public>(TargetEntity:entity)<decides><reads>:void = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `自分側に has_merge_rules（Allow=true / false）を付けて CanMergeInto` → `allow=ok deny=fail`
+- v44.00: `自分側に has_merge_rules（Allow=true / false）を付けて CanMergeInto` → `allow=ok deny=fail`
 
 ## 仕様
 - 自分側の component に付けた実装が `true`（成功）なら `CanMergeInto` は成功、`false`（失敗）なら失敗した（UEFN 実機の記録: `allow=ok deny=fail`）。

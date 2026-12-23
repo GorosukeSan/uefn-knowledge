@@ -1,7 +1,7 @@
 # progress_based_mesh_device
 
 > 要約: 進行の変化をメッシュの遷移に結びつけるデバイス。進行に応じてメッシュが遷移する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -58,6 +58,3 @@ progress_based_mesh_device<public> := class<concrete><final>(creative_device_bas
 | `EmptyEvent` | `EmptyEvent<public>:listenable(tuple()) = external {}` | This event is fired whenever 'CurrentProgress' reaches 0. |
 | `ProgressChangeEvent` | `ProgressChangeEvent<public>:listenable(float) = external {}` | This event is fired whenever 'CurrentProgress' value gets changed, whether through direct modification, or as a result of the Progress or Regress state. |
 | `ProgressThresholdCrossEvent` | `ProgressThresholdCrossEvent<public>:listenable(float) = external {}` | # This event fires whenever this device changes meshes as a result of 'CurrentProgress' value causing a new Threshold to be met. The ThresholdMeshe field can be |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

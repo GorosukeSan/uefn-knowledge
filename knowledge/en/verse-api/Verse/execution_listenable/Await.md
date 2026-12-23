@@ -1,7 +1,7 @@
 # execution_listenable.Await
 
 > Summary: Suspends the current task until resumed by a matching call to `signalable.Signal`. Returns the event `payload`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Await<native><override>()<suspends>:float
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Return value of TickEvents.PrePhysics.Await() in OnSimulate` → `awaitDelta=0.033396`
+- v44.00: `Return value of TickEvents.PrePhysics.Await() in OnSimulate` → `awaitDelta=0.033396`
 
 ## Specification
 - Can be used to wait exactly 1 frame (instead of `Sleep(0.0)`). The return value is DeltaTime as is (UEFN, in the editor: `awaitDelta=0.033396`).

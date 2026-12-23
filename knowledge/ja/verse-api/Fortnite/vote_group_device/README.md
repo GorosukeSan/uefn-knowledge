@@ -1,7 +1,7 @@
 # vote_group_device
 
 > 要約: 投票（ポール）を表すデバイス。設問を表し、回答の選択肢を持つ。投票全体の状態と選択肢を管理し、投票開始・終了・同点のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -60,4 +60,4 @@ vote_group_device<public> := class<concrete><final>(creative_device_base):
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: エディタのアセットから Simple Voting の group・option を置くとエラーが返るが、置かれていて動く（置いたままで option は group につながっていた）
+- v44.00: エディタのアセットから Simple Voting の group・option を置くとエラーが返るが、置かれていて動く（置いたままで option は group につながっていた）

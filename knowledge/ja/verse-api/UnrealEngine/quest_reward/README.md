@@ -1,7 +1,7 @@
 # quest_reward
 
 > 要約: クエストが参加者へ渡す報酬の単位を表す抽象クラス。サブクラス化してアイテムなどを付与する。付与イベント `GrantEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

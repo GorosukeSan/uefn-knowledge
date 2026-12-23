@@ -1,7 +1,7 @@
 # Execution order in a frame, tick subscriptions, Mass and replication (UE6)
 
 > Summary: Gameplay runs in PrePhysics, followed by transform computation, physics, PostPhysics and end of frame. TickEvents Subscribe passes DeltaTime in seconds and is cancelled when the content scope ends. It is not registered on clients.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -9,7 +9,7 @@ This layer decides where Scene Graph work runs within a frame. It consists of a 
 
 ## How to use it
 
-Subscribe to `TickEvents` for per-frame work; the argument is elapsed seconds. Subscribe and cancel at the end (Unverified):
+Subscribe to `TickEvents` for per-frame work; the argument is elapsed seconds. Subscribe and cancel at the end:
 
 ```verse
 using { /Verse.org/Simulation }
@@ -72,7 +72,7 @@ End of frame    : transforms recomputed → EndFrame
 ## Pitfalls
 
 - A `Subscribe` that you expect to run on a client does nothing.
-- Do not rely on ordering between callbacks in the same phase (Unverified).
+- The public `TickEvents` API has no way to order callbacks within a phase. Put work that needs an order into one function.
 - Behaviour that depends on internal settings such as console variables may change between versions.
 
 ## Related

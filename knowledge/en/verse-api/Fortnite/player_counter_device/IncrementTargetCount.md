@@ -1,7 +1,7 @@
 # player_counter_device.IncrementTargetCount
 
 > Summary: Increments *Target Player Count* by `1`. Immediately triggers a new comparison.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ IncrementTargetCount<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IncrementTargetCount → GetTargetCount` → `target=2->3`
+- v44.00: `IncrementTargetCount → GetTargetCount` → `target=2->3`
 <!-- CHK:BEGIN -->
 
 ## Example

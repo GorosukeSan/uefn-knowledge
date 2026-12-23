@@ -1,7 +1,7 @@
 # perception_trigger_device
 
 > Summary: Specialized `trigger_base_device` that will fire output events based on line of sight between `agent`s and the device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -51,6 +51,3 @@ perception_trigger_device<public> := class<concrete><final>(trigger_base_device)
 | [IsPerceived](IsPerceived.md) | Succeeds when `Agent` is registered to this checkpoint. |
 | [GetLookingAtDeviceAgents](GetLookingAtDeviceAgents.md) | Returns an array of agents that are currently of the class defined by this device. |
 | [IsLookingAtDevice](IsLookingAtDevice.md) | Succeeds when `Agent` is registered to this checkpoint. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # final_super
 
 > 要約: 自作のcomponentを作ったらV3680になった、というときに必要な`<final_super>`を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse

@@ -1,7 +1,7 @@
 # Entity Prefabs and when Verse can construct them (UE6)
 
 > Summary: A prefab is a Blueprint whose parent is entity (UEntityPrefab). Its Verse class is written to the digest by asset reflection. If even one field has no value, it is not concrete and cannot be constructed with {} in Verse.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -13,7 +13,7 @@ A prefab turns an entity tree (components and children) into a reusable asset. E
 - A Blueprint whose parent is `entity` / `simulation_entity` always becomes an Entity Prefab.
 - You can create a prefab from placed entities. For MCP operations see [EditorSubsystem_MCP](EditorSubsystem_MCP.md).
 
-From Verse, construct the class that appears in the digest and add it to a parent. For a prefab named `my_crate` (Unverified; match the class name and `using` to your project's digest):
+From Verse, construct the class that appears in the digest and add it to a parent. For a prefab named `my_crate` (match the class name and `using` to your project's digest):
 
 ```verse
 # fragment

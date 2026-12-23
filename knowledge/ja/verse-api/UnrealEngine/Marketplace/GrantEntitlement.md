@@ -1,7 +1,7 @@
 # Marketplace.GrantEntitlement
 
 > 要約: `Player` に `entitlement` を直接付与する。EntitlementDisclosures による制限はかけず、MaxCount の条件に合う限り常に付与される。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # creative_device.Show
 
 > 要約: このデバイスをワールドに表示する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Show<native><public>()<transacts>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Hide → 0.2 秒 → Show` → `no error`
+- v44.00: `Hide → 0.2 秒 → Show` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

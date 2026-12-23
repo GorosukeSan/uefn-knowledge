@@ -1,7 +1,7 @@
 # fort_round_manager
 
 > Summary: This interface is implemented by the round manager living on the simulation entity.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse

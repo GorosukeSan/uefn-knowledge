@@ -1,7 +1,7 @@
 # has_tags.ContainsAllTags
 
 > Summary: Fails if at least one type in `tag_types` cannot be found in this container, succeeds otherwise. Note that this means that if `tag_types` is empty this call succeeds.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ ContainsAllTags<native_callable><public>(tag_types:[]castable_subtype(tag))<deci
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ContainsAllTags[a,b] / [a,parent] / [] on an entity that has a and child` → `ab=fail a+parent=ok empty=ok`
+- v44.00: `ContainsAllTags[a,b] / [a,parent] / [] on an entity that has a and child` → `ab=fail a+parent=ok empty=ok`
 
 ## Example
 ```verse

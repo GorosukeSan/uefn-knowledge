@@ -1,7 +1,7 @@
 # carryable_spawner_agent_impact_result
 
 > Summary: Payload of `device_event_carryable_spawner_agent_impact`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

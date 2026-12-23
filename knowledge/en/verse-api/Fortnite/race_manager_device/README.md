@@ -1,7 +1,7 @@
 # race_manager_device
 
 > Summary: Used with the `race_checkpoint_device` to create more advanced racing modes.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -51,6 +51,3 @@ race_manager_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Begin](Begin.md) | Begins the race. |
 | [End](End.md) | Ends the race. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,8 +1,7 @@
 # has_description
 
 > Summary: Interface that provides descriptive names or text.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Presentation`
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Presentation`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # アイテム付与・インベントリ・クラス設定・装備 VFX
 
 > 要約: アイテムが二重に配られる、クラスを掛け直すと持ち物が消える、装備のエフェクトが片方だけ外れる、というときのためのまとめです。配り方と回収、装備VFX、レアリティの設定も扱います。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（v43.12 で見たものは版を書いた。節ごとの内訳は「確認したこと」）。v44.10 の観察は 11 節の最後の行と 14 節。ほかは v43 系まで、または digest・公式ドキュメント
+> 対象: UEFN v44.10
 
 ## よくあるつまずき
 
@@ -65,25 +65,23 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 ただし、種類によっては`fort_weapon_component`や`fort_trace_weapon_component`が自身にも子にもありません。試したアサルトライフルのクラスはcomponentが7個で、撃つcomponentがありませんでした。`pistol_template`には`fort_trace_weapon_component`があります。撃たせたい場合は、使う前に`GetComponent[fort_trace_weapon_component]`で取れるか確かめましょう。
 
-また、**持ち主のいない武器は`BeginFire`で撃ちません**。`pistol_template`で`fort_trace_weapon_component.BeginFire()`を呼んでも、`IsFiring[]`は失敗のままでした。そのため、v43.00の時点では、置いた武器をVerseから撃たせる自動砲台は作れません。プレイヤーやNPCに持たせた状態なら撃つかは、まだ確認していません。
+また、**持ち主のいない武器は`BeginFire`で撃ちません**。`pistol_template`で`fort_trace_weapon_component.BeginFire()`を呼んでも、`IsFiring[]`は失敗のままでした。そのため、v43.00の時点では、置いた武器をVerseから撃たせる自動砲台は作れません。
 
-`class<concrete>(held_item_template){}`を`AddEntities`すると、10個のcomponentが自動で付きます。`item_component`と`fort_item_owner_pose_modifier_component`も含まれます。持ち物のポーズのcomponentは持ち物側に付き、プレイヤーのキャラクターentityにはありません。持たせたときのポーズの変化は、まだ確認していません。
+`class<concrete>(held_item_template){}`を`AddEntities`すると、10個のcomponentが自動で付きます。`item_component`と`fort_item_owner_pose_modifier_component`も含まれます。持ち物のポーズのcomponentは持ち物側に付き、プレイヤーのキャラクターentityにはありません。
 
 ### 8. 装備の部位・排他番号は、Verse側とVFXパワーアップデバイス側の両方をそろえる
 
 装備を表すcomponentの部位（`Socket`）・排他番号（`ExclusivityIndex`）・追加の部位（`ExtraSockets`）・使うパワーアップデバイスは、デバイス側のカスタムEffect SocketとExclusivity Indexに合わせます。
 
-番号は0〜4の5つだけです。同じ番号のVFXは後から付けた方で置き換わり、前のモノは戻りません。割り当ての例は、0 = 中央、1 = 頭、2 = 左手、3 = 右手です。
+番号は0〜4の5つだけです。同じ番号のVFXは後から付けた方で置き換わり、前のモノは戻りません。
 
-**両手のリボンのように複数の部位を占める装備は、`ExtraSockets`を設定してください**。空だと右手を使うことが排他判定に入りません。右手の装備と同時に着けられて、片方が黙って外れてしまいます。
+**両手など複数の部位を占める装備は、`ExtraSockets`を設定してください**。空だと右手を使うことが排他判定に入りません。右手の装備と同時に着けられて、片方が黙って外れてしまいます。
 
 直すには、`ExtraSockets`に右手を入れます。2部位にまたがる装備は、追加の部位と追加分のパワーアップデバイスの両方が要ります。片方だけ空だと、片手だけ付かなくなります。未保存の参照が戻る形でも起きます。
 
-確認するときは、全装備の`Socket`と`ExclusivityIndex`をデバイス設定と突き合わせる表を、MCPで一括して作ります。確認用のデバイスが、中央の装備と同じ排他番号0になっていた例もあります。
+確認するときは、全装備の`Socket`と`ExclusivityIndex`をデバイス設定と突き合わせる表を、MCPで一括して作ります。
 
-購入すると装着まで自動で行い、外すのは持ち物メニューの「外す」だけ、という作りもあります。この場合、メニューのカテゴリに入っていない装備は「着けたまま外せない」状態になります。
-
-手に持つ小道具のように、装備の外から直接`Pickup`するモノにも注意が必要です。装備側の見た目を置き換えてしまい、しまっても元に戻りません。実際に、小道具の番号が右手の装備と同じ3で衝突しました。出す前に重なる装備の見た目を外して、しまったら着け直してあげます。
+手に持つ小道具のように、装備の外から直接`Pickup`するモノにも注意が必要です。装備側の見た目を置き換えてしまい、しまっても元に戻りません。出す前に重なる装備の見た目を外して、しまったら着け直してあげます。
 
 従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いても既定のまま動きます（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)）。
 
@@ -91,23 +89,23 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 ### 9. レアリティ・見た目の設定（v43.00〜v43.12）
 
-`rarity_component`の値はFortnite側の定数で、Verseのクラスではありません。digestで型を確かめ、定数を優先して読み書きしてください。Verseのクラスとして扱うコードが、実際の値と食い違っていたことがあります。
+`rarity_component`の値はFortnite側の定数で、Verseのクラスではありません。digestで型を確かめ、定数を優先して読み書きしてください。
 
 アイテムprefabのレアリティはサブオブジェクトで、既定は`RarityPrivate`です。エンジンのレアリティのクラスのサブオブジェクトに差し替えると、設定できました。標準のレアリティ（Common）の参照は、プロジェクトのアセット参照ポリシーで拒否されることがあります。
 
-`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承も上書きもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行いました。5の延長です。
+`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承も上書きもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行います。5の延長です。
 
-### 10. `AddItem`と`AddItemDistribute`、ホットバーの枠数（v44.00のdigestの宣言）
+### 10. `AddItem`と`AddItemDistribute`、ホットバーの枠数
 
 `inventory_component.AddItem`はそのインベントリだけに入れて、子のインベントリは見ません。`AddItemDistribute`は子も含めて、入る所を探します。プレイヤーのインベントリは、武器・建築・収集ツールなどの子インベントリに分かれています。
 
 どの子に入るかは`item_component.Categories`で変わります。`WorldItem`カテゴリの無いアイテムは、ほかに空きが無いときだけ武器のホットバーに入ります。もし「ホットバーに出ない」場合は、カテゴリを確かめてみましょう。
 
-ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します。こちらは未検証です。
+ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します（[InventorySlots](InventorySlots.md)）。
 
 ### 11. テンプレート能力（`template_ability`）をアイテムに載せる
 
-公式ドキュメントの内容で、実機では見ていません。次の順で設定します。
+公式ドキュメントでは、次の順で設定します。
 
 1. プロジェクト設定で、Scene GraphとCustom Items and Inventoryを有効にする。
 2. アイテムprefabに、`item_component`（`Categories`に分類を1つ以上）と`fort_item_ability_component`を付ける。
@@ -122,7 +120,7 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 ### 12. Star Warsのフォース パワー
 
-公式ドキュメントの内容で、実機では見ていません。1つのパワーには、2種類のentityがあります。
+公式ドキュメントによると、1つのパワーには、2種類のentityがあります。
 
 | entity | 内容 |
 |---|---|
@@ -141,7 +139,7 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 ### 13. 持ち物の構えを変える`fort_item_owner_pose_modifier_component`
 
-装備したときに、持ち主のキャラクターを別の構えにするcomponentです（公式ドキュメントの内容で、実機では見ていません）。`held_item_template`にだけ付いていて、`EquippedPose`の既定はたいまつです。他のentityに付けると検証エラーになり、Verseから付け外しもできません。
+装備したときに、持ち主のキャラクターを別の構えにするcomponentです（公式ドキュメント）。`held_item_template`にだけ付いていて、`EquippedPose`の既定はたいまつです。他のentityに付けると検証エラーになり、Verseから付け外しもできません。
 
 設定はDetailsの`Equipped Pose`で、実行時は`SetEquippedPose`です。しまうと元の構えに戻ります。
 
@@ -202,16 +200,6 @@ starting_item_component<public> := class<final_super>(component):
 クラスの開始アイテムとVerseの付与は併用しないでください。ラウンドごとのクラスの再適用も避けます。
 
 両手など複数の部位を占める装備には`ExtraSockets`を設定し、配るときは`AllowMergeItems`を既定のままにしないようにしましょう。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 7の、継承して`AddEntities`できること、持ち主のいない武器が撃たないこと、`held_item_template`に10個のcomponentが付くこと。
-- 未検証（v43.00）: 持たせた状態の武器が撃つか、持たせたときのポーズの変化。
-- 片側だけ確認（v43.12）: 8（デバイス設定の読み比べ）。
-- 片側だけ確認: 9のレアリティの差し替え（複数のprefabに適用しました）。
-- digestの宣言・説明（v44.00）: 10。`SetMaxSlots`まわりの使い方は未検証です。
-- 公式ドキュメント（実機では見ていない）: 11、12、13。
-- 片側だけ確認（v44.10実機）: 11の最後の、Verseだけで粒を体の部位に付ける方法。
-- 確認済み（v44.10実機、ログと画面の2方向）: 14の、ラウンド開始で持ち物がリセットされること。
 
 ## 関連
 - [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)

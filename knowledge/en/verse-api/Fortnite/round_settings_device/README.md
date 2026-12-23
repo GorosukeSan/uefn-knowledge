@@ -1,7 +1,7 @@
 # round_settings_device
 
 > Summary: Used to customize gameplay for any round-based game. It generally defines what happens to the`agent`'s inventory and rewards in each round.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -51,6 +51,3 @@ round_settings_device<public> := class<concrete><final>(creative_device_base):
 | [ToggleMatchmaking](ToggleMatchmaking.md) | Toggles between `EnableMatchmaking` and `DisableMatchmaking`. |
 | [DisableEndRoundConditions](DisableEndRoundConditions.md) | Disables all end-round conditions. The round must be ended through calling `EndRound` or a creative event after this is |
 | [EndRound](EndRound.md) | Ends the round immediately with `Agent`'s team set as the winner of the round. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

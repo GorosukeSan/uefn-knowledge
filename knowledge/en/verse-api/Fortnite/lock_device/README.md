@@ -1,7 +1,7 @@
 # lock_device
 
 > Summary: Used to customize the state and accessibility of doors. `lock_device` only works with assets that have a door attached.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -35,6 +35,3 @@ lock_device<public> := class<concrete><final>(creative_device_base):
 | [Open](Open.md) | Opens the door. `Agent` is the instigator of the action. |
 | [Close](Close.md) | Closes the door. `Agent` is the instigator of the action. |
 | [ToggleOpened](ToggleOpened.md) | Toggles between `Open` and `Close`. `Agent` is the instigator of the action. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

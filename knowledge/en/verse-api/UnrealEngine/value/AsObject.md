@@ -1,7 +1,7 @@
 # value.AsObject
 
 > Summary: Retrieve an object value or fail if value is not a json object
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/JSON`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/JSON`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AsObject<native><public>()<transacts><decides>:[string]value
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AsObject of {"a":1,"b":"s"} → AsInt of a, AsString of b` → `keys=2 a=1 b=s`
+- v44.00: `AsObject of {"a":1,"b":"s"} → AsInt of a, AsString of b` → `keys=2 a=1 b=s`
 
 ## Example
 ```verse

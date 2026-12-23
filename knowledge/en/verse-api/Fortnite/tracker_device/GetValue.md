@@ -1,7 +1,7 @@
 # tracker_device.GetValue
 
 > Summary: Returns the current total tracked value for all players.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ GetValue<public>(Agent:agent)<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Various GetValue before assignment and after Assign → Increment(P)` → `unassigned: v=0 p=0 t0=0 t1=0 t2=0 | assigned+1: v=1 p=1 t1=1`
+- v44.00: `Various GetValue before assignment and after Assign → Increment(P)` → `unassigned: v=0 p=0 t0=0 t1=0 t2=0 | assigned+1: v=1 p=1 t1=1`
 <!-- CHK:BEGIN -->
 
 ## Example

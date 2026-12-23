@@ -1,7 +1,7 @@
 # cinematic_sequence_device.TogglePause
 
 > 要約: `Play` と `Stop` を切り替える。`Agent` を指定するオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ TogglePause<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Play → TogglePause → 0.3 秒 → TogglePause → 0.3 秒` → `toggle1=NaN->NaN (0.3s) toggle2 after0.3s=NaN`
+- v44.00: `Play → TogglePause → 0.3 秒 → TogglePause → 0.3 秒` → `toggle1=NaN->NaN (0.3s) toggle2 after0.3s=NaN`
 <!-- CHK:BEGIN -->
 
 ## 例

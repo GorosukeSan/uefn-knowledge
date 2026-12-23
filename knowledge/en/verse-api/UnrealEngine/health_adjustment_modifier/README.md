@@ -1,7 +1,7 @@
 # health_adjustment_modifier
 
 > Summary: Modifiers evaluate individual adjustment entries: real entry in, modified entry out (health_adjustment_entry is <reads>-constructible, so a <reads> body can build the modified entry). Evaluation state (Context/Target/Pool) is delivered through vars at the time of adjustment evaluation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

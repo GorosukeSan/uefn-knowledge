@@ -1,7 +1,7 @@
 # SpatialMath.Slerp
 
 > 要約: Used to perform spherical linear interpolation between `From` (when `Ratio = 0.0`) and `To` (when `Ratio = 1.0`). Expects `0.0 <= Ratio <= 1.0`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -22,8 +22,8 @@ Slerp<native><public>(InitialRotation:rotation, FinalRotation:rotation, Ratio:fl
 - digest の説明は「`0.0 <= Ratio <= 1.0` を期待する」。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `0 度と Up 90 度の Slerp(0.5)` → `angle=45.000000 axis={Forward = 0.000000, Left = 0.000000, Up = 1.000000}`
-- 確認済み（v44.00 実機、手計算したベクトルと、両端からの角距離の比）: `Slerp(A, B, 0.25) の向きを三角関数の手計算と比べ、A・B からの角距離の比も見る` → `vector=1 fromA=1 toB=1`
+- v44.00: `0 度と Up 90 度の Slerp(0.5)` → `angle=45.000000 axis={Forward = 0.000000, Left = 0.000000, Up = 1.000000}`
+- v44.00: `Slerp(A, B, 0.25) の向きを三角関数の手計算と比べ、A・B からの角距離の比も見る` → `vector=1 fromA=1 toB=1`
 
 ## 注意点
 - 270 度のような「長い側」の回転へ補間しても、短い側（-90 度）を通る。長い側を回したいときは角度を分けて `MakeRotationDegrees` で作る。

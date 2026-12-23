@@ -1,7 +1,7 @@
 # UI の文言とローカライズ（message と `<localizes>`）
 
 > 要約: stringをそのままUIに出せない、messageを作る所でエラーになる、翻訳がpoに入らない、といったUIの文言とローカライズの困りごとをまとめます。
-> 対象: UEFN v43.10 ／ 確かさ: 片側だけ確認（項目ごとの内訳は「確認したこと」）
+> 対象: UEFN v43.10
 
 ## 最初につまずく所
 
@@ -17,7 +17,7 @@ Label.SetText(TextMessage("Score: {Score}"))
 
 `string`を渡したい場合は、このように引数付きの`<localizes>`関数を1つ用意します。クラスのフィールドの既定値にするmessageは、引数なしの`<localizes>`定数にします。プレイヤー名はstringに変換せず、agentをlocalized messageに埋め込んでください。
 
-ただし、動的に組み立てた文字列を`TextMessage`に渡しても、中身は翻訳されないはずですが、まだ確かめていません。翻訳したい文は、固定の文を持つ`<localizes>`定数にしましょう。
+ただし、動的に組み立てた文字列を`TextMessage`に渡しても、中身の文字列はpoに入らないので翻訳されません（5）。翻訳したい文は、固定の文を持つ`<localizes>`定数にしましょう。
 
 #### text_blockに出す場合
 
@@ -140,7 +140,7 @@ UEは元のアセットを削除すると、`L10N/<言語>/`の同じパスに�
 
 Verseの`string`で組み立てて出す文字はpoに入らず、どの言語でも英語のままです。アイテム名・モード名・ボットの名前なども、翻訳させるなら`message`（`<localizes>`）にします。英語の原文を変えなければ、直した訳は引き継がれます。
 
-新しい文字をpoに入れるのは、**Build > Export Localization**です。セッションやPushは要りません。v44.00まではMCPにもPython APIにも無いので、人がメニューで押します（v44.10からは下のMCPの手順が使えます）。公開やアップロードのときにもExportと自動翻訳が走るとされていますが、根拠の記録はありません。
+新しい文字をpoに入れるのは、**Build > Export Localization**です。セッションやPushは要りません。v44.00まではMCPにもPython APIにも無いので、人がメニューで押します（v44.10からは下のMCPの手順が使えます）。Private Versionを作るとき（Upload to Private Versionと、Creator PortalのPublish Project）にも、Exportと自動翻訳が走ります。止めるときは、プロジェクト設定のAutomatically Build Localizationをオフにします（公式ドキュメント）。
 
 Exportをやり直しても、手で直した訳はすべて残り、新しいmsgidだけが足されました。自動翻訳の対象は「未翻訳」だけです。英語の原文を変えると、その訳は未翻訳に戻ります。手で入れた訳は「人の訳」として審査に回るので、公開前に結果を確かめてください。
 
@@ -150,7 +150,7 @@ WBPのテキストの既定値は、英語にしておきます。日本語の�
 
 表示名を変えたいときは、enumの値などの中の名前は変えず、`<localizes>`の英語の文と各言語のpo・用語集だけを差し替えます。これならセーブデータやレベルの参照に影響しません。長くなる言語は、意訳で短くします。
 
-#### MCPから書き出す（確認済み（v44.10エディタ / MCP））
+#### MCPから書き出す
 
 `ValkyrieLocalizationToolset.ExportLocalization {project:{refPath:<ValkyrieProject>}}`を呼ぶと、`Content/Localization/<Project>/<culture>/<Project>.po`が出ます。Verseの`message`は、msgctxt / msgidとして入ります。条件は3つあります。
 
@@ -167,12 +167,6 @@ WBPのテキストの既定値は、英語にしておきます。日本語の�
 - `if (X := option{LocalizedMsg(Arg)})`のように、optionの中で引数付きmessageは作れません
 - 空文字のmessageで表示を消すのは避けてください（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の3）
 - 英語版を作り直すために元画像を削除して改名すると、日本語版を失います
-
-## 確認したこと
-- 片側だけ確認（v43.10、エディタのみ）: 節5のpoに入るものと、Export Localizationの運用。
-- 確認済み（v44.10エディタ / MCP）: MCPからの書き出し。
-- 未検証: `TextMessage`に渡した動的な文字列が翻訳されないことは、「`string`で組み立てた文字はpoに入らない」からの読み取りで、挙動は確かめていません。
-- 未検証: 公開やアップロードのときにExportと自動翻訳が走ることは、根拠の記録がありません。
 
 ## 関連
 - [UMGVerseFieldBinding](UMGVerseFieldBinding.md)

@@ -1,7 +1,7 @@
 # fort_hud_controller.ShowElements
 
 > 要約: 指定したHUD要素を全プレイヤーに表示する。プレイヤー別のルールが優先されるため、`ForPlayer` 関数のルールで上書きされることがある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ ShowElements<public>(HUDElements:[]hud_element_identifier):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `HideElements → ShowElements → ResetElementVisibility → ForPlayer の 3 つ（建築メニューと撃破数）` → `no error`
+- v44.00: `HideElements → ShowElements → ResetElementVisibility → ForPlayer の 3 つ（建築メニューと撃破数）` → `no error`
 
 ## 例
 ```verse

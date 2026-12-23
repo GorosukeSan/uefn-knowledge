@@ -1,7 +1,7 @@
 # predicts（クライアント側の予測実行）
 
 > 要約: 押してから反応が返るまでの遅れが気になる、というときに使える予測実行の`<predicts>`と、書ける場所の制限を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -63,9 +63,6 @@ overrideで`<predicts>`を足すことはできますが、外すとV3532やV352
 `<predicts>`だけの関数はno_rollbackです。`if`から呼びたい自作の関数には、`<transacts>`も付けてあげましょう。
 
 digest v44.10では167か所にあり、Print、Floorなどの数学関数、transformの読み書きが含まれます。
-
-## 確認したこと
-- UEFNの編集セッションで確認: 予測コードが1回の入力で何度も実行されること。
 
 ## 関連
 - [effects](effects.md) / [transacts](transacts.md)

@@ -1,7 +1,7 @@
 # npc_actions_component.GetCurrentDestination
 
 > 要約: キャラクターの現在の目的地を`vector3`で返す。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

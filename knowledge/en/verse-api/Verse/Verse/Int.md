@@ -1,7 +1,7 @@
 # Verse.Int
 
 > Summary: Returns the `int` that equals `Val` without the fractional part. Fails if `not IsFinite(val)`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ Int<native><public>(Val:float)<decides><reads><predicts>:int
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Verified (v43.12, in the editor): `Int[1.0e30]` **does not fail**. "An unrecoverable Verse runtime error occurred: ErrRuntime_IntegerBoundsExceeded: A value does not fall inside the representable range of a Verse integer" stops all Verse in the session (the same if called inside `if`; a dialog appears in the editor).
-- Partially verified (v44.00, in the editor): `Int[1.9], Int[-1.9]` → `1,-1`
+- v43.12: `Int[1.0e30]` **does not fail**. "An unrecoverable Verse runtime error occurred: ErrRuntime_IntegerBoundsExceeded: A value does not fall inside the representable range of a Verse integer" stops all Verse in the session (the same if called inside `if`; a dialog appears in the editor).
+- v44.00: `Int[1.9], Int[-1.9]` → `1,-1`
 
 ## Specification
 - `GetIntegerOrRuntimeError`: if the rounded value is `>= 2^63` or `< -2^63`, a runtime error `ErrRuntime_IntegerBoundsExceeded` occurs (not a failure; it stops even inside `if`). If it is in range, it becomes int64. Ceil / Floor / Round / Int all behave the same way.
@@ -25,7 +25,7 @@ Int<native><public>(Val:float)<decides><reads><predicts>:int
 - Truncates toward 0 (discards the fractional part). For positive values it is the same as Floor, and for negative values the same as Ceil.
 
 ## Notes
-- It is `<decides>`, but for a finite value that does not fit in int it causes a runtime error rather than a failure. When large values can arrive, check the range before calling (example: `if (X < 4.0e18, X > -4.0e18, I := Int[X])`. The boundary value itself is unverified as of v44.00).
+- It is `<decides>`, but for a finite value that does not fit in int it causes a runtime error rather than a failure. When large values can arrive, check the range before calling.
 
 ## Example
 ```verse

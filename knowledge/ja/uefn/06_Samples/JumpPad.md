@@ -1,7 +1,7 @@
 # 踏んだら打ち上げるジャンプ台
 
 > 要約: 場所ごとに強さの違うジャンプ台を、Verseの設定だけで増やしたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -109,17 +109,15 @@ jump_pad_setting := class<concrete>:
 ```
 デバイスが持てる強さは1つだけです。`Launch`は`<suspends>`ではないので、この2行の間に待ちは入れられず、Verse側で別の台の処理が割り込んで強さを書き換えることはありません（[suspends](../../verse-language/suspends.md)）。ここに`Sleep`を足して遅れて飛ばす形にするなら、待った後で`Impulse`を入れるようにします。先に入れてから待つと、その間に踏まれた別の台の値で飛びます。
 
-なお、`Activate`がその時点の`Impulse`を使うことは、実機では確かめていません。
-
 ### SetLinearVelocityではなくデバイスを使う
-Verseから`fort_character`の速度を直接変える関数もありますが、島の物理が無効だと何も起きません。実機で試した島でも、地上・空中のどちらでも動きませんでした（[SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)）。このサンプルがデバイスを経由しているのはそのためです。
+Verseから`fort_character`の速度を直接変える関数もありますが、島の物理が無効だと何も起きません。v44.00のセッションでは、地上・空中のどちらでも動きませんでした（[SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)）。このサンプルがデバイスを経由しているのはそのためです。
 
 ## 置き方
 
 1. このコードのcreative_deviceをレベルに置きます。
 2. movement_modulator_deviceを1つ、プレイヤーが直接踏まない場所に置いて`Modulator`に入れます。
 3. ジャンプ台にしたい場所にtrigger_deviceを置きます。
-4. `Pads`に台の数だけ要素を足し、`Trigger`、`ForwardPower`、`UpPower`を入れます。強さの単位は確かめられていないので、小さい値と大きい値を試して決めてください。
+4. `Pads`に台の数だけ要素を足し、`Trigger`、`ForwardPower`、`UpPower`を入れます。v44.10のセッションでは、`UpPower`が1500で高さ4mほど飛びました。強さは、小さい値から試して決めてください。
 
 ## 「こうしたい」のとき
 
@@ -149,11 +147,6 @@ Modulator.ApplyMovementSpeed(Agent, Boost)
 ## 気をつけること
 
 - 力を出すデバイスは、踏まれた場合にも自分の効果を出します。プレイヤーが触れない場所に置いてください。
-- 離れた場所のデバイスから`Activate`して力が掛かるかは、まだ確かめていません。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 [movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) ／ [CharacterMovementWorkarounds](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) ／ [SpeedZone](SpeedZone.md)

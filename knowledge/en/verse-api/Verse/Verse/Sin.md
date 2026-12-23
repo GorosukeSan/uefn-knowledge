@@ -1,7 +1,7 @@
 # Verse.Sin
 
 > Summary: Returns the sine of `X`, where `X` is interpreted as a value in radians, if `IsFinite[X]`. Returns `NaN` if `not IsFinite[X]`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ Sin<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Sin(π/2)` → `1.000000`
+- v44.00: `Sin(π/2)` → `1.000000`
 
 ## Specification
 - Comment in the declaration: NaN for non-finite input (Inf, NaN).

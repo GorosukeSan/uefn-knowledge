@@ -1,7 +1,7 @@
 # basic_stackable_component.CanMergeInto
 
 > Summary: Succeeds if this entity can be merged into the target entity. Merging an entity with itself will always fail.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanMergeInto<override>(TargetEntity:entity)<decides><reads>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default with default / a partner with a different split_prefab_type / the reverse direction / a partner filled to the limit` → `sameDefault=ok toOtherPrefab=fail otherToA=fail fullTarget=ok`
+- v44.00: `Default with default / a partner with a different split_prefab_type / the reverse direction / a partner filled to the limit` → `sameDefault=ok toOtherPrefab=fail otherToA=fail fullTarget=ok`
 
 ## Specification
 - Between defaults (both `split_prefab_type = entity`) it succeeds; it fails toward one with a different prefab type, and also the reverse direction (UEFN editor record: `sameDefault=ok toOtherPrefab=fail otherToA=fail`).

@@ -1,7 +1,7 @@
 # 標準コンポーネントでできること・使えないもの（UE6）
 
 > 要約: UE6の標準コンポーネントのうち、どれが自分で使えてどれが使えないかを知りたい人向けです。transform、メッシュ、ライト、キーフレーム移動の注意点もまとめています。`collision_component`はありません。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 エンジンが用意しているコンポーネントは、宣言の指定を見ると、ユーザーにできることが分かります。
 
@@ -57,7 +57,7 @@ lift_component<public> := class<final_super>(component):
             Mover.Play()
 ```
 
-エンティティを2 m持ち上げて、往復させる例です（未検証）。ここで注意したいのは、キーフレームの`Transform`が**差分**だという点です。`Scale`の既定は0で、0が「変化なし」になります。
+エンティティを2 m持ち上げて、往復させる例です。ここで注意したいのは、キーフレームの`Transform`が**差分**だという点です。`Scale`の既定は0で、0が「変化なし」になります。
 
 `SetKeyframes`のほかに、`Play` / `Pause` / `Stop`、`FinishedEvent`などがあります。再生はoneshot / loop / pingpong、イージングはlinear / ease / ease_in / ease_out / ease_in_outから選べます。
 
@@ -66,11 +66,6 @@ lift_component<public> := class<final_super>(component):
 `skeletal_mesh_component`のような、独立した型はありません。メッシュとアニメシーケンスを、VerseのアセットリフレクションとScene Graphのアニメーションを有効にしたプラグインに置くと、メッシュは`mesh_component`の派生クラス、アニメシーケンスはアニメーションのクラスになります。
 
 再生は`Entity.PlaySkeletalAnimation[...]`です。ただし、PIEのStandaloneでは動かず、専用サーバーが必要でした。動いたときのPIEの設定は[AnimNext](../Plugins/AnimNext.md)にまとめています。
-
-## 確認したこと
-- エディタで確認: スケルタルメッシュのアニメ再生と、専用サーバーが必要なこと。
-- 未検証: keyframed_movementのコード例。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 

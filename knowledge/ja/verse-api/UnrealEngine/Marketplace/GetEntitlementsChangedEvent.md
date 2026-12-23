@@ -1,7 +1,7 @@
 # Marketplace.GetEntitlementsChangedEvent
 
 > 要約: そのプレイヤーの entitlement が変わったときのイベント。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetEntitlementsChangedEvent<native><public>(Player:player, entitlement_type:subt
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetEntitlementsChangedEvent(P, entitlement) を購読して 0.2 秒待つ` → `subscribed ok, eventsWithoutChange=0`
+- v44.00: `GetEntitlementsChangedEvent(P, entitlement) を購読して 0.2 秒待つ` → `subscribed ok, eventsWithoutChange=0`
 
 ## 例
 ```verse

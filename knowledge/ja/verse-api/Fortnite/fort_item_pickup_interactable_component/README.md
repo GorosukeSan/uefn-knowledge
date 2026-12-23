@@ -1,7 +1,7 @@
 # fort_item_pickup_interactable_component
 
 > 要約: エンティティに付けると、インタラクトしたときにエージェントのインベントリへ追加できるようになるコンポーネント。`basic_interactable_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 宣言
 ```verse
@@ -43,4 +43,4 @@ fort_item_pickup_interactable_component<native><public> := class(basic_interacta
 | [GetInteractorInventory](GetInteractorInventory.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `held_item_template の pickup の既定値（Cooldown / InteractableDuration / SuccessLimit）` → `default enabledBeforeScene=f cooldown=none duration=none successLimit=none interacting=0`
+- v44.00: `held_item_template の pickup の既定値（Cooldown / InteractableDuration / SuccessLimit）` → `default enabledBeforeScene=f cooldown=none duration=none successLimit=none interacting=0`

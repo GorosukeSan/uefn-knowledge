@@ -1,7 +1,7 @@
 # dance_mannequin_device
 
 > 要約: ダンスエモートを行うキャラクターのホログラムを投影するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,6 +39,3 @@ dance_mannequin_device<public> := class<concrete><final>(creative_device_base):
 | [ActivatePreset3](ActivatePreset3.md) | Activates the hologram using *Preset 3* options. |
 | [ActivateSkinAndEmoteCapture](ActivateSkinAndEmoteCapture.md) | Activates the hologram using `Agent`'s skin and emotes. |
 | [DeactivateSkinAndEmoteCapture](DeactivateSkinAndEmoteCapture.md) | Deactivates the hologram. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

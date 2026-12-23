@@ -1,7 +1,7 @@
 # suspends
 
 > Summary: `<suspends>` marks a function that can run across time and wait. Call it directly from another `<suspends>` function or start it with `spawn{}`. It cannot be called in a failure context or combined with `<decides>`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

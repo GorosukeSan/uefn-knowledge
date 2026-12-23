@@ -1,7 +1,7 @@
 # entity.GetGlobalTransform
 
 > Summary: Returns the global transform of this entity, in the case the entity does not have a transform_component it will return the transform of the first parent that has a transform. From <predicts> code on a client, a transform that follows an origin other than an entity, itself or through an ancestor, refuses the read: a resimulation never rewinds what such an origin follows.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@
 - Extension function: call `X.GetGlobalTransform(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetGlobalTransform().Translation of entity{}` → `(L=0.000000,U=0.000000,F=0.000000)`
-- Verified (v44.00, in the editor; agrees with both a hand calculation of scale → rotation → translation and the composition Local * parent's Global): `Parent with rotation and scale > child: compare the child's Global with the composition Local * parent's Global and a hand calculation (scale → rotation → translation). GetTransform before and after SetOrigin` → `byHand=1 byMul=1 rot=1 scale=2.000000 getTransform vs local=0[{Forward = 0.000000, Left = 114.000000, Up = 1012.000000}/{Forward = 7.000000, Left = 5.000000, Up = 6.000000}] hasOrigin=0`
+- v44.00: `GetGlobalTransform().Translation of entity{}` → `(L=0.000000,U=0.000000,F=0.000000)`
+- v44.00: `Parent with rotation and scale > child: compare the child's Global with the composition Local * parent's Global and a hand calculation (scale → rotation → translation). GetTransform before and after SetOrigin` → `byHand=1 byMul=1 rot=1 scale=2.000000 getTransform vs local=0[{Forward = 0.000000, Left = 114.000000, Up = 1012.000000}/{Forward = 7.000000, Left = 5.000000, Up = 6.000000}] hasOrigin=0`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # quest_participant.OnAbandon
 
 > Summary: Called as this participant abandons `Quest`, before the membership is removed; `Info` is the participation the dropped membership held.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<native><native_callable><protected>(Quest:quest, Info:quest_participan
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Join with Receive=false → Abandon` → `log=[Q.OnJoin(c=1o=1r=0),P.OnJoin(c=1o=1r=0),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=0),Q.OnAbandon(c=1o=1r=0)] coll.quests=1(this=0) coll.participants=0(this=-1)`
+- v44.00: `Join with Receive=false → Abandon` → `log=[Q.OnJoin(c=1o=1r=0),P.OnJoin(c=1o=1r=0),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=0),Q.OnAbandon(c=1o=1r=0)] coll.quests=1(this=0) coll.participants=0(this=-1)`
 
 ## Specification (declarations)
 - `OnAbandon` in the digest: called before the membership is removed (`OnJoin` is after being added). The order in the editor is collection → participant → quest.

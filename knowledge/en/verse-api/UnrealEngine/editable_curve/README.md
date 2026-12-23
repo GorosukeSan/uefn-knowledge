@@ -1,7 +1,7 @@
 # editable_curve
 
 > Summary: editable_curve
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/Curves`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Curves`
 
 ## Declaration
 ```verse

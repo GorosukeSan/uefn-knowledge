@@ -1,7 +1,7 @@
 # array.Insert
 
 > Summary: Makes an `array` by inserting `ElementsToInsert` into `Input` such that the first element of `ElementsToInsert` is at `InsertionIndex`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.Insert(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Insert[1, {7,8}] / Insert[4, {9}] / Insert[5, {9}]` → `mid=[10,7,8,20,30,20] end=[10,20,30,20,9] over=fail`
+- v44.00: `Insert[1, {7,8}] / Insert[4, {9}] / Insert[5, {9}]` → `mid=[10,7,8,20,30,20] end=[10,20,30,20,9] over=fail`
 
 ## Example
 ```verse

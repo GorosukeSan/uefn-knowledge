@@ -1,7 +1,7 @@
 # loop
 
 > Summary: `loop` repeats its body and is left with `break` or `return`. A loop with neither an exit nor a suspending expression is a compile error (V3579).
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Form | Result |
@@ -29,7 +29,7 @@
 - When another `race` arm finishes first, a waiting loop is cancelled.
 
 ## Observed behaviour
-- When a `race` arm that is a loop with `defer` loses, the defer of the cancelled iteration runs in addition to the per-iteration ones (Partially verified, v44.00).
+- When a `race` arm that is a loop with `defer` loses, the defer of the cancelled iteration runs in addition to the per-iteration ones (v44.00).
 
 ## Samples
 (type-checked, v44.00)

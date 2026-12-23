@@ -1,7 +1,7 @@
 # Keep how far a player got until next time
 
 > Summary: For remembering things like "reached stage 3 last time" after the player leaves the island.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A normal variable is gone when the session ends. Progress has to go into a persistent weak_map, and touching it for a player who has left causes a runtime error.
@@ -156,8 +156,6 @@ Keep an array of spawn points in stage order and move the player to index `LoadB
 ## Anti-patterns
 - Removing, renaming or retyping saved fields after publishing. See [PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md).
 - Adding one weak_map per value. The number of persistent maps is limited per project; put the values into one class. See [WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md).
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN, persistence across sessions and the fragments are unverified.
 
 ## Related
 - [Reading and writing save data](../01_VerseLanguage/SaveDataPatterns.md)

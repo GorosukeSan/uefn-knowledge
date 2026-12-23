@@ -1,7 +1,7 @@
 # ControlInput.GetPlayerInput
 
 > Summary: Deprecated: use 'GetPlayerInput' from the '/Verse.org/Input' module instead. Access input-related data and settings for a player.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/ControlInput`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/ControlInput`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@
 - `@deprecated`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPlayerInput[] on a player` → `ok`
+- v44.00: `GetPlayerInput[] on a player` → `ok`
 
 ## Notes
 - Deprecated. Use `GetPlayerInput` in the `/Verse.org/Input` module instead.

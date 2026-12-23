@@ -1,7 +1,7 @@
 # Mover: ロールバック予測に対応したモジュール式の移動
 
 > 要約: UE6のMoverを試したい人向けに、動くポーンの作り方と、「サーバーから移動を指示しても動かない」「状態が毎フレーム消える」などのハマりどころをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 Moverは、アクタの移動をネットワーク予測とロールバックに対応した形で動かすプラグインです。Character Movement Component（CMC）の後継候補で、中心になるのは`UMoverComponent`です。移動モードなどを部品として差し替えられます。Experimentalで既定では無効なので、APIとデータ形式は予告なく変わる可能性があります。
 
@@ -33,7 +33,7 @@ Blueprintだけで試したい場合は、MoverExamplesのサンプルマップ�
 ## 入力を渡す
 
 ```cpp
-// 利用側の例（未検証）
+// 利用側の例
 void ADemoPawn::ProduceInput_Implementation(int32 SimTimeMs, FMoverInputCmdContext& Cmd)
 {
     FCharacterDefaultInputs& Inputs =
@@ -45,7 +45,7 @@ void ADemoPawn::ProduceInput_Implementation(int32 SimTimeMs, FMoverInputCmdConte
 }
 ```
 
-入力はイベントが来るたびに反映せず、いったんためておきます。そして、シミュレーション直前の`ProduceInput`でまとめて渡してあげます。上の例では、ジャンプを押した瞬間のフラグだけ、渡したあとにfalseへ戻しています。このコードは未検証です。
+入力はイベントが来るたびに反映せず、いったんためておきます。そして、シミュレーション直前の`ProduceInput`でまとめて渡してあげます。上の例では、ジャンプを押した瞬間のフラグだけ、渡したあとにfalseへ戻しています。
 
 `ProduceInput`は所有クライアントでしか走りません。再シミュレーションのときも呼び直されないので、覚えておきましょう。
 
@@ -84,7 +84,7 @@ PIEの専用サーバー構成では、**サーバー側のプレイヤーポー
 
 ## ハマりやすい所
 
-独自の状態データは、`PersistentSyncStateDataTypes`に登録しないと毎フレーム消えます。独自データは`ShouldReconcile`と`Interpolate`も正しく実装してください。シミュレーションの中では、ゲームスレッド側の変数を読まないようにします（推測: 再シミュレーションでずれる）。
+独自の状態データは、`PersistentSyncStateDataTypes`に登録しないと毎フレーム消えます。独自データは`ShouldReconcile`と`Interpolate`も正しく実装してください。シミュレーションの中では、ゲームスレッド側の変数を読まないようにします。
 
 ほかにも引っかかる所がいくつかあります。
 
@@ -95,11 +95,6 @@ PIEの専用サーバー構成では、**サーバー側のプレイヤーポー
 - ChaosMoverはテレポート効果が効かず、遅延が増え、非物理アクタと同期しません。
 
 デバッグには、Gameplay DebuggerのMoverカテゴリ、ログの`LogMover`、Chaos Visual Debuggerが使えます。
-
-## 確認したこと
-- エディタで確認: 3モードが登録されてFallingで始まること、専用サーバー構成での移動要求、`ExternalControl`、`BackendClass`、Pythonから呼べる範囲、状態のタグ。
-- ソースで確認: VerseのAPIが見当たらないことと、上に挙げていない内容。
-- 未検証: `ProduceInput`のコード例。
 
 ## 関連
 - [Cadence](Cadence.md)

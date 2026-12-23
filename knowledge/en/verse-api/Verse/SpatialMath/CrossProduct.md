@@ -1,7 +1,7 @@
 # SpatialMath.CrossProduct
 
 > Summary: Returns the right-handed cross product of `V1` and `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -25,10 +25,10 @@ CrossProduct<public>(V1:vector3, V2:vector3)<reads><predicts>:vector3 = external
 | Up × Forward | +Left | −Left |
 - Relation to coordinates: the vector3 of `/Verse.org` is UE's world (X forward, Y right, Z up) with Y flipped to become Left. The cross product in UE's `FVector` gives X×Y=Z, that is, Forward×Right=Up, and rewritten with Left it is Forward×Left=−Up. Therefore **the one that gives the same direction as UE (the /UnrealEngine.com version `CrossProduct`) is `CrossProductLeftHanded`**. This is derived from the formula (the determinant of `diag(1,-1,1)` is −1); the two have not been compared side by side in the editor.
 - Parallel or identical vectors give (0,0,0). It does not check for the zero vector (it does not fail).
-- **Partially verified** (UEFN, in the editor): Forward×Left is +Up with `CrossProduct` and −Up with `CrossProductLeftHanded`.
+- Forward×Left is +Up with `CrossProduct` and −Up with `CrossProductLeftHanded`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Forward × Left with two functions` → `cross={Forward = 0.000000, Left = 0.000000, Up = 1.000000} leftHanded={Forward = 0.000000, Left = 0.000000, Up = -1.000000}`
+- v44.00: `Forward × Left with two functions` → `cross={Forward = 0.000000, Left = 0.000000, Up = 1.000000} leftHanded={Forward = 0.000000, Left = 0.000000, Up = -1.000000}`
 
 ## Notes
 - When porting from UE (X/Y/Z) code, the one with the same orientation as UE's `CrossProduct` is [CrossProductLeftHanded](CrossProductLeftHanded.md). Replacing it directly with `CrossProduct` reverses the normal direction.

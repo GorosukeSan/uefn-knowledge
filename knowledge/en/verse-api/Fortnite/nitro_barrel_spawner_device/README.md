@@ -1,7 +1,7 @@
 # nitro_barrel_spawner_device
 
 > Summary: Used to create an environmental prop that applies Nitro to those around it when it is destroyed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -63,6 +63,3 @@ nitro_barrel_spawner_device<public> := class<concrete><final>(creative_device_ba
 | [IsRespawnAllowed](IsRespawnAllowed.md) | Succeeds if the barrel has respawn allowed. |
 | [SetRespawnDelay](SetRespawnDelay.md) | Sets the delay time to respawn the barrel, clamped between `0.0` and `1000.0` seconds.This will override the delay timer |
 | [GetRespawnDelay](GetRespawnDelay.md) | Returns the delay between exploding and respawning (if allowed), in seconds. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

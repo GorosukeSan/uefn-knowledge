@@ -1,7 +1,7 @@
 # skilled_interaction_device
 
 > Summary: Used to create a minigame which expects specific input timing from the player. Visuals may vary, but always feature a scrubber that moves from 0.0 to 1.0. Good and perfect zones are defined on the device, describing at what point the player must provide input to succeed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -224,6 +224,3 @@ skilled_interaction_device<public> := class<concrete><final>(creative_device_bas
 | [Enable](Enable.md) | Enable this device. |
 | [Disable](Disable.md) | Disable this device. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

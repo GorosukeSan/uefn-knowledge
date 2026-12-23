@@ -1,7 +1,7 @@
 # animation_controller.Pause
 
 > 要約: 再生中のアニメーションを一時停止する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Pause<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、GetState が Paused と、小道具の高さが止まったこと）: `2 秒で上 400cm → 0.5 秒で Pause → 0.5 秒待つ（止まっているか）→ Play で再開 → 0.5 秒で Stop → 位置（最初に戻るか）` → `pause=Paused up=100.175631 later=100.175631 | resume=Playing up=200.352597 | stop=Stopped up=200.352597`
+- v44.00: `2 秒で上 400cm → 0.5 秒で Pause → 0.5 秒待つ（止まっているか）→ Play で再開 → 0.5 秒で Stop → 位置（最初に戻るか）` → `pause=Paused up=100.175631 later=100.175631 | resume=Playing up=200.352597 | stop=Stopped up=200.352597`
 
 ## 例
 ```verse

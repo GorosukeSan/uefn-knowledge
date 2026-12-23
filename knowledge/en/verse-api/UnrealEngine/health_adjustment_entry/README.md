@@ -1,7 +1,7 @@
 # health_adjustment_entry
 
 > Summary: The health delta to apply plus categories describing the adjustment.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

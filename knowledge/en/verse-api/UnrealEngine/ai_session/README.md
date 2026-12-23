@@ -1,7 +1,7 @@
 # ai_session
 
 > Summary: Manages AI session state: conversation history, pinned entries, and registered capabilities (tools, signals, listenables). History is automatically compacted by the runtime. Completed goals are summarized into history.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse

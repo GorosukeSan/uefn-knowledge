@@ -1,7 +1,7 @@
 # Return to the last standing spot after falling
 
 > Summary: For putting a player who falls off a platform straight back, without eliminating them.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -147,8 +147,6 @@ For respawning after elimination, use [CheckpointRespawn](CheckpointRespawn.md).
 - The recorded place is the last ground contact, so it can be the very edge of a platform or the top of a moving one. If players fall again right away, return them to a fixed point.
 - Falling momentum can carry over. The short stasis in section 2 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) stops it.
 - `TeleportTo` can fail. The player is tried again at the next check.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [CheckpointRespawn](CheckpointRespawn.md) / [MovingPlatform](MovingPlatform.md)

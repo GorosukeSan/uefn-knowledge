@@ -1,7 +1,7 @@
 # Using the ready-made entities
 
 > Summary: For when you want to spawn items, weapons or NPCs from Verse but do not know how, or you search under a simulation entity and never find a player.
-> Applies to: UEFN v44.10 | Confidence: Verified (the simulation entity tiers). The other tables were checked once. The sample code is type-checked only and was not run in UEFN in this form
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 There is more than one simulation entity, and where you start decides what you can find. UEFN also ships entity types for weapons, projectiles and NPCs that you can create with `{}`.
@@ -53,6 +53,8 @@ A player has a few levels of inventory entities underneath. Which one accepts an
 3. If the pistols are handed out too early, raise StartDelaySeconds.
 
 ### There are three tiers of simulation entity
+
+These are the results in a v44.10 session with one player.
 ```
 SimulationEntity (top)
 ├ player (agent) ... participants
@@ -136,23 +138,16 @@ guard_walk_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 ```
 
-Set the place of a `guard_template` with `SetLocalTransform` before adding it. Calling `SetGlobalTransform` right after adding it had no effect and the guard appeared near the origin. Goal is an offset in centimeters from the spawn place.
+Set the place of a `guard_template` with `SetLocalTransform` before adding it. Calling `SetGlobalTransform` right after adding it has no effect, and the guard appears near the origin. Goal is an offset in centimeters from the spawn place.
 
 The NPC templates are `@experimental`, so an island that uses them cannot be published as of v44.10.
 
 #### Read the weapon stats
-Damage, FireRate and similar values of the weapon templates are readable as Verse `var`s. Whether writing them has any effect has not been checked.
-
-### What was confirmed
-- Verified (v44.10, two ways): the three tiers of simulation entity.
-- Checked once (one player): contents of placed objects and templates, adding `pistol_template` to a player's inventory, spawning a guard and making it walk.
-- Type-checked (v44.10): the sample code.
-- Unverified: the samples as assembled here, whether tiers are rebuilt between rounds, two or more players.
+Damage, FireRate and similar values of the weapon templates are readable as Verse `var`s.
 
 ## Anti-patterns
 - Looking for players under the simulation entity taken from a device. Components and child entities do not attach to a player entity either (tags do); see [PlayerEntity](PlayerEntity.md).
 - Moving an NPC immediately after adding it. Its body is ready a little later.
-- Relying on NPC health and elimination, actually firing the weapons, or launching projectiles: these have not been checked.
 
 ## Related
 - [PlayerEntity](PlayerEntity.md)

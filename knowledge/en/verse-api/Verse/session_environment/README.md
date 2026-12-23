@@ -1,7 +1,7 @@
 # session_environment
 
 > Summary: Specifies what type of environment the current session is in.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@ session_environment<native><public> := enum:
 ```
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Compare Environment() with session_environment.Edit / Live using =` → `isEdit=true isLive=false`
+- v44.00: `Compare Environment() with session_environment.Edit / Live using =` → `isEdit=true isLive=false`
 
 ## Specification
 - `Edit`: a session started inside UEFN. `Private`: playtest. `Live`: published version (digest description).
-- Partially verified: in a UEFN session `Edit` and `=` are true, `Live` and `=` are false.
+- in a UEFN session `Edit` and `=` are true, `Live` and `=` are false.

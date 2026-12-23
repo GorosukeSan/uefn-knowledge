@@ -1,7 +1,7 @@
 # entity.GetVoiceChannels
 
 > 要約: entity に付いたボイスチャンネルの一覧。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@
 - 拡張関数: `entity` の値に対して `X.GetVoiceChannels(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーとシミュレーション entity のボイス・テキストチャンネル数` → `voice=1 text=0 sim=1`
+- v44.00: `プレイヤーとシミュレーション entity のボイス・テキストチャンネル数` → `voice=1 text=0 sim=1`
 
 ## 仕様
 - UEFN 実機の記録: プレイヤーとシミュレーション entity のどちらで呼んでも同じ件数になる（`voice=1 sim=1`）。シミュレーション単位で、プレイヤーの entity で呼んでも同じシミュレーションを見る。

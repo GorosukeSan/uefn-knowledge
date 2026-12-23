@@ -1,7 +1,7 @@
 # agent_group
 
 > 要約: 共通の所有元を持つエージェントの集合を表すクラス。`agent_group_interface` を継承し、メンバーとその情報を保持する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/AgentGroup`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # Plugin-style extension with a root component plus descendant Actions / public events
 
 > Summary: Put one "root" (a schedule, an interaction, a reward hub, an intake for happenings) in place, and leave the work to descendant Action components or to plugins that subscribe to other Managers' public events. You can add effects, rewards and missions without modifying existing features.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Adding a call to every feature each time for rewards, analytics, missions and effects increases coupling between features.
@@ -60,7 +60,7 @@ reward_root_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-The root only forwards "succeeded" and does not know what happens next. To add an effect, create a child entity and give it a subclass of `reward_action_base`. It is type-checked only and has not been run in UEFN.
+The root only forwards "succeeded" and does not know what happens next. To add an effect, create a child entity and give it a subclass of `reward_action_base`.
 
 ### 3. A single intake for happenings (a hub)
 - A feature only reports "what happened" to the intake with a `<castable>` key (step 2 of [EditableDesign](EditableDesign.md)).

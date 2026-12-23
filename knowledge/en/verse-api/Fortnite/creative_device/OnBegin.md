@@ -1,7 +1,7 @@
 # creative_device.OnBegin
 
 > Summary: Override to add custom logic when the game experience begins.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ OnBegin<native_callable><public>()<suspends>:void = external {}
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetSimulationEntity[]` succeeded inside OnBegin (after `Sleep(2.0)`) and was the same value as taken again in later cases (`sameAsCached=1`). All cases in this test are called from OnBegin
+- v44.00: `GetSimulationEntity[]` succeeded inside OnBegin (after `Sleep(2.0)`) and was the same value as taken again in later cases (`sameAsCached=1`). All cases in this test are called from OnBegin
 <!-- CHK:BEGIN -->
 
 ## Example

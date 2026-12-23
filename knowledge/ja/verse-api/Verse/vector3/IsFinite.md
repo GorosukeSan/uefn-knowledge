@@ -1,7 +1,7 @@
 # vector3.IsFinite
 
 > 要約: Returns `V` if all components are finite. Fails if any of the components are not finite.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@
 - 効果は `<computes><decides>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0,1,0) と (0,1,0)/0` → `ok fail`
+- v44.00: `(0,1,0) と (0,1,0)/0` → `ok fail`
 
 ## 注意点
 - NaN は `=` で自分と一致してしまうので、NaN の検出にはこちらを使う。

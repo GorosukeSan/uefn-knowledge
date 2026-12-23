@@ -1,7 +1,7 @@
 # agent_quest_participant
 
 > Summary: A quest participant backed by an agent.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # basic_stackable_component
 
 > 要約: `stackable_component` を継承するスタック可能コンポーネントの基本実装。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

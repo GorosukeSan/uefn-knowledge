@@ -1,7 +1,7 @@
 # health_adjustment_event
 
 > Summary: Adjustments are scene events: senders build them and deliver with entity.SendUp; receivers (health_component) process them in OnReceive. Modifiers is the event LAYER stack, supplied by the sender (gather from participants however your game sees fit) before the event is sent.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

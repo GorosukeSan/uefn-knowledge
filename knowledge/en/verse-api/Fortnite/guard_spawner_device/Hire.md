@@ -1,7 +1,7 @@
 # guard_spawner_device.Hire
 
 > Summary: Hires guards to `Instigator`'s team.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Hire<public>(Instigator:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Spawn → SetGuardsHireable → subscribe to HiredEvent and Hire(P)` → `hiredEvents=1 agents=1`
+- v44.00: `Spawn → SetGuardsHireable → subscribe to HiredEvent and Hire(P)` → `hiredEvents=1 agents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

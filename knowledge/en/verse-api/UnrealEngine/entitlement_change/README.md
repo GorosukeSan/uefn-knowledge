@@ -1,7 +1,7 @@
 # entitlement_change
 
 > Summary: Entitlements that have changed in quantity. This will also include entitlement changes triggered by moderation, refunds and other commerce operations.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse

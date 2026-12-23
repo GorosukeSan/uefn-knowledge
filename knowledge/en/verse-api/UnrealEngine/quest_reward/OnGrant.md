@@ -1,7 +1,7 @@
 # quest_reward.OnGrant
 
 > Summary: Delivers this reward over `Memberships`, the ones `CanReceive` accepted.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnGrant<native_callable><protected>(Memberships:[](/Verse.org:)Progression.quest
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Grant to one player → count of OnGrant and GrantEvent` → `calls=1 granted=1 event=1`
+- v44.00: `Grant to one player → count of OnGrant and GrantEvent` → `calls=1 granted=1 event=1`
 
 ## Example
 ```verse

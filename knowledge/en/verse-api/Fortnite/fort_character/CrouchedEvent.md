@@ -1,7 +1,7 @@
 # fort_character.CrouchedEvent
 
 > Summary: Signaled when this `fort_character` changes crouch state. Sends `tuple` payload: - 0: the `fort_character` that changed crouch states. - 1: `true` if the character is crouching. `false` if the character is not crouching.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ CrouchedEvent<public>():listenable(tuple(fort_character, logic))
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to CrouchedEvent for 1 second (no input, dropped from 20m up)` → `events=0`
+- v44.00: `Subscribe to CrouchedEvent for 1 second (no input, dropped from 20m up)` → `events=0`
 <!-- CHK:BEGIN -->
 
 ## Example

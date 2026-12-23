@@ -1,7 +1,7 @@
 # creative_prop.GetMass
 
 > Summary: Returns a ‘creative_prop’s mass in kilograms.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetMass<native><public>()<reads>:float
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Default of GetDynamic and GetMass → TeleportTo 2m up → SetDynamic(true) → GetDynamic and the height fallen in 1 second` → `valid=1 dynamic0=0 mass=38.841908 set->dynamic=0 fell=0.000000`
+- v44.00: `Default of GetDynamic and GetMass → TeleportTo 2m up → SetDynamic(true) → GetDynamic and the height fallen in 1 second` → `valid=1 dynamic0=0 mass=38.841908 set->dynamic=0 fell=0.000000`
 
 ## Example
 ```verse

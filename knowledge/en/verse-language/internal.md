@@ -1,7 +1,7 @@
 # internal
 
 > Summary: `<internal>` limits a definition to its module and child modules. It is the default when no access specifier is written.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,7 +25,7 @@ token<public> := class<internal>:      # the type is visible but cannot be creat
 | Type aliases | Only `<public>` or `<internal>` |
 
 - A `<private>` field without default in a `class<internal>` is V3593.
-- The error number for using it from another module may differ between versions (`Unverified`; [access specifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md)).
+- For the other specifiers see [access specifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md).
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # reboot_van_device
 
 > 要約: 倒された味方をゲームに復帰させるリブートバンのデバイス。再充電完了（`RechargeCompleteEvent`）、リブート（`RebootEvent`）、カード購入のイベントや、再充電時間・進行減衰などの設定を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -70,6 +70,3 @@ reboot_van_device<public> := class<concrete><final>(creative_device_base, reboot
 | [EnableReboot](EnableReboot.md) | Enable the device. |
 | [DisableReboot](DisableReboot.md) | Disable the device. |
 | [IsEnabledReboot](IsEnabledReboot.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

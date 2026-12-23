@@ -1,7 +1,7 @@
 # pinball_bumper_device
 
 > Summary: A triggered bumper that can knock players back, damage them, and award points.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -32,6 +32,3 @@ pinball_bumper_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Activates this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

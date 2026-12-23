@@ -1,7 +1,7 @@
 # light_component.IsEnabled
 
 > 要約: ライトが有効なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@ IsEnabled<native><override>()<transacts><decides>:void
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `sphere_light_component の 既定 → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
-- 片側だけ確認（v44.00 実機）: `entity に付けていない sphere_light_component で IsEnabled / Disable` → `notInScene default=off afterDisable=off`
+- v44.00: `sphere_light_component の 既定 → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
+- v44.00: `entity に付けていない sphere_light_component で IsEnabled / Disable` → `notInScene default=off afterDisable=off`
 
 ## 例
 ```verse

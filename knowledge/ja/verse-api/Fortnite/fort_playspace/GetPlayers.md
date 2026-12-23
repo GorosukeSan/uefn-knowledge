@@ -1,7 +1,7 @@
 # fort_playspace.GetPlayers
 
 > 要約: 島にいるプレイヤーの一覧（GetParticipants は AI などの参加者も含む）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Playspaces`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Playspaces`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetPlayers<public>()<transacts>:[]player
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `GetPlayers / GetParticipants の数` → `players=1 participants=1`
+- v43.12: `GetPlayers / GetParticipants の数` → `players=1 participants=1`
 
 ## 例
 ```verse

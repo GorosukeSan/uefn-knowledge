@@ -1,7 +1,7 @@
 # rush
 
 > Summary: `rush` starts two or more async expressions concurrently and continues with the value of the first to finish. The other arms keep running, but stop when the current task ends or is cancelled.
-> Applies to: UEFN v44.00 | Confidence: Verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Form | Result |
@@ -14,7 +14,7 @@
 
 ## Rules
 - The result type is the common type of the arms (only [sync](sync.md) gives a tuple).
-- The value comes from the first arm to finish; on the same tick, the one written first (Partially verified).
+- The value comes from the first arm to finish. In a Verse runtime outside UEFN, when arms finished on the same tick the one written first was returned.
 - Every arm is always started, even when the first finishes without waiting.
 - The remaining arms run to the end alongside the statements after rush, and their defers run normally.
 - The remaining arms are children of the current task.
@@ -23,7 +23,7 @@
   - Inside a spawned task they are cancelled when that task ends.
 
 ## Observed behaviour
-A UEFN live session (v44.00, VerseVM) matched the standalone runtime (Verified).
+The following hold in a UEFN live session (v44.00, VerseVM).
 - The remaining arms run while the current task continues.
 - When a spawned task ends right after rush, the remaining arm stops.
 

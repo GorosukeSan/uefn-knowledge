@@ -1,7 +1,7 @@
 # timer_device.Start
 
 > Summary: Starts the timer for `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Start<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Start with 10 seconds → after 1 second → Pause and after 0.5 seconds → Reset` → `after1s=8.998239 pausedAfter0.5s=8.998239 afterReset=30.000000`
+- v43.12: `Start with 10 seconds → after 1 second → Pause and after 0.5 seconds → Reset` → `after1s=8.998239 pausedAfter0.5s=8.998239 afterReset=30.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

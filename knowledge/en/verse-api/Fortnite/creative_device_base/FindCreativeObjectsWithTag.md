@@ -1,7 +1,7 @@
 # creative_device_base.FindCreativeObjectsWithTag
 
 > Summary: Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find anything if called on a default constructed object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -22,7 +22,7 @@
 - `@deprecated {Message := "Use the overload that takes a tag type instead of a tag instance."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag / ContainsAllTags / FindCreativeObjectsWithTag → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0` (a call written as `FindCreativeObjectsWithTag(...)` inside a creative_device; which declaration it resolved to is not verified)
+- v44.00: `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag / ContainsAllTags / FindCreativeObjectsWithTag → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0` (a call written as `FindCreativeObjectsWithTag(...)` inside a creative_device)
 
 ## Notes
 - The overload that takes a tag instance is deprecated

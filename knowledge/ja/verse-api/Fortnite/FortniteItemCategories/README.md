@@ -1,7 +1,7 @@
 # FortniteItemCategories（モジュール直下の関数・値）
 
 > 要約: `FortniteItemCategories` モジュール。`WorldItem`・`Currency`・`Trap`・`Ammo`・`Resource`・`WeaponMelee`・`WeaponRanged` などのアイテム分類を値として持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Itemization/FortniteItemCategories`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization/FortniteItemCategories`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

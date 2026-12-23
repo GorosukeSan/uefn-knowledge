@@ -1,7 +1,7 @@
 # timeline_element
 
 > 要約: タイムラインに追加できる要素の抽象クラス（`cancelable` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Timeline`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言
 ```verse

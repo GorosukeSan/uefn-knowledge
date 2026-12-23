@@ -1,7 +1,7 @@
 # reboot_van_interface
 
 > 要約: リブートバンが備えるイベントや設定をまとめたインターフェース。`reboot_van_device` などが実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

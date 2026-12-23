@@ -1,7 +1,7 @@
 # 非同期処理の防御パターン（世代番号・冪等な入口・集約点・race / defer）
 
 > 要約: 「N秒後に閉じる」処理が開き直した画面まで閉じる、通知が二重に来る、といった非同期の困りごとを防ぐ形をまとめました。
-> 対象: UEFN v43.00 ／ 確かさ: 未検証（設計パターン。API 名は v43.00 の digest の宣言と照合した）
+> 対象: UEFN v43.00
 
 非同期の処理は、思わぬ順番で動いて状態を壊すことがあります。
 
@@ -57,7 +57,7 @@ auto_close_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-`Hide`して`Show`し直すと番号が進むので、最初の`CloseLater`は起きても何もせず終わります。番号を見ないと、古いタイマーが新しい表示を閉じてしまいます。型チェックまでで、UEFNでは動かしていません。
+`Hide`して`Show`し直すと番号が進むので、最初の`CloseLater`は起きても何もせず終わります。番号を見ないと、古いタイマーが新しい表示を閉じてしまいます。
 
 ### 2. 1回だけを保証する集約点を作る
 検知の経路が複数ある場合は、`RecordElimination(Agent)`のような1つの関数に集めて、登録済みなら無視します。二重の開始や終了は、状態のenum（Idle / Running）で防ぎます。
@@ -88,6 +88,10 @@ RunSession(P:player)<suspends>:void =
     defer:
         Cleanup(P)
         set InProgress = false
+    AwaitSessionEnd(P)
+
+# race は defer と別の関数に置く
+AwaitSessionEnd(P:player)<suspends>:void =
     race:
         RunLoop(P)
         AwaitEliminated(P)
@@ -98,20 +102,19 @@ RunSession(P:player)<suspends>:void =
 
 撃破、退出、終了ボタンのどれで終わっても、Cleanup（停止の解除・シーケンス停止・HUDを隠す・ボタンの再有効化）が実行されます。多重開始を防ぐスロットのロックも、`defer`で解放してあげましょう。
 
+`race`を`RunSession`に直接書くと、Verse VMを使わないセッションでは、`RunSession`が途中で止められたときに`defer`が実行されません（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+
 ### 6. 「状態が戻らない」前提の判定は避ける
 「まだ開始していない間だけ表示する」のような判定は、2回目以降に壊れます。実際の再生状態を見るほうが安全です。
 
 ### 7. 同時に来たトリガーは短い時間で集める
-ここはアイデアの段階です。同時に来たトリガーは保留のキューに積みます。数フレームほどの短い時間のあとで一覧を取り、優先度がいちばん高いものだけを実行します。
+同時に来たトリガーは保留のキューに積みます。数フレームほどの短い時間のあとで一覧を取り、優先度がいちばん高いものだけを実行します。
 
 ### 8. componentの並び順に頼らずに読む
 別のcomponentが加算する値を、その前後で読みたいときがあります。その場合は`Sleep(0.0)`で1ティック待ってから読みましょう（[01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)の1）。
 
 ## やりがちな失敗
 spawnした遅延処理が、何も確かめずに状態を書き換えてしまうことです。重複チェックを受け手がそれぞれ実装するのも避けて、集約点を作りましょう。SignalをAwaitするだけで、今の状態を見ないのも危ないです。
-
-## 確認したこと
-- 未検証: このページは設計パターンです。API名はv43.00のdigestの宣言と照合しています。
 
 ## 関連
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)

@@ -1,7 +1,7 @@
 # shooting_range_target_device
 
 > 要約: `agent` が撃って様々なイベントを起こせる、カスタマイズ可能な単体のポップアップターゲットのデバイス。ブルズアイヒットやノックダウン、出入りのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -71,6 +71,3 @@ shooting_range_target_device<public> := class<concrete><final>(creative_device_b
 | [HopDown](HopDown.md) | Moves an active (standing upright) target down slightly, in an effort to make it harder to hit. |
 | [PopUp](PopUp.md) | Causes a target to transition from lying flat (inactive) to standing upright (active). |
 | [PopDown](PopDown.md) | Causes a target to transition from standing upright (active) to lying flat (inactive). |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

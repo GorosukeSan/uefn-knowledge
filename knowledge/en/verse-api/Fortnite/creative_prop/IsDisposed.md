@@ -1,7 +1,7 @@
 # creative_prop.IsDisposed
 
 > Summary: Succeeds if this object has been disposed of either via `Dispose()` or through an external system.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsDisposed<native><final><public>()<transacts><decides>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; IsValid, IsDisposed and the other getters agree): on a default `creative_prop{}` not placed in the level, `IsDisposed[]` succeeds and `IsValid[]` fails. Calling `Dispose()` leaves the state the same and causes no error
+- v44.00: on a default `creative_prop{}` not placed in the level, `IsDisposed[]` succeeds and `IsValid[]` fails. Calling `Dispose()` leaves the state the same and causes no error
 <!-- CHK:BEGIN -->
 
 ## Example

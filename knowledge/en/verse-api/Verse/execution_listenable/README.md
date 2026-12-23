@@ -1,7 +1,7 @@
 # execution_listenable
 
 > Summary: Users to subscribe to, or await on, a DeltaTime based callback from one of the phases in a component's `TickEvents` object.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # player_spawner_device.Disable
 
 > Summary: Disables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Disable<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Player position → SpawnPlayer(P) → 1 second → position and distance to the device → Disable → Enable` → `before dist=102.987723 after dist=116.122606 sameChar=1`
+- v44.00: `Player position → SpawnPlayer(P) → 1 second → position and distance to the device → Disable → Enable` → `before dist=102.987723 after dist=116.122606 sameChar=1`
 
 ## Example
 ```verse

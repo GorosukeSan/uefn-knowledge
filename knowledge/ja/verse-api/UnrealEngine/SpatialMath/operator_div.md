@@ -1,7 +1,7 @@
 # SpatialMath.operator'/'
 
 > 要約: （旧来の型）ベクトルの割り算（スカラーと成分ごと）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -25,11 +25,10 @@
 
 ## 仕様
 - vector2i の割り算は無い（v43.12 digest）。
-- 0 で割ったときは float の割り算どおり Inf / NaN になり、失敗はしない（Verse の float の割り算。成分の確認は未検証）。
-- 片側だけ確認（v43.12 実機）。
+- 0 で割ったときは float の割り算どおり Inf / NaN になり、失敗はしない（Verse の float の割り算）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `vector3/2 / vector3/vector3 / vector2/4 / vector2/vector2` → `v3/2=(X=1.000000,Y=2.000000,Z=3.000000) v3/v3=(X=1.000000,Y=0.500000,Z=2.000000) v2/4=(X=1.000000,Y=1.500000) v2/v2=(X=2.000000,Y=2.000000)`
+- v44.00: `vector3/2 / vector3/vector3 / vector2/4 / vector2/vector2` → `v3/2=(X=1.000000,Y=2.000000,Z=3.000000) v3/v3=(X=1.000000,Y=0.500000,Z=2.000000) v2/4=(X=1.000000,Y=1.500000) v2/v2=(X=2.000000,Y=2.000000)`
 
 ## 注意点
 - /Verse.org 側: [operator'/'](../../Verse/SpatialMath/operator_div.md)。

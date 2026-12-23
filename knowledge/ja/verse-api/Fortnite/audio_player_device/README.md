@@ -1,7 +1,7 @@
 # audio_player_device
 
 > 要約: デバイスの位置、または登録した `agent` の位置から音声を設定・再生するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -53,6 +53,3 @@ audio_player_device<public> := class<concrete><final>(creative_device_base):
 | [UnregisterAll](UnregisterAll.md) | Removes all previously registered `agent`s as valid targets to play audio from when activated. |
 | [Show](Show.md) | Shows this device in the world. |
 | [Hide](Hide.md) | Hides this device from the world. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

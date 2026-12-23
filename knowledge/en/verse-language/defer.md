@@ -1,7 +1,7 @@
 # defer
 
 > Summary: `defer` schedules an expression to run when the enclosing block is left, whether normally, by `return`, `break` or cancellation; several run last-written first. Waiting, failing and `return` / `break` are not allowed inside.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -28,15 +28,11 @@ defer:
 - They run when their own block is left: inner blocks first, and once per iteration in `loop` / `for` bodies.
 - The `return` value is determined before `defer` runs (changing data in `defer` does not change it).
 - If you `return` before reaching the `defer` line, it was never scheduled and does not run.
-- The `defer` of a side cancelled by losing a `race` runs.
-- A runtime error stops the whole program; whether scheduled `defer`s run then is `Unverified`.
-
-### Sessions without the Verse VM
-In sessions that do not use the Verse VM (BPVM), a function-scope `defer` may not run on cancellation by `race` (`Source-read`; not checked in UEFN). Test it live if cleanup on cancellation relies on `defer`.
+- The `defer` of a side cancelled by losing a `race` runs. In sessions that do not use the Verse VM, it does not run if the side was waiting in a `race`, `sync` or `rush` written in the same function as the `defer` (v44.10). Move that `race` into its own function (section 4 of [DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)).
 
 ## Observed behaviour
-- `Verified` (v44.10): the `return` value is fixed before `defer`; in a `for` it runs each iteration, last written first.
-- `Verified` (v44.00): the `defer` of a losing `race` arm runs, at function or block scope, including two calls deep (Verse VM sessions).
+- v44.10: the `return` value is fixed before `defer`; in a `for` it runs each iteration, last written first.
+- v44.00: the `defer` of a losing `race` arm runs, at function or block scope, including two calls deep (Verse VM sessions).
 
 ## Samples
 (type-checked, v44.10)

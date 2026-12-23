@@ -1,7 +1,7 @@
 # pulse_trigger_device.SetWaveSpeed
 
 > 要約: このパルストリガーが生成するパルスの進む速度（メートル毎秒）を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetWaveSpeed<public>(Speed:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetWaveSpeed(2.0) → GetWaveSpeed、元に戻す` → `before=9.386667 after=2.000000`
+- v44.00: `SetWaveSpeed(2.0) → GetWaveSpeed、元に戻す` → `before=9.386667 after=2.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

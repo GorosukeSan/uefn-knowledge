@@ -1,7 +1,7 @@
 # objective
 
 > Summary: A unit of trackable work with an `Inactive`, `Active` and `Complete` lifecycle. Use it for anything from an objective that simply tracks a number to a complex nested objective made of other objectives. * Eliminate 10 enemies: one counter that completes at its target. * Hold the point for 60 seconds: time accumulated while a condition holds. * Clear the dungeon: nested objectives that complete in sequence or together.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

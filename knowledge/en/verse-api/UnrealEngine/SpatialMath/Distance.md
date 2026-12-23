@@ -1,7 +1,7 @@
 # SpatialMath.Distance
 
 > Summary: Returns the 'distance' between `Rotation1` and `Rotation2`. The result will be between: * `0.0`, representing equivalent rotations and * `1.0` representing rotations which are 180 degrees apart (i.e., the shortest rotation between them is 180 degrees around some axis).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -24,7 +24,7 @@
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Length / LengthXY / DistanceXY / Dot / Cross / MakeUnitVector of (3,4,12), and MakeUnitVector of zero` → `len=13.000000 xy=5.000000 distXY=5.000000 dot=3.000000 cross=(X=0.000000,Y=0.000000,Z=1.000000) unit=(X=0.230769,Y=0.307692,Z=0.923077) zeroUnit=fail`
+- v44.00: `Length / LengthXY / DistanceXY / Dot / Cross / MakeUnitVector of (3,4,12), and MakeUnitVector of zero` → `len=13.000000 xy=5.000000 distXY=5.000000 dot=3.000000 cross=(X=0.000000,Y=0.000000,Z=1.000000) unit=(X=0.230769,Y=0.307692,Z=0.923077) zeroUnit=fail`
 
 ## Notes
 - To compare by angle, use [AngularDistance](AngularDistance.md) (radians).

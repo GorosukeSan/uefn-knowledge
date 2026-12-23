@@ -1,7 +1,7 @@
 # agent_group
 
 > Summary: An agent group is defined as a set of agents that share a common ownership. This class stores agents and specific information about each member via the member_info type provided.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/AgentGroup`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/AgentGroup`
 
 ## Declaration
 ```verse

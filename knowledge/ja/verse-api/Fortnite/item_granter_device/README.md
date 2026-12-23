@@ -1,7 +1,7 @@
 # item_granter_device
 
 > 要約: `agent` にアイテムを付与するデバイス。アイテムは `agent` の位置に落とすか、インベントリに直接追加できる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -108,8 +108,8 @@ item_granter_device<public> := class<concrete><final>(creative_device_base):
 
 ## 挙動のまとめ
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
-- アイテムが無い granter で GrantItem / GrantItemIndex / GrantItemToAll を呼んでも、イベントは 0 回、プレイヤーの持ち物の数も 16 → 16 で変わらない（確認済み（v44.00 実機）: イベントと持ち物の数の 2 方向）。
+- アイテムが無い granter で GrantItem / GrantItemIndex / GrantItemToAll を呼んでも、イベントは 0 回、プレイヤーの持ち物の数も 16 → 16 で変わらない（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの番号・番号ごとの数・既定の数` → `index=0 counts[0..3]=0,0,0,0 defaultCount=0`
-- 片側だけ確認（v44.00 実機）: `DefaultItemCount を 5 / 0 / -3 に set して読む・GetItemGrantCountAtIndex(0)` → `default=0 set5=0 countAt0=0 set0=0 setMinus3=0`
+- v44.00: `置いたままの番号・番号ごとの数・既定の数` → `index=0 counts[0..3]=0,0,0,0 defaultCount=0`
+- v44.00: `DefaultItemCount を 5 / 0 / -3 に set して読む・GetItemGrantCountAtIndex(0)` → `default=0 set5=0 countAt0=0 set0=0 setMinus3=0`

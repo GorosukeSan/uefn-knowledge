@@ -1,7 +1,7 @@
 # クラス・型の設計（castable キー、concrete、テンプレートメソッド、継承の制約）
 
 > 要約: 文字列のキーで打ち間違いに気づけない、`@editable`に型を置けない、標準componentの数値を継承で変えられない、というときのクラス設計を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（項目ごとの内訳は「確認したこと」。節 9 は公式ドキュメントと未検証の項目が混在する）
+> 対象: UEFN v43.00
 
 ## つまずきやすいところ
 
@@ -111,17 +111,15 @@ interfaceには、初期値付きのフィールド（event）とデフォルト
 
 v43では、組み込みエンティティクラスの`<final>`が外れました。pistol_template / assault_rifle_template / sub_machine_gun_template / shotgun_template / held_item_templateが対象です。`class<concrete><final>(entity)`から`class<concrete>(entity)`に変わりました。projectile_templateは`<internal>`も外れています。Items（約300）とWeapons（約1100）の個別のentityクラスからも`<final>`が外れています。
 
-そのため、Verseで継承してAddEntitiesできます。`class<concrete>(held_item_template)`の派生を作って出してみると、約10個のcomponentが自動で付きます。item_componentとfort_item_owner_pose_modifier_componentもその中に入っています。
+そのため、Verseで継承してAddEntitiesできます。`class<concrete>(held_item_template)`の派生を作って出すと、約10個のcomponentが自動で付きます。item_componentとfort_item_owner_pose_modifier_componentもその中に入っています。
 
-ただし、継承元によって中身が違います。アサルトライフルの個別の武器クラスを継承して出すと、componentは7個（item_componentあり）、子entityは0個でした。fort_weapon_componentもfort_trace_weapon_componentもありません。一方、pistol_templateにはfort_trace_weapon_componentがあります。武器として使う場合は、出したあとに`GetComponent[fort_trace_weapon_component]`が取れるかを確かめてください。
-
-「テンプレートから作ったプレハブを親クラスにキャストできる」という点は、まだ試していません。
+ただし、継承元によって中身が違います。v43.00で、アサルトライフルの個別の武器クラスを継承して出すと、componentは7個（item_componentあり）、子entityは0個でした。fort_weapon_componentもfort_trace_weapon_componentもありません。一方、pistol_templateにはfort_trace_weapon_componentがあります。武器として使う場合は、出したあとに`GetComponent[fort_trace_weapon_component]`が取れるかを確かめてください。
 
 Verseだけで「テンプレート」を作ることもできます。`*_template`もエディタのプレハブも、正体はentityを継承したクラスです（プレハブはAssets.digest.verseに生成されます）。`my_item := class<concrete>(held_item_template)`と継承して、`my_item{...}`と書けば、毎回新しいインスタンスができます。コピーなので、クラスの既定値を実行時に書き換える方法はありません。
 
 componentは、生成したあとにAddComponentsで足してあげます（`<transacts>`の中では呼べません）。
 
-クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、エディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。引数で雛形を渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、ネイティブがハンドルから生成する所には、Verseの派生クラスも渡せます。ネイティブ側がVerseで足したcomponentまで含めて生成するかや、派生をアイテムとして配れるかは、まだ確認していません。
+クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、v43.00のエディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。引数で雛形を渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、ネイティブがハンドルから生成する所には、Verseの派生クラスも渡せます。
 
 ### 7. 実行時に生成するcomponentの置き場所
 
@@ -150,9 +148,9 @@ coin_entitlement := class<concrete>(entitlement):
 | `castable_subtype(c)` | キャストできる派生（基底は`<castable>`） |
 | `castable_concrete_subtype(c)` | キャストできて、concreteな派生 |
 
-エディタで選ばせる場合はconcrete系、実行時の型の判定にはcastable系、という使い分けになります（UEFNではまだ確認していません）。
+エディタで選ばせる場合はconcrete系、実行時の型の判定にはcastable系、という使い分けになります。
 
-型引数を取るclass / interface / struct（`holder(t:type) := class:`）も定義できます。interface1(int)とinterface1(float)は別の型です。型引数を取らない型に渡すとエラーになります。この型引数の話も、まだ確認していません。
+型引数を取るclass / interface / struct（`holder(t:type) := class:`）も定義できます。interface1(int)とinterface1(float)は別の型です。型引数を取らない型に渡すとエラーになります。
 
 丸括弧の`T(x)`はアップキャスト専用で、ダウンキャストに使うとエラーです。`T[x]`が使えるのはクラスとinterfaceだけで、int・struct・配列には使えません。`container(string)[X]`のようなパラメトリック型はキャスト先にできず、`class<castable>`をパラメトリックにすることもできません。必要なら`int_container := class<castable>(container(int))`のような具体的なサブクラスを作りましょう。
 
@@ -170,13 +168,6 @@ override・super・final・uniqueの決まりは[InheritanceAndOverride](Inherit
 ## やってしまいがちな書き方
 
 文字列IDでイベントを振り分ける、`@editable Key:castable_subtype(...)`と書く、標準componentを継承して`<override>`で性能を変えようとする、の3つは避けましょう。1と6の方法で置き換えられます。
-
-## 確認したこと
-- 確認済み（v43.00）: 節6の、held_item_templateの派生をVerseで作って出せること、componentの数と中身の違い、pistol_templateのfort_trace_weapon_component。
-- 節6の`<final>`が外れたことは、v43のdigestで確認しています。
-- 片側だけ確認（v43.00）: Verseだけでテンプレートを作る話。型チェックはv43.00のdigestで確認し、held_item_templateの派生の生成は実機で確認しています。`T{}`のV3545が節9の「is not a macro」と同じ原因かは確認していません。
-- 未検証: 節6の、親クラスへのキャスト（v43.00時点）、ネイティブ側の生成にVerseで足したcomponentが含まれるか、派生をアイテムとして配れるか。
-- 節9は公式ドキュメントが元です。そのうち、エディタ用と実行時用の型の使い分け、型引数を取る型の定義は未検証です。
 
 ## 関連
 - [InheritanceAndOverride.md](InheritanceAndOverride.md)

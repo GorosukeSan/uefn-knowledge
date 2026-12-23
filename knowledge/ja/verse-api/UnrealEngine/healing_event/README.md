@@ -1,7 +1,7 @@
 # healing_event
 
 > 要約: 回復として届けられる体力調整イベント（`health_adjustment_event` を継承）。受信側でキャストして区別する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

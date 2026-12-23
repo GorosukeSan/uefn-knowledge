@@ -1,7 +1,7 @@
 # Pitfalls in comparison, numbers and strings (expressions that compile but always fail)
 
 > Summary: `=` between values of different types compiles but almost always fails at runtime (int vs float, an option vs its contents, different enum types; exceptions are in section 1). There is no implicit conversion, and integer `/` can fail and returns a rational. A string is a UTF-8 byte sequence and Length is a byte count. Refer to this when a condition is "somehow always false" or when handling numbers and strings.
-> Applies to: UEFN v43.00 (the exceptions in section 1: v44.10) | Confidence: Official docs (the exceptions in section 1 are Partially verified)
+> Applies to: UEFN v43.00 (the exceptions in section 1: v44.10)
 
 ## Problem / Background
 - A comparison with mismatched types is not an error; the condition silently never holds.
@@ -9,7 +9,7 @@
 - Counting Japanese characters with `Length` gives about three times the count.
 
 ## Solution
-### 1. Comparisons that always fail (official docs)
+### 1. Comparisons that always fail
 | Expression | Result | Correct form |
 |---|---|---|
 | `0 = 0.0` (int and float) | always fails | match the types (`I * 1.0 = F`) |
@@ -18,7 +18,7 @@
 | values of different enum types | never equal | compare within the same enum type |
 - It only fails, so it shows up as flow going to the else of an if or elements vanishing in a for. Always check the types on both sides of a comparison.
 
-**Exceptions: pairs that succeed even though the types differ** (Partially verified (v44.10, live session))
+**Exceptions: pairs that succeed even though the types differ**
 - A `rational` that is a whole number and an int (`4 / 2 = 2`), a tuple and an array with the same contents (`(1, 2) = array{1, 2}`), a string and an array of char, and empty arrays, empty options and empty maps of different element types (an empty option also equals `false`).
 - Conversely, maps with the same contents but **a different insertion order** fail.
 - The full list is in [comparison](../../verse-language/comparison.md); ordering of rationals is in [rational](../../verse-language/rational.md).
@@ -49,11 +49,11 @@ squad_tracker<public> := class:
 ```
 (type-checked, v44.00)
 
-### 2. A successful comparison returns its left operand (official docs)
+### 2. A successful comparison returns its left operand
 - `X > 0` returns X on success. You can write validation and return in one line, as in `Check(X:int)<decides>:int = X > 0`. Written as `0 <= X`, what is returned is 0.
 - `0 <= V <= 100` is dedicated syntax for "satisfies both"; no `and` is needed for a range check.
 
-### 3. Numeric conversion and arithmetic (official docs)
+### 3. Numeric conversion and arithmetic
 - There is no implicit conversion. int -> float is `I * 1.0`. `5 * 2.0` is a float but `5 + 2.0` is an error.
 - `Floor` / `Ceil` / `Round` / `Int` from float to int fail on NaN and Inf, so write `Floor[F]` (needs a failure context or `or`).
 - `/` between ints fails on division by zero, and on success its type is `rational` (cannot be assigned to an int). To get back an int use the rational versions `Floor(Q)` / `Ceil(Q)` (they do not fail, so parentheses). `Floor` rounds toward negative (`Floor(-5/2)` is -3). `set X /= 2` cannot be used with int.
@@ -65,7 +65,7 @@ if (Q := Total / Count):        # fails if Count = 0
     PerPlayer:int = Floor(Q)    # rational -> int
 ```
 
-### 4. The range of int differs by runtime (official docs)
+### 4. The range of int differs by runtime
 An int in the Verse VM is arbitrary precision, but BPVM (the current UEFN runtime) uses 64 bits, and overflow is a runtime error. An int beyond 64 bits can be neither string-interpolated nor persisted (-> [PersistableTypeRules](PersistableTypeRules.md)). Keep accumulated values within 64 bits.
 ```verse
 # fragment
@@ -112,22 +112,22 @@ score_math<public> := class:
 ```
 (type-checked, v44.00)
 
-### 5. A string is a UTF-8 byte sequence (official docs)
+### 5. A string is a UTF-8 byte sequence
 - `string` is an alias of `[]char`, and a `char` is one byte. `Length` is the byte count (one Japanese character is normally three bytes). Writing character limits, truncation or padding with Length breaks with Japanese.
 - Comparison is an exact byte-wise match (case-sensitive, no Unicode normalization).
 - `{` and `}` in a string literal are interpolation, so write `\{` and `\}`. `<# ... #>` inside a literal is **stripped** as a comment.
 - Only types with a `ToString` in scope can be interpolated (int / float / char / string). For your own type, provide `ToString(X:my_type):string`. `ToDiagnostic()` has an unstable output format, so do not use it for user-facing display.
 
-### 6. Types widen on their own (official docs)
+### 6. Types widen on their own
 - If the branches of an if, the elements of an array, or the two sides of `A? or B` have unrelated types, the type is inferred as a common supertype (`comparable` or `any`). Once it is `any`, you cannot compare, use it as a map key or cast it, and cannot get back. If a member-access error appears later, suspect the inferred type and add a type annotation to the variable.
 - For generic code keep the type with `X:t where t:type`, not `X:any`.
 - A type alias (`player_id := int`) does not create a new type. Mixing up IDs cannot be prevented by the type.
 - When passing a value to a `void` parameter, pass the value `false` (or `()`), not the type name `void`. Passing the type name gives the confusing error "expected type `true` but an incompatible type `true`".
 
-### 7. Types that are not comparable cannot be used with `=` or as map keys (Build-verified, v43.00)
+### 7. Types that are not comparable cannot be used with `=` or as map keys
 - Asset-definition types (such as character definitions) and standard devices such as `chair_device` are not `comparable`. Comparing with `=`, using as a map key, and passing to `Find` are all type errors.
 - Fix: put a value that represents the kind (an enum, a small struct for an ID, a class reference) into the definition data and compare that. For a type with no handle such as a device, identify it by another comparable value such as its position. Comparing kinds by string is a last resort (a sign the design should be reconsidered).
-- A custom class can be compared by identity if you add `<unique>` (official docs; -> [InheritanceAndOverride](InheritanceAndOverride.md)). You cannot add it to a standard type.
+- A custom class can be compared by identity if you add `<unique>` (-> [InheritanceAndOverride](InheritanceAndOverride.md)). You cannot add it to a standard type.
 - The result of `/` between integers is a `rational` and cannot be assigned to an int. For a custom decimal formatter and the like, use `Quotient[]` / `Mod[]` (-> [FailableIdioms](FailableIdioms.md)).
 
 ## Anti-patterns

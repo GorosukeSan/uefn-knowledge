@@ -1,7 +1,7 @@
 # 「次へ」で読み進める会話の窓
 
 > 要約: 案内役の話や操作の説明を、数ページに分けて読ませたいときに使います。ボタンの仕掛けを使うと開き、読み終わると閉じます。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -68,14 +68,17 @@ dialog_box_device := class(creative_device):
             PlayerUI.AddWidget(Window, player_ui_slot{InputMode := ui_input_mode.All})
             defer:
                 PlayerUI.RemoveWidget(Window)
-            # 読み終わる、本人が抜ける、仕掛けが終わる、のどれかで閉じる
-            race:
-                block:
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
-                    ShowLines(Body, NextButton)
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            WaitForClose(Player, PlayerUI, Body, NextButton)
+
+    # 読み終わる、本人が抜ける、仕掛けが終わる、のどれかまで待つ
+    WaitForClose(Player:player, PlayerUI:player_ui, Body:text_block, NextButton:button_loud)<suspends>:void =
+        race:
+            block:
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
+                ShowLines(Body, NextButton)
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
@@ -129,11 +132,11 @@ dialog_box_device := class(creative_device):
 
 ## 全体の流れ
 1. ボタンの仕掛けが使われたら、まだ開いていない人に印を付けて`Talk`を`spawn`します。
-2. `Talk`は窓を作って画面に足し、`ShowLines`で1ページずつ本文を替えます。
+2. `Talk`は窓を作って画面に足し、`WaitForClose`を呼びます。その中の`ShowLines`が1ページずつ本文を替えます。
 3. 読み終わる、本人が抜ける、仕掛けが終わる、のどれかで`race`が終わります。
 4. 抜けるときに`defer`が窓を外し、開いている印を消します。
 
-1人の会話を1本のタスクにしているので、今どのページかを変数で持つ必要がありません。開く所と閉じる所が同じ関数に並びます。
+1人の会話を1本のタスクにしているので、今どのページかを変数で持つ必要がありません。窓を足す所と外す所は、どちらも`Talk`にあります。
 
 ## 解説
 ### 「開いていないなら開く」を1つの条件で行う
@@ -169,10 +172,12 @@ dialog_box_device := class(creative_device):
 ### 閉じる理由はraceに並べる
 ```verse
 # 断片
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 ```
 ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`は最初に終わった分岐で決まり、残りを取り消すので、3つの終わり方を分岐にするだけで済みます（[race](../../verse-language/race.md)）。
+
+`race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 `CloseEvent`が要るのは、`spawn`した`Talk`が購読の解除では止まらないからです。`OnEnd`で`Signal`すると、開いている全員の`race`が終わります。
 
@@ -188,12 +193,12 @@ dialog_box_device := class(creative_device):
 ### 入力を奪う窓は、フォーカスまで面倒を見る
 ```verse
 # 断片
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
 ```
 窓は`ui_input_mode.All`で足すので、閉じ忘れると操作を奪ったままになります。上の`defer`が効くのはここです。
 
-`SetFocus`は、足した窓が次の更新を迎えてから呼んでいます。表示の直後に呼ぶより確実という考え方です（[プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
+`SetFocus`は、足した窓が次の更新を迎えてから呼んでいます（[プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
 
 ## 置き方
 1. レベルにbutton_deviceと`dialog_box_device`を置きます。
@@ -203,17 +208,17 @@ dialog_box_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 読み終わったら何かしたい
 ```verse
-# 断片: class に FinishedSignal を足し、Talk の race を差し替える
+# 断片: class に FinishedSignal を足し、WaitForClose の race を差し替える
     FinishedSignal:event(player) = event(player){}
 
-            race:
-                block:
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
-                    ShowLines(Body, NextButton)
-                    FinishedSignal.Signal(Player)
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+        race:
+            block:
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
+                ShowLines(Body, NextButton)
+                FinishedSignal.Signal(Player)
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 ```
 最後まで読んだ人だけに知らせます。途中で抜けた場合は呼ばれません。
 
@@ -235,11 +240,7 @@ dialog_box_device := class(creative_device):
 
 リスポーンやラウンド終了で閉じたい場合は、`race`にそのイベントを待つ行を足してください（[プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
 
-ゲームパッドでの移動は、実機で確かめてください（[ゲームパッドのフォーカス](../03_UI_Presentation/GamepadFocusNavigation.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
+ゲームパッドで操作するときの設定は、[ゲームパッドのフォーカス](../03_UI_Presentation/GamepadFocusNavigation.md)にあります。
 
 ## 関連
 - [プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)

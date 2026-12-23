@@ -12,7 +12,7 @@
 |---|---|
 | キーワード・エラー番号・API 名で探す（多少の打ち間違い・表記ゆれも拾う） | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/)、または**オフライン版 zip**（展開して `index.html` をダブルクリック。サーバーもネットも不要）。clone した場合、`search.html` でノウハウはオフラインで探せる。Verse API のページを開くには `python -m http.server` が要る |
 | 分野から辿る | [knowledge/ja/README.md](knowledge/ja/README.md)（English: [knowledge/en/README.md](knowledge/en/README.md)） |
-| ページの形と「確かさ」の印の意味 | [CONVENTIONS.ja.md](CONVENTIONS.ja.md) |
+| ページの形と書き方 | [CONVENTIONS.ja.md](CONVENTIONS.ja.md) |
 | AI に解決を手伝わせる | [AI で使う](#ai-で使う)（Claude Code のプラグイン、claude.ai の Skill、ほかのエージェントには [AGENTS.md](AGENTS.md)） |
 
 ## 中身
@@ -45,7 +45,7 @@
 ```
 README.md / README.ja.md      このファイル
 AGENTS.md                      AI エージェント向けの読み方
-CONVENTIONS.md / .ja.md        ページの形と確かさの印
+CONVENTIONS.md / .ja.md        ページの形と書き方
 search.html + search-index.js  オフラインで動く検索画面（索引は生成物）
 search-index-api.js            Verse API リファレンス用の軽い索引（ページは開いたときに読み込む）
 knowledge/ja/…  knowledge/en/… 本文（両言語で同じパス）

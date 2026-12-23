@@ -1,7 +1,7 @@
 # health_pool_tag
 
 > 要約: 体力プールの識別を表すタグ。プールの種類ごとにサブクラスを定義して使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

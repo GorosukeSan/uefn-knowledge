@@ -1,7 +1,7 @@
 # final_super
 
 > Summary: `<final_super>` fixes that a class is a direct child of its base and no class may later be inserted between them. It does not forbid further inheritance. Direct subclasses of `component` must have it (V3680).
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

@@ -1,7 +1,7 @@
 # voice_channel
 
 > Summary: A `voice_channel` defines a group of agents who can communicate via voice chat. An agent can be a member of more than one `voice_channel`.Voice channels can accommodate 80 members of the channel's `Group`. Agents beyond this limit are not included in the chat.A chat participant in a `voice_channel` may be restricted from voice chat based on parental controls and/or user settings.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse

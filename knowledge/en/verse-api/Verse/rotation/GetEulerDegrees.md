@@ -1,7 +1,7 @@
 # rotation.GetEulerDegrees
 
 > Summary: Degrees version of `GetEulerRadians`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -24,8 +24,8 @@
 - A rotation beyond the Up range (e.g. Up 120 degrees) is returned in the form (Left+180, 180-Up, Forward+180) ((180, 60, -180)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetEulerDegrees() of YPR(30,20,10) and reading back Euler(40,25,15)` → `mix=(-24.944586,-26.165762,10.475038) roundtrip=(40.000000,25.000000,15.000000)`
-- Verified (v44.00, in the editor; applying a rotation rebuilt from the read values to a vector matches): `Rebuild the rotation from the Euler and YPR values read back (degrees / radians), apply it to a vector and compare. IsFinite also with a NaN rotation` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
+- v44.00: `GetEulerDegrees() of YPR(30,20,10) and reading back Euler(40,25,15)` → `mix=(-24.944586,-26.165762,10.475038) roundtrip=(40.000000,25.000000,15.000000)`
+- v44.00: `Rebuild the rotation from the Euler and YPR values read back (degrees / radians), apply it to a vector and compare. IsFinite also with a NaN rotation` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
 
 ## Notes
 - A rotation with Up of exactly ±90 degrees is returned as (0, ±90, 0), and rebuilding from it gives a different rotation.

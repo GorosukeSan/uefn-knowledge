@@ -1,7 +1,7 @@
 # enum
 
 > 要約: ドアの状態や方角のように、決まった中の1つを扱いたいときに使う`enum`と、`case`でエラーになる理由を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -53,16 +53,13 @@ enum_demo_device := class(creative_device):
 
 enumに数値は割り当てられず、`enum{A = 1}`はV3546になります。`int`として使うこともできません（V3510）。
 
-`=`と`<>`での比較はできますが、大小比較はV3509です。mapのキーには使えます。
+`=`と`<>`での比較はできますが、大小比較はV3509です。mapのキーや、配列の`Find`には使えます。
 
 ## 定義するときの注意
 
 同じ名前を2回並べるとV3532になります。値の無い`enum{}`は定義できます。
 
 予約語や外の名前とぶつかる列挙子は、`enum{(direction:)Start, B}`のように修飾して定義できます。
-
-## 確認したこと
-- 確認済み（v44.10）: `case`の値、enumをmapのキーにする使い方、`Find`が使えること。
 
 ## 関連
 [case](case.md) ／ [open_closed](open_closed.md) ／ [comparable](comparable.md) ／ [false_true](false_true.md) ／ [ControlFlowPitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

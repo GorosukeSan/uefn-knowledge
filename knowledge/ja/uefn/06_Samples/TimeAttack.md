@@ -1,7 +1,7 @@
 # タイムを測って自己ベストを残す
 
 > 要約: アスレやレースで、かかった時間を表示して自己ベストを保存したいときに使います。スタートとゴールのトリガーを置くだけで動く形です。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -184,16 +184,12 @@ floatをそのまま差し込むと桁が長くなるので、100倍して丸め
             set SessionBest = option{Elapsed}
             MessageDevice.Show(LeaderText(Player), ?DisplayTime := 3.0)
 ```
-こちらは保存せず、そのゲーム中だけの記録です。`OnBegin`の先頭に`set SessionBest = false`も足して、始め直したときに前の記録が残らないようにします。`message`に入れた`player`が名前で表示されるかは、UEFNでは未確認です。同じ仕掛けで続けて出すと本人のタイムの表示がすぐ替わることがあるので、気になる場合は`hud_message_device`を分けてください。
+こちらは保存せず、そのゲーム中だけの記録です。`OnBegin`の先頭に`set SessionBest = false`も足して、始め直したときに前の記録が残らないようにします。プレイヤー名は、stringに変換せず`player`のまま`message`に入れます（[UITextLocalization](../03_UI_Presentation/UITextLocalization.md)の1）。同じ仕掛けで続けて出すと本人のタイムの表示がすぐ替わることがあるので、気になる場合は`hud_message_device`を分けてください。
 
 ## 気をつけること
 保存する型は、公開した後に自由に作り変えられません。項目を足す前提で設計してください。条件は[persistable型の要件](../01_VerseLanguage/PersistableTypeRules.md)にまとめています。
 
 `weak_map(player, ...)`は1つの島で使える数に上限があります。詳しくは[weak_mapのキー選び](../01_VerseLanguage/WeakMapScopes.md)を見てください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。単体の型チェッカーには保存用の変数の上限が設定されていないため、上限の確認はしていません。
-- 未検証: UEFN での動きと、記録が次のセッションに残ること。
 
 ## 関連
 - [persistable型の要件](../01_VerseLanguage/PersistableTypeRules.md)

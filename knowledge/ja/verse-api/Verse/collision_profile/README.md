@@ -1,7 +1,7 @@
 # collision_profile
 
 > 要約: 自分のチャンネル（Channel）と、相手のチャンネルごとの反応を返す関数（GetChannelInteraction）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -30,7 +30,7 @@ collision_profile<native><public> := class<concrete>:
 | `GetChannelInteraction` | `GetChannelInteraction<native><public>:collision_channel_to_interaction = external {}` | How the owning object should interact with other objects.GetChannelInteraction is a function which maps a collision_channel to a collision_interaction. It can b |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `collision_sphere{} の既定の CollisionProfile（チャンネルと反応）` → `sphereDefault=[stationary] vsStationary=B vsDynamic=B`
+- v44.00: `collision_sphere{} の既定の CollisionProfile（チャンネルと反応）` → `sphereDefault=[stationary] vsStationary=B vsDynamic=B`
 
 ## 仕様
 - 2 つの体積の反応は、digest の説明どおり `Min(B.GetChannelInteraction(A.Channel), A.GetChannelInteraction(B.Channel))`。`Min` は列挙の順（Ignore < Overlap < Block）で、小さい方が勝つ。UEFN 実機の記録: `stationaryBlockAll vs dynamic=B`、`dynamicIgnoreAll vs stationary=I`。

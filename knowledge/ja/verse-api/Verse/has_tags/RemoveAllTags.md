@@ -1,7 +1,7 @@
 # has_tags.RemoveAllTags
 
 > 要約: その型（子クラスを含む）の tag をすべて外す。1 個でも外れたら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@ RemoveAllTags<native_callable><public>(tag_type:castable_subtype(tag))<transacts
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `child・parent・a を持つ entity で RemoveAllTags[p24_parent_tag]` → `removeParent=ok parent?=f child?=f a?=t`
-- 片側だけ確認（v44.00 実機）: `parent だけを持つ entity で RemoveAllTags[p24_child_tag]` → `removeChildOnParent=fail parent?=t`
+- v44.00: `child・parent・a を持つ entity で RemoveAllTags[p24_parent_tag]` → `removeParent=ok parent?=f child?=f a?=t`
+- v44.00: `parent だけを持つ entity で RemoveAllTags[p24_child_tag]` → `removeChildOnParent=fail parent?=t`
 
 ## 例
 ```verse

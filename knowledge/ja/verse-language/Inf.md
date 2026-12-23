@@ -1,7 +1,7 @@
 # Inf
 
 > 要約: 最小値を探すときの初期値に無限大を使いたい、0で割ったら何が返るのか、というときの`Inf`を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.00
 
 ## 書き方
 ```verse
@@ -49,16 +49,13 @@ inf_demo_device := class(creative_device):
 
 `Inf = Inf`と`Inf > 1.7976931348623157e308`は成功し、`Inf < NaN`は失敗します。
 
-Max、Min、Abs、Sqrtは、Infを普通の値として扱います。`Clamp(Inf, 0.0, 1.0)`は1.0です。
+Max、Min、Abs、Sqrtは、Infを普通の値として扱います。`Clamp(Inf, 0.0, 1.0)`は1.0、`Clamp(-Inf, 0.0, 1.0)`は0.0です。文字列に埋め込むと`Inf`と表示されます。
 
 `1.0 / -0.0`も`+Inf`になるので、この書き方で`-Inf`を作ることはできません（[float](float.md)）。
 
 ## intに変換するとき
 
 `Int[]`、`Floor[]`、`Ceil[]`、`Round[]`は、Infでは失敗します。これは実行時エラーではありません。一方、大きすぎる有限の値は実行時エラーになります。
-
-## 確認したこと
-- 確認済み（v44.00）: `{Inf}`は`Inf`、`Inf - Inf`は`NaN`と表示され、`Int[Inf]`は失敗し、`Clamp(-Inf, 0.0, 1.0)`は0.0になること。
 
 ## 関連
 [NaN](NaN.md) ／ [float](float.md) ／ [int](int.md) ／ [option](option.md)

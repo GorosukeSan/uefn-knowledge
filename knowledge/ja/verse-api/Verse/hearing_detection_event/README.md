@@ -1,7 +1,7 @@
 # hearing_detection_event
 
 > 要約: 聴覚の知覚イベント（`sense_detection_event` を継承）。発生源・検出者・検出状態・聴覚データを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

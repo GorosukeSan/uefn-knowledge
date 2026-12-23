@@ -1,7 +1,7 @@
 # volume_device.GetAgentsInVolume
 
 > Summary: Returns an array of agents that are currently occupying the volume.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ GetAgentsInVolume<public>()<reads>:[]agent = external {}
 
 ## Properties (from the declaration)
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

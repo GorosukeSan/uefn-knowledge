@@ -1,7 +1,7 @@
 # Verse.Ln
 
 > Summary: Returns the natural logarithm of `X`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Ln<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Ln(e^2), Ln(0), Ln(-1)` → `2.000000 zero=-Inf neg=NaN`
+- v44.00: `Ln(e^2), Ln(0), Ln(-1)` → `2.000000 zero=-Inf neg=NaN`
 
 ## Specification
 - 0 and -0.0 give -Inf, and a negative value gives NaN (it does not fail).

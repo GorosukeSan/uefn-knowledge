@@ -1,7 +1,7 @@
 # allocates
 
 > Summary: `<allocates>` is the effect specifier for creating values that have identity or mutable state. It matters for `var` definitions and for instantiating `<unique>` classes.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

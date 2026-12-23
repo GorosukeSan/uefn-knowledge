@@ -1,7 +1,7 @@
 # enableable.Enable
 
 > Summary: Enable this object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Enable<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → Enable as an enableable` → `afterReEnable=on`
+- v44.00: `Disable → Enable as an enableable` → `afterReEnable=on`
 
 ## Example
 ```verse

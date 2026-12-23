@@ -1,7 +1,7 @@
 # SpatialMath.FromVector3
 
 > Summary: Util function for converting a translation/position `vector3` from /UnrealEngine.com/Temporary/SpatialMath to a `vector3` from /Verse.org/SpatialMath.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,14 +21,14 @@ FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealE
 ## Specification
 - Units are not changed (both are cm).
 - UE uses X=forward, Y=right, Z=up (left-handed); /Verse.org uses Left / Up / Forward (LUF). Because right and left are reversed, the sign of Y flips.
-- Partially verified (v43.12, in the editor, and "placing the device at Y=800 gives Left=-800" below): UE (1,2,3) → (L=-2,U=3,F=1), Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2).
+- v43.12: UE (1,2,3) → (L=-2,U=3,F=1), Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2).
 
 ## Behavior in the editor (v43.12, build)
 | Style | Result |
 |---|---|
 | In a file that has `using` for both, with all types fully qualified, `FromVector3(V)` | Passes. It worked (character and device positions could be converted to the Scene Graph side) |
 
-## Example (verified (v43.12, in the editor))
+## Example (v43.12)
 Put the conversion in a separate file, and in the main file only `using` `/Verse.org/SpatialMath`.
 ```verse
 # spatial_conversion.verse

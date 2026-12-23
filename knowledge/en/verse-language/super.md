@@ -1,7 +1,7 @@
 # super
 
 > Summary: Call the parent implementation with `(super:)Method()`. `super{}` is something else: it creates a new instance of the parent class.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

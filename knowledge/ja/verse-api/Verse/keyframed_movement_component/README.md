@@ -1,7 +1,7 @@
 # keyframed_movement_component
 
 > 要約: エンティティのテレポートと、単純なキーフレームアニメーションを提供するコンポーネント。再生・停止・一時停止などのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetMuzzleOffset
 
 > Summary: fort_trace_weapon_component.SetMuzzleOffset
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetMuzzleOffset<native><public>(Val:(/Verse.org/SpatialMath:)transform):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetMuzzleOffset(transform of Forward 10) → read back MuzzleOffset.Translation → restore (outside / inside the scene)` → `offScene: default=(L=-67.512175,U=7.945437,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) inScene: default=(L=-67.512175,U=7.945437,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) `
+- v44.00: `SetMuzzleOffset(transform of Forward 10) → read back MuzzleOffset.Translation → restore (outside / inside the scene)` → `offScene: default=(L=-67.512175,U=7.945437,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) inScene: default=(L=-67.512175,U=7.945437,F=0.000000) set=(L=0.000000,U=0.000000,F=10.000000) `
 
 ## Example
 ```verse

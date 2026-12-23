@@ -1,7 +1,7 @@
 # input_event
 
 > Summary: A scene event sent through the Scene Graph when an input_action changes state. * Value has the same type as the input_action that produced the event (logic, float or vector3). Handle the event by matching against logic_input_event, float_input_event or vector_input_event; a generic input_event(t) cannot be matched directly. * Override a component's OnReceive function to handle these events. Returning true consumes the event, which stops it propagating to lower-priority subscribers.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse
@@ -45,9 +45,6 @@ input_event<native><public>(t:type) := class<epic_internal>(scene_event):
 | Function | Description (digest) |
 | --- | --- |
 | [Input_input_event_Variance](Input_input_event_Variance.md) |  |
-
-## Behavior in the editor
-(Unverified)
 
 ## Example
 ```verse

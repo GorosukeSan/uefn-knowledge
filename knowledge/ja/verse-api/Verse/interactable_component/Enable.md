@@ -1,7 +1,7 @@
 # interactable_component.Enable
 
 > 要約: インタラクトを有効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Enable<native><override>():void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `interactable_component{} を Disable → Enable → IsEnabled・CanInteract・Start` → `isEnabled=on canInteract=ok start=ok started=1 succeeded=1 canceled=0`
+- v44.00: `interactable_component{} を Disable → Enable → IsEnabled・CanInteract・Start` → `isEnabled=on canInteract=ok start=ok started=1 succeeded=1 canceled=0`
 
 ## 仕様
 - digest の説明は「component のインタラクトを有効にする」だけ。`Disable` してから `Enable` すると `IsEnabled[]` が成功、`CanInteract[]` が成功、`Start[]` が成功し、各イベントが 1 回ずつ出る（UEFN 実機の記録）。

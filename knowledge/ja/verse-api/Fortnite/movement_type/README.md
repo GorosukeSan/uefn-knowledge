@@ -1,7 +1,7 @@
 # movement_type
 
 > 要約: 移動の種類を表す列挙型。`Walking`（歩く）と `Running`（走る）がある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

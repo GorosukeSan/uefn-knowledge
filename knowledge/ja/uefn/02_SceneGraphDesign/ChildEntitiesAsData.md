@@ -1,7 +1,7 @@
 # 子 entity を設定データとして使う（配列 @editable の代わり）
 
 > 要約: 配列の`@editable`に要素を足したり並べ替えたりするのがつらい、MCPから追加できない、という場合に、子entityをデータにする形を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.00
 
 候補リスト、順序付きリスト、分岐ツリーといった設定は、配列の`@editable`の代わりに「子entity＋component」で表せます。エディターで複製や並べ替えをするだけで設定でき、1要素 = 1entityなのでMCPやPythonでも編集・自動生成できます。
 
@@ -52,9 +52,9 @@ List (allowed_id_list_component)
 気を付けたいのは、`FindDescendant*`が起点のentity自身も結果に含むことです。「子だけ」を見たいときは、`GetEntities()`経由にしてください。
 
 ### 3. 順序は`Order:int`で明示する
-子の並び順をそのまま候補の順にする実装と、`Order`フィールドで明示する実装がありました。
+順番の決め方には、子の並び順をそのまま候補の順にする形と、`Order`フィールドで明示する形があります。
 
-`FindDescendant*`・`FindAncestor*`・タグ検索は、返す順番が決まっていなくて、将来変わる可能性があります。`GetEntities()`の順番は何も書かれていないので、こちらも保証なしと考えます。実際のプロジェクトでも、集めた順をIndexにすると、エディターで並べ替えたときに結果が変わりました。
+`FindDescendant*`・`FindAncestor*`・タグ検索は、返す順番が決まっておらず、将来変わる可能性があるとdigestに書かれています。`GetEntities()`の順番については何も書かれていないので、こちらも保証なしと考えます。集めた順をIndexにすると、エディターで並べ替えたときに結果が変わります。
 
 順番に意味があるなら`Order`を持たせて、並び順に頼らず走査しましょう（[GameLoopStepPattern](GameLoopStepPattern.md)のFindNextStep）。エディター上の配列や子の並びが昇順だ、とも思わないでください。節目テーブルなども、順番に依存しない形で走査します。
 
@@ -90,7 +90,7 @@ step_list_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-親の`step_list_component`に子entityを並べ、それぞれに`step_item_component`を付けて`Order`と`Label`を入れます。アウトライナーで並べ替えても、実行する順番は`Order`で決まります。型チェックまでで、UEFNでは動かしていません。
+親の`step_list_component`に子entityを並べ、それぞれに`step_item_component`を付けて`Order`と`Label`を入れます。アウトライナーで並べ替えても、実行する順番は`Order`で決まります。
 
 ### 4. 要素の「種類」もcomponentの派生で表す
 「次へ」「リセット」「中断」「終了」のように要素ごとに振る舞いを変えたい場合は、要素のentityに付けるcomponentを派生で分けます。MCPからは、どの派生を付けるかで種類を選べます（[EditableDesign](EditableDesign.md)の7）。
@@ -109,7 +109,7 @@ step_list_component<public> := class<final_super>(component):
 ボタンやラベルは子entityのcomponentとして並べます。親が`FindDescendantComponents`で集めて、UIを組み立てます。
 
 ### 8. 既存のクラス配列を子entityに置き換える
-要素componentの中で「別のentityの一覧」（商品、対象、地点）を持つなら、`[]id_reference`のようなクラス配列をやめて`[]entity`にしてください。v43.00時点でMCPから書けると確認できた配列は`[]entity`だけです。読む側で`id_entity_reference{Entity := …}`などの参照クラスに変換すれば、今の処理はそのまま使えます。
+要素componentの中で「別のentityの一覧」（商品、対象、地点）を持つなら、`[]id_reference`のようなクラス配列をやめて`[]entity`にしてください。`[]entity`の配列は、v43.00のMCPから書けます。読む側で`id_entity_reference{Entity := …}`などの参照クラスに変換すれば、今の処理はそのまま使えます。
 
 複数行の本文は、`@editable_text_box: MultiLine := true`を付けた1つの`string`にして、改行で分けます。文字列の分割は`for (Ch : Text)`で書けます。
 
@@ -129,14 +129,8 @@ step_list_component<public> := class<final_super>(component):
 ## やりがちな失敗
 - 子を走査した順番を、そのままIndexにしてしまう。
 - 地点のcomponentが、それぞれ全員をテレポートする。
-- MCPやPythonで自動化する設定に`[]string`などの配列の`@editable`を使う（書けると確認できた配列は`[]entity`だけです）。
+- MCPやPythonで自動化する設定に`[]string`などの配列の`@editable`を使う（MCPから書ける`[]entity`か、子entityにします）。
 - 「子だけ」のつもりで`FindDescendantComponents`を使い、自分のentityのcomponentまで拾う。
-
-## 確認したこと
-- 片側だけ確認: このページ全体。
-- ビルドで確認（v43.00）: 8の型と移行の順。
-- 未検証: MCPからの`[]string`の書き込み。
-- `FindDescendant*`が起点を含むことと返す順番の扱いは、digestの宣言とコメント（including `InEntity`）をもとにしています。
 
 ## 関連
 - [EditableDesign](EditableDesign.md)

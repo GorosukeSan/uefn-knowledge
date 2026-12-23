@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.GetRespawnTimerLength
 
 > Summary: Returns the total length of the respawn timer in seconds, regardless of the timer's current state.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetRespawnTimerLength<public>()<transacts>:float = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetRespawnTimerLength as placed` → `30.000000`
+- v44.00: `GetRespawnTimerLength as placed` → `30.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

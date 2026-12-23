@@ -1,7 +1,7 @@
 # fort_slide_component
 
 > 要約: Component encapsulating a momentum-preserving slide with optional slide-kick functionality
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -49,6 +49,3 @@ fort_slide_component<native><public> := class<final_super><epic_internal>(compon
 | [Enable](Enable.md) |  |
 | [Disable](Disable.md) |  |
 | [IsEnabled](IsEnabled.md) |  |
-
-## 実機での挙動
-（未検証）

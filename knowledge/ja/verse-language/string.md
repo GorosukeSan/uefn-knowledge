@@ -1,7 +1,7 @@
 # string
 
 > 要約: `string`の`Length`や添字がバイト単位なことなど、日本語を扱うと戸惑いやすい所と書き方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.00
 
 ## 使用例
 （型チェック済み・v44.00）
@@ -50,9 +50,6 @@ Run():void =
 ## 分割や変換の関数
 
 v44.00のdigestには、Split、Contains、ParseInt、ToUpperはありません。必要な場合は、`Find`（char 1つ）、`Slice`、`for`を組み合わせて作ります。
-
-## 確認したこと
-- 確認済み（v44.00、v44.10）: UEFNのセッションでも単体の実行環境と同じく、`"あ".Length`が3で、添字がバイト単位なこと。連結と埋め込みの式も同じ結果でした。
 
 ## 関連
 - [char](char.md) / [array](array.md) / [comparison](comparison.md) / [message](message.md)

@@ -1,7 +1,7 @@
 # writes
 
 > Summary: The `<writes>` effect specifier stands for writing state. `set` needs reads, writes and allocates, so `<writes>` alone cannot `set`. Use `<transacts>` for ordinary writes.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

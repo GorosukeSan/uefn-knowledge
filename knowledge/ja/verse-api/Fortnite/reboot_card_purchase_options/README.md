@@ -1,7 +1,7 @@
 # reboot_card_purchase_options
 
 > 要約: リブートカードの購入に関する設定をまとめたクラス。購入コスト（`CostToPurchaseRebootCard`）、レアリティ表示、期限切れカードの購入可否を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # SceneGraph.MakeEntityHandle
 
 > 要約: entity を指す entity_handle を作る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ MakeEntityHandle<constructor><public>(Target:entity)<computes>:entity_handle = e
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `MakeEntityHandle(A).GetEntity[] / シーンから外した entity の handle` → `back=same removed=got`
+- v44.00: `MakeEntityHandle(A).GetEntity[] / シーンから外した entity の handle` → `back=same removed=got`
 
 ## 仕様
 - `entity_handle` は `component_handle`・`mesh_part_handle` の基底で、`mesh_part_handle` を `entity_handle` の引数に渡せる（実機。[entity_handle](../entity_handle/README.md)）。

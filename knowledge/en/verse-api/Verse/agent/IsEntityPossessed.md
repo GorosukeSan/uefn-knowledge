@@ -1,7 +1,7 @@
 # agent.IsEntityPossessed
 
 > Summary: Checks if an entity is possessed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -15,10 +15,10 @@
 - Extension function: call `X.IsEntityPossessed(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEntityPossessed with the player's GetPossessedEntities()[0]` → `ownFirst=ok count=1`
+- v44.00: `IsEntityPossessed with the player's GetPossessedEntities()[0]` → `ownFirst=ok count=1`
 
 ## Specification
-- Partially verified: calling `IsEntityPossessed` on the player's `GetPossessedEntities()[0]` succeeds (`ownFirst=ok count=1`).
+- calling `IsEntityPossessed` on the player's `GetPossessedEntities()[0]` succeeds (`ownFirst=ok count=1`).
 
 ## Example
 ```verse

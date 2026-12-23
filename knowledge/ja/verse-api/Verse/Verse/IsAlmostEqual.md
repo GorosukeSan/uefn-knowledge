@@ -1,7 +1,7 @@
 # Verse.IsAlmostEqual
 
 > 要約: `Abs(Val1 - Val2) <= AbsoluteTolerance` なら成功。許容差は**絶対値**（相対誤差ではない）で、境界ちょうどは成功。NaN が絡むと失敗。`IsAlmostEqual[Inf, Inf, 1.0]` も失敗（Inf - Inf = NaN）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<computes>
 - `<computes>`: 純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(1.0, 1.005) / (1.0, 1.1) を許容差 0.01 で` → `ok fail`
+- v44.00: `(1.0, 1.005) / (1.0, 1.1) を許容差 0.01 で` → `ok fail`
 
 ## 仕様
 ```verse

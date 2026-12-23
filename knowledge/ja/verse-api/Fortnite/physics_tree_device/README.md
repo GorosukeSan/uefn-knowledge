@@ -1,7 +1,7 @@
 # physics_tree_device
 
 > 要約: 切り倒せて、プレイヤー・乗り物・クリーチャー・構造物にダメージを与える物理ツリーのデバイス。`physics_object_base_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -43,6 +43,3 @@ physics_tree_device<public> := class<concrete><final>(physics_object_base_device
 | [ReleaseLog](ReleaseLog.md) | Releases the log from the tree, if there is one. |
 | [DestroyLog](DestroyLog.md) | Destroys the current log. |
 | [DestroyStump](DestroyStump.md) | Destroys the current stump. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

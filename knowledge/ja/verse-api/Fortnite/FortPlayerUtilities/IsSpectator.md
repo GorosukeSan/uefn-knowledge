@@ -1,7 +1,7 @@
 # FortPlayerUtilities.IsSpectator
 
 > 要約: `InAgent` が体験を観戦していれば成功し、そうでなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `agent` の値に対して `X.IsSpectator(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `普通に遊んでいるプレイヤーで IsSpectator / GetSpectators / GetPlayersSpectating / GetSpectatedAgent` → `isSpectator=f spectators=0 spectating=0 spectated=fail`
+- v44.00: `普通に遊んでいるプレイヤーで IsSpectator / GetSpectators / GetPlayersSpectating / GetSpectatedAgent` → `isSpectator=f spectators=0 spectating=0 spectated=fail`
 
 ## 例
 ```verse

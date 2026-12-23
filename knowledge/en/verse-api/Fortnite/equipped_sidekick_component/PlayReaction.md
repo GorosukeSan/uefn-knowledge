@@ -1,7 +1,7 @@
 # equipped_sidekick_component.PlayReaction
 
 > Summary: Request to play a given reaction on the sidekick. This reaction is not guaranteed to play immediately; instead, the StartPlayReactionEvent should be used to monitor this. This will fail if the Sidekick cannot play the given reaction.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

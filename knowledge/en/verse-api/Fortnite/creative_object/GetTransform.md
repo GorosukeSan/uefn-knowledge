@@ -1,7 +1,7 @@
 # creative_object.GetTransform
 
 > Summary: Returns the transform of the `creative_object` with units in cm. You must check `creative_object.IsValid` before calling this if there is a possibility the object has been disposed or destroyed by gameplay. Otherwise a runtime error will result.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetTransform<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)tr
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `Positions from GetTransform (Temporary) and GetGlobalTransform (Verse.org)` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000) scaleX=1.000000` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `Positions from GetTransform (Temporary) and GetGlobalTransform (Verse.org)` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000) scaleX=1.000000`
 
 ## Notes
 - Calling it on a destroyed object causes a runtime error. Check `IsValid` first

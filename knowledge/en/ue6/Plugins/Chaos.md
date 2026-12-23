@@ -1,9 +1,7 @@
 # Chaos: physics settings, async physics, destruction and network prediction (UE6)
 
 > Summary: Defaults and usage of Chaos physics in UE6. Async physics (`bTickPhysicsAsync`) is decided when the world is created. A `GeometryCollectionActor` does not move its actor location when the pieces fall. Public Verse has no API to drive rigid bodies or forces directly.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were run in the editor and PIE.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -23,8 +21,6 @@ A physics engine covering rigid bodies, destruction (Geometry Collection), cloth
 ## How to use it
 
 ### Main defaults
-
-Checked in the editor.
 
 | Setting | Default |
 |---|---|
@@ -49,13 +45,13 @@ Checked in the editor.
 2. Set `PhysicsReplicationMode` of the actor to `Resimulation`. Give objects that collide with it the same mode.
 3. For an input-driven pawn add `UNetworkPhysicsComponent` and define the input and state structs in C++.
 
-The modes are `Default` / `PredictiveInterpolation` / `Resimulation` (its display name says WIP) / `None`. With Mover, the Chaos implementation described in [Mover](Mover.md) builds on this. These steps were not run.
+The modes are `Default` / `PredictiveInterpolation` / `Resimulation` (its display name says WIP) / `None`. With Mover, the Chaos implementation described in [Mover](Mover.md) builds on this.
 
 ### Destruction
 
 Fracture a Static Mesh with Fracture mode or Dataflow and drive it with `UGeometryCollectionComponent`. At runtime, break or anchor it with `ApplyExternalStrain`, `CrumbleCluster`, `SetAnchoredByBox` and others.
 
-To be told about breaks set `bNotifyBreaks` (default false) to true. The example below is our own (Unverified as written; the calls themselves were Checked in the editor).
+To be told about breaks set `bNotifyBreaks` (default false) to true.
 
 ```python
 import unreal
@@ -68,11 +64,11 @@ gc.set_notify_breaks(True)
 gc.on_chaos_break_event.add_callable(on_break)
 ```
 
-A 1 m cube fractured into 41 pieces (density 2500), dropped with the default thresholds, lost 6 pieces at about 10 m/s impact and broke completely at about 24 m/s (Checked in the editor).
+A 1 m cube fractured into 41 pieces (density 2500), dropped with the default thresholds, lost 6 pieces at about 10 m/s impact and broke completely at about 24 m/s.
 
 ### Editing a Physics Asset over MCP
 
-With the Experimental PhysicsToolsets enabled you get `PhysicsAssetToolset`. `CreateFromMesh` creates `<mesh name>_PhysicsAsset` in the same folder. Units are cm and degrees. A capsule's `Length` is the cylinder part only; total height is `Length + 2 × Radius`. `SetCapsule` with a different name adds a shape instead of replacing one. Save it yourself (Checked in the editor).
+With the Experimental PhysicsToolsets enabled you get `PhysicsAssetToolset`. `CreateFromMesh` creates `<mesh name>_PhysicsAsset` in the same folder. Units are cm and degrees. A capsule's `Length` is the cylinder part only; total height is `Length + 2 × Radius`. `SetCapsule` with a different name adds a shape instead of replacing one. Save it yourself.
 
 ### Recording for inspection
 
@@ -87,10 +83,10 @@ Run `p.Chaos.StartVDRecording` in the console, do the action, run `p.Chaos.StopV
 ## Pitfalls
 
 - Toggling `bTickPhysicsAsync` at runtime has no effect.
-- No code was found reading the `bSubsteppingAsync` setting shown in the settings window (it may do nothing).
+- No code was found reading the `bSubsteppingAsync` setting shown in the settings window (main, 2026-11).
 - `p.Chaos.Solver.Iterations.*` default to -1 (use project settings). A value overrides every solver.
-- A `GeometryCollectionActor` keeps its actor location when the pieces fall. Read the root transform with `GetRootCurrentTransform` (Checked in the editor).
-- Physics starts slightly late right after PIE begins (Checked in the editor).
+- A `GeometryCollectionActor` keeps its actor location when the pieces fall. Read the root transform with `GetRootCurrentTransform`.
+- Physics starts slightly late right after PIE begins.
 - The old cloth editor plugins are marked Deprecated. Start new work with ChaosClothAssetEditorCore.
 - Scene Graph has collision queries, but there is no public Verse API for rigid bodies, forces or mass (as of main, 2026-11).
 

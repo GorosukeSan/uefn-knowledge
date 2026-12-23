@@ -1,7 +1,7 @@
 # vector3.LengthXY
 
 > 要約: （旧来の vector3）Z を無視した長さを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - `<reads>`（`LengthSquared` と違い `<computes>` ではない）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(3,4,100) / (0,0,7) の LengthXY` → `5.000000 0.000000`
+- v44.00: `(3,4,100) / (0,0,7) の LengthXY` → `5.000000 0.000000`
 
 ## 注意点
 - 水平距離は `DistanceXY` / `DistanceSquaredXY`（[../SpatialMath/DistanceXY.md](../SpatialMath/DistanceXY.md)）が `(V2 - V1).LengthXY()` と同じ。

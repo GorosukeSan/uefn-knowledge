@@ -1,7 +1,7 @@
 # vehicle_mod_box_settings
 
 > 要約: `vehicle_mod_box_spawner_device` と組み合わせて使う、ビークルモッドボックスの設定クラス。塗装色・アイコン・アイコン色・アイコンのスケールを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

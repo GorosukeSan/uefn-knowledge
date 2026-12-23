@@ -1,7 +1,7 @@
 # animation_controller
 
 > 要約: `creative_prop` の位置を動かしたりアニメーションさせたりするためのクラス。`creative_prop.GetAnimationController` で取得し、`SetAnimation` で動きを組み立てる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## 宣言
 ```verse

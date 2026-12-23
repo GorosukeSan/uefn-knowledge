@@ -1,7 +1,7 @@
 # sidekick_component
 
 > 要約: すべての Sidekick に共通する機能を管理するコンポーネント。ムードの上書き（`MoodOverride`）、ムード変更・リアクション再生のイベント、待機アニメの有効化などを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

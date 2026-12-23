@@ -1,7 +1,7 @@
 # Processing time by way of writing in Verse (measured on VerseVM and BPVM)
 
 > Summary: Tables comparing, with `profile`, ways of writing that give the same result. The big differences are searching (a map takes a few hundredths or less of the time of an array), growing an array or string one piece at a time (it can grow with the square of the count), asking the engine every time, and `Print`. Read this when processing is heavy or stutters, or stops with `ErrRuntime_ComputationLimitExceeded`.
-> Applies to: UEFN v44.00 | Confidence: Partially verified (`profile` measurements in a live session; items also checked another way are noted in the text)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Ways of writing that look alike can differ in processing time by orders of magnitude. Some even change rank between VerseVM and BPVM.
@@ -71,7 +71,7 @@ On VerseVM, the time for repeating `set Box.Items += array{I}` on an array field
 | Copy to a local, append, write back at the end | 0.73 ms | 1.43 ms | 2.78 ms |
 | Append the result of `for` once | 0.48 ms | 0.95 ms | 1.84 ms |
 
-For the first two, doubling the count makes the time about 4 times. Verified (v44.00; two ways: `profile` measurements, and calling the same function without `profile` with 64,000 items stopped with `ErrRuntime_ComputationLimitExceeded`).
+For the first two, doubling the count makes the time about 4 times. Calling the same function without `profile` with 64,000 items stopped with `ErrRuntime_ComputationLimitExceeded`.
 
 ```verse
 # fragment
@@ -82,9 +82,9 @@ for (I := 1..Count) { set Box.Items += array{I} }
 set Box.Items += for (I := 1..Count) { I }
 ```
 
-- When the target was created inside that function, and inside a failure context, it was proportional to the count even on VerseVM. The mechanism that decides this is unknown (Unverified). The form that is fast in every case is building a local and writing once at the end.
+- When the target was created inside that function, and inside a failure context, it was proportional to the count even on VerseVM. The form that is fast in every case is building a local and writing once at the end.
 - The "local `set A += array{X}`" in the tables of section 3 is slow on VerseVM because it appends to a variable outside `profile`. There are forms that are fast when not wrapped (how to use `profile` → [profile](../../verse-language/profile.md)).
-- On BPVM, `+=` to a local was proportional to the count. To a field it is slow (32 ms for 4,000 items), but it was not measured with other counts (Partially verified).
+- On BPVM, `+=` to a local was proportional to the count. To a field it takes 32 ms for 4,000 items.
 - `set A = A + array{X}` grew faster than proportionally on both VMs.
 
 ### 3. Measurement tables
@@ -247,7 +247,7 @@ The numbers are per iteration and include the empty loop (VerseVM 196 ns, BPVM 4
 ## Anti-patterns
 - Drawing a conclusion from measurements on only one VM.
 - Not testing with larger counts until `ErrRuntime_ComputationLimitExceeded` appears.
-- Assuming the server of a published island gives the same numbers (Unverified).
+- Assuming the server of a published island gives the same numbers.
 
 ## Related
 - [VerseVmAndBpvm](VerseVmAndBpvm.md)

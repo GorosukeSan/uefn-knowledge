@@ -1,7 +1,7 @@
 # supply_drop_spawner_device
 
 > Summary: Used to spawn and configure an aerial supply drop that can provide players with customized weapons/supplies.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,6 +61,3 @@ supply_drop_spawner_device<public> := class<concrete><final>(creative_device_bas
 | [Lock](Lock.md) | Locks the supply crate so `agent`s cannot open it. |
 | [Unlock](Unlock.md) | Unlocks the supply crate so `agent`s can open it. |
 | [DestroySpawnedDrops](DestroySpawnedDrops.md) | Destroys supply drops spawned by this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

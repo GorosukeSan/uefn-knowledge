@@ -1,7 +1,7 @@
 # keyframed_movement_component.HasValidAnimation
 
 > 要約: 再生できるキーフレームが設定されていれば成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ HasValidAnimation<native><public>()<decides><reads>:void
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `設定前 → 1 個設定 → 空の配列で設定し直す` → `noKeyframes=invalid afterSet=valid afterEmptySet=valid`
+- v44.00: `設定前 → 1 個設定 → 空の配列で設定し直す` → `noKeyframes=invalid afterSet=valid afterEmptySet=valid`
 
 ## 仕様
 - 空の配列で `SetKeyframes` を呼んでも、`Keyframes` は消えない（`StopInternal(false)` のあと `RelativeKeyframes.IsEmpty()` で戻る。`Reset` はその後ろ）。以前に有効な列があれば成功のまま（UEFN 実機の記録: `afterEmptySet=valid`）。

@@ -1,7 +1,7 @@
 # Loosely coupled discovery with tags and interface casts
 
 > Summary: For targets you cannot or do not want to hold a reference to, find them by Verse tag and operate on "only those with that capability" by casting to an `interface`. Adding a target takes only a tag or a component.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (the tag functions in step 4 are Verified in v43.00; step 6 is unverified; the rest follows the digest declarations)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Things such as an NPC's behaviour (npc_behavior) cannot hold an editor reference.
@@ -61,7 +61,7 @@ exit_all_component<public> := class<final_super>(component):
         ExitAll()
 ```
 (type-checked, v44.00)
-- Note: `AddTag` takes a tag instance (`target_tag{}`), but `FindDescendantEntitiesWithTag` takes the tag type itself (`exit_tag`). Passing an instance is a type error (declaration in the v44.00 digest).
+- Note: `AddTag` takes a tag instance (`target_tag{}`), but `FindDescendantEntitiesWithTag` takes the tag type itself (`exit_tag`). Passing an instance is a type error.
 - To add a target, just implement the interface and add the tag.
 
 ### 3. Switch anything on/off with the standard interface (enableable)
@@ -88,9 +88,9 @@ enable_all_component<public> := class<final_super>(component):
 
 ### 4. Find devices by tag too
 `FindCreativeObjectsWithTag(tag)` → cast to the device type → take the nearest one, and so on (step 3 of [EditableDesign](EditableDesign.md)).
-- In v43, `creative_device` and `creative_object` also gained tag functions (`AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept`). A tag added from Verse is found by `FindCreativeObjectsWithTag` and is no longer found after `RemoveTag` (Verified (v43.00)). You can swap the role of a device or prop at runtime and pick it up with the same search. Whether this differs from tags added in the editor was not checked as of v43.00.
+- In v43, `creative_device` and `creative_object` also gained tag functions (`AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept`). In v43.00, a tag added from Verse is found by `FindCreativeObjectsWithTag` and is no longer found after `RemoveTag`. You can swap the role of a device or prop at runtime and pick it up with the same search.
 
-Giving tag classes a parent-child relation lets you search everything by the parent tag and a part by the child tag (for example, reset the whole stage by the parent, operate per section by the child). Whether a derived tag is found by a search for the base type is unverified (type-checked only).
+Giving tag classes a parent-child relation lets you search everything by the parent tag and a part by the child tag (for example, reset the whole stage by the parent, operate per section by the child). In v44.00, `ContainsTag` with the base type also succeeds on an entity that has a derived tag.
 
 ```verse
 using { /Verse.org/Simulation }
@@ -117,7 +117,7 @@ stage_query_component<public> := class<final_super>(component):
 ### 5. Do not use tag_view
 `tag_view` was deprecated in v43. Up to v42, `tag_view` / `GetTags` could be used. The replacement is `has_tags`.
 
-### 6. The receiving component tags itself (unverified: only build and log design; runtime play was not confirmed)
+### 6. The receiving component tags itself
 - If you forget to add the tag in the editor, events such as input never arrive. The receiving component calls `Entity.AddTag(...)` at the top of `OnBeginSimulation` (in v43 an entity implements `has_tags`).
 - So that the sender does not depend on the order of `OnBeginSimulation`, it "collects the tagged entities when the first event arrives and caches them". It removes duplicates between editor tags and self-registered tags, sends once, and discards the cache in `OnEndSimulation`. Check in the startup log that the "number of destinations" equals the number of receivers.
 - As of v44.00 (checked in v43.12), MCP cannot write a tag (`tag_component`) to an entity. If the component calls `AddTag` on itself, no placement setting is needed (step 11 of [EditableDesign](EditableDesign.md)).

@@ -1,7 +1,7 @@
 # Verse.Clamp
 
 > Summary: Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings. Returns the median of `Val`, `A`, and `B`, such that comparisons with `NaN` operate as if `NaN > +Inf`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ Clamp<native><public>(Val:int, A:int, B:int)<computes><predicts>:int
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Clamp(5,0,3), Clamp(-1.0,0.0,1.0), Clamp(5,3,0)` → `int=3 float=0.000000 reversed=3`
+- v44.00: `Clamp(5,0,3), Clamp(-1.0,0.0,1.0), Clamp(5,3,0)` → `int=3 float=0.000000 reversed=3`
 
 ## Specification
 ```verse

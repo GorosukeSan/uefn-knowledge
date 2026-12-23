@@ -1,7 +1,7 @@
 # Scene Graph Input（entity が入力を scene_event で受ける。v44.00 では experimental）
 
 > 要約: メニューとゲーム操作が同じ入力を取り合って困る人向けに、entityが入力をイベントで受けるScene Graph Inputの使い方と注意点を紹介します。v44.00では`@experimental`なので、公開する島では使えません。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（v44.00 の digest の宣言とリリースノート。実行時の挙動は確かめていない）
+> 対象: UEFN v44.00
 
 ## 何が変わるのか
 
@@ -79,7 +79,7 @@ consumeしても、移動やジャンプのようなFortnite側の操作は止�
 
 また、`Move`の`Left`成分は、右へ動かすと正の値になります。UEの「右が正」のままです（[01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)の7と同じです）。
 
-### 4. 公式ドキュメントの補足（公式ドキュメント。実機では見ていない）
+### 4. 公式ドキュメントの補足
 
 まず**consumeは、1つのイベント（1つのphase）にだけ効きます。** `TriggerActivation`をconsumeしても、同じ押下の他のphaseは下の優先度に届きます。完全に塞ぎたい場合は、全phaseをconsumeしてください。
 
@@ -101,18 +101,13 @@ Fortniteの標準操作でだけ有効なアクションは、そのアクショ
 
 ほかに、パケット落ちで入力が欠ける件なども、v44.00で修正が告知されています。
 
-一つ要確認の点があります。公式の例は`Event.Action = Character.Jump`と、アクションを`=`で比べています。3の「`=`で比べると失敗することがある」と食い違っています。
+公式の例は`Event.Action = Character.Jump`と、アクションを`=`で比べています。v44.00では3の制限があるので、この書き方に頼らないようにします。
 
 ## やりがちな失敗
 
 公開する島で、Scene Graph Inputを前提にUIの入力を組まないようにしましょう。consumeすればFortniteの操作も止まる、と考えるのも誤りです。
 
 入力アクションを`=`で比べて振り分けるのは避けてください。`AddMapping`のcancelableを捨てて、`RemoveInputMapping`で外そうとしても、保持は外れません。
-
-## 確認したこと
-- このページの内容は、公式ドキュメント（v44.00のdigestの宣言とリリースノート）が元です。実行時の挙動は確かめていません。
-- コードは型チェック済みです（v44.00）。
-- 要確認: 入力アクションを`=`で比べたときの扱い。制限の記載と公式の例が食い違っています。
 
 ## 関連
 - [SubscriptionAndCancelables](SubscriptionAndCancelables.md)

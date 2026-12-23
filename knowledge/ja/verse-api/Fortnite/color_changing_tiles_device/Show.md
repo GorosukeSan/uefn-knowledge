@@ -1,7 +1,7 @@
 # color_changing_tiles_device.Show
 
 > 要約: このデバイスをワールドに表示する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Show<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `SetTeam(P) → Hide → Show → Reset → Disable → Enable` → `no error`
+- v44.00: `SetTeam(P) → Hide → Show → Reset → Disable → Enable` → `no error`
 
 ## 例
 ```verse

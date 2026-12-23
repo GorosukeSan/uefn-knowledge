@@ -1,7 +1,7 @@
 # item_remover_device.Enable
 
 > Summary: Enables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Enable<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Remove(P) (default settings. Last, because the inventory contents may disappear) → Disable → Enable` → `no error`
+- v44.00: `Remove(P) (default settings. Last, because the inventory contents may disappear) → Disable → Enable` → `no error`
 
 ## Example
 ```verse

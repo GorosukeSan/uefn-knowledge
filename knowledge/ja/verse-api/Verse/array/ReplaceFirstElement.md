@@ -1,7 +1,7 @@
 # array.ReplaceFirstElement
 
 > 要約: 最初に一致した要素を置き換える。無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@
 - 拡張関数: `array` の値に対して `X.ReplaceFirstElement(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ReplaceFirstElement[20, 1] / [99, 1]` → `20=[10,1,30,20] 99=fail`
+- v44.00: `ReplaceFirstElement[20, 1] / [99, 1]` → `20=[10,1,30,20] 99=fail`
 
 ## 仕様
 - 効果は `<computes><decides>`。

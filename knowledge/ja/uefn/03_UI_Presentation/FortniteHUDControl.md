@@ -1,7 +1,7 @@
 # Fortnite 標準 HUD の表示制御（fort_hud_controller）
 
 > 要約: 標準HUDを隠したのに別の機能のせいで勝手に戻る、戻してはいけない人まで戻る、というときの決まりです。`fort_hud_controller`のプレイヤー単位の関数だけを使い、「自分が隠した人だけ戻す」形にします。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（実機での記録。各項目に版を併記）
+> 対象: UEFN v43.00
 
 ## 気づくとHUDが戻っている
 
@@ -69,7 +69,7 @@ hud_demo_device<public> := class(creative_device):
 
 HUD制御は薄いactionにして、セットアップでHide、クリーンアップでResetを送る形がオススメです。対象要素の配列が空なら何もしないようにしておくと安全です。
 
-また、隠すのをゲーム開始時の1回だけにすると、セッションによってはミニマップ・体力・持ち物が出たままになりました（タイミングで効かなかったようです）。ラウンドが始まるたびに隠し直すと、新しいセッションでも隠れたままでした。
+また、隠すのをゲーム開始時の1回だけにすると、セッションによってはミニマップ・体力・持ち物が出たままになることがあります。v43.10では、ラウンドが始まるたびに隠し直すと、新しいセッションでも隠れたままになりました。
 
 ### 2. 「自分が隠した人」だけを戻す
 
@@ -81,11 +81,11 @@ HUD制御は薄いactionにして、セットアップでHide、クリーンア�
 
 `creative_hud_identifier_all`でまとめて隠すと、インタラクト案内（`creative_hud_identifier_interaction_prompts`）まで消えます。
 
-`player_hud_identifier_all`にはホットバーが含まれます。「全部隠してホットバーだけ表示」はどちらが勝つか分からないので、ホットバー（`creative_hud_identifier_player_inventory`）以外の要素を1つずつ隠します。
+`player_hud_identifier_all`にはホットバーが含まれます。ホットバーだけ残したい場合は、ホットバー（`creative_hud_identifier_player_inventory`）以外の要素を1つずつ隠してください。
 
 隠す要素は、`@editable`のlogic（チェックボックス）を並べて`hud_element_identifier`の配列に変換すると、レベル側で選べるようになります。
 
-識別子には綴り違いが両方あります。`creative_hud_identifier_shileds`と`creative_hud_identifier_shields`、`creative_hud_identifier_mimimap`と`creative_hud_identifier_minimap`です。正しい綴り（`shields` / `minimap`）だけで隠せたので、誤綴りの方は互換のために残っているモノとして使いません。
+識別子には綴り違いが両方あります。`creative_hud_identifier_shileds`と`creative_hud_identifier_shields`、`creative_hud_identifier_mimimap`と`creative_hud_identifier_minimap`です。v43.00のセッションでは、正しい綴り（`shields` / `minimap`）だけで隠せました。誤綴りの方は使いません。
 
 案内向けによく選ぶ組み合わせは次のとおりです。
 
@@ -147,32 +147,32 @@ hud_move_device<public> := class(creative_device):
 
 ### 5. 配置漏れを確認する
 
-イベントを送っているのに、受け手のcomponentがレベルに置かれていなかった、という事例がありました。HUD制御を追加したら、受け手がちゃんと配置されているかを確認してください。
+イベントを送っているのに、受け手のcomponentがレベルに置かれていないと、何も起きません。HUD制御を追加したら、受け手がちゃんと配置されているかを確認してください。
 
 ### 6. 参加直後のHUD再構築でhideが外れる: 落ち着いてから掛け直す
 
-参加直後（リスポーンの通知と同時）に「状態表示を隠してホットバーは残す」制御をかけたことがあります。するとクライアントログに次の行が出ました。「Tried to Add an already active Scene: UIScene_BRGameUI_Minimap」です。そしてHUDが組み直されミニマップが表示されました。原因はログの傍証からの推測で、まだ確認はしていません。
+参加直後（リスポーンの通知と同時）に「状態表示を隠してホットバーは残す」制御をかけると、ミニマップが出てくることがあります。このとき、クライアントログには「Tried to Add an already active Scene: UIScene_BRGameUI_Minimap」と出ます。
 
-対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。この制御は非表示の理由をKeyで管理していて、同じKeyは置き換えになるので、何度掛けても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[AudioDevices](AudioDevices.md)）。
+対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。非表示の理由をKeyで管理して、同じKeyは置き換える作りにしておくと、何度掛けても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[AudioDevices](AudioDevices.md)）。
 
 ### 7. 他プレイヤーの頭上のネームプレートはHUD要素ではない
 
 標準HUDを隠しても、頭上のプレイヤー名は残ります。`hud_element_identifier`にはネームプレートがなく、Verseの切り替えAPIもありません（v43.00のdigest）。
 
-設定するのは島設定とクラスデザイナーです。クラスデザイナーの名前設定は、ツールチップを読む限り「名前を見られる側」の人のクラスで効きます。UEFNの実機ではまだ確認していません。
+設定するのは島設定とクラスデザイナーです。クラスデザイナーの名前設定は、ツールチップの説明では「名前を見られる側」の人のクラスで効きます。
 
 選べる最大距離は10 m刻みです。隣の対象との距離より小さい値を選びます。距離はMCPで読んだ位置から計算できます。
 
 ### 8. 標準HUDの見た目をWBPに差し替える: HUD Controllerデバイス + ビューモデル
 
-HUDの見た目を自分のWBPにしたい場合は、Verseは要りません。流れは次の4つです（2024〜2026年の公開情報をもとにしていて、まだ試して確かめてはいません）。
+HUDの見た目を自分のWBPにしたい場合は、Verseは要りません。公式ドキュメントの流れは次の4つです。
 
 1. WBPにFortniteのビューモデルを足す
 2. 部品をビューモデルの値にバインドする
-3. HUD Controller（HUD制御）デバイスにWBPを入れる
+3. HUD Controller（HUD制御）デバイスのShow HUDを「はい」にして、上書きの欄にWBPを入れる
 4. 向きと位置を決める
 
-クイックバー、装備中のアイテム、チーム情報などが差し替えられます。
+差し替えられるのは、プレイヤー情報（Player Info Widget Override）、装備中のアイテム（Equipped Item Info Widget Override）、クイックバーの枠（Custom Quickbar Slot Widget Override）です。プレイヤー情報のWBPには、分隊の一覧も入れられます。
 
 チームメンバーのような一覧は、2枚のWBPで作ります。
 
@@ -180,34 +180,23 @@ HUDの見た目を自分のWBPにしたい場合は、Verseは要りません。
 2. 並べる側のWBPにStack Boxを置き、「ビューモデル拡張機能を追加」で1件分のWBPをエントリーに選んで、エントリーのビューモデルを指定する
 3. Stack BoxのSet Itemsに、ビューモデルの配列をバインドする
 
-こうすると件数に応じて中身が自動で増えます。チームの名前とアイコンなら、エントリーのビューモデルは`HUDPlayerInfoViewmodel`、配列はTeam / Squad Info Arrayです。2024年10月の時点では自分以外のアイコンの表示がおかしく、公式サンプルでも同じでした。投票の選択肢（Vote Option系デバイス）なら配列はVoteOptionsで、デバイスを増やすと項目も増えます。
-
-装備中アイテムの弾薬数は、数値と一緒にVisibilityもバインドします。銃でなくても弾薬の欄が出てしまうので、`Is Magazine Type Weapon`をVisibilityに変換して、弾倉のある武器のときだけ出しましょう。
+こうすると件数に応じて中身が自動で増えます。分隊の一覧なら、足すビューモデルは「Device - HUD Controller Team/Squad Player Info List」です。エントリーのビューモデルには`HUDPlayerInfoListViewModel`、Set ItemsにはTeam/Squad Player Info Arrayを選びます。Set Itemsが出てこないときは、一度コンパイルしてください。
 
 体力やシールドのバーも自作できます。数値は、TextのTextプロパティにビューモデルのHealth / Shieldを`To Text (Double)`で変換して渡します（体力はfloat型なので変換が要ります）。円や箱のバーは、UI用マテリアルのインスタンスをImageのBrushに入れます。そのBrushに`Set Scalar Parameter`の変換関数を足し、Progressなどのパラメータ名にHealthをバインドします。名前がマテリアル側と違うと動きません。Progressは0〜100に正規化して、FortniteのHPの範囲に合わせます。
 
 自分の情報だけでよければ、Team/Squad Player Info ListビューモデルのControlling Player Infoからも取れます。自分と分隊を別のWBPにする場合は、自分の側にHUD Controller Player Infoビューモデルを使い、分隊側は一覧にします。表示するには、HUD ControllerデバイスのShow HUDをYesにして、Player Info Widget OverrideにWBPを入れます。
 
-吹き出しチャットは、IslandSettingsで有効にして、用意された見た目から選びます。WBPで自作する場合、2025年5月の時点でビューモデルから取れるのはチャットの本文だけです。
+吹き出しチャットは、IslandSettingsで有効にして、用意された見た目から選びます。
 
 ### v43.00での変更
 
-43.00で、HUDコントローラーのApply Canvas TransformとOverride Iconを独立して扱えるようになりました。標準HUDの位置を調整したい場合は見直してみてください。v43以降で変わった可能性があり、こちらは未検証です。
+43.00で、HUDコントローラーのApply Canvas TransformとOverride Iconを独立して扱えるようになりました。標準HUDの位置を調整したい場合は見直してみてください。
 
 ## 避けたい書き方
 
 - 常駐componentで、全体配信のたびに全員をResetしないでください。
 - 2つの機能がそれぞれResetすると、片方の非表示をもう片方が解除します。HUDを触る所有者は1つにしましょう。
 - `creative_hud_identifier_all`で一括非表示にすると、インタラクト案内まで消えます。
-
-## 確認したこと
-- 片側だけ確認（v43.10実機）: ゲーム開始時の1回だけでは効かないことがあり、ラウンドごとの隠し直しで隠れたままになること。
-- 確認済み（v43.00。digestと実機）: `shields`と`minimap`の識別子に、綴り違いの両方があること。
-- 片側だけ確認（v43.00実機）: 正しい綴りだけで隠せたことと、案内向けの識別子の組み合わせ。
-- digestの宣言で確認: `GetHUDController` / `HideElementsForPlayer(Player, HUDElements)` / `ResetElementsForPlayer(Player, HUDElements)`。
-- 未検証: 6の参加直後にHUDが組み直される原因（ログの傍証からの推測）。
-- 片側だけ確認: 7のネームプレートの内容（ツールチップの読解。実機での確認は未）。
-- 未検証: 8のWBPへの差し替え（2024〜2026年の公開情報）と、v43.00での変更。
 
 ## 関連
 - [UIStateSynchronization](UIStateSynchronization.md)

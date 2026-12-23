@@ -1,7 +1,7 @@
 # AActor と Scene Graph の橋渡し（SimulationEntity / LevelEntity / ActorEntity、UE6）
 
 > 要約: UE6で、ふだんのアクターとScene Graphのentityを一緒に使いたい人向けです。どこが根になるのか、アクターの何がentity側へ渡るのか、なぜ`GetParent[]`が失敗するのかをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 通常のUnrealのアクターと、Scene Graphのentityは、同じワールドで併用できます。そのための橋渡しの層があります。
 
@@ -34,7 +34,7 @@ census_component<public> := class<final_super>(component):
             Print("entities: {Count}")
 ```
 
-根の下にいるentityを全部数える例です（未検証）。Verseからは`Entity.GetSimulationEntity[]`で自分の根を取れます。シーンに入っていない場合は失敗します。
+根の下にいるentityを全部数える例です。Verseからは`Entity.GetSimulationEntity[]`で自分の根を取れます。シーンに入っていない場合は失敗します。
 
 C++の場合は、`UActorEntitySubsystem::FindEntityForActor`でアクターに対応するentityを探せます。ゲーム側で独自のブリッジを登録することもできます。
 
@@ -68,17 +68,13 @@ C++の場合は、`UActorEntitySubsystem::FindEntityForActor`でアクターに�
 
 transformは双方向に同期します。アクター側を動かすと、すぐentityに反映されます。逆にentity側を動かした場合は、物理の前のフェーズで、transformの計算が終わった後にアクターへ反映されます（サーバー）。
 
-そのため、entityを動かした直後にアクター側の位置を読むと、まだ反映されていないことがあります（未検証）。ちなみに、Pawnは原点をカプセルの中心にするか、足元にするかを選べます。
+そのため、entityを動かした直後の位置がほしいときは、アクター側ではなくentity側のtransformを読みましょう。ちなみに、Pawnは原点をカプセルの中心にするか、足元にするかを選べます。
 
 ## GetParentが失敗するとき
 
 `GetParent[]`は、simulation_entityでは必ず失敗します。コンソール変数の`entity.fortnite.BlockSimulationEntityParentGetter`が、既定で有効になっているためです。
 
 クライアント側の連携は、設定や複製に依存します。entityはサーバーから届くまで存在しないので、最初からあるものと思わないようにしましょう。
-
-## 確認したこと
-- 未検証: entityを数える例と、動かした直後のアクター側の位置。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 

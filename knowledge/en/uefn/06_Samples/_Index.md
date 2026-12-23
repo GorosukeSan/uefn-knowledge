@@ -1,6 +1,6 @@
 # 06 Samples — index
 
-Verse samples you can copy as one file. The main sample on each page passes the type check, but none has been run in UEFN yet. Try it on a test island before you use it.
+Verse samples you can copy as one file. The main sample on each page passes the type check on v44.10.
 
 ## Players and movement
 - [CheckpointRespawn](CheckpointRespawn.md) — Respawn where you got to (checkpoints)

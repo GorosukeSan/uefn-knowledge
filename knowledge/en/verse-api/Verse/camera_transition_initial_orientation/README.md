@@ -1,7 +1,7 @@
 # camera_transition_initial_orientation
 
 > Summary: Controls the initial orientation of the incoming camera when a `camera_transition` starts.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ camera_transition_initial_orientation<native><public> := enum<open>:
 - `@available {MinUploadedAtFNVersion := 4110}` (usable in projects uploaded with v41.10 or later)
 
 ## Behavior summary
-- Values can be compared with `=` (the same values match, different values do not) (partially verified (v44.00, in the editor)).
+- Values can be compared with `=` (the same values match, different values do not) (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Name the values of camera_transition_initial_orientation with case and compare with =` → `a=PreviousYawPitch b=PreviousRelativeTarget equal=f self=t`
+- v44.00: `Name the values of camera_transition_initial_orientation with case and compare with =` → `a=PreviousYawPitch b=PreviousRelativeTarget equal=f self=t`

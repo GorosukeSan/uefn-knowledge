@@ -1,7 +1,7 @@
 # fort_leashable.SetLeashPosition
 
 > Summary: Set custom leash position. 'InnerRadius' ranges from 0.0 to 20000.0 (in centimeters). 'OuterRadius' ranges from 0.0 to 20000.0 (in centimeters) and no less than 'InnerRadius'.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

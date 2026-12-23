@@ -1,7 +1,7 @@
 # boost_pad_rocketracing_device
 
 > 要約: 上を走る Rocket Racing の乗り物に速度を加えるブーストパッド。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -31,6 +31,3 @@ boost_pad_rocketracing_device<public> := class<concrete><final>(creative_device_
 | [Enable](Enable.md) | Enable this device. While enabled, this applies speed to Rocket Racing Vehicles driving over it. |
 | [Disable](Disable.md) | Disable this device. While disabled, this will not affect Rocket Racing Vehicles driving over it. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

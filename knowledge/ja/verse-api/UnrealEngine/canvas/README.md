@@ -1,7 +1,7 @@
 # canvas
 
 > 要約: ウィジェットを任意の位置に配置できるコンテナウィジェット。スロットの一覧 `Slots` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

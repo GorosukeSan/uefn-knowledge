@@ -1,7 +1,7 @@
 # add_item_result
 
 > 要約: アイテム追加の結果を表すクラス。追加されたアイテム（`AddedItems`）と変更されたアイテム（`ModifiedItems`）を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

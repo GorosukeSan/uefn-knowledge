@@ -1,7 +1,7 @@
 # hearing_detector_component.Subscribe
 
 > 要約: 受け取る entity と絞り込み関数を登録し、聞こえたイベントをその entity へ送る。cancelable を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ Subscribe<public>(Receiver:entity, Filter:hearing_filter)<transacts>:cancelable 
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `検出箱の中に passive emitter を置いて 0.3 秒 → Cancel 後に Emit` → `events=[] afterCancelAndEmit=[]`
+- v44.00: `検出箱の中に passive emitter を置いて 0.3 秒 → Cancel 後に Emit` → `events=[] afterCancelAndEmit=[]`
 
 ## 仕様
 - 実機: 検出箱の中に passive の emitter を置いて 0.3 秒待っても、`Cancel` 後に `Emit` しても、受け取ったイベントは `[]`（このときはイベントそのものが届いていない）。

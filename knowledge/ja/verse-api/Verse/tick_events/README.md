@@ -1,7 +1,7 @@
 # tick_events
 
 > 要約: フレーム更新の離散的なフェーズを表すクラス。`PrePhysics`・`PostPhysics` などを購読できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

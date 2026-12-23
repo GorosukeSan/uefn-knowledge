@@ -1,7 +1,7 @@
 # add_member_error
 
 > 要約: `agent_group.AddMember` が返すエラーすべての基底クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/AgentGroup`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
 
 ## 宣言
 ```verse

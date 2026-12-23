@@ -1,7 +1,7 @@
 # health_component.SignalHealed
 
 > 要約: OnHealed を出す（protected。派生クラスから呼ぶ）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SignalHealed<native><protected>(Result:health_adjustment_result)<transacts>:void
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `health_component の派生で SignalHealed → OnHealed の回数` → `onHealed=1`
+- v44.00: `health_component の派生で SignalHealed → OnHealed の回数` → `onHealed=1`
 
 ## 例
 ```verse

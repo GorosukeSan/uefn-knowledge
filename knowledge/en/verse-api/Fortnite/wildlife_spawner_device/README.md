@@ -1,7 +1,7 @@
 # wildlife_spawner_device
 
 > Summary: Used to customize the properties of NPCs spawned by this device. Changing properties will only affect newly spawned wildlife creatures.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -233,5 +233,5 @@ wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Count, limit and settings as placed` → `agents=4 limit=10 canTame=true canRide=false energy=100/100 speed=1.000000 invincible=false`
+- v44.00: `Count, limit and settings as placed` → `agents=4 limit=10 canTame=true canRide=false energy=100/100 speed=1.000000 invincible=false`
 <!-- CHK:BEGIN -->

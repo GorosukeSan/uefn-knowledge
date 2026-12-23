@@ -1,7 +1,7 @@
 # vector3.LengthSquaredXY
 
 > Summary: Returns the squared length of `V` as if `V.Z = 0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - `<reads>` (unlike `LengthSquared`, it is not `<computes>`).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `LengthSquaredXY of (3,4,100)` → `25.000000`
+- v44.00: `LengthSquaredXY of (3,4,100)` → `25.000000`
 
 ## Notes
 - Horizontal distance: `DistanceXY` / `DistanceSquaredXY` ([../SpatialMath/DistanceXY.md](../SpatialMath/DistanceXY.md)) is the same as `(V2 - V1).LengthSquaredXY()`.

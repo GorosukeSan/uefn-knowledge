@@ -1,7 +1,7 @@
 # fort_vehicle.TeleportTo
 
 > 要約: `fort_vehicle`を指定した`Position`と`Rotation`へテレポートする。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Vehicles`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@ TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.o
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、TeleportTo の成否と位置の変化・IsInAir）: `止まっているとき → 10m 上へ TeleportTo して 0.2 秒後 → 3 秒後 の IsOnGround / IsInAir / IsInWater` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
+- v44.00: `止まっているとき → 10m 上へ TeleportTo して 0.2 秒後 → 3 秒後 の IsOnGround / IsInAir / IsInWater` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
 
 ## 例
 ```verse

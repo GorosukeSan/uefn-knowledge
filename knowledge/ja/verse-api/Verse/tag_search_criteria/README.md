@@ -1,7 +1,7 @@
 # tag_search_criteria
 
 > 要約: 古い tag API の詳しい検索条件（Required / Preferred / Exclusion と SortType）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -32,4 +32,4 @@ tag_search_criteria<native><public> := class:
 | `SortType` | `SortType<native><public>:tag_search_sort_type = external {}` | Flag to request sorting the results by tag. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `tag_search_criteria{} の既定値` → `required=0 preferred=0 exclusion=0 sorted=true`
+- v44.00: `tag_search_criteria{} の既定値` → `required=0 preferred=0 exclusion=0 sorted=true`

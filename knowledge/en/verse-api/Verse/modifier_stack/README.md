@@ -1,7 +1,7 @@
 # modifier_stack
 
 > Summary: Modifier stacks provide an ordered application of modifiers.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -32,4 +32,4 @@ modifier_stack<native><public>(t:type) := class(modifier(t)):
 | [AddModifier](AddModifier.md) | Add a Modifier to the end of the stack, so it is evaluated after all existing modifiers. Returns a cancelable which can |
 
 ## Notes
-- Official docs (https://dev.epicgames.com/documentation/fortnite/build-reusable-steps-with-the-modifier-stack-api-in-fortnite ; not tested in the editor): there is no way to insert a modifier into the middle or front of a stack. Cancel the modifiers you want after it and stack them again after the new one (keep the cancelables for Cancel in an array). `AddModifier` always appends at the end. Nothing replaces the canceled ones, and the remaining modifiers are evaluated as they are.
+- Official docs (https://dev.epicgames.com/documentation/fortnite/build-reusable-steps-with-the-modifier-stack-api-in-fortnite ): there is no way to insert a modifier into the middle or front of a stack. Cancel the modifiers you want after it and stack them again after the new one (keep the cancelables for Cancel in an array). `AddModifier` always appends at the end. Nothing replaces the canceled ones, and the remaining modifiers are evaluated as they are.

@@ -1,7 +1,7 @@
 # rng_device
 
 > 要約: 最小値と最大値の間で乱数を生成するデバイス。生成値が勝利値以上なら `WinEvent`、未満なら `LoseEvent` を発する。最大値・最小値が出たときのイベントもある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -61,6 +61,3 @@ rng_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Randomly generate a number between *Value Limit 1* and *Value Limit 2*. * If the number is >= *Winning Value* then `WinE |
 | [Cancel](Cancel.md) | Cancels the active number generation. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

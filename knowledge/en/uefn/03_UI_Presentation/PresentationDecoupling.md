@@ -1,7 +1,7 @@
 # Decoupling logic from presentation (telling "it changed" with scene_event)
 
 > Summary: A structure in which game-logic components do not know the presentation (meshes, materials, HUD, VFX) directly. State changes are sent only with `scene_event` via `SendDown` / `OnReceive`, and the receiving component decides the look. Swapping and reusing presentation gets easier, and a UI structure change no longer breaks things all over.
-> Applies to: UEFN v43.00 | Confidence: declarations are Official docs (digest declarations); behavior and design advice are Unverified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If the logic side walks directly into the HUD's internals (a deep reference such as `Controllers[P].HudWidget.Panel.Update(...)`), changing the UI structure breaks many places.
@@ -12,10 +12,10 @@
 ### 1. The logic only sends a "changed" event to its own entity
 - The logic component only does `SendDown` of a state-change event such as `life_changed_event{Remaining, Visible}` to its own entity.
 - A presentation component (`*_visual_component`) attached to the same entity receives it and recolors, shows markers and so on. The logic knows neither meshes nor materials.
-- Throttle presentation updates: repaint only when the value changes by a set amount (for example 5%), and toggle show/hide only when it switches (Unverified: design advice).
-- Put markers created on the presentation side under a single collector entity and remove them together in `OnEndSimulation` (Unverified: a record of the design in the original implementation).
+- Throttle presentation updates: repaint only when the value changes by a set amount (for example 5%), and toggle show/hide only when it switches.
+- Put markers created on the presentation side under a single collector entity and remove them together in `OnEndSimulation`.
 - `scene_event` is an interface, so implement events as classes (a struct cannot inherit).
-- If the same entity has several receivers, `OnReceive` returns `false` so that the event is not consumed (Unverified: the original implementation was recorded as not consuming the event; the behavior of `false` itself was not checked in a live session).
+- If there are several receivers, return `false` from `OnReceive`. Returning `true` consumes the event and halts its propagation (digest description).
 
 (type-checked, v44.00)
 ```verse

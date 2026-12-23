@@ -1,7 +1,7 @@
 # hearing_emitter_component.ParticipatesInBroadphase
 
 > Summary: hearing_emitter_component.ParticipatesInBroadphase
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ParticipatesInBroadphase<protected>()<transacts>:logic = external {}
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `ParticipatesInBroadphase() from a derived class` → `broadphase=true`
+- v43.12: `ParticipatesInBroadphase() from a derived class` → `broadphase=true`
 
 ## Specification
 - In the editor (v43.12): calling `ParticipatesInBroadphase()` from a derived class gives `broadphase=true`.

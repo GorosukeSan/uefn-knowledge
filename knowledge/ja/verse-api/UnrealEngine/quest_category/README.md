@@ -1,7 +1,7 @@
 # quest_category
 
 > 要約: クエストの集合を表すカテゴリ（主に UI 用）。`has_icon`・`has_description` を継承し、並び順 `SortOrder` と親 `Parent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

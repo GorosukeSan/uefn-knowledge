@@ -1,7 +1,7 @@
 # fort_inventory_ammo_component
 
 > Summary: `fort_inventory_ammo_component` is the inventory for Fortnite ammo.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -14,4 +14,4 @@ fort_inventory_ammo_component<native><public> := class<final>(fort_inventory_com
 - Directly under the player's root inventory (an untyped inventory_component) there are 9 fort inventories (GetInventories returns 9).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddItem an assault rifle to the ammo slot` → `weaponIntoAmmo=error items=0`
+- v44.00: `AddItem an assault rifle to the ammo slot` → `weaponIntoAmmo=error items=0`

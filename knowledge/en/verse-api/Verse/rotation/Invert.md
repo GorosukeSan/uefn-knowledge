@@ -1,7 +1,7 @@
 # rotation.Invert
 
 > Summary: Makes a `rotation` by inverting `Rotation` such that `ApplyRotation(Rotation, Rotation.Invert())) = IdentityRotation`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,8 +21,8 @@
 - The function `ApplyRotation` mentioned in the digest description is not in the digest of v43.12 (it can be read as `*`).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The difference between R * R.Invert() and the identity rotation` → `0.000000`
-- Verified (v44.00, in the editor; a vector returns to the original after a round trip, and distance 0 from a rotation made with the opposite angle): `Does a vector return to itself after R and then R.Invert()? Distance to the rotation built from the same axis with the opposite angle` → `vector=1 vsNegAngle=1`
+- v44.00: `The difference between R * R.Invert() and the identity rotation` → `0.000000`
+- v44.00: `Does a vector return to itself after R and then R.Invert()? Distance to the rotation built from the same axis with the opposite angle` → `vector=1 vsNegAngle=1`
 
 ## Notes
 - The inverse of a combined rotation reverses the order (`B.Invert() * A.Invert()`).

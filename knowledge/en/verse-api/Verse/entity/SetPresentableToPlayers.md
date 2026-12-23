@@ -1,7 +1,7 @@
 # entity.SetPresentableToPlayers
 
 > Summary: Assign the players that this entity will be presented to. False = presentable to everyone, array = presentable to no one.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,9 +16,9 @@
 - Extension function: call `X.SetPresentableToPlayers(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Set option{array{}} and read it back` → `list(0)`
-- Partially verified (v44.00, in the editor): `Set option{array{}} on the parent → GetPresentableToPlayers() of the child` → `child false(all)`
-- Partially verified (v44.00, in the editor): `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
+- v44.00: `Set option{array{}} and read it back` → `list(0)`
+- v44.00: `Set option{array{}} on the parent → GetPresentableToPlayers() of the child` → `child false(all)`
+- v44.00: `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
 
 ## Specification
 - Setting it on the parent leaves the child's `GetPresentableToPlayers()` at `false` (UEFN editor record). The child gets no setting of its own.

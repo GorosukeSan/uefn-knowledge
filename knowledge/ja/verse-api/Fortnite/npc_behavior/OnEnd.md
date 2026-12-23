@@ -1,7 +1,7 @@
 # npc_behavior.OnEnd
 
 > 要約: NPCがシミュレーションから取り除かれたときに呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ OnEnd<native_callable><public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 仕様（宣言）
-- NPC がシミュレーションから取り除かれるときに呼ばれる、というのが digest の説明。`OnBegin` で始めた仕事との対応は digest の説明からの推測で、実機では未確認。<!-- extra -->
+- NPC がシミュレーションから取り除かれるときに呼ばれる、というのが digest の説明。<!-- extra -->
 
 ## 例
 ```verse

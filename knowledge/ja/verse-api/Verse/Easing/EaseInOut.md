@@ -1,7 +1,7 @@
 # Easing.EaseInOut
 
 > 要約: ゆっくり始まりゆっくり終わるイージング。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse/Easing`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse/Easing`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ EaseInOut<native_callable><public>(Value:float)<reads>:float = external {}
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `EaseInOut(0.25), (0.5)` → `0.129162 0.500000`
+- v44.00: `EaseInOut(0.25), (0.5)` → `0.129162 0.500000`
 
 ## 仕様
 - `CubicBezier(0.42, 0.0, 0.58, 1.0)` の結果との差は 0（UEFN 実機）。

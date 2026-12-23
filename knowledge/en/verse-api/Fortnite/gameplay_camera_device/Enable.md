@@ -1,7 +1,7 @@
 # gameplay_camera_device.Enable
 
 > Summary: Enables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ Enable<public>():void = external {}
 - A separate mechanism from the Scene Graph camera (`camera_director_component.AddCamera`). The number of camera_component among the player's descendants stays 1.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Call Disable → Enable on orbit and see whether it returns` → `orbit Disable->Enable returned`
+- v44.00: `Call Disable → Enable on orbit and see whether it returns` → `orbit Disable->Enable returned`
 
 ## Example
 ```verse

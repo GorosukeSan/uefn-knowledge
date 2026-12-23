@@ -1,7 +1,7 @@
 # overlord_spire_device.IsEnabled
 
 > Summary: Succeeds if the device is enabled. Fails if the Spire is disabled. While disabled, the Spire is deactivated and will not react to approaching players, nor take damage.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEnabled[]` → `true`
+- v44.00: `IsEnabled[]` → `true`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # array
 
 > Summary: array
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@
 | [Last](Last.md) (extension) | Returns the last element in `Input` if one exists. Fails if `Input.Length = 0`. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Array Length, indices 2 / 3 / -1, +, Slice[1,3]` → `len=3 at2=30 at3=fail atNeg=fail concat=4 slice=2`
+- v44.00: `Array Length, indices 2 / 3 / -1, +, Slice[1,3]` → `len=3 at2=30 at3=fail atNeg=fail concat=4 slice=2`
 
 ## Specification
 

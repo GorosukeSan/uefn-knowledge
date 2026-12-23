@@ -1,7 +1,7 @@
 # game_action_causer
 
 > Summary: Implemented by Fortnite objects that can be passed through game action events, such as damage and heal. For example: player, vehicle, or weapon.  Event Listeners often use `game_action_causer` to pass along additional information about what weapon caused the damage. Systems will then use that information for completing quests or processing game specific event logic.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # classifiable_subset.FilterByType
 
 > Summary: Returns a new set that contains all the elements in `InSet` that are of type `element_type`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@
 - Extension function: call `X.FilterByType(...)` on a value of `classifiable_subset`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `FilterByType(b) on a set of a and b` → `a=fail b=ok`
+- v44.00: `FilterByType(b) on a set of a and b` → `a=fail b=ok`
 
 ## Example
 ```verse

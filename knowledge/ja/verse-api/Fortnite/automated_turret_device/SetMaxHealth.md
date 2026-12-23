@@ -1,7 +1,7 @@
 # automated_turret_device.SetMaxHealth
 
 > 要約: 最大体力を設定する。現在体力は、最大に対する割合を保って変わる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,8 +13,8 @@ SetMaxHealth<override>(MaxHealth:float)<transacts>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetMaxHealth(2 倍) / SetMaxHealth(10) → GetMaxHealth と GetHealth` → `max=2000.000000->4000.000000 healthAfter=4000.000000 | max10 health=10.000000`
-- 片側だけ確認（v44.00 実機）: `体力を半分にしてから最大を 2 倍・1/4 に変え、満タンでないときの現在体力の動きを見る` → `half=1000.000000 | max x2: max=4000.000000 health=2000.000000 | max /4: max=500.000000 health=250.000000`
+- v44.00: `SetMaxHealth(2 倍) / SetMaxHealth(10) → GetMaxHealth と GetHealth` → `max=2000.000000->4000.000000 healthAfter=4000.000000 | max10 health=10.000000`
+- v44.00: `体力を半分にしてから最大を 2 倍・1/4 に変え、満タンでないときの現在体力の動きを見る` → `half=1000.000000 | max x2: max=4000.000000 health=2000.000000 | max /4: max=500.000000 health=250.000000`
 <!-- CHK:BEGIN -->
 
 ## 注意点

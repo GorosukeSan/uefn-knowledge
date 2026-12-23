@@ -1,7 +1,7 @@
 # Characters.GetFortCharacter
 
 > 要約: `InAgent` の `fort_character` を返す。`fort_character` でなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `agent` の値に対して `X.GetFortCharacter(...)` と呼ぶ
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、同じ相手から 2 回取った character の一致と、逆向きの GetAgent の一致）: `P.GetFortCharacter[] を 2 回 → 同じ物か・GetAgent が P か・IsActive → 普通の entity には無い（agent だけ）` → `same=1 agentIsP=1 active=1 players=1`
+- v44.00: `P.GetFortCharacter[] を 2 回 → 同じ物か・GetAgent が P か・IsActive → 普通の entity には無い（agent だけ）` → `same=1 agentIsP=1 active=1 players=1`
 
 ## 例
 ```verse

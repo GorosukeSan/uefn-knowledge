@@ -1,7 +1,7 @@
 # has_tags.RemoveAllTagsExcept
 
 > Summary: Removes all tag instances that are not of type `tag_type`, succeeds if at least one instance was removed, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -20,8 +20,8 @@ RemoveAllTagsExcept<native_callable><public>(tag_types:[]castable_subtype(tag))<
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveAllTagsExcept[p24_parent_tag] on an entity with child and a` → `exceptParent=ok child?=t a?=f`
-- Partially verified (v44.00, in the editor): `RemoveAllTagsExcept[empty array] twice on an entity that has a and b` → `exceptEmpty=ok a?=f b?=f again=fail`
+- v44.00: `RemoveAllTagsExcept[p24_parent_tag] on an entity with child and a` → `exceptParent=ok child?=t a?=f`
+- v44.00: `RemoveAllTagsExcept[empty array] twice on an entity that has a and b` → `exceptEmpty=ok a?=f b?=f again=fail`
 
 ## Example
 ```verse

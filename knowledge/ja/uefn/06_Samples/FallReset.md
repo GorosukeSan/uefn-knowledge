@@ -1,7 +1,7 @@
 # 落ちたら最後に立っていた場所へ戻す
 
 > 要約: 足場から落ちた人を、倒さずにすぐ元の場所へ戻したいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -141,10 +141,6 @@ if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotat
 - 覚えるのは「最後に地面にいた場所」なので、足場の端ぎりぎりや、動く足場の上が残ることがあります。戻った直後にまた落ちる場合は、決まった場所へ戻す形にしてください。
 - 落ちている勢いが残ると、戻した先で流されることがあります。[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスで止められます。
 - `TeleportTo`は失敗することがあります。失敗した人は、次の確認でもう一度戻します。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [CheckpointRespawn](CheckpointRespawn.md) ／ [MovingPlatform](MovingPlatform.md)

@@ -1,7 +1,7 @@
 # scout_spire_device
 
 > 要約: プレイヤーに様々な攻撃をしてくるボス的な環境エンカウンターのデバイス。起動距離、体力、シールド、レーザー攻撃のダメージなどを設定でき、起動・停止・破壊のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -173,6 +173,3 @@ scout_spire_device<public> := class<concrete><final>(creative_device_base, has_s
 | [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire's health has reached 0. Fails otherwise. |
 | [Reset](Reset.md) | Resets the Spire to its initial state. |
 | [Despawn](Despawn.md) | Hides the spire immediately without playing any vfx * Does nothing if the Spire is already destroyed or despawned. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

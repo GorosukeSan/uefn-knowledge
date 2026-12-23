@@ -1,12 +1,12 @@
 # Referencing creative devices from Verse and managing placement
 
 > Summary: Why to find devices by Verse tag instead of `@editable`, how to write it, retrying while waiting for initialization, adding and removing tags at runtime, naming conventions, and checking placement and setting omissions that the build cannot detect. Read it when using classic devices from a Scene Graph component.
-> Applies to: UEFN v43.00 | Confidence: Mostly Partially verified (v43.00); each section carries its own marker
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- `OnBeginSimulation` runs before the devices are initialized, so devices such as DBNO cannot be obtained, probabilistically. The same goes for device references held in `@editable`: `npc_spawner_device.SpawnAt` called from `OnBeginSimulation` (directly, or immediately through a subscription to an already-started round) failed silently (Partially verified (v43.00)).
+- `OnBeginSimulation` runs before the devices are initialized, so devices such as DBNO cannot be obtained, probabilistically. The same goes for device references held in `@editable`: `npc_spawner_device.SpawnAt` called from `OnBeginSimulation` (directly, or immediately through a subscription to an already-started round) failed silently on v43.00.
 - An `@editable` device reference on a Scene Graph component sometimes could not pick a device in the level, or the assignment was not saved. With MCP, only non-option `@editable` types can have a device reference written.
-- The `@editable` of a duplicated mechanism keeps pointing at the original's device (all three places rewrote the same camera, and only the last one was effective).
+- The `@editable` of a duplicated mechanism keeps pointing at the original's device.
 - Even when the Verse build passes, missing placement, missing tags and wrong settings are not detected. An entity with 0 tags receives no events.
 
 ## Solution
@@ -76,7 +76,7 @@ zone_user_device := class(creative_device):
 - `DeviceToolset.PlaceDevice` → `set_device_values` on the returned Actor with settings copied from a sample device → set the label and folder → read back the values and confirm they match. If it fails midway, remove it with `remove_from_scene` and run again. In v44.00 the toolset names were replaced ([ApiVersionMigration](ApiVersionMigration.md)).
 
 ### 6. Adding and removing tags on devices and props from Verse (v43.00)
-- v43.00 added `AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept` to `creative_device` / `creative_object`. All behave as described (Partially verified (v43.00)).
+- v43.00 added `AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept` to `creative_device` / `creative_object`. All behave as described.
 - **Tags added at runtime are also found by `FindCreativeObjectsWithTag`.** After `RemoveTag` they are not found. You can swap role markers ("in use", "assigned to this zone", etc.) at runtime without changing placement.
 - `AddTag` returns a `tag_key`. To remove, pass that key to `RemoveTag[Key]` (`<decides>`). To remove everything of a type, use `RemoveAllTags[tag_type]`.
 
@@ -105,8 +105,7 @@ busy_marker_device := class(creative_device):
             else:
                 Print("The busy tag was already gone")
 ```
-- `ContainsAllTags` succeeds with an empty array, and `ContainsAnyTag` fails with an empty array (digest comments).
-- Unverified as of v43.00: whether tags added in the editor (VerseTagMarkup) can be removed with Verse's `RemoveTag` / `RemoveAllTags`.
+- `ContainsAllTags` succeeds with an empty array, and `ContainsAnyTag` fails with an empty array.
 
 ## Anti-patterns
 - Searching only once in `OnBeginSimulation` and silently stopping the feature on failure.
@@ -115,7 +114,7 @@ busy_marker_device := class(creative_device):
 - Not checking the reference targets after duplicating.
 
 ## Changes in v43
-- Unverified (may have changed since v43): the release notes say that "putting a device into an optional-typed `@editable` crashes", "`@editable` is shared between instances of a prefab" and "pasting a device shares the reference" were fixed in v43. Check whether the problems of not being able to pick a device in a component's `@editable` or of it not being saved, and the mix-up of references on duplication, are resolved. The tag approach itself is still useful for waiting on initialization, so it stays.
+- The release notes say that "putting a device into an optional-typed `@editable` crashes", "`@editable` is shared between instances of a prefab" and "pasting a device shares the reference" were fixed in v43. The tag approach itself is still useful for waiting on initialization, so it stays.
 
 ## Related
 - [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md)

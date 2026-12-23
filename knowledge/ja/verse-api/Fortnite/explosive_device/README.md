@@ -1,7 +1,7 @@
 # explosive_device
 
 > 要約: 破壊または作動したときに周囲の半径内にダメージを与えるハザード。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -36,6 +36,3 @@ explosive_device<public> := class<concrete><final>(creative_device_base):
 | [Hide](Hide.md) | Hides this device from the world. |
 | [Reset](Reset.md) | Resets this device. |
 | [Explode](Explode.md) | Triggers this device to explode. Passes `Agent` as the instigator of the resulting `ExplodedEvent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

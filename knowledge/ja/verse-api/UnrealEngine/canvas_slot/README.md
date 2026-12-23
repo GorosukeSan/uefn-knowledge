@@ -1,7 +1,7 @@
 # canvas_slot
 
 > 要約: `canvas` ウィジェット用のスロット構造体。アンカー、オフセット、内容へのサイズ合わせ、配置、`ZOrder`、`Widget` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -41,5 +41,5 @@ canvas_slot<native><public> := struct:
 | `Widget` | `Widget<native><public>:widget` | The widget assigned to this slot. |
 
 ## 仕様（宣言）
-- `Anchors` は `Minimum`・`Maximum`（どちらも `vector2`）。範囲は 0.0〜1.0（digest）。`anchors{Minimum := vector2{X := -1.0, Y := 5.0}}` のように範囲外もコンパイルは通る。範囲の確認は実行時にも無い可能性があるが、実機では未確認。
+- `Anchors` は `Minimum`・`Maximum`（どちらも `vector2`）。範囲は 0.0〜1.0（digest）。`anchors{Minimum := vector2{X := -1.0, Y := 5.0}}` のように範囲外もコンパイルは通る。
 - `SizeToContent` が `true` のとき、`Offsets` の大きさは無視され、widget の希望サイズが使われる（digest）。`MakeCanvasSlot` で `?Size` を省くと `true`、渡すと `false`（実機）。

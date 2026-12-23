@@ -1,7 +1,7 @@
 # hearing_emitter_component.GetPassiveHearingData
 
 > Summary: Returns this emitter's passive hearing_data.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetPassiveHearingData<public>()<transacts>:hearing_data = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPassiveHearingData of an emitter with PassiveEmissionLoudness=50` → `loudness=50.000000 pos=(L=-600.000000,U=2000.000000,F=0.000000) tags=0 entityPos=(L=-600.000000,U=2000.000000,F=0.000000)`
+- v44.00: `GetPassiveHearingData of an emitter with PassiveEmissionLoudness=50` → `loudness=50.000000 pos=(L=-600.000000,U=2000.000000,F=0.000000) tags=0 entityPos=(L=-600.000000,U=2000.000000,F=0.000000)`
 
 ## Specification
 - In the editor: `loudness=50.000000` of the `PassiveEmissionLoudness=50` emitter, `pos` matches the entity position, `tags=0`.

@@ -1,7 +1,7 @@
 # elimination_feed_device
 
 > Summary: Used to send custom messages to the elimination feed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -27,6 +27,3 @@ elimination_feed_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Activates this device. `Agent` is used as the instigator of the action. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

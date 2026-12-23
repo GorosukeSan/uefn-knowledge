@@ -1,7 +1,7 @@
 # camera_modifier_stack.Evaluate
 
 > Summary: Returns a camera_state which is the input evaluated against each modifier in the stack, executed in stack order.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,13 +14,13 @@ Evaluate<native><override>(InValue:camera_state)<reads>:camera_state
 - Overriding base functions
 
 ## Behavior summary
-- A `camera_modifier_stack{}` created in Verse ignored the stacked modifiers and returned the input (verified (v44.00, in the editor)).
+- A `camera_modifier_stack{}` created in Verse ignored the stacked modifiers and returned the input (v44.00).
 - `<reads>`, `<native><override>`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Empty → stack +100 and +10 → Cancel the first (input Up=1)` → `empty=(L=0.000000,U=1.000000,F=0.000000) two=(L=0.000000,U=1.000000,F=0.000000) afterCancelFirst=(L=0.000000,U=1.000000,F=0.000000)`
-- Partially verified (v44.00, in the editor): `Stack Up+100 on camera_modifier_stack{} / modifier_stack(camera_state){} / CameraModifiers of a component and Evaluate (input Up=1)` → `cameraStack=1.000000 genericStack=101.000000 componentStack=2100.000000`
-- Partially verified (v44.00, in the editor): `Stack in the order +1 → ×10 and ×10 → +1 and Evaluate (input Up=1. 20 / 11 if passed in stacking order)` → `shiftThenScale=20.000000 scaleThenShift=11.000000`
+- v44.00: `Empty → stack +100 and +10 → Cancel the first (input Up=1)` → `empty=(L=0.000000,U=1.000000,F=0.000000) two=(L=0.000000,U=1.000000,F=0.000000) afterCancelFirst=(L=0.000000,U=1.000000,F=0.000000)`
+- v44.00: `Stack Up+100 on camera_modifier_stack{} / modifier_stack(camera_state){} / CameraModifiers of a component and Evaluate (input Up=1)` → `cameraStack=1.000000 genericStack=101.000000 componentStack=2100.000000`
+- v44.00: `Stack in the order +1 → ×10 and ×10 → +1 and Evaluate (input Up=1. 20 / 11 if passed in stacking order)` → `shiftThenScale=20.000000 scaleThenShift=11.000000`
 
 ## Example
 ```verse

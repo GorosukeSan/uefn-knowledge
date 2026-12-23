@@ -1,7 +1,7 @@
 # real_time_clock_device
 
 > Summary: Used to trigger in game events based on real world time.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -39,6 +39,3 @@ real_time_clock_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # sound_component.Stop
 
 > Summary: Stop the sound asset
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Stop<native><public>()<predicts>:void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEnabled and Enabled after Stop` → `none in level`
+- v44.00: `IsEnabled and Enabled after Stop` → `none in level`
 
 ## Example
 ```verse

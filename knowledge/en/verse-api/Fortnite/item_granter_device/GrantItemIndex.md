@@ -1,7 +1,7 @@
 # item_granter_device.GrantItemIndex
 
 > Summary: Grants an item at a specific `ItemIndex` to an `Agent`. `Index` should be between `0` and the available item count - 1. If Value is out of bounds, which item is granted is determined by *Cycle Behavior*.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -29,7 +29,7 @@ GrantItemIndex<public>(ItemIndex:int):void = external {}
 - The editor values below are results from a granter with no items registered (as placed).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to the event and GrantItemIndex(P, 0) → GrantItemIndex(0)` → `granted=0 withCount=0 lastCount=-99 index=0`
+- v44.00: `Subscribe to the event and GrantItemIndex(P, 0) → GrantItemIndex(0)` → `granted=0 withCount=0 lastCount=-99 index=0`
 
 ## Notes
 - Specify `Index` in the range 0 to (item count - 1).

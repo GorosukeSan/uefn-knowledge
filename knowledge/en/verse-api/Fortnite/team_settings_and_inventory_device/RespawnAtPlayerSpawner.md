@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.RespawnAtPlayerSpawner
 
 > Summary: Spawn `Player` from the most appropriate `player_spawner_device` available (team match, highest priority, enemy proximity, etc). Uses the device's `Should Respawn Alive Players` setting to control behavior when called on an alive player. If no valid spawner is found, the player will respawn from skydive.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -20,9 +20,6 @@ RespawnAtPlayerSpawner<public>(Player:player, SpawnerGroup:[]player_spawner_devi
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - If no valid spawner is found, the player respawns by skydiving.

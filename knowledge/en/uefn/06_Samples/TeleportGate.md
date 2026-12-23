@@ -1,7 +1,7 @@
 # A two-way warp gate
 
 > Summary: For linking two places so that entering either gate moves the player to the other.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -130,7 +130,7 @@ The map available here cannot delete a key, so `Forget` rebuilds it from the ent
 ### How to place it
 
 1. Place a parent entity and add `teleport_gate_component`.
-2. Create two child entities, each with a mesh_component whose collision profile lets overlaps through.
+2. Create two child entities, each with a mesh_component. The mesh asset's collision profile must let overlaps through (OverlapAll). With the standard cube, players are pushed onto the top of the box on arrival even with `Collidable` off.
 3. Move the children to the two places. A child's rotation becomes the arrival direction.
 4. If players end up in the floor, increase `ArrivalHeight`.
 
@@ -175,12 +175,10 @@ for (Index -> Gate : Gates):
 
 ## Anti-patterns
 
-- `TeleportTo` fails if the arrival point is inside a colliding box, and this code then does nothing (section 9 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)). Whether a player can arrive inside an overlap-only mesh has not been checked. If it fails, raise the point out of the mesh with `ArrivalHeight` or place a separate child entity as the arrival point.
+- If the arrival point is inside a colliding box, the player is pushed out right after arriving (section 9 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)). Raise the point out of the mesh with `ArrivalHeight` or place a separate child entity as the arrival point.
 - The rotation passed to `TeleportTo` also turns the view.
 - The `TeleportTo` overload taking `/Verse.org/SpatialMath` types is available to projects uploaded on v44.00 or later.
 - Momentum can carry over. If it matters, add the short stasis in section 2 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) / [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)

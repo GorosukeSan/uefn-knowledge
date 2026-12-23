@@ -1,7 +1,7 @@
 # debug_draw.DrawBox
 
 > 要約: 回転付きの箱を描く（Extent は半分の大きさ）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ DrawBox<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotati
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Yaw45・Extent (50,20,100) の DrawBox` → `no error`
+- v44.00: `Yaw45・Extent (50,20,100) の DrawBox` → `no error`
 
 ## 例
 ```verse

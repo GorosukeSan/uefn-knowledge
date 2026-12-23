@@ -1,7 +1,7 @@
 # fort_character.GetFortLeashable
 
 > Summary: Get the current fort_leashable interface for the specified character.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Extension function: call `X.GetFortLeashable(...)` on a value of `fort_character`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetFortLeashable / GetFocusInterface / GetNavigatable on the player's character` → `leashable=fail focus=fail navigatable=fail`
+- v44.00: `GetFortLeashable / GetFocusInterface / GetNavigatable on the player's character` → `leashable=fail focus=fail navigatable=fail`
 <!-- CHK:BEGIN -->
 
 ## Notes

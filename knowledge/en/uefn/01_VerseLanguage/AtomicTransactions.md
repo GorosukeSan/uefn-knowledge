@@ -1,7 +1,7 @@
 # Atomic updates with transactions (commit consume + grant together)
 
 > Summary: For work where both halves must succeed, such as "pay, then grant", simply lining up `<transacts>` operations inside a `<decides><transacts>` function rolls everything back automatically if any step fails. If a no_rollback operation (such as a currency API) is mixed in, write a manual compensation step or collapse the work into a single write. This page is the canonical source for how to write atomic updates (section 5 of [02_SceneGraphDesign/SceneGraphItemPatterns](../02_SceneGraphDesign/SceneGraphItemPatterns.md) only gives item-specific notes and a pointer).
-> Applies to: UEFN v43.00 | Confidence: Official docs (the code example in section 1 is Unverified)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - States such as "cost consumed but the grant failed" or "only one half was saved" are easy to leave gaps in when you write refund handling by hand.
@@ -44,7 +44,7 @@ shop_component<public> := class<final_super>(component):
             Print("could not purchase")
 ```
 (type-checked, v44.00)
-- Key point: an API that returns a `result` type can be converted to a failable expression, "fail if there is an error", with `R.GetSuccess[]`. Avoid double negatives such as `not R.GetError[]`. The `GetSuccess[]` form itself builds in v43.00 (see section 2-1 of [VersionMigration](VersionMigration.md)). This code example as a whole, which uses the inventory API, is Unverified.
+- Key point: an API that returns a `result` type can be converted to a failable expression, "fail if there is an error", with `R.GetSuccess[]`. Avoid double negatives such as `not R.GetError[]`. See also section 2-1 of [VersionMigration](VersionMigration.md).
 
 ### 2. If no_rollback is mixed in, write "pre-check, consume, refund on failure" by hand
 Example: if spending currency is no_rollback, write the compensation steps: first check that the grant is possible, then consume, then refund if the grant fails.
@@ -52,8 +52,8 @@ Example: if spending currency is no_rollback, write the compensation steps: firs
 ### 3. Collapse persistent data into "one write"
 Do not save the coin subtraction and the unlock flag separately. Put both in a new save record and do `set SaveData[Player] = NewData` exactly once (see [SaveDataPatterns](SaveDataPatterns.md)). If a later step (such as auto-equip) fails, do not cancel the purchase itself; express it with a result enum (a value such as "purchased, equip failed").
 
-### 4. Backing from the official docs
-- (Official docs) If a `<decides><transacts>` function fails after a `set`, all earlier `set`s are undone. Writing "subtract first, then check balance >= 0" needs no manual rollback.
+### 4. A failure undoes `set` too
+- If a `<decides><transacts>` function fails after a `set`, all earlier `set`s are undone. Writing "subtract first, then check balance >= 0" needs no manual rollback.
 ```verse
 using { /Verse.org/Simulation }
 
@@ -74,9 +74,9 @@ wallet<public> := class:
             Print("not enough gold (have {Gold})")
 ```
 (type-checked, v44.00)
-- (Official docs) Conversely, a record you want to keep even on failure (such as an attempt counter) disappears if you put it inside the failure context (see [FailableRollback](FailableRollback.md)).
-- (Official docs) An expression containing `set` can only be used in a `<transacts>` context. State `<transacts>` explicitly on functions that change state. A function with no specifier is no_rollback (Build-verified (v43.00); see section 6 of [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
-- Subscribe / Cancel also take part in transactions. In the v43 digest, `subscribable.Subscribe` (implemented by `event`, `proxy_listenable` and device listenables) and `cancelable.Cancel` are both `<transacts>` (rollback-capable), can be called inside a failure context, and are treated as rolled back on failure (declared in the digest; consistent with the Book of Verse). Runtime confirmation that a subscription actually disappears or remains is still Unverified. It reads better to store subscriptions and cancelables outside the failure context.
+- Conversely, a record you want to keep even on failure (such as an attempt counter) disappears if you put it inside the failure context (see [FailableRollback](FailableRollback.md)).
+- An expression containing `set` can only be used in a `<transacts>` context. State `<transacts>` explicitly on functions that change state. A function with no specifier is no_rollback (see section 6 of [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- Subscribe / Cancel also take part in transactions. `subscribable.Subscribe` (implemented by `event`, `proxy_listenable` and device listenables) and `cancelable.Cancel` are both `<transacts>` (rollback-capable), can be called inside a failure context, and are rolled back on failure. In v44.10 sessions, a Subscribe inside a failed condition was not registered, and a Cancel inside a failed condition left the subscription in place. It reads better to store subscriptions and cancelables outside the failure context.
 
 ## Anti-patterns
 - Doing the consume and the grant in separate `if`s and undoing by hand when the grant fails (a breeding ground for missed undos and double grants).

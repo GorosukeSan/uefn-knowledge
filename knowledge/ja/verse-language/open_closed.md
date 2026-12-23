@@ -1,7 +1,7 @@
 # enum<open> / enum<closed>
 
 > 要約: 公開した後にenumの値を増やしたくなる前に知っておきたい、`<open>`と`<closed>`の違いを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -53,7 +53,7 @@ closedは、値の追加、削除、並べ替え、改名、open化ができま�
 
 openは追加と並べ替えができて、削除と改名はできません。persistableのenumも、`<open>`なら値を足せます。
 
-`@editable`のenumは並び順で保存されるとみられるので、値は末尾にだけ足してください。これはまだ確認していません。
+`@editable`のenumは、openでも値を末尾にだけ足してください。v43.10のエディタで途中に値を足すと、レベルに置いたcomponentの値が、別の値にずれました。
 
 ## caseの書き方と結果
 | 書いたもの | 結果 |
@@ -72,9 +72,6 @@ openは追加と並べ替えができて、削除と改名はできません。p
 | `<closed>` | enum。class・structはV3596 |
 
 `<open><closed>`はV3604、`<open><open>`はV3681になります。
-
-## 確認したこと
-- 未検証: `@editable`のenumが並び順で保存されること。
 
 ## 関連
 - [case](case.md) / [enum](enum.md) / [persistable](persistable.md)

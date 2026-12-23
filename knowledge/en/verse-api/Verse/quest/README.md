@@ -1,7 +1,7 @@
 # quest
 
 > Summary: A completable goal with dynamic participation and terminal completion state. Participants join and abandon over time, each with its own `Contribute`, `Observe` and `Receive` info, and the quest completes once. * A mission system where every player in the game works toward one shared goal. * A tutorial quest line that guides a player through the mechanics of your game, one quest after another. * An achievement system where each player owns a quest and progresses toward it alone.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

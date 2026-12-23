@@ -1,8 +1,7 @@
 # Conversations (module-level functions and values)
 
 > Summary: Conversations (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Functions
 | Function | Description (digest) |

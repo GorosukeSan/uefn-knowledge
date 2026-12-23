@@ -1,7 +1,7 @@
 # game_action_causer
 
 > 要約: ダメージや回復などのゲームアクションイベントに渡せる Fortnite オブジェクト（プレイヤー・乗り物など）が実装するインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

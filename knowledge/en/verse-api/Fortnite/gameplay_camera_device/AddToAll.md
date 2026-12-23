@@ -1,7 +1,7 @@
 # gameplay_camera_device.AddToAll
 
 > Summary: Adds the camera to all `Agent`s camera stacks and pushes it to be the active camera.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,12 +13,12 @@ AddToAll<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior summary
-- RemoveFromAll returned to the original third-person view ((−42, 68, −242) from the root) (verified (v44.00, in the editor): in 2 directions, adding and removing).
+- RemoveFromAll returned to the original third-person view ((−42, 68, −242) from the root) (v44.00).
 - The view was checked with `fort_character.GetGlobalViewTransform()` (the number of camera_component among the player's descendants stays 1 whichever device is added; a device camera does not appear as a Scene Graph camera_component).
-- Checked in a session with 1 player (multiple players is Unverified).
+- Checked in a session with 1 player.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddToAll with the fixed point device → view → RemoveFromAll` → `fixedPoint before[view-root=(-40,124,-256) yaw=0 pitch=0 cams=1] addToAll[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] removeFromAll[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
+- v44.00: `AddToAll with the fixed point device → view → RemoveFromAll` → `fixedPoint before[view-root=(-40,124,-256) yaw=0 pitch=0 cams=1] addToAll[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] removeFromAll[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
 
 ## Example
 ```verse

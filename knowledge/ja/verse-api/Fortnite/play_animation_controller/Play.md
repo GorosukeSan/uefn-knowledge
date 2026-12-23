@@ -1,7 +1,7 @@
 # play_animation_controller.Play
 
 > 要約: アニメーションシーケンスを開始し、状態の取得や操作ができる`play_animation_instance`を返す。`?Layer`・`?PlayRate`・`?PlayCount`・`?StartPositionSeconds`・`?BlendInTime`・`?BlendOutTime`で再生方法を指定できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

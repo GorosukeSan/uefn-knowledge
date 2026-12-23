@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SetNextModIndex
 
 > Summary: Set the next mod box to spawn to be the one at `Index` in the device's list. * The first index in the list is `0` for Custom List Mod 1. * Does nothing if this device is disabled, *Possible Mods* is not set to `Custom List`, or `Index` is invalid.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SetNextModIndex<public>(Index:int):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetNextModIndex(2) → GetCurrentIndex → respawn` → `indexAfterSet=-1 respawn=(spawnedEvents=1 index=-1) indexAfterSpawn=-1`
+- v44.00: `SetNextModIndex(2) → GetCurrentIndex → respawn` → `indexAfterSet=-1 respawn=(spawnedEvents=1 index=-1) indexAfterSpawn=-1`
 <!-- CHK:BEGIN -->
 
 ## Notes

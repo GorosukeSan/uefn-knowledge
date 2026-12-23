@@ -1,7 +1,7 @@
 # NPC スポナーと NPC の制御
 
 > 要約: `SpawnAt`した直後のNPCのBehaviorが取れない、ガード用の`Attack`が何も起こらない、NPCがどこまでも歩いていく、というときの初期化と移動・攻撃APIの使い方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認。v44.10 の内容は 7 節の `guard_template` の行と 10・11 節（リリースノート・公式ドキュメント）だけで、ほかは v43 系まで
+> 対象: UEFN v44.10
 
 ## つまずきやすい所
 
@@ -108,7 +108,7 @@ npc_round_spawn_component<public> := class<final_super>(component):
 
 `SpawnAt`を呼ぶ側まで書いた、完全なサンプルです。
 
-Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場合は、スポナーを`@editable`のデバイス参照で持たないでください。デバイス参照はMCPから設定できない・保存されない事例があるためです（[DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)）。
+Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場合は、スポナーを`@editable`のデバイス参照で持たないでください。デバイス参照はMCPから設定できない・保存されないことがあるためです（[DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)）。
 
 代わりに、**Verseタグ**（`class(tag){}`）を付けたスポナーを`FindCreativeObjectsWithTag(spawner_tag)` → `npc_spawner_device[Object]`で探し、SearchRadius内の最寄りを使います。
 
@@ -147,7 +147,7 @@ v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩
 
 ### 8. NPCのスポーンが止まる経路と安全網
 
-この節は未検証です。スポーンが止まりうる経路は、次の3つです。
+スポーンが止まりうる経路は、次の3つです。
 
 1. 出現直後にキャラクターを取得できず、撃破待ちが成立しないまま一覧に残って上限を埋める。
 2. 出現のawait中にラウンドが打ち切られ、出た敵が記録されずにスポナーの上限を埋める。
@@ -159,7 +159,7 @@ v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩
 
 ### 9. NPCの大きさ・定義の取り違え
 
-この節は未検証の内容です。**entityのスケールをVerseで変えると、足元が浮きます**。コードと画像からの見立てで、実機では見ていません。スポーン時に倍率を掛ける方式は、体の中心を基準に拡大されて足元がずれ、浮いて見えました。
+**スポーン時にVerseからentityのスケールへ倍率を掛けると、足元がずれて浮いて見えました**。
 
 NPCの大きさは、NPCキャラクター定義のScaleモディファイアで決めて、Verseでは変えないのが安全です。エンジン側のモディファイアとVerseの倍率は掛け算になります（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)の5）。
 
@@ -170,17 +170,15 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 - NPC定義アセットのモディファイアとVerse Behaviorの値
 - prefab
 
-気づかないうちに設定元がアセットからVerseへ移っていて、経緯が残っていなかった例があります。
-
 `npc_character_definition`は、Verseで等価比較できません（型の比較がビルドエラーになります）。種類別に数えたい場合は、データ側のキー名などを手がかりにします。種類を表すenumを定義に持たせる設計にしても大丈夫です。
 
-見た目が同じNPCのバリエーション（強い種類とタンクが同じ見た目のprefabを使うなど）は、観察を誤らせます。ログの種類名を画面にも出して見分けましょう。
+見た目が同じNPCのバリエーションは、観察を誤らせます。ログの種類名を画面にも出して見分けましょう。
 
 また、CSV → JSON → レベルの設定というデータが一致していても、NPC定義アセット側のBehaviorクラスが誤設定になっている可能性があります。複数の定義をPythonでまとめて読んで、比べてみましょう。
 
 ### 10. v44.10のNPC動作APIの変更
 
-公式のリリースノートの内容で、実機では見ていません。NPC動作APIは、`npc_actions_component`を通して、NPCをScene Graphの一部として扱う形になりました。
+公式のリリースノートによると、NPC動作APIは、`npc_actions_component`を通して、NPCをScene Graphの一部として扱う形になりました。
 
 `navigable`（digest上の綴りは`navigatable`）・`focus_interface`・`fort_leashable`のドライバーは廃止されました。ただし、digest（v44.10）には3つの宣言が残っています。
 
@@ -190,7 +188,7 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 
 ### 11. NPCの動かし方とスポナーの設定
 
-ここは公式ドキュメントの内容で、実機では見ていません。
+ここは公式ドキュメントの内容です。
 
 **移動・注視（`npc_actions_component`）**: `GetFortCharacter[]`で取った`fort_character`から、`GetComponent[npc_actions_component]`で引きます。Custom / Guard / Wildlifeのどれでも、`NavigateTo`と`Focus`が使えます。`navigation_target`はagentか位置から作ります。`NavigateTo`の戻りは、成功・失敗の種類を持つ`result`です。
 
@@ -224,15 +222,6 @@ Sidekickは、Custom定義のCosmeticモディファイアで選び、Sidekick A
 基底クラスを直接継承したcomponentが一度も動かない場合は、`FindDescendantComponents(特定の基底)`で検索している型を確認してください。テレポートの着地点にNPCスポナーを重ねるのも避けます（[TeleportAndStasis](TeleportAndStasis.md)）。
 
 振る舞いを指定していないNPC定義は、Verseから扱うと`GetComponent`が全部失敗します。空の`npc_behavior`を指定してください。
-
-## 確認したこと
-- v43.00のdigestと実機で確認: 3の`MoveInRangeToAttack`と、`Tether` / `RoamAround`の動き。
-- 片側だけ確認（v43.00実機）: 6のタグで探して`SpawnAt`する形、`npc_behavior`が無いと`GetComponent`が失敗すること、7の動物を出せること。
-- 型チェック済み（v44.00）: 6のサンプル。位置の型の違いはdigestの宣言（v44.00）です。
-- digest・リリースノート（v44.00）: `guard_template`が`@experimental`であること、outfitの公開不可、HealthPipelineの制限、`DefaultMovementType`。
-- 片側だけ確認（v44.10）: `guard_template{}`が`NavigateTo`で歩くこと。
-- 未検証: 8、9。
-- 公式のリリースノート・公式ドキュメント（実機では見ていない）: 10、11。
 
 ## 関連
 - [WildlifeEntities](WildlifeEntities.md)

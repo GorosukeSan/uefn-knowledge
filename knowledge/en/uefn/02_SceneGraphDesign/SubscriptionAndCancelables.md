@@ -1,7 +1,7 @@
 # Managing subscriptions and cancelables (split by lifetime)
 
 > Summary: Manage the cancelable returned by Subscribe in three groups, "simulation lifetime", "round lifetime" and "per player", and use an interface to tie "subscribe and register" together at the type level. This prevents double subscription across rounds and subscriptions left behind by players who left.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API signatures were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Discarding the return value (a cancelable) of a round subscription still builds. Each re-subscription leaves the previous one alive, so across rounds the round start/end handlers can be called twice.
@@ -62,8 +62,8 @@ round_feature_component<public> := class<final_super>(component, round_subscribe
 ```
 (type-checked, v44.00)
 - `round_handler` is the interface in step 5 below (`OnRoundStarted<suspends>` / `OnRoundEnded`). The signatures in the v43 digest are `SubscribeRoundStarted(Callback:type{_()<suspends>:void}):cancelable` and `SubscribeRoundEnded(Callback:type{_():void}):cancelable`.
-- If you subscribe with `SubscribeRoundStarted` during a round, the callback is called immediately, and it is cancelled when the round ends (digest v44.00 description). A component created mid-game need not check whether the round has started.
-- Scene Graph components run `OnBeginSimulation` / `OnSimulate` even in the edit session before the game starts. Put in-game-only work (such as showing UI) on the `OnRoundStarted` side (official docs; not checked in a live session).
+- If you subscribe with `SubscribeRoundStarted` during a round, the callback is called immediately, and it is cancelled when the round ends. A component created mid-game need not check whether the round has started.
+- According to the official documentation, Scene Graph components run `OnBeginSimulation` / `OnSimulate` even in the edit session before the game starts. Put in-game-only work (such as showing UI) on the `OnRoundStarted` side.
 - How to bundle cancelables (`cancelable_set` and so on) and how to reset round state overlap with [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md). This page is about how to split lifetimes (steps 2 and 3) and enforcing round subscriptions through types.
 
 ### 2. Split by lifetime

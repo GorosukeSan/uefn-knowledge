@@ -1,7 +1,7 @@
 # light_component.IsEnabled
 
 > Summary: Succeeds if the component is enabled, fails if it's disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ IsEnabled<native><override>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default of sphere_light_component → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
-- Partially verified (v44.00, in the editor): `IsEnabled / Disable on a sphere_light_component not attached to an entity` → `notInScene default=off afterDisable=off`
+- v44.00: `Default of sphere_light_component → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
+- v44.00: `IsEnabled / Disable on a sphere_light_component not attached to an entity` → `notInScene default=off afterDisable=off`
 
 ## Example
 ```verse

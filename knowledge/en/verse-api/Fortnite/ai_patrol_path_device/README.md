@@ -1,7 +1,7 @@
 # ai_patrol_path_device
 
 > Summary: Used to create patrolling behavior for guards spawned with the `guard_spawner_device`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -47,6 +47,3 @@ ai_patrol_path_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [GoToNextPatrolGroup](GoToNextPatrolGroup.md) | Commands patroller to follow the *Next Patrol Path Group* instead of the default *Patrol Path Group*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

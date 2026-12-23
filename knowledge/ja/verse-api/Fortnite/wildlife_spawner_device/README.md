@@ -1,7 +1,7 @@
 # wildlife_spawner_device
 
 > 要約: 野生動物（NPC）を出して、その性質（飼いならし・騎乗・エネルギーなど）を決めるデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -233,5 +233,5 @@ wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの数・上限・設定値` → `agents=4 limit=10 canTame=true canRide=false energy=100/100 speed=1.000000 invincible=false`
+- v44.00: `置いたままの数・上限・設定値` → `agents=4 limit=10 canTame=true canRide=false energy=100/100 speed=1.000000 invincible=false`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # tag_view.Has
 
 > Summary: Determine if TagToCheck is present in this container, also checking against parent tags {"A.1"}.Has("A") will return True, {"A"}.Has("A.1") will return False If TagToCheck is not Valid it will always return False.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ Has<public>(TagToCheck:tag)<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTags().Has[a] of the verification device before and after AddTag (the new API)` → `device GetTags().Has before=f afterAddTag=t`
-- Partially verified (v44.00, in the editor): `AddTag a child-class tag to a device → GetTags().Has[parent] / Has[child]` → `afterAddChild: hasParent=t hasChild=t`
+- v44.00: `GetTags().Has[a] of the verification device before and after AddTag (the new API)` → `device GetTags().Has before=f afterAddTag=t`
+- v44.00: `AddTag a child-class tag to a device → GetTags().Has[parent] / Has[child]` → `afterAddChild: hasParent=t hasChild=t`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # hiding_prop_device.HideNearbyPlayers
 
 > 要約: 隠れ場所から`DistanceInMeters`メートル以内にいるプレイヤーを隠し、隠れた`[]player`を返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,9 +13,6 @@ HideNearbyPlayers<public>(DistanceInMeters:float):[]player = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `MaxNumberOfOccupants`を超える人数は隠せない。

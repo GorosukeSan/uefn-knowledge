@@ -1,7 +1,7 @@
 # quest_collection.OnComplete
 
 > 要約: このコレクション内のクエストが完了したときに一度呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnComplete<native><native_callable><protected>(Quest:quest, Reason:complete_obje
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `参加者なしで Activate → Complete(fail)` → `noParticipant log=[Q.OnComplete(fail),C.OnComplete(fail)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `参加者なしで Activate → Complete(fail)` → `noParticipant log=[Q.OnComplete(fail),C.OnComplete(fail)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## 仕様（宣言）
 - 実機の記録: 参加者がいなくても完了で呼ばれ（`Q.OnComplete(fail),C.OnComplete(fail)`）、参加者がいる quest では最後に 1 回だけ。理由は `fail_objective_reason` でも渡される。

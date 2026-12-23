@@ -1,7 +1,7 @@
 # Devices.FindCreativeObjectsWithTag
 
 > 要約: `tag_type` のタグを持つ全クリエイティブオブジェクトの `creative_object_interface` を `generator` で返す。シーンにない `entity` で呼ぶと何も見つからない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -22,7 +22,7 @@
 - `@deprecated {Message := "Use the overload that takes a tag type instead of a tag instance."}`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `どこにも付けていないタグで、型で探す / 値で探す（entity から）` → `byType=0 byValue=0`
+- v44.00: `どこにも付けていないタグで、型で探す / 値で探す（entity から）` → `byType=0 byValue=0`
 
 ## 注意点
 - タグインスタンスを取るオーバーロードは非推奨

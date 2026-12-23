@@ -1,7 +1,7 @@
 # fort_range_damage_multiplier
 
 > 要約: 距離に応じたダメージ倍率を定義する構造体。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse

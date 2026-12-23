@@ -1,7 +1,7 @@
 # powerup_device.GetRemainingTime
 
 > Summary: If the `Agent` has the effect applied to them, this will return the remaining time the effect has. Returns -1.0 if the effect has an infinite duration. Returns 0.0 if the `Agent` does not have the effect applied.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ GetRemainingTime<public>(Agent:agent)<transacts>:float = external {}
 
 ## Properties (from the declaration)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

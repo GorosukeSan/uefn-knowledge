@@ -1,12 +1,12 @@
 # Finding a Manager / Registry and declaring dependencies
 
 > Summary: Put the generic functions that find a "one per world" service (player management, grid, registry and so on) and an "ancestor owner" in one place, and cache the result. Declare dependencies with `<decides>` and make the behavior when one is missing (failure or fallback) explicit. The one-line form of `first` gives 3514 / 3502 / 3547 / 3598, and the block form outside a failure context gives 3512.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Writing lookup functions in many places makes the scope (whole world or descendants) and the handling of failure inconsistent.
-- The order of results from `FindDescendantComponents` is unspecified (declared in the digest). With several Managers of the same kind you cannot tell which one comes back.
-- `FindDescendant*` **also includes the starting entity itself** (declared in the digest). If a Manager collects the same type as itself, it picks itself up too.
+- The order of results from `FindDescendantComponents` is unspecified (stated in the digest). With several Managers of the same kind you cannot tell which one comes back.
+- `FindDescendant*` **also includes the starting entity itself**. If a Manager collects the same type as itself, it picks itself up too.
 - A collecting design does **nothing, with no error**, both when a class does not inherit the base and when the entity is not among the parent's descendants.
 
 ## Solution
@@ -28,7 +28,7 @@ using { /Verse.org/Verse }
         C
 ```
 (type-checked, v44.00)
-- **`first` can be used only in its block form** (Build-verified (v43.00)). The one-line form `first (C : Candidates): C` is read as a function definition and gives 3514 (the reserved word `first` cannot be a definition name) plus 3502 / 3547 / 3598 (the same inside `option{}`, in an `if` binding, and with a filter). The block form is a `<decides>` expression, so writing it outside a failure context gives 3512, while the body of a `<decides>` function or inside `option:` compiles. The return value is the element type itself (not `?int`). The function above is `<decides>`, so its body is a failure context and the block form compiles as is. Do not write the one-line form (`first (C : ...): C`).
+- **`first` can be used only in its block form**. The one-line form `first (C : Candidates): C` is read as a function definition and gives 3514 (the reserved word `first` cannot be a definition name) plus 3502 / 3547 / 3598 (the same inside `option{}`, in an `if` binding, and with a filter). The block form is a `<decides>` expression, so writing it outside a failure context gives 3512, while the body of a `<decides>` function or inside `option:` compiles. The return value is the element type itself (not `?int`). The function above is `<decides>`, so its body is a failure context and the block form compiles as is. Do not write the one-line form (`first (C : ...): C`).
 - Named entry points (such as `GetParentFeature[]`) may stay as one-line wrappers for readability.
 - Use world lookup only under the "one per world" assumption.
 
@@ -74,7 +74,7 @@ Forget(Agent:agent):void =
 Make new mechanisms behave "as before if not placed" (the old slot if no category is placed, immediate finish if no results screen is placed, and so on). Keep the direction so that higher-level features call lower-level functions and common parts do not depend on higher-level features.
 
 ### 8. You can also declare a mandatory dependency with a dummy initial value + Err
-Initialize with `var M:manager_component = manager_component{Entity := entity{}}` and at startup do `set M = Entity.GetComponent[...] or Err("... is missing")`. You notice a configuration mistake at once, but avoid it in production (Unverified).
+Initialize with `var M:manager_component = manager_component{Entity := entity{}}` and at startup do `set M = Entity.GetComponent[...] or Err("... is missing")`. You notice a configuration mistake at once, but avoid it in production, because `Err` is an unrecoverable runtime error that also stops other work started from the same device (section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)).
 
 ### 9. Do not silence failure branches
 Always put a Print in an empty failure branch (zero items collected, lookup failure).

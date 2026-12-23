@@ -1,7 +1,7 @@
 # scout_spire_device.IsActivated
 
 > Summary: If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated Spire will react to enemies and take damage * Becomes activated from being enabled and players entering the `Activation Distance`
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,9 +15,6 @@ IsActivated<override>()<transacts><decides>:void = external {}
 - Can fail (call it with `[]`, and use it in a failure context such as `if`)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 - Overriding base functions
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

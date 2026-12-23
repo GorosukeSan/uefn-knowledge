@@ -1,7 +1,7 @@
 # color_changing_tiles_device
 
 > 要約: `agent` が触れると色が変わるタイルを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -44,6 +44,3 @@ color_changing_tiles_device<public> := class<concrete><final>(creative_device_ba
 | [Hide](Hide.md) | Hides this device from the world. |
 | [Reset](Reset.md) | Resets this device to its initial settings. |
 | [SetTeam](SetTeam.md) | Sets the color of the tile to `Agent`'s team color. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

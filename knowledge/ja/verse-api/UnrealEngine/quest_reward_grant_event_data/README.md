@@ -1,7 +1,7 @@
 # quest_reward_grant_event_data
 
 > 要約: `quest_reward.GrantEvent` が届けるデータ構造体。報酬 `Reward` と受け取り手 `Recipients` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # voice_channel
 
 > 要約: 音声チャットで会話できるエージェントのグループを定義するチャンネル（`chat_channel` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse

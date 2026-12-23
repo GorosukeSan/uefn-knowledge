@@ -1,7 +1,7 @@
 # cancelable.Cancel
 
 > Summary: Prevents any current or future work from completing.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ Cancel<native_callable><public>()<transacts>:void
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Cancel() twice → Signal` → `calls=0 (no error)`
-- Verified (v44.00, in the editor; after Cancel only that reception stops, and the other subscription continued): `Wait on event(int) with 2 Awaits and 1 Subscribe, and count Signals, subscription Cancel and receptions through proxy_listenable` → `log=a1,b1,sub1,sub2 proxy=sub1,sub2,sub3`
+- v44.00: `Cancel() twice → Signal` → `calls=0 (no error)`
+- v44.00: `Wait on event(int) with 2 Awaits and 1 Subscribe, and count Signals, subscription Cancel and receptions through proxy_listenable` → `log=a1,b1,sub1,sub2 proxy=sub1,sub2,sub3`
 
 ## Example
 ```verse

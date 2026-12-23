@@ -1,7 +1,7 @@
 # fort_quest_collection
 
 > 要約: Fortnite のクエスト UI に表示されるクエストのコレクション。`has_description` を実装したクエストだけが表示される。`quest_collection` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Progression`
 
 ## 宣言
 ```verse

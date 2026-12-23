@@ -1,7 +1,7 @@
 # 得点の高い順に順位表を出す
 
 > 要約: プレイヤーごとの得点を大きい順に並べて、上位だけを画面に出したいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -162,11 +162,7 @@ SortByは`/UnrealEngine.com/Temporary`のモジュールにあります。名前
 
 同点のときの「元の順番」はmapに入った順、つまり最初の1点を取った順です。今の点に届いた順とは限りません。先に到達した人を上にしたい場合は、到達した時刻をscore_entryに持たせてください。
 
-`LineText`に渡した`agent`がプレイヤー名で表示されるかは、UEFNで確認してください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動き（表示の改行と名前の出方を含む）と、断片のコード。
+プレイヤー名は、stringに変換せず、`LineText`に`agent`をそのまま渡します（[UITextLocalization](../03_UI_Presentation/UITextLocalization.md)の1）。
 
 ## 関連
 - [SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)

@@ -1,7 +1,7 @@
 # play_animation_result
 
 > Summary: Result of a PlayAndAwait request.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Animation/PlayAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
 
 ## Declaration
 ```verse

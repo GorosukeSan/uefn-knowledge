@@ -1,7 +1,7 @@
 # day_sequence_device
 
 > 要約: 時間経過に合わせて島のライティングと大気を制御するデバイス。視覚効果のフェードイン・アウトや個別の切り替えができる。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -270,6 +270,3 @@ day_sequence_device<public> := class<concrete><final>(creative_device_base, enab
 | [IsEnabled](IsEnabled.md) | Succeeds if this device is enabled, fails if it's disabled. |
 | [FadeIn](FadeIn.md) | Fades in this device's visual effects at the speed set by `FadeSpeed`. |
 | [FadeOut](FadeOut.md) | Fades out this device's visual effects at the speed set by `FadeSpeed`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

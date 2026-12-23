@@ -1,7 +1,7 @@
 # item_owner_pose_modifier_component
 
 > 要約: アイテムの所有者のポーズデータを設定するコンポーネント。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # fort_strafeable.SetBackwardSpeedModifier
 
 > Summary: fort_strafeable.SetBackwardSpeedModifier
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetBackwardSpeedModifier<public>(NewBackwardSpeedModifier:float)<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Receive as fort_strafeable and Set (0.5, 0.25) and (-1, 3) → read back → restore. The player's locomotion / crouch and the locomotion of fort_player_character{}` → `player loco default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000) | player crouch default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000) | template loco default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000)`
+- v44.00: `Receive as fort_strafeable and Set (0.5, 0.25) and (-1, 3) → read back → restore. The player's locomotion / crouch and the locomotion of fort_player_character{}` → `player loco default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000) | player crouch default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000) | template loco default=(0.800000,0.650000) set(0.5,0.25)=(0.500000,0.250000) set(-1,3)=(0.000000,1.000000) restored=(0.800000,0.650000)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # mutator_zone_device.IsInVolume
 
 > 要約: `Agent`がゾーン内にいれば成功する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsInVolume<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、IsInVolume と GetAgentsInVolume が中・外で一致）: `外で IsInVolume・GetAgentsInVolume → 中へ TeleportTo → 0.5 秒後に同じもの → UpdateSelectedClass / Team → 戻す` → `outside in=0 n=0 | teleport=ok inside in=1 n=1 | back in=0 n=0`
+- v44.00: `外で IsInVolume・GetAgentsInVolume → 中へ TeleportTo → 0.5 秒後に同じもの → UpdateSelectedClass / Team → 戻す` → `outside in=0 n=0 | teleport=ok inside in=1 n=1 | back in=0 n=0`
 <!-- CHK:BEGIN -->
 
 ## 例

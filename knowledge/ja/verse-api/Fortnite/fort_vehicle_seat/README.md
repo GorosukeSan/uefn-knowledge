@@ -1,7 +1,7 @@
 # fort_vehicle_seat
 
 > 要約: `fort_vehicle` の座席を表す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Vehicles`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # movement_modulator_device
 
 > Summary: Used to temporarily modify the speed of `agent`s and vehicles.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -92,6 +92,3 @@ movement_modulator_device<public> := class<concrete><final>(creative_device_base
 | [DeactivateForAll](DeactivateForAll.md) | Removes the movement effect from all Agents. |
 | [ClearMovementSpeed](ClearMovementSpeed.md) | Clears movement speed effects from the provided `Agent` applied by this device. This does not affect velocity or impulse |
 | [ApplyMovementSpeed](ApplyMovementSpeed.md) | Applies the provided `SpeedEffect` to the `Agent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # Small idioms for failable expressions (logic conversion, defaults, map operations, change detection)
 
 > Summary: Everyday patterns: turn a failable expression into a logic, give a default on failure, remove one entry from a map, and notify only on change by comparing with the previous value.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Integer division, remainder and rounding in Verse (`Quotient[]`, `Mod[]`, `Floor[]`, `Round[]`) and map lookup and assignment are failable expressions and cannot be used as values as they are.
@@ -124,9 +124,9 @@ child_scanner_component<public> := class<final_super>(component):
             Target.Disable()
 ```
 (type-checked, v44.00)
-Elements whose condition fails are skipped (Official docs: a for header is a failure context for each iteration). Use `first` when you want only the first one. `first` works in UEFN, but **it can only be written in block form (`C` on the line after `first (C : Candidates):`)**. The one-line form `first (C : Candidates): C` is read as a function definition and gives 3514 (Build-verified (v43.00)). The return value is the element type itself (not `?int`). If no element succeeds, `first` itself fails, so use it inside a failure context or `option{}`.
+Elements whose condition fails are skipped, because a for header is a failure context for each iteration. Use `first` when you want only the first one. `first` works in UEFN, but **it can only be written in block form (`C` on the line after `first (C : Candidates):`)**. The one-line form `first (C : Candidates): C` is read as a function definition and gives 3514. The return value is the element type itself (not `?int`). If no element succeeds, `first` itself fails, so use it inside a failure context or `option{}`.
 
-- **Elements that fail in a filter disappear silently**, so do not put a failable expression that reads unneeded information in a filter (Verified (v43.10)). A list of bots was built with `for (Bot : Bots, T := Bot.Avatar.GetTransform[])`, and a custom `GetTransform[]` (a `<decides>` function that reads the orientation from the controlling side; not a standard API) failed for bots with no orientation → those bots vanished from the list, and an AI concluded "there are no bots". Reading only the position (`GetPosition[]`) fixed it. Put only the information you truly need in a filter, and log when the count is lower than expected.
+- **Elements that fail in a filter disappear silently**, so do not put a failable expression that reads unneeded information in a filter. For example, if you put a custom `<decides>` function that reads the orientation in the filter, as in `for (Bot : Bots, T := Bot.GetFacing[])`, it fails for bots with no orientation, and only those bots vanish from the list. If you only use the position, read only the position (`GetPosition[]`). Put only the information you truly need in a filter, and log when the count is lower than expected.
 ```verse
 # NG: GetTransform fails for an element with no orientation, and the element vanishes
 Snapshot := for (Bot : Bots, T := Bot.Avatar.GetTransform[]):
@@ -165,14 +165,14 @@ Write a for on the right of an assignment in `{ }` form or block form.
 Do not duplicate the same lookup function per system.
 
 ### 9. Additional notes from the official documentation
-- (Official docs) Failure is not an exception but "no value produced". Rather than range-checking and then accessing, make the access itself the condition (`if (Item := Items[I])`).
-- (Official docs) Failable expressions can only be written in a failure context (an if condition, a for header, the body of a `<decides>` function, etc.). Writing a bare `X := Find[Name]` in a function without `<decides>` gives 3512. If you give a default with `or`, you do not need an if (backs 2).
-- (Official docs) `A? or B? or Default` tries from the left and returns the first value that succeeds. It can also serve as a cast fallback (`type_a[X] or type_b[X]`). If the left and right types are unrelated, the result is `any` (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md), section 6).
-- (Official docs) `MaybeObj?.Field` / `MaybeObj?.Method()` fails the whole expression when empty, and the method is not called. It chains as `A?.B?.C`. For an option of a tuple, `Pair?(0)` unwraps and accesses the element at once.
-- (Official docs) Combining `<decides>` with a `?t` return value can express three outcomes: "processing failed", "succeeded with no match (empty option)" and "succeeded with a value".
-- (Official docs) A `logic{}` whose content cannot fail (`logic{0}`) or is empty is a compile error. When returning success or failure, failing with `<decides>` is considered the more Verse-like style than a logic.
-- (Official docs) `Floor` / `Round` and similar float → int functions fail on NaN and Inf, so call them with `[]` (the basis for 2). `Round` rounds to even (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)).
-- (Official docs) As of v43.00 there is no API to remove one map entry; rebuilding with a for is the official way (backs 4).
+- Failure is not an exception but "no value produced". Rather than range-checking and then accessing, make the access itself the condition (`if (Item := Items[I])`).
+- Failable expressions can only be written in a failure context (an if condition, a for header, the body of a `<decides>` function, etc.). Writing a bare `X := Find[Name]` in a function without `<decides>` gives 3512. If you give a default with `or`, you do not need an if.
+- `A? or B? or Default` tries from the left and returns the first value that succeeds. It can also serve as a cast fallback (`type_a[X] or type_b[X]`). If the left and right types are unrelated, the result is `any` (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md), section 6).
+- `MaybeObj?.Field` / `MaybeObj?.Method()` fails the whole expression when empty, and the method is not called. It chains as `A?.B?.C`. For an option of a tuple, `Pair?(0)` unwraps and accesses the element at once.
+- Combining `<decides>` with a `?t` return value can express three outcomes: "processing failed", "succeeded with no match (empty option)" and "succeeded with a value".
+- A `logic{}` whose content cannot fail (`logic{0}`) or is empty is a compile error. When returning success or failure, failing with `<decides>` is considered the more Verse-like style than a logic.
+- `Floor` / `Round` and similar float → int functions fail on NaN and Inf, so call them with `[]`. `Round` rounds to even (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)).
+- As of v43.00 there is no API to remove one map entry; rebuilding with a for is the official way.
 
 ## Anti-patterns
 - Writing `if ... else` every time just to use the result of a failable expression (`or` is enough).

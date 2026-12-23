@@ -1,7 +1,7 @@
 # value
 
 > 要約: 汎用の値を表す `value` クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/JSON`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/JSON`
 
 ## 宣言
 ```verse

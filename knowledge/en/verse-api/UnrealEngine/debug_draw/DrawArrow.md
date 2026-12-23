@@ -1,7 +1,7 @@
 # debug_draw.DrawArrow
 
 > Summary: Draws an arrow pointing from Start to End locations, and using the provided draw parameters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ DrawArrow<public>(Start:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, End:(
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DrawArrow of length 200, and DrawArrow with the same start and end` → `no error`
+- v44.00: `DrawArrow of length 200, and DrawArrow with the same start and end` → `no error`
 
 ## Example
 ```verse

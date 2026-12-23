@@ -1,7 +1,7 @@
 # keyframed_movement_component.IsPaused
 
 > Summary: Is the animation paused?
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsPaused<native><public>()<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `A 1-second movement: before Play → playing → Pause → Play → Stop` → `beforePlay=false playing=false afterPause=true afterResume=false afterStop=false`
+- v44.00: `A 1-second movement: before Play → playing → Pause → Play → Stop` → `beforePlay=false playing=false afterPause=true afterResume=false afterStop=false`
 
 ## Specification
 - Resuming with `Play` makes `bPlaying` true, and it goes back to false (UEFN editor record: `afterPause=true afterResume=false afterStop=false`).

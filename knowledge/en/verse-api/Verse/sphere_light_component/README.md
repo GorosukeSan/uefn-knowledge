@@ -1,7 +1,7 @@
 # sphere_light_component
 
 > Summary: A `sphere_light_component` emits light in all directions into the scene from a spherical source shape with a specified radius. A radius of 0 makes it a point light. You can use these to simulate any kind of light sources that emit in all directions, such as a light bulb.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -29,7 +29,7 @@ sphere_light_component<native><public> := class<final>(light_component):
 | `SourceRadius` | `var SourceRadius<public>:float = external {}` | Radius of the source shape, in centimeters. Note that light shapes which intersect shadow casting geometry can cause shadowing artifacts. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default of sphere_light_component → Disable` → `default=on afterDisable=off`
+- v44.00: `Default of sphere_light_component → Disable` → `default=on afterDisable=off`
 
 ## Example
 ```verse

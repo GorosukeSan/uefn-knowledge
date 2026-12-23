@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationFromEulerDegrees
 
 > Summary: Degrees version of `MakeRotationFromEulerRadians`
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,8 +21,8 @@ MakeRotationFromEulerDegrees<public>(LeftAxisAngle:float, UpAxisAngle:float, For
 - To read it back, use [GetEulerRadians](../rotation/GetEulerRadians.md). When Up is exactly ±90 degrees, Left and Forward are lost on reading back.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate Forward by an Up axis 90 degrees (Euler)` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} euler=(0.000000,90.000000,0.000000)`
-- Verified (v44.00, in the editor; agrees with vectors calculated by hand with trigonometry): `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Rotate Forward by an Up axis 90 degrees (Euler)` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} euler=(0.000000,90.000000,0.000000)`
+- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## Notes
 - A rotation with Up exactly ±90 degrees becomes (0, ±90, 0) when read back with [GetEulerDegrees](../rotation/GetEulerDegrees.md), and does not return to the original.

@@ -1,7 +1,7 @@
 # item_component.Drop
 
 > 要約: アイテムをインベントリから出してワールドに置く。出せなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -21,12 +21,12 @@
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 挙動のまとめ
-- **もう一度 Drop しても成功した**（digest は「既に世界にあれば失敗」）（確認済み（v44.00 実機）: 位置指定の版と位置なしの版の 2 方向）。
+- **もう一度 Drop しても成功した**（digest は「既に世界にあれば失敗」）（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `インベントリの item を Drop[]` → `drop=ok items=0 parentInv=none`
-- 片側だけ確認（v44.00 実機）: `Drop[WorldTransform] で位置を指定して出す → もう一度 Drop` → `dropAt=ok pos=(L=333.000000,U=0.000000,F=0.000000) inScene=t parentInv=none dropAgain=ok events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- 片側だけ確認（v44.00 実機）: `どこにも入っていない item（シーンの外）を Drop[] → もう一度` → `orphanDrop=ok inScene=t again=ok`
+- v44.00: `インベントリの item を Drop[]` → `drop=ok items=0 parentInv=none`
+- v44.00: `Drop[WorldTransform] で位置を指定して出す → もう一度 Drop` → `dropAt=ok pos=(L=333.000000,U=0.000000,F=0.000000) inScene=t parentInv=none dropAgain=ok events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
+- v44.00: `どこにも入っていない item（シーンの外）を Drop[] → もう一度` → `orphanDrop=ok inScene=t again=ok`
 
 ## 例
 ```verse

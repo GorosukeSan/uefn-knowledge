@@ -1,7 +1,7 @@
 # switch_device.GetCurrentResetTime
 
 > 要約: 状態が戻るまでの残り秒数を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@ GetCurrentResetTime<public>(Agent:agent):float = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetStateResetTime(3) → オンにして 0.5 秒後の GetCurrentResetTime` → `idle=-1.000000 0.5sAfterOn=2.499093 agent=2.499093`
+- v44.00: `SetStateResetTime(3) → オンにして 0.5 秒後の GetCurrentResetTime` → `idle=-1.000000 0.5sAfterOn=2.499093 agent=2.499093`
 <!-- CHK:BEGIN -->
 
 ## 注意点

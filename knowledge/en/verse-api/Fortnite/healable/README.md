@@ -1,7 +1,7 @@
 # healable
 
 > Summary: Implemented by Fortnite objects that can be healed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # text_channel.Chat_text_channel_Variance_Inherited
 
 > Summary: text_channel.Chat_text_channel_Variance_Inherited
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - `@available {MinUploadedAtFNVersion := 4210}` (usable in projects uploaded with v42.10 or later)
 
 ## Behavior in the editor
-- Not tested in the editor (v44.00): an internal function of `<private>` (used to tell the compiler about type variance).
+- An internal function of `<private>` (used to tell the compiler about type variance).
 
 ## Notes
 - Cannot be called from user code because of `<private>`.

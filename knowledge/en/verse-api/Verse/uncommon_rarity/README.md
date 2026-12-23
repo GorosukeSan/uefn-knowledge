@@ -1,7 +1,7 @@
 # uncommon_rarity
 
 > Summary: uncommon_rarity
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ uncommon_rarity<public> := class<allocates>(common_rarity):
 | `Color` | `Color<override>:color = external {}` |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Color of uncommon_rarity and cast to common_rarity` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
+- v44.00: `Color of uncommon_rarity and cast to common_rarity` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
 
 ## Example
 ```verse

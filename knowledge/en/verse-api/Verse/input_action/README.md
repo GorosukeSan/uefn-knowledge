@@ -1,7 +1,7 @@
 # input_action
 
 > Summary: input_action
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Assets`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Assets`
 
 ## Declaration
 ```verse

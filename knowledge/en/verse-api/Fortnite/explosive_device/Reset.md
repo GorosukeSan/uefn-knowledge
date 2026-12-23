@@ -1,7 +1,7 @@
 # explosive_device.Reset
 
 > Summary: Resets this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Hide → Show → Explode(P) → 1 second → ExplodedEvent → Reset → Explode(P) → 1 second → number of ExplodedEvent` → `first=1 secondWithoutReset=1 afterReset=2`
+- v44.00: `Hide → Show → Explode(P) → 1 second → ExplodedEvent → Reset → Explode(P) → 1 second → number of ExplodedEvent` → `first=1 secondWithoutReset=1 afterReset=2`
 
 ## Example
 ```verse

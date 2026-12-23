@@ -1,7 +1,7 @@
 # progress_objective
 
 > 要約: 必要な閾値に向かう数値の進捗を追跡し、`Progress >= RequiredProgress` で完了する `objective`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

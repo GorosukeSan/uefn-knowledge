@@ -1,7 +1,7 @@
 # down_but_not_out_device
 
 > 要約: 「ダウン状態（回復可能）」を、健康状態と退場の間でカスタマイズ、または無効化するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -66,6 +66,3 @@ down_but_not_out_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Down](Down.md) | Sets the `Agent` to the `down but not out` player state. |
 | [Revive](Revive.md) | Sets the `Agent` to the `healthy` player state if they are in the `down but not out` player state. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

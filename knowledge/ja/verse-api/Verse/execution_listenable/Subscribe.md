@@ -1,7 +1,7 @@
 # execution_listenable.Subscribe
 
 > 要約: TickEvents の PrePhysics / PostPhysics に毎フレーム呼ばれる関数を登録する。引数は前フレームからの経過秒。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Subscribe<native><override>(Callback:type {_(:float):void})<transacts>:cancelabl
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `1 秒間 PrePhysics / PostPhysics を購読 → 回数・最後の DeltaTime・Cancel 後に増えないか` → `pre=30 post=30 lastDelta=0.033394 afterCancelPre=30`
+- v44.00: `1 秒間 PrePhysics / PostPhysics を購読 → 回数・最後の DeltaTime・Cancel 後に増えないか` → `pre=30 post=30 lastDelta=0.033394 afterCancelPre=30`
 
 ## 仕様
 - 購読したコールバックの呼ばれる回数: 1 秒で `PrePhysics` 30 回・`PostPhysics` 30 回、`Cancel` 後は増えない（UEFN 実機。約 30 fps のとき）。

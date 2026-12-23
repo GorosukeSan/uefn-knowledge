@@ -1,7 +1,7 @@
 # fort_ability_particle_system_element_span
 
 > Summary: fort_ability_particle_system_element_span
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse
@@ -23,4 +23,4 @@ fort_ability_particle_system_element_span<native><public> := class<concrete>(for
 | `ParticleAttachment` `@editable` | `var ParticleAttachment<native><public>:fort_ability_attach_socket = external {}` |  |
 
 ## Behavior in the editor
-- With Verse alone you can pass the asset and show it on a character's body part. `EndTime := Inf` finishes immediately (verified (v44.10, in the editor)). → AbilityParticles
+- With Verse alone you can pass the asset and show it on a character's body part. `EndTime := Inf` finishes immediately (v44.10). → AbilityParticles

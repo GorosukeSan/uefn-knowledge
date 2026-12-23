@@ -1,7 +1,7 @@
 # objective.OnActivate
 
 > 要約: この目標が開始されたときに呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnActivate<native><native_callable><protected>()<transacts>:void
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate で OnActivate が呼ばれるか（呼ばれた時の State も）` → `activate=ok log=[OnActivate(state=Active)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
+- v44.00: `Activate で OnActivate が呼ばれるか（呼ばれた時の State も）` → `activate=ok log=[OnActivate(state=Active)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
 
 ## 例
 ```verse

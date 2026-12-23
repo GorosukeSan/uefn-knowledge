@@ -1,7 +1,7 @@
 # 範囲に入っている間だけ速くする
 
 > 要約: ダッシュ床やぬかるみのように、範囲の中にいる間だけ走る速さを変えたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -110,14 +110,14 @@ speed_record := struct:
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
             if (set Kept[Key] = Value) {}
 ```
-ここで使えるmapにはキーを消す書き方が無いので、残す分だけを新しいmapに入れます（[map](../../verse-language/map.md)）。倒れた体や抜けた人の体は退出イベントが来ないことがあるので、ついでに「シーンにいる」も条件にしています。外れた要素には何もしないため、判定は`for`の条件に置き、mapへの書き込みだけを本体にします。安い比較を先に書いています。
+ここで使えるmapにはキーを消す書き方が無いので、残す分だけを新しいmapに入れます（[map](../../verse-language/map.md)）。範囲の中で倒れたとき、v44.10のセッションでは退出イベントが届きました。届かなかった体の記録も残らないように、「シーンにいる」も条件にしています。外れた要素には何もしないため、判定は`for`の条件に置き、mapへの書き込みだけを本体にします。安い比較を先に書いています。
 
 ### 終了時にも返す
 `OnEndSimulation`では、購読を解除してから、シーンに残っている体の速さを戻します。これが無いと、範囲のentityが消えた瞬間に中にいた人は、変わった速さのまま残ります。購読は自動では外れないので、`cancelable`を持っておいて解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 置き方
 
-1. 範囲にするentityを置き、mesh_componentを付けます。コリジョンのプロファイルは、重なりを通すもの（Overlap）にします。
+1. 範囲にするentityを置き、mesh_componentを付けます。メッシュアセットのコリジョンのプロファイルは、重なりを通すもの（OverlapAll）にします。標準のcubeは、`Collidable`をオフにしても人がぶつかって入れないので、範囲には使えません。
 2. 同じentityに`speed_zone_component`を足します。
 3. `SpeedMultiplier`を入れます。1より大きければ速く、小さければ遅くなります。
 
@@ -155,11 +155,7 @@ if (Agent := Other.GetComponent[possessable_component].Agent?):
 - ダッシュ（スプリント）の速さは`fort_sprint_component`の`SprintSpeed`で、このコードでは変わりません。
 - 2つの範囲が重なると、後の範囲は変えた後の値を「元の速さ」として覚えます。範囲は重ねないでください。
 - 範囲の中にスポーンした人には、入場イベントが来ません。重なりの設定と合わせて[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)を見てください。
-- プレイヤーのキャラクターにこのcomponentが付いていることはv44.10で確認されていますが、値を変えて実際の動きが変わるかは、このページではまだ確認していません。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
+- v44.10のセッションでは、プレイヤーのキャラクターにこのcomponentが付いていました。v43.12では付いていませんでした（[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md)）。
 
 ## 関連
 [fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) ／ [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [JumpPad](JumpPad.md)

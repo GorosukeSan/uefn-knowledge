@@ -1,7 +1,7 @@
 # transform
 
 > 要約: 拡大（`Scale`）・回転（`Rotation`）・移動（`Translation`）の組。点に当てると拡大 → 回転 → 移動の順。既定値は移動 0・回転なし・拡大 1。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -49,8 +49,8 @@ transform<native><public> := struct<concrete><computes><predicts><uht_comparable
 - entity の位置は `/Verse.org/SceneGraph` の `transform_component` などがこの型で持つ。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `transform{} の既定値と ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
-- 片側だけ確認（v44.00 実機）: `Translation F+100・Yaw 90・Scale 2 の transform を点 (F=1) に当てる（拡大→回転→移動の順か）` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
+- v44.00: `transform{} の既定値と ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
+- v44.00: `Translation F+100・Yaw 90・Scale 2 の transform を点 (F=1) に当てる（拡大→回転→移動の順か）` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
 
 ## 注意点
 - `transform{}` は「何もしない」変換（`V * transform{} = V`）。

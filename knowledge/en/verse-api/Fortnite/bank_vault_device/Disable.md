@@ -1,7 +1,7 @@
 # bank_vault_device.Disable
 
 > Summary: Disable the device. Pauses vault sequence.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Disable<override>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → IsEnabled → StartSequence → IsSequenceActive` → `enabled=false sequenceAfterStart=false`
+- v44.00: `Disable → IsEnabled → StartSequence → IsSequenceActive` → `enabled=false sequenceAfterStart=false`
 <!-- CHK:BEGIN -->
 
 ## Example

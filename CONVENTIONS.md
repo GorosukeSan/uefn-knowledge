@@ -2,7 +2,7 @@
 
 English | [日本語](CONVENTIONS.ja.md)
 
-Every page in this repository follows the same shape, so that both people and AI agents can tell **what happens, how to fix it, and how sure we are**.
+Every page in this repository follows the same shape, so that both people and AI agents can tell **what happens and how to fix it**.
 
 ## Languages and folders
 - `knowledge/ja/` and `knowledge/en/` mirror each other: same relative paths, same file names. Japanese is the original; English is its translation. When content changes, both are updated together.
@@ -13,7 +13,7 @@ Every page in this repository follows the same shape, so that both people and AI
 # <Title: what this page is about, in one line>
 
 > Summary: <symptom, cause and fix in 1–3 sentences, including searchable terms such as error numbers and API names>
-> Applies to: UEFN v44.00 | Confidence: <one of the markers below, for the page as a whole>
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 ## Solution
@@ -21,24 +21,16 @@ Every page in this repository follows the same shape, so that both people and AI
 ## Anti-patterns
 ## Related
 ```
-- The Japanese pages use `要約:` `対象:` `確かさ:`, a conversational style that shows the code first, headings chosen per page, and the closing sections `## 確認したこと` (what was checked, and how) and `## 関連`. They hold the same facts as the English page, in a different order. Numbered headings keep the same numbers in both languages.
+- The Japanese pages use `要約:` `対象:`, a conversational style that shows the code first, headings chosen per page, and the closing section `## 関連`. They hold the same facts as the English page, in a different order. Numbered headings keep the same numbers in both languages.
 - "Applies to" is the UEFN version the page was last checked against. Newer versions may behave differently.
 - Names in code samples (`MyComponent`, `Progress`, …) are generic names that describe a role. They do not come from a real project.
 
-## Confidence markers
-| Marker (English / Japanese) | Meaning | How a reader or agent should treat it |
-|---|---|---|
-| `Verified` / `確認済み` | Checked on that UEFN version in two independent ways (e.g. build + runtime result, read-back value + what is on screen) | Safe to use as is |
-| `Build-verified` / `ビルドで確認` | Only compile success/failure was checked (runtime behaviour was not observed) | Use for types and syntax; confirm behaviour yourself |
-| `Partially verified` / `片側だけ確認` | Checked under one condition or with one method only | Assume it holds for that case only |
-| `Official docs` / `公式ドキュメント` | Stated in Epic's official documentation, not observed in the editor | Use as a source; if it disagrees with the editor, the editor wins |
-| `Unverified` / `未検証` | An inference, or a single observation | Confirm it once in your own environment first |
-| `Disputed` / `要確認` | Sources disagree and it is not settled (both sides are given) | Choose an approach that works either way |
-| `Standalone-verified` / `単体実行で確認` | Run through the type checker or a Verse runtime outside UEFN (not seen in UEFN) | Use as a language rule; confirm the behaviour in UEFN |
-| `Checked in the editor` / `エディタで確認` | Run in the UE6 editor or PIE (pages under `ue6/`) | True of UE6 at that date |
-| `Source-read` / `ソースで確認` | Only read in the publicly available Unreal Engine source | Treat as a lead; run it to confirm |
-
-Sentences without a marker are general explanations backed by one of the above, or follow the page-level confidence.
+## Stating facts
+- State what is supported as plain fact. No markers such as "Verified" or "Unverified", and no disclaimers.
+- Support means one of: a result from running it in UEFN, a declaration in the digest, or Epic's official documentation. Anything else is left out.
+- When something depends on a version or a condition, say so in the sentence ("in the v44.10 digest", "in a v43.10 session").
+- When something is known to happen but the condition is not known, write that it can happen.
+- When sources disagree, give both with where they come from, and recommend a way that works either way.
 
 ## Code samples
 - A complete sample starts with `using` and shows where the code lives (component, class, function), who calls it, and how the caller uses the result. It can be pasted as a single file.

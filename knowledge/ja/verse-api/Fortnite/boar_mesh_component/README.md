@@ -1,7 +1,7 @@
 # boar_mesh_component
 
 > 要約: イノシシのメッシュコンポーネント。`mesh_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse

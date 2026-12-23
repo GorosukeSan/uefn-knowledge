@@ -1,7 +1,7 @@
 # fort_projectile_component
 
 > 要約: 発射物の挙動を定義する基底の `component`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

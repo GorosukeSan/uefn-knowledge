@@ -1,7 +1,7 @@
 # 触れた所から復帰する（チェックポイント）
 
 > 要約: アスレチックコースで、倒れたら最後に進んだ区間から再開させたいときに使います。前の区間に戻って触れても、復帰する場所は戻りません。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -145,12 +145,8 @@ if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
 ## 気をつけること
 
 - `Register`は、デバイスの設定によってはインベントリを消します。武器やアイテムを持たせる島では、設定を確かめてください。
-- 同じ人を2回`Register`すると、`GetRegisteredAgents`に2回入ることがあります。人数を数える用途には使わないでください。
+- v44.00のセッションでは、同じ人を2回`Register`すると、`GetRegisteredAgents`に2回入りました。人数を数える用途には使わないでください。
 - デバイスが無効の間の`Register`は無視されます（[Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 [Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md) ／ [FallReset](FallReset.md) ／ [TeleportGate](TeleportGate.md)

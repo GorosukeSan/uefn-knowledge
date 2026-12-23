@@ -1,7 +1,7 @@
 # gameplay_camera_device.Enable
 
 > 要約: このデバイスを有効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ Enable<public>():void = external {}
 - Scene Graph のカメラ（`camera_director_component.AddCamera`）とは別の仕組み。プレイヤーの子孫の camera_component は 1 のまま。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `orbit で Disable → Enable を呼んで戻るか` → `orbit Disable->Enable returned`
+- v44.00: `orbit で Disable → Enable を呼んで戻るか` → `orbit Disable->Enable returned`
 
 ## 例
 ```verse

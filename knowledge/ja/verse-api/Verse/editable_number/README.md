@@ -1,7 +1,7 @@
 # editable_number
 
 > 要約: 数値フィールド用の `editable`。最小値・最大値・スピンボックスの刻みを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse

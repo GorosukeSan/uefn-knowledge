@@ -1,7 +1,7 @@
 # classifiable_subset.ContainsAny
 
 > 要約: 配列の型のどれかが入っていれば成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@
 - 拡張関数: `classifiable_subset` の値に対して `X.ContainsAny(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a だけの集合で ContainsAny[a,b] / [b] / []` → `ab=ok b=fail empty=fail`
+- v44.00: `a だけの集合で ContainsAny[a,b] / [b] / []` → `ab=ok b=fail empty=fail`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # vfx_spawner_device
 
 > Summary: Used to place visual effects around your island. You can use these effects to enhance the overall theme and experience of your game.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -35,6 +35,3 @@ vfx_spawner_device<native><public> := class<concrete><final>(creative_device_bas
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Restart](Restart.md) | Restarts the VFX. Triggers the VFX if it's Burst VFX. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

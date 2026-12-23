@@ -1,7 +1,7 @@
 # has_objective_contributors
 
 > Summary: Implement on an objective type that tracks contributing agents.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

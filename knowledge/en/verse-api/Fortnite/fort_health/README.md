@@ -1,7 +1,7 @@
 # fort_health
 
 > Summary: The Fortnite Health health pool; identity is fixed to fort_health_tag.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortHealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortHealthPipeline`
 
 ## Declaration
 ```verse

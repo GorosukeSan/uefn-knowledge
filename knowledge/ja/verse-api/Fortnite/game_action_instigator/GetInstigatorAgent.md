@@ -1,7 +1,7 @@
 # game_action_instigator.GetInstigatorAgent
 
 > 要約: `InInstigator`が`agent`ならその`agent`を返す。`agent`でない場合は失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `game_action_instigator` の値に対して `X.GetInstigatorAgent(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーの instigator から GetInstigatorAgent[]` → `agent=ok`
+- v44.00: `プレイヤーの instigator から GetInstigatorAgent[]` → `agent=ok`
 
 ## 例
 ```verse

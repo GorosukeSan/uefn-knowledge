@@ -1,7 +1,7 @@
 # npc_sidekick_component.GetMood
 
 > Summary: Get the Sidekick's current mood.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

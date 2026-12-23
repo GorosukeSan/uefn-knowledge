@@ -1,7 +1,7 @@
 # void
 
 > Summary: `void` means "the value carries no meaning". As a return type the body's value is discarded; as a parameter it accepts anything.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -26,7 +26,7 @@ X:void = 2
 - Use it for procedures, callback types whose result is unused, and `<decides>` functions that need no value.
 
 ## Observed behaviour
-- The value of a void function and a parameter accepting anything behave the same in a UEFN live session (v44.10) (Verified).
+- The value of a void function and a parameter accepting anything behave the same in a UEFN live session (v44.10).
 
 ## Samples
 (type-checked, v44.10)

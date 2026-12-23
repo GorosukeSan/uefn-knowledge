@@ -1,7 +1,7 @@
 # ability
 
 > Summary: Lives in the scene graph and is the high level description of an ability. Knows if an ability can run, cooldowns, distance and targeting requirements etc...
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse

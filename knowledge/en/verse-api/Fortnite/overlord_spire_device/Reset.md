@@ -1,7 +1,7 @@
 # overlord_spire_device.Reset
 
 > Summary: Resets the Spire to its initial state.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Halve Health and Reset → state` → `health 3000.000000 -> set half 1500.000000 -> afterReset: spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
+- v44.00: `Halve Health and Reset → state` → `health 3000.000000 -> set half 1500.000000 -> afterReset: spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`
 
 ## Example
 ```verse

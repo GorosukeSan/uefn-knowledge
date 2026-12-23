@@ -1,7 +1,7 @@
 # creative_prop.GetAngularVelocity
 
 > Summary: Returns a ‘creative_prop’s angular velocity in radians/second.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetAngularVelocity<native><public>()<reads>:(/Verse.org/SpatialMath:)vector3
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `SetAngularVelocity(Up axis 3.0) → GetAngularVelocity after 0.05 seconds and the change of orientation` → `w=(L=0.000000,U=0.000000,F=0.000000) rot0={Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000} rot1={Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}`
+- v44.00: `SetAngularVelocity(Up axis 3.0) → GetAngularVelocity after 0.05 seconds and the change of orientation` → `w=(L=0.000000,U=0.000000,F=0.000000) rot0={Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000} rot1={Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}`
 
 ## Example
 ```verse

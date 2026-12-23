@@ -1,7 +1,7 @@
 # quest_reward.Preview
 
 > 要約: `Grant` がいま支払うはずの `quest_membership` の配列を返す。支払いやイベント発火は行わない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Preview<native><final><public>(Memberships:[](/Verse.org:)Progression.quest_memb
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `1 人の membership で Preview` → `preview=1 granted=0 calls=0`
+- v44.00: `1 人の membership で Preview` → `preview=1 granted=0 calls=0`
 
 ## 例
 ```verse

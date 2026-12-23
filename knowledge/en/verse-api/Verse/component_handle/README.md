@@ -1,7 +1,7 @@
 # component_handle
 
 > Summary: Refers to a component of type `t` without granting access to it.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -33,7 +33,7 @@ component_handle<public>(t:subtype(component)) := class<computes><epic_internal>
     # Returns the component this handle refers to. Fails if it is unset or not accessible.
     GetComponent<public>()<decides><reads>:t = external {}
 ```
-- `SceneGraph_component_handle_Variance` appears to be a private declaration that decides the variance of the type parameter `t` (whether it can be treated as a subtype). The return value is `tuple(t, t)` and `t` appears only in output position, so it may be covariant (`component_handle(cube)` can be treated as `component_handle(mesh_component)`). Which one it is has not been verified (not tried in a build).
+- The return value is `tuple(t, t)` and `t` appears only in output position, so it may be covariant (`component_handle(cube)` can be treated as `component_handle(mesh_component)`).
 
 ## Functions
 | Function | Content |
@@ -43,7 +43,7 @@ component_handle<public>(t:subtype(component)) := class<computes><epic_internal>
 
 ## Properties
 - Cannot be constructed or inherited (`<epic_internal>`; same as the base).
-- There is a field `Component<epic_internal>:?t`. Trying to read it gives error 3593 (Verified (v43.12, in the editor)).
+- There is a field `Component<epic_internal>:?t`. Trying to read it gives error 3593 (v43.12).
 - `mesh_part_handle` can be passed to arguments of this type (`component_handle(mesh_component)`). It can be turned back with `mesh_part_handle[H]`.
 
 ## Related

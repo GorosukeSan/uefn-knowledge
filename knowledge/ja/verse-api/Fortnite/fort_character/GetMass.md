@@ -1,7 +1,7 @@
 # fort_character.GetMass
 
 > 要約: キャラクターの質量（kg）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetMass<public>()<reads>:float
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `GetMass()` → `91.767082`
+- v43.12: `GetMass()` → `91.767082`
 <!-- CHK:BEGIN -->
 
 ## 例

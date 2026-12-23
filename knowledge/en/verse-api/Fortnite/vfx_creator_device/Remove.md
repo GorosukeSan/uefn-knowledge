@@ -1,7 +1,7 @@
 # vfx_creator_device.Remove
 
 > Summary: Removes the effect from `Agent` and continues playing at the device location. This option is only valid if *Stick to Player* is enabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Remove<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Begin(P) → Remove(P)` → `no error`
+- v44.00: `Begin(P) → Remove(P)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Notes

@@ -1,7 +1,7 @@
 # fort_team_collection.AddToTeam
 
 > Summary: Adds `InAgent` to `InTeam`. Fails if `InTeam` is not part of the `fort_team_collection`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Teams`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Teams`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ AddToTeam<public>(InAgent:agent, InTeam:team)<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddToTeam to the current team / AddToTeam to another team → restore` → `sameTeam=ok other=moved back=ok`
+- v44.00: `AddToTeam to the current team / AddToTeam to another team → restore` → `sameTeam=ok other=moved back=ok`
 
 ## Example
 ```verse

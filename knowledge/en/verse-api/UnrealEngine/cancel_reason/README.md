@@ -1,7 +1,7 @@
 # cancel_reason
 
 > Summary: Lightweight tag explaining why an effect ended.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse

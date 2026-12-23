@@ -1,7 +1,7 @@
 # persistable（保存できる型）
 
 > 要約: セーブデータを作る前に知っておきたい`<persistable>`の条件と、公開した後に変えられないことを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -53,9 +53,6 @@ profile_data := class<final><persistable>:
 ## 使える型
 
 使える型は、logic、int、float、string、char、配列、map、option、tuple、persistableなclass / struct / enumです。intは保存時に64ビットになります。
-
-## 確認したこと
-- ビルドで確認（v44.10）: classが`<final>`でないと、UEFNのビルドでV3663になること。
 
 ## 関連
 - [final](final.md) / [unique](unique.md) / [open_closed](open_closed.md)

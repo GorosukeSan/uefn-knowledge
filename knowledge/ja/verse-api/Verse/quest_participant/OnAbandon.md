@@ -1,7 +1,7 @@
 # quest_participant.OnAbandon
 
 > 要約: この参加者が `Quest` を放棄するときに、メンバーシップが外れる前に呼ばれる。`Info` は外れるメンバーシップが持っていた参加情報。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<native><native_callable><protected>(Quest:quest, Info:quest_participan
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Receive=false で Join → Abandon` → `log=[Q.OnJoin(c=1o=1r=0),P.OnJoin(c=1o=1r=0),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=0),Q.OnAbandon(c=1o=1r=0)] coll.quests=1(this=0) coll.participants=0(this=-1)`
+- v44.00: `Receive=false で Join → Abandon` → `log=[Q.OnJoin(c=1o=1r=0),P.OnJoin(c=1o=1r=0),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=0),Q.OnAbandon(c=1o=1r=0)] coll.quests=1(this=0) coll.participants=0(this=-1)`
 
 ## 仕様（宣言）
 - digest の `OnAbandon`: membership が外れる前に呼ばれる（`OnJoin` は加わった後）。実機の順は collection → participant → quest。

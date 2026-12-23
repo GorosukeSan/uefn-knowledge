@@ -1,7 +1,7 @@
 # componentとインベントリはどの順で呼ばれるか
 
 > 要約: OnBeginSimulationが2回呼ばれて処理が二重になる、装備したときの処理をどこに書けばいいか分からない、という場合に見る呼び出し順の実測です。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（AddItem・RemoveItem・Equipの順番、撃破で装備が外れて復帰で戻ること）。ほかは片側だけ確認。サンプルコードは型チェックまでで、この形のままUEFNでは動かしていません
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -53,7 +53,7 @@ equipped_light_component<public> := class<final_super>(component):
 
 ## 分かったこと
 
-どの操作も、呼んだ関数が戻る前に、同じフレームの中で全部終わります。
+v44.10のセッションで、1人で測った順番です。どの操作も、呼んだ関数が戻る前に、同じフレームの中で全部終わります。
 
 | 操作 | 順番 |
 |---|---|
@@ -76,7 +76,7 @@ equipped_light_component<public> := class<final_super>(component):
 - 別のインベントリへ移すと、`ChangeInventoryEvent`は「元→なし」「なし→先」の2回に分かれます。
 
 ### 撃破と復帰（playerのホットバー）
-撃破した呼び出しの中で装備が外れます。itemはホットバーに残って、itemのcomponentも止まりません。約3.7秒で復帰すると、同じitemが自動で装備し直されます。
+撃破した呼び出しの中で装備が外れます。itemはホットバーに残って、itemのcomponentも止まりません。復帰すると、同じitemが自動で装備し直されます。測ったときは、撃破から約3.7秒で復帰しました。
 
 player自身には、componentを足しても何も呼ばれません。持ち物のentity（`inventory_component`を持つ物）には付いて、撃破と復帰に関係なく動き続けます。
 
@@ -128,12 +128,6 @@ hook_log_component<public> := class<final_super>(component):
 - 1回だけの処理は、`AddItemEvent`か`ChangeInventoryEvent`に書きます。
 - 問い合わせの中では、断るかどうかだけを決めます。2回届くので、数を数えたりアイテムを消費したりしないでください。
 - `OnBeginSimulation`で作った物は`OnEndSimulation`で片付けます。親を移すたびに両方呼ばれるので、片付けないと増えます。
-
-## 確認したこと
-- 確認済み（v44.10）: `AddItem`・`RemoveItem`・`Equip`の順番。撃破で装備が外れて、復帰で戻ること。playerにcomponentが付かないこと。
-- 片側だけ確認（1人で1回）: ほかの行。
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: サンプルを組み立てた形のままでの動き（明かりの点き方を含む）、2人以上、ラウンドをまたいだとき、実物の武器の場合。
 
 ## 関連
 - [PlayerEntity](PlayerEntity.md)

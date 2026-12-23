@@ -1,7 +1,7 @@
 # cinematic_sequence_device.TogglePause
 
 > Summary: Toggles between `Play` and `Stop`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ TogglePause<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play → TogglePause → 0.3 seconds → TogglePause → 0.3 seconds` → `toggle1=NaN->NaN (0.3s) toggle2 after0.3s=NaN`
+- v44.00: `Play → TogglePause → 0.3 seconds → TogglePause → 0.3 seconds` → `toggle1=NaN->NaN (0.3s) toggle2 after0.3s=NaN`
 <!-- CHK:BEGIN -->
 
 ## Example

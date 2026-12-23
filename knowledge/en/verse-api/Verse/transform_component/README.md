@@ -1,7 +1,7 @@
 # transform_component
 
 > Summary: Stores the transforms for an entity, which are used to position the entity.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@ transform_component<native><public> := class<final><final_super>(component):
 | `Origin` | `var Origin<public>:?origin = external {}` | alternate origin than the default parent entity |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The transform_component of entity{} and of a child entity with SetLocalTransform` → `fresh=none child=global=(L=0.000000,U=10.000000,F=100.000000) local=(L=0.000000,U=10.000000,F=0.000000)`
+- v44.00: `The transform_component of entity{} and of a child entity with SetLocalTransform` → `fresh=none child=global=(L=0.000000,U=10.000000,F=100.000000) local=(L=0.000000,U=10.000000,F=0.000000)`
 
 ## Specification
 - `LocalTransform` is the transform relative to the parent (or `Origin`) (digest). UEFN editor record: for a child `SetLocalTransform` from the parent, `global` is `(L=0, U=10, F=100)` and `local` is `(L=0, U=10, F=0)`.

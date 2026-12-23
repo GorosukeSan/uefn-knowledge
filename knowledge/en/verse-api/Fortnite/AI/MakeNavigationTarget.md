@@ -1,7 +1,7 @@
 # AI.MakeNavigationTarget
 
 > Summary: Generate a navigation_target from any position.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ MakeNavigationTarget<native><public>(Agent:agent):navigation_target
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): passed a navigation_target made from a position to `navigatable.NavigateTo`, and it arrived with Reached
+- v44.00: passed a navigation_target made from a position to `navigatable.NavigateTo`, and it arrived with Reached
 
 ## Example
 ```verse

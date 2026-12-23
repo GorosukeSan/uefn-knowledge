@@ -1,7 +1,7 @@
 # post_process_device
 
 > Summary: Used to apply Post Process Effects to players through the creative device rather than a Post Process Volume.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,6 +61,3 @@ post_process_device<public> := class<concrete><final>(creative_device_base):
 | [BlendOutForAll](BlendOutForAll.md) | Starts blending out the post process effect to 0 strength for all players. |
 | [Reset](Reset.md) | Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`. |
 | [ResetForAll](ResetForAll.md) | Resets to the starting strength, ending any ongoing blending for all players. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

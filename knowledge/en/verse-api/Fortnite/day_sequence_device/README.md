@@ -1,7 +1,7 @@
 # day_sequence_device
 
 > Summary: Controls the lighting and atmosphere of your island over time. You can fade in and out the device's visual effects, and toggle individual components like fog, sun, skylight, sky atmosphere, skybox, and clouds based on the device's override settings. Values set from Verse are sent to every player and replace the Details panel settings until the round ends, then the device returns to those settings. Set the look players should see at spawn in the Details panel and apply Verse changes in `OnBegin`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -270,6 +270,3 @@ day_sequence_device<public> := class<concrete><final>(creative_device_base, enab
 | [IsEnabled](IsEnabled.md) | Succeeds if this device is enabled, fails if it's disabled. |
 | [FadeIn](FadeIn.md) | Fades in this device's visual effects at the speed set by `FadeSpeed`. |
 | [FadeOut](FadeOut.md) | Fades out this device's visual effects at the speed set by `FadeSpeed`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

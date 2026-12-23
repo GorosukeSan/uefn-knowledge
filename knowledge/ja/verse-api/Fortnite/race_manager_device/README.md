@@ -1,7 +1,7 @@
 # race_manager_device
 
 > 要約: `race_checkpoint_device` と組み合わせて、より高度なレースモードを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -51,6 +51,3 @@ race_manager_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Begin](Begin.md) | Begins the race. |
 | [End](End.md) | Ends the race. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

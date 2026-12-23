@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetMuzzleFlash
 
 > 要約: マズルフラッシュの演出に使う`?particle_system`を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ SetMuzzleFlash<native><public>(Val:?particle_system):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetMuzzleFlash(false) → MuzzleFlash を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=1 setFalse=0 inScene: default=1 setFalse=0 `
+- v44.00: `SetMuzzleFlash(false) → MuzzleFlash を読み返す → 戻す（シーンの外 / 中）` → `offScene: default=1 setFalse=0 inScene: default=1 setFalse=0 `
 
 ## 例
 ```verse

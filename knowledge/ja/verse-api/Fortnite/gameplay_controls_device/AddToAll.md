@@ -1,7 +1,7 @@
 # gameplay_controls_device.AddToAll
 
 > 要約: ゲームプレイコントロールをすべての`Agent`のコントロールスタックに追加し、アクティブなコントロールにする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ AddToAll<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `三人称の装置で AddTo(P) → 0.3 秒 → RemoveFrom(P) → AddToAll → RemoveFromAll → Disable → Enable` → `no error`
+- v44.00: `三人称の装置で AddTo(P) → 0.3 秒 → RemoveFrom(P) → AddToAll → RemoveFromAll → Disable → Enable` → `no error`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # body_response
 
 > Summary: body_response
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/WebAPI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/WebAPI`
 
 ## Declaration
 ```verse

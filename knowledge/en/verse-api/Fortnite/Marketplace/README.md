@@ -1,7 +1,7 @@
 # Marketplace (module-level functions and values)
 
 > Summary: Marketplace (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Marketplace`
 
 ## Values
 | Name | Declaration | Description (digest) |

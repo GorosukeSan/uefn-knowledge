@@ -1,7 +1,7 @@
 # interactable_cooldown
 
 > Summary: Used to set a cooldown when interacted.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -28,7 +28,7 @@ interactable_cooldown<native><public> := class<concrete>:
 | `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(tuple()) = external {}` | Event which fires when the shared cooldown expires. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default values of interactable_cooldown{}` → `default=(duration=0.000000,remaining=0.000000)`
+- v44.00: `Default values of interactable_cooldown{}` → `default=(duration=0.000000,remaining=0.000000)`
 
 ## Specification
 - The declaration is `class<concrete>` (digest). Create it with `interactable_cooldown{}`; the defaults are `Duration` = 0.0 and `RemainingDuration` = 0.0 (UEFN editor record). Held in `Cooldown` (`?interactable_cooldown`) of `basic_interactable_component`.

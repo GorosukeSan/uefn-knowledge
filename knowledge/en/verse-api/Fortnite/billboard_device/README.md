@@ -1,7 +1,7 @@
 # billboard_device
 
 > Summary: Used to display custom text messages on a billboard.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ billboard_device<public> := class<concrete><final>(creative_device_base):
 | [SetText](SetText.md) | Sets the device *Text*. |
 | [SetTextSize](SetTextSize.md) | Sets the *Text Size* of the device *Text*. Clamped to range [8, 24]. |
 | [GetTextSize](GetTextSize.md) | Returns the *Text Size* of the device *Text*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # fort_vehicle_seat.SetOccupant
 
 > Summary: Attempts to seat `Agent` into this seat. Fails if the seat is occupied or the agent cannot be seated. Setting the occupant to `false` will remove any seated agent.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Vehicles`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetOccupant<native><public>(Value:?agent)<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsDriverSeat and Occupant for each seat of the vehicle's GetSeats → SetOccupant(P) on the second seat → GetVehicle, GetPassengers, GetDrivers → SetOccupant(P) on the driver's seat → SetOccupant(false)` → `seats=2 driverFlags=10 start occ=0 drv=0 pas=0 in=0 | seat2 ok=1 seatOcc=1 occ=1 drv=0 pas=1 in=1 | seat1 ok=0 seatOcc=0 occ=1 drv=0 pas=1 in=1 | clear ok=0 seatOcc=0 occ=1 in=1`
+- v44.00: `IsDriverSeat and Occupant for each seat of the vehicle's GetSeats → SetOccupant(P) on the second seat → GetVehicle, GetPassengers, GetDrivers → SetOccupant(P) on the driver's seat → SetOccupant(false)` → `seats=2 driverFlags=10 start occ=0 drv=0 pas=0 in=0 | seat2 ok=1 seatOcc=1 occ=1 drv=0 pas=1 in=1 | seat1 ok=0 seatOcc=0 occ=1 drv=0 pas=1 in=1 | clear ok=0 seatOcc=0 occ=1 in=1`
 
 ## Example
 ```verse

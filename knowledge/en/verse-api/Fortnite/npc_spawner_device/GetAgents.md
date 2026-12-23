@@ -1,7 +1,7 @@
 # npc_spawner_device.GetAgents
 
 > Summary: Get all agents created by this device.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetAgents<public>()<transacts>:[]agent = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; the number of GetAgents and of SpawnedEvent agree): `GetAgents → Spawn → 2 seconds → number of GetAgents and SpawnedEvent → return value of SpawnAt(5m above the device) → DespawnAll(false) → 1 second → GetAgents` → `agents0=0 afterSpawn agents=1 events=1 | spawnAt=0 agents=1 events=1 | despawnAll agents=0`
+- v44.00: `GetAgents → Spawn → 2 seconds → number of GetAgents and SpawnedEvent → return value of SpawnAt(5m above the device) → DespawnAll(false) → 1 second → GetAgents` → `agents0=0 afterSpawn agents=1 events=1 | spawnAt=0 agents=1 events=1 | despawnAll agents=0`
 <!-- CHK:BEGIN -->
 
 ## Example

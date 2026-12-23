@@ -1,7 +1,7 @@
 # fort_dampen_rotation_camera_modifier
 
 > Summary: Camera modifier that smooths the camera's rotation using a critically damped spring. Each axis is damped independently, so a camera can ease into a new yaw while pitching immediately. A damping factor of zero leaves that axis undamped.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/SceneGraphCameras`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
 
 ## Declaration
 ```verse

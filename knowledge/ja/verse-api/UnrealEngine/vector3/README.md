@@ -1,7 +1,7 @@
 # vector3
 
 > 要約: `float` 成分を持つ3次元ベクトルの構造体（`Temporary/SpatialMath` 版）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # SpatialMath（モジュール直下の関数・値）
 
 > 要約: `/Verse.org/SpatialMath` のモジュール直下の関数（29 個）。vector3（Forward・Left・Up）の内積・外積・距離・補間・反射・比較・文字列化と演算子、transform の適用、回転を作る関数・度とラジアンの変換。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 関数
 | 関数 | digest の説明 |

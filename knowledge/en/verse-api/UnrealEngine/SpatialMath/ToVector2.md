@@ -1,7 +1,7 @@
 # SpatialMath.ToVector2
 
 > Summary: Makes a `vector2` by converting the components of `V` to `float`s.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -13,10 +13,10 @@
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Specification
-- Partially verified (v43.12, in the editor): (3,-4) → (3.0,-4.0).
+- v43.12: (3,-4) → (3.0,-4.0).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector2i (3,-4) → vector2` → `(X=3.000000,Y=-4.000000)`
+- v44.00: `vector2i (3,-4) → vector2` → `(X=3.000000,Y=-4.000000)`
 
 ## Notes
 - For the reverse direction, see [ToVector2i](ToVector2i.md) (truncates, and can fail).

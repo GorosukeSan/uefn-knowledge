@@ -1,7 +1,7 @@
 # fort_character.IsGliding
 
 > 要約: `fort_character` が滑空状態なら成功する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsGliding<public>()<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `150m 上へ TeleportTo して 1〜5 秒後の IsGliding・IsFalling・上下の速度` → `t1:g0f1vz=-26 t2:g0f1vz=-29 t3:g0f1vz=-40 t4:g0f1vz=-40 t5:g0f0vz=0 | back: falling=0 glide=0 fly=0 water=0 crouch=0 dbno=0 air=0 ground=1`
+- v44.00: `150m 上へ TeleportTo して 1〜5 秒後の IsGliding・IsFalling・上下の速度` → `t1:g0f1vz=-26 t2:g0f1vz=-29 t3:g0f1vz=-40 t4:g0f1vz=-40 t5:g0f0vz=0 | back: falling=0 glide=0 fly=0 water=0 crouch=0 dbno=0 air=0 ground=1`
 <!-- CHK:BEGIN -->
 
 ## 例

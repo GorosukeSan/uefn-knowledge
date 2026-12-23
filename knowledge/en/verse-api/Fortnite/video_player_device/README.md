@@ -1,7 +1,7 @@
 # video_player_device
 
 > Summary: Used to display curated videos onto in-game screens or player HUDs.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -75,6 +75,3 @@ video_player_device<public> := class<concrete><final>(creative_device_base):
 | [Seek](Seek.md) | Seeks to the *Triggered Seek Time*. Caution: The stream will pause while the video buffers when seeking. |
 | [TakeControl](TakeControl.md) | Stops the currently playing stream and starts the custom stream with the audio only playing from this device. *Stream Pr |
 | [ReleaseControl](ReleaseControl.md) | If any streaming device has forced control of the stream, this will release it and play the highest priority stream in l |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

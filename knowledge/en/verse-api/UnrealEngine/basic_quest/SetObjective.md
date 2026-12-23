@@ -1,7 +1,7 @@
 # basic_quest.SetObjective
 
 > Summary: Writes `Objective`, moves the contributing agents across and activates it if this quest is still running; completes this quest if the new objective is already complete.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SetObjective<override><native><final>(InObjective:(/Verse.org:)Progression.objec
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetObjective on an activated quest with an objective whose RequiredProgress is 0 (complete from the start)` → `complete=t log=[activate,complete(succeed)]`
+- v44.00: `SetObjective on an activated quest with an objective whose RequiredProgress is 0 (complete from the start)` → `complete=t log=[activate,complete(succeed)]`
 
 ## Example
 ```verse

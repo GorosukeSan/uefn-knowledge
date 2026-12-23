@@ -1,7 +1,7 @@
 # FortPlayerUtilities（モジュール直下の関数・値）
 
 > 要約: `FortPlayerUtilities` モジュール。プレイヤー関連のユーティリティをまとめる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
 
 ## 関数
 | 関数 | digest の説明 |

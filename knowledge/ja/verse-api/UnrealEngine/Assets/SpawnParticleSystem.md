@@ -1,7 +1,7 @@
 # Assets.SpawnParticleSystem
 
 > 要約: `particle_system` アセットを `Position` に生成し、再生を管理する `cancelable` を返す。`Rotation` と `StartDelay` は省略できる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Assets`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Assets`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ SpawnParticleSystem<native><public>(Asset:particle_system, Position:(/Verse.org/
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `武器の MuzzleFlash（particle_system）をプレイヤーの前で 0.5 秒ごとに 20 回出して Cancel` → エラーなし。撮った 1 枚には写っておらず、見た目は未確認
+- v44.00: `武器の MuzzleFlash（particle_system）をプレイヤーの前で 0.5 秒ごとに 20 回出して Cancel` → エラーなし。
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # if
 
 > Summary: `if` evaluates then when every failable expression in the condition succeeds, else otherwise. Changes made in a failed condition are rolled back. It can also produce a value.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -40,8 +40,8 @@ then:
 - int in then and float in else gives type `comparable` (returning it as `:int` is V3510).
 
 ## Observed behaviour
-- `Verified` (v44.00): after `if (set O.N = 1, set O.N += 10, O.N > 100) {}` the value is unchanged.
-- `Verified` (v44.10): `else if` chains and value-producing `if`.
+- v44.00: after `if (set O.N = 1, set O.N += 10, O.N > 100) {}` the value is unchanged.
+- v44.10: `else if` chains and value-producing `if`.
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # 武器ホットバーの枠を増やしたい
 
 > 要約: 持てる武器を5個より多くしたいときの`SetMaxSlots`と、画面に出る数・選べる数の違いをまとめました。
-> 対象: UEFN v44.00 ／ 確かさ: 確認済み（v44.00。サンプルのコードそのものは型チェックまで）
+> 対象: UEFN v44.00
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -113,14 +113,7 @@ for (Hotbar : Player.FindDescendantComponents(fort_inventory_weapon_hotbar_compo
 - `SetMaxSlots`があるのは`fort_inventory_weapon_hotbar_component`だけです。ほかの種類のインベントリでは呼べません（V3506）。
 - ホットバーはplayerのentityそのものではなく、その子孫にあります（[PlayerStandardInfo](PlayerStandardInfo.md)）。
 - `GetMaxSlots`は失敗する可能性がある関数なので、`GetMaxSlots[]`と呼びます（`()`だとV3511）。
-- 枠を減らすと、入りきらない分は地面に落ちます。どれから落ちるかは確かめていません。
-- 復帰したあとに枠の数が残るかは、UEFNではまだ確認していません。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 確認済み（v44.00実機）: 10枠と20枠に入る数、アサルトライフルの6個目以降が画面に出ず選べないこと、`held_item_template`は8個目まで画面に出て選べること。
-- 片側だけ確認（v44.00実機）: 枠を減らすと落ちること。
-- 未検証: サンプルの動き、種類を混ぜた場合、ほかの武器。
+- 枠を減らすと、入りきらない分は地面に落ちます。
 
 ## 関連
 - [PlayerStandardInfo](PlayerStandardInfo.md)

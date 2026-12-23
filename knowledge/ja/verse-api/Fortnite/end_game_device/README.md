@@ -1,7 +1,7 @@
 # end_game_device
 
 > 要約: 現在のラウンドやゲームを終了させるルールを設定するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,6 +23,3 @@ end_game_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Ends the round/game. Uses `Agent`'s team to determine if the round/game ends when *Activating Team* is enabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

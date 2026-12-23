@@ -1,7 +1,7 @@
 # Creator Portal の分析画面とコミュニティの投稿
 
 > 要約: 分析や収益の画面が見られない、コミュニティに投稿してFortniteへ出したい。そんなときの、役割の違いと手順と制限をまとめます。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## 見えない画面がある場合
 
@@ -76,9 +76,6 @@ Fortniteが対応する絵文字は少ないので、プレビューで確かめ
 
 島の所有を移すと、その島はそれまでのチャンネルにリンクできなくなります。チャンネル自体は残るので、新しい所有者が新しいチャンネルを作ります。
 
-## 確認したこと
-- 公式ドキュメント（2026-12-17に確認）: この記事の内容と数字は、公式ドキュメントの記載です。
-
 ## 関連
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
-- 公式ドキュメント（2026-12-17に確認）: [Creator Portalの概要](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative)、[Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite)、[コミュニティの分析](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite)、[コミュニティの投稿](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [Creator Portalの概要](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative)、[Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite)、[コミュニティの分析](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite)、[コミュニティの投稿](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)

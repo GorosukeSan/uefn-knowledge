@@ -1,7 +1,7 @@
 # progress_device_state
 
 > Summary: The state of a progress_based_mesh_device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

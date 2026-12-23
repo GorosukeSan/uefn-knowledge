@@ -1,6 +1,6 @@
 # 01 Verse 言語 — 目次
 
-Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約・確かめた UEFN の版・確かさがある。エラー番号から探すときは [CompileErrorCodes](CompileErrorCodes.md) から。
+Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約と対象の UEFN の版がある。エラー番号から探すときは [CompileErrorCodes](CompileErrorCodes.md) から。
 
 ## 失敗・トランザクション・エフェクト
 - [FailableRollback](FailableRollback.md) — 失敗コンテキストでの巻き戻し（if 条件・not の中で副作用を呼ばない）

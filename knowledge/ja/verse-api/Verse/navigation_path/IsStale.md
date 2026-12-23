@@ -1,7 +1,7 @@
 # navigation_path.IsStale
 
 > 要約: 経路を求めた後に、経路に沿った場所の世界が変わったら成功する（StaleEvent が来た状態）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Navigation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ IsStale<public>()<transacts><decides>:void = external {}
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `経路を求める → 直後の IsStale → 経路の真ん中に大きな cube を置く → 3 秒以内に StaleEvent が来るか → IsStale` → `no path`
+- v44.00: `経路を求める → 直後の IsStale → 経路の真ん中に大きな cube を置く → 3 秒以内に StaleEvent が来るか → IsStale` → `no path`
 
 ## 仕様
 - UEFN 実機の記録: 同じ点どうしの経路が成功したとき、直後の `IsStale` は失敗（`stale=f`）。作った直後は古くない。

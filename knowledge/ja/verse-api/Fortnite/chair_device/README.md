@@ -1,7 +1,7 @@
 # chair_device
 
 > 要約: `agent` が座れる椅子を作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -69,6 +69,3 @@ chair_device<public> := class<concrete><final>(creative_device_base):
 | [IsSeated](IsSeated.md) | Succeeds if `Agent` is currently in the chair . |
 | [IsOccupied](IsOccupied.md) | Succeeds if the chair is currently occupied. |
 | [GetSeatedAgent](GetSeatedAgent.md) | Returns the `agent` currently occupying the chair. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

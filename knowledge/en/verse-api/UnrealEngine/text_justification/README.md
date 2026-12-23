@@ -1,7 +1,7 @@
 # text_justification
 
 > Summary: Text justification values: Left: Justify the text logically to the left based on current culture. Center: Justify the text in the center. Right: Justify the text logically to the right based on current culture. The Left and Right value will flip when the local culture is right-to-left.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse

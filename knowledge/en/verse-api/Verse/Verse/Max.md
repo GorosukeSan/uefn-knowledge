@@ -1,7 +1,7 @@
 # Verse.Max
 
 > Summary: Returns the maximum of `X` and `Y`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ Max<public>(X:float, Y:float)<computes><predicts>:float = external {}
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Max(3,-2), Max(1.5,2.5), Max(NaN,1.0)` → `3 2.500000 nan=NaN`
+- v44.00: `Max(3,-2), Max(1.5,2.5), Max(NaN,1.0)` → `3 2.500000 nan=NaN`
 
 ## Specification
 ```verse

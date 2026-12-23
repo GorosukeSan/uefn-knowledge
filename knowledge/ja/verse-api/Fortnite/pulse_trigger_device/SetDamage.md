@@ -1,7 +1,7 @@
 # pulse_trigger_device.SetDamage
 
 > 要約: 有効なパルスが当たった対象に与えるダメージを設定する。値は `0 <= GetDamage <= 100000` の範囲に制限され、パルスの見た目はダメージを与えるかどうかに合わせて変わる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetDamage<public>(Damage:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetDamage(5.0) → GetDamage → SetDamage(0.0)` → `before=0.000000 set5=5.000000 set0=0.000000`
+- v44.00: `SetDamage(5.0) → GetDamage → SetDamage(0.0)` → `before=0.000000 set5=5.000000 set0=0.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

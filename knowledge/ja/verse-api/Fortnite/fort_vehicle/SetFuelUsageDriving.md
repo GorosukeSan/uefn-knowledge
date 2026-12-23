@@ -1,7 +1,7 @@
 # fort_vehicle.SetFuelUsageDriving
 
 > 要約: 運転中に1秒あたり消費する燃料の量を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Vehicles`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetFuelUsageDriving<public>(Value:float)<transacts>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetFuelUsageIdle(10) → 誰も乗らずに 1 秒 / プレイヤーを乗せて 1 秒 の燃料の減り → 元に戻す` → `empty1s=0.000000 occupied1s=0.000000` — スポナーの既定の設定のまま（燃料が減らない設定の可能性）。SetFuelRemaining は値を変えず、燃料も減らなかった。
+- v44.00: `SetFuelUsageIdle(10) → 誰も乗らずに 1 秒 / プレイヤーを乗せて 1 秒 の燃料の減り → 元に戻す` → `empty1s=0.000000 occupied1s=0.000000` — スポナーの既定の設定のまま（燃料が減らない設定の可能性）。SetFuelRemaining は値を変えず、燃料も減らなかった。
 
 ## 例
 ```verse

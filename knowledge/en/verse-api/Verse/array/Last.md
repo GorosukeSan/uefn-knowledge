@@ -1,7 +1,7 @@
 # array.Last
 
 > Summary: Returns the last element in `Input` if one exists. Fails if `Input.Length = 0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@
 - Extension function: call `X.Last(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Last[] / Last[1] / Last[4] / Last[] of an empty array` → `last=20 off1=30 off4=fail empty=fail`
+- v44.00: `Last[] / Last[1] / Last[4] / Last[] of an empty array` → `last=20 off1=30 off4=fail empty=fail`
 
 ## Example
 ```verse

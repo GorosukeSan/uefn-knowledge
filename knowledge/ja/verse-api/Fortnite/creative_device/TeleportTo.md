@@ -1,7 +1,7 @@
 # creative_device.TeleportTo
 
 > 要約: `creative_device` を指定した位置・回転へテレポートする。トランスフォームを取るオーバーロードもある。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -24,7 +24,7 @@ TeleportTo<public>(Transform:(/Verse.org/SpatialMath:)transform)<transacts><deci
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、TeleportTo の成否と GetTransform の変化）: `TeleportTo[Y+50] → GetTransform → TeleportTo で戻す` → `ok=ok dy=50.000000 back=ok dyBack=0.000000`
+- v44.00: `TeleportTo[Y+50] → GetTransform → TeleportTo で戻す` → `ok=ok dy=50.000000 back=ok dyBack=0.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # vine_rail_device
 
 > Summary: Used to create a customizable vine version of the Grind Rails.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -39,6 +39,3 @@ vine_rail_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device, preventing players from grinding on the vines. |
 | [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
 | [Show](Show.md) | Make this track visible. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

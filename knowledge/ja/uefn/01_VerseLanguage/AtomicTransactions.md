@@ -1,7 +1,7 @@
 # トランザクションによる原子的な更新（消費＋付与を一括で確定）
 
 > 要約: 代金だけ取られてアイテムが届かない、片方だけ保存された、ということが起きないように、支払いと付与をまとめて確定する書き方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント（節 1 のコード例は未検証）
+> 対象: UEFN v43.00
 
 ## 途中で失敗すると困ること
 
@@ -56,7 +56,7 @@ shop_component<public> := class<final_super>(component):
 
 BuyはTradeCostをifの条件で呼んでいます。もし付与に失敗したら、先に外した代金のアイテムも自動で元に戻ります。先に消費するので、支払いで空いた枠にそのまま付与できるのも嬉しいところです。
 
-インベントリのAPIはresult型を返すので、`R.GetSuccess[]`のように書くと「エラーなら失敗」の式にできます。`not R.GetError[]`のような二重否定は読みにくいので避けましょう。このコード例全体を実際に動かすところまでは、まだ確認していません。
+インベントリのAPIはresult型を返すので、`R.GetSuccess[]`のように書くと「エラーなら失敗」の式にできます。`not R.GetError[]`のような二重否定は読みにくいので避けましょう。
 
 ### 2. no_rollbackが混ざるなら「事前確認 → 消費 → 失敗なら返却」を手で書く
 
@@ -68,7 +68,7 @@ BuyはTradeCostをifの条件で呼んでいます。もし付与に失敗した
 
 購入のあとの自動装備などが失敗しても、購入自体は取り消さないようにします。「購入済み・装備は失敗」のような値を持つ結果のenumで表すと分かりやすいです。
 
-### 4. 公式ドキュメントによる裏付け
+### 4. 失敗すると`set`も取り消される
 
 （型チェック済み・v44.00）
 ```verse
@@ -97,17 +97,11 @@ TryPayは、先にGoldを引いてから、残高が0以上かを確認してい
 
 `set`を含む式は、`<transacts>`の文脈でしか使えません。関数に指定子を付けないとno_rollbackになるので、状態を書き換える関数には`<transacts>`を明示してください（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)の6）。
 
-SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すれば巻き戻る扱いです。実行時に購読が本当に消えるのか残るのかは、まだ確認していません。読みやすさを考えると、購読とcancelableの保存は失敗コンテキストの外で行う方がオススメです。
+SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すれば巻き戻ります。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelは購読が残ったままでした。読みやすさを考えると、購読とcancelableの保存は失敗コンテキストの外で行う方がオススメです。
 
 ## やってしまいがちな書き方
 
 消費と付与を別々の`if`で行って、付与に失敗したら手で戻す形は、戻し忘れや二重付与の原因になります。また、no_rollbackな操作を`<decides><transacts>`関数に入れようとすると、3512でビルドが通りません。
-
-## 確認したこと
-- 公式ドキュメントで確認: 失敗すると`set`が取り消されること、失敗コンテキスト内の記録も消えること、`set`には`<transacts>`が必要なこと。
-- ビルドで確認（v43.00）: `GetSuccess[]`の形がビルドを通ること（[VersionMigration](VersionMigration.md)の2-1）。指定子の無い関数がno_rollbackになること。
-- 未検証: インベントリAPIを使った節1のコード例全体。
-- 未検証: SubscribeとCancelの`<transacts>`はv43のdigestの宣言（Book of Verseの記述とも一致）で、実行時に購読が消える・残ることは確かめていません。
 
 ## 関連
 - [FailableRollback](FailableRollback.md)

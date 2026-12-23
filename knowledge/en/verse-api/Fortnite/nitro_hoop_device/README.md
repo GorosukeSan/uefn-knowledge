@@ -1,7 +1,7 @@
 # nitro_hoop_device
 
 > Summary: Use to create a flaming hoop that accelerates and applies nitro to players and vehicles.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -80,6 +80,3 @@ nitro_hoop_device<public> := class<concrete><final>(creative_device_base):
 | [SetDefaultCooldownDuration](SetDefaultCooldownDuration.md) | Set the default duration of the cooldown state to `Seconds`. * `Seconds` is clamped between `1.0` and `60.0`. |
 | [GetCooldownDelay](GetCooldownDelay.md) | Return the duration of the cooldown delay in seconds. This is the delay between triggering a cooldown and entering the c |
 | [SetCooldownDelay](SetCooldownDelay.md) | Set the duration of the cooldown delay to `Seconds`. This is the delay between triggering a cooldown and entering the co |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

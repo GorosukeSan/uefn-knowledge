@@ -1,7 +1,7 @@
 # Playspaces.GetPlayspaceForEntity
 
 > Summary: Returns an associated `fort_playspace` for this entity.  * Fails if this entity is not in the scene, and therefore not associated with a playspace.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetPlayspaceForEntity(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPlayspaceForEntity[] with the player character's entity, an entity put in the scene and one not put in → number of GetPlayers (1 with the device's GetPlayspace)` → `char=ok(players=1) inScene=ok(players=1) offScene=fail`
+- v44.00: `GetPlayspaceForEntity[] with the player character's entity, an entity put in the scene and one not put in → number of GetPlayers (1 with the device's GetPlayspace)` → `char=ok(players=1) inScene=ok(players=1) offScene=fail`
 
 ## Example
 ```verse

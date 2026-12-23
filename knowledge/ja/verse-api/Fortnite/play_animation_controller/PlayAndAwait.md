@@ -1,7 +1,7 @@
 # play_animation_controller.PlayAndAwait
 
 > 要約: アニメーションシーケンスを再生し、終了または中断まで待機して`play_animation_result`を返す（`<suspends>`）。`Play`と同じオプション引数を取る。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

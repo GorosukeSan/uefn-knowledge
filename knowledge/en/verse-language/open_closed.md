@@ -1,7 +1,7 @@
 # enum<open> / enum<closed>
 
 > Summary: These specifiers decide whether an enum may gain values after publishing (`<open>`) or not (`<closed>`, the default). They affect `case` exhaustiveness and what can change after publishing.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -34,7 +34,7 @@ state := enum<closed>:
 | `<open><closed>` / `<open><open>` | V3604 / V3681 |
 
 - After publishing: a closed enum cannot gain, lose, reorder or rename values or become open. An open one can gain and reorder values but not remove or rename them.
-- An `@editable` enum appears to be saved by position, so only append values at the end (Unverified).
+- For an `@editable` enum, append values only at the end, even when it is open. In the v43.10 editor, inserting a value in the middle shifted the values of components already placed in the level to different ones.
 - A persistable enum can also gain values if it is `<open>`.
 - Make growing categories (weapon or enemy kinds) open, and fixed ones (directions) closed.
 

@@ -1,7 +1,7 @@
 # SpatialMath.operator'*'
 
 > 要約: Apply a `PreRotation` to `PostRotation` as `v * PreRotation * PostRotation`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -53,7 +53,7 @@
 - `vector3 * rotation` と `rotation * rotation` の回転の向き・合成の順は [rotation](../rotation/README.md) を参照。`MakeRotationDegrees(Up 軸, 90.0)` で Forward が +Left に回る。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Up90 と Left90 の合成順、(0,0,1) * transform（移動 Up10・回転 Up90・拡大 2）` → `AB={Forward = 0.000000, Left = 1.000000, Up = -0.000000} BA={Forward = 0.000000, Left = 0.000000, Up = -1.000000} vT={Forward = 0.000000, Left = 2.000000, Up = 10.000000}`
+- v44.00: `Up90 と Left90 の合成順、(0,0,1) * transform（移動 Up10・回転 Up90・拡大 2）` → `AB={Forward = 0.000000, Left = 1.000000, Up = -0.000000} BA={Forward = 0.000000, Left = 0.000000, Up = -1.000000} vT={Forward = 0.000000, Left = 2.000000, Up = 10.000000}`
 
 ## 注意点
 - 2 つの transform をまとめる `*` は無い。`(V * T1) * T2` と順に当てる。

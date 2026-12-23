@@ -1,7 +1,7 @@
 # First player to reach the target score wins
 
 > Summary: For rules such as "first to 5 points". Points are counted per player and the game ends for whoever reaches the target.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Two players can score at almost the same moment, and players can leave mid-game. The score table has to handle both.
@@ -171,8 +171,6 @@ Only the score key changes from player to team. At the top of `OnBegin`, also ch
 ## Anti-patterns
 - Assuming a character exists right after a player joins. See [player join and round lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
 - Expecting scores to carry over. `OnBegin` resets `Scores` and `Finished`, so remove the `Scores` line if you want to keep them between rounds.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Cleaning up after players leave](../04_Gameplay_Platform/PlayerLeaveCleanup.md)

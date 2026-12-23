@@ -1,7 +1,7 @@
 # weighted_loot_pool.RemoveOption
 
 > 要約: 候補を外す。入っていなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -17,10 +17,10 @@ RemoveOption<public>(Option:weighted_loot_entry)<transacts><decides>:void = exte
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a, b を足して a を RemoveOption → もう一度 a を RemoveOption → Rolls 3 で SelectLoot` → `remove=ok again=fail left=1 select=n=3 a=0 b=3`
+- v44.00: `a, b を足して a を RemoveOption → もう一度 a を RemoveOption → Rolls 3 で SelectLoot` → `remove=ok again=fail left=1 select=n=3 a=0 b=3`
 
 ## 注意点
-- 注意: 公式ドキュメント（https://dev.epicgames.com/documentation/fortnite/loot-pools-api ）は、この関数を `RemoveLootPool(Pool:loot_pool)` という名前・引数で載せ、説明文では `Option` を外すと書いている。名前と引数名の取り違えとみられる。digest と実機の記録では `RemoveOption(Option:weighted_loot_entry)`。digest・実機の記録を正とする。「weighted_loot_pool.RemoveLootPool」というページは無い（`basic_lootable_component.RemoveLootPool` は別物）。
+- 注意: 公式ドキュメント（https://dev.epicgames.com/documentation/fortnite/loot-pools-api ）は、この関数を `RemoveLootPool(Pool:loot_pool)` という名前・引数で載せ、説明文では `Option` を外すと書いている。digest と実機の記録では `RemoveOption(Option:weighted_loot_entry)`。digest・実機の記録を正とする。「weighted_loot_pool.RemoveLootPool」というページは無い（`basic_lootable_component.RemoveLootPool` は別物）。
 
 ## 例
 ```verse

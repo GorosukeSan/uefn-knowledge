@@ -1,7 +1,7 @@
 # editable_vector_number
 
 > 要約: ベクトル数値フィールド用の `editable`。比率維持・正規化の表示、成分の最小・最大値などを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse

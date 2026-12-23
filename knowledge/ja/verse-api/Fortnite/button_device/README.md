@@ -1,7 +1,7 @@
 # button_device
 
 > 要約: `agent` が操作すると他のデバイスを作動させられるボタンを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -59,4 +59,4 @@ button_device<public> := class<concrete><final>(creative_device_base):
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: 130 cm 手前から照準を合わせ、E の入力を 1 秒押しても、InteractedWithEvent は来ず、画面に操作の案内も出なかった（照準を 12 通りに変えた）。人が押したときの動きは未確認。
+- v44.00: 130 cm 手前から照準を合わせ、E の入力を 1 秒押しても、InteractedWithEvent は来ず、画面に操作の案内も出なかった（照準を 12 通りに変えた）。

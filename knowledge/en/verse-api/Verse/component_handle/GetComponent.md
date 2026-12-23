@@ -1,7 +1,7 @@
 # component_handle.GetComponent
 
 > Summary: component_handle.GetComponent
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph/component_handle(t)`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/component_handle(t)`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetComponent<public>()<decides><reads>:t = external {}
 
 ## Failures and effects
 - `<decides>`. Because it is `<reads>`, it cannot be called from `<computes>`, but can be called from `<transacts>`.
-- When it fails (Verified (v43.12, in the editor)):
+- When it fails (v43.12):
   - `SourceMeshHandle` of a query that was passed a volume (`collision_sphere` / `collision_point`, etc.). In this case `SourceComponent` is also false.
   - `TargetMeshHandle` when the other side is a component that is not a mesh (applied to a character). `GetEntity[]` succeeds.
 - When it keeps succeeding: after the other side was removed from the scene. The `IsInScene[]` of the returned component failed.

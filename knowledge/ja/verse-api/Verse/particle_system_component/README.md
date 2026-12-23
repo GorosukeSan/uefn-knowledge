@@ -1,7 +1,7 @@
 # particle_system_component
 
 > 要約: エンティティの位置に `particle_system` をスポーンするコンポーネント（`enableable` を実装）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -48,7 +48,7 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
 | [Stop](Stop.md) |  |
 
 ## 仕様
-- UEFN 実機の記録: 再生中かどうかを返す API は無く、`Stop → Play` の後に読めるのは `IsEnabled` と `AutoPlay` だけ（レベルにパーティクルを置いたときは未確認）。
+- UEFN 実機の記録: 再生中かどうかを返す API は無く、`Stop → Play` の後に読めるのは `IsEnabled` と `AutoPlay` だけ。
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

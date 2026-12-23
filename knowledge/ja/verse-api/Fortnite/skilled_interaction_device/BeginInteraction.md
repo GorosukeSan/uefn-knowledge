@@ -1,7 +1,7 @@
 # skilled_interaction_device.BeginInteraction
 
 > 要約: 指定した `agent` のインタラクションを開始する。キューを使っていない場合、そのエージェントの進行中の他のインタラクションはキャンセルされる。`[]agent` を取るオーバーロードもある。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -25,9 +25,6 @@ BeginInteraction<public>(Agents:[]agent)<transacts><decides>:void = external {}
 ## 性質（宣言から）
 - 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - キューを使い重複を許可しない設定では、重複するエントリはキューに追加されない。要求した人数が現在の設定に収まる場合は、キューを飛ばして即座に開始する。

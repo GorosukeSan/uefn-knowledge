@@ -1,7 +1,7 @@
 # fort_playspace.ParticipantAddedEvent
 
 > Summary: Signaled when a participant `agent` joins the `fort_playspace`. Returns a subscribable with a payload of the`agent` that entered the `fort_playspace`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ParticipantAddedEvent<public>():listenable(agent)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to PlayerAdded / PlayerRemoved / ParticipantAdded / ParticipantRemoved for 1 second (nobody joins or leaves)` → `events=0` (subscribing and Cancel cause no error)
+- v44.00: `Subscribe to PlayerAdded / PlayerRemoved / ParticipantAdded / ParticipantRemoved for 1 second (nobody joins or leaves)` → `events=0` (subscribing and Cancel cause no error)
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # disposable.Dispose
 
 > Summary: Cleans up this object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Dispose<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Place a prop with DefaultCreativePropAsset, Dispose it as a disposable → IsValid` → `spawned validBefore=t validAfterDispose=f`
+- v44.00: `Place a prop with DefaultCreativePropAsset, Dispose it as a disposable → IsValid` → `spawned validBefore=t validAfterDispose=f`
 
 ## Example
 ```verse

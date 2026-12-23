@@ -1,7 +1,7 @@
 # player_counter_device.HideInfoPanel
 
 > Summary: Hide this device info panel from the world.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ HideInfoPanel<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ShowInfoPanel → HideInfoPanel → IsShowingInfoPanel[]` → `showing=false`
+- v44.00: `ShowInfoPanel → HideInfoPanel → IsShowingInfoPanel[]` → `showing=false`
 <!-- CHK:BEGIN -->
 
 ## Example

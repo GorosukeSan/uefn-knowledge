@@ -1,7 +1,7 @@
 # voice_channel.IsMemberSpeaking
 
 > 要約: `Agent` が `voice_channel` で話しているかを調べる。メンバーでない、または今話していないときは失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@ IsMemberSpeaking<native><public>(Agent:agent)<decides><reads>:void
 - `@available {MinUploadedAtFNVersion := 4220}`（v42.20 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `メンバーでないとき / メンバーにして登録した後（話していない状態）` → `notMember=fail add=ok member=fail`
+- v44.00: `メンバーでないとき / メンバーにして登録した後（話していない状態）` → `notMember=fail add=ok member=fail`
 
 ## 例
 ```verse

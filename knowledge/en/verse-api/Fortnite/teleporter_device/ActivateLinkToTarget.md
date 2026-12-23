@@ -1,7 +1,7 @@
 # teleporter_device.ActivateLinkToTarget
 
 > Summary: When a link is activated, the current destination teleporter will be able to bring the `agent` back to this origin teleporter. Both origin and destination teleporters need to have this activated to work as expected.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ActivateLinkToTarget<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
+- v44.00: `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Notes

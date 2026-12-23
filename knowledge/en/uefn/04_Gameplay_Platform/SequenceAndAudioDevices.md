@@ -1,7 +1,7 @@
 # Playback targets of sequence, audio and player-reference devices
 
 > Summary: Pitfalls and workarounds when playing a Cinematic Sequence Device / Audio Player Device / Player Reference Device "for only some players" or "including late joiners". Used for sequences, area BGM and syncing character motion.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Calling `Play(Agent)` for several people on one sequence device with Visibility = Instigator Only plays for only some of them.
@@ -96,17 +96,16 @@ sequence_wait_component<public> := class<final_super>(component):
 - To remove it, prepare a separate sequence that sets it to Unloaded and Play it. Give the load and Unload sequences the same location tag and distinguish them with role tags (→ [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)).
 
 ### 5. Binding a Player Reference Device to a mannequin
-- If you bind directly to the mannequin's name (`Creative_Mannequin_C_N`) in the sequence, the number in the name changes each time the editor is opened, and the order may differ on the server, so only one person moves or no one does.
+- If you bind directly to the mannequin's name (`Creative_Mannequin_C_N`) in the sequence, the number in the name changes each time the editor is opened, so only one person moves or no one does.
 - The correct form is "target = player reference device / kind = Creative_Mannequin_C" (the form made by dragging in UEFN). Creating it with Python's `add_possessable` gives a different form.
 - If it is known to work elsewhere, do not conclude "impossible, an engine bug"; compare the asset contents.
 - Copying the look with `player_reference_device.Register(P)`, hiding the original with `Hide()` and making it follow with `MoveTo(pos, rot, 0.1)` gives a "double" effect (correct Z while crouching).
 
-### 6. Get the sequence length with `GetSequenceLength()` (Partially verified (v43.00, live session))
+### 6. Get the sequence length with `GetSequenceLength()`
 - `cinematic_sequence_device.GetSequenceLength()` returns the sequence length in seconds. The value is the same before and during playback (3.5 for a 3.5-second sequence).
 - To wait for the end of a presentation, you do not need to hold the length in an `@editable` or a constant. Even when no `StoppedEvent` arrives with loop playback, you can delimit with `Sleep(Sequence.GetSequenceLength())`.
-- Unverified as of v43.00: whether the bug where VFX inside a sequence do not play has been fixed.
 
-### 7. Pitfalls in team playback and the order of leaving (Partially verified (v43.12, live-session log))
+### 7. Pitfalls in team playback and the order of leaving
 - If you send the stop for a device that "plays only to the instigator's team" (camera, song) after moving the player to another team, the player is already out of the target and it does not stop. Send the leave notification first and then move (→ [PlayerLeaveCleanup](PlayerLeaveCleanup.md), item 6).
 - "A camera played by a separate sequence device drifts a few frames from the main one" belongs to [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md).
 

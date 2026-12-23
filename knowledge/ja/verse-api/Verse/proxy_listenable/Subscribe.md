@@ -1,7 +1,7 @@
 # proxy_listenable.Subscribe
 
 > 要約: 元の listenable に直接 Subscribe したのと同じ。返る cancelable で外せる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Subscribe<override>(Callback:type {_(:payload):void})<transacts>:cancelable = ex
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `proxy に Subscribe → Signal(1) → Cancel → Signal(10)` → `count=1 sum=1`
+- v44.00: `proxy に Subscribe → Signal(1) → Cancel → Signal(10)` → `count=1 sum=1`
 
 ## 例
 ```verse

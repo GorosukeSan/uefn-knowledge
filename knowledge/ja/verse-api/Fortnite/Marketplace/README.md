@@ -1,7 +1,7 @@
 # Marketplace（モジュール直下の関数・値）
 
 > 要約: `Marketplace` モジュール。`price_vbucks` と `MakePriceVBucks` を持つが、どちらも非推奨。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

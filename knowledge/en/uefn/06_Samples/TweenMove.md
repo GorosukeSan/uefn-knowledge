@@ -1,7 +1,7 @@
 # Move doors and platforms smoothly
 
 > Summary: For moving something over a set time with acceleration and deceleration instead of an instant teleport.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Updating the position bit by bit in your own loop is tedious, and accepting input while moving can leave the object at an odd height.
@@ -154,11 +154,8 @@ prop_tween_device := class(creative_device):
 A creative_prop has MoveTo. A marker prop defines the destination without typing numbers. Reading the transform of a destroyed prop is a runtime error, so IsValid is checked first.
 
 ## Anti-patterns
-- Expecting Stop to return to the start: it has been recorded to stop in place. Play the reverse movement instead. See [Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md).
+- Expecting Stop to return to the start: in a v44.00 session it stopped in place. Play the reverse movement instead. See [Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md).
 - Calling SetKeyframes without Play.
-- Placing it where players can get caught without testing; that behavior has not been checked.
-
-Verification: the two samples are type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)

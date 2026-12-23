@@ -1,7 +1,7 @@
 # player_checkpoint_device
 
 > Summary: Used to set an `agent`'s spawn point when activated. This can also clear the `agent`'s inventory.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -45,6 +45,3 @@ player_checkpoint_device<public> := class<concrete><final>(creative_device_base)
 | [Register](Register.md) | Registers this checkpoint for `Agent`. This sets the respawn point and can clear `Agent`'s inventory depending on this d |
 | [GetRegisteredAgents](GetRegisteredAgents.md) | Returns an array of agents that are currently registered to this checkpoint. |
 | [IsRegistered](IsRegistered.md) | Succeeds when `Agent` is registered to this checkpoint. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

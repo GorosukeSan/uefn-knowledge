@@ -1,7 +1,7 @@
 # health_component.RemoveHealthPool
 
 > Summary: Removes the given pool instance (health_pool_entry is unique).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ RemoveHealthPool<native_callable><public>(Pool:health_pool_entry)<transacts>:voi
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddHealthPool → RemoveHealthPool, again, and RemoveHealthPool of a pool that was not added` → `afterRemove=0 removeTwice/notAdded: pools=0`
+- v44.00: `AddHealthPool → RemoveHealthPool, again, and RemoveHealthPool of a pool that was not added` → `afterRemove=0 removeTwice/notAdded: pools=0`
 
 ## Example
 ```verse

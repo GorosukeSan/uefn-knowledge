@@ -1,7 +1,7 @@
 # has_objective_contributors.RemoveContributor
 
 > Summary: Records that `Agent` no longer contributes.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ RemoveContributor<native_callable><public>(Agent:agent)<transacts>:void = extern
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveContributor on empty → Add twice and Remove once` → `removeWhileEmpty=0 add2remove1=1`
+- v44.00: `RemoveContributor on empty → Add twice and Remove once` → `removeWhileEmpty=0 add2remove1=1`
 
 ## Specification (declarations)
 - Digest: "records that `Agent` is no longer contributing". Removing an agent with no record does nothing, and `Contributors` neither increases nor decreases (the editor record is above: `removeWhileEmpty=0`).

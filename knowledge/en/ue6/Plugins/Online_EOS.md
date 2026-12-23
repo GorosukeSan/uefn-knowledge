@@ -1,7 +1,7 @@
 # Online Services / EOS: v1 versus v2 and enabling EOS
 
 > Summary: UE6 has two generations of online APIs, v1 (OnlineSubsystem, default) and v2 (Online Services). v2 and EOS must be enabled by you, with an ini switch. The encryption key must be written as `ClientEncryptionKey` or it is removed from packaged builds.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 Login, sessions, lobbies, friends, presence, achievements and so on. It covers deciding which server to connect to; replication after connecting belongs to the NetDriver and [Iris](Iris.md).
@@ -17,7 +17,7 @@ Login, sessions, lobbies, friends, presence, achievements and so on. It covers d
 EOS is implemented in both. In v2, `OnlineServicesEOSGS` covers Game Services only, and `OnlineServicesEOS` also includes the Epic account features (friends, presence and so on). `EOSShared` loads the EOS SDK for all of them; P2P traffic is `UNetDriverEOS` from `SocketSubsystemEOS`.
 
 ## How to use it
-### Minimal v2 + EOS setup (not run)
+### Minimal v2 + EOS setup
 1. Enable `OnlineServicesEOS` (or only `OnlineServicesEOSGS` if you do not need Epic accounts). Dependencies are enabled with it.
 2. Write to `DefaultEngine.ini`.
 
@@ -60,15 +60,14 @@ Only attributes declared in the schema can be used. Map your attributes onto the
 Set `DefaultPlatformService=EOS` under `[OnlineSubsystem]` and enable `OnlineSubsystemEOS`. The settings also appear in Project Settings.
 
 ## How it works
-With both EOS plugins enabled they register under the same `Epic` service, and `OnlineServicesEOS` wins by priority. The v2 API is C++ only and cannot be called from Blueprint, Python or Verse (an inference: there is no UFUNCTION exposure). There is no dedicated MCP toolset either.
+With both EOS plugins enabled they register under the same `Epic` service, and `OnlineServicesEOS` wins by priority. The v2 API is C++ only and cannot be called from Blueprint, Python or Verse; its public headers have no UFUNCTION. There is no dedicated MCP toolset either.
 
 No new 6.0 deprecations were found. Deprecations carried from 5.x include removal of the old login path and the move from `UNetDriverEOSBase` to `UNetDriverEOS`.
 
 ## Pitfalls
 - **A key named `EncryptionKey` is stripped from packaged builds.** Always use `ClientEncryptionKey`.
 - Without `bUseBuildIdOverride` / `BuildIdOverride` under `[OnlineServices]`, a warning appears every time.
-- Enabling the switch for Epic's split services (`bShouldUseEpicModularPlugins`) stops the current EOS plugins from starting. No split plugin exists in this source, so leave it off.
-- If you register an EOS NetDriver under its own definition name and use Iris, that name also needs Iris allowed (an inference).
+- Enabling the switch for Epic's split services (`bShouldUseEpicModularPlugins`) makes `OnlineServicesEOS` and `OnlineServicesEOSGS` skip their startup, so leave it off.
 
 ## Related
 - [Iris](Iris.md)

@@ -1,7 +1,7 @@
 # debug_draw.DrawCylinder
 
 > 要約: 2 点を結ぶ円柱を描く。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ DrawCylinder<public>(Start:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, En
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `長さ 200・半径 30 の DrawCylinder` → `no error`
+- v44.00: `長さ 200・半径 30 の DrawCylinder` → `no error`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # entity_handle
 
 > 要約: Refers to an entity without granting access to it.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -35,7 +35,7 @@ entity_handle<public> := class<computes><epic_internal>:
 | [GetEntity](GetEntity.md) | 参照先の entity を返す。値が入っていなければ失敗 |
 
 ## 性質
-- `<epic_internal>` のクラスなので、**構築も継承もできない**（確認済み（v43.12 実機）: `entity_handle{}` と `class(entity_handle)` がエラー 3593「epic_internal class constructor への不正アクセス」）。
+- `<epic_internal>` のクラスなので、**構築も継承もできない**（v43.12、`entity_handle{}` と `class(entity_handle)` がエラー 3593「epic_internal class constructor への不正アクセス」）。
 - `<computes>` のクラス。比較できない（`<unique>` ではない）。等価判定や map のキーには使えない（エラー 3509）。
 - 派生: `component_handle(t)` → `mesh_part_handle`。`mesh_part_handle` をこの型の引数に渡せる。逆に `mesh_part_handle[H]` で下位に戻せる。
 

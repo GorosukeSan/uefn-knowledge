@@ -1,7 +1,7 @@
 # gameplay_camera_first_person_device
 
 > Summary: Used to update the camera's viewpoint from the perspective of the player character.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

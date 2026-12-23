@@ -1,7 +1,7 @@
 # SpatialMath.IsAlmostEqual
 
 > Summary: Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,10 +20,10 @@
 
 ## Specification
 - There is no default tolerance (always pass one).
-- Partially verified (v43.12, in the editor): a difference of 0.001 succeeds with a tolerance of 0.01 and fails with 0.0001 (for both vector2 and vector3).
+- v43.12: a difference of 0.001 succeeds with a tolerance of 0.01 and fails with 0.0001 (for both vector2 and vector3).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector2 and vector3 with a difference of 0.001 and tolerances of 0.01 / 0.0001` → `v3loose=ok v3tight=fail v2loose=ok v2tight=fail`
+- v44.00: `vector2 and vector3 with a difference of 0.001 and tolerances of 0.01 / 0.0001` → `v3loose=ok v3tight=fail v2loose=ok v2tight=fail`
 
 ## Notes
 - The check is per component, so a diagonal difference passes up to √3 times the tolerance (vector3). To check by distance, use `DistanceSquared(A, B) <= Tol * Tol`.

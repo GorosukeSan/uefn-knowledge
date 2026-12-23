@@ -1,7 +1,7 @@
 # player_checkpoint_device
 
 > 要約: 作動したときに `agent` のスポーン地点を設定するデバイス。`agent` のインベントリを消去することもできる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -45,6 +45,3 @@ player_checkpoint_device<public> := class<concrete><final>(creative_device_base)
 | [Register](Register.md) | Registers this checkpoint for `Agent`. This sets the respawn point and can clear `Agent`'s inventory depending on this d |
 | [GetRegisteredAgents](GetRegisteredAgents.md) | Returns an array of agents that are currently registered to this checkpoint. |
 | [IsRegistered](IsRegistered.md) | Succeeds when `Agent` is registered to this checkpoint. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # player_marker_device
 
 > Summary: Used to mark an `agent`'s position on the minimap and configure the information shown for marked `agent`s.  Example configuration options: * Health and shield bars for marked players. * Distance to a marked player.  Example marker appearance options: * Customized text label displayed on marked players. * Alternative minimap icon and icon color.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -63,6 +63,3 @@ player_marker_device<public> := class<concrete><final>(creative_device_base):
 | [Attach](Attach.md) | Attaches a marker to `Agent`. |
 | [Detach](Detach.md) | Detaches a marker from `Agent`. |
 | [DetachFromAll](DetachFromAll.md) | Detaches markers from all marked `agent`s. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

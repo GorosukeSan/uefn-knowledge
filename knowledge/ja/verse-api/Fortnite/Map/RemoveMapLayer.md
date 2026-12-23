@@ -1,7 +1,7 @@
 # Map.RemoveMapLayer
 
 > 要約: Removes a `map_layer` from the simulation entity. Returns an error if the layer is not registered.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -16,9 +16,9 @@
 - 拡張関数: `entity` の値に対して `X.RemoveMapLayer(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `層を付けた entity を RemoveFromParent したとき（ワールドから出る）の GetMapLayers・IsActiveFor` → `inWorld n=1 act=1 | afterRemoveFromParent n=0 act=1`
-- 確認済み（v44.00 実機、戻り値と GetMapLayers の数）: 登録済みの層は成功、外した後・登録していない層はエラー。
-- 確認済み（v44.00 実機、戻り値と IsActiveFor）: 登録に使ったのとは別の entity からでも外せた。
+- v44.00: `層を付けた entity を RemoveFromParent したとき（ワールドから出る）の GetMapLayers・IsActiveFor` → `inWorld n=1 act=1 | afterRemoveFromParent n=0 act=1`
+- v44.00: 登録済みの層は成功、外した後・登録していない層はエラー。
+- v44.00: 登録に使ったのとは別の entity からでも外せた。
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # origin
 
 > 要約: エンティティの代わりの原点（既定では親）を提供するインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

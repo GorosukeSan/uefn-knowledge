@@ -1,7 +1,7 @@
 # sight_filter
 
 > 要約: 各 `sight_detection_event` に対して呼ばれる述語型。`<decides><reads>` で、失敗するとイベントは購読者に届かない。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

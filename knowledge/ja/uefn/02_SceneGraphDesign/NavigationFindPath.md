@@ -1,7 +1,7 @@
 # Scene Graph Navigation の経路探索（FindPath。v44.00 では experimental）
 
 > 要約: 自分で動かすentityに障害物を避けて歩かせたいときに使える`FindPath`と、経路が古くなる点などの注意を紹介します。v44.00では`@experimental`なので、公開する島では使えません。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント（v44.00 の digest の宣言とリリースノート。実行時の挙動は確かめていない）
+> 対象: UEFN v44.00
 
 ## FindPathでできること
 
@@ -69,18 +69,13 @@ path_follower_component<public> := class<final_super>(component):
 
 経路を求めて、線分の終点を順番にたどっていくコードです。途中で経路が古くなったらfalseを返すので、呼び出し側のloopでもう一度求め直します。MoveToは待つだけの仮の中身なので、自分の移動処理に置き換えてください。
 
-ちなみに、`mesh_component.CanAffectNavigation`をfalseにしたメッシュは、ナビゲーションに効きません（[SceneGraphApiConstraints](SceneGraphApiConstraints.md)の11）。経路がメッシュを素通りする場合は、この値を疑ってみてください。`FindPath`にも効くかは、v44.00ではまだ確かめていません。
+ちなみに、`mesh_component.CanAffectNavigation`をfalseにしたメッシュは、ナビゲーションに効きません（[SceneGraphApiConstraints](SceneGraphApiConstraints.md)の11）。経路がメッシュを素通りする場合は、この値を疑ってみてください。
 
 ## やりがちな失敗
 
 公開する島で、`FindPath`を前提に移動を組んでしまわないようにしましょう。v44.00ではexperimentalです。
 
 一度求めた経路を、`IsStale`を見ずに使い続けるのも避けたい所です。`StaleEvent`のAwaitを、経路を求めてしばらく後から始めるのも同じで、先に発火していると届きません。
-
-## 確認したこと
-- 宣言と注意点は、公式ドキュメント（v44.00のdigestの宣言とリリースノート）が元です。実行時の挙動は確かめていません。
-- コードは型チェック済みです（v44.00）。
-- 未検証: `CanAffectNavigation`が`FindPath`にも効くかどうか。
 
 ## 関連
 - [SceneGraphApiConstraints](SceneGraphApiConstraints.md)

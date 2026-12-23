@@ -1,7 +1,7 @@
 # teleporter_device.ResetLinkToTarget
 
 > 要約: 現在選択されている目的地のテレポーターをリセットし、条件に合う目的地を選び直す。対象が *Teleporter Group* の場合は、そのグループ内からランダムに選ばれることがある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ ResetLinkToTarget<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
+- v44.00: `ActivateLinkToTarget → DeactivateLinkToTarget → ResetLinkToTarget` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

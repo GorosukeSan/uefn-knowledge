@@ -1,7 +1,7 @@
 # color_block
 
 > 要約: 単色を表示するウィジェット。色・不透明度・希望サイズの初期値を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # fort_trace_weapon_component
 
 > Summary: The component on weapons entities like pistols and assault rifles for tweaking weapon properties
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -299,5 +299,5 @@ fort_trace_weapon_component<native><public> := class<internal>(fort_weapon_compo
 | [SetAllowAimDownSightsDuringReload](SetAllowAimDownSightsDuringReload.md) |  |
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Create AssaultRifle_BR_PreSeason_Common{}, put it in the scene, and look at the kinds of components attached` → `kinds=other,other,item,other,other,other,transform`
-- Partially verified (v44.00, in the editor): `GetComponent[fort_trace_weapon_component]` of `assault_rifle_template{}` succeeds. Defaults are Damage 35.0, FireRate 3.9, MaxRange 27500.0, ReloadTime 2.53, MagazineCapacity 25, ShotAmmoCost 1, all multipliers 1.0, RangeDamageMultiplier 5 steps, 3 WeaponFireSound entries, 1 for other sounds, AllowAimDownSightsDuringReload true, AllowAimDownSightsInAir false. The float setters turn negative values into 0.0, MagazineCapacity turns values below 1 into 1, and ShotAmmoCost turns values below 0 into 0
+- v43.12: `Create AssaultRifle_BR_PreSeason_Common{}, put it in the scene, and look at the kinds of components attached` → `kinds=other,other,item,other,other,other,transform`
+- v44.00: `GetComponent[fort_trace_weapon_component]` of `assault_rifle_template{}` succeeds. Defaults are Damage 35.0, FireRate 3.9, MaxRange 27500.0, ReloadTime 2.53, MagazineCapacity 25, ShotAmmoCost 1, all multipliers 1.0, RangeDamageMultiplier 5 steps, 3 WeaponFireSound entries, 1 for other sounds, AllowAimDownSightsDuringReload true, AllowAimDownSightsInAir false. The float setters turn negative values into 0.0, MagazineCapacity turns values below 1 into 1, and ShotAmmoCost turns values below 0 into 0

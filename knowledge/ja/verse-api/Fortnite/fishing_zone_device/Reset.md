@@ -1,7 +1,7 @@
 # fishing_zone_device.Reset
 
 > 要約: 利用可能回数を *Uses Allowed* の値に戻す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Restock → Reset → Disable → Enable` → `no error`
+- v44.00: `Restock → Reset → Disable → Enable` → `no error`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # vending_machine_device
 
 > 要約: アイテムを保持してスポーンさせる自動販売機デバイス。アイテムごとに任意のコストを設定でき、最大3つを持ち、ピッケルで叩くと切り替わる。`ItemSpawnedEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -36,6 +36,3 @@ vending_machine_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [CycleToNextItem](CycleToNextItem.md) | Cycles the screen to show the next item. |
 | [SpawnItem](SpawnItem.md) | Spawns an item. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # CeilingZapper_BR_CH1S1_Rare
 
 > 要約: 武器・アイテム `CeilingZapper_BR_CH1S1_Rare` を表す `entity` プレハブ。旧版のため `CeilingZapper_OG_CH1S1_Rare` が代わりに用意されている。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Items`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
 
 ## 宣言
 ```verse

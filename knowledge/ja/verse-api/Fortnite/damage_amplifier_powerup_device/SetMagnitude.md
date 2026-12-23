@@ -1,7 +1,7 @@
 # damage_amplifier_powerup_device.SetMagnitude
 
 > 要約: パワーアップの *Magnitude* を設定する。デバイスで決めた最小・最大に丸められ、すでに適用中の効果には反映されない。Damage Amplifier Powerup ではダメージ倍率にあたる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ SetMagnitude<public>(Magnitude:float):void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `GetMagnitude → SetMagnitude(2.5)・(-1) → 読み返し → 戻す。GetDuration → SetDuration(7)・(-3) → 読み返し` → `magnitude 2.000000 -> 2.500000 -> neg 0.000000 | duration 3.000000 -> 7.000000 -> neg 0.000000`
+- v44.00: `GetMagnitude → SetMagnitude(2.5)・(-1) → 読み返し → 戻す。GetDuration → SetDuration(7)・(-3) → 読み返し` → `magnitude 2.000000 -> 2.500000 -> neg 0.000000 | duration 3.000000 -> 7.000000 -> neg 0.000000`
 
 ## 注意点
 - 適用中の効果には反映されない

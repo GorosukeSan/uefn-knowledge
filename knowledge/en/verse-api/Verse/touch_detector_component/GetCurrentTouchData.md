@@ -1,7 +1,7 @@
 # touch_detector_component.GetCurrentTouchData (@experimental)
 
 > Summary: Return the latest touch_data cached for Emitter. Succeeds while this detector has an open contact with it, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception/touch_detector_component`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception/touch_detector_component`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@ GetCurrentTouchData<public>(Emitter:touch_emitter_component)<transacts><decides>
 ## Behavior in the editor
 (v43.12)
 - Failed both when a character with an emitter attached stood on the detector's floor and when it was placed in front of a wall (the collision event itself did not arrive).
-- Partially verified (v43.12, in the editor): `Before moving a box into the detection box, and after it finishes moving (still overlapping)` → `before=fail during=fail events=[]`
+- v43.12: `Before moving a box into the detection box, and after it finishes moving (still overlapping)` → `before=fail during=fail events=[]`
 
 ## Notes
 - `touch_detection_event.TouchData` is fixed to the value at the moment the state changed. Call this when you want values that keep changing during contact (such as the contact point) (the comment on `touch_detection_event` in the digest).

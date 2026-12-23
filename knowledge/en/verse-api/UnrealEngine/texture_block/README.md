@@ -1,7 +1,7 @@
 # texture_block
 
 > Summary: A widget to display a texture.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -69,4 +69,4 @@ texture_block<native><public> := class(widget):
 | [GetTiling](GetTiling.md) | Gets the tiling option. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Read back defaults → SetDesiredSize(400, 400), SetTint(red), SetTiling(Repeat, Stretch) → read back → SetDesiredSize(-10, 0) → read back` → `default size=(32.000000,32.000000) tint=(1.000018,0.999926,0.999927) tiling=Stretch/Stretch | set size=(400.000000,400.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch | sizeNeg size=(-10.000000,0.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch`
+- v44.00: `Read back defaults → SetDesiredSize(400, 400), SetTint(red), SetTiling(Repeat, Stretch) → read back → SetDesiredSize(-10, 0) → read back` → `default size=(32.000000,32.000000) tint=(1.000018,0.999926,0.999927) tiling=Stretch/Stretch | set size=(400.000000,400.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch | sizeNeg size=(-10.000000,0.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch`

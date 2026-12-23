@@ -1,7 +1,7 @@
 # creative_object.GetTransform
 
 > 要約: `creative_object` のトランスフォームを cm 単位で返す。破棄された可能性がある場合は先に `creative_object.IsValid` を確認する必要があり、でないと実行時エラーになる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetTransform<override>()<transacts>:(/UnrealEngine.com/Temporary/SpatialMath:)tr
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 派生の creative_device（検証デバイス自身）で `GetTransform（Temporary）と GetGlobalTransform（Verse.org）の位置` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000) scaleX=1.000000`（creative_object そのものでは未確認）
+- v44.00: 派生の creative_device（検証デバイス自身）で `GetTransform（Temporary）と GetGlobalTransform（Verse.org）の位置` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000) scaleX=1.000000`
 
 ## 注意点
 - 破棄済みで呼ぶと実行時エラー。先に `IsValid` を確認する

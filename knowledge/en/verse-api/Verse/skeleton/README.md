@@ -1,7 +1,7 @@
 # skeleton
 
 > Summary: Skeletons are collections of bones & sets/chains
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

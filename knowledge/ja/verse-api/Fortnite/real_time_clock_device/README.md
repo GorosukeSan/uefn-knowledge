@@ -1,7 +1,7 @@
 # real_time_clock_device
 
 > 要約: 現実世界の時刻に基づいてゲーム内イベントを発生させるデバイス。指定時間経過（`DurationElapsedEvent`）や目標時刻到達（`TimeReachedEvent`）などのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,6 +39,3 @@ real_time_clock_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # player_input.RemoveInputMapping
 
 > Summary: Removes the given input_mapping from the player, which will disable the input_actions within it from being processed and prevent them from executing events.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ RemoveInputMapping<native><public>(InputMapping:input_mapping):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Remove a mapping that was not added → Add → Remove twice (does it error?)` → `removeWithoutAdd=done addThenRemoveTwice=done`
+- v44.00: `Remove a mapping that was not added → Add → Remove twice (does it error?)` → `removeWithoutAdd=done addThenRemoveTwice=done`
 
 ## Example
 ```verse

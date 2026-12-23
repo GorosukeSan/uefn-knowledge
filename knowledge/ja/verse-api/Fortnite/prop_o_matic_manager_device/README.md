@@ -1,7 +1,7 @@
 # prop_o_matic_manager_device
 
 > 要約: Prop-o-Matic 武器の機能と、プレイヤーが使ったときのゲームの反応をカスタマイズするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -67,6 +67,3 @@ prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_ba
 | [PingPlayerProps](PingPlayerProps.md) | Manually ping all players that are currently hiding as props. |
 | [PingPlayerProp](PingPlayerProp.md) | Manually ping a specific player if they are currently a prop. |
 | [IsPlayerProp](IsPlayerProp.md) | Returns whether a player is currently hiding or not. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

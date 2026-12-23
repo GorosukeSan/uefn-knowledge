@@ -1,7 +1,7 @@
 # entitlement
 
 > 要約: 課金システムが追跡するエンタイトルメント。`has_icon`・`has_description` を継承し、最大所持数、消費型か、ランダムアイテム購入か、ゲームプレイに影響するかなどを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # Comparison (= <> < <= > >=)
 
 > Summary: A comparison is a failable expression that yields the left operand when true and fails otherwise. `=` / `<>` accept different types and usually fail then (exceptions are in the table below). `< <= > >=` work only between two ints or two floats.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -18,7 +18,7 @@ if (A = B, A <> C, 0 < X <= 100):
 - For float, `NaN = NaN` succeeds and so does `-0.0 = 0.0` ([NaN](NaN.md), [float](float.md)).
 
 ### `=` between different or similar types
-All of these compile (`Verified`, v44.10).
+All of these compile (v44.10).
 
 | Left | Right | Result |
 |---|---|---|
@@ -35,14 +35,16 @@ All of these compile (`Verified`, v44.10).
 | `0.1 + 0.2` | `0.3` | Fails |
 | `4 / 2` (rational) | `2` | Succeeds |
 
-### Standard types (`Build-verified`, v44.10)
+### Standard types
+These are the results of a v44.10 UEFN build.
+
 - Comparable: `entity`, `component`, `agent` and `player`, `fort_character`, `team`, `vector3`, `rotation`, `transform`, `color`, `<unique>` interfaces.
 - Not comparable (V3509): plain classes and interfaces, structs holding a class, `any`, functions, types, `message`, `tag`, `task`, `event`, devices such as `trigger_device`.
 - `vector3`, string, char and rational have no `<`. You cannot define `operator'<'` (V3514).
 
 ## Observed behaviour
-- `Verified` (v44.10): `A < B < C` evaluates each operand once from the left; the value of `=` keeps the left operand's type.
-- `Verified` (v44.00): int and float values held as `comparable` are not equal.
+- v44.10: `A < B < C` evaluates each operand once from the left; the value of `=` keeps the left operand's type.
+- v44.00: int and float values held as `comparable` are not equal.
 
 ## Samples
 (type-checked, v44.10)

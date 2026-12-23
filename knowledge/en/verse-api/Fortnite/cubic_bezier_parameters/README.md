@@ -1,7 +1,7 @@
 # cubic_bezier_parameters
 
 > Summary: A structure for defining Bezier interpolation parameters. See https://en.wikipedia.org/wiki/B%C3%A9zier_curve for more info on Bezier curves.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices/CreativeAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## Declaration
 ```verse

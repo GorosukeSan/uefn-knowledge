@@ -1,7 +1,7 @@
 # SpatialMath.Distance
 
 > Summary: Returns the distance between `Rotation1` and `Rotation2`. The result will be between: * `0.0`, representing equivalent rotations and * `1.0` representing rotations which are 180 degrees apart (i.e., the shortest rotation between them is 180 degrees around some axis).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -26,7 +26,7 @@ Distance<public>(V1:vector3, V2:vector3)<reads><predicts>:float = external {}
 - If the sum of squares exceeds the range of double, the result is Inf (when the component difference exceeds about 1e154). The difference between Infs is NaN.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Distance of rotation 0 and 180 degrees, and Distance of the points (0,0,0)-(3,4,0)` → `rot=1.000000 vec=5.000000`
+- v44.00: `Distance of rotation 0 and 180 degrees, and Distance of the points (0,0,0)-(3,4,0)` → `rot=1.000000 vec=5.000000`
 
 ## Notes
 - To only compare, compare [DistanceSquared](DistanceSquared.md) with `R*R`, which avoids `Sqrt`.

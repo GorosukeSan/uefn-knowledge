@@ -1,7 +1,7 @@
 # mesh_component
 
 > 要約: エンティティの位置に `mesh` を描画するコンポーネント（`enableable` を実装）。衝突・クエリ・可視などの設定を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -59,7 +59,7 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 | [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it's disabled. |
 
 ## 実機での挙動
-- 確認済み（v44.10 実機）: 人が乗る・ぶつかるかを決めるのは `Queryable`。`Collidable = false` だけでは人は止まる（→ MeshCollision）
+- v44.10: 人が乗る・ぶつかるかを決めるのは `Queryable`。`Collidable = false` だけでは人は止まる（→ MeshCollision）
 
 ## 仕様
 - `Enabled`（`Enable` / `Disable` で切り替える状態）とは別。UEFN 実機の記録: Disable → Enable のあとも `Visible` / `Collidable` / `Queryable` の値は保たれ、`Visible = false` にして `Enable` しても `Visible` は戻らない。

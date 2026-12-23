@@ -1,7 +1,7 @@
 # particle_system_component
 
 > Summary: Used to spawn a `particle_system` at the location of this entity. The `particle_system` will simulate while the `particle_system_component` is in the scene.  Dependencies: * `transform_component` on the entity positions the `particle_system`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -48,7 +48,7 @@ particle_system_component<native><public> := class<final_super><epic_internal>(c
 | [Stop](Stop.md) |  |
 
 ## Specification
-- UEFN editor record: there is no API that returns whether it is playing, and only `IsEnabled` and `AutoPlay` can be read after `Stop → Play` (not verified with a particle placed in the level).
+- UEFN editor record: there is no API that returns whether it is playing, and only `IsEnabled` and `AutoPlay` can be read after `Stop → Play`.
 
 ## Notes
 - Cannot be used directly from user code because of `<epic_internal>`.

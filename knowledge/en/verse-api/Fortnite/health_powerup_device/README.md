@@ -1,7 +1,7 @@
 # health_powerup_device
 
 > Summary: Used to regenerate an `agent`'s health and/or shields.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -22,6 +22,3 @@ health_powerup_device<public> := class<concrete><final>(powerup_device):
 | --- | --- |
 | [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
 | [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Health Powerup, this is the amount of health or shield that the |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

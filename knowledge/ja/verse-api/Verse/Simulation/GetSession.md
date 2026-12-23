@@ -1,7 +1,7 @@
 # Simulation.GetSession
 
 > 要約: 今のセッションを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ GetSession<native><public>()<reads>:session
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetSession().Environment()（プレイセッション中）` → `env=Edit`
+- v44.00: `GetSession().Environment()（プレイセッション中）` → `env=Edit`
 
 ## 例
 ```verse

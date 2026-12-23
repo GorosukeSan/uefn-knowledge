@@ -1,7 +1,7 @@
 # timeline_element_point.Update
 
 > Summary: Called when the timeline is updated with a range that overlaps this point.Returns an optional interrupt reason that prematurely terminates the current update loop when set.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse
@@ -14,6 +14,3 @@ Update<native><native_callable><public>():?timeline_update_interrupt
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 - `@available {MinUploadedAtFNVersion := 4410}` (usable in projects uploaded with v44.10 or later)
-
-## Behavior in the editor
-(Unverified)

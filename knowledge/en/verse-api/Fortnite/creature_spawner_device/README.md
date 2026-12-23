@@ -1,7 +1,7 @@
 # creature_spawner_device
 
 > Summary: Used to spawn one or more waves of creatures of customizable types at selected time intervals.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -52,6 +52,3 @@ creature_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [DestroySpawner](DestroySpawner.md) | Destroys this device. |
 | [EliminateCreatures](EliminateCreatures.md) | Eliminates all creatures spawned by this device. |
 | [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

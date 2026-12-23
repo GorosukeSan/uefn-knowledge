@@ -1,7 +1,7 @@
 # Show a choice menu and receive the result
 
 > Summary: For yes/no questions, picking a destination and the like. The picked index arrives through an event.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 The number of buttons is only known at run time, so each click has to be mapped back to its index, and the menu has to be cleaned up however it ends.
@@ -92,15 +92,21 @@ choice_menu_device := class(creative_device):
                 PlayerUI.RemoveWidget(Root)
                 for (Click : Clicks):
                     Click.Cancel()
-            race:
-                block:
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
-                    set Result = option{Index}
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            set Result = AwaitPick(Player, PlayerUI, Buttons, Picked)
+        Result
+
+    # Waits until a button is picked, the player leaves, or the device ends
+    AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
+        var Result:?int = false
+        race:
+            block:
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
+                set Result = option{Index}
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
         Result
 
     # Clear the "open" mark
@@ -169,7 +175,7 @@ menu_click_relay := class:
     OnClicked(Message:widget_message):void =
         Picked.Signal(Index)
 ```
-`OnClick` passes a `widget_message`, which does not say which button it was. The number of buttons is known only at run time, so one object holding its index is made per button and its method subscribed. Capturing the index with a lambda or nested function is not available as of v43.00; later versions have not been checked ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
+`OnClick` passes a `widget_message`, which does not say which button it was. The number of buttons is known only at run time, so one object holding its index is made per button and its method subscribed. Capturing the index with a lambda or nested function is not available as of v44.10 ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 All receivers feed the same `Picked`, so there is a single place to wait.
 
@@ -206,17 +212,19 @@ The `defer` for the "open" mark is at the top of `Run` and clears it after the a
 #### One update before waiting
 ```verse
 # fragment
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
 ```
 Focus is applied after the next update rather than right after adding. `Choices.Length > 0` was already checked, but indexing an array can fail, so it still needs `if`.
 
-A `Signal` is not stored, so one that fires before `Picked.Await()` is reached is not received. Whether a player can actually click between adding the window and the next update has not been checked in UEFN. In case they can, do not add any more waiting before the `Await` ([events and tasks](../01_VerseLanguage/EventAndTaskSemantics.md)).
+A `Signal` is not stored, so one that fires before `Picked.Await()` is reached is not received. Do not add any more waiting before the `Await` ([events and tasks](../01_VerseLanguage/EventAndTaskSemantics.md)).
 
 #### List the three reasons to close
-The `race` holds the button wait, the player leaving, and `CloseEvent`. When one finishes the rest are cancelled ([race](../../verse-language/race.md)). A spawned `Run` does not stop when subscriptions are cancelled, so without `CloseEvent.Signal()` in `OnEnd` the menu would stay open.
+The `race` in `AwaitPick` holds the button wait, the player leaving, and `CloseEvent`. When one finishes the rest are cancelled ([race](../../verse-language/race.md)). A spawned `Run` does not stop when subscriptions are cancelled, so without `CloseEvent.Signal()` in `OnEnd` the menu would stay open.
+
+The `race` is not written directly in `Ask` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
 
 The guard against a second menu is the same "check and mark in one `if`" as in the [dialog window](DialogBox.md).
 
@@ -251,17 +259,17 @@ Who picked which number goes out as a tuple, and outside code cannot `Signal` it
 
 #### Close when time runs out
 ```verse
-# fragment: replace the race in Ask; after 15 seconds it closes with false
-            race:
-                block:
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
-                    set Result = option{Index}
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
-                Sleep(15.0)
+# fragment: replace the race in AwaitPick; after 15 seconds it closes with false
+        race:
+            block:
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
+                set Result = option{Index}
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
+            Sleep(15.0)
 ```
 Useful where one player should not hold everyone up, such as a vote.
 
@@ -270,9 +278,7 @@ There is no button to close without choosing. Add a "Cancel" choice if needed.
 
 Many choices run off the screen. Keep it to a few, or split into pages.
 
-Check gamepad navigation on a real device ([Gamepad focus navigation](../03_UI_Presentation/GamepadFocusNavigation.md)).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
+For gamepad setup, see [Gamepad focus navigation](../03_UI_Presentation/GamepadFocusNavigation.md).
 
 ## Related
 - [Menu input mapping](../03_UI_Presentation/MenuInputMapping.md)

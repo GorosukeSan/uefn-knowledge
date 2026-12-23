@@ -1,7 +1,7 @@
 # Component notification order, key types and ticking (UE6)
 
 > Summary: An entity can hold only one component of each kind because of the key type defined by final_super. OnSimulate starts after OnBeginSimulation and is cancelled first at the end. User code does not run on clients or in the editor world.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -20,7 +20,7 @@ A `component` is a unit of behaviour attached to an entity. It refers to its own
 
 The base `OnXxx` functions are not meant to hold logic, but the engine checks that `(super:)` was called, so always call it.
 
-Put cleanup in `OnEndSimulation` (Unverified):
+Put cleanup in `OnEndSimulation`:
 
 ```verse
 using { /Verse.org/Verse }

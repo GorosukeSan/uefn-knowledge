@@ -1,7 +1,7 @@
 # subtype（型を値として持つ型）
 
 > 要約: 「この型の派生クラスのどれか」を値として持ちたいときに、4種類の型のどれを使えばいいかを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -40,8 +40,8 @@ T:castable_concrete_subtype(base)
 | 型 | `T[X]`でキャスト | `T{}`で作る | 制約 |
 |---|---|---|---|
 | `subtype(base)` | 不可 | 不可（V3545） | 派生でない型はV3509 |
-| `castable_subtype(base)` | 可 | 未確認 | `<castable>`の無い型はV3509 |
-| `concrete_subtype(base)` | 未確認 | 可 | `<abstract>`、既定値の無いフィールドがあるclassはV3509 |
+| `castable_subtype(base)` | 可 | 不可（V3545） | `<castable>`の無い型はV3509 |
+| `concrete_subtype(base)` | 不可（V3678） | 可 | `<abstract>`、既定値の無いフィールドがあるclassはV3509 |
 | `castable_concrete_subtype(base)` | 可 | 可 | 上の両方 |
 
 キャストしたいのか、値を作りたいのか、その両方なのかで選んであげましょう。丸かっこで書くので、`subtype[a]`と書くとV3511になります。

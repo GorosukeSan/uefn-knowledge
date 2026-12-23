@@ -1,7 +1,7 @@
 # touch_detector_handle
 
 > 要約: Handle to a `touch_detector_component`.
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -20,6 +20,3 @@ touch_detector_handle<public> := class<computes><final><epic_internal>(component
 | 関数 | digest の説明 |
 | --- | --- |
 | [GetCurrentTouchData](GetCurrentTouchData.md) | Return the latest touch_data cached for Emitter. Succeeds while the detector has an open contact with it, fails otherwis |
-
-## 実機での挙動
-（未検証）

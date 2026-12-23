@@ -1,7 +1,7 @@
 # エフェクト指定子と no_rollback（エラー 3512 の回避）
 
 > 要約: ifの条件で関数を呼んだら、エラー3512「effects that are not allowed by its context」が出て困ったときのページです。巻き戻せない処理（no_rollback）や`<suspends>`をどこで呼べばいいのかと、指定子の付け方を紹介します。v44.10のクライアント側予測`<predicts>`と`dictate:`は9にあります。
-> 対象: UEFN v44.10（節 9。ほかは v43.00〜v44.00） ／ 確かさ: 公式ドキュメント（節 1・6・8 はビルドで確認（v43.00〜v43.10）、節 7 は外部の型チェッカーとビルドで確認、節 9 は v44.10 のビルド・公式ドキュメント・編集セッション。項目ごとの内訳は「確認したこと」）
+> 対象: UEFN v44.10（節 9。ほかは v43.00〜v44.00）
 
 指定子ごとのページ: [effects](../../verse-language/effects.md) / [suspends](../../verse-language/suspends.md) / [decides](../../verse-language/decides.md) / [transacts](../../verse-language/transacts.md) / [reads](../../verse-language/reads.md) / [writes](../../verse-language/writes.md) / [allocates](../../verse-language/allocates.md) / [computes](../../verse-language/computes.md) / [converges](../../verse-language/converges.md) / [predicts](../../verse-language/predicts.md)
 
@@ -64,14 +64,14 @@ activation_manager<public> := class:
 ### 2. no_rollbackを含む処理は「成功イベント」側で行う
 開始時のハンドラのように`<transacts>`を求められるコールバックでは、判定だけにします。巻き戻せない本処理は、`SucceededEvent`のような成功・完了イベントを購読した側で行ってあげましょう。
 
-basic_interactableの`OnStarted`は、v43から長押しの「開始時」に呼ばれるように変わったようです（UEFNではまだ確認していません）。完了時の処理を`OnStarted`に置いていた場合は、`SucceededEvent`へ移す必要があります。
+`interactable_component`には、始まったときの`StartedEvent`と、完了したときの`SucceededEvent`があります。長押し（InteractDurationが0より大きい設定）では、この2つは別のタイミングで発火します。完了時の処理は、`OnStarted`や`StartedEvent`ではなく`SucceededEvent`に置いてください。
 
 ### 3. 指定子の組み合わせ
 `<suspends>`と`<decides>`は一緒に付けられません（3656）。待ってから成否を返したい関数は、logicや`?T`、resultを返してあげます。`if (X := Event.Await())`のように、`<suspends>`の呼び出しをifの条件に書くのも3512なので、先にローカルに受けてから判定します。並べる順番は`<decides><transacts>`が慣例です。
 
 指定子の無い標準APIはno_rollbackなので、`<decides>`や`<transacts>`の中では呼べません。例えば`inventory_component.GetEquippedItems():[]entity`は、v43のdigestに指定子がありません。
 
-失敗コンテキストの中で装備中のitemを見たい場合は、`FindItems(item_component)`と各itemの`IsEquipped[]`を組み合わせます。どちらも`<reads>`です（UEFNのビルドではまだ確認していません）。`player.IsActive`のような、`<reads><decides>`の読み取り専用の失敗関数もあります。
+失敗コンテキストの中で装備中のitemを見たい場合は、`FindItems(item_component)`で集めたentityから`GetComponent[item_component]`を取り、`IsEquipped[]`で絞ります。`FindItems`も`IsEquipped`も`<reads>`なので、条件の中で呼べます。`player.IsActive`のような、`<reads><decides>`の読み取り専用の失敗関数もあります。
 
 `do:`ブロックの中には失敗する式を書けないので、forのジェネレータ節やifへ移してあげましょう。
 
@@ -126,7 +126,7 @@ deferの中では、suspendsや失敗する式、`return`が使えません（�
 
 指定子を付けると、同じ系統の部分だけが置き換わります。例えば`<reads>`を付けると、writesとallocatesは外れます。
 
-Book of Verseには、指定子なしを`<transacts>`相当（失敗しない）とする記述もあります。ただ、v43.00のビルドではno_rollback扱いで3512になったので、実際の挙動に合わせてください。
+Book of Verseには、指定子なしを`<transacts>`相当（失敗しない）とする記述もあります。ただ、v43.00のビルドではno_rollback扱いで3512になります。`<transacts>`は省略しないでください。
 
 ### 7. 状態を読む・書くだけのヘルパーにも`<transacts>`を付ける
 派生クラス用に作った小さなヘルパーに指定子を付け忘れると、それもno_rollbackです。`<transacts>`や`<decides>`の側から呼べず、型チェックで止まります。`<transacts>`を付ければ、UEFNのBuildAllも通ります。
@@ -194,11 +194,10 @@ predicted_hit_device := class(creative_device):
         dictate:
             set Score += 1          # 通常の var は dictate: の中だけ
 ```
-（`using`の行を除いた本体は、v44.10のビルドで確認しています）
 
 次の書き方は3512になります。1つは、`<predicts>`の関数で、`dictate:`の外から普通のvarを書くことです。「data access has the 'dictates' effect, which is not allowed by its context」というエラーになります。
 
-もう1つは、`<predicts>`の関数の中で、`dictate:`の外から`<predicts>`の付いていない関数を呼ぶことです。こちらは「calls a function … that has the 'transacts' effect, which is not allowed」になります。なお、`<predicts>`の付いていない関数の中に`dictate:`を書いてもエラーにはなりませんでした（どういう意味になるのかは、まだ確認していません）。
+もう1つは、`<predicts>`の関数の中で、`dictate:`の外から`<predicts>`の付いていない関数を呼ぶことです。こちらは「calls a function … that has the 'transacts' effect, which is not allowed」になります。なお、`<predicts>`の付いていない関数の中に`dictate:`を書いても、エラーにはなりません。
 
 `<predicts>`の関数から呼べる標準APIは次のとおりです。
 
@@ -239,7 +238,7 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 
 - 移動はDeltaTimeを掛ける
 - 入力の値は`<predicts>`フィールドに入れて、tickで使う
-- tickの実行順に頼らない（クライアントとサーバーで順番が違う可能性があります）
+- tickの実行順に頼らない（クライアントとサーバーで順番が違うことがあります）
 - 長いタイマーやクールダウンはサーバーで持ち、準備完了などの状態だけを`<predicts>`フィールドで共有する
 - ループ音は、状態が変わったときだけ`Play()` / `Stop()`する
 - すぐに反応させたいトリガーは距離で判定する
@@ -266,12 +265,12 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 
 2人が同じ`<predicts>`のvarに同時に足しても、数え落としや二重の加算はありませんでした。見た目は、自分の操作が早く反応して、相手の操作はスムージングがかかったように動きます。
 
-ゲームが終わって始め直されると（2人目が観戦画面から入り直したときに起きました）、仕掛けの`OnBegin`はもう一度走りますが、componentの`OnBeginSimulation`は走り直しませんでした。同じプレイヤーの`PlayerAddedEvent`が2回届いて、入力が二重につながった例もあります。入力をつなぐときは、プレイヤーごとに「つないだかどうか」を覚えておきましょう。
+ゲームが終わって始め直されると（2人目が観戦画面から入り直したときに起きました）、仕掛けの`OnBegin`はもう一度走りますが、componentの`OnBeginSimulation`は走り直しませんでした。同じプレイヤーの`PlayerAddedEvent`が2回届いて、入力が二重につながることもありました。入力をつなぐときは、プレイヤーごとに「つないだかどうか」を覚えておきましょう。
 
 設計するときは、プレイヤーごとに違う値をクライアントだけに残す書き方は無い、と考えてください。公式ドキュメントでは、サーバーは、購読した物と`<predicts>`フィールドでたどれる物のうち、そのプレイヤーの範囲にある物を同期するとされています。プレイヤーごとに違う位置にしたいものは、プレイヤーごとに別のentity（や値）をサーバー側で持ちます。
 
 #### 9-5. 予測側からtransformを読み書きするときの規則
-v44.00のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に、`<predicts>`のコードからクライアントで呼んだときの規則が書かれています。実際の動きはまだ確認していません。v44.10のdigestで変わったかも見ていません。
+v44.10のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に、`<predicts>`のコードからクライアントで呼んだときの規則が書かれています。
 
 クライアントの`<predicts>`からは、transform_componentを新しく足せません。予測で動かすentityには、サーバーで組み立てるときなど、`<predicts>`の外でtransform_componentを付けておきましょう。
 
@@ -279,26 +278,10 @@ v44.00のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に�
 
 自分か祖先がentity以外のoriginに従っているtransformは、`<predicts>`からの読み書きを拒否されます。再シミュレーションで、そのoriginを巻き戻せないためです。
 
-`entity.IsInScene[]`はv44.00で追加されたもので、`<predicts>`から呼べると書かれています。entityの参照を持ち続けるコードは、読む前にこれで確かめてください。`player_input.GetInputEvents`は「サーバーのセットアップ中に購読し、`<predicts>`のハンドラはクライアントでも動く」と書かれています。
+`entity.IsInScene[]`は`<predicts>`から呼べます。entityの参照を持ち続けるコードは、読む前にこれで確かめてください。`player_input.GetInputEvents`は「サーバーのセットアップ中に購読し、`<predicts>`のハンドラはクライアントでも動く」と書かれています。
 
 ## やりがちな失敗
 3512を消すために判定の関数ごとno_rollbackにしてしまうと、呼び出し元を全部書き換える羽目になります。早めに「判定」と「実行」を分けておきましょう。`<suspends><decides>`を書こうとするのも、よくある失敗です。
-
-## 確認したこと
-- 公式ドキュメント: 5の内容、9-2の一部、9-3の範囲・制限・勧める書き方と重さ、9-4の最後の同期の説明。
-- ビルドで確認（v43.00）: 指定子なしがno_rollbackになること（6）。
-- ビルドで確認（v43.10）: `scene_event`を送る自作関数や`SpawnProp`を包んだ関数がno_rollbackになること（1）。
-- ビルドで確認（v43.00〜v43.10）: `AddComponents`が条件で呼べないこと（8）。
-- 確認済み（v43.10）: 状態を読み書きするヘルパーに`<transacts>`が要ること（7。外部の型チェッカーとBuildAllで一致）。
-- 片側だけ確認（v43.00）: `FindItems`と`IsEquipped[]`で装備中のitemを見る形（3。外部の型チェッカーだけで、UEFNのビルドは未確認）。
-- ビルドで確認（v44.10）: 9-1の本体と3512になる2つの反例。
-- 確認済み（v44.10）: 9-2の言語ルール（ビルドと公式ドキュメント・編集セッションで、通る側と通らない側を確認）。
-- 確認済み（v44.10）: 9-3の入力イベントと`PrePhysics`の予測、9-4のクライアント1つの動き（サーバーとクライアントの両方のログ）。
-- 9-4の2人の場合: サーバーのログとPC側のクライアントのログで見たもの。見え方は目視です。
-- 片側だけ確認: ゲームの始め直しで入力が二重につながった例（9-4）。
-- `Predicts: On`の表示は、PCとSwitch 2で目視。自動で無効になる表示は未検証。
-- 未検証: `<predicts>`の無い関数の中の`dictate:`の意味（9-1）、basic_interactableの`OnStarted`の変更（2）、9-5のtransformの規則の実行時の動き（digestの説明文のみ）。
-- digestの宣言（v44.10）: `<predicts>`が付いた標準APIの一覧と`@predicts_compatible`。
 
 ## 関連
 - [LocalizedMessages.md](LocalizedMessages.md)

@@ -1,7 +1,7 @@
 # client
 
 > 要約: クライアントを表すクラス（`<internal>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/WebAPI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/WebAPI`
 
 ## 宣言
 ```verse

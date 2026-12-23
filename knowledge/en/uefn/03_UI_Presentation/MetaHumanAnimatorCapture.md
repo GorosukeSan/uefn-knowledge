@@ -1,10 +1,10 @@
 # Create face and body animation from captured video (MetaHuman Animator)
 
 > Summary: In UEFN you can ask the Assistant (or an external agent over MCP) to run footage import, calibration, depth, Identity, solve and export in order. Markerless Motion Capture, which captures the body with a single camera, is experimental in v44.10 and islands using it cannot be published.
-> Applies to: UEFN v44.10 | Confidence: Official docs (not checked in the editor or a live session)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
-- Running it by hand involves many steps, and which steps are needed depends on the footage type (stereo, single camera, audio only).
+- The steps on this page follow the official documentation as of v44.10. Running them by hand involves many steps, and which steps are needed depends on the footage type (stereo, single camera, audio only).
 - Capturing the body with one camera is experimental in UEFN v44.10.
 
 ## Solution

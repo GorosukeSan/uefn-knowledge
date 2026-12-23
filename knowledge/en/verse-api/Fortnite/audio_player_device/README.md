@@ -1,7 +1,7 @@
 # audio_player_device
 
 > Summary: Used to configure and play audio from the device location or from registered `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -53,6 +53,3 @@ audio_player_device<public> := class<concrete><final>(creative_device_base):
 | [UnregisterAll](UnregisterAll.md) | Removes all previously registered `agent`s as valid targets to play audio from when activated. |
 | [Show](Show.md) | Shows this device in the world. |
 | [Hide](Hide.md) | Hides this device from the world. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

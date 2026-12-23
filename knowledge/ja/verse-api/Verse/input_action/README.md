@@ -1,7 +1,7 @@
 # input_action
 
 > 要約: 入力アクションを表すパラメトリッククラス `input_action`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Assets`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Assets`
 
 ## 宣言
 ```verse

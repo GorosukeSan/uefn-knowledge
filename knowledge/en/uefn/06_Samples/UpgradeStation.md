@@ -1,7 +1,7 @@
 # Staged upgrades paid with points
 
 > Summary: Use this for upgrades taken in order, with a different price and reward at each level.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Keeping points and level in separate maps makes it easy to update or clear only one of them.
@@ -177,11 +177,9 @@ Print("Need: {Next.Cost} / Have: {Current.Points}")
 Make `upgrade_progress` a `class<final><persistable>` and store it in `weak_map(player, upgrade_progress)`. Get the key with `player[Agent]` and delete `Forget`, because a persistent `weak_map` cannot be iterated or replaced as a whole. Use the entry functions in [SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md).
 
 ## Anti-patterns
-- Whether a granter replaces or adds items depends on its settings. Check in UEFN whether the previous level's item remains.
+- Whether a granter replaces or adds items depends on its settings.
 - The code does not re-grant items lost on elimination. If needed, call the `Granter` of the last level taken, `Levels[Current.Level - 1]`, on respawn (`Levels[Current.Level]` is the next level).
 - Points and level last for the session only.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Buy with coins](ItemShop.md)

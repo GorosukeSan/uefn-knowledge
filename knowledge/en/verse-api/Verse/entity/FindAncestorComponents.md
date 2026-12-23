@@ -1,7 +1,7 @@
 # entity.FindAncestorComponents
 
 > Summary: Finds all components attached to ancestor entities to `InEntity` of type `component_type`. The order of the returned components is unspecified and subject to change.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@
 - Extension function: call `X.FindAncestorComponents(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `probe_component on the parent and itself, search from itself → count` → `1`
-- Verified (v44.00, in the editor; the count determined by the built tree and the counts from separate ancestor and descendant searches): `Compare 4 ancestor searches and 2 descendant searches with counts from walking GetParent / GetEntities by hand` → `manualUp=3 ancestors=3 firstIsSelf=0 ancComponents=2 ancWithComponent=2 ancWithTag=1 descComponents=3 descWithComponent=3`
+- v44.00: `probe_component on the parent and itself, search from itself → count` → `1`
+- v44.00: `Compare 4 ancestor searches and 2 descendant searches with counts from walking GetParent / GetEntities by hand` → `manualUp=3 ancestors=3 firstIsSelf=0 ancComponents=2 ancWithComponent=2 ancWithTag=1 descComponents=3 descWithComponent=3`
 
 ## Example
 ```verse

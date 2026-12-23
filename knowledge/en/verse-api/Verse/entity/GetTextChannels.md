@@ -1,7 +1,7 @@
 # entity.GetTextChannels
 
 > Summary: Returns the `text_channel`s registered on the simulation this `entity` belongs to
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.GetTextChannels(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTextChannels().Length of the simulation entity, a new entity and a player` → `sim=0 fresh=0 player=0`
+- v44.00: `GetTextChannels().Length of the simulation entity, a new entity and a player` → `sim=0 fresh=0 player=0`
 
 ## Specification
 - Whether called with the player entity, a new entity or the simulation entity, the result is the same within the same simulation (UEFN editor record: `sim=0 fresh=0 player=0`).

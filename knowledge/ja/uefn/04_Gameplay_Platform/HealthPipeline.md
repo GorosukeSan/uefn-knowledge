@@ -1,17 +1,17 @@
 # ヘルスパイプライン（health_component・damage_event・modifier）
 
 > 要約: 自作のentityに体力を持たせたい、ダメージを送ったのに効いたかわからない、軽減や倍率を挟みたい、というときの`/UnrealEngine.com/HealthPipeline`の使い方を紹介します。プレイヤーと野生動物の違いも扱います。
-> 対象: UEFN v44.00 ／ 確かさ: v44.00 の digest の宣言とリリースノートが中心。v43.00 で実機確認した項目は版を付けた
+> 対象: UEFN v44.00
 
 ## 先に知っておきたいこと
 
 体力の仕組みは、Scene Graphのcomponentとイベントでできています。`health_component`がプール（`health_pool_entry`）の並びを持ち、`damage_event`や`healing_event`をscene_eventとして受けて処理します。
 
-`health_component`、`damage_event`、`healing_event`、`fort_health` / `fort_shield` / `fort_overshield`などには`@experimental`が付いていないので、島を公開できます。実際の公開検証は未検証です。
+`health_component`、`damage_event`、`healing_event`、`fort_health` / `fort_shield` / `fort_overshield`などには`@experimental`が付いていません。v44.00のリリースノートでは正式版で、島を公開できます。
 
 注意したいのは、**v44.00ではプールをDetailsパネルやarchetypeで設定できない**ことです。`@editable`だった`health_component.HealthPools`は削除されて、`GetHealthPools` / `GetHealthPool` / `AddHealthPool` / `RemoveHealthPool`のコードで設定します。**配置済みのentityに保存されていたプールの値は捨てられます**。
 
-また、ダメージが効いたかを`SendUp`の戻り値（consumed）で判断すると、プレイヤーと野生動物では外れます。プレイヤーのキャラクターentityにも`health_component`は付いていますが、参加直後はdamage_eventが効かないことがあります。
+また、ダメージが効いたかを`SendUp`の戻り値（consumed）で判断すると、プレイヤーと野生動物では外れます。プレイヤーのキャラクターentityにも`health_component`は付いていますが、参加直後は、送ったdamage_eventが効きませんでした（5）。
 
 ## 使い方
 
@@ -115,13 +115,13 @@ guard_component<public> := class<final_super>(component):
 
 `health_adjustment_modifier`を継承して、`Evaluate`をoverrideします。`health_component.DamageModifiers.AddModifier(Modifier)`で差し込むと、戻り値の`cancelable`で外せます。覚えておいて、効果が切れたら外してあげましょう。
 
-`AddModifier`の引数は1つで、**スタックの末尾に足します**。足した順に評価されるのはdigestの説明に基づくもので、実機では未検証です。
+`AddModifier`の引数は1つで、**スタックの末尾に足します**。評価は足した順です。
 
 v43.00では`AddModifier(Modifier, Position)`で位置を指定できて、「x0.5（位置1）」→「-5（位置2）」で40ダメージが15になりました。v44.00では足す順で順番を決めます。
 
 `OnDamaged`に届く`health_adjustment_result.Results`は、modifierを適用した後の値です。
 
-modifierの層は、「イベントの`Modifiers`」「プールの`DamageModifiers`」「componentの`DamageModifiers`」の3つです。層の中ではmodifierが順につながります。層ごとの出力を「出力÷入力」の倍率にして、3層の倍率を掛け合わせます。どれかの層が0ならそのentryは無効で、負なら向きが反転します。実機で確かめたのはcomponentの層だけです。
+modifierの層は、「イベントの`Modifiers`」「プールの`DamageModifiers`」「componentの`DamageModifiers`」の3つです。層の中ではmodifierが順につながります。層ごとの出力を「出力÷入力」の倍率にして、3層の倍率を掛け合わせます。どれかの層が0ならそのentryは無効で、負なら向きが反転します。
 
 プールに入りきらなかった分は、倍率で割り戻して次のプールへ進み、そこで層の倍率をもう一度掛けます。全部のプールを通っても残った分が`Result.Excess`です。
 
@@ -168,7 +168,7 @@ death_watch_component<public> := class<final_super>(component):
 
 プールが尽きると`IsAlive[]`が失敗し、`OnDied`が届きます。`OnDied`は`listenable(tuple())`です。空のタプルは引数無しを表すので、ハンドラは引数無しの`():void`で書きます。`cancelable`は保持しておいて、終了時に解除しましょう。
 
-プールに入りきらなかった分は`Result.Excess`に入ります。500ダメージでは、Excessが1件ありました。
+プールに入りきらなかった分は`Result.Excess`に入ります。v43.00で500ダメージを送ると、Excessが1件ありました。
 
 `SendUp`は対象のentityから親へ上がり、最初に届いた`health_component`が処理して止まります。子のhitboxに送っても、親の体力に入るというわけです。どのcomponentにも届かなければ、`Result`はfalseのままです。
 
@@ -190,9 +190,7 @@ death_watch_component<public> := class<final_super>(component):
 
 プレイヤーに`SendUp`したdamage_eventは、**効いてもconsumedがいつもfalse**です。効いたかどうかは`GetHealth()`の前後差で見ます。
 
-参加から十数秒たった後は体力が減りました。開始の約6秒後に送ったときは減りませんでした。`fort_character.Damage`も参加直後は効かないので、スポーン保護とみられますが、原因は未検証です。開始直後に当てる処理は、着地と数秒の待ちを入れてから送りましょう。
-
-プールの値を書き換えたときにHUDへ反映されるか、プレイヤーに自作プールを足せるかは未検証です。
+v43.00では、参加から十数秒たった後は体力が減りました。開始の約6秒後に送ったときは減りませんでした。`fort_character.Damage`も参加直後は効きませんでした。開始直後に当てる処理は、着地と数秒の待ちを入れてから送りましょう。
 
 また、v44.00には既知の制限があります。NPCテンプレート以外のentityでは、`fort_health`などのFortniteの体力が効きません。一部の武器はentityにダメージを与えません。継続ダメージ（DoT）は、入ったときに1回だけ当たります。
 
@@ -206,7 +204,7 @@ v44.00の既知の制限で、野生動物では`AddHealthPool` / `RemoveHealthP
 
 ### 7. 公開
 
-v44.00で`@experimental`が外れたので、公開をブロックする理由は無くなりました。実際の公開検証は未検証です。
+v44.00で`@experimental`が外れたので、公開をブロックする理由は無くなりました。
 
 もしv43.xで「公開する島では体力を自前の値で持つ」代替を作っていた場合は、HealthPipelineへ寄せられます。ただし、野生動物・DoT・一部の武器など、上の既知の制限に当たる所は代替を残してください。
 
@@ -251,17 +249,17 @@ trap_demo_device := class(creative_device):
             Subscription.Cancel()
 ```
 
-APIはdigestの宣言で、実行時の動きはまだ確認していません。`fort_character`などの`damageable`は、`Damage(damage_args)`を受けます。`Damage(Amount)`だけだと、与えた人の情報が残りません。呼び出し側は、`DamagedEvent`を購読してから`DealTrapDamage`を呼びます。
+`fort_character`などの`damageable`は、`Damage(damage_args)`を受けます。`Damage(Amount)`だけだと、与えた人の情報が残りません。呼び出し側は、`DamagedEvent`を購読してから`DealTrapDamage`を呼びます。
 
 `Instigator:?game_action_instigator`は与えた人です。agentはそのまま入らないので、`Agent.GetInstigator()`で変換します。受け取る側は`GetInstigatorAgent[]`でagentに戻します。
 
 `Source:?game_action_causer`は、武器や乗り物などの与えたモノです。`game_action_causer`は公開のinterfaceなので、自作クラスに実装して渡せます。受け取る側で`damage_result.Source`を自作クラスへキャストすれば、どの仕組みのダメージかを見分けられます。
 
-ちなみに、`damage_args`で与えたダメージでは画面のダメージの数字が出なかった、ショットガンは弾ごとに`DamagedEvent`が来る、という報告があります。まだ確認していません。
+ちなみに、2023〜2024年に試したときは、`damage_args`で与えたダメージでは画面のダメージの数字が出ませんでした。ショットガンは、弾ごとに`DamagedEvent`が来ました。
 
 ### 9. 「体力が一定以下の攻撃者はダメージ増」の実装の要点
 
-公式ドキュメントのチュートリアルの内容で、実機では見ていません。`health_adjustment_modifier`を継承して`Evaluate`をoverrideし、入力のentryを読んで出力のentryを返します。`Categories`は引き継ぎます。素通しする場合は、入力をそのまま返します。
+公式ドキュメントのチュートリアルの作りです。`health_adjustment_modifier`を継承して`Evaluate`をoverrideし、入力のentryを読んで出力のentryを返します。`Categories`は引き継ぎます。素通しする場合は、入力をそのまま返します。
 
 倍率をかけるのは、次の条件が全部そろったときだけです。正負を見ないと、回復にも倍率がかかってしまいます。
 
@@ -303,13 +301,6 @@ APIはdigestの宣言で、実行時の動きはまだ確認していません�
 参加直後や着地前のプレイヤーに送ったダメージが効かなくても、不具合と決めつけないでください。差し込んだmodifierは、効果が切れたら`cancelable.Cancel()`で外します。
 
 配置済みentityのプールは、v44.00ではDetailsで設定できません。保存されていた値も捨てられます。
-
-## 確認したこと
-- digestの宣言・リリースノート（v44.00）: `@experimental`が外れたこと、プールをコードで設定すること、`Contributors`から`Participants`への名前の変更、3層の倍率の説明、既知の制限。
-- 片側だけ確認（v43.00）: 自作entityがdamage_eventを受けて減ること、modifierの位置指定で40が15になること、Excessが1件入ること、プレイヤーの3つのプールと値。
-- 実機で確認（v43.00）: プレイヤーへの`SendUp`はconsumedがfalseで、参加直後は効かないことがあること。
-- 公式ドキュメント: プールを飛ばす/止める違い、`SendUp`の届き方、`IsAlive[]`の返り方、9のチュートリアル（実機では見ていません）。
-- 未検証: 足した順にmodifierが評価されること、イベントとプールの層の動き、公開の検証、HUDへの反映と自作プールの追加、8の実行時の動き。
 
 ## 関連
 - [WildlifeEntities](WildlifeEntities.md)

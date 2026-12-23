@@ -1,7 +1,7 @@
 # ExoticReconBow_BR_CH7S2_Exotic
 
 > Summary: Deprecated. Please use ReconBow_BR_CH7S2_Exotic instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Weapons`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Weapons`
 
 ## Declaration
 ```verse

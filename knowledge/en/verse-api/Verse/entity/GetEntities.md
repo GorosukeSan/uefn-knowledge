@@ -1,7 +1,7 @@
 # entity.GetEntities
 
 > Summary: Returns the child entities belonging to this entity which are accessible from the calling context. * This method only gets the direct entity children. To query multiple levels down the entity structure use the Find* query methods instead.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,10 +16,9 @@ GetEntities<native><final><public>()<reads>:[]entity
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetEntities().Length of an entity with 1 child and 1 grandchild` → `1`
-- Partially verified (v44.00, in the editor): `Order of GetEntities() when added in the order A, B, C` → `ABC`
-- Partially verified (v44.00, in the editor): `With 1 child and 1 grandchild, compare the GetEntities() length with the recursive descendant count, and whether the grandchild's GetParent[] is the parent or the child` → `direct=1 descAll=3 gParentIsK=t gParentIsP=f` — second direction: GetEntities().Length was 1 (grandchildren are not included)
-- Verified (v44.00, in the editor; 2 ways: the count, and GetParent from the grandchild and the recursive descendant count)
+- v44.00: `GetEntities().Length of an entity with 1 child and 1 grandchild` → `1`
+- v44.00: `Order of GetEntities() when added in the order A, B, C` → `ABC`
+- v44.00: `With 1 child and 1 grandchild, compare the GetEntities() length with the recursive descendant count, and whether the grandchild's GetParent[] is the parent or the child` → `direct=1 descAll=3 gParentIsK=t gParentIsP=f` — second direction: GetEntities().Length was 1 (grandchildren are not included)
 
 ## Specification
 - Removing a child with RemoveFromParent removes it from the next `GetEntities()`. The grandchildren of the removed child stay attached to it (UEFN editor record).

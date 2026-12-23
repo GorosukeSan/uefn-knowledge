@@ -1,7 +1,7 @@
 # editable_text_box
 
 > 要約: テキストボックスで編集するフィールド用の `editable`。複数行か `MultiLine` と最大長 `MaxLength` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse

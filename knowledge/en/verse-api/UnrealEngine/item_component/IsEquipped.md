@@ -1,7 +1,7 @@
 # item_component.IsEquipped
 
 > Summary: Succeeds if this item is considered currently within an inventory and equipped.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ IsEquipped<native><final><public>()<decides><reads>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEquipped while outside the inventory / equipped / after RemoveItem while equipped` → `outside=false equipped=true afterRemoveFromInventory=false`
-- Partially verified (v44.00, in the editor): `IsEquipped after moving it, still equipped, to another inventory with AddItem` → `equippedInA=t afterMoveToB=f bEquipped=0`
+- v44.00: `IsEquipped while outside the inventory / equipped / after RemoveItem while equipped` → `outside=false equipped=true afterRemoveFromInventory=false`
+- v44.00: `IsEquipped after moving it, still equipped, to another inventory with AddItem` → `equippedInA=t afterMoveToB=f bEquipped=0`
 
 ## Example
 ```verse

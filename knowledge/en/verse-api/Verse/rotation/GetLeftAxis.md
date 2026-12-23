@@ -1,7 +1,7 @@
 # rotation.GetLeftAxis
 
 > Summary: Makes a unit `vector3` pointing in the *left* rotated direction. This is equivalent to: `vector3{Forward:=0.0, Left:=1.0, Up:=0.0} * Rotation`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -19,8 +19,8 @@
 - The three axes have the relationship `CrossProduct(GetForwardAxis(), GetLeftAxis()) = GetUpAxis()` (in UEFN).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetLeftAxis() of Identity / Yaw 90 / Roll 90` → `identity=(L=1.000000,U=0.000000,F=0.000000) yaw90=(L=0.000000,U=0.000000,F=1.000000) roll90=(L=0.000000,U=1.000000,F=0.000000)`
-- Verified (v44.00, in the editor; matches the direction of applying the same rotation to a unit vector): `For a rotation R mixing Euler angles, compare the 3 axes with (unit vector * R). Also length and orthogonality` → `forward=1 left=1 up=1 dotFL=1 len=1`
+- v44.00: `GetLeftAxis() of Identity / Yaw 90 / Roll 90` → `identity=(L=1.000000,U=0.000000,F=0.000000) yaw90=(L=0.000000,U=0.000000,F=1.000000) roll90=(L=0.000000,U=1.000000,F=0.000000)`
+- v44.00: `For a rotation R mixing Euler angles, compare the 3 axes with (unit vector * R). Also length and orthogonality` → `forward=1 left=1 up=1 dotFL=1 len=1`
 
 ## Example
 ```verse

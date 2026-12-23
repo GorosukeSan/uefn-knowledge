@@ -1,7 +1,7 @@
 # quest
 
 > 要約: 動的な参加と最終的な完了状態を持つ達成可能な目標（`objective` を継承する抽象クラス）。`Collection` と参加・離脱のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

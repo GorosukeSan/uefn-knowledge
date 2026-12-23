@@ -1,7 +1,7 @@
 # gameplay_camera_fixed_point_device
 
 > Summary: Used to update the camera’s current viewpoint and rotation based on a fixed point.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # rotation.ApplyLocalRotationZ
 
 > Summary: Makes a `rotation` by applying `AngleRadians` of left-handed rotation around the local +Z axis to `InitialRotation`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -16,10 +16,10 @@
 ## Specification
 - All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
-- Partially verified (direction): editor record (applying local Z 90 to Pitch 90 gives Y → (0, 0, -1)).
+- editor record (applying local Z 90 to Pitch 90 gives Y → (0, 0, -1)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate Y with Pitch90 plus a 90-degree local Z axis / a 90-degree world Z axis` → `pitch90+localZ90: Y->(X=-0.000000,Y=0.000000,Z=-1.000000) ypr=(90.000000,0.000000,90.000000) | pitch90+worldZ90: Y->(X=-1.000000,Y=0.000000,Z=0.000000)`
+- v44.00: `Rotate Y with Pitch90 plus a 90-degree local Z axis / a 90-degree world Z axis` → `pitch90+localZ90: Y->(X=-0.000000,Y=0.000000,Z=-1.000000) ypr=(90.000000,0.000000,90.000000) | pitch90+worldZ90: Y->(X=-1.000000,Y=0.000000,Z=0.000000)`
 
 ## Notes
 - A function written in Verse (not native).

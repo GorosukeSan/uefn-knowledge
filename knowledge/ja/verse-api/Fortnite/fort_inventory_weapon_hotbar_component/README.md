@@ -1,7 +1,7 @@
 # fort_inventory_weapon_hotbar_component
 
 > 要約: UEFN における Fortnite の武器とガジェット用インベントリ。`fort_inventory_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 宣言
 ```verse
@@ -20,4 +20,4 @@ fort_inventory_weapon_hotbar_component<native><public> := class<final>(fort_inve
 - `class<final>(fort_inventory_component)`。プレイヤーの持ち物にあるものは player の子孫から `FindDescendantComponents` で探す。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `武器ホットバーに入れたアサルトライフルを Equip して GetEquippedItems` → `weaponEquip=ok equippedCount=1`
+- v44.00: `武器ホットバーに入れたアサルトライフルを Equip して GetEquippedItems` → `weaponEquip=ok equippedCount=1`

@@ -1,7 +1,7 @@
 # SpatialMath.FromVector3
 
 > 要約: 位置ベクトルを `/UnrealEngine.com/Temporary/SpatialMath` と `/Verse.org/SpatialMath` の間で変換する（両方向のオーバーロード）。`(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)` と修飾して呼ぶ形はビルドが通らない。両方の型を混ぜずに済ませるには、変換だけの小さなファイルを作る。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -21,14 +21,14 @@ FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealE
 ## 仕様
 - 単位は変えない（どちらも cm）。
 - UE は X=前・Y=右・Z=上（左手系）、/Verse.org は Left / Up / Forward（LUF）。右と左が逆なので Y の符号が反転する。
-- 片側だけ確認（v43.12 実機と下の「デバイスを Y=800 に置くと Left=-800」）: UE (1,2,3) → (L=-2,U=3,F=1)、Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2)。
+- v43.12: UE (1,2,3) → (L=-2,U=3,F=1)、Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2)。
 
 ## 実機での挙動（v43.12、ビルド）
 | 書き方 | 結果 |
 |---|---|
 | 両方を `using` したファイルで、型を全部修飾して `FromVector3(V)` | 通る。動いた（キャラクター・デバイスの位置を Scene Graph 側へ変換できた） |
 
-## 例（確認済み（v43.12 実機））
+## 例（v43.12）
 変換だけのファイルを分け、本体のファイルでは `/Verse.org/SpatialMath` だけを `using` する。
 ```verse
 # spatial_conversion.verse

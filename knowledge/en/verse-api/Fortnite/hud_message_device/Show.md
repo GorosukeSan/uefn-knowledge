@@ -1,7 +1,7 @@
 # hud_message_device.Show
 
 > Summary: Shows the currently set HUD *Message* on `Agent`s screen. Will replace any previously active message. Use this when the device is setup to target specific `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -25,8 +25,8 @@ Show<public>(Message:message, ?DisplayTime:float = external {}):void = external 
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `SetDisplayTime(2) → Show(text, 1 second) → Hide → ClearAllMessages` → `displayTime=2.000000 (Show/Hide/Clear no error)`
-- Partially verified (v44.00, in the editor): `SetText → Show(player) → 0.5 seconds → Hide → ClearAllMessages` → `no error`
+- v43.12: `SetDisplayTime(2) → Show(text, 1 second) → Hide → ClearAllMessages` → `displayTime=2.000000 (Show/Hide/Clear no error)`
+- v44.00: `SetText → Show(player) → 0.5 seconds → Hide → ClearAllMessages` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

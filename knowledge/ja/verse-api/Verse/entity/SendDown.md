@@ -1,7 +1,7 @@
 # entity.SendDown
 
 > 要約: scene_event を自分の component → 子孫の順に送る。誰かが消費（OnReceive が true）すると止まり、true を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,10 +15,9 @@ SendDown<native><native_callable><final><public>(SceneEvent:scene_event):logic
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `親子に受け手、消費しないイベントを親から SendDown` → `ret=false parent=1 child=1`
-- 片側だけ確認（v44.00 実機）: `親が消費するイベントを親から SendDown` → `ret=true parent=1 child=0`
-- 片側だけ確認（v44.00 実機）: `親 > 子 2 つ > 孫（全員 component）で、消費しないイベントを親から SendDown し、各受信数を見る` → `ret=false parent=1 k1=1 k2=1 grand=1` — 2方向目: 親子に受け手、消費しないイベントで ret=false parent=1 child=1
-- 確認済み（v44.00 実機、2 方向: 戻り値と、親・子・孫の受信数（消費する / しない））
+- v44.00: `親子に受け手、消費しないイベントを親から SendDown` → `ret=false parent=1 child=1`
+- v44.00: `親が消費するイベントを親から SendDown` → `ret=true parent=1 child=0`
+- v44.00: `親 > 子 2 つ > 孫（全員 component）で、消費しないイベントを親から SendDown し、各受信数を見る` → `ret=false parent=1 k1=1 k2=1 grand=1` — 2方向目: 親子に受け手、消費しないイベントで ret=false parent=1 child=1
 
 ## 仕様
 - 消費（`OnReceive` が true）があると、フロンティアの残りは訪問しない（ループ条件 `!bConsumed`）。ただし同じ entity の残りの component には配られる（UEFN 実機の記録: 親が消費すると子には届かない）。

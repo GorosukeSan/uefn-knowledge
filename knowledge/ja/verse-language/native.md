@@ -1,7 +1,7 @@
 # native（エンジン側に本体がある宣言）
 
 > 要約: digestに付いている`<native>`は何なのか、自分で書いたらどうなるのかを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## digestに出てくる形
 ```verse
@@ -41,12 +41,9 @@ digestの宣言を写すときは、`<native>`ごと持ってこないように�
 
 ## そのほかの制約
 
-ほかにも、次のような制約があります。本体のあるnative関数はV3597、nativeのclassの親がnativeでないとV3562です。
+コンパイラーのソースには、digestを書く側の制約もあります。本体のあるnative関数はV3597、nativeのclassの親がnativeでないとV3562です。
 
-nativeのclassにnativeでないstructのメンバーがあるとV3563、nativeの関数の引数や戻り値のstructがnativeでないとV3564になります。これらはユーザーのコードでは再現できていません。
-
-## 確認したこと
-- ソースで確認: V3597、V3562、V3563、V3564の制約（ユーザーのコードでは再現できていない）。
+nativeのclassにnativeでないstructのメンバーがあるとV3563、nativeの関数の引数や戻り値のstructがnativeでないとV3564です。ユーザーのコードには`<native>`を書けないので、目にする場面はありません。
 
 ## 関連
 - [native_callable](native_callable.md) / [epic_internal](epic_internal.md) / [external](external.md)

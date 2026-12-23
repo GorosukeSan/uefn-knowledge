@@ -1,7 +1,7 @@
 # gameplay_controls_device
 
 > Summary: Used to update the gameplay controls scheme based on current control mode.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -35,9 +35,6 @@ gameplay_controls_device<public> := class<abstract><epic_internal>(creative_devi
 | [AddToAll](AddToAll.md) | Adds the gameplay control to all `Agent`s gameplay controls stack and pushes it to be the active control. |
 | [RemoveFrom](RemoveFrom.md) | Removes the gameplay control from the `Agent`'s gameplay controls stack and pops from being the active control replacing |
 | [RemoveFromAll](RemoveFromAll.md) | Removes the gameplay control from all `Agent`s gameplay controls stack and pops from being the active control replacing |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

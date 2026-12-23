@@ -1,7 +1,7 @@
 # widget
 
 > 要約: プレイヤーの画面に描かれるすべての UI 要素の基底クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -40,7 +40,7 @@ widget<native><public> := class<abstract><unique><epic_internal>:
 | [GetRootWidget](GetRootWidget.md) | Returns the `widget` that added this `widget` to the `player_ui`. The root `widget` will return itself. Fails if this `w |
 
 ## 仕様（宣言）
-- `canvas` `overlay` `stack_box` `button` は `<final>`。`class(button){}` と `class(canvas){}` は V3569（final な class は継承できない）。`texture_block` `material_block` は `<final>` が無いが、`widget` 自体が継承不可なので、自作サブクラスは作れても widget として画面に載せる使い道は実機で確かめていない。
+- `canvas` `overlay` `stack_box` `button` は `<final>`。`class(button){}` と `class(canvas){}` は V3569（final な class は継承できない）。
 - 画面に出すには `GetPlayerUI[Player]` で取れる `player_ui` の `AddWidget` に渡す。`widget` を画面に足す前は `GetParentWidget` も `GetRootWidget` も失敗する（実機。各ページの記録を参照）。
 
 ## 注意点

@@ -1,7 +1,7 @@
 # Returning success and reason (result / enum / option over logic)
 
 > Summary: Express an operation with several failure reasons as an enum, processing that carries an error value as `result`, and "unset" as an option. Do not use a logic whose meaning cannot be read, special values such as 0, or a getter that "creates a default if missing". Refer to this when deciding a function's return type.
-> Applies to: UEFN v43.00 | Confidence: Official docs
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Returning logic leaves the UI unable to show the reason (insufficient balance / already owned / save failed).
@@ -99,7 +99,7 @@ round_setup<public> := class:
 ```
 (type-checked, v44.00)
 You can also make a `result` a failable expression with `not R.GetError[]`, but that is a double negative, so use `GetSuccess[]`.
-- `result(s, e)` is an `<internal>` interface and cannot be implemented yourself. Make values with `MakeSuccess(X)` (type `result(s, false)`) and `MakeError(E)` (`result(false, e)`) (stated in the digest).
+- `result(s, e)` is an `<internal>` interface and cannot be implemented yourself. Make values with `MakeSuccess(X)` (type `result(s, false)`) and `MakeError(E)` (`result(false, e)`).
 - More standard APIs return result. In v43 the return value of `agent_group.AddMember` / `RemoveMember` changed to `result(void, ...)` (previously `result(comparable, ...)`; code that only receives it needs no fix; -> [VersionMigration](VersionMigration.md)). For operations that need no success value, standardize on `result(void, error type)`.
 
 ### 3. Unset is an option
@@ -115,10 +115,10 @@ var Manager:manager_component = manager_component{Entity := entity{}}
 OnBegin():void =
     set Manager = Entity.GetComponent[manager_component] or Err("manager_component is missing")
 ```
-It saves the effort of unwrapping an option, but unlike failure, `Err` is a runtime error that can be neither rolled back nor caught, and it **halts the Verse runtime** (the v43 digest says "Halts the Verse runtime"). Use it carefully in production, and if you do, make the cause traceable through the message. Do not assume that inside a spawned task only that task ends (the official docs' statement that "only the spawned task ends" disagrees with the digest, so it is not adopted; Disputed). The extent of the impact in the editor is not yet confirmed (Unverified).
+It saves the effort of unwrapping an option, but unlike failure, `Err` is a runtime error that can be neither rolled back nor caught (the digest says "Halts the Verse runtime"). Use it carefully in production, and if you do, make the cause traceable through the message. Calling it inside a spawned task does not end only that task: in v44.10 sessions, the caller and another task spawned earlier from the same device also stopped, without running their `defer` (section 10 of [ConcurrencyRules](ConcurrencyRules.md)).
 - In v43, "references to previously declared `<final>`, non-`@editable` fields" became writable in initializers, but the only functions callable in an initializer are `<converges>` ones, and runtime lookups such as `GetComponent[...]` cannot be written. This dummy initializer is still needed in v43 (-> [ClassInitialization](ClassInitialization.md)).
 
-### 6. Three-way results with `<decides>` + `?t` (official docs)
+### 6. Three-way results with `<decides>` + `?t`
 `F()<decides>:?t` distinguishes "failed, for example on bad input", "processing completed but nothing matched (an empty option)" and "has a value". Use it when an enum is overkill.
 
 An example combined with 3, "unset is an option":

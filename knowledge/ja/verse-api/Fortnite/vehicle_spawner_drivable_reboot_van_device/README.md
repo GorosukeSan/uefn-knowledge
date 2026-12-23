@@ -1,7 +1,7 @@
 # vehicle_spawner_drivable_reboot_van_device
 
 > 要約: `vehicle_spawner_device` と `reboot_van_interface` を実装する、運転可能なリブートバンのスポナー。再充電・リブート・カード購入のイベントや、再充電時間・進行減衰などの設定を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -86,6 +86,3 @@ vehicle_spawner_drivable_reboot_van_device<public> := class<concrete><final>(veh
 | [EnableRevive](EnableRevive.md) | Enable the revival seat. |
 | [DisableRevive](DisableRevive.md) | Disable the revival seat. |
 | [IsEnabledRevive](IsEnabledRevive.md) | Succeeds if the revival seat is enabled, fails if it's disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # rotation.ApplyRoll
 
 > Summary: Makes a `rotation` by applying `RollClockwiseRadians` of right-handed rotation around the local +X axis to `InitialRotation`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,10 +17,10 @@
 - Implementation: `InitialRotation.Quaternion * FQuat(ForwardVector, -RollClockwiseRadians)` (rotates around local +X with the sign reversed).
 - All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
-- Partially verified (direction): editor record (with Roll 45, Y → (0, 0.707, -0.707)).
+- editor record (with Roll 45, Y → (0, 0.707, -0.707)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Add Roll 45 degrees to the identity rotation, and the results of YawPitchRoll and rotating Y and Z` → `ypr=(0.000000,0.000000,45.000000) Y->(X=0.000000,Y=0.707107,Z=-0.707107) Z->(X=0.000000,Y=0.707107,Z=0.707107)`
+- v44.00: `Add Roll 45 degrees to the identity rotation, and the results of YawPitchRoll and rotating Y and Z` → `ypr=(0.000000,0.000000,45.000000) Y->(X=0.000000,Y=0.707107,Z=-0.707107) Z->(X=0.000000,Y=0.707107,Z=0.707107)`
 
 ## Notes
 - With a positive angle, +Y (right) moves down (-Z). `ApplyWorldRotationX` goes the opposite way for positive angles.

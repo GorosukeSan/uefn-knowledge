@@ -1,7 +1,7 @@
 # fort_team_collection.GetTeamAttitude
 
 > Summary: Returns the `team_attitude` between `Team1` and `Team2`. Fails if: * `Team1` is not in this `fort_team_collection`. * `Team2` is not in this `fort_team_collection`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Teams`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Teams`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@ GetTeamAttitude<public>(Agent1:agent, Agent2:agent)<transacts><decides>:team_att
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `GetTeamAttitude of yourself vs. yourself / team 0 vs. team 1` → `self=Friendly team0vs1=Hostile`
+- v43.12: `GetTeamAttitude of yourself vs. yourself / team 0 vs. team 1` → `self=Friendly team0vs1=Hostile`
 
 ## Example
 ```verse

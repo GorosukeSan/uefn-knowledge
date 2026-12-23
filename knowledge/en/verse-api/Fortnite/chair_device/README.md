@@ -1,7 +1,7 @@
 # chair_device
 
 > Summary: Creates a chair where `Agent`s can sit.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -69,6 +69,3 @@ chair_device<public> := class<concrete><final>(creative_device_base):
 | [IsSeated](IsSeated.md) | Succeeds if `Agent` is currently in the chair . |
 | [IsOccupied](IsOccupied.md) | Succeeds if the chair is currently occupied. |
 | [GetSeatedAgent](GetSeatedAgent.md) | Returns the `agent` currently occupying the chair. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

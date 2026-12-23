@@ -1,7 +1,7 @@
 # value.AsObject
 
 > 要約: value がオブジェクトなら [string]value の map を返す。違えば失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/JSON`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/JSON`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ AsObject<native><public>()<transacts><decides>:[string]value
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `{"a":1,"b":"s"} を AsObject → a を AsInt、b を AsString` → `keys=2 a=1 b=s`
+- v44.00: `{"a":1,"b":"s"} を AsObject → a を AsInt、b を AsString` → `keys=2 a=1 b=s`
 
 ## 例
 ```verse

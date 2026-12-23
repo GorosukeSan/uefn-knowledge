@@ -1,7 +1,7 @@
 # fort_playspace.PlayerAddedEvent
 
 > 要約: 人間の`player`が`fort_playspace`に参加したときに通知される。参加した`player`を送る`listenable(player)`を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Playspaces`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Playspaces`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ PlayerAddedEvent<public>():listenable(player)
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `PlayerAdded / PlayerRemoved / ParticipantAdded / ParticipantRemoved を 1 秒購読（誰も出入りしない）` → `events=0`
+- v44.00: `PlayerAdded / PlayerRemoved / ParticipantAdded / ParticipantRemoved を 1 秒購読（誰も出入りしない）` → `events=0`
 
 ## 例
 ```verse

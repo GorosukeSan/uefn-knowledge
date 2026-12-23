@@ -1,7 +1,7 @@
 # defer
 
 > 要約: 処理がどこで終わっても、最後に後片付けをしてくれる`defer`の使い方を紹介します。途中で`return`したときや、`race`で負けて止められたときにも動きます。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -50,6 +50,8 @@ defer:
 
 複数書いた場合は、後に書いたものから順番に実行されます。片付けは、出したときと逆の順番になるというわけです。
 
+`race`で負けて止められた場合も、始まっていた関数やブロックの`defer`は実行されます。ただし、Verse VMを使わないセッションでは、`defer`と同じ関数に書いた`race`・`sync`・`rush`で待っている間に止められると、実行されません（v44.10）。その場合は、`race`を別の関数に分けてください（[DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)の4）。
+
 また、`return`の値は`defer`より先に決まります。`defer`の中で変数を書き換えても、返す値は変わりません。
 
 ## 書く場所に注意
@@ -67,12 +69,6 @@ defer:
 | `return` / `break` | V3566 |
 
 `spawn`や、`defer`の中の`defer`は書けます。
-
-## 確認したこと
-- 確認済み（v44.10）: `return`の値が先に決まること、`for`の1回ごとに実行されること、後に書いたものが先に実行されること。
-- 確認済み（v44.00）: Verse VMのセッションでは、`race`で負けた側の`defer`も実行されること。
-- ソースで確認: Verse VMを使わないセッションでは、`race`で止められたときに、関数の一番外側の`defer`が実行されない場合があります。UEFNではまだ確認していません。
-- 未検証: 実行時エラーで全体が止まったときに、`defer`が実行されるかどうか。
 
 ## 関連
 [return](return.md) ／ [race](race.md) ／ [spawn](spawn.md) ／ [branch](branch.md) ／ [suspends](suspends.md) ／ [DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)

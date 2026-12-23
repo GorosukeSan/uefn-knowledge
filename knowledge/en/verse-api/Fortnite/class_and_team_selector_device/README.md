@@ -1,7 +1,7 @@
 # class_and_team_selector_device
 
 > Summary: Used together with `class_designer_device` to control how/when created classes can be accessed by `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -49,6 +49,3 @@ class_and_team_selector_device<public> := class<concrete><final>(creative_device
 | [ChangeTeam](ChangeTeam.md) | Changes the `Agent`'s team. |
 | [ChangeTeamAndClass](ChangeTeamAndClass.md) | Changes the `Agent`'s team and class. |
 | [ChangeSelectorTeam](ChangeSelectorTeam.md) | Changes the selecting team. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

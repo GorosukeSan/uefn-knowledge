@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetAllowAimDownSightsInAir
 
 > Summary: fort_trace_weapon_component.SetAllowAimDownSightsInAir
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetAllowAimDownSightsInAir<native><public>(Val:logic):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetAllowAimDownSightsInAir(inverted) → read back AllowAimDownSightsInAir → restore (outside / inside the scene)` → `offScene: default=0 toggled=1 inScene: default=0 toggled=1 `
+- v44.00: `SetAllowAimDownSightsInAir(inverted) → read back AllowAimDownSightsInAir → restore (outside / inside the scene)` → `offScene: default=0 toggled=1 inScene: default=0 toggled=1 `
 
 ## Example
 ```verse

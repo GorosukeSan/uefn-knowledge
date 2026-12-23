@@ -1,7 +1,7 @@
 # player_counter_device.IsPassingTest
 
 > Summary: Is true if the device is currently succeeding in its comparison.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsPassingTest<public>()<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsPassingTest[] with target 1, with 0 players and with 1 player` → `target1 count0=false count1=true`
+- v44.00: `IsPassingTest[] with target 1, with 0 players and with 1 player` → `target1 count0=false count1=true`
 <!-- CHK:BEGIN -->
 
 ## Example

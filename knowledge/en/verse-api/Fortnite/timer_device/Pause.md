@@ -1,7 +1,7 @@
 # timer_device.Pause
 
 > Summary: Pauses the timer for `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Pause<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Start → 0.5 seconds → Pause → another 0.5 seconds` → `atPause=9.499087 0.5sLater=9.499087`
+- v44.00: `Start → 0.5 seconds → Pause → another 0.5 seconds` → `atPause=9.499087 0.5sLater=9.499087`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # interface
 
 > 要約: ドアや看板など別々のclassを同じように扱いたい、というときの`interface`の書き方と決まりを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -64,9 +64,6 @@ classはinterfaceをいくつでも実装できます。interfaceどうしは`in
 2つのinterfaceに同じ名前のメンバーがある場合は、`(iface_a:)Run<override>`のように修飾して、別々に実装します（[継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)）。
 
 この`(i:)F()`の形は、親の実装を呼ぶ書き方ではありません（警告V2003）。親の実装は`(super:)`で呼びます。
-
-## 確認したこと
-- 確認済み（v44.10）: 既定の実装、上書き、既定のフィールドが、interfaceの型から使えること。
 
 ## 関連
 [class](class.md) ／ [super](super.md) ／ [override](override.md) ／ [subtype](subtype.md) ／ [comparable](comparable.md)

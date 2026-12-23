@@ -1,7 +1,7 @@
 # vote_option_device
 
 > 要約: `vote_option_interface` と `creative_device_base` を実装する、投票の個々の選択肢のデバイス。投票されたとき（`CastVoteEvent`）と勝ったとき（`WinVoteEvent`）のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -35,6 +35,3 @@ vote_option_device<public> := class(vote_option_interface, creative_device_base)
 | [GetVoteGroup](GetVoteGroup.md) |  |
 | [HasAgentVoted](HasAgentVoted.md) |  |
 | [GetOptionDescription](GetOptionDescription.md) |  |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

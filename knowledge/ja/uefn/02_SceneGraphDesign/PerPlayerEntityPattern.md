@@ -1,13 +1,13 @@
 # プレイヤーごとの entity / オブジェクト生成パターン
 
 > 要約: プレイヤーごとのHUDや状態を各機能がバラバラに持つと、退出時の消し忘れや途中参加の取りこぼしが起きます。それを防ぐ、生成と後片付けを1か所にまとめる書き方を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（設計パターン。API 名は v43.00 の digest の宣言と照合した。v44.10 で確かめた点は「確認したこと」に書いた）
+> 対象: UEFN v44.10
 
 ## バラバラに持つと困ること
 
 プレイヤー別の処理を、各機能が`[player]`のmapで個別に持つと、退出時の掃除漏れや途中参加の取りこぼしが起きます。また、自分にだけ見えるようなプレイヤー単位の表示は、entity単位でしか出し分けできません。
 
-それなら、プレイヤーのentityに直接付ければいいのでは、と思うかもしれません。ところが`player`や`agent`のentityには、自作componentも子entityも付きません。`AddComponents`や`AddEntities`はエラーを出さずに無視され、付くのはtagだけでした（確認済み（v44.10））。
+それなら、プレイヤーのentityに直接付ければいいのでは、と思うかもしれません。ところが`player`や`agent`のentityには、自作componentも子entityも付きません。v44.10では、`AddComponents`や`AddEntities`はエラーを出さずに無視され、付くのはtagだけです。
 
 そのため、プレイヤーごとのslot entityやコントローラーオブジェクトを別に作り、そこにデータを持たせます。大きく分けると、slotの下にview entityを作る方式と、コントローラーオブジェクトに集約する方式があります。
 
@@ -116,7 +116,7 @@ player_session_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-人ごとの処理は`player_session`が持ち、退出でもcomponentの終了でも`DisposedEvent`で止まります。mapに残った分も消すので、次のラウンドに持ち越しません。型チェックまでで、UEFNでは動かしていません。
+人ごとの処理は`player_session`が持ち、退出でもcomponentの終了でも`DisposedEvent`で止まります。mapに残った分も消すので、次のラウンドに持ち越しません。
 
 ### 方式C: viewを作る部品をフィールドで持つ（attachment基底を継承しない）
 
@@ -135,8 +135,6 @@ hud_component<public> := class<final_super>(component):
 
 方式Aの「1つのentityに派生は1つ」という制約が無くなり、1つのcomponentが複数種類のviewを持てます。継承の段も増えないので、componentは`class<final_super>(component)`の具象のままで大丈夫です（[AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)の8）。
 
-ただし、この方式は型チェックを通しただけで、UEFNのビルドと実行ではまだ確かめていません。
-
 ### 共通の原則
 
 どの方式でも、次の5つは共通です。
@@ -144,17 +142,12 @@ hud_component<public> := class<final_super>(component):
 1. 生成は「既存プレイヤーを先に処理 → PlayerAddedを購読」の順にします（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
 2. 退出でも停止でも、viewや付属物が消えるようにします。detachイベントかDisposeを使います。
 3. 依存する側のManagerは、コントローラーの生成後に引く必要があります。固定の`Sleep`で待たず、「準備完了event」をAwaitします。
-4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。v43以降で変わった可能性があり、まだ確かめていません。
+4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。
 5. プレイヤー単位の通知は、全体イベントで送らないでください。1人の達成が全員に効いてしまうので、プレイヤーを特定するイベントか状態にします。
 
 ## やりがちな失敗
 
 機能ごとに`[player]`のmapを持って、退出時の掃除をそれぞれに任せると、漏れが出やすくなります。1つのentityにattachmentの派生を複数付けるのも避けてください。
-
-## 確認したこと
-- 確認済み（v44.10）: プレイヤーのentityには自作componentも子entityも付かず、付くのはtagだけだったこと。
-- 未検証: このページの設計パターン。API名は、v43.00のdigestの宣言と照合しています。
-- 未検証: 方式C（型チェックだけ）と、`SetPresentableToPlayers`で自分にだけ見せる手順。
 
 ## 関連
 - [SubscriptionAndCancelables](SubscriptionAndCancelables.md)

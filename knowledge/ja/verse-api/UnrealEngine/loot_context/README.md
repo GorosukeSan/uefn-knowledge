@@ -1,7 +1,7 @@
 # loot_context
 
 > 要約: ルートが要求されたとき `loot_pool` に渡されるデータ。要求者 `Instigator` と所有者 `Owner` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

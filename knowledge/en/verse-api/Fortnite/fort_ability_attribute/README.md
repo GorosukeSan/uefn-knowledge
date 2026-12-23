@@ -1,7 +1,7 @@
 # fort_ability_attribute
 
 > Summary: fort_ability_attribute
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse

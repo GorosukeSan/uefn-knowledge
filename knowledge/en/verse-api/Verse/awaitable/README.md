@@ -1,7 +1,7 @@
 # awaitable
 
 > Summary: A parametric interface implemented by events with a `payload` that can be waited on. Matched with `signalable.`
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Concurrency`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Concurrency`
 
 ## Declaration
 ```verse

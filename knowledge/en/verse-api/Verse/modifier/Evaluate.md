@@ -1,7 +1,7 @@
 # modifier.Evaluate
 
 > Summary: modifier.Evaluate
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Evaluate<native_callable><public>(InValue:t)<reads>:t
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Addition and multiplication implementing modifier(int)` → `add1(5)=6 mul2(5)=10`
+- v44.00: `Addition and multiplication implementing modifier(int)` → `add1(5)=6 mul2(5)=10`
 
 ## Example
 ```verse

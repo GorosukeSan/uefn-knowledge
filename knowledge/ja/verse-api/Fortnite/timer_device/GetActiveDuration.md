@@ -1,7 +1,7 @@
 # timer_device.GetActiveDuration
 
 > 要約: 残り時間（秒）を返す（agent を渡すとその agent の残り時間）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ GetActiveDuration<public>()<transacts>:float = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `10 秒で Start → 0.5 秒後の GetActiveDuration() と GetActiveDuration(P)` → `global=9.499094 agent=9.499094`
+- v44.00: `10 秒で Start → 0.5 秒後の GetActiveDuration() と GetActiveDuration(P)` → `global=9.499094 agent=9.499094`
 <!-- CHK:BEGIN -->
 
 ## 例

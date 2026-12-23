@@ -1,7 +1,7 @@
 # classifiable_subset.ContainsAny
 
 > Summary: Succeeds if any of the `element_types` are present in `InSet`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@
 - Extension function: call `X.ContainsAny(...)` on a value of `classifiable_subset`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ContainsAny[a,b] / [b] / [] on a set of only a` → `ab=ok b=fail empty=fail`
+- v44.00: `ContainsAny[a,b] / [b] / [] on a set of only a` → `ab=ok b=fail empty=fail`
 
 ## Example
 ```verse

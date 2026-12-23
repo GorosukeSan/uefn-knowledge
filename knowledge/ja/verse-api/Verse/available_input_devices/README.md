@@ -1,7 +1,7 @@
 # available_input_devices
 
 > 要約: プレイヤーが現在使える入力デバイス（ゲームパッド、キーボード、マウス、タッチ）のフラグ構造体。実行中に更新される。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
 
 ## 宣言
 ```verse

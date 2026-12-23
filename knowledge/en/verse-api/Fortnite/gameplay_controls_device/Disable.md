@@ -1,7 +1,7 @@
 # gameplay_controls_device.Disable
 
 > Summary: Disables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Disable<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `AddTo(P) with the third person device → 0.3 seconds → RemoveFrom(P) → AddToAll → RemoveFromAll → Disable → Enable` → `no error`
+- v44.00: `AddTo(P) with the third person device → 0.3 seconds → RemoveFrom(P) → AddToAll → RemoveFromAll → Disable → Enable` → `no error`
 
 ## Example
 ```verse

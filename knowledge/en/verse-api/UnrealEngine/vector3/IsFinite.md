@@ -1,7 +1,7 @@
 # vector3.IsFinite
 
 > Summary: Returns `V` if all components are finite. Fails if any of the components are not finite.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.IsFinite(...)` on a value of `vector3`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsFinite[] of (1,2,3) and (0,-Inf,0)` → `finite=ok inf=fail`
+- v44.00: `IsFinite[] of (1,2,3) and (0,-Inf,0)` → `finite=ok inf=fail`
 
 ## Notes
 - The return value is the same as the input. Because it has the form `if (F := V.IsFinite[])`, the verified value can be used as is.

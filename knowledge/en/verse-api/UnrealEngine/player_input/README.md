@@ -1,7 +1,7 @@
 # player_input
 
 > Summary: Deprecated: use 'player_input' from the '/Verse.org/Input' module instead. This is the main manager class for input-related settings and functions for a player.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/ControlInput`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/ControlInput`
 
 ## Declaration
 ```verse

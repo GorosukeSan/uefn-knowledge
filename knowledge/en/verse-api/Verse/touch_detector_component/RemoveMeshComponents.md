@@ -1,7 +1,7 @@
 # touch_detector_component.RemoveMeshComponents (@experimental)
 
 > Summary: Remove mesh components from the detector's collision-event sources. If the detector currently has active subscribers,
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception/touch_detector_component`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception/touch_detector_component`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ RemoveMeshComponents<public>(TargetMeshes:[]mesh_component)<transacts>:void = ex
 - No return value. Passing a mesh that is not included does nothing.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Remove the mesh from a detector that uses my own cube's mesh (twice)` → `before=1 afterRemove=0 removeAgain=0`
+- v44.00: `Remove the mesh from a detector that uses my own cube's mesh (twice)` → `before=1 afterRemove=0 removeAgain=0`
 
 ## Specification
 - The return value is `void`. Passing a mesh that is not included causes no error (`removeAgain=0` in the editor).

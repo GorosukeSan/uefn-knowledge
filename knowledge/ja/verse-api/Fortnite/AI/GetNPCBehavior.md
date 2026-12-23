@@ -1,7 +1,7 @@
 # AI.GetNPCBehavior
 
 > 要約: `InAgent` の `npc_behavior` を返す。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - 拡張関数: `agent` の値に対して `X.GetNPCBehavior(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `AI スポナー（既定の設定）の NPC・プレイヤーで GetNPCBehavior[]` → どちらも失敗。この NPC には npc_actions_component・guard_actions_component・guard_awareness_component が無く、旧 API の GetNavigatable・GetFocusInterface・GetPlayAnimationController は成功、GetFortLeashable は失敗
+- v44.00: `AI スポナー（既定の設定）の NPC・プレイヤーで GetNPCBehavior[]` → どちらも失敗。この NPC には npc_actions_component・guard_actions_component・guard_awareness_component が無く、旧 API の GetNavigatable・GetFocusInterface・GetPlayAnimationController は成功、GetFortLeashable は失敗
 
 ## 例
 ```verse

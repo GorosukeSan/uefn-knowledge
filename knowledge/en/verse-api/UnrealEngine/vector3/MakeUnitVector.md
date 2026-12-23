@@ -1,7 +1,7 @@
 # vector3.MakeUnitVector
 
 > Summary: Makes a unit length `vector3` pointing in the same direction of `V`. Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@
 - It succeeds if even one component slightly exceeds 1e-8 ((1.5e-8, 0) → (1, 0)).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `MakeUnitVector[] of (0,0,5) / (2,3,6) / (0,0,0) / (1e-10,0,0)` → `(0,0,5)=(X=0.000000,Y=0.000000,Z=1.000000) (2,3,6)=(X=0.285714,Y=0.428571,Z=0.857143) zero=fail tiny=fail`
+- v44.00: `MakeUnitVector[] of (0,0,5) / (2,3,6) / (0,0,0) / (1e-10,0,0)` → `(0,0,5)=(X=0.000000,Y=0.000000,Z=1.000000) (2,3,6)=(X=0.285714,Y=0.428571,Z=0.857143) zero=fail tiny=fail`
 
 ## Notes
 - Rather than writing `Length() > 0.0` yourself to test for zero length, separating cases by this function's failure also rejects NaN and Inf.

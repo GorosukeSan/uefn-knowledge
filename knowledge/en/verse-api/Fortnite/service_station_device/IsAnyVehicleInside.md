@@ -1,7 +1,7 @@
 # service_station_device.IsAnyVehicleInside
 
 > Summary: Check if any vehicle is inside the service station.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -12,9 +12,6 @@ IsAnyVehicleInside<public>()<transacts><decides>:void = external {}
 ## Properties (from the declaration)
 - Can fail (call it with `[]`, and use it in a failure context such as `if`)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

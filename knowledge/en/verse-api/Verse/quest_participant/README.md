@@ -1,7 +1,7 @@
 # quest_participant
 
 > Summary: An identity that joins quests and holds memberships. `agent_quest_participant` is a single agent; subclass `quest_participant` for any other identity, such as a team, and enroll its agents from `OnJoin` and `OnAbandon`. * A player: one participant per player, each owning its own quests. * A team: one participant for the team, so its members share a single membership. * The match: one participant every player in the game contributes to.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse

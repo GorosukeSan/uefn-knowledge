@@ -1,7 +1,7 @@
 # player.DeprojectViewportToWorld
 
 > 要約: 画面座標をワールドの位置と向きに変換する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -16,11 +16,11 @@
 - 拡張関数: `player` の値に対して `X.DeprojectViewportToWorld(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `画面中央 (0.5, 0.5) を変換` → `origin={Forward = -452.252363, Left = -114.368019, Up = 175.581000} dir={Forward = 0.475587, Left = 0.805860, Up = 0.352714}`
-- 確認済み（v44.00 実機、視点の前方向との内積 1.0 と、ProjectWorldToViewport での往復の差 0）: `視点の transform・UE 版の視点・画面との変換を比べる` → 射線の始点は視点から 10cm
+- v44.00: `画面中央 (0.5, 0.5) を変換` → `origin={Forward = -452.252363, Left = -114.368019, Up = 175.581000} dir={Forward = 0.475587, Left = 0.805860, Up = 0.352714}`
+- v44.00: `視点の transform・UE 版の視点・画面との変換を比べる` → 射線の始点は視点から 10cm
 
 ## 仕様
-- 実機: 画面中央（0.5, 0.5 相当）を渡した結果は `Direction = {Forward = 0.4756, Left = 0.8059, Up = 0.3527}`、`Origin = {Forward = -452.3, Left = -114.4, Up = 175.6}`（片側だけ確認）。
+- 実機: 画面中央（0.5, 0.5 相当）を渡した結果は `Direction = {Forward = 0.4756, Left = 0.8059, Up = 0.3527}`、`Origin = {Forward = -452.3, Left = -114.4, Up = 175.6}`。
 
 ## 例
 ```verse

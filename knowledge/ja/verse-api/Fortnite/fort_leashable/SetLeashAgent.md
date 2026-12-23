@@ -1,7 +1,7 @@
 # fort_leashable.SetLeashAgent
 
 > 要約: `Agent` をリーシュの新しい中心にする。`InnerRadius` は 0.0〜20000.0（cm）、`OuterRadius` は 0.0〜20000.0（cm）で `InnerRadius` 以上。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

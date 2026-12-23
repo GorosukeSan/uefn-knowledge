@@ -1,7 +1,7 @@
 # collision_interaction
 
 > Summary: Specifies how a collision volume pair should interact. See collision_profile.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ collision_interaction<native><public> := enum:
 ```
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The responses of StationaryBlockAll and DynamicIgnoreAll from both directions` → `stationaryBlockAll vs dynamic=B dynamicIgnoreAll vs stationary=I`
+- v44.00: `The responses of StationaryBlockAll and DynamicIgnoreAll from both directions` → `stationaryBlockAll vs dynamic=B dynamicIgnoreAll vs stationary=I`
 
 ## Specification
 - How it is used in queries (digest description of `FindSweepHits`): all `Overlap` up to the first `Block` are returned, in distance order, with `Block` last. In UEFN editor records, even with the `Ignore` profile 1 each of `FindOverlapHits` / `FindSweepHits` was returned, which does not match the description that `Ignore` is not detected.

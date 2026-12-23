@@ -1,7 +1,7 @@
 # Verse.listenable
 
 > 要約: payload のない listenable（`listenable(tuple())` の別名）。`Await` と `Subscribe` の両方ができ、`Signal` は持たない。`event` が実装しているので、`event` を `listenable` として公開すると読み取り専用の窓口になる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

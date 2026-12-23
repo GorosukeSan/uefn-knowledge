@@ -1,7 +1,7 @@
 # vehicle_spawner_baller_device
 
 > Summary: Specialized `vehicle_spawner_device` that allows a Baller vehicle to be configured and spawned.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -23,6 +23,3 @@ vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_
 | Function | Description (digest) |
 | --- | --- |
 | [RefillEnergy](RefillEnergy.md) | Refills the vehicle's energy. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

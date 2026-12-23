@@ -1,7 +1,7 @@
 # button.UnhighlightEvent
 
 > Summary: button.UnhighlightEvent
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ UnhighlightEvent<public>():listenable(widget_message) = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to UnhighlightEvent, add with InputMode All and SetFocus → RemoveWidget` → `unhighlightsAfterRemove=0`
+- v44.00: `Subscribe to UnhighlightEvent, add with InputMode All and SetFocus → RemoveWidget` → `unhighlightsAfterRemove=0`
 
 ## Specification (declarations)
 - In the editor: added it, did `SetFocus`, then did `RemoveWidget`, but `UnhighlightEvent` never arrived. Just removing it from the screen does not count as "highlight removed".

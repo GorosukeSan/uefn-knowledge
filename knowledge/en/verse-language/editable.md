@@ -1,7 +1,7 @@
 # @editable
 
 > Summary: `@editable` lets a field be set in the editor's Details panel. Variants such as `@editable_slider` set ranges and input widgets.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -31,10 +31,10 @@ Limit:int = 5
 
 - A string literal in `ToolTip` is V3509; use a [localizes](localizes.md) message.
 - Omitting the type argument where required is V3547. A `?any` field is V3604.
-- It also applies to `var`, `<private>`, option, map, tuple, `?entity` and `concrete_subtype` fields (checked by type checking; editor display is `Unverified`).
+- On `var`, `<private>`, option, map, tuple, `?entity` and `concrete_subtype` fields it passes the type check.
 - An `@editable` without a default is V3519 in the v43 type checker; give a default.
 - Make a struct `<concrete>` to edit it.
-- Add new enum values only at the end (values appear to be saved by order; `Unverified`).
+- Add new enum values only at the end. In the v43.10 editor, inserting a value in the middle shifted the values of components already placed in the level to different ones.
 
 ## Samples
 (type-checked, v44.10)

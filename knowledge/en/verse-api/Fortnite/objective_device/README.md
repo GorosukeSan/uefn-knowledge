@@ -1,7 +1,7 @@
 # objective_device
 
 > Summary: Provides a collection of destructible devices that you can select from to use as objectives in your game.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -74,5 +74,5 @@ objective_device<public> := class<concrete><final>(creative_device_base, healthf
 | [SetInvulnerable](SetInvulnerable.md) | Sets the device either invulnerable or damageable |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Health as placed` → `health=100.000000/100.000000`
+- v44.00: `Health as placed` → `health=100.000000/100.000000`
 <!-- CHK:BEGIN -->

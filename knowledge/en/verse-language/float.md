@@ -1,7 +1,7 @@
 # float
 
 > Summary: `float` is a 64-bit floating point number, but dividing by zero does not fail and the sign comes from the dividend (dividing by `-0.0` does not flip it), and NaN equals itself. There is no implicit conversion from int.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -31,8 +31,8 @@
 - A comparison such as `I = 3.0` is not a type error; it always fails.
 
 ## Observed behaviour
-- `Verified` (v44.10): formatting rounds exact halves to even (`{0.0078125}` gives `0.007812`).
-- `Verified` (v44.00): dividing by `-0.0` gives `+Inf`; `-0.0 = 0.0` succeeds; `{-0.0}` prints `0.000000`.
+- v44.10: formatting rounds exact halves to even (`{0.0078125}` gives `0.007812`).
+- v44.00: dividing by `-0.0` gives `+Inf`; `-0.0 = 0.0` succeeds; `{-0.0}` prints `0.000000`.
 
 ## Samples
 (type-checked, v44.10)

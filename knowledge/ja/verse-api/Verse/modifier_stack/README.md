@@ -1,7 +1,7 @@
 # modifier_stack
 
 > 要約: モディファイアを順番に適用するモディファイアスタック（`modifier(t)` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

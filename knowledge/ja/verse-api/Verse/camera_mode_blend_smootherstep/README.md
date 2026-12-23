@@ -1,7 +1,7 @@
 # camera_mode_blend_smootherstep
 
 > 要約: smootherstep 関数で2つのカメラモード間をブレンドする `camera_mode_blend`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

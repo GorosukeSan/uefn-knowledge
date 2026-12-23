@@ -1,7 +1,7 @@
 # basic_quest.CanActivate
 
 > Summary: Succeeds if this quest may be activated: this quest's own errors concatenated with the inner `Objective`'s `CanActivate` errors.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanActivate<override><native><native_callable>()<reads>:result(void, [](/Verse.o
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanActivate before and after Activate` → `before=ok afterActivate=ok`
+- v44.00: `CanActivate before and after Activate` → `before=ok afterActivate=ok`
 
 ## Example
 ```verse

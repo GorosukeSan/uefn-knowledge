@@ -1,7 +1,7 @@
 # health_adjustment_context
 
 > 要約: 体力調整パイプラインに渡されるコンテキスト。発生源 `Instigator` と寄与者 `Contributors` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

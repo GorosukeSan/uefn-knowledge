@@ -1,7 +1,7 @@
 # healable
 
 > 要約: 回復を受けられる Fortnite オブジェクトが実装するインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse

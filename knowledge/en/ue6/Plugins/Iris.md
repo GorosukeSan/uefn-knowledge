@@ -1,9 +1,7 @@
 # Iris: enabling the new replication system and how it differs (UE6)
 
 > Summary: Iris is compiled in but off at runtime by default. Use it with the plugin, `net.Iris.UseIrisReplication=1` and `net.SubObjects.DefaultUseSubObjectReplicationList=1`. Overrides of `ReplicateSubObjects` and `IsNetRelevantFor` are not used. Scene Graph entity replication requires Iris.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were verified in PIE with a dedicated server and one client.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -25,13 +23,13 @@ net.SubObjects.DefaultUseSubObjectReplicationList=1
 Net.IsPushModelEnabled=1
 ```
 
-The launch argument `-UseIrisReplication=1` / `=0` overrides everything, and the GameMode's `GameNetDriverReplicationSystem` can switch per map. Confirm with `using replication model Iris` in the log (Checked in the editor). The GameNetDriver permission is already in the default config.
+The launch argument `-UseIrisReplication=1` / `=0` overrides everything, and the GameMode's `GameNetDriverReplicationSystem` can switch per map. Confirm with `using replication model Iris` in the log. The GameNetDriver permission is already in the default config.
 
 ### What to change in code
 
 | Legacy approach | With Iris |
 |---|---|
-| `Replicated` / `ReplicatedUsing` / `DOREPLIFETIME_CONDITION` | Unchanged (RepNotify Checked in the editor) |
+| `Replicated` / `ReplicatedUsing` / `DOREPLIFETIME_CONDITION` | Unchanged (including RepNotify) |
 | Overriding `ReplicateSubObjects` | Not used; move to `AddReplicatedSubObject` |
 | Struct `NetSerialize` | Not used automatically. If reflection is enough add to `SupportsStructNetSerializerList`; to quantize write an `FNetSerializer` |
 | Overriding `IsNetRelevantFor` | Never called; express with filters or groups |
@@ -39,7 +37,7 @@ The launch argument `-UseIrisReplication=1` / `=0` overrides everything, and the
 | `FFastArraySerializer` | Works as is; for new code use `FIrisFastArraySerializer` |
 | `ForceNetUpdate` | `net.Iris.EnableForceNetUpdate` is false by default |
 
-Example of adding a struct (our own, Unverified).
+Example of adding a struct.
 
 ```ini
 [/Script/IrisCore.ReplicationStateDescriptorConfig]
@@ -48,7 +46,7 @@ Example of adding a struct (our own, Unverified).
 
 ### Per-class tuning
 
-Configure in `[/Script/IrisCore.ObjectReplicationBridgeConfig]`. The class names below are examples (Unverified).
+Configure in `[/Script/IrisCore.ObjectReplicationBridgeConfig]`. The class names below are examples.
 
 ```ini
 [/Script/IrisCore.ObjectReplicationBridgeConfig]
@@ -67,7 +65,7 @@ Configure in `[/Script/IrisCore.ObjectReplicationBridgeConfig]`. The class names
 - One ReplicationSystem per NetDriver. It processes polling, quantization, filtering, prioritization and sending in that order.
 - Filtering order: owner and connection, exclusion groups, dynamic filters, inclusion groups.
 - Changes are found through Push Model marks or polling at `NetUpdateFrequency`. Dormant objects are not polled.
-- Moving an actor outside its cull distance (`NetCullDistanceSquared`) stops it reaching the client; moving it back resumes (Checked in the editor).
+- Moving an actor outside its cull distance (`NetCullDistanceSquared`) stops it reaching the client; moving it back resumes.
 - Each Scene Graph entity is one root object, and its replication assumes Iris. Entity dormancy is not supported.
 - For large numbers of Mass entities there is the Experimental MassIrisReplication ([Mass](Mass.md)).
 

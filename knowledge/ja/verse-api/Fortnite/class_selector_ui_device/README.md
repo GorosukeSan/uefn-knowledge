@@ -1,7 +1,7 @@
 # class_selector_ui_device
 
 > 要約: クラスセレクター UI から、プレイヤーが自分のクラスを選べるようにするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -47,6 +47,3 @@ class_selector_ui_device<public> := class<concrete><final>(creative_device_base)
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Show](Show.md) | Show the *Class Selector UI* to `Agent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

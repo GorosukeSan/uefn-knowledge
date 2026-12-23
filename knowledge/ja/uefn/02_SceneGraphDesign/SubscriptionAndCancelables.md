@@ -1,7 +1,7 @@
 # 購読と cancelable の管理（寿命ごとに分ける）
 
 > 要約: ラウンドをまたぐと処理が2回呼ばれる、退出した人の購読が残る…という場合は、Subscribeが返すcancelableを寿命ごとに分けて管理すると防げます。
-> 対象: UEFN v43.00 ／ 確かさ: 未検証（設計パターン。API のシグネチャは v43.00 の digest の宣言と照合した）
+> 対象: UEFN v43.00
 
 ## cancelableを捨てると何が起きるか
 
@@ -70,7 +70,7 @@ round_handlerは5で説明するinterfaceで、OnRoundStartedは`<suspends>`、O
 
 SubscribeRoundStartedは、ラウンドの進行中に購読するとコールバックをすぐ呼び、ラウンドが終わると打ち切ります。そのため、途中から作られたcomponentでも、開始済みかを自分で調べなくて大丈夫です。
 
-注意したいのは、Scene Graphのcomponentは、ゲーム開始前の編集セッションでもOnBeginSimulationやOnSimulateが動くことです。UIの表示のように、ゲーム中だけやりたい処理は、OnRoundStarted側に書いてください。実機ではまだ確認していません。
+公式ドキュメントによると、Scene Graphのcomponentは、ゲーム開始前の編集セッションでもOnBeginSimulationやOnSimulateが動きます。UIの表示のように、ゲーム中だけやりたい処理は、OnRoundStarted側に書いてください。
 
 cancelableの束ね方（cancelable_setなど）やラウンド状態のリセットは、[01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)と重なります。このページの中心は、寿命の分け方（2・3）と、ラウンド購読を型で強制する所です。
 
@@ -166,11 +166,6 @@ interfaceに、eventの初期値とOnRoundEndedの中身まで書いています
 `Subscribe(...)`の戻り値を捨てたり、ラウンド開始でClearせずに購読を張り直したりすると、前の購読が残ります。
 
 もう一つ、ラウンドの境目でデバイスは初期状態に戻ります。それを忘れて、前のラウンドの状態を前提にしないようにしましょう。
-
-## 確認したこと
-- 未検証: このページは設計パターンで、APIのシグネチャはv43.00のdigestの宣言と照合しています。
-- 未検証: ゲーム開始前の編集セッションでもOnBeginSimulation / OnSimulateが動くこと（公式ドキュメントの記載で、実機では確かめていません）。
-- SubscribeRoundStartedがすぐ呼ぶ・打ち切る動きは、digest（v44.00）の説明によるものです。
 
 ## 関連
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)

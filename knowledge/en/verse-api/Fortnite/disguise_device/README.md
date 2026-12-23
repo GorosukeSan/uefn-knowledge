@@ -1,7 +1,7 @@
 # disguise_device
 
 > Summary: Used to apply a cosmetic disguise to the player. The disguise to apply is defined on the device, as are the conditions for when the disguise breaks.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -92,6 +92,3 @@ disguise_device<public> := class<concrete><final>(creative_device_base, enableab
 | [Enable](Enable.md) | Enables this device, allowing it to listen for inputs. |
 | [Disable](Disable.md) | Disables this device, preventing it from listening to inputs. Disguises applied by this device are not removed when the |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

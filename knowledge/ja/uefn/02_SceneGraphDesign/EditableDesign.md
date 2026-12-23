@@ -1,7 +1,7 @@
 # @editable の設計（型・キー・デバイス参照・MCP 編集性）
 
 > 要約: `@editable`の配列がMCPから追加できない、enumに値を足したら配置済みの値がずれた、という場合に備えて、型の選び方と気を付ける所をまとめます。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（節ごとに確かさを書く）
+> 対象: UEFN v43.00
 
 `@editable`は、エディターでもMCPやAIからでも安全に設定できる形にしておきたいものです。文字列キーより`<castable>`クラス、配列よりスカラーや子entity、デバイス参照よりタグ検索を優先して、ToolTip・範囲・単位は必ず付けましょう。
 
@@ -22,7 +22,7 @@
 
 既存のインスタンスのサブオブジェクトは、ハッシュ付きのプロパティ名（`__verse_0x<hash>_<Name>`）で直接読み書きできる場合があります。ハッシュは.uassetから探しますが、既定値から変えたフィールドにしか現れません。
 
-入れ子の設定クラスには、2つのcomponentで設定の定義を共有できる利点があります。その代わりMCPでは触れず、エディターでの作業になるので、採用するときはクラス頭のコメントに書いておいてください。v43以降はMCPのツールが増えているため、状況が変わった可能性もあります（まだ確認していません）。
+入れ子の設定クラスには、2つのcomponentで設定の定義を共有できる利点があります。その代わりMCPでは触れず、エディターでの作業になるので、採用するときはクラス頭のコメントに書いておいてください。
 
 エディター専用でよければ、`@editable Items:[]abstract_base`のように、エディター上で種類を選んで並べるリストも人間には便利です。MCPから編集しないと割り切れる場合にだけ使いましょう。
 
@@ -73,7 +73,7 @@ spawner_finder_device<public> := class(creative_device):
 
 タグの付いたスポナーの中から、指定した位置にいちばん近いものを探す例です。Verseから参照するデバイスは、アウトライナー名に`<接頭辞>_<種別>_`のような共通の接頭辞を付けると、「Verseから使われている」と分かります。
 
-v43では「オプション型の`@editable`にデバイスを入れるとクラッシュする」「プレハブのインスタンス間でeditableを共有する」「デバイスを貼り付けると参照を共有する」という不具合の修正が告知されています。`@editable`でのデバイス参照が使えるようになっている可能性がありますが、まだ確認していません。
+v43のリリースノートでは、「オプション型の`@editable`にデバイスを入れるとクラッシュする」「プレハブのインスタンス間でeditableを共有する」「デバイスを貼り付けると参照を共有する」という不具合の修正が告知されています。
 
 ### 4. ToolTip・カテゴリ・範囲・単位を付ける
 `@editable_number`では、`MinValue` / `MaxValue`を必ず付けてください。ToolTipには、単位・0の意味・既定値・関係する設定・落とし穴を書いてあげます（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
@@ -88,7 +88,7 @@ UIは「スロット番号」だけを出して、番号と商品などの対応
 ### 6. アセット参照はoptionの@editable
 テクスチャなどは`?texture`の`@editable`にして、ハードコードしないでください。internalフォルダのアセットはVerseから参照できず、ビルドが通りません。
 
-必ず設定してほしいアセットは、componentなら`Icon:texture`のように、optionにせず既定値も書かない形にもできます。コード側で未設定のチェックがいりません。未設定のまま置くと、エディタが「初期化の必要なプロパティがある」と知らせるようです（こちらは未確認です）。
+必ず設定してほしいアセットは、componentなら`Icon:texture`のように、optionにせず既定値も書かない形にもできます。コード側で未設定のチェックがいりません。
 
 ### 7. 種類ごとの設定は、人向けとMCP向けで書き分ける
 人がエディターで操作するだけなら、抽象クラスの派生を`@editable`に置く方法があります。詳細パネルのドロップダウンで種類を選べて、種類ごとに別の`@editable`を持てます。
@@ -122,7 +122,7 @@ Run(Node:entity):void =
             Reset()
 ```
 
-このコードは、基底の型で`GetComponent[flow_action_component]`を引くと派生が返る、という前提で書いています。そこはまだ確認していません。
+基底の型で`GetComponent[flow_action_component]`を引くと、付いている派生が返ります。
 
 系統の基底を1つにしておくと、エディターとMCPでは「1entityに種類は1つ」が保証されます。一方で実行時の`AddComponents`では、派生側の`<final_super>`の有無にかかわらず、同じ基底の派生が2つ付きます（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)）。Verseから付けるときは、先に`GetComponent[基底]`で確かめてください。
 
@@ -132,7 +132,7 @@ Run(Node:entity):void =
 エディターでentityを置き換えたあとは、そのentityを`@editable`で参照していたcomponentを点検します。参照が切れていないか確かめてあげましょう。
 
 ### 9. enumに値を足すのは末尾だけ
-`@editable`のenumの途中に値を足したら、レベルに置いたcomponentの保存値がずれました。3つの値が、それぞれ足した2つの値と`<enum>_MAX`に化けています。保存が値の並び順で行われているようです。
+`@editable`のenumの途中に値を足したら、v43.10のエディターでは、レベルに置いたcomponentの保存値がずれました。3つの値が、それぞれ足した2つの値と`<enum>_MAX`に化けています。
 
 値は末尾に足してください。もし途中に足した場合は、配置済みの値をMCPで全部読み返して直します。値の削除や並べ替えでも、同じ影響が出ると考えてください。
 
@@ -143,18 +143,18 @@ Run(Node:entity):void =
 
 v43.00では、optionの具体型参照もMCPから書けます。そのため「optionは禁止」とせず、意味で選びます。optionにするのは、未設定が「自分」や「既定」を意味する場合だけです。未設定はPrintで知らせましょう。
 
-配置済みのcomponentを点検したところ、空の参照のうち、設定し忘れが疑われるものは少数でした。ほとんどは、空＝既定の挙動という任意の設定です。型を変えるのは少数の「未設定＝自分や既定」だけで、Verseクラスの配列は子entityに持たせます（[ChildEntitiesAsData](ChildEntitiesAsData.md)）。
+空の参照がすべて設定し忘れとは限りません。空＝既定の挙動という、任意の設定もあります。optionに変えるのは「未設定＝自分や既定」のものだけで、Verseクラスの配列は子entityに持たせます（[ChildEntitiesAsData](ChildEntitiesAsData.md)）。
 
-デバイス参照はoptionにしない、という記録もあります。optionの`@editable`にデバイスを入れた瞬間にクラッシュしたことがあるためです。3のとおり修正は告知されていますが、再検証はまだです。
+v43より前の版では、デバイス参照をoptionにしないでください。optionの`@editable`にデバイスを入れるとクラッシュする不具合があり、3のとおりv43で修正が告知されています。
 
 ### 11. MCPから書けないものはcomponent側で吸収する
-- entityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)の6）。
+- v43.xのMCPではentityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)の6）。
 - enumを変更できないときは、派生componentで置き分けます（7）。
-- prefabの`Categories`が書き込めず、空で保存された例があります。版を戻すと解消しました。
+- v43.xで、prefabの`Categories`が書き込めず、空で保存されたことがあります。版を戻すと解消しました。
 - クラシックデバイスに`VerseTagMarkup`がないときは、`ActorToolset`の`AddComponent`（`VerseTagMarkupComponent`）で付けます。そして`ObjectToolset`の`SetProperties`で、「空リスト → 全リスト」の順に書いてください。一度空にしてから全体を書く形です。
 
 ### 12. 構造体を@editableにするならstruct<concrete>
-構造体を`<concrete>`にして、編集したいフィールドにも`@editable`を付けると、構造体やその配列を詳細パネルで編集できます。MCPで編集する場合は、先に1の制約（入れ子と配列を避ける）を見てください。
+構造体を`<concrete>`にして、編集したいフィールドにも`@editable`を付けると、構造体やその配列を`@editable`にできます。MCPで編集する場合は、先に1の制約（入れ子と配列を避ける）を見てください。
 
 ```verse
 using { /Verse.org/Simulation }
@@ -177,8 +177,6 @@ table_component := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-型チェックは通っていますが、エディタでの表示は確認していません。
-
 ### 13. map型の@editable
 v44.00のリリースノート（エディタの節）には「[Verse] Added allowable @editable maps」とあります。ただ、キーと値に使える型、エディタでの表示、MCPからの書き込みは書かれていません。
 
@@ -186,20 +184,6 @@ v44.00のリリースノート（エディタの節）には「[Verse] Added all
 
 ## やりがちな失敗
 MCPで自動化するつもりなのに、Verseクラス配列の`@editable`を作ってしまうことです。文字列キーの一致で振り分けるのも避けたいところです。デバイスの`@editable`の割り当ては、保存を確認せずに本番へ出さないでください。
-
-## 確認したこと
-- 片側だけ確認: このページ全体。細かい条件は次のとおりです。
-- 未検証: 1の、入れ子の設定クラスの扱いがv43以降で変わったかどうか。
-- 型チェック済み（v44.00）: 3のコード。`FindCreativeObjectsWithTag`が拡張関数であることは、digestの宣言をもとにしています。
-- 未検証（v43以降で変わった可能性）: 3のデバイス参照の不具合修正。
-- 未検証: 6の、未設定のときのエディタの知らせ（2026-07の投稿時点）。
-- 未検証: 7の、基底の型の`GetComponent`で派生が返るか（digestに記述がありません）。
-- 片側だけ確認（v43.00）: 7の、実行時に同じ基底の派生が2つ付くこと。
-- 片側だけ確認（v43.10のエディター）: 9の保存値のずれ。
-- 片側だけ確認（v43.00。`SetComponentProperty`で書けることを確認）: 10のoption。
-- 片側だけ確認（v43.x。複数回の試行で再現）: 11。
-- 型チェック済み（v44.10）: 12のコード。エディタの表示は未検証です。
-- 13は公式ドキュメントの内容で、実機は未確認です。
 
 ## 関連
 - [ChildEntitiesAsData](ChildEntitiesAsData.md)

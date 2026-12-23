@@ -1,7 +1,7 @@
 # rotation.Invert
 
 > Summary: Makes a `rotation` by inverting `Rotation` such that `ApplyRotation(Rotation, Rotation.Invert())) = IdentityRotation`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -16,10 +16,10 @@
 ## Specification
 - `R.RotateBy(R.Invert())` and `R.Invert().RotateBy(R)` are both identity rotations.
 - `<transacts>` (`/Verse.org` version is `<reads><converges>`).
-- Partially verified (in the editor): the Yaw/Pitch/Roll of `Invert` (-31.5667, -17.2294, 10.3141) match the values in the editor record.
+- the Yaw/Pitch/Roll of `Invert` (-31.5667, -17.2294, 10.3141) match the values in the editor record.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `YawPitchRoll of the Invert of Yaw30+Pitch20, and the result of RotateBy with the original` → `invert=(-31.566704,-17.229397,10.314105) A.RotateBy(inv)=(0.000000,0.000000,0.000000) inv(A(X))=(X=1.000000,Y=0.000000,Z=-0.000000)`
+- v44.00: `YawPitchRoll of the Invert of Yaw30+Pitch20, and the result of RotateBy with the original` → `invert=(-31.566704,-17.229397,10.314105) A.RotateBy(inv)=(0.000000,0.000000,0.000000) inv(A(X))=(X=1.000000,Y=0.000000,Z=-0.000000)`
 
 ## Notes
 - The inverse rotation's Yaw/Pitch/Roll is not the original with signs flipped (the inverse of Yaw30 + Pitch20 is (-31.6, -17.2, 10.3)). Do not rebuild a rotation by negating Euler angles.

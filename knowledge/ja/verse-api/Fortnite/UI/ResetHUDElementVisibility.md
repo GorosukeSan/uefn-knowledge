@@ -1,7 +1,7 @@
 # UI.ResetHUDElementVisibility
 
 > 要約: HUD 要素の集合の表示状態をリセットする。全プレイヤーに影響する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - 拡張関数: `player_ui` の値に対して `X.ResetHUDElementVisibility(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 画面: `player_ui.HideHUDElements(ミニマップ)` で消えたミニマップが `ResetHUDElementVisibility` で戻った
+- v44.00: 画面: `player_ui.HideHUDElements(ミニマップ)` で消えたミニマップが `ResetHUDElementVisibility` で戻った
 
 ## 注意点
 - 非推奨。代わりに `fort_playspace.GetHUDController().ResetElementVisibility()` を使う。

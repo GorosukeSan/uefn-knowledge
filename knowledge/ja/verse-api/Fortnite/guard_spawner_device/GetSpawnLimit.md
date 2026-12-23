@@ -1,7 +1,7 @@
 # guard_spawner_device.GetSpawnLimit
 
 > 要約: デバイスの設定にある出現数の上限値を返す。Spawn を重ねてもこの値で止まらない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetSpawnLimit<public>()<transacts>:int = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの GetSpawnLimit` → `1`
+- v44.00: `置いたままの GetSpawnLimit` → `1`
 <!-- CHK:BEGIN -->
 
 ## 注意点

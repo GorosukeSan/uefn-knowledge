@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquared
 
 > Summary: Returns the squared Euclidean distance between `V1` and `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ DistanceSquared<public>(V1:vector3, V2:vector3)<reads><predicts>:float = externa
 - If the sum of squares exceeds the range of double, the result is Inf (when the component difference exceeds about 1e154). The difference between Infs is NaN.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DistanceSquared of the origin and (L=3,U=4,F=12)` → `169.000000`
+- v44.00: `DistanceSquared of the origin and (L=3,U=4,F=12)` → `169.000000`
 
 ## Notes
 - Write a radius comparison as `DistanceSquared(A, B) <= R * R`.

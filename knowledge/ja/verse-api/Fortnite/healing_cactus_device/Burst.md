@@ -1,7 +1,7 @@
 # healing_cactus_device.Burst
 
 > 要約: デバイスが有効なら植物を破裂させる。トリガーした`agent`を渡せる。`agent`がない場合、`Heal Targets`が`Everyone`のときだけプレイヤーが回復する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,9 +18,6 @@ Burst<public>():void = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

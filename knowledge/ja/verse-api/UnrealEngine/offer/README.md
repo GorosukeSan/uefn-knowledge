@@ -1,7 +1,7 @@
 # offer
 
 > 要約: プレイヤーにエンタイトルメントを販売するためのオファーを表す抽象クラス。`entitlement_offer` と `bundle_offer` がある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -39,4 +39,5 @@ offer<native><public> := class<abstract><castable><internal>(has_icon, has_descr
 | [GetMinPurchaseAge](GetMinPurchaseAge.md) | Override this method to restrict availability of an offer in certain regions and minimum ages.  Parameters: CountryCode: |
 
 ## 注意点
-- `<internal>` のためユーザーコードからは直接使えない。
+- `<internal>` のためユーザーコードからは直接作れない。引数や変数の型としては書ける。
+- `Price` の金額は、`price_vbucks[Item.Price]` でキャストして [GetPriceVBucks](../Marketplace/GetPriceVBucks.md) に渡すと読める（v44.10）。

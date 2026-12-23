@@ -1,7 +1,7 @@
 # fort_range_damage_multiplier
 
 > Summary: Struct that defines a range based damage multiplier
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse

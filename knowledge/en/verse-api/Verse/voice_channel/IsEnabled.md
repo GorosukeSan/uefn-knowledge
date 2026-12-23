@@ -1,7 +1,7 @@
 # voice_channel.IsEnabled
 
 > Summary: Returns if any user can communicate on the channel.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override><native>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default → Disable → Enable on a voice_channel that is not registered` → `default=on afterDisable=off afterEnable=on`
+- v44.00: `Default → Disable → Enable on a voice_channel that is not registered` → `default=on afterDisable=off afterEnable=on`
 
 ## Example
 ```verse

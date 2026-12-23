@@ -1,7 +1,7 @@
 # weighted_loot_entry
 
 > 要約: `weighted_loot_pool` の1つの選択肢を表す抽象クラス。選択ウェイトと、任意の回数制限を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # cinematic_sequence_device
 
 > 要約: アニメーション・トランスフォーム・オーディオのトラックを組み合わせたレベルシーケンスを再生するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -91,5 +91,5 @@ cinematic_sequence_device<public> := class<concrete><final>(creative_device_base
 | [GetSequenceLength](GetSequenceLength.md) | Returns the total length (in seconds) of the sequence. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの長さ・位置・速さ` → `length=0.000000 time=0.000000 frame=0 rate=1.000000`
+- v44.00: `置いたままの長さ・位置・速さ` → `length=0.000000 time=0.000000 frame=0 rate=1.000000`
 <!-- CHK:BEGIN -->

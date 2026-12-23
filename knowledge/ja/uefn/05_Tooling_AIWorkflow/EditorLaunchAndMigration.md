@@ -1,7 +1,7 @@
 # エディタの起動パラメータと、UE・UEFN 間のアセット移行
 
 > 要約: スクリプトからUEFNを起動すると選択画面やダイアログで止まる、UEのアセットを移したらUEFNで扱えない、というときに読むページです。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## はじめに
 
@@ -48,9 +48,6 @@ UEFNが認識しない型を持ち込むと「未対応のアセットの型」�
 
 起動の引数では、`-ABSLOG`の拡張子は`.log`か`.txt`にします。スクリプトから`-unattended`なしで起動すると、ダイアログで止まります。
 
-## 確認したこと
-- 公式ドキュメント（2026-12-17に確認）: 起動パラメータと、Migration Toolの内容。
-
 ## 関連
 - [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)、[AutomationToolSecurity](AutomationToolSecurity.md)、[PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)
-- 公式ドキュメント（2026-12-17に確認）: [起動パラメータ](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite)、[アセットの移行](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [起動パラメータ](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite)、[アセットの移行](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)

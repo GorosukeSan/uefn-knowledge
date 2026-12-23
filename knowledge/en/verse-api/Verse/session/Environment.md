@@ -1,7 +1,7 @@
 # session.Environment
 
 > Summary: session.Environment
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -15,11 +15,11 @@
 - Extension function: call `X.Environment(...)` on a value of `session`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetSession().Environment() in a UEFN session` → `Edit`
+- v44.00: `GetSession().Environment() in a UEFN session` → `Edit`
 
 ## Specification
 - `session_environment` in the digest: `Edit` = a session started inside UEFN, `Private` = playtest, `Live` = published version.
-- Partially verified: in a UEFN session `Environment()` is `Edit`. Comparing with `session_environment.Edit` and `=` gives true, and with `Live` false.
+- in a UEFN session `Environment()` is `Edit`. Comparing with `session_environment.Edit` and `=` gives true, and with `Live` false.
 
 ## Example
 ```verse

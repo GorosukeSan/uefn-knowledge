@@ -1,11 +1,11 @@
 # Playing UMG animations from Verse (View Binding Condition)
 
 > Summary: How to play a WBP animation (cut-in, press feedback, cards entering and leaving) from Verse. There is no API to play by name (as of v43.12), so catch a change of a Verse field's value with a View Binding Condition. Also collects why a Condition does not fire (an Equal condition, writing right after AddWidget, bCompile, a hidden widget).
-> Applies to: UEFN v43.12 | Confidence: Partially verified (marked per item)
+> Applies to: UEFN v43.12
 
 ## Problem / Background
 - Verse's widget API covers little more than Visibility / Enabled / getting the parent, and **there is no API to play a UMG animation by name** (as of v43.12).
-- There were several cases where a Condition was created but did not play.
+- A Condition can be created and still not play.
 
 ## Solution
 
@@ -39,21 +39,21 @@ PlayAgain():void =
 ```
 
 ### 2. Wait before changing a value right after adding the Widget
-- Changing a value right after `AddWidget` is treated as the initial value, and the Condition may not fire. Write **after waiting 0.1 seconds**. Unverified: 0.1 seconds is a rule of thumb (insurance against it not catching right after).
+- Changing a value right after `AddWidget` is treated as the initial value, and the Condition may not fire. Write **after waiting 0.1 seconds**.
 
 ### 3. Check the Condition's bCompile
-- There is a case where a newly created Condition had `bCompile = false` (shown in the editor only and not compiled at runtime) and did not play. When it does not play, look here first.
+- A newly created Condition can have `bCompile = false` (shown in the editor only and not compiled at runtime) and not play. When it does not play, look here first.
 
 ### 4. End state and cleanup
 - A UMG animation leaves its end value in place. Initialize a reused slot with a "reset animation" before using it.
 - Build a disappearing animation so that it **ends in an invisible state**, and remove the Widget after it finishes (prevents a flicker at the moment of removal).
 - As of v43.12, reordering child widgets is not possible from Verse. To close up a list, copy the contents (field values) over and close up.
 
-### 5. In a hidden (Collapsed) widget the reset animation may not take effect and the value may not return (Unverified: the cause is not settled)
-- In a flow of "clear effect -> the slot empties (Collapsed) -> the next card enters the same slot", the next card stayed at opacity 0 and became invisible. The reset was reserved through a Condition animation. Why it did not occur on PC is unknown.
-- Directions for countermeasures (all unverified): reserve after it is shown, leave the slot as an empty display instead of Collapsed, or do the reset with a value binding (RenderOpacity and so on) instead of an animation.
+### 5. In a hidden (Collapsed) widget the reset animation may not take effect and the value may not return
+- In a flow of "clear effect -> the slot empties (Collapsed) -> the next card enters the same slot", if the reset is reserved through a Condition animation, the next card can stay at opacity 0 and be invisible.
+- The reset can also be written with a value binding (RenderOpacity and so on) instead of relying on an animation. Whichever form you use, watch the next card enter the same slot in a session.
 
-### 6. Condition pitfalls: `UserWidget.PlaySound` cannot be used; for overlapping animations add Stop and alternate the cue 1 / 2 (Partially verified (v43.10, live session only))
+### 6. Condition pitfalls: `UserWidget.PlaySound` cannot be used; for overlapping animations add Stop and alternate the cue 1 / 2
 - Even if it can be created through MCP, making `UserWidget.PlaySound` the target of a Condition fails compilation with "could not generate the condition" (the wording in a Japanese-language editor, translated). Play sound effects with an Audio Player.
 - Overlapping animations (the next card is swapped in during a 1.5-second clear effect and transparency remains): add `QueueStopAnimation` to the Condition of the same cue, set `bRestoreState` to false, and unify to "stop -> the reset animation writes the initial look". Make the play cue alternate 1 / 2 instead of +1, and let the Condition catch "=1" and "=2" (the point in 1 of this page that "Equal does not hold" applies when the value keeps increasing; with alternation, a match condition is fine).
 - On the Verse side, swap with a margin of effect length + 0.1 seconds, and send the swap cue once per slot, gathered at the next frame. An int change right after adding a Condition may not be caught, so raise it after waiting 0.1 seconds.

@@ -1,7 +1,7 @@
 # creative_prop.Hide
 
 > Summary: Hides the `creative_prop` in the world and disable collisions.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Hide<native><public>()<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Hide → 0.3 seconds → Show` → `no error valid=1`
+- v44.00: `Hide → 0.3 seconds → Show` → `no error valid=1`
 <!-- CHK:BEGIN -->
 
 ## Example

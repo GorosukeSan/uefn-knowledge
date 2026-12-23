@@ -1,7 +1,7 @@
 # scout_spire_device.Reset
 
 > Summary: Resets the Spire to its initial state.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

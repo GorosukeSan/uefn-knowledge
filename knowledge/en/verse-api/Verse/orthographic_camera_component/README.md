@@ -1,7 +1,7 @@
 # orthographic_camera_component
 
 > Summary: Simple orthographic camera.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -21,8 +21,8 @@ orthographic_camera_component<native><public> := class<final_super>(camera_compo
 | `OrthographicProjectionWidth` `@editable` | `var OrthographicProjectionWidth<native><public>:float = external {}` | Determines how wide the camera projects in orthographic mode, in centimeters |
 
 ## Behavior summary
-- Setting 0 / -500 / 4000 reads back as is (the range is not checked) (partially verified (v44.00, in the editor)).
+- Setting 0 / -500 / 4000 reads back as is (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default values when an orthographic_camera_component is added to an entity` → `width=1000.000000 near=none`
-- Partially verified (v44.00, in the editor): `set OrthographicProjectionWidth of orthographic to 0 / -500 / 4000 and read back` → `w0=0.000000 wMinus500=-500.000000 w4000=4000.000000`
+- v44.00: `Default values when an orthographic_camera_component is added to an entity` → `width=1000.000000 near=none`
+- v44.00: `set OrthographicProjectionWidth of orthographic to 0 / -500 / 4000 and read back` → `w0=0.000000 wMinus500=-500.000000 w4000=4000.000000`

@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.IsOnTeam
 
 > 要約: `Agent` が *Team* に所属していれば成功する。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsOnTeam<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、GetTeamMembers と IsOnTeam・fort_team_collection の GetTeam が一致）: `GetTeamMembers の数と IsOnTeam(P)、fort_team_collection の GetTeam との比較` → `members=1 isOnTeam=1 playerTeamIndex0=0`
+- v44.00: `GetTeamMembers の数と IsOnTeam(P)、fort_team_collection の GetTeam との比較` → `members=1 isOnTeam=1 playerTeamIndex0=0`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # volume_device
 
 > Summary: Used to track when agents enter and exit a volume.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -39,6 +39,3 @@ volume_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
 | [IsInVolume](IsInVolume.md) | Succeeds when `Agent` is in the volume. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

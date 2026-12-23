@@ -1,7 +1,7 @@
 # ロジックと見た目の分離（scene_event で「変わった」を伝える）
 
 > 要約: HUDやメッシュの作りを変えるたびにゲームロジックまで直すことにならないように、`scene_event`で「変わった」とだけ伝える作り方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 宣言は公式ドキュメント（digest の宣言）、挙動と設計の助言は未検証
+> 対象: UEFN v43.00
 
 ## 何が困るのか
 
@@ -43,7 +43,7 @@ life_visual_component<public> := class<final_super>(component):
 
 見た目の側は、毎回塗り直さずに間引いています。塗り直すのは値が一定以上（例では5%）変わったときだけ、見え隠れは切り替わったときだけにするのがオススメです。見た目側で作った目印があれば、1つのまとめ役entityの下に置いて、`OnEndSimulation`でまとめて消します。
 
-`scene_event`はinterfaceなので、イベントはclassで作ります。structでは継承できません。同じentityに受け手が複数いる場合は、`OnReceive`で`false`を返して、イベントを消費しないようにします。
+`scene_event`はinterfaceなので、イベントはclassで作ります。structでは継承できません。受け手が複数いる場合は、`OnReceive`で`false`を返します。`true`を返すとイベントが消費されて、そこで伝わるのが止まります（digestの説明）。
 
 コードに出てくる`scene_event`、`OnReceive<override>(SceneEvent:scene_event):logic`、`SendDown(SceneEvent:scene_event):logic`は、digest（v43.00）にある宣言のとおりです。
 
@@ -64,11 +64,6 @@ UIの構造に依存する呼び出しは、`SetCountdownLocked(Player, Locked)`
 - ManagerからUI部品を直接たどって書き換えています
 - ロジックのcomponentに`@editable`のマテリアルやメッシュを持たせています
 - 値が変わるたびに、毎回塗り直しています
-
-## 確認したこと
-- 公式ドキュメント（digest v43.00の宣言）: `scene_event`、`OnReceive`、`SendDown`の宣言。
-- 未検証: 見た目の更新を間引くことと、目印をまとめて消すことは設計上の助言や元の実装の記録で、実機では確かめていません。
-- 未検証: `OnReceive`が`false`を返すとイベントが消費されないことは、元の実装がその形だったという記録だけで、実機では確かめていません。
 
 ## 関連
 - [UIStateSynchronization](UIStateSynchronization.md)

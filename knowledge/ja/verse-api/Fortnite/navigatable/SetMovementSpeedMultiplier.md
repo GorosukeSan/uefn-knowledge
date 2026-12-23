@@ -1,7 +1,7 @@
 # navigatable.SetMovementSpeedMultiplier
 
 > 要約: 移動速度に倍率をかける。`Multiplier`は0.5から2の範囲に収められる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # Online Services / EOS: v1 と v2 の違いと EOS の有効化
 
 > 要約: UE6でログインやロビーにEOSを使いたい人向けに、v1とv2の違いと有効化の手順をまとめています。暗号化キーは`ClientEncryptionKey`と書かないと、パッケージ版で消えます。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 オンラインAPIでは、ログイン、セッション、ロビー、フレンド、プレゼンス、実績などを扱います。担当するのは「どのサーバーにつなぐか」までで、つないだ後の複製はNetDriverと[Iris](Iris.md)の話になります。
 
@@ -18,8 +18,6 @@ UE6のオンラインAPIは2世代あります。v1はOnlineSubsystemで、こ�
 EOSの実装は両方にあります。v2の場合、Game Servicesだけなら`OnlineServicesEOSGS`、フレンドやプレゼンスなどEpicアカウント系も含むなら`OnlineServicesEOS`です。EOS SDKの読み込みは`EOSShared`が共通で管理し、P2P通信は`SocketSubsystemEOS`の`UNetDriverEOS`が担当します。
 
 ## v2 + EOSの最小構成
-
-次の手順は、まだ実行していません。
 
 1. `OnlineServicesEOS`を有効にします（Epicアカウントが不要なら`OnlineServicesEOSGS`だけ）。依存プラグインは一緒に有効になります。
 2. `DefaultEngine.ini`に下の内容を書きます。
@@ -72,13 +70,11 @@ Epicアカウント認証を使わない場合、EOSのConnectログインには
 
 v2のEOSプラグインを両方有効にした場合は、同じ`Epic`に登録され、優先度で`OnlineServicesEOS`が使われます。
 
-v2のAPIはC++用で、Blueprint・Python・Verseからは呼べません（推測: UFUNCTIONの公開が無い）。専用のMCPツールセットもありません。
+v2のAPIはC++用で、Blueprint・Python・Verseからは呼べません。公開ヘッダにUFUNCTIONがありません。専用のMCPツールセットもありません。
 
 UE6で6.0の新しい非推奨は見当たりません。5.xからの非推奨には、古いログイン経路の削除や、`UNetDriverEOSBase`から`UNetDriverEOS`への移行などがあります。
 
-Epicの分離版サービスに切り替える`bShouldUseEpicModularPlugins`は、有効にしないでください。有効にすると今のEOSプラグインが起動しません。分離版のプラグインは、このソースにはありません。
-
-EOS用のNetDriverを別の定義名で登録してIrisを使う場合は、その名前にもIrisを許可する設定が要ります（推測）。
+Epicの分離版サービスに切り替える`bShouldUseEpicModularPlugins`は、有効にしないでください。有効にすると、`OnlineServicesEOS`と`OnlineServicesEOSGS`は起動処理を飛ばす作りになっています。
 
 ## 関連
 - [Iris](Iris.md)

@@ -1,7 +1,7 @@
 # Marketplace.BuyOffer
 
 > 要約: `Player` に Epic の購入 UI を表示して `Offer` を購入させる。オファーが購入されたかを `logic` で返す。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

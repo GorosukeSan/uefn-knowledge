@@ -1,7 +1,7 @@
 # item_component.Equip
 
 > Summary: Attempts to equip this item within the inventory it is currently in. Fails if not in an inventory or if equip_item_query_event contains any errors after querying.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -17,12 +17,12 @@ Equip<final><native><public>()<transacts>:result(false, []equip_item_error)
 - `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
 
 ## Behavior summary
-- Equipping twice in a row succeeds both times, and EquipItemEvent fires only once (verified (v44.00, in the editor): the second also succeeds).
+- Equipping twice in a row succeeds both times, and EquipItemEvent fires only once (v44.00, the second also succeeds).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Equip an item that was put into the inventory` → `equip=ok isEquipped=true equippedItems=1`
-- Partially verified (v44.00, in the editor): `Equip an item that is not in the inventory` → `equipOutsideInventory=error`
-- Partially verified (v44.00, in the editor): `Equip twice (result of the second and number of events)` → `first=ok second=ok events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
+- v44.00: `Equip an item that was put into the inventory` → `equip=ok isEquipped=true equippedItems=1`
+- v44.00: `Equip an item that is not in the inventory` → `equipOutsideInventory=error`
+- v44.00: `Equip twice (result of the second and number of events)` → `first=ok second=ok events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
 
 ## Example
 ```verse

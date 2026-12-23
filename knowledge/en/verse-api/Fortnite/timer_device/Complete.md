@@ -1,7 +1,7 @@
 # timer_device.Complete
 
 > Summary: Completes the timer for `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Complete<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Start → Complete → number of SuccessEvent` → `successEvents=1`
+- v43.12: `Start → Complete → number of SuccessEvent` → `successEvents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

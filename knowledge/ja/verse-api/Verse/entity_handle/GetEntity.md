@@ -1,7 +1,7 @@
 # entity_handle.GetEntity
 
 > 要約: handle が指す entity を返す。値が入っていない handle では失敗する。v43.12 の実機では、相手をシーンから外した後でも成功した（「アクセスできなければ失敗」の判定はまだ実装されていない）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph/entity_handle`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/entity_handle`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetEntity<public>()<decides><reads>:entity = external {}
 
 ## 失敗・効果
 - `<decides>`: `if` などの失敗コンテキストで `H.GetEntity[]` と呼ぶ。
-- `<reads>`: `<computes>` の関数からは呼べない（確認済み（v43.12 実機）、エラー 3512）。`<transacts>` からは呼べる。
+- `<reads>`: `<computes>` の関数からは呼べない（v43.12）。`<transacts>` からは呼べる。
 - 失敗するとき（実機で見たもの）: v43.12 では見ていない。Source / Target のどちら側でも、体積クエリの Source 側でも何かしらの entity が返った。
 
 ## 実機での挙動（v43.12）
@@ -24,7 +24,7 @@ GetEntity<public>()<decides><reads>:entity = external {}
 | - | entity 同士の Overlap / Sweep の `SourceMeshHandle` | クエリを呼んだ entity |
 | — | 同 `TargetMeshHandle` | 当たった相手の entity |
 | — | 体積（`collision_sphere`）を渡した Overlap の `SourceMeshHandle` | **simulation entity**（呼んだ entity が A でも B でも simulation entity でも同じ） |
-| 点 | 点（`collision_point`）の Sweep の `SourceMeshHandle` | 呼んだ entity ではない何か（simulation entity かは未検証） |
+| 点 | 点（`collision_point`）の Sweep の `SourceMeshHandle` | 呼んだ entity ではない何か |
 | 親から | 親 P（メッシュ付き）から Sweep して子 Q に当たった | Source = P、Target = Q |
 | 外した後 | 相手をシーンから外した後の `TargetMeshHandle` | 外した entity がそのまま返る（同じフレームでも 0.5 秒後でも） |
 | キャラクター | キャラクターに当たった `TargetMeshHandle` | キャラクターの entity（`fort_character.GetEntity[]` と同じ） |

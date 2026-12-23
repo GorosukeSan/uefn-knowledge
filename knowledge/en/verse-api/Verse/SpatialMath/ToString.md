@@ -1,7 +1,7 @@
 # SpatialMath.ToString
 
 > Summary: Makes a `string` representation of `rotation` in axis/degrees format with a right-handed sign convention. `ToString(MakeRotationRadians(vector3{Left:=0.0, Up:=0.0, Forward:=1.0}, PiFloat/2.0))` produces the string: `"{Axis = {Left=0.000000, Up=0.000000, Forward=1.000000}, Angle = 90.000000}"`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -30,7 +30,7 @@
 - The effect is `<reads>` for all three.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ToString of vector3 and transform{}` → `v={Forward = 3.000000, Left = 1.000000, Up = 2.000000} t={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
+- v44.00: `ToString of vector3 and transform{}` → `v={Forward = 3.000000, Left = 1.000000, Up = 2.000000} t={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
 
 ## Notes
 - When you want to see fine values in the log, note that they are rounded to 6 digits (take the difference to enlarge it before displaying).

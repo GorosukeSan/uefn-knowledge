@@ -1,7 +1,7 @@
 # tracker_device.Decrement
 
 > 要約: agent の値を 1 減らす。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Decrement<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetValue(P, 2) → Decrement、SetValue(P, 0) → Decrement（0 より下がるか）` → `2-1=1 0-1=0`
+- v44.00: `SetValue(P, 2) → Decrement、SetValue(P, 0) → Decrement（0 より下がるか）` → `2-1=1 0-1=0`
 <!-- CHK:BEGIN -->
 
 ## 注意点

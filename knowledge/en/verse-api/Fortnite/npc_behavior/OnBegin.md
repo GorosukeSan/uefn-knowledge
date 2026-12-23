@@ -1,7 +1,7 @@
 # npc_behavior.OnBegin
 
 > Summary: This function is called when the NPC is added to the simulation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # Once-a-day login bonus (Japan time)
 
 > Summary: Use this for a reward each player can claim once per day, switching at midnight JST. The claimed day is saved.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Without the time-zone offset the day switches at 9 a.m. in Japan, and without saving the day a player can claim again after rejoining.
@@ -121,7 +121,7 @@ An `agent` is not necessarily a player, and only a `player` can key the save. Mi
 `GrantItem` cannot be rolled back, so it cannot be part of `TryClaimToday` in the condition. The record is therefore committed first. That order prevents double grants, at the price of not being able to retry a day whose grant did not work. A granter with nothing registered uses up the day.
 
 #### Unsubscribe in a defer
-`OnBegin` waits at `Sleep(Inf)`, and the `defer` cancels the subscription when it ends. In sessions that do not use the Verse VM, the outermost `defer` may not run when the function is stopped (not checked in UEFN). [ItemShop](ItemShop.md) describes the form that always cancels.
+`OnBegin` waits at `Sleep(Inf)`, and the `defer` cancels the subscription when it ends. [ItemShop](ItemShop.md) describes the form that cancels in `OnEnd`.
 
 ### How to place it
 1. Place one `daily_bonus_device`.
@@ -145,8 +145,6 @@ Add `Streak:int = 0` to `daily_bonus_data`. Add 1 if the last day was `Today - 1
 - `GetSecondsSinceEpoch` returns the same value within one frame or transaction, which is enough for a day check.
 - After publishing you cannot freely change the saved type, so choose the fields carefully.
 - The number of persistent `weak_map`s is limited. Merge with other save data into one ([SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified. The standalone checker has no persistent-variable quota configured, so that single error is ignored.
 
 ## Related
 - [GetSecondsSinceEpoch API](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)

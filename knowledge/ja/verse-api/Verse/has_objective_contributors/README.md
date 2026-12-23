@@ -1,7 +1,7 @@
 # has_objective_contributors
 
 > 要約: 貢献したエージェントを追跡する目標型に実装するインターフェース。`Contributors` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

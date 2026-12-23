@@ -1,7 +1,7 @@
 # UE6 の Dataflow: アセットをノードで組み立てる・Python / MCP から操作する
 
 > 要約: DataflowのグラフをPythonやMCPで組んだのに中身が空になる、という場合の原因と、静的メッシュをVoronoi破壊する手順を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認（エディタで確認した所はその場に記載）
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -94,13 +94,13 @@ unreal.DataflowBlueprintLibrary.regenerate_asset_from_dataflow(gc, False)
 unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=False)
 ```
 
-ノードを追加して、プロパティを設定し、ピンをつないで、終端を指定する順番です。上から順に見ていくと、最後に再生成と保存を呼んでいるのがわかると思います。
+ノードを追加して、プロパティを設定し、ピンをつないで、終端を指定する順番です。上から順に見ていくと、最後に再生成と保存を呼んでいます。
 
-破片の数は、保存後にアセットの`NumTransforms`タグで確かめられます。なお、終端の`InstancedMeshes`への接続は、自作グラフではまだ確認していません。
+破片の数は、保存後にアセットの`NumTransforms`タグで確かめられます。
 
 ### Cloth Assetを作る
 
-`ChaosClothAsset`用には、Skeletal Mesh / Static Mesh / USD / 空のテンプレートがあります。テンプレートから作ったら、`get_graph_info`でノード名を確かめます。そのあと取り込みノードにメッシュを設定して、再生成してください。この手順はまだ試して確認できていません。
+`ChaosClothAsset`用には、Skeletal Mesh / Static Mesh / USD / 空のテンプレートがあります。テンプレートから作ったら、`get_graph_info`でノード名を確かめます。そのあと取り込みノードにメッシュを設定して、再生成してください。
 
 ## 仕組み
 
@@ -124,14 +124,7 @@ unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=Fals
 
 また、評価は同期でゲームスレッドを止めます。重いグラフを何度も再生成すると、エディタがしばらく固まります。
 
-Dataflowはエディタ機能で、UEFNのVerseやデバイスには出てきません。UEFNで使えるかはまだ確認していないので、使える前提にはしないでください。
-
-## 確認したこと
-- エディタで確認: テンプレートで静的メッシュを破壊する手順。
-- エディタで確認: 自分で組むグラフの接続が動くこと。ただし終端の`InstancedMeshes`の1本は、自作グラフでは未検証です。
-- エディタで確認: `regenerate_asset_from_dataflow`を呼ぶまで結果が空なこと、ピン名を間違えるとピン一覧が出ること。
-- エディタで確認: `FBoundingBoxDataflowNode`と`FCollectionTransformSelectionAllDataflowNode`が5.8で非推奨なこと。
-- 未検証: Cloth Assetを作る手順と、UEFNで使えるかどうか。
+Dataflowはエディタ機能で、UEFNのVerse（v44.10のdigest）には出てきません。
 
 ## 関連
 

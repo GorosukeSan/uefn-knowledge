@@ -1,7 +1,7 @@
 # player_counter_device.IsShowingInfoPanel
 
 > Summary: Returns whether this device is represented in the world as an info panel showing Current + Required player counts.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsShowingInfoPanel<public>()<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsShowingInfoPanel[] as placed` → `false`
+- v44.00: `IsShowingInfoPanel[] as placed` → `false`
 <!-- CHK:BEGIN -->
 
 ## Example

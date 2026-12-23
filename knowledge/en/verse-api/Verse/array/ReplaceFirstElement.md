@@ -1,7 +1,7 @@
 # array.ReplaceFirstElement
 
 > Summary: Makes an `array` by replacing the element at the lowest index that equals `ElementToReplace` with `ElementToReplaceWith` in `Input`. Fails if `Input` did not contain any instances of `ElementToReplace`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.ReplaceFirstElement(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ReplaceFirstElement[20, 1] / [99, 1]` → `20=[10,1,30,20] 99=fail`
+- v44.00: `ReplaceFirstElement[20, 1] / [99, 1]` → `20=[10,1,30,20] 99=fail`
 
 ## Specification
 - The effect is `<computes><decides>`.

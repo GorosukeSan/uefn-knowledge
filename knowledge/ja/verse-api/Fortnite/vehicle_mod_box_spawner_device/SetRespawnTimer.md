@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SetRespawnTimer
 
 > 要約: 箱が消えてから次に出るまでの秒数を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetRespawnTimer<public>(Time:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetRespawnTimer(4.0) → GetRespawnTimerLength、元に戻す` → `before=30.000000 after=4.000000`
+- v44.00: `SetRespawnTimer(4.0) → GetRespawnTimerLength、元に戻す` → `before=30.000000 after=4.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

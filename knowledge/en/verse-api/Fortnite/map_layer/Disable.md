@@ -1,7 +1,7 @@
 # map_layer.Disable
 
 > Summary: Stops this layer applying without unregistering it.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ Disable<override><native>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEnabled / IsActiveFor for register → Disable → Enable → remove the member → add again (waiting 0.3 seconds each)` → `registered en=1 act=1 | disabled en=0 act=0 | enabled en=1 act=1 | memberRemoved en=1 act=0 | memberAdded en=1 act=1 | layerRemoved en=1 act=0`
-- Verified (v44.00, in the editor; IsEnabled and IsActiveFor): reading in the same process right after Disable, IsEnabled failed but IsActiveFor still succeeded. After 0.3 seconds both fail. The registration remains.
+- v44.00: `IsEnabled / IsActiveFor for register → Disable → Enable → remove the member → add again (waiting 0.3 seconds each)` → `registered en=1 act=1 | disabled en=0 act=0 | enabled en=1 act=1 | memberRemoved en=1 act=0 | memberAdded en=1 act=1 | layerRemoved en=1 act=0`
+- v44.00: reading in the same process right after Disable, IsEnabled failed but IsActiveFor still succeeded. After 0.3 seconds both fail. The registration remains.
 
 ## Example
 ```verse

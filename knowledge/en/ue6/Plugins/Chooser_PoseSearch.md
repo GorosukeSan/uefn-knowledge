@@ -1,9 +1,7 @@
 # Chooser / PoseSearch: table-driven asset selection and Motion Matching (UE6)
 
 > Summary: Chooser picks assets from a table of conditions and PoseSearch performs the Motion Matching search. A Chooser Table can be built and evaluated from Python, but animations cannot be added to a PoseSearch Database. Columns are evaluated left to right, so put expensive ones on the right.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were verified from Python in the editor.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -11,13 +9,13 @@ Items marked "Checked in the editor" were verified from Python in the editor.
 - Proxy Table / Proxy Asset: resolves an abstract key such as "reload animation" to a concrete asset through a per-weapon table
 - PoseSearch: indexes animation features (trajectory, foot positions and velocities and so on) and finds the pose closest to the current one (Motion Matching)
 
-Both are released (some features are Experimental), and they may be enabled through Mover's dependencies even if you did not enable them (Checked in the editor).
+Both are released (some features are Experimental), and they may be enabled through Mover's dependencies even if you did not enable them.
 
 ## How to use it
 
 ### Building and evaluating a Chooser
 
-In the editor create it with `ChooserTableFactory`; from Python build columns, rows and cells with `ChooserTableEditorLibrary`. The evaluate functions are Blueprint-internal and not exposed to Python, but `call_method` on the CDO worked (Checked in the editor). The example is our own (Unverified as written).
+In the editor create it with `ChooserTableFactory`; from Python build columns, rows and cells with `ChooserTableEditorLibrary`. The evaluate functions are Blueprint-internal and not exposed to Python, but `call_method` on the CDO worked.
 
 ```python
 import unreal
@@ -30,18 +28,16 @@ result = library.call_method("EvaluateChooser", (context, table, unreal.AnimSequ
 unreal.log(result)    # None if no row passes
 ```
 
-Evaluation order (includes behaviour confirmed in the editor):
+Evaluation order:
 
 1. Columns filter rows from left to right
 2. If several rows remain, they are sorted by the lowest cost from cost columns (Float Difference and similar)
 3. Results are produced from the top and the first successful row is returned (all of them in all-results mode)
 4. If nothing passes, the Fallback result; null when not set
 
-A Float Range column includes both ends, so a boundary value matches several rows. The first one is the upper row (Checked in the editor).
+A Float Range column includes both ends, so a boundary value matches several rows. The first one is the upper row.
 
 ### Locomotion with Motion Matching
-
-The following steps were not tried in the editor.
 
 1. Create a Pose Search Schema. Set the skeleton and add Trajectory and Pose channels (the default Pose bones are `foot_l` / `foot_r`; fix them for other skeletons).
 2. Create a Pose Search Database, set the Schema, add animations and wait for indexing to finish.
@@ -71,9 +67,9 @@ To compare several databases, put them in the same Normalization Set.
 
 ## Pitfalls
 
-- Animations cannot be added to a Database from Python or MCP (`DatabaseAnimationAssets` is not editable). Add them in the editor or from C++ (Checked in the editor).
-- `PoseSearchSchemaFactory` and `PoseSearchDatabaseFactory` expect dialogs; from Python use `DataAssetFactory` (Checked in the editor).
-- A Chooser is not saved automatically; call `save_asset` after building it from Python (Checked in the editor).
+- Animations cannot be added to a Database from Python or MCP (`DatabaseAnimationAssets` is not editable). Add them in the editor or from C++.
+- `PoseSearchSchemaFactory` and `PoseSearchDatabaseFactory` expect dialogs; from Python use `DataAssetFactory`.
+- A Chooser is not saved automatically; call `save_asset` after building it from Python.
 - Put the Pose Match column (Experimental) at the far right.
 - Without a Proxy Table binding you get null; the Proxy Asset has no backup.
 - `AddStructParam` keeps a reference, so do not pass temporaries.

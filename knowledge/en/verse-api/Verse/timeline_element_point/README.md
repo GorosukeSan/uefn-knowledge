@@ -1,7 +1,7 @@
 # timeline_element_point
 
 > Summary: A timeline element that occupies a single point in time.Guaranteed to only update once when updated with continuous update ranges.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse
@@ -47,7 +47,7 @@ timeline_element_point<native><public> := class<abstract>(timeline_element):
 | [Update](Update.md) | Called when the timeline is updated with a range that overlaps this point.Returns an optional interrupt reason that prem |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetTime(0.75) on fort_ability_damage_point{} and the defaults of Time and Amount` → `damagePoint time=0.750000 amount=100.000000`
+- v44.00: `SetTime(0.75) on fort_ability_damage_point{} and the defaults of Time and Amount` → `damagePoint time=0.750000 amount=100.000000`
 
 ## Specification
 - UEFN editor record: `SetTime(2.5)` → 2.5, `SetTime(-1.0)` → -1 (negative values go in too).

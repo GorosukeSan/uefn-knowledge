@@ -1,7 +1,7 @@
 # change_max_stack_size_result
 
 > 要約: 最大スタックサイズ変更の結果を表すクラス。対象コンポーネント、変更前後の最大スタックサイズを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

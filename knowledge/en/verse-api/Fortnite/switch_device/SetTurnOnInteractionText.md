@@ -1,7 +1,7 @@
 # switch_device.SetTurnOnInteractionText
 
 > Summary: Sets the *Turn On Text* to be displayed to a user when the switch is currently off, and offers an interaction to switch it on. Clamped to 150 characters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetTurnOnInteractionText<public>(Text:message):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetTurnOnInteractionText(text)` → `no error`
+- v44.00: `SetTurnOnInteractionText(text)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

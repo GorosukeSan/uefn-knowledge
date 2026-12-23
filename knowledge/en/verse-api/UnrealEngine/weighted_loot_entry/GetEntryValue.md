@@ -1,7 +1,7 @@
 # weighted_loot_entry.GetEntryValue
 
 > Summary: Instantiates and returns a set of entities when this entry is selected. Override per new entry type. Fails if no loot can be produced.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GetEntryValue<protected>(Context:loot_context)<transacts><decides>:[]entity
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetEntryValue of an entry that directly inherits weighted_loot_entry, and a pool that draws it twice` → `direct=n=1(a=0,b=1,other=0) viaPool=n=2(a=0,b=2,other=0)`
+- v44.00: `GetEntryValue of an entry that directly inherits weighted_loot_entry, and a pool that draws it twice` → `direct=n=1(a=0,b=1,other=0) viaPool=n=2(a=0,b=2,other=0)`
 
 ## Example
 ```verse

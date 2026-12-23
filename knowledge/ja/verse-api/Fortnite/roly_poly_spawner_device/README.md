@@ -1,7 +1,7 @@
 # roly_poly_spawner_device
 
 > 要約: ローリーポーリーをスポーンさせるデバイス。自動リスポーン、リスポーン遅延、無敵、最大体力、エネルギーなどを設定できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -127,6 +127,3 @@ roly_poly_spawner_device<public> := class<concrete><final>(creative_device_base,
 | [Dismiss](Dismiss.md) | Dismiss the active Roly Poly if present. If 'AutomaticRespawn' is true, a respawn timer for 'RespawnDelay' seconds will |
 | [Ride](Ride.md) | Attempt to set 'agent' as the spawned Roly Poly's rider. |
 | [GetActiveRolyPoly](GetActiveRolyPoly.md) |  |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

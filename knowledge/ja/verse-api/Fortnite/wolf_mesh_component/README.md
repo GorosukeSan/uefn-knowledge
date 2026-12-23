@@ -1,7 +1,7 @@
 # wolf_mesh_component
 
 > 要約: `mesh_component` を継承する `wolf_mesh_component`。実験的（`@experimental`）なクラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse

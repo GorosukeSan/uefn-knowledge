@@ -1,7 +1,7 @@
 # float.IsFinite
 
 > Summary: Returns `X` if `X` is finite. Fails if `X` is one of:` * `+Inf` * `-Inf` * `NaN`
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@
 - Extension function: call `X.IsFinite(...)` on a value of `float`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(1.5).IsFinite[] / NaN / infinity` → `1.500000 nan=fail inf=fail`
+- v44.00: `(1.5).IsFinite[] / NaN / infinity` → `1.500000 nan=fail inf=fail`
 
 ## Specification
 ```verse

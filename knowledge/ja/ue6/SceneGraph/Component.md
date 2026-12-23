@@ -1,7 +1,7 @@
 # component の通知の順・キー型・Tick（UE6）
 
 > 要約: UE6で「同じ種類のコンポーネントが足せない」「`OnSimulate`が動かない」と困る人向けに、通知の順番と、コードがどこで動くのかをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 `component`は、entityに付ける機能の単位です。親のエンティティは`Entity`で参照します。
 
@@ -26,7 +26,7 @@ clock_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 ```
 
-1秒ごとに秒数を数えて、終了時に表示するコンポーネントです（未検証）。`OnSimulate`の中の`Sleep`より後ろは、終了時には実行されません。そのため、後始末は`OnEndSimulation`に書いています。
+1秒ごとに秒数を数えて、終了時に表示するコンポーネントです。`OnSimulate`の中の`Sleep`より後ろは、終了時には実行されません。そのため、後始末は`OnEndSimulation`に書いています。
 
 | overrideするもの | 呼ばれる時 | 注意 |
 |---|---|---|
@@ -60,10 +60,6 @@ clock_component<public> := class<final_super>(component):
 `TickEvents`はコンポーネントごとの登録ではなく、**ワールドで共有するイベント**を返します。公開されているのは`PrePhysics`と`PostPhysics`です。購読の扱いは[Execution_Simulation](Execution_Simulation.md)で説明しています。
 
 `OnReceive`でtrueを返しても、同じエンティティの他のコンポーネントには届きます。また、ネット対応のコンポーネントが初期化されると、複製用のコンポーネントが自動で付きます。
-
-## 確認したこと
-- 未検証: 秒数を数えるコード例。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 

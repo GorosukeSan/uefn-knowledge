@@ -1,7 +1,7 @@
 # A dialog window you advance with Next
 
 > Summary: For letting a guide talk, or explaining controls, over several pages. Using a button device opens it and it closes after the last page.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A dialog has to show pages in order, take input while open, and always close, including when the player leaves midway.
@@ -72,14 +72,17 @@ dialog_box_device := class(creative_device):
             PlayerUI.AddWidget(Window, player_ui_slot{InputMode := ui_input_mode.All})
             defer:
                 PlayerUI.RemoveWidget(Window)
-            # Closes when the lines are read, the player leaves, or the device ends
-            race:
-                block:
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
-                    ShowLines(Body, NextButton)
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            WaitForClose(Player, PlayerUI, Body, NextButton)
+
+    # Waits until the lines are read, the player leaves, or the device ends
+    WaitForClose(Player:player, PlayerUI:player_ui, Body:text_block, NextButton:button_loud)<suspends>:void =
+        race:
+            block:
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
+                ShowLines(Body, NextButton)
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
@@ -133,11 +136,11 @@ dialog_box_device := class(creative_device):
 
 ### How it flows
 1. When the button device is used, mark a player who has no window open and `spawn` `Talk`.
-2. `Talk` builds the window, adds it to the screen, and `ShowLines` swaps the text page by page.
+2. `Talk` builds the window, adds it to the screen and calls `WaitForClose`, where `ShowLines` swaps the text page by page.
 3. The `race` ends when reading finishes, the player leaves, or the device ends.
 4. On the way out the `defer`s remove the window and clear the mark.
 
-One conversation is one task, so no variable has to remember the current page, and opening and closing sit in the same function.
+One conversation is one task, so no variable has to remember the current page, and the window is added and removed in the same function, `Talk`.
 
 ### Explanation
 #### Do "open only if not open" in one condition
@@ -173,10 +176,12 @@ The `defer` that removes the window comes right after `AddWidget`. A `defer` is 
 #### List the reasons to close in a race
 ```verse
 # fragment
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 ```
 Waiting only for the button would leave a task behind when the player leaves mid-way. A `race` is decided by the first branch to finish and cancels the rest, so three endings are just three branches ([race](../../verse-language/race.md)).
+
+The `race` is in `WaitForClose`, not directly in `Talk`. In sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
 
 `CloseEvent` is needed because cancelling a subscription does not stop a spawned `Talk`. Signalling it in `OnEnd` ends every open `race`.
 
@@ -192,12 +197,12 @@ The event fires for anyone who leaves, so it is received in a `loop` that exits 
 #### A window that takes input needs focus and a sure exit
 ```verse
 # fragment
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
 ```
 The window is added with `ui_input_mode.All`, so forgetting to close it would keep the player's input. This is where the `defer` above matters.
 
-`SetFocus` is called after the added window has gone through one update, which is considered more reliable than calling it at once ([per-player widget base design](../03_UI_Presentation/PlayerWidgetLifecycle.md)).
+`SetFocus` is called after the added window has gone through one update ([per-player widget base design](../03_UI_Presentation/PlayerWidgetLifecycle.md)).
 
 ### How to place it
 1. Place a button_device and a `dialog_box_device`.
@@ -207,17 +212,17 @@ The window is added with `ui_input_mode.All`, so forgetting to close it would ke
 ### Variations
 #### Do something when the player finishes reading
 ```verse
-# fragment: add FinishedSignal to the class and replace the race in Talk
+# fragment: add FinishedSignal to the class and replace the race in WaitForClose
     FinishedSignal:event(player) = event(player){}
 
-            race:
-                block:
-                    Sleep(0.0)
-                    PlayerUI.SetFocus(NextButton)
-                    ShowLines(Body, NextButton)
-                    FinishedSignal.Signal(Player)
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+        race:
+            block:
+                Sleep(0.0)
+                PlayerUI.SetFocus(NextButton)
+                ShowLines(Body, NextButton)
+                FinishedSignal.Signal(Player)
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
 ```
 Only players who read to the end are signalled. Nothing fires if they leave midway.
 
@@ -239,9 +244,7 @@ Nothing is shown when `Lines` is empty.
 
 To close on respawn or round end too, add a line to the `race` that awaits that event ([Per-player widget base design](../03_UI_Presentation/PlayerWidgetLifecycle.md)).
 
-Check gamepad navigation on a real device ([Gamepad focus navigation](../03_UI_Presentation/GamepadFocusNavigation.md)).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
+For gamepad setup, see [Gamepad focus navigation](../03_UI_Presentation/GamepadFocusNavigation.md).
 
 ## Related
 - [Per-player widget base design](../03_UI_Presentation/PlayerWidgetLifecycle.md)

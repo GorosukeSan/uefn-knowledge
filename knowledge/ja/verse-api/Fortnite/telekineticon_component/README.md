@@ -1,7 +1,7 @@
 # telekineticon_component
 
 > 要約: オブジェクトをつかんで操作するテレキネシスコンポーネント。つかむ（`GrabPropEvent`）、落とす（`DropPropEvent`）、保持が壊れる（`BreakHoldPropEvent`）のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Items`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
 
 ## 宣言
 ```verse

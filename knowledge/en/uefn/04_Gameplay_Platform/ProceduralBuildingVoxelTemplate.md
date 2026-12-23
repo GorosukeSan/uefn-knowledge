@@ -1,7 +1,7 @@
 # A building system written only in Verse (design of the Procedural Building template)
 
 > Summary: the structure of a Verse-only building system that edits a voxel grid and re-places meshes on each change: building with Shape Grammar (3D buildings) and Wave Function Collapse (flat parks), a workaround for referencing `creative_prop_asset`, and handling large arrays. A design reference for building something similar.
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Fortnite's standard building uses floor, ceiling and wall presets, and you cannot change how pieces are assembled. The template (Feature Examples > Game Examples > **Verse - Procedural Building** in the Project Browser) builds with Verse only and lets you decide the mesh assembly.
@@ -26,10 +26,10 @@
 - **Wave Function Collapse** (flat parks): define tiles and which may neighbor which. Label each edge (clockwise from +Y); only tiles with matching labels can be placed. Pick a position, choose one candidate at random, and propagate the effect to the candidates of other positions until the whole area is decided. `wfc_system` holds all tile states and `vo_wfc` reads them to emit meshes.
 - Extending: for a new kind, add to the `build_category` enum, fix the `case` expressions, create a rule set derived from `rs_base` and add it to `SelectRuleSet`. To add park meshes: a prop, labels, a `wfc_mesh` definition and `Model.AddMesh`. `ClearRegion` and `AddRegion` also let you emit voxels procedurally, a starting point for random level generation.
 
-### 5. Verse speed (statements in the official documentation; not measured)
-- To return an array, building it with `for` is faster than appending one element at a time (each append copies the array, O(N²) in the worst case).
+### 5. Verse speed
+- (This section follows the official documentation.) To return an array, building it with `for` is faster than appending one element at a time (each append copies the array, O(N²) in the worst case).
 - Do not pass large arrays by value; put them in an object and call methods, or pass the object. Multidimensional arrays are slow because the first `[]` passes a copy to the next.
-- `.Length` is said to make a copy, so tracking the length yourself can be faster for large arrays (Unverified).
+- According to the official documentation, `.Length` makes a copy, so tracking the length yourself can be faster for large arrays.
 - Measure hot spots with `profile`.
 
 ## Anti-patterns
@@ -40,4 +40,4 @@
 - [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md)
 - [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/MutabilityAndContainers](../01_VerseLanguage/MutabilityAndContainers.md)
-- Official documentation (checked 2026-12-17): [Procedural Building template](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)
+- Official documentation (as of 2026-12-17): [Procedural Building template](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)

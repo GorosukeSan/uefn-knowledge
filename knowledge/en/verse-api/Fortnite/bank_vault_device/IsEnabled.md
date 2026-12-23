@@ -1,7 +1,7 @@
 # bank_vault_device.IsEnabled
 
 > Summary: Succeeds if the device is enabled, fails if it's disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsEnabled[] as placed` → `true`
+- v44.00: `IsEnabled[] as placed` → `true`
 <!-- CHK:BEGIN -->
 
 ## Example

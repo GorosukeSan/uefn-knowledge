@@ -1,7 +1,7 @@
 # module (namespace)
 
 > Summary: `name := module:` groups definitions. A folder containing `.verse` files is also a module. A module is not a value, so it cannot be a variable or argument.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -27,9 +27,9 @@ Users either write `using { Name }` ([using](using.md)) or `Name.Definition` wit
 | Only the `(M:)F` qualifier | V3506 without using |
 
 - The folder holding `.verse` files names the module; files in one folder need no import.
-- A folder name starting with a digit gives V3005 (checked on v43.00).
+- A folder name starting with a digit gives V3005 (v43.00).
 - Two modules that `using` each other passed the type check, but the official documentation forbids circular imports. Do not assume UEFN accepts it.
-- v44.00 added a `UI` submodule to `/Verse.org/SceneGraph`, which makes your own `UI` folder ambiguous (V3588, checked in a v44.00 build).
+- v44.00 added a `UI` submodule to `/Verse.org/SceneGraph`, which makes your own `UI` folder ambiguous (V3588 in a v44.00 build).
 
 ## Samples
 (type-checked, v44.10)

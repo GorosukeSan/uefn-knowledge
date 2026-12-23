@@ -1,7 +1,7 @@
 # material_block
 
 > 要約: マテリアルを表示するウィジェット。画像・ティント・希望サイズの初期値を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # bank_vault_device
 
 > 要約: 手順を始めると弱点が順に出て、全部壊すと開く金庫の扉。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -114,5 +114,5 @@ bank_vault_device<public> := class<concrete><final>(creative_device_base, bank_v
 | [SetActiveWeakpointHealth](SetActiveWeakpointHealth.md) | Set active weakpoint's health. Setting it to `0.0` will destroy the weakpoint. Clamps to maximum of WeakpointMaxHealth. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの状態と設定値` → `enabled=true weakpoints=5 sequence=false thermite=true dps=25.000000 maxWeakHealth=750.000000`
+- v44.00: `置いたままの状態と設定値` → `enabled=true weakpoints=5 sequence=false thermite=true dps=25.000000 maxWeakHealth=750.000000`
 <!-- CHK:BEGIN -->

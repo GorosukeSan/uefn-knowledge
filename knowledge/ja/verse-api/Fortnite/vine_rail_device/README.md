@@ -1,7 +1,7 @@
 # vine_rail_device
 
 > 要約: グラインドレールのツタ版を作るカスタマイズ可能なデバイス。グラインド開始・終了のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,6 +39,3 @@ vine_rail_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device, preventing players from grinding on the vines. |
 | [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
 | [Show](Show.md) | Make this track visible. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

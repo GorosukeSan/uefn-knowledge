@@ -1,7 +1,7 @@
 # constructor
 
 > 要約: classを作るときに条件を確かめたい、作り方を関数にまとめたい、というときに使う`<constructor>`の書き方とエラーを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -65,9 +65,6 @@ MakeSeatTicketは、席番号が1以上のときだけチケットを作る関�
 ## よくある間違い
 
 つい普通の関数と同じように戻り値型を書いてしまうと、V3542になります。もう1つは`<decides>`のコンストラクタを丸かっこで呼んでしまうパターンで、こちらはV3511です。
-
-## 確認したこと
-- 片側だけ確認: 委譲の前に書いたフィールドが、委譲先の値で上書きされないこと。
 
 ## 関連
 [archetype](archetype.md) ／ [decides](decides.md) ／ [final](final.md) ／ [class](class.md) ／ [クラスの初期化](../uefn/01_VerseLanguage/ClassInitialization.md)

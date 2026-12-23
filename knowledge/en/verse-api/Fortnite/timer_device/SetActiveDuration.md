@@ -1,7 +1,7 @@
 # timer_device.SetActiveDuration
 
 > Summary: Sets the remaining time (in seconds) on the timer, if active, on `Agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ SetActiveDuration<public>(Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `SetMaxDuration(30) / SetActiveDuration(10) → Get` → `max=30.000000 active=10.000000 perAgent=false`
+- v43.12: `SetMaxDuration(30) / SetActiveDuration(10) → Get` → `max=30.000000 active=10.000000 perAgent=false`
 <!-- CHK:BEGIN -->
 
 ## Example

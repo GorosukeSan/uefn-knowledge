@@ -1,7 +1,7 @@
 # debug_draw.DrawCapsule
 
 > Summary: Draws a capsule at the named location, and using the provided draw parameters.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ DrawCapsule<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Ro
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DrawCapsule with height 200 and radius 40` → `no error`
+- v44.00: `DrawCapsule with height 200 and radius 40` → `no error`
 
 ## Example
 ```verse

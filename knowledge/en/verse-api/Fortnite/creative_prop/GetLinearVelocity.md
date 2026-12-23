@@ -1,7 +1,7 @@
 # creative_prop.GetLinearVelocity
 
 > Summary: Returns a ‘creative_prop’s linear velocity in meters/second.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetLinearVelocity<native><public>()<reads>:(/Verse.org/SpatialMath:)vector3
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `SetLinearVelocity(up 800) → GetLinearVelocity after 0.05 seconds and the height gained in 0.2 seconds` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000`
+- v44.00: `SetLinearVelocity(up 800) → GetLinearVelocity after 0.05 seconds and the height gained in 0.2 seconds` → `v=(L=0.000000,U=0.000000,F=0.000000) rose=0.000000`
 
 ## Example
 ```verse

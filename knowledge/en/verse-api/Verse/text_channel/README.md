@@ -1,7 +1,7 @@
 # text_channel
 
 > Summary: A `text_channel` defines a group of agents who can communicate via text chat. An agent can be a member of more than one `text_channel`. Text channels can accommodate 100 members of the channel's `Group`. Agents beyond this limit are not included in the chat. A chat participant in a `text_channel` may be restricted from text chat based on parental controls and/or user settings.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse

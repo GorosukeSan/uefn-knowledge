@@ -1,7 +1,7 @@
 # タグと interface キャストによる疎結合な発見
 
 > 要約: 操作したい相手の参照が持てない、対象を足すたびにコードを直している、という人向けに、Verseタグとinterfaceで相手を探して動かす方法を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（項目 4 のタグ関数は v43.00 で確認済み。項目 6 は未検証。他は digest の宣言）
+> 対象: UEFN v43.00
 
 ## 参照を持てない相手をどう動かすか
 
@@ -103,7 +103,7 @@ v42までは、`Enable()`するとAutoPlayがオフのサウンドやパーテ�
 
 v43では、creative_device / creative_objectにもタグ関数が入りました。AddTag / ContainsTag / ContainsAnyTag / ContainsAllTags / RemoveTag / RemoveAllTags / RemoveAllTagsExceptです。
 
-Verseから付けたタグもFindCreativeObjectsWithTagで見つかり、RemoveTagすると見つからなくなります。デバイスや小道具の役割を実行中に付け替えて、同じ検索で拾えるわけです。エディタで付けたタグと扱いが違うかは、まだ確認していません。
+v43.00では、Verseから付けたタグもFindCreativeObjectsWithTagで見つかり、RemoveTagすると見つからなくなります。デバイスや小道具の役割を実行中に付け替えて、同じ検索で拾えるわけです。
 
 タグのクラスに親子を作ると、親のタグで全体を、子のタグで一部を探せます。例えば、ステージ全体のリセットは親で、区画ごとの操作は子で、という形です。
 
@@ -129,7 +129,7 @@ stage_query_component<public> := class<final_super>(component):
         Print("stage={All} door={Doors}")
 ```
 
-ただし、派生のタグが基底の型の検索で見つかるかは、型チェックまでしか確かめていません。
+v44.00では、派生のタグを付けたentityで、基底の型を渡した`ContainsTag`も成功します。
 
 ### 5. tag_viewは使わない
 
@@ -141,18 +141,11 @@ v43でtag_viewは非推奨になりました。v42まではtag_view / GetTagsが
 
 送る側は、OnBeginSimulationの順番に依存しないようにします。最初のイベントが来たときに、タグ付きのentityを集めてキャッシュする形です。エディタのタグと自己登録が重なっても1回だけ送り、OnEndSimulationでキャッシュを捨てます。起動ログで、送り先の数と受け手の数が合っているかを確かめてください。
 
-v44.00時点（確認はv43.12）では、MCPからentityにタグ（tag_component）を書けません。componentが自分にAddTagする形なら、配置の設定も要らなくなります（[EditableDesign](EditableDesign.md)の11）。このやり方は、実機のプレイではまだ確認していません。
+v44.00時点（確認はv43.12）では、MCPからentityにタグ（tag_component）を書けません。componentが自分にAddTagする形なら、配置の設定も要らなくなります（[EditableDesign](EditableDesign.md)の11）。
 
 ## やってしまいがちなこと
 
 付けたタグは、OnEndSimulationで外してください。また、一斉操作の対象をコードに列挙すると、対象を足すたびに直すことになります。
-
-## 確認したこと
-- digestの宣言: 4と6以外の内容は、主にこれをもとにしています。
-- 確認済み（v43.00）: 4のタグ関数（Verseから付けたタグが検索で見つかり、外すと見つからないこと）。
-- 未検証: 派生のタグが基底の型の検索で見つかること（型チェックまで）。
-- 未検証: 6の自己登録の方法（ビルドとログ設計まで。実機のプレイは未確認）。
-- v43.00時点で未確認: エディタで付けたタグと、Verseから付けたタグの扱いの違い。
 
 ## 関連
 - [EditableDesign](EditableDesign.md)

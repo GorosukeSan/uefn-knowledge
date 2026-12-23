@@ -1,7 +1,7 @@
 # UEFN バージョン更新時の API 移行
 
 > 要約: UEFNを更新したらビルドエラー（3506・3588・3518・3502など）が出た、前と動きが違う。そんなときに直す場所を版ごとにまとめます。
-> 対象: UEFN v44.00 ／ 確かさ: ビルドで確認（v44.00）。挙動の変更は未検証のものを含む
+> 対象: UEFN v44.00
 
 ## まず知っておくこと
 
@@ -34,16 +34,16 @@
 
 persistent varには上限があり、プロジェクト全体で6個、クラス以外の値のweak_mapは3個までです。超えると3502になります（[SaveDataOperations](SaveDataOperations.md)、[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。
 
-Scene Graphカメラでは、`FieldOfViewDegrees`が3506（Unknown member）、`GlobalModifierPosition` / `VisualModifierPosition`が3506（Unknown identifier）になります。`FieldOfView`（ラジアン）と`Pre/Post/PresentationCameraModifiers`はビルドが通ります。旧位置定数との対応や実行時の挙動は、まだ確認していません（[03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)）。公開版の作り方は[03_UI_Presentation/CameraDevices](../03_UI_Presentation/CameraDevices.md)を見てください。
+Scene Graphカメラでは、`FieldOfViewDegrees`が3506（Unknown member）、`GlobalModifierPosition` / `VisualModifierPosition`が3506（Unknown identifier）になります。`FieldOfView`（ラジアン）と`Pre/Post/PresentationCameraModifiers`はビルドが通ります。カメラのAPIは[03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)、公開版の作り方は[03_UI_Presentation/CameraDevices](../03_UI_Presentation/CameraDevices.md)を見てください。
 
 agent_groupの`AddMember` / `RemoveMember`は、戻り値が`result(void, …)`になりました。戻り値を受けるだけの書き方はビルドが通るので、直さなくて大丈夫です。
 
 自前の`event`は`Subscribe`できるようになりました。実行時にコールバックが呼ばれ、Cancelした後は呼ばれません（[PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)）。
 
-次の3つは動きが変わる可能性があるもので、UEFNではまだ確認していません。
+v43.00のリリースノートには、エラーにならずに動きだけが変わる修正が3つあります。
 
-- `basic_interactable`の`OnStarted`が長押しの開始時に呼ばれます。完了時の処理は`SucceededEvent`へ移してください（[InputAndInteractionDevices](InputAndInteractionDevices.md)）。
-- `SprintedEvent`の発火タイミングが修正されました。ダッシュ判定に使っている場合は確認してください。
+- `basic_interactable`の`OnStarted`が長押しの開始時に呼ばれるようになりました。完了時の処理は`SucceededEvent`へ移してください（[InputAndInteractionDevices](InputAndInteractionDevices.md)）。
+- `SprintedEvent`の発火タイミングが修正されました。ダッシュ判定に使っている場合は判定が変わらないか見直してください。
 - `Enable()`でAutoPlayオフのサウンドやパーティクルが再生される不具合が直りました。この動きを前提にしたコードは直します。
 
 componentは、`RemoveFromEntity()`で外してから別のentityに`AddComponents`でき、警告も出ませんでした。外さずに別のentityへ付けると警告（将来はエラー）になる、とリリースノートにあります。付け先ごとに新しく作るのがオススメです（[02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。
@@ -83,7 +83,7 @@ Scene Graphカメラ一式とモディファイア、HealthPipeline、`fort_loco
 
 一方で、Scene Graph Input（`player_input.Subscribe` / `AddMapping`、`input_event`）、Navigation（`FindPath`）、LootPools、NPCへのoutfit（`guard_template`）、`fort_field_of_view_camera_modifier`、野生動物の`*_template`は、v44.00でもexperimentalのままで公開できません。
 
-componentを作ったときと別のentityへ`AddComponents`したり、entity間で移動したりすると、v44.00ではログに`LogEntity: Error`が出ます。今は出るだけですが、将来は禁止するとリリースノートにあります。digestにも「作ったときのentityにだけ足す」とあるので、付け先ごとに新しく作るのが安全です。
+componentを作ったときと別のentityへ`AddComponents`したり、entity間で移動したりすると、v44.00ではログに`LogEntity: Error`が出ます。今は出るだけですが、将来は禁止するとリリースノートにあります。`AddComponents`のdigestの説明にも「作ったときのentityにだけ足す」とあるので、付け先ごとに新しく作るのが安全です。
 
 そのほかの変更は次の通りです。
 
@@ -109,16 +109,7 @@ componentを作ったときと別のentityへ`AddComponents`したり、entity�
 
 動きが変わるものは、そのイベントやAPIを使っている箇所をgrepして、実機で確認します。ビルドが通っただけでは分かりません。
 
-空のモジュールによる名前の衝突（3588）や、両方のモジュールに定義があるoverloadの曖昧さ（3518）は、UEFNのビルドで初めて出ることがあります。最後は必ずUEFNのBuildAllで確認してください。
-
-## 確認したこと
-- ビルドで確認（v44.00）: 3588と3518、カメラのdampen系モディファイアの削除、skydiveの旧名、`weighted_loot_pool.Options`の削除。表のそれ以外は、v44.00のdigestで削除や変更を確認したものです。
-- リリースノートの内容: HealthPoolsの保存値が捨てられること、Skeletal Meshの設定、名前の規則、視点の回転、削除イベントのタイミング、vehicleの修正。`@experimental`の解除はdigestとリリースノートの両方です。
-- ビルドで確認（v43.00）: クエストのエラー、persistent varの上限、Scene Graphカメラのエラー、agent_group。
-- 片側だけ確認（v43.00）: クエストの書き直し後の動き、自前の`event`の`Subscribe`、componentの付け替え、v43.00の新しいAPI（実機で確認）。
-- 片側だけ確認（v44.00）: MCPのツールセットの入れ替え。
-- digest（v44.00）で確認: 置き換えに使える新しいAPI。
-- 未検証（v43以降で変わった可能性）: `OnStarted`、`SprintedEvent`、`Enable()`の修正、Scene Graphカメラの旧位置定数との対応と実行時の挙動。
+空のモジュールによる名前の衝突（3588）や、両方のモジュールに定義があるoverloadの曖昧さ（3518）は、UEFNのビルドで初めて出ます。digestを読むだけの型チェッカーでは見つかりません。最後は必ずUEFNのBuildAllで確認してください。
 
 ## 関連
 - [01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)

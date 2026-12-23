@@ -1,7 +1,7 @@
 # weighted_loot_entry_item.GetEntryValue
 
 > 要約: EntityType の entity を 1 つ作って返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ GetEntryValue<override>(Context:loot_context)<transacts><decides>:[]entity = ext
 - `@experimental`（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `EntityType := p36_loot_b / 既定の EntityType で GetEntryValue` → `direct=n=1(a=0,b=1,other=0) default=n=1(a=0,b=0,other=1)`
+- v44.00: `EntityType := p36_loot_b / 既定の EntityType で GetEntryValue` → `direct=n=1(a=0,b=1,other=0) default=n=1(a=0,b=0,other=1)`
 
 ## 例
 ```verse

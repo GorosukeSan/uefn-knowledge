@@ -1,7 +1,7 @@
 # widget.GetParentWidget
 
 > Summary: Returns the `widget`'s parent `widget`. Fails if no parent exists, such as if this `widget` is not in the `player_ui` or is itself the root `widget`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetParentWidget<native><public>()<transacts><decides>:widget
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetParentWidget before putting in a canvas / after / after removing` → `alone=none inCanvas=same afterRemove=none`
+- v44.00: `GetParentWidget before putting in a canvas / after / after removing` → `alone=none inCanvas=same afterRemove=none`
 
 ## Specification (declarations)
 - The return value is `widget` (the direct parent). It fails for a widget not added to the screen and for the root widget (digest; in the editor: none before being put in a canvas).

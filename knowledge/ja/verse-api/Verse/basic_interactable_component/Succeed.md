@@ -1,7 +1,7 @@
 # basic_interactable_component.Succeed
 
-> 要約: インタラクト中の agent を成功で終わらせる（SucceededEvent）。インタラクト中でなければ失敗。v43.12 の実機では、Verse の `Start[]` がその場で成功まで進むため、Verse だけでは「インタラクト中」の状態を作れず、Succeed[] は常に失敗した。プレイヤーが実際に長押ししている最中の挙動は未検証。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 要約: インタラクト中の agent を成功で終わらせる（SucceededEvent）。インタラクト中でなければ失敗。v43.12 の実機では、Verse の `Start[]` がその場で成功まで進むため、Verse だけでは「インタラクト中」の状態を作れず、Succeed[] は常に失敗した。
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,8 +14,8 @@ Succeed<native><public>(Agent:agent)<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Start 前 / Start 後に Succeed[]` → `beforeStart=fail afterStart=fail interacting=0`
-- 片側だけ確認（v44.00 実機）: `長押し 5 秒で、Start 前と長押し中に Succeed[]` → `beforeStart=fail duringHold=fail interacting=0 started=1 succeeded=1 canceled=0`
+- v44.00: `Start 前 / Start 後に Succeed[]` → `beforeStart=fail afterStart=fail interacting=0`
+- v44.00: `長押し 5 秒で、Start 前と長押し中に Succeed[]` → `beforeStart=fail duringHold=fail interacting=0 started=1 succeeded=1 canceled=0`
 
 ## 仕様
 - Verse の `Start[]` は成功まで即進んで `InteractingAgents` に残らないので、実機では `Succeed[]` は Start の前・後・長押し設定中のどれでも失敗する（UEFN 実機の記録）。

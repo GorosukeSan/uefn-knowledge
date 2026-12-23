@@ -1,7 +1,7 @@
 # float
 
 > Summary: float
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,10 +15,10 @@
 | [IsAlmostZero](IsAlmostZero.md) (extension) | Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Floor(-1.5), Round(±2.5), Int(-1.7), Floor(Inf), Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
-- Partially verified (v44.00, in the editor): `1/0, -1/0, 0/0, Inf, NaN = NaN, overflow, and the display of 1/3` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
-- Partially verified (v44.00, in the editor): `Boundary inputs: Round values in 0.5 steps (0.5 to 4.5, negative values), values around 2.5, and 5/2 and -7/2 made by calculation` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
-- Partially verified (v44.00, in the editor): `Compare with another function: Int with positive and negative values side by side with Floor / Ceil (if it truncates toward 0, it matches Ceil for negative values)` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
+- v44.00: `Floor(-1.5), Round(±2.5), Int(-1.7), Floor(Inf), Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
+- v44.00: `1/0, -1/0, 0/0, Inf, NaN = NaN, overflow, and the display of 1/3` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
+- v44.00: `Boundary inputs: Round values in 0.5 steps (0.5 to 4.5, negative values), values around 2.5, and 5/2 and -7/2 made by calculation` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
+- v44.00: `Compare with another function: Int with positive and negative values side by side with Floor / Ceil (if it truncates toward 0, it matches Ceil for negative values)` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
 
 ## Specification
 ### Value ranges and special values

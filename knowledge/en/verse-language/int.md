@@ -1,7 +1,7 @@
 # int
 
 > Summary: `int` is the integer type. Literals are limited to int64, but results do not wrap beyond it. Such values cause a runtime error when formatted or passed to some standard functions.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -19,7 +19,7 @@
 - `+ - *` stay exact beyond int64, including calculations that exceed it midway.
 - These fail with a runtime error outside int64 (`Value exceeds the range of a 64 bit integer.`): formatting, `Mod` / `Quotient` / `Clamp`. Even inside `if` it stops rather than fails.
 - As an array index a large value fails; it works as a map key.
-- Beyond about a million bits the process crashes (standalone runtime).
+- Beyond about a million bits the process crashes (in a Verse runtime outside UEFN).
 
 ### Operations
 - `+ - *`, unary `-`, `Abs` and comparisons work in `<computes>`, as do `ToString(int)` and `"{X}"`.
@@ -27,8 +27,8 @@
 - For division see [rational](rational.md), for mixing with float see [arithmetic](arithmetic.md).
 
 ## Observed behaviour
-- `Verified` (v44.00): int64 max + 1 does not wrap; formatting it stops the session with a runtime error, and so does passing it to `Mod`.
-- `Verified` (v44.10): `Mod[-7, 3]` = 2, `Quotient[-7, 3]` = -3, `Mod[1, 0]` fails.
+- v44.00: int64 max + 1 does not wrap; formatting it stops the session with a runtime error, and so does passing it to `Mod`.
+- v44.10: `Mod[-7, 3]` = 2, `Quotient[-7, 3]` = -3, `Mod[1, 0]` fails.
 
 ## Samples
 (type-checked, v44.10)

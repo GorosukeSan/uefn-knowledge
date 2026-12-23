@@ -1,7 +1,7 @@
 # InterpolationTypes (module-level functions and values)
 
 > Summary: InterpolationTypes (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes`
 
 ## Values
 | Name | Declaration | Description (digest) |

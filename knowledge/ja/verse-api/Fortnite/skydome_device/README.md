@@ -1,7 +1,7 @@
 # skydome_device
 
 > 要約: 空の見た目や太陽・雲・星などを制御するデバイス。非推奨。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -22,9 +22,6 @@ skydome_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - 非推奨。

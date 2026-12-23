@@ -1,7 +1,7 @@
 # transform
 
 > Summary: A combination of scale, rotation, and translation, applied in that order.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@
 ### Correspondence with `/Verse.org/SpatialMath`
 
 ## Notes
-- The transform of `/Verse.org` has been confirmed in the UEFN editor to have a Scale of (1, 1, 1) for `transform{}` (in [../../Verse/transform/README.md](../../Verse/transform/README.md)). The default of `transform{}` here is unverified.
+- The transform of `/Verse.org` has been confirmed in the UEFN editor to have a Scale of (1, 1, 1) for `transform{}` (in [../../Verse/transform/README.md](../../Verse/transform/README.md)).
 
 ## Example
 ```verse

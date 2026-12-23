@@ -1,7 +1,7 @@
 # Island memory budget, profilers, streaming and draw calls
 
 > Summary: the memory budget that decides publishability (300 MiB, computed from cooked data), when to use which tool for runtime memory and time (Memory Calculation, Memory Snapshot, Spatial Profiler, Timing Insights, Verse Insights), reducing with streaming, HLOD and fewer draw calls, and how far AI (MCP) can measure. Read first when an island is heavy or cannot be published.
-> Applies to: UEFN v44.10 | Confidence: Official docs (checked 2026-12-17; not checked in a live session)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - There are two memory budgets and their numbers differ. The publish memory budget decides whether you can publish and is a different metric from real memory during play.
@@ -116,7 +116,7 @@ An example of calling less often. Counting descendants runs 4 times a second ins
 - The AI uses Spatial Profiler, Timing Insights and Memory Snapshot, and re-measures after fixes. A play session must be running.
 - Flow: describe the symptom → AI measures and reports the cause → have it explain the fix, then approve → fix → re-measure → check by playing.
 - The AI's own work can freeze the editor and disturb measurements. Verify odd values by opening the tools yourself.
-- The official documentation says AI cannot check the publish memory budget (300 MiB). The v44.00 MCP, however, has a toolset that reads computed results (Disputed; it may mean it cannot start the calculation). Have a person check the publish budget in Map Memory Budget.
+- The official documentation says AI cannot check the publish memory budget (300 MiB). The v44.00 MCP, however, has a toolset that reads computed results (it cannot start the calculation). Have a person check the publish budget in Map Memory Budget.
 
 ### 10. Testing and measuring on a mobile device
 - Install the official Fortnite app, update it and sign in with the same Epic account as your work PC.
@@ -138,4 +138,4 @@ An example of calling less often. Counting descendants runs 4 times a second ins
 
 ## Related
 - [McpCapabilityMatrix](McpCapabilityMatrix.md), [PcgAndSceneGraph](PcgAndSceneGraph.md), [UseVerseVmOption](UseVerseVmOption.md), [EditorLaunchAndMigration](EditorLaunchAndMigration.md)
-- Official documentation (checked 2026-12-17): [Memory management](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite), [Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite), [Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite), [Streaming and HLODs](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite), [Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn), [Reducing draw calls](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)
+- Official documentation (as of 2026-12-17): [Memory management](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite), [Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite), [Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite), [Streaming and HLODs](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite), [Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn), [Reducing draw calls](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)

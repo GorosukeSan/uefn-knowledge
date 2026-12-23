@@ -1,7 +1,7 @@
 # scout_spire_device.Spawn
 
 > 要約: スパイアをスポーンして、表示とコリジョンを有効にする。すでにスポーン済みか破壊済みの場合は何もしない。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,9 +13,6 @@ Spawn<override>():void = external {}
 ## 性質（宣言から）
 - 基底の関数の上書き
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

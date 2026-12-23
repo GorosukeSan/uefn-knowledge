@@ -1,7 +1,7 @@
 # Weighted loot lottery
 
 > Summary: Use this when a button gives an item and some items should be common while others are rare.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 With only uniform random picks you would have to list the same granter many times to change the odds.
@@ -145,8 +145,6 @@ Keep the remaining candidates in a `var Pool` array. Make `PickEntry` loop with 
 - A granter with no item registered grants nothing. Register items unless you mean it as a miss.
 - Rapid presses draw once per press. Limit it with the button's own count or a cooldown.
 - A small-weight prize may never appear. A guarantee needs its own counting logic.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [GetRandomInt API](../../verse-api/Verse/Random/GetRandomInt.md)

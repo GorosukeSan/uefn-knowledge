@@ -1,7 +1,7 @@
 # gameplay_camera_device
 
 > 要約: 現在のカメラモードに基づいてカメラの視点と回転を更新するデバイスの基底クラス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -41,7 +41,7 @@ gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device
 - 視点は `fort_character.GetGlobalViewTransform()` で確かめた（プレイヤーの子孫の camera_component の数は、どのデバイスを足しても 1 のまま。デバイスのカメラは Scene Graph の camera_component として見えない）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `/CRD_CameraModes の 4 つのデバイスの Verse の型（キャスト）` → `first=first_person fixedPoint=fixed_point orbit=orbit persp=fixed_angle`
+- v44.00: `/CRD_CameraModes の 4 つのデバイスの Verse の型（キャスト）` → `first=first_person fixedPoint=fixed_point orbit=orbit persp=fixed_angle`
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

@@ -1,7 +1,7 @@
 # Marketplace.RestrictPaidRandomItems
 
 > 要約: そのプレイヤーに有料のランダムアイテムを出してはいけない（地域・年齢の規制）なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ RestrictPaidRandomItems<native><public>(Player:player)<decides><reads>:void
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーで RestrictPaidRandomItems / RestrictDirectPromptsToPurchase` → `random=allowed prompts=allowed`
+- v44.00: `プレイヤーで RestrictPaidRandomItems / RestrictDirectPromptsToPurchase` → `random=allowed prompts=allowed`
 
 ## 例
 ```verse

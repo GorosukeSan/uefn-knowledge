@@ -1,7 +1,7 @@
 # fort_character.ReleaseFromStasis
 
 > Summary: Release this `fort_character` from stasis.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ ReleaseFromStasis<public>()<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `PutInStasis → SetLinearVelocity(up 1500) → rise after 0.3 seconds → Release → again` → `inStasisRose=0.000000 releasedRose=0.000000`
+- v44.00: `PutInStasis → SetLinearVelocity(up 1500) → rise after 0.3 seconds → Release → again` → `inStasisRose=0.000000 releasedRose=0.000000`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `PutInStasis in the air → 0.5 s → ReleaseFromStasis → 0.5 s` → fall 0cm → 305cm
+- v44.00: `PutInStasis in the air → 0.5 s → ReleaseFromStasis → 0.5 s` → fall 0cm → 305cm
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # basic_quest.OnComplete
 
 > 要約: このクエストが完了したときに呼ばれる。`succeed_objective_reason` の場合にだけ `Rewards` を付与する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnComplete<override><native><native_callable>(Reason:(/Verse.org:)Progression.co
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Join した後で progress を 3（目標）にする → 自動で完了し reward が配られるか` → `granted=1 calls=1 log=[activate,join,complete(succeed)]`
+- v44.00: `Join した後で progress を 3（目標）にする → 自動で完了し reward が配られるか` → `granted=1 calls=1 log=[activate,join,complete(succeed)]`
 
 ## 例
 ```verse

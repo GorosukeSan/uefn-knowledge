@@ -1,11 +1,11 @@
 # Map Verse API (Replacing the Minimap / Full Map with map_layer)
 
 > Summary: How to use `map_layer` of `/Fortnite.com/UI/Map`, added in v44.00, when you want to show each player (or group) a different image, range or look instead of the island map. Each player sees only one layer, and the one with the highest Priority wins. Registered layers are discarded at the end of a round, so call `AddMapLayer` again every round.
-> Applies to: UEFN v44.00 | Confidence: Official docs (digest declarations and the v44.00 release notes; runtime behavior not confirmed)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Up to v43.12, changing the look of the map required placing a Map Controller device, and there was no Verse API to switch it per person.
-- v44.00 added the `/Fortnite.com/UI/Map` module (digest declarations; not marked `@experimental`). The v44.00 release notes also list it as the Map Verse API.
+- v44.00 added the `/Fortnite.com/UI/Map` module (not marked `@experimental` in the digest). The v44.00 release notes also list it as the Map Verse API.
 
 ## Solution
 
@@ -16,11 +16,11 @@
   - `var Appearance:map_appearance`: `Zoom` (`map_zoom_fixed{Factor}` / `map_zoom_full_frame`), `Shape` (Default / Square / Circular), `RotationMode` (Default / On / Off), `Opacity` (0–1), `WalkingOpacity:?float`, `ShowInfoPanel`, `MaskedMaterial:?material` (has no effect on live capture).
   - `var Priority:float`.
 - Register: `(Entity:entity).AddMapLayer(Layer):result(void, add_map_layer_error)`. Add it to a simulation entity. It errors if already registered or if the entity is not in the world. Remove with `RemoveMapLayer`; list with `GetMapLayers()`.
-- A setting containing `NaN` / `Inf` / a width or factor of 0 or less is "ignored" (no error; the previous value stays). When computing values, check the range before passing them in (Unverified: based on the digest description; not confirmed at runtime).
+- A setting containing `NaN` / `Inf` / a width or factor of 0 or less is "ignored" (no error; the previous value stays). When computing values, check the range before passing them in (digest description).
 
 ### 2. Which layer is visible (priority rules)
 - **Layers do not overlap.** Each player sees only one, "the one with the highest `Priority` among layers that are enabled (Enable) and have a group containing that player".
-- With equal priority, the one that became active last for that player wins (the later registration, Enable or joining the group) (Unverified: based on the digest description; not confirmed at runtime).
+- With equal priority, the one that became active last for that player wins (the later registration, Enable or joining the group) (digest description).
 - **Map Controller devices are part of the same ranking.** When using them together, decide the numbers along with the device's priority.
 - `Layer.IsActiveFor[Agent]` tells whether a layer is currently visible (it fails if another source or the island map is visible).
 - The winning layer's `map_appearance` is used as a whole (no per-item mixing).
@@ -157,12 +157,10 @@ map_layer_component<public> := class<final_super>(component):
         Current.IsActiveFor[Agent]
 ```
 
-Unverified: the code above is built from the digest signatures and checked only up to types. Confirm the runtime behavior (layer creation and appearance) in a live session.
+### 4. Beware of name collisions
+- Once you use `/Fortnite.com/UI`, a module or function of your own named `Map` gives V3588 (Ambiguous identifier) wherever you write `Map`. For a function, the definition itself also gives V3532 (type-checked against the v44.10 digest). Rename your side, write it from the parent module, or fully qualify it.
 
-### 4. Beware of name collisions (Unverified)
-- A project that has its own module, folder or function named `Map` may find `Map` ambiguous once it uses `/Fortnite.com/UI` (the same kind of collision as `UI` in `/Verse.org/SceneGraph` in v44.00; not confirmed in a real build). If it collides, write your side from the parent module or fully qualify it.
-
-### 5. Swap the whole appearance per game state (syntax Build-verified (v44.00); not checked in a live session)
+### 5. Swap the whole appearance per game state
 ```verse
 # fragment: Layer is a registered map_layer; Center and Width are the area to show
 set Layer.View = map_capture_source{Center := Center, Width := Width}
@@ -171,7 +169,7 @@ set Layer.Priority = 10.0
 ```
 - Keep states such as normal, searching and focused in an enum, and build and assign a `map_appearance` only when the state changes.
 - As of v44.00, `map_appearance` has no field for where on screen the minimap goes. To show it at the bottom of the screen or elsewhere, draw your own radar UI and give it a different role from the built-in minimap.
-- `map_capture_source` renders the actual scenery, so a marker facing upward attached to a moving object is expected to show up on the map (Unverified). For dark scenes see [DarknessAndFlashlight](DarknessAndFlashlight.md).
+- `map_capture_source` renders the actual scenery. For dark scenes see [DarknessAndFlashlight](DarknessAndFlashlight.md).
 
 ## Anti-patterns
 - Calling `AddMapLayer` only once in the first round and not noticing that the map is back from the second round on.

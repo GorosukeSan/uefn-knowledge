@@ -1,7 +1,7 @@
 # SpatialMath.prefix'-'
 
 > Summary: Makes a `vector3` by inverting the signs of `Operand`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -30,8 +30,8 @@
 | `/` | vector3 | vector3 | Component-wise quotient | `<computes>` |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `-(1,2,3) and -(0,0,0)` → `neg=(L=-1.000000,U=-2.000000,F=-3.000000) negZero=(L=0.000000,U=0.000000,F=0.000000)`
-- Verified (v44.00, in the editor; agrees with hand calculations such as the formula D - 2(D·N)N): `Compare ReflectVector with D - 2(D·N)N. Angle and vector of the identity rotation; -V and 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
+- v44.00: `-(1,2,3) and -(0,0,0)` → `neg=(L=-1.000000,U=-2.000000,F=-3.000000) negZero=(L=0.000000,U=0.000000,F=0.000000)`
+- v44.00: `Compare ReflectVector with D - 2(D·N)N. Angle and vector of the identity rotation; -V and 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
 
 ## Notes
 - It only reverses the direction; the length does not change.

@@ -1,7 +1,7 @@
 # entitlement_quest_reward.OnGrant
 
 > 要約: 所有者がプレイヤーエージェントでないメンバーシップをスキップして、報酬を付与する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse

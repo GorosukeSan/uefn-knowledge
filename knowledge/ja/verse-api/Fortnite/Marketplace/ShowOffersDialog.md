@@ -1,7 +1,7 @@
 # Marketplace.ShowOffersDialog
 
 > 要約: `Player`に`Offers`のオファー一覧ダイアログを表示する。`?Title`でタイトルを指定できる。完了まで待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 宣言
 ```verse

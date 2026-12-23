@@ -1,7 +1,7 @@
 # Colors (module-level functions and values)
 
 > Summary: Colors (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Functions
 | Function | Description (digest) |

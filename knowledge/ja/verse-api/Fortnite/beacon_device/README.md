@@ -1,7 +1,7 @@
 # beacon_device
 
 > 要約: ワールド内の視覚効果や HUD マーカーを指定位置に表示するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -31,6 +31,3 @@ beacon_device<public> := class<concrete><final>(creative_device_base):
 | [AddToShowList](AddToShowList.md) | Adds the specified `agent` to a list of `agent`s that the Beacon will be shown to. This list of `agent`s is maintained s |
 | [RemoveFromShowList](RemoveFromShowList.md) | Removes the specified `agent` from the show list. The `agent` will still see the Beacon if they meet the Team Visibility |
 | [RemoveAllFromShowList](RemoveAllFromShowList.md) | Removes all `agent`s from the show list. `Agent`s will still see the Beacon if they meet the Team Visibility check. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # cosmetic_category
 
 > Summary: A slot in a cosmetic loadout. Categories are unique, named, module-level instances compared by identity.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Characters/Cosmetics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## Declaration
 ```verse
@@ -22,6 +22,3 @@ cosmetic_category<native><public> := class<unique><final><allocates>:
 | --- | --- | --- |
 | `Name` | `Name<public>:message` | The display name of this category. |
 | `Description` | `Description<public>:message` | The full description of this category. |
-
-## Behavior in the editor
-(Unverified)

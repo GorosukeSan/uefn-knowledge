@@ -1,7 +1,7 @@
 # prop_manipulator_device
 
 > Summary: Used to manipulate the properties of one or more props in a specified area (e.g. Visibility/Destructibility).
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -71,6 +71,3 @@ prop_manipulator_device<public> := class<concrete><final>(creative_device_base):
 | [RestoreHealth](RestoreHealth.md) | Restores health of all props affected by this device. |
 | [SetResourceOverridesActive](SetResourceOverridesActive.md) | Sets the *Override Resource* option to *Yes*. |
 | [DisableResourceNodeOverrides](DisableResourceNodeOverrides.md) | Sets the *Override Resource* option to *No*. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # timer.GetSeconds
 
 > Summary: Returns the current position of the timer. If the timer is stopped or has never played, the value is `StartSeconds`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@ GetSeconds<override><final>()<reads>:float = external {}
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Play with PlayRate 2 and StartSeconds 10 → right after and after 0.3 seconds` → `rate2 start10: atPlay=10.000000 after0.3s=10.600000`
-- Partially verified (v44.00, in the editor): `0.3 seconds with PlayRate -1 and StartSeconds 1` → `rateMinus1 start1 after0.3s=0.699000`
+- v44.00: `Play with PlayRate 2 and StartSeconds 10 → right after and after 0.3 seconds` → `rate2 start10: atPlay=10.000000 after0.3s=10.600000`
+- v44.00: `0.3 seconds with PlayRate -1 and StartSeconds 1` → `rateMinus1 start1 after0.3s=0.699000`
 
 ## Example
 ```verse

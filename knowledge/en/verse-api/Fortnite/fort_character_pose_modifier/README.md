@@ -1,7 +1,7 @@
 # fort_character_pose_modifier
 
 > Summary: Owner poses let an item affect their owner's default animation stance. For example, to make a character hold an item like a torch, or a 2-handed weapon.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse

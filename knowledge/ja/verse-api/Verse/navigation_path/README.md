@@ -1,7 +1,7 @@
 # navigation_path
 
 > 要約: The path one `FindPath` call found. Its segments never change; each call returns a new instance.
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Navigation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言
 ```verse
@@ -44,9 +44,6 @@ navigation_path<public> := class<epic_internal>:
 | 関数 | digest の説明 |
 | --- | --- |
 | [IsStale](IsStale.md) | Succeeds if the world along this path changed after the path was found, so the path may be out of date and a new `FindPa |
-
-## 実機での挙動
-（未検証）
 
 ## 仕様
 - UEFN 実機の記録: 出発と行き先が同じ点のとき、`segs=1 reach=true stale=f` で、線分の始点と終点は同じ座標だった。

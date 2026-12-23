@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationFromYawPitchRollDegrees
 
 > 要約: Degrees version of `MakeRotationFromYawPitchRollRadians`
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -20,8 +20,8 @@ MakeRotationFromYawPitchRollDegrees<native><public>(YawAngle:float, PitchAngle:f
 - 読み戻しは [GetYawPitchRollDegrees](../rotation/GetYawPitchRollDegrees.md)。Pitch ±90 付近の扱いはそちら。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Yaw 90 で Forward と Left を回す（どちら向きか）` → `fwd*rot={Forward = 0.000000, Left = -1.000000, Up = 0.000000} left*rot={Forward = 1.000000, Left = 0.000000, Up = 0.000000}`
-- 確認済み（v44.00 実機、三角関数で手計算したベクトルとの一致）: `度 / ラジアン版・YPR / Euler 版で作った回転を、三角関数で手計算したベクトルと比べる` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Yaw 90 で Forward と Left を回す（どちら向きか）` → `fwd*rot={Forward = 0.000000, Left = -1.000000, Up = 0.000000} left*rot={Forward = 1.000000, Left = 0.000000, Up = 0.000000}`
+- v44.00: `度 / ラジアン版・YPR / Euler 版で作った回転を、三角関数で手計算したベクトルと比べる` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## 注意点
 - Yaw の正の向きは右回り（上から見て時計回り）。`MakeRotationDegrees(Up, 角度)` や Euler の Up とは逆。

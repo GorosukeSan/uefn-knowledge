@@ -1,12 +1,12 @@
 # Safety principles for migration, deletion and rollback
 
 > Summary: Principles for keeping features from being lost and keeping things revertible when you move, delete or temporarily remove a feature. Use them when asked to refactor or remove something.
-> Applies to: UEFN v43.00 (sections 5, 6, 8 and 11 rest on v43.10-v43.12, section 12: v44.10) | Confidence: Partially verified (some parts checked in the editor on v43.10-v43.12)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
-- The old call was deleted and placing the replacement component was left as human work, so the feature itself (restoring spawns when a round switches) was lost until the placement happened.
-- The code was implemented but there was no entity in the level, so nothing happened (the component that receives the event was not placed either).
-- A test actor referenced by a trigger was deleted and had to be brought back with Ctrl+Z.
+- If you delete the old call and leave placing the replacement component as human work, the feature does not run until the placement happens.
+- Even when the code is implemented, nothing happens if there is no entity in the level (the same goes for the component that receives the event).
+- An actor referenced by a trigger or similar can be deleted without anyone noticing.
 
 ## Solution
 
@@ -44,11 +44,12 @@ targets_component<public> := class<final_super>(component):
 - In a project that is not under version control, do not delete files without a backup.
 - For a rollback request, record how far you interpreted the scope of the rollback, and ask if the scope is ambiguous.
 
-### 5. When judging "unused", count nested Verse instances too (Partially verified (v43.10 editor))
-- Components were judged unused by looking only at "components attached to an entity" and deleted; the Verse classes that had been placed as elements of an array field of an input component disappeared, causing reference errors in the level (recovered by restoring the files).
+### 5. When judging "unused", count nested Verse instances too
+- Do not judge something unused by counting only "components attached to an entity". Verse classes placed as elements of a component's array field are not found that way. On v43.10, deleting them caused reference errors in the level (restoring the files fixes it).
 - Count the classes of all objects with editor Python ([UefnPythonBasics](UefnPythonBasics.md)) and compare before and after the deletion. You are done when the number of placed Verse classes dropped only by the intended amount and there are 0 missing components.
 
-### 6. Procedure to replace a component that holds values with a different class (Partially verified (v43.10 editor))
+### 6. Procedure to replace a component that holds values with a different class
+This is the procedure used in the v43.10 editor.
 1. Read all the values of every placement in the level and prefabs through MCP first (losing them breaks the placement).
 2. Add the new class and build (the base is still in a placeable state).
 3. Check version-control locks per entity package (even if the level itself is checked out by someone else, the entity package is separate).
@@ -63,10 +64,10 @@ targets_component<public> := class<final_super>(component):
 - Before rolling back, confirm by comparing all .verse files that 0 files changed outside the set. For production, make a separate version in which only the fixes that are needed are applied to the original code.
 - Before check-in, point out whether the combination of the changes that remain for verification and the changes that get rolled back could break production (example: Verse is reverted but the level setting stays).
 
-### 8. Order for moving a device's event connections (bindings) to Verse (Partially verified (v43.12))
-- The order is "list → decide where to move → user confirmation → write Verse → build → remove the connections". First all connections were grouped by sender, and placement was decided by referring to existing components of the same kind. Remove them only after the build passes.
-- Also check the settings of each moved device (trigger limits, team conditions, enabled at start, HUD target). Misses such as "show per area" and "show during the game" were found later. For connections that were only removed because there was no place to move them, leave a record that the intent was confirmed.
-- Dead connections whose sender does not exist or whose event name is `None` cannot be removed with `RemoveEventBinding` (item 4 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)).
+### 8. Order for moving a device's event connections (bindings) to Verse
+- The order is "list → decide where to move → user confirmation → write Verse → build → remove the connections". First group all connections by sender, and decide the placement by referring to existing components of the same kind. Remove them only after the build passes.
+- Also check the settings of each moved device (trigger limits, team conditions, enabled at start, HUD target). Settings such as "show per area" and "show during the game" are easy to miss. For connections that were only removed because there was no place to move them, leave a record that the intent was confirmed.
+- Dead connections whose sender does not exist or whose event name is `None` cannot be removed with `RemoveEventBinding` on v43.12 (item 4 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)).
 
 ### 9. When the same value or definition exists in two places
 - Check first which one is used, and do not fix only one side and end up with "it has no effect" (item 4 of [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)).
@@ -75,14 +76,14 @@ targets_component<public> := class<final_super>(component):
 - The procedure for removing experimental or deprecated APIs (keep the class and `@editable`, back up assets outside Content) is [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md).
 - The inventory before removing unused settings or features is [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md).
 
-### 11. How to verify a mass deletion (debug features, unused mechanisms) (Partially verified (v43.10 editor and build))
+### 11. How to verify a mass deletion (debug features, unused mechanisms)
 - **Do not decide "for testing" by name.** A component with Test in its name can still be essential in production. If it is deleted by a bulk instruction such as "delete all debug features", the level-side entity settings (enabled, start number, device connections) also have to be rebuilt. Before deleting, take a backup (section 4) and cross-check past work records (does it affect production?) and the actual values in the level.
-- **Look for what references a mechanism in the level by external package name, not by actor name.** Entities referenced devices by the file name (leaf name) under `__ExternalActors__`. Scan the level and all `.uasset` files to build a table of referrers, and judge the Verse side by tag usage. Sequences hold their bind targets as `*_UAID_*` names, so grepping the `.uasset` files for the deleted device name shows broken references. Checking the reverse direction too (the sequence references it but the level does not have it) lets you say the deletion was not the cause. Even with many candidates, examine all of them, confirm with the user, and delete only the ones that are certain.
+- **Look for what references a mechanism in the level by external package name, not by actor name.** On v43.10, entities reference devices by the file name (leaf name) under `__ExternalActors__`. Scan the level and all `.uasset` files to build a table of referrers, and judge the Verse side by tag usage. Sequences hold their bind targets as `*_UAID_*` names, so grepping the `.uasset` files for the deleted device name shows broken references. Checking the reverse direction too (the sequence references it but the level does not have it) lets you say the deletion was not the cause. Even with many candidates, examine all of them, confirm with the user, and delete only the ones that are certain.
 - **Delete tagged devices in the order device → save → tag definition.** After saving, confirm that the external actor file on disk is gone before deleting the tag definition (if the tag is deleted first, a broken tag remains on the device).
-- **After deleting, follow "newly orphaned things" by diff.** Functions, `using` lines and comments that only leave a definition behind appear in a chain, so use a script that compares the list of "definitions called from nowhere" between the backup and now, and look only at what is newly added. Public entry points that were called only from MCP (documentation errors were also found, such as a "confirmation screen" in the README that does not exist) are made private / internal or deleted.
+- **After deleting, follow "newly orphaned things" by diff.** Functions, `using` lines and comments that only leave a definition behind appear in a chain, so use a script that compares the list of "definitions called from nowhere" between the backup and now, and look only at what is newly added. Make public entry points that were called only from MCP private / internal, or delete them. Also check that the README and other documents do not describe screens or features that no longer exist.
 
-### 12. Do not delete and restore a Verse folder while UEFN is open (Build-verified (v44.10))
-- If you delete a whole folder and copy it back while the editor is open, the folder's module drops out of the build even though the files are identical, and other files report hundreds of "Unknown identifier `<folder name>`". Updating file timestamps (touch) does not bring it back.
+### 12. Do not delete and restore a Verse folder while UEFN is open
+- On v44.10, if you delete a whole folder and copy it back while the editor is open, the folder's module drops out of the build even though the files are identical, and other files that use the folder report "Unknown identifier `<folder name>`". Updating file timestamps (touch) does not bring it back.
 - Fix: with the Move of MCP's Verse source editing, move the folder to another name and back to the original name, then BuildAll.
 - When handing work to an AI, always write "do not delete or recreate folders; restore file by file" in the instructions (a worker running in parallel can restore a folder from a backup and cause this). Related: section 8 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md).
 

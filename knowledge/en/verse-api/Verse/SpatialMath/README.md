@@ -1,7 +1,7 @@
 # SpatialMath (module-level functions and values)
 
 > Summary: SpatialMath (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Functions
 | Function | Description (digest) |

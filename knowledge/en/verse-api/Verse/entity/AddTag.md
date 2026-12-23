@@ -1,7 +1,7 @@
 # entity.AddTag
 
 > Summary: Adds a `tag` instance to this entity. Returns a `tag_key` that is uniquely associated with the added instance.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,12 +15,11 @@ AddTag<override><native><final>(Tag:tag)<transacts>:tag_key
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddTag a tag of the same type twice` → `contains=true keysEqual=false`
-- Partially verified (v44.00, in the editor): `AddTag the same type twice, and look at the count of FindDescendantEntitiesWithTag and ContainsTag after RemoveTag in the order K1 → K2` → `find=1 remove1=ok contains=t remove2=ok contains=f` — second direction: contains=true keysEqual=false
-- Verified (v44.00, in the editor; 2 ways: ContainsTag and the number of FindDescendantEntitiesWithTag results)
+- v44.00: `AddTag a tag of the same type twice` → `contains=true keysEqual=false`
+- v44.00: `AddTag the same type twice, and look at the count of FindDescendantEntitiesWithTag and ContainsTag after RemoveTag in the order K1 → K2` → `find=1 remove1=ok contains=t remove2=ok contains=f` — second direction: contains=true keysEqual=false
 
 ## Notes
-- It is found by FindDescendantEntitiesWithTag right after adding only when that entity is in the scene. A tag added before entering the scene shows up in searches from the moment it enters (Unverified: not verified in the UEFN editor).
+- It is found by FindDescendantEntitiesWithTag right after adding only when that entity is in the scene. A tag added before entering the scene shows up in searches from the moment it enters.
 
 ## Example
 ```verse

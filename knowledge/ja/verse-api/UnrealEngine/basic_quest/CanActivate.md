@@ -1,7 +1,7 @@
 # basic_quest.CanActivate
 
 > 要約: このクエストを有効化できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanActivate` のエラーを連結して返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanActivate<override><native><native_callable>()<reads>:result(void, [](/Verse.o
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate の前と後の CanActivate` → `before=ok afterActivate=ok`
+- v44.00: `Activate の前と後の CanActivate` → `before=ok afterActivate=ok`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # deproject_results
 
 > Summary: Holds the world-space ray produced by deprojecting a viewport coordinate.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse

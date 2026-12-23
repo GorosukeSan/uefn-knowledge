@@ -1,7 +1,7 @@
 # fort_template_ability
 
 > 要約: `fort_template_ability_effect` を使うテンプレートのアビリティ。`ActiveEffects` と `SpecHandle` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse
@@ -46,4 +46,4 @@ fort_template_ability<native><public> := class(ability(ability_context, fort_tem
 | [OnRep_SpecHandle](OnRep_SpecHandle.md) |  |
 
 ## 実機での挙動
-- Verse だけで素材を渡し、キャラクターの部位に出せる。`EndTime := Inf` はすぐ終わる（確認済み（v44.10 実機））。→ AbilityParticles
+- Verse だけで素材を渡し、キャラクターの部位に出せる。`EndTime := Inf` はすぐ終わる（v44.10）。→ AbilityParticles

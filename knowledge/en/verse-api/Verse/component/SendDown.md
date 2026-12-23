@@ -1,7 +1,7 @@
 # component.SendDown
 
 > Summary: Send a scene event to this component, invoking OnReceive.  Returns true if any participant consumed the event.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ SendDown<native><native_callable><final><public>(SceneEvent:scene_event):logic
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SendDown from another component (probe_component2)` → `ret=false sameEntity=0 child=0`
-- Partially verified (v44.00, in the editor): `Compare component.SendDown with entity.SendDown (receive counts of itself and children, return value when consumed)` → `component ret=0 recv=10 | entity ret=0 recv=21 | consume ret=1 recv=31`
+- v44.00: `SendDown from another component (probe_component2)` → `ret=false sameEntity=0 child=0`
+- v44.00: `Compare component.SendDown with entity.SendDown (receive counts of itself and children, return value when consumed)` → `component ret=0 recv=10 | entity ret=0 recv=21 | consume ret=1 recv=31`
 
 ## Example
 ```verse

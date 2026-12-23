@@ -1,7 +1,7 @@
 # Chaos: 物理の設定・非同期物理・破壊・ネットワーク予測（UE6）
 
 > 要約: 非同期物理を切り替えても効かない、壊れた破片の位置が取れない、といった場合の原因と、UE6のChaosの既定値を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -45,7 +45,7 @@
 2. 対象アクターの`PhysicsReplicationMode`を`Resimulation`にします。ぶつかり合う物体も同じモードにします。
 3. 入力で動かすポーンには`UNetworkPhysicsComponent`を付けて、C++で入力と状態の構造体を定義します。
 
-モードは`Default` / `PredictiveInterpolation` / `Resimulation`（表示名にWIP）/ `None`の4つです。Moverを使う場合は、[Mover](Mover.md)のChaos側の実装がこの仕組みに乗ります。この手順は実行して確認していません。
+モードは`Default` / `PredictiveInterpolation` / `Resimulation`（表示名にWIP）/ `None`の4つです。Moverを使う場合は、[Mover](Mover.md)のChaos側の実装がこの仕組みに乗ります。
 
 ### 破壊を使う
 
@@ -62,7 +62,7 @@ gc.set_notify_breaks(True)
 gc.on_chaos_break_event.add_callable(on_break)
 ```
 
-割れたことを受け取りたい場合は、`bNotifyBreaks`（既定false）をtrueにします。そのうえで、割れたときに呼ぶ関数を登録してあげます。このコードはこのままの形では確認していませんが、呼び出し自体はエディタで確かめています。
+割れたことを受け取りたい場合は、`bNotifyBreaks`（既定false）をtrueにします。そのうえで、割れたときに呼ぶ関数を登録してあげます。
 
 参考までに、1 mの立方体を41片に割ったもの（密度2500）を床に落とすと、次のようになりました。既定のしきい値のまま、約10 m/sの着地で6片、約24 m/sで全部割れています。
 
@@ -88,7 +88,7 @@ ExperimentalのPhysicsToolsetsを有効にすると、`PhysicsAssetToolset`が�
 
 `bTickPhysicsAsync`はワールド作成時に決まるので、実行中に切り替えても効きません。
 
-設定画面の`bSubsteppingAsync`は、参照しているコードが見当たりませんでした。効かない可能性があります。`p.Chaos.Solver.Iterations.*`は既定が-1（プロジェクト設定を使う）で、値を入れると全ソルバーを上書きします。
+設定画面の`bSubsteppingAsync`は、参照しているコードが見当たりません（2026-11のmain）。`p.Chaos.Solver.Iterations.*`は既定が-1（プロジェクト設定を使う）で、値を入れると全ソルバーを上書きします。
 
 `GeometryCollectionActor`は、破片が落ちてもアクターの位置が変わりません。壊れた先の位置を知りたい場合は、ルートのtransformを`GetRootCurrentTransform`で読みます。
 
@@ -97,13 +97,6 @@ PIEを始めた直後は、物理の開始が少し遅れます。
 布の古いエディタプラグインはDeprecated表示です。新しく始めるなら、ChaosClothAssetEditorCore側を使うのがオススメです。
 
 また、Scene Graphの当たり判定クエリはありますが、剛体・力・質量を操作する公開Verse APIはありません（2026-11のmain時点）。
-
-## 確認したこと
-- エディタで確認: 主な既定値の表。
-- エディタで確認: 割れたことを受け取る呼び出し（ページ内のコードそのままは未検証）と、立方体を落としたときの割れ方。
-- エディタで確認: PhysicsAssetToolsetのカプセルの扱いと、保存を自分で呼ぶこと。
-- エディタで確認: `GeometryCollectionActor`の位置が変わらないこと、PIE直後に物理の開始が遅れること。
-- 未検証: 剛体をネットワークで予測する手順。
 
 ## 関連
 

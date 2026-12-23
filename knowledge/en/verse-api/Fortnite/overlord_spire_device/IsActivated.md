@@ -1,7 +1,7 @@
 # overlord_spire_device.IsActivated
 
 > Summary: If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated will react to enemies and take damage * Becomes activated from being enabled and players entering the `Activation Distance`
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@ IsActivated<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsActivated[] with activation distance 0` → `false`
+- v44.00: `IsActivated[] with activation distance 0` → `false`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # UI（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `UI`。直下の関数は 2 個（`GetPlayerUI`・`MakeCanvasSlot`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 関数
 | 関数 | digest の説明 |

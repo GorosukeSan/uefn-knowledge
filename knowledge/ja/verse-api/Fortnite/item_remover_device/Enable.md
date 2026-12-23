@@ -1,7 +1,7 @@
 # item_remover_device.Enable
 
 > 要約: このデバイスを有効にする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Enable<public>():void = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `Remove(P)（既定の設定。インベントリの中身は消える可能性があるので最後）→ Disable → Enable` → `no error`
+- v44.00: `Remove(P)（既定の設定。インベントリの中身は消える可能性があるので最後）→ Disable → Enable` → `no error`
 
 ## 例
 ```verse

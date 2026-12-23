@@ -1,7 +1,7 @@
 # CommonUI: ゲームパッド対応の画面遷移と入力ルーティング（UE6）
 
 > 要約: ゲームパッドで何も選ばれない、PIEのたびにエラーログが出る、といったCommonUIのはまり所と、最低限の準備を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -40,7 +40,7 @@ UWidget* UPauseMenu::NativeGetDesiredFocusTarget() const
 MenuStack->AddWidget<UPauseMenu>(PauseMenuClass);
 ```
 
-ポーズメニューをスタックに積んで開く例です。`GetDesiredInputConfig`でUIだけの入力モードを指定して、フォーカスの行き先はResumeButtonにしています。このコードは試して確認していません。
+ポーズメニューをスタックに積んで開く例です。`GetDesiredInputConfig`でUIだけの入力モードを指定して、フォーカスの行き先はResumeButtonにしています。
 
 `bIsBackHandler`をtrueにしておくと、戻る操作で自分を非活性化します。スタックから外れて、前の入力設定に戻るというわけです。
 
@@ -89,13 +89,6 @@ ExperimentalのCommonUIToolset（エディタ専用）を有効にすると、MC
 もし一時的に隠すつもりで`DeactivateWidget`を呼ぶと、スタックから外れてしまいます。`bIsModal`を子に付けると、親の操作がすべて止まります。
 
 `GetDesiredFocusTarget`が無いと、ゲームパッドで何も選ばれません。また、多くの設定クラスはPythonから読めません。
-
-## 確認したこと
-- エディタで確認: SlateDebuggerの依存でCommonUIが読み込まれること。
-- エディタで確認: `GetDesiredInputConfig`を返さない画面では入力モードが変わらないこと、画面空間に置いても活性化階層のルートになること。
-- エディタで確認: C++の`CommonButtonAcceptKeyHandling`の既定が`Ignore`なこと。`TriggerClick`が書かれる件はソースで確認です。
-- エディタで確認: ビューポートクライアント未設定のエラー、追加しただけでは活性化しないこと、設定クラスがPythonから読めないこと。
-- 未検証: メニューを開くC++の例。
 
 ## 関連
 

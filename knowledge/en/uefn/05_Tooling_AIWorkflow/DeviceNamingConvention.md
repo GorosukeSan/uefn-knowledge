@@ -1,11 +1,11 @@
 # Naming convention for mechanisms and entities referenced from Verse
 
 > Summary: A rule that puts "how it is referenced" into the name of devices (mechanisms) referenced from Verse, plus entity naming that accounts for MCP's naming quirks. Use it for tidying levels, finding unneeded devices, and placement by AI.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Looking at the Outliner, you cannot tell which devices are used from Verse, or whether a reference is by tag or by @editable. Removing only one of the references breaks things.
-- MCP's `CreateEntity` strips trailing digits from names.
+- On v43.00, MCP's `CreateEntity` strips trailing digits from names.
 
 ## Solution
 

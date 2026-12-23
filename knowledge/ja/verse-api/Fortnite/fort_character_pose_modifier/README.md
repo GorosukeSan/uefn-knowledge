@@ -1,7 +1,7 @@
 # fort_character_pose_modifier
 
 > 要約: 所有者のポーズを変えるモディファイア。アイテムが所有者の既定のアニメーション姿勢に影響でき、たとえばトーチを持つ姿勢にできる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 宣言
 ```verse

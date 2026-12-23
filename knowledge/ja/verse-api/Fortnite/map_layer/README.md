@@ -1,7 +1,7 @@
 # map_layer
 
 > 要約: A map shown to the members of a group in place of the island map: what it shows - `View`, how it looks - `Appearance` and its rank - `Priority`. Layers do not stack. Each agent sees one layer, the enabled one with the highest `Priority` whose group holds them.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -60,7 +60,7 @@ map_layer<native><public>(member_info:subtype(has_map_member_info)) := class<fin
 | [IsActiveFor](IsActiveFor.md) | Succeeds when this layer supplies the map the agent sees. Fails if another source or the island map does. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `View を Width NaN・0・-1・Inf・Center NaN で set → View.Width を読み返し（無視されるか）→ 正しい値で set` → `default=10000.000000 NaN=10000.000000 zero=10000.000000 neg=10000.000000 Inf=10000.000000 centerNaN=10000.000000 good=7000.000000 centerF=100.000000`
-- 片側だけ確認（v44.00 実機）: `map_layer・map_appearance の見た目（1 段階 1 フィールド。段階ごとに撮影）` → `done`
-- 確認済み（v44.00 実機、AddMapLayer の戻り値と画面）: 登録した層の View と Appearance はミニマップの画面にそのとおり出た。全体の説明は まとめ → MapLayer。
-- 片側だけ確認（v44.00 実機）: 既定値: Priority 0、View の Width 500。Priority に NaN・Inf を入れても 0 のまま。
+- v44.00: `View を Width NaN・0・-1・Inf・Center NaN で set → View.Width を読み返し（無視されるか）→ 正しい値で set` → `default=10000.000000 NaN=10000.000000 zero=10000.000000 neg=10000.000000 Inf=10000.000000 centerNaN=10000.000000 good=7000.000000 centerF=100.000000`
+- v44.00: `map_layer・map_appearance の見た目（1 段階 1 フィールド。段階ごとに撮影）` → `done`
+- v44.00: 登録した層の View と Appearance はミニマップの画面にそのとおり出た。全体の説明は まとめ → MapLayer。
+- v44.00: 既定値: Priority 0、View の Width 500。Priority に NaN・Inf を入れても 0 のまま。

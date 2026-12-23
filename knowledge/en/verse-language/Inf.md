@@ -1,7 +1,7 @@
 # Inf
 
 > Summary: `Inf` is the float constant for positive infinity and `-Inf` the negative one. It arises from division by zero or overflow. It can be compared, but converting it with `Int[]` and similar fails.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 ```verse
@@ -21,7 +21,7 @@ Worst:float = -Inf
 - `1.0 / -0.0` is also `+Inf`; write `-Inf` for negative infinity ([float](float.md)).
 
 ## Observed behaviour
-- `Verified` (v44.00): `{Inf}` prints `Inf`, `Inf - Inf` is `NaN`, `Int[Inf]` fails, `Clamp(-Inf, 0.0, 1.0)` is 0.0.
+- v44.00: `{Inf}` prints `Inf`, `Inf - Inf` is `NaN`, `Int[Inf]` fails, `Clamp(-Inf, 0.0, 1.0)` is 0.0.
 
 ## Samples
 (type-checked, v44.10)

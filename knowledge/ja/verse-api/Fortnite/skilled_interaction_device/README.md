@@ -1,7 +1,7 @@
 # skilled_interaction_device
 
 > 要約: プレイヤーに特定の入力タイミングを要求するミニゲームを作るデバイス。0.0〜1.0 を動くスクラバーを使い、パーフェクト・グッド・バッドの入力や、開始・成功・失敗・キャンセルのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -224,6 +224,3 @@ skilled_interaction_device<public> := class<concrete><final>(creative_device_bas
 | [Enable](Enable.md) | Enable this device. |
 | [Disable](Disable.md) | Disable this device. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

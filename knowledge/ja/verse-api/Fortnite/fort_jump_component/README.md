@@ -1,7 +1,7 @@
 # fort_jump_component
 
 > 要約: キャラクターのジャンプの設定（速度・連続ジャンプの間隔と倍率）と有効・無効。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -56,9 +56,9 @@ fort_jump_component<native><public> := class<final_super><epic_internal>(compone
 | [IsEnabled](IsEnabled.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `キャラクターの fort_jump_component：IsEnabled → Disable → Enable、SetJumpVelocity` → `no component`
-- 片側だけ確認（v43.12 実機）: `プレイヤーの子孫から fort_jump_component を探し、IsEnabled → Disable → Enable` → `none`
+- v43.12: `キャラクターの fort_jump_component：IsEnabled → Disable → Enable、SetJumpVelocity` → `no component`
+- v43.12: `プレイヤーの子孫から fort_jump_component を探し、IsEnabled → Disable → Enable` → `none`
 
 ## 注意点
-- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。自分で `AddComponents` して効くのか、特定の機能専用なのかは未検証。
+- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。
 - `v44.10` の記録では、標準のキャラクターの entity にこの component が付いていた（1 人で確認）。

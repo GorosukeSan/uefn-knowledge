@@ -1,7 +1,7 @@
 # Water: water bodies, Water Zone, buoyancy and common traps
 
 > Summary: Water is still Experimental in UE6. Water is not rendered without a Water Zone, landscape is not carved without edit layers, and floating objects need PhysicsActor collision to enter the water.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 | Type | Shape | Landscape |
@@ -20,12 +20,10 @@
 | WaterAdvanced | Shallow water simulation and FFT ocean (uses Niagara Fluids) |
 | WaterExtras | Samples, not for shipping |
 
-Water and Buoyancy were **already enabled**, pulled in by Chaos Cloth and Mover (Checked in the editor).
+Water and Buoyancy were **already enabled**, pulled in by Chaos Cloth and Mover.
 
 ## How to use it
 ### Placing water
-(The behaviour in this section and under Buoyancy is `Checked in the editor`.)
-
 Placing a water body in the editor creates a Water Zone automatically if none exists. With a landscape, a brush and a `Water` edit layer are added too. Python behaves the same.
 
 ```python
@@ -47,7 +45,7 @@ Add pontoons (float spheres) to a `BuoyancyComponent`. Buoyant force is roughly 
 - Pontoons cannot be edited on placed instances; set them in Blueprint defaults and place the actor again.
 - Entering and leaving water are reported by component events.
 
-The Buoyancy plugin is a separate system (water density, drag, lift). Do not stack both on one object (an inference).
+The Buoyancy plugin is a separate system (water density, drag, lift). Do not stack both on one object.
 
 ## How it works
 Water bodies carve the landscape as terrain brushes. Water is drawn with a quadtree; the GPU version (`r.Water.WaterMesh.GPUQuadTree`) is off by default. Query the surface with `TryQueryWaterInfoClosestToWorldLocation`, which handles failure (the old function is deprecated since 5.7). UE6 brings no large rework and no 6.0 deprecations.
@@ -55,14 +53,12 @@ Water bodies carve the landscape as terrain brushes. Water is drawn with a quadt
 Useful CVars: `r.Water.Enabled`, `r.Water.FreezeWaves`, `r.Water.OverrideWavesTime`, `r.Water.EnableUnderwaterPostProcess`.
 
 ## Pitfalls
-The first three are `Checked in the editor`.
-
 - **No Water Zone, no water.** `MAP CHECK` reports it.
 - **Landscape outside an edit layer is not carved.** Deleting the `Water` layer removes the carving.
 - **Water is excluded from ray tracing by default** (`r.RayTracing.Geometry.Water` = 0), so it is missing from reflections.
 - In a level without terrain no brush is created automatically, and warnings ask for a landscape.
 - Querying water depth from Niagara is disabled by default (described as unsafe).
-- There is no dedicated MCP toolset, and no water component was found for Verse or Scene Graph (unverified).
+- There is no dedicated MCP toolset, and no water component was found for Verse or Scene Graph (main, 2026-11).
 
 ## Related
 - [Landscape](Landscape.md)

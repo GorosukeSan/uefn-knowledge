@@ -1,7 +1,7 @@
 # fort_player_character
 
 > 要約: The entity prefab to customize a player character
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -85,6 +85,3 @@ fort_player_character<native><public> := class<concrete>(entity):
 | `SkydiveComponent` | `SkydiveComponent<native><public>:fort_skydive_component = external {}` | Grants controlled free-fall. |
 | `DownButNotOutComponent` | `DownButNotOutComponent<native><public>:fort_down_but_not_out_component = external {}` | Grants a downed state in place of elimination, providing reduced-speed crawling and a revive window for teammates. |
 | `CosmeticLoadoutComponent` | `CosmeticLoadoutComponent<native><public>:(/UnrealEngine.com:)Characters.Cosmetics.cosmetic_loadout_component = external {}` | Holds the cosmetics applied to the character, one per cosmetic category. Without a cosmetic, the character keeps the player's own look. |
-
-## 実機での挙動
-（未検証）

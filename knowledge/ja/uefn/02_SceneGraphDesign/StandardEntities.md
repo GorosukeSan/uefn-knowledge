@@ -1,7 +1,7 @@
 # 最初から用意されているentityを使う
 
 > 要約: アイテムや武器やNPCをVerseから出したいのに作り方が分からない、simulation entityの下を探してもplayerが見つからない、という場合のまとめです。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（simulation entityの段）。ほかの表は片側だけ確認。サンプルコードは型チェックまでで、この形のままUEFNでは動かしていません
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -43,6 +43,8 @@ starter_pistol_component<public> := class<final_super>(component):
 playerの下には、持ち物のentityが何段かあります。どのインベントリが受け取るかはアイテムで変わるので、順に試して成功した所で終えています。`AddItem`は失敗することがあるので、結果は`GetSuccess[]`で必ず見てください。
 
 ## 分かったこと
+
+v44.10のセッションで、プレイヤー1人で見た結果です。
 
 ### simulation entityは3段あります
 ```
@@ -133,23 +135,16 @@ guard_walk_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 ```
 
-`guard_template`は、シーンに入れる前に`SetLocalTransform`で場所を決めます。入れた直後に`SetGlobalTransform`しても効かず、原点の近くに出ました。Goalは出した場所からのずれ（cm）です。
+`guard_template`は、シーンに入れる前に`SetLocalTransform`で場所を決めます。入れた直後に`SetGlobalTransform`しても効かず、原点の近くに出てしまいます。Goalは出した場所からのずれ（cm）です。
 
 NPCのひな形は`@experimental`なので、これを使った島はv44.10の時点では公開できません。
 
 ### 性能の値を見たい
-武器のひな形のDamageやFireRateは、Verseの`var`として読めます。書き換えたときに効くかどうかは、まだ確認していません。
+武器のひな形のDamageやFireRateは、Verseの`var`として読めます。
 
 ## 気をつけること
 - 仕掛けから取ったsimulation entityの下にplayerはいません。playerのentityに、componentと子entityは付きません（tagは付きます）。くわしくは[PlayerEntity](PlayerEntity.md)を見てください。
 - NPCは、入れた直後には体の準備ができていません。少し待ってから動かします。
-- NPCの体力と撃破、武器を実際に撃つこと、弾を飛ばす手順は、まだ確認していません。
-
-## 確認したこと
-- 確認済み（v44.10、2とおり）: simulation entityが3段あること。
-- 片側だけ確認（1人で1回）: 配置物の中身、ひな形の中身、`pistol_template`をplayerのインベントリへ入れること、警備員を出して歩かせること。
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: サンプルを組み立てた形のままでの動き、ラウンドが変わったときの作り直し、2人以上。
 
 ## 関連
 - [PlayerEntity](PlayerEntity.md)

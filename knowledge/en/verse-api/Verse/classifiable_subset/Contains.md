@@ -1,7 +1,7 @@
 # classifiable_subset.Contains
 
 > Summary: Succeeds if `element_type` is present in `InSet`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@
 - Extension function: call `X.Contains(...)` on a value of `classifiable_subset`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Contains[a / c / parent / child / tag] on a classifiable_subset of {a, child}` → `a=t c=f parent=t child=t tag=t`
+- v44.00: `Contains[a / c / parent / child / tag] on a classifiable_subset of {a, child}` → `a=t c=f parent=t child=t tag=t`
 
 ## Example
 ```verse

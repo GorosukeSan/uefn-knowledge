@@ -1,7 +1,7 @@
 # objective.OnActivate
 
 > Summary: Called when this objective starts.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnActivate<native><native_callable><protected>()<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Whether OnActivate is called on Activate (and the State when it is called)` → `activate=ok log=[OnActivate(state=Active)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
+- v44.00: `Whether OnActivate is called on Activate (and the State when it is called)` → `activate=ok log=[OnActivate(state=Active)] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
 
 ## Example
 ```verse

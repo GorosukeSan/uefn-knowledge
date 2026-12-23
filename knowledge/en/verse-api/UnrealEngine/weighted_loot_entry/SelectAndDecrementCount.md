@@ -1,7 +1,7 @@
 # weighted_loot_entry.SelectAndDecrementCount
 
 > Summary: Selects this entry and returns its loot, counting the selection against `MaxSelectionCount`. Fails if this entry has no selections remaining. `GetEntryValue` failing returns an empty array.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ SelectAndDecrementCount<final><public>(Context:loot_context)<transacts><decides>
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SelectAndDecrementCount x2 with MaxSelectionCount 1 and an unlimited entry` → `max1: first=n=1(a=1,b=0,other=0) second=fail | unlimited: first=n=1(a=1,b=0,other=0) second=n=1(a=1,b=0,other=0)`
+- v44.00: `SelectAndDecrementCount x2 with MaxSelectionCount 1 and an unlimited entry` → `max1: first=n=1(a=1,b=0,other=0) second=fail | unlimited: first=n=1(a=1,b=0,other=0) second=n=1(a=1,b=0,other=0)`
 
 ## Example
 ```verse

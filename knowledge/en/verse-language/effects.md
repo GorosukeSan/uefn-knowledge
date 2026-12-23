@@ -1,7 +1,7 @@
 # Effect specifiers
 
 > Summary: Effect specifiers define which effects a function body may have. Calls or writes with effects the caller lacks are V3512. A function with no specifier is `<transacts>` plus no_rollback.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

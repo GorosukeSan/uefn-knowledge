@@ -1,7 +1,7 @@
 # GuidedMissile_BR_CH4MS1_Legendary
 
 > Summary: Deprecated. Please use GuidedMissile_OG_CH1S3_Legendary instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Weapons`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Weapons`
 
 ## Declaration
 ```verse

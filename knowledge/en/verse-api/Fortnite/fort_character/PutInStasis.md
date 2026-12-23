@@ -1,7 +1,7 @@
 # fort_character.PutInStasis
 
 > Summary: Puts this `fort_character` into stasis, preventing certain types of movement specified by `Args`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ PutInStasis<public>(Args:stasis_args)<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `SetLinearVelocity during PutInStasis → movement after 0.3 seconds → Release` → `moved=0.000000`
+- v43.12: `SetLinearVelocity during PutInStasis → movement after 0.3 seconds → Release` → `moved=0.000000`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `PutInStasis in the air → 0.5 s → ReleaseFromStasis → 0.5 s` → fall 0cm → 305cm
+- v44.00: `PutInStasis in the air → 0.5 s → ReleaseFromStasis → 0.5 s` → fall 0cm → 305cm
 
 ## Example
 ```verse

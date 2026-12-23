@@ -1,7 +1,7 @@
 # stackable_component.SetStackSize
 
 > Summary: Sets the stack size of this component. If the provided stack size is invalid, e.g. negative or exceeding MaxStackSize, stack size will not change.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetStackSize<final><native><public>(NewStackSize:int)<transacts>:void
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetStackSize with Max=5 in turn: 3 → -1 → 9 → 0` → `set3=3 setNeg=3 set9(max5)=3 set0=0`
+- v44.00: `SetStackSize with Max=5 in turn: 3 → -1 → 9 → 0` → `set3=3 setNeg=3 set9(max5)=3 set0=0`
 
 ## Specification
 - Setting 3 → -1 → 9 → 0 in order with `Max=5` gives `3`, `3` (negative is ignored), `3` (over the limit is ignored) and `0` (UEFN editor record).

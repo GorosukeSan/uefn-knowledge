@@ -1,7 +1,7 @@
 # text_block.GetShadowOpacity
 
 > Summary: Gets the opacity of the shadow.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetShadowOpacity<native><public>():type {_X:float where 0.000000 <= _X, _X <= 1.
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default → 0.25 / one created with DefaultShadowOpacity := 0.5` → `default=0.000000 set0.25=0.250000 initField=0.500000`
+- v44.00: `Default → 0.25 / one created with DefaultShadowOpacity := 0.5` → `default=0.000000 set0.25=0.250000 initField=0.500000`
 
 ## Example
 ```verse

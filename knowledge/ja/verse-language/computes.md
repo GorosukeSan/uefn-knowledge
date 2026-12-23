@@ -1,7 +1,7 @@
 # computes
 
 > 要約: `<computes>`を付けたら`var`が読めない、`Print`が呼べないとエラーになった。何ができて何ができないのかをまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -59,12 +59,9 @@ point := struct<computes>:
 `<suspends>`・`<reads>`・`<writes>`・`<allocates>`との併用は書けます。また、`<localizes>`の引数付き関数は、`<computes>`の中から呼べません（V3512）。
 
 ## 公開する前に
-公開した後に本体を変えることには、制限があるかもしれません。ここはまだ確認していません（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
+The Book of Verseでは、`<reads>`の無い関数は「同じ入力に同じ出力」を約束したとみなされ、公開した後に本体を変えられないとされています（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
 
 あとで状態を読むようになりそうな公開APIには付けずに、[reads](reads.md)にしておくのがオススメです。
-
-## 確認したこと
-- 未検証: 公開後に本体を変えるときの制限。
 
 ## 関連
 [effects](effects.md) ／ [converges](converges.md) ／ [reads](reads.md) ／ [decides](decides.md) ／ [クラスの初期化](../uefn/01_VerseLanguage/ClassInitialization.md)

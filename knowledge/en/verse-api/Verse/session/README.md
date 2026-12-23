@@ -1,7 +1,7 @@
 # session
 
 > Summary: Type for which there is a single instance per round.  Use `GetSession` to get the current round's `session` instance. May be used with `weak_map` to implement global variables. Note: may be changed in a future release to a single instance per game. Round-local behavior should not be relied upon.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ session<native><public> := class<unique><module_scoped_var_weak_map_key><epic_in
 | [Environment](Environment.md) (extension) |  |
 
 ## Specification
-- In UEFN, `GetSession().Environment()` returned `Edit` (partially verified).
+- In UEFN, `GetSession().Environment()` returned `Edit`.
 
 ## Notes
 - Cannot be used directly from user code because of `<epic_internal>`.

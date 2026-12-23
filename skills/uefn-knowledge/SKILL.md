@@ -27,17 +27,11 @@ Base folder: `${CLAUDE_PLUGIN_ROOT}` (below, `knowledge/...` and `tools/...` are
    - Or grep: `grep -ril "3512" "${CLAUDE_PLUGIN_ROOT}/knowledge/en/uefn"`.
    - Or browse: `knowledge/en/README.md` ("where to start" table) and each category's `_Index.md`.
    - One API: `knowledge/en/verse-api/<package>/<type>/<Function>.md`, e.g. `knowledge/en/verse-api/Verse/entity/FindSweepHits.md`.
-   - A complete sample to start from (jump pad, coins, shop, waves, vote, HUD): `knowledge/en/uefn/06_Samples/`. Type-checked; the page says what was not run in UEFN.
+   - A complete sample to start from (jump pad, coins, shop, waves, vote, HUD): `knowledge/en/uefn/06_Samples/`. Type-checked.
    - One Verse keyword, type, operator or specifier: `knowledge/en/verse-language/<name>.md`.
    - Unreal Engine 6 development branch (Scene Graph, PCG, Dataflow, plugins): `knowledge/en/ue6/`. A different version from UEFN: never use it as proof of what UEFN does.
 3. **Read the page, header first.** `Applies to:` is the UEFN version it was checked on. If the user is on a newer version, treat the page as a strong hint and confirm names and signatures in the user's own Verse digest before relying on them.
-4. **Respect the confidence markers** (full table: `CONVENTIONS.md`; Japanese: `CONVENTIONS.ja.md`):
-   - `Verified`: use as is.
-   - `Build-verified`: types and syntax are right; runtime behaviour is not proven.
-   - `Partially verified` / `Unverified`: say it needs confirming, and propose how to check it.
-   - `Disputed`: recommend the approach that works either way; do not state either side as fact.
-   - `Declaration only`: only the digest declaration is known.
-   - Japanese pages gather the markers in the section `確認したこと` near the end: read it before you state something as fact.
+4. **Read the version and condition in the sentence.** Pages state facts without confidence markers. "In the digest" is about the declaration, not about what happens at runtime; "in a v43.10 session" is what was seen on that version. In `verse-api/`, a line starting with `v44.00:` is a result read back from UEFN. For anything the page does not state, say so and propose how to check it.
 5. **"Not available as of vXX"** means exactly that. Do not say something can never be done.
 6. **Code**: samples marked "type-checked, vXX.XX" compile as written on that version. `# fragment` blocks show a shape only; `# NG:` blocks are the wrong way. Names in samples are role names, not real APIs, unless they appear in a Declaration or are standard Verse / UEFN identifiers. Follow the page's Verse style (failure contexts, `<transacts>` / `<decides>` / `<suspends>`, no side effects in `if` conditions).
 7. **Cite** the page path you used, e.g. `knowledge/en/uefn/01_VerseLanguage/FailableRollback.md`, so the user can open it.

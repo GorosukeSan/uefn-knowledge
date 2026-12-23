@@ -1,7 +1,7 @@
 # directional_light_component
 
 > 要約: 無限遠の光源から来る光を再現するライトコンポーネント。照度 `Illuminance` と光源の角度 `SourceAngleDegrees` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@ directional_light_component<native><public> := class<final>(light_component):
 | `SourceAngleDegrees` | `var SourceAngleDegrees<public>:float = external {}` | Angle subtended by light source in degrees (also known as angular diameter). Defaults to 0.5357 which is the angle for our sun. |
 
 ## 仕様
-- `SourceAngleDegrees` は光源の角度直径。大きくすると影の縁がぼける（物理的な意味から。実機は未確認）。
+- `SourceAngleDegrees` は光源の角度直径。大きくすると影の縁がぼける（物理的な意味から）。
 
 ## 例
 ```verse

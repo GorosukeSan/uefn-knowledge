@@ -1,7 +1,7 @@
 # text_base.GetTextSize
 
 > Summary: Gets the size of the displayed text.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetTextSize<native><public>():float
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTextSize with the default / DefaultTextSize := 30` → `default=32.000000 default30=30.000000`
+- v44.00: `GetTextSize with the default / DefaultTextSize := 30` → `default=32.000000 default30=30.000000`
 
 ## Specification (declarations)
 - In the editor: the default is 32.0. Created with `DefaultTextSize := 30`, it is 30.0.

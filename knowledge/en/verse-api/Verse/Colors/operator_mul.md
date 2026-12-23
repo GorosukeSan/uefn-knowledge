@@ -1,7 +1,7 @@
 # Colors.operator'*'
 
 > Summary: Makes an ACES 2065-1 `color` from the component-wise product of `c0` and `c1`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Declaration
 ```verse
@@ -27,7 +27,7 @@
 - `<converges>`: A pure computation that always terminates
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `White * 0.5, white * red` → `x0.5=(0.500009,0.499963,0.499963) xRed=(0.439646,0.089692,0.017509)`
+- v44.00: `White * 0.5, white * red` → `x0.5=(0.500009,0.499963,0.499963) xRed=(0.439646,0.089692,0.017509)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # color_changing_tiles_device
 
 > Summary: Used to create a tile that changes colors when `agent`s interact with it.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -44,6 +44,3 @@ color_changing_tiles_device<public> := class<concrete><final>(creative_device_ba
 | [Hide](Hide.md) | Hides this device from the world. |
 | [Reset](Reset.md) | Resets this device to its initial settings. |
 | [SetTeam](SetTeam.md) | Sets the color of the tile to `Agent`'s team color. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

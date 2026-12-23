@@ -1,7 +1,7 @@
 # interactable_component.Enable
 
 > Summary: Enable interaction with the component.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Enable<native><override>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → Enable on interactable_component{} → IsEnabled, CanInteract, and Start` → `isEnabled=on canInteract=ok start=ok started=1 succeeded=1 canceled=0`
+- v44.00: `Disable → Enable on interactable_component{} → IsEnabled, CanInteract, and Start` → `isEnabled=on canInteract=ok start=ok started=1 succeeded=1 canceled=0`
 
 ## Specification
 - The digest description is only "enables interaction of the component". Doing `Disable` then `Enable`, `IsEnabled[]`, `CanInteract[]` and `Start[]` all succeed, and each event fires once (UEFN editor record).

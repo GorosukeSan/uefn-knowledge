@@ -1,7 +1,7 @@
 # player_counter_device
 
 > 要約: 範囲内などで数えたプレイヤーの数を目標と比べ、結果を出すデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -114,5 +114,5 @@ player_counter_device<public> := class<concrete><final>(creative_device_base):
 | [GetCountedAgents](GetCountedAgents.md) | Returns an array of agents that are currently counted by the device. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの数・目標・判定・情報パネル` → `count=1 target=2 passing=false panel=true counted=1`
+- v44.00: `置いたままの数・目標・判定・情報パネル` → `count=1 target=2 passing=false panel=true counted=1`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # tracker_device.Increment
 
 > 要約: agent の値を 1 増やす。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,10 +13,10 @@ Increment<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Assign → SetValue(P, 0) → Increment(P) ×2 → GetValue(P)` → `after2Increments=2`
+- v44.00: `Assign → SetValue(P, 0) → Increment(P) ×2 → GetValue(P)` → `after2Increments=2`
 <!-- CHK:BEGIN -->
-- 確認済み（v44.00 実機、IsActive と GetActiveAgents と GetValue）: 外した（RemoveFromAll・Remove）人には効かず、値は 1 のまま。割り当て直すと、その値から続く。
-- 確認済み（v44.00 実機、IsActive と GetActiveAgents と GetValue）: `AssignToAll → Increment → RemoveFromAll → Increment → Assign → Complete。GetValue(P)・IsActive・GetActiveAgents とイベントの累計` → `| start: val=0 active=1 n=1 comp=0 | assignAll: val=0 active=1 n=1 comp=0 | inc: val=1 active=1 n=1 comp=0 | removeAll: val=1 active=0 n=0 comp=0 | incRemoved: val=1 active=0 n=0 comp=0 | assign: val=1 active=1 n=1 comp=0 | remove: val=1 active=0 n=0 comp=0 `
+- v44.00: 外した（RemoveFromAll・Remove）人には効かず、値は 1 のまま。割り当て直すと、その値から続く。
+- v44.00: `AssignToAll → Increment → RemoveFromAll → Increment → Assign → Complete。GetValue(P)・IsActive・GetActiveAgents とイベントの累計` → `| start: val=0 active=1 n=1 comp=0 | assignAll: val=0 active=1 n=1 comp=0 | inc: val=1 active=1 n=1 comp=0 | removeAll: val=1 active=0 n=0 comp=0 | incRemoved: val=1 active=0 n=0 comp=0 | assign: val=1 active=1 n=1 comp=0 | remove: val=1 active=0 n=0 comp=0 `
 
 ## 例
 ```verse

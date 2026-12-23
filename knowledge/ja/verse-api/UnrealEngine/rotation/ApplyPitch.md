@@ -1,7 +1,7 @@
 # rotation.ApplyPitch
 
 > 要約: （旧来の rotation）ピッチ（上向き、ラジアン）を足した回転を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -16,10 +16,10 @@
 ## 仕様
 - 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)）。
 - `Q * D`（ローカル）は今の向きの軸で、`D * Q`（ワールド）はワールドの軸で回す。
-- 片側だけ確認（向き）: 実機記録（Pitch 30 を 2 回で X → (0.5, 0, 0.866)）。
+- 実機記録（Pitch 30 を 2 回で X → (0.5, 0, 0.866)）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `単位回転に Pitch 30 度を 2 回足して YawPitchRoll を読む` → `once=(0.000000,30.000000,0.000000) twice=(0.000000,60.000000,0.000000) X->(X=0.500000,Y=0.000000,Z=0.866025)`
+- v44.00: `単位回転に Pitch 30 度を 2 回足して YawPitchRoll を読む` → `once=(0.000000,30.000000,0.000000) twice=(0.000000,60.000000,0.000000) X->(X=0.500000,Y=0.000000,Z=0.866025)`
 
 ## 注意点
 - 正の角度で機首上げ（+X → +Z）。`ApplyLocalRotationY` と `ApplyWorldRotationY` は正の角度で逆（機首下げ）になる。

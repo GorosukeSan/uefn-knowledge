@@ -1,7 +1,7 @@
 # wildlife_spawner_device.SpawnAt
 
 > 要約: 位置（と向き）を指定して野生動物を出し、その agent を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SpawnAt<public>(Position:(/Verse.org/SpatialMath:)vector3, ?Rotation:?(/Verse.or
 - 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `デバイスの前 3m に SpawnAt → 返り値・位置のずれ・イベント数` → `result=agent dist=12.150001 agents=1 spawned+forceSpawnedEvents=1`
+- v44.00: `デバイスの前 3m に SpawnAt → 返り値・位置のずれ・イベント数` → `result=agent dist=12.150001 agents=1 spawned+forceSpawnedEvents=1`
 <!-- CHK:BEGIN -->
 
 ## 注意点

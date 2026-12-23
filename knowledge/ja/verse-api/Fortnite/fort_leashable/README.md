@@ -1,7 +1,7 @@
 # fort_leashable
 
 > 要約: リーシュ（引き綱）できるオブジェクト用のインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

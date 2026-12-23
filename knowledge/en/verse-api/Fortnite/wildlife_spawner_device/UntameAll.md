@@ -1,7 +1,7 @@
 # wildlife_spawner_device.UntameAll
 
 > Summary: Untames all wildlife.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ UntameAll<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Spawn → Tame(P) → subscribe to UntamedEvent and UntameAll` → `untamedEvents=1`
+- v44.00: `Spawn → Tame(P) → subscribe to UntamedEvent and UntameAll` → `untamedEvents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

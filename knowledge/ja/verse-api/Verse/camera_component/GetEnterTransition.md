@@ -1,7 +1,7 @@
 # camera_component.GetEnterTransition
 
 > 要約: SourceCamera からこのカメラへ切り替わるときの遷移を返す（既定は短い線形ブレンド）。失敗すると遷移なしで切り替わる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -17,14 +17,14 @@ GetEnterTransition<native_callable><public>(SourceCamera:camera_component)<trans
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 挙動のまとめ
-- 既定の実装は失敗せず、`camera_transition{Blend := camera_mode_blend_linear, Duration := 0.2}` を返す（確認済み（v44.00 実機）: perspective / orthographic / physical / director のどの組み合わせでも同じ）。
-- `SourceCamera` がシーンに入っていない（entity に付けただけ）カメラでも、どちら向きでも linear / 0.2 を返した（片側だけ確認（v44.00 実機））。
+- 既定の実装は失敗せず、`camera_transition{Blend := camera_mode_blend_linear, Duration := 0.2}` を返す（v44.00、perspective / orthographic / physical / director のどの組み合わせでも同じ）。
+- `SourceCamera` がシーンに入っていない（entity に付けただけ）カメラでも、どちら向きでも linear / 0.2 を返した（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `perspective / orthographic の既定の GetEnterTransition（自分自身も）` → `persp<-ortho=duration=0.200000 blend=linear ortho<-persp=duration=0.200000 blend=linear self=duration=0.200000 blend=linear`
-- 片側だけ確認（v44.00 実機）: `physical・director を含む組み合わせの GetEnterTransition` → `persp<-phys=linear/0.200000 phys<-persp=linear/0.200000 director<-persp=linear/0.200000 persp<-director=linear/0.200000`
-- 片側だけ確認（v44.00 実機）: `シーンに入れていないカメラとの GetEnterTransition（どちら向きも）` → `fromLoose=linear/0.200000 looseFrom=linear/0.200000`
-- 片側だけ確認（v44.00 実機）: `設定を変えたカメラで GetEnterTransition を 2 回続けて` → `afterNearSet=linear/0.200000 twice=0.200000/0.200000`
+- v44.00: `perspective / orthographic の既定の GetEnterTransition（自分自身も）` → `persp<-ortho=duration=0.200000 blend=linear ortho<-persp=duration=0.200000 blend=linear self=duration=0.200000 blend=linear`
+- v44.00: `physical・director を含む組み合わせの GetEnterTransition` → `persp<-phys=linear/0.200000 phys<-persp=linear/0.200000 director<-persp=linear/0.200000 persp<-director=linear/0.200000`
+- v44.00: `シーンに入れていないカメラとの GetEnterTransition（どちら向きも）` → `fromLoose=linear/0.200000 looseFrom=linear/0.200000`
+- v44.00: `設定を変えたカメラで GetEnterTransition を 2 回続けて` → `afterNearSet=linear/0.200000 twice=0.200000/0.200000`
 
 ## 例
 ```verse

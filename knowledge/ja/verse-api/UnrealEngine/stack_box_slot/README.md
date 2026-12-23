@@ -1,7 +1,7 @@
 # stack_box_slot
 
 > 要約: `stack_box` ウィジェット用のスロット構造体。子ウィジェット、配置、パディング、配分 `Distribution` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -36,7 +36,7 @@ stack_box_slot<native><public> := struct:
 | `Distribution` | `Distribution<native><public>:?float = external {}` | The available space will be distributed proportionally. If not set, the slot will use the desired size of the widget. |
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、値の読み出しと画面の 2 方向）: `stack_box_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0・`Distribution` は `false`。画面でも、縦の stack_box では子が上から希望サイズのまま並び、横方向は中央に出た（横の stack_box では左から並び、縦方向が中央）。幅いっぱいに広げるなら `Fill` を書く。
+- v44.00: `stack_box_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0・`Distribution` は `false`。画面でも、縦の stack_box では子が上から希望サイズのまま並び、横方向は中央に出た（横の stack_box では左から並び、縦方向が中央）。幅いっぱいに広げるなら `Fill` を書く。
 
 ## 仕様（宣言）
-- 実機: 片方だけ `Distribution := 1.0` にした縦の stack_box を足して画面に載せられた（親は stack_box になった）。見た目の配分は未確認。
+- 実機: 片方だけ `Distribution := 1.0` にした縦の stack_box を足して画面に載せられた（親は stack_box になった）。

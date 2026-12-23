@@ -1,7 +1,7 @@
 # button.UnhighlightEvent
 
 > 要約: マウスなどが button から離れたときのイベント。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ UnhighlightEvent<public>():listenable(widget_message) = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `UnhighlightEvent を購読、InputMode All で足して SetFocus → RemoveWidget` → `unhighlightsAfterRemove=0`
+- v44.00: `UnhighlightEvent を購読、InputMode All で足して SetFocus → RemoveWidget` → `unhighlightsAfterRemove=0`
 
 ## 仕様（宣言）
 - 実機: 足して `SetFocus`、その後 `RemoveWidget` したが、`UnhighlightEvent` は 1 回も届かなかった。画面から外しただけでは「強調が外れた」にならない。

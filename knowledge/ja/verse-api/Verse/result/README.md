@@ -1,7 +1,7 @@
 # result
 
 > 要約: 成功か失敗の結果を表す interface。MakeSuccess / MakeError で作る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -27,4 +27,4 @@ result<native><public>(success_type:type, error_type:type) := interface<computes
 | [GetError](GetError.md) | Returns the error data of the specified type. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `result(int, string) の変数に MakeSuccess(3) / MakeError("e") を入れて読む` → `R1=ok 3 R2=err e`
+- v44.00: `result(int, string) の変数に MakeSuccess(3) / MakeError("e") を入れて読む` → `R1=ok 3 R2=err e`

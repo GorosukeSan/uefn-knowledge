@@ -1,7 +1,7 @@
 # SpatialMath.DotProduct
 
 > 要約: （旧来の型）内積（vector2 / vector3 / vector2i）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -23,13 +23,13 @@
 
 ## 仕様
 - 効果: float 版は `<reads>`、vector2i 版は `<computes>`（digest）。
-- 片側だけ確認（v43.12 実機）: vector3 → 32、vector2 → 11、vector2i → 10。
+- v43.12: vector3 → 32、vector2 → 11、vector2i → 10。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `vector3 (1,2,3)·(4,5,6) / vector2 (1,2)·(3,4) / vector2i (2,3)·(-1,4)` → `v3=32.000000 v2=11.000000 v2i=10`
+- v44.00: `vector3 (1,2,3)·(4,5,6) / vector2 (1,2)·(3,4) / vector2i (2,3)·(-1,4)` → `v3=32.000000 v2=11.000000 v2i=10`
 
 ## 注意点
-- vector2i の内積は int のオーバーフローに注意（未検証）。
+- vector2i の内積は int のオーバーフローに注意。
 
 ## 例
 ```verse

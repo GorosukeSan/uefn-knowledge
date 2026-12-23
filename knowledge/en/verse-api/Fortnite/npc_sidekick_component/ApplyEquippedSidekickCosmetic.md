@@ -1,7 +1,7 @@
 # npc_sidekick_component.ApplyEquippedSidekickCosmetic
 
 > Summary: Apply the look and customizations of agent's currently equipped Sidekick to this Sidekick NPC. This will fail if the NPC does not use the FortniteSidekick cosmetic look or if the given agent does not have a Sidekick equipped in their locker.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

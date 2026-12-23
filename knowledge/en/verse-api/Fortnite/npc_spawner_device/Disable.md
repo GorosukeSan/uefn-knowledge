@@ -1,7 +1,7 @@
 # npc_spawner_device.Disable
 
 > Summary: Disables this device. Characters will despawn if *Despawn AIs When Disabled* is set.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; Spawn while disabled does not add to GetAgents, and it increases after Enable): `Disable → Spawn → 1.5 s → GetAgents → Enable → Reset → Spawn → 1.5 s → GetAgents → DespawnAll` → `disabledSpawn agents=0 | enable+reset+spawn agents=1`
+- v44.00: `Disable → Spawn → 1.5 s → GetAgents → Enable → Reset → Spawn → 1.5 s → GetAgents → DespawnAll` → `disabledSpawn agents=0 | enable+reset+spawn agents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

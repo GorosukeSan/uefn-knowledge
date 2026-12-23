@@ -1,7 +1,7 @@
 # fort_inventory_component.GetMaxSlots
 
 > Summary: Returns the total number of slots in this inventory.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -14,14 +14,14 @@ GetMaxSlots<native><public>()<decides><reads>:int
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior summary
-- Defaults of v44.00: weapon hotbar 5, untyped fort 30, building 4, harvesting 1. Currency, materials, ammo, traps and the other untyped fort fail (verified (v44.00, in the editor): 2 sessions).
+- Defaults of v44.00: weapon hotbar 5, untyped fort 30, building 4, harvesting 1. Currency, materials, ammo, traps and the other untyped fort fail (v44.00).
 - There is a record in v43.12 of GetMaxSlots of the player's fort_inventory_component failing (it is not known which kind it was called on).
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `GetMaxSlots of the player's fort_inventory_component` → `fail(no limit?)`
-- Partially verified (v44.00, in the editor): `Line up GetMaxSlots (number of slots) and the current number of items` → ` fort(other)=30/1 build=4/4 harvest=1/1 weapon=5/0 currencies=fail/0 resources=fail/0 ammo=fail/0 fort(other)=fail/0 trap=fail/0`
-- Partially verified (v44.00, in the editor): `AddItem to the full harvesting tool slot (1/1) (is it refused when full?)` → `harvestFull(1/1) add=error slots=1`
-- Partially verified (v44.00, in the editor): `Default GetMaxSlots of the weapon hotbar and the number currently in it` → `weaponDefault=5 items=0`
+- v43.12: `GetMaxSlots of the player's fort_inventory_component` → `fail(no limit?)`
+- v44.00: `Line up GetMaxSlots (number of slots) and the current number of items` → ` fort(other)=30/1 build=4/4 harvest=1/1 weapon=5/0 currencies=fail/0 resources=fail/0 ammo=fail/0 fort(other)=fail/0 trap=fail/0`
+- v44.00: `AddItem to the full harvesting tool slot (1/1) (is it refused when full?)` → `harvestFull(1/1) add=error slots=1`
+- v44.00: `Default GetMaxSlots of the weapon hotbar and the number currently in it` → `weaponDefault=5 items=0`
 
 ## Example
 ```verse

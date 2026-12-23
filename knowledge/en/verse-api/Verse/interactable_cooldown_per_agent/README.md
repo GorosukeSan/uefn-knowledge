@@ -1,7 +1,7 @@
 # interactable_cooldown_per_agent
 
 > Summary: Used to set a cooldown per agent when interacted.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -43,7 +43,7 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 | [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | Get the remaining per agent cooldown duration in seconds, for the agent supplied. Returns zero when that agent has no co |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of interactable_cooldown_per_agent{}` → `default=(duration=0.000000)`
+- v44.00: `Defaults of interactable_cooldown_per_agent{}` → `default=(duration=0.000000)`
 
 ## Specification
 - The declaration is `class<concrete>` (digest). Create it with `interactable_cooldown_per_agent{}`; the default is `Duration` = 0.0 (UEFN editor record). Held in `CooldownPerAgent` of `basic_interactable_component`.

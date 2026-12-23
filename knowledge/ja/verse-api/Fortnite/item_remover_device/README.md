@@ -1,7 +1,7 @@
 # item_remover_device
 
 > 要約: `agent` にインベントリのアイテムを落とさせる、または失わせるデバイス。たとえばダウン状態の `agent` に落とさせるといった使い方ができる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,6 +23,3 @@ item_remover_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Remove](Remove.md) | Remove items from `Agent`s inventory. The items that are removed can be configured using *Affected Items*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

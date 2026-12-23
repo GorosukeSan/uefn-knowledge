@@ -1,7 +1,7 @@
 # break
 
 > 要約: `for`を途中で抜けようとして`break`を書いたらエラーになった。`break`で抜けられるのは`loop`だけ、という話です。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -54,10 +54,6 @@ loop:
 抜けるときも、その周の`defer`はちゃんと実行されます。
 
 また、待ちも`break`も`return`も無い`loop`はV3579になります。`break`は定義の名前にも使えません（V3514）。
-
-## 確認したこと
-- 確認済み（v44.10）: 入れ子の内側だけを抜けることと、`defer`が走ること。
-- ビルドで確認（v44.10）: `for`の中の`break`がV3581になること。
 
 ## 関連
 [loop](loop.md) ／ [for](for.md) ／ [return](return.md) ／ [defer](defer.md) ／ [continue](continue.md)

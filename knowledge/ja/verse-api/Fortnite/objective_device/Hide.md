@@ -1,7 +1,7 @@
 # objective_device.Hide
 
 > 要約: このデバイスをワールドから隠す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Hide<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Hide → GetHealth → Show` → `healthWhileHidden=100.000000 (no error)`
+- v44.00: `Hide → GetHealth → Show` → `healthWhileHidden=100.000000 (no error)`
 <!-- CHK:BEGIN -->
 
 ## 例

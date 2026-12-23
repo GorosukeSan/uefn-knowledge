@@ -1,7 +1,7 @@
 # has_tags.RemoveAllTagsExcept
 
 > 要約: 指定した型（子クラスを含む）以外の tag をすべて外す。1 個でも外れたら成功。配列版もある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -20,8 +20,8 @@ RemoveAllTagsExcept<native_callable><public>(tag_types:[]castable_subtype(tag))<
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `child と a を持つ entity で RemoveAllTagsExcept[p24_parent_tag]` → `exceptParent=ok child?=t a?=f`
-- 片側だけ確認（v44.00 実機）: `a と b を持つ entity で RemoveAllTagsExcept[空の配列] を 2 回` → `exceptEmpty=ok a?=f b?=f again=fail`
+- v44.00: `child と a を持つ entity で RemoveAllTagsExcept[p24_parent_tag]` → `exceptParent=ok child?=t a?=f`
+- v44.00: `a と b を持つ entity で RemoveAllTagsExcept[空の配列] を 2 回` → `exceptEmpty=ok a?=f b?=f again=fail`
 
 ## 例
 ```verse

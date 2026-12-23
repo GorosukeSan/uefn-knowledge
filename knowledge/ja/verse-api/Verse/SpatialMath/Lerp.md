@@ -1,7 +1,7 @@
 # SpatialMath.Lerp
 
 > 要約: Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite. Returns `From*(1 - Parameter) + To*Parameter`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@
 - `/Verse.org/SpatialMath` の `Lerp` は vector3 版だけ（v43.12 digest）。回転の補間は [Slerp](Slerp.md)。float 版は `/Verse.org/Verse` の `Lerp`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0,0,0)→(0,10,0) を 0.3` → `{Forward = 0.000000, Left = 0.000000, Up = 3.000000}`
+- v44.00: `(0,0,0)→(0,10,0) を 0.3` → `{Forward = 0.000000, Left = 0.000000, Up = 3.000000}`
 
 ## 注意点
 - アニメーションで時間比を渡すと、遅れて 1 を超えたときに行き過ぎる。必要なら `Clamp(T, 0.0, 1.0)` してから渡す（例を参照）。

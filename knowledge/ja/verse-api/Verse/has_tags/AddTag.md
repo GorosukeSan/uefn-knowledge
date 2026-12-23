@@ -1,7 +1,7 @@
 # has_tags.AddTag
 
 > 要約: tag のインスタンスを足し、その 1 個に対応する tag_key を返す。同じ型を何個でも足せる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -14,9 +14,9 @@ AddTag<native_callable><public>(Tag:tag)<transacts>:tag_key
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `has_tags として entity に同じ tag インスタンスを 2 回 AddTag → 片方の key を RemoveTag` → `sameInstanceKeysEqual=false removeK1=ok stillHas=t`
-- 片側だけ確認（v44.00 実機）: `creative_device（検証デバイス自身）に AddTag → ContainsTag → RemoveTag` → `deviceHas=t remove=ok after=f`
-- 片側だけ確認（v44.00 実機）: `player に AddTag → ContainsTag → RemoveTag（片付け）` → `playerHas=t remove=ok after=f`
+- v44.00: `has_tags として entity に同じ tag インスタンスを 2 回 AddTag → 片方の key を RemoveTag` → `sameInstanceKeysEqual=false removeK1=ok stillHas=t`
+- v44.00: `creative_device（検証デバイス自身）に AddTag → ContainsTag → RemoveTag` → `deviceHas=t remove=ok after=f`
+- v44.00: `player に AddTag → ContainsTag → RemoveTag（片付け）` → `playerHas=t remove=ok after=f`
 
 ## 例
 ```verse

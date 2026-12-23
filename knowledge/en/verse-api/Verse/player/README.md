@@ -1,7 +1,7 @@
 # player
 
 > Summary: player
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -18,10 +18,10 @@ player<native><public> := class<unique><persistent><module_scoped_var_weak_map_k
 | [DeprojectViewportToWorld](DeprojectViewportToWorld.md) (extension) | Transforms the given viewport space coordinates into 3D world origin and direction vectors. ViewportPosition is in centi |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsActive of a player and the number of players` → `active=true players=1`
+- v44.00: `IsActive of a player and the number of players` → `active=true players=1`
 
 ## Notes
-- `AddComponents` and `AddEntities` are ignored without any error (verified (v44.10, in the editor)). `AddTag` can be used and remains after respawn. → PlayerEntity
+- `AddComponents` and `AddEntities` are ignored without any error (v44.10). `AddTag` can be used and remains after respawn. → PlayerEntity
 
 ## Example
 ```verse

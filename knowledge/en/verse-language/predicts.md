@@ -1,7 +1,7 @@
 # predicts (client-side prediction)
 
 > Summary: `<predicts>` marks prediction: code runs first on the device that pressed and the server confirms later. Usable in user code since UEFN v44.10. Reading and writing normal vars goes inside `dictate:`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -30,7 +30,7 @@ item := struct<predicts>:
 - A function with only `<predicts>` is no_rollback. Add `<transacts>` to call it from `if`.
 - `var X<predicts>` can be int, float, logic, enum, option, vector3, transform, class reference or struct. Arrays, maps and strings are V3502.
 - 167 places in the v44.10 digest, including `Print`, math functions such as `Floor`, and transform reads and writes.
-- Predicted code runs several times for one input. Put counting work in `dictate:` (checked in a UEFN edit session).
+- Predicted code runs several times for one input. Put counting work in `dictate:`.
 
 Use it to show the reaction to input early on the device (movement, visuals). Keep fairness-relevant work such as rewards and damage inside `dictate:`.
 

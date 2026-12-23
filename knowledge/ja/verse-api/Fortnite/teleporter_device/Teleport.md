@@ -1,7 +1,7 @@
 # teleporter_device.Teleport
 
 > 要約: agent をこのテレポーターの位置へ送る。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,8 +20,8 @@ Teleport<public>(Prop:creative_prop):void = external {}
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `プレイヤーを Teleport → 移動量と、デバイスとの距離` → `moved=1952.908582 distToDevice=77.149998`
-- 確認済み（v44.00 実機、IsEnabled と、Teleport でプレイヤーが動くか）: teleporter から 6748.5 離れたプレイヤーに、Disable 中の `Teleport` → 距離そのまま（動かない）、Enable 後の `Teleport` → 距離 77.15（teleporter の位置へ移る）。`Activate`（行き先のリンクなし）では動かなかった
+- v43.12: `プレイヤーを Teleport → 移動量と、デバイスとの距離` → `moved=1952.908582 distToDevice=77.149998`
+- v44.00: teleporter から 6748.5 離れたプレイヤーに、Disable 中の `Teleport` → 距離そのまま（動かない）、Enable 後の `Teleport` → 距離 77.15（teleporter の位置へ移る）。`Activate`（行き先のリンクなし）では動かなかった
 <!-- CHK:BEGIN -->
 
 ## 例

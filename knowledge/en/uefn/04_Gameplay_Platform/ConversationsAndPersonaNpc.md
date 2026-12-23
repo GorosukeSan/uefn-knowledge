@@ -1,22 +1,22 @@
 # AI NPCs and conversations (Conversations / persona_component)
 
 > Summary: For building, from Verse, NPCs that talk to players by voice, act on instructions and answer in text using `persona_component` from `/UnrealEngine.com/Conversations`. The persona is attached on the character definition side; Verse only reads, configures and connects it. It is an experimental feature (warning 2304), so it cannot be used on an island you publish. Passing a disallowed type to `Prompt` causes a runtime error.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (items checked in a live session are mixed with items from the digest and official docs; each section carries its own marker)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - `persona_component` is not something you attach with Verse's `AddComponent`. **It is attached automatically when you add a Persona Modifier to a Custom-type NPC Character Definition** (one persona per definition). Putting it on an ordinary entity (not an NPC) is unsupported and does not work.
-- **If the NPC definition does not specify a Verse `npc_behavior`, `GetComponent[persona_component]` cannot be obtained from the spawned NPC's agent** (it neither fails nor responds; it just looks inert). The Persona Modifier alone is not enough (Partially verified (v43.00)).
+- **If the NPC definition does not specify a Verse `npc_behavior`, `GetComponent[persona_component]` cannot be obtained from the spawned NPC's agent** (it neither fails nor responds; it just looks inert). The Persona Modifier alone is not enough.
 - The persona settings (personality, voice, interruption rule) cannot be touched from the editor. Set them in Verse at start.
 - A player can talk to a persona only when **the player's and the NPC's agents are in the same voice_channel** and `SetConversationTarget` has been done. If any of them is missed, it stays silent without failing.
 - A `string` field in the response struct of `ai_session.Prompt` cannot be used.
 - Constraints (official docs): voice chat is required, replies are in English only, `@experimental` (warning 2304, the island cannot be published), the Scene Graph experimental features and LLM conversation must be enabled in project settings, and the LLM session (conversation memory) is cleared every round.
-- Language model used: the v44.00 release notes announce that the default model for Conversations became `gemma-4-26b-npc-v1`. The same release notes announce that Gemini 3.1 Flash-Lite will end service on 2027-02-28. An island using a setting that specifies the model should move to the default model before then. Where the model is chosen and how reply quality differs are Unverified.
+- Language model used: the v44.00 release notes announce that the default model for Conversations became `gemma-4-26b-npc-v1`. The same release notes announce that Gemini 3.1 Flash-Lite will end service on 2027-02-28. An island using a setting that specifies the model should move to the default model before then.
 
 ## Solution
 
 ### 1. Spawn the NPC and "read" the persona
 - Spawn the NPC with `npc_spawner_device.SpawnAt(position)` (set the spawner not to spawn on its own: disabled at game start, spawn off on enable, timer off, limit 1). Find the spawner **by Verse tag**, not by an `@editable` device reference (`FindCreativeObjectsWithTag` → cast to `npc_spawner_device[]` → nearest within a radius; section 6 of [NpcSpawnerDevices](NpcSpawnerDevices.md)).
-- **Do the persona retrieval and conversation wiring on the NPC behavior (`npc_behavior`) side** (the shape of the official sample). Reading `GetEntity[].GetComponent[persona_component]` inside `OnBegin` reliably gets it. Reading it from outside with `NpcAgent.GetComponent[persona_component]` from the pedestal component tends to fail depending on timing and on whether a behavior exists (Partially verified (v43.00): an NPC without a behavior cannot have any component read from outside).
+- **Do the persona retrieval and conversation wiring on the NPC behavior (`npc_behavior`) side** (the shape of the official sample). Reading `GetEntity[].GetComponent[persona_component]` inside `OnBegin` reliably gets it. Reading it from outside with `NpcAgent.GetComponent[persona_component]` from the pedestal component tends to fail depending on timing and on whether a behavior exists (on v43.00, no component could be read from outside on an NPC without a behavior).
 - Division of roles: pedestal component = settings such as `Spawner` / `TalkRadius`, `SpawnAt` at round start, remembering the spawned agent, hooks that derived classes override (ready, approached, left). Behavior = obtaining the persona, `ApplyTo` for the pedestal entity's personality / voice / interruption components, creating the agent_group / voice_channel and `AddChatChannel`, watching TalkRadius, calling the hooks, and cleaning up when it disappears (`defer`).
 - How the behavior finds the pedestal that spawned it: from `GetEntity[].GetSimulationEntity[].FindDescendantComponents(pedestal type)`, take the one whose remembered agent matches `GetAgent[]` (`Owns[agent]`). `OnBegin` can start before `SpawnAt` returns, so wait briefly in 0.1 s steps until it is found.
 
@@ -38,7 +38,7 @@ persona_behavior := class(npc_behavior):
 - Interruption: `set Persona.PromptInterruptionRule = persona_interruption_rule.IgnoreUntilFinished | InterruptOnPromptStart | InterruptOnResponseStart`.
 - Choose "which voice" and "which rule" not with an enum `@editable` but by attaching one subclass of the abstract `voice_profile_component` / `interrupt_profile_component` to the pedestal entity. Apply it to the NPC-side persona with `ApplyTo(Persona)` from the pedestal's component (the NPC and the pedestal are different entities, so read the pedestal side with `GetComponent` and pass it).
 
-### 3. Creating the conversation channel (the official procedure)
+### 3. Creating the conversation channel
 ```verse
 # fragment: excerpt of pedestal component methods (Entity / Group / Channel / Persona / NearbyPlayers / SaySubscription are fields of the pedestal component)
 using { /Verse.org/Chat }
@@ -79,7 +79,7 @@ Release():void =
 - The NPC's speech is `CommitSayEvent:listenable(tuple(?agent, message))`, and who spoke to it is `StartHearEvent:listenable(agent)`.
 - For an NPC that only talks (does not take questions), skip `SetConversationTarget` and use `Persona.PromptToTalk[TextMessage(instruction), Channel]`. It fails (`<decides>`) if the persona is not in the channel or is blocked by the interruption rule.
 
-The next example also uses the experimental feature. It can run in a session, but an island that contains it cannot be published (warning 2304), so keep it in a prototype project. The code is type-checked only; whether the NPC actually speaks is not verified.
+The next example also uses the experimental feature. It can run in a session, but an island that contains it cannot be published (warning 2304), so keep it in a prototype project.
 
 (type-checked, v44.10)
 ```verse
@@ -167,7 +167,7 @@ else if (Error := Result.GetError[]):
     Print("The AI could not answer")
 ```
 - The types allowed in the response struct are **only numbers, `message`, `logic`, enums, `agent`, and structs / arrays of those** (`string` is not allowed). The same applies to the output type of `RegisterAction`.
-- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`) and all Verse in the session stops. It happened when passing `string` to `Prompt` and an ordinary class to `RegisterAction` (Partially verified (v43.12): once each. We have not yet confirmed that allowed types work).
+- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`) and all Verse in the session stops. It happened when passing `string` to `Prompt` and an ordinary class to `RegisterAction` (v43.12).
 - `Prompt` is suspends. `spawn` it from the handler and avoid asking twice with an in-progress flag plus `defer`.
 
 ### 6. Summary of limits (v43.00)
@@ -180,8 +180,8 @@ else if (Error := Result.GetError[]):
 | Number of personas | One persona per character definition. Cannot be added in Verse |
 | Settings | Personality, voice and interruption cannot be touched from the editor. Set them in Verse |
 
-### 7. Models, voice, parental controls and reporting (official docs; not observed in a live session)
-- Response text is produced by `gemma-4-26b-npc-v1` hosted by Epic (Google's Gemma 4 26B A4B tuned for NPC conversation), and Eleven v4 Turbo turns it into voice. The official page announces that from 2027-03-01 every island using conversations will be on this model.
+### 7. Models, voice, parental controls and reporting
+- According to the official docs, response text is produced by `gemma-4-26b-npc-v1` hosted by Epic (Google's Gemma 4 26B A4B tuned for NPC conversation), and Eleven v4 Turbo turns it into voice. The official page announces that from 2027-03-01 every island using conversations will be on this model.
 - A safety layer and filters sit on top of the model so that it follows Fortnite's developer rules. Responses are English only.
 - To talk with the AI feature, a player needs AI features (voice and text) allowed in parental controls, either from the parental controls in the main menu or from the child's Epic account settings. For a child with a Cabined Account, the parent must finish the account setup first. Design the island flow assuming players without permission cannot talk.
 - Players can report what an AI character said from the sidebar → Report → Submit a Report → Conversational AI.

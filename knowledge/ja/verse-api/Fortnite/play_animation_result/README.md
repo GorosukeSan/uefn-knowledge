@@ -1,7 +1,7 @@
 # play_animation_result
 
 > 要約: `PlayAndAwait` 要求の結果を表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

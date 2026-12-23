@@ -1,7 +1,7 @@
 # entity.IsInScene
 
 > Summary: Succeeds if the entity is currently in the scene. * Succeeds once the entity is added under the simulation entity or under another entity already in the scene. * Fails once the entity, or an entity above it, is removed from the scene with `RemoveFromParent`. * Callable from <predicts> code: code that keeps a reference to an entity can check it before it reads the entity.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -20,10 +20,10 @@
 - Extension function: call `X.IsInScene(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `An entity that was only created / an entity added with MakeE / an entity added and then RemoveFromParent` → `new=out added=in removed=out`
-- Partially verified (v44.00, in the editor): `A child under a parent. Look at the child before and after RemoveFromParent on the parent` → `child=out afterParentRemoved=out before=in`
-- Partially verified (v44.00, in the editor): `AddEntities the removed entity again (right after and one frame later)` → `readd=in sameFrame=in`
-- Verified (v44.00, in the editor; success on entities in / not in the scene agrees with the success of GetSimulationEntity): `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
+- v44.00: `An entity that was only created / an entity added with MakeE / an entity added and then RemoveFromParent` → `new=out added=in removed=out`
+- v44.00: `A child under a parent. Look at the child before and after RemoveFromParent on the parent` → `child=out afterParentRemoved=out before=in`
+- v44.00: `AddEntities the removed entity again (right after and one frame later)` → `readd=in sameFrame=in`
+- v44.00: `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
 
 ## Specification
 - Removing an entity with RemoveFromParent makes it false, and when the parent is removed the descendants become false too (UEFN editor record).

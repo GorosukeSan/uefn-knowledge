@@ -1,7 +1,7 @@
 # vector3.Length
 
 > Summary: Returns the length of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Effect: `<reads>`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Length of (2,3,6) / (0,0,0)` → `7.000000 0.000000`
+- v44.00: `Length of (2,3,6) / (0,0,0)` → `7.000000 0.000000`
 
 ## Notes
 - If you only compare, `LengthSquared` is enough (you can omit `Sqrt`).

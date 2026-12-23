@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationRadians
 
 > Summary: Makes a `rotation` from `Axis` and `Angle` in radians using a right-handed sign convention (e.g. a positive rotation around Up takes Forward to Left).
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -23,12 +23,11 @@ MakeRotationRadians<native><public>(Axis:vector3, Angle:float)<reads><converges>
 - If the angle is NaN or Inf, the result is a NaN rotation. A large angle such as 1e30 gives a finite rotation.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Apply a +π/2 rotation around the Up axis to F / L / U (orientation convention)` → `F->(L=1.000000,U=0.000000,F=0.000000) L->(L=0.000000,U=0.000000,F=-1.000000) U->(L=0.000000,U=1.000000,F=0.000000)`
-- Partially verified (v44.00, in the editor): `π/2 with an Up axis of length 5 and an axis of length 0` → `scaledAxis=(L=1.000000,U=0.000000,F=0.000000) zeroAxis=(L=NaN,U=NaN,F=NaN)`
-- Partially verified (v44.00, in the editor): `A different API: the degrees version MakeRotationDegrees with an axis of length 0 (90 degrees) and with angle 0. Also look with IsFinite[] and GetAngleRadians` → `degrees wrapper zeroAxis 90deg: fwd*R=(L=NaN,U=NaN,F=NaN) notFinite angle=1.570796 | radians zeroAxis angle0: fwd*R=(L=NaN,U=NaN,F=NaN) notFinite`
-- Partially verified (v44.00, in the editor): `Boundary inputs: make a π/2 rotation with an axis of length 1e-9 / 1e-30 / 1e12 / -0.0 and apply it to the forward vector (from where does it become NaN?)` → `axis 1e-9: (L=1.000000,U=0.000000,F=0.000000) | axis 1e-30: (L=1.000000,U=0.000000,F=0.000000) | axis 1e12: (L=1.000000,U=0.000000,F=0.000000) | axis(0,0,-0.0): (L=NaN,U=NaN,F=NaN)`
-- Verified (v44.00, in the editor; 2 ways: the direction when applied to a vector, and the same behavior when made with the degree version)
-- Verified (v44.00, in the editor; agrees with vectors calculated by hand with trigonometry): `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Apply a +π/2 rotation around the Up axis to F / L / U (orientation convention)` → `F->(L=1.000000,U=0.000000,F=0.000000) L->(L=0.000000,U=0.000000,F=-1.000000) U->(L=0.000000,U=1.000000,F=0.000000)`
+- v44.00: `π/2 with an Up axis of length 5 and an axis of length 0` → `scaledAxis=(L=1.000000,U=0.000000,F=0.000000) zeroAxis=(L=NaN,U=NaN,F=NaN)`
+- v44.00: `A different API: the degrees version MakeRotationDegrees with an axis of length 0 (90 degrees) and with angle 0. Also look with IsFinite[] and GetAngleRadians` → `degrees wrapper zeroAxis 90deg: fwd*R=(L=NaN,U=NaN,F=NaN) notFinite angle=1.570796 | radians zeroAxis angle0: fwd*R=(L=NaN,U=NaN,F=NaN) notFinite`
+- v44.00: `Boundary inputs: make a π/2 rotation with an axis of length 1e-9 / 1e-30 / 1e12 / -0.0 and apply it to the forward vector (from where does it become NaN?)` → `axis 1e-9: (L=1.000000,U=0.000000,F=0.000000) | axis 1e-30: (L=1.000000,U=0.000000,F=0.000000) | axis 1e12: (L=1.000000,U=0.000000,F=0.000000) | axis(0,0,-0.0): (L=NaN,U=NaN,F=NaN)`
+- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## Notes
 - Passing an axis of length 0 makes the rotation components NaN (it does not fail).

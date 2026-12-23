@@ -1,7 +1,7 @@
 # map_source
 
 > 要約: Base for the places a map image can come from, and the area it covers.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -26,4 +26,4 @@ map_source<native><public> := class<abstract><epic_internal>:
 | `Width` | `Width<native><public>:float = external {}` | Length and width (in centimeters) of the square area the map covers. Must be greater than `0.0`. A view with a `NaN`, `Inf`, `-Inf`, zero or negative width is i |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: Width に NaN・0・-1・Inf、Center に NaN を入れた View は、set しても無視されて前の値が残る（読み返し）。
+- v44.00: Width に NaN・0・-1・Inf、Center に NaN を入れた View は、set しても無視されて前の値が残る（読み返し）。

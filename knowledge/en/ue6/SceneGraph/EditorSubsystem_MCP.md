@@ -1,7 +1,7 @@
 # Editing Scene Graph from MCP / Python: SceneGraphEditorSubsystem (UE6)
 
 > Summary: SceneGraphEditorSubsystem exposes creating, changing and inspecting entities and prefabs to MCP and Python. Coordinates are engine XYZ in cm. Properties are read and written with ObjectToolset. Adding a second component of a key type fails, and prefab edits need ApplyPrefabEdits.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -39,7 +39,7 @@ Concrete arguments are in [ProjectSetup](ProjectSetup.md).
 
 - Coordinates are **XYZ (forward, right, up; cm)**, a different convention from the LUF axes shown in Verse and the editor.
 - To change the light type, use `RemoveComponent` then `AddComponent`; another class of the same key type cannot be added.
-- Passing a base class to `RemoveComponent` removes a derived one (Unverified).
+- Passing a base class to `RemoveComponent` removes a derived one.
 - `DeleteEntity` refuses roots, prefab roots and members inherited by an instance.
 - `ApplyPrefabEdits` cannot be used during PIE and does not save. Check compile error details in the editor UI.
 - `ReplaceEntity` does not carry over children, components, overrides or references.

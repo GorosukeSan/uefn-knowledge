@@ -1,7 +1,7 @@
 # item_owner_pose_modifier_component
 
 > Summary: Item component setting owner pose data for this item.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse

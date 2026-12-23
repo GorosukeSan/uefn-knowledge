@@ -1,7 +1,7 @@
 # tag_view
 
 > 要約: 旧タグ API のタグを問い合わせられるコレクションを表すインターフェース。代わりに `has_tags` インターフェースを使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse

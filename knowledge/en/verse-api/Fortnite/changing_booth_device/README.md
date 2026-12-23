@@ -1,7 +1,7 @@
 # changing_booth_device
 
 > Summary: Allows players to change their outfit in game!
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,6 +19,3 @@ changing_booth_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- | --- |
 | `PlayerEnterEvent` | `PlayerEnterEvent<public>:listenable(player) = external {}` | Signaled when a `player` enters the changing booth device. |
 | `PlayerExitEvent` | `PlayerExitEvent<public>:listenable(player) = external {}` | Signaled when a `player` exits the changing booth device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # stat_creator_device.SetValueForMatch
 
 > Summary: Updates stat Value for the match. Succeeds if *Scope* is set to *Match*. If the stat does not have levels, `Value` is clamped between 0 and *Max Value*. If the stat does have levels, the Value is not clamped and setting a value below 0 or above *Max Value* will decrement or increment the level appropriately. e.g. if *Number of Levels* is 10, *Max Value is 100* and you are currently level 0, a `Value` of 550 will set you to Level 5 and Value 50.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ SetValueForMatch<public>(Value:int)<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetName → GetValue[P] → SetValue[P, 7] → GetValue → SetLevel[P, 2] → GetLevel → ForMatch versions → restore` → `name=[Stat] value0=0 set7=1->7 level0=0 setLv2=1->0 | match value0=fail set3=0->fail level0=fail setLv1=0->fail | setNeg=1->0`
+- v44.00: `GetName → GetValue[P] → SetValue[P, 7] → GetValue → SetLevel[P, 2] → GetLevel → ForMatch versions → restore` → `name=[Stat] value0=0 set7=1->7 level0=0 setLv2=1->0 | match value0=fail set3=0->fail level0=fail setLv1=0->fail | setNeg=1->0`
 <!-- CHK:BEGIN -->
 
 ## Notes

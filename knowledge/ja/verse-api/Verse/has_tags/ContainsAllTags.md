@@ -1,7 +1,7 @@
 # has_tags.ContainsAllTags
 
 > 要約: 配列のすべての型が見つかれば成功。空の配列なら成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ ContainsAllTags<native_callable><public>(tag_types:[]castable_subtype(tag))<deci
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a と child を持つ entity で ContainsAllTags[a,b] / [a,parent] / []` → `ab=fail a+parent=ok empty=ok`
+- v44.00: `a と child を持つ entity で ContainsAllTags[a,b] / [a,parent] / []` → `ab=fail a+parent=ok empty=ok`
 
 ## 例
 ```verse

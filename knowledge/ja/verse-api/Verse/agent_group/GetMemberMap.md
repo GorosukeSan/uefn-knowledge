@@ -1,7 +1,7 @@
 # agent_group.GetMemberMap
 
 > 要約: このエージェントグループのメンバーを、メンバー情報つきの `[agent]member_info` マップで返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/AgentGroup`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetMemberMap<override><native_callable>()<reads>:[agent]member_info = external {
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空 → AddMember(Score=5) → RemoveMember` → `empty=0 afterAdd=1 score=5 afterRemove=0`
+- v44.00: `空 → AddMember(Score=5) → RemoveMember` → `empty=0 afterAdd=1 score=5 afterRemove=0`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # 往復する足場（両端で少し止まる）
 
 > 要約: Scene Graphのentityで、行って帰ってを繰り返す足場やリフトを作りたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -120,7 +120,7 @@ Mover.Play()
 
 ### 途中で止めたい
 
-`Pause()`で止めて、`Play()`で止めた所から再開できます。`Stop()`も止めた位置に残りますが（v44.00の実機で1回確認）、次の`Play()`がどこから始まるかは確認していません。往復の範囲を保ちたいときは`Pause()`を使ってください。
+`Pause()`で止めて、`Play()`で止めた所から再開できます。`Stop()`も、v44.00のセッションでは止めた位置に残りました。ただし次の`Play()`は続きからではなく、アニメーションを最初から始めます（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。往復の範囲を保ちたいときは`Pause()`を使ってください。
 
 ```verse
 # 断片
@@ -129,12 +129,8 @@ Mover.Pause()
 
 ## 気をつけること
 
-- 乗ったプレイヤーは、片道600cmの移動では足場と一緒に運ばれました（v44.10、1人。[DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)）。往復を繰り返した場合と、2人以上で乗った場合はまだ確認していません。
+- v44.10のセッションで1人が乗ったとき、片道600cmの移動では足場と一緒に運ばれました（[DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)）。
 - 当たりのある足場の扱いは[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)も見てください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) ／ [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) ／ [FallReset](FallReset.md)

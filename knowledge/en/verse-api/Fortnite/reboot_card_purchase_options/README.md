@@ -1,7 +1,7 @@
 # reboot_card_purchase_options
 
 > Summary: reboot_card_purchase_options
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

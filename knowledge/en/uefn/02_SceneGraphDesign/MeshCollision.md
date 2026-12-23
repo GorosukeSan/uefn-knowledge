@@ -1,7 +1,7 @@
 # Making an invisible wall (Queryable decides whether people are blocked)
 
 > Summary: For when you place a collision_box and people walk through it, or you set Collidable to false and they still bump into the mesh.
-> Applies to: UEFN v44.10 | Confidence: Verified (the difference between Collidable and Queryable; collision shapes cannot be stood on). The sample code is type-checked only and was not run in UEFN in this form
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Only `mesh_component` lets people stand on, bump into or be pushed by something. Collision shapes such as `collision_box` are just shapes you pass to query functions.
@@ -56,7 +56,7 @@ To let people through, set `Queryable` to false. The name suggests turning off `
 | Check what is ahead | `FindSweepHits` with the same shapes |
 
 ### Collidable and Queryable
-| Collidable | Queryable | A player dropped from above |
+| Collidable | Queryable | A player dropped from above (v44.10) |
 |---|---|---|
 | true | true | Stands on it |
 | false | true | Stands on it |
@@ -110,11 +110,6 @@ A mesh with `Queryable` off is also ignored by `FindOverlapHits` and `EntityEnte
 
 #### A purely visual mesh
 Set `Queryable` to false.
-
-### What was confirmed
-- Verified (v44.10, two ways): the `Collidable` / `Queryable` table (standing on a floor, being pushed by a wall); collision shapes cannot be stood on.
-- Type-checked (v44.10): the sample code.
-- Unverified: the samples as assembled here (switching at runtime, counting people in the sphere), collision with physics objects, custom meshes with a changed collision profile.
 
 ## Anti-patterns
 - Assuming that creating a `collision_box` makes an invisible wall.

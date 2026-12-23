@@ -1,7 +1,7 @@
 # has_objective.SetObjective
 
 > 要約: 目標（`objective`）を `InObjective` に置き換える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetObjective<native_callable><public>(InObjective:objective)<transacts>:void = e
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `basic_quest を has_objective として受け、SetObjective(別の objective) → Objective が入れ替わったか → quest 側の GetProgress の元になる objective` → `3.000000 -> 7.000000 (quest 7.000000)`
+- v44.00: `basic_quest を has_objective として受け、SetObjective(別の objective) → Objective が入れ替わったか → quest 側の GetProgress の元になる objective` → `3.000000 -> 7.000000 (quest 7.000000)`
 
 ## 例
 ```verse

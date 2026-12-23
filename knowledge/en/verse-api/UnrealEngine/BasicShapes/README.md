@@ -1,7 +1,7 @@
 # BasicShapes (/UnrealEngine.com/BasicShapes)
 
 > Summary: Module import path: /UnrealEngine.com/BasicShapes
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: 
+> Applies to: UEFN v44.10 | Module:
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ BasicShapes<public> := module:
     cylinder<public> := class<final><public>(mesh_component):
 ```
 
-## Usage (Verified (v43.12, in the editor))
+## Usage (v43.12)
 ```verse
 using { /UnrealEngine.com/BasicShapes }
 

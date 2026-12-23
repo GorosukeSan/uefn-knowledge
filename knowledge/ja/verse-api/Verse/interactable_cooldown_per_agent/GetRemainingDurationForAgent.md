@@ -1,7 +1,7 @@
 # interactable_cooldown_per_agent.GetRemainingDurationForAgent
 
 > 要約: その agent の個人クールダウンの残り秒。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ GetRemainingDurationForAgent<final><native><public>(Agent:agent)<transacts>:floa
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `個人クールダウン 4 秒で Start→Succeed の前後と 1 秒後` → `before=0.000000 afterSucceed=0.000000 after1s=0.000000`
-- 片側だけ確認（v44.00 実機）: `個人クールダウン 4 秒で Start（即成功）の前後と 1 秒後` → `before=0.000000 afterSuccess=3.899819 after1s=2.897995 started=1 succeeded=1 canceled=0`
+- v44.00: `個人クールダウン 4 秒で Start→Succeed の前後と 1 秒後` → `before=0.000000 afterSucceed=0.000000 after1s=0.000000`
+- v44.00: `個人クールダウン 4 秒で Start（即成功）の前後と 1 秒後` → `before=0.000000 afterSuccess=3.899819 after1s=2.897995 started=1 succeeded=1 canceled=0`
 
 ## 仕様
 - 個人クールダウン 4 秒で `Start[]` が成功した直後は約 3.9 秒、1 秒後は約 2.9 秒（UEFN 実機の記録）。Start の前は 0。

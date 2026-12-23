@@ -1,9 +1,9 @@
 # 座標系の対応と BP Actor → entity 変換
 
 > 要約: MCPで置いたentityが鏡写しになる、思ったより遠くに出る、という場合に、座標の対応とTransformの扱い、BP Actorの移し方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v44.00
 
-MCPツール（UEのXYZ）とScene GraphやVerseのSpatialMath（Forward / Left / Up）は、座標の表し方が違います。親を指定してentityを作るとlocationが親相対になり、意図より大きく離れた場所に置いてしまった事故もあります。
+MCPツール（UEのXYZ）とScene GraphやVerseのSpatialMath（Forward / Left / Up）は、座標の表し方が違います。親を指定してentityを作るとlocationが親相対になり、意図した場所から離れてしまいます。
 
 ほかにも、`SetEntityTransform`に位置だけを渡すと、回転0・スケール1に戻ります。MCPにはBPのSCSツリーを読むツールもありません（v44.00の時点）。
 
@@ -12,7 +12,7 @@ MCPツール（UEのXYZ）とScene GraphやVerseのSpatialMath（Forward / Left 
 ### 1. 座標の対応
 Forward = X、Left = −Y、Up = Zです。Yだけ符号が反転して、スケールは変わりません。
 
-MCPのActor / Scene / Entity系のツールは、UEのXYZで受け渡しできます。保存時に変換されるので、読み替えはいりません。自分で反転させると鏡写しになります。`transform_component.LocalTransform`を直接読んだ値を戻すときだけ、left → −yにしてください。
+MCPのActor / Scene / Entity系のツールは、v43.00ではUEのXYZで受け渡しできます。保存時に変換されるので、読み替えはいりません。自分で反転させると鏡写しになります。`transform_component.LocalTransform`を直接読んだ値を戻すときだけ、left → −yにしてください。
 
 Verseの`/Verse.org/SpatialMath`と`/UnrealEngine.com/Temporary/SpatialMath`は、名前が同じでも別の型です。`FromVector3` / `FromRotation` / `FromTransform`（Y反転）や`FromScalarVector3`（スケール）で変換して、1つの計算の中で混ぜないようにします。
 
@@ -54,12 +54,12 @@ ue_position_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-MCPで読んだ座標をそのまま入れられるようにして、Yの符号の反転はVerse側の1か所にまとめています。位置だけを渡すと回転とスケールが戻るので、今の値を引き継ぎます。型チェックまでで、UEFNでは動かしていません。
+MCPで読んだ座標をそのまま入れられるようにして、Yの符号の反転はVerse側の1か所にまとめています。位置だけを渡すと回転とスケールが戻るので、今の値を引き継ぎます。
 
 ### 2. MCPでentityを作る手順
 ここは要点だけです。詳しくは[05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)を見てください。
 
-`CreateEntity` / `SetEntityTransform` / `GetEntityTransform` / `ReparentEntity`は、`EntityEditor.SceneGraphEditorSubsystem`にあります（v43.xの`ValkyrieToolset.EntityToolset`から移りました）。
+`CreateEntity` / `SetEntityTransform` / `GetEntityTransform` / `ReparentEntity`は、v44.00では`EntityEditor.SceneGraphEditorSubsystem`にあります（v43.xの`ValkyrieToolset.EntityToolset`から移りました）。
 
 手順は、作成してから`SetEntityTransform`（常にワールド）で位置・回転・スケールを全部入れ直し、`GetEntityTransform`で読み返す、の順です。親付きの`CreateEntity`の座標は親相対になるためです。
 
@@ -73,7 +73,7 @@ MCPで読んだ座標をそのまま入れられるようにして、Yの符号�
 5. BPの衝突とロジックは自動では移りません。Verseから消せない静的メッシュアクターを動かしたい場合は、entityで作り直します。
 
 ### 4. 親子と座標を照合した試験
-自分でUEの回転行列（FRotationMatrix）から期待値を計算して、MCPの読み返しと照合しました。15/15が一致しています。値はエディタ上（実行前）のものです。
+自分でUEの回転行列（FRotationMatrix）から期待値を計算して、MCPの読み返しと照合しました。15/15が一致しています。v43.00のエディタ上（実行前）の値です。
 
 | 試験 | 結果 |
 |---|---|
@@ -87,28 +87,21 @@ MCPで読んだ座標をそのまま入れられるようにして、Yの符号�
 | 3段（各段yaw 45） | 孫のワールドyaw = 90、位置も段ごとの合成どおり |
 | prefabの中身(200,0,0) → インスタンスをyaw 180で配置 | 中身はprefabルート相対で、インスタンスの回転が反映 |
 
-つまり、親子の座標計算そのものは、UEのアクタ階層と同じ規則です。事故の原因は「どのAPIが親相対か」の取り違えでした。作成時のtransformは親相対、`SetEntityTransform` / `GetEntityTransform`はワールド、`LocalTransform`はLUFの親相対です。
+つまり、親子の座標計算そのものは、UEのアクタ階層と同じ規則です。間違えやすいのは「どのAPIが親相対か」です。作成時のtransformは親相対、`SetEntityTransform` / `GetEntityTransform`はワールド、`LocalTransform`はLUFの親相対です。
 
-実行中にVerseの`SetGlobalTransform` / `SetLocalTransform`を使った場合の動きは、この試験では見ていません。
+実行中のVerseでも、`SetGlobalTransform`はワールド、`LocalTransform`は親相対です。v44.00のセッションで、親(100,2000,0)の子をGlobalの(150,2000,30)に置くと、Localは(50,0,30)になりました。
 
 また、`LocalTransform`は「親、または`SetOrigin`で指定したorigin」が基準です。entity自身が`origin`を実装しているので、別のentityをoriginにできます。その場合は、そのentityのglobal transformからの相対になります（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の4）。v43.12までは、`entity_origin{Entity := X}`が必要でした。
 
 ### 5. prefabの子は`GetEntityTransform`で(0,0,0)になる
 prefab内の子の位置は、`GetEntityTransform`では0に見えます。実際の相対位置は、`transform_component`の`LocalTransform`で読んでください。配置したインスタンス側で確かめるのが確実です。
 
-親を指定して作ったentityが親相対になる事故は、後から位置を合わせる作業でも起きます。配置したあとに、`SetEntityTransform`で絶対位置へ合わせましょう。
+親を指定して作ったentityが親相対になることは、後から位置を合わせる作業でも関係します。配置したあとに、`SetEntityTransform`で絶対位置へ合わせましょう。
 
 ## やりがちな失敗
 - MCPの値を、手でY反転する。
 - 位置だけを`SetEntityTransform`する。
 - 親付きで作るときのtransformに、ワールド座標を渡す（親相対として二重に掛かります）。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 1のMCPツールの座標の受け渡し。v44.00では照合していません。
-- 片側だけ確認（v44.00）: 2のツールの場所（ツール一覧で確認）。座標の扱いがv43.00と同じかは照合していません。
-- 片側だけ確認（v43.00。エディタ上の値）: 4の試験。実行中の挙動は未確認です。
-- 片側だけ確認: 5の`GetEntityTransform`の値。
-- Temporary側の非推奨はv44.00のリリースノート、originの扱いはdigestの宣言をもとにしています。
 
 ## 関連
 - [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)

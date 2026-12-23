@@ -1,7 +1,7 @@
 # Time a run and keep each player's personal best
 
 > Summary: For obstacle courses and races where the time is shown and the best one is saved. Place a start trigger and a goal trigger.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 The start time has to be kept per player, and a best time has to survive after the player leaves the island.
@@ -188,13 +188,11 @@ Add `ResetTrigger.TriggeredEvent.Subscribe(OnReset)` to the subscriptions. A tri
             set SessionBest = option{Elapsed}
             MessageDevice.Show(LeaderText(Player), ?DisplayTime := 3.0)
 ```
-This record is not saved and lasts for the current game only. Also add `set SessionBest = false` at the top of `OnBegin`, so an earlier record does not remain after a restart. Whether a `player` in a `message` shows up as a name has not been checked in UEFN. Showing both messages on one device may replace the personal time right away, so use a second `hud_message_device` if that matters.
+This record is not saved and lasts for the current game only. Also add `set SessionBest = false` at the top of `OnBegin`, so an earlier record does not remain after a restart. For the player's name, put the `player` into the `message` as is instead of converting it to a string (item 1 of [UITextLocalization](../03_UI_Presentation/UITextLocalization.md)). Showing both messages on one device may replace the personal time right away, so use a second `hud_message_device` if that matters.
 
 ## Anti-patterns
 - Treating the saved type as freely changeable after publishing. Plan to only add fields. See [persistable type rules](../01_VerseLanguage/PersistableTypeRules.md).
 - Adding many player `weak_map`s. There is a limit per island. See [choosing weak_map keys](../01_VerseLanguage/WeakMapScopes.md).
-
-Verification: the sample and fragments are type-checked on v44.10. The standalone checker does not enforce the persistent variable limit. Behavior in UEFN, including persistence across sessions, is unverified.
 
 ## Related
 - [Persistable type rules](../01_VerseLanguage/PersistableTypeRules.md)

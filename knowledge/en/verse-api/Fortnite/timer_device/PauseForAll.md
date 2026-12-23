@@ -1,7 +1,7 @@
 # timer_device.PauseForAll
 
 > Summary: Pauses the timer for all `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ PauseForAll<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Start → PauseForAll → after 0.5 seconds` → `atPause=9.699456 0.5sLater=9.699456`
+- v44.00: `Start → PauseForAll → after 0.5 seconds` → `atPause=9.699456 0.5sLater=9.699456`
 <!-- CHK:BEGIN -->
 
 ## Example

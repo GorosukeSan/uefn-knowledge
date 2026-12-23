@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.EndFire
 
 > Summary: Ends firing the weapon, as if the wielder had released the fire input.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ EndFire<native><public>():void
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsFiring → BeginFire → 0.2 seconds → IsFiring → EndFire → IsFiring (no owner, outside / inside the scene)` → `offScene: firing0=0 afterBegin=0 afterEnd=0 inScene: firing0=0 afterBegin=0 afterEnd=0` (on a weapon with no owner, IsFiring does not succeed even after BeginFire)
+- v44.00: `IsFiring → BeginFire → 0.2 seconds → IsFiring → EndFire → IsFiring (no owner, outside / inside the scene)` → `offScene: firing0=0 afterBegin=0 afterEnd=0 inScene: firing0=0 afterBegin=0 afterEnd=0` (on a weapon with no owner, IsFiring does not succeed even after BeginFire)
 
 ## Example
 ```verse

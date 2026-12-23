@@ -1,7 +1,7 @@
 # gameplay_camera_device.AddTo
 
 > 要約: カメラを`Agent`のカメラスタックに追加し、アクティブなカメラにする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -17,10 +17,10 @@ AddTo<public>(Agent:agent):void = external {}
 - カメラのデバイスは Scene Graph の `camera_director_component` とは別の仕組みに見える（プレイヤーの子孫の camera_component の数は 1 のまま）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `一人称のデバイスで AddTo → 1 秒後の視点 → RemoveFrom → 1 秒後` → `first_person: before[view-root=(81,73,77) yaw=160 pitch=0 cams=1] addTo[view-root=(4,73,9) yaw=160 pitch=0 cams=1] removeFrom[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1]`
-- 片側だけ確認（v44.00 実機）: `固定点のデバイスで AddTo → 視点 → RemoveFrom` → `fixed_point: before[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] addTo[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] removeFrom[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1]`
-- 片側だけ確認（v44.00 実機）: `orbit のデバイスで AddTo → 視点 → RemoveFrom` → `orbit: before[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1] addTo[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1] removeFrom[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1]`
-- 片側だけ確認（v44.00 実機）: `Perspective のデバイスで AddTo → 視点 → RemoveFrom` → `fixed_angle: before[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1] addTo[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1] removeFrom[view-root=(-40,124,-256) yaw=0 pitch=0 cams=1]`
+- v44.00: `一人称のデバイスで AddTo → 1 秒後の視点 → RemoveFrom → 1 秒後` → `first_person: before[view-root=(81,73,77) yaw=160 pitch=0 cams=1] addTo[view-root=(4,73,9) yaw=160 pitch=0 cams=1] removeFrom[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1]`
+- v44.00: `固定点のデバイスで AddTo → 視点 → RemoveFrom` → `fixed_point: before[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] addTo[view-root=(-3003,-103,3554) yaw=0 pitch=0 cams=1] removeFrom[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1]`
+- v44.00: `orbit のデバイスで AddTo → 視点 → RemoveFrom` → `orbit: before[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1] addTo[view-root=(-50,73,-100) yaw=0 pitch=0 cams=1] removeFrom[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1]`
+- v44.00: `Perspective のデバイスで AddTo → 視点 → RemoveFrom` → `fixed_angle: before[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1] addTo[view-root=(0,1160,-507) yaw=0 pitch=0 cams=1] removeFrom[view-root=(-40,124,-256) yaw=0 pitch=0 cams=1]`
 
 ## 例
 ```verse

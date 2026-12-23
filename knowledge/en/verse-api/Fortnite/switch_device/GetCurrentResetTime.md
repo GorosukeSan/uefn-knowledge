@@ -1,7 +1,7 @@
 # switch_device.GetCurrentResetTime
 
 > Summary: Returns the time, in seconds, before the switch will reset itself to default. Returns -1.0 if *Store State Per Player* is *Yes* or if  there is no active reset timer.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@ GetCurrentResetTime<public>(Agent:agent):float = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetStateResetTime(3) → turn on and GetCurrentResetTime after 0.5 seconds` → `idle=-1.000000 0.5sAfterOn=2.499093 agent=2.499093`
+- v44.00: `SetStateResetTime(3) → turn on and GetCurrentResetTime after 0.5 seconds` → `idle=-1.000000 0.5sAfterOn=2.499093 agent=2.499093`
 <!-- CHK:BEGIN -->
 
 ## Notes

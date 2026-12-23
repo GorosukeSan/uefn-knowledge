@@ -1,7 +1,7 @@
 # Map.AddMapLayer
 
 > Summary: Adds a `map_layer` to the simulation entity. Registered layers are dropped when the round ends, add them again for the next round. Returns an error if the layer is already registered or the entity is not in a world.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -16,10 +16,10 @@
 - Extension function: call `X.AddMapLayer(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddMapLayer on an entity not in the world → AddMapLayer on an entity in the world → the same layer again → number of GetMapLayers → RemoveMapLayer → RemoveMapLayer again → RemoveMapLayer of another unregistered layer → number of GetMapLayers` → `offWorld=error n=0 | inWorld=ok again=error n=1 | remove=ok removeAgain=error removeOther=error n=0`
-- Partially verified (v44.00, in the editor): `Read GetMapLayers of a layer added to an entity from that entity, another entity and the simulation entity. RemoveFromParent the entity with the layer → after 0.5 seconds. Default of Priority, and NaN / Inf` → `prio default=0.000000 NaN=0.000000 Inf=0.000000 defaultWidth=500.000000 | own=1 other=1 sim=1 addFromOther=error | entity removed: own=0 sim=1 en=1 act=1 | removeFromOther=ok en=1 act=0`
-- Verified (v44.00, in the editor; return value and the number of GetMapLayers): an error on an entity not in the world, success on an entity in the world, and an error on the second time for the same layer.
-- Verified (v44.00, in the editor; the count seen from the simulation entity and IsActiveFor): registrations are kept in one place, the simulation entity. The layer remains and stays visible even after RemoveFromParent on the entity used to register. To remove it, call RemoveMapLayer.
+- v44.00: `AddMapLayer on an entity not in the world → AddMapLayer on an entity in the world → the same layer again → number of GetMapLayers → RemoveMapLayer → RemoveMapLayer again → RemoveMapLayer of another unregistered layer → number of GetMapLayers` → `offWorld=error n=0 | inWorld=ok again=error n=1 | remove=ok removeAgain=error removeOther=error n=0`
+- v44.00: `Read GetMapLayers of a layer added to an entity from that entity, another entity and the simulation entity. RemoveFromParent the entity with the layer → after 0.5 seconds. Default of Priority, and NaN / Inf` → `prio default=0.000000 NaN=0.000000 Inf=0.000000 defaultWidth=500.000000 | own=1 other=1 sim=1 addFromOther=error | entity removed: own=0 sim=1 en=1 act=1 | removeFromOther=ok en=1 act=0`
+- v44.00: an error on an entity not in the world, success on an entity in the world, and an error on the second time for the same layer.
+- v44.00: registrations are kept in one place, the simulation entity. The layer remains and stays visible even after RemoveFromParent on the entity used to register. To remove it, call RemoveMapLayer.
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # playable
 
 > 要約: 再生・一時停止・再開などを持つ抽象的な再生可能オブジェクトを表すインターフェース。`IsPlaying`・`IsPaused` などを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

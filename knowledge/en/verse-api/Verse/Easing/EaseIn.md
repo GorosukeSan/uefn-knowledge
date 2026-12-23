@@ -1,7 +1,7 @@
 # Easing.EaseIn
 
 > Summary: Ease-in interpolation function. `EaseIn` animations start slow, then speed up towards the end.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse/Easing`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse/Easing`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ EaseIn<native_callable><public>(Value:float)<reads>:float = external {}
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `EaseIn(0.25), (0.5)` → `0.093465 0.315357`
+- v44.00: `EaseIn(0.25), (0.5)` → `0.093465 0.315357`
 
 ## Notes
 - `EaseIn` becomes 0 when given 1.5 (UEFN, in the editor).

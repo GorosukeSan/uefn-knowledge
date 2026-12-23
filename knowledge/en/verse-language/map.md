@@ -1,7 +1,7 @@
 # map (`[k]v`)
 
 > Summary: `[k]v` is a value-type table from keys to values. It keeps insertion order, and `M[K]` fails for a missing key. `set M[K] = V` must be in a failure context. Removing a key with `set M[K] : false` is not available as of UEFN v44.00 (V3502).
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 - Literal `map{1 => "a", 2 => "b"}`, empty `M:[string]int = map{}`. Mixing value or key types yields a common type.
@@ -26,10 +26,10 @@
 - A nested `set H["x"][2] = 2` fails if the outer key is missing.
 - Additions in a failure context are rolled back on failure.
 - Adding while iterating with `for` does not change the number of iterations.
-- `set M[K] : false` runs in the standalone (UE6) runtime, but the type checker matching UEFN v44.00 reports V3502. Rebuild the map as in `RemoveKey` below.
+- `set M[K] : false` runs in the Verse runtime of the UE6 development branch, but the type checker matching UEFN v44.00 and v44.10 reports V3502. Rebuild the map as in `RemoveKey` below.
 
 ## Observed behaviour
-A UEFN live session (v44.00) matched the standalone runtime (Verified).
+The following hold in a UEFN live session (v44.00).
 - Order after add and update, struct keys (an omitted field equals the default), keys of structs holding floats (0.0 and -0.0, and NaNs, are one key), tuple keys.
 
 ## Samples

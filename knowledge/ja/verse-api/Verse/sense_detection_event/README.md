@@ -1,7 +1,7 @@
 # sense_detection_event
 
 > 要約: すべての感覚検出イベントに共通するフィールドを持つ `scene_event`。検出対象 `DetectedEntity` と検出状態 `DetectionState` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

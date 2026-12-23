@@ -1,7 +1,7 @@
 # vector2.IsFinite
 
 > Summary: Returns `V` if all components are finite. Fails if any of the components are not finite.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -24,7 +24,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsFinite[] of (1,2) and (Inf,0)` → `finite=ok inf=fail`
+- v44.00: `IsFinite[] of (1,2) and (Inf,0)` → `finite=ok inf=fail`
 
 ## Notes
 - The return value is the same as the input. Because it has the form `if (F := V.IsFinite[])`, the verified value can be used as is.

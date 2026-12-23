@@ -1,7 +1,7 @@
 # has_tags.RemoveAllTags
 
 > Summary: Removes all tag instances of type `tag_type`, succeeds if at least one instance was removed, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ RemoveAllTags<native_callable><public>(tag_type:castable_subtype(tag))<transacts
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveAllTags[p24_parent_tag] on an entity with child, parent and a` → `removeParent=ok parent?=f child?=f a?=t`
-- Partially verified (v44.00, in the editor): `RemoveAllTags[p24_child_tag] on an entity that has only parent` → `removeChildOnParent=fail parent?=t`
+- v44.00: `RemoveAllTags[p24_parent_tag] on an entity with child, parent and a` → `removeParent=ok parent?=f child?=f a?=t`
+- v44.00: `RemoveAllTags[p24_child_tag] on an entity that has only parent` → `removeChildOnParent=fail parent?=t`
 
 ## Example
 ```verse

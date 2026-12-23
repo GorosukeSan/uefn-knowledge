@@ -1,7 +1,7 @@
 # score_manager_device
 
 > Summary: Used to manipulate scores using in-experience triggers. If *Activating Team* is set to a specific team, then you should use the `agent` overloads of each function. The `agent`'s team will be used to determine if that `agent` is allowed to affect the state of the device.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -83,6 +83,3 @@ score_manager_device<public> := class<concrete><final>(creative_device_base):
 | [GetScoreAward](GetScoreAward.md) | Returns the score to be awarded by the next activation. |
 | [SetToAgentScore](SetToAgentScore.md) | Sets the score to be awarded by the next activation to `Agent`'s current score. |
 | [GetCurrentScore](GetCurrentScore.md) | Returns the current score for `Agent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

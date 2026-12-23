@@ -1,7 +1,7 @@
 # quest_reward.Preview
 
 > Summary: Returns the memberships `Grant` would pay right now; runs no payout and fires nothing.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Preview<native><final><public>(Memberships:[](/Verse.org:)Progression.quest_memb
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Preview with one player's membership` → `preview=1 granted=0 calls=0`
+- v44.00: `Preview with one player's membership` → `preview=1 granted=0 calls=0`
 
 ## Example
 ```verse

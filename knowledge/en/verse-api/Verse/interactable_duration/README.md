@@ -1,7 +1,7 @@
 # interactable_duration
 
 > Summary: Used to set an interaction duration.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -37,7 +37,7 @@ interactable_duration<native><public> := class<concrete>:
 | [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | Sets an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this compone |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of interactable_duration{}` → `default=(duration=0.000000,maxSimul=none)`
+- v44.00: `Defaults of interactable_duration{}` → `default=(duration=0.000000,maxSimul=none)`
 
 ## Specification
 - Create it with `interactable_duration{}` (all fields have defaults with `<concrete>`). The defaults are `InteractDuration` = 0.0 and `MaxSimultaneousInteractors` = unset (UEFN editor record).

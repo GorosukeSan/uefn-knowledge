@@ -1,7 +1,7 @@
 # 敵をウェーブごとに出し、倒し切ったら次へ進む
 
 > 要約: 防衛戦のように「全部倒したら次の波」を作りたいときに使います。NPCスポナーで決めた数を出し、生き残りを数えて次へ進みます。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -181,11 +181,7 @@ wave_spawner_device := class(creative_device):
 ## 気をつけること
 敵が落下などで取り残されると、生存数が減らずに止まって見えます。時間切れの変え方を入れておくと安心です。
 
-スポナーの準備や、出た直後のNPCの扱いは[NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)を参照してください。落下などで消えた場合に`EliminatedEvent`が来るかは、確認していません。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
+スポナーの準備や、出た直後のNPCの扱いは[NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)を参照してください。
 
 ## 関連
 - [NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)

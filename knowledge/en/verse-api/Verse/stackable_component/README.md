@@ -1,7 +1,7 @@
 # stackable_component
 
 > Summary: A component that when attached to an entity allows for it to merge or 'stack' with other entities with compatible components.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

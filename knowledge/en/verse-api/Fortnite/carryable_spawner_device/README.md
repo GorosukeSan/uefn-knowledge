@@ -1,7 +1,7 @@
 # carryable_spawner_device
 
 > Summary: Used to spawn a carryable object into the experience.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -162,5 +162,5 @@ carryable_spawner_device<public> := class<concrete><final>(creative_device_base,
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): placing it from the asset in the editor returns a script error at placement time (cannot read CurrentMinigame), but the device is placed and works. Despawn while it is held makes IsSpawned 0
+- v44.00: placing it from the asset in the editor returns a script error at placement time (cannot read CurrentMinigame), but the device is placed and works. Despawn while it is held makes IsSpawned 0
 <!-- CHK:BEGIN -->

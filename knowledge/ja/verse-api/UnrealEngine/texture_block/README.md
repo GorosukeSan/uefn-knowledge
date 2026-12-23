@@ -1,7 +1,7 @@
 # texture_block
 
 > 要約: テクスチャを表示するウィジェット。画像・ティント・希望サイズ・タイリングの初期値を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -69,4 +69,4 @@ texture_block<native><public> := class(widget):
 | [GetTiling](GetTiling.md) | Gets the tiling option. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `既定の読み返し → SetDesiredSize(400, 400)・SetTint(赤)・SetTiling(Repeat, Stretch) → 読み返し → SetDesiredSize(-10, 0) → 読み返し` → `default size=(32.000000,32.000000) tint=(1.000018,0.999926,0.999927) tiling=Stretch/Stretch | set size=(400.000000,400.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch | sizeNeg size=(-10.000000,0.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch`
+- v44.00: `既定の読み返し → SetDesiredSize(400, 400)・SetTint(赤)・SetTiling(Repeat, Stretch) → 読み返し → SetDesiredSize(-10, 0) → 読み返し` → `default size=(32.000000,32.000000) tint=(1.000018,0.999926,0.999927) tiling=Stretch/Stretch | set size=(400.000000,400.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch | sizeNeg size=(-10.000000,0.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch`

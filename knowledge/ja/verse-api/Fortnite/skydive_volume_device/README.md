@@ -1,7 +1,7 @@
 # skydive_volume_device
 
 > 要約: プレイヤーをスカイダイブ状態にするゾーンを作るデバイス。`effect_volume_device` を継承し、押し出す力や打ち上げ速度を設定でき、入退場やゾーン占有のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -51,6 +51,3 @@ skydive_volume_device<public> := class<concrete><final>(effect_volume_device):
 | [DisableVolumeLocking](DisableVolumeLocking.md) | Disables volume locking which prevents users from leaving the volume once they've entered. |
 | [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the volume. |
 | [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

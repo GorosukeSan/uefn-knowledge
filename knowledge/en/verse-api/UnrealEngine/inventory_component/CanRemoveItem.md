@@ -1,7 +1,7 @@
 # inventory_component.CanRemoveItem
 
 > Summary: Returns a failure reason if the provided item is not present or cannot be removed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@
 - Extension function: call `X.CanRemoveItem(...)` on a value of `inventory_component`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanRemoveItem before / after adding` → `notInInventory=error inInventory=ok itemsAfter=1`
-- Partially verified (v44.00, in the editor): `CanRemoveItem on an equipped item (does not remove; is there no event?)` → `equippedCanRemove=ok stillIn=1 events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
+- v44.00: `CanRemoveItem before / after adding` → `notInInventory=error inInventory=ok itemsAfter=1`
+- v44.00: `CanRemoveItem on an equipped item (does not remove; is there no event?)` → `equippedCanRemove=ok stillIn=1 events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
 
 ## Example
 ```verse

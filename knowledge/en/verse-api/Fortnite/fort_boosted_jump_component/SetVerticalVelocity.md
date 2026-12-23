@@ -1,7 +1,7 @@
 # fort_boosted_jump_component.SetVerticalVelocity
 
 > Summary: fort_boosted_jump_component.SetVerticalVelocity
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -12,10 +12,10 @@ SetVerticalVelocity<native><public>(NewVerticalVelocity:float)<transacts>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_boosted_jump_component.SetVerticalVelocity(2000.0) → read VerticalVelocity back → restore` → `before=80.000000 afterSet=2000.000000 restored=80.000000`
+- v44.00: `fort_boosted_jump_component.SetVerticalVelocity(2000.0) → read VerticalVelocity back → restore` → `before=80.000000 afterSet=2000.000000 restored=80.000000`
 
 ## Specification (declarations)
-- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest). How values outside this range passed to `SetVerticalVelocity` are handled is not verified in the editor.
+- The `@editable_number` of that field is minimum 0.000000 and maximum 10000.000000 (digest).
 
 ## Example
 ```verse

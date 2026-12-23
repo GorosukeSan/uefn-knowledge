@@ -1,7 +1,7 @@
 # cubic_bezier_parameters
 
 > 要約: ベジェ補間のパラメーターを定義する構造体（3次ベジェ曲線）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## 宣言
 ```verse

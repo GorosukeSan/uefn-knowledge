@@ -1,7 +1,7 @@
 # hud_message_device.SetText
 
 > 要約: HUDメッセージが起動されたときに表示する*Message*を`message`で設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetText<public>(Text:message):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetText → Show(プレイヤー) → 0.5 秒 → Hide → ClearAllMessages` → `no error`
+- v44.00: `SetText → Show(プレイヤー) → 0.5 秒 → Hide → ClearAllMessages` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 注意点

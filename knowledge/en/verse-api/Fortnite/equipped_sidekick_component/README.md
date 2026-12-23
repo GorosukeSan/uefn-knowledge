@@ -1,7 +1,7 @@
 # equipped_sidekick_component
 
 > Summary: Component to manage functionality specifically for an agent's equipped Sidekick.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

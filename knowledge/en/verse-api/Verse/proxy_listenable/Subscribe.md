@@ -1,7 +1,7 @@
 # proxy_listenable.Subscribe
 
 > Summary: Subscribe to the underlying listenable with the specified callback.Identical in behavior to subscribing to the underlying listenable directly if it were accessible.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Subscribe<override>(Callback:type {_(:payload):void})<transacts>:cancelable = ex
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Subscribe to a proxy → Signal(1) → Cancel → Signal(10)` → `count=1 sum=1`
+- v44.00: `Subscribe to a proxy → Signal(1) → Cancel → Signal(10)` → `count=1 sum=1`
 
 ## Example
 ```verse

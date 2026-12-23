@@ -1,7 +1,7 @@
 # vector3.MakeUnitVector
 
 > 要約: Makes a unit length `vector3` pointing in the same direction of `V`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -22,7 +22,7 @@
 - 効果は `<reads>`（`Sqrt` が `<reads>` のため）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(3,0,4) と (0,0,0)` → `{Forward = 0.800000, Left = 0.600000, Up = 0.000000} zero={Forward = NaN, Left = NaN, Up = NaN}`
+- v44.00: `(3,0,4) と (0,0,0)` → `{Forward = 0.800000, Left = 0.600000, Up = 0.000000} zero={Forward = NaN, Left = NaN, Up = NaN}`
 
 ## 注意点
 - 0 になりうる向き（2 点の差、速度など）を正規化するときは、先に `IsAlmostZero[...]` で除くか、結果を `IsFinite[]` で確かめる（例）。NaN は `=` では検出できない（NaN どうしの `=` は成功する）。

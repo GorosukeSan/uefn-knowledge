@@ -1,7 +1,7 @@
 # occupancy_component.Vacate
 
 > Summary: Clear the occupant. No-op when unoccupied.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Vacate<final><public>()<transacts>:void = external {}
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Occupy by X → Vacate → Occupy by Y, and Vacate twice while empty` → `vacated[en=t can=t occupant=none] reocc=ok empty_vacate=done`
+- v44.00: `Occupy by X → Vacate → Occupy by Y, and Vacate twice while empty` → `vacated[en=t can=t occupant=none] reocc=ok empty_vacate=done`
 
 ## Specification
 - In the editor: `Occupy` → `Vacate` with X gives `occupant=none`, and `Occupy` with another entity succeeds. Calling `Vacate` twice while empty causes no error.

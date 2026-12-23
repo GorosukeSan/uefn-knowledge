@@ -1,7 +1,7 @@
 # fort_vehicle_seat.SetOccupant
 
 > 要約: `Agent`をこのシートに座らせようとする。座席が埋まっている、または座れない場合は失敗する（`<decides>`）。`false`を渡すと座っている`agent`を降ろす。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Vehicles`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetOccupant<native><public>(Value:?agent)<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `車の GetSeats の席ごとの IsDriverSeat・Occupant → 2 番目の席に SetOccupant(P) → GetVehicle・GetPassengers・GetDrivers → 運転席に SetOccupant(P) → SetOccupant(false)` → `seats=2 driverFlags=10 start occ=0 drv=0 pas=0 in=0 | seat2 ok=1 seatOcc=1 occ=1 drv=0 pas=1 in=1 | seat1 ok=0 seatOcc=0 occ=1 drv=0 pas=1 in=1 | clear ok=0 seatOcc=0 occ=1 in=1`
+- v44.00: `車の GetSeats の席ごとの IsDriverSeat・Occupant → 2 番目の席に SetOccupant(P) → GetVehicle・GetPassengers・GetDrivers → 運転席に SetOccupant(P) → SetOccupant(false)` → `seats=2 driverFlags=10 start occ=0 drv=0 pas=0 in=0 | seat2 ok=1 seatOcc=1 occ=1 drv=0 pas=1 in=1 | seat1 ok=0 seatOcc=0 occ=1 drv=0 pas=1 in=1 | clear ok=0 seatOcc=0 occ=1 in=1`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # fort_trace_weapon_component
 
 > 要約: （武器 entity）ヒットスキャン武器の component。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -299,5 +299,5 @@ fort_trace_weapon_component<native><public> := class<internal>(fort_weapon_compo
 | [SetAllowAimDownSightsDuringReload](SetAllowAimDownSightsDuringReload.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `AssaultRifle_BR_PreSeason_Common{} を作ってシーンに入れ、付いている component の種類` → `kinds=other,other,item,other,other,other,transform`
-- 片側だけ確認（v44.00 実機）: `assault_rifle_template{}` の `GetComponent[fort_trace_weapon_component]` は成功する。既定値は Damage 35.0・FireRate 3.9・MaxRange 27500.0・ReloadTime 2.53・MagazineCapacity 25・ShotAmmoCost 1・倍率はすべて 1.0・RangeDamageMultiplier 5 段・WeaponFireSound 3 個・ほかの音は 1 個・AllowAimDownSightsDuringReload true・AllowAimDownSightsInAir false。float の setter は負の値を 0.0 に、MagazineCapacity は 1 未満を 1 に、ShotAmmoCost は 0 未満を 0 にする
+- v43.12: `AssaultRifle_BR_PreSeason_Common{} を作ってシーンに入れ、付いている component の種類` → `kinds=other,other,item,other,other,other,transform`
+- v44.00: `assault_rifle_template{}` の `GetComponent[fort_trace_weapon_component]` は成功する。既定値は Damage 35.0・FireRate 3.9・MaxRange 27500.0・ReloadTime 2.53・MagazineCapacity 25・ShotAmmoCost 1・倍率はすべて 1.0・RangeDamageMultiplier 5 段・WeaponFireSound 3 個・ほかの音は 1 個・AllowAimDownSightsDuringReload true・AllowAimDownSightsInAir false。float の setter は負の値を 0.0 に、MagazineCapacity は 1 未満を 1 に、ShotAmmoCost は 0 未満を 0 にする

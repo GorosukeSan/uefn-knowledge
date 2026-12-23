@@ -1,7 +1,7 @@
 # guard_awareness_component
 
 > Summary: Fortnite Guard perception management
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

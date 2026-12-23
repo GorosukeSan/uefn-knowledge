@@ -1,7 +1,7 @@
 # grind_rail_device
 
 > 要約: カスタマイズ可能なグラインドレールを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -43,6 +43,3 @@ grind_rail_device<public> := class<concrete><final>(creative_device_base):
 | [SetRailColor](SetRailColor.md) | Sets the color of the Grind Rail. |
 | [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
 | [Show](Show.md) | Make this track visible. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # quest_reward_grant_event_data
 
 > Summary: Delivered by `quest_reward.GrantEvent`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

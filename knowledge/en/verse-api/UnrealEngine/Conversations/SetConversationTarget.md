@@ -1,7 +1,7 @@
 # Conversations.SetConversationTarget
 
 > Summary: Sets the persona the player will attempt to prompt when they use the relevant hotkey. The persona must be in the voice channel with the player in order for the player to be able to successfully prompt.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # quest_complete_event_data
 
 > 要約: `quest_collection.CompleteEvent` が届けるデータ構造体。`Quest` と完了理由 `Reason` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

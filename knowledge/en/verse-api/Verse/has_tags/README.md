@@ -1,7 +1,7 @@
 # has_tags
 
 > Summary: An interface representing a mutable collection of tags.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation/Tags`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation/Tags`
 
 ## Declaration
 ```verse
@@ -44,4 +44,4 @@ has_tags<native><public> := interface<epic_internal>:
 | [ContainsAnyTag](ContainsAnyTag.md) | Succeeds if at least of the types in `tag_types` is found in this container, fails otherwise. Note that this means that |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Put an entity and a creative_device in []has_tags and follow the same steps with AddTag / ContainsTag` → `entity,device=tt`
+- v44.00: `Put an entity and a creative_device in []has_tags and follow the same steps with AddTag / ContainsTag` → `entity,device=tt`

@@ -1,7 +1,7 @@
 # comparable
 
 > 要約: mapのキーにしたい型や、`=`で比べたい型がエラーになる。どんな型なら比べられるのかをまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -50,9 +50,6 @@ G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 `1/2 = 0.5`、`option{1} = 1`、`true = 1`は、コンパイルは通りますが必ず失敗します。
 
 intとfloatを比べると、いつも失敗側に進みます。optionの中身と比べたい場合は、直接比べずに`Opt? = 42`と書いてあげましょう。
-
-## 確認したこと
-- 確認済み（v44.10）: `1/2 = 0.5`、`option{1} = 1`、`true = 1`がコンパイルを通って、必ず失敗すること。
 
 ## 関連
 [comparison](comparison.md) ／ [map](map.md) ／ [where](where.md) ／ [any](any.md) ／ [unique](unique.md) ／ [OverloadRules](../uefn/01_VerseLanguage/OverloadRules.md)

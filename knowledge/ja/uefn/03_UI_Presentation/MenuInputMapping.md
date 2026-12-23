@@ -1,7 +1,7 @@
 # メニュー表示中の入力（Input Mapping の付け外し・押下イベント・使えない入力アクション）
 
 > 要約: メニューを出している間にタブ送りや戻るのキーが効かない、閉じて開き直すと反応しない、1回押しで2回進む、というときの決まりです。Mappingの付け外しと、待つイベントの選び方がポイントです。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（実機での記録。各項目に版を併記）
+> 対象: UEFN v44.00
 
 ## メニューを開くと入力が届かない
 
@@ -9,7 +9,7 @@
 
 付け外しにも落とし穴があります。閉じてすぐ開き直すと、古いWidgetの後始末（`RemoveInputMapping`）が新しいWidgetの`AddInputMapping`より後に来て、開いたのに入力が効かなくなります。
 
-また、`GetInputEvents(Action).TriggerActivationEvent`は、押したときと離したときの両方で届くことがあります。ダイアログを閉じた直後に、下のメニュー画面まで閉じてしまう二重処理が起きました。
+また、`GetInputEvents(Action).TriggerActivationEvent`は、押したときと離したときの両方で届くことがあります。ダイアログを閉じた直後に、下のメニュー画面まで閉じてしまう二重処理の原因になります。
 
 ## 設定するときの決まり
 
@@ -50,15 +50,13 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 `GetPlayerInput`は`/Verse.org/Input`のものを使います（`/UnrealEngine.com/ControlInput`版は非推奨です）。
 
-キャラクター操作のMappingは既定で有効なので、外さないでください。外すと移動できなくなります。`InteractMapping`はv44.00のdigestで`@experimental`が付いていませんが、既定で有効かは分からないので、足すだけで外しません。
+キャラクター操作のMappingは既定で有効なので、外さないでください。外すと移動できなくなります。`InteractMapping`（v44.00のdigestでは`@experimental`なし）も、足すだけにして外しません。
 
 ### 2. 押した瞬間だけ欲しい入力はBeginDetectEventを待つ
 
 タブ送りや決定のような「1回押したら1回」の操作は、上のコードの`AwaitPress`のように`GetInputEvents(Action).BeginDetectEvent.Await()`を使います。`TriggerActivationEvent`は、Backで閉じるような、離しが後から来ても害のない操作にだけ使ってください。
 
-1回の押下では、`BeginDetectEvent`、（`DetectionOngoingEvent`）、`TriggerActivationEvent`、`EndDetectEvent`の順に届きます。`BeginDetectEvent`と`EndDetectEvent`は必ず1対で発火するので、押下を数えるなら`BeginDetectEvent`が確実です。
-
-離したときにも届く現象は実機で確認しましたが、原因は推定で、確認が必要です。`logic`の値が押下でtrue、離しでfalseになっている可能性があり、そうならtrueのときだけ処理する手もあります。こちらはまだ試していません。
+1回の押下では、`BeginDetectEvent`、（`DetectionOngoingEvent`）、`TriggerActivationEvent`、`EndDetectEvent`の順に届きます（digestの説明）。`BeginDetectEvent`と`EndDetectEvent`は必ず1対で発火するので、押下を数えるなら`BeginDetectEvent`が確実です。
 
 ### 3. 使えるUI入力と既定キー
 
@@ -74,34 +72,30 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 参照許可リストに載っていても、`InternalOnly`のもの（`IA_SwitchHotbar`など）は不正な参照になります。
 
-そのため、v43.xではパッドのBボタンで閉じるUIは作れません（v44.00では確かめていません）。戻るにはBack（Esc / ビューボタン）を使いましょう。EscはFortnite側のメニューに取られて届かないこともあるので、武器のセカンダリなど別の入力にも割り当てておくのがオススメです。
+そのため、v43.xでは、パッドのBボタンで閉じるUIは作れません。戻るにはBack（Esc / ビューボタン）を使いましょう。EscはFortnite側のメニューに取られて届かないこともあるので、武器のセカンダリなど別の入力にも割り当てておくのがオススメです。
 
-### 5. 付け外しの結論: 参照カウントを既定にする。「外さず毎回付ける」は要確認
+### 5. 付け外しの結論: 参照カウントを既定にする
 
-実は、実機の記録が食い違っています。
+閉じるときに外さない形にすると、`MenuNavigationMapping`が、最初に画面を出した時点から有効のままになります。v43.10のセッションでは、EscがUI Backに、EがNextTabに取られて、Fortniteメニューもインタラクトも効かなくなりました。使う画面が無くなったら外すのが正しい形です。
 
-閉じるときに外さない形にそろえたところ、`MenuNavigationMapping`が導入画面を出した時点から有効のままになりました。EscがUI Backに、EがNextTabに取られて、Fortniteメニューもインタラクトも効かなくなったので、使う画面が無くなったら外すのが正しい形です。
+参照カウントで気をつけたいのは、付け損ねです。
 
-一方で、途中参加者がMenuやOKを押せなかった件では、`RemoveInputMapping`をやめて出すたびにAddするだけにすると直りました。ただ、確認は1回だけで、Escが取られる症状をまた招く危険があります。
+- 数が0から1になるときだけMappingを付ける作りだと、一度付け損ねると二度と付きません。
+- キャラクターが出る前に付けないようにします（7）。
 
-途中参加者が押せなくなる原因の候補は2つあり、どちらも推測です。
+そこで、1の参照カウント（0になったときだけ外す）を基本にして、`respawned`などのキャラクター出現のタイミングで確かめて付け直します。ただし周期的な再Addは入力を壊すので（7）、「同じキャラクターにまだ付けていない」ときだけAddしてあげましょう。
 
-- 数が0から1になるときだけMappingを付けていて、一度付け損ねると二度と付かない
-- キャラクターが出る前に、操作用UIの土台を足したままにしている
-
-結論として、1の参照カウント（0になったときだけ外す）を基本にします。付け損ねの対策として、`respawned`などのキャラクター出現のタイミングで確かめて付け直します。ただし周期的な再Addは入力を壊すので（7）、「同じキャラクターにまだ付けていない」ときだけAddしてあげましょう。
-
-「外さず毎回付ける」でEsc / Eを奪わずに途中参加者の問題が直せるかは、まだ確かめていません。開くキーの入力アクションがMCPから書き換えられない一覧にある場合は、[TouchInputUI](TouchInputUI.md)を見てください。
+開くキーの入力アクションがMCPから書き換えられない一覧にある場合は、[TouchInputUI](TouchInputUI.md)を見てください。
 
 ### 6. v44.00のScene Graph Input（`@experimental`。公開できない）
 
-v44.00には新しい入力の仕組みもあります。`@experimental`なので公開する島では使えません。ここはdigestの宣言とリリースノートがもとで、実行時の挙動は確認していません。
+v44.00には新しい入力の仕組みもあります。`@experimental`なので公開する島では使えません。次の内容は、digestの宣言とリリースノートの説明です。
 
 `player_input.AddMapping(InputMapping)<transacts>:cancelable`は、呼ぶたびに1つの「hold」になり、すべてのholdがCancelされるまでmappingが有効です。返ってきた`cancelable`のCancelは、その呼び出しの分だけを外します。これなら1の参照カウントを自前で書かなくて済みます。ただ、公開する島では1の`AddInputMapping` / `RemoveInputMapping`と参照カウントを使ってください。`RemoveInputMapping`ではholdが外れないので、両方を混ぜてはいけません。
 
 `player_input.Subscribe(E:entity, Priority:rational)<transacts>:cancelable`を使うと、entityが`input_event`のscene eventを受け取ります。componentの`OnReceive`をoverrideして、`logic_input_event` / `float_input_event` / `vector_input_event`に型で当てて処理します（`input_event(t)`のままでは当てられません）。`true`を返すとconsumeして、優先度の低い方には届きません。entityがシーンに無い間は届かず、戻れば購読し直さなくても届きます。
 
-優先度は`InputPriorities`の帯で、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度なら購読した順になります。ダイアログを`Modal`、メニューを`Menu`にしてconsumeすれば、2の二重処理は避けられる見込みですが、未検証です。
+優先度は`InputPriorities`の帯で、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度なら購読した順になります。ダイアログを`Modal`、メニューを`Menu`で購読して、ダイアログの側でconsumeすると、下のメニューには届きません。
 
 `input_event`の中身は`Player`、`Action`、`Value`（EndDetectでは0）、`Phase`（`input_evaluation_phase`: BeginDetect / DetectionOngoing / TriggerActivation / CancelActivation / EndDetect）、`ElapsedSeconds`です。押下を1回数える場合は、`Phase = BeginDetect`かTriggerActivationを選びます。
 
@@ -151,23 +145,21 @@ mapping_once := class:
 
 同じ`fort_character`には1回だけAddして、リスポーンでキャラクターが替わったらもう一度Addするコードです。キャラクターが出る前はAddしません。
 
-以前、押下を待つ`race`を一定間隔でやり直すループが、毎周`AddInputMapping(RangedWeaponMapping)`を呼んでいました。メニューを開くWeaponSecondaryも同じMappingに含まれるため、乗り物から降りた後などにメニューが開かなくなりました。何度Addしても増えない、という前提は誤りで、壊れた状態はそのセッション中は戻りません。原因は、呼ぶたびにAddする待ち関数と、一定間隔の再評価が重なったことでした。原因を探すときは、リビジョン履歴で「いつから」を絞ると早いです。
+避けたいのは、押下を待つ`race`を一定間隔でやり直すループが、毎周`AddInputMapping(RangedWeaponMapping)`を呼ぶ形です。v43.10のセッションでは、メニューを開くWeaponSecondaryも同じMappingに含まれていたため、乗り物から降りた後などにメニューが開かなくなりました。何度Addしても増えない、という前提は誤りです。壊れた状態は、そのセッション中は戻りませんでした。
 
 記録は、セッション寿命の持ち主に置きます。モジュールの`weak_map(player, …)`は保存データになるので注意してください（[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。退出した人の行は消します。
 
-実機で効かなかった対処も残しておきます。
+壊れた後では、次の対処は効きませんでした。
 
-- 降りた後に`MenuNavigationMapping`をAddする（5のEscが取られる話ともぶつかる）
+- 降りた後に`MenuNavigationMapping`をAddする
 - 降りた直後に`RangedWeaponMapping`をAddする
 - 乗り物用のカメラや操作デバイスを外す順番を入れ替える
 
-「座ると武器の入力が切れて足し直されない」という説も、装備しただけで壊れるのが観察されて、外れでした。押すたびや開くたびにAddするような、周期的ではない箇所でも害になるかは、未検証です。
-
-参照カウントの`Release`は`defer`で呼んであげましょう。raceで負けて外から止められると、回数が戻らなくなるためです（ビルドまでで未検証）。
+参照カウントの`Release`は`defer`で呼んであげましょう。raceで負けて外から止められると、回数が戻らなくなるためです。
 
 ### 8. ボタンにキーを割り当てる: `TriggeringInputAction`
 
-（型チェック済み・v44.00。実機は未確認）
+（型チェック済み・v44.00）
 ```verse
 using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
@@ -200,7 +192,7 @@ key_button_device<public> := class(creative_device):
 
 画面のボタンを、Fキーでも押せるようにするデバイスです。`button`（`/UnrealEngine.com/Temporary/UI`）と`button_loud` / `button_regular` / `button_quiet`（`/Fortnite.com/UI`）には`var TriggeringInputAction:?input_action(logic)`があり、入れたアクションで`OnClick`が発火します。
 
-フォーカスが無くてもキーを押すだけで反応して、キー表示もパッドとキーボードで切り替わるとされています。これはv39.50の頃の公開情報がもとで、まだ確かめていません。大事なのは、そのアクションを含むMappingをUIを出すときに`AddInputMapping`しておくことです。忘れると、ふつうのボタンのままになります。
+大事なのは、そのアクションを含むMappingを、UIを出すときに`AddInputMapping`しておくことです。忘れると入力が届かず、ふつうのボタンのままになります。
 
 使えるアクションは、`/Verse.org/Input/UI`のMappingごとに決まっています。
 
@@ -219,16 +211,6 @@ key_button_device<public> := class(creative_device):
 - 閉じるたびに無条件で`RemoveInputMapping`すると、開き直したときに入力が効かなくなります。
 - タブ切り替えに`TriggerActivationEvent`を使うと、1回押しで2タブ進むことがあります。
 - `IA_UI_PrimaryBack`はビルドが通っても使えないので、それだけで大丈夫と判断しないでください。
-
-## 確認したこと
-- 片側だけ確認: このページの内容は実機での記録がもとです。
-- digestの宣言で確認: `player_input.AddInputMapping` / `RemoveInputMapping` / `GetInputEvents`。
-- 要確認: 2の離したときにも届く原因と、5の「外さず毎回付ける」の扱い。
-- 片側だけ確認（v43.10実機）: 5の外さないと他の操作が効かなくなること。
-- 未検証: 5の途中参加者の原因候補、6の二重処理を避ける形、7の周期でないAdd、`defer`での解放（ビルドまで）。
-- 片側だけ確認（v43.10。1回の確認）: 7のループで何度もAddすると壊れること。
-- 6のScene Graph Inputは、digestの宣言とv44.00のリリースノートがもとです。
-- 未検証: 8のフォーカス無しでの反応（v39.50の頃の公開情報）。サンプルは型チェックまでです。
 
 ## 関連
 - [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)

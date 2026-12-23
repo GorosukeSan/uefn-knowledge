@@ -1,7 +1,7 @@
 # capture_area_device.GiveControl
 
 > Summary: Gives control of this device to the capturing `agent`'s team.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GiveControl<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Reset → subscribe to ControlChangeEvent and GiveControl(P)` → `controlChangeEvents=1`
+- v44.00: `Reset → subscribe to ControlChangeEvent and GiveControl(P)` → `controlChangeEvents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

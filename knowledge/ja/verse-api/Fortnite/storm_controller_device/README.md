@@ -1,7 +1,7 @@
 # storm_controller_device
 
 > 要約: 各種ストームデバイスの基底クラス。ストームのリサイズ終了を知らせる `PhaseEndedEvent` を持つ。派生に `basic_storm_controller_device` と `advanced_storm_controller_device` がある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -45,9 +45,6 @@ storm_controller_device<public> := class<abstract><epic_internal>(creative_devic
 | [DestroyStorm](DestroyStorm.md) | Destroys the storm. |
 | [TeleportTo](TeleportTo.md) | Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the |
 | [MoveTo](MoveTo.md) | Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Exis |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードから直接継承・利用できない。

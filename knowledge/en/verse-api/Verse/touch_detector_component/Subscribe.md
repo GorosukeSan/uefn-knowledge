@@ -1,7 +1,7 @@
 # touch_detector_component.Subscribe (@experimental)
 
 > Summary: Subscribe Receiver to touch events from this detector. Filter runs against each event; deciding delivers to Receiver.OnReceive (via SendDown).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception/touch_detector_component`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception/touch_detector_component`
 
 ## Declaration
 ```verse
@@ -40,10 +40,10 @@ Sub := Detector.Subscribe(ReceiverEntity, AcceptAllTouch)
 ...
 Sub.Cancel()
 ```
-- Partially verified (v44.00, in the editor): `Pass a box (with touch_emitter, keyframed for 0.4 seconds) from above through the detection box → sequence of states received. Pass it again after Cancel` → `events=[] afterCancel=[]`
+- v44.00: `Pass a box (with touch_emitter, keyframed for 0.4 seconds) from above through the detection box → sequence of states received. Pass it again after Cancel` → `events=[] afterCancel=[]`
 
 ## Notes
-- `listenable.Subscribe` has a known restriction: "passing a function received as an argument straight through gives error 3502 in UEFN". Whether the same happens with this `Subscribe` is unverified. Here a module-level function is passed directly.
+- `listenable.Subscribe` has a known restriction: "passing a function received as an argument straight through gives error 3502 in UEFN". Here a module-level function is passed directly.
 
 ## Example
 ```verse

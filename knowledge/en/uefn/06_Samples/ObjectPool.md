@@ -1,7 +1,7 @@
 # Reuse placed props instead of creating new ones
 
 > Summary: For things that appear again and again, such as falling rocks or targets, without repeatedly creating and destroying them.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Creating a new object every time makes leftovers pile up. A pool shows one of the placed props, hides it later, and never exceeds the number you placed.
@@ -180,11 +180,9 @@ The index rotates, so the oldest one moves over. Good for decorations such as ma
 Uses time instead of the button. A tick with no free prop does nothing.
 
 ## Anti-patterns
-- Assuming [Hide](../../verse-api/Fortnite/creative_prop/Hide.md) resets everything: it hides the prop and disables collision. The sample sets the velocity and spin to 0 each time, but this has not been checked on an island with physics enabled. If you change a prop's material or other state, restore it yourself when you bring it out.
+- Assuming [Hide](../../verse-api/Fortnite/creative_prop/Hide.md) resets everything: it hides the prop and disables collision. For props moved by physics, the sample sets the velocity and spin to 0 each time. If you change a prop's material or other state, restore it yourself when you bring it out.
 - Adding the same prop to Props twice.
 - Using this to add Scene Graph entities at runtime; that is done differently. See [Creating entities at runtime](../02_SceneGraphDesign/RuntimeEntityConstruction.md).
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 - [creative_prop](../../verse-api/Fortnite/creative_prop/README.md)

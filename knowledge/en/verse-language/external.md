@@ -1,7 +1,7 @@
 # external
 
 > Summary: `external {}` is a placeholder body in the digests meaning "implemented elsewhere". You cannot write it in your own `.verse` files (V3558).
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

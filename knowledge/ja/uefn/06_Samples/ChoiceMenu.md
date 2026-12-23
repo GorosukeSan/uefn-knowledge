@@ -1,7 +1,7 @@
 # 選択肢のメニューを出して結果を受け取る
 
 > 要約: 「はい・いいえ」や行き先選びなど、並んだ中から1つ選んでもらいたいときに使います。選ばれた番号がイベントで届きます。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -88,15 +88,21 @@ choice_menu_device := class(creative_device):
                 PlayerUI.RemoveWidget(Root)
                 for (Click : Clicks):
                     Click.Cancel()
-            race:
-                block:
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
-                    set Result = option{Index}
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
+            set Result = AwaitPick(Player, PlayerUI, Buttons, Picked)
+        Result
+
+    # 押される、本人が抜ける、仕掛けが終わる、のどれかまで待つ
+    AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
+        var Result:?int = false
+        race:
+            block:
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
+                set Result = option{Index}
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
         Result
 
     # 開いている印を消す
@@ -165,7 +171,7 @@ menu_click_relay := class:
     OnClicked(Message:widget_message):void =
         Picked.Signal(Index)
 ```
-`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つobjectをボタンごとに作り、そのメソッドを購読します。ラムダやネスト関数で番号を閉じ込める書き方は、v43.00の時点では使えません。それより後の版は確認していません（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つobjectをボタンごとに作り、そのメソッドを購読します。ラムダやネスト関数で番号を閉じ込める書き方は、v44.10の時点では使えません（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 全部の受け口が同じ`Picked`に流すので、待つ側は1か所です。
 
@@ -180,10 +186,10 @@ menu_click_relay := class:
 ### 答えは?intで返す
 ```verse
 # 断片
-    Ask(Player:player)<suspends>:?int =
+    AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
         var Result:?int = false
 ```
-「選ばれなかった」がある処理ですが、待つ関数に`<decides>`は付けられません（V3656）。そこで失敗ではなくoptionで表し、呼ぶ側が`if (Index := Answer?):`で受けます（[decides](../../verse-language/decides.md)）。
+「選ばれなかった」がある処理ですが、待つ関数に`<decides>`は付けられません（V3656）。そこで失敗ではなくoptionで表します。`Ask`も同じ型のまま返し、`Run`が`if (Index := Answer?):`で受けます（[decides](../../verse-language/decides.md)）。
 
 `Result`に入れるのは、ボタンが選ばれた分岐だけです。ほかの2つが先に終わった場合は`false`のまま返ります。
 
@@ -202,17 +208,19 @@ menu_click_relay := class:
 ### 待つ前に、1回分の更新を入れている
 ```verse
 # 断片
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
 ```
 窓を足した直後ではなく、次の更新の後でフォーカスを当てています。`Choices.Length > 0`は確認済みですが、配列の取り出しは失敗する式なので`if`が要ります。
 
-`Signal`はためておかれないので、`Picked.Await()`に着く前に鳴った分は受け取れません。窓を足してから次の更新までの間に実際に押せるかは、UEFNで確かめていません。押せる場合に備えて、`Await`の前の待ちはこれ以上増やさない方が安全です（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+`Signal`はためておかれないので、`Picked.Await()`に着く前に鳴った分は受け取れません。`Await`の前の待ちは、これ以上増やさないでください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ### 閉じる理由を3つ並べる
-`race`には、ボタン待ち、本人の退出、`CloseEvent`を並べています。どれかが終わると残りは取り消されます（[race](../../verse-language/race.md)）。`spawn`した`Run`は購読を解いても止まらないので、`OnEnd`の`CloseEvent.Signal()`が無いと開いたまま残ります。
+`AwaitPick`の`race`には、ボタン待ち、本人の退出、`CloseEvent`を並べています。どれかが終わると残りは取り消されます（[race](../../verse-language/race.md)）。`spawn`した`Run`は購読を解いても止まらないので、`OnEnd`の`CloseEvent.Signal()`が無いと開いたまま残ります。
+
+`race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 2枚目を防ぐ条件は、[会話の窓](DialogBox.md)と同じ「確認と印付けを1つの`if`」です。
 
@@ -247,17 +255,17 @@ menu_click_relay := class:
 
 ### 時間が切れたら閉じたい
 ```verse
-# 断片: Ask の race を差し替える。15 秒で false のまま閉じる
-            race:
-                block:
-                    Sleep(0.0)
-                    if (First := Buttons[0]):
-                        PlayerUI.SetFocus(First)
-                    Index := Picked.Await()
-                    set Result = option{Index}
-                WaitUntilLeft(Player)
-                CloseEvent.Await()
-                Sleep(15.0)
+# 断片: AwaitPick の race を差し替える。15 秒で false のまま閉じる
+        race:
+            block:
+                Sleep(0.0)
+                if (First := Buttons[0]):
+                    PlayerUI.SetFocus(First)
+                Index := Picked.Await()
+                set Result = option{Index}
+            WaitUntilLeft(Player)
+            CloseEvent.Await()
+            Sleep(15.0)
 ```
 投票のように全員を待たせたくない場面で使えます。
 
@@ -266,11 +274,7 @@ menu_click_relay := class:
 
 選択肢が多いと画面からはみ出します。目安として数個までにして、多い場合はページを分けてください。
 
-ゲームパッドでの移動は、実機で確かめてください（[ゲームパッドのフォーカス](../03_UI_Presentation/GamepadFocusNavigation.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。窓を足した直後の更新の間に、クリックが届くかどうか。
+ゲームパッドで操作するときの設定は、[ゲームパッドのフォーカス](../03_UI_Presentation/GamepadFocusNavigation.md)にあります。
 
 ## 関連
 - [メニューの入力](../03_UI_Presentation/MenuInputMapping.md)

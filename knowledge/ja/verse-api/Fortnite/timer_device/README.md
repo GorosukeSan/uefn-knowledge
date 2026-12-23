@@ -1,7 +1,7 @@
 # timer_device
 
 > 要約: 経過時間を数えるタイマー。カウントダウンにもストップウォッチにも使える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -172,5 +172,5 @@ timer_device<public> := class<concrete><final>(creative_device_base):
 | [IsStatePerAgent](IsStatePerAgent.md) | Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being track |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いたままの GetMaxDuration / GetActiveDuration / IsStatePerAgent` → `max=60.000000 active=60.000000 perAgent=false`
+- v44.00: `置いたままの GetMaxDuration / GetActiveDuration / IsStatePerAgent` → `max=60.000000 active=60.000000 perAgent=false`
 <!-- CHK:BEGIN -->

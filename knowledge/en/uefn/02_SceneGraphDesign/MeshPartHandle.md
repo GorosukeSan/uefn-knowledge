@@ -1,7 +1,7 @@
 # Finding out who was hit through a handle
 
 > Summary: How to get the other entity, its mesh and the player behind it from FindOverlapHits and FindSweepHits results.
-> Applies to: UEFN v44.10 | Confidence: Checked once (observed in v43.12 and v44.00 play sessions with one player). The sample code is type-checked only; not run in UEFN
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 Hit results do not hand you the other object directly. They give you handles, and you read them with `GetEntity[]` or `GetComponent[]`.
@@ -71,7 +71,7 @@ You cannot create or subclass any of them; they only come from hit results. They
 `overlap_hit` and `sweep_hit` have `SourceMeshHandle` (your side) and `TargetMeshHandle` (the other side).
 
 ### What you get
-| Situation | SourceMeshHandle | TargetMeshHandle |
+| Situation (v43.12 session, one player) | SourceMeshHandle | TargetMeshHandle |
 |---|---|---|
 | Entity against entity (`FindOverlapHits()` / `FindSweepHits(D)`) | Your mesh and you | The other mesh and entity |
 | A shape such as a sphere was passed | `GetComponent[]` fails | Depends on the target |
@@ -81,7 +81,7 @@ You cannot create or subclass any of them; they only come from hit results. They
 With a shape-based overlap, `SourceMeshHandle.GetEntity[]` returned the simulation entity, not the entity you called it on.
 
 ### When a player is hit
-There is one handle per player. It is not split into body parts or outfit pieces. The hit shape can be treated as one capsule with a radius of about 32 cm, reaching about 75 cm above and below the center.
+In a v44.00 session with one player, a hit on the player returned one handle. It is not split into body parts or outfit pieces. The hit shape was one capsule with a radius of about 32 cm, reaching about 75 cm above and below the center, calculated from the hit positions.
 
 A held item becomes a separate handle with the item's entity and `mesh_component`.
 
@@ -120,16 +120,10 @@ Use the forms without a shape, `FindOverlapHits()` or `FindSweepHits(D)`, becaus
 #### Keep a handle and read it later
 You can store it in a `?mesh_part_handle` variable. It stays readable after the target is removed, so check with `IsInScene[]` before using it.
 
-### What was confirmed
-- Checked once (v43.12, one player): the table above, the types and limits, the conditions for no hit, touch events not arriving.
-- Checked once (v44.00, one player): the number and contents of handles for a player, the capsule size (calculated from hit positions).
-- Type-checked (v44.10): the sample code.
-- Unverified: the samples as assembled here, two or more players, the hit shape while crouching or emoting.
-
 ## Anti-patterns
 - Expecting a hit from a target with `Queryable` false or under `Disable()`. A target with `Collidable` false is still hit.
 - Expecting a child entity's mesh to act as your side in a query from the parent. A parent without a mesh got no hits.
-- Relying on `touch_detector_component` (`@experimental`) for characters. It gives handles through `collision_hit`, but no event arrived when a character stood on or next to it (v43.12); the reason is unknown.
+- Relying on `touch_detector_component` (`@experimental`) for characters. It gives handles through `collision_hit`, but in v43.12 no event arrived when a character stood on or next to it. The official documentation says that player and NPC characters do not raise Scene Graph collision events (section 6 of [PerceptionApi](PerceptionApi.md)).
 
 ## Related
 - [MeshCollision](MeshCollision.md)

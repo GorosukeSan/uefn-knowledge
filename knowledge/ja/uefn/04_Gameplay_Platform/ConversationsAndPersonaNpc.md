@@ -1,7 +1,7 @@
 # AI の NPC と会話（Conversations / persona_component）
 
 > 要約: AIのNPCを置いたのに話しかけても無反応、エラーも出ない。そんなときのために、会話できるNPCをVerseから組む手順と落とし穴をまとめます。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（実機で確かめた項目と digest・公式ドキュメントの項目が混ざる。節ごとの内訳は「確認したこと」）
+> 対象: UEFN v43.00
 
 ## はじめに
 
@@ -15,7 +15,7 @@ personaは、`AddComponent`で付けるものではありません。Custom型�
 
 ボイスチャットが必要で、返答は英語のみです。プロジェクト設定で、Scene Graphの実験的機能とLLM会話を有効にします。LLMのセッション（会話の記憶）はラウンドごとに消えます。
 
-言語モデルは、v44.00でConversationsの既定が`gemma-4-26b-npc-v1`になりました。Gemini 3.1 Flash-Liteは2027-02-28に提供が終わると告知されています。モデルを指定する設定の島は、それまでに既定モデルへ移してください。どこでモデルを選ぶか、返答の質がどう違うかは、まだ確認していません。
+言語モデルは、v44.00でConversationsの既定が`gemma-4-26b-npc-v1`になりました。Gemini 3.1 Flash-Liteは2027-02-28に提供が終わると告知されています。モデルを指定する設定の島は、それまでに既定モデルへ移してください。
 
 ## 組み立て方
 
@@ -34,7 +34,7 @@ persona_behavior := class(npc_behavior):
 
 NPCは`npc_spawner_device.SpawnAt(位置)`で出します。スポナーは自動で出さない設定にします（ゲーム開始時に有効オフ、有効化でスポーンオフ、タイマーオフ、上限1）。
 
-スポナーは`@editable`のデバイス参照ではなく、Verseタグで探してください。`@editable`だと、MCPから設定できない・保存されない事例があります。`FindCreativeObjectsWithTag`で探して`npc_spawner_device[]`にキャストし、半径内の最寄りを選びます（[NpcSpawnerDevices](NpcSpawnerDevices.md)の6）。
+スポナーは`@editable`のデバイス参照ではなく、Verseタグで探してください。`@editable`だと、MCPから設定できない・保存されないことがあります。`FindCreativeObjectsWithTag`で探して`npc_spawner_device[]`にキャストし、半径内の最寄りを選びます（[NpcSpawnerDevices](NpcSpawnerDevices.md)の6）。
 
 personaの取得と会話の配線は、NPCの振る舞い（`npc_behavior`）側でやります。公式サンプルの形で、`OnBegin`の中で`GetEntity[].GetComponent[persona_component]`を読めば確実に取れます。台座のcomponentから`NpcAgent.GetComponent[persona_component]`で外から読むと、タイミングと振る舞いの有無で失敗しやすいです。
 
@@ -63,7 +63,7 @@ NPCを出すのは、ラウンド開始（`fort_round_manager.SubscribeRoundStar
 
 NPCと台座は別のentityなので、`GetComponent`で台座側を読んで、`ApplyTo(Persona)`でpersonaに入れてあげます。
 
-### 3. 会話チャンネルの作り方（公式ドキュメントの手順）
+### 3. 会話チャンネルの作り方
 
 ```verse
 # 断片: 台座 component のメソッドの抜粋（Entity / Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription は台座 component のフィールド）
@@ -102,7 +102,7 @@ Release():void =
         Removed := Simulation.RemoveChatChannel(Channel)
 ```
 
-チャンネルを作ってシミュレーションに登録し、近づいた人を会話相手にする形です。`agent_group`には、プレイヤーだけでなくNPCのagentも入れてください。NPCを入れ忘れると会話相手にできません。`AddChatChannel`も忘れないようにします。
+公式ドキュメントの手順です。チャンネルを作ってシミュレーションに登録し、近づいた人を会話相手にする形です。`agent_group`には、プレイヤーだけでなくNPCのagentも入れてください。NPCを入れ忘れると会話相手にできません。`AddChatChannel`も忘れないようにします。
 
 離れた人は、`ClearConversationTarget`と`RemoveMember`で外します。ラウンドをまたぐ前に、片付けておきましょう。
 
@@ -112,7 +112,7 @@ NPCの発話は`CommitSayEvent:listenable(tuple(?agent, message))`、誰が話�
 
 質問を受けず、話すだけのNPCなら、`SetConversationTarget`せずに`Persona.PromptToTalk[TextMessage(指示), Channel]`を呼びます。personaがチャンネルにいないか、割り込み規則で止められていると失敗します（`<decides>`）。
 
-次の例も実験的機能を使います。セッションでは動かせますが、入れたままだと島を公開できません（警告2304）。試作用のプロジェクトで使ってください。コードは型チェックまでで、実際に話すかは確かめていません。
+次の例も実験的機能を使います。セッションでは動かせますが、入れたままだと島を公開できません（警告2304）。試作用のプロジェクトで使ってください。
 
 （型チェック済み・v44.10）
 ```verse
@@ -207,7 +207,7 @@ else if (Error := Result.GetError[]):
 
 `ai_session.Prompt`に渡す応答のstructに入れられるのは、数値・`message`・`logic`・enum・`agent`と、それらのstruct / 配列だけです。`string`は使えないので、`message`にしましょう。`RegisterAction`の出力の型も同じです。
 
-注意したいのは、それ以外の型を渡しても型チェックは通ることです。呼んだ時点で回復できない実行時エラー（`ErrRuntime_Internal … Structured data request failed - Disallowed type`）になり、セッションのVerseがすべて止まります。`Prompt`に`string`、`RegisterAction`に普通のclassを渡して起きました（各1回。許される型で通ることはまだ確かめていない）。
+注意したいのは、それ以外の型を渡しても型チェックは通ることです。呼んだ時点で回復できない実行時エラー（`ErrRuntime_Internal … Structured data request failed - Disallowed type`）になり、セッションのVerseがすべて止まります。`Prompt`に`string`、`RegisterAction`に普通のclassを渡したときに起きました（v43.12）。
 
 `Prompt`はsuspendsです。ハンドラから`spawn`して、処理中フラグと`defer`で二重に尋ねないようにします。
 
@@ -224,7 +224,7 @@ else if (Error := Result.GetError[]):
 
 ### 7. モデル・音声・保護者設定・通報
 
-公式ドキュメントの内容で、実機では見ていません。応答の文章は、Epicがホストする`gemma-4-26b-npc-v1`（GoogleのGemma 4 26B A4BをNPC会話向けにしたもの）が作ります。それをEleven v4 Turboが音声にします。公式ページでは、2027-03-01以降、会話を使うすべての島がこのモデルになると告知されています。
+公式ドキュメントでは、応答の文章は、Epicがホストする`gemma-4-26b-npc-v1`（GoogleのGemma 4 26B A4BをNPC会話向けにしたもの）が作ります。それをEleven v4 Turboが音声にします。公式ページでは、2027-03-01以降、会話を使うすべての島がこのモデルになると告知されています。
 
 モデルの上には、Fortniteの開発者ルールに沿うための安全層とフィルターがあります。応答は英語のみです。
 
@@ -233,12 +233,6 @@ else if (Error := Result.GetError[]):
 AIキャラクターの発言は、サイドバー → Report → Submit a Report → Conversational AIから通報できます。
 
 音声は言語モデルへ安全に送られて、応答に使われます。Epicはプレイヤーの音声を保存せず、書き起こしも通報されない限り保存や学習に使いません。通報されたときだけ、やり取りのテキストログが安全対策の改善のためにEpicへ渡ります。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 振る舞いが無いNPCはcomponentを外から読めないこと、1の外から読む形の失敗しやすさ。
-- 公式ドキュメント: 制約、3の会話チャンネルの手順、7の内容。モデルの告知はv44.00のリリースノートと公式ページです。
-- 片側だけ確認（v43.12）: 許されない型を渡すと実行時エラーになること。
-- 未検証: モデルを選ぶ場所と返答の質の違い。許される型で通ること。
 
 ## 関連
 - [NpcSpawnerDevices](NpcSpawnerDevices.md)

@@ -1,7 +1,7 @@
 # or
 
 > Summary: `or` evaluates the right side when the failable expression on the left fails. If the right side cannot fail, the whole cannot fail and acts as a fallback value.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -26,7 +26,7 @@ A[0] or B[0] or 0
 - To branch on which part failed, use `if ... else if`.
 
 ## Observed behaviour
-- Skipping the right side, rollback of the failed left `set`, and a chain of three `or`s behave the same in a UEFN live session (v44.10) (Verified).
+- Skipping the right side, rollback of the failed left `set`, and a chain of three `or`s behave the same in a UEFN live session (v44.10).
 
 ## Samples
 (type-checked, v44.10)

@@ -1,8 +1,7 @@
 # Verse (`/Verse.org`) API index
 
 > Summary: Verse (`/Verse.org`) API index
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: 
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module:
 
 ### `/Verse.org/Progression`
 - [quest_participant_info](quest_participant_info/README.md) (class, 3 functions)

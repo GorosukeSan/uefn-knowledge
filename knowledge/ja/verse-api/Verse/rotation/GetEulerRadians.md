@@ -1,7 +1,7 @@
 # rotation.GetEulerRadians
 
 > 要約: Makes a `tuple(float, float, float)` with three elements: * *left axis* `rotation` in radians * *up axis* of `rotation` in radians * *forward axis* of `rotation` in radians using the conventions of `MakeRotationEulerRadians`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -30,11 +30,10 @@
 - Up の範囲を超えた回転（例: Up 120 度）は (Left+180, 180-Up, Forward+180) の形で返る（(180, 60, -180)）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Euler (0.3,0.2,0.1) の読み戻しと Yaw 90 度の GetEulerRadians()` → `roundtrip=(0.300000,0.200000,0.100000) yaw90=(0.000000,-1.570796,0.000000)`
-- 片側だけ確認（v44.00 実機）: `別の API で見る: 前方ベクトルに当てた向き（Yaw 90 と Euler の Up 軸 +π/2）、Euler(0, ±π/2, 0) を YawPitchRoll で読む` → `fwd*Yaw90=(L=-1.000000,U=0.000000,F=0.000000) fwd*EulerUp(+pi/2)=(L=1.000000,U=0.000000,F=0.000000) | EulerUp(+pi/2) as ypr=(-90.000000,0.000000,0.000000) | EulerUp(-pi/2) readback=(0.000000,-1.570796,0.000000) as ypr=(90.000000,0.000000,0.000000)`
-- 片側だけ確認（v44.00 実機）: `別の入力: Yaw -90 / 45 度、Pitch 30 / Roll 30 度の GetEulerRadians と、度版 GetEulerDegrees` → `yaw-90=(0.000000,1.570796,0.000000) yaw45 rad=(0.000000,-0.785398,0.000000) yaw45 deg=(0.000000,-45.000000,0.000000) | pitch30=(-0.523599,0.000000,0.000000) roll30=(0.000000,0.000000,0.523599)`
-- 確認済み（v44.00 実機、2 方向: 読み戻しと、度版・YawPitchRoll での読み）
-- 確認済み（v44.00 実機、読んだ値で作り直した回転をベクトルに当てて一致）: `Euler・YPR（度 / ラジアン）の読み戻しで回転を作り直し、ベクトルに当てて比べる。IsFinite は NaN の回転でも` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
+- v44.00: `Euler (0.3,0.2,0.1) の読み戻しと Yaw 90 度の GetEulerRadians()` → `roundtrip=(0.300000,0.200000,0.100000) yaw90=(0.000000,-1.570796,0.000000)`
+- v44.00: `別の API で見る: 前方ベクトルに当てた向き（Yaw 90 と Euler の Up 軸 +π/2）、Euler(0, ±π/2, 0) を YawPitchRoll で読む` → `fwd*Yaw90=(L=-1.000000,U=0.000000,F=0.000000) fwd*EulerUp(+pi/2)=(L=1.000000,U=0.000000,F=0.000000) | EulerUp(+pi/2) as ypr=(-90.000000,0.000000,0.000000) | EulerUp(-pi/2) readback=(0.000000,-1.570796,0.000000) as ypr=(90.000000,0.000000,0.000000)`
+- v44.00: `別の入力: Yaw -90 / 45 度、Pitch 30 / Roll 30 度の GetEulerRadians と、度版 GetEulerDegrees` → `yaw-90=(0.000000,1.570796,0.000000) yaw45 rad=(0.000000,-0.785398,0.000000) yaw45 deg=(0.000000,-45.000000,0.000000) | pitch30=(-0.523599,0.000000,0.000000) roll30=(0.000000,0.000000,0.523599)`
+- v44.00: `Euler・YPR（度 / ラジアン）の読み戻しで回転を作り直し、ベクトルに当てて比べる。IsFinite は NaN の回転でも` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
 
 ## 注意点
 - Yaw 90 度の回転は Up 軸まわりの角度が -π/2 になる（Yaw と符号が逆）。

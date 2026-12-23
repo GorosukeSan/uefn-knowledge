@@ -1,7 +1,7 @@
 # fort_item_pickup_interactable_component.CanInteract
 
 > Summary: fort_item_pickup_interactable_component.CanInteract
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ CanInteract<native><override>(Agent:agent)<decides><reads>:void
 - Overriding base functions
 
 ## Behavior summary
-- It succeeds on a held item placed in the world, fails after Disable, and succeeds again after Enable (verified (v44.00, in the editor): in 2 directions, disabling and restoring).
+- It succeeds on a held item placed in the world, fails after Disable, and succeeds again after Enable (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanInteract[P] of a held item placed in the world, after Disable, after Enable` → `inWorld canInteract=t disabled=f reEnabled=t`
-- Partially verified (v44.00, in the editor): `CanInteract[P] of a held item in the inventory` → `inInventory canInteract=f`
+- v44.00: `CanInteract[P] of a held item placed in the world, after Disable, after Enable` → `inWorld canInteract=t disabled=f reEnabled=t`
+- v44.00: `CanInteract[P] of a held item in the inventory` → `inInventory canInteract=f`

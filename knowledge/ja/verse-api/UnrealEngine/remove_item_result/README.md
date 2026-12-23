@@ -1,7 +1,7 @@
 # remove_item_result
 
 > 要約: アイテム削除の結果を表すクラス。`Inventory`、削除量 `RemovedAmount`、削除されたアイテム、変更されたアイテムを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse

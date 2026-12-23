@@ -1,7 +1,7 @@
 # collectible_object_device.Respawn
 
 > Summary: Immediately respawns the object for the instigating agent. This will be affected by the option *Consume If Collected By*.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `Hide → Show → Respawn(P) → RespawnForAll` → `no error`
+- v44.00: `Hide → Show → Respawn(P) → RespawnForAll` → `no error`
 
 ## Example
 ```verse

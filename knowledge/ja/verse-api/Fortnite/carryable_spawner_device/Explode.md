@@ -1,7 +1,7 @@
 # carryable_spawner_device.Explode
 
 > 要約: キャリアブルが存在すれば爆発させる。`Agent` を渡すオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ Explode<public>(Agent:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、ExplodeEvent が届き IsSpawned が 0）: `Spawn → 0.5 秒 → Explode → 1 秒 → ExplodeEvent・IsSpawned` → `ev=explode spawned=0`
+- v44.00: `Spawn → 0.5 秒 → Explode → 1 秒 → ExplodeEvent・IsSpawned` → `ev=explode spawned=0`
 <!-- CHK:BEGIN -->
 
 ## 例

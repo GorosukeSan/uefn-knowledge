@@ -1,7 +1,7 @@
 # agent.GetPossessedEntities
 
 > Summary: All entities possessed by this agent.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -14,10 +14,10 @@
 - Extension function: call `X.GetPossessedEntities(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPossessedEntities().Length of a player` → `1`
+- v44.00: `GetPossessedEntities().Length of a player` → `1`
 
 ## Specification
-- Partially verified: the player's `GetPossessedEntities().Length` is 1.
+- the player's `GetPossessedEntities().Length` is 1.
 
 ## Example
 ```verse

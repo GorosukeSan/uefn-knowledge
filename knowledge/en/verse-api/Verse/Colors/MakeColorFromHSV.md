@@ -1,7 +1,7 @@
 # Colors.MakeColorFromHSV
 
 > Summary: Makes an ACES 2065-1 `color` from `Hue`, `Saturation`, and `Value` components. Components use the HSV color model in the sRGB color space. Expected ranges: * `0.0 <= Hue <= 360.0` * `0.0 <= Saturation <= 1.0` * `0.0 <= Value <= 1.0` Values out of expected ranges will undergo range reduction and conversion.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ MakeColorFromHSV<native><public>(Hue:float, Saturation:float, Value:float)<conve
 - `<converges>`: A pure computation that always terminates
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `MakeColorFromHSV(120,1,1) and (0.333,1,1), converted back with MakeHSVFromColor` → `h120=(0.382988,0.813441,0.111537) h0.333=(0.439803,0.090048,0.017558) hsvBack=(120.000000,1.000000,1.000000)`
+- v44.00: `MakeColorFromHSV(120,1,1) and (0.333,1,1), converted back with MakeHSVFromColor` → `h120=(0.382988,0.813441,0.111537) h0.333=(0.439803,0.090048,0.017558) hsvBack=(120.000000,1.000000,1.000000)`
 
 ## Notes
 - Hue is in degrees 0 to 360. Passing a value normalized to 0 to 1 is treated as degrees and stays almost red (`(0.333, 1, 1)` is `(0.439803, 0.090048, 0.017558)`; UEFN, in the editor).

@@ -1,7 +1,7 @@
 # health_pool_entry.CanProcessAdjustment
 
 > Summary: Gates whether this pool processes an adjustment entry; the default processes everything - override for pool-specific rules (e.g. shields refuse Penetrating entries).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ CanProcessAdjustment<public>(Adjustment:health_adjustment_entry)<decides><reads>
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `CanProcessAdjustment with pools of 50/100 and 0/100 (+10 / -10 / with a category)` → `delta10=ok delta-10=ok emptyPool=ok withCategory=ok`
+- v44.00: `CanProcessAdjustment with pools of 50/100 and 0/100 (+10 / -10 / with a category)` → `delta10=ok delta-10=ok emptyPool=ok withCategory=ok`
 
 ## Example
 ```verse

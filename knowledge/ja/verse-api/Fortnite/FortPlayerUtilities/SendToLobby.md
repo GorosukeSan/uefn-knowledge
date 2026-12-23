@@ -1,7 +1,7 @@
 # FortPlayerUtilities.SendToLobby
 
 > 要約: `InPlayer` をメインのゲームロビーに戻す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortPlayerUtilities`
 
 ## 宣言
 ```verse

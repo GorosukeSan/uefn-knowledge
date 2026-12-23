@@ -1,7 +1,7 @@
 # vector3.IsFinite
 
 > Summary: Returns `V` if all components are finite. Fails if any of the components are not finite.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,7 +20,7 @@
 - The effect is `<computes><decides>`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0,1,0) and (0,1,0)/0` → `ok fail`
+- v44.00: `(0,1,0) and (0,1,0)/0` → `ok fail`
 
 ## Notes
 - NaN matches itself with `=`, so use this to detect NaN.

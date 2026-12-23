@@ -1,7 +1,7 @@
 # explosive_device
 
 > Summary: Hazard which deals damage in a radius around it when destroyed or triggered.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -36,6 +36,3 @@ explosive_device<public> := class<concrete><final>(creative_device_base):
 | [Hide](Hide.md) | Hides this device from the world. |
 | [Reset](Reset.md) | Resets this device. |
 | [Explode](Explode.md) | Triggers this device to explode. Passes `Agent` as the instigator of the resulting `ExplodedEvent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

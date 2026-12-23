@@ -1,7 +1,7 @@
 # basic_quest.OnActivate
 
 > 要約: このクエストが有効化されたときに呼ばれ、有効化を `Objective` へ伝える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnActivate<override><native><native_callable>()<transacts>:void
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Activate → objective の State` → `activate=ok objState=Active log=[activate]`
+- v44.00: `Activate → objective の State` → `activate=ok objState=Active log=[activate]`
 
 ## 例
 ```verse

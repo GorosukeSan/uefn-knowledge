@@ -1,7 +1,7 @@
 # hud_message_device.ClearAllMessages
 
 > 要約: このHUDメッセージデバイスの対象となるすべてのプレイヤーについて、キューに溜まった*Messages*を消去する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ ClearAllMessages<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Show(プレイヤー) → ClearAllMessages` → `no error`
+- v44.00: `Show(プレイヤー) → ClearAllMessages` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

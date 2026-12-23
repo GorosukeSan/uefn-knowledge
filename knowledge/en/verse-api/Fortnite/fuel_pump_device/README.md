@@ -1,7 +1,7 @@
 # fuel_pump_device
 
 > Summary: Used to provide fuel sources for vehicles. Can also be used to deal considerable damage to `agent`s and the environment when destroyed.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -36,6 +36,3 @@ fuel_pump_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Reset](Reset.md) | Resets fuel stock to *Fuel Capacity* value. |
 | [Empty](Empty.md) | Grants fuel to `Agent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

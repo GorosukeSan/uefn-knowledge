@@ -1,7 +1,7 @@
 # gameplay_camera_orbit_device
 
 > Summary: Used to update the camera's viewpoint to follow the target and be rotated manually.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

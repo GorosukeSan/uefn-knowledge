@@ -1,7 +1,7 @@
 # JSON.Parse
 
 > Summary: Parse a JSON string returning a value with its contents
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/JSON`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/JSON`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Parse<native><public>(JSONString:string)<transacts><decides>:value
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Parse of valid JSON / broken JSON / an empty string` → `obj=ok bad=fail empty=fail`
+- v44.00: `Parse of valid JSON / broken JSON / an empty string` → `obj=ok bad=fail empty=fail`
 
 ## Example
 ```verse

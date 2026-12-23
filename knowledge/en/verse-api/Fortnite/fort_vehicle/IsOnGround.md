@@ -1,7 +1,7 @@
 # fort_vehicle.IsOnGround
 
 > Summary: Succeeds if this `fort_vehicle` is standing on ground.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Vehicles`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsOnGround<public>()<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; the opposite of IsInAir while stationary, just after lifting and after landing): `IsOnGround / IsInAir / IsInWater while stationary → 0.2 seconds after TeleportTo 10m up → 3 seconds after` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
+- v44.00: `IsOnGround / IsInAir / IsInWater while stationary → 0.2 seconds after TeleportTo 10m up → 3 seconds after` → `rest ground=1 air=0 water=0 | teleport=1 dz=982.626826 ground=0 air=1 water=0 | after3s ground=1 air=0 water=0`
 
 ## Example
 ```verse

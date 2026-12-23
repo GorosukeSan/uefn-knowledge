@@ -1,7 +1,7 @@
 # crowd_volume_device
 
 > 要約: 観客の群衆をスポーンして応援させるデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,6 +19,3 @@ crowd_volume_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

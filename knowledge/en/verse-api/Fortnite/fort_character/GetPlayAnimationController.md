@@ -1,7 +1,7 @@
 # fort_character.GetPlayAnimationController
 
 > Summary: Get the play_animation_controller for the specified character.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetPlayAnimationController(...)` on a value of `fort_character`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPlayAnimationController[] of the player` → `ok`
+- v44.00: `GetPlayAnimationController[] of the player` → `ok`
 <!-- CHK:BEGIN -->
 
 ## Example

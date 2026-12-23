@@ -1,7 +1,7 @@
 # button_device
 
 > Summary: Used to create a button which can trigger other devices when an agent interacts with it.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -59,4 +59,4 @@ button_device<public> := class<concrete><final>(creative_device_base):
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): aimed from 130 cm away and held an E input for 1 second, but InteractedWithEvent did not arrive and no interaction prompt appeared on screen (12 different aims). Behavior when a person presses it is not verified.
+- v44.00: aimed from 130 cm away and held an E input for 1 second, but InteractedWithEvent did not arrive and no interaction prompt appeared on screen (12 different aims).

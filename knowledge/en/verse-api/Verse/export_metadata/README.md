@@ -1,7 +1,7 @@
 # export_metadata
 
 > Summary: export_metadata
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Diagnostics`
 
 ## Declaration
 ```verse

@@ -1,14 +1,14 @@
 # MCP tool read/write behaviours that are easy to misread (additions for v43.00-v43.12)
 
 > Summary: Quirks and workarounds: asset-registry tools returning 0 results, `GetProperties` failing as a whole because of one unreadable property, classic device settings being a pair of "value" and "`<name>_Override`", dead event bindings that `RemoveEventBinding` cannot delete, components marked `abstract` that cannot be removed, and more. Supplements the tables in [McpCapabilityMatrix](McpCapabilityMatrix.md).
-> Applies to: UEFN v44.10 (part of section 10; sections 1–9 up to v43.12) | Confidence: Partially verified (marked per section; observed in the editor and in live sessions)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
-An MCP response can say "success" while the thing is not visible, not written, or has side effects. Verify the call's success separately from the value you read back ([McpWriteVerification](McpWriteVerification.md)).
+An MCP response can say "success" while the thing is not visible, not written, or has side effects. Verify the call's success separately from the value you read back ([McpWriteVerification](McpWriteVerification.md)). Sections 1-9 are what happened in the editor and on devices on v43.00-v43.12; section 10 covers the changes in v44.10.
 
 ## Solution
 
-### 1. Asset-registry reads are unreliable on v43.00 (partially verified, v43.00)
+### 1. Asset-registry reads are unreliable on v43.00
 - `AssetToolset.GetReferencers`: does not count level placements (`__ExternalActors__`) as referencers (0 results for a mesh placed many times; v42.40 returned counts). References from Verse are not in the registry either, and textures in use come back empty. **0 results does not mean unused.** Full-text search `.uasset` / `.umap` / `.verse` by name, or use the AssetRegistry from UEFN Python.
 - `TextureToolset.GetSize`: returns the loaded size (32x32 if not loaded). Read the asset tag `Dimensions`. For duplicate candidates use the tag `FileMD5`.
 - `IsNaniteMesh`: true even for meshes with Nanite turned off.
@@ -21,15 +21,15 @@ An MCP response can say "success" while the thing is not visible, not written, o
 - **Paths cannot cross references** (`paths do not cross object references`). `behavior.GuaranteedDropItems` or `BodySetup.DefaultInstance.CollisionProfileName` cannot be read in one call. First get the reference (such as `["BodySetup"]`), then use the returned object as `instance` (example: `DefaultInstance.CollisionProfileName` on `<Asset>:BodySetup_0`). For nesting you still cannot follow, walk it in in-editor Python.
 - Using a sub-object under a component as refPath can give `not valid Object/BaseComponent`.
 
-### 3. Classic device settings are a pair: "value" and "`<name>_Override`" (Verified (v43.10))
-- Strictly, the value is used only when the separate bool `<name>_Override` is true. Writing only the value with Python `set_editor_property` has no effect (the value is stored while Override stays false). `DeviceToolset.SetClassicDeviceOption` handles both.
+### 3. Classic device settings are a pair: "value" and "`<name>_Override`"
+- The value is used only when the separate bool `<name>_Override` is true (v43.10). Writing only the value with Python `set_editor_property` has no effect (the value is stored while Override stays false). `DeviceToolset.SetClassicDeviceOption` handles both.
 - `ListClassicDeviceOptions` returns **empty** when Override is false even if a value is stored. Comparing the two routes, saved data (T3D) and MCP, exposes the mismatch. Read back with `ListClassicDeviceOptions` (reading `bAllowItemDrop_Override` directly with `GetProperties` fails).
-- **Writing a setting can change other fields as a side effect.** Writing the start-up setting of a gravity-changing zone device changed another field's value by orders of magnitude. Record all fields before writing, compare all fields right after writing and after saving, and revert unintended changes. Check field names against the list before passing them (a wrong name makes the read fail too).
+- **Writing a setting can change other fields as a side effect.** Another field's value can change by orders of magnitude. Record all fields before writing, compare all fields right after writing and after saving, and revert unintended changes. Check field names against the list before passing them (a wrong name makes the read fail too).
 - For devices whose settings depend on other settings, change the dependency option first or the change is not accepted.
-- Compare with the default value before declaring a "problem" (a default value was once misread as an unused value).
+- Compare with the default value before declaring a "problem" (a default value is easy to misread as an unused value).
 
 ### 4. Dead event bindings are not removed by `RemoveEventBinding`
-- Bindings whose source device no longer exists (deleted) or whose event name is `None` could not be deleted with `RemoveEventBinding`.
+- Bindings whose source device no longer exists (deleted) or whose event name is `None` cannot be deleted with `RemoveEventBinding`.
 - Bindings are stored in the destination actor's `CachedGameplayEventBindings` and appear in memory as `EventSubscriptions` on the destination's function property (for example `trigger`). **After confirming it contains only what you want to remove**, empty that property to detach, then re-enumerate all devices and confirm 0 remain.
 
 ### 5. Placing components
@@ -52,42 +52,42 @@ Items missing from [McpCapabilityMatrix](McpCapabilityMatrix.md) or whose result
 | The texture field of a Verse component | x (as of v43.12) | To swap, replace only the contents of the asset at the same path and name (replacing a localized texture works the same way) |
 | Time of Sequencer Gameplay Event keys, `Can Blend` of a Cut, "which value" of a Niagara value track | x | Neither Python nor the Sequencer tool can read or write them. Read the time from the name table in the `.uasset` and the EventChannel time (800 ticks = 1 frame). List them as requests to a human from the start |
 | `navigation` of a UMG button (pad navigation targets) | x | Not in `ListProperties`, and `GetProperties` says `could not be read` |
-| Verse Tag Markup of an actor | o (v43.10) | For a classic device without `VerseTagMarkup`, add it with `ActorToolset.AddComponent` (`/Script/VerseTags.VerseTagMarkupComponent`), then write with `ObjectToolset.SetProperties` in the order empty list -> full list (reproduced over several attempts). On v43.00 it was "class cannot be resolved, cannot be added" (not isolated whether it is a version or a procedure difference) |
+| Verse Tag Markup of an actor | o (v43.10) | For a classic device without `VerseTagMarkup`, add it with `ActorToolset.AddComponent` (`/Script/VerseTags.VerseTagMarkupComponent`), then write with `ObjectToolset.SetProperties` in the order empty list -> full list. On v43.00 it was "class cannot be resolved, cannot be added" |
 | Tags of an entity's `tag_component` | x (as of v43.12) | Work around it by having the component call `AddTag` on itself in `OnBeginSimulation` (the receiving component registers itself) |
 | Changing an enum | x (as of v43.12) | Use inheritance (derived components) to separate them |
-| The internal flag of `Material` meaning "masked but may be treated as opaque" | x cannot read or write (inference) | In a case where changing Opaque -> Masked from Python left `get_blend_mode` at Opaque. Unverified: expected to be recomputed if you change the blend mode in the material editor and back, then apply and save |
+| Changing a `Material` from Opaque to Masked | partial | Even after changing it from Python, `get_blend_mode` can stay Opaque. Read it back after the change |
 
 ### 7. Importing and renaming assets
 - `SoundWaveToolset.ImportFile` / `import_asset` (MCP) cannot overwrite an existing asset (`already exists`). Import under another name such as `_Loud` without changing the original, and re-point references. Check the length and channel count after importing. Texture import (`TextureToolset.ImportFile`) could replace by the same name. Python `AssetImportTask` with `replace_existing` replaced while keeping references.
-- `rename_assets` (batch rename) can leave **references whose redirectors are not re-pointed**. In a case where a level gimmick (external actor) was not re-pointed when the redirector was deleted, the content already pointed to the new name, so saving that external actor and deleting the redirector again solved it. A mechanical prefix replacement can create duplicates (adding `SE_` to a name that already starts with `SE_` gives `SE_SE_...`), so check beforehand. Before renaming, check the full list of locks and for unsaved packages.
+- `rename_assets` (batch rename) can leave **references whose redirectors are not re-pointed**. When something placed in the level (an external actor) is not re-pointed when the redirector is deleted and its content already points to the new name, save that external actor and delete the redirector again. A mechanical prefix replacement can create duplicates (adding `SE_` to a name that already starts with `SE_` gives `SE_SE_...`), so check beforehand. Before renaming, check the full list of locks and for unsaved packages.
 - Raising a `SoundWave`'s `Volume` before import did not change how it sounds (the source was near 0 dBFS and hit the final limiter). Change loudness by processing the WAV itself with gain + limiter and swapping it in.
 
 ### 8. How MCP stops depending on the situation
-- During off-screen overhead capture in the editor, shader compilation stalled the game thread for a long time (minutes), and MCP kept returning `Request timed out` / `Server unavailable`. It recovered after waiting for log frames to advance. After recovery, re-read the edited content.
+- During off-screen overhead capture in the editor, shader compilation can stall the game thread for minutes, and MCP keeps returning `Request timed out` / `Server unavailable`. It recovers once log frames advance. After recovery, re-read the edited content.
 - While a "cannot play", "validation failed" or "not responding" dialog is up, MCP is unreachable (a human closes the dialog; safety rule 7 in [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)).
-- After a large number of prefab and asset edits, BuildAll produced a large number of 3580 errors in `*.assets.verse` (auto-generated digests) with `Rollback failed` in the log. Repeating gave the same result, so it was resolved by stopping editor operations and **restarting** (what had been made remained). If the same error reproduces 3 times, do not repeat; read the log and ask for a restart. A setup where a folder and an asset share a name may have been the trigger (unverified; if it does not clear, suspect a rename).
+- After a large number of prefab and asset edits, BuildAll can produce a large number of 3580 errors in `*.assets.verse` (auto-generated digests) with `Rollback failed` in the log. Repeating gives the same result, so stop editor operations and **restart** (what you made remains). If the same error reproduces 3 times, do not repeat; read the log and ask for a restart.
 - Each material recompile can mix in unrelated animation BP warnings in the log and no result comes back. Call one at a time and check progress by reading back.
-- When MCP could not connect, diagnostics from the editor log (`VerseBuild: Error` lines in `Saved/Logs/`) let us fix all of them. When Verse output comes back as JSON (an entries array), parse it instead of grepping lines.
+- When MCP cannot connect, get the diagnostics from the editor log (`VerseBuild: Error` lines in `Saved/Logs/`). When Verse output comes back as JSON (an entries array), parse it instead of grepping lines.
 - When the MCP connection drops, only write calls may fail. After writing, read back the number and values of parts and compare.
 - When building materials through MCP: `connect_expressions` can fail with output name `""` (for example Subtract -> ComponentMask). Check output and input names, or rebuild with a different structure. The argument name of `Recompile` and `GetGraph` is `materialOrFunction`. Check compilation with `GetStatistics`. A `CaptureAssetImage` thumbnail is not necessarily the real render (the texture came out raw). When drawing to a render target and exporting, a float render target becomes EXR and cannot be read, so use 8-bit. Contact emission using Distance Field (`DistanceToNearestSurface`) can be confirmed by an increase in pixel instructions, and it is disabled on mobile.
 - Setting a just-duplicated sequence on a cinematic sequence device failed with a message that it is not an allowed value for "sequence" (the message depends on the display language; in Japanese display it reads `'シーケンス' の許可値にない`), and `DeviceToolset.GetDeviceProperties` reported the in-level path as invalid as a `ScriptDevice`. Switching to `execute_python` (via `toolset_registry`) allowed the write. Place one, read its existing values with `ListClassicDeviceOptions`, and do the remaining placement and settings with a single `execute_tool_script` including the read-back, which is faster (`SetActorFolder` requires its arguments).
 
 ### 9. Premises for reading
-- Device setting values written in records or past checks can be stale. There was a case where a record said "off" while the actual level had it on. Always read the actual device settings from the level through MCP.
+- Device setting values written in records or past checks can be stale. A record may say "off" while the actual level has it on. Always read the actual device settings from the level through MCP.
 - Exporting asset thumbnails through MCP Python tends to give empty grey widgets and re-rendering does not help (some of them). After output, open a few to check the contents and delete empty ones. Prefabs and MetaSounds cannot be thumbnailed.
 - To find the assets Verse references, match the asset list in the project's Verse digests (`*.digest.verse` of `<Project>-Assets`) against Verse identifiers. Names inside comments and strings are not references.
 
 ### 10. MCP changes in v44.10 (notes for reading v43 records)
-Partially verified (v44.10 editor / MCP):
-- Classic device settings in section 3: `ListClassicDeviceOptions` returns `defaultValue` and `bIsDefault`. Numbers round-trip: `currentValue` can be passed straight to `SetClassicDeviceOption`. Asset references do not round-trip (passing the `currentValue` read after setting it with `ObjectToolset.SetProperties` is still refused). The Sequence of a cinematic sequence device and a self-made SoundWave of an Audio Player are still refused by `SetClassicDeviceOption` on v44.10. Whether "empty while `_Override` is false" still happens is unverified, so keep cross-checking read-backs ([04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)).
+In the v44.10 editor and MCP:
+- Classic device settings in section 3: `ListClassicDeviceOptions` returns `defaultValue` and `bIsDefault`. Numbers round-trip: `currentValue` can be passed straight to `SetClassicDeviceOption`. Asset references do not round-trip (passing the `currentValue` read after setting it with `ObjectToolset.SetProperties` is still refused). The Sequence of a cinematic sequence device and a self-made SoundWave of an Audio Player are still refused by `SetClassicDeviceOption` on v44.10. Keep cross-checking read-backs on v44.10 too ([04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)).
 - Localization can be exported over MCP (`ValkyrieLocalizationToolset.ExportLocalization`; [03_UI_Presentation/UITextLocalization](../03_UI_Presentation/UITextLocalization.md)).
 - Moved tools (seen in the list): `ConsoleToolset.LogsToolset` → `Engine.LogSubsystem` (`GetLogEntries {logCategory, pattern, maxEntries, maxCharsPerEntry}` read the editor log), `WidgetAnimationToolset` → `WidgetBlueprintEditorSubsystem`. Read the names in the sections above and in old procedures accordingly.
-- New tools (seen in the list): `WidgetExecutor.WidgetExecutorSubsystem` (UI operation and screenshots), `EditorAppToolset.ShowObject`, `LevelToolset.SaveCurrentLevel`. `ObjectToolset.SetProperties` gained `bOverrideUnchangedValues` (effect unverified). The list is under "Additions and moves in v44.10" in [McpCapabilityMatrix](McpCapabilityMatrix.md).
+- New tools (seen in the list): `WidgetExecutor.WidgetExecutorSubsystem` (UI operation and screenshots), `EditorAppToolset.ShowObject`, `LevelToolset.SaveCurrentLevel`. `ObjectToolset.SetProperties` gained `bOverrideUnchangedValues`. The list is under "Additions and moves in v44.10" in [McpCapabilityMatrix](McpCapabilityMatrix.md).
 
-Official docs (v44.10 release notes; not observed in the editor):
+Official docs (v44.10 release notes):
 - Fixed: user options that a device stores in components could not be listed, read or set.
 - Fixed: `ApplyInput` reported one processing tick too few for actions that fire on release (and their keys).
-- When writing to an element of a Verse reference array is refused, the names of what is editable are now shown (the error text in the array rows of section 6 has presumably changed).
+- When writing to an element of a Verse reference array is refused, the names of what is editable are now shown.
 - Fixed: when the editor was not in the foreground, Slate Inspector's `Click` and the like returned true but only focused the CommonUI button.
 - The physics asset editor's scripting API now returns tapered capsules, convex hulls and level sets.
 

@@ -1,7 +1,7 @@
 # automated_turret_device.GetTarget
 
 > 要約: 今の標的の agent を返す（いなければ false）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetTarget<public>():?agent = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetTarget()` → `none`（プレイヤーが装置から遠かった。そばへ移して取り直し）
+- v44.00: `GetTarget()` → `none`（プレイヤーが装置から遠かった。そばへ移して取り直し）
 <!-- CHK:BEGIN -->
 
 ## 例

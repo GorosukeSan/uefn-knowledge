@@ -1,7 +1,7 @@
 # player_counter_device.IsCounted
 
 > Summary: Is true if `Agent` is currently counted by this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsCounted<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsCounted[P] before and after Register` → `before=false afterRegister=true`
+- v44.00: `IsCounted[P] before and after Register` → `before=false afterRegister=true`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # has_merge_rules.AllowMergeInto
 
 > Summary: has_merge_rules.AllowMergeInto
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ AllowMergeInto<public>(TargetEntity:entity)<decides><reads>:void = external {}
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Attach has_merge_rules (Allow=true / false) on its own side and CanMergeInto` → `allow=ok deny=fail`
+- v44.00: `Attach has_merge_rules (Allow=true / false) on its own side and CanMergeInto` → `allow=ok deny=fail`
 
 ## Specification
 - `CanMergeInto` succeeded if the implementation on your own component was `true` (success) and failed if it was `false` (failure) (UEFN editor record: `allow=ok deny=fail`).

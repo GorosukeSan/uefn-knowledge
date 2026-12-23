@@ -1,7 +1,7 @@
 # health_component.GetHealthPool
 
 > 要約: タグの型でプールを 1 つ取り出す。無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetHealthPool<public>(PoolTag:castable_subtype(health_pool_tag))<decides><reads>
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `p35_pool_tag のプールを足して GetHealthPool[p35_pool_tag] / [別のタグ] / [health_pool_tag]` → `byTag=40.000000/80.000000 otherTag=fail baseTag=found`
+- v44.00: `p35_pool_tag のプールを足して GetHealthPool[p35_pool_tag] / [別のタグ] / [health_pool_tag]` → `byTag=40.000000/80.000000 otherTag=fail baseTag=found`
 
 ## 例
 ```verse

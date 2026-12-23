@@ -1,7 +1,7 @@
 # guard_actions_component
 
 > 要約: Fortnite ガードの AI アクションを管理するコンポーネント。`npc_actions_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

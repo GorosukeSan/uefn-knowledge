@@ -1,7 +1,7 @@
 # fort_character.IsInAir
 
 > 要約: `fort_character` が空中に立っている状態なら成功する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -14,9 +14,9 @@ IsInAir<public>()<transacts><decides>:void
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `キャラクターを 20m 上へ TeleportTo して 0.1 秒後（空中）→ 2 秒後（着地）に Is〜[]` → `air=1 falling=1 ground=0 velUp=-7.645139 | later air=0 ground=1`
+- v44.00: `キャラクターを 20m 上へ TeleportTo して 0.1 秒後（空中）→ 2 秒後（着地）に Is〜[]` → `air=1 falling=1 ground=0 velUp=-7.645139 | later air=0 ground=1`
 <!-- CHK:BEGIN -->
-- 確認済み（v44.00 実機、関数の値と、位置から測った落下の有無）: `20m 上へ TeleportTo して落とす` → 落下中 1・着地後 0
+- v44.00: `20m 上へ TeleportTo して落とす` → 落下中 1・着地後 0
 
 ## 例
 ```verse

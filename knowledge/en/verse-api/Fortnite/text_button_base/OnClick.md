@@ -1,7 +1,7 @@
 # text_button_base.OnClick
 
 > Summary: Subscribable event that fires when the button is clicked.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ OnClick<public>():listenable(widget_message) = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `OnClick().Subscribe → 0.2 seconds → Cancel (without pressing)` → `subscribed clicks=0`
+- v44.00: `OnClick().Subscribe → 0.2 seconds → Cancel (without pressing)` → `subscribed clicks=0`
 
 ## Example
 ```verse

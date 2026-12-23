@@ -1,7 +1,7 @@
 # game_action_instigator.GetInstigatorAgent
 
 > Summary: Returns the `agent` for `InInstigator`. Fails if `InInstigator` is not an `agent`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetInstigatorAgent(...)` on a value of `game_action_instigator`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetInstigatorAgent[] from the player's instigator` → `agent=ok`
+- v44.00: `GetInstigatorAgent[] from the player's instigator` → `agent=ok`
 
 ## Example
 ```verse

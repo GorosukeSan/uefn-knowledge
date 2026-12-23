@@ -1,7 +1,7 @@
 # timer
 
 > 要約: ReferenceClock を基準に進む秒数計（clock かつ playable）。PlayRate・StartSeconds・EndSeconds を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -111,4 +111,4 @@ timer<public> := class(clock, playable):
 | [Stop](Stop.md) | Pause, and reset to the initial state. Passes the `Explicit` reason to the `StopEvent`. Does nothing if `not IsPlaying`. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `作っただけの timer の状態と既定値` → `seconds=0.000000 playing=false paused=false rate=1.000000 start=0.000000 end=Inf`
+- v44.00: `作っただけの timer の状態と既定値` → `seconds=0.000000 playing=false paused=false rate=1.000000 start=0.000000 end=Inf`

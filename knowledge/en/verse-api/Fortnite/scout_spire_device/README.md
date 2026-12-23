@@ -1,7 +1,7 @@
 # scout_spire_device
 
 > Summary: A boss-like environmental encounter that will attack players with different abilities
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -173,6 +173,3 @@ scout_spire_device<public> := class<concrete><final>(creative_device_base, has_s
 | [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire's health has reached 0. Fails otherwise. |
 | [Reset](Reset.md) | Resets the Spire to its initial state. |
 | [Despawn](Despawn.md) | Hides the spire immediately without playing any vfx * Does nothing if the Spire is already destroyed or despawned. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

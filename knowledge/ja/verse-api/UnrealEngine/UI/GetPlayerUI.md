@@ -1,7 +1,7 @@
 # UI.GetPlayerUI
 
 > 要約: プレイヤーの player_ui（画面に widget を足す先）を返す。取れなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetPlayerUI<native><public>(Player:player)<transacts><decides>:player_ui
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーで GetPlayerUI[] → text_block を足して外す` → `ok addWidgetWorks parentAfterAdd=none`
+- v44.00: `プレイヤーで GetPlayerUI[] → text_block を足して外す` → `ok addWidgetWorks parentAfterAdd=none`
 
 ## 仕様（宣言）
 - 失敗する場合は digest で「そのプレイヤーに `player_ui` が無いとき」。退出したプレイヤーなどで失敗する、と読めるが、条件の実機確認は無い。

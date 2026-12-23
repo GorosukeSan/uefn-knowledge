@@ -1,7 +1,7 @@
 # guard_actions_component.Jump
 
 > Summary: Trigger a jump.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # Game (module-level functions and values)
 
 > Summary: Game (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Functions
 | Function | Description (digest) |

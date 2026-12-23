@@ -1,7 +1,7 @@
 # telekineticon_hold_orientation
 
 > 要約: `telekineticon_component.HoldOrientation` に使い、保持中のオブジェクトの回転の扱いを決める列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Items`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
 
 ## 宣言
 ```verse

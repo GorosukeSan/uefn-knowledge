@@ -1,7 +1,7 @@
 # bank_vault_device.ForceOpen
 
 > 要約: 残りの弱点を壊して扉を開ける（OpenEvent）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ ForceOpen<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `OpenEvent を購読して ForceOpen → 1 秒後` → `openEvents=1 sequence=false index=none`
+- v44.00: `OpenEvent を購読して ForceOpen → 1 秒後` → `openEvents=1 sequence=false index=none`
 <!-- CHK:BEGIN -->
 
 ## 例

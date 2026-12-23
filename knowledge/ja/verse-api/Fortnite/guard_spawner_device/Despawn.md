@@ -1,7 +1,7 @@
 # guard_spawner_device.Despawn
 
 > 要約: 出ているガードを消す（agent を渡すとその agent が消したことになる）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ Despawn<public>(Instigator:agent):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Spawn → Despawn() → Spawn → Despawn(P) ごとの GetAgents の数` → `spawned=1 despawn()=0 spawned=1 despawn(P)=0`
+- v44.00: `Spawn → Despawn() → Spawn → Despawn(P) ごとの GetAgents の数` → `spawned=1 despawn()=0 spawned=1 despawn(P)=0`
 <!-- CHK:BEGIN -->
 
 ## 例

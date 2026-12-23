@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquaredXY
 
 > 要約: （旧来の vector3）Z を無視した 2 点の距離の 2 乗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -13,10 +13,10 @@ DistanceSquaredXY<public>(V1:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, 
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 仕様
-- 片側だけ確認（v43.12 実機）: (0,0,0)-(3,4,100) → 25。
+- v43.12: (0,0,0)-(3,4,100) → 25。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0,0,0) と (3,4,100)` → `25.000000`
+- v44.00: `(0,0,0) と (3,4,100)` → `25.000000`
 
 ## 注意点
 - `/Verse.org/SpatialMath` で同じものは [DistanceSquaredForwardLeft](../../Verse/SpatialMath/DistanceSquaredForwardLeft.md)。

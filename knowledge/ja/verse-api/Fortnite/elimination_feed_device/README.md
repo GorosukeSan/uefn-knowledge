@@ -1,7 +1,7 @@
 # elimination_feed_device
 
 > 要約: エリミネーションフィード（撃破表示）にカスタムメッセージを送るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -27,6 +27,3 @@ elimination_feed_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Activate](Activate.md) | Activates this device. `Agent` is used as the instigator of the action. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

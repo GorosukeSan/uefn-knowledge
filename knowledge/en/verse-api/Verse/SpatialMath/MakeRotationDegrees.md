@@ -1,7 +1,7 @@
 # SpatialMath.MakeRotationDegrees
 
 > Summary: Degrees version of `MakeRotationRadians`
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,8 +21,8 @@ MakeRotationDegrees<public>(Axis:vector3, Angle:float)<reads><predicts>:rotation
 - If the angle is NaN or Inf, the result is a NaN rotation. A large angle such as 1e30 gives a finite rotation.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Rotate Forward by Up axis 90 degrees` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} ypr=(-90.000000,0.000000,0.000000)`
-- Verified (v44.00, in the editor; agrees with vectors calculated by hand with trigonometry): `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
+- v44.00: `Rotate Forward by Up axis 90 degrees` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} ypr=(-90.000000,0.000000,0.000000)`
+- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
 
 ## Notes
 - The opposite direction to Yaw. `MakeRotationDegrees(Up, 90)` faces left, and `MakeRotationFromYawPitchRollDegrees(90, 0, 0)` faces right.

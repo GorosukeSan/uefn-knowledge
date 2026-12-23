@@ -1,7 +1,7 @@
 # stackable_component.OnEndSimulation
 
 > Summary: stackable_component.OnEndSimulation
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ OnEndSimulation<override>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveFromEntity with StackSize 4 → the value, and SetStackSize(7) afterwards` → `afterRemove(inScene=false simulating=false) size=4 setAfterRemove=7`
+- v44.00: `RemoveFromEntity with StackSize 4 → the value, and SetStackSize(7) afterwards` → `afterRemove(inScene=false simulating=false) size=4 setAfterRemove=7`
 
 ## Specification
 - The value remains after removal, and `SetStackSize` works too. Removing with `StackSize` 4 gives `size=4`, then `SetStackSize(7)` gives `7` (UEFN editor record: `afterRemove(inScene=false simulating=false) size=4 setAfterRemove=7`).

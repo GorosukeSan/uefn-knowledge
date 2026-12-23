@@ -1,7 +1,7 @@
 # fort_hud_controller.ResetElementVisibility
 
 > 要約: 指定したHUD要素の表示設定を全プレイヤー分リセットする。`ForPlayer` 関数で設定したプレイヤー別のルールは消えず、`ResetElementsForPlayer` でのみリセットできる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ ResetElementVisibility<public>(HUDElements:[]hud_element_identifier):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 画面: `HideElements(全部) → ResetElementVisibility(全部)` で HUD が戻る。ミニマップも同じ。ただし `HideElementsForPlayer` で消したミニマップは `ResetElementVisibility` では戻らず、`ResetElementsForPlayer` で戻った
+- v44.00: 画面: `HideElements(全部) → ResetElementVisibility(全部)` で HUD が戻る。ミニマップも同じ。ただし `HideElementsForPlayer` で消したミニマップは `ResetElementVisibility` では戻らず、`ResetElementsForPlayer` で戻った
 
 ## 例
 ```verse

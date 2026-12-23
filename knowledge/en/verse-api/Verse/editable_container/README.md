@@ -1,7 +1,7 @@
 # editable_container
 
 > Summary: editable_container
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse

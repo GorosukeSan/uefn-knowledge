@@ -1,7 +1,7 @@
 # Run faster only while inside an area
 
 > Summary: For boost floors or mud, where running speed changes only while the player is inside the area.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -116,14 +116,14 @@ If the enter event arrived twice for one body, handling it again would overwrite
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
             if (set Kept[Key] = Value) {}
 ```
-The map available here cannot delete a key, so the entries to keep go into a new map ([map](../../verse-language/map.md)). An eliminated or departed body may never send an exit event, so "still in the scene" is a filter too. Rejected entries need no action, so the tests sit in the `for` and only the map write is in the body. The cheaper comparison comes first.
+The map available here cannot delete a key, so the entries to keep go into a new map ([map](../../verse-language/map.md)). When a player was eliminated inside the area in a v44.10 session, the exit event did arrive. "Still in the scene" is a filter too, so that no record stays for a body whose exit event did not arrive. Rejected entries need no action, so the tests sit in the `for` and only the map write is in the body. The cheaper comparison comes first.
 
 #### Give speeds back at the end as well
 `OnEndSimulation` cancels the subscriptions and then restores bodies still in the scene. Without it, players inside when the area entity disappears would keep the changed speed. Subscriptions are not removed automatically, so their `cancelable` values are kept and cancelled ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ### How to place it
 
-1. Place the area entity and add a mesh_component whose collision profile lets overlaps through.
+1. Place the area entity and add a mesh_component. The mesh asset's collision profile must let overlaps through (OverlapAll). The standard cube cannot be used as the area, because players bump into it even with `Collidable` off.
 2. Add `speed_zone_component` to the same entity.
 3. Set `SpeedMultiplier`: above 1 is faster, below 1 is slower.
 
@@ -161,9 +161,7 @@ if (Agent := Other.GetComponent[possessable_component].Agent?):
 - Sprint speed is `SprintSpeed` on `fort_sprint_component` and is not changed by this code.
 - If two areas overlap, the second records the already changed value as the original. Do not overlap them.
 - A player who spawns inside the area gets no enter event. See [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md), which also covers overlap settings.
-- The component is known to exist on player characters in v44.10, but whether changing the value changes actual movement has not been confirmed for this page.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
+- In a v44.10 session, player characters had this component. On v43.12 they did not ([fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md)).
 
 ## Related
 [fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) / [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) / [JumpPad](JumpPad.md)

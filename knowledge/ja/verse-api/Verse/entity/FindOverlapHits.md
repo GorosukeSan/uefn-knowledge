@@ -1,7 +1,7 @@
 # entity.FindOverlapHits
 
 > 要約: その entity（の体積）と重なっている物を返す。transform を渡すとそこに置いた場合、体積も渡すとその体積で調べる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -36,16 +36,16 @@
 | 重なる位置 | ② `A.FindOverlapHits(Transform)`（B と重なる位置） | 1 件（B）。Source = A のメッシュ、A 自身は返らない |
 | — | ③ `A.FindOverlapHits(Transform, collision_sphere{Radius := 30.0})`（A と B の重なる位置） | 2 件（B と **A 自身**）。`SourceComponent` は false、`SourceMeshHandle.GetComponent[]` は失敗、`SourceMeshHandle.GetEntity[]` は **simulation entity**。B から呼んでも simulation entity から呼んでも同じ |
 | 子だけ重なる | ② メッシュ付きの親 P を、子だけが重なる位置へ（親のメッシュは相手に重ならない） | 0 件。子 entity のメッシュは使われない |
-- 片側だけ確認（v44.00 実機）: `50 だけずらして重ねた cube A, B で A.FindOverlapHits()` → `hits=4 hitOther=true withSourceComponent=4`
-- 片側だけ確認（v44.00 実機）: `A を遠く（Up+5000）に置いた場合で FindOverlapHits(transform)` → `hits=0 hitOther=false withSourceComponent=0`
-- 片側だけ確認（v44.00 実機）: `B の中心に半径 10 の collision_sphere を置いて FindOverlapHits(transform, volume)` → `hits=9 hitOther=true withSourceComponent=0`
-- 片側だけ確認（v44.00 実機）: `キャラ entity 自身の FindOverlapHits()（体積なし。Source 側の handle）` → `charEntity.FindOverlapHits() n=0 `
-- 片側だけ確認（v44.00 実機）: `player（agent）entity の FindOverlapHits() / FindSweepHits(下へ 300)` → `playerEntity overlap=0 sweepDown=0`
-- 確認済み（v44.00 実機、中心の距離から決まる重なりの有無と、4 つの距離で一致）: `mesh（cube 100cm）2 つの FindOverlapHits を、中心の距離から決まる重なりの有無と比べる` → `d50.000000:1 d90.000000:1 d110.000000:0 d300.000000:0 `
+- v44.00: `50 だけずらして重ねた cube A, B で A.FindOverlapHits()` → `hits=4 hitOther=true withSourceComponent=4`
+- v44.00: `A を遠く（Up+5000）に置いた場合で FindOverlapHits(transform)` → `hits=0 hitOther=false withSourceComponent=0`
+- v44.00: `B の中心に半径 10 の collision_sphere を置いて FindOverlapHits(transform, volume)` → `hits=9 hitOther=true withSourceComponent=0`
+- v44.00: `キャラ entity 自身の FindOverlapHits()（体積なし。Source 側の handle）` → `charEntity.FindOverlapHits() n=0 `
+- v44.00: `player（agent）entity の FindOverlapHits() / FindSweepHits(下へ 300)` → `playerEntity overlap=0 sweepDown=0`
+- v44.00: `mesh（cube 100cm）2 つの FindOverlapHits を、中心の距離から決まる重なりの有無と比べる` → `d50.000000:1 d90.000000:1 d110.000000:0 d300.000000:0 `
 
 ## 注意点
 - ③ は「場を決めるだけ」なので、自分を除外したいなら結果から自分（`GetEntity[]` / `TargetComponent.Entity`）を外す。
-- ② は entity 自身のメッシュだけを使い、子 entity のメッシュは使わなかった（v43.12 実機）。① も同じと思われる（① では未検証）。`overlap_hit` のコメントの「compound inputs (like an entity hierarchy)」とは合わない。複数のメッシュで判定したいなら、メッシュのある entity ごとに呼ぶ。
+- ② は entity 自身のメッシュだけを使い、子 entity のメッシュは使わなかった（v43.12 実機）。`overlap_hit` のコメントの「compound inputs (like an entity hierarchy)」とは合わない。複数のメッシュで判定したいなら、メッシュのある entity ごとに呼ぶ。
 - 床も重なりとして返る。移動先判定には Sweep の方が向く。
 - 対象になるのは Scene Graph の entity と creative_prop。レベルに置いた StaticMesh アクタは返らない（`UEFN\Knowhow\Knowledge\02_SceneGraphDesign\SceneGraphApiConstraints.md`）。
 

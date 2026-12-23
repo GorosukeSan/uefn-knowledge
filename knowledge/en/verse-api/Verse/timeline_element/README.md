@@ -1,7 +1,7 @@
 # timeline_element
 
 > Summary: Abstract definition of any element that can be added to a timeline.See timeline_element_point and timeline_element_span.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # SpatialMath.Lerp
 
 > Summary: Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite. Returns `From*(1 - Parameter) + To*Parameter`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@
 - `/Verse.org/SpatialMath`'s `Lerp` exists only in the vector3 version (v43.12 digest). For rotation interpolation, use [Slerp](Slerp.md). The float version is `Lerp` of `/Verse.org/Verse`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0,0,0)→(0,10,0) by 0.3` → `{Forward = 0.000000, Left = 0.000000, Up = 3.000000}`
+- v44.00: `(0,0,0)→(0,10,0) by 0.3` → `{Forward = 0.000000, Left = 0.000000, Up = 3.000000}`
 
 ## Notes
 - If you pass a time ratio from an animation, it overshoots when it goes above 1 after a delay. If needed, `Clamp(T, 0.0, 1.0)` it before passing it (see the example).

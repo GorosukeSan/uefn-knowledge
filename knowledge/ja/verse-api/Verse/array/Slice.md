@@ -1,7 +1,7 @@
 # array.Slice
 
 > 要約: 配列の一部を取り出す。StartIndex から StopIndex の手前まで（StopIndex 省略で最後まで）。範囲外なら失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -22,8 +22,8 @@
 - 拡張関数: `array` の値に対して `X.Slice(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `array{10, 20, 30, 20}.Slice[1, 3] と .Slice[2]` → `[20,30] [30,20]`
-- 片側だけ確認（v44.00 実機）: `境界: Slice[2,2] / Slice[4] / Slice[1,5] / Slice[3,1]` → `empty=[] end=[] over=fail reversed=fail`
+- v44.00: `array{10, 20, 30, 20}.Slice[1, 3] と .Slice[2]` → `[20,30] [30,20]`
+- v44.00: `境界: Slice[2,2] / Slice[4] / Slice[1,5] / Slice[3,1]` → `empty=[] end=[] over=fail reversed=fail`
 
 ## 例
 ```verse

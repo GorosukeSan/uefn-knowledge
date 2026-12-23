@@ -1,7 +1,7 @@
 # fire_volume_device
 
 > 要約: オブジェクト・地形・建物が燃えることを許可または防止するエリアを指定するデバイス。`effect_volume_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,6 +19,3 @@ fire_volume_device<public> := class<concrete><final>(effect_volume_device):
 | --- | --- |
 | [Extinguish](Extinguish.md) | Extinguishes objects inside this device area. |
 | [Ignite](Ignite.md) | Ignites objects inside this device area. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # timer_device.IsStatePerAgent
 
 > Summary: Succeeds if this device is tracking timer state for each individual `agent` independently. Fails if state is being tracked globally for all `agent`'s.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsStatePerAgent<public>()<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsStatePerAgent[] as placed` → `false`
+- v44.00: `IsStatePerAgent[] as placed` → `false`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # Show the remaining time at the top of the screen
 
 > Summary: For showing everyone how much time is left. It shows minutes and seconds and turns red near the end.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A timer drifts if it subtracts one per wait, and rewriting the text on every check is wasted work.
@@ -227,8 +227,6 @@ The text grows at the same time it turns red.
 Counting starts as soon as the simulation begins. If you have a lobby, start counting from your own start signal instead.
 
 After time-up `0:00` stays on screen, and players who join later do not get it.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [UI text localization](../03_UI_Presentation/UITextLocalization.md)

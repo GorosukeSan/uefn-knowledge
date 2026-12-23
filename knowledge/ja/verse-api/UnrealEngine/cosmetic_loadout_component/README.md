@@ -1,7 +1,7 @@
 # cosmetic_loadout_component
 
 > 要約: Lives on the base character entity
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言
 ```verse
@@ -30,6 +30,3 @@ cosmetic_loadout_component<native><public> := class<final_super><epic_internal>(
 | --- | --- |
 | [SetCosmetic](SetCosmetic.md) | Put NewCosmetic in Category, replacing whatever occupied it. |
 | [OnAddedToScene](OnAddedToScene.md) | Applies the authored loadout through the same path a runtime change takes. |
-
-## 実機での挙動
-（未検証）

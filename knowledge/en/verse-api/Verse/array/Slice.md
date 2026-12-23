@@ -1,7 +1,7 @@
 # array.Slice
 
 > Summary: Makes an `array` containing `Input`'s elements from `StartIndex` to `StopIndex-1`. Fails unless `0 <= StartIndex <= StopIndex <= Input.Length`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -22,8 +22,8 @@
 - Extension function: call `X.Slice(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `array{10, 20, 30, 20}.Slice[1, 3] and .Slice[2]` → `[20,30] [30,20]`
-- Partially verified (v44.00, in the editor): `Boundaries: Slice[2,2] / Slice[4] / Slice[1,5] / Slice[3,1]` → `empty=[] end=[] over=fail reversed=fail`
+- v44.00: `array{10, 20, 30, 20}.Slice[1, 3] and .Slice[2]` → `[20,30] [30,20]`
+- v44.00: `Boundaries: Slice[2,2] / Slice[4] / Slice[1,5] / Slice[3,1]` → `empty=[] end=[] over=fail reversed=fail`
 
 ## Example
 ```verse

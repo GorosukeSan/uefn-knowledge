@@ -1,7 +1,7 @@
 # fort_playspace.GetHUDController
 
 > Summary: Get the `fort_hud_controller` for the current `fort_playspace`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - Extension function: call `X.GetHUDController(...)` on a value of `fort_playspace`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPlayspace().GetHUDController()` → `no error`
+- v44.00: `GetPlayspace().GetHUDController()` → `no error`
 
 ## Example
 ```verse

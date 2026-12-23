@@ -1,7 +1,7 @@
 # timeline_element_point
 
 > 要約: 時間軸上の 1 点を表す要素（Time）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Timeline`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言
 ```verse
@@ -47,7 +47,7 @@ timeline_element_point<native><public> := class<abstract>(timeline_element):
 | [Update](Update.md) | Called when the timeline is updated with a range that overlaps this point.Returns an optional interrupt reason that prem |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `fort_ability_damage_point{} に SetTime(0.75) して Time と Amount の既定値` → `damagePoint time=0.750000 amount=100.000000`
+- v44.00: `fort_ability_damage_point{} に SetTime(0.75) して Time と Amount の既定値` → `damagePoint time=0.750000 amount=100.000000`
 
 ## 仕様
 - UEFN 実機の記録: `SetTime(2.5)` → 2.5、`SetTime(-1.0)` → -1（負の値も入る）。

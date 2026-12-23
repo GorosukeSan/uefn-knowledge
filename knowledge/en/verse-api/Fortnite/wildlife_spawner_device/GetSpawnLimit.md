@@ -1,7 +1,7 @@
 # wildlife_spawner_device.GetSpawnLimit
 
 > Summary: Returns the spawn limit of the device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetSpawnLimit<public>()<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetSpawnLimit as placed` → `10`
+- v44.00: `GetSpawnLimit as placed` → `10`
 <!-- CHK:BEGIN -->
 
 ## Example

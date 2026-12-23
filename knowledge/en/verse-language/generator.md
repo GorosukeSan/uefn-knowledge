@@ -1,7 +1,7 @@
 # generator
 
 > Summary: `generator(t)` is a sequence that can only be consumed with `for`. Engine search APIs return it.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

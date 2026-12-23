@@ -1,7 +1,7 @@
 # fort_shield_tag
 
 > 要約: Fortnite の「シールド」ヘルスプールを識別するタグ。`health_pool_tag` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
 
 ## 宣言
 ```verse

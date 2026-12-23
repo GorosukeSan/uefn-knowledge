@@ -1,7 +1,7 @@
 # Creator Portal analytics screens and community posts
 
-> Summary: account-wide analytics (Account Analytics), community analytics, and how to publish community posts into Fortnite with their limits. Each screen is visible to different roles (Owner / Administrator / Publisher). Numbers are from the official documentation (checked 2026-12-17).
-> Applies to: UEFN v44.10 | Confidence: Official docs
+> Summary: account-wide analytics (Account Analytics), community analytics, and how to publish community posts into Fortnite with their limits. Each screen is visible to different roles (Owner / Administrator / Publisher).
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - The analytics, revenue and community screens differ in which roles can see them. When something is not visible, it is often the role rather than a bug.
@@ -41,4 +41,4 @@
 
 ## Related
 - [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
-- Official documentation (checked 2026-12-17): [Creator Portal overview](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative), [Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite), [Communities analytics](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite), [Creating content for communities](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)
+- Official documentation (as of 2026-12-17): [Creator Portal overview](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative), [Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite), [Communities analytics](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite), [Creating content for communities](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)

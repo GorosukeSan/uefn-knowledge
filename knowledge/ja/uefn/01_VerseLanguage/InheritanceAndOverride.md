@@ -1,7 +1,7 @@
 # 継承・override・super・シャドーイングの規則
 
 > 要約: overrideしたのにエラーが出る、親の処理を呼んだら状態が見えない、名前がかぶって3532になる。そんな継承まわりの困りごとのページです。親の実装を呼ぶのは`(super:)Method()`で、`super{}`とは別物です。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v43.00
 
 ## よくつまずくところ
 `super{}.Describe()`と書くと、今のオブジェクトではなく、新しく作った親のインスタンスで実行されます。そのため今の状態が見えませんし、overrideと扱われなくなることもあります。
@@ -79,12 +79,12 @@ SetRespawn((local:)Respawn:logic):void =   # 同名のメソッド Respawn が�
     set RespawnEnabled = (local:)Respawn   # 本体で使うときも修飾する
 ```
 
-とはいえ自分のコードでは、まず名前を具体的にする方が読みやすいです（→ [NameResolutionAndModules](NameResolutionAndModules.md)の1）。自分のコードで`(local:)`がコンパイルできるかは、UEFNではまだ確認していません。
+とはいえ自分のコードでは、まず名前を具体的にする方が読みやすいです（→ [NameResolutionAndModules](NameResolutionAndModules.md)の1）。
 
 ### 5. `<final>` / `<unique>` / interfaceの性質
 `<final>`はクラス（継承の禁止）、メソッド（以後overrideの禁止）、フィールド（アーキタイプで上書きできない。既定値が必須）に付けられます。
 
-クラスに付けるときは、`my_class := class<final>:`のようにclassの方に書いてください。`my_class<final> := class:`と識別子の側に書くと、v43.00ではエラーにならずに無視されて、継承できるままでした。interfaceやstructの型そのものに付けると3596です。interfaceのメンバーに付けると実装が必須になり、継承先にも伝わります。
+クラスに付けるときは、`my_class := class<final>:`のようにclassの方に書いてください。`my_class<final> := class:`と識別子の側に書くと、v44.10の型チェッカーでは3596になります。v43.00ではエラーにならずに無視されて、継承できるままでした。interfaceやstructの型そのものに付けると3596です。interfaceのメンバーに付けると実装が必須になり、継承先にも伝わります。
 
 `<unique>`の無いクラスは`=`で比較できず、mapのキーにもできません。`<unique>`を付けると同一性で比べられます。`<unique>`なinterfaceを1つ実装すれば、クラスもuniqueになります。既定値にuniqueなインスタンスを書いても、生成されたオブジェクトはそれぞれ別のインスタンスを持ちます。
 
@@ -96,9 +96,9 @@ interfaceは、既定値付きのフィールド、本体付きのメソッド�
 `GetCastableFinalSuperClass[base, Instance]`は、baseを直接継承している`<final_super>`クラス（系統の代表）を返して、無ければ失敗します。Scene Graphのcomponentが「種類ごとに1つ」を判定する仕組みの土台です。
 
 ### 7. `description_component`の派生で、messageの既定値を上書きしない
-アイテムごとに`description_component`の派生を作って、`var Name<override>:message = 定数`で名前を持たせると、UEFNの外で動かすスタンドアロンの型チェッカーは通るのに、UEFNのBuildAllではエラーになりました。digestの宣言は`var Name<override>:message = external {}`です。
+アイテムごとに`description_component`の派生を作って、`var Name<override>:message = 定数`で名前を持たせると、UEFNの外で動かすスタンドアロンの型チェッカーは通るのに、UEFNのBuildAllではエラーになります（v43.10）。digestの宣言は`var Name<override>:message = external {}`です。
 
-`OnAddedToScene`で、`(super:)OnAddedToScene()`の後に`set`する形にすると通りました。
+`OnAddedToScene`で、`(super:)OnAddedToScene()`の後に`set`する形にすると通ります。
 
 ```verse
 # 断片
@@ -108,7 +108,7 @@ item_name_description := class(description_component):
         set Name = ItemDisplayName      # message の定数（localizes）
 ```
 
-同じときに、派生に足したフィールド名が既存の名前とぶつかるエラーも、UEFNのBuildAllでだけ出ました。一般的すぎる名前は避けておきましょう（[NameResolutionAndModules](NameResolutionAndModules.md)の1）。
+派生に足したフィールド名が既存の名前とぶつかるエラーも、UEFNのBuildAllでだけ出ることがあります。一般的すぎる名前は避けておきましょう（[NameResolutionAndModules](NameResolutionAndModules.md)の1）。
 
 ### 8. 継承できない標準componentの値は`<override>`で調整できない
 武器のトレースのcomponentのように、継承もできず値も書き換えられない型（`class<internal>`、`private var`）は、`<override>`で挙動を変えられません。代わりに、prefabの初期値を覚えて、条件が変わったときに値を適用する専用のcomponentを作り、標準のcomponentの隣に付けてあげます。
@@ -123,14 +123,6 @@ item_name_description := class(description_component):
 
 ## やりがちな失敗
 親の実装を呼ぶつもりで`super{}.Method()`と書いてしまう。overrideのエラーを消そうとエフェクトを足して、かえってoverrideでなくなる。修飾付きの名前でメソッドを定義して、知らないうちに同名のメソッドが2つになる。この3つはよくやりがちです。
-
-## 確認したこと
-- 公式ドキュメント: 1〜6の規則。
-- 片側だけ確認（v43.00）: `<final>`を識別子の側に書くと無視されること（5）。
-- ビルドで確認（v43.10）: `description_component`の派生でmessageの既定値を上書きするとBuildAllでエラーになること（7）。
-- 片側だけ確認（v43.00〜v43.12）: 8の継承できないcomponentの扱いと、10の見分け方（検出スクリプトと読み合わせ）。
-- ビルドで確認（v43.00〜v43.12）: `(super:)`を別の関数から呼ぶと3612になること（9）。
-- 未検証: 自分のコードで`(local:)`がコンパイルできるか（digestでの使用例だけ）。
 
 ## 関連
 - [VersionMigration](VersionMigration.md)

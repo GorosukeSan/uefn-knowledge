@@ -1,7 +1,7 @@
 # prop_mover_device
 
 > Summary: Used to move around a building or prop, and customize responses to various collision event types.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -96,6 +96,3 @@ prop_mover_device<public> := class<concrete><final>(creative_device_base):
 | [GetTargetDistance](GetTargetDistance.md) | Returns the total distance (in meters) that the prop will move. |
 | [SetTargetSpeed](SetTargetSpeed.md) | Sets the speed (in meters per second) at which the prop will move to its destination. |
 | [GetTargetSpeed](GetTargetSpeed.md) | Returns the speed (in meters per second) at which the prop mover will move the prop to its destination. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

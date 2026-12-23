@@ -1,7 +1,7 @@
 # water_device
 
 > 要約: 泳ぐ・釣り・ボート運転ができる水のボリュームを作って操作するデバイス。入水・出水や、水位の上昇・下降の完了のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -61,6 +61,3 @@ water_device<public> := class<concrete><final>(creative_device_base):
 | [BeginVerticalFilling](BeginVerticalFilling.md) | Starts vertically filling the water in the volume. |
 | [StopVerticalMovement](StopVerticalMovement.md) | Stops filling or emptying the volume. |
 | [ResumeVerticalMovement](ResumeVerticalMovement.md) | Resumes either filling or emptying the volume. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

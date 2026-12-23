@@ -1,7 +1,7 @@
 # race_checkpoint_device
 
 > Summary: Used in tandem with `race_manager_device` to define the route players must traverse.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -42,6 +42,3 @@ race_checkpoint_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [SetAsCurrentCheckpoint](SetAsCurrentCheckpoint.md) | Sets this checkpoint as the current checkpoint for `Agent`. This only functions if `Agent` has not already passed this c |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

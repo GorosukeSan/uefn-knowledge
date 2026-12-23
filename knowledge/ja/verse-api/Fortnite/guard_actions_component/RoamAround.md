@@ -1,7 +1,7 @@
 # guard_actions_component.RoamAround
 
 > 要約: 現在位置の周辺をうろつく。完了まで待機する（`<suspends>`）。`?MovementType`で移動方法を指定できる。結果は`result(void, ai_action_error_type)`で返る。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

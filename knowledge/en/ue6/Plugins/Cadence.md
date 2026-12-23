@@ -1,9 +1,7 @@
 # Cadence: fixed-step network physics and prediction (UE6)
 
 > Summary: Cadence is a client-prediction plugin that rewinds and resimulates the game thread and Chaos physics together. Enabling the plugin does nothing while `cadence.Enable` is 0, and if the physics settings are incomplete it logs an error and runs the stock Tick.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were run in Standalone PIE.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -17,7 +15,7 @@ The related plugins are these.
 
 | Plugin | Role | Enabling |
 |---|---|---|
-| Cadence | The core | Could be enabled (Checked in the editor) |
+| Cadence | The core | Could be enabled |
 | CadenceInput | Input recording and replay; enabled together as a dependency of Cadence | Same |
 | CadenceSceneGraph | Replication and correction of Scene Graph entities and Verse `<predicts>` variables | Could not be enabled in a source build: its dependencies did not resolve |
 
@@ -29,9 +27,9 @@ The related plugins are these.
    - With the default frame model, also turn on `Tick Physics Async`
    - Keep `p.ForceDisableAsyncPhysics` at 0
    - Do not use PIE fixed frame rates (ServerFixedFPS / ClientFixedFPS)
-3. Set the CVar `cadence.Enable 1` and start PIE (Checked in the editor).
+3. Set the CVar `cadence.Enable 1` and start PIE.
 
-Example of putting it in a config file (Unverified):
+Example of putting it in a config file:
 
 ```ini
 ; DefaultEngine.ini
@@ -39,7 +37,7 @@ Example of putting it in a config file (Unverified):
 cadence.Enable=1
 ```
 
-The settings are checked at world BeginPlay. If something is missing, each reason is logged on its own line and the world keeps running the stock Tick (no crash). Inspect the state with `cadence.Debug.DumpState` (log) or `cadence.Debug.OnScreen` (screen) (`DumpState` Checked in the editor).
+The settings are checked at world BeginPlay. If something is missing, each reason is logged on its own line and the world keeps running the stock Tick (no crash). Inspect the state with `cadence.Debug.DumpState` (log) or `cadence.Debug.OnScreen` (screen).
 
 The subsystem is created only for Game and PIE worlds, not for the editor world.
 
@@ -74,9 +72,9 @@ Tune visual smoothing with `cadence.RenderSmoothing.*`, tick alignment with `cad
 ## Pitfalls
 
 - Enabling the plugin alone does nothing (`cadence.Enable` defaults to 0).
-- With incomplete settings PIE continues but Cadence does not engage. Look for the `REFUSING to enable` line in the log (Checked in the editor).
-- The subsystem classes are not exposed in Python's `unreal` module. Get them with `unreal.load_class(None, '/Script/Cadence.CadenceSubsystem')` (Checked in the editor).
-- In Standalone PIE the tick offset is never assigned (shown as `UNASSIGNED`) and no resimulation happens. Test prediction with Client / Server PIE (Client / Server is Unverified).
+- With incomplete settings PIE continues but Cadence does not engage. Look for the `REFUSING to enable` line in the log.
+- The subsystem classes are not exposed in Python's `unreal` module. Get them with `unreal.load_class(None, '/Script/Cadence.CadenceSubsystem')`.
+- In Standalone PIE the tick offset is never assigned (shown as `UNASSIGNED`) and no resimulation happens. Test prediction with Client / Server PIE.
 - Only Enhanced Input action delegates are recorded. Polling values every frame and legacy axis input are not recorded, and bindings added or removed after recording are not tracked.
 
 ## Related

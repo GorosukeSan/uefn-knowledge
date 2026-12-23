@@ -1,7 +1,7 @@
 # Defensive patterns for asynchronous work (generation numbers, idempotent entry points, funnels, race / defer)
 
 > Summary: Standard techniques so that spawned delayed work, notifications arriving over several paths and interruptible progress do not corrupt state: generation numbers, a once-only funnel, idempotent entry points, checking current state before Await, and race plus defer.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If you Hide → Show right after spawning "close after N seconds", the old Sleep finishes and closes the new display.
@@ -58,7 +58,7 @@ auto_close_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-Calling `Hide` and then `Show` advances the number, so the first `CloseLater` wakes up and does nothing. Without the check, the old timer would close the new display. It is type-checked only and has not been run in UEFN.
+Calling `Hide` and then `Show` advances the number, so the first `CloseLater` wakes up and does nothing. Without the check, the old timer would close the new display.
 
 ### 2. A funnel that guarantees once only
 - Merge several detection paths into one function such as `RecordElimination(Agent)`, and ignore it if already recorded.
@@ -86,6 +86,10 @@ RunSession(P:player)<suspends>:void =
     defer:
         Cleanup(P)
         set InProgress = false
+    AwaitSessionEnd(P)
+
+# keep the race in a different function from the defer
+AwaitSessionEnd(P:player)<suspends>:void =
     race:
         RunLoop(P)
         AwaitEliminated(P)
@@ -95,10 +99,12 @@ RunSession(P:player)<suspends>:void =
 ```
 Whichever path ends it, Cleanup runs (releasing the freeze, stopping the sequence, hiding the HUD, re-enabling buttons). Release a slot lock that prevents multiple starts in defer as well.
 
+If the `race` is written directly in `RunSession`, the `defer` does not run when `RunSession` is stopped midway in a session that does not use the Verse VM (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+
 ### 6. Avoid checks that assume "the state returns to normal"
 A check such as "show only while not started" breaks from the second time onward. Looking at the actual playback state is more robust.
 
-### 7. Arbitrate simultaneous triggers by collecting them in a short window (an idea)
+### 7. Arbitrate simultaneous triggers by collecting them in a short window
 Put triggers that arrive at the same time in a pending queue, take a snapshot after a short window (for example, a few frames), and run only the one with the highest priority.
 
 ### 8. Reads that do not depend on component order

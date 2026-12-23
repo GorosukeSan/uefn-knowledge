@@ -1,7 +1,7 @@
 # modifier
 
 > Summary: Implemented by classes to provide a method for modification evaluation.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse

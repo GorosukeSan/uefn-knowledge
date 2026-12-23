@@ -1,7 +1,7 @@
 # keyframed_movement_component.Pause
 
 > Summary: Pause movement. Subsequently calling Play() will resume from the point in the animation when it was paused.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Pause<native><public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Pause a 1-second movement at 0.3 seconds → after another 0.3 seconds` → `pausedAt=30.054690 after0.3s=30.054690 isPaused=true isPlaying=false`
+- v44.00: `Pause a 1-second movement at 0.3 seconds → after another 0.3 seconds` → `pausedAt=30.054690 after0.3s=30.054690 isPaused=true isPlaying=false`
 
 ## Specification
 - `Pause` does not rewind the entity's pose. It stops at the pose at that moment (UEFN editor record: stopped at 0.3 seconds, same value 0.3 seconds later).

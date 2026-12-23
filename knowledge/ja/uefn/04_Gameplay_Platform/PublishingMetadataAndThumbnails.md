@@ -1,7 +1,7 @@
 # 公開時のメタデータ・サムネイル・動画の規格
 
 > 要約: サムネイルの寸法が合わずに提出できない、題や画像に類似の警告が出た。そんなときに見る、公開用の素材の規格をまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## 先に知っておくこと
 
@@ -66,8 +66,5 @@ Heroカルーセルは最大5島が回ります。トレーラーは画面の端
 
 類似の警告を残したまま提出するのと、「絵だけ」の版にロゴを重ねた見え方を確かめないのは避けましょう。ジャンルは30日の待ちがあるので、何度も試すのもオススメしません。
 
-## 確認したこと
-- 公式ドキュメントで確認（2026-12-17）: 寸法や数字を含むこのページの内容。
-
 ## 関連
-- 公式ドキュメント（2026-12-17に確認）: [Game Details画面](https://dev.epicgames.com/documentation/fortnite/game-details-screen-in-fortnite)、[サムネイルと動画](https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative)
+- 公式ドキュメント（2026-12-17時点）: [Game Details画面](https://dev.epicgames.com/documentation/fortnite/game-details-screen-in-fortnite)、[サムネイルと動画](https://dev.epicgames.com/documentation/fortnite/making-thumbnails-and-videos-in-fortnite-creative)

@@ -1,7 +1,7 @@
 # sync
 
 > Summary: `sync` starts two or more expressions concurrently and waits for all of them. The result is a tuple in written order. Cancelling from outside stops every arm.
-> Applies to: UEFN v44.00 | Confidence: Verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Code | Result |
@@ -26,7 +26,7 @@
 - When the count is known only at run time, collect [spawn](spawn.md)ed tasks in an array and `Await()` them in order.
 
 ## Observed behaviour
-A UEFN live session (v44.00, VerseVM) matched the standalone runtime (Verified).
+The following hold in a UEFN live session (v44.00, VerseVM).
 - Two arms run concurrently and the result is in written order.
 - `return` in an arm cancels the other, running its defers.
 

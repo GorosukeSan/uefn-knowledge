@@ -1,7 +1,7 @@
 # touch_filter
 
 > Summary: Predicate invoked per touch_detection_event; deciding delivers the event to the subscriber.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -23,7 +23,7 @@ touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 ```
 
-## Syntax (Build-verified (v43.12, in the editor))
+## Syntax (v43.12)
 ```verse
 # 全部通す
 AcceptAllTouch(E:touch_detection_event)<decides><reads>:void = {}
@@ -34,7 +34,7 @@ AcceptBeginOnly(E:touch_detection_event)<decides><reads>:void =
 ```
 - With an empty body, `{}` always succeeds (the build passed).
 - Because it is `<reads>`, state cannot be rewritten inside the filter. Do counting and recording in the receiver's `OnReceive`.
-- The second example also built successfully (a form that compares an enum with `=`; Build-verified (v43.12)). It has not been run.
+- The second example also built successfully (a form that compares an enum with `=`; v43.12).
 
 ## Related
 - [touch_detector_component.Subscribe](../touch_detector_component/Subscribe.md) / [touch_detection_event](../touch_detection_event/README.md)

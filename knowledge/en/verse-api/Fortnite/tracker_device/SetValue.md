@@ -1,7 +1,7 @@
 # tracker_device.SetValue
 
 > Summary: Sets the current tracked value for the device for all active players.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -25,7 +25,7 @@ SetValue<public>(Agent:agent, Value:int):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Assign(P) → GetValue() / (P) / (team) after each SetValue(3) / SetValue(P, 2) / SetValue(1, 4)` → `all3: v=3 p=3 t0=0 t1=3 | agent2: v=2 p=2 t1=2 | team1=4: v=4 p=4 t1=4`
+- v44.00: `Assign(P) → GetValue() / (P) / (team) after each SetValue(3) / SetValue(P, 2) / SetValue(1, 4)` → `all3: v=3 p=3 t0=0 t1=3 | agent2: v=2 p=2 t1=2 | team1=4: v=4 p=4 t1=4`
 <!-- CHK:BEGIN -->
 
 ## Example

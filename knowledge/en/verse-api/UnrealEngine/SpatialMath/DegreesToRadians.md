@@ -1,7 +1,7 @@
 # SpatialMath.DegreesToRadians
 
 > Summary: Returns radians from `Degrees`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -13,10 +13,10 @@
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Specification
-- Partially verified (v43.12, in the editor): 180 → 3.141593, 90 → 1.570796, -360 → -6.283185.
+- v43.12: 180 → 3.141593, 90 → 1.570796, -360 → -6.283185.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `180 / 90 / -360 degrees` → `180=3.141593 90=1.570796 -360=-6.283185`
+- v44.00: `180 / 90 / -360 degrees` → `180=3.141593 90=1.570796 -360=-6.283185`
 
 ## Notes
 - `/Verse.org/SpatialMath` also has a function with the same name, [DegreesToRadians](../../Verse/SpatialMath/DegreesToRadians.md). Using both with `using` can be ambiguous, so put the conversions in a separate file (see [FromVector3](FromVector3.md)).

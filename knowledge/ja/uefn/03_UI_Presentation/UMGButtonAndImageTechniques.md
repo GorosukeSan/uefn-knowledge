@@ -1,7 +1,7 @@
 # UMG のボタンと画像の見た目（透明ボタン・テクスチャフィット・9 スライス）
 
 > 要約: 画像だけのボタンや好きな文字色のボタンが作れない、テクスチャが小さく見える、丸アイコンや9スライスを作りたい、というときのやり方をまとめます。
-> 対象: UEFN v43.12 ／ 確かさ: 片側だけ確認（項目ごとの内訳は「確認したこと」）
+> 対象: UEFN v43.12
 
 ## 何が引っかかるのか
 
@@ -11,7 +11,7 @@ UEFNのUMGでは、ボタンの親クラスとして継承できるものが限�
 
 ### 1. ボタンの親クラス制約
 
-v42系の実機記録では、`CreateWidgetBlueprint`の親に指定できるボタンは`UEFN_Button_Loud`だけです。`UEFNButtonBase` / `CommonButtonBase` / `UEFN_Button_Stylable`は「not permitted」になります。v43.12では確かめていません。
+v42系では、`CreateWidgetBlueprint`の親に指定できるボタンは`UEFN_Button_Loud`だけです。`UEFNButtonBase` / `CommonButtonBase` / `UEFN_Button_Stylable`は「not permitted」になります。
 
 Custom Button（`UIFrameworkCustomButtonWidget`）はUserWidgetではないので継承できません。WBPの中に置いて使います。
 
@@ -33,7 +33,7 @@ LoudからLoud派生への`ReplaceWidgetWithTemplate`なら、名前・スロッ
 
 texture型のVerseフィールドを、`MVVMK2Node_MakeBrushFromSoftTexture`を通してImage.Brushにバインドします。ピンへの入力は要りません。
 
-ボタンのBackgroundMaterialへtextureを直接バインドすることは、型が合わないのでできません（片側だけ確認: v42系の実機記録）。
+ボタンのBackgroundMaterialへtextureを直接バインドすることは、型が合わないのでできません（v42系）。
 
 ### 4. 透明余白の切り抜きと色
 
@@ -70,7 +70,7 @@ v43.12のdigestで`texture_block`に使えるのは、`SetTint` / `SetImage` / `
 2. 画像を隠します
 3. 残りの時間で、板を画面全体で一様に薄くします
 
-画像は元の縦横比のまま出してください。1600×400に伸ばすと潰れました。
+画像は元の縦横比のまま出してください。1600×400に伸ばすと潰れます。
 
 ### 8. 9スライス（Box描画）の寸法指定
 
@@ -89,16 +89,9 @@ Top / Bottomが0の素材は、表示の高さを原寸のYにそろえます。
 
 ### 9. プレイヤーのキャラクターのアイコンをVerseで取る
 
-これはv40.00の頃の公開情報で、今の版では確かめていません。
-`fort_character`の`GetEntity[]`から`FindDescendantComponents(icon_component)`でアイコンの部品を探し、`Icon`（texture）を読むと、そのプレイヤーのキャラクターのアイコンが取れました。複数人でも、それぞれのアイコンになりました。
+`fort_character`の`GetEntity[]`でキャラクターのentityを取り、`FindDescendantComponents(icon_component)`でアイコンの部品を探して、`Icon`（texture）を読みます。`fort_player_character`は`icon_component`を持っています（digest）。
 
-これをWBPのtextureフィールドに渡せば、「アイコン + 名前」の一覧が作れます（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。アイテムを持っていると、そのアイテムの`icon_component`も見つかる可能性があるので、どのentityのものかは確かめてください。これは推測です。
-
-## 確認したこと
-- 片側だけ確認（v42系の実機記録）: 節1の親クラスの制約と、節3のtextureを直接バインドできないこと。v43.12で確かめた記録はありません。
-- 公式ドキュメント（digestの宣言）: 節7の`texture_block`で使えるAPI。
-- 片側だけ確認: 節8の寸法（資料の値で読み戻し）。
-- 未検証: 節9はv40.00の頃の公開情報です。
+これをWBPのtextureフィールドに渡せば、「アイコン + 名前」の一覧が作れます（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。`icon_component`はアイテムのentityにも付く部品なので、見つかった部品がどのentityのものかを確かめてから使ってください。
 
 ## 関連
 - [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)

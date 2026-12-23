@@ -1,7 +1,7 @@
 # sense_detection_state
 
 > Summary: Detection lifecycle stage carried on every perception event.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

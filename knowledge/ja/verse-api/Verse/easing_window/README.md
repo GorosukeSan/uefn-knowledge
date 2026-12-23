@@ -1,7 +1,7 @@
 # easing_window
 
 > 要約: イージング関数と相対的な時間窓を組み合わせた構造体。`Easing` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

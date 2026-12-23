@@ -1,7 +1,7 @@
 # fort_round_manager.SubscribeRoundStarted
 
 > 要約: 新しいラウンドの開始時にコールバックを呼ぶ。ラウンド進行中に登録した場合は即座に呼ばれ、ラウンド終了で全コールバックが取り消される。`cancelable`を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Game`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ SubscribeRoundStarted<public>(Callback:type {_()<suspends>:void}):cancelable
 - 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ラウンド中に SubscribeRoundEnded / SubscribeRoundStarted → 0.2 秒 → Cancel（呼ばれた回数）` → `ended=0 startedDuringRound=1`
+- v44.00: `ラウンド中に SubscribeRoundEnded / SubscribeRoundStarted → 0.2 秒 → Cancel（呼ばれた回数）` → `ended=0 startedDuringRound=1`
 
 ## 例
 ```verse

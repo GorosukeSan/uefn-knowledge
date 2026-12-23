@@ -1,7 +1,7 @@
 # interactable_component.CanInteract
 
 > 要約: 指定した agent がインタラクトできるなら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanInteract<native><native_callable><public>(Agent:agent)<decides><reads>:void
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーで CanInteract（有効 / Disable 後）` → `enabled=ok disabled=fail`
+- v44.00: `プレイヤーで CanInteract（有効 / Disable 後）` → `enabled=ok disabled=fail`
 
 ## 仕様
 - `Disable` 後は失敗、`Enable` で成功に戻る（UEFN 実機の記録）。

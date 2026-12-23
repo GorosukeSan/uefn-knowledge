@@ -1,7 +1,7 @@
 # wilds_plant_device
 
 > Summary: Used to create plants with explosive pods that players can detonate and launch.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -57,6 +57,3 @@ wilds_plant_device<public> := class<concrete><final>(creative_device_base):
 | [Explode](Explode.md) | Detonates the plant if the device is enabled. |
 | [SetInfiniteRegrowths](SetInfiniteRegrowths.md) | Sets whether the plant can always regrow after launching a projectile or being destroyed. |
 | [SetMaximumRegrowths](SetMaximumRegrowths.md) | Sets how many times the plant can regrow after launching a projectile or being destroyed. * This applies across the devi |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

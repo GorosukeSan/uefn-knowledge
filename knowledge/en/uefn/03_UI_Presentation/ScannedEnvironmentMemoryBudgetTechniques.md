@@ -1,10 +1,11 @@
 # Fit an island of scanned assets within the memory budget (techniques from a sample template)
 
 > Summary: Tiling high-detail scanned assets as they are uses up the memory budget on textures. The official sample island Shadows of the Abbey uses tiny color textures plus detail textures packing four surfaces each, reusable kits and per-quality lighting, reaching a 172 MB download (less than half the 400 MB limit) with handheld and mobile support.
-> Applies to: UEFN v44.10 | Confidence: Official docs (not checked on an island of our own; numbers are as stated on the official page)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Each scanned asset has its own high-resolution textures (color, normal, roughness, AO), so covering an island with them runs out of memory.
+- The techniques and numbers on this page come from the official page of the sample island.
 
 ## Solution
 

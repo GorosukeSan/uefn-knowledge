@@ -1,7 +1,7 @@
 # hiding_prop_device.IsEnabled
 
 > 要約: デバイスが有効なら成功し、無効なら失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,9 +13,6 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 - 基底の関数の上書き
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

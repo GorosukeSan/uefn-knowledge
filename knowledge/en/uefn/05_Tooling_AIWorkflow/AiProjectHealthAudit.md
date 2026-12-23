@@ -1,7 +1,7 @@
 # Health audit of an AI-assisted project (metrics, how to count, how to read)
 
 > Summary: metrics to measure with just grep and wc whether a project where AI writes code is actually working, how to read the values and what to do for each. Run this first when asked to refactor or take stock. Make lint fail only on increases over a baseline.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (audit and re-measurement of one project)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Marker, work-record and pending-decision conventions assume people run them; without metrics, problems only surface months later as "many small bugs".
@@ -28,7 +28,7 @@
 - **Look at ratios and trends.** Absolute numbers depend on size. If the share of files with markers or the growth of unanswered items does not fall, the process is not running.
 - **Following the format and achieving the purpose are different things.**
 - **Identify the human-written foundation first.** Files without markers are the reliable footing for later refactoring.
-- **Conventions written with a reason tend to be followed; unwritten ones are not.** For heavily bypassed conventions, first add the reason to the documents.
+- **Write conventions down together with the reason.** For heavily bypassed conventions, first add the reason to the documents.
 - **"Write the rule and it will be followed" does not hold.** When many people write code and verification cannot keep up, either (a) make it a mechanical gate before check-in (lint increase 0, build 0, reverse dependencies 0 in one script; no check-in otherwise), or (b) limit who writes Verse. Adding reasons only works when bypasses are few.
 - **Use ratios per period.** If "marker increase over N days ÷ approvals in the same period" stays at approval 0, unverified code will not shrink however you tidy rules. Re-measure with the same commands in the same table.
 

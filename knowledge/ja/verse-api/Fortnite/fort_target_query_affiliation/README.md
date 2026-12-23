@@ -1,7 +1,7 @@
 # fort_target_query_affiliation
 
 > 要約: ターゲットクエリがどの陣営（所属）を対象にするかを表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # player.IsActive
 
 > Summary: Succeeds when this `player` may be used as a module-scoped `var` `weak_map` key. This coincides with the corresponding player having joined the game and not yet left. Using a `player` as a module-scope `var` `weak_map` key when this method fails results in a runtime error.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsActive<native><public>()<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsActive[] with a participating player` → `active`
+- v44.00: `IsActive[] with a participating player` → `active`
 
 ## Specification
 - It fails for an NPC agent or a player who has already left (digest description: "joined the game and not yet left").

@@ -1,7 +1,7 @@
 # entity.GetOrigin
 
 > 要約: SetOrigin で設定した origin を返す。設定していなければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@
 - 拡張関数: `entity` の値に対して `X.GetOrigin(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetOrigin していない entity の GetOrigin[]` → `fail`
-- 確認済み（v44.00 実機、GetOrigin の読みと、基準を動かしたときに Global が追従すること）: `SetOrigin(entity_origin) で別の entity を基準にし、基準を動かしたときの Global の追従と、GetOrigin・ResetOrigin の後を比べる` → `origin=1 global=(L=100.000000,U=1000.000000,F=50.000000) afterMove=(L=300.000000,U=1000.000000,F=50.000000) local=(L=0.000000,U=0.000000,F=50.000000) reset origin=0 global=(L=300.000000,U=1000.000000,F=50.000000) afterMove2=(L=300.000000,U=1000.000000,F=50.000000)`
+- v44.00: `SetOrigin していない entity の GetOrigin[]` → `fail`
+- v44.00: `SetOrigin(entity_origin) で別の entity を基準にし、基準を動かしたときの Global の追従と、GetOrigin・ResetOrigin の後を比べる` → `origin=1 global=(L=100.000000,U=1000.000000,F=50.000000) afterMove=(L=300.000000,U=1000.000000,F=50.000000) local=(L=0.000000,U=0.000000,F=50.000000) reset origin=0 global=(L=300.000000,U=1000.000000,F=50.000000) afterMove2=(L=300.000000,U=1000.000000,F=50.000000)`
 
 ## 仕様
 - `ResetOrigin` の後は失敗する（UEFN 実機の記録の `hasOrigin=false`）。

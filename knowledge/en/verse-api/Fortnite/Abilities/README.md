@@ -1,7 +1,7 @@
 # Abilities (module-level functions and values)
 
 > Summary: Abilities (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Values
 | Name | Declaration | Description (digest) |

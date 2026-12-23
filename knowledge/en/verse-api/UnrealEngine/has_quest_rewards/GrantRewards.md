@@ -1,7 +1,7 @@
 # has_quest_rewards.GrantRewards
 
 > Summary: Grants every reward in `Rewards`, in array order, to the memberships whose `Info` has `Receive` and that `CanReceive` accepts for it, and returns the recipients of each reward whose `Grant` succeeded. An error means not everything was granted: rewards whose `Grant` succeeded stay granted, and the errors are every failing `Grant`'s, concatenated.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GrantRewards<final><native_callable><public>(Memberships:[](/Verse.org:)Progress
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GrantRewards on a quest with Rewards = [Rw] (one player)` → `result=ok(rewards=1 got=1) granted=1`
+- v44.00: `GrantRewards on a quest with Rewards = [Rw] (one player)` → `result=ok(rewards=1 got=1) granted=1`
 
 ## Notes
 - Rewards for the `Grant` that succeeded stay granted, and the error is the concatenation of all the failed `Grant`.

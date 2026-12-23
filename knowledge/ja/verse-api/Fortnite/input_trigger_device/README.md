@@ -1,7 +1,7 @@
 # input_trigger_device
 
 > 要約: プレイヤーが特定の入力を押す、または離すのを検知するデバイス。入力は *Input* オプションで定義する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -61,4 +61,4 @@ input_trigger_device<public> := class<concrete><final>(creative_device_base):
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: ApplyInput で E を押すと PressedEvent が届いた（1 回）。受け手の中で読んだ IsHeld は失敗だった。
+- v44.00: ApplyInput で E を押すと PressedEvent が届いた（1 回）。受け手の中で読んだ IsHeld は失敗だった。

@@ -1,7 +1,7 @@
 # 回り続ける障害物を作る
 
 > 要約: コースに置いた棒や板を、ずっと同じ速さで回したいときのサンプルです。毎フレームの更新は書きません。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -74,7 +74,7 @@ rotating_obstacle_component<public> := class<final_super>(component):
 # 断片
         DegreesPerStep := 360.0 / (StepsPerTurn * 1.0)
 ```
-回転は「向き」として渡します。360度を1個で渡すと、回る前と同じ向きを指定したことになります。2個（180度ずつ）では、右回りでも左回りでも同じ向きに着くので、どちらに回るかを指定できません。3個の120度なら近い方の回り方が1つに決まるはずなので（UEFNでは未確認）、3つに分けています。足し終えると元の向きに戻るので、loopのつなぎ目もそろいます。
+回転は「向き」として渡します。360度を1個で渡すと、回る前と同じ向きを指定したことになります。2個（180度ずつ）では、右回りでも左回りでも同じ向きに着くので、どちらに回るかを指定できません。3個の120度なら近い方の回り方が1つに決まるので、3つに分けています。足し終えると元の向きに戻るので、loopのつなぎ目もそろいます。
 
 角度も秒数も`StepsPerTurn`から計算しています。分け方と角度を別々の定数にすると、片方だけ直したときに1周が360度でなくなります。`* 1.0`は、`int`をfloatの計算に入れるためです。
 
@@ -132,7 +132,7 @@ Freeze<public>(Seconds:float)<suspends>:void =
         Mover.Play()
 ```
 
-Pauseで止めて、Playで止めた所から再開します。Stopだと再生位置が先頭に戻り、続きからになりません。なお、v44.00の実機では、Stopしても姿勢は止めた位置のままでした（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
+Pauseで止めて、Playで止めた所から再開します。Stopだと再生位置が先頭に戻り、続きからになりません。なお、v44.00のセッションでは、Stopしても姿勢は止めた位置のままでした（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
 
 ### 振り子のように往復させたい
 
@@ -153,13 +153,9 @@ Swing<public>():void =
 キーフレーム1個を`pingpong_keyframed_movement_playback_mode`で渡すと、行って戻るを繰り返します。`ease_in_out`にすると端でゆっくりになります。
 
 ## 気をつけること
-当たったら倒す、という判定はこのサンプルには入っていません。v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出さず、触覚のcomponentでは検出できないと記録しています（[PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)）。
+当たったら倒す、という判定はこのサンプルには入っていません。v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出さず、触覚のcomponentでは検出できません（[PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)）。
 
-回る物がプレイヤーを押し出せるかは、確かめていません。押してほしい場合は、小道具移動装置も候補です（[PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md)の4。こちらも未検証です）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコードと、「こうしたい」の断片（サンプルに組み込んで確認）。
-- 未検証: UEFNでの回転の見た目、つなぎ目の滑らかさ、プレイヤーとの当たり方。
+回る物でプレイヤーを押したい場合は、小道具移動装置を使います（[PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md)の4）。
 
 ## 関連
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)

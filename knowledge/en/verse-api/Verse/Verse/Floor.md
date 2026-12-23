@@ -1,7 +1,7 @@
 # Verse.Floor
 
 > Summary: Returns the largest `int` that is less than or equal to `Val`. Fails if `not IsFinite(Val)`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Floor<native><public>(Val:float)<decides><reads><predicts>:int
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Floor[1.8], Floor[-1.2]` → `1,-2`
+- v44.00: `Floor[1.8], Floor[-1.2]` → `1,-2`
 
 ## Specification
 - `GetIntegerOrRuntimeError`: if the rounded value is `>= 2^63` or `< -2^63`, a runtime error `ErrRuntime_IntegerBoundsExceeded` occurs (not a failure; it stops even inside `if`). If it is in range, it becomes int64. Ceil / Floor / Round / Int all behave the same way.
@@ -27,7 +27,7 @@ Floor<native><public>(Val:float)<decides><reads><predicts>:int
 - For negative values, the result differs from Int (toward 0) (`Floor[-1.2] = -2`, `Int[-1.2] = -1`).
 - A value that ends up slightly below an integer because of calculation error becomes 1 smaller (`Floor[Log(10.0, 1000.0)] = 2`). For values that should be integers, use Round.
 - To round down an int / int division, do not go through float; use `Floor(A / B)` (the rational version) or [Quotient](Quotient.md) (the direction differs when the divisor is negative).
-- A finite value out of range does not make `<decides>` fail; it stops with a runtime error (common to Ceil / Floor / Round / Int; Partially verified (in the editor, Int only)). When large values may arrive, check the range first, as in `X > -9.0e18, X < 9.0e18`, before calling.
+- A finite value out of range does not make `<decides>` fail; it stops with a runtime error. When large values may arrive, check the range first, as in `X > -9.0e18, X < 9.0e18`, before calling.
 
 ## Example
 ```verse

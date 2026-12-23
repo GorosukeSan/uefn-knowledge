@@ -1,7 +1,7 @@
 # weighted_loot_entry_item
 
 > 要約: 選ばれたときに `EntityType` の新しいインスタンスを返す `weighted_loot_entry`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # player_counter_device.IsPassingTest
 
 > 要約: 今の人数が目標の条件を満たしていれば成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ IsPassingTest<public>()<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `目標 1 で、0 人と 1 人のときの IsPassingTest[]` → `target1 count0=false count1=true`
+- v44.00: `目標 1 で、0 人と 1 人のときの IsPassingTest[]` → `target1 count0=false count1=true`
 <!-- CHK:BEGIN -->
 
 ## 例

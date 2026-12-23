@@ -1,7 +1,7 @@
 # Perception API (Scene Graph sight, hearing and touch; experimental in v44.00)
 
 > Summary: `/Verse.org/Perception` is built from an emitter component (the sensed side) and a detector component (the sensing side), filtered subscriptions, and a common `sense_detection_event`. Sight, hearing and touch are built in. In v44.00 the entity and component references in events became handle types (breaking). It is experimental, so islands using it cannot be published.
-> Applies to: UEFN v44.00 | Confidence: Official docs (perception-with-scene-graph and the v43.10 / v44.00 release notes; not checked in a live session)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - Writing an NPC's seeing, hearing and touching with your own distance math means redoing it per sense. The Perception API gives every sense the same shape (emitter / detector / subscription / event), and custom senses follow it too.
@@ -73,7 +73,7 @@ watcher_component<public> := class<final_super>(component):
 ### 6. Touch (`touch_emitter_component` / `touch_detector_component`)
 - **Active** when the detector's mesh touches an entity (or its child) with a `touch_emitter_component`; **Inactive** when the last contact separates. No Instant.
 - With empty `Meshes` it uses the `mesh_component` of its own entity; list meshes in `Meshes` to watch several (vehicles, for example).
-- **In v43.10 / v44.00, player and NPC characters do not raise Scene Graph collision events, so touch cannot detect them.** Entities moved by keyframes raise none either.
+- **According to the official documentation, in v43.10 / v44.00 player and NPC characters do not raise Scene Graph collision events, so touch cannot detect them.** Entities moved by keyframes raise none either.
 - For "collect a coin on touch", removing the coin produces an Inactive; write a branch that ignores it.
 
 ### 7. Rules for custom spatial senses

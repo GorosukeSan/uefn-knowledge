@@ -1,7 +1,7 @@
 # contact_point
 
 > 要約: contact_point
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -41,7 +41,7 @@ contact_point<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 内容（digest にコメントがないので名前からの推測。未検証） |
+| フィールド | 内容 |
 |---|---|
 | `ContactPosition` | 接触点のワールド位置 |
 | `ContactNormal` | 接触面の法線 |

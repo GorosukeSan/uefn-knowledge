@@ -1,7 +1,7 @@
 # vector3
 
 > Summary: 3-dimensional vector with `float` components.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # The Step pattern for game loops (building phases from direct child entities)
 
 > Summary: Attach a game-loop component to a parent entity and build the loop by giving its direct child entities one each of "phase (Step), failure condition, entrance, HUD, grant, spawner". Progress is driven by a `race` between "main body vs failure vs leaving", and `defer` centralizes cleanup.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Writing every phase in one GameMode-like class means adding or reordering a phase needs a Verse change, and independent games cannot be placed side by side in the same level.
@@ -89,6 +89,10 @@ game_loop_component<public> := class<final_super>(component):
             ShowText("")
             Entity.SendDown(game_ended_event{})
             set Challenger = false
+        AwaitGameEnd(Agent)
+
+    # keep the race in a different function from the defer
+    AwaitGameEnd(Agent:agent)<suspends>:void =
         race:
             RunGameBody()
             AwaitChallengerLeft(Agent)
@@ -110,7 +114,9 @@ game_loop_component<public> := class<final_super>(component):
         else:
             RunSteps()
 ```
-(type-checked, v44.00)
+(type-checked, v44.10)
+
+If the `race` is written directly in `RunGame`, the `defer` does not run when the component is removed in a session that does not use the Verse VM (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
 
 ### 4. A failure condition is a suspends method where "returning means failure"
 `AwaitFail(Loop)<suspends>` is a contract that does not return until failure. When its prerequisites (character, playspace) cannot be obtained, return `Sleep(Inf)`, meaning "never fails", so the other side of the race wins. If there is no failure condition, omit the race itself.

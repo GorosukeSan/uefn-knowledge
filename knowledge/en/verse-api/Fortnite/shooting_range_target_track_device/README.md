@@ -1,7 +1,7 @@
 # shooting_range_target_track_device
 
 > Summary: A set of customizable pop up targets that can be hit by players to trigger various events.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -97,5 +97,5 @@ shooting_range_target_track_device<public> := class<concrete><final>(creative_de
 | [MoveToStart](MoveToStart.md) | Starts the target moving toward the start of the track. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `PopUp → number of PopUpEvent / PopDownEvent` → `popUp→ popUp=0 popDown=0`
+- v44.00: `PopUp → number of PopUpEvent / PopDownEvent` → `popUp→ popUp=0 popDown=0`
 <!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # base_item_spawner_device
 
 > Summary: Base class for devices that spawn items.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -28,9 +28,6 @@ base_item_spawner_device<public> := class<abstract><epic_internal>(creative_devi
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

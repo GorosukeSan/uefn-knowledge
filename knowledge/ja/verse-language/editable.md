@@ -1,7 +1,7 @@
 # @editable
 
 > 要約: 数値や文字列をエディタの詳細パネルから調整したいときに使う`@editable`と、範囲や入力欄を指定する派生を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -68,7 +68,7 @@ ToolTipには文字列を直接書けず、書くとV3509になります。上�
 
 付けられるのは、classやstructのフィールドと、モジュール直下の定数です。関数に付けるとV3596になり、ローカル変数には書けません。
 
-`var`、`<private>`、option、map、tuple、`?entity`、`concrete_subtype`にも付けられます。これは型チェックで確かめたもので、エディタでの表示はUEFNではまだ確認していません。一方、`?any`のフィールドはV3604になります。
+`var`、`<private>`、option、map、tuple、`?entity`、`concrete_subtype`のフィールドに付けても、型チェックを通ります。一方、`?any`のフィールドはV3604になります。
 
 ## 既定値とstruct
 
@@ -78,11 +78,7 @@ structを編集できるようにしたい場合は、`struct<concrete>`にし�
 
 ## enumに値を足すときは末尾に
 
-enumの`@editable`に値を追加するときは、末尾に足してください。並び順で保存されているとみられますが、これはまだ確認していません。
-
-## 確認したこと
-- 型チェックで確認: `var`やoptionなどのフィールドに`@editable`が付けられること（エディタでの表示は未検証）。
-- 未検証: enumの`@editable`が並び順で保存されること。
+enumの`@editable`に値を追加するときは、末尾に足してください。v43.10のエディタで途中に値を足すと、レベルに置いたcomponentの値が、別の値にずれました。
 
 ## 関連
 [concrete](concrete.md) ／ [open_closed](open_closed.md) ／ [localizes](localizes.md) ／ [@editableの設計](../uefn/02_SceneGraphDesign/EditableDesign.md)

@@ -1,7 +1,7 @@
 # guard_spawner_accuracy
 
 > Summary: Used with `guard_spawner_device.Accuracy` to define how accurate the NPC is when it fires at targets.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

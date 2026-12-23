@@ -1,7 +1,7 @@
 # fort_round_manager.SubscribeRoundStarted
 
 > Summary: Subscribed callbacks will be invoked in two scenarios: - When a new Fortnite round starts - If a round is ongoing, your callback will be invoked immediately Upon the round ending, all callbacks will be canceled
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ SubscribeRoundStarted<public>(Callback:type {_()<suspends>:void}):cancelable
 - Async (call it in a `<suspends>` context or with `spawn`)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `During a round, SubscribeRoundEnded / SubscribeRoundStarted → 0.2 seconds → Cancel (number of calls)` → `ended=0 startedDuringRound=1`
+- v44.00: `During a round, SubscribeRoundEnded / SubscribeRoundStarted → 0.2 seconds → Cancel (number of calls)` → `ended=0 startedDuringRound=1`
 
 ## Example
 ```verse

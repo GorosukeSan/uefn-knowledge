@@ -1,7 +1,7 @@
 # entity_origin.GetTransform
 
 > Summary: entity_origin.GetTransform
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = externa
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `entity_origin{Entity := T}.GetTransform()` → `(L=1.000000,U=2.000000,F=3.000000)`
+- v44.00: `entity_origin{Entity := T}.GetTransform()` → `(L=1.000000,U=2.000000,F=3.000000)`
 
 ## Specification
 - UEFN editor record: `entity_origin{Entity := T}.GetTransform()` is `(L=1.000000, U=2.000000, F=3.000000)` (as the position of `T`).

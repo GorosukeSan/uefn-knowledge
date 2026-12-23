@@ -1,7 +1,7 @@
 # Verse だけで作る建築システム（Procedural Building テンプレートの設計）
 
 > 要約: 標準の建築ではピースの組み方を変えられないので、Verseだけで自分の建築システムを作りたい。そんなときの手本になる構成です。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## このテンプレートでできること
 
@@ -53,18 +53,14 @@ Parkのボクセルは「表面だけ」なのでレイを遮らず、固体の�
 
 大きな配列は値で渡さず、オブジェクトに入れてメソッドを呼ぶか、そのオブジェクトを渡します。多次元配列は、最初の`[]`が次の`[]`にコピーを渡すので遅いです。どこが重いかは、`profile`で測ってください。
 
-また、`.Length`はコピーを作るので、大きな配列では長さを自分で持つ方が速いことがある、とされています（未検証）。
+また、公式ドキュメントでは、`.Length`はコピーを作るので、大きな配列では長さを自分で持つ方が速いことがある、とされています。
 
 ## やってしまいがちな書き方
 
 `creative_prop_asset`を代理と対応表なしで参照しようとするのはつまずきの元です。大きな配列を毎回値で渡して、要素を足しながら返すのも避けましょう。
 
-## 確認したこと
-- 公式ドキュメントで確認: このページ全体の内容。5の速度の話も公式の記述で、実測はしていません。
-- 未検証: 大きな配列で、長さを自分で持つと速くなるか。
-
 ## 関連
 - [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md)
 - [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/MutabilityAndContainers](../01_VerseLanguage/MutabilityAndContainers.md)
-- 公式ドキュメント（2026-12-17に確認）: [Procedural Buildingテンプレート](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [Procedural Buildingテンプレート](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)

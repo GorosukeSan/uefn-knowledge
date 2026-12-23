@@ -1,7 +1,7 @@
 # Simulation (module-level functions and values)
 
 > Summary: Simulation (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Functions
 | Function | Description (digest) |

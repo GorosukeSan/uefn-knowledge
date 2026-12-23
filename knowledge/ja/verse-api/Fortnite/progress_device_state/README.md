@@ -1,7 +1,7 @@
 # progress_device_state
 
 > 要約: `progress_based_mesh_device` の状態を表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

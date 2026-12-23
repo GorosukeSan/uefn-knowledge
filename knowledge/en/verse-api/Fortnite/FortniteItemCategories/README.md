@@ -1,7 +1,7 @@
 # FortniteItemCategories (module-level functions and values)
 
 > Summary: FortniteItemCategories (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Itemization/FortniteItemCategories`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization/FortniteItemCategories`
 
 ## Values
 | Name | Declaration | Description (digest) |

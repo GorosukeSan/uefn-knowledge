@@ -1,7 +1,7 @@
 # fort_playspace.GetParticipants
 
 > Summary: Get all `agent`s that are participating in the current `fort_playspace` experience. Participants might be human players (of `player` type) or AI-controlled characters (of `agent` type) that are registered and affecting the participant's count.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetParticipants<public>()<transacts>:[]agent
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; counts and contents of GetParticipants and GetPlayers): `Counts of GetParticipants and GetPlayers; is the first player in the participants?` → `participants=1 players=1 firstIsParticipant=yes`
+- v44.00: `Counts of GetParticipants and GetPlayers; is the first player in the participants?` → `participants=1 players=1 firstIsParticipant=yes`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # FortPlayerUtilities.IsSpectator
 
 > Summary: Succeeds if `InAgent` is spectating the experience. Fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/FortPlayerUtilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortPlayerUtilities`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.IsSpectator(...)` on a value of `agent`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsSpectator / GetSpectators / GetPlayersSpectating / GetSpectatedAgent on a player who is playing normally` → `isSpectator=f spectators=0 spectating=0 spectated=fail`
+- v44.00: `IsSpectator / GetSpectators / GetPlayersSpectating / GetSpectatedAgent on a player who is playing normally` → `isSpectator=f spectators=0 spectating=0 spectated=fail`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # collision_hit
 
 > Summary: The result of a collision in the physics engine. See has_collision::GetCollisionEvent()
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

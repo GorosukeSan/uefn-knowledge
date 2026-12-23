@@ -1,7 +1,7 @@
 # hearing_detector_handle
 
 > Summary: Handle to a `hearing_detector_component`. Use to read the current `hearing_data` for an emitter during an active detection.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -21,9 +21,6 @@ hearing_detector_handle<public> := class<computes><final><epic_internal>(compone
 | Function | Description (digest) |
 | --- | --- |
 | [GetCurrentHearingData](GetCurrentHearingData.md) | Returns the current hearing_data for the given emitter as heard by this detector. Fails if the detector is not currently |
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - In the editor: after doing `RemoveFromEntity` on a detector while it is hearing, `currentAfterRemove=noevent` (there is no event, so `GetCurrentHearingData` could not be called).

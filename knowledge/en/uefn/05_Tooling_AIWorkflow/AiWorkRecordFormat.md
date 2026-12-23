@@ -1,7 +1,7 @@
 # Standard AI work records (per-request records, pending decisions, self-review, handover Todo)
 
 > Summary: the format of the work record file kept per AI request, how to manage states and numbers, self-review and handover Todos. It keeps states straight across AI sessions.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (experience from one project)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - AI sessions do not keep memory. Without a record of what changed, what is unverified and what to ask, the next session overwrites by guessing.

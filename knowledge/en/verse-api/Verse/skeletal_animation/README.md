@@ -1,7 +1,7 @@
 # skeletal_animation
 
 > Summary: A modifier of skeletons, used to animate meshes using skeletal animation
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse

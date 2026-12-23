@@ -1,7 +1,7 @@
 # fort_team_collection.GetAgents
 
 > Summary: Returns an array of all `agent`s on `InTeam`. Fails if `InTeam` is not part of the `fort_team_collection`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Teams`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Teams`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetAgents<public>(InTeam:team)<transacts><decides>:[]agent
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `GetAgents and IsOnTeam of your own team` → `agents=1 onTeam=true`
+- v43.12: `GetAgents and IsOnTeam of your own team` → `agents=1 onTeam=true`
 
 ## Example
 ```verse

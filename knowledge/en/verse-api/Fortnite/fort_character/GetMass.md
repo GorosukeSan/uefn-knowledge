@@ -1,7 +1,7 @@
 # fort_character.GetMass
 
 > Summary: Returns a ‘fort_character’s mass in kilograms.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetMass<public>()<reads>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `GetMass()` → `91.767082`
+- v43.12: `GetMass()` → `91.767082`
 <!-- CHK:BEGIN -->
 
 ## Example

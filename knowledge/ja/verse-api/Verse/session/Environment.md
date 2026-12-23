@@ -1,7 +1,7 @@
 # session.Environment
 
 > 要約: 今のセッションの環境（Edit = UEFN から始めたセッション、Private = プレイテスト、Live = 公開版）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -15,11 +15,11 @@
 - 拡張関数: `session` の値に対して `X.Environment(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `UEFN のセッションで GetSession().Environment()` → `Edit`
+- v44.00: `UEFN のセッションで GetSession().Environment()` → `Edit`
 
 ## 仕様
 - digest の `session_environment`: `Edit` = UEFN 内で始めたセッション、`Private` = プレイテスト、`Live` = 公開版。
-- 片側だけ確認: UEFN のセッションで `Environment()` は `Edit`。`session_environment.Edit` と `=` で比べると true、`Live` とは false。
+- UEFN のセッションで `Environment()` は `Edit`。`session_environment.Edit` と `=` で比べると true、`Live` とは false。
 
 ## 例
 ```verse

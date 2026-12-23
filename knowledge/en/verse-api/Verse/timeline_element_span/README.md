@@ -1,7 +1,7 @@
 # timeline_element_span
 
 > Summary: A timeline element that spans a range of time.Begin/Update/End will be called in that order for each element. For any given update of its owning timeline, span events are called with the following semantics:    - End is called on any elements that have ended this update    - For each element existing at the current range, Begin is called (if necessary), then UpdateZero-duration spans will never have Begin/Update/End called on them.Therefore, spans are guaranteed to have at least one Update call in-between a Begin and End call
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse

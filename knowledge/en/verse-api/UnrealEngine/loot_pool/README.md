@@ -1,7 +1,7 @@
 # loot_pool
 
 > Summary: Base class of all loot-generating classes.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

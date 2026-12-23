@@ -1,7 +1,7 @@
 # editable_vector_slider
 
 > Summary: editable_vector_slider
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Simulation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Declaration
 ```verse
@@ -54,4 +54,3 @@ editable_vector_slider<public>(t:type) := class<final><computes>(editable):
 | [Simulation_editable_vector_slider_Variance](Simulation_editable_vector_slider_Variance.md) |  |
 
 ## Specification
-- The behavior of the aspect ratio button when `ShowPreserveRatio := true` is added is not verified in the UEFN editor.

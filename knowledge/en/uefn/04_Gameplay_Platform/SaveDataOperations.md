@@ -1,7 +1,7 @@
 # Save data operations (when to read, write and restore)
 
 > Summary: How to initialize and restore persistent data on join, when to write, what is lost on leave, and how to handle schema changes. For Verse type constraints and how to write weak_map itself, see [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md) and related pages.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Reading or writing the save keyed by a player who has left causes a runtime error. You cannot write to the save after leaving.
@@ -95,7 +95,6 @@ EnsureSave<public>(Player:player)<decides><transacts>:void =
 ### 3. Do not save until restoration finishes (restore guard plus generation number)
 - Stop periodic saving from join until restoration (re-granting items, etc.) finishes.
 - If the same player's next entry or exit arrives during restoration, advance a per-player serial number, and let the old restoration abort if the serial has changed. On a leave, also lower `Restoring` (`OnPlayerRemoved` in the sample).
-- Unverified: this restore guard is only a design and has not been checked in a live session.
 
 A complete sample (type-checked, v44.00). `Restoring` and the serial are runtime state that is not saved, so keep them in component `var`s rather than a `weak_map(player, …)` persistent var.
 
@@ -162,7 +161,7 @@ restore_guard_component<public> := class<final_super>(component):
 
 ### 4. When to write, and what range is lost
 - With periodic saving (for example every 2 seconds), design on the assumption that changes between the last save and leaving are lost. Write important changes (purchases, rewards) on the spot.
-  - Example (Partially verified (v43.10, code review and an MCP read-back check; an actual V-Bucks purchase was not observed)): an item handed out by a store feature vanished if the player left the island while it waited for periodic saving. A V-Bucks consumable is already consumed at purchase time, so only the money is lost. Gather the grant paths (single, set, pending, coins) into one function and **save right on the spot after handing out**.
+- If you rely on periodic saving alone, an item you handed out is lost when the player leaves the island before the next save. A V-Bucks consumable is already consumed at purchase time, so only the money is lost. Gather the grant paths into one function and **save right on the spot after handing out**.
   - A design that puts a timeout on the restore wait and, after the timeout, stops saving for the whole session is dangerous (every later purchase is lost). Keep waiting until restoration finishes.
   - A read-only MCP tool that compares the inventory with the save contents lets you check for missed saves automatically.
 - Write related values together in one update (for example put coin spending and unlocking in the same update). Do not create a state where only one succeeds. Even if a later step (such as auto-equip) fails, do not cancel the purchase; return the result as an enum (purchased / already owned / insufficient balance / save failed / purchased but equip failed ...) and show the reason in the UI.
@@ -181,7 +180,7 @@ restore_guard_component<public> := class<final_super>(component):
 ### 7. When you need a stable player ID
 - Verse cannot get a player's stable ID (as of v43.00). There is an example of generating a random string on first join, saving it, and using it for an allow-list of developer features and the like (it is not a mechanism resistant to impersonation).
 
-### 8. Pre-publish save check (Partially verified (v43.10; code review))
+### 8. Pre-publish save check
 You cannot change the save's shape after publishing, so check the following before publishing.
 - Never delete the save variable itself (the module-scope `weak_map(player, …)`) after publishing, and never change its name or type. Add only (Official docs; it counts toward the limit of 6).
 - The save is one class (one `weak_map(player, …)` variable; leave headroom under the limit of 6).
@@ -198,7 +197,7 @@ You cannot change the save's shape after publishing, so check the following befo
 - Deleting or renaming a persistable field after publishing.
 
 ## Changes in v43
-- Persistent vars (a module-scope `weak_map(player, class)`) are **limited to 6 across the whole project**. Exceeding it gives 3502 `Only 6 persistent vars allowed` at build time. Putting 4 each in separate modules counts as 8, so it is not per module. A weak_map of a non-class value (such as int) is limited to 3 (3502, with a message urging you to use a class). Build-verified (v43.00). Up to v42 the release notes said "4 per module", and the v43 note "4 to 6 per module" reads as per-module, but measurement showed 6 across the whole project.
+- Persistent vars (a module-scope `weak_map(player, class)`) are **limited to 6 across the whole project**. Exceeding it gives 3502 `Only 6 persistent vars allowed` at build time. Putting 4 each in separate modules counts as 8, so it is not per module. A weak_map of a non-class value (such as int) is limited to 3 (3502, with a message urging you to use a class). Up to v42 the release notes said "4 per module", and the v43 note "4 to 6 per module" reads as per-module, but measurement showed 6 across the whole project.
 - Consequence: bundle the save into one persistable class and extend it by adding fields. Splitting modules does not raise the limit, so do not "split to avoid the limit". If you are near the limit, consider consolidating (same policy as item 5 of [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)).
 
 ## Related

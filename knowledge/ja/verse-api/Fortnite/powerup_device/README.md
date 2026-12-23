@@ -1,7 +1,7 @@
 # powerup_device
 
 > 要約: `ItemPickedUpEvent` など共通のイベントを持つ、パワーアップデバイスの基底クラス。`creative_device_base` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -69,9 +69,6 @@ powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
 | [Pickup](Pickup.md) | Grants this powerup to `Agent`. |
 | [Clear](Clear.md) | Removes the powerup effect from `Agent`. |
 | [ClearForAll](ClearForAll.md) | Removes the powerup effect without an agent reference. Requires *Apply To* set to *All Players*. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

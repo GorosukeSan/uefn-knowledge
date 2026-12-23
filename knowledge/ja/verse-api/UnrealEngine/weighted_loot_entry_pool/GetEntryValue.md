@@ -1,7 +1,7 @@
 # weighted_loot_entry_pool.GetEntryValue
 
 > 要約: 中の Pool で抽選した結果を返す（プールの入れ子）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ GetEntryValue<override>(Context:loot_context)<transacts><decides>:[]entity = ext
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `自作プールを入れた entry_pool / 既定の entry_pool で GetEntryValue` → `direct=n=2(a=1,b=1,other=0) innerSeen: instigator=set owner=none | default=fail`
+- v44.00: `自作プールを入れた entry_pool / 既定の entry_pool で GetEntryValue` → `direct=n=2(a=1,b=1,other=0) innerSeen: instigator=set owner=none | default=fail`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # Marketplace.GetPriceVBucks
 
 > 要約: `price_vbucks`のV-Bucks価格を`float`で返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - `@deprecated {Message := "Use `GetPriceVBucks` from the /UnrealEngine.com/Marketplace module instead."}`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(/UnrealEngine.com/Marketplace:)MakePriceVBucks(100) / (-5) を Fortnite と UnrealEngine の両方の GetPriceVBucks で読む` → `100: fn=100.000000 ue=100.000000 | -5: fn=-5.000000 ue=-5.000000`
+- v44.00: `(/UnrealEngine.com/Marketplace:)MakePriceVBucks(100) / (-5) を Fortnite と UnrealEngine の両方の GetPriceVBucks で読む` → `100: fn=100.000000 ue=100.000000 | -5: fn=-5.000000 ue=-5.000000`
 
 ## 注意点
 - 非推奨：`/UnrealEngine.com/Marketplace`モジュールの同名のものを使う。

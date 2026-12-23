@@ -1,7 +1,7 @@
 # widget
 
 > Summary: Base class for all UI elements drawn on the `player`'s screen.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -40,7 +40,7 @@ widget<native><public> := class<abstract><unique><epic_internal>:
 | [GetRootWidget](GetRootWidget.md) | Returns the `widget` that added this `widget` to the `player_ui`. The root `widget` will return itself. Fails if this `w |
 
 ## Specification (declarations)
-- `canvas` `overlay` `stack_box` `button` are `<final>`. `class(button){}` and `class(canvas){}` give V3569 (a final class cannot be inherited). `texture_block` `material_block` have no `<final>`, but `widget` itself cannot be inherited, so although you can make your own subclass, its use of showing it on screen as a widget has not been checked in the editor.
+- `canvas` `overlay` `stack_box` `button` are `<final>`. `class(button){}` and `class(canvas){}` give V3569 (a final class cannot be inherited).
 - To show it on screen, pass it to `AddWidget` of the `player_ui` obtained with `GetPlayerUI[Player]`. Before `widget` is added to the screen, both `GetParentWidget` and `GetRootWidget` fail (in the editor; see the records on each page).
 
 ## Notes

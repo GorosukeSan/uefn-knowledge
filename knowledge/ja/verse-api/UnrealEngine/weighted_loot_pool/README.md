@@ -1,7 +1,7 @@
 # weighted_loot_pool
 
 > 要約: `Options` から重み付き乱数で選択する `loot_pool`。ウェイトが高い選択肢ほど選ばれやすい。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

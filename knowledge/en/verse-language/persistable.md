@@ -1,7 +1,7 @@
 # persistable (types that can be saved)
 
 > Summary: `<persistable>` marks a type that can go into save data; put it on a class, struct or enum. In UEFN a class must be `<final>` and cannot have var fields.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -21,7 +21,7 @@ level := enum<persistable>:
 ## Rules
 | Requirement | When violated |
 |---|---|
-| A class is `<final>` | V3663 (checked in a UEFN v44.10 build) |
+| A class is `<final>` | V3663 (UEFN build, v44.10) |
 | Not `<unique>` | V3664 |
 | No parent class or interface | V3665 |
 | No var fields | V3662 |

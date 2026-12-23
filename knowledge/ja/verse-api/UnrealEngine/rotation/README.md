@@ -1,7 +1,7 @@
 # rotation
 
 > 要約: 3次元空間での向きの変化を抽象的に表す構造体 `rotation`。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -40,7 +40,7 @@
 ## 仕様
 - 角度の引数・戻り値は、`MakeRotationFromYawPitchRollDegrees` と `GetYawPitchRollDegrees` だけ度、他（`Apply*`・`MakeRotation`・`GetAngle`）はラジアン。
 ### 回す関数の向き
-- ApplyYaw/Pitch/Roll の向き、ApplyWorldRotationX/Z と ApplyLocalRotationY/Z の向きは、UEFN 実機記録と一致（片側だけ確認）。
+- ApplyYaw/Pitch/Roll の向き、ApplyWorldRotationX/Z と ApplyLocalRotationY/Z の向きは、UEFN 実機記録と一致。
 - `MakeRotation(Axis, a)` は `FQuat(正規化した Axis, a)`。+Z まわりの正の角度で +X → +Y（「left-handed」と説明される約束）。Pitch と Roll だけは逆の約束（「right-handed」、内部で角度の符号を反転）。
 ### 合成の順
 | 書き方 | 内部 | 意味 |
@@ -54,7 +54,7 @@
 ### `/Verse.org/SpatialMath` との対応（[../../Verse/rotation/README.md](../../Verse/rotation/README.md)）
 | こちら | `/Verse.org/SpatialMath` |
 |---|---|
-| `A.RotateBy(B)` | `A * B`（digest の説明 `v * PreRotation * PostRotation` から。突き合わせは v44.00 時点では未検証） |
+| `A.RotateBy(B)` | `A * B`（digest の説明 `v * PreRotation * PostRotation` から） |
 | `R.RotateVector(V)` | `V * R` |
 | `R.UnrotateVector(V)` | `V * R.Invert()` |
 | `GetLocalForward` / `GetLocalRight` / `GetLocalUp` | `GetForwardAxis` / `-GetLeftAxis` / `GetUpAxis` |

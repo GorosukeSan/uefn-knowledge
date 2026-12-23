@@ -1,7 +1,7 @@
 # gameplay_camera_orbit_device
 
 > 要約: ターゲットを追従し、手動で回転できる視点にカメラを更新するデバイス。`gameplay_camera_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

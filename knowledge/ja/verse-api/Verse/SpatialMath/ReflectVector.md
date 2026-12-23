@@ -1,7 +1,7 @@
 # SpatialMath.ReflectVector
 
 > 要約: Makes a `vector3` by inverting the `SurfaceNormal` component of `Direction`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -19,8 +19,8 @@ ReflectVector<public>(Direction:vector3, SurfaceNormal:vector3)<reads><predicts>
 - 効果は `<reads>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(Up -1, Fwd 1) を Up 法線で反射` → `{Forward = 1.000000, Left = 0.000000, Up = 1.000000}`
-- 確認済み（v44.00 実機、式 D - 2(D・N)N などの手計算との一致）: `ReflectVector を D - 2(D・N)N と比べる。単位回転の角度とベクトル、-V と 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
+- v44.00: `(Up -1, Fwd 1) を Up 法線で反射` → `{Forward = 1.000000, Left = 0.000000, Up = 1.000000}`
+- v44.00: `ReflectVector を D - 2(D・N)N と比べる。単位回転の角度とベクトル、-V と 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
 
 ## 注意点
 - `/UnrealEngine.com` 版 [ReflectVector](../../UnrealEngine/SpatialMath/ReflectVector.md) は `<decides>` で、法線を正規化できない（ほぼ 0 か非有限）と失敗する。`/Verse.org` 版は失敗せず NaN を返すので、法線が 0 になりうるなら先に [IsAlmostZero](../vector3/IsAlmostZero.md) で確かめる。

@@ -1,7 +1,7 @@
 # has_objective.SetObjective
 
 > Summary: Replaces the objective.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetObjective<native_callable><public>(InObjective:objective)<transacts>:void = e
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Receive basic_quest as has_objective, SetObjective(another objective) → was Objective swapped → the objective that GetProgress on the quest side is based on` → `3.000000 -> 7.000000 (quest 7.000000)`
+- v44.00: `Receive basic_quest as has_objective, SetObjective(another objective) → was Objective swapped → the objective that GetProgress on the quest side is based on` → `3.000000 -> 7.000000 (quest 7.000000)`
 
 ## Example
 ```verse

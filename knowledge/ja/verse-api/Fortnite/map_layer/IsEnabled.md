@@ -1,7 +1,7 @@
 # map_layer.IsEnabled
 
 > 要約: Succeeds if this layer is enabled. Fails if it is disabled.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/UI/Map`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
 ```verse
@@ -15,8 +15,8 @@ IsEnabled<override><native>()<transacts><decides>:void
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `登録した層の IsEnabled → Disable → Enable と、グループに P を入れたときの IsActiveFor[P]` → `noMember en=1 act=0 | addMember=ok en=1 act=1 | disabled en=0 act=1 | enabled en=1 act=1 | memberRemoved en=1 act=0 | layerRemoved act=0`
-- 片側だけ確認（v44.00 実機）: グループにプレイヤーがいなくても、外しても、登録を外しても成功のまま。失敗するのは Disable の後だけ。
+- v44.00: `登録した層の IsEnabled → Disable → Enable と、グループに P を入れたときの IsActiveFor[P]` → `noMember en=1 act=0 | addMember=ok en=1 act=1 | disabled en=0 act=1 | enabled en=1 act=1 | memberRemoved en=1 act=0 | layerRemoved act=0`
+- v44.00: グループにプレイヤーがいなくても、外しても、登録を外しても成功のまま。失敗するのは Disable の後だけ。
 
 ## 例
 ```verse

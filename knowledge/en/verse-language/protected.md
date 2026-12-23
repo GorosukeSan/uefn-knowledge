@@ -1,7 +1,7 @@
 # protected
 
 > Summary: `<protected>` is usable only from the defining class or interface and its subclasses.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

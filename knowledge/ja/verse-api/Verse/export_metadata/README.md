@@ -1,7 +1,7 @@
 # export_metadata
 
 > 要約: カテゴリ・キー・値を持つエクスポート用メタデータのアトリビュート。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Diagnostics`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Diagnostics`
 
 ## 宣言
 ```verse

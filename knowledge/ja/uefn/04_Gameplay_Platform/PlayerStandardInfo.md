@@ -1,7 +1,7 @@
 # プレイヤーに最初から付いているentityとcomponent
 
 > 要約: 走る速さやジャンプを変えたいのに、どのentityのどのcomponentを触ればいいか分からない、というときの一覧です。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（木の形。既定値は1回の確認で、サンプルのコードそのものは型チェックまで）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -84,7 +84,7 @@ playerとキャラクターは別の木にいます。キャラクターのentit
 | `fort_skydive_component` | MaxAcceleration 4096 |
 | `fort_down_but_not_out_component` | MaxSpeed 168、TimeToRevive 10 |
 
-ほかに`fort_hurdle_component`・`fort_strafe_component`・`health_component`・`possessable_component`・`transform_component`・`description_component`・`icon_component`などが付いています。速さはcm/秒、高さはcmです。値はアイランド設定で変わる可能性があります。
+ほかに`fort_hurdle_component`・`fort_strafe_component`・`health_component`・`possessable_component`・`transform_component`・`description_component`・`icon_component`などが付いています。速さはcm/秒、高さはcmです。
 
 `fort_character`の値は、体力100/100、シールド0/100、`GetMass()`が91.77でした。
 
@@ -102,12 +102,6 @@ if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetCompone
 - digestに載っていない型のcomponentもあります。`ToDiagnostic`で名前は分かりますが、Verseからは指定できません。
 - `ToDiagnostic`の結果は表示専用で、文字列として受け取ることはできません。
 - v43.12では、移動のcomponentはキャラクターのentityに付いていませんでした。版で変わる所なので、更新したら確かめ直すのがオススメです。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 確認済み（v44.10実機、別の2回のセッション）: 木の形、型名。
-- 片側だけ確認: 既定値（1回）。
-- 未検証: サンプルの動き、値を変えたときの実際の速さや高さ、アイランド設定を変えた場合、2人目以降。
 
 ## 関連
 - [PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)

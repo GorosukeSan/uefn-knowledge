@@ -1,7 +1,7 @@
 # hive_stash_device
 
 > 要約: 中に何かが入っているかもしれない、奇妙な有機物のデバイス。`enableable` と `healthful` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -137,6 +137,3 @@ hive_stash_device<public> := class<concrete><final>(creative_device_base, enable
 | [IsOpen](IsOpen.md) | Succeeds if the hive stash is currently open, fails otherwise. |
 | [RescueAgent](RescueAgent.md) | Teleport `Agent` to the hive stash. If `ShouldPlayRescuedAnimation` is `true`, they will play a short animation to get o |
 | [Reset](Reset.md) | Reset the hive stash. This closes it, sets it to full health, and sets `ShouldPlayRescuedAnimation`, `CanBeDamaged`, `Ca |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

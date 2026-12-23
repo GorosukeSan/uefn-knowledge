@@ -1,7 +1,7 @@
 # firefly_spawner_device
 
 > 要約: `agent` が集められるホタルをスポーンするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -36,6 +36,3 @@ firefly_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Respawn](Respawn.md) | Spawns new fireflies. The previous fireflies will be destroyed before a new fireflies spawn. |
 | [ResetRespawnCount](ResetRespawnCount.md) | Resets respawn count. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

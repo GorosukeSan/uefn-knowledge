@@ -1,7 +1,7 @@
 # cosmetic
 
 > Summary: cosmetic
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Characters/Cosmetics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## Declaration
 ```verse
@@ -36,6 +36,3 @@ cosmetic<native><public> := class<abstract><unique><castable>:
 | [GetDescription](GetDescription.md) | Full description, read from the default style's prefab. |
 | [GetShortDescription](GetShortDescription.md) | Short description, read from the default style's prefab. |
 | [GetIcon](GetIcon.md) | Icon, if the default style's prefab has one. |
-
-## Behavior in the editor
-(Unverified)

@@ -1,7 +1,7 @@
 # creative_prop.IsValid
 
 > Summary: Succeeds if this object has not been disposed of either via `Dispose()` or through an external system.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsValid<native><override>()<transacts><decides>:void
 - Overriding base functions
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; IsValid, IsDisposed and the other getters agree): on a default `creative_prop{}` not placed in the level, `IsValid[]` fails, `IsDisposed[]` succeeds, `GetMass()` is 0.0, `GetDynamic()` is false, and `GetLinearVelocity()` / `GetAngularVelocity()` are zero. `TeleportTo` fails and `(Rolling Back) TeleportTo error: The specified object has been disposed or is otherwise invalid.` appears in the log (not a runtime error). `GetAnimationController[]` also fails, and a similar error appears in the log
+- v44.00: on a default `creative_prop{}` not placed in the level, `IsValid[]` fails, `IsDisposed[]` succeeds, `GetMass()` is 0.0, `GetDynamic()` is false, and `GetLinearVelocity()` / `GetAngularVelocity()` are zero. `TeleportTo` fails and `(Rolling Back) TeleportTo error: The specified object has been disposed or is otherwise invalid.` appears in the log (not a runtime error). `GetAnimationController[]` also fails, and a similar error appears in the log
 <!-- CHK:BEGIN -->
 
 ## Example

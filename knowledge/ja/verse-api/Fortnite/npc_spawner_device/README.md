@@ -1,7 +1,7 @@
 # npc_spawner_device
 
 > 要約: キャラクター定義アセットで作った NPC をスポーンするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -60,6 +60,3 @@ npc_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [DespawnAll](DespawnAll.md) | Despawns all characters. If set, `Instigator` will be considered as the eliminator of those characters. |
 | [SpawnAt](SpawnAt.md) | Spawn a NPC at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns the |
 | [GetAgents](GetAgents.md) | Get all agents created by this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

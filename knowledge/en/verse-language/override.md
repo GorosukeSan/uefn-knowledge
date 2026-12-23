@@ -1,7 +1,7 @@
 # override
 
 > Summary: `<override>` replaces a member of a parent class or interface. Parameters stay the same, the return type may be the same or a subtype, and effects cannot grow. Redefining the same shape without `<override>` is V3523.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

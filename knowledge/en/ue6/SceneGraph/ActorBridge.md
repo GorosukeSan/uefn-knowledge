@@ -1,7 +1,7 @@
 # Bridging AActor and Scene Graph: SimulationEntity, LevelEntity, ActorEntity (UE6)
 
 > Summary: An entity is not an AActor; an actor hosts the root of the entity tree. A level_entity per level sits under the simulation_entity. Adding an ActorEntity component to an actor creates a matching entity, and transforms sync both ways.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -21,7 +21,7 @@ UWorld
 - To handle an existing actor from the entity side, set up interop with `ActorEntityComponent`. Actors with no interop rule, or a rule that says no, are skipped.
 - From C++, find the entity for an actor with `UActorEntitySubsystem::FindEntityForActor`. A game can also register its own bridges.
 
-Count everything under the root (Unverified):
+Count everything under the root:
 
 ```verse
 using { /Verse.org/Verse }
@@ -74,7 +74,7 @@ Physics of general primitive components is not bridged (disabled in this version
 ## Pitfalls
 
 - `GetParent[]` always fails on the simulation_entity (the console variable `entity.fortnite.BlockSimulationEntityParentGetter` is on by default).
-- Reading the actor position right after moving the entity may return the old value (Unverified).
+- Entity movement reaches the actor only in the pre-physics phase. Right after moving an entity, read the position from the entity, not the actor.
 - Client-side interop depends on settings and replication; the entity does not exist until the server sends it.
 
 ## Related

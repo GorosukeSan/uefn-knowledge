@@ -1,7 +1,7 @@
 # item_component
 
 > 要約: アイテムとして扱うエンティティに付けるコンポーネント。インベントリ操作に必須。インベントリ変更と装備変更のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
 ```verse
@@ -71,4 +71,4 @@ item_component<native><public> := class<final_super>(component):
 | [CanUnequip](CanUnequip.md)（拡張） |  |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `item_component の Categories の既定と、2 つ入れたとき` → `default=0 set=2 firstIsA=t`
+- v44.00: `item_component の Categories の既定と、2 つ入れたとき` → `default=0 set=2 firstIsA=t`

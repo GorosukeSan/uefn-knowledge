@@ -1,7 +1,7 @@
 # water_device
 
 > Summary: Used to create and manipulate volumes of water where players can swim, fish, or drive boats.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -61,6 +61,3 @@ water_device<public> := class<concrete><final>(creative_device_base):
 | [BeginVerticalFilling](BeginVerticalFilling.md) | Starts vertically filling the water in the volume. |
 | [StopVerticalMovement](StopVerticalMovement.md) | Stops filling or emptying the volume. |
 | [ResumeVerticalMovement](ResumeVerticalMovement.md) | Resumes either filling or emptying the volume. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # health_adjustment_tag
 
 > 要約: 体力調整を分類するタグの基底型（`tag` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

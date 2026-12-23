@@ -1,7 +1,7 @@
 # creative_device.MoveTo
 
 > 要約: `creative_device` を指定した位置・回転へ、指定秒数かけて移動する。再生中のアニメーションは停止され `AnimationNotSet` 状態になる。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,7 +23,7 @@ MoveTo<public>(Transform:(/Verse.org/SpatialMath:)transform, OverTime:float)<sus
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、MoveTo の結果と GetTransform の変化）: `MoveTo(X+100, 0.5 秒) の結果と GetTransform の変化 → TeleportTo で戻す` → `result=reached dx=100.000000 back=ok dxBack=0.000000`
+- v44.00: `MoveTo(X+100, 0.5 秒) の結果と GetTransform の変化 → TeleportTo で戻す` → `result=reached dx=100.000000 back=ok dxBack=0.000000`
 <!-- CHK:BEGIN -->
 
 ## 注意点

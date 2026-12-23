@@ -1,7 +1,7 @@
 # await_next_keyframe_result
 
 > Summary: Results for `animation_controller.AwaitNextKeyframe` function.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices/CreativeAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## Declaration
 ```verse

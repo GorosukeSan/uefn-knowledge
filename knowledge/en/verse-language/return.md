@@ -1,7 +1,7 @@
 # return
 
 > Summary: `return` leaves the function immediately with a value. Without it, the last expression of the body is the result. It cannot be used in failure contexts or inside `spawn` / `branch` / `defer`.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Code | Result |
@@ -23,7 +23,7 @@
 - To report failure, write a failing expression instead of `return` ([failure](failure.md)).
 
 ## Observed behaviour
-- `return 3` in a `race` arm leaves the function in a UEFN live session (v44.00) (Verified).
+- `return 3` in a `race` arm leaves the function in a UEFN live session (v44.00).
 
 ## Samples
 (type-checked, v44.00)

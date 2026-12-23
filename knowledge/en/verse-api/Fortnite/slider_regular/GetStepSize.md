@@ -1,7 +1,7 @@
 # slider_regular.GetStepSize
 
 > Summary: Gets the amount to adjust the value by.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetStepSize<native><public>():float
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DefaultStepSize := 0.25` → `step=0.250000`
+- v44.00: `DefaultStepSize := 0.25` → `step=0.250000`
 
 ## Example
 ```verse

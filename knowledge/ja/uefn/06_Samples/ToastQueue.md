@@ -1,7 +1,7 @@
 # 通知を1件ずつ順番に出す
 
 > 要約: 通知が同時に来ると重なって読めない、というときに使います。来た順にためて、1件ずつ一定の時間だけ出します。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -89,6 +89,10 @@ toast_queue_component<public> := class<final_super>(component):
     Drain(Player:player, State:toast_queue_state)<suspends>:void =
         defer:
             set State.Running = false
+        ShowPending(Player, State)
+
+    # 列が空になるか、終わりの合図が来るまで出す
+    ShowPending(Player:player, State:toast_queue_state)<suspends>:void =
         race:
             State.CloseEvent.Await()
             loop:
@@ -133,7 +137,7 @@ toast_queue_component<public> := class<final_super>(component):
 ## 全体の流れ
 1. 参加した人の分を受けると、`Push`が本人の列に通知を足します。
 2. 表示する処理が動いていなければ、`Drain`を1つだけ`spawn`します。
-3. `Drain`は先頭を取り出して出し、列が空になったら終わります。
+3. `Drain`が呼ぶ`ShowPending`は、先頭を取り出して出し、列が空になったら終わります。
 4. 抜けた人の分は`CloseEvent`で止めて、mapから外します。
 
 呼ぶ側は「足す」だけ、出す順番と間隔は`Drain`だけが知っています。何か所から呼んでも、表示するタスクは1人につき1本なので重なりません。
@@ -192,7 +196,9 @@ toast_queue_state := class:
 先頭が取れることが「まだある」の判定です。待つ処理は条件に書けないので、条件で取り出して、本体で出します。待っている間に`Push`が来ても、次の回でその列を読み直します。
 
 ### 途中で止めても、窓を残さない
-`Drain`は`State.CloseEvent.Await()`と表示のループを`race`にしています。退出や終了の合図が先に来ると、`Sleep`の途中でもループが取り消され、`ShowOne`の`defer`が部品を外します（[race](../../verse-language/race.md)、[defer](../../verse-language/defer.md)）。
+`ShowPending`は`State.CloseEvent.Await()`と表示のループを`race`にしています。退出や終了の合図が先に来ると、`Sleep`の途中でもループが取り消され、`ShowOne`の`defer`が部品を外します（[race](../../verse-language/race.md)、[defer](../../verse-language/defer.md)）。
+
+`race`を`Drain`と分けているのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 mapから`State`を消しても、走っているタスクは自分の`State`を持ち続けます。そのため、消す前に`Signal`が要ります。
 
@@ -237,10 +243,6 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 大事な通知が古いものとして捨てられると困る場合は、別の列か別の表示に分けてください。
 
 見本は、参加した人に2件の通知を出します。実際に使うときは`OnPlayerAdded`の中身を変えてください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 - [購読の後始末](../01_VerseLanguage/SubscriptionLifecycle.md)

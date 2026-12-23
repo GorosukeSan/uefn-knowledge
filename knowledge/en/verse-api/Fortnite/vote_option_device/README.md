@@ -1,7 +1,7 @@
 # vote_option_device
 
 > Summary: vote_option_device
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -35,6 +35,3 @@ vote_option_device<public> := class(vote_option_interface, creative_device_base)
 | [GetVoteGroup](GetVoteGroup.md) |  |
 | [HasAgentVoted](HasAgentVoted.md) |  |
 | [GetOptionDescription](GetOptionDescription.md) |  |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # bank_vault_device.SetActiveWeakpointHealth
 
 > 要約: 今の弱点の体力を設定する（0 で壊れる。最大体力で頭打ち）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetActiveWeakpointHealth<override>(NewHealth:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Start → Pause → SetActiveWeakpointHealth(50) / (最大 + 100)` → `set50=50.000000 setOverMax=750.000000 max=750.000000`
+- v44.00: `Start → Pause → SetActiveWeakpointHealth(50) / (最大 + 100)` → `set50=50.000000 setOverMax=750.000000 max=750.000000`
 <!-- CHK:BEGIN -->
 
 ## 例

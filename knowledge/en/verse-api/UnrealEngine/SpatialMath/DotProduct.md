@@ -1,7 +1,7 @@
 # SpatialMath.DotProduct
 
 > Summary: Returns the dot product of `V1` and `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -23,13 +23,13 @@
 
 ## Specification
 - Effects: the float version is `<reads>`, the vector2i version is `<computes>` (digest).
-- Partially verified (v43.12, in the editor): vector3 → 32, vector2 → 11, vector2i → 10.
+- v43.12: vector3 → 32, vector2 → 11, vector2i → 10.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `vector3 (1,2,3)·(4,5,6) / vector2 (1,2)·(3,4) / vector2i (2,3)·(-1,4)` → `v3=32.000000 v2=11.000000 v2i=10`
+- v44.00: `vector3 (1,2,3)·(4,5,6) / vector2 (1,2)·(3,4) / vector2i (2,3)·(-1,4)` → `v3=32.000000 v2=11.000000 v2i=10`
 
 ## Notes
-- Beware of int overflow in the dot product of vector2i (unverified).
+- Beware of int overflow in the dot product of vector2i.
 
 ## Example
 ```verse

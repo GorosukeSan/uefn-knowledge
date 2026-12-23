@@ -1,7 +1,7 @@
 # popup_dialog_device
 
 > Summary: Used to create HUD text boxes that give players information, and allows responses to be customized to player choices.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -90,6 +90,3 @@ popup_dialog_device<public> := class<concrete><final>(creative_device_base):
 | [GetDescriptionText](GetDescriptionText.md) | Returns the *Description* text for this popup. |
 | [SetTitleText](SetTitleText.md) | Sets the *Title* text for this popup. `Text` should be no more than `32` characters. |
 | [GetTitleText](GetTitleText.md) | Returns the *Title* text for this popup. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

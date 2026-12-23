@@ -1,8 +1,7 @@
 # Verse（`/Verse.org`）の API 目次
 
 > 要約: Verse（`/Verse.org`）の API 目次
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: 
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール:
 
 ### `/Verse.org/Progression`
 - [quest_participant_info](quest_participant_info/README.md)（class、関数 3）

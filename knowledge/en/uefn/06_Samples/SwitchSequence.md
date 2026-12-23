@@ -1,7 +1,7 @@
 # A door that opens when switches are pressed in order
 
 > Summary: A sample for puzzles such as "press red, blue, green and the door opens".
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -209,8 +209,6 @@ Keep the parent **above** the switches in the hierarchy. `SendUp` travels to anc
 The door turns off `Visible`, `Collidable` and `Queryable`. On v44.10, `Collidable = false` alone still blocks players ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 
 Duplicate or missing numbers make the puzzle unsolvable.
-
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: behavior in UEFN.
 
 ## Related
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)

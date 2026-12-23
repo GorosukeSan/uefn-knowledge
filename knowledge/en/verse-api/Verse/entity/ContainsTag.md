@@ -1,7 +1,7 @@
 # entity.ContainsTag
 
 > Summary: Succeeds if at least one tag of type `tag_type` is found in this container, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,8 +16,8 @@ ContainsTag<override><native><final>(tag_type:castable_subtype(tag))<decides><re
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ContainsTag (a / base tag / b) on an entity with a attached` → `a=ok base=ok b=fail`
-- Verified (v44.00, in the editor; each other's results and the number of FindDescendantEntitiesWithTag results from the parent agree): `Compare ContainsTag / ContainsAnyTag / ContainsAllTags with FindDescendantEntitiesWithTag from the parent, and the count after removal` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
+- v44.00: `ContainsTag (a / base tag / b) on an entity with a attached` → `a=ok base=ok b=fail`
+- v44.00: `Compare ContainsTag / ContainsAnyTag / ContainsAllTags with FindDescendantEntitiesWithTag from the parent, and the count after removal` → `none 000 any(a,c)=0 all(a,b)=0 find=000 | +a+b 110 any(a,c)=1 all(a,b)=1 find=110 | exceptA=1 100 any(a,c)=1 all(a,b)=0 find=100 | +c removeAllA=1 001 any(a,c)=1 all(a,b)=0 find=001`
 
 ## Specification
 - A derived tag also matches a query for the base type (matches `base=ok` in the UEFN editor record).

@@ -1,7 +1,7 @@
 # creative_device.ContainsAllTags
 
 > 要約: `tag_types` の型がすべてこのデバイスにあれば成功し、1つでも欠ければ失敗する（`<decides>`）。`tag_types` が空なら成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ ContainsAllTags<override><native><final>(tag_types:[]castable_subtype(tag))<deci
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、ContainsTag と FindCreativeObjectsWithTag）: `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag[a,b] / ContainsAllTags[a,b] / FindCreativeObjectsWithTag(a) の数 → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0`（実行中に AddTag したタグも Find で見つかる。2 回目の RemoveTag は失敗）
+- v44.00: `AddTag(probe_tag_a{}) → ContainsTag / ContainsAnyTag[a,b] / ContainsAllTags[a,b] / FindCreativeObjectsWithTag(a) の数 → RemoveTag ×2` → `before=0 afterAdd=1 any=1 all=0 found=1 afterRemove=0 removeAgain=0`（実行中に AddTag したタグも Find で見つかる。2 回目の RemoveTag は失敗）
 <!-- CHK:BEGIN -->
 
 ## 例

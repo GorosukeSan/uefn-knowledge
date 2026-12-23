@@ -1,7 +1,7 @@
 # fort_weapon_component
 
 > Summary: Base component for weapon related properties
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse

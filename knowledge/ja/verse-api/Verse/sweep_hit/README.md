@@ -1,7 +1,7 @@
 # sweep_hit
 
 > 要約: スイープの結果 1 件（当たった距離・接点・法線・相手の component と体積）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -103,5 +103,5 @@ sweep_hit<native><public> := struct<epic_internal>:
 - [entity.FindSweepHits](../entity/FindSweepHits.md) / [overlap_hit](../overlap_hit/README.md)
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `cube の手前 300 から +Forward へ 600、半径 10 の球をスイープ` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
-- 片側だけ確認（v44.00 実機）: プレイヤーへ点の Sweep をすると、根から高さ -60〜+70 で当たり、ContactPosition の前後の距離は 17〜32 cm（半径 32 cm・高さ ±75 cm のカプセルの形に合う）。+85 cm より上と、左右 40 cm ずらした線は当たらない。
+- v44.00: `cube の手前 300 から +Forward へ 600、半径 10 の球をスイープ` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
+- v44.00: プレイヤーへ点の Sweep をすると、根から高さ -60〜+70 で当たり、ContactPosition の前後の距離は 17〜32 cm（半径 32 cm・高さ ±75 cm のカプセルの形に合う）。+85 cm より上と、左右 40 cm ずらした線は当たらない。

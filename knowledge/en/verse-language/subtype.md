@@ -1,7 +1,7 @@
 # subtype (types held as values)
 
 > Summary: Types for holding "a subtype of some type" as a value. There are four, `subtype`, `castable_subtype`, `concrete_subtype` and `castable_concrete_subtype`, differing in whether you can cast with them or construct values.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -16,8 +16,8 @@ T:castable_concrete_subtype(base)
 | Type | Cast with `T[X]` | Construct with `T{}` | Constraint |
 |---|---|---|---|
 | `subtype(base)` | No | No (V3545) | A non-derived type is V3509 |
-| `castable_subtype(base)` | Yes | Unverified | A type without `<castable>` is V3509 |
-| `concrete_subtype(base)` | Unverified | Yes | `<abstract>` classes, or fields without defaults, are V3509 |
+| `castable_subtype(base)` | Yes | No (V3545) | A type without `<castable>` is V3509 |
+| `concrete_subtype(base)` | No (V3678) | Yes | `<abstract>` classes, or fields without defaults, are V3509 |
 | `castable_concrete_subtype(base)` | Yes | Yes | Both of the above |
 
 ## Rules

@@ -1,7 +1,7 @@
 # SpatialMath.AngularDistanceDegrees
 
 > Summary: Degrees version of `AngularDistanceRadians`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,8 +20,8 @@ AngularDistanceDegrees<public>(Rotation1:rotation, Rotation2:rotation)<reads><pr
 - The unit is different from [Distance](Distance.md) (`1 - |dot product|`, 0 to 1).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The difference between the identity rotation and Up axis 270 degrees (90 if shortest)` → `90.000000`
-- Verified (v44.00, in the editor; agrees with ArcCos of the direction dot product and the angle of the composed rotation): `Compare the angular distance of 2 rotations with the angle of the rotation multiplied by A.Invert() and with the ArcCos of the dot product of the directions` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
+- v44.00: `The difference between the identity rotation and Up axis 270 degrees (90 if shortest)` → `90.000000`
+- v44.00: `Compare the angular distance of 2 rotations with the angle of the rotation multiplied by A.Invert() and with the ArcCos of the dot product of the directions` → `deg vs arccos=1 rad vs composed=1 deg=75.000000`
 
 ## Notes
 - `GetAngleDegrees()` returns 0 to 360, but this function returns the shortest-side 0 to 180.

@@ -1,7 +1,7 @@
 # tag_view.HasAny
 
 > 要約: 古い tag API。配列のどれかが入っていれば成功。空の配列なら失敗する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Simulation/Tags`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation/Tags`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ HasAny<public>(InTags:[]tag)<decides><reads>:void
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `tag の無いデバイスで GetTags().HasAny[空] / [a,b]` → `emptyArray=fail none=fail`
+- v44.00: `tag の無いデバイスで GetTags().HasAny[空] / [a,b]` → `emptyArray=fail none=fail`
 
 ## 例
 ```verse

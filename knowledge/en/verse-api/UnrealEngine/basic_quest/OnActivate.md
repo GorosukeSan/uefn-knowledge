@@ -1,7 +1,7 @@
 # basic_quest.OnActivate
 
 > Summary: Called when this quest activates; propagates the activation to the `Objective`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnActivate<override><native><native_callable>()<transacts>:void
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Activate → State of the objective` → `activate=ok objState=Active log=[activate]`
+- v44.00: `Activate → State of the objective` → `activate=ok objState=Active log=[activate]`
 
 ## Example
 ```verse

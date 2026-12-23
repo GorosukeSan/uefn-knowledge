@@ -1,7 +1,7 @@
 # fort_vehicle
 
 > Summary: Main API implemented by Fortnite vehicles.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Vehicles`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
 
 ## Declaration
 ```verse

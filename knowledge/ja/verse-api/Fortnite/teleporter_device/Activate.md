@@ -1,7 +1,7 @@
 # teleporter_device.Activate
 
 > 要約: このデバイスを使って `Agent` をターゲットグループへテレポートする。`creative_prop` を取るオーバーロードもある。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,7 +20,7 @@ Activate<public>(Prop:creative_prop):void = external {}
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Disable → IsEnabled → Teleport(プレイヤー) → Enable → IsEnabled → Teleport → 戻す → Activate → 戻す（teleporter までの距離）` → `dist0=6748.520507 disabled(enabled=0) teleport->dist=6748.520507 enabled(enabled=1) teleport->dist=77.149998 activate->dist=6748.520507 back=6748.520507`
+- v44.00: `Disable → IsEnabled → Teleport(プレイヤー) → Enable → IsEnabled → Teleport → 戻す → Activate → 戻す（teleporter までの距離）` → `dist0=6748.520507 disabled(enabled=0) teleport->dist=6748.520507 enabled(enabled=1) teleport->dist=77.149998 activate->dist=6748.520507 back=6748.520507`
 <!-- CHK:BEGIN -->
 
 ## 例

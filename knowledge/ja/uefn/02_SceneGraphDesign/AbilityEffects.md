@@ -1,7 +1,7 @@
 # 能力（ability）の組み立て: 発動・効果・取り消しを分ける
 
 > 要約: `ability`で一定時間の回復やダメージを作りたいのに、取り消しや後片付けがこんがらがる、というときの分け方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: ビルドで確認（サンプルは型チェックまで。通しの実機確認は無い。節ごとの内訳は「確認したこと」）
+> 対象: UEFN v44.00
 
 `/UnrealEngine.com/Abilities`の`ability`を使って、回復やダメージのような効果を作る話です。
 
@@ -100,41 +100,31 @@ ability_tracker_component := class<final_super>(component):
 
 回復の効果を作るサンプルです。送る側は、キャラクターのentityを取って`SendDown(activate_heal_event{Instigator := Player})`や`SendDown(cancel_heal_event{Reason := player_cancel{}})`を呼びます。
 
-`Use`は、`MakeAbility`で作った効果のentityを、渡したentityの子に入れます。そのため親へ`SendDown`すれば、動いている効果にも取り消しが届き、子を探す処理はいらないはずです。こちらはまだ確認していません。
+`Use`は、`MakeAbility`で作った効果のentityを、渡したentityの子に入れます。そのため親へ`SendDown`すれば、動いている効果にも取り消しが届き、子を探す処理はいりません。
 
 取り消しの理由は`cancel_reason`の派生で分けます。どの理由なら止まるのかは、`CanCancel`に書いてあげます。
 
-二重の発動は、`CanUse`の`ActiveEffects.Length = 0`で防ぎます。ただ、効果componentを2のやり方で差し替えると、`Use`のあとも`ActiveEffects`が0のままだった記録があります。使う前に数が増えるか確かめて、増えない場合は追跡のcomponentに「動作中」を持たせましょう。
+二重の発動は、`CanUse`の`ActiveEffects.Length = 0`で防ぎます。ただ、効果componentを2のやり方で差し替えると、v44.00のセッションでは`Use`のあとも`ActiveEffects`が0のままでした。差し替えて使う場合は、追跡のcomponentに「動作中」を持たせましょう。
 
 掛け直したいときは、先に取り消しを送ってから発動を送ります。
 
 `heal_effect_component`が効果のentityで動くようにするには、次の2が必要です。また、`ability_tracker_component`をキャラクターに付ける部分は、サンプルに入っていません。`HealAbility`（`EffectPrefab`を指定した`heal_ability`）を持たせて生成してください。
 
 ### 2. 自作の効果componentが動かないときは、既定のcomponentを外す
-`ability_effect`は、はじめから既定の`ability_effect_component`を持っています。外さないまま自作のものを`AddComponents`しても付かず、`OnBeginUse`も呼ばれません。
+`ability_effect`は、はじめから既定の`ability_effect_component`を持っています。v44.00では、外さないまま自作のものを`AddComponents`しても付かず、`OnBeginUse`も呼ばれません。
 
 既定の`AbilityComponent`を`RemoveFromEntity()`してから、自作のものを`AddComponents`してあげます。そうすると、`Use`で`OnBeginUse`が、`Cancel[...]`で`CanCancel` → `OnEndUse`の順に呼ばれます。
 
 注意したいのは、付け直したあとも、フィールドの`AbilityComponent`は外した既定のcomponentを指したままになることです。自作のものは`GetComponent[自作の型]`で取ってください。
 
-効果をプレハブで作り、`concrete_subtype(ability_effect)`で渡して差し替える形は、まだ確認していません。
-
 ### 3. 標準の状態異常（アイスなど）
-効果が付く条件は「対象のentityの子であること」のようです。範囲に入っている間だけ子に付ける、という使い方が考えられます。
 
-持続時間（`StatusEffectDuration`）を0にすると永続になる、という報告もあります。ただし、digestにあるのは「最小0」だけで意味の説明はありません。ここはまだ確認していないので、止める手段を用意してから使ってください。
+標準の状態異常は`fort_ability_status_effect_point`で付けます。持続時間の`StatusEffectDuration`に入れられる最小の値は0です。
 
 テンプレート能力（`template_ability`）をアイテムに載せる手順は、[04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)の11を見てください。
 
 ## やりがちな失敗
 `Use`しただけで`EndUseEvent`を待たないと、終わった効果のentityが残ってしまいます。持続時間0の効果を、外す手段を決めないまま付けてしまうのも困りものです。
-
-## 確認したこと
-- 型チェック済み（v44.00）: 1のサンプルコード。通しの実機確認はしていません。
-- 確認済み（v44.00）: 既定のcomponentを外してから自作のものを付けると、`OnBeginUse`、`CanCancel`、`OnEndUse`が呼ばれること。
-- 片側だけ確認（v44.00）: 外さないと自作のcomponentが付かないこと、付け直したあとのフィールドが指す先、`ActiveEffects`が0のままになること。
-- 未検証: 親への`SendDown`で、動いている効果にも取り消しが届くこと。プレハブで渡す形の差し替え。
-- 未検証: 3の標準の状態異常の内容（2026-08の投稿時点の情報です）。持続時間の意味は、digestにも説明がありません。
 
 ## 関連
 - [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

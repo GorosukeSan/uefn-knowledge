@@ -1,7 +1,7 @@
 # テンプレート島・Feature Examples の使い分けと、点滅の規則
 
 > 要約: 「この仕組み、手本はどこにあるんだろう」と迷ったときの、テンプレート島とFeature Examples・Game Examplesの索引です。演出で光を点滅させるときの規則も紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.10
 
 ## 見本を知らないと遠回りになる
 
@@ -44,7 +44,7 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 | Village Starter | 独自のゲームモードの作り方 |
 | Verse - Procedural Building | Verseだけの建築システム（[ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md)） |
 
-### 4. 光過敏性への配慮（公式ドキュメントの規則、2026-12-17に確認）
+### 4. 光過敏性への配慮
 
 公式のGame Examplesのページには、点滅の規則があります。どの要素も**1秒に3回を超えて点滅させないでください**。明暗の切り替えでいうと、1秒に6回までです。
 
@@ -56,8 +56,5 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 
 見本を丸ごと複製して、題やサムネイルもそのまま公開すると、類似の警告が出ます。演出（Niagara・ライト・UI）の点滅は、速さを測ってから入れるようにしましょう。
 
-## 確認したこと
-- このページは公式ドキュメントをもとにしています。点滅の規則は2026-12-17に確認しました。
-
 ## 関連
-- 公式ドキュメント（2026-12-17に確認）: [テンプレート島](https://dev.epicgames.com/documentation/fortnite/template-islands-in-fortnite-creative)、[Feature Examples](https://dev.epicgames.com/documentation/fortnite/unreal-editor-for-fortnite-feature-examples)、[ゲームの見本](https://dev.epicgames.com/documentation/fortnite/build-a-game-in-unreal-editor-for-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [テンプレート島](https://dev.epicgames.com/documentation/fortnite/template-islands-in-fortnite-creative)、[Feature Examples](https://dev.epicgames.com/documentation/fortnite/unreal-editor-for-fortnite-feature-examples)、[ゲームの見本](https://dev.epicgames.com/documentation/fortnite/build-a-game-in-unreal-editor-for-fortnite)

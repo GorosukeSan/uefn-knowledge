@@ -1,7 +1,7 @@
 # Semantic Search（Content Browser の AI 検索）
 
 > 要約: アセット名がわからなくて見つけられないときに使える、Content BrowserのAI検索を紹介します。データがFab.comへ送られる点は、使う前に知っておきましょう。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント（2026-12-17 に確認）
+> 対象: UEFN v44.10
 
 ## 何ができるのか
 名前やタグが一致しないアセットは、普通の名前検索では見つかりません。AI検索なら、見た目と文脈の意味で探せます。
@@ -36,9 +36,6 @@ Fortniteのアセットは、読み取り専用の索引がUEFNに入ってい�
 - 外へ出せない素材の島で、確認せずに自動の索引に任せる。
 - ブランドのアセットをAI検索で探そうとする（名前で探してください）。
 
-## 確認したこと
-- このページは公式ドキュメント（2026-12-17に確認）の内容です。
-
 ## 関連
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- 公式ドキュメント（2026-12-17に確認）: [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)

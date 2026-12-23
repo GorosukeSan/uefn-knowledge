@@ -1,7 +1,7 @@
 # boar_mesh_component
 
 > Summary: boar_mesh_component
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse

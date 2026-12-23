@@ -1,11 +1,11 @@
 # Invalidating spawned delayed work with a generation number
 
 > Summary: Spawned delayed work such as "close after N seconds" or "freeze on landing" can break the new state if the state changes while it waits (re-show, leave then rejoin): the stale work damages it. Advance a generation number on every start, and on wake-up run only if it still matches. No mechanism to cancel a spawn is needed.
-> Applies to: UEFN v43.00 | Confidence: Verified (v43.00)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - It is hard to keep a cancel handle for `spawn{}`. In a Show → Hide → Show sequence, the first Show's "close after 3 seconds" closes the second display.
-- Old work operating on a new user between leave and rejoin, and a restore in progress being processed twice when the next join/leave arrives, happened repeatedly in real projects.
+- Old work can operate on a new user between leave and rejoin, and a restore in progress can be processed twice when the next join/leave arrives.
 - Event handlers and `OnReceive` are not `<suspends>` and cannot wait, so long-running work has to be spawned.
 
 ## Solution
@@ -124,23 +124,23 @@ effect_button_device<public> := class(creative_device):
 For an API that does not return until the screen closes, such as `BuyOffer`, also spawn per selection and refuse new ones while the same player is being processed.
 
 ### 4. When spawn runs: synchronous up to the first wait, do not depend on ordering after that
-- The body of a spawn runs **in place** up to its first suspension point (`Sleep`, `Await`, waiting on a suspends function) and then returns to the caller (Official docs). Verified (v43.00): the execution order was "inside the spawn (before suspending) → the caller → inside the spawn (after Sleep)". Work that does not wait shows its result right after the spawn; work that waits does not.
-- When a spawned task seems to "run later than the caller (other receivers of the same notification process first)", it is probably the part after the spawned task's first wait, or the processing order of the notification's receivers.
+- The body of a spawn runs **in place** up to its first suspension point (`Sleep`, `Await`, waiting on a suspends function) and then returns to the caller. The execution order is "inside the spawn (before suspending) → the caller → inside the spawn (after Sleep)". Work that does not wait shows its result right after the spawn; work that waits does not.
+- When a spawned task seems to "run later than the caller (other receivers of the same notification process first)", suspect the part after the spawned task's first wait, or the processing order of the notification's receivers.
 - Put order-sensitive checks such as "is this the first time" inside the called function, not on the spawning side. Avoid code that depends on a value right after a spawn: adding a single wait to the spawned body breaks it.
 - To return a result from spawned work, pass a small class with one `var` (a result box) as an argument and `set` it in the spawned body. A class is a reference type, so the caller sees it (a struct would not be visible).
 
 ### 5. Additional notes from the official documentation
-- (Official docs) The body of a spawn must be a call to a `<suspends>` function. Spawning a `<decides>` function directly gives 3511 and 3538. Handle failure inside a suspends wrapper.
-- (Official docs) You cannot write `return` inside a spawn (3551).
-- For `Err()` inside a spawned task, the official docs say only the task ends, while the v43 digest says it stops the Verse runtime (Disputed → [OutcomeTypes](OutcomeTypes.md), section 5). Do not exit with `Err` thinking only the task stops.
-- Do not assume that waiting spawned tasks or defers still run after a runtime error (such as overflow) occurs (Unverified).
-- User code cannot directly cancel a spawned task. In v43.00 `task.Cancel` is `<epic_internal>` and calling it gives 3593 (Build-verified (v43.00)). Cancel with a generation number, or by racing against a stop event inside the spawned body (→ [RaceSyncBranch](RaceSyncBranch.md)).
+- The body of a spawn must be a call to a `<suspends>` function. Spawning a `<decides>` function directly gives 3511 and 3538. Handle failure inside a suspends wrapper.
+- You cannot write `return` inside a spawn (3551).
+- `Err()` inside a spawned task does not end only that task. In v44.10 sessions, the caller and another task spawned earlier from the same device stopped too (→ [ConcurrencyRules](ConcurrencyRules.md), section 10). Do not exit with `Err` thinking only the task stops.
+- Do not assume that waiting spawned tasks or defers still run after a runtime error (such as overflow) occurs.
+- User code cannot directly cancel a spawned task. Calling `task.Cancel` gives 3593 in v43.00, and 3506 in v44.10 because the digest does not have it. Cancel with a generation number, or by racing against a stop event inside the spawned body (→ [RaceSyncBranch](RaceSyncBranch.md)).
 
-### 6. Spawned tasks keep running even after their owner is gone (Partially verified (v43.00–v43.12))
+### 6. Spawned tasks keep running even after their owner is gone
 - A common cause of runtime errors: spawned asynchronous work keeps running after a component or entity is destroyed and touches the destroyed object (shrinking an effect that disappears at end of life, tracking a flight, a redraw loop for a debug screen, etc.). Give it a check, tied to the component's own end (inside `OnSimulate`, `IsInScene`), that stops it.
 - A `suspends` that may be interrupted cannot be passed as an argument, so wrap it in a small wrapper method. For entities that enter and leave the scene, reset the "finished" flag at start.
 
-### 7. Beyond preventing "it does not happen", self-repair "after it happened" with periodic watching (Partially verified (v43.00–v43.12; build and in-session behaviour checks only))
+### 7. Beyond preventing "it does not happen", self-repair "after it happened" with periodic watching
 - Missed joins and leaves cannot be covered exhaustively. During a round, every 2 s or so, compare against the "expected state" and repair: on the island but not registered, registered but absent, HUD not shown, re-applying input settings when a character reappears, cleaning up the `[player]` map for players who left. Log each repair as a clue for finding the original omission. Stop it with the round's generation number (1).
 
 ## Anti-patterns

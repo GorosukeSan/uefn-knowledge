@@ -1,7 +1,7 @@
 # sight_detector_component.OnSimulate
 
 > Summary: sight_detector_component.OnSimulate
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ OnSimulate<override>()<suspends>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Shrink Range to 100 while visible and wait 0.5 seconds` → `range2000_at500=[] afterRange100=[]`
+- v44.00: `Shrink Range to 100 while visible and wait 0.5 seconds` → `range2000_at500=[] afterRange100=[]`
 
 ## Specification
 - In the editor: even after shrinking `Range` to 100 while seeing and waiting 0.5 seconds, the received event was `[]` both before and after.

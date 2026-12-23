@@ -1,7 +1,7 @@
 # quest.CanAbandon
 
 > Summary: Succeeds if `Participant` may abandon this quest; `Info` is the participation the dropped membership held, and the default succeeds. Veto by returning errors.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Progression`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ CanAbandon<native><native_callable><public>(Participant:quest_participant, Info:
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `After Join, default CanAbandon → override it to refuse and Abandon` → `default=ok abandon=error(2;) coll.quests=1(this=1) coll.participants=1(this=1) log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin]`
+- v44.00: `After Join, default CanAbandon → override it to refuse and Abandon` → `default=ok abandon=error(2;) coll.quests=1(this=1) coll.participants=1(this=1) log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin]`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # Marketplace.ShowOffersDialog
 
 > 要約: 指定した `Offers` を含む、Epic 提供のストアフロントを表示する。待機する（`<suspends>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Marketplace`
 
 ## 宣言
 ```verse

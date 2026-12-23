@@ -1,7 +1,7 @@
 # text_base
 
 > 要約: テキスト系ウィジェットの抽象基底クラス。テキスト・色・サイズ・不透明度・揃え・はみ出し方の初期値を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

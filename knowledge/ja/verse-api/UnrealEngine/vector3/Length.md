@@ -1,7 +1,7 @@
 # vector3.Length
 
 > 要約: （旧来の vector3）長さを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - 効果: `<reads>`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(2,3,6) / (0,0,0) の Length` → `7.000000 0.000000`
+- v44.00: `(2,3,6) / (0,0,0) の Length` → `7.000000 0.000000`
 
 ## 注意点
 - 比べるだけなら `LengthSquared` で足りる（`Sqrt` を省ける）。

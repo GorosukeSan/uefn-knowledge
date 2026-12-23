@@ -1,7 +1,7 @@
 # FortniteRarities（モジュール直下の関数・値）
 
 > 要約: `FortniteRarities` モジュール。Fortnite のアイテムのレアリティを値として持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Itemization/FortniteRarities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization/FortniteRarities`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

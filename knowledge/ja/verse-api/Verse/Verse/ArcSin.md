@@ -1,7 +1,7 @@
 # Verse.ArcSin
 
 > 要約: Returns the inverse sine (arcsine) of `X` as a value in radians if `-1.0 <= X <= 1.0`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ ArcSin<native><public>(X:float)<reads><predicts>:float
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ArcSin(1), ArcSin(2)` → `1.570796 out=1.570796`
+- v44.00: `ArcSin(1), ArcSin(2)` → `1.570796 out=1.570796`
 
 ## 仕様
 - NaN は 2 つの比較がどちらも偽になるので 1.0 として扱われ、`ArcSin(NaN) = π/2（1.570796）` になる。

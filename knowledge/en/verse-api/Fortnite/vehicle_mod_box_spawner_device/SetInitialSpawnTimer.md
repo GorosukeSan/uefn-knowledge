@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SetInitialSpawnTimer
 
 > Summary: Set the remaining time (in seconds) on the initial spawn timer (clamped to a minimum of `0.0`). The device must be enabled. * Even if the initial spawn timer is not currently active, this sets its length.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetInitialSpawnTimer<public>(Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetInitialSpawnTimer(3.0) → GetInitialSpawnTimerLength, then restore` → `before=0.000000 after=3.000000`
+- v44.00: `SetInitialSpawnTimer(3.0) → GetInitialSpawnTimerLength, then restore` → `before=0.000000 after=3.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

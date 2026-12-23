@@ -1,7 +1,7 @@
 # VanguardBurstRifle_BR_CH7S3_Epic
 
 > Summary: Deprecated. Please use SurgicalBurstRifle_BR_CH7S3_Epic instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Weapons`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Weapons`
 
 ## Declaration
 ```verse

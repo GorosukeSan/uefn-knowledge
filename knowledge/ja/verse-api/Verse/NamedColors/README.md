@@ -1,7 +1,7 @@
 # NamedColors（モジュール直下の関数・値）
 
 > 要約: CSS の色名の color 定数（ACES 2065-1 の値）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Colors/NamedColors`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Colors/NamedColors`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |
@@ -157,4 +157,4 @@
 ## 関数
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `NamedColors.Orange / Gray / Silver の値` → `orange=(R=0.583742,G=0.395766,B=0.059477) gray=(R=0.215864,G=0.215845,B=0.215845) transparentLike=(R=0.527124,G=0.527076,B=0.527077)`
+- v44.00: `NamedColors.Orange / Gray / Silver の値` → `orange=(R=0.583742,G=0.395766,B=0.059477) gray=(R=0.215864,G=0.215845,B=0.215845) transparentLike=(R=0.527124,G=0.527076,B=0.527077)`

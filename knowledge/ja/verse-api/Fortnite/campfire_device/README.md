@@ -1,7 +1,7 @@
 # campfire_device
 
 > 要約: `agent` が体力を回復するために使えるキャンプファイアをワールドに置くデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -72,6 +72,3 @@ campfire_device<public> := class<concrete><final>(creative_device_base):
 | [AddWood](AddWood.md) | Adds wood to this device. |
 | [Light](Light.md) | Lights this device. |
 | [Extinguish](Extinguish.md) | Extinguishes this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

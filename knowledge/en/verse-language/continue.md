@@ -1,7 +1,7 @@
 # continue
 
 > Summary: `continue` is a reserved word; using it is error V3101 ("reserved for future use"). Skip elements with a `for` filter or an `if`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 There is no valid form as of v44.10. Put the skip condition in the `for` parentheses.
@@ -18,7 +18,7 @@ for (X : Values, X > 0):
 - To skip partway through a body, put the rest inside an `if`; in a `loop` this proceeds to the next iteration.
 
 ## Observed behaviour
-- `Build-verified` (v44.10): the UEFN build also reports V3101.
+- v44.10: the UEFN build also reports V3101.
 
 ## Samples
 (type-checked, v44.10)

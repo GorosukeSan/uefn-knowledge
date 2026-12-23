@@ -1,7 +1,7 @@
 # timer_device.SetMaxDuration
 
 > Summary: Sets the maximum duration of the timer (in seconds).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetMaxDuration<public>(Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetMaxDuration(20) → GetMaxDuration, then restore` → `before=60.000000 after=20.000000`
+- v44.00: `SetMaxDuration(20) → GetMaxDuration, then restore` → `before=60.000000 after=20.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

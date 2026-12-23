@@ -1,7 +1,7 @@
 # firefly_spawner_device
 
 > Summary: Used to spawn fireflies that can be collected by `agent`s.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -36,6 +36,3 @@ firefly_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Respawn](Respawn.md) | Spawns new fireflies. The previous fireflies will be destroyed before a new fireflies spawn. |
 | [ResetRespawnCount](ResetRespawnCount.md) | Resets respawn count. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

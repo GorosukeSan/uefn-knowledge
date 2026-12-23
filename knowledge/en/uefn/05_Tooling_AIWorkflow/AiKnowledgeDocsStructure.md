@@ -1,7 +1,7 @@
 # Structuring project documents for AI (three-layer instructions, priority, level tree, class header comments)
 
 > Summary: how to structure the project documents an AI reads every time (SKILL.md / CLAUDE.md and so on) so tokens are saved and misunderstandings drop. Separate human decisions from AI guesses, document the level tree and dependency direction, and avoid conflicts on shared lists.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (experience from one project)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If human decisions and AI guesses share one document, the AI treats its own guesses as rules.
@@ -20,7 +20,7 @@
 
 - Opening rules: "if ambiguous, ask the user first" and "if an error does not resolve, cancel and ask".
 - Instead of making it read everything, provide an index table into per-chapter analysis reports.
-- **Separate files per layer, and keep the entry file read every time under 500 lines.** Stacking all three in one file grows to thousands of lines in months; splitting cuts what is read each time sharply. When moving human rules and pending items, diff to confirm nothing changed.
+- **Separate files per layer, and keep the entry file read every time under 500 lines.** If all three are stacked in one file, every addition increases what is read each time. When moving human rules and pending items, diff to confirm nothing changed.
 - **Do not copy general UEFN / Verse knowledge into project documents.** It gets maintained twice and only one side is updated. Put a one-line pointer to the knowledge base (skill) and keep only "this project's decisions". Refer to it by skill name, not absolute path (so it does not break on others' machines).
 - **Operate pending decisions together with a way to answer.** Only piling them up gets no answers. (a) Needs a human decision → a decision sheet, one question per line with an answer field. (b) Time-limited handovers (settings temporarily disabled for testing, for example) → a separate table with how and when to restore. (c) Explanations of changes → they are in the work records, not in pending decisions.
 

@@ -1,7 +1,7 @@
 # Niagaraの素材をVerseだけで手や頭に付ける
 
-> 要約: エディタでプレハブやアイテムを用意せずに、走っても付いてくるエフェクトをプレイヤーの体の部位へ出したい、というときの方法です。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（出し方と実機での挙動。下のサンプルのコードそのものは型チェックまで）
+> 要約: エディタでプレハブやアイテムを用意せずに、体の動きに付いてくるエフェクトをプレイヤーの体の部位へ出したい、というときの方法です。
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -114,7 +114,7 @@ hand_particle_device := class(creative_device):
 | `NS_Foo_asset` | `particle_system`の値 | アビリティの`ParticleSystem`、武器の`MuzzleFlash`など |
 
 ### 実機での挙動
-| 試したこと | 結果 |
+| 試したこと（v44.10、1人） | 結果 |
 |---|---|
 | 頭に付けて`EndTime := 6.0` | 頭の位置から粒が出て、6秒で消えました |
 | 両手に`EndTime := 100000.0` | 2つ同時に出て、腕の動きと瞬間移動に付いてきました。`Cancel`で消えました |
@@ -149,12 +149,7 @@ EndTime := 6.0
 - 粒の向きは部位の骨の向きになります。上へ出る素材を頭に付けると横へ飛んだので、素材の側で向きを合わせてください。
 - `fort_ability_point`や`fort_ability_span`を継承する場合は、`Cancel<override>()<transacts>:void`も書かないとコンパイルが通りません（V3591）。
 - `fort_item_ability_component`の`AddItemAbility`に`fort_template_ability`は渡せません（V3509）。アイテムと連動させるなら、itemの`ChangeEquippedEvent`で`Use`と`Cancel`を呼びます（[CallOrder](CallOrder.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 確認済み（v44.10実機、1人）: Verseだけで出せること、部位に付くこと、時間や`Cancel`で消えること、`EndTime := Inf`がすぐ終わること。
-- 片側だけ確認: `ability`を直接継承した自作アビリティは`AddItemAbility`に渡せますが、装備しても自動では始まりませんでした。
-- 未検証: ボタンと組み合わせたサンプルの動き、ほかの人の画面での見え方、走っている間、同時にたくさん出した場合、足と胸。
+- `ability`を直接継承した自作アビリティは`AddItemAbility`に渡せますが、v44.10では装備しても自動では始まりませんでした。
 
 ## 関連
 - [PlayerEntity](PlayerEntity.md)

@@ -1,7 +1,7 @@
 # entity.RemoveChatChannel
 
 > Summary: Deregisters a `chat_channel` from the simulation this `entity` belongs to.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -16,10 +16,9 @@
 - Extension function: call `X.RemoveChatChannel(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveChatChannel on a channel that is not attached → AddChatChannel and then RemoveChatChannel` → `no channel on sim entity`
+- v44.00: `RemoveChatChannel on a channel that is not attached → AddChatChannel and then RemoveChatChannel` → `no channel on sim entity`
 
 ## Specification
-- The result of removing a channel that is not attached is not verified in the UEFN editor (`no channel on sim entity`).
 
 ## Example
 ```verse

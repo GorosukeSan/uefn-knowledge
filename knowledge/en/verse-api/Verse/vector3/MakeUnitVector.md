@@ -1,7 +1,7 @@
 # vector3.MakeUnitVector
 
 > Summary: Makes a unit length `vector3` pointing in the same direction of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -22,7 +22,7 @@
 - The effect is `<reads>` (because `Sqrt` is `<reads>`).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(3,0,4) and (0,0,0)` → `{Forward = 0.800000, Left = 0.600000, Up = 0.000000} zero={Forward = NaN, Left = NaN, Up = NaN}`
+- v44.00: `(3,0,4) and (0,0,0)` → `{Forward = 0.800000, Left = 0.600000, Up = 0.000000} zero={Forward = NaN, Left = NaN, Up = NaN}`
 
 ## Notes
 - When normalizing a direction that can be 0 (the difference of two points, a velocity, etc.), exclude it first with `IsAlmostZero[...]` or check the result with `IsFinite[]` (example). NaN cannot be detected with `=` (the `=` of NaN with NaN succeeds).

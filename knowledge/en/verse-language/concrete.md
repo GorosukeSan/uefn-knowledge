@@ -1,7 +1,7 @@
 # concrete
 
 > Summary: `<concrete>` requires every field to have a default. Its type can be held as a value (`concrete_subtype`) and instantiated with `T{}`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -21,12 +21,12 @@ settings := struct<concrete>:
 - Subclasses need not be concrete.
 - Combining with `<abstract>` is V3632.
 - `T{}` from a `concrete_subtype(c)` value works when `T` is a class field. A `T` received as a function parameter is V3545 in the UEFN build.
-- A class without `<concrete>` does not fit `concrete_subtype(c)` even if all fields have defaults (V3509 in the UEFN build). A type checker tool may let both cases through.
-- `creative_device` is `<concrete>`, so fields of derived classes also need defaults.
+- A class without `<concrete>` does not fit `concrete_subtype(c)` even if all fields have defaults (V3509 in the UEFN build). The type checker outside UEFN lets both cases through.
+- `creative_device` is `<concrete>`. In the v43 type checker, a field without a default in a derived class is V3519, so write a default.
 - Make a struct `<concrete>` to edit it with `@editable`.
 
 ## Observed behaviour
-- `Verified` (v44.10): `T{}` creates an instance from a type held in a field.
+- v44.10: `T{}` creates an instance from a type held in a field.
 
 ## Samples
 (type-checked, v44.10)

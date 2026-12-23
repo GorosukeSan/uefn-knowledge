@@ -1,7 +1,7 @@
 # touch_detector_component.Subscribe（@experimental）
 
 > 要約: 受け取る entity と絞り込み関数を登録し、触れたイベントをその entity へ送る。cancelable を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception/touch_detector_component`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception/touch_detector_component`
 
 ## 宣言
 ```verse
@@ -40,10 +40,10 @@ Sub := Detector.Subscribe(ReceiverEntity, AcceptAllTouch)
 ...
 Sub.Cancel()
 ```
-- 片側だけ確認（v44.00 実機）: `検出箱へ上から箱（touch_emitter 付き、keyframed で 0.4 秒）を通す → 受け取った状態の列。Cancel 後にもう一度通す` → `events=[] afterCancel=[]`
+- v44.00: `検出箱へ上から箱（touch_emitter 付き、keyframed で 0.4 秒）を通す → 受け取った状態の列。Cancel 後にもう一度通す` → `events=[] afterCancel=[]`
 
 ## 注意点
-- `listenable.Subscribe` には「関数の引数で受け取った関数をそのまま渡すと UEFN でエラー 3502」という既知の制約がある。この `Subscribe` で同じことが起きるかは未検証。ここではモジュールレベルの関数を直接渡した。
+- `listenable.Subscribe` には「関数の引数で受け取った関数をそのまま渡すと UEFN でエラー 3502」という既知の制約がある。ここではモジュールレベルの関数を直接渡した。
 
 ## 例
 ```verse

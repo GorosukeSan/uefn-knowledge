@@ -1,7 +1,7 @@
 # fort_strafe_component.Disable
 
 > 要約: fort_strafe_component.Disable
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Disable<native><override>():void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `fort_player_character{} の StrafeComponent: IsEnabled → Disable → Enable（シーンの外・中）→ プレイヤー本人の entity にあるか` → `offScene 1>0>1 inScene 1>0>1 playerHas=some(enabled=1)`
+- v44.00: `fort_player_character{} の StrafeComponent: IsEnabled → Disable → Enable（シーンの外・中）→ プレイヤー本人の entity にあるか` → `offScene 1>0>1 inScene 1>0>1 playerHas=some(enabled=1)`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # navigatable.Wait
 
 > Summary: Wait for a specific duration
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ Wait<public>(?Duration:float = external {})<suspends>:void
 - `@deprecated {Message := "Use `npc_actions_component.Idle` instead."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Wait(?Duration := 0.5)` returned in 0.50 seconds
+- v44.00: `Wait(?Duration := 0.5)` returned in 0.50 seconds
 
 ## Notes
 - Deprecated: use `npc_actions_component.Idle`.

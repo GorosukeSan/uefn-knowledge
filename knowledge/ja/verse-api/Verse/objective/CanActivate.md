@@ -1,7 +1,7 @@
 # objective.CanActivate
 
 > 要約: この目標を有効化してよいときに成功する。既定では成功する。エラーを返すと拒否（拒否権）になる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CanActivate<native><native_callable><public>()<reads>:result(void, []objective_e
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `既定の CanActivate → 拒否するように上書きして Activate` → `default=ok vetoed=error(1;) activate=error(1;) state=Inactive log=[] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
+- v44.00: `既定の CanActivate → 拒否するように上書きして Activate` → `default=ok vetoed=error(1;) activate=error(1;) state=Inactive log=[] activateEv=0 deactivateEv=0 completeEv=0 progressEv=0`
 
 ## 例
 ```verse

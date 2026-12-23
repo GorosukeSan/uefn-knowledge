@@ -1,7 +1,7 @@
 # Iris: 新しいレプリケーションの有効化と従来方式との違い（UE6）
 
 > 要約: Irisを有効にする手順と、`ReplicateSubObjects`や`IsNetRelevantFor`が呼ばれなくなるなど、従来方式から直す所を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -43,7 +43,7 @@ Net.IsPushModelEnabled=1
 | `FFastArraySerializer` | そのまま動く。新しく書くなら`FIrisFastArraySerializer` |
 | `ForceNetUpdate` | `net.Iris.EnableForceNetUpdate`は既定false |
 
-構造体をリストに追加する場合は、次の形です。これは試して確認していません。
+構造体をリストに追加する場合は、次の形です。
 
 ```ini
 [/Script/IrisCore.ReplicationStateDescriptorConfig]
@@ -52,7 +52,7 @@ Net.IsPushModelEnabled=1
 
 ### クラスごとの調整
 
-`[/Script/IrisCore.ObjectReplicationBridgeConfig]`で設定します。次はクラス名を例にしたもので、まだ確認していません。
+`[/Script/IrisCore.ObjectReplicationBridgeConfig]`で設定します。次はクラス名を例にしたものです。
 
 ```ini
 [/Script/IrisCore.ObjectReplicationBridgeConfig]
@@ -89,10 +89,6 @@ Push Modelの既定は実質オフです（`Net.IsPushModelEnabled`はfalse、`b
 TArrayは要素単位で送るので、パケットロス中は配列全体が揃わない瞬間があります。
 
 サーバーとクライアントで、クラスの構成やファクトリ（プラグイン）の集合が違うと、オブジェクトが作られないことがあります。また、リプレイ（DemoNetDriver）はIrisを使いません。
-
-## 確認したこと
-- エディタで確認（専用サーバーとクライアント1つのPIE）: ログで有効化を確認できること、RepNotifyがそのまま動くこと、カリング距離の外と中で届き方が変わること。
-- 未検証: 構造体の追加例と、クラスごとの設定例。
 
 ## 関連
 

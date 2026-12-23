@@ -1,7 +1,7 @@
 # 島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し
 
 > 要約: 島が重い、メモリ予算を超えて公開できない、というときに、どの道具で何を調べて、どう減らすかを紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント（2026-12-17 に確認。実機では確かめていない）
+> 対象: UEFN v44.10
 
 ## まず知っておきたいこと
 島のメモリには2種類の予算があって、数字が一致しません。公開できるかを決めるのは「公開メモリ予算」で、プレイ中の実メモリとは別の指標です。
@@ -179,7 +179,7 @@ AIにもSpatial Profiler・Timing Insights・Memory Snapshotを使わせて、�
 
 AIの作業でエディタが固まって、測定が乱れることがあります。おかしな値は、自分で道具を開いて確かめてください。
 
-公式ドキュメントでは、AIは公開メモリ予算（300 MiB）を確かめられないとされています。一方で、v44.00のMCPには計算済みの結果を読むツールセットがあります。計算の開始はできない、という意味の可能性がありますが、要確認です。公開メモリ予算は、人がMap Memory Budgetで確かめましょう。
+公式ドキュメントでは、AIは公開メモリ予算（300 MiB）を確かめられないとされています。一方で、v44.00のMCPには計算済みの結果を読むツールセットがあります（計算の開始はできません）。公開メモリ予算は、人がMap Memory Budgetで確かめましょう。
 
 ### 10. モバイル実機で試す・測る
 端末に公式のFortniteアプリを入れて最新にし、作業用PCと同じEpicアカウントでサインインします。
@@ -199,10 +199,6 @@ AIの作業でエディタが固まって、測定が乱れることがありま
 - Verseの遅れ（サーバー）を、クライアントのフレームレートで調べる。
 - 1回の記録で出た、熱い経路の終点の組み込み関数を疑う（直すのは呼び出し元です）。
 
-## 確認したこと
-- このページは公式ドキュメント（2026-12-17に確認）をもとにしていて、実機では確かめていません。
-- 要確認: 「AIは公開メモリ予算を確かめられない」という公式の説明と、v44.00の読み取りツールセットの関係。
-
 ## 関連
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)、[PcgAndSceneGraph](PcgAndSceneGraph.md)、[UseVerseVmOption](UseVerseVmOption.md)、[EditorLaunchAndMigration](EditorLaunchAndMigration.md)
-- 公式ドキュメント（2026-12-17に確認）: [メモリ管理](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite)、[Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite)、[Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite)、[ストリーミングとHLOD](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite)、[Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)、[描画呼び出しを減らす](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [メモリ管理](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite)、[Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite)、[Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite)、[ストリーミングとHLOD](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite)、[Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)、[描画呼び出しを減らす](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)

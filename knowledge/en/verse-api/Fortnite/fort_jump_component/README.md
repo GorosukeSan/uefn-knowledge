@@ -1,7 +1,7 @@
 # fort_jump_component
 
 > Summary: Component encapsulating jumping settings to drive Fortnite movement settings
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -56,9 +56,9 @@ fort_jump_component<native><public> := class<final_super><epic_internal>(compone
 | [IsEnabled](IsEnabled.md) |  |
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `The character's fort_jump_component: IsEnabled → Disable → Enable, SetJumpVelocity` → `no component`
-- Partially verified (v43.12, in the editor): `Find fort_jump_component among the player's descendants, IsEnabled → Disable → Enable` → `none`
+- v43.12: `The character's fort_jump_component: IsEnabled → Disable → Enable, SetJumpVelocity` → `no component`
+- v43.12: `Find fort_jump_component among the player's descendants, IsEnabled → Disable → Enable` → `none`
 
 ## Notes
-- In the editor (v43.12), this component was not attached anywhere: not to the player's character entity, not to the player entity, and not anywhere in the whole simulation. The default character did not use it in that version. Whether it takes effect if you `AddComponents` it yourself, or is meant only for a specific feature, is unverified.
+- In the editor (v43.12), this component was not attached anywhere: not to the player's character entity, not to the player entity, and not anywhere in the whole simulation. The default character did not use it in that version.
 - In a record from `v44.10`, the default character entity had this component (checked with one player).

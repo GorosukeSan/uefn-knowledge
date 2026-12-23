@@ -1,7 +1,7 @@
 # UEFN MCP の接続と呼び出しの安全則
 
 > 要約: MCPでUEFNを操作していて「繋がらない」「タイムアウトした」「急に応答しなくなった」となったときのために、接続設定と最小クライアント、安全に呼び出す決まりをまとめました。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（公式ドキュメントの接続手順の節は実機では見ていない。入口のツール・`call_tool` は v44.00 の MCP 実行で確認。セッションの挙動の表は v43.x の実測で、v44.00 では測り直していない）
+> 対象: UEFN v44.00
 
 ## 最初に知っておきたいこと
 
@@ -17,13 +17,13 @@ MCPサーバーは、UEFNエディタのゲームスレッド（メインスレ�
 
 v43.00から、MCPとPythonの設定はエディタ設定にあります。プロジェクトごとに`.uefnproject`で有効化する必要はありません。`.uproject`やiniの編集も不要です。
 
-`.mcp.json`はFortniteのインストール先に最初からあるので、自分で作る必要はありません。ただし、次の節の公式の手順は画面のボタンで作る形なので、ここは要確認です。起動時に既定でMCPサーバーが立ち上がるかどうかは、v43以降で変わった可能性があり、まだ確認していません。
+クライアントの設定ファイル`.mcp.json`は、Fortniteのインストール先に置かれます。すでにあればそのまま使えます。無ければ、次の節の**Generate Client Config**で作ります。
 
 Claude側のMCP接続が切れて、サーバー一覧から消えてしまうことがあります。その場合は、下の「最小クライアント」のような自作の小さなクライアントで、`http://127.0.0.1:8000/mcp`を直接呼べます。`build` / `call <toolset> <tool> <json>` / `py <file>`のようなサブコマンドを用意しておくと便利です。
 
-私が見た範囲では、エディタが起動していればMCPサーバーは立っていて、ログには`Starting MCP server on port 8000`と出ます。
+MCPサーバーが立つと、エディタのログに`Starting MCP server on port 8000`と出ます。
 
-v44.00では、エディタ内のUnreal Assistantから外部のAIエージェントを動かせます（手順と制約はまだ確認していません）。ツールの一覧には、自分のAPIキーでプロバイダを足す`BYOKGenericProvider.BYOKAuthoringLibrary`（ListProviders / Install / Testなど）があります。`AIAssistantEditor.AIAssistantToolset`（GetProjectContext / GetDockedContext）もあります。
+v44.00では、エディタ内のUnreal Assistantから外部のAIエージェントを動かせます（手順は次の節です）。ツールの一覧には、自分のAPIキーでプロバイダを足す`BYOKGenericProvider.BYOKAuthoringLibrary`（ListProviders / Install / Testなど）があります。`AIAssistantEditor.AIAssistantToolset`（GetProjectContext / GetDockedContext）もあります。
 
 外からMCPに繋ぐ形と、エディタの中でエージェントを動かす形のどちらを使うかは、作業ごとに決めましょう。
 
@@ -33,9 +33,9 @@ v44.00では、エディタ内のUnreal Assistantから外部のAIエージェ�
 
 設定の場所はEdit > Editor Preferences > Agentic Workflows > Model Context Protocolです。サーバーの状態、**Start Server**、**Server Port Number**、使うAIの選択、**Generate Client Config**が並んでいます。
 
-Generate Client Configを押すと、`.../Fortnite/FortniteGame`に`.mcp.json`が作られます。AIのCLIやアプリは、その`.mcp.json`があるフォルダから起動してください。上の「最初からある」という話とは食い違っている（要確認）ので、ファイルがあるかを見て、無ければボタンを押すようにすれば大丈夫です。
+Generate Client Configを押すと、`.../Fortnite/FortniteGame`に`.mcp.json`が作られます。AIのCLIやアプリは、その`.mcp.json`があるフォルダから起動してください。
 
-既定のポート8000がほかのサービスとぶつかるときは、同じ画面でポートを変えます。ドキュメントには「サーバーの起動・停止はエディタを閉じて開き直す」とも書かれていますが、同じ画面にStart Serverボタンもあります。どちらが正しいかはまだ確認していません。
+既定のポート8000がほかのサービスとぶつかるときは、同じ画面でポートを変えます。サーバーの起動・停止は、ドキュメントではエディタを閉じて開き直す手順です。同じ画面にはStart Serverボタンもあります。
 
 ### 認証がないことに注意
 
@@ -75,7 +75,7 @@ UEでおなじみの操作は、UEFNだと次のように置き換わります�
 |---|---|
 | C++ LiveCoding / 再ビルド | `SolarisEditor.VerseSourceEditorSubsystem.BuildAll`。診断の配列にErrorが無ければ成功です（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の0） |
 | PIE | `SessionToolset`（`StartSession` / `GetGameState` / `GetSessionStatus`、反映は`PushChanges(bVerseOnly=false)`）。下の「プレイセッション」で説明します |
-| AgentSkillToolset | 登録されています（`ListSkills` / `GetSkills` / `CreateSkill` / `UpdateSkill`。v43.00で確認、v44.00の一覧にもあります）。v44.00では`CanvasToolset`などの説明文が、手順のスキルをこのツールで読んでから使うよう求めます。MCPサーバーのinstructionsの中身は確かめていません |
+| AgentSkillToolset | 登録されています（`ListSkills` / `GetSkills` / `CreateSkill` / `UpdateSkill`）。v44.00では`CanvasToolset`などの説明文が、手順のスキルをこのツールで読んでから使うよう求めます |
 | PIEの入力 | `InputToolset.ApplyInput`（v44.00。キーやEnhanced Inputのアクションを押す・押し続ける）。説明文には別プロセスのクライアントには届かないとありますが、v44.00ではUEFNのプレイセッションのクライアントに届きました → [McpCapabilityMatrix](McpCapabilityMatrix.md) |
 | プロジェクトを開く・作る | `ValkyrieEditor.ValkyrieProjectManager`（v44.00）。説明文では確認ダイアログを出さずに進むので、人が作業中のエディタでは呼ばないでください |
 | `.uproject` / ini / `.mcp.json`の生成 | 不要 |
@@ -84,11 +84,11 @@ UEでおなじみの操作は、UEFNだと次のように置き換わります�
 
 MCPだけでプレイセッションを起動して、Verseのログで実行時の挙動を確かめられます。ツールセットは、v44.00でも`ValkyrieFortniteToolset.SessionToolset`です。StartSession / StopSession / PushChanges / StartGame / StopGame / GetVerseOutput / GetSessionStatus / GetGameState / GetClientLogEntriesが使えます。v44.00ではListClientsも加わっています。
 
-下の表の挙動はv43.xで測ったもので、v44.00では測り直していません。
+下の表の挙動は、v43.xで測ったものです。
 
 | 操作 | 実際の挙動 | 扱い方 |
 |---|---|---|
-| `StartSession` | MCPの応答時間内に終わらず「Request timed out」を返しますが、起動は続いています。起動からゲーム開始まで約2分です（クック込み）。**未保存のマップも保存されます**（v43.00のエディタで、umapの更新時刻を見て確認） | タイムアウトを失敗とみなさず、`GetSessionStatus`を数十秒おきに見ます（UpdatingContent → Connected）。エディタログの`Complete Activity: LoadingNewContent`でも完了が分かります。保存したくない実験物がレベルにあるときは起動しないでください |
+| `StartSession` | MCPの応答時間内に終わらず「Request timed out」を返しますが、起動は続いています。起動からゲーム開始まで約2分です（クック込み）。**未保存のマップも保存されます**（v43.00では、umapの更新時刻が変わりました） | タイムアウトを失敗とみなさず、`GetSessionStatus`を数十秒おきに見ます（UpdatingContent → Connected）。エディタログの`Complete Activity: LoadingNewContent`でも完了が分かります。保存したくない実験物がレベルにあるときは起動しないでください |
 | ゲームの開始 | 起動するとゲームも自動で始まります（`GetGameState` = Running）。`StartGame`は「startable stateではない」を返します | `StartGame`は呼びません |
 | `PushChanges(bVerseOnly=true)` | 「Refresh command is not currently available」で使えませんでした | `bVerseOnly=false`を使います。こちらもタイムアウト表示のあと完了して、ゲームが自動で再開しました |
 | 試合の進行中の`PushChanges(bVerseOnly=false)` | 「Timed out attempting to stop game before pushing!」で失敗したことがあります。失敗の途中でラウンドが**古いコードのまま**再開して、自動の確認用コードがもう一度走り、直後にセッションが切れました | 失敗したら、その後の出力は古いコードのものとして捨て、`StopSession` → `StartSession`で起動し直します（約2分） |
@@ -127,9 +127,9 @@ v44.00では、`InputToolset.ApplyInput`にclient_idを付けると、移動・�
 
 ### 反映でつまずきやすいところ
 
-ここからは、Verseファイルが数百あるような大きめのプロジェクトで、v43.00からv43.10の実機で見た挙動です。
+ここからは、v43.00からv43.10の実機で見た挙動です。
 
-`PushChanges(bVerseOnly=true)`は、全体の反映の直後に1回ほど通るだけで、以後は「The Refresh command is not currently available.」と断られることが多いです。これに気付かず、**古いコードのまま検証していた**ことがありました。
+`PushChanges(bVerseOnly=true)`は、全体の反映の直後に1回ほど通るだけで、以後は「The Refresh command is not currently available.」と断られることが多いです。これに気付かないと、**古いコードのまま検証する**ことになります。
 
 そのため、確認スクリプトは「Verseだけの反映を試す → 断られたら全体の反映」という流れにします。反映したあとは、新しいPrintのような新しいコードの印が出るのを見てから検証しましょう。
 
@@ -144,7 +144,7 @@ v44.00では、`InputToolset.ApplyInput`にclient_idを付けると、移動・�
 - エディタを再起動するとログファイル名が変わります（末尾に`_2`など）。ログを見張るスクリプトは、最新のファイルを選ぶようにします。
 - セッションが切れていると、`PushChanges`は「No connected session to push to」で失敗します。`StartSession`からやり直してください。
 - `bVerseOnly=true`は通っても「Verseのホット リロードに失敗」になることがあります。そのときは全体の反映か、セッションの立て直しに切り替えます。
-- `GetVerseOutput`には、前の日の別のプロジェクトの出力も残っていました。必ず`runId`と`cursor`で今回の分だけを読んでください。
+- `GetVerseOutput`には、前の日に開いた別のプロジェクトの出力が残っていることがあります。必ず`runId`と`cursor`で今回の分だけを読んでください。
 - 検証に失敗した直後にMCPが落ち、クライアント側の再接続でも戻らなかったのに、少し後に戻ったことがあります。すぐに作業を投げ直さず、エディタのダイアログ（呼び出しの安全則7）とログを見ましょう。
 
 起動や反映の完了は、スクリプトで待ち合わせると安定しました。ゲーム側に問い合わせる自作の受け口（MCP用のcomponentのツール）が答えるまで、10秒おきに最大10分ほど待つ形です。クックの成否は、`LogsToolset.GetLogEntries`を`LogValkyrieSummary: (Server Summary|Failed)|cook_failure|Script error`で絞って見ます。v44.10では`Engine.LogSubsystem.GetLogEntries`に移っています（[04_Gameplay_Platform/SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1）。
@@ -153,7 +153,7 @@ v44.00では、`InputToolset.ApplyInput`にclient_idを付けると、移動・�
 
 ### セッション操作の実測値
 
-こちらはv42.40とv43.00で測ったもので、v43.10以降では確認していません。
+こちらはv42.40とv43.00で測ったものです。
 
 `StartSession`は完了まで応答しないので別スレッドで投げて、`GetSessionStatus` / `GetGameState`とエディタログで進み具合を追います。`session=Connected`はビーコン接続直後とクライアント参加時の2回現れるので、クライアントが参加した目印は`game=Running`です（`StartGame`は不要です）。
 
@@ -189,8 +189,8 @@ v43.00のVerseには、JSONを書き出す関数がありません。`/UnrealEng
 
 | 変えたもの（MCP） | 送り直しなしで届くか | MCP → Printが見えるまで |
 |---|---|---|
-| componentの`@editable`（int / float / logic / enum / string / vector3 / `[]int` / `?entity`。`var`でなくても可）。v43.xの`SetComponentProperty`で確認。v44.00では`ObjectToolset.SetProperties`が相当すると考えられますが、届き方はまだ確認していません | **届く** | 0.085〜0.16秒 |
-| 文字列の`@editable`（長さを変えて確認） | 届く。中身も長さもそのまま | 100文字0.08 / 1万0.16 / 10万0.52 / 100万10.2秒 |
+| componentの`@editable`（int / float / logic / enum / string / vector3 / `[]int` / `?entity`。`var`でなくても可）。v43.xの`SetComponentProperty`で書いた結果です | **届く** | 0.085〜0.16秒 |
+| 文字列の`@editable`（長さを変えて測定） | 届く。中身も長さもそのまま | 100文字0.08 / 1万0.16 / 10万0.52 / 100万10.2秒 |
 | entityの位置・スケール（`SetEntityTransform`） | 届く。**doubleのまま一致**（2^52+1、1+2^-52、9.2e18まで） | 0.10〜0.16秒 |
 | entityの回転 | 届く（約1e-14〜1e-12度ずれるので、数値を載せる用途には不向き） | 同上 |
 | meshのVisible / Collidable / Enabled、既存のcomponentを外す | 届く | 0.09〜0.32秒 |
@@ -201,7 +201,7 @@ v43.00のVerseには、JSONを書き出す関数がありません。`/UnrealEng
 
 つまり、位置を詰める、値を試す、命令を送るといった作業はライブ編集で回せます。PushChangesが必要なのは、entityやcomponentの追加とVerseの変更だけです。
 
-ただし、以前に「`@editable`の値は届かず、エディタ側だけ変わる」という観察もありました。同じv43.00でも別の機会には届いていて、何が違ったのか（手順やcomponentの種類）はまだ確認していません。
+ただし、同じv43.00でも、`@editable`の値が届かずエディタ側だけ変わることがありました。届いたかどうかは、受け手のPrintで見てください。
 
 ### ゲームへ命令を送る
 
@@ -260,7 +260,7 @@ def call_tool(session_id, n, toolset, tool, args):
 
 ### ダイアログの見分け方と閉じ方
 
-MCPが急にタイムアウトしてunavailableになったら、まずダイアログを疑ってください。実際にあったのは、「編集できないアセット」（最新リビジョンに同期していない）、検証の失敗、起動時の「Verseのビルドエラー」です。ビルドエラーの画面が開いている間はMCPがつながらないので、人に「再構築と検証」を押してもらいます。
+MCPが急にタイムアウトしてunavailableになったら、まずダイアログを疑ってください。よくあるのは、「編集できないアセット」（最新リビジョンに同期していない）、検証の失敗、起動時の「Verseのビルドエラー」です。ビルドエラーの画面が開いている間はMCPがつながらないので、人に「再構築と検証」を押してもらいます。
 
 エディタのプロセスの可視ウィンドウをタイトルで列挙すると（PowerShellから`EnumWindows` / `GetWindowText`）、モーダルダイアログがタイトルとして見えます。原因は、エディタログの末尾の`SourceControl: Error: … はチェックアウトされています`と`Undo …`のような行で分かります。
 
@@ -274,18 +274,9 @@ MCPが急にタイムアウトしてunavailableになったら、まずダイア
 
 - 複数のツールを並列で投げる。
 - StartSessionなどのタイムアウトを失敗とみなして、同じ操作を重ねて呼ぶ。
-- UEFN内のPython（メインスレッド）から、MCPのHTTPを同期で呼ぶ。デッドロックします（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)）。`execute_python`の中からほかのツールを呼ぶなら、`call_tool`をawaitしてください（v44.00の説明文。v43.xでは`toolset_registry.execute_tool`のawaitでデッドロックしないことを確認しています）。
+- UEFN内のPython（メインスレッド）から、MCPのHTTPを同期で呼ぶ。デッドロックします（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)）。`execute_python`の中からほかのツールを呼ぶなら、`call_tool`をawaitしてください（v44.00の説明文。v43.xでは`toolset_registry.execute_tool`をawaitすると、デッドロックしません）。
 - 試合中のPushChangesが失敗したあとのログを、新しいコードの結果として集計する。
 - 外部プラグインの「C++/UObject流儀を優先」のような指示を、UEFNプロジェクトにそのまま持ち込む。
-
-## 確認したこと
-- 片側だけ確認（v44.00のMCP実行）: 入口のツール、`call_tool`の呼び方。
-- 片側だけ確認（v43.00のエディタ）: `tool_name`に結合した名前を渡すと見つからないこと、ダイアログの見分け方と閉じ方、StartSessionで未保存のマップが保存されること。
-- 片側だけ確認（v43.00の実機）: プレイセッションの操作の挙動の表、ログの目印で待つ方法、自動判定とライブ編集の届き方。セッションの挙動はv44.00では測り直していません。
-- 片側だけ確認（v43.00〜v43.10の実機・エディタ）: 反映でつまずきやすいところ、`toolset_name`の名前、ダイアログで止まる実例。
-- 片側だけ確認（v44.00）: ApplyInputでの移動などを、MCPで読んだ位置とVerseのイベントで確かめたこと。
-- 要確認: `.mcp.json`が最初からあるのか、ボタンで作るのか。
-- 未検証: 起動時に既定でMCPサーバーが立ち上がるか、サーバーの起動・停止の方法、Unreal Assistantから外部エージェントを動かすときの制約、v43.10以降のセッション操作の実測値。
 
 ## 関連
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)

@@ -1,7 +1,7 @@
 # objective_state
 
 > 要約: 目標のライフサイクル状態を表す列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

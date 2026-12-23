@@ -1,7 +1,7 @@
 # map_source
 
 > Summary: Base for the places a map image can come from, and the area it covers.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI/Map`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
 
 ## Declaration
 ```verse
@@ -26,4 +26,4 @@ map_source<native><public> := class<abstract><epic_internal>:
 | `Width` | `Width<native><public>:float = external {}` | Length and width (in centimeters) of the square area the map covers. Must be greater than `0.0`. A view with a `NaN`, `Inf`, `-Inf`, zero or negative width is i |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): a View with NaN, 0, -1 or Inf in Width, or NaN in Center, is ignored on set and the previous value remains (read back).
+- v44.00: a View with NaN, 0, -1 or Inf in Width, or NaN in Center, is ignored on set and the previous value remains (read back).

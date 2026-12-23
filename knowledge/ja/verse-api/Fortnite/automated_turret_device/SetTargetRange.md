@@ -1,7 +1,7 @@
 # automated_turret_device.SetTargetRange
 
 > 要約: 標的を狙う距離（m）を設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ SetTargetRange<public>(Range:float):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetTargetRange(10) → (30)` → `no error`
+- v44.00: `SetTargetRange(10) → (30)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

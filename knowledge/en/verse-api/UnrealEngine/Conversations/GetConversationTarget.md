@@ -1,7 +1,7 @@
 # Conversations.GetConversationTarget
 
 > Summary: Retrieve the persona and channel the player is currently bound to prompt.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Conversations`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Extension function: call `X.GetConversationTarget(...)` on a value of `player`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetConversationTarget on a player with no conversation partner set` → `none`
+- v44.00: `GetConversationTarget on a player with no conversation partner set` → `none`
 
 ## Example
 ```verse

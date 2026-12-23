@@ -1,7 +1,7 @@
 # supply_drop_spawner_device
 
 > 要約: 空中から落下するサプライドロップを生成・設定するデバイス。カスタム武器や物資を提供でき、バルーン破壊・開封・着地・クレート破壊のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -61,6 +61,3 @@ supply_drop_spawner_device<public> := class<concrete><final>(creative_device_bas
 | [Lock](Lock.md) | Locks the supply crate so `agent`s cannot open it. |
 | [Unlock](Unlock.md) | Unlocks the supply crate so `agent`s can open it. |
 | [DestroySpawnedDrops](DestroySpawnedDrops.md) | Destroys supply drops spawned by this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

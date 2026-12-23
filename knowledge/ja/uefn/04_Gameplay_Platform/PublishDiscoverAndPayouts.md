@@ -1,7 +1,7 @@
 # 公開の流れ・Discover の評価・収益の仕組み（Creator Portal）
 
 > 要約: 公開したのに島がDiscoverに出ない、収益がどう決まるのか分からない。そんなときの、公開の段階と評価、支払いの仕組みをまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 公式ドキュメント（実機では確かめていない）
+> 対象: UEFN v44.10
 
 ## 先に知っておくこと
 
@@ -9,7 +9,7 @@
 
 収入はエンゲージメント報酬と島内取引の2系統で、費用にはスポンサー枠があります。それぞれ率と支払い方法が別です。
 
-このページは仕組みの要約で、収益の保証でも税の助言でもありません。金額・率・期日は公式ドキュメントの記載で、変わる可能性があります。判断する前に、公式ページの今の記載を確かめてください。
+このページは仕組みの要約で、収益の保証でも税の助言でもありません。金額・率・期日は公式ドキュメント（2026-12-17時点）の記載で、Epicが変えることがあります。判断する前に、公式ページの今の記載を確かめてください。
 
 ### 1. 公開の流れ
 
@@ -78,7 +78,7 @@ Playtestsタブでは、非公開版のテスト用の島コードを作って�
 
 ### 4. 島内取引
 
-取り分は通常、V-Bucks価値の50%です。開発者プログラムのFAQでは、2026-01-09から2027-01-31までは100%です。期日は変わる可能性があるので、当てにする前に公式ページで確認してください。
+取り分は通常、V-Bucks価値の50%です。開発者プログラムのFAQでは、2026-01-09から2027-01-31までは100%です。期日は、当てにする前に公式ページで見てください。
 
 V-Bucks1つの価値は月ごとに決まります。実金額のV-Bucks購入（USD換算）から機種・ストア手数料を引いて、使われたV-Bucksの総数で割ります。手数料はEpic Games Storeの12%から現行コンソールの30%までで、平均26%です。通常の50%はプレイヤー支出のおよそ37%、100%の期間はおよそ74%にあたります。返品は次の月の支払いから引かれ、月次の詳細は販売の翌月に出ます。
 
@@ -116,9 +116,6 @@ Overview、Engagement、In-Island Transactionsの3タブがあります。日次
 
 自作アウトフィットを追加したり広げたりする前には、エンゲージメント報酬への影響を調べてください。ポータルの推定額は、確定額ではありません。
 
-## 確認したこと
-- 公式ドキュメントで確認（2026-12-17）: 金額・率・期日を含むこのページの内容。実機では確かめていません。
-
 ## 関連
 - [PublishingMetadataAndThumbnails](PublishingMetadataAndThumbnails.md)、[SponsoredRowCampaigns](SponsoredRowCampaigns.md)、[EntitlementsAndOffers](EntitlementsAndOffers.md)、[MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)
-- 公式ドキュメント（2026-12-17に確認）: [開発者プログラムFAQ](https://dev.epicgames.com/documentation/fortnite/fortnite-developer-program-faqs-in-fortnite)、[税務プロファイル](https://dev.epicgames.com/documentation/fortnite/tax-profile-setup-in-fortnite-creative)、[Creator Portalからの公開](https://dev.epicgames.com/documentation/fortnite/publishing-from-the-creator-portal-in-fortnite-creative)、[Discoverの仕組み](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite)、[エンゲージメント報酬](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative)、[開発者ウォレット](https://dev.epicgames.com/documentation/fortnite/developer-wallet-in-fortnite)、[公開ページの機能](https://dev.epicgames.com/documentation/fortnite/publishing-page-features-in-fortnite-creative)、[アカウント単位の収益](https://dev.epicgames.com/documentation/fortnite/account-level-monetization-in-fortnite)、[スポンサー枠](https://dev.epicgames.com/documentation/fortnite/sponsored-campaigns-overview-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [開発者プログラムFAQ](https://dev.epicgames.com/documentation/fortnite/fortnite-developer-program-faqs-in-fortnite)、[税務プロファイル](https://dev.epicgames.com/documentation/fortnite/tax-profile-setup-in-fortnite-creative)、[Creator Portalからの公開](https://dev.epicgames.com/documentation/fortnite/publishing-from-the-creator-portal-in-fortnite-creative)、[Discoverの仕組み](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite)、[エンゲージメント報酬](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative)、[開発者ウォレット](https://dev.epicgames.com/documentation/fortnite/developer-wallet-in-fortnite)、[公開ページの機能](https://dev.epicgames.com/documentation/fortnite/publishing-page-features-in-fortnite-creative)、[アカウント単位の収益](https://dev.epicgames.com/documentation/fortnite/account-level-monetization-in-fortnite)、[スポンサー枠](https://dev.epicgames.com/documentation/fortnite/sponsored-campaigns-overview-in-fortnite)

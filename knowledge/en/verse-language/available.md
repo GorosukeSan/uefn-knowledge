@@ -1,7 +1,7 @@
 # @available
 
 > Summary: `@available` shows a definition only to islands uploaded at a given version or later. It appears in the digests but user code cannot apply it.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -10,13 +10,13 @@
 ```
 
 ## Where it can be used
-- Classes, structs, data, functions, enums and enumerators, interfaces, attributes, type aliases, modules and so on (`Source-read`).
+- Classes, structs, data, functions, enums and enumerators, interfaces, attributes, type aliases, modules and so on.
 
 ## Rules
 - Writing it yourself is V3593 (invalid access). Without `using { /Verse.org/Native }` it is V3506.
 - The value is a version number: 4300 means v43.00.
 - For islands that do not qualify, the name behaves as if it did not exist, which avoids clashes with your own definitions ([name resolution and modules](../uefn/01_VerseLanguage/NameResolutionAndModules.md)).
-- A version on an abstract function or override that contradicts the type or parent is V3700 / V3703 (`Source-read`).
+- In the compiler source, a version on an abstract function or override that contradicts the type or parent reports V3700 / V3703.
 - When an API from the digest seems to be missing, check the island's upload version and `@available`.
 
 ## Samples

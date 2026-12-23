@@ -1,7 +1,7 @@
 # InputPriorities（モジュール直下の関数・値）
 
 > 要約: InputPriorities（モジュール直下の関数・値）
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Input/InputPriorities`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input/InputPriorities`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |
@@ -12,6 +12,3 @@
 | `Game` | `Game<public>:rational = external {}` | Primary gameplay interaction. Lowest predefined priority. |
 
 ## 関数
-
-## 実機での挙動
-（未検証）

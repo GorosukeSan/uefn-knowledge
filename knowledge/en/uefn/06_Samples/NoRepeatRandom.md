@@ -1,7 +1,7 @@
 # Random picks that never repeat back to back
 
 > Summary: A sample for drawing topics, songs or enemy types at random without the same one twice in a row.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -193,8 +193,6 @@ Keep one bag per player, and remove the bag of a player who leaves with `Forget`
 With only two items the result simply alternates. Duplicate strings in `Topics` can appear back to back.
 
 For different probabilities such as rarity, use a weighted draw ([WeightedLoot](WeightedLoot.md)).
-
-Checked: the sample and the variation fragments (merged into the sample) pass the type check on v44.10. Not verified: behavior in UEFN.
 
 ## Related
 - [Shuffle](../../verse-api/Verse/Random/Shuffle.md)

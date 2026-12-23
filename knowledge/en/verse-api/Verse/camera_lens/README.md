@@ -1,7 +1,7 @@
 # camera_lens
 
 > Summary: Camera lens settings
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -36,9 +36,9 @@ camera_lens<native><public> := class<computes>:
 | `FocusDistance` | `FocusDistance<native><public>:?float = external {}` | Focus distance in centimeters. If not set, then depth of field will be disabled |
 
 ## Behavior summary
-- Defaults: focal length 12 mm, F-number 2.8, squeeze 1, blades 0, FocusDistance unset (partially verified (v44.00, in the editor)).
+- Defaults: focal length 12 mm, F-number 2.8, squeeze 1, blades 0, FocusDistance unset (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default values of camera_lens{}` → `focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0`
-- Partially verified (v44.00, in the editor): `Specify all fields of camera_lens and read, default of FocusDistance` → `focal=35.000000 fstop=1.200000 squeeze=2.000000 blades=7 focus=250.000000 defaultFocus=none`
-- Partially verified (v44.00, in the editor): `Put a negative focal length, F-number 0 and -1 blades in camera_lens and read, Clone` → `negativeFocal=-10.000000 fstop0=0.000000 bladesMinus1=-1 clone=-10.000000/-1`
+- v44.00: `Default values of camera_lens{}` → `focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0`
+- v44.00: `Specify all fields of camera_lens and read, default of FocusDistance` → `focal=35.000000 fstop=1.200000 squeeze=2.000000 blades=7 focus=250.000000 defaultFocus=none`
+- v44.00: `Put a negative focal length, F-number 0 and -1 blades in camera_lens and read, Clone` → `negativeFocal=-10.000000 fstop0=0.000000 bladesMinus1=-1 clone=-10.000000/-1`

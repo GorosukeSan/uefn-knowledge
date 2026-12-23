@@ -1,7 +1,7 @@
 # capture_area_device.IsInArea
 
 > Summary: Is true when `Agent` is in the Capture Area.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsInArea<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsInArea[P] (the player is outside the area)` → `inArea=false` (the player was far from the device; moved next to it and taken again)
+- v44.00: `IsInArea[P] (the player is outside the area)` → `inArea=false` (the player was far from the device; moved next to it and taken again)
 <!-- CHK:BEGIN -->
 
 ## Notes

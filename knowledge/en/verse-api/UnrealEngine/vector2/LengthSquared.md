@@ -1,7 +1,7 @@
 # vector2.LengthSquared
 
 > Summary: Returns the squared length of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -21,7 +21,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `LengthSquared of (3,4) / (-1,-1)` → `25.000000 2.000000`
+- v44.00: `LengthSquared of (3,4) / (-1,-1)` → `25.000000 2.000000`
 
 ## Notes
 - Using it for distance comparison (`A.LengthSquared() < R * R`) lets you omit `Sqrt`.

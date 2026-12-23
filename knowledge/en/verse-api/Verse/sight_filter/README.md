@@ -1,7 +1,7 @@
 # sight_filter
 
 > Summary: Predicate invoked per sight_detection_event. The event is delivered to the subscriber only when the filter succeeds.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse

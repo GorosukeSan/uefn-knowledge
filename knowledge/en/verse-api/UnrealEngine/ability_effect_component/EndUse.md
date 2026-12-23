@@ -1,7 +1,7 @@
 # ability_effect_component.EndUse
 
 > Summary: ability_effect_component.EndUse
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse
@@ -15,8 +15,8 @@ EndUse<final><native_callable><protected>(Reason:?cancel_reason)<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Use → EndUse(false) from the derived class` → `active=1 log=` (because the custom component was not attached)
-- Partially verified (v44.00, in the editor): `Use with method (c) → EndUse(false) from the derived class → how it is called, ActiveEffects` → `active=0 log=BeginUse,EndUse(none)`
+- v44.00: `Use → EndUse(false) from the derived class` → `active=1 log=` (because the custom component was not attached)
+- v44.00: `Use with method (c) → EndUse(false) from the derived class → how it is called, ActiveEffects` → `active=0 log=BeginUse,EndUse(none)`
 
 ## Example
 ```verse

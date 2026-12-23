@@ -1,7 +1,7 @@
 # gameplay_camera_device.Disable
 
 > Summary: Disables this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Disable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddTo with a Disabled fixed point device (does it switch while disabled?)` → `disabled before[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] addToWhileDisabled[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] after[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
+- v44.00: `AddTo with a Disabled fixed point device (does it switch while disabled?)` → `disabled before[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] addToWhileDisabled[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1] after[view-root=(-42,68,-242) yaw=0 pitch=0 cams=1]`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # guard_spawner_device
 
 > Summary: Used to spawn guards that can patrol and attack other `agent`s. Changing properties will only affect newly spawned guards.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -215,5 +215,5 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawn a guard at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns th |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Count, limit, name and settings as placed` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`
+- v44.00: `Count, limit, name and settings as placed` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`
 <!-- CHK:BEGIN -->

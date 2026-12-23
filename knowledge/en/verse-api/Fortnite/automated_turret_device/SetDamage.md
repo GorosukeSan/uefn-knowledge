@@ -1,7 +1,7 @@
 # automated_turret_device.SetDamage
 
 > Summary: Sets the amount of damage the turret will do per shot to targets to `Damage`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetDamage<public>(Damage:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetDamage(0.0)` → `no error`
+- v44.00: `SetDamage(0.0)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

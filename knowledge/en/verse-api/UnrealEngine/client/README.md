@@ -1,7 +1,7 @@
 # client
 
 > Summary: client
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/WebAPI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/WebAPI`
 
 ## Declaration
 ```verse

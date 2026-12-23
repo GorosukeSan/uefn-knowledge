@@ -1,7 +1,7 @@
 # interactable_component.SignalStartEvent
 
 > Summary: Fires the StartedEvent event.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SignalStartEvent<native><protected>(Agent:agent)<transacts>:void
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Call only SignalStartEvent inside OnStarted → number of events` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
+- v44.00: `Call only SignalStartEvent inside OnStarted → number of events` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
 
 ## Example
 ```verse

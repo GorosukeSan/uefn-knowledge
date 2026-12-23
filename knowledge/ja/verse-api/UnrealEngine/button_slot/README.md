@@ -1,7 +1,7 @@
 # button_slot
 
 > 要約: `button` ウィジェット用のスロット構造体。子ウィジェット、水平・垂直の配置、パディングを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -29,4 +29,4 @@ button_slot<native><public> := struct:
 | `Padding` | `Padding<native><public>:margin = external {}` | Empty distance in pixels that surrounds the widget inside the slot. Assumes 1080p resolution. |
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、値の読み出しと画面の 2 方向）: `button_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0。画面でも、400x200 の button の中の 80x40 が縦横とも中央に出た。
+- v44.00: `button_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0。画面でも、400x200 の button の中の 80x40 が縦横とも中央に出た。

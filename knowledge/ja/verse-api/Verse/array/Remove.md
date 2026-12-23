@@ -1,7 +1,7 @@
 # array.Remove
 
 > 要約: StartIndex から StopIndex の手前までを除く。範囲外なら失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@
 - 拡張関数: `array` の値に対して `X.Remove(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Remove[1, 3] / Remove[2, 9]` → `1-3=[10,20] 2-9=fail`
+- v44.00: `Remove[1, 3] / Remove[2, 9]` → `1-3=[10,20] 2-9=fail`
 
 ## 例
 ```verse

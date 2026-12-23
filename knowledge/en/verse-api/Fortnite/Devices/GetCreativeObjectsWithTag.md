@@ -1,7 +1,7 @@
 # Devices.GetCreativeObjectsWithTag
 
 > Summary: DEPRECATED - use `FindCreativeObjectsWithTag` instead. Returns an array containing all creative objects which have been marked with the specified `Tag`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GetCreativeObjectsWithTag<native><public>(Tag:tag)<transacts>:[]creative_object_
 - `@deprecated {Message := "Use `FindCreativeObjectsWithTag` instead."}`: deprecated
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; the counts before adding, after adding and after removing agree with the count of FindCreativeObjectsWithTag): `No tags → AddTag(A) to the test device → GetCreativeObjectsWithTag, GetCreativeObjectsWithTags (required A / required A, excluded A / required A and B), number of FindCreativeObjectsWithTag → RemoveTag → number` → `before=0 added tag=1 tags=1 exclude=0 aAndB=0 find=1 | removed=1 tag=0`
+- v44.00: `No tags → AddTag(A) to the test device → GetCreativeObjectsWithTag, GetCreativeObjectsWithTags (required A / required A, excluded A / required A and B), number of FindCreativeObjectsWithTag → RemoveTag → number` → `before=0 added tag=1 tags=1 exclude=0 aAndB=0 find=1 | removed=1 tag=0`
 
 ## Notes
 - Deprecated. Use `FindCreativeObjectsWithTag`

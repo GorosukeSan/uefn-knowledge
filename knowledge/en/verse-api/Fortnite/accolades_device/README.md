@@ -1,7 +1,7 @@
 # accolades_device
 
 > Summary: Used to set up islands so players will earn Battle Pass XP when they interact with your island. Accolades are achievements or accomplishments that players can complete to earn XP.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -32,6 +32,3 @@ accolades_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Award](Award.md) | Awards the XP to `agent`. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

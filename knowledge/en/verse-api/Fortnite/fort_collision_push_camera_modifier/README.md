@@ -1,7 +1,7 @@
 # fort_collision_push_camera_modifier
 
 > Summary: Camera modifier that pushes the camera out of world collision.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/SceneGraphCameras`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
 
 ## Declaration
 ```verse
@@ -46,9 +46,9 @@ fort_collision_push_camera_modifier<native><public> := class<concrete>(camera_mo
 | `PullInterpolationSettings` `@editable` | `PullInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when pulling camera in, towards the pivot point. |
 
 ## Behavior summary
-- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (verified (v44.00, in the editor): no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`). Native modifiers are thought to work only inside the camera system (when the director evaluates them) (Unverified: not checked on screen by stacking them on a camera).
+- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (v44.00, no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of fort_collision_push_camera_modifier{} and the offset when Evaluated in the air (BasePos)` → `default ignore=0/0 safe=(0.000000,0.000000,0.000000) radius=10.000000 push=base pull=base evaluatedInAir=(0.000000,0.000000,0.000000)`
-- Partially verified (v44.00, in the editor): `set IgnoreEntities, SafeLocationOffset, CollisionSphereRadius and read back, Evaluate at the center of the cube` → `ignore=1 safe=(0.000000,10.000000,0.000000) radius=30.000000 insideCube delta=(0.000000,0.000000,0.000000)`
-- Partially verified (v44.00, in the editor): `Place a 100 cm box between attach (entity) + boom (Forward -600): without / with collision push / with the box in IgnoreEntities` → ` k0=(0,0,-600)y0p0 k1=(0,0,-265)y0p0 k2=(0,0,-600)y0p0`
+- v44.00: `Defaults of fort_collision_push_camera_modifier{} and the offset when Evaluated in the air (BasePos)` → `default ignore=0/0 safe=(0.000000,0.000000,0.000000) radius=10.000000 push=base pull=base evaluatedInAir=(0.000000,0.000000,0.000000)`
+- v44.00: `set IgnoreEntities, SafeLocationOffset, CollisionSphereRadius and read back, Evaluate at the center of the cube` → `ignore=1 safe=(0.000000,10.000000,0.000000) radius=30.000000 insideCube delta=(0.000000,0.000000,0.000000)`
+- v44.00: `Place a 100 cm box between attach (entity) + boom (Forward -600): without / with collision push / with the box in IgnoreEntities` → ` k0=(0,0,-600)y0p0 k1=(0,0,-265)y0p0 k2=(0,0,-600)y0p0`

@@ -1,7 +1,7 @@
 # block
 
 > Summary: `block` groups expressions into one. Its value is that of the last expression, and names defined inside are not visible outside.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,7 +25,7 @@ block { A := 1; A + 1 }
 - Bodies of `if` / `for` / `loop` / `case` follow the same layout rules as blocks (indented, braces, one line).
 
 ## Observed behaviour
-- `Verified` (v44.10): the value is the last expression and inner names do not leak.
+- v44.10: the value is the last expression and inner names do not leak.
 
 ## Samples
 (type-checked, v44.10)

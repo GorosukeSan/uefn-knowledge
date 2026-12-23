@@ -1,10 +1,11 @@
 # Editor operation tips (duplicating, launch options, placement, Content Browser)
 
 > Summary: small manual techniques in the UEFN editor: duplicate a whole project, launch a session with DirectX 11, find unusable assets, make placement easier, tidy the session screen, and paint the ground along water and roads.
-> Applies to: UEFN v44.00 | Confidence: Unverified (not checked on v44.00; each item notes when it was known)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - "Migrating" assets to another project breaks Verse devices and their references. Duplicating a whole project needs another method.
+- The date on each item shows when that operation and screen were current.
 
 ## Solution
 

@@ -1,7 +1,7 @@
 # AI.MakeNavigationTarget
 
 > 要約: 任意の位置から `navigation_target` を作る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@ MakeNavigationTarget<native><public>(Agent:agent):navigation_target
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 位置から作った navigation_target を `navigatable.NavigateTo` に渡し、Reached で着いた
+- v44.00: 位置から作った navigation_target を `navigatable.NavigateTo` に渡し、Reached で着いた
 
 ## 例
 ```verse

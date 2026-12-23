@@ -1,7 +1,7 @@
 # reboot_van_interface.EnableReboot
 
 > Summary: Enable the device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ EnableReboot<public>():void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Receive the reboot van as reboot_van_interface, IsEnabledReboot → DisableReboot → EnableReboot` → `1>0>1 rechargeLength 30.000000>12.000000>30.000000`
+- v44.00: `Receive the reboot van as reboot_van_interface, IsEnabledReboot → DisableReboot → EnableReboot` → `1>0>1 rechargeLength 30.000000>12.000000>30.000000`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # abstract
 
 > Summary: `abstract` marks a base class that cannot be instantiated and may declare methods without a body. Instantiating it is error V3571; a missing implementation is V3591.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -20,7 +20,7 @@ shape := class<abstract>:
 ## Rules
 - Instantiating an `<abstract>` class with `shape{}` is V3571.
 - A non-abstract class that declares a method without a body is V3591. So is a non-abstract subclass that does not implement an abstract method. A subclass that is also `<abstract>` does not have to.
-- Combining it with `<concrete>` is V3632. Combining it with `<final>` compiles (a class that can be neither derived nor instantiated; `Build-verified`, v44.10).
+- Combining it with `<concrete>` is V3632. Combining it with `<final>` compiles (a class that can be neither derived nor instantiated).
 - Interface methods can omit the body without any specifier.
 - When the parent has a body, the child's override can call it with `(super:)F()`.
 - After publishing, removing `<abstract>` is compatible; adding it is not ([publish compatibility](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)).

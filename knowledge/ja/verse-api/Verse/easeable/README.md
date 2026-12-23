@@ -1,7 +1,7 @@
 # easeable
 
 > 要約: イージング挙動を起動するためのインターフェース（`cancelable` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

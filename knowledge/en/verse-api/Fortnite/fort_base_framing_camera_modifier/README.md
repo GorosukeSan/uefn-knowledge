@@ -1,7 +1,7 @@
 # fort_base_framing_camera_modifier
 
 > Summary: Base class for camera modifiers that frame a target.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/SceneGraphCameras`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
 
 ## Declaration
 ```verse
@@ -109,9 +109,9 @@ fort_base_framing_camera_modifier<native><public> := class<abstract>(camera_modi
 | `SoftZoneScreenSpaceBottom` `@editable` | `var SoftZoneScreenSpaceBottom<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
 
 ## Behavior summary
-- Defaults (common to dolly and panning): ShouldInitializeWithIdealFraming true, ideal position (0.5, 0.5), ReframeDampingFactor 10, LowReframeDampingFactor unset, Reengage / Disengage 1 second, look-ahead 0 seconds, dead zone 0.2 per side, soft zone 0.05 per side, 0 TargetEntities (verified (v44.00, in the editor): the same for dolly and panning).
-- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (verified (v44.00, in the editor): no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`). Native modifiers are thought to work only inside the camera system (when the director evaluates them) (Unverified: not checked on screen by stacking them on a camera).
+- Defaults (common to dolly and panning): ShouldInitializeWithIdealFraming true, ideal position (0.5, 0.5), ReframeDampingFactor 10, LowReframeDampingFactor unset, Reengage / Disengage 1 second, look-ahead 0 seconds, dead zone 0.2 per side, soft zone 0.05 per side, 0 TargetEntities (v44.00, the same for dolly and panning).
+- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (v44.00, no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of fort_dolly_framing_camera_modifier{} (including the fields of the base framing)` → `dolly init=t ideal=(0.500000,0.500000) damp=10.000000 low=none reengage=1.000000 disengage=1.000000 anticip=0.000000 dead=(0.200000,0.200000,0.200000,0.200000) soft=(0.050000,0.050000,0.050000,0.050000) targets=0 h=t v=t`
-- Partially verified (v44.00, in the editor): `The view when a camera (yaw 90) with no modifiers is shown: GetGlobalViewTransform, GetViewLocation / GetViewRotation, and after removing it` → `before=(-3000,-2000,3800)y0p0 series= (-3000,-2000,3800)y0p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 settled=(0,0,0)y90p0 cancel0.1=(245,-1829,204)y90p0 cancel1.1=(245,-1829,204)y90p0`
+- v44.00: `Defaults of fort_dolly_framing_camera_modifier{} (including the fields of the base framing)` → `dolly init=t ideal=(0.500000,0.500000) damp=10.000000 low=none reengage=1.000000 disengage=1.000000 anticip=0.000000 dead=(0.200000,0.200000,0.200000,0.200000) soft=(0.050000,0.050000,0.050000,0.050000) targets=0 h=t v=t`
+- v44.00: `The view when a camera (yaw 90) with no modifiers is shown: GetGlobalViewTransform, GetViewLocation / GetViewRotation, and after removing it` → `before=(-3000,-2000,3800)y0p0 series= (-3000,-2000,3800)y0p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 settled=(0,0,0)y90p0 cancel0.1=(245,-1829,204)y90p0 cancel1.1=(245,-1829,204)y90p0`

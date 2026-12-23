@@ -1,7 +1,7 @@
 # UI.ResetHUDElementVisibility
 
 > Summary: Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().ResetElementVisibility()`. Resets the visibility for a set of HUD elements.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - Extension function: call `X.ResetHUDElementVisibility(...)` on a value of `player_ui`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): screen: the minimap hidden with `player_ui.HideHUDElements(minimap)` came back with `ResetHUDElementVisibility`
+- v44.00: screen: the minimap hidden with `player_ui.HideHUDElements(minimap)` came back with `ResetHUDElementVisibility`
 
 ## Notes
 - Deprecated. Use `fort_playspace.GetHUDController().ResetElementVisibility()` instead.

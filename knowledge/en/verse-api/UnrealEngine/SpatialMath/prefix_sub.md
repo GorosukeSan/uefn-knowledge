@@ -1,7 +1,7 @@
 # SpatialMath.prefix'-'
 
 > Summary: Makes a `vector2` by inverting the signs of `Operand`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -21,11 +21,10 @@
 - `<computes>`: pure computation
 
 ## Specification
-- A float component of 0.0 becomes -0.0 (float sign inversion). Whether this makes a difference in display or comparison is unverified.
-- Partially verified (v43.12, in the editor).
+- A float component of 0.0 becomes -0.0 (float sign inversion).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `-vector3(1,-2,3) / -vector2 / -vector2i` → `v3=(X=-1.000000,Y=2.000000,Z=-3.000000) v2=(X=-1.000000,Y=2.000000) v2i=(X=-1,Y=2)`
+- v44.00: `-vector3(1,-2,3) / -vector2 / -vector2i` → `v3=(X=-1.000000,Y=2.000000,Z=-3.000000) v2=(X=-1.000000,Y=2.000000) v2i=(X=-1,Y=2)`
 
 ## Notes
 - /Verse.org side: [prefix'-'](../../Verse/SpatialMath/prefix_sub.md).

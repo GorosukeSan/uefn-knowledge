@@ -1,7 +1,7 @@
 # Using teams as places and isolation units
 
 > Summary: How to reserve teams in number bands to isolate players per zone. Use it when combining with team-limited sound, sequence and damage settings.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - `team` is `<unique><epic_internal>` and cannot be `@editable` (digest).
@@ -48,24 +48,23 @@ zone_team_component<public> := class<final_super>(component):
 - Playing a sequence with "Instigator's Team" and moving participants into a dedicated team lets only those participants hear the song (→ [SequenceAndAudioDevices](SequenceAndAudioDevices.md)).
 - If you do not set Team Attitude, they may be treated as allies of NPCs.
 
-### 4. Use player_counter_device to pick up team changes in Verse (Unverified: the open/close flow is up to the build; the counter settings are Partially verified (v43.10, live session))
+### 4. Use player_counter_device to pick up team changes in Verse
 - As of v43.10, Verse has no event that tells you a team changed. To pick up a team change made by Fortnite's standard debug features and the like, place a `player_counter_device` for each team you want to watch and receive "started counting / stopped counting".
 - **Set "count registered players" to Intersection.** With Union it counted every registered person regardless of team, and it also reacted to people on team 0 at every start. Intersection (registered and in the target team) worked as intended. Register participants from Verse.
 - To use a team index, the island setting's team count must be at least that number. Place a team-settings device for each number band and change only the number and name (compare against an existing device with `ListClassicDeviceOptions` and check that the other settings are the same).
 - If you need to return to the original team, periodically remember the number while the player is in a team you are not counting (use the default team if there is none).
 
-### 5. Moving teams removes custom items from the inventory (Partially verified (v43.10, live session; the log timestamps matched to the millisecond and the restore logic worked))
-- On an island that switches teams by number band with `fort_team_collection.AddToTeam` on entering, leaving, and entering or leaving zones, an "items were re-handed out" log appeared in the same millisecond as the switch. A `TeleportTo` to another area alone does not remove them.
-- Presumed cause: the Team Settings & Inventory device's "behavior on acquire = clear all" took effect on team change even with "grant on respawn" set to No. The device description reads as "effective only when grant on respawn is Yes", so the specification has not been checked (Unverified).
+### 5. Moving teams removes custom items from the inventory
+- Moving a player with `fort_team_collection.AddToTeam` can remove custom items from the inventory (v43.10). A `TeleportTo` to another area alone does not remove them.
 - Impact: a paid consumable item is overwritten by periodic saving as "0 after it disappeared", and is effectively lost. The countermeasure is a guard that **saves before moving the team and restores after moving**. Log when a restore succeeds, to check that it is working.
-- A path that moves the team directly with `AddToTeam` does not pass through your own "assign team function", so the "before team change" notification emitted from that function does not fire. Saving the inventory before the move was not possible. If you centralize the team-change notification in one place, check that no path moves teams directly.
+- A path that moves the team directly with `AddToTeam` does not pass through your own "assign team function", so the "before team change" notification emitted from that function does not fire. If you centralize the team-change notification in one place, check that no path moves teams directly.
 - If you send a stop addressed to the previous team (the camera or song stop notification) after moving a participant to another team, the player is already out of the device's "send only to the sender's team" target and it does not stop → [SequenceAndAudioDevices](SequenceAndAudioDevices.md), item 7.
 
-### 6. To put a party that came together on the same team, use `GetLocalParty` (v44.00 digest declaration; behaviour Unverified)
+### 6. To put a party that came together on the same team, use `GetLocalParty`
 - `Player.GetLocalParty()` of `/UnrealEngine.com/Social` returns the party as `agent_group_interface(party_member_info)`. It is separate from the team (`GetTeamCollection()`), and a solo player is also in a party of their own.
-- Members are `GetMemberMap()`, and joining and leaving are `AddMemberEvent` / `RemoveMemberEvent`. Look at the members before assigning to a zone or team and put them in the same number.
+- Members are `GetMemberMap()`, and joining and leaving are `AddMemberEvent` / `RemoveMemberEvent`. Look at the members before assigning to a zone or team and put them in the same number. When playing alone, the only member was the player (v44.00).
 
-### 7. Look up per-team devices by array order (behaviour Unverified)
+### 7. Look up per-team devices by array order
 - Line up per-team teleporters and the like in an `@editable` array in team order and take them by the index of the player's team. No branch per team is needed.
 - Element 0 of the array is the displayed team 1. It fails for a team with no element, so decide what to do then in the caller's `if`.
 

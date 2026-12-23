@@ -1,7 +1,7 @@
 # switch_device
 
 > Summary: Used to allow agents to turn other linked devices on/off or other custom state changes.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -164,5 +164,5 @@ switch_device<public> := class<concrete><final>(creative_device_base):
 | [GetCurrentResetTime](GetCurrentResetTime.md) | Returns the time, in seconds, before the switch will reset itself to default. Returns -1.0 if *Store State Per Player* i |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `State and settings as placed` → `state=off perAgent=false interaction=0.000000 resetTime=-1.000000 currentReset=-1.000000`
+- v44.00: `State and settings as placed` → `state=off perAgent=false interaction=0.000000 resetTime=-1.000000 currentReset=-1.000000`
 <!-- CHK:BEGIN -->

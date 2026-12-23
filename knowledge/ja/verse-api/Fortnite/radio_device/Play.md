@@ -1,7 +1,7 @@
 # radio_device.Play
 
 > 要約: このデバイスからオーディオの再生を開始する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ Play<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Register(P) → Play → 0.3 秒 → Stop → Hide → Show → Unregister(P) → UnregisterAll` → `no error`
+- v44.00: `Register(P) → Play → 0.3 秒 → Stop → Hide → Show → Unregister(P) → UnregisterAll` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

@@ -1,7 +1,7 @@
 # automated_turret_device.ClearTarget
 
 > 要約: 標的を外して探し直す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ ClearTarget<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetTarget(P) → TargetLostEvent を購読して ClearTarget` → `before=none after=none targetLostEvents=0`
+- v44.00: `SetTarget(P) → TargetLostEvent を購読して ClearTarget` → `before=none after=none targetLostEvents=0`
 <!-- CHK:BEGIN -->
 
 ## 例

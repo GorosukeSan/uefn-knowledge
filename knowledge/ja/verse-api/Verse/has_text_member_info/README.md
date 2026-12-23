@@ -1,7 +1,7 @@
 # has_text_member_info
 
 > 要約: `text_channel` の権限などを指定するインターフェース（`member_info_interface` を継承）。送信可否 `CanSend` とメッセージスタイル `MessageStyle` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse

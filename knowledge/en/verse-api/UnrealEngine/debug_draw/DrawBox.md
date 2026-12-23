@@ -1,7 +1,7 @@
 # debug_draw.DrawBox
 
 > Summary: Draws a box at the named location, and using the provided draw parameters
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ DrawBox<public>(Center:(/UnrealEngine.com/Temporary/SpatialMath:)vector3, Rotati
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DrawBox with Yaw45 and Extent (50,20,100)` → `no error`
+- v44.00: `DrawBox with Yaw45 and Extent (50,20,100)` → `no error`
 
 ## Example
 ```verse

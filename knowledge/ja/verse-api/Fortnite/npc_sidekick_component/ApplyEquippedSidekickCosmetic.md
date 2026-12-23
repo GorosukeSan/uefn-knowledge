@@ -1,7 +1,7 @@
 # npc_sidekick_component.ApplyEquippedSidekickCosmetic
 
 > 要約: `Agent`が現在装備しているサイドキックの見た目とカスタマイズを、このサイドキックNPCに適用する。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

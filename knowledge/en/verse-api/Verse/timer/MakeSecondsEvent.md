@@ -1,7 +1,7 @@
 # timer.MakeSecondsEvent
 
 > Summary: Makes a new event that is signaled when this timer passes `Time`, with `GetSeconds()` exactly `Time` while it is signaled. Such events can be signalled multiple times if the timer is restarted, or a `SetSeconds` call puts the time back again. Events are Signaled regardless of timer direction. `SetSeconds` skips the events it jumps over, and signals the time it lands on at the next update.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -22,6 +22,3 @@ MakeSecondsEvent<public>(Time:float, Anchor:timer_event_anchor)<transacts>:timer
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 - `@available {MinUploadedAtFNVersion := 4410}` (usable in projects uploaded with v44.10 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
-
-## Behavior in the editor
-(Unverified)

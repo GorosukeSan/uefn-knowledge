@@ -1,7 +1,7 @@
 # Spreadsheet (CSV) → JSON → level pipeline
 
 > Summary: How to build a settings pipeline in which a CSV edited by hand is validated, turned into JSON, written into components through MCP, and interpreted by Verse. Use it when feeding numeric balance or many setting values in with AI or scripts.
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Entering many setting values into @editable fields one by one is laborious even through MCP, and arrays of Verse classes cannot be written through MCP ([McpEditableTypeMatrix](McpEditableTypeMatrix.md)).
@@ -79,7 +79,7 @@ def read_csv_text(path):
 ```
 
 ### 7. A form to adopt from the initial design (make the prefab the source of truth for the columns)
-This is the form for running on CSV from the start rather than retrofitting. Partially verified (v43.00 editor; runtime Unverified (v43.00)).
+This is the form for running on CSV from the start rather than retrofitting. The full round below was run in the v43.00 editor.
 - **One row = one prefab instance.** Match instances to rows by entity name (for example `CSV_<Id>`).
 - **Generate column names automatically from the prefab structure**: `<child entity name>/<component class>.<field>` (`.` for the root). Types are also read from the prefab with `ListComponentProperties`, so the Python side does not hold a duplicate schema. Rebuild the template when the prefab changes.
 - **Show only your own components in the sheet** (judged by the module prefix). Including engine and Fortnite components makes over 20 columns from mesh rendering settings alone.

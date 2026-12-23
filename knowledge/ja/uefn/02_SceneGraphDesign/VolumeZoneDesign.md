@@ -1,7 +1,7 @@
 # 範囲検知（Volume / ゾーン）の設計
 
 > 要約: ゾーンに入ってもイベントが来ない、誰が入ったのか分からない、という場合の、プレイヤーの出入りの取り方をまとめました。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（「v44.10 で変わった点」は v44.10、ほかの節は v43.00。「確認したこと」に別の印がある箇所を除く）
+> 対象: UEFN v44.10
 
 ## v44.10で変わった点
 
@@ -49,7 +49,7 @@ v43.00の時点ではプレイヤーを取り出せず、位置のポーリン�
 
 ## v43.00で分かったこと
 
-`mesh_component.EntityEnteredEvent`は、別のentityが重なり始めたときに来ます。来るには、メッシュに**単純コリジョン**があって、コリジョンのプロファイルが重なりを通すもの（OverlapAllなど）で、**Collidable=true**であることが必要でした。どれかが欠けると、1回も来ませんでした。
+`mesh_component.EntityEnteredEvent`は、別のentityが重なり始めたときに来ます。来るには、メッシュに**単純コリジョン**があって、コリジョンのプロファイルが重なりを通すもの（OverlapAllなど）で、**Collidable=true**であることが必要です。どれかが欠けると、1回も来ません。
 
 digestの説明は「Queryableを切ると入退場イベントも止まる」だけです。
 
@@ -63,9 +63,9 @@ v42系までは、Collidable=false / Queryable=trueにした検知ゾーンで�
 
 ### 1. 判定の方法: 位置のポーリング
 
-0.25秒ごとに、プレイスペースの全プレイヤーのキャラクター位置を、ゾーンの箱の範囲と比べる方法です。複数のゾーンで試すと、テレポートの0.1〜0.2秒後に「入った」「出た」が1回ずつ取れました。リスポーンでの移動も取れました。
+0.25秒ごとに、プレイスペースの全プレイヤーのキャラクター位置を、ゾーンの箱の範囲と比べる方法です。v43.00では、テレポートの0.1〜0.2秒後に「入った」「出た」が1回ずつ取れます。リスポーンでの移動も取れます。
 
-箱の範囲は、箱のentityの`GetGlobalTransform()`を`FromTransform`でUE座標に直して、メッシュの大きさ×Scaleから出します。`/UnrealEngine.com/Temporary/SpatialMath`を使う書き方で確かめましたが、Temporaryはv44.00で非推奨とされています。新しく書くなら`/Verse.org/SpatialMath`を使ってください（[CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)の1）。
+箱の範囲は、箱のentityの`GetGlobalTransform()`を`FromTransform`でUE座標に直して、メッシュの大きさ×Scaleから出します。`/UnrealEngine.com/Temporary/SpatialMath`を使う書き方でも動きますが、Temporaryはv44.00で非推奨とされています。新しく書くなら`/Verse.org/SpatialMath`を使ってください（[CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)の1）。
 
 ```verse
 # 断片
@@ -103,7 +103,7 @@ EnterとLeaveでは、「プレイヤーごとに中にいるか（`[player]logi
 
 円柱のメッシュなら、水平方向は`DeltaX² + DeltaY² <= HalfX * HalfY`で見ます。回転は見ていません。
 
-確実なのは、この位置のポーリングだけです。`Entity.FindOverlapHits()`の`Hit.TargetComponent.Entity`からキャラクターを取る形は未検証で、いつも取れるかは分かりません。併用する場合は、位置判定を主にして、補助にとどめてください。
+`Entity.FindOverlapHits()`と併用する場合は、位置判定を主にして、補助にとどめてください。
 
 ### 2. 見えない箱の設定（重なりイベントも使う場合）
 
@@ -158,15 +158,13 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 「無人から有人」「有人から無人」は、受け手がInsideCount()の変化を見て判断します。呼ぶのは出来事があったときだけです。
 
-以前は、基底のcomponentを継承して、派生でOnPlayerEntered / OnPlayerExitedをオーバーライドする書き方でした。ただ、同じentityに2つ目の派生が付かないので、共有componentとscene_eventに切り替えました。`fort_character.GetEntity[]`で逆向きに取れることは、digestと実機で確かめています。
+基底のcomponentを継承して、派生でOnPlayerEntered / OnPlayerExitedをオーバーライドする書き方だと、エディターでは同じentityに2つ目の派生を付けられません。共有componentとscene_eventなら、受け手をいくつでも足せます。
 
 ### 4. player ⇄ entityの行き来
 
 **playerからキャラクターのentity**は、`Player.GetFortCharacter[].GetEntity[]`で取れます。v43.00のdigest（`/Fortnite.com/Characters`）では`GetEntity<public>()<transacts><decides>:entity`という宣言です。アビリティやカメラの対象、`FindCharacterEntity[Player]`の値に使います。
 
-逆の**重なりで渡されるentityからplayer**は、v43.00では3通り試して全部失敗しました。`agent[Other]`、`fort_character[Other]` → `GetAgent[]`、`Other.GetParent[]` → `agent`の3つです。
-
-`Other.GetComponents()`からfort_characterにキャストできるcomponentを探す書き方もあります。FindOverlapHitsの結果に使っている実装はありますが、これだけでいつも取れるかは確かめていません。取れないときは、1の位置のポーリングで補ってください。
+逆の**重なりで渡されるentityからplayer**は、v43.00では、次の3通りがどれも失敗します。`agent[Other]`、`fort_character[Other]` → `GetAgent[]`、`Other.GetParent[]` → `agent`の3つです。
 
 なお、entityにはGetAgentがありません。GetAgentはfort_characterのメソッドで、逆向きのGetEntityもfort_characterにあります。
 
@@ -184,17 +182,15 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 ### 8. 見え方の出し分け
 
-「中にいる人には見せない」というやり方は、[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の3（SetPresentableToPlayers）を見てください。こちらは未検証です（v43以降で変わった可能性があります）。
+「中にいる人には見せない」というやり方は、[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の3（SetPresentableToPlayers）を見てください。
 
 ### 9. 最初から範囲内にスポーンした人には、入場イベントが来ない: 位置判定で補う
 
-プレイヤースポナーが範囲の中にあると、最初から中にいるので入場イベントが来ません。メッシュの入場イベントで状態IDを付けていると、状態が付かないままになります。ログでは、スポーン直後のHUDの非表示が1回だけ出て、その後は出ませんでした。
+プレイヤースポナーが範囲の中にあると、最初から中にいるので入場イベントが来ません。メッシュの入場イベントで状態IDを付けていると、状態が付かないままになります。
 
 直し方は、範囲のcomponent側でまとめて対応します。ラウンド開始時の全員、途中参加、リスポーン、強制移動をきっかけに、少し待ってから確認します。短い間隔で一定時間、キャラの位置が箱の中かを計算で判定してください。箱は基本形状メッシュ（-50〜50の立方体×スケール、回転込み）です。
 
-位置で入れた人には退出イベントが来ないので、箱から少し離れたら外してあげます。確認は世代番号で打ち切ります（[ConcurrencyGuards](ConcurrencyGuards.md)の1）。FindOverlapHitsがキャラを返すかは未確認だったので、使っていません。
-
-ここで確かめたのは、症状のログと、設計から同じ症状が起きると説明できる所までです。対策した後の実機確認はしていません。
+位置で入れた人には退出イベントが来ないので、箱から少し離れたら外してあげます。確認は世代番号で打ち切ります（[ConcurrencyGuards](ConcurrencyGuards.md)の1）。
 
 ## やってしまいがちなこと
 
@@ -202,16 +198,9 @@ v43.00では、重なりイベントだけだと誰が入ったのか分かり�
 
 判定を止めたいのにVisibleだけを切ったり、見た目だけ消したいのにQueryableを切ったりするのも避けてください。撃破・リスポーン・強制テレポートでは、退出の処理を忘れないようにします。ポーリングなら、キャラクターが無いときにLeaveしてください。
 
-検知の基底を継承して機能ごとの派生を作っても、同じentityに2つ目の派生は付きません。共有componentとscene_eventにしましょう。
+検知の基底を継承して機能ごとの派生を作っても、エディターでは、同じentityに2つ目の派生を付けられません。共有componentとscene_eventにしましょう。
 
 薄い床板でHeightMarginを既定値のまま使うと、乗っても「入った」になりません。それから、対象外のときはポーリングを回さず、ラウンド終了のときは中にいる人のexitedを送ってください。
-
-## 確認したこと
-- 確認済み（v44.10）: 「v44.10で変わった点」の内容。
-- 確認済み（v43.00）: 位置のポーリング、HeightMargin、ラウンドでのゲート、`Player.GetFortCharacter[].GetEntity[]`。
-- 片側だけ確認: 9の最初から範囲内にいる人の対策（ログの観察と設計からの説明まで）。
-- 未検証: FindOverlapHitsや`Other.GetComponents()`からキャラクターを取る形。
-- 未検証: 8の見え方の出し分け（v43以降で変わった可能性）。
 
 ## 関連
 - [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)

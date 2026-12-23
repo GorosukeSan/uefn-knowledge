@@ -1,7 +1,7 @@
 # ability
 
 > 要約: シーングラフ上にあり、アビリティの高レベルな記述を表す抽象クラス（`has_icon` を継承）。使用開始・終了のイベント、有効なエフェクト、アイコンなどを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Abilities`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # occupancy_component.CanOccupy
 
 > 要約: 占有できる（有効で、まだ占有されていない）かを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -14,13 +14,13 @@ CanOccupy<public>(NewOccupant:entity)<decides><reads>:void = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `空のとき / X が占有中に X で / X が占有中に Y で` → `free=t sameAgain=t other=t`
+- v44.00: `空のとき / X が占有中に X で / X が占有中に Y で` → `free=t sameAgain=t other=t`
 
 ## 仕様
 - 実機: 空のとき、X が占有中に X で、X が占有中に Y で、どれも成功（`free=t sameAgain=t other=t`）。digest の説明と違って「占有済みでも成功」。
 
 ## 注意点
-- v44.00 の実機では、占有中でも Disable の後でも成功した（digest の説明「無効か占有済みなら失敗」と違う）。占有できるかは `Occupy[]` の成否で判断する（片側だけ確認（v44.00 実機））。
+- v44.00 の実機では、占有中でも Disable の後でも成功した（digest の説明「無効か占有済みなら失敗」と違う）。占有できるかは `Occupy[]` の成否で判断する（v44.00）。
 
 ## 例
 ```verse

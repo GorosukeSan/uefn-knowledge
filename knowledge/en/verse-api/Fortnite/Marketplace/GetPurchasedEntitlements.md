@@ -1,7 +1,7 @@
 # Marketplace.GetPurchasedEntitlements
 
 > Summary: DEPRECATED - Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - `@deprecated {Message := "Use `GetPurchasedEntitlements` from the /UnrealEngine.com/Marketplace module instead."}`: deprecated
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetPurchasedEntitlements of Fortnite and UnrealEngine with type entitlement` → `fn=0 ue=0`
+- v44.00: `GetPurchasedEntitlements of Fortnite and UnrealEngine with type entitlement` → `fn=0 ue=0`
 
 ## Notes
 - Deprecated: use the one with the same name in the `/UnrealEngine.com/Marketplace` module.

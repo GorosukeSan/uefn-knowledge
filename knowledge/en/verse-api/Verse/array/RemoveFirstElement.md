@@ -1,7 +1,7 @@
 # array.RemoveFirstElement
 
 > Summary: Makes an `array` by removing the element at the lowest index that equals `ElementToRemove` from `Input`. Fails if `Input` did not contain any instances of `ElementToRemove`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.RemoveFirstElement(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveFirstElement[20] / [99]` → `20=[10,30,20] 99=fail`
+- v44.00: `RemoveFirstElement[20] / [99]` → `20=[10,30,20] 99=fail`
 
 ## Specification
 - The effect is `<computes><decides>`.

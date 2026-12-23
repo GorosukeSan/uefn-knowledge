@@ -1,7 +1,7 @@
 # play_animation_instance.GetState
 
 > 要約: アニメーション再生の状態`play_animation_state`を返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

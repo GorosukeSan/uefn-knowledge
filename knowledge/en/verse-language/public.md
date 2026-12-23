@@ -1,7 +1,7 @@
 # public
 
 > Summary: `<public>` makes something usable from anywhere. Without a specifier it is internal. Making a class public does not make its members public.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

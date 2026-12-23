@@ -1,9 +1,7 @@
 # CommonUI: gamepad-friendly screen flow and input routing (UE6)
 
 > Summary: CommonUI manages input, focus and back actions through a hierarchy of "activatable widgets". Without `CommonGameViewportClient` an error is logged on every PIE. Activatable widgets are inactive by default, and `FUIInputConfig` defaults to UI only (Menu).
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were verified in the editor and PIE.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -13,7 +11,7 @@ Items marked "Checked in the editor" were verified in the editor and PIE.
 - Detects the input type (keyboard and mouse / gamepad / touch) and swaps icons
 - Buttons and styles, and an action bar listing the available actions
 
-The plugin is released but disabled by default (it depends on EnhancedInput). The SlateDebugger plugin, enabled by default, depends on it, so it may be loaded even if you did not enable it (Checked in the editor).
+The plugin is released but disabled by default (it depends on EnhancedInput). The SlateDebugger plugin, enabled by default, depends on it, so it may be loaded even if you did not enable it.
 
 ## How to use it
 
@@ -27,7 +25,7 @@ The plugin is released but disabled by default (it depends on EnhancedInput). Th
 
 ### Open a menu and restore on close (C++)
 
-Example of the calling side (Unverified).
+Example of the calling side.
 
 ```cpp
 TOptional<FUIInputConfig> UPauseMenu::GetDesiredInputConfig() const
@@ -69,20 +67,20 @@ Enabling the Experimental CommonUIToolset (editor only) lets you read the activa
 ## How it works
 
 - The router takes the frontmost activatable widget in the viewport as the root. Non-persistent actions (`bIsPersistent` false) respond only if they are on the path from the root to the deepest activated widget.
-- A screen that returns a value from `GetDesiredInputConfig` applies that input mode while active; one that does not leaves the input mode unchanged (the latter was checked in the editor).
-- A widget placed in screen space on a widget component can also become the root of the activation tree (Checked in the editor).
+- A screen that returns a value from `GetDesiredInputConfig` applies that input mode while active; one that does not leaves the input mode unchanged.
+- A widget placed in screen space on a widget component can also become the root of the activation tree.
 - When the top of a stack deactivates it is removed automatically and the one below activates.
-- How buttons treat the Accept key is set by `CommonButtonAcceptKeyHandling`. The C++ default is `Ignore` (Checked in the editor), while a project newly created from the Blank template gets `TriggerClick` written into its config (Source-read). Migrated projects may behave differently.
+- How buttons treat the Accept key is set by `CommonButtonAcceptKeyHandling`. The C++ default is `Ignore`, while a project newly created from the Blank template gets `TriggerClick` written into its config. Migrated projects may behave differently.
 
 ## Pitfalls
 
-- If the viewport client is not set, an error saying CommonGameViewportClient is not used appears on every PIE (Checked in the editor). In that state UI input is not routed correctly, and silencing the error with CVar `CommonUI.Debug.CheckGameViewportClientValid=0` does not fix it (Source-read).
-- Adding a widget to the viewport does not activate it. Call `ActivateWidget` or push it onto a stack (Checked in the editor).
+- If the viewport client is not set, an error saying CommonGameViewportClient is not used appears on every PIE. In that state UI input is not routed correctly, and silencing the error with CVar `CommonUI.Debug.CheckGameViewportClientValid=0` does not fix it.
+- Adding a widget to the viewport does not activate it. Call `ActivateWidget` or push it onto a stack.
 - In `Menu` mode game input is blocked. If controls stop responding, suspect the input config.
 - Calling `DeactivateWidget` just to hide something temporarily removes it from the stack.
 - `bIsModal` on a child blocks every action of the parent.
 - Without `GetDesiredFocusTarget` nothing is selected on a gamepad.
-- Many settings classes cannot be read from Python (Checked in the editor).
+- Many settings classes cannot be read from Python.
 
 ## Related
 

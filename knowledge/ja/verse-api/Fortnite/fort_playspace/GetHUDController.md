@@ -1,7 +1,7 @@
 # fort_playspace.GetHUDController
 
 > 要約: 現在の `fort_playspace` の `fort_hud_controller` を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Playspaces`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Playspaces`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@
 - 拡張関数: `fort_playspace` の値に対して `X.GetHUDController(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetPlayspace().GetHUDController()` → `no error`
+- v44.00: `GetPlayspace().GetHUDController()` → `no error`
 
 ## 例
 ```verse

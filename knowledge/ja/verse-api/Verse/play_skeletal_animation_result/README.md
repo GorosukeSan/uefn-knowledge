@@ -1,7 +1,7 @@
 # play_skeletal_animation_result
 
 > 要約: スケルタルアニメーション再生の結果を表す構造体。`Animation` と `Easeable` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

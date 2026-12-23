@@ -1,7 +1,7 @@
 # entity.RemoveTag
 
 > 要約: AddTag の tag_key で、その 1 個を外す。外せたら成功、無ければ失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,9 +16,8 @@ RemoveTag<override><native><final>(Key:tag_key)<transacts><decides>:void
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `K1 を 2 回 RemoveTag（K2 は残す）` → `first=ok again=fail stillContains=true`
-- 片側だけ確認（v44.00 実機）: `別の entity の tag_key を渡す（Y.RemoveTag[X の key]）境界入力と、その後の持ち主での RemoveTag` → `Y.RemoveTag(KX)=fail yHas=t xHas=t X.RemoveTag(KX)=ok Y.RemoveTag(KY)=ok` — 2方向目: K1 を 2 回 RemoveTag で first=ok again=fail
-- 確認済み（v44.00 実機、2 方向: RemoveTag の成否と、残りの tag の ContainsTag）
+- v44.00: `K1 を 2 回 RemoveTag（K2 は残す）` → `first=ok again=fail stillContains=true`
+- v44.00: `別の entity の tag_key を渡す（Y.RemoveTag[X の key]）境界入力と、その後の持ち主での RemoveTag` → `Y.RemoveTag(KX)=fail yHas=t xHas=t X.RemoveTag(KX)=ok Y.RemoveTag(KY)=ok` — 2方向目: K1 を 2 回 RemoveTag で first=ok again=fail
 
 ## 仕様
 - 消すのはキーが指す 1 件だけ。タグの型は見ないので、同じ型の別のタグ（別のキー）はそのまま残る（UEFN 実機の記録と合う）。

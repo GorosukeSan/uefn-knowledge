@@ -1,7 +1,7 @@
 # loot_weight_calculator
 
 > Summary: Calculates the selection weight of a `weighted_loot_entry`. Override `GetWeight` in a subclass to vary an entry's weight based on the `loot_context`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

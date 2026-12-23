@@ -1,7 +1,7 @@
 # sense_detection_state
 
 > 要約: 知覚イベントが持つ、検出ライフサイクルの段階を表す列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

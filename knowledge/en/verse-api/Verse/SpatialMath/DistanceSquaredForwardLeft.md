@@ -1,7 +1,7 @@
 # SpatialMath.DistanceSquaredForwardLeft
 
 > Summary: Returns the squared 2-D Euclidean distance between `V1` and `V2` by ignoring their difference in `Up`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -17,8 +17,8 @@ DistanceSquaredForwardLeft<public>(V1:vector3, V2:vector3)<reads><predicts>:floa
 - If the sum of squares exceeds the range of double, the result is Inf (when the component difference exceeds about 1e154). The difference between Infs is NaN.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `DistanceSquaredForwardLeft between the origin and (L=3,U=4,F=12)` → `153.000000`
-- Partially verified (v44.00, in the editor): `Two points with a large Up difference (horizontal difference 3,4)` → `25.000000`
+- v44.00: `DistanceSquaredForwardLeft between the origin and (L=3,U=4,F=12)` → `153.000000`
+- v44.00: `Two points with a large Up difference (horizontal difference 3,4)` → `25.000000`
 
 ## Notes
 - The `/UnrealEngine.com` version is [UnrealEngine/SpatialMath/DistanceSquaredXY](../../UnrealEngine/SpatialMath/DistanceSquaredXY.md).

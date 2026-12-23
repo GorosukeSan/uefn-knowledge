@@ -1,7 +1,7 @@
 # item_granter_device.SetItemGrantCountAtIndex
 
 > 要約: 指定した`ItemIndex`のアイテムについて、付与する個数を`Count`に設定する。*Cycle Behavior*が*Stop*なら`ItemIndex`は範囲内に収められ、*Wrap*なら剰余で折り返される。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,8 +19,8 @@ SetItemGrantCountAtIndex<public>(ItemIndex:int, Count:int):void = external {}
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetItemGrantCountAtIndex(0, 3) → Get、範囲外の 50 番にも` → `index0 0->3 index50 set3 -> 3`
-- 片側だけ確認（v44.00 実機）: `SetItemGrantCountAtIndex に 0 / -2 / 7 → Get、範囲外の 1000 番` → `set0=0 setMinus2=0 set7at2=7 at1000=7`
+- v44.00: `SetItemGrantCountAtIndex(0, 3) → Get、範囲外の 50 番にも` → `index0 0->3 index50 set3 -> 3`
+- v44.00: `SetItemGrantCountAtIndex に 0 / -2 / 7 → Get、範囲外の 1000 番` → `set0=0 setMinus2=0 set7at2=7 at1000=7`
 
 ## 注意点
 - `Count`は0より大きくする必要がある。

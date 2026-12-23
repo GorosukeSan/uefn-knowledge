@@ -1,7 +1,7 @@
 # Colors（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `Colors`。直下の関数は 13 個（`MakeColorAlpha`・`MakeColorFromHSV`・`MakeColorFromHex`・`MakeColorFromSRGB`・`MakeColorFromSRGBValues`・`MakeColorFromTemperature`・`MakeHSVFromColor`・`MakeSRGBFromColor`など）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Colors`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Colors`
 
 ## 関数
 | 関数 | digest の説明 |

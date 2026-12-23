@@ -1,7 +1,7 @@
 # 値と参照・可変性・コンテナ（配列 / map / option / タプル）の規則
 
 > 要約: 関数に渡した配列を書き換えたのに反映されない、取り出したstructを変えても元が変わらない。そんなときのページです。structや配列、map、タプルはコピー、classは参照の共有です。
-> 対象: UEFN v43.00 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v43.00
 
 ## よくある勘違い
 配列やmapを関数に渡して中で変更しても、呼び出し元には反映されません。取り出したstructやmapを書き換えても、元のコンテナは変わりません。逆に、同じclassのインスタンスを複数の場所に入れると、1か所の変更が全部に見えます。
@@ -88,7 +88,7 @@ varを読むには`<reads>`、`set`するには`<reads><writes>`（実質`<trans
 ### 5. map
 `set M[K] = V`は、無いキーなら追加、あるキーなら位置を変えずに更新します。`set M[K] += V`はキーが無いと失敗します。参照しただけではキーは追加されません。`set M[A][B] = 1`のような入れ子は、途中のキーが無いと全体が失敗します。
 
-v43.00の時点では、削除のAPIはありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [FailableIdioms](FailableIdioms.md)の4）。
+キーを1つ消すAPIは、v44.10のdigestにもありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [FailableIdioms](FailableIdioms.md)の4）。
 
 繰り返しは挿入した順です。キーと値が同じでも、順番が違うmapは`=`で一致しません。`ConcatenateMaps(A, B)`は、Bの値が優先されます。
 
@@ -145,12 +145,6 @@ queue_board<public> := class:
 
 ## やりがちな失敗
 配列やmapを引数で受け取って中で書き換えて、呼び出し元にも反映されると思ってしまう。structの配列の要素を取り出して書き換えて、配列が変わったと思ってしまう。`agent`型の値をそのまま`[player]`のmapのキーにして`set`してしまう。どれもよくある形です。
-
-## 確認したこと
-- 公式ドキュメント: このページ全体の規則。
-- 確認済み（v43.00）: `Last[]`と`Last[1]`の値、空の配列と`Last[3]`が失敗すること。
-- ビルドで確認（v43.00）: `generator(...)`に`Length`が無いこと（3506）と、モジュール直下の`array{ some_struct{...} }`が3512になること。
-- digestの宣言: `SortBy`、`Shuffle`、`Insert[]`、`Concatenate(Arrays:[][]t)`。
 
 ## 関連
 - [NameResolutionAndModules](NameResolutionAndModules.md)

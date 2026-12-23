@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.IsFiring
 
 > 要約: 撃っている最中なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Armory`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ IsFiring<native><public>()<decides><reads>:void
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `武器 entity の fort_trace_weapon_component で IsFiring と Set〜` → `no trace weapon component`
-- 片側だけ確認（v44.00 実機）: `IsFiring → BeginFire → 0.2 秒 → IsFiring → EndFire → IsFiring（持ち主なし、シーンの外 / 中）` → `offScene: firing0=0 afterBegin=0 afterEnd=0 inScene: firing0=0 afterBegin=0 afterEnd=0`（持ち主のいない武器では BeginFire しても IsFiring は成功しない）
+- v43.12: `武器 entity の fort_trace_weapon_component で IsFiring と Set〜` → `no trace weapon component`
+- v44.00: `IsFiring → BeginFire → 0.2 秒 → IsFiring → EndFire → IsFiring（持ち主なし、シーンの外 / 中）` → `offScene: firing0=0 afterBegin=0 afterEnd=0 inScene: firing0=0 afterBegin=0 afterEnd=0`（持ち主のいない武器では BeginFire しても IsFiring は成功しない）
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # Abilities（モジュール直下の関数・値）
 
 > 要約: `Abilities` モジュール。アビリティのターゲット検索に使う `self_ability_target_query` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

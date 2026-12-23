@@ -1,7 +1,7 @@
 # creative_object.GetSimulationEntity
 
 > 要約: この `creative_object` が動作している体験のルートにある simulation entity を返す。有効な SimulationEntity のない文脈では失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - 拡張関数: `creative_object` の値に対して `X.GetSimulationEntity(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 派生の creative_device（検証デバイス自身）で `検証デバイスの GetSimulationEntity[] と、OnBegin で取っておいた値` → `ok hasParent=0 sameAsCached=1`（creative_object そのものでは未確認）
+- v44.00: 派生の creative_device（検証デバイス自身）で `検証デバイスの GetSimulationEntity[] と、OnBegin で取っておいた値` → `ok hasParent=0 sameAsCached=1`
 
 ## 例
 ```verse

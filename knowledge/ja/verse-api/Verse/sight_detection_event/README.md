@@ -1,7 +1,7 @@
 # sight_detection_event
 
 > 要約: 視覚の知覚イベント（`sense_detection_event` を継承）。発生源・検出者・検出対象・検出状態・視覚データを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

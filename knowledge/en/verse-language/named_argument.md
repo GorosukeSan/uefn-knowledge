@@ -1,7 +1,7 @@
 # Named parameters (`?Name`)
 
 > Summary: Declare a parameter as `?Name:type` and callers pass it as `?Name := value`. A parameter with a default may be omitted. Only named parameters can have defaults.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -28,7 +28,7 @@ F(1, ?C := 10)
 - A named default can be changed by an override.
 
 ## Observed behaviour
-- Omitting, partly passing, reordering, and evaluation in call-site order behave the same in a UEFN live session (v44.10) (Verified).
+- Omitting, partly passing, reordering, and evaluation in call-site order behave the same in a UEFN live session (v44.10).
 
 ## Samples
 (type-checked, v44.10)

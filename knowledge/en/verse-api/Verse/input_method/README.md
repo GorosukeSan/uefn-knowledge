@@ -1,7 +1,7 @@
 # input_method
 
 > Summary: Represents the player's current preferred input method.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Input`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
 
 ## Declaration
 ```verse

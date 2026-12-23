@@ -1,7 +1,7 @@
 # ai_error
 
 > 要約: AI 関連のエラーを表すクラス。メッセージ `Message` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

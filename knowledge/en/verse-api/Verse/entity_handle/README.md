@@ -1,7 +1,7 @@
 # entity_handle
 
 > Summary: Refers to an entity without granting access to it.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -35,7 +35,7 @@ entity_handle<public> := class<computes><epic_internal>:
 | [GetEntity](GetEntity.md) | Returns the referenced entity. Fails if no value is set |
 
 ## Properties
-- Because it is a class of `<epic_internal>`, **it can be neither constructed nor inherited** (Verified (v43.12, in the editor): `entity_handle{}` and `class(entity_handle)` give error 3593, an illegal access to an epic_internal class constructor).
+- Because it is a class of `<epic_internal>`, **it can be neither constructed nor inherited** (v43.12, `entity_handle{}` and `class(entity_handle)` give error 3593, an illegal access to an epic_internal class constructor).
 - The class of `<computes>`. It cannot be compared (it is not `<unique>`). It cannot be used for equality checks or as a map key (error 3509).
 - Derivation: `component_handle(t)` → `mesh_part_handle`. `mesh_part_handle` can be passed as an argument of this type. Conversely, you can go back down with `mesh_part_handle[H]`.
 

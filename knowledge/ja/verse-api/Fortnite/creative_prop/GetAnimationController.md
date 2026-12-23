@@ -1,7 +1,7 @@
 # creative_prop.GetAnimationController
 
 > 要約: `Prop` をアニメーションさせる `animation_controller` を返す。アニメーションできるのは一部の `creative_prop` のみで、建物の壁・宝箱・ロットラマなどは対象外。取得できなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@
 - 拡張関数: `creative_prop` の値に対して `X.GetAnimationController(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `置いた木箱の prop の GetAnimationController[]` → `ok`
+- v44.00: `置いた木箱の prop の GetAnimationController[]` → `ok`
 <!-- CHK:BEGIN -->
 
 ## 注意点

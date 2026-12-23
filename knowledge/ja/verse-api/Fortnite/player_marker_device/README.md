@@ -1,7 +1,7 @@
 # player_marker_device
 
 > 要約: ミニマップ上に `agent` の位置を示し、マークした `agent` に表示する情報を設定するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -63,6 +63,3 @@ player_marker_device<public> := class<concrete><final>(creative_device_base):
 | [Attach](Attach.md) | Attaches a marker to `Agent`. |
 | [Detach](Detach.md) | Detaches a marker from `Agent`. |
 | [DetachFromAll](DetachFromAll.md) | Detaches markers from all marked `agent`s. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

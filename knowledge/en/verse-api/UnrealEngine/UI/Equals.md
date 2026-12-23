@@ -1,7 +1,7 @@
 # UI.Equals
 
 > Summary: Makes a `vector2i` that is component-wise equal to `V1` and `V2`. Fails if any component of `V1` does not equal the corresponding component of `V2`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -17,7 +17,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(1,2)=(1,2) / (1,2)=(2,1)` → `same=(X=1,Y=2) diff=fail`
+- v44.00: `(1,2)=(1,2) / (1,2)=(2,1)` → `same=(X=1,Y=2) diff=fail`
 
 ## Example
 ```verse

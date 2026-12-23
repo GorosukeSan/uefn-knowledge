@@ -1,7 +1,7 @@
 # Game.GetFortRoundManager
 
 > Summary: Returns the round manager from the simulation entity.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.GetFortRoundManager(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetFortRoundManager[] on the simulation entity and on a freshly created entity` → `fromSim=ok fromNew=fail`
+- v44.00: `GetFortRoundManager[] on the simulation entity and on a freshly created entity` → `fromSim=ok fromNew=fail`
 
 ## Example
 ```verse

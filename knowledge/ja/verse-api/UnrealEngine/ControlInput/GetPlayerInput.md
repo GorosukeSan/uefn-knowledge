@@ -1,7 +1,7 @@
 # ControlInput.GetPlayerInput
 
 > 要約: プレイヤーの入力関連のデータと設定にアクセスする。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/ControlInput`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/ControlInput`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@
 - `@deprecated`: 非推奨
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーで GetPlayerInput[]` → `ok`
+- v44.00: `プレイヤーで GetPlayerInput[]` → `ok`
 
 ## 注意点
 - 非推奨。代わりに `/Verse.org/Input` モジュールの `GetPlayerInput` を使う。

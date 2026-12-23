@@ -1,7 +1,7 @@
 # UE6 の Scene Graph（EntityFramework プラグイン）の全体像
 
 > 要約: UE6でScene Graphを触り始めたいけれど、どこから読めばいいか分からない人向けです。有効化の条件、モジュールの分かれ方、ページを読む順番をまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 Scene Graphは、「entity（入れ物）を木構造に組んで、component（機能）を付ける」仕組みです。UEFNの`/Verse.org/SceneGraph`と同じ名前の型が、UE6開発版ではエンジンの`EntityFramework`プラグインに入っています。
 

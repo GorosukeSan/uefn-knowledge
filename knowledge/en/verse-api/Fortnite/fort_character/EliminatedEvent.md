@@ -1,7 +1,7 @@
 # fort_character.EliminatedEvent
 
 > Summary: Signaled when this `fort_character` is eliminated from the match.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ EliminatedEvent<public>():listenable(elimination_result)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; EliminatedEvent and IsActive): `Subscribe to EliminatedEvent, Damage(10000) → IsActive after 0.5 s / 6 s` → `eliminated=self killer=some activeAfter=0 activeLater=1 sameChar=1`
+- v44.00: `Subscribe to EliminatedEvent, Damage(10000) → IsActive after 0.5 s / 6 s` → `eliminated=self killer=some activeAfter=0 activeLater=1 sameChar=1`
 <!-- CHK:BEGIN -->
 
 ## Example

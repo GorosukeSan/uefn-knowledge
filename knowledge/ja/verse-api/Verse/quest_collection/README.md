@@ -1,7 +1,7 @@
 # quest_collection
 
 > 要約: クエスト参加の唯一の情報源。スコープごとに1つのコレクションにクエストを置く。参加・離脱・完了のイベントと、クエスト・参加者の一覧を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse

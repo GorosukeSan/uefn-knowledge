@@ -1,7 +1,7 @@
 # touch_detector_component.OnEndSimulation
 
 > 要約: シミュレーション終了時に呼ばれる（衝突の監視をやめる）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ OnEndSimulation<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `購読中に detector を RemoveFromEntity → その後に箱を通す` → `afterRemove simulating=false meshes=1 events=[]`
+- v44.00: `購読中に detector を RemoveFromEntity → その後に箱を通す` → `afterRemove simulating=false meshes=1 events=[]`
 
 ## 例
 ```verse

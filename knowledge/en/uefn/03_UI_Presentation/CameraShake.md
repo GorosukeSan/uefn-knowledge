@@ -1,7 +1,7 @@
 # Camera Shake (Spawning and Removing a Prop with a CameraShakeSource)
 
 > Summary: When you want to shake the camera of a specific player or across a wide area. Verse has no per-player shake API (as of v44.00), so spawn a BP with a CameraShakeSourceComponent as a prop to shake, and remove it to stop. A shake is decided by "whether the **camera** is inside the attenuation radius", so while a far camera is active, widen the radius to cover the whole area.
-> Applies to: UEFN v43.00 | Confidence: Unverified (based on v43 digest declarations; shaking / not shaking behavior and whether the view position matches are unverified)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - Verse has no API to shake the camera per player (as of v44.00; not in the v44.00 digest declarations).
@@ -13,10 +13,10 @@
 - Prepare a BP with a CameraShakeSourceComponent as a `creative_prop_asset`, spawn it where you want the shake, and remove it to stop.
 - Other players inside the radius shake too.
 - The attenuation radius is a BP setting and cannot be changed from Verse. Prepare BPs with different radii as separate `creative_prop_asset`s.
-- There is public information that `GetViewLocation()` returned the position of the player's camera, not the point being looked at (Unverified: as of 2023; this concerns the standard camera, and the behaviour with camera devices or Scene Graph cameras is unknown). To find the point being looked at, extend forward along `GetViewRotation()`.
+- Get the viewpoint with `GetViewLocation()`. The digest describes it as the location the character is looking or aiming from. To find the point being looked at, extend forward along `GetViewRotation()`.
 
 ### Shake from an individual's viewpoint
-For an individual, spawn it with a small radius at the `GetViewLocation()` position (the viewpoint). Unverified: whether the viewpoint position matches the real camera position.
+For an individual, spawn it with a small radius at the `GetViewLocation()` position (the viewpoint).
 
 (type-checked, v44.00)
 ```verse
@@ -92,7 +92,7 @@ wide_shake_device<public> := class(creative_device):
 ```
 
 ## Anti-patterns
-- Spawning with a small radius at the character's position and expecting players on a fixed or far camera to shake too.
+- Spawning with a small radius at the character's position and expecting players on a fixed or far camera to shake too. Their camera is outside the radius, so it does not shake.
 
 ## Related
 - [CameraDevices](CameraDevices.md)

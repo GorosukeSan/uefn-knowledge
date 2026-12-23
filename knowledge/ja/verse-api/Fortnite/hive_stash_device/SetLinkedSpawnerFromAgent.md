@@ -1,7 +1,7 @@
 # hive_stash_device.SetLinkedSpawnerFromAgent
 
 > 要約: `Agent`が`guard_spawner_device`または`npc_spawner_device`から生まれていれば、そのスポナーにハイブスタッシュを紐づける。既存の紐づけは上書きされる。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,9 +15,6 @@ SetLinkedSpawnerFromAgent<public>(Agent:agent)<transacts><decides>:void = extern
 ## 性質（宣言から）
 - 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `Agent`が上記のスポナー由来でない場合、または排除済みの場合は失敗する。

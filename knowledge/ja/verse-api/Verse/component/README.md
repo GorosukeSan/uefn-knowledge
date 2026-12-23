@@ -1,7 +1,7 @@
 # component
 
 > 要約: SceneGraph でロジックとデータを書くための基底クラス。`Entity` と `TickEvents` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

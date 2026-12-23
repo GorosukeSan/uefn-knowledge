@@ -1,7 +1,7 @@
 # patchwork_device
 
 > 要約: すべての Patchwork デバイスの基底クラス。`creative_device_base` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/Patchwork`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/Patchwork`
 
 ## 宣言
 ```verse
@@ -19,6 +19,3 @@ patchwork_device<public> := class<concrete>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

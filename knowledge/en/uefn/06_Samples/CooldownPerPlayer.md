@@ -1,7 +1,7 @@
 # Give each player their own cooldown on a button
 
 > Summary: For rules like "one heal per player every 10 seconds", where only the person who pressed has to wait.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 With a single cooldown variable, everyone has to wait whenever one person uses the object. The wait has to be stored per player, and dropped when that player leaves.
@@ -156,8 +156,6 @@ basic_interactable_component has a CooldownPerAgent field. If you only need the 
 ## Anti-patterns
 - Expecting the message on screen: this sample only writes the remaining seconds to the log.
 - Using it for "once a day" limits. The time is seconds since the simulation started (GetSimulationElapsedTime), so it resets with the island.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)

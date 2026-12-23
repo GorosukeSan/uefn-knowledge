@@ -1,7 +1,7 @@
 # guard_spawner_device.Enable
 
 > Summary: Enables this device. Guards will start to spawn.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ Enable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Disable → Enable → Spawn → number of GetAgents` → `spawnAfterEnable agents=2`
+- v44.00: `Disable → Enable → Spawn → number of GetAgents` → `spawnAfterEnable agents=2`
 <!-- CHK:BEGIN -->
 
 ## Example

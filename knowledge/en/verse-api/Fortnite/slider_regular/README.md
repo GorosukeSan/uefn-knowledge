@@ -1,7 +1,7 @@
 # slider_regular
 
 > Summary: Slider with a text value. Displays a slider, its progress bar and value.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse

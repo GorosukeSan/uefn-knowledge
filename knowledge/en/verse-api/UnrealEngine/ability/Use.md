@@ -1,7 +1,7 @@
 # ability.Use
 
 > Summary: ability.Use
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse
@@ -14,8 +14,8 @@ Use<native_callable><final><public>(AbilityEffectParent:entity, AbilityContext:c
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Use x2 and check the effect entity's parent, ActiveEffects, the number of MakeAbility calls, and how the component is called` → `first: effect parentIsArg=true ctx=set second=some active=2 madeEffects=2 madeContexts=2 log=` (because the custom component was not attached)
-- Verified (v44.00, in the editor; Use return value and the call of OnBeginUse): `(c) RemoveFromEntity on the default AbilityComponent, then AddComponents: attached? → Use → 0.1 s → which calls arrived → Cancel → which calls arrived` → `removed getComp=same abilityComp=builtin comps=1 | use=sameEffect active=0 log=BeginUse | cancel=ok active=0 log=BeginUse,CanCancel,EndUse(ability_ended)`
+- v44.00: `Use x2 and check the effect entity's parent, ActiveEffects, the number of MakeAbility calls, and how the component is called` → `first: effect parentIsArg=true ctx=set second=some active=2 madeEffects=2 madeContexts=2 log=` (because the custom component was not attached)
+- v44.00: `(c) RemoveFromEntity on the default AbilityComponent, then AddComponents: attached? → Use → 0.1 s → which calls arrived → Cancel → which calls arrived` → `removed getComp=same abilityComp=builtin comps=1 | use=sameEffect active=0 log=BeginUse | cancel=ok active=0 log=BeginUse,CanCancel,EndUse(ability_ended)`
 
 ## Example
 ```verse

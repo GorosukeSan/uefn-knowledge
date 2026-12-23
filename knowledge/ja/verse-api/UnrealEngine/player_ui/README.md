@@ -1,7 +1,7 @@
 # player_ui
 
 > 要約: プレイヤーの UI に `widget` を追加・削除するための主なインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse

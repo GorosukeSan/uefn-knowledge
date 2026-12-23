@@ -1,7 +1,7 @@
 # play_animation_instance
 
 > 要約: `play_animation_controller.Play` から作られ、照会や操作ができるアニメーションのインスタンス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

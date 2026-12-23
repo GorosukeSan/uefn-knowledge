@@ -1,7 +1,7 @@
 # scout_spire_device.Reset
 
 > 要約: スパイアを初期状態へ戻す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

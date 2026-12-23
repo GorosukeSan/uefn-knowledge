@@ -1,7 +1,7 @@
 # conversation_device.Disable
 
 > Summary: Disables this device. A disabled conversation device will not listen for inputs and trigger conversations.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,9 +13,6 @@ Disable<override>():void = external {}
 ## Properties (from the declaration)
 - Overriding base functions
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

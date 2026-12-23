@@ -1,7 +1,7 @@
 # interactable_duration
 
 > 要約: 長押しの秒数（InteractDuration）と同時にインタラクトできる人数の上限（MaxSimultaneousInteractors）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -37,7 +37,7 @@ interactable_duration<native><public> := class<concrete>:
 | [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | Sets an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this compone |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `interactable_duration{} の既定値` → `default=(duration=0.000000,maxSimul=none)`
+- v44.00: `interactable_duration{} の既定値` → `default=(duration=0.000000,maxSimul=none)`
 
 ## 仕様
 - `interactable_duration{}` で作れる（`<concrete>` で全フィールドに既定がある）。既定は `InteractDuration` = 0.0、`MaxSimultaneousInteractors` = 未設定（UEFN 実機の記録）。

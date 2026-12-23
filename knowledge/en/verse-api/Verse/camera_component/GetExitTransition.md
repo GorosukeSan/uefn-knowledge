@@ -1,7 +1,7 @@
 # camera_component.GetExitTransition
 
 > Summary: Get transition to use when exiting this camera mode to transition to `DestinationCamera`. `GetExitTransition` of the outgoing `camera_component` will always take precedence over the `GetEnterTransition` of the incoming `camera_component`. Fails if this camera does not provide an exit transition, in which case the transition returned by `GetEnterTransition` of the incoming `camera_component` is used. The default implementation always fails, which is expected to be the most typical use case. Override this function to successfully return a `camera_transition` if you want to explicitly control how this camera transitions out to another.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -17,11 +17,11 @@ GetExitTransition<native_callable><public>(DestinationCamera:camera_component)<t
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior summary
-- The default implementation always fails (verified (v44.00, in the editor): perspective→orthographic, orthographic→perspective, physical→perspective, director→perspective, and itself).
+- The default implementation always fails (v44.00, perspective→orthographic, orthographic→perspective, physical→perspective, director→perspective, and itself).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default GetExitTransition of perspective / orthographic` → `persp->ortho=fail ortho->persp=fail`
-- Partially verified (v44.00, in the editor): `GetExitTransition to physical, director and itself` → `phys->persp=fail director->persp=fail persp->self=fail`
+- v44.00: `Default GetExitTransition of perspective / orthographic` → `persp->ortho=fail ortho->persp=fail`
+- v44.00: `GetExitTransition to physical, director and itself` → `phys->persp=fail director->persp=fail persp->self=fail`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # entity.FindDescendantEntities
 
 > 要約: 子孫から、指定した entity の型（とその派生）を列挙する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,9 +15,8 @@
 - 拡張関数: `entity` の値に対して `X.FindDescendantEntities(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `子・孫が probe_entity、もう 1 つの子が entity → probe_entity / entity で検索` → `probe=2 entity=4`
-- 片側だけ確認（v44.00 実機）: `子・孫・別の枝の孫が probe_entity の木で、FindDescendantEntities の件数を GetEntities の再帰で数えた件数と比べる` → `find probe=3 entity=5 / manual probe=3 entity=5` — 2方向目: probe=2 entity=4
-- 確認済み（v44.00 実機、2 方向: 予想した件数と、GetEntities の再帰で数えた件数）
+- v44.00: `子・孫が probe_entity、もう 1 つの子が entity → probe_entity / entity で検索` → `probe=2 entity=4`
+- v44.00: `子・孫・別の枝の孫が probe_entity の木で、FindDescendantEntities の件数を GetEntities の再帰で数えた件数と比べる` → `find probe=3 entity=5 / manual probe=3 entity=5` — 2方向目: probe=2 entity=4
 
 ## 仕様
 - 走査の最初に `InEntity` 自身を判定する。自分が型に合えば結果に入る（UEFN 実機の記録: 自分・子・孫の木で `entity` を探して自分を含む数になる）。

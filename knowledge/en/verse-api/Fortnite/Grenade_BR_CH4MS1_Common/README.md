@@ -1,7 +1,7 @@
 # Grenade_BR_CH4MS1_Common
 
 > Summary: Deprecated. Please use Grenade_OG_CH1S1_Common instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Items`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
 
 ## Declaration
 ```verse

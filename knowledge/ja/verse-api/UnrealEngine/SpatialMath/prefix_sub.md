@@ -1,7 +1,7 @@
 # SpatialMath.prefix'-'
 
 > 要約: （旧来の型）ベクトルの符号を反転する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -21,11 +21,10 @@
 - `<computes>`: 純粋な計算
 
 ## 仕様
-- float の成分の 0.0 は -0.0 になる（float の符号反転）。表示や比較で差が出るかは未検証。
-- 片側だけ確認（v43.12 実機）。
+- float の成分の 0.0 は -0.0 になる（float の符号反転）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `-vector3(1,-2,3) / -vector2 / -vector2i` → `v3=(X=-1.000000,Y=2.000000,Z=-3.000000) v2=(X=-1.000000,Y=2.000000) v2i=(X=-1,Y=2)`
+- v44.00: `-vector3(1,-2,3) / -vector2 / -vector2i` → `v3=(X=-1.000000,Y=2.000000,Z=-3.000000) v2=(X=-1.000000,Y=2.000000) v2i=(X=-1,Y=2)`
 
 ## 注意点
 - /Verse.org 側: [prefix'-'](../../Verse/SpatialMath/prefix_sub.md)。

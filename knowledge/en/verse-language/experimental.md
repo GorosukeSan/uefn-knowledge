@@ -1,7 +1,7 @@
 # @experimental
 
-> Summary: `@experimental` marks experimental APIs in the digests; you cannot apply it. Code using them type-checks, but the island may not be publishable.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Summary: `@experimental` marks experimental APIs in the digests; you cannot apply it. Code using them type-checks, but an island that uses them cannot be published.
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -10,11 +10,11 @@
 ```
 
 ## Where it can be used
-- Classes, structs, data, functions, enums and enumerators, interfaces, type aliases, attributes, modules (`Source-read`).
+- Classes, structs, data, functions, enums and enumerators, interfaces, type aliases, attributes, modules.
 
 ## Rules
 - Writing it yourself is V3593.
-- Code using an experimental API type-checks. Publishing may be blocked (`Unverified`: how far this applies in the current version).
+- Code using an experimental API type-checks. An island that uses experimental features cannot be published. In the v44.00 release notes, Scene Graph Input, `timer` and others are still experimental and unavailable to published islands.
 - Such APIs can be removed or renamed without notice and often change shape when released.
 - The marker changes between versions, so check the digest of the version you use.
 - Keep parts that depend on them separable ([publish compatibility](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)).

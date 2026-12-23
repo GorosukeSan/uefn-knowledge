@@ -1,7 +1,7 @@
 # button_device.SetInteractionText
 
 > 要約: プレイヤーがボタンに近づいて見たときに表示されるテキストを設定する。`Text` は64文字まで。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetInteractionText<public>(Text:message):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetInteractionText("Probe") → 空の message` → `no error`
+- v44.00: `SetInteractionText("Probe") → 空の message` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 注意点

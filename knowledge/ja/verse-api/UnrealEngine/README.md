@@ -1,8 +1,7 @@
 # UnrealEngine（`/UnrealEngine.com`）の API 目次
 
 > 要約: UnrealEngine（`/UnrealEngine.com`）の API 目次
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: 
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール:
 
 ### `/UnrealEngine.com/Progression`
 - [entitlement_quest_reward](entitlement_quest_reward/README.md)（class、関数 1）

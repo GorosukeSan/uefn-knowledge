@@ -1,7 +1,7 @@
 # Easing.Linear
 
 > Summary: Linear interpolation function. `Linear` animations move at a constant speed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse/Easing`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse/Easing`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Linear<native_callable><public>(Value:float)<reads><predicts>:float = external {
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Linear(0.25), (1.5), (-0.5)` → `0.250000 1.500000 -0.500000`
+- v44.00: `Linear(0.25), (1.5), (-0.5)` → `0.250000 1.500000 -0.500000`
 
 ## Example
 ```verse

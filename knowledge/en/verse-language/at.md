@@ -1,7 +1,7 @@
 # at
 
 > Summary: `at` writes the failable call `F[X]` as `F at X`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -14,10 +14,10 @@ F at 1          # same as F[1]
 - It is a failable call, so it must be in a failure context or a `<decides>` function.
 - A definition named `at` (`at := 1`) passes the type checker.
 - The parenthesis-call counterpart is [of](of.md).
-- Function calls were checked with the type checker (for arrays see Observed behaviour below). Ordinary code uses square brackets.
+- Ordinary code uses square brackets.
 
 ## Observed behaviour
-- `Build-verified` (v44.10): `A at 0` on an array builds in UEFN.
+- v44.10: `A at 0` on an array builds in UEFN.
 
 ## Samples
 (type-checked, v44.10)

@@ -1,7 +1,7 @@
 # MetaSound: build sounds as node graphs (Builder, MCP and Verse sound_component)
 
 > Summary: MetaSound builds audio as DSP graphs and is enabled by default in UE6. A one-shot keeps its voice unless OnFinished is wired, a second connection into an input pin silently replaces the first, and calling Enable on a Verse sound_component that is still enabled after Stop does not play it.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 | Kind | Role |
@@ -18,17 +18,17 @@ The graph runs block by block (100 Hz by default; the sample rate follows the de
 ### Sending values in
 A graph input's name is the parameter name. Send with AudioComponent's `Set Float Parameter`, `Set Parameters`, `Execute Trigger Parameter` and so on.
 
-- A parameter with a wrong name or type is silently dropped. `au.MetaSound.Parameter.EnableWarningOnIgnoredParameter 1` makes it warn (`Checked in the editor`).
+- A parameter with a wrong name or type is silently dropped. `au.MetaSound.Parameter.EnableWarningOnIgnoredParameter 1` makes it warn.
 - Constructor inputs are read once when the sound is created; changing them during playback does nothing.
 - Defaults for later plays can be overridden from ini or console (`au.MetaSound.AddDefaultOverride <asset> <input> <value>`). For the currently playing sound only, use `au.MetaSound.SetInputParameter`.
 
-### Common setups (unverified)
+### Common setups
 - **Random one-shot**: `OnPlay` to `Random (Float)` to the Wave Player's `Pitch Shift`; Wave Player `On Finished` to `OnFinished`.
 - **Synth beep**: multiply `Sine` by `AD Envelope` to the output; `On Done` to `OnFinished`.
 - **Muffle by distance**: run `Distance` from the `UE.Attenuation` interface through `Map Range` into a low-pass cutoff.
 - **Follow tempo**: `BPM To Seconds` into `Trigger Repeat`'s `Period`. To start on a bar, use Quartz `PlayQuantized` (in UE6 on `AudioMixerBlueprintLibrary`; `unreal.AudioMixerLibrary` in Python).
 
-### Building from Python (Checked in the editor)
+### Building from Python
 ```python
 import unreal
 
@@ -53,7 +53,7 @@ unreal.EditorAssetLibrary.save_loaded_asset(asset)
 ```
 
 ### Building with AI tools (MCP)
-`MetaSoundToolset` (Experimental, editor only, disabled by default) searches node classes, creates and edits graphs and writes assets (`Checked in the editor`).
+`MetaSoundToolset` (Experimental, editor only, disabled by default) searches node classes, creates and edits graphs and writes assets.
 - Do not guess pin names; read them with `DescribeNodeClass`.
 - A batched `Connect` validates everything first; one wrong name applies nothing.
 - **`BuildToAsset` on a builder attached to an open asset creates a duplicate.** To modify it, use `CommitBuilderToAsset`.
@@ -62,7 +62,7 @@ unreal.EditorAssetLibrary.save_loaded_asset(asset)
 ### Verse sound_component
 Picking a sound and a preset source in the editor creates a MetaSound preset and attaches it as a class derived from `sound_component`. From Verse, call `Play()`, `Stop()`, `Enable()` and `Disable()`.
 
-Behaviour read from the source (`Source-read`):
+In the source it behaves as follows.
 
 | Operation | Behaviour |
 |---|---|
@@ -75,13 +75,13 @@ So to replay a sound you `Stop()`ped while it stayed enabled, use `Play()`. With
 
 ## Pitfalls
 - A one-shot without `OnFinished` wired keeps its voice. Leaving OneShot on a loop leaks when there is no AudioComponent.
-- **An input pin takes one connection.** A second one gives no error and replaces the first (`Checked in the editor`). Merge several triggers with `Trigger Any` and the like.
+- **An input pin takes one connection.** A second one gives no error and replaces the first. Merge several triggers with `Trigger Any` and the like.
 - A cycle can be connected but fails at build time. Break it with Delayed Get.
 - Time and float cannot be connected directly (a conversion node is needed).
 - MCP `Connect` checks direction only by type, so a reversed connection may pass.
 - `Trigger Repeat` with `Num Repeats` 0 repeats forever.
 - The Print Log node is not stripped in Shipping.
-- With the AudioComponent volume at 0 the graph did not run (`Checked in the editor`). To test silently, use `au.MuteAudio 1`.
+- With the AudioComponent volume at 0 the graph did not run. To test silently, use `au.MuteAudio 1`.
 
 For performance, Wave Player decoding is the expensive part, so stop sounds that cannot be heard. Unconnected nodes still execute, so delete them. `UMetasoundGeneratorHandle` can measure CPU.
 

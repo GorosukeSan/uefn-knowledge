@@ -1,7 +1,7 @@
 # A state machine built from an entity tree (sequence → node → transition → condition) and start signals
 
 > Summary: A state machine that expresses the flow of a game as an entity hierarchy. On entering a node it SendDowns "activate" to everything beneath it, on leaving it SendDowns "deactivate", and the features beneath run only in between. Conditions notify with SendUp when they change, with no polling. Adding a mode or changing the flow needs no Verse change.
-> Applies to: UEFN v43.00 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - You want to switch features (spawners, countdown, HUD, input) on and off per phase of the game, but if each feature knows the phase, they become coupled.

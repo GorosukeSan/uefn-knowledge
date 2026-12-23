@@ -1,7 +1,7 @@
 # fort_playspace
 
 > 要約: オブジェクト・スタイル・ゲームルール・ビジュアルなどをスコープする入れ子のコンテナ。体験内のすべてのオブジェクトとプレイヤーが属する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Playspaces`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Playspaces`
 
 ## 宣言
 ```verse

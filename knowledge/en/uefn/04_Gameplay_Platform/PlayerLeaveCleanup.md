@@ -1,12 +1,11 @@
 # Cleanup when a player leaves or drops out midway
 
 > Summary: Which layer's state to clean up, and in what order, on leave, disconnect or forced movement. Use it when writing features that keep a participant list (zone features, UI, sequences).
-> Applies to: UEFN v43.00 | Confidence: Partially verified
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - If the participant list lives in several layers (for example parent zone, child feature, sequence, individual action), removing the player from only one layer leaves the leaver in the others.
 - If the parent removes the participant first, the child cannot handle "who left" (the mid-leave reward is not given, or when the last player leaves it finishes early as Aborted).
-- A bug where "only the receiving side of a leave event exists and nothing ever sends it" actually happened.
 - Touching a weak_map (save data, etc.) keyed by a player who has left causes a runtime error.
 
 ## Solution
@@ -119,14 +118,13 @@ team_challenge_component<public> := class<final_super>(component):
 - Hold per-player subscriptions (Eliminated, etc.) in a `[player]cancelable` map and call release (such as releasing stasis) and Cancel as a pair.
 - Device state for the leaver (stasis, camera AddTo, HUD hiding, input mapping) is "removed by the feature that applied it". Forgetting to remove it does not affect the next participant, but remains for the same player across rounds.
 
-### 6. Send the leave notification "before moving the team" (Partially verified (v43.12, live-session log))
+### 6. Send the leave notification "before moving the team"
 - When leaving zone A, if you stop the camera or the song "after" moving the player to the default team, the player is already outside the device's "send only to the sender's team" target, and it does not stop. Send the leave notification first, then move.
 - Re-applying the mixer also needed the order of applying the entering side 0.2 seconds after the leaving side (→ [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md), item 4).
-- If the stopping logic is missing from the leave notification, a symptom can appear where the client log keeps showing "rejected an update to a sequence that cannot be observed" every frame after the sequence ends (Unverified: a candidate cause.).
 
-### 7. Do not leave abnormally dropped players alone (Partially verified (v43.12, live session, reproduced by movement alone))
-- A player who dropped out of a zone during a sequence or a feature cannot be defeated because damage does not apply in that area. Their participant state remains, and enemy NPCs chase them and get stuck (many warnings in the log).
-- For verification, it worked well to reproduce the abnormal drop with "movement only", without tools. Fix: add logic to return them to the start point of that zone within 1 second; on re-verification the warnings dropped to 0.
+### 7. Do not leave abnormally dropped players alone
+- A player who dropped out of a zone during a sequence or a feature can keep their participant state with no defeat notification. Add logic to return them to the start point of that zone within 1 second.
+- To verify it, reproduce the abnormal drop with "movement only".
 
 ## Anti-patterns
 - Firing your own leave notification every round and treating it as a real leave to judge time spent and mid-leave rewards.

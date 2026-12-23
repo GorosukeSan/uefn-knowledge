@@ -1,7 +1,7 @@
 # switch_device.SetTurnOnInteractionText
 
 > 要約: オンにするときの操作の文を変える。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetTurnOnInteractionText<public>(Text:message):void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetTurnOnInteractionText(文)` → `no error`
+- v44.00: `SetTurnOnInteractionText(文)` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

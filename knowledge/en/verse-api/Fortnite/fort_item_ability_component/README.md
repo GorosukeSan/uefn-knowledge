@@ -1,7 +1,7 @@
 # fort_item_ability_component
 
 > Summary: fort_item_ability_component
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse
@@ -39,8 +39,8 @@ fort_item_ability_component<native><public> := class<final><final_super>(compone
 | [AddItemEquippedAbility](AddItemEquippedAbility.md) |  |
 
 ## Behavior summary
-- When added to a held item, `Equipped` is false → true after Equip → false after Unequip (verified (v44.00, in the editor): in both directions, Equip / Unequip).
+- When added to a held item, `Equipped` is false → true after Equip → false after Unequip (v44.00).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Whether held_item_template / pistol_template / assault rifle have fort_item_ability_component, and the default counts` → `held/pistol/AR: none none none`
-- Partially verified (v44.00, in the editor): `Add fort_item_ability_component to a held item and see whether Equipped changes with Equip / Unequip` → `addedComp equippedFlag before=f afterEquip=t afterUnequip=f`
+- v44.00: `Whether held_item_template / pistol_template / assault rifle have fort_item_ability_component, and the default counts` → `held/pistol/AR: none none none`
+- v44.00: `Add fort_item_ability_component to a held item and see whether Equipped changes with Equip / Unequip` → `addedComp equippedFlag before=f afterEquip=t afterUnequip=f`

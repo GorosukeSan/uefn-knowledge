@@ -1,7 +1,7 @@
 # not
 
 > Summary: `not` is a prefix operator that succeeds when the failable expression inside fails, and fails when it succeeds. Changes and bindings made inside do not survive.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -29,7 +29,7 @@ not Items[0]
 - If you need the inner value afterwards, use `if ... else` instead of `not`.
 
 ## Observed behaviour
-- The non-surviving `set` inside `not`, and a `set` after a successful `not not`, behave the same in a UEFN live session (v44.10) (Verified).
+- The non-surviving `set` inside `not`, and a `set` after a successful `not not`, behave the same in a UEFN live session (v44.10).
 
 ## Samples
 (type-checked, v44.10)

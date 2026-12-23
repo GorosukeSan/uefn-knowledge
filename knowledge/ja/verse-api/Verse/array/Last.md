@@ -1,7 +1,7 @@
 # array.Last
 
 > 要約: 最後の要素（OffsetFromLast を渡すと後ろから数えた位置）を返す。空・範囲外なら失敗。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -25,7 +25,7 @@
 - 拡張関数: `array` の値に対して `X.Last(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Last[] / Last[1] / Last[4] / 空配列の Last[]` → `last=20 off1=30 off4=fail empty=fail`
+- v44.00: `Last[] / Last[1] / Last[4] / 空配列の Last[]` → `last=20 off1=30 off4=fail empty=fail`
 
 ## 例
 ```verse

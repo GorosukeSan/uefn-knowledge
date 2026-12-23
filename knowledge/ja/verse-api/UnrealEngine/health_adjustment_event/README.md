@@ -1,7 +1,7 @@
 # health_adjustment_event
 
 > 要約: 体力調整を表す抽象の `scene_event`。送信側が作って `entity.SendUp` で届け、受信側が処理する。`Context`・`Entries`・`Modifiers`・`Result` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse

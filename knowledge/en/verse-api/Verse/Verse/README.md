@@ -1,7 +1,7 @@
 # Verse (module-level functions and values)
 
 > Summary: Verse (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Values
 | Name | Declaration | Description (digest) |
@@ -62,7 +62,6 @@
 | [Print](Print.md) | Writes `Message` to a dedicated `Print` log while displaying it in `Color` on the client screen for `Duration` seconds. |
 
 ## Specification
-- Page status: Verified ✅ 18, Partially verified 🔸 26, digest only 📝 1, `epic_internal` 🔒 3 (table of contents as of 2026-12-11).
 
 ## Trends in effect specifiers (digest declarations, 59 items)
 

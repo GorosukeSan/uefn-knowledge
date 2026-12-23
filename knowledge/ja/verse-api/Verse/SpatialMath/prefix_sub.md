@@ -1,7 +1,7 @@
 # SpatialMath.prefix'-'
 
 > 要約: Makes a `vector3` by inverting the signs of `Operand`.
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -30,8 +30,8 @@
 | `/` | vector3 | vector3 | 成分ごとの商 | `<computes>` |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `-(1,2,3) と -(0,0,0)` → `neg=(L=-1.000000,U=-2.000000,F=-3.000000) negZero=(L=0.000000,U=0.000000,F=0.000000)`
-- 確認済み（v44.00 実機、式 D - 2(D・N)N などの手計算との一致）: `ReflectVector を D - 2(D・N)N と比べる。単位回転の角度とベクトル、-V と 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
+- v44.00: `-(1,2,3) と -(0,0,0)` → `neg=(L=-1.000000,U=-2.000000,F=-3.000000) negZero=(L=0.000000,U=0.000000,F=0.000000)`
+- v44.00: `ReflectVector を D - 2(D・N)N と比べる。単位回転の角度とベクトル、-V と 0 - V` → `reflect=1 identity vector=1 angle=1 neg=1`
 
 ## 注意点
 - 向きを反対にするだけで、長さは変わらない。

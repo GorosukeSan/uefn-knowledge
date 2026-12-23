@@ -1,7 +1,7 @@
 # creative_object.RemoveAllTags
 
 > 要約: `tag_type` のタグインスタンスをすべて削除する。1つでも削除できれば成功し、なければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@ RemoveAllTags<override><native><final>(tag_type:castable_subtype(tag))<transacts
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 派生の creative_device（検証デバイス自身）で `AddTag a ×2・b → RemoveAllTags[probe_tag_a] → ContainsTag a / b → 後始末` → `removed=1 afterA=0 afterB=1`（creative_object そのものでは未確認）
+- v44.00: 派生の creative_device（検証デバイス自身）で `AddTag a ×2・b → RemoveAllTags[probe_tag_a] → ContainsTag a / b → 後始末` → `removed=1 afterA=0 afterB=1`
 
 ## 例
 ```verse

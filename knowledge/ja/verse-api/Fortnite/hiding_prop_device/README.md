@@ -1,7 +1,7 @@
 # hiding_prop_device
 
 > 要約: プレイヤーに隠れ場所を与えたり、Hidden Travel の開始用の特別な手段にしたりできるデバイス。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -108,6 +108,3 @@ hiding_prop_device<public> := class<concrete><final>(creative_device_base, enabl
 | [EjectHiddenPlayer](EjectHiddenPlayer.md) | Eject a specific player from this hiding prop. |
 | [EjectAllHiddenPlayers](EjectAllHiddenPlayers.md) | Eject all players hiding in this hiding prop. Returns an array of all players that were ejected. |
 | [HideNearbyPlayers](HideNearbyPlayers.md) | Hides all players within the provided meters of a hiding prop. Returns an array of all players that were hidden. This ev |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

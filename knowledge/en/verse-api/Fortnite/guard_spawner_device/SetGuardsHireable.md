@@ -1,7 +1,7 @@
 # guard_spawner_device.SetGuardsHireable
 
 > Summary: Allows guards to be hired.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetGuardsHireable<public>():void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetGuardsHireable → CanBeHired` → `canBeHired false->false`
+- v44.00: `SetGuardsHireable → CanBeHired` → `canBeHired false->false`
 <!-- CHK:BEGIN -->
 
 ## Notes

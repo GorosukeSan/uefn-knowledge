@@ -1,7 +1,7 @@
 # earth_sprite_device
 
 > 要約: 武器を渡すと、ランダムなレジェンダリー武器またはカスタムのアイテムリストと交換できるスプライトを作るデバイス。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -61,6 +61,3 @@ earth_sprite_device<public> := class<concrete><final>(creative_device_base, enab
 | [Show](Show.md) | Makes the Earth Sprite visible. |
 | [EnableTradingForPlayer](EnableTradingForPlayer.md) | Allows a `agent` to trade, and will reset the `agent`'s trade count for this Sprite. |
 | [DisableTradingForPlayer](DisableTradingForPlayer.md) | Prevents the `agent` from trading. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # npc_sidekick_component.PlayReaction
 
 > 要約: サイドキックに`Reaction`の再生を要求する。再生できない場合は失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

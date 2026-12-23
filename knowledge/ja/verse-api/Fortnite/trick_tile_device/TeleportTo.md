@@ -1,7 +1,7 @@
 # trick_tile_device.TeleportTo
 
 > 要約: `trick_tile_device` を、指定した `Position` と `Rotation` へテレポートする。テレポートするのはトリガーだけで、対象の建築物は変わらない。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -20,9 +20,6 @@ TeleportTo<override>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transfo
 - 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 - 基底の関数の上書き
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 例
 ```verse

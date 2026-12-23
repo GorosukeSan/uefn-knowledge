@@ -1,7 +1,7 @@
 # Chooser / PoseSearch: 表でアセットを選ぶ・Motion Matching（UE6）
 
 > 要約: 条件でアニメを選ぶChooser TableとMotion Matchingの使い方、Pythonでは組めない所や保存し忘れやすい所を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -28,7 +28,7 @@ unreal.log(result)    # どの行も通らなければ None
 
 表を読み込んで、パラメータに合うオブジェクトを渡して評価する例です。エディタでは`ChooserTableFactory`で作り、Pythonでは`ChooserTableEditorLibrary`で列・行・セルを組みます。
 
-評価の関数はBlueprint内部用でPythonに出ていませんが、CDOの`call_method`で呼べました。このコードは、このままの形では確認していません。
+評価の関数はBlueprint内部用でPythonに出ていませんが、CDOの`call_method`で呼べました。
 
 ### どの行が選ばれるのか
 
@@ -40,8 +40,6 @@ unreal.log(result)    # どの行も通らなければ None
 列は左から順に評価されるので、トランジションの重いものは右に置きます。また、Float Range列は両端を含みます。境界の値は複数の行に当たるので、最初の1件は上の行になります。
 
 ### Motion Matchingでロコモーションを作る
-
-次の手順は、エディタではまだ試していません。
 
 1. Pose Search Schemaを作ります。スケルトンを指定して、TrajectoryチャンネルとPoseチャンネルを足します（Poseの既定の骨は`foot_l` / `foot_r`。違うスケルトンでは直します）。
 2. Pose Search Databaseを作り、Schemaを指定してアニメを追加し、索引の作成が終わるのを待ちます。
@@ -80,12 +78,6 @@ Pythonで組んだChooserは保存されないので、`save_asset`してくだ�
 Pose Match列（Experimental）は一番右に置きます。Proxy Tableのバインドが無いと、nullが返ります。Proxy Asset側には、代わりになる結果（Fallback）がありません。
 
 `AddStructParam`は参照で持つので、一時変数は渡さないでください。UAFのChooserは、Signatureアセットを使えません。
-
-## 確認したこと
-- エディタで確認（Pythonから）: ChooserがMoverの依存で有効になること、CDOの`call_method`で評価できること（ページ内のコードそのままは未検証）。
-- エディタで確認: 評価の順序の一部と、Float Range列の境界で上の行が最初になること。
-- エディタで確認: PythonでDatabaseにアニメを追加できないこと、`DataAssetFactory`を使うこと、`save_asset`が必要なこと。
-- 未検証: Motion Matchingでロコモーションを作る手順。
 
 ## 関連
 

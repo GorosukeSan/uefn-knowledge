@@ -1,7 +1,7 @@
 # item_component.Unequip
 
 > Summary: Attempts to unequip this item. Fails if not in an inventory, not currently equipped or if unequip_item_query_event contains any errors after querying.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
 ```verse
@@ -17,12 +17,12 @@ Unequip<final><native><public>()<transacts>:result(false, []unequip_item_error)
 - `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
 
 ## Behavior summary
-- Unequip when not equipped also succeeds (no error). This does not match the digest's "fails if not equipped" (verified (v44.00, in the editor): the second also succeeds).
+- Unequip when not equipped also succeeds (no error). This does not match the digest's "fails if not equipped" (v44.00, the second also succeeds).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Equip → Unequip ×2` → `unequip=ok again=ok isEquipped=false`
-- Partially verified (v44.00, in the editor): `Events of Unequip when not equipped, and Unequip after equipping` → `notEquipped=ok equipped=ok isEquipped=f events: add=1 remove=0 equip=1 unequip=1 changeInv=1(none->Inv) changeEq=2(f)`
-- Partially verified (v44.00, in the editor): `Unequip on an item outside an inventory (number of errors)` → `outsideInventory=error(1)`
+- v44.00: `Equip → Unequip ×2` → `unequip=ok again=ok isEquipped=false`
+- v44.00: `Events of Unequip when not equipped, and Unequip after equipping` → `notEquipped=ok equipped=ok isEquipped=f events: add=1 remove=0 equip=1 unequip=1 changeInv=1(none->Inv) changeEq=2(f)`
+- v44.00: `Unequip on an item outside an inventory (number of errors)` → `outsideInventory=error(1)`
 
 ## Example
 ```verse

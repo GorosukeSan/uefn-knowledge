@@ -1,7 +1,7 @@
 # array.RemoveElement
 
 > Summary: Makes an `array` by removing the element at `IndexToRemove` from `Input`. Succeeds if `0 <= IndexToRemove <= Input.Length-1`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@
 - Extension function: call `X.RemoveElement(...)` on a value of `array`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `RemoveElement[1] / RemoveElement[4]` → `i1=[10,30,20] i4=fail`
+- v44.00: `RemoveElement[1] / RemoveElement[4]` → `i1=[10,30,20] i4=fail`
 
 ## Example
 ```verse

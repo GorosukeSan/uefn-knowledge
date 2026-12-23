@@ -1,7 +1,7 @@
 # then / else
 
 > Summary: `then` / `else` write the success and failure branches of [if](if.md). `then:` is used with the multi-line `if:` form. An `if` that yields a value needs `else`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

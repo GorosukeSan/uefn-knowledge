@@ -1,7 +1,7 @@
 # Verse.Quotient
 
 > Summary: Returns the quotient `X/Y` as defined by Euclidean division, i.e.: * `Quotient[X/Y] = Floor[X/Y]` when `Y > 0` * `Quotient[X/Y] = Ceil[X/Y]` when `Y < 0` * `Quotient[X/Y] * Y + Mod[X,Y] = X` Fails if `Y = 0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ Quotient<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Quotient[7,2], [-7,2], [1,0]` → `3 -4 div0=fail`
+- v44.00: `Quotient[7,2], [-7,2], [1,0]` → `3 -4 div0=fail`
 
 ## Specification
 - `Quotient[X, Y] * Y + Mod[X, Y] = X` always holds.

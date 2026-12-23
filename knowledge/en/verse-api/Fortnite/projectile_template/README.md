@@ -1,7 +1,7 @@
 # projectile_template
 
 > Summary: Base entity for a spawnable projectile.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse

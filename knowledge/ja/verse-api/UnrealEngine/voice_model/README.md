@@ -1,7 +1,7 @@
 # voice_model
 
 > 要約: ペルソナがテキストを音声に変換するときの声を表す抽象基底クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Conversations`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 宣言
 ```verse

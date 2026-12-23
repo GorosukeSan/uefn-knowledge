@@ -1,7 +1,7 @@
 # Switch cleanly between waiting, playing and result
 
 > Summary: A state-switching shape for when the game flow grows and the "which state are we in" flags get tangled.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 With several logic flags such as "started" and "finished", impossible combinations like both being true can occur, and a button can restart a game that is already running.
@@ -175,8 +175,6 @@ The state's work races against the reset button. If the button wins, the running
 ## Anti-patterns
 - Putting cleanup after code that race may cancel; it will not run. Restore UI or input with [defer](../../verse-language/defer.md).
 - Using spawn inside a state for work that should stop with the state. Keep it inside race or sync.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 - [case](../../verse-language/case.md)

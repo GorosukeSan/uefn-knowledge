@@ -1,7 +1,7 @@
 # fort_character.TeleportTo
 
 > Summary: Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the `Position` specified is e.g. outside of the playspace or specifies a place where the character cannot fit.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -21,9 +21,9 @@ TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.o
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `With the Verse.org version, 3m forward → read the position → move back` → `teleport=ok movedF=300.000000 back=ok`
+- v44.00: `With the Verse.org version, 3m forward → read the position → move back` → `teleport=ok movedF=300.000000 back=ok`
 <!-- CHK:BEGIN -->
-- Verified (v44.00, in the editor; return value and the character entity's position rising by 2000cm): `TeleportTo 20 m up and let it fall` → success, the entity rose 2000cm, fell and returned to its original height
+- v44.00: `TeleportTo 20 m up and let it fall` → success, the entity rose 2000cm, fell and returned to its original height
 
 ## Example
 ```verse

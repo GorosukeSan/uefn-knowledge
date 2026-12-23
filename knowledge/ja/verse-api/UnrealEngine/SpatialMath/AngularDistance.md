@@ -1,7 +1,7 @@
 # SpatialMath.AngularDistance
 
 > 要約: （旧来の型）2 つの回転の間の角度（ラジアン）を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -15,10 +15,10 @@ AngularDistance<native><public>(Rotation1:(/UnrealEngine.com/Temporary/SpatialMa
 
 ## 仕様
 - 単位はラジアン。度にするには `RadiansToDegrees` を通す。
-- 片側だけ確認（v43.12 実機記録）: Yaw 30 と Yaw 90 → 60 度、Identity と Pitch 90 → 90 度、同じ回転 → 0。
+- v43.12: Yaw 30 と Yaw 90 → 60 度、Identity と Pitch 90 → 90 度、同じ回転 → 0。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Yaw30 と Yaw90 / Yaw0 と Pitch90 / 同じ回転の AngularDistance（度に直す）` → `y30-y90=60.000000 id-p90=90.000000 same=0.000000`
+- v44.00: `Yaw30 と Yaw90 / Yaw0 と Pitch90 / 同じ回転の AngularDistance（度に直す）` → `y30-y90=60.000000 id-p90=90.000000 same=0.000000`
 
 ## 注意点
 - `/Verse.org/SpatialMath` 版は名前が違う: [AngularDistanceRadians](../../Verse/SpatialMath/AngularDistanceRadians.md) / [AngularDistanceDegrees](../../Verse/SpatialMath/AngularDistanceDegrees.md)。

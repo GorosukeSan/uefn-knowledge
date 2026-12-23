@@ -1,7 +1,7 @@
 # quest_reward.CanGrant
 
 > 要約: この報酬を付与できるかどうかを返す。既定では成功し、拒否はエラーの戻り値で表す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ CanGrant<native><native_callable><public>()<reads>:result(void, []quest_reward_e
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Veto にして Grant` → `veto=error(1) calls=0`
+- v44.00: `Veto にして Grant` → `veto=error(1) calls=0`
 
 ## 例
 ```verse

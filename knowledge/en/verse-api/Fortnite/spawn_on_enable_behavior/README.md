@@ -1,7 +1,7 @@
 # spawn_on_enable_behavior
 
 > Summary: Enum for determining if a spawner should spawn when it becomes enabled
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

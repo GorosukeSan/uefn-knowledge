@@ -1,7 +1,7 @@
 # fort_hud_controller.HideElements
 
 > Summary: Hides a set of HUD elements for every player. Note: This can be overridden by rules set by 'ForPlayer' functions since player specific rules are prioritized over general rules.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ HideElements<public>(HUDElements:[]hud_element_identifier):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `HideElements → ResetElementVisibility on the shield HUD` → `no error`
-- Partially verified (v44.00, in the editor): screen: checked on the minimap, it disappeared / came back as specified (per-player settings are restored with `ResetElementsForPlayer`)
+- v43.12: `HideElements → ResetElementVisibility on the shield HUD` → `no error`
+- v44.00: screen: checked on the minimap, it disappeared / came back as specified (per-player settings are restored with `ResetElementsForPlayer`)
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # fort_item_ability_component.AddItemEquippedAbility
 
 > 要約: アイテムを装備したときのアビリティを追加する。`ability(ability_context, ability_effect)` を受け取る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse
@@ -15,4 +15,4 @@ AddItemEquippedAbility<native><public>(InAbility:ability(ability_context, abilit
 - `@available {MinUploadedAtFNVersion := 4200}`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `entity に付けた fort_item_ability_component に AddItemAbility（同じ物を 2 回）・AddItemEquippedAbility → 配列の長さと中身` → `default=0 item=2 equipped=1 firstSome=1 isEquipped=0`
+- v44.00: `entity に付けた fort_item_ability_component に AddItemAbility（同じ物を 2 回）・AddItemEquippedAbility → 配列の長さと中身` → `default=0 item=2 equipped=1 firstSome=1 isEquipped=0`

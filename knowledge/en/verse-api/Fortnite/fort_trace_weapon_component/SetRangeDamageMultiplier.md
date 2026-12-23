@@ -1,7 +1,7 @@
 # fort_trace_weapon_component.SetRangeDamageMultiplier
 
 > Summary: fort_trace_weapon_component.SetRangeDamageMultiplier
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Armory`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
 
 ## Declaration
 ```verse
@@ -12,7 +12,7 @@ SetRangeDamageMultiplier<native><public>(Val:[]fort_range_damage_multiplier):voi
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetRangeDamageMultiplier(array{}) → RangeDamageMultiplier.Length → restore (outside / inside the scene)` → `offScene: defaultLen=5 setEmptyLen=0 inScene: defaultLen=5 setEmptyLen=0 `
+- v44.00: `SetRangeDamageMultiplier(array{}) → RangeDamageMultiplier.Length → restore (outside / inside the scene)` → `offScene: defaultLen=5 setEmptyLen=0 inScene: defaultLen=5 setEmptyLen=0 `
 
 ## Example
 ```verse

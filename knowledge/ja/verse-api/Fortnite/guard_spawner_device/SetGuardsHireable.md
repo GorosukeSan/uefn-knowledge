@@ -1,7 +1,7 @@
 # guard_spawner_device.SetGuardsHireable
 
 > 要約: ガードを雇えるようにする。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ SetGuardsHireable<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetGuardsHireable → CanBeHired` → `canBeHired false->false`
+- v44.00: `SetGuardsHireable → CanBeHired` → `canBeHired false->false`
 <!-- CHK:BEGIN -->
 
 ## 注意点

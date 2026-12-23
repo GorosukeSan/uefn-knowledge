@@ -1,7 +1,7 @@
 # Show a leaderboard ordered by score
 
 > Summary: For ordering per-player scores from the highest and showing only the top few on screen.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A map of scores has no ranking by itself, and players who left stay on top unless their records are removed.
@@ -164,9 +164,7 @@ Compute the rank from the number of players with a higher score instead of the p
 ## Anti-patterns
 - Treating the "original order" of ties as the order in which players reached that score. It is the order in the map, that is, the order of their first point. Store the time in score_entry if the first to reach a score should win.
 - Note that SortBy lives in `/UnrealEngine.com/Temporary`, so its location may change.
-- Check in UEFN that the `agent` passed to `LineText` shows up as the player's name.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN (including line breaks and how names appear) and the fragments are unverified.
+- Converting the player's name to a string. Pass the `agent` to `LineText` as is (item 1 of [UITextLocalization](../03_UI_Presentation/UITextLocalization.md)).
 
 ## Related
 - [SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)

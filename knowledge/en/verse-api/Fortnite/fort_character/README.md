@@ -1,7 +1,7 @@
 # fort_character
 
 > Summary: Main API implemented by Fortnite characters.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -149,9 +149,9 @@ fort_character<native><public> := interface<unique><epic_internal>(positional, h
 | [GetPlayAnimationController](GetPlayAnimationController.md) (extension) | Get the play_animation_controller for the specified character. |
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Kinds of components attached to the character's entity` → `other,transform,other,other,other,other,other`
-- Partially verified (v43.12, in the editor): `The kinds of components attached to the player (the agent's entity) and to the character's entity` → `player(agent)=other,other,other | character=other,transform,other,other,other,other,other | playerChildren=1`
+- v43.12: `Kinds of components attached to the character's entity` → `other,transform,other,other,other,other,other`
+- v43.12: `The kinds of components attached to the player (the agent's entity) and to the character's entity` → `player(agent)=other,other,other | character=other,transform,other,other,other,other,other | playerChildren=1`
 <!-- CHK:BEGIN -->
 
 ## Notes
-- The entity returned by `GetEntity[]` becomes a different object on each respawn (verified (v44.10, in the editor)). Tags, children and components you added are not carried over. `fort_character` itself stays the same object, and a saved value and a `EliminatedEvent` subscription keep working. So comparing only `fort_character` does not tell you they came back (detect it by a break in `IsActive[]` or a different entity). → PlayerEntity
+- The entity returned by `GetEntity[]` becomes a different object on each respawn (v44.10). Tags, children and components you added are not carried over. `fort_character` itself stays the same object, and a saved value and a `EliminatedEvent` subscription keep working. So comparing only `fort_character` does not tell you they came back (detect it by a break in `IsActive[]` or a different entity). → PlayerEntity

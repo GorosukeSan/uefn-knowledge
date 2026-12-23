@@ -1,7 +1,7 @@
 # hud_message_device.Hide
 
 > 要約: HUDメッセージを非表示にする。`Agent`を渡すと、そのプレイヤーに対してだけ隠す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@ Hide<public>(Agent:agent):void = external {}
 - `@available {MinUploadedAtFNVersion := 3100}`（v31.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetText → Show(プレイヤー) → 0.5 秒 → Hide` → `no error`
+- v44.00: `SetText → Show(プレイヤー) → 0.5 秒 → Hide` → `no error`
 <!-- CHK:BEGIN -->
 
 ## 例

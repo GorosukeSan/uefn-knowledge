@@ -1,7 +1,7 @@
 # native_callable（エンジンから呼ばれる関数）
 
 > 要約: `OnBegin`はどうして勝手に呼ばれるのか、overrideで指定子を書き直したらエラーになった、というときの`<native_callable>`を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -40,9 +40,6 @@ digest v44.10では96か所にあります。`creative_device`の`OnBegin` / `On
 ## OnEndでのspawnに注意
 
 `OnEnd`の中でspawnしたコルーチンは、実行されないことがあります（digestの説明）。
-
-## 確認したこと
-- ソースで確認: この印が付いているのは関数で、Epicのコードだけであること。
 
 ## 関連
 - [native](native.md) / [override](override.md) / [suspends](suspends.md) / [external](external.md)

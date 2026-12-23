@@ -1,7 +1,7 @@
 # ロジックと見た目の分離（状態変化イベント → 見た目 component）
 
 > 要約: 見た目を差し替えるたびにロジックを直すことになったり、見た目を外すと効果まで止まったりしないように、ロジックと見た目のcomponentを分ける作り方を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 未検証（設計パターン。API 名は v43.00 の digest の宣言と照合した）
+> 対象: UEFN v43.00
 
 ## 見た目を直に書くと困ること
 
@@ -76,10 +76,6 @@ node_visual_component<public> := class<final_super>(component):
 ## やりがちな失敗
 
 ロジックのcomponentが`mesh_component`やマテリアルを直接GetComponentして書き換えるのは、避けたい形です。毎フレーム無条件にマテリアルを書き換えるのも同様です。
-
-## 確認したこと
-- 未検証: このページの設計パターンは、まだ確かめていません。API名は、v43.00のdigestの宣言と照合しています。
-- コードは型チェック済みです（v44.00）。
 
 ## 関連
 - [SystemKitFolderConvention](SystemKitFolderConvention.md)

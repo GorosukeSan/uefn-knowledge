@@ -1,7 +1,7 @@
 # Capture a zone by staying inside it
 
 > Summary: For territory capture. While only one team is inside, progress builds up, and when it is full the zone belongs to that team.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 A capture zone has to know who is inside, handle contested states, and not keep counting players who have left or been eliminated.
@@ -244,8 +244,6 @@ Call `CountHold(Now - LastTime)` on the line after `Step(Now - LastTime)` and th
 ## Anti-patterns
 - Using a mesh without checking its collision setting. Events may not arrive or people may be pushed out. See [area detection design](../02_SceneGraphDesign/VolumeZoneDesign.md).
 - Placing spawn points inside the zone. Players who are inside from the start produce no enter event.
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Area detection design](../02_SceneGraphDesign/VolumeZoneDesign.md)

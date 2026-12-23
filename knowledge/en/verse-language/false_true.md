@@ -1,7 +1,7 @@
 # false / true
 
 > Summary: `true` and `false` are the values of `logic`. `false` is also the empty option, and `false` in type position is the type with no values.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

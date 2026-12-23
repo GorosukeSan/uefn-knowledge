@@ -1,7 +1,7 @@
 # navigation_point
 
 > Summary: A place where a path segment starts or ends.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Navigation`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
 
 ## Declaration
 ```verse
@@ -22,9 +22,6 @@ navigation_point<public> := class<unique><castable><epic_internal>:
 | Field | Declaration | Description (digest) |
 | --- | --- | --- |
 | `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3` | The point's world position, in centimeters. |
-
-## Behavior in the editor
-(Unverified)
 
 ## Specification
 - UEFN editor record: `Position` of the start point is `(L=-3.283064, U=102.849461, F=-245.795120)`. The input position appears as is in `Position` of the start and end points.

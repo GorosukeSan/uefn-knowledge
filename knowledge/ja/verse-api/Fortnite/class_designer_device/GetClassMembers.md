@@ -1,7 +1,7 @@
 # class_designer_device.GetClassMembers
 
 > 要約: このデバイスで定義された *Class* に現在属する `agent` の配列を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetClassMembers<public>()<reads>:[]agent = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `GetClassMembers の数と IsOfClass(P)` → `members=1 isOfClass=1`
+- v44.00: `GetClassMembers の数と IsOfClass(P)` → `members=1 isOfClass=1`
 <!-- CHK:BEGIN -->
 
 ## 例

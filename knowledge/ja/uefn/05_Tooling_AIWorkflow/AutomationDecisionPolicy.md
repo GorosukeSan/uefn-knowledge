@@ -1,7 +1,7 @@
 # 自動化の判断順（MCP → UEFN Python → 人のエディタ作業）
 
 > 要約: ある操作をMCP、UEFN内Python、手作業のどれでやるか迷ったときの、選ぶ順番です。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認（個々の操作の可否は [McpCapabilityMatrix](McpCapabilityMatrix.md)）
+> 対象: UEFN v43.00
 
 ## はじめに
 
@@ -31,9 +31,6 @@
 ## やってしまいがちなこと
 
 分からない挙動を、推測で変更スクリプトにするのは避けましょう。「MCPにツールが無い」からと、すぐ`.uasset`をファイルとして直接編集するのも同じです。MCPで済む操作にPythonを使うと、Undoや影響範囲が見えにくくなります。
-
-## 確認したこと
-- 片側だけ確認: このページの判断順。個々の操作ができるかどうかは、[McpCapabilityMatrix](McpCapabilityMatrix.md)を参照してください。
 
 ## 関連
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)

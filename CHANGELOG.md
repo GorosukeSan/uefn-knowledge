@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.8.0 (2026-12-23)
+- All pages state facts directly. Verification labels ("verified", "unverified" and similar), confidence fields, guesses and hearsay are gone.
+- `uefn`: very specific cases were removed or made more general, and the page `ShowcaseBuildFromExistingIsland` was removed.
+- `verse-api`: the certainty field and the empty "observed behavior" sections were removed. Observed values stay, with the version they were observed on.
+- Fix: the error number for calling a `<suspends>` function where it is not allowed is 3512.
+- Fix: `SetPresentableToPlayers` takes `?[]player`; the example that passed `false` directly did not compile.
+- Fix: the price of an offer can be read by casting `offer.Price` to `price_vbucks` and calling `GetPriceVBucks` (ApiBehaviorGotchas, EntitlementsAndOffers).
+- Fix: `TeleportTo` into a standard cube succeeds and the player is pushed out; it does not fail (TeleportAndStasis, TeleportGate).
+- Fix: the default `A` of `color_alpha{}` and the timing of subscribed functions after a `race` depend on the Verse VM setting, not on the UEFN version.
+- Fix: the range of the ancestor search (Streaming_Registry), and broken table rows in the README.
+- `uefn`: when a `defer` does not run without the Verse VM (stopped while waiting in a `race`, `sync` or `rush` in the same function). Samples with that shape now keep the `race` in its own function.
+- `uefn`: v44.10 results for `Err()` in a spawned task, the order of class `block`s, `Subscribe` / `Cancel` in a failed condition, and Signals sent in a row.
+- Samples: SpeedZone and TeleportGate say which collision profile the area mesh needs; GridSpawner covers prefabs with child entities.
+- `tools/check_docs.py` reports verification labels as errors.
+
 ## v0.7.4 (2026-12-23)
 - The site shows the type-check version as a small note inside the code block, not as a separate line.
 

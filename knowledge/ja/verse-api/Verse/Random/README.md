@@ -1,7 +1,7 @@
 # Random（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `Random`。直下の関数は 3 個（`GetRandomFloat`・`GetRandomInt`・`Shuffle`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Random`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Random`
 
 ## 関数
 | 関数 | digest の説明 |

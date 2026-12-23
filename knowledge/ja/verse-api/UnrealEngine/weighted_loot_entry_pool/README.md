@@ -1,7 +1,7 @@
 # weighted_loot_entry_pool
 
 > 要約: 選ばれたときに、入れ子の `loot_pool` から選んだルートを返す `weighted_loot_entry`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

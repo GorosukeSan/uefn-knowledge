@@ -1,7 +1,7 @@
 # offer
 
 > Summary: Offers are used to sell entitlements to players. See `entitlement_offer` and `bundle_offer` classes for more information.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Marketplace`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Marketplace`
 
 ## Declaration
 ```verse
@@ -39,4 +39,5 @@ offer<native><public> := class<abstract><castable><internal>(has_icon, has_descr
 | [GetMinPurchaseAge](GetMinPurchaseAge.md) | Override this method to restrict availability of an offer in certain regions and minimum ages.  Parameters: CountryCode: |
 
 ## Notes
-- Cannot be used directly from user code because of `<internal>`.
+- Cannot be created directly from user code because of `<internal>`. It can be written as the type of a parameter or variable.
+- To read the amount in `Price`, cast it with `price_vbucks[Item.Price]` and pass it to [GetPriceVBucks](../Marketplace/GetPriceVBucks.md) (v44.10).

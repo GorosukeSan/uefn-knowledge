@@ -1,7 +1,7 @@
 # cinematic_sequence_device
 
 > Summary: Used to trigger level sequences that allow coordination of cinematic animation, transformation, and audio tracks.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -91,5 +91,5 @@ cinematic_sequence_device<public> := class<concrete><final>(creative_device_base
 | [GetSequenceLength](GetSequenceLength.md) | Returns the total length (in seconds) of the sequence. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Length, position and speed as placed` → `length=0.000000 time=0.000000 frame=0 rate=1.000000`
+- v44.00: `Length, position and speed as placed` → `length=0.000000 time=0.000000 frame=0 rate=1.000000`
 <!-- CHK:BEGIN -->

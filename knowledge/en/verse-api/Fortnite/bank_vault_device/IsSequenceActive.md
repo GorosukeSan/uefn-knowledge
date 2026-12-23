@@ -1,7 +1,7 @@
 # bank_vault_device.IsSequenceActive
 
 > Summary: Whether the vault sequence is currently active and not paused.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ IsSequenceActive<override>()<transacts><decides>:void = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `IsSequenceActive[] before and after StartSequence` → `beforeStart=false afterStart=true`
+- v44.00: `IsSequenceActive[] before and after StartSequence` → `beforeStart=false afterStart=true`
 <!-- CHK:BEGIN -->
 
 ## Example

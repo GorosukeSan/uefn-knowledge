@@ -1,7 +1,7 @@
 # physics_tree_device
 
 > Summary: Physics tree that can be chopped down, and damage players, vehicles, creatures, and structures.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ physics_tree_device<public> := class<concrete><final>(physics_object_base_device
 | [ReleaseLog](ReleaseLog.md) | Releases the log from the tree, if there is one. |
 | [DestroyLog](DestroyLog.md) | Destroys the current log. |
 | [DestroyStump](DestroyStump.md) | Destroys the current stump. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

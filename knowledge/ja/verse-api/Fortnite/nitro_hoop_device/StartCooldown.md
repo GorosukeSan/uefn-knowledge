@@ -1,7 +1,7 @@
 # nitro_hoop_device.StartCooldown
 
 > 要約: `Seconds`秒間クールダウン状態に入る。すでにクールダウン中なら、`Seconds`秒後に再び有効にする。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -12,9 +12,6 @@ StartCooldown<public>(Seconds:float):void = external {}
 
 ## 性質（宣言から）
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - `Seconds`は最小`1.0`に収められる。

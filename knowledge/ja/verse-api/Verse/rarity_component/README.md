@@ -1,7 +1,7 @@
 # rarity_component
 
 > 要約: エンティティのレアリティを示すコンポーネント。`Rarity` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

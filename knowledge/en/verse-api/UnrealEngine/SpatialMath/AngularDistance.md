@@ -1,7 +1,7 @@
 # SpatialMath.AngularDistance
 
 > Summary: Returns the 'smallest angular distance' between `Rotation1` and `Rotation2` in radians.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -15,10 +15,10 @@ AngularDistance<native><public>(Rotation1:(/UnrealEngine.com/Temporary/SpatialMa
 
 ## Specification
 - The unit is radians. Pass it through `RadiansToDegrees` to get degrees.
-- Partially verified (v43.12 editor record): Yaw 30 and Yaw 90 → 60 degrees, Identity and Pitch 90 → 90 degrees, same rotation → 0.
+- v43.12: Yaw 30 and Yaw 90 → 60 degrees, Identity and Pitch 90 → 90 degrees, same rotation → 0.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AngularDistance (converted to degrees) of Yaw30 and Yaw90 / Yaw0 and Pitch90 / the same rotation` → `y30-y90=60.000000 id-p90=90.000000 same=0.000000`
+- v44.00: `AngularDistance (converted to degrees) of Yaw30 and Yaw90 / Yaw0 and Pitch90 / the same rotation` → `y30-y90=60.000000 id-p90=90.000000 same=0.000000`
 
 ## Notes
 - `/Verse.org/SpatialMath` version has different names: [AngularDistanceRadians](../../Verse/SpatialMath/AngularDistanceRadians.md) / [AngularDistanceDegrees](../../Verse/SpatialMath/AngularDistanceDegrees.md).

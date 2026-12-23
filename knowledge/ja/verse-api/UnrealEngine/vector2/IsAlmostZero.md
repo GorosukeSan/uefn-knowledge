@@ -1,7 +1,7 @@
 # vector2.IsAlmostZero
 
 > 要約: （旧来の vector2）各成分の絶対値が許容誤差以下なら成功。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -25,7 +25,7 @@
 - 許容誤差の既定値は無い（毎回渡す）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0.001,0) を許容 0.01 / 0.0001、ゼロを許容 0` → `loose=ok tight=fail zeroTol0=ok`
+- v44.00: `(0.001,0) を許容 0.01 / 0.0001、ゼロを許容 0` → `loose=ok tight=fail zeroTol0=ok`
 
 ## 注意点
 - 負の許容誤差は常に失敗する。

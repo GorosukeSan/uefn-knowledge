@@ -1,7 +1,7 @@
 # fort_ability_animation_element_span
 
 > 要約: アビリティのタイムラインでアニメーションを再生する区間要素。`fort_ability_timeline_element_span` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

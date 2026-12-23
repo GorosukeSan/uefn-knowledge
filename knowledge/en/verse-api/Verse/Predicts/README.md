@@ -1,7 +1,7 @@
 # Predicts (module-level functions and values)
 
 > Summary: Predicts (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Predicts`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Predicts`
 
 ## Functions
 | Function | Description (digest) |

@@ -1,7 +1,7 @@
 # vector2.LengthSquared
 
 > 要約: （旧来の vector2）長さの 2 乗を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -21,7 +21,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(3,4) / (-1,-1) の LengthSquared` → `25.000000 2.000000`
+- v44.00: `(3,4) / (-1,-1) の LengthSquared` → `25.000000 2.000000`
 
 ## 注意点
 - 距離の比較（`A.LengthSquared() < R * R`）に使うと `Sqrt` を省ける。

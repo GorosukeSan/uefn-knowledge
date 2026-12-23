@@ -1,7 +1,7 @@
 # camera_director_component
 
 > 要約: カメラの選択と、有効なカメラが変わるときのブレンドを担当するコンポーネント（`camera_component` を継承）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -70,10 +70,10 @@ camera_director_component<native><public> := class<final_super>(camera_component
 | [AddCamera](AddCamera.md) | Add a camera to the director. The camera with the highest priority will be chosen to be the active camera. Fails if: * ` |
 
 ## 挙動のまとめ
-- プレイヤーのディレクターは player（agent）の entity に 1 つだけ付いている（`P.FindDescendantComponents(camera_director_component)` が 1 件、その `Entity` は player 自身）（片側だけ確認（v44.00 実機））。
+- プレイヤーのディレクターは player（agent）の entity に 1 つだけ付いている（`P.FindDescendantComponents(camera_director_component)` が 1 件、その `Entity` は player 自身）（v44.00）。
 - プレイヤーのディレクターの `NearClippingPlaneDistance` は `false`、Pre / Post には何も積まれていない（入力 Up=1 をそのまま返す）。
-- Pre に +1、Post に +10、Presentation に +100 を積んで各 stack を Evaluate すると 2 / 11 / 101（各 stack は自分の modifier だけを通す）（片側だけ確認（v44.00 実機））。
+- Pre に +1、Post に +10、Presentation に +100 を積んで各 stack を Evaluate すると 2 / 11 / 101（各 stack は自分の modifier だけを通す）（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `director の Pre / Post / Presentation に +1 / +10 / +100 を積み、それぞれの stack を Evaluate（入力 Up=1）` → `pre=2.000000 post=11.000000 presentation=101.000000 own=111.000000`
-- 片側だけ確認（v44.00 実機）: `プレイヤーのディレクターの NearClippingPlaneDistance と、既に積まれている Pre / Post の効果（入力 Up=1）` → `n=1 near=none pre=1.000000 post=1.000000`
+- v44.00: `director の Pre / Post / Presentation に +1 / +10 / +100 を積み、それぞれの stack を Evaluate（入力 Up=1）` → `pre=2.000000 post=11.000000 presentation=101.000000 own=111.000000`
+- v44.00: `プレイヤーのディレクターの NearClippingPlaneDistance と、既に積まれている Pre / Post の効果（入力 Up=1）` → `n=1 near=none pre=1.000000 post=1.000000`

@@ -1,7 +1,7 @@
 # lootable_component.SelectLoot
 
 > 要約: 抽選した entity の配列を返す（Instigator は抽選させた entity）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ SelectLoot<public>(Instigator:?entity)<transacts><decides>:[]entity
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `lootable_component の型で SelectLoot[false]、GetComponent[lootable_component]` → `viaBaseType: n=2(a=1,b=1,other=0) seen: instigator=none owner=set | GetComponent[lootable_component]=found`
+- v44.00: `lootable_component の型で SelectLoot[false]、GetComponent[lootable_component]` → `viaBaseType: n=2(a=1,b=1,other=0) seen: instigator=none owner=set | GetComponent[lootable_component]=found`
 
 ## 例
 ```verse

@@ -1,7 +1,7 @@
 # switch_device.ToggleState
 
 > Summary: Toggles between `TurnOn` and `TurnOff` with `Agent` acting as the instigator of the action.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ToggleState<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `From off, ToggleState(P) x2 → state and event count` → `toggle1=on toggle2=off onEvents=1 offEvents=1`
+- v44.00: `From off, ToggleState(P) x2 → state and event count` → `toggle1=on toggle2=off onEvents=1 offEvents=1`
 <!-- CHK:BEGIN -->
 
 ## Example

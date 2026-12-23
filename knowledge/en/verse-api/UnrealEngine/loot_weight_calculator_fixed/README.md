@@ -1,7 +1,7 @@
 # loot_weight_calculator_fixed
 
 > Summary: A `loot_weight_calculator` that returns the same weight for every `loot_context`.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

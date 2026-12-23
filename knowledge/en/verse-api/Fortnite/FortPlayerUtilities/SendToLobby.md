@@ -1,7 +1,7 @@
 # FortPlayerUtilities.SendToLobby
 
 > Summary: Sends `InPlayer` back to the main game lobby.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/FortPlayerUtilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/FortPlayerUtilities`
 
 ## Declaration
 ```verse

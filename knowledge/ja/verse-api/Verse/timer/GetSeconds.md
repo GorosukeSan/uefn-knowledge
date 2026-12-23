@@ -1,7 +1,7 @@
 # timer.GetSeconds
 
 > 要約: 今の秒数。ReferenceClock の経過 × PlayRate だけ StartSeconds から進む。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -16,8 +16,8 @@ GetSeconds<override><final>()<reads>:float = external {}
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `PlayRate 2・StartSeconds 10 で Play → 直後と 0.3 秒後` → `rate2 start10: atPlay=10.000000 after0.3s=10.600000`
-- 片側だけ確認（v44.00 実機）: `PlayRate -1・StartSeconds 1 で 0.3 秒` → `rateMinus1 start1 after0.3s=0.699000`
+- v44.00: `PlayRate 2・StartSeconds 10 で Play → 直後と 0.3 秒後` → `rate2 start10: atPlay=10.000000 after0.3s=10.600000`
+- v44.00: `PlayRate -1・StartSeconds 1 で 0.3 秒` → `rateMinus1 start1 after0.3s=0.699000`
 
 ## 例
 ```verse

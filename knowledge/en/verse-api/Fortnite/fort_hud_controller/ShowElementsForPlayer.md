@@ -1,7 +1,7 @@
 # fort_hud_controller.ShowElementsForPlayer
 
 > Summary: Shows a set of HUD elements for a single player. Note: This overrides general rules set by non-player functions for the given elements. Call 'ResetElementsForPlayer' in order to return the player to general behavior
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ ShowElementsForPlayer<public>(Player:player, HUDElements:[]hud_element_identifie
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): screen: after `HideElements(all)`, `ShowElementsForPlayer` on only health and shield showed only the health bar (no number)
+- v44.00: screen: after `HideElements(all)`, `ShowElementsForPlayer` on only health and shield showed only the health bar (no number)
 
 ## Example
 ```verse

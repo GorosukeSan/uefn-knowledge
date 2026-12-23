@@ -1,7 +1,7 @@
 # health_component.AddHealthPool
 
 > Summary: Appends a pool (applied after the existing pools).
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AddHealthPool<native_callable><public>(Pool:health_pool_entry)<transacts>:void =
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AddHealthPool the same pool twice, and a pool with Current 300 / Max 100 once` → `pools=3 values=50.000000/100.000000;50.000000/100.000000;300.000000/100.000000;`
+- v44.00: `AddHealthPool the same pool twice, and a pool with Current 300 / Max 100 once` → `pools=3 values=50.000000/100.000000;50.000000/100.000000;300.000000/100.000000;`
 
 ## Example
 ```verse

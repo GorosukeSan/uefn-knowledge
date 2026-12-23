@@ -1,7 +1,7 @@
 # Semantic Search (AI search in the Content Browser)
 
 > Summary: a search mode in the UEFN Content Browser that finds assets by the meaning of their look and context: how indexing works and which types are covered, that asset data is sent to Fab.com to create captions (no opt-out), how to use it and how to call it from MCP.
-> Applies to: UEFN v44.10 | Confidence: Official docs (checked 2026-12-17)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Name search misses assets when names and tags do not match. Data leaves your machine, so check first on confidential islands.
@@ -32,4 +32,4 @@
 
 ## Related
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- Official documentation (checked 2026-12-17): [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)
+- Official documentation (as of 2026-12-17): [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)

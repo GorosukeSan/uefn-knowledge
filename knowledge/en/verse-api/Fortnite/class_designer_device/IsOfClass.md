@@ -1,7 +1,7 @@
 # class_designer_device.IsOfClass
 
 > Summary: Is true if `Agent` is on *Class* defined by this device.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsOfClass<public>(Agent:agent)<transacts><decides>:void = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Number of GetClassMembers and IsOfClass(P)` → `members=1 isOfClass=1`
+- v44.00: `Number of GetClassMembers and IsOfClass(P)` → `members=1 isOfClass=1`
 <!-- CHK:BEGIN -->
 
 ## Example

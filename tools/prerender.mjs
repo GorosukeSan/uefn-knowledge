@@ -126,7 +126,7 @@ for (const p of PAGES){
   const address = url(p.path), title = plain(p.title) + (api && b ? (p.lang === "ja" ? " - Verse API" : " - Verse API") : "");
   const summary = plain(p.summary || ""), desc = clip(summary && summary !== plain(p.title) ? summary : `${plain(p.title)}: ${b ? b[p.lang][1] : UI[p.lang].lead}`, p.lang === "ja" ? 120 : 170);
   // function pages that only repeat the declaration stay out of search engines; type pages and observed ones go in
-  const index = !(api && !p.path.endsWith("/README.md") && /^> (実機では確かめていない|Not observed)/m.test(p.md));
+  const index = !(api && !p.path.endsWith("/README.md") && !/^## (?!宣言|性質|Declaration|Properties)/m.test(p.md));
   const pair = BY_PATH.has(other) ? {[p.lang]:address, [p.lang === "ja" ? "en" : "ja"]:url(other)} : null;
   const crumbs = [[NAME, p.lang === "en" ? "/en/" : "/"], ...(b && p.path !== `${p.lang}/${b.id}/${b.home}` ? [[b[p.lang][0], url(`${p.lang}/${b.id}/${b.home}`)]] : []), [plain(p.title), address]];
   const graph = index && [{"@type":"TechArticle", headline:clip(plain(p.title), 110), description:desc, inLanguage:p.lang, url:ORIGIN + address, image:ORIGIN + card(p.lang, b), author:publisher, publisher},

@@ -1,7 +1,7 @@
 # timeline
 
 > Summary: A timeline is a 1-dimensional arrangement of elements that pertain to specific times or ranges of time that define update behaviorbased on a given update range or delta-time. `timeline` can only be updated with an explicit range and has no discernable 'current'time or other state, allowing them to be composed together.See `playable_timeline` for a timeline implementation that supports playback.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Timeline`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration
 ```verse
@@ -44,6 +44,3 @@ timeline<native><public> := class:
 | [GetElements](GetElements.md) | Retrieve all the elements on this timeline |
 | [Update](Update.md) | Update this timeline by processing all elements for the specified range, and any end events relating to elements that ov |
 | [End](End.md) | End this timeline by calling End on any `timeline_element_span` that has had `Begin` called on it, but has not been ende |
-
-## Behavior in the editor
-(Unverified)

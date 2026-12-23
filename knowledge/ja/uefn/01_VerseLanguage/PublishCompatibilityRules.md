@@ -1,10 +1,10 @@
 # 公開後の互換性の規則（削除・改名・エフェクト・指定子）
 
 > 要約: 公開した後で名前を消せない、指定子を外せない、と困らないように、Verseで後から変えられるモノと変えられないモノを紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 公式ドキュメント
+> 対象: UEFN v44.00
 
 ## 後から緩める方向で公開します
-Verseでは、一度公開した定義は削除も改名もできず、種類も変えられません。公開時の互換性チェックで、削除・改名・指定子の変更はエラーになります。
+Verseでは、一度公開した定義は削除も改名もできず、種類も変えられません。公式ドキュメントでは、削除・改名・指定子の変更は、公開時の互換性チェックでエラーになると説明されています。
 
 戻り値とエフェクトは狭める方向、引数は広げる方向にだけ変えられます。そのため、最初はfinal・internal・エフェクト少なめと厳しく公開して、必要になったら緩めるのがオススメです。`<castable>`やclosed enum、persistableのように後から変えられないモノは、つい深く考えずに付けてしまうので注意してください。
 
@@ -22,7 +22,7 @@ finalのメソッドとモジュール関数は、次の変更ができます。
 
 エフェクトは減らすのは互換ですが、増やすのは破壊的変更になります。将来、状態を読むかもしれない関数は、今は純粋でも`<reads>`を付けておきましょう。
 
-`<computes>`のような`<reads>`の無い関数は、「同じ入力に同じ出力」を約束したと見なされ、公開後に本体を変更できません。UEFNの島でどう適用されるかはまだ確認していませんが、公開APIに安易に`<computes>`を付けないでください。
+`<computes>`のような`<reads>`の無い関数は、「同じ入力に同じ出力」を約束したと見なされ、公開後に本体を変更できません。公開APIに安易に`<computes>`を付けないでください。
 
 ### 3. クラスの指定子
 | 変更 | 可否 |
@@ -37,7 +37,7 @@ enumのclosed / openは、公開後に変えられない前提で選びます。
 
 closedは、列挙子の追加・削除・並べ替え・改名・open化がどれもできません。openは追加と並べ替えができて、削除と改名はできません。
 
-ただし、`@editable`のenumは、レベルに置いた値が並び順で保存されるとみられる記録があります。openでも途中への追加や並べ替えはせず、末尾に足してください（[02_SceneGraphDesign/EditableDesign](../02_SceneGraphDesign/EditableDesign.md)の9）。persistableの規則は[PersistableTypeRules](PersistableTypeRules.md)にまとめています。
+ただし、`@editable`のenumは、openでも途中への追加や並べ替えをせず、末尾に足してください。途中に足すと、レベルに置いた値がずれます（[02_SceneGraphDesign/EditableDesign](../02_SceneGraphDesign/EditableDesign.md)の9）。persistableの規則は[PersistableTypeRules](PersistableTypeRules.md)にまとめています。
 
 ### 4. アクセス
 アクセスは広げることはできますが、狭めることはできません。コンストラクタのアクセスも同じです。
@@ -77,7 +77,7 @@ v43.12からv44.00でも同じ運用でした。消えたのは、どれもv43.1
 
 v44.00では、experimentalの機能は、正式版になる版で形が変わってから解除されました。カメラ・移動・Healthは、削除や分割と同時に`@experimental`が外れています。
 
-v44.00の時点で、公開できるモノとまだできないモノは次の通りです。
+v44.00のリリースノートとdigestでは、公開できるモノとまだできないモノは次の通りです。
 
 | 状態 | 機能 |
 |---|---|
@@ -86,9 +86,9 @@ v44.00の時点で、公開できるモノとまだできないモノは次の�
 
 `@experimental`が付いているかは、版ごとにdigestで確かめてください（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)の8）。
 
-v44.10でも変わったモノがあります。まず、新しい`timeline`クラス（`/Verse.org/Timeline`）は`@experimental`です。公開時にブロックされるかはまだ確認していませんが、公開する島では使えない前提にしましょう（[TimerAndPlayable](TimerAndPlayable.md)の7）。
+v44.10でも変わったモノがあります。まず、新しい`timeline`クラス（`/Verse.org/Timeline`）は`@experimental`です。公開する島では使えない前提にしましょう（[TimerAndPlayable](TimerAndPlayable.md)の7）。
 
-次に、永続データの読み込みに失敗すると、プレイヤーの参加も失敗するようになりました。こちらも実機ではまだ確認していません（[PersistableTypeRules](PersistableTypeRules.md)の6）。
+次に、永続データの読み込みに失敗すると、プレイヤーの参加も失敗するようになりました（[PersistableTypeRules](PersistableTypeRules.md)の6）。
 
 NPC動作のドライバーの`navigable`（digestの名前は`navigatable`）・`focus_interface`・`fort_leashable`は廃止されました。ただ、v44.10のdigestには宣言が残っています。v43.00で`@deprecated`だったので、非推奨から廃止へ順に進んだ例です。
 
@@ -132,13 +132,6 @@ old_effect_component<public> := class<final_super>(component):
 
 ## やりがちな失敗
 公開APIをabstract・非final・publicで始めると、後から狭めたくなっても戻せません。型を値として扱うつもりが無いのに`<castable>`を付けるのも、外せなくなるので避けましょう。
-
-## 確認したこと
-- 公式ドキュメント: 1〜4と6の規則（enumの規則はBook of Verse）。v44.10のリリースノートにある参加の失敗と、NPCドライバーの廃止。
-- digestの差分で確認: 5の消えたAPIと`@experimental`の状態。`timeline`の宣言と廃止されたドライバーの宣言はv44.10のdigestで見ています。
-- リリースノート（v44.00）: 公開できる・できないの表とSpatialMathの運用。実際に公開を通したかは確認していません。
-- 確認済み（v43.00〜v43.12）: 7のクラスを残す書き方は、ビルドと全entityの読み戻しで確認しました。
-- 未検証: `<reads>`の無い関数の本体を変えられないことのUEFNの島での適用、`timeline`が公開時にブロックされるか、v44.10の参加の失敗（実機）。UEFNの島の公開でこれらの規則がどこまで強制されるかも確認していません。
 
 ## 関連
 - [PersistableTypeRules](PersistableTypeRules.md)

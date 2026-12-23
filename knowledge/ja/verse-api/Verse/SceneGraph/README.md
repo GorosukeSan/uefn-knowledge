@@ -1,7 +1,7 @@
 # SceneGraph（モジュール直下の関数・値）
 
 > 要約: Verse のモジュール `SceneGraph`。直下の関数は 4 個（`MakeEntityHandle`・`CloneCameraBody`・`CloneCameraLens`・`CloneCameraState`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 関数
 | 関数 | digest の説明 |

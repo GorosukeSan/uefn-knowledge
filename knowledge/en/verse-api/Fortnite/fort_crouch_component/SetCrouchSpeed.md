@@ -1,8 +1,7 @@
 # fort_crouch_component.SetCrouchSpeed
 
 > Summary: fort_crouch_component.SetCrouchSpeed
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
-> Not observed in the editor; based on the declaration and its description in the digest.
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse

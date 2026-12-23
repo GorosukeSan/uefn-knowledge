@@ -1,7 +1,7 @@
 # play_animation_instance.IsPlaying
 
 > 要約: 状態が再生中・ブレンドイン中・ブレンドアウト中のいずれかなら成功する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Animation/PlayAnimation`
 
 ## 宣言
 ```verse

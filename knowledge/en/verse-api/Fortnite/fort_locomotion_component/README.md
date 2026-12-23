@@ -1,7 +1,7 @@
 # fort_locomotion_component
 
 > Summary: Component encapsulating base movement capability: ground speeds and airborne directional control
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -91,9 +91,9 @@ fort_locomotion_component<native><public> := class<final_super><epic_internal>(c
 | [IsEnabled](IsEnabled.md) |  |
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `SetSprintSpeed / SetWalkSpeed on the character's fort_locomotion_component` → `no component`
-- Partially verified (v43.12, in the editor): `Number of fort_locomotion_component among the player's descendants / in the whole simulation` → `underPlayer=0 underSim=0`
+- v43.12: `SetSprintSpeed / SetWalkSpeed on the character's fort_locomotion_component` → `no component`
+- v43.12: `Number of fort_locomotion_component among the player's descendants / in the whole simulation` → `underPlayer=0 underSim=0`
 
 ## Notes
-- In the editor (v43.12), this component was not attached anywhere: not to the player's character entity, not to the player entity, and not anywhere in the whole simulation. The default character did not use it in that version. Whether it takes effect if you `AddComponents` it yourself, or is meant only for a specific feature, is unverified.
+- In the editor (v43.12), this component was not attached anywhere: not to the player's character entity, not to the player entity, and not anywhere in the whole simulation. The default character did not use it in that version.
 - In a record from `v44.10`, the default character entity had this component (checked with one player).

@@ -1,7 +1,7 @@
 # widget.SetEnabled
 
 > Summary: Enables or disables whether the `player` can interact with this `widget`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetEnabled<native><public>(InIsEnabled:logic):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetEnabled(false) → true on a button_loud on screen` → `onScreen: false->false true->true`
-- Verified (v44.00, in the editor; Get read back and the screen before and after): screen: the disabled button turned gray and faded
+- v44.00: `SetEnabled(false) → true on a button_loud on screen` → `onScreen: false->false true->true`
+- v44.00: screen: the disabled button turned gray and faded
 
 ## Specification (declarations)
 - The digest description is "toggles whether the player can operate this widget". Setting `false` does not change the visual visibility (`widget_visibility`). Appearance and operation are separate methods.

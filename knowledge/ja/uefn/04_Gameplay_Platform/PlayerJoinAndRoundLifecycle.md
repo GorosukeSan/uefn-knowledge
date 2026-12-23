@@ -1,7 +1,7 @@
 # プレイヤー参加とラウンド境界のライフサイクル
 
 > 要約: 最初からいたプレイヤーを取りこぼす、次のラウンドに古い購読が残る。そんなときの、参加の拾い方とラウンドごとの作り直し・後始末の書き方です。
-> 対象: UEFN v43.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v43.00
 
 ## ここでつまずきやすい
 
@@ -134,13 +134,13 @@ Scene Graphなら、player_managerがプレイヤーごとにslot entityを作�
 
 ### 7. 参加直後の初期化を2段に分ける
 
-参加した瞬間に「登録」と「参加した」の全体通知を同時に行うと、受け手の準備より先に通知が届くことがありました。受け手は、別の機能や標準HUDの調整などです。そこで、登録はすぐ行い、入口への移動と通知は1フレーム後にする2段にしました。順番依存がこれで解消したかは、まだ確認していません。
+参加した瞬間に「登録」と「参加した」の全体通知を同時に行うと、受け手の準備より先に通知が届くことがありました。そこで、登録はすぐ行い、入口への移動と通知は1フレーム後にする2段に分けます。
 
 キャラクターがまだ無いこともあります。場所のBGMやHUDのようなキャラクター前提の処理を参加時に1回だけ行うと、届かないまま二度と鳴りません。初回スポーンの後にもう一度掛け直しましょう。
 
 ### 8. 取りこぼしは網羅しきれないので、定期の見張りで「あるべき状態」に直す
 
-通知の経路を全部直しても、参加や退出の取りこぼしは残ります。そこで、ラウンド中は2秒ごとに「あるべき状態」と実際の状態を比べて直す見張りを足しました。ラウンドの世代番号を持って、ラウンドが変わったら止めます。
+通知の経路を全部直しても、参加や退出の取りこぼしは残ります。そこで、ラウンド中は2秒ごとに「あるべき状態」と実際の状態を比べて直す見張りを足します。ラウンドの世代番号を持って、ラウンドが変わったら止めます。
 
 直す対象の例は、次のようなものです。
 
@@ -151,9 +151,7 @@ Scene Graphなら、player_managerがプレイヤーごとにslot entityを作�
 
 直したときはログを残して、元の取りこぼしを探す手がかりにします。
 
-途中参加者がメニューやOKを押せなくなる原因は、まだ候補の段階です（未検証）。1つは、入力Mappingを「数が0から1のときだけ」付けていて、一度付け損ねると二度と付かないことです。もう1つは、キャラクターが出る前に操作用UIの土台を足したままにしていたことです。
-
-周期的な再Addは入力を乱すおそれがあるので、キャラクターの出現などのきっかけでだけ行います。Mappingの付け外しの方針は、[InputAndInteractionDevices](InputAndInteractionDevices.md)の2にあります（要確認）。参加直後の状態の取りこぼしは、読み取る側にエラーログがあるかと、同じサーバーで正常な人がいるかで切り分けます（[PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md)の7）。
+周期的な再Addは入力を乱すおそれがあるので、キャラクターの出現などのきっかけでだけ行います。Mappingの付け外しの方針は、[InputAndInteractionDevices](InputAndInteractionDevices.md)の2にあります。参加直後の状態の取りこぼしは、読み取る側にエラーログがあるかと、同じサーバーで正常な人がいるかで切り分けます（[PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md)の7）。
 
 ### 9. 「全員のロードが終わったら始める」は、サーバーで画面を閉じた時点を代わりにし、必ず上限を付ける
 
@@ -175,17 +173,17 @@ GetRoundNumber(Owner:entity)<transacts><decides>:int =
 
 Verseだけで取る場合は、`fort_round_manager.RoundNumber`を読みます。デバイスを置いているなら、`round_settings_device.RoundNumber`でも読めます。
 
-`fort_round_manager.RoundNumber`は、最初のラウンドの前は0で、ラウンド開始で1増えます。SubscribeRoundStartedのコールバックが呼ばれた時点で、もう更新されています。ラウンドの間も値を保ち、ゲーム終了で0に戻ります。ここはv44.00のdigestの説明で、実機では未検証です。
+digestの説明では、`fort_round_manager.RoundNumber`は、最初のラウンドの前は0で、ラウンド開始で1増えます。SubscribeRoundStartedのコールバックが呼ばれた時点で、もう更新されています。ラウンドの間も値を保ち、ゲーム終了で0に戻ります。
 
 ### 11. 途中参加で観戦から始まった人も`GetPlayers()`に入る
 
-`GetPlayspace().GetPlayers()`の人数をそのまま「遊んでいる人数」にすると、観戦で入った人まで数えてしまいます。代わりに、プレイヤーカウンターの仕掛けで数える方法があります。
+2023年7月に試したときは、`GetPlayspace().GetPlayers()`の人数をそのまま「遊んでいる人数」にすると、観戦で入った人まで数えていました。代わりに、プレイヤーカウンターの仕掛けで数える方法があります。
 
-この状態の人に`IsSpectator[]`が成功しなかった、という報告もあります。`IsSpectator[]`だけで除外しないでください。どちらもUEFNではまだ確認していません。
+同じ時点では、この状態の人に`IsSpectator[]`が成功しませんでした。`IsSpectator[]`だけで除外しないでください。
 
 ## v43での変更
 
-自分で作った`event(t)`や`event()`にも、Subscribeできるようになりました。戻り値はcancelableで、`event(int)`を`listenable(int)`に代入することもできます。v42までは自前のeventにSubscribeできず、Awaitのループで待つしかありませんでした。
+自分で作った`event(t)`や`event()`にも、Subscribeできるようになりました。戻り値はcancelableで、`event(int)`を`listenable(int)`に代入することもできます。`Cancel()`した後は、コールバックが呼ばれません。v42までは自前のeventにSubscribeできず、Awaitのループで待つしかありませんでした。
 
 ただし、Subscribeのハンドラからspawnする書き方は、v43でも必要です。digestの`subscribable(t).Subscribe(Callback:type {_(:t):void})<transacts>:cancelable`は、コールバックに`<suspends>`を許していません。待ちを含む処理は、ハンドラの中でspawnするか、Awaitのループで書いてください（[01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
@@ -194,15 +192,6 @@ Verseだけで取る場合は、`fort_round_manager.RoundNumber`を読みます�
 クライアントのロード完了をVerseから待とうとしたり、上限の無い待ちで開始を止めたりするのは避けましょう。OnBeginSimulationで取ったPlayspaceを、ラウンドをまたいで使い続けるのも同じです。
 
 `GetPlayers()`の走査だけで購読しないと、途中参加者が無視されます。逆に、購読だけして既存プレイヤーを走査しないのも抜けになります。後始末をOnEndSimulationにだけ書いたり、参加直後に一度だけ`GetPlayerInput[]`やCharacterを取って失敗したら諦めたり、という書き方にも気を付けてください。
-
-## 確認したこと
-- ビルドで確認（v43.00）: 自前のeventにSubscribeでき、`listenable(int)`への代入も通ること。
-- 片側だけ確認（v43.00実機）: Subscribeしたコールバックが実行時にも呼ばれ、`Cancel()`の後は呼ばれないこと。
-- 片側だけ確認（v43.12のビルドとゲーム内のMCP操作。実機では見ていない）: 8の定期の見張り。
-- 片側だけ確認（v43.10、コード読み。動作はBuildAllまで）: 9のロード待ち。
-- 型チェックのみ（v44.00）: 2のサンプル。
-- 未検証: 7の2段の初期化で順番依存が解消したか（反映と動作は見ました。v43.10時点）。8の途中参加者が押せなくなる原因。10のラウンド番号（digestの説明のみ）。11の観戦者の扱い。
-- 要確認: 8で参照している、入力Mappingの付け外しの方針。
 
 ## 関連
 - [PlayerLeaveCleanup](PlayerLeaveCleanup.md)

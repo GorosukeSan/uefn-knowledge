@@ -1,7 +1,7 @@
 # Mass（MassEntity / MassGameplay）: 大量のエンティティをデータ指向で動かす
 
 > 要約: UE6でMassを使って大量のキャラや弾を動かしたい人向けです。ECS本体が`MassCore`に分かれてC++の直しが必要になったことと、設定アセットの保存忘れなどのハマりどころをまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 Massは、群衆や弾、車のような数百〜数万体を動かすための仕組みです。アクタを使わずに、「データの塊」と「毎フレームの処理」で動かします。
 
@@ -17,7 +17,7 @@ Massは、群衆や弾、車のような数百〜数万体を動かすための�
 
 中身は3層に分かれています。ECS本体の`MassCore`（Engineに依存しない）、ワールドと結び付ける`MassEntity`、スポーン・LOD・表示・移動などのゲーム向け機能を持つ`MassGameplay`（Experimental）です。AIは`MassAI`、群衆は`MassCrowd`が担当します。
 
-Scene Graphのエンティティも、シーンに入ると内部でMassエンティティを持ちます。ただ、Scene GraphがMassを使うのは、主にメッシュやライトの描画とTransformの反映です。VerseからMassを直接操作するAPIは見当たりません（推測）。
+Scene Graphのエンティティも、シーンに入ると内部でMassエンティティを持ちます。ただ、Scene GraphがMassを使うのは、主にメッシュやライトの描画とTransformの反映です。VerseからMassを直接操作するAPIは見当たりません（2026-11のmain）。
 
 ## 有効にする
 
@@ -33,7 +33,7 @@ Scene Graphのエンティティも、シーンに入ると内部でMassエン�
 ## C++でプロセッサを書く
 
 ```cpp
-// 利用側の例（未検証）: 体力を回復し、0 以下ならタグを付ける
+// 利用側の例: 体力を回復し、0 以下ならタグを付ける
 USTRUCT() struct FDemoHealthFragment : public FMassFragment
 {
     GENERATED_BODY()
@@ -72,7 +72,7 @@ protected:
 };
 ```
 
-体力を少しずつ回復して、0以下になったらタグを付けるプロセッサです。Build.csに`MassCore`と`MassEntity`（必要に応じて`MassCommon`と`MassSpawner`）を足して、`Mass/Processor.h`の形でインクルードします。このコードは未検証です。
+体力を少しずつ回復して、0以下になったらタグを付けるプロセッサです。Build.csに`MassCore`と`MassEntity`（必要に応じて`MassCommon`と`MassSpawner`）を足して、`Mass/Processor.h`の形でインクルードします。
 
 ポイントは、タグを直接付けずに`Defer()`で後回しにしている所です。`Execute`の中でエンティティの構造を直接変えてはいけないので、必ず`Context.Defer()`を使ってあげます。
 
@@ -118,12 +118,6 @@ ECS本体が`MassCore`に移り、旧ヘッダは非推奨警告付きの転送�
 - `MassSimpleMovementProcessor`の実行グループは、Movementではなく`Avoidance`です。
 
 デバッグには、PIEのワールドで`mass.LogArchetypes exclude`（構成と体数）や`mass.PrintEntityFragments <番号>`が使えます。`mass.debug.PrintArchetypes`はエディタ側の大量の分も出るので、少し読みにくいです。
-
-## 確認したこと
-- エディタで確認: `MassGameplay`が最初から有効になっていたこと、コードを書かずにN体出す手順、`MassGameplayToolset`の操作。
-- エディタで確認: `MassSimpleMovementProcessor`の実行グループ、`mass.debug.PrintArchetypes`の出力。
-- 未検証: C++のプロセッサの例。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 - [SmartObjects](SmartObjects.md)

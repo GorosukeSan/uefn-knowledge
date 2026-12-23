@@ -1,7 +1,7 @@
 # cosmetic_loadout_component
 
 > Summary: Lives on the base character entity
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Characters/Cosmetics`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## Declaration
 ```verse
@@ -30,6 +30,3 @@ cosmetic_loadout_component<native><public> := class<final_super><epic_internal>(
 | --- | --- |
 | [SetCosmetic](SetCosmetic.md) | Put NewCosmetic in Category, replacing whatever occupied it. |
 | [OnAddedToScene](OnAddedToScene.md) | Applies the authored loadout through the same path a runtime change takes. |
-
-## Behavior in the editor
-(Unverified)

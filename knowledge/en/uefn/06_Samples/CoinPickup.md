@@ -1,7 +1,7 @@
 # Collect coins on touch and respawn them
 
 > Summary: Use this when you place coins on a course or map, count them per player, and bring a collected coin back after a while.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 If every coin keeps its own count, you never get a total per player. And if a taken coin stays in place, one coin can be counted again and again.
@@ -166,10 +166,7 @@ Call `Bank.GetCoins(Agent)` from a component under the same parent. To pay with 
 
 ## Anti-patterns
 - Using the standard cube as a pickup area pushes players out. Use an overlap mesh ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
-- What happens when a player is still overlapping at the moment of respawn is not verified in UEFN.
 - The count is not saved. For persistence, see [SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md).
-
-Verification: the sample and fragments are type-checked on v44.10. Behavior in UEFN is unverified.
 
 ## Related
 - [Volume and zone design](../02_SceneGraphDesign/VolumeZoneDesign.md)

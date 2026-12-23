@@ -1,7 +1,7 @@
 # creative_object_interface.GetTags
 
 > 要約: `CreativeObject` のタグを調べられる `tag_view` を返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # trigger_device
 
 > Summary: Used to relay events to other linked devices.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -27,6 +27,3 @@ trigger_device<public> := class<concrete><final>(trigger_base_device):
 | Function | Description (digest) |
 | --- | --- |
 | [Trigger](Trigger.md) | Triggers this device with `Agent` being passed as the `agent` that triggered the action. Use an `agent` reference when t |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

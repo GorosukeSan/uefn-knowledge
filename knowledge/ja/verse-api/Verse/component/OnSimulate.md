@@ -1,7 +1,7 @@
 # component.OnSimulate
 
 > 要約: シミュレーション開始後に呼ばれる非同期の関数。entity がシーンから外れると止められる。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -18,8 +18,8 @@ OnSimulate<native_callable><protected>()<suspends>:void = external {}
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `付けて 0.1 秒後に entity を RemoveFromParent → ライフサイクルの記録` → `log=Added,Begin,Simulate,End,Removing`
-- 確認済み（v44.00 実機、呼ばれた順の記録と、終了後にループの回数が増えないこと）: `コールバックの中と外で component.IsInScene・entity.IsInScene・IsSimulating を記録する（入れる前 → 入れた後 → 外した後）` → `before=00 in=11 after=00 log=added:110,sim:111,end:111,removing:110 ticks=4 endTicks=4`
+- v44.00: `付けて 0.1 秒後に entity を RemoveFromParent → ライフサイクルの記録` → `log=Added,Begin,Simulate,End,Removing`
+- v44.00: `コールバックの中と外で component.IsInScene・entity.IsInScene・IsSimulating を記録する（入れる前 → 入れた後 → 外した後）` → `before=00 in=11 after=00 log=added:110,sim:111,end:111,removing:110 ticks=4 endTicks=4`
 
 ## 例
 ```verse

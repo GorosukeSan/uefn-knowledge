@@ -1,7 +1,7 @@
 # task
 
 > 要約: `awaitable(t)` を実装する抽象タスク型 `task`。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Concurrency`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Concurrency`
 
 ## 宣言
 ```verse

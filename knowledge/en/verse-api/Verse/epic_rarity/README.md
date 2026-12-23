@@ -1,7 +1,7 @@
 # epic_rarity
 
 > Summary: epic_rarity
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ epic_rarity<public> := class<allocates>(rare_rarity):
 | `Color` | `Color<override>:color = external {}` |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Color of epic_rarity and casts to rare_rarity / legendary_rarity` → `color=(R=0.133192,G=0.040255,B=0.191768) isRare=true isLegendary=false`
+- v44.00: `Color of epic_rarity and casts to rare_rarity / legendary_rarity` → `color=(R=0.133192,G=0.040255,B=0.191768) isRare=true isLegendary=false`
 
 ## Example
 ```verse

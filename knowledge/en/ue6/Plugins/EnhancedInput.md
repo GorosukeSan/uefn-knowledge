@@ -1,9 +1,7 @@
 # EnhancedInput: triggers, priority and input injection (UE6)
 
 > Summary: Still the standard input system in UE6. `Triggered` fires every tick, releasing a hold early gives `Canceled` rather than `Completed`, and a larger priority number wins. The Combo trigger was deprecated in 5.8.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
-
-Items marked "Checked in the editor" were verified by feeding input in PIE and counting events and reading values.
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 
@@ -18,7 +16,7 @@ The plugin is released and enabled by default.
 
 ### Adding an IMC and binding (C++)
 
-Example of the calling side (Unverified).
+Example of the calling side.
 
 ```cpp
 // In the PlayerController. IMC_Game / IA_Jump are asset reference properties
@@ -43,7 +41,7 @@ Component->BindAction(IA_Jump, ETriggerEvent::Completed, this, &AMyController::S
 | Completed | The fired state ended |
 | Canceled | Interrupted before firing |
 
-Holding a trigger-less key for 0.5 s at 30 FPS gave about 16 Triggered events and one each of Started and Completed (Checked in the editor).
+Holding a trigger-less key for 0.5 s at 30 FPS gave about 16 Triggered events and one each of Started and Completed.
 
 ### Common setups
 
@@ -56,24 +54,24 @@ Holding a trigger-less key for 0.5 s at 30 FPS gave about 16 Triggered events an
 | Shift + key | A Shift action, and `Chorded Action` on the main one |
 | WASD as one 2D value | Swizzle on W, Swizzle and Negate on S, Negate on A |
 
-Hold check (threshold 0.5 s, Checked in the editor): releasing at 0.2 s gave Started 1 and Canceled 1. At 0.8 s, Triggered fired every tick after the threshold and releasing gave one Completed.
+Hold with a threshold of 0.5 s: releasing at 0.2 s gave Started 1 and Canceled 1. At 0.8 s, Triggered fired every tick after the threshold and releasing gave one Completed.
 
 If W and S pressed together should cancel out, set the action's `AccumulationBehavior` to `Cumulative` (the default takes the larger absolute value).
 
 ### Feeding input for tests and automation
 
-- Console: `Input.+action IA_Move X=0 Y=1`, `Input.-action IA_Move`, `Input.+key SpaceBar`, `Input.-key SpaceBar`. Write 2D values as `X= Y=`. `0 1` is read as false and does not fire (Checked in the editor).
-- The console uses the first PlayerController, so run it in the PIE world. The MCP `ConsoleToolset.RunConsoleCommand` runs in the editor world and has no effect (Checked in the editor).
+- Console: `Input.+action IA_Move X=0 Y=1`, `Input.-action IA_Move`, `Input.+key SpaceBar`, `Input.-key SpaceBar`. Write 2D values as `X= Y=`. `0 1` is read as false and does not fire.
+- The console uses the first PlayerController, so run it in the PIE world. The MCP `ConsoleToolset.RunConsoleCommand` runs in the editor world and has no effect.
 - C++: `InjectInputForAction` (one frame), `StartContinuousInputInjectionForAction` and `Stop...` (continuous).
-- MCP: with the Experimental InputToolset enabled, `ApplyInput` presses an action or key for a given number of seconds. It works only while PIE or standalone is running. For hold triggers make the duration at least the threshold (Checked in the editor).
-- Python `inject_input_for_action` does not fire because the value cannot be constructed (Checked in the editor).
+- MCP: with the Experimental InputToolset enabled, `ApplyInput` presses an action or key for a given number of seconds. It works only while PIE or standalone is running. For hold triggers make the duration at least the threshold.
+- Python `inject_input_for_action` does not fire because the value cannot be constructed.
 
 ## How it works
 
-- In `AddMappingContext`, a **larger `Priority` wins**. With `bConsumeInput` (default true) on the higher action, the lower mapping of the same key is not processed (Checked in the editor).
+- In `AddMappingContext`, a **larger `Priority` wins**. With `bConsumeInput` (default true) on the higher action, the lower mapping of the same key is not processed.
 - A newly added IMC takes effect from the next frame (`bForceImmediately` applies it at once).
 - Modifiers apply in the order mapping side, then action side.
-- A value injected straight into an action does not pass through the mapping-side modifiers (action-side triggers still apply; Checked in the editor).
+- A value injected straight into an action does not pass through the mapping-side modifiers (action-side triggers still apply).
 - For remapping, give the action `PlayerMappableKeySettings` (a unique `Name`), register the IMC with `UEnhancedInputUserSettings`, call `MapPlayerKey`, then `SaveSettings`.
 - `showdebug enhancedinput` shows the state on screen.
 

@@ -1,7 +1,7 @@
 # powerup_device.GetDuration
 
 > Summary: Returns the *Duration* that this powerup will be active for on any player it is applied to.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -11,9 +11,6 @@ GetDuration<public>()<transacts>:float = external {}
 
 ## Properties (from the declaration)
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

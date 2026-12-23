@@ -1,7 +1,7 @@
 # entity.PlaySkeletalAnimation
 
 > 要約: `Entity` にスケルタルアニメーション `Animation` を再生させる。イーズイン／イーズアウトの `easing_window` を任意で指定できる。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

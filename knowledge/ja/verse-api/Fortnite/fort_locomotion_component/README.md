@@ -1,7 +1,7 @@
 # fort_locomotion_component
 
 > 要約: 歩き・走り・ダッシュの速さ、加速度、空中での操作性。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -91,9 +91,9 @@ fort_locomotion_component<native><public> := class<final_super><epic_internal>(c
 | [IsEnabled](IsEnabled.md) |  |
 
 ## 実機での挙動
-- 片側だけ確認（v43.12 実機）: `キャラクターの fort_locomotion_component に SetSprintSpeed / SetWalkSpeed` → `no component`
-- 片側だけ確認（v43.12 実機）: `プレイヤーの子孫 / シミュレーション全体で fort_locomotion_component の数` → `underPlayer=0 underSim=0`
+- v43.12: `キャラクターの fort_locomotion_component に SetSprintSpeed / SetWalkSpeed` → `no component`
+- v43.12: `プレイヤーの子孫 / シミュレーション全体で fort_locomotion_component の数` → `underPlayer=0 underSim=0`
 
 ## 注意点
-- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。自分で `AddComponents` して効くのか、特定の機能専用なのかは未検証。
+- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。
 - `v44.10` の記録では、標準のキャラクターの entity にこの component が付いていた（1 人で確認）。

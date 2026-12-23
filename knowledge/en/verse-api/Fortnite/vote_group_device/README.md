@@ -1,7 +1,7 @@
 # vote_group_device
 
 > Summary: Represents a poll. For example, in a poll “What to have for lunch?” the group represents the question and contains the possible answers. Owns the overall state of the poll and keeps track of available options. A group can have multiple options, connected via an internal ID.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -60,4 +60,4 @@ vote_group_device<public> := class<concrete><final>(creative_device_base):
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): placing the Simple Voting group / option from the asset in the editor returns an error, but they are placed and work (as placed, the option was connected to the group)
+- v44.00: placing the Simple Voting group / option from the asset in the editor returns an error, but they are placed and work (as placed, the option was connected to the group)

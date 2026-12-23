@@ -1,7 +1,7 @@
 # widget.SetEnabled
 
 > 要約: 操作を受け付けるかどうかを設定する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -13,8 +13,8 @@ SetEnabled<native><public>(InIsEnabled:logic):void
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `画面上の button_loud で SetEnabled(false) → true` → `onScreen: false->false true->true`
-- 確認済み（v44.00 実機、Get の読み返しと、画面の前後）: 画面: 無効にしたボタンが灰色で薄くなった
+- v44.00: `画面上の button_loud で SetEnabled(false) → true` → `onScreen: false->false true->true`
+- v44.00: 画面: 無効にしたボタンが灰色で薄くなった
 
 ## 仕様（宣言）
 - digest の説明は「プレイヤーがこの widget を操作できるかを切り替える」。`false` にしても見た目の表示状態（`widget_visibility`）は変わらない。見た目と操作は別のメソッド。

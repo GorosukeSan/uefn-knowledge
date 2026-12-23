@@ -1,7 +1,7 @@
 # fort_character.ApplyForce
 
 > Summary: Apply a force to a ‘fort_character’ with units in Newtons. Will not do anything if physics is disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ ApplyForce<public>(Force:(/Verse.org/SpatialMath:)vector3):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `ApplyForce of 500000 upward → velocity after 0.1 seconds` → `v0=(L=0.000000,U=0.000000,F=0.000000) v1=(L=0.000000,U=0.000000,F=0.000000)`
+- v43.12: `ApplyForce of 500000 upward → velocity after 0.1 seconds` → `v0=(L=0.000000,U=0.000000,F=0.000000) v1=(L=0.000000,U=0.000000,F=0.000000)`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `While falling, push sideways with SetLinearVelocity / ApplyLinearImpulse (mass × 1000) / ApplyForce (5 frames)` → both the velocity reading and the position difference stayed 0. On the characters of this island it did not move either on the ground or in the air (reason not verified)
+- v44.00: `While falling, push sideways with SetLinearVelocity / ApplyLinearImpulse (mass × 1000) / ApplyForce (5 frames)` → both the velocity reading and the position difference stayed 0. On the characters of this island it did not move either on the ground or in the air
 
 ## Example
 ```verse

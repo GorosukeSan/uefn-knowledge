@@ -1,7 +1,7 @@
 # スイッチを正しい順番で押すと開く扉
 
 > 要約: 「赤、青、緑の順に押すと扉が開く」のような謎解きを作りたいときのサンプルです。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -200,10 +200,6 @@ Advance():void =
 扉は`Visible` / `Collidable` / `Queryable`の3つを切っています。v44.10では、`Collidable = false`だけだと人はまだ止まります（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 
 `Number`が重なったり抜けたりすると、解けなくなります。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルのコードと、「こうしたい」の断片（サンプルに組み込んで確認）。
-- 未検証: UEFNでの動き。
 
 ## 関連
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)

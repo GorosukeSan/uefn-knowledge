@@ -1,7 +1,7 @@
 # vehicle_spawner_baller_device
 
 > 要約: `vehicle_spawner_device` を継承し、Ballerを設定してスポーンさせるデバイス。エネルギー切れを知らせる `OutOfEnergyEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,6 +23,3 @@ vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_
 | 関数 | digest の説明 |
 | --- | --- |
 | [RefillEnergy](RefillEnergy.md) | Refills the vehicle's energy. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

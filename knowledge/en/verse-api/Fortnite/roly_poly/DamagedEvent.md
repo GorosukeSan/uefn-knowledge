@@ -1,7 +1,7 @@
 # roly_poly.DamagedEvent
 
 > Summary: Signaled when damage is applied to the Roly Poly.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ DamagedEvent<override>():listenable(damage_result) = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): subscribed and waited, but the event never arrived (health went 80 → 60 with Damage(20)). Reason not verified
+- v44.00: subscribed and waited, but the event never arrived (health went 80 → 60 with Damage(20)).
 
 ## Example
 ```verse

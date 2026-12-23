@@ -1,7 +1,7 @@
 # nitro_barrel_spawner_device
 
 > 要約: 破壊されると周囲にニトロを与える環境プロップを作るデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -63,6 +63,3 @@ nitro_barrel_spawner_device<public> := class<concrete><final>(creative_device_ba
 | [IsRespawnAllowed](IsRespawnAllowed.md) | Succeeds if the barrel has respawn allowed. |
 | [SetRespawnDelay](SetRespawnDelay.md) | Sets the delay time to respawn the barrel, clamped between `0.0` and `1000.0` seconds.This will override the delay timer |
 | [GetRespawnDelay](GetRespawnDelay.md) | Returns the delay between exploding and respawning (if allowed), in seconds. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

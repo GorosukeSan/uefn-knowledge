@@ -1,7 +1,7 @@
 # modifier_stack.AddModifier
 
 > 要約: modifier をスタックの最後に加える（既存のものの後で評価される）。外すための cancelable を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ AddModifier<public>(Modifier:modifier(t))<transacts>:cancelable = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `+1 → ×2 の順に積んで 3 を評価、+1 を Cancel（2 回）` → `add1_then_mul2(3)=8 afterCancelAdd=6 cancelTwice=6`
+- v44.00: `+1 → ×2 の順に積んで 3 を評価、+1 を Cancel（2 回）` → `add1_then_mul2(3)=8 afterCancelAdd=6 cancelTwice=6`
 
 ## 例
 ```verse

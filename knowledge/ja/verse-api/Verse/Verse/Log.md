@@ -1,7 +1,7 @@
 # Verse.Log
 
 > 要約: 底 B の対数 `Log(B, X)`（**底が先**）。中身は `Ln(X) / Ln(B)` なので、結果が整数になるはずでも誤差が出る（`Log(10.0, 1000.0)` は 2.9999999999999996 で、`Floor` すると 2）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -13,8 +13,8 @@ Log<public>(B:float, X:float)<reads><predicts>:float = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Log(10,1000), Log(2,8)` → `3.000000 3.000000`
-- 確認済み（v44.00 実機、逆関数・定義の式との一致）: `Exp・Log を互いの逆関数と Pow で、双曲線・三角関数を定義の式で比べる` → `exp/pow=1 log(exp)=1 log2(8)=1 sinh=1 cosh=1 tanh=1 artanh=1 tan=1 arccos=1 arccosVsArcSin=1 sgn=1-101`
+- v44.00: `Log(10,1000), Log(2,8)` → `3.000000 3.000000`
+- v44.00: `Exp・Log を互いの逆関数と Pow で、双曲線・三角関数を定義の式で比べる` → `exp/pow=1 log(exp)=1 log2(8)=1 sinh=1 cosh=1 tanh=1 artanh=1 tan=1 arccos=1 arccosVsArcSin=1 sgn=1-101`
 
 ## 仕様
 ```verse

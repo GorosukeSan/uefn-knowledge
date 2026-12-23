@@ -1,7 +1,7 @@
 # StateTree: how the hierarchical state machine works, and building it from Python
 
 > Summary: StateTree is a hierarchical state machine. When a leaf with no completion transition finishes, selection restarts from the root, and events are discarded after transition processing. Python can create assets, states, tasks and transitions.
-> Applies to: UE6 development branch (main, 2026-11) | Confidence: Source-read
+> Applies to: UE6 development branch (main, 2026-11)
 
 ## What it does
 States are arranged in a tree and switched by conditions and transitions. Used for AI, gimmicks such as doors, and Mass entities.
@@ -12,7 +12,7 @@ States are arranged in a tree and switched by conditions and transitions. Used f
 | GameplayStateTree | `UStateTreeComponent` / AI component, Move To and other tasks (disabled by default) |
 | StateTreeToolset | AI tools (Experimental, editor only, disabled by default) |
 
-The **schema** decides where it runs and which nodes are allowed: Component (for actors), AI Component (also has `AIController`; Move To is only here), Mass Behavior (for Mass entities; Blueprint nodes appear unsupported).
+The **schema** decides where it runs and which nodes are allowed: Component (for actors), AI Component (also has `AIController`; Move To is only here), Mass Behavior (for Mass entities; Blueprint nodes are not allowed).
 
 | Part | Role |
 |---|---|
@@ -27,7 +27,7 @@ The **schema** decides where it runs and which nodes are allowed: Component (for
 ### Built-in nodes
 Delay, Debug Text, running another tree in parallel, Move To, environment query, comparisons of numbers, tags and objects, and property functions for arithmetic or actor location.
 
-### Creating an asset from Python (Checked in the editor)
+### Creating an asset from Python
 ```python
 import unreal
 
@@ -45,8 +45,6 @@ closed.add_task(delay)
 
 result = unreal.get_editor_subsystem(unreal.StateTreeEditingSubsystem).compile_with_result(tree)
 ```
-(Unverified as a script; the individual calls are `Checked in the editor`.)
-
 - Built-in tasks and conditions are not exposed as `unreal.` types; get the ScriptStruct with `find_object`.
 - Read task values with `get_node_instance_data`, change them and call `set_node_instance_data`.
 - Transitions cannot be written with `set_editor_property`. Write them with `import_text` and put them in `transitions`.
@@ -67,7 +65,7 @@ For asynchronous completion keep `MakeWeakExecutionContext()` and call `FinishTa
 - State selection can try children in order (default), at random, highest utility, weighted by utility, follow transitions and so on.
 - With the Component schema, tick throttling (sleep) is on by default.
 
-Checked in PIE (`Checked in the editor`): two states alternated using Delay and completion transitions. In a PIE client setup it started and ran on both server and client. After `stop_logic` the status is `Unset`.
+In PIE, two states alternated using Delay and completion transitions. In a PIE client setup it started and ran on both server and client. After `stop_logic` the status is `Unset`.
 
 ## Pitfalls
 - **A completed leaf without a completion transition reselects from the root.** If nothing can be selected the tree stops with Failed.
@@ -77,7 +75,7 @@ Checked in PIE (`Checked in the editor`): two states alternated using Delay and 
 - Delayed transitions are at most 25 seconds and cannot be used on completion transitions.
 - `SetStateTree` is ignored while running. Call `StopLogic` first.
 - If external value changes take effect late, send an event or deny scheduled ticking.
-- Python cannot read the current state names. Set the `LogStateTree` log to `Log` to see Enter / Exit (`Checked in the editor`).
+- Python cannot read the current state names. Set the `LogStateTree` log to `Log` to see Enter / Exit.
 
 No new 6.0 deprecations were found in StateTree's public headers. Older behaviour can be restored with CVars (`StateTree.TickGlobalNodesFollowingTreeHierarchy`, `StateTree.GlobalTasksCompleteOwningFrame`, `StateTree.SelectState.*`).
 

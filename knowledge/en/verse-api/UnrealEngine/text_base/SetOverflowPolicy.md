@@ -1,7 +1,7 @@
 # text_base.SetOverflowPolicy
 
 > Summary: Sets the policy that determine what happens when the text is longer than its allowed length.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetOverflowPolicy<native><public>(InOverflowPolicy:text_overflow_policy):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Set Ellipsis without adding to the screen, set Clip on screen and read it` → `offScreen(Ellipsis)=Ellipsis onScreen(Clip)=Clip`
-- Partially verified (v44.00, in the editor): screen: in a slot of width 200, it was not truncated even with Ellipsis and overflowed (condition not verified)
+- v44.00: `Set Ellipsis without adding to the screen, set Clip on screen and read it` → `offScreen(Ellipsis)=Ellipsis onScreen(Clip)=Clip`
+- v44.00: screen: in a slot of width 200, it was not truncated even with Ellipsis and overflowed
 
 ## Specification (declarations)
 - In the editor: `Ellipsis` could be set and read back even without being added to the screen. It could also be read back after returning to `Clip` on screen.

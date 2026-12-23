@@ -1,7 +1,7 @@
 # roly_poly.HealedEvent
 
 > 要約: ローリーポリーが回復されたときに通知されるイベント。`healing_result` を送る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ HealedEvent<override>():listenable(healing_result) = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: 購読して待ったが、イベントは 1 回も届かなかった（Heal(30) で体力は 50 → 80 に増えた）。理由は未確認
+- v44.00: 購読して待ったが、イベントは 1 回も届かなかった（Heal(30) で体力は 50 → 80 に増えた）。
 
 ## 例
 ```verse

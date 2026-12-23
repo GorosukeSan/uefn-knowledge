@@ -1,7 +1,7 @@
 # decides
 
 > 要約: `<decides>`の関数を呼んだらエラーになる、というときのために、角かっこでの呼び方と一緒に書く指定子を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.10
 
 ## 書き方
 ```verse
@@ -68,10 +68,6 @@ Positiveは、falseを返す代わりに失敗する関数です。`Value > 0`�
 戻り値が`void`の`<decides>`関数では、`if`の中に`return`を書くとV3535になります。
 
 overrideで`<decides>`を足すと、V3532やV3523になります。外すほうは通ります。
-
-## 確認したこと
-- 確認済み（v44.10）: 失敗した関数の中の`set`は戻り、成功した場合は残ること。
-- 確認済み（v44.10）: `if`の3つ目の条件で失敗すると、前の2つの`set`も戻ってからelseに進むこと。
 
 ## 関連
 [failure](failure.md) ／ [if](if.md) ／ [option](option.md) ／ [effects](effects.md) ／ [transacts](transacts.md) ／ [computes](computes.md) ／ [suspends](suspends.md) ／ [constructor](constructor.md)

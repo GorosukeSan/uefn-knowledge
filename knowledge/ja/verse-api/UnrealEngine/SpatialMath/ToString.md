@@ -1,7 +1,7 @@
 # SpatialMath.ToString
 
 > 要約: （旧来の型）回転・ベクトルの文字列表現。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 宣言
 ```verse
@@ -32,10 +32,10 @@
 | vector2 | `"\{x={V.X},y={V.Y}\}"` | `{x=1.000000,y=2.000000}` |
 | vector2i | `"\{x={V.X},y={V.Y}\}"` | `{x=2,y=3}` |
 | rotation | `"Axis: {Rotation.GetAxis()} Angle: {RadiansToDegrees(Rotation.GetAngle())}"` | `Axis: {x=0.000000,y=0.000000,z=1.000000} Angle: 90.000000` |
-- 片側だけ確認（v43.12 実機）: vector2i `{x=2,y=3}`、rotation `Axis: {x=0.000000,y=0.000000,z=1.000000} Angle: 90.000000`。
+- v43.12: vector2i `{x=2,y=3}`、rotation `Axis: {x=0.000000,y=0.000000,z=1.000000} Angle: 90.000000`。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Yaw90 の ToString` → `Axis: {x=0.000000,y=0.000000,z=1.000000} Angle: 90.000000`
+- v44.00: `Yaw90 の ToString` → `Axis: {x=0.000000,y=0.000000,z=1.000000} Angle: 90.000000`
 
 ## 注意点
 - 同じ「右へ 90 度」でも、こちらは `Axis: {…z=1…} Angle: 90`、/Verse.org の [ToString](../../Verse/SpatialMath/ToString.md) は `{Axis = {…Up = -1…}, Angle = 90}`（右手系の約束なので軸の符号が逆）。書式（`x=` と `Forward = `、区切りの空白）も違う。

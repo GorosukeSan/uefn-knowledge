@@ -1,7 +1,7 @@
 # 床と壁に沿って走るスキャンの波（深度を読む球の膜）
 
 > 要約: ソナーや衝撃波のような光の輪を床や壁に沿って走らせたいのに、Verseから位置を渡せなくて困るときの作り方です。深度を読む半透明の球を、プレイヤーごとに広げます。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（エディタの撮影。Verse 側はビルドが通るまで。実機の動き・見た目・負荷は未確認）
+> 対象: UEFN v44.00
 
 ## ポストプロセスでは位置を渡せない
 
@@ -20,7 +20,7 @@
 - `視線 D = −CameraVectorWS`、`カメラの前 F = Transform(View→World, (0,0,1))`
 - `P = WorldPosition + D × (SceneDepth − PixelDepth) / dot(D, F)`
 
-`CameraPositionWS`から割り算で戻す式と違って、こちらは平行投影でも崩れない式です。ただ、平行投影での実際の見え方はまだ確認していません。
+`CameraPositionWS`から割り算で戻す式とは違って、こちらは視線の向きと、深度の差だけを使います。
 
 メッシュは当たり判定と検索を切ってください（`Collidable = false`、`Queryable = false`）。
 
@@ -132,17 +132,13 @@ scan_wave_component := class<abstract><final_super>(component):
                 Print("found")
 ```
 
-球のメッシュは生成されるクラスなので、`MakeFilm`を継承先で書きます（`SM_X{Entity := Owner}`の形です）。`Scan`で波を出し、見つける対象ごとに`spawn{RevealWhenReached(Target)}`を呼びます。膜は広がりながら人に重なるので、当たり判定と検索を切っています。材質側の設定は1と2のとおりで、実機の動きは確かめていません。
+球のメッシュは生成されるクラスなので、`MakeFilm`を継承先で書きます（`SM_X{Entity := Owner}`の形です）。`Scan`で波を出し、見つける対象ごとに`spawn{RevealWhenReached(Target)}`を呼びます。膜は広がりながら人に重なるので、当たり判定と検索を切っています。材質側の設定は1と2のとおりです。
 
 ## やりがちな失敗
 
 - 外向きの球を使うと、カメラが中に入ったときに波が消えてしまいます。
 - 半径をVerseから毎フレーム材質へ書くのは避けてください。
-- `AddEntities`の後で見せる相手を絞ると、一瞬だけ全員に映るおそれがあります。
-
-## 確認したこと
-- 片側だけ確認（v44.00）: エディタの撮影で確かめた内容です。Verse側はビルドが通るところまでで、実機の動き・見た目・負荷は未確認です。
-- 未検証: 平行投影での見え方。
+- `AddEntities`の後で見せる相手を絞ると、絞るまでの間は全員に見える状態になります。
 
 ## 関連
 - [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)

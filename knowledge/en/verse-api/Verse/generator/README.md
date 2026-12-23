@@ -1,7 +1,7 @@
 # generator
 
 > Summary: generator
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: 
+> Applies to: UEFN v44.10 | Module:
 
 ## Declaration
 ```verse
@@ -42,7 +42,7 @@ generator(t)        # 組み込みの型を作る式。丸かっこで書く
 No official explanation from Epic has been found. What follows is organized by basis.
 - The name `generator` has been reserved since the first version of Verse as "a word reserved for future use" (`ReservedFuture`), and became usable as a type in FN 29.30.
 - The array version of tag search, `GetCreativeObjectsWithTag(s)` (which returns `[]creative_object_interface`), became `@deprecated` and was replaced by the generator version, `FindCreativeObjectsWithTag` (v43.12 digest).
-- If the return type is only "something you can loop over with `for`", user code does not change even if the contents are later made lazy (search only as much as you iterate, and stop searching the rest if you exit early). If `[]t` were returned from the start, users would use `Length` and indexing, so making it lazy would break them. This is thought to be why they are kept separate: to leave room for this swap.
+- If the return type is only "something you can loop over with `for`", user code does not change even if the contents are later made lazy (search only as much as you iterate, and stop searching the rest if you exit early). If `[]t` were returned from the start, users would use `Length` and indexing, so making it lazy would break them.
 **Community explanation (unofficial)**
 - On the Epic developer forums (2024-11), a user (not an Epic staff member) answered "because performance problems were found with arrays". There is no official confirmation.
 **Relation to the current implementation**

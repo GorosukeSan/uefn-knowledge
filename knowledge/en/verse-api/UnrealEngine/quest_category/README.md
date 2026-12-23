@@ -1,7 +1,7 @@
 # quest_category
 
 > Summary: A category to represent a set of quests, usually for UI purposes.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

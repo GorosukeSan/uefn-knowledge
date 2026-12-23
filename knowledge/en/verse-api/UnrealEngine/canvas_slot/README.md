@@ -1,7 +1,7 @@
 # canvas_slot
 
 > Summary: Slot for a canvas widget.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Temporary/UI`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
 
 ## Declaration
 ```verse
@@ -41,5 +41,5 @@ canvas_slot<native><public> := struct:
 | `Widget` | `Widget<native><public>:widget` | The widget assigned to this slot. |
 
 ## Specification (declarations)
-- `Anchors` is `Minimum` and `Maximum` (both `vector2`). The range is 0.0 to 1.0 (digest). Out-of-range values such as `anchors{Minimum := vector2{X := -1.0, Y := 5.0}}` also compile. There may be no range check at runtime either, but this is not verified in the editor.
+- `Anchors` is `Minimum` and `Maximum` (both `vector2`). The range is 0.0 to 1.0 (digest). Out-of-range values such as `anchors{Minimum := vector2{X := -1.0, Y := 5.0}}` also compile.
 - When `SizeToContent` is `true`, the size of `Offsets` is ignored and the widget's desired size is used (digest). In `MakeCanvasSlot`, omitting `?Size` gives `true`, passing it gives `false` (in the editor).

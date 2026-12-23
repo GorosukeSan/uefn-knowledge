@@ -1,7 +1,7 @@
 # loot_pool
 
 > 要約: ルートを生成するクラスすべての基底クラス（抽象）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

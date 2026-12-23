@@ -1,7 +1,7 @@
 # 見えない壁を作る（人が止まるかはQueryableで決まる）
 
 > 要約: collision_boxを置いたのに人がすり抜ける、Collidableをfalseにしたのにまだぶつかる、という場合の当たり判定の話です。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（CollidableとQueryableの違い、collisionの形に乗れないこと）。サンプルコードは型チェックまでで、この形のままUEFNでは動かしていません
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -47,7 +47,7 @@ blinking_wall_component<public> := class<final_super>(component):
 | 進む先に何があるかを調べる | `FindSweepHits`と、同じ形 |
 
 ### CollidableとQueryable
-| Collidable | Queryable | 上から落とした人 |
+| Collidable | Queryable | 上から落とした人（v44.10） |
 |---|---|---|
 | true | true | 乗ります |
 | false | true | 乗ります |
@@ -111,11 +111,6 @@ sphere_census_component<public> := class<final_super>(component):
 - `collision_box`を作れば見えない壁になる、というわけではありません。
 - すり抜けさせたいときに、`Collidable = false`だけにしないでください。
 - `Queryable = false`にすると検知も止まります。
-
-## 確認したこと
-- 確認済み（v44.10、2とおり）: `Collidable`と`Queryable`の表（床に乗る・壁で押す）、collisionの形に乗れないこと。
-- 型チェックで確認（v44.10）: サンプルのコード。
-- 未検証: サンプルを組み立てた形のままでの動き（実行中の切り替えと、球の範囲の人数）、物理で動く物との当たり、自作メッシュで当たりのプロファイルを変えた場合。
 
 ## 関連
 - [VolumeZoneDesign](VolumeZoneDesign.md)

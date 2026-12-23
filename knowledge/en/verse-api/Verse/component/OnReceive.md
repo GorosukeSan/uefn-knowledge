@@ -1,7 +1,7 @@
 # component.OnReceive
 
 > Summary: Respond to a scene event. Return true to consume the event and halt propagation to the next entity.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -17,11 +17,11 @@ OnReceive<native_callable><protected>(SceneEvent:scene_event):logic = external {
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SendDown a normal event and a consuming event to an entity with one receiver` → `normal ret=false received=1 | consume ret=true received=2`
-- Partially verified (v44.00, in the editor): `SendDown to a component attached to an entity outside the scene` → `notInScene ret=false received=0`
+- v44.00: `SendDown a normal event and a consuming event to an entity with one receiver` → `normal ret=false received=1 | consume ret=true received=2`
+- v44.00: `SendDown to a component attached to an entity outside the scene` → `notInScene ret=false received=0`
 
 ## Specification
-- Returning `true` stops the event from going to the next entity (descendants for `SendDown`, ancestors for `SendUp`). It still reaches the remaining components on the same entity (verified (v43.00, in the editor)).
+- Returning `true` stops the event from going to the next entity (descendants for `SendDown`, ancestors for `SendUp`). It still reaches the remaining components on the same entity (v43.00).
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # voice_channel.EndBroadcastEvent
 
 > Summary: Signalled when a member of this channel stops speaking on it. Returns a subscribable with a payload of the `agent` that stopped speaking.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ EndBroadcastEvent<public>():listenable(agent) = external {}
 - `@available {MinUploadedAtFNVersion := 4220}` (usable in projects uploaded with v42.20 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Register a player as a member → number of times heard in a 0.5-second subscription (no voice was spoken)` → `subscribed end=0`
+- v44.00: `Register a player as a member → number of times heard in a 0.5-second subscription (no voice was spoken)` → `subscribed end=0`
 
 ## Example
 ```verse

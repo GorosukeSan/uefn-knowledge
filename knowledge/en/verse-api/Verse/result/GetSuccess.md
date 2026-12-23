@@ -1,7 +1,7 @@
 # result.GetSuccess
 
 > Summary: Returns the success data of the specified type.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ GetSuccess<native_callable><public>()<computes><decides>:success_type
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `MakeSuccess(5).GetSuccess[] and MakeError("bad").GetSuccess[]` → `success=5 onError=fail`
+- v44.00: `MakeSuccess(5).GetSuccess[] and MakeError("bad").GetSuccess[]` → `success=5 onError=fail`
 
 ## Example
 ```verse

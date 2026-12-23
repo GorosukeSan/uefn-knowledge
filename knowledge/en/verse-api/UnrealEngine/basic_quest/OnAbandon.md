@@ -1,7 +1,7 @@
 # basic_quest.OnAbandon
 
 > Summary: Called when a participant abandons this quest; withdraws an `agent_quest_participant` membership's `Objective` contribution, mirroring `OnJoin`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<override><native><native_callable>(Participant:(/Verse.org:)Progressio
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Activate → Join → Abandon` → `log=[activate,join,abandon]`
+- v44.00: `Activate → Join → Abandon` → `log=[activate,join,abandon]`
 
 ## Example
 ```verse

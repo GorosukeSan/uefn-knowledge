@@ -1,7 +1,7 @@
 # bank_vault_device.Disable
 
 > 要約: デバイスを無効にする（無効中は手順を始められない）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ Disable<override>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Disable → IsEnabled → StartSequence → IsSequenceActive` → `enabled=false sequenceAfterStart=false`
+- v44.00: `Disable → IsEnabled → StartSequence → IsSequenceActive` → `enabled=false sequenceAfterStart=false`
 <!-- CHK:BEGIN -->
 
 ## 例

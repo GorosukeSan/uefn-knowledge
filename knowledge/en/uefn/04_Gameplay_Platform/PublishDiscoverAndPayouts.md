@@ -1,7 +1,7 @@
 # Publishing flow, Discover ranking and revenue (Creator Portal)
 
-> Summary: the stages from publishing an island to appearing in Discover (private version → release → review → published), how Discover evaluates and orders islands, and engagement payout, in-island transactions, the developer wallet and Sponsored Row. Amounts, rates and dates are from the official documentation (checked 2026-12-17) and can change.
-> Applies to: UEFN v44.10 | Confidence: Official docs (not checked in a live session)
+> Summary: the stages from publishing an island to appearing in Discover (private version → release → review → published), how Discover evaluates and orders islands, and engagement payout, in-island transactions, the developer wallet and Sponsored Row. Amounts, rates and dates are from the official documentation (as of 2026-12-17) and can change.
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - Publishing is mostly work in Creator Portal and is invisible from code or UEFN settings. Review, genre and thumbnail handling change how an island appears in Discover.
@@ -32,17 +32,17 @@
 - **Search**: keyword matching combined with semantic similarity; ordering uses similarity, matches, current CCU, recent search counts and more.
 - Main reasons for being excluded from Discover (human judgment): duplication (nearly the same as your own or another island), thin gameplay, thumbnail not matching the content. Fix and republish to become eligible again.
 
-### 3. Engagement payout (official documentation, checked 2026-12-17)
+### 3. Engagement payout
 - 40% of net revenue from the Item Shop and real-money purchases goes into the engagement pool, plus 50% of Sponsored Row revenue (100% from the start of the feature until the end of 2026). The pool is distributed to developers' and Epic's islands.
 - Formula factors: engaged playtime, island retention, playtime in the week before and after V-Bucks spending in the Item Shop, new player acquisition, and returning player acquisition (not playing for half a year or more). 75% of what an acquired player spends in the Shop over the next 6 months goes to the island. When a player's first day spans several islands, the island reached first through search or a direct link gets it all; through Discover it is split by first-day time. Link attribution covers new players on PC and returning players on PC and mobile only, and is unavailable in the EU.
 - Periods are calendar months and payment is 30 days after month end. Ages 18+ only. Participation requires a real-money purchase via Epic Payments in the past 365 days, or having spent 20 dollars or more in Fortnite in the past 365 days (purchases with gift card or account balance do not count). The IP share of a brand island remains even if the brand is removed later.
 - **Not eligible**: islands using custom player characters cannot earn payout (in-island transactions are allowed). **Islands published on or after 2026-12-02 that permanently replace player outfits with custom ones are not eligible.** Islands published before that have a grace period until 2027-03-31, but lose it if they add more custom outfits or more uses of them.
 
-### 4. In-island transactions (official documentation, checked 2026-12-17)
+### 4. In-island transactions
 - The developer share is normally 50% of V-Bucks value. According to the developer program FAQ it is 100% from 2026-01-09 to 2027-01-31. The dates can change, so check the official page before relying on them.
 - The value of one V-Buck is computed monthly as real-money V-Bucks purchases (in USD) minus platform and store fees (from 12% on Epic Games Store to 30% on current consoles, average 26%), divided by all V-Bucks spent. The normal 50% is about 37% of player spending and the 100% period about 74%. Refunds are deducted from the following month. Monthly details appear the month after the sale.
 
-### 5. Payments and tax (official documentation, checked 2026-12-17)
+### 5. Payments and tax
 - The default is Developer V-Bucks (developer wallet). Engagement payout and in-island transactions are granted on the same schedule, in units of 50 with remainders carried over. Purchased or earned V-Bucks are spent before wallet V-Bucks.
 - Cashing out: after setting up a tax profile and Hyperwallet, the unused granted balance is converted to cash (USD) once, and later payments are cash (irreversible). **The minimum is 100 USD over a 12-month window.** If not reached, you can also keep it as Developer V-Bucks in Fortnite.
 - Developer V-Bucks as such cannot be cashed (cashing out is the procedure above) and can be revoked by moderation or account penalties. Payments above the equivalent of 1,750 USD a year require tax profile verification (reset every January 1).
@@ -69,4 +69,4 @@
 
 ## Related
 - [PublishingMetadataAndThumbnails](PublishingMetadataAndThumbnails.md), [SponsoredRowCampaigns](SponsoredRowCampaigns.md), [EntitlementsAndOffers](EntitlementsAndOffers.md), [MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)
-- Official documentation (checked 2026-12-17): [Developer program FAQs](https://dev.epicgames.com/documentation/fortnite/fortnite-developer-program-faqs-in-fortnite), [Tax profile setup](https://dev.epicgames.com/documentation/fortnite/tax-profile-setup-in-fortnite-creative), [Publishing from Creator Portal](https://dev.epicgames.com/documentation/fortnite/publishing-from-the-creator-portal-in-fortnite-creative), [How Discover works](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite), [Engagement payout](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative), [Developer wallet](https://dev.epicgames.com/documentation/fortnite/developer-wallet-in-fortnite), [Publishing page features](https://dev.epicgames.com/documentation/fortnite/publishing-page-features-in-fortnite-creative), [Account-level monetization](https://dev.epicgames.com/documentation/fortnite/account-level-monetization-in-fortnite), [Sponsored campaigns](https://dev.epicgames.com/documentation/fortnite/sponsored-campaigns-overview-in-fortnite)
+- Official documentation (as of 2026-12-17): [Developer program FAQs](https://dev.epicgames.com/documentation/fortnite/fortnite-developer-program-faqs-in-fortnite), [Tax profile setup](https://dev.epicgames.com/documentation/fortnite/tax-profile-setup-in-fortnite-creative), [Publishing from Creator Portal](https://dev.epicgames.com/documentation/fortnite/publishing-from-the-creator-portal-in-fortnite-creative), [How Discover works](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite), [Engagement payout](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative), [Developer wallet](https://dev.epicgames.com/documentation/fortnite/developer-wallet-in-fortnite), [Publishing page features](https://dev.epicgames.com/documentation/fortnite/publishing-page-features-in-fortnite-creative), [Account-level monetization](https://dev.epicgames.com/documentation/fortnite/account-level-monetization-in-fortnite), [Sponsored campaigns](https://dev.epicgames.com/documentation/fortnite/sponsored-campaigns-overview-in-fortnite)

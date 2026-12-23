@@ -1,7 +1,7 @@
 # text_base.GetTextColor
 
 > 要約: 文字の色を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetTextColor<native><public>():color
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `既定 / DefaultTextColor := Green の GetTextColor` → `default=(R=0.000000,G=0.000000,B=0.000000) defaultGreen=(R=0.082672,G=0.175590,B=0.024076)`
+- v44.00: `既定 / DefaultTextColor := Green の GetTextColor` → `default=(R=0.000000,G=0.000000,B=0.000000) defaultGreen=(R=0.082672,G=0.175590,B=0.024076)`
 
 ## 仕様（宣言）
 - 実機: 既定は黒 (0.0, 0.0, 0.0)。`DefaultTextColor := Green` で作ると (0.0827, 0.1756, 0.0241)。

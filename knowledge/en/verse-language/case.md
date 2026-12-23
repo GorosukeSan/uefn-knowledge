@@ -1,7 +1,7 @@
 # case
 
 > Summary: `case` compares a value with literal patterns from the top and evaluates the first matching arm. A case that does not cover every value is failable and only allowed in a failure context (V3512).
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -30,8 +30,8 @@ case (X):
 - The subject is evaluated once. The result type is the common supertype of all arms (`1` and `"a"` give `comparable`).
 
 ## Observed behaviour
-- `Verified` (v44.10): case on int and string with `_`.
-- `Verified` (v44.00): with duplicate arms the upper one is chosen; a case without `_` in an `if` condition goes to else on no match.
+- v44.10: case on int and string with `_`.
+- v44.00: with duplicate arms the upper one is chosen; a case without `_` in an `if` condition goes to else on no match.
 
 ## Samples
 (type-checked, v44.10)

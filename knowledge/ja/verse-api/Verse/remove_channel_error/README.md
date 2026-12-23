@@ -1,7 +1,7 @@
 # remove_channel_error
 
 > 要約: `RemoveChatChannel` でチャンネルを削除できなかったときに返されるエラー。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse

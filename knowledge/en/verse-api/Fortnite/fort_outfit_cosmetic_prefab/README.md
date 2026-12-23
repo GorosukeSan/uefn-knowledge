@@ -1,7 +1,7 @@
 # fort_outfit_cosmetic_prefab
 
 > Summary: The entity prefab for a Fortnite outfit: a fort_cosmetic_prefab whose cosmetic component is a fort_outfit_cosmetic_component.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -20,6 +20,3 @@ fort_outfit_cosmetic_prefab<native><public> := class<concrete><epic_internal>(fo
 | --- | --- | --- |
 | `MeshComponent` | `MeshComponent<native><public>:mesh_component = external {}` |  |
 | `CosmeticComponent` | `CosmeticComponent<override>:fort_outfit_cosmetic_component = external {}` |  |
-
-## Behavior in the editor
-(Unverified)

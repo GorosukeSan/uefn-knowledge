@@ -1,7 +1,7 @@
 # string
 
 > Summary: `string` is an alias of `[]char` (an array of UTF-8 bytes). `Length` and indexing are per byte; concatenate with `+` and interpolate with `"{expr}"`.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 - Escapes are `\t` `\n` `\r` `\"` `\\` `\{` `\}` `\'`. Others are V3100 (`\u{3042}` too; write non-ASCII characters directly).
@@ -23,7 +23,7 @@
 - The v44.00 digest has no Split / Contains / ParseInt / ToUpper. Build them with `Find` (one char), `Slice` and `for`.
 
 ## Observed behaviour
-UEFN live sessions (v44.00, v44.10) matched the standalone runtime (Verified): a three-byte character has `Length` 3, indexing is per byte, concatenation and interpolated expressions.
+In UEFN live sessions (v44.00, v44.10), a three-byte character has `Length` 3, indexing is per byte, and concatenation and interpolated expressions work as above.
 
 ## Samples
 (type-checked, v44.00)

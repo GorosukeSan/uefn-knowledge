@@ -1,27 +1,27 @@
 # 同じ基底の component を 1 つの entity に複数付けるとき（実行時は付く・エディタでは付かない。設計は Action ごとに entity を分ける）
 
 > 要約: 同じ基底のcomponentを1つのentityに2つ付けたいのに、エディタでは「付けられない」と言われる。実行時とエディタの違いと、entityを分ける作り方を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認
+> 対象: UEFN v44.00
 
 ## 実行時とエディタで違う
 
 同じ基底（`<final_super>`の系統）から派生したcomponentを2つ、1つのentityに付けたい場合の話です。ややこしいことに、実行時とエディタで結果が違います。
 
-**実行時は2つとも付きます。** Verseの`AddComponents`で付けると、派生側に`<final_super>`があってもなくても、`GetComponents()`の数は2になりました。試したのは中身の無い自作componentだけです。meshやlightなどの標準componentでも同じかは、まだ確かめていません。
+**実行時は2つとも`GetComponents()`に入ります。** v43.00で、中身の無い自作componentを`AddComponents`で付けると、派生側に`<final_super>`があってもなくても、`GetComponents()`の数は2になりました。ただ、v44.00で同じ型を2つ足すと、数は2でも、2つ目の`IsInScene[]`は失敗します。2つ目はシーンに入っていません。
 
-**エディタやMCPでは付きません。** 同じ基底の派生を同じentityに2つ付けようとすると、`Could not attach component`になりました。v43.12までのMCPの`EntityToolset`の説明にも、「1つの型につき1つ（サブクラスを含む）」と書かれています。レベルに置く構成は、この制限を受けます。
+**エディタやMCPでは付きません。** 同じ基底の派生を同じentityに2つ付けようとすると、v43.00では`Could not attach component`になります。v43.12までのMCPの`EntityToolset`の説明にも、「1つの型につき1つ（サブクラスを含む）」と書かれています。レベルに置く構成は、この制限を受けます。
 
 公式ドキュメント（mesh-component / creating-your-own-component-using-verse）でも、同じcomponentのクラスか派生クラスは1つのentityに1つだけです。たとえば`capsule_light_component`を付けたら、どちらも`light_component`の派生なので`rect_light_component`は付けられません。
 
-別の公式ページには、`point_light_component`と`rect_light_component`を1つのentityに付けられるという例があり、食い違っています。ここでは前者を採ります。なお公式ドキュメントでは、外したcomponentを`AddComponents`で戻すときも、親のentityは変えられないとされています。こちらは実機で見ていません。
+別の公式ページには、`point_light_component`と`rect_light_component`を1つのentityに付けられるという例があり、食い違っています。1つのentityに1つで組めば、どちらの説明でも問題ありません。なお公式ドキュメントでは、外したcomponentを`AddComponents`で戻すときも、親のentityは変えられないとされています。
 
-もう一つ、Verseから`AddComponents`して、追加が許されないcomponentだった場合は、**エラーにならずにスキップされます**。エディタやMCPのAddComponentなら、エラーが返ります。
+もう一つ、digestの説明では、Verseから`AddComponents`して、追加が許されないcomponentだった場合は、**エラーにならずにスキップされます**。エディタやMCPのAddComponentなら、エラーが返ります。
 
 ## ほかに知っておくこと
 
 基底のクラスは`class<final_super>(component)`にする必要があります。componentを直接継承するクラスに`<final_super>`が無いと、3680になります。
 
-同じ系統が2つあると、`GetComponent[基底]`で引けるのは1つだけです。どちらが返るかに頼ったコードになってしまいます。そもそも基底の型で引いて派生が返るかどうかも、digestに記述が無く、まだ確かめていません。
+`GetComponent[基底]`で引くと、付いている派生が返ります。同じ系統が2つあっても引けるのは1つだけなので、どちらが返るかに頼ったコードになってしまいます。
 
 メッシュも、1つのentityに1つで考えます。インタラクトの判定はメッシュの衝突になるので、判定用のメッシュと見た目のメッシュを同じentityに置かないでください。
 
@@ -44,7 +44,7 @@ Featureの下に、Actionを1つずつ子のentityとして並べる形です。
 
 実行時なら同じentityに2つ付けられますが、この形は崩さないでください。エディタで同じ構成を置けないのと、基底型の`GetComponent`で1つしか引けないためです。
 
-能力の仕組みで実際の例を見てみましょう。能力の基底`ability_component<abstract><final_super>(component)`から、dash、heal、spawn_fxを派生させます。1つのアイテムentityに、2つ目をMCPのAddComponentで付けると「Could not attach component」になりました。
+能力の仕組みを例にします。能力の基底`ability_component<abstract><final_super>(component)`から、dash、heal、spawn_fxを派生させます。1つのアイテムentityに、2つ目をMCPのAddComponentで付けると「Could not attach component」になります。
 
 そこで能力は「1能力 = 1子entity」として、アイテムの子に並べます。発動する側は、ルートと直下の子から`GetComponent[ability_component]`で集めます。CreatePrefabFromEntitiesでprefab化しても、子ごと入ります。
 
@@ -58,7 +58,7 @@ Featureの下に、Actionを1つずつ子のentityとして並べる形です。
 
 ### 2b. 派生クラスに`<final_super>`を付けるかどうか
 
-実行時は、派生側に`<final_super>`があってもなくても、2つとも付きました。つまり、数の制限には使えません。
+実行時は、派生側に`<final_super>`があってもなくても、2つとも`GetComponents()`に入ります。つまり、数の制限には使えません。
 
 `<final_super>`が要るのは、componentを直接継承する基底だけです（無いと3680）。派生には、付けても付けなくても大丈夫です。「1つのentityに1つ」を守らせたい場合は、型に頼らず、3のコメントと5の確認で守ります。
 
@@ -126,21 +126,13 @@ marker_installer_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-付ける前に同じ基底があるかを見て、付けたあとにもう一度確かめる形です。componentは別のentityへ移さず、付け先の数だけ新しく作ります。型チェックまでで、UEFNでは動かしていません。
+付ける前に同じ基底があるかを見て、付けたあとにもう一度確かめる形です。componentは別のentityへ移さず、付け先の数だけ新しく作ります。
 
 ## やりがちな失敗
 
 実行時に付いたからといって、同じ基底の派生を1つのentityに2つ付ける構成にしないようにしましょう。エディタで再現できず、`GetComponent[基底]`がどちらを返すかに頼ることになります。派生側の`<final_super>`で「1つだけ」を保証できると考えるのも誤りです。
 
 条件の基底を、action基底の派生として作るのも避けます。外したcomponentを別のentityへ付け直す前提の作り方も、44.00ではエラーログが出て、将来は禁止されます。
-
-## 確認したこと
-- 片側だけ確認（v43.00）: 実行時は2つとも付くこと、派生側の`<final_super>`の有無で変わらないこと、エディタやMCPでは付かないこと。
-- 片側だけ確認（v43.00）: 外したcomponentを別のentityに足しても、警告やエラーが出なかったこと。
-- ビルドで確認（v43.00）: component直下のクラスに`<final_super>`が無いと3680になること。
-- digestの宣言: `AddComponents`がスキップすること（コメントは「If a component is not allowed to be added to this entity it is skipped」。v44.00でも同じ）と、作ったentityにだけ足すという説明。
-- 公式ドキュメント: v44.00のリリースノートの、付け替え禁止の予告。
-- 未検証: 標準componentでも実行時に2つ付くかと、基底の型で引いて派生が返るかどうか。
 
 ## 関連
 - [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)

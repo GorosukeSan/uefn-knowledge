@@ -1,7 +1,7 @@
 # bank_vault_device.IsSequenceActive
 
 > 要約: 手順が進行中（止めていない）なら成功する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsSequenceActive<override>()<transacts><decides>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `StartSequence の前後で IsSequenceActive[]` → `beforeStart=false afterStart=true`
+- v44.00: `StartSequence の前後で IsSequenceActive[]` → `beforeStart=false afterStart=true`
 <!-- CHK:BEGIN -->
 
 ## 例

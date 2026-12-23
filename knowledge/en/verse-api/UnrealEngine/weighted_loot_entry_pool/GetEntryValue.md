@@ -1,7 +1,7 @@
 # weighted_loot_entry_pool.GetEntryValue
 
 > Summary: Returns the result of `Pool.SelectLoot`. Fails if `Pool.SelectLoot` fails.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ GetEntryValue<override>(Context:loot_context)<transacts><decides>:[]entity = ext
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetEntryValue with an entry_pool holding a self-made pool / the default entry_pool` → `direct=n=2(a=1,b=1,other=0) innerSeen: instigator=set owner=none | default=fail`
+- v44.00: `GetEntryValue with an entry_pool holding a self-made pool / the default entry_pool` → `direct=n=2(a=1,b=1,other=0) innerSeen: instigator=set owner=none | default=fail`
 
 ## Example
 ```verse

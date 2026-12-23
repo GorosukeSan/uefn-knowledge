@@ -1,7 +1,7 @@
 # body_response
 
 > 要約: 応答の本文を表す `response` の派生クラス（`<internal>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/WebAPI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/WebAPI`
 
 ## 宣言
 ```verse

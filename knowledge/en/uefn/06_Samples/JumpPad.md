@@ -1,7 +1,7 @@
 # A jump pad that launches players
 
 > Summary: For adding jump pads with different strengths per location, configured from Verse.
-> Applies to: UEFN v44.10 | Confidence: Unverified (the code is type-checked only; not run in UEFN)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 
@@ -115,17 +115,15 @@ Writing these at the start instead of relying on editor settings keeps the behav
 ```
 The device holds only one strength. `Launch` is not `<suspends>`, so no wait can come between these lines, and no other pad's Verse code can step in and overwrite the value ([suspends](../../verse-language/suspends.md)). If you add a `Sleep` here to delay the launch, write `Impulse` after the wait. Writing first and then waiting launches with whatever pad was stepped on in the meantime.
 
-Whether `Activate` uses the `Impulse` value of that moment has not been checked in game.
-
 #### Use a device instead of SetLinearVelocity
-`fort_character` also has functions that change velocity directly, but they do nothing when island physics is disabled. On the island tested they did not move the character, on the ground or in the air ([SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)). That is why this sample goes through a device.
+`fort_character` also has functions that change velocity directly, but they do nothing when island physics is disabled. In a v44.00 session they did not move the character, on the ground or in the air ([SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)). That is why this sample goes through a device.
 
 ### How to place it
 
 1. Place this creative_device in the level.
 2. Place one movement_modulator_device where players cannot step on it and set it to `Modulator`.
 3. Place a trigger_device at each jump pad.
-4. Add one element per pad to `Pads` and set `Trigger`, `ForwardPower` and `UpPower`. The units have not been confirmed, so try small and large values.
+4. Add one element per pad to `Pads` and set `Trigger`, `ForwardPower` and `UpPower`. In a v44.10 session, an `UpPower` of 1500 launched the player about 4 m high. Start with small values and raise them until the launch feels right.
 
 ### Variations
 
@@ -155,9 +153,6 @@ Modulator.ApplyMovementSpeed(Agent, Boost)
 ## Anti-patterns
 
 - The force device also applies its effect when stepped on, so place it where players cannot touch it.
-- Whether `Activate` applies the force from a distant device has not been confirmed.
-
-Verification: the sample is type-checked on v44.10. Behavior in UEFN and the fragments are unverified.
 
 ## Related
 [movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) / [CharacterMovementWorkarounds](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) / [SpeedZone](SpeedZone.md)

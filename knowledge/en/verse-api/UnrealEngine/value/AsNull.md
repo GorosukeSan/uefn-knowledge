@@ -1,7 +1,7 @@
 # value.AsNull
 
 > Summary: Retrieve an object value or fail if value is not null
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/JSON`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/JSON`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ AsNull<native><public>()<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `AsNull of each element of [null, 0]` → `null:ok 0:fail`
+- v44.00: `AsNull of each element of [null, 0]` → `null:ok 0:fail`
 
 ## Example
 ```verse

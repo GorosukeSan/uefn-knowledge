@@ -1,7 +1,7 @@
 # for
 
 > Summary: `for` iterates an array, map, string or `..` range and returns an array of the body values. Elements that fail a condition or failable expression in the parentheses are skipped.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -23,7 +23,7 @@ for (X : A, Y : B):                # nested (left is outer)
 - `0..3` has 4 elements, `5..5` one. `3..0` is empty; there is no descending iteration.
 - The bounds are evaluated once at the start.
 - `for (I : 0..3)`, float ranges, and storing a range outside `for` are V3552.
-- Ranges exist only in `for` (and the iteration forms of `sync` / `rush` / `race`).
+- Ranges exist only in `for`. The iteration forms of `sync` / `rush` / `race` are V3552.
 
 ### In the parentheses (failure context)
 - A failing element is skipped and its `set` operations are rolled back.
@@ -42,7 +42,7 @@ for (X : A, Y : B):                # nested (left is outer)
 - Strings iterate by UTF-8 byte (`char`).
 
 ## Observed behaviour
-- `Verified` (v44.10): order of two ranges, maps in insertion order, `set` of filtered-out elements rolled back, modifying the array does not change the count.
+- v44.10: order of two ranges, maps in insertion order, `set` of filtered-out elements rolled back, modifying the array does not change the count.
 
 ## Samples
 (type-checked, v44.10)

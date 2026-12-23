@@ -1,7 +1,7 @@
 # editable_vector_slider
 
 > 要約: スライダーで編集するベクトルフィールド用の `editable`。比率維持・正規化の表示、成分の範囲などを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Simulation`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 宣言
 ```verse
@@ -54,4 +54,3 @@ editable_vector_slider<public>(t:type) := class<final><computes>(editable):
 | [Simulation_editable_vector_slider_Variance](Simulation_editable_vector_slider_Variance.md) |  |
 
 ## 仕様
-- `ShowPreserveRatio := true` を付けたときの縦横比ボタンの挙動は UEFN 実機では未確認。

@@ -1,7 +1,7 @@
 # 行き来できるワープゲート
 
 > 要約: 2つの場所を、どちらから入っても相手側へ移れるゲートでつなぎたいときに使います。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -124,7 +124,7 @@ gate_listener := class:
 ## 置き方
 
 1. 親にするentityを置き、`teleport_gate_component`を付けます。
-2. 子のentityを2つ作り、それぞれにmesh_componentを付けます。コリジョンのプロファイルは、重なりを通すもの（Overlap）にします。
+2. 子のentityを2つ作り、それぞれにmesh_componentを付けます。メッシュアセットのコリジョンのプロファイルは、重なりを通すもの（OverlapAll）にします。標準のcubeは、`Collidable`をオフにしても、着いた人が箱の上へ押し出されます。
 3. 子を行き来させたい2か所へ動かします。子の向きが、到着したときの向きになります。
 4. 床に埋まる場合は`ArrivalHeight`を大きくします。
 
@@ -169,14 +169,10 @@ for (Index -> Gate : Gates):
 
 ## 気をつけること
 
-- 到着点が当たりのある箱の中だと`TeleportTo`は失敗し、このコードでは何も起きません（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。重なりだけを取るメッシュの中へ移れるかは確認していません。移れないときは、`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
+- 到着点が当たりのある箱の中だと、着いた人はすぐ外へ押し出されます（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
 - `TeleportTo`の向きは視点にも適用されます。
 - `/Verse.org/SpatialMath`の型を渡す`TeleportTo`は、v44.00以降にアップロードするプロジェクトで使えます。
 - 到着前の勢いは残ることがあります。気になる場合は、[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスを足してください。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)

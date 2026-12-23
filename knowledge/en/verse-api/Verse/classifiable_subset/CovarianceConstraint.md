@@ -1,7 +1,7 @@
 # classifiable_subset.CovarianceConstraint
 
 > Summary: Temporary function for constraining variance correctly.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ CovarianceConstraint<protected>():?element_type = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Not tested in the editor (v44.00): an internal function of `<protected>`.
+- An internal function of `<protected>`.
 
 ## Notes
 - `<protected>`. A temporary function for internal use; normally not used.

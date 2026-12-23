@@ -1,7 +1,7 @@
 # vector3.IsAlmostZero
 
 > Summary: Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@
 - There is no default tolerance (pass it every time).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Tolerance 0.01 / 0.0001 for (0,0,0.001), and tolerance 0 for zero` → `loose=ok tight=fail zeroTol0=ok`
+- v44.00: `Tolerance 0.01 / 0.0001 for (0,0,0.001), and tolerance 0 for zero` → `loose=ok tight=fail zeroTol0=ok`
 
 ## Notes
 - A negative tolerance always fails.

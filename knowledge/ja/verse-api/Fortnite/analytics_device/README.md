@@ -1,7 +1,7 @@
 # analytics_device
 
 > 要約: `agent` のイベントを記録して分析用データを作るためのデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -23,6 +23,3 @@ analytics_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Submit](Submit.md) | Submits an event for `Agent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

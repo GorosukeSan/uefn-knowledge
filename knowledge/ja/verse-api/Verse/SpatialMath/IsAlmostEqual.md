@@ -1,7 +1,7 @@
 # SpatialMath.IsAlmostEqual
 
 > 要約: Succeeds when each component of `V1` and `V2` are within `AbsoluteTolerance` of each other.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SpatialMath`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 宣言
 ```verse
@@ -23,7 +23,7 @@
 - v43.12 digest の `/Verse.org/SpatialMath` の `IsAlmostEqual` は vector3 版の 1 つだけ（rotation 版は v43.12 時点では無い。回転の比較は `Distance` / `AngularDistance*` → [rotation](../rotation/README.md)）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `(0,1,0) と (0,1.005,0)` → `ok`
+- v44.00: `(0,1,0) と (0,1.005,0)` → `ok`
 
 ## 注意点
 - 浮動小数の誤差を吸収したいときは `=` ではなくこちら（0.1+0.2 と 0.3 は `=` では一致しない）。

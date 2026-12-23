@@ -1,7 +1,7 @@
 # navigatable.SetMovementSpeedMultiplier
 
 > Summary: Apply a multiplier on the movement speed (Multiplier is clamped between 0.5 and 2)
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/AI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
 
 ## Declaration
 ```verse

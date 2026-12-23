@@ -1,7 +1,7 @@
 # trick_tile_device
 
 > 要約: 作動すると設置されたタイルを破壊するトラップデバイス。タイル除去時の `ActivatedEvent` と作動時の `TriggeredEvent` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -75,6 +75,3 @@ trick_tile_device<public> := class<concrete><final>(creative_device_base):
 | [Trigger](Trigger.md) | Triggers the device, removing the associated tile. |
 | [TeleportTo](TeleportTo.md) | Teleports the `trick_tile_device` to the specified `Position` and `Rotation`. Only the trigger will teleport, the target |
 | [MoveTo](MoveTo.md) | Moves the `trick_tile_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Only the t |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

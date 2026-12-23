@@ -1,7 +1,7 @@
 # keyframed_movement_playback_mode
 
 > 要約: アニメーションの再生方法を制御する抽象クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## 宣言
 ```verse

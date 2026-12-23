@@ -1,7 +1,7 @@
 # vending_machine_device.SpawnItem
 
 > Summary: Spawns an item.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,9 +14,9 @@ SpawnItem<public>():void = external {}
 
 ## Behavior in the editor
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `CycleToNextItem → SpawnItem → Disable → Enable` → `no error`
-- Partially verified (v44.00, in the editor): `SpawnItem → CycleToNextItem → SpawnItem → Disable → SpawnItem → Enable → SpawnItem. Running total of ItemSpawnedEvent` → `| spawn: item=0 | cycle: item=0 | spawn2: item=0 | off: item=0 | on: item=0 `
-- Partially verified (v44.00, in the editor): SpawnItem from Verse did not fire ItemSpawnedEvent (this event passes the agent who bought). Checked in the default state with no product set.
+- v44.00: `CycleToNextItem → SpawnItem → Disable → Enable` → `no error`
+- v44.00: `SpawnItem → CycleToNextItem → SpawnItem → Disable → SpawnItem → Enable → SpawnItem. Running total of ItemSpawnedEvent` → `| spawn: item=0 | cycle: item=0 | spawn2: item=0 | off: item=0 | on: item=0 `
+- v44.00: SpawnItem from Verse did not fire ItemSpawnedEvent (this event passes the agent who bought). Checked in the default state with no product set.
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # has_quest_rewards.PreviewRewards
 
 > 要約: いま `GrantRewards` を呼んだ場合に付与される内容を返す。`CanGrant` が拒否する報酬は含まれず、空のリストは誰にも支払われない報酬を表す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ PreviewRewards<final><public>(Memberships:[](/Verse.org:)Progression.quest_membe
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Rewards = [Rw] で PreviewRewards` → `preview=1 granted=0`
+- v44.00: `Rewards = [Rw] で PreviewRewards` → `preview=1 granted=0`
 
 ## 例
 ```verse

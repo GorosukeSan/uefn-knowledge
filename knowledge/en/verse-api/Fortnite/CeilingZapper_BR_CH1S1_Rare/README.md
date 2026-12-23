@@ -1,7 +1,7 @@
 # CeilingZapper_BR_CH1S1_Rare
 
 > Summary: Deprecated. Please use CeilingZapper_OG_CH1S1_Rare instead.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Items`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
 
 ## Declaration
 ```verse

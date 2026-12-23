@@ -1,7 +1,7 @@
 # shieldable.HealedShieldEvent
 
 > Summary: Signaled when the shield is healed.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Game`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ HealedShieldEvent<public>():listenable(healing_result)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Set shield to 10 and Heal(30) → count of HealedShieldEvent / HealedEvent (health is full)` → `shieldHealed=0 healed=1`
+- v44.00: `Set shield to 10 and Heal(30) → count of HealedShieldEvent / HealedEvent (health is full)` → `shieldHealed=0 healed=1`
 
 ## Example
 ```verse

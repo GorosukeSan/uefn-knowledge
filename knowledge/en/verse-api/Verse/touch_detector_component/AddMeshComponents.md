@@ -1,7 +1,7 @@
 # touch_detector_component.AddMeshComponents (@experimental)
 
 > Summary: Add mesh components to the detector's collision-event sources. If the detector currently has active subscribers,
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Perception/touch_detector_component`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception/touch_detector_component`
 
 ## Declaration
 ```verse
@@ -16,7 +16,7 @@ AddMeshComponents<public>(NewMeshes:[]mesh_component)<transacts>:void = external
 - No return value.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Add the mesh of another cube to the detector of an entity without a mesh (the same one twice)` → `before=0 afterAdd=1 afterAddSame=2`
+- v44.00: `Add the mesh of another cube to the detector of an entity without a mesh (the same one twice)` → `before=0 afterAdd=1 afterAddSame=2`
 
 ## Example
 ```verse

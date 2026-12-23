@@ -1,7 +1,7 @@
 # fort_character.GetFortLeashable
 
 > 要約: 指定したキャラクターの現在の `fort_leashable` インターフェースを返す。取得できなければ失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -17,7 +17,7 @@
 - 拡張関数: `fort_character` の値に対して `X.GetFortLeashable(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `プレイヤーのキャラクターで GetFortLeashable / GetFocusInterface / GetNavigatable` → `leashable=fail focus=fail navigatable=fail`
+- v44.00: `プレイヤーのキャラクターで GetFortLeashable / GetFocusInterface / GetNavigatable` → `leashable=fail focus=fail navigatable=fail`
 <!-- CHK:BEGIN -->
 
 ## 注意点

@@ -1,7 +1,7 @@
 # lootable_component
 
 > 要約: リクエストに応じてルートを返せるエンティティ用のコンポーネント（抽象）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/LootPools`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
 
 ## 宣言
 ```verse

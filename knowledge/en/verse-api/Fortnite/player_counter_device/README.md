@@ -1,7 +1,7 @@
 # player_counter_device
 
 > Summary: Used to track and react to how many players are in a particular area, and optionally display that information in game.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -114,5 +114,5 @@ player_counter_device<public> := class<concrete><final>(creative_device_base):
 | [GetCountedAgents](GetCountedAgents.md) | Returns an array of agents that are currently counted by the device. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Count, target, check and info panel as placed` → `count=1 target=2 passing=false panel=true counted=1`
+- v44.00: `Count, target, check and info panel as placed` → `count=1 target=2 passing=false panel=true counted=1`
 <!-- CHK:BEGIN -->

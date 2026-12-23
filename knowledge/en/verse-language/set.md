@@ -1,7 +1,7 @@
 # set
 
 > Summary: `set` changes the value of a `var`: `=`, `+=`, `-=`, `*=`, and `/=` for float. Setting an array or map element can fail, so it goes in a failure context. The expression's value is the assigned value.
-> Applies to: UEFN v44.00 | Confidence: Standalone-verified
+> Applies to: UEFN v44.00
 
 ## Syntax
 | Target | Code |
@@ -33,8 +33,8 @@
 - `set A[i] = v` and `set M[k] = v` take constant time regardless of size (VerseVM). `set X = large collection` copies.
 
 ### When the right-hand side changes the same variable
-With `set X += F()` where F modifies X, UEFN and the standalone runtime gave different results. Here `V` is 10 and `Bump()` sets `V` to 100 and returns 1 (Partially verified, v44.10).
-| Code | UEFN live session | Standalone runtime |
+With `set X += F()` where F modifies X, a UEFN live session (v44.10) and a Verse runtime outside UEFN gave different results. Here `V` is 10 and `Bump()` sets `V` to 100 and returns 1.
+| Code | UEFN live session | Runtime outside UEFN |
 |---|---|---|
 | `set B.V += B.Bump()` | 11 (reads the left first) | 101 |
 | `set B.V = B.V + B.Bump()` | 11 | 11 |

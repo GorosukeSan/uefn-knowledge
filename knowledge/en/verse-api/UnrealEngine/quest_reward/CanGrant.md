@@ -1,7 +1,7 @@
 # quest_reward.CanGrant
 
 > Summary: Succeeds if this reward may be granted at all; the default succeeds, and a veto is an error return.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ CanGrant<native><native_callable><public>()<reads>:result(void, []quest_reward_e
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Grant with Veto` → `veto=error(1) calls=0`
+- v44.00: `Grant with Veto` → `veto=error(1) calls=0`
 
 ## Example
 ```verse

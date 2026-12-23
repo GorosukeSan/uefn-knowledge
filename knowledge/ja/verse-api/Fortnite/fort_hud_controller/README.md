@@ -1,7 +1,7 @@
 # fort_hud_controller
 
 > 要約: HUD 要素の表示と非表示を切り替えられる HUD コントローラーのインターフェース。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse

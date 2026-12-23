@@ -1,7 +1,7 @@
 # hud_element_identifier
 
 > 要約: HUD 要素を識別するための基底クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI`
 
 ## 宣言
 ```verse

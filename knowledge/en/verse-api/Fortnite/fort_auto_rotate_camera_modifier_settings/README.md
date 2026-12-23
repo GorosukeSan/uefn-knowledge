@@ -1,7 +1,7 @@
 # fort_auto_rotate_camera_modifier_settings
 
 > Summary: Auto-rotation settings for a boom arm camera modifier.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/SceneGraphCameras`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
 
 ## Declaration
 ```verse
@@ -51,12 +51,12 @@ fort_auto_rotate_camera_modifier_settings<native><public> := class<concrete>:
 | `InterpolationSettings` `@editable` | `InterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when re-aligning towards the auto-rotate direction. |
 
 ## Behavior summary
-- Defaults: IsEnabled false, Direction Facing, WaitTime 1.0 second, DisableThreshold 0.000175 rad (about 0.01 degrees), ShouldAutoRotateYaw / Pitch true, InterpolationSettings is the base `fort_camera_value_interpolation_settings` (verified (v44.00, in the editor): the boom arm default and a default created on its own).
+- Defaults: IsEnabled false, Direction Facing, WaitTime 1.0 second, DisableThreshold 0.000175 rad (about 0.01 degrees), ShouldAutoRotateYaw / Pitch true, InterpolationSettings is the base `fort_camera_value_interpolation_settings` (v44.00, the boom arm default and a default created on its own).
 - After waiting WaitTime (seconds), returns to the Direction orientation. It stops when the player rotates more than DisableThreshold (rad) (digest).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Each value of the boom arm's default AutoRotateSettings` → `enabled=f dir=Facing wait=1.000000 threshold=0.000175 yaw=t pitch=t interp=base`
-- Partially verified (v44.00, in the editor): `Make fort_auto_rotate_camera_modifier_settings with values, set IsEnabled, pass to the boom arm and read` → `set enabledAfterSet=f dir=Movement wait=2.500000 interp=damper(3.000000) viaBoom=Movement standaloneDefault=Facing/1.000000`
-- Partially verified (v44.00, in the editor): `Boom arm auto rotation (Facing, wait 0.5 seconds): view direction after turning the character to yaw 90. Compare with no auto rotation` → ` auto0: start=(0,100,-400)y0p0 turned: (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 | auto1: start=(-2583,-79,3282)y0p0 turned: (-2583,-79,3282)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 |`
-- Partially verified (v44.00, in the editor): `Add interpolation to the boom arm auto rotation (wait 0.5 seconds) and run east (D) for 4 seconds: 4 directions with critical damper, 2 with pop` → `done`
-- Verified (v44.00, in the editor; GetGlobalViewTransform and the screen): enabled and ran east for 4 seconds, but the view yaw stayed 0 (4 Direction types; interpolation default, critical damper and pop). Input was ApplyInput.
+- v44.00: `Each value of the boom arm's default AutoRotateSettings` → `enabled=f dir=Facing wait=1.000000 threshold=0.000175 yaw=t pitch=t interp=base`
+- v44.00: `Make fort_auto_rotate_camera_modifier_settings with values, set IsEnabled, pass to the boom arm and read` → `set enabledAfterSet=f dir=Movement wait=2.500000 interp=damper(3.000000) viaBoom=Movement standaloneDefault=Facing/1.000000`
+- v44.00: `Boom arm auto rotation (Facing, wait 0.5 seconds): view direction after turning the character to yaw 90. Compare with no auto rotation` → ` auto0: start=(0,100,-400)y0p0 turned: (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 | auto1: start=(-2583,-79,3282)y0p0 turned: (-2583,-79,3282)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 |`
+- v44.00: `Add interpolation to the boom arm auto rotation (wait 0.5 seconds) and run east (D) for 4 seconds: 4 directions with critical damper, 2 with pop` → `done`
+- v44.00: enabled and ran east for 4 seconds, but the view yaw stayed 0 (4 Direction types; interpolation default, critical damper and pop). Input was ApplyInput.

@@ -1,7 +1,7 @@
 # channel_device
 
 > 要約: 受け取った信号ごとにイベントを送る単純な中継デバイス。複数のデバイスをつなぐのに使え、プレイスペースへのイベント送信も可能。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -25,6 +25,3 @@ channel_device<public> := class<concrete><final>(creative_device_base):
 | 関数 | digest の説明 |
 | --- | --- |
 | [Transmit](Transmit.md) | Calls `ReceivedTransmitEvent`, optionally with `Agent` as the instigator. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

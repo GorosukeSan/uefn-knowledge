@@ -1,7 +1,7 @@
 # quest_reward
 
 > Summary: A unit of payout a quest hands to its memberships. Subclass it to grant anything: an item, currency, experience or an unlock. * Grant 100 gold to every participant set to receive when the quest completes. * Unlock the next area for the whole server. * Grant a bonus reward to participants whose membership `Info` matches a condition.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse

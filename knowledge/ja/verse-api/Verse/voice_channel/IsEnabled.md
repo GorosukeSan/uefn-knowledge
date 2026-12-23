@@ -1,7 +1,7 @@
 # voice_channel.IsEnabled
 
 > 要約: 誰かがこのチャンネルで通信できる状態なら成功する。失敗することがある（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override><native>()<transacts><decides>:void
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `登録していない voice_channel で 既定 → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
+- v44.00: `登録していない voice_channel で 既定 → Disable → Enable` → `default=on afterDisable=off afterEnable=on`
 
 ## 例
 ```verse

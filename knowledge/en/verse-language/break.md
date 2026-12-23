@@ -1,7 +1,7 @@
 # break
 
 > Summary: `break` leaves a `loop`. It cannot return a value and cannot be used to leave a `for` early (V3581).
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -21,8 +21,8 @@ loop:
 - A `loop` without a wait, `break` or `return` is V3579. `break` cannot be used as a definition name (V3514).
 
 ## Observed behaviour
-- `Verified` (v44.10): only the inner loop is left, and `defer` runs.
-- `Build-verified` (v44.10): `break` in a `for` is V3581.
+- v44.10: only the inner loop is left, and `defer` runs.
+- v44.10: `break` in a `for` is V3581.
 
 ## Samples
 (type-checked, v44.10)

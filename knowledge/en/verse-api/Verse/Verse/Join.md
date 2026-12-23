@@ -1,7 +1,7 @@
 # Verse.Join
 
 > Summary: Makes a `message` by concatenating `Separator` between the elements of `Messages`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -21,8 +21,8 @@ Join<native><public>(Strings:[]string, Separator:string)<computes><predicts>:str
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Join({"a","b","c"}, ", ") / empty / one element` → `a, b, c||x`
-- Verified (v44.00, in the editor; agrees with joining with +): `Compare Join, Concatenate with joining by +. ToDiagnostic and string interpolation` → `join=1 joinLen=5 concat=1 one=1 empty=0`
+- v44.00: `Join({"a","b","c"}, ", ") / empty / one element` → `a, b, c||x`
+- v44.00: `Compare Join, Concatenate with joining by +. ToDiagnostic and string interpolation` → `join=1 joinLen=5 concat=1 one=1 empty=0`
 
 ## Example
 ```verse

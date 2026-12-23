@@ -1,7 +1,7 @@
 # creative_prop_asset
 
 > Summary: Asset used to spawn `creative_prop` instances.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse

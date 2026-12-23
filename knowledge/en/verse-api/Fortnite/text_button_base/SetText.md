@@ -1,7 +1,7 @@
 # text_button_base.SetText
 
 > Summary: Sets the text displayed in the widget.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ SetText<native><public>(InText:message):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `SetText on button_loud → GetText` → `go`
+- v43.12: `SetText on button_loud → GetText` → `go`
 
 ## Example
 ```verse

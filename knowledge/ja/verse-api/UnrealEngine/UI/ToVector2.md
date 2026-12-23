@@ -1,7 +1,7 @@
 # UI.ToVector2
 
 > 要約: vector2i の成分を float にした vector2。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `ToVector2((3,-4)i)` → `(X=3.000000,Y=-4.000000)`
+- v44.00: `ToVector2((3,-4)i)` → `(X=3.000000,Y=-4.000000)`
 
 ## 例
 ```verse

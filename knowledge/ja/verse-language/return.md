@@ -1,7 +1,7 @@
 # return
 
 > 要約: 関数を途中で抜けて値を返したいときの`return`の使い方と、書くとエラーになる場所を紹介します。
-> 対象: UEFN v44.00 ／ 確かさ: 単体実行で確認
+> 対象: UEFN v44.00
 
 ## 使用例
 （型チェック済み・v44.00）
@@ -45,9 +45,6 @@ FirstNegative(A:[]int)<transacts>:int =
 ## deferより先に値が決まる
 
 戻り値は、`defer`が実行されるより先に決まります。`defer`の中で変数を書き換えても、返す値には反映されません（[defer](defer.md)）。
-
-## 確認したこと
-- 確認済み（v44.00）: UEFNのセッションでも、`race`の腕の中の`return 3`は関数を抜けること。
 
 ## 関連
 - [loop](loop.md) / [break](break.md) / [decides](decides.md) / [failure](failure.md) / [race](race.md)

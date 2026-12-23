@@ -1,7 +1,7 @@
 # vfx_creator_device
 
 > Summary: Used to create and customize your own visual effects. This is more flexible than the `vfx_spawner_device`, which gives you a selection of pre-made visual effects to choose from but limits how much you can customize or change those effects.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -83,5 +83,5 @@ vfx_creator_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Enable (can it be called as placed)` → `no error`
+- v44.00: `Enable (can it be called as placed)` → `no error`
 <!-- CHK:BEGIN -->

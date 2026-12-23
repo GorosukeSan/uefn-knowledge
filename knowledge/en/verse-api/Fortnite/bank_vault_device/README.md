@@ -1,7 +1,7 @@
 # bank_vault_device
 
 > Summary: A vault door that requires a start of a sequence to damage a number of weakpoints to open.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -114,5 +114,5 @@ bank_vault_device<public> := class<concrete><final>(creative_device_base, bank_v
 | [SetActiveWeakpointHealth](SetActiveWeakpointHealth.md) | Set active weakpoint's health. Setting it to `0.0` will destroy the weakpoint. Clamps to maximum of WeakpointMaxHealth. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `State and settings as placed` → `enabled=true weakpoints=5 sequence=false thermite=true dps=25.000000 maxWeakHealth=750.000000`
+- v44.00: `State and settings as placed` → `enabled=true weakpoints=5 sequence=false thermite=true dps=25.000000 maxWeakHealth=750.000000`
 <!-- CHK:BEGIN -->

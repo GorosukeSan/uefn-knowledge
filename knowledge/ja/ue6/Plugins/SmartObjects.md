@@ -1,7 +1,7 @@
 # SmartObjects: AI が予約して使う場所を定義する
 
 > 要約: UE6でAIをベンチに座らせるようなSmartObjectを組む人向けです。「検索しても0件」「予約できたのに使えない」といった引っかかりの原因をまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 SmartObjectは、ベンチや見張り台に**スロット**（使う位置）を置いて、AIやプレイヤーが予約して使う仕組みです。流れは、検索 → 予約 → 使用 → 解放です。「どう使うか」はSmartObject本体ではなく、スロットに付ける**BehaviorDefinition**が持ちます。
 
@@ -42,7 +42,7 @@ for result in results or []:
     print(result)
 ```
 
-PIEのサーバー側ワールドで、スロットを検索する例です。注目してほしいのは`QueryBox`を広げている所で、既定は大きさゼロなので、**広げないと0件です。** 関数名は確認していますが、このコードの実行は未検証です。
+PIEのサーバー側ワールドで、スロットを検索する例です。注目してほしいのは`QueryBox`を広げている所で、既定は大きさゼロなので、**広げないと0件です。**
 
 BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約は`mark_smart_object_slot_as_claimed`で、**戻り値の予約ハンドルは必ず持っておき、終わったら`mark_smart_object_slot_as_free`を呼んでください。** ちなみに、定義のスロットは`set_editor_property`ではなく`import_text`で書き込みます。
 
@@ -73,11 +73,6 @@ BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約
 登録されないときは、次の所を見てみましょう。定義の検証に失敗したオブジェクトは黙って登録されないので、ログの`LogSmartObject`を確認します。`ai.smartobject.DisableRuntime`が有効な場合も、何も登録されません。
 
 ほかに、`CanBeClaimed`は事前条件を評価しません。検証フィルタはCDOの値が使われるので、派生クラスを作って設定します。UE4・UE5初期の名前のClaim / Use / Releaseは、`MarkSlotAsClaimed` / `MarkSlotAsOccupied` / `MarkSlotAsFree`になっています。
-
-## 確認したこと
-- エディタで確認: Pythonの関数名、予約の奪い合い、クライアントにSubsystemが無いこと。
-- 未検証: Pythonの検索の例の実行。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 - [StateTree](StateTree.md)

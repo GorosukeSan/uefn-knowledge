@@ -1,7 +1,7 @@
 # entity.GetSimulationEntity
 
 > Summary: Returns the simulation entity parent for this entity. * The simulation entity is the rootmost entity in an experience. * Fails if this entity is not currently in the scene.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -17,10 +17,10 @@
 - Extension function: call `X.GetSimulationEntity(...)` on a value of `entity`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetSimulationEntity[] on an entity in the scene` → `same as device sim`
-- Partially verified (v44.00, in the editor): `GetSimulationEntity[] of an entity{} that was only created (not added anywhere)` → `fail`
-- Partially verified (v44.00, in the editor): `GetSimulationEntity[] on the simulation entity itself` → `self`
-- Verified (v44.00, in the editor; matches the entity reached by walking GetParent to the root): `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
+- v44.00: `GetSimulationEntity[] on an entity in the scene` → `same as device sim`
+- v44.00: `GetSimulationEntity[] of an entity{} that was only created (not added anywhere)` → `fail`
+- v44.00: `GetSimulationEntity[] on the simulation entity itself` → `self`
+- v44.00: `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
 
 ## Specification
 - It fails on an entity not in the scene (just created, or already RemoveFromParent-ed) (UEFN editor record).

@@ -1,7 +1,7 @@
 # Save the Toolset Registry schema instead of guessing tool names and arguments
 
 > Summary: Fetch the Toolsets' JSON Schema with MCP's entry tools (`list_toolsets` / `describe_toolsets` / `describe_tools`) or `unreal.ToolsetRegistry`, save it to a file, and write automation scripts only after reading it. Always refetch right after a UEFN update and compare with the previous version. Also covers running a Toolset from in-UEFN Python.
-> Applies to: UEFN v44.00 | Confidence: Partially verified (checked with MCP's entry tools and execute_python on v44.00; running a Toolset from Python was measured on v43.00 and is Unverified on v44.00)
+> Applies to: UEFN v44.00
 
 ## Problem / Background
 - The lineup and arguments of Toolsets change by version. From v43.10 to v44.00, toolsets that have tools went from 62 to 97 and tools from 854 to 1429 (940 added, 365 removed, 22 with changed arguments), and the names of the main toolsets changed too (see "map of toolsets" in [McpCapabilityMatrix](McpCapabilityMatrix.md)). If an AI guesses tool names or arguments, it does not work.
@@ -10,7 +10,7 @@
 ## Solution
 
 ### Fetch and save the schema
-- **MCP's entry tools** (v44.00, Partially verified (v44.00 MCP)):
+- **MCP's entry tools** (v44.00):
 
   | Tool | Use |
   |---|---|
@@ -29,7 +29,7 @@ if unreal.ToolsetRegistry.is_available():
     schemas = json.loads(unreal.ToolsetRegistry.get_all_toolset_json_schemas())
     # save to a fixed path via a temporary file (for the restrictions on where to save, see [AutomationToolSecurity](AutomationToolSecurity.md))
 ```
-  - A route confirmed on v43.00. Whether the same function remains on v44.00 is Unverified (v44.00) (the v44.00 record was taken with MCP's entry tools).
+  - This route works on v43.00. On v44.00, you can get the schemas with MCP's entry tools.
 - Save the fetched list to JSON at a fixed path (an example of your own list file; fields toolset / tool / access / args / desc). Keep the raw describe responses separately.
 - Change scripts must load this JSON before implementing. If it does not exist, request fetching the catalog first.
 - **Refetch on every UEFN update and output the difference from the previous version (added, removed, changed arguments) to your own notes.** grep your notes for the tool names in the difference and rewrite.
@@ -40,8 +40,8 @@ if unreal.ToolsetRegistry.is_available():
   - Even if a description points to another toolset (for example `SlateInspectorToolset`), that toolset may not be in the list.
 
 ### Running a Toolset from in-UEFN Python
-- **v44.00**: from inside `execute_python`, call other tools with `call_tool` (from the `PythonScriptingTools` description; the use is "chain dependent calls and narrow down before returning large results"). Check the details of the syntax by reading `read_me` at the start of the conversation (description only; calling call_tool from Python has not yet been confirmed on v44.00).
-- On v43.x, `execute_tool(toolset, tool, arguments)` of the engine's bundled `toolset_registry` package could be called (Partially verified (v43.00 editor)). Whether it is usable on v44.00 is Unverified (v44.00).
+- **v44.00**: from inside `execute_python`, call other tools with `call_tool` (from the `PythonScriptingTools` description; the use is "chain dependent calls and narrow down before returning large results"). Check the details of the syntax by reading `read_me` at the start of the conversation.
+- On v43.x, `execute_tool(toolset, tool, arguments)` of the engine's bundled `toolset_registry` package can be called. Below is the form that was run on v43.x.
 ```python
 # fragment (`path` is the path of the object to read; pass it yourself)
 # The form confirmed on v43.x (for scripts a human runs with py)
@@ -58,9 +58,9 @@ async def read_props(obj_path):
 
 asyncio.run_coroutine_threadsafe(read_props(path), EditorEventLoopManager.get_or_create_loop())
 ```
-- If the import fails, check that MCP Toolsets and Python Editor Scripting are enabled. They are internal modules with underscores, so their location can change with UEFN updates.
+- If the import fails, check that MCP Toolsets and Python Editor Scripting are enabled. They are internal modules with underscores, so check their location again after a UEFN update.
 - On v43.x, inside `execute_python` you could write `r = await toolset_registry.execute_tool(<toolset>, <tool>, <dict>)` at top level, and mutating tools such as `DeviceToolset.SetDeviceProperty` also went through without deadlocking.
-- The new Toolsets visible on v43.00 were `PCGToolset` / `PCGSpatialToolset`, SpatialProfiler / Insights, `animation_toolset.*` (Sequencer), `MetaSoundAuthoringToolset`, `SceneCaptureToolset`, the curve atlas, `FortPlayerToolset` and `PrefabToolset`. No Toolset naming an IK Retargeter was found.
+- The new Toolsets visible on v43.00 were `PCGToolset` / `PCGSpatialToolset`, SpatialProfiler / Insights, `animation_toolset.*` (Sequencer), `MetaSoundAuthoringToolset`, `SceneCaptureToolset`, the curve atlas, `FortPlayerToolset` and `PrefabToolset`. The v43.00 list has no IK Retargeter Toolset.
 - Read Verse fields through tools (on v44.00, pass the `Script` sub-object of the component or device to `ObjectToolset.GetProperties`; see [McpCapabilityMatrix](McpCapabilityMatrix.md)).
 - Running a tool can make changes. Do not use it in a GUI that only displays a list.
 

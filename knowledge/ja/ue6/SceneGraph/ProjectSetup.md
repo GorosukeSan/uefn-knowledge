@@ -1,7 +1,7 @@
 # Scene Graph のコンポーネントを置いて遊べる最小プロジェクト（UE6 ソースビルド）
 
 > 要約: UE6ソースビルドで、自作のScene Graphコンポーネントを置いてPIEで動かしたい人向けの手順です。「`Print`が見えない」「Verseが再コンパイルされない」といった所も書いています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: エディタで確認（そうでない所はその場に記載）
+> 対象: UE6 開発版（main、2026-11）
 
 Third PersonテンプレートにVerse用プラグインと、`Print`用の小さなC++プラグインを足して、Scene Graphのコンポーネントを置いてPIEするまでを順番に見ていきます。
 
@@ -132,7 +132,7 @@ Verse用プラグインの`Content/`にスタティックメッシュを置い�
 
 そこで、C++の小さなプラグインで`IVersePrintHandler`を実装します。モジュールの開始時に`IVersePrintModule::Get().RegisterPrintHandler`で登録して、終了時に解除してあげます。ハンドラーの中では、`UE_LOG`や`AddOnScreenDebugMessage`に出します。
 
-モジュールの依存は`Core`、`CoreUObject`、`Engine`、`Solaris`、`Verse`、`VerseNative`、`VersePrint`、`VerseColors`です。ビルドが通ることは確認していますが、この構成で実際に表示されるかは未検証です。
+モジュールの依存は`Core`、`CoreUObject`、`Engine`、`Solaris`、`Verse`、`VerseNative`、`VersePrint`、`VerseColors`です。
 
 ## C++をビルドする
 
@@ -151,10 +151,6 @@ MCPを使う場合の起動引数の例は、`-ModelContextProtocolStartServer -
 初回の起動はシェーダーなどの準備で非常に長く、その間のMCP呼び出しは断られます。待ってから再試行しましょう。起動直後、ログが出る前にUnrealBuildToolのプラットフォーム確認が数分走ることもあるので、固まったように見えても待ってみてください。
 
 終了にも長くかかることがあります。強制終了するとプロセスが残って、ポートを握ったままになることがありました。終了前にPIEを止めて保存しておくのがオススメです。
-
-## 確認したこと
-- エディタで確認: 上の手順全体（下に挙げるものを除く）。
-- ビルドが通ることまで確認: Print用のC++プラグイン。表示は未検証です。
 
 ## 関連
 

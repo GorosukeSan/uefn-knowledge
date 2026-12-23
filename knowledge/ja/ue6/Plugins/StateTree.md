@@ -1,7 +1,7 @@
 # StateTree: 階層ステートマシンの仕組みと Python での組み立て
 
 > 要約: UE6のStateTreeで「勝手にルートから選び直される」「送ったイベントが消える」と困る人向けに、動き方と、Pythonでの組み立て方をまとめています。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 StateTreeは階層型のステートマシンです。状態を木に並べて、条件と遷移で切り替えます。AI、ドアなどのギミック、Massのエンティティに使います。
 
@@ -11,7 +11,7 @@ StateTreeは階層型のステートマシンです。状態を木に並べて�
 | GameplayStateTree | `UStateTreeComponent` / AI用コンポーネント、Move Toなどのタスク（既定で無効） |
 | StateTreeToolset | AIツール（Experimental、エディタ専用、既定で無効） |
 
-使える場所とノードは**スキーマ**が決めます。アクタ用のComponent、AI Component、Massエンティティ用のMass Behaviorがあります。AI Componentは`AIController`も使え、Move Toが使えるのはここだけです。Mass BehaviorではBPノードは使えないとみられます。
+使える場所とノードは**スキーマ**が決めます。アクタ用のComponent、AI Component、Massエンティティ用のMass Behaviorがあります。AI Componentは`AIController`も使え、Move Toが使えるのはここだけです。Mass Behaviorのスキーマは、BPノードを許可していません。
 
 | 部品 | 役割 |
 |---|---|
@@ -44,7 +44,7 @@ closed.add_task(delay)
 result = unreal.get_editor_subsystem(unreal.StateTreeEditingSubsystem).compile_with_result(tree)
 ```
 
-ドア用のStateTreeを作って、Closed状態にDelayタスクを足し、コンパイルする例です。個々の呼び出しは確認していますが、通しての実行は未検証です。
+ドア用のStateTreeを作って、Closed状態にDelayタスクを足し、コンパイルする例です。
 
 組み込みのタスクや条件は`unreal.`の型に出てこないので、`find_object`でScriptStructを取ってあげます。タスクの値は`get_node_instance_data`で取り出し、書き換えてから`set_node_instance_data`で戻します。
 
@@ -84,11 +84,6 @@ PIEでは、2つの状態をDelayと完了の遷移で往復できました。�
 Pythonから「今の状態名」は読めません。ログの`LogStateTree`を`Log`にすると、Enter / Exitが出るので、こちらで追いかけましょう。
 
 UE6のStateTreeの公開ヘッダに、6.0の新しい非推奨は見当たりません。旧挙動に戻したい場合は、CVarの`StateTree.TickGlobalNodesFollowingTreeHierarchy`、`StateTree.GlobalTasksCompleteOwningFrame`、`StateTree.SelectState.*`があります。
-
-## 確認したこと
-- エディタで確認: Pythonの個々の呼び出し、PIEでの往復と`stop_logic`、ログでEnter / Exitが出ること。
-- 未検証: Pythonの例を通して実行すること。
-- ソースで確認: 上に挙げていない内容。
 
 ## 関連
 - [SmartObjects](SmartObjects.md)

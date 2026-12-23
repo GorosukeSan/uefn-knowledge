@@ -1,7 +1,7 @@
 # fort_hurdle_component.SetHurdleOverJumpableObjects
 
 > 要約: HurdleOverJumpableObjects を設定する（公開フィールド HurdleOverJumpableObjects で読める）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -12,7 +12,7 @@ SetHurdleOverJumpableObjects<native><public>(NewHurdleOverJumpableObjects:logic)
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `fort_hurdle_component.SetHurdleOverJumpableObjects(true) → HurdleOverJumpableObjects を読み返す → 戻す` → `before=f afterSet=t restored=f`
+- v44.00: `fort_hurdle_component.SetHurdleOverJumpableObjects(true) → HurdleOverJumpableObjects を読み返す → 戻す` → `before=f afterSet=t restored=f`
 
 ## 例
 ```verse

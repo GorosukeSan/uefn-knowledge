@@ -1,7 +1,7 @@
 # 指定子を一番狭くする手順（まとめて狭め、コンパイラに戻させる）
 
 > 要約: `<transacts>`や`<public>`が広すぎるけれど手で直すと終わらない、というときに、まとめて狭めてコンパイルエラーの所だけ戻す方法を紹介します。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（約 1,000 ファイルのプロジェクトで 1 回実施）
+> 対象: UEFN v44.10
 
 ## どうして機械的にできるのか
 読むだけの関数に`<transacts>`が付いていたり、同じモジュール内でしか使わない定義が`<public>`だったりすると、手で1つずつ直していては終わりません。どこまで狭められるかは呼び出し関係で決まるので、推測も外れやすいです。
@@ -56,9 +56,6 @@
 ## やりがちな失敗
 - `<final>`でないクラスや、他のモジュールで継承されるinterfaceを`<internal>`にする。
 - 誤りの行を見ずに、行全体を元の版に戻す（別の指定子の変更まで戻ります）。
-
-## 確認したこと
-- 片側だけ確認（v44.10）: 約1,000ファイルのプロジェクトで、1回実施した方法です。
 
 ## 関連
 - [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)、[AccessSpecifiers](../01_VerseLanguage/AccessSpecifiers.md)、[PublishCompatibilityRules](../01_VerseLanguage/PublishCompatibilityRules.md)（公開後は狭める方向にしか変えられません）

@@ -1,7 +1,7 @@
 # health_adjustment_result
 
 > Summary: The outcome of a processed health adjustment event.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/HealthPipeline`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/HealthPipeline`
 
 ## Declaration
 ```verse

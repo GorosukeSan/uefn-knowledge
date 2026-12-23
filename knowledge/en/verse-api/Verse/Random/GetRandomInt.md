@@ -1,7 +1,7 @@
 # Random.GetRandomInt
 
 > Summary: Returns a uniformly distributed, cryptographically-secure random `int` between `Low` and `High`, inclusive. (`Low` and `High` can be out of order.)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Random`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Random`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetRandomInt<native><public>(Low:int, High:int)<transacts>:int
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetRandomInt(0, 3) 2000 times → minimum and maximum, GetRandomInt(5, 1)` → `min=0 max=3 reversed=3`
+- v44.00: `GetRandomInt(0, 3) 2000 times → minimum and maximum, GetRandomInt(5, 1)` → `min=0 max=3 reversed=3`
 
 ## Example
 ```verse

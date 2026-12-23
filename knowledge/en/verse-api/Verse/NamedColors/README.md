@@ -1,7 +1,7 @@
 # NamedColors (module-level functions and values)
 
 > Summary: NamedColors (module-level functions and values)
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Colors/NamedColors`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Colors/NamedColors`
 
 ## Values
 | Name | Declaration | Description (digest) |
@@ -157,4 +157,4 @@
 ## Functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Values of NamedColors.Orange / Gray / Silver` → `orange=(R=0.583742,G=0.395766,B=0.059477) gray=(R=0.215864,G=0.215845,B=0.215845) transparentLike=(R=0.527124,G=0.527076,B=0.527077)`
+- v44.00: `Values of NamedColors.Orange / Gray / Silver` → `orange=(R=0.583742,G=0.395766,B=0.059477) gray=(R=0.215864,G=0.215845,B=0.215845) transparentLike=(R=0.527124,G=0.527076,B=0.527077)`

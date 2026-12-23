@@ -1,7 +1,7 @@
 # fort_ability_particle_system_element_span
 
 > 要約: タイムライン上の区間でパーティクルシステムを再生する要素。`fort_ability_timeline_element_span` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse
@@ -23,4 +23,4 @@ fort_ability_particle_system_element_span<native><public> := class<concrete>(for
 | `ParticleAttachment` `@editable` | `var ParticleAttachment<native><public>:fort_ability_attach_socket = external {}` |  |
 
 ## 実機での挙動
-- Verse だけで素材を渡し、キャラクターの部位に出せる。`EndTime := Inf` はすぐ終わる（確認済み（v44.10 実機））。→ AbilityParticles
+- Verse だけで素材を渡し、キャラクターの部位に出せる。`EndTime := Inf` はすぐ終わる（v44.10）。→ AbilityParticles

@@ -1,7 +1,7 @@
 # loot_context
 
 > Summary: Data passed to a `loot_pool` when loot is requested.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

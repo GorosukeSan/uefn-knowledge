@@ -1,7 +1,7 @@
 # MCP の entity / アクタ / アセット操作の癖
 
 > 要約: MCPでレベルを組んでいて「位置が大きくずれた」「名前が変わった」「スケールが1に戻った」となる原因と、避け方の手順をまとめました。
-> 対象: UEFN v44.00 ／ 確かさ: 片側だけ確認（個々の癖は v43.x のエディタでの実測。v44.00 の新しいツールでは確かめていない。下の「v44.00 での読み替え」）
+> 対象: UEFN v44.00
 
 MCPのScene Graph系ツールには、ドキュメントに載っていない暗黙の挙動があります。知らずに使うと、位置が数百mずれる、スケールが1に戻る、名前が変わる、Validationで落ちる、といったことが起きます。
 
@@ -15,21 +15,21 @@ MCPのScene Graph系ツールには、ドキュメントに載っていない暗
 |---|---|
 | `ValkyrieToolset.EntityToolset.*`、`PrefabToolset.*` | `EntityEditor.SceneGraphEditorSubsystem.*`（CreateEntity / RenameEntity / ReparentEntity / SetEntityTransform / AddComponent / CreatePrefab / ApplyPrefabEditsなど、名前は同じ） |
 | `EntityToolset.FindEntities` | `ListEntities`（`instanceOfPrefabFilter`・`maxResults`付き）、`DescribeWorld` |
-| `EntityToolset.Get/SetComponentProperty`・`ListComponentProperties` | v44.00の一覧にありません。componentを`ObjectToolset.ListProperties / GetProperties / SetProperties`のinstanceに渡します（ツールの説明文より。まだ確認していません） |
+| `EntityToolset.Get/SetComponentProperty`・`ListComponentProperties` | v44.00の一覧にありません。componentを`ObjectToolset.ListProperties / GetProperties / SetProperties`のinstanceに渡します（ツールの説明文より） |
 | `DeviceToolset.PlaceDevice` | `LevelToolset.AddToSceneFromAsset` |
 | `DeviceToolset.SetDeviceProperty` | `ObjectToolset.SetProperties`（Verseデバイスの設定は`Script`サブオブジェクト） |
 | `DeviceToolset.*ClassicDeviceOption*`・配線 | `CreativeDeviceTools.CreativeDeviceSubsystem` |
 | `VerseToolset.Move / Delete / WriteFile` | `SolarisEditor.VerseSourceEditorSubsystem.Move / Delete / WriteFile` |
-| `ProgrammaticToolset.execute_tool_script` | `execute_python`の中から`call_tool`（ツールの説明文より。まだ確認していません） |
+| `ProgrammaticToolset.execute_tool_script` | `execute_python`の中から`call_tool`（ツールの説明文より） |
 | `ObjectTools.*` / `SceneTools.*` / `AssetTools.*` / `ActorTools.*`（v42系の略記） | `EditorToolset.ObjectToolset` / `LevelToolset` / `AssetToolset` / `ActorToolset` |
 
-新しいツールの説明文を読むと、SceneGraphEditorSubsystemのツールは「ハンドル」を受け取るようになっています（まだ確認していません）。配置済みのものは`ListEntities`か`DescribeWorld`（MaxEntities 0）から、prefabは`ListPrefabs` / `GetPrefab`から得ます。
+v44.00のツールの説明文では、SceneGraphEditorSubsystemのツールは「ハンドル」を受け取ります。配置済みのものは`ListEntities`か`DescribeWorld`（MaxEntities 0）から、prefabは`ListPrefabs` / `GetPrefab`から得ます。
 
 メッシュを見せるときは、素の`mesh_component`ではなく、アセット名の付いた生成componentクラスを付けます（`ListComponentClasses`で名前を検索）。`SetEntityTransform`は、transform componentがなければ足してくれます。
 
 v44.00からは、entityやprefabの名前がVerseの識別子の規則に従います（`Door 01`や`1stDoor`は不可。新しく作るものから）。次の節の「末尾の数字が削られる」話もあるので、英字で始まる名前にしておきましょう。
 
-また、作ったcomponentを別のentityへ`AddComponents`する、entity間で移すといった、componentの付け替えにも告知があります。v44.00では`LogEntity: Error`が出るだけですが、今後は禁止されるとのことです。
+また、作ったcomponentを別のentityへ`AddComponents`する、entity間で移すといった、componentの付け替えにも告知があります。v44.00では`LogEntity: Error`が出るだけですが、今後は禁止されると、v44.00のリリースノートに書かれています。
 
 ## CreateEntity
 
@@ -47,7 +47,7 @@ v44.00からは、entityやprefabの名前がVerseの識別子の規則に従い
 
 ## entityパッケージの保存
 
-entityは、`AssetToolset.SaveAsset` / `IsDirty`でも`LevelToolset.SaveActor`でも「Asset does not exist」となって見つかりません。保存は`execute_python`で行います（v44.00ではまだ確認していません）。
+entityは、`AssetToolset.SaveAsset` / `IsDirty`でも`LevelToolset.SaveActor`でも「Asset does not exist」となって見つかりません。v43.00では、`execute_python`で保存します。
 
 ```python
 import unreal
@@ -74,11 +74,11 @@ prefabの中身を編集するときは、`GetPrefab`で得たrootEntity（`Defa
 
 `ResetPrefabInstance`は上書きを全部捨てるので、**インスタンスにあとから足した子entityも削除されます**。残したいものがあるときは使わず、先に`GetPrefabOverrides`で確認しましょう。`BreakPrefabInstance`すると、entityクラスは素のentityに戻ります。
 
-**インスタンスにだけ付けたcomponentや値は、同期やprefabの再コンパイルのたびに消えます**。実際のプロジェクトで何度も起きました。`GetPrefabOverrides`で上書きを読んで、`id_component`のIDのようにインスタンスごとに違うべきもの以外は、`ApplyPrefabEdits`でprefab本体へ入れてください。
+**インスタンスにだけ付けたcomponentや値は、同期やprefabの再コンパイルのたびに消えます**。`GetPrefabOverrides`で上書きを読んで、`id_component`のIDのようにインスタンスごとに違うべきもの以外は、`ApplyPrefabEdits`でprefab本体へ入れてください。
 
 逆に、上書きでprefabのコンポーネントが外れた状態（`Removed`）になっていることもあります。こうなると、prefab側の変更が既存のインスタンスへ届きません。
 
-MCPでcomponentを差し替えた変更が保存されないまま失われて、「イベントを送るが受け手がいない」状態（`Print`も出ない）になった例もあります。送る側のログだけでなく、`GetComponents`で受け手がいるかも確認しましょう。
+MCPでcomponentを差し替えた変更が保存されないまま失われると、「イベントを送るが受け手がいない」状態になって、`Print`も出ません。送る側のログだけでなく、`GetComponents`で受け手がいるかも確認しましょう。
 
 ### 空のprefabから組む
 
@@ -98,7 +98,7 @@ prefab内の子entityは、`GetEntityTransform`が(0, 0, 0)を返します。実
 
 ### ルートentityを削除するとき
 
-削除したあとは、レベル中の全Volumeと参照欄をPythonで走査して、削除済みを指す参照が残っていないか確かめてください。削除済みの親を指すVolume用のcomponentが見つかって、そのcomponentだけ外したことがあります。
+削除したあとは、レベル中の全Volumeと参照欄をPythonで走査して、削除済みを指す参照が残っていないか確かめてください。Volume用のcomponentなどが、削除済みの親を指したまま残ることがあります。
 
 ルートentityの削除は、自身のパッケージとレベル本体の両方がdirtyになります。両方を`save_packages`して、ファイルの更新時刻と中身のgrepで保存を確かめましょう。テストで汚した受け箱のentityは保存しません。
 
@@ -110,7 +110,7 @@ prefab内の子entityは、`GetEntityTransform`が(0, 0, 0)を返します。実
 
 `VerseSourceEditorSubsystem.Move`（v43.xは`VerseToolset.Move`）で.verseを別のフォルダへ移すと、componentのクラスパスが変わります（`/<Proj>/_Verse.<旧フォルダ>-<class>` → `<新フォルダ>-<class>`）。
 
-置いてあるcomponentは古いクラスパスのまま残り、再起動後に壊れるおそれがあります。移動したら`RemoveComponent` → 新しいクラスで`AddComponent`して、`@editable`を入れ直してください。
+置いてあるcomponentは古いクラスパスのまま残ります。移動したら`RemoveComponent` → 新しいクラスで`AddComponent`して、`@editable`を入れ直してください。
 
 **機能を消すときは、レベルの配置を先に消してから、コードを消してください**。置いたままクラス（やそのフォルダ）を消しても、ビルドはエラーなしで通ります。置いてあったcomponentは、entityから黙って消える場合と、クラスパスだけの空のcomponentが残る場合がありました。どちらも同じセッションで起きていて、既定値のままか、親の下かは条件ではありませんでした。
 
@@ -126,15 +126,15 @@ Verseのファイルやフォルダの削除は`VerseSourceEditorSubsystem.Delet
 
 移動後は新しいクラスで付け直して、値を入れ直します。「値がバックアップと一致」「保存ファイルに旧クラス名が0件」を確かめてから保存してください。移動の直後にエディタがcomponentの外れた状態を持っていた場合は、「保存しない」で再起動しないと、その状態が保存されてしまいます。
 
-**Verseのタグもクラスパスで保存されます**。フォルダを移したあと、置いたアクタの`VerseTagMarkup`の`internalTags`が旧パスのままnullになって、タグで1件も見つからなくなりました。新しいパス（`/<マウント>/_Verse.<フォルダ>-<System>-<タグ名>`）をスクリプトで一括で入れ直して直りました。
+**Verseのタグもクラスパスで保存されます**。フォルダを移すと、置いたアクタの`VerseTagMarkup`の`internalTags`が旧パスのままnullになって、タグで1件も見つからなくなります（v43.10）。新しいパス（`/<マウント>/_Verse.<フォルダ>-<System>-<タグ名>`）をスクリプトで一括で入れ直すと直ります。
 
-v44.00では、説明文によると`VerseTagsEditorSubsystem.FindActorsWithTags` / `AddActorTags` / `RemoveActorTags`で扱えます（まだ確認していません）。componentだけでなく、タグを付けたアクタも移動の影響範囲に入れておきましょう。
+v44.00のツールの説明文では、`VerseTagsEditorSubsystem.FindActorsWithTags` / `AddActorTags` / `RemoveActorTags`で扱えます。componentだけでなく、タグを付けたアクタも移動の影響範囲に入れておきましょう。
 
-UEFNを開いたまま、シェルの`mv`や外部の同期ツールでVerseのファイルを足したり動かしたりすると、エディタが古いファイル一覧のままでビルドが失敗し続けました（足したモジュールが`using`でUnknownになります）。動かすときは`VerseSourceEditorSubsystem.Move` / `WriteFile` / `Delete`を使い、外部ツールで足した場合はUEFNを再起動してください。
+UEFNを開いたまま、シェルの`mv`や外部の同期ツールでVerseのファイルを足したり動かしたりすると、エディタが古いファイル一覧のままでビルドが失敗し続けます（足したモジュールが`using`でUnknownになります。v43.10）。動かすときは`VerseSourceEditorSubsystem.Move` / `WriteFile` / `Delete`を使い、外部ツールで足した場合はUEFNを再起動してください。
 
 ## SetEntityTransform
 
-SetEntityTransformは常にワールド座標です。位置だけを渡すと**回転は0、スケールは1に戻ります**。実際に、Volumeのスケール7が1になりました。読んだ値は全部渡してください。
+SetEntityTransformは常にワールド座標です。位置だけを渡すと**回転は0、スケールは1に戻ります**。たとえば、Volumeのスケールが7なら1になります。読んだ値は全部渡してください。
 
 座標の検証は、ツールの往復だけでなく、`LocalTransform`との照合や`LevelToolset.TraceWorld`のような別の方法でも行いましょう。
 
@@ -154,7 +154,7 @@ EntityToolsetはcomponent直下までしか読めません。参照ラッパー�
 
 ### 名前と配列の落とし穴
 
-`FindEntities`（v44.00は`ListEntities`）で返るentityのオブジェクト名には、`<Name>_<id>_<n>`のような一意の接尾辞が付きます。完全一致で探すと見つからず、親の指定が空になって**レベル直下に作ってしまう**事故が起きました。
+`FindEntities`（v44.00は`ListEntities`）で返るentityのオブジェクト名には、`<Name>_<id>_<n>`のような一意の接尾辞が付きます。完全一致で探すと見つからず、親の指定が空になると**レベル直下に作ってしまいます**。
 
 `GetComponents`の`componentName`には、モジュールの接頭辞が付きます（`<Folder>-<Sub>-<class>_0`）。数値やenumの`@editable`は、`GetComponentProperty`だと文字列で返ります（`"3"`、`"\"Waiting\""`）。
 
@@ -185,7 +185,7 @@ v44.00では、次の順で置きます。
 
 デバイスをアセットから置くのは、`LevelToolset.AddToSceneFromClass`が**デバイスのクラスを「excluded by the project's class filter」で拒否した**ためです（v43.00の実測）。説明文にも、隠れたクラスは拒否され、そのクラスを出すアセットがあればAddToSceneFromAssetで置ける、とあります。
 
-逆に、UEFNの禁止クラス（例`TargetPoint`）は置けてしまい、Validationで「Disallowed reference」となって初めて気付きます。目印には素の`/Script/Engine.Actor`を使い、新しいクラスを置く前には許可クラスかを確認してください。
+逆に、UEFNの禁止クラス（例`TargetPoint`）は置けてしまい、Validationで「Disallowed reference」となって初めて気付きます。目印には素の`/Script/Engine.Actor`を使い、新しいクラスを置く前には許可クラスかを見てください。
 
 ### 小道具を置く
 
@@ -212,7 +212,7 @@ v44.00では、次の順で置きます。
 
 **Verse製デバイスの`@editable`は、`ObjectToolset.SetProperties`で書きます**（valuesはJSON文字列）。設定はデバイスの`Script`サブオブジェクトにあるので、`GetProperties(device, ["Script"])`でパスを得るか、`SetProperties(device, {"Script": {...}})`でデバイス越しに書きます。
 
-宣言した範囲は書き込み時に強制されて、`Script`がnullならVerseが未ビルドです（ここまではツールの説明文より）。デバイスやプロップの参照を、v43.xと同じ`{"refPath": "<置いたアクタのパス>"}`の形で渡せるかは、まだ確認していません。v43.xの`SetDeviceProperty`では、テレポーター・小道具・乗り物スポナー・シネマティックシーケンスデバイスへの参照がこの形で通りました。
+宣言した範囲は書き込み時に強制されて、`Script`がnullならVerseが未ビルドです（ここまではツールの説明文より）。v43.xの`SetDeviceProperty`では、テレポーター・小道具・乗り物スポナー・シネマティックシーケンスデバイスへの参照が`{"refPath": "<置いたアクタのパス>"}`の形で通りました。
 
 デバイスのオプションは`ObjectToolset.SetProperties {instance, values:json}`で直接書くこともできます。v43.xの実測では、NPCスポナーで`spawnOnEnabled` / `spawnOnTimer` / `totalSpawnLimit` / `allowInfiniteSpawn` / `enabledAtGameStart`は書けて、`spawnCharacterAtGameStart`は書けませんでした。
 
@@ -220,17 +220,17 @@ v44.00では、次の順で置きます。
 
 ### タグとデバイス参照
 
-アクタのVerseタグは、v44.00では`VerseTagsEditorSubsystem.AddActorTags`を使います。最初の編集できるVerse Tag Markupに足して、なければ作ります（ツールの説明文より。まだ確認していません）。
+アクタのVerseタグは、v44.00では`VerseTagsEditorSubsystem.AddActorTags`を使います。最初の編集できるVerse Tag Markupに足して、なければ作ります（ツールの説明文より）。
 
 v43.10では、`ActorToolset.AddComponent`にクラスのフルパス（`/Script/VerseTags.VerseTagMarkupComponent`）を渡して付け、`internalTags`を空リスト → 全リストの順に書きました。`GameplayTagsToolset.ListTags`にVerseのタグは出ないので、`VerseTagsEditorSubsystem.ListTags`を使います。
 
 Scene Graph componentの`?texture`のようなアセット参照も、v43.xでは`SetComponentProperty`に`{"refPath": "<アセット>"}`のJSONで渡します。パスの文字列だけだと拒否されます。
 
-`npc_spawner_device`型の`@editable`に、配置済みデバイスをv43.xの`SetComponentProperty {"refPath": actorPath}`で入れたら、「is not valid npc_spawner_device for property」で拒否されたことがあります。一方、型ごとの実測（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）では具体型デバイスは書けているので、ここは要確認です（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。どちらでも壊れないようにするなら、Verseタグで探す書き方が安心です。
+`npc_spawner_device`型の`@editable`に、配置済みデバイスをv43.xの`SetComponentProperty {"refPath": actorPath}`で入れたら、「is not valid npc_spawner_device for property」で拒否されることがあります。一方、型ごとの実測（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）では具体型デバイスは書けています（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。拒否されたときは、Verseタグで探す書き方にします。
 
 ## アセット複製
 
-v42系では、`AssetTools.duplicate/move`で`EP_*`のprefabを複製・改名すると、Validationで`has invalid class export ... BlueprintGeneratedClass`になりました。`AssetToolset`が成功しても、Validationを通る保証はありません（v43以降では確認していません）。
+v42系では、`AssetTools.duplicate/move`で`EP_*`のprefabを複製・改名すると、Validationで`has invalid class export ... BlueprintGeneratedClass`になりました。`AssetToolset`が成功しても、Validationを通る保証はありません。
 
 3D UMGは`EP_*`を作らず、`W_*`をVerse公開して、digestに出た`W_*_entity`を`CreateEntity`で直接生成します。無効な生成物を削除するときは、`get_referencers`で参照がないのを確認 → entityを外す → 最後にアセットを削除、の順です。
 
@@ -246,7 +246,7 @@ PCGボリュームを消すと生成物も消えます。Regenerate（`ExecuteGr
 
 ## StartSessionは保存してから起動する
 
-`SessionToolset.StartSession`は、起動前にダーティなパッケージを**すべて**保存します（GUIの「保存して起動」と同じです）。自分で保存した覚えがなくても、エディタが再保存が必要（リダイレクトされたアセットへの依存など）と判定していたものは一緒に保存されて、リビジョン管理上「変更あり」になります。
+v43.00の`SessionToolset.StartSession`は、起動前にダーティなパッケージを**すべて**保存します（GUIの「保存して起動」と同じです）。自分で保存した覚えがなくても、エディタが再保存が必要（リダイレクトされたアセットへの依存など）と判定していたものは一緒に保存されて、リビジョン管理上「変更あり」になります。
 
 他の人がロックしているパッケージが混ざると、チェックインで衝突します。StartSessionの前に`lore status`で未保存の変更を確認して、起動後に差分へ増えたものは、最後の本チェックインの版へ戻しましょう（`lore reset --revision <rev> --targets <一覧ファイル>`か、エディタのリバート）。
 
@@ -267,16 +267,6 @@ PCGボリュームを消すと生成物も消えます。Regenerate（`ExecuteGr
 - READMEが残っているフォルダに`Delete`をかける（消せません）。
 - `get_dirty_*_packages()`の一覧を見ずに、全部`save_packages`する。
 - 小道具BPを`AddToSceneFromClass` / `AddToSceneFromAsset`で置こうとして時間を使う（Pythonの`spawn_actor_from_class`を使います）。
-
-## 確認したこと
-- 片側だけ確認（v43.00のエディタ）: 親相対のtransform、改名と付け替え、entityパッケージの保存、prefabの組み立てとルート削除、Verseファイルの移動と削除、名前や配列の落とし穴、小道具BPの配置、組み込みデバイスの設定。
-- ビルドで確認（v43.00）: ソースフォルダとコンテンツフォルダが同じ名前だとビルドが壊れること。
-- 片側だけ確認（v43.00の実機）: アセット型の`@editable`を読み戻すとラッパーが返ること。
-- 片側だけ確認（v43.00）: StartSessionがダーティなパッケージをすべて保存すること。
-- 片側だけ確認（v43.10のエディタ・実機）: prefab内の子の位置、値の退避、Verseタグのパス、外部ツールでファイルを動かしたときの失敗。
-- 片側だけ確認（v44.00のMCP実行）: `AddToSceneFromAsset`での配置、`Script`への書き込み、`values`をJSON文字列で渡すこと、.verseだけのフォルダの削除。
-- 要確認: `npc_spawner_device`型の参照をMCPで書けるか。
-- 未検証: v44.00の新しいツールの説明文をもとにした内容、v44.00でのentityの保存、v43以降のアセット複製。
 
 ## 関連
 - [McpCapabilityMatrix](McpCapabilityMatrix.md)

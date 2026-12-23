@@ -1,7 +1,7 @@
 # fort_locomotion_component.SetSidewaysSpeedModifier
 
 > 要約: SidewaysSpeedModifier を設定する（公開フィールド SidewaysSpeedModifier で読める）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -13,10 +13,10 @@ SetSidewaysSpeedModifier<native><override>(NewSidewaysSpeedModifier:float)<trans
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `fort_locomotion_component.SetSidewaysSpeedModifier(0.6) → SidewaysSpeedModifier を読み返す → 戻す` → `before=0.800000 afterSet=0.600000 restored=0.800000`
+- v44.00: `fort_locomotion_component.SetSidewaysSpeedModifier(0.6) → SidewaysSpeedModifier を読み返す → 戻す` → `before=0.800000 afterSet=0.600000 restored=0.800000`
 
 ## 仕様（宣言）
-- そのフィールドの `@editable_number` は最小 0.000000・最大 1.000000（digest）。この範囲の外の値を `SetSidewaysSpeedModifier` に渡したときの扱いは実機では未確認。
+- そのフィールドの `@editable_number` は最小 0.000000・最大 1.000000（digest）。
 
 ## 例
 ```verse

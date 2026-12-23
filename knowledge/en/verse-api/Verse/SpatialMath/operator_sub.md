@@ -1,7 +1,7 @@
 # SpatialMath.operator'-'
 
 > Summary: Makes a `vector3` by component-wise subtraction of `Right` from `Left`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -29,7 +29,7 @@
 | `/` | vector3 | vector3 | Component-wise quotient | `<computes>` |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(1,2,3) - (10,20,30)` → `(L=-9.000000,U=-18.000000,F=-27.000000)`
+- v44.00: `(1,2,3) - (10,20,30)` → `(L=-9.000000,U=-18.000000,F=-27.000000)`
 
 ## Notes
 - The "orientation from A to B" is `B - A`.

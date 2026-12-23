@@ -1,7 +1,7 @@
 # has_quest_presentation.SetAllowFavorite
 
 > Summary: Sets `AllowFavorite` and refreshes this quest in the quest UI; an unchanged write does nothing.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Progression`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@ SetAllowFavorite<final><native_callable><public>(InAllowFavorite:logic)<transact
 - `<final>`: cannot be overridden in a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Quest implementing has_quest_presentation: SetShowNotification, SetAllowFavorite, SetCategories → read back → restore` → `000 -> 112 -> 000 (notify,favorite,categories)`
+- v44.00: `Quest implementing has_quest_presentation: SetShowNotification, SetAllowFavorite, SetCategories → read back → restore` → `000 -> 112 -> 000 (notify,favorite,categories)`
 
 ## Example
 ```verse

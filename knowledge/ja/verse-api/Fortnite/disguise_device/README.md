@@ -1,7 +1,7 @@
 # disguise_device
 
 > 要約: プレイヤーに見た目の変装を適用するデバイス。変装の内容と適用条件はデバイス側で定義する。`enableable` を実装する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -92,6 +92,3 @@ disguise_device<public> := class<concrete><final>(creative_device_base, enableab
 | [Enable](Enable.md) | Enables this device, allowing it to listen for inputs. |
 | [Disable](Disable.md) | Disables this device, preventing it from listening to inputs. Disguises applied by this device are not removed when the |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.SetRespawnTimer
 
 > Summary: Set the remaining time (in seconds) on the respawn timer (clamped to a minimum of `0.0`). The device must be enabled. * This also sets the length of this device's future respawn timers.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ SetRespawnTimer<public>(Time:float):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetRespawnTimer(4.0) → GetRespawnTimerLength, then restore` → `before=30.000000 after=4.000000`
+- v44.00: `SetRespawnTimer(4.0) → GetRespawnTimerLength, then restore` → `before=30.000000 after=4.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

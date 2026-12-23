@@ -1,7 +1,7 @@
 # computes
 
 > Summary: `<computes>` declares that a function neither reads nor writes state nor allocates (same input, same result). It may still not terminate, so recursion is allowed.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -28,7 +28,7 @@ point := struct<computes>:
 
 - It can be combined with `<suspends>`, `<reads>`, `<writes>` and `<allocates>`.
 - Parametric `<localizes>` functions cannot be called from `<computes>` code (V3512).
-- Changing the body after publishing may be restricted (`Unverified`; [publish compatibility](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)).
+- According to The Book of Verse, a function without `<reads>` promises "same input, same output", so its body cannot be changed after publishing ([publish compatibility](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)).
 
 ## Samples
 (type-checked, v44.10)

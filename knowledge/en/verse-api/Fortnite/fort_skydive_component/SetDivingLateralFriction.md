@@ -1,7 +1,7 @@
 # fort_skydive_component.SetDivingLateralFriction
 
 > Summary: fort_skydive_component.SetDivingLateralFriction
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -12,10 +12,10 @@ SetDivingLateralFriction<native><public>(NewDivingLateralFriction:float)<transac
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `fort_skydive_component.SetDivingLateralFriction(0.3) → read DivingLateralFriction back → restore` → `before=1.500000 afterSet=0.300000 restored=1.500000`
+- v44.00: `fort_skydive_component.SetDivingLateralFriction(0.3) → read DivingLateralFriction back → restore` → `before=1.500000 afterSet=0.300000 restored=1.500000`
 
 ## Specification (declarations)
-- The `@editable_number` of that field is minimum 0.000000 and maximum 100.000000 (digest). How values outside this range passed to `SetDivingLateralFriction` are handled is not verified in the editor.
+- The `@editable_number` of that field is minimum 0.000000 and maximum 100.000000 (digest).
 
 ## Example
 ```verse

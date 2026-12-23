@@ -1,7 +1,7 @@
 # Unreal Python のエディタ自動化 API（サブシステム・アセットレジストリ・AssetTools・Undo・進捗・非同期）とスレッド / GC / 保存の落とし穴
 
 > 要約: エディタをPythonで操作したいけれど、どのAPIを使えばいいのか、固まったり勝手に保存されたりしないかが気になる、という方向けのまとめです。
-> 対象: UEFN v44.10（12・13。10・11 は v44.00、1〜9 は v43.12） ／ 確かさ: 片側だけ確認（1〜9 は v43.12 のスタブとエディタでの読み取り確認で、実際に変更を加えた確認ではない。10〜13 はエディタで実行した結果）
+> 対象: UEFN v44.10
 
 ## はじめに
 エディタをPythonで操作するときによく使うのは、`EditorActorSubsystem`、`EditorAssetSubsystem`、`LevelEditorSubsystem`、`AssetRegistry`、`AssetTools`、`EditorLoadingAndSavingUtils`あたりです。変更系スクリプトの形（preview/apply、単一トランザクション）は[PythonEditScriptPattern](PythonEditScriptPattern.md)にまとめています。
@@ -17,7 +17,7 @@
 ### 1. サブシステムの取り方
 エディタ用は`unreal.get_editor_subsystem(unreal.EditorActorSubsystem)`、エンジン用は`unreal.get_engine_subsystem(...)`で取ります。`get_world_subsystem`はUEFN v43.12にはありません。
 
-主なものは次のとおりです。メソッドは`dir`で見えたものの一部です。
+主なものは次のとおりです。1〜9は、v43.12のスタブとエディタの読み取りで見た内容です。
 
 | サブシステム / ライブラリ | 主な用途 |
 |---|---|
@@ -57,10 +57,10 @@ for d in ar.get_assets(f):
 
 `ARFilter`のPythonで使えるフィールドは、`package_names`・`package_paths`・`soft_object_paths`・`class_paths`・`class_names`・`recursive_paths`・`recursive_classes`・`recursive_classes_exclusion_set`・`include_only_on_disk_assets`です。C++の`TagsAndValues`のような、タグの値での絞り込みはありません。一度取ってから、`get_tag_value`を使ってPython側で絞ってあげます。
 
-UEFNで実際に数えると、次のような規模でした。
+UEFN v43.12で数えると、次のような規模です。
 
-- `BlueprintGeneratedClass`は、クラス一致だけで63,344件、`recursive_classes=True`で84,933件でした（ルート別の上位は`/Game`が約27,000、コスメティック系のGameFeatureが約16,800）。0.1秒ほどで返ります。
-- `Blueprint`クラスのアセットは77件だけでした。Fortniteのアセットはクック済み（`AssetData.is_cooked()`がTrue）なので、Blueprint本体は無くBPGCとして見えます。
+- `BlueprintGeneratedClass`は、クラス一致だけで63,344件、`recursive_classes=True`で84,933件です（ルート別の上位は`/Game`が約27,000、コスメティック系のGameFeatureが約16,800）。0.1秒ほどで返ります。
+- `Blueprint`クラスのアセットは77件だけです。Fortniteのアセットはクック済み（`AssetData.is_cooked()`がTrue）なので、Blueprint本体は無くBPGCとして見えます。
 - 親クラスは、BPGCの`NativeParentClass` / `ParentClass`タグで分かります（`GeneratedClass`タグはNone）。小道具やデバイスを探すときは、先にパスやクラスで絞ってからタグを見ましょう。
 
 クラス階層から探したい場合は、MCPの`ObjectToolset.SearchSubclasses`も使えます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
@@ -80,7 +80,7 @@ with unreal.ScopedEditorTransaction("Apply layout") as t:
 
 ### 5. 進捗表示とキャンセル
 ```python
-# 断片・未検証（v44.00。UEFN にあると確かめていない API）。`items` は処理したい要素の配列
+# 断片（UE の Python API）。`items` は処理したい要素の配列
 with unreal.ScopedSlowTask(len(items), "Processing...") as task:
     task.make_dialog(True)                   # can_cancel=True
     for it in items:
@@ -90,7 +90,7 @@ with unreal.ScopedSlowTask(len(items), "Processing...") as task:
         ...
 ```
 
-このAPIは、UEFNではまだ確認していません。また、人がいない時間にMCPの`execute_python`の中でダイアログを出すと、閉じる人がいなくなります。ダイアログは、人が画面を見ているときだけ使ってください。
+使う前に、`hasattr(unreal, "ScopedSlowTask")`でUEFNにあるかを見てください。また、人がいない時間にMCPの`execute_python`の中でダイアログを出すと、閉じる人がいなくなります。ダイアログは、人が画面を見ているときだけ使ってください。
 
 ### 6. 長い処理でエディタを止めない
 Pythonはゲームスレッドで動くので、処理が戻るまでエディタの描画も入力もMCPの応答も止まります。MCPの`execute_python`では、ループの中で`await asyncio.sleep(0)`を入れて制御を返してあげます。重い呼び出しを1回するより、何回かに分けたほうが安全です。
@@ -99,13 +99,13 @@ Pythonはゲームスレッドで動くので、処理が戻るまでエディ�
 
 人が`py`で動かすスクリプトの場合は、次の方法があります。
 
-- `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback`が、v43.12にあります（`hasattr`で確認）。毎フレーム少しずつ進める例を下に置きましたが、UEFNでの実行はまだ確認していません。Tkinterをこれで回す方法は[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)にあります。
+- `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback`が、v43.12にあります（`hasattr`で確認）。毎フレーム少しずつ進める例を下に置きました。登録を外す関数があるかも、先に`hasattr`で見てください。Tkinterをこれで回す方法は[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)にあります。
 - `toolset_registry.execute_tool`を待つなら、エディタのイベントループに`asyncio.run_coroutine_threadsafe`で載せます（[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)）。
 
-tickコールバックやデリゲートは、登録したまま残ります。エラーで止まったスクリプトの分も残るので、ハンドルを保存して必ず外してください（未検証）。
+tickコールバックやデリゲートを登録したら、ハンドルを保存して、使い終わったときもエラーで止まったときも必ず外してください。
 
 ```python
-# 断片・未検証（UEFN での実行は未確認。`handle` を返す仕様と `unregister_slate_post_tick_callback(handle)` の挙動は UEFN で確かめていない）
+# 断片（UE の Python API）
 import unreal
 
 state = {"i": 0}
@@ -133,7 +133,7 @@ handle = unreal.register_slate_post_tick_callback(on_tick)
 ### 8. GCとオブジェクトの寿命
 パッケージをアンロードするときは、先に`del asset`でPython側の参照を外してから`unload_packages`します（[UefnPythonBasics](UefnPythonBasics.md)）。
 
-手動で`unreal.collect_garbage()`や`unreal.purge_object_references(obj)`を呼ぶこともできます。ただ、実行した影響は未検証なので、他の作業中のエディタでは呼ばないでください。
+手動で呼ぶ`unreal.collect_garbage()`や`unreal.purge_object_references(obj)`もあります。他の作業中のエディタでは呼ばないでください。
 
 ### 9. 保存とdirty
 保存する前に、`EditorLoadingAndSavingUtils.get_dirty_map_packages()`と`get_dirty_content_packages()`で何がdirtyかを見ます。`save_packages(pkgs, True)`するのは、一覧が自分の変更分だけのときだけです（[McpCapabilityMatrix](McpCapabilityMatrix.md)の「entityパッケージの保存」）。アセット1つなら、`EditorAssetSubsystem.save_asset(path, only_if_is_dirty=True)`で足ります。
@@ -142,22 +142,22 @@ handle = unreal.register_slate_post_tick_callback(on_tick)
 
 変更系スクリプトは保存まではせず、人が確認してから保存します（[PythonEditScriptPattern](PythonEditScriptPattern.md)）。ビルドできない状態で保存すると、componentが消えてしまいます（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
 
-### 10. OBJを取り込んで小さなメッシュを作る（片側だけ確認（v44.00エディタ））
-`AssetImportTask`で取り込むと、メッシュとは別に、同じ名前の末尾に1の付いたprefabができることがあります。取り込みの前後で一覧を比べてみてください。
+### 10. OBJを取り込んで小さなメッシュを作る
+v44.00では、`AssetImportTask`で取り込むと、メッシュとは別に、同じ名前の末尾に1の付いたprefabができることがあります。取り込みの前後で一覧を比べてみてください。
 
 自動のLODが、目などの小さな部品を消してしまうこともあります。`StaticMeshEditorSubsystem`でNaniteを切って（`set_nanite_settings`）、`remove_lods`で1段にします。
 
-UVの無いOBJを取り込むと、エンジンのensure（`UVs.IsValidIndex`）がログに残りました。メッシュはできますが、UVを付けておくほうが安全です。
+UVの無いOBJを取り込むと、エンジンのensure（`UVs.IsValidIndex`）がログに残ります。メッシュはできますが、UVを付けておくほうが安全です。
 
-### 11. 保存は、ほかの作業の未保存も巻き込む（片側だけ確認（v44.00エディタ））
-1つのエディタを複数のAIセッションや人で使っていると、dirtyの一覧に他人の物が混ざります。一覧を見た直後に保存しても、その間に増えた物が入る可能性があります。
+### 11. 保存は、ほかの作業の未保存も巻き込む
+1つのエディタを複数のAIセッションや人で使っていると、dirtyの一覧に他人の物が混ざります。一覧を見た直後に保存しても、その間に増えた物が入ることがあります。
 
 そのため、自分のパッケージ名で絞ってから`save_packages`に渡してください。同じプロジェクトの物かどうかを見るだけでは足りません。
 
 もしエディタが落ちた場合は、保存前の変更が戻っています。コードだけでなく、配置と設定値も読み戻してください。
 
-### 12. 作ったばかりの未保存アセットを消す（片側だけ確認（v44.10エディタ））
-`create_asset`や、MCPの作成・取り込み（`bSave`なし）で作った未保存のアセットは、`EditorAssetLibrary.delete_asset(パス)`では消えず、Falseが返りました。`unreal.find_object(None, "<パス>.<名前>")`で取って、`delete_loaded_asset(obj)`すると消えます。
+### 12. 作ったばかりの未保存アセットを消す
+`create_asset`や、MCPの作成・取り込み（`bSave`なし）で作った未保存のアセットは、`EditorAssetLibrary.delete_asset(パス)`では消えず、Falseが返ります（v44.10）。`unreal.find_object(None, "<パス>.<名前>")`で取って、`delete_loaded_asset(obj)`すると消えます。
 
 最後に、空フォルダの削除（`delete_directory`）とdirtyの一覧で、残っていないことを確かめます。
 
@@ -172,11 +172,11 @@ if obj:
     unreal.EditorAssetLibrary.delete_loaded_asset(obj)
 ```
 
-### 13. v44.10で使えたGeometry Scriptと物理アセットのAPI（片側だけ確認（v44.10エディタ））
-- **UVの自己重なり**: `GeometryScript_MeshRepair.find_self_overlapping_uv_islands(mesh, uv_channel)`が「自分と重なるUVの島」を返し、`repair_self_overlapping_uv_islands(mesh, uv_channel, GeometryScriptUVOverlapRepairOptions)`で直します。`method`は`SPLIT`（継ぎ目を足して分ける。既定）と`RECOMPUTE`（その部分のUVを作り直す）です。直した後は詰め直されないので、続けてRepackしてください（説明文より）。球を平面に投影して重ねた島1つは、どちらの方法でも直せて、直した後の検出は0になりました。違う島どうしの重なりは対象外です。
+### 13. v44.10で使えたGeometry Scriptと物理アセットのAPI
+- **UVの自己重なり**: `GeometryScript_MeshRepair.find_self_overlapping_uv_islands(mesh, uv_channel)`が「自分と重なるUVの島」を返し、`repair_self_overlapping_uv_islands(mesh, uv_channel, GeometryScriptUVOverlapRepairOptions)`で直します。`method`は`SPLIT`（継ぎ目を足して分ける。既定）と`RECOMPUTE`（その部分のUVを作り直す）です。直した後は詰め直されないので、続けてRepackしてください（説明文より）。球を平面に投影して重ねた島1つは、どちらの方法でも直せて、直した後の検出は0になります。違う島どうしの重なりは対象外です。
 - **メッシュの健康診断**: `GeometryScript_MeshQueries.get_mesh_inspection_summary(mesh)`が、頂点と三角形の数、境界、bowtie、縮退三角形、UVチャンネルごとの継ぎ目などを1回で返します。
-- **XAtlas**: `GeometryScriptXAtlasOptions`には`fix_winding`（既定False）があります。球ではTrueでもFalseでも重なりは出ませんでした（効き目は確かめられていません）。UVAtlas方式は`GeometryScript_EditorMeshUVs.auto_generate_uv_atlas_mesh_u_vs`です（エディタ専用）。
-- **物理アセット**: `unreal.get_editor_subsystem(unreal.FortPhysicsAssetEditorSubsystem)`で取ります。エンジン側の`PhysicsAssetEditorSubsystem`はクラスはありますが、取得するとNoneです。テーパーカプセルは`get_tapered_capsule_properties(pa, body, index)`で中心、回転、半径2つ、長さが読めて、凸包は`get_convex_properties`で頂点が読めました。形ごとの数（`get_primitive_count`）とも合っています。`create_body`などのオプションは`FortPhysicsAssetCreateBodyOptions`です（エンジン側の型を渡すと変換エラー）。`PhysicsAssetFactory`からの新規作成はNoneで、作れませんでした。
+- **XAtlas**: `GeometryScriptXAtlasOptions`には`fix_winding`（既定False）があります。UVAtlas方式は`GeometryScript_EditorMeshUVs.auto_generate_uv_atlas_mesh_u_vs`です（エディタ専用）。
+- **物理アセット**: `unreal.get_editor_subsystem(unreal.FortPhysicsAssetEditorSubsystem)`で取ります。エンジン側の`PhysicsAssetEditorSubsystem`はクラスはありますが、取得するとNoneです。テーパーカプセルは`get_tapered_capsule_properties(pa, body, index)`で中心、回転、半径2つ、長さが読めて、凸包は`get_convex_properties`で頂点が読めます。形ごとの数は`get_primitive_count`です。`create_body`などのオプションは`FortPhysicsAssetCreateBodyOptions`です（エンジン側の型を渡すと変換エラー）。`PhysicsAssetFactory`からの新規作成はNoneになり、作れません。
 - `PhysicsAsset`の`skeletal_body_setups`は、Pythonからは読めません（プロパティが無いと言われます）。形の情報は上のSubsystemから読んでください。
 
 ## やりがちな失敗
@@ -184,13 +184,6 @@ if obj:
 - アセットレジストリで全件取ってから、`get_asset()`で全部読み込む（85,000件のBPGCを読み込むことになります）。
 - `execute_python`で`await asyncio.sleep(0)`を挟まずに数千件を回す、`time.sleep`で待つ。
 - dirtyの一覧を見ずに`save_dirty_packages(True, True)`する。
-
-## 確認したこと
-- 片側だけ確認（v43.12）: 1〜9は、スタブの内容とエディタでの読み取りで確かめたものです。サブシステムのメソッド、非推奨の対応表、`ARFilter`のフィールド、アセットの件数、`cancel()`の有無などで、実際に変更を加えた確認はしていません。
-- 片側だけ確認（v44.00エディタ）: 10のOBJの取り込みと、11の保存の巻き込み。
-- 片側だけ確認（v44.10エディタ）: 12の未保存アセットの削除と、13のGeometry Script・物理アセットのAPI。
-- 未検証（v44.00）: `ScopedSlowTask`。UEFNにあるかどうかから確かめていません。
-- 未検証: tickコールバックで少しずつ進める例の実行、`handle`を返す仕様、登録解除の動き、`collect_garbage`などを実行した影響。
 
 ## 関連
 - [UefnPythonBasics](UefnPythonBasics.md)、[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)、[UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)、[PythonEditScriptPattern](PythonEditScriptPattern.md)

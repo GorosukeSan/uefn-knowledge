@@ -1,7 +1,7 @@
 # carryable_spawner_device.Explode
 
 > Summary: Explode the carryable, if it exists.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ Explode<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; ExplodeEvent arrives and IsSpawned is 0): `Spawn → 0.5 s → Explode → 1 s → ExplodeEvent, IsSpawned` → `ev=explode spawned=0`
+- v44.00: `Spawn → 0.5 s → Explode → 1 s → ExplodeEvent, IsSpawned` → `ev=explode spawned=0`
 <!-- CHK:BEGIN -->
 
 ## Example

@@ -1,7 +1,7 @@
 # has_quest_rewards.GrantRewards
 
 > 要約: `Rewards` のすべての報酬を配列の順に、`Info` が `Receive` を持ち `CanReceive` が受け入れる所属へ付与し、`Grant` が成功した報酬ごとの受取人を返す。エラーは一部が付与されなかったことを表す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ GrantRewards<final><native_callable><public>(Memberships:[](/Verse.org:)Progress
 - `<final>`: 派生で上書きできない
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Rewards = [Rw] の quest で GrantRewards（1 人）` → `result=ok(rewards=1 got=1) granted=1`
+- v44.00: `Rewards = [Rw] の quest で GrantRewards（1 人）` → `result=ok(rewards=1 got=1) granted=1`
 
 ## 注意点
 - `Grant` が成功した報酬は付与されたままで、エラーは失敗した `Grant` すべてを連結したものになる。

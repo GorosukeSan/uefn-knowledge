@@ -1,7 +1,7 @@
 # fort_item_owner_pose_modifier_component
 
 > 要約: アイテムの所有者のポーズを変えるコンポーネント。`item_owner_pose_modifier_component` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Itemization`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 宣言
 ```verse

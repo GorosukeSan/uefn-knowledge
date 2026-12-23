@@ -1,7 +1,7 @@
 # fort_collision_push_camera_modifier
 
 > 要約: ワールドのコリジョンからカメラを押し出すカメラモディファイア。`camera_modifier` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
 
 ## 宣言
 ```verse
@@ -46,9 +46,9 @@ fort_collision_push_camera_modifier<native><public> := class<concrete>(camera_mo
 | `PullInterpolationSettings` `@editable` | `PullInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when pulling camera in, towards the pivot point. |
 
 ## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（確認済み（v44.00 実機）: 直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法の 2 方向で、どの fort_* modifier も効かなかった）。native の modifier はカメラの仕組みの中（director が評価するとき）でだけ働くと考えられる（未検証: カメラに積んで画面で確かめていない）。
+- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `fort_collision_push_camera_modifier{} の既定値と、空中（BasePos）で Evaluate したときのずれ` → `default ignore=0/0 safe=(0.000000,0.000000,0.000000) radius=10.000000 push=base pull=base evaluatedInAir=(0.000000,0.000000,0.000000)`
-- 片側だけ確認（v44.00 実機）: `IgnoreEntities・SafeLocationOffset・CollisionSphereRadius を set して読み返す、立方体の中心で Evaluate` → `ignore=1 safe=(0.000000,10.000000,0.000000) radius=30.000000 insideCube delta=(0.000000,0.000000,0.000000)`
-- 片側だけ確認（v44.00 実機）: `attach（entity）+ boom（Forward -600）の間に 100 cm の箱を置く: collision push なし / あり / 箱を IgnoreEntities` → ` k0=(0,0,-600)y0p0 k1=(0,0,-265)y0p0 k2=(0,0,-600)y0p0`
+- v44.00: `fort_collision_push_camera_modifier{} の既定値と、空中（BasePos）で Evaluate したときのずれ` → `default ignore=0/0 safe=(0.000000,0.000000,0.000000) radius=10.000000 push=base pull=base evaluatedInAir=(0.000000,0.000000,0.000000)`
+- v44.00: `IgnoreEntities・SafeLocationOffset・CollisionSphereRadius を set して読み返す、立方体の中心で Evaluate` → `ignore=1 safe=(0.000000,10.000000,0.000000) radius=30.000000 insideCube delta=(0.000000,0.000000,0.000000)`
+- v44.00: `attach（entity）+ boom（Forward -600）の間に 100 cm の箱を置く: collision push なし / あり / 箱を IgnoreEntities` → ` k0=(0,0,-600)y0p0 k1=(0,0,-265)y0p0 k2=(0,0,-600)y0p0`

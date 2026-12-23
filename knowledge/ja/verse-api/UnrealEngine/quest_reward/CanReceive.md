@@ -1,7 +1,7 @@
 # quest_reward.CanReceive
 
 > 要約: `Membership` がこの報酬を受け取れるなら成功する。既定では成功し、拒否された所属は付与から外れるだけで、`Grant` のエラーにはならない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ CanReceive<native><native_callable><public>(Membership:(/Verse.org:)Progression.
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Refuse にして Grant` → `refuse=ok(0) granted=0 calls=1`
+- v44.00: `Refuse にして Grant` → `refuse=ok(0) granted=0 calls=1`
 
 ## 例
 ```verse

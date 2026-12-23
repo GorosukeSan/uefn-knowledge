@@ -1,7 +1,7 @@
 # Operating "unverified" markers for AI-generated code (feature IDs, versions, rejection, approval)
 
 > Summary: keep AI-written or AI-changed code apart with block-level "unverified" markers and feature IDs, then have a person review and approve or reject it. If the approval path does not run, unverified blocks pile up, so this also covers how to recover or drop the scheme.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (experience from one project)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - When AI code mixes with human code, you cannot tell what is unreviewed.
@@ -56,7 +56,7 @@ GrantItem(Agent:agent):void =
 - Block-level diffs cannot be read in deeply nested files. Raise the approval unit to file or System, or first split the file within the same folder (class paths do not change, [SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md)).
 
 ### 6. Dropping markers
-- When markers have lost their meaning, delete them all, move feature IDs and verification status (live session or type check) into a per-System changelog, and record commented-out code with reasons in a separate document. Make lint warn on leftovers and stop generator scripts from writing markers (done on one project).
+- When markers have lost their meaning, delete them all, move feature IDs and verification status (live session or type check) into a per-System changelog, and record commented-out code with reasons in a separate document. Make lint warn on leftovers and stop generator scripts from writing markers.
 - Keep a copy of all code first and skip files locked by others. Removing only marker lines in files someone is working on conflicts on the same lines at every sync. Remove them in one go without touching code lines, and agree on the process first.
 
 ## Anti-patterns

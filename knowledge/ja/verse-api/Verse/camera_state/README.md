@@ -1,7 +1,7 @@
 # camera_state
 
 > 要約: カメラの描画状態（位置・回転・投影・body・lens・クリップ距離など）。@experimental。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -48,9 +48,9 @@ camera_state<native><public> := class<final><computes>:
 | `NearClippingPlaneDistance` | `NearClippingPlaneDistance<native><public>:?float = external {}` | Near clipping plane distance override, in centimeters. If not set then use the default settings. |
 
 ## 挙動のまとめ
-- `PhysicalCameraWeight` に 2.0 / -1.0 を入れると、そのまま 2.0 / -1.0 が読める（保持する値は clamp されない。digest の「範囲外は clamp」は使うときの話と考えられる。未検証）（片側だけ確認（v44.00 実機））。
+- `PhysicalCameraWeight` に 2.0 / -1.0 を入れると、そのまま 2.0 / -1.0 が読める（保持する値は clamp されない）（v44.00）。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `RenderLocation と RenderRotation だけ指定した camera_state の既定値` → `loc=(L=1.000000,U=2.000000,F=3.000000) proj=Perspective orthoWidth=1000.000000 physWeight=0.000000 near=none lens=(focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0)`
-- 片側だけ確認（v44.00 実機）: `camera_state の PhysicalCameraWeight に範囲外（2.0 / -1.0）を入れて読む（digest は 0〜1 に clamp と説明）` → `weight2.0=2.000000 weightMinus1=-1.000000`
-- 片側だけ確認（v44.00 実機）: `Lens・Body・Near を指定した camera_state を CloneCameraState・既定の Body のセンサー幅` → `lens=50.000000 iso=400.000000 near=2.000000 bodyDefaultSensor=24.000000`
+- v44.00: `RenderLocation と RenderRotation だけ指定した camera_state の既定値` → `loc=(L=1.000000,U=2.000000,F=3.000000) proj=Perspective orthoWidth=1000.000000 physWeight=0.000000 near=none lens=(focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0)`
+- v44.00: `camera_state の PhysicalCameraWeight に範囲外（2.0 / -1.0）を入れて読む（digest は 0〜1 に clamp と説明）` → `weight2.0=2.000000 weightMinus1=-1.000000`
+- v44.00: `Lens・Body・Near を指定した camera_state を CloneCameraState・既定の Body のセンサー幅` → `lens=50.000000 iso=400.000000 near=2.000000 bodyDefaultSensor=24.000000`

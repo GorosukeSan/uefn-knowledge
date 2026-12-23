@@ -1,8 +1,7 @@
 # icon_component
 
 > 要約: エンティティのアイコンを保持するコンポーネント（`has_icon` を継承）。`Icon` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/SceneGraph`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse

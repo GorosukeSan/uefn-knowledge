@@ -1,7 +1,7 @@
 # basic_stackable_component.Split
 
 > Summary: basic_stackable_component.Split
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,9 +14,9 @@ Split<override>(Amount:int)<transacts><decides>:entity = external {}
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Split[2] on A(5) with split_prefab_type := entity` → `fail A=5`
-- Partially verified (v44.00, in the editor): `Split[2] on A(5) with split_prefab_type := probe_entity (an entity derivative)` → `fail A=5`
-- Partially verified (v44.00, in the editor): `Split[3] (all) / [4] (too many) / [0] / [-1] on A(3)` → `all=ok A=3 more=fail zero=fail neg=fail A=3`
+- v44.00: `Split[2] on A(5) with split_prefab_type := entity` → `fail A=5`
+- v44.00: `Split[2] on A(5) with split_prefab_type := probe_entity (an entity derivative)` → `fail A=5`
+- v44.00: `Split[3] (all) / [4] (too many) / [0] / [-1] on A(3)` → `all=ok A=3 more=fail zero=fail neg=fail A=3`
 
 ## Specification
 - With `A(3)`, `Split[3]` (the full amount) succeeds and stays `A=3`. `Split[4]` (too many), `Split[0]` and `Split[-1]` fail (UEFN editor record: `all=ok A=3 more=fail zero=fail neg=fail`; with no prefab set).

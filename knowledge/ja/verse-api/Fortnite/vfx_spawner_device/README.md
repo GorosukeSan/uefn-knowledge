@@ -1,7 +1,7 @@
 # vfx_spawner_device
 
 > 要約: 島のあちこちにビジュアルエフェクトを配置するデバイス。エフェクトの有効化・無効化のイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -35,6 +35,3 @@ vfx_spawner_device<native><public> := class<concrete><final>(creative_device_bas
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Restart](Restart.md) | Restarts the VFX. Triggers the VFX if it's Burst VFX. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

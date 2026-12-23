@@ -1,7 +1,7 @@
 # vfx_creator_device
 
 > 要約: 独自のビジュアルエフェクトを作ってカスタマイズするデバイス。`vfx_spawner_device` が用意済みエフェクトから選ぶのに対し、より自由度が高い。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -83,5 +83,5 @@ vfx_creator_device<public> := class<concrete><final>(creative_device_base):
 | [SpawnAt](SpawnAt.md) | Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled. |
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Enable（置いたまま呼べるか）` → `no error`
+- v44.00: `Enable（置いたまま呼べるか）` → `no error`
 <!-- CHK:BEGIN -->

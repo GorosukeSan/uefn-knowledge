@@ -1,7 +1,7 @@
 # Marketplace.BuyOffer
 
 > 要約: `Player`に`Offer`を購入させる。完了まで待機し（`<suspends>`）、結果を`logic`で返す。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Marketplace`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Marketplace`
 
 ## 宣言
 ```verse

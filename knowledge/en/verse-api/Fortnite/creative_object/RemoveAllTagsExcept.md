@@ -1,7 +1,7 @@
 # creative_object.RemoveAllTagsExcept
 
 > Summary: Removes all tag instances that are not of type `tag_type`, succeeds if at least one instance was removed, fails otherwise.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -24,7 +24,7 @@ RemoveAllTagsExcept<override><native><final>(tag_types:[]castable_subtype(tag))<
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `AddTag a, b, c → RemoveAllTagsExcept[probe_tag_b] → ContainsTag a / b / c → clean up` → `removed=1 a=0 b=1 c=0` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `AddTag a, b, c → RemoveAllTagsExcept[probe_tag_b] → ContainsTag a / b / c → clean up` → `removed=1 a=0 b=1 c=0`
 
 ## Example
 ```verse

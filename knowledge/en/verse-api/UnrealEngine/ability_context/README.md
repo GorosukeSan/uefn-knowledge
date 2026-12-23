@@ -1,7 +1,7 @@
 # ability_context
 
 > Summary: Data passed on activation of an ability. Holds who fired, who helped, and what got hit. Subclass to provide specific context for custom ability effects
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse

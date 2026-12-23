@@ -1,7 +1,7 @@
 # switch_device.GetCurrentState
 
 > 要約: 今オンなら成功する（agent を渡すとその agent の状態）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ GetCurrentState<public>()<transacts><decides>:void = external {}
 - `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `SetState(false) → GetCurrentState[] / GetCurrentState[P]` → `global=off agent=off`
+- v44.00: `SetState(false) → GetCurrentState[] / GetCurrentState[P]` → `global=off agent=off`
 <!-- CHK:BEGIN -->
 
 ## 例

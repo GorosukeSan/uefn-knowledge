@@ -1,7 +1,7 @@
 # telekineticon_hold_point
 
 > 要約: `telekineticon_component.HoldPoint` に使い、オブジェクトのどの位置を保持するかを決める列挙型（`enum<open>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Items`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
 
 ## 宣言
 ```verse

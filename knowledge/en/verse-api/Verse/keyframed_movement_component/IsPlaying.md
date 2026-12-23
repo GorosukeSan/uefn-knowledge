@@ -1,7 +1,7 @@
 # keyframed_movement_component.IsPlaying
 
 > Summary: Is the animation currently playing?
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ IsPlaying<native><public>()<decides><reads>:void
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `A 1-second movement: before Play → after 0.2 seconds → during Pause → after resuming with Play and finishing` → `beforePlay=false playing=true paused=false afterFinish=false`
+- v44.00: `A 1-second movement: before Play → after 0.2 seconds → during Pause → after resuming with Play and finishing` → `beforePlay=false playing=true paused=false afterFinish=false`
 
 ## Specification
 - It fails while paused (`IsPlaying` and `IsPaused` never succeed at the same time: `IsPaused` has `!bPlaying` as a condition). UEFN editor record: `beforePlay=false playing=true paused=false afterFinish=false` (fails before playing, succeeds while playing, fails during Pause and after finishing).

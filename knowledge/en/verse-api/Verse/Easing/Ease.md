@@ -1,7 +1,7 @@
 # Easing.Ease
 
 > Summary: Ease interpolation function. `Ease` animations start slowly, speed up, then end slowly. The speed of the animation is slightly slower at the end than the start.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse/Easing`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse/Easing`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Ease<native_callable><public>(Value:float)<reads>:float = external {}
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Ease(0.25), (0.5), (1.0)` → `0.408511 0.802403 1.000000`
+- v44.00: `Ease(0.25), (0.5), (1.0)` → `0.408511 0.802403 1.000000`
 
 ## Example
 ```verse

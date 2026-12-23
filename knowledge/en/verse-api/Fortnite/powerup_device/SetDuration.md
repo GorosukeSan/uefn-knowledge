@@ -1,7 +1,7 @@
 # powerup_device.SetDuration
 
 > Summary: Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently applied effects.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -12,9 +12,6 @@ SetDuration<public>(Time:float):void = external {}
 
 ## Properties (from the declaration)
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

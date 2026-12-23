@@ -1,7 +1,7 @@
 # fort_character.TeleportTo
 
 > 要約: `fort_character` を `Position` へテレポートし、`Rotation` のヨー角とピッチ角を適用する。位置がプレイスペース外やキャラクターが収まらない場所なら失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Characters`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
 ```verse
@@ -21,9 +21,9 @@ TeleportTo<public>(Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.o
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Verse.org 版で 3m 前へ → 位置を読む → 元へ戻す` → `teleport=ok movedF=300.000000 back=ok`
+- v44.00: `Verse.org 版で 3m 前へ → 位置を読む → 元へ戻す` → `teleport=ok movedF=300.000000 back=ok`
 <!-- CHK:BEGIN -->
-- 確認済み（v44.00 実機、戻り値と、キャラクターの entity の位置が 2000cm 上がったこと）: `20m 上へ TeleportTo して落とす` → 成功、entity が 2000cm 上がり、落ちて元の高さへ戻った
+- v44.00: `20m 上へ TeleportTo して落とす` → 成功、entity が 2000cm 上がり、落ちて元の高さへ戻った
 
 ## 例
 ```verse

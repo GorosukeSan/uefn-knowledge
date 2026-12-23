@@ -1,7 +1,7 @@
 # fort_team_collection
 
 > 要約: `team` とそのチーム上の `agent` を管理するコレクション。`fort_playspace.GetTeamCollection()` で取得する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Teams`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Teams`
 
 ## 宣言
 ```verse

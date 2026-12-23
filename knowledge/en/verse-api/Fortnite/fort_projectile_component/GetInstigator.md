@@ -1,7 +1,7 @@
 # fort_projectile_component.GetInstigator
 
 > Summary: The entity that fired this projectile.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetInstigator<native><public>()<transacts><decides>:entity
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Component defaults of projectile_template{} → SetSpeed(1000), SetRange(3000), SetGravity(0), SetLifetimeAfterStop(1) → read back → negative values → distance moved in 0.5 seconds after putting in the scene` → `default=600.000000,80000.000000,0.000000,5.000000 neg=-5.000000,-5.000000,-5.000000,-5.000000 set=1000.000000,3000.000000,0.000000,1.000000 moved0.5s=0.000000 after4.5s inScene=1 moved=0.000000 instigator=0 source=0`
+- v44.00: `Component defaults of projectile_template{} → SetSpeed(1000), SetRange(3000), SetGravity(0), SetLifetimeAfterStop(1) → read back → negative values → distance moved in 0.5 seconds after putting in the scene` → `default=600.000000,80000.000000,0.000000,5.000000 neg=-5.000000,-5.000000,-5.000000,-5.000000 set=1000.000000,3000.000000,0.000000,1.000000 moved0.5s=0.000000 after4.5s inScene=1 moved=0.000000 instigator=0 source=0`
 
 ## Example
 ```verse

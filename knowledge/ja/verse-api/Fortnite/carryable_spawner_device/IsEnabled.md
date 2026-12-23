@@ -1,7 +1,7 @@
 # carryable_spawner_device.IsEnabled
 
 > 要約: 有効なら成功し、無効なら失敗する（`<decides>`）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ IsEnabled<override>()<transacts><decides>:void = external {}
 - 基底の関数の上書き
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `IsSpawned → Despawn → IsSpawned → Spawn → IsSpawned・SpawnEvent → ForcePlayerToCarry(P) → PickUpEvent → IsEnabled・Disable・Enable` → `spawned0=1 despawn=0 spawn=1 ev=spawn | forceCarry ev=pickUp spawned=1 | enabled=1 disable=0 | despawnWhileCarried=0`
+- v44.00: `IsSpawned → Despawn → IsSpawned → Spawn → IsSpawned・SpawnEvent → ForcePlayerToCarry(P) → PickUpEvent → IsEnabled・Disable・Enable` → `spawned0=1 despawn=0 spawn=1 ev=spawn | forceCarry ev=pickUp spawned=1 | enabled=1 disable=0 | despawnWhileCarried=0`
 <!-- CHK:BEGIN -->
 
 ## 例

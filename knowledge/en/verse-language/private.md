@@ -1,7 +1,7 @@
 # private
 
 > Summary: `<private>` is usable only inside the class or interface that defines it, not even from subclasses. `var<private> X<public>` can be read but not written from outside.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

@@ -1,7 +1,7 @@
 # fort_vehicle
 
 > 要約: Fortnite の乗り物が実装する主要な API。`positional`・`healthful`・`damageable` などを継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Vehicles`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # teleporter_device
 
 > Summary: Customizable rift that allows `agent`s and `creative_props` to move instantly between locations. You can use this to move players around your island, or create multi-island experiences with teleporters that take players from one island to another.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -74,6 +74,3 @@ teleporter_device<public> := class<concrete><final>(creative_device_base, enable
 | [Enable](Enable.md) |  |
 | [Disable](Disable.md) |  |
 | [IsEnabled](IsEnabled.md) |  |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

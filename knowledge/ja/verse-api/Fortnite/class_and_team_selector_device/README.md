@@ -1,7 +1,7 @@
 # class_and_team_selector_device
 
 > 要約: `class_designer_device` と組み合わせ、作成したクラスをいつ・どのように `agent` が選べるかを制御するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -49,6 +49,3 @@ class_and_team_selector_device<public> := class<concrete><final>(creative_device
 | [ChangeTeam](ChangeTeam.md) | Changes the `Agent`'s team. |
 | [ChangeTeamAndClass](ChangeTeamAndClass.md) | Changes the `Agent`'s team and class. |
 | [ChangeSelectorTeam](ChangeSelectorTeam.md) | Changes the selecting team. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

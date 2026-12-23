@@ -1,8 +1,7 @@
 # item_spawner_device
 
 > 要約: プレイヤーが拾って使えるアイテムを設定してスポーンするデバイス。`base_item_spawner_device` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
-> 実機では確かめていない（根拠は digest の宣言と説明）。
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

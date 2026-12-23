@@ -1,7 +1,7 @@
 # npc_actions_component.NavigateTo
 
 > 要約: 指定した`Target`へ向かって移動する。完了まで待機し（`<suspends>`）、`result(navigation_action_success_type, navigation_action_error_type)`を返す。`?MovementType`・`?ReachRadius`・`?AllowPartialPath`で挙動を指定できる。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/AI`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # ExoticReconBow_BR_CH7S2_Exotic
 
 > 要約: 武器・アイテム `ExoticReconBow_BR_CH7S2_Exotic` を表す `entity` プレハブ。旧版のため `ReconBow_BR_CH7S2_Exotic` が代わりに用意されている。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Weapons`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Weapons`
 
 ## 宣言
 ```verse

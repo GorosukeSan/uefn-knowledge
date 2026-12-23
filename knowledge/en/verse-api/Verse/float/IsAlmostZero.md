@@ -1,7 +1,7 @@
 # float.IsAlmostZero
 
 > Summary: Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -15,7 +15,7 @@
 - Extension function: call `X.IsAlmostZero(...)` on a value of `float`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `0.001 / 0.1 / 0.01 with tolerance 0.01` → `ok fail edge=ok`
+- v44.00: `0.001 / 0.1 / 0.01 with tolerance 0.01` → `ok fail edge=ok`
 
 ## Specification
 ```verse

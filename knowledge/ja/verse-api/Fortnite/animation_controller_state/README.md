@@ -1,7 +1,7 @@
 # animation_controller_state
 
 > 要約: `animation_controller` の状態を表す列挙型。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
 
 ## 宣言
 ```verse

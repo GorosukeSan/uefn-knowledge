@@ -1,7 +1,7 @@
 # conditional_button_device
 
 > Summary: Used to create a specialized button which can only be activated when `agent`s are carrying specific items.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -95,6 +95,6 @@ conditional_button_device<public> := class<concrete><final>(creative_device_base
 | [IsHoldingItem](IsHoldingItem.md) | Returns if the `Agent` is currently holding any of the items stored in the Device. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Hold time, required count for key item 0, remaining, and score, as placed` → `time=0.000000 required0=1 remaining0=1 score0=0`
+- v44.00: `Hold time, required count for key item 0, remaining, and score, as placed` → `time=0.000000 required0=1 remaining0=1 score0=0`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): aimed from 130 cm away and held E for 1 second (ApplyInput), but neither ActivatedEvent nor NotEnoughItemsEvent arrived. Behavior when a person presses it is not verified.
+- v44.00: aimed from 130 cm away and held E for 1 second (ApplyInput), but neither ActivatedEvent nor NotEnoughItemsEvent arrived.

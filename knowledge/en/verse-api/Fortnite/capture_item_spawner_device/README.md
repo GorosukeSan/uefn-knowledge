@@ -1,7 +1,7 @@
 # capture_item_spawner_device
 
 > Summary: Spawns and tracks a single item as a game objective (e.g. flag).
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -43,6 +43,3 @@ capture_item_spawner_device<public> := class<concrete><final>(creative_device_ba
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

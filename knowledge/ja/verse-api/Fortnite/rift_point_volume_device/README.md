@@ -1,7 +1,7 @@
 # rift_point_volume_device
 
 > 要約: リフトポイントアイテムを管理するボリュームデバイスで、プレイヤーがアイテムを設置できる領域を作り、サーチ＆デストロイ型のゲームプレイを実現する。設置・解除・起爆などのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -72,6 +72,3 @@ rift_point_volume_device<public> := class<concrete><final>(creative_device_base,
 | [Enable](Enable.md) | Enables the device, allowing the Rift Point to be planted. |
 | [Disable](Disable.md) | Disables the device, preventing the Rift Point from being planted. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it’s disabled. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

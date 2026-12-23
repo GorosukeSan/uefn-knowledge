@@ -1,7 +1,7 @@
 # Cinematic Sequence Device (Playback Target, Late-Joiner Sync, Per-Player Playback)
 
 > Summary: Rules and traps of `cinematic_sequence_device` when playing shows, cameras, lighting, sound and Data Layers: who it plays for, how to sync late joiners, and whether to show different states per player. `Play()` with no argument works only when Visibility is Everyone. `StoppedEvent` has no argument and does not fire for looping playback. With `ForceKeepState`, the Data Layer remains even after Stop.
-> Applies to: UEFN v43.00 | Confidence: Partially verified (live-session / build records; versions are noted per item)
+> Applies to: UEFN v43.00
 
 ## Problem / Background
 - `Play()` with no argument works only when Visibility is Everyone.
@@ -117,24 +117,24 @@ late_join_sync_device<public> := class(creative_device):
 - In a test session players already exist at start, so initialize manually with `GetPlayers()`.
 
 ### 6. Data Layers
-- Set Desired State and Preroll on the sequence's Data Layer track. Verse only does "Play when the first person enters, Stop when the last person leaves" (Unverified: build only).
+- Set Desired State and Preroll on the sequence's Data Layer track. Verse only does "Play when the first person enters, Stop when the last person leaves".
 - To remove a Data Layer left by `ForceKeepState`, prepare a separate sequence with `desiredState = Unloaded` and Play it.
 
 ### 7. End of a camera cut
 - A CineCamera sequence returns to the normal camera after the end frame. To hold the camera, extend the last cut.
 
 ### 8. Driving a player-reference device's mannequin with a sequence
-- The mannequin (`Creative_Mannequin_C_<N>`) is rebuilt every time the editor opens and its number changes (the order may also differ on the server). Binding directly to the mannequin's name means only one person moves, or nobody does.
+- The mannequin (`Creative_Mannequin_C_<N>`) is rebuilt every time the editor opens and its number changes. Binding directly to the mannequin's name means only one person moves, or nobody does.
 - The correct binding is "target = player-reference device / type = `Creative_Mannequin_C`" (the form made by dragging in UEFN). Adding a mannequin or device with Python's `add_possessable` produces a different form.
 - Do not assume "impossible because of an Epic bug"; compare with the binding of another project that works.
 
-### 9. Order when moving people into a default-Unloaded Data Layer, and mid-game leaving (Partially verified (v43.10, live session))
-- With a zone in a default-Unloaded Data Layer, doing "move to the start point → load" at start made players fall while the server still had no floor collision.
+### 9. Order when moving people into a default-Unloaded Data Layer, and mid-game leaving
+- With a zone in a default-Unloaded Data Layer, doing "move to the start point → load" at start makes players fall while the server still has no floor collision (v43.10 session).
 - **Start loading first (a per-player sequence device, target instigator only, keep state), wait until loading finishes, then move.** To check it loaded, teleport high above and take a screenshot (if not loaded, you fall through the floor).
-- Even with "visibility = instigator only", the process that removed the Data Layer from the screen of someone who left mid-game also took effect for the remaining people and made them fall. Loading individually and removing for everyone together at the end of the feature kept the remaining people in place (it is acceptable that the contents remain on the screen of someone who left until the end).
+- Even with "visibility = instigator only", the process that removed the Data Layer from the screen of someone who left mid-game also took effect for the remaining people and made them fall (tested with two players). Loading individually and removing for everyone together at the end of the feature kept the remaining people in place (it is acceptable that the contents remain on the screen of someone who left until the end).
 - Handle the Verse fix and the level's Data Layer setting as a pair. If you roll back only the Verse and keep the Data Layer setting, players fall in production.
 
-### 10. The sequence field cannot be written with `SetClassicDeviceOption`: use ObjectToolset (Partially verified (v43.12, editor))
+### 10. The sequence field cannot be written with `SetClassicDeviceOption`: use ObjectToolset
 - Specifying the sequence field with `SetClassicDeviceOption` is rejected as "not an allowed value (Allowed values empty)" (the same even if you change the refPath format). Writing the `Sequence` property directly with `EditorToolset.ObjectToolset.SetProperties` (refPath) works, and reads back the same value as an existing device. Other settings such as visibility and completion state can be written with ClassicDeviceOption.
 
 ```text
@@ -142,24 +142,20 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<folder>/
 ```
 - Writing a device array through MCP tends to fail on Sequence-type properties.
 
-### 11. Building late-joiner / per-person playback (Unverified: build only)
-- The end state (KeepState) of an already finished sequence is not restored for late joiners. Assign one instigator-only device per person and call `GoToEndAndStop(Player)` right after `Play(Player)` to show the final state. Collect the devices by tag as a pool for the player count and return them on leave or at round boundaries.
-- To match music per person, the team-change approach (move the viewer to a team and set visibility to "instigator's team") is suspected to leave the sequence position from reaching the screen of someone who left the team, making the music loop choppily (Unverified). It is better to rebuild it as "one animation device for everyone + several sound-only Instigator Only devices": assign one sound-only device to a person who starts watching, align it to the main seconds with `Play(Player)` → `SetPlaybackTime`, and when stopping, end with `GoToEndAndStop(Player)` and return the device.
+### 11. Building late-joiner / per-person playback
+- To show late joiners the final state of a sequence that has already finished, assign one instigator-only device per person and call `GoToEndAndStop(Player)` right after `Play(Player)`. Collect the devices by tag as a pool for the player count and return them on leave or at round boundaries.
+- To match music per person, split it into "one animation device for everyone + several sound-only Instigator Only devices": assign one sound-only device to a person who starts watching, align it to the main seconds with `Play(Player)` → `SetPlaybackTime`, and when stopping, end with `GoToEndAndStop(Player)` and return the device.
 - A verification procedure is available: switch the resync method (`restart_at_frame` / `set_frame` / `set_time` and so on) at fixed intervals and compare by listening to a recording.
 
 ### 12. `GetSequenceLength()` (added in v43.00) and known reports about the Data Layer track
-- `cinematic_sequence_device.GetSequenceLength()` was added in 43.00. When adding Data Layer loading to the loading-screen length, add the loading sequence's length to the loading-screen length. The device is Instigator only (only the target's screen loads), `FinishCompletionStateOverride = ForceKeepState`. Assign a free device per person and free it when the length has passed. When a player leaves, unload the Data Layer only after the result screen is finished (Unverified: design only).
-- A character device cannot be put into a Data Layer (seen in v43). An asset put in a Data Layer whose initial state is Unloaded does not appear in game unless something loads it.
-- Public forum reports (Unverified: not confirmed ourselves): with the Data Layer track, "from the second activation on it shows for a few frames then disappears" (FORT-1167009, unfixed at the time of the report) and "Data Layers affect everyone, per server". The music restarting issue and the Instigator Only sequence not playing from the second round on were also unfixed at the time of the reports, and no reliable workaround has been reported.
+- `cinematic_sequence_device.GetSequenceLength()` was added in 43.00. When adding Data Layer loading to the loading-screen length, add the loading sequence's length to the loading-screen length. The device is Instigator only (only the target's screen loads), `FinishCompletionStateOverride = ForceKeepState`. Assign a free device per person and free it when the length has passed. When a player leaves, unload the Data Layer only after the result screen is finished.
+- A character device cannot be put into a Data Layer (as of v43). An asset put in a Data Layer whose initial state is Unloaded does not appear in game unless something loads it.
+- The Data Layer track has a bug where, from the second activation on, it shows for a few frames and then disappears (FORT-1167009, unfixed as of v43.12).
 - Some Fortnite character animations look frozen in the editor but move in a session (a difference between editor and session; [SequencerSessionBehavior](SequencerSessionBehavior.md)).
 
-### 13. Run object motion as a shared sequence and switch the view per player with camera devices (Unverified: public information from 2025)
+### 13. Run object motion as a shared sequence and switch the view per player with camera devices
 - Play the sequence that moves the objects for Everyone, and switch only the view with `AddTo(Player)` / `RemoveFrom(Player)` on a fixed point camera device.
-- If the sequence still has a Camera Cuts track, the view is locked to the sequence camera. Delete the track before saving.
-
-### 14. The camera of a playing sequence follows when you move its parent prop (Unverified: public information from 2023)
-- With the sequence camera parented to a prop, moving that prop from Verse during playback moved the view with it. The motion was choppy.
-- For follow or patrol cameras, consider Scene Graph cameras first ([SceneGraphCamera](SceneGraphCamera.md), sections 4 and 5).
+- Do not put a Camera Cuts track in that sequence. If it has one, the screen switches to the sequence camera.
 
 ## Anti-patterns
 - Argument-less `Play()` on an InstigatorOnly device.

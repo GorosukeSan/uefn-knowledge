@@ -1,7 +1,7 @@
 # interactable_component.InteractMessage
 
 > 要約: プレイヤーに見せるインタラクトの状態の文言を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ InteractMessage<native><native_callable><public>(Agent:agent)<decides><reads>:me
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `interactable_component{}（basic でない）の既定の InteractMessage（有効 / Disable 後）` → `enabled="Interact" disabled="Can't Interact"`
+- v44.00: `interactable_component{}（basic でない）の既定の InteractMessage（有効 / Disable 後）` → `enabled="Interact" disabled="Can't Interact"`
 
 ## 仕様
 - 宣言は `InteractMessage<native><native_callable><public>(Agent:agent)<decides><reads>:message`。agent ごとに、プレイヤーへ見せる状態の文言を返す。

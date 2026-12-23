@@ -1,7 +1,7 @@
 # fort_item_owner_pose_modifier_component
 
 > Summary: fort_item_owner_pose_modifier_component
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -30,5 +30,5 @@ fort_item_owner_pose_modifier_component<native><public> := class<final><epic_int
 | [SetEquippedPose](SetEquippedPose.md) |  |
 
 ## Notes
-- According to the official docs, attaching it to anything other than `held_item_template` is a validation error (the message is "This can only be used on the held_item_template"). The same applies to entities that are not weapon templates and weapon templates other than `held_item_template`. Only `held_item_template` already has it, and only that is supported (not tested in the editor).
+- According to the official docs, attaching it to anything other than `held_item_template` is a validation error (the message is "This can only be used on the held_item_template"). The same applies to entities that are not weapon templates and weapon templates other than `held_item_template`. Only `held_item_template` already has it, and only that is supported.
 - Because of `epic_internal`, user code cannot inherit from or create it.

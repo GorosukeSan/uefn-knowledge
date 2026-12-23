@@ -1,7 +1,7 @@
 # advanced_storm_beacon_device
 
 > 要約: `advanced_storm_controller_device` と組み合わせ、ストームの各フェーズを個別に調整するデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -29,6 +29,3 @@ advanced_storm_beacon_device<public> := class<concrete><final>(creative_device_b
 | --- | --- |
 | [TeleportTo](TeleportTo.md) | Teleports the `advanced_storm_beacon_device` to the specified `Position` and `Rotation`. Existing storms will not target |
 | [MoveTo](MoveTo.md) | Moves the `advanced_storm_beacon_device` to the specified `Position` and `Rotation` over the specified time, in seconds. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

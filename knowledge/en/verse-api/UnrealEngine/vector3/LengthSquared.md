@@ -1,7 +1,7 @@
 # vector3.LengthSquared
 
 > Summary: Returns the squared length of `V`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@
 - Extension function: call `X.LengthSquared(...)` on a value of `vector3`
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `LengthSquared of (2,3,6)` → `49.000000`
+- v44.00: `LengthSquared of (2,3,6)` → `49.000000`
 
 ## Notes
 - Using it for distance comparison (`A.LengthSquared() < R * R`) lets you omit `Sqrt`.

@@ -1,7 +1,7 @@
 # ability_effect_component.OnBeginUse
 
 > Summary: ability_effect_component.OnBeginUse
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/UnrealEngine.com/Abilities`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Abilities`
 
 ## Declaration
 ```verse
@@ -14,10 +14,10 @@ OnBeginUse<native_callable><protected>()<transacts>:void = external {}
 - `<protected>`: can be called only from inside a derived class
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `The order in which the effect components were called after Use` → `log=` (because the custom component was not attached)
-- Partially verified (v44.00, in the editor): `(a) AddComponents on ability_effect{}: was it attached → Use → 0.1 seconds → how it is called → Cancel → how it is called` → ` getComp=none abilityComp=builtin comps=1 | use=sameEffect active=1 log= | cancel=fail active=1 log=`
-- Partially verified (v44.00, in the editor): `(b) ability_effect{AbilityComponent := custom}: was it attached → Use → 0.1 seconds → how it is called → Cancel → how it is called` → ` getComp=none abilityComp=mine comps=1 | use=sameEffect active=1 log= | cancel=fail active=1 log=`
-- Verified (v44.00, in the editor; GetComponent and the call order): `(c) RemoveFromEntity on the default AbilityComponent, then AddComponents: attached? → Use → 0.1 s → which calls arrived → Cancel → which calls arrived` → `removed getComp=same abilityComp=builtin comps=1 | use=sameEffect active=0 log=BeginUse | cancel=ok active=0 log=BeginUse,CanCancel,EndUse(ability_ended)`
+- v44.00: `The order in which the effect components were called after Use` → `log=` (because the custom component was not attached)
+- v44.00: `(a) AddComponents on ability_effect{}: was it attached → Use → 0.1 seconds → how it is called → Cancel → how it is called` → ` getComp=none abilityComp=builtin comps=1 | use=sameEffect active=1 log= | cancel=fail active=1 log=`
+- v44.00: `(b) ability_effect{AbilityComponent := custom}: was it attached → Use → 0.1 seconds → how it is called → Cancel → how it is called` → ` getComp=none abilityComp=mine comps=1 | use=sameEffect active=1 log= | cancel=fail active=1 log=`
+- v44.00: `(c) RemoveFromEntity on the default AbilityComponent, then AddComponents: attached? → Use → 0.1 s → which calls arrived → Cancel → which calls arrived` → `removed getComp=same abilityComp=builtin comps=1 | use=sameEffect active=0 log=BeginUse | cancel=ok active=0 log=BeginUse,CanCancel,EndUse(ability_ended)`
 
 ## Example
 ```verse

@@ -1,7 +1,7 @@
 # accolades_device
 
 > 要約: 島でのインタラクションに応じてプレイヤーがバトルパスXPを得られるようにするデバイス。アコレードは達成するとXPがもらえる実績。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -32,6 +32,3 @@ accolades_device<public> := class<concrete><final>(creative_device_base):
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
 | [Award](Award.md) | Awards the XP to `agent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

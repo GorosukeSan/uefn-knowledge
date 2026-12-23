@@ -1,7 +1,7 @@
 # creative_object.GetGlobalTransform
 
 > Summary: Gets the global transform of this object.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ GetGlobalTransform<override>()<transacts>:(/Verse.org/SpatialMath:)transform = e
 - Overriding base functions
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): on a derived creative_device (the test device itself), `Positions from GetTransform (Temporary) and GetGlobalTransform (Verse.org)` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000)` (not verified on creative_object itself)
+- v44.00: on a derived creative_device (the test device itself), `Positions from GetTransform (Temporary) and GetGlobalTransform (Verse.org)` → `temp=(0.000000,0.000000,0.000000) verse=(L=0.000000,U=0.000000,F=0.000000)`
 
 ## Example
 ```verse

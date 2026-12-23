@@ -1,7 +1,7 @@
 # Verse.Max
 
 > 要約: Returns the maximum of `X` and `Y`.
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -19,7 +19,7 @@ Max<public>(X:float, Y:float)<computes><predicts>:float = external {}
 - `<computes>`: 純粋な計算
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Max(3,-2), Max(1.5,2.5), Max(NaN,1.0)` → `3 2.500000 nan=NaN`
+- v44.00: `Max(3,-2), Max(1.5,2.5), Max(NaN,1.0)` → `3 2.500000 nan=NaN`
 
 ## 仕様
 ```verse

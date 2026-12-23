@@ -1,7 +1,7 @@
 # wildlife_spawner_device.Reset
 
 > Summary: Resets the count on the *Total Spawn Count* option.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Reset → number of GetAgents` → `agents=0 (no error)`
+- v44.00: `Reset → number of GetAgents` → `agents=0 (no error)`
 <!-- CHK:BEGIN -->
 
 ## Example

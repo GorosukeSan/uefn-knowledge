@@ -1,7 +1,7 @@
 # trick_tile_device.MoveTo
 
 > Summary: Moves the `trick_tile_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Only the trigger will move, the target buildings will not change.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,9 +19,6 @@ MoveTo<override>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, 
 ## Properties (from the declaration)
 - Async (call it in a `<suspends>` context or with `spawn`)
 - Overriding base functions
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
 
 ## Example
 ```verse

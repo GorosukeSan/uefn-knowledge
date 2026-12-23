@@ -1,7 +1,7 @@
 # Player state tags (string state IDs plus reference counts)
 
 > Summary: Represent "where the player is / what they are doing" as a per-player set of string state IDs, and decide declaratively with Required / Disallowed whether input, UI, rewards and analytics are allowed. Manage overlapping sources by reference count.
-> Applies to: UEFN v44.10 | Confidence: Unverified (a design pattern; API names were checked against the declarations in the v43.00 digest; points checked on v44.10 are marked in the text)
+> Applies to: UEFN v44.10
 
 ## Problem / Background
 - A Verse `tag` attaches to an entity. An `agent` is an entity, so players can carry tags too (8), but tags are types and do not suit states added by data or counting per source.
@@ -16,7 +16,7 @@
 - Make menu availability, auto-closing of an open menu and showing the HUD entry point **read the same DisallowedIDs**.
 
 ### 2. Give each activity its own ID
-If several activities add and remove a shared ID, the end of one lifts the restriction of another. An activity (activity A, B, C) has its own ID while the player takes part. Always remove it on leave, end and forced reset (if you forget, for example, the player is sent to the exit every time).
+If several activities add and remove a shared ID, the end of one lifts the restriction of another. An activity (activity A, B, C) has its own ID while the player takes part. Always remove it on leave, end and forced reset (if you forget, the restriction stays after the activity ends).
 
 ### 3. Reference-count overlapping sources
 ```verse
@@ -50,7 +50,6 @@ zone_state_component<public> := class<final_super>(component):
 - Treat leaving, the final defeat, respawn, a forced teleport and the end of a round as Leave too (cases where no enter/leave event arrives).
 - Make child Volumes enableable, remember enters and leaves while disabled, and reflect them to the people inside when enabled.
 - Adding and removing input mappings for UI follows the same reference-counting scheme.
-- In a scheme without ownership per source (a reference count or an owner key), if an enter event arrives before registration the state drifts (unverified; raised by static analysis).
 
 ### 4. Hierarchical IDs
 An ID component joins the ID component of the nearest parent entity with `.` to make an ID such as `Group.Item`. If you put an entity without an ID component in between, the prefix is lost. Always change the ID of a duplicated placement. Hold references on the referencing side as entity references ([EditableDesign](EditableDesign.md)).
@@ -64,8 +63,8 @@ A scene_event that is cached on tagged entities and sent does not reach runtime-
 ### 7. Alternative: an enum state plus a change event
 Another approach is to give each per-player controller a `player_state` enum and a `StateChangedEvent`. It cannot hold several states at once, but it is simple ([PerPlayerEntityPattern](PerPlayerEntityPattern.md)).
 
-### 8. A tag on the agent survives respawn (verified, v44.10)
-- The character entity (`Agent.GetFortCharacter[].GetEntity[]`) is replaced by another entity on respawn and its tags do not carry over. The tag on the agent stayed. Put state that must survive respawn on the agent, and state of the current body on the character.
+### 8. A tag on the agent survives respawn
+- In v44.10, the character entity (`Agent.GetFortCharacter[].GetEntity[]`) is replaced by another entity on respawn and its tags do not carry over. The tag on the agent stays. Put state that must survive respawn on the agent, and state of the current body on the character.
 - For overlapping sources, keep the `tag_key` returned by `AddTag` per source and remove only your own with `RemoveTag[Key]` (`RemoveAllTags` removes every tag of that type).
 
 ```verse

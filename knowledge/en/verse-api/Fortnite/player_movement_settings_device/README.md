@@ -1,7 +1,7 @@
 # player_movement_settings_device
 
 > Summary: Used to update the player character's movement settings on different movement mode.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -52,6 +52,3 @@ player_movement_settings_device<public> := class<concrete><final>(creative_devic
 | [RemoveFromAll](RemoveFromAll.md) | Removes the movement settings from all the active agents. |
 | [GetPriority](GetPriority.md) | Returns the priority of the device, the active device in the highest priority will be applied to the provided agents. |
 | [GetRegisteredAgents](GetRegisteredAgents.md) | Returns the player agents registered to this device. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

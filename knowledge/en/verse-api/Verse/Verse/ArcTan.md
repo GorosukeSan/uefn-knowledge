@@ -1,7 +1,7 @@
 # Verse.ArcTan
 
 > Summary: Returns the inverse tangent (arctangent) of `X` as a value in radians such that:`-PiFloat/2.0 <= ArcTan(x) <= PiFloat/2.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -23,7 +23,7 @@ ArcTan<native><public>(Y:float, X:float)<reads><predicts>:float
 - `<reads>`: Reads the state (cannot be called from a `<computes>` function)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `ArcTan(1), ArcTan(1, -1)` → `0.785398 two=2.356194`
+- v44.00: `ArcTan(1), ArcTan(1, -1)` → `0.785398 two=2.356194`
 
 ## Specification
 - `FMath::Atan2` returns 0 if `X == 0 && Y == 0`, and otherwise C's `atan2`.

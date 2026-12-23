@@ -1,7 +1,7 @@
 # stackable_component.Split
 
 > Summary: stackable_component.Split
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -14,7 +14,7 @@ Split<native_callable><public>(Amount:int)<transacts><decides>:entity
 - Called from native code (many of these are meant to be overridden, for example event receivers)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Split[2] on a basic_stackable(5) with no prefab set` → `fail A=5`
+- v44.00: `Split[2] on a basic_stackable(5) with no prefab set` → `fail A=5`
 
 ## Specification
 - On `basic_stackable_component` with no prefab set (5 items), `Split[2]` fails and `StackSize` stays 5 (UEFN editor record: `fail A=5`). When it fails, the changes are rolled back.

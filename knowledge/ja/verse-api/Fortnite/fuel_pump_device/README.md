@@ -1,7 +1,7 @@
 # fuel_pump_device
 
 > 要約: 乗り物の燃料源になるデバイス。壊れると `agent` や環境に大きなダメージを与えることもある。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -36,6 +36,3 @@ fuel_pump_device<public> := class<concrete><final>(creative_device_base):
 | [Disable](Disable.md) | Disables this device. |
 | [Reset](Reset.md) | Resets fuel stock to *Fuel Capacity* value. |
 | [Empty](Empty.md) | Grants fuel to `Agent`. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->

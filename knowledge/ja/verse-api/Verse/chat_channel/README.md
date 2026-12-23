@@ -1,7 +1,7 @@
 # chat_channel
 
 > 要約: チャットチャンネルの抽象基底クラス（`enableable` を継承）。名前 `Name` とグループ `Group` を持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Chat`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
 
 ## 宣言
 ```verse

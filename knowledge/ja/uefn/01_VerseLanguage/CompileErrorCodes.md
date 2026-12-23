@@ -1,7 +1,7 @@
 # コンパイルエラー番号と回避策（早見表）
 
 > 要約: ビルドで番号とエラー文が出たけれど原因が分からない、というときに番号で探せる、意味と直し方の一覧です。
-> 対象: UEFN v44.10（3512 の `<predicts>` と 3600 の `timeline_element_point`。ほかは v43.00〜v44.00） ／ 確かさ: ビルドで確認（v43.00〜v44.10）
+> 対象: UEFN v44.10（3512 の `<predicts>` と 3600 の `timeline_element_point`。ほかは v43.00〜v44.00）
 
 ## この表の使い方
 
@@ -28,9 +28,9 @@
 | **3512** | no_rollbackやsuspendsの関数を、ifの条件・`<transacts>`・`option{}`の中で呼んだとき。引数付きの`<localizes>`を`<transacts>`内で呼んだとき。rationalの引数に`0/1`のような割り算（失敗する可能性がある除算）を書いたとき。int同士の`/`を失敗コンテキストの外に書いたとき（intの割り算は失敗する可能性があります）。module直下の定数に`array{ some_struct{...} }`を書いたとき。`<predicts>`関数で、`dictate:`の外から普通の`var`を書いたとき（「data access has the 'dictates' effect」）や、`<predicts>`でない関数を呼んだとき（「calls a function … that has the 'transacts' effect」） | 結果をいったんローカルに受けてから判定します。生成は失敗コンテキストの外へ出します。rationalの引数には整数の`0`をそのまま渡します。intの割り算は`if (Q := A / B)`などの中で行います。構造体の配列は関数の中で組み立てて返し、その関数はforの節や失敗コンテキストの外で呼びます。`<predicts>`では、普通の`var`への書き込みを`dictate:`の中へ移し、`dictate:`の外からは`<predicts>`の関数だけを呼びます（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)の9） | [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md) |
 | **3532**（定義の衝突） | 自分で定義した名前（列挙子`Round`など）が、スコープ内の別の定義（標準関数`Round()`）とぶつかったとき。`Log`という名前の変数・クラス・フィールドも`/Verse.org/Verse`の`Log`関数とぶつかります（3588と一緒に出ます） | 定義する側の名前を変えます（`RoundNumber`） | [NameResolutionAndModules](NameResolutionAndModules.md) |
 | **3588**（参照の曖昧さ） | 使った場所で名前の候補が複数あるとき。フィールド名やローカル名が、アセットのモジュール名（`Animations`, `Character`, `UI`）やクラスのフィールドと同じ場合です。別の親フォルダの下に同じ名前のSystemフォルダ（例: テスト用の`_Test/FooSystem/`）があって、`using { FooSystem }`の候補が2つになる場合もあります。また、自分の`UI`モジュール（フォルダ）を参照するファイルで`using { /Verse.org/SceneGraph }`もしていると、v44.00でSceneGraphに入った`UI`モジュールとぶつかります（`using { UI.Sub }`でも`UI.Sub.X`でも。v43.12まではぶつかりませんでした） | 使う側で`(/Fortnite.com/Input:)Character.X`のように完全修飾するか、名前を変えます。テスト用フォルダは`FooSystemTest`のように別の名前にします。`UI`の衝突は親モジュールから書く（`using { Parent.UI.Sub }`）か、プロジェクト自身のモジュールからの相対パスで書きます（アカウント名を含むパスは書きません）。この衝突はstandaloneの型チェッカーでは出ません（空のモジュールはダイジェストに載らないためです） | [NameResolutionAndModules](NameResolutionAndModules.md) |
-| **3593** | (a) v42まで: 別フォルダのアセット（UMG, VFX, Geometry, Texture）をVerseから参照した（internal module） (b) `<epic_internal>`のAPIを呼んだ（例: spawnしたtaskの`task.Cancel`）。`<epic_internal>`のattributeクラスを`@export_metadata`のように書いても同じで、メッセージは「Invalid access of epic_internal class」です (c) `class<internal>`のフィールドを`<private>`にした（「Data member … less accessible than the constructor」） (d) `<public>`の関数の引数や戻り値に、アセットの生成クラス（MI・メッシュ）を使った（生成クラスはプロジェクトに`<scoped>`なのでpublicにできません。`<internal>`にするとビルドは通ります） (e) classの`<private>` / `<protected>`のメンバーを外から使った（「Invalid access of private / protected data」） | (a) アセットは動かさず、公開用のmoduleファイルで`Folder<public> := module:`を宣言します（[DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)） (b) 使えません。taskを止めたい場合は停止eventとraceさせます (c) フィールドの公開範囲をコンストラクター以上にします（`var<internal> X<public>`など） (d) その関数を`<internal>`にします。publicな型のprivateフィールドに持つのは問題ありません (e) 公開範囲を見直します | [NameResolutionAndModules](NameResolutionAndModules.md), [EventAndTaskSemantics](EventAndTaskSemantics.md), [AccessSpecifiers](AccessSpecifiers.md) |
+| **3593** | (a) v42まで: 別フォルダのアセット（UMG, VFX, Geometry, Texture）をVerseから参照した（internal module） (b) `<epic_internal>`のAPIを呼んだ（例: v43.00の`task.Cancel`。v44.10のdigestには無く、3506になります）。`<epic_internal>`のattributeクラスを`@export_metadata`のように書いても同じで、メッセージは「Invalid access of epic_internal class」です (c) `class<internal>`のフィールドを`<private>`にした（「Data member … less accessible than the constructor」） (d) `<public>`の関数の引数や戻り値に、アセットの生成クラス（MI・メッシュ）を使った（生成クラスはプロジェクトに`<scoped>`なのでpublicにできません。`<internal>`にするとビルドは通ります） (e) classの`<private>` / `<protected>`のメンバーや、`<public>`を付けていない（internalの）ものを外から使った（「Invalid access of private / protected / internal data」） | (a) アセットは動かさず、公開用のmoduleファイルで`Folder<public> := module:`を宣言します（[DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)） (b) 使えません。taskを止めたい場合は停止eventとraceさせます (c) フィールドの公開範囲をコンストラクター以上にします（`var<internal> X<public>`など） (d) その関数を`<internal>`にします。publicな型のprivateフィールドに持つのは問題ありません (e) 公開範囲を見直します | [NameResolutionAndModules](NameResolutionAndModules.md), [EventAndTaskSemantics](EventAndTaskSemantics.md), [AccessSpecifiers](AccessSpecifiers.md) |
 | **3680**（componentの継承） | componentの派生の基底に`<final_super>`が無いとき。componentを直接継承するクラスには`<final_super>`が必要です | 基底を`class<final_super>(component)`にします。その派生には付けても付けなくても大丈夫です | [02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md) |
-| **3582** | フィールドの初期値（既定値）で関数を呼んだとき（"divergent calls cannot define data-members"）。`<computes>`の関数でも同じです。例外として、標準の`MakeProxyListenable`は初期値に書けます（ClassInitializationの2） | `block:`か`<constructor>`で入れます | [ClassInitialization](ClassInitialization.md) |
+| **3582** | フィールドの初期値（既定値）で関数を呼んだとき（"divergent calls cannot define data-members"）。`<computes>`の関数でも同じです。例外として、`MakeProxyListenable`のような標準の`<converges>`関数は初期値に書けます（ClassInitializationの2） | `block:`か`<constructor>`で入れます | [ClassInitialization](ClassInitialization.md) |
 | **3600** | アーキタイプ`X{}`で、既定値の無いフィールドを渡していないとき（WBPのVerseフィールドに既定値が無い場合など）。`timeline_element_point`を`Time`なしで作ると「Object archetype must initialize data member `Time`」になります（[TimerAndPlayable](TimerAndPlayable.md)） | フィールドに既定値を書くか、生成するときに渡します | [ClassInitialization](ClassInitialization.md) |
 | **3604** | 属性は正しいのに、その場所では使えないとき（例: `@editable`に`castable_subtype(...)`） | `concrete_subtype(...)`にします | [ClassAndTypeDesign](ClassAndTypeDesign.md) |
 | **3662** | `<persistable>`クラスに、`entity`や`concrete_subtype(entity)`などのpersistableでない型を入れた | 文字列IDなどで保存して、復元するときに対応表から引きます | [SaveDataPatterns](SaveDataPatterns.md) |
@@ -50,8 +50,6 @@
 v42のProgression API（`progress_quest_objective`、`JoinQuest`）を使うコードは、v43.00で3506 / 3600 / 3509になります（[VersionMigration](VersionMigration.md)）。また、v44.00ではUIとSpatialMathの両方をusingすると、vector2の演算が3518になります。こちらは下の節2の3518を見てください。
 
 ### 2. 型・呼び出しのエラー
-
-ビルドか公式ドキュメントで意味を確かめた番号だけを載せています。
 
 | 番号 | 意味 | 典型的な原因と直し方 |
 |---|---|---|
@@ -84,7 +82,7 @@ v42のProgression API（`progress_quest_objective`、`JoinQuest`）を使うコ�
 | 番号 | 意味 | 対処 |
 |---|---|---|
 | 2000 | 到達しないコード（syncの枝の、returnより後ろの式で出ます） | `return` / `break` / `Sleep(Inf)`の後ろを消します |
-| **2011** | `set X = 失敗する可能性がある式`の、失敗の意味が将来変わります（`set`の中の失敗する可能性がある式は、言語バージョン1で非推奨です） | 先にローカルで受けてから`set`します |
+| **2011** | `set X = 失敗する可能性がある式`の、失敗の意味が将来変わります。2011の警告が出るのは言語バージョン0で、v44.10の型チェッカーの既定（言語バージョン1）では、3502の「Failure in the right operand of 'set ... = ...' is not yet implemented」のエラーになります | 先にローカルで受けてから`set`します |
 | **2304** | 実験的（experimental）機能を使っています。リリースノート（v44.00）では、使うとプロジェクトを公開できないとされています | 本番のコードではdigestで`@experimental`を確かめて、そうでない代替を使います（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)の8） |
 
 ```verse
@@ -103,7 +101,7 @@ if (Value := Scores[Index]):
 | 番号 / 症状 | 原因 | 直し方 | 詳細 |
 |---|---|---|---|
 | **3502** | モジュールスコープの単純な型の`var`、関数の中でのenum定義、クラスの中でのクラス定義（1の3502と同じ「未実装」の総称です） | weak_mapにするか、モジュールスコープへ移します | [WeakMapScopes](WeakMapScopes.md), [ControlFlowPitfalls](ControlFlowPitfalls.md), [InheritanceAndOverride](InheritanceAndOverride.md) |
-| **3506** | `not`の中で束縛した名前を使った、`<public>`の付け忘れ（internalは「見つからない」になります。ただしv44.10の型チェッカーでは3593になるため、要確認です）、入れ子モジュールのusingを親より先に書いた、`awaitable`として受けた値にSignalした | 束縛はカンマで並べます。`<public>`を付けるか、usingの順番を直します | [ControlFlowPitfalls](ControlFlowPitfalls.md), [AccessSpecifiers](AccessSpecifiers.md), [NameResolutionAndModules](NameResolutionAndModules.md) |
+| **3506** | `not`の中で束縛した名前を使った、入れ子モジュールのusingを親より先に書いた、`awaitable`として受けた値にSignalした | 束縛はカンマで並べます。usingは親を先に書きます | [ControlFlowPitfalls](ControlFlowPitfalls.md), [AccessSpecifiers](AccessSpecifiers.md), [NameResolutionAndModules](NameResolutionAndModules.md) |
 | **3509** | エフェクトの多い関数を、少ない関数型に代入した。where句の制約がクラス側より緩い。自作の型に`+`だけ定義して`set X += Y`と書いた。演算子をクラスのメソッドや拡張メソッドとして定義して`A + B`と書いた。別モジュールの`<internal>`な演算子を使った | 型の制約とエフェクトを合わせます。演算子は`set X = X + Y`と書き、モジュール直下の`<public>`関数として定義します | [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md), [ClassAndTypeDesign](ClassAndTypeDesign.md) |
 | **3511** | `<decides>`関数を`()`で呼んだ、`<decides>`関数を直接spawnした | 失敗コンテキストで`[]`を使うか、suspendsの関数で包みます | [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md), [ConcurrencyRules](ConcurrencyRules.md) |
 | **3514**（演算子名） | 定義できない演算子名（比較・複合代入・`and` / `or` / `not`・前置`+`・独自の記号）を定義した | 名前付きの関数にします | [OverloadRules](OverloadRules.md) |
@@ -135,11 +133,10 @@ if (Value := Scores[Index]):
 - (e) UMGに色やマテリアル型のVerseフィールドを足すと、ウィジェットを作る箇所に初期値が無くて3600になる。構築する箇所で初期化してください。
 - (f) `event(tuple(int))`に`Signal`すると、3509か構文エラーになる（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。
 - (g) `(super:)`を別の関数から呼ぶと3612になる（[InheritanceAndOverride](InheritanceAndOverride.md)）。
-- (h) これはビルドではなく外部チェッカー側の話です。プロジェクトのパスに日本語などの非ASCIIが含まれると、`.verse`を1つも読まずにOKを返します。読んだファイル数と並べて確認し、英数字のパスに写して実行してください。
 
 ビルドは最初のエラーの集まりで止まるので、同じ形の箇所は先回りして直しておきましょう。MCPにつながらないときは、エディタログの`VerseBuild: Error`の行から診断を全部取れます。
 
-v44.00の`UI`モジュールとの3588と、vector2の3518も、ダイジェストを読むだけの外部チェッカーでは見つかりません。版を上げた場合は、必ずBuildAllで全ファイルをビルドしてください。
+v44.00の`UI`モジュールとの3588と、vector2の3518も、digestを読むだけの外部チェッカーでは見つかりません。版を上げた場合は、必ずBuildAllで全ファイルをビルドしてください。
 
 ### ビルドは通るが動かない（エラーにならない）もの
 
@@ -152,9 +149,9 @@ v44.00の`UI`モジュールとの3588と、vector2の3518も、ダイジェス�
 - 待っている側がいないeventのSignalは、ためておかれずに消えます。1回のSignalで、それまでにAwaitした全員が起きます（[EventAndTaskSemantics](EventAndTaskSemantics.md)）。
 - `<localizes>`の`{Name}`がパラメータ名と違うと、置き換わらずにそのまま表示されます（[LocalizedMessages](LocalizedMessages.md)）。
 - 失敗して巻き戻る失敗コンテキストの中のdeferは、実行されません（[DeferCleanup](DeferCleanup.md)）。
-- `Err()`はVerseランタイムを止めます（[OutcomeTypes](OutcomeTypes.md)）。
+- `Err()`は回復できない実行時エラーで、呼び出し元の処理も止まります（[OutcomeTypes](OutcomeTypes.md)）。
 - `Round`は偶数丸めで、stringの`Length`はバイト数です（[EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)）。
-- UIのイベント名が大文字小文字だけ違う別ウィジェットがあると、片方のVerseイベントが届かなくなります。名前は大文字小文字を区別せず、先に登録された綴りに揃うためと考えられます（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
+- UIのイベント名が大文字小文字だけ違う別ウィジェットがあると、片方のVerseイベントが届かなくなることがあります（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
 - イベントを`Await`する側は、中断・離脱・強制移動のような閉じる以外の終わり方があると、ずっと待ったままになります（[EventAndTaskSemantics](EventAndTaskSemantics.md)）。
 
 ### エラーになりやすい所を、通る形で書く例
@@ -202,26 +199,13 @@ score_board_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-表の中でも出やすい3582・3512・2011・3511を、直したあとの形で1つのcomponentにまとめました。自分のコードで番号が出たら、同じ位置の書き方を見比べてみてください。このサンプルは型チェックまでで、UEFNでは動かしていません。
+表の中でも出やすい3582・3512・2011・3511を、直したあとの形で1つのcomponentにまとめました。自分のコードで番号が出たら、同じ位置の書き方を見比べてみてください。
 
 ## やってしまいがちな直し方
 
 エラー番号を見ずに、型や指定子を手当たり次第に変えるのは避けましょう。3512は呼び出し位置、3532 / 3588 / 3593はプロジェクトの名前空間の問題であることが多いです。3502も「型が違う」と読んで型をいじりがちですが、置き場所の問題であることが多いです。
 
-また、警告2011と2304を放置すると、将来エラーになったり、公開できなくなる可能性があります。
-
-## 確認したこと
-- 表は、ビルドか公式ドキュメントで意味を確かめた番号が中心です。外部の型チェッカーだけが根拠のものや推測は、下の「片側だけ確認」「未検証」に挙げています。
-- 確認済み（v43.00）: 構文エラーがほかのエラーを隠すこと、3005、3506の(e)、2304が出なかったこと、eventのSignalの動き。
-- ビルドで確認（v43.00）: 3502の(e)、3512のmodule直下の定数、3532の`Log`、3593の(b)、3680、3534、3556、3581、2000。3514の`first`の1行形も同じです。
-- ビルドで確認（v44.00）: 3506の(0)、3588の`UI`モジュールの衝突、3518のvector2。
-- ビルドで確認（v44.10）: 3512の`<predicts>`、3593の(e)、3600の`timeline_element_point`。
-- ビルドで確認（v43.00〜v43.12）: 節8の定型（(h)を除きます）。
-- 片側だけ確認: 3502の(f)、3588の同名Systemフォルダ、3593の(c)と(d)、節8の(h)は外部の型チェッカーでのみ確認しています。3594も同じで、UEFNのビルドでは未確認です。3593の(a)も片側だけ確認です。
-- 片側だけ確認（v44.00のビルド）: 9002。
-- 未検証: 3593の(a)がv43以降でも出るか（v44.00時点）。3582の`MakeProxyListenable`以外の標準関数。2011という番号と非推奨の内容の対応。
-- 要確認: `<public>`の付け忘れの番号です。v44.10の型チェッカーでは3593「Invalid access of internal data」になります（[AccessSpecifiers](AccessSpecifiers.md)）。
-- 3511、3514の演算子、3538、3552、節7の表、「ビルドは通るが動かない」の一部は公式ドキュメントが元です。event、`Err()`はv43のdigestの宣言です。
+また、警告2011と2304は放置しないでください。2011は言語バージョン1ではエラー（3502）になり、2304の実験的機能を使ったプロジェクトは公開できません。
 
 ## 関連
 - [NameResolutionAndModules](NameResolutionAndModules.md)

@@ -1,7 +1,7 @@
 # vehicle_mod_box_spawner_device.DespawnBox
 
 > 要約: 出ている箱を消す。BoxDestroyedEvent は出ない。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ DespawnBox<public>():void = external {}
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `BoxDestroyedEvent を購読して DespawnBox` → `destroyedEvents=0 index=-99 spawned=false`
+- v44.00: `BoxDestroyedEvent を購読して DespawnBox` → `destroyedEvents=0 index=-99 spawned=false`
 <!-- CHK:BEGIN -->
 
 ## 例

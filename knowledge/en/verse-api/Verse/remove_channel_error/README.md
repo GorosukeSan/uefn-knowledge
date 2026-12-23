@@ -1,7 +1,7 @@
 # remove_channel_error
 
 > Summary: Error returned when a channel cannot be removed via the `RemoveChatChannel` function.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Chat`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Chat`
 
 ## Declaration
 ```verse

@@ -1,7 +1,7 @@
 # type (the type of types)
 
 > Summary: `type` is the type that represents types. Use it for type parameters (`where t:type`), type aliases, constrained types `type{_X:int where ...}` and function types `type{_():void}`.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse
@@ -25,7 +25,7 @@ callback := type{_(:int):void}
 - To hold "a subtype of c" as a value use [subtype](subtype.md).
 
 ## Observed behaviour
-- `type{_X:int where 0 <= _X, _X < 10}` passes a UEFN build, and an out-of-range `12` is V3509. `n[X]` checks the range at run time (Build-verified, v44.10).
+- `type{_X:int where 0 <= _X, _X < 10}` passes a UEFN build, and an out-of-range `12` is V3509. `n[X]` checks the range at run time (v44.10).
 
 ## Samples
 (type-checked, v44.10)

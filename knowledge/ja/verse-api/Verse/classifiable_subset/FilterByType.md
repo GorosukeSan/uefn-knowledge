@@ -1,7 +1,7 @@
 # classifiable_subset.FilterByType
 
 > 要約: 指定した型（と派生）の要素だけの集合を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse
@@ -18,7 +18,7 @@
 - 拡張関数: `classifiable_subset` の値に対して `X.FilterByType(...)` と呼ぶ
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `a, b の集合を FilterByType(b)` → `a=fail b=ok`
+- v44.00: `a, b の集合を FilterByType(b)` → `a=fail b=ok`
 
 ## 例
 ```verse

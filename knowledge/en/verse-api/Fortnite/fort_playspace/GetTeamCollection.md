@@ -1,7 +1,7 @@
 # fort_playspace.GetTeamCollection
 
 > Summary: Get the `fort_team_collection` for the current `fort_playspace`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Playspaces`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Playspaces`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetTeamCollection<public>()<transacts>:fort_team_collection
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; GetTeam, GetAgents and IsOnTeam agree): `Count of GetTeams; GetTeam and IsOnTeam for the first player; count of GetAgents` → `teams=100 members=1 onTeam=1`
+- v44.00: `Count of GetTeams; GetTeam and IsOnTeam for the first player; count of GetAgents` → `teams=100 members=1 onTeam=1`
 
 ## Example
 ```verse

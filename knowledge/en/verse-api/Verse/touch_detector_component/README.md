@@ -1,7 +1,7 @@
 # touch_detector_component
 
 > Summary: Marks an entity as something that perceives touch. Sources collision events from its Meshes. The detector defers subscribing to those mesh events until it has at least one subscriber, and tears the subscriptions down when the last subscriber cancels.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Verse.org/Perception`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
 
 ## Declaration
 ```verse
@@ -79,7 +79,6 @@ touch_detector_component<public> := class<final_super>(component):
 |---|---|---|
 | Character | A detector and receiver on a floor (a cube scaled to 4×0.2×4). `AddComponents` an emitter on the character's entity (`IsInScene` succeeds). `TeleportTo` the character onto the floor → wait 3 seconds → lower it | 0 events. `GetCurrentTouchData` while standing there also fails |
 | — | A detector on a wall (6×6×0.5) standing on the ground. The character is placed in front of the wall and pushed with `SetLinearVelocity` | 0 events. The character's `SetLinearVelocity` had no effect (velocity stayed 0) |
-- It needs a physics collision event, so it most likely does not occur with character movement (not a physics simulation) or with position changes written in Verse. Unverified (not tried with objects moving by physics. As of v44.00, no public API has been found to make a Scene Graph mesh of v43.10 run a physics simulation from Verse).
 - It compiles: `Subscribe(Entity, function)`, a cast to `touch_detection_event[SceneEvent]`, and receiving it in a component's `OnReceive<override>`.
 
 ## Notes

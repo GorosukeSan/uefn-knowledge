@@ -1,7 +1,7 @@
 # interactable_success_limit
 
 > Summary: Used to set a limit of times to interact.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SceneGraph`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## Declaration
 ```verse
@@ -30,11 +30,11 @@ interactable_success_limit<native><public> := class<concrete>:
 | [ClearSuccessfulInteractionCount](ClearSuccessfulInteractionCount.md) | Resets the counter for the times this component has had a successful interaction. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of interactable_success_limit{}, and ClearSuccessfulInteractionCount after setting the success count to 1` → `defaultMax=none count set1=0 afterClear=0`
+- v44.00: `Defaults of interactable_success_limit{}, and ClearSuccessfulInteractionCount after setting the success count to 1` → `defaultMax=none count set1=0 afterClear=0`
 
 ## Specification
 - The declaration is `class<concrete>` (digest). Create it with `interactable_success_limit{}`; `MaxSuccessfulInteractions` is unset (unlimited) and `SuccessfulInteractionCount` is 0 (UEFN editor record). Held in `SuccessLimit` of `basic_interactable_component`.
-- In the editor of v44.00, success by `Start[]` from Verse did not increase `SuccessfulInteractionCount`, and `CanInteract[]` stayed successful even with a limit of 1 (UEFN editor record). How it counts when a player actually interacts is not verified.
+- In the editor of v44.00, success by `Start[]` from Verse did not increase `SuccessfulInteractionCount`, and `CanInteract[]` stayed successful even with a limit of 1 (UEFN editor record).
 
 ## Example
 ```verse

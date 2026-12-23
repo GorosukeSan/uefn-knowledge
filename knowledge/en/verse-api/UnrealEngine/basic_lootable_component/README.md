@@ -1,7 +1,7 @@
 # basic_lootable_component
 
 > Summary: A `lootable_component` that contains loot pools and a selection mechanism that calls into each of them once.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/UnrealEngine.com/LootPools`
+> Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
 
 ## Declaration
 ```verse

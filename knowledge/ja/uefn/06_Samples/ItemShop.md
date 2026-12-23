@@ -1,7 +1,7 @@
 # コインを払ってアイテムを買う
 
 > 要約: 貯めたコインで、ボタンを押してアイテムを買うお店を作りたいときに使います。足りないときは何も減りません。
-> 対象: UEFN v44.10 ／ 確かさ: 未検証（コードは型チェックまで。UEFN では動かしていない）
+> 対象: UEFN v44.10
 
 ## サンプル
 （型チェック済み・v44.10）
@@ -130,7 +130,7 @@ coin_shop_device := class(creative_device):
             LeaveSubscription.Cancel()
         Sleep(Inf)
 ```
-`defer`はブロックを抜けるときに実行されます（[defer](../../verse-language/defer.md)）。`Sleep(Inf)`が無いと、購読した直後に`OnBegin`が終わり、3つとも解除されて何も反応しない店になります。購読の行と解除の行が近くに並ぶので、足し忘れにも気付きやすい形です。Verse VMを使わないセッションでは、止められたときに関数の一番外側の`defer`が走らない場合があります（UEFNでは未確認）。確実に外したいなら、`cancelable`をclassの変数に持って`OnEnd`で解除します。
+`defer`はブロックを抜けるときに実行されます（[defer](../../verse-language/defer.md)）。`Sleep(Inf)`が無いと、購読した直後に`OnBegin`が終わり、3つとも解除されて何も反応しない店になります。購読の行と解除の行が近くに並ぶので、足し忘れにも気付きやすい形です。`cancelable`をclassの変数に持って、`OnEnd`で解除する形もあります。
 
 ### 財布は人ごと、抜けたら行を消す
 残高の鍵は`agent`なので、復帰で体が替わっても残ります。抜けた人の行は`Forget`が「残す人だけで作り直す」形で消します（[失敗式のイディオム](../01_VerseLanguage/FailableIdioms.md)）。
@@ -201,12 +201,7 @@ if (not Bought[Agent]?, TrySpend[Agent, Price], set Bought[Agent] = true):
 
 ## 気をつけること
 - アイテムを1つも登録していないgranterで`GrantItem`を呼んでも、何も渡りません。コインだけ減るので、登録を忘れないでください。
-- 持ち物がいっぱいの場合などに、アイテムがどうなるかはUEFNで確かめてください。
 - 残高はセッションの間だけです。次に遊ぶときも残したい場合は、セーブデータにします（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)）。
-
-## 確認したこと
-- 型チェックで確認（v44.10）: サンプルと断片のコード。
-- 未検証: UEFN での動き。
 
 ## 関連
 - [アイテムとインベントリ](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

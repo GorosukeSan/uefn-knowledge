@@ -1,7 +1,7 @@
 # BasicShapes（/UnrealEngine.com/BasicShapes）
 
 > 要約: アセットなしで使える組み込みのメッシュ component（cube / sphere / plane / cone / cylinder）。実行時に entity を組み立てて当たり判定を試すときに便利。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: 
+> 対象: UEFN v44.10 ／ モジュール:
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ BasicShapes<public> := module:
     cylinder<public> := class<final><public>(mesh_component):
 ```
 
-## 使い方（確認済み（v43.12 実機））
+## 使い方（v43.12）
 ```verse
 using { /UnrealEngine.com/BasicShapes }
 

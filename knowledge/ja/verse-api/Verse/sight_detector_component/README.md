@@ -1,7 +1,7 @@
 # sight_detector_component
 
 > 要約: エンティティが物を見られることを示すコンポーネント。視野の半角・範囲・近距離クリップ半径で視野を定義する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Perception`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言
 ```verse

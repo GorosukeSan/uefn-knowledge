@@ -1,7 +1,7 @@
 # health_component.RemoveHealthPool
 
 > 要約: 体力プールを外す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
 
 ## 宣言
 ```verse
@@ -14,7 +14,7 @@ RemoveHealthPool<native_callable><public>(Pool:health_pool_entry)<transacts>:voi
 - ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `AddHealthPool → RemoveHealthPool、もう一度、足していないプールの RemoveHealthPool` → `afterRemove=0 removeTwice/notAdded: pools=0`
+- v44.00: `AddHealthPool → RemoveHealthPool、もう一度、足していないプールの RemoveHealthPool` → `afterRemove=0 removeTwice/notAdded: pools=0`
 
 ## 例
 ```verse

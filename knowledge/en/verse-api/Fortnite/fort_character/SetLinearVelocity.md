@@ -1,7 +1,7 @@
 # fort_character.SetLinearVelocity
 
 > Summary: Set a ‘fort_character’s linear velocity in meters/second. Will not do anything if physics is disabled.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -13,9 +13,9 @@ SetLinearVelocity<public>(LinearVelocity:(/Verse.org/SpatialMath:)vector3):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `SetLinearVelocity of 1500 upward → GetLinearVelocity and height after 0.05 seconds` → `velUpAfter0.05=0.000000 roseAfter0.35=0.000000`
+- v44.00: `SetLinearVelocity of 1500 upward → GetLinearVelocity and height after 0.05 seconds` → `velUpAfter0.05=0.000000 roseAfter0.35=0.000000`
 <!-- CHK:BEGIN -->
-- Partially verified (v44.00, in the editor): `While falling, push sideways with SetLinearVelocity / ApplyLinearImpulse (mass × 1000) / ApplyForce (5 frames)` → both the velocity reading and the position difference stayed 0. On the characters of this island it did not move either on the ground or in the air (reason not verified)
+- v44.00: `While falling, push sideways with SetLinearVelocity / ApplyLinearImpulse (mass × 1000) / ApplyForce (5 frames)` → both the velocity reading and the position difference stayed 0. On the characters of this island it did not move either on the ground or in the air
 
 ## Notes
 - No effect if physics is disabled

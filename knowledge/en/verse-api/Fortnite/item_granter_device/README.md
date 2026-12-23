@@ -1,7 +1,7 @@
 # item_granter_device
 
 > Summary: Used to grant items to `agent`s. Items can either be dropped at the `agent`'s location or added directly to their inventory.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -108,8 +108,8 @@ item_granter_device<public> := class<concrete><final>(creative_device_base):
 
 ## Behavior summary
 - The editor values below are results from a granter with no items registered (as placed).
-- Calling GrantItem / GrantItemIndex / GrantItemToAll on a granter with no items fires 0 events, and the player's item count stays 16 → 16 (verified (v44.00, in the editor): 2 ways, events and item count).
+- Calling GrantItem / GrantItemIndex / GrantItemToAll on a granter with no items fires 0 events, and the player's item count stays 16 → 16 (v44.00, 2 ways, events and item count).
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Index, count per index and default count as placed` → `index=0 counts[0..3]=0,0,0,0 defaultCount=0`
-- Partially verified (v44.00, in the editor): `set DefaultItemCount to 5 / 0 / -3 and read, GetItemGrantCountAtIndex(0)` → `default=0 set5=0 countAt0=0 set0=0 setMinus3=0`
+- v44.00: `Index, count per index and default count as placed` → `index=0 counts[0..3]=0,0,0,0 defaultCount=0`
+- v44.00: `set DefaultItemCount to 5 / 0 / -3 and read, GetItemGrantCountAtIndex(0)` → `default=0 set5=0 countAt0=0 set0=0 setMinus3=0`

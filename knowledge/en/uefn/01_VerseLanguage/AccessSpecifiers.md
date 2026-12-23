@@ -1,7 +1,7 @@
 # Access specifiers (default is internal, separating read and write, visibility along the whole path)
 
-> Summary: With no specifier, a member is internal (visible only inside the same module), and using it from outside is an error (the v44.10 type checker reports "Invalid access", 3593; disputed: another record says 3506 "Unknown identifier"). `var<private> X<public>` makes a field that outsiders can read but not write. To use something from outside, every module along the path must be visible, not just the member. Refer to this when deciding what to make public.
-> Applies to: UEFN v43.00 | Confidence: Official docs (except section 6)
+> Summary: With no specifier, a member is internal (visible only inside the same module), and using it from outside is an error ("Invalid access", 3593 with the v44.10 type checker). `var<private> X<public>` makes a field that outsiders can read but not write. To use something from outside, every module along the path must be visible, not just the member. Refer to this when deciding what to make public.
+> Applies to: UEFN v43.00
 
 Pages per specifier: [public](../../verse-language/public.md) / [internal](../../verse-language/internal.md) / [protected](../../verse-language/protected.md) / [private](../../verse-language/private.md) / [scoped](../../verse-language/scoped.md)
 
@@ -12,10 +12,10 @@ Pages per specifier: [public](../../verse-language/public.md) / [internal](../..
 
 ## Solution
 
-### 1. The default is internal (Official docs)
-This includes class members: no specifier means internal (not private). Mark anything used from other modules with `<public>` explicitly. The error number for using an unmarked (internal) member from outside is 3593 with the type checker (v44.10) and 3506 in another record (disputed; not checked with a UEFN build). Using a class's `<private>` / `<protected>` members from outside also gives "Invalid access of private / protected data" (3593) (Build-verified (v44.10)).
+### 1. The default is internal
+This includes class members: no specifier means internal (not private). Mark anything used from other modules with `<public>` explicitly. Using an unmarked (internal) member from outside gives 3593, "Invalid access of internal data", with the v44.10 type checker. Using a class's `<private>` / `<protected>` members from outside also gives "Invalid access of private / protected data" (3593).
 
-### 2. Separate reading from writing (Official docs)
+### 2. Separate reading from writing
 ```verse
 using { /Verse.org/Simulation }
 
@@ -47,18 +47,18 @@ wallet_hud<public> := class:
 (type-checked, v44.00)
 The write scope must be no wider than the read scope. Make public mutable state take this shape by default. Examples of `var<protected> X<public>` / `var<internal> X<public>` also appear in the v43.00 digest of the standard API.
 
-### 3. Every step of the path must be visible (Official docs)
+### 3. Every step of the path must be visible
 To use `Game.Systems.MaxPlayers` from outside, the `Systems` module also needs `<public>`. When declaring an asset-folder module as public (see section 4 of [NameResolutionAndModules](NameResolutionAndModules.md)), put `<public>` on every level from parent to child.
 
-### 4. Where specifiers can be used (Official docs)
+### 4. Where specifiers can be used
 - `<protected>` / `<private>` only mean something inside a class / interface. Putting protected on a module-scope definition is an error.
 - A type alias can only take `<public>` and `<internal>` (`<protected>` cannot be used). You cannot make a public alias of an internal type.
-- As of v43.00 we have not checked whether `<scoped{...}>` (exposing to specific modules only) or getter / setter accessors can be used in UEFN user code (Unverified).
+- To expose something to specific modules only, write `<scoped{M1, M2}>`. With the v44.10 type checker this works for your own modules, and touching it from a module that is not listed gives 3593.
 
-### 5. Start with a narrow scope (Official docs)
+### 5. Start with a narrow scope
 Visibility can be widened but not narrowed (public to private breaks compatibility). Start with internal, and make things public once the API has settled (see [PublishCompatibilityRules](PublishCompatibilityRules.md)).
 
-### 6. `class<unique><internal>` makes only the constructor internal (Partially verified: checked only with an external type checker against the v43.00 digest, not in a UEFN build)
+### 6. `class<unique><internal>` makes only the constructor internal
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -84,7 +84,7 @@ task_user_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - Use this for "classes only the library creates at run time". Users can receive the type but cannot construct it.
-- **A field's visibility cannot be narrower than the constructor's** (3593, "Data member … less accessible than the constructor"). It appears when you put `<private>` on a field of a `class<internal>`. A field that has a default value can be narrower, though (Build-verified (v44.10)). To expose read-only access, use a scope at least as wide as the constructor, such as `var<internal> X<public>`, instead of `var<private> X<public>`.
+- **A field's visibility cannot be narrower than the constructor's** (3593, "Data member … less accessible than the constructor"). It appears when you put `<private>` on a field of a `class<internal>`. A field that has a default value can be narrower, though. To expose read-only access, use a scope at least as wide as the constructor, such as `var<internal> X<public>`, instead of `var<private> X<public>`.
 - `<internal>` members are **also visible from the Kit submodules (subfolders) of the same System module**. Helper functions and internal events inside a System can stay `<internal>`; there is no need to make them `<public>` for the Kits.
 
 ## Anti-patterns

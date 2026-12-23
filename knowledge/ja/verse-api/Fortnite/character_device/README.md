@@ -1,7 +1,7 @@
 # character_device
 
 > 要約: 1体のインタラクティブなマネキンを設定し、キャラクターや服装を表示したりエモートを実行させたりするデバイス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -40,9 +40,6 @@ character_device<public> := class<concrete>(creative_device_base):
 | [Show](Show.md) | Shows this device. |
 | [Hide](Hide.md) | Hides this device. |
 | [PlayEmote](PlayEmote.md) | Plays an emote on the character created by this device. |
-
-## 実機での挙動
-<!-- CHK:BEGIN -->
 
 ## 注意点
 - 公式ドキュメントでは、キャラクターを操作できるのは Interact Type が Send Event Only のときだけ（既定は Do Not Interact）。このときだけ Interaction Text（150 文字まで）と Interact Time が出る。`InteractedWithEvent` を使うなら、先に Interact Type を Send Event Only にする。

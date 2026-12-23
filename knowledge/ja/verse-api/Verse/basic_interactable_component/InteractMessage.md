@@ -1,7 +1,7 @@
 # basic_interactable_component.InteractMessage
 
 > 要約: インタラクトの表示文。CanInteract 中は CanInteractMessage、そうでなければ CannotInteractMessage（無ければ失敗）。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ InteractMessage<override>(Agent:agent)<decides><reads>:message = external {}
 - `@available {MinUploadedAtFNVersion := 4020}`（v40.20 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `既定の InteractMessage（有効 / Disable 後）` → `enabled="Interact" disabled="Cannot Interact"`
+- v44.00: `既定の InteractMessage（有効 / Disable 後）` → `enabled="Interact" disabled="Cannot Interact"`
 
 ## 仕様
 - 既定の文言は有効なとき `Interact`、Disable 後は `Cannot Interact`（UEFN 実機の記録）。親の基底（`interactable_component{}`）は `Interact` / `Can't Interact` で、アポストロフィの有無が違う。

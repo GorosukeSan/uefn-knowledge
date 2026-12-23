@@ -1,7 +1,7 @@
 # fort_reticle_ability_target_query
 
 > 要約: レティクルを基準に探すアビリティのターゲットクエリ。`ability_target_query` を継承する。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Abilities`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言
 ```verse

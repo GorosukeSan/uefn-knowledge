@@ -1,7 +1,7 @@
 # hiding_prop_device
 
 > Summary: The hiding prop device can be used to give players a place to hide, or to allow players a special way to commence a Hidden Travel to another Hiding prop.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -108,6 +108,3 @@ hiding_prop_device<public> := class<concrete><final>(creative_device_base, enabl
 | [EjectHiddenPlayer](EjectHiddenPlayer.md) | Eject a specific player from this hiding prop. |
 | [EjectAllHiddenPlayers](EjectAllHiddenPlayers.md) | Eject all players hiding in this hiding prop. Returns an array of all players that were ejected. |
 | [HideNearbyPlayers](HideNearbyPlayers.md) | Hides all players within the provided meters of a hiding prop. Returns an array of all players that were hidden. This ev |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

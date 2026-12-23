@@ -1,7 +1,7 @@
 # tracker_device
 
 > Summary: Allows creation and HUD tracking of custom objectives for `agent`s to complete.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -134,5 +134,5 @@ tracker_device<public> := class<concrete><final>(creative_device_base):
 | [GetActiveAgents](GetActiveAgents.md) | Returns an array of agents that currently have this tracker active. |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `GetTarget / GetValue() / GetActiveAgents as placed` → `target=10 value=0 active=1`
+- v44.00: `GetTarget / GetValue() / GetActiveAgents as placed` → `target=10 value=0 active=1`
 <!-- CHK:BEGIN -->

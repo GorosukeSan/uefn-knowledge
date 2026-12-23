@@ -1,7 +1,7 @@
 # quest.OnAbandon
 
 > 要約: 参加者がこのクエストを放棄したときに呼ばれる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/Progression`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ OnAbandon<native><native_callable><protected>(Participant:quest_participant, Inf
 - `<protected>`: 派生クラスの中からだけ呼べる
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `Join → Abandon で呼ばれる順` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
+- v44.00: `Join → Abandon で呼ばれる順` → `log=[Q.OnJoin(c=1o=1r=1),P.OnJoin(c=1o=1r=1),C.OnJoin,C.OnAbandon,P.OnAbandon(c=1o=1r=1),Q.OnAbandon(c=1o=1r=1)] ev quest(j0a0) coll(j0a0c0) part(j0a0c0)`
 
 ## 仕様（宣言）
 - 実機の記録: Abandon すると呼ばれる順は collection の `OnAbandon` → participant の `OnAbandon` → quest の `OnAbandon`（Join のときの逆順）。

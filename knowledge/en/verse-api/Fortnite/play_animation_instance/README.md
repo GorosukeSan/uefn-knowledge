@@ -1,7 +1,7 @@
 # play_animation_instance
 
 > Summary: An animation instance created from play_animation_controller.Play that can be queried and manipulated.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Animation/PlayAnimation`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
 
 ## Declaration
 ```verse

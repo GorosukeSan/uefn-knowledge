@@ -1,7 +1,7 @@
 # Devices.SpawnProp
 
 > 要約: `creative_prop_asset` から `creative_prop` を指定した位置・回転（cm単位）にスポーンする。アセットの相対スケールが適用される。`creative_prop` の可否と `spawn_prop_result` のタプルを返す。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -39,7 +39,7 @@ SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/Verse.org/Spatia
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `DefaultCreativePropAsset で SpawnProp（Verse の transform）→ 結果。位置に NaN、島の外（1e8cm）も試す` → `default=1/Ok nan=0/InvalidSpawnPoint far=1/Ok`
+- v44.00: `DefaultCreativePropAsset で SpawnProp（Verse の transform）→ 結果。位置に NaN、島の外（1e8cm）も試す` → `default=1/Ok nan=0/InvalidSpawnPoint far=1/Ok`
 
 ## 例
 ```verse

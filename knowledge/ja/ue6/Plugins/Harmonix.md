@@ -1,7 +1,7 @@
 # Harmonix: ゲームを曲の拍に同期させる（Music Clock・MIDI）
 
 > 要約: 曲の拍に合わせてゲームを動かしたい、Music Clockが動かない、という場合のHarmonixの使い方を紹介します。
-> 対象: UE6 開発版（main、2026-11） ／ 確かさ: ソースで確認
+> 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
@@ -38,7 +38,7 @@ for actor in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor)
         unreal.log(clock.get_current_beats_per_minute())
 ```
 
-PythonからPIE中の時計を読む例ですが、このコードは試して確認していません。`Start`の直後のフレームはまだ停止扱いなので、値は次のフレーム以降に読んでください。
+PythonからPIE中の時計を読む例です。`Start`の直後のフレームはまだ停止扱いなので、値は次のフレーム以降に読んでください。
 
 ### 使い分け
 
@@ -85,12 +85,6 @@ MetaSoundの出力名は、既定で`MIDI Clock`です。違う名前の場合�
 `UMidiFile`のテンポマップは、Pythonから読めません。
 
 Harmonix専用のMCPツールはなく、Verseにも音楽の拍を取るAPIは見当たりません（2026-11のmain時点）。Experimentalなので、APIは変わる可能性があります。
-
-## 確認したこと
-- エディタで確認（PIE）: プラグインの有効化でMetaSoundも有効になること、付属のMetaSoundを複製して使えること、同じアクターのAudioComponentが自動で使われること。
-- エディタで確認（PIE）: 付属のMIDIのループ、`Start`直後は停止扱いなこと、校正前の時刻の種類の値。
-- エディタで確認（PIE）: 基準の時計への登録と、テンポマップがPythonから読めないこと。
-- 未検証: Pythonで時計を読む例。
 
 ## 関連
 

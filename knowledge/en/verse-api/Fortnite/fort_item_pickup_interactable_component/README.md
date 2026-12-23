@@ -1,7 +1,7 @@
 # fort_item_pickup_interactable_component
 
 > Summary: Place this component onto an entity to allow it to be added to an agent inventory on interaction. The owning entity should have an item_component and a mesh_component. This component expects the interacting agent to have a subentity with an inventory_component.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Itemization`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
 
 ## Declaration
 ```verse
@@ -43,4 +43,4 @@ fort_item_pickup_interactable_component<native><public> := class(basic_interacta
 | [GetInteractorInventory](GetInteractorInventory.md) |  |
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Defaults of the pickup of held_item_template (Cooldown / InteractableDuration / SuccessLimit)` → `default enabledBeforeScene=f cooldown=none duration=none successLimit=none interacting=0`
+- v44.00: `Defaults of the pickup of held_item_template (Cooldown / InteractableDuration / SuccessLimit)` → `default enabledBeforeScene=f cooldown=none duration=none successLimit=none interacting=0`

@@ -1,7 +1,7 @@
 # native (declarations implemented by the engine)
 
 > Summary: `<native>` marks declarations whose body lives in the engine (C++). User code cannot use it (V3593 and V3553). It is a landmark when reading digests.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 This is how it appears in digests. User code cannot write it.
@@ -22,7 +22,7 @@ player<native><public> := class<unique><epic_internal>(agent):
 | `class<native>` | V3593 / V3596 / V3553 |
 | Overriding a method of a native class | Override without writing the specifier |
 
-The following constraints are Source-read and were not reproduced with user code: a native function with a body (V3597), a native class whose parent is not native (V3562), a non-native struct member in a native class (V3563), a non-native struct in a native function's parameters or return (V3564).
+The compiler source also has constraints for the side that writes the digest: a native function with a body (V3597), a native class whose parent is not native (V3562), a non-native struct member in a native class (V3563), a non-native struct in a native function's parameters or return (V3564). User code cannot write `<native>`, so you never meet them.
 
 - `<native>` only means "implemented in C++". Whether you can call it depends on the access specifier.
 - It is the most frequent specifier in the v44.10 digest (1,885 places).

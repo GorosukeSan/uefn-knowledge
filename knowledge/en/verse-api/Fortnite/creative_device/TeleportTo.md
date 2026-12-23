@@ -1,7 +1,7 @@
 # creative_device.TeleportTo
 
 > Summary: Teleports the `creative_device` to the specified `Position` and `Rotation`.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -24,7 +24,7 @@ TeleportTo<public>(Transform:(/Verse.org/SpatialMath:)transform)<transacts><deci
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; success of TeleportTo and change of GetTransform): `TeleportTo[Y+50] → GetTransform → TeleportTo to put it back` → `ok=ok dy=50.000000 back=ok dyBack=0.000000`
+- v44.00: `TeleportTo[Y+50] → GetTransform → TeleportTo to put it back` → `ok=ok dy=50.000000 back=ok dyBack=0.000000`
 <!-- CHK:BEGIN -->
 
 ## Example

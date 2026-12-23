@@ -1,7 +1,7 @@
 # ゲームループの Step 方式（直下の子 entity で段階を組む）
 
 > 要約: ゲームの段階を足したり入れ替えたりするたびにVerseを直すのがつらい、という人向けに、子entityで段階を組むStep方式を紹介します。
-> 対象: UEFN v43.00 ／ 確かさ: 未検証（設計パターン。API 名は v43.00 の digest の宣言と照合した）
+> 対象: UEFN v43.00
 
 GameModeのような1つのクラスに全段階を書くと、段階の追加や入れ替えのたびにVerseを直すことになります。同じレベルに、独立したゲームを並べることもできません。クリア・失敗・離脱・セッション終了と、終わり方ごとに後片付けを書くと漏れも出ます。
 
@@ -92,6 +92,10 @@ game_loop_component<public> := class<final_super>(component):
             ShowText("")
             Entity.SendDown(game_ended_event{})
             set Challenger = false
+        AwaitGameEnd(Agent)
+
+    # race は defer と別の関数に置く
+    AwaitGameEnd(Agent:agent)<suspends>:void =
         race:
             RunGameBody()
             AwaitChallengerLeft(Agent)
@@ -113,9 +117,9 @@ game_loop_component<public> := class<final_super>(component):
         else:
             RunSteps()
 ```
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 
-クリア、失敗、離脱のどれで抜けても、`defer`で表示の消去と終了の通知が実行されます。挑戦者の枠もここで空きます。
+クリア、失敗、離脱のどれで抜けても、`defer`で表示の消去と終了の通知が実行されます。挑戦者の枠もここで空きます。`race`を`RunGame`に直接書くと、Verse VMを使わないセッションでは、componentが外されたときに`defer`が実行されません（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 ### 4. 失敗条件は「戻ったら失敗」のsuspendsメソッド
 `AwaitFail(Loop)<suspends>`は、失敗するまで戻らない約束です。キャラクターやプレイスペースといった前提が取れない場合は、`Sleep(Inf)`で「永遠に失敗しない」状態にして、raceの相手を勝たせます。
@@ -136,10 +140,6 @@ game_loop_component<public> := class<final_super>(component):
 
 ## やりがちな失敗
 終了処理を各段階の末尾に書くと、失敗や離脱で抜けたときに飛ばされます。また、前提が取れないときにすぐreturnする`suspends`の失敗条件は、raceで即「失敗」扱いになってしまいます。
-
-## 確認したこと
-- 型チェック済み（v44.00）: 3のコード。
-- 未検証: このページは設計パターンです。API名はv43.00のdigestの宣言と照合しています。
 
 ## 関連
 - [GameSequenceNodeTree](GameSequenceNodeTree.md)

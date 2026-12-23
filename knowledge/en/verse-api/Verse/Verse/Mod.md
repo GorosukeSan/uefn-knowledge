@@ -1,7 +1,7 @@
 # Verse.Mod
 
 > Summary: Returns the remainder of `X/Y` as defined by Euclidean division, i.e.: * `Mod[X,Y] = X - Quotient(X/Y)*Y` * `0 <= Mod[X,Y] < Abs(Y)` Fails if `Y=0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/Verse`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
 ## Declaration
 ```verse
@@ -18,7 +18,7 @@ Mod<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 - `<computes>`: pure computation
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Mod[7,3], [-7,3], [7,-3], [1,0]` → `1 2 1 div0=fail`
+- v44.00: `Mod[7,3], [-7,3], [7,-3], [1,0]` → `1 2 1 div0=fail`
 
 ## Specification
 - The sign rule is "the remainder is 0 or more" regardless of the sign of Y. It differs from `%` in C / C++ / C# (follows the sign of X) and from `%` in Python (follows the sign of Y).

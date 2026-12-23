@@ -1,7 +1,7 @@
 # converges
 
 > Summary: `<converges>` declares that a function always terminates. You cannot put it on your own implementation; it is only valid on native declarations, abstract methods and function types.
-> Applies to: UEFN v44.10 | Confidence: Standalone-verified
+> Applies to: UEFN v44.10
 
 ## Syntax
 ```verse

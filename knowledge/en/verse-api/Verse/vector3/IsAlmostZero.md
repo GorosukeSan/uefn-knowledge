@@ -1,7 +1,7 @@
 # vector3.IsAlmostZero
 
 > Summary: Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Verse.org/SpatialMath`
+> Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
 
 ## Declaration
 ```verse
@@ -20,8 +20,8 @@
 - As a length, it can succeed up to `Tol * √3`. To judge by length, use `V.LengthSquared() <= Tol * Tol`.
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `(0.001,-0.005,0) with tolerances 0.01 / 0.001, and (0,0,0) with tolerance 0` → `tol0.01=ok tol0.001=fail zeroTol0=ok`
-- Partially verified (v44.00, in the editor): `Component 0.5 with tolerance 0.5 (boundary), and (0,0,0) with tolerance -1` → `edge=ok negTol=fail`
+- v44.00: `(0.001,-0.005,0) with tolerances 0.01 / 0.001, and (0,0,0) with tolerance 0` → `tol0.01=ok tol0.001=fail zeroTol0=ok`
+- v44.00: `Component 0.5 with tolerance 0.5 (boundary), and (0,0,0) with tolerance -1` → `edge=ok negTol=fail`
 
 ## Notes
 - Can be used for the zero check before [MakeUnitVector](MakeUnitVector.md) (the `MakeUnitVector` of the `/UnrealEngine.com` version uses `IsAlmostZero[1e-8]` internally).

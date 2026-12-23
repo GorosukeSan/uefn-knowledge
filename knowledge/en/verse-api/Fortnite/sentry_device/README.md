@@ -1,7 +1,7 @@
 # sentry_device
 
 > Summary: Generates an AI bot that spawns in a location and usually attacks players when they come in range.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -87,6 +87,3 @@ sentry_device<public> := class<concrete><final>(creative_device_base):
 | [EnableAlert](EnableAlert.md) | Puts the sentry into the alert state. |
 | [Target](Target.md) | Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry. |
 | [ResetAlertCooldown](ResetAlertCooldown.md) | Resets the alert state. |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->

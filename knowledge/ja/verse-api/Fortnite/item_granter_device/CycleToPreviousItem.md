@@ -1,7 +1,7 @@
 # item_granter_device.CycleToPreviousItem
 
 > 要約: 前のアイテムに切り替える。*Grant on Cycle*が設定されていれば`Agent`にそのアイテムを付与する。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -16,7 +16,7 @@ CycleToPreviousItem<public>(Agent:agent):void = external {}
 - 以下の実機の値は、アイテムを 1 つも登録していない granter（置いたまま）での結果。
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `CycleToPreviousItem(P) ×3 で GetItemIndex の移り変わり` → `-1->0->0->0`
+- v44.00: `CycleToPreviousItem(P) ×3 で GetItemIndex の移り変わり` → `-1->0->0->0`
 
 ## 例
 ```verse

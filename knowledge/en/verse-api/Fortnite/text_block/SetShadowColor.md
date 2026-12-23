@@ -1,7 +1,7 @@
 # text_block.SetShadowColor
 
 > Summary: Sets the color of the shadow.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/UI`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI`
 
 ## Declaration
 ```verse
@@ -13,8 +13,8 @@ SetShadowColor<native><public>(InColor:color):void
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Default → red` → `default=(R=0.000000,G=0.000000,B=0.000000) set=(R=0.439638,G=0.089699,B=0.017510)`
-- Verified (v44.00, in the editor; Get read back and the screen before and after): screen: a red shadow
+- v44.00: `Default → red` → `default=(R=0.000000,G=0.000000,B=0.000000) set=(R=0.439638,G=0.089699,B=0.017510)`
+- v44.00: screen: a red shadow
 
 ## Example
 ```verse

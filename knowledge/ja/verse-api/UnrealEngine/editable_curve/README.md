@@ -1,7 +1,7 @@
 # editable_curve
 
 > 要約: 編集可能なカーブを表す `editable_curve`（`class<final><concrete>`）。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/UnrealEngine.com/Temporary/Curves`
+> 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Curves`
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
 # button_device.GetTriggerCountRemaining
 
 > Summary: Returns the number of times that this button can still be interacted with before it will be disabled. Will return `0` if `GetMaxTriggerCount` is unlimited.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -13,7 +13,7 @@ GetTriggerCountRemaining<public>()<transacts>:int = external {}
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Verified (v44.00, in the editor; read back with both GetMaxTriggerCount and GetTriggerCountRemaining, including negative values): `The getter at default / after SetMaxTriggerCount(3) / after (-5)` → `max0=0 remain0=0 max3=3 remain3=3 maxNeg=0`
+- v44.00: `The getter at default / after SetMaxTriggerCount(3) / after (-5)` → `max0=0 remain0=0 max3=3 remain3=3 maxNeg=0`
 <!-- CHK:BEGIN -->
 
 ## Example

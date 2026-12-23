@@ -1,7 +1,7 @@
 # vfx_creator_device.TogglePause
 
 > Summary: Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the effect to freeze in place.
-> Applies to: UEFN v44.10 | Confidence: Partially verified (some items) | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -19,7 +19,7 @@ TogglePause<public>(Agent:agent):void = external {}
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- Partially verified (v44.00, in the editor): `Begin → TogglePause() ×2 → TogglePause(P) ×2 → End` → `no error`
+- v44.00: `Begin → TogglePause() ×2 → TogglePause(P) ×2 → End` → `no error`
 <!-- CHK:BEGIN -->
 
 ## Example

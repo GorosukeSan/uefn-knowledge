@@ -1,7 +1,7 @@
 # damage_amplifier_powerup_device.GetMagnitude
 
 > 要約: パワーアップの現在の *Magnitude* を返す。Damage Amplifier Powerup ではダメージ倍率にあたる。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ GetMagnitude<public>()<transacts>:float = external {}
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->
-- 片側だけ確認（v44.00 実機）: `GetMagnitude → SetMagnitude(2.5)・(-1) → 読み返し → 戻す。GetDuration → SetDuration(7)・(-3) → 読み返し` → `magnitude 2.000000 -> 2.500000 -> neg 0.000000 | duration 3.000000 -> 7.000000 -> neg 0.000000`
+- v44.00: `GetMagnitude → SetMagnitude(2.5)・(-1) → 読み返し → 戻す。GetDuration → SetDuration(7)・(-3) → 読み返し` → `magnitude 2.000000 -> 2.500000 -> neg 0.000000 | duration 3.000000 -> 7.000000 -> neg 0.000000`
 
 ## 例
 ```verse

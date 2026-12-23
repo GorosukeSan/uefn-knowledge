@@ -1,7 +1,7 @@
 # team_attitude
 
 > 要約: チーム間の態度（関係）を表す汎用の列挙型。体験内のエージェントやチーム同士の関係を表現するのに使う。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Teams`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Teams`
 
 ## 宣言
 ```verse

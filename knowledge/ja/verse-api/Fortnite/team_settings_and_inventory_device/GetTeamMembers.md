@@ -1,7 +1,7 @@
 # team_settings_and_inventory_device.GetTeamMembers
 
 > 要約: このデバイスで定義されたチームに現在所属しているエージェントの配列を返す。
-> 対象: UEFN v44.10 ／ 確かさ: 確認済み（一部の項目） ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse
@@ -13,7 +13,7 @@ GetTeamMembers<public>()<reads>:[]agent = external {}
 - `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
 
 ## 実機での挙動
-- 確認済み（v44.00 実機、IsOnTeam・fort_team_collection の GetTeam と一致）: `GetTeamMembers の数と IsOnTeam(P)、fort_team_collection の GetTeam との比較` → `members=1 isOnTeam=1 playerTeamIndex0=0`
+- v44.00: `GetTeamMembers の数と IsOnTeam(P)、fort_team_collection の GetTeam との比較` → `members=1 isOnTeam=1 playerTeamIndex0=0`
 <!-- CHK:BEGIN -->
 
 ## 例

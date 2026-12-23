@@ -1,7 +1,7 @@
 # message
 
 > 要約: ローカライズ可能なテキストメッセージを表す `message` クラス。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Verse.org/Verse`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言
 ```verse

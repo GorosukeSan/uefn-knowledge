@@ -1,7 +1,7 @@
 # bank_vault_interface
 
 > 要約: 金庫の開閉シーケンスを扱うインターフェース。`enableable` を継承し、開始や開放などのイベントを持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
 ```verse

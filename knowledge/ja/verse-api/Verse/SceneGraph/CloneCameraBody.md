@@ -1,7 +1,7 @@
 # SceneGraph.CloneCameraBody
 
 > 要約: camera_body の複製を作る。
-> 対象: UEFN v44.10 ／ 確かさ: 片側だけ確認（一部の項目） ／ モジュール: `/Verse.org/SceneGraph`
+> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
 ```verse
@@ -15,7 +15,7 @@ CloneCameraBody<constructor><public>(CameraBody:camera_body)<computes>:camera_bo
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## 実機での挙動
-- 片側だけ確認（v44.00 実機）: `camera_body{} を Clone して SensorWidthMillimeters を比べる` → `sensorWidth=24.000000/24.000000`
+- v44.00: `camera_body{} を Clone して SensorWidthMillimeters を比べる` → `sensorWidth=24.000000/24.000000`
 
 ## 仕様
 - `<constructor>` の関数から `CloneCameraBody<constructor>(Src)` と委譲でき、委譲の前に書いたフィールドは複製に残り、書かなかったフィールドは元の値になる（`CloneCameraLens` で UEFN v43.00 実機の記録）。

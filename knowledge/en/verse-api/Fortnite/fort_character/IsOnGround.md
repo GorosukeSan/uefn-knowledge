@@ -1,7 +1,7 @@
 # fort_character.IsOnGround
 
 > Summary: Succeeds if this `fort_character` is standing on the ground.
-> Applies to: UEFN v44.10 | Confidence: Verified (some items) | Module: `/Fortnite.com/Characters`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
 ```verse
@@ -14,9 +14,9 @@ IsOnGround<public>()<transacts><decides>:void
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- Partially verified (v43.12, in the editor): `Each Is...[] while standing` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0`
+- v43.12: `Each Is...[] while standing` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0`
 <!-- CHK:BEGIN -->
-- Verified (v44.00, in the editor; function value and whether it was falling as measured from position): `TeleportTo 20 m up and let it fall` → 0 while falling, 1 after landing
+- v44.00: `TeleportTo 20 m up and let it fall` → 0 while falling, 1 after landing
 
 ## Example
 ```verse

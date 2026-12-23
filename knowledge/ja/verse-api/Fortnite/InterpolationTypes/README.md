@@ -1,7 +1,7 @@
 # InterpolationTypes（モジュール直下の関数・値）
 
 > 要約: `InterpolationTypes` モジュール。`Linear`（一定速度）や `Ease`（ゆっくり始まり加速してゆっくり終わる）など、アニメーションの補間方法を値として持つ。
-> 対象: UEFN v44.10 ／ 確かさ: digest の宣言 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes`
+> 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes`
 
 ## 値
 | 名前 | 宣言 | digest の説明 |

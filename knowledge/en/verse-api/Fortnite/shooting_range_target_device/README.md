@@ -1,7 +1,7 @@
 # shooting_range_target_device
 
 > Summary: A single customizable pop up target that can be hit by `agent`s to trigger various events.
-> Applies to: UEFN v44.10 | Confidence: Declaration only | Module: `/Fortnite.com/Devices`
+> Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
 ```verse
@@ -71,6 +71,3 @@ shooting_range_target_device<public> := class<concrete><final>(creative_device_b
 | [HopDown](HopDown.md) | Moves an active (standing upright) target down slightly, in an effort to make it harder to hit. |
 | [PopUp](PopUp.md) | Causes a target to transition from lying flat (inactive) to standing upright (active). |
 | [PopDown](PopDown.md) | Causes a target to transition from standing upright (active) to lying flat (inactive). |
-
-## Behavior in the editor
-<!-- CHK:BEGIN -->
