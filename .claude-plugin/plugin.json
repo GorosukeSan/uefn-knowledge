@@ -1,6 +1,6 @@
 {
   "name": "uefn-knowledge",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "Reviewed bilingual (English / Japanese) knowledge base for UEFN, Verse and the UE6 development branch: problem-solving pages, a Verse language reference and a Verse API reference, with a search tool.",
   "author": { "name": "GorosukeSan" },
   "repository": "https://github.com/GorosukeSan/uefn-knowledge",

@@ -124,6 +124,8 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 .code__copy{position:absolute;top:.5rem;right:.5rem;width:6rem;height:1.9rem;border:1px solid #3a465c;border-radius:5px;background:#1a2436;color:#cbd5e4;font-size:.75rem;cursor:pointer;opacity:0}
 .code:hover .code__copy,.code__copy:focus-visible{opacity:1}
 @media (hover:none){.code__copy{opacity:1}}
+.code:has(.code__note) pre{padding-bottom:.35rem;border-radius:8px 8px 0 0}
+.code__note{display:block;padding:0 1.25rem .55rem;border-radius:0 0 8px 8px;background:var(--code-bg);color:#8593a8;font:.7rem/1.4 var(--mono);text-align:right}
 /* verse-color:begin */
 .v-c{color:#77b06b}.v-s{color:#c09077}.v-e{color:#b89047}.v-n{color:#c2ddb4}.v-u{color:#92a788}.v-k{color:#569cd6}.v-o{color:#77afaf}.v-m{color:#8499b7}.v-f{color:#e5c2ff}.v-v{color:#b9d6ff}.v-x{color:#f44747}
 /* verse-color:end */
@@ -252,7 +254,7 @@ const UI = {
       none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",other:"English",
       loading:"読み込んでいます…",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
       missing:"まだ公開されていないページ",prev:"前のページ",next:"次のページ",rest:"そのほか",overview:"概要",
-      copy:"コピー",copied:"コピー済み",failed:"失敗",source:"このページの Markdown",library:"完成したコードを見る（Verse Library）",noPage:"ページが見つかりません。",
+      copy:"コピー",checked:"型チェック",copied:"コピー済み",failed:"失敗",source:"このページの Markdown",library:"完成したコードを見る（Verse Library）",noPage:"ページが見つかりません。",
       fetchFail:"このページを読み込めませんでした。ファイルを直接開いているときは、zip 版（API ページの .js 入り）を使うか、<code>python -m http.server</code> で開いてください。",
       conv:"確かさの印の意味",unofficial:"非公式のノートです。Epic Games とは関係がなく、承認も受けていません。"},
   en:{ph:"Search by error number, API or symptom",lead:"Notes on what happens in UEFN and Verse, why it happens, and how to fix it.",
@@ -261,7 +263,7 @@ const UI = {
       none:"No results. Try fewer or different words.",more:"Show more",other:"日本語",
       loading:"Loading…",noIndex:"search-index.js is missing. Run tools/build_index.py.",
       missing:"Not published yet",prev:"Previous",next:"Next",rest:"More",overview:"Overview",
-      copy:"Copy",copied:"Copied",failed:"Failed",source:"Markdown of this page",library:"See finished code (Verse Library)",noPage:"Page not found.",
+      copy:"Copy",checked:"Type-checked",copied:"Copied",failed:"Failed",source:"Markdown of this page",library:"See finished code (Verse Library)",noPage:"Page not found.",
       fetchFail:"This page could not be loaded. When opening the file directly from disk, use the zip edition (which includes .js copies of the API pages) or serve the folder with <code>python -m http.server</code>.",
       conv:"What the confidence markers mean",unofficial:"Unofficial notes, not affiliated with or endorsed by Epic Games."},
 };
@@ -759,10 +761,26 @@ function code(lines, info, base, declaration){
     const body = LINKED[kind] ? text(t, pos) : esc(t);
     html += VERSE_CLASS[kind] ? `<span class="v-${VERSE_CLASS[kind]}">${body}</span>` : body; pos += t.length;
   }
-  return `<div class="code"><pre><code>${html}</code></pre><button class="code__copy" type="button">${UI[lang].copy}</button></div>`;
+  const checked = (info.match(/,checked=(v[\d.]+)/) || [])[1];
+  return `<div class="code"><pre><code>${html}</code></pre><button class="code__copy" type="button">${UI[lang].copy}</button>${checked ? `<small class="code__note">${UI[lang].checked} ${checked}</small>` : ""}</div>`;
+}
+// "(type-checked, v44.10)" next to a Verse block moves into the block as a small note
+const CHECKED = /\s*[（(](?:型チェック済み|type-checked)[・、,]\s*(v\d+(?:\.\d+)*)(?:[。.;,]\s*[^（()）]*(?:未検証|未確認|unverified|not verified)[^（()）]*)?[)）]/i;
+function noteChecked(lines){
+  const out = lines.slice(); let open = -1, last = -1;
+  const near = (i, step) => { i += step; while (i >= 0 && i < lines.length && !lines[i].trim()) i += step; return i; };
+  lines.forEach((l, i) => {
+    if (/^\s*```/.test(l)) { if (open < 0) open = i; else { last = open; open = -1; } return; }
+    const m = open < 0 && l.match(CHECKED); if (!m) return;
+    const next = near(i, 1), alone = !l.replace(CHECKED, "").trim();
+    const to = /^\s*```verse/i.test(lines[next] || "") ? next : alone && last >= 0 && /^\s*```verse/i.test(lines[last]) && /^\s*```/.test(lines[near(i, -1)] || "") ? last : -1;
+    if (to < 0) return;
+    out[to] = out[to].trimEnd() + ",checked=" + m[1]; out[i] = l.replace(CHECKED, "");
+  });
+  return out;
 }
 function md2html(md, base){
-  const lines = md.replace(/\r/g,"").split("\n"); let html = "", i = 0, part = "";
+  const lines = noteChecked(md.replace(/\r/g,"").split("\n")); let html = "", i = 0, part = "";
   const api = base.includes("/verse-api/");
   members = null;
   const isTable = k => /^\s*\|/.test(lines[k]||"") && /^\s*\|?\s*:?-{2,}/.test(lines[k+1]||"");
