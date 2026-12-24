@@ -16,7 +16,6 @@ A prefab turns an entity tree (components and children) into a reusable asset. E
 From Verse, construct the class that appears in the digest and add it to a parent. For a prefab named `my_crate` (match the class name and `using` to your project's digest):
 
 ```verse
-# fragment
 if (Root := Entity.GetSimulationEntity[]):
     Crate := my_crate{}
     Root.AddEntities(array{Crate})

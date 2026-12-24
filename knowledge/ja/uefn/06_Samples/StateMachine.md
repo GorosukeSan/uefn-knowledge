@@ -86,7 +86,6 @@ phase_device := class(creative_device):
 ## 解説
 ### 同時に成り立たないものは1つのenumにする
 ```verse
-# 断片
 game_phase := enum:
     Waiting
     Playing
@@ -96,7 +95,6 @@ game_phase := enum:
 
 ### 次の状態を戻り値にする
 ```verse
-# 断片
         var Phase:game_phase = game_phase.Waiting
         loop:
             set Phase = RunPhase(Phase)
@@ -105,7 +103,6 @@ game_phase := enum:
 
 ### caseに全部の値を書いて、_を置かない
 ```verse
-# 断片
         case (Phase):
             game_phase.Waiting => RunWaiting()
             game_phase.Playing => RunPlaying()
@@ -122,7 +119,6 @@ game_phase := enum:
 
 ### ゴールと時間切れはraceで競わせる
 ```verse
-# 断片
         race:
             block:
                 GoalTrigger.TriggeredEvent.Await()
@@ -144,7 +140,7 @@ game_phase := enum:
 ## 「こうしたい」のとき
 ### 状態を足したい
 ```verse
-# 断片: 開始前のカウントダウンを足す。enum に Countdown を加え、case にも 1 行足す
+# 開始前のカウントダウンを足す。enum に Countdown を加え、case にも 1 行足す
     RunCountdown()<suspends>:game_phase =
         Sleep(3.0)
         game_phase.Playing
@@ -153,7 +149,7 @@ RunWaitingが返す先をCountdownにすれば、間に挟まります。ほか�
 
 ### どの状態からでもやり直したい
 ```verse
-# 断片: どの状態からでも中止できるようにする。OnBegin を差し替える
+# どの状態からでも中止できるようにする。OnBegin を差し替える
     @editable
     ResetButton:button_device = button_device{}
 

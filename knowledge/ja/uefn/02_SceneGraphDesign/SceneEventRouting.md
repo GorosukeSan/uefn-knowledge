@@ -32,7 +32,6 @@ HUDなどの受け手は、SendUpなら**送り手の祖先**、SendDownなら**
 プレイヤーの参加、退出、リスポーン、撃破や、イベント開始のような全体向けの出来事があります。これは、木のどこに置いても届くように、1つの拡張関数にまとめましょう。
 
 ```verse
-# 断片
 (InEntity:entity).BroadcastToWorld<public>(SceneEvent:scene_event):logic =
     if (SimulationEntity := InEntity.GetSimulationEntity[]):
         SimulationEntity.SendDown(SceneEvent)
@@ -83,7 +82,6 @@ match_sender_component := class<final_super>(component):
 ロジックのcomponentと見た目のcomponentを同じentityに並べて、見た目を差し替えられるようにする場合は、scene_eventを使いません。同じentityのcomponentを集めて、直接呼びます。
 
 ```verse
-# 断片
 NotifySelf():void =
     for (Component : Entity.GetComponents(), View := view_component[Component]):
         View.Refresh()
@@ -102,7 +100,6 @@ NotifySelf():void =
 ### 5. 実行時生成entity向けには公開eventを併設する
 
 ```verse
-# 断片
 player_registry_component<public> := class<final_super>(component):
     StateChangedEvent<public>:event(tuple(player, []string)) = event(tuple(player, []string)){}
     # scene_event はタグ付き entity へ、event は誰でも Await できる
@@ -129,7 +126,6 @@ v43.00からは、自前の`event(t)`も`Subscribe`できます。cancelableが�
 例として、各エリアの床entityに、共有の検知component（[VolumeZoneDesign](VolumeZoneDesign.md)の3）と、「エリア名」を持つcomponentを置きます。
 
 ```verse
-# 断片
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Entered := zone_entered_event[SceneEvent], Entered.Volume = Entity):
         Entity.SendUp(named_area_entered_event{Player := Entered.Player, AreaName := AreaName, Area := Entity})

@@ -90,7 +90,6 @@ The state changes in exactly one place, the return value, so nothing can switch 
 ### Explanation
 #### Put mutually exclusive facts into one enum
 ```verse
-# fragment
 game_phase := enum:
     Waiting
     Playing
@@ -100,7 +99,6 @@ Separate `logic` flags such as "started" and "finished" allow impossible combina
 
 #### Make the next state the return value
 ```verse
-# fragment
         var Phase:game_phase = game_phase.Waiting
         loop:
             set Phase = RunPhase(Phase)
@@ -109,7 +107,6 @@ Separate `logic` flags such as "started" and "finished" allow impossible combina
 
 #### List every value in case and leave out _
 ```verse
-# fragment
         case (Phase):
             game_phase.Waiting => RunWaiting()
             game_phase.Playing => RunPlaying()
@@ -126,7 +123,6 @@ The flip side is that input is not queued. A press during the result screen does
 
 #### Race the goal against the clock
 ```verse
-# fragment
         race:
             block:
                 GoalTrigger.TriggeredEvent.Await()
@@ -148,7 +144,7 @@ Only the message depends on `if (Cleared?):` in `RunResult`. The `Sleep` and the
 ### Variations
 #### Add a state
 ```verse
-# fragment: adds a countdown before play. Add Countdown to the enum and one line to the case
+# Adds a countdown before play. Add Countdown to the enum and one line to the case
     RunCountdown()<suspends>:game_phase =
         Sleep(3.0)
         game_phase.Playing
@@ -157,7 +153,7 @@ Make RunWaiting return Countdown to put it in between. The other state functions
 
 #### Restart from any state
 ```verse
-# fragment: lets any phase be aborted. Replaces OnBegin
+# Lets any phase be aborted. Replaces OnBegin
     @editable
     ResetButton:button_device = button_device{}
 

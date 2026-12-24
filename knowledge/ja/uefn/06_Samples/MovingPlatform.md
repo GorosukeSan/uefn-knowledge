@@ -56,7 +56,6 @@ moving_platform_component<public> := class<final_super>(component):
 ## 解説
 ### 動かす役が無いときは、elseで知らせる
 ```verse
-# 断片
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
 ```
 `GetComponent`は、付いていなければ失敗します。足し忘れは置くときに起きやすいので、黙って終わらせず`else`で`Print`しています。外れた場合にすることがあるので、`if`と`else`の形です。
@@ -65,7 +64,6 @@ moving_platform_component<public> := class<final_super>(component):
 
 ### 行き先ではなく、移動量を並べる
 ```verse
-# 断片
                 MakeStep(Offset, MoveSeconds)
                 MakeStep(vector3{}, WaitSeconds)
                 MakeStep(-Offset, MoveSeconds)
@@ -77,7 +75,6 @@ moving_platform_component<public> := class<final_super>(component):
 
 ### Scaleはゼロを書く
 ```verse
-# 断片
         Delta := transform:
             Translation := Move
             Scale := vector3{Forward := 0.0, Left := 0.0, Up := 0.0}
@@ -104,7 +101,6 @@ moving_platform_component<public> := class<final_super>(component):
 `pingpong_keyframed_movement_playback_mode`にすると、行きのキーフレーム1つで帰りも再生されます。
 
 ```verse
-# 断片
 Mover.SetKeyframes(array{MakeStep(Offset, MoveSeconds)}, pingpong_keyframed_movement_playback_mode{})
 ```
 
@@ -113,7 +109,6 @@ Mover.SetKeyframes(array{MakeStep(Offset, MoveSeconds)}, pingpong_keyframed_move
 `Play()`の前に少し待ちます。`StartDelay`という`@editable`の`float`を1つ足してください。
 
 ```verse
-# 断片
 Sleep(StartDelay)
 Mover.Play()
 ```
@@ -123,7 +118,6 @@ Mover.Play()
 `Pause()`で止めて、`Play()`で止めた所から再開できます。`Stop()`も、v44.00のセッションでは止めた位置に残りました。ただし次の`Play()`は続きからではなく、アニメーションを最初から始めます（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。往復の範囲を保ちたいときは`Pause()`を使ってください。
 
 ```verse
-# 断片
 Mover.Pause()
 ```
 

@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 MakeItem<constructor>(Value:int)<transacts> := item:
     X := Value
 ```

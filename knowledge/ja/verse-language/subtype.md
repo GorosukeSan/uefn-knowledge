@@ -30,7 +30,6 @@ Matchesの方は、渡された`W`が`T`かどうかをキャストで確かめ�
 
 ## 4つの違い
 ```verse
-# 断片
 T:subtype(base)
 T:castable_subtype(base)
 T:concrete_subtype(base)

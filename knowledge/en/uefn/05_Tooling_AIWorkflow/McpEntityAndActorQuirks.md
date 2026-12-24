@@ -89,7 +89,7 @@ unreal.EditorLoadingAndSavingUtils.save_packages(dirty, True)
   - `LevelToolset.AddToSceneFromClass` also rejects prop BP classes with "excluded by the project's class filter". `AddToSceneFromAsset` cannot read the BP asset.
   - Place them with `execute_python`:
     ```python
-    # fragment (`x, y, z` are the coordinates to place at; pass them yourself)
+    # `x, y, z` are the coordinates to place at; pass them yourself
     import unreal
     cls = unreal.load_class(None, "<prop BP path>.<name>_C")
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

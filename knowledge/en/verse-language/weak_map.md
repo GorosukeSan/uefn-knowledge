@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 var M:weak_map(session, int) = map{}
 var W:weak_map(int, int) = map{}
 ```

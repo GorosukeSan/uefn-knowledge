@@ -14,7 +14,6 @@
 - First check with BuildAll whether `using` / a qualified reference alone works. Only when 3593 appears (or when maintaining a v42 or earlier project), create one dedicated .verse file directly under Content and declare nested `<public>` modules only for the hierarchy you need. Leave the referencing side in a comment.
 
 ```verse
-# fragment
 # Referenced by: a presentation component (icons)
 ExternalAssets<public> := module:
     UI<public> := module:

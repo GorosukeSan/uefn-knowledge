@@ -84,14 +84,12 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 ## 解説
 ### 枚数の鍵は体ではなく人にする
 ```verse
-# 断片
     var Coins<private>:[agent]int = map{}
 ```
 `agent`は「その人」で、キャラクターのentityは「今の体」です。体は復帰すると別の物になるので、体を鍵にすると倒されたあとに0枚から数え直しになります。持ち物や点数のように人に付いていくものは`agent`を鍵にします。重なったentityから`possessable_component`の`Agent?`をたどるのは、そのためです。
 
 ### 3つの前提は1つのifにまとめる
 ```verse
-# 断片
         if:
             Mesh := Entity.GetComponent[mesh_component]
             Parent := Entity.GetParent[]
@@ -102,7 +100,6 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 
 ### 取られている間は、待たないことで重複を防ぐ
 ```verse
-# 断片
             loop:
                 Other := Mesh.EntityEnteredEvent.Await()
 ```
@@ -114,7 +111,6 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 
 ### entityは残して、見た目と当たりだけを切る
 ```verse
-# 断片
                     set Mesh.Visible = false
                     set Mesh.Queryable = false
 ```
@@ -124,7 +120,6 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 
 ### mapの読み書きは、失敗する式として扱う
 ```verse
-# 断片
         NewTotal := GetCoins(Agent) + Amount
         if (set Coins[Agent] = NewTotal) {}
         NewTotal
@@ -135,7 +130,6 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 
 ### 抜けた人の分は、残す人だけで作り直す
 ```verse
-# 断片
         for (Agent -> Count : Coins, Agent <> Leaving):
             if (set Rest[Agent] = Count) {}
 ```
@@ -153,7 +147,7 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 元に戻す`defer`のブロックと`Sleep`を消し、代わりにentityを親から外します。
 
 ```verse
-# 断片（Total の表示のあと）
+# Total の表示のあと
 Entity.RemoveFromParent()
 ```
 

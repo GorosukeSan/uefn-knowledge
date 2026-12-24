@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F((local:)X:int):int = (local:)X
 (local:)Y := 1
 ```

@@ -78,7 +78,6 @@ VerseVMで、引数で受け取ったclassの配列フィールドへ`set Box.It
 上の2つは、件数が2倍になると時間が約4倍になります。`profile`を付けずに同じ関数を64,000件で呼ぶと、`ErrRuntime_ComputationLimitExceeded`で止まりました。
 
 ```verse
-# 断片
 # NG: 件数の 2 乗
 for (I := 1..Count) { set Box.Items += array{I} }
 

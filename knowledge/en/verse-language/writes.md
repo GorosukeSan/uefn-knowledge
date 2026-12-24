@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name()<writes>:void
 Name2()<reads><writes><allocates>:void
 ```

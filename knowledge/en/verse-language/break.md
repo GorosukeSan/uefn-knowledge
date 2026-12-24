@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 loop:
     if (Done[]):
         break

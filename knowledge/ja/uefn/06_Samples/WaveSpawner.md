@@ -86,7 +86,6 @@ wave_spawner_device := class(creative_device):
 ## 解説
 ### 出した回数ではなく、出た回数を数える
 ```verse
-# 断片
         set Subscriptions = array:
             Spawner.SpawnedEvent.Subscribe(OnSpawned)
             Spawner.EliminatedEvent.Subscribe(OnEliminated)
@@ -98,7 +97,6 @@ wave_spawner_device := class(creative_device):
 
 ### 1つのウェーブを、待てる関数にする
 ```verse
-# 断片
         for (WaveIndex -> Size : WaveSizes):
             RunWave(WaveIndex + 1, Size)
 ```
@@ -108,7 +106,6 @@ wave_spawner_device := class(creative_device):
 
 ### 全滅は、イベントを待たずに状態で調べる
 ```verse
-# 断片
         loop:
             if (AliveCount <= 0):
                 break
@@ -120,7 +117,6 @@ wave_spawner_device := class(creative_device):
 
 ### 出した直後の0を、全滅と間違えない
 ```verse
-# 断片
         Sleep(SettleSeconds)
 ```
 `Spawn`を呼んだ直後は、まだ出現が済んでおらず、生存数が0のことがあります。そのまま見張りに入ると、1体も出ないうちに次の波へ進みます。`SpawnIntervalSeconds`で間を空けていても、最後の1体には猶予が要るので、少し待ってから調べ始めます。
@@ -141,7 +137,7 @@ wave_spawner_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 倒し切れなくても時間で次へ進めたい
 ```verse
-# 断片: RunWave を差し替える。時間切れでも次へ進む
+# RunWave を差し替える。時間切れでも次へ進む
     @editable
     WaveLimitSeconds:float = 90.0
 
@@ -163,7 +159,7 @@ wave_spawner_device := class(creative_device):
 
 ### 終わりのないウェーブにしたい
 ```verse
-# 断片: OnBegin の for と ClearTrigger を差し替える。1 体ずつ増やしながら続ける
+# OnBegin の for と ClearTrigger を差し替える。1 体ずつ増やしながら続ける
     OnBegin<override>()<suspends>:void =
         # 始め直しても前の状態が残らないようにする
         set AliveCount = 0

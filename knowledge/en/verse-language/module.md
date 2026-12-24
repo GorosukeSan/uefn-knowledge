@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name<public> := module:
     Value<public>:int = 1
     Child<public> := module:

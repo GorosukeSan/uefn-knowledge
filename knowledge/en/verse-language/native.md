@@ -7,7 +7,6 @@
 This is how it appears in digests. User code cannot write it.
 
 ```verse
-# fragment
 Sleep<native><public>(Seconds:float)<suspends>:void
 player<native><public> := class<unique><epic_internal>(agent):
 ```

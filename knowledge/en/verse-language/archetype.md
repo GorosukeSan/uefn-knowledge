@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 point{X := 1, Y := 2}
 point:
     X := 1

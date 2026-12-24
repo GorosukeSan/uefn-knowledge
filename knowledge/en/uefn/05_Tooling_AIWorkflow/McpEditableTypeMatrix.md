@@ -59,7 +59,6 @@ Sections 5 and 6 are results from the v43.10 editor.
 
 - **When writing a device reference with `ObjectToolset.SetProperties`**, putting an actor path directly into the field fails with "is not valid <device type> for property '__verse_0x…_<Field>'". The field's value is the wrapper object, and the real thing is its `savedActor`. Write with a dotted key `{"<field>.savedActor": "<actor path>"}` on the component, or use the wrapper's refPath as `instance` and write `savedActor`. Read back by reading the wrapper's `savedActor`. The argument names of `ObjectToolset` are `instance`, `values` (a JSON string) and `properties` (not `object`).
 ```python
-# fragment
 # call(toolset, tool, args) is a helper you write that calls an MCP tool
 import json
 vals = {f"counter{90 + i}.savedActor": path for i, path in enumerate(device_paths)}

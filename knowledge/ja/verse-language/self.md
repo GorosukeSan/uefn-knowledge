@@ -28,7 +28,6 @@ Itselfは自分をそのまま返します。返ってくるのはコピーで�
 
 ## 書き方
 ```verse
-# 断片
 Get():c = Self
 Run():void = Register(Self)
 ```

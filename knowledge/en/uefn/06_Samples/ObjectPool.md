@@ -95,14 +95,12 @@ Only `FreeIndexes` decides what is free, with one place that takes and one that 
 ### Explanation
 #### Lend out numbers, not props
 ```verse
-# fragment
     var FreeIndexes:[]int = array{}
 ```
 The list holds positions in `Props`. Only the list of free numbers grows and shrinks; `Props` stays as it was set in the editor. `Use` receives the number too, so returning a prop needs no search for which one it was.
 
 #### Never list a broken prop
 ```verse
-# fragment
         for (Index -> Prop : Props, Prop.IsValid[]):
             Prop.Hide()
             set FreeIndexes += array{Index}
@@ -111,7 +109,6 @@ With `IsValid[]` in the condition, an invalid prop runs none of the body and the
 
 #### Use it only after it is off the list
 ```verse
-# fragment
         if:
             Index := FreeIndexes[0]
             Prop := Props[Index]
@@ -129,7 +126,6 @@ A spawned task does not stop with its caller. That is why `Sleep` races against 
 
 #### Return the number even if the move failed
 ```verse
-# fragment
         # Return it even if it could not be brought out, unless it was destroyed
         if (Prop.IsValid[]):
             Prop.Hide()
@@ -151,7 +147,7 @@ The transform from `GetTransform` includes scale. Passing it whole would resize 
 ### Variations
 #### Always show one, even when none is free
 ```verse
-# fragment: when none is free, reuse the oldest. Keep a rotating index instead of FreeIndexes
+# When none is free, reuse the oldest. Keep a rotating index instead of FreeIndexes
     var NextIndex:int = 0
 
     OnPressed(Agent:agent):void =
@@ -169,7 +165,7 @@ The index rotates, so the oldest one moves over. Good for decorations such as ma
 
 #### Bring them out automatically
 ```verse
-# fragment: bring one out at a fixed interval. Add to the end of OnBegin
+# Bring one out at a fixed interval. Add to the end of OnBegin
         loop:
             Sleep(1.0)
             if (Index := FreeIndexes[0], Prop := Props[Index], Rest := FreeIndexes.RemoveElement[0]):

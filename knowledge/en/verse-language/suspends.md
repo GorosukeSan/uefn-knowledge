@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name()<suspends>:int
 Run(Callback()<suspends>:void)<suspends>:void
 ```

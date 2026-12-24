@@ -14,7 +14,7 @@
 
 ### 1. 先頭でIsActiveを確かめる
 ```verse
-# 断片（全体は 2 の完全な例）
+# 全体は 2 の完全な例
 save_data := class<final><persistable>:
     DataVersion:int = 1             # 既定値はリテラル（同 module の定数だと Linker cycle）
     Coins:int = 0

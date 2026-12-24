@@ -31,7 +31,6 @@ v43.00で、前に宣言した`<final>`で非`@editable`のフィールドを、
 `<final>`のフィールドは、`foo{X := 1}`のようなアーキタイプで上書きできず、既定値が必須です。そのため、宣言した時点で値が1つに決まります。逆に、非`<final>`は生成時に上書きでき、`@editable`はエディタの値が後から入り、スーパータイプのフィールドはサブクラスが上書きできます。この3つは、v43以降も初期化式から参照できません。
 
 ```verse
-# 断片
 grid := class:
     Columns<final>:int = 8
     Rows<final>:int = 4
@@ -131,7 +130,6 @@ MakeTicketは、座席番号が1未満だと生成そのものが失敗するコ
 同じクラスの別のコンストラクタへ委譲する場合は、先に書いたフィールドが残ります。委譲先が同じフィールドに書いても、先に書いた方が勝ちます。公式ドキュメントでは「委譲より前の初期化は無視される」とありますが、v43.00のセッションでは逆に、先に書いた値が残りました。
 
 ```verse
-# 断片
 probe_data := class:
     A:int = 0
     B:int = 0
@@ -149,7 +147,6 @@ MakeQ<constructor>(X:int) := probe_data:
 標準の複製コンストラクタでも使えます。v43のCloneCameraLens / CloneCameraBody / CloneCameraStateは、そのまま呼ぶと元と同じ値の複製になります。下のように委譲の前に焦点距離だけ85mmと書くと、そこだけ違う複製ができます。絞りなど他の値は元のままです。カメラ側の使い方は`../03_UI_Presentation`を参照してください。
 
 ```verse
-# 断片
 MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
     FocalLengthMillimeters := 85.0       # 委譲の前に書いたものが残る
     CloneCameraLens<constructor>(Src)

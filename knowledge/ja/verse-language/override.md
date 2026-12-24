@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 F<override>():int = 2
 X<override>:int = 2
 OnBegin<override>()<suspends>:void =

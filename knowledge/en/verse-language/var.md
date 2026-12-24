@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X := 5
 var N:int = 0
 ```

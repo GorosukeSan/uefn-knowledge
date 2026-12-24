@@ -82,7 +82,6 @@ This is a borrow-and-return shape: whoever changes a value keeps the original an
 ### Explanation
 #### Record the original speed in a struct
 ```verse
-# fragment
 speed_record := struct:
     Locomotion:fort_locomotion_component
     RunSpeed:float
@@ -93,14 +92,12 @@ Restoring a fixed number would wipe out speed changes made by other mechanics, s
 
 #### Key by body, not by person
 ```verse
-# fragment
     var Records:[entity]speed_record = map{}
 ```
 A player eliminated inside the area respawns as a different character entity with the default speed ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). Keyed by person, the old record would remain whenever the exit event did not come, and the next entry would be skipped as "already recorded". Keyed by body, a new body gets a new record.
 
 #### Never multiply twice, and record before changing
 ```verse
-# fragment
         if:
             Locomotion := Other.GetComponent[fort_locomotion_component]
             not Records[Other]
@@ -112,7 +109,6 @@ If the enter event arrived twice for one body, handling it again would overwrite
 
 #### Rebuild the map and sweep out missing bodies
 ```verse
-# fragment
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
             if (set Kept[Key] = Value) {}
 ```
@@ -138,7 +134,6 @@ Set `SpeedMultiplier` to 0.5 or similar. The code stays the same.
 `RunSpeed` applies to forward running. Backward and similar use `JogSpeed`, so record and change it the same way.
 
 ```verse
-# fragment
 Locomotion.SetJogSpeed(Locomotion.JogSpeed * SpeedMultiplier)
 ```
 
@@ -147,7 +142,6 @@ Locomotion.SetJogSpeed(Locomotion.JogSpeed * SpeedMultiplier)
 Where you can take a movement_modulator_device as `@editable`, call `ApplyMovementSpeed` on entry and `ClearMovementSpeed` on exit. Add `using { /Fortnite.com/Devices }` and an `@editable` field `Modulator:movement_modulator_device`.
 
 ```verse
-# fragment
 if (Agent := Other.GetComponent[possessable_component].Agent?):
     Boost := movement_modulator_speed{SpeedMultiplier := 1.5, Duration := 600.0}
     Modulator.ApplyMovementSpeed(Agent, Boost)

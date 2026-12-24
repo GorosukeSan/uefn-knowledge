@@ -5,7 +5,7 @@
 
 ## Syntax
 ```verse
-# fragment (as seen in a digest; you cannot write this)
+# As seen in a digest; you cannot write this
 @available {MinUploadedAtFNVersion := 4400}
 ```
 

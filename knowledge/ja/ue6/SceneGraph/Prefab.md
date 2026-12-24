@@ -14,7 +14,6 @@ Entity Prefab（`UEntityPrefab`）は、entityの木（コンポーネントと�
 ## Verseから生成する
 
 ```verse
-# 断片
 if (Root := Entity.GetSimulationEntity[]):
     Crate := my_crate{}
     Root.AddEntities(array{Crate})

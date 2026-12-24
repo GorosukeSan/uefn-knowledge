@@ -24,7 +24,7 @@
 - The delta Scale is **additive**: enter `end scale - start scale`. Use `linear_easing_function` for constant speed.
 
 ```verse
-# fragment: Film is the inward sphere mesh component, Wave a new entity, Owner an entity in the scene
+# Film is the inward sphere mesh component, Wave a new entity, Owner an entity in the scene
 Motion := keyframed_movement_component{Entity := Wave}
 Wave.AddComponents(array{Film, Motion})
 Wave.SetPresentableToPlayers(option{array{Viewer}})   # decide the audience before adding to the scene

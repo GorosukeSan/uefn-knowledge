@@ -14,7 +14,6 @@
 WBPにintのVerseフィールド（例: `PlayInTrigger`）を作り、View Bindingsの+Add Conditionで「More Than 0」→ Queue Play Animationにします。
 
 ```verse
-# 断片
 ShowCutIn(PlayerUI:player_ui)<suspends>:void =
     W := W_CutIn{}
     PlayerUI.AddWidget(W, player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None})
@@ -36,7 +35,7 @@ Conditionを`Equal 0`のような一致条件にすると、値が1, 2, 3…と�
 同じWidgetで繰り返し再生する場合は、値を1と2で交互に書いて、Conditionは「=1」「=2」のそれぞれで再生します（節6）。
 
 ```verse
-# 断片: 繰り返し再生。Flip は呼ぶ側が持つ `var Flip:int = 1`、W は表示中の WBP
+# 繰り返し再生。Flip は呼ぶ側が持つ `var Flip:int = 1`、W は表示中の WBP
 PlayAgain():void =
     set Flip = if (Flip = 1) then 2 else 1
     set W.PlayInTrigger = Flip

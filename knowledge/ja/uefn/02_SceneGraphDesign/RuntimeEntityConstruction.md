@@ -73,7 +73,6 @@ v44.00のリリースノートによると、プレイヤーキャラクター�
 ### 2. プレハブは`?concrete_subtype(entity)`の @editableで受ける
 
 ```verse
-# 断片
 @editable
 EffectPrefab:?concrete_subtype(entity) = false
 
@@ -120,7 +119,6 @@ v43のリリースノートには「テンプレートから作ったプレハ�
 ### 4. 親子にせず位置だけ追従させる（SetOrigin）
 
 ```verse
-# 断片
 Follower := entity{}
 Root.AddEntities(array{Follower})       # SimulationEntity 配下に追加
 Follower.SetOrigin(Target)              # Target はキャラクター entity や動く物（entity をそのまま origin にできる）

@@ -12,7 +12,6 @@ AIのコードが人のコードに混ざると、どこが未レビューか分
 ### 1. マーカーの書式
 
 ```verse
-# 断片
 # ===AI製 Begin（未検証: SHOP-GRANT-ITEM-v1）===
 GrantItem(Agent:agent):void =
     ...

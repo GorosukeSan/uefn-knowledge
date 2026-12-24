@@ -46,7 +46,6 @@ Stack in one direction from the foundations (Scene Graph search / activation sig
 
 ### 4. Standard class header comment
 ```verse
-# fragment
 # Role: advance to the Target node when the condition is met
 # Placement: attach to an entity in the editor (for runtime creation, write "created at runtime")
 # Parent: directly under the entity of node_component
@@ -57,7 +56,6 @@ Stack in one direction from the foundations (Scene Graph search / activation sig
 
 ### 5. Collect @editable descriptions in a tooltip Kit
 ```verse
-# fragment
 # <Tooltip>Kit/CountdownTooltip.verse
 CountdownCategory<public><localizes>:message = "Countdown"
 SecondsToolTip<public><localizes>:message = "Seconds to count after entering the node. 0 means ..."

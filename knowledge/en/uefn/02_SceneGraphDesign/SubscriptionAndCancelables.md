@@ -75,7 +75,6 @@ round_feature_component<public> := class<final_super>(component, round_subscribe
 
 ### 3. Per player: register together with a trigger for disposal (a Tracking function)
 ```verse
-# fragment
 # "Cancel when this suspends function returns"
 AddDisposableCancelable(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable):void =
     spawn{ DisposeLater(Agent, Tracking, C) }
@@ -127,7 +126,7 @@ match_feature_component<public> := class<final_super>(component, match_handler):
 
 ### 5. Give an interface an event with an initial value and a default implementation (mixin)
 ```verse
-# fragment (the same declaration is in the complete sample in step 1)
+# The same declaration is in the complete sample in step 1
 round_handler<public> := interface:
     RoundEndedEvent<public>:event() = event(){}
     OnRoundStarted<public>()<suspends>:void

@@ -48,7 +48,6 @@ MCP用の情報として、entityのクラスパス（`/EntityFramework/_Verse/V
 ### 5. クラスの頭に定型コメント
 
 ```verse
-# 断片
 # 役割: 条件を満たしたら Target のノードへ進む（Target が空なら流れを終える）
 # 置き方: エディターで entity に付ける
 # 親: node_component の entity の直下

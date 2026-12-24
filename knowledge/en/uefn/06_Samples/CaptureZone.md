@@ -120,7 +120,6 @@ The enter and exit events only remember who is there; every judgement starts fro
 ### Explanation
 #### Express "only one team" as a function that can fail
 ```verse
-# fragment
     GetSoleTeam()<transacts><decides>:team =
 ```
 The answer is either "this team" or "nobody", so instead of returning a `logic` and a team separately, the function is `<decides>` and fails. The caller writes `if (Team := GetSoleTeam[]):` and can never use a team by mistake when there is none.
@@ -131,7 +130,6 @@ In the last two lines, `Teams.Length = 1` is the condition and `Teams[0]` is the
 
 #### List the counting rules as for conditions
 ```verse
-# fragment
         for:
             Body : Occupants
             Agent := Body.GetComponent[possessable_component].Agent?
@@ -153,7 +151,6 @@ Whether something goes in the conditions or in an `if` inside `do:` is decided b
 
 #### Do not merge the owner check with the challenger check
 ```verse
-# fragment
         if (OwnerTeam? = Team):
             set Progress = 0.0
         else:
@@ -171,7 +168,6 @@ That is why `Character.GetEntity[] = Body` checks that the remembered body is th
 
 #### Remove from an array by rebuilding what stays
 ```verse
-# fragment
         set Occupants = for (Body : Occupants, Body <> Other):
             Body
 ```
@@ -181,7 +177,6 @@ A `for` is an expression that returns an array of the body values. Make the cond
 
 #### Add the seconds that passed, not the seconds waited
 ```verse
-# fragment
             Sleep(TickSeconds)
             Now := GetSimulationElapsedTime()
             Step(Now - LastTime)
@@ -195,11 +190,9 @@ The `loop` is written in `OnSimulate` rather than started with `spawn` so that i
 
 #### Expose only a listenable
 ```verse
-# fragment
     CapturedSignal:event(team) = event(team){}
 ```
 ```verse
-# fragment
     CapturedEvent<public>():listenable(team) =
         CapturedSignal
 ```
@@ -219,7 +212,7 @@ Progress stops while two or more teams are inside. A design based on the differe
 ### Variations
 #### Lose progress when leaving
 ```verse
-# fragment: replaces Step; progress slowly decays when the zone is empty or contested
+# Replaces Step; progress slowly decays when the zone is empty or contested
     Step(DeltaSeconds:float):void =
         # Drop bodies that left the scene, even without an exit event
         set Occupants = for (Body : Occupants, Body.IsInScene[]):
@@ -233,7 +226,7 @@ While nobody is capturing, progress goes back at the same speed.
 
 #### Decide the winner by holding time
 ```verse
-# fragment: add to the class and call it inside OnSimulate (points while holding the zone)
+# Add to the class and call it inside OnSimulate (points while holding the zone)
     var HoldSeconds:[team]float = map{}
 
     CountHold(DeltaSeconds:float):void =

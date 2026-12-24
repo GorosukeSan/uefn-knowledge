@@ -27,7 +27,7 @@
 ### 2. 波の半径は球の拡大率から読む。時間は渡さない
 
 ```verse
-# 断片: Film は内向きの球のメッシュ component、Wave は新しい entity、Owner はシーンにある entity
+# Film は内向きの球のメッシュ component、Wave は新しい entity、Owner はシーンにある entity
 Motion := keyframed_movement_component{Entity := Wave}
 Wave.AddComponents(array{Film, Motion})
 Wave.SetPresentableToPlayers(option{array{Viewer}})   # シーンに入れる前に、見せる相手を決める

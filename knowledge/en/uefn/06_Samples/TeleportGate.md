@@ -93,7 +93,6 @@ One gate only knows its entry and its destination; the return trip is the same t
 ### Explanation
 #### Let the listener carry which gate fired
 ```verse
-# fragment
 gate_listener := class:
     Owner:teleport_gate_component
     Gate:entity
@@ -103,7 +102,6 @@ The enter and exit events pass only the entity that moved, not the mesh that not
 
 #### Stop the bounce by "has left", not by time
 ```verse
-# fragment
         if (Arrived[Body] = Gate):
             return
 ```
@@ -113,7 +111,6 @@ The key is the character entity. Respawning gives a new one, so a player elimina
 
 #### Put the record and the move in one condition
 ```verse
-# fragment
         if (Character := Agent.GetFortCharacter[], set Arrived[Body] = Destination, Character.TeleportTo[Position, Goal.Rotation]) {}
 ```
 The record is written first so that the player already counts as "just arrived" at the moment of the move. But if the move fails, the record should not remain.
@@ -141,7 +138,6 @@ The map available here cannot delete a key, so `Forget` rebuilds it from the ent
 Call `Connect` once to send only from the first to the second.
 
 ```verse
-# fragment
 if (First := Gates[0], Second := Gates[1]):
     Connect(First, Second)
 ```
@@ -151,7 +147,6 @@ if (First := Gates[0], Second := Gates[1]):
 Pass the current view rotation instead of the exit's rotation, because `TeleportTo` applies its rotation to the view too.
 
 ```verse
-# fragment
 if:
     Character := Agent.GetFortCharacter[]
     Current := Character.GetGlobalViewTransform().Rotation
@@ -165,7 +160,6 @@ then {}
 Link each child to the next, and the last to the first.
 
 ```verse
-# fragment
 for (Index -> Gate : Gates):
     if (Next := Gates[Index + 1]):
         Connect(Gate, Next)

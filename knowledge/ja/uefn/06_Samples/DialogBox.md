@@ -141,7 +141,6 @@ dialog_box_device := class(creative_device):
 ## 解説
 ### 「開いていないなら開く」を1つの条件で行う
 ```verse
-# 断片
         if (Player := player[Agent], not Talking[Player]?, set Talking[Player] = true):
             spawn{Talk(Player)}
 ```
@@ -151,7 +150,6 @@ dialog_box_device := class(creative_device):
 
 ### ページめくりは、forの中で待つだけ
 ```verse
-# 断片
         for (Line : Lines):
             Body.SetText(Line.Text)
             NextButton.OnClick().Await()
@@ -160,7 +158,6 @@ dialog_box_device := class(creative_device):
 
 ### deferは、外側と内側の2段にする
 ```verse
-# 断片
         defer:
             Forget(Player)
         if (PlayerUI := GetPlayerUI[Player], Lines.Length > 0):
@@ -171,7 +168,6 @@ dialog_box_device := class(creative_device):
 
 ### 閉じる理由はraceに並べる
 ```verse
-# 断片
             WaitUntilLeft(Player)
             CloseEvent.Await()
 ```
@@ -183,7 +179,6 @@ dialog_box_device := class(creative_device):
 
 ### 退出は、本人の分が来るまで待ち直す
 ```verse
-# 断片
             Left := GetPlayspace().PlayerRemovedEvent().Await()
             if (Left = Player):
                 break
@@ -192,7 +187,6 @@ dialog_box_device := class(creative_device):
 
 ### 入力を奪う窓は、フォーカスまで面倒を見る
 ```verse
-# 断片
                 Sleep(0.0)
                 PlayerUI.SetFocus(NextButton)
 ```
@@ -208,7 +202,7 @@ dialog_box_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 読み終わったら何かしたい
 ```verse
-# 断片: class に FinishedSignal を足し、WaitForClose の race を差し替える
+# class に FinishedSignal を足し、WaitForClose の race を差し替える
     FinishedSignal:event(player) = event(player){}
 
         race:
@@ -224,7 +218,7 @@ dialog_box_device := class(creative_device):
 
 ### 押さなくても先へ進むようにしたい
 ```verse
-# 断片: ShowLines を差し替える。6 秒たつと次のページになる
+# ShowLines を差し替える。6 秒たつと次のページになる
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
             Body.SetText(Line.Text)

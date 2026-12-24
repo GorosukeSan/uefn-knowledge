@@ -70,7 +70,7 @@ One component centrally manages a shared state (state tags, team, sound, HUD), a
 
 ### 4. Check the current state before Await
 ```verse
-# fragment (IsAllReady and AgentsUpdatedEvent belong to the calling component)
+# IsAllReady and AgentsUpdatedEvent belong to the calling component
 AwaitReady()<suspends>:void =
     loop:
         if (IsAllReady[]) then break      # check first
@@ -80,7 +80,7 @@ A countdown is `race: CountDown() / loop{ AgentsUpdatedEvent.Await(); if (not Is
 
 ### 5. Centralize interruption paths with race plus defer
 ```verse
-# fragment (Setup, Cleanup and the Await functions belong to the calling component; call RunSession from spawn or a suspends context)
+# Setup, Cleanup and the Await functions belong to the calling component; call RunSession from spawn or a suspends context
 RunSession(P:player)<suspends>:void =
     Setup(P)
     defer:

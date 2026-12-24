@@ -151,7 +151,6 @@ door_alarm_component<public> := class<final_super>(component):
 ### 4. 非suspendsの入口ではSignalだけ、本処理は待機側
 
 ```verse
-# 断片
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Join := join_request_event[SceneEvent], not Busy?):
         JoinEvent.Signal(Join.Agent)
@@ -173,7 +172,6 @@ OnSimulate<override>()<suspends>:void =
 ### 6. interfaceにeventフィールドとデフォルト実装を持たせる（mixin）
 
 ```verse
-# 断片
 has_round_end := interface:
     RoundEndedEvent<public>:event() = event(){}
     OnRoundEnded<public>():void = RoundEndedEvent.Signal()
@@ -192,7 +190,6 @@ has_round_end := interface:
 UMG側のボタンの`event`には、`event(tuple())`（引数なし）と`event(tuple(int))`の2種類があります。後者は、`Signal(1)`・`Signal((19))`・`T:tuple(int)=(19)`・`array{19}`・`(19,)`のどれを渡しても、3509か構文エラーになります。括弧はただの括弧で、1要素のタプルは作れません。`Signal`できるのは、実際にボタンが押されたときの画面側だけです。
 
 ```verse
-# 断片
 SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 # 受け側: race: Widget.MenuButtonEvent.Await() / SimulatedMenuButtonEvent.Await() を同じ処理に流す
 ```

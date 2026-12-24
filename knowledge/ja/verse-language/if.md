@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 if (A > 0) then 1 else 0           # 1 行
 if (A > 0) { 1 } else { 0 }        # 波かっこ
 if (A > 0):                        # インデント

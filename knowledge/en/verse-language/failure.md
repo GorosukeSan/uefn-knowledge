@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(X:int)<computes><decides>:int = ...      # a failable function
 if (Y := F[X]):                            # called with square brackets
 ```

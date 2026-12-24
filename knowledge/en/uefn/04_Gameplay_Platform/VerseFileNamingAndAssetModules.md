@@ -23,7 +23,7 @@
 - Beware of same-named assets in other folders. Gather engineer-managed assets in one folder, and do not add more of these public entries.
 
 ```verse
-# fragment: the public-facing file directly under Content
+# The public-facing file directly under Content
 ExternalAssets<public> := module:
     Props<public> := module:
         Meshes<public> := module {}

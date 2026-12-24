@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(A:int, ?B:int = 2, ?C:int = 3):int = ...
 F(1, ?C := 10)
 ```

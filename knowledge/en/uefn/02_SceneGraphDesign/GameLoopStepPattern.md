@@ -25,7 +25,7 @@ To add or reorder a phase, add a child entity and change `Order`. Independent lo
 
 ### 2. Run the child entities with an Order one after another by linear search
 ```verse
-# fragment (step_base_component is our own base component that has `Order`)
+# step_base_component is our own base component that has `Order`
 FindNextStep(After:?int)<transacts>:?step_base_component =
     var Best:?step_base_component = false
     for:

@@ -72,7 +72,6 @@ my_component<public> := class<final_super>(component):
 入力アクションのように、MCPで設定できない配列はどうするかという話です。
 
 ```verse
-# 断片
 @editable
 InputActions:[]input_action = array{}
 

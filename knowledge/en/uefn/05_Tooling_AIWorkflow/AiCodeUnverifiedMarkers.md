@@ -13,7 +13,6 @@
 
 ### 1. Marker format
 ```verse
-# fragment
 # ===AI Begin (unverified: SHOP-GRANT-ITEM-v1)===
 GrantItem(Agent:agent):void =
     ...

@@ -88,14 +88,12 @@ switch_sequence_component<public> := class<final_super>(component):
 ## 解説
 ### 直接呼ばずに、親へ向かって知らせる
 ```verse
-# 断片
         Entity.SendUp(switch_pressed_event{Number := Number})
 ```
 `SendUp`は自分のentityから祖先へだけ届きます。スイッチは親のclassを知らなくてよく、親を差し替えても動きます。そのかわり、兄弟や別の枝には届かず、エラーも出ません。スイッチを親の下に置くことが、このコードの前提です（[SendUpの届く範囲](../02_SceneGraphDesign/SceneEventRouting.md)）。
 
 ### 自分の知らせだけを受け取って、そこで止める
 ```verse
-# 断片
     OnReceive<override>(SceneEvent:scene_event):logic =
         if (Pressed := switch_pressed_event[SceneEvent]):
             Press(Pressed.Number)
@@ -106,7 +104,6 @@ switch_sequence_component<public> := class<final_super>(component):
 
 ### 間違えた1番は、1番を押したことにする
 ```verse
-# 断片
             if (Number = Expected):
                 set Expected += 1
             else if (Number = 1):
@@ -120,7 +117,6 @@ switch_sequence_component<public> := class<final_super>(component):
 
 ### クリアの判定は、枝の外に1回だけ書く
 ```verse
-# 断片
             if (Expected > SwitchCount):
                 set Solved = true
                 OpenDoors()
@@ -131,7 +127,6 @@ switch_sequence_component<public> := class<final_super>(component):
 
 ### 進みは親に1つだけ持つ
 ```verse
-# 断片
     # 次に押してほしい番号
     var Expected:int = 1
     var Solved:logic = false
@@ -140,7 +135,6 @@ switch_sequence_component<public> := class<final_super>(component):
 
 ### 扉は「型で絞るfor」で開ける
 ```verse
-# 断片
         for (Child : Entity.GetEntities(), Door := Child.GetComponent[sequence_door_component]):
             Door.Open()
 ```
@@ -148,7 +142,6 @@ switch_sequence_component<public> := class<final_super>(component):
 
 ### 購読はoptionで持って、終わるときに外す
 ```verse
-# 断片
             set Subscription = option{Button.SucceededEvent.Subscribe(OnPressed)}
 ```
 `interactable_component`が無ければ購読しないので、持つ型は`?cancelable`です。`Subscribe`の戻り値を捨てると、componentが終わっても購読が残る場合があります（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
@@ -163,7 +156,6 @@ switch_sequence_component<public> := class<final_super>(component):
 ### スイッチの数を自動で数えたい
 
 ```verse
-# 断片
 OnBeginSimulation<override>():void =
     (super:)OnBeginSimulation()
     var Count:int = 0
@@ -177,7 +169,6 @@ OnBeginSimulation<override>():void =
 ### 時間内に押し切らせたい
 
 ```verse
-# 断片
 # 数字が変わらないまま時間が過ぎたら最初に戻す
 ResetSeconds:float = 5.0
 var Generation:int = 0

@@ -68,7 +68,6 @@ v42系までは、Collidable=false / Queryable=trueにした検知ゾーンで�
 箱の範囲は、箱のentityの`GetGlobalTransform()`を`FromTransform`でUE座標に直して、メッシュの大きさ×Scaleから出します。`/UnrealEngine.com/Temporary/SpatialMath`を使う書き方でも動きますが、Temporaryはv44.00で非推奨とされています。新しく書くなら`/Verse.org/SpatialMath`を使ってください（[CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)の1）。
 
 ```verse
-# 断片
 @editable
 HeightMargin<public>:float = 100.0
 
@@ -126,7 +125,6 @@ OverlapAllにしておけば、プレイヤーの移動やテレポートを止�
 もう1つは、`Entity.GetComponent[zone_detector_component]`で取る方法です。PlayerEnteredEvent / PlayerExitedEvent（`listenable(player)`。MakeProxyListenableでSignalを外から封じます）をAwaitかSubscribeします。`GetPlayersInside()` / `IsInside[Player]` / `InsideCount()` / `FindCharacterEntity[Player]` / `WaitUntilLeft(Player)`を呼んでも大丈夫です。
 
 ```verse
-# 断片
 zone_entered_event<public> := class(scene_event):
     Player<public>:player
     Character<public>:fort_character
@@ -144,7 +142,6 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 次に、**ラウンドでゲートします**。
 
 ```verse
-# 断片
 (Owner:entity).SubscribeRounds<public>(Body:type{_()<suspends>:void}):?cancelable =
     if (Manager := Owner.GetFortRoundManager[]):
         option{Manager.SubscribeRoundStarted(Body)}

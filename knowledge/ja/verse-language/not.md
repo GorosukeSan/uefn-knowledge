@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 not Flag?
 not A = B
 not Items[0]

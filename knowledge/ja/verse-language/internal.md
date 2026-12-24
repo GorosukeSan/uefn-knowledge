@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 X<internal>:int = 1
 token<public> := class<internal>:      # 型は見えるが、外では生成できない
 ```

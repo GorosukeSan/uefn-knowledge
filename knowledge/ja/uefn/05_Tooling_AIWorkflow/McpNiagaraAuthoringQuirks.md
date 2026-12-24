@@ -44,7 +44,7 @@ Niagaraのboolは、trueが**-1**です（`{"value": -1}`）。EditCondition付�
 そこで、エディタ内Pythonで`NiagaraComponent.reset_system()` → `advance_simulation_by_time(秒, 1/60)`と呼びます。これなら、ウィンドウの状態に関係なく、指定した年齢の状態を撮れます。
 
 ```python
-# 断片（`niagara_component` はレベル上の Niagara コンポーネント。呼んだあとに撮影する）
+# `niagara_component` はレベル上の Niagara コンポーネント。呼んだあとに撮影する
 def advance_to(niagara_component, seconds):
     niagara_component.reset_system()
     niagara_component.advance_simulation_by_time(seconds, 1.0 / 60.0)

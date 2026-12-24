@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 dir := enum:
     North
     South

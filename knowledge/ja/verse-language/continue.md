@@ -5,7 +5,6 @@
 
 ## 飛ばしたいときの書き方
 ```verse
-# 断片
 for (X : Values, X > 0):
     Use(X)
 ```

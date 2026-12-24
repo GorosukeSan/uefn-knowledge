@@ -77,7 +77,6 @@ Section numbers are not renumbered, to keep references from other pages valid (s
 | **2304** | You are using an experimental feature. The release notes (v44.00) say you cannot publish a project that uses it. However, in v43.00, using `timer` / `health_adjustment_modifier_stack` / `camera_lens` (all `@experimental`) did not give 2304 in BuildAll. Even with 0 warnings you may be using something experimental | In production code check `@experimental` in the digest and use a non-experimental alternative (see section 8 of [ApiBehaviorGotchas](ApiBehaviorGotchas.md)) |
 
 ```verse
-# fragment
 # Avoiding 2011: receive the failable expression outside the set
 if (Value := Scores[Index]):
     set Score = Value

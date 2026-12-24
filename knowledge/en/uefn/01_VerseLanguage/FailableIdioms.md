@@ -12,7 +12,6 @@
 
 ### 1. Failable expression → logic with `logic{}`
 ```verse
-# fragment
 Moved := logic{Character.TeleportTo[Pos, Rot]}
 Unchanged := logic{Previous = Current}
 if (not Unchanged?):
@@ -22,7 +21,6 @@ Do not write `if (expr) then true else false`. Test a logic with `X?` / `not X?`
 
 ### 2. Give a failable expression a default with `or`
 ```verse
-# fragment
 Minutes := Floor[Seconds / 60.0] or 0
 Rest := Mod[Total, 60] or 0
 Dep := Entity.GetComponent[dep_component] or Err("missing")
@@ -84,7 +82,6 @@ Hold a per-player cancelable as `[agent]cancelable`, Cancel it on leave, then re
 - Do not confuse `if (set M[K] = V) {}` (a write) with `if (M[K] = V) {}` (a comparison). If you forget `set`, the value is only compared and nothing is written.
 - For a map whose values are logic, write `M[K]?`. `if (M[K])` only checks that the key exists and succeeds even when the value is `false`.
 ```verse
-# fragment
 var Done:[agent]logic = map{}
 if (Done[Agent]?):      # only when the value is true
     Reward(Agent)
@@ -138,7 +135,7 @@ Snapshot := for (Bot : Bots, P := Bot.Avatar.GetPosition[]):
 
 ### 6. Notify only when it changed
 ```verse
-# fragment (CanGrab is a <decides> function defined elsewhere)
+# CanGrab is a <decides> function defined elsewhere
 grab_watcher := class:                       # a var cannot be placed directly in a module, so hold it in a class
     StateChangedEvent<public>:event(logic) = event(logic){}
     var LastState:?logic = false             # always send the first time
@@ -155,7 +152,7 @@ For JSON and similar, chain `Parse[S]` → `AsObject[]` → `Fields[Key]` → `A
 
 ### 8. A generic lookup extension
 ```verse
-# fragment (has_id is an interface with ID:string)
+# has_id is an interface with ID:string
 (Items:[]t where t:subtype(has_id)).FindByID<public>(ID:string)<decides><transacts>:t =
     Found := for (Item : Items, Item.ID = ID):
         Item

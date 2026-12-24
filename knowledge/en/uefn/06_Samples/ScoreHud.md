@@ -123,7 +123,6 @@ Points (`Scores`), labels (`Labels`) and outer widgets (`Roots`) are kept apart 
 ### Explanation
 #### Key the widgets by player
 ```verse
-# fragment
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
     var Roots:[player]canvas = map{}
@@ -134,7 +133,6 @@ If one `text_block` were shared, one player's score would show on every screen. 
 
 #### Merge the conditions that prevent a second HUD
 ```verse
-# fragment
         if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
 ```
 `OnPlayerAdded` is called both by the join event and by the loop over players already present. The join event has also been seen arriving twice for one player, so `not Roots[Player]` makes sure only one HUD is built however often it is called. As long as nothing waits between subscribing and looping, either order is safe ([joining and rounds](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
@@ -143,7 +141,6 @@ If one `text_block` were shared, one player's score would show on every screen. 
 
 #### Separate recording the score from showing it
 ```verse
-# fragment
         if (set Scores[Player] = Score) {}
         if (Label := Labels[Player]):
             Label.SetText(ScoreText(Score))
@@ -154,14 +151,12 @@ Do not merge the two. For a player with no label yet, the whole condition would 
 
 #### Build the message with a parameterized function
 ```verse
-# fragment
     ScoreText<localizes>(Score:int):message = "Score {Score}"
 ```
 `text_block` takes a `message`, not a `string`. To insert a number, make the whole sentence a `<localizes>` function with a parameter. Such a function cannot be called inside an `if` condition (V3512), so the sample calls it in the body ([localizes](../../verse-language/localizes.md)).
 
 #### Rebuild the maps from what stays
 ```verse
-# fragment
         for (Key -> Value : Scores, Key <> Player):
             if (set NewScores[Key] = Value) {}
 ```
@@ -169,7 +164,6 @@ The maps here have no key removal, so the entries to keep are copied into a new 
 
 #### Remove the widgets, then forget them
 ```verse
-# fragment
         for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(Root)
 ```
@@ -185,7 +179,7 @@ The maps are emptied afterwards. An old entry left in `Roots` would make a secon
 ### Variations
 #### Show a shared total
 ```verse
-# fragment: add to the class and call AddTotal(Amount) at the end of AddScore
+# Add to the class and call AddTotal(Amount) at the end of AddScore
     var Total:int = 0
 
     TotalText<localizes>(Score:int):message = "Total {Score}"
@@ -199,7 +193,7 @@ This shows the total instead of the player's own score. Joining also goes throug
 
 #### Signal when a goal score is reached
 ```verse
-# fragment: GoalScore goes with the other @editable fields; put the if at the end of AddScore
+# GoalScore goes with the other @editable fields; put the if at the end of AddScore
     @editable
     GoalScore:int = 100
 

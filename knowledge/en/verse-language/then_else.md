@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 if (C) then A else B
 
 if:

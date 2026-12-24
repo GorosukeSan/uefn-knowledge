@@ -33,7 +33,6 @@ RunRoundは、点滅を始めてから10秒待って「round over」を出す関
 
 ## 書き方
 ```verse
-# 断片
 branch:
     Blink()            # <suspends> の呼び出し。複数の文も書ける
 ```

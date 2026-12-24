@@ -82,7 +82,6 @@ leaderboard_device := class(creative_device):
 ## 解説
 ### 点は押した瞬間の値を読んで足す
 ```verse
-# 断片
             Current := Scores[Player] or 0
             if (set Scores[Player] = Current + 1):
                 ShowBoard()
@@ -91,7 +90,6 @@ leaderboard_device := class(creative_device):
 
 ### 並べ替えの前に、structの配列へ移す
 ```verse
-# 断片
         Entries := for (Key -> Value : Scores):
             score_entry{Who := Key, Score := Value}
 ```
@@ -101,7 +99,6 @@ leaderboard_device := class(creative_device):
 
 ### 比較は「左が前」で成功する関数にする
 ```verse
-# 断片
     IsHigher(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score > Right.Score
 ```
@@ -111,7 +108,6 @@ leaderboard_device := class(creative_device):
 
 ### 上位の絞り込みはforの条件でする
 ```verse
-# 断片
         Lines := for (Index -> Entry : Ranking(), Index < RankLimit):
             LineText(Index + 1, Entry.Who, Entry.Score)
 ```
@@ -133,7 +129,7 @@ leaderboard_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 小さい順にしたい
 ```verse
-# 断片: タイムのように小さいほど上にする
+# タイムのように小さいほど上にする
     IsFaster(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score < Right.Score
 ```
@@ -141,7 +137,7 @@ leaderboard_device := class(creative_device):
 
 ### 同点の並びを決めたい
 ```verse
-# 断片: 同点は「倒された数が少ない人」を上にする。score_entry に Deaths:int を足す
+# 同点は「倒された数が少ない人」を上にする。score_entry に Deaths:int を足す
     IsAhead(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score > Right.Score or (Left.Score = Right.Score and Left.Deaths < Right.Deaths)
 ```
@@ -149,7 +145,7 @@ leaderboard_device := class(creative_device):
 
 ### 同点は同じ順位にしたい
 ```verse
-# 断片: 同点に同じ順位を付ける。自分より点が高い人数 + 1 が順位
+# 同点に同じ順位を付ける。自分より点が高い人数 + 1 が順位
     RankOf(Entry:score_entry, Entries:[]score_entry)<computes>:int =
         Higher := for (Other : Entries, Other.Score > Entry.Score):
             Other

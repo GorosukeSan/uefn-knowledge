@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Best:float = Inf
 Worst:float = -Inf
 ```

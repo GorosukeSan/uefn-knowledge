@@ -86,7 +86,6 @@ v42のProgression API（`progress_quest_objective`、`JoinQuest`）を使うコ�
 | **2304** | 実験的（experimental）機能を使っています。リリースノート（v44.00）では、使うとプロジェクトを公開できないとされています | 本番のコードではdigestで`@experimental`を確かめて、そうでない代替を使います（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)の8） |
 
 ```verse
-# 断片
 # 2011 を避ける: 失敗しうる式を set の外で受ける
 if (Value := Scores[Index]):
     set Score = Value

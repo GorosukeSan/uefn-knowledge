@@ -34,7 +34,6 @@ Countは、渡した型に当てはまるメッセージの数を返す関数で
 
 ## 書き方
 ```verse
-# 断片
 key := class<abstract><castable>:
 F(Kind:castable_subtype(key), Value:key)<computes><decides>:key =
     Kind[Value]

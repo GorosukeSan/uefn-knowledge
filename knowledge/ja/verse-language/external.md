@@ -5,7 +5,7 @@
 
 ## digestに出てくる形
 ```verse
-# 断片（digest に出てくる形。自分のコードには書かない）
+# digest に出てくる形。自分のコードには書かない
 名前<native><public>(引数):戻り値 = external {}
 var 名前<native><public>:型 = external {}
 ```

@@ -51,7 +51,7 @@ OFPA（外部アクタ）では、レベル本体のパッケージがdirtyに�
 そんなときは、エディタ内Pythonで下のコードを実行すれば保存できて、レベル本体もdirtyになりません。`PythonScriptingTools.execute_python`を使い、引数は`script: {"language": "Python", "content": …}`の形です。
 
   ```python
-  # 断片（`entity_paths` は保存したい entity のパスの配列）
+  # `entity_paths` は保存したい entity のパスの配列
   import unreal
   pkgs = [unreal.find_object(None, path).get_outermost() for path in entity_paths]   # path は /Proj/Map.Map:PersistentLevel.LevelEntity.LevelEntity.<entity 名>
   unreal.EditorLoadingAndSavingUtils.save_packages([p for p in pkgs if p.get_name() != "/Proj/Map"], False)

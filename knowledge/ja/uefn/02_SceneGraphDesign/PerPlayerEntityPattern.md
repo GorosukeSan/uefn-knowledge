@@ -37,7 +37,7 @@ attachmentの派生は、1つのentityに1つまでです。同じ親の下に�
 ### 方式B: プレイヤーごとのコントローラーオブジェクト
 
 ```verse
-# 断片（player_state は自作の enum）
+# player_state は自作の enum
 player_controller<public> := class:
     Player<public>:player
     var State<public>:player_state = player_state.Idle
@@ -123,7 +123,7 @@ player_session_component<public> := class<final_super>(component):
 方式Aの抽象基底を継承する代わりに、`player_view_set`のような部品を**フィールド**で持つ形です。viewを作る関数値（コールバック）を渡してあげます。これが`CreateView`に当たります。
 
 ```verse
-# 断片（player_view_set・hud_view_component は自作の部品）
+# player_view_set・hud_view_component は自作の部品
 hud_component<public> := class<final_super>(component):
     var Views<private>:player_view_set = player_view_set{}    # slot ごとの view entity と後片付けを持つ部品
     OnSimulate<override>()<suspends>:void =

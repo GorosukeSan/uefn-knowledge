@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X<private>:int = 1
 var<private> Y:int = 1
 ```

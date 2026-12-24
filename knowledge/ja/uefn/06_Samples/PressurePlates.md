@@ -125,7 +125,6 @@ plate_gate_component<public> := class<final_super>(component):
 ## 解説
 ### 体を鍵にして、後で使う物を一緒に持つ
 ```verse
-# 断片
 plate_rider := struct:
     Player:player
     Character:fort_character
@@ -137,7 +136,6 @@ plate_rider := struct:
 
 ### そろわなければ、何もしないで終わる
 ```verse
-# 断片
         if:
             not Riders[Other]
             Agent := Other.GetComponent[possessable_component].Agent?
@@ -151,7 +149,6 @@ plate_rider := struct:
 
 ### 出ていく道を3つ用意する
 ```verse
-# 断片
     OnPlayerRemoved(Gone:player):void =
         for (Key->Rider : Riders, Rider.Player = Gone):
             Remove(Key)
@@ -162,7 +159,6 @@ plate_rider := struct:
 
 ### mapから外すときは、残す物を入れ直す
 ```verse
-# 断片
         var Kept:[entity]plate_rider = map{}
         for (Key->Rider : Riders, Key <> Gone):
             if (set Kept[Key] = Rider) {}
@@ -172,7 +168,6 @@ plate_rider := struct:
 
 ### 数えるときは、条件で絞らずに本体で分ける
 ```verse
-# 断片
         for (Child : Entity.GetEntities(), Plate := Child.GetComponent[pressure_plate_component]):
             set Plates += 1
             if (Plate.IsPressed[]):
@@ -184,14 +179,12 @@ plate_rider := struct:
 
 ### 0枚のときは開かない
 ```verse
-# 断片
         if (Plates > 0, Pressed = Plates):
 ```
 プレートが1枚も見つからないと、`Pressed = Plates`は0と0で成り立ちます。置き方を間違えたときに扉が開いてしまわないように、`Plates > 0`を同じ条件に並べています。
 
 ### 押されているかは、失敗で返す
 ```verse
-# 断片
     IsPressed<public>()<decides><reads>:void =
         Riders.Length > 0
 ```
@@ -207,7 +200,6 @@ plate_rider := struct:
 ### 離れたら閉じたい
 
 ```verse
-# 断片
 if (Plates > 0):
     Open := if (Pressed = Plates) then true else false
     for (Child : Entity.GetEntities(), Door := Child.GetComponent[plate_door_component]):
@@ -219,7 +211,6 @@ if (Plates > 0):
 ### 全部でなく、何枚か押されればよい
 
 ```verse
-# 断片
 @editable
 Required<public>:int = 2
 

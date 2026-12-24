@@ -67,7 +67,6 @@ trigger_watch_component<public> := class<final_super>(component):
 Sweep a `collision_point` instead of a line.
 
 ```verse
-# fragment
 FindGroundBelow(E:entity, MaxDistance:float)<transacts>:?vector3 =
     for (Hit : E.FindSweepHits(vector3{Up := -MaxDistance}, E.GetGlobalTransform(), collision_point{})):
         if (Hit.TargetComponent.Entity <> E):

@@ -84,7 +84,6 @@ coin_shop_device := class(creative_device):
 ## 解説
 ### 確認と支払いを、1つの失敗する関数にする
 ```verse
-# 断片
     TrySpend(Agent:agent, Cost:int)<decides><transacts>:void =
         Current := GetCoins(Agent)
         Current >= Cost
@@ -96,7 +95,6 @@ coin_shop_device := class(creative_device):
 
 ### 渡す処理は条件ではなく本体に置く
 ```verse
-# 断片
         if (TrySpend[Agent, Price]):
             Granter.GrantItem(Agent)
             BoughtMessage.Show(Agent)
@@ -107,7 +105,6 @@ coin_shop_device := class(creative_device):
 
 ### 残高が無い人は0として扱う
 ```verse
-# 断片
     GetCoins(Agent:agent)<transacts>:int =
         Coins[Agent] or 0
 ```
@@ -115,7 +112,6 @@ coin_shop_device := class(creative_device):
 
 ### 人の確認と書き込みは分けて書く
 ```verse
-# 断片
         if (Agent := MaybeAgent?):
             if (set Coins[Agent] = GetCoins(Agent) + CoinsPerEarn) {}
 ```
@@ -123,7 +119,6 @@ coin_shop_device := class(creative_device):
 
 ### Sleep(Inf)は、解除を遅らせるためにある
 ```verse
-# 断片
         defer:
             EarnSubscription.Cancel()
             BuySubscription.Cancel()
@@ -147,7 +142,6 @@ coin_shop_device := class(creative_device):
 ボタン・値段・granterの組を1つの`class<concrete>`にして、配列で持ちます。
 
 ```verse
-# 断片
 shop_item := class<concrete>:
     @editable
     BuyButton:button_device = button_device{}
@@ -169,7 +163,6 @@ Sell(Buyer:agent, Item:shop_item):void =
 ```
 
 ```verse
-# 断片
 # 押された商品を覚えておく。商品ごとに 1 つ作る
 shop_listener := class:
     Owner:coin_shop_device
@@ -193,7 +186,7 @@ for (Subscription : ItemSubscriptions):
 買った人を`var Bought:[agent]logic`に覚えて、「まだ買っていない・払える・記録できた」を1つの条件に並べます。
 
 ```verse
-# 断片（OnBuy の条件を差し替える）
+# OnBuy の条件を差し替える
 if (not Bought[Agent]?, TrySpend[Agent, Price], set Bought[Agent] = true):
 ```
 

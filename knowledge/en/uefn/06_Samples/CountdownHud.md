@@ -136,14 +136,12 @@ Time is a single end point, while the screen is per player. Whenever someone joi
 ### Explanation
 #### Measure against the end time instead of subtracting
 ```verse
-# fragment
             Remaining := Max(0.0, EndTime - GetSimulationElapsedTime())
 ```
 `Sleep` returns on an update after the given time, so subtracting `TickSeconds` on each return would accumulate delay. With the end time fixed up front, an uneven interval does not stretch the limit. `Max` keeps an overshoot from showing as a negative number.
 
 #### Round up, and keep "did it change" as a value
 ```verse
-# fragment
             if (Seconds := Ceil[Remaining]):
                 Changed := logic{Seconds <> ShownSeconds}
                 set ShownSeconds = Seconds
@@ -154,7 +152,6 @@ Time is a single end point, while the screen is per player. Whenever someone joi
 
 #### Nest "create" and "rewrite"
 ```verse
-# fragment
                 if (Label := Labels[Player]):
                     if (Changed?):
                         Show(Label, Seconds)
@@ -167,7 +164,6 @@ With this shape a late joiner gets a label on the next check even if the second 
 
 #### Use two messages for the leading zero
 ```verse
-# fragment
         if (Minutes := Quotient[Total, 60], Seconds := Mod[Total, 60]):
             if (Seconds < 10):
                 Label.SetText(PaddedClockText(Minutes, Seconds))
@@ -178,7 +174,6 @@ Below ten seconds a second `message` with a zero is used. Keeping one message pe
 
 #### Announce time-up once, as a listenable
 ```verse
-# fragment
     FinishedEvent<public>():listenable(tuple()) =
         FinishedSignal
 ```
@@ -188,7 +183,6 @@ A `Signal` is not stored, so waiters must start waiting before time runs out ([e
 
 #### Clean up the screen when the component ends
 ```verse
-# fragment
         for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(Root)
 ```
@@ -203,7 +197,7 @@ The loop in `OnSimulate` stops with the component, but added widgets and subscri
 ### Variations
 #### Allow adding time
 ```verse
-# fragment: make EndTime a class variable and set it at the start of OnSimulate
+# Make EndTime a class variable and set it at the start of OnSimulate
     var EndTime:float = 0.0
 
     AddSeconds<public>(Seconds:float):void =
@@ -213,7 +207,7 @@ Change `EndTime :=` in `OnSimulate` to `set EndTime =`. Useful for things like "
 
 #### Make it bigger near the end
 ```verse
-# fragment: replace the color if in Show
+# Replace the color if in Show
         if (Total <= WarningSeconds):
             Label.SetTextColor(NamedColors.Red)
             Label.SetTextSize(80.0)

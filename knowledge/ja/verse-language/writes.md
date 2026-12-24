@@ -22,7 +22,6 @@ Putのように3つ並べれば書けますが、普通の書き込みなら`<tr
 
 ## 書き方
 ```verse
-# 断片
 Name()<writes>:void
 Name2()<reads><writes><allocates>:void
 ```

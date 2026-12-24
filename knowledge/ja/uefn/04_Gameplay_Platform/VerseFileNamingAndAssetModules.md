@@ -12,7 +12,7 @@
 ## 2. アセットは移動せずに公開する
 
 ```verse
-# 断片: Content 直下の公開用ファイル
+# Content 直下の公開用ファイル
 ExternalAssets<public> := module:
     Props<public> := module:
         Meshes<public> := module {}

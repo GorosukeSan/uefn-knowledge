@@ -90,7 +90,6 @@ The events change the alive count and `RunWave` does the waiting. `RunWave` only
 ### Explanation
 #### Count what appeared, not what you asked for
 ```verse
-# fragment
         set Subscriptions = array:
             Spawner.SpawnedEvent.Subscribe(OnSpawned)
             Spawner.EliminatedEvent.Subscribe(OnEliminated)
@@ -102,7 +101,6 @@ Subscribe before `Enable`. Subscribing afterwards risks missing whatever appeare
 
 #### Make one wave a function that can wait
 ```verse
-# fragment
         for (WaveIndex -> Size : WaveSizes):
             RunWave(WaveIndex + 1, Size)
 ```
@@ -112,7 +110,6 @@ Inside `RunWave`, `for (Index := 1..Size)` includes both ends, so it runs exactl
 
 #### Check the state for "all eliminated" instead of awaiting an event
 ```verse
-# fragment
         loop:
             if (AliveCount <= 0):
                 break
@@ -124,7 +121,6 @@ The comparison is `<= 0` rather than `= 0` so that an unexpected extra eliminati
 
 #### Do not mistake the zero right after spawning for a cleared wave
 ```verse
-# fragment
         Sleep(SettleSeconds)
 ```
 Right after `Spawn` the NPC may not have appeared yet, so the count can still be 0. Starting to watch at once would move on before anything showed up. Even with `SpawnIntervalSeconds` between spawns, the last one needs a grace period, so wait a little before checking.
@@ -145,7 +141,7 @@ They neither wait nor start the next wave; they change the number by one and fin
 ### Variations
 #### Move on after a time limit
 ```verse
-# fragment: replaces RunWave; moves on when time runs out
+# Replaces RunWave; moves on when time runs out
     @editable
     WaveLimitSeconds:float = 90.0
 
@@ -167,7 +163,7 @@ They neither wait nor start the next wave; they change the number by one and fin
 
 #### Endless waves
 ```verse
-# fragment: replaces the for loop and ClearTrigger in OnBegin; repeats forever, growing each time
+# Replaces the for loop and ClearTrigger in OnBegin; repeats forever, growing each time
     OnBegin<override>()<suspends>:void =
         # Clear what a previous run may have left
         set AliveCount = 0

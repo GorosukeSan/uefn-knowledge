@@ -39,10 +39,10 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
 |---|---|---|---|
 | Game view | Scene capture (off-screen capture) | What players see | Editor-only displays (such as a spawner's humanoid hologram) are not captured |
 | Editor view | Viewport capture (`CaptureEditorViewport`) | Editor-only displays are captured too | FOV fixed at 90 degrees. Resolution is capped at the viewport's vertical pixel count (for example 912px). To capture larger, enlarge the viewport |
-- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UefnPythonBasics](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (2 on v43.00). This makes the 4 images match in brightness. In the fragment below, replace `read_cvar` and `write_cvar` with your own functions that read and write a console variable.
+- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UefnPythonBasics](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (2 on v43.00). This makes the 4 images match in brightness. In the code below, replace `read_cvar` and `write_cvar` with your own functions that read and write a console variable.
 
 ```python
-# Fragment (`read_cvar` / `write_cvar` are your own functions that read and write a console variable)
+# `read_cvar` / `write_cvar` are your own functions that read and write a console variable
 original = read_cvar("r.EyeAdaptationQuality")   # note the original value before capturing (it was 2 when checked)
 write_cvar("r.EyeAdaptationQuality", 0)          # 0 only while capturing
 try:

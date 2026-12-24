@@ -102,7 +102,6 @@ dialog_component<public> := class<final_super>(component):
 
 #### 時間切れを付ける場合
 ```verse
-# 断片
 Cleared := race:
     block:
         RunSteps()
@@ -151,7 +150,6 @@ spawnして、その中で本体とEndEventをraceします。派生側は本体
 
 ### 4. syncで両方終わるまで待つ
 ```verse
-# 断片
 OnSimulate<override>()<suspends>:void =
     sync:
         (super:)OnSimulate()       # 基底のループ

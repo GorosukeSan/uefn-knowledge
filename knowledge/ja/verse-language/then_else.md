@@ -27,7 +27,6 @@ Grade(Score:int)<computes>:string =
 
 ## 書き方
 ```verse
-# 断片
 if (C) then A else B
 
 if:

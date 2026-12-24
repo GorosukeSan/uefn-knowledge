@@ -7,7 +7,6 @@
 The digest form (not writable by users) and the user-side override.
 
 ```verse
-# fragment
 OnBegin<native_callable><public>()<suspends>:void = external {}
 
 OnBegin<override>()<suspends>:void =

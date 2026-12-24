@@ -138,7 +138,7 @@ player_round_component<public> := class<final_super>(component):
 - According to the digest, `fort_round_manager.RoundNumber` is 0 before the first round and increases by 1 at round start (already updated when the `SubscribeRoundStarted` callback runs). It keeps its value between rounds and returns to 0 at game end.
 
 ```verse
-# fragment: using /Fortnite.com/Game, /Verse.org/SceneGraph and so on
+# Using /Fortnite.com/Game, /Verse.org/SceneGraph and so on
 GetRoundNumber(Owner:entity)<transacts><decides>:int =
     Owner.GetSimulationEntity[].GetFortRoundManager[].RoundNumber
 ```

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F<override>():int = 2
 X<override>:int = 2
 OnBegin<override>()<suspends>:void =

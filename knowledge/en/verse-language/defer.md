@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 defer { set Busy = false }
 defer:
     set Busy = false

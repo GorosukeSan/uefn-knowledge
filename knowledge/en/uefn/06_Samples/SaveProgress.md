@@ -88,7 +88,6 @@ Limiting access to two entry points means the rules "never key on a departed pla
 ### Explanation
 #### Put saved values in a module-level weak_map
 ```verse
-# fragment
 var ProgressMap:weak_map(player, progress_data) = map{}
 ```
 Ordinary variables and maps in a component disappear when the session ends. A `weak_map(player, ...)` is treated as save data, and its value type must be `<persistable>`. It cannot be counted or enumerated, so it suits "read my own record" ([weak_map](../../verse-language/weak_map.md)).
@@ -97,7 +96,6 @@ The saved type is a class rather than an `int` so fields can be added later ([Pe
 
 #### Check IsActive first in every read and write
 ```verse
-# fragment
     Player.IsActive[]
     if (Data := ProgressMap[Player]):
         Data.BestStage
@@ -110,7 +108,6 @@ No record is not a failure; it returns 0. Failure is reserved for "you must not 
 
 #### Make "only if further" a condition line
 ```verse
-# fragment
     Player.IsActive[]
     Stage > LoadBestStage[Player]
     set ProgressMap[Player] = progress_data{BestStage := Stage}
@@ -119,7 +116,6 @@ In a `<decides>` function each line can act as a condition. When the comparison 
 
 #### Use a successful save as the condition for showing
 ```verse
-# fragment
         if (Player := player[Agent], SaveBestStage[Player, Stage]):
             MessageDevice.Show(Agent, BestText(Stage))
 ```
@@ -138,7 +134,7 @@ The payload is `?agent` because a trigger can fire without a person, and `MaybeA
 ### Variations
 #### Save more values
 ```verse
-# fragment: adding a field. Give new fields a default, and copy every value when writing
+# Adding a field. Give new fields a default, and copy every value when writing
 progress_data := class<final><persistable>:
     BestStage:int = 0
     ClearCount:int = 0

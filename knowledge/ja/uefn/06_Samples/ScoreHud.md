@@ -119,7 +119,6 @@ score_hud_device := class(creative_device):
 ## 解説
 ### 画面の部品は、人をキーにして持つ
 ```verse
-# 断片
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
     var Roots:[player]canvas = map{}
@@ -130,7 +129,6 @@ score_hud_device := class(creative_device):
 
 ### 2重に作らない条件は、1つにまとめる
 ```verse
-# 断片
         if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
 ```
 `OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Roots[Player]`で受け止めます。購読と`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
@@ -139,7 +137,6 @@ score_hud_device := class(creative_device):
 
 ### 点の記録と表示は、条件を分ける
 ```verse
-# 断片
         if (set Scores[Player] = Score) {}
         if (Label := Labels[Player]):
             Label.SetText(ScoreText(Score))
@@ -150,14 +147,12 @@ mapへの書き込みは失敗しうる式なので、`if`などの失敗コン�
 
 ### messageは引数付きの関数で作る
 ```verse
-# 断片
     ScoreText<localizes>(Score:int):message = "得点 {Score}"
 ```
 `text_block`が受け取るのは`string`ではなく`message`です。数字を差し込むときは、文を丸ごと引数付きの`<localizes>`にします。この形の関数は`if`の条件の中では呼べない（V3512）ので、サンプルでは本体で呼んでいます（[localizes](../../verse-language/localizes.md)）。
 
 ### 退出した人の分は、残す物で作り直す
 ```verse
-# 断片
         for (Key -> Value : Scores, Key <> Player):
             if (set NewScores[Key] = Value) {}
 ```
@@ -165,7 +160,6 @@ mapへの書き込みは失敗しうる式なので、`if`などの失敗コン�
 
 ### 終了時は、部品を外してから印も消す
 ```verse
-# 断片
         for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(Root)
 ```
@@ -181,7 +175,7 @@ mapへの書き込みは失敗しうる式なので、`if`などの失敗コン�
 ## 「こうしたい」のとき
 ### 全員の合計も出したい
 ```verse
-# 断片: class に足し、AddScore の最後で AddTotal(Amount) を呼ぶ
+# class に足し、AddScore の最後で AddTotal(Amount) を呼ぶ
     var Total:int = 0
 
     TotalText<localizes>(Score:int):message = "全員 {Score}"
@@ -195,7 +189,7 @@ mapへの書き込みは失敗しうる式なので、`if`などの失敗コン�
 
 ### 目標の点に届いたら知らせたい
 ```verse
-# 断片: GoalScore は @editable の並びに足す。if は AddScore の最後に置く
+# GoalScore は @editable の並びに足す。if は AddScore の最後に置く
     @editable
     GoalScore:int = 100
 

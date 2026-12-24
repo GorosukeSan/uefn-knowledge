@@ -30,7 +30,7 @@
 ### 4. 重なったentityからプレイヤーを取り出す共通関数を1つ持つ
 
 ```verse
-# 断片: 拡張メソッドの例。重なった entity からプレイヤーを取り出す
+# 拡張メソッドの例。重なった entity からプレイヤーを取り出す
 (Other:entity).GetPlayerAgent()<decides><transacts>:player =
     Character := first:
         Component : Other.GetComponents()

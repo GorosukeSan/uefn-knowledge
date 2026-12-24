@@ -187,7 +187,7 @@ A `timeline` class for handling time-ordered elements. Assume it cannot be used 
 - It does not advance on its own. Call `Update` from your own loop or tick, passing `timeline_update_range{PreviousTime, CurrentTime}`.
 - A point is a `timeline_element_point` (`Time` is required, 3600 if not initialized; override `Update()`), a span is a `timeline_element_span` (override `Begin` / `Update(Range)` / `End(Reason)`).
 ```verse
-# fragment (a shortened form of code that passed a v44.10 build)
+# A shortened form of code that passed a v44.10 build
 my_point := class(timeline_element_point):
     Update<override>():?timeline_update_interrupt =
         Print("point")

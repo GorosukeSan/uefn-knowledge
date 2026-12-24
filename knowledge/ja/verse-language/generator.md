@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 F(Source:generator(entity)):void
 ```
 

@@ -132,14 +132,12 @@ countdown_hud_component<public> := class<final_super>(component):
 ## 解説
 ### 残りは毎回引かず、終わる時刻との差で出す
 ```verse
-# 断片
             Remaining := Max(0.0, EndTime - GetSimulationElapsedTime())
 ```
 `Sleep`は指定の時間が過ぎた後の更新で戻るので、戻るたびに`TickSeconds`を引くと、遅れがたまります。終わる時刻を最初に固定すれば、確認の間隔が揺れても制限時間は伸びません。`Max`は、行き過ぎた分が負の表示にならないようにするためです。
 
 ### 切り上げて、秒が変わったかを値にする
 ```verse
-# 断片
             if (Seconds := Ceil[Remaining]):
                 Changed := logic{Seconds <> ShownSeconds}
                 set ShownSeconds = Seconds
@@ -150,7 +148,6 @@ countdown_hud_component<public> := class<final_super>(component):
 
 ### 「作る」と「書き換える」はネストにする
 ```verse
-# 断片
                 if (Label := Labels[Player]):
                     if (Changed?):
                         Show(Label, Seconds)
@@ -163,7 +160,6 @@ countdown_hud_component<public> := class<final_super>(component):
 
 ### 秒の0埋めは、messageを2つ用意する
 ```verse
-# 断片
         if (Minutes := Quotient[Total, 60], Seconds := Mod[Total, 60]):
             if (Seconds < 10):
                 Label.SetText(PaddedClockText(Minutes, Seconds))
@@ -174,7 +170,6 @@ countdown_hud_component<public> := class<final_super>(component):
 
 ### 時間切れは、listenableで1回だけ知らせる
 ```verse
-# 断片
     FinishedEvent<public>():listenable(tuple()) =
         FinishedSignal
 ```
@@ -184,7 +179,6 @@ countdown_hud_component<public> := class<final_super>(component):
 
 ### 画面の片付けは、componentの終了で行う
 ```verse
-# 断片
         for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(Root)
 ```
@@ -199,7 +193,7 @@ countdown_hud_component<public> := class<final_super>(component):
 ## 「こうしたい」のとき
 ### 時間を足せるようにしたい
 ```verse
-# 断片: EndTime を class の変数にして、OnSimulate の最初で set する
+# EndTime を class の変数にして、OnSimulate の最初で set する
     var EndTime:float = 0.0
 
     AddSeconds<public>(Seconds:float):void =
@@ -209,7 +203,7 @@ countdown_hud_component<public> := class<final_super>(component):
 
 ### 残りわずかのときは大きくしたい
 ```verse
-# 断片: Show の色を変えている if を差し替える
+# Show の色を変えている if を差し替える
         if (Total <= WarningSeconds):
             Label.SetTextColor(NamedColors.Red)
             Label.SetTextSize(80.0)

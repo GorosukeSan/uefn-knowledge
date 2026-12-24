@@ -42,7 +42,7 @@ Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get
 - 変えるときは、コピーを直して`set_editor_property("名前", 新しい値)`で書き戻します。
 
   ```python
-  # 断片（`comp` は取得済みのコンポーネント）
+  # `comp` は取得済みのコンポーネント
   loc = comp.get_editor_property("relative_location").copy()
   loc.x += 100
   with unreal.ScopedEditorTransaction("Move"):

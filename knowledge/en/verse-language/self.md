@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Get():c = Self
 Run():void = Register(Self)
 ```

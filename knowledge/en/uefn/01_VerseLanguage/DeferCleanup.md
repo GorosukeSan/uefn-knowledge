@@ -84,7 +84,6 @@ Right after `set Running = true`, write `defer: set Running = false`. Notificati
 ### 4. defer as specified by the official docs
 - defer runs when the **nearest scope** (an if branch, each iteration of for / loop, a block, each branch of race / spawn) exits, not the function. If there are several, they run **starting from the last written** (LIFO).
 ```verse
-# fragment
 Run()<suspends>:void =
     defer:
         Print("runs second")
@@ -107,7 +106,6 @@ Run()<suspends>:void =
 - Inside a defer you cannot write suspends calls (such as Sleep; 3512), failable expressions, `return` or break, and an empty defer is an error. `<transacts>` work and `spawn` are allowed, so do asynchronous cleanup by spawning from inside the defer.
 - Do not rely on defer for cleanup when processing is aborted by a runtime error (such as overflow).
 ```verse
-# fragment
 RunRound()<suspends>:void =
     defer:
         spawn{ FadeOutAndReset() }   # do not wait inside a defer

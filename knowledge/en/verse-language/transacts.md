@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name()<transacts>:int
 c := class<transacts>:
 ```

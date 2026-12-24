@@ -21,7 +21,7 @@
 - A canvas cannot take focus, so specify the button inside it directly, not the canvas.
 
 ```verse
-# fragment: OnShown is our own function (not an Epic event)
+# OnShown is our own function (not an Epic event)
 OnShown(PlayerUI:player_ui, Menu:menu_widget):void =
     PlayerUI.SetFocus(Menu.DefaultButton)   # the button inside, not the canvas
 ```

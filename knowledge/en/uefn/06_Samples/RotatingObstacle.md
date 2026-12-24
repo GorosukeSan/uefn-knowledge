@@ -70,7 +70,6 @@ This component runs only twice, at the start and at the end. The engine's compon
 ### Explanation
 #### Hand over a plan instead of rotating every frame
 ```verse
-# fragment
             Mover.SetKeyframes(MakeTurn(), loop_keyframed_movement_playback_mode{})
             Mover.Play()
 ```
@@ -78,7 +77,6 @@ Adding an angle with `SetGlobalTransform` every frame means owning the loop, the
 
 #### Split a turn into three or more parts
 ```verse
-# fragment
         DegreesPerStep := 360.0 / (StepsPerTurn * 1.0)
 ```
 A rotation is given as an orientation. One 360-degree keyframe asks for the orientation you already have, and two of 180 degrees arrive at the same orientation either way, so they do not say which way to turn. Three of 120 degrees each have one shortest direction, and they end where they began, so the loop seam matches.
@@ -87,14 +85,12 @@ Both the angle and the duration come from `StepsPerTurn`. With separate constant
 
 #### Write a scale of zero, not one
 ```verse
-# fragment
                     Scale := vector3{}
 ```
 A keyframe transform is a delta from the previous pose, and scale is added. Leaving `Scale` out gives the `transform` default of 1, which asks for the entity to grow on every segment. To keep the size, write the zero `vector3{}` (item 6 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
 
 #### Build identical keyframes from the value of `for`
 ```verse
-# fragment
         for (Step := 1..StepsPerTurn):
             keyframed_movement_delta:
 ```
@@ -102,14 +98,12 @@ A keyframe transform is a delta from the previous pose, and scale is added. Leav
 
 #### Survive a zero in the settings
 ```verse
-# fragment
         StepSeconds := Max(SecondsPerTurn, MinSecondsPerTurn) / (StepsPerTurn * 1.0)
 ```
 Anyone placing the component can type any value. Zero or negative seconds make no sense as a duration, so `Max` sets a floor. Direction is chosen with `Reverse`, not with a negative duration, so the floor never affects it.
 
 #### Report a missing component instead of staying silent
 ```verse
-# fragment
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
             Mover.SetKeyframes(MakeTurn(), loop_keyframed_movement_playback_mode{})
             Mover.Play()
@@ -131,7 +125,6 @@ Forgetting the component raises no error; the bar simply does not move. The `els
 #### Stop it for a moment
 
 ```verse
-# fragment
 # Call from a <suspends> routine in the same component
 Freeze<public>(Seconds:float)<suspends>:void =
     if (Mover := Entity.GetComponent[keyframed_movement_component]):
@@ -145,7 +138,6 @@ Pause stops and Play resumes from the same point. Stop rewinds the playback posi
 #### Swing like a pendulum
 
 ```verse
-# fragment
 Swing<public>():void =
     if (Mover := Entity.GetComponent[keyframed_movement_component]):
         Half := keyframed_movement_delta:

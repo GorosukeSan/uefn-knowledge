@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Name()<predicts>:void
 Name()<predicts><transacts>:logic
 var X<predicts>:int = 0

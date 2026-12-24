@@ -33,7 +33,6 @@ light_colorはclosedなenumで、3つの値を全部書いているので`_`が�
 
 ## 書き方
 ```verse
-# 断片
 case (X):
     1 => "one"
     2 => "two"

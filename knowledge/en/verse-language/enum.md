@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 door_state := enum{Closed, Open}
 direction := enum:
     North

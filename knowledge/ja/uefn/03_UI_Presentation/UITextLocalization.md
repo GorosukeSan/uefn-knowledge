@@ -10,7 +10,6 @@
 ### 1. string → messageは引数付き`<localizes>`関数1つで変換
 
 ```verse
-# 断片
 TextMessage<localizes>(Text:string):message = "{Text}"
 Label.SetText(TextMessage("Score: {Score}"))
 ```

@@ -72,7 +72,6 @@ timed_platform_component<public> := class<final_super>(component):
 ## 解説
 ### 周期はイベントではなく、上から下へ書く
 ```verse
-# 断片
         loop:
             SetSolid(true)
             Sleep(Max(SolidSeconds, MinSeconds))
@@ -84,7 +83,6 @@ timed_platform_component<public> := class<final_super>(component):
 
 ### 後片付けは、最初の待ちより前に予約する
 ```verse
-# 断片
         defer:
             SetSolid(true)
         Sleep(StartDelay)
@@ -96,7 +94,6 @@ timed_platform_component<public> := class<final_super>(component):
 
 ### 秒数に下限をつける
 ```verse
-# 断片
     BlinkSeconds:float = 0.2
     MinSeconds:float = 0.1
 ```
@@ -104,7 +101,6 @@ timed_platform_component<public> := class<final_super>(component):
 
 ### 点滅は見た目だけ、消すときは当たりも
 ```verse
-# 断片
             set Shown = if (Shown?) then false else true
             for (Item : Entity.GetComponents(), Mesh := mesh_component[Item]):
                 set Mesh.Visible = Shown
@@ -115,7 +111,6 @@ timed_platform_component<public> := class<final_super>(component):
 
 ### 終わりの条件は、loopの先頭で調べる
 ```verse
-# 断片
         loop:
             if (Elapsed >= WarningSeconds):
                 break
@@ -124,7 +119,6 @@ timed_platform_component<public> := class<final_super>(component):
 
 ### 点滅の長さは、待った回数で数える
 ```verse
-# 断片
             Sleep(BlinkSeconds)
             set Elapsed += BlinkSeconds
 ```
@@ -139,7 +133,6 @@ timed_platform_component<public> := class<final_super>(component):
 ### 踏んだら崩れるようにしたい
 
 ```verse
-# 断片
 # 子の検知用メッシュに人が入るまで待つ
 WaitForStep()<suspends>:void =
     for (Child : Entity.GetEntities(), Trigger := Child.GetComponent[mesh_component]):

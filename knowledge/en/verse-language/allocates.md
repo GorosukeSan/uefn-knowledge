@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name(Args)<allocates>:return_type
 ticket := class<unique><allocates>:
 ```

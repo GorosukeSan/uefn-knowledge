@@ -67,7 +67,6 @@ Picking and granting are separate. `PickEntry` never touches a granter; it just 
 ### Explanation
 #### Make one candidate an editable class
 ```verse
-# fragment
 loot_entry := class<concrete>:
     @editable
     Granter:item_granter_device = item_granter_device{}
@@ -76,7 +75,6 @@ One class keeps an item and its weight together when you add or remove elements 
 
 #### Report "nothing to pick" by failing
 ```verse
-# fragment
     PickEntry()<decides><transacts>:loot_entry =
         var Total:int = 0
 ```
@@ -84,7 +82,6 @@ The return type is a plain `loot_entry`, so the caller writes `if (Entry := Pick
 
 #### Filter both loops the same way
 ```verse
-# fragment
         for (Entry : Entries, Entry.Weight > 0):
             set Total += Entry.Weight
         Total > 0
@@ -95,7 +92,6 @@ Nothing is done for candidates with weight 0 or less, so the test sits in the `f
 
 #### Skip the rest with the condition once there is a winner
 ```verse
-# fragment
         for (Entry : Entries, Entry.Weight > 0, Remaining > 0):
             set Remaining -= Entry.Weight
             if (Remaining <= 0):
@@ -109,14 +105,12 @@ Filtering does not stop the loop; the remaining elements are still tested. There
 
 #### Turn the option back into failure at the end
 ```verse
-# fragment
         var Picked:?loot_entry = false
 ```
 The result found mid-loop is held in an option and unwrapped by `Picked?` on the last line. If it is empty the function fails, so an empty option never leaks to the caller.
 
 #### Pick in the condition, grant in the body
 ```verse
-# fragment
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 ```
@@ -133,7 +127,7 @@ Everything up to drawing the number can be rolled back; `GrantItem` cannot, so o
 Add an `@editable` `hud_message_device` to `loot_entry` and `Show` it after granting.
 
 ```verse
-# fragment (add to loot_entry)
+# Add to loot_entry
 @editable
 Message:hud_message_device = hud_message_device{}
 ```

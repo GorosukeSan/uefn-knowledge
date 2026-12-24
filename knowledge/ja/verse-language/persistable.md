@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 profile := class<final><persistable>:
 score := struct<persistable>:
 level := enum<persistable>:

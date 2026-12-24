@@ -112,7 +112,6 @@ Votes are kept as one per player; no running total per choice is kept, because c
 ### Explanation
 #### Let the subscribed object carry the button number
 ```verse
-# fragment
 vote_listener := class:
     Owner:vote_select_device
     ChoiceIndex:int
@@ -121,14 +120,12 @@ vote_listener := class:
 
 #### Get one vote per player by overwriting the map
 ```verse
-# fragment
         if (Player := player[Agent], set Votes[Player] = ChoiceIndex) {}
 ```
 The key is the player, so pressing again only replaces the value. No "has already voted" branch is needed. An `agent` that is not a `player` and a failed `set` both mean "do nothing", so they are one condition with an empty body. To forbid changing a vote, add `not Votes[Player]` to the conditions.
 
 #### Count at closing time
 ```verse
-# fragment
         for (Key -> Value : Votes, Value = ChoiceIndex):
             set Count += 1
 ```
@@ -136,7 +133,6 @@ Keeping a total per choice would require subtracting on every re-vote and depart
 
 #### Make closing safe to call more than once
 ```verse
-# fragment
         for (Subscription : Subscriptions):
             Subscription.Cancel()
         set Subscriptions = array{}
@@ -145,7 +141,6 @@ Keeping a total per choice would require subtracting on every re-vote and depart
 
 #### Collect the candidates on a tie, then draw
 ```verse
-# fragment
             if (Count > BestCount):
                 set BestCount = Count
                 set Winners = array{Index}
@@ -156,7 +151,6 @@ Keeping a total per choice would require subtracting on every re-vote and depart
 
 #### Take the winner and its device in one condition
 ```verse
-# fragment
         if (Winner := Winners[GetRandomInt(0, Winners.Length - 1)], Trigger := ResultTriggers[Winner]):
 ```
 Reading an array can fail, so it proceeds only when both the number and the trigger are found. With no trigger for that number, neither the message nor the device runs. `GetRandomInt` includes both ends, hence `Length - 1`. It is `<transacts>`, so it can be called inside a condition ([GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)).
@@ -173,7 +167,7 @@ Left in place, the vote of someone who is gone could decide the result. `OnPlaye
 ### Variations
 #### Close as soon as everyone has voted
 ```verse
-# fragment: replace Sleep(VoteSeconds) in OnBegin with WaitForVotes() and add this function
+# Replace Sleep(VoteSeconds) in OnBegin with WaitForVotes() and add this function
     WaitForVotes()<suspends>:void =
         race:
             Sleep(VoteSeconds)
@@ -189,7 +183,7 @@ Left in place, the vote of someone who is gone could decide the result. `OnPlaye
 
 #### Use a fixed choice when nobody votes
 ```verse
-# fragment: add at the top of Decide; use the first choice when nobody voted
+# Add at the top of Decide; use the first choice when nobody voted
         if (Votes.Length = 0, Default := ResultTriggers[0]):
             Default.Trigger()
             return

@@ -86,7 +86,7 @@ shrink_out_component<public> := class<final_super>(component):
 - v44.00 added `keyframe_delta.DeltaTransform:(/Verse.org/SpatialMath:)transform`, and `DeltaLocation` / `DeltaRotation` (types of the old `Temporary/SpatialMath`) now have default values (digest (v44.00)). When writing new code, pass only `DeltaTransform` and you avoid the old SpatialMath types. When both are passed, translation is added, rotation applies the `DeltaTransform` rotation after `DeltaRotation`, and scale is multiplied. With `Loop`, make the totals of translation and rotation 0.
 
 ```verse
-# fragment: only the rise. The fall is the same shape with the sign of Z reversed; inside the branch where `GetAnimationController[]` succeeds, put the two in an array and pass it to `SetAnimation`
+# Only the rise. The fall is the same shape with the sign of Z reversed; inside the branch where `GetAnimationController[]` succeeds, put the two in an array and pass it to `SetAnimation`
 # Rise  (an example of the v44.00 and later style)
 Up := keyframe_delta:
     DeltaTransform := (/Verse.org/SpatialMath:)transform{Translation := (/Verse.org/SpatialMath:)vector3{Up := 30.0}}

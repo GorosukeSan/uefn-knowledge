@@ -36,7 +36,6 @@ computes_demo_device := class(creative_device):
 
 ## 書き方
 ```verse
-# 断片
 名前(引数)<computes>:戻り値型
 名前(引数)<computes><decides>:戻り値型
 point := struct<computes>:

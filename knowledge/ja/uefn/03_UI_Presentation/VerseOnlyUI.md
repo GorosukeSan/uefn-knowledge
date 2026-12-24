@@ -241,7 +241,7 @@ WBPのアニメを使わずに文字を上下させたい場合は、`stack_box`
 ### 11. `SetText`で変える折り返しの文字は、slotを`Fill`にする
 
 ```verse
-# 断片: 説明や状態のように文字が替わる行は Fill で置く
+# 説明や状態のように文字が替わる行は Fill で置く
 stack_box_slot{Widget := StateText, HorizontalAlignment := horizontal_alignment.Fill}
 ```
 

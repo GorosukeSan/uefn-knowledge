@@ -18,7 +18,6 @@
 Every ordinary reacting component returns `false`, so that every reaction in the lineup receives the event.
 
 ```verse
-# fragment
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Started := game_started_event[SceneEvent]):
         HandleStarted(Started)
@@ -35,7 +34,6 @@ If you return `true` without looking at the kind, you also swallow events of kin
 ### 2c. Let the sender detect "nobody handled it"
 `SendDown` returns `logic`, and it is true when someone consumes the event. For an individual operation with a single destination, assume the receiver consumes it, and if the result is false you can fall back to default handling. `SendUp` also returns true when someone consumes the event (v44.00).
 ```verse
-# fragment
 Handled := Entity.SendDown(request_event{})
 if (Handled?):
     OnHandledByDescendant()

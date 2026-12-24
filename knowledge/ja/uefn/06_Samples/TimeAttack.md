@@ -96,7 +96,6 @@ time_attack_device := class(creative_device):
 ## 解説
 ### 保存する値と、走っている間の値を分ける
 ```verse
-# 断片
 time_attack_record := class<final><persistable>:
     BestSeconds:float = 0.0
 
@@ -108,7 +107,6 @@ floatをそのまま使わず型に包んでいるのは、後で項目を足せ
 
 ### ゴールしたら、先に時刻を消す
 ```verse
-# 断片
             # もう一度ゴールを踏んでも記録しない
             Forget(Player)
             Report(Player, Elapsed)
@@ -117,7 +115,6 @@ floatをそのまま使わず型に包んでいるのは、後で項目を足せ
 
 ### 新記録かは、保存する前に値で受ける
 ```verse
-# 断片
         IsBest := logic{Player.IsActive[], IsNewBest[Player, Elapsed]}
 ```
 保存と表示の2か所で結果を使います。保存してからもう一度調べると、今の記録と同じタイムになっているので「新記録ではない」に変わります。そのため、書き換える前に1回だけ判定して、`logic`に残します（[logic](../../verse-language/logic.md)）。
@@ -126,7 +123,6 @@ floatをそのまま使わず型に包んでいるのは、後で項目を足せ
 
 ### 「記録が無い」も新記録にする
 ```verse
-# 断片
     IsNewBest(Player:player, Elapsed:float)<reads><decides>:void =
         not SlowerThanRecord[Player, Elapsed]
 ```
@@ -136,14 +132,12 @@ floatをそのまま使わず型に包んでいるのは、後で項目を足せ
 
 ### 書き込みは、条件にまとめて書く
 ```verse
-# 断片
         if (IsBest?, set TimeAttackRecords[Player] = time_attack_record{BestSeconds := Elapsed}) {}
 ```
 `set Map[Key]`は失敗コンテキストが必要です。新記録でないときも、書き込めないときも「何もしない」でよいので、2段にせず1つの条件に並べ、本体は空にしています。`OnStart`の`set StartTimes[Player]`も同じ形です。
 
 ### 小数は、整数に直してから表示する
 ```verse
-# 断片
             Total := Round[Elapsed * 100.0]
             Seconds := Quotient[Total, 100]
             Fraction := Mod[Total, 100]
@@ -161,7 +155,7 @@ floatをそのまま差し込むと桁が長くなるので、100倍して丸め
 ## 「こうしたい」のとき
 ### 途中でやり直せるようにしたい
 ```verse
-# 断片: class に足し、OnBegin の購読に ResetTrigger を加える（やり直し）
+# class に足し、OnBegin の購読に ResetTrigger を加える（やり直し）
     @editable
     ResetTrigger:trigger_device = trigger_device{}
 
@@ -173,7 +167,7 @@ floatをそのまま差し込むと桁が長くなるので、100倍して丸め
 
 ### 今いる中の最速を知らせたい
 ```verse
-# 断片: class に足し、Report の最後で呼ぶ。このゲーム中の一番速い人を全員に知らせる
+# class に足し、Report の最後で呼ぶ。このゲーム中の一番速い人を全員に知らせる
     var SessionBest:?float = false
 
     LeaderText<localizes>(Player:player):message = "{Player} が今の最速です"

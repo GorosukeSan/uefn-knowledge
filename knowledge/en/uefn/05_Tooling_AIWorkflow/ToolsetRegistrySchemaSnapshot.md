@@ -23,7 +23,7 @@
   - In the editor you can also look up with `PythonScriptingTools.get_symbol` (pass a toolset and tool name to get the description and signature) / `search_symbols`.
 - **From in-UEFN Python**:
 ```python
-# fragment (choose the save path yourself)
+# Choose the save path yourself
 import json, unreal
 if unreal.ToolsetRegistry.is_available():
     schemas = json.loads(unreal.ToolsetRegistry.get_all_toolset_json_schemas())
@@ -43,7 +43,7 @@ if unreal.ToolsetRegistry.is_available():
 - **v44.00**: from inside `execute_python`, call other tools with `call_tool` (from the `PythonScriptingTools` description; the use is "chain dependent calls and narrow down before returning large results"). Check the details of the syntax by reading `read_me` at the start of the conversation.
 - On v43.x, `execute_tool(toolset, tool, arguments)` of the engine's bundled `toolset_registry` package can be called. Below is the form that was run on v43.x.
 ```python
-# fragment (`path` is the path of the object to read; pass it yourself)
+# `path` is the path of the object to read; pass it yourself
 # The form confirmed on v43.x (for scripts a human runs with py)
 import asyncio, unreal
 from toolset_registry._registry_interface import execute_tool

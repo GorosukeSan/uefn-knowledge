@@ -10,7 +10,6 @@ logicで返すと、UIに「残高不足」「もう持っている」「保存�
 
 ### 1. 理由がいくつもあるならenum
 ```verse
-# 断片
 purchase_result := enum:
     Purchased
     AlreadyOwned
@@ -116,7 +115,6 @@ round_setup<public> := class:
 
 ### 5. 必須の依存はダミーで初期化して`or Err()`で表明する（任意）
 ```verse
-# 断片
 var Manager:manager_component = manager_component{Entity := entity{}}
 OnBegin():void =
     set Manager = Entity.GetComponent[manager_component] or Err("manager_component is missing")

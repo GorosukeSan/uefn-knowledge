@@ -27,7 +27,6 @@ CountOfは、配列の中にTargetと同じ値がいくつあるかを数える�
 
 ## 書き方
 ```verse
-# 断片
 F(A:comparable, B:comparable)<computes><decides>:void = A = B
 G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 ```

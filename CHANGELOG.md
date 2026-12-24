@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.8.1 (2026-12-24)
+- Code blocks no longer carry the "fragment" label. Notes that followed the label stay as plain comments.
+
 ## v0.8.0 (2026-12-23)
 - All pages state facts directly. Verification labels ("verified", "unverified" and similar), confidence fields, guesses and hearsay are gone.
 - `uefn`: very specific cases were removed or made more general, and the page `ShowcaseBuildFromExistingIsland` was removed.

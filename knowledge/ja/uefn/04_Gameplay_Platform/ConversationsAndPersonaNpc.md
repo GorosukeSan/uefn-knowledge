@@ -22,7 +22,7 @@ personaは、`AddComponent`で付けるものではありません。Custom型�
 ### 1. NPCを出し、personaを「読む」
 
 ```verse
-# 断片: 振る舞い側の骨格（FindPedestal / ApplyProfile は台座 component 側の自作の関数）
+# 振る舞い側の骨格（FindPedestal / ApplyProfile は台座 component 側の自作の関数）
 persona_behavior := class(npc_behavior):
     OnBegin<override>()<suspends>:void =
         if (NpcEntity := GetEntity[], NpcAgent := GetAgent[], Persona := NpcEntity.GetComponent[persona_component], Simulation := NpcEntity.GetSimulationEntity[]):
@@ -66,7 +66,7 @@ NPCと台座は別のentityなので、`GetComponent`で台座側を読んで、
 ### 3. 会話チャンネルの作り方
 
 ```verse
-# 断片: 台座 component のメソッドの抜粋（Entity / Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription は台座 component のフィールド）
+# 台座 component のメソッドの抜粋（Entity / Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription は台座 component のフィールド）
 using { /Verse.org/Chat }
 using { /Verse.org/AgentGroup }
 using { /UnrealEngine.com/Conversations }
@@ -175,7 +175,7 @@ npc_greeting_component<public> := class<final_super>(component):
 ### 4. 発話をゲームプレイに繋ぐ（RegisterAction）
 
 ```verse
-# 断片: Persona は取得済みの persona_component、OnFollow は自作のハンドラ
+# Persona は取得済みの persona_component、OnFollow は自作のハンドラ
 order := struct:
     Accepted:logic = true          # 中身は使わない。「選ばれた」ことが大事
 
@@ -193,7 +193,7 @@ AIが発話からactionを選ぶと、そのコールバックが呼ばれます
 ### 5. 文字で答えをもらう（Promptに型を渡す）
 
 ```verse
-# 断片: Persona は取得済みの persona_component、Question は質問の文字列
+# Persona は取得済みの persona_component、Question は質問の文字列
 EmptyText<localizes>:message = ""
 answer := struct:
     Answer:message = EmptyText     # string は不可

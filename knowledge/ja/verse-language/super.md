@@ -22,7 +22,6 @@ polite_greeter := class(greeter):
 
 ## 書き方
 ```verse
-# 断片
 Method<override>():void =
     (super:)Method()
 Other := super{}

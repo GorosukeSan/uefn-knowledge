@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 profile("find enemies"):
     for (E : Enemies) { Check(E) }
 ```

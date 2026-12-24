@@ -34,7 +34,6 @@ digestは、ローカルのVerseプロジェクトの`Digests`配下や、`*.dig
 ### 3. レイキャストはFindSweepHits（点の掃引）で代用
 
 ```verse
-# 断片
 # 自前ヘルパー（公式 API ではない）: entity かその祖先が agent ならそれを返す。キャラクターと持ち物の判定に使う
 (E:entity).FindRootAgent<public>()<decides><transacts>:agent =
     if (A := agent[E]) then A else E.GetParent[].FindRootAgent[]
@@ -63,7 +62,6 @@ v43では、**当たったメッシュを取る**こともできます。`overla
 handleの型は`<epic_internal>`なので、自分では作れません。`GetComponent[]`や`GetEntity[]`は、アクセスできない相手だと失敗するので、失敗コンテキストで読んでください。
 
 ```verse
-# 断片
 for:
     Hit : Entity.FindOverlapHits()
     Mesh := Hit.TargetMeshHandle.GetComponent[]
@@ -89,7 +87,6 @@ v43のリリースノートでは、置いてあるentityを**動かした直後
 静止する、当たらなくなる、といった物理の結果は、Sleepの秒数で待たないようにします。Sleepだけでは、物理とVerseのタイミングが揃わないことがあるからです。「条件をポーリングして、タイムアウトしたらfalse」の形にしましょう。
 
 ```verse
-# 断片
 AwaitUntil(Check:type{_()<transacts>:logic}, MaxSeconds:float)<suspends>:logic =
     var Elapsed:float = 0.0
     loop:

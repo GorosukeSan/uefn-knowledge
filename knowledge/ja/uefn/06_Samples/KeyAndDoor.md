@@ -100,14 +100,12 @@ door_component<public> := class<final_super>(basic_interactable_component):
 ## 解説
 ### 持ち主の記録は、鍵でもドアでもない場所に置く
 ```verse
-# 断片
     var Holders<private>:[agent]logic = map{}
 ```
 記録を鍵のcomponentに持たせると、ドアは「どの鍵か」を知る必要があります。親に1つ置けば、鍵は書くだけ、ドアは読むだけです。`private`にして`Give`と`HasKey`だけを公開しているので、記録の形を変えても使う側は直さずに済みます。鍵は`agent`にしているので、復帰して体が替わっても持ったままです。
 
 ### 「持っている」は、行があるかではなく値で調べる
 ```verse
-# 断片
     HasKey<public>(Agent:agent)<decides><reads>:void =
         Holders[Agent]?
 ```
@@ -117,7 +115,6 @@ door_component<public> := class<final_super>(basic_interactable_component):
 
 ### 断る条件は、親の判定の後ろに足す
 ```verse
-# 断片
     CanInteract<override>(Agent:agent)<decides><reads>:void =
         (super:)CanInteract[Agent]
         MaybeKeyring?.HasKey[Agent]
@@ -128,14 +125,12 @@ door_component<public> := class<final_super>(basic_interactable_component):
 
 ### 記録係が見つからないドアは、開かないドアになる
 ```verse
-# 断片
     var MaybeKeyring<private>:?keyring_component = false
 ```
 親をたどる処理は開始時の1回だけにして、結果をoptionで持ちます。見つからなければ空のままで、`MaybeKeyring?`が失敗するため、誰も開けられません。置き方を間違えたときに、鍵なしで開く側へ倒れない形です。鍵の側は`OnSimulate`の中だけで使うので、フィールドにせず`if:`で取り出してそのまま`loop`に入ります。`Parent`と`Keyring`はどちらが欠けても同じ扱いなので、1つの`if`に並べています。
 
 ### 閉じた位置は、動かす前に1回だけ覚える
 ```verse
-# 断片
         Closed := Entity.GetLocalTransform()
         Opened := transform:
             Translation := Closed.Translation + vector3{Up := OpenHeight}
@@ -157,7 +152,7 @@ door_component<public> := class<final_super>(basic_interactable_component):
 `keyring_component`に取り上げる関数を足し、ドアが開くときに呼びます。
 
 ```verse
-# 断片（keyring_component に足す）
+# keyring_component に足す
 Take<public>(Agent:agent):void =
     if (set Holders[Agent] = false) {}
 ```

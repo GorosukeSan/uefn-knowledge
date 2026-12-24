@@ -162,7 +162,7 @@ map_layer_component<public> := class<final_super>(component):
 
 ### 5. Swap the whole appearance per game state
 ```verse
-# fragment: Layer is a registered map_layer; Center and Width are the area to show
+# Layer is a registered map_layer; Center and Width are the area to show
 set Layer.View = map_capture_source{Center := Center, Width := Width}
 set Layer.Appearance = map_appearance{Zoom := map_zoom_fixed{Factor := 2.5}, Shape := map_shape.Circular, RotationMode := map_rotation_mode.On}
 set Layer.Priority = 10.0

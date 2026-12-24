@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 enemy := class<concrete>:
 settings := struct<concrete>:
 ```

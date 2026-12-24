@@ -115,7 +115,6 @@ placed_camera_component<public> := class<final_super>(component):
 ディレクターが映すすべてのカメラに掛けたい場合は、`PostCameraModifiers`か`PresentationCameraModifiers`に積みます。1つのカメラだけなら、そのカメラの`CameraModifiers`（Mainレイヤー）です。
 
 ```verse
-# 断片
 # 全カメラに掛けたい見た目だけのモディファイア（例: シェイク）は Presentation に
 # Director は節 1 の GetCameraDirector で取る。ShakeModifier は節 3 の方法で自作した modifier(camera_state)
 Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
@@ -192,7 +191,6 @@ v43.00のセッションでは、別のentityを中心にしたモディファ�
 物理カメラの`camera_body.ISO` / `ShutterSpeed`（秒）は、`camera_state.PhysicalCameraWeight`が0.5を超えるときだけ露出に効きます。`camera_lens.FocusDistance:?float`（cm）もあって、未設定なら被写界深度はなしです。
 
 ```verse
-# 断片
 # FOV と近いクリップ面（例）
 set Camera.FieldOfView = 90.0 * PiFloat / 180.0
 set Camera.NearClippingPlaneDistance = option{10.0}

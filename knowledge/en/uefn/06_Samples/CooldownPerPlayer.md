@@ -71,7 +71,6 @@ This component only decides "may you use it now". What happens next belongs to w
 ### Explanation
 #### Key the wait by player
 ```verse
-# fragment
     var ReadyTimes:[player]float = map{}
 ```
 With a single variable, one use makes everyone wait. Keyed by `player`, each person has their own record, and it survives a respawn, so getting eliminated does not clear the wait.
@@ -85,7 +84,6 @@ If something must happen the moment the wait ends, such as lighting up an indica
 
 #### Single out "has a record and is still early"
 ```verse
-# fragment
             if (ReadyTime := ReadyTimes[Player], Now < ReadyTime):
                 Print("{ReadyTime - Now} seconds left")
             else:
@@ -96,7 +94,6 @@ Writing the "allowed" case first would require an `or` for the missing record. M
 
 #### Signal only after the record is written
 ```verse
-# fragment
                 if (set ReadyTimes[Player] = Now + CooldownSeconds):
                     GrantedSignal.Signal(Agent)
 ```
@@ -109,7 +106,6 @@ Merged into `if (Player := player[Agent], ReadyTime := ReadyTimes[Player], Now <
 
 #### Remove a leaver by rebuilding what remains
 ```verse
-# fragment
         for (Key -> Value : ReadyTimes, Key <> Player):
             if (set Kept[Key] = Value) {}
 ```
@@ -128,7 +124,7 @@ Both `cancelable` values are collected in an array and cancelled in `OnEndSimula
 ### Variations
 #### Connect a real effect
 ```verse
-# fragment: the receiving side (another component on the same entity)
+# The receiving side (another component on the same entity)
     OnSimulate<override>()<suspends>:void =
         if (Cooldown := Entity.GetComponent[cooldown_component]):
             loop:
@@ -139,7 +135,7 @@ Keeping the wait and the effect apart lets you reuse cooldown_component for ches
 
 #### One cooldown for everyone
 ```verse
-# fragment: one wait time shared by everyone
+# One wait time shared by everyone
     var ReadyTime:float = 0.0
 
     OnInteracted(Agent:agent):void =

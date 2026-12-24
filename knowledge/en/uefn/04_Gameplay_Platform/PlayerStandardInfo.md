@@ -90,7 +90,6 @@ There are also `fort_hurdle_component`, `fort_strafe_component`, `health_compone
 
 #### Change run speed
 ```verse
-# fragment
 if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetComponent[fort_locomotion_component]):
     Locomotion.SetRunSpeed(700.0)
 ```

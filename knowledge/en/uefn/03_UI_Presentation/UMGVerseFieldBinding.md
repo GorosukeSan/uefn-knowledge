@@ -15,7 +15,7 @@
 - For events with several choices, convert to an enum / int with race.
 
 ```verse
-# fragment: W_ExampleMenu is a type derived from a WBP so it cannot be type-checked. edit_choice is your own enum (TakePhoto / Close).
+# W_ExampleMenu is a type derived from a WBP so it cannot be type-checked. edit_choice is your own enum (TakePhoto / Close).
 # Write it right after AddWidget inside a <suspends> function (the caller is a spawn or a suspends context)
 Root := W_ExampleMenu{Title := TitleText, ShowHint := true}
 set Root.Thumbnail = NewTexture            # write the field directly
@@ -69,7 +69,7 @@ To avoid depending on the WBP type, these take only the events as arguments. `Aw
 - When hiding a button, bind the same field not only to the button but also to the Visibility of the background and text (prevents the accident of only the background remaining).
 
 ```verse
-# fragment: the Verse side only rewrites the logic field. The Visibility binding is on the WBP side
+# The Verse side only rewrites the logic field. The Visibility binding is on the WBP side
 set Root.ShowHint = false
 ```
 

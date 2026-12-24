@@ -103,7 +103,6 @@ upgrade_station_device := class(creative_device):
 ## 解説
 ### 今の段階を、そのまま次の設定の添字にする
 ```verse
-# 断片
         Current := GetProgress(Agent)
         if (Next := Levels[Current.Level]):
 ```
@@ -111,7 +110,6 @@ upgrade_station_device := class(creative_device):
 
 ### ポイントと段階は、1つのstructにする
 ```verse
-# 断片
 upgrade_progress := struct:
     Points:int = 0
     Level:int = 0
@@ -120,7 +118,6 @@ upgrade_progress := struct:
 
 ### 初めての人の値は、取り出す関数で決める
 ```verse
-# 断片
     GetProgress(Agent:agent)<transacts>:upgrade_progress =
         Progress[Agent] or upgrade_progress{}
 ```
@@ -128,7 +125,6 @@ upgrade_progress := struct:
 
 ### 最大と不足は、別のelseに分ける
 ```verse
-# 断片
         if (Next := Levels[Current.Level]):
             if (TryLevelUp[Agent, Next.Cost]):
                 Next.Granter.GrantItem(Agent)
@@ -141,7 +137,6 @@ upgrade_progress := struct:
 
 ### 払うと上がるは、失敗する関数の中で1組にする
 ```verse
-# 断片
     TryLevelUp(Agent:agent, Cost:int)<decides><transacts>:void =
         Current := GetProgress(Agent)
         Current.Points >= Cost
@@ -163,7 +158,7 @@ upgrade_progress := struct:
 ボタンの表示を人ごとに変えるより、押したときにメッセージを出すのが簡単です。
 
 ```verse
-# 断片（OnUpgrade の不足の側で）
+# OnUpgrade の不足の側で
 Print("必要: {Next.Cost} / 所持: {Current.Points}")
 ```
 

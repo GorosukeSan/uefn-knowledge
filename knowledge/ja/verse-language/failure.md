@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 F(X:int)<computes><decides>:int = ...      # 失敗しうる関数
 if (Y := F[X]):                            # 呼び出しは角かっこ
 ```

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 for (X : Values):                  # elements
 for (I -> X : Values):             # index and element
 for (K -> V : Table):              # map key and value

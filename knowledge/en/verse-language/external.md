@@ -5,7 +5,7 @@
 
 ## Syntax
 ```verse
-# fragment (as seen in a digest; do not write this)
+# As seen in a digest; do not write this
 name<native><public>(args):return_type = external {}
 var name<native><public>:type = external {}
 ```

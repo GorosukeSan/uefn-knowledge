@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 p{let{A := 2}, X := A, Y := A * 2}
 
 p:

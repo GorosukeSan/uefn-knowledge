@@ -132,7 +132,6 @@ A plate knows only who is on it; only the parent knows how many plates must be p
 ### Explanation
 #### Key by the body, and keep what you need later
 ```verse
-# fragment
 plate_rider := struct:
     Player:player
     Character:fort_character
@@ -144,7 +143,6 @@ The leaving notice arrives as a `player` and the elimination notice as a `fort_c
 
 #### Do nothing unless everything holds
 ```verse
-# fragment
         if:
             not Riders[Other]
             Agent := Other.GetComponent[possessable_component].Agent?
@@ -158,7 +156,6 @@ Not yet registered, a player's body, and a readable character. Every failure is 
 
 #### Provide three ways out
 ```verse
-# fragment
     OnPlayerRemoved(Gone:player):void =
         for (Key->Rider : Riders, Rider.Player = Gone):
             Remove(Key)
@@ -169,7 +166,6 @@ The exit event, leaving the session and elimination all lead to `Remove`. A miss
 
 #### Remove from a map by copying what stays
 ```verse
-# fragment
         var Kept:[entity]plate_rider = map{}
         for (Key->Rider : Riders, Key <> Gone):
             if (set Kept[Key] = Rider) {}
@@ -179,7 +175,6 @@ The `for` condition picks the pairs to keep and the body writes them ([map](../.
 
 #### Count in the body instead of filtering
 ```verse
-# fragment
         for (Child : Entity.GetEntities(), Plate := Child.GetComponent[pressure_plate_component]):
             set Plates += 1
             if (Plate.IsPressed[]):
@@ -191,14 +186,12 @@ Because everything is recounted on each notice, no running total can drift.
 
 #### Stay closed with zero plates
 ```verse
-# fragment
         if (Plates > 0, Pressed = Plates):
 ```
 With no plates found, `Pressed = Plates` holds as 0 and 0. `Plates > 0` sits in the same condition so a wrong setup does not open the door.
 
 #### Answer "is it pressed" by failing
 ```verse
-# fragment
     IsPressed<public>()<decides><reads>:void =
         Riders.Length > 0
 ```
@@ -215,7 +208,6 @@ The caller just writes `if (Plate.IsPressed[]):`. It only reads state, hence `<r
 #### Close when someone steps off
 
 ```verse
-# fragment
 if (Plates > 0):
     Open := if (Pressed = Plates) then true else false
     for (Child : Entity.GetEntities(), Door := Child.GetComponent[plate_door_component]):
@@ -227,7 +219,6 @@ Replace the last `if` in `Check`. Turn "all occupied" into a logic and pass it t
 #### Require only some plates
 
 ```verse
-# fragment
 @editable
 Required<public>:int = 2
 

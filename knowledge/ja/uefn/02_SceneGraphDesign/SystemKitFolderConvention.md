@@ -62,7 +62,6 @@ Scene Graphのcomponentは、どこに置くか（エディター配置か実行
 ### 4. クラス頭コメントの定型
 
 ```verse
-# 断片
 # 役割：条件を満たしたら Target のノードへ進む
 # 置き方：エディターで entity に付ける（実行時生成なら「実行時に作られる」）
 # 親：node_component の entity の直下
@@ -76,7 +75,6 @@ Scene Graphのcomponentは、どこに置くか（エディター配置か実行
 ### 5. ツールチップ用Kitで @editableの説明を集約
 
 ```verse
-# 断片
 # <ツールチップ用>Kit/CountdownTooltip.verse
 CountdownCategory<public><localizes>:message = "カウントダウン"
 SecondsToolTip<public><localizes>:message = "ノードに入ってから数える秒数。0 は…"

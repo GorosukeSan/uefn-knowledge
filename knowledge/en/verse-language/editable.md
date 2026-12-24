@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 @editable
 Speed:float = 100.0
 

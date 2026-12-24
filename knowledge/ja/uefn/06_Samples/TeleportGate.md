@@ -87,7 +87,6 @@ teleport_gate_component<public> := class<final_super>(component):
 ## 解説
 ### どのゲートの出来事かはlistenerが持つ
 ```verse
-# 断片
 gate_listener := class:
     Owner:teleport_gate_component
     Gate:entity
@@ -97,7 +96,6 @@ gate_listener := class:
 
 ### 往復は、時間ではなく「出たか」で止める
 ```verse
-# 断片
         if (Arrived[Body] = Gate):
             return
 ```
@@ -107,7 +105,6 @@ gate_listener := class:
 
 ### 記録と移動を1つの条件に並べる
 ```verse
-# 断片
         if (Character := Agent.GetFortCharacter[], set Arrived[Body] = Destination, Character.TeleportTo[Position, Goal.Rotation]) {}
 ```
 記録を先に書くのは、移った時点でもう「着いたばかり」になっているようにするためです。そのうえで、移れなかったときは記録を残したくありません。
@@ -135,7 +132,6 @@ gate_listener := class:
 `Connect`を1回にすると、1つ目から2つ目へだけ移ります。
 
 ```verse
-# 断片
 if (First := Gates[0], Second := Gates[1]):
     Connect(First, Second)
 ```
@@ -145,7 +141,6 @@ if (First := Gates[0], Second := Gates[1]):
 出口の向きの代わりに、今の視点の回転を渡します。`TeleportTo`の向きは視点にも使われるためです。
 
 ```verse
-# 断片
 if:
     Character := Agent.GetFortCharacter[]
     Current := Character.GetGlobalViewTransform().Rotation
@@ -159,7 +154,6 @@ then {}
 子を順につなぎ、最後を最初につなぎます。
 
 ```verse
-# 断片
 for (Index -> Gate : Gates):
     if (Next := Gates[Index + 1]):
         Connect(Gate, Next)

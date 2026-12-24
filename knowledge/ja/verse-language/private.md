@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 X<private>:int = 1
 var<private> Y:int = 1
 ```

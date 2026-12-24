@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X<public>:int = 1
 c<public> := class<public>:
 var<private> Balance<public>:int = 0

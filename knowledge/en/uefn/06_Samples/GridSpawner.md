@@ -87,7 +87,6 @@ What to place is in `MakeCell`, where is in `CellTransform`, and which cells is 
 ### Explanation
 #### Put what you create under a holder
 ```verse
-# fragment
         Root := entity{}
         Entity.AddEntities(array{Root})
         set Holder = option{Root}
@@ -96,7 +95,6 @@ Instead of remembering every entity in an array, remember one parent. When the p
 
 #### Make Build give the same result however often it runs
 ```verse
-# fragment
     Build<public>():void =
         Clear()
 ```
@@ -104,7 +102,6 @@ Instead of remembering every entity in an array, remember one parent. When the p
 
 #### Nest loops with two ranges in one `for`
 ```verse
-# fragment
         for (Row := 0..Min(Rows, MaxPerSide) - 1, Column := 0..Min(Columns, MaxPerSide) - 1):
 ```
 The left one is the outer loop. Ranges include both ends, hence `- 1`. With `Rows` of 0 or less the range is empty and nothing is created, so no lower-bound `if` is needed. Only the upper bound is set, with `Min`.
@@ -113,14 +110,12 @@ To leave some cells out, add a condition to the same `for`. Nothing is done for 
 
 #### Stop runaway counts with a limit in code
 ```verse
-# fragment
     MaxPerSide:int = 20
 ```
 The count is rows times columns, so one extra digit means thousands of entities. The limit is a constant rather than `@editable`, so it cannot be exceeded while entering values. A larger request is not an error; it is clamped to 20.
 
 #### Take the prefab as an option and work without it
 ```verse
-# fragment
         if (PrefabType := CellPrefab?):
             PrefabType{}
         else:
@@ -132,7 +127,6 @@ The `if` returns a value, so both branches end with an `entity`. `?concrete_subt
 
 #### Attach to the parent, then place relative to it
 ```verse
-# fragment
             Cell := MakeCell()
             Root.AddEntities(array{Cell})
             Cell.SetLocalTransform(CellTransform(Row, Column))
@@ -141,7 +135,6 @@ The `if` returns a value, so both branches end with an `entity`. `?concrete_subt
 
 #### Keep the position math apart from creation
 ```verse
-# fragment
     CellTransform(Row:int, Column:int)<reads>:transform =
         transform:
             Translation := vector3{Forward := Row * Spacing, Left := Column * Spacing}
@@ -158,7 +151,6 @@ It only maps a cell index to a position. Centering or a stepped layout is a chan
 #### Checkerboard layout
 
 ```verse
-# fragment
 for (Row := 0..Min(Rows, MaxPerSide) - 1, Column := 0..Min(Columns, MaxPerSide) - 1, Mod[Row + Column, 2] = 0):
     Cell := MakeCell()
     Root.AddEntities(array{Cell})
@@ -170,7 +162,6 @@ Add `Mod[Row + Column, 2] = 0` to the `for` conditions; cells that fail are skip
 #### Center the grid on the entity
 
 ```verse
-# fragment
 CenteredTransform(Row:int, Column:int)<reads>:transform =
     transform:
         Translation := vector3:

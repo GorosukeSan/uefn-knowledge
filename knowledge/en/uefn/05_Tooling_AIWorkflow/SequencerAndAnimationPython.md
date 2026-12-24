@@ -15,7 +15,7 @@
 ### Sequencer
 - Create a level sequence in Python and hand it to the device:
   ```python
-  # Fragment (`device` is the cinematic sequence device actor)
+  # `device` is the cinematic sequence device actor
   import unreal
   at = unreal.AssetToolsHelpers.get_asset_tools()
   seq = at.create_asset("LS_Sample", "/<Proj>/Sequences", unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
@@ -52,10 +52,10 @@ def frame_to_tick(frame):
 - Reading the range of a section with no keys raises an exception (`Section does not have a start frame`). Exclude sections without a range with try when reading.
 
 ### Generating animation (do not change the source asset)
-This is a fragment that creates an animation with UE's Python API. Before using it, check with `hasattr` that UEFN's `unreal` has the same classes and functions.
+This code creates an animation with UE's Python API. Before using it, check with `hasattr` that UEFN's `unreal` has the same classes and functions.
 
 ```python
-# Fragment (UE Python API; `asset_tools`, `tracks`, `rate` and `n` are undefined)
+# UE Python API; `asset_tools`, `tracks`, `rate` and `n` are undefined
 anim = asset_tools.create_asset(name, folder, unreal.AnimSequence, unreal.AnimSequenceFactory())
 ctrl = anim.get_editor_property("controller")
 ctrl.open_bracket("generate")

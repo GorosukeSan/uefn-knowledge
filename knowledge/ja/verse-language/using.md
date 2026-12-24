@@ -25,7 +25,6 @@ Waitの中の`using{S}`は、関数の中でローカルの値を指定する書
 
 ## 書き方
 ```verse
-# 断片
 using { /Verse.org/Simulation }
 using { Util }
 using{Obj}

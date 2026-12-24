@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 case (X):
     1 => "one"
     2 => "two"

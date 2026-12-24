@@ -22,7 +22,7 @@ UserWidgetのクラス既定値で、`bIsFocusable = true`と`DesiredFocusWidget
 ### 2. SetFocusは表示後（OnShown）に呼び、状態が変わったら掛け直す
 
 ```verse
-# 断片: OnShown は自作の関数（Epic のイベントではない）
+# OnShown は自作の関数（Epic のイベントではない）
 OnShown(PlayerUI:player_ui, Menu:menu_widget):void =
     PlayerUI.SetFocus(Menu.DefaultButton)   # canvas ではなく中身のボタン
 ```

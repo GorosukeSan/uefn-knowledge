@@ -129,14 +129,12 @@ hand_particle_device := class(creative_device):
 
 ### 別の部位に付けたい
 ```verse
-# 断片
 ParticleAttachment := fort_ability_attach_socket.Head
 ```
 部位は`Root`・`LeftHand`・`RightHand`・`Head`・`Chest`・`LeftFoot`・`RightFoot`の7つです。腰はありません（v44.10時点）。
 
 ### 数秒だけ出して自動で消したい
 ```verse
-# 断片
 EndTime := 6.0
 ```
 時間が来ると消えるので、止める処理を呼ばなくても済みます。

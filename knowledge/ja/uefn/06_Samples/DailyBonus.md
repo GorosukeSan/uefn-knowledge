@@ -68,7 +68,6 @@ daily_bonus_device := class(creative_device):
 ## 解説
 ### 日付を「1日で1増える整数」にする
 ```verse
-# 断片
     Floor[(GetSecondsSinceEpoch() + JstOffsetSeconds) / SecondsPerDay]
 ```
 年月日に直さなくても、前回より番号が大きいかで「日が替わったか」が分かります。月末やうるう年の扱いも要りません。`Floor`は失敗する可能性がある式なので、`TodayInJst`は`<decides>`です。現在時刻を読むので`<computes>`にはできず、`<reads>`にしています（[GetSecondsSinceEpoch](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)）。
@@ -77,7 +76,6 @@ daily_bonus_device := class(creative_device):
 
 ### 保存するのは、最後に受け取った日だけ
 ```verse
-# 断片
 daily_bonus_data := class<final><persistable>:
     LastClaimDay:int = -1
 ```
@@ -85,7 +83,6 @@ daily_bonus_data := class<final><persistable>:
 
 ### 記録が無い場合と、古くない場合を分ける
 ```verse
-# 断片
     if (Data := DailyBonusData[Player]):
         Data.LastClaimDay < Today
 ```
@@ -95,7 +92,6 @@ daily_bonus_data := class<final><persistable>:
 
 ### 確認と記録を、同じ関数の中で終える
 ```verse
-# 断片
 TryClaimToday(Player:player)<decides><transacts>:void =
     Player.IsActive[]
     Today := TodayInJst[]
@@ -104,7 +100,6 @@ TryClaimToday(Player:player)<decides><transacts>:void =
 
 ### 2つのifは、elseの意味を保つために分ける
 ```verse
-# 断片
         if (Player := player[Agent]):
             if (TryClaimToday[Player]):
                 Granter.GrantItem(Agent)
@@ -130,7 +125,6 @@ TryClaimToday(Player:player)<decides><transacts>:void =
 足す秒数を、9時間から5時間引いた4時間分にします。
 
 ```verse
-# 断片
 JstOffsetSeconds:float = 14400.0
 ```
 

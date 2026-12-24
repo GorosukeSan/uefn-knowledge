@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 X<protected>:int = 1
 F<protected>():void = {}
 c := class<protected>:

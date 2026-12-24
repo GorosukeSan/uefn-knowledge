@@ -105,7 +105,6 @@ placed_camera_component<public> := class<final_super>(component):
 - `modifier_stack.AddModifier(Modifier:modifier(t))<transacts>:cancelable` takes one argument and adds to the end of the stack (since v43.10; the position argument and `FirstPosition` / `LastPosition` are not in the v44.00 digest).
 
 ```verse
-# fragment
 # A look-only modifier meant for every camera (for example, a shake) goes on Presentation
 # Get Director with GetCameraDirector from 1. ShakeModifier is your own modifier(camera_state), made as in 3
 Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
@@ -146,7 +145,6 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 - Physical camera: `camera_body.ISO` / `ShutterSpeed` (seconds) affect exposure only when `camera_state.PhysicalCameraWeight` exceeds 0.5. `camera_lens.FocusDistance:?float` (cm; no depth of field if unset).
 
 ```verse
-# fragment
 # FOV and near clipping plane (example)
 set Camera.FieldOfView = 90.0 * PiFloat / 180.0
 set Camera.NearClippingPlaneDistance = option{10.0}

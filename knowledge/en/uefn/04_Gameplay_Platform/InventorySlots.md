@@ -102,7 +102,6 @@ The 9th and 10th were neither shown nor selectable in both cases.
 
 #### Equip an item that is not on the HUD
 ```verse
-# fragment
 for (Hotbar : Player.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
     Items := for (Item : Hotbar.Entity.GetEntities(), Part := Item.GetComponent[item_component]) { Part }
     if (Found := Items[Index]):

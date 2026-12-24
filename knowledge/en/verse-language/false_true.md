@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 B:logic = true
 O:?int = false          # empty option
 A:[]false = array{}     # false as a type

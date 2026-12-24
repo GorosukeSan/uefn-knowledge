@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F():void = 1
 X:void = 2
 ```

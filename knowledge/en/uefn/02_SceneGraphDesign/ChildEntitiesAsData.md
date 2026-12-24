@@ -12,7 +12,6 @@
 
 ### 1. Replace an array @editable with "element component + container component"
 ```verse
-# fragment
 # Avoid: @editable AllowedIds:[]string = array{}
 
 allowed_id_component<public> := class<final_super>(component):
@@ -34,7 +33,6 @@ List (allowed_id_list_component)
 
 ### 2. Provide a generic function that looks only at direct children
 ```verse
-# fragment
 (E:entity).GetChildComponents<public>(T:castable_subtype(t) where t:subtype(component)):[]t =
     for (Child : E.GetEntities(), C := Child.GetComponent[T]):
         C

@@ -5,7 +5,7 @@
 
 ## 書き方
 ```verse
-# 断片（digest に出てくる形。自分のコードには書けない）
+# digest に出てくる形。自分のコードには書けない
 @available {MinUploadedAtFNVersion := 4400}
 ```
 

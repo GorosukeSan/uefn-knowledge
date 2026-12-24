@@ -221,7 +221,7 @@ per_player_label_device<public> := class(creative_device):
 - Fix: set `HorizontalAlignment` of that slot to `Fill`. The width received is then always the frame width. `WrapWidth` still works when it is narrower.
 
 ```verse
-# fragment: put lines whose text changes, such as descriptions or status, with Fill
+# Put lines whose text changes, such as descriptions or status, with Fill
 stack_box_slot{Widget := StateText, HorizontalAlignment := horizontal_alignment.Fill}
 ```
 

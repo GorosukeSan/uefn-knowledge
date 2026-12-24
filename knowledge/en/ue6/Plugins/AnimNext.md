@@ -44,7 +44,7 @@ For gradual migration there is an `AnimNext Graph` node that you place in an exi
 From Verse you have `skeletal_animation`, `PlaySkeletalAnimation`, `easing_window` and `EaseOut` (all `@experimental`). Put the mesh and animation in a plugin with asset reflection and Scene Graph animation enabled, and each becomes a Verse class.
 
 ```verse
-# fragment (MyWalk is a skeletal_animation class generated from an asset; the name is an example)
+# MyWalk is a skeletal_animation class generated from an asset; the name is an example
 if (Result := Entity.PlaySkeletalAnimation[MyWalk{IsLooping := true}]):
     Print("playing")
 ```

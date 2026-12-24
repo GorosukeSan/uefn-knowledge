@@ -84,7 +84,6 @@ progress_device := class(creative_device):
 ## 解説
 ### 保存したい値はモジュール直下のweak_mapに置く
 ```verse
-# 断片
 var ProgressMap:weak_map(player, progress_data) = map{}
 ```
 ふつうの変数やcomponentのmapは、セッションが終われば消えます。`weak_map(player, ...)`は保存データとして扱われ、値の型は`<persistable>`でなければいけません。数や一覧の取得はできないので、「自分の記録を読む」使い方に向いています（[weak_map](../../verse-language/weak_map.md)）。
@@ -93,7 +92,6 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 
 ### 読み書きの先頭でIsActiveを確かめる
 ```verse
-# 断片
     Player.IsActive[]
     if (Data := ProgressMap[Player]):
         Data.BestStage
@@ -106,7 +104,6 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 
 ### 「伸びたときだけ」を条件の行にする
 ```verse
-# 断片
     Player.IsActive[]
     Stage > LoadBestStage[Player]
     set ProgressMap[Player] = progress_data{BestStage := Stage}
@@ -115,7 +112,6 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 
 ### 保存できたことを、表示の条件にする
 ```verse
-# 断片
         if (Player := player[Agent], SaveBestStage[Player, Stage]):
             MessageDevice.Show(Agent, BestText(Stage))
 ```
@@ -134,7 +130,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ## 「こうしたい」のとき
 ### 保存する項目を増やしたい
 ```verse
-# 断片: 項目を足す。新しいフィールドには既定値を付け、書くときは全部の値を写す
+# 項目を足す。新しいフィールドには既定値を付け、書くときは全部の値を写す
 progress_data := class<final><persistable>:
     BestStage:int = 0
     ClearCount:int = 0

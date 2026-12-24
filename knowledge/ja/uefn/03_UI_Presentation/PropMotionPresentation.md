@@ -91,7 +91,7 @@ shrink_out_component<public> := class<final_super>(component):
 creative_propをふわふわさせたい場合は、`Prop.GetAnimationController[]`を使います。上昇と下降の2つの`keyframe_delta`（Zの±、EaseInOut）を`SetAnimation(..., ?Mode := animation_mode.Loop)`で設定して、`Play()`するだけです。Verseから毎フレーム動かす必要はありません。
 
 ```verse
-# 断片: 上昇の 1 つだけ。下降は Z を逆符号にした同じ形で、`GetAnimationController[]` が成功する分岐の中で 2 つを配列にして `SetAnimation` する
+# 上昇の 1 つだけ。下降は Z を逆符号にした同じ形で、`GetAnimationController[]` が成功する分岐の中で 2 つを配列にして `SetAnimation` する
 # 上昇（v44.00 以降の書き方の例）
 Up := keyframe_delta:
     DeltaTransform := (/Verse.org/SpatialMath:)transform{Translation := (/Verse.org/SpatialMath:)vector3{Up := 30.0}}

@@ -45,7 +45,7 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 ### Scene GraphのVerseから再生する
 
 ```verse
-# 断片（MyWalk はアセットから作られる skeletal_animation のクラス。名前は例）
+# MyWalk はアセットから作られる skeletal_animation のクラス。名前は例
 if (Result := Entity.PlaySkeletalAnimation[MyWalk{IsLooping := true}]):
     Print("playing")
 ```

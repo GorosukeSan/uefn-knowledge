@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 limits := class<final>:       # 継承を禁止
     F<final>():int = 1        # override を禁止
     X<final>:int = 1          # 上書きを禁止

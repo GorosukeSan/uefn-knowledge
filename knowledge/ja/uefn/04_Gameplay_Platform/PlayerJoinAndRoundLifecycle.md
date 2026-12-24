@@ -166,7 +166,7 @@ v43.10の時点では、クライアントの読み込み完了をVerseから知
 ### 10. 現在のラウンド番号を取る
 
 ```verse
-# 断片: using は /Fortnite.com/Game と /Verse.org/SceneGraph など
+# using は /Fortnite.com/Game と /Verse.org/SceneGraph など
 GetRoundNumber(Owner:entity)<transacts><decides>:int =
     Owner.GetSimulationEntity[].GetFortRoundManager[].RoundNumber
 ```

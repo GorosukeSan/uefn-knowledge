@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 door_state := enum{Closed, Open}
 direction := enum:
     North

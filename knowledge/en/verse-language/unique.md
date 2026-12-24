@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 c := class<unique>:
 i := interface<unique>:
 ```

@@ -149,7 +149,6 @@ Callers only add; only `Drain` knows the order and the gap. However many places 
 ### Explanation
 #### Hold the queue in a per-player class
 ```verse
-# fragment
 toast_queue_state := class:
     CloseEvent:event() = event(){}
     var Pending:[]message = array{}
@@ -161,7 +160,6 @@ The queue, the running mark and the stop signal share a lifetime, so they are bu
 
 #### Put "create if missing" in a decides function
 ```verse
-# fragment
     GetState(Player:player)<decides><transacts>:toast_queue_state =
         if (not States[Player]):
             set States[Player] = toast_queue_state{}
@@ -171,7 +169,6 @@ In `Push`, the order `Player.IsActive[], State := GetState[Player]` avoids creat
 
 #### Raise the mark before spawning
 ```verse
-# fragment
             if (not State.Running?):
                 set State.Running = true
                 spawn{Drain(Player, State)}
@@ -180,7 +177,6 @@ A spawned task runs at once up to its first wait. `Drain` normally waits at leas
 
 #### Drop the oldest when over the limit
 ```verse
-# fragment
             Extra := State.Pending.Length - MaxPending
             if (Extra > 0, Kept := State.Pending.Slice[Extra]):
                 set State.Pending = Kept
@@ -189,7 +185,6 @@ The excess is cut after adding, so the newest notices remain. `Slice[]` can fail
 
 #### Take out, then show; break when empty
 ```verse
-# fragment
                 if (Text := State.Pending[0], Rest := State.Pending.Slice[1]):
                     set State.Pending = Rest
                     ShowOne(Player, Text)
@@ -208,7 +203,6 @@ Removing `State` from the map does not end the running task, which keeps its own
 
 #### Stop double join notices by checking the state
 ```verse
-# fragment
         if (not States[Player]):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
@@ -223,7 +217,7 @@ The join event has been seen arriving twice for the same player ([effect specifi
 ### Variations
 #### Push from another component
 ```verse
-# fragment: call from another component on the same entity
+# Call from another component on the same entity
     ItemText<localizes>:message = "You got an item"
 
     NotifyPickup(Player:player):void =
@@ -234,7 +228,7 @@ If the queue lives on another entity, change how you look it up.
 
 #### Discard the queued notifications
 ```verse
-# fragment: add to the class; the one on screen still finishes
+# Add to the class; the one on screen still finishes
     Clear<public>(Player:player):void =
         if (State := States[Player]):
             set State.Pending = array{}

@@ -108,7 +108,6 @@ vote_select_device := class(creative_device):
 ## 解説
 ### ボタンの番号は、購読する物に持たせる
 ```verse
-# 断片
 vote_listener := class:
     Owner:vote_select_device
     ChoiceIndex:int
@@ -117,14 +116,12 @@ vote_listener := class:
 
 ### 1人1票は、mapの上書きで作る
 ```verse
-# 断片
         if (Player := player[Agent], set Votes[Player] = ChoiceIndex) {}
 ```
 キーが人なので、押し直すと値が置き換わるだけです。「投票済みか」を調べる分岐はいりません。`agent`が`player`でない場合も、`set`が失敗した場合も「何もしない」なので、1つの条件にまとめ、本体は空にしています。押し直しを禁じたい場合は、`not Votes[Player]`を条件に足します。
 
 ### 合計は、締め切りのときに数える
 ```verse
-# 断片
         for (Key -> Value : Votes, Value = ChoiceIndex):
             set Count += 1
 ```
@@ -132,7 +129,6 @@ vote_listener := class:
 
 ### 締め切りは、何回呼んでも同じにする
 ```verse
-# 断片
         for (Subscription : Subscriptions):
             Subscription.Cancel()
         set Subscriptions = array{}
@@ -141,7 +137,6 @@ vote_listener := class:
 
 ### 同票は、候補を集めてから引く
 ```verse
-# 断片
             if (Count > BestCount):
                 set BestCount = Count
                 set Winners = array{Index}
@@ -152,7 +147,6 @@ vote_listener := class:
 
 ### 当選と仕掛けを、1つの条件で取る
 ```verse
-# 断片
         if (Winner := Winners[GetRandomInt(0, Winners.Length - 1)], Trigger := ResultTriggers[Winner]):
 ```
 配列の読み取りは失敗する可能性があるので、番号とトリガーの両方が取れたときだけ進みます。番号が対応するトリガーが無ければ、表示も仕掛けも動きません。`GetRandomInt`は両端を含むので、上限は`Length - 1`です。`<transacts>`なので、条件の中でも呼べます（[GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)）。
@@ -169,7 +163,7 @@ vote_listener := class:
 ## 「こうしたい」のとき
 ### 全員が投票したらすぐ締め切りたい
 ```verse
-# 断片: OnBegin の Sleep(VoteSeconds) を WaitForVotes() に替え、この関数を足す
+# OnBegin の Sleep(VoteSeconds) を WaitForVotes() に替え、この関数を足す
     WaitForVotes()<suspends>:void =
         race:
             Sleep(VoteSeconds)
@@ -185,7 +179,7 @@ vote_listener := class:
 
 ### 誰も投票しなかったら決まったものにしたい
 ```verse
-# 断片: Decide の先頭に足す。誰も投票しなければ 1 番にする
+# Decide の先頭に足す。誰も投票しなければ 1 番にする
         if (Votes.Length = 0, Default := ResultTriggers[0]):
             Default.Trigger()
             return

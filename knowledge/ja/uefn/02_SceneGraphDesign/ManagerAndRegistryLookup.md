@@ -67,7 +67,6 @@ Managerが管理対象を集めるときは、`Entity.FindDescendantComponents`�
 ### 4. 結果をoptionでキャッシュ
 
 ```verse
-# 断片
 var CachedRegistry:?registry_component = false
 GetRegistry()<decides><transacts>:registry_component =
     if (C := CachedRegistry?) then C
@@ -94,7 +93,6 @@ IDのように「同じentityのcomponentだけ」を前提にするものは、
 mapから1件だけ除きたい場合は、そのキー以外を詰め直します。
 
 ```verse
-# 断片
 Forget(Agent:agent):void =
     var Kept:[agent]runner = map{}
     for (Key -> Value : Runners, Key <> Agent):

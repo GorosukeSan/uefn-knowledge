@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name(Args)<decides><transacts>:return_type      # either order
 Name(Args)<computes><decides>:return_type       # a check that touches no state
 Use(G(:int)<computes><decides>:int)             # allowed on function types

@@ -14,7 +14,7 @@ Verseで`particle_system_component`をキャラクターentityに付けると、
 ### 1. User Parameterは生成クラスのvarとして直接書く
 
 ```verse
-# 断片（NS_Beam はアセットリフレクションで生成される型）
+# NS_Beam はアセットリフレクションで生成される型
 UpdateBeam(Beam:NS_Beam, From:vector3, To:vector3):void =
     set Beam.BeamStart = From
     set Beam.BeamEnd = To
@@ -27,7 +27,7 @@ UpdateBeam(Beam:NS_Beam, From:vector3, To:vector3):void =
 ### 2. 書き換えの注意
 
 ```verse
-# 断片（NS_Sparks はアセットリフレクションで生成される型）
+# NS_Sparks はアセットリフレクションで生成される型
 # 呼び出し側: suspends の文脈から。例: spawn{Burst(Parent, At, Tint, 3.0)}
 Burst(Parent:entity, At:transform, Tint:color, Seconds:float)<suspends>:void =
     E := entity{}

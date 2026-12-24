@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(X:any):void
 []any
 [int]any

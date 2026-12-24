@@ -60,7 +60,6 @@ squad_tracker<public> := class:
 - Division of a float by zero does not fail and gives Inf. `Sqrt(-1.0)` is NaN, and `ArcSin(2.0)` is clamped into range. Validate input with `X.IsFinite[]`.
 - In Verse, `NaN = NaN` succeeds (so NaN can be a map key).
 ```verse
-# fragment
 if (Q := Total / Count):        # fails if Count = 0
     PerPlayer:int = Floor(Q)    # rational -> int
 ```
@@ -68,7 +67,6 @@ if (Q := Total / Count):        # fails if Count = 0
 ### 4. The range of int differs by runtime
 An int in the Verse VM is arbitrary precision, but BPVM (the current UEFN runtime) uses 64 bits, and overflow is a runtime error. An int beyond 64 bits can be neither string-interpolated nor persisted (-> [PersistableTypeRules](PersistableTypeRules.md)). Keep accumulated values within 64 bits.
 ```verse
-# fragment
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))
 ```
 

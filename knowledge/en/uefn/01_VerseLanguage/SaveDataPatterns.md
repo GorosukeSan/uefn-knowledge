@@ -12,7 +12,7 @@
 ## Solution
 ### 1. Only two entry points, with IsActive first
 ```verse
-# fragment (the whole is in the complete example in 2)
+# The whole is in the complete example in 2
 save_data := class<final><persistable>:
     DataVersion:int = 1             # use a literal as the default (a constant from the same module caused a linker cycle)
     Coins:int = 0

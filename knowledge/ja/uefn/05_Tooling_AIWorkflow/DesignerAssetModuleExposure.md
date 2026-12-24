@@ -14,7 +14,6 @@ v43.00のリリースノートでは、リフレクトされたアセットを�
 まずはBuildAllで、`using`や修飾付きの参照だけで通るか確かめます。3593が出るときや、v42以前のプロジェクトを保守するときだけ、専用の.verseファイルを1つ作ります。
 
 ```verse
-# 断片
 # 参照元: 演出用 component（アイコン）
 ExternalAssets<public> := module:
     UI<public> := module:

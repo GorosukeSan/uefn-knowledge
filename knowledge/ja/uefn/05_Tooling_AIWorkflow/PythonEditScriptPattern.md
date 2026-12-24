@@ -39,7 +39,7 @@
 
 ### 5. 単一トランザクション
 ```python
-# 断片（`resolved` は preflight で解決した (actor, prop, value) の一覧）
+# `resolved` は preflight で解決した (actor, prop, value) の一覧
 with unreal.ScopedEditorTransaction("Apply layout changes"):
     for actor, prop, value in resolved:
         actor.set_editor_property(prop, value)
@@ -84,7 +84,7 @@ MCPの`execute_python`で流すとき、v44.00では最後の式の値が結果�
 なので、previewの変更予定やapplyの件数はdictにまとめて、スクリプトの最後の行に置きましょう。v43.xまでは最後の式の値が返らなかったので、`print`やログ、ファイルで結果を受け取っていました。
 
 ```python
-# 断片（`MODE`・`resolved`・`unresolved`・`changed` は呼び出し側で作ったもの）
+# `MODE`・`resolved`・`unresolved`・`changed` は呼び出し側で作ったもの
 import unreal, json          # import は最上位だけ（関数の中は不可）
 report = {"mode": MODE, "resolved": len(resolved), "unresolved": unresolved, "changed": changed}
 report                       # 最後の式 = MCP の結果

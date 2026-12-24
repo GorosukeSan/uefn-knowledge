@@ -72,7 +72,6 @@ lap_demo<public> := class:
 - The `(local:)` qualifier exists. The v43 digest itself uses it for parameters, such as `(local:)Red:float` and `(local:)Prompt:message` (where a parameter name overlaps a function or field name in the same scope). The identifier `local` was deprecated in language version 1 (→ [VersionMigration](VersionMigration.md)).
 - Use it when a parameter or local variable would end up with the same name as an outer definition. In your own code, though, making the name more specific is more readable (→ [NameResolutionAndModules](NameResolutionAndModules.md), section 1).
 ```verse
-# fragment
 SetRespawn((local:)Respawn:logic):void =   # no collision even if a method named Respawn exists
     set RespawnEnabled = (local:)Respawn   # qualify it in the body too
 ```
@@ -89,7 +88,6 @@ SetRespawn((local:)Respawn:logic):void =   # no collision even if a method named
 - Doing the `set` in `OnAddedToScene`, after `(super:)OnAddedToScene()`, passes.
 
 ```verse
-# fragment
 item_name_description := class(description_component):
     OnAddedToScene<override>():void =
         (super:)OnAddedToScene()

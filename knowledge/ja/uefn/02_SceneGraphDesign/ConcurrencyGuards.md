@@ -71,7 +71,7 @@ auto_close_component<public> := class<final_super>(component):
 
 ### 4. Awaitの前に今の状態を確認する
 ```verse
-# 断片（IsAllReady・AgentsUpdatedEvent は呼ぶ側の component が持つ）
+# IsAllReady・AgentsUpdatedEvent は呼ぶ側の component が持つ
 AwaitReady()<suspends>:void =
     loop:
         if (IsAllReady[]) then break      # 先に確認
@@ -82,7 +82,7 @@ AwaitReady()<suspends>:void =
 
 ### 5. raceとdeferで終わり方を1つにまとめる
 ```verse
-# 断片（Setup・Cleanup・Await 系は呼ぶ側の component が持つ。RunSession は spawn か suspends の文脈から呼ぶ）
+# Setup・Cleanup・Await 系は呼ぶ側の component が持つ。RunSession は spawn か suspends の文脈から呼ぶ
 RunSession(P:player)<suspends>:void =
     Setup(P)
     defer:

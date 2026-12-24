@@ -21,7 +21,6 @@ If you design without knowing the constraints of standard components, you find o
 
 ### 3. Substitute FindSweepHits (sweeping a point) for raycasts
 ```verse
-# fragment
 # Own helper (not an official API): returns the agent if the entity or one of its ancestors is an agent. Used to identify characters and their held items
 (E:entity).FindRootAgent<public>()<decides><transacts>:agent =
     if (A := agent[E]) then A else E.GetParent[].FindRootAgent[]
@@ -41,7 +40,6 @@ FindGroundBelow(Start:transform, Length:float)<transacts>:?vector3 =
 - Compute the position as "start point + SourceHitDistance", not from ContactPosition.
 - **Getting the mesh that was hit (v43)**: `overlap_hit` / `sweep_hit` gained `SourceMeshHandle` / `TargetMeshHandle` (`mesh_part_handle`). `TargetMeshHandle.GetComponent[]` returns the `mesh_component` that was hit (the same as `TargetComponent`), `TargetMeshHandle.GetEntity[]` returns the other entity, and `SourceMeshHandle.GetComponent[]` returns your own mesh. They work for both Overlap and Sweep (v43.00). The handle type itself is `<epic_internal>` (you cannot create one), and `GetComponent[]` / `GetEntity[]` fail for a counterpart you cannot access, so read them in a failure context.
 ```verse
-# fragment
 for:
     Hit : Entity.FindOverlapHits()
     Mesh := Hit.TargetMeshHandle.GetComponent[]
@@ -58,7 +56,6 @@ do:
 - The v43 release notes state that an Overlap / Sweep in the same frame **right after moving a placed entity** reflects the new position. An entity **added in the same frame** is a different case ([RuntimeEntityConstruction](RuntimeEntityConstruction.md), item 4).
 - Do not wait for physics results (coming to rest, no longer touching) with a fixed Sleep; use "poll the condition and return false on timeout". A Sleep alone may not line up physics and Verse timing.
 ```verse
-# fragment
 AwaitUntil(Check:type{_()<transacts>:logic}, MaxSeconds:float)<suspends>:logic =
     var Elapsed:float = 0.0
     loop:

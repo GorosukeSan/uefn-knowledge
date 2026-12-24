@@ -30,7 +30,6 @@
 - The only functions you can call in an initializer are standard ones marked `<converges>` in the digest, such as `MakeProxyListenable`. With the v44.10 type checker, `MakeColorFromHex` and `MakeRotationFromYawPitchRollDegrees` pass, while `Sqrt` and `ToString`, which have no `<converges>`, give 3582. `<converges>` cannot be put on your own functions, so **passing a referenced value to your own function is still 3582 in v43 and later**. You can pass it to `MakeProxyListenable` (-> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
 - Operators: built-in operators (`+` `*` on int, float and so on) can be used in an initializer. Operators you define on your own types (`operator'+'` and so on; see [OverloadRules](OverloadRules.md)) count as function calls and give 3582. With the v44.10 type checker, `+` on vector3 also gives 3582, while operators marked `<converges>` in the digest, such as `*` on color, can be used.
 ```verse
-# fragment
 grid := class:
     Columns<final>:int = 8
     Rows<final>:int = 4
@@ -112,7 +111,6 @@ ticket_office<public> := class:
 - A subclass constructor initializes its own fields first and delegates to the parent constructor last.
 - **Fields written before delegating to another constructor of the same class remain.** Even if the delegate writes the same field, the value written first wins. The official docs say "initialization before delegation is ignored", but in a v43.00 session the value written first remained.
 ```verse
-# fragment
 probe_data := class:
     A:int = 0
     B:int = 0
@@ -127,7 +125,6 @@ MakeQ<constructor>(X:int) := probe_data:
 - So the save-data pattern of "delegate to a copy constructor while overwriting only some fields" (-> step 2 of [SaveDataPatterns](SaveDataPatterns.md)) can be used as is.
 - This also works with the standard clone constructors. v43's `CloneCameraLens` / `CloneCameraBody` / `CloneCameraState` (copies of camera values) give a copy with the same values as the original when called as is. Writing only the fields you want to change before the delegation produced a copy that differs only there (in the example below only the focal length is 85mm and the rest, such as the aperture, keep the original values). For camera usage see `../03_UI_Presentation`.
 ```verse
-# fragment
 MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
     FocalLengthMillimeters := 85.0       # what is written before delegation remains
     CloneCameraLens<constructor>(Src)

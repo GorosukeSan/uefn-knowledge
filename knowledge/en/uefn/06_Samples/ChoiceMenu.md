@@ -167,7 +167,6 @@ choice_menu_device := class(creative_device):
 ### Explanation
 #### Make a receiver that gives each button a number
 ```verse
-# fragment
 menu_click_relay := class:
     Index:int
     Picked:event(int)
@@ -181,7 +180,6 @@ All receivers feed the same `Picked`, so there is a single place to wait.
 
 #### Build the array with for, then subscribe
 ```verse
-# fragment
             Buttons := for (Choice : Choices):
                 button_loud{DefaultText := Choice.Label}
 ```
@@ -189,7 +187,6 @@ A `for` returns an array of the body values, so the list of choices becomes the 
 
 #### Return the answer as ?int
 ```verse
-# fragment
     Ask(Player:player)<suspends>:?int =
         var Result:?int = false
 ```
@@ -199,7 +196,6 @@ Only the branch where a button was picked writes `Result`. If either of the othe
 
 #### Put the cleanup in a defer right after adding
 ```verse
-# fragment
             defer:
                 PlayerUI.RemoveWidget(Root)
                 for (Click : Clicks):
@@ -211,7 +207,6 @@ The `defer` for the "open" mark is at the top of `Run` and clears it after the a
 
 #### One update before waiting
 ```verse
-# fragment
                 Sleep(0.0)
                 if (First := Buttons[0]):
                     PlayerUI.SetFocus(First)
@@ -230,7 +225,6 @@ The guard against a second menu is the same "check and mark in one `if`" as in t
 
 #### Expose a listenable
 ```verse
-# fragment
     ChosenEvent<public>():listenable(tuple(player, int)) =
         ChosenSignal
 ```
@@ -245,7 +239,7 @@ Who picked which number goes out as a tuple, and outside code cannot `Signal` it
 ### Variations
 #### Receive the result in another device
 ```verse
-# fragment: another creative_device; set Menu to the choice_menu_device in the level
+# Another creative_device; set Menu to the choice_menu_device in the level
     @editable
     Menu:choice_menu_device = choice_menu_device{}
 
@@ -259,7 +253,7 @@ Who picked which number goes out as a tuple, and outside code cannot `Signal` it
 
 #### Close when time runs out
 ```verse
-# fragment: replace the race in AwaitPick; after 15 seconds it closes with false
+# Replace the race in AwaitPick; after 15 seconds it closes with false
         race:
             block:
                 Sleep(0.0)

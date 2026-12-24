@@ -32,7 +32,7 @@
   - When only inspecting, take a `.copy()` before touching, or do not touch.
   - To change it, edit a copy and write it back with `set_editor_property("name", new_value)`.
   ```python
-  # Fragment (`comp` is an already-obtained component)
+  # `comp` is an already-obtained component
   loc = comp.get_editor_property("relative_location").copy()
   loc.x += 100
   with unreal.ScopedEditorTransaction("Move"):

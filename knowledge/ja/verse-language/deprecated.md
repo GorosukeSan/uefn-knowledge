@@ -5,7 +5,7 @@
 
 ## digestに出てくる形
 ```verse
-# 断片（digest に出てくる形。自分のコードには書けない）
+# digest に出てくる形。自分のコードには書けない
 @deprecated
 @deprecated {Message := "Use ... instead."}
 ```

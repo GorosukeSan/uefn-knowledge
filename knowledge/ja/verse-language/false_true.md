@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 B:logic = true
 O:?int = false          # 空の option
 A:[]false = array{}     # 型としての false

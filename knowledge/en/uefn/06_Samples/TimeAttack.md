@@ -100,7 +100,6 @@ The time of a run in progress belongs to this game only, while the best time mus
 ### Explanation
 #### Separate the saved value from the running one
 ```verse
-# fragment
 time_attack_record := class<final><persistable>:
     BestSeconds:float = 0.0
 
@@ -112,7 +111,6 @@ The float is wrapped in a type so that fields can be added later.
 
 #### Forget the start time first at the goal
 ```verse
-# fragment
             # Touching the goal again records nothing
             Forget(Player)
             Report(Player, Elapsed)
@@ -121,7 +119,6 @@ The float is wrapped in a type so that fields can be added later.
 
 #### Take "is it a new best" as a value before saving
 ```verse
-# fragment
         IsBest := logic{Player.IsActive[], IsNewBest[Player, Elapsed]}
 ```
 The result is used twice, for saving and for the message. Asking again after saving would compare the time with itself and answer "not a new best". So judge once, before writing, and keep it in a `logic` ([logic](../../verse-language/logic.md)).
@@ -130,7 +127,6 @@ The result is used twice, for saving and for the message. Asking again after sav
 
 #### Treat "no record yet" as a new best too
 ```verse
-# fragment
     IsNewBest(Player:player, Elapsed:float)<reads><decides>:void =
         not SlowerThanRecord[Player, Elapsed]
 ```
@@ -140,14 +136,12 @@ It writes nothing, so its specifiers are `<reads><decides>` ([decides](../../ver
 
 #### Write inside the condition
 ```verse
-# fragment
         if (IsBest?, set TimeAttackRecords[Player] = time_attack_record{BestSeconds := Elapsed}) {}
 ```
 `set Map[Key]` needs a failure context. Whether it is not a new best or the write cannot happen, the answer is "do nothing", so both go in one condition with an empty body instead of two levels. `set StartTimes[Player]` in `OnStart` has the same shape.
 
 #### Turn the decimal into integers before showing it
 ```verse
-# fragment
             Total := Round[Elapsed * 100.0]
             Seconds := Quotient[Total, 100]
             Fraction := Mod[Total, 100]
@@ -165,7 +159,7 @@ Taking the difference of `GetSimulationElapsedTime` means no `loop` counting sec
 ### Variations
 #### Allow a retry
 ```verse
-# fragment: add to the class and subscribe ResetTrigger in OnBegin (retry)
+# Add to the class and subscribe ResetTrigger in OnBegin (retry)
     @editable
     ResetTrigger:trigger_device = trigger_device{}
 
@@ -177,7 +171,7 @@ Add `ResetTrigger.TriggeredEvent.Subscribe(OnReset)` to the subscriptions. A tri
 
 #### Announce the fastest player present
 ```verse
-# fragment: add to the class and call it at the end of Report; announces the fastest time of this session to everyone
+# Add to the class and call it at the end of Report; announces the fastest time of this session to everyone
     var SessionBest:?float = false
 
     LeaderText<localizes>(Player:player):message = "{Player} is now the fastest"

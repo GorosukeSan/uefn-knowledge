@@ -27,7 +27,7 @@
 
 ### 4. Keep one shared function that extracts the player from an overlapping entity
 ```verse
-# fragment: an extension-method example. Extracts the player from an overlapping entity
+# An extension-method example. Extracts the player from an overlapping entity
 (Other:entity).GetPlayerAgent()<decides><transacts>:player =
     Character := first:
         Component : Other.GetComponents()

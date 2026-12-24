@@ -53,7 +53,7 @@ for d in ar.get_assets(f):
 
 ### 4. Undo (transactions)
 ```python
-# fragment (`actors` is the list of actors to change; prepare it yourself)
+# `actors` is the list of actors to change; prepare it yourself
 with unreal.ScopedEditorTransaction("Apply layout") as t:
     for a in actors:
         a.set_editor_property(...)
@@ -64,7 +64,7 @@ with unreal.ScopedEditorTransaction("Apply layout") as t:
 
 ### 5. Progress display and cancel
 ```python
-# fragment (UE Python API). `items` is the array of elements to process
+# UE Python API. `items` is the array of elements to process
 with unreal.ScopedSlowTask(len(items), "Processing...") as task:
     task.make_dialog(True)                   # can_cancel=True
     for it in items:
@@ -86,7 +86,7 @@ with unreal.ScopedSlowTask(len(items), "Processing...") as task:
 - When you register a tick callback or delegate, save the handle and always remove it, both when finished and when the script stops with an error.
 
 ```python
-# Fragment (UE Python API)
+# UE Python API
 import unreal
 
 state = {"i": 0}
@@ -136,7 +136,7 @@ handle = unreal.register_slate_post_tick_callback(on_tick)
 - Finally, delete the empty folder (`delete_directory`) and check the dirty list to confirm nothing is left.
 
 ```python
-# fragment (replace with your own asset; deletion cannot be undone)
+# Replace with your own asset; deletion cannot be undone
 import unreal
 
 path = "/MyProject/_Check/M_Temp"   # an unsaved asset made by this script

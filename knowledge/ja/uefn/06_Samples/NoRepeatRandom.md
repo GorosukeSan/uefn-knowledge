@@ -66,7 +66,6 @@ topic_announcer_component<public> := class<final_super>(component):
 ## 解説
 ### 引いた状態を持つので、classにする
 ```verse
-# 断片
 shuffle_bag := class:
     Items:[]string
     var Bag:[]string = array{}
@@ -76,7 +75,6 @@ shuffle_bag := class:
 
 ### 引けなければ失敗にして、途中の書き換えも戻す
 ```verse
-# 断片
     Draw()<transacts><decides>:string =
         if (Bag.Length = 0):
             Refill()
@@ -86,14 +84,12 @@ shuffle_bag := class:
 
 ### 中で呼ぶ関数にも、巻き戻せる指定が要る
 ```verse
-# 断片
     Refill()<transacts>:void =
 ```
 `Draw`は`<decides>`なので、中は失敗コンテキストです。指定の無い関数は巻き戻せないので、そこからは呼べません（V3512）。`Refill`に`<transacts>`を付けると呼べるようになり、`Refill`の書き換えは`Draw`の失敗と一緒に取り消されます。中で使う`Shuffle`も`<transacts>`です（[transacts](../../verse-language/transacts.md)）。
 
 ### 先頭を取り出すのは、残りを作り直す操作
 ```verse
-# 断片
         Item := Bag[0]
         Rest := Bag.Slice[1]
         set Bag = Rest
@@ -104,7 +100,6 @@ shuffle_bag := class:
 
 ### 混ぜた結果は、条件の外で先に入れる
 ```verse
-# 断片
         Mixed := Shuffle(Items)
         set Bag = Mixed
 ```
@@ -112,7 +107,6 @@ shuffle_bag := class:
 
 ### 並べ直すのは、全部そろったときだけ
 ```verse
-# 断片
         if:
             Shown := Previous?
             Head := Mixed[0]
@@ -128,7 +122,6 @@ shuffle_bag := class:
 
 ### 引けなくても、待つ行は通る
 ```verse
-# 断片
         loop:
             if (Topic := Deck.Draw[]):
                 Print("next: {Topic}")
@@ -145,7 +138,6 @@ shuffle_bag := class:
 ### 偏りは気にせず、直前だけ避けたい
 
 ```verse
-# 断片
 # 0 から Count-1 のうち、Previous 以外を同じ確率で選ぶ
 PickExcept(Count:int, Previous:int)<transacts>:int =
     if (Count < 2):
@@ -162,7 +154,6 @@ Count-1個の中から選んで、直前の番号以降を1つずらします。
 ### プレイヤーごとに別の順番にしたい
 
 ```verse
-# 断片
 var Decks:[player]shuffle_bag = map{}
 
 DrawFor(Player:player)<transacts><decides>:string =

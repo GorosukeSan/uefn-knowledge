@@ -130,7 +130,6 @@ progress_bar_hud_component<public> := class<final_super>(component):
 ## 解説
 ### 1人分の部品と状態を、1つのclassにする
 ```verse
-# 断片
 progress_bar_view := class:
     Fill:color_block
     Label:text_block
@@ -144,7 +143,6 @@ progress_bar_view := class:
 
 ### 「無ければ作る」と「描く」は、ifを2つに分ける
 ```verse
-# 断片
         if (not Views[Player]):
             AddView(Player)
 ```
@@ -152,7 +150,6 @@ progress_bar_view := class:
 
 ### 描く条件は、1つにまとめる
 ```verse
-# 断片
         Clamped := Clamp(Ratio, 0.0, 1.0)
         if (View := Views[Player], Clamped <> View.Shown):
 ```
@@ -160,7 +157,6 @@ progress_bar_view := class:
 
 ### 割合の文字は、内側のifにする
 ```verse
-# 断片
             set View.Shown = Clamped
             View.Fill.SetDesiredSize(vector2{X := BarWidth * Clamped, Y := BarHeight})
 ```
@@ -170,7 +166,6 @@ progress_bar_view := class:
 
 ### 時間からの割合は、0で割らない形にする
 ```verse
-# 断片
         Duration := Max(FillSeconds, TickSeconds)
         loop:
             Ratio := (GetSimulationElapsedTime() - StartTime) / Duration
@@ -179,7 +174,6 @@ progress_bar_view := class:
 
 ### 片付けは、画面が取れる人だけ外してからmapを空にする
 ```verse
-# 断片
         for (Player -> View : Views, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(View.Root)
 ```
@@ -193,7 +187,7 @@ progress_bar_view := class:
 ## 「こうしたい」のとき
 ### 集めた数を出したい
 ```verse
-# 断片: class に足す。OnSimulate は消し、拾うたびに呼ぶ
+# class に足す。OnSimulate は消し、拾うたびに呼ぶ
     ShowCollected<public>(Player:player, Collected:int, Goal:int):void =
         if (Goal > 0):
             SetProgress(Player, (Collected * 1.0) / (Goal * 1.0))
@@ -202,7 +196,7 @@ progress_bar_view := class:
 
 ### 満タンになったら色を変えたい
 ```verse
-# 断片: SetProgress の SetDesiredSize の下に足す
+# SetProgress の SetDesiredSize の下に足す
             if (Clamped >= 1.0):
                 View.Fill.SetColor(NamedColors.Green)
             else:

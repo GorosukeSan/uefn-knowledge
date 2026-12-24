@@ -24,7 +24,6 @@
 
 ### 2. Let keys be chosen with a `<castable>` class
 ```verse
-# fragment
 event_key<public> := class<abstract><castable>:
     @editable
     RequiredStates<public>:[]state_reference = array{}
@@ -81,7 +80,6 @@ Make textures and similar assets a `?texture` @editable rather than hard-coding 
 ### 7. "Choose a kind and have settings per kind": write it differently for humans and for MCP
 - If only a human operates it in the editor, putting a derived class of an abstract class in an @editable lets you choose the kind from a dropdown in the details panel and have separate @editable fields per chosen kind.
 ```verse
-# fragment
 flow_action<public> := class<abstract>{}
 flow_next<public> := class(flow_action):
     @editable
@@ -91,7 +89,6 @@ flow_finish<public> := class(flow_action){}
 ```
 - But with MCP as of v43.00, these nested instances are hard to operate (the constraint in section 1 above). If you want to build through MCP / Python, **write the same shape as derived components**, and choose the kind by "which derived component is attached".
 ```verse
-# fragment
 flow_action_component<public> := class<abstract><final_super>(component){}   # base of the family
 flow_next_component<public> := class(flow_action_component):                # do not put <final_super> on derived classes
     @editable

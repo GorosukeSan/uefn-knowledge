@@ -17,7 +17,7 @@
 - To call other tools use `call_tool` (from the toolset description; see `read_me` for the syntax). On v43.x you could write `r = await toolset_registry.execute_tool(...)` at top level and calling mutating tools did not deadlock. The form below is the one used on v43.x. `toolset_registry` can give a `NameError`, so on v44.00 use `call_tool`.
 
 ```python
-# fragment (the form used on v43.x)
+# The form used on v43.x
 # Await a tool result at the top level of MCP's execute_python
 import toolset_registry   # at top level (not inside a function)
 r = await toolset_registry.execute_tool("<toolset>", "<tool name>", {})
@@ -31,7 +31,7 @@ r  # the last expression becomes the MCP result
 This is the form that was run on v43.00. `parent_external_window_to_slate` is written so that the script continues even if it fails.
 
 ```python
-# Fragment (`show` is your own function that displays a result)
+# `show` is your own function that displays a result
 import queue, threading, tkinter as tk
 try:
     import unreal

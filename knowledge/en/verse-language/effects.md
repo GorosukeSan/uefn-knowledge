@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name()<reads><decides>:int
 c := class<computes>:
 ```

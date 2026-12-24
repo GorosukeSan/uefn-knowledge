@@ -16,7 +16,6 @@
 ### 1. キーは`<abstract><castable>`クラス、@editableはconcrete_subtype
 
 ```verse
-# 断片
 route_key := class<abstract><castable>:
 no_route_key := class<concrete>(route_key):   # 何にも一致しないプレースホルダ（既定値用）
 
@@ -128,7 +127,6 @@ componentは、生成したあとにAddComponentsで足してあげます（`<tr
 ### 8. entitlement系は`<concrete>`必須、基底型を渡さない
 
 ```verse
-# 断片
 coin_entitlement := class<concrete>(entitlement):
     Consumable<override>:logic = true
 ```

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(A:comparable, B:comparable)<computes><decides>:void = A = B
 G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 ```

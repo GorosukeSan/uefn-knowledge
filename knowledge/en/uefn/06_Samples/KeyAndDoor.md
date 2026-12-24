@@ -104,14 +104,12 @@ The key and the door do not know each other. Both only look at the record keeper
 ### Explanation
 #### Keep the ownership record in neither the key nor the door
 ```verse
-# fragment
     var Holders<private>:[agent]logic = map{}
 ```
 If the key component held the record, the door would have to know which key. With one keeper on the parent, keys only write and doors only read. It is `private` with just `Give` and `HasKey` exposed, so the storage shape can change without touching callers. The map is keyed by `agent`, so the key survives a respawn.
 
 #### Test the value, not whether a row exists
 ```verse
-# fragment
     HasKey<public>(Agent:agent)<decides><reads>:void =
         Holders[Agent]?
 ```
@@ -121,7 +119,6 @@ It is `<decides>` rather than returning `logic` because the caller is `CanIntera
 
 #### Add your condition after the parent's
 ```verse
-# fragment
     CanInteract<override>(Agent:agent)<decides><reads>:void =
         (super:)CanInteract[Agent]
         MaybeKeyring?.HasKey[Agent]
@@ -132,14 +129,12 @@ You could instead check the key after `SucceededEvent`, but then the interaction
 
 #### A door with no keeper is a door that stays shut
 ```verse
-# fragment
     var MaybeKeyring<private>:?keyring_component = false
 ```
 The parent lookup happens once at start and the result is kept as an option. If nothing is found it stays empty, `MaybeKeyring?` fails, and nobody can open the door, so a placement mistake never opens it without a key. The key only needs the keeper inside `OnSimulate`, so it takes it in an `if:` and goes straight into the `loop`. A missing `Parent` or `Keyring` means the same thing, so they share one `if`.
 
 #### Remember the closed position once, before moving
 ```verse
-# fragment
         Closed := Entity.GetLocalTransform()
         Opened := transform:
             Translation := Closed.Translation + vector3{Up := OpenHeight}
@@ -161,7 +156,7 @@ The `loop` goes wait, open, sleep, close. During `Sleep` it is not at `Succeeded
 Add a removal function to `keyring_component` and call it when the door opens.
 
 ```verse
-# fragment (add to keyring_component)
+# Add to keyring_component
 Take<public>(Agent:agent):void =
     if (set Holders[Agent] = false) {}
 ```

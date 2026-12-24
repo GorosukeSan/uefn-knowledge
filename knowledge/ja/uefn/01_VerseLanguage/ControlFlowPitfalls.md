@@ -12,7 +12,6 @@
 ### 1. 束縛のスコープ
 
 ```verse
-# 断片
 if (First := Items[0], Second := Items[1]):   # カンマなら両方使える
     Swap(First, Second)
 ```

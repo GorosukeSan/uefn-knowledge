@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 for (X := 1..3) do X * 2          # one line
 for:                              # separate clauses
     X := 1..3

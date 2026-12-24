@@ -70,7 +70,6 @@ countdown_start_device := class(creative_device):
 ## 解説
 ### 「人数が足りる」を失敗する関数にする
 ```verse
-# 断片
     HasEnoughPlayers()<transacts><decides>:void =
         GetPlayspace().GetPlayers().Length >= MinPlayers
 ```
@@ -82,7 +81,6 @@ countdown_start_device := class(creative_device):
 
 ### 数え切れたかを、戻り値で返す
 ```verse
-# 断片
             if (not HasEnoughPlayers[]):
                 return false
             if (Remaining <= 0):
@@ -96,7 +94,6 @@ countdown_start_device := class(creative_device):
 
 ### 結果は一度受けてから調べる
 ```verse
-# 断片
             Completed := RunCountdown()
             if (Completed?):
                 break
@@ -122,7 +119,7 @@ countdown_start_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 一定時間たったら少人数でも始めたい
 ```verse
-# 断片: OnBegin を差し替える。待ち時間の上限を足す
+# OnBegin を差し替える。待ち時間の上限を足す
     @editable
     MaxWaitSeconds:float = 60.0
 
@@ -140,7 +137,7 @@ countdown_start_device := class(creative_device):
 
 ### 数え始めたら止めたくない
 ```verse
-# 断片: RunCountdown を差し替える。数え始めたら人数が減っても止めない
+# RunCountdown を差し替える。数え始めたら人数が減っても止めない
     RunCountdown()<suspends>:logic =
         var Remaining:int = CountdownSeconds
         loop:

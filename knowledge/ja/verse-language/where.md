@@ -25,7 +25,6 @@ CountOf(A:[]t, V:t where t:subtype(comparable))<transacts>:int =
 
 ## 書き方
 ```verse
-# 断片
 F(A:t, B:t where t:type):t
 G(A:t, B:u where t:type, u:type):t
 ```

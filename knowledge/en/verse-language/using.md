@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 using { /Verse.org/Simulation }
 using { Util }
 using{Obj}

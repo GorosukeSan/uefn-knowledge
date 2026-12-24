@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Scores[Name] or 0
 A[0] or B[0] or 0
 ```

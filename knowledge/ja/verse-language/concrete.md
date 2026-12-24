@@ -36,7 +36,6 @@ spawn_tableは「何を出すか」を型のまま持つclassです。Kindに`st
 
 ## 書き方
 ```verse
-# 断片
 enemy := class<concrete>:
 settings := struct<concrete>:
 ```

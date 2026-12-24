@@ -92,7 +92,6 @@ playerとキャラクターは別の木にいます。キャラクターのentit
 
 ### 走る速さを変えたい
 ```verse
-# 断片
 if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetComponent[fort_locomotion_component]):
     Locomotion.SetRunSpeed(700.0)
 ```

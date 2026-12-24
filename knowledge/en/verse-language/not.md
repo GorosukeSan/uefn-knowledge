@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 not Flag?
 not A = B
 not Items[0]

@@ -33,7 +33,7 @@
 
 ### 5. A single transaction
 ```python
-# Fragment (`resolved` is the list of (actor, prop, value) resolved in the preflight)
+# `resolved` is the list of (actor, prop, value) resolved in the preflight
 with unreal.ScopedEditorTransaction("Apply layout changes"):
     for actor, prop, value in resolved:
         actor.set_editor_property(prop, value)
@@ -70,7 +70,7 @@ def read_first_property(actor, candidates):
 - Write results to txt / JSON so the AI can read them.
 - When run through MCP `execute_python`, on v44.00 **the value of the last expression is returned as the result** (strings as is, anything else as JSON). `print` goes to the Output Log (LogPython) and is not in the result. Collect the preview plan or the apply counts in a dict and put it on the last line of the script. Up to v43.x the last expression's value was not returned, and results were received via `print` / log / file.
 ```python
-# Fragment (`MODE`, `resolved`, `unresolved` and `changed` are built by the caller)
+# `MODE`, `resolved`, `unresolved` and `changed` are built by the caller
 import unreal, json          # imports at top level only (not inside functions)
 report = {"mode": MODE, "resolved": len(resolved), "unresolved": unresolved, "changed": changed}
 report                       # last expression = the MCP result

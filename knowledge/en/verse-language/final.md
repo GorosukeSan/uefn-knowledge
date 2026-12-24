@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 limits := class<final>:       # cannot be derived
     F<final>():int = 1        # cannot be overridden
     X<final>:int = 1          # cannot be overwritten

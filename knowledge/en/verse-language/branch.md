@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 branch:
     Blink()            # a <suspends> call; several statements are also allowed
 ```

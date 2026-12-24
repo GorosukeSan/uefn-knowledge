@@ -206,7 +206,7 @@ round_timer_component<public> := class<final_super>(component):
 自分では進まないので、自分のループやティックから`timeline_update_range{PreviousTime, CurrentTime}`を渡して`Update`を呼んであげます。点は`timeline_element_point`で、`Time`が必須（初期化しないと3600）、`Update()`をoverrideします。区間は`timeline_element_span`で、`Begin` / `Update(Range)` / `End(Reason)`をoverrideします。
 
 ```verse
-# 断片（v44.10 のビルドで通った書き方を短くしたもの）
+# v44.10 のビルドで通った書き方を短くしたもの
 my_point := class(timeline_element_point):
     Update<override>():?timeline_update_interrupt =
         Print("point")

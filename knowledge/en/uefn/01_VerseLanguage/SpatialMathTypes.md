@@ -19,7 +19,6 @@ Convert back and forth with `SpatialMath.FromRotation(...)`, `FromTransform(...)
   - `fort_character.GetGlobalViewTransform()<transacts>:transform` (view position and orientation; the new-type version of `GetViewLocation` / `GetViewRotation`)
   - `keyframe_delta.DeltaTransform`
 ```verse
-# fragment
 # Target is a /Verse.org/SpatialMath transform
 Character.TeleportTo[Target.Translation, Target.Rotation]
 ```
@@ -60,7 +59,6 @@ teleport_pad_component<public> := class<final_super>(component):
 ### 2. Split `using` by file and pass across the boundary as a tuple
 In a file that uses only the Temporary family, reduce values to `tuple(float, float, float)`, and rebuild them in a file that uses `/Verse.org/SpatialMath`.
 ```verse
-# fragment
 # Verse.org side
 FromXYZ<internal>(XYZ:tuple(float, float, float))<computes>:vector3 =
     vector3{Forward := XYZ(0), Left := -XYZ(1), Up := XYZ(2)}
@@ -110,7 +108,6 @@ yaw_helper<public> := module:
 - Not affected: creating `vector2{X := 1.0, Y := 2.0}`, reading `.X` / `.Y`, and the vector3 versions of the functions (such as `Distance(A:vector3, B:vector3)`).
 - Fix (either one):
 ```verse
-# fragment
 # (a) In a file that uses only vector2, using only UI is enough (UI alone provides vector2 and the functions)
 using { /UnrealEngine.com/Temporary/UI }
 

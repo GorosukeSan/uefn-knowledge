@@ -13,7 +13,6 @@ MCPやPythonで確実にできるのは、entityをツリーとして配置す�
 
 ### 1. 配列を「要素component＋コンテナcomponent」に置き換える
 ```verse
-# 断片
 # 避ける: @editable AllowedIds:[]string = array{}
 
 allowed_id_component<public> := class<final_super>(component):
@@ -39,7 +38,6 @@ List (allowed_id_list_component)
 
 ### 2. 直下の子だけを見る汎用関数を用意する
 ```verse
-# 断片
 (E:entity).GetChildComponents<public>(T:castable_subtype(t) where t:subtype(component)):[]t =
     for (Child : E.GetEntities(), C := Child.GetComponent[T]):
         C

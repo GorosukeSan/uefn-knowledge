@@ -99,7 +99,6 @@ dialog_component<public> := class<final_super>(component):
 #### When you add a timeout
 Make one branch a `Sleep` and return a value of the same type from both branches. `RunRound` in the sample of 1 has the same shape.
 ```verse
-# fragment
 Cleared := race:
     block:
         RunSteps()
@@ -142,7 +141,6 @@ Derived classes do not need to write stop handling.
 
 ### 4. sync to "wait until both complete" / keep the base OnSimulate and add a watcher
 ```verse
-# fragment
 OnSimulate<override>()<suspends>:void =
     sync:
         (super:)OnSimulate()       # the base loop

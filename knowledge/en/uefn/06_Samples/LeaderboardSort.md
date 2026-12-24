@@ -86,7 +86,6 @@ Only the score map is kept; the board is rebuilt every time it is shown. Storing
 ### Explanation
 #### Read the current score, then add
 ```verse
-# fragment
             Current := Scores[Player] or 0
             if (set Scores[Player] = Current + 1):
                 ShowBoard()
@@ -95,7 +94,6 @@ For a first-time player `Scores[Player]` fails, so `or 0` supplies zero. `ShowBo
 
 #### Move the map into an array of structs before sorting
 ```verse
-# fragment
         Entries := for (Key -> Value : Scores):
             score_entry{Who := Key, Score := Value}
 ```
@@ -105,7 +103,6 @@ For a first-time player `Scores[Player]` fails, so `or 0` supplies zero. `ShowBo
 
 #### Write the comparison as "succeeds when left goes first"
 ```verse
-# fragment
     IsHigher(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score > Right.Score
 ```
@@ -115,7 +112,6 @@ For a tie neither order succeeds. `SortBy` is stable, so the input order remains
 
 #### Cut to the top entries in the for condition
 ```verse
-# fragment
         Lines := for (Index -> Entry : Ranking(), Index < RankLimit):
             LineText(Index + 1, Entry.Who, Entry.Score)
 ```
@@ -137,7 +133,7 @@ The lines stay `message` values and are joined with `Join`, so the line break al
 ### Variations
 #### Ascending order
 ```verse
-# fragment: smaller is better, as with times
+# Smaller is better, as with times
     IsFaster(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score < Right.Score
 ```
@@ -145,7 +141,7 @@ Reverse the comparison and pass this function to SortBy.
 
 #### Order of tied players
 ```verse
-# fragment: break ties by fewer deaths. Add Deaths:int to score_entry
+# Break ties by fewer deaths. Add Deaths:int to score_entry
     IsAhead(Left:score_entry, Right:score_entry)<computes><decides>:void =
         Left.Score > Right.Score or (Left.Score = Right.Score and Left.Deaths < Right.Deaths)
 ```
@@ -153,7 +149,7 @@ Join a second condition with or. Without one, tied players keep their original o
 
 #### Same rank for ties
 ```verse
-# fragment: tied players share a rank: players with a higher score + 1
+# Tied players share a rank: players with a higher score + 1
     RankOf(Entry:score_entry, Entries:[]score_entry)<computes>:int =
         Higher := for (Other : Entries, Other.Score > Entry.Score):
             Other

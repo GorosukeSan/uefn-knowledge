@@ -9,7 +9,6 @@ Verseでは、整数の除算や剰余、丸め（`Quotient[]`、`Mod[]`、`Floo
 
 ### 1. 失敗式をlogicにするときは`logic{}`
 ```verse
-# 断片
 Moved := logic{Character.TeleportTo[Pos, Rot]}
 Unchanged := logic{Previous = Current}
 if (not Unchanged?):
@@ -20,7 +19,6 @@ if (not Unchanged?):
 
 ### 2. 失敗式に既定値を付けるのは`or`
 ```verse
-# 断片
 Minutes := Floor[Seconds / 60.0] or 0
 Rest := Mod[Total, 60] or 0
 Dep := Entity.GetComponent[dep_component] or Err("missing")
@@ -86,7 +84,6 @@ per_player_subscriptions<public> := class:
 値がlogicのmapは、`M[K]?`まで書いてください。`if (M[K])`はキーがあるかどうかを見ているだけなので、値が`false`でも成功してしまいます。
 
 ```verse
-# 断片
 var Done:[agent]logic = map{}
 if (Done[Agent]?):      # 値が true のときだけ
     Reward(Agent)
@@ -148,7 +145,7 @@ Snapshot := for (Bot : Bots, P := Bot.Avatar.GetPosition[]):
 
 ### 6. 変わったときだけ通知する
 ```verse
-# 断片（CanGrab は別に定義する <decides> 関数）
+# CanGrab は別に定義する <decides> 関数
 grab_watcher := class:                       # module 直下に var は置けないので class に持たせる
     StateChangedEvent<public>:event(logic) = event(logic){}
     var LastState:?logic = false             # 最初は必ず送る
@@ -166,7 +163,7 @@ JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を
 
 ### 8. 汎用の検索の拡張関数
 ```verse
-# 断片（has_id は ID:string を持つ interface）
+# has_id は ID:string を持つ interface
 (Items:[]t where t:subtype(has_id)).FindByID<public>(ID:string)<decides><transacts>:t =
     Found := for (Item : Items, Item.ID = ID):
         Item

@@ -53,7 +53,6 @@ builder_component<public> := class<final_super>(component):
 - According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you do not want the direction to change, pass a transform with only Translation changed.
 ### 2. Receive prefabs with an @editable `?concrete_subtype(entity)`
 ```verse
-# fragment
 @editable
 EffectPrefab:?concrete_subtype(entity) = false
 
@@ -80,7 +79,6 @@ Making it an option keeps the editor from breaking when it is unset.
 
 ### 4. Follow a position without parenting (SetOrigin)
 ```verse
-# fragment
 Follower := entity{}
 Root.AddEntities(array{Follower})       # add under the SimulationEntity
 Follower.SetOrigin(Target)              # Target is a character entity or a moving object (an entity can be the origin directly)

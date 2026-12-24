@@ -86,7 +86,7 @@ v43.xまでは、`ProgrammaticToolset.execute_tool_script`（サンドボック�
 エディタが読み込んでいる`.uasset`は、ファイルコピーで上書きできません（v43.10では「Device or resource busy」になります）。パッケージを外してからコピーして、読み直します。
 
 ```python
-# 断片（`src_uasset` / `dst_uasset` は差し替え元・先のファイルパス）
+# `src_uasset` / `dst_uasset` は差し替え元・先のファイルパス
 import unreal, shutil
 asset = unreal.load_asset("/<Proj>/<Folder>/SM_X")
 pkg = asset.get_package()
@@ -100,7 +100,7 @@ shutil.copyfile(src_uasset, dst_uasset)   # 旧版の取り出しは RevisionCon
 
 ```python
 import unreal, collections
-# 断片（`VERSE_PREFIX` は下のコメントの接頭辞の文字列。集計した `cnt` は呼び出し側で出力する）
+# `VERSE_PREFIX` は下のコメントの接頭辞の文字列。集計した `cnt` は呼び出し側で出力する
 cnt = collections.Counter()
 for o in unreal.ObjectIterator():
     try:
@@ -120,7 +120,7 @@ Detailsに表示されないプロパティ、許可リストにない変更、�
 冒頭で触れた、モジュールキャッシュの対策です。エントリースクリプトで、同じフォルダの自作モジュールを`sys.modules`から外してからimportします。スクリプトのディレクトリは、`sys.path`にも足してあげます。
 
 ```python
-# 断片（`my_common` などはこのページに無い自作モジュールの例）
+# `my_common` などはこのページに無い自作モジュールの例
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:

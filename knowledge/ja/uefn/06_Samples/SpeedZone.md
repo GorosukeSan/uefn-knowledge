@@ -76,7 +76,6 @@ speed_zone_component<public> := class<final_super>(component):
 ## 解説
 ### 元の速さをstructで記録する
 ```verse
-# 断片
 speed_record := struct:
     Locomotion:fort_locomotion_component
     RunSpeed:float
@@ -87,14 +86,12 @@ speed_record := struct:
 
 ### 鍵は人ではなく体
 ```verse
-# 断片
     var Records:[entity]speed_record = map{}
 ```
 範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。人で覚えると、退出イベントが来なかったときに前の体の記録が残り、次に入ったときに「もう覚えている」と飛ばされます。体を鍵にすれば、新しい体は新しい記録になります。
 
 ### 二重に掛けないことと、記録してから掛けること
 ```verse
-# 断片
         if:
             Locomotion := Other.GetComponent[fort_locomotion_component]
             not Records[Other]
@@ -106,7 +103,6 @@ speed_record := struct:
 
 ### mapの作り直しで、いない体も掃除する
 ```verse
-# 断片
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
             if (set Kept[Key] = Value) {}
 ```
@@ -132,7 +128,6 @@ speed_record := struct:
 `RunSpeed`は前へ走るときの速さです。後ろ向きなどは`JogSpeed`側なので、同じように覚えて書き換えます。
 
 ```verse
-# 断片
 Locomotion.SetJogSpeed(Locomotion.JogSpeed * SpeedMultiplier)
 ```
 
@@ -141,7 +136,6 @@ Locomotion.SetJogSpeed(Locomotion.JogSpeed * SpeedMultiplier)
 movement_modulator_deviceを`@editable`で受けられる場所では、入ったときに`ApplyMovementSpeed`、出たときに`ClearMovementSpeed`でも作れます。`using { /Fortnite.com/Devices }`と、`@editable`の`Modulator:movement_modulator_device`を足して使います。
 
 ```verse
-# 断片
 if (Agent := Other.GetComponent[possessable_component].Agent?):
     Boost := movement_modulator_speed{SpeedMultiplier := 1.5, Duration := 600.0}
     Modulator.ApplyMovementSpeed(Agent, Boost)

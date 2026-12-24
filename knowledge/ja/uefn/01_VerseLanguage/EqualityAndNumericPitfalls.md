@@ -62,7 +62,6 @@ intどうしの`/`は0で割ると失敗し、成功したときの型は`ration
 floatを0で割っても失敗はせず、Infになります。`Sqrt(-1.0)`はNaN、`ArcSin(2.0)`は範囲内に丸め込まれます。入力をチェックしたいときは`X.IsFinite[]`を使いましょう。VerseのNaNは、mapのキーにできるように`NaN = NaN`が成功します。
 
 ```verse
-# 断片
 if (Q := Total / Count):        # Count = 0 なら失敗
     PerPlayer:int = Floor(Q)    # rational → int
 ```
@@ -71,7 +70,6 @@ if (Q := Total / Count):        # Count = 0 なら失敗
 Verse VMのintは任意精度ですが、BPVM（現行のUEFN系）は64ビットです。あふれると実行時エラーになります。64ビットを超えるintは、文字列補間も永続化もできないので（→ [PersistableTypeRules](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。
 
 ```verse
-# 断片
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))
 ```
 

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X<internal>:int = 1
 token<public> := class<internal>:      # the type is visible but cannot be created outside
 ```

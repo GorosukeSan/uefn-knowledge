@@ -67,7 +67,7 @@ UEFN v43.12で数えると、次のような規模です。
 
 ### 4. Undo（トランザクション）
 ```python
-# 断片（`actors` は変更したいアクタのリスト。各自で用意する）
+# `actors` は変更したいアクタのリスト。各自で用意する
 with unreal.ScopedEditorTransaction("Apply layout") as t:
     for a in actors:
         a.set_editor_property(...)
@@ -80,7 +80,7 @@ with unreal.ScopedEditorTransaction("Apply layout") as t:
 
 ### 5. 進捗表示とキャンセル
 ```python
-# 断片（UE の Python API）。`items` は処理したい要素の配列
+# UE の Python API。`items` は処理したい要素の配列
 with unreal.ScopedSlowTask(len(items), "Processing...") as task:
     task.make_dialog(True)                   # can_cancel=True
     for it in items:
@@ -105,7 +105,7 @@ Pythonはゲームスレッドで動くので、処理が戻るまでエディ�
 tickコールバックやデリゲートを登録したら、ハンドルを保存して、使い終わったときもエラーで止まったときも必ず外してください。
 
 ```python
-# 断片（UE の Python API）
+# UE の Python API
 import unreal
 
 state = {"i": 0}
@@ -162,7 +162,7 @@ UVの無いOBJを取り込むと、エンジンのensure（`UVs.IsValidIndex`）
 最後に、空フォルダの削除（`delete_directory`）とdirtyの一覧で、残っていないことを確かめます。
 
 ```python
-# 断片（中身は自分のアセットに置き換える。消したら戻せない）
+# 中身は自分のアセットに置き換える。消したら戻せない
 import unreal
 
 path = "/MyProject/_Check/M_Temp"   # このスクリプトで作った未保存アセット

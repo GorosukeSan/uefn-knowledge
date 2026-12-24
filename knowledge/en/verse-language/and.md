@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 ExprA and ExprB
 ```
 

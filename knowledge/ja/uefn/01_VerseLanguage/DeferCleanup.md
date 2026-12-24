@@ -95,7 +95,6 @@ blink_component<public> := class<final_super>(component):
 ### 4. deferの公式ドキュメント上の仕様
 
 ```verse
-# 断片
 Run()<suspends>:void =
     defer:
         Print("後に実行")
@@ -125,7 +124,6 @@ returnでも、raceで負けたキャンセルでも、spawnしたタスクの�
 `defer`の中には、Sleepなどの待つ処理（3512）、失敗する可能性がある式、`return`、breakは書けません。空の`defer`もエラーです。`<transacts>`の処理と`spawn`は書けるので、時間のかかる後片付けは中から`spawn`してあげます。
 
 ```verse
-# 断片
 RunRound()<suspends>:void =
     defer:
         spawn{ FadeOutAndReset() }   # defer の中では待たない

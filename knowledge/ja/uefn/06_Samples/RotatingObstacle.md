@@ -63,7 +63,6 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ## 解説
 ### 毎フレーム回さず、動きをまとめて渡す
 ```verse
-# 断片
             Mover.SetKeyframes(MakeTurn(), loop_keyframed_movement_playback_mode{})
             Mover.Play()
 ```
@@ -71,7 +70,6 @@ rotating_obstacle_component<public> := class<final_super>(component):
 
 ### 1周は3個以上に分ける
 ```verse
-# 断片
         DegreesPerStep := 360.0 / (StepsPerTurn * 1.0)
 ```
 回転は「向き」として渡します。360度を1個で渡すと、回る前と同じ向きを指定したことになります。2個（180度ずつ）では、右回りでも左回りでも同じ向きに着くので、どちらに回るかを指定できません。3個の120度なら近い方の回り方が1つに決まるので、3つに分けています。足し終えると元の向きに戻るので、loopのつなぎ目もそろいます。
@@ -80,14 +78,12 @@ rotating_obstacle_component<public> := class<final_super>(component):
 
 ### Scaleには1ではなく0を書く
 ```verse
-# 断片
                     Scale := vector3{}
 ```
 キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`の既定値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ### 同じ形のキーフレームは、forの戻り値で作る
 ```verse
-# 断片
         for (Step := 1..StepsPerTurn):
             keyframed_movement_delta:
 ```
@@ -95,14 +91,12 @@ rotating_obstacle_component<public> := class<final_super>(component):
 
 ### 入力が0でも壊れないようにする
 ```verse
-# 断片
         StepSeconds := Max(SecondsPerTurn, MinSecondsPerTurn) / (StepsPerTurn * 1.0)
 ```
 `@editable`の値は、置く人が何でも入れられます。0や負の秒数は再生時間として意味が無いので、`Max`で下限をつけています。逆回転は負の秒数ではなく`Reverse`で切り替えます。秒数と向きを分けておくと、下限の処理が向きに影響しません。
 
 ### componentが無いときは、黙らずに知らせる
 ```verse
-# 断片
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
             Mover.SetKeyframes(MakeTurn(), loop_keyframed_movement_playback_mode{})
             Mover.Play()
@@ -123,7 +117,6 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ### 途中で一瞬止めたい
 
 ```verse
-# 断片
 # 呼ぶ側: 同じ component の <suspends> の処理から
 Freeze<public>(Seconds:float)<suspends>:void =
     if (Mover := Entity.GetComponent[keyframed_movement_component]):
@@ -137,7 +130,6 @@ Pauseで止めて、Playで止めた所から再開します。Stopだと再生�
 ### 振り子のように往復させたい
 
 ```verse
-# 断片
 Swing<public>():void =
     if (Mover := Entity.GetComponent[keyframed_movement_component]):
         Half := keyframed_movement_delta:

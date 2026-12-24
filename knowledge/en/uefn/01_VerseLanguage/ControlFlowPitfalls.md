@@ -14,7 +14,6 @@
 - A name bound in an if condition can be used only on the then side (referencing it in else is an error).
 - `:=` inside `and` / `or` / `not` does not leak out. To use several bindings in the body, separate them with commas instead of `and`.
 ```verse
-# fragment
 if (First := Items[0], Second := Items[1]):   # with commas both are usable
     Swap(First, Second)
 ```

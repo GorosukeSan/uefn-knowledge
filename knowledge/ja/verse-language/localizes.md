@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Title<localizes>:message = "Hello"
 Score<localizes>(Value:int):message = "Score: {Value}"
 ```

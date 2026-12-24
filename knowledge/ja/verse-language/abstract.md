@@ -38,7 +38,6 @@ Totalのように基底の型で受けておくと、squareでもほかの図形
 
 ## 書き方
 ```verse
-# 断片
 shape := class<abstract>:
     Area():int                 # 本体なし
 ```

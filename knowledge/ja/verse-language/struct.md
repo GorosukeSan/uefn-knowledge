@@ -31,7 +31,6 @@ structは値型なので、代入や引数渡しのたびにコピーされま�
 
 ## 書き方
 ```verse
-# 断片
 name := struct:
     X:int = 0
 

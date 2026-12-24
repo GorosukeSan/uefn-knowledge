@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 name := class:                  # no parent
 name := class(parent, iface):
     field:type = default

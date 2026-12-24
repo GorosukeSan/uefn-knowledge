@@ -31,7 +31,6 @@ Swappedは、I番目とJ番目を入れ替えた配列を返す関数です。�
 
 ## 書き方
 ```verse
-# 断片
 A := array{10, 20, 30}
 Empty:[]int = array{}
 G := array{array{1, 2}, array{3}}     # 多次元は配列の配列。行の長さは違ってよい

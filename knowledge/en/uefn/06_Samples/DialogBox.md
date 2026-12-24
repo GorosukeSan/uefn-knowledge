@@ -145,7 +145,6 @@ One conversation is one task, so no variable has to remember the current page, a
 ### Explanation
 #### Do "open only if not open" in one condition
 ```verse
-# fragment
         if (Player := player[Agent], not Talking[Player]?, set Talking[Player] = true):
             spawn{Talk(Player)}
 ```
@@ -155,7 +154,6 @@ One conversation is one task, so no variable has to remember the current page, a
 
 #### Turn pages by simply waiting inside a for
 ```verse
-# fragment
         for (Line : Lines):
             Body.SetText(Line.Text)
             NextButton.OnClick().Await()
@@ -164,7 +162,6 @@ A `for` body may call `<suspends>` functions; the condition may not, so the wait
 
 #### Use two levels of defer
 ```verse
-# fragment
         defer:
             Forget(Player)
         if (PlayerUI := GetPlayerUI[Player], Lines.Length > 0):
@@ -175,7 +172,6 @@ The `defer` that removes the window comes right after `AddWidget`. A `defer` is 
 
 #### List the reasons to close in a race
 ```verse
-# fragment
             WaitUntilLeft(Player)
             CloseEvent.Await()
 ```
@@ -187,7 +183,6 @@ The `race` is in `WaitForClose`, not directly in `Talk`. In sessions that do not
 
 #### Keep waiting until the leaver is this player
 ```verse
-# fragment
             Left := GetPlayspace().PlayerRemovedEvent().Await()
             if (Left = Player):
                 break
@@ -196,7 +191,6 @@ The event fires for anyone who leaves, so it is received in a `loop` that exits 
 
 #### A window that takes input needs focus and a sure exit
 ```verse
-# fragment
                 Sleep(0.0)
                 PlayerUI.SetFocus(NextButton)
 ```
@@ -212,7 +206,7 @@ The window is added with `ui_input_mode.All`, so forgetting to close it would ke
 ### Variations
 #### Do something when the player finishes reading
 ```verse
-# fragment: add FinishedSignal to the class and replace the race in WaitForClose
+# Add FinishedSignal to the class and replace the race in WaitForClose
     FinishedSignal:event(player) = event(player){}
 
         race:
@@ -228,7 +222,7 @@ Only players who read to the end are signalled. Nothing fires if they leave midw
 
 #### Advance even without a click
 ```verse
-# fragment: replace ShowLines; the next page comes after 6 seconds
+# Replace ShowLines; the next page comes after 6 seconds
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
             Body.SetText(Line.Text)

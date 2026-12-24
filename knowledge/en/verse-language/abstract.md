@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 shape := class<abstract>:
     Area():int                 # no body
 ```

@@ -145,7 +145,6 @@ toast_queue_component<public> := class<final_super>(component):
 ## 解説
 ### 列は、人ごとのclassに持たせる
 ```verse
-# 断片
 toast_queue_state := class:
     CloseEvent:event() = event(){}
     var Pending:[]message = array{}
@@ -157,7 +156,6 @@ toast_queue_state := class:
 
 ### 「無ければ作る」は、decidesの関数にまとめる
 ```verse
-# 断片
     GetState(Player:player)<decides><transacts>:toast_queue_state =
         if (not States[Player]):
             set States[Player] = toast_queue_state{}
@@ -167,7 +165,6 @@ toast_queue_state := class:
 
 ### 印を立ててから、spawnする
 ```verse
-# 断片
             if (not State.Running?):
                 set State.Running = true
                 spawn{Drain(Player, State)}
@@ -176,7 +173,6 @@ toast_queue_state := class:
 
 ### 上限は、古い方から捨てる
 ```verse
-# 断片
             Extra := State.Pending.Length - MaxPending
             if (Extra > 0, Kept := State.Pending.Slice[Extra]):
                 set State.Pending = Kept
@@ -185,7 +181,6 @@ toast_queue_state := class:
 
 ### 取り出してから出し、空ならループを抜ける
 ```verse
-# 断片
                 if (Text := State.Pending[0], Rest := State.Pending.Slice[1]):
                     set State.Pending = Rest
                     ShowOne(Player, Text)
@@ -204,7 +199,6 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 
 ### 参加の2重通知は、状態の有無で止める
 ```verse
-# 断片
         if (not States[Player]):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
@@ -219,7 +213,7 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 ## 「こうしたい」のとき
 ### ほかのcomponentから通知を出したい
 ```verse
-# 断片: 同じ entity の別の component から呼ぶ
+# 同じ entity の別の component から呼ぶ
     ItemText<localizes>:message = "アイテムを手に入れました"
 
     NotifyPickup(Player:player):void =
@@ -230,7 +224,7 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 
 ### たまっている通知を捨てたい
 ```verse
-# 断片: class に足す。今出ているものは最後まで出る
+# class に足す。今出ているものは最後まで出る
     Clear<public>(Player:player):void =
         if (State := States[Player]):
             set State.Pending = array{}

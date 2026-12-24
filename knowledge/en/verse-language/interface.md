@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 name := interface:
     field:type
     Method(args):return_type              # no body = must be implemented

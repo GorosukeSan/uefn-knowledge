@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 health_component := class<final_super>(component):
 ```
 

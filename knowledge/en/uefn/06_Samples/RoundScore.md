@@ -79,7 +79,6 @@ round_score_device := class(creative_device):
 ### Explanation
 #### Unwrap `?agent` at the entrance
 ```verse
-# fragment
     OnTriggered(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):
             AddScore(Agent)
@@ -88,7 +87,6 @@ round_score_device := class(creative_device):
 
 #### Put the reasons to ignore in one `if`
 ```verse
-# fragment
         if (not Finished?, Player := player[Agent]):
 ```
 After the winner is decided, and for a non-human `agent`, the answer is the same: do nothing. Because the treatment is the same, they are listed together rather than nested.
@@ -97,7 +95,6 @@ Without `Finished`, the ending would run again when the winner fires the trigger
 
 #### Add the first point with the same expression
 ```verse
-# fragment
             NewScore := (Scores[Player] or 0) + 1
 ```
 For a player with no score yet, `Scores[Player]` fails and the 0 on the right of `or` is used. The right side cannot fail, so neither can the whole expression, and it can stand outside an `if` ([or](../../verse-language/or.md)).
@@ -106,7 +103,6 @@ The parentheses are required. `or` binds more loosely than `+`, so `Scores[Playe
 
 #### Do not merge the write with the win check
 ```verse
-# fragment
             if (set Scores[Player] = NewScore):
                 MessageDevice.Show(Player, ScoreText(NewScore, TargetScore), ?DisplayTime := 2.0)
             if (NewScore >= TargetScore):
@@ -117,7 +113,6 @@ The message goes inside because it is shown only when the write succeeded.
 
 #### Raise the flag before calling the end device
 ```verse
-# fragment
                 set Finished = true
                 EndGameDevice.Activate(Player)
 ```
@@ -125,7 +120,6 @@ The message goes inside because it is shown only when the write succeeded.
 
 #### Remove a leaving player by rebuilding what stays
 ```verse
-# fragment
         for (Key -> Value : Scores, Key <> Player):
             if (set Remaining[Key] = Value) {}
 ```
@@ -139,9 +133,9 @@ A player who left can no longer score, so keeping the entry would not change who
 
 ### Variations
 #### Score by eliminations
-This fragment needs `using { /Fortnite.com/Characters }` and `using { /Fortnite.com/Game }`.
+This code needs `using { /Fortnite.com/Characters }` and `using { /Fortnite.com/Game }`.
 ```verse
-# fragment: add to the class and call SubscribeCharacters() after set Subscriptions in OnBegin (points for eliminations)
+# Add to the class and call SubscribeCharacters() after set Subscriptions in OnBegin (points for eliminations)
     SubscribeCharacters():void =
         for (Player : GetPlayspace().GetPlayers(), Character := Player.GetFortCharacter[]):
             set Subscriptions += array{Character.EliminatedEvent().Subscribe(OnEliminated)}
@@ -153,9 +147,9 @@ This fragment needs `using { /Fortnite.com/Characters }` and `using { /Fortnite.
 It subscribes to the characters present at the start. `GetFortCharacter[]` sits in the `for` condition, so a player with no character yet skips the body and the loop moves on. To include late joiners, subscribe only the new player on `PlayerAddedEvent`. Calling `SubscribeCharacters()` again would subscribe everyone else twice and give them 2 points each.
 
 #### Team play
-This fragment needs `using { /Fortnite.com/Teams }`.
+This code needs `using { /Fortnite.com/Teams }`.
 ```verse
-# fragment: keep the score per team; replaces AddScore
+# Keep the score per team; replaces AddScore
     var TeamScores:[team]int = map{}
 
     AddScore(Agent:agent):void =

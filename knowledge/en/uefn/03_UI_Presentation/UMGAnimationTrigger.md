@@ -15,7 +15,6 @@
 - To play repeatedly on the same Widget, write 1 and 2 alternately, or create a new Widget each time and go 0 -> 1.
 
 ```verse
-# fragment
 ShowCutIn(PlayerUI:player_ui)<suspends>:void =
     W := W_CutIn{}
     PlayerUI.AddWidget(W, player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None})
@@ -25,14 +24,14 @@ ShowCutIn(PlayerUI:player_ui)<suspends>:void =
     set W.PlayInTrigger = 1
     Sleep(CutInSeconds)
 ```
-- Context: `PlayerUI` comes from `GetPlayerUI[Player]`, `CutInSeconds` is an `@editable` `float`, and the caller does `spawn{ShowCutIn(PlayerUI)}` (`W_CutIn` is a type derived from a WBP so it cannot be type-checked and stays a fragment).
+- Context: `PlayerUI` comes from `GetPlayerUI[Player]`, `CutInSeconds` is an `@editable` `float`, and the caller does `spawn{ShowCutIn(PlayerUI)}` (`W_CutIn` is a type derived from a WBP so it cannot be type-checked).
 
 #### Playing only the first time / playing repeatedly
 - Only the first time (0 -> 1): as in `ShowCutIn` above, create the Widget each time and take `PlayInTrigger` from 0 to 1. A "More Than 0" Condition is enough.
 - Repeatedly (the same Widget): alternate the value 1 and 2, and let the Condition play on each of "=1" and "=2" (6).
 
 ```verse
-# fragment: repeated play. Flip is a `var Flip:int = 1` held by the caller, W is the WBP being shown
+# Repeated play. Flip is a `var Flip:int = 1` held by the caller, W is the WBP being shown
 PlayAgain():void =
     set Flip = if (Flip = 1) then 2 else 1
     set W.PlayInTrigger = Flip

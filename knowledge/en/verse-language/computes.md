@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Name(Args)<computes>:return_type
 Name(Args)<computes><decides>:return_type
 point := struct<computes>:

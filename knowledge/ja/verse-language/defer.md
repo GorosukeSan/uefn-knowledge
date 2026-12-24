@@ -38,7 +38,6 @@ Workは、始まったらBusyをtrueにして、1秒後に終わる関数です�
 
 短く1行で書いてもかまいません。
 ```verse
-# 断片
 defer { set Busy = false }
 defer:
     set Busy = false

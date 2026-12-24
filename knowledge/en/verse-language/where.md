@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(A:t, B:t where t:type):t
 G(A:t, B:u where t:type, u:type):t
 ```

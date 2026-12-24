@@ -26,7 +26,6 @@ anyはすべての型の上位の型なので、数値も文字列もlogicも、
 
 ## 書き方
 ```verse
-# 断片
 F(X:any):void
 []any
 [int]any

@@ -95,14 +95,12 @@ A switch only sends a number, a door only opens, and only the parent remembers t
 ### Explanation
 #### Notify upward instead of calling the parent
 ```verse
-# fragment
         Entity.SendUp(switch_pressed_event{Number := Number})
 ```
 `SendUp` travels from your entity to its ancestors only. The switch does not need to know the parent's class, so the parent can be replaced. In return, siblings and other branches get nothing, and no error appears. Placing switches under the parent is a precondition of this code ([reach of SendUp](../02_SceneGraphDesign/SceneEventRouting.md)).
 
 #### Take only your own event, and stop it there
 ```verse
-# fragment
     OnReceive<override>(SceneEvent:scene_event):logic =
         if (Pressed := switch_pressed_event[SceneEvent]):
             Press(Pressed.Number)
@@ -113,7 +111,6 @@ A switch only sends a number, a door only opens, and only the parent remembers t
 
 #### Count a wrong number 1 as the first step
 ```verse
-# fragment
             if (Number = Expected):
                 set Expected += 1
             else if (Number = 1):
@@ -127,7 +124,6 @@ Without the middle branch, a player who presses 1 again midway would have to pre
 
 #### Check for completion once, outside the branches
 ```verse
-# fragment
             if (Expected > SwitchCount):
                 set Solved = true
                 OpenDoors()
@@ -138,7 +134,6 @@ The outer `if (not Solved?):` ignores all input once solved. Without it, later p
 
 #### Keep one progress on the parent
 ```verse
-# fragment
     # The number we expect next
     var Expected:int = 1
     var Solved:logic = false
@@ -147,7 +142,6 @@ The outer `if (not Solved?):` ignores all input once solved. Without it, later p
 
 #### Open doors with a `for` that filters by type
 ```verse
-# fragment
         for (Child : Entity.GetEntities(), Door := Child.GetComponent[sequence_door_component]):
             Door.Open()
 ```
@@ -155,7 +149,6 @@ A child that is not a door (a switch) fails the condition, the body is skipped a
 
 #### Hold the subscription as an option and cancel it
 ```verse
-# fragment
             set Subscription = option{Button.SucceededEvent.Subscribe(OnPressed)}
 ```
 Nothing is subscribed without an `interactable_component`, hence `?cancelable`. Discarding the value of `Subscribe` can leave the subscription alive after the component ends ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
@@ -171,7 +164,6 @@ Nothing is subscribed without an `interactable_component`, hence `?cancelable`. 
 #### Count the switches automatically
 
 ```verse
-# fragment
 OnBeginSimulation<override>():void =
     (super:)OnBeginSimulation()
     var Count:int = 0
@@ -185,7 +177,6 @@ Avoids a mismatch between the number and the level. Add `var` to the `SwitchCoun
 #### Require the next press within a time limit
 
 ```verse
-# fragment
 # Go back to the start if nothing advances in time
 ResetSeconds:float = 5.0
 var Generation:int = 0

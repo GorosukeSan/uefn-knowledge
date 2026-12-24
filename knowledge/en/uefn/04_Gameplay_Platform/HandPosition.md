@@ -89,7 +89,6 @@ Set UpDistance to 24 while crouched. The difference from -1 is the 25 cm the roo
 
 #### Match the aim direction
 ```verse
-# fragment
 if (Character := Player.GetFortCharacter[]):
     ViewPosition := Character.GetGlobalViewTransform().Translation
 ```

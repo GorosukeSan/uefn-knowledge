@@ -163,7 +163,6 @@ choice_menu_device := class(creative_device):
 ## 解説
 ### ボタンに番号を持たせる受け口を作る
 ```verse
-# 断片
 menu_click_relay := class:
     Index:int
     Picked:event(int)
@@ -177,7 +176,6 @@ menu_click_relay := class:
 
 ### forで配列を作り、次のforで購読する
 ```verse
-# 断片
             Buttons := for (Choice : Choices):
                 button_loud{DefaultText := Choice.Label}
 ```
@@ -185,7 +183,6 @@ menu_click_relay := class:
 
 ### 答えは?intで返す
 ```verse
-# 断片
     AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
         var Result:?int = false
 ```
@@ -195,7 +192,6 @@ menu_click_relay := class:
 
 ### 後片付けは、追加した直後のdeferにまとめる
 ```verse
-# 断片
             defer:
                 PlayerUI.RemoveWidget(Root)
                 for (Click : Clicks):
@@ -207,7 +203,6 @@ menu_click_relay := class:
 
 ### 待つ前に、1回分の更新を入れている
 ```verse
-# 断片
                 Sleep(0.0)
                 if (First := Buttons[0]):
                     PlayerUI.SetFocus(First)
@@ -226,7 +221,6 @@ menu_click_relay := class:
 
 ### 外にはlistenableを見せる
 ```verse
-# 断片
     ChosenEvent<public>():listenable(tuple(player, int)) =
         ChosenSignal
 ```
@@ -241,7 +235,7 @@ menu_click_relay := class:
 ## 「こうしたい」のとき
 ### 結果を別の仕掛けで受け取りたい
 ```verse
-# 断片: 別の creative_device。Menu にレベルの choice_menu_device を指定する
+# 別の creative_device。Menu にレベルの choice_menu_device を指定する
     @editable
     Menu:choice_menu_device = choice_menu_device{}
 
@@ -255,7 +249,7 @@ menu_click_relay := class:
 
 ### 時間が切れたら閉じたい
 ```verse
-# 断片: AwaitPick の race を差し替える。15 秒で false のまま閉じる
+# AwaitPick の race を差し替える。15 秒で false のまま閉じる
         race:
             block:
                 Sleep(0.0)

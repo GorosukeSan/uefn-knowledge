@@ -78,7 +78,6 @@ The position is checked before elimination can happen. Remembering and returning
 ### Explanation
 #### Only check players with a usable body
 ```verse
-# fragment
         if:
             Character := Player.GetFortCharacter[]
             Character.IsActive[]
@@ -91,7 +90,6 @@ Unless all three succeed there is no point reading a position, and every failure
 
 #### Keep the fall case and the record case apart
 ```verse
-# fragment
             if (Current.Translation.Up < FallLine):
                 if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotation]) {}
             else if (Character.IsOnGround[]):
@@ -122,7 +120,6 @@ The `loop` in `OnSimulate` calls `GetPlayers()` on each pass. Late joiners are c
 Put one marker child entity under this component's entity and use its position instead.
 
 ```verse
-# fragment
 if (Marker := Entity.GetEntities()[0]):
     Goal := Marker.GetGlobalTransform()
     if (Character.TeleportTo[Goal.Translation, Goal.Rotation]) {}
@@ -133,7 +130,6 @@ if (Marker := Entity.GetEntities()[0]):
 Count only successful returns. Add `Falls` as `[player]int` and remove entries in `Forget`. The counting `set` goes inside rather than into the move condition, so the move stands even if counting fails.
 
 ```verse
-# fragment
 if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotation]):
     if (set Falls[Player] = (Falls[Player] or 0) + 1) {}
 ```

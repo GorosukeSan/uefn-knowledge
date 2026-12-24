@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X<scoped {b}>:int = 1
 Y<scoped {b, c}>:int = 1
 S<public> := scoped {b}

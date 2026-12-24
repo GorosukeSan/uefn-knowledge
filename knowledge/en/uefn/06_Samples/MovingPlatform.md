@@ -62,7 +62,6 @@ The whole motion is handed over up front and `keyframed_movement_component` does
 ### Explanation
 #### Report a missing mover in else
 ```verse
-# fragment
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
 ```
 `GetComponent` fails when the component is not there. Forgetting to add it is an easy placement mistake, so the `else` prints instead of ending silently. Because the failing case has something to do, this is an `if` with an `else`.
@@ -71,7 +70,6 @@ The whole motion is handed over up front and `keyframed_movement_component` does
 
 #### List movements, not destinations
 ```verse
-# fragment
                 MakeStep(Offset, MoveSeconds)
                 MakeStep(vector3{}, WaitSeconds)
                 MakeStep(-Offset, MoveSeconds)
@@ -83,7 +81,6 @@ No `Sleep` is needed for the pauses: a keyframe with zero movement is the pause.
 
 #### Write zero for Scale
 ```verse
-# fragment
         Delta := transform:
             Translation := Move
             Scale := vector3{Forward := 0.0, Left := 0.0, Up := 0.0}
@@ -110,7 +107,6 @@ This sample pauses at both ends, so it lists the return and the waits itself and
 With `pingpong_keyframed_movement_playback_mode`, one outbound keyframe also plays the return.
 
 ```verse
-# fragment
 Mover.SetKeyframes(array{MakeStep(Offset, MoveSeconds)}, pingpong_keyframed_movement_playback_mode{})
 ```
 
@@ -119,7 +115,6 @@ Mover.SetKeyframes(array{MakeStep(Offset, MoveSeconds)}, pingpong_keyframed_move
 Wait before `Play()`. Add an `@editable` `float` named `StartDelay`.
 
 ```verse
-# fragment
 Sleep(StartDelay)
 Mover.Play()
 ```
@@ -129,7 +124,6 @@ Mover.Play()
 `Pause()` stops and `Play()` resumes from there. In a v44.00 session, `Stop()` also left the platform where it was, but the next `Play()` begins the animation anew instead of resuming ([Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)). Use `Pause()` to keep the range.
 
 ```verse
-# fragment
 Mover.Pause()
 ```
 

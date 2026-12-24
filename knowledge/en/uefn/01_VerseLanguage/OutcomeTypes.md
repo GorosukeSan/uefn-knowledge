@@ -11,7 +11,6 @@
 ## Solution
 ### 1. Use an enum when there are several reasons
 ```verse
-# fragment
 purchase_result := enum:
     Purchased
     AlreadyOwned
@@ -110,7 +109,6 @@ Let `State[Player]` fail and handle it on the caller's side. Do not create a def
 
 ### 5. Declare required dependencies with a dummy initializer + `or Err()` (optional)
 ```verse
-# fragment
 var Manager:manager_component = manager_component{Entity := entity{}}
 OnBegin():void =
     set Manager = Entity.GetComponent[manager_component] or Err("manager_component is missing")

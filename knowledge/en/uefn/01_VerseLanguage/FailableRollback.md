@@ -16,7 +16,6 @@
 
 ### 1. Do the side-effecting call outside the condition and only test the result
 ```verse
-# fragment
 Bounced := Entity.MoveAndCheckBounce(Velocity, DeltaTime)   # call outside the condition (the move is committed)
 if (Reflected := Bounced?):
     OnBounced(Reflected)
@@ -81,7 +80,6 @@ Rule of thumb: **is it a side effect you want to keep even on failure?** If so, 
 - The inside of an if condition, a `<decides>` function body and `not` run speculatively, and when they fail every `set` inside, including changes inside called methods, is undone. It is not a build error.
 - `if (not F[])` fails `not` when F succeeds, so F's effect disappears. If you only want to handle failure, write `if (F[]) {} else { ... }`, or bind `Ok := logic{F[]}` **outside the if** and then use `if (not Ok?)` (the form in 2). Writing `logic{}` directly inside the condition still rolls back.
 ```verse
-# fragment
 if (Process[]) {} else:
     Print("failed")          # effects on success are kept
 ```

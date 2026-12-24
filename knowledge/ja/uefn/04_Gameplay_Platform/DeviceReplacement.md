@@ -95,7 +95,6 @@ vanishing_floor_component<public> := class<final_super>(component):
 
 ### 床を消さずに遠くへ移したい
 ```verse
-# 断片
 Current := Entity.GetGlobalTransform()
 NewTransform := transform:
     Translation := Current.Translation + vector3{Forward := 2000.0}
@@ -107,7 +106,6 @@ Entity.SetGlobalTransform(NewTransform)
 
 ### 体力を回復させたい
 ```verse
-# 断片
 if (Character := Player.GetFortCharacter[]):
     Character.SetMaxHealth(200.0)
     Character.SetHealth(150.0)

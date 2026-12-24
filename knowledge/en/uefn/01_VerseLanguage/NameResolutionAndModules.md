@@ -37,7 +37,6 @@ If adding a `using` of a large standard module (such as `/Fortnite.com/Devices`)
 
 ### 4. Declare asset folders `<public>` in a module file
 ```verse
-# fragment
 # A .verse file that exposes assets (example)
 UI<public> := module:
     Loading<public> := module:
@@ -115,7 +114,7 @@ Before creating a file, search all of Content case-insensitively. When renaming,
 - In v44.00 a child module named `UI` was added to `/Verse.org/SceneGraph` (empty as of v44.00). If your project has a `UI` folder (= `UI` module) and a file that references it also has `using { /Verse.org/SceneGraph }`, `UI` gives 3588 "Ambiguous identifier". It is the same for `using { UI.Sub }` and for `UI.Sub.X` in the body.
 - Fix: write it from the parent module (if the folder containing `UI` is `Parent`, `using { Parent.UI.Sub }`). Use a relative module path from your own project's modules, and do not write paths that contain an account name.
 ```verse
-# fragment (Parent is a module of your own project)
+# Parent is a module of your own project
 using { /Verse.org/SceneGraph }
 # using { UI.Sub }          # 3588 in v44.00
 using { Parent.UI.Sub }     # writing from the parent module resolves to one

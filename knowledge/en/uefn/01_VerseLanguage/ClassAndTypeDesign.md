@@ -14,7 +14,6 @@
 
 ### 1. Keys are `<abstract><castable>` classes; @editable uses concrete_subtype
 ```verse
-# fragment
 route_key := class<abstract><castable>:
 no_route_key := class<concrete>(route_key):   # placeholder that matches nothing (for the default)
 
@@ -104,7 +103,6 @@ A class that another system wants to create at runtime with `xxx_component{}` sh
 
 ### 8. Entitlements must be `<concrete>`; do not pass the base type
 ```verse
-# fragment
 coin_entitlement := class<concrete>(entitlement):
     Consumable<override>:logic = true
 ```

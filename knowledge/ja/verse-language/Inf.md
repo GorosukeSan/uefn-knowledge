@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Best:float = Inf
 Worst:float = -Inf
 ```

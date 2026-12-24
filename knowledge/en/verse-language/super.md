@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Method<override>():void =
     (super:)Method()
 Other := super{}

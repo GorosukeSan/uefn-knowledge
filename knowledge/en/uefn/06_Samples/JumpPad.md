@@ -82,7 +82,6 @@ Triggers answer "where did they step", one device answers "how to launch". Only 
 ### Explanation
 #### Group one pad's values in a class
 ```verse
-# fragment
 jump_pad_setting := class<concrete>:
     # Where the player steps
     @editable
@@ -99,7 +98,6 @@ With triggers and strengths in separate arrays, one slip in ordering launches a 
 
 #### Turn off leftover effects on the shared device
 ```verse
-# fragment
         set Modulator.ResetDelay = 0.0
         set Modulator.Speed = false
 ```
@@ -109,7 +107,6 @@ Writing these at the start instead of relying on editor settings keeps the behav
 
 #### Do not wait between swapping and applying
 ```verse
-# fragment
         set Modulator.Impulse = option{Push}
         Modulator.Activate(Agent)
 ```
@@ -132,7 +129,6 @@ The device holds only one strength. `Launch` is not `<suspends>`, so no wait can
 Set `ShouldUseInstigatorForward` to false to use the device's forward instead of the player's. Use separate devices for pads facing different ways.
 
 ```verse
-# fragment
 ShouldUseInstigatorForward := false
 ```
 
@@ -145,7 +141,6 @@ Leave `ForwardPower` at 0 and set only `UpPower`. Only the forward and up compon
 `ApplyMovementSpeed` on the same device adds a timed speed effect.
 
 ```verse
-# fragment
 Boost := movement_modulator_speed{SpeedMultiplier := 1.5, Duration := 2.0}
 Modulator.ApplyMovementSpeed(Agent, Boost)
 ```

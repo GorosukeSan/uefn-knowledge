@@ -28,7 +28,6 @@
 
 ### 2. キーは`<castable>`クラスで選ばせる
 ```verse
-# 断片
 event_key<public> := class<abstract><castable>:
     @editable
     RequiredStates<public>:[]state_reference = array{}
@@ -94,7 +93,6 @@ UIは「スロット番号」だけを出して、番号と商品などの対応
 人がエディターで操作するだけなら、抽象クラスの派生を`@editable`に置く方法があります。詳細パネルのドロップダウンで種類を選べて、種類ごとに別の`@editable`を持てます。
 
 ```verse
-# 断片
 flow_action<public> := class<abstract>{}
 flow_next<public> := class(flow_action):
     @editable
@@ -106,7 +104,6 @@ flow_finish<public> := class(flow_action){}
 ただ、v43.00の時点のMCPでは、この入れ子のインスタンスは操作しにくいです（上の1の制約）。MCPやPythonで組みたい場合は、同じ形をcomponentの派生で書いて、どの派生componentを付けるかで種類を選びます。
 
 ```verse
-# 断片
 flow_action_component<public> := class<abstract><final_super>(component){}   # 系統の基底
 flow_next_component<public> := class(flow_action_component):                # 派生に <final_super> は付けない
     @editable

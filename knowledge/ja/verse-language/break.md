@@ -30,7 +30,6 @@ NextPowerOfTwoは、Target以上になる最小の2の累乗を探す関数で�
 
 ## 書き方
 ```verse
-# 断片
 loop:
     if (Done[]):
         break

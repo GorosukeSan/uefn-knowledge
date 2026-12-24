@@ -100,7 +100,6 @@ Measured with a cube placed high in the air and one player.
 
 #### Move the floor instead of hiding it
 ```verse
-# fragment
 Current := Entity.GetGlobalTransform()
 NewTransform := transform:
     Translation := Current.Translation + vector3{Forward := 2000.0}
@@ -112,7 +111,6 @@ Riders are carried along. No chair or parenting is needed.
 
 #### Heal the player
 ```verse
-# fragment
 if (Character := Player.GetFortCharacter[]):
     Character.SetMaxHealth(200.0)
     Character.SetHealth(150.0)

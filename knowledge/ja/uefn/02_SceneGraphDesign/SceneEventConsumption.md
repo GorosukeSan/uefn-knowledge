@@ -28,7 +28,6 @@
 ### 1. 既定はfalse（通過）
 
 ```verse
-# 断片
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Started := game_started_event[SceneEvent]):
         HandleStarted(Started)
@@ -52,7 +51,6 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 `SendDown`は`logic`を返していて、誰かが消費すればtrueになります。宛先が1つの個別操作なら、受け手が消費する前提にして、falseの場合はデフォルトの処理に回せます。
 
 ```verse
-# 断片
 Handled := Entity.SendDown(request_event{})
 if (Handled?):
     OnHandledByDescendant()

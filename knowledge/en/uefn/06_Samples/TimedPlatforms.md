@@ -79,7 +79,6 @@ The cycle lives in `OnSimulate`, and the switching lives in `SetSolid` and `Blin
 ### Explanation
 #### Write the cycle top to bottom, not as events
 ```verse
-# fragment
         loop:
             SetSolid(true)
             Sleep(Max(SolidSeconds, MinSeconds))
@@ -91,7 +90,6 @@ No timer events or state variables are needed: with `Sleep` between steps, the l
 
 #### Register the cleanup before the first wait
 ```verse
-# fragment
         defer:
             SetSolid(true)
         Sleep(StartDelay)
@@ -103,7 +101,6 @@ The `loop` never ends by itself, so restoring code written after it would never 
 
 #### Put a floor under the durations
 ```verse
-# fragment
     BlinkSeconds:float = 0.2
     MinSeconds:float = 0.1
 ```
@@ -111,7 +108,6 @@ The `loop` never ends by itself, so restoring code written after it would never 
 
 #### Blink the look only; remove the collision too when gone
 ```verse
-# fragment
             set Shown = if (Shown?) then false else true
             for (Item : Entity.GetComponents(), Mesh := mesh_component[Item]):
                 set Mesh.Visible = Shown
@@ -122,7 +118,6 @@ Blinking is a warning, so the floor stays standable. Turning collision off too w
 
 #### Test the exit at the top of the loop
 ```verse
-# fragment
         loop:
             if (Elapsed >= WarningSeconds):
                 break
@@ -131,7 +126,6 @@ The number of turns is not known in advance, so this is `loop` with `break` rath
 
 #### Count the blink length by waits
 ```verse
-# fragment
             Sleep(BlinkSeconds)
             set Elapsed += BlinkSeconds
 ```
@@ -147,7 +141,6 @@ The number of turns is not known in advance, so this is `loop` with `break` rath
 #### Crumble when stepped on
 
 ```verse
-# fragment
 # Waits until a character enters the child detection mesh
 WaitForStep()<suspends>:void =
     for (Child : Entity.GetEntities(), Trigger := Child.GetComponent[mesh_component]):

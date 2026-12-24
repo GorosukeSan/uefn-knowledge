@@ -58,7 +58,6 @@ zone_event_component<public> := class<final_super>(component):
 - In v43.00, "entered" and "left" are each obtained once, 0.1 to 0.2 seconds after a teleport. Movement by respawn is also detected.
 - Get the box extent by converting the box entity's `GetGlobalTransform()` to UE coordinates with `FromTransform`, and computing from the mesh size × Scale (this uses `/UnrealEngine.com/Temporary/SpatialMath`. Temporary is deprecated in v44.00, so write new code with `/Verse.org/SpatialMath`; see item 1 of [CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)).
 ```verse
-# fragment
 @editable
 HeightMargin<public>:float = 100.0
 
@@ -110,7 +109,6 @@ IsInsideArea(Pos:vector3)<transacts>:logic =
   - Receive `zone_entered_event` / `zone_exited_event` in `OnReceive` (SendUp; they carry `Player`, `Character:fort_character`, and the sender `Volume:entity`; not consumed). The receiver tells whether it is its own volume with `Entered.Volume = Entity`.
   - Get it with `Entity.GetComponent[zone_detector_component]` and Await / Subscribe to `PlayerEnteredEvent` / `PlayerExitedEvent` (`listenable(player)`; `MakeProxyListenable` blocks Signal from outside), or call `GetPlayersInside()` / `IsInside[Player]` / `InsideCount()` / `FindCharacterEntity[Player]` / `WaitUntilLeft(Player)`.
 ```verse
-# fragment
 zone_entered_event<public> := class(scene_event):
     Player<public>:player
     Character<public>:fort_character
@@ -126,7 +124,6 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 - At start, set `Mesh.Collidable = true` / `Mesh.Queryable = true` from Verse (to get overlaps; with an OverlapAll mesh the player is not stopped).
 - **Gate by round**: pass the polling loop to `fort_round_manager.SubscribeRoundStarted(RunRound)` (it runs immediately if a round is in progress, the callback is cancelled automatically when the round ends, and it does not run when out of scope). With `SubscribeRoundEnded(LeaveAll)`, "send exited for everyone still inside and empty the map". The returned `cancelable` is no_rollback, so put it in a variable before `set`, and Cancel it in OnEndSimulation and call `LeaveAll()`. Keep use of the round manager to a minimum, such as detection and NPC spawning.
 ```verse
-# fragment
 (Owner:entity).SubscribeRounds<public>(Body:type{_()<suspends>:void}):?cancelable =
     if (Manager := Owner.GetFortRoundManager[]):
         option{Manager.SubscribeRoundStarted(Body)}

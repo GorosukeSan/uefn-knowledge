@@ -20,7 +20,6 @@
 
 ### 1. 副作用のある呼び出しは条件の外で行い、結果だけを判定する
 ```verse
-# 断片
 Bounced := Entity.MoveAndCheckBounce(Velocity, DeltaTime)   # 条件の外で呼ぶ（移動は確定）
 if (Reflected := Bounced?):
     OnBounced(Reflected)
@@ -94,7 +93,6 @@ ifの条件、`<decides>`関数の本体、`not`の中は、いったん試し�
 `if (not F[])`は、Fが成功すると`not`が失敗するので、Fの効果が消えます。失敗したときだけ処理したい場合は、`if (F[]) {} else { ... }`と書くか、`Ok := logic{F[]}`をifの外で受けてから`if (not Ok?)`にしてください。`logic{}`を条件の中にそのまま書くと、結局巻き戻ります。
 
 ```verse
-# 断片
 if (Process[]) {} else:
     Print("failed")          # 成功時の効果は保持される
 ```

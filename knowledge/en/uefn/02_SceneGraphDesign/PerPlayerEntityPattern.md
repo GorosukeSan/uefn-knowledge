@@ -27,7 +27,7 @@ SimulationEntity
 
 ### Method B: a per-player controller object
 ```verse
-# fragment (player_state is our own enum)
+# player_state is our own enum
 player_controller<public> := class:
     Player<public>:player
     var State<public>:player_state = player_state.Idle
@@ -108,7 +108,7 @@ player_session_component<public> := class<final_super>(component):
 ### Method C: hold the view-creating part as a field (do not inherit the attachment base)
 Instead of inheriting the abstract attachment base of Method A, a component that wants to create views holds a part such as `player_view_set` as a **field** and passes it a function value (or callback) that plays the role of `CreateView`.
 ```verse
-# fragment (player_view_set and hud_view_component are our own parts)
+# player_view_set and hud_view_component are our own parts
 hud_component<public> := class<final_super>(component):
     var Views<private>:player_view_set = player_view_set{}    # a part that holds the view entity for each slot and its cleanup
     OnSimulate<override>()<suspends>:void =

@@ -27,7 +27,6 @@ TrySpendは、先に`Total`から引いてから、0以上かを調べていま�
 
 ## 書き方
 ```verse
-# 断片
 Name()<transacts>:int
 c := class<transacts>:
 ```

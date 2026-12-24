@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Scores[Name] or 0
 A[0] or B[0] or 0
 ```

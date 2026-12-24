@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 factory := interface:
     Make()<converges>:int          # abstract method
 Use(G()<converges>:int):int        # function type

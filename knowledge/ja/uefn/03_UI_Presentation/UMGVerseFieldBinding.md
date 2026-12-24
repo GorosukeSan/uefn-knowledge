@@ -14,7 +14,7 @@ WBPにVerseフィールドを持たせて、View Bindingで見た目に反映す
 ### 1. WBPはVerseのクラスとしてそのまま使う
 
 ```verse
-# 断片: W_ExampleMenu は WBP 由来の型なので型チェックできない。edit_choice は自作の enum（TakePhoto / Close）。
+# W_ExampleMenu は WBP 由来の型なので型チェックできない。edit_choice は自作の enum（TakePhoto / Close）。
 # <suspends> の関数の中で AddWidget した直後に書く（呼び出し元は spawn か suspends の文脈）
 Root := W_ExampleMenu{Title := TitleText, ShowHint := true}
 set Root.Thumbnail = NewTexture            # フィールドを直接書く
@@ -69,7 +69,7 @@ texture型は既定値が必須です。MCPの`EditVerseField(newDefaultValue)`�
 ### 3. 表示・非表示はlogicフィールド → Visibilityバインドで行う
 
 ```verse
-# 断片: Verse 側は logic フィールドを書き換えるだけ。Visibility へのバインドは WBP 側
+# Verse 側は logic フィールドを書き換えるだけ。Visibility へのバインドは WBP 側
 set Root.ShowHint = false
 ```
 

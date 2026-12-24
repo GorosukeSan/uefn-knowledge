@@ -174,7 +174,7 @@ map_layer_component<public> := class<final_super>(component):
 ### 5. 場面ごとに見た目を丸ごと入れ替える
 
 ```verse
-# 断片: Layer は登録済みの map_layer、Center と Width は映したい範囲
+# Layer は登録済みの map_layer、Center と Width は映したい範囲
 set Layer.View = map_capture_source{Center := Center, Width := Width}
 set Layer.Appearance = map_appearance{Zoom := map_zoom_fixed{Factor := 2.5}, Shape := map_shape.Circular, RotationMode := map_rotation_mode.On}
 set Layer.Priority = 10.0

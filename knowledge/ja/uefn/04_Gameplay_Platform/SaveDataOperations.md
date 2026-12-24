@@ -85,7 +85,7 @@ reward_component<public> := class<final_super>(component):
 #### 既定値だけ保存する（未登録のときだけ）
 
 ```verse
-# 断片: 上のサンプルの続き（同じファイルに足す）。SaveData は上で定義済み
+# 上のサンプルの続き（同じファイルに足す）。SaveData は上で定義済み
 # 未登録のときだけ既定値を保存する。既存のレコードは上書きしない
 EnsureSave<public>(Player:player)<decides><transacts>:void =
     Player.IsActive[]

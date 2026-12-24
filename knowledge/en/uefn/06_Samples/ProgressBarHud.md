@@ -134,7 +134,6 @@ progress_bar_hud_component<public> := class<final_super>(component):
 ### Explanation
 #### Bundle one player's widgets and state in a class
 ```verse
-# fragment
 progress_bar_view := class:
     Fill:color_block
     Label:text_block
@@ -148,7 +147,6 @@ The widgets to rewrite, the widget to remove and the current value belong to the
 
 #### Use two ifs for "create if missing" and "draw"
 ```verse
-# fragment
         if (not Views[Player]):
             AddView(Player)
 ```
@@ -156,7 +154,6 @@ The first creates, and the following `if (View := Views[Player], ...)` draws new
 
 #### Merge the conditions for drawing
 ```verse
-# fragment
         Clamped := Clamp(Ratio, 0.0, 1.0)
         if (View := Views[Player], Clamped <> View.Shown):
 ```
@@ -164,7 +161,6 @@ No bar and an unchanged value both mean doing nothing, so they sit together. Ski
 
 #### Keep the percentage text in an inner if
 ```verse
-# fragment
             set View.Shown = Clamped
             View.Fill.SetDesiredSize(vector2{X := BarWidth * Clamped, Y := BarHeight})
 ```
@@ -174,7 +170,6 @@ No bar and an unchanged value both mean doing nothing, so they sit together. Ski
 
 #### Never divide by zero when deriving a ratio from time
 ```verse
-# fragment
         Duration := Max(FillSeconds, TickSeconds)
         loop:
             Ratio := (GetSimulationElapsedTime() - StartTime) / Duration
@@ -183,7 +178,6 @@ No bar and an unchanged value both mean doing nothing, so they sit together. Ski
 
 #### Remove widgets for available UIs, then empty the map
 ```verse
-# fragment
         for (Player -> View : Views, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(View.Root)
 ```
@@ -197,7 +191,7 @@ Only `Root` is removed; `Fill` and `Label` are its children and leave the screen
 ### Variations
 #### Show a collected count
 ```verse
-# fragment: add to the class, remove OnSimulate, and call it on each pickup
+# Add to the class, remove OnSimulate, and call it on each pickup
     ShowCollected<public>(Player:player, Collected:int, Goal:int):void =
         if (Goal > 0):
             SetProgress(Player, (Collected * 1.0) / (Goal * 1.0))
@@ -206,7 +200,7 @@ Multiplying by `1.0` turns the integers into `float` before dividing.
 
 #### Change color when full
 ```verse
-# fragment: add below SetDesiredSize in SetProgress
+# Add below SetDesiredSize in SetProgress
             if (Clamped >= 1.0):
                 View.Fill.SetColor(NamedColors.Green)
             else:

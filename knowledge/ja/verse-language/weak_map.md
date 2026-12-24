@@ -22,7 +22,6 @@ AddVisit()<transacts><decides>:int =
 
 ## 書き方
 ```verse
-# 断片
 var M:weak_map(session, int) = map{}
 var W:weak_map(int, int) = map{}
 ```

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 name := struct:
     X:int = 0
 

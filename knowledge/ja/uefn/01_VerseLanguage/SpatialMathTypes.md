@@ -23,7 +23,6 @@ v43.12まで、`TeleportTo`や`agent.Respawn`は旧い型しか受けなかっ�
 - `keyframe_delta.DeltaTransform`
 
 ```verse
-# 断片
 # Target は /Verse.org/SpatialMath の transform
 Character.TeleportTo[Target.Translation, Target.Rotation]
 ```
@@ -69,7 +68,6 @@ teleport_pad_component<public> := class<final_super>(component):
 旧い方だけをusingするファイルで`tuple(float, float, float)`に落として、`/Verse.org/SpatialMath`を使うファイルで組み立てます。
 
 ```verse
-# 断片
 # Verse.org 側
 FromXYZ<internal>(XYZ:tuple(float, float, float))<computes>:vector3 =
     vector3{Forward := XYZ(0), Left := -XYZ(1), Up := XYZ(2)}
@@ -126,7 +124,6 @@ v43.12まで、`vector2` / `vector2i`の実体は`/UnrealEngine.com/Temporary/Sp
 対象は`Distance` `DistanceSquared` `DotProduct` `Lerp` `ReflectVector` `ToString` `ToVector2` `ToVector2i` `IsAlmostEqual` `Equals`と、演算子`+` `-` `*` `/`、単項`-`です。`vector2{X := 1.0, Y := 2.0}`の作成、`.X` / `.Y`の読み取り、`Distance(A:vector3, B:vector3)`のようなvector3版の関数は3518になりません。
 
 ```verse
-# 断片
 # (a) vector2 しか使わないファイルは UI だけを using する（UI だけで vector2 も関数も使える）
 using { /UnrealEngine.com/Temporary/UI }
 

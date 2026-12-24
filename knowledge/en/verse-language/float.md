@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 1.5        -0.0       1.0e308
 1e3        1.5E3      2.5e-3      # an exponent makes it a float even without a point
 42f64      1.5f64                 # the only suffix is f64

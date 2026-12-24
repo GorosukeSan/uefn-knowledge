@@ -87,7 +87,6 @@ UpDistanceを、しゃがんでいる間は24にします。立っている間�
 
 ### 撃つ・狙う向きに合わせたい
 ```verse
-# 断片
 if (Character := Player.GetFortCharacter[]):
     ViewPosition := Character.GetGlobalViewTransform().Translation
 ```

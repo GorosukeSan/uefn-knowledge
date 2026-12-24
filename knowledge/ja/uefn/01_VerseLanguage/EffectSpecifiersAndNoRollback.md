@@ -16,7 +16,6 @@
 
 ### 1. 結果をいったん通常の文で受けてから判定する
 ```verse
-# 断片
 ActivateResult := TargetManager.Activate(Player, ID)   # 条件の外で呼ぶ
 if (ActivateResult?):
     OnActivated()
@@ -164,7 +163,6 @@ energy_state<public> := class:
 結果を返す自作のヘルパーがno_rollbackになっている場合も、ifの条件で呼ぶと3512です。先に結果を変数で受けてから判定しましょう。
 
 ```verse
-# 断片
 Result := ApplyUpgrade(Target)      # no_rollback。条件の外で呼ぶ
 if (Result.IsOk?):
     # 判定

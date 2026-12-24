@@ -72,7 +72,6 @@ fall_reset_component<public> := class<final_super>(component):
 ## 解説
 ### 動ける体が取れた人だけを調べる
 ```verse
-# 断片
         if:
             Character := Player.GetFortCharacter[]
             Character.IsActive[]
@@ -85,7 +84,6 @@ fall_reset_component<public> := class<final_super>(component):
 
 ### 落ちた処理と覚える処理は、分けて書く
 ```verse
-# 断片
             if (Current.Translation.Up < FallLine):
                 if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotation]) {}
             else if (Character.IsOnGround[]):
@@ -116,7 +114,6 @@ fall_reset_component<public> := class<final_super>(component):
 このcomponentのentityに目印の子entityを1つ置き、覚えた場所の代わりにその位置を使います。
 
 ```verse
-# 断片
 if (Marker := Entity.GetEntities()[0]):
     Goal := Marker.GetGlobalTransform()
     if (Character.TeleportTo[Goal.Translation, Goal.Rotation]) {}
@@ -127,7 +124,6 @@ if (Marker := Entity.GetEntities()[0]):
 戻すことに成功したときだけ数えます。`[player]int`の`Falls`を足して、抜けた人の分は`Forget`で一緒に消してください。数える`set`を移動の条件に並べず内側に置くのは、数えられなくても移動は残したいからです。
 
 ```verse
-# 断片
 if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotation]):
     if (set Falls[Player] = (Falls[Player] or 0) + 1) {}
 ```

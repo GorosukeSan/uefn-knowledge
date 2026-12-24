@@ -23,7 +23,6 @@ Run():void =
 
 ## 書き方
 ```verse
-# 断片
 F():void = 1
 X:void = 2
 ```

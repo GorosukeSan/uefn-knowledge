@@ -19,7 +19,7 @@ V-Bucksで売る商品を作ると、次のような所でつまずきやすい�
 ### 1. 定義: 商品ごとにmoduleを分け、情報と定義を2層にする
 
 ```verse
-# 断片: ItemInfo は名前・説明・アイコンを持つ別の module（アイコンの texture はアセットのモジュールから参照する）
+# ItemInfo は名前・説明・アイコンを持つ別の module（アイコンの texture はアセットのモジュールから参照する）
 using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Assets }   # texture
 

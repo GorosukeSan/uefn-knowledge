@@ -25,7 +25,6 @@ Round-limited placed objects such as start points and wall meshes should derive 
 
 ### 2. Express sequence transitions with classes
 ```verse
-# fragment
 sequence_route<public> := class<abstract>{}
 route_reset<public> := class(sequence_route){}          # the same sequence again (round loop)
 route_next<public> := class(sequence_route):
@@ -39,7 +38,6 @@ NextSequence<public>():sequence_route = route_finish{}   # each sequence overrid
 
 ### 3. End-of-play handling on one terminal event that always fires
 ```verse
-# fragment
 FinishPlay(Reason:end_reason):void =
     if (not PlayActive?) then return
     set PlayActive = false

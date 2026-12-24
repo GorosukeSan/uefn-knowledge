@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 if (A = B, A <> C, 0 < X <= 100):
 ```
 

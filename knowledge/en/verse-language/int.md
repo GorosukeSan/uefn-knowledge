@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 42    -5    0xFF       # hex uses a lower-case 0x
 ```
 

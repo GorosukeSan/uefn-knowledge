@@ -58,7 +58,6 @@ my_component<public> := class<final_super>(component):
 ### 4. Merge code defaults + @editable (editor wins)
 Write arrays MCP cannot set (such as input actions) as defaults in Verse code, and if the same key exists on the @editable side, prefer that one. The editor can still replace them.
 ```verse
-# fragment
 @editable
 InputActions:[]input_action = array{}
 

@@ -19,7 +19,6 @@
 | Not parametric (same for struct) | error |
 | No function calls in field initializers | 3582 |
 ```verse
-# fragment
 profile_data := class<final><persistable>:
     Version:int = 1
     Coins:int = 0

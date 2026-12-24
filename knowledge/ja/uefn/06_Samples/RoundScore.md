@@ -75,7 +75,6 @@ round_score_device := class(creative_device):
 ## 解説
 ### `?agent`は入口で外す
 ```verse
-# 断片
     OnTriggered(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):
             AddScore(Agent)
@@ -84,7 +83,6 @@ round_score_device := class(creative_device):
 
 ### 無視する条件は、1つの`if`にまとめる
 ```verse
-# 断片
         if (not Finished?, Player := player[Agent]):
 ```
 勝ちが決まった後と、人間でない`agent`は、どちらも「何もしない」です。外れたときの扱いが同じなので、ネストせずに並べています。
@@ -93,7 +91,6 @@ round_score_device := class(creative_device):
 
 ### 初めての1点も、同じ式で足す
 ```verse
-# 断片
             NewScore := (Scores[Player] or 0) + 1
 ```
 まだ点の無い人の`Scores[Player]`は失敗し、`or`の右の0が使われます。右が失敗しない値なので、式全体も失敗せず、`if`の外にそのまま書けます（[or](../../verse-language/or.md)）。
@@ -102,7 +99,6 @@ round_score_device := class(creative_device):
 
 ### 書き込みと勝ちの判定は、まとめない
 ```verse
-# 断片
             if (set Scores[Player] = NewScore):
                 MessageDevice.Show(Player, ScoreText(NewScore, TargetScore), ?DisplayTime := 2.0)
             if (NewScore >= TargetScore):
@@ -113,7 +109,6 @@ round_score_device := class(creative_device):
 
 ### 終了の仕掛けは、旗を立ててから呼ぶ
 ```verse
-# 断片
                 set Finished = true
                 EndGameDevice.Activate(Player)
 ```
@@ -121,7 +116,6 @@ round_score_device := class(creative_device):
 
 ### 抜けた人は、残す分で作り直して外す
 ```verse
-# 断片
         for (Key -> Value : Scores, Key <> Player):
             if (set Remaining[Key] = Value) {}
 ```
@@ -135,9 +129,9 @@ round_score_device := class(creative_device):
 
 ## 「こうしたい」のとき
 ### 敵を倒した数で得点にしたい
-この断片には`using { /Fortnite.com/Characters }`と`using { /Fortnite.com/Game }`の追加が必要です。
+このコードには`using { /Fortnite.com/Characters }`と`using { /Fortnite.com/Game }`の追加が必要です。
 ```verse
-# 断片: class に足し、OnBegin の set Subscriptions の後で SubscribeCharacters() を呼ぶ（倒した数で得点）
+# class に足し、OnBegin の set Subscriptions の後で SubscribeCharacters() を呼ぶ（倒した数で得点）
     SubscribeCharacters():void =
         for (Player : GetPlayspace().GetPlayers(), Character := Player.GetFortCharacter[]):
             set Subscriptions += array{Character.EliminatedEvent().Subscribe(OnEliminated)}
@@ -149,9 +143,9 @@ round_score_device := class(creative_device):
 開始時にいる人のキャラクターを購読する形です。`for`の条件に`GetFortCharacter[]`を置いているので、キャラクターがまだ無い人は本体に入らず、そのまま次の人に進みます。途中から入る人も数えたい場合は、`PlayerAddedEvent`で、入った人の分だけ購読を足してください。`SubscribeCharacters()`をもう一度呼ぶと、前からいる人が二重に購読されて2点ずつ入ります。
 
 ### チーム戦にしたい
-この断片には`using { /Fortnite.com/Teams }`の追加が必要です。
+このコードには`using { /Fortnite.com/Teams }`の追加が必要です。
 ```verse
-# 断片: 得点をチームで持つ。AddScore を差し替える
+# 得点をチームで持つ。AddScore を差し替える
     var TeamScores:[team]int = map{}
 
     AddScore(Agent:agent):void =

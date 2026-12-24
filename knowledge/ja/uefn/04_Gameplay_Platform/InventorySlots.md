@@ -101,7 +101,6 @@ hotbar_size_component<public> := class<final_super>(component):
 
 ### 画面に出ない分を装備させたい
 ```verse
-# 断片
 for (Hotbar : Player.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
     Items := for (Item : Hotbar.Entity.GetEntities(), Part := Item.GetComponent[item_component]) { Part }
     if (Found := Items[Index]):

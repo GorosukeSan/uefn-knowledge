@@ -63,7 +63,6 @@ weighted_loot_device := class(creative_device):
 ## 解説
 ### 候補1つ分を、エディタで編集できるclassにする
 ```verse
-# 断片
 loot_entry := class<concrete>:
     @editable
     Granter:item_granter_device = item_granter_device{}
@@ -72,7 +71,6 @@ loot_entry := class<concrete>:
 
 ### 「選べない」は、戻り値ではなく失敗で返す
 ```verse
-# 断片
     PickEntry()<decides><transacts>:loot_entry =
         var Total:int = 0
 ```
@@ -80,7 +78,6 @@ loot_entry := class<concrete>:
 
 ### 2つのループは、同じ条件で絞る
 ```verse
-# 断片
         for (Entry : Entries, Entry.Weight > 0):
             set Total += Entry.Weight
         Total > 0
@@ -91,7 +88,6 @@ loot_entry := class<concrete>:
 
 ### 当たりが決まった後も、条件で通り過ぎる
 ```verse
-# 断片
         for (Entry : Entries, Entry.Weight > 0, Remaining > 0):
             set Remaining -= Entry.Weight
             if (Remaining <= 0):
@@ -105,14 +101,12 @@ loot_entry := class<concrete>:
 
 ### optionを最後に失敗へ戻す
 ```verse
-# 断片
         var Picked:?loot_entry = false
 ```
 ループの途中の結果はoptionで持ち、最後の行の`Picked?`で取り出します。空なら関数が失敗するので、呼ぶ側には「中身の無いoption」が漏れません。
 
 ### 抽選は条件で、受け渡しは本体で
 ```verse
-# 断片
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 ```
@@ -129,7 +123,7 @@ loot_entry := class<concrete>:
 `loot_entry`に`@editable`の`hud_message_device`を足して、渡したあとに`Show`します。
 
 ```verse
-# 断片（loot_entry に足す）
+# loot_entry に足す
 @editable
 Message:hud_message_device = hud_message_device{}
 ```

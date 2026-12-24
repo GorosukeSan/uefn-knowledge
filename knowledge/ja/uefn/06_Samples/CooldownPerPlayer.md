@@ -67,7 +67,6 @@ cooldown_component := class<final_super>(component):
 ## 解説
 ### 待ち時間は、playerを鍵にしたmapで持つ
 ```verse
-# 断片
     var ReadyTimes:[player]float = map{}
 ```
 変数1つに持つと、誰かが使うたびに全員が待つことになります。鍵を`player`にすれば人ごとに分かれ、復帰して体が替わっても記録は残るので、倒されて待ち時間を消すこともできません。
@@ -81,7 +80,6 @@ cooldown_component := class<final_super>(component):
 
 ### 「記録があって、まだ早い」だけを先に分ける
 ```verse
-# 断片
             if (ReadyTime := ReadyTimes[Player], Now < ReadyTime):
                 Print("あと {ReadyTime - Now} 秒")
             else:
@@ -92,7 +90,6 @@ cooldown_component := class<final_super>(component):
 
 ### 記録を書けたときだけ知らせる
 ```verse
-# 断片
                 if (set ReadyTimes[Player] = Now + CooldownSeconds):
                     GrantedSignal.Signal(Agent)
 ```
@@ -105,7 +102,6 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 
 ### 退出した人は、残す分で作り直して消す
 ```verse
-# 断片
         for (Key -> Value : ReadyTimes, Key <> Player):
             if (set Kept[Key] = Value) {}
 ```
@@ -124,7 +120,7 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 ## 「こうしたい」のとき
 ### 実際の効果をつなぎたい
 ```verse
-# 断片: GrantedEvent を受け取る側（同じ entity の別の component）
+# GrantedEvent を受け取る側（同じ entity の別の component）
     OnSimulate<override>()<suspends>:void =
         if (Cooldown := Entity.GetComponent[cooldown_component]):
             loop:
@@ -135,7 +131,7 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 
 ### 全員で1つの待ち時間にしたい
 ```verse
-# 断片: 全員で 1 つの待ち時間にする
+# 全員で 1 つの待ち時間にする
     var ReadyTime:float = 0.0
 
     OnInteracted(Agent:agent):void =

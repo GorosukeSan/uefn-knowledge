@@ -31,7 +31,6 @@ Run():void =
 
 ## 書き方
 ```verse
-# 断片
 id := int
 pct := type{_X:int where 0 <= _X, _X <= 100}
 callback := type{_(:int):void}

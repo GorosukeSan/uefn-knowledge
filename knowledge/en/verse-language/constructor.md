@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 MakeItem<constructor>(Value:int)<transacts> := item:
     X := Value
 ```

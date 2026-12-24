@@ -32,7 +32,6 @@ ticketは`<unique>`が付いているので、1枚1枚が別のモノとして�
 
 ## 書き方
 ```verse
-# 断片
 名前(引数)<allocates>:戻り値型
 ticket := class<unique><allocates>:
 ```

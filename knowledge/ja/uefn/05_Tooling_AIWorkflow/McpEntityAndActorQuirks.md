@@ -192,7 +192,7 @@ v44.00では、次の順で置きます。
 - **Fortniteの小道具BP（`*_C`クラス）はMCPのツールでは置けません**。`AddToSceneFromClass`はクラスフィルタで拒否し、`AddToSceneFromAsset`はBPのアセットを読めません。そのため、`execute_python`で置きます。
 
     ```python
-    # 断片（`x, y, z` は置きたい座標。各自で渡す）
+    # `x, y, z` は置きたい座標。各自で渡す
     import unreal
     cls = unreal.load_class(None, "<小道具 BP のパス>.<名前>_C")
     sub = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)

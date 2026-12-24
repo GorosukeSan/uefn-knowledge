@@ -78,7 +78,6 @@ Finding out which trigger fired is wiring; deciding whether the player advanced 
 ### Explanation
 #### Let a listener carry the section number
 ```verse
-# fragment
 stage_listener := class:
     Owner:checkpoint_respawn_device
     Index:int
@@ -92,7 +91,6 @@ The returned `cancelable` values are kept in an array and cancelled in `OnEnd` (
 
 #### Compare, look up and record in one if
 ```verse
-# fragment
         if (Index > Best, Stage := Stages[Index], set Progress[Player] = Index):
             Stage.Checkpoint.Register(Player)
 ```
@@ -102,7 +100,6 @@ Whichever of the three fails, the answer is the same: do nothing. That is why th
 
 #### Remove a player by rebuilding the map
 ```verse
-# fragment
         var Kept:[player]int = map{}
         for (Key -> Value : Progress, Key <> Player):
             if (set Kept[Key] = Value) {}
@@ -129,7 +126,6 @@ The record is keyed by `player`, not by character. Respawning gives a new charac
 Change `Index > Best` to `Index <> Best` so the last touched section wins.
 
 ```verse
-# fragment
 if (Index <> Best, Stage := Stages[Index], set Progress[Player] = Index):
     Stage.Checkpoint.Register(Player)
 ```
@@ -139,7 +135,6 @@ if (Index <> Best, Stage := Stages[Index], set Progress[Player] = Index):
 Accept only the next number, so a shortcut to a later section is not registered.
 
 ```verse
-# fragment
 if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
     Stage.Checkpoint.Register(Player)
 ```

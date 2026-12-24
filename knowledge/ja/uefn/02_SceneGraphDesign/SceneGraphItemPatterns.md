@@ -28,7 +28,6 @@ v43からは、`held_item_template`をVerseで継承する方法もあります�
 ### 2. 持ち手（holder）の追跡を基底化
 
 ```verse
-# 断片
 holder_tracker_component<public> := class<abstract><final_super>(component):
     OnSimulate<override>()<suspends>:void =
         loop:
@@ -49,7 +48,6 @@ v43.12までは、削除の完了前に届くことがありました。以前�
 ### 3. 装備中だけ動く
 
 ```verse
-# 断片
 OnSimulate<override>()<suspends>:void =
     loop:
         if (Item.IsEquipped[], Agent := FindOwnerAgent[], Player := player[Agent], Input := GetPlayerInput[Player]):
@@ -145,7 +143,7 @@ prefabがテンプレートの子の場合は、`item_component`を自作compone
 この条件を避けるには、`PlaceInWorldAt`で`item_component`を持ち主のキャラの近くへ置いてから、`AddItemDistribute`します。入らなければ、`RemoveFromParent`で世界から外してください。
 
 ```verse
-# 断片（手順の骨組みだけ。本体は書いていない）
+# 手順の骨組みだけ。本体は書いていない
 (Inventory:inventory_component).AddItemNearHolder(NewItem:item_component):void =
     # 位置を持ち主の近くへ → AddItemDistribute → 入らなければ RemoveFromParent
 ```

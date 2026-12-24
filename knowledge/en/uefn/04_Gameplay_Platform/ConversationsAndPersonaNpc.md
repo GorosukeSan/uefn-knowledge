@@ -21,7 +21,7 @@
 - How the behavior finds the pedestal that spawned it: from `GetEntity[].GetSimulationEntity[].FindDescendantComponents(pedestal type)`, take the one whose remembered agent matches `GetAgent[]` (`Owns[agent]`). `OnBegin` can start before `SpawnAt` returns, so wait briefly in 0.1 s steps until it is found.
 
 ```verse
-# fragment: skeleton of the behavior side (FindPedestal / ApplyProfile are your own functions on the pedestal component side)
+# Skeleton of the behavior side (FindPedestal / ApplyProfile are your own functions on the pedestal component side)
 persona_behavior := class(npc_behavior):
     OnBegin<override>()<suspends>:void =
         if (NpcEntity := GetEntity[], NpcAgent := GetAgent[], Persona := NpcEntity.GetComponent[persona_component], Simulation := NpcEntity.GetSimulationEntity[]):
@@ -40,7 +40,7 @@ persona_behavior := class(npc_behavior):
 
 ### 3. Creating the conversation channel
 ```verse
-# fragment: excerpt of pedestal component methods (Entity / Group / Channel / Persona / NearbyPlayers / SaySubscription are fields of the pedestal component)
+# Excerpt of pedestal component methods (Entity / Group / Channel / Persona / NearbyPlayers / SaySubscription are fields of the pedestal component)
 using { /Verse.org/Chat }
 using { /Verse.org/AgentGroup }
 using { /UnrealEngine.com/Conversations }
@@ -141,7 +141,7 @@ For a talk-only NPC, this is a whole component. It registers the channel, calls 
 
 ### 4. Connecting speech to gameplay (RegisterAction)
 ```verse
-# fragment: Persona is an already obtained persona_component, OnFollow is your own handler
+# Persona is an already obtained persona_component, OnFollow is your own handler
 order := struct:
     Accepted:logic = true          # the content is not used; being "selected" is what matters
 
@@ -155,7 +155,7 @@ Subscription := Session.RegisterAction(Binding, false, order, OnFollow)   # canc
 
 ### 5. Getting answers as text (pass a type to Prompt)
 ```verse
-# fragment: Persona is an already obtained persona_component, Question is the question string
+# Persona is an already obtained persona_component, Question is the question string
 EmptyText<localizes>:message = ""
 answer := struct:
     Answer:message = EmptyText     # string is not allowed

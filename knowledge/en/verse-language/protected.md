@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 X<protected>:int = 1
 F<protected>():void = {}
 c := class<protected>:

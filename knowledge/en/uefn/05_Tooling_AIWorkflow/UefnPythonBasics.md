@@ -64,7 +64,7 @@
 ### Replacing an asset the editor has open
 - A `.uasset` the editor has loaded cannot be overwritten by file copy ("Device or resource busy" on v43.10). Detach the package, copy, and reload.
 ```python
-# fragment (`src_uasset` / `dst_uasset` are the source and destination file paths)
+# `src_uasset` / `dst_uasset` are the source and destination file paths
 import unreal, shutil
 asset = unreal.load_asset("/<Proj>/<Folder>/SM_X")
 pkg = asset.get_package()
@@ -77,7 +77,7 @@ shutil.copyfile(src_uasset, dst_uasset)   # for extracting an old version see se
 - Counting class names of objects whose path is under the project with `unreal.ObjectIterator()` (v43.10) picks up not only components attached to entities but also Verse instances nested inside `@editable`. Comparing counts before and after a deletion reveals what is missing (section 5 of [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)).
 ```python
 import unreal, collections
-# Fragment (`VERSE_PREFIX` is the prefix string described in the comment below; output the counted `cnt` in the caller)
+# `VERSE_PREFIX` is the prefix string described in the comment below; output the counted `cnt` in the caller
 cnt = collections.Counter()
 for o in unreal.ObjectIterator():
     try:
@@ -97,7 +97,7 @@ for o in unreal.ObjectIterator():
 ### Countering the module cache
 In the entry script, remove your own modules in the same folder from `sys.modules` before importing. Also add the script's directory to `sys.path`.
 ```python
-# fragment (`my_common` and the like are examples of your own modules, not defined on this page)
+# `my_common` and the like are examples of your own modules, not defined on this page
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:

@@ -27,7 +27,6 @@ CountSeparatorsは、文字列の中のカンマを数える関数です。`stri
 
 ## 書き方
 ```verse
-# 断片
 'a'          # char
 '\n'         # エスケープ: \n \t \' \\ \{ \}
 'é'          # char32（非 ASCII）

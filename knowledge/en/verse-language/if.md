@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 if (A > 0) then 1 else 0           # one line
 if (A > 0) { 1 } else { 0 }        # braces
 if (A > 0):                        # indented

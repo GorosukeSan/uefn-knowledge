@@ -74,7 +74,6 @@ Waiting and counting are separate functions so that the retry is written in one 
 ### Explanation
 #### Express "enough players" as a function that can fail
 ```verse
-# fragment
     HasEnoughPlayers()<transacts><decides>:void =
         GetPlayspace().GetPlayers().Length >= MinPlayers
 ```
@@ -86,7 +85,6 @@ It could return a `logic`, but with `<decides>` the caller can write both `HasEn
 
 #### Return whether the count finished
 ```verse
-# fragment
             if (not HasEnoughPlayers[]):
                 return false
             if (Remaining <= 0):
@@ -100,7 +98,6 @@ Their order matters. If someone leaves during the last second, "not enough playe
 
 #### Receive the result before testing it
 ```verse
-# fragment
             Completed := RunCountdown()
             if (Completed?):
                 break
@@ -126,7 +123,7 @@ You could react to the leave event instead, but then you would have to hand a ca
 ### Variations
 #### Start with fewer players after a time limit
 ```verse
-# fragment: replaces OnBegin and adds a maximum waiting time
+# Replaces OnBegin and adds a maximum waiting time
     @editable
     MaxWaitSeconds:float = 60.0
 
@@ -144,7 +141,7 @@ You could react to the leave event instead, but then you would have to hand a ca
 
 #### Never stop once counting has begun
 ```verse
-# fragment: replaces RunCountdown; once started it never stops
+# Replaces RunCountdown; once started it never stops
     RunCountdown()<suspends>:logic =
         var Remaining:int = CountdownSeconds
         loop:

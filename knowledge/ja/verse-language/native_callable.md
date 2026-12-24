@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 OnBegin<native_callable><public>()<suspends>:void = external {}
 
 OnBegin<override>()<suspends>:void =

@@ -80,7 +80,6 @@ grid_spawner_component<public> := class<final_super>(component):
 ## 解説
 ### 作った物は、まとめ役の下に置く
 ```verse
-# 断片
         Root := entity{}
         Entity.AddEntities(array{Root})
         set Holder = option{Root}
@@ -89,7 +88,6 @@ grid_spawner_component<public> := class<final_super>(component):
 
 ### Buildは、何度呼んでも同じ結果にする
 ```verse
-# 断片
     Build<public>():void =
         Clear()
 ```
@@ -97,7 +95,6 @@ grid_spawner_component<public> := class<final_super>(component):
 
 ### 二重ループは、forに範囲を2つ並べる
 ```verse
-# 断片
         for (Row := 0..Min(Rows, MaxPerSide) - 1, Column := 0..Min(Columns, MaxPerSide) - 1):
 ```
 左が外側のループです。範囲は両端を含むので`- 1`が要ります。`Rows`が0や負の値なら範囲は空になり、何も作らないので、下限の`if`は要りません。上限だけを`Min`でつけています。
@@ -106,14 +103,12 @@ grid_spawner_component<public> := class<final_super>(component):
 
 ### 作りすぎは、コード側の上限で止める
 ```verse
-# 断片
     MaxPerSide:int = 20
 ```
 数は縦と横の掛け算で増えるので、1桁の打ち間違いで数千個になります。上限を`@editable`にせず定数にしているのは、置く人が値を入れる段階で越えられないようにするためです。超えた指定はエラーにせず、20に丸めて作ります。
 
 ### プレハブはoptionで受けて、無くても動くようにする
 ```verse
-# 断片
         if (PrefabType := CellPrefab?):
             PrefabType{}
         else:
@@ -125,7 +120,6 @@ grid_spawner_component<public> := class<final_super>(component):
 
 ### 親に足してから、親基準で置く
 ```verse
-# 断片
             Cell := MakeCell()
             Root.AddEntities(array{Cell})
             Cell.SetLocalTransform(CellTransform(Row, Column))
@@ -134,7 +128,6 @@ grid_spawner_component<public> := class<final_super>(component):
 
 ### 位置の計算は、生成と分けておく
 ```verse
-# 断片
     CellTransform(Row:int, Column:int)<reads>:transform =
         transform:
             Translation := vector3{Forward := Row * Spacing, Left := Column * Spacing}
@@ -150,7 +143,6 @@ grid_spawner_component<public> := class<final_super>(component):
 ### 市松模様に置きたい
 
 ```verse
-# 断片
 for (Row := 0..Min(Rows, MaxPerSide) - 1, Column := 0..Min(Columns, MaxPerSide) - 1, Mod[Row + Column, 2] = 0):
     Cell := MakeCell()
     Root.AddEntities(array{Cell})
@@ -162,7 +154,6 @@ for (Row := 0..Min(Rows, MaxPerSide) - 1, Column := 0..Min(Columns, MaxPerSide) 
 ### entityを中心にして並べたい
 
 ```verse
-# 断片
 CenteredTransform(Row:int, Column:int)<reads>:transform =
     transform:
         Translation := vector3:

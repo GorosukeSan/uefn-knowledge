@@ -85,7 +85,6 @@ trigger_watch_component<public> := class<final_super>(component):
 ## 真下の地面を探す
 
 ```verse
-# 断片
 FindGroundBelow(E:entity, MaxDistance:float)<transacts>:?vector3 =
     for (Hit : E.FindSweepHits(vector3{Up := -MaxDistance}, E.GetGlobalTransform(), collision_point{})):
         if (Hit.TargetComponent.Entity <> E):

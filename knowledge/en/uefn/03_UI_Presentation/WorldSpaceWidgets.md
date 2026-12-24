@@ -21,7 +21,6 @@
 - If it must also be shown to late joiners, always pass the target list explicitly rather than `false` (everyone).
 
 ```verse
-# fragment
 ShowSignFor(Player:player, Parent:entity):void =
     Sign := info_sign_entity{}                            # <WBP name>_entity generated from the WBP
     Sign.SetPresentableToPlayers(option{array{Player}})   # an extension function on entity. Call before adding to the parent
@@ -29,9 +28,9 @@ ShowSignFor(Player:player, Parent:entity):void =
 ```
 - The caller is wherever the audience is decided, such as an event handler or `OnBeginSimulation`. `info_sign_entity`  is a type generated from a WBP.
 
-#### How to write it per audience (fragments)
+#### How to write it per audience
 ```verse
-# fragment: calling it before adding to the parent is common to all. Only the argument changes
+# Calling it before adding to the parent is common to all. Only the argument changes
 Sign.SetPresentableToPlayers(option{array{Player}})   # one player only
 Sign.SetPresentableToPlayers(option{Players})          # several players (Players:[]player). To also show it to late joiners, rebuild the target list on each join and pass it
 Everyone:?[]player = false

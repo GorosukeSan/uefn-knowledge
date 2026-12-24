@@ -19,7 +19,6 @@
 | フィールドの初期化式で関数を呼ばない | 3582 |
 
 ```verse
-# 断片
 profile_data := class<final><persistable>:
     Version:int = 1
     Coins:int = 0

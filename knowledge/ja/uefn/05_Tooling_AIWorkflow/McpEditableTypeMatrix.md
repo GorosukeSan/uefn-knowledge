@@ -72,7 +72,6 @@ sound_waveは、AssetToolsetのクラスフィルタでSoundWaveの検索が拒�
 `{"<field>.savedActor": "<アクタのパス>"}`のようなドット付きキーで書くか、ラッパーのrefPathを`instance`にして`savedActor`を書いてください。読み戻すときも、ラッパーの`savedActor`を読みます。`ObjectToolset`の引数名は`object`ではなく、`instance`・`values`（JSON文字列）・`properties`です。
 
 ```python
-# 断片
 # call(toolset, tool, args) は MCP のツールを呼ぶ自作ヘルパー
 import json
 vals = {f"counter{90 + i}.savedActor": path for i, path in enumerate(device_paths)}

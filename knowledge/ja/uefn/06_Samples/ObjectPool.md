@@ -91,14 +91,12 @@ prop_pool_device := class(creative_device):
 ## 解説
 ### 小道具そのものではなく、番号を貸し出す
 ```verse
-# 断片
     var FreeIndexes:[]int = array{}
 ```
 持つのは、`Props`の中の位置です。空きの一覧だけが増減し、`Props`は編集画面で入れたまま変わりません。`Use`にも番号を渡しておくので、返すときに「何番だったか」を探し直さずに済みます。
 
 ### 壊れている物は最初から並べない
 ```verse
-# 断片
         for (Index -> Prop : Props, Prop.IsValid[]):
             Prop.Hide()
             set FreeIndexes += array{Index}
@@ -107,7 +105,6 @@ prop_pool_device := class(creative_device):
 
 ### 抜けたことが確かになってから使う
 ```verse
-# 断片
         if:
             Index := FreeIndexes[0]
             Prop := Props[Index]
@@ -125,7 +122,6 @@ prop_pool_device := class(creative_device):
 
 ### 移動できなくても、返す処理は通る
 ```verse
-# 断片
         # 出せなくても返す。壊された物だけは一覧に戻さない
         if (Prop.IsValid[]):
             Prop.Hide()
@@ -147,7 +143,7 @@ prop_pool_device := class(creative_device):
 ## 「こうしたい」のとき
 ### 空きがなくても必ず出したい
 ```verse
-# 断片: 空きがないときは、いちばん古いものを回して使う。FreeIndexes の代わりに順番の番号を持つ
+# 空きがないときは、いちばん古いものを回して使う。FreeIndexes の代わりに順番の番号を持つ
     var NextIndex:int = 0
 
     OnPressed(Agent:agent):void =
@@ -165,7 +161,7 @@ prop_pool_device := class(creative_device):
 
 ### 自動で出し続けたい
 ```verse
-# 断片: 一定の間隔で自動的に出す。OnBegin の最後に足す
+# 一定の間隔で自動的に出す。OnBegin の最後に足す
         loop:
             Sleep(1.0)
             if (Index := FreeIndexes[0], Prop := Props[Index], Rest := FreeIndexes.RemoveElement[0]):

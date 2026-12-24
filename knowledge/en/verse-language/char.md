@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 'a'          # char
 '\n'         # escapes: \n \t \' \\ \{ \}
 'é'          # char32 (non-ASCII)

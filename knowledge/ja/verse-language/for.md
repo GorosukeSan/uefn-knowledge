@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 for (X : Values):                  # 要素
 for (I -> X : Values):             # 添字と要素
 for (K -> V : Table):              # map のキーと値

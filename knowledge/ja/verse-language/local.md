@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 F((local:)X:int):int = (local:)X
 (local:)Y := 1
 ```

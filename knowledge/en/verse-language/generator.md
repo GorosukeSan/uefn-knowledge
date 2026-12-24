@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F(Source:generator(entity)):void
 ```
 

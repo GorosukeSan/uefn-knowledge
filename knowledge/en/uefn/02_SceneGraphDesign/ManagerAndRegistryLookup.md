@@ -45,7 +45,6 @@ When a Manager collects the things it manages, restrict it to `Entity.FindDescen
 
 ### 4. Cache the result as an option
 ```verse
-# fragment
 var CachedRegistry:?registry_component = false
 GetRegistry()<decides><transacts>:registry_component =
     if (C := CachedRegistry?) then C
@@ -61,7 +60,6 @@ For things that assume "a component on the same entity only", such as an ID, do 
 ### 6. Registry component: a cross-feature query point
 A single registry in the world holds `[agent]logic` (whether in a state) or `[agent]runner`, and other features query it with `IsActive[Agent]` / `FindRunner[Agent]`. If it **behaves as "not applicable" when no registry exists**, nothing breaks even when it is not placed. To remove one entry from a map, rebuild it without that key.
 ```verse
-# fragment
 Forget(Agent:agent):void =
     var Kept:[agent]runner = map{}
     for (Key -> Value : Runners, Key <> Agent):

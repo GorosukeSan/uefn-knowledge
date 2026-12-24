@@ -6,7 +6,6 @@
 ## Syntax
 There is no valid form as of v44.10. Put the skip condition in the `for` parentheses.
 ```verse
-# fragment
 for (X : Values, X > 0):
     Use(X)
 ```

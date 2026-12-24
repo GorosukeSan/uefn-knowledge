@@ -25,7 +25,7 @@ v43.xの`describe_toolset`（単数）は、v44.00にはありません。古い
 UEFN内のPythonからは、`unreal.ToolsetRegistry`を使って次のように取得できます。
 
 ```python
-# 断片（保存先のパスは各自で決める）
+# 保存先のパスは各自で決める
 import json, unreal
 if unreal.ToolsetRegistry.is_available():
     schemas = json.loads(unreal.ToolsetRegistry.get_all_toolset_json_schemas())
@@ -54,7 +54,7 @@ v44.00では、`execute_python`の中から`call_tool`で他のツールを呼�
 v43.xでは、エンジン同梱の`toolset_registry`パッケージの`execute_tool(toolset, tool, arguments)`で呼べます。下は、v43.xで動かした形です。
 
 ```python
-# 断片（`path` は読みたいオブジェクトのパス。各自で渡す）
+# `path` は読みたいオブジェクトのパス。各自で渡す
 # v43.x で確かめた形（人が py で動かすスクリプト用）
 import asyncio, unreal
 from toolset_registry._registry_interface import execute_tool

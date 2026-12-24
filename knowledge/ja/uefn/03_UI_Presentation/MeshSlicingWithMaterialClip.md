@@ -14,7 +14,7 @@ v43.00の時点では、Verseから頂点やメッシュを作るAPIがありま
 ### 1. 平面はメッシュのローカル座標で渡す
 
 ```verse
-# 断片（MI_Clip / SM_PieceA はアセットリフレクションで生成される型。Plane0OriginX などはマテリアルのパラメータ名の例）
+# MI_Clip / SM_PieceA はアセットリフレクションで生成される型。Plane0OriginX などはマテリアルのパラメータ名の例
 # 呼び出し側: 切断のハンドラ。Mesh は切られるピースのメッシュ。LocalOrigin / LocalNormal は、ワールドの平面を
 # ピースの transform の逆（Rotation.Invert()）でローカルにしたもの
 ApplyPlane(Mesh:SM_PieceA, LocalOrigin:vector3, LocalNormal:vector3):void =
@@ -148,7 +148,7 @@ TrySplit(Planes:[]cut_plane, Cut:cut_plane)<decides><transacts>:tuple([]cut_plan
 ### 4. メッシュのclassごとの分岐を1か所に集める
 
 ```verse
-# 断片（SM_PieceA / SM_PieceB / MI_Clip はアセットリフレクションで生成される型）
+# SM_PieceA / SM_PieceB / MI_Clip はアセットリフレクションで生成される型
 MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh_component =
     if (SM_PieceA[Template]) then option{SM_PieceA{Entity := Owner, Body := Mat}}
     else if (SM_PieceB[Template]) then option{SM_PieceB{Entity := Owner, Body := Mat}}

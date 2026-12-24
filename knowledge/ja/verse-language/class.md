@@ -38,7 +38,6 @@ counterは合計を持つclassで、named_counterはそれを継承して名前�
 
 ## 書き方
 ```verse
-# 断片
 名前 := class:                  # 継承なし
 名前 := class(親class, interface):
     フィールド:型 = 既定値

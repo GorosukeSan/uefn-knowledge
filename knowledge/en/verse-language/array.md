@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 A := array{10, 20, 30}
 Empty:[]int = array{}
 G := array{array{1, 2}, array{3}}     # arrays of arrays; rows may differ in length

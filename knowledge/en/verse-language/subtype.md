@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 T:subtype(base)
 T:castable_subtype(base)
 T:concrete_subtype(base)

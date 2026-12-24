@@ -44,10 +44,10 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
 
 ビューポート撮影では、撮影中だけ自動露出を止めてあげます。エディタ内Python（MCPの`execute_python`、[UefnPythonBasics](UefnPythonBasics.md)）で、コンソール変数`r.EyeAdaptationQuality`を0にします。撮り終えたら、撮影前に読んでおいた元の値（v43.00では2）に戻します。これで4枚の明るさがそろいます。
 
-下はその流れを書いた断片です。`read_cvar`と`write_cvar`は、コンソール変数を読み書きする自分の関数に置き換えてください。
+下はその流れを書いたコードです。`read_cvar`と`write_cvar`は、コンソール変数を読み書きする自分の関数に置き換えてください。
 
 ```python
-# 断片（`read_cvar` / `write_cvar` はコンソール変数を読み書きする自分の関数）
+# `read_cvar` / `write_cvar` はコンソール変数を読み書きする自分の関数
 original = read_cvar("r.EyeAdaptationQuality")   # 撮影前に元の値を控える（確認時は 2）
 write_cvar("r.EyeAdaptationQuality", 0)          # 撮影中だけ 0
 try:

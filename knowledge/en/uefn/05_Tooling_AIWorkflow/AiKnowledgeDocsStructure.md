@@ -39,7 +39,6 @@
 
 ### 5. A standard comment above each class
 ```verse
-# fragment
 # Role: when the condition is met, advance to the Target node (end the flow if Target is empty)
 # Placement: attach to an entity in the editor
 # Parent: directly under the node_component entity

@@ -74,7 +74,6 @@ On VerseVM, the time for repeating `set Box.Items += array{I}` on an array field
 For the first two, doubling the count makes the time about 4 times. Calling the same function without `profile` with 64,000 items stopped with `ErrRuntime_ComputationLimitExceeded`.
 
 ```verse
-# fragment
 # NG: grows with the square of the count
 for (I := 1..Count) { set Box.Items += array{I} }
 

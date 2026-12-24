@@ -12,7 +12,6 @@
 
 ### 1. Convert string -> message with a single `<localizes>` function with a parameter
 ```verse
-# fragment
 TextMessage<localizes>(Text:string):message = "{Text}"
 Label.SetText(TextMessage("Score: {Score}"))
 ```

@@ -76,7 +76,6 @@ jump_pad_device := class(creative_device):
 ## 解説
 ### 台1つ分の値をclassにまとめる
 ```verse
-# 断片
 jump_pad_setting := class<concrete>:
     # 踏む場所
     @editable
@@ -93,7 +92,6 @@ jump_pad_setting := class<concrete>:
 
 ### 共有するデバイスは、最初に余分な効果を切る
 ```verse
-# 断片
         set Modulator.ResetDelay = 0.0
         set Modulator.Speed = false
 ```
@@ -103,7 +101,6 @@ jump_pad_setting := class<concrete>:
 
 ### 入れ替えと適用の間で待たない
 ```verse
-# 断片
         set Modulator.Impulse = option{Push}
         Modulator.Activate(Agent)
 ```
@@ -126,7 +123,6 @@ Verseから`fort_character`の速度を直接変える関数もありますが�
 `ShouldUseInstigatorForward`をfalseにすると、踏んだ人の向きではなくデバイスの向きが前になります。向きの違う台がある場合は、デバイスを向きごとに分けてください。
 
 ```verse
-# 断片
 ShouldUseInstigatorForward := false
 ```
 
@@ -139,7 +135,6 @@ ShouldUseInstigatorForward := false
 同じデバイスの`ApplyMovementSpeed`で、時間を区切った速度の効果も付けられます。
 
 ```verse
-# 断片
 Boost := movement_modulator_speed{SpeedMultiplier := 1.5, Duration := 2.0}
 Modulator.ApplyMovementSpeed(Agent, Boost)
 ```

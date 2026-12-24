@@ -52,7 +52,6 @@ After `AddComponents`, confirm with `GetComponent[T]` and Print on failure (in c
 - To find leftover moves in existing code, look for `LogEntity: Error` in the run log and grep for places that call `AddComponents` on another entity after `RemoveFromEntity()`.
 
 ```verse
-# fragment
 # Recommended: create a new component of the same type for the target entity
 NewMesh := my_mesh_component{Entity := Other}
 Other.AddComponents(array{NewMesh})

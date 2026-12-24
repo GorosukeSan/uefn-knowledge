@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 名前(引数)<decides><transacts>:戻り値型      # 順はどちらでもよい
 名前(引数)<computes><decides>:戻り値型       # 状態に触らない判定
 Use(G(:int)<computes><decides>:int)         # 関数の型にも書ける

@@ -51,7 +51,7 @@ v44.10の「スタティックメッシュエンティティをスポーン」�
 このノードは、v44.10の`ListNativeNodes`には出てきません。それでも、エディタのPythonから下のように`graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)`を呼ぶと足せます。
 
 ```python
-# 断片（`graph` は読み込み済みの PCG グラフ。エディタ内 Python）
+# `graph` は読み込み済みの PCG グラフ。エディタ内 Python
 import unreal
 
 graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)

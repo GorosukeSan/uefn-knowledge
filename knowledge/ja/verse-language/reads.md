@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Name()<reads>:int
 Name()<reads><decides>:void
 ```

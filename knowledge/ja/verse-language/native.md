@@ -5,7 +5,6 @@
 
 ## digestに出てくる形
 ```verse
-# 断片
 Sleep<native><public>(Seconds:float)<suspends>:void
 player<native><public> := class<unique><epic_internal>(agent):
 ```

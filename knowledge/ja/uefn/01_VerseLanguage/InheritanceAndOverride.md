@@ -74,7 +74,6 @@ lap_demo<public> := class:
 名前がかぶってしまう場合に向けて、`(local:)`という修飾子があります。v43のdigestでも、`(local:)Red:float`や`(local:)Prompt:message`のように、引数名が関数やフィールドの名前と重なる所で使われています。なお、識別子の`local`は言語バージョン1で非推奨になりました（→ [VersionMigration](VersionMigration.md)）。
 
 ```verse
-# 断片
 SetRespawn((local:)Respawn:logic):void =   # 同名のメソッド Respawn があっても衝突しない
     set RespawnEnabled = (local:)Respawn   # 本体で使うときも修飾する
 ```
@@ -101,7 +100,6 @@ interfaceは、既定値付きのフィールド、本体付きのメソッド�
 `OnAddedToScene`で、`(super:)OnAddedToScene()`の後に`set`する形にすると通ります。
 
 ```verse
-# 断片
 item_name_description := class(description_component):
     OnAddedToScene<override>():void =
         (super:)OnAddedToScene()

@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F at 1          # same as F[1]
 ```
 

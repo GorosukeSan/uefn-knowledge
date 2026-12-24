@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 Title<localizes>:message = "Hello"
 Score<localizes>(Value:int):message = "Score: {Value}"
 ```

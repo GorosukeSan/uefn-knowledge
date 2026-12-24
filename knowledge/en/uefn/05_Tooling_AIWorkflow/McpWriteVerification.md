@@ -40,7 +40,7 @@ def write_and_verify(set_fn, get_fn, expected):
 - For a new external actor, `save_assets` fails with "Asset does not exist" -> have it saved in the editor.
 - **The package of a Verse entity placed in the level** (`Content/<Proj>/<entity name>.uasset`) cannot be saved with `AssetToolset.SaveAsset` on v43.00 ("Asset does not exist") or `LevelToolset.SaveActor` ("not valid Actor"). Running the following in in-editor Python (`PythonScriptingTools.execute_python`, argument `script: {"language": "Python", "content": ...}`) saves it without dirtying the level itself:
   ```python
-  # fragment (`entity_paths` is the array of paths of the entities to save)
+  # `entity_paths` is the array of paths of the entities to save
   import unreal
   pkgs = [unreal.find_object(None, path).get_outermost() for path in entity_paths]   # path is /Proj/Map.Map:PersistentLevel.LevelEntity.LevelEntity.<entity name>
   unreal.EditorLoadingAndSavingUtils.save_packages([p for p in pkgs if p.get_name() != "/Proj/Map"], False)

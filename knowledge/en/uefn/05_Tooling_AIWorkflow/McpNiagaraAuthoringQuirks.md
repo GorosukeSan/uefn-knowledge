@@ -34,7 +34,7 @@
 - In editor Python, `NiagaraComponent.reset_system()` followed by `advance_simulation_by_time(seconds, 1/60)` captures the state at a given age regardless of the window state. Taking a sequence of frames at different ages lets you evaluate change over time and spot "empty right after placement (needs warm-up)".
 
 ```python
-# Fragment (`niagara_component` is a Niagara component placed in the level; capture after calling it)
+# `niagara_component` is a Niagara component placed in the level; capture after calling it
 def advance_to(niagara_component, seconds):
     niagara_component.reset_system()
     niagara_component.advance_simulation_by_time(seconds, 1.0 / 60.0)

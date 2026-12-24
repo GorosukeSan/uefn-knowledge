@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 point{X := 1, Y := 2}
 point:
     X := 1

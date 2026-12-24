@@ -43,7 +43,7 @@
 - **Spawn Static Mesh Entities (v44.10)**: a node that creates, for each selected instance, a child entity with a `transform_component` and the mesh's `mesh_component` (editor only, per the description). It replaces "Add Static Mesh Entities" of v44.00 and earlier (release notes). It does not appear in `ListNativeNodes` on v44.10, but it can be added from editor Python with `graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)`.
 
 ```python
-# fragment (`graph` is an already loaded PCG graph; editor Python)
+# `graph` is an already loaded PCG graph; editor Python
 import unreal
 
 graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)

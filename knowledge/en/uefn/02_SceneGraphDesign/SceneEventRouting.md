@@ -24,7 +24,6 @@
 So that they arrive wherever the receiver sits in the tree, gather world-wide events (player join / leave / respawn / defeat, event start, and so on) into one extension function.
 
 ```verse
-# fragment
 (InEntity:entity).BroadcastToWorld<public>(SceneEvent:scene_event):logic =
     if (SimulationEntity := InEntity.GetSimulationEntity[]):
         SimulationEntity.SendDown(SceneEvent)
@@ -71,7 +70,6 @@ Try attaching `match_sender_component` and `match_listener_component` to sibling
 When logic and presentation components sit side by side on one entity and the presentation must be swappable, do not use a scene_event; collect the components on the same entity and call them directly.
 
 ```verse
-# fragment
 NotifySelf():void =
     for (Component : Entity.GetComponents(), View := view_component[Component]):
         View.Refresh()
@@ -88,7 +86,6 @@ NotifySelf():void =
 
 ### 5. Add a public event for runtime-created entities
 ```verse
-# fragment
 player_registry_component<public> := class<final_super>(component):
     StateChangedEvent<public>:event(tuple(player, []string)) = event(tuple(player, []string)){}
     # the scene_event goes to tagged entities; anyone can Await the event
@@ -105,7 +102,6 @@ Collect them in one file per feature and comment each type with "direction (Send
 When you want the parent to see a meaningful event (area enter/exit) instead of a child entity's generic one (volume enter/exit), have the child component receive it in `OnReceive` and **SendUp it again as a different type** (without consuming it). Example: place a shared detection component ([VolumeZoneDesign](VolumeZoneDesign.md), 3) and a component holding the "area name" on each area's floor entity, rephrase `zone_entered_event` (only for its own volume) as `named_area_entered_event{Player, AreaName, Area}` and SendUp. The HUD component on the root entity that has all the floors as children receives it and shows the area name at the lower right for each player (see 3 in [03_UI_Presentation/FortniteHUDControl](../03_UI_Presentation/FortniteHUDControl.md)).
 
 ```verse
-# fragment
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Entered := zone_entered_event[SceneEvent], Entered.Volume = Entity):
         Entity.SendUp(named_area_entered_event{Player := Entered.Player, AreaName := AreaName, Area := Entity})

@@ -40,7 +40,6 @@ HUDのようにactionを継承しないcomponentには、setupとcleanup専用�
 ### 2. シーケンスの遷移はクラスで表す
 
 ```verse
-# 断片
 sequence_route<public> := class<abstract>{}
 route_reset<public> := class(sequence_route){}          # 同じシーケンスをもう一度（ラウンドループ）
 route_next<public> := class(sequence_route):
@@ -59,7 +58,6 @@ NextSequence<public>():sequence_route = route_finish{}   # 各シーケンスが
 ### 3. 終了処理は必ず発火する終端イベント1本
 
 ```verse
-# 断片
 FinishPlay(Reason:end_reason):void =
     if (not PlayActive?) then return
     set PlayActive = false

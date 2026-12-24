@@ -88,7 +88,6 @@ Payment and delivery are separate because a balance write can be rolled back whi
 ### Explanation
 #### Make check and payment one function that fails
 ```verse
-# fragment
     TrySpend(Agent:agent, Cost:int)<decides><transacts>:void =
         Current := GetCoins(Agent)
         Current >= Cost
@@ -100,7 +99,6 @@ If `Current >= Cost` does not hold, the whole function fails right there and nev
 
 #### Grant in the body, not in the condition
 ```verse
-# fragment
         if (TrySpend[Agent, Price]):
             Granter.GrantItem(Agent)
             BoughtMessage.Show(Agent)
@@ -111,7 +109,6 @@ If `Current >= Cost` does not hold, the whole function fails right there and nev
 
 #### Treat a missing balance as zero
 ```verse
-# fragment
     GetCoins(Agent:agent)<transacts>:int =
         Coins[Agent] or 0
 ```
@@ -119,7 +116,6 @@ Someone who never earned has no row, so `Coins[Agent]` fails. Deciding the defau
 
 #### Separate "who" from the write
 ```verse
-# fragment
         if (Agent := MaybeAgent?):
             if (set Coins[Agent] = GetCoins(Agent) + CoinsPerEarn) {}
 ```
@@ -127,7 +123,6 @@ The `trigger_device` event passes `?agent`, which is empty when no player caused
 
 #### Sleep(Inf) is what delays the unsubscribe
 ```verse
-# fragment
         defer:
             EarnSubscription.Cancel()
             BuySubscription.Cancel()
@@ -151,7 +146,6 @@ The balance is keyed by `agent`, so it survives the body change on respawn. `For
 Bundle button, price and granter into one `class<concrete>` and keep an array of them.
 
 ```verse
-# fragment
 shop_item := class<concrete>:
     @editable
     BuyButton:button_device = button_device{}
@@ -173,7 +167,6 @@ Sell(Buyer:agent, Item:shop_item):void =
 ```
 
 ```verse
-# fragment
 # Remembers which product was pressed. One per product
 shop_listener := class:
     Owner:coin_shop_device
@@ -197,7 +190,7 @@ The event passes only the buyer, not which product's button it was. So one `shop
 Remember buyers in `var Bought:[agent]logic` and list "not bought yet, can pay, recorded" in one condition.
 
 ```verse
-# fragment (replaces the condition in OnBuy)
+# Replaces the condition in OnBuy
 if (not Bought[Agent]?, TrySpend[Agent, Price], set Bought[Agent] = true):
 ```
 

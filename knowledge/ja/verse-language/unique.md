@@ -25,7 +25,6 @@ Lookup(Table:[token]int, Key:token)<computes><decides>:int =
 
 ## 書き方
 ```verse
-# 断片
 c := class<unique>:
 i := interface<unique>:
 ```

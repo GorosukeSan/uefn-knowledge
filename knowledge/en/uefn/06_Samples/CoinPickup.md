@@ -88,14 +88,12 @@ There are two components because there are two jobs with different scope. Disapp
 ### Explanation
 #### Key the count by the person, not the body
 ```verse
-# fragment
     var Coins<private>:[agent]int = map{}
 ```
 An `agent` is the person; the character entity is only the current body. A respawn gives the player a new body, so a body key would restart the count at zero after an elimination. Anything that follows the player, such as currency or score, is keyed by `agent`. That is why the code walks from the overlapping entity to `Agent?` on its `possessable_component`.
 
 #### Put the three prerequisites in one if
 ```verse
-# fragment
         if:
             Mesh := Entity.GetComponent[mesh_component]
             Parent := Entity.GetParent[]
@@ -106,7 +104,6 @@ Whichever one is missing, the outcome is the same (this coin does nothing), so t
 
 #### Avoid double pickup by simply not waiting
 ```verse
-# fragment
             loop:
                 Other := Mesh.EntityEnteredEvent.Await()
 ```
@@ -118,7 +115,6 @@ The `loop` lives in `OnSimulate`, so it is canceled when the component's simulat
 
 #### Keep the entity, switch off only look and overlap
 ```verse
-# fragment
                     set Mesh.Visible = false
                     set Mesh.Queryable = false
 ```
@@ -128,7 +124,6 @@ The two lines that restore the coin are in a `defer`, so it is not left hidden i
 
 #### Treat map access as expressions that can fail
 ```verse
-# fragment
         NewTotal := GetCoins(Agent) + Amount
         if (set Coins[Agent] = NewTotal) {}
         NewTotal
@@ -139,7 +134,6 @@ The two lines that restore the coin are in a `defer`, so it is not left hidden i
 
 #### Drop a leaver by rebuilding from the ones who stay
 ```verse
-# fragment
         for (Agent -> Count : Coins, Agent <> Leaving):
             if (set Rest[Agent] = Count) {}
 ```
@@ -157,7 +151,7 @@ Nothing happens for the leaver's row, so the test belongs in the `for` clause. T
 Remove the `defer` block that restores the coin and the `Sleep`, and remove the entity instead.
 
 ```verse
-# fragment (after printing Total)
+# After printing Total
 Entity.RemoveFromParent()
 ```
 

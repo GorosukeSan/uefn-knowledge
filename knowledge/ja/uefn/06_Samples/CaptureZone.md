@@ -116,7 +116,6 @@ capture_zone_component<public> := class<final_super>(component):
 ## 解説
 ### 失敗する関数で「1チームだけ」を表す
 ```verse
-# 断片
     GetSoleTeam()<transacts><decides>:team =
 ```
 答えは「このチーム」か「決まらない」の2つなので、`logic`とチームを別々に返さず、`<decides>`で失敗させています。呼ぶ側は`if (Team := GetSoleTeam[]):`と書くだけで、決まらなかったときのチームを間違って使うことがありません。
@@ -127,7 +126,6 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### forの条件に、数える条件を並べる
 ```verse
-# 断片
         for:
             Body : Occupants
             Agent := Body.GetComponent[possessable_component].Agent?
@@ -149,7 +147,6 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### 持ち主の判定と、挑むチームの判定はまとめない
 ```verse
-# 断片
         if (OwnerTeam? = Team):
             set Progress = 0.0
         else:
@@ -167,7 +164,6 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### 配列から外すときは、残す物で作り直す
 ```verse
-# 断片
         set Occupants = for (Body : Occupants, Body <> Other):
             Body
 ```
@@ -177,7 +173,6 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### 待った秒数ではなく、たった秒数を足す
 ```verse
-# 断片
             Sleep(TickSeconds)
             Now := GetSimulationElapsedTime()
             Step(Now - LastTime)
@@ -191,11 +186,9 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### 外にはlistenableだけを見せる
 ```verse
-# 断片
     CapturedSignal:event(team) = event(team){}
 ```
 ```verse
-# 断片
     # 占領が決まったら知らせる
     CapturedEvent<public>():listenable(team) =
         CapturedSignal
@@ -216,7 +209,7 @@ capture_zone_component<public> := class<final_super>(component):
 ## 「こうしたい」のとき
 ### 離れたら進みを戻したい
 ```verse
-# 断片: Step を差し替える。誰もいない・取り合い中は進みが少しずつ戻る
+# Step を差し替える。誰もいない・取り合い中は進みが少しずつ戻る
     Step(DeltaSeconds:float):void =
         # シーンから消えた体は、退出のイベントが無くても外す
         set Occupants = for (Body : Occupants, Body.IsInScene[]):
@@ -230,7 +223,7 @@ capture_zone_component<public> := class<final_super>(component):
 
 ### 持っている時間で勝敗を決めたい
 ```verse
-# 断片: class に足し、OnSimulate の中で呼ぶ。占領している間の点数
+# class に足し、OnSimulate の中で呼ぶ。占領している間の点数
     var HoldSeconds:[team]float = map{}
 
     CountHold(DeltaSeconds:float):void =

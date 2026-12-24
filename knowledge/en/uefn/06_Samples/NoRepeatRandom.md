@@ -73,7 +73,6 @@ How to draw is in `shuffle_bag`; when to draw is in the component. The bag knows
 ### Explanation
 #### Make it a class because it keeps state
 ```verse
-# fragment
 shuffle_bag := class:
     Items:[]string
     var Bag:[]string = array{}
@@ -83,7 +82,6 @@ The remaining items and the last one drawn change on every call. A struct cannot
 
 #### Fail when nothing can be drawn, undoing the writes on the way
 ```verse
-# fragment
     Draw()<transacts><decides>:string =
         if (Bag.Length = 0):
             Refill()
@@ -93,14 +91,12 @@ With empty `Items` the bag is still empty after `Refill`, and `Bag[0]` fails. Wh
 
 #### The function called inside must be rollback-safe too
 ```verse
-# fragment
     Refill()<transacts>:void =
 ```
 `Draw` is `<decides>`, so its body is a failure context. A function without a specifier cannot be rolled back and cannot be called there (V3512). With `<transacts>` it can, and the writes in `Refill` are undone together with a failing `Draw`. `Shuffle`, used inside, is `<transacts>` as well ([transacts](../../verse-language/transacts.md)).
 
 #### Taking the head means rebuilding the rest
 ```verse
-# fragment
         Item := Bag[0]
         Rest := Bag.Slice[1]
         set Bag = Rest
@@ -111,7 +107,6 @@ To remove the head of an array, build the rest with `Slice[1]` and store it back
 
 #### Store the shuffle before the condition
 ```verse
-# fragment
         Mixed := Shuffle(Items)
         set Bag = Mixed
 ```
@@ -119,7 +114,6 @@ These two lines run whether or not a reorder is needed. Put them in the conditio
 
 #### Reorder only when everything holds
 ```verse
-# fragment
         if:
             Shown := Previous?
             Head := Mixed[0]
@@ -135,7 +129,6 @@ Within one cycle nothing appears twice, so a back-to-back repeat can only happen
 
 #### Reach the wait even when nothing is drawn
 ```verse
-# fragment
         loop:
             if (Topic := Deck.Draw[]):
                 Print("next: {Topic}")
@@ -153,7 +146,6 @@ Within one cycle nothing appears twice, so a back-to-back repeat can only happen
 #### Only avoid the previous one
 
 ```verse
-# fragment
 # Picks from 0..Count-1 except Previous, all equally likely
 PickExcept(Count:int, Previous:int)<transacts>:int =
     if (Count < 2):
@@ -170,7 +162,6 @@ Pick among Count-1 values and shift those at or above the previous one. No rerol
 #### A separate order for each player
 
 ```verse
-# fragment
 var Decks:[player]shuffle_bag = map{}
 
 DrawFor(Player:player)<transacts><decides>:string =

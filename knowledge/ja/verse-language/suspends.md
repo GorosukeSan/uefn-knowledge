@@ -29,7 +29,6 @@ Callerのように、`<suspends>`の関数の中からならそのまま呼べ�
 
 ## 書き方
 ```verse
-# 断片
 Name()<suspends>:int
 Run(Callback()<suspends>:void)<suspends>:void
 ```

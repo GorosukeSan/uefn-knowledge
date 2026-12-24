@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 profile("find enemies"):
     for (E : Enemies) { Check(E) }
 ```

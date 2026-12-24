@@ -72,7 +72,6 @@ checkpoint_respawn_device := class(creative_device):
 ## 解説
 ### 区間の番号はlistenerに持たせる
 ```verse
-# 断片
 stage_listener := class:
     Owner:checkpoint_respawn_device
     Index:int
@@ -86,7 +85,6 @@ stage_listener := class:
 
 ### 比べる・引く・覚えるを1つのifに並べる
 ```verse
-# 断片
         if (Index > Best, Stage := Stages[Index], set Progress[Player] = Index):
             Stage.Checkpoint.Register(Player)
 ```
@@ -96,7 +94,6 @@ stage_listener := class:
 
 ### 抜けた人は、残す物でmapを作り直す
 ```verse
-# 断片
         var Kept:[player]int = map{}
         for (Key -> Value : Progress, Key <> Player):
             if (set Kept[Key] = Value) {}
@@ -123,7 +120,6 @@ stage_listener := class:
 `Index > Best`を`Index <> Best`に変えると、最後に触れた区間が復帰する場所になります。
 
 ```verse
-# 断片
 if (Index <> Best, Stage := Stages[Index], set Progress[Player] = Index):
     Stage.Checkpoint.Register(Player)
 ```
@@ -133,7 +129,6 @@ if (Index <> Best, Stage := Stages[Index], set Progress[Player] = Index):
 次の番号だけを受け付けると、近道で先の区間を踏んでも登録されません。
 
 ```verse
-# 断片
 if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
     Stage.Checkpoint.Register(Player)
 ```

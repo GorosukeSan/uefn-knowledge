@@ -107,7 +107,6 @@ What differs per step (cost and reward) lives in an editor array, and how far ea
 ### Explanation
 #### Use the current level directly as the index of the next step
 ```verse
-# fragment
         Current := GetProgress(Agent)
         if (Next := Levels[Current.Level]):
 ```
@@ -115,7 +114,6 @@ What differs per step (cost and reward) lives in an editor array, and how far ea
 
 #### Keep points and level in one struct
 ```verse
-# fragment
 upgrade_progress := struct:
     Points:int = 0
     Level:int = 0
@@ -124,7 +122,6 @@ These two always change together (paying raises the level). One value written to
 
 #### Define the starting value in the getter
 ```verse
-# fragment
     GetProgress(Agent:agent)<transacts>:upgrade_progress =
         Progress[Agent] or upgrade_progress{}
 ```
@@ -132,7 +129,6 @@ Someone with no row gets `upgrade_progress{}` with all defaults. Earning and pay
 
 #### Give "maxed" and "not enough" their own else
 ```verse
-# fragment
         if (Next := Levels[Current.Level]):
             if (TryLevelUp[Agent, Next.Cost]):
                 Next.Granter.GrantItem(Agent)
@@ -145,7 +141,6 @@ Someone with no row gets `upgrade_progress{}` with all defaults. Earning and pay
 
 #### Bundle paying and leveling inside a failable function
 ```verse
-# fragment
     TryLevelUp(Agent:agent, Cost:int)<decides><transacts>:void =
         Current := GetProgress(Agent)
         Current.Points >= Cost
@@ -167,7 +162,7 @@ If points are short it fails at the comparison and never reaches the write. The 
 A message on press is simpler than changing the button text per player.
 
 ```verse
-# fragment (in the shortage branch of OnUpgrade)
+# In the shortage branch of OnUpgrade
 Print("Need: {Next.Cost} / Have: {Current.Points}")
 ```
 

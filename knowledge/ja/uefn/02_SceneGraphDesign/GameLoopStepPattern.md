@@ -27,7 +27,7 @@ GameLoop (loop_component)
 
 ### 2. Order付きの子entityを順に実行する
 ```verse
-# 断片（step_base_component は `Order` を持つ自作の基底 component）
+# step_base_component は `Order` を持つ自作の基底 component
 FindNextStep(After:?int)<transacts>:?step_base_component =
     var Best:?step_base_component = false
     for:

@@ -87,7 +87,6 @@ v44.00のdigestの`AddComponents`の説明には、componentは作ったとき�
 別のentityに同じ機能を持たせたい場合は、**付け先用に新しく作ってください**。`xxx_component{Entity := 付け先}`で作り、`Entity :=`とAddComponentsの呼び先を食い違わせないようにします。
 
 ```verse
-# 断片
 # 推奨: 同じ型を付け先 entity 用に新しく作る
 NewMesh := my_mesh_component{Entity := Other}
 Other.AddComponents(array{NewMesh})

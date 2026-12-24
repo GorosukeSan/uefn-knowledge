@@ -21,7 +21,7 @@
 - Declare `PaidRandomItem` true for products with random contents and `PaidArea` true for paid areas (both are fields of `entitlement`). They affect sales restrictions by age and country, so do not leave them at the default.
 
 ```verse
-# fragment: ItemInfo is another module that holds the name, description and icon (the icon texture is referenced from an asset module)
+# ItemInfo is another module that holds the name, description and icon (the icon texture is referenced from an asset module)
 using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Assets }   # texture
 

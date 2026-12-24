@@ -20,7 +20,7 @@ v44.00の`execute_python`は、`time.sleep`、`subprocess.run`、`requests.get`�
 下はv43.xで使った書き方です。`toolset_registry`が`NameError`になることがあるので、v44.00では`call_tool`を使ってください。
 
 ```python
-# 断片（v43.x で使った書き方）
+# v43.x で使った書き方
 # MCP の execute_python の最上位で、ツールの結果を await する
 import toolset_registry   # 最上位に書く（関数の中は不可）
 r = await toolset_registry.execute_tool("<ツールセット>", "<ツール名>", {})
@@ -37,7 +37,7 @@ UEFNの中から`urllib`で`127.0.0.1:8000/mcp`を同期で叩く形は、使わ
 これはv43.00で動かした形です。`parent_external_window_to_slate`は、失敗しても続行するように書いています。
 
 ```python
-# 断片（`show` は結果を画面に出す自作の関数）
+# `show` は結果を画面に出す自作の関数
 import queue, threading, tkinter as tk
 try:
     import unreal

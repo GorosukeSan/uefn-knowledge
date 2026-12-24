@@ -22,7 +22,7 @@
 ### 2. 具象クラスを生成 → パラメータを書く → スロットに代入
 
 ```verse
-# 断片（MI_Marker / SM_Marker はアセットリフレクションで生成される型）
+# MI_Marker / SM_Marker はアセットリフレクションで生成される型
 PaintMesh(E:entity, Tint:color, Glow:float):void =
     if (Mesh := E.GetComponent[SM_Marker]):
         Mat := MI_Marker{}           # 個体ごとに新規生成。共有インスタンスは書き換えない
@@ -60,7 +60,7 @@ PaintMesh(E:entity, Tint:color, Glow:float):void =
 Verseからは開始の合図と目標値だけを送ります。点滅やフェード、近づくと明るくなるといった変化は、マテリアル側（Time、カメラ位置）で完結させます。演出用のentityは、開始時にプールして使い回します。
 
 ```verse
-# 断片（MI_Counter / SM_Counter はアセットリフレクションで生成される型）
+# MI_Counter / SM_Counter はアセットリフレクションで生成される型
 # 前回書いた値を覚えておき、違うときだけ書く。Digit は 0〜9、10 = 非表示（5）
 counter_display := class:
     var LastDigit:?int = false
@@ -107,7 +107,7 @@ WPOでは、メッシュの中にたたんだ形を入れておき、一瞬だ�
 ### 7. creative_propのマテリアルをVerseで替える（v43.10）
 
 ```verse
-# 断片（MI_Body はアセットリフレクションで生成される型）
+# MI_Body はアセットリフレクションで生成される型
 # 変わるたびに新しく作って当てる（同じインスタンスの書き換えでは変わらなかった）
 ApplyFill(Prop:creative_prop, Fill:float, Slot:int):void =
     Mat := MI_Body{}

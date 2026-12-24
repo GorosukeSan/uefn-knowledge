@@ -72,7 +72,6 @@ daily_bonus_device := class(creative_device):
 ### Explanation
 #### Turn a date into an integer that grows by one per day
 ```verse
-# fragment
     Floor[(GetSecondsSinceEpoch() + JstOffsetSeconds) / SecondsPerDay]
 ```
 There is no need to compute year, month and day: "is the number bigger than last time" tells you the day changed, with no month ends or leap years to handle. `Floor` can fail, so `TodayInJst` is `<decides>`. It reads the current time, so it is `<reads>` and cannot be `<computes>` ([GetSecondsSinceEpoch](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)).
@@ -81,7 +80,6 @@ Adding 9 hours makes the number change at midnight in Japan; without it the chan
 
 #### Save only the last claimed day
 ```verse
-# fragment
 daily_bonus_data := class<final><persistable>:
     LastClaimDay:int = -1
 ```
@@ -89,7 +87,6 @@ If you saved a "claimed today" `logic`, something would have to reset it the nex
 
 #### Separate "no record" from "not old enough"
 ```verse
-# fragment
     if (Data := DailyBonusData[Player]):
         Data.LastClaimDay < Today
 ```
@@ -99,7 +96,6 @@ Merging them into `if (Data := …, Data.LastClaimDay < Today):` would make "no 
 
 #### Finish check and record in the same function
 ```verse
-# fragment
 TryClaimToday(Player:player)<decides><transacts>:void =
     Player.IsActive[]
     Today := TodayInJst[]
@@ -108,7 +104,6 @@ Success means "today's claim was just recorded". Split into a check function and
 
 #### Two ifs, to keep the meaning of else
 ```verse
-# fragment
         if (Player := player[Agent]):
             if (TryClaimToday[Player]):
                 Granter.GrantItem(Agent)
@@ -134,7 +129,6 @@ An `agent` is not necessarily a player, and only a `player` can key the save. Mi
 Use 9 hours minus 5 hours, that is 4 hours.
 
 ```verse
-# fragment
 JstOffsetSeconds:float = 14400.0
 ```
 

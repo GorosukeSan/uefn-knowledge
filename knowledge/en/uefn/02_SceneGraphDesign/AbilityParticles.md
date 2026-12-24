@@ -130,14 +130,12 @@ Building Verse after creating `NS_Foo` generates two names.
 
 #### Another body part
 ```verse
-# fragment
 ParticleAttachment := fort_ability_attach_socket.Head
 ```
 There are seven: `Root`, `LeftHand`, `RightHand`, `Head`, `Chest`, `LeftFoot`, `RightFoot`. There is no waist (as of v44.10).
 
 #### Disappear after a few seconds
 ```verse
-# fragment
 EndTime := 6.0
 ```
 It ends by itself, so you do not have to stop it.

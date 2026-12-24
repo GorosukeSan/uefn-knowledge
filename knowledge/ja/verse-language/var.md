@@ -24,7 +24,6 @@ scores := class:
 
 ## 書き方
 ```verse
-# 断片
 X := 5
 var N:int = 0
 ```

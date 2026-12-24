@@ -17,7 +17,6 @@ Pages per specifier: [effects](../../verse-language/effects.md) / [suspends](../
 
 ### 1. Receive the result in a normal statement first, then test it
 ```verse
-# fragment
 ActivateResult := TargetManager.Activate(Player, ID)   # call outside the condition
 if (ActivateResult?):
     OnActivated()
@@ -143,7 +142,6 @@ energy_state<public> := class:
 - Putting the attach in a condition, as in `if (Entity.AddComponents(…))` in an upgrade process, is an error. Restructure into a normal branch and do any check that may fail in a separate variable. Do not put state-changing processing inside a failable condition.
 - The same happens when your own "helper that returns a result" carries the no_rollback effect: calling it in an `if` condition gives 3512. Receive the result in a variable first, then test.
 ```verse
-# fragment
 Result := ApplyUpgrade(Target)      # no_rollback. Call outside the condition
 if (Result.IsOk?):
     # test

@@ -42,7 +42,6 @@ input_bindings<public> := module:
 
 ### 4. アセットフォルダは公開用のmoduleファイルで`<public>`にする
 ```verse
-# 断片
 # アセット公開用の .verse ファイル（例）
 UI<public> := module:
     Loading<public> := module:
@@ -139,7 +138,7 @@ v44.00で`/Verse.org/SceneGraph`に`UI`という子モジュールが入りま�
 直し方は、親のモジュールから書くことです。`UI`を含むフォルダが`Parent`なら`using { Parent.UI.Sub }`にします。プロジェクト自身のモジュールからの相対パスで書いて、アカウント名を含むパスは書かないでください。
 
 ```verse
-# 断片（Parent は自分のプロジェクトのモジュール）
+# Parent は自分のプロジェクトのモジュール
 using { /Verse.org/SceneGraph }
 # using { UI.Sub }          # v44.00 では 3588
 using { Parent.UI.Sub }     # 親モジュールから書けば 1 つに決まる

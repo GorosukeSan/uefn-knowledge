@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 health_component := class<final_super>(component):
 ```
 

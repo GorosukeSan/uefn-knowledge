@@ -20,7 +20,7 @@ Pythonでやる場合は、次のようなところでつまずきやすいで�
 レベルシーケンスをPythonで作ってデバイスに渡す場合は、下のように書けます。
 
   ```python
-  # 断片（`device` はシネマティックシーケンスデバイスのアクタ）
+  # `device` はシネマティックシーケンスデバイスのアクタ
   import unreal
   at = unreal.AssetToolsHelpers.get_asset_tools()
   seq = at.create_asset("LS_Sample", "/<Proj>/Sequences", unreal.LevelSequence, unreal.LevelSequenceFactoryNew())
@@ -64,10 +64,10 @@ Pythonから読めないもの（Gameplay Eventキーの時刻など）は、[Mc
 キーを持たない区間の範囲を読むと、例外になります（`Section does not have a start frame`）。範囲を持たないセクションは、tryで除外して読みます。
 
 ### アニメーション生成（元アセットは変えない）
-下はUEのPython APIでアニメを新しく作るコードの断片です。使う前に、UEFNの`unreal`に同じクラスと関数があるかを`hasattr`で見てください。
+下はUEのPython APIでアニメを新しく作るコードです。使う前に、UEFNの`unreal`に同じクラスと関数があるかを`hasattr`で見てください。
 
 ```python
-# 断片（UE の Python API。`asset_tools`・`tracks`・`rate`・`n` などは未定義）
+# UE の Python API。`asset_tools`・`tracks`・`rate`・`n` などは未定義
 anim = asset_tools.create_asset(name, folder, unreal.AnimSequence, unreal.AnimSequenceFactory())
 ctrl = anim.get_editor_property("controller")
 ctrl.open_bracket("generate")

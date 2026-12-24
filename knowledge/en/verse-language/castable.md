@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 key := class<abstract><castable>:
 F(Kind:castable_subtype(key), Value:key)<computes><decides>:key =
     Kind[Value]

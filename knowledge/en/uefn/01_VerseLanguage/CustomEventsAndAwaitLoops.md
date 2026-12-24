@@ -135,7 +135,6 @@ door_alarm_component<public> := class<final_super>(component):
 
 ### 4. At a non-suspends entry point, only Signal; do the real work on the waiting side
 ```verse
-# fragment
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Join := join_request_event[SceneEvent], not Busy?):
         JoinEvent.Signal(Join.Agent)
@@ -154,7 +153,6 @@ When `OnReceive` returns `true`, propagation to the next entity in `SendDown` / 
 
 ### 6. Give an interface an event field and a default implementation (mixin)
 ```verse
-# fragment
 has_round_end := interface:
     RoundEndedEvent<public>:event() = event(){}
     OnRoundEnded<public>():void = RoundEndedEvent.Signal()
@@ -170,7 +168,6 @@ An implementer only needs `race: AwaitStart() / RoundEndedEvent.Await()` to stop
 - UMG buttons have two `event` types: `event(tuple())` (no arguments) and `event(tuple(int))`. Passing any of `Signal(1)`, `Signal((19))`, `T:tuple(int)=(19)`, `array{19}` or `(19,)` to the latter gives 3509 or a syntax error. Parentheses are just parentheses and a one-element tuple cannot be built (only the UI side can Signal it, when the button is actually pressed).
 - Workaround: add a simulation `event(int)` that flows into the same handling, and wait on it together with the real button using `race`. If the UMG side can use `event(int)`, you can Signal it directly.
 ```verse
-# fragment
 SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 # Receiver: race: Widget.MenuButtonEvent.Await() / SimulatedMenuButtonEvent.Await() feeding the same handling
 ```

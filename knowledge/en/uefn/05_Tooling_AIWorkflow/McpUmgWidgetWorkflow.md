@@ -32,7 +32,7 @@
 - SizeBox `WidthOverride` / `HeightOverride` (and `bOverride_*`, Min/MaxDesired*) are rejected by the allow list in `ObjectToolset.SetProperties`. Sending Min/MaxDesired* returns "`'minDesiredWidth' is disabled by its EditCondition (bOverride_MinDesiredWidth)`" (and the `bOverride_*` that would enable it cannot be written either). Python `set_editor_property("b_override_width_override", ...)` also fails because the property is not found (v43.00). UEFN Python `SizeBox.set_width_override()` / `set_height_override()` works.
 
 ```python
-# Fragment: set a SizeBox's width and height from UEFN Python (`size_box` is an already-obtained SizeBox; rejected by MCP SetProperties)
+# Set a SizeBox's width and height from UEFN Python (`size_box` is an already-obtained SizeBox; rejected by MCP SetProperties)
 import unreal
 
 def set_size_box(size_box, width, height):
@@ -88,7 +88,7 @@ def set_size_box(size_box, width, height):
   - Prevention: right after creating a WBP through MCP, open, compile and save it (before adding Verse references).
 
 ```python
-# Fragment: recovery: force-save a WBP that was opened and compiled, even with no changes (editor Python)
+# Recovery: force-save a WBP that was opened and compiled, even with no changes (editor Python)
 import unreal
 
 path = "/Game/MyProject/UI/WBP_Example"  # replace with your own WBP path

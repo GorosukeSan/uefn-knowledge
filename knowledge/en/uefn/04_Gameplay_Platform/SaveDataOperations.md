@@ -81,7 +81,7 @@ reward_component<public> := class<final_super>(component):
 #### Save only the default (only when unregistered)
 Use this when you must not overwrite an existing record (for example, initialization on join). `EnsureSave` is only for initialization on join, and checks `IsActive` first just like the write entry (it is not a new write entry).
 ```verse
-# fragment: continues the sample above (add it to the same file). SaveData is defined above
+# Continues the sample above (add it to the same file). SaveData is defined above
 # Save the default only when unregistered. Never overwrite an existing record
 EnsureSave<public>(Player:player)<decides><transacts>:void =
     Player.IsActive[]

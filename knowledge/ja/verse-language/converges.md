@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 factory := interface:
     Make()<converges>:int          # 抽象メソッド
 Use(G()<converges>:int):int        # 関数の型

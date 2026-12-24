@@ -55,7 +55,6 @@ sliding_door_component := class<final_super>(component):
 ## 解説
 ### 2つの部品がそろったときだけ始める
 ```verse
-# 断片
         if:
             Interactable := Entity.GetComponent[interactable_component]
             Mover := Entity.GetComponent[keyframed_movement_component]
@@ -65,7 +64,6 @@ sliding_door_component := class<final_super>(component):
 
 ### 向きはloopの中の行の順で表す
 ```verse
-# 断片
             loop:
                 Interactable.SucceededEvent.Await()
                 Move(Mover, RiseHeight)
@@ -78,7 +76,6 @@ sliding_door_component := class<final_super>(component):
 
 ### Moveは「終わるまで待つ」までを1つにする
 ```verse
-# 断片
         Mover.SetKeyframes(array{Delta}, oneshot_keyframed_movement_playback_mode{})
         Mover.Play()
         Mover.FinishedEvent.Await()
@@ -89,7 +86,6 @@ sliding_door_component := class<final_super>(component):
 
 ### 差分のScaleは0にする
 ```verse
-# 断片
             # Scale は「増える分」なので 0 にする。省くと 1 になり、動くたびに大きくなる
             Transform := transform{Translation := vector3{Up := Offset}, Scale := vector3{}}
 ```
@@ -106,7 +102,7 @@ sliding_door_component := class<final_super>(component):
 ## 「こうしたい」のとき
 ### ずっと往復させたい
 ```verse
-# 断片: 操作なしで往復し続ける足場
+# 操作なしで往復し続ける足場
     OnSimulate<override>()<suspends>:void =
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
             Delta := keyframed_movement_delta:

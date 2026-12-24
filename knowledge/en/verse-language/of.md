@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 F of 1
 F of (1, 2)
 ```

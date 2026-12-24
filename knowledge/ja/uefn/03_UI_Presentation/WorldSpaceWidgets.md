@@ -22,7 +22,6 @@ WBPを作ると、3D用のentityクラス`<WBP名>_entity`が生成されます�
 ### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」を既定にする
 
 ```verse
-# 断片
 ShowSignFor(Player:player, Parent:entity):void =
     Sign := info_sign_entity{}                            # WBP から生成される <WBP名>_entity
     Sign.SetPresentableToPlayers(option{array{Player}})   # entity の拡張関数。親に加える前に呼ぶ
@@ -39,10 +38,10 @@ ShowSignFor(Player:player, Parent:entity):void =
 
 途中参加した人にも出したい場合は、`false`（全員）にせず、いつも対象の一覧を渡します。
 
-#### 見せる相手ごとの書き方（断片）
+#### 見せる相手ごとの書き方
 
 ```verse
-# 断片: 親に加える前に呼ぶのは共通。引数だけが変わる
+# 親に加える前に呼ぶのは共通。引数だけが変わる
 Sign.SetPresentableToPlayers(option{array{Player}})   # 1 人だけ
 Sign.SetPresentableToPlayers(option{Players})          # 複数人（Players:[]player）。途中参加者にも出すなら、参加のたびに対象一覧を作り直して渡す
 Everyone:?[]player = false

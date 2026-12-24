@@ -46,7 +46,7 @@ SizeBoxの`WidthOverride`と`HeightOverride`（と`bOverride_*`、Min/MaxDesired
 Pythonの`set_editor_property("b_override_width_override", …)`も、プロパティが見つからず失敗します（v43.00）。下のように、UEFN Pythonの`SizeBox.set_width_override()`と`set_height_override()`を使えば設定できます。
 
 ```python
-# 断片: SizeBox の幅・高さを UEFN Python で設定する（`size_box` は取得済みの SizeBox。MCP の SetProperties では拒否される）
+# SizeBox の幅・高さを UEFN Python で設定する（`size_box` は取得済みの SizeBox。MCP の SetProperties では拒否される）
 import unreal
 
 def set_size_box(size_box, width, height):
@@ -145,7 +145,7 @@ UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <
 下は、手順3の保存をエディタ内Pythonで書いたものです。
 
 ```python
-# 断片: 復旧: 開いてコンパイルした WBP を、変更なしでも強制的に保存する（エディタ内 Python）
+# 復旧: 開いてコンパイルした WBP を、変更なしでも強制的に保存する（エディタ内 Python）
 import unreal
 
 path = "/Game/MyProject/UI/WBP_Example"  # 自分の WBP のパスに置き換える

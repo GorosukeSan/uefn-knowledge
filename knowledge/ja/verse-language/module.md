@@ -5,7 +5,6 @@
 
 ## 書き方
 ```verse
-# 断片
 Name<public> := module:
     Value<public>:int = 1
     Child<public> := module:

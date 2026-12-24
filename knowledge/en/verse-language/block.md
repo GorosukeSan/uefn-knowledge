@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 block:
     A := 2
     A * 10

@@ -59,7 +59,6 @@ No variable remembers whether the next move is up or down; the line the code is 
 ### Explanation
 #### Start only when both parts exist
 ```verse
-# fragment
         if:
             Interactable := Entity.GetComponent[interactable_component]
             Mover := Entity.GetComponent[keyframed_movement_component]
@@ -69,7 +68,6 @@ Nothing works if either is missing, so they share one condition. The `loop` goes
 
 #### Express direction by the order of lines in the loop
 ```verse
-# fragment
             loop:
                 Interactable.SucceededEvent.Await()
                 Move(Mover, RiseHeight)
@@ -82,7 +80,6 @@ While `Move` runs nobody is awaiting `SucceededEvent`, so input during movement 
 
 #### Keep "wait until done" inside Move
 ```verse
-# fragment
         Mover.SetKeyframes(array{Delta}, oneshot_keyframed_movement_playback_mode{})
         Mover.Play()
         Mover.FinishedEvent.Await()
@@ -93,7 +90,6 @@ While `Move` runs nobody is awaiting `SucceededEvent`, so input during movement 
 
 #### Pass zero scale in the offset
 ```verse
-# fragment
             # Scale is the amount added, so use 0. If omitted it is 1 and the object grows on every move
             Transform := transform{Translation := vector3{Up := Offset}, Scale := vector3{}}
 ```
@@ -110,7 +106,7 @@ A keyframe is a difference from the current state. +300 and -300 make the round 
 ### Variations
 #### Keep going back and forth
 ```verse
-# fragment: a platform that keeps going back and forth with no input
+# A platform that keeps going back and forth with no input
     OnSimulate<override>()<suspends>:void =
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
             Delta := keyframed_movement_delta:

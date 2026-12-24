@@ -16,7 +16,6 @@ Just AddComponents a mesh, `item_component` and `fort_item_pickup_interactable_c
 
 ### 2. Put holder tracking in a base class
 ```verse
-# fragment
 holder_tracker_component<public> := class<abstract><final_super>(component):
     OnSimulate<override>()<suspends>:void =
         loop:
@@ -32,7 +31,6 @@ If item HUDs and similar things derive from this, cleanup on release or destruct
 
 ### 3. Run only while equipped
 ```verse
-# fragment
 OnSimulate<override>()<suspends>:void =
     loop:
         if (Item.IsEquipped[], Agent := FindOwnerAgent[], Player := player[Agent], Input := GetPlayerInput[Player]):
@@ -82,7 +80,7 @@ Read icon, rarity and description from the standard components.
 - When a runtime-created item is given with `AddItemDistribute` farther than 15000cm from the origin, its icon and so on can become the default generic weapon.
 - To avoid this condition, place the `item_component` near the holder's character (`PlaceInWorldAt`), then `AddItemDistribute`, and if it does not go in, take it out of the world with `RemoveFromParent`.
 ```verse
-# fragment (the outline of the steps only; no body)
+# The outline of the steps only; no body
 (Inventory:inventory_component).AddItemNearHolder(NewItem:item_component):void =
     # move position near the holder -> AddItemDistribute -> RemoveFromParent if it did not go in
 ```

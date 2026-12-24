@@ -85,7 +85,6 @@ cancelableの束ね方（cancelable_setなど）やラウンド状態のリセ�
 ### 3. プレイヤー単位: 破棄のきっかけ（Tracking関数）と組で登録
 
 ```verse
-# 断片
 # 「この suspends 関数が戻ったら Cancel」
 AddDisposableCancelable(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable):void =
     spawn{ DisposeLater(Agent, Tracking, C) }
@@ -146,7 +145,7 @@ cancelableは捨てずに配列で返しています。呼ぶ側で保持して�
 ### 5. interfaceに初期値付きeventと既定実装を持たせる（mixin）
 
 ```verse
-# 断片（1 の完全なサンプルに同じ宣言がある）
+# 1 の完全なサンプルに同じ宣言がある
 round_handler<public> := interface:
     RoundEndedEvent<public>:event() = event(){}
     OnRoundStarted<public>()<suspends>:void

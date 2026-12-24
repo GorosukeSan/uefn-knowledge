@@ -5,7 +5,6 @@
 
 ## Syntax
 ```verse
-# fragment
 profile := class<final><persistable>:
 score := struct<persistable>:
 level := enum<persistable>:
