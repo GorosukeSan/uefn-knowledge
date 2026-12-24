@@ -14,4 +14,4 @@ agent_quest_participant<native><public> := class(quest_participant):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Agent` | `Agent<native><public>:agent` | The agent this participant represents. |
+| `Agent` | `Agent<native><public>:agent` | この participant が表す agent。 |

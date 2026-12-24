@@ -18,7 +18,7 @@ timeline_element<native><public> := class<abstract>(cancelable):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Order` `@editable` | `Order<native><public>:rational = external {}` | Defines how this element's behavior should be ordered along with other elements on the same timeline.Element Begin/Update functions are sorted in ascending orde |
+| `Order` `@editable` | `Order<native><public>:rational = external {}` | 同じ timeline 上の他の要素との間で、この要素の挙動をどの順に並べるかを定義する。要素の Begin/Update 関数は `Order` の昇順、End 関数は降順で呼ばれる。 |
 
 ## 仕様
 - モジュールは `/Verse.org/Timeline`。Fortnite 側の具体クラス（`fort_ability_timeline_element_point` など）が、これを継承して `concrete` にしている（digest）。UEFN 実機の記録はそれらで確認している。

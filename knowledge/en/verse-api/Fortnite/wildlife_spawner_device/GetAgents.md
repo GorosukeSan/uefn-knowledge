@@ -29,5 +29,5 @@ getagents_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Animals := Device.GetAgents()
-        Print("出ている野生動物: {Animals.Length} 体")
+        Print("Spawned wildlife: {Animals.Length}")
 ```

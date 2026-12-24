@@ -176,7 +176,7 @@ The index rotates, so the oldest one moves over. Good for decorations such as ma
 Uses time instead of the button. A tick with no free prop does nothing.
 
 ## Anti-patterns
-- Assuming [Hide](../../verse-api/Fortnite/creative_prop/Hide.md) resets everything: it hides the prop and disables collision. For props moved by physics, the sample sets the velocity and spin to 0 each time. If you change a prop's material or other state, restore it yourself when you bring it out.
+- Assuming [Hide](../../verse-api/Fortnite/creative_prop/README.md) resets everything: it hides the prop and disables collision. For props moved by physics, the sample sets the velocity and spin to 0 each time. If you change a prop's material or other state, restore it yourself when you bring it out.
 - Adding the same prop to Props twice.
 - Using this to add Scene Graph entities at runtime; that is done differently. See [Creating entities at runtime](../02_SceneGraphDesign/RuntimeEntityConstruction.md).
 

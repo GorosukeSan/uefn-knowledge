@@ -21,7 +21,7 @@
 ## 注意点
 - 戻り値は入力と同じ値。`if (F := V.IsFinite[])` の形で、確かめた値をそのまま使える。
 - `MakeUnitVector` はこれを最初に呼ぶので、非有限のベクトルは単位化で失敗する。
-- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/IsFinite.md](../../Verse/vector3/IsFinite.md)。
+- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/IsFinite.md](../../Verse/vector3/README.md)。
 
 ## 例
 ```verse

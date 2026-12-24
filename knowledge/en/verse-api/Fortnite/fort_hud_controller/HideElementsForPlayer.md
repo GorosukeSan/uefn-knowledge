@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 
-# HUD の要素を指定したプレイヤーだけに隠す。
+# Hides HUD elements only for the given player.
 hideelementsforplayer_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

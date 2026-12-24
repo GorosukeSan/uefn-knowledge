@@ -14,7 +14,7 @@ disposable<native><public> := interface:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Dispose](Dispose.md) | Cleans up this object. |
+| [Dispose](Dispose.md) | その物の後始末をする（creative_prop なら消える）。 |
 
 ## 実機での挙動
 - v44.00: `creative_prop を 2 回 Dispose（エラーにならないか）` → `doubleDispose valid=f`

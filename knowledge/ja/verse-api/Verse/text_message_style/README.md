@@ -24,8 +24,8 @@ text_message_style<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `TextColor` | `TextColor<native><public>:color = external {}` | The text color of messages sent to the chat feed. |
-| `ContextMessage` | `ContextMessage<native><public>:?message = external {}` | A message printed after a user's name in the chat feed. This message is always wrapped in square brackets "[]". If false, no extra message is added to the messa |
+| `TextColor` | `TextColor<native><public>:color = external {}` | チャットフィードに送るメッセージの文字色。 |
+| `ContextMessage` | `ContextMessage<native><public>:?message = external {}` | チャットフィードでユーザー名の後に表示するメッセージ。このメッセージは常に角かっこ "[]" で囲まれる。false なら何も追加しない。たとえば "Jonesy [Tilted Towers]: gg" というメッセージでは、"Tilted Towers" の部分がここで指定する文字になる。 |
 
 ## 実機での挙動
 - v44.00: `text_message_style{} の既定値` → `textColor=(R=0.651417,G=0.651358,B=0.651358) context=none`

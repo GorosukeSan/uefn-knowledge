@@ -38,7 +38,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 AddWithPriority(Director:camera_director_component, Camera:camera_component)<transacts>:?cancelable =
-    # 優先度が高いカメラが有効になる。entity に付いていないカメラなどは失敗する
+    # The higher priority camera becomes active. Fails for cameras not attached to an entity, for example
     if (Handle := Director.AddCamera[Camera, 1]):
         option{Handle}
     else:

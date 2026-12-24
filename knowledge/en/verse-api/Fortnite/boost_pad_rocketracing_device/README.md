@@ -28,6 +28,6 @@ boost_pad_rocketracing_device<public> := class<concrete><final>(creative_device_
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable this device. While enabled, this applies speed to Rocket Racing Vehicles driving over it. |
-| [Disable](Disable.md) | Disable this device. While disabled, this will not affect Rocket Racing Vehicles driving over it. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
+| `Enable` | Enable this device. While enabled, this applies speed to Rocket Racing Vehicles driving over it. |
+| `Disable` | Disable this device. While disabled, this will not affect Rocket Racing Vehicles driving over it. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |

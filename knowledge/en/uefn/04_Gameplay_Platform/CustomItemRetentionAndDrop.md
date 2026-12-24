@@ -69,7 +69,7 @@ given_item_remover_component<public> := class<final_super>(component):
                 Print("[item_remover] RemoveItem failed")
 ```
 
-This writes out steps 2 to 4 above. A successful `Unequip` does not mean the item is out, though. In a v44.00 session it succeeded even on an item that was not equipped ([Unequip](../../verse-api/UnrealEngine/item_component/Unequip.md)), and it only unequips: the item stays in the inventory. So the code tries `RemoveItem` again after `Unequip`, and calls `RemoveFromParent` if the entity still has a parent.
+This writes out steps 2 to 4 above. A successful `Unequip` does not mean the item is out, though. In a v44.00 session it succeeded even on an item that was not equipped ([Unequip](../../verse-api/UnrealEngine/item_component/README.md)), and it only unequips: the item stays in the inventory. So the code tries `RemoveItem` again after `Unequip`, and calls `RemoveFromParent` if the entity still has a parent.
 
 Call `Remember` right after granting an item. Add your own removal permission call at the top of `Remove`.
 

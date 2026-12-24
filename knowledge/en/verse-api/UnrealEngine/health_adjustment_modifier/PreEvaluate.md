@@ -24,7 +24,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 preevaluate_example := class(health_adjustment_modifier):
-    # 評価の前に、対象のエンティティを覚えておく
+    # Remember the target entity before evaluation
     PreEvaluate<override>(InContext:?health_adjustment_context, InTarget:?entity, InPool:?health_pool_entry)<transacts>:void =
         (super:)PreEvaluate(InContext, InTarget, InPool)
         Print("evaluating")

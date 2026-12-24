@@ -21,7 +21,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスをリセットする。
+# Resets this device.
 reset_example := class(creative_device):
     @editable
     Target:explosive_device = explosive_device{}

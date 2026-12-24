@@ -37,7 +37,7 @@ using { /Verse.org/Simulation/Tags }
 
 door_tag := class(tag){}
 
-# シミュレーション entity から、door_tag を持つオブジェクトを探す。
+# Finds objects with door_tag from the simulation entity.
 findcreativeobjectswithtag_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
@@ -45,5 +45,5 @@ findcreativeobjectswithtag_example := class(creative_device):
             var Count:int = 0
             for (Object : Entity.FindCreativeObjectsWithTag(door_tag)):
                 set Count += 1
-            Print("door_tag のオブジェクト: {Count} 個")
+            Print("door_tag objects: {Count}")
 ```

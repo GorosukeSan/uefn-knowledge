@@ -29,7 +29,7 @@ isspawned_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsSpawned[]):
-            Print("箱は出ている")
+            Print("A box is out")
         else:
-            Print("箱は出ていない")
+            Print("No box is out")
 ```

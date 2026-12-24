@@ -21,18 +21,18 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# ランダムなエモートを踊る。
+# Performs a random emote.
 playrandomemote_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 最初にスポーンした見張りに対して動かす
+        # Run it on the first guard that spawns
         Guard := Spawner.SpawnedEvent.Await()
         if (Character := Guard.GetFortCharacter[], Entity := Character.GetEntity[], Actions := Entity.GetComponent[guard_actions_component]):
             Result := Actions.PlayRandomEmote()
             if (Result.GetSuccess[]):
-                Print("PlayRandomEmote: 成功")
+                Print("PlayRandomEmote: succeeded")
             else:
-                Print("PlayRandomEmote: 失敗")
+                Print("PlayRandomEmote: failed")
 ```

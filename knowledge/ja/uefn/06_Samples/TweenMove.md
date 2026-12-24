@@ -146,7 +146,7 @@ prop_tween_device := class(creative_device):
 creative_propならMoveToが使えます。目的地の小道具を置いておけば、数値を入れずに行き先を決められます。壊された小道具の位置を読むと実行時エラーになるので、先にIsValidを確かめています。
 
 ## 気をつけること
-v44.00のセッションでは、Stopは始点に戻さず、その場で止まりました。戻したい場合は、逆向きの移動を再生してください（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
+Stopは始点に戻さず、その場で止まります（v44.10）。止めたあとに`SetGlobalTransform`で置き直すか、なめらかに戻すなら逆向きの移動を再生してください（[Stop](../../verse-api/Verse/keyframed_movement_component/README.md)）。
 
 SetKeyframesだけでは動きません。最後にPlayを呼んでください。
 

@@ -29,5 +29,5 @@ gettimelimit_example := class(creative_device):
     Device:vote_group_device = vote_group_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("投票の時間制限 {Device.GetTimeLimit()} 秒（0 は無制限）")
+        Print("Voting time limit {Device.GetTimeLimit()} seconds (0 means unlimited)")
 ```

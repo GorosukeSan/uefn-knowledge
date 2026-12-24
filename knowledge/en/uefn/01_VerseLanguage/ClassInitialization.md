@@ -139,7 +139,8 @@ MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
 When you inherit a field without a default value from an interface, you must write the value as well, such as `Field<override>:int = 0`, otherwise 3519. The same applies to var and function-typed fields. A subclass of a concrete class need not be concrete.
 
 ### 8. In a component's `OnBeginSimulation` / `OnSimulate`, fetch only "your own entity and its descendants"
-- Processing that fetches from other entities, such as `Find`-style calls, the parent, `Playspace` and device references, waits until after the round has started (start event), when everyone's initialization is finished. Hold what you fetched from elsewhere as an `option` of "already fetched?", check it before use, and re-fetch or leave a log if not yet.
+- Processing that fetches from other entities, such as `Find`-style calls, the parent and `Playspace`, waits until after the round has started (start event), when everyone's initialization is finished. Hold what you fetched from elsewhere as an `option` of "already fetched?", check it before use, and re-fetch or leave a log if not yet.
+- Start calling device functions inside the function you pass to `SubscribeRoundStarted`, subscribed in `OnSimulate` (item 0 of [DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
 - Put the pre-check tooling first as shared parts: a function that waits until the dependency component is found while logging, and a function that records failures in an "initialization failures" list. Reading that list prevents silent stalls, and in an end-to-end test 0 entries can be the pass criterion.
 - The transform of an entity that joins the scene later (for example right after spawning a prefab) is the origin. For nearby searches and position-dependent initialization, retry and delay until it is found.
 

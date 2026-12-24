@@ -27,7 +27,7 @@
 | `knowledge/*/uefn/06_Samples` | サンプル集: コピーして使える Verse（移動、コインとアイテム、ゲームの流れ、仕掛け、HUD、使い回せる部品） | 公開 |
 | `knowledge/*/verse-language` | Verse の文法: 型・構文・指定子ごとに 1 ページ | 公開 |
 | `knowledge/*/ue6` | UE6 開発版: Scene Graph、PCG、Dataflow、プラグイン | 公開 |
-| `knowledge/*/verse-api` | Verse API リファレンス: 型・関数ごとに 1 ページ（宣言・性質・実機での挙動） | 公開 |
+| `knowledge/*/verse-api` | Verse API リファレンス: 型ごとに 1 ページ。説明の多い関数は別ページ（使いどころ・使い方・注意点・宣言・UEFN での動き） | 公開 |
 | `knowledge/*/uefn-reference` | マテリアルのノード・Niagara のモジュール（1 つ 1 ページ） | 準備中 |
 
 ## AI で使う

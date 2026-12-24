@@ -22,7 +22,7 @@ Disable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にする。
+# Disables this device.
 disable_example := class(creative_device):
     @editable
     Target:hud_controller_device = hud_controller_device{}

@@ -24,7 +24,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 有効なら成功する。
+# Succeeds if enabled.
 isenabled_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -39,7 +39,7 @@ isenabled_example := class(creative_device):
             Comp := Entity.GetComponent[fort_mantle_component]
         then:
             if (Comp.IsEnabled[]):
-                Print("IsEnabled が成功した")
+                Print("IsEnabled succeeded")
             else:
-                Print("IsEnabled が失敗した")
+                Print("IsEnabled failed")
 ```

@@ -1,7 +1,71 @@
 # creative_device
 
-> Summary: Inherit from this to create a custom creative device. Inherited classes will appear in the UEFN content browser the next time Verse compiles. Instances of your derived `creative_device` can then be placed in the island by dragging them from the content browser into the scene.
+> Summary: Base class for turning your own Verse logic into a device you can place in a level. It lets you run code when the game starts and when it ends.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
+
+## When to use it
+Inherit from it when you want to connect placed buttons and triggers with your own rules, such as "pressing this opens the door". After a build, your class appears in the Content Browser and you drag it into the level. Give it `@editable` fields and the devices it works with can be picked in the Details panel.
+
+If you are building with entities (Scene Graph), inherit from `component` instead. `creative_device` fits best as the coordinator of existing devices such as buttons and timers.
+
+## How to use it
+Start with `OnBegin`. It is called when the game starts, and because it is `<suspends>` you can wait inside it with `Sleep` or `Await`. It is also the place to subscribe to events. Put cleanup in `OnEnd`.
+
+This device removes the barrier of a gate 10 seconds after the start, and closes it again when a button is pressed.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+gate_timer_device := class(creative_device):
+
+    @editable
+    Gate:barrier_device = barrier_device{}
+
+    @editable
+    CloseButton:button_device = button_device{}
+
+    @editable
+    OpenDelaySeconds:float = 10.0
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        # Subscribe before waiting, so the button works during the wait
+        set Subscriptions = array{CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)}
+        Sleep(OpenDelaySeconds)
+        Gate.Disable()
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnClosePressed(Agent:agent):void =
+        Gate.Enable()
+```
+
+The subscription comes before `Sleep`, so the button already works during the 10 seconds before the gate opens. In the opposite order, presses during the wait would be lost. `OnEnd` cancels the subscription so that an old one does not react a second time if `OnBegin` runs again ([subscription lifetime](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
+
+### Working with players
+`OnBegin` does not hand you a player. Get the participants with `GetPlayspace().GetPlayers()` (this needs `using { /Fortnite.com/Playspaces }`). It contains only the players on the island at that moment. To treat late joiners the same way, also subscribe to `GetPlayspace().PlayerAddedEvent()` ([players and rounds](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
+
+### Moving the device itself
+Use `TeleportTo[]` or `SetGlobalTransform` to move at once, and [MoveTo](MoveTo.md) to move over time. `TeleportTo[]` can fail, so you can handle a failed move in `else`. `SetGlobalTransform` does not report failure.
+
+Two functions read the position, and they return different types. `GetTransform` uses `/UnrealEngine.com/Temporary/SpatialMath` (centimeters, X/Y/Z axes) and `GetGlobalTransform` uses `/Verse.org/SpatialMath` (Forward/Left/Up axes). They read the same place, so pick the one the receiving function needs.
+
+### Marking devices with tags
+`AddTag` puts a mark such as "in use" or "already opened" on a device at runtime. Check it with `ContainsTag[]`, or search for it with [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md).
+
+One device can hold several tags of the same type. The `tag_key` returned by `AddTag` stands for the one instance you just added. `RemoveTag[Key]` removes only that one, and `RemoveAllTags[]` removes every tag of a type. Both fail when there is nothing to remove.
+
+## Behavior and notes
+- The build succeeds even if an `@editable` reference is left unassigned. When nothing reacts, check the Details panel first.
+- Code started with `spawn` inside `OnEnd` may never run. Write the final cleanup directly in `OnEnd`, without waiting.
+- With an empty array, `ContainsAllTags[]` succeeds and `ContainsAnyTag[]` fails. If you collect the types at runtime, decide first what an empty list should mean.
+- To reach entities on the Scene Graph side, get the topmost one with `GetSimulationEntity[]` and go down from there. In v44.00 it succeeded inside `OnBegin`.
 
 ## Declaration
 ```verse
@@ -83,23 +147,27 @@ creative_device<native><public> := class<concrete>(creative_object_interface):
 ```
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [OnBegin](OnBegin.md) | Override to add custom logic when the game experience begins. |
-| [OnEnd](OnEnd.md) | Override to add custom logic when the game experience ends. Any coroutines spawned inside `OnEnd` may never execute. |
-| [GetTransform](GetTransform.md) | Returns the transform of the `creative_device` with units in cm. |
-| [TeleportTo](TeleportTo.md) | Teleports the `creative_device` to the specified `Position` and `Rotation`. |
-| [MoveTo](MoveTo.md) | Moves the `creative_device` to the specified `Position` and `Rotation` over the specified time, in seconds. If an animat |
-| [GetGlobalTransform](GetGlobalTransform.md) | Gets the global transform of this device. |
-| [SetGlobalTransform](SetGlobalTransform.md) | Sets the global transform of this device. |
-| [Show](Show.md) | Shows this device in the world. |
-| [Hide](Hide.md) | Hides this device in the world. |
-| [AddTag](AddTag.md) | Adds a `tag` instance to this device. Returns a `tag_key` that is uniquely associated with the added instance. |
-| [RemoveTag](RemoveTag.md) | Removes the tag instance associated with the `tag_key`, succeeds if an instance was removed, fails otherwise. |
-| [RemoveAllTags](RemoveAllTags.md) | Removes all tag instances of type `tag_type`, succeeds if at least one instance was removed, fails otherwise. |
-| [RemoveAllTagsExcept](RemoveAllTagsExcept.md) | Removes all tag instances that are not of type `tag_type`, succeeds if at least one instance was removed, fails otherwis |
-| [ContainsTag](ContainsTag.md) | Succeeds if at least one tag of type `tag_type` is found on this device, fails otherwise. |
-| [ContainsAllTags](ContainsAllTags.md) | Fails if at least one type in `tag_types` cannot be found on this device, succeeds otherwise. Note that this means that |
-| [ContainsAnyTag](ContainsAnyTag.md) | Succeeds if at least one of the types in `tag_types` is found on this device, fails otherwise. Note that this means that |
-| [GetSimulationEntity](GetSimulationEntity.md) (extension) | Returns the simulation entity at the root of the experience this `creative_device` is operating within. * The simulation |
-| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) (extension) | Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find any |
+| `OnBegin` | Override to add custom logic when the game experience begins. |
+| `OnEnd` | Override to add custom logic when the game experience ends. Any coroutines spawned inside `OnEnd` may never execute. |
+| `GetTransform` | Returns the transform of the `creative_device` with units in cm. |
+| `TeleportTo` | Teleports the `creative_device` to the specified `Position` and `Rotation`. |
+| [MoveTo](MoveTo.md) | Moves the `creative_device` to the specified `Position` and `Rotation` over the specified time, in seconds. If an animation is currently playing on the `creative_device` it will be stopped and put into the `AnimationNotSet` state. |
+| `GetGlobalTransform` | Gets the global transform of this device. |
+| `SetGlobalTransform` | Sets the global transform of this device. |
+| `Show` | Shows this device in the world. |
+| `Hide` | Hides this device in the world. |
+| `AddTag` | Adds a `tag` instance to this device. Returns a `tag_key` that is uniquely associated with the added instance. |
+| `RemoveTag` | Removes the tag instance associated with the `tag_key`, succeeds if an instance was removed, fails otherwise. |
+| `RemoveAllTags` | Removes all tag instances of type `tag_type`, succeeds if at least one instance was removed, fails otherwise. |
+| `RemoveAllTagsExcept` | Removes all tag instances that are not of type `tag_type`, succeeds if at least one instance was removed, fails otherwise. |
+| `ContainsTag` | Succeeds if at least one tag of type `tag_type` is found on this device, fails otherwise. |
+| `ContainsAllTags` | Fails if at least one type in `tag_types` cannot be found on this device, succeeds otherwise. Note that this means that if `tag_types` is empty this call succeeds. |
+| `ContainsAnyTag` | Succeeds if at least one of the types in `tag_types` is found on this device, fails otherwise. Note that this means that if `tag_types` is empty this call fails. |
+| `GetSimulationEntity` (extension) | Returns the simulation entity at the root of the experience. Fails in a context without a valid one. |
+| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) (extension) | Generates every creative object that has a tag of the given type. |
+
+## Related
+- [Finding and placing devices](../../../uefn/04_Gameplay_Platform/DeviceReferenceAndLookup.md)
+- [native_callable](../../../verse-language/native_callable.md)

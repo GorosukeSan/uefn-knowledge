@@ -28,5 +28,5 @@ gettarget_example := class(creative_device):
     Device:tracker_device = tracker_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("目標値 {Device.GetTarget()}")
+        Print("Target value {Device.GetTarget()}")
 ```

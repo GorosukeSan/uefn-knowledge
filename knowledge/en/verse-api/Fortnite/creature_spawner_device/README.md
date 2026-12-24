@@ -46,9 +46,9 @@ creature_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [DestroySpawner](DestroySpawner.md) | Destroys this device. |
-| [EliminateCreatures](EliminateCreatures.md) | Eliminates all creatures spawned by this device. |
-| [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
+| `SpawnAt` | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns the agent spawned or false if the device has reached its maximum spawn count. This function is `<suspends>` because it takes time to load the creature before it can be returned. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `DestroySpawner` | Destroys this device. |
+| `EliminateCreatures` | Eliminates all creatures spawned by this device. |
+| `GetSpawnLimit` | Returns the spawn limit of the device. |

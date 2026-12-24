@@ -14,7 +14,7 @@
 - 拡張関数: `rotation` の値に対して `X.ApplyWorldRotationX(...)` と呼ぶ
 
 ## 仕様
-- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)）。
+- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)）。
 - `Q * D`（ローカル）は今の向きの軸で、`D * Q`（ワールド）はワールドの軸で回す。
 - 実機記録（Yaw 90 に足して X → (0, 0, 1)、Y → (-1, 0, 0)）。
 

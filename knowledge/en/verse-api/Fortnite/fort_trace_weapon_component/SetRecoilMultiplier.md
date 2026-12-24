@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 反動倍率を`float`で設定する。
+# Sets the recoil multiplier as a `float`.
 setrecoilmultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

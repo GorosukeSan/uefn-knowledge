@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 今の標的の agent を返す（いなければ false）。
+# Returns the currently targeted agent (false if there is none).
 gettarget_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}
@@ -30,7 +30,7 @@ gettarget_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Maybe := Target.GetTarget()
         if (Found := Maybe?):
-            Print("GetTarget: agent が取れた")
+            Print("GetTarget: got an agent")
         else:
-            Print("GetTarget: 該当なし")
+            Print("GetTarget: none")
 ```

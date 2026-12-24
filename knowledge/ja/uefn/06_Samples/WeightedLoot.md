@@ -84,7 +84,7 @@ loot_entry := class<concrete>:
 ```
 重み0以下の候補には何もしないので、条件は`for`の括弧に書きます。大事なのは、合計を出すループと引いていくループで条件をそろえることです。片方だけ外すと、負の重みが混ざったときに合計と区間が合わなくなり、出やすさがずれたり何も選ばれなかったりします。
 
-`Total > 0`は、ここで失敗させて抜けるための行です。digestの説明では`GetRandomInt`は範囲の両端が逆でも受け付けるので、`GetRandomInt(1, 0)`はエラーで知らせてくれません（[GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)）。
+`Total > 0`は、ここで失敗させて抜けるための行です。digestの説明では`GetRandomInt`は範囲の両端が逆でも受け付けるので、`GetRandomInt(1, 0)`はエラーで知らせてくれません（[GetRandomInt](../../verse-api/Verse/Random/README.md)）。
 
 ### 当たりが決まった後も、条件で通り過ぎる
 ```verse
@@ -137,6 +137,6 @@ Message:hud_message_device = hud_message_device{}
 - 小さい重みの当たりは、何回引いても出ないことがあります。必ず出したい場合は、回数を数えて保証する処理が必要です。
 
 ## 関連
-- [GetRandomIntのAPI](../../verse-api/Verse/Random/GetRandomInt.md)
+- [GetRandomIntのAPI](../../verse-api/Verse/Random/README.md)
 - [失敗しうる式の書き方](../01_VerseLanguage/FailableIdioms.md)
 - [コインで買う](ItemShop.md)

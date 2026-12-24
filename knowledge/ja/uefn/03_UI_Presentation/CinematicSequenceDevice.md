@@ -25,6 +25,19 @@ cinematic_sequence_deviceは、演出・カメラ・照明・音・Data Layerを
 
 音ありと音なしの2本を用意して、`GetPlaybackTime`で位置を引き継いで切り替えると、ミュートの切り替えになります。
 
+```verse
+# Current の再生位置を Next へ引き継いで切り替える（どちらも Everyone の設定）
+SwitchSequence(Current:cinematic_sequence_device, Next:cinematic_sequence_device):void =
+    Position := Current.GetPlaybackTime()
+    Current.Stop()
+    Next.Play()
+    # NaN なら渡さず、先頭から流す
+    if (Position.IsFinite[]):
+        Next.SetPlaybackTime(Position)
+```
+
+シーケンスを割り当てていないデバイスを一度再生すると、`GetPlaybackTime`は`NaN`を返し、止めても`NaN`のままです。`GetSequenceLength`は0です（v44.10）。割り当ててあれば、再生中も、一時停止中も、止めたあとも、普通の数が返りました。位置をほかのデバイスへ渡す前に、上のように確かめてあげましょう。
+
 ### 3. プレイヤー別の再生はデバイスのプールで
 
 （型チェック済み・v44.00）

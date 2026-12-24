@@ -66,23 +66,23 @@ vehicle_spawner_drivable_reboot_van_device<public> := class<concrete><final>(veh
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RechargeCompleteEvent` | `RechargeCompleteEvent<override>:listenable(?agent) = external {}` | Triggers when Reboot Van has finished recharging. * `agent` is the last interacting player. |
-| `RebootEvent` | `RebootEvent<override>:listenable(agent) = external {}` | Triggers when Reboot Van has finished rebooting a set of players. * `agent`is the player that started the reboot. |
-| `RechargeTimerLength` | `var RechargeTimerLength<override>:float = external {}` | The length of the recharge timer in seconds, regardless of the timer's current state. Clamped between `0.0` and `3600.0`. |
-| `RechargeTimer` | `var RechargeTimer<override>:float = external {}` | The remaining time (in seconds) on the recharge timer. Clamped between `0.0` and `3600.0`. * If there is no active timer, getting returns `0.0`. * If there is n |
-| `RebootProgressDecay` | `var RebootProgressDecay<override>:reboot_progress_decay_behavior = external {}` | How quickly reboot progress decays when nobody is interacting with the Reboot Van. Custom Decay - Set a custom multiplier on the decay rate. Instant Reset - Ins |
-| `DecayRateMultiplier` | `var DecayRateMultiplier<override>:?float = external {}` | Multiplier on the decay rate of reboot progress. Clamped between `0.1` and `2.0`. * Only used if `RebootProgressDecay` is set to `Custom Decay`. |
-| `RebootCardPurchaseEvent` | `RebootCardPurchaseEvent<override>:listenable(agent) = external {}` | Triggers when a player purchases a Reboot Card. * `agent` is the player that purchased the Reboot Card. |
-| `CanPurchaseRebootCard` | `var CanPurchaseRebootCard<override>:logic = external {}` | Determines if players can purchase an eliminated player's reboot card. |
-| `PurchaseRebootCardOptions` | `var PurchaseRebootCardOptions<override>:?reboot_card_purchase_options = external {}` | Purchase reboot card options. * Only used if `CanPurchaseRebootCard` is `true`. |
-| `ReviveCompleteEvent` | `ReviveCompleteEvent<public>:listenable(agent) = external {}` | Triggers when Reboot Van has finished reviving a player from DBNO. * `agent` is the player that was just revived. |
+| `RechargeCompleteEvent` | `RechargeCompleteEvent<override>:listenable(?agent) = external {}` | Reboot Van のリチャージが終わったときに発生する。`agent` は最後に操作したプレイヤー。 |
+| `RebootEvent` | `RebootEvent<override>:listenable(agent) = external {}` | Reboot Van が一組のプレイヤーのリブートを終えたときに発生する。`agent` はリブートを開始したプレイヤー。 |
+| `RechargeTimerLength` | `var RechargeTimerLength<override>:float = external {}` | タイマーの現在の状態に関係ない、リチャージタイマーの長さ（秒）。`0.0` から `3600.0` の範囲に収められる。 |
+| `RechargeTimer` | `var RechargeTimer<override>:float = external {}` | リチャージタイマーの残り時間（秒）。`0.0` から `3600.0` の範囲に収められる。動作中のタイマーがない場合、取得すると `0.0` が返り、設定しても何も起こらない。 |
+| `RebootProgressDecay` | `var RebootProgressDecay<override>:reboot_progress_decay_behavior = external {}` | Reboot Van を誰も操作していないときに、リブートの進行度が減る速さ。Custom Decay は減少率に独自の倍率を設定する。Instant Reset は進行度を即座に 0 に戻す。Battle Royale は Battle Royale の減少率を使う。 |
+| `DecayRateMultiplier` | `var DecayRateMultiplier<override>:?float = external {}` | リブートの進行度の減少率にかける倍率。`0.1` から `2.0` の範囲に収められる。`RebootProgressDecay` が `Custom Decay` の場合にのみ使われる。 |
+| `RebootCardPurchaseEvent` | `RebootCardPurchaseEvent<override>:listenable(agent) = external {}` | プレイヤーが Reboot Card を購入したときに発生する。`agent` は Reboot Card を購入したプレイヤー。 |
+| `CanPurchaseRebootCard` | `var CanPurchaseRebootCard<override>:logic = external {}` | 脱落したプレイヤーの reboot card をプレイヤーが購入できるかどうかを決める。 |
+| `PurchaseRebootCardOptions` | `var PurchaseRebootCardOptions<override>:?reboot_card_purchase_options = external {}` | reboot card の購入設定。`CanPurchaseRebootCard` が `true` の場合にのみ使われる。 |
+| `ReviveCompleteEvent` | `ReviveCompleteEvent<public>:listenable(agent) = external {}` | Reboot Van がプレイヤーの DBNO からの蘇生を終えたときに発生する。`agent` は蘇生されたプレイヤー。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [EnableReboot](EnableReboot.md) | Enable the device. |
-| [DisableReboot](DisableReboot.md) | Disable the device. |
-| [IsEnabledReboot](IsEnabledReboot.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [EnableRevive](EnableRevive.md) | Enable the revival seat. |
-| [DisableRevive](DisableRevive.md) | Disable the revival seat. |
-| [IsEnabledRevive](IsEnabledRevive.md) | Succeeds if the revival seat is enabled, fails if it's disabled. |
+| `EnableReboot` | デバイスを有効にする。 |
+| `DisableReboot` | デバイスを無効にする。 |
+| `IsEnabledReboot` | デバイスが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
+| `EnableRevive` | 復活シートを有効にする。 |
+| `DisableRevive` | 復活シートを無効にする。 |
+| `IsEnabledRevive` | 復活シートが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |

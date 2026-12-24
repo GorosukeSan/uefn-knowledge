@@ -39,7 +39,7 @@ chat_info := class(has_text_member_info):
     var CanSend<override>:logic = true
     var MessageStyle<override>:?text_message_style = false
 
-# 参加者に専用の色を付ける
+# Give participants a dedicated color
 Tint(G:agent_group(chat_info), A:agent):void =
     if (I := G.GetMemberMap()[A]):
         set I.MessageStyle = option{text_message_style{TextColor := NamedColors.Red, ContextMessage := false}}

@@ -27,14 +27,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 今の弱点の体力を返す。無ければ失敗。
+# Returns the health of the current weak point. Fails if there is none.
 getactiveweakpointhealth_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Value := Target.GetActiveWeakpointHealth[]):
-            Print("GetActiveWeakpointHealth の結果: {Value}")
+            Print("GetActiveWeakpointHealth result: {Value}")
         else:
-            Print("GetActiveWeakpointHealth が失敗した")
+            Print("GetActiveWeakpointHealth failed")
 ```

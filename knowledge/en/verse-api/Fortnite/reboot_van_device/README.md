@@ -67,6 +67,6 @@ reboot_van_device<public> := class<concrete><final>(creative_device_base, reboot
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [EnableReboot](EnableReboot.md) | Enable the device. |
-| [DisableReboot](DisableReboot.md) | Disable the device. |
-| [IsEnabledReboot](IsEnabledReboot.md) | Succeeds if the device is enabled, fails if it's disabled. |
+| `EnableReboot` | Enable the device. |
+| `DisableReboot` | Disable the device. |
+| `IsEnabledReboot` | Succeeds if the device is enabled, fails if it's disabled. |

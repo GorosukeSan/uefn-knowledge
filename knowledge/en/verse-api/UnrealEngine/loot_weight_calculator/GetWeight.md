@@ -27,7 +27,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 getweight_example := class(loot_weight_calculator):
-    # インスティゲーターがいるときだけ重くする
+    # Make it heavier only when there is an instigator
     GetWeight<override>(Context:loot_context)<transacts>:float =
         if (Context.Instigator?):
             2.0

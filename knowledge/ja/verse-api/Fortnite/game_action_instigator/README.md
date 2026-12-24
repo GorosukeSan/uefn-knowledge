@@ -13,7 +13,7 @@ game_action_instigator<native><public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetInstigatorAgent](GetInstigatorAgent.md)（拡張） | Returns the `agent` for `InInstigator`. Fails if `InInstigator` is not an `agent`. |
+| [GetInstigatorAgent](GetInstigatorAgent.md)（拡張） | `InInstigator`が`agent`ならその`agent`を返す。`agent`でない場合は失敗する（`<decides>`）。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

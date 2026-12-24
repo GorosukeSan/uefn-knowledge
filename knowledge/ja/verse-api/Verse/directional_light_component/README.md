@@ -17,8 +17,8 @@ directional_light_component<native><public> := class<final>(light_component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Illuminance` | `var Illuminance<public>:float = external {}` | Intensity of the light hitting the surface. In Lux (Lumen per square meter). |
-| `SourceAngleDegrees` | `var SourceAngleDegrees<public>:float = external {}` | Angle subtended by light source in degrees (also known as angular diameter). Defaults to 0.5357 which is the angle for our sun. |
+| `Illuminance` | `var Illuminance<public>:float = external {}` | 表面に当たる光の強さ。単位は Lux（平方メートルあたりのルーメン）。 |
+| `SourceAngleDegrees` | `var SourceAngleDegrees<public>:float = external {}` | 光源が見込む角度（視直径とも呼ぶ）を度で指定する。デフォルトは太陽の角度である 0.5357。 |
 
 ## 仕様
 - `SourceAngleDegrees` は光源の角度直径。大きくすると影の縁がぼける（物理的な意味から）。

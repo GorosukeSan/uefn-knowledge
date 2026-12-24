@@ -25,5 +25,5 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 getglobaltransform_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Transform := GetGlobalTransform()
-        Print("グローバル位置 Left={Transform.Translation.Left}")
+        Print("Global position Left={Transform.Translation.Left}")
 ```

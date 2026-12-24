@@ -1,7 +1,61 @@
 # interactable_component
 
-> 要約: 一般的なインタラクションを扱うコンポーネント（`enableable` を実装）。開始・成功・キャンセルのイベントを持つ。
+> 要約: 近づいた人に操作の表示を出し、インタラクトを受け付けます。押した人が`agent`で届くので、扉のスイッチや調べられる物を作れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+押したらすぐ反応すればよい物に使います。長押し、クールダウン、回数制限が欲しいなら、それを足した[basic_interactable_component](../basic_interactable_component/README.md)を選びます。触れただけで反応させたいなら、[mesh_component](../mesh_component/README.md)の`EntityEnteredEvent`です。
+
+2つを同じ`entity`に付けることはできません。どちらも`interactable_component`の仲間で、1つの`entity`に1つだけだからです。
+
+## 使い方
+メッシュの付いた`entity`にこの`component`を付け、`SucceededEvent`を待ちます。下は、同じ`entity`に付けて明かりを切り替える例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# メッシュ・明かり・interactable_component の付いた entity に付ける
+light_switch_component<public> := class<final_super>(component):
+    # 押したあと、次を受け付けるまでの秒数
+    @editable
+    RestSeconds:float = 1.0
+
+    OnSimulate<override>()<suspends>:void =
+        if:
+            Interactable := Entity.GetComponent[interactable_component]
+            Light := Entity.GetComponent[light_component]
+        then:
+            loop:
+                Interactable.SucceededEvent.Await()
+                Toggle(Light)
+                # 休んでいる間は、表示も消す
+                Interactable.Disable()
+                Sleep(RestSeconds)
+                Interactable.Enable()
+        else:
+            Print("light_switch: interactable or light is missing")
+
+    Toggle(Light:light_component):void =
+        if (Light.IsEnabled[]):
+            Light.Disable()
+        else:
+            Light.Enable()
+```
+
+処理は`SucceededEvent`に書きます。`StartedEvent`は始まったときの知らせで、長押しのある派生に替えると、押し始めただけで動いてしまいます。
+
+人によって使えるかどうかを変えたい場合は、継承して[CanInteract](CanInteract.md)に条件を足します。表示の文を変えるなら`InteractMessage`を`override`します。何も変えないと、使えるときは「Interact」、`Disable()`の間は「Can't Interact」が返ります（v44.00）。
+
+## 動きと注意点
+付けた直後から受け付けます。`Disable()`すると、表示が出なくなり、`CanInteract[]`と`Start[]`も失敗します。効くのは全員です。1人だけ止めたいときは`CanInteract`で断ります。
+
+`CanceledEvent`は、この型のままでは送られません。digestによると、派生クラスが必要なときに送るために用意された物です。
+
+`SignalStartEvent`、`SignalSucceedEvent`、`SignalCancelEvent`は、継承して独自の操作を作るときに使います（[OnStarted](OnStarted.md)）。送ったイベントだけが届きます。
+
+v43.12以前では、始まる前に`Disable()`した物が`Enable()`しても戻らない不具合がありました。v44.00で修正が告知されています（[修正された不具合](../../../uefn/02_SceneGraphDesign/InteractableComponentFixes.md)）。
 
 ## 宣言
 ```verse
@@ -48,37 +102,25 @@ interactable_component<native><public> := class<final_super>(component, enableab
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `StartedEvent` | `StartedEvent<native><public>:listenable(agent) = external {}` | Event fires when a successful interaction starts. Sends the interacting agent. InteractDuration at or below 0 makes this event identical to InteractSucceededEve |
-| `SucceededEvent` | `SucceededEvent<native><public>:listenable(agent) = external {}` | Event fires when an interaction has completed successfully. Sends the formerly interacting agent. InteractDuration at or below 0 makes this event identical to I |
-| `CanceledEvent` | `CanceledEvent<native><public>:listenable(agent) = external {}` | Event fires when an interaction has ended before completing successfully. Sends the formerly interacting agent. interactable_component cannot be canceled, this |
+| フィールド | 説明 |
+| --- | --- |
+| `StartedEvent` | 始まったときに、操作した人を渡します |
+| `SucceededEvent` | 成功したときに、操作した人を渡します |
+| `CanceledEvent` | 途中で終わったときに、操作していた人を渡します。送るのは派生クラスです |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enable interaction with the component. |
-| [Disable](Disable.md) | Disable interaction with the component. Disabled components do not provide interaction prompts. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it’s disabled. |
-| [Start](Start.md) | Attempt to start an interaction. Fails if the agent does not pass the CanInteract function. |
-| [SignalStartEvent](SignalStartEvent.md) | Fires the StartedEvent event. |
-| [SignalSucceedEvent](SignalSucceedEvent.md) | Fires the SucceededEvent event. |
-| [SignalCancelEvent](SignalCancelEvent.md) | Fires the CanceledEvent event. |
-| [OnStarted](OnStarted.md) | Called from Start if CanInteract pass successfully to start the interaction. Overriding this function will allow you to |
-| [CanInteract](CanInteract.md) | Returns whether the specified agent can interact. |
-| [InteractMessage](InteractMessage.md) | Returns an appropriate message to display to players to communicate the current state of the interactable. |
+| `Enable` | 全員のインタラクトを受け付けます |
+| `Disable` | 全員のインタラクトを止め、表示も出さなくします |
+| `IsEnabled` | `Disable()`されていなければ成功します |
+| [CanInteract](CanInteract.md) | その人が使えるなら成功します。`override`して条件を足せます |
+| `InteractMessage` | 画面に出す文を返します。`override`して変えられます |
+| [Start](Start.md) | コードからインタラクトを始めます |
+| [OnStarted](OnStarted.md) | 始まったときの動きです。`override`して作り替えられます |
+| `SignalStartEvent` | 派生クラスから`StartedEvent`を送ります |
+| `SignalSucceedEvent` | 派生クラスから`SucceededEvent`を送ります |
+| `SignalCancelEvent` | 派生クラスから`CanceledEvent`を送ります |
 
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# interactable_component を「有効かどうか」で絞る
-Enabled(Cs:[]interactable_component)<transacts>:[]interactable_component =
-    for (C : Cs, C.IsEnabled[]):
-        C
-
-# 成功したら誰がインタラクトしたかを返す
-WaitSucceeded(C:interactable_component)<suspends>:agent =
-    C.SucceededEvent.Await()
-```
+## 関連
+- [鍵を取った人だけが開けられるドア](../../../uefn/06_Samples/KeyAndDoor.md)

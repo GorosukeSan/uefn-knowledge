@@ -22,8 +22,8 @@
 
 ## Notes
 - A negative tolerance always fails.
-- To compare two vectors, use `IsAlmostEqual[V1, V2, Tol]` ([../SpatialMath/IsAlmostEqual.md](../SpatialMath/IsAlmostEqual.md)).
-- `/Verse.org/SpatialMath` version: [../../Verse/vector3/IsAlmostZero.md](../../Verse/vector3/IsAlmostZero.md).
+- To compare two vectors, use `IsAlmostEqual[V1, V2, Tol]` ([../SpatialMath/IsAlmostEqual.md](../SpatialMath/README.md)).
+- `/Verse.org/SpatialMath` version: [../../Verse/vector3/IsAlmostZero.md](../../Verse/vector3/README.md).
 
 ## Example
 ```verse

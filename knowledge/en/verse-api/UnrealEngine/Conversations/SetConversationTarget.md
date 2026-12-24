@@ -27,6 +27,6 @@ using { /Verse.org/Chat }
 using { /Verse.org/Simulation }
 
 Talk(Player:player, Persona:persona_component, Channel:voice_channel(has_voice_member_info))<transacts>:void =
-    # このプレイヤーの声を、この persona との会話として扱う
+    # Treat this player's voice as a conversation with this persona
     Player.SetConversationTarget(Persona, Channel)
 ```

@@ -24,14 +24,14 @@ GetProgress<native><native_callable><public>()<reads>:message
 using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
-HalfText<localizes>:message = "半分以上"
-StartText<localizes>:message = "進行中"
+HalfText<localizes>:message = "Over halfway"
+StartText<localizes>:message = "In progress"
 
 getprogress_example := class(objective):
     var Count:int = 0
     Target:int = 10
 
-    # 進捗を表すメッセージを返す
+    # Return a message describing the progress
     GetProgress<override>()<reads>:message =
         if (Count * 2 >= Target):
             HalfText

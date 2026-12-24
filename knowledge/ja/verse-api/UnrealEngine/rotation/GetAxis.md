@@ -27,7 +27,7 @@
 ## 注意点
 - 単位回転かどうかの判定には使えない（ほぼ単位回転でも +X が返るだけ）。角度は `GetAngle` で見る。
 - 四元数の符号（q と -q は同じ回転）によっては、同じ回転でも軸が反対向き・角度が 2π - θ で返ることがある（`GetAngle` を参照）。
-- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/GetAxis.md](../../Verse/rotation/GetAxis.md)（digest の説明では right-handed の角度に対する軸、ほぼ単位回転では +Forward）。
+- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/GetAxis.md](../../Verse/rotation/README.md)（digest の説明では right-handed の角度に対する軸、ほぼ単位回転では +Forward）。
 
 ## 例
 ```verse

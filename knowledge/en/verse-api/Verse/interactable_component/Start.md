@@ -1,38 +1,42 @@
 # interactable_component.Start
 
-> Summary: Attempt to start an interaction. Fails if the agent does not pass the CanInteract function.
+> Summary: Starts the interaction for a person from code. Use it to run the same flow without that person pressing the key, for example when another button should also open the door.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# A remote button. Pressing it also triggers Target for the same person
+remote_button_component<public> := class<final_super>(component):
+    @editable
+    Target<public>:?interactable_component = false
+
+    OnSimulate<override>()<suspends>:void =
+        if:
+            Button := Entity.GetComponent[interactable_component]
+            RemoteTarget := Target?
+        then:
+            loop:
+                Agent := Button.SucceededEvent.Await()
+                if (RemoteTarget.Start[Agent]):
+                    Print("remote: started")
+                else:
+                    Print("remote: this person cannot use it now")
+```
+
+It fails for someone who does not pass `CanInteract` and while the component is disabled. There is no need to check beforehand; branch on the failure of `Start[]`.
+
+## Behavior and notes
+Called from code, it does not wait for the hold time, even on a [basic_interactable_component](../basic_interactable_component/README.md) that has one. In v44.00, with a two-second hold configured, both `StartedEvent` and `SucceededEvent` arrived at once.
+
+It is therefore no use when you want to show the hold. In that case the player has to do it.
+
+It is `<transacts>`, so if a later line in the same condition fails, the start is undone as well.
 
 ## Declaration
 ```verse
 # Attempt to start an interaction. Fails if the agent does not pass the CanInteract function.
 Start<final><public>(Agent:agent)<transacts><decides>:void = external {}
-```
-
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- `<final>`: cannot be overridden in a derived class
-
-## Behavior in the editor
-- v44.00: `Start[] with a player → number of InteractingAgents` → `start=ok interacting=0`
-- v44.00: `Start[] on a component without a hold → InteractingAgents and event counts after 0.1 seconds` → `start=ok interacting=0 started=1 succeeded=1 canceled=0`
-- v44.00: `Start[] on a component with a 2-second hold → after 0.1 seconds and after 2.3 seconds` → `start=ok interacting=0 started=1 succeeded=1 canceled=0 | after2.3s interacting=0 started=1 succeeded=1 canceled=0`
-
-## Specification
-- Digest description: starts an interaction. It fails if the agent does not pass `CanInteract`. If it passes, `OnStarted` is called. If `OnStarted` fails, `Start` fails too and changes are rolled back (UEFN editor record).
-- In the editor on v43 and later, even on a `basic_interactable_component` with a hold (`InteractableDuration`) set, `Start[]` from Verse advances to success immediately without waiting for the hold. `InteractingAgents` stays 0.
-- The flow when a player actually presses the interact key (hold, entering `InteractingAgents`) is a different path from `Start` in Verse, and the behavior may differ from the editor records on this page (called from Verse).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 開始できた agent の数
-CountStarted(C:interactable_component, As:[]agent)<transacts>:int =
-    var N:int = 0
-    for (A : As, C.Start[A]):
-        set N += 1
-    N
 ```

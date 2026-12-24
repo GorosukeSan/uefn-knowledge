@@ -55,7 +55,7 @@ collision_hit<native><public> := struct<epic_internal>:
 | `ContactPoints` | Array of [contact_point](../contact_point/README.md) |
 
 ## Where to get it
-- v43.10: `touch_detection_event.TouchData.Hit` / `touch_detector_component.GetCurrentTouchData[Emitter].Hit`.
+- `TouchData.Hit` of [touch_detection_event](../touch_detection_event/README.md), and `Hit` of [GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md) called on the event's `Detector`.
 
 ## Behavior in the editor (v43.12)
 - The value could not be received. No collision event arrived for a character × the detecting floor or wall. For details see [touch_detector_component](../touch_detector_component/README.md).
@@ -68,7 +68,7 @@ collision_hit<native><public> := struct<epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 衝突相手の entity（取れなければ失敗）
+# The collision partner entity (fails if it cannot be obtained)
 TargetOf(H:collision_hit)<reads><decides>:entity =
     H.TargetMeshHandle.GetEntity[]
 ```

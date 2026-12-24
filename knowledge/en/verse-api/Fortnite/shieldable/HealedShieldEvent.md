@@ -33,5 +33,5 @@ healedshieldevent_example := class(creative_device):
         Target.HealedShieldEvent().Subscribe(OnShieldHealed)
 
     OnShieldHealed(Result:healing_result):void =
-        Print("シールドが回復した")
+        Print("The shield was restored")
 ```

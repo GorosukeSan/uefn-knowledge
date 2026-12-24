@@ -67,11 +67,11 @@ stackable_component<native><public> := class<abstract><final_super>(component):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# スタックを 1 つ増やす（上限を超える値は無視される）
+# Increase the stack by 1 (values over the limit are ignored)
 AddOne(S:stackable_component)<transacts>:void =
     S.SetStackSize(S.StackSize + 1)
 
-# 個数が変わるたびに差を出す
+# Output the difference every time the count changes
 Watch(S:stackable_component):cancelable =
     S.ChangeStackSizeEvent.Subscribe(OnChange)
 

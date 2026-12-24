@@ -22,7 +22,7 @@ using { /Verse.org/Simulation }
 
 Report(Target:invalidatable):void =
     if (Target.IsValid[]):
-        Print("まだ有効")
+        Print("Still valid")
     else:
-        Print("無効になった")
+        Print("No longer valid")
 ```

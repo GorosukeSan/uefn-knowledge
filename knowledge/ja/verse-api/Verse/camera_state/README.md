@@ -38,14 +38,14 @@ camera_state<native><public> := class<final><computes>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RenderLocation` | `RenderLocation<native><public>:(/Verse.org/SpatialMath:)vector3` | Render location of the camera. This render location can be modified by camera directions (like camera shakes), without modifying the physical location of any ca |
-| `RenderRotation` | `RenderRotation<native><public>:(/Verse.org/SpatialMath:)rotation` | Render rotation of the camera. This render rotation can be modified by camera directions (like camera shakes), without modifying the physical location of any ca |
-| `OrthographicProjectionWidth` | `OrthographicProjectionWidth<native><public>:float = external {}` | Determines how wide the camera projects in orthographic mode, in centimeters - Used only if projection mode is orthographic. |
-| `Body` | `Body<native><public>:camera_body = external {}` | Physical camera body settings. |
-| `Lens` | `Lens<native><public>:camera_lens = external {}` | Physical camera lens settings. |
-| `ProjectionMode` | `ProjectionMode<native><public>:camera_projection_mode = external {}` | Projection mode - perspective or orthographic. |
-| `PhysicalCameraWeight` | `PhysicalCameraWeight<native><public>:float = external {}` | How much to apply physical camera settings, from `0.0` (not applied) to `1.0` (fully applied). Values outside this range are clamped. |
-| `NearClippingPlaneDistance` | `NearClippingPlaneDistance<native><public>:?float = external {}` | Near clipping plane distance override, in centimeters. If not set then use the default settings. |
+| `RenderLocation` | `RenderLocation<native><public>:(/Verse.org/SpatialMath:)vector3` | カメラの描画上の位置。この位置は、どのカメラ entity の実際の位置も変えずに、カメラの演出（カメラシェイクなど）で変更できる。 |
+| `RenderRotation` | `RenderRotation<native><public>:(/Verse.org/SpatialMath:)rotation` | カメラの描画上の向き。この向きは、どのカメラ entity の実際の位置も変えずに、カメラの演出（カメラシェイクなど）で変更できる。 |
+| `OrthographicProjectionWidth` | `OrthographicProjectionWidth<native><public>:float = external {}` | 正投影（orthographic）モードでカメラが映す幅（センチメートル）。投影モードが正投影の場合にだけ使われる。 |
+| `Body` | `Body<native><public>:camera_body = external {}` | 物理カメラ本体の設定。 |
+| `Lens` | `Lens<native><public>:camera_lens = external {}` | 物理カメラのレンズの設定。 |
+| `ProjectionMode` | `ProjectionMode<native><public>:camera_projection_mode = external {}` | 投影モード。透視投影（perspective）か正投影（orthographic）。 |
+| `PhysicalCameraWeight` | `PhysicalCameraWeight<native><public>:float = external {}` | 物理カメラの設定をどれくらい適用するか。`0.0`（適用しない）から `1.0`（完全に適用）まで。範囲外の値は丸められる。 |
+| `NearClippingPlaneDistance` | `NearClippingPlaneDistance<native><public>:?float = external {}` | ニアクリッピング面の距離の上書き（センチメートル）。未設定ならデフォルト設定を使う。 |
 
 ## 挙動のまとめ
 - `PhysicalCameraWeight` に 2.0 / -1.0 を入れると、そのまま 2.0 / -1.0 が読める（保持する値は clamp されない）（v44.00）。

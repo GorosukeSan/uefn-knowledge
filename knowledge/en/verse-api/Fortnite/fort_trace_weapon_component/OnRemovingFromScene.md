@@ -21,7 +21,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# シーンから取り除かれるときに呼ばれるオーバーライド。
+# Override called when removed from the scene.
 onremovingfromscene_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

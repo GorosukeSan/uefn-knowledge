@@ -116,7 +116,7 @@ using { /Verse.org/Assets }
 using { /Verse.org/Input }
 using { /Verse.org/Simulation }
 
-# 周期ループからは呼ばない。呼び出し側: キャラクター出現（リスポーン）などのきっかけのハンドラ。
+# 周期ループからは呼ばない。呼び出し側: 参加や復帰などのきっかけのハンドラ。同じ fort_character なら何もしない。
 # 退出したプレイヤーの行は、退出のハンドラから Forget で消す
 mapping_once := class:
     var AddedChar<private>:[player]fort_character = map{}
@@ -143,7 +143,11 @@ mapping_once := class:
 ```
 （型チェック済み・v44.00）
 
-同じ`fort_character`には1回だけAddして、リスポーンでキャラクターが替わったらもう一度Addするコードです。キャラクターが出る前はAddしません。
+同じ`fort_character`には1回だけAddして、違う`fort_character`が返ったときだけもう一度Addするコードです。キャラクターが出る前はAddしません。
+
+v44.10では、復帰しても`fort_character`は同じ物のままです（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のきっかけで`Ensure`を呼んでもAddは増えません。まだ付いていなかった人には、そこで付きます。
+
+足したMappingは、復帰しても残ります。v44.10で`TraversalMapping`を使って確かめると、足した状態も外した状態も、復帰したあとまで続きました。復帰のたびにAddし直す必要はありません。
 
 避けたいのは、押下を待つ`race`を一定間隔でやり直すループが、毎周`AddInputMapping(RangedWeaponMapping)`を呼ぶ形です。v43.10のセッションでは、メニューを開くWeaponSecondaryも同じMappingに含まれていたため、乗り物から降りた後などにメニューが開かなくなりました。何度Addしても増えない、という前提は誤りです。壊れた状態は、そのセッション中は戻りませんでした。
 

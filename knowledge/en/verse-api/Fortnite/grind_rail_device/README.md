@@ -38,8 +38,8 @@ grind_rail_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device, letting players grind on the rail. |
-| [Disable](Disable.md) | Disables this device, preventing players from grinding on the rail. |
-| [SetRailColor](SetRailColor.md) | Sets the color of the Grind Rail. |
-| [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
-| [Show](Show.md) | Make this track visible. |
+| `Enable` | Enables this device, letting players grind on the rail. |
+| `Disable` | Disables this device, preventing players from grinding on the rail. |
+| `SetRailColor` | Sets the color of the Grind Rail. |
+| `Hide` | Hides the track. Players can still grind on the track if it is enabled. |
+| `Show` | Make this track visible. |

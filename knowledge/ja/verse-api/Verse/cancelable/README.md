@@ -1,7 +1,69 @@
 # cancelable
 
-> 要約: Cancel で以後の処理を止める interface（Subscribe の戻り値など）。
+> 要約: 始めたことを途中でやめるための取っ手です。いちばんよく出会うのは`Subscribe`の戻り値で、`Cancel()`を呼ぶと、登録した関数が呼ばれなくなります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使いどころ
+イベントに関数を登録したら、必ず受け取って変数に入れておきます。捨ててしまうと外す方法が無くなり、`component`が外れたあとやラウンドをやり直したあとにも、前の関数が残ることがあります。
+
+`OnSimulate`の中で`Await`を使う書き方なら、`component`と一緒に止まるので`cancelable`は要りません。どちらでも書けるなら、`Await`の方が片付けを忘れる心配がありません。
+
+## 使い方
+いくつも登録するときは配列に入れて、終わるときに全部まとめて外します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 範囲のメッシュと同じ entity に付ける
+gate_watch_component<public> := class<final_super>(component):
+    # 動いている間ずっと要る登録
+    var Subscriptions<private>:[]cancelable = array{}
+    # 最初の 1 回で外す登録
+    var MaybeFirstTouch<private>:?cancelable = false
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            set Subscriptions = array:
+                Mesh.EntityEnteredEvent.Subscribe(OnEntered)
+                Mesh.EntityExitedEvent.Subscribe(OnExited)
+            set MaybeFirstTouch = option{Mesh.EntityEnteredEvent.Subscribe(OnFirstTouch)}
+
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        CancelFirstTouch()
+        (super:)OnEndSimulation()
+
+    CancelFirstTouch():void =
+        if (FirstTouch := MaybeFirstTouch?):
+            FirstTouch.Cancel()
+        set MaybeFirstTouch = false
+
+    OnFirstTouch(Other:entity):void =
+        Print("gate: first visitor")
+        CancelFirstTouch()
+
+    OnEntered(Other:entity):void =
+        Print("gate: entered")
+
+    OnExited(Other:entity):void =
+        Print("gate: exited")
+```
+
+分け方は寿命に合わせます。サンプルでは、動いている間ずっと要る登録を配列に、途中で要らなくなる物を`MaybeFirstTouch`に分けています。同じ配列に混ぜると、途中で1つだけ外すことができません。
+
+プレイヤーごとに登録するなら、`[player]cancelable`のmapに持って、抜けた人のぶんだけ外します。
+
+## 動きと注意点
+イベントの登録は、2回`Cancel()`しても問題ありません。何も起きないだけです。
+
+`cancelable`は自分のクラスにも実装できます。その場合は呼ばれた回数だけ中身が動くので、2回目を無視するかどうかは自分で書きます。
+
+失敗した条件の中で`Cancel()`を呼ぶと、外したこと自体が取り消されて、登録が残ります。`if`の条件ではなく、本体で呼んでください。
 
 ## 宣言
 ```verse
@@ -12,12 +74,10 @@ cancelable<native><public> := interface:
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Cancel](Cancel.md) | Prevents any current or future work from completing. |
+| `Cancel` | 登録などを取り消します |
 
-## 実機での挙動
-- v44.00: `Subscribe の cancelable を 2 回 Cancel してから Signal` → `doubleCancel count=0`
-
-## 仕様
-- 自作の `Cancel` は呼ぶたびに実行される（2 回呼んで `N=2`）。重複を無視するかどうかは実装側が決める。イベントの購読（`event_subscription`）は 2 回目以降が無害（`Cancel` を 2 回呼んでもエラーにならない。UEFN 実機）。
+## 関連
+- [購読と解除の管理](../../../uefn/02_SceneGraphDesign/SubscriptionAndCancelables.md)
+- [event.Subscribe](../event/Subscribe.md)

@@ -25,9 +25,9 @@ spark_mode_component<native><public> := class<final_super><epic_internal>(compon
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SparkModeAlwaysActive` | `var SparkModeAlwaysActive<public>:logic = external {}` | Automatic switching in and out of spark mode can be turned off, forcing spark mode always, by setting this value to true. |
-| `BeginSparkModeEvent` | `BeginSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Signaled when the Sidekick enters spark mode. |
-| `EndSparkModeEvent` | `EndSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Signaled when the Sidekick exits spark mode |
+| `SparkModeAlwaysActive` | `var SparkModeAlwaysActive<public>:logic = external {}` | この値を true にすると、spark モードの自動切り替えをオフにして、常に spark モードにできる。 |
+| `BeginSparkModeEvent` | `BeginSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Sidekick が spark モードに入ったときに通知する。 |
+| `EndSparkModeEvent` | `EndSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Sidekick が spark モードを抜けたときに通知する。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは使えない。

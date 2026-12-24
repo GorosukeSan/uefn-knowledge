@@ -21,7 +21,7 @@ using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 再生中のアニメーションを一時停止する。
+# Pauses the playing animation.
 pause_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}

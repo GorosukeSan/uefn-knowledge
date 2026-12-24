@@ -17,8 +17,8 @@ quest_complete_event_data<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Quest` | `Quest<native><public>:quest` | The quest that completed. |
-| `Reason` | `Reason<native><public>:complete_objective_reason` | Why it completed. |
+| `Quest` | `Quest<native><public>:quest` | 達成された quest。 |
+| `Reason` | `Reason<native><public>:complete_objective_reason` | 達成された理由。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

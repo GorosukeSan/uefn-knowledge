@@ -33,13 +33,13 @@ quest_reward<native><public> := class<abstract><unique><castable>(has_icon, has_
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `GrantEvent` | `GrantEvent<native><final><public>:listenable(quest_reward_grant_event_data) = external {}` | Signaled after `Grant` handed its recipients to `OnGrant`. |
+| `GrantEvent` | `GrantEvent<native><final><public>:listenable(quest_reward_grant_event_data) = external {}` | `Grant` が受け取り手を `OnGrant` に渡した後に通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Grant](Grant.md) | Grants this reward over `Memberships` and returns the ones it handed to `OnGrant`: asks `CanGrant`, keeps the membership |
-| [Preview](Preview.md) | Returns the memberships `Grant` would pay right now; runs no payout and fires nothing. |
-| [CanGrant](CanGrant.md) | Succeeds if this reward may be granted at all; the default succeeds, and a veto is an error return. |
-| [CanReceive](CanReceive.md) | Succeeds if `Membership` may receive this reward; the default succeeds, and a refusal drops that membership from the gra |
-| [OnGrant](OnGrant.md) | Delivers this reward over `Memberships`, the ones `CanReceive` accepted. |
+| [Grant](Grant.md) | この報酬を `Memberships` に付与し、`OnGrant` に渡した所属を返す。`CanGrant` を確認し、`CanReceive` が受け入れる所属を残し、重複を除いて `OnGrant` に渡す。 |
+| [Preview](Preview.md) | `Grant` がいま支払うはずの `quest_membership` の配列を返す。支払いやイベント発火は行わない。 |
+| [CanGrant](CanGrant.md) | この報酬を付与できるかどうかを返す。既定では成功し、拒否はエラーの戻り値で表す。 |
+| [CanReceive](CanReceive.md) | `Membership` がこの報酬を受け取れるなら成功する。既定では成功し、拒否された所属は付与から外れるだけで、`Grant` のエラーにはならない。 |
+| [OnGrant](OnGrant.md) | `CanReceive` が受け付けた `Memberships` に対して、この報酬を実際に届ける。 |

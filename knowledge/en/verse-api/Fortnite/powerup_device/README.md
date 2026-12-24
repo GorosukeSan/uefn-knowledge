@@ -59,15 +59,15 @@ powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Spawn](Spawn.md) | Spawns the powerup into the experience so users can interact with it. |
-| [Despawn](Despawn.md) | Despawns this powerup from the experience. |
-| [SetDuration](SetDuration.md) | Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any current |
-| [GetDuration](GetDuration.md) | Returns the *Duration* that this powerup will be active for on any player it is applied to. |
-| [GetRemainingTime](GetRemainingTime.md) | If the `Agent` has the effect applied to them, this will return the remaining time the effect has. Returns -1.0 if the e |
-| [HasEffect](HasEffect.md) | Returns the `Agent` has the powerup's effect (or another of the same type) applied to them. |
-| [IsSpawned](IsSpawned.md) | Succeeds if the powerup is currently spawned. |
-| [Pickup](Pickup.md) | Grants this powerup to `Agent`. |
-| [Clear](Clear.md) | Removes the powerup effect from `Agent`. |
+| `Spawn` | Spawns the powerup into the experience so users can interact with it. |
+| `Despawn` | Despawns this powerup from the experience. |
+| `SetDuration` | Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently applied effects. |
+| `GetDuration` | Returns the *Duration* that this powerup will be active for on any player it is applied to. |
+| `GetRemainingTime` | If the `Agent` has the effect applied to them, this will return the remaining time the effect has. Returns -1.0 if the effect has an infinite duration. Returns 0.0 if the `Agent` does not have the effect applied. |
+| `HasEffect` | Returns the `Agent` has the powerup's effect (or another of the same type) applied to them. |
+| `IsSpawned` | Succeeds if the powerup is currently spawned. |
+| `Pickup` | Grants this powerup to `Agent`. |
+| `Clear` | Removes the powerup effect from `Agent`. |
 | [ClearForAll](ClearForAll.md) | Removes the powerup effect without an agent reference. Requires *Apply To* set to *All Players*. |
 
 ## Notes

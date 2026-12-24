@@ -23,6 +23,6 @@ Cos<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 単位円上の点
+# Point on the unit circle
 CirclePoint(Radians:float)<reads>:tuple(float, float) = (Cos(Radians), Sin(Radians))
 ```

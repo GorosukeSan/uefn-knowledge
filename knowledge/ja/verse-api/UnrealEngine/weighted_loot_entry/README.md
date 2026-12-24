@@ -36,14 +36,14 @@ weighted_loot_entry<public> := class<abstract><unique>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `WeightCalculator` `@editable` | `WeightCalculator<public>:loot_weight_calculator = external {}` | Calculates how likely this entry is to be selected, relative to the other entries in the pool. A higher weight makes this entry more likely to be selected. Defa |
-| `MaxSelectionCount` `@editable` | `MaxSelectionCount<public>:?type {_X:int where 0 <= _X} = external {}` | The maximum number of times this entry can be selected in a single call to the owning pool's `SelectLoot`. A value of `false` is unlimited. A value of `0` means |
+| `WeightCalculator` `@editable` | `WeightCalculator<public>:loot_weight_calculator = external {}` | このエントリが、プール内の他のエントリと比べてどれくらい選ばれやすいかを計算する。重みが大きいほど選ばれやすい。デフォルトは固定の重み `1.0`。 |
+| `MaxSelectionCount` `@editable` | `MaxSelectionCount<public>:?type {_X:int where 0 <= _X} = external {}` | 所属するプールの `SelectLoot` 1 回の呼び出しで、このエントリが選ばれる最大回数。`false` は無制限。`0` なら一度も選ばれない。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SelectAndDecrementCount](SelectAndDecrementCount.md) | Selects this entry and returns its loot, counting the selection against `MaxSelectionCount`. Fails if this entry has no |
-| [GetEntryValue](GetEntryValue.md) | Instantiates and returns a set of entities when this entry is selected. Override per new entry type. Fails if no loot ca |
+| [SelectAndDecrementCount](SelectAndDecrementCount.md) | entry の値を選び、選べる残り回数（MaxSelectionCount）を 1 減らす。残りが 0 なら失敗。 |
+| [GetEntryValue](GetEntryValue.md) | entry が出す entity の配列（protected。派生クラスで決める）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

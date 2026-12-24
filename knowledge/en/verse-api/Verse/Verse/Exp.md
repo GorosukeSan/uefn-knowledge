@@ -20,6 +20,6 @@ Exp<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 指数減衰（Half は半減期）
+# Exponential decay (Half is the half-life)
 Decay(T:float, Half:float)<reads>:float = Exp(-Ln(2.0) * T / Half)
 ```

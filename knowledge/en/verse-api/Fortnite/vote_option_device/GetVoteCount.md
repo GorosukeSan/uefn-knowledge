@@ -27,5 +27,5 @@ getvotecount_example := class(creative_device):
     Device:vote_option_device = vote_option_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("得票数 {Device.GetVoteCount()} 票")
+        Print("Votes received {Device.GetVoteCount()}")
 ```

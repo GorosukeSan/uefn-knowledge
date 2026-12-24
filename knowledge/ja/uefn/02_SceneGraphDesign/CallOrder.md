@@ -134,4 +134,4 @@ hook_log_component<public> := class<final_super>(component):
 - [StandardEntities](StandardEntities.md)
 - [ComponentLifecycle](ComponentLifecycle.md)
 - [Equip](../../verse-api/UnrealEngine/item_component/Equip.md)
-- [AddItem](../../verse-api/UnrealEngine/inventory_component/AddItem.md)
+- [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

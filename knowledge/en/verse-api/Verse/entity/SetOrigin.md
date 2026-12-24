@@ -1,33 +1,46 @@
 # entity.SetOrigin
 
-> Summary: Sets the origin of this entity, in the case the entity does not have a transform_component it will create one and set its origin. This method fails if it recognized dependency recursion.
+> Summary: Replaces the parent with something else as the base for the position. Use it to make an entity follow another one without parenting it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+Parenting ties together both position and lifetime: when the parent leaves the scene, so does the child. `SetOrigin` ties only the position. It suits something that moves with a pedestal but must not disappear with it.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# Goes on a marker entity. It floats above the current target
+target_marker_component<public> := class<final_super>(component):
+    @editable
+    HeightCentimeters:float = 120.0
+
+    Follow<public>(Target:entity):void =
+        Entity.SetOrigin(Target)
+        # From here on, local means relative to Target
+        Offset := transform{Translation := vector3{Up := HeightCentimeters}}
+        Entity.SetLocalTransform(Offset)
+
+    # Stop following and stay in place
+    Release<public>():void =
+        Entity.ResetOrigin()
+
+    IsFollowing<public>()<transacts><decides>:void =
+        Entity.GetOrigin[]
+```
+
+You can pass an `entity` directly (since v44.00). After the change, `SetLocalTransform` is an offset from that entity.
+
+## Behavior and notes
+`ResetOrigin()` keeps the world position, rotation and scale, and only the local values change to ones relative to the parent. In v44.10 this was the same with a parent away from the origin, rotated 90 degrees and scaled to 2. If the parent is moving at that moment, remember `GetGlobalTransform()` before the call and write it back afterwards to be safe.
+
+`GetOrigin[]` fails when no origin is set and after `ResetOrigin()`. As `IsFollowing` in the sample shows, you can use it to check whether the entity is following something.
+
+The digest comment says the call fails if the origins form a loop (A follows B and B follows A). The declaration has no `<decides>`, however, so the caller cannot detect that failure. Decide on one direction in advance so that a loop never forms.
 
 ## Declaration
 ```verse
 # Sets the origin of this entity, in the case the entity does not have a transform_component it will create one and set its origin. This method fails if it recognized dependency recursion.
 (InEntity:entity).SetOrigin<native><public>(NewOrigin:origin)<transacts>:void
-```
-
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- Extension function: call `X.SetOrigin(...)` on a value of `entity`
-
-## Behavior in the editor
-- v44.00: `Set origin to T (300,2000,0) and Local (0,0,10)` → `global=(L=300.000000,U=2000.000000,F=10.000000) hasOrigin=true`
-- v44.00: `Move the origin's T later (does it follow)` → `global=(L=50.000000,U=2000.000000,F=10.000000)`
-- v44.00: `Use another entity as the base with SetOrigin(entity_origin); compare how Global follows when the base moves, and after GetOrigin, ResetOrigin` → `origin=1 global=(L=100.000000,U=1000.000000,F=50.000000) afterMove=(L=300.000000,U=1000.000000,F=50.000000) local=(L=0.000000,U=0.000000,F=50.000000) reset origin=0 global=(L=300.000000,U=1000.000000,F=50.000000) afterMove2=(L=300.000000,U=1000.000000,F=50.000000)`
-
-## Specification
-- After setting, it follows when the origin is moved (UEFN editor record). `GetTransform()` on the origin side (Global for an entity) becomes the basis.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# F を E の位置基準で動かす
-Attach(F:entity, E:entity):void =
-    F.SetOrigin(E)
-    F.SetLocalTransform(transform{Translation := vector3{Forward := 0.0, Left := 0.0, Up := 50.0}})
 ```

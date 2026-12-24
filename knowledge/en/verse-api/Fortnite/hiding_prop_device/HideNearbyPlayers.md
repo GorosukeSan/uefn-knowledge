@@ -23,12 +23,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 隠れ場所から`DistanceInMeters`メートル以内にいるプレイヤーを隠し、隠れた`[]player`を返す。
+# Hides players within `DistanceInMeters` meters of the hiding place and returns the hidden `[]player`.
 hidenearbyplayers_example := class(creative_device):
     @editable
     Target:hiding_prop_device = hiding_prop_device{}
 
     OnBegin<override>()<suspends>:void =
         Players := Target.HideNearbyPlayers(15.0)
-        Print("HideNearbyPlayers: {Players.Length} 人")
+        Print("HideNearbyPlayers: {Players.Length} players")
 ```

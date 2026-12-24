@@ -43,7 +43,7 @@ restrictpaidrandomitems_example := class(creative_device):
 
     Run(Player:player)<suspends>:void =
         if (RestrictPaidRandomItems[Player]):
-            Print("有料ランダムアイテムは制限されている")
+            Print("Paid random items are restricted")
         else:
-            Print("制限されていない")
+            Print("Not restricted")
 ```

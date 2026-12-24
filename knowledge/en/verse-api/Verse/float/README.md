@@ -5,7 +5,7 @@
 
 ## Declaration
 ```verse
-# 組み込み型 float
+# Built-in float
 ```
 
 ## Functions

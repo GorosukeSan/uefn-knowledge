@@ -20,7 +20,7 @@ SetActiveWeakpointHealth<public>(newHealth:float):void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# アクティブなウィークポイントの体力を設定する。
+# Sets the health of the active weak point.
 setactiveweakpointhealth_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

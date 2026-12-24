@@ -31,14 +31,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `advanced_storm_beacon_device` を指定した位置・回転へテレポートする。既存の嵐は新しい位置を狙わないが、新しく生成される嵐は狙う。失敗することがある（`<decides>`）。
+# Teleports the `advanced_storm_beacon_device` to the given position and rotation. Existing storms do not target the new position, but newly spawned storms do. This can fail (`<decides>`).
 teleportto_example := class(creative_device):
     @editable
     Target:advanced_storm_beacon_device = advanced_storm_beacon_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Target.TeleportTo[vector3{X := 0.0, Y := 0.0, Z := 100.0}, MakeRotationFromYawPitchRollDegrees(0.0, 0.0, 0.0)]):
-            Print("TeleportTo が成功した")
+            Print("TeleportTo succeeded")
         else:
-            Print("TeleportTo が失敗した")
+            Print("TeleportTo failed")
 ```

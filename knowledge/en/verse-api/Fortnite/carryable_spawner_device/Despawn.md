@@ -21,7 +21,7 @@ Despawn<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# キャリアブルが存在すれば消す（デスポーン）。
+# Removes (despawns) the carryable if it exists.
 despawn_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

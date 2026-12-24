@@ -27,12 +27,12 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# トランスフォームを返す。
+# Returns the transform.
 gettransform_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
 
     OnBegin<override>()<suspends>:void =
         Transform := Prop.GetTransform()
-        Print("高さ: {Transform.Translation.Z}")
+        Print("Height: {Transform.Translation.Z}")
 ```

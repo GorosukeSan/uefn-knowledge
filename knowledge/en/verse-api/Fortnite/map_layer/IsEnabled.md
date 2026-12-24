@@ -41,7 +41,7 @@ isenabled_example := class<final_super>(component):
         Layer := MakeLayer()
         Entity.AddMapLayer(Layer)
         if (Layer.IsEnabled[]):
-            Print("マップ層は有効")
+            Print("The map layer is enabled")
         else:
-            Print("マップ層は無効")
+            Print("The map layer is disabled")
 ```

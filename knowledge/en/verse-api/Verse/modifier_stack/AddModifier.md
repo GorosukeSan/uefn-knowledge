@@ -24,6 +24,6 @@ double_modifier := class(modifier(float)):
     Evaluate<override>(InValue:float)<reads>:float = InValue * 2.0
 
 AddDouble(Stack:modifier_stack(float))<transacts>:cancelable =
-    # 返る cancelable で外せる
+    # Can be removed with the returned cancelable
     Stack.AddModifier(double_modifier{})
 ```

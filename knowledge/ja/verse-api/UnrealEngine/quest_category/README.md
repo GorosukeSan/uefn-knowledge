@@ -17,5 +17,5 @@ quest_category<native><public> := class<abstract><unique><castable>(has_icon, ha
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SortOrder` | `SortOrder<native><public>:rational` | Relative ordering among categories; lower values sort first. |
-| `Parent` | `Parent<native><public>:?quest_category = external {}` | The category this one is nested under; `false` is a top-level category. |
+| `SortOrder` | `SortOrder<native><public>:rational` | カテゴリ間の相対的な並び順。値が小さいほど先に並ぶ。 |
+| `Parent` | `Parent<native><public>:?quest_category = external {}` | このカテゴリの親カテゴリ。`false` なら最上位のカテゴリ。 |

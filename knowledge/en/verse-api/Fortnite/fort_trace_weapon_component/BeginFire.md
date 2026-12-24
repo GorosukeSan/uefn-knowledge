@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 武器の発射を開始する。使用者が発射入力を押し続けた状態と同じ。
+# Starts firing the weapon. Same as the user holding the fire input.
 beginfire_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

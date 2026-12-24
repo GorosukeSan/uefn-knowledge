@@ -39,7 +39,7 @@ respawnatplayerspawner_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 条件に合うスポナーから押した人をリスポーンさせる。
+        # Respawns whoever pressed it from a spawner that matches the conditions.
         if (Player := player[Agent]):
             Device.RespawnAtPlayerSpawner(Player)
 ```

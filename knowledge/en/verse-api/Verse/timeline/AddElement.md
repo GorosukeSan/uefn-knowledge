@@ -1,6 +1,6 @@
 # timeline.AddElement
 
-> Summary: Add an timeline element to this timeline.To be replaced by AddDynamicField<timeline_element_field> once field reflection is available.
+> Summary: Adds a timeline element to this timeline.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
 
 ## Declaration

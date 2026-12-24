@@ -6,4 +6,4 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetPlayerInput](GetPlayerInput.md) | Deprecated: use 'GetPlayerInput' from the '/Verse.org/Input' module instead. Access input-related data and settings for |
+| [GetPlayerInput](GetPlayerInput.md) | プレイヤーの入力関連のデータと設定にアクセスする。失敗することがある（`<decides>`）。 |

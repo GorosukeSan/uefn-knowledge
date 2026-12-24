@@ -20,6 +20,6 @@ animated_mesh_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Play](Play.md) | Starts or resumes playback of the animation. |
-| [Pause](Pause.md) | Pauses playback of the animation. |
-| [PlayReverse](PlayReverse.md) | Starts or resumes reverse playback of the animation. |
+| `Play` | アニメーションの再生を開始、または再開する。 |
+| `Pause` | アニメーションの再生を一時停止する。 |
+| `PlayReverse` | アニメーションの逆再生を開始、または再開する。 |

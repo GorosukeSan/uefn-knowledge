@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# グライダーを展開できる最低高度を設定する。
+# Sets the minimum height at which the glider can be deployed.
 setminimumdeployheight_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -20,6 +20,6 @@ healing_args<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | Player, agents, etc. that instigated the healing of the object. |
-| `Source` | `Source<native><public>:?game_action_causer = external {}` | Player, weapon, vehicle, etc. that healed the object. |
-| `Amount` | `Amount<native><public>:float` | Amount of healing to apply to the object. |
+| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | 対象の回復を引き起こしたプレイヤーやagentなど。 |
+| `Source` | `Source<native><public>:?game_action_causer = external {}` | 対象を回復したプレイヤー、武器、乗り物など。 |
+| `Amount` | `Amount<native><public>:float` | 対象に適用する回復量。 |

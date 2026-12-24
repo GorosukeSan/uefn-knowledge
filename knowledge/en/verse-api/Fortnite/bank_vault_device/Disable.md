@@ -22,7 +22,7 @@ Disable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# デバイスを無効にする（無効中は手順を始められない）。
+# Disables the device (the sequence cannot be started while disabled).
 disable_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

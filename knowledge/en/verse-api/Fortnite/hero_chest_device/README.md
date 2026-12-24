@@ -84,16 +84,16 @@ hero_chest_device<public> := class<concrete><final>(creative_device_base, enable
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, allowing interaction. |
-| [Disable](Disable.md) | Disable the device. While disabled, the chest can't be interacted with. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [Open](Open.md) | Open the chest. |
-| [IsOpen](IsOpen.md) | Succeeds if the chest is currently open, fails if it's closed. |
-| [LockForAll](LockForAll.md) | Lock the chest for everyone, and set this chest's default state to Locked. |
-| [UnlockForAll](UnlockForAll.md) | Unlock the chest for everyone, and set this chest's default state to Unlocked. |
-| [IsLockedForAll](IsLockedForAll.md) | Succeeds if the chest's default locked state is Locked. * The default locked state is initialized by the *Start Locked* |
-| [Lock](Lock.md) | Lock the chest for `Agent`. Has no effect if the chest is open. |
-| [Unlock](Unlock.md) | Unlock the chest for `Agent`. Has no effect if the chest is open. |
-| [IsLocked](IsLocked.md) | Succeeds if the chest is locked for `Agent`. |
-| [Reset](Reset.md) | Close the chest, refresh its loot, and set the chest to its default locked state for everyone. * The default locked stat |
-| [GetRankAsString](GetRankAsString.md) | Returns the chest rank as a `string`. |
+| `Enable` | Enable the device, allowing interaction. |
+| `Disable` | Disable the device. While disabled, the chest can't be interacted with. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |
+| `Open` | Open the chest. |
+| `IsOpen` | Succeeds if the chest is currently open, fails if it's closed. |
+| `LockForAll` | Lock the chest for everyone, and set this chest's default state to Locked. |
+| `UnlockForAll` | Unlock the chest for everyone, and set this chest's default state to Unlocked. |
+| `IsLockedForAll` | Succeeds if the chest's default locked state is Locked. * The default locked state is initialized by the *Start Locked* user option and is overridden by *LockForAll* and *UnlockForAll*. |
+| `Lock` | Lock the chest for `Agent`. Has no effect if the chest is open. |
+| `Unlock` | Unlock the chest for `Agent`. Has no effect if the chest is open. |
+| `IsLocked` | Succeeds if the chest is locked for `Agent`. |
+| `Reset` | Close the chest, refresh its loot, and set the chest to its default locked state for everyone. * The default locked state is initialized by the *Start Locked* user option and is overridden by *LockForAll* and *UnlockForAll*. |
+| `GetRankAsString` | Returns the chest rank as a `string`. |

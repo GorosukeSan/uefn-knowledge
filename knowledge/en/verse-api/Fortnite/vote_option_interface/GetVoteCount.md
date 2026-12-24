@@ -35,5 +35,5 @@ getvotecount_example := class(creative_device):
         Check(Option, Agent)
 
     Check(Choice:vote_option_interface, Agent:agent):void =
-        Print("得票数 {Choice.GetVoteCount()}")
+        Print("Votes received {Choice.GetVoteCount()}")
 ```

@@ -48,10 +48,10 @@ fort_down_but_not_out_component<native><public> := class<final_super><epic_inter
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `MaxSpeed` `@editable` | `var<private> MaxSpeed<native><public>:float = external {}` | Maximum movement speed while in the downed state, in cm/s. |
-| `PercentageHealthAfterRevive` `@editable` | `var<private> PercentageHealthAfterRevive<native><public>:float = external {}` | Percentage of maximum health restored by a successful revive. |
-| `Revivable` `@editable` | `var<private> Revivable<native><public>:logic = external {}` | Whether the character can be revived by interaction while downed. |
-| `TimeToRevive` `@editable` | `var<private> TimeToRevive<native><public>:float = external {}` | Seconds a reviver must hold the revive interaction to complete it. |
+| `MaxSpeed` `@editable` | `var<private> MaxSpeed<native><public>:float = external {}` | ダウン状態のときの最大移動速度（cm/s）。 |
+| `PercentageHealthAfterRevive` `@editable` | `var<private> PercentageHealthAfterRevive<native><public>:float = external {}` | 蘇生に成功したときに回復する体力の、最大体力に対する割合。 |
+| `Revivable` `@editable` | `var<private> Revivable<native><public>:logic = external {}` | ダウン中のキャラクターを、インタラクトで蘇生できるかどうか。 |
+| `TimeToRevive` `@editable` | `var<private> TimeToRevive<native><public>:float = external {}` | 蘇生を完了するために、蘇生する側が蘇生のインタラクトを押し続ける必要がある秒数。 |
 | `EnterDBNOEvent` | `EnterDBNOEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitDBNOEvent` | `ExitDBNOEvent<native><public>:listenable(entity) = external {}` |  |
 

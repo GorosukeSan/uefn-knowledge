@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 金庫のシーケンスが進行中で、一時停止していなければ成功する（`<decides>`）。
+# Succeeds if the vault sequence is in progress and not paused (`<decides>`).
 issequenceactive_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}
@@ -37,7 +37,7 @@ issequenceactive_example := class(creative_device):
 
     Use(Target:bank_vault_interface):void =
         if (Target.IsSequenceActive[]):
-            Print("IsSequenceActive が成功した")
+            Print("IsSequenceActive succeeded")
         else:
-            Print("IsSequenceActive が失敗した")
+            Print("IsSequenceActive failed")
 ```

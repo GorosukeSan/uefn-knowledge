@@ -31,5 +31,5 @@ gethealth_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Spawner.Spawn()
         if (Poly := Spawner.GetActiveRolyPoly[]?):
-            Print("体力 {Poly.GetHealth()}")
+            Print("Health {Poly.GetHealth()}")
 ```

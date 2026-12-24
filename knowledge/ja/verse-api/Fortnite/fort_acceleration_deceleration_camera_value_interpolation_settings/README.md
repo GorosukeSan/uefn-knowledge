@@ -23,9 +23,9 @@ fort_acceleration_deceleration_camera_value_interpolation_settings<native><publi
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Acceleration` | `Acceleration<native><public>:float = external {}` | The acceleration rate at the start of interpolation. |
-| `Deceleration` | `Deceleration<native><public>:float = external {}` | The deceleration rate at the end of interpolation. |
-| `MaxSpeed` | `MaxSpeed<native><public>:float = external {}` | The maximum speed reachable during interpolation. |
+| `Acceleration` | `Acceleration<native><public>:float = external {}` | 補間の開始時の加速度。 |
+| `Deceleration` | `Deceleration<native><public>:float = external {}` | 補間の終了時の減速度。 |
+| `MaxSpeed` | `MaxSpeed<native><public>:float = external {}` | 補間中に到達できる最大速度。 |
 
 ## 実機での挙動
 - v44.00: `accel/decel を値つきで作り boom arm の BoomLengthInterpolationSettings に渡して読む` → `set=accel(a=100.000000,d=50.000000,max=400.000000) viaBoom=accel(a=100.000000,d=50.000000,max=400.000000) isBase=t`

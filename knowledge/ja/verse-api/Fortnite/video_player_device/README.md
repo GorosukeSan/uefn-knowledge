@@ -56,22 +56,22 @@ video_player_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `StreamStartedEvent` | `StreamStartedEvent<public>:listenable(agent) = external {}` | Signaled when this device becomes the controlling streaming device for the `agent`. |
+| `StreamStartedEvent` | `StreamStartedEvent<public>:listenable(agent) = external {}` | この device が `agent` の配信を制御する device になったときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [EnableCollision](EnableCollision.md) | Enables collision checks on this device. |
-| [DisableCollision](DisableCollision.md) | Disables collision checks on this device. |
-| [EnterFullScreen](EnterFullScreen.md) | Transitions to fullscreen for `Agent`. |
-| [ExitFullScreen](ExitFullScreen.md) | Transitions to fullscreen for `Agent`. |
-| [HidePIP](HidePIP.md) | Hides the picture-in-picture video from `Agent`. |
-| [MakePIPDefaultSize](MakePIPDefaultSize.md) | Transitions the picture-in-picture video to the default size for `Agent`. |
-| [MakePIPFullScreen](MakePIPFullScreen.md) | Transitions the picture-in-picture video to full screen for `Agent`. |
-| [EndForAll](EndForAll.md) | Turns off all streaming devices of this type on the island. |
-| [Restart](Restart.md) | Restart the stream from the beginning. |
-| [Seek](Seek.md) | Seeks to the *Triggered Seek Time*. Caution: The stream will pause while the video buffers when seeking. |
-| [TakeControl](TakeControl.md) | Stops the currently playing stream and starts the custom stream with the audio only playing from this device. *Stream Pr |
-| [ReleaseControl](ReleaseControl.md) | If any streaming device has forced control of the stream, this will release it and play the highest priority stream in l |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `EnableCollision` | このデバイスのコリジョン判定を有効にする。 |
+| `DisableCollision` | このデバイスのコリジョン判定を無効にする。 |
+| `EnterFullScreen` | `Agent` の画面をフルスクリーンへ切り替える。 |
+| `ExitFullScreen` | `Agent` の画面をフルスクリーンから戻す。 |
+| `HidePIP` | `Agent` からピクチャー・イン・ピクチャーの映像を非表示にする。 |
+| `MakePIPDefaultSize` | `Agent` のピクチャー・イン・ピクチャーの映像を既定のサイズに戻す。 |
+| `MakePIPFullScreen` | `Agent` のピクチャー・イン・ピクチャーの映像をフルスクリーンにする。 |
+| `EndForAll` | アイランド上のこの種類のストリーミングデバイスをすべてオフにする。 |
+| `Restart` | ストリームを最初から再生し直す。 |
+| [Seek](Seek.md) | *Triggered Seek Time* へシークする。 |
+| [TakeControl](TakeControl.md) | 再生中のストリームを止め、このデバイスのカスタムストリームを（音声のみ）再生する。 |
+| `ReleaseControl` | ストリームの制御を強制的に握っているストリーミングデバイスがあれば、それを解放し、待機中で最も優先度の高いストリームを再生する。 |

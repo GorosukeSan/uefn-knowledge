@@ -23,7 +23,7 @@
 
 ## 注意点
 - 逆回転の Yaw/Pitch/Roll は元の符号を反転したものにはならない（Yaw30 + Pitch20 の逆が (-31.6, -17.2, 10.3)）。オイラー角を反転して作り直さない。
-- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/Invert.md](../../Verse/rotation/Invert.md)。
+- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/Invert.md](../../Verse/rotation/README.md)。
 
 ## 例
 ```verse

@@ -1,6 +1,6 @@
 # navigation_path
 
-> 要約: The path one `FindPath` call found. Its segments never change; each call returns a new instance.
+> 要約: `FindPath` の 1 回の呼び出しで見つかった経路。segment は変化せず、呼び出すたびに新しいインスタンスが返る。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言
@@ -36,14 +36,14 @@ navigation_path<public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CanReachDestination` | `CanReachDestination<public>:logic` | `true` when the path ends at `DestinationPosition`; `false` when it ends at the reachable point closest to it. |
-| `Segments` | `Segments<public>:[]navigation_path_segment` | The path's segments, from `StartPosition` to `DestinationPosition`, or to the closest reachable point when the path is partial; each starts where the previous o |
-| `StaleEvent` | `StaleEvent<public>:listenable(tuple()) = external {}` | Fires once, with no value, when the world along this path changes, for example when a wall is built across it. An `Await` or `Subscribe` that starts after it fi |
+| `CanReachDestination` | `CanReachDestination<public>:logic` | 経路が `DestinationPosition` で終わる場合は `true`。到達できる点のうち目的地に最も近い点で終わる場合は `false`。 |
+| `Segments` | `Segments<public>:[]navigation_path_segment` | 経路の segment。`StartPosition` から `DestinationPosition` まで（経路が部分的な場合は、到達できる最も近い点まで）で、各 segment は直前の segment の終点から始まる。始点と終点が同じ点なら segment は 1 つ。 |
+| `StaleEvent` | `StaleEvent<public>:listenable(tuple()) = external {}` | この経路沿いのワールドが変化したとき（たとえば経路を横切る壁が建てられたとき）に、値なしで 1 回だけ通知する。発火した後に始めた `Await` や `Subscribe` は何も受け取らないので、`IsStale` を使う。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsStale](IsStale.md) | Succeeds if the world along this path changed after the path was found, so the path may be out of date and a new `FindPa |
+| [IsStale](IsStale.md) | 経路を求めた後に、経路に沿った場所の世界が変わったら成功する（StaleEvent が来た状態）。 |
 
 ## 仕様
 - UEFN 実機の記録: 出発と行き先が同じ点のとき、`segs=1 reach=true stale=f` で、線分の始点と終点は同じ座標だった。

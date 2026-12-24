@@ -1,7 +1,39 @@
 # interactable_component.CanInteract
 
-> 要約: 指定した agent がインタラクトできるなら成功。
+> 要約: その人が今インタラクトできるなら成功します。継承して`override`すると、「鍵を持っている人だけ」「1人1回だけ」のような条件を足せます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# interactable_component の代わりに付ける。1 人 1 回だけ受け取れる
+gift_interactable_component<public> := class<final_super>(interactable_component):
+    var ClaimedBy<private>:[agent]logic = map{}
+
+    CanInteract<override>(Agent:agent)<decides><reads>:void =
+        # 親の判定（無効かどうかなど）を先に通す
+        (super:)CanInteract[Agent]
+        not ClaimedBy[Agent]
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            Agent := SucceededEvent.Await()
+            if (set ClaimedBy[Agent] = true):
+                Print("gift claimed")
+```
+
+`<decides>`の関数の本体は、並べた行が全部成功したときだけ成功します。そのため、`if`で囲まずに条件を1行ずつ書き足せます。
+
+最初の`(super:)CanInteract[Agent]`は省かないでください。`Disable()`されているか、クールダウン中かを見ているのは親の判定です。省くと、無効にしたはずの物が使えてしまいます。
+
+## 動きと注意点
+ここで断ると、インタラクトは始まりません。`SucceededEvent`を受けてから条件を調べる作りでは、操作は成功したのに何も起きないように見えます。使えない人には、始まる前に断る方が親切です。
+
+[basic_interactable_component](../basic_interactable_component/README.md)では、全体のクールダウン中と、その人のクールダウン中にも失敗します（v44.00）。
+
+`<reads>`なので、この中で変数を書き換えることはできません。「使った」という記録は、サンプルのように`SucceededEvent`を受けた側で付けます。
 
 ## 宣言
 ```verse
@@ -9,31 +41,5 @@
 CanInteract<native><native_callable><public>(Agent:agent)<decides><reads>:void
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
-
-## 実機での挙動
-- v44.00: `プレイヤーで CanInteract（有効 / Disable 後）` → `enabled=ok disabled=fail`
-
-## 仕様
-- `Disable` 後は失敗、`Enable` で成功に戻る（UEFN 実機の記録）。
-- `basic_interactable_component` では、全体クールダウン中・個人クールダウン中にも失敗する（どちらも UEFN 実機の記録。`SetRemainingDurationForAgent` を 0 に戻すと成功に戻る）。
-- `fort_item_pickup_interactable_component` は `CanInteract` を native で上書きしており、持ち物に入っている held item では失敗する（UEFN 実機の記録）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# その agent がインタラクトできる component だけ
-Usable(Cs:[]interactable_component, A:agent)<reads>:[]interactable_component =
-    for (C : Cs, C.CanInteract[A]):
-        C
-
-my_interactable := class<final_super>(interactable_component):
-    # 親の判定（有効かどうか）に、自前の条件を足す
-    CanInteract<override>(Agent:agent)<decides><reads>:void =
-        (super:)CanInteract[Agent]
-```
+## 関連
+- [鍵を取った人だけが開けられるドア](../../../uefn/06_Samples/KeyAndDoor.md)

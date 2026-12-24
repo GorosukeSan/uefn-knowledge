@@ -23,7 +23,7 @@ Enable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にする。
+# Enables this device.
 enable_example := class(creative_device):
     @editable
     Target:gameplay_camera_first_person_device = gameplay_camera_first_person_device{}

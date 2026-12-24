@@ -32,7 +32,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_vehicle`を指定した`Position`と`Rotation`へテレポートする。失敗することがある（`<decides>`）。
+# Teleports the `fort_vehicle` to the given `Position` and `Rotation`. This can fail (`<decides>`).
 teleportto_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -46,7 +46,7 @@ teleportto_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.TeleportTo[vector3{Forward := 0.0, Left := 0.0, Up := 100.0}, MakeRotationFromYawPitchRollDegrees(0.0, 0.0, 0.0)]):
-                Print("TeleportTo が成功した")
+                Print("TeleportTo succeeded")
             else:
-                Print("TeleportTo が失敗した")
+                Print("TeleportTo failed")
 ```

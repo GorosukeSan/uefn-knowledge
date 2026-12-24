@@ -28,7 +28,7 @@ using { /UnrealEngine.com/Temporary/UI }
 using { /Verse.org/Simulation }
 
 Snap(V:vector2)<reads>:?vector2i =
-    # NaN や範囲外の値では失敗する
+    # Fails for NaN or out-of-range values
     if (Cell := ToVector2i[V]):
         option{Cell}
     else:

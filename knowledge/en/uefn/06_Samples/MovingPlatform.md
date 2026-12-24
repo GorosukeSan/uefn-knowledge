@@ -121,7 +121,7 @@ Mover.Play()
 
 #### Stop partway
 
-`Pause()` stops and `Play()` resumes from there. In a v44.00 session, `Stop()` also left the platform where it was, but the next `Play()` begins the animation anew instead of resuming ([Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)). Use `Pause()` to keep the range.
+`Pause()` stops and `Play()` resumes from there. `Stop()` also leaves the platform where it was (v44.10), but the next `Play()` begins the animation anew instead of resuming ([Stop](../../verse-api/Verse/keyframed_movement_component/README.md)). Use `Pause()` to keep the range.
 
 ```verse
 Mover.Pause()

@@ -33,13 +33,13 @@ capture_item_spawner_device<public> := class<concrete><final>(creative_device_ba
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ItemCapturedEvent` | `ItemCapturedEvent<public>:listenable(agent) = external {}` | Signaled when spawned item is captured. Sends the `agent` that captured the item. |
-| `ItemPickedUpEvent` | `ItemPickedUpEvent<public>:listenable(agent) = external {}` | Signaled when spawned item is picked up. Sends the `agent` that picked up the item. |
-| `ItemDroppedEvent` | `ItemDroppedEvent<public>:listenable(agent) = external {}` | Signaled when spawned item is dropped. Sends the `agent` that dropped the item. |
-| `ItemReturnedEvent` | `ItemReturnedEvent<public>:listenable(agent) = external {}` | Signaled when spawned item is returned. Sends the `agent` that returned the item. |
+| `ItemCapturedEvent` | `ItemCapturedEvent<public>:listenable(agent) = external {}` | 生成されたアイテムが確保されたときに通知する。アイテムを確保した `agent` を渡す。 |
+| `ItemPickedUpEvent` | `ItemPickedUpEvent<public>:listenable(agent) = external {}` | 生成されたアイテムが拾われたときに通知する。アイテムを拾った `agent` を渡す。 |
+| `ItemDroppedEvent` | `ItemDroppedEvent<public>:listenable(agent) = external {}` | 生成されたアイテムが落とされたときに通知する。アイテムを落とした `agent` を渡す。 |
+| `ItemReturnedEvent` | `ItemReturnedEvent<public>:listenable(agent) = external {}` | 生成されたアイテムが戻されたときに通知する。アイテムを戻した `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |

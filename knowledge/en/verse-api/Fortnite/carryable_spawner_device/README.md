@@ -155,8 +155,8 @@ carryable_spawner_device<public> := class<concrete><final>(creative_device_base,
 | [IsSpawned](IsSpawned.md) | Fails if the carryable does not exist in-world. |
 | [Explode](Explode.md) | Explode the carryable, if it exists. |
 | [ForcePlayerToCarry](ForcePlayerToCarry.md) | Forces the carryable to be carried by the provided `player`, teleporting it into their hands. If not in a viable state t |
-| [SetCarryableMesh](SetCarryableMesh.md) | Set the mesh of the carryable. This will update immediately if already spawned, and also apply to any carryable spawned |
-| [SetCarryableMaterial](SetCarryableMaterial.md) | Set the material of the carryable. Index describes which material index on the mesh the material will apply to. This wil |
+| `SetCarryableMesh` | Set the mesh of the carryable. This will update immediately if already spawned, and also apply to any carryable spawned from this device in the future. |
+| `SetCarryableMaterial` | Set the material of the carryable. Index describes which material index on the mesh the material will apply to. This will update immediately if already spawned, and also apply to any carryable spawned from this device in the future. |
 | [Enable](Enable.md) | Enables this device, allowing it to listen for inputs and send events. |
 | [Disable](Disable.md) | Disables this device, preventing it from listening for inputs and sending events. When disabled, the carryable is unspaw |
 | [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |

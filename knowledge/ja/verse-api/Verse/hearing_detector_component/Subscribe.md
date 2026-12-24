@@ -27,7 +27,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 LoudSound(Event:hearing_detection_event)<reads><decides>:void =
-    Event.HearingData.Loudness > 0.5
+    Event.HearingData.Loudness > 60.0
 
 subscribe_example := class<final_super>(component):
     var Subscription:?cancelable = false

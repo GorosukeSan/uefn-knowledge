@@ -21,7 +21,7 @@
 
 ## Notes
 - If you only compare, `LengthSquared` is enough (you can omit `Sqrt`).
-- `/Verse.org/SpatialMath` version: [../../Verse/vector3/Length.md](../../Verse/vector3/Length.md)
+- `/Verse.org/SpatialMath` version: [../../Verse/vector3/Length.md](../../Verse/vector3/README.md)
 
 ## Example
 ```verse

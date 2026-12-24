@@ -207,7 +207,7 @@ else if (Error := Result.GetError[]):
 
 `ai_session.Prompt`に渡す応答のstructに入れられるのは、数値・`message`・`logic`・enum・`agent`と、それらのstruct / 配列だけです。`string`は使えないので、`message`にしましょう。`RegisterAction`の出力の型も同じです。
 
-注意したいのは、それ以外の型を渡しても型チェックは通ることです。呼んだ時点で回復できない実行時エラー（`ErrRuntime_Internal … Structured data request failed - Disallowed type`）になり、セッションのVerseがすべて止まります。`Prompt`に`string`、`RegisterAction`に普通のclassを渡したときに起きました（v43.12）。
+注意したいのは、それ以外の型を渡しても型チェックは通ることです。呼んだ時点で回復できない実行時エラー（`ErrRuntime_Internal … Structured data request failed - Disallowed type`）になります。v43.12で`Prompt`に`string`、`RegisterAction`に普通のclassを渡したときは、セッションのVerseがすべて止まりました。止まる範囲はエラーによって違います（[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10）。
 
 `Prompt`はsuspendsです。ハンドラから`spawn`して、処理中フラグと`defer`で二重に尋ねないようにします。
 

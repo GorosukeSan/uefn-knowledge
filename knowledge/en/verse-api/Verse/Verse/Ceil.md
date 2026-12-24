@@ -32,6 +32,6 @@ Ceil<native><public>(Val:float)<decides><reads><predicts>:int
 using { /Verse.org/Simulation }
 
 PagesFor(ItemCount:int, PerPage:int)<decides><transacts>:int =
-    # 端数は切り上げる
+    # Round fractions up
     Ceil[ItemCount * 1.0 / (PerPage * 1.0)]
 ```

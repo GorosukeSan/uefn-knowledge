@@ -20,8 +20,8 @@
 - v44.00: `LengthXY of (3,4,100) / (0,0,7)` → `5.000000 0.000000`
 
 ## Notes
-- Horizontal distance: `DistanceXY` / `DistanceSquaredXY` ([../SpatialMath/DistanceXY.md](../SpatialMath/DistanceXY.md)) is the same as `(V2 - V1).LengthXY()`.
-- `/Verse.org/SpatialMath` version: [../../Verse/vector3/LengthForwardLeft.md](../../Verse/vector3/LengthForwardLeft.md) (ignores Up; Z = Up, so it is the same plane).
+- Horizontal distance: `DistanceXY` / `DistanceSquaredXY` ([../SpatialMath/DistanceXY.md](../SpatialMath/README.md)) is the same as `(V2 - V1).LengthXY()`.
+- `/Verse.org/SpatialMath` version: [../../Verse/vector3/LengthForwardLeft.md](../../Verse/vector3/README.md) (ignores Up; Z = Up, so it is the same plane).
 
 ## Example
 ```verse

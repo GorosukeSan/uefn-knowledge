@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_vehicle`が地面の上にあれば成功する（`<decides>`）。
+# Succeeds if the `fort_vehicle` is on the ground (`<decides>`).
 isonground_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -38,7 +38,7 @@ isonground_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.IsOnGround[]):
-                Print("IsOnGround が成功した")
+                Print("IsOnGround succeeded")
             else:
-                Print("IsOnGround が失敗した")
+                Print("IsOnGround failed")
 ```

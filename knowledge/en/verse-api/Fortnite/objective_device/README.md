@@ -66,10 +66,10 @@ objective_device<public> := class<concrete><final>(creative_device_base, healthf
 | [DamagedEvent](DamagedEvent.md) |  |
 | [Heal](Heal.md) |  |
 | [HealedEvent](HealedEvent.md) |  |
-| [Show](Show.md) | Shows this device in the world. |
+| `Show` | Shows this device in the world. |
 | [Hide](Hide.md) | Hides this device from the world. |
-| [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates an objective pulse at `Agent`'s location pointing toward this device. |
-| [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse at `Agent`'s location. |
+| `ActivateObjectivePulse` | Activates an objective pulse at `Agent`'s location pointing toward this device. |
+| `DeactivateObjectivePulse` | Deactivates the objective pulse at `Agent`'s location. |
 | [Destroy](Destroy.md) | Destroys the objective item. This is done regardless of the visibility or health of the item. |
 | [SetInvulnerable](SetInvulnerable.md) | Sets the device either invulnerable or damageable |
 

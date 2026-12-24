@@ -20,6 +20,6 @@ Pause<public>():void
 using { /Verse.org/Simulation }
 
 Control(Target:playable):void =
-    # 一時停止
+    # Pause
     Target.Pause()
 ```

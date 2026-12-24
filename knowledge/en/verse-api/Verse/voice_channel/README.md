@@ -72,7 +72,7 @@ team_voice_info := class(has_voice_member_info):
 
 TeamName<localizes>:message = "Team"
 
-# チャンネルを作って entity に登録する
+# Create a channel and register it on an entity
 OpenChannel(E:entity, G:agent_group(team_voice_info)):void =
     Channel := voice_channel(team_voice_info){Name := TeamName, Group := G}
     Result := E.AddChatChannel(Channel)

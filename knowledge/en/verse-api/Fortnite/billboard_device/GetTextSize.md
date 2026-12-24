@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# デバイスの *Text* の *Text Size* を `int` で返す。
+# Returns the *Text Size* of the device's *Text* as an `int`.
 gettextsize_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetTextSize()
-        Print("GetTextSize の値: {Value}")
+        Print("GetTextSize value: {Value}")
 ```

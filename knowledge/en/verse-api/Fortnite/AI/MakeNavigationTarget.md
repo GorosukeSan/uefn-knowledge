@@ -32,10 +32,10 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 位置から navigation_target を作る。NPC の移動先として使える。
+# Creates a navigation_target from a position. It can be used as an NPC destination.
 makenavigationtarget_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Target := MakeNavigationTarget(vector3{Forward := 0.0, Left := 0.0, Up := 100.0})
-        Print("移動先を作った")
+        Print("Created a navigation target")
 ```

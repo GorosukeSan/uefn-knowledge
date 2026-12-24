@@ -32,6 +32,6 @@ despawn_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人が倒したことにして動物を消す。
+        # Removes the animals as if whoever pressed it had eliminated them.
         Device.Despawn(Agent)
 ```

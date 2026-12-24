@@ -23,7 +23,7 @@ using { /Fortnite.com/FortPlayerUtilities }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# agent を観戦している人の一覧を返す。
+# Returns the list of those spectating the agent.
 getspectators_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -33,5 +33,5 @@ getspectators_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         Spectators := Agent.GetSpectators()
-        Print("観戦者: {Spectators.Length} 人")
+        Print("Spectators: {Spectators.Length}")
 ```

@@ -24,7 +24,7 @@ ToggleCaptureAllowed<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 占領できる・できないを入れ替える。
+# Toggles whether capturing is allowed.
 togglecaptureallowed_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

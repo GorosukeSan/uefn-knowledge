@@ -212,3 +212,4 @@ score_board_component<public> := class<final_super>(component):
 - [ConcurrencyRules](ConcurrencyRules.md)
 - [AccessSpecifiers](AccessSpecifiers.md)
 - [VersionMigration](VersionMigration.md)
+- [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

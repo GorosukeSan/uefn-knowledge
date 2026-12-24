@@ -23,6 +23,6 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 Who(R:quest_reward, Members:[]quest_membership)<reads>:int =
-    # 実際には付与せず、受け取る対象だけを調べる
+    # Only check what would be received, without actually granting it
     R.Preview(Members).Length
 ```

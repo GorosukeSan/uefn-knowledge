@@ -31,5 +31,5 @@ cycletopreviousvalidindex_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Device.CycleToPreviousValidIndex()
-        Print("MOD 番号 {Device.GetCurrentIndex()}")
+        Print("MOD number {Device.GetCurrentIndex()}")
 ```

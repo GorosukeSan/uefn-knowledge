@@ -25,7 +25,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 getentryvalue_example := class<abstract>(weighted_loot_entry):
-    # 何を出すかを決める。ここでは何も出さない
+    # Decide what to output. Nothing is output here
     GetEntryValue<override>(Context:loot_context)<transacts><decides>:[]entity =
         array{}
 ```

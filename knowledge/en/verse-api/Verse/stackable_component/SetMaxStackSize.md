@@ -24,11 +24,11 @@ SetMaxStackSize<final><native><public>(NewMaxStackSize:?int, ?ClampStackSize:log
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 上限を 3 に下げ、超えている分も丸める
+# Lower the limit to 3 and clamp any excess
 Limit(S:stackable_component)<transacts>:void =
     S.SetMaxStackSize(option{3}, ?ClampStackSize := true)
 
-# 無制限にする（リテラル false だけを渡すと V3509 になるので 2 引数目を付ける）
+# Make it unlimited (passing only the literal false gives V3509, so add the second argument)
 Unlimit(S:stackable_component)<transacts>:void =
     S.SetMaxStackSize(false, ?ClampStackSize := false)
 ```

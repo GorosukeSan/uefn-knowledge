@@ -167,7 +167,7 @@ else if (Error := Result.GetError[]):
     Print("The AI could not answer")
 ```
 - The types allowed in the response struct are **only numbers, `message`, `logic`, enums, `agent`, and structs / arrays of those** (`string` is not allowed). The same applies to the output type of `RegisterAction`.
-- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`) and all Verse in the session stops. It happened when passing `string` to `Prompt` and an ordinary class to `RegisterAction` (v43.12).
+- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`). In v43.12, passing `string` to `Prompt` and an ordinary class to `RegisterAction` stopped all Verse in the session. How much stops differs by error (section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)).
 - `Prompt` is suspends. `spawn` it from the handler and avoid asking twice with an in-progress flag plus `defer`.
 
 ### 6. Summary of limits (v43.00)

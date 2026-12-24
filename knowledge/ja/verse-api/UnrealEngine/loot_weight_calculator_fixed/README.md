@@ -23,12 +23,12 @@ loot_weight_calculator_fixed<public> := class<final>(loot_weight_calculator):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Weight` `@editable` | `Weight<public>:type {_X:float where 0.000000 <= _X, _X <= Inf} = external {}` | The weight returned by `GetWeight`. |
+| `Weight` `@editable` | `Weight<public>:type {_X:float where 0.000000 <= _X, _X <= Inf} = external {}` | `GetWeight` が返す重み。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetWeight](GetWeight.md) | Returns `Weight`, ignoring `Context`. |
+| [GetWeight](GetWeight.md) | 決まった重み（Weight）を返す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

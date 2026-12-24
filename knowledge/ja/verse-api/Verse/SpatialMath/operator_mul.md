@@ -1,7 +1,67 @@
 # SpatialMath.operator'*'
 
-> 要約: Apply a `PreRotation` to `PostRotation` as `v * PreRotation * PostRotation`.
+> 要約: 長さを変える、方向を回す、回転を重ねる、の3つを同じ`*`で書きます。左に書いた方から順に当たります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 何を掛けるか
+| 書き方 | 結果 | よく使う場面 |
+| --- | --- | --- |
+| `V * 2.0`、`2.0 * V` | 長さを変えた`vector3` | 方向 × 距離 |
+| `V * Rotation` | 回した`vector3` | 「相手から見た前」をワールドの方向にする |
+| `A * B`（回転どうし） | Aの後にBを当てる回転 | 今の向きに、さらに回転を足す |
+| `V * Transform` | 大きさ → 回転 → 移動を当てた`vector3` | 相手から見た位置をワールドの位置にする |
+| `V * W` | 成分ごとの積 | 軸ごとに倍率を変える |
+
+`vector3`は必ず左に書きます。`Rotation * V`という形はなく、コンパイルエラーになります。
+
+## 回転の順番
+`A * B`は「Aで回してから、Bで回す」です。行列の計算では右から当てる決まりの物が多いので、ほかのエンジンから移すときは順番に気をつけてください。
+
+今の向きに回転を足すときは、どちらに書くかで回る軸が変わります。
+
+| 書き方 | 回る軸 |
+| --- | --- |
+| `Turn * Current` | その物自身の軸 |
+| `Current * Turn` | ワールドの軸（`GetLocalTransform`の値なら親の軸） |
+
+まっすぐ立っている物を左右に回すだけなら、どちらでも同じです。傾いている物では違いが出ます。
+
+## 使い方
+斜めに傾いたコインを、自分の軸のまわりで回し続けるcomponentです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+tilted_coin_component<public> := class<final_super>(component):
+
+    # 1秒に回る角度
+    @editable
+    DegreesPerSecond:float = 90.0
+
+    OnSimulate<override>()<suspends>:void =
+        var LastTime:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            Step := MakeRotationDegrees(vector3{Up := 1.0}, DegreesPerSecond * (Now - LastTime))
+            set LastTime = Now
+            Current := Entity.GetLocalTransform()
+            NewTransform := transform:
+                Translation := Current.Translation
+                Rotation := Step * Current.Rotation
+                Scale := Current.Scale
+            Entity.SetLocalTransform(NewTransform)
+```
+
+`Current.Rotation * Step`に書き換えると、傾いたまま、まっすぐな棒のまわりを首振りするように回ります。レベルで試すときは、コインを少し傾けて置いてから見比べてください。
+
+## 動きと注意点
+- 掛ける数は`float`です。`V * 2`とは書けません。
+- `transform`どうしの`*`は、v44.10のdigestにはありません。`(V * Inner) * Outer`と順に当てます。
+- 逆の順番で打ち消すときは、`(A * B).Invert()`が`B.Invert() * A.Invert()`と同じになります。
 
 ## 宣言
 ```verse
@@ -27,47 +87,6 @@
 (/Verse.org/SpatialMath:)operator'*'<public>(Left:float, Right:vector3)<computes><predicts>:vector3 = external {}
 ```
 
-- オーバーロード: 6 個
-
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- `<converges>`: 必ず終わる純粋な計算
-- `@available {MinUploadedAtFNVersion := 3600}`（v36.00 以降にアップロードしたプロジェクトで使える）
-- `<computes>`: 純粋な計算
-
-## 仕様
-- vector3 の演算子の一覧:
-| 演算 | 左 | 右 | 結果 | 効果 |
-|---|---|---|---|---|
-| `+` | vector3 | vector3 | 成分ごとの和 | `<computes>` |
-| `-` | vector3 | vector3 | 成分ごとの差 | `<computes>` |
-| `-`（前置） | — | vector3 | 各成分の符号反転 | `<computes>` |
-| `*` | vector3 | vector3 | 成分ごとの積 | `<computes>` |
-| `*` | vector3 | float | 各成分 × 数 | `<computes>` |
-| `*` | float | vector3 | 数 × 各成分 | `<computes>` |
-| `*` | vector3 | rotation | ベクトルを回す | `<reads><converges>` |
-| `*` | vector3 | transform | 拡大 → 回転 → 移動 | `<reads>` |
-| `*` | rotation | rotation | 回転の合成 | `<reads><converges>` |
-| `/` | vector3 | float | 各成分 ÷ 数 | `<computes>` |
-| `/` | vector3 | vector3 | 成分ごとの商 | `<computes>` |
-- `vector3 * rotation` と `rotation * rotation` の回転の向き・合成の順は [rotation](../rotation/README.md) を参照。`MakeRotationDegrees(Up 軸, 90.0)` で Forward が +Left に回る。
-
-## 実機での挙動
-- v44.00: `Up90 と Left90 の合成順、(0,0,1) * transform（移動 Up10・回転 Up90・拡大 2）` → `AB={Forward = 0.000000, Left = 1.000000, Up = -0.000000} BA={Forward = 0.000000, Left = 0.000000, Up = -1.000000} vT={Forward = 0.000000, Left = 2.000000, Up = 10.000000}`
-
-## 注意点
-- 2 つの transform をまとめる `*` は無い。`(V * T1) * T2` と順に当てる。
-- 回転で 0 になるはずの成分が `-0.000000` と表示されることがある（浮動小数の誤差）。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-# Up 軸まわりに 90 度回す（Forward → Left）
-TurnLeft(V:vector3)<reads>:vector3 = V * MakeRotationDegrees(vector3{Up := 1.0}, 90.0)
-
-# ローカル座標の点をワールドへ（拡大 → 回転 → 移動）
-ToWorld(Local:vector3, T:transform)<reads>:vector3 = Local * T
-
-Twice(V:vector3)<computes>:vector3 = V * 2.0          # 2 ではなく 2.0
-```
+## 関連
+- [rotation](../rotation/README.md)
+- [transform](../transform/README.md)

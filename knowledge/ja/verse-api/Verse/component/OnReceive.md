@@ -1,7 +1,53 @@
 # component.OnReceive
 
-> 要約: SendDown / SendUp で届いた scene_event を受け取る。true を返すと消費して、それ以上先へ送られない。
+> 要約: `SendDown`や`SendUp`で送られてきた`scene_event`を受け取ります。いろいろな種類がここへ届くので、型で見分けてから処理します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 全員への知らせ
+power_cut_event<public> := class(scene_event){}
+
+# 空いている 1 台だけが引き受ければよい依頼
+call_elevator_event<public> := class(scene_event):
+    TargetFloor<public>:int = 1
+
+elevator_component<public> := class<final_super>(component):
+    var IsBusy<private>:logic = false
+    MoveRequested<private>:event(int) = event(int){}
+
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if (power_cut_event[SceneEvent]):
+            Print("elevator: stopped by a power cut")
+            false
+        else if (Call := call_elevator_event[SceneEvent], not IsBusy?):
+            set IsBusy = true
+            MoveRequested.Signal(Call.TargetFloor)
+            true
+        else:
+            false
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            TargetFloor := MoveRequested.Await()
+            Print("elevator: going to {TargetFloor}")
+            Sleep(3.0)
+            set IsBusy = false
+```
+
+最初の知らせは全員に向けた物なので`false`、2つ目は「だれか1人が引き受ければよい」依頼なので`true`を返しています。送った側は、戻り値が`true`かどうかで引き受け手がいたかを知れます。
+
+## 動きと注意点
+`true`で止まるのは、次の`entity`へ進むところです。同じ`entity`に付いたほかの部品には、そのあとも届きます（v43.00）。1人だけが動くようにしたいなら、受け手を別々の`entity`に置くか、受けた側で重複を防ぎます。
+
+型を確かめずに`true`を返すと、自分に関係のないイベントまで止めてしまいます。迷ったら`false`です。
+
+`<suspends>`ではないので、この中では待てません。時間のかかる処理は、自分の`event`を`Signal()`して`OnSimulate`側で受けます。
+
+シーンに入っていない`component`には届きません。
 
 ## 宣言
 ```verse
@@ -10,28 +56,6 @@
 OnReceive<native_callable><protected>(SceneEvent:scene_event):logic = external {}
 ```
 
-## 性質（宣言から）
-- ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
-- `<protected>`: 派生クラスの中からだけ呼べる
-- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-- `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
-
-## 実機での挙動
-- v44.00: `受け手 1 つの entity に普通のイベント・消費するイベントを SendDown` → `normal ret=false received=1 | consume ret=true received=2`
-- v44.00: `シーン外の entity に付けた component へ SendDown` → `notInScene ret=false received=0`
-
-## 仕様
-- `true` を返すと、イベントは次の entity（`SendDown` なら子孫、`SendUp` なら祖先）へ進まない。同じ entity の残りの component には届く（v43.00）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-ping := class<castable>(scene_event){}
-c := class<final_super>(component):
-    OnReceive<override>(SceneEvent:scene_event):logic =
-        if (P := ping[SceneEvent]):
-            Print("ping")
-        false   # 消費しない
-```
+## 関連
+- [消費の決まり](../../../uefn/02_SceneGraphDesign/SceneEventConsumption.md)
+- [Entity.SendDown](../entity/SendDown.md)

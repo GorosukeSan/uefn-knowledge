@@ -30,6 +30,6 @@ Sgn<public>(Val:float)<computes><predicts>:float = external {}
 
 ## Example
 ```verse
-# 向きだけを取り出す（-1 / 0 / 1）
+# Extract only the direction (-1 / 0 / 1)
 DirectionOf(Delta:int)<computes>:int = Sgn(Delta)
 ```

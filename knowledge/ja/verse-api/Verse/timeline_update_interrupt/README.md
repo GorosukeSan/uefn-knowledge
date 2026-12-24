@@ -1,6 +1,6 @@
 # timeline_update_interrupt
 
-> 要約: Class that indicates the reason behind why a timeline's update was interrupted.
+> 要約: timeline の更新が中断された理由を示すクラス。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

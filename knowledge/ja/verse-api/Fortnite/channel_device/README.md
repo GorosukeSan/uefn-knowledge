@@ -19,9 +19,9 @@ channel_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ReceivedTransmitEvent` | `ReceivedTransmitEvent<public>:listenable(?agent) = external {}` | Signaled when either `Transmit` is called. |
+| `ReceivedTransmitEvent` | `ReceivedTransmitEvent<public>:listenable(?agent) = external {}` | いずれかの `Transmit` が呼ばれたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Transmit](Transmit.md) | Calls `ReceivedTransmitEvent`, optionally with `Agent` as the instigator. |
+| `Transmit` | `ReceivedTransmitEvent` を呼び出す。`Agent` を instigator として渡せる。 |

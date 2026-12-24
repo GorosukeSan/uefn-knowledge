@@ -21,7 +21,7 @@ Hide<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスをワールドから隠す。
+# Hides this device from the world.
 hide_example := class(creative_device):
     @editable
     Target:explosive_device = explosive_device{}

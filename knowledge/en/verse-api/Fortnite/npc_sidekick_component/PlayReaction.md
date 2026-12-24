@@ -32,5 +32,5 @@ playreaction_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         if (Sidekick := Entity.GetComponent[npc_sidekick_component]):
             if (Sidekick.PlayReaction[sidekick_reaction.Happy]):
-                Print("喜ぶリアクションを要求した")
+                Print("Requested a happy reaction")
 ```

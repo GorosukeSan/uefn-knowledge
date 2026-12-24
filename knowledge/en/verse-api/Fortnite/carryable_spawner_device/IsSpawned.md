@@ -23,14 +23,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# キャリアブルがワールドに存在しなければ失敗する（`<decides>`）。
+# Fails if the carryable does not exist in the world (`<decides>`).
 isspawned_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Target.IsSpawned[]):
-            Print("IsSpawned が成功した")
+            Print("IsSpawned succeeded")
         else:
-            Print("IsSpawned が失敗した")
+            Print("IsSpawned failed")
 ```

@@ -26,8 +26,8 @@ audio_mixer_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [ActivateMix](ActivateMix.md) | Activates the mix set on the audio mixer. |
-| [DeactivateMix](DeactivateMix.md) | Deactivates the mix set on the audio mixer. |
-| [Register](Register.md) | Adds `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
-| [Unregister](Unregister.md) | Removes `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
-| [UnregisterAll](UnregisterAll.md) | Removes all previously registered `agent`s when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers opti |
+| `ActivateMix` | Activates the mix set on the audio mixer. |
+| `DeactivateMix` | Deactivates the mix set on the audio mixer. |
+| `Register` | Adds `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
+| `Unregister` | Removes `Agent` as a target when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |
+| `UnregisterAll` | Removes all previously registered `agent`s when using the *CanBeHeardBy* Registered Players or NonRegisteredPlayers options. |

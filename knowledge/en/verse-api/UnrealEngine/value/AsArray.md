@@ -22,9 +22,9 @@ using { /UnrealEngine.com/JSON }
 using { /Verse.org/Simulation }
 
 Read(V:value)<transacts>:void =
-    # 型が合わなければ失敗する
+    # Fails if the type does not match
     if (Items := V.AsArray[]):
         Print("ok")
     else:
-        Print("型が違う")
+        Print("Wrong type")
 ```

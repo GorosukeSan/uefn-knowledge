@@ -140,7 +140,7 @@ sequence_prop_visibility_device := class(creative_device):
 
 This checks the elapsed time every 0.5 seconds and instructs the Prop Manipulator. It resends every 5 seconds as well as on change, so one missed instruction can be recovered.
 
-It does not read the position with `GetPlaybackTime()`, because a v44.00 session recorded `NaN` from it (the length was also 0 at the time; see [GetPlaybackTime](../../verse-api/Fortnite/cinematic_sequence_device/GetPlaybackTime.md)). Instead it measures from the moment this device calls `Play()`. Start the sequence from this device, and set the sequence device to *Everyone*, no looping, normal speed. It does not suit setups that start playback partway through.
+It does not read the position with `GetPlaybackTime()`, because it returns `NaN` when no sequence is assigned ([GetPlaybackTime](../../verse-api/Fortnite/cinematic_sequence_device/README.md)). Instead it measures from the moment this device calls `Play()`. Start the sequence from this device, and set the sequence device to *Everyone*, no looping, normal speed. It does not suit setups that start playback partway through.
 
 ### 4. Gameplay Event (event channel) keys
 - Key times cannot be read or moved from Python. Read them from the name table of the `.uasset` and the EventChannel time (800 ticks = 1 frame).

@@ -31,6 +31,6 @@ using { /Verse.org/Simulation }
 
 Advance(O:progress_objective)<transacts>:void =
     O.SetRequiredProgress(10.0)
-    # 必要量に届くと完了する
+    # Completes when it reaches the required amount
     O.SetProgress(3.0)
 ```

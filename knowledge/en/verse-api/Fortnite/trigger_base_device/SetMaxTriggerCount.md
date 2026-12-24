@@ -30,5 +30,5 @@ setmaxtriggercount_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Device.SetMaxTriggerCount(3)
-        Print("残り {Device.GetTriggerCountRemaining()} 回")
+        Print("{Device.GetTriggerCountRemaining()} triggers left")
 ```

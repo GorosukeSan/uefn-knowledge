@@ -32,6 +32,6 @@ ai_session<native><public> := class<unique>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ClearHistory](ClearHistory.md) | Removes all the history events from the session. |
-| [Prompt](Prompt.md) | Sends instructions to the model with the session's full context (personality, pinned facts, history). The response is pa |
-| [RegisterAction](RegisterAction.md) | Registers a fire-and-forget side-output the model can emit alongside any response, during prompts and goals. When Requir |
+| [ClearHistory](ClearHistory.md) | AI 会話セッションの履歴を消す。 |
+| [Prompt](Prompt.md) | persona の AI セッションに問いかけ、答えを指定した型で受け取る。失敗は ai_error（timeout / throttled / moderated / character_limit）で返る。 |
+| [RegisterAction](RegisterAction.md) | AI が呼べる動作（名前・説明・出力の型・コールバック）を persona の AI セッションに登録する。返り値の cancelable で登録を外す。 |

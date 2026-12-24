@@ -87,11 +87,11 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(?agent) = external {}` | Triggers when someone enters the activation radius while nobody else is there. Sends the activating `agent`. If the activator is a non-agent then `false` is ret |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(?agent) = external {}` | Triggers when the turret is damaged. Sends the triggering `agent`. If the activator is a non-agent then `false` is returned. |
-| `DestroyedEvent` | `DestroyedEvent<public>:listenable(?agent) = external {}` | Triggers when the turret is destroyed. Sends the triggering `agent`. If the activator is a non-agent then `false` is returned. |
-| `TargetFoundEvent` | `TargetFoundEvent<public>:listenable(agent) = external {}` | Triggers when the turret finds a target. Sends the `agent` that was found. |
-| `TargetLostEvent` | `TargetLostEvent<public>:listenable(agent) = external {}` | Triggers when the turret loses a target. Sends the `agent` that was lost. |
+| `ActivatedEvent` | `ActivatedEvent<public>:listenable(?agent) = external {}` | 作動範囲に誰もいない状態で誰かが入ったときに発火する。作動させた `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
+| `DamagedEvent` | `DamagedEvent<public>:listenable(?agent) = external {}` | タレットがダメージを受けたときに発火する。引き起こした `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
+| `DestroyedEvent` | `DestroyedEvent<public>:listenable(?agent) = external {}` | タレットが破壊されたときに発火する。引き起こした `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
+| `TargetFoundEvent` | `TargetFoundEvent<public>:listenable(agent) = external {}` | タレットがターゲットを見つけたときに発火する。見つけた `agent` を渡す。 |
+| `TargetLostEvent` | `TargetLostEvent<public>:listenable(agent) = external {}` | タレットがターゲットを見失ったときに発火する。見失った `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
@@ -102,17 +102,17 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 | [SetMaxHealth](SetMaxHealth.md) |  |
 | [Heal](Heal.md) |  |
 | [HealedEvent](HealedEvent.md) |  |
-| [Enable](Enable.md) | Enables the turret to rotate, target, and track. |
-| [Disable](Disable.md) | Disables the turret, causing it to close and ignore its activation radius. |
-| [UseDefaultTeam](UseDefaultTeam.md) | Set the turret to the Default Team. * Only usable if `Possible Targets` is not set to `Everyone`. |
-| [UseTeamWildlifeAndCreatures](UseTeamWildlifeAndCreatures.md) | Set the turret to the Wildlife & Creatures team. * Only usable if `Possible Targets` is not set to `Everyone`. |
-| [SetTeam](SetTeam.md) | Set the turret to the same team as the supplied `Agent`. * Only usable if `Possible Targets` is not set to `Everyone`. |
-| [GetTarget](GetTarget.md) | Returns the `agent` currently targeted by the device. |
-| [SetTarget](SetTarget.md) | Set the supplied `Agent` as the turret's target. * The target will only change if `Agent` is within the activation radiu |
-| [ClearTarget](ClearTarget.md) | Clears the turret's current target and returns the turret to searching for targets. * If the current target is still in |
-| [SetDamage](SetDamage.md) | Sets the amount of damage the turret will do per shot to targets to `Damage`. |
-| [SetActivationRange](SetActivationRange.md) | Sets the range in meters at which the turret will activate to `Range`. This is clamped between `2.0` and `100.0` meters. |
-| [SetTargetRange](SetTargetRange.md) | Sets the range in meters at which the turret will target to `Range`. This is clamped between `2.0` and `100.0` meters. S |
+| [Enable](Enable.md) | タレットを動かす（回転・探索・追尾）。 |
+| [Disable](Disable.md) | タレットを止める（閉じて、近づいても動かない）。 |
+| `UseDefaultTeam` | タレットのチームを設定どおりに戻す。 |
+| `UseTeamWildlifeAndCreatures` | タレットを野生動物・クリーチャーのチームにする。 |
+| `SetTeam` | タレットを agent と同じチームにする。 |
+| [GetTarget](GetTarget.md) | 今の標的の agent を返す（いなければ false）。 |
+| [SetTarget](SetTarget.md) | agent を標的にする。 |
+| [ClearTarget](ClearTarget.md) | 標的を外して探し直す。 |
+| `SetDamage` | 1 発のダメージを設定する。 |
+| `SetActivationRange` | 動き出す距離（m、2〜100 に丸める）を設定する。 |
+| `SetTargetRange` | 標的を狙う距離（m）を設定する。 |
 
 ## 実機での挙動
 - v44.00: `置いたままの体力と標的` → `health=2000.000000/2000.000000 target=none`

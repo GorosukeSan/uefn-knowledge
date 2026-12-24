@@ -1,6 +1,6 @@
 # cosmetic.GetDescription
 
-> 要約: Full description, read from the default style's prefab.
+> 要約: 詳しい説明文。デフォルトスタイルの prefab から読み取る。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言

@@ -41,7 +41,7 @@ collision_profile<native><public> := class<concrete>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# camera チャンネル以外すべてを Overlap にするプロファイル
+# Profile that sets everything except the camera channel to Overlap
 OverlapExceptCamera(Channel:collision_channel)<computes>:collision_interaction =
     if (CollisionChannels.camera[Channel]):
         return collision_interaction.Ignore

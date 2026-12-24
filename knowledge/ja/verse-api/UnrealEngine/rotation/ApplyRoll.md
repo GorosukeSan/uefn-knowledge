@@ -15,7 +15,7 @@
 
 ## 仕様
 - 実装: `InitialRotation.Quaternion * FQuat(ForwardVector, -RollClockwiseRadians)`（ローカルの +X まわりに、符号を反転して回す）。
-- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)）。
+- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)）。
 - `Q * D`（ローカル）は今の向きの軸で、`D * Q`（ワールド）はワールドの軸で回す。
 - 実機記録（Roll 45 で Y → (0, 0.707, -0.707)）。
 

@@ -26,12 +26,12 @@ vfx_spawner_device<native><public> := class<concrete><final>(creative_device_bas
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EffectEnabledEvent` | `EffectEnabledEvent<public>:listenable(tuple()) = external {}` | Signaled when the effect is enabled. |
-| `EffectDisabledEvent` | `EffectDisabledEvent<public>:listenable(tuple()) = external {}` | Signaled when the effect is disabled. |
+| `EffectEnabledEvent` | `EffectEnabledEvent<public>:listenable(tuple()) = external {}` | エフェクトが有効化されたときに通知する。 |
+| `EffectDisabledEvent` | `EffectDisabledEvent<public>:listenable(tuple()) = external {}` | エフェクトが無効化されたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Restart](Restart.md) | Restarts the VFX. Triggers the VFX if it's Burst VFX. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Restart` | VFX を再起動する。バースト VFX の場合はトリガーする。 |

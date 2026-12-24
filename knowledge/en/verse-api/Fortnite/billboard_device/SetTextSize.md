@@ -24,7 +24,7 @@ SetTextSize<public>(Size:int):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# デバイスの *Text* の *Text Size* を設定する。範囲 [8, 24] に丸められる。
+# Sets the *Text Size* of the device's *Text*. Clamped to the range [8, 24].
 settextsize_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

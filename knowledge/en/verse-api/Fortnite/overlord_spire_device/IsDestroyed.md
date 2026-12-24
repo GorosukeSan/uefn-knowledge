@@ -30,7 +30,7 @@ isdestroyed_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsDestroyed[]):
-            Print("破壊済み")
+            Print("Destroyed")
         else:
-            Print("破壊されていない")
+            Print("Not destroyed")
 ```

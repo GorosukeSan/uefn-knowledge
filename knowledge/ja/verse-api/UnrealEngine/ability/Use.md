@@ -26,10 +26,10 @@ using { /Verse.org/Simulation }
 dash_context := class(ability_context){}
 dash_effect := class(ability_effect){}
 
-UseDash(Dash:ability(dash_context, dash_effect), User:entity):void =
-    Context := dash_context{Instigator := option{User}}
+UseDash(Dash:ability(dash_context, dash_effect), Owner:entity):void =
+    Context := dash_context{Instigator := option{Owner}}
     # 使えなかったときは false が返る
-    Result := Dash.Use(User, Context)
+    Result := Dash.Use(Owner, Context)
     if (Effect := Result?):
         Print("ability started")
     else:

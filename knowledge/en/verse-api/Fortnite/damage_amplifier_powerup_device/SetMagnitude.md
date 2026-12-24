@@ -26,7 +26,7 @@ SetMagnitude<public>(Magnitude:float):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# パワーアップの *Magnitude* を設定する。
+# Sets the *Magnitude* of the powerup.
 setmagnitude_example := class(creative_device):
     @editable
     Target:damage_amplifier_powerup_device = damage_amplifier_powerup_device{}

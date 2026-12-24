@@ -28,5 +28,5 @@ getspawnlimit_example := class(creative_device):
     Device:wildlife_spawner_device = wildlife_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("同時に出せる数の上限 {Device.GetSpawnLimit()}")
+        Print("Max that can be out at once {Device.GetSpawnLimit()}")
 ```

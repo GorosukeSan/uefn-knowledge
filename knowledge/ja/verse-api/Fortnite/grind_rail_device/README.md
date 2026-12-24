@@ -32,14 +32,14 @@ grind_rail_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `StartedGrindingEvent` | `StartedGrindingEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` starts grinding on this `grind_rail_device`. |
-| `EndedGrindingEvent` | `EndedGrindingEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` starts grinding on this `grind_rail_device`. |
+| `StartedGrindingEvent` | `StartedGrindingEvent<public>:listenable(agent) = external {}` | `agent`がこの`grind_rail_device`でグラインドを始めたときに通知する。 |
+| `EndedGrindingEvent` | `EndedGrindingEvent<public>:listenable(agent) = external {}` | `agent`がこの`grind_rail_device`でグラインドを始めたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device, letting players grind on the rail. |
-| [Disable](Disable.md) | Disables this device, preventing players from grinding on the rail. |
-| [SetRailColor](SetRailColor.md) | Sets the color of the Grind Rail. |
-| [Hide](Hide.md) | Hides the track. Players can still grind on the track if it is enabled. |
-| [Show](Show.md) | Make this track visible. |
+| `Enable` | このデバイスを有効にし、プレイヤーがレールでグラインドできるようにする。 |
+| `Disable` | このデバイスを無効にし、プレイヤーがレールでグラインドできないようにする。 |
+| `SetRailColor` | グラインドレールの色を`color`で設定する。 |
+| `Hide` | トラックを非表示にする。有効な間はプレイヤーはトラック上でグラインドできる。 |
+| `Show` | トラックを表示する。 |

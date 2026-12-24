@@ -1,6 +1,6 @@
 # timeline.AddElement
 
-> 要約: Add an timeline element to this timeline.To be replaced by AddDynamicField<timeline_element_field> once field reflection is available.
+> 要約: この timeline に timeline 要素を追加する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

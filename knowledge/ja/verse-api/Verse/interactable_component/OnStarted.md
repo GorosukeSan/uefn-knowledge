@@ -1,34 +1,39 @@
 # interactable_component.OnStarted
 
-> 要約: Start が CanInteract を通った後に呼ばれる（上書きして独自のインタラクトを作る）。失敗すると Start も失敗する。
+> 要約: `CanInteract`を通ったあと、インタラクトが始まるところで呼ばれます。`override`すると、始まってから成功するまでの流れを自分で作れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+長押しやクールダウンが欲しいだけなら、[basic_interactable_component](../basic_interactable_component/README.md)の設定で足ります。ここを書き換えるのは、「2人が触れたら成功」のように、成功の決め方そのものを変えたいときです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 違う 2 人が触れて初めて成功する
+two_person_interactable_component<public> := class<final_super>(interactable_component):
+    var FirstAgent<private>:?agent = false
+
+    OnStarted<override>(Agent:agent)<transacts><decides>:void =
+        SignalStartEvent(Agent)
+        if (Waiting := FirstAgent?):
+            # 同じ人の 2 回目なら、ここで失敗して始まらなかったことになる
+            Waiting <> Agent
+            set FirstAgent = false
+            SignalSucceedEvent(Agent)
+        else:
+            set FirstAgent = option{Agent}
+```
+
+どのイベントが届くかは、ここで何を送ったかで決まります。`SignalStartEvent`しか呼ばなければ`StartedEvent`だけが届き、成功したことにはなりません。
+
+## 動きと注意点
+`<decides>`なので、途中の行が失敗すると`Start[]`も失敗します。v44.00で失敗する`OnStarted`を試すと、中で変えた変数は元に戻り、イベントは1つも届きませんでした。確かめる条件と書き換えを並べて書いても、中途半端な状態は残りません。
+
+`basic_interactable_component`では、v43.00で`OnStarted`と`StartedEvent`の時点が変わりました。v42までは長押しが終わったとき、v43からは押し始めたときです。買い物や切り替えのように、終わってから行う処理は`SucceededEvent`で受けてください。
 
 ## 宣言
 ```verse
 # Called from Start if CanInteract pass successfully to start the interaction. Overriding this function will allow you to create a custom interaction behaviour.
 OnStarted<native><native_callable><protected>(Agent:agent)<transacts><decides>:void
-```
-
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
-- `<protected>`: 派生クラスの中からだけ呼べる
-
-## 実機での挙動
-- v44.00: `OnStarted を上書きして StartedEvent だけ送る → Start の結果・呼ばれた回数・イベント` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
-- v44.00: `上書きした OnStarted が失敗する → Start の結果・呼び出し回数（巻き戻るか）・イベント` → `start=fail calls=0 started=0 succeeded=0 canceled=0`
-
-## 仕様
-- 失敗すると `Start` も失敗し、`OnStarted` の中で行った変更は巻き戻る（UEFN 実機の記録: `start=fail calls=0 started=0`）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-my_interactable := class<final_super>(interactable_component):
-    OnStarted<override>(Agent:agent)<transacts><decides>:void =
-        SignalStartEvent(Agent)
-        SignalSucceedEvent(Agent)
 ```

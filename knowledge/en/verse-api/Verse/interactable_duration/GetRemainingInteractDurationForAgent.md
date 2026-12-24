@@ -26,7 +26,7 @@ GetRemainingInteractDurationForAgent<final><native><public>(Agent:agent)<decides
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 残りがあるときだけ秒数を返す
+# Return the seconds only when some time remains
 RemainingOr(D:interactable_duration, A:agent, Default:float)<reads>:float =
     if (R := D.GetRemainingInteractDurationForAgent[A]) then R else Default
 ```

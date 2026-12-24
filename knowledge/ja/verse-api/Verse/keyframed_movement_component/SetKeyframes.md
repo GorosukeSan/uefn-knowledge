@@ -1,7 +1,56 @@
 # keyframed_movement_component.SetKeyframes
 
-> 要約: 相対キーフレーム（移動量・時間・イージング）と再生モードを設定する。
+> 要約: 動きの道のりを、区切りの配列で渡します。それぞれの区切りには「前の位置からどれだけ変えるか」と「何秒かけるか」を書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/KeyframedMovement`
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SceneGraph/KeyframedMovement }
+using { /Verse.org/SpatialMath }
+
+# 横へ開いて、少し止まる。これを往復させる
+sliding_door_component<public> := class<final_super>(component):
+    @editable
+    SlideCentimeters:float = 200.0
+
+    OnSimulate<override>()<suspends>:void =
+        if (Mover := Entity.GetComponent[keyframed_movement_component]):
+            Steps := array:
+                MakeStep(vector3{Left := SlideCentimeters}, 1.0)
+                MakeStep(vector3{}, 2.0)
+            Mover.SetKeyframes(Steps, pingpong_keyframed_movement_playback_mode{})
+            Mover.Play()
+
+    MakeStep(Move:vector3, Seconds:float):keyframed_movement_delta =
+        Delta := transform:
+            Translation := Move
+            Scale := vector3{}
+        keyframed_movement_delta:
+            Transform := Delta
+            Duration := Seconds
+            Easing := ease_in_out_cubic_bezier_easing_function{}
+```
+
+ワールドの座標ではなく差で書くので、`entity`をどこに置いても同じコードが使えます。基準になるのは、`SetKeyframes`を呼んだときの位置です。動きの無い区切りを挟むと、その秒数だけ止まります。
+
+くり返し方は2つ目の引数で選びます。
+
+| 渡す物 | 動き |
+| --- | --- |
+| `oneshot_keyframed_movement_playback_mode{}` | 1回だけ動いて止まる |
+| `loop_keyframed_movement_playback_mode{}` | 最後まで行くと、最初から始まる |
+| `pingpong_keyframed_movement_playback_mode{}` | 最後まで行くと、逆向きにたどって戻る |
+
+## 動きと注意点
+**`transform`には`Scale := vector3{}`を必ず書きます。** 大きさも「足す量」として扱われるためです。`transform{Translation := …}`のように`Scale`を省くと、`transform`の既定の1が足されます。v44.00で1回再生すると、1倍だった物が2倍になりました。`Transform`のフィールドごと書かない場合は、足す量は0です。
+
+呼ぶだけでは動き始めません。続けて`Play()`します。動いている途中で呼ぶと、今の動きは止まります。
+
+空の配列を渡しても、前の設定は消えずに残ります（v44.00）。止めたいときは`Stop()`を呼びます。
+
+ループで元の場所に戻る動きを作るなら、差を全部足して0になるようにします。ずれがあると、最初に戻る瞬間に位置が飛びます。
 
 ## 宣言
 ```verse
@@ -9,29 +58,5 @@
 SetKeyframes<native><public>(RelativeKeyframes:[]keyframed_movement_delta, PlaybackMode:keyframed_movement_playback_mode):void
 ```
 
-## 性質（宣言から）
-- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-- v44.00: `SetKeyframes の前後で HasValidAnimation・Duration・IsPlaying` → `beforeSet=invalid afterSet=valid duration=0.500000 playing=false`
-- v44.00: `pingpong で Up+100 / 0.3 秒 → 0.45 秒後の位置` → `pingpong@0.45s up=44.178037 playing=true`
-
-## 仕様
-- `PlaybackMode` が `OneShot` なら `Duration`（`?float`）に区間の合計が入り、`Loop` / `PingPong` なら空になる（UEFN 実機の記録: `duration=0.500000`）。
-- `PingPong` の往復の長さは `SingleDirectionAnimationDuration` の 2 倍（`fmod(t, 2D)`）、`Loop` は 1 倍。UEFN 実機の記録: Up+100 を 0.3 秒の `PingPong` にして 0.45 秒後は帰りの途中の `up=44.178037`。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SceneGraph/KeyframedMovement }
-using { /Verse.org/SpatialMath }
-
-# 上がって下がる往復。呼んだ時点の位置が基準
-Bob(Mover:keyframed_movement_component):void =
-    Mover.SetKeyframes(
-        array{
-            keyframed_movement_delta{Transform := transform{Translation := vector3{Up := 50.0}, Scale := vector3{}}, Duration := 0.5, Easing := ease_in_out_cubic_bezier_easing_function{}},
-            keyframed_movement_delta{Transform := transform{Translation := vector3{Up := -50.0}, Scale := vector3{}}, Duration := 0.5, Easing := ease_in_out_cubic_bezier_easing_function{}}},
-        pingpong_keyframed_movement_playback_mode{})
-    Mover.Play()
-```
+## 関連
+- [往復する足場](../../../uefn/06_Samples/MovingPlatform.md)

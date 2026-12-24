@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 向き続ける相手（entity）を設定する。false で外す。
+# Sets the target (entity) to keep facing. Pass false to clear it.
 settargetlock_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

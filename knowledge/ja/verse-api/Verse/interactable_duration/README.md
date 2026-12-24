@@ -27,14 +27,14 @@ interactable_duration<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `InteractDuration` | `var InteractDuration<public>:float = external {}` | The number of seconds an agent must spend interacting with the object to successfully complete an interaction. 0.0 or less results in an immediate successful in |
-| `MaxSimultaneousInteractors` | `var MaxSimultaneousInteractors<public>:?int = external {}` | The max number of simultaneous interactors. A value of false is unlimited.  This value represents how many agents may have active interactions. If this changes |
+| `InteractDuration` | `var InteractDuration<public>:float = external {}` | interaction を成功させるために、agent がオブジェクトに interaction し続ける必要がある秒数。0.0 以下なら即座に成功する。interaction 中に設定した場合、その値は次の interaction に使われ、残り時間は新しい値から現在の経過時間を引いた値に更新される。引いた結果が 0 以下なら、すぐに完了する。 |
+| `MaxSimultaneousInteractors` | `var MaxSimultaneousInteractors<public>:?int = external {}` | 同時に interaction できる最大人数。false は無制限。この値は、何人の agent が interaction を進行させられるかを表す。現在の進行中の数より小さい値に変えても、進行中の interaction はキャンセルされないが、新しい interaction は始まらない。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetRemainingInteractDurationForAgent](GetRemainingInteractDurationForAgent.md) | Returns an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this comp |
-| [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | Sets an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this compone |
+| [GetRemainingInteractDurationForAgent](GetRemainingInteractDurationForAgent.md) | 長押しインタラクトの残り秒。インタラクト中でなければ失敗。v43.12 の実機では、Verse の `Start[]` が長押しを待たずに成功まで進むため、Start の直後も失敗した。 |
+| [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | 長押しインタラクトの残り秒を設定する。v43.12 の実機では、Verse の `Start[]` がその場で成功まで進むため、長押し中に設定する検証はできていない。 |
 
 ## 実機での挙動
 - v44.00: `interactable_duration{} の既定値` → `default=(duration=0.000000,maxSimul=none)`

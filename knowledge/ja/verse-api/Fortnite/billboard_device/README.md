@@ -35,11 +35,11 @@ billboard_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ShowText](ShowText.md) | Shows the billboard text. |
-| [HideText](HideText.md) | Hides the billboard text. |
-| [UpdateDisplay](UpdateDisplay.md) | Updates the device display to show the current *Text*. |
-| [SetShowBorder](SetShowBorder.md) | Sets the visibility of the device border mesh. This also determines whether the device collision is enabled. |
-| [GetShowBorder](GetShowBorder.md) | Returns `true` if the device border is enabled. |
-| [SetText](SetText.md) | Sets the device *Text*. |
-| [SetTextSize](SetTextSize.md) | Sets the *Text Size* of the device *Text*. Clamped to range [8, 24]. |
-| [GetTextSize](GetTextSize.md) | Returns the *Text Size* of the device *Text*. |
+| [ShowText](ShowText.md) | ビルボードのテキストを表示する。 |
+| [HideText](HideText.md) | ビルボードのテキストを隠す。 |
+| [UpdateDisplay](UpdateDisplay.md) | 現在の *Text* を表示するようデバイスの表示を更新する。 |
+| [SetShowBorder](SetShowBorder.md) | デバイスの枠メッシュの表示を設定する。デバイスの衝突を有効にするかどうかも決まる。 |
+| [GetShowBorder](GetShowBorder.md) | デバイスの枠が有効なら `true` を返す。 |
+| [SetText](SetText.md) | デバイスの *Text* を設定する。 |
+| [SetTextSize](SetTextSize.md) | デバイスの *Text* の *Text Size* を設定する。範囲 [8, 24] に丸められる。 |
+| [GetTextSize](GetTextSize.md) | デバイスの *Text* の *Text Size* を `int` で返す。 |

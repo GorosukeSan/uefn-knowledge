@@ -43,7 +43,7 @@ route<public> := class<final>:
 打ち間違いがなくなり、エディターではドロップダウンで選べるようになります。同じキーのRouteが複数あれば、全部処理します。
 
 ### 3. デバイス参照はタグ検索も使う
-`FindCreativeObjectsWithTag`は`creative_device`の拡張関数なので、`creative_device`を継承したクラスの中で呼びます。componentの`Entity`（`entity`）にはありません。
+`creative_device`を継承したクラスの中では、`FindCreativeObjectsWithTag(タグの型)`と書くだけで呼べます。componentでは`Entity.FindCreativeObjectsWithTag(タグの型)`と、`entity`から呼びます。シーンに入っていない`entity`からでは、何も見つかりません。`spawner_tag{}`のように値を渡す古い形は非推奨です。
 
 ```verse
 using { /Fortnite.com/Devices }
@@ -61,14 +61,14 @@ spawner_finder_device<public> := class(creative_device):
     FindNearestSpawner<public>(Position:vector3)<transacts>:?npc_spawner_device =
         var Best:?npc_spawner_device = false
         var BestDistance:float = SearchRadius
-        for (Obj : FindCreativeObjectsWithTag(spawner_tag{}), Candidate := npc_spawner_device[Obj]):
+        for (Obj : FindCreativeObjectsWithTag(spawner_tag), Candidate := npc_spawner_device[Obj]):
             Gap := Distance(Obj.GetTransform().Translation, Position)
             if (Gap <= BestDistance):
                 set Best = option{Candidate}
                 set BestDistance = Gap
         Best
 ```
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 
 タグの付いたスポナーの中から、指定した位置にいちばん近いものを探す例です。Verseから参照するデバイスは、アウトライナー名に`<接頭辞>_<種別>_`のような共通の接頭辞を付けると、「Verseから使われている」と分かります。
 

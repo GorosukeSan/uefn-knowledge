@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# DivingLateralFriction を設定する（公開フィールド DivingLateralFriction で読める）。
+# Sets DivingLateralFriction (readable through the public field DivingLateralFriction).
 setdivinglateralfriction_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

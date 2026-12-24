@@ -23,12 +23,12 @@ loot_roll_calculator_fixed<public> := class<final>(loot_roll_calculator):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Rolls` `@editable` | `Rolls<public>:type {_X:int where 0 <= _X} = external {}` | The number of selections returned by `GetRollCount`. |
+| `Rolls` `@editable` | `Rolls<public>:type {_X:int where 0 <= _X} = external {}` | `GetRollCount` が返す抽選回数。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetRollCount](GetRollCount.md) | Returns `Rolls`, ignoring `Context`. |
+| [GetRollCount](GetRollCount.md) | 決まった回数（Rolls）を返す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

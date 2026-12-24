@@ -20,7 +20,7 @@ using { /Fortnite.com/Abilities }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# プロジェクタイルの重力を`float`で設定する。
+# Sets the projectile gravity as a `float`.
 setgravity_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

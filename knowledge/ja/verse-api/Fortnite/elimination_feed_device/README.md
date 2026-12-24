@@ -24,6 +24,6 @@ elimination_feed_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Activate](Activate.md) | Activates this device. `Agent` is used as the instigator of the action. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Activate` | このデバイスを作動させる。`Agent` を実行の instigator とするオーバーロードと、引数なしのオーバーロードがある。 |

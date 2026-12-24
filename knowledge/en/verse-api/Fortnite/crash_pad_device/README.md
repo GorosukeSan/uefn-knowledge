@@ -26,5 +26,5 @@ crash_pad_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |

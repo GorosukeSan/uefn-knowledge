@@ -50,16 +50,16 @@ player_marker_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `FirstItemValueChangedEvent` | `FirstItemValueChangedEvent<public>:listenable(agent) = external {}` | Signaled when the first item type monitored on marked agents has changed. Sends the marked `agent`. |
-| `SecondItemValueChangedEvent` | `SecondItemValueChangedEvent<public>:listenable(agent) = external {}` | Signaled when the second item type monitored on marked agents has changed. Sends the marked `agent`. |
-| `FirstItemValueReachedEvent` | `FirstItemValueReachedEvent<public>:listenable(agent) = external {}` | Signaled when a marked `agent` meets the quantity condition for the first monitored item type (e.g. Fewer Than, Equal To, More Than X). Sends the marked `agent` |
-| `SecondItemValueReachedEvent` | `SecondItemValueReachedEvent<public>:listenable(agent) = external {}` | Signaled when a marked `agent` meets the quantity condition for the second monitored item type (e.g. Fewer Than, Equal To, More Than X). Sends the marked `agent |
+| `FirstItemValueChangedEvent` | `FirstItemValueChangedEvent<public>:listenable(agent) = external {}` | マークした agent の、監視している 1 つ目のアイテム種類が変化したときに通知する。マークされた `agent` を送る。 |
+| `SecondItemValueChangedEvent` | `SecondItemValueChangedEvent<public>:listenable(agent) = external {}` | マークした agent の、監視している 2 つ目のアイテム種類が変化したときに通知する。マークされた `agent` を送る。 |
+| `FirstItemValueReachedEvent` | `FirstItemValueReachedEvent<public>:listenable(agent) = external {}` | マークされた `agent` が、監視している 1 つ目のアイテム種類の数量条件（Fewer Than、Equal To、More Than X など）を満たしたときに通知する。マークされた `agent` を送る。 |
+| `SecondItemValueReachedEvent` | `SecondItemValueReachedEvent<public>:listenable(agent) = external {}` | マークされた `agent` が、監視している 2 つ目のアイテム種類の数量条件（Fewer Than、Equal To、More Than X など）を満たしたときに通知する。マークされた `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Attach](Attach.md) | Attaches a marker to `Agent`. |
-| [Detach](Detach.md) | Detaches a marker from `Agent`. |
-| [DetachFromAll](DetachFromAll.md) | Detaches markers from all marked `agent`s. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Attach` | `Agent`にマーカーを取り付ける。 |
+| `Detach` | `Agent`からマーカーを外す。 |
+| `DetachFromAll` | マーカーが付いているすべての`agent`からマーカーを外す。 |

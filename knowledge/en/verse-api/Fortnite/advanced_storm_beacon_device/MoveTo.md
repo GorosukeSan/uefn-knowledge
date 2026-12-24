@@ -30,7 +30,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 
-# ビーコンを今の位置から 3 秒かけて指定の位置へ動かす。
+# Move the beacon from its current position to the target position over 3 seconds.
 moveto_example := class(creative_device):
     @editable
     Beacon:advanced_storm_beacon_device = advanced_storm_beacon_device{}
@@ -38,5 +38,5 @@ moveto_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Start := Beacon.GetTransform()
         Result := Beacon.MoveTo(Start.Translation + vector3{X := 0.0, Y := 0.0, Z := 300.0}, Start.Rotation, 3.0)
-        Print("移動が終わった")
+        Print("Move finished")
 ```

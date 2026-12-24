@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# リロード時間を`float`で設定する。
+# Sets the reload time as a `float`.
 setreloadtime_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

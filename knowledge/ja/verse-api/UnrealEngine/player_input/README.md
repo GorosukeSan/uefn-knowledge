@@ -1,7 +1,24 @@
-# player_input
+# player_input（/UnrealEngine.com/ControlInput）
 
-> 要約: プレイヤーごとの入力管理クラス。旧モジュールのもので、代わりに `/Verse.org/Input` の `player_input` を使う。
+> 要約: 操作を受け取る窓口の、古い方の型です。v44.10では非推奨なので、`/Verse.org/Input`の[player_input](../../Verse/player_input/README.md)を使ってください。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/ControlInput`
+
+## 書き直し方
+`GetPlayerInput[]`、`GetInputEvents()`、`AddInputMapping()`、`RemoveInputMapping()`は、新しい方にも同じ名前であります。まず`using { /UnrealEngine.com/ControlInput }`を`using { /Verse.org/Input }`へ直してください。
+
+変わるのは、イベントの名前です。
+
+| 古い名前 | 新しい名前 |
+| --- | --- |
+| `DetectionBeginEvent` | `BeginDetectEvent` |
+| `DetectionOngoingEvent` | `DetectionOngoingEvent`（同じ） |
+| `ActivationTriggeredEvent` | `TriggerActivationEvent` |
+| `ActivationCanceledEvent` | `CancelActivationEvent` |
+| `DetectionEndEvent` | `EndDetectEvent` |
+
+1回押したら1回だけ動かしたい処理なら、書き直すついでに`BeginDetectEvent`へ替えるのがオススメです（[input_events](../../Verse/input_events/README.md)）。
+
+どちらの型でも、`TraversalMapping`を加えてから外すと、組み込みのジャンプまで効かなくなります（v44.00）。古いコードに`RemoveInputMapping(TraversalMapping)`があれば、消してください。
 
 ## 宣言
 ```verse
@@ -11,15 +28,15 @@
 (/UnrealEngine.com/ControlInput:)player_input<native><public> := class:
 ```
 
-- `@available {MinUploadedAtFNVersion := 3630}`（v36.30 以降にアップロードしたプロジェクトで使える）
-- `@deprecated`: 非推奨
+関数:
 
-## 関数
-| 関数 | digest の説明 |
-| --- | --- |
-| [AddInputMapping](AddInputMapping.md) |  |
-| [RemoveInputMapping](RemoveInputMapping.md) |  |
-| [GetInputEvents](GetInputEvents.md) |  |
+```verse
+AddInputMapping<native><public>(InputMapping:input_mapping):void
 
-## 注意点
-- 非推奨: `/Verse.org/Input` の `player_input` を使う。
+RemoveInputMapping<native><public>(InputMapping:input_mapping):void
+
+GetInputEvents<native><public>(ActionToBind:input_action(t) where t:type):(/UnrealEngine.com/ControlInput:)input_events(t)
+```
+
+## 関連
+- [player_input（/Verse.org/Input）](../../Verse/player_input/README.md)

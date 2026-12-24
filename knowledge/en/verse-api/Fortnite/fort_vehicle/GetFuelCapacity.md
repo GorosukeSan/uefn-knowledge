@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 乗り物の最大燃料容量を返す。燃料を使う場合は1.0からInf、使わない場合は-1.0。
+# Returns the maximum fuel capacity of the vehicle. From 1.0 to Inf if it uses fuel, otherwise -1.0.
 getfuelcapacity_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -37,5 +37,5 @@ getfuelcapacity_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Value := Vehicle.GetFuelCapacity()
-            Print("GetFuelCapacity の値: {Value}")
+            Print("GetFuelCapacity value: {Value}")
 ```

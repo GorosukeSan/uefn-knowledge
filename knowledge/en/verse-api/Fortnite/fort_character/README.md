@@ -1,7 +1,96 @@
 # fort_character
 
-> Summary: Main API implemented by Fortnite characters.
+> Summary: The body a player or NPC is controlling right now. To move it, hold it still, make it invulnerable or detect its elimination, get this from the `agent` first.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
+
+## When to use it
+The person is an `agent` (a `player`), and that person's body is a `fort_character`. Key data that belongs to the person, such as score or belongings, by `agent`, and call `Agent.GetFortCharacter[]` only when you touch the body. `GetAgent[]` goes back from body to person; you need it when a character event should drive a device, since most device functions take an `agent`.
+
+Health and shields ([healthful](../healthful/README.md), [shieldable](../shieldable/README.md)), damage ([damageable](../damageable/README.md)) and body position ([positional](../positional/README.md)) can all be called directly on this value. Run speed and jump height are not here; change them on components of the body's entity, such as [fort_locomotion_component](../fort_locomotion_component/README.md).
+
+## How to use it
+This example moves whoever presses a button to a start position and holds them for 3 seconds before play.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+# Moves whoever presses the button to the start position and holds them for 3 seconds
+arena_entry_device := class(creative_device):
+    @editable
+    JoinButton:button_device = button_device{}
+
+    # A prop that marks the start position (turn its collision off)
+    @editable
+    StartMarker:creative_prop = creative_prop{}
+
+    OnBegin<override>()<suspends>:void =
+        JoinButton.InteractedWithEvent.Subscribe(OnJoin)
+
+    OnJoin(Agent:agent):void =
+        spawn{Enter(Agent)}
+
+    Enter(Agent:agent)<suspends>:void =
+        if:
+            Character := Agent.GetFortCharacter[]
+            Character.IsActive[]
+            Destination := StartMarker.GetGlobalTransform()
+            Character.TeleportTo[Destination.Translation, Destination.Rotation]
+        then:
+            Character.SetVulnerability(false)
+            Character.PutInStasis(stasis_args{AllowTurning := true})
+            Sleep(3.0)
+            Character.ReleaseFromStasis()
+            Character.SetVulnerability(true)
+        else:
+            Print("Could not move to the start position")
+```
+
+`GetFortCharacter[]` also succeeds while the player is eliminated, so pair it with `IsActive[]` whenever time may have passed. Getting the body, checking it and moving it all mean "could not enter" when they fail, so they share one `if`. Nobody who failed to move ends up invulnerable or frozen.
+
+Move first, then hold: `TeleportTo[]` fails right after `PutInStasis`. Neither the hold nor the invulnerability ends by itself, so the two lines that undo them are in the same function.
+
+## Behavior and notes
+### After a respawn
+The `fort_character` is the same object after an elimination and respawn. Event subscriptions continue, and subscribing again makes each notification arrive twice. `GetEntity[]`, however, returns a different entity, so anything attached to the body must be attached again ([GetEntity](GetEntity.md)).
+
+### Checking the current posture
+`IsOnGround[]`, `IsCrouching[]` and the others succeed while the character is in that state. To wait for a landing, repeat `IsOnGround[]` with a `Sleep` in between. An eliminated character may never land, so also check `IsActive[]` or add a timeout.
+
+While falling, both `IsInAir[]` and `IsFalling[]` succeed. In a v44.00 test that dropped a player from 150 m, `IsGliding[]` never succeeded on the way down. To catch a fall from a height, use `IsFalling[]`.
+
+### Catching the moment a posture changes
+Subscribe to `JumpedEvent()`, `CrouchedEvent()` or `SprintedEvent()`. Crouch and sprint fire both when starting and when stopping, so filter by the second value, a `logic`, when you count them.
+
+```verse
+OnCrouched(Character:fort_character, IsCrouching:logic):void =
+    if (IsCrouching?):
+        Print("Crouched")
+```
+
+### Finding the point the player is aiming at
+The view position is the camera, not the head. In third person on v44.00 it was about 2.5 m from the body. To place something 3 m in front of the player, go along the view direction from the body, not from the view position.
+
+```verse
+# Both use /Verse.org/SpatialMath types. Positions are in cm
+Body := Character.GetGlobalTransform().Translation
+View := Character.GetGlobalViewTransform()
+Front := Body + View.Rotation.GetForwardAxis() * 300.0
+```
+
+`GetViewLocation` and `GetViewRotation` return the same view in the older `/UnrealEngine.com/Temporary/SpatialMath` types. `GetGlobalViewTransform` is available from v44.00 ([the two sets of types](../../../uefn/01_VerseLanguage/SpatialMathTypes.md)).
+
+### Reading speed
+`GetLinearVelocity` is in m/s, and `Up` is negative while falling. Dropped from 150 m on v44.00, it read -26 after 1 second and -40 from 3 seconds on. Positions are in cm, so match the units before comparing with a speed computed from positions. The functions that set a velocity have no effect on an island without physics ([SetLinearVelocity](SetLinearVelocity.md)).
+
+### Hiding
+`Hide` only makes the body invisible. To stop damage as well, call `SetVulnerability(false)` separately. If the code that hides may be canceled, put `Show` in a `defer` so the character does not stay hidden.
+
+### Is the player in a vehicle?
+`GetVehicle[]` returns the `fort_vehicle` while riding and fails after getting out, so one call both answers the question and gives you the vehicle.
 
 ## Declaration
 ```verse
@@ -110,48 +199,46 @@ fort_character<native><public> := interface<unique><epic_internal>(positional, h
 ```
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetAgent](GetAgent.md) | Returns the agent associated with this `fort_character`. Use this when interacting with APIs that require an `agent` ref |
-| [EliminatedEvent](EliminatedEvent.md) | Signaled when this `fort_character` is eliminated from the match. |
-| [GetViewRotation](GetViewRotation.md) | Returns the rotation where this `fort_character` is looking or aiming at. |
-| [GetViewLocation](GetViewLocation.md) | Returns the location where this `fort_character` is looking or aiming from. |
-| [GetGlobalViewTransform](GetGlobalViewTransform.md) | Returns the transform this `fort_character` is looking or aiming from, with identity scale. |
-| [JumpedEvent](JumpedEvent.md) | Signaled when this `fort_character` jumps. Returns a listenable with a payload of this `fort_character`. |
-| [CrouchedEvent](CrouchedEvent.md) | Signaled when this `fort_character` changes crouch state. Sends `tuple` payload: - 0: the `fort_character` that changed |
-| [SprintedEvent](SprintedEvent.md) | Signaled when this `fort_character` changes sprint state. Sends `tuple` payload: - 0: the `fort_character` that changed |
-| [IsActive](IsActive.md) | Succeeds if this `fort_character` is in the world and has not been eliminated. Most fort_character actions will silently |
-| [IsDownButNotOut](IsDownButNotOut.md) | Succeeds if this `fort_character` is in the 'Down But Not Out' state. In this state the character is down but can still |
-| [IsCrouching](IsCrouching.md) | Succeeds if this `fort_character` is crouching. |
-| [IsOnGround](IsOnGround.md) | Succeeds if this `fort_character` is standing on the ground. |
-| [IsInAir](IsInAir.md) | Succeeds if this `fort_character` is standing in the air. |
-| [IsInWater](IsInWater.md) | Succeeds if this `fort_character` is inside water volume. |
-| [IsFalling](IsFalling.md) | Succeeds if this `fort_character` is in falling locomotion state. |
-| [IsGliding](IsGliding.md) | Succeeds if this `fort_character` is in gliding locomotion state. |
-| [IsFlying](IsFlying.md) | Succeeds if this `fort_character` is in flying locomotion state. |
-| [PutInStasis](PutInStasis.md) | Puts this `fort_character` into stasis, preventing certain types of movement specified by `Args`. |
-| [ReleaseFromStasis](ReleaseFromStasis.md) | Release this `fort_character` from stasis. |
-| [Show](Show.md) | Sets this `fort_character` visibility to visible. |
-| [Hide](Hide.md) | Sets this `fort_character` visibility to invisible. |
-| [SetVulnerability](SetVulnerability.md) | Control if this `fort_character` can be damaged. |
-| [IsVulnerable](IsVulnerable.md) | Succeeds if this `fort_character` can be damaged. Fails if this `fort_character` cannot be damaged. |
-| [TeleportTo](TeleportTo.md) | Teleports this `fort_character` to the provided `Position` and applies the yaw and pitch of `Rotation`. Will fail if the |
-| [GetEntity](GetEntity.md) | Returns the entity associated with this `fort_character`. Use this when interacting with APIs that require an `entity` r |
-| [GetLinearVelocity](GetLinearVelocity.md) | Returns a ‘fort_character’s linear velocity in meters/second. |
-| [SetLinearVelocity](SetLinearVelocity.md) | Set a ‘fort_character’s linear velocity in meters/second. Will not do anything if physics is disabled. |
-| [ApplyLinearImpulse](ApplyLinearImpulse.md) | Apply a linear impulse to a ‘fort_character’ with units in Newton*seconds. Will not do anything if physics is disabled. |
-| [GetMass](GetMass.md) | Returns a ‘fort_character’s mass in kilograms. |
-| [ApplyForce](ApplyForce.md) | Apply a force to a ‘fort_character’ with units in Newtons. Will not do anything if physics is disabled. |
-| [GetVehicle](GetVehicle.md) (extension) | Returns the `fort_vehicle` for `InCharacter`. Fails if `InCharacter` is not associated with a `fort_vehicle`. |
-| [GetFocusInterface](GetFocusInterface.md) (extension) | Get the focus_interface interface for the specified character. |
-| [GetFortLeashable](GetFortLeashable.md) (extension) | Get the current fort_leashable interface for the specified character. |
-| [GetNavigatable](GetNavigatable.md) (extension) | Get the navigatable interface for the specified character |
-| [GetPlayAnimationController](GetPlayAnimationController.md) (extension) | Get the play_animation_controller for the specified character. |
+| `GetAgent` | Returns the `agent` that owns this body. Fails if there is none. |
+| [GetEntity](GetEntity.md) | Returns the entity of the current body. It changes on respawn. |
+| [IsActive](IsActive.md) | Succeeds if the character is in the world and not eliminated. |
+| [EliminatedEvent](EliminatedEvent.md) | Fires on elimination, and says who did it. |
+| `IsDownButNotOut` | Succeeds while downed, when teammates can still revive. |
+| [TeleportTo](TeleportTo.md) | Moves the character to a position and rotation. Fails if it cannot fit there. |
+| [PutInStasis](PutInStasis.md) | Holds the character still. The argument chooses whether turning, falling and emotes stay allowed. |
+| `ReleaseFromStasis` | Ends stasis. |
+| [SetVulnerability](SetVulnerability.md) | Sets whether the character can be damaged. `false` makes it invulnerable. |
+| `IsVulnerable` | Succeeds if the character can be damaged. |
+| `Show` | Makes a hidden character visible again. |
+| `Hide` | Makes the character invisible. |
+| `GetGlobalViewTransform` | View position and direction, with scale 1. From v44.00. |
+| `GetViewLocation` | View (camera) position, in the older type. |
+| `GetViewRotation` | View direction, in the older type. |
+| `IsOnGround` | Succeeds while standing on the ground. |
+| `IsInAir` | Succeeds while in the air. |
+| `IsFalling` | Succeeds while falling. |
+| `IsGliding` | Succeeds while gliding. |
+| `IsFlying` | Succeeds while flying. |
+| `IsInWater` | Succeeds while inside a water volume. |
+| `IsCrouching` | Succeeds while crouching. |
+| `JumpedEvent` | Fires on a jump. |
+| `CrouchedEvent` | Fires on crouching (`true`) and on standing up (`false`). |
+| `SprintedEvent` | Fires on starting to sprint (`true`) and on stopping (`false`). |
+| `GetLinearVelocity` | Current velocity in m/s. |
+| [SetLinearVelocity](SetLinearVelocity.md) | Replaces the velocity, in m/s. |
+| `ApplyLinearImpulse` | Applies a one-off impulse in N·s. |
+| `ApplyForce` | Applies a force in N. |
+| `GetMass` | Mass in kg. About 91.8 for the player tested (v43.12). |
+| `GetVehicle` (extension) | Returns the vehicle the character is in. Fails if it is not in one. |
+| `GetPlayAnimationController` (extension) | Returns the controller used to play animations. |
+| `GetFocusInterface` (extension) | Deprecated. Use [npc_actions_component](../npc_actions_component/README.md). |
+| `GetNavigatable` (extension) | Deprecated. Use [npc_actions_component](../npc_actions_component/README.md). |
+| `GetFortLeashable` (extension) | Deprecated. Use [guard_actions_component](../guard_actions_component/README.md). |
 
-## Behavior in the editor
-- v43.12: `Kinds of components attached to the character's entity` → `other,transform,other,other,other,other,other`
-- v43.12: `The kinds of components attached to the player (the agent's entity) and to the character's entity` → `player(agent)=other,other,other | character=other,transform,other,other,other,other,other | playerChildren=1`
-<!-- CHK:BEGIN -->
-
-## Notes
-- The entity returned by `GetEntity[]` becomes a different object on each respawn (v44.10). Tags, children and components you added are not carried over. `fort_character` itself stays the same object, and a saved value and a `EliminatedEvent` subscription keep working. So comparing only `fort_character` does not tell you they came back (detect it by a break in `IsActive[]` or a different entity). → PlayerEntity
+## Related
+- [Attaching things to a person (player entity vs. character entity)](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)
+- [Teleporting, turning and stasis](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)
+- [Playing animations (GetPlayAnimationController)](../../../uefn/03_UI_Presentation/CharacterAnimationPlayback.md)
+- [Movement workarounds](../../../uefn/04_Gameplay_Platform/CharacterMovementWorkarounds.md)

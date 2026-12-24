@@ -179,7 +179,7 @@ Forget(Gone:player):void =
 レア度のように出る確率を変えたい場合は、重み付きの抽選（[WeightedLoot](WeightedLoot.md)）を使ってください。
 
 ## 関連
-- [Shuffle](../../verse-api/Verse/Random/Shuffle.md)
-- [GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)
+- [Shuffle](../../verse-api/Verse/Random/README.md)
+- [GetRandomInt](../../verse-api/Verse/Random/README.md)
 - [WeightedLoot](WeightedLoot.md)
 - [VoteSelect](VoteSelect.md)

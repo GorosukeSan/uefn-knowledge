@@ -28,5 +28,5 @@ getteammembers_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Members := Device.GetTeamMembers()
-        Print("チームの人数: {Members.Length}")
+        Print("Team size: {Members.Length}")
 ```

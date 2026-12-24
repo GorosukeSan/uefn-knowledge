@@ -69,5 +69,5 @@ prop_manipulator_device<public> := class<concrete><final>(creative_device_base):
 | [ExhaustResources](ExhaustResources.md) | Empties the resources of all props affected by this device. |
 | [RestockResources](RestockResources.md) | Restocks the resources of all props affected by this device. |
 | [RestoreHealth](RestoreHealth.md) | Restores health of all props affected by this device. |
-| [SetResourceOverridesActive](SetResourceOverridesActive.md) | Sets the *Override Resource* option to *Yes*. |
-| [DisableResourceNodeOverrides](DisableResourceNodeOverrides.md) | Sets the *Override Resource* option to *No*. |
+| `SetResourceOverridesActive` | Sets the *Override Resource* option to *Yes*. |
+| `DisableResourceNodeOverrides` | Sets the *Override Resource* option to *No*. |

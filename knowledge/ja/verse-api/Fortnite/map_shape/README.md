@@ -1,6 +1,6 @@
 # map_shape
 
-> 要約: Shape of the minimap panel.
+> 要約: ミニマップのパネルの形。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

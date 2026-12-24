@@ -89,24 +89,24 @@ fort_base_framing_camera_modifier<native><public> := class<abstract>(camera_modi
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `TargetEntities` | `var TargetEntities<public>:[entity]float = external {}` | Targets to frame, mapping each target entity to the weight it contributes to the framing calculation. |
+| `TargetEntities` | `var TargetEntities<public>:[entity]float = external {}` | 画角に収める対象。各対象の entity を、フレーミング計算に寄与する重みに対応付ける。 |
 | `WeightedTargets` `@editable` | `var WeightedTargets<native><protected>:[]fort_weighted_target_entity = external {}` |  |
-| `ShouldInitializeWithIdealFraming` `@editable` | `ShouldInitializeWithIdealFraming<native><public>:logic = external {}` | Whether to frame the target with the ideal framing immediately on the first frame. |
-| `IdealFramingLocationScreenSpaceLeft` `@editable` | `var IdealFramingLocationScreenSpaceLeft<native><public>:float = external {}` | The ideal horizontal screen-space position of the target. |
-| `IdealFramingLocationScreenSpaceUp` `@editable` | `var IdealFramingLocationScreenSpaceUp<native><public>:float = external {}` | The ideal vertical screen-space position of the target. |
-| `ReframeDampingFactor` `@editable` | `var ReframeDampingFactor<native><public>:float = external {}` | The damping factor for how fast the framing recenters on the target. |
-| `LowReframeDampingFactor` `@editable` | `var LowReframeDampingFactor<native><public>:?float = external {}` | If valid, the recentering damping factor will interpolate between LowReframeDampingFactor and ReframeDampingFactor as the target moves between the ideal target |
-| `ReengageTimeSeconds` `@editable` | `var ReengageTimeSeconds<native><public>:float = external {}` | The time spent ramping up the reframing after exiting the dead zone. If set to zero or a negative value, reframing will immediately restart once the target has |
-| `DisengageTimeSeconds` `@editable` | `var DisengageTimeSeconds<native><public>:float = external {}` | The time spent ramping down the reframing after entering the dead zone. If set to zero or a negative value, reframing will immediately stop once the target has |
-| `TargetMovementAnticipationTimeSeconds` `@editable` | `var TargetMovementAnticipationTimeSeconds<native><public>:float = external {}` | How far ahead to look in time when attempting to anticipate the movement of the target. |
-| `DeadZoneScreenSpaceLeft` `@editable` | `var DeadZoneScreenSpaceLeft<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceRight` `@editable` | `var DeadZoneScreenSpaceRight<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceTop` `@editable` | `var DeadZoneScreenSpaceTop<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceBottom` `@editable` | `var DeadZoneScreenSpaceBottom<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `SoftZoneScreenSpaceLeft` `@editable` | `var SoftZoneScreenSpaceLeft<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceRight` `@editable` | `var SoftZoneScreenSpaceRight<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceTop` `@editable` | `var SoftZoneScreenSpaceTop<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceBottom` `@editable` | `var SoftZoneScreenSpaceBottom<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
+| `ShouldInitializeWithIdealFraming` `@editable` | `ShouldInitializeWithIdealFraming<native><public>:logic = external {}` | 最初のフレームで、すぐに理想のフレーミングで対象を捉えるかどうか。 |
+| `IdealFramingLocationScreenSpaceLeft` `@editable` | `var IdealFramingLocationScreenSpaceLeft<native><public>:float = external {}` | 対象の画面上の理想の水平位置。 |
+| `IdealFramingLocationScreenSpaceUp` `@editable` | `var IdealFramingLocationScreenSpaceUp<native><public>:float = external {}` | 対象の画面上の理想の垂直位置。 |
+| `ReframeDampingFactor` `@editable` | `var ReframeDampingFactor<native><public>:float = external {}` | フレーミングが対象を中央に捉え直す速さを決める減衰係数。 |
+| `LowReframeDampingFactor` `@editable` | `var LowReframeDampingFactor<native><public>:?float = external {}` | 有効な場合、対象が理想の位置から hard-zone の境界へ動くにつれて、捉え直しの減衰係数が LowReframeDampingFactor と ReframeDampingFactor の間で補間される。無効な場合は補間せず、減衰係数は常に ReframeDampingFactor になる。 |
+| `ReengageTimeSeconds` `@editable` | `var ReengageTimeSeconds<native><public>:float = external {}` | dead zone を出た後、再フレーミングを徐々に強めるのにかける時間。0 または負の値の場合、対象が dead zone を出るとすぐに再フレーミングが再開する。それ以外の場合、ReframeDampingFactor は指定した秒数をかけて 0 から目的の値まで補間される。 |
+| `DisengageTimeSeconds` `@editable` | `var DisengageTimeSeconds<native><public>:float = external {}` | dead zone に入った後、再フレーミングを徐々に弱めるのにかける時間。0 または負の値の場合、対象が dead zone に入るとすぐに再フレーミングが止まる。それ以外の場合、ReframeDampingFactor は指定した秒数をかけて 0 に向かって補間される。 |
+| `TargetMovementAnticipationTimeSeconds` `@editable` | `var TargetMovementAnticipationTimeSeconds<native><public>:float = external {}` | 対象の動きを予測するときに、どれだけ先の時間を見るか。 |
+| `DeadZoneScreenSpaceLeft` `@editable` | `var DeadZoneScreenSpaceLeft<native><public>:float = external {}` | dead zone（対象が自由に動ける範囲）の大きさ。大きさは、目的のフレーミング位置の周りの画面の割合で表す。 |
+| `DeadZoneScreenSpaceRight` `@editable` | `var DeadZoneScreenSpaceRight<native><public>:float = external {}` | dead zone（対象が自由に動ける範囲）の大きさ。大きさは、目的のフレーミング位置の周りの画面の割合で表す。 |
+| `DeadZoneScreenSpaceTop` `@editable` | `var DeadZoneScreenSpaceTop<native><public>:float = external {}` | dead zone（対象が自由に動ける範囲）の大きさ。大きさは、目的のフレーミング位置の周りの画面の割合で表す。 |
+| `DeadZoneScreenSpaceBottom` `@editable` | `var DeadZoneScreenSpaceBottom<native><public>:float = external {}` | dead zone（対象が自由に動ける範囲）の大きさ。大きさは、目的のフレーミング位置の周りの画面の割合で表す。 |
+| `SoftZoneScreenSpaceLeft` `@editable` | `var SoftZoneScreenSpaceLeft<native><public>:float = external {}` | soft zone（対象を理想のフレーミング位置に戻すために再フレーミングが働く範囲）の余白。対象が soft zone の外に出ると、強制的にすぐ縁まで戻されるため、この範囲はフレーミングの「hard」または「safe」な範囲も定める。大きさは画面の端からの割合で表す。 |
+| `SoftZoneScreenSpaceRight` `@editable` | `var SoftZoneScreenSpaceRight<native><public>:float = external {}` | soft zone（対象を理想のフレーミング位置に戻すために再フレーミングが働く範囲）の余白。対象が soft zone の外に出ると、強制的にすぐ縁まで戻されるため、この範囲はフレーミングの「hard」または「safe」な範囲も定める。大きさは画面の端からの割合で表す。 |
+| `SoftZoneScreenSpaceTop` `@editable` | `var SoftZoneScreenSpaceTop<native><public>:float = external {}` | soft zone（対象を理想のフレーミング位置に戻すために再フレーミングが働く範囲）の余白。対象が soft zone の外に出ると、強制的にすぐ縁まで戻されるため、この範囲はフレーミングの「hard」または「safe」な範囲も定める。大きさは画面の端からの割合で表す。 |
+| `SoftZoneScreenSpaceBottom` `@editable` | `var SoftZoneScreenSpaceBottom<native><public>:float = external {}` | soft zone（対象を理想のフレーミング位置に戻すために再フレーミングが働く範囲）の余白。対象が soft zone の外に出ると、強制的にすぐ縁まで戻されるため、この範囲はフレーミングの「hard」または「safe」な範囲も定める。大きさは画面の端からの割合で表す。 |
 
 ## 挙動のまとめ
 - 既定値（dolly / panning 共通）: ShouldInitializeWithIdealFraming true・理想の位置 (0.5, 0.5)・ReframeDampingFactor 10・LowReframeDampingFactor 未設定・Reengage / Disengage 1 秒・先読み 0 秒・dead zone 各辺 0.2・soft zone 各辺 0.05・TargetEntities 0 件（v44.00、dolly と panning で同じ）。

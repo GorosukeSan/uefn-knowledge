@@ -1,6 +1,6 @@
 # Verse.Quotient
 
-> 要約: Returns the quotient `X/Y` as defined by Euclidean division, i.e.: * `Quotient[X/Y] = Floor[X/Y]` when `Y > 0` * `Quotient[X/Y] = Ceil[X/Y]` when `Y < 0` * `Quotient[X/Y] * Y + Mod[X,Y] = X` Fails if `Y = 0`.
+> 要約: ユークリッド除法で定義される商 `X/Y` を返す。つまり、`Y > 0` のとき `Quotient[X/Y] = Floor[X/Y]`、`Y < 0` のとき `Quotient[X/Y] = Ceil[X/Y]` で、`Quotient[X/Y] * Y + Mod[X,Y] = X` が成り立つ。`Y = 0` なら失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

@@ -18,7 +18,7 @@ Evaluate<native><public>(Input:float):float
 ```verse
 using { /Verse.org/SceneGraph/KeyframedMovement }
 
-# 3 点だけ評価して配列にする
+# Evaluate just 3 points into an array
 Sample(E:easing_function):[]float =
     array{E.Evaluate(0.0), E.Evaluate(0.5), E.Evaluate(1.0)}
 ```

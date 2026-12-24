@@ -30,6 +30,6 @@ reset_example := class(creative_device):
     Device:player_counter_device = player_counter_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 目標人数を元の値に戻す。数えている人は変わらない。
+        # Resets the target count to its original value. The counted players do not change.
         Device.Reset()
 ```

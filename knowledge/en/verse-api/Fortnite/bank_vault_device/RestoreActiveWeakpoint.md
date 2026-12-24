@@ -22,7 +22,7 @@ RestoreActiveWeakpoint<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 今の弱点の体力を満タンに戻す。
+# Restores the health of the current weak point to full.
 restoreactiveweakpoint_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

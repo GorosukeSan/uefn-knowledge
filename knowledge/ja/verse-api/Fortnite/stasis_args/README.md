@@ -20,6 +20,6 @@ stasis_args<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AllowTurning` | `AllowTurning<native><public>:logic = external {}` | Controls if `fort_character` can still turn while in stasis. |
-| `AllowFalling` | `AllowFalling<native><public>:logic = external {}` | Controls if `fort_character` can still fall while in stasis. |
-| `AllowEmotes` | `AllowEmotes<native><public>:logic = external {}` | Controls if `fort_character` can still perform emotes while in stasis. |
+| `AllowTurning` | `AllowTurning<native><public>:logic = external {}` | stasis 中に `fort_character` が向きを変えられるかどうかを制御する。 |
+| `AllowFalling` | `AllowFalling<native><public>:logic = external {}` | stasis 中に `fort_character` が落下できるかどうかを制御する。 |
+| `AllowEmotes` | `AllowEmotes<native><public>:logic = external {}` | stasis 中に `fort_character` がエモートできるかどうかを制御する。 |

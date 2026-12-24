@@ -21,7 +21,7 @@ FadeOut<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `FadeSpeed` の速度でこのデバイスの視覚効果をフェードアウトする。
+# Fades out the visual effects of this device at the speed of `FadeSpeed`.
 fadeout_example := class(creative_device):
     @editable
     Target:day_sequence_device = day_sequence_device{}

@@ -21,8 +21,8 @@ healable<native><public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Heal](Heal.md) | Heal the `healable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no healing. Use `Heal(:he |
-| [HealedEvent](HealedEvent.md) | Signaled when healing is applied to the `healable` object. |
+| [Heal](Heal.md) | 回復する（最大値まで）。 |
+| [HealedEvent](HealedEvent.md) | `healable`オブジェクトが回復を受けたときに通知される。`healing_result`を送る`listenable`を返す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

@@ -1,7 +1,73 @@
 # timer
 
-> 要約: ReferenceClock を基準に進む秒数計（clock かつ playable）。PlayRate・StartSeconds・EndSeconds を持つ。
+> 要約: 一時停止、倍速、途中への移動ができるタイマーです。数え上げにもカウントダウンにも使えます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使いどころ
+ラウンドの残り時間のように、「止める」「延ばす」「速める」がある時間に向いています。決まった秒数を待つだけなら、`Sleep`の方が短く書けます。
+
+`@experimental`なので、公開する島では使えません（v44.10）。公開する島では、[timer_device](../../Fortnite/timer_device/README.md)か、`GetSimulationElapsedTime()`の差で数えます。日付や時刻に合わせたい場合にも使わず、`GetSecondsSinceEpoch()`から計算します。
+
+## 使い方
+30秒のカウントダウンに、時間の追加を受け付ける例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Verse }
+
+round_countdown_component<public> := class<final_super>(component):
+    # 時計を拾った側が、足す秒数を Signal する
+    ExtraTimeRequested<public>:event(float) = event(float){}
+
+    OnSimulate<override>()<suspends>:void =
+        Countdown := timer:
+            ReferenceClock := SecondsSinceEpochClock
+            StartSeconds := 30.0
+            EndSeconds := 0.0
+        Countdown.Play()
+        race:
+            WaitForEnd(Countdown)
+            AcceptExtraTime(Countdown)
+
+    WaitForEnd(Countdown:timer)<suspends>:void =
+        Reason := Countdown.StopEvent.Await()
+        case (Reason):
+            playable_stop_reason.Finished => Print("time is up")
+            playable_stop_reason.Explicit => Print("stopped early")
+            # 値があとから増える enum なので _ が要る
+            _ => Print("stopped")
+
+    AcceptExtraTime(Countdown:timer)<suspends>:void =
+        loop:
+            ExtraSeconds := ExtraTimeRequested.Await()
+            Countdown.SetSeconds(Countdown.GetSeconds() + ExtraSeconds)
+            Print("{Countdown.GetRemainingSeconds()} seconds left")
+```
+
+`ReferenceClock`には`SecondsSinceEpochClock`を渡します。`StartSeconds`を`EndSeconds`より大きくすると、減っていくタイマーになります。
+
+終わりは`StopEvent`で待ちます。届く値で、時間切れ（`Finished`）と、`Stop()`で止めた場合（`Explicit`）を分けられます。`GetSeconds()`を毎フレーム読んで終点と比べる必要はありません。
+
+途中で知らせたいことがあるなら、残り5秒の警告は[MakeSecondsEvent](MakeSecondsEvent.md)、1秒ごとの表示の更新は[MakeIntervalEvent](MakeIntervalEvent.md)で作ります。
+
+## 動きと注意点
+| 操作 | 起きること（v44.00） |
+| --- | --- |
+| `Pause()` → `Resume()` | 値が止まり、続きから進む |
+| 2回目の`Play()` | 最初からやり直す |
+| `Stop()` | 値が`StartSeconds`に戻り、`StopEvent`に`Explicit`が届く |
+| `Play()`の前の`Stop()`や`Resume()` | 何も起きない。`StopEvent`も届かない |
+| `SetSeconds(秒)` | その値へ飛ぶ。止まっていても動いていても使える |
+
+`Play()`はいつも`StartSeconds`から始めます。途中の時刻から始めたいなら、`Play()`のあとで`SetSeconds`を呼びます。
+
+一時停止中も`IsPlaying`は`true`のままです。止まっているかを見るなら`IsPaused`を使います。
+
+`GetRemainingSeconds()`は終点までの残りを返します（v44.10で追加）。`PlayRate`は計算に入りません。2倍速なら、実際に待つ時間は返った値の半分です。数え上げでもカウントダウンでも同じ式で済むので、残りの表示はこちらが向いています。
+
+`EndSeconds`を書かないと`Inf`になり、いつまでも終わりません。
 
 ## 宣言
 ```verse
@@ -86,29 +152,26 @@ timer<public> := class(clock, playable):
     Stop<override>():void = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `ReferenceClock` `@editable` | `ReferenceClock<public>:clock` | The clock from which to derive this timer's seconds. |
-| `PlayRate` `@editable` | `var PlayRate<public>:float = external {}` | A scaler applied to each delta-time of the reference clock, each time this timer updates. For example, 0.5 plays at half speed. 2.0 plays at double speed. A pos |
-| `StartSeconds` `@editable` | `var StartSeconds<public>:float = external {}` | The initial, or starting time this timer should start at. The timer does not stop when the clock's `GetSeconds` eclipses this value. A negative value is support |
-| `EndSeconds` `@editable` | `var EndSeconds<public>:float = external {}` | When the timer's `GetSeconds()` eclipses this value, the timer stops. A negative value is supported. A timer with a non-finite value (`Inf` or `-Inf`) cannot be |
+| フィールド | 説明 |
+| --- | --- |
+| `ReferenceClock` `@editable` | もとにする時計。`SecondsSinceEpochClock`を渡します。省略できません |
+| `PlayRate` `@editable` | 進む速さの倍率。既定は1.0。負の値では終点から離れていきます |
+| `StartSeconds` `@editable` | 始まりの秒。既定は0.0 |
+| `EndSeconds` `@editable` | 終わりの秒。既定は`Inf` |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetSeconds](SetSeconds.md) | Sets the timer's position. |
-| [MakeSecondsEvent](MakeSecondsEvent.md) | Makes a new event that is signaled when this timer passes `Time`, with `GetSeconds()` exactly `Time` while it is signale |
-| [MakeIntervalEvent](MakeIntervalEvent.md) | Makes a new event that is signaled at a regular `Interval` seconds interval, starting at `BeginTime` and ending at `EndT |
-| [GetSeconds](GetSeconds.md) | Returns the current position of the timer. If the timer is stopped or has never played, the value is `StartSeconds`. |
-| [GetRemainingSeconds](GetRemainingSeconds.md) | Returns the number of seconds remaining before this timer reaches EndSeconds, accounting for play direction but not Play |
-| [Play](Play.md) | Begin updating from the starting state. Subsequent calls to `Play()` will restart. |
-| [Pause](Pause.md) | Pause updating. Calling `Pause()` when `IsPaused = true` does nothing. |
-| [Resume](Resume.md) | Resume updating. Calling `Resume()` when `IsPaused = false` does nothing. |
-| [Stop](Stop.md) | Pause, and reset to the initial state. Passes the `Explicit` reason to the `StopEvent`. Does nothing if `not IsPlaying`. |
+| `SetSeconds` | 指定した秒へ飛びます |
+| [MakeSecondsEvent](MakeSecondsEvent.md) | 決めた時刻を通ったときに知らせるイベントを作ります |
+| [MakeIntervalEvent](MakeIntervalEvent.md) | 一定の間隔で知らせるイベントを作ります |
+| `GetSeconds` | 今の値を返します。止まっていれば`StartSeconds`です |
+| `GetRemainingSeconds` | `EndSeconds`までの残りを返します。越えていると負の値です |
+| `Play` | 最初から動かします |
+| `Pause` | 一時停止します |
+| `Resume` | 一時停止した所から続けます |
+| `Stop` | 止めて、最初の値に戻します |
 
-## 実機での挙動
-- v44.00: `作っただけの timer の状態と既定値` → `seconds=0.000000 playing=false paused=false rate=1.000000 start=0.000000 end=Inf`
+## 関連
+- [timerとplayable](../../../uefn/01_VerseLanguage/TimerAndPlayable.md)

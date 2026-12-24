@@ -62,7 +62,7 @@ down_but_not_out_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Down](Down.md) | Sets the `Agent` to the `down but not out` player state. |
-| [Revive](Revive.md) | Sets the `Agent` to the `healthy` player state if they are in the `down but not out` player state. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Down` | Sets the `Agent` to the `down but not out` player state. |
+| `Revive` | Sets the `Agent` to the `healthy` player state if they are in the `down but not out` player state. |

@@ -29,7 +29,7 @@ MergeInto<native_callable><public>(TargetEntity:entity, ?TargetAmount:?int = ext
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# A を B へ、最大 N 個だけ合流させる
+# Merge at most N from A into B
 MergeSome(A:stackable_component, B:stackable_component, N:int)<transacts>:logic =
     if (A.MergeInto[B.Entity, ?TargetAmount := option{N}]) then true else false
 ```

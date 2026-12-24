@@ -39,9 +39,9 @@ interactable_cooldown<native><public> := class<concrete>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 5 秒のクールダウンが明けたら知らせる
+# Notify when the 5-second cooldown is over
 WatchCooldown(C:basic_interactable_component)<suspends>:void =
     if (Cd := C.Cooldown?):
         Cd.ExpiredEvent.Await()
-        Print("クールダウン明け")
+        Print("Cooldown over")
 ```

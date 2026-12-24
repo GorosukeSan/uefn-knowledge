@@ -44,16 +44,16 @@ wilds_plant_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | Triggers whenever the plant grows. |
-| `ExplodeEvent` | `ExplodeEvent<public>:listenable(?agent) = external {}` | Triggers whenever the plant or launched projectile explodes. * Sends the `agent` that initially launched the projectile or triggered an immediate explosion. * S |
-| `LaunchEvent` | `LaunchEvent<public>:listenable(?agent) = external {}` | Triggers whenever the plant launches a projectile. * Sends the `agent` that triggered this event. * Sends `false` if no `agent` is found. |
+| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | 植物が成長するたびに通知する。 |
+| `ExplodeEvent` | `ExplodeEvent<public>:listenable(?agent) = external {}` | 植物または発射した飛翔体が爆発するたびに通知する。飛翔体を最初に発射した、または即時爆発を起こした `agent` を送る。`agent` が見つからない場合は `false` を送る。 |
+| `LaunchEvent` | `LaunchEvent<public>:listenable(?agent) = external {}` | 植物が飛翔体を発射するたびに通知する。このイベントを引き起こした `agent` を送る。`agent` が見つからない場合は `false` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables the device to allow interaction and let it grow. |
-| [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
-| [Grow](Grow.md) | Grows the plant if the device is enabled. If *Infinite Regrowths* is `false`, this is limited by *Maximum Regrowths*. |
-| [Explode](Explode.md) | Detonates the plant if the device is enabled. |
-| [SetInfiniteRegrowths](SetInfiniteRegrowths.md) | Sets whether the plant can always regrow after launching a projectile or being destroyed. |
-| [SetMaximumRegrowths](SetMaximumRegrowths.md) | Sets how many times the plant can regrow after launching a projectile or being destroyed. * This applies across the devi |
+| `Enable` | デバイスを有効にして、操作と成長ができるようにする。 |
+| `Disable` | デバイスを無効にして、操作と成長ができないようにする。 |
+| `Grow` | デバイスが有効なら、植物を成長させる。 |
+| `Explode` | デバイスが有効なら、植物を爆発させる。 |
+| `SetInfiniteRegrowths` | 植物が、弾を発射した後や破壊された後に常に再成長できるかどうかを設定する。 |
+| [SetMaximumRegrowths](SetMaximumRegrowths.md) | 植物が、弾を発射した後や破壊された後に再成長できる回数を設定する。デバイスの生存期間全体に適用され、`Enable` と `Disable` の影響を受けない。 |

@@ -14,7 +14,7 @@ fort_inventory_weapon_hotbar_component<native><public> := class<final>(fort_inve
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetMaxSlots](SetMaxSlots.md) | Sets the total number of slots. |
+| [SetMaxSlots](SetMaxSlots.md) | 武器ホットバーのスロット総数を設定する。 |
 
 ## 挙動のまとめ
 - `class<final>(fort_inventory_component)`。プレイヤーの持ち物にあるものは player の子孫から `FindDescendantComponents` で探す。

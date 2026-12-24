@@ -21,7 +21,7 @@ Explode<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを爆発させる。
+# Explodes this device.
 explode_example := class(creative_device):
     @editable
     Target:explosive_device = explosive_device{}

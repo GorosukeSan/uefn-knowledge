@@ -31,11 +31,11 @@ sight_detection_event<public> := class(sense_detection_event):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Emitter` | `Emitter<public>:component_handle(sight_emitter_component)` | The `sight_emitter_component` that produced this detection. |
-| `Detector` | `Detector<public>:sight_detector_handle` | The `sight_detector_component` that observed this detection. |
-| `DetectedEntity` | `DetectedEntity<override>:entity_handle` | The entity this perception attributes to. |
-| `DetectionState` | `DetectionState<override>:sense_detection_state` | The detection state at event time. |
-| `SightData` | `SightData<public>:sight_data` | Snapshot of the sight_data at event time. |
+| `Emitter` | `Emitter<public>:component_handle(sight_emitter_component)` | この検知を発生させた `sight_emitter_component`。 |
+| `Detector` | `Detector<public>:sight_detector_handle` | この検知を観測した `sight_detector_component`。 |
+| `DetectedEntity` | `DetectedEntity<override>:entity_handle` | この知覚の対象となる entity。 |
+| `DetectionState` | `DetectionState<override>:sense_detection_state` | イベント発生時点の検知状態。 |
+| `SightData` | `SightData<public>:sight_data` | イベント発生時点の sight_data のスナップショット。 |
 
 ## 仕様
 - 実機: 前方 500 の箱が視野に入ると `S:Active`、真後ろへ動かすと `S:Inactive`。

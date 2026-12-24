@@ -1,7 +1,71 @@
 # SpatialMath.Lerp
 
-> 要約: Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite. Returns `From*(1 - Parameter) + To*Parameter`.
+> 要約: 2つの位置の間を、割合で求める関数。0で始まり、1で終わり、0.5で真ん中の位置が返ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+「2秒かけてここからあそこへ」のように、時間で進む移動の途中の位置を求めるときに使います。速さで進めたい移動や、行き先が動き続ける追いかけには向きません。そちらは方向と速さから1歩ずつ進めます（[vector3](../vector3/README.md)の例）。
+
+`float`どうしの補間は`/Verse.org/Verse`の`Lerp`、回転は[Slerp](Slerp.md)です。
+
+## 使い方
+上の階まで行って戻る昇降台です。割合に`EaseInOut`で丸みを付けて、動き出しと止まり際をゆっくりにしています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+using { /Verse.org/Verse }
+
+two_floor_lift_component<public> := class<final_super>(component):
+
+    # 上の階までの高さ（cm）
+    @editable
+    FloorHeight:float = 400.0
+
+    @editable
+    TravelSeconds:float = 2.0
+
+    @editable
+    WaitSeconds:float = 1.0
+
+    OnSimulate<override>()<suspends>:void =
+        Bottom := Entity.GetLocalTransform().Translation
+        Top := Bottom + vector3{Up := FloorHeight}
+        loop:
+            Travel(Bottom, Top)
+            Sleep(WaitSeconds)
+            Travel(Top, Bottom)
+            Sleep(WaitSeconds)
+
+    Travel(From:vector3, To:vector3)<suspends>:void =
+        StartTime := GetSimulationElapsedTime()
+        Duration := Max(TravelSeconds, 0.1)
+        loop:
+            Ratio := Clamp((GetSimulationElapsedTime() - StartTime) / Duration, 0.0, 1.0)
+            Current := Entity.GetLocalTransform()
+            NewTransform := transform:
+                Translation := Lerp(From, To, EaseInOut(Ratio))
+                Rotation := Current.Rotation
+                Scale := Current.Scale
+            Entity.SetLocalTransform(NewTransform)
+            if (Ratio >= 1.0):
+                break
+            Sleep(0.0)
+
+    # 0と1はそのままで、両端をゆっくりにする
+    EaseInOut(Ratio:float)<computes>:float =
+        Ratio * Ratio * (3.0 - 2.0 * Ratio)
+```
+
+経った時間を毎回数え直しているので、1フレームの長さが変わっても、ほぼ`TravelSeconds`で着きます。「毎回0.02ずつ足す」と書くと、フレームの間隔しだいで速さが変わってしまいます。
+
+## 動きと注意点
+- 割合は0〜1に直されません。1.5なら終わりを通り越した先、-0.5なら始まりより手前の位置になります。時間から作った割合は、最後の1回で1を超えることがあるので、`Clamp`を通します。
+- `Lerp(Current, Goal, 0.1)`を毎フレーム繰り返す書き方は、だんだん遅くなって近づく動きになります。フレームの間隔で速さが変わり、いつまでも行き先と完全には一致しません。
+- 割合が1なら、返る値はちょうど終わりの位置です。
+- キーフレームで決まった動きを繰り返すだけなら、毎フレーム計算しない[keyframed_movement_component](../keyframed_movement_component/README.md)の方が向いています。
 
 ## 宣言
 ```verse
@@ -10,29 +74,7 @@
 (/Verse.org/SpatialMath:)Lerp<public>(From:vector3, To:vector3, Parameter:float)<reads><predicts>:vector3 = external {}
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 仕様
-- `Parameter` の範囲を制限しない。`P < 0` や `P > 1` は線の延長（外挿）。
-- `LerpStable` の形なので `P = 1.0` でちょうど `To`、`P = 0.0` でちょうど `From` になる。
-- 引数が有限であることを前提にしている（digest の説明）。`P = Inf` だと `From*(−Inf) + To*Inf` で、同じ成分どうしでも NaN になる。
-- 効果は `<reads>`。
-- `/Verse.org/SpatialMath` の `Lerp` は vector3 版だけ（v43.12 digest）。回転の補間は [Slerp](Slerp.md)。float 版は `/Verse.org/Verse` の `Lerp`。
-
-## 実機での挙動
-- v44.00: `(0,0,0)→(0,10,0) を 0.3` → `{Forward = 0.000000, Left = 0.000000, Up = 3.000000}`
-
-## 注意点
-- アニメーションで時間比を渡すと、遅れて 1 を超えたときに行き過ぎる。必要なら `Clamp(T, 0.0, 1.0)` してから渡す（例を参照）。
-- `/UnrealEngine.com` 版は [UnrealEngine/SpatialMath/Lerp](../../UnrealEngine/SpatialMath/Lerp.md)。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-using { /Verse.org/Verse }
-
-# 0〜1 の外に出ないように丸めてから補間する
-LerpClamped(From:vector3, To:vector3, T:float)<reads>:vector3 =
-    Lerp(From, To, Clamp(T, 0.0, 1.0))
-```
+## 関連
+- [Slerp](Slerp.md)
+- [learn: イージング](https://learn.gorosuke.net/verse-math/move/easing/)
+- [動く床](../../../uefn/06_Samples/MovingPlatform.md)

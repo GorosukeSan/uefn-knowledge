@@ -26,6 +26,6 @@ hideprops_example := class(creative_device):
     Device:prop_manipulator_device = prop_manipulator_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 影響下のプロップを隠す。
+        # Hides the props under its influence.
         Device.HideProps()
 ```

@@ -8,7 +8,7 @@
 - [progress_objective](progress_objective/README.md) (class, 3 functions)
 - [basic_quest](basic_quest/README.md) (class, 10 functions)
 - [has_quest_rewards](has_quest_rewards/README.md) (interface, 4 functions)
-- [quest_reward_error](quest_reward_error/README.md) (class)
+- `quest_reward_error` (class)
 - [quest_reward_grant_event_data](quest_reward_grant_event_data/README.md) (struct)
 - [quest_reward](quest_reward/README.md) (class, 5 functions)
 - [quest_category](quest_category/README.md) (class)
@@ -23,32 +23,32 @@
 - [persona_component](persona_component/README.md) (class, 5 functions)
 - [voice_model](voice_model/README.md) (class)
 - [brite_bomber_voice](brite_bomber_voice/README.md) (class)
-- [elmira_voice](elmira_voice/README.md) (class)
-- [helsie_midnight_voice](helsie_midnight_voice/README.md) (class)
+- `elmira_voice` (class)
+- `helsie_midnight_voice` (class)
 - [mancake_voice](mancake_voice/README.md) (class)
-- [munitions_master_voice](munitions_master_voice/README.md) (class)
+- `munitions_master_voice` (class)
 - [peely_voice](peely_voice/README.md) (class)
-- [terns_voice](terns_voice/README.md) (class)
-- [lexa_hexbringer_voice](lexa_hexbringer_voice/README.md) (class)
-- [battle_gamer_mae_voice](battle_gamer_mae_voice/README.md) (class)
-- [halley_voice](halley_voice/README.md) (class)
-- [aura_voice](aura_voice/README.md) (class)
-- [brute_gunner_voice](brute_gunner_voice/README.md) (class)
-- [field_commander_voice](field_commander_voice/README.md) (class)
+- `terns_voice` (class)
+- `lexa_hexbringer_voice` (class)
+- `battle_gamer_mae_voice` (class)
+- `halley_voice` (class)
+- `aura_voice` (class)
+- `brute_gunner_voice` (class)
+- `field_commander_voice` (class)
 - [ziggy_voice](ziggy_voice/README.md) (class)
 - [haylee_skye_voice](haylee_skye_voice/README.md) (class)
-- [orin_voice](orin_voice/README.md) (class)
-- [moxie_voice](moxie_voice/README.md) (class)
+- `orin_voice` (class)
+- `moxie_voice` (class)
 - [kor_voice](kor_voice/README.md) (class)
-- [clover_swift_voice](clover_swift_voice/README.md) (class)
-- [chase_voice](chase_voice/README.md) (class)
+- `clover_swift_voice` (class)
+- `chase_voice` (class)
 - [fishstick_voice](fishstick_voice/README.md) (class)
-- [guild_voice](guild_voice/README.md) (class)
-- [sunspot_voice](sunspot_voice/README.md) (class)
+- `guild_voice` (class)
+- `sunspot_voice` (class)
 - [the_imagined_voice](the_imagined_voice/README.md) (class)
 - [red_ruin_joni_voice](red_ruin_joni_voice/README.md) (class)
-- [nezumi_voice](nezumi_voice/README.md) (class)
-- [magnus_voice](magnus_voice/README.md) (class)
+- `nezumi_voice` (class)
+- `magnus_voice` (class)
 - [ai_description_attribute](ai_description_attribute/README.md) (class)
 
 ### `/UnrealEngine.com/Marketplace`
@@ -59,8 +59,10 @@
 - [bundle_offer](bundle_offer/README.md) (class)
 - [entitlement_change](entitlement_change/README.md) (class, 1 function)
 - [offer_interactable_component](offer_interactable_component/README.md) (class, 4 functions)
+- [price_vbucks](price_vbucks/README.md) (class)
 
 ### `/UnrealEngine.com/Itemization`
+- [Item operation errors](Itemization/ItemErrors.md) (4 classes: `add_item_error`, `remove_item_error`, `equip_item_error`, `unequip_item_error`)
 - [add_item_result](add_item_result/README.md) (class)
 - [remove_item_result](remove_item_result/README.md) (class)
 - [equip_item_result](equip_item_result/README.md) (class)
@@ -79,7 +81,7 @@
 
 ### `/UnrealEngine.com/WebAPI`
 - [Module level](WebAPI/README.md) (1 function, 0 values)
-- [client_id](client_id/README.md) (class)
+- `client_id` (class)
 - [client](client/README.md) (class, 1 function)
 - [body_response](body_response/README.md) (class, 1 function)
 
@@ -137,7 +139,7 @@
 - [cosmetic_style](cosmetic_style/README.md) (class)
 - [cosmetic](cosmetic/README.md) (class, 4 functions)
 - [cosmetic_loadout_component](cosmetic_loadout_component/README.md) (class, 2 functions)
-- [cosmetic_component](cosmetic_component/README.md) (class)
+- `cosmetic_component` (class)
 - [cosmetic_prefab](cosmetic_prefab/README.md) (class)
 
 ### `/UnrealEngine.com/Characters/Cosmetics/Outfits`
@@ -147,7 +149,7 @@
 - [ability_context](ability_context/README.md) (class)
 - [ability_effect](ability_effect/README.md) (class)
 - [ability](ability/README.md) (class, 5 functions)
-- [cancel_reason](cancel_reason/README.md) (class)
+- `cancel_reason` (class)
 - [ability_effect_component](ability_effect_component/README.md) (class, 5 functions)
 
 ### `/UnrealEngine.com/Temporary`
@@ -196,10 +198,10 @@
 
 ### `/UnrealEngine.com/Temporary/Diagnostics`
 - [debug_draw_duration_policy](debug_draw_duration_policy/README.md) (enum)
-- [debug_draw_channel](debug_draw_channel/README.md) (class)
+- `debug_draw_channel` (class)
 - [debug_draw](debug_draw/README.md) (class, 13 functions)
 - [log_level](log_level/README.md) (enum)
-- [log_channel](log_channel/README.md) (class)
+- `log_channel` (class)
 - [log](log/README.md) (class, 2 functions)
 
 ### `/UnrealEngine.com/Assets`

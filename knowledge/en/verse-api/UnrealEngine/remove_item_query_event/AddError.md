@@ -25,7 +25,7 @@ full_error := class(remove_item_error){}
 adderror_example := class<final_super>(component):
     Reject:full_error = full_error{}
 
-    # 照会イベントを受けて、エラーを足して拒否する
+    # Receive the query event, add an error and reject
     OnReceive<override>(SceneEvent:scene_event):logic =
         if (Query := remove_item_query_event[SceneEvent]):
             Query.AddError(Reject)

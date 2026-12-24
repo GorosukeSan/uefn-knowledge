@@ -24,3 +24,6 @@ using { /Verse.org/SpatialMath }
 IsCamera(Channel:collision_channel):logic =
     if (CollisionChannels.camera[Channel]) then true else false
 ```
+
+## 関連
+- [CollisionChannels](../CollisionChannels/README.md)

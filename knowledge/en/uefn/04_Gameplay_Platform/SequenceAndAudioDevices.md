@@ -18,7 +18,7 @@
 
 ### 2. A sequence for several people: a "pool" or "team playback"
 - For an Instigator Only sequence, line up as many devices as the maximum headcount as a pool and assign one per person.
-- For a song played to a group, use Instigator's Team playback and move the participants into a dedicated team (→ [TeamsAsIsolationZones](TeamsAsIsolationZones.md)). Call `Play(Agent)` starting from one participant, and on every entry or exit do "Stop, then Play starting from one participant, then sync with `SetPlaybackTime` to the `GetPlaybackTime` of the presentation-side sequence".
+- For a song played to a group, use Instigator's Team playback and move the participants into a dedicated team (→ [TeamsAsIsolationZones](TeamsAsIsolationZones.md)). Call `Play(Agent)` starting from one participant, and on every entry or exit do "Stop, then Play starting from one participant, then sync with `SetPlaybackTime` to the `GetPlaybackTime` of the presentation-side sequence". `GetPlaybackTime` can return `NaN`, so check the value before passing it on (item 2 of [CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)).
 
 ### 3. Tell your own Stop from an external Stop with a time window
 - Put your own stopping in one function, record the Stop time (`GetSimulationElapsedTime()`), and ignore a `StoppedEvent` that arrives within 0.5 seconds as self-caused.
@@ -71,6 +71,7 @@ Use this when you only play it and wait for the end (no need to tell your own st
 
 ```verse
 using { /Fortnite.com/Devices }
+using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
@@ -79,8 +80,22 @@ sequence_wait_component<public> := class<final_super>(component):
     @editable
     var Sequence<public>:?cinematic_sequence_device = false
 
-    # Who calls it: OnSimulate plays it and waits here until it ends
+    var RoundSubscription:?cancelable = false
+
+    # Who calls it: OnSimulate subscribes to the round manager. Devices are not ready right as the game starts
     OnSimulate<override>()<suspends>:void =
+        if (Manager := Entity.GetFortRoundManager[]):
+            Subscription := Manager.SubscribeRoundStarted(PlayAndWait)
+            set RoundSubscription = option{Subscription}
+
+    OnEndSimulation<override>():void =
+        if (Subscription := RoundSubscription?):
+            Subscription.Cancel()
+        set RoundSubscription = false
+        (super:)OnEndSimulation()
+
+    # Round start: play it and wait here until it ends
+    PlayAndWait()<suspends>:void =
         if (Device := Sequence?):
             # Play() with no target works only when the sequence device's Visibility is Everyone
             Device.Play()
@@ -102,7 +117,7 @@ sequence_wait_component<public> := class<final_super>(component):
 - Copying the look with `player_reference_device.Register(P)`, hiding the original with `Hide()` and making it follow with `MoveTo(pos, rot, 0.1)` gives a "double" effect (correct Z while crouching).
 
 ### 6. Get the sequence length with `GetSequenceLength()`
-- `cinematic_sequence_device.GetSequenceLength()` returns the sequence length in seconds. The value is the same before and during playback (3.5 for a 3.5-second sequence).
+- `cinematic_sequence_device.GetSequenceLength()` returns the sequence length in seconds. The value is the same before and during playback (3.5 for a 3.5-second sequence). A device with no sequence assigned returns 0 (v44.00), so if the wait ends immediately, check the assignment.
 - To wait for the end of a presentation, you do not need to hold the length in an `@editable` or a constant. Even when no `StoppedEvent` arrives with loop playback, you can delimit with `Sleep(Sequence.GetSequenceLength())`.
 
 ### 7. Pitfalls in team playback and the order of leaving

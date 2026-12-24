@@ -1,7 +1,35 @@
 # hearing_detector_handle.GetCurrentHearingData
 
-> Summary: Returns the current hearing_data for the given emitter as heard by this detector. Fails if the detector is not currently detecting the given emitter.
+> Summary: Returns the current `hearing_data` of an emitter that is being heard. Fails when no detection is ongoing.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
+
+## When to use it
+It suits cases such as raising an NPC's alertness little by little as the loudness changes. If the start and end are all you need, the event's `DetectionState` is enough.
+
+## How to use it
+Call it on the event's `Detector` and pass the same event's `Emitter`. Both can stay as handles.
+
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/Simulation }
+
+# Shows the loudness every 0.5 seconds while it is heard
+WatchLoudness(Event:hearing_detection_event)<suspends>:void =
+    loop:
+        if (Data := Event.Detector.GetCurrentHearingData[Event.Emitter]):
+            Print("loudness: {Data.Loudness}")
+        else:
+            break
+        Sleep(0.5)
+```
+(type-checked, v44.10)
+
+It fails when the detection ends, which doubles as the exit of the loop.
+
+## Behavior and notes
+In a v44.00 run with an emitter inside the detection box, no notification arrived, so there was no chance to call this function. Make sure notifications arrive before relying on it.
+
+Up to v43.12 the detector component had a function of the same name. That one was removed in v44.00.
 
 ## Declaration
 ```verse
@@ -10,26 +38,7 @@
 GetCurrentHearingData<public>(Emitter:component_handle(hearing_emitter_component))<transacts><decides>:hearing_data = external {}
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-- v44.00: `Emitter inside the detection box / after setting PassiveEmissionEnabled to false` → `inside=noevent passiveOff=noevent`
-
-## Specification
-- In the editor (v44.00): even for an emitter inside the detection box, `noevent` after `PassiveEmissionEnabled` is set to false too (no event arrived, so it could not be called).
-
-## Example
-```verse
-using { /Verse.org/Perception }
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-OnHeard(Event:hearing_detection_event):void =
-    # 検知イベントの detector と emitter から、いま聞こえている値を引き直す
-    if (Data := Event.Detector.GetCurrentHearingData[Event.Emitter]):
-        Print("loudness: {Data.Loudness}")
-    else:
-        Print("もう聞こえていない")
-```
+## Related
+- [hearing_detection_event](../hearing_detection_event/README.md)
+- [hearing_data](../hearing_data/README.md)
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

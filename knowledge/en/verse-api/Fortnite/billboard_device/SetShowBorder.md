@@ -21,7 +21,7 @@ SetShowBorder<public>(Show:logic):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# デバイスの枠メッシュの表示を設定する。デバイスの衝突を有効にするかどうかも決まる。
+# Sets the visibility of the device border mesh. This also determines whether the device collision is enabled.
 setshowborder_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

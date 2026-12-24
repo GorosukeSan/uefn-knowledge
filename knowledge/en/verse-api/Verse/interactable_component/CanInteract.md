@@ -1,7 +1,39 @@
 # interactable_component.CanInteract
 
-> Summary: Returns whether the specified agent can interact.
+> Summary: Succeeds if the person can interact right now. Override it in a derived class to add conditions such as "only with the key" or "once per person".
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Use it in place of interactable_component. Each person can claim once
+gift_interactable_component<public> := class<final_super>(interactable_component):
+    var ClaimedBy<private>:[agent]logic = map{}
+
+    CanInteract<override>(Agent:agent)<decides><reads>:void =
+        # Pass the parent's check first (disabled and so on)
+        (super:)CanInteract[Agent]
+        not ClaimedBy[Agent]
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            Agent := SucceededEvent.Await()
+            if (set ClaimedBy[Agent] = true):
+                Print("gift claimed")
+```
+
+The body of a `<decides>` function succeeds only if every line succeeds, so you can add conditions line by line without wrapping them in `if`.
+
+Do not leave out `(super:)CanInteract[Agent]`. The parent is what checks whether the component is disabled or on cooldown. Without it, something you disabled can still be used.
+
+## Behavior and notes
+If you refuse here, the interaction never starts. If you check the condition only after `SucceededEvent`, it looks as though the interaction worked but nothing happened. It is friendlier to refuse before it starts.
+
+On [basic_interactable_component](../basic_interactable_component/README.md) it also fails during the shared cooldown and during that person's own cooldown (v44.00).
+
+It is `<reads>`, so you cannot change variables here. Record that someone has used it where you receive `SucceededEvent`, as in the sample.
 
 ## Declaration
 ```verse
@@ -9,31 +41,5 @@
 CanInteract<native><native_callable><public>(Agent:agent)<decides><reads>:void
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-- Called from native code (many of these are meant to be overridden, for example event receivers)
-
-## Behavior in the editor
-- v44.00: `CanInteract on a player (enabled / after Disable)` → `enabled=ok disabled=fail`
-
-## Specification
-- Fails after `Disable` and returns to success with `Enable` (UEFN editor record).
-- In `basic_interactable_component`, it also fails during the global cooldown and the personal cooldown (both are UEFN editor records; setting `SetRemainingDurationForAgent` back to 0 returns to success).
-- `fort_item_pickup_interactable_component` overrides `CanInteract` natively, and it fails on a held item that is in the inventory (UEFN editor record).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# その agent がインタラクトできる component だけ
-Usable(Cs:[]interactable_component, A:agent)<reads>:[]interactable_component =
-    for (C : Cs, C.CanInteract[A]):
-        C
-
-my_interactable := class<final_super>(interactable_component):
-    # 親の判定（有効かどうか）に、自前の条件を足す
-    CanInteract<override>(Agent:agent)<decides><reads>:void =
-        (super:)CanInteract[Agent]
-```
+## Related
+- [A door only the key holder can open](../../../uefn/06_Samples/KeyAndDoor.md)

@@ -24,7 +24,7 @@ DismissAllHiredGuards<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 雇われているガードをすべて解雇する。
+# Dismisses all hired guards.
 dismissallhiredguards_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

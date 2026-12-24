@@ -1,7 +1,40 @@
 # entity.FindDescendantEntitiesWithTag
 
-> 要約: 自分を含む子孫から、指定した tag の型を持つ entity を列挙する（順序は不定）。
+> 要約: 自分と子孫の中から、指定したtagの付いた`entity`を集めます。`@editable`で1つずつ参照をつながなくても、印を付けた物をまとめて扱えます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/Simulation/Tags }
+using { /Verse.org/SceneGraph }
+
+trap_tag<public> := class(tag){}
+# trap_tag でも見つかる
+spike_trap_tag<public> := class(trap_tag){}
+
+# 罠をまとめる親に付ける。ラウンドの終わりに ClearTraps を呼ぶ
+trap_group_component<public> := class<final_super>(component):
+    # 戻り値は片付けた数
+    ClearTraps<public>():int =
+        # 自分にも tag が付いていたら、自分は残す
+        Traps := for (Trap : Entity.FindDescendantEntitiesWithTag(trap_tag), Trap <> Entity):
+            Trap
+        for (Trap : Traps):
+            Trap.RemoveFromParent()
+        Traps.Length
+```
+
+本体で親子関係を変えるときは、サンプルのように先に配列へ受けます。そうすれば、探している途中で木の形が変わりません。
+
+## 動きと注意点
+探し始めた`entity`自身も、tagが付いていれば結果に入ります。例外はシミュレーションの根から探したときで、digestには根そのものは入らないと書かれています。
+
+派生したtagも見つかります。`trap_tag`から`spike_trap_tag`を派生させれば、「罠を全部」も「トゲだけ」も同じ関数で探せます。途中の`entity`にtagが無くても、その下まで探します。
+
+作ってtagを付けただけの`entity`は出てきません。`AddEntities`でシーンに入れた時点から見つかるようになります。`player`に付けたtagも、根からの検索では見つかりません（v44.10）。
+
+順番は決まっていないので、近い順や番号順に使うなら、集めてから並べ替えます。
 
 ## 宣言
 ```verse
@@ -9,28 +42,4 @@
 # When querying from the simulation entity, the simulation entity itself is not included in the results.
 # The order of the returned entities is unspecified and subject to change.
 (InEntity:entity).FindDescendantEntitiesWithTag<native><public>(tag_type:castable_subtype(tag))<transacts>:generator(entity)
-```
-
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- 拡張関数: `entity` の値に対して `X.FindDescendantEntitiesWithTag(...)` と呼ぶ
-
-## 実機での挙動
-- v44.00: `自分・子・孫に tag a、もう 1 つの子には無し → 件数` → `3`
-- v44.00: `tag を付けたのが孫と別の枝の子だけ（間の子は無し）の木で、件数を ContainsTag の再帰で数えた件数と比べる` → `find=2 manual=2` — 2方向目: 自分・子・孫に tag a → 3
-
-## 仕様
-- 総当たりの経路では、最初に `InEntity` 自身を判定する。自分が型に合えば結果に入る（UEFN 実機の記録: 自分・子・孫に付けて 3 件）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation/Tags }
-
-zone_tag := class(tag){}
-
-# 子孫のうち zone_tag を付けた entity
-Zones(E:entity):[]entity =
-    for (X : E.FindDescendantEntitiesWithTag(zone_tag)):
-        X
 ```

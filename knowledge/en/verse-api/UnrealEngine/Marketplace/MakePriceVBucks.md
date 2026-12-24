@@ -22,3 +22,6 @@ using { /Verse.org/Simulation }
 Price():price_vbucks =
     MakePriceVBucks(500.0)
 ```
+
+## Related
+- [price_vbucks](../price_vbucks/README.md)

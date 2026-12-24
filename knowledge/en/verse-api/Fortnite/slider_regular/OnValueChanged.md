@@ -31,5 +31,5 @@ onvaluechanged_example := class(creative_device):
         Slider.OnValueChanged().Subscribe(OnChanged)
 
     OnChanged(Message:widget_message):void =
-        Print("スライダーの値が変わった")
+        Print("The slider value changed")
 ```

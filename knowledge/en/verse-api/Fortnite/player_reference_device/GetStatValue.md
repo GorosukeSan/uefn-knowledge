@@ -28,5 +28,5 @@ getstatvalue_example := class(creative_device):
     Device:player_reference_device = player_reference_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("追跡中のスタット値 {Device.GetStatValue()}")
+        Print("Tracked stat value {Device.GetStatValue()}")
 ```

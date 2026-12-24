@@ -14,4 +14,4 @@ invalidatable<native><public> := interface(disposable):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsValid](IsValid.md) | Succeeds if this object is still valid. |
+| [IsValid](IsValid.md) | まだ有効なら成功する（Dispose などで消えた後は失敗）。 |

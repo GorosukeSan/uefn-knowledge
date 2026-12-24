@@ -25,5 +25,5 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 gettransform_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Transform := GetTransform()
-        Print("位置 X={Transform.Translation.X}")
+        Print("Position X={Transform.Translation.X}")
 ```

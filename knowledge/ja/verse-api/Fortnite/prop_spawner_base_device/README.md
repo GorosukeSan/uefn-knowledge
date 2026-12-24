@@ -23,10 +23,10 @@ prop_spawner_base_device<public> := class<abstract><epic_internal>(creative_devi
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [SpawnObject](SpawnObject.md) | Spawns the prop associated with this device. |
-| [DestroyAllSpawnedObjects](DestroyAllSpawnedObjects.md) | Destroys all props spawned from this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `SpawnObject` | このデバイスに関連付けられたプロップをスポーンする。 |
+| `DestroyAllSpawnedObjects` | このデバイスからスポーンしたすべてのプロップを破棄する。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

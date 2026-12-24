@@ -27,5 +27,5 @@ getspawncount_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("箱を出した回数 {Device.GetSpawnCount()}")
+        Print("Times a box has spawned {Device.GetSpawnCount()}")
 ```

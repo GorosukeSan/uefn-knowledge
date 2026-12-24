@@ -1,6 +1,6 @@
 # Map.AddMapLayer
 
-> 要約: Adds a `map_layer` to the simulation entity. Registered layers are dropped when the round ends, add them again for the next round. Returns an error if the layer is already registered or the entity is not in a world.
+> 要約: simulation entityに`map_layer`を追加する。登録したレイヤーはラウンド終了時に破棄されるので、次のラウンドでは追加し直す。レイヤーがすでに登録されているか、entityがワールドにない場合はエラーを返す。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

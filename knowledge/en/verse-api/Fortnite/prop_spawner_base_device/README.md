@@ -23,10 +23,10 @@ prop_spawner_base_device<public> := class<abstract><epic_internal>(creative_devi
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [SpawnObject](SpawnObject.md) | Spawns the prop associated with this device. |
-| [DestroyAllSpawnedObjects](DestroyAllSpawnedObjects.md) | Destroys all props spawned from this device. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `SpawnObject` | Spawns the prop associated with this device. |
+| `DestroyAllSpawnedObjects` | Destroys all props spawned from this device. |
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

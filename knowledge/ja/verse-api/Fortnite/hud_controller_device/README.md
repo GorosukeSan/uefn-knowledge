@@ -29,9 +29,9 @@ hud_controller_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [UpdateAffectedClass](UpdateAffectedClass.md) | Sets the *Affected Class* option to `Agent`'s class. |
-| [UpdateAffectedTeam](UpdateAffectedTeam.md) | Sets the *Affected Team* option to `Agent`'s team. |
-| [ResetAffectedClass](ResetAffectedClass.md) | Resets the *Affected Class* option to its starting value. |
-| [ResetAffectedTeam](ResetAffectedTeam.md) | Resets the *Affected Team* option to its starting value. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| `UpdateAffectedClass` | *Affected Class*オプションを`Agent`のクラスに設定する。 |
+| `UpdateAffectedTeam` | *Affected Team*オプションを`Agent`のチームに設定する。 |
+| [ResetAffectedClass](ResetAffectedClass.md) | *Affected Class*オプションを初期値に戻す。 |
+| [ResetAffectedTeam](ResetAffectedTeam.md) | *Affected Team*オプションを初期値に戻す。 |

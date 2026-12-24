@@ -18,8 +18,8 @@ execution_listenable<native><public> := class<epic_internal>(listenable(float)):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Await](Await.md) | Suspends the current task until resumed by a matching call to `signalable.Signal`. Returns the event `payload`. |
-| [Subscribe](Subscribe.md) | Subscribe a callback function to this TickEvent phase. The input parameter to your function (DeltaTime) is the time that |
+| [Await](Await.md) | 次の TickEvents の段階まで待ち、DeltaTime を返す。 |
+| [Subscribe](Subscribe.md) | TickEvents の PrePhysics / PostPhysics に毎フレーム呼ばれる関数を登録する。引数は前フレームからの経過秒。 |
 
 ## 仕様
 - UEFN 実機: `TickEvents.PrePhysics`・`PostPhysics` を 1 秒購読して各 30 回、最後の DeltaTime 0.033394。

@@ -24,14 +24,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 今の弱点の番号（0 から）を返す。無ければ失敗。
+# Returns the index (from 0) of the current weak point. Fails if there is none.
 getactiveweakpointindex_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Value := Target.GetActiveWeakpointIndex[]):
-            Print("GetActiveWeakpointIndex の結果: {Value}")
+            Print("GetActiveWeakpointIndex result: {Value}")
         else:
-            Print("GetActiveWeakpointIndex が失敗した")
+            Print("GetActiveWeakpointIndex failed")
 ```

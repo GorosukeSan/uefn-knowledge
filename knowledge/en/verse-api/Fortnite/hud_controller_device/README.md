@@ -31,7 +31,7 @@ hud_controller_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-| [UpdateAffectedClass](UpdateAffectedClass.md) | Sets the *Affected Class* option to `Agent`'s class. |
-| [UpdateAffectedTeam](UpdateAffectedTeam.md) | Sets the *Affected Team* option to `Agent`'s team. |
+| `UpdateAffectedClass` | Sets the *Affected Class* option to `Agent`'s class. |
+| `UpdateAffectedTeam` | Sets the *Affected Team* option to `Agent`'s team. |
 | [ResetAffectedClass](ResetAffectedClass.md) | Resets the *Affected Class* option to its starting value. |
 | [ResetAffectedTeam](ResetAffectedTeam.md) | Resets the *Affected Team* option to its starting value. |

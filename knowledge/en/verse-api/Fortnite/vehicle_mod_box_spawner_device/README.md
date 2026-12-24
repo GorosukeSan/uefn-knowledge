@@ -189,7 +189,7 @@ vehicle_mod_box_spawner_device<public> := class<concrete><final>(creative_device
 | --- | --- |
 | [Enable](Enable.md) | Enable the device and start the spawn timer. While enabled, it can spawn vehicle mod boxes, and those boxes can be inter |
 | [Disable](Disable.md) | Disable the device and clear any active spawn timer. While disabled, it will be hidden and vehicle mod boxes will not sp |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
+| `IsEnabled` | Succeeds if the object is enabled, fails if it's disabled. |
 | [SpawnBox](SpawnBox.md) | Spawn a mod box if the device is enabled. If one is already spawned, spawn a new one without triggering `BoxDestroyEvent |
 | [DespawnBox](DespawnBox.md) | Despawn the box and clear the spawn timer without triggering `BoxDestroyEvent`. The respawn hologram will be visible, bu |
 | [IsSpawned](IsSpawned.md) | Check if this device currently has a spawned mod box. |
@@ -210,10 +210,10 @@ vehicle_mod_box_spawner_device<public> := class<concrete><final>(creative_device
 | [TryApplyModByAgent](TryApplyModByAgent.md) | Apply the mod at `Index` in the device's list to the vehicle that `Agent` is riding. * The first index in the list is `0 |
 | [TryApplyModByVehicle](TryApplyModByVehicle.md) | Apply the mod at `Index` in the device's list to `Vehicle`. * The first index in the list is `0` for Custom List Mod 1. |
 | [SetOverrideModApplyEvent](SetOverrideModApplyEvent.md) | If `Override` is `true`, destroying the mod box with a vehicle will trigger `ModApplyOverriddenEvent` and a mod will not |
-| [SetCustomModBoxName](SetCustomModBoxName.md) | Set this device's mod boxes to use the name `Name` * The displayed name will not exceed 50 characters. * The following c |
-| [ResetModBoxName](ResetModBoxName.md) | Reset the names of this device's mod boxes, if the name has been customized. |
-| [SetCustomPlayerTooltipText](SetCustomPlayerTooltipText.md) | Set the `Text` of the tooltip that appears when a player gets close to the mod box without a vehicle. * The displayed te |
-| [ResetPlayerTooltip](ResetPlayerTooltip.md) | Reset the text of the tooltip that appears when a player gets close to the mod box without a vehicle, if it's been custo |
+| `SetCustomModBoxName` | Set this device's mod boxes to use the name `Name` * The displayed name will not exceed 50 characters. * The following characters are disallowed: {, }, <, >, \, /, and \|. |
+| `ResetModBoxName` | Reset the names of this device's mod boxes, if the name has been customized. |
+| `SetCustomPlayerTooltipText` | Set the `Text` of the tooltip that appears when a player gets close to the mod box without a vehicle. * The displayed text will not exceed 50 characters. * The following characters are disallowed: {, }, <, >, \, /, and \|. |
+| `ResetPlayerTooltip` | Reset the text of the tooltip that appears when a player gets close to the mod box without a vehicle, if it's been customized. |
 
 ## Behavior in the editor
 - v44.00: `State as placed (enabled, spawned, index, spawn count, timer)` → `enabled=true spawned=true index=-1 count=1 initial=0.000000 respawn=30.000000 timer=0.000000`

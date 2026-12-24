@@ -27,7 +27,7 @@ score_info := class(member_info_interface):
 
 TotalScore(Group:agent_group(score_info))<transacts>:int =
     var Sum:int = 0
-    # メンバーごとの情報を読む
+    # Read the per-member information
     for (Member->Info : Group.GetMemberMap()):
         set Sum += Info.Score
     Sum

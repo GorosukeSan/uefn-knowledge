@@ -22,7 +22,7 @@ fort_template_ability_effect_component<native><public> := class(ability_effect_c
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [OnBeginUse](OnBeginUse.md) |  |
-| [OnEndUse](OnEndUse.md) |  |
+| `OnBeginUse` | アビリティ効果の使用開始時に呼ばれるオーバーライド（`<final>`）。 |
+| `OnEndUse` | アビリティ効果の使用終了時に呼ばれるオーバーライド（`<final>`）。終了理由を`?cancel_reason`で受け取る。 |
 | [CanCancel](CanCancel.md) |  |
 | [OnReceive](OnReceive.md) |  |

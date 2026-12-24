@@ -41,6 +41,6 @@ activate_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人のマップコントローラースタックに追加する。
+        # Adds to the map controller stack of whoever pressed it.
         Device.Activate(Agent)
 ```

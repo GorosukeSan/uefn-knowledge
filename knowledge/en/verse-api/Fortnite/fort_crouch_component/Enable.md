@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# このコンポーネントを有効にする。
+# Enables this component.
 enable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

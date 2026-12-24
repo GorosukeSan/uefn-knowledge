@@ -38,17 +38,17 @@ sidekick_component<native><public> := class<abstract><final_super><epic_internal
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<public>:?sidekick_mood = external {}` | By default, Sidekicks will change their mood depending on actions in the game. This value will lock the Sidekick into the mood passed in, overriding the automat |
-| `ChangeMoodEvent` | `ChangeMoodEvent<native><public>:listenable(tuple(sidekick_mood, sidekick_mood))` | Signaled whenever the Sidekick's mood changes, either via the underlying mood system, or an override is applied. Returns the previous and new mood. |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Signaled when the Sidekick starts to play a reaction, returns the reaction that started playing. |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Signaled when the Sidekick ends playing a reaction, returns the reaction that played. |
-| `IdleAnticsEnabled` | `var IdleAnticsEnabled<public>:logic = external {}` | Enable or disable antics (idle personality animations) on the Sidekick. Enabled by default. |
+| `MoodOverride` | `var MoodOverride<public>:?sidekick_mood = external {}` | 通常、Sidekick はゲーム内の行動に応じて気分が変わる。この値を指定すると、Sidekick は渡した気分に固定され、自動の気分システムは上書きされる。 |
+| `ChangeMoodEvent` | `ChangeMoodEvent<native><public>:listenable(tuple(sidekick_mood, sidekick_mood))` | 内部の気分の仕組みや上書きによって、Sidekickの気分が変わるたびに通知する。以前の気分と新しい気分を返す。 |
+| `StartPlayReactionEvent` | `StartPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Sidekick がリアクションの再生を始めたときに通知し、再生を始めたリアクションを返す。 |
+| `StopPlayReactionEvent` | `StopPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Sidekick がリアクションの再生を終えたときに通知し、再生したリアクションを返す。 |
+| `IdleAnticsEnabled` | `var IdleAnticsEnabled<public>:logic = external {}` | Sidekick のアンティック（個性を表す待機アニメーション）の有効・無効を切り替える。既定では有効。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetMood](GetMood.md) | Get the Sidekick's current mood. |
-| [PlayReaction](PlayReaction.md) | Request to play a given reaction on the Sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
+| `GetMood` | サイドキックの現在のムード（`sidekick_mood`）を返す。 |
+| `PlayReaction` | サイドキックに指定のリアクションを再生するよう要求する。すぐに再生されるとは限らず、監視には `StartPlayReactionEvent` を使う。サイドキックがそのリアクションを再生できない場合は失敗する（`<decides>`）。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは使えない。

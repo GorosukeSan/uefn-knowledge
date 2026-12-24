@@ -17,5 +17,5 @@ fire_volume_device<public> := class<concrete><final>(effect_volume_device):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Extinguish](Extinguish.md) | Extinguishes objects inside this device area. |
-| [Ignite](Ignite.md) | Ignites objects inside this device area. |
+| `Extinguish` | このデバイスの範囲内にあるオブジェクトの火を消す。 |
+| `Ignite` | このデバイスの範囲内にあるオブジェクトに火をつける。 |

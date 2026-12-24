@@ -29,5 +29,5 @@ getcurrentindex_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("今の MOD 番号 {Device.GetCurrentIndex()}")
+        Print("Current MOD number {Device.GetCurrentIndex()}")
 ```

@@ -1,7 +1,50 @@
 # component.OnSimulate
 
-> Summary: Called when the component begins simulating within the scene. * Use this to add asynchronous/suspends update logic for a component. * `OnBeginSimulation` is guaranteed to run before `OnSimulate`. * `OnSimulate` will be cancelled before `OnEndSimulation`
+> Summary: Holds the work a component does while it is running. It is `<suspends>`, so it can loop while waiting with `Sleep` and `Await`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+It stops automatically when the component is removed. Not having to write your own stop mechanism is what makes it easier than running something separately with `spawn`.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Goes on a platform entity. Makes it appear and disappear repeatedly
+blinking_platform_component<public> := class<final_super>(component):
+    @editable
+    SolidSeconds:float = 3.0
+
+    @editable
+    GoneSeconds:float = 1.5
+
+    OnSimulate<override>()<suspends>:void =
+        Sleep(0.0)
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            # Wherever it is stopped, leave the platform solid
+            defer:
+                SetSolid(Mesh, true)
+            loop:
+                SetSolid(Mesh, true)
+                Sleep(SolidSeconds)
+                SetSolid(Mesh, false)
+                Sleep(GoneSeconds)
+
+    SetSolid(Mesh:mesh_component, IsSolid:logic):void =
+        set Mesh.Visible = IsSolid
+        set Mesh.Queryable = IsSolid
+```
+
+The first `Sleep(0.0)` waits one frame so that neighboring components and descendants can finish their setup. If you `SendDown` or read another component's state without waiting, that component may not have started yet.
+
+## Behavior and notes
+When execution reaches the end, the function is finished. It does not repeat by itself, so to keep going, use a `loop`, and always put something that waits inside it.
+
+It does start over from the top when the entity moves to another parent, or when an item is put into an inventory (v44.10). If you remember something like the original position at the start, make sure the second run does not overwrite it.
+
+Cleanup can go in a `defer`. When the component stops, this `defer` runs first and `OnEndSimulation` after it. In sessions that do not use the Verse VM, however, a `defer` does not run if the function is stopped while waiting in a `race` or `sync` written directly in that same function (v44.10). Move the `race` into a separate function and call it.
+
+Calling `RemoveFromParent()` on your own entity stops this function at that point.
 
 ## Declaration
 ```verse
@@ -12,25 +55,6 @@
 OnSimulate<native_callable><protected>()<suspends>:void = external {}
 ```
 
-## Properties (from the declaration)
-- Async (call it in a `<suspends>` context or with `spawn`)
-- Called from native code (many of these are meant to be overridden, for example event receivers)
-- `<protected>`: can be called only from inside a derived class
-
-## Behavior in the editor
-- v44.00: `RemoveFromParent the entity 0.1 seconds after attaching → lifecycle record` → `log=Added,Begin,Simulate,End,Removing`
-- v44.00: `Record component.IsInScene, entity.IsInScene and IsSimulating inside and outside the callbacks (before adding → after adding → after removing)` → `before=00 in=11 after=00 log=added:110,sim:111,end:111,removing:110 ticks=4 endTicks=4`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-c := class<final_super>(component):
-    OnSimulate<override>()<suspends>:void =
-        defer:
-            Print("cleanup (OnEndSimulation より先)")
-        Sleep(0.0)   # 兄弟の OnBeginSimulation を待つ
-        loop:
-            Sleep(1.0)
-```
+## Related
+- [Cleanup with defer](../../../uefn/01_VerseLanguage/DeferCleanup.md)
+- [Component lifecycle](../../../uefn/02_SceneGraphDesign/ComponentLifecycle.md)

@@ -27,12 +27,12 @@ firefly_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `OnFirefliesCollected` | `OnFirefliesCollected<public>:listenable(agent) = external {}` | Signaled when a firefly is collected. Sends the `agent` collected the firefly. |
+| `OnFirefliesCollected` | `OnFirefliesCollected<public>:listenable(agent) = external {}` | firefly が集められたときに通知する。firefly を集めた `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Respawn](Respawn.md) | Spawns new fireflies. The previous fireflies will be destroyed before a new fireflies spawn. |
-| [ResetRespawnCount](ResetRespawnCount.md) | Resets respawn count. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Respawn` | 新しいホタルをスポーンする。以前のホタルは新規スポーンの前に破棄される。 |
+| `ResetRespawnCount` | リスポーン回数をリセットする。 |

@@ -27,5 +27,5 @@ getpriority_example := class(creative_device):
     Device:player_movement_settings_device = player_movement_settings_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("優先度 {Device.GetPriority()}")
+        Print("Priority {Device.GetPriority()}")
 ```

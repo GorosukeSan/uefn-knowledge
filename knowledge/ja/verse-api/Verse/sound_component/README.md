@@ -37,11 +37,11 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Play](Play.md) | Play the sound asset |
-| [Stop](Stop.md) | Stop the sound asset |
-| [Enable](Enable.md) | Enable the sound component. |
-| [Disable](Disable.md) | Disable the sound component. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the sound component is enabled, fails if it is disabled. |
+| `Play` | 音の再生を始める。 |
+| `Stop` | 音の再生を止める。 |
+| `Enable` | 音を有効にする（Enabled が true になる）。 |
+| `Disable` | 音を無効にする（Enabled が false になる）。 |
+| `IsEnabled` | 音が有効なら成功。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接継承できない。

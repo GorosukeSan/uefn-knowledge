@@ -15,7 +15,7 @@ Subscribeの戻り値のcancelableは、捨ててもビルドが通ります。�
 
 ### 1. 購読とcancelable登録をinterfaceで一組にする
 
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -40,7 +40,7 @@ round_subscriber<public> := interface(round_handler, cancelable_holder):
         Ended := Manager.SubscribeRoundEnded(Target.OnRoundEnded)
         Target.AddCancelables(array{Started, Ended})
 
-# 呼ぶ側: OnBeginSimulation で購読を張り、OnEndSimulation で全部 Cancel する
+# 呼ぶ側: OnSimulate で購読を張り、OnEndSimulation で全部 Cancel する
 round_feature_component<public> := class<final_super>(component, round_subscriber):
     var Cancelables:[]cancelable = array{}
 
@@ -52,8 +52,7 @@ round_feature_component<public> := class<final_super>(component, round_subscribe
             X.Cancel()
         set Cancelables = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         Entity.BindRounds(Self)
 
     OnEndSimulation<override>():void =
@@ -101,7 +100,7 @@ DisposeLater(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable)
 
 ### 4. 参加購読は「既存プレイヤーを先に流してから」購読する
 
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -156,7 +155,7 @@ interfaceに、eventの初期値とOnRoundEndedの中身まで書いています
 
 ### 6. 標準の初期化手順（Manager系）
 
-1. OnBeginSimulationで、ラウンド購読をバインドします。
+1. OnSimulateで、ラウンド購読をバインドします。
 2. `OnRoundStarted<suspends>`で本処理を始めます（ラウンド寿命の購読はここで張ります）。
 3. 必要なら、参加と退出の購読をします（4.）。
 

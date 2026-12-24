@@ -23,7 +23,7 @@ Audio PlayerをInstigator Onlyにして、`Play(Player)` / `Stop(Player)`でプ�
 
 Instigator Onlyのシーケンスは、最大人数分のデバイスを並べてプールし、1人に1台割り当てます。
 
-集団に流す曲は、Instigator's Teamの再生にして、参加者を専用チームへ移します（[TeamsAsIsolationZones](TeamsAsIsolationZones.md)）。そして、参加者1人を起点に`Play(Agent)`します。入退場のたびに「Stop、参加者1人を起点にPlay、演出側シーケンスの`GetPlaybackTime`に`SetPlaybackTime`で同期」します。
+集団に流す曲は、Instigator's Teamの再生にして、参加者を専用チームへ移します（[TeamsAsIsolationZones](TeamsAsIsolationZones.md)）。そして、参加者1人を起点に`Play(Agent)`します。入退場のたびに「Stop、参加者1人を起点にPlay、演出側シーケンスの`GetPlaybackTime`に`SetPlaybackTime`で同期」します。`GetPlaybackTime`は`NaN`を返すことがあるので、渡す前に確かめてください（[CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)の2）。
 
 ### 3. 自前のStopと外部のStopを時間窓で区別
 
@@ -78,6 +78,7 @@ sequence_stop_component<public> := class<final_super>(component):
 （型チェック済み・v44.00）
 ```verse
 using { /Fortnite.com/Devices }
+using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
@@ -86,8 +87,22 @@ sequence_wait_component<public> := class<final_super>(component):
     @editable
     var Sequence<public>:?cinematic_sequence_device = false
 
-    # 誰が呼ぶか: OnSimulate が再生し、終わりまでここで待つ
+    var RoundSubscription:?cancelable = false
+
+    # 誰が呼ぶか: OnSimulate が round manager に購読する。始まった直後はデバイスの準備が終わっていない
     OnSimulate<override>()<suspends>:void =
+        if (Manager := Entity.GetFortRoundManager[]):
+            Subscription := Manager.SubscribeRoundStarted(PlayAndWait)
+            set RoundSubscription = option{Subscription}
+
+    OnEndSimulation<override>():void =
+        if (Subscription := RoundSubscription?):
+            Subscription.Cancel()
+        set RoundSubscription = false
+        (super:)OnEndSimulation()
+
+    # ラウンド開始: 再生して、終わりまでここで待つ
+    PlayAndWait()<suspends>:void =
         if (Device := Sequence?):
             # 対象なしの Play() は、シーケンスデバイスの Visibility が Everyone のときだけ効く
             Device.Play()
@@ -118,7 +133,7 @@ VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状�
 
 ### 6. シーケンスの長さは`GetSequenceLength()`で取る
 
-`cinematic_sequence_device.GetSequenceLength()`は、シーケンスの長さを秒で返します。再生前でも再生中でも同じ値で、3.5秒のシーケンスなら3.5です。
+`cinematic_sequence_device.GetSequenceLength()`は、シーケンスの長さを秒で返します。再生前でも再生中でも同じ値で、3.5秒のシーケンスなら3.5です。シーケンスを割り当てていないデバイスでは0が返るので（v44.00）、すぐ終わってしまうときは割り当てを確かめてください。
 
 演出の終わりを待つのに、長さを`@editable`や定数で持たなくて大丈夫です。ループ再生でStoppedEventが来ない場合も、`Sleep(Sequence.GetSequenceLength())`で区切れます。
 

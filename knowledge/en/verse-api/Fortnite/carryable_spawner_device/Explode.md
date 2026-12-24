@@ -27,7 +27,7 @@ Explode<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# キャリアブルが存在すれば爆発させる。`Agent` を渡すオーバーロードもある。
+# Explodes the carryable if it exists. There is also an overload that takes an `Agent`.
 explode_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

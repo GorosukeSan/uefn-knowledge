@@ -1,34 +1,39 @@
 # interactable_component.OnStarted
 
-> Summary: Called from Start if CanInteract pass successfully to start the interaction. Overriding this function will allow you to create a custom interaction behaviour.
+> Summary: Called when the interaction starts, after `CanInteract` has passed. Override it to define yourself what happens between the start and the success.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+If you only need holding or a cooldown, the settings of [basic_interactable_component](../basic_interactable_component/README.md) are enough. Override this when you want to change what counts as success, such as "two people have to touch it".
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Succeeds only after two different people have used it
+two_person_interactable_component<public> := class<final_super>(interactable_component):
+    var FirstAgent<private>:?agent = false
+
+    OnStarted<override>(Agent:agent)<transacts><decides>:void =
+        SignalStartEvent(Agent)
+        if (Waiting := FirstAgent?):
+            # The same person again fails here, as if it never started
+            Waiting <> Agent
+            set FirstAgent = false
+            SignalSucceedEvent(Agent)
+        else:
+            set FirstAgent = option{Agent}
+```
+
+The events that arrive are the ones you signal here. If you call only `SignalStartEvent`, only `StartedEvent` is sent and the interaction does not count as successful.
+
+## Behavior and notes
+It is `<decides>`, so if a line fails, `Start[]` fails too. When an `OnStarted` that fails was tried in v44.00, the variable it had changed was restored and no event arrived. You can mix checks and changes without leaving a half-finished state.
+
+The moment of the call changed in v43.00. For `basic_interactable_component`, `OnStarted` and `StartedEvent` came at the end of the hold up to v42, and come at its beginning since v43. Handle work that belongs after completion, such as a purchase or a toggle, in `SucceededEvent`.
 
 ## Declaration
 ```verse
 # Called from Start if CanInteract pass successfully to start the interaction. Overriding this function will allow you to create a custom interaction behaviour.
 OnStarted<native><native_callable><protected>(Agent:agent)<transacts><decides>:void
-```
-
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- Called from native code (many of these are meant to be overridden, for example event receivers)
-- `<protected>`: can be called only from inside a derived class
-
-## Behavior in the editor
-- v44.00: `Override OnStarted to send only StartedEvent → result of Start, number of calls, and events` → `start=ok calls=1 started=1 succeeded=0 canceled=0`
-- v44.00: `The overridden OnStarted fails → result of Start, number of calls (does it roll back) and events` → `start=fail calls=0 started=0 succeeded=0 canceled=0`
-
-## Specification
-- When it fails, `Start` fails too, and changes made inside `OnStarted` are rolled back (UEFN editor record: `start=fail calls=0 started=0`).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-my_interactable := class<final_super>(interactable_component):
-    OnStarted<override>(Agent:agent)<transacts><decides>:void =
-        SignalStartEvent(Agent)
-        SignalSucceedEvent(Agent)
 ```

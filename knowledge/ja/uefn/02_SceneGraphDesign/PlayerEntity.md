@@ -87,7 +87,7 @@ v44.10のセッションで、プレイヤー1人で見た結果です。
 | `AddTag` / `ContainsTag` / `RemoveTag` | 使えます | 使えます |
 | `FindDescendantEntitiesWithTag`（simulation entityから） | 見つかりません | 見つかります |
 | `GetGlobalTransform` | いつも原点 | キャラクターの位置 |
-| `SetGlobalTransform` | 値は変わるけれど、キャラクターは動きません | 一瞬動いて、約1秒で戻ります。動かすなら`TeleportTo` |
+| `SetGlobalTransform` | 値は変わるけれど、キャラクターは動きません | キャラクターが移ります。行き先が床から浮いていると、`TeleportTo`と同じように引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1） |
 | リスポーンの後 | 同じ物のまま。tagも残ります | 別のentity。tag・子・componentは付いていません |
 
 playerからキャラクターへは`GetFortCharacter[].GetEntity[]`で進みます。逆は、キャラクターのentityの`possessable_component`にある`Agent?`です。キャラクターに付けた子からは、`FindAncestorComponents(possessable_component)`で同じ所に届きます。
@@ -97,7 +97,7 @@ player本人はsimulation entityの下にいません。そのため、下へ探
 ### リスポーンで起きること
 1. 倒れた直後は、古いentityがまだシーンにいます。`IsActive[]`は失敗します。
 2. 約3.5〜3.8秒で復帰します。`fort_character`は同じ物のままで、`GetEntity[]`が新しいentityを返します。
-3. `fort_character`のイベントの購読は、張り直さなくても続きます。
+3. `fort_character`のイベントの購読は、張り直さなくても続きます。復帰のたびに購読し直すと、同じ通知が2回届きます（[EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の3）。
 4. 古いentityは、復帰から約6秒間残ります。その間は、付けたcomponentも動き続けます。
 
 倒れていない人に`agent.Respawn(transform)`を呼んだ場合は別です。entityは替わらず、付けた子もtagも残ります。

@@ -21,9 +21,9 @@ SetText<public>(Text:message):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-ExampleText<localizes>:message = "ようこそ"
+ExampleText<localizes>:message = "Welcome"
 
-# デバイスの *Text* を設定する。
+# Sets the device's *Text*.
 settext_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

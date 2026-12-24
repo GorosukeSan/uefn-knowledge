@@ -1,6 +1,6 @@
 # fort_boosted_jump_component
 
-> 要約: Component encapsulating an amplified launch impulse when jumping from a ledge while sprinting
+> 要約: ダッシュ中に段差の縁からジャンプしたときに、強化した打ち出しを与える機能をまとめた component。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
@@ -34,8 +34,8 @@ fort_boosted_jump_component<native><public> := class<final_super><epic_internal>
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `VerticalVelocity` `@editable` | `var<private> VerticalVelocity<native><public>:float = external {}` | Vertical jump velocity during a boosted jump, in cm/s. |
-| `HorizontalVelocity` `@editable` | `var<private> HorizontalVelocity<native><public>:float = external {}` | Horizontal velocity the character is instantly boosted to when performing a boosted jump, in cm/s. |
+| `VerticalVelocity` `@editable` | `var<private> VerticalVelocity<native><public>:float = external {}` | ブーストジャンプ中の垂直方向のジャンプ速度（cm/s）。 |
+| `HorizontalVelocity` `@editable` | `var<private> HorizontalVelocity<native><public>:float = external {}` | ブーストジャンプをしたときに、キャラクターが瞬時に引き上げられる水平方向の速度（cm/s）。 |
 | `BoostedJumpEvent` | `BoostedJumpEvent<native><public>:listenable(entity) = external {}` |  |
 
 ## 関数

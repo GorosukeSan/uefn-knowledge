@@ -19,6 +19,6 @@ ArSinh<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 符号を保ったまま大きな値を圧縮する
+# Compress large values while keeping the sign
 Compress(X:float)<reads>:float = ArSinh(X)
 ```

@@ -1,6 +1,6 @@
 # creative_prop.ApplyLinearImpulse
 
-> Summary: Apply a linear impulse to a ‘creative_prop’ with units in Newton*seconds. Will not do anything if physics is disabled.
+> Summary: Launches a prop with one short push. Use it for one-time motion such as kicking a ball or blowing a crate away.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
@@ -9,28 +9,57 @@
 ApplyLinearImpulse<native><public>(LinearImpulse:(/Verse.org/SpatialMath:)vector3):void
 ```
 
-## Properties (from the declaration)
-- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
+## How to use it
+The unit is N·s, which is mass (kg) times the speed to add (m/s). Multiply by `GetMass` and a heavier prop still launches at the same speed.
 
-## Behavior in the editor
-- v44.00: `ApplyLinearImpulse(1000 up × mass) on a prop at rest → GetLinearVelocity 0.05 s later` → `mass=38.841908 v0=(L=0.000000,U=0.000000,F=0.000000) v1=(L=0.000000,U=0.000000,F=0.000000)` — with physics disabled (physics not enabled in the island settings / this prop has no FortPhysicsComponent). As the digest says, "does nothing if physics is disabled": GetDynamic was still false after SetDynamic(true), and velocity, position and orientation did not change
-<!-- CHK:BEGIN -->
-
-## Notes
-- No effect if physics is disabled
-
-## Example
+(type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices/CreativeAnimation }
+using { /Fortnite.com/Characters }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
+using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `creative_prop` に並進の力積（単位は N・s）を加える。物理が無効なら何も起こらない。
-applylinearimpulse_example := class(creative_device):
+# Launches the ball away from whoever presses the button
+ball_launcher_device := class(creative_device):
+    # Assign a prop that supports physics
     @editable
-    Prop:creative_prop = creative_prop{}
+    Ball:creative_prop = creative_prop{}
+
+    @editable
+    LaunchButton:button_device = button_device{}
+
+    # Launch speed in m/s
+    @editable
+    LaunchSpeed:float = 12.0
 
     OnBegin<override>()<suspends>:void =
-        Prop.ApplyLinearImpulse(vector3{Forward := 0.0, Left := 0.0, Up := 100.0})
+        Ball.SetDynamic(true)
+        if (Ball.GetDynamic()?):
+            LaunchButton.InteractedWithEvent.Subscribe(OnPressed)
+        else:
+            Print("Physics does not move this prop")
+
+    OnPressed(Agent:agent):void =
+        if:
+            Character := Agent.GetFortCharacter[]
+            Away := Ball.GetGlobalTransform().Translation - Character.GetGlobalTransform().Translation
+            Flat := vector3{Forward := Away.Forward, Left := Away.Left, Up := 0.0}
+            # Fails here when standing right above, where there is no direction
+            Direction := Flat.MakeUnitVector().IsFinite[]
+        then:
+            Launch := (Direction + vector3{Up := 0.5}) * LaunchSpeed
+            Ball.ApplyLinearImpulse(Launch * Ball.GetMass())
 ```
+
+`ApplyLinearImpulse` adds to the current velocity. To decide the direction anew, as when hitting back a rolling ball, set the velocity with `SetLinearVelocity`. To keep pushing, use `ApplyForce`.
+
+## When nothing happens
+On a prop without physics the call is ignored with no error. Read `GetDynamic` after `SetDynamic(true)`: if it is still `false`, physics does not work on it. Check that physics is enabled in the island settings and that the prop supports it.
+
+## Continuous control
+Adding the whole difference to a target speed as an impulse every frame overshoots, because the result arrives a little late. For steering, approach the target with an `ApplyForce` proportional to the difference ([how to write it](../../../uefn/04_Gameplay_Platform/PhysicsPropControl.md)).
+
+## Related
+- [creative_prop](README.md)
+- [Moving physics props](../../../uefn/04_Gameplay_Platform/PhysicsPropControl.md)

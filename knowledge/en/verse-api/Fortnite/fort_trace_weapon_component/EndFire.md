@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 武器の発射を終了する。使用者が発射入力を離した状態と同じ。
+# Stops firing the weapon. Same as the user releasing the fire input.
 endfire_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

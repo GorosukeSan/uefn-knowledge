@@ -91,7 +91,7 @@ wave_spawner_device := class(creative_device):
             Spawner.EliminatedEvent.Subscribe(OnEliminated)
         Spawner.Enable()
 ```
-`Spawn`は「出そうとする」だけの関数で、戻り値がありません。呼んだ回数を足すと、スポナーの上限などで出られなかった分まで数えてしまい、倒す相手がいないのに次へ進めなくなります。そのため、実際に出たときの`SpawnedEvent`で足します（[Spawn](../../verse-api/Fortnite/npc_spawner_device/Spawn.md)）。
+`Spawn`は「出そうとする」だけの関数で、戻り値がありません。呼んだ回数を足すと、スポナーの上限などで出られなかった分まで数えてしまい、倒す相手がいないのに次へ進めなくなります。そのため、実際に出たときの`SpawnedEvent`で足します（[Spawn](../../verse-api/Fortnite/npc_spawner_device/README.md)）。
 
 購読は`Enable`より先に済ませます。後から購読すると、その間に出た分を数え落とすおそれがあります。解除は`OnEnd`で、まとめて行います。
 

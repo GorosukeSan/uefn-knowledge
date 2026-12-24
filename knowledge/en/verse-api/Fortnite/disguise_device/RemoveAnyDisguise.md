@@ -22,7 +22,7 @@ RemoveAnyDisguise<public>(Player:player):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `player` から適用中のディスガイズを解除する。他のディスガイズデバイスやディスガイズキットによるものも含む。
+# Removes the applied disguise from `player`, including ones from other disguise devices or disguise kits.
 removeanydisguise_example := class(creative_device):
     @editable
     Target:disguise_device = disguise_device{}

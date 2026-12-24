@@ -44,7 +44,7 @@ getcurrentdestination_example := class(creative_device):
 
     Run(Nav:navigatable):void =
         if (Destination := Nav.GetCurrentDestination[]):
-            Print("目的地 X={Destination.X}")
+            Print("Destination X={Destination.X}")
         else:
-            Print("移動中ではない")
+            Print("Not moving")
 ```

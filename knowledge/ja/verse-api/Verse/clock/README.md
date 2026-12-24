@@ -18,7 +18,7 @@ clock<native><public> := interface<computes><epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetSeconds](GetSeconds.md) | Get the current time from this clock |
+| [GetSeconds](GetSeconds.md) | その clock の今の時刻（秒）。SecondsSinceEpochClock なら 1970 年からの秒（Unix 時刻）。 |
 
 ## 実機での挙動
 - v44.00: `timer A を ReferenceClock にした timer B → A を Pause したとき B は止まるか` → `B(ref A) after0.3s=0.301000 afterApaused0.3s=0.301000`

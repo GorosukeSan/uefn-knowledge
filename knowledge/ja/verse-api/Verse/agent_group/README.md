@@ -40,18 +40,18 @@ agent_group<native><public>(member_info:subtype(member_info_interface)) := class
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
 | `AgentGroup_agent_group_VarVariance` | `var (/Verse.org/AgentGroup/agent_group:)AgentGroup_agent_group_VarVariance<private>:?tuple(member_info) = external {}` |  |
-| `AddMemberEvent` | `AddMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | Signalled whenever an agent successfully joins this agent group. Passes in the agent that joined along with their member_info. |
-| `RemoveMemberEvent` | `RemoveMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | Signalled whenever an agent successfully leaves this agent group. Passes in the agent that left along with their member_info. |
-| `MemberInfoChangeEvent` | `MemberInfoChangeEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | Signalled whenever the MemberInfo class is re-instantiated for a given agent. Passes in the agent that was updated along with their new member_info. |
+| `AddMemberEvent` | `AddMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | agent がこの agent group への参加に成功するたびに通知する。参加した agent と、その member_info を渡す。 |
+| `RemoveMemberEvent` | `RemoveMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | agent がこの agent group からの脱退に成功するたびに通知する。脱退した agent と、その member_info を渡す。 |
+| `MemberInfoChangeEvent` | `MemberInfoChangeEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | ある agent の MemberInfo クラスが作り直されるたびに通知する。更新された agent と、新しい member_info を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [AgentGroup_agent_group_Variance_Inherited](AgentGroup_agent_group_Variance_Inherited.md) |  |
 | [AgentGroup_agent_group_Variance](AgentGroup_agent_group_Variance.md) |  |
-| [GetMemberMap](GetMemberMap.md) | Get the members of this agent group with their member info |
-| [AddMember](AddMember.md) | Adds `Agent` to this agent group with `MemberInfo`, and signals `AddMemberEvent`. If `Agent` is already a member, replac |
-| [RemoveMember](RemoveMember.md) | Attempt to remove the given agent from this agent group. This function returns a result that will either succeed or retu |
+| [GetMemberMap](GetMemberMap.md) | このエージェントグループのメンバーを、メンバー情報つきの `[agent]member_info` マップで返す。 |
+| [AddMember](AddMember.md) | グループに agent を加える。既にいれば、その agent の member info を置き換える（result は成功）。 |
+| [RemoveMember](RemoveMember.md) | グループから agent を外す。いなくても result は成功する。 |
 
 ## 例
 ```verse

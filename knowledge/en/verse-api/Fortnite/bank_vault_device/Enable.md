@@ -22,7 +22,7 @@ Enable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# デバイスを有効にする。
+# Enables the device.
 enable_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

@@ -102,9 +102,9 @@ hiding_prop_device<public> := class<concrete><final>(creative_device_base, enabl
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable this device. When this device is enabled, it can be interacted with. |
-| [Disable](Disable.md) | Disable this device. When this device is disabled, it cannot be interacted with. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
-| [EjectHiddenPlayer](EjectHiddenPlayer.md) | Eject a specific player from this hiding prop. |
-| [EjectAllHiddenPlayers](EjectAllHiddenPlayers.md) | Eject all players hiding in this hiding prop. Returns an array of all players that were ejected. |
+| `Enable` | Enable this device. When this device is enabled, it can be interacted with. |
+| `Disable` | Disable this device. When this device is disabled, it cannot be interacted with. |
+| `IsEnabled` | Succeeds if the object is enabled, fails if it's disabled. |
+| `EjectHiddenPlayer` | Eject a specific player from this hiding prop. |
+| `EjectAllHiddenPlayers` | Eject all players hiding in this hiding prop. Returns an array of all players that were ejected. |
 | [HideNearbyPlayers](HideNearbyPlayers.md) | Hides all players within the provided meters of a hiding prop. Returns an array of all players that were hidden. This ev |

@@ -22,8 +22,8 @@ fort_panning_framing_camera_modifier<native><public> := class<concrete>(fort_bas
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CanYaw` `@editable` | `CanYaw<native><public>:logic = external {}` | Whether the camera can rotate laterally (yaw). |
-| `CanPitch` `@editable` | `CanPitch<native><public>:logic = external {}` | Whether the camera can rotate vertically (pitch). |
+| `CanYaw` `@editable` | `CanYaw<native><public>:logic = external {}` | カメラが左右に回転（yaw）できるかどうか。 |
+| `CanPitch` `@editable` | `CanPitch<native><public>:logic = external {}` | カメラが上下に回転（pitch）できるかどうか。 |
 
 ## 挙動のまとめ
 - Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。

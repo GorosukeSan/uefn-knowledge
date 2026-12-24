@@ -1,38 +1,49 @@
 # entity.FindDescendantComponents
 
-> Summary: Finds all components attached to descendant entities to and including `InEntity` of type `component_type`. The order of the returned components is unspecified and subject to change.
+> Summary: Collects every component of a given type from the entity itself and its descendants. A manager component uses it to drive all the parts placed below it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+Compared with listing each part in an `@editable` array, a part joins the group just by being duplicated as a child. If you always deal with one specific part, on the other hand, an `@editable` reference makes the relationship clearer.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Goes on the parent of a group of lights and switches all of them
+light_group_component<public> := class<final_super>(component):
+    @editable
+    BlackoutSeconds:float = 3.0
+
+    # Turns everything off, then back on
+    Blackout<public>()<suspends>:void =
+        for (Light : Entity.FindDescendantComponents(light_component)):
+            Light.Disable()
+        Sleep(BlackoutSeconds)
+        for (Light : Entity.FindDescendantComponents(light_component)):
+            Light.Enable()
+
+    # To get just one, build an array first. Fails if there is none
+    FirstLight<public>()<transacts><decides>:light_component =
+        Lights := for (Light : Entity.FindDescendantComponents(light_component)):
+            Light
+        Lights[0]
+```
+
+The result is a `generator`, which cannot be indexed. When you want only one, turn it into an array with `for` and take `[0]`, as `FirstLight` does. Finding nothing is not a failure; the `for` simply runs zero times.
+
+## Behavior and notes
+Components on the starting entity are included. If the manager and the parts share a type, filter yourself out so that you are not processed twice.
+
+The type matches derived classes too, and the order is unspecified. For something like lighting lamps from left to right, give each part an `@editable` number and sort.
+
+Only the hierarchy at the time of the call is searched. Parts added later are not included, so call it again each time if parts come and go.
+
+For a part to find the manager above it, use `FindAncestorComponents`, which goes the other way and does not include the starting entity.
 
 ## Declaration
 ```verse
 # Finds all components attached to descendant entities to and including `InEntity` of type `component_type`.
 # The order of the returned components is unspecified and subject to change.
 (InEntity:entity).FindDescendantComponents<native><public>(component_type:castable_subtype(component))<transacts><predicts>:generator(component_type)
-```
-
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- Extension function: call `X.FindDescendantComponents(...)` on a value of `entity`
-
-## Behavior in the editor
-- v44.00: `probe_component on itself and a child → count` → `2`
-- v44.00: `Compare 4 ancestor searches and 2 descendant searches with counts from walking GetParent / GetEntities by hand` → `manualUp=3 ancestors=3 firstIsSelf=0 ancComponents=2 ancWithComponent=2 ancWithTag=1 descComponents=3 descWithComponent=3`
-
-## Specification
-- The traversal starts from InEntity itself. Its own components are included (UEFN editor record: 2 results, itself and a child).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation/Tags }
-
-score_component := class<final_super>(component):
-    var Score:int = 0
-
-# 子孫の score_component の Score を合計する
-TotalScore(E:entity):int =
-    var Total:int = 0
-    for (C : E.FindDescendantComponents(score_component)):
-        set Total += C.Score
-    Total
 ```

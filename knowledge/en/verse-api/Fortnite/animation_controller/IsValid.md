@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# この `animation_controller` の対象がまだ有効なら成功する（`<decides>`）。
+# Succeeds if the target of this `animation_controller` is still valid (`<decides>`).
 isvalid_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -34,7 +34,7 @@ isvalid_example := class(creative_device):
             Controller := Prop.GetAnimationController[]
         then:
             if (Controller.IsValid[]):
-                Print("IsValid が成功した")
+                Print("IsValid succeeded")
             else:
-                Print("IsValid が失敗した")
+                Print("IsValid failed")
 ```

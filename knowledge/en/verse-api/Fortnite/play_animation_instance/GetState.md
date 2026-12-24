@@ -35,6 +35,6 @@ getstate_example := class(creative_device):
         if (Sequence := Animation?, Character := Agent.GetFortCharacter[], Controller := Character.GetPlayAnimationController[]):
             Instance := Controller.Play(Sequence)
             case (Instance.GetState()):
-                play_animation_state.Playing => Print("再生中")
-                _ => Print("再生中以外")
+                play_animation_state.Playing => Print("Playing")
+                _ => Print("Not playing")
 ```

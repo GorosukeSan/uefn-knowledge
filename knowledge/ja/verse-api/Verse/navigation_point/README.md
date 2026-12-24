@@ -1,6 +1,6 @@
 # navigation_point
 
-> 要約: A place where a path segment starts or ends.
+> 要約: 経路の segment が始まる、または終わる場所。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言
@@ -21,7 +21,7 @@ navigation_point<public> := class<unique><castable><epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3` | The point's world position, in centimeters. |
+| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3` | この点のワールド位置（センチメートル）。 |
 
 ## 仕様
 - UEFN 実機の記録: 出発点の `Position` は `(L=-3.283064, U=102.849461, F=-245.795120)`。入力の位置が、そのまま始点・終点の `Position` に出る。

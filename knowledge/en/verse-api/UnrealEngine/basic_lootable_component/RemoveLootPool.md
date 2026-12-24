@@ -26,7 +26,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Empty(Chest:basic_lootable_component, Pool:loot_pool)<transacts>:void =
-    # 登録されていないプールを外そうとすると失敗する
+    # Removing a pool that is not registered fails
     if (Chest.RemoveLootPool[Pool]):
         Print("pool removed")
 ```

@@ -20,7 +20,7 @@ perspective_camera_component<native><public> := class<final_super>(camera_compon
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `FieldOfView` `@editable` | `var FieldOfView<native><public>:float = external {}` | Horizontal field of view in radians, specified for an aspect ratio of 16:9. This is then used to calculate an effective horizontal field of view for the display |
+| `FieldOfView` `@editable` | `var FieldOfView<native><public>:float = external {}` | 水平方向の視野角（ラジアン）。アスペクト比 16:9 を基準に指定する。この値を使って、ディスプレイの実際のアスペクト比に対する実効的な水平視野角を計算する。たとえば画面がウルトラワイド（21:9 や 32:9 が一般的なウルトラワイドの比率）なら、実際の水平視野角はより広くなる。これは Hor+ という画角の拡縮方式で、ウルトラワイドディスプレイに対する最良の解決策として一般に受け入れられている。 |
 
 ## 挙動のまとめ
 - `FieldOfView` はラジアン（16:9 の水平画角）。既定は 1.570796（π/2 = 90 度）（v44.00）。

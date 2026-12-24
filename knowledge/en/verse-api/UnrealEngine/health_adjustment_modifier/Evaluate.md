@@ -22,7 +22,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 evaluate_example := class(health_adjustment_modifier):
-    # ダメージ・回復量を半分にして返す
+    # Return the damage or healing amount halved
     Evaluate<override>(InValue:health_adjustment_entry)<reads>:health_adjustment_entry =
         health_adjustment_entry{HealthDelta := InValue.HealthDelta * 0.5, Categories := InValue.Categories}
 ```

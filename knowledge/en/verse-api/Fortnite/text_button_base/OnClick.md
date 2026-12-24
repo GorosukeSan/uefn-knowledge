@@ -26,12 +26,12 @@ using { /Verse.org/Colors }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 onclick_example := class(creative_device):
-    Label<localizes>:message = "決定"
+    Label<localizes>:message = "OK"
 
     OnBegin<override>()<suspends>:void =
         Button := button_loud{DefaultText := Label}
         Button.OnClick().Subscribe(OnClicked)
 
     OnClicked(Message:widget_message):void =
-        Print("ボタンが押された")
+        Print("The button was clicked")
 ```

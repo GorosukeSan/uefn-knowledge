@@ -23,7 +23,7 @@ map_indicator_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates an objective pulse at `Agent`'s location pointing toward this device. |
-| [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse at `Agent`'s location. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| `ActivateObjectivePulse` | `Agent`の位置から、このデバイスの方向を指す目標パルスを起動する。 |
+| `DeactivateObjectivePulse` | `Agent`の位置の目標パルスを停止する。 |

@@ -30,7 +30,7 @@ getagent_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Tracked := Device.GetAgent()
         if (Player := Tracked?):
-            Print("参照中のプレイヤーがいる")
+            Print("There is a referenced player")
         else:
-            Print("参照中のプレイヤーはいない")
+            Print("There is no referenced player")
 ```

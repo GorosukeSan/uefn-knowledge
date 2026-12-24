@@ -20,6 +20,6 @@ Cosh<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# カテナリー曲線の高さ（A > 0）
+# Height of a catenary curve (A > 0)
 CatenaryY(X:float, A:float)<reads>:float = A * Cosh(X / A)
 ```

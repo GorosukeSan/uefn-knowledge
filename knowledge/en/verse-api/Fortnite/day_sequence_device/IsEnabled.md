@@ -24,14 +24,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 有効なら成功し、無効なら失敗する（`<decides>`）。
+# Succeeds if enabled and fails if disabled (`<decides>`).
 isenabled_example := class(creative_device):
     @editable
     Target:day_sequence_device = day_sequence_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Target.IsEnabled[]):
-            Print("IsEnabled が成功した")
+            Print("IsEnabled succeeded")
         else:
-            Print("IsEnabled が失敗した")
+            Print("IsEnabled failed")
 ```

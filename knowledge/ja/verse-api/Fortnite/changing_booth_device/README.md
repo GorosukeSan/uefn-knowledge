@@ -17,5 +17,5 @@ changing_booth_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PlayerEnterEvent` | `PlayerEnterEvent<public>:listenable(player) = external {}` | Signaled when a `player` enters the changing booth device. |
-| `PlayerExitEvent` | `PlayerExitEvent<public>:listenable(player) = external {}` | Signaled when a `player` exits the changing booth device. |
+| `PlayerEnterEvent` | `PlayerEnterEvent<public>:listenable(player) = external {}` | `player` が changing booth device に入ったときに通知する。 |
+| `PlayerExitEvent` | `PlayerExitEvent<public>:listenable(player) = external {}` | `player` が changing booth device から出たときに通知する。 |

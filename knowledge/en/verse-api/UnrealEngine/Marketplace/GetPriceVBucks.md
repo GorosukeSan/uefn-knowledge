@@ -23,3 +23,6 @@ using { /Verse.org/Simulation }
 Show(Price:price_vbucks):void =
     Print("price: {GetPriceVBucks(Price)} V-Bucks")
 ```
+
+## Related
+- [price_vbucks](../price_vbucks/README.md)

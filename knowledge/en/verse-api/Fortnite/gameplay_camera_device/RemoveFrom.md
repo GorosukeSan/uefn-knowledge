@@ -23,7 +23,7 @@ RemoveFrom<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# カメラを`Agent`のカメラスタックから外す。アクティブだった場合は、スタックの次のカメラに切り替わる。
+# Removes the camera from `Agent`'s camera stack. If it was active, the next camera in the stack takes over.
 removefrom_example := class(creative_device):
     @editable
     Target:gameplay_camera_first_person_device = gameplay_camera_first_person_device{}

@@ -27,5 +27,5 @@ getinitialspawntimerlength_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("最初に出るまで {Device.GetInitialSpawnTimerLength()} 秒")
+        Print("Time until the first spawn {Device.GetInitialSpawnTimerLength()} seconds")
 ```

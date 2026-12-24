@@ -27,6 +27,6 @@ endround_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人のチームを勝者にしてラウンドを終える。
+        # Ends the round with the team of whoever pressed it as the winner.
         Device.EndRound(Agent)
 ```

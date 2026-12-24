@@ -21,7 +21,7 @@ ShowText<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ビルボードのテキストを表示する。
+# Shows the billboard text.
 showtext_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

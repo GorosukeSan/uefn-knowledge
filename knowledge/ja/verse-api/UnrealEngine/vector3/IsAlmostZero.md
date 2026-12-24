@@ -22,8 +22,8 @@
 
 ## 注意点
 - 負の許容誤差は常に失敗する。
-- 2 つのベクトルの比較は `IsAlmostEqual[V1, V2, Tol]`（[../SpatialMath/IsAlmostEqual.md](../SpatialMath/IsAlmostEqual.md)）。
-- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/IsAlmostZero.md](../../Verse/vector3/IsAlmostZero.md)。
+- 2 つのベクトルの比較は `IsAlmostEqual[V1, V2, Tol]`（[../SpatialMath/IsAlmostEqual.md](../SpatialMath/README.md)）。
+- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/IsAlmostZero.md](../../Verse/vector3/README.md)。
 
 ## 例
 ```verse

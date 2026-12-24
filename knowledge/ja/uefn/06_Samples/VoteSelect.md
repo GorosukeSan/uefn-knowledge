@@ -149,7 +149,7 @@ vote_listener := class:
 ```verse
         if (Winner := Winners[GetRandomInt(0, Winners.Length - 1)], Trigger := ResultTriggers[Winner]):
 ```
-配列の読み取りは失敗する可能性があるので、番号とトリガーの両方が取れたときだけ進みます。番号が対応するトリガーが無ければ、表示も仕掛けも動きません。`GetRandomInt`は両端を含むので、上限は`Length - 1`です。`<transacts>`なので、条件の中でも呼べます（[GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)）。
+配列の読み取りは失敗する可能性があるので、番号とトリガーの両方が取れたときだけ進みます。番号が対応するトリガーが無ければ、表示も仕掛けも動きません。`GetRandomInt`は両端を含むので、上限は`Length - 1`です。`<transacts>`なので、条件の中でも呼べます（[GetRandomInt](../../verse-api/Verse/Random/README.md)）。
 
 ### 抜けた人の票は、残す分で作り直して消す
 消さないと、もういない人の票で結果が決まることがあります。`OnPlayerRemoved`は、退出した人以外の票を新しいmapに写して入れ替えます。合計を別に持っていないので、直すのは票の一覧だけで済みます（[map](../../verse-language/map.md)）。

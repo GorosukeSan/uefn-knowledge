@@ -1,7 +1,18 @@
 # vertical_alignment
 
-> 要約: `widget` の垂直方向の配置モードを表す列挙型。
+> 要約: もらった場所の中で、ウィジェットを上・中央・下のどこに置くか、高さいっぱいに広げるかを選ぶ値です。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+| 値 | 置き方 | よく使う場面 |
+| --- | --- | --- |
+| `Center` | 中央。スロットで省いたときの値 | アイコンと文字を並べた行 |
+| `Top` | 上端 | 高さの違うカードを並べるとき |
+| `Bottom` | 下端 | 大きい数字の横の単位 |
+| `Fill` | 高さいっぱいに広げる | 下地、縦の区切り線 |
+
+使う場所は[horizontal_alignment](../horizontal_alignment/README.md)と同じです。
+
+縦に並べる`stack_box`では、上から詰めて並ぶため、1つ1つの高さに余りがありません。`Bottom`にしても動かないので、下へ寄せたいスロットに`Distribution := option{1.0}`を付けて、先に場所を広げます（[stack_box_slot](../stack_box_slot/README.md)）。
 
 ## 宣言
 ```verse
@@ -17,5 +28,5 @@ vertical_alignment<native><public> := enum:
     Fill
 ```
 
-## 仕様（宣言）
-- `stack_box` の `Orientation` が `Vertical` のとき、主軸は縦。`Distribution` は主軸の余白の分け方で、`VerticalAlignment` は `Distribution` でもらった領域の中での位置になる（digest の「揃えは領域ができた後」から読める）。
+## 関連
+- [horizontal_alignment](../horizontal_alignment/README.md)

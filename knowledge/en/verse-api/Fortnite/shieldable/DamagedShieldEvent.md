@@ -34,5 +34,5 @@ damagedshieldevent_example := class(creative_device):
         Target.DamagedShieldEvent().Subscribe(OnShieldDamaged)
 
     OnShieldDamaged(Result:damage_result):void =
-        Print("シールドがダメージを受けた")
+        Print("The shield took damage")
 ```

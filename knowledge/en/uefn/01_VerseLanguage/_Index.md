@@ -43,6 +43,7 @@ Verse language rules and pitfalls. Each page starts with a summary and the UEFN 
 
 ## Builds, conventions, APIs and version migration
 - [CompileErrorCodes](CompileErrorCodes.md) — Compile error numbers and workarounds (quick reference)
+- [RuntimeSymptoms](RuntimeSymptoms.md) — Runtime symptoms and their causes (quick reference)
 - [CodingConventions](CodingConventions.md) — Verse coding conventions (checklist)
 - [ApiBehaviorGotchas](ApiBehaviorGotchas.md) — Gotchas in the behaviour of APIs called from Verse
 - [VersionMigration](VersionMigration.md) — Verse API migration when updating UEFN versions

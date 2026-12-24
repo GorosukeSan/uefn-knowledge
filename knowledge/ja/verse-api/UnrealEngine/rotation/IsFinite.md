@@ -18,7 +18,7 @@
 - v44.00: `単位回転 / Yaw90 の IsFinite[]` → `identity=ok yaw90=ok`
 
 ## 注意点
-- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/IsFinite.md)。
+- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/README.md)。
 
 ## 例
 ```verse

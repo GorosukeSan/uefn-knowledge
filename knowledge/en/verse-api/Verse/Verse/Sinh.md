@@ -20,6 +20,6 @@ Sinh<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 有限の範囲に収まる X だけ Sinh を使う
+# Use Sinh only for X that stays within a finite range
 SafeSinh(X:float)<reads>:float = Sinh(Clamp(X, -700.0, 700.0))
 ```

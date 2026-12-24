@@ -30,5 +30,5 @@ getregisteredagents_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Registered := Device.GetRegisteredAgents()
-        Print("登録済み: {Registered.Length} 人")
+        Print("Registered: {Registered.Length}")
 ```

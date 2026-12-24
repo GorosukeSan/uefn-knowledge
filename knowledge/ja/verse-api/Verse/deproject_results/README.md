@@ -20,8 +20,8 @@ deproject_results<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Origin` | `Origin<native>:(/Verse.org/SpatialMath:)vector3` | World space position of the camera (the ray's origin). This is the camera eye point, not the near plane — a trace starting here may intersect geometry between t |
-| `Direction` | `Direction<native>:(/Verse.org/SpatialMath:)vector3` | Normalized world space direction vector of the ray, pointing from the camera through the given viewport coordinate into the scene. |
+| `Origin` | `Origin<native>:(/Verse.org/SpatialMath:)vector3` | カメラのワールド空間の位置（ray の始点）。これはニア面ではなくカメラの視点なので、ここから始めるトレースは、カメラとニア面の間にある画面に映らないジオメトリに当たることがある。衝突フィルタでプレイヤーの pawn を無視するか、始点を Direction に沿ってニアクリップ距離より先へ進める。 |
+| `Direction` | `Direction<native>:(/Verse.org/SpatialMath:)vector3` | カメラから指定した viewport 座標を通ってシーンへ向かう、ray の正規化されたワールド空間の方向ベクトル。 |
 
 ## 例
 ```verse

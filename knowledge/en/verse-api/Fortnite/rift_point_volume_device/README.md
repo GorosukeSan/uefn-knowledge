@@ -67,8 +67,8 @@ rift_point_volume_device<public> := class<concrete><final>(creative_device_base,
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the volume. |
-| [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-| [Enable](Enable.md) | Enables the device, allowing the Rift Point to be planted. |
-| [Disable](Disable.md) | Disables the device, preventing the Rift Point from being planted. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it’s disabled. |
+| `IsInVolume` | Is true when `Agent` is in the volume. |
+| `GetAgentsInVolume` | Returns an array of agents that are currently occupying the volume. |
+| `Enable` | Enables the device, allowing the Rift Point to be planted. |
+| `Disable` | Disables the device, preventing the Rift Point from being planted. |
+| `IsEnabled` | Succeeds if the component is enabled, fails if it’s disabled. |

@@ -52,17 +52,17 @@ guard_actions_component<native><public> := class<final_super><epic_internal>(npc
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [RoamAround](RoamAround.md) | Roam around the current position. Use 'Tether' to specify the radius; otherwise, the Fortnite guard will roam anywhere. |
-| [MoveInRangeToAttack](MoveInRangeToAttack.md) | Move in range to attack the current target. |
-| [Crouch](Crouch.md) | Change stance to crouch. Will never complete unless interrupted. |
-| [StandUp](StandUp.md) | Go back to standing. |
-| [Jump](Jump.md) | Trigger a jump. |
-| [Slide](Slide.md) | Trigger a slide. |
-| [PlayRandomEmote](PlayRandomEmote.md) | Play a random emote from the character emotes bank. |
-| [Revive](Revive.md) | Revive the specified target. |
-| [Attack](Attack.md) | Attack the target. The target must have been detected. |
-| [Tether](Tether.md) | Tether the NPC to a position. 'Radius' is in centimeters. |
-| [Untether](Untether.md) | Untether the NPC. |
+| [RoamAround](RoamAround.md) | 現在位置の周辺をうろつく。完了まで待機する（`<suspends>`）。`?MovementType`で移動方法を指定できる。結果は`result(void, ai_action_error_type)`で返る。 |
+| [MoveInRangeToAttack](MoveInRangeToAttack.md) | 現在の標的を攻撃できる範囲まで移動する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Crouch](Crouch.md) | スタンスをしゃがみに変える。中断されない限り完了しない（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [StandUp](StandUp.md) | 立ち姿勢に戻る。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Jump](Jump.md) | ジャンプを実行する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Slide](Slide.md) | スライディングを実行する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [PlayRandomEmote](PlayRandomEmote.md) | キャラクターのエモート集からランダムに1つ再生する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Revive](Revive.md) | 指定した`Target`を蘇生する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Attack](Attack.md) | 検知済みの`Target`を攻撃する。完了まで待機する（`<suspends>`）。結果は`result(void, ai_action_error_type)`で返る。 |
+| [Tether](Tether.md) | NPCを指定の位置（`vector3`）または`entity`の周囲に繋ぎ止める。`Radius`はセンチメートル単位。 |
+| [Untether](Untether.md) | NPCの繋ぎ止めを解除する。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

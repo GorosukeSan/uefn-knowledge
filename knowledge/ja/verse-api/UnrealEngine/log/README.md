@@ -27,11 +27,11 @@ log<native><public> := class:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:subtype(log_channel)` | Channel class name will be added as a prefix used when printing the message e.g. '[log_channel]: #Message |
-| `DefaultLevel` | `DefaultLevel<native><predicts><public>:log_level = external {}` | Sets the default log level of the displayed message. See log_level enum for more info on log levels. Defaults to log_level.Normal. |
+| `Channel` | `Channel<native><public>:subtype(log_channel)` | メッセージを出力するとき、チャンネルのクラス名が接頭辞として付く。例: '[log_channel]: #Message |
+| `DefaultLevel` | `DefaultLevel<native><predicts><public>:log_level = external {}` | 表示するメッセージのデフォルトのログレベルを設定する。ログレベルの詳細は log_level の enum を参照。デフォルトは log_level.Normal。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Print](Print.md) | Print `Message` using the given log level. |
-| [PrintCallStack](PrintCallStack.md) | Prints the current script call stack using the given log level. |
+| [Print](Print.md) | ログに出す（log_channel ごと、レベル付き）。 |
+| [PrintCallStack](PrintCallStack.md) | 指定したログレベルで、現在のスクリプトのコールスタックを出力する。 |

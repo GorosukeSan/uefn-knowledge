@@ -24,19 +24,19 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 対象を攻撃する。
+# Attacks the target.
 attack_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 最初にスポーンした見張りに対して動かす
+        # Run it on the first guard that spawns
         Guard := Spawner.SpawnedEvent.Await()
         if (Character := Guard.GetFortCharacter[], Entity := Character.GetEntity[], Actions := Entity.GetComponent[guard_actions_component]):
             if (Player := GetPlayspace().GetPlayers()[0], PlayerCharacter := Player.GetFortCharacter[], Target := PlayerCharacter.GetEntity[]):
                 Result := Actions.Attack(Target)
                 if (Result.GetSuccess[]):
-                    Print("Attack: 成功")
+                    Print("Attack: succeeded")
                 else:
-                    Print("Attack: 失敗")
+                    Print("Attack: failed")
 ```

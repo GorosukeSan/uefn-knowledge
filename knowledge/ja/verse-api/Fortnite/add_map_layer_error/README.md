@@ -1,6 +1,6 @@
 # add_map_layer_error
 
-> 要約: Error returned when a layer cannot be added.
+> 要約: レイヤーを追加できないときに返されるエラー。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

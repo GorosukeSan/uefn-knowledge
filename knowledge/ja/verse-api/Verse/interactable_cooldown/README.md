@@ -23,9 +23,9 @@ interactable_cooldown<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | The number of seconds after a successful interaction, before being able to initiate a subsequent interaction for anyone. This is only used if duration is greate |
-| `RemainingDuration` | `var<public> RemainingDuration<public>:float = external {}` | The remaining cooldown, in seconds, before new interactions can be initiated on this component. |
-| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(tuple()) = external {}` | Event which fires when the shared cooldown expires. |
+| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | interaction が成功した後、誰であれ次の interaction を始められるようになるまでの秒数。0.0 より大きい場合にだけ使われる。この値を変えても RemainingDuration には影響しない。component でクールダウンが始まると、他の interaction はすべてキャンセルされる。 |
+| `RemainingDuration` | `var<public> RemainingDuration<public>:float = external {}` | この component で新しい interaction を始められるようになるまでの、クールダウンの残り秒数。 |
+| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(tuple()) = external {}` | 共有のクールダウンが終わったときに通知する。 |
 
 ## 実機での挙動
 - v44.00: `interactable_cooldown{} の既定値` → `default=(duration=0.000000,remaining=0.000000)`

@@ -22,7 +22,7 @@
 - v44.00: `Yaw90.UnrotateBy(Yaw30) / 単位回転.UnrotateBy(Pitch45)` → `yaw90-yaw30=(60.000000,0.000000,0.000000) id-pitch45=(0.000000,-45.000000,0.000000)`
 
 ## 注意点
-- `/Verse.org/SpatialMath` には v43.12 時点で `UnrotateBy` は無い。`Invert` と `operator'*'` で書く（[../../Verse/rotation/Invert.md](../../Verse/rotation/Invert.md)）。
+- `/Verse.org/SpatialMath` には v43.12 時点で `UnrotateBy` は無い。`Invert` と `operator'*'` で書く（[../../Verse/rotation/Invert.md](../../Verse/rotation/README.md)）。
 
 ## 例
 ```verse

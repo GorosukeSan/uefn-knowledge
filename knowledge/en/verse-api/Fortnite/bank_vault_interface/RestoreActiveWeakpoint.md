@@ -23,7 +23,7 @@ RestoreActiveWeakpoint<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# アクティブなウィークポイントを全回復する。デバイスが有効で、アクティブなウィークポイントが必要。
+# Fully restores the active weak point. Requires the device to be enabled and an active weak point.
 restoreactiveweakpoint_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

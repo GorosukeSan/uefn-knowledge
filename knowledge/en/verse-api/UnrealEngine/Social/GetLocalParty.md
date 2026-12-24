@@ -27,6 +27,6 @@ using { /Verse.org/AgentGroup }
 using { /Verse.org/Simulation }
 
 PartySize(Player:player)<reads>:int =
-    # プレイヤーのパーティのメンバー数
+    # Number of members in the player's party
     Player.GetLocalParty().GetMemberMap().Length
 ```

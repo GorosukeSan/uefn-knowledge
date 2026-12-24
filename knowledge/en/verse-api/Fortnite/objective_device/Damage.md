@@ -34,5 +34,5 @@ damage_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Device.Damage(25.0)
-        Print("体力 {Device.GetHealth()}")
+        Print("Health {Device.GetHealth()}")
 ```

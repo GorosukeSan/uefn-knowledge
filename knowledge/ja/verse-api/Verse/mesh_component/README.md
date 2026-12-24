@@ -1,7 +1,63 @@
 # mesh_component
 
-> 要約: エンティティの位置に `mesh` を描画するコンポーネント（`enableable` を実装）。衝突・クエリ・可視などの設定を持つ。
+> 要約: `entity`の位置にメッシュを表示し、当たり判定を持たせます。床や壁のような見える物だけでなく、「人が入ったか」を調べる範囲にもこれを使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+この型そのものを作るのではなく、`cube`や、プロジェクトに入れたメッシュごとに作られる派生の`component`を付けます。コードからは`GetComponent[mesh_component]`で、メッシュの種類を問わずに取り出せます。
+
+見た目と当たりは別々に切り替えられます。目的ごとの組み合わせは次のとおりです。
+
+| したいこと | `Visible` | `Queryable` |
+| --- | --- | --- |
+| 普通の床や壁 | `true` | `true` |
+| 見えない壁 | `false` | `true` |
+| 見えるけれど通り抜けられる飾り | `true` | `false` |
+| 一時的に消した物 | `false` | `false` |
+
+## 使い方
+触れた人だけを数えて、しばらく消える的の例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 重なり（Overlap）の当たりを持つメッシュと同じ entity に付ける
+touch_target_component<public> := class<final_super>(component):
+    @editable
+    GoneSeconds:float = 5.0
+
+    var HitCount:int = 0
+
+    OnSimulate<override>()<suspends>:void =
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            loop:
+                Other := Mesh.EntityEnteredEvent.Await()
+                if (Agent := Other.GetComponent[possessable_component].Agent?):
+                    set HitCount += 1
+                    Print("hit {HitCount}")
+                    HideForAWhile(Mesh)
+
+    HideForAWhile(Mesh:mesh_component)<suspends>:void =
+        set Mesh.Visible = false
+        set Mesh.Queryable = false
+        defer:
+            set Mesh.Visible = true
+            set Mesh.Queryable = true
+        Sleep(GoneSeconds)
+```
+
+渡される`Other`は、重なった相手の`entity`です。人かどうかは、キャラクターの`entity`に付いている`possessable_component`から`Agent?`をたどって調べます。物が触れただけなら、ここで外れます。
+
+## 動きと注意点
+**人がぶつかるかどうかを決めるのは`Queryable`です。** 名前からは`Collidable`を切りたくなりますが、`Collidable`だけを`false`にしても、人は乗れて、ぶつかります（v44.10）。`Queryable`を切ると、すり抜けると同時に`EntityEnteredEvent`も届かなくなります。
+
+**範囲として使うメッシュは、当たりの設定が重なり（Overlap）の物にします。** 標準の`cube`のままでは、入ろうとした人が押し出されます。取り込んだメッシュに単純コリジョンが無いと、`EntityEnteredEvent`は届きません（v43.00）。最初から中にいた人のぶんも届かないことがあるので、開始時には位置で確かめます（[範囲検知の設計](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)）。
+
+**`Disable()`は、表示も当たりもまとめて止めます。** ただし`Visible`や`Queryable`の値は書き換えません。`Disable()`の間に`Visible`を読むと`true`のままで、`Visible`を`false`にした物は`Enable()`しても見えません（v44.00）。片方の方法に決めて切り替えると、混乱しません。
+
+`CanAffectNavigation`は、NPCがこのメッシュを避けて歩くかに関わります。digestによると、効くのは人を止める当たりがある場合で、切るとNPCは避けて通らなくなります。
 
 ## 宣言
 ```verse
@@ -42,36 +98,22 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Collidable` | `var Collidable<public>:logic = external {}` | Enable/disable collision on this mesh. If enabled, meshes may collide in the physics simulation. |
-| `Queryable` | `var Queryable<public>:logic = external {}` | Enable/disable spatial queries against this mesh. Disabling this field will also disable EntityEnteredEvent/EntityExitedEvent. |
-| `Visible` | `var Visible<public>:logic = external {}` | Enable/disable visibility of this mesh. |
-| `CanAffectNavigation` | `var CanAffectNavigation<public>:logic = external {}` | When enabled, this mesh's collision can contribute to AI navigation. Still requires collision that blocks pawns. Use with care: NPCs will not route around meshe |
-| `EntityEnteredEvent` | `EntityEnteredEvent<native><public>:listenable(entity) = external {}` | Triggered at the beginning of each tick when another entity first overlaps this entity. |
-| `EntityExitedEvent` | `EntityExitedEvent<native><public>:listenable(entity) = external {}` | Triggered at the beginning of each tick when another entity is no longer overlapping this entity |
+| フィールド | 説明 |
+| --- | --- |
+| `Collidable` | 物理シミュレーションでほかのメッシュとぶつかるか |
+| `Queryable` | 人がぶつかるか、`FindOverlapHits`などの検索や出入りのイベントの対象になるか |
+| `Visible` | 見えるか |
+| `CanAffectNavigation` | NPCの経路の計算に入れるか。値はクライアントに複製されません |
+| `EntityEnteredEvent` | ほかの`entity`が重なり始めたときに、その`entity`を渡します |
+| `EntityExitedEvent` | ほかの`entity`が離れたときに、その`entity`を渡します |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables rendering of this mesh. |
-| [Disable](Disable.md) | Disables rendering of this mesh. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it's disabled. |
+| `Enable` | `Disable()`で止めた表示と当たりを戻します |
+| `Disable` | 表示と当たりをまとめて止めます |
+| `IsEnabled` | `Disable()`されていなければ成功します。`Visible`は見ません |
 
-## 実機での挙動
-- v44.10: 人が乗る・ぶつかるかを決めるのは `Queryable`。`Collidable = false` だけでは人は止まる（→ MeshCollision）
-
-## 仕様
-- `Enabled`（`Enable` / `Disable` で切り替える状態）とは別。UEFN 実機の記録: Disable → Enable のあとも `Visible` / `Collidable` / `Queryable` の値は保たれ、`Visible = false` にして `Enable` しても `Visible` は戻らない。
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接継承できない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-HideAndSolidify(M:mesh_component):void =
-    set M.Visible = false
-    set M.Collidable = false
-```
+## 関連
+- [当たり判定の決まり](../../../uefn/02_SceneGraphDesign/MeshCollision.md)
+- [範囲検知の設計](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)

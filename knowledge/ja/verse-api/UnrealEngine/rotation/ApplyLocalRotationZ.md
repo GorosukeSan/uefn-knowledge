@@ -14,7 +14,7 @@
 - 拡張関数: `rotation` の値に対して `X.ApplyLocalRotationZ(...)` と呼ぶ
 
 ## 仕様
-- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)）。
+- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)）。
 - `Q * D`（ローカル）は今の向きの軸で、`D * Q`（ワールド）はワールドの軸で回す。
 - 実機記録（Pitch 90 にローカル Z 90 で Y → (0, 0, -1)）。
 

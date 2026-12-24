@@ -1,7 +1,34 @@
 # margin
 
-> 要約: `widget` と隣接要素との外側の間隔を各辺ごとに指定する構造体。`Left`・`Top`・`Right`・`Bottom` を持つ。
+> 要約: 左・上・右・下の4つの長さをまとめた値です。余白として使う場所と、位置と大きさとして使う場所があり、意味が変わります。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 渡す場所と意味
+| 渡す場所 | `Left`・`Top` | `Right`・`Bottom` |
+| --- | --- | --- |
+| [stack_box_slot](../stack_box_slot/README.md)・[overlay_slot](../overlay_slot/README.md)の`Padding` | 左と上の余白 | 右と下の余白 |
+| [canvas_slot](../canvas_slot/README.md)の`Offsets`（基準が1点） | 基準からのずれ | 幅と高さ |
+| [canvas_slot](../canvas_slot/README.md)の`Offsets`（引き伸ばすとき） | 左と上のすき間 | 右と下のすき間 |
+
+長さは1920×1080の画面での1ピクセルを1とする単位で、省いた辺は0です。
+
+## 使い方
+4辺とも同じ余白や、左右・上下でそろえた余白は何度も書くので、小さな関数にしておくと読みやすくなります。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Temporary/UI }
+
+# 4辺とも同じ
+UniformMargin<public>(Size:float)<computes>:margin =
+    margin{Left := Size, Top := Size, Right := Size, Bottom := Size}
+
+# 左右と上下でそろえる
+SymmetricMargin<public>(Horizontal:float, Vertical:float)<computes>:margin =
+    margin{Left := Horizontal, Top := Vertical, Right := Horizontal, Bottom := Vertical}
+```
+
+`Padding := UniformMargin(16.0)`のように使います。
 
 ## 宣言
 ```verse
@@ -21,14 +48,5 @@ margin<native><public> := struct<concrete><computes>:
     Bottom<native><public>:float = external {}
 ```
 
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Left` | `Left<native><public>:float = external {}` | The left edge spacing. |
-| `Top` | `Top<native><public>:float = external {}` | The top edge spacing. |
-| `Right` | `Right<native><public>:float = external {}` | The right edge spacing. |
-| `Bottom` | `Bottom<native><public>:float = external {}` | The bottom edge spacing. |
-
-## 仕様（宣言）
-- `MakeCanvasSlot` で `?Size` を渡すと `Offsets` は `(Position.X, Position.Y, Size.X, Size.Y)` になる（実機: offsets=(L=100,T=50,R=200,B=40)）。Right と Bottom に入るのは右端・下端の座標ではなく、幅と高さ。
-- `margin` の 4 つは `float` なので、NaN や Inf も型としては入る。
+## 関連
+- [canvas_slot（配置の考え方）](../canvas_slot/README.md)

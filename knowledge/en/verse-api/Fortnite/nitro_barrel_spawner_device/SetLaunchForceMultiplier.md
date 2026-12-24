@@ -25,6 +25,6 @@ setlaunchforcemultiplier_example := class(creative_device):
     Device:nitro_barrel_spawner_device = nitro_barrel_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 倍率は 0.25〜2.0 の範囲に丸められる。
+        # The multiplier is clamped to the range of 0.25 to 2.0.
         Device.SetLaunchForceMultiplier(1.5)
 ```

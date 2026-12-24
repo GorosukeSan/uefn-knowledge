@@ -26,6 +26,6 @@ begin_example := class(creative_device):
     Device:pulse_trigger_device = pulse_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        # ダメージパルスを開始する。
+        # Starts the damage pulse.
         Device.Begin()
 ```

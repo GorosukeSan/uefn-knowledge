@@ -67,7 +67,9 @@ if (Q := Total / Count):        # Count = 0 なら失敗
 ```
 
 ### 4. intの範囲は実行環境で違う
-Verse VMのintは任意精度ですが、BPVM（現行のUEFN系）は64ビットです。あふれると実行時エラーになります。64ビットを超えるintは、文字列補間も永続化もできないので（→ [PersistableTypeRules](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。
+BPVMのintは64ビットで、計算があふれた時点で実行時エラーになります。VerseVMのintは任意精度なので、計算では止まりません（v44.00のセッション）。ただし、64ビットを超えた値を文字列にしたり`Mod`に渡したりすると、そこで実行時エラーになります（[verse-language/int](../../verse-language/int.md)）。
+
+64ビットを超えるintは永続化もできないので（→ [PersistableTypeRules](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。どちらのVMで動いているかの見分け方は、[UseVerseVmOption](../05_Tooling_AIWorkflow/UseVerseVmOption.md)にあります。
 
 ```verse
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))

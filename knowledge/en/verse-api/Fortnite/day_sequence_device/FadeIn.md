@@ -21,7 +21,7 @@ FadeIn<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `FadeSpeed` の速度でこのデバイスの視覚効果をフェードインする。
+# Fades in the visual effects of this device at the speed of `FadeSpeed`.
 fadein_example := class(creative_device):
     @editable
     Target:day_sequence_device = day_sequence_device{}

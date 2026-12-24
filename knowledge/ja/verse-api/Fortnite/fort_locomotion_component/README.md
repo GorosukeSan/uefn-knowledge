@@ -66,13 +66,13 @@ fort_locomotion_component<native><public> := class<final_super><epic_internal>(c
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `WalkSpeed` `@editable` | `var<private> WalkSpeed<native><public>:float = external {}` | Minimum movement speed (cm/s) the character can move. Clamps at 0.0. |
-| `JogSpeed` `@editable` | `var<private> JogSpeed<native><public>:float = external {}` | Ground speed while jogging, in cm/s. The character is always running when moving forward, so this applies when it isn't, such as backward. |
-| `RunSpeed` `@editable` | `var<private> RunSpeed<native><public>:float = external {}` | Ground speed while running, in cm/s. By default, the character is always considered to be running when moving forward, so this is the forward speed. |
-| `Acceleration` `@editable` | `var<private> Acceleration<native><public>:float = external {}` | Sets the maximum acceleration, which is the rate of change of velocity. |
-| `AirControl` `@editable` | `var<private> AirControl<native><public>:float = external {}` | Degree of horizontal control, from 0.0 to 1.0, the character has while airborne. |
-| `SidewaysSpeedModifier` `@editable` | `var SidewaysSpeedModifier<override><native>:float = external {}` | Ground speed multiplier, from 0.0 to 1.0, while moving sideways. |
-| `BackwardSpeedModifier` `@editable` | `var BackwardSpeedModifier<override><native>:float = external {}` | Ground speed multiplier, from 0.0 to 1.0, while moving backwards. |
+| `WalkSpeed` `@editable` | `var<private> WalkSpeed<native><public>:float = external {}` | キャラクターが移動できる最低の移動速度（cm/s）。下限は0.0。 |
+| `JogSpeed` `@editable` | `var<private> JogSpeed<native><public>:float = external {}` | ジョギング中の地上での速さ（cm/s）。前進中のキャラクターは常に走っているため、この値は後ろ向きなど走っていないときに使われる。 |
+| `RunSpeed` `@editable` | `var<private> RunSpeed<native><public>:float = external {}` | 走り中の地上での速さ（cm/s）。標準では前進中のキャラクターは常に走っている扱いになるため、これが前進の速さになる。 |
+| `Acceleration` `@editable` | `var<private> Acceleration<native><public>:float = external {}` | 最大加速度（速度の変化の割合）を設定する。 |
+| `AirControl` `@editable` | `var<private> AirControl<native><public>:float = external {}` | 空中にいる間にキャラクターを水平方向に操作できる度合い（0.0〜1.0）。 |
+| `SidewaysSpeedModifier` `@editable` | `var SidewaysSpeedModifier<override><native>:float = external {}` | 横移動しているときの地上速度の倍率（0.0〜1.0）。 |
+| `BackwardSpeedModifier` `@editable` | `var BackwardSpeedModifier<override><native>:float = external {}` | 後ろに移動しているときの地上速度の倍率（0.0〜1.0）。 |
 | `EnterInAirEvent` | `EnterInAirEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitInAirEvent` | `ExitInAirEvent<native><public>:listenable(entity) = external {}` |  |
 

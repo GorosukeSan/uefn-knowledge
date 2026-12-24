@@ -28,5 +28,5 @@ getcountedagents_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Counted := Device.GetCountedAgents()
-        Print("数に入っている人: {Counted.Length}")
+        Print("Players in the count: {Counted.Length}")
 ```

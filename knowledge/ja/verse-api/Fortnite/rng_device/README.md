@@ -49,15 +49,15 @@ rng_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `WinEvent` | `WinEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number >= *Winning Value*. |
-| `LoseEvent` | `LoseEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number < *Winning Value*. |
-| `RolledMaxEvent` | `RolledMaxEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number = maximum. |
-| `RolledMinEvent` | `RolledMinEvent<public>:listenable(tuple()) = external {}` | Signaled when the generated number = minimum. |
+| `WinEvent` | `WinEvent<public>:listenable(tuple()) = external {}` | 生成された数値が *Winning Value* 以上だったときに通知する。 |
+| `LoseEvent` | `LoseEvent<public>:listenable(tuple()) = external {}` | 生成された数値が *Winning Value* 未満だったときに通知する。 |
+| `RolledMaxEvent` | `RolledMaxEvent<public>:listenable(tuple()) = external {}` | 生成された数値が最大値だったときに通知する。 |
+| `RolledMinEvent` | `RolledMinEvent<public>:listenable(tuple()) = external {}` | 生成された数値が最小値だったときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Activate](Activate.md) | Randomly generate a number between *Value Limit 1* and *Value Limit 2*. * If the number is >= *Winning Value* then `WinE |
-| [Cancel](Cancel.md) | Cancels the active number generation. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Activate](Activate.md) | *Value Limit 1* と *Value Limit 2* の間で乱数を生成する。*Winning Value* 以上なら `WinEvent`、未満なら `LoseEvent`、最小値なら `RolledMinEvent`、最大値なら `RolledMaxEvent` が発火し、`Agent` はロールイベントのインスティゲーターとして使われる。 |
+| [Cancel](Cancel.md) | 進行中の数値生成をキャンセルする。 |

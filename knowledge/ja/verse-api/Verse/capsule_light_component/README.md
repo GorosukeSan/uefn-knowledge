@@ -27,10 +27,10 @@ capsule_light_component<native><public> := class<final>(light_component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Intensity` | `var Intensity<public>:float = external {}` | Set the visible light intensity emitted in SI unit Candela. Specified before ColorFilter (which multiplies each color component after the intensity calculation |
-| `AttenuationRadius` | `var AttenuationRadius<public>:?float = external {}` | The bounds of the light's visible influence. This clamping of the light's influence is not physically correct but very important for performance, larger lights |
-| `SourceRadius` | `var SourceRadius<public>:float = external {}` | Radius of the source capsule shape in centimeters around the local Z axis. Note that light shapes which intersect shadow casting geometry can cause shadowing ar |
-| `SourceLength` | `var SourceLength<public>:float = external {}` | Length of the source capsule shape in centimeters along the local Z axis. Note that light shapes which intersect shadow casting geometry can cause shadowing art |
+| `Intensity` | `var Intensity<public>:float = external {}` | 放つ可視光の強さを SI 単位の Candela で設定する。ColorFilter より前の値として指定する（ColorFilter は強さの計算後に各色成分に掛けられるため、実際の光の強さが変わることがある）。 |
+| `AttenuationRadius` | `var AttenuationRadius<public>:?float = external {}` | ライトの影響が見える範囲。影響範囲をここで打ち切るのは物理的には正しくないが、パフォーマンス上とても重要で、大きいライトほど負荷が高くなる。光の減衰は逆二乗の法則に基づく。AttenuationRadius の終端付近では、急な打ち切りを避けるため、光の寄与を 0 へなめらかに落とす補正が追加でかかる。 |
+| `SourceRadius` | `var SourceRadius<public>:float = external {}` | ローカル Z 軸まわりのカプセル形状の光源の半径（センチメートル）。影を落とすジオメトリと光源の形状が交差すると、影が乱れることがある。 |
+| `SourceLength` | `var SourceLength<public>:float = external {}` | ローカル Z 軸に沿ったカプセル形状の光源の長さ（センチメートル）。影を落とすジオメトリと光源の形状が交差すると、影が乱れることがある。 |
 
 ## 例
 ```verse

@@ -26,6 +26,6 @@ add_one_modifier := class(modifier(float)):
 
 Compute(Stack:modifier_stack(float))<transacts>:float =
     Stack.AddModifier(add_one_modifier{})
-    # スタックの modifier を順に通した値
+    # Value after passing through the stack's modifiers in order
     Stack.Evaluate(10.0)
 ```

@@ -26,6 +26,6 @@ using { /Verse.org/Simulation }
 
 enduse_example := class(ability_effect_component):
     Finish()<transacts>:void =
-        # 理由なし（false）で終わらせる
+        # End with no reason (false)
         EndUse(false)
 ```

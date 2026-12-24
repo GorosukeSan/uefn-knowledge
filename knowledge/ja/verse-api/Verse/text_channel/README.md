@@ -39,17 +39,17 @@ text_channel<native><public>(member_info:subtype(has_text_member_info)) := class
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SystemMessageColor` | `var SystemMessageColor<public>:color = external {}` | The color of system and platform messages sent to the chat feed. For example, when a user starts writing to a chat channel, a system message tells them so, "Now |
-| `MessageStyle` | `var MessageStyle<public>:text_message_style = external {}` | Message color and name presentation for the channel. A member carrying their own `MessageStyle` overrides this one. |
+| `SystemMessageColor` | `var SystemMessageColor<public>:color = external {}` | チャットフィードに送られるシステムメッセージとプラットフォームメッセージの色。たとえばユーザーがチャットチャンネルに書き込み始めると、"Now chatting in Team Red." というシステムメッセージで知らせる。 |
+| `MessageStyle` | `var MessageStyle<public>:text_message_style = external {}` | このチャンネルのメッセージの色と名前の見せ方。独自の `MessageStyle` を持つメンバーは、そちらが優先される。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [Chat_text_channel_Variance_Inherited](Chat_text_channel_Variance_Inherited.md) |  |
 | [Chat_text_channel_Variance](Chat_text_channel_Variance.md) |  |
-| [Enable](Enable.md) | Allows users to communicate on the channel. |
-| [Disable](Disable.md) | Disables users from communicating on the channel. |
-| [IsEnabled](IsEnabled.md) | Returns if any user can communicate on the channel. |
+| [Enable](Enable.md) | ユーザーがこのチャンネルで通信できるようにする。 |
+| [Disable](Disable.md) | ユーザーがこのチャンネルで通信できないようにする。 |
+| [IsEnabled](IsEnabled.md) | 誰かがこのチャンネルで通信できる状態なら成功する。失敗することがある（`<decides>`）。 |
 
 ## 例
 ```verse

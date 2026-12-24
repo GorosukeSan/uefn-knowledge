@@ -25,6 +25,6 @@ GetSeconds<public>()<reads>:float
 using { /Verse.org/Simulation }
 
 ElapsedSince(Clock:clock, StartSeconds:float)<reads>:float =
-    # 任意の clock の今の秒数から開始時刻を引く
+    # Subtract the start time from the current seconds of any clock
     Clock.GetSeconds() - StartSeconds
 ```

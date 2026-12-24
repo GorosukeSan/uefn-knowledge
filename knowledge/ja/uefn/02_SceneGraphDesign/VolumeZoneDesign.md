@@ -144,7 +144,8 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 ```verse
 (Owner:entity).SubscribeRounds<public>(Body:type{_()<suspends>:void}):?cancelable =
     if (Manager := Owner.GetFortRoundManager[]):
-        option{Manager.SubscribeRoundStarted(Body)}
+        Subscription := Manager.SubscribeRoundStarted(Body)
+        option{Subscription}
     else:
         false
 ```

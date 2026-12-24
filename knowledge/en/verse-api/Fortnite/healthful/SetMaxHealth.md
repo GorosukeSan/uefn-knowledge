@@ -23,7 +23,7 @@ using { /Fortnite.com/Characters }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# オブジェクトの最大体力を設定する。値は1.0以上に収められ、現在の体力は新旧の最大体力の比率に応じて増減する。
+# Sets the object's maximum health. The value is clamped to 1.0 or more, and the current health scales with the ratio of the new to the old maximum.
 setmaxhealth_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

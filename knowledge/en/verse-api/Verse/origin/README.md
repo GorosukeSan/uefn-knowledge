@@ -26,7 +26,7 @@ origin<native><public> := interface<epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# origin の高さ
+# Height of the origin
 Height(O:origin)<transacts>:float =
     O.GetTransform().Translation.Up
 ```

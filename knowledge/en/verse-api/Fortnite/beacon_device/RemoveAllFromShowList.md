@@ -22,7 +22,7 @@ RemoveAllFromShowList<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 表示リストから `agent` をすべて外す。
+# Removes all `agent`s from the show list.
 removeallfromshowlist_example := class(creative_device):
     @editable
     Target:beacon_device = beacon_device{}

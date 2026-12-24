@@ -21,7 +21,7 @@ AllowCapture<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 占領できるようにする。
+# Allows capturing.
 allowcapture_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

@@ -1,6 +1,6 @@
 # item_component.Drop
 
-> 要約: アイテムをインベントリから出してワールドに置く。出せなければ失敗。
+> 要約: アイテムをインベントリから出して、拾える状態で世界に置きます。倒した相手の持ち物をばらまく、装備を取り上げる、報酬を地面に出す、といったときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
@@ -14,28 +14,52 @@
 (/UnrealEngine.com/Itemization/item_component:)Drop<native><public>(WorldTransform:(/Verse.org/SpatialMath:)transform)<transacts><decides>:void
 ```
 
-- オーバーロード: 2 個
+## 使い方
+`Drop[]`は今の位置のまま、`Drop[位置]`は渡したtransformの場所に置きます。次の例は、罠に入った人の武器を足元へ並べて落とします。
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 挙動のまとめ
-- **もう一度 Drop しても成功した**（digest は「既に世界にあれば失敗」）（v44.00）。
-
-## 実機での挙動
-- v44.00: `インベントリの item を Drop[]` → `drop=ok items=0 parentInv=none`
-- v44.00: `Drop[WorldTransform] で位置を指定して出す → もう一度 Drop` → `dropAt=ok pos=(L=333.000000,U=0.000000,F=0.000000) inScene=t parentInv=none dropAgain=ok events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- v44.00: `どこにも入っていない item（シーンの外）を Drop[] → もう一度` → `orphanDrop=ok inScene=t again=ok`
-
-## 例
+（型チェック済み・v44.10）
 ```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
 using { /UnrealEngine.com/Itemization }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
 
-Throw(Item:item_component)<transacts>:void =
-    # インベントリから出して世界に置く
-    if (Item.Drop[]):
-        Print("dropped")
+# 罠に入った人の武器を、1m ずつずらして足元に落とす
+disarm_trap_device := class(creative_device):
+    @editable
+    Trap:volume_device = volume_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Trap.AgentEntersEvent.Subscribe(OnEnter)
+
+    OnEnter(Agent:agent):void =
+        if (Character := Agent.GetFortCharacter[]):
+            Feet := Character.GetGlobalTransform().Translation
+            for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
+                DropAll(Hotbar, Feet)
+
+    DropAll(Hotbar:fort_inventory_weapon_hotbar_component, Feet:vector3):void =
+        for:
+            Index -> ItemEntity : Hotbar.GetItems()
+            Item := ItemEntity.GetComponent[item_component]
+        do:
+            Place := transform{Translation := Feet + vector3{Left := 100.0 * (Index + 1)}}
+            if (Item.Drop[Place]) {}
 ```
+
+どこにも入っていないアイテムにも使えるので、Verseで作ったアイテムを最初に世界へ出すときもこの関数です。
+
+## 近くに落とすとまとまる
+重ねられる同じアイテムを近くへ続けて落とすと、1つの山にまとまり、位置もずれます（v43.10）。個数を見せたいときは間を空けるか、`AddEntities`でシーンに足してから`SetGlobalTransform`で置きます。
+
+## 失敗を当てにしない
+宣言のコメントでは、すでに世界にある物だと失敗します。v44.00で、`Drop`で出した物にもう一度`Drop[]`を呼ぶと成功しました。「まだ持っているか」を調べたいなら`GetParentInventory[]`を使います。
+
+プレイヤーが自分の操作で落とすのを止める働きも、この関数にはありません。落とせないアイテムの作り方は[アイテムの保持とドロップ](../../../uefn/04_Gameplay_Platform/CustomItemRetentionAndDrop.md)にあります。
+
+## 関連
+- [item_component](README.md)
+- [自作アイテムの作り方](../../../uefn/02_SceneGraphDesign/SceneGraphItemPatterns.md)

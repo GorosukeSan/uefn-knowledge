@@ -25,12 +25,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# デバイスの設定にある出現数の上限値を返す。Spawn を重ねてもこの値で止まらない。
+# Returns the spawn limit from the device settings. Repeated Spawn calls do not stop at this value.
 getspawnlimit_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetSpawnLimit()
-        Print("GetSpawnLimit の値: {Value}")
+        Print("GetSpawnLimit value: {Value}")
 ```

@@ -75,31 +75,31 @@ text_base<native><public> := class<abstract>(widget):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DefaultText` | `DefaultText<native><localizes><public>:message = external {}` | The text to display to the user. Used only during initialization of the widget and not modified by SetText. |
-| `DefaultTextColor` | `DefaultTextColor<native><public>:color = external {}` | The color of the displayed text. Used only during initialization of the widget and not modified by SetTextColor. |
-| `DefaultTextSize` | `DefaultTextSize<native><public>:float = external {}` | The size of the displayed text. Used only during initialization of the widget and not modified by SetTextSize. |
-| `DefaultTextOpacity` | `DefaultTextOpacity<native><public>:type {_X:float where 0.000000 <= _X, _X <= 1.000000} = external {}` | The opacity of the displayed text. Used only during initialization of the widget and not modified by SetTextOpacity. |
-| `DefaultJustification` | `DefaultJustification<native><public>:text_justification = external {}` | The justification to display to the user. Used only during initialization of the widget and not modified by SetJustification. |
-| `DefaultOverflowPolicy` | `DefaultOverflowPolicy<native><public>:text_overflow_policy = external {}` | The policy that determine what happens when the text is longer than its allowed length. Used only during initialization of the widget and not modified by SetOve |
-| `AutoWrap` | `var AutoWrap<public>:logic = external {}` | Whether the text should be automatically wrapped. |
-| `WrapWidth` | `var WrapWidth<public>:float = external {}` | Whether text wraps onto a new line when it's length exceeds this width; if this value is zero or negative, no wrapping occurs. |
-| `WrappingPolicy` | `var WrappingPolicy<public>:text_wrapping_policy = external {}` | The wrapping policy to determine where the line can be broken. |
+| `DefaultText` | `DefaultText<native><localizes><public>:message = external {}` | ユーザーに表示するテキスト。ウィジェットの初期化時にのみ使われ、SetText では変更されない。 |
+| `DefaultTextColor` | `DefaultTextColor<native><public>:color = external {}` | 表示する文字の色。ウィジェットの初期化時にだけ使われ、SetTextColor では書き換わらない。 |
+| `DefaultTextSize` | `DefaultTextSize<native><public>:float = external {}` | 表示する文字の大きさ。ウィジェットの初期化時にだけ使われ、SetTextSize では書き換わらない。 |
+| `DefaultTextOpacity` | `DefaultTextOpacity<native><public>:type {_X:float where 0.000000 <= _X, _X <= 1.000000} = external {}` | 表示する文字の不透明度。ウィジェットの初期化時にだけ使われ、SetTextOpacity では書き換わらない。 |
+| `DefaultJustification` | `DefaultJustification<native><public>:text_justification = external {}` | ユーザーに表示するときの行揃え。ウィジェットの初期化時にだけ使われ、SetJustification では書き換わらない。 |
+| `DefaultOverflowPolicy` | `DefaultOverflowPolicy<native><public>:text_overflow_policy = external {}` | 文字が許される長さを超えたときの扱いを決めるポリシー。ウィジェットの初期化時にだけ使われ、SetOverflowPolicy では書き換わらない。 |
+| `AutoWrap` | `var AutoWrap<public>:logic = external {}` | 文字を自動で折り返すかどうか。 |
+| `WrapWidth` | `var WrapWidth<public>:float = external {}` | 文字の長さがこの幅を超えると次の行に折り返す。値が 0 以下なら折り返さない。 |
+| `WrappingPolicy` | `var WrappingPolicy<public>:text_wrapping_policy = external {}` | 行をどこで区切れるかを決める折り返しポリシー。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetText](SetText.md) | Sets the text displayed in the widget. |
-| [GetText](GetText.md) | Gets the text currently in the widget. |
-| [SetJustification](SetJustification.md) | Sets the text justification in the widget. |
-| [GetJustification](GetJustification.md) | Gets the text justification in the widget. |
-| [SetOverflowPolicy](SetOverflowPolicy.md) | Sets the policy that determine what happens when the text is longer than its allowed length. |
-| [GetOverflowPolicy](GetOverflowPolicy.md) | Gets the policy that determine what happens when the text is longer than its allowed length. |
-| [SetTextColor](SetTextColor.md) | Sets the color of the displayed text. |
-| [GetTextColor](GetTextColor.md) | Gets the color of the displayed text. |
-| [SetTextSize](SetTextSize.md) | Sets the size of the displayed text. |
-| [GetTextSize](GetTextSize.md) | Gets the size of the displayed text. |
-| [SetTextOpacity](SetTextOpacity.md) | Sets the opacity of the displayed text. |
-| [GetTextOpacity](GetTextOpacity.md) | Gets the opacity of the displayed text. |
+| [SetText](SetText.md) | 表示する文字を設定する（GetText は string で返る）。 |
+| [GetText](GetText.md) | 表示している文字を string で返す。 |
+| [SetJustification](SetJustification.md) | 文字の揃え方を設定する。 |
+| [GetJustification](GetJustification.md) | 文字の揃え方（text_justification）を返す。 |
+| [SetOverflowPolicy](SetOverflowPolicy.md) | 文字があふれたときの扱いを設定する。 |
+| [GetOverflowPolicy](GetOverflowPolicy.md) | 文字があふれたときの扱い（Clip / Ellipsis）を返す。 |
+| [SetTextColor](SetTextColor.md) | 文字の色を設定する。 |
+| [GetTextColor](GetTextColor.md) | 文字の色を返す。 |
+| [SetTextSize](SetTextSize.md) | 文字の大きさを設定する。 |
+| [GetTextSize](GetTextSize.md) | 文字の大きさを返す。 |
+| [SetTextOpacity](SetTextOpacity.md) | 文字の不透明度を設定する。 |
+| [GetTextOpacity](GetTextOpacity.md) | 文字の不透明度（0〜1）を返す。 |
 
 ## 仕様（宣言）
 - 実機の既定値: 色は黒 (0, 0, 0)、サイズ 32.0、不透明度 1.0、揃えは `Left`、はみ出しは `Clip`、テキストは空。

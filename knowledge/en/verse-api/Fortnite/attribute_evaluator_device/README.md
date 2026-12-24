@@ -28,4 +28,4 @@ attribute_evaluator_device<public> := class<concrete><final>(trigger_base_device
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [EvaluateAgent](EvaluateAgent.md) | Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), a |
+| `EvaluateAgent` | Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), and fires either the `PassEvent` or `FailEvent` accordingly. |

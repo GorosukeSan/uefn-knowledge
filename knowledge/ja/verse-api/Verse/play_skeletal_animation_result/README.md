@@ -21,8 +21,8 @@ play_skeletal_animation_result<public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Animation` | `Animation:skeletal_animation` | The skeletal_animation that was played |
-| `Easeable` | `Easeable:easeable` | An easeable interface used to control blending |
+| `Animation` | `Animation:skeletal_animation` | 再生された skeletal_animation。 |
+| `Easeable` | `Easeable:easeable` | ブレンドの制御に使う easeable インターフェイス。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。`<epic_internal>` のためユーザーコードからは直接使えない。

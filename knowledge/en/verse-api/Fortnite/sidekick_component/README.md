@@ -47,8 +47,8 @@ sidekick_component<native><public> := class<abstract><final_super><epic_internal
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetMood](GetMood.md) | Get the Sidekick's current mood. |
-| [PlayReaction](PlayReaction.md) | Request to play a given reaction on the Sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
+| `GetMood` | Get the Sidekick's current mood. |
+| `PlayReaction` | Request to play a given reaction on the Sidekick. This reaction is not guaranteed to play immediately; instead, the StartPlayReactionEvent should be used to monitor this. This will fail if the Sidekick cannot play the given reaction. |
 
 ## Notes
 - Cannot be used from user code because of `<epic_internal>`.

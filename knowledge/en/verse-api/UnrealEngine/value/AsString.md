@@ -14,7 +14,7 @@ AsString<native><public>()<transacts><decides>:string
 - `<transacts>`: when called in a failure context, side effects are rolled back on failure
 
 ## Behavior in the editor
-- v44.00: `AsString of ["a\nb", "\u3042", 1]` → `esc=len3 unicode=あ num=fail`
+- v44.00: `AsString of ["a\nb", "\u3042", 1]` → `esc=len3 unicode=U+3042 num=fail`
 
 ## Example
 ```verse
@@ -22,9 +22,9 @@ using { /UnrealEngine.com/JSON }
 using { /Verse.org/Simulation }
 
 Read(V:value)<transacts>:void =
-    # 型が合わなければ失敗する
+    # Fails if the type does not match
     if (Text := V.AsString[]):
         Print("ok")
     else:
-        Print("型が違う")
+        Print("Wrong type")
 ```

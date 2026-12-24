@@ -38,16 +38,16 @@ round_settings_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RoundBeginEvent` | `RoundBeginEvent<public>:listenable(tuple()) = external {}` | Signaled when a game round starts. |
-| `RoundNumber` | `var<internal> RoundNumber<public>:int = external {}` | The current round number. |
+| `RoundBeginEvent` | `RoundBeginEvent<public>:listenable(tuple()) = external {}` | ゲームのラウンドが始まったときに通知する。 |
+| `RoundNumber` | `var<internal> RoundNumber<public>:int = external {}` | 現在のラウンド番号。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [EnableMatchmaking](EnableMatchmaking.md) | Enables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking turn |
-| [DisableMatchmaking](DisableMatchmaking.md) | Disables the ability for players to Matchmake into the Island. Only applies to published games that have matchmaking tur |
-| [ToggleMatchmaking](ToggleMatchmaking.md) | Toggles between `EnableMatchmaking` and `DisableMatchmaking`. |
-| [DisableEndRoundConditions](DisableEndRoundConditions.md) | Disables all end-round conditions. The round must be ended through calling `EndRound` or a creative event after this is |
-| [EndRound](EndRound.md) | Ends the round immediately with `Agent`'s team set as the winner of the round. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [EnableMatchmaking](EnableMatchmaking.md) | プレイヤーがこのアイランドへマッチメイキングで参加できるようにする。 |
+| [DisableMatchmaking](DisableMatchmaking.md) | プレイヤーがこのアイランドへマッチメイキングで参加できないようにする。 |
+| [ToggleMatchmaking](ToggleMatchmaking.md) | `EnableMatchmaking` と `DisableMatchmaking` を切り替える。 |
+| [DisableEndRoundConditions](DisableEndRoundConditions.md) | すべてのラウンド終了条件を無効にする。以降、ラウンドは `EndRound` かクリエイティブイベントで終了させる必要がある。 |
+| [EndRound](EndRound.md) | `Agent` のチームを勝者として、ラウンドを即座に終了する。 |

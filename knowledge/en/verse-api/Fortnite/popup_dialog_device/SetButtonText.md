@@ -32,8 +32,8 @@ setbuttontext_example := class(creative_device):
     Device:popup_dialog_device = popup_dialog_device{}
 
     OnBegin<override>()<suspends>:void =
-        # ボタン 1（Index 0）の文字を変える。
+        # Changes the text of button 1 (Index 0).
         Device.SetButtonText(ButtonLabel, 0)
 
-    ButtonLabel<localizes>:message = "はい"
+    ButtonLabel<localizes>:message = "Yes"
 ```

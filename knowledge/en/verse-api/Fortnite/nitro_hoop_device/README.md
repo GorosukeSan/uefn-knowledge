@@ -70,13 +70,13 @@ nitro_hoop_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device. If the device is currently in the cooldown state, this also ends the cooldown state. |
-| [Disable](Disable.md) | Disable the device. This causes the device to enter the cooldown state until the device is re-enabled by `Enable`, `Disa |
-| [AllowCooldown](AllowCooldown.md) | Allow the device to enter the cooldown state after a player or vehicle triggers it. |
-| [DisallowCooldown](DisallowCooldown.md) | Prevent the device from entering the cooldown state after use. Until `AllowCooldown` is called, triggering the device wi |
+| `Enable` | Enable the device. If the device is currently in the cooldown state, this also ends the cooldown state. |
+| `Disable` | Disable the device. This causes the device to enter the cooldown state until the device is re-enabled by `Enable`, `DisallowCooldown`, or `Enable on Phase`. |
+| `AllowCooldown` | Allow the device to enter the cooldown state after a player or vehicle triggers it. |
+| `DisallowCooldown` | Prevent the device from entering the cooldown state after use. Until `AllowCooldown` is called, triggering the device will not begin cooldown. If the device is currently in the cooldown state, this ends the cooldown state and re-enables the device. |
 | [StartCooldown](StartCooldown.md) | Enter the cooldown state for `Seconds` seconds. If the device is already in the cooldown state, re-enable it after `Seco |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is currently enabled. The device is not enabled if it is in the cooldown state, or has otherwise |
-| [GetDefaultCooldownDuration](GetDefaultCooldownDuration.md) | Return the default duration of the cooldown state in seconds. |
+| `IsEnabled` | Succeeds if the device is currently enabled. The device is not enabled if it is in the cooldown state, or has otherwise been manually disabled. |
+| `GetDefaultCooldownDuration` | Return the default duration of the cooldown state in seconds. |
 | [SetDefaultCooldownDuration](SetDefaultCooldownDuration.md) | Set the default duration of the cooldown state to `Seconds`. * `Seconds` is clamped between `1.0` and `60.0`. |
-| [GetCooldownDelay](GetCooldownDelay.md) | Return the duration of the cooldown delay in seconds. This is the delay between triggering a cooldown and entering the c |
+| `GetCooldownDelay` | Return the duration of the cooldown delay in seconds. This is the delay between triggering a cooldown and entering the cooldown phase. |
 | [SetCooldownDelay](SetCooldownDelay.md) | Set the duration of the cooldown delay to `Seconds`. This is the delay between triggering a cooldown and entering the co |

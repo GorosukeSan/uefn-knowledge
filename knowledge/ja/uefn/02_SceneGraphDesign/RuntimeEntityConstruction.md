@@ -68,7 +68,7 @@ transform_componentが無いentityに`SetGlobalTransform`や`SetLocalTransform`�
 
 また、クライアントの`<predicts>`からはtransform_componentを足せません（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9）。
 
-v44.00のリリースノートによると、プレイヤーキャラクターのentityに`SetGlobalTransform`すると、カメラの向きも一緒に回ります。向きを変えたくない場合は、Translationだけ変えたtransformを渡してあげましょう。
+v44.00のリリースノートによると、プレイヤーキャラクターのentityに`SetGlobalTransform`すると、カメラの向きも一緒に回ります。向きを変えたくない場合は、Translationだけ変えたtransformを渡してあげましょう。行き先は床の高さに合わせてください。浮いた場所へ移すと、`TeleportTo`でも`SetGlobalTransform`でも引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。
 
 ### 2. プレハブは`?concrete_subtype(entity)`の @editableで受ける
 
@@ -189,7 +189,7 @@ vehicleに付けたentity（`entity_origin`経由を含む）が消えたりカ�
 
 そこで、常にワールド直下に置いて、originをキャラクターにして相対位置で入れます（4の形）。
 
-`SetOrigin`を外すと原点側へ飛んでしまいます。外す前にワールド位置を取っておき、originを解除した後に同じ位置へ置き直すと回避できます。
+`SetOrigin`を外したときに、原点側へ飛んだことがあります。v44.10で`ResetOrigin()`したときは、親が原点以外にあり、向きや大きさが付いていても、ワールドの位置・向き・大きさは変わりませんでした。ずれて困る物は、外す前にワールド位置を取っておき、originを解除した後に同じ位置へ置き直しておくと確実です（[SetOrigin](../../verse-api/Verse/entity/SetOrigin.md)）。
 
 ### 12. 実行時に作る見えない箱で標準のインタラクト表示を出す
 

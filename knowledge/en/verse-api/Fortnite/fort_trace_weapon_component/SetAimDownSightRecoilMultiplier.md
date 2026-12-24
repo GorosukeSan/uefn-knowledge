@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# ADS（照準）中の反動倍率を`float`で設定する。
+# Sets the recoil multiplier while ADS (aiming down sights) as a `float`.
 setaimdownsightrecoilmultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

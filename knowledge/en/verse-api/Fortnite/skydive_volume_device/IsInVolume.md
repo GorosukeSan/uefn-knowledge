@@ -34,7 +34,7 @@ isinvolume_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsInVolume[Agent]):
-            Print("ボリューム内にいる")
+            Print("Inside the volume")
         else:
-            Print("ボリュームの外にいる")
+            Print("Outside the volume")
 ```

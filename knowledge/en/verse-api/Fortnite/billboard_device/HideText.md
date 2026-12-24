@@ -21,7 +21,7 @@ HideText<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ビルボードのテキストを隠す。
+# Hides the billboard text.
 hidetext_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

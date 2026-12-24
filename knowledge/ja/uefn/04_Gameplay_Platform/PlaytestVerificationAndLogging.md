@@ -61,7 +61,7 @@ arrival_probe_device := class(creative_device):
 
 ### 3. 実機ログの取得
 
-ゲーム内のログは、MCPのセッション系ツールで取れます。VerseのPrintは`SessionToolset.GetVerseOutput`で読めて、`cursor`と`runId`を渡すと新しい分だけ読めます。`GetClientLogEntries`はcomponent名の正規表現で絞ります。セッションがDisconnectedの間は取れません。
+ゲーム内のログは、MCPのセッション系ツールで取れます。VerseのPrintは`SessionToolset.GetVerseOutput`で読めて、`cursor`と`runId`を渡すと新しい分だけ読めます。`GetClientLogEntries`は、クライアント側のエンジンとゲームのログを正規表現で絞るものです。Verseの`Print`と実行時エラーはサーバー側なので、こちらには入りません。セッションがDisconnectedの間は取れません。
 
 MCPの`StartSession`でプレイセッションを起動して、ゲーム内の確認に使うこともできます。起動は「Request timed out」を返しても続いていて、約2分でゲームが自動で始まります。手順と注意は、[05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)の「プレイセッション」にあります。v42系では、MCPからのセッション開始がplay modeでないと止まり、ゲーム内の確認に使えませんでした。
 
@@ -83,7 +83,7 @@ MCPの`StartSession`でプレイセッションを起動して、ゲーム内の
 
 ### 7. 公開前の非公開版（プライベートバージョン）のサーバーの実行時エラーは、手元のエディタでは読めない
 
-エディタのログ（`Verse Runtime Errors`）や`SessionToolset.GetVerseOutput`で見えるのは、UEFNのセッションのものだけです。非公開版のPrintや実行時エラーは、このエディタからは見えません。
+エディタのログ（`Verse Runtime Errors`）や`SessionToolset.GetVerseOutput`で見えるのは、UEFNのセッションのものだけです。非公開版のPrintや実行時エラーは、このエディタからは見えません。実行時エラーは、Creator Portalの`Technical`にある**Verse Errors**タブで見られます（[05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)）。
 
 切り分けは、同じサーバーに正常な人がいたかと、公開版・非公開版・UEFNのセッションのどれか、で行います。正常な人がいれば個別の状態の破損、いなければVerse全体の停止が候補です。
 
@@ -137,3 +137,4 @@ Verseだけの反映は、全体の反映の直後に1回しか通らないこ�
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
 - [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

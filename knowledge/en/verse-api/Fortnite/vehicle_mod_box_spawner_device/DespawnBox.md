@@ -26,6 +26,6 @@ despawnbox_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 出ている箱を消す。BoxDestroyedEvent は出ない。
+        # Removes the spawned box. BoxDestroyedEvent does not fire.
         Device.DespawnBox()
 ```

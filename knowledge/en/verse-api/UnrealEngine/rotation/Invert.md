@@ -23,7 +23,7 @@
 
 ## Notes
 - The inverse rotation's Yaw/Pitch/Roll is not the original with signs flipped (the inverse of Yaw30 + Pitch20 is (-31.6, -17.2, 10.3)). Do not rebuild a rotation by negating Euler angles.
-- `/Verse.org/SpatialMath` version: [../../Verse/rotation/Invert.md](../../Verse/rotation/Invert.md).
+- `/Verse.org/SpatialMath` version: [../../Verse/rotation/Invert.md](../../Verse/rotation/README.md).
 
 ## Example
 ```verse

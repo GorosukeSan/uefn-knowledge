@@ -39,4 +39,4 @@ touch_data<public> := class<castable>:
 
 ## Where to get it
 - `touch_detection_event.TouchData` (the value at the moment the state changed)
-- `touch_detector_component.GetCurrentTouchData[Emitter]` (latest value while in contact)
+- [GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md) called on the event's `Detector` (latest value while in contact)

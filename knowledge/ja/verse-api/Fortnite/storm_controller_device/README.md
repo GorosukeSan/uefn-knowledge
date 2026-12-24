@@ -36,15 +36,15 @@ storm_controller_device<public> := class<abstract><epic_internal>(creative_devic
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PhaseEndedEvent` | `PhaseEndedEvent<public>:listenable(tuple()) = external {}` | Signaled when storm resizing ends. Use this with the *On Finish Behavior* option for better controls. |
+| `PhaseEndedEvent` | `PhaseEndedEvent<public>:listenable(tuple()) = external {}` | ストームのサイズ変更が終わったときに通知する。*On Finish Behavior* オプションと併せて使うと、より細かく制御できる。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GenerateStorm](GenerateStorm.md) | Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`. |
-| [DestroyStorm](DestroyStorm.md) | Destroys the storm. |
-| [TeleportTo](TeleportTo.md) | Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the |
-| [MoveTo](MoveTo.md) | Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Exis |
+| [GenerateStorm](GenerateStorm.md) | ストームを生成する。 |
+| `DestroyStorm` | ストームを破壊する。 |
+| `TeleportTo` | `storm_controller_device` を、指定した `Position` と `Rotation` へテレポートする。既存のストームは新しい位置を目標にしないが、新たに生成されるストームは目標にする。失敗することがある（`<decides>`）。 |
+| `MoveTo` | `storm_controller_device` を、指定した `Position` と `Rotation` へ `OverTime` 秒かけて移動する。既存のストームは新しい位置を目標にしないが、新たに生成されるストームは目標にする。待機する（`<suspends>`）。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードから直接継承・利用できない。

@@ -186,7 +186,7 @@ With only two items the result simply alternates. Duplicate strings in `Topics` 
 For different probabilities such as rarity, use a weighted draw ([WeightedLoot](WeightedLoot.md)).
 
 ## Related
-- [Shuffle](../../verse-api/Verse/Random/Shuffle.md)
-- [GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)
+- [Shuffle](../../verse-api/Verse/Random/README.md)
+- [GetRandomInt](../../verse-api/Verse/Random/README.md)
 - [WeightedLoot](WeightedLoot.md)
 - [VoteSelect](VoteSelect.md)

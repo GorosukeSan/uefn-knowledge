@@ -41,7 +41,7 @@ interactable_success_limit<native><public> := class<concrete>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 3 回まで使える
+# Can be used up to 3 times
 MakeLimit():interactable_success_limit =
     interactable_success_limit{MaxSuccessfulInteractions := option{3}}
 

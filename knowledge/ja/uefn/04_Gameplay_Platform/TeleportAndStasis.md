@@ -9,7 +9,7 @@
 
 TeleportToは、成功を返しても高さが変わらない、NPCと重なって失敗する、ということがあります。ジャンプや移動中のSetGlobalTransformは、サーバーでは効いても画面に残ることがあります。
 
-それに、`fort_character`には体の向き（yaw）だけを変えるAPIもMoveToもありません。地面にいるキャラや物理OFFのキャラには、SetLinearVelocityが効きません。
+それに、`fort_character`には体の向き（yaw）だけを変えるAPIもMoveToもありません。SetLinearVelocityは物理がオフの島では効かず、地面にいるキャラを横へ飛ばそうとしてもすぐに止まります。
 
 ### 1. 方法の使い分け
 
@@ -19,19 +19,19 @@ TeleportToは、成功を返しても高さが変わらない、NPCと重なっ�
 |---|---|
 | 物理prop（距離を問わない） | `SetGlobalTransform`。`TeleportTo`は成功を返しても動かないことがあります（[PhysicsPropControl](PhysicsPropControl.md)の3） |
 | プレイヤーのキャラ・近距離 | 先に`FortCharacter.TeleportTo[Pos, Rot]`（failable）を呼んで位置差で検証し、失敗したときだけキャラのentityに`SetGlobalTransform` |
-| プレイヤーのキャラ・遠距離（遠い区画への入場・演出の終わり・区画間・倒れた人の復帰） | entityの`SetGlobalTransform`で位置を先に書き、0.3秒後に150cm以上離れたままなら`TeleportTo`で移し直します |
-| スタシス中に段階的に落とす・`TeleportTo`で高さが変わらない | キャラのentityに`SetGlobalTransform`を数ステップ書き込みます |
+| プレイヤーのキャラ・遠距離（遠い区画への入場・演出の終わり・区画間・倒れた人の復帰） | まず`TeleportTo`を試します。entityの`SetGlobalTransform`で位置を先に書き、0.3秒後に150cm以上離れたままなら`TeleportTo`で移し直す方法もあります |
+| スタシス中に段階的に落とす・`TeleportTo`で高さが変わらない | キャラのentityに`SetGlobalTransform`を数ステップ書き込み、着いた高さを確かめます |
 | 観戦中（キャラ無し） | `Agent.Respawn(Pos, Rot)`。v44.00からは`/Verse.org/SpatialMath`の`Agent.Respawn(Transform)`も使えます（[EliminationRespawnAndEndCondition](EliminationRespawnAndEndCondition.md)） |
 | 向きだけ変える（体とカメラ） | 今の位置へ`TeleportTo[CurrentPos, NewRot]`。視点も回ります（9の(a)） |
 | 位置だけ移す（視点は変えない） | `TeleportTo`の向きに今の視点を渡します（`GetViewRotation()`、v44.00からは`GetGlobalViewTransform().Rotation`も。9の(a)） |
 
-entityの位置とキャラ本体の位置がずれるケースもあって、entityの書き換えだけではキャラが移らない場面もありました。両方の方式を選べるようにして、到着後の位置をログで確認しましょう。なお、TeleportToで指定した向きは、後から呼ぶSetGlobalTransformに上書きされます。
+行き先は、床の高さに合わせます。床から浮いた場所へ移すと、どの関数でも出発した側へ引き戻されることがあります（下の例の後で説明します）。到着後の位置もログで確認しましょう。なお、TeleportToで指定した向きは、後から呼ぶSetGlobalTransformに上書きされます。
 
 `fort_character.TeleportTo`と`fort_vehicle.TeleportTo`には、v44.00で`/Verse.org/SpatialMath`の`vector3` / `rotation`を取る多重定義が入りました。そのため、entityの`GetGlobalTransform()`の値を、`Temporary/SpatialMath`へ変換せずにそのまま渡せます。`fort_character.GetGlobalViewTransform()`も同じ型で、視点の位置と向きを返します。
 
 `/UnrealEngine.com/Temporary/SpatialMath`はv44.00で非推奨とされているので、新しいコードは`/Verse.org/SpatialMath`版を使いましょう。
 
-SetGlobalTransformの説明（digest）には、もう1つ注意があります。キャラクターの移動のように、Scene Graphの外が動かしているtransformは、`<predicts>`でクライアントから書いても後でサーバーの値に直されます。プレイヤーの位置は`<predicts>`から書かないでください。
+SetGlobalTransformの説明（digest）には、もう1つ注意があります。キャラクターの移動のように、Scene Graphの外が動かしているtransformは、`<predicts>`でクライアントから書いても受け付けられません（v44.10）。プレイヤーの位置は`<predicts>`から書かないでください。
 
 #### entityのtransformを渡して移す
 
@@ -57,11 +57,17 @@ teleport_arrive_component<public> := class<final_super>(component):
 
 目印のentityのtransformを、そのままTeleportToに渡すサンプルです。失敗した場合の扱いは、呼ぶ側で決めます。
 
-v43.00のセッションでは、キャラのentityへの`SetGlobalTransform`だけではキャラが移りませんでした。近距離では「`TeleportTo[]`を先に、位置差で検証して、失敗時だけentityを書く」を既定にして、到着位置をログに出します。旧方式だけの箇所は、grepで洗い出しておきます。
+位置を移すときは、まず`TeleportTo[]`を使い、着いた位置を確かめます。`TeleportTo[]`も失敗することがあるので、近距離では「`TeleportTo[]`を先に、位置差で検証して、失敗時だけentityを書く」を既定にして、到着位置をログに出します。
 
-遠距離の移動では、逆の順にします。entityの位置を先に書いて、0.3秒後に150cm以上離れたままなら`TeleportTo`で移し直す共通関数を作り、移らなかったときだけログを出します。
+行き先が床から浮いていると、引き戻されます。v44.10で、止まっているキャラを横へ2m・10m・50m移して比べました。床と同じ高さなら、`TeleportTo`（33回）でも`SetGlobalTransform`（36回）でも、3秒後まで行き先に残りました。ところが行き先を1m浮かせると、どちらも0.1秒ほどで出発した側へ引き戻されました。2mの移動では15回ずつ試して一度も行き先に残らず、10mと50mの移動でも、最大で1.5mほど手前になりました。`SetGlobalTransform`は、5cm浮かせただけでも同じでした。
 
-この順で使う場合は、移した直後の0.3秒は、まだ移っていない人が元の場所にいる点に注意してください。大きな移動には、ロード画面を1秒挟む共通の入口を作ると安心です。リスポーンや強制移動の通知で閉じられても、出し直せるようにしておきます。
+行き先の高さを床に合わせられないときは、着地を待ってから、その高さのまま横だけもう一度`TeleportTo`します。2m・10m・50mを3回ずつ試すと、すべてずれが直りました。
+
+遠距離の移動では、逆の順で移す方法もあります。entityの位置を先に書いて、0.3秒後に150cm以上離れたままなら`TeleportTo`で移し直す共通関数を作り、移らなかったときだけログを出します。この順で使う場合は、移した直後の0.3秒は、まだ移っていない人が元の場所にいる点に注意してください。
+
+上のv44.10の記録は2mの移動だけで、遠距離とは条件が違います。遠距離でも同じになるとは限りませんが、0.3秒後に近くにいても、1秒ほどたってからもう一度位置を見ておくと安心です。
+
+大きな移動には、ロード画面を1秒挟む共通の入口を作ると安心です。リスポーンや強制移動の通知で閉じられても、出し直せるようにしておきます。
 
 ### 2. 到着直後は短時間スタシスで勢いを消す
 
@@ -86,8 +92,8 @@ using { /Verse.org/SpatialMath }
 using { /Fortnite.com/Characters }
 
 # 戻り値: 移動に成功した候補があれば true
-# 型に注意: Targets は /Verse.org/SpatialMath の transform、Char.GetTransform() は /UnrealEngine.com/Temporary/SpatialMath（cm）。
-# 単位の違う 2 つの型を混ぜていて、しきい値 500 は後者（cm）に合わせた値
+# 型に注意: Targets は /Verse.org/SpatialMath の transform、Char.GetTransform() は /UnrealEngine.com/Temporary/SpatialMath の transform。
+# 単位はどちらも cm で、違うのは軸の表し方。移す前と後は同じ型どうしで比べている
 TryTeleport<public>(Char:fort_character, Targets:[]transform)<suspends>:logic =
     for (T : Targets):
         Before := Char.GetTransform().Translation
@@ -137,7 +143,9 @@ EnterStage<public>(Agent:agent, Targets:[]transform)<suspends>:void =
 
 ### 6. 速度で動かす前に浮かせる
 
-地面にいるキャラに速度を入れても動きません。先にキャラのentityを`SetGlobalTransform`で数十cm持ち上げてから、`SetLinearVelocity`してあげます。物理OFFのキャラには、何も起きません。
+`SetLinearVelocity`が効くのは、島設定の「物理演算を有効化」がオンの島だけです。オフの島では、持ち上げてから速度を入れても動きません。
+
+地面にいるキャラを横へ飛ばすときは、先に50cmほど持ち上げて、続けてすぐ速度を入れます。v44.10で前へ8m/秒を入れると、地面のままでは約20cmで止まり、50cm持ち上げてからなら約1.8m動きました。持ち上げるのは`TeleportTo`でも`SetGlobalTransform`でも同じです。真上へ10m/秒なら、地面のままでも約1.9m上がりました。
 
 ### 7. Skydive Volumeでの打ち上げ
 
@@ -205,7 +213,7 @@ preview_stand_component<public> := class<final_super>(component):
 
 (a) TeleportToは向きのyawとpitchを適用するので、視点（カメラ）も回ります。「カメラの方を向かせる」つもりで使うと、視点も同じ向きになります。位置だけ移す場合は、向きに今の視点を渡します。
 
-また、v44.00のリリースノートによると、プレイヤーのキャラクターのentityに`SetGlobalTransform`をかけたときも、視点が回るようになりました。視点を残したいときは、書き込むtransformの向きを今の視点に合わせるか、カメラデバイスやScene Graphカメラで視点を別に固定します。
+また、v44.00のリリースノートによると、プレイヤーのキャラクターのentityに`SetGlobalTransform`をかけたときも、視点が回るようになりました。位置を移すときは、1のとおりまず`TeleportTo`を使います。entityに書く場面で視点を残したいときは、書き込むtransformの向きを今の視点に合わせるか、カメラデバイスやScene Graphカメラで視点を別に固定します。
 
 (b) 到着点は、コリジョン付きの箱の中に置かないでください。v44.10のセッションで標準のcubeの中へ移すと、TeleportToは成功しますが、すぐ横か上へ押し出されました。
 

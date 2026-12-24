@@ -32,7 +32,7 @@ firefly_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Respawn](Respawn.md) | Spawns new fireflies. The previous fireflies will be destroyed before a new fireflies spawn. |
-| [ResetRespawnCount](ResetRespawnCount.md) | Resets respawn count. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Respawn` | Spawns new fireflies. The previous fireflies will be destroyed before a new fireflies spawn. |
+| `ResetRespawnCount` | Resets respawn count. |

@@ -28,7 +28,7 @@ using { /Fortnite.com/Characters }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 回復する（最大値まで）。
+# Restores health (up to the maximum).
 heal_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

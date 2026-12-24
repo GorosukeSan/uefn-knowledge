@@ -1,6 +1,6 @@
 # fort_character.SetLinearVelocity
 
-> Summary: Set a ‘fort_character’s linear velocity in meters/second. Will not do anything if physics is disabled.
+> Summary: Sets the character's velocity directly, in m/s. It suits launches and knockback, but only works on islands with physics enabled.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
@@ -9,35 +9,57 @@
 SetLinearVelocity<public>(LinearVelocity:(/Verse.org/SpatialMath:)vector3):void
 ```
 
-## Properties (from the declaration)
-- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
+## Check physics first
+On an island without physics nothing happens, and no error is reported. `ApplyLinearImpulse` and `ApplyForce` behave the same way. In v44.10, on an island with physics off in the island settings, `GetLinearVelocity()` stayed at 0 after setting a velocity and the position did not change.
 
-## Behavior in the editor
-- v44.00: `SetLinearVelocity of 1500 upward → GetLinearVelocity and height after 0.05 seconds` → `velUpAfter0.05=0.000000 roseAfter0.35=0.000000`
-<!-- CHK:BEGIN -->
-- v44.00: `While falling, push sideways with SetLinearVelocity / ApplyLinearImpulse (mass × 1000) / ApplyForce (5 frames)` → both the velocity reading and the position difference stayed 0. On the characters of this island it did not move either on the ground or in the air
+To launch players without physics, use a `movement_modulator_device` ([jump pad sample](../../../uefn/06_Samples/JumpPad.md)). To move someone to a fixed place use [TeleportTo](TeleportTo.md), and to change run speed use [fort_locomotion_component](../fort_locomotion_component/README.md).
 
-## Notes
-- No effect if physics is disabled
-
-## Example
+## How to use it
+(type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
+using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_character` の線形速度をメートル/秒で設定する。物理が無効なら何も起こらない。
-setlinearvelocity_example := class(creative_device):
+# Launches whoever presses the button, on an island with physics enabled
+launch_button_device := class(creative_device):
     @editable
-    Trigger:button_device = button_device{}
+    LaunchButton:button_device = button_device{}
+
+    # Upward speed in m/s
+    @editable
+    UpSpeed:float = 15.0
 
     OnBegin<override>()<suspends>:void =
-        Trigger.InteractedWithEvent.Subscribe(OnPressed)
+        LaunchButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
+        spawn{Launch(Agent)}
+
+    Launch(Agent:agent)<suspends>:void =
         if:
             Character := Agent.GetFortCharacter[]
+            Start := Character.GetGlobalTransform()
+            # Lift by 30 cm first so the ground does not hold the character back
+            Character.TeleportTo[Start.Translation + vector3{Up := 30.0}, Character.GetGlobalViewTransform().Rotation]
         then:
-            Character.SetLinearVelocity(vector3{Forward := 0.0, Left := 0.0, Up := 100.0})
+            Character.SetLinearVelocity(vector3{Up := UpSpeed})
+            Sleep(0.1)
+            if (Character.GetLinearVelocity().Up <= 0.0):
+                Print("Not launched. Check the island's physics setting")
 ```
+
+The function reports no failure, so the code reads `GetLinearVelocity()` a moment later to see whether it worked. Note the two units in one function: velocity is in m/s, positions are in cm.
+
+The lift matters most when throwing a grounded character sideways. In v44.10, 8 m/s forward stopped after about 20 cm from the ground, and moved about 1.8 m after a 50 cm lift.
+
+## Choosing between the three
+- `SetLinearVelocity` (m/s): discards the current velocity and replaces it. Good when a launch must reach the same height even if the player was falling.
+- `ApplyLinearImpulse` (N·s): adds to the current velocity once. To change the velocity by 5 m/s, pass a direction multiplied by `5.0 * Character.GetMass()`.
+- `ApplyForce` (N): a continuous push, like wind. Call it every frame for as long as it should push.
+
+## Related
+- [Movement workarounds](../../../uefn/04_Gameplay_Platform/CharacterMovementWorkarounds.md)
+- [Controlling physics props](../../../uefn/04_Gameplay_Platform/PhysicsPropControl.md)

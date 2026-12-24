@@ -22,7 +22,7 @@ AddToShowList<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# Beacon を表示する `agent` のリストに `Agent` を追加する。
+# Adds `Agent` to the list of `agent`s the beacon is shown to.
 addtoshowlist_example := class(creative_device):
     @editable
     Target:beacon_device = beacon_device{}

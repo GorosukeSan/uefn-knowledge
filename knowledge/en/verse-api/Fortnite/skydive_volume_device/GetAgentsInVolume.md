@@ -28,5 +28,5 @@ getagentsinvolume_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Agents := Device.GetAgentsInVolume()
-        Print("ボリューム内: {Agents.Length} 人")
+        Print("Inside the volume: {Agents.Length}")
 ```

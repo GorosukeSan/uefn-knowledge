@@ -6,4 +6,4 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Parse](Parse.md) | Parse a JSON string returning a value with its contents |
+| [Parse](Parse.md) | JSON の文字列を value にする。JSON として読めなければ失敗。 |

@@ -44,7 +44,7 @@ getlevel_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Level := Device.GetLevel[Agent]):
-            Print("レベル {Level}")
+            Print("Level {Level}")
         else:
-            Print("レベルを取得できない")
+            Print("Could not get the level")
 ```

@@ -1,6 +1,6 @@
 # map_source
 
-> 要約: Base for the places a map image can come from, and the area it covers.
+> 要約: マップ画像の供給元と、その画像がカバーする範囲の基底。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
@@ -22,8 +22,8 @@ map_source<native><public> := class<abstract><epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Center` | `Center<native><public>:(/Verse.org/SpatialMath:)vector3` | Center of the area in world space. A view with a `NaN`, `Inf` or `-Inf` component in its center is ignored when set on a layer. |
-| `Width` | `Width<native><public>:float = external {}` | Length and width (in centimeters) of the square area the map covers. Must be greater than `0.0`. A view with a `NaN`, `Inf`, `-Inf`, zero or negative width is i |
+| `Center` | `Center<native><public>:(/Verse.org/SpatialMath:)vector3` | ワールド空間での範囲の中心。中心に`NaN`、`Inf`、`-Inf`の成分があるviewは、レイヤーに設定しても無視される。 |
+| `Width` | `Width<native><public>:float = external {}` | マップがカバーする正方形の範囲の一辺の長さ（縦横、センチメートル）。`0.0`より大きい必要がある。幅が`NaN`、`Inf`、`-Inf`、0、負のviewは、レイヤーに設定しても無視される。 |
 
 ## 実機での挙動
 - v44.00: Width に NaN・0・-1・Inf、Center に NaN を入れた View は、set しても無視されて前の値が残る（読み返し）。

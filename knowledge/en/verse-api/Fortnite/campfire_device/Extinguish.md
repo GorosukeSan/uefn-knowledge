@@ -23,7 +23,7 @@ Extinguish<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスの火を消す。
+# Extinguishes the fire of this device.
 extinguish_example := class(creative_device):
     @editable
     Target:campfire_device = campfire_device{}

@@ -21,7 +21,7 @@ Hire<public>(Instigator:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 出ているガードを agent に雇わせる（HiredEvent）。
+# Makes the agent hire a spawned guard (HiredEvent).
 hire_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

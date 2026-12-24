@@ -17,8 +17,8 @@ quest_membership_complete_event_data<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Membership` | `Membership<native><public>:quest_membership` | This participant's membership in the quest that completed. |
-| `Reason` | `Reason<native><public>:complete_objective_reason` | Why the quest completed. |
+| `Membership` | `Membership<native><public>:quest_membership` | 達成された quest における、この participant の membership。 |
+| `Reason` | `Reason<native><public>:complete_objective_reason` | quest が達成された理由。 |
 
 ## 仕様（宣言）
 - digest: 完了した quest の中の、この参加者の membership が `Membership` に入る。参加者が複数いれば参加者ごとに 1 回ずつ届く（実機: `P.OnComplete` が 2 回）。

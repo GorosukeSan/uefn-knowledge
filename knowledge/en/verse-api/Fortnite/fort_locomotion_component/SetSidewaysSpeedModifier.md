@@ -25,7 +25,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# SidewaysSpeedModifier を設定する（公開フィールド SidewaysSpeedModifier で読める）。
+# Sets SidewaysSpeedModifier (readable through the public field SidewaysSpeedModifier).
 setsidewaysspeedmodifier_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

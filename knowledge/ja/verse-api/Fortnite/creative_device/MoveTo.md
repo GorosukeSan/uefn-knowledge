@@ -1,7 +1,60 @@
 # creative_device.MoveTo
 
-> 要約: `creative_device` を指定した位置・回転へ、指定秒数かけて移動する。再生中のアニメーションは停止され `AnimationNotSet` 状態になる。待機する（`<suspends>`）。
+> 要約: デバイスを、指定した秒数をかけて目的地まで動かします。着くまで待ち、着けたかどうかを返します。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+上下するエレベーターの目印や、決まった道を往復する仕掛けのように、動いている途中も見せたいときに使います。途中が要らないなら、すぐに移る`TeleportTo[]`の方が簡単です。
+
+## 使い方
+`MoveTo`は`<suspends>`なので、`OnBegin`の中か、`spawn`した関数の中で呼びます。次の行へ進むのは移動が終わってからです。そのため、上へ動かす行と下へ動かす行を並べるだけで、往復になります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+lift_marker_device := class(creative_device):
+
+    @editable
+    LiftHeight:float = 300.0
+
+    @editable
+    TravelSeconds:float = 2.0
+
+    OnBegin<override>()<suspends>:void =
+        Bottom := GetGlobalTransform()
+        Top := transform:
+            Translation := Bottom.Translation + vector3{Forward := 0.0, Left := 0.0, Up := LiftHeight}
+            Rotation := Bottom.Rotation
+            Scale := Bottom.Scale
+        loop:
+            ReachedTop := TravelTo(Top)
+            if (not ReachedTop?):
+                break
+            ReachedBottom := TravelTo(Bottom)
+            if (not ReachedBottom?):
+                break
+        Print("目的地に着けないので止めた")
+
+    # 着いたら true
+    TravelTo(Destination:transform)<suspends>:logic =
+        case (MoveTo(Destination, TravelSeconds)):
+            move_to_result.DestinationReached => true
+            move_to_result.WillNotReachDestination => false
+```
+
+結果は`move_to_result`で返ります。`WillNotReachDestination`は「目的地に着けない」という意味で、理由はUEFNのログに出ます。この例では、着けなかったら往復をやめています。結果を先に変数で受けているのは、`<suspends>`の関数を`if`の条件に書けないからです。
+
+上と下の位置は、最初に1回だけ計算しています。毎回「今の位置から300cm上」と計算すると、途中で止まったときに基準がずれていきます。回転とスケールも元の値を渡さないと、移動と一緒に変わってしまいます。
+
+## 動きと注意点
+- v44.00で0.5秒かけて100cm動かすと、`DestinationReached`が返り、位置もちょうど100cm変わっていました。
+- 動いている間にほかの処理もしたい場合は、`spawn`するか`sync`で並べます。そのまま呼ぶと、着くまで後ろの行は待たされます。
+- このデバイスでアニメーションを再生していると、`MoveTo`を呼んだ時点で止まり、`AnimationNotSet`の状態になります。
+- 目的地の`transform`は2つの型で渡せます。`GetGlobalTransform`から作るなら`/Verse.org/SpatialMath`、`GetTransform`から作るなら`/UnrealEngine.com/Temporary/SpatialMath`です。前者はv40.00以降にアップロードしたプロジェクトで使えます。
 
 ## 宣言
 ```verse
@@ -14,33 +67,4 @@ MoveTo<public>(Transform:(/UnrealEngine.com/Temporary/SpatialMath:)transform, Ov
 @available {MinUploadedAtFNVersion := 4000}
 # Moves the `creative_device` to the specified `Transform` over the specified time, in seconds. If an animation is currently playing on the `creative_device` it will be stopped and put into the `AnimationNotSet` state.
 MoveTo<public>(Transform:(/Verse.org/SpatialMath:)transform, OverTime:float)<suspends>:move_to_result = external {}
-```
-
-- オーバーロード: 3 個
-
-## 性質（宣言から）
-- 非同期（`<suspends>` の文脈か `spawn` で呼ぶ）
-- `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
-
-## 実機での挙動
-- v44.00: `MoveTo(X+100, 0.5 秒) の結果と GetTransform の変化 → TeleportTo で戻す` → `result=reached dx=100.000000 back=ok dxBack=0.000000`
-<!-- CHK:BEGIN -->
-
-## 注意点
-- 再生中のアニメーションは停止される
-
-## 例
-```verse
-using { /Fortnite.com/Devices }
-using { /Verse.org/Simulation }
-using { /Verse.org/SpatialMath }
-using { /UnrealEngine.com/Temporary/Diagnostics }
-
-# 指定したトランスフォームへ時間をかけて移動する。移動が終わるまで待つ。
-moveto_example := class(creative_device):
-    OnBegin<override>()<suspends>:void =
-        Start := Self.GetGlobalTransform()
-        Destination := transform{Translation := Start.Translation + vector3{Forward := 0.0, Left := 0.0, Up := 200.0}, Rotation := Start.Rotation, Scale := Start.Scale}
-        Result := Self.MoveTo(Destination, 2.0)
-        Print("移動が終わった")
 ```

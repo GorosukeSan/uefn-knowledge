@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 1発の発射で消費する弾数を`int`で設定する。
+# Sets the ammo consumed per shot as an `int`.
 setshotammocost_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

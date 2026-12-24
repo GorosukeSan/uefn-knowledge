@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 乗り物の残り燃料を返す。燃料を使う場合は0.0から`GetFuelCapacity`の間、使わない場合は-1.0。
+# Returns the remaining fuel of the vehicle. Between 0.0 and `GetFuelCapacity` if it uses fuel, otherwise -1.0.
 getfuelremaining_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -37,5 +37,5 @@ getfuelremaining_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Value := Vehicle.GetFuelRemaining()
-            Print("GetFuelRemaining の値: {Value}")
+            Print("GetFuelRemaining value: {Value}")
 ```

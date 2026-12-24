@@ -35,5 +35,5 @@ getentitlementschangedevent_example := class(creative_device):
             GetEntitlementsChangedEvent(Player, entitlement).Subscribe(OnChanged)
 
     OnChanged(Result:tuple(player, []entitlement_change(entitlement))):void =
-        Print("権利が変化した: {Result(1).Length} 件")
+        Print("Entitlements changed: {Result(1).Length}")
 ```

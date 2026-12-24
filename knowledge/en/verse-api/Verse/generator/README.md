@@ -5,7 +5,7 @@
 
 ## Declaration
 ```verse
-generator(t)        # 組み込みの型を作る式。丸かっこで書く
+generator(t)        # Expression that makes a built-in type. Written with parentheses
 ```
 - You can add a type alias (`int_gen := generator(int)`).
 
@@ -67,17 +67,17 @@ No official explanation from Epic has been found. What follows is organized by b
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation/Tags }
 
-# 子孫のメッシュを全部集めて数える
+# Gather and count all descendant meshes
 CountMeshes(Root:entity)<transacts>:int =
     Meshes := for (C : Root.FindDescendantComponents(mesh_component)) { C }
     Meshes.Length
 
-# 最初の 1 つだけ欲しい
+# Only the first one is wanted
 FirstTagged(Root:entity, T:castable_subtype(tag))<transacts><decides>:entity =
     All := for (E : Root.FindDescendantEntitiesWithTag(T)) { E }
     All[0]
 
-# generator をそのまま受けて配列に直す汎用関数
+# Generic function that takes a generator as is and turns it into an array
 ToArray(G:generator(t) where t:type):[]t = for (X : G) { X }
 ```
 

@@ -27,7 +27,7 @@ SetHeight<public>(Height:float):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 占領エリアの高さ（m）を設定する。
+# Sets the height (m) of the capture area.
 setheight_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

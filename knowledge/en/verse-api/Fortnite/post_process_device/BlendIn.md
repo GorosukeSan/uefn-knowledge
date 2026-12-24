@@ -32,6 +32,6 @@ blendin_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人に効果をブレンドインする。
+        # Blends in the effect for whoever pressed it.
         Device.BlendIn(Agent)
 ```

@@ -37,5 +37,5 @@ await_example := class(creative_device):
 
     WaitEnd(Instance:play_animation_instance)<suspends>:void =
         Result := Instance.Await()
-        Print("アニメーションが終わった")
+        Print("The animation finished")
 ```

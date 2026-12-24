@@ -1,6 +1,6 @@
 # fort_strafeable
 
-> 要約: Implemented by movement components whose ground speed depends on the angle between the movement direction and the character's facing. Applies while jogging or running; walking keeps full speed.
+> 要約: 移動方向とキャラクターの向きの角度によって地上速度が変わる移動componentが実装する。ジョギング中と走り中に適用され、歩きでは全速のまま。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言

@@ -31,11 +31,11 @@ using { /Verse.org/Verse }
 voice_info := class(has_voice_member_info):
     var CanBroadcast<override>:logic = true
 
-# 聞くだけの参加者として追加する
+# Add as a listen-only participant
 AddListener(G:agent_group(voice_info), A:agent):void =
     G.AddMember(A, voice_info{CanBroadcast := false})
 
-# 参加済みの人から送信権を外す
+# Remove the send right from someone already joined
 Silence(G:agent_group(voice_info), A:agent):void =
     if (I := G.GetMemberMap()[A]):
         set I.CanBroadcast = false

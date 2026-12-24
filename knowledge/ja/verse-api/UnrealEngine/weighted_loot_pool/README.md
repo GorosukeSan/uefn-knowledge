@@ -40,15 +40,15 @@ weighted_loot_pool<public> := class<concrete>(loot_pool):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RollCalculator` `@editable` | `RollCalculator<public>:loot_roll_calculator = external {}` | Determines how many independent selections are made from the entries in a single call to `SelectLoot`. Defaults to a fixed count of `1`. |
+| `RollCalculator` `@editable` | `RollCalculator<public>:loot_roll_calculator = external {}` | `SelectLoot` 1 回の呼び出しで、エントリから独立した抽選を何回行うかを決める。デフォルトは固定回数 `1`。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetOptions](GetOptions.md) | Returns this pool's entries, in the order `SelectLoot` considers them. |
-| [AddOption](AddOption.md) | Adds `Option` after this pool's existing entries. |
-| [RemoveOption](RemoveOption.md) | Removes the first instance of `Option` from this pool's entries. Fails if `Option` is not one of this pool's entries. |
-| [SelectLoot](SelectLoot.md) | Makes weighted random samples from the entries returned by `GetOptions` and returns the combined loot. Stops early if no |
+| [GetOptions](GetOptions.md) | 今の候補の配列を返す（足した順）。 |
+| [AddOption](AddOption.md) | 選ばれる候補（weighted_loot_entry）を足す。 |
+| [RemoveOption](RemoveOption.md) | 候補を外す。入っていなければ失敗。 |
+| [SelectLoot](SelectLoot.md) | Options の entry を重みで RollCalculator の回数だけ選び、entity を作って返す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

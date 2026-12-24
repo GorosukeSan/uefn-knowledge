@@ -45,12 +45,12 @@ map_controller_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Activate](Activate.md) | Adds the map controller to the provided `Agent`'s map controller stack. If multiple map controllers are active for an `a |
-| [Deactivate](Deactivate.md) | Removes the map controller from the provided `Agent`'s map controller stack. The next highest priority active map contro |
-| [Enable](Enable.md) | Enables the device. Enabling the device will allow it to be activated, both by incoming events, and by trigger if using |
-| [Disable](Disable.md) | Disables the device. Disabling the device will deactivate it for all `agents` in the experience, turn off the trigger fu |
-| [SetCaptureBoxSize](SetCaptureBoxSize.md) | Sets the *Capture Box Size* (in meters). *Capture Box Size* refers to the length and width of the area used for both the |
-| [GetCaptureBoxSize](GetCaptureBoxSize.md) | Returns the *Capture Box Size* (in meters). |
+| [Activate](Activate.md) | マップコントローラーを`Agent`のマップコントローラースタックに追加する。複数が有効な場合は*Map Priority*が最も高いものが使われる。`Agent`を省略するオーバーロードもある。 |
+| [Deactivate](Deactivate.md) | マップコントローラーを`Agent`のスタックから外す。次に優先度の高いものが使われ、なければ既定の動作に戻る。`Agent`を省略するオーバーロードもある。 |
+| [Enable](Enable.md) | デバイスを有効にする。イベント、または*Activate on Trigger*のトリガーで起動できるようになる。 |
+| [Disable](Disable.md) | デバイスを無効にする。体験内のすべての`agent`に対して非アクティブになり、トリガー機能とイベントへの反応も止まる。 |
+| [SetCaptureBoxSize](SetCaptureBoxSize.md) | *Capture Box Size*（メートル）を設定する。マップのキャプチャ画像と起動トリガーの両方に使う領域の縦横の長さ。 |
+| [GetCaptureBoxSize](GetCaptureBoxSize.md) | *Capture Box Size*（メートル）を返す。 |
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->

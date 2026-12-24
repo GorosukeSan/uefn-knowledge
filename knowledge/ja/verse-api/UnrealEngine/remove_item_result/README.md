@@ -22,10 +22,10 @@ remove_item_result<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Inventory` | `Inventory<native><public>:inventory_component` | The inventory which the item was removed from. |
-| `RemovedAmount` | `RemovedAmount<native><public>:int` | Total stack count of items removed as a result of this transaction. |
-| `RemovedItems` | `RemovedItems<native><public>:[]entity` | Items that were removed from this inventory as a result of the transaction. |
-| `ModifiedItem` | `ModifiedItem<native><public>:?tuple(entity, int)` | Item whose stack size changed as a result of the transaction. |
+| `Inventory` | `Inventory<native><public>:inventory_component` | アイテムが取り除かれた inventory。 |
+| `RemovedAmount` | `RemovedAmount<native><public>:int` | このトランザクションの結果取り除かれたアイテムの合計スタック数。 |
+| `RemovedItems` | `RemovedItems<native><public>:[]entity` | このトランザクションの結果、この inventory から取り除かれたアイテム。 |
+| `ModifiedItem` | `ModifiedItem<native><public>:?tuple(entity, int)` | このトランザクションの結果スタック数が変わったアイテム。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

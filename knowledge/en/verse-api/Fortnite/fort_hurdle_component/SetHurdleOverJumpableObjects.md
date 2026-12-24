@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# HurdleOverJumpableObjects を設定する（公開フィールド HurdleOverJumpableObjects で読める）。
+# Sets HurdleOverJumpableObjects (readable through the public field HurdleOverJumpableObjects).
 sethurdleoverjumpableobjects_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

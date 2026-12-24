@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# スイムコンポーネントを無効にする。
+# Disables the swim component.
 disable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -31,5 +31,5 @@ getshield_example := class(creative_device):
                 Check(Character)
 
     Check(Target:shieldable):void =
-        Print("シールド {Target.GetShield()}")
+        Print("Shield {Target.GetShield()}")
 ```

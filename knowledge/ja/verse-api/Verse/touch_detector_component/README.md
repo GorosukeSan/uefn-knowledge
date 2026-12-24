@@ -1,7 +1,60 @@
 # touch_detector_component
 
-> 要約: Marks an entity as something that perceives touch. Sources collision events from its Meshes. The detector defers subscribing to those mesh events until it has at least one subscriber, and tears the subscriptions down when the last subscriber cancels.
+> 要約: entityに「触れたことを感じる」役を持たせるcomponent。メッシュの衝突をもとに、触れた・離れたを知らせる。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+物と物が触れたことを、フィルター付きで受け取りたいときに使います。視覚や聴覚と同じ形のイベントで届くので、複数の感覚を1か所で扱うNPCや仕掛けに向いています。
+
+プレイヤーが触れたかどうかを知りたいだけなら、これは選ばないでください。v44.00の時点では、プレイヤーとNPCのキャラクターは触覚で検出できません。
+
+## 使い方
+相手には[touch_emitter_component](../touch_emitter_component/README.md)、自分にはこのcomponentとメッシュを用意します。`Meshes`を空にしておくと、自分のentityの`mesh_component`が使われます。乗り物のようにメッシュが多い場合は、`Meshes`に並べます。
+
+`Subscribe`に受け手のentityとフィルターを渡すと、フィルターを通ったイベントが受け手の`OnReceive`に届きます。購読する人がいない間は、何も調べません。
+
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 同じ entity の touch_detector_component に購読して、触れた・離れたを受け取る
+touch_listener_component<public> := class<final_super>(component):
+
+    var Subscription:?cancelable = false
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Detector := Entity.GetComponent[touch_detector_component]):
+            set Subscription = option{Detector.Subscribe(Entity, AnyTouch)}
+
+    OnEndSimulation<override>():void =
+        if (Active := Subscription?):
+            Active.Cancel()
+        set Subscription = false
+        (super:)OnEndSimulation()
+
+    # 全部受け取る。絞りたいときは、ここに条件を書く
+    AnyTouch(Event:touch_detection_event)<decides><reads>:void = {}
+
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if (Touch := touch_detection_event[SceneEvent]):
+            case (Touch.DetectionState):
+                sense_detection_state.Active => Print("touched")
+                sense_detection_state.Inactive => Print("released")
+                _ => {}
+        false
+```
+（型チェック済み・v44.10）
+
+触れている間の接触点を見たいときは、イベントの`Detector`に[GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md)で聞きます。v43.12まではこのcomponentにあった関数です。
+
+## 動きと注意点
+v43.12では、detectorを付けた床にキャラクターを立たせても、壁に押し付けても、イベントは来ませんでした。v44.00で、箱をkeyframeで動かして通した場合も同じです。keyframeで動かした物は、衝突のイベントを出さないためです。動くギミックに使う前に、その動かし方で通知が来るかを確かめてください。
+
+イベントは`SendDown`で届くので、受け手の子のentityにも伝わります。`OnReceive`でtrueを返すと、そこで止まります。
+
+このcomponentはexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -33,59 +86,22 @@ touch_detector_component<public> := class<final_super>(component):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 宣言 | 説明 |
 | --- | --- | --- |
-| `Meshes` `@editable` | `var<private> Meshes<public>:[]mesh_component = external {}` | Mesh components whose collision events feed this detector. Multiple meshes suit entities like vehicles with many collision-participating meshes but one touch li |
+| `Meshes` `@editable` | `var<private> Meshes<public>:[]mesh_component = external {}` | 衝突を見張るメッシュ。空なら、自分のentityの`mesh_component`を使う。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [OnSimulate](OnSimulate.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [Subscribe](Subscribe.md) | Subscribe Receiver to touch events from this detector. Filter runs against each event; deciding delivers to Receiver.OnR |
-| [AddMeshComponents](AddMeshComponents.md) | Add mesh components to the detector's collision-event sources. If the detector currently has active subscribers, the col |
-| [RemoveMeshComponents](RemoveMeshComponents.md) | Remove mesh components from the detector's collision-event sources. If the detector currently has active subscribers, th |
-
-## 宣言
-```verse
-# /Verse.org/Perception
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
-# Marks an entity as something that perceives touch. Sources collision events from its Meshes. The detector defers subscribing to those
-# mesh events until it has at least one subscriber, and tears the subscriptions down when the last subscriber cancels.
-touch_detector_component<public> := class<final_super>(component):
-    @editable
-    var<private> Meshes<public>:[]mesh_component = external {}
-    OnBeginSimulation<override>():void = external {}
-    OnSimulate<override>()<suspends>:void = external {}
-    OnEndSimulation<override>():void = external {}
-    Subscribe<public>(Receiver:entity, Filter:touch_filter)<transacts>:cancelable = external {}
-    AddMeshComponents<public>(NewMeshes:[]mesh_component)<transacts>:void = external {}
-    RemoveMeshComponents<public>(TargetMeshes:[]mesh_component)<transacts>:void = external {}
-    GetCurrentTouchData<public>(Emitter:touch_emitter_component)<transacts><decides>:touch_data = external {}
-```
-
-## 関数
-| 関数 | 内容 |
-|---|---|
-| [Subscribe](Subscribe.md) | 受け手の entity とフィルタを登録。イベントは受け手の `OnReceive` に `SendDown` で届く |
-| [AddMeshComponents](AddMeshComponents.md) | 衝突の源にする mesh を足す |
-| [RemoveMeshComponents](RemoveMeshComponents.md) | 衝突の源から mesh を外す |
-| [GetCurrentTouchData](GetCurrentTouchData.md) | 今触れている emitter の最新の `touch_data` |
-
-## 実機での挙動（v43.12）
-| 場合 | 配置 | 結果 |
-|---|---|---|
-| キャラクター | 床（cube を 4×0.2×4 に拡大）に detector と受け手。キャラクターの entity に emitter を `AddComponents`（`IsInScene` は成功）。キャラクターを床の上へ `TeleportTo` → 3 秒待つ → 降ろす | イベント 0 件。立っている間の `GetCurrentTouchData` も失敗 |
-| — | 地面に立つ壁（6×6×0.5）に detector。キャラクターを壁の前へ置き、`SetLinearVelocity` で押す | イベント 0 件。キャラクターの `SetLinearVelocity` は効かなかった（速度 0 のまま） |
-- 物理の衝突イベントが要るので、キャラクターの移動（物理シミュレーションではない）や Verse での位置の書き換えでは起きない可能性が高い。
-- コンパイルは通る: `Subscribe(Entity, 関数)`、`touch_detection_event[SceneEvent]` へのキャスト、component の `OnReceive<override>` での受け取り。
-
-## 注意点
-- `@experimental`。公開する島では使えない。
-- 受け手は entity。イベントはその entity の component の `OnReceive` に届く（`SendDown` なので子へも伝わる）。受け手の component で `touch_detection_event[E]` にキャストして読む。
+| [Subscribe](Subscribe.md) | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
+| [AddMeshComponents](AddMeshComponents.md) | 見張るメッシュを増やす。購読中ならすぐ反映される。 |
+| [RemoveMeshComponents](RemoveMeshComponents.md) | 見張るメッシュを減らす。購読中ならすぐ反映される。 |
+| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
+| [OnSimulate](OnSimulate.md) | 動いている間の処理。 |
+| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
 
 ## 関連
-- [touch_emitter_component](../touch_emitter_component/README.md) / [touch_detection_event](../touch_detection_event/README.md) / [touch_data](../touch_data/README.md) / [touch_filter](../touch_filter/README.md)
-- [collision_hit](../collision_hit/README.md) / `MeshPartHandle`
+- [touch_detection_event](../touch_detection_event/README.md)
+- [touch_filter](../touch_filter/README.md)
+- [touch_data](../touch_data/README.md)
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

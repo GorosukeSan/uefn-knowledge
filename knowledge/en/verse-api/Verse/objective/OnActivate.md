@@ -23,7 +23,7 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 onactivate_example := class(objective):
-    # 開始されたときに呼ばれる
+    # Called when started
     OnActivate<override>()<transacts>:void =
         Print("objective started")
 ```

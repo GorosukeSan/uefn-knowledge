@@ -18,7 +18,7 @@ orthographic_camera_component<native><public> := class<final_super>(camera_compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `OrthographicProjectionWidth` `@editable` | `var OrthographicProjectionWidth<native><public>:float = external {}` | Determines how wide the camera projects in orthographic mode, in centimeters |
+| `OrthographicProjectionWidth` `@editable` | `var OrthographicProjectionWidth<native><public>:float = external {}` | 正投影（orthographic）モードでカメラが映す幅（センチメートル）。 |
 
 ## 挙動のまとめ
 - 0 / -500 / 4000 を set してもそのまま読める（範囲を確かめない）（v44.00）。

@@ -85,33 +85,33 @@ player_counter_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CountSucceedsEvent` | `CountSucceedsEvent<public>:listenable(tuple()) = external {}` | Signaled when the player count matches *Target Player Count*. The frequency of evaluation against *Target Player Count* can be controlled through the device set |
-| `CountFailsEvent` | `CountFailsEvent<public>:listenable(tuple()) = external {}` | Signaled when the player count does not match *Target Player Count*. The frequency of evaluation against *Target Player Count* can be controlled through the dev |
-| `CountedEvent` | `CountedEvent<public>:listenable(agent) = external {}` | Signaled when a valid player enters the zone and is counted. The frequency of evaluation against the *Target Player Count* can be controlled through the device |
-| `RemovedEvent` | `RemovedEvent<public>:listenable(agent) = external {}` | Signaled when a player is no longer counted by this device, such as when they leave the zone, leave the game, or are assigned to a different `team` or class. Se |
+| `CountSucceedsEvent` | `CountSucceedsEvent<public>:listenable(tuple()) = external {}` | プレイヤー数が*Target Player Count*と一致したときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。 |
+| `CountFailsEvent` | `CountFailsEvent<public>:listenable(tuple()) = external {}` | プレイヤー数が*Target Player Count*と一致しないときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。 |
+| `CountedEvent` | `CountedEvent<public>:listenable(agent) = external {}` | 有効なプレイヤーがゾーンに入って数えられたときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。新しく数えられた`agent`を送る。 |
+| `RemovedEvent` | `RemovedEvent<public>:listenable(agent) = external {}` | プレイヤーがこのdeviceに数えられなくなったとき（ゾーンから出る、ゲームを抜ける、別の`team`やクラスに割り当てられるなど）に通知する。数えられなくなった`agent`を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets *Target Player Count* to the default value defined in the device settings. If *Target Player Count* was previousl |
-| [IncrementTargetCount](IncrementTargetCount.md) | Increments *Target Player Count* by `1`. Immediately triggers a new comparison. |
-| [DecrementTargetCount](DecrementTargetCount.md) | Decrements *Target Player Count* by `1`. Immediately triggers a new comparison. |
-| [CompareToTarget](CompareToTarget.md) | Triggers an evaluation of the current count vs *Target Player Count*, signaling `CountSucceedsEvent` or `CountFailsEvent |
-| [TransmitForAllCounted](TransmitForAllCounted.md) | Triggers `CountedEvent` for all `agent`s currently being counted. |
-| [Register](Register.md) | Adds the player to the registered player list. *Track Registered Players* determines how registered players are counted. |
-| [Unregister](Unregister.md) | Removes the player from the registered player list. *Track Registered Players* determines how registered players are cou |
-| [UnregisterAll](UnregisterAll.md) | Clears all players from the list of registered players. *Track Registered Players* determines how registered players are |
-| [ShowInfoPanel](ShowInfoPanel.md) | Show this device in the world as an info panel showing Current + Required player counts. |
-| [HideInfoPanel](HideInfoPanel.md) | Hide this device info panel from the world. |
-| [IsShowingInfoPanel](IsShowingInfoPanel.md) | Returns whether this device is represented in the world as an info panel showing Current + Required player counts. |
-| [SetTargetCount](SetTargetCount.md) | Sets the number of players required for this counter to succeed. Immediately triggers a new comparison. |
-| [GetTargetCount](GetTargetCount.md) | Returns the number of players required for this counter to succeed. |
-| [GetCount](GetCount.md) | Returns the number of players currently counted by this device |
-| [IsPassingTest](IsPassingTest.md) | Is true if the device is currently succeeding in its comparison. |
-| [IsCounted](IsCounted.md) | Is true if `Agent` is currently counted by this device. |
-| [GetCountedAgents](GetCountedAgents.md) | Returns an array of agents that are currently counted by the device. |
+| [Enable](Enable.md) | デバイスを有効にする。 |
+| [Disable](Disable.md) | デバイスを無効にする（無効中は数えない）。 |
+| [Reset](Reset.md) | Reset を呼んでも、数えている人数と IsCounted は変わらない。 |
+| [IncrementTargetCount](IncrementTargetCount.md) | 目標人数を 1 増やす。 |
+| [DecrementTargetCount](DecrementTargetCount.md) | 目標人数を 1 減らす。 |
+| [CompareToTarget](CompareToTarget.md) | 今の人数を目標と比べて CountSucceedsEvent か CountFailsEvent を出す。 |
+| [TransmitForAllCounted](TransmitForAllCounted.md) | 数えている agent ごとに CountedEvent を出し直す。 |
+| [Register](Register.md) | agent を数に入れる。別々の人を 1 回ずつ Register しても CountedEvent は出ない。同じ人を 2 回続けて Register すると、数は 1 のまま CountedEvent が 1 回出た。 |
+| [Unregister](Unregister.md) | agent を数から外す（RemovedEvent が出る）。 |
+| [UnregisterAll](UnregisterAll.md) | 全員を数から外す。 |
+| [ShowInfoPanel](ShowInfoPanel.md) | 情報パネルを出す。 |
+| [HideInfoPanel](HideInfoPanel.md) | 情報パネルを隠す。 |
+| [IsShowingInfoPanel](IsShowingInfoPanel.md) | 情報パネルを出していれば成功する。 |
+| [SetTargetCount](SetTargetCount.md) | 目標人数を設定する。 |
+| [GetTargetCount](GetTargetCount.md) | 目標人数を返す。 |
+| [GetCount](GetCount.md) | 今数えている人数を返す。 |
+| [IsPassingTest](IsPassingTest.md) | 今の人数が目標の条件を満たしていれば成功する。 |
+| [IsCounted](IsCounted.md) | agent が数に入っていれば成功する。 |
+| [GetCountedAgents](GetCountedAgents.md) | 数えている agent の一覧を返す。 |
 
 ## 実機での挙動
 - v44.00: `置いたままの数・目標・判定・情報パネル` → `count=1 target=2 passing=false panel=true counted=1`

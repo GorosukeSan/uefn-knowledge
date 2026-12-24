@@ -1,7 +1,86 @@
 # transform
 
-> 要約: 拡大（`Scale`）・回転（`Rotation`）・移動（`Translation`）の組。点に当てると拡大 → 回転 → 移動の順。既定値は移動 0・回転なし・拡大 1。
+> 要約: 位置（`Translation`）・向き（`Rotation`）・大きさ（`Scale`）を1つにまとめた値。entityやデバイスを動かすときに、読んで、作って、渡します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+`GetGlobalTransform()`で今の状態を読むとこの型が返り、`SetGlobalTransform()`で動かすときもこの型を渡します。entityのほか、デバイス・小道具・キャラクターの`GetGlobalTransform()`も同じ型です。
+
+| フィールド | 中身 | 省いたときの値 |
+| --- | --- | --- |
+| `Translation` | 位置。単位はcm（[vector3](../vector3/README.md)） | 原点 |
+| `Rotation` | 向き（[rotation](../rotation/README.md)） | 回転なし |
+| `Scale` | 大きさの倍率。軸ごとに持つ | 1倍 |
+
+`transform{}`は「原点にあり、回転なし、等倍」です。位置だけを書いて`SetGlobalTransform`に渡すと、向きと大きさも初期値へ戻ってしまいます。一部だけを変えたい場合は、今の値を読んで、変えない分を写してください。
+
+## 使い方
+### 一部だけ変える
+高さだけを変えて、向きと大きさは残すcomponentです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+lift_up_component<public> := class<final_super>(component):
+
+    # 持ち上げる高さ（cm）
+    @editable
+    RiseCentimeters:float = 200.0
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        Current := Entity.GetGlobalTransform()
+        NewTransform := transform:
+            Translation := Current.Translation + vector3{Up := RiseCentimeters}
+            Rotation := Current.Rotation
+            Scale := Current.Scale
+        Entity.SetGlobalTransform(NewTransform)
+```
+
+### 相手から見た位置を求める
+「装置の正面2m」のような位置は、ずれを相手の向きで回してから、相手の位置に足します。ボタンを押した人を装置の正面へ移して、装置と向かい合わせるデバイスです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+face_to_face_device := class(creative_device):
+
+    @editable
+    CallButton:button_device = button_device{}
+
+    # この装置から見た立ち位置（cm）
+    @editable
+    StandOffset:vector3 = vector3{Forward := 200.0}
+
+    OnBegin<override>()<suspends>:void =
+        CallButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Base := GetGlobalTransform()
+        StandPosition := Base.Translation + StandOffset * Base.Rotation
+        # 装置の向きから半回転させると、向かい合う
+        HalfTurn := MakeRotationDegrees(vector3{Up := 1.0}, 180.0)
+        Moved := logic:
+            Character := Agent.GetFortCharacter[]
+            Character.TeleportTo[StandPosition, Base.Rotation * HalfTurn]
+        if (not Moved?):
+            Print("移せなかった")
+```
+
+`StandOffset * Base.Rotation`で、装置がどちらを向いていても「装置から見た前」になります。回さずに足すと、装置の向きに関係なく、いつもワールドの前方向へ2mずれます。
+
+## 動きと注意点
+- `Offset * Base`のように`vector3`へ`transform`を丸ごと掛けると、大きさ → 回転 → 移動の順に当たります。相手が2倍に拡大されていると、2mのずれも4mになります。大きさの影響を受けたくない場合は、上の例のように`Rotation`と`Translation`を別々に使います。
+- `transform`どうしを掛ける演算子は、v44.10のdigestにはありません。2段重ねるときは`(Offset * Inner) * Outer`と、内側から順に当てます。
+- `transform`はセーブデータに直接入れられません。位置を保存したいなら、保存できる`vector3`で持ちます。
+- `/UnrealEngine.com/Temporary/SpatialMath`にも同じ名前の型があります。`GetTransform()`が返すのはそちらなので、この型が欲しいときは`GetGlobalTransform()`を呼びます（[2つのSpatialMathの違い](../../UnrealEngine/SpatialMath/README.md)）。
 
 ## 宣言
 ```verse
@@ -21,52 +100,7 @@ transform<native><public> := struct<concrete><computes><predicts><uht_comparable
     Scale<native><predicts><public>:vector3 = external {}
 ```
 
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Translation` `@editable` | `Translation<native><predicts><public>:vector3 = external {}` | The location of this `transform`. |
-| `Rotation` `@editable` | `Rotation<native><predicts><public>:rotation = external {}` | The rotation of this `transform`. |
-| `Scale` `@editable` | `Scale<native><predicts><public>:vector3 = external {}` | The scale of this `transform`. |
-
-## フィールドと既定値
-| フィールド | 型 | 既定値 |
-|---|---|---|
-| `Translation` | vector3 | `vector3{Forward:=0.0, Left:=0.0, Up:=0.0}` |
-| `Rotation` | rotation | `IdentityRotation()` |
-| `Scale` | vector3 | `vector3{Forward:=1.0, Left:=1.0, Up:=1.0}`（`@units("x")`） |
-- 型は `<concrete><computes><uht_comparable>` の struct。vector3 と違って `<persistable>` ではない（v43.12 digest）。
-
-## 当てる順（合成の順）
-- 拡大（成分ごと）→ 回転 → 移動の順（digest の説明「scale, rotation, and translation, applied in that order」）。
-- 拡大は回す前のローカル軸に掛かる。例: `Scale = (F2, L3, U1)`、`Rotation = Up 軸 90 度`、`Translation = (F100)` に (L=1) を当てると、L が 3 倍 → 回って −Forward 3 → 足して `Forward = 97`（`t12_vec_rot_tf`）。
-
-## 演算・関数（`/Verse.org/SpatialMath`、v43.12 digest）
-| 書き方 | 結果 | 効果 |
-|---|---|---|
-| `V * T`（vector3 × transform） | 拡大 → 回転 → 移動した vector3 | `<reads>` |
-| `ToString(T)` | `{Translation = …, Rotation = …, Scale = …}` | `<reads>` |
-- `/UnrealEngine.com` 版には `TransformVector`・`TransformVectorNoScale` がある（→ [UnrealEngine/transform](../../UnrealEngine/transform/README.md)、[TransformVector](../../UnrealEngine/SpatialMath/TransformVector.md)）。2 つの transform の変換は [FromTransform](../../UnrealEngine/SpatialMath/FromTransform.md)。
-- entity の位置は `/Verse.org/SceneGraph` の `transform_component` などがこの型で持つ。
-
-## 実機での挙動
-- v44.00: `transform{} の既定値と ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
-- v44.00: `Translation F+100・Yaw 90・Scale 2 の transform を点 (F=1) に当てる（拡大→回転→移動の順か）` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
-
-## 注意点
-- `transform{}` は「何もしない」変換（`V * transform{} = V`）。
-- `Scale` は成分ごとの倍率で、回す前の軸（ローカル軸）に掛かる。
-- transform どうしの合成・逆変換は v43.12 時点では無い。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-MakeTf()<reads>:transform =
-    transform:
-        Translation := vector3{Forward := 100.0}
-        Rotation := MakeRotationDegrees(vector3{Up := 1.0}, 90.0)
-        Scale := vector3{Forward := 2.0, Left := 2.0, Up := 2.0}
-
-# transform どうしの * は v43.12 時点では無いので、順に当てる
-ApplyBoth(V:vector3, Inner:transform, Outer:transform)<reads>:vector3 = (V * Inner) * Outer
-```
+## 関連
+- [entity.SetGlobalTransform](../entity/SetGlobalTransform.md)
+- [entity.SetLocalTransform](../entity/README.md)
+- [座標系とBPからの変換](../../../uefn/02_SceneGraphDesign/CoordinatesAndBpConversion.md)

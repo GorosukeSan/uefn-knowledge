@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# スカイダイブコンポーネントを有効にする。
+# Enables the skydive component.
 enable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

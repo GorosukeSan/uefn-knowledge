@@ -1,7 +1,26 @@
 # hearing_detector_component
 
-> 要約: エンティティが音を聞けることを示すコンポーネント（`spatial_sense_detector` を実装）。発生源の種類 `EmitterType` を持つ。
+> 要約: entityに「音を聞く」役を持たせるcomponent。聞こえた相手を、フィルターを通してイベントで知らせる。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+足音や爆発に気付くNPCのように、音で反応させたいときに使います。聞かせる側には[hearing_emitter_component](../hearing_emitter_component/README.md)を付けます。
+
+壁の向こうでも気付いてほしいなら聴覚、見えている間だけ反応させたいなら[sight_detector_component](../sight_detector_component/README.md)が向いています。聴覚は、メッシュの重なりだけで決まるためです。
+
+## 使い方
+メッシュのあるentityに付けます。そのメッシュの形が、そのまま聞こえる範囲になります。重なりだけのコリジョン設定で足ります。
+
+[Subscribe](Subscribe.md)に、受け手のentityとフィルターを渡します。フィルターで音量を見れば、小さい音を無視できます。届いたイベントは、受け手の`OnReceive`で`hearing_detection_event[SceneEvent]`にキャストして読みます。
+
+聞こえている間の値をもう一度見たいときは、イベントの`Detector`に[GetCurrentHearingData](../hearing_detector_handle/GetCurrentHearingData.md)で聞きます。v43.12まではこのcomponentにあった関数です。
+
+## 動きと注意点
+点と点では検出が起きません。聞く側と聞かせる側の、少なくとも片方にメッシュを付けてください。
+
+v44.00で動かしたときは、`Emit`で出した1回だけの音は届きましたが、鳴り続ける音の方は、emitterを検出箱の中に置いても`Subscribe`のイベントが届きませんでした。確実に気付かせたい音は、`Emit`で出す形が扱いやすいです。
+
+このcomponentはexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -30,21 +49,18 @@ hearing_detector_component<native><public> := class<final_super>(component, spat
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 宣言 | 説明 |
 | --- | --- | --- |
-| `EmitterType` | `EmitterType<override>:castable_subtype(spatial_sense_emitter) = external {}` | The emitter type this detector pairs with. |
+| `EmitterType` | `EmitterType<override>:castable_subtype(spatial_sense_emitter) = external {}` | 組になるemitterの型。この型と、その派生のemitterを聞く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnSimulate](OnSimulate.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [Subscribe](Subscribe.md) | Subscribes Receiver to hearing events. When a `hearing_detection_event` from this detector passes Filter, it is sent dow |
-| [OnSpatialChange](OnSpatialChange.md) |  |
+| [OnSimulate](OnSimulate.md) | 動いている間の処理。 |
+| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
+| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
+| [Subscribe](Subscribe.md) | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
+| [OnSpatialChange](OnSpatialChange.md) | 重なり始めと終わりに呼ばれる。派生クラスで上書きする。 |
 
-## 仕様
-- 実機の記録（このページの他の関数ページ）: `RegisterDetector[]` が付ける前後とも成功、`OnSpatialChange` が複数回 `Active` を報告し最後に `Inactive`、`RemoveFromEntity` 後の挙動。
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

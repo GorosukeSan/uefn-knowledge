@@ -1,44 +1,41 @@
 # entity.SetPresentableToPlayers
 
-> Summary: Assign the players that this entity will be presented to. False = presentable to everyone, array = presentable to no one.
+> Summary: Limits an entity to the players you name. Use it for a marker only one person should see, or an effect shown only to people inside an area.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+`false` means everyone, an array of players means only those players, and an empty array means no one. It is easy to misread `false` as "hidden".
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Shows a marker that only one player can see
+private_marker_component<public> := class<final_super>(component):
+    # Returns the marker. The caller removes it with RemoveFromParent
+    ShowTo<public>(Viewer:player):entity =
+        Marker := entity{}
+        Marker.AddComponents(array{sphere_light_component{Entity := Marker}})
+        # Decide the audience before it enters the scene
+        Marker.SetPresentableToPlayers(option{array{Viewer}})
+        Entity.AddEntities(array{Marker})
+        Marker
+```
+
+If you restrict the entity after adding it to the scene, everyone can see it in the meantime. Decide the audience before `AddEntities`.
+
+## Behavior and notes
+You pass the list as it is at that moment. If the audience changes as people come and go, build the list again and pass it each time.
+
+Setting it on a parent left `GetPresentableToPlayers()` on the child at `false` (v44.00). That value alone does not tell you whether the parent's setting affects how the child is shown.
+
+Restricting the audience does not remove collision. In v44.10 people could stand on a floor that was presented to no one. To let them pass through, also turn off `Queryable` on the [mesh_component](../mesh_component/README.md).
+
+It has no `<transacts>`, so it cannot be called inside an `if` condition. Decide the audience first and pass the result.
 
 ## Declaration
 ```verse
 @available {MinUploadedAtFNVersion := 3800}
 # Assign the players that this entity will be presented to. False = presentable to everyone, array = presentable to no one.
 (Entity:entity).SetPresentableToPlayers<native><public>(Players:?[]player):void
-```
-
-## Properties (from the declaration)
-- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
-- Extension function: call `X.SetPresentableToPlayers(...)` on a value of `entity`
-
-## Behavior in the editor
-- v44.00: `Set option{array{}} and read it back` → `list(0)`
-- v44.00: `Set option{array{}} on the parent → GetPresentableToPlayers() of the child` → `child false(all)`
-- v44.00: `Reading of the entity reached by walking GetParent to the root, and GetSimulationEntity, GetSession, GetPresentableToPlayers` → `rootIsSim=1 inScene=1 detachedSim=0 detachedInScene=0 presentable none>0>none`
-
-## Specification
-- Setting it on the parent leaves the child's `GetPresentableToPlayers()` at `false` (UEFN editor record). The child gets no setting of its own.
-- Digest description: `false` = shown to everyone, `array` = only the players in that array (empty array = shown to no one).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Chat }
-using { /Verse.org/AgentGroup }
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/Simulation }
-
-# 指定したプレイヤーにだけ見せる
-ShowOnlyTo(E:entity, P:player):void =
-    E.SetPresentableToPlayers(option{array{P}})
-
-# 全員に戻す（false は変数に入れて渡す）
-ShowToAll(E:entity):void =
-    var All:?[]player = false
-    E.SetPresentableToPlayers(All)
 ```

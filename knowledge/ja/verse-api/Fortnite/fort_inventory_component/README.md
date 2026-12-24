@@ -1,7 +1,55 @@
 # fort_inventory_component
 
-> 要約: Fortnite のインベントリに共通する基底クラス。適切な既定の UI と挙動を持つ。`inventory_component` を継承する。
+> 要約: プレイヤーが最初から持っている入れ物（武器、建築、素材など）に共通の型です。[inventory_component](../../UnrealEngine/inventory_component/README.md)に、枠の数を調べる`GetMaxSlots`が加わっています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
+
+## 使いどころ
+武器を渡す前に空きを数える、持ち物の画面を自作する、といったときに使います。入れる、外す、中を調べる、は継承元の関数をそのまま使います。
+
+自分では作れない型です。宝箱やカバンのような自作の入れ物は、`inventory_component`で作ります。
+
+## 使い方
+この型でまとめて探すこともできますが、普通は種類ごとの型で探します。次の例は、武器ホットバーの空きを数えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
+using { /UnrealEngine.com/Itemization }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# ボタンを押した人の武器ホットバーが、あと何枠空いているかを出す
+free_slot_device := class(creative_device):
+    @editable
+    CheckButton:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        CheckButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        for:
+            Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)
+            MaxSlots := Hotbar.GetMaxSlots[]
+        do:
+            Print("空き: {MaxSlots - Hotbar.GetItems().Length}")
+```
+
+入れ物はプレイヤー自身のentityではなく、その子孫に付いています。参加した直後はまだ無いことがあるので、開始時に使うなら、少し待ってから何回か探し直します。
+
+## 枠の数
+`GetMaxSlots[]`は、枠の上限が無い入れ物では失敗します。v44.00のプレイヤーでは次のとおりでした。
+
+| 入れ物 | 枠の数 |
+| --- | --- |
+| 武器ホットバー | 5 |
+| 建築 | 4 |
+| 収集ツール | 1 |
+| 種類の付かない物の1つ | 30 |
+| 通貨、素材、弾薬、罠 | 失敗する（上限なし） |
+
+失敗を「枠が0」と読み違えないようにしましょう。枠を増やせるのは武器ホットバーだけで、[SetMaxSlots](../fort_inventory_weapon_hotbar_component/README.md)を使います。v44.00では、いっぱいの収集ツールの枠に`AddItem`するとエラーが返りました。建築の枠に武器を入れようとしたときもエラーです。
 
 ## 宣言
 ```verse
@@ -12,19 +60,10 @@ fort_inventory_component<native><public> := class<epic_internal>(inventory_compo
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetMaxSlots](GetMaxSlots.md) | Returns the total number of slots in this inventory. |
+| `GetMaxSlots` | 枠の数を返す。上限の無い入れ物では失敗する。 |
 
-## 挙動のまとめ
-- プレイヤーの子孫に 9 つ（武器・建築・収集・罠・素材・弾薬・通貨と、種類の付かない fort 2 つ）。その上に種類の付かない普通の inventory_component がある。
-
-## 実機での挙動
-- v44.00: `プレイヤーの子孫の fort_inventory_component の種類・GetMaxSlots・アイテム数・装備数・付いている entity` → ` other(slots=30,items=1,equipped=0,onPlayer=f) build(slots=4,items=4,equipped=0,onPlayer=f) harvest(slots=1,items=1,equipped=1,onPlayer=f) weapon(slots=5,items=0,equipped=0,onPlayer=f) currencies(slots=fail,items=0,equipped=0,onPlayer=f) resources(slots=fail,items=0,equipped=0,onPlayer=f) ammo(slots=fail,items=0,equipped=0,onPlayer=f) other(slots=fail,items=0,equipped=0,onPlayer=f) trap(slots=fail,items=0,equipped=0,onPlayer=f)`
-- v44.00: `プレイヤーの子孫の inventory_component の種類ごとに、入れ子のインベントリの数とアイテム数` → ` plain:subInv=9,items=0 fort(other):subInv=0,items=1 build:subInv=0,items=4 harvest:subInv=0,items=1 weapon:subInv=0,items=0 currencies:subInv=0,items=0 resources:subInv=0,items=0 ammo:subInv=0,items=0 fort(other):subInv=0,items=0 trap:subInv=0,items=0`
-- v44.00: `30 枠の fort インベントリ（種類の付かないもの）にアサルトライフルを AddItemDistribute → どこに入ったか` → `rootDistribute=error landedIn=none`
-- v44.00: `同じく held_item_template を AddItemDistribute → どこに入ったか` → `heldDistribute=error landedIn=none`
-- v44.00: `建築のホットバー（4 枠・4 個入り）にアサルトライフルを AddItem` → `weaponIntoBuildHotbar=error where=none buildItems=4`
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [fort_inventory_weapon_hotbar_component](../fort_inventory_weapon_hotbar_component/README.md)
+- [武器ホットバーの枠](../../../uefn/04_Gameplay_Platform/InventorySlots.md)

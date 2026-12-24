@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 泳ぐ速度を`float`で設定する。
+# Sets the swimming speed as a `float`.
 setswimspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -47,7 +47,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 小道具のアセットから creative_prop をスポーンし、少し待って破棄する。
+# Spawns a creative_prop from a prop asset, waits a moment, then disposes of it.
 spawnprop_example := class(creative_device):
     @editable
     Asset:creative_prop_asset = DefaultCreativePropAsset
@@ -55,9 +55,9 @@ spawnprop_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         SpawnResult := SpawnProp(Asset, GetTransform())
         if (Prop := SpawnResult(0)?):
-            Print("スポーンした")
+            Print("Spawned")
             Sleep(5.0)
             Prop.Dispose()
         else:
-            Print("スポーンできなかった")
+            Print("Could not spawn")
 ```

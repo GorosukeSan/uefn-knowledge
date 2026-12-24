@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 占領エリアの半径（m）を返す。
+# Returns the radius (m) of the capture area.
 getradius_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetRadius()
-        Print("GetRadius の値: {Value}")
+        Print("GetRadius value: {Value}")
 ```

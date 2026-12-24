@@ -28,5 +28,5 @@ getloopcount_example := class(creative_device):
     Device:pulse_trigger_device = pulse_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("ループ回数 {Device.GetLoopCount()}（0 は無期限）")
+        Print("Loop count {Device.GetLoopCount()} (0 means indefinite)")
 ```

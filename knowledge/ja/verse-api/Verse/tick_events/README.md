@@ -17,8 +17,8 @@ tick_events<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PrePhysics` | `PrePhysics<native><public>:execution_listenable = external {}` | Listen `PrePhysics` to run your code before the physics system has updated your object this frame. |
-| `PostPhysics` | `PostPhysics<native><public>:execution_listenable = external {}` | Listen `PostPhysics` to run your code after the physics system has updated your object this frame. |
+| `PrePhysics` | `PrePhysics<native><public>:execution_listenable = external {}` | このフレームで物理システムがオブジェクトを更新する前にコードを実行するには、`PrePhysics` を購読する。 |
+| `PostPhysics` | `PostPhysics<native><public>:execution_listenable = external {}` | このフレームで物理システムがオブジェクトを更新した後にコードを実行するには、`PostPhysics` を購読する。 |
 
 ## 仕様
 - UEFN 実機: 1 秒間の購読で `PrePhysics` と `PostPhysics` がそれぞれ 30 回。

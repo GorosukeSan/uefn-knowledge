@@ -34,5 +34,5 @@ damagedevent_example := class(creative_device):
             Poly.DamagedEvent().Subscribe(OnDamaged)
 
     OnDamaged(Result:damage_result):void =
-        Print("ローリーポリーがダメージを受けた")
+        Print("The Rolly Polly took damage")
 ```

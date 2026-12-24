@@ -55,11 +55,11 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 1 人あたり 3 秒のクールダウンを付ける
+# Apply a 3-second cooldown per player
 MakeCooldown():interactable_cooldown_per_agent =
     interactable_cooldown_per_agent{Duration := 3.0}
 
-# agent がクールダウンから戻ったら知らせる
+# Notify when an agent comes off cooldown
 Watch(Cd:interactable_cooldown_per_agent)<suspends>:agent =
     Cd.ExpiredEvent.Await()
 ```

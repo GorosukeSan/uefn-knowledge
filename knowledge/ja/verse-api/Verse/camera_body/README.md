@@ -32,12 +32,12 @@ camera_body<native><public> := class<computes>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SensorWidthMillimeters` | `SensorWidthMillimeters<native><public>:float = external {}` | Width of camera sensor in millimeters. |
-| `SensorHeightMillimeters` | `SensorHeightMillimeters<native><public>:float = external {}` | Height of camera sensor in millimeters. |
-| `SensorHorizontalOffsetMillimeters` | `SensorHorizontalOffsetMillimeters<native><public>:float = external {}` | Horizontal offset of camera sensor. |
-| `SensorVerticalOffsetMillimeters` | `SensorVerticalOffsetMillimeters<native><public>:float = external {}` | Vertical offset of camera sensor. |
-| `ISO` | `ISO<native><public>:float = external {}` | The camera sensor sensitivity to light (ISO value, unitless). Only affects exposure while the camera state's `PhysicalCameraWeight` is above `0.5`. |
-| `ShutterSpeed` | `ShutterSpeed<native><public>:float = external {}` | Camera shutter speed, as the time in seconds the shutter stays open for each frame. Only affects exposure while the camera state's `PhysicalCameraWeight` is abo |
+| `SensorWidthMillimeters` | `SensorWidthMillimeters<native><public>:float = external {}` | カメラセンサーの幅（ミリメートル）。 |
+| `SensorHeightMillimeters` | `SensorHeightMillimeters<native><public>:float = external {}` | カメラセンサーの高さ（ミリメートル）。 |
+| `SensorHorizontalOffsetMillimeters` | `SensorHorizontalOffsetMillimeters<native><public>:float = external {}` | カメラセンサーの水平方向のずらし量。 |
+| `SensorVerticalOffsetMillimeters` | `SensorVerticalOffsetMillimeters<native><public>:float = external {}` | カメラセンサーの垂直方向のずらし量。 |
+| `ISO` | `ISO<native><public>:float = external {}` | カメラセンサーの光に対する感度（ISO 値、単位なし）。camera state の `PhysicalCameraWeight` が `0.5` を超えている間だけ露出に影響する。 |
+| `ShutterSpeed` | `ShutterSpeed<native><public>:float = external {}` | カメラのシャッタースピード。1 フレームごとにシャッターが開いている時間を秒で指定する。camera state の `PhysicalCameraWeight` が `0.5` を超えている間だけ露出に影響する。 |
 
 ## 挙動のまとめ
 - 既定値: センサー 24 × 13.5 mm・オフセット (0, 0)・ISO 100・シャッター 0.016667 秒（1/60）（v44.00）。

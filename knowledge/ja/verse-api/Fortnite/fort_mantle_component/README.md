@@ -1,6 +1,6 @@
 # fort_mantle_component
 
-> 要約: Component encapsulating traversal onto ledges above hurdle height
+> 要約: hurdleで越えられる高さを超える足場へよじ登る動きをまとめたcomponent。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
@@ -34,8 +34,8 @@ fort_mantle_component<native><public> := class<final_super><epic_internal>(compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `MinLedgeHeight` `@editable` | `var<private> MinLedgeHeight<native><public>:float = external {}` | Minimum ledge height the character can mantle onto, in cm. |
-| `MinLedgeHeightInWater` `@editable` | `var<private> MinLedgeHeightInWater<native><public>:float = external {}` | Minimum ledge height the character can mantle onto while in water, in cm. |
+| `MinLedgeHeight` `@editable` | `var<private> MinLedgeHeight<native><public>:float = external {}` | キャラクターがよじ登れる足場の最低の高さ（cm）。 |
+| `MinLedgeHeightInWater` `@editable` | `var<private> MinLedgeHeightInWater<native><public>:float = external {}` | 水中にいるときに、キャラクターがよじ登れる足場の最低の高さ（cm）。 |
 | `MantleEvent` | `MantleEvent<native><public>:listenable(entity) = external {}` |  |
 
 ## 関数

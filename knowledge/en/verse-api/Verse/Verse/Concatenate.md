@@ -18,6 +18,6 @@ Concatenate<public>(Arrays:[][]t where t:type)<computes>:[]t = external {}
 
 ## Example
 ```verse
-# 配列の各要素から複数の値を作って平らにする
+# Make several values from each array element and flatten them
 Doubled(A:[]int)<computes>:[]int = Concatenate(for (X : A) { array{X, X * 10} })
 ```

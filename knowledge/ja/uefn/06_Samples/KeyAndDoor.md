@@ -135,7 +135,7 @@ door_component<public> := class<final_super>(basic_interactable_component):
         Opened := transform:
             Translation := Closed.Translation + vector3{Up := OpenHeight}
 ```
-閉じるたびに「今の位置から下げる」と、ずれが積み重なることがあります。開始時の`Closed`に戻す形なら、何回開いても同じ場所です。Localの値なので、親ごと動かしてもドアの相対位置は保たれます（[SetLocalTransform](../../verse-api/Verse/entity/SetLocalTransform.md)）。この書き換えは補間をせず、指定した値に置き換えるものです。
+閉じるたびに「今の位置から下げる」と、ずれが積み重なることがあります。開始時の`Closed`に戻す形なら、何回開いても同じ場所です。Localの値なので、親ごと動かしてもドアの相対位置は保たれます（[SetLocalTransform](../../verse-api/Verse/entity/README.md)）。この書き換えは補間をせず、指定した値に置き換えるものです。
 
 ### 開いている間の操作は、待っていないので拾わない
 `loop`は「待つ → 開ける → 眠る → 閉める」を順に進みます。`Sleep`の間は`SucceededEvent.Await()`にいないため、その間の操作で閉まる時刻が延びることはありません。閉じる行を`defer`に入れているのは、`Sleep`の途中で止められても、開いたままのドアを残さないためです（[defer](../../verse-language/defer.md)）。延長したい場合は、`Sleep`と次の操作待ちを`race`させる形に変えます（[race](../../verse-language/race.md)）。

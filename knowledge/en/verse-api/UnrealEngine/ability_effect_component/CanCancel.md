@@ -26,7 +26,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 cancancel_example := class(ability_effect_component):
-    # 取り消しを拒否する（失敗する）
+    # Rejects cancellation (fails)
     CanCancel<override>(Reason:cancel_reason)<transacts><decides>:void =
         false?
 ```

@@ -23,12 +23,12 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# グローバルのトランスフォームを返す。
+# Returns the global transform.
 getglobaltransform_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
 
     OnBegin<override>()<suspends>:void =
         Transform := Prop.GetGlobalTransform()
-        Print("高さ: {Transform.Translation.Up}")
+        Print("Height: {Transform.Translation.Up}")
 ```

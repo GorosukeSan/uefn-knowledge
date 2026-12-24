@@ -29,12 +29,12 @@ gameplay_controls_device<public> := class<abstract><epic_internal>(creative_devi
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [AddTo](AddTo.md) | Adds the gameplay control to the `Player`'s gameplay controls stack and pushes it to be the active control. |
-| [AddToAll](AddToAll.md) | Adds the gameplay control to all `Agent`s gameplay controls stack and pushes it to be the active control. |
-| [RemoveFrom](RemoveFrom.md) | Removes the gameplay control from the `Agent`'s gameplay controls stack and pops from being the active control replacing |
-| [RemoveFromAll](RemoveFromAll.md) | Removes the gameplay control from all `Agent`s gameplay controls stack and pops from being the active control replacing |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `AddTo` | ゲームプレイコントロールを`Agent`のコントロールスタックに追加し、アクティブなコントロールにする。 |
+| `AddToAll` | ゲームプレイコントロールをすべての`Agent`のコントロールスタックに追加し、アクティブなコントロールにする。 |
+| `RemoveFrom` | ゲームプレイコントロールを`Agent`のコントロールスタックから外す。アクティブだった場合は、スタックの次のコントロールに切り替わる。 |
+| `RemoveFromAll` | ゲームプレイコントロールをすべての`Agent`のコントロールスタックから外す。アクティブだった場合は、スタックの次のコントロールに切り替わる。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

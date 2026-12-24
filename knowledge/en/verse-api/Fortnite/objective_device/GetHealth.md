@@ -29,5 +29,5 @@ gethealth_example := class(creative_device):
     Device:objective_device = objective_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("体力 {Device.GetHealth()}")
+        Print("Health {Device.GetHealth()}")
 ```

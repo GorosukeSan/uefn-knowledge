@@ -27,7 +27,7 @@ sticky_error := class(objective_error){}
 candeactivate_example := class(objective):
     Veto:sticky_error = sticky_error{}
 
-    # 一度始めたら止められない
+    # Cannot be stopped once started
     CanDeactivate<override>()<reads>:result(void, []objective_error) =
         MakeError(array{Veto})
 ```

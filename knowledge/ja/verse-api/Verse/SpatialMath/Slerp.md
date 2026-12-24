@@ -1,7 +1,63 @@
 # SpatialMath.Slerp
 
-> 要約: Used to perform spherical linear interpolation between `From` (when `Ratio = 0.0`) and `To` (when `Ratio = 1.0`). Expects `0.0 <= Ratio <= 1.0`.
+> 要約: 2つの回転の間を、割合で求める関数。急に向きを変えず、なめらかに回したいときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+割合に0を渡すと始まりの向き、1で終わりの向き、0.5でちょうど真ん中の向きが返ります。扉を1.5秒かけて開く、砲塔がゆっくり狙いを付ける、といった動きに使います。位置の補間は[Lerp](Lerp.md)です。
+
+## 使い方
+1秒に回れる角度に上限がある砲塔です。目標の方へ少しずつ向き、近づいたらぴったり合わせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+using { /Verse.org/Verse }
+
+slow_turret_component<public> := class<final_super>(component):
+
+    # この位置を狙う（ワールド、cm）
+    @editable
+    AimPoint:vector3 = vector3{}
+
+    @editable
+    DegreesPerSecond:float = 45.0
+
+    OnSimulate<override>()<suspends>:void =
+        var LastTime:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            TurnToward(AimPoint, DegreesPerSecond * (Now - LastTime))
+            set LastTime = Now
+
+    TurnToward(Target:vector3, MaxDegrees:float):void =
+        Current := Entity.GetGlobalTransform()
+        Offset := Target - Current.Translation
+        if (not Offset.IsAlmostZero[1.0]):
+            Goal := MakeShortestRotationBetween(vector3{Forward := 1.0}, Offset)
+            Remaining := AngularDistanceDegrees(Current.Rotation, Goal)
+            NewRotation :=
+                if (Remaining <= MaxDegrees):
+                    Goal
+                else:
+                    Slerp(Current.Rotation, Goal, MaxDegrees / Remaining)
+            NewTransform := transform:
+                Translation := Current.Translation
+                Rotation := NewRotation
+                Scale := Current.Scale
+            Entity.SetGlobalTransform(NewTransform)
+```
+
+残りの角度を`AngularDistanceDegrees`で調べ、「今回進んでよい角度 ÷ 残りの角度」を割合にしています。こうすると、遠くても近くても同じ速さで回ります。始まりと終わりの時刻が決まっている動きなら、経った時間の割合を渡すだけで済みます（[rotation](../rotation/README.md)の扉の例）。
+
+## 動きと注意点
+- 必ず近い方を通ります。270度回すつもりで終わりの向きを渡しても、逆へ90度回って着きます。遠回りさせたい場合は、角度の`float`を自分で増やして、毎回`MakeRotationDegrees`で作ります。
+- 割合は0〜1で渡す決まりですが、外の値を渡しても直されません。1を超えると行き過ぎます。時間から計算した割合は超えることがあるので、`Clamp(Ratio, 0.0, 1.0)`を通してから渡してください。
+- ちょうど180度離れた2つの向きでは、どちら回りになるかを選べません。
+- `/UnrealEngine.com/Temporary/SpatialMath`の`Slerp[]`は、割合が0〜1の外だと失敗します。こちらは失敗しないので、移すときは`Clamp`を足します。
 
 ## 宣言
 ```verse
@@ -10,31 +66,6 @@
 Slerp<native><public>(InitialRotation:rotation, FinalRotation:rotation, Ratio:float)<reads><converges><predicts>:rotation
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- `<converges>`: 必ず終わる純粋な計算
-
-## 仕様
-  - 2 つの四元数の内積が負なら Final の符号を反転して、**短い側（最短の弧）** を通る。そのため Identity → 270 度の回転の補間は、-90 度の向きに進む。
-  - 内積の絶対値（半角の cos）が 0.9999 未満なら `sin((1-t)ω)/sin ω`・`sin(tω)/sin ω` で混ぜる。0.9999 以上（2 つの差が約 1.62 度未満）なら線形に混ぜて正規化する。
-  - **Ratio は丸めない**。0〜1 の外では同じ弧を延ばした回転（外挿）になる。差が約 1.62 度未満のときは線形に混ぜるので、外挿の角度が比例しない。
-  - Ratio が NaN だと四元数が NaN になり、正規化で恒等回転になる（失敗しない）。
-- digest の説明は「`0.0 <= Ratio <= 1.0` を期待する」。
-
-## 実機での挙動
-- v44.00: `0 度と Up 90 度の Slerp(0.5)` → `angle=45.000000 axis={Forward = 0.000000, Left = 0.000000, Up = 1.000000}`
-- v44.00: `Slerp(A, B, 0.25) の向きを三角関数の手計算と比べ、A・B からの角距離の比も見る` → `vector=1 fromA=1 toB=1`
-
-## 注意点
-- 270 度のような「長い側」の回転へ補間しても、短い側（-90 度）を通る。長い側を回したいときは角度を分けて `MakeRotationDegrees` で作る。
-- Ratio を 0〜1 の外にすると外挿になる。外挿したくないときは `Clamp(T, 0.0, 1.0)` を通す。
-- 差がちょうど 180 度の 2 つの回転では、どちら回りになるかは四元数の符号で決まる。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-# 比率を 0..1 に収めてから補間する
-SafeSlerp(A:rotation, B:rotation, T:float)<reads>:rotation =
-    Slerp(A, B, Clamp(T, 0.0, 1.0))
-```
+## 関連
+- [Lerp](Lerp.md)
+- [MakeShortestRotationBetween](MakeShortestRotationBetween.md)

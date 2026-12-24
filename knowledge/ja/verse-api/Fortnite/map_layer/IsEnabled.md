@@ -1,6 +1,6 @@
 # map_layer.IsEnabled
 
-> 要約: Succeeds if this layer is enabled. Fails if it is disabled.
+> 要約: このレイヤーが有効なら成功する。無効なら失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

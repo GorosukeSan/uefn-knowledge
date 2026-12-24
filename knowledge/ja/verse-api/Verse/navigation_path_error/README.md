@@ -1,6 +1,6 @@
 # navigation_path_error
 
-> 要約: Why `FindPath` returned no path. Each subclass is one reason.
+> 要約: `FindPath` が経路を返さなかった理由。サブクラス 1 つが理由 1 つに対応する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言

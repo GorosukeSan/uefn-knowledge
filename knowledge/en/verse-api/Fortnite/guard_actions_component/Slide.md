@@ -21,18 +21,18 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# スライディングする。
+# Slides.
 slide_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 最初にスポーンした見張りに対して動かす
+        # Run it on the first guard that spawns
         Guard := Spawner.SpawnedEvent.Await()
         if (Character := Guard.GetFortCharacter[], Entity := Character.GetEntity[], Actions := Entity.GetComponent[guard_actions_component]):
             Result := Actions.Slide()
             if (Result.GetSuccess[]):
-                Print("Slide: 成功")
+                Print("Slide: succeeded")
             else:
-                Print("Slide: 失敗")
+                Print("Slide: failed")
 ```

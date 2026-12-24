@@ -54,20 +54,20 @@ prop_manipulator_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(agent) = external {}` | Signaled when props affected by this device are damaged. Sends the `agent` that damaged the prop. |
-| `DestroyedEvent` | `DestroyedEvent<public>:listenable(agent) = external {}` | Signaled when props affected by this device are destroyed. Sends the `agent` that destroyed the prop. |
-| `HarvestingEvent` | `HarvestingEvent<public>:listenable(agent) = external {}` | Signaled when prop resource nodes affected by this device are harvested. Sends the `agent` that harvested resources from the prop. |
-| `ResourceDepletionEvent` | `ResourceDepletionEvent<public>:listenable(agent) = external {}` | Signaled when prop resource nodes affected by this device are completely depleted of energy. Sends the `agent` that depleted the prop's energy. |
+| `DamagedEvent` | `DamagedEvent<public>:listenable(agent) = external {}` | この device の影響下にある prop がダメージを受けたときに通知する。prop にダメージを与えた `agent` を送る。 |
+| `DestroyedEvent` | `DestroyedEvent<public>:listenable(agent) = external {}` | この device の影響下にある prop が破壊されたときに通知する。prop を破壊した `agent` を送る。 |
+| `HarvestingEvent` | `HarvestingEvent<public>:listenable(agent) = external {}` | この device の影響下にある prop の資源ノードが採取されたときに通知する。prop から資源を採取した `agent` を送る。 |
+| `ResourceDepletionEvent` | `ResourceDepletionEvent<public>:listenable(agent) = external {}` | この device の影響下にある prop の資源ノードのエネルギーが使い切られたときに通知する。prop のエネルギーを使い切った `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [ShowProps](ShowProps.md) | Shows all props affected by this device. |
-| [HideProps](HideProps.md) | Hides all props affected by this device. |
-| [ExhaustResources](ExhaustResources.md) | Empties the resources of all props affected by this device. |
-| [RestockResources](RestockResources.md) | Restocks the resources of all props affected by this device. |
-| [RestoreHealth](RestoreHealth.md) | Restores health of all props affected by this device. |
-| [SetResourceOverridesActive](SetResourceOverridesActive.md) | Sets the *Override Resource* option to *Yes*. |
-| [DisableResourceNodeOverrides](DisableResourceNodeOverrides.md) | Sets the *Override Resource* option to *No*. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [ShowProps](ShowProps.md) | このデバイスの影響を受けるすべてのプロップを表示する。 |
+| [HideProps](HideProps.md) | このデバイスの影響を受けるすべてのプロップを非表示にする。 |
+| [ExhaustResources](ExhaustResources.md) | このデバイスの影響を受けるすべてのプロップのリソースを空にする。 |
+| [RestockResources](RestockResources.md) | このデバイスの影響を受けるすべてのプロップのリソースを補充する。 |
+| [RestoreHealth](RestoreHealth.md) | このデバイスの影響を受けるすべてのプロップの体力を回復する。 |
+| `SetResourceOverridesActive` | *Override Resource* オプションを *Yes* にする。 |
+| `DisableResourceNodeOverrides` | *Override Resource* オプションを *No* にする。 |

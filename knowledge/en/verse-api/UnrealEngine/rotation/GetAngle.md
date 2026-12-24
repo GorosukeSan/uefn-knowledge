@@ -23,8 +23,8 @@
 
 ## Notes
 - The angle is not normalized to 0 to π. Axis Z with -60 degrees gives 60 degrees around the opposite axis, and axis Z with 300 degrees returns 300 degrees.
-- When comparing 'how much it has rotated', convert to `2π - angle` if it exceeds π. For the difference between two rotations, use `AngularDistance` ([../SpatialMath/AngularDistance.md](../SpatialMath/AngularDistance.md)).
-- `/Verse.org/SpatialMath` version: [../../Verse/rotation/GetAngleRadians.md](../../Verse/rotation/GetAngleRadians.md) / [GetAngleDegrees](../../Verse/rotation/GetAngleDegrees.md).
+- When comparing 'how much it has rotated', convert to `2π - angle` if it exceeds π. For the difference between two rotations, use `AngularDistance` ([../SpatialMath/AngularDistance.md](../SpatialMath/README.md)).
+- `/Verse.org/SpatialMath` version: [../../Verse/rotation/GetAngleRadians.md](../../Verse/rotation/README.md) / [GetAngleDegrees](../../Verse/rotation/README.md).
 
 ## Example
 ```verse

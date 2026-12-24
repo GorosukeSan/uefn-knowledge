@@ -1,6 +1,6 @@
 # map_zoom
 
-> 要約: Base for the ways of expressing zoom.
+> 要約: ズームの指定方法の基底。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

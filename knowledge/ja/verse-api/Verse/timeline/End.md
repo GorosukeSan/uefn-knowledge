@@ -1,6 +1,6 @@
 # timeline.End
 
-> 要約: End this timeline by calling End on any `timeline_element_span` that has had `Begin` called on it, but has not been ended yet.An optional reason can be provided, indicating why the timeline has ended.
+> 要約: `Begin` が呼ばれてまだ終了していないすべての `timeline_element_span` の End を呼んで、この timeline を終了する。終了した理由を任意で指定できる。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

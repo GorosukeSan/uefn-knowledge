@@ -63,18 +63,18 @@ roly_poly<public> := class<concrete><final>(positional, healthful, healable, dam
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Energy` | `var Energy<public>:float = external {}` | Set/Get the Energy level of the spawned Roly Poly. Energy will be clamped to 0 - 100. |
+| `Energy` | `var Energy<public>:float = external {}` | 出現した Roly Poly のエネルギー量を設定・取得する。エネルギーは 0 から 100 の範囲に収められる。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetTransform](GetTransform.md) | Returns the transform of the Roly Poly |
-| [GetHealth](GetHealth.md) | Returns the health state of the Roly Poly. This value will be between 0.0 and 'GetMaxHealth' |
-| [SetHealth](SetHealth.md) | Sets the health state of the Roly Poly to 'Health'. * Health state will be clamped between 1.0 and 'GetMaxHealth'. * Hea |
-| [GetMaxHealth](GetMaxHealth.md) | Returns the maximum health of the Roly Poly. This value will be between 1.0 and 9999.0. |
-| [SetMaxHealth](SetMaxHealth.md) | Sets the maximum health state of the Roly Poly. * MaxHealth will be clamped between 1.0 and 9999.0. * Current health sta |
-| [Heal](Heal.md) | Heal the Roly Poly anonymously by 'Amount'. Setting 'Amount' to less than 0 will cause no healing. Use 'Heal(:healing_ar |
-| [HealedEvent](HealedEvent.md) | Signaled when healing is applied to the Roly Poly. |
-| [Damage](Damage.md) | Damage the Roly Poly anonymously by 'Amount'. Setting 'Amount' to less than 0 will cause no damage. Use 'Damage(:damage_ |
-| [DamagedEvent](DamagedEvent.md) | Signaled when damage is applied to the Roly Poly. |
-| [SetFrightened](SetFrightened.md) | Set the Frightened status of the Roly Poly. * Setting to true will frighten the Roly Poly. * Setting to false will sooth |
+| [GetTransform](GetTransform.md) | ローリーポリーのトランスフォームを返す。 |
+| [GetHealth](GetHealth.md) | ローリーポリーの体力を返す。値は 0.0 から `GetMaxHealth` の間になる。 |
+| [SetHealth](SetHealth.md) | ローリーポリーの体力を `Health` に設定する。値は 1.0 から `GetMaxHealth` の範囲に制限される。 |
+| [GetMaxHealth](GetMaxHealth.md) | ローリーポリーの最大体力を返す。値は 1.0 から 9999.0 の間になる。 |
+| [SetMaxHealth](SetMaxHealth.md) | ローリーポリーの最大体力を設定する。値は 1.0 から 9999.0 の範囲に制限され、現在の体力は新旧の最大体力の比率に応じて増減する。 |
+| [Heal](Heal.md) | ローリーポリーを `Amount` ぶん発信元なしで回復する。`Amount` が 0 未満なら回復せず、発信元と回復元が分かる場合は `healing_args` を取るオーバーロードを使う。 |
+| [HealedEvent](HealedEvent.md) | ローリーポリーが回復されたときに通知されるイベント。`healing_result` を送る。 |
+| [Damage](Damage.md) | ローリーポリーに、`Amount` ぶんのダメージを発信元なしで与える。`Amount` が 0 未満ならダメージは発生せず、発信元とダメージ元が分かる場合は `damage_args` を取るオーバーロードを使う。 |
+| [DamagedEvent](DamagedEvent.md) | ローリーポリーにダメージが与えられたときに通知されるイベント。`damage_result` を送る。 |
+| [SetFrightened](SetFrightened.md) | ローリーポリーの怯え状態を設定する。`true` で怯えさせ、`false` でなだめる。`Agent` を渡すと、通知されるイベントの `agent` として返される。 |

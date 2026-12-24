@@ -17,8 +17,8 @@ play_animation_controller<native><public> := interface<epic_internal>:
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [PlayAndAwait](PlayAndAwait.md) | Play an animation sequence. |
-| [Play](Play.md) | Start an animation sequence and obtain an instance to query and manipulate. |
+| `PlayAndAwait` | Play an animation sequence. |
+| `Play` | Start an animation sequence and obtain an instance to query and manipulate. |
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

@@ -112,7 +112,7 @@ round_score_device := class(creative_device):
                 set Finished = true
                 EndGameDevice.Activate(Player)
 ```
-`Activate`は効果指定の無い関数で、失敗コンテキストの中では呼べません。そのため条件には並べず、`then`の中で呼びます。先に`Finished`を立てておけば、呼んだ後に何かが届いても、点は増えません（[end_game_device.Activate](../../verse-api/Fortnite/end_game_device/Activate.md)）。
+`Activate`は効果指定の無い関数で、失敗コンテキストの中では呼べません。そのため条件には並べず、`then`の中で呼びます。先に`Finished`を立てておけば、呼んだ後に何かが届いても、点は増えません（[end_game_device.Activate](../../verse-api/Fortnite/end_game_device/README.md)）。
 
 ### 抜けた人は、残す分で作り直して外す
 ```verse

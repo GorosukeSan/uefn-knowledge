@@ -25,11 +25,11 @@ rare_rarity<public> := class<allocates>(uncommon_rarity):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# rare_rarity を付けた entity を作る
+# Create an entity with rare_rarity
 Mark(E:entity):rarity_component =
     rarity_component{Entity := E, Rarity := rare_rarity{}}
 
-# rare_rarity 以上かどうか
+# Whether it is rare_rarity or higher
 IsAtLeast(R:rarity)<decides><reads>:rare_rarity =
     rare_rarity[R]
 ```

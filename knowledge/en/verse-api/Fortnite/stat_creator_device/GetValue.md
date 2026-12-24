@@ -42,7 +42,7 @@ getvalue_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Value := Device.GetValue[Agent]):
-            Print("値 {Value}")
+            Print("Value {Value}")
         else:
-            Print("値を取得できない")
+            Print("Could not get the value")
 ```

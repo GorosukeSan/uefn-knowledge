@@ -20,5 +20,5 @@ stat_powerup_device<public> := class<concrete><final>(powerup_device):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
-| [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Stat Powerup, this is the value of the stat that the powerup wi |
+| [SetMagnitude](SetMagnitude.md) | パワーアップの *Magnitude* を設定する。値はデバイスで定義された最小・最大の範囲に制限される。Stat Powerup では、拾ったプレイヤーに加減算されるステート値にあたる。 |
+| `GetMagnitude` | パワーアップの現在の *Magnitude* を返す。Stat Powerup では、拾ったプレイヤーに加減算されるステート値にあたる。 |

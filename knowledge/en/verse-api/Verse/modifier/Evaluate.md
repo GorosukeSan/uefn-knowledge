@@ -20,7 +20,7 @@ Evaluate<native_callable><public>(InValue:t)<reads>:t
 using { /Verse.org/Simulation }
 
 double_modifier := class(modifier(float)):
-    # 入力を 2 倍にして返す
+    # Return the input doubled
     Evaluate<override>(InValue:float)<reads>:float = InValue * 2.0
 
 Apply(M:modifier(float), Value:float)<reads>:float =

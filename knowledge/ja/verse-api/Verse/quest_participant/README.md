@@ -32,16 +32,16 @@ quest_participant<native><public> := class<abstract><unique><castable>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when this participant joins a quest; sends the new `quest_membership`. |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when this participant abandons a quest; sends the removed `quest_membership`. |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_membership_complete_event_data) = external {}` | Signaled when a quest this participant is in completes. |
+| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | この participant が quest に参加したときに通知する。新しい `quest_membership` を送る。 |
+| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | この participant が quest を放棄したときに通知する。取り除かれた `quest_membership` を送る。 |
+| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_membership_complete_event_data) = external {}` | この participant が参加している quest が達成されたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [OnJoin](OnJoin.md) | Called after this participant has joined `Quest`. |
-| [OnAbandon](OnAbandon.md) | Called as this participant abandons `Quest`, before the membership is removed; `Info` is the participation the dropped m |
-| [OnComplete](OnComplete.md) | Called after a quest this participant is in has completed. |
+| [OnJoin](OnJoin.md) | この参加者が `Quest` に参加した後に呼ばれる。 |
+| [OnAbandon](OnAbandon.md) | この参加者が `Quest` を放棄するときに、メンバーシップが外れる前に呼ばれる。`Info` は外れるメンバーシップが持っていた参加情報。 |
+| [OnComplete](OnComplete.md) | この参加者のいるクエストが完了した後に呼ばれる。 |
 
 ## 仕様（宣言）
 - 実機の記録: 参加者の `OnJoin` は quest の `OnJoin` の後・collection の `OnJoin` の前に呼ばれる。完了時は quest → 参加者 → collection の順。

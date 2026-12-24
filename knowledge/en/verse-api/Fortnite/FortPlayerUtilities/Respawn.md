@@ -30,7 +30,7 @@ using { /Fortnite.com/FortPlayerUtilities }
 using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 
-# agent のキャラクターを指定した位置でリスポーンさせる。
+# Respawns the agent's character at the given position.
 respawn_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

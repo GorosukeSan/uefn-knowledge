@@ -18,7 +18,7 @@
 - Push the "sound component of the location entered" per player and play **only the last one** (entering another place inside a larger area plays that place's track; leaving returns to the larger area's track).
 - The location only notifies "entered this location". Which sound plays is decided by the sound component attached to the location's entity.
 
-(type-checked, v44.00)
+(type-checked, v44.10)
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/SceneGraph }
@@ -32,8 +32,7 @@ place_music_component<public> := class<final_super>(component):
     Music:audio_player_device = audio_player_device{}
     var Subscriptions:[]cancelable = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         set Subscriptions = array:
             Zone.AgentEntersEvent.Subscribe(OnEntered)
             Zone.AgentExitsEvent.Subscribe(OnExited)
@@ -92,7 +91,7 @@ NewStack := for (M : Stack, M <> Music) { M }
 - **Switching off and on in the same frame is not reflected** (the previous mix stayed).
 - Side effect: during the re-apply, other players also get a fade.
 
-(type-checked, v44.00)
+(type-checked, v44.10)
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/SceneGraph }
@@ -109,8 +108,7 @@ mixer_reapply_component<public> := class<final_super>(component):
     var Ticket:int = 0
     var Subscriptions:[]cancelable = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         set Subscriptions = array:
             Zone.AgentEntersEvent.Subscribe(OnEntered)
             Zone.AgentExitsEvent.Subscribe(OnExited)

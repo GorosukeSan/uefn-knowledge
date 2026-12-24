@@ -26,7 +26,7 @@ SetTarget<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# agent を標的にする。
+# Targets the agent.
 settarget_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

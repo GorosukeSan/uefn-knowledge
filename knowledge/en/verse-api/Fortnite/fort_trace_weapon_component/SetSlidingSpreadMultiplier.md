@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# スライディング中の拡散倍率を`float`で設定する。
+# Sets the spread multiplier while sliding as a `float`.
 setslidingspreadmultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

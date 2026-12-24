@@ -96,9 +96,9 @@ spire_spike_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Destroy](Destroy.md) | Destroy the Spire Spike. Will cause the Spire Spike to drop its loot. |
-| [Spawn](Spawn.md) | Spawn the Spire Spike. Resets CurrentHealth back to max health. Resets any timers currently active. |
-| [Despawn](Despawn.md) | Despawns the Spire Spike. It will not drop loot. |
-| [IsSpawned](IsSpawned.md) | Returns if Spire Spike is currently spawned. |
-| [Knockback](Knockback.md) | Force the Spire Spike to trigger its knockback ability immediately. |
-| [ChargeKnockback](ChargeKnockback.md) | Force begins the knockback charge timer. Will restart the charge timer if already active. |
+| `Destroy` | Destroy the Spire Spike. Will cause the Spire Spike to drop its loot. |
+| `Spawn` | Spawn the Spire Spike. Resets CurrentHealth back to max health. Resets any timers currently active. |
+| `Despawn` | Despawns the Spire Spike. It will not drop loot. |
+| `IsSpawned` | Returns if Spire Spike is currently spawned. |
+| `Knockback` | Force the Spire Spike to trigger its knockback ability immediately. |
+| `ChargeKnockback` | Force begins the knockback charge timer. Will restart the charge timer if already active. |

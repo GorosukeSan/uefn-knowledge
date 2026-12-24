@@ -21,7 +21,7 @@ Show<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスをワールドに表示する。
+# Shows this device in the world.
 show_example := class(creative_device):
     @editable
     Target:explosive_device = explosive_device{}

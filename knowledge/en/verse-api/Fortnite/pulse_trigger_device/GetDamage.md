@@ -27,5 +27,5 @@ getdamage_example := class(creative_device):
     Device:pulse_trigger_device = pulse_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("パルスのダメージ {Device.GetDamage()}")
+        Print("Pulse damage {Device.GetDamage()}")
 ```

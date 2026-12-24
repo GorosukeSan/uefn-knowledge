@@ -17,7 +17,7 @@ fort_multi_trace_weapon_component<native><public> := class<final_super><internal
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BulletsPerShot` `@editable` | `var<private> BulletsPerShot<native><public>:int = external {}` | The number of bullets to fire per shot |
+| `BulletsPerShot` `@editable` | `var<private> BulletsPerShot<native><public>:int = external {}` | 1回の射撃で発射する弾の数。 |
 
 ## 関数
 | 関数 | digest の説明 |

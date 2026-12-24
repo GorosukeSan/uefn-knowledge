@@ -39,17 +39,17 @@ npc_sidekick_component<native><public> := class<final_super><epic_internal>(side
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<override>:?sidekick_mood = external {}` | By default, Sidekicks will change their mood depending on actions in the game. This value will lock the Sidekick into the mood passed in, overriding the automat |
-| `ChangeMoodEvent` | `ChangeMoodEvent<override><native>:listenable(tuple(sidekick_mood, sidekick_mood)) = external {}` | Signaled whenever the Sidekick's mood changes, either via the underlying mood system, or an override is applied. Returns the previous and new mood. |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Signaled when the Sidekick starts to play a reaction, returns the reaction that started playing. |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Signaled when the Sidekick ends playing a reaction, returns the reaction that played. |
+| `MoodOverride` | `var MoodOverride<override>:?sidekick_mood = external {}` | 通常、Sidekick はゲーム内の行動に応じて気分が変わる。この値を指定すると、Sidekick は渡した気分に固定され、自動の気分システムは上書きされる。 |
+| `ChangeMoodEvent` | `ChangeMoodEvent<override><native>:listenable(tuple(sidekick_mood, sidekick_mood)) = external {}` | 内部の気分の仕組みや上書きによって、Sidekickの気分が変わるたびに通知する。以前の気分と新しい気分を返す。 |
+| `StartPlayReactionEvent` | `StartPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を始めたときに通知し、再生を始めたリアクションを返す。 |
+| `StopPlayReactionEvent` | `StopPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を終えたときに通知し、再生したリアクションを返す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetMood](GetMood.md) | Get the Sidekick's current mood. |
-| [PlayReaction](PlayReaction.md) | Request to play a given reaction on the Sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
-| [ApplyEquippedSidekickCosmetic](ApplyEquippedSidekickCosmetic.md) | Apply the look and customizations of agent's currently equipped Sidekick to this Sidekick NPC. This will fail if the NPC |
+| `GetMood` | サイドキックの現在のムード`sidekick_mood`を返す。 |
+| [PlayReaction](PlayReaction.md) | サイドキックに`Reaction`の再生を要求する。再生できない場合は失敗する（`<decides>`）。 |
+| [ApplyEquippedSidekickCosmetic](ApplyEquippedSidekickCosmetic.md) | `Agent`が現在装備しているサイドキックの見た目とカスタマイズを、このサイドキックNPCに適用する。失敗することがある（`<decides>`）。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

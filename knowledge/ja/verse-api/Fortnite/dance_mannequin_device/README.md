@@ -32,10 +32,10 @@ dance_mannequin_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [ActivateDefaultPreset](ActivateDefaultPreset.md) | Activates the hologram using *Default Preset* options. |
-| [ActivatePreset2](ActivatePreset2.md) | Activates the hologram using *Preset 2* options. |
-| [ActivatePreset3](ActivatePreset3.md) | Activates the hologram using *Preset 3* options. |
-| [ActivateSkinAndEmoteCapture](ActivateSkinAndEmoteCapture.md) | Activates the hologram using `Agent`'s skin and emotes. |
-| [DeactivateSkinAndEmoteCapture](DeactivateSkinAndEmoteCapture.md) | Deactivates the hologram. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `ActivateDefaultPreset` | *Default Preset* の設定でホログラムを有効にする。 |
+| `ActivatePreset2` | *Preset 2* の設定でホログラムを有効にする。 |
+| `ActivatePreset3` | *Preset 3* の設定でホログラムを有効にする。 |
+| `ActivateSkinAndEmoteCapture` | `Agent` のスキンとエモートでホログラムを有効にする。 |
+| `DeactivateSkinAndEmoteCapture` | ホログラムを無効にする。 |

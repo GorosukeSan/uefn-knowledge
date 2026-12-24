@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# ADS終了時に鳴らす`sound_wave`の配列を設定する。
+# Sets the array of `sound_wave`s played when ADS ends.
 setaimingdownsightsendsound_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

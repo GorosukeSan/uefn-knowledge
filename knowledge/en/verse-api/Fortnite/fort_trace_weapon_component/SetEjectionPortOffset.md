@@ -21,7 +21,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/SceneGraph }
 
-# 排莢口の位置オフセットを`transform`で設定する。
+# Sets the ejection port position offset as a `transform`.
 setejectionportoffset_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

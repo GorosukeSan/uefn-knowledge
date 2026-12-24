@@ -20,7 +20,7 @@ fort_item_owner_pose_modifier_component<native><public> := class<final><epic_int
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EquippedPose` `@editable` | `var<private> EquippedPose<native><public>:?fort_character_pose_modifier = external {}` | Animation layer to apply when this item is equipped. This can be unset if the item doesn't need custom animation logic for its owner. |
+| `EquippedPose` `@editable` | `var<private> EquippedPose<native><public>:?fort_character_pose_modifier = external {}` | このitemを装備したときに適用するアニメーションレイヤー。持ち主に独自のアニメーション処理が要らないitemでは、未設定でよい。 |
 
 ## 関数
 | 関数 | digest の説明 |

@@ -22,7 +22,7 @@
 - v44.00: `Yaw90.UnrotateBy(Yaw30) / identity rotation.UnrotateBy(Pitch45)` → `yaw90-yaw30=(60.000000,0.000000,0.000000) id-pitch45=(0.000000,-45.000000,0.000000)`
 
 ## Notes
-- As of v43.12, `/Verse.org/SpatialMath` has no `UnrotateBy`. Write it with `Invert` and `operator'*'` ([../../Verse/rotation/Invert.md](../../Verse/rotation/Invert.md)).
+- As of v43.12, `/Verse.org/SpatialMath` has no `UnrotateBy`. Write it with `Invert` and `operator'*'` ([../../Verse/rotation/Invert.md](../../Verse/rotation/README.md)).
 
 ## Example
 ```verse

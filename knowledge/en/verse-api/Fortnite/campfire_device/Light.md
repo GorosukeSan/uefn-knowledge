@@ -23,7 +23,7 @@ Light<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスに火をつける。
+# Lights the fire of this device.
 light_example := class(creative_device):
     @editable
     Target:campfire_device = campfire_device{}

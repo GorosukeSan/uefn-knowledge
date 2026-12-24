@@ -18,7 +18,7 @@
 
 ## Notes
 - Using it for distance comparison (`A.LengthSquared() < R * R`) lets you omit `Sqrt`.
-- `/Verse.org/SpatialMath` version: [../../Verse/vector3/LengthSquared.md](../../Verse/vector3/LengthSquared.md)
+- `/Verse.org/SpatialMath` version: [../../Verse/vector3/LengthSquared.md](../../Verse/vector3/README.md)
 
 ## Example
 ```verse

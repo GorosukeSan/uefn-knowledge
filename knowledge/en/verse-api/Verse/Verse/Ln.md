@@ -25,6 +25,6 @@ Ln<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 10 を底にした桁数の目安（X > 0）
+# Rough number of digits in base 10 (X > 0)
 Digits(X:float)<reads>:float = Log(10.0, X)
 ```

@@ -1,7 +1,72 @@
 # input_events
 
-> 要約: 購読できるユーザー入力イベントのコンテナ。起動・キャンセルなどのイベントを持つ。
+> 要約: 1つの操作の「押し始め」「押している途中」「離した」などのイベントをまとめた物です。`player_input.GetInputEvents(操作)`で取り出します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Input`
+
+## イベントの選び方
+| やりたいこと | イベント |
+| --- | --- |
+| 1回押したら1回だけ動かす | `BeginDetectEvent` |
+| 離したときに終わらせる、押した秒数を知る | `EndDetectEvent` |
+| 操作が成立したことを知る | `TriggerActivationEvent` |
+| 成立する前に離されたことを知る | `CancelActivationEvent` |
+| 成立を待っている間の進み具合を出す | `DetectionOngoingEvent` |
+
+回数を数える処理に`TriggerActivationEvent`を使うと、2倍に数えることがあります。`Jump`では、スペースキーを2回押すと4回届きました（v44.00）。押したときだけでなく、離したときにも来ることがあります。押した回数が大事なら、`BeginDetectEvent`を選んでください。
+
+## 使い方
+しゃがむ操作を長押しすると力がたまり、離すと放つデバイスです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Input/Character }
+using { /Verse.org/Input }
+using { /Verse.org/Simulation }
+
+charge_release_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    # 最大までたまる秒数
+    @editable
+    FullSeconds:float = 2.0
+
+    OnBegin<override>()<suspends>:void =
+        Agent := StartButton.InteractedWithEvent.Await()
+        if (Player := player[Agent], Input := GetPlayerInput[Player]):
+            RunCharge(Input.GetInputEvents(Crouch))
+
+    RunCharge(Events:input_events(logic))<suspends>:void =
+        loop:
+            Events.BeginDetectEvent.Await()
+            race:
+                block:
+                    Released := Events.EndDetectEvent.Await()
+                    Release(Released(1))
+                block:
+                    Sleep(FullSeconds)
+                    Print("最大までたまった")
+                    # 離すまで、このまま待つ
+                    Sleep(Inf)
+
+    Release(HeldSeconds:float):void =
+        if (HeldSeconds >= FullSeconds):
+            Print("強い攻撃")
+        else:
+            Print("弱い攻撃")
+```
+
+`BeginDetectEvent`と`EndDetectEvent`は、操作が成立してもしなくても必ず組で届きます。押している間の演出を`EndDetectEvent`で片付ければ、出しっぱなしになりません。
+
+`EndDetectEvent`の2つ目の値は、押し始めてからの秒数です。自分で時刻を覚えておく必要はありません。
+
+## 動きと注意点
+- `BeginDetectEvent`が最初、`EndDetectEvent`が最後です。その間に、待っていれば`DetectionOngoingEvent`、続いて`TriggerActivationEvent`か`CancelActivationEvent`が届きます。`TriggerActivationEvent`は、`BeginDetectEvent`と同じフレームに届くこともあります。
+- 受け取る値の1つ目は、いつも`player`です。`EndDetectEvent`だけは操作の値が無く、2つ目が秒数になります。`Subscribe`へ渡す関数の引数も、これに合わせます。
+- 操作を含む入力マッピングが無効だと、どのイベントも届きません（[player_input](../player_input/README.md)）。
+- `/UnrealEngine.com/ControlInput`の同じ名前の型は非推奨です。
 
 ## 宣言
 ```verse
@@ -48,18 +113,6 @@ input_events<native><public>(t:type) := class:
     EndDetectEvent<native><predicts><public>:listenable(tuple(player, float)) = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
-
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `TriggerActivationEvent` | `TriggerActivationEvent<native><predicts><public>:listenable(tuple(player, t)) = external {}` | This input has met all required conditions and has successfully fired. Most of the time, you should bind to this event. Tuple payload: 0: the player generating |
-| `CancelActivationEvent` | `CancelActivationEvent<native><predicts><public>:listenable(tuple(player, t, float)) = external {}` | This input has been canceled before activation. For example, if the key is released before a “Press and Hold” time threshold. Tuple payload: 0: the player gener |
-| `BeginDetectEvent` | `BeginDetectEvent<native><predicts><public>:listenable(tuple(player, t)) = external {}` | Detection has started for this input e.g. a required key is now held down. Note: TriggerActivationEvent may also occur this frame, but this event will always be |
-| `DetectionOngoingEvent` | `DetectionOngoingEvent<native><predicts><public>:listenable(tuple(player, t, float)) = external {}` | Detection for this input is still being processed. For example, a time threshold may not be met. Tuple payload: 0: the player generating this event 1: the value |
-| `EndDetectEvent` | `EndDetectEvent<native><predicts><public>:listenable(tuple(player, float)) = external {}` | Detection has finished e.g. no required keys are now down. Will always fire as a pair with BeginDetectEvent. Tuple payload: 0: the player generating this event |
-
-## 関数
-| 関数 | digest の説明 |
-| --- | --- |
-| [Input_input_events_Variance](Input_input_events_Variance.md) |  |
+## 関連
+- [player_input](../player_input/README.md)
+- [learn: 長押しと離したとき](https://learn.gorosuke.net/input-camera/input/hold-release/)

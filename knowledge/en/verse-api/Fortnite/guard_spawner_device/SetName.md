@@ -21,9 +21,9 @@ SetName<public>(InText:message):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-ExampleText<localizes>:message = "見張り番"
+ExampleText<localizes>:message = "Sentry"
 
-# ガードの名前を設定する。
+# Sets the name of the guards.
 setname_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 今の体力を返す。
+# Returns the current health.
 gethealth_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetHealth()
-        Print("GetHealth の値: {Value}")
+        Print("GetHealth value: {Value}")
 ```

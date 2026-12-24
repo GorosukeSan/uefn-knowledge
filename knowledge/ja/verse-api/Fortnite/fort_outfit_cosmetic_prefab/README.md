@@ -1,6 +1,6 @@
 # fort_outfit_cosmetic_prefab
 
-> 要約: The entity prefab for a Fortnite outfit: a fort_cosmetic_prefab whose cosmetic component is a fort_outfit_cosmetic_component.
+> 要約: Fortniteのコスチュームを表すentityのプレハブ。コスメティックのcomponentがfort_outfit_cosmetic_componentになっているfort_cosmetic_prefab。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言

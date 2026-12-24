@@ -60,10 +60,10 @@ prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_ba
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [SetPingProps](SetPingProps.md) | Toggle Pinging props on/off. |
-| [SetPingFrequency](SetPingFrequency.md) | Adjust the ping time. |
-| [SetShowPropsRemaining](SetShowPropsRemaining.md) | Toggle showing the props remaining on the UI. |
-| [SetShowPropPingCooldown](SetShowPropPingCooldown.md) | Toggle showing the prop ping cooldown. |
-| [PingPlayerProps](PingPlayerProps.md) | Manually ping all players that are currently hiding as props. |
-| [PingPlayerProp](PingPlayerProp.md) | Manually ping a specific player if they are currently a prop. |
-| [IsPlayerProp](IsPlayerProp.md) | Returns whether a player is currently hiding or not. |
+| `SetPingProps` | Toggle Pinging props on/off. |
+| `SetPingFrequency` | Adjust the ping time. |
+| `SetShowPropsRemaining` | Toggle showing the props remaining on the UI. |
+| `SetShowPropPingCooldown` | Toggle showing the prop ping cooldown. |
+| `PingPlayerProps` | Manually ping all players that are currently hiding as props. |
+| `PingPlayerProp` | Manually ping a specific player if they are currently a prop. |
+| `IsPlayerProp` | Returns whether a player is currently hiding or not. |

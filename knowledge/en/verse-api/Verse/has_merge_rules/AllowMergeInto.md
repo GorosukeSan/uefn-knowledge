@@ -25,7 +25,7 @@ using { /Verse.org/Simulation }
 
 using { /Verse.org/Simulation }
 
-# 同じ親の entity どうしだけ合流を許す
+# Allow merging only between entities with the same parent
 same_parent_rules := class<final_super>(component, has_merge_rules):
     AllowMergeInto<override>(TargetEntity:entity)<decides><reads>:void =
         Entity.GetParent[] = TargetEntity.GetParent[]

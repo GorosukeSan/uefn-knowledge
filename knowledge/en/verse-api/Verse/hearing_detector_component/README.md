@@ -1,7 +1,26 @@
 # hearing_detector_component
 
-> Summary: Marks an entity as something that can hear.
+> Summary: Component that lets an entity hear. It reports what was heard as events that pass your filter.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
+
+## When to use it
+Use it to react to sound, such as an NPC that notices footsteps or explosions. Add a [hearing_emitter_component](../hearing_emitter_component/README.md) to whatever should be heard.
+
+Choose hearing when something should be noticed through a wall, and [sight_detector_component](../sight_detector_component/README.md) when it should count only while visible. Hearing is decided by overlapping meshes alone.
+
+## How to use it
+Put it on an entity with a mesh. The shape of that mesh is the hearing range. An overlap-only collision setting is enough.
+
+Pass a receiver entity and a filter to [Subscribe](Subscribe.md). Check the loudness in the filter to ignore quiet sounds. Read the event in the receiver's `OnReceive` by casting it with `hearing_detection_event[SceneEvent]`.
+
+To read the value again while it is heard, ask the event's `Detector` with [GetCurrentHearingData](../hearing_detector_handle/GetCurrentHearingData.md). Up to v43.12 that function was on this component.
+
+## Behavior and notes
+Two points never detect each other. Put a mesh on at least one of the listening and the heard side.
+
+When run on v44.00, a one-shot sound from `Emit` arrived, but the lasting sound of an emitter placed inside the detection box did not produce a `Subscribe` event. For sounds that must be noticed, `Emit` is the easier way.
+
+This component is experimental, so an island that uses it cannot be published.
 
 ## Declaration
 ```verse
@@ -30,21 +49,18 @@ hearing_detector_component<native><public> := class<final_super>(component, spat
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Declaration | Description |
 | --- | --- | --- |
-| `EmitterType` | `EmitterType<override>:castable_subtype(spatial_sense_emitter) = external {}` | The emitter type this detector pairs with. |
+| `EmitterType` | `EmitterType<override>:castable_subtype(spatial_sense_emitter) = external {}` | The emitter type it pairs with. It hears emitters of this type and its subclasses. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [OnSimulate](OnSimulate.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [Subscribe](Subscribe.md) | Subscribes Receiver to hearing events. When a `hearing_detection_event` from this detector passes Filter, it is sent dow |
-| [OnSpatialChange](OnSpatialChange.md) |  |
+| [OnSimulate](OnSimulate.md) | Runs while simulating. |
+| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
+| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
+| [Subscribe](Subscribe.md) | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
+| [OnSpatialChange](OnSpatialChange.md) | Called when an overlap starts and ends. Override it in a subclass. |
 
-## Specification
-- Editor record (other function pages on this page): `RegisterDetector[]` succeeds both before and after attaching, `OnSpatialChange` reports `Active` several times and finally `Inactive`, behavior after `RemoveFromEntity`.
-
-## Notes
-- Experimental (`@experimental`) feature.
+## Related
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

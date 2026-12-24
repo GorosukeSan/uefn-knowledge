@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# グライダーの再展開を許可するかどうかを `logic` で設定する。
+# Sets with a `logic` whether glider redeploy is allowed.
 setgliderredeploy_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

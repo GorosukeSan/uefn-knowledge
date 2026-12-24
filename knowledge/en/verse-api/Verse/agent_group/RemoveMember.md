@@ -24,7 +24,7 @@ using { /Verse.org/Verse }
 score_info := class(member_info_interface):
     var Score:int = 0
 
-# いなくても成功するので、結果は見なくてよい
+# Succeeds even if the member is absent, so the result can be ignored
 Leave(G:agent_group(score_info), A:agent):void =
     G.RemoveMember(A)
 ```

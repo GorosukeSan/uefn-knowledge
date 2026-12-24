@@ -25,9 +25,9 @@ using { /UnrealEngine.com/Temporary/UI }
 using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
-ScoreText<localizes>(Score:int):message = "スコア: {Score}"
+ScoreText<localizes>(Score:int):message = "Score: {Score}"
 
 ShowScore(Text:text_base, Score:int):void =
-    # 文字列ではなく message を渡す
+    # Pass a message, not a string
     Text.SetText(ScoreText(Score))
 ```

@@ -23,7 +23,7 @@ Disable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にする。無効の間は入力を受け付けず、HUDにも表示されない。
+# Disables this device. While disabled it takes no input and is not shown on the HUD.
 disable_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}

@@ -21,7 +21,7 @@
 ## Notes
 - The return value is the same as the input. Because it has the form `if (F := V.IsFinite[])`, the verified value can be used as is.
 - `MakeUnitVector` calls this first, so a non-finite vector fails at normalization.
-- `/Verse.org/SpatialMath` version: [../../Verse/vector3/IsFinite.md](../../Verse/vector3/IsFinite.md).
+- `/Verse.org/SpatialMath` version: [../../Verse/vector3/IsFinite.md](../../Verse/vector3/README.md).
 
 ## Example
 ```verse

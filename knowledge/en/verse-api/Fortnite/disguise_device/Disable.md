@@ -23,7 +23,7 @@ Disable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にし、入力の待ち受けを止める。このデバイスが適用したディスガイズは無効化しても解除されない。
+# Disables this device and stops listening for inputs. Disguises applied by this device are not removed when it is disabled.
 disable_example := class(creative_device):
     @editable
     Target:disguise_device = disguise_device{}

@@ -37,11 +37,11 @@ sound_component<native><public> := class<abstract><final_super><epic_internal>(c
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Play](Play.md) | Play the sound asset |
-| [Stop](Stop.md) | Stop the sound asset |
-| [Enable](Enable.md) | Enable the sound component. |
-| [Disable](Disable.md) | Disable the sound component. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the sound component is enabled, fails if it is disabled. |
+| `Play` | Play the sound asset |
+| `Stop` | Stop the sound asset |
+| `Enable` | Enable the sound component. |
+| `Disable` | Disable the sound component. |
+| `IsEnabled` | Succeeds if the sound component is enabled, fails if it is disabled. |
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited directly from user code.

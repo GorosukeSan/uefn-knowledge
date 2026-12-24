@@ -1,7 +1,69 @@
 # SpatialMath.MakeRotationDegrees
 
-> Summary: Degrees version of `MakeRotationRadians`
+> Summary: Builds a rotation from an axis and an angle. Use it to spin something like a top, open a door or arrange things in a circle.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
+
+## When to use it
+Use it when the axis is clear. An upward axis turns left and right, a leftward axis turns up and down, and a forward axis tilts sideways. If you hold left/right and up/down as separate numbers, as for a view, [MakeRotationFromYawPitchRollDegrees](MakeRotationFromYawPitchRollDegrees.md) is easier to write.
+
+For the positive direction, point your right thumb along the axis. Your fingers curl the way it turns.
+
+| Axis | At 90 degrees |
+| --- | --- |
+| `vector3{Up := 1.0}` | What faced forward now faces left |
+| `vector3{Left := 1.0}` | What faced forward now faces down |
+| `vector3{Forward := 1.0}` | The left side is raised |
+
+## How to use it
+This device places everyone evenly around a center, as for a round start, and turns them all inward.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+circle_start_device := class(creative_device):
+
+    @editable
+    GatherButton:button_device = button_device{}
+
+    # Radius of the circle (cm)
+    @editable
+    Radius:float = 400.0
+
+    OnBegin<override>()<suspends>:void =
+        GatherButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Center := GetGlobalTransform().Translation
+        UpAxis := vector3{Up := 1.0}
+        Characters :=
+            for:
+                Player : GetPlayspace().GetPlayers()
+                Character := Player.GetFortCharacter[]
+                Character.IsActive[]
+            do:
+                Character
+        # Divide 360 degrees by the number of players
+        StepDegrees := 360.0 / (Characters.Length * 1.0)
+        for (Index -> Character : Characters):
+            Turn := MakeRotationDegrees(UpAxis, StepDegrees * Index)
+            StandPosition := Center + vector3{Forward := Radius} * Turn
+            FaceCenter := Turn * MakeRotationDegrees(UpAxis, 180.0)
+            Moved := logic{Character.TeleportTo[StandPosition, FaceCenter]}
+            if (not Moved?):
+                Print("Could not move a player")
+```
+
+The offset "forward by `Radius`" is rotated by a different angle for each player, which gives points on a circle. `Turn` alone faces outward, so a half turn is added after it to face the center.
+
+## Behavior and notes
+- The length of the axis does not matter. `vector3{Up := 5.0}` gives the same rotation.
+- A zero-length axis does not fail. It gives a `NaN` rotation. When the axis comes from something like the difference of two points, rule out zero with `IsAlmostZero[]` first.
+- Angles above 360 are accepted. A rotation built with 360 looks unrotated but does not equal `IdentityRotation()`. Use `AngularDistanceDegrees` to compare orientations.
+- `MakeRotationRadians` differs only in taking the angle in radians.
 
 ## Declaration
 ```verse
@@ -10,26 +72,6 @@
 MakeRotationDegrees<public>(Axis:vector3, Angle:float)<reads><predicts>:rotation = external {}
 ```
 
-## Properties (from the declaration)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-- `@available {MinUploadedAtFNVersion := 3600}` (usable in projects uploaded with v36.00 or later)
-
-## Specification
-- The angle direction follows the right-hand rule: a positive angle around +Up turns Forward toward Left. UE's `FQuat` goes the opposite way, so the sign of the angle is flipped.
-- The length of the axis does not affect the result (the same rotation for lengths from 1e-30 to 1e12). With an axis of length 0 (including -0.0), 0 × Inf makes the quaternion X, Y and Z NaN, and it does not fail.
-- The angle is not wrapped at 360 degrees. Building with 360 degrees makes the quaternion -1 times the identity; the orientation is the same, but `= IdentityRotation()` is false and `GetAngleDegrees()` is 360.
-- If the angle is NaN or Inf, the result is a NaN rotation. A large angle such as 1e30 gives a finite rotation.
-
-## Behavior in the editor
-- v44.00: `Rotate Forward by Up axis 90 degrees` → `fwd*rot={Forward = 0.000000, Left = 1.000000, Up = 0.000000} ypr=(-90.000000,0.000000,0.000000)`
-- v44.00: `Compare rotations made with the degree / radian and YPR / Euler versions with vectors calculated by hand with trigonometry` → `axisDeg=1 axisRad=1 yprDeg(-35)=1 yprRad(-35)=1 eulerDeg=1 eulerRad=1`
-
-## Notes
-- The opposite direction to Yaw. `MakeRotationDegrees(Up, 90)` faces left, and `MakeRotationFromYawPitchRollDegrees(90, 0, 0)` faces right.
-
-## Example
-```verse
-using { /Verse.org/SpatialMath }
-
-TurnLeft90(V:vector3)<reads>:vector3 = V * MakeRotationDegrees(vector3{Left:=0.0, Up:=1.0, Forward:=0.0}, 90.0)
-```
+## Related
+- [rotation](../rotation/README.md)
+- [A continuously rotating obstacle](../../../uefn/06_Samples/RotatingObstacle.md)

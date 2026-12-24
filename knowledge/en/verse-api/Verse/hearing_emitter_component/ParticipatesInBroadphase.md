@@ -1,19 +1,21 @@
 # hearing_emitter_component.ParticipatesInBroadphase
 
-> Summary: hearing_emitter_component.ParticipatesInBroadphase
-> Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
+> Summary: Returned whether the emitter takes part in the overlap search, up to v43.12.
+> Applies to: UEFN v43.12 | Module: `/Verse.org/Perception`
 
-## Declaration
+Removed from the digest in v44.00. There is no replacement function.
+
+## What to do if you used it
+It could only be called from inside a subclass, and it returned `true` on v43.12.
+
+If you overrode it to return false so that the lasting sound was not found, set `PassiveEmissionEnabled` to false instead. One-shot sounds from `Emit` are delivered even then.
+
+A leftover override gives an error saying the parent function was not found. You can delete that line.
+
+## Declaration up to v43.12
 ```verse
 ParticipatesInBroadphase<protected>()<transacts>:logic = external {}
 ```
 
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- `<protected>`: can be called only from inside a derived class
-
-## Behavior in the editor
-- v43.12: `ParticipatesInBroadphase() from a derived class` → `broadphase=true`
-
-## Specification
-- In the editor (v43.12): calling `ParticipatesInBroadphase()` from a derived class gives `broadphase=true`.
+## Related
+- [hearing_emitter_component](README.md)

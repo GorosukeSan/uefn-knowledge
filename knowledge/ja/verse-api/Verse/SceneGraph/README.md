@@ -6,10 +6,10 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [MakeEntityHandle](MakeEntityHandle.md) | Returns a handle that refers to the `Target` entity. |
-| [CloneCameraBody](CloneCameraBody.md) | Constructor that clones an existing camera_body. Useful for writing camera modifiers as it makes it easier to create a c |
-| [CloneCameraLens](CloneCameraLens.md) | Constructor that clones an existing camera_lens. Useful for writing camera modifiers as it makes it easier to create a c |
-| [CloneCameraState](CloneCameraState.md) | Constructor that clones an existing camera_state. Useful for writing camera modifiers as it makes it easier to create a |
+| [MakeEntityHandle](MakeEntityHandle.md) | entity を指す entity_handle を作る。 |
+| [CloneCameraBody](CloneCameraBody.md) | camera_body の複製を作る。 |
+| [CloneCameraLens](CloneCameraLens.md) | camera_lens の複製を作る。 |
+| [CloneCameraState](CloneCameraState.md) | camera_state の複製を作る。 |
 
 ## 仕様
 - `CloneCameraLens` の委譲は UEFN v43.00 実機で、委譲の前に書いたフィールドだけが違う複製になる。

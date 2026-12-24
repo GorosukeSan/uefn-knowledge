@@ -23,7 +23,7 @@ StartSequence<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# サーマイトなしで金庫の扉を開けるシーケンスを開始する。一時停止中なら再開する。デバイスが有効である必要がある。
+# Starts the sequence that opens the vault door without thermite. Resumes it if paused. The device must be enabled.
 startsequence_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

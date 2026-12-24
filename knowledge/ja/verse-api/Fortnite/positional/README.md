@@ -17,8 +17,8 @@ positional<native><public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetTransform](GetTransform.md) | Returns the transform of the object. |
-| [GetGlobalTransform](GetGlobalTransform.md) | Returns the transform of the object. |
+| [GetTransform](GetTransform.md) | オブジェクトの`transform`を返す。 |
+| [GetGlobalTransform](GetGlobalTransform.md) | オブジェクトのグローバル座標系の`transform`を返す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

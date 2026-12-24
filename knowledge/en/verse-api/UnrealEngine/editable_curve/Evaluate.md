@@ -23,6 +23,6 @@ Evaluate<native><public>(Time:float):float
 using { /UnrealEngine.com/Temporary/Curves }
 
 Sample(Curve:editable_curve, Time:float):float =
-    # 時刻に対するカーブの値
+    # The value of the curve at this time
     Curve.Evaluate(Time)
 ```

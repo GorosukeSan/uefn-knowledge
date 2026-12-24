@@ -26,7 +26,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
 Report(Emitter:sight_emitter_component, DetectorPosition:vector3)<transacts>:void =
-    # 検出側の位置から見た、いまの見え方
+    # Current view as seen from the detector position
     Data := Emitter.GetSightData(DetectorPosition)
     Print("clarity: {Data.Clarity}")
 ```

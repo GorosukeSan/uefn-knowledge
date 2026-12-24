@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# リロードで弾を1発挿入するたびに鳴らす`sound_wave`の配列を設定する。
+# Sets the array of `sound_wave`s played each time a round is inserted during reload.
 setreloadinsertsound_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 走る速度を設定する。
+# Sets the running speed.
 setrunspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

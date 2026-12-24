@@ -66,13 +66,13 @@ fort_skydive_component<native><public> := class<final_super><epic_internal>(comp
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `MaxAcceleration` `@editable` | `var<private> MaxAcceleration<native><public>:float = external {}` | Maximum acceleration achievable while skydiving, in cm/s^2. |
-| `DivingLateralFriction` `@editable` | `var<private> DivingLateralFriction<native><public>:float = external {}` | Horizontal friction applied while diving, damping lateral drift. |
-| `DivingMaxLateralSpeed` `@editable` | `var<private> DivingMaxLateralSpeed<native><public>:float = external {}` | Maximum horizontal speed while diving, in cm/s. |
-| `DivingTerminalVelocity` `@editable` | `var<private> DivingTerminalVelocity<native><public>:float = external {}` | Maximum downward speed while diving straight down, in cm/s. Blended with FreeFallTerminalVelocity by dive angle. |
-| `FreeFallLateralFriction` `@editable` | `var<private> FreeFallLateralFriction<native><public>:float = external {}` | Horizontal friction applied while free falling without diving, damping lateral drift. |
-| `FreeFallMaxLateralSpeed` `@editable` | `var<private> FreeFallMaxLateralSpeed<native><public>:float = external {}` | Maximum horizontal speed while free falling without diving, in cm/s. |
-| `FreeFallTerminalVelocity` `@editable` | `var<private> FreeFallTerminalVelocity<native><public>:float = external {}` | Maximum downward speed while free falling without diving, in cm/s. |
+| `MaxAcceleration` `@editable` | `var<private> MaxAcceleration<native><public>:float = external {}` | スカイダイブ中に出せる最大加速度（cm/s^2）。 |
+| `DivingLateralFriction` `@editable` | `var<private> DivingLateralFriction<native><public>:float = external {}` | ダイブ中にかかる水平方向の摩擦。横へ流れる動きを抑える。 |
+| `DivingMaxLateralSpeed` `@editable` | `var<private> DivingMaxLateralSpeed<native><public>:float = external {}` | ダイブ中の水平方向の最大速度（cm/s）。 |
+| `DivingTerminalVelocity` `@editable` | `var<private> DivingTerminalVelocity<native><public>:float = external {}` | 真下へダイブしているときの下向きの最大速度（cm/s）。ダイブの角度に応じてFreeFallTerminalVelocityと混ぜ合わされる。 |
+| `FreeFallLateralFriction` `@editable` | `var<private> FreeFallLateralFriction<native><public>:float = external {}` | ダイブせずに自由落下しているときにかかる水平方向の摩擦。横へ流れる動きを抑える。 |
+| `FreeFallMaxLateralSpeed` `@editable` | `var<private> FreeFallMaxLateralSpeed<native><public>:float = external {}` | ダイブせずに自由落下しているときの水平方向の最大速度（cm/s）。 |
+| `FreeFallTerminalVelocity` `@editable` | `var<private> FreeFallTerminalVelocity<native><public>:float = external {}` | ダイブせずに自由落下しているときの下向きの最大速度（cm/s）。 |
 | `EnterSkydiveEvent` | `EnterSkydiveEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitSkydiveEvent` | `ExitSkydiveEvent<native><public>:listenable(entity) = external {}` |  |
 

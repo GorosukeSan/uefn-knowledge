@@ -21,7 +21,7 @@ Neutralize<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# どのチームの占領でもない状態に戻す（NeutralizeEvent）。
+# Returns it to a state not captured by any team (NeutralizeEvent).
 neutralize_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

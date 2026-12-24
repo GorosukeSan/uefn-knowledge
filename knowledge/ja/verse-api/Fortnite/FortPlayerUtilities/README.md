@@ -6,9 +6,9 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsSpectator](IsSpectator.md) | Succeeds if `InAgent` is spectating the experience. Fails otherwise. |
-| [GetSpectatedAgent](GetSpectatedAgent.md) | Returns the agent a spectator is currently spectating, fails if the spectator isn't spectating or isn't spectating an ag |
-| [GetSpectators](GetSpectators.md) | Returns an `[]agent`s currently spectating `InAgent`. |
-| [Respawn](Respawn.md) | Respawns the character for `InAgent` at the provided `RespawnPosition` and applies the yaw of `RespawnRotation`. |
-| [SendToLobby](SendToLobby.md) | Sends `InPlayer` back to the main game lobby. |
-| [GetPlayersSpectating](GetPlayersSpectating.md) | Returns an `[]player`s currently spectating `InPlayer`. |
+| [IsSpectator](IsSpectator.md) | `InAgent` が体験を観戦していれば成功し、そうでなければ失敗する（`<decides>`）。 |
+| [GetSpectatedAgent](GetSpectatedAgent.md) | 観戦者が観戦している `agent` を返す。観戦していない場合や `agent` を観戦していない場合は失敗する（`<decides>`）。 |
+| [GetSpectators](GetSpectators.md) | `InAgent` を観戦している `agent` の配列を返す。 |
+| [Respawn](Respawn.md) | `InAgent` のキャラクターを `RespawnPosition` でリスポーンし、`RespawnRotation` のヨー角を適用する。 |
+| [SendToLobby](SendToLobby.md) | `InPlayer` をメインのゲームロビーに戻す。 |
+| [GetPlayersSpectating](GetPlayersSpectating.md) | `InPlayer` を観戦している `player` の配列を返す。 |

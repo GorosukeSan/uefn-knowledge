@@ -1,6 +1,6 @@
 # collision_hit
 
-> 要約: The result of a collision in the physics engine. See has_collision::GetCollisionEvent()
+> 要約: 物理エンジンでの衝突の結果。has_collision::GetCollisionEvent() を参照。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言
@@ -27,9 +27,9 @@ collision_hit<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the source end of the hit |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the target end of the hit |
-| `ContactPoints` | `ContactPoints<native><public>:[]contact_point` | Array of physical contact points between the two meshes/mesh_parts. |
+| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
+| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
+| `ContactPoints` | `ContactPoints<native><public>:[]contact_point` | 2 つの mesh/mesh_part が物理的に接触している点の配列。 |
 
 ## 宣言
 ```verse
@@ -55,7 +55,7 @@ collision_hit<native><public> := struct<epic_internal>:
 | `ContactPoints` | [contact_point](../contact_point/README.md) の配列 |
 
 ## どこで手に入るか
-- v43.10: `touch_detection_event.TouchData.Hit` / `touch_detector_component.GetCurrentTouchData[Emitter].Hit`。
+- [touch_detection_event](../touch_detection_event/README.md)の`TouchData.Hit`と、イベントの`Detector`で呼ぶ[GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md)の`Hit`。
 
 ## 実機での挙動（v43.12）
 - 値を受け取れていない。キャラクター × 検知側の床・壁では衝突イベントが来なかった。詳しくは [touch_detector_component](../touch_detector_component/README.md)。

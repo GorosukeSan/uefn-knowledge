@@ -224,10 +224,10 @@ wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
 | [Ride](Ride.md) | Teleports `Agent` to the nearest wildlife, then `Agent` mounts that wildlife. |
 | [Dismount](Dismount.md) | Dismounts `Agent` from wildlife. |
 | [DismountAll](DismountAll.md) | Dismounts all `agent`s from wildlife. |
-| [RestoreEnergy](RestoreEnergy.md) | Restores energy to wildlife belonging to `Agent` by *Energy Restore Amount*. |
-| [RestoreEnergyForAll](RestoreEnergyForAll.md) | Restores energy to wildlife by *Energy Restore Amount*. |
-| [ConsumeEnergy](ConsumeEnergy.md) | Consumes energy from wildlife belonging to `Agent` by *Energy Consume Amount*. |
-| [ConsumeEnergyForAll](ConsumeEnergyForAll.md) | Consumes energy from wildlife by *Energy Consume Amount*. |
+| `RestoreEnergy` | Restores energy to wildlife belonging to `Agent` by *Energy Restore Amount*. |
+| `RestoreEnergyForAll` | Restores energy to wildlife by *Energy Restore Amount*. |
+| `ConsumeEnergy` | Consumes energy from wildlife belonging to `Agent` by *Energy Consume Amount*. |
+| `ConsumeEnergyForAll` | Consumes energy from wildlife by *Energy Consume Amount*. |
 | [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
 | [GetAgents](GetAgents.md) | Get all agents created by this device. |
 | [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns |

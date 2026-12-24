@@ -17,8 +17,8 @@ effect_volume_device<public> := class<abstract><epic_internal>(creative_device_b
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

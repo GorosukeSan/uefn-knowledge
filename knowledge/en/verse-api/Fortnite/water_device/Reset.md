@@ -26,6 +26,6 @@ reset_example := class(creative_device):
     Device:water_device = water_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 水位を Default Vertical Water Percentage に戻す。
+        # Returns the water level to Default Vertical Water Percentage.
         Device.Reset()
 ```

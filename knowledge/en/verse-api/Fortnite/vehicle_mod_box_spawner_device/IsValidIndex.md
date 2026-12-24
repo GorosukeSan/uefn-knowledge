@@ -30,5 +30,5 @@ isvalidindex_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         for (Index := 0..3):
             if (Device.IsValidIndex[Index]):
-                Print("MOD {Index} は使える")
+                Print("MOD {Index} can be used")
 ```

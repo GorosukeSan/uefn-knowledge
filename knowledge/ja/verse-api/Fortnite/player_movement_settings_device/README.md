@@ -43,12 +43,12 @@ player_movement_settings_device<public> := class<concrete><final>(creative_devic
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device, allowing its properties to affect the registered player characters' movement. |
-| [Disable](Disable.md) | Disables this device, revoking its change to the registered player characters. Disabling this does not clear the list of |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
-| [AddTo](AddTo.md) | Adds the movement settings to the provided agent, activating if it is in the highest priority. * The highest priority de |
-| [AddToAll](AddToAll.md) | Adds the movement settings to all the agents in the scene, activating if it is in the highest priority. * The highest pr |
-| [RemoveFrom](RemoveFrom.md) | Removes the movement settings from the provided agent. Fails if the provided agent doesn't have the movement settings ap |
-| [RemoveFromAll](RemoveFromAll.md) | Removes the movement settings from all the active agents. |
-| [GetPriority](GetPriority.md) | Returns the priority of the device, the active device in the highest priority will be applied to the provided agents. |
-| [GetRegisteredAgents](GetRegisteredAgents.md) | Returns the player agents registered to this device. |
+| [Enable](Enable.md) | デバイスを有効にし、登録済みプレイヤーキャラクターの移動にこのデバイスの設定を反映させる。 |
+| [Disable](Disable.md) | デバイスを無効にし、登録済みプレイヤーキャラクターへの変更を取り消す。登録プレイヤーのリストは消去されない。 |
+| `IsEnabled` | デバイスが有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| [AddTo](AddTo.md) | 移動設定を`Agent`に追加し、最も優先度が高ければ有効にする。最も優先度が高いデバイスがプレイヤーとテストプレイヤーに適用され、同順位なら最後に適用されたものが優先される。 |
+| [AddToAll](AddToAll.md) | 移動設定をシーン内のすべての`agent`に追加し、最も優先度が高ければ有効にする。最も優先度が高いデバイスがプレイヤーとテストプレイヤーに適用され、同順位なら最後に適用されたものが優先される。 |
+| [RemoveFrom](RemoveFrom.md) | 移動設定を`Agent`から外す。`Agent`にその設定が適用されていない場合は失敗する。 |
+| [RemoveFromAll](RemoveFromAll.md) | 移動設定を、適用中のすべての`agent`から外す。 |
+| [GetPriority](GetPriority.md) | デバイスの優先度を返す。有効なデバイスのうち最も優先度が高いものが、対象の`agent`に適用される。 |
+| `GetRegisteredAgents` | このデバイスに登録されているプレイヤーの`agent`を配列で返す。 |

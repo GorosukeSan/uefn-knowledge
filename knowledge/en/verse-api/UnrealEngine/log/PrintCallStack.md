@@ -24,6 +24,6 @@ my_channel := class(log_channel){}
 
 Run():void =
     Logger := log{Channel := my_channel}
-    # 呼び出し元の流れをログに出す
+    # Print the chain of callers to the log
     Logger.PrintCallStack(?Level := log_level.Verbose)
 ```

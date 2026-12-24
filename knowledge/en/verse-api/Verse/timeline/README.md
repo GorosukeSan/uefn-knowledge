@@ -40,7 +40,7 @@ timeline<native><public> := class:
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [AddElement](AddElement.md) | Add an timeline element to this timeline.To be replaced by AddDynamicField<timeline_element_field> once field reflection |
+| [AddElement](AddElement.md) | Adds a timeline element to this timeline. |
 | [GetElements](GetElements.md) | Retrieve all the elements on this timeline |
 | [Update](Update.md) | Update this timeline by processing all elements for the specified range, and any end events relating to elements that ov |
 | [End](End.md) | End this timeline by calling End on any `timeline_element_span` that has had `Begin` called on it, but has not been ende |

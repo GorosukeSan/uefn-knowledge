@@ -50,7 +50,7 @@ builder_component<public> := class<final_super>(component):
 - Call `AddComponents` only on the **entity the component was created for** (description in the v44.00 digest). Reattaching a component to another entity, or moving it between entities, only logs `LogEntity: Error` in v44.00, and the v44.00 release notes announce that it will be prohibited in a future version. Create a new component per target ([OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md), item 6).
   - For reference: in v43.00, a component removed with `RemoveFromEntity()` could be attached to another entity with `AddComponents` and no log appeared. The v43 release notes added a warning when `AddComponents` is used on a component already attached to another entity.
 - `SetGlobalTransform` / `SetLocalTransform` on an entity without a transform_component adds one automatically and then sets the value. A GlobalTransform given at construction is overwritten by the value computed from LocalTransform, so to set a position at construction, set LocalTransform (comments on `SetGlobalTransform` / `transform_component.GlobalTransform` in the digest). However, a client `<predicts>` function cannot add a transform_component (digest (v44.00) → [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md), item 9).
-- According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you do not want the direction to change, pass a transform with only Translation changed.
+- According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you do not want the direction to change, pass a transform with only Translation changed. Match the destination to the floor height. Moving to a spot above the floor can pull the character back, with `TeleportTo` as well as `SetGlobalTransform` (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
 ### 2. Receive prefabs with an @editable `?concrete_subtype(entity)`
 ```verse
 @editable
@@ -120,7 +120,7 @@ When using a basic-shape mesh (100 cm cube centered on the origin) for detection
 
 ### 11. For following, prefer `SetOrigin` over re-parenting with `SetParent`
 - At the moment of re-parenting, position and state shift, and per-frame following lags by one frame. Keep it always directly under the world, make the character the origin, and put it at a relative position (the form in item 4).
-- Removing `SetOrigin` makes the entity jump to the origin side. Avoid this by taking the world position before removing, then putting it back at the same position after clearing the origin.
+- Removing `SetOrigin` has made an entity jump to the origin side. In v44.10, `ResetOrigin()` kept the world position, rotation and scale, even when the parent was away from the origin, rotated and scaled. If a jump would be a problem, take the world position before removing, then put the entity back there after clearing the origin ([SetOrigin](../../verse-api/Verse/entity/SetOrigin.md)).
 
 ### 12. Show the standard interact UI with a hidden box created at runtime
 - The touch interact button on mobile appears only "while looking at something interactable". With a custom input that starts with E from anywhere within a range, regardless of where you look, no button appears on mobile.

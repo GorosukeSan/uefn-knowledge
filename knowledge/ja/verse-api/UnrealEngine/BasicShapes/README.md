@@ -18,6 +18,8 @@ BasicShapes<public> := module:
 ## 使い方（v43.12）
 ```verse
 using { /UnrealEngine.com/BasicShapes }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
 
 SpawnCube(Parent:entity, At:transform):tuple(entity, cube) =
     E := entity{}

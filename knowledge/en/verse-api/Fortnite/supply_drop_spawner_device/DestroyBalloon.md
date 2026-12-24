@@ -26,6 +26,6 @@ destroyballoon_example := class(creative_device):
     Device:supply_drop_spawner_device = supply_drop_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 気球を壊して、クレートを自由落下させる。
+        # Destroys the balloon and lets the crate free fall.
         Device.DestroyBalloon()
 ```

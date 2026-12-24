@@ -1,7 +1,22 @@
 # sight_emitter_component
 
-> Summary: Marks an entity as something that can be seen.
+> Summary: Component that makes an entity visible to sight detectors. It also decides which points count as being seen.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
+
+## When to use it
+Add it to an entity you want a [sight_detector_component](../sight_detector_component/README.md) to find. While hiding, set `PassiveEmissionEnabled` to false and the entity is not found even inside the view. That works for invisibility or for crouching in tall grass.
+
+## How to use it
+With no settings, visibility is decided by a single point at the entity's position. For large things, or targets that stick out from cover, put several points in `VisibilityPoints`. Seeing any one of them is enough. The entity's own position still has to be inside the cone.
+
+To have the wielder found when a held weapon is seen, override [GetRepresentedEntity](GetRepresentedEntity.md).
+
+## Behavior and notes
+On v44.00, the value that could be read while in view was no longer available after `PassiveEmissionEnabled` was set to false.
+
+[GetSightData](GetSightData.md) returns the value as seen from the position you pass. `Clarity` was 1.0 from both 500 cm and 5000 cm. To make distant targets harder to see, work out the distance yourself.
+
+This component is experimental, so an island that uses it cannot be published.
 
 ## Declaration
 ```verse
@@ -34,21 +49,18 @@ sight_emitter_component<native><public> := class<final_super>(component):
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Declaration | Description |
 | --- | --- | --- |
-| `VisibilityPoints` | `var VisibilityPoints<public>:[]origin = external {}` | Points on the entity whose visibility determines the entity's visibility. The entity is perceived while any of these points are visible and its transform is ins |
-| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | Whether this emitter is currently perceivable by sight detectors. Set to false to suppress passive detection. |
+| `VisibilityPoints` | `var VisibilityPoints<public>:[]origin = external {}` | Points checked for visibility. If empty, a single point at the entity's position is used. |
+| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | Whether it can be found. It is not found while false. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity this emitter attributes perceptions to. Override for dynamic attribution, e.g. a held weapon attribut |
-| [GetSightData](GetSightData.md) | Returns this emitter's current sight_data, evaluated from the given detector position. |
+| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
+| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity a sighting is attributed to. Can be overridden. |
+| [GetSightData](GetSightData.md) | Returns the current `sight_data` as seen from the given position. |
 
-## Specification
-- Editor record (other function pages on this page): `GetRepresentedEntity` is your own entity, the value of `GetSightData`, and when the emitter was `RemoveFromEntity`.
-
-## Notes
-- Experimental (`@experimental`) feature.
+## Related
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

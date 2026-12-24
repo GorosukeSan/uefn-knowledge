@@ -26,7 +26,7 @@
 - When the log alone does not show the position, capture the window with a per-window recording / screenshot tool.
 
 ### 4. What the editor cannot see
-- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12).
+- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12). Runtime errors can be seen in the **Verse Errors** tab under `Technical` in the Creator Portal ([ErrorLogIndex](ErrorLogIndex.md)).
 - Isolate by asking "was anyone on the same server behaving normally (corrupted individual state, or Verse stopped as a whole)" and "is it the public version, the private version, or the UEFN session". If Verse stops, everyone on that server is affected.
 - When "it works locally but not in private", also suspect the difference between the on-disk version and the editor's in-memory version ([StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)).
 - Grepping the client log after a session for frequent errors works well (example: `LogMovieScene: Refusing to update an unobservable sequence!` can appear every frame). Separate out unrelated UEFN-side errors and ignore them.

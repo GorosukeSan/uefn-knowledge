@@ -23,6 +23,6 @@ has_description<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Name` `@editable` | `var Name<public>:message` | The display name of this entity. |
-| `Description` `@editable` | `var Description<public>:message` | The full description of this entity. |
-| `ShortDescription` `@editable` | `var ShortDescription<public>:message` | A shortened description of this entity. |
+| `Name` `@editable` | `var Name<public>:message` | この entity の表示名。 |
+| `Description` `@editable` | `var Description<public>:message` | この entity の詳しい説明文。 |
+| `ShortDescription` `@editable` | `var ShortDescription<public>:message` | この entity の短い説明文。 |

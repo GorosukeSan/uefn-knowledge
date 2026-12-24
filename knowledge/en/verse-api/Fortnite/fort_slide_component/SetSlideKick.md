@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# SlideKick を設定する（公開フィールド SlideKick で読める）。
+# Sets SlideKick (readable through the public field SlideKick).
 setslidekick_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

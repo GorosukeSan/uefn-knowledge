@@ -58,8 +58,8 @@ player_marker_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Attach](Attach.md) | Attaches a marker to `Agent`. |
-| [Detach](Detach.md) | Detaches a marker from `Agent`. |
-| [DetachFromAll](DetachFromAll.md) | Detaches markers from all marked `agent`s. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Attach` | Attaches a marker to `Agent`. |
+| `Detach` | Detaches a marker from `Agent`. |
+| `DetachFromAll` | Detaches markers from all marked `agent`s. |

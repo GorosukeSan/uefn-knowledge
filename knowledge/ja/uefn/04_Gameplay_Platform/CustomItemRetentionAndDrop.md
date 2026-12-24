@@ -93,7 +93,7 @@ given_item_remover_component<public> := class<final_super>(component):
                 Print("[item_remover] RemoveItem が失敗した")
 ```
 
-上の2〜4の順番を書いた例です。ただし、`Unequip`の成功は「取り出せた」の印になりません。v44.00の実機では、装備していないアイテムでも成功しました（[Unequip](../../verse-api/UnrealEngine/item_component/Unequip.md)）。しかも、装備が外れるだけで持ち物には残ります。そのため、`Unequip`のあとに`RemoveItem`をもう一度試し、それでもentityに親が残っていれば`RemoveFromParent`しています。
+上の2〜4の順番を書いた例です。ただし、`Unequip`の成功は「取り出せた」の印になりません。v44.00の実機では、装備していないアイテムでも成功しました（[Unequip](../../verse-api/UnrealEngine/item_component/README.md)）。しかも、装備が外れるだけで持ち物には残ります。そのため、`Unequip`のあとに`RemoveItem`をもう一度試し、それでもentityに親が残っていれば`RemoveFromParent`しています。
 
 配る側は、配った直後に`Remember`を呼んでください。取り外しの許可は、自分の作りに合わせて`Remove`の先頭に足してください。
 

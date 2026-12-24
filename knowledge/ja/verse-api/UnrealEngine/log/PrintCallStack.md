@@ -1,6 +1,6 @@
 # log.PrintCallStack
 
-> 要約: Prints the current script call stack using the given log level.
+> 要約: 指定したログレベルで、現在のスクリプトのコールスタックを出力する。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
 
 ## 宣言

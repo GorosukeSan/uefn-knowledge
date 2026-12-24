@@ -21,7 +21,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# ウィークポイントの総数を返す。
+# Returns the total number of weak points.
 getweakpointcount_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}
@@ -36,5 +36,5 @@ getweakpointcount_example := class(creative_device):
 
     Use(Target:bank_vault_interface):void =
         Value := Target.GetWeakpointCount()
-        Print("GetWeakpointCount の値: {Value}")
+        Print("GetWeakpointCount value: {Value}")
 ```

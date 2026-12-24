@@ -28,7 +28,7 @@ drop_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         if (Telekinesis := Entity.GetComponent[telekineticon_component]):
             if (Telekinesis.Drop[]):
-                Print("掴んでいたものを手放した")
+                Print("Released what was held")
             else:
-                Print("何も掴んでいない")
+                Print("Not holding anything")
 ```

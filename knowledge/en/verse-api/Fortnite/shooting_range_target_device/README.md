@@ -64,10 +64,10 @@ shooting_range_target_device<public> := class<concrete><final>(creative_device_b
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the target to its initial settings. |
-| [HopUp](HopUp.md) | Moves an active (standing upright) target up slightly, in an effort to make it harder to hit. |
-| [HopDown](HopDown.md) | Moves an active (standing upright) target down slightly, in an effort to make it harder to hit. |
-| [PopUp](PopUp.md) | Causes a target to transition from lying flat (inactive) to standing upright (active). |
-| [PopDown](PopDown.md) | Causes a target to transition from standing upright (active) to lying flat (inactive). |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Reset` | Resets the target to its initial settings. |
+| `HopUp` | Moves an active (standing upright) target up slightly, in an effort to make it harder to hit. |
+| `HopDown` | Moves an active (standing upright) target down slightly, in an effort to make it harder to hit. |
+| `PopUp` | Causes a target to transition from lying flat (inactive) to standing upright (active). |
+| `PopDown` | Causes a target to transition from standing upright (active) to lying flat (inactive). |

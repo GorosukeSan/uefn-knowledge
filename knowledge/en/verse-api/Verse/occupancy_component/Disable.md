@@ -27,6 +27,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 CloseSeat(Seat:occupancy_component):void =
-    # 今の占有者はそのまま
+    # The current occupant stays as is
     Seat.Disable()
 ```

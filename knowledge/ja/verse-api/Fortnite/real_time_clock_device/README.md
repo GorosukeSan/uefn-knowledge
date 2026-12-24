@@ -29,13 +29,13 @@ real_time_clock_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DurationElapsedEvent` | `DurationElapsedEvent<public>:listenable(tuple()) = external {}` | Signaled when the optional second *Duration* time has been reached. |
-| `TimeReachedEvent` | `TimeReachedEvent<public>:listenable(tuple()) = external {}` | Signaled when the target time is reached. |
-| `EnablingAfterTimeReachedEvent` | `EnablingAfterTimeReachedEvent<public>:listenable(tuple()) = external {}` | Signaled when this device is enabled after the target time has been reached. |
-| `EnablingBeforeTimeReachedEvent` | `EnablingBeforeTimeReachedEvent<public>:listenable(tuple()) = external {}` | Signaled when this device is enabled before the target time has been reached. |
+| `DurationElapsedEvent` | `DurationElapsedEvent<public>:listenable(tuple()) = external {}` | 任意設定の 2 つ目の *Duration* の時間に達したときに通知する。 |
+| `TimeReachedEvent` | `TimeReachedEvent<public>:listenable(tuple()) = external {}` | 目標の時刻に達したときに通知する。 |
+| `EnablingAfterTimeReachedEvent` | `EnablingAfterTimeReachedEvent<public>:listenable(tuple()) = external {}` | 目標の時刻に達した後でこの device が有効化されたときに通知する。 |
+| `EnablingBeforeTimeReachedEvent` | `EnablingBeforeTimeReachedEvent<public>:listenable(tuple()) = external {}` | 目標の時刻に達する前にこの device が有効化されたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |

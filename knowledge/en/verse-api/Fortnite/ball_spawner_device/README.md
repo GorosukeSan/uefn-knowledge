@@ -17,5 +17,5 @@ ball_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [ShowHUD](ShowHUD.md) | Shows the floating HUD Icons to players, if these have been configured by the device. |
-| [HideHUD](HideHUD.md) | Hides the floating HUD Icons from players, if these have been configured by the device. |
+| `ShowHUD` | Shows the floating HUD Icons to players, if these have been configured by the device. |
+| `HideHUD` | Hides the floating HUD Icons from players, if these have been configured by the device. |

@@ -1,6 +1,6 @@
 # Verse.Floor
 
-> 要約: Returns the largest `int` that is less than or equal to `Val`. Fails if `not IsFinite(Val)`.
+> 要約: `Val` 以下の最大の `int` を返す。`not IsFinite(Val)` なら失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

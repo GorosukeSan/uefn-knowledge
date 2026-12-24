@@ -23,6 +23,6 @@ projectile_impact_result<native><public> := struct<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Location` | `Location<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | World-space location of the impact. |
-| `Normal` | `Normal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | World-space surface normal at the impact point. |
-| `HitEntity` | `HitEntity<native><public>:?entity = external {}` | The entity that was hit, if the impact was against one (false for world geometry). |
+| `Location` | `Location<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 着弾点のワールド座標上の位置。 |
+| `Normal` | `Normal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 着弾点における、ワールド座標系の表面の法線。 |
+| `HitEntity` | `HitEntity<native><public>:?entity = external {}` | 着弾が entity に対するものだった場合の、当たった entity（ワールドの地形・構造物なら false）。 |

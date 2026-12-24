@@ -33,14 +33,14 @@ color_changing_tiles_device<public> := class<concrete><final>(creative_device_ba
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | Signaled when this device changes color. Sends the `agent` that interacted with this device. |
+| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | この device の色が変わったときに通知する。この device を操作した `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Show](Show.md) | Shows this device in the world. |
-| [Hide](Hide.md) | Hides this device from the world. |
-| [Reset](Reset.md) | Resets this device to its initial settings. |
-| [SetTeam](SetTeam.md) | Sets the color of the tile to `Agent`'s team color. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Show` | このデバイスをワールドに表示する。 |
+| `Hide` | このデバイスをワールドから隠す。 |
+| `Reset` | このデバイスを初期設定に戻す。 |
+| `SetTeam` | タイルの色を `Agent` のチームカラーにする。 |

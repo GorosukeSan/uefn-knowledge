@@ -34,7 +34,7 @@ castvote_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.CastVote[Agent]):
-            Print("投票した")
+            Print("Voted")
         else:
-            Print("投票できなかった")
+            Print("Could not vote")
 ```

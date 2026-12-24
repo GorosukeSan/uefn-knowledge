@@ -90,5 +90,5 @@ movement_modulator_device<public> := class<concrete><final>(creative_device_base
 | [Activate](Activate.md) | Activates this device's movement effect on `Agent`. |
 | [Deactivate](Deactivate.md) | Removes the movement effect from `Agent`. |
 | [DeactivateForAll](DeactivateForAll.md) | Removes the movement effect from all Agents. |
-| [ClearMovementSpeed](ClearMovementSpeed.md) | Clears movement speed effects from the provided `Agent` applied by this device. This does not affect velocity or impulse |
-| [ApplyMovementSpeed](ApplyMovementSpeed.md) | Applies the provided `SpeedEffect` to the `Agent`. |
+| `ClearMovementSpeed` | Clears movement speed effects from the provided `Agent` applied by this device. This does not affect velocity or impulses. |
+| `ApplyMovementSpeed` | Applies the provided `SpeedEffect` to the `Agent`. |

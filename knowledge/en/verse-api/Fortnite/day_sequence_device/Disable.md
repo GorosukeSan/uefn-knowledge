@@ -22,7 +22,7 @@ Disable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にする。
+# Disables this device.
 disable_example := class(creative_device):
     @editable
     Target:day_sequence_device = day_sequence_device{}

@@ -14,4 +14,4 @@ vehicle_spawner_rocketracing_device<public> := class<concrete><final>(vehicle_sp
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AllowVehicleExitInput` | `var AllowVehicleExitInput<public>:logic = external {}` | Whether players can manually exit the vehicle. If `false`, the normal exit input will not remove a player from the vehicle. `true` by default. |
+| `AllowVehicleExitInput` | `var AllowVehicleExitInput<public>:logic = external {}` | プレイヤーが手動で乗り物から降りられるかどうか。`false` の場合、通常の降車入力ではプレイヤーは乗り物から降りない。既定は `true`。 |

@@ -23,11 +23,11 @@ emp_volume_hazard_rocketracing_device<public> := class<concrete><final>(creative
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `TriggerEvent` | `TriggerEvent<public>:listenable(?agent) = external {}` | Signals when a Rocket Racing Vehicle triggers this device, returning the `agent` driving the instigating vehicle, if applicable. |
+| `TriggerEvent` | `TriggerEvent<public>:listenable(?agent) = external {}` | Rocket Racing Vehicle がこの device を作動させたときに通知し、該当する場合は作動させた乗り物を運転している `agent` を返す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enable this device. While enabled, this slows Rocket Racing Vehicles. |
-| [Disable](Disable.md) | Disable this device. While disabled, this has no effect on Rocket Racing Vehicles. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
+| `Enable` | このデバイスを有効にする。有効の間は Rocket Racing ビークルを減速させる。 |
+| `Disable` | このデバイスを無効にする。無効の間は Rocket Racing ビークルに影響しない。 |
+| `IsEnabled` | 有効なら成功し、無効なら失敗する（`<decides>`）。 |

@@ -41,6 +41,6 @@ deactivate_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人のスタックから外す。
+        # Removes from the stack of whoever pressed it.
         Device.Deactivate(Agent)
 ```

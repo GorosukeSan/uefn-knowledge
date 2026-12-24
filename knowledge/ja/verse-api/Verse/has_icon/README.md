@@ -15,4 +15,4 @@ has_icon<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Icon` `@editable` | `var Icon<public>:texture` | A texture used as the 2D visual representation of this entity (e.g. an icon or portrait). |
+| `Icon` `@editable` | `var Icon<public>:texture` | この entity を 2D の見た目で表すテクスチャ（アイコンやポートレートなど）。 |

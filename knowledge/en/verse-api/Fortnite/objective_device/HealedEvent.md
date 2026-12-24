@@ -32,5 +32,5 @@ healedevent_example := class(creative_device):
         Device.HealedEvent().Subscribe(OnHealed)
 
     OnHealed(Result:healing_result):void =
-        Print("目標が回復した")
+        Print("The objective was healed")
 ```

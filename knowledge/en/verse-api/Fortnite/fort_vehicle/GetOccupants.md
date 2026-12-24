@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 乗り物に乗っているすべての`agent`を配列で返す。
+# Returns all `agent`s in the vehicle as an array.
 getoccupants_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -37,5 +37,5 @@ getoccupants_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Agents := Vehicle.GetOccupants()
-            Print("GetOccupants: {Agents.Length} 人")
+            Print("GetOccupants: {Agents.Length} agents")
 ```

@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# しゃがみ中の拡散倍率を`float`で設定する。
+# Sets the spread multiplier while crouching as a `float`.
 setcrouchingspreadmultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

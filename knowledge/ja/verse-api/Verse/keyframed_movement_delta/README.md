@@ -23,17 +23,17 @@ keyframed_movement_delta<native><public> := class<final><concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Transform` `@editable` | `Transform<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | Represents a change in the transform relative to the previous keyframe or initial animation position. Translation and Scale are interpreted additively. |
-| `Duration` `@editable` | `Duration<native><public>:float = external {}` | Duration of this keyframe in seconds. |
-| `Easing` `@editable` | `(/Verse.org/SceneGraph/KeyframedMovement/keyframed_movement_delta:)Easing<native><public>:easing_function = external {}` | Easing function to use for playback. |
+| `Transform` `@editable` | `Transform<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 直前のキーフレーム、またはアニメーションの初期位置を基準にした transform の変化量。Translation と Scale は加算として扱う。 |
+| `Duration` `@editable` | `Duration<native><public>:float = external {}` | このキーフレームの長さ（秒）。 |
+| `Easing` `@editable` | `(/Verse.org/SceneGraph/KeyframedMovement/keyframed_movement_delta:)Easing<native><public>:easing_function = external {}` | 再生に使うイージング関数。 |
 
-## 実機での挙動
-- v44.00: `keyframed_movement_delta{} の既定値` → `translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=0.000000,U=0.000000,F=0.000000) duration=0.000000 easeAt0.25=0.250000`
-- v44.00: `別の作り方: Duration だけ指定、Transform := transform{} を明示、Translation だけ入れた transform の 3 通りで Scale を読む。既定の Transform と transform{} の = 比較も` → `only Duration: scale=(L=0.000000,U=0.000000,F=0.000000) | Transform := transform: scale=(L=1.000000,U=1.000000,F=1.000000) | Transform with only Translation: scale=(L=1.000000,U=1.000000,F=1.000000) translation=(L=0.000000,U=5.000000,F=0.000000) | default transform equals transform: false`
-- v44.00: `挙動で見る: 既定の Transform の delta と transform{} を明示した delta を cube に再生し、0.5 秒後の Scale を比べる（既定の 0 が効くか）` → `after play: default-Transform delta scale=(L=1.000000,U=1.000000,F=1.000000) | explicit transform delta scale=(L=2.000000,U=2.000000,F=2.000000)`
+## 使い方
+`keyframed_movement_component`の`SetKeyframes`に渡す配列の、1 区間分です。行き先の座標ではなく、直前の区間の終わりからどれだけ動くかを書きます。上へ 1 m 動いて戻る動きなら、`Up := 100.0`と`Up := -100.0`の 2 つを並べます。
 
-## 注意点
-- 既定の Scale は 1 ではなく (0, 0, 0)。
+## 動きと注意点
+`Transform`を書くときは、`Scale := vector3{}`も書いてください。`Scale`も足し算なので、省くと`transform`の既定値の 1 が足されます。v44.00 で大きさ 1 の cube に再生すると、2 倍の大きさになりました。`Transform`ごと省いたときは、`Scale`の変化は 0 です。
+
+`Duration`の既定値は 0 秒です。動く時間は必ず入れてください。
 
 ## 例
 ```verse
@@ -43,7 +43,8 @@ using { /Verse.org/SpatialMath }
 
 MakeStep(UpCm:float, Seconds:float):keyframed_movement_delta =
     keyframed_movement_delta:
-        Transform := transform{Translation := vector3{Up := UpCm}}
+        # 省くと 1 が足され、2 倍の大きさになる
+        Transform := transform{Translation := vector3{Up := UpCm}, Scale := vector3{}}
         Duration := Seconds
         Easing := ease_out_cubic_bezier_easing_function{}
 ```

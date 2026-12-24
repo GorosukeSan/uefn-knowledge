@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 滑空中の横方向の最大速度を設定する。
+# Sets the maximum lateral speed while gliding.
 setmaxlateralspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

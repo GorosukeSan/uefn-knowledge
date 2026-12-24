@@ -14,4 +14,4 @@ showable<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Show` | `var Show<public>:logic` | Set this value to hide or show the class. |
+| `Show` | `var Show<public>:logic` | このクラスを非表示にするか表示するかを、この値で設定する。 |

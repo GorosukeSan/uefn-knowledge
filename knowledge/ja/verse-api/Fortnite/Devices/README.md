@@ -6,12 +6,12 @@
 ## 値
 | 名前 | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DefaultCreativePropAsset` | `DefaultCreativePropAsset<public>:creative_prop_asset = external {}` | A default asset to be used when creating an editor-specified `creative_prop_asset` variable. |
+| `DefaultCreativePropAsset` | `DefaultCreativePropAsset<public>:creative_prop_asset = external {}` | エディタで指定する `creative_prop_asset` 変数を作るときに使う既定の asset。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SpawnProp](SpawnProp.md) | Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The rela |
-| [GetCreativeObjectsWithTag](GetCreativeObjectsWithTag.md) | DEPRECATED - use `FindCreativeObjectsWithTag` instead. Returns an array containing all creative objects which have been |
-| [GetCreativeObjectsWithTags](GetCreativeObjectsWithTags.md) | DEPRECATED - use `FindCreativeObjectsWithTag` instead. Returns an array containing creative objects which have tag(s) ma |
-| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) | Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find any |
+| [SpawnProp](SpawnProp.md) | `creative_prop_asset` から `creative_prop` を指定した位置・回転（cm単位）にスポーンする。アセットの相対スケールが適用される。`creative_prop` の可否と `spawn_prop_result` のタプルを返す。 |
+| [GetCreativeObjectsWithTag](GetCreativeObjectsWithTag.md) | 指定した `Tag` が付いた全クリエイティブオブジェクトの配列を返す。 |
+| [GetCreativeObjectsWithTags](GetCreativeObjectsWithTags.md) | `SearchCriteria` に一致するタグを持つクリエイティブオブジェクトの配列を返す。 |
+| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) | `tag_type` のタグを持つ全クリエイティブオブジェクトの `creative_object_interface` を `generator` で返す。シーンにない `entity` で呼ぶと何も見つからない。 |

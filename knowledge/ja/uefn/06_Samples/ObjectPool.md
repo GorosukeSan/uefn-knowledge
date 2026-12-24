@@ -172,7 +172,7 @@ prop_pool_device := class(creative_device):
 ボタンの代わりに時間で出します。空きがない回は何もしません。
 
 ## 気をつけること
-[Hide](../../verse-api/Fortnite/creative_prop/Hide.md)は見た目と当たりを消すだけです。物理で動く小道具のために、出すときに速度と回転を0にしています。
+[Hide](../../verse-api/Fortnite/creative_prop/README.md)は見た目と当たりを消すだけです。物理で動く小道具のために、出すときに速度と回転を0にしています。
 
 小道具に付けた色や材質などを途中で変えた場合は、出すときに自分で元へ戻してください。
 

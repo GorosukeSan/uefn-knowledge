@@ -28,6 +28,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Preview(Stack:camera_modifier_stack, Source:camera_state)<reads>:camera_state =
-    # スタックのすべての modifier を順に通した camera_state
+    # camera_state after passing through every modifier in the stack in order
     Stack.Evaluate(Source)
 ```

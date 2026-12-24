@@ -32,10 +32,10 @@ radio_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Play](Play.md) | Starts playing audio from this device. |
+| `Play` | Starts playing audio from this device. |
 | [Stop](Stop.md) | Stops playing audio from this device. |
-| [Register](Register.md) | Adds the specified agent as a target for the Radio to play audio from |
-| [Unregister](Unregister.md) | Removes the specified agent as a target for the Radio to play audio from if previously Registered |
+| `Register` | Adds the specified agent as a target for the Radio to play audio from |
+| `Unregister` | Removes the specified agent as a target for the Radio to play audio from if previously Registered |
 | [UnregisterAll](UnregisterAll.md) | Removes all previously registered agents as targets for the Radio to play audio from |
 | [Show](Show.md) | Shows this device in the world. |
 | [Hide](Hide.md) | Hides this device from the world. |

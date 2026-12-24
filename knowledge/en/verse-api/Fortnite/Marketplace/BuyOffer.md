@@ -43,7 +43,7 @@ coin_offer_example := class(creative_device):
     Buy(Player:player, Chosen:offer)<suspends>:void =
         Bought := BuyOffer(Player, Chosen)
         if (Bought?):
-            Print("購入できた")
+            Print("Purchase succeeded")
         else:
-            Print("購入されなかった")
+            Print("Not purchased")
 ```

@@ -96,7 +96,7 @@ These are the results in a v44.10 session with one player.
 | `AddTag` / `ContainsTag` / `RemoveTag` | Works | Works |
 | `FindDescendantEntitiesWithTag` (from the simulation entity) | Not found | Found |
 | `GetGlobalTransform` | Always the origin | The character's position |
-| `SetGlobalTransform` | The value changes but the character does not move | Moves for a moment, snaps back in about 1 second. Use `TeleportTo` |
+| `SetGlobalTransform` | The value changes but the character does not move | The character moves. If the destination is above the floor, it can be pulled back, as with `TeleportTo` (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)) |
 | After respawn | Same object, tags remain | A different entity without the tags, children or components |
 
 Go from player to character with `GetFortCharacter[].GetEntity[]`. Go back with `Agent?` on the character entity's `possessable_component`. A child you attached reaches the same value with `FindAncestorComponents(possessable_component)`.
@@ -106,7 +106,7 @@ The player is not under the simulation entity, so searching downward or `SendDow
 ### What happens on respawn
 1. Right after elimination the old entity is still in the scene. `IsActive[]` fails.
 2. The player returns in about 3.5 to 3.8 seconds. The `fort_character` stays the same, but `GetEntity[]` returns a new entity.
-3. Subscriptions to `fort_character` events keep working without re-subscribing.
+3. Subscriptions to `fort_character` events keep working without re-subscribing. If you subscribe again on every respawn, the same notification arrives twice (item 3 of [EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)).
 4. The old entity stays for about 6 seconds after the respawn, and its components keep running.
 
 Calling `agent.Respawn(transform)` on a player who is not down is different: the entity does not change, and children and tags stay.

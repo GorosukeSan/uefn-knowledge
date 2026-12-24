@@ -25,11 +25,11 @@ signal_remote_manager_device<public> := class<concrete><final>(creative_device_b
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PrimarySignalEvent` | `PrimarySignalEvent<public>:listenable(agent) = external {}` | Signaled when a player has triggered the *Primary* signal using a *Signal Remote* item. Sends the `agent` that triggered the signal. |
-| `SecondarySignalEvent` | `SecondarySignalEvent<public>:listenable(agent) = external {}` | Signaled when a player has triggered the *Secondary* signal using a *Signal Remote* item. Sends the `agent` that triggered the signal. |
+| `PrimarySignalEvent` | `PrimarySignalEvent<public>:listenable(agent) = external {}` | プレイヤーが *Signal Remote* アイテムで *Primary* シグナルを発したときに通知する。シグナルを発した `agent` を送る。 |
+| `SecondarySignalEvent` | `SecondarySignalEvent<public>:listenable(agent) = external {}` | プレイヤーが *Signal Remote* アイテムで *Secondary* シグナルを発したときに通知する。シグナルを発した `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |

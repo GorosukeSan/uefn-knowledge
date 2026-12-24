@@ -27,11 +27,11 @@ using { /Fortnite.com/Marketplace }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 grantentitlement_example := class(creative_device):
-    # 付与する権利の型（entitlement を継承した <concrete> のクラス）は呼び出し側から受け取る。
+    # The entitlement type to grant (a <concrete> class derived from entitlement) is passed in by the caller.
     Grant(Player:player, ItemType:concrete_subtype(entitlement))<suspends>:void =
         Granted := GrantEntitlement(Player, ItemType, ?Count := 3)
         if (Granted?):
-            Print("権利を 3 個付与した")
+            Print("Granted 3 entitlements")
         else:
-            Print("付与できなかった")
+            Print("Could not grant")
 ```

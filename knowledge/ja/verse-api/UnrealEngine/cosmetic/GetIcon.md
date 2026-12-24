@@ -1,6 +1,6 @@
 # cosmetic.GetIcon
 
-> 要約: Icon, if the default style's prefab has one.
+> 要約: アイコン。デフォルトスタイルの prefab が持っている場合に得られる。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言

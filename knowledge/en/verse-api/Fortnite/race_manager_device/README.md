@@ -47,7 +47,7 @@ race_manager_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Begin](Begin.md) | Begins the race. |
-| [End](End.md) | Ends the race. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Begin` | Begins the race. |
+| `End` | Ends the race. |

@@ -1,7 +1,62 @@
 # cinematic_sequence_device
 
-> Summary: Used to trigger level sequences that allow coordination of cinematic animation, transformation, and audio tracks.
+> Summary: Plays and stops a sequence made in Sequencer from Verse. Use it for cutscenes, opening doors and boss entrances.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
+
+## When to use it
+It suits scenes where cameras, moving objects and sound must run together on time. To move one prop back and forth, moving a [creative_prop](../creative_prop/README.md) is simpler.
+
+## How to use it
+This example plays a gate opening and removes the barrier when it ends or is skipped.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# Plays a gate opening. A button skips it, and the barrier goes away at the end
+gate_opening_device := class(creative_device):
+    @editable
+    GateTrigger:trigger_device = trigger_device{}
+
+    @editable
+    SkipButton:button_device = button_device{}
+
+    # A sequence set to Everyone that does not loop
+    @editable
+    GateSequence:cinematic_sequence_device = cinematic_sequence_device{}
+
+    @editable
+    GateBarrier:barrier_device = barrier_device{}
+
+    OnBegin<override>()<suspends>:void =
+        GateTrigger.TriggeredEvent.Await()
+        GateSequence.Play()
+        race:
+            GateSequence.StoppedEvent.Await()
+            block:
+                SkipButton.InteractedWithEvent.Await()
+                GateSequence.GoToEndAndStop()
+        GateBarrier.Disable()
+```
+
+If you wait for the length with `Sleep`, you must change the number each time the sequence gets longer. Waiting for `StoppedEvent` always matches.
+
+Skipping uses `GoToEndAndStop`, not `Stop`. `Stop` only stops and does not move to the end, so the gate would not reach its open state.
+
+## Behavior and notes
+### Who sees it
+`Play()` without an argument works only when the device is set to `Everyone`. With any other setting, pass a player: `Play(Agent)`. Pass the same player when stopping.
+
+One device is not suited to separate playback for several people. Calling `Play(Agent)` repeatedly on a device set to one viewer may play for only some of them. Place as many devices as there can be viewers at once and assign one each ([how to assign them](../../../uefn/04_Gameplay_Platform/SequenceAndAudioDevices.md)).
+
+### When StoppedEvent does not come, or comes too often
+A looping sequence never stops, so there is no event. It also did not arrive for a device of length 0, such as one with no sequence assigned (v44.00). Checking that `GetSequenceLength()` is greater than 0 before `Await` keeps you from waiting forever.
+
+It does arrive when you call `Stop` yourself. It does not say whose playback stopped, so one device per person avoids confusion.
+
+### Position and speed
+The position can be read and set in seconds or frames. After playing a device with no sequence assigned (length 0), `GetPlaybackTime()` returned `NaN` (v44.10). `NaN` is neither less nor greater than any number, so check the length before calculating with it. `SetPlayRate(2.0)` doubles the speed.
 
 ## Declaration
 ```verse
@@ -69,27 +124,27 @@ cinematic_sequence_device<public> := class<concrete><final>(creative_device_base
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `StoppedEvent` | `StoppedEvent<public>:listenable(tuple()) = external {}` | Signaled when the sequence is stopped. |
+| Field | Description |
+| --- | --- |
+| `StoppedEvent` | Signaled when the sequence stops, whether it finished or was stopped. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [Play](Play.md) | Plays the sequence. This will only work when the device is set to *Everyone* |
-| [PlayReverse](PlayReverse.md) | Plays the sequence in reverse. This will only work when the device is set to *Everyone* |
-| [Stop](Stop.md) | Stops the sequence. |
-| [GoToEndAndStop](GoToEndAndStop.md) | Go to the end and stop the sequence. |
-| [Pause](Pause.md) | Pauses the sequence. |
-| [TogglePause](TogglePause.md) | Toggles between `Play` and `Stop`. |
-| [SetPlaybackFrame](SetPlaybackFrame.md) | Set the playback position (in frames) of the sequence. |
-| [GetPlaybackFrame](GetPlaybackFrame.md) | Returns the playback position (in frames) of the sequence. |
-| [SetPlaybackTime](SetPlaybackTime.md) | Set the playback position (in time/seconds) of the sequence. |
-| [GetPlaybackTime](GetPlaybackTime.md) | Returns the playback position (in time/seconds) of the sequence. |
-| [SetPlayRate](SetPlayRate.md) | Set the playback rate of the sequence. |
-| [GetPlayRate](GetPlayRate.md) | Returns the playback rate of the sequence. |
-| [GetSequenceLength](GetSequenceLength.md) | Returns the total length (in seconds) of the sequence. |
+| `Play` | Plays the sequence. Pass a player unless the device is set to `Everyone`. |
+| `PlayReverse` | Plays it in reverse. |
+| `Stop` | Stops where it is. |
+| `GoToEndAndStop` | Jumps to the final state and stops. |
+| `Pause` | Pauses. |
+| `TogglePause` | Stops playback if playing, or resumes it if not. |
+| `SetPlaybackFrame` | Sets the position in frames. |
+| `GetPlaybackFrame` | Returns the position in frames. |
+| `SetPlaybackTime` | Sets the position in seconds. |
+| `GetPlaybackTime` | Returns the position in seconds. |
+| `SetPlayRate` | Sets the speed. 1.0 is the original speed. |
+| `GetPlayRate` | Returns the speed. |
+| `GetSequenceLength` | Returns the total length in seconds. |
 
-## Behavior in the editor
-- v44.00: `Length, position and speed as placed` → `length=0.000000 time=0.000000 frame=0 rate=1.000000`
-<!-- CHK:BEGIN -->
+## Related
+- [Who sequences and audio play for](../../../uefn/04_Gameplay_Platform/SequenceAndAudioDevices.md)
+- [creative_prop](../creative_prop/README.md)

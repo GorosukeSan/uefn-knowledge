@@ -22,7 +22,7 @@ ApplyDisguise<public>(Player:player):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `player` にディスガイズを適用する。
+# Applies the disguise to `player`.
 applydisguise_example := class(creative_device):
     @editable
     Target:disguise_device = disguise_device{}

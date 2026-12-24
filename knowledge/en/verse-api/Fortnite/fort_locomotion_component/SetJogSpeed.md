@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# JogSpeed を設定する（公開フィールド JogSpeed で読める）。
+# Sets JogSpeed (readable through the public field JogSpeed).
 setjogspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

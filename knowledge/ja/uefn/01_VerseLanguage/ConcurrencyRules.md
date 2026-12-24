@@ -149,6 +149,10 @@ loopの中でraceの結果を見て抜ける形です。枝の中ではbreakせ�
 
 v44.10のセッションで、spawnしたタスクの中で`Err()`を呼ぶと、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも、`defer`を実行せずに止まりました。別のcomponentと別のデバイスのループは、エラーの窓を閉じるまで動いていました。窓で［はい］を押すと、ゲームが終わります。
 
+実行時エラーで止まる範囲は、場合によって違います。公式ドキュメントでは、止まるのはエラーが起きたデバイスのVerseで、ほかのデバイスは動き続けることがあり、この動きは今後変わる可能性がある、と説明されています。一方、v43.12で会話のAIに使えない型を渡したときは、セッションのVerseがすべて止まりました（[ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)）。ほかのデバイスが動き続ける前提では書かないようにしましょう。
+
+出典: https://dev.epicgames.com/documentation/fortnite/technical-performance-in-fortnite
+
 本番では使わない設計にして、使う場合はメッセージで原因を追えるようにしておきましょう（[OutcomeTypes](OutcomeTypes.md)の5）。
 
 ## やってしまいがちな書き方

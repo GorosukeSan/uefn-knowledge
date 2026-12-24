@@ -43,7 +43,7 @@ ai_patrol_path_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Assign](Assign.md) | Assign an AI to this patrol path. |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [GoToNextPatrolGroup](GoToNextPatrolGroup.md) | Commands patroller to follow the *Next Patrol Path Group* instead of the default *Patrol Path Group*. |
+| `Assign` | Assign an AI to this patrol path. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `GoToNextPatrolGroup` | Commands patroller to follow the *Next Patrol Path Group* instead of the default *Patrol Path Group*. |

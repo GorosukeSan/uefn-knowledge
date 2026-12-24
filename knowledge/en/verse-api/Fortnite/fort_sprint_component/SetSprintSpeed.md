@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# SprintSpeed を設定する（公開フィールド SprintSpeed で読める）。
+# Sets SprintSpeed (readable through the public field SprintSpeed).
 setsprintspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

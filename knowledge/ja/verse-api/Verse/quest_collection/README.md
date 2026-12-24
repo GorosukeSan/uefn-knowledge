@@ -40,18 +40,18 @@ quest_collection<native><public> := class<unique>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when a participant joins any quest in this collection; sends the new `quest_membership`. |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when a participant abandons any quest in this collection; sends the removed `quest_membership`. |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_complete_event_data) = external {}` | Signaled once when a quest in this collection completes. |
-| `Quests` | `var<private> Quests<native><public>:[quest][]quest_membership = external {}` | All memberships indexed by quest. |
-| `Participants` | `var<private> Participants<native><public>:[quest_participant][]quest_membership = external {}` | All memberships indexed by participant. |
+| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの collection 内のいずれかの quest に参加したときに通知する。新しい `quest_membership` を送る。 |
+| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの collection 内のいずれかの quest を放棄したときに通知する。取り除かれた `quest_membership` を送る。 |
+| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_complete_event_data) = external {}` | この collection 内の quest が達成されたときに 1 回通知する。 |
+| `Quests` | `var<private> Quests<native><public>:[quest][]quest_membership = external {}` | quest をキーにした、すべての membership。 |
+| `Participants` | `var<private> Participants<native><public>:[quest_participant][]quest_membership = external {}` | participant をキーにした、すべての membership。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [OnJoin](OnJoin.md) | Called when a participant joins a quest in this collection. Not called when `SetCollection` moves a quest in. |
-| [OnAbandon](OnAbandon.md) | Called when a participant abandons a quest in this collection. Not called when `SetCollection` moves a quest out. |
-| [OnComplete](OnComplete.md) | Called once when a quest in this collection completes. |
+| [OnJoin](OnJoin.md) | このコレクション内のクエストに参加者が参加したときに呼ばれる。`SetCollection` でクエストが移されてきたときは呼ばれない。 |
+| [OnAbandon](OnAbandon.md) | このコレクション内のクエストを参加者が放棄したときに呼ばれる。`SetCollection` でクエストが外へ移されたときは呼ばれない。 |
+| [OnComplete](OnComplete.md) | このコレクション内のクエストが完了したときに一度呼ばれる。 |
 
 ## 仕様（宣言）
 - 実機の記録: quest を作ると `Quests` に空の配列で載る（`coll.quests=1(this=0)`）。Abandon すると `Participants` のキーは消えるが `Quests` のキーは残る。

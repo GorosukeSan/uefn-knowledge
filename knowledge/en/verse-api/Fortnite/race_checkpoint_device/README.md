@@ -39,6 +39,6 @@ race_checkpoint_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [SetAsCurrentCheckpoint](SetAsCurrentCheckpoint.md) | Sets this checkpoint as the current checkpoint for `Agent`. This only functions if `Agent` has not already passed this c |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `SetAsCurrentCheckpoint` | Sets this checkpoint as the current checkpoint for `Agent`. This only functions if `Agent` has not already passed this checkpoint. |

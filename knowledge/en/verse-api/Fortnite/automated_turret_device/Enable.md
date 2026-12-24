@@ -21,7 +21,7 @@ Enable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# タレットを動かす（回転・探索・追尾）。
+# Activates the turret (rotating, searching and tracking).
 enable_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

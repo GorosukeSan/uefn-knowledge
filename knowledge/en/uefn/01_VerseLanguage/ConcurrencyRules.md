@@ -118,7 +118,11 @@ ticker_component<public> := class<final_super>(component):
 - You cannot call a suspends function inside a failure context. `if (V := AsyncGet()?)` is 3512. Receive it first with `R := AsyncGet()`, then `if (V := R?)`.
 
 ### 10. `Err()` is an unrecoverable runtime error
-`Err("msg")` is not a failure but an unrecoverable runtime error, and the v43 digest describes it as "Halts the Verse runtime". Inside a spawned task it does not affect only that task. In v44.10 sessions, calling `Err()` in a spawned task also stopped the code that spawned it and another task spawned earlier from the same device, without running their `defer`. Loops in another component and another device kept running until the error window was closed. Choosing Yes in that window ends the game. Design so that it is not used in production, and if you do use it, make the cause traceable from the message (see section 5 of [OutcomeTypes](OutcomeTypes.md)).
+`Err("msg")` is not a failure but an unrecoverable runtime error, and the v43 digest describes it as "Halts the Verse runtime". Inside a spawned task it does not affect only that task. In v44.10 sessions, calling `Err()` in a spawned task also stopped the code that spawned it and another task spawned earlier from the same device, without running their `defer`. Loops in another component and another device kept running until the error window was closed. Choosing Yes in that window ends the game.
+
+How much stops on a runtime error depends on the case. The [official documentation](https://dev.epicgames.com/documentation/fortnite/technical-performance-in-fortnite) says that Verse stops for the device where the error occurred, that other devices may keep running, and that this may change. On the other hand, when a type that is not allowed was passed to a conversation AI in v43.12, all Verse in the session stopped ([ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)). Do not rely on other devices continuing to run.
+
+Design so that it is not used in production, and if you do use it, make the cause traceable from the message (see section 5 of [OutcomeTypes](OutcomeTypes.md)).
 
 ## Anti-patterns
 - Putting a task that never ends in a rush branch.

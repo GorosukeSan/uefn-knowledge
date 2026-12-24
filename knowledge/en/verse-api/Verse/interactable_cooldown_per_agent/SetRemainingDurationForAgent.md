@@ -28,7 +28,7 @@ SetRemainingDurationForAgent<final><native><public>(Agent:agent, InRemainingDura
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 特定の agent のクールダウンを解除する
+# Clear the cooldown of a specific agent
 Reset(Cd:interactable_cooldown_per_agent, A:agent)<transacts>:void =
     Cd.SetRemainingDurationForAgent(A, 0.0)
 ```

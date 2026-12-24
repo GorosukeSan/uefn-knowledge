@@ -28,7 +28,7 @@ collision_sphere<native><public> := class(collision_element):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 半径 30cm の球で、E の位置の重なりを数える
+# Count overlaps at E's position with a 30cm radius sphere
 Overlaps(E:entity):int =
     var N:int = 0
     for (Hit : E.FindOverlapHits(E.GetGlobalTransform(), collision_sphere{Radius := 30.0})):

@@ -1,6 +1,6 @@
 # occupancy_component.Enable
 
-> 要約: Enable this, allowing it to be occupied.
+> 要約: これを有効にし、占有できるようにする。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言

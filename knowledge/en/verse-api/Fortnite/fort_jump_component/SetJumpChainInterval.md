@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 連続ジャンプとして扱う間隔を設定する。
+# Sets the interval within which jumps count as chained jumps.
 setjumpchaininterval_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

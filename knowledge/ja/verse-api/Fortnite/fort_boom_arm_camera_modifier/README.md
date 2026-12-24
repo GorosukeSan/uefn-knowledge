@@ -38,12 +38,12 @@ fort_boom_arm_camera_modifier<native><public> := class<concrete>(camera_modifier
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BoomOffset` `@editable` | `var BoomOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The offset of the boom. Rotation occurs at the base (i.e. before the offset). |
-| `MaxForwardInterpolationFactor` `@editable` | `var MaxForwardInterpolationFactor<native><public>:float = external {}` | The maximum amount of forward movement the interpolator can introduce, expressed as a factor of the default boom length. If the value is less than 0.0 then ther |
-| `MaxBackwardInterpolationFactor` `@editable` | `var MaxBackwardInterpolationFactor<native><public>:float = external {}` | The maximum amount of backward movement the interpolator can introduce, expressed as a factor of the default boom length. If the value is less than 0.0 then the |
-| `IsRotationAdditive` `@editable` | `IsRotationAdditive<native><public>:logic = external {}` | If true, the boom arm's rotation will add to the existing rotation instead of being absolute. |
-| `AutoRotateSettings` `@editable` | `AutoRotateSettings<native><public>:fort_auto_rotate_camera_modifier_settings = external {}` | Auto rotation settings |
-| `BoomLengthInterpolationSettings` `@editable` | `BoomLengthInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use for changing the boom length based on its pivot's movements. |
+| `BoomOffset` `@editable` | `var BoomOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | boom のオフセット。回転は根元（つまりオフセットの手前）で行われる。 |
+| `MaxForwardInterpolationFactor` `@editable` | `var MaxForwardInterpolationFactor<native><public>:float = external {}` | 補間によって生じる前方への移動量の最大値で、既定の boom の長さに対する倍率で表す。値が 0.0 未満の場合は制限しない。 |
+| `MaxBackwardInterpolationFactor` `@editable` | `var MaxBackwardInterpolationFactor<native><public>:float = external {}` | 補間によって生じる後方への移動量の最大値で、既定の boom の長さに対する倍率で表す。値が 0.0 未満の場合は制限しない。 |
+| `IsRotationAdditive` `@editable` | `IsRotationAdditive<native><public>:logic = external {}` | true の場合、boom arm の回転は絶対値ではなく、既存の回転に加算される。 |
+| `AutoRotateSettings` `@editable` | `AutoRotateSettings<native><public>:fort_auto_rotate_camera_modifier_settings = external {}` | 自動回転の設定。 |
+| `BoomLengthInterpolationSettings` `@editable` | `BoomLengthInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | pivot の動きに応じて boom の長さを変えるときに使う補間設定。 |
 
 ## 挙動のまとめ
 - 回転は根元で起き、BoomOffset はその後に足される（digest）。プレイヤーの入力で yaw / pitch を回す modifier。

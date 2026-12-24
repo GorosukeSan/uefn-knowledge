@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 
-# 1人のプレイヤーについて、指定したHUD要素のプレイヤー別の表示ルールをリセットする。`PerPlayer` 関数以外で設定されたルールはリセットされない。
+# Resets the per-player visibility rules of the given HUD elements for one player. Rules set by anything other than the `PerPlayer` functions are not reset.
 resetelementsforplayer_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

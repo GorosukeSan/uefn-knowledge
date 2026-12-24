@@ -1,6 +1,6 @@
 # creative_mannequin_outfit
 
-> 要約: The Fortnite Creative mannequin outfit. To dress a Fortnite character in it, call SetCosmetic(OutfitCosmeticCategory, creative_mannequin_outfit) on the fort_cosmetic_loadout_component of the character's entity.
+> 要約: Fortnite Creative のマネキンの outfit。Fortnite のキャラクターに着せるには、キャラクターの entity の fort_cosmetic_loadout_component で SetCosmetic(OutfitCosmeticCategory, creative_mannequin_outfit) を呼ぶ。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言

@@ -54,11 +54,11 @@ fort_crouch_component<native><public> := class<final_super><epic_internal>(compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CrouchWalkSpeed` `@editable` | `var<private> CrouchWalkSpeed<native><public>:float = external {}` | Ground speed while walking crouched, in cm/s. |
-| `CrouchJogSpeed` `@editable` | `var<private> CrouchJogSpeed<native><public>:float = external {}` | Ground speed while jogging crouched, in cm/s. The character is always running when moving forward, so this applies when it isn't, such as backward. |
-| `CrouchRunSpeed` `@editable` | `var<private> CrouchRunSpeed<native><public>:float = external {}` | Ground speed while running crouched, in cm/s. By default, the character is always considered to be running when moving forward, so this is the forward crouched |
-| `SidewaysSpeedModifier` `@editable` | `var SidewaysSpeedModifier<override><native>:float = external {}` | Ground speed multiplier, from 0.0 to 1.0, while moving sideways crouched. |
-| `BackwardSpeedModifier` `@editable` | `var BackwardSpeedModifier<override><native>:float = external {}` | Ground speed multiplier, from 0.0 to 1.0, while moving backwards crouched. |
+| `CrouchWalkSpeed` `@editable` | `var<private> CrouchWalkSpeed<native><public>:float = external {}` | しゃがみ歩きのときの地上での速度（cm/s）。 |
+| `CrouchJogSpeed` `@editable` | `var<private> CrouchJogSpeed<native><public>:float = external {}` | しゃがみジョグのときの地上での速度（cm/s）。キャラクターは前に進むときは常に走るため、後退など前進以外のときに適用される。 |
+| `CrouchRunSpeed` `@editable` | `var<private> CrouchRunSpeed<native><public>:float = external {}` | しゃがみ走り中の地上での速さ（cm/s）。標準では前進中のキャラクターは常に走っている扱いになるため、これがしゃがんで前進するときの速さになる。 |
+| `SidewaysSpeedModifier` `@editable` | `var SidewaysSpeedModifier<override><native>:float = external {}` | しゃがんで横移動しているときの地上速度の倍率（0.0〜1.0）。 |
+| `BackwardSpeedModifier` `@editable` | `var BackwardSpeedModifier<override><native>:float = external {}` | しゃがんで後ろに移動しているときの地上速度の倍率（0.0〜1.0）。 |
 | `EnterCrouchEvent` | `EnterCrouchEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitCrouchEvent` | `ExitCrouchEvent<native><public>:listenable(entity) = external {}` |  |
 

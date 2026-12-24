@@ -51,18 +51,18 @@ down_but_not_out_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AgentDownedEvent` | `AgentDownedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` is set to the `down but not out` player state. Sends the `agent` that was downed. |
-| `AgentPickedUpEvent` | `AgentPickedUpEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` in the `down but not out` player state is picked up. Sends the `agent` that was picked up. |
-| `AgentDroppedEvent` | `AgentDroppedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` in the `down but not out` player state is dropped. Sends the `agent` that was dropped. |
-| `AgentThrownEvent` | `AgentThrownEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` in the `down but not out` player state is thrown. Sends the `agent` that was thrown. |
-| `AgentRevivedEvent` | `AgentRevivedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` in the `down but not out` player state is revived. Sends the `agent` that was revived. |
-| `ShakeDownEvent` | `ShakeDownEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` is the aggressor of a shake down. Sends the `agent` that is the aggressor. |
-| `ShakenDownEvent` | `ShakenDownEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` is the victim of a shake down. Sends the `agent` that is the victim. |
+| `AgentDownedEvent` | `AgentDownedEvent<public>:listenable(agent) = external {}` | `agent` が `down but not out` のプレイヤー状態になったときに通知する。ダウンした `agent` を渡す。 |
+| `AgentPickedUpEvent` | `AgentPickedUpEvent<public>:listenable(agent) = external {}` | `down but not out` のプレイヤー状態の `agent` が担ぎ上げられたときに通知する。担ぎ上げられた `agent` を渡す。 |
+| `AgentDroppedEvent` | `AgentDroppedEvent<public>:listenable(agent) = external {}` | `down but not out` のプレイヤー状態の `agent` が降ろされたときに通知する。降ろされた `agent` を渡す。 |
+| `AgentThrownEvent` | `AgentThrownEvent<public>:listenable(agent) = external {}` | `down but not out` のプレイヤー状態の `agent` が投げられたときに通知する。投げられた `agent` を渡す。 |
+| `AgentRevivedEvent` | `AgentRevivedEvent<public>:listenable(agent) = external {}` | `down but not out` のプレイヤー状態の `agent` が蘇生されたときに通知する。蘇生された `agent` を渡す。 |
+| `ShakeDownEvent` | `ShakeDownEvent<public>:listenable(agent) = external {}` | `agent` がシェイクダウンを仕掛ける側になったときに通知する。仕掛けた側の `agent` を渡す。 |
+| `ShakenDownEvent` | `ShakenDownEvent<public>:listenable(agent) = external {}` | `agent` がシェイクダウンを受ける側になったときに通知する。受けた側の `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Down](Down.md) | Sets the `Agent` to the `down but not out` player state. |
-| [Revive](Revive.md) | Sets the `Agent` to the `healthy` player state if they are in the `down but not out` player state. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Down` | `Agent` を「ダウン状態（down but not out）」にする。 |
+| `Revive` | `Agent` が「ダウン状態（down but not out）」なら健康な状態に戻す。 |

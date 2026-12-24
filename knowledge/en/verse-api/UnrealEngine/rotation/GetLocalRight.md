@@ -22,7 +22,7 @@
 - v44.00: `GetLocalRight of Yaw90 / Roll90` → `yaw90=(X=-1.000000,Y=0.000000,Z=0.000000) roll90=(X=0.000000,Y=0.000000,Z=-1.000000) identity=(X=0.000000,Y=1.000000,Z=0.000000)`
 
 ## Notes
-- The `/Verse.org/SpatialMath` version is [GetLeftAxis](../../Verse/rotation/GetLeftAxis.md) (opposite direction). In `/Verse.org` Left is positive, while here Right is positive, so the right direction corresponds to `-GetLeftAxis()`.
+- The `/Verse.org/SpatialMath` version is [GetLeftAxis](../../Verse/rotation/README.md) (opposite direction). In `/Verse.org` Left is positive, while here Right is positive, so the right direction corresponds to `-GetLeftAxis()`.
 
 ## Example
 ```verse

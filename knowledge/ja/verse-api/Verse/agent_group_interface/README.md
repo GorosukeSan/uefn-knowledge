@@ -28,15 +28,15 @@ agent_group_interface<native><public>(member_info:subtype(member_info_interface)
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AddMemberEvent` | `AddMemberEvent<public>:listenable(tuple(agent, member_info))` | Signalled whenever an agent successfully joins this agent group. Passes in the agent that joined along with their member_info. |
-| `RemoveMemberEvent` | `RemoveMemberEvent<public>:listenable(tuple(agent, member_info))` | Signalled whenever an agent successfully leaves this agent group. Passes in the agent that left along with their member_info. |
-| `MemberInfoChangeEvent` | `MemberInfoChangeEvent<public>:listenable(tuple(agent, member_info))` | Signalled whenever the MemberInfo class is re-instantiated for a given agent. Passes in the agent that was updated along with their new member_info. |
+| `AddMemberEvent` | `AddMemberEvent<public>:listenable(tuple(agent, member_info))` | agent がこの agent group への参加に成功するたびに通知する。参加した agent と、その member_info を渡す。 |
+| `RemoveMemberEvent` | `RemoveMemberEvent<public>:listenable(tuple(agent, member_info))` | agent がこの agent group からの脱退に成功するたびに通知する。脱退した agent と、その member_info を渡す。 |
+| `MemberInfoChangeEvent` | `MemberInfoChangeEvent<public>:listenable(tuple(agent, member_info))` | ある agent の MemberInfo クラスが作り直されるたびに通知する。更新された agent と、新しい member_info を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [AgentGroup_agent_group_interface_Variance](AgentGroup_agent_group_interface_Variance.md) |  |
-| [GetMemberMap](GetMemberMap.md) | Get the members of this agent group with their member info |
+| [GetMemberMap](GetMemberMap.md) | このエージェントグループのメンバーを、メンバー情報つきの `[agent]member_info` マップで返す。 |
 
 ## 例
 ```verse

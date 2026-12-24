@@ -23,7 +23,7 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 oncomplete_example := class(objective):
-    # 完了後に呼ばれる。複数回呼ばれることがある
+    # Called after completion. It may be called more than once
     OnComplete<override>(Reason:complete_objective_reason)<transacts>:void =
         if (succeed_objective_reason[Reason]):
             Print("objective succeeded")

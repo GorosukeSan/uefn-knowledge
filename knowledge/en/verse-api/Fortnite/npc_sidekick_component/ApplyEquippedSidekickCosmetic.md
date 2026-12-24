@@ -30,5 +30,5 @@ applyequippedsidekickcosmetic_example := class<final_super>(component):
     ApplyTo(Agent:agent):void =
         if (Sidekick := Entity.GetComponent[npc_sidekick_component]):
             if (Sidekick.ApplyEquippedSidekickCosmetic[Agent]):
-                Print("装備中のサイドキックの見た目を適用した")
+                Print("Applied the equipped sidekick appearance")
 ```

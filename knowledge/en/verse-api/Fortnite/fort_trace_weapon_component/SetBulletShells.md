@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 薬莢の演出に使う`?particle_system`を設定する。
+# Sets the `?particle_system` used for the shell casing effect.
 setbulletshells_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

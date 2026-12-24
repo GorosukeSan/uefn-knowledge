@@ -25,6 +25,11 @@ Verse samples you can copy as one file. The main sample on each page passes the 
 - [CaptureZone](CaptureZone.md) — Capture a zone by staying inside it
 - [TimeAttack](TimeAttack.md) — Time a run and keep each player's personal best
 - [VoteSelect](VoteSelect.md) — Let players vote on the stage or rules
+- [TeamBalance](TeamBalance.md) — Split players into teams of equal size
+- [TagGame](TagGame.md) — A tag game where a touch passes the role
+- [EliminationStreak](EliminationStreak.md) — Bonus points for an elimination streak
+- [CollectAll](CollectAll.md) — Open the goal when everything is collected
+- [QuizFloor](QuizFloor.md) — Decide a true-or-false quiz by the floor players stand on
 
 ## Gimmicks
 - [RotatingObstacle](RotatingObstacle.md) — Make an obstacle that keeps spinning
@@ -33,6 +38,11 @@ Verse samples you can copy as one file. The main sample on each page passes the 
 - [TimedPlatforms](TimedPlatforms.md) — A floor that vanishes and comes back
 - [GridSpawner](GridSpawner.md) — Spawn entities in a grid
 - [NoRepeatRandom](NoRepeatRandom.md) — Random picks that never repeat back to back
+- [DamageZone](DamageZone.md) — A floor that keeps dealing damage while you stand on it
+- [HoldToActivate](HoldToActivate.md) — A trigger that activates when you stay on it
+- [ChasePlayer](ChasePlayer.md) — Chase the nearest player
+- [PatrolRoute](PatrolRoute.md) — Patrol a route of points
+- [BlinkingLight](BlinkingLight.md) — Switch a blinking light to a danger signal
 
 ## On-screen UI
 - [ScoreHud](ScoreHud.md) — Show each player their score on screen
@@ -41,9 +51,11 @@ Verse samples you can copy as one file. The main sample on each page passes the 
 - [ToastQueue](ToastQueue.md) — Show notifications one at a time
 - [ChoiceMenu](ChoiceMenu.md) — Show a choice menu and receive the result
 - [ProgressBarHud](ProgressBarHud.md) — Show progress as a bar
+- [ObjectiveHud](ObjectiveHud.md) — Show the current objective in one line and move on when it is done
 
 ## Reusable parts
 - [CooldownPerPlayer](CooldownPerPlayer.md) — Give each player their own cooldown on a button
+- [ComboCounter](ComboCounter.md) — Count combos and break them after a pause
 - [StateMachine](StateMachine.md) — Switch cleanly between waiting, playing and result
 - [ObjectPool](ObjectPool.md) — Reuse placed props instead of creating new ones
 - [LeaderboardSort](LeaderboardSort.md) — Show a leaderboard ordered by score

@@ -65,23 +65,23 @@ timed_objective_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BeganEvent` | `BeganEvent<public>:listenable(agent) = external {}` | Signaled when the objective begins. Sends the `agent` that started the timer. |
-| `EndedEvent` | `EndedEvent<public>:listenable(agent) = external {}` | Signaled when the objective ends. Sends the `agent` that stopped the timer. |
-| `PausedEvent` | `PausedEvent<public>:listenable(agent) = external {}` | Signaled when the objective is paused. Sends the `agent` that paused the timer. |
-| `ResumedEvent` | `ResumedEvent<public>:listenable(agent) = external {}` | Signaled when the objective is resumed. Sends the `agent` that resumed the timer. |
-| `RestartedEvent` | `RestartedEvent<public>:listenable(agent) = external {}` | Signaled when the objective is restarted. Sends the `agent` that restarted the timer. |
-| `CompletedEvent` | `CompletedEvent<public>:listenable(agent) = external {}` | Signaled when the objective is completed. Sends the `agent` that started the timer or completed the timer by calling `Complete`. |
+| `BeganEvent` | `BeganEvent<public>:listenable(agent) = external {}` | 目標が始まったときに通知する。タイマーを開始した `agent` を送る。 |
+| `EndedEvent` | `EndedEvent<public>:listenable(agent) = external {}` | 目標が終わったときに通知する。タイマーを停止した `agent` を送る。 |
+| `PausedEvent` | `PausedEvent<public>:listenable(agent) = external {}` | 目標が一時停止されたときに通知する。タイマーを一時停止した `agent` を送る。 |
+| `ResumedEvent` | `ResumedEvent<public>:listenable(agent) = external {}` | 目標が再開されたときに通知する。タイマーを再開した `agent` を送る。 |
+| `RestartedEvent` | `RestartedEvent<public>:listenable(agent) = external {}` | 目標がやり直されたときに通知する。タイマーをやり直した `agent` を送る。 |
+| `CompletedEvent` | `CompletedEvent<public>:listenable(agent) = external {}` | 目標が完了したときに通知する。タイマーを開始した、または `Complete` を呼んで完了させた `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables the objective for `Agent`. |
-| [Disable](Disable.md) | Disables the objective for `Agent`. |
-| [Show](Show.md) | Makes this device visible. |
-| [Hide](Hide.md) | Makes this device invisible. |
-| [Begin](Begin.md) | Starts the objective with `Agent` acting as the user the interacted this device. |
-| [End](End.md) | Ends the objective with `Agent` acting as the user the interacted this device. |
-| [Pause](Pause.md) | Pauses the objective with `Agent` acting as the user the interacted this device. |
-| [Resume](Resume.md) | Resumes the objective with `Agent` acting as the user the interacted this device. |
-| [Restart](Restart.md) | Restarts the objective with `Agent` acting as the user the interacted this device. |
-| [Complete](Complete.md) | Completes the objective with `Agent` acting as the user the interacted this device. |
+| [Enable](Enable.md) | `Agent` に対して目標を有効にする。 |
+| [Disable](Disable.md) | `Agent` に対して目標を無効にする。 |
+| [Show](Show.md) | このデバイスを表示する。 |
+| [Hide](Hide.md) | このデバイスを非表示にする。 |
+| [Begin](Begin.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を開始する。 |
+| [End](End.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を終了する。 |
+| [Pause](Pause.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を一時停止する。 |
+| [Resume](Resume.md) | `Agent` をこのデバイスと操作したユーザーとして、一時停止した目標を再開する。 |
+| [Restart](Restart.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を再開始（リスタート）する。 |
+| [Complete](Complete.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を完了する。 |

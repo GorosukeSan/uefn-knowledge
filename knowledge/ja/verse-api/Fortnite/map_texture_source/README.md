@@ -1,6 +1,6 @@
 # map_texture_source
 
-> 要約: Map image taken from a texture.
+> 要約: textureから取ったマップ画像。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
@@ -18,7 +18,7 @@ map_texture_source<native><public> := class<final>(map_source):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Image` | `Image<native><public>:texture` | Texture to show as the map. |
+| `Image` | `Image<native><public>:texture` | マップとして表示するtexture。 |
 
 ## 実機での挙動
 - v44.00: 取り込んだテクスチャが、そのまま色も向きも変わらずに出た。画像の上が +X 側（目視のみ）。

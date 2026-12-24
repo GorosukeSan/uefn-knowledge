@@ -25,17 +25,17 @@ Subscribe<public>(Receiver:entity, Filter:touch_filter)<transacts>:cancelable = 
 (v43.12)
 - It compiled and ran in the following form (the `Subscribe` call and `Cancel()` gave no runtime error). No event arrived.
 ```verse
-AcceptAllTouch(E:touch_detection_event)<decides><reads>:void = {}   # 空の本体で「常に成功」
+AcceptAllTouch(E:touch_detection_event)<decides><reads>:void = {}   # Empty body, so it always succeeds
 
 touch_receiver := class<final_super>(component):
     OnReceive<override>(SceneEvent:scene_event):logic =
         if (Touch := touch_detection_event[SceneEvent]):
             # Touch.DetectionState / Touch.Emitter / Touch.TouchData.Hit
-            false           # true を返すと伝播が止まる
+            false           # Returning true stops propagation
         else:
             false
 
-# 使う側
+# The consuming side
 Sub := Detector.Subscribe(ReceiverEntity, AcceptAllTouch)
 ...
 Sub.Cancel()

@@ -1,7 +1,61 @@
 # vector3.MakeUnitVector
 
-> 要約: Makes a unit length `vector3` pointing in the same direction of `V`.
+> 要約: 向きはそのままで、長さを1にした`vector3`を返す関数。2点のずれから「方向だけ」を取り出すときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+「相手の方へ2m進む」「中心から外側へ押し出す」のように、方向と距離を別々に決めたいときに使います。長さが1なので、掛けた数がそのまま距離になります。前へ3m・左へ4mのずれに使うと、`Forward`が0.6、`Left`が0.8になります。
+
+## 長さ0のとき
+長さ0の`vector3`には方向がありません。この関数は失敗を返さず、3成分とも`NaN`になります。`NaN`の位置をそのまま`SetGlobalTransform`へ渡してしまわないように、呼ぶ前に確かめます。
+
+相手と同じ場所に立っている場合や、止まっている物の速度を渡した場合に起きます。次の例では、重なっているときに使う方向を決めておいて、そちらへ切り替えています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+# 押した人の方へ、目印を装置から決まった距離だけ離して置く
+direction_marker_device := class(creative_device):
+
+    @editable
+    AskButton:button_device = button_device{}
+
+    @editable
+    Marker:creative_prop = creative_prop{}
+
+    # 装置から目印までの距離（cm）
+    @editable
+    MarkerDistance:float = 150.0
+
+    OnBegin<override>()<suspends>:void =
+        AskButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        if (Character := Agent.GetFortCharacter[]):
+            Center := GetGlobalTransform().Translation
+            Direction := GetDirection(Center, Character.GetGlobalTransform().Translation)
+            NewTransform := transform:
+                Translation := Center + Direction * MarkerDistance
+                Rotation := Marker.GetGlobalTransform().Rotation
+                Scale := Marker.GetGlobalTransform().Scale
+            Marker.SetGlobalTransform(NewTransform)
+
+    # 重なっていて方向が決まらないときは、前を返す
+    GetDirection(From:vector3, To:vector3)<reads>:vector3 =
+        Offset := To - From
+        if (Offset.IsAlmostZero[1.0]):
+            vector3{Forward := 1.0}
+        else:
+            Offset.MakeUnitVector()
+```
+
+`IsAlmostZero`に渡した1.0は1cmです。ぴったり0だけでなく、ごく近いときも方向がふらつくので、少し余裕を持たせています。
+
+`/UnrealEngine.com/Temporary/SpatialMath`の`MakeUnitVector[]`は、長さが0に近いと失敗します。古いコードを移すときに`[]`を`()`へ直すだけだと、失敗で分かれていた処理が消えるので、上のような確認を足してください。
 
 ## 宣言
 ```verse
@@ -9,32 +63,6 @@
 (V:vector3).MakeUnitVector<public>()<reads><predicts>:vector3 = external {}
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- 拡張関数: `vector3` の値に対して `X.MakeUnitVector(...)` と呼ぶ
-
-## 仕様
-- 結果:
-  - 0 ベクトル → `0/0` で 3 成分とも NaN。
-  - 成分が小さすぎて 2 乗の和が 0 に落ちる（約 1e-160 未満）→ 0 でない成分が ±Inf、0 の成分が NaN。
-  - 成分が大きすぎて 2 乗の和が Inf になる（約 1e154 超）→ 長さが Inf で、結果は 0 ベクトル。
-  - 1e-12 程度ならふつうに正規化される。
-- 効果は `<reads>`（`Sqrt` が `<reads>` のため）。
-
-## 実機での挙動
-- v44.00: `(3,0,4) と (0,0,0)` → `{Forward = 0.800000, Left = 0.600000, Up = 0.000000} zero={Forward = NaN, Left = NaN, Up = NaN}`
-
-## 注意点
-- 0 になりうる向き（2 点の差、速度など）を正規化するときは、先に `IsAlmostZero[...]` で除くか、結果を `IsFinite[]` で確かめる（例）。NaN は `=` では検出できない（NaN どうしの `=` は成功する）。
-- `/UnrealEngine.com` 版から移植すると `[]` で呼んでいた `MakeUnitVector[]` が `()` になり、失敗で守られていた分岐が消える。
-- UE 版は [UnrealEngine/SpatialMath](../../UnrealEngine/SpatialMath/README.md) と [UnrealEngine/vector3](../../UnrealEngine/vector3/README.md)。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-# 長さ 0 に近いときは失敗させてから正規化する
-SafeUnit(V:vector3)<reads><decides>:vector3 =
-    not V.IsAlmostZero[0.00000001]
-    V.MakeUnitVector().IsFinite[]
-```
+## 関連
+- [vector3](README.md)
+- [2つのSpatialMathの違い](../../UnrealEngine/SpatialMath/README.md)

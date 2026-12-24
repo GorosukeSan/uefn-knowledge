@@ -18,7 +18,7 @@ has_voice_member_info<native><public> := interface(member_info_interface):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CanBroadcast` | `var CanBroadcast<public>:logic = external {}` | Determines if the participant can send voice messages to the channel. If false, the participant can still hear those who are broadcasting and see users in the s |
+| `CanBroadcast` | `var CanBroadcast<public>:logic = external {}` | 参加者がチャンネルにボイスメッセージを送れるかどうか。false でも、発言している人の声は聞こえ、ソーシャルオーバーレイのパネルでユーザーも見られる。 |
 
 ## 例
 ```verse

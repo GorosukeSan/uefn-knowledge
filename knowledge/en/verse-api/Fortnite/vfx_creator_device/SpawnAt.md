@@ -34,6 +34,6 @@ spawnat_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人の位置にエフェクトを出す。
+        # Spawns the effect at the position of whoever pressed it.
         Device.SpawnAt(Agent)
 ```

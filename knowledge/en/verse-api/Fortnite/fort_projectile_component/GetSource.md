@@ -23,13 +23,13 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# このプロジェクタイルの発生元（武器・ランチャー・アビリティ効果など）の`entity`を返す。
+# Returns the `entity` that this projectile originated from (weapon, launcher, ability effect and so on).
 getsource_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         if (Comp := Entity.GetComponent[fort_projectile_component]):
             if (Result := Comp.GetSource[]):
-                Print("GetSource で値が取れた")
+                Print("GetSource returned a value")
             else:
-                Print("GetSource が失敗した")
+                Print("GetSource failed")
 ```

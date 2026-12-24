@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# CrouchWalkSpeed を設定する（公開フィールド CrouchWalkSpeed で読める）。
+# Sets CrouchWalkSpeed (readable through the public field CrouchWalkSpeed).
 setcrouchwalkspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

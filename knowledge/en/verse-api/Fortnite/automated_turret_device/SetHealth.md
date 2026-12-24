@@ -21,7 +21,7 @@ SetHealth<override>(Health:float)<transacts>:void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 体力を設定する（最大体力で頭打ちになるかも見る）。
+# Sets the health (also check whether it is capped at the maximum health).
 sethealth_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

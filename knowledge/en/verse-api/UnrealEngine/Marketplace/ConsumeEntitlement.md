@@ -23,7 +23,7 @@ using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Simulation }
 
 Spend(Player:player, Kind:concrete_subtype(entitlement))<suspends>:void =
-    # 所持している権利を 1 個消費する
+    # Consume one owned entitlement
     Consumed := ConsumeEntitlement(Player, Kind, ?Count := 1)
     if (Consumed?):
         Print("consumed")

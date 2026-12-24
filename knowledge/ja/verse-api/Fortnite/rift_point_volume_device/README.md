@@ -54,21 +54,21 @@ rift_point_volume_device<public> := class<concrete><final>(creative_device_base,
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PlantStartEvent` | `PlantStartEvent<public>:listenable(agent) = external {}` | Sends an event when planting the Rift Point is started, passing in the planting `agent`. |
-| `PlantCancelEvent` | `PlantCancelEvent<public>:listenable(agent) = external {}` | Sends an event when planting the Rift Point is canceled, passing in the planting `agent`. |
-| `PlantEvent` | `PlantEvent<public>:listenable(agent) = external {}` | Sends an event when the Rift Point is planted, passing in the planting `agent`. |
-| `DefuseStartEvent` | `DefuseStartEvent<public>:listenable(agent) = external {}` | Sends an event when defusing the Rift Point is started, passing in the defusing `agent`. |
-| `DefuseCancelEvent` | `DefuseCancelEvent<public>:listenable(agent) = external {}` | Sends an event when defusing the Rift Point is canceled, passing in the defusing `agent`. |
-| `DefuseEvent` | `DefuseEvent<public>:listenable(agent) = external {}` | Sends an event when the Rift Point is defused, passing in the defusing `agent`. |
-| `DetonateEvent` | `DetonateEvent<public>:listenable(agent) = external {}` | Sends an event when the Rift Point detonates, passing in the planting `agent`. |
-| `OnAgentEntered` | `OnAgentEntered<public>:listenable(agent) = external {}` | Sends an event when an `agent` enters the volume. |
-| `OnAgentExited` | `OnAgentExited<public>:listenable(agent) = external {}` | Sends an event when an `agent` exits the volume. |
+| `PlantStartEvent` | `PlantStartEvent<public>:listenable(agent) = external {}` | Rift Point の設置が始まったときにイベントを送り、設置する `agent` を渡す。 |
+| `PlantCancelEvent` | `PlantCancelEvent<public>:listenable(agent) = external {}` | Rift Point の設置が中止されたときにイベントを送り、設置していた `agent` を渡す。 |
+| `PlantEvent` | `PlantEvent<public>:listenable(agent) = external {}` | Rift Point が設置されたときにイベントを送り、設置した `agent` を渡す。 |
+| `DefuseStartEvent` | `DefuseStartEvent<public>:listenable(agent) = external {}` | Rift Point の解除が始まったときにイベントを送り、解除する `agent` を渡す。 |
+| `DefuseCancelEvent` | `DefuseCancelEvent<public>:listenable(agent) = external {}` | Rift Point の解除が中止されたときにイベントを送り、解除していた `agent` を渡す。 |
+| `DefuseEvent` | `DefuseEvent<public>:listenable(agent) = external {}` | Rift Point が解除されたときにイベントを送り、解除した `agent` を渡す。 |
+| `DetonateEvent` | `DetonateEvent<public>:listenable(agent) = external {}` | Rift Point が起爆したときにイベントを送り、設置した `agent` を渡す。 |
+| `OnAgentEntered` | `OnAgentEntered<public>:listenable(agent) = external {}` | `agent` がボリュームに入ったときにイベントを送る。 |
+| `OnAgentExited` | `OnAgentExited<public>:listenable(agent) = external {}` | `agent` がボリュームから出たときにイベントを送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the volume. |
-| [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
-| [Enable](Enable.md) | Enables the device, allowing the Rift Point to be planted. |
-| [Disable](Disable.md) | Disables the device, preventing the Rift Point from being planted. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the component is enabled, fails if it’s disabled. |
+| `IsInVolume` | `Agent` がボリューム内にいれば成功する。失敗することがある（`<decides>`）。 |
+| `GetAgentsInVolume` | 現在ボリューム内にいるエージェントの配列を返す。 |
+| `Enable` | デバイスを有効にして、リフトポイントを設置できるようにする。 |
+| `Disable` | デバイスを無効にして、リフトポイントを設置できないようにする。 |
+| `IsEnabled` | コンポーネントが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |

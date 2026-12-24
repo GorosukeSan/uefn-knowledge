@@ -17,8 +17,8 @@ quest_reward_grant_event_data<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Reward` | `Reward<native><public>:quest_reward` | The reward that was granted. |
-| `Recipients` | `Recipients<native><public>:[](/Verse.org:)Progression.quest_membership` | The memberships the reward was issued to, which may be empty. |
+| `Reward` | `Reward<native><public>:quest_reward` | 付与された報酬。 |
+| `Recipients` | `Recipients<native><public>:[](/Verse.org:)Progression.quest_membership` | 報酬が発行された membership。空の場合もある。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

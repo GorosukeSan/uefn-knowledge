@@ -31,9 +31,9 @@ easing_window<native><public> := struct<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Easing` | `(/Verse.org/SceneGraph/easing_window:)Easing<native>:type {_(:float)<reads>:float} = external {}` | Easing function to apply |
-| `Duration` `@editable` | `Duration<native>:float = external {}` | Duration of the easing window in seconds |
-| `Offset` `@editable` | `Offset<native>:float = external {}` | Offset of the easing window in seconds The offset allows the window to be moved later or earlier relative to the easing modifier’s internal timeline. For exampl |
+| `Easing` | `(/Verse.org/SceneGraph/easing_window:)Easing<native>:type {_(:float)<reads>:float} = external {}` | 適用するイージング関数。 |
+| `Duration` `@editable` | `Duration<native>:float = external {}` | イージング区間の長さ（秒）。 |
+| `Offset` `@editable` | `Offset<native>:float = external {}` | イージング区間のオフセット（秒）。オフセットを使うと、easing modifier の内部タイムラインに対して区間を後ろや前にずらせる。たとえば ease-in の区間を後ろにずらす（+Offset）と、ブレンドが後で起こる、つまり遅れる。ease-in に負のオフセット、ease-out に正のオフセットを与えると、（時間で変化する対象について）対象が「止まった」状態を観察できる。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

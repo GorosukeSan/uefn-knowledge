@@ -21,7 +21,7 @@ rarity_component<native><public> := class<final_super>(component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Rarity` | `var Rarity<public>:rarity = external {}` | The rarity of this entity. An entity can have only one rarity. |
+| `Rarity` | `var Rarity<public>:rarity = external {}` | この entity のレアリティ。entity が持てるレアリティは 1 つだけ。 |
 
 ## 関数
 | 関数 | digest の説明 |

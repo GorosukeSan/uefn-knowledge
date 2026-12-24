@@ -32,14 +32,14 @@ physics_tree_device<public> := class<concrete><final>(physics_object_base_device
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `TreeSpawnedEvent` | `TreeSpawnedEvent<public>:listenable(tuple()) = external {}` | Signaled when a tree is spawned. |
-| `LogDestroyedEvent` | `LogDestroyedEvent<public>:listenable(tuple()) = external {}` | Signaled when the log created by a tree is destroyed. |
-| `StumpDestroyedEvent` | `StumpDestroyedEvent<public>:listenable(tuple()) = external {}` | Signaled when the stump created by a tree is destroyed. |
-| `TreeKnockedDownEvent` | `TreeKnockedDownEvent<public>:listenable(tuple()) = external {}` | Signaled when a tree has taken enough damage to be knocked down. |
+| `TreeSpawnedEvent` | `TreeSpawnedEvent<public>:listenable(tuple()) = external {}` | 木が出現したときに通知する。 |
+| `LogDestroyedEvent` | `LogDestroyedEvent<public>:listenable(tuple()) = external {}` | 木からできた丸太が破壊されたときに通知する。 |
+| `StumpDestroyedEvent` | `StumpDestroyedEvent<public>:listenable(tuple()) = external {}` | 木からできた切り株が破壊されたときに通知する。 |
+| `TreeKnockedDownEvent` | `TreeKnockedDownEvent<public>:listenable(tuple()) = external {}` | 木が倒れるのに十分なダメージを受けたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ReleaseLog](ReleaseLog.md) | Releases the log from the tree, if there is one. |
-| [DestroyLog](DestroyLog.md) | Destroys the current log. |
-| [DestroyStump](DestroyStump.md) | Destroys the current stump. |
+| `ReleaseLog` | 木から丸太を切り離す（丸太がある場合）。 |
+| `DestroyLog` | 現在の丸太を破壊する。 |
+| `DestroyStump` | 現在の切り株を破壊する。 |

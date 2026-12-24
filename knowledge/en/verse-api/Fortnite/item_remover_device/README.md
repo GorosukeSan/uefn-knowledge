@@ -20,6 +20,6 @@ item_remover_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Remove](Remove.md) | Remove items from `Agent`s inventory. The items that are removed can be configured using *Affected Items*. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Remove` | Remove items from `Agent`s inventory. The items that are removed can be configured using *Affected Items*. |

@@ -18,7 +18,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SceneGraph/KeyframedMovement }
 using { /Verse.org/SpatialMath }
 
-# 同じ区間を 2 つ並べて繰り返す
+# Place two copies of the same segment and repeat
 Spin(Mover:keyframed_movement_component, Step:keyframed_movement_delta):void =
     Mover.SetKeyframes(array{Step, Step}, loop_keyframed_movement_playback_mode{})
     Mover.Play()

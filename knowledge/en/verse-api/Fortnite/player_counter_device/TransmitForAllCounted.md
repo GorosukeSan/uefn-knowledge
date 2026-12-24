@@ -26,6 +26,6 @@ transmitforallcounted_example := class(creative_device):
     Device:player_counter_device = player_counter_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 数えている人ごとに CountedEvent を出し直す。
+        # Sends CountedEvent again for each counted player.
         Device.TransmitForAllCounted()
 ```

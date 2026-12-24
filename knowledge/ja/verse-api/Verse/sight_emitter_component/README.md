@@ -1,7 +1,22 @@
 # sight_emitter_component
 
-> 要約: エンティティが見られる対象であることを示すコンポーネント。可視点 `VisibilityPoints` と受動的な発信の有効化を持つ。
+> 要約: entityを「見られる側」にするcomponent。どの点が見えれば見つかったことにするかも決められる。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+[sight_detector_component](../sight_detector_component/README.md)に見つけてほしいentityに付けます。隠れる場面では、`PassiveEmissionEnabled`をfalseにすると、視界の中にいても見つからなくなります。透明化や、しゃがんで草に隠れる仕組みに使えます。
+
+## 使い方
+何も設定しなければ、entityの位置の1点だけで見えるかどうかを決めます。大きい物や、体の一部が物陰から出る相手では、`VisibilityPoints`に複数の点を入れてください。そのうちの1点でも見えれば見つかります。ただし、entityの位置自体が円すいの中に入っている必要はあります。
+
+手に持った武器が見えたら持ち主が見つかる、という形にしたいときは、[GetRepresentedEntity](GetRepresentedEntity.md)を上書きします。
+
+## 動きと注意点
+v44.00では、`PassiveEmissionEnabled`をfalseにすると、見えている最中に取れていた値が取れなくなりました。
+
+[GetSightData](GetSightData.md)は、渡した位置から見た値を返します。500 cmと5000 cmのどちらから聞いても`Clarity`は1.0でした。遠いほど見えにくくしたい場合は、距離を自分で計算してください。
+
+このcomponentはexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -34,21 +49,18 @@ sight_emitter_component<native><public> := class<final_super>(component):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 宣言 | 説明 |
 | --- | --- | --- |
-| `VisibilityPoints` | `var VisibilityPoints<public>:[]origin = external {}` | Points on the entity whose visibility determines the entity's visibility. The entity is perceived while any of these points are visible and its transform is ins |
-| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | Whether this emitter is currently perceivable by sight detectors. Set to false to suppress passive detection. |
+| `VisibilityPoints` | `var VisibilityPoints<public>:[]origin = external {}` | 見えるかどうかを調べる点。空なら、entityの位置の1点を使う。 |
+| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | 見つかる対象にするか。falseの間は見つからない。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity this emitter attributes perceptions to. Override for dynamic attribution, e.g. a held weapon attribut |
-| [GetSightData](GetSightData.md) | Returns this emitter's current sight_data, evaluated from the given detector position. |
+| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
+| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | 見つかったときに、どのentityのものとして扱うかを返す。上書きできる。 |
+| [GetSightData](GetSightData.md) | 渡した位置から見た、いまの`sight_data`を返す。 |
 
-## 仕様
-- 実機の記録（このページの他の関数ページ）: `GetRepresentedEntity` が自分の entity、`GetSightData` の値、emitter を `RemoveFromEntity` したとき。
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

@@ -1,6 +1,6 @@
 # cosmetic_loadout_component.SetCosmetic
 
-> 要約: Put NewCosmetic in Category, replacing whatever occupied it.
+> 要約: NewCosmetic を Category に入れる。そこに入っていたものは置き換わる。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言

@@ -37,6 +37,6 @@ using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
 Slot(Item:widget):canvas_slot =
-    # 位置とサイズを決めたスロット
+    # Slot with a fixed position and size
     MakeCanvasSlot(Item, vector2{X := 100.0, Y := 50.0}, ?Size := vector2{X := 200.0, Y := 40.0})
 ```

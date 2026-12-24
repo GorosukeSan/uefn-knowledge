@@ -24,7 +24,7 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 CountRewards(Q:has_quest_rewards, Members:[]quest_membership)<reads>:int =
-    # 報酬ごとの受取人の対応表
+    # Table of recipients for each reward
     Preview := Q.PreviewRewards(Members)
     Preview.Length
 ```

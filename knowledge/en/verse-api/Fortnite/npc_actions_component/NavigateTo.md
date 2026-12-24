@@ -30,7 +30,7 @@ navigateto_example := class<final_super>(component):
             Target := MakeNavigationTarget(vector3{Left := 0.0, Up := 0.0, Forward := 1000.0})
             Result := Actions.NavigateTo(Target, ?MovementType := movement_types.Running, ?ReachRadius := 100.0)
             if (Result.GetSuccess[]):
-                Print("目的地に着いた")
+                Print("Reached the destination")
             else:
-                Print("たどり着けなかった")
+                Print("Could not get there")
 ```

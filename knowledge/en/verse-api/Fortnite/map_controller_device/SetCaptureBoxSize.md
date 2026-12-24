@@ -31,6 +31,6 @@ setcaptureboxsize_example := class(creative_device):
     Device:map_controller_device = map_controller_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 25〜2500 m の範囲に丸められる。
+        # Clamped to the range of 25 to 2500 m.
         Device.SetCaptureBoxSize(500.0)
 ```

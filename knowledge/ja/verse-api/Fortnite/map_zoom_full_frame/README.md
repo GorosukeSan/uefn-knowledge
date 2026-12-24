@@ -1,6 +1,6 @@
 # map_zoom_full_frame
 
-> 要約: Zoom so the entire map fits the minimap panel.
+> 要約: マップ全体がミニマップのパネルに収まるようにズームする。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

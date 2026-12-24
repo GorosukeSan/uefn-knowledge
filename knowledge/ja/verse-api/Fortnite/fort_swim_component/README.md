@@ -30,7 +30,7 @@ fort_swim_component<native><public> := class<final_super><epic_internal>(compone
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SwimSpeed` `@editable` | `var<private> SwimSpeed<native><public>:float = external {}` | Maximum speed while swimming, in cm/s. |
+| `SwimSpeed` `@editable` | `var<private> SwimSpeed<native><public>:float = external {}` | 泳いでいるときの最大速度（cm/s）。 |
 | `EnterSwimEvent` | `EnterSwimEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitSwimEvent` | `ExitSwimEvent<native><public>:listenable(entity) = external {}` |  |
 

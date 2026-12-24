@@ -27,5 +27,5 @@ Describe(Persona:persona_component)<transacts>:void =
     if (Persona.SetPersonality[PersonalityText]):
         Print("personality set")
 
-PersonalityText<localizes>:message = "親切で、少し皮肉屋の門番"
+PersonalityText<localizes>:message = "A kind, slightly sarcastic gatekeeper"
 ```

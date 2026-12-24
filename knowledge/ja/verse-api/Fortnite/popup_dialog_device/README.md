@@ -71,22 +71,22 @@ popup_dialog_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RespondingButtonEvent` | `RespondingButtonEvent<public>:listenable(tuple(agent, int)) = external {}` | Signaled when *Button <Index>* on this device is pushed by an `agent`. Sends the `agent` that pushed the button. Sends the `int` index of the button that was cl |
-| `ShownEvent` | `ShownEvent<public>:listenable(agent) = external {}` | Signaled when this device is shown to an `agent`. Sends the `agent` looking at the popup. |
-| `DismissedEvent` | `DismissedEvent<public>:listenable(agent) = external {}` | Signaled when this device is dismissed by an `agent`. Sends the `agent` who dismissed the popup. |
-| `TimeOutEvent` | `TimeOutEvent<public>:listenable(agent) = external {}` | Signaled when this device times out while an `agent` is looking at it. Sends the `agent` who was looking at the popup. |
+| `RespondingButtonEvent` | `RespondingButtonEvent<public>:listenable(tuple(agent, int)) = external {}` | この device の *Button <Index>* を `agent` が押したときに通知する。ボタンを押した `agent` と、クリックされたボタンの `int` の番号を送る。 |
+| `ShownEvent` | `ShownEvent<public>:listenable(agent) = external {}` | この device が `agent` に表示されたときに通知する。ポップアップを見ている `agent` を送る。 |
+| `DismissedEvent` | `DismissedEvent<public>:listenable(agent) = external {}` | この device が `agent` によって閉じられたときに通知する。ポップアップを閉じた `agent` を送る。 |
+| `TimeOutEvent` | `TimeOutEvent<public>:listenable(agent) = external {}` | `agent` が見ている間にこの device が時間切れになったときに通知する。ポップアップを見ていた `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Show](Show.md) | Shows the popup to `Agent`. |
-| [Hide](Hide.md) | Hides the popup from `Agent`. |
-| [SetButtonCount](SetButtonCount.md) | Sets the number of buttons this popup has. Button Count is not updated on active Popups. |
-| [GetButtonText](GetButtonText.md) | Returns the *Button Text* for this popup at a specified index. |
-| [SetButtonText](SetButtonText.md) | Sets the *Button Text* for a button at a specific index on this popup. * `Text` should be no more than `24` characters. |
-| [SetDescriptionText](SetDescriptionText.md) | Sets the *Description* text for this popup. `Text` should be no more than `350` characters. |
-| [GetDescriptionText](GetDescriptionText.md) | Returns the *Description* text for this popup. |
-| [SetTitleText](SetTitleText.md) | Sets the *Title* text for this popup. `Text` should be no more than `32` characters. |
-| [GetTitleText](GetTitleText.md) | Returns the *Title* text for this popup. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Show](Show.md) | ポップアップを表示する。`Agent`を渡すと、そのプレイヤーに対してだけ表示する。 |
+| [Hide](Hide.md) | ポップアップを非表示にする。`Agent`を渡すと、そのプレイヤーに対してだけ隠す。 |
+| [SetButtonCount](SetButtonCount.md) | ポップアップが持つボタンの数を設定する。 |
+| [GetButtonText](GetButtonText.md) | 指定した`Index`のボタンの*Button Text*を`string`で返す。 |
+| [SetButtonText](SetButtonText.md) | ポップアップの指定した`Index`のボタンの*Button Text*を設定する。`Text`が空なら*OK*と表示される。ボタン1は`Index`が0。 |
+| [SetDescriptionText](SetDescriptionText.md) | ポップアップの*Description*テキストを設定する。 |
+| [GetDescriptionText](GetDescriptionText.md) | ポップアップの*Description*テキストを`string`で返す。 |
+| [SetTitleText](SetTitleText.md) | ポップアップの*Title*テキストを設定する。 |
+| [GetTitleText](GetTitleText.md) | ポップアップの*Title*テキストを`string`で返す。 |

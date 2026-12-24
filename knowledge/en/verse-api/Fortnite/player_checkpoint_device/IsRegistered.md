@@ -35,7 +35,7 @@ isregistered_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsRegistered[Agent]):
-            Print("チェックポイントに登録済み")
+            Print("Registered to the checkpoint")
         else:
-            Print("登録されていない")
+            Print("Not registered")
 ```

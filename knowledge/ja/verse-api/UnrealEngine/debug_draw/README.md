@@ -80,21 +80,21 @@ debug_draw<native><public> := class:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:subtype(debug_draw_channel) = external {}` | Channel will be used to clear specific debug draw. |
+| `Channel` | `Channel<native><public>:subtype(debug_draw_channel) = external {}` | 特定のデバッグ描画だけを消すときに使うチャンネル。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ShowChannel](ShowChannel.md) | Show Debug Draw for the channel for all users. |
-| [HideChannel](HideChannel.md) | Hide Debug Draw for the channel for all users. |
-| [ClearChannel](ClearChannel.md) | Clears all debug draw for the channel. |
-| [Clear](Clear.md) | Clears all debug draw from this debug_draw instance. |
-| [DrawSphere](DrawSphere.md) | Draws a sphere at the named location, and using the provided draw parameters. |
-| [DrawBox](DrawBox.md) | Draws a box at the named location, and using the provided draw parameters |
-| [DrawCapsule](DrawCapsule.md) | Draws a capsule at the named location, and using the provided draw parameters. |
-| [DrawCone](DrawCone.md) | Draws a cone at the named location, and using the provided draw parameters. |
-| [DrawCylinder](DrawCylinder.md) | Draws a cylinder at the named location, and using the provided draw parameters. |
-| [DrawLine](DrawLine.md) | Draws a line from Start to End locations, and using the provided draw parameters. |
-| [DrawPoint](DrawPoint.md) | Draws a point at the named location, and using the provided draw parameters. |
-| [DrawArrow](DrawArrow.md) | Draws an arrow pointing from Start to End locations, and using the provided draw parameters. |
-| [DrawText](DrawText.md) | Draws a 3D text using the provided draw parameters. |
+| `ShowChannel` | 隠したチャンネルの描画を再び見せる。 |
+| `HideChannel` | そのチャンネルの描画を隠す（描いたものは消えない）。 |
+| `ClearChannel` | そのチャンネルの描画をすべて消す。 |
+| `Clear` | この debug_draw で描いたものを消す。 |
+| `DrawSphere` | デバッグ用の図形を描く（チャンネルごとに表示・消去できる）。公開した島では描かれない。 |
+| `DrawBox` | 回転付きの箱を描く（Extent は半分の大きさ）。 |
+| `DrawCapsule` | カプセルを描く。 |
+| `DrawCone` | 円錐を描く（原点・向き・高さ・角度）。 |
+| `DrawCylinder` | 2 点を結ぶ円柱を描く。 |
+| `DrawLine` | 2 点の間に線を描く（Verse.org と旧来の SpatialMath の vector3 の両方を受け取る）。 |
+| `DrawPoint` | 点を描く。 |
+| `DrawArrow` | 矢印を描く。 |
+| `DrawText` | 3D 空間の位置に文字を描く。 |

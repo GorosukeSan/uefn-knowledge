@@ -100,7 +100,7 @@ bank_vault_device<public> := class<concrete><final>(creative_device_base, bank_v
 | --- | --- |
 | [Enable](Enable.md) | Enable the device. |
 | [Disable](Disable.md) | Disable the device. Pauses vault sequence. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |
 | [ForceOpen](ForceOpen.md) | Destroys the remaining weakpoints and opens the vault door. Requires the device to be enabled. |
 | [StartSequence](StartSequence.md) | Begin the sequence of events to open the vault door without thermite, or unpauses the sequence if it was paused. Require |
 | [PauseSequence](PauseSequence.md) | Disable the weakpoint vulnerability and freeze the progress of each one. Weakpoints can only be damaged while the vault |

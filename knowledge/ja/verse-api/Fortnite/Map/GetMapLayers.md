@@ -1,6 +1,6 @@
 # Map.GetMapLayers
 
-> 要約: Returns the registered map layers on the simulation entity. They are the live layers, only the concrete `member_info` is erased.
+> 要約: simulation entityに登録されているmap layerを返す。返るのは生きているレイヤーそのもので、具体的な`member_info`の型だけが消去される。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

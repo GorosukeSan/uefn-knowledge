@@ -27,12 +27,12 @@ fuel_pump_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EmptyEvent` | `EmptyEvent<public>:listenable(agent) = external {}` | Signaled when the fuel pump is emptied. Sends the `agent` that emptied the fuel pump. |
+| `EmptyEvent` | `EmptyEvent<public>:listenable(agent) = external {}` | fuel pumpが空になったときに通知する。fuel pumpを空にした`agent`を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets fuel stock to *Fuel Capacity* value. |
-| [Empty](Empty.md) | Grants fuel to `Agent`. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Reset` | 燃料の在庫を*Fuel Capacity*の値に戻す。 |
+| `Empty` | `Agent`に燃料を与える。 |

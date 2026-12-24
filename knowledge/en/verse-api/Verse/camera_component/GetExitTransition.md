@@ -29,7 +29,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 getexittransition_example := class(perspective_camera_component):
-    # このカメラから出るときは瞬時に切り替える
+    # Cut instantly when leaving this camera
     GetExitTransition<override>(DestinationCamera:camera_component)<transacts><decides>:camera_transition =
         camera_transition{Blend := camera_mode_blend_pop{}, Duration := 0.0}
 ```

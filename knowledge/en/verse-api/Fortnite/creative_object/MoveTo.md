@@ -35,7 +35,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 指定したトランスフォームへ時間をかけて移動する。移動が終わるまで待つ。
+# Moves to the given transform over time. Waits until the move finishes.
 moveto_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -44,5 +44,5 @@ moveto_example := class(creative_device):
         Start := Prop.GetGlobalTransform()
         Destination := transform{Translation := Start.Translation + vector3{Forward := 0.0, Left := 0.0, Up := 200.0}, Rotation := Start.Rotation, Scale := Start.Scale}
         Result := Prop.MoveTo(Destination, 2.0)
-        Print("移動が終わった")
+        Print("Move finished")
 ```

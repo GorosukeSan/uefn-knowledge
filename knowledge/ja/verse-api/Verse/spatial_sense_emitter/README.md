@@ -21,7 +21,7 @@ spatial_sense_emitter<native><public> := interface:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [RegisterEmitter](RegisterEmitter.md) | Enrolls this emitter in the spatial perception system so detectors can find it. Fails if the implementer is not a `compo |
+| [RegisterEmitter](RegisterEmitter.md) | 知覚システムに emitter として登録する。component でない・登録済みなら失敗。戻り値を Cancel で解除。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

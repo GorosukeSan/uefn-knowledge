@@ -25,7 +25,7 @@ Heal<override>(Args:healing_args):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 体力を回復する（量か healing_args を渡す。HealedEvent が出る）。
+# Restores health (pass an amount or healing_args. HealedEvent fires).
 heal_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

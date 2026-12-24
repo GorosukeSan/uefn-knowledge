@@ -20,7 +20,7 @@ using { /Fortnite.com/Abilities }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# プロジェクタイルが停止した後に残る寿命を`float`で設定する。
+# Sets as a `float` how long the projectile remains after it stops.
 setlifetimeafterstop_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

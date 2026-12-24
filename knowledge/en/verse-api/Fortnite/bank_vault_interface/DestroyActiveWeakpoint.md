@@ -23,7 +23,7 @@ DestroyActiveWeakpoint<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# アクティブなウィークポイントを破壊する。デバイスが有効で、アクティブなウィークポイントが必要。
+# Destroys the active weak point. Requires the device to be enabled and an active weak point.
 destroyactiveweakpoint_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

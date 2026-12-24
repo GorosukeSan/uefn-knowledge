@@ -20,5 +20,5 @@ health_powerup_device<public> := class<concrete><final>(powerup_device):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
-| [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Health Powerup, this is the amount of health or shield that the |
+| `SetMagnitude` | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently applied effects. For the Health Powerup, this is the amount of health or shield that the powerup will add or remove, |
+| `GetMagnitude` | Returns the current *Magnitude* for the powerup. For the Health Powerup, this is the amount of health or shield that the powerup will add or remove, |

@@ -21,7 +21,7 @@ ChangeTeamAndClass<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `Agent` のチームとクラスを変更する。
+# Changes the team and class of `Agent`.
 changeteamandclass_example := class(creative_device):
     @editable
     Target:class_and_team_selector_device = class_and_team_selector_device{}

@@ -6,4 +6,4 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetLocalParty](GetLocalParty.md) | Returns the party context for `InPlayer`. Filters by the simulation_entity owning this player. A player is always in a p |
+| [GetLocalParty](GetLocalParty.md) | `InPlayer` が属するパーティの情報を `agent_group_interface(party_member_info)` で返す。プレイヤーは最低でも自分1人のパーティに属する。 |

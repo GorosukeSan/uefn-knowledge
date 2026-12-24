@@ -32,7 +32,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 指定したトランスフォームへテレポートする。失敗することがある。
+# Teleports to the given transform. This can fail.
 teleportto_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -40,7 +40,7 @@ teleportto_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Destination := Prop.GetTransform()
         if (Prop.TeleportTo[Destination]):
-            Print("テレポートした")
+            Print("Teleported")
         else:
-            Print("テレポートできなかった")
+            Print("Could not teleport")
 ```

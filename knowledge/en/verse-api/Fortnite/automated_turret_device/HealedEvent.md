@@ -29,7 +29,7 @@ using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# タレットが回復したときに知らせるイベント。
+# Event that signals when the turret is healed.
 healedevent_example := class(creative_device):
     @editable
     Turret:automated_turret_device = automated_turret_device{}
@@ -38,5 +38,5 @@ healedevent_example := class(creative_device):
         Turret.HealedEvent().Subscribe(OnHealed)
 
     OnHealed(Result:healing_result):void =
-        Print("タレットが回復した")
+        Print("The turret was healed")
 ```

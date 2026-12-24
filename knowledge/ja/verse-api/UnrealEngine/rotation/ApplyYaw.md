@@ -15,7 +15,7 @@
 
 ## 仕様
 - 実装: `InitialRotation.Quaternion * FQuat(UpVector, YawRightRadians)`（ローカルの +Z まわり）。
-- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)）。
+- 角度はすべて**ラジアン**。度からは `DegreesToRadians`（[../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)）。
 - `Q * D`（ローカル）は今の向きの軸で、`D * Q`（ワールド）はワールドの軸で回す。
 - 実機記録（Yaw 90 で X → (0, 1, 0)）。
 

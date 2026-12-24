@@ -22,7 +22,7 @@
 - v44.00: `Yaw90 / Roll90 の GetLocalRight` → `yaw90=(X=-1.000000,Y=0.000000,Z=0.000000) roll90=(X=0.000000,Y=0.000000,Z=-1.000000) identity=(X=0.000000,Y=1.000000,Z=0.000000)`
 
 ## 注意点
-- `/Verse.org/SpatialMath` 版は [GetLeftAxis](../../Verse/rotation/GetLeftAxis.md)（向きが逆）。`/Verse.org` は Left が +、こちらは Right が + なので、右向きは `-GetLeftAxis()` に当たる。
+- `/Verse.org/SpatialMath` 版は [GetLeftAxis](../../Verse/rotation/README.md)（向きが逆）。`/Verse.org` は Left が +、こちらは Right が + なので、右向きは `-GetLeftAxis()` に当たる。
 
 ## 例
 ```verse

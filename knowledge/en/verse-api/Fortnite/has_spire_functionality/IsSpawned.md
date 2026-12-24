@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# スパイアがスポーン済みなら成功する。破壊済み、または未スポーンなら失敗する（`<decides>`）。
+# Succeeds if the spire has spawned. Fails if it is destroyed or not yet spawned (`<decides>`).
 isspawned_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}
@@ -37,7 +37,7 @@ isspawned_example := class(creative_device):
 
     Use(Target:has_spire_functionality):void =
         if (Target.IsSpawned[]):
-            Print("IsSpawned が成功した")
+            Print("IsSpawned succeeded")
         else:
-            Print("IsSpawned が失敗した")
+            Print("IsSpawned failed")
 ```

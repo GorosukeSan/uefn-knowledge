@@ -25,6 +25,6 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 Move(Q:quest, Target:quest_collection)<transacts>:void =
-    # JoinEvent・AbandonEvent は発火しない
+    # JoinEvent and AbandonEvent do not fire
     Q.SetCollection(Target)
 ```

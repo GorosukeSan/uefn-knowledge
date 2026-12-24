@@ -55,7 +55,7 @@ using { /Verse.org/Navigation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/SceneGraph }
 
-# 経路の長さ（線分の数）。見つからなければ -1
+# Path length (number of line segments). -1 if not found
 Count(Mover:entity, From:vector3, To:vector3):int =
     Result := Mover.FindPath(From, To)
     if (Path := Result.GetSuccess[]):

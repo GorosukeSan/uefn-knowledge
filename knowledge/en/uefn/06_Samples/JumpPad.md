@@ -113,7 +113,7 @@ Writing these at the start instead of relying on editor settings keeps the behav
 The device holds only one strength. `Launch` is not `<suspends>`, so no wait can come between these lines, and no other pad's Verse code can step in and overwrite the value ([suspends](../../verse-language/suspends.md)). If you add a `Sleep` here to delay the launch, write `Impulse` after the wait. Writing first and then waiting launches with whatever pad was stepped on in the meantime.
 
 #### Use a device instead of SetLinearVelocity
-`fort_character` also has functions that change velocity directly, but they do nothing when island physics is disabled. In a v44.00 session they did not move the character, on the ground or in the air ([SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)). That is why this sample goes through a device.
+`fort_character` also has functions that change velocity directly, but they do nothing when island physics is disabled ([SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)). That is why this sample goes through a device.
 
 ### How to place it
 

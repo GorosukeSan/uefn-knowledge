@@ -88,7 +88,7 @@ The return type is a plain `loot_entry`, so the caller writes `if (Entry := Pick
 ```
 Nothing is done for candidates with weight 0 or less, so the test sits in the `for` clause. What matters is that the totalling loop and the subtracting loop use the same test. If only one of them filtered, a negative weight would make the total and the ranges disagree, skewing the odds or picking nothing.
 
-`Total > 0` fails here to leave early. According to the digest, `GetRandomInt` accepts its bounds in either order, so `GetRandomInt(1, 0)` would not raise an error to tell you ([GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)).
+`Total > 0` fails here to leave early. According to the digest, `GetRandomInt` accepts its bounds in either order, so `GetRandomInt(1, 0)` would not raise an error to tell you ([GetRandomInt](../../verse-api/Verse/Random/README.md)).
 
 #### Skip the rest with the condition once there is a winner
 ```verse
@@ -141,6 +141,6 @@ Keep the remaining candidates in a `var Pool` array. Make `PickEntry` loop with 
 - A small-weight prize may never appear. A guarantee needs its own counting logic.
 
 ## Related
-- [GetRandomInt API](../../verse-api/Verse/Random/GetRandomInt.md)
+- [GetRandomInt API](../../verse-api/Verse/Random/README.md)
 - [Failable idioms](../01_VerseLanguage/FailableIdioms.md)
 - [Buy with coins](ItemShop.md)

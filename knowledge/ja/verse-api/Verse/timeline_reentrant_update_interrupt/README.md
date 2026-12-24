@@ -1,6 +1,6 @@
 # timeline_reentrant_update_interrupt
 
-> 要約: Indicates that a timeline update was interrupted by a re-entrant update call.
+> 要約: 再入した update の呼び出しによって timeline の更新が中断されたことを示す。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

@@ -20,5 +20,5 @@ prompt_binding_definition<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Name` | `Name<native><public>:message` | Human-readable name the AI prompt sees when deciding which capability to call. |
-| `Description` | `Description<native><public>:message` | Describes when/why the AI prompt should pick this capability. |
+| `Name` | `Name<native><public>:message` | AI prompt がどの capability を呼ぶか判断するときに見る、人が読める名前。 |
+| `Description` | `Description<native><public>:message` | AI prompt がいつ、なぜこの capability を選ぶべきかを説明する。 |

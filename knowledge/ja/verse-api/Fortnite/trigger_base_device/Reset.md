@@ -1,6 +1,6 @@
 # trigger_base_device.Reset
 
-> 要約: このデバイスが作動した回数をリセットする。
+> 要約: 作動した回数を数え直して、上限まで使い切ったトリガーをまた鳴らせるようにします。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
@@ -13,8 +13,7 @@
 - 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
 
 ## 実機での挙動
-- v44.00: `SetMaxTriggerCount(2) → Trigger ×3（発動数を数える）→ Reset → 残り → 0 に戻す` → `max0=0 remain0=0 | max2=2 remain=2 | after1=1 | after3=0 events=2 | afterReset=2 eventsAfterResetTrigger=3`
-<!-- CHK:BEGIN -->
+v44.00で上限を2にして3回鳴らすと、作動したのは2回で、残りは`0`でした。`Reset()`の後は残りが2に戻り、次の`Trigger()`で作動しました。digestのコメントには「`0`に戻る」とありますが、このときの残りは上限と同じ値です。
 
 ## 例
 ```verse
@@ -26,6 +25,6 @@ reset_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 作動した回数をリセットする。
+        # 作動した回数を数え直す
         Device.Reset()
 ```

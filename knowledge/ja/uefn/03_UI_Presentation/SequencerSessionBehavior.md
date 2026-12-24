@@ -164,7 +164,7 @@ sequence_prop_visibility_device := class(creative_device):
 
 経過時間を0.5秒ごとに見て、Prop Manipulatorへ指示する形です。状態が変わったときに加えて5秒ごとにも送り直すので、1回届かなくても次で追いつけます。
 
-再生位置を`GetPlaybackTime()`で読んでいないのは、v44.00の実機で`NaN`が返った記録があるためです（このとき長さも0でした。[GetPlaybackTime](../../verse-api/Fortnite/cinematic_sequence_device/GetPlaybackTime.md)）。代わりに、この装置が`Play()`した時刻から測ります。シーケンスの再生はこの装置から始め、シーケンス装置は*Everyone*、ループなし、等速にしてください。途中の位置から再生する作りには使えません。
+再生位置を`GetPlaybackTime()`で読んでいないのは、シーケンスの割り当てを忘れると`NaN`が返るためです（[GetPlaybackTime](../../verse-api/Fortnite/cinematic_sequence_device/README.md)）。代わりに、この装置が`Play()`した時刻から測ります。シーケンスの再生はこの装置から始め、シーケンス装置は*Everyone*、ループなし、等速にしてください。途中の位置から再生する作りには使えません。
 
 ### 4. Gameplay Event（イベントチャンネル）のキー
 

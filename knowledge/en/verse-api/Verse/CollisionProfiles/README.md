@@ -15,8 +15,6 @@
 | `StationaryBlockVisible` | `StationaryBlockVisible<public>:collision_profile = external {}` | Stationary collision channel, Block all channels except visibility (used for e.g., invisible wall, glass) |
 | `VisibilityOverlapAll` | `VisibilityOverlapAll<public>:collision_profile = external {}` | Visibility collision channel, Overlap all channel (used for e.g., visibility testing) |
 
-## Functions
-
 ## Behavior in the editor
 - v44.00: `Each profile's own channel, and the response when each profile's Channel is the other side (I/O/B, in the same order as the table rows)` → `StationaryIgnoreAll[stationary]=IIIIIIII StationaryOverlapAll[stationary]=OOOOOOOO StationaryBlockAll[stationary]=BBBBBBBB DynamicIgnoreAll[dynamic]=IIIIIIII DynamicOverlapAll[dynamic]=OOOOOOOO DynamicBlockAll[dynamic]=BBBBBBBB StationaryBlockVisible[stationary]=BBBBBBBI VisibilityOverlapAll[visibility]=OOOOOOOO `
 
@@ -28,7 +26,10 @@
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 当たり判定を Overlap だけに切り替える
+# Switch the collision to Overlap only
 MakeTrigger(S:collision_sphere)<transacts>:void =
     set S.CollisionProfile = CollisionProfiles.DynamicOverlapAll
 ```
+
+## Related
+- [CollisionChannels](../CollisionChannels/README.md)

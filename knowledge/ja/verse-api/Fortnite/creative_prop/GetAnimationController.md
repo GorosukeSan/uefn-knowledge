@@ -1,6 +1,6 @@
 # creative_prop.GetAnimationController
 
-> 要約: `Prop` をアニメーションさせる `animation_controller` を返す。アニメーションできるのは一部の `creative_prop` のみで、建物の壁・宝箱・ロットラマなどは対象外。取得できなければ失敗する（`<decides>`）。
+> 要約: propに「決まった動き」を持たせるための[animation_controller](../animation_controller/README.md)を取り出します。往復する床や回り続ける障害物など、同じ動きを続ける物に向いています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 宣言
@@ -12,33 +12,57 @@
 (Prop:creative_prop).GetAnimationController<public>()<transacts><decides>:animation_controller = external {}
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- 拡張関数: `creative_prop` の値に対して `X.GetAnimationController(...)` と呼ぶ
+## 使い方
+動きを`keyframe_delta`で書いて`SetAnimation`に渡し、`Play`で始めます。次の例は、6m横へ往復する床を、レバーで止めたり動かしたりします。
 
-## 実機での挙動
-- v44.00: `置いた木箱の prop の GetAnimationController[]` → `ok`
-<!-- CHK:BEGIN -->
-
-## 注意点
-- アニメーション不可のプロップがある（建物の壁、宝箱、ロットラマなど）
-
-## 例
+（型チェック済み・v44.10）
 ```verse
-using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Devices }
 using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-getanimationcontroller_example := class(creative_device):
+# 往復する床。レバーを引くたびに、止まる・動くを切り替える
+shuttle_floor_device := class(creative_device):
     @editable
-    Prop:creative_prop = creative_prop{}
+    Platform:creative_prop = creative_prop{}
+
+    @editable
+    LeverButton:button_device = button_device{}
+
+    # 動く向きと距離（cm）
+    @editable
+    Travel:vector3 = vector3{Left := 600.0}
+
+    @editable
+    TravelSeconds:float = 3.0
 
     OnBegin<override>()<suspends>:void =
-        if (Result := Prop.GetAnimationController[]):
-            Print("GetAnimationController で値が取れた")
+        if (Controller := Platform.GetAnimationController[]):
+            Step := keyframe_delta:
+                DeltaTransform := transform{Translation := Travel}
+                Time := TravelSeconds
+                Interpolation := InterpolationTypes.EaseInOut
+            Controller.SetAnimation(array{Step}, ?Mode := animation_mode.PingPong)
+            loop:
+                Controller.Play()
+                LeverButton.InteractedWithEvent.Await()
+                Controller.Pause()
+                LeverButton.InteractedWithEvent.Await()
         else:
-            Print("GetAnimationController が失敗した")
+            Print("この prop はアニメーションできない")
 ```
+
+`DeltaTransform`は目的地ではなく、前の位置からの差です。`animation_mode.PingPong`は来た道を戻って往復し、`Loop`は最初に戻ってくり返し、`OneShot`は1回で終わります。
+
+## 失敗するとき
+建物の壁、宝箱、ロットラマのように、アニメーションできないpropでは失敗します。欄にpropを入れていないときも失敗します。置いた木箱では取れました（v44.00）。ほかのpropに替えて試すか、`MoveTo`で動かします。
+
+## MoveToとの違い
+扉やエレベーターのように、着いてから次の処理をしたい物は`MoveTo`の方が順番に書けます。同じpropに両方を使うと、`MoveTo`を呼んだ時点でアニメーションが止まるので、どちらかに決めておきます。
+
+## 関連
+- [keyframe_delta](../keyframe_delta/README.md)
+- [animation_mode](../animation_mode/README.md)
+- [動く床のサンプル](../../../uefn/06_Samples/MovingPlatform.md)

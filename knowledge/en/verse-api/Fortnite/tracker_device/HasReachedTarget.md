@@ -34,7 +34,7 @@ hasreachedtarget_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.HasReachedTarget[Agent]):
-            Print("目標に到達")
+            Print("Target reached")
         else:
-            Print("まだ届いていない")
+            Print("Not there yet")
 ```

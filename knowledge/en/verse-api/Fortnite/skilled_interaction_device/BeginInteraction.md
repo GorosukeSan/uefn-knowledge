@@ -46,5 +46,5 @@ begininteraction_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.BeginInteraction[Agent]):
-            Print("インタラクションを開始した")
+            Print("Interaction started")
 ```

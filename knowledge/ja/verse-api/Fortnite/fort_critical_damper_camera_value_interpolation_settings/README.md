@@ -17,7 +17,7 @@ fort_critical_damper_camera_value_interpolation_settings<native><public> := clas
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DampingFactor` | `DampingFactor<native><public>:float = external {}` | The damping factor of the spring-mass system. |
+| `DampingFactor` | `DampingFactor<native><public>:float = external {}` | ばねと質量の系の減衰係数。 |
 
 ## 実機での挙動
 - v44.00: `critical damper に負の DampingFactor・collision push の Push / Pull に渡して読む` → `negative=damper(-2.000000) push=damper(-2.000000) pull=pop`

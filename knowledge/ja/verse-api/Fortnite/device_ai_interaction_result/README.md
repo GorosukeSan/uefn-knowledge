@@ -17,8 +17,8 @@ device_ai_interaction_result<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Source` | `Source<native><public>:?agent` | Optional agent that triggered the interaction |
-| `Target` | `Target<native><public>:?agent` | Optional agent targeted by `Source`. |
+| `Source` | `Source<native><public>:?agent` | インタラクションを引き起こした agent（任意）。 |
+| `Target` | `Target<native><public>:?agent` | `Source` の対象となった agent（任意）。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

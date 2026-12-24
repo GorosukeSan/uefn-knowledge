@@ -29,5 +29,5 @@ getmaxvotesperplayer_example := class(creative_device):
     Device:vote_group_device = vote_group_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("1 人あたりの投票数 {Device.GetMaxVotesPerPlayer()}")
+        Print("Votes per player {Device.GetMaxVotesPerPlayer()}")
 ```

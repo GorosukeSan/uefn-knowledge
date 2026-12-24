@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# リロード中のADSを許可するかを`logic`で設定する。
+# Sets with a `logic` whether ADS is allowed while reloading.
 setallowaimdownsightsduringreload_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

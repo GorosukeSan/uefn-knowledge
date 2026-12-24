@@ -20,7 +20,7 @@
 
 ## Specification
 - Range: Yaw and Roll are -180 to 180, Pitch is -90 to 90. A rotation whose Pitch exceeds ±90 is returned with Yaw and Roll shifted by 180 (Pitch 100 → (180, 80, -180)).
-- The convention is the same as `MakeRotationFromYawPitchRollDegrees` ([../SpatialMath/MakeRotationFromYawPitchRollDegrees.md](../SpatialMath/MakeRotationFromYawPitchRollDegrees.md)): Yaw is around +Z (positive turns right), Pitch is around the new Y (positive pitches the nose up), Roll is around the new X (positive is clockwise as seen from +X).
+- The convention is the same as `MakeRotationFromYawPitchRollDegrees` ([../SpatialMath/MakeRotationFromYawPitchRollDegrees.md](../SpatialMath/README.md)): Yaw is around +Z (positive turns right), Pitch is around the new Y (positive pitches the nose up), Roll is around the new X (positive is clockwise as seen from +X).
 - `<reads>` (`@vm_no_effect_token`).
 - in-editor record (Yaw 200 → -160, Pitch 100 → (180, 80, -180)).
 

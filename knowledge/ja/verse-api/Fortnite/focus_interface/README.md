@@ -21,7 +21,7 @@ focus_interface<public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [MaintainFocus](MaintainFocus.md) | Look At specified location. Will never complete unless interrupted. |
+| [MaintainFocus](MaintainFocus.md) | 指定した位置を向き続ける。中断されない限り終了しない（`<suspends>`）。 |
 
 ## 注意点
 - 非推奨: `npc_actions_component` を使う。

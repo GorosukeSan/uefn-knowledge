@@ -17,9 +17,9 @@ vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `OutOfEnergyEvent` | `OutOfEnergyEvent<public>:listenable(tuple()) = external {}` | Signaled when the vehicle runs out of energy. |
+| `OutOfEnergyEvent` | `OutOfEnergyEvent<public>:listenable(tuple()) = external {}` | 乗り物のエネルギーが切れたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [RefillEnergy](RefillEnergy.md) | Refills the vehicle's energy. |
+| `RefillEnergy` | 乗り物のエネルギーを補充する。 |

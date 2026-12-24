@@ -1,7 +1,53 @@
 # SpatialMath.CrossProduct
 
-> Summary: Returns the right-handed cross product of `V1` and `V2`.
+> Summary: Returns a direction perpendicular to two others. Use it to tell left from right or to find which way a surface faces.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
+
+## When to use it
+`DotProduct` tells whether something is in front, but not on which side. Take the cross product of the forward direction and the direction to the target: `Up` is positive when the target is on the left and negative when it is on the right.
+
+It also gives the direction a surface faces (its normal) from three points. The result does not always have length 1, so apply `MakeUnitVector()` before using it as a normal.
+
+## How to use it
+This device tells which side of it the player who pressed the button is standing on.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+which_side_device := class(creative_device):
+
+    @editable
+    CheckButton:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        CheckButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Base := GetGlobalTransform()
+        if:
+            Character := Agent.GetFortCharacter[]
+            Offset := Character.GetGlobalTransform().Translation - Base.Translation
+            not Offset.IsAlmostZero[1.0]
+        then:
+            Side := CrossProduct(Base.Rotation.GetForwardAxis(), Offset.MakeUnitVector()).Up
+            if (Side > 0.1):
+                Print("On the left")
+            else if (Side < -0.1):
+                Print("On the right")
+            else:
+                Print("Straight ahead or behind")
+```
+
+When the two directions are the same or opposite, the result is (0, 0, 0). Straight ahead and straight behind are neither left nor right, so the example treats a band of 0.1 separately.
+
+## Order and direction
+Swapping the arguments flips the result. `Forward` then `Left` gives `+Up`.
+
+When porting code written with X, Y, Z, replace the old `CrossProduct` with `CrossProductLeftHanded`, not with the function of the same name. The left/right axis has the opposite sign, and that version gives the matching result. `CrossProductLeftHanded` is always the reverse of `CrossProduct`.
 
 ## Declaration
 ```verse
@@ -10,40 +56,6 @@
 CrossProduct<public>(V1:vector3, V2:vector3)<reads><predicts>:vector3 = external {}
 ```
 
-## Properties (from the declaration)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-- `@available {MinUploadedAtFNVersion := 3600}` (usable in projects uploaded with v36.00 or later)
-
-## Specification
-  - `CrossProduct`: `Forward := V1.Left*V2.Up - V1.Up*V2.Left`, `Left := V1.Up*V2.Forward - V1.Forward*V2.Up`, `Up := V1.Forward*V2.Left - V1.Left*V2.Forward`. The ordinary cross product formula with components arranged in the order (Forward, Left, Up).
-  - `CrossProductLeftHanded`: an expression recalculated with the sign of `Left` flipped; the result is the same as `-CrossProduct(V1, V2)` for any input.
-- Results between unit axes:
-| Input | `CrossProduct` | `CrossProductLeftHanded` |
-|---|---|---|
-| Forward × Left | +Up | −Up |
-| Left × Up | +Forward | −Forward |
-| Up × Forward | +Left | −Left |
-- Relation to coordinates: the vector3 of `/Verse.org` is UE's world (X forward, Y right, Z up) with Y flipped to become Left. The cross product in UE's `FVector` gives X×Y=Z, that is, Forward×Right=Up, and rewritten with Left it is Forward×Left=−Up. Therefore **the one that gives the same direction as UE (the /UnrealEngine.com version `CrossProduct`) is `CrossProductLeftHanded`**. This is derived from the formula (the determinant of `diag(1,-1,1)` is −1); the two have not been compared side by side in the editor.
-- Parallel or identical vectors give (0,0,0). It does not check for the zero vector (it does not fail).
-- Forward×Left is +Up with `CrossProduct` and −Up with `CrossProductLeftHanded`.
-
-## Behavior in the editor
-- v44.00: `Forward × Left with two functions` → `cross={Forward = 0.000000, Left = 0.000000, Up = 1.000000} leftHanded={Forward = 0.000000, Left = 0.000000, Up = -1.000000}`
-
-## Notes
-- When porting from UE (X/Y/Z) code, the one with the same orientation as UE's `CrossProduct` is [CrossProductLeftHanded](CrossProductLeftHanded.md). Replacing it directly with `CrossProduct` reverses the normal direction.
-- `/UnrealEngine.com` version: [UnrealEngine/SpatialMath/CrossProduct](../../UnrealEngine/SpatialMath/CrossProduct.md) (formulas for X/Y/Z).
-- The result is not normalized. If you use it as a surface normal, multiply by `MakeUnitVector()` ([MakeUnitVector](../vector3/MakeUnitVector.md) gives NaN for the zero vector).
-
-## Example
-```verse
-using { /Verse.org/SpatialMath }
-
-# 前方向 Forward と横方向 Side から、上向きの法線を作る
-UpNormal(Forward:vector3, Side:vector3)<reads>:vector3 =
-    CrossProduct(Forward, Side)          # Forward×Left = +Up
-
-# UE の X/Y/Z と同じ向きの外積が欲しいとき
-UeStyleCross(A:vector3, B:vector3)<reads>:vector3 =
-    CrossProductLeftHanded(A, B)         # = -CrossProduct(A, B)
-```
+## Related
+- [SpatialMath](README.md)
+- [The two SpatialMath modules](../../UnrealEngine/SpatialMath/README.md)

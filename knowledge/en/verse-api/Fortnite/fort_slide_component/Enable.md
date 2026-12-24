@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# この移動を有効にする。
+# Enables this movement.
 enable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

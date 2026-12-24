@@ -21,10 +21,10 @@ crash_pad_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `LaunchedEvent` | `LaunchedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` is launched by this device. Sends the launched `agent`. |
+| `LaunchedEvent` | `LaunchedEvent<public>:listenable(agent) = external {}` | `agent` がこの device に打ち出されたときに通知する。打ち出された `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |

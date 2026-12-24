@@ -35,6 +35,6 @@ destroyspawner_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人が壊したことにしてデバイスを壊す。
+        # Destroys the device as if whoever pressed it had destroyed it.
         Device.DestroySpawner(Agent)
 ```

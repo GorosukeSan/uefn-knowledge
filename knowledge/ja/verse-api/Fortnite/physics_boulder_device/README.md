@@ -32,14 +32,14 @@ physics_boulder_device<public> := class<concrete><final>(physics_object_base_dev
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BalancedBoulderSpawnedEvent` | `BalancedBoulderSpawnedEvent<public>:listenable(tuple()) = external {}` | Signaled when the balanced boulder is spawned on the base. |
-| `BalancedBoulderDestroyedEvent` | `BalancedBoulderDestroyedEvent<public>:listenable(tuple()) = external {}` | Signaled when the balanced boulder is destroyed. |
-| `BaseDestroyedEvent` | `BaseDestroyedEvent<public>:listenable(tuple()) = external {}` | Signaled when the base of the boulder is destroyed. |
-| `RollingBoulderDestroyedEvent` | `RollingBoulderDestroyedEvent<public>:listenable(tuple()) = external {}` | Signaled when the rolling boulder is destroyed. |
+| `BalancedBoulderSpawnedEvent` | `BalancedBoulderSpawnedEvent<public>:listenable(tuple()) = external {}` | バランスを保った岩が土台の上に出現したときに通知する。 |
+| `BalancedBoulderDestroyedEvent` | `BalancedBoulderDestroyedEvent<public>:listenable(tuple()) = external {}` | バランスを保った岩が破壊されたときに通知する。 |
+| `BaseDestroyedEvent` | `BaseDestroyedEvent<public>:listenable(tuple()) = external {}` | 岩の土台が破壊されたときに通知する。 |
+| `RollingBoulderDestroyedEvent` | `RollingBoulderDestroyedEvent<public>:listenable(tuple()) = external {}` | 転がる岩が破壊されたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [DestroyBase](DestroyBase.md) | Destroys the boulder's base. |
-| [ReleaseRollingBoulder](ReleaseRollingBoulder.md) | Releases the boulder sitting on the base, if there is one. |
-| [DestroyRollingBoulder](DestroyRollingBoulder.md) | Destroys the current rolling boulder. |
+| `DestroyBase` | ボルダーの土台を破壊する。 |
+| `ReleaseRollingBoulder` | 土台の上にボルダーがあれば転がし始める。 |
+| `DestroyRollingBoulder` | 現在転がっているボルダーを破壊する。 |

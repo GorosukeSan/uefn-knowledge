@@ -28,12 +28,12 @@ collectible_object_device<public> := class<concrete><final>(creative_device_base
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CollectedEvent` | `CollectedEvent<public>:listenable(agent) = external {}` | Signaled when the collectible item is collected. Sends the `agent` that collected the item. |
+| `CollectedEvent` | `CollectedEvent<public>:listenable(agent) = external {}` | 収集アイテムが集められたときに通知する。アイテムを集めた `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Show](Show.md) | Makes the collectible visible. |
-| [Hide](Hide.md) | Makes the collectible invisible. |
-| [Respawn](Respawn.md) | Immediately respawns the object for the instigating agent. This will be affected by the option *Consume If Collected By* |
-| [RespawnForAll](RespawnForAll.md) | Immediately respawns the object for all agents. |
+| `Show` | コレクタブルを見えるようにする。 |
+| `Hide` | コレクタブルを見えなくする。 |
+| `Respawn` | きっかけとなった `agent` 向けにオブジェクトを即座にリスポーンする。*Consume If Collected By* の設定の影響を受ける。 |
+| `RespawnForAll` | すべての `agent` 向けにオブジェクトを即座にリスポーンする。 |

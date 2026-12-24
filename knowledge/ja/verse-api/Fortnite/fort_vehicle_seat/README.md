@@ -23,14 +23,14 @@ fort_vehicle_seat<native><public> := class<unique><epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Occupant` | `var<private> Occupant<public>:?agent` | The `agent` currently occupying this seat, if any. |
-| `Vehicle` | `var<private> Vehicle<public>:fort_vehicle` | The `fort_vehicle` this seat belongs to. |
+| `Occupant` | `var<private> Occupant<public>:?agent` | この座席に今座っている`agent`（いる場合）。 |
+| `Vehicle` | `var<private> Vehicle<public>:fort_vehicle` | この座席が属する`fort_vehicle`。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsDriverSeat](IsDriverSeat.md) | Succeeds if this is a driver seat. |
-| [SetOccupant](SetOccupant.md) | Attempts to seat `Agent` into this seat. Fails if the seat is occupied or the agent cannot be seated. Setting the occupa |
+| [IsDriverSeat](IsDriverSeat.md) | このシートが運転席なら成功する（`<decides>`）。 |
+| [SetOccupant](SetOccupant.md) | `Agent`をこのシートに座らせようとする。座席が埋まっている、または座れない場合は失敗する（`<decides>`）。`false`を渡すと座っている`agent`を降ろす。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

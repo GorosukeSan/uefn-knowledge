@@ -28,6 +28,6 @@ emp_volume_hazard_rocketracing_device<public> := class<concrete><final>(creative
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable this device. While enabled, this slows Rocket Racing Vehicles. |
-| [Disable](Disable.md) | Disable this device. While disabled, this has no effect on Rocket Racing Vehicles. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
+| `Enable` | Enable this device. While enabled, this slows Rocket Racing Vehicles. |
+| `Disable` | Disable this device. While disabled, this has no effect on Rocket Racing Vehicles. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |

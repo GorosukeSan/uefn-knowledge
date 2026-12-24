@@ -23,6 +23,6 @@ Stop<public>():void
 using { /Verse.org/Simulation }
 
 Control(Target:playable):void =
-    # 停止
+    # Stop
     Target.Stop()
 ```

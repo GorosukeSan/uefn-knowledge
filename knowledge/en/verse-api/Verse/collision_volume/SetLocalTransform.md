@@ -22,6 +22,6 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
 Raise(Volume:collision_volume)<transacts>:void =
-    # 持ち主の 100cm 上へずらす
+    # Shift 100cm above the owner
     Volume.SetLocalTransform(transform{Translation := vector3{Up := 100.0}})
 ```

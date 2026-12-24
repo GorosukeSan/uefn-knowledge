@@ -27,5 +27,5 @@ gettargetdistance_example := class(creative_device):
     Device:prop_mover_device = prop_mover_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("移動距離 {Device.GetTargetDistance()} m")
+        Print("Travel distance {Device.GetTargetDistance()} m")
 ```

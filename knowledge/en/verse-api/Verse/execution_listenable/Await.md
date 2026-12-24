@@ -26,7 +26,7 @@ using { /Verse.org/Simulation }
 
 await_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
-        # 次の物理更新の後まで待ち、前フレームからの経過秒を受け取る
+        # Wait until after the next physics update and receive the seconds elapsed since the previous frame
         DeltaTime := TickEvents.PostPhysics.Await()
         Print("dt: {DeltaTime}")
 ```

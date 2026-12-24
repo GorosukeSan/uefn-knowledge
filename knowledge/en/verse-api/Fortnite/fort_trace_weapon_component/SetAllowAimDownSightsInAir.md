@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 空中でのADSを許可するかを`logic`で設定する。
+# Sets with a `logic` whether ADS is allowed in the air.
 setallowaimdownsightsinair_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

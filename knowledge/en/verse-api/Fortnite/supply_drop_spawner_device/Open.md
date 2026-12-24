@@ -31,6 +31,6 @@ open_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # ロックされていても開く。
+        # Opens even if locked.
         Device.Open(Agent)
 ```

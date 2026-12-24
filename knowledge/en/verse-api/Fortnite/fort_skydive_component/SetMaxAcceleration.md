@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# スカイダイブ中の最大加速度を`float`で設定する。
+# Sets the maximum acceleration while skydiving as a `float`.
 setmaxacceleration_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

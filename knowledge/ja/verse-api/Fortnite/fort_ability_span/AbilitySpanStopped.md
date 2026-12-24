@@ -1,6 +1,6 @@
 # fort_ability_span.AbilitySpanStopped
 
-> 要約: Called when the timeline reaches EndTime, or when the ability ends first (including for an EndTime of Inf). Canceled when the ability ends if it is still running; work started with `spawn` keeps running.
+> 要約: timeline が EndTime に達したとき、または ability が先に終了したとき（EndTime が Inf の場合を含む）に呼ばれる。ability の終了時にまだ実行中であればキャンセルされる。`spawn` で始めた処理は実行し続ける。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言

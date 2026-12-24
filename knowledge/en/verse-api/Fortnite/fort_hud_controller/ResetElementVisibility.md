@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 
-# 指定したHUD要素の表示設定を全プレイヤー分リセットする。`ForPlayer` 関数で設定したプレイヤー別のルールは消えず、`ResetElementsForPlayer` でのみリセットできる。
+# Resets the visibility settings of the given HUD elements for all players. Per-player rules set by `ForPlayer` functions remain and can only be reset with `ResetElementsForPlayer`.
 resetelementvisibility_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Playspace := GetPlayspace()

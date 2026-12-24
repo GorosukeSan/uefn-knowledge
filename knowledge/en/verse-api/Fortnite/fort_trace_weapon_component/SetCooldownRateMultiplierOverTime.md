@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 時間経過によるクールダウン速度の倍率を`float`で設定する。
+# Sets the cooldown rate multiplier over time as a `float`.
 setcooldownratemultiplierovertime_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

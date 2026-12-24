@@ -23,12 +23,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 弱点の総数を返す。
+# Returns the total number of weak points.
 getweakpointcount_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetWeakpointCount()
-        Print("GetWeakpointCount の値: {Value}")
+        Print("GetWeakpointCount value: {Value}")
 ```

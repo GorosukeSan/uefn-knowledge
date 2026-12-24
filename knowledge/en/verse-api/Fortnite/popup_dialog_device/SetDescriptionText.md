@@ -31,5 +31,5 @@ setdescriptiontext_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Device.SetDescriptionText(Description)
 
-    Description<localizes>:message = "準備はいいですか？"
+    Description<localizes>:message = "Are you ready?"
 ```

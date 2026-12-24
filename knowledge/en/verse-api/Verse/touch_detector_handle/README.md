@@ -1,7 +1,44 @@
 # touch_detector_handle
 
-> Summary: Handle to a `touch_detector_component`.
+> Summary: A handle to a `touch_detector_component`. Use it to ask for the current `touch_data` during an active detection.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Perception`
+
+## When to use it
+The event's `TouchData` is fixed at the moment of the transition. Ask the handle when you want values that keep changing during the contact, such as the contact point.
+
+You cannot construct one. Use the one that arrives as `Detector` in [touch_detection_event](../touch_detection_event/README.md). To operate the detector itself, get the component back with `GetComponent[]`.
+
+## How to use it
+You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it on `Active` and clear it on `Inactive`.
+
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Answers the current contact with the emitter that was touched last
+contact_reader_component<public> := class<final_super>(component):
+
+    var LastEvent:?touch_detection_event = false
+
+    # Pass this entity as the receiver to the detector's Subscribe
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if (Touch := touch_detection_event[SceneEvent]):
+            case (Touch.DetectionState):
+                sense_detection_state.Active => set LastEvent = option{Touch}
+                sense_detection_state.Inactive => set LastEvent = false
+                _ => {}
+        false
+
+    # Fails once the contact has ended
+    CurrentContact()<decides><transacts>:collision_hit =
+        Touch := LastEvent?
+        Touch.Detector.GetCurrentTouchData[Touch.Emitter].Hit
+```
+(type-checked, v44.10)
+
+## Behavior and notes
+`GetCurrentTouchData` fails when no detection is ongoing. Until an event has arrived, you have no handle to ask either.
 
 ## Declaration
 ```verse
@@ -17,6 +54,6 @@ touch_detector_handle<public> := class<computes><final><epic_internal>(component
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetCurrentTouchData](GetCurrentTouchData.md) | Return the latest touch_data cached for Emitter. Succeeds while the detector has an open contact with it, fails otherwis |
+| [GetCurrentTouchData](GetCurrentTouchData.md) | Returns the current `touch_data` of the emitter. Fails when it is not being detected. |

@@ -1,6 +1,6 @@
 # Verse.Ceil
 
-> 要約: Returns the smallest `int` that is greater than or equal to `Val`. Fails if `not IsFinite(Val)`.
+> 要約: `Val` 以上の最小の `int` を返す。`not IsFinite(Val)` なら失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

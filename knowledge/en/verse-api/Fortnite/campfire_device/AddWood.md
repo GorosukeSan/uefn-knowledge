@@ -22,7 +22,7 @@ AddWood<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスに薪を加える。
+# Adds wood to this device.
 addwood_example := class(creative_device):
     @editable
     Target:campfire_device = campfire_device{}

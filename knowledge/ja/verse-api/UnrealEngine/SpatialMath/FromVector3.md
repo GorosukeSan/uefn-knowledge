@@ -1,7 +1,38 @@
 # SpatialMath.FromVector3
 
-> 要約: 位置ベクトルを `/UnrealEngine.com/Temporary/SpatialMath` と `/Verse.org/SpatialMath` の間で変換する（両方向のオーバーロード）。`(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(...)` と修飾して呼ぶ形はビルドが通らない。両方の型を混ぜずに済ませるには、変換だけの小さなファイルを作る。
+> 要約: 位置や方向の`vector3`を、X・Y・Zの古い型と、`Forward`・`Left`・`Up`の新しい型の間で変換する関数。両方向とも同じ名前で呼びます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
+
+## 変換の結果
+左右の軸だけ、符号が逆になります。単位はどちらもcmなので、大きさは変わりません。
+
+| 渡した値 | 返る値 |
+| --- | --- |
+| 古い型 (X=1, Y=2, Z=3) | `Forward`=1、`Left`=-2、`Up`=3 |
+| 新しい型 (Forward=3, Left=1, Up=2) | X=3、Y=-1、Z=2 |
+
+大きさの倍率には使わないでください。横の倍率がマイナスになって裏返るので、`FromScalarVector3`を使います。
+
+## 呼び方
+1つのファイルに2つの型が出てくると、名前がぶつかりやすくなります。変換だけのファイルを1つ作って、ほかのファイルは`/Verse.org/SpatialMath`だけを`using`すると、呼ぶ側に古い型の名前を書かずに済みます。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Temporary }
+using { /Verse.org/SpatialMath }
+
+# 古い型から新しい型へ
+(OldPosition:SpatialMath.vector3).ToVerse<public>()<reads>:vector3 =
+    SpatialMath.FromVector3(OldPosition)
+
+# 新しい型から古い型へ
+(Position:vector3).ToOld<public>()<reads>:SpatialMath.vector3 =
+    SpatialMath.FromVector3(Position)
+```
+
+拡張関数にしておくと、`OldPosition.ToVerse()`のように書けます。`SpatialMath.`は、`/UnrealEngine.com/Temporary`を`using`したときに、このモジュールを指す名前です。何も付けない`vector3`は、`using`している`/Verse.org/SpatialMath`の型になります。
+
+`(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(V)`と完全な名前で書くと、エラー3506になります。上の形か、`/UnrealEngine.com/Temporary/SpatialMath`を`using`して`FromVector3(V)`と呼ぶ形で書いてください。
 
 ## 宣言
 ```verse
@@ -15,37 +46,6 @@ FromVector3<public>(InVector3:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)
 FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
 ```
 
-## 引数・戻り値
-- 位置・方向用（軸の入れ替えと符号を変換する）。大きさだけの値（scale）は `FromScalarVector3` を使う（符号を反転しない）。
-
-## 仕様
-- 単位は変えない（どちらも cm）。
-- UE は X=前・Y=右・Z=上（左手系）、/Verse.org は Left / Up / Forward（LUF）。右と左が逆なので Y の符号が反転する。
-- v43.12: UE (1,2,3) → (L=-2,U=3,F=1)、Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2)。
-
-## 実機での挙動（v43.12、ビルド）
-| 書き方 | 結果 |
-|---|---|
-| 両方を `using` したファイルで、型を全部修飾して `FromVector3(V)` | 通る。動いた（キャラクター・デバイスの位置を Scene Graph 側へ変換できた） |
-
-## 例（v43.12）
-変換だけのファイルを分け、本体のファイルでは `/Verse.org/SpatialMath` だけを `using` する。
-```verse
-# spatial_conversion.verse
-using { /UnrealEngine.com/Temporary/SpatialMath }
-using { /Verse.org/SpatialMath }
-
-ToVerseVector(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)<reads>:(/Verse.org/SpatialMath:)vector3 = FromVector3(V)
-ToUEVector(V:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = FromVector3(V)
-ToVerseTransform(T:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<reads>:(/Verse.org/SpatialMath:)transform = FromTransform(T)
-```
-```verse
-# 本体（/Verse.org/SpatialMath だけ using）
-Base := ToVerseTransform(GetTransform()).Translation + vector3{Up := 600.0}
-if (Char.TeleportTo[ToUEVector(Target), Char.GetTransform().Rotation]) { ... }
-```
-
-## 注意点
-- デバイスを UE の座標 (X=0, Y=800, Z=0) に置くと、変換後は (Left=-800, Up=0, Forward=0) になった（Y が右、Left は左なので符号が逆）。
-- 拡大率（Scale）にこの関数を使うと Y の拡大率が負（鏡像）になる。拡大率は [FromScalarVector3](FromScalarVector3.md)。
-- 対応する型: [vector3（UE）](../vector3/README.md) / [/Verse.org の vector3](../../Verse/vector3/README.md)。
+## 関連
+- [SpatialMath（2つの違い）](README.md)
+- [2つのSpatialMathの変換と移行](../../../uefn/01_VerseLanguage/SpatialMathTypes.md)

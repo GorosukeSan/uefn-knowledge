@@ -31,10 +31,10 @@ npc_reply := struct:
     Line:message
 
 Ask(Session:ai_session, Question:message)<suspends>:void =
-    # 答えは struct で受け取る（string は渡さない）
+    # The answer is received as a struct (a string is not passed)
     Result := Session.Prompt(Question, npc_reply)
     if (Reply := Result.GetSuccess[]):
         Print(Reply.Line)
     else:
-        Print("AI がうまく答えられなかった")
+        Print("The AI could not answer properly")
 ```

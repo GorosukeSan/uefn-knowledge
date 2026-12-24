@@ -29,7 +29,7 @@ Spawn<public>(Instigator:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ガードを出す（agent を渡すとその agent が出したことになる）。
+# Spawns guards (if you pass an agent, it counts as spawned by that agent).
 spawn_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

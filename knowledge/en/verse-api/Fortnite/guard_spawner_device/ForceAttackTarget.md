@@ -23,7 +23,7 @@ ForceAttackTarget<public>(Target:agent, ?ForgetTime:float = external {}, ?Forget
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 気づいたかどうかに関係なく、ガードに標的を襲わせる。
+# Makes guards attack the target whether or not they have noticed it.
 forceattacktarget_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

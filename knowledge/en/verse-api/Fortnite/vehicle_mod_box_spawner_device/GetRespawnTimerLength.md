@@ -27,5 +27,5 @@ getrespawntimerlength_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("出直すまで {Device.GetRespawnTimerLength()} 秒")
+        Print("Time until respawn {Device.GetRespawnTimerLength()} seconds")
 ```

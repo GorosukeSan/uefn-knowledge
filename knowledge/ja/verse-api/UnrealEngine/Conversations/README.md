@@ -6,7 +6,7 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ai_description](ai_description.md) |  |
-| [SetConversationTarget](SetConversationTarget.md) | Sets the persona the player will attempt to prompt when they use the relevant hotkey. The persona must be in the voice c |
-| [GetConversationTarget](GetConversationTarget.md) | Retrieve the persona and channel the player is currently bound to prompt. |
-| [ClearConversationTarget](ClearConversationTarget.md) | Unbind player from prompting personas |
+| `ai_description` | `Description` から `ai_description_attribute` を作るコンストラクタ。 |
+| [SetConversationTarget](SetConversationTarget.md) | プレイヤーが該当のホットキーを使ったときに話しかけるペルソナを設定する。 |
+| [GetConversationTarget](GetConversationTarget.md) | プレイヤーの会話相手（persona と音声チャンネル）を返す。いなければ失敗。 |
+| [ClearConversationTarget](ClearConversationTarget.md) | プレイヤーの会話相手を外す。 |

@@ -32,16 +32,16 @@ quest_participant_info<native><public> := class<castable>(member_info_interface)
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Contribute` | `var<private> Contribute<native><public>:logic = external {}` | Whether this participant may make progress on the quest; `true` by default. Write it with `SetContribute`. |
-| `Observe` | `var<private> Observe<native><public>:logic = external {}` | Whether this participant may observe quest state; `true` by default. Write it with `SetObserve`. |
-| `Receive` | `var<private> Receive<native><public>:logic = external {}` | Whether this participant may receive rewards; `true` by default. Write it with `SetReceive`. |
+| `Contribute` | `var<private> Contribute<native><public>:logic = external {}` | この participant が quest の進捗を進められるかどうか。デフォルトは `true`。`SetContribute` で書き換える。 |
+| `Observe` | `var<private> Observe<native><public>:logic = external {}` | この participant が quest の状態を観察できるかどうか。デフォルトは `true`。`SetObserve` で書き換える。 |
+| `Receive` | `var<private> Receive<native><public>:logic = external {}` | この participant が報酬を受け取れるかどうか。デフォルトは `true`。`SetReceive` で書き換える。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetContribute](SetContribute.md) | Sets `Contribute`, enrolling or withdrawing this participant's contribution on the quest that holds this info. |
-| [SetObserve](SetObserve.md) | Sets `Observe`, enrolling or withdrawing this participant as an observer of the quest that holds this info. |
-| [SetReceive](SetReceive.md) | Sets `Receive`, enrolling or withdrawing this participant as a reward recipient of the quest that holds this info. |
+| [SetContribute](SetContribute.md) | `Contribute` を設定する。この情報を持つクエストへの貢献者として、この参加者を登録または解除する。 |
+| [SetObserve](SetObserve.md) | `Observe` を設定する。この情報を持つクエストの観察者として、この参加者を登録または解除する。 |
+| [SetReceive](SetReceive.md) | `Receive` を設定する。この情報を持つクエストの報酬受取人として、この参加者を登録または解除する。 |
 
 ## 仕様（宣言）
 - 実機の記録: `quest_participant_info{}` の既定は `c=1o=1r=1`（Contribute・Observe・Receive が全部 true）。

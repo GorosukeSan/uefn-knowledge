@@ -44,5 +44,5 @@ navigateto_example := class(creative_device):
     Run(Nav:navigatable)<suspends>:void =
         Target := MakeNavigationTarget(vector3{X := 1000.0, Y := 0.0, Z := 0.0})
         Result := Nav.NavigateTo(Target)
-        Print("ナビゲーション終了")
+        Print("Navigation finished")
 ```

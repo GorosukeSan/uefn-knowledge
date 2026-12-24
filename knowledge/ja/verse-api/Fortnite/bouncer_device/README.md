@@ -28,12 +28,12 @@ bouncer_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BouncedEvent` | `BouncedEvent<public>:listenable(?agent) = external {}` | Signaled when the condition in the *On Bounced Trigger* option is met and someone or something is launched. * Sends the `agent` that bounced. If a vehicle bounc |
-| `HealStartEvent` | `HealStartEvent<public>:listenable(agent) = external {}` | Signaled when the heal effect starts for an `agent`. |
-| `HealStopEvent` | `HealStopEvent<public>:listenable(agent) = external {}` | Signaled when the heal effect stops for an `agent`. |
+| `BouncedEvent` | `BouncedEvent<public>:listenable(?agent) = external {}` | *On Bounced Trigger* オプションの条件を満たし、誰かまたは何かが打ち出されたときに通知する。跳ねた `agent` を渡す。乗り物が跳ねた場合は運転者を、発射物が跳ねた場合はそれを撃った側を渡す。運転者のいない乗り物を含め、それ以外の物が跳ねた場合は `false` を渡す。 |
+| `HealStartEvent` | `HealStartEvent<public>:listenable(agent) = external {}` | `agent` への回復効果が始まったときに通知する。 |
+| `HealStopEvent` | `HealStopEvent<public>:listenable(agent) = external {}` | `agent` への回復効果が止まったときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables bouncing on this device, as well as any visual and audio effects. |
-| [Disable](Disable.md) | Disables bouncing on this device, as well as any visual and audio effects. |
+| `Enable` | このデバイスのバウンスと視覚・音響効果を有効にする。 |
+| `Disable` | このデバイスのバウンスと視覚・音響効果を無効にする。 |

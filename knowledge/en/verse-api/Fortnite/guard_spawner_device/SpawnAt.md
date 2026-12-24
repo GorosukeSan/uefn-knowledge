@@ -25,7 +25,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 位置（と向き）を指定してガードを出し、その agent を返す。
+# Spawns a guard at the given position (and rotation) and returns its agent.
 spawnat_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}
@@ -33,7 +33,7 @@ spawnat_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Maybe := Target.SpawnAt(vector3{Forward := 0.0, Left := 0.0, Up := 100.0})
         if (Found := Maybe?):
-            Print("SpawnAt: agent が取れた")
+            Print("SpawnAt: got an agent")
         else:
-            Print("SpawnAt: 該当なし")
+            Print("SpawnAt: none")
 ```

@@ -21,7 +21,7 @@ using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 再生を止めて最初のキーフレームに戻し、プロップのトランスフォームもリセットする。
+# Stops playback, returns to the first keyframe, and also resets the prop transform.
 stop_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}

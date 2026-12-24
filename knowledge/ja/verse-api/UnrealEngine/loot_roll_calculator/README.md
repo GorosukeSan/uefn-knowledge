@@ -21,7 +21,7 @@ loot_roll_calculator<public> := class<abstract>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetRollCount](GetRollCount.md) | Returns the number of selections to make for `Context`. A value of `0` or less results in no selections. |
+| [GetRollCount](GetRollCount.md) | 抽選する回数を返す（派生クラスで決める）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

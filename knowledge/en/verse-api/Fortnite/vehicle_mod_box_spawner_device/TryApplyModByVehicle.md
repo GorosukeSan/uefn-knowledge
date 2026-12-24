@@ -38,5 +38,5 @@ tryapplymodbyvehicle_example := class(creative_device):
 
     OnFailed(Result:tuple(?agent, fort_vehicle, int)):void =
         if (Device.TryApplyModByVehicle[0, Result(1)]):
-            Print("車両に MOD を付け直した")
+            Print("Reapplied the MOD to the vehicle")
 ```

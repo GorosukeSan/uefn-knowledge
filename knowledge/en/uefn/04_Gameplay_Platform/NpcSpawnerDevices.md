@@ -12,7 +12,7 @@
 
 ### 1. Spawner prerequisites and initialization
 - Device side: "Enabled at game start" OFF, "Spawn on enable" ON, "Eliminate NPCs on disable" ON.
-- Verse side: call `Disable()` in `OnSimulate` (not OnBegin, to wait for the device to be ready). On start, `Reset()` then `Enable()`; on end, `Disable()` then `DespawnAll(false)`.
+- Verse side: call the spawner only inside the round-start function. `Spawn` and `SpawnAt` called right as the game starts produce no NPC (v44.10). On start, `Reset()` then `Enable()`; on end, `Disable()` then `DespawnAll(false)`.
 
 ### 2. Retry a finite number of times right after spawning, and keep what you got
 - Retry about 20 times at 0.1-second intervals. If you decide it failed after one frame, you can no longer track the NPC.
@@ -50,9 +50,9 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 spawner_tag<public> := class(tag){}
 
 npc_round_spawn_component<public> := class<final_super>(component):
-    # Only use spawners within this distance (meters) of this entity
+    # Only use spawners within this distance (cm) of this entity
     @editable
-    var SpawnerSearchRadius<public>:float = 10.0
+    var SpawnerSearchRadius<public>:float = 1000.0
 
     var RoundCancelables:[]cancelable = array{}
     var CurrentNpc:?agent = false
@@ -81,8 +81,8 @@ npc_round_spawn_component<public> := class<final_super>(component):
             Spawned := Spawner.SpawnAt(Here)
             set CurrentNpc = Spawned
 
-    # Positions use /Verse.org/SpatialMath (meters).
-    # Object.GetTransform() returns /UnrealEngine.com/Temporary/SpatialMath (cm), so convert with FromVector3 before measuring the distance
+    # Positions use the /Verse.org/SpatialMath type (both types are in cm).
+    # Object.GetTransform() returns the /UnrealEngine.com/Temporary/SpatialMath type, so convert with FromVector3 before measuring the distance
     FindSpawner(Position:(/Verse.org/SpatialMath:)vector3)<decides><transacts>:npc_spawner_device =
         var Best:?npc_spawner_device = false
         var BestDistance:float = SpawnerSearchRadius
@@ -94,7 +94,7 @@ npc_round_spawn_component<public> := class<final_super>(component):
                 set BestDistance = Gap
         Best?
 ```
-- Watch the position types: `SpawnAt` and `Entity.GetGlobalTransform()` use `/Verse.org/SpatialMath` (meters), while `Object.GetTransform()` uses `/UnrealEngine.com/Temporary/SpatialMath` (cm). Mixing them in `Distance` is an error, so align them with `FromVector3` before measuring.
+- Watch the position types: `SpawnAt` and `Entity.GetGlobalTransform()` use `/Verse.org/SpatialMath`, while `Object.GetTransform()` uses `/UnrealEngine.com/Temporary/SpatialMath`. Both are in cm, but they express the axes differently. Mixing them in `Distance` is an error, so align them with `FromVector3` before measuring. `SpawnerSearchRadius` in the sample is 1000.0, so it looks for spawners within 10 m.
 - Read the spawned NPC's components (`persona_component`, `npc_actions_component`, `guard_actions_component`) with `NpcAgent.GetComponent[...]`, or the first result of `FindDescendantComponents` if that fails. For AI-conversation NPCs see [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md).
 - **If the NPC definition has no Verse `npc_behavior` specified, all of these `GetComponent` calls fail**. Even for an NPC that needs no behavior, create an empty behavior that only does `Sleep(Inf)` in `OnBegin` and specify it in the definition.
 - Choosing between 1 and 6: use 1 (Enable / Disable) to spawn and remove everything in bulk at game start/end; use 6 (SpawnAt) to decide the position per pedestal and spawn one at a time.

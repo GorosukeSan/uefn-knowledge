@@ -120,10 +120,10 @@ roly_poly_spawner_device<public> := class<concrete><final>(creative_device_base,
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the spawner. While enabled, the spawner maintains at most one active Roly Poly. |
-| [Disable](Disable.md) | Disable the spawner: dismiss the active Roly Poly (if 'DismissOnDisabled' is true) and prevent any further spawns. Any p |
-| [IsEnabled](IsEnabled.md) | Succeeds if the Spawner is enabled, fails if it's disabled. |
-| [Spawn](Spawn.md) | Spawn a Roly Poly now. If one is active, dismiss it first, then spawn. If the spawner is disabled, this call does nothin |
-| [Dismiss](Dismiss.md) | Dismiss the active Roly Poly if present. If 'AutomaticRespawn' is true, a respawn timer for 'RespawnDelay' seconds will |
-| [Ride](Ride.md) | Attempt to set 'agent' as the spawned Roly Poly's rider. |
-| [GetActiveRolyPoly](GetActiveRolyPoly.md) |  |
+| `Enable` | Enable the spawner. While enabled, the spawner maintains at most one active Roly Poly. |
+| `Disable` | Disable the spawner: dismiss the active Roly Poly (if 'DismissOnDisabled' is true) and prevent any further spawns. Any pending respawn timers are cancelled. |
+| `IsEnabled` | Succeeds if the Spawner is enabled, fails if it's disabled. |
+| `Spawn` | Spawn a Roly Poly now. If one is active, dismiss it first, then spawn. If the spawner is disabled, this call does nothing. |
+| `Dismiss` | Dismiss the active Roly Poly if present. If 'AutomaticRespawn' is true, a respawn timer for 'RespawnDelay' seconds will be created. |
+| `Ride` | Attempt to set 'agent' as the spawned Roly Poly's rider. |
+| `GetActiveRolyPoly` | roly_poly_spawner_device.GetActiveRolyPoly |

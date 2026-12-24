@@ -33,7 +33,7 @@ collision_element<native><public> := class<abstract>(collision_volume):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 当たった体積が球なら半径を返す
+# Return the radius if the hit volume is a sphere
 RadiusOf(Hit:overlap_hit):float =
     if (S := collision_sphere[Hit.TargetVolume]) then S.Radius else -1.0
 ```

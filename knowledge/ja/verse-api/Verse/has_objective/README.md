@@ -18,9 +18,9 @@ has_objective<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Objective` | `var<protected> Objective<native><public>:objective` | The objective this type holds. Write it with `SetObjective`. |
+| `Objective` | `var<protected> Objective<native><public>:objective` | この型が持つ objective。`SetObjective` で書き換える。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetObjective](SetObjective.md) | Replaces the objective. |
+| [SetObjective](SetObjective.md) | 目標（`objective`）を `InObjective` に置き換える。 |

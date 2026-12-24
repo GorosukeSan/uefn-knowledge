@@ -58,7 +58,7 @@ arrival_probe_device := class(creative_device):
 This device prints the position with one prefix from arrival to a few seconds later. Filter by the prefix and you can follow when the position drifted. If there is no character, it still prints a line instead of staying silent.
 
 ### 3. Getting live-session logs
-- Use MCP session tools to take in-game logs. Verse Print output can be read with `SessionToolset.GetVerseOutput`, and passing `cursor` / `runId` reads only the new part. `GetClientLogEntries` filters by a regex on the component name. Nothing can be taken while the session is Disconnected.
+- Use MCP session tools to take in-game logs. Verse Print output can be read with `SessionToolset.GetVerseOutput`, and passing `cursor` / `runId` reads only the new part. `GetClientLogEntries` filters the client-side engine and game log with a regular expression. Verse `Print` output and runtime errors are on the server side, so they are not in it. Nothing can be taken while the session is Disconnected.
 - In v43.00, MCP `StartSession` could start a play session and be used for in-game verification. The start continues even if it returns "Request timed out", and the game starts automatically in about 2 minutes. For steps and cautions, see "play session" in [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md). On v42-series builds, starting a session from MCP stalled unless in play mode and could not be used for in-game verification.
 
 ### 4. Hunting for an invisible collision
@@ -74,7 +74,7 @@ This device prints the position with one prefix from arrival to a few seconds la
 - After applying changes, confirm that the new code is running (with a new Print, for example) before running verification (the play session in [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)).
 
 ### 7. Runtime errors on a server of an unpublished private version cannot be read in your local editor
-- The editor log (`Verse Runtime Errors`) and `SessionToolset.GetVerseOutput` show only what belongs to the UEFN session. Prints and runtime errors from a private version (the version before publishing) cannot be seen from this editor.
+- The editor log (`Verse Runtime Errors`) and `SessionToolset.GetVerseOutput` show only what belongs to the UEFN session. Prints and runtime errors from a private version (the version before publishing) cannot be seen from this editor. Runtime errors can be seen in the **Verse Errors** tab under `Technical` in the Creator Portal ([05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)).
 - Isolate by "whether someone on the same server was normal (corrupted individual state, or Verse stopped globally)" and "which of published version, private version or UEFN session".
 - If the UI breaks individually, suspect a path where stale state remains in the management side of UI that keeps per-player state (adding two screens with input mode `All` to `player_ui` pushes out the earlier one).
 - Causes of Verse stopping globally can be checked mechanically with a script: (1) a `loop` with no `Sleep` / `Await` and no `break` / `return`, (2) a `loop` that spins only on escape paths, (3) a `loop` whose stopping step is in only one branch of an `if`, (4) self-recursion of a function, (5) a cycle where scene events "receive and send", (6) an immediate call from `Subscribe`.
@@ -106,3 +106,4 @@ This device prints the position with one prefix from arrival to a few seconds la
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
 - [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

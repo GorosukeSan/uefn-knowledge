@@ -141,7 +141,7 @@ score_hud_device := class(creative_device):
         if (Label := Labels[Player]):
             Label.SetText(ScoreText(Score))
 ```
-mapへの書き込みは失敗しうる式なので、`if`などの失敗コンテキストが要ります。本体ですることは無いので`{}`です。
+mapへの書き込みは失敗する可能性がある式なので、`if`などの失敗コンテキストが要ります。本体ですることは無いので`{}`です。
 
 この2つは1つの`if`にまとめません。まとめると、文字がまだ無い人は条件全体が失敗し、直前に書いた点まで巻き戻ります（[failure](../../verse-language/failure.md)）。画面が無くても点は残したいので、分けています。
 

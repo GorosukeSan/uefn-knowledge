@@ -24,7 +24,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# デバイスを初期状態に戻す（出した数の数えなど）。
+# Returns the device to its initial state (such as the spawn count).
 reset_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

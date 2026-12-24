@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 蘇生後に回復する体力の割合を設定する。
+# Sets the percentage of health restored after revival.
 setpercentagehealthafterrevive_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

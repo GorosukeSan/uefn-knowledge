@@ -34,7 +34,7 @@ isonteam_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsOnTeam[Agent]):
-            Print("このチームに所属")
+            Print("On this team")
         else:
-            Print("所属していない")
+            Print("Not on it")
 ```

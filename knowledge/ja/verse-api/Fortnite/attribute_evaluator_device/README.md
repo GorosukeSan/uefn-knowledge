@@ -22,10 +22,10 @@ attribute_evaluator_device<public> := class<concrete><final>(trigger_base_device
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PassEvent` | `PassEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` from `EvaluateAgent` passes the requirements specified by this device. Sends the `agent` originally passed to this device in `Evaluate |
-| `FailEvent` | `FailEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` from `EvaluateAgent` fails the requirements specified by this device. Sends the `agent` originally passed to this device in `EvaluateA |
+| `PassEvent` | `PassEvent<public>:listenable(agent) = external {}` | `EvaluateAgent` に渡した `agent` が、この device で指定した条件を満たしたときに通知する。もともと `EvaluateAgent` でこの device に渡した `agent` を渡す。 |
+| `FailEvent` | `FailEvent<public>:listenable(agent) = external {}` | `EvaluateAgent` に渡した `agent` が、この device で指定した条件を満たさなかったときに通知する。もともと `EvaluateAgent` でこの device に渡した `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [EvaluateAgent](EvaluateAgent.md) | Tests whether the specified agent satisfies the required conditions specified on the device (e.g. eliminations/score), a |
+| `EvaluateAgent` | `Agent` がデバイスに設定された条件（撃破数やスコアなど）を満たすか判定し、結果に応じて `PassEvent` か `FailEvent` を発火する。 |

@@ -22,7 +22,7 @@ Enable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にし、入力の待ち受けとイベント送信を行えるようにする。
+# Enables this device so that it can listen for inputs and send events.
 enable_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

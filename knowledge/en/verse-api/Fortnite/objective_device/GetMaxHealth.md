@@ -29,5 +29,5 @@ getmaxhealth_example := class(creative_device):
     Device:objective_device = objective_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("最大体力 {Device.GetMaxHealth()}")
+        Print("Max health {Device.GetMaxHealth()}")
 ```

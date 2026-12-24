@@ -163,13 +163,13 @@ scout_spire_device<public> := class<concrete><final>(creative_device_base, has_s
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, causing the Spire to become activated when players are within the `Activation Distance`. * Does nothi |
-| [Disable](Disable.md) | Disable the device which causes the Spire to become deactivated, stopping the behaviors and attacks, as well as preventi |
+| `Enable` | Enable the device, causing the Spire to become activated when players are within the `Activation Distance`. * Does nothing if the Spire is destroyed or already enabled. |
+| `Disable` | Disable the device which causes the Spire to become deactivated, stopping the behaviors and attacks, as well as preventing activation when players are within the `Activation Distance`. * Does nothing if the Spire is destroyed or already disabled. |
 | [IsEnabled](IsEnabled.md) | Succeeds if the Spire is enabled and fails if it is disabled. * While disabled, the Spire is inactive: it will not react |
-| [IsActivated](IsActivated.md) | If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated Spire will react to e |
-| [Spawn](Spawn.md) | Spawns the Spire, causing it to become visible and enabling collision *  Does nothing if the Spire is already spawned or |
-| [IsSpawned](IsSpawned.md) | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
-| [Destroy](Destroy.md) | Sets the Spire's health to zero, destroying it. *  Does nothing if the Spire has not spawned or is already destroyed. |
-| [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire's health has reached 0. Fails otherwise. |
-| [Reset](Reset.md) | Resets the Spire to its initial state. |
-| [Despawn](Despawn.md) | Hides the spire immediately without playing any vfx * Does nothing if the Spire is already destroyed or despawned. |
+| `IsActivated` | If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated Spire will react to enemies and take damage * Becomes activated from being enabled and players entering the `Activation Distance` |
+| `Spawn` | Spawns the Spire, causing it to become visible and enabling collision *  Does nothing if the Spire is already spawned or destroyed. |
+| `IsSpawned` | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
+| `Destroy` | Sets the Spire's health to zero, destroying it. *  Does nothing if the Spire has not spawned or is already destroyed. |
+| `IsDestroyed` | Succeeds if this Spire's health has reached 0. Fails otherwise. |
+| `Reset` | Resets the Spire to its initial state. |
+| `Despawn` | Hides the spire immediately without playing any vfx * Does nothing if the Spire is already destroyed or despawned. |

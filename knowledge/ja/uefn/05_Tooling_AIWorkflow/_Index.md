@@ -37,6 +37,7 @@ UEFN の MCP・Python によるエディタ自動化、ビルド・保存・リ�
 
 ## ビルド・保存・リビジョン管理
 - [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md) — Verse ビルド・保存・同期の安全手順
+- [ErrorLogIndex](ErrorLogIndex.md) — エラーログの見る場所と、ログの文から意味・原因・直し方を引く一覧
 - [RevisionControlLoreNotes](RevisionControlLoreNotes.md) — リビジョン管理（Lore）と AI 作業の注意点
 - [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md) — チェックインが止まる原因（他者のチェックアウト・World Partition 検証・未登録ファイル）
 - [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md) — 同期・マージで「Verse の component が全部消えた entity」が届く事故の検出と復旧

@@ -34,7 +34,7 @@ hasagentvoted_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.HasAgentVoted[Agent]):
-            Print("投票済み")
+            Print("Already voted")
         else:
-            Print("未投票")
+            Print("Not voted yet")
 ```

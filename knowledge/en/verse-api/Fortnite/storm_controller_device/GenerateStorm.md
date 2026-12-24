@@ -26,6 +26,6 @@ generatestorm_example := class(creative_device):
     Device:basic_storm_controller_device = basic_storm_controller_device{}
 
     OnBegin<override>()<suspends>:void =
-        # Generate Storm On Game Start を No にしておく。
+        # Set Generate Storm On Game Start to No beforehand.
         Device.GenerateStorm()
 ```

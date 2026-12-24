@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# DivingTerminalVelocity を設定する（公開フィールド DivingTerminalVelocity で読める）。
+# Sets DivingTerminalVelocity (readable through the public field DivingTerminalVelocity).
 setdivingterminalvelocity_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

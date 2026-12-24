@@ -49,7 +49,7 @@ guard_awareness_component<native><public> := class<final_super><epic_internal>(n
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetAlertLevel](GetAlertLevel.md) | Get the current alert level for a specific target. |
+| `GetAlertLevel` | Get the current alert level for a specific target. |
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

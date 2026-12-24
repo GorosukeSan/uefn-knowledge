@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# この移動を無効にする（IsEnabled が失敗するようになる）。
+# Disables this movement (IsEnabled will fail).
 disable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

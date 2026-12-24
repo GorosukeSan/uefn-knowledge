@@ -34,7 +34,7 @@ setlevelformatch_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.SetLevelForMatch[2]):
-            Print("マッチのレベルを 2 にした")
+            Print("Set the match level to 2")
         else:
-            Print("設定できない")
+            Print("Could not set it")
 ```

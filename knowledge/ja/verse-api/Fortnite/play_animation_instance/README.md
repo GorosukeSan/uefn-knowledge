@@ -35,18 +35,18 @@ play_animation_instance<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CompletedEvent` | `CompletedEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is completed. |
-| `InterruptedEvent` | `InterruptedEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is interrupted. |
-| `BlendedInEvent` | `BlendedInEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation has finished to blend out. |
-| `BlendingOutEvent` | `BlendingOutEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is beginning to blend out. |
+| `CompletedEvent` | `CompletedEvent<native><public>:listenable(tuple()) = external {}` | アニメーションが完了したときに発生するイベント。 |
+| `InterruptedEvent` | `InterruptedEvent<native><public>:listenable(tuple()) = external {}` | アニメーションが中断されたときに発生するイベント。 |
+| `BlendedInEvent` | `BlendedInEvent<native><public>:listenable(tuple()) = external {}` | アニメーションがブレンドアウトし終えたときに発生するイベント。 |
+| `BlendingOutEvent` | `BlendingOutEvent<native><public>:listenable(tuple()) = external {}` | アニメーションがブレンドアウトを始めたときに発生するイベント。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetState](GetState.md) | Returns the state of the animation playback. |
-| [Stop](Stop.md) | Stops the animation. |
-| [Await](Await.md) | Helper function that waits for the animation to complete or be interrupted. |
-| [IsPlaying](IsPlaying.md) | Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut. |
+| [GetState](GetState.md) | アニメーション再生の状態`play_animation_state`を返す。 |
+| [Stop](Stop.md) | アニメーションを停止する。 |
+| [Await](Await.md) | アニメーションが完了または中断されるまで待機し、`play_animation_result`を返す（`<suspends>`）。 |
+| [IsPlaying](IsPlaying.md) | 状態が再生中・ブレンドイン中・ブレンドアウト中のいずれかなら成功する（`<decides>`）。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

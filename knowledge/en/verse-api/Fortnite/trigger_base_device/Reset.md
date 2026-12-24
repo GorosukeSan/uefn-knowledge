@@ -1,6 +1,6 @@
 # trigger_base_device.Reset
 
-> Summary: Resets the number of times this device has been activated. This will set `GetTriggerCountRemaining` back to `0`
+> Summary: Starts counting the activations again, so a trigger that used up its limit can fire once more.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## Declaration
@@ -13,8 +13,7 @@
 - No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
 
 ## Behavior in the editor
-- v44.00: `SetMaxTriggerCount(2) → Trigger ×3 (count the activations) → Reset → remaining → back to 0` → `max0=0 remain0=0 | max2=2 remain=2 | after1=1 | after3=0 events=2 | afterReset=2 eventsAfterResetTrigger=3`
-<!-- CHK:BEGIN -->
+In v44.00, with a limit of 2, three triggers activated it twice and left `0` remaining. After `Reset()` the remaining count was 2 again and the next `Trigger()` activated it. The digest comment says it goes back to `0`, but here it was the same as the limit.
 
 ## Example
 ```verse
@@ -26,6 +25,6 @@ reset_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 作動した回数をリセットする。
+        # Start counting the activations again
         Device.Reset()
 ```

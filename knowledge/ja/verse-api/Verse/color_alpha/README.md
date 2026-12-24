@@ -27,8 +27,8 @@ color_alpha<native><public> := struct<concrete><computes><persistable><uht_compa
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Color` `@editable` | `Color<native><predicts><public>:color = external {}` | `Color` component of this `color_alpha`. |
-| `A` `@editable` | `A<native><predicts><public>:float = external {}` | Alpha component of this `color_alpha`. |
+| `Color` `@editable` | `Color<native><predicts><public>:color = external {}` | この `color_alpha` の `Color` 成分。 |
+| `A` `@editable` | `A<native><predicts><public>:float = external {}` | この `color_alpha` のアルファ成分。 |
 
 ## 実機での挙動
 - v44.00: `color_alpha{} の既定と MakeColorAlpha(1,0.5,0)（A 省略）` → `default=(Color=(R=0.000000,G=0.000000,B=0.000000),A=0.000000) made=(Color=(R=1.000000,G=0.500000,B=0.000000),A=1.000000)`

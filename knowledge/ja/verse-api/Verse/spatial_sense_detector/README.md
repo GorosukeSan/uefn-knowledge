@@ -28,13 +28,13 @@ spatial_sense_detector<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EmitterType` | `EmitterType<public>:castable_subtype(spatial_sense_emitter)` | The emitter type this detector pairs with. |
+| `EmitterType` | `EmitterType<public>:castable_subtype(spatial_sense_emitter)` | この detector と対になる emitter の型。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [RegisterDetector](RegisterDetector.md) | Enrolls this detector in the perception system so it can perceive emitters. Fails if the implementer is not a `component |
-| [OnSpatialChange](OnSpatialChange.md) | Fires on overlap changes between this detector and a paired emitter. |
+| [RegisterDetector](RegisterDetector.md) | detector を知覚システムに登録する。component でない、または登録済みなら失敗。cancelable を返す。 |
+| [OnSpatialChange](OnSpatialChange.md) | 対になる emitter との重なりが変わったときに呼ばれる（上書き用）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

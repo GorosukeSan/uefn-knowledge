@@ -29,7 +29,7 @@ fort_hud_controller<native><public> := interface<epic_internal>:
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [ShowElements](ShowElements.md) | Shows a set of HUD elements for every player. Note: This can be overridden by rules set by 'ForPlayer' functions since p |
+| `ShowElements` | Shows a set of HUD elements for every player. Note: This can be overridden by rules set by 'ForPlayer' functions since player specific rules are prioritized over general rules. |
 | [HideElements](HideElements.md) | Hides a set of HUD elements for every player. Note: This can be overridden by rules set by 'ForPlayer' functions since p |
 | [ResetElementVisibility](ResetElementVisibility.md) | Resets the visibility for a set of HUD elements for every player. Note: This will not clear player specific rules set by |
 | [ShowElementsForPlayer](ShowElementsForPlayer.md) | Shows a set of HUD elements for a single player. Note: This overrides general rules set by non-player functions for the |

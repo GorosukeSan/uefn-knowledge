@@ -54,7 +54,7 @@ setvalue_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.SetValue[Agent, 10]):
-            Print("値を 10 にした")
+            Print("Set the value to 10")
         else:
-            Print("値を設定できない")
+            Print("Could not set the value")
 ```

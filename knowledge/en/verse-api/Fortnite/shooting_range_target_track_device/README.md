@@ -89,12 +89,12 @@ shooting_range_target_track_device<public> := class<concrete><final>(creative_de
 | [HopDown](HopDown.md) | Moves an active (standing upright) target attached to the track down slightly, in an effort to make it harder to hit |
 | [PopUp](PopUp.md) | Causes the target attached to the track to transition from lying flat (inactive) to standing upright (active) |
 | [PopDown](PopDown.md) | Causes the target attached to the track to transition from standing upright (active) to lying flat (inactive) |
-| [EnableTrackMovement](EnableTrackMovement.md) | Enables movement on the track. This does not start the target moving, it only enables movement. |
-| [DisableTrackMovement](DisableTrackMovement.md) | Disables movement on the track. This prevents any movement from occurring, until track movement is enabled again. |
-| [ActivateTrack](ActivateTrack.md) | Activates the movement track. |
-| [DeactivateTrack](DeactivateTrack.md) | Deactivates the movement track. |
-| [MoveToEnd](MoveToEnd.md) | Starts the target moving toward the end of the track. |
-| [MoveToStart](MoveToStart.md) | Starts the target moving toward the start of the track. |
+| `EnableTrackMovement` | Enables movement on the track. This does not start the target moving, it only enables movement. |
+| `DisableTrackMovement` | Disables movement on the track. This prevents any movement from occurring, until track movement is enabled again. |
+| `ActivateTrack` | Activates the movement track. |
+| `DeactivateTrack` | Deactivates the movement track. |
+| `MoveToEnd` | Starts the target moving toward the end of the track. |
+| `MoveToStart` | Starts the target moving toward the start of the track. |
 
 ## Behavior in the editor
 - v44.00: `PopUp → number of PopUpEvent / PopDownEvent` → `popUp→ popUp=0 popDown=0`

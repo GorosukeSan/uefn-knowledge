@@ -27,7 +27,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 金庫を最初の状態に戻す。手順は止まり、弱点の番号は無しになるが、デバイスは有効のまま。
+# Returns the vault to its initial state. The sequence stops and there is no weak point index, but the device stays enabled.
 reset_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

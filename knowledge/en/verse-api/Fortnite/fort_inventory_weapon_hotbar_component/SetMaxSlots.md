@@ -36,7 +36,7 @@ using { /Fortnite.com/Itemization }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 武器ホットバーのスロット総数を設定する。
+# Sets the total number of weapon hotbar slots.
 setmaxslots_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

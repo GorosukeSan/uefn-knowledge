@@ -16,8 +16,8 @@ add_item_result<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AddedItems` | `AddedItems<native><public>:[]entity` | Items that were newly added to this inventory as a result of the transaction. |
-| `ModifiedItems` | `ModifiedItems<native><public>:[]tuple(entity, int)` | Items whose stack size changed as a result of the transaction, and the previous stack size value. |
+| `AddedItems` | `AddedItems<native><public>:[]entity` | このトランザクションの結果、この inventory に新しく追加されたアイテム。 |
+| `ModifiedItems` | `ModifiedItems<native><public>:[]tuple(entity, int)` | このトランザクションの結果スタック数が変わったアイテムと、変わる前のスタック数。 |
 
 ## 注意点
 - `<epic_internal>` のためユーザーコードからは直接使えない。

@@ -25,7 +25,7 @@ Split<native_callable><public>(Amount:int)<transacts><decides>:entity
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 2 個取り出して、取り出せたら元と同じ親に追加する
+# Take out 2 and, if successful, add them to the same parent as the original
 TakeTwo(S:stackable_component):void =
     if (Taken := S.Split[2], Parent := S.Entity.GetParent[]):
         Parent.AddEntities(array{Taken})

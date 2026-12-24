@@ -54,18 +54,18 @@ chair_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SeatedEvent` | `SeatedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` sits on the Chair. Sends the sitting `agent`. |
-| `ExitedEvent` | `ExitedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` stops sitting on the Chair. Sends the standing `Agent`. |
+| `SeatedEvent` | `SeatedEvent<public>:listenable(agent) = external {}` | `agent` が Chair に座ったときに通知する。座った `agent` を渡す。 |
+| `ExitedEvent` | `ExitedEvent<public>:listenable(agent) = external {}` | `agent` が Chair に座るのをやめたときに通知する。立ち上がった `Agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables the Chair. An enabled Chair can be interacted with and occupied by any `agent` that meets the requirements. |
-| [Disable](Disable.md) | Disables the Chair. A disabled Chair cannot be interacted with and any `agent` currently occupying the Chair will be eje |
-| [EnableExit](EnableExit.md) | Allows any seated `agent` to leave the chair manually. |
-| [DisableExit](DisableExit.md) | Prevents any seated `agent` from leaving the Chair manually. While Exit is disabled, call Eject to force them out. |
-| [Seat](Seat.md) | Makes `Agent` sit on this chair if they meet the requirements. |
-| [Eject](Eject.md) | Ejects any `agent` currently in the chair. |
-| [IsSeated](IsSeated.md) | Succeeds if `Agent` is currently in the chair . |
-| [IsOccupied](IsOccupied.md) | Succeeds if the chair is currently occupied. |
-| [GetSeatedAgent](GetSeatedAgent.md) | Returns the `agent` currently occupying the chair. |
+| `Enable` | チェアを有効にする。要件を満たす `agent` が操作して座れるようになる。 |
+| `Disable` | チェアを無効にする。無効なチェアは操作できず、座っている `agent` は排出される。 |
+| `EnableExit` | 座っている `agent` が手動でチェアから降りられるようにする。 |
+| `DisableExit` | 座っている `agent` が手動で降りられないようにする。無効の間は `Eject` で強制的に降ろす。 |
+| `Seat` | 要件を満たす場合に `Agent` をこのチェアに座らせる。 |
+| `Eject` | チェアに座っている `agent` を排出する。`Agent` を指定するオーバーロードもある。 |
+| `IsSeated` | `Agent` がチェアに座っていれば成功する（`<decides>`）。 |
+| `IsOccupied` | チェアに誰かが座っていれば成功する（`<decides>`）。 |
+| `GetSeatedAgent` | チェアに座っている `agent` を `?agent` で返す。 |

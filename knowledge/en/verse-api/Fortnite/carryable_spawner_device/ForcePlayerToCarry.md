@@ -22,7 +22,7 @@ ForcePlayerToCarry<public>(Player:player):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 指定した `player` にキャリアブルを持たせ、手元へテレポートする。
+# Makes the given `player` carry the carryable and teleports it into their hands.
 forceplayertocarry_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

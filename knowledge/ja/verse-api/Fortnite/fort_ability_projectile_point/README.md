@@ -22,5 +22,5 @@ fort_ability_projectile_point<native><public> := class<concrete>(fort_ability_ti
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Projectile` `@editable` | `Projectile<native><public>:concrete_subtype(projectile_template) = external {}` | Which projectile to spawn (class handle; defaults to the base template). |
-| `SpawnOffset` `@editable` | `SpawnOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | Local offset from the spawn socket. Use to nudge the muzzle position/rotation. |
+| `Projectile` `@editable` | `Projectile<native><public>:concrete_subtype(projectile_template) = external {}` | 生成する projectile（class のハンドル。既定は基本テンプレート）。 |
+| `SpawnOffset` `@editable` | `SpawnOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 生成する socket からのローカルオフセット。銃口の位置や回転を微調整するのに使う。 |

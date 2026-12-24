@@ -12,7 +12,7 @@ creative_object_interface<native><public> := interface<epic_internal>(positional
 | Function | Description (digest) |
 | --- | --- |
 | [GetTags](GetTags.md) (extension) | Returns a queryable `tag_view` which can be used to query the tags on `CreativeObject`. |
-| [GetPlayspace](GetPlayspace.md) (extension) | Returns the `fort_playspace` that `CreativeObject` belongs to. |
+| `GetPlayspace` (extension) | Returns the `fort_playspace` that `CreativeObject` belongs to. |
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

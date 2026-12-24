@@ -1,7 +1,38 @@
 # transform_component
 
-> 要約: entity の位置を持つ component（Global / Local / Origin）。
+> 要約: `entity`の位置・向き・大きさを持つ部品です。普段は直接触らず、[Entity.SetGlobalTransform](../entity/SetGlobalTransform.md)や`SetLocalTransform`から読み書きします。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+自分で名前を出すのは、コードで`entity`を作るときです。`entity{}`は、作った時点ではこの部品を持っていません（v44.00）。最初から場所を決めておきたいなら、ほかの部品と一緒に渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# 置いた場所の少し上に、明かりを 1 つ作る
+overhead_light_component<public> := class<final_super>(component):
+    @editable
+    HeightCentimeters:float = 250.0
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        Lamp := entity{}
+        Offset := transform{Translation := vector3{Up := HeightCentimeters}}
+        Lamp.AddComponents(array{
+            transform_component{Entity := Lamp, LocalTransform := Offset},
+            sphere_light_component{Entity := Lamp}})
+        Entity.AddEntities(array{Lamp})
+```
+
+渡すのは`LocalTransform`です。`GlobalTransform`を書いても、`LocalTransform`から計算し直した値で上書きされます。
+
+## 動きと注意点
+`LocalTransform`は、親から見た位置です。`Origin`を設定している間は、親の代わりにその相手から見た位置になります（[SetOrigin](../entity/SetOrigin.md)）。親を動かすと子の`GlobalTransform`は変わりますが、`LocalTransform`は変わりません。
+
+[keyframed_movement_component](../keyframed_movement_component/README.md)で動かしている`entity`には書き込まないようにします。同じ位置を2つの処理が書くことになります。
 
 ## 宣言
 ```verse
@@ -18,24 +49,8 @@ transform_component<native><public> := class<final><final_super>(component):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `GlobalTransform` | `var GlobalTransform<public>:(/Verse.org/SpatialMath:)transform = external {}` | Current transform of the entity, globally referenced. Any value set at construction will be overrridden with the calculation from the Local Transform |
-| `LocalTransform` | `var LocalTransform<public>:(/Verse.org/SpatialMath:)transform = external {}` | LocalTransform to its parent/origin |
-| `Origin` | `var Origin<public>:?origin = external {}` | alternate origin than the default parent entity |
-
-## 実機での挙動
-- v44.00: `entity{} と、SetLocalTransform した子 entity の transform_component` → `fresh=none child=global=(L=0.000000,U=10.000000,F=100.000000) local=(L=0.000000,U=10.000000,F=0.000000)`
-
-## 仕様
-- `LocalTransform` は親（または `Origin`）に対する transform（digest）。UEFN 実機の記録: 親から `SetLocalTransform` した子の `global` は `(L=0, U=10, F=100)`、`local` は `(L=0, U=10, F=0)`。
-- UEFN 実機の記録: `entity{}`（シーンに入れていないもの）は `transform_component` を持たない（`fresh=none`）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-Lift(T:transform_component)<transacts>:void =
-    set T.LocalTransform.Translation.Up = 100.0
-```
+| フィールド | 説明 |
+| --- | --- |
+| `GlobalTransform` | ワールドの中での位置・向き・大きさ |
+| `LocalTransform` | 親か`Origin`から見た位置・向き・大きさ |
+| `Origin` | 親の代わりに基準にする相手 |

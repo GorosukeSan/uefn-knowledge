@@ -28,7 +28,7 @@ getheldprop_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         if (Telekinesis := Entity.GetComponent[telekineticon_component]):
             if (Prop := Telekinesis.GetHeldProp[]):
-                Print("プロップを掴んでいる")
+                Print("Holding a prop")
             else:
-                Print("何も掴んでいない")
+                Print("Not holding anything")
 ```

@@ -22,7 +22,7 @@ Enable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にする。デバイスの条件を満たすプレイヤーからの入力を受け付ける。
+# Enables this device. It takes input from players who meet its requirements.
 enable_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}

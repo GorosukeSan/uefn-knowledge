@@ -27,7 +27,7 @@ skeletal_animation<native><public> := class<castable><epic_internal>(modifier(sk
 ```verse
 using { /Verse.org/SceneGraph }
 
-# 再生してイーズアウトの用意をする
+# Play and prepare the ease-out
 Start(E:entity, A:skeletal_animation):void =
     if (R := E.PlaySkeletalAnimation[A]):
         R.Easeable.EaseOut()

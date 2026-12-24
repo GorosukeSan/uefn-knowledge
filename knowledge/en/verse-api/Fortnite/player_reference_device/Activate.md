@@ -28,6 +28,6 @@ activate_example := class(creative_device):
     Device:player_reference_device = player_reference_device{}
 
     OnBegin<override>()<suspends>:void =
-        # ラウンドまたはゲームを終了する。
+        # Ends the round or the game.
         Device.Activate()
 ```

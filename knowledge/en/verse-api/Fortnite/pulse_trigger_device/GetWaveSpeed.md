@@ -27,5 +27,5 @@ getwavespeed_example := class(creative_device):
     Device:pulse_trigger_device = pulse_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("波の速度 {Device.GetWaveSpeed()} m/s")
+        Print("Wave speed {Device.GetWaveSpeed()} m/s")
 ```

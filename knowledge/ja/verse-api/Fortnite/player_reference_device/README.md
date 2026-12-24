@@ -55,20 +55,20 @@ player_reference_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | Signaled when this device is activated. Sends the `agent` stored in the device. |
-| `TrackedStatChangedEvent` | `TrackedStatChangedEvent<public>:listenable(agent) = external {}` | Signaled when a stat tracked by this device is updated. Sends the `agent` stored in the device. |
-| `AgentUpdatedEvent` | `AgentUpdatedEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this device is updated. Sends the new `agent` stored in the device. |
-| `AgentUpdateFailsEvent` | `AgentUpdateFailsEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this fails to be updated. Sends the `agent` that attempted to be stored in this device. |
-| `AgentReplacedEvent` | `AgentReplacedEvent<public>:listenable(agent) = external {}` | Signaled when the `agent` tracked by this device is replaced. Sends the new `agent` stored in the device. |
+| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | この device が作動したときに通知する。device に保持している `agent` を送る。 |
+| `TrackedStatChangedEvent` | `TrackedStatChangedEvent<public>:listenable(agent) = external {}` | この device が追跡している統計が更新されたときに通知する。device に保持している `agent` を送る。 |
+| `AgentUpdatedEvent` | `AgentUpdatedEvent<public>:listenable(agent) = external {}` | この device が追跡している `agent` が更新されたときに通知する。device に保持された新しい `agent` を送る。 |
+| `AgentUpdateFailsEvent` | `AgentUpdateFailsEvent<public>:listenable(agent) = external {}` | この device が追跡する `agent` の更新に失敗したときに通知する。device に保持しようとした `agent` を送る。 |
+| `AgentReplacedEvent` | `AgentReplacedEvent<public>:listenable(agent) = external {}` | この device が追跡している `agent` が置き換えられたときに通知する。device に保持された新しい `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Activate](Activate.md) | Ends the round/game. |
-| [Register](Register.md) | Registers `Agent` as the `agent` being tracked by this device. |
-| [Clear](Clear.md) | Clears the state of this device. |
-| [IsReferenced](IsReferenced.md) | Is true when `Agent` is the player being referenced by the device. |
-| [GetAgent](GetAgent.md) | Returns the `agent` currently referenced by the device. |
-| [GetStatValue](GetStatValue.md) | Returns the stat value that this device is currently tracking |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Activate](Activate.md) | ラウンドまたはゲームを終了する。 |
+| [Register](Register.md) | `Agent`をこのデバイスが追跡する`agent`として登録する。 |
+| [Clear](Clear.md) | このデバイスの状態を消去する。 |
+| [IsReferenced](IsReferenced.md) | `Agent`がデバイスの参照しているプレイヤーなら成功する（`<decides>`）。 |
+| [GetAgent](GetAgent.md) | デバイスが現在参照している`agent`を`?agent`で返す。 |
+| [GetStatValue](GetStatValue.md) | デバイスが現在追跡しているスタット値を`int`で返す。 |

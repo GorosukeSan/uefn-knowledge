@@ -83,7 +83,7 @@ The following is what the digest declarations and the v44.00 release notes descr
 
 ### 7. Do not Add the same Mapping repeatedly in a loop. Once per character
 - Avoid a periodic loop that redoes a `race` waiting for a press at a fixed interval and calls `AddInputMapping(RangedWeaponMapping)` on every cycle. In a v43.10 session, the input that opens the menu (WeaponSecondary) was contained in the same Mapping, and after the state changed (for example after getting off a vehicle) the menu would not open. **The assumption "Add does not increase however many times you call it (idempotent)" is wrong.** The corrupted state did not recover for the rest of that session.
-- Form: Add only once to the same `fort_character`, and Add again when the character changes (after respawn). Do not Add before the character appears. Keep the record in a session-lifetime owner (a module-level `weak_map(player, …)` becomes save data; [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)), and delete the rows of players who left.
+- Form: Add only once to the same `fort_character`, and Add again only when a different `fort_character` comes back. Do not Add before the character appears. In v44.10 the `fort_character` stays the same after a respawn ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)), so calling `Ensure` on respawn does not Add again; it only attaches the Mapping for players who did not have it yet. An added Mapping survives a respawn: in v44.10, `TraversalMapping` stayed added, or stayed removed, after the player came back. Keep the record in a session-lifetime owner (a module-level `weak_map(player, …)` becomes save data; [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)), and delete the rows of players who left.
 
 ```verse
 using { /Fortnite.com/Characters }
@@ -91,7 +91,7 @@ using { /Verse.org/Assets }
 using { /Verse.org/Input }
 using { /Verse.org/Simulation }
 
-# Do not call it from a periodic loop. Callers: a handler for the character appearing (respawn) and similar triggers,
+# Do not call it from a periodic loop. Callers: a handler for joining, respawning and similar triggers (does nothing for the same fort_character),
 # and Forget from a handler for a player leaving.
 mapping_once := class:
     var AddedChar<private>:[player]fort_character = map{}

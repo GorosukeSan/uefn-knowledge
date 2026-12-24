@@ -22,7 +22,7 @@ StartSequence<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 金庫を開ける手順を始める（止めていれば再開する）。
+# Starts the sequence that opens the vault (resumes it if paused).
 startsequence_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

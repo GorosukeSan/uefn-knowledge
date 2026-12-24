@@ -26,7 +26,7 @@ Split<override>(Amount:int)<transacts><decides>:entity = external {}
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 全量なら自分が返る、そうでなければ新しい entity が返る
+# Returns itself for the full amount, otherwise a new entity
 IsWhole(S:stackable_component, Amount:int)<transacts><decides>:void =
     Taken := S.Split[Amount]
     Taken = S.Entity

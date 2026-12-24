@@ -26,7 +26,7 @@ SetMaxHealth<override>(MaxHealth:float)<transacts>:void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 最大体力を設定する。現在体力は、最大に対する割合を保って変わる。
+# Sets the maximum health. Current health changes while keeping its ratio to the maximum.
 setmaxhealth_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

@@ -60,14 +60,14 @@ camera_director_component<native><public> := class<final_super>(camera_component
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PreCameraModifiers` `@editable` | `PreCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Modifier stack containing modifiers that should run on the Pre-Camera layer before any camera_components are evaluated. Useful for setting default values that y |
-| `PostCameraModifiers` `@editable` | `PostCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Modifier stack containing modifiers that should run after the Pre-Camera and Main layers (the active camera_component) have been evaluated. In the case where we |
-| `PresentationCameraModifiers` `@editable` | `PresentationCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Modifier stack containing modifiers that should run after the Pre-Camera, Main and Post-Camera layers. The Presentation layer is intended to be used for purely |
+| `PreCameraModifiers` `@editable` | `PreCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | どの camera_component を評価するよりも前に、Pre-Camera レイヤーで実行する modifier のスタック。カメラシステム全体で共有したいデフォルト値の設定に向く。 |
+| `PostCameraModifiers` `@editable` | `PostCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Pre-Camera レイヤーと Main レイヤー（アクティブな camera_component）を評価した後に実行する modifier のスタック。カメラ間をブレンドしている場合、Post Camera の modifier は、ブレンド中の全カメラを評価した後のブレンド結果に対して実行される。Post Camera レイヤーは、衝突判定や武器の反動など、ブレンド中に何度も実行したくない modifier に向く。 |
+| `PresentationCameraModifiers` `@editable` | `PresentationCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Pre-Camera、Main、Post-Camera の各レイヤーの後に実行する modifier のスタック。Presentation レイヤーは、カメラシェイクのような見た目だけの演出に使うことを想定している。将来的には、PostCameraModifiers レイヤーでカメラシステムの「ゲームプレイ」上の状態（照準やキャラクターの移動などに使う）を定義できるようにする意図がある。プレイヤーの照準や移動方向に影響させたくない見た目だけの演出は、Presentation レイヤーに置ける。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [AddCamera](AddCamera.md) | Add a camera to the director. The camera with the highest priority will be chosen to be the active camera. Fails if: * ` |
+| [AddCamera](AddCamera.md) | director にカメラを優先度付きで加え、外すための cancelable を返す。entity に付いていない・シーンにない・自分を入れ子にする場合は失敗。 |
 
 ## 挙動のまとめ
 - プレイヤーのディレクターは player（agent）の entity に 1 つだけ付いている（`P.FindDescendantComponents(camera_director_component)` が 1 件、その `Entity` は player 自身）（v44.00）。

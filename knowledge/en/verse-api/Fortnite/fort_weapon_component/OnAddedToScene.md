@@ -21,7 +21,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# シーンに追加されたときに呼ばれるオーバーライド。
+# Override called when added to the scene.
 onaddedtoscene_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

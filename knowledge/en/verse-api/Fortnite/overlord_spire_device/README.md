@@ -332,17 +332,17 @@ overlord_spire_device<public> := class<concrete><final>(creative_device_base, ha
 | --- | --- |
 | [Enable](Enable.md) | Enable the device, causing the Spire to become activated when players are within the `Activation Distance`. * Does nothi |
 | [Disable](Disable.md) | Disable the device which causes the Spire to become deactivated, stopping the behaviors and attacks, as well as preventi |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled. Fails if the Spire is disabled. While disabled, the Spire is deactivated and will not |
+| `IsEnabled` | Succeeds if the device is enabled. Fails if the Spire is disabled. While disabled, the Spire is deactivated and will not react to approaching players, nor take damage. |
 | [IsActivated](IsActivated.md) | If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated will react to enemies |
 | [Spawn](Spawn.md) | Spawns the Spire, causing it to become visible and enabling collision *  Does nothing if the Spire is already spawned or |
-| [IsSpawned](IsSpawned.md) | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
+| `IsSpawned` | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
 | [Destroy](Destroy.md) | Sets the Spire's health to zero, destroying it. *  Does nothing if the Spire has not spawned or is already destroyed. |
 | [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire's health has reached 0. Fails otherwise |
 | [Reset](Reset.md) | Resets the Spire to its initial state. |
 | [SetTarget](SetTarget.md) | Sets the main target of the Spire, causing the Spire to focus attacks on the 'TargetAgent' while they are within the `Ac |
 | [ClearTarget](ClearTarget.md) | Removes the target set from `SetTarget` and allows the Spire to return to its normal targeting pattern |
-| [ShowClouds](ShowClouds.md) | Fades in the preview clouds above where the Spire spawns. |
-| [HideClouds](HideClouds.md) | Fades out the preview clouds above where the Spire spawns. |
+| `ShowClouds` | Fades in the preview clouds above where the Spire spawns. |
+| `HideClouds` | Fades out the preview clouds above where the Spire spawns. |
 
 ## Behavior in the editor
 - v44.00: `State after turning attacks off (spawned, active, destroyed, enabled, health)` → `spawned=0 activated=0 destroyed=0 enabled=1 health=3000.000000/3000.000000`

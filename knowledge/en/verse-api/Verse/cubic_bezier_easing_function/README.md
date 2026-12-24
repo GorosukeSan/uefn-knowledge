@@ -39,7 +39,7 @@ cubic_bezier_easing_function<native><public> := class<concrete><computes><epic_i
 ```verse
 using { /Verse.org/SceneGraph/KeyframedMovement }
 
-# 制御点を読んで、派生かどうかを調べる
+# Read the control points and check whether it is derived
 Describe(E:cubic_bezier_easing_function):float =
     if (ease_in_cubic_bezier_easing_function[E]):
         E.X0

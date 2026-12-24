@@ -29,7 +29,7 @@ using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
 Show(Player:player, Widget:widget):void =
-    # プレイヤーの画面にウィジェットを足す
+    # Add a widget to the player's screen
     if (PlayerUI := GetPlayerUI[Player]):
         PlayerUI.AddWidget(Widget)
 ```

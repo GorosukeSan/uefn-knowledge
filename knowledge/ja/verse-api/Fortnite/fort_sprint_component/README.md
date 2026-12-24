@@ -1,6 +1,6 @@
 # fort_sprint_component
 
-> 要約: Component encapsulating sprint settings to drive Fortnite sprinting movement
+> 要約: Fortniteのスプリント移動を動かすための、スプリントの設定をまとめたcomponent。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
@@ -54,11 +54,11 @@ fort_sprint_component<native><public> := class<final_super><epic_internal>(compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SprintSpeed` `@editable` | `var<private> SprintSpeed<native><public>:float = external {}` | Ground speed while sprinting, in cm/s. |
-| `SprintAcceleration` `@editable` | `var<private> SprintAcceleration<native><public>:float = external {}` | Sets the maximum acceleration, which is the rate of change of velocity. |
-| `SprintEnergyCost` `@editable` | `var<private> SprintEnergyCost<native><public>:float = external {}` | Energy consumption per second, when actively Sprinting. |
-| `SprintJumpEnergyCost` `@editable` | `var<private> SprintJumpEnergyCost<native><public>:float = external {}` | Energy consumed each time the character jumps while sprinting. |
-| `ShoulderBash` `@editable` | `var<private> ShoulderBash<native><public>:logic = external {}` | Determines if a character can shoulder bash through closed doors while sprinting. |
+| `SprintSpeed` `@editable` | `var<private> SprintSpeed<native><public>:float = external {}` | スプリント中の地上での速さ（cm/s）。 |
+| `SprintAcceleration` `@editable` | `var<private> SprintAcceleration<native><public>:float = external {}` | 最大加速度（速度の変化の割合）を設定する。 |
+| `SprintEnergyCost` `@editable` | `var<private> SprintEnergyCost<native><public>:float = external {}` | Sprint中に毎秒消費するエネルギー。 |
+| `SprintJumpEnergyCost` `@editable` | `var<private> SprintJumpEnergyCost<native><public>:float = external {}` | スプリント中にジャンプするたびに消費するエネルギー。 |
+| `ShoulderBash` `@editable` | `var<private> ShoulderBash<native><public>:logic = external {}` | スプリント中に、閉じたドアをショルダーバッシュで突き抜けられるかどうかを決める。 |
 | `EnterSprintEvent` | `EnterSprintEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitSprintEvent` | `ExitSprintEvent<native><public>:listenable(entity) = external {}` |  |
 

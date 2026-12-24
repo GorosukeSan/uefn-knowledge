@@ -28,7 +28,7 @@ using { /Verse.org/Simulation }
 
 using { /Verse.org/Simulation }
 
-# 「ロック中」の entity は合流させない component
+# Component that keeps "locked" entities from merging
 lock_rules := class<final_super>(component, has_merge_rules):
     var Locked:logic = true
     AllowMergeInto<override>(TargetEntity:entity)<decides><reads>:void =

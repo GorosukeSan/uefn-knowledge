@@ -40,9 +40,9 @@ fort_jump_component<native><public> := class<final_super><epic_internal>(compone
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `JumpVelocity` `@editable` | `var<private> JumpVelocity<native><public>:float = external {}` | Initial vertical velocity applied when the pawn jumps, in cm/s. |
-| `JumpChainInterval` `@editable` | `var<private> JumpChainInterval<native><public>:float = external {}` | The max time between jumps, sequencing through values in the JumpChainVelocityScalars. |
-| `JumpChainVelocityScalars` `@editable` | `var<private> JumpChainVelocityScalars<native><public>:[]float = external {}` | Penalty applied to the `JumpVelocity` when jumping in quick succession. Index 0 is the first jump. |
+| `JumpVelocity` `@editable` | `var<private> JumpVelocity<native><public>:float = external {}` | pawnがジャンプしたときに与える垂直方向の初速（cm/s）。 |
+| `JumpChainInterval` `@editable` | `var<private> JumpChainInterval<native><public>:float = external {}` | ジャンプとジャンプの間の最大時間。この間に続けて跳ぶと、JumpChainVelocityScalarsの値を順にたどる。 |
+| `JumpChainVelocityScalars` `@editable` | `var<private> JumpChainVelocityScalars<native><public>:[]float = external {}` | 短い間隔で続けてジャンプしたときに`JumpVelocity`にかけるペナルティ。インデックス0が最初のジャンプ。 |
 | `JumpEvent` | `JumpEvent<native><public>:listenable(entity) = external {}` |  |
 
 ## 関数

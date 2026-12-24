@@ -22,8 +22,8 @@ loot_context<public> := class:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Instigator` | `Instigator<public>:?entity = external {}` | The entity that loot is being selected for. |
-| `Owner` | `Owner<public>:?lootable_component = external {}` | The `lootable_component` that initiated this call to `SelectLoot`. |
+| `Instigator` | `Instigator<public>:?entity = external {}` | loot の抽選対象となる entity。 |
+| `Owner` | `Owner<public>:?lootable_component = external {}` | この `SelectLoot` の呼び出しを開始した `lootable_component`。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

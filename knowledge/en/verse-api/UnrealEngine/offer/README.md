@@ -41,3 +41,6 @@ offer<native><public> := class<abstract><castable><internal>(has_icon, has_descr
 ## Notes
 - Cannot be created directly from user code because of `<internal>`. It can be written as the type of a parameter or variable.
 - To read the amount in `Price`, cast it with `price_vbucks[Item.Price]` and pass it to [GetPriceVBucks](../Marketplace/GetPriceVBucks.md) (v44.10).
+
+## Related
+- [price_vbucks](../price_vbucks/README.md)

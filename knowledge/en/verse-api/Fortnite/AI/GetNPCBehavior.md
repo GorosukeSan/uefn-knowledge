@@ -25,7 +25,7 @@ using { /Fortnite.com/AI }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# agent から npc_behavior を取る。NPC でなければ失敗する。
+# Gets the npc_behavior from an agent. Fails if the agent is not an NPC.
 getnpcbehavior_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
@@ -33,7 +33,7 @@ getnpcbehavior_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Guard := Spawner.SpawnedEvent.Await()
         if (Behavior := Guard.GetNPCBehavior[]):
-            Print("NPC の振る舞いが取れた")
+            Print("Got the NPC behavior")
         else:
-            Print("NPC ではない")
+            Print("Not an NPC")
 ```

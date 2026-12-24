@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_vehicle`のすべての`fort_vehicle_seat`を配列で返す。
+# Returns all `fort_vehicle_seat`s of the `fort_vehicle` as an array.
 getseats_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -37,5 +37,5 @@ getseats_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Value := Vehicle.GetSeats()
-            Print("GetSeats を取得した")
+            Print("Got GetSeats")
 ```

@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_vehicle`が水上・水中にあれば成功する（`<decides>`）。
+# Succeeds if the `fort_vehicle` is on or in water (`<decides>`).
 isinwater_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -38,7 +38,7 @@ isinwater_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.IsInWater[]):
-                Print("IsInWater が成功した")
+                Print("IsInWater succeeded")
             else:
-                Print("IsInWater が失敗した")
+                Print("IsInWater failed")
 ```

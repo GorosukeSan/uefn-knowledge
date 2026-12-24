@@ -33,9 +33,9 @@ spawnat_example := class(creative_device):
     Device:wildlife_spawner_device = wildlife_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 指定した位置に出す。実際の位置は少しずれることがある。
+        # Spawns at the given position. The actual position may be slightly off.
         Position := vector3{Left := 0.0, Up := 0.0, Forward := 300.0}
         Spawned := Device.SpawnAt(Position)
         if (Animal := Spawned?):
-            Print("指定位置に出した")
+            Print("Spawned at the given position")
 ```

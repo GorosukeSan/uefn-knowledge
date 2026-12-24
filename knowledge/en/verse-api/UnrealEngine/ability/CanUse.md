@@ -29,9 +29,9 @@ using { /Verse.org/Simulation }
 dash_context := class(ability_context){}
 dash_effect := class(ability_effect){}
 
-CanDash(Dash:ability(dash_context, dash_effect), User:entity, Context:dash_context)<reads>:logic =
-    # 使える状態か事前に確かめる
-    if (Dash.CanUse[User, Context]):
+CanDash(Dash:ability(dash_context, dash_effect), Owner:entity, Context:dash_context)<reads>:logic =
+    # Check beforehand whether it can be used
+    if (Dash.CanUse[Owner, Context]):
         true
     else:
         false

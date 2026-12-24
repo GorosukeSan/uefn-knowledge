@@ -22,7 +22,7 @@ using { /Fortnite.com/Vehicles }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ブースト中に1秒あたり消費する燃料の量を設定する。
+# Sets the amount of fuel consumed per second while boosting.
 setfuelusageboosting_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

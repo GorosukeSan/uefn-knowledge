@@ -21,7 +21,7 @@ SetGuardsNotHireable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ガードを雇えないようにする。
+# Makes guards not hireable.
 setguardsnothireable_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

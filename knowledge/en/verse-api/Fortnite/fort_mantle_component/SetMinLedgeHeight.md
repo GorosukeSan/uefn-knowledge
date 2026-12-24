@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# MinLedgeHeight を設定する（公開フィールド MinLedgeHeight で読める）。
+# Sets MinLedgeHeight (readable through the public field MinLedgeHeight).
 setminledgeheight_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

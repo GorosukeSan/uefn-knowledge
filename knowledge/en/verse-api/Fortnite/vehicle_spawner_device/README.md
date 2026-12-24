@@ -63,11 +63,11 @@ vehicle_spawner_device<public> := class<abstract><epic_internal>(creative_device
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [AssignDriver](AssignDriver.md) | Sets `agent` as the vehicle's driver. |
-| [DestroyVehicle](DestroyVehicle.md) | Destroys the vehicle if it exists. |
-| [RespawnVehicle](RespawnVehicle.md) | Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `AssignDriver` | Sets `agent` as the vehicle's driver. |
+| `DestroyVehicle` | Destroys the vehicle if it exists. |
+| `RespawnVehicle` | Spawns a new vehicle. The previous vehicle will be destroyed before a new vehicle spawns. |
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

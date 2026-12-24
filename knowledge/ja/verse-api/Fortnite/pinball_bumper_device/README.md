@@ -24,11 +24,11 @@ pinball_bumper_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | Signaled when this device is activated by an `agent`. Sends the `agent` that activated this device. |
+| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | このdeviceが`agent`によって起動されたときに通知する。このdeviceを起動した`agent`を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Activate](Activate.md) | Activates this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Activate` | このデバイスを起動する。 |

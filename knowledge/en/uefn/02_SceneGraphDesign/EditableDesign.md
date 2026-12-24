@@ -38,7 +38,7 @@ route<public> := class<final>:
 - Typos are impossible and you choose from a dropdown in the editor. If several Routes have the same key, all of them are processed.
 
 ### 3. Use tag search together with device references
-`FindCreativeObjectsWithTag` is an extension function of `creative_device` , so call it inside a class that derives from `creative_device`. A component's `Entity` (an `entity`) does not have it.
+Inside a class that derives from `creative_device`, just write `FindCreativeObjectsWithTag(tag_type)`. In a component, call it on the entity: `Entity.FindCreativeObjectsWithTag(tag_type)`. From an `entity` that is not in the scene it finds nothing. The old form that takes a value, such as `spawner_tag{}`, is deprecated.
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
@@ -55,14 +55,14 @@ spawner_finder_device<public> := class(creative_device):
     FindNearestSpawner<public>(Position:vector3)<transacts>:?npc_spawner_device =
         var Best:?npc_spawner_device = false
         var BestDistance:float = SearchRadius
-        for (Obj : FindCreativeObjectsWithTag(spawner_tag{}), Candidate := npc_spawner_device[Obj]):
+        for (Obj : FindCreativeObjectsWithTag(spawner_tag), Candidate := npc_spawner_device[Obj]):
             Gap := Distance(Obj.GetTransform().Translation, Position)
             if (Gap <= BestDistance):
                 set Best = option{Candidate}
                 set BestDistance = Gap
         Best
 ```
-(type-checked, v44.00)
+(type-checked, v44.10)
 - Give devices referenced from Verse a common prefix in the outliner name (for example `<prefix>_<kind>_`) so it is clear they are "used from Verse".
 - The v43 release notes announce fixes for "putting a device in an option-typed @editable crashes", "editables are shared between instances of a prefab" and "pasting a device shares the reference".
 

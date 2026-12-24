@@ -22,8 +22,8 @@ sense_detection_event<public> := class(scene_event):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DetectedEntity` | `DetectedEntity<public>:entity_handle` | The entity this perception attributes to. |
-| `DetectionState` | `DetectionState<public>:sense_detection_state` | Whether this event begins, ends, or is a single instant detection. |
+| `DetectedEntity` | `DetectedEntity<public>:entity_handle` | この知覚の対象となる entity。 |
+| `DetectionState` | `DetectionState<public>:sense_detection_state` | このイベントが検知の開始か、終了か、一瞬の単発の検知かを示す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

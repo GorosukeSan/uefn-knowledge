@@ -28,5 +28,5 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 getminvalue_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Slider := slider_regular{DefaultMinValue := 0.0, DefaultMaxValue := 10.0, DefaultStepSize := 1.0}
-        Print("最小値 {Slider.GetMinValue()}")
+        Print("Min value {Slider.GetMinValue()}")
 ```

@@ -32,15 +32,15 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | The duration in seconds after a successful interaction, before the interacting agent can initiate a subsequent interaction. This is only used if the duration is |
-| `RemainingDuration` | `var<private> RemainingDuration<native><public>:[agent]float = external {}` | Deprecated. The cooldown remaining, in seconds, before a particular agent is able to initiate an interaction on this component. Use GetRemainingDurationForAgent |
-| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(agent) = external {}` | Event which fires when the per agent cooldown expires. Sends the agent which was previously affected by the cooldown. |
+| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | interaction が成功した後、その agent が次の interaction を始められるようになるまでの時間（秒）。0.0 より大きい場合にだけ使われる。この値を変えても、すでにクールダウン中の agent の残り時間には影響しない。同時に interaction できる人数が限られるとき、他の agent に interaction する時間を与える。 |
+| `RemainingDuration` | `var<private> RemainingDuration<native><public>:[agent]float = external {}` | 非推奨。特定の agent がこの component で interaction を始められるようになるまでの、クールダウンの残り秒数。代わりに GetRemainingDurationForAgent を使う。 |
+| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(agent) = external {}` | agent ごとのクールダウンが終わったときに通知する。クールダウンの対象だった agent を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetRemainingDurationForAgent](SetRemainingDurationForAgent.md) | Set the remaining per agent cooldown duration in seconds, for the agent supplied.When a cooldown starts on the component |
-| [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | Get the remaining per agent cooldown duration in seconds, for the agent supplied. Returns zero when that agent has no co |
+| [SetRemainingDurationForAgent](SetRemainingDurationForAgent.md) | その agent の個人クールダウンの残り秒を設定する。 |
+| [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | その agent の個人クールダウンの残り秒。 |
 
 ## 実機での挙動
 - v44.00: `interactable_cooldown_per_agent{} の既定値` → `default=(duration=0.000000)`

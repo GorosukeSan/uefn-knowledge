@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# FreeFallTerminalVelocity を設定する（公開フィールド FreeFallTerminalVelocity で読める）。
+# Sets FreeFallTerminalVelocity (readable through the public field FreeFallTerminalVelocity).
 setfreefallterminalvelocity_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

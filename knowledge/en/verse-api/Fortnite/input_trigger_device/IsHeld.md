@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `Agent`が現在その入力を押し続けていれば成功する（`<decides>`）。
+# Succeeds while `Agent` is holding the input (`<decides>`).
 isheld_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}
@@ -35,7 +35,7 @@ isheld_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Target.IsHeld[Agent]):
-            Print("IsHeld が成功した")
+            Print("IsHeld succeeded")
         else:
-            Print("IsHeld が失敗した")
+            Print("IsHeld failed")
 ```

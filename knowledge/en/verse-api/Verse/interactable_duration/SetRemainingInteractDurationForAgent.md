@@ -25,7 +25,7 @@ SetRemainingInteractDurationForAgent<final><native><public>(Agent:agent, Remaini
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 長押しの残りを短くする（インタラクト中の agent だけに効く）
+# Shorten the remaining hold (affects only the interacting agent)
 Hurry(D:interactable_duration, A:agent)<transacts>:void =
     D.SetRemainingInteractDurationForAgent(A, 0.2)
 ```

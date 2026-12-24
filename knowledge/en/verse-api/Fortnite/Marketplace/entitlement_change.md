@@ -38,5 +38,5 @@ entitlement_change_example := class(creative_device):
 
     OnChanged(Result:tuple(player, []entitlement_change(coin_entitlement))):void =
         for (Change : Result(1)):
-            Print("コインの権利が変化した")
+            Print("The coin entitlement changed")
 ```

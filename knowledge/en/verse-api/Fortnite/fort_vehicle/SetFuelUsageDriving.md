@@ -22,7 +22,7 @@ using { /Fortnite.com/Vehicles }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 運転中に1秒あたり消費する燃料の量を設定する。
+# Sets the amount of fuel consumed per second while driving.
 setfuelusagedriving_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

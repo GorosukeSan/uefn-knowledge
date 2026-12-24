@@ -24,7 +24,7 @@ using { /Fortnite.com/FortPlayerUtilities }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# agent が観戦者かどうかを調べる。
+# Checks whether the agent is a spectator.
 isspectator_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -34,7 +34,7 @@ isspectator_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Agent.IsSpectator[]):
-            Print("観戦者")
+            Print("Spectator")
         else:
-            Print("参加者")
+            Print("Participant")
 ```

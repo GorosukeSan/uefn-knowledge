@@ -25,9 +25,9 @@ hearing_data<public> := class<castable>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Loudness` | `Loudness<public>:float` | Loudness at the source, in decibels. |
-| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | Global position the sound came from, at observation time. |
-| `SoundTags` | `SoundTags<public>:[]tag = external {}` | Tags classifying this sound. |
+| `Loudness` | `Loudness<public>:float` | 音源での音の大きさ（デシベル）。 |
+| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 観測した時点の、音が出たグローバル位置。 |
+| `SoundTags` | `SoundTags<public>:[]tag = external {}` | この音を分類する tag。 |
 
 ## 仕様
 - 実機: `PassiveEmissionLoudness=50` の emitter の `GetPassiveHearingData` は `loudness=50`、`Position` は entity の位置と一致、`tags=0`。

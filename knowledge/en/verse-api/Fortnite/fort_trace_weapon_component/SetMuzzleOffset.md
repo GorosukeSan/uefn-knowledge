@@ -21,7 +21,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/SceneGraph }
 
-# 銃口の位置オフセットを`transform`で設定する。
+# Sets the muzzle position offset as a `transform`.
 setmuzzleoffset_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

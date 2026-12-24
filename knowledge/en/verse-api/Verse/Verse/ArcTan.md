@@ -35,5 +35,5 @@ ArcTan<native><public>(Y:float, X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-Angle(Y:float, X:float)<reads>:float = ArcTan(Y, X) * 180.0 / PiFloat   # 度
+Angle(Y:float, X:float)<reads>:float = ArcTan(Y, X) * 180.0 / PiFloat   # Degrees
 ```

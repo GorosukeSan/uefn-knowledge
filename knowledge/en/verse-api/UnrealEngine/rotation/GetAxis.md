@@ -27,7 +27,7 @@
 ## Notes
 - It cannot be used to test whether a rotation is the identity (even a nearly-identity rotation just returns +X). Look at the angle with `GetAngle`.
 - Depending on the sign of the quaternion (q and -q are the same rotation), the same rotation can be returned with the axis reversed and the angle 2π - θ (see `GetAngle`).
-- `/Verse.org/SpatialMath` version: [../../Verse/rotation/GetAxis.md](../../Verse/rotation/GetAxis.md) (the digest describes it as the axis for a right-handed angle, +Forward for a near-identity rotation).
+- `/Verse.org/SpatialMath` version: [../../Verse/rotation/GetAxis.md](../../Verse/rotation/README.md) (the digest describes it as the axis for a right-handed angle, +Forward for a near-identity rotation).
 
 ## Example
 ```verse

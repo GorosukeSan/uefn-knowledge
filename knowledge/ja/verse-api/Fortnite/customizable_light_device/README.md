@@ -35,11 +35,11 @@ customizable_light_device<public> := class<concrete><final>(creative_device_base
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the light to its initial state. |
-| [TurnOn](TurnOn.md) | Turns on the light. |
-| [TurnOff](TurnOff.md) | Turns off the light. |
-| [Toggle](Toggle.md) | Toggles between `TurnOn` and `TurnOff`. |
-| [DimLight](DimLight.md) | Dims the light by *Dimming Amount*. |
-| [UndimLight](UndimLight.md) | Brightens the light by *Dimming Amount*. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Reset` | ライトを初期状態に戻す。 |
+| `TurnOn` | ライトをつける。 |
+| `TurnOff` | ライトを消す。 |
+| `Toggle` | `TurnOn` と `TurnOff` を切り替える。 |
+| `DimLight` | *Dimming Amount* の分だけ光を暗くする。 |
+| `UndimLight` | *Dimming Amount* の分だけ光を明るくする。 |

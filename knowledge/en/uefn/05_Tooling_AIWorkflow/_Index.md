@@ -37,6 +37,7 @@ Editor automation with UEFN MCP and Python, safe build / save / revision-control
 
 ## Builds, saving and revision control
 - [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md) — Safe procedures for Verse build, save and sync
+- [ErrorLogIndex](ErrorLogIndex.md) — Where to see error logs, and an index by log message
 - [RevisionControlLoreNotes](RevisionControlLoreNotes.md) — Revision control (Lore) and cautions for AI work
 - [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md) — Why a check-in stops (someone else's checkout, World Partition validation, unregistered files)
 - [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md) — Detecting and recovering from entities that arrive with all Verse components gone after sync or merge

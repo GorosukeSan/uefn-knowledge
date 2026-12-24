@@ -33,7 +33,7 @@ removefromqueue_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人の待ち行列の全エントリを外す。インタラクション自体は終わらない。
+        # Removes all queue entries of whoever pressed it. The interaction itself does not end.
         Removed := Device.RemoveFromQueue(array{Agent}, true)
-        Print("{Removed} 件を待ち行列から外した")
+        Print("Removed {Removed} entries from the queue")
 ```

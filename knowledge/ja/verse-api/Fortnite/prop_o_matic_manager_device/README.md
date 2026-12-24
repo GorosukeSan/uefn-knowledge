@@ -51,19 +51,19 @@ prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_ba
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BeginEnteringDisguiseEvent` | `BeginEnteringDisguiseEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` begins entering a disguise. Sends the `agent` that began entering the disguise. |
-| `FinishEnteringDisguiseEvent` | `FinishEnteringDisguiseEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` finishes entering a disguise. Sends the `agent` that finished entering the disguise. |
-| `ExitingDisguiseEvent` | `ExitingDisguiseEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` exits a disguise. Sends the `agent` that exited the disguise. |
-| `PingPlayerPropEvent` | `PingPlayerPropEvent<public>:listenable(agent) = external {}` | Signaled when a player prop has been pinged. Sends the `agent` that was pinged. |
-| `PingAllPlayerPropsEvent` | `PingAllPlayerPropsEvent<public>:listenable(tuple()) = external {}` | Signaled when all player props have been pinged. |
+| `BeginEnteringDisguiseEvent` | `BeginEnteringDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装を始めたときに通知する。変装を始めた `agent` を送る。 |
+| `FinishEnteringDisguiseEvent` | `FinishEnteringDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装し終えたときに通知する。変装し終えた `agent` を送る。 |
+| `ExitingDisguiseEvent` | `ExitingDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装を解いたときに通知する。変装を解いた `agent` を送る。 |
+| `PingPlayerPropEvent` | `PingPlayerPropEvent<public>:listenable(agent) = external {}` | プレイヤーが化けた prop に ping が打たれたときに通知する。ping を打たれた `agent` を送る。 |
+| `PingAllPlayerPropsEvent` | `PingAllPlayerPropsEvent<public>:listenable(tuple()) = external {}` | プレイヤーが化けたすべての prop に ping が打たれたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetPingProps](SetPingProps.md) | Toggle Pinging props on/off. |
-| [SetPingFrequency](SetPingFrequency.md) | Adjust the ping time. |
-| [SetShowPropsRemaining](SetShowPropsRemaining.md) | Toggle showing the props remaining on the UI. |
-| [SetShowPropPingCooldown](SetShowPropPingCooldown.md) | Toggle showing the prop ping cooldown. |
-| [PingPlayerProps](PingPlayerProps.md) | Manually ping all players that are currently hiding as props. |
-| [PingPlayerProp](PingPlayerProp.md) | Manually ping a specific player if they are currently a prop. |
-| [IsPlayerProp](IsPlayerProp.md) | Returns whether a player is currently hiding or not. |
+| `SetPingProps` | プロップのピンのオン・オフを切り替える。 |
+| `SetPingFrequency` | ピンの間隔（時間）を調整する。 |
+| `SetShowPropsRemaining` | UI に残りのプロップ数を表示するかどうかを切り替える。 |
+| `SetShowPropPingCooldown` | プロップのピンのクールダウン表示のオン・オフを切り替える。 |
+| `PingPlayerProps` | 現在プロップとして隠れているすべてのプレイヤーを手動でピンする。 |
+| `PingPlayerProp` | プロップになっている指定プレイヤーを手動でピンする。 |
+| `IsPlayerProp` | 指定したプレイヤーが現在プロップとして隠れているかを返す。失敗することがある（`<decides>`）。 |

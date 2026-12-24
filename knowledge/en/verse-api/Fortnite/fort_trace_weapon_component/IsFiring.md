@@ -26,13 +26,13 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 撃っている最中なら成功。
+# Succeeds while the weapon is firing.
 isfiring_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         if (Comp := Entity.GetComponent[fort_trace_weapon_component]):
             if (Comp.IsFiring[]):
-                Print("IsFiring が成功した")
+                Print("IsFiring succeeded")
             else:
-                Print("IsFiring が失敗した")
+                Print("IsFiring failed")
 ```

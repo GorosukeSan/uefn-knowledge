@@ -1,160 +1,50 @@
-# NamedColors (module-level functions and values)
+# NamedColors
 
-> Summary: NamedColors (module-level functions and values)
+> Summary: Colors with names, such as `Red` and `SkyBlue`. Add `using { /Verse.org/Colors }` and write `NamedColors.Orange`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Colors/NamedColors`
 
-## Values
-| Name | Declaration | Description (digest) |
-| --- | --- | --- |
-| `AliceBlue` | `AliceBlue<public>:color = external {}` |  |
-| `AntiqueWhite` | `AntiqueWhite<public>:color = external {}` |  |
-| `Aqua` | `Aqua<public>:color = external {}` |  |
-| `Aquamarine` | `Aquamarine<public>:color = external {}` |  |
-| `Azure` | `Azure<public>:color = external {}` |  |
-| `Beige` | `Beige<public>:color = external {}` |  |
-| `Bisque` | `Bisque<public>:color = external {}` |  |
-| `Black` | `Black<public>:color = external {}` |  |
-| `BlanchedAlmond` | `BlanchedAlmond<public>:color = external {}` |  |
-| `Blue` | `Blue<public>:color = external {}` |  |
-| `BlueViolet` | `BlueViolet<public>:color = external {}` |  |
-| `Brown` | `Brown<public>:color = external {}` |  |
-| `Burlywood` | `Burlywood<public>:color = external {}` |  |
-| `CadetBlue` | `CadetBlue<public>:color = external {}` |  |
-| `Chartreuse` | `Chartreuse<public>:color = external {}` |  |
-| `Chocolate` | `Chocolate<public>:color = external {}` |  |
-| `Coral` | `Coral<public>:color = external {}` |  |
-| `CornflowerBlue` | `CornflowerBlue<public>:color = external {}` |  |
-| `Cornsilk` | `Cornsilk<public>:color = external {}` |  |
-| `Crimson` | `Crimson<public>:color = external {}` |  |
-| `Cyan` | `Cyan<public>:color = external {}` |  |
-| `DarkBlue` | `DarkBlue<public>:color = external {}` |  |
-| `DarkCyan` | `DarkCyan<public>:color = external {}` |  |
-| `DarkGoldenrod` | `DarkGoldenrod<public>:color = external {}` |  |
-| `DarkGray` | `DarkGray<public>:color = external {}` |  |
-| `DarkGreen` | `DarkGreen<public>:color = external {}` |  |
-| `DarkGrey` | `DarkGrey<public>:color = external {}` |  |
-| `DarkKhaki` | `DarkKhaki<public>:color = external {}` |  |
-| `DarkMagenta` | `DarkMagenta<public>:color = external {}` |  |
-| `DarkOliveGreen` | `DarkOliveGreen<public>:color = external {}` |  |
-| `DarkOrange` | `DarkOrange<public>:color = external {}` |  |
-| `DarkOrchid` | `DarkOrchid<public>:color = external {}` |  |
-| `DarkRed` | `DarkRed<public>:color = external {}` |  |
-| `DarkSalmon` | `DarkSalmon<public>:color = external {}` |  |
-| `DarkSeaGreen` | `DarkSeaGreen<public>:color = external {}` |  |
-| `DarkSlateBlue` | `DarkSlateBlue<public>:color = external {}` |  |
-| `DarkSlateGray` | `DarkSlateGray<public>:color = external {}` |  |
-| `DarkSlateGrey` | `DarkSlateGrey<public>:color = external {}` |  |
-| `DarkTurquoise` | `DarkTurquoise<public>:color = external {}` |  |
-| `DarkViolet` | `DarkViolet<public>:color = external {}` |  |
-| `DeepPink` | `DeepPink<public>:color = external {}` |  |
-| `DeepSkyBlue` | `DeepSkyBlue<public>:color = external {}` |  |
-| `DimGray` | `DimGray<public>:color = external {}` |  |
-| `DimGrey` | `DimGrey<public>:color = external {}` |  |
-| `DodgerBlue` | `DodgerBlue<public>:color = external {}` |  |
-| `Firebrick` | `Firebrick<public>:color = external {}` |  |
-| `FloralWhite` | `FloralWhite<public>:color = external {}` |  |
-| `ForestGreen` | `ForestGreen<public>:color = external {}` |  |
-| `Fuchsia` | `Fuchsia<public>:color = external {}` |  |
-| `Gainsboro` | `Gainsboro<public>:color = external {}` |  |
-| `GhostWhite` | `GhostWhite<public>:color = external {}` |  |
-| `Gold` | `Gold<public>:color = external {}` |  |
-| `Goldenrod` | `Goldenrod<public>:color = external {}` |  |
-| `Gray` | `Gray<public>:color = external {}` |  |
-| `Green` | `Green<public>:color = external {}` |  |
-| `GreenYellow` | `GreenYellow<public>:color = external {}` |  |
-| `Grey` | `Grey<public>:color = external {}` |  |
-| `Honeydew` | `Honeydew<public>:color = external {}` |  |
-| `Hotpink` | `Hotpink<public>:color = external {}` |  |
-| `IndianRed` | `IndianRed<public>:color = external {}` |  |
-| `Indigo` | `Indigo<public>:color = external {}` |  |
-| `Ivory` | `Ivory<public>:color = external {}` |  |
-| `Khaki` | `Khaki<public>:color = external {}` |  |
-| `Lavender` | `Lavender<public>:color = external {}` |  |
-| `LavenderBlush` | `LavenderBlush<public>:color = external {}` |  |
-| `LawnGreen` | `LawnGreen<public>:color = external {}` |  |
-| `LemonChiffon` | `LemonChiffon<public>:color = external {}` |  |
-| `LightBlue` | `LightBlue<public>:color = external {}` |  |
-| `LightCoral` | `LightCoral<public>:color = external {}` |  |
-| `LightCyan` | `LightCyan<public>:color = external {}` |  |
-| `LightGoldenrodYellow` | `LightGoldenrodYellow<public>:color = external {}` |  |
-| `LightGray` | `LightGray<public>:color = external {}` |  |
-| `LightGreen` | `LightGreen<public>:color = external {}` |  |
-| `LightGrey` | `LightGrey<public>:color = external {}` |  |
-| `LightPink` | `LightPink<public>:color = external {}` |  |
-| `LightSalmon` | `LightSalmon<public>:color = external {}` |  |
-| `LightSeaGreen` | `LightSeaGreen<public>:color = external {}` |  |
-| `LightSkyBlue` | `LightSkyBlue<public>:color = external {}` |  |
-| `LightSlateGray` | `LightSlateGray<public>:color = external {}` |  |
-| `LightSlateGrey` | `LightSlateGrey<public>:color = external {}` |  |
-| `LightSteelBlue` | `LightSteelBlue<public>:color = external {}` |  |
-| `LightYellow` | `LightYellow<public>:color = external {}` |  |
-| `Lime` | `Lime<public>:color = external {}` |  |
-| `LimeGreen` | `LimeGreen<public>:color = external {}` |  |
-| `Linen` | `Linen<public>:color = external {}` |  |
-| `Magenta` | `Magenta<public>:color = external {}` |  |
-| `Maroon` | `Maroon<public>:color = external {}` |  |
-| `MediumAquamarine` | `MediumAquamarine<public>:color = external {}` |  |
-| `MediumBlue` | `MediumBlue<public>:color = external {}` |  |
-| `MediumOrchid` | `MediumOrchid<public>:color = external {}` |  |
-| `MediumPurple` | `MediumPurple<public>:color = external {}` |  |
-| `MediumSeaGreen` | `MediumSeaGreen<public>:color = external {}` |  |
-| `MediumSlateBlue` | `MediumSlateBlue<public>:color = external {}` |  |
-| `MediumSpringGreen` | `MediumSpringGreen<public>:color = external {}` |  |
-| `MediumTurquoise` | `MediumTurquoise<public>:color = external {}` |  |
-| `MediumVioletRed` | `MediumVioletRed<public>:color = external {}` |  |
-| `MidnightBlue` | `MidnightBlue<public>:color = external {}` |  |
-| `MintCream` | `MintCream<public>:color = external {}` |  |
-| `MistyRose` | `MistyRose<public>:color = external {}` |  |
-| `Moccasin` | `Moccasin<public>:color = external {}` |  |
-| `NavajoWhite` | `NavajoWhite<public>:color = external {}` |  |
-| `Navy` | `Navy<public>:color = external {}` |  |
-| `OldLace` | `OldLace<public>:color = external {}` |  |
-| `Olive` | `Olive<public>:color = external {}` |  |
-| `OliveDrab` | `OliveDrab<public>:color = external {}` |  |
-| `Orange` | `Orange<public>:color = external {}` |  |
-| `OrangeRed` | `OrangeRed<public>:color = external {}` |  |
-| `Orchid` | `Orchid<public>:color = external {}` |  |
-| `PaleGoldenrod` | `PaleGoldenrod<public>:color = external {}` |  |
-| `PaleGreen` | `PaleGreen<public>:color = external {}` |  |
-| `PaleTurquoise` | `PaleTurquoise<public>:color = external {}` |  |
-| `PaleVioletred` | `PaleVioletred<public>:color = external {}` |  |
-| `PapayaWhip` | `PapayaWhip<public>:color = external {}` |  |
-| `PeachPuff` | `PeachPuff<public>:color = external {}` |  |
-| `Peru` | `Peru<public>:color = external {}` |  |
-| `Pink` | `Pink<public>:color = external {}` |  |
-| `Plum` | `Plum<public>:color = external {}` |  |
-| `PowderBlue` | `PowderBlue<public>:color = external {}` |  |
-| `Purple` | `Purple<public>:color = external {}` |  |
-| `Red` | `Red<public>:color = external {}` |  |
-| `RosyBrown` | `RosyBrown<public>:color = external {}` |  |
-| `RoyalBlue` | `RoyalBlue<public>:color = external {}` |  |
-| `SaddleBrown` | `SaddleBrown<public>:color = external {}` |  |
-| `Salmon` | `Salmon<public>:color = external {}` |  |
-| `SandyBrown` | `SandyBrown<public>:color = external {}` |  |
-| `SeaGreen` | `SeaGreen<public>:color = external {}` |  |
-| `SeaShell` | `SeaShell<public>:color = external {}` |  |
-| `Sienna` | `Sienna<public>:color = external {}` |  |
-| `Silver` | `Silver<public>:color = external {}` |  |
-| `SkyBlue` | `SkyBlue<public>:color = external {}` |  |
-| `SlateBlue` | `SlateBlue<public>:color = external {}` |  |
-| `SlateGray` | `SlateGray<public>:color = external {}` |  |
-| `SlateGrey` | `SlateGrey<public>:color = external {}` |  |
-| `Snow` | `Snow<public>:color = external {}` |  |
-| `SpringGreen` | `SpringGreen<public>:color = external {}` |  |
-| `SteelBlue` | `SteelBlue<public>:color = external {}` |  |
-| `Tan` | `(/Verse.org/Colors/NamedColors:)Tan<public>:color = external {}` |  |
-| `Teal` | `Teal<public>:color = external {}` |  |
-| `Thistle` | `Thistle<public>:color = external {}` |  |
-| `Tomato` | `Tomato<public>:color = external {}` |  |
-| `Turquoise` | `Turquoise<public>:color = external {}` |  |
-| `Violet` | `Violet<public>:color = external {}` |  |
-| `Wheat` | `Wheat<public>:color = external {}` |  |
-| `White` | `White<public>:color = external {}` |  |
-| `WhiteSmoke` | `WhiteSmoke<public>:color = external {}` |  |
-| `Yellow` | `Yellow<public>:color = external {}` |  |
-| `YellowGreen` | `YellowGreen<public>:color = external {}` |  |
+## When to use it
+They are quick for color coding in prototypes or a warning red, where the exact shade does not matter. The declarations do not show the values, so when you need the exact color, turn it back into three numbers from 0 to 1 with `MakeSRGBFromColor`.
 
-## Functions
+Once the palette of your game is decided, keep constants made with [MakeColorFromHex](../Colors/README.md) in one place, so that you can change them together.
 
-## Behavior in the editor
-- v44.00: `Values of NamedColors.Orange / Gray / Silver` → `orange=(R=0.583742,G=0.395766,B=0.059477) gray=(R=0.215864,G=0.215845,B=0.215845) transparentLike=(R=0.527124,G=0.527076,B=0.527077)`
+With a `using` for `NamedColors` itself you can write just `Red`, but it easily clashes with variables of the same name. Writing `NamedColors.` is safer.
+
+## How to use it
+This function picks a text color by the time left.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Colors }
+
+GetTimeColor<public>(SecondsLeft:float):color =
+    if (SecondsLeft <= 5.0):
+        NamedColors.Red
+    else if (SecondsLeft <= 15.0):
+        NamedColors.Orange
+    else:
+        NamedColors.White
+```
+
+## Names that mislead
+- The most vivid green is `Lime`: hue 120, saturation 1, brightness 1 (v44.00).
+- `Silver` is a lighter gray than `Gray` (v44.00).
+- There is no transparent color. Set opacity where the color is used, for example with `DefaultOpacity`.
+
+## List
+All of them are of type `color`.
+
+| Group | Names |
+| --- | --- |
+| Reds and pinks | `IndianRed`, `LightCoral`, `Salmon`, `DarkSalmon`, `LightSalmon`, `Crimson`, `Red`, `Firebrick`, `DarkRed`, `Pink`, `LightPink`, `Hotpink`, `DeepPink`, `MediumVioletRed`, `PaleVioletred` |
+| Oranges and yellows | `Coral`, `Tomato`, `OrangeRed`, `DarkOrange`, `Orange`, `Gold`, `Yellow`, `LightYellow`, `LemonChiffon`, `LightGoldenrodYellow`, `PapayaWhip`, `Moccasin`, `PeachPuff`, `PaleGoldenrod`, `Khaki`, `DarkKhaki` |
+| Greens | `GreenYellow`, `Chartreuse`, `LawnGreen`, `Lime`, `LimeGreen`, `PaleGreen`, `LightGreen`, `MediumSpringGreen`, `SpringGreen`, `MediumSeaGreen`, `SeaGreen`, `ForestGreen`, `Green`, `DarkGreen`, `YellowGreen`, `OliveDrab`, `Olive`, `DarkOliveGreen`, `MediumAquamarine`, `DarkSeaGreen` |
+| Cyans | `LightSeaGreen`, `DarkCyan`, `Teal`, `Aqua`, `Cyan`, `LightCyan`, `PaleTurquoise`, `Aquamarine`, `Turquoise`, `MediumTurquoise`, `DarkTurquoise`, `CadetBlue` |
+| Blues | `SteelBlue`, `LightSteelBlue`, `PowderBlue`, `LightBlue`, `SkyBlue`, `LightSkyBlue`, `DeepSkyBlue`, `DodgerBlue`, `CornflowerBlue`, `RoyalBlue`, `Blue`, `MediumBlue`, `DarkBlue`, `Navy`, `MidnightBlue` |
+| Purples | `Lavender`, `Thistle`, `Plum`, `Violet`, `Orchid`, `Fuchsia`, `Magenta`, `MediumOrchid`, `MediumPurple`, `BlueViolet`, `DarkViolet`, `DarkOrchid`, `DarkMagenta`, `Purple`, `Indigo`, `SlateBlue`, `DarkSlateBlue`, `MediumSlateBlue` |
+| Browns | `Cornsilk`, `BlanchedAlmond`, `Bisque`, `NavajoWhite`, `Wheat`, `Burlywood`, `Tan`, `RosyBrown`, `SandyBrown`, `Goldenrod`, `DarkGoldenrod`, `Peru`, `Chocolate`, `SaddleBrown`, `Sienna`, `Brown`, `Maroon` |
+| Near white | `White`, `Snow`, `Honeydew`, `MintCream`, `Azure`, `AliceBlue`, `GhostWhite`, `WhiteSmoke`, `SeaShell`, `Beige`, `OldLace`, `FloralWhite`, `Ivory`, `AntiqueWhite`, `Linen`, `LavenderBlush`, `MistyRose` |
+| Grays and black | `Gainsboro`, `LightGray`, `LightGrey`, `Silver`, `DarkGray`, `DarkGrey`, `Gray`, `Grey`, `DimGray`, `DimGrey`, `LightSlateGray`, `LightSlateGrey`, `SlateGray`, `SlateGrey`, `DarkSlateGray`, `DarkSlateGrey`, `Black` |
+
+## Related
+- [Colors (functions for making colors)](../Colors/README.md)

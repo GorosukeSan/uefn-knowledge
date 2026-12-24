@@ -22,7 +22,7 @@ using { /Fortnite.com/Vehicles }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 乗り物に乗っているすべての`agent`を降ろす。
+# Removes all `agent`s from the vehicle.
 removeall_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

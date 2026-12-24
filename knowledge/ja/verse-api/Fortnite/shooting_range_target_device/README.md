@@ -53,21 +53,21 @@ shooting_range_target_device<public> := class<concrete><final>(creative_device_b
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | Signaled when the target is hit in the bullseye area. |
-| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | Signaled when the target is hit by an `agent`. |
-| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target takes enough damage to get knocked down. |
-| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves up slightly, making it harder to hit. |
-| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves down slightly, making it harder to hit. |
-| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves from laying flat to standing upright. |
-| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves from standing upright to laying flat. |
+| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | 的の中心部に当たったときに通知する。 |
+| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | 的に `agent` の攻撃が当たったときに通知する。 |
+| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | 的が倒れるだけのダメージを受けたときに通知する。 |
+| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | 的が少し上に動き、当てにくくなったときに通知する。 |
+| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | 的が少し下に動き、当てにくくなったときに通知する。 |
+| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | 的が寝た状態から起き上がって直立したときに通知する。 |
+| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | 的が直立した状態から倒れて寝たときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the target to its initial settings. |
-| [HopUp](HopUp.md) | Moves an active (standing upright) target up slightly, in an effort to make it harder to hit. |
-| [HopDown](HopDown.md) | Moves an active (standing upright) target down slightly, in an effort to make it harder to hit. |
-| [PopUp](PopUp.md) | Causes a target to transition from lying flat (inactive) to standing upright (active). |
-| [PopDown](PopDown.md) | Causes a target to transition from standing upright (active) to lying flat (inactive). |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Reset` | ターゲットを初期設定の状態へ戻す。 |
+| `HopUp` | アクティブな（直立している）ターゲットを少し上げて、当てにくくする。 |
+| `HopDown` | アクティブな（直立している）ターゲットを少し下げて、当てにくくする。 |
+| `PopUp` | ターゲットを倒れた状態（非アクティブ）から直立した状態（アクティブ）へ遷移させる。 |
+| `PopDown` | ターゲットを直立した状態（アクティブ）から倒れた状態（非アクティブ）へ遷移させる。 |

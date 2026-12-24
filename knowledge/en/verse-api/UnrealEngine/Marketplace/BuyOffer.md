@@ -19,7 +19,7 @@ using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Simulation }
 
 Sell(Player:player, Item:offer)<suspends>:void =
-    # 購入画面を出し、買われたかを待つ
+    # Show the purchase screen and wait to see whether it is bought
     Bought := BuyOffer(Player, Item)
     if (Bought?):
         Print("purchased")

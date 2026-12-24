@@ -153,7 +153,7 @@ Keeping a total per choice would require subtracting on every re-vote and depart
 ```verse
         if (Winner := Winners[GetRandomInt(0, Winners.Length - 1)], Trigger := ResultTriggers[Winner]):
 ```
-Reading an array can fail, so it proceeds only when both the number and the trigger are found. With no trigger for that number, neither the message nor the device runs. `GetRandomInt` includes both ends, hence `Length - 1`. It is `<transacts>`, so it can be called inside a condition ([GetRandomInt](../../verse-api/Verse/Random/GetRandomInt.md)).
+Reading an array can fail, so it proceeds only when both the number and the trigger are found. With no trigger for that number, neither the message nor the device runs. `GetRandomInt` includes both ends, hence `Length - 1`. It is `<transacts>`, so it can be called inside a condition ([GetRandomInt](../../verse-api/Verse/Random/README.md)).
 
 #### Drop a leaving player's vote by rebuilding
 Left in place, the vote of someone who is gone could decide the result. `OnPlayerRemoved` copies everyone's vote except the leaver's into a new map and swaps it in. No separate totals are kept, so the list of votes is the only thing to fix ([map](../../verse-language/map.md)).

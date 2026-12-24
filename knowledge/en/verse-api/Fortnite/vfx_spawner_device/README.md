@@ -32,6 +32,6 @@ vfx_spawner_device<native><public> := class<concrete><final>(creative_device_bas
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Restart](Restart.md) | Restarts the VFX. Triggers the VFX if it's Burst VFX. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Restart` | Restarts the VFX. Triggers the VFX if it's Burst VFX. |

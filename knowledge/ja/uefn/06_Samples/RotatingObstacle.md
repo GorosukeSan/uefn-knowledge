@@ -125,7 +125,7 @@ Freeze<public>(Seconds:float)<suspends>:void =
         Mover.Play()
 ```
 
-Pauseで止めて、Playで止めた所から再開します。Stopだと再生位置が先頭に戻り、続きからになりません。なお、v44.00のセッションでは、Stopしても姿勢は止めた位置のままでした（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。
+Pauseで止めて、Playで止めた所から再開します。Stopだと再生位置が先頭に戻り、続きからになりません。なお、v44.00のセッションでは、Stopしても姿勢は止めた位置のままでした（[Stop](../../verse-api/Verse/keyframed_movement_component/README.md)）。
 
 ### 振り子のように往復させたい
 

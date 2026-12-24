@@ -22,7 +22,7 @@ RemoveFromShowList<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 表示リストから `Agent` を外す。Team Visibility の条件を満たしていれば引き続き表示される。
+# Removes `Agent` from the show list. It is still shown if the Team Visibility condition is met.
 removefromshowlist_example := class(creative_device):
     @editable
     Target:beacon_device = beacon_device{}

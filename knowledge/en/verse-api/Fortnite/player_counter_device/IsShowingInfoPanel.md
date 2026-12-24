@@ -29,7 +29,7 @@ isshowinginfopanel_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsShowingInfoPanel[]):
-            Print("情報パネルを表示中")
+            Print("The info panel is shown")
         else:
-            Print("情報パネルは非表示")
+            Print("The info panel is hidden")
 ```

@@ -59,7 +59,7 @@
 | [MakeError](MakeError.md) |  |
 | [subscribable](subscribable.md) | A parameterless interface implemented by events that can be subscribed to. |
 | [MakeProxyListenable](MakeProxyListenable.md) | Construct a new proxy listenable object by wrapping another listenable. |
-| [Print](Print.md) | Writes `Message` to a dedicated `Print` log while displaying it in `Color` on the client screen for `Duration` seconds. |
+| `Print` | Writes `Message` to a dedicated `Print` log while displaying it in `Color` on the client screen for `Duration` seconds. By default, `Color` is `NamedColors.White` and `Duration` is `2.0` seconds. |
 
 ## Specification
 

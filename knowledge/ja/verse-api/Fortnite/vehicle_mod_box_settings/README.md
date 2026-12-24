@@ -33,12 +33,12 @@ vehicle_mod_box_settings<public> := class<final><public>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `PaintColor` | `var PaintColor<public>:?color = external {}` | A custom paint color on the mod box. * If the associated mod box uses default visuals, it becomes a blank box with that paint color. * Setting this value to `fa |
-| `Icon` | `var Icon<public>:?texture = external {}` | A custom icon on the mod box. Attempting to return this value will fail unless it's your own texture. * If the associated mod box uses default visuals, it becom |
-| `IconColor` | `var IconColor<public>:?color = external {}` | The custom color of the icon on the mod box. This value has no effect if this entry's icon is not set. * Setting this value to `false` removes any custom icon c |
-| `IconScale` | `var IconScale<public>:float = external {}` | The scale multiplier of the icon on the mod box, clamped between `0.1` and `2.0`. This value has no effect if this entry's icon is not set. * This value default |
+| `PaintColor` | `var PaintColor<public>:?color = external {}` | mod box の独自の塗装色。対応する mod box が既定の見た目を使っている場合は、その塗装色の無地の箱になる。この値を `false` に設定すると、独自の塗装色が取り除かれる。 |
+| `Icon` | `var Icon<public>:?texture = external {}` | mod box の独自アイコン。自分のテクスチャでない限り、この値の取得は失敗する。対応する mod box が既定の見た目を使っている場合は、そのアイコンが付いた無地の箱になる。この値を `false` に設定すると、独自アイコンが取り除かれる。 |
+| `IconColor` | `var IconColor<public>:?color = external {}` | mod box のアイコンの独自の色。この項目のアイコンが設定されていなければ効果はない。この値を `false` に設定すると、独自のアイコン色が取り除かれる。 |
+| `IconScale` | `var IconScale<public>:float = external {}` | mod box のアイコンの拡大倍率。`0.1` から `2.0` の範囲に収められる。この項目のアイコンが設定されていなければ効果はない。既定値は `1.0`。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ApplyDefaultVisuals](ApplyDefaultVisuals.md) | Reset visual settings and make the associated mod box use its default non-customized visuals. * Fails if this is a custo |
+| [ApplyDefaultVisuals](ApplyDefaultVisuals.md) | モッドボックスの見た目の設定をリセットし、関連付けられたモッドボックスを既定の（カスタマイズされていない）見た目に戻す。失敗することがある（`<decides>`）。 |

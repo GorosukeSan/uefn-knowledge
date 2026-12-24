@@ -30,5 +30,5 @@ getmaxshield_example := class(creative_device):
                 Check(Character)
 
     Check(Target:shieldable):void =
-        Print("最大シールド {Target.GetMaxShield()}")
+        Print("Max shield {Target.GetMaxShield()}")
 ```

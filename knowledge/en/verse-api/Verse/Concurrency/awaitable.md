@@ -19,7 +19,7 @@ awaitable<public>() := awaitable(void)
 using { /Verse.org/Concurrency }
 using { /Verse.org/Simulation }
 
-# payload のない awaitable は完了や Signal を待つだけに使う
+# A payload-less awaitable is used only to wait for completion or Signal
 WaitUntilDone(Source:awaitable())<suspends>:void =
     Source.Await()
     Print("done")

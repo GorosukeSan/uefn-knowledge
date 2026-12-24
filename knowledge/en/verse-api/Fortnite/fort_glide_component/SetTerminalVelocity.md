@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 滑空中の終端速度を設定する。
+# Sets the terminal velocity while gliding.
 setterminalvelocity_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

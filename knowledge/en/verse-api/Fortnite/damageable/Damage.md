@@ -28,7 +28,7 @@ using { /Fortnite.com/Characters }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ダメージを与える（シールドから減る）。
+# Deals damage (the shield is reduced first).
 damage_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

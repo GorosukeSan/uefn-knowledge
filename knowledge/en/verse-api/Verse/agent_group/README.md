@@ -62,7 +62,7 @@ using { /Verse.org/Verse }
 score_info := class(member_info_interface):
     var Score:int = 0
 
-# グループにプレイヤーを入れ、メンバー情報を書き換える
+# Put a player in the group and rewrite the member info
 Join(G:agent_group(score_info), P:player):void =
     G.AddMember(P, score_info{Score := 0})
     if (I := G.GetMemberMap()[P]):

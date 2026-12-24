@@ -6,4 +6,4 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SortBy](SortBy.md) | Stably sort `Array` using `Less` where `Less` succeeding indicates `Left` should precede `Right` |
+| [SortBy](SortBy.md) | 比較関数（A を B より前に置くなら成功）で配列を並べ替えた新しい配列を返す。 |

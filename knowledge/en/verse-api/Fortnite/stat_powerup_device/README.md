@@ -21,4 +21,4 @@ stat_powerup_device<public> := class<concrete><final>(powerup_device):
 | Function | Description (digest) |
 | --- | --- |
 | [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
-| [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Stat Powerup, this is the value of the stat that the powerup wi |
+| `GetMagnitude` | Returns the current *Magnitude* for the powerup. For the Stat Powerup, this is the value of the stat that the powerup will add or remove to a player that picks up the powerup. |

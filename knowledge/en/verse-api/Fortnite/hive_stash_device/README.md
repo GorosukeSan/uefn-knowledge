@@ -122,18 +122,18 @@ hive_stash_device<public> := class<concrete><final>(creative_device_base, enable
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, allowing players to interact with it. |
-| [Disable](Disable.md) | Disable the device, preventing players from interacting with it. Changes to health and state, such as those caused by da |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [GetHealth](GetHealth.md) | Get the device's current health. |
-| [SetHealth](SetHealth.md) | Set the device's current health. |
-| [GetMaxHealth](GetMaxHealth.md) | Get the device's current maximum health. |
-| [SetMaxHealth](SetMaxHealth.md) | Set the device's current maximum health. |
+| `Enable` | Enable the device, allowing players to interact with it. |
+| `Disable` | Disable the device, preventing players from interacting with it. Changes to health and state, such as those caused by damage, can still be applied. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |
+| `GetHealth` | Get the device's current health. |
+| `SetHealth` | Set the device's current health. |
+| `GetMaxHealth` | Get the device's current maximum health. |
+| `SetMaxHealth` | Set the device's current maximum health. |
 | [SetLinkedSpawnerFromAgent](SetLinkedSpawnerFromAgent.md) | If `Agent` was spawned by a `guard_spawner_device` or `npc_spawner_device`, link the hive stash to that spawner. This ov |
-| [SetLinkedSpawner](SetLinkedSpawner.md) | Link the hive stash to `GuardSpawner`. This overrides the hive stash's existing link if one exists. * If the hive stash |
-| [ClearSpawnerLink](ClearSpawnerLink.md) | Clear the link between the hive stash and a spawner device. |
-| [HasLinkedSpawner](HasLinkedSpawner.md) | Succeeds if the device currently has a linked spawner, fails otherwise. |
-| [Open](Open.md) | Open the hive stash. If a spawner is linked, trigger it and rescue the resulting `agent` from the hive stash. * When the |
-| [IsOpen](IsOpen.md) | Succeeds if the hive stash is currently open, fails otherwise. |
+| `SetLinkedSpawner` | Link the hive stash to `GuardSpawner`. This overrides the hive stash's existing link if one exists. * If the hive stash opens with a linked spawner, trigger the spawner and rescue the resulting `agent` from the hive stash. * The rescued `agent` respects its spawner's events, functions, spawn count, and spawn limits. |
+| `ClearSpawnerLink` | Clear the link between the hive stash and a spawner device. |
+| `HasLinkedSpawner` | Succeeds if the device currently has a linked spawner, fails otherwise. |
+| `Open` | Open the hive stash. If a spawner is linked, trigger it and rescue the resulting `agent` from the hive stash. * When the `agent` is rescued, if `ShouldPlayRescuedAnimation` is `true`, they will play a short animation to get off the hive stash. |
+| `IsOpen` | Succeeds if the hive stash is currently open, fails otherwise. |
 | [RescueAgent](RescueAgent.md) | Teleport `Agent` to the hive stash. If `ShouldPlayRescuedAnimation` is `true`, they will play a short animation to get o |
-| [Reset](Reset.md) | Reset the hive stash. This closes it, sets it to full health, and sets `ShouldPlayRescuedAnimation`, `CanBeDamaged`, `Ca |
+| `Reset` | Reset the hive stash. This closes it, sets it to full health, and sets `ShouldPlayRescuedAnimation`, `CanBeDamaged`, `CanDropItems`, `InteractTextOverride`, and `HiveStashStyle` to their initial values. * This can also clear the link to a spawner depending on `ShouldKeepLinkOnReset`. * The hive stash will not reset if the rescue animation is currently playing. |

@@ -31,6 +31,6 @@ Floor<native><public>(Val:float)<decides><reads><predicts>:int
 
 ## Example
 ```verse
-# int の割り算を切り捨て（0 で割ったら 0）
+# Round int division down (0 when dividing by 0)
 Half(N:int)<computes>:int = if (H := Floor(N / 2)) then H else 0
 ```

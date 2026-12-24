@@ -27,7 +27,7 @@ full_error := class(quest_error){}
 canjoin_example := class(quest):
     Veto:full_error = full_error{}
 
-    # 参加できるのは Contribute が true の参加者だけ
+    # Only participants whose Contribute is true can join
     CanJoin<override>(Participant:quest_participant, Info:quest_participant_info)<reads>:result(void, []quest_error) =
         if (Info.Contribute?):
             MakeSuccess()

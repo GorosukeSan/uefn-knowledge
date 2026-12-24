@@ -1,6 +1,6 @@
 # map_layer.Disable
 
-> 要約: Stops this layer applying without unregistering it.
+> 要約: このレイヤーの登録を外さずに、適用を止める。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

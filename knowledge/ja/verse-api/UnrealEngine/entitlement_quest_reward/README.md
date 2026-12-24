@@ -20,10 +20,10 @@ entitlement_quest_reward<native><public> := class(quest_reward):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Entitlement` | `Entitlement<native><public>:concrete_subtype(entitlement)` | The entitlement type to grant. |
-| `Quantity` | `Quantity<native><public>:int = external {}` | Quantity per participant; `1` by default, not clamped or validated. |
+| `Entitlement` | `Entitlement<native><public>:concrete_subtype(entitlement)` | 付与する entitlement の型。 |
+| `Quantity` | `Quantity<native><public>:int = external {}` | 参加者 1 人あたりの数量。デフォルトは `1` で、範囲の制限や検証はされない。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [OnGrant](OnGrant.md) | Skips memberships whose participant is not a player agent. |
+| `OnGrant` | 所有者がプレイヤーエージェントでないメンバーシップをスキップして、報酬を付与する。 |

@@ -1,7 +1,62 @@
 # rotation.GetYawPitchRollDegrees
 
-> 要約: Degrees version of `GetYawPitchRollRadians`.
+> 要約: 向きを、左右（yaw）・上下（pitch）・傾き（roll）の3つの角度に分けて返す関数。「左右の向きだけ使いたい」ときに便利です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+プレイヤーの視点から左右の向きだけを取り出して、立て札や乗り物を同じ方角へ向けるようなときに使います。視点の回転をそのまま渡すと、見上げた分だけ立て札も傾いてしまいます。
+
+「どの方向を向いているか」を`vector3`で欲しいだけなら、`GetForwardAxis()`の方が簡単です。
+
+## 使い方
+戻り値は3つの`float`を並べたtupleで、`(0)`がyaw、`(1)`がpitch、`(2)`がrollです。ボタンを押した人と同じ方角へ、小道具を向けるデバイスです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+signpost_device := class(creative_device):
+
+    @editable
+    AimButton:button_device = button_device{}
+
+    @editable
+    Signpost:creative_prop = creative_prop{}
+
+    OnBegin<override>()<suspends>:void =
+        AimButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        if (Character := Agent.GetFortCharacter[]):
+            ViewAngles := Character.GetGlobalViewTransform().Rotation.GetYawPitchRollDegrees()
+            Current := Signpost.GetGlobalTransform()
+            NewTransform := transform:
+                Translation := Current.Translation
+                # 左右だけを使い、上下と傾きは0にする
+                Rotation := MakeRotationFromYawPitchRollDegrees(ViewAngles(0), 0.0, 0.0)
+                Scale := Current.Scale
+            Signpost.SetGlobalTransform(NewTransform)
+```
+
+yawは右が正、pitchは上が正です。作る側の[MakeRotationFromYawPitchRollDegrees](../SpatialMath/MakeRotationFromYawPitchRollDegrees.md)と同じ決まりなので、読んだ値をそのまま渡せます。
+
+## 動きと注意点
+返る値には範囲があり、作ったときの数字がそのまま返るとは限りません。向きとしては同じなので、作り直せば元の向きに戻ります。
+
+| 作ったときの値（v44.00） | 返った値 |
+| --- | --- |
+| yaw 200 | yaw -160 |
+| yaw 540 | yaw 180 |
+| pitch 120 | yaw 180、pitch 60、roll -180 |
+
+ほぼ真上や真下を向いた回転（pitchが約±89.9度を超えた所）では、pitchが±90、rollが0にまとめられ、残りの回転はyawに入ります。
+
+そのため、「何度回したか」をこの値で数えることはできません。1周を超える回転を数えたい場合は、角度の`float`を自分の変数で持って、そこから回転を作ります。
+
+2つの向きの差を調べるときも、yawどうしを引くと、179度と-179度の差が358度になってしまいます。差が欲しいなら`AngularDistanceDegrees`を使います。
 
 ## 宣言
 ```verse
@@ -11,31 +66,6 @@
 (Rotation:rotation).GetYawPitchRollDegrees<native><public>()<reads><converges><predicts>:tuple(float, float, float)
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- `<converges>`: 必ず終わる純粋な計算
-- `@available {MinUploadedAtFNVersion := 3600}`（v36.00 以降にアップロードしたプロジェクトで使える）
-- 拡張関数: `rotation` の値に対して `X.GetYawPitchRollDegrees(...)` と呼ぶ
-
-## 仕様
-- [MakeRotationFromYawPitchRollDegrees](../SpatialMath/MakeRotationFromYawPitchRollDegrees.md) と同じ向き（Yaw は Down 軸、Pitch は Right 軸まわり。Euler の Up・Left と符号が逆）。
-- Pitch が 90 度を超える回転は (Yaw+180, 180-Pitch, Roll+180) の形で返る。
-
-## 実機での挙動
-- v44.00: `YPR(30,20,10) / Yaw 200 / Identity の GetYawPitchRollDegrees()（範囲の丸め方）` → `mix=(30.000000,20.000000,10.000000) yaw200=(-160.000000,0.000000,0.000000) identity=(0.000000,0.000000,0.000000)`
-- v44.00: `Pitch 90（ジンバルロック）と Pitch 120 の読み戻し` → `pitch90=(0.000000,90.000000,0.000000) pitch120=(180.000000,60.000000,-180.000000)`
-- v44.00: `境界の入力: Yaw 179 / 180 / 181 / -181 / 540 と Roll ±200 を作って GetYawPitchRollDegrees で読み戻す` → `yaw179=(179.000000,0.000000,0.000000) yaw180=(180.000000,0.000000,0.000000) yaw181=(-179.000000,0.000000,0.000000) yaw-181=(179.000000,0.000000,0.000000) yaw540=(180.000000,0.000000,0.000000) roll200=(0.000000,0.000000,-160.000000) roll-200=(0.000000,0.000000,160.000000)`
-- v44.00: `別の作り方と往復: 100 度を 2 回重ねた 200 度、ラジアン版（GetYawPitchRollRadians）、読んだ値で作り直した回転との距離` → `100x2 composed: ypr=(-160.000000,0.000000,0.000000) rebuiltDistance=0.000000 | radians twin (200deg): (-2.792527,0.000000,0.000000) | pitch120 readback (180.000000,60.000000,-180.000000) rebuiltDistance=0.000000`
-- v44.00: `Euler・YPR（度 / ラジアン）の読み戻しで回転を作り直し、ベクトルに当てて比べる。IsFinite は NaN の回転でも` → `eulerDeg=1 eulerRad=1 yprDeg=1 yprRad=1 finite=1 nanFinite=0 nanAngleVector=0`
-
-## 注意点
-- Yaw・Roll は -180〜180 に正規化される（Yaw 200 は -160）。Pitch 120 は (Yaw 180, Pitch 60, Roll -180) として返る。
-- Euler の読み戻し（[GetEulerDegrees](GetEulerDegrees.md)）と違い、Pitch ちょうど ±90 度でも作り直せば同じ回転になる。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-# 向いている方角（Yaw、-180〜180）
-Heading(R:rotation)<reads>:float = R.GetYawPitchRollDegrees()(0)
-```
+## 関連
+- [rotation](README.md)
+- [fort_character.GetGlobalViewTransform](../../Fortnite/fort_character/README.md)

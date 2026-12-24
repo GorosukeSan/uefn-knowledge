@@ -29,7 +29,7 @@ using { /Verse.org/Simulation }
 
 using { /Verse.org/Colors }
 
-# 段階の番号（基底は 0）
+# Tier number (the base is 0)
 Tier(R:rarity):int =
     if (legendary_rarity[R]) then 5
     else if (epic_rarity[R]) then 4

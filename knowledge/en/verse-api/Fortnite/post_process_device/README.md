@@ -53,11 +53,11 @@ post_process_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device only for the instigating `Agent`. |
+| `Enable` | Enables this device only for the instigating `Agent`. |
 | [Disable](Disable.md) | Disables this device only for the instigating `Agent`. |
 | [BlendIn](BlendIn.md) | Starts blending in the post process effect to the set strength only for the instigating `Agent`. |
 | [BlendInForAll](BlendInForAll.md) | Starts blending in the post process effect to the set strength for all players. |
-| [BlendOut](BlendOut.md) | Starts blending out the post process effect to 0 strength only for the instigating `Agent`. |
+| `BlendOut` | Starts blending out the post process effect to 0 strength only for the instigating `Agent`. |
 | [BlendOutForAll](BlendOutForAll.md) | Starts blending out the post process effect to 0 strength for all players. |
-| [Reset](Reset.md) | Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`. |
+| `Reset` | Resets to the starting strength, ending any ongoing blending only for the instigating `Agent`. |
 | [ResetForAll](ResetForAll.md) | Resets to the starting strength, ending any ongoing blending for all players. |

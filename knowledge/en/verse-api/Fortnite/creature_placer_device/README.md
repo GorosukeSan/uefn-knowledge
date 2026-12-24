@@ -37,6 +37,6 @@ creature_placer_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Spawn](Spawn.md) | Spawns the creature. |
-| [Despawn](Despawn.md) | Despawns the creature. |
-| [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
+| `Spawn` | Spawns the creature. |
+| `Despawn` | Despawns the creature. |
+| `SpawnAt` | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns the agent spawned or false if the device has reached its maximum spawn count. This function is '<suspends>' because it takes time to load the creature before it can be returned. |

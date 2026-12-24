@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 最大体力を返す。
+# Returns the maximum health.
 getmaxhealth_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetMaxHealth()
-        Print("GetMaxHealth の値: {Value}")
+        Print("GetMaxHealth value: {Value}")
 ```

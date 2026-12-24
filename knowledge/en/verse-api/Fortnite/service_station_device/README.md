@@ -77,13 +77,13 @@ service_station_device<public> := class<concrete><final>(creative_device_base, h
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetHealth](GetHealth.md) | Returns the health state of the object. This value will between 0.0 and `GetMaxHealth` |
+| `GetHealth` | Returns the health state of the object. This value will between 0.0 and `GetMaxHealth` |
 | [SetHealth](SetHealth.md) | Sets the health state of the object to `Health`. * Health state will be clamped between 1.0 and `GetMaxHealth`. * Health |
-| [GetMaxHealth](GetMaxHealth.md) | Returns the maximum health of the object. This value will be between 1.0 and Inf. |
-| [SetMaxHealth](SetMaxHealth.md) | Sets the maximum health state of the object. * MaxHealth will be clamped between 1.0 and Inf. * Current health state wil |
-| [Damage](Damage.md) | Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage. Use `Damag |
-| [DamagedEvent](DamagedEvent.md) | Signaled when damage is applied to the `damageable` object. |
-| [Enable](Enable.md) | Enable this object. |
-| [Disable](Disable.md) | Disable this object. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
-| [IsAnyVehicleInside](IsAnyVehicleInside.md) | Check if any vehicle is inside the service station. |
+| `GetMaxHealth` | Returns the maximum health of the object. This value will be between 1.0 and Inf. |
+| `SetMaxHealth` | Sets the maximum health state of the object. * MaxHealth will be clamped between 1.0 and Inf. * Current health state will be scaled up or down based on the scale difference between the old and new MaxHealth state. |
+| `Damage` | Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage. Use `Damage(:damage_args):void` when damage is being applied from a known instigator and source. |
+| `DamagedEvent` | Signaled when damage is applied to the `damageable` object. |
+| `Enable` | Enable this object. |
+| `Disable` | Disable this object. |
+| `IsEnabled` | Succeeds if the object is enabled, fails if it's disabled. |
+| `IsAnyVehicleInside` | Check if any vehicle is inside the service station. |

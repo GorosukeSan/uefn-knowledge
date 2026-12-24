@@ -4,16 +4,19 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- `OnBeginSimulation` runs before the devices are initialized, so devices such as DBNO cannot be obtained, probabilistically. The same goes for device references held in `@editable`: `npc_spawner_device.SpawnAt` called from `OnBeginSimulation` (directly, or immediately through a subscription to an already-started round) failed silently on v43.00.
+- `OnBeginSimulation` runs before the devices are initialized, so devices such as DBNO cannot be obtained, probabilistically. The same goes for device references held in `@editable`: `npc_spawner_device.SpawnAt` called from `OnBeginSimulation` (directly, or immediately through a subscription to an already-started round) failed silently on v43.00. Calling it at the top of a component's `OnSimulate` failed the same way (v44.10, 4 runs).
 - An `@editable` device reference on a Scene Graph component sometimes could not pick a device in the level, or the assignment was not saved. With MCP, only non-option `@editable` types can have a device reference written.
 - The `@editable` of a duplicated mechanism keeps pointing at the original's device.
 - Even when the Verse build passes, missing placement, missing tags and wrong settings are not detected. An entity with 0 tags receives no events.
 
 ## Solution
 
-### 0. Put the starting point of device use in `OnSimulate`
-- Whether it is an `@editable` device reference or a device found by tag, put the first calls (`Disable`, `SpawnAt`, event Subscribe, starting a round subscription) in `OnSimulate`, not `OnBeginSimulation`. At `OnBeginSimulation` the device side may not be ready yet.
-- If you start a round subscription in `OnBeginSimulation` (`SubscribeRoundStarted` runs immediately if already started), its callback runs with the devices uninitialized. Start the subscription itself in `OnSimulate`.
+### 0. Start driving devices at round start
+- To drive a device from a component, subscribe with `SubscribeRoundStarted` in `OnSimulate` and call the device inside the function you pass. Right as the game starts, devices are not ready yet, even through an `@editable` reference.
+- In v44.10, whether called from `OnBeginSimulation` or at the top of `OnSimulate`, `SpawnAt` returned `false`, the event of `Trigger` never arrived, and the position read (0, 0, 0). `Trigger` started working after about 1 second and `SpawnAt` after about 2 to 3 seconds. Inside the round-start function, `SpawnAt` worked on the first call.
+- Subscribing to events is fine at the top of `OnSimulate`.
+- If you start a round subscription in `OnBeginSimulation` (`SubscribeRoundStarted` runs immediately if already started), its callback runs with the devices uninitialized. Start the subscription itself in `OnSimulate`; you can then call devices inside the function you pass.
+- For when to fetch things other than devices (other entities, the Playspace), see item 1 of [InitializationAndSelfHealing](../02_SceneGraphDesign/InitializationAndSelfHealing.md).
 
 ### 1. Tag search + short-interval retry (inside suspends)
 - Use an empty class derived from `tag` as the tag, and write an extension function that retries `FindCreativeObjectsWithTag` every 0.1 s for up to 2 s. Put the waiting code inside a suspends context such as `OnSimulate`. Subscribe after it succeeds.
@@ -109,7 +112,7 @@ busy_marker_device := class(creative_device):
 
 ## Anti-patterns
 - Searching only once in `OnBeginSimulation` and silently stopping the feature on failure.
-- Calling an `@editable` device from `OnBeginSimulation` (or from a round subscription started there) (it fails before initialization; use `OnSimulate`).
+- Calling an `@editable` device from `OnBeginSimulation` (or from a round subscription started there) (it fails before initialization; use a round subscription started in `OnSimulate`).
 - Using "the build passed" as evidence that placement and settings are correct.
 - Not checking the reference targets after duplicating.
 

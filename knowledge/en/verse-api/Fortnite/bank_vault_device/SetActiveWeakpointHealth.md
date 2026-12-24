@@ -22,7 +22,7 @@ SetActiveWeakpointHealth<override>(NewHealth:float):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 今の弱点の体力を設定する（0 で壊れる。最大体力で頭打ち）。
+# Sets the health of the current weak point (0 destroys it. Capped at the maximum health).
 setactiveweakpointhealth_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

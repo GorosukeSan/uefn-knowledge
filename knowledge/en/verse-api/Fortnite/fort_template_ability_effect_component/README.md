@@ -22,7 +22,7 @@ fort_template_ability_effect_component<native><public> := class(ability_effect_c
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [OnBeginUse](OnBeginUse.md) |  |
-| [OnEndUse](OnEndUse.md) |  |
+| `OnBeginUse` | fort_template_ability_effect_component.OnBeginUse |
+| `OnEndUse` | fort_template_ability_effect_component.OnEndUse |
 | [CanCancel](CanCancel.md) |  |
 | [OnReceive](OnReceive.md) |  |

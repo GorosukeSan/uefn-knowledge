@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 乗り物の現在の運転手を`[]agent`で返す。通常は1人。
+# Returns the current drivers of the vehicle as a `[]agent`. Usually there is one.
 getdrivers_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -37,5 +37,5 @@ getdrivers_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Agents := Vehicle.GetDrivers()
-            Print("GetDrivers: {Agents.Length} 人")
+            Print("GetDrivers: {Agents.Length} agents")
 ```

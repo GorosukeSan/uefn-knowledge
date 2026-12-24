@@ -34,7 +34,7 @@ iscounted_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsCounted[Agent]):
-            Print("数に入っている")
+            Print("Included in the count")
         else:
-            Print("数に入っていない")
+            Print("Not included in the count")
 ```

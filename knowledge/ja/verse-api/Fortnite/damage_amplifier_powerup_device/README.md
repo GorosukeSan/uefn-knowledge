@@ -20,5 +20,5 @@ damage_amplifier_powerup_device<public> := class<concrete><final>(powerup_device
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
-| [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Damage Amplifier Powerup, this is the damage multiplier. |
+| [SetMagnitude](SetMagnitude.md) | パワーアップの *Magnitude* を設定する。デバイスで決めた最小・最大に丸められ、すでに適用中の効果には反映されない。Damage Amplifier Powerup ではダメージ倍率にあたる。 |
+| [GetMagnitude](GetMagnitude.md) | パワーアップの現在の *Magnitude* を返す。Damage Amplifier Powerup ではダメージ倍率にあたる。 |

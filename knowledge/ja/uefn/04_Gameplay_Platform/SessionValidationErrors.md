@@ -39,7 +39,7 @@ MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD
 | 状態 | エディタの見え方 | 起きること | 直し方 |
 |---|---|---|---|
 | 必須の`@editable`（既定値なし）に値が入っていない | 数値は0に見えます（MCPの読み取りも0） | 検証で「未初期化のプロパティ」と出て、セッションが始まりません。BuildAllは通ります | 0でよいときも一度入力します。0から0への書き込みは保存データに残らなかったので、別の値を入れてから0に戻します |
-| 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、島のVerseがすべて止まります | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
+| 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、Verseが止まります（止まる範囲は[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10） | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
 | ゲームが動いている間に、必須の欄を持つcomponentをエディタで足した | 足せます | 値を入れる前の空の状態が動いているゲームに伝わり、`Attempt to read a NULL value`でVerseが止まります | 足す前にゲームを止めます（MCPなら`StopGame`） |
 
 前の2つは、`.uasset`を読めば分かります。未設定の欄は保存データに欄の名前ごと無く、空の参照は名前があって中身が0です。保存の後に機械で点検できます。
@@ -49,6 +49,18 @@ MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD
 未保存の物は無いのに、開始もプッシュも`Save Packages To Revision Control`で止まることがあります。ログには`SourceControl: Error: Failed to stage path …/Saved/Canvas/Lore/…, path is a nested repository`と出ます。
 
 原因は、`.loreignore`に`Saved`の除外が無いことです。古い`.urcignore`だけがあるプロジェクトに、数行だけの`.loreignore`を足すと、`.urcignore`の除外が丸ごと使われなくなります。直すときは、`.urcignore`の中身を`.loreignore`に写してから、足したい行を最後に書いてあげてください。
+
+### 1.3 ファイルの数が上限を超えて始まらない
+
+ビルドもアップロード前の検証も通ったのに、セッションの準備の途中で止まることがあります。v44.10のログには、次の文が出ました。
+
+```
+Module version has too many staged files after validation. Count: 1115, Maximum: 1024. Content-Sentry generated more files than allowed.
+```
+
+`Count`が今の数、`Maximum`が上限です。エラーの番号は`candidate_handler_too_many_staged_files`です。このときのプロジェクトには`.verse`が1,073個あったので、`.verse`だけで上限の1024を超えていました。文には、検証の側（Content-Sentry）が作ったファイルで増えた、ともあります。`.verse`が1024個より少なくても、余裕を持たせておきましょう。
+
+直すときは、同じフォルダにある、関連する小さい`.verse`を1つのファイルにまとめて、数を減らします。ログの文から探す場合は、[05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)を見てください。
 
 ### 2. Verseクラスが読めない状態で保存しない
 
@@ -112,3 +124,4 @@ Verseを作り直すと、ロック中のentityの部品が、古いクラスの
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)
+- [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

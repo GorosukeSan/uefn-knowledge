@@ -26,9 +26,9 @@ fort_attach_to_entity_camera_modifier<native><public> := class<concrete>(camera_
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `TargetEntity` `@editable` | `var TargetEntity<native><public>:entity = external {}` | Entity to attach to. |
-| `ShouldFollowTranslation` `@editable` | `var ShouldFollowTranslation<native><public>:logic = external {}` | Modify the render location to attach to the target's location? |
-| `ShouldFollowOrientation` `@editable` | `var ShouldFollowOrientation<native><public>:logic = external {}` | Modify the render rotation to attach to the target's rotation? |
+| `TargetEntity` `@editable` | `var TargetEntity<native><public>:entity = external {}` | 取り付ける先の entity。 |
+| `ShouldFollowTranslation` `@editable` | `var ShouldFollowTranslation<native><public>:logic = external {}` | 描画位置を変更して、対象の位置に取り付けるかどうか。 |
+| `ShouldFollowOrientation` `@editable` | `var ShouldFollowOrientation<native><public>:logic = external {}` | 描画の回転を変更して、対象の回転に取り付けるかどうか。 |
 
 ## 挙動のまとめ
 - Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。

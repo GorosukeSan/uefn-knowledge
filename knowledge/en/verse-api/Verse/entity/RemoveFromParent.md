@@ -1,7 +1,41 @@
 # entity.RemoveFromParent
 
-> Summary: Removes this entity from its parent. This is used to remove entities from the scene. * Components on this entity and its children will run through `OnEndSimulation` -> `OnRemovingFromScene`. * Entity can be added back later by using `NewParent.AddEntities`.
+> Summary: Detaches an entity from its parent and removes it from the scene. Use it for anything you want gone, such as a collected coin or a broken wall.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+It does not destroy the entity: as long as you hold a reference, `AddEntities` can bring the same one back.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Goes on the parent of the bridge. Bridge is one of its children
+drawbridge_component<public> := class<final_super>(component):
+    @editable
+    Bridge<public>:entity
+
+    @editable
+    HiddenSeconds:float = 3.0
+
+    # We still hold the reference while it is detached, so the same entity comes back
+    OpenForAWhile<public>()<suspends>:void =
+        Bridge.RemoveFromParent()
+        defer:
+            Entity.AddEntities(array{Bridge})
+        Sleep(HiddenSeconds)
+```
+
+The line that brings the bridge back is in a `defer`, so the bridge does not stay missing if this function is cancelled during `Sleep`.
+
+## Behavior and notes
+Removal cancels `OnSimulate` on the entity and its descendants, then runs `OnEndSimulation` and `OnRemovingFromScene`. When the entity comes back it does not resume; everything starts over from `OnAddedToScene`.
+
+If you call `Entity.RemoveFromParent()` from your own `OnSimulate`, that `OnSimulate` stops too. Finish work such as adding points or playing a sound before the call.
+
+It does not suit something that disappears and later restores itself, because the `OnSimulate` that would restore it has stopped. In that case keep the entity and turn off `Visible` and `Queryable` on its [mesh_component](../mesh_component/README.md). Removing and restoring from another entity, as in the sample, is fine.
+
+Calling it on an entity without a parent does nothing, so there is no need to guard against a second call.
 
 ## Declaration
 ```verse
@@ -11,27 +45,5 @@
 RemoveFromParent<native><final><public>():void
 ```
 
-## Properties (from the declaration)
-- `<final>`: cannot be overridden in a derived class
-- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-- v44.00: `After RemoveFromParent of a child` → `children=0 hasParent=false sim=false`
-- v44.00: `Put the removed child back with AddEntities` → `children=1 sim=true`
-- v44.00: `RemoveFromParent a child that has a grandchild (state of the grandchild)` → `grandchildParentIsK=true grandchildSim=false`
-- v44.00: `RemoveFromParent on an entity without a parent` → `no error`
-- v44.00: `Attach probe_component to a child and RemoveFromParent, and check with the component lifecycle and the count under the simulation entity` → `simDesc before=33 after=32 log=Added,Begin,Simulate,End,Removing inScene=f` — second direction: children=0 hasParent=false sim=false
-- v44.00: `Put the removed child (with a component) back with AddEntities and look at the component lifecycle and IsInScene` → `log=Added,Begin,Simulate,End,Removing,Added,Begin,Simulate inScene=t simulating=t descP=2` — Other direction: children=1 sim=true
-
-## Specification
-- Calling it on an entity with no parent (root or outside the scene) causes no error (matches the UEFN editor record).
-- The removed entity, if simulating, goes through `EndSimulation` to `OnRemovingFromScene`. The component calls are End → Removing (UEFN editor record).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-
-# 親から外す（シーンからも消える）
-Detach(E:entity):void =
-    E.RemoveFromParent()
-```
+## Related
+- [Coins that respawn](../../../uefn/06_Samples/CoinPickup.md)

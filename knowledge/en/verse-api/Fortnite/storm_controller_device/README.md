@@ -42,9 +42,9 @@ storm_controller_device<public> := class<abstract><epic_internal>(creative_devic
 | Function | Description (digest) |
 | --- | --- |
 | [GenerateStorm](GenerateStorm.md) | Generates the storm. *Generate Storm On Game Start* must be set to *No* if you choose to use `GenerateStorm`. |
-| [DestroyStorm](DestroyStorm.md) | Destroys the storm. |
-| [TeleportTo](TeleportTo.md) | Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the |
-| [MoveTo](MoveTo.md) | Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Exis |
+| `DestroyStorm` | Destroys the storm. |
+| `TeleportTo` | Teleports the `storm_controller_device` to the specified `Position` and `Rotation`. Existing storms will not target the new location, but newly generated storms will. |
+| `MoveTo` | Moves the `storm_controller_device` to the specified `Position` and `Rotation` over the specified time, in seconds. Existing storms will not target the new location, but newly generated storms will. |
 
 ## Notes
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

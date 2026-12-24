@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# アクティブなウィークポイントの体力を `float` で返す。
+# Returns the health of the active weak point as a `float`.
 getactiveweakpointhealth_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}
@@ -37,7 +37,7 @@ getactiveweakpointhealth_example := class(creative_device):
 
     Use(Target:bank_vault_interface):void =
         if (Value := Target.GetActiveWeakpointHealth[]):
-            Print("GetActiveWeakpointHealth の結果: {Value}")
+            Print("GetActiveWeakpointHealth result: {Value}")
         else:
-            Print("GetActiveWeakpointHealth が失敗した")
+            Print("GetActiveWeakpointHealth failed")
 ```

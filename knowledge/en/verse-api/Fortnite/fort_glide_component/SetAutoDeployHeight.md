@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# グライダーが自動展開される高度を設定する。
+# Sets the height at which the glider deploys automatically.
 setautodeployheight_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -24,6 +24,6 @@ elimination_feed_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Activate](Activate.md) | Activates this device. `Agent` is used as the instigator of the action. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Activate` | Activates this device. `Agent` is used as the instigator of the action. |

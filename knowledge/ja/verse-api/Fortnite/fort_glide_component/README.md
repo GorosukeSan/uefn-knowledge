@@ -60,12 +60,12 @@ fort_glide_component<native><public> := class<final_super><epic_internal>(compon
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `LateralFriction` `@editable` | `var<private> LateralFriction<native><public>:float = external {}` | Horizontal friction applied while gliding, damping lateral drift. |
-| `MaxLateralSpeed` `@editable` | `var<private> MaxLateralSpeed<native><public>:float = external {}` | Maximum horizontal speed while gliding, in cm/s. |
-| `TerminalVelocity` `@editable` | `var<private> TerminalVelocity<native><public>:float = external {}` | Maximum downward speed while gliding, in cm/s. |
-| `GliderRedeploy` `@editable` | `var<private> GliderRedeploy<native><public>:logic = external {}` | If true, the glider can be redeployed mid-air when the character is at a sufficient height. |
-| `MinimumDeployHeight` `@editable` | `var<private> MinimumDeployHeight<native><public>:float = external {}` | Minimum height above the ground at which the glider can be deployed, in cm. |
-| `AutoDeployHeight` `@editable` | `var<private> AutoDeployHeight<native><public>:float = external {}` | Height above the ground at which the glider deploys automatically, in cm. |
+| `LateralFriction` `@editable` | `var<private> LateralFriction<native><public>:float = external {}` | 滑空中にかかる水平方向の摩擦。横へ流れる動きを抑える。 |
+| `MaxLateralSpeed` `@editable` | `var<private> MaxLateralSpeed<native><public>:float = external {}` | 滑空中の水平方向の最大速度（cm/s）。 |
+| `TerminalVelocity` `@editable` | `var<private> TerminalVelocity<native><public>:float = external {}` | 滑空中の下向きの最大速度（cm/s）。 |
+| `GliderRedeploy` `@editable` | `var<private> GliderRedeploy<native><public>:logic = external {}` | trueの場合、キャラクターが十分な高さにいれば、空中でグライダーを開き直せる。 |
+| `MinimumDeployHeight` `@editable` | `var<private> MinimumDeployHeight<native><public>:float = external {}` | グライダーを開ける地面からの最低の高さ（cm）。 |
+| `AutoDeployHeight` `@editable` | `var<private> AutoDeployHeight<native><public>:float = external {}` | グライダーが自動で開く地面からの高さ（cm）。 |
 | `EnterGlideEvent` | `EnterGlideEvent<native><public>:listenable(entity) = external {}` |  |
 | `ExitGlideEvent` | `ExitGlideEvent<native><public>:listenable(entity) = external {}` |  |
 

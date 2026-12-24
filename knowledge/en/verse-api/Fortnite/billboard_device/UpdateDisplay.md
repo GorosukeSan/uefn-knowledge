@@ -21,7 +21,7 @@ UpdateDisplay<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 現在の *Text* を表示するようデバイスの表示を更新する。
+# Updates the device display to show the current *Text*.
 updatedisplay_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}

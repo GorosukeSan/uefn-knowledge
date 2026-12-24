@@ -43,4 +43,4 @@ Run():void =
 
 ## Related
 - [char](char.md) / [array](array.md) / [comparison](comparison.md) / [message](message.md)
-- API: [Slice](../verse-api/Verse/array/Slice.md) / [Find](../verse-api/Verse/array/Find.md) / [ToString](../verse-api/Verse/Verse/ToString.md) / [Join](../verse-api/Verse/Verse/Join.md)
+- API: [Slice](../verse-api/Verse/array/README.md) / [Find](../verse-api/Verse/array/README.md) / [ToString](../verse-api/Verse/Verse/ToString.md) / [Join](../verse-api/Verse/Verse/Join.md)

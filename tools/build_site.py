@@ -54,6 +54,27 @@ def write_page_scripts(out: Path) -> int:
     return n
 
 
+def write_redirects(out: Path) -> int:
+    """型のページにまとめた旧ページの住所に、いちばん近い親のページへの転送を置く。"""
+    n = 0
+    for line in (ROOT / "tools" / "moved-pages.txt").read_text(encoding="utf-8").splitlines():
+        if not line or line.startswith("#"):
+            continue
+        for lang in ("ja", "en"):
+            old = out / lang / (line[:-len("README.md")] + "index.html" if line.endswith("README.md") else line[:-3] + ".html")
+            home = old.parent.parent if old.name == "index.html" else old.parent
+            while not (home / "index.html").exists() and home != out:
+                home = home.parent
+            if old.exists() or home == out:
+                continue
+            to = "/" + home.relative_to(out).as_posix() + "/"
+            old.parent.mkdir(parents=True, exist_ok=True)
+            old.write_text(f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">'
+                           f'<link rel="canonical" href="https://knowledge.gorosuke.net{to}"><meta http-equiv="refresh" content="0; url={to}"><a href="{to}">{to}</a></html>\n', encoding="utf-8")
+            n += 1
+    return n
+
+
 def make_zip(out: Path, zip_path: Path) -> None:
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
     (out / "README_OFFLINE.txt").write_text(LOCAL_README.format(version=version), encoding="utf-8")
@@ -89,6 +110,7 @@ def main() -> int:
             shutil.copy2(ROOT / "search.html", out / name)
     else:
         subprocess.run(["node", str(ROOT / "tools" / "prerender.mjs"), str(out)], check=True)
+        print(f"{write_redirects(out)} redirects")
     for name in FILES if zip_path else [f for f in FILES if not f.startswith("search-index")]:
         shutil.copy2(ROOT / name, out / name)
     shutil.copytree(ROOT / "knowledge", out / "knowledge", ignore=only_published)

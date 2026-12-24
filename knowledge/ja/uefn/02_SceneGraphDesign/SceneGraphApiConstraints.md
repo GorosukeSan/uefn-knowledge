@@ -162,7 +162,7 @@ snap_to_ground_component := class<final_super>(component):
 
 デルタのScaleは`vector3{}`（ゼロ）にします。`PlayOnStart=false`にして、別のcomponentから`Play()`や`Pause()`してください。毎フレーム位置を同期しなくても、全員の画面で滑らかに動きます。
 
-開いた位置で保持している間は、SetGlobalTransformでは戻りません。`Stop`は、digestの説明では「初期状態に戻す」ですが、v44.00のセッションで移動の途中に呼ぶと、その場に止まりました。戻したい場合は、現在位置から配置位置への差分デルタを、短時間のoneshotで再生してあげます。
+動き終わった物は、`SetGlobalTransform`で元の位置へ戻せます。再生中に書いても次のフレームで動きの位置に上書きされるので、先に`Stop`か`Pause`で止めてください。`Stop`は、digestの説明では「初期状態に戻す」ですが、呼ぶだけではその場に残ります（v44.10）。なめらかに戻したい場合は、現在位置から配置位置への差分デルタを、短時間のoneshotで再生します。
 
 ### 7. ライトは基底で取るか派生で取るか
 
@@ -190,9 +190,9 @@ snap_to_ground_component := class<final_super>(component):
 
 ### 10. コリジョンは人ごとに変えられない
 
-「下からすり抜けて上に乗れる」足場を作りたい場面があるかと思います。この場合は、メッシュは固いままにします。そして真下から上昇中のプレイヤーを、SetGlobalTransformで上面へ移してあげましょう。
+「下からすり抜けて上に乗れる」足場を作りたい場面があるかと思います。この場合は、メッシュは固いままにします。そして真下から上昇中のプレイヤーを、`fort_character.TeleportTo[]`で上面へ移してあげましょう。向きには今の視点（`GetGlobalViewTransform().Rotation`）を渡すと、カメラの向きが変わりません。
 
-ただし、v44.00のリリースノートによると、プレイヤーキャラクターのentityに`SetGlobalTransform`すると、カメラの向きも一緒に回ります。持ち上げるだけなら、今の`GetGlobalTransform()`のRotationを残して、Translationだけ変えてください。
+`TeleportTo[]`は失敗することもあるので、着いた位置を確かめてください。キャラクターのentityに`SetGlobalTransform`を書いても移せます。どちらも、行き先が床から浮いていると引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。entityに書く場合は、カメラの向きも一緒に回ります（v44.00のリリースノート）。`GetGlobalTransform()`のRotationを残し、Translationだけ変えたtransformを渡しましょう。
 
 ### 11. メッシュをNPCのナビに含めるか（`CanAffectNavigation`、v43）
 

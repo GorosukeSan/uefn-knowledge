@@ -23,7 +23,7 @@ ClearTarget<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 標的を外して探し直す。
+# Clears the target and searches again.
 cleartarget_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

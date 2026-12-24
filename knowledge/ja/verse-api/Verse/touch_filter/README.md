@@ -1,6 +1,6 @@
 # touch_filter
 
-> 要約: Predicate invoked per touch_detection_event; deciding delivers the event to the subscriber.
+> 要約: touch_detection_event ごとに呼ばれる述語。成功すると、そのイベントが購読者に届く。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 宣言

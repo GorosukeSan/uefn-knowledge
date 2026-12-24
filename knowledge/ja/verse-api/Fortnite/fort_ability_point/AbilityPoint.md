@@ -1,6 +1,6 @@
 # fort_ability_point.AbilityPoint
 
-> 要約: Called once when the timeline reaches Time. Canceled when the ability ends if it is still running; work started with `spawn` keeps running.
+> 要約: timeline が Time に達したときに 1 回呼ばれる。ability の終了時にまだ実行中であればキャンセルされる。`spawn` で始めた処理は実行し続ける。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言

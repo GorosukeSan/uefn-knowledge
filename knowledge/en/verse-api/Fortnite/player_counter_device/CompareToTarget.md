@@ -32,8 +32,8 @@ comparetotarget_example := class(creative_device):
         Device.CompareToTarget()
 
     OnSucceeded():void =
-        Print("人数が目標に届いた")
+        Print("The player count reached the target")
 
     OnFailed():void =
-        Print("人数が目標に届かない")
+        Print("The player count has not reached the target")
 ```

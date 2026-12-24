@@ -17,8 +17,8 @@ play_animation_controller<native><public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [PlayAndAwait](PlayAndAwait.md) | Play an animation sequence. |
-| [Play](Play.md) | Start an animation sequence and obtain an instance to query and manipulate. |
+| `PlayAndAwait` | アニメーションシーケンスを再生し、終了または中断まで待機して`play_animation_result`を返す（`<suspends>`）。`Play`と同じオプション引数を取る。 |
+| `Play` | アニメーションシーケンスを開始し、状態の取得や操作ができる`play_animation_instance`を返す。`?Layer`・`?PlayRate`・`?PlayCount`・`?StartPositionSeconds`・`?BlendInTime`・`?BlendOutTime`で再生方法を指定できる。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

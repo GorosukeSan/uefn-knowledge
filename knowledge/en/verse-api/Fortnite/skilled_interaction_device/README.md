@@ -218,9 +218,9 @@ skilled_interaction_device<public> := class<concrete><final>(creative_device_bas
 | [BeginInteraction](BeginInteraction.md) | Begins the interaction for the provided `agent`. Will cancel any other interactions already in progress for the `agent` |
 | [EndInteraction](EndInteraction.md) | Cancels the interaction, if in progress, for the provided `agent`. Does not clear the queue of any agent awaiting intera |
 | [RemoveFromQueue](RemoveFromQueue.md) | Remove `agent`(s) from the queue, has the option to remove all entries that exist for that agent or not This does not en |
-| [ClearQueue](ClearQueue.md) | Clears the queue of all `agent`(s). Returns an array of all the players that were still in the queue. |
-| [GetQueue](GetQueue.md) | Gets the queue of `agent`(s) who are awaiting interaction. |
-| [GetInteractingAgents](GetInteractingAgents.md) | Gets the `agent`(s) who are currently interacting |
-| [Enable](Enable.md) | Enable this device. |
-| [Disable](Disable.md) | Disable this device. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it's disabled. |
+| `ClearQueue` | Clears the queue of all `agent`(s). Returns an array of all the players that were still in the queue. |
+| `GetQueue` | Gets the queue of `agent`(s) who are awaiting interaction. |
+| `GetInteractingAgents` | Gets the `agent`(s) who are currently interacting |
+| `Enable` | Enable this device. |
+| `Disable` | Disable this device. |
+| `IsEnabled` | Succeeds if the object is enabled, fails if it's disabled. |

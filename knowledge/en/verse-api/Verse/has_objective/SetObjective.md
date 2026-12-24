@@ -22,6 +22,6 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 ReplaceObjective(Holder:has_objective, NewObjective:objective)<transacts>:void =
-    # 保持している目標を差し替える
+    # Replace the held objective
     Holder.SetObjective(NewObjective)
 ```

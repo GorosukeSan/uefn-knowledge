@@ -35,6 +35,6 @@ ride_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人を一番近い野生動物に乗せる。
+        # Puts whoever pressed it on the nearest wildlife.
         Device.Ride(Agent)
 ```

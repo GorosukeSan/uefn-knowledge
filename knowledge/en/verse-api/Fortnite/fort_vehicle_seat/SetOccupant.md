@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `Agent`をこのシートに座らせようとする。座席が埋まっている、または座れない場合は失敗する（`<decides>`）。`false`を渡すと座っている`agent`を降ろす。
+# Tries to seat `Agent` in this seat. Fails if the seat is occupied or cannot be used (`<decides>`). Passing `false` removes the seated `agent`.
 setoccupant_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -39,7 +39,7 @@ setoccupant_example := class(creative_device):
             Seat := Vehicle.GetSeats()[0]
         then:
             if (Seat.SetOccupant[false]):
-                Print("SetOccupant が成功した")
+                Print("SetOccupant succeeded")
             else:
-                Print("SetOccupant が失敗した")
+                Print("SetOccupant failed")
 ```

@@ -73,22 +73,22 @@ disguise_device<public> := class<concrete><final>(creative_device_base, enableab
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ApplyDisguiseEvent` | `ApplyDisguiseEvent<public>:listenable(player) = external {}` | Signaled when a disguise from this device is successfully applied to `player`. |
-| `ApplyAnyDisguiseEvent` | `ApplyAnyDisguiseEvent<public>:listenable(player) = external {}` | Signaled when any disguise is successfully applied to `player`. Includes disguises applied by any disguise device, or by a disguise kit. |
-| `BreakDisguiseEvent` | `BreakDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | Signaled when a disguise applied by this device on `player` is broken. The second optional `agent` describes who broke the disguise (the damage source if broken |
-| `BreakAnyDisguiseEvent` | `BreakAnyDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | Signaled when any applied disguise on `player` is broken. Includes disguises applied by any disguise device, or by a disguise kit. The second optional `agent` d |
-| `RemoveDisguiseEvent` | `RemoveDisguiseEvent<public>:listenable(player) = external {}` | Signaled when a disguise applied by this device on `player` is removed. Removal can occur from calling the *Remove Disguise* function, or from getting replaced |
-| `RemoveAnyDisguiseEvent` | `RemoveAnyDisguiseEvent<public>:listenable(player) = external {}` | Signaled when any applied disguise on `player` is removed. Includes disguises applied by any disguise device, or by a disguise kit. Removal can occur from calli |
-| `ShouldApplyDisguiseOnPlayerSpawn` | `var ShouldApplyDisguiseOnPlayerSpawn<public>:logic = external {}` | Maps to the user option for *Should Apply Disguise on Spawn*. If this is true, the device will apply a disguise to the player as soon as they spawn, so long as |
+| `ApplyDisguiseEvent` | `ApplyDisguiseEvent<public>:listenable(player) = external {}` | この device の変装が `player` に正常に適用されたときに通知する。 |
+| `ApplyAnyDisguiseEvent` | `ApplyAnyDisguiseEvent<public>:listenable(player) = external {}` | 何らかの変装が `player` に正常に適用されたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。 |
+| `BreakDisguiseEvent` | `BreakDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | この device が `player` に適用した変装が破られたときに通知する。2 つ目の任意の `agent` は、変装を破った者（ダメージや脱落で破れた場合はダメージの原因）を表す。変装が破れる条件は device のユーザーオプションで設定する。 |
+| `BreakAnyDisguiseEvent` | `BreakAnyDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | `player` に適用されていた何らかの変装が破られたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。2 つ目の任意の `agent` は、変装を破った者（ダメージや脱落で破れた場合はダメージの原因）を表す。変装が破れる条件は device のユーザーオプションで設定する。 |
+| `RemoveDisguiseEvent` | `RemoveDisguiseEvent<public>:listenable(player) = external {}` | この device が `player` に適用した変装が解除されたときに通知する。解除は、*Remove Disguise* 関数の呼び出しや、別の変装への置き換えで起こる。変装が破られた場合、この event は発火しない。 |
+| `RemoveAnyDisguiseEvent` | `RemoveAnyDisguiseEvent<public>:listenable(player) = external {}` | `player` に適用されていた何らかの変装が解除されたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。解除は、*Remove Disguise* 関数の呼び出しや、別の変装への置き換えで起こる。変装が破られた場合、この event は発火しない。 |
+| `ShouldApplyDisguiseOnPlayerSpawn` | `var ShouldApplyDisguiseOnPlayerSpawn<public>:logic = external {}` | *Should Apply Disguise on Spawn* ユーザーオプションに対応する。true の場合、プレイヤーが device のフィルターオプションを満たしていれば、スポーンしてすぐに device がそのプレイヤーに変装を適用する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [ApplyDisguise](ApplyDisguise.md) | Applies the disguise to the provided `player`. If the provided `player` does not pass the device's filter settings, or i |
-| [RemoveDisguise](RemoveDisguise.md) | Removes the disguise applied by this device, if it exists, from the provided `player`. |
-| [RemoveAnyDisguise](RemoveAnyDisguise.md) | Removes any applied disguise from `player`. Includes disguises applied by any disguise device, or by a disguise kit. |
-| [IsDisguiseApplied](IsDisguiseApplied.md) | Succeeds if the provided `player` has a disguise applied from this device. |
-| [IsAnyDisguiseApplied](IsAnyDisguiseApplied.md) | Succeeds if the provided `player` has any disguise applied. Includes disguises applied by any disguise device, or by a d |
-| [Enable](Enable.md) | Enables this device, allowing it to listen for inputs. |
-| [Disable](Disable.md) | Disables this device, preventing it from listening to inputs. Disguises applied by this device are not removed when the |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it is disabled. |
+| [ApplyDisguise](ApplyDisguise.md) | `player` にディスガイズを適用する。デバイスのフィルターを通らない場合や、別のディスガイズがあり *Stomp Existing Disguise* が false の場合は適用されない。 |
+| [RemoveDisguise](RemoveDisguise.md) | このデバイスが適用したディスガイズがあれば、`player` から解除する。 |
+| [RemoveAnyDisguise](RemoveAnyDisguise.md) | `player` から適用中のディスガイズを解除する。他のディスガイズデバイスやディスガイズキットによるものも含む。 |
+| [IsDisguiseApplied](IsDisguiseApplied.md) | `player` にこのデバイスのディスガイズが適用されていれば成功する（`<decides>`）。 |
+| [IsAnyDisguiseApplied](IsAnyDisguiseApplied.md) | `player` に何らかのディスガイズが適用されていれば成功する（`<decides>`）。他のディスガイズデバイスやディスガイズキットによるものも含む。 |
+| [Enable](Enable.md) | このデバイスを有効にし、入力を待ち受けるようにする。 |
+| [Disable](Disable.md) | このデバイスを無効にし、入力の待ち受けを止める。このデバイスが適用したディスガイズは無効化しても解除されない。 |
+| [IsEnabled](IsEnabled.md) | 有効なら成功し、無効なら失敗する（`<decides>`）。 |

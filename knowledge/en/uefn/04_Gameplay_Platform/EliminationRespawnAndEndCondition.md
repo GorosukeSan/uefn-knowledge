@@ -23,8 +23,10 @@
 - Keep a set of players who have already spawned once in the same round, and broadcast only the second and later as respawns.
 - If you find the device by tag (up to 2 s) and only then subscribe to `TeamMemberSpawnedEvent`, the notification of a first spawn that happened before subscribing does not arrive, and the first/re-spawn judgement is off by one. Do not make the first-time judgement depend on the spawn event; initialize players as "spawned" at the time of `GetPlayers()`.
 
-### 3. Re-establish subscriptions and references after a respawn
-- In `RespawnedEvent`, re-establish the camera's follow target, whatever you attached to the character entity, and that entity's subscriptions on the new entity. If you re-establish a `fort_character` subscription, always `Cancel` the old one so events do not arrive twice. Comparing whether `fort_character` differs from before does not detect the return, because the same value comes back (v44.10). Check whether `IsActive[]` failed once.
+### 3. After a respawn, re-establish what was attached to the entity and references to it
+- In `RespawnedEvent`, re-establish the camera's follow target, whatever you attached to the character entity, and that entity's subscriptions on the new entity. 
+- Do not re-subscribe to `fort_character` events (such as `EliminatedEvent`) on every respawn: in v44.10 the subscription keeps working, so one elimination would then notify you twice. Remember the `fort_character` you subscribed to, and only when a different one comes back, `Cancel` the old subscription and subscribe again. There is then always exactly one subscription, whether or not the object changes ([EliminationStreak](../06_Samples/EliminationStreak.md)).
+- Comparing whether `fort_character` differs from before does not detect the return, because the same value comes back (v44.10). Check whether `IsActive[]` failed once.
 - A new character may not be valid immediately, so obtain it with a finite retry such as up to 10 times at 0.1 s intervals.
 - If you treat the global "respawn notification" as leaving, you also remove players who merely came back from an elimination. Judge membership with each feature's own membership list, and do not remove membership on a respawn notification. Keep a player who was eliminated and respawned in the membership, and do not change the denominator of the wipe-out judgement.
 

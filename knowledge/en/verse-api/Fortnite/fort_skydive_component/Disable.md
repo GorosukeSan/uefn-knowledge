@@ -22,7 +22,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# スカイダイブコンポーネントを無効にする。
+# Disables the skydive component.
 disable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

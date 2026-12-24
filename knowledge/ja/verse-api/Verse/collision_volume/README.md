@@ -23,14 +23,14 @@ collision_volume<native><public> := class<abstract>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Collidable` | `var Collidable<public>:logic = external {}` | Enable/disable collision on this volume. |
-| `Queryable` | `var Queryable<public>:logic = external {}` | Enable/disable spatial queries against this volume. |
+| `Collidable` | `var Collidable<public>:logic = external {}` | この volume の衝突を有効/無効にする。 |
+| `Queryable` | `var Queryable<public>:logic = external {}` | この volume に対する空間クエリを有効/無効にする。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetLocalTransform](GetLocalTransform.md) | Get the transform of this volume in the space of its owner (usually a component on an entity) |
-| [SetLocalTransform](SetLocalTransform.md) | Set the transform of this volume in the space of its owner (usually a component on an entity) |
+| [GetLocalTransform](GetLocalTransform.md) | 体積のローカル transform を返す。 |
+| [SetLocalTransform](SetLocalTransform.md) | 体積の、持ち主（entity の component など）に対するローカル transform を設定する。 |
 
 ## 実機での挙動
 - v44.10: 作って置いただけでは人は乗れず、壁にもならない。`FindOverlapHits` / `FindSweepHits` に渡す形として使う。当たりの結果で得た `TargetVolume` を書き換えても元の mesh は変わらない（→ MeshCollision）

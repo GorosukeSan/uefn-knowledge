@@ -6,12 +6,12 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [CubicBezier](CubicBezier.md) | Make a cubic bezier interpolation function. |
-| [Linear](Linear.md) | Linear interpolation function. `Linear` animations move at a constant speed. |
-| [Ease](Ease.md) | Ease interpolation function. `Ease` animations start slowly, speed up, then end slowly. The speed of the animation is sl |
-| [EaseIn](EaseIn.md) | Ease-in interpolation function. `EaseIn` animations start slow, then speed up towards the end. |
-| [EaseOut](EaseOut.md) | Ease-out interpolation function. `EaseOut` animations start fast, then slow down towards the end. |
-| [EaseInOut](EaseInOut.md) | Ease-in-out interpolation function. `EaseInOut` animations are similar to `Ease` but the start and end animation speed i |
+| [CubicBezier](CubicBezier.md) | 3 次ベジェのイージング関数を作る（CSS の cubic-bezier と同じ 4 つの値）。 |
+| [Linear](Linear.md) | 線形のイージング（入力をそのまま返す）。 |
+| [Ease](Ease.md) | 標準のイージング（ゆっくり始まりゆっくり終わる、CSS の ease 相当）。 |
+| [EaseIn](EaseIn.md) | ゆっくり始まるイージング。 |
+| [EaseOut](EaseOut.md) | ゆっくり終わるイージング。 |
+| [EaseInOut](EaseInOut.md) | ゆっくり始まりゆっくり終わるイージング。 |
 
 ## 実機での挙動
 - v44.00: `Easing の 5 関数を 0.25 で評価` → `linear=0.250000 ease=0.408511 in=0.093465 out=0.378138 inout=0.129162`

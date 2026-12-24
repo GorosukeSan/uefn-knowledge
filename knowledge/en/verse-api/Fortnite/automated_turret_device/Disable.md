@@ -21,7 +21,7 @@ Disable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# タレットを止める（閉じて、近づいても動かない）。
+# Disables the turret (it closes and does not react when approached).
 disable_example := class(creative_device):
     @editable
     Target:automated_turret_device = automated_turret_device{}

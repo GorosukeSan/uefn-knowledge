@@ -26,6 +26,6 @@ startcooldown_example := class(creative_device):
     Device:nitro_hoop_device = nitro_hoop_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 5 秒間クールダウンに入れる。
+        # Puts it into cooldown for 5 seconds.
         Device.StartCooldown(5.0)
 ```

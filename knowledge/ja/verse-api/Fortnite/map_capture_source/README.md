@@ -1,6 +1,6 @@
 # map_capture_source
 
-> 要約: Map image rendered live from the world.
+> 要約: ワールドからリアルタイムに描画するマップ画像。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

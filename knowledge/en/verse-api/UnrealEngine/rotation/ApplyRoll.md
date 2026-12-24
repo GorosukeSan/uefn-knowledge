@@ -15,7 +15,7 @@
 
 ## Specification
 - Implementation: `InitialRotation.Quaternion * FQuat(ForwardVector, -RollClockwiseRadians)` (rotates around local +X with the sign reversed).
-- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
+- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
 - editor record (with Roll 45, Y → (0, 0.707, -0.707)).
 

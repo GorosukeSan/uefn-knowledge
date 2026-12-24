@@ -33,7 +33,7 @@ my_channel := class(log_channel){}
 
 Run():void =
     Logger := log{Channel := my_channel}
-    # 重大さを付けて出力する
+    # Output with a severity
     Logger.Print("loading finished", ?Level := log_level.Normal)
     Logger.Print("low health", ?Level := log_level.Warning)
 ```

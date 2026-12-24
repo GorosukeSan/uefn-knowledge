@@ -24,7 +24,7 @@ easeable<public> := interface<epic_internal>(cancelable):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [EaseOut](EaseOut.md) | Trigger an ease-out. Triggering an ease-out again when already easing-out, or when fully eased-out has no effect |
+| [EaseOut](EaseOut.md) | イーズアウトを開始する。すでにイーズアウト中、または完全にイーズアウトし終えているときに再度呼んでも何も起きない。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。`<epic_internal>` のためユーザーコードからは直接使えない。

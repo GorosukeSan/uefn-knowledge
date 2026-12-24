@@ -23,12 +23,12 @@ weighted_loot_entry_item<public> := class<concrete>(weighted_loot_entry):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EntityType` `@editable` | `EntityType<public>:castable_concrete_subtype(entity) = external {}` | The type of `entity` to instantiate when this entry is selected. |
+| `EntityType` `@editable` | `EntityType<public>:castable_concrete_subtype(entity) = external {}` | このエントリが選ばれたときに生成する `entity` の型。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetEntryValue](GetEntryValue.md) | Returns an array containing one new instance of `EntityType`, constructed with default values. |
+| [GetEntryValue](GetEntryValue.md) | EntityType の entity を 1 つ作って返す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

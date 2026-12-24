@@ -40,6 +40,6 @@ physics_tree_device<public> := class<concrete><final>(physics_object_base_device
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [ReleaseLog](ReleaseLog.md) | Releases the log from the tree, if there is one. |
-| [DestroyLog](DestroyLog.md) | Destroys the current log. |
-| [DestroyStump](DestroyStump.md) | Destroys the current stump. |
+| `ReleaseLog` | Releases the log from the tree, if there is one. |
+| `DestroyLog` | Destroys the current log. |
+| `DestroyStump` | Destroys the current stump. |

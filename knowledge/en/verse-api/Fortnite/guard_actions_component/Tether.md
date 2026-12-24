@@ -28,13 +28,13 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/SceneGraph }
 
-# 指定位置から一定の範囲内に行動を縛る。
+# Restricts behavior to within a certain range of the given position.
 tether_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 最初にスポーンした見張りに対して動かす
+        # Run it on the first guard that spawns
         Guard := Spawner.SpawnedEvent.Await()
         if (Character := Guard.GetFortCharacter[], Entity := Character.GetEntity[], Actions := Entity.GetComponent[guard_actions_component]):
             Actions.Tether(vector3{Forward := 0.0, Left := 0.0, Up := 0.0}, 1500.0)

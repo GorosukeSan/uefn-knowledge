@@ -22,7 +22,7 @@ ForceOpen<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 残りの弱点を壊して扉を開ける（OpenEvent）。
+# Destroys the remaining weak points and opens the door (OpenEvent).
 forceopen_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

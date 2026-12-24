@@ -31,7 +31,7 @@ isenabledreboot_example := class(creative_device):
 
     Configure(Interface:reboot_van_interface):void =
         if (Interface.IsEnabledReboot[]):
-            Print("リブートは有効")
+            Print("Reboot is enabled")
         else:
-            Print("リブートは無効")
+            Print("Reboot is disabled")
 ```

@@ -26,4 +26,4 @@ entitlement_quest_reward<native><public> := class(quest_reward):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [OnGrant](OnGrant.md) | Skips memberships whose participant is not a player agent. |
+| `OnGrant` | Skips memberships whose participant is not a player agent. |

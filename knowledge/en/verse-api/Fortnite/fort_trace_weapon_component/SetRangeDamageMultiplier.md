@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 距離に応じたダメージ倍率`fort_range_damage_multiplier`の配列を設定する。
+# Sets the array of range damage multipliers `fort_range_damage_multiplier`.
 setrangedamagemultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

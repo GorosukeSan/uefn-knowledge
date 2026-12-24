@@ -1,7 +1,38 @@
 # SpatialMath.FromVector3
 
-> Summary: Util function for converting a translation/position `vector3` from /UnrealEngine.com/Temporary/SpatialMath to a `vector3` from /Verse.org/SpatialMath.
+> Summary: Converts a position or direction `vector3` between the old type (X, Y, Z) and the new one (`Forward`, `Left`, `Up`). Both directions use the same name.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+
+## Result of the conversion
+Only the sideways axis changes sign. Both types use centimeters, so lengths stay the same.
+
+| Value passed | Value returned |
+| --- | --- |
+| Old type (X=1, Y=2, Z=3) | `Forward`=1, `Left`=-2, `Up`=3 |
+| New type (Forward=3, Left=1, Up=2) | X=3, Y=-1, Z=2 |
+
+Do not use it for scale. The sideways scale would become negative and mirror the object. Use `FromScalarVector3`.
+
+## How to call it
+Names clash easily when both types appear in one file. Put the conversions in a file of their own and let the other files have a `using` only for `/Verse.org/SpatialMath`. The callers then never write the name of the old type.
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Temporary }
+using { /Verse.org/SpatialMath }
+
+# From the old type to the new one
+(OldPosition:SpatialMath.vector3).ToVerse<public>()<reads>:vector3 =
+    SpatialMath.FromVector3(OldPosition)
+
+# From the new type to the old one
+(Position:vector3).ToOld<public>()<reads>:SpatialMath.vector3 =
+    SpatialMath.FromVector3(Position)
+```
+
+As extension functions they read as `OldPosition.ToVerse()`. `SpatialMath.` refers to this module when `/UnrealEngine.com/Temporary` is in a `using`. A plain `vector3` is the type from `/Verse.org/SpatialMath`.
+
+The fully qualified call `(/UnrealEngine.com/Temporary/SpatialMath:)FromVector3(V)` gives error 3506. Use the form above, or add a `using` for `/UnrealEngine.com/Temporary/SpatialMath` and call `FromVector3(V)`.
 
 ## Declaration
 ```verse
@@ -15,37 +46,6 @@ FromVector3<public>(InVector3:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)
 FromVector3<public>(InVector3:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
 ```
 
-## Arguments and return values
-- For positions and directions (swaps the axes and converts signs). For a value that is only a magnitude (scale), use `FromScalarVector3` (does not flip the sign).
-
-## Specification
-- Units are not changed (both are cm).
-- UE uses X=forward, Y=right, Z=up (left-handed); /Verse.org uses Left / Up / Forward (LUF). Because right and left are reversed, the sign of Y flips.
-- v43.12: UE (1,2,3) → (L=-2,U=3,F=1), Verse (L=1,U=2,F=3) → (X=3,Y=-1,Z=2).
-
-## Behavior in the editor (v43.12, build)
-| Style | Result |
-|---|---|
-| In a file that has `using` for both, with all types fully qualified, `FromVector3(V)` | Passes. It worked (character and device positions could be converted to the Scene Graph side) |
-
-## Example (v43.12)
-Put the conversion in a separate file, and in the main file only `using` `/Verse.org/SpatialMath`.
-```verse
-# spatial_conversion.verse
-using { /UnrealEngine.com/Temporary/SpatialMath }
-using { /Verse.org/SpatialMath }
-
-ToVerseVector(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3)<reads>:(/Verse.org/SpatialMath:)vector3 = FromVector3(V)
-ToUEVector(V:(/Verse.org/SpatialMath:)vector3)<reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = FromVector3(V)
-ToVerseTransform(T:(/UnrealEngine.com/Temporary/SpatialMath:)transform)<reads>:(/Verse.org/SpatialMath:)transform = FromTransform(T)
-```
-```verse
-# 本体（/Verse.org/SpatialMath だけ using）
-Base := ToVerseTransform(GetTransform()).Translation + vector3{Up := 600.0}
-if (Char.TeleportTo[ToUEVector(Target), Char.GetTransform().Rotation]) { ... }
-```
-
-## Notes
-- When the device was placed at UE coordinates (X=0, Y=800, Z=0), the converted result was (Left=-800, Up=0, Forward=0) (Y is right and Left is left, so the sign is opposite).
-- Using this function for Scale makes the Y scale negative (mirrored). For scale, use [FromScalarVector3](FromScalarVector3.md).
-- Corresponding types: [vector3 (UE)](../vector3/README.md) / [/Verse.org's vector3](../../Verse/vector3/README.md).
+## Related
+- [SpatialMath (the two modules)](README.md)
+- [Converting and migrating between the two modules](../../../uefn/01_VerseLanguage/SpatialMathTypes.md)

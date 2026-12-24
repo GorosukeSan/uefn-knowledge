@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 環境（オブジェクト）へのダメージ倍率を`float`で設定する。
+# Sets the damage multiplier against the environment (objects) as a `float`.
 setenvironmentaldamagemultiplier_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

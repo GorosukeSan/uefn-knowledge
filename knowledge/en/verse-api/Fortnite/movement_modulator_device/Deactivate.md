@@ -32,6 +32,6 @@ deactivate_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人の移動効果を外す。
+        # Removes the movement effect from whoever pressed it.
         Device.Deactivate(Agent)
 ```

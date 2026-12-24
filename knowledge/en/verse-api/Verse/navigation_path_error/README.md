@@ -23,7 +23,7 @@ using { /Verse.org/Navigation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/SceneGraph }
 
-# 失敗の理由を文字にする
+# Turn the failure reason into text
 Reason(E:navigation_path_error):string =
     if (navigation_path_start_non_navigable_error[E]):
         "start"

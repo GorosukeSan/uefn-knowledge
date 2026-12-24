@@ -30,7 +30,7 @@ getvalueformatch_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Value := Device.GetValueForMatch[]):
-            Print("マッチの値 {Value}")
+            Print("Match value {Value}")
         else:
-            Print("Scope がマッチではない")
+            Print("Scope is not match")
 ```

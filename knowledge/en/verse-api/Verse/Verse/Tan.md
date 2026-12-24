@@ -27,6 +27,6 @@ Tan<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 俯角と水平距離から高さ
+# Height from the depression angle and horizontal distance
 HeightFromAngle(Dist:float, Radians:float)<reads>:float = Dist * Tan(Radians)
 ```

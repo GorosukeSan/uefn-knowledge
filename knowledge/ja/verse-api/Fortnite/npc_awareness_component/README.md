@@ -32,12 +32,12 @@ npc_awareness_component<native><public> := class<final_super><epic_internal>(com
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DetectedTargets` | `var<private> DetectedTargets<native><public>:[]npc_target_info = external {}` | Information about all detected targets. |
-| `DetectTargetEvent` | `DetectTargetEvent<native><public>:listenable(npc_target_info) = external {}` | Event when a target was detected. |
-| `ForgetTargetEvent` | `ForgetTargetEvent<native><public>:listenable(entity) = external {}` | Event when a target was forgotten. |
-| `SeeTargetEvent` | `SeeTargetEvent<native><public>:listenable(npc_target_info) = external {}` | Event when a target is seen. Sight sense must be active. |
-| `HearTargetEvent` | `HearTargetEvent<native><public>:listenable(npc_target_info) = external {}` | Event when a target is heard. Hearing sense must be active. |
-| `TouchTargetEvent` | `TouchTargetEvent<native><public>:listenable(npc_target_info) = external {}` | Event when a target is touched. Touch sense must be active. |
+| `DetectedTargets` | `var<private> DetectedTargets<native><public>:[]npc_target_info = external {}` | 検出したすべての対象の情報。 |
+| `DetectTargetEvent` | `DetectTargetEvent<native><public>:listenable(npc_target_info) = external {}` | 対象を検出したときのイベント。 |
+| `ForgetTargetEvent` | `ForgetTargetEvent<native><public>:listenable(entity) = external {}` | 対象を忘れたときのイベント。 |
+| `SeeTargetEvent` | `SeeTargetEvent<native><public>:listenable(npc_target_info) = external {}` | 対象を見たときのイベント。視覚の感覚が有効である必要がある。 |
+| `HearTargetEvent` | `HearTargetEvent<native><public>:listenable(npc_target_info) = external {}` | 対象の音を聞いたときのイベント。聴覚の感覚が有効である必要がある。 |
+| `TouchTargetEvent` | `TouchTargetEvent<native><public>:listenable(npc_target_info) = external {}` | 対象に触れたときのイベント。触覚の感覚が有効である必要がある。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

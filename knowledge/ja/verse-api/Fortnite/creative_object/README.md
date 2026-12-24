@@ -73,19 +73,19 @@ creative_object<native><public> := class<epic_internal>(creative_object_interfac
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetTransform](GetTransform.md) | Returns the transform of the `creative_object` with units in cm. You must check `creative_object.IsValid` before calling |
-| [TeleportTo](TeleportTo.md) | Teleports the `creative_object` to the specified `Position` and `Rotation`. |
-| [MoveTo](MoveTo.md) | Moves the `creative_object` to the specified `Position` and `Rotation` over the specified time, in seconds. If an animat |
-| [GetGlobalTransform](GetGlobalTransform.md) | Gets the global transform of this object. |
-| [SetGlobalTransform](SetGlobalTransform.md) | Sets the global transform of this object. |
-| [AddTag](AddTag.md) | Adds a `tag` instance to this object. Returns a `tag_key` that is uniquely associated with the added instance. |
-| [RemoveTag](RemoveTag.md) | Removes the tag instance associated with the `tag_key`, succeeds if an instance was removed, fails otherwise. |
-| [RemoveAllTags](RemoveAllTags.md) | Removes all tag instances of type `tag_type`, succeeds if at least one instance was removed, fails otherwise. |
-| [RemoveAllTagsExcept](RemoveAllTagsExcept.md) | Removes all tag instances that are not of type `tag_type`, succeeds if at least one instance was removed, fails otherwis |
-| [ContainsTag](ContainsTag.md) | Succeeds if at least one tag of type `tag_type` is found on this object, fails otherwise. |
-| [ContainsAllTags](ContainsAllTags.md) | Fails if at least one type in `tag_types` cannot be found on this object, succeeds otherwise. Note that this means that |
-| [ContainsAnyTag](ContainsAnyTag.md) | Succeeds if at least one of the types in `tag_types` is found on this object, fails otherwise. Note that this means that |
-| [GetSimulationEntity](GetSimulationEntity.md)（拡張） | Returns the simulation entity at the root of the experience this `creative_object` is operating within. * The simulation |
+| [GetTransform](GetTransform.md) | `creative_object` のトランスフォームを cm 単位で返す。破棄された可能性がある場合は先に `creative_object.IsValid` を確認する必要があり、でないと実行時エラーになる。 |
+| [TeleportTo](TeleportTo.md) | `creative_object` を指定した位置・回転へテレポートする。トランスフォームを取るオーバーロードもある。失敗することがある（`<decides>`）。 |
+| [MoveTo](MoveTo.md) | `creative_object` を指定した位置・回転へ、指定秒数かけて移動する。再生中のアニメーションは停止され `AnimationNotSet` 状態になる。待機する（`<suspends>`）。 |
+| [GetGlobalTransform](GetGlobalTransform.md) | このオブジェクトのグローバルトランスフォームを返す。 |
+| [SetGlobalTransform](SetGlobalTransform.md) | このオブジェクトのグローバルトランスフォームを設定する。 |
+| [AddTag](AddTag.md) | この `creative_object` に `tag` のインスタンスを追加し、そのインスタンス固有の `tag_key` を返す。 |
+| [RemoveTag](RemoveTag.md) | `tag_key` に対応するタグインスタンスを削除する。削除できれば成功し、できなければ失敗する（`<decides>`）。 |
+| [RemoveAllTags](RemoveAllTags.md) | `tag_type` のタグインスタンスをすべて削除する。1つでも削除できれば成功し、なければ失敗する（`<decides>`）。 |
+| [RemoveAllTagsExcept](RemoveAllTagsExcept.md) | `tag_type` 以外のタグインスタンスをすべて削除する。1つでも削除できれば成功し、なければ失敗する（`<decides>`）。 |
+| [ContainsTag](ContainsTag.md) | `tag_type` のタグがこのオブジェクトに1つでもあれば成功し、なければ失敗する（`<decides>`）。 |
+| [ContainsAllTags](ContainsAllTags.md) | `tag_types` の型がすべてこのオブジェクトにあれば成功し、1つでも欠ければ失敗する（`<decides>`）。`tag_types` が空なら成功する。 |
+| [ContainsAnyTag](ContainsAnyTag.md) | `tag_types` のいずれかの型がこのオブジェクトにあれば成功し、なければ失敗する（`<decides>`）。`tag_types` が空なら失敗する。 |
+| [GetSimulationEntity](GetSimulationEntity.md)（拡張） | この `creative_object` が動作している体験のルートにある simulation entity を返す。有効な SimulationEntity のない文脈では失敗する（`<decides>`）。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

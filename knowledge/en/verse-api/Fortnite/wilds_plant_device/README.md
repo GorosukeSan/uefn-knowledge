@@ -51,9 +51,9 @@ wilds_plant_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables the device to allow interaction and let it grow. |
-| [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
-| [Grow](Grow.md) | Grows the plant if the device is enabled. If *Infinite Regrowths* is `false`, this is limited by *Maximum Regrowths*. |
-| [Explode](Explode.md) | Detonates the plant if the device is enabled. |
-| [SetInfiniteRegrowths](SetInfiniteRegrowths.md) | Sets whether the plant can always regrow after launching a projectile or being destroyed. |
+| `Enable` | Enables the device to allow interaction and let it grow. |
+| `Disable` | Disables the device to prevent interaction and growth. |
+| `Grow` | Grows the plant if the device is enabled. If *Infinite Regrowths* is `false`, this is limited by *Maximum Regrowths*. |
+| `Explode` | Detonates the plant if the device is enabled. |
+| `SetInfiniteRegrowths` | Sets whether the plant can always regrow after launching a projectile or being destroyed. |
 | [SetMaximumRegrowths](SetMaximumRegrowths.md) | Sets how many times the plant can regrow after launching a projectile or being destroyed. * This applies across the devi |

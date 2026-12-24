@@ -39,7 +39,7 @@ castvote_example := class(creative_device):
 
     Check(Choice:vote_option_interface, Agent:agent):void =
         if (Choice.CastVote[Agent]):
-            Print("投票した")
+            Print("Voted")
         else:
-            Print("投票できなかった")
+            Print("Could not vote")
 ```

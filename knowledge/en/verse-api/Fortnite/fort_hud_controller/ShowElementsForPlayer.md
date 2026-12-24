@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 
-# 指定したHUD要素を1人のプレイヤーに表示する。全体向けのルールを上書きし、元に戻すには `ResetElementsForPlayer` を呼ぶ。
+# Shows the given HUD elements to one player. This overrides the global rules; call `ResetElementsForPlayer` to revert.
 showelementsforplayer_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

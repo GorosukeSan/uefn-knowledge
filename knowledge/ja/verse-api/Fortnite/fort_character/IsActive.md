@@ -1,6 +1,6 @@
 # fort_character.IsActive
 
-> 要約: `fort_character` がワールド内にいて倒されていなければ成功する（`<decides>`）。非アクティブだと多くのキャラクター操作は黙って失敗するため、その場合を扱いたいなら `IsActive` で確認する。
+> 要約: キャラクターがワールドにいて、倒されていなければ成功します。時間をおいて体を操作する前と、復帰を待つときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
@@ -9,37 +9,54 @@
 IsActive<public>()<transacts><decides>:void
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
+## 取れただけでは足りない
+倒れている間も`GetFortCharacter[]`は成功し、`GetEntity[]`は倒れた場所に残った古い体を返します。範囲や距離の判定に`IsActive[]`を入れないと、残った体が「中にいる人」として数えられます。
 
-## 実機での挙動
-- v44.00: `スポーンして立っている状態で各 Is〜[]` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0 vulnerable=1`
-<!-- CHK:BEGIN -->
+また、倒れたキャラクターへの操作の多くは、エラーを出さずに失敗します。効かなかったことに気づく必要があるなら、呼ぶ前に`IsActive[]`を並べてください。
 
-## 注意点
-- 非アクティブだと多くの操作が黙って失敗する
+## 復帰を待つ
+次の例は、倒されるのを待ち、復帰したら武器を渡し直します。
 
-## 例
+（型チェック済み・v44.10）
 ```verse
-using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
-using { /UnrealEngine.com/Temporary/Diagnostics }
 
-isactive_example := class(creative_device):
+# 倒された人が復帰したら、武器を渡し直す
+rearm_device := class(creative_device):
     @editable
-    Trigger:button_device = button_device{}
+    WeaponGranter:item_granter_device = item_granter_device{}
 
     OnBegin<override>()<suspends>:void =
-        Trigger.InteractedWithEvent.Subscribe(OnPressed)
+        for (Player : GetPlayspace().GetPlayers()):
+            spawn{RearmLoop(Player)}
 
-    OnPressed(Agent:agent):void =
-        if:
-            Character := Agent.GetFortCharacter[]
-        then:
-            if (Character.IsActive[]):
-                Print("IsActive が成功した")
+    RearmLoop(Player:player)<suspends>:void =
+        if (Character := Player.GetFortCharacter[]):
+            loop:
+                Character.EliminatedEvent().Await()
+                WaitForRespawn(Player, Character)
+                if (Player.IsActive[]):
+                    WeaponGranter.GrantItem(Player)
+                else:
+                    break
+
+    # 復帰するか、島から抜けたら戻る
+    WaitForRespawn(Player:player, Character:fort_character)<suspends>:void =
+        # 倒された直後の体を見ないように、少し待ってから調べ始める
+        Sleep(0.5)
+        loop:
+            if (Player.IsActive[], not Character.IsActive[]):
+                Sleep(0.1)
             else:
-                Print("IsActive が失敗した")
+                break
 ```
+
+`fort_character`は復帰しても同じ物なので、「前と違うか」を比べても復帰には気づけません。`IsActive[]`が一度失敗して、また成功するのを待ちます。
+
+`Player.IsActive[]`は、その人がまだ島にいるかを見る別の関数です。これを一緒に見ないと、待っている間に抜けた人のループが終わりません。
+
+## 関連
+- [EliminatedEvent](EliminatedEvent.md)
+- [人に物をくっつける（リスポーンで起きること）](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)

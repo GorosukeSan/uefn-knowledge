@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 滑空中の横方向の摩擦を設定する。
+# Sets the lateral friction while gliding.
 setlateralfriction_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -27,7 +27,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 乗り物に乗っている`fort_character`を配列で返す。
+# Returns the `fort_character`s in the vehicle as an array.
 getpassengers_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -41,5 +41,5 @@ getpassengers_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             Value := Vehicle.GetPassengers()
-            Print("GetPassengers を取得した")
+            Print("Got GetPassengers")
 ```

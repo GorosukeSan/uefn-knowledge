@@ -1,6 +1,6 @@
 # timeline_element_span.Update
 
-> 要約: Called when the timeline is updated with a range that overlaps this span's range.Returns an optional interrupt reason that prematurely terminates the current update loop when set.
+> 要約: この span の範囲に重なる範囲で timeline が更新されたときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新ループを途中で打ち切る。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

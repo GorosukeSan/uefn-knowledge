@@ -33,14 +33,14 @@ camera_component<native><public> := class<final_super><abstract>(component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CameraModifiers` `@editable` | `CameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Camera modifiers allow the behavior of a camera to be modified with custom logic. A camera modifier has an Evaluate function that takes in the current state of |
-| `NearClippingPlaneDistance` `@editable` | `var NearClippingPlaneDistance<native><public>:?float = external {}` | Optionally override the near clipping plane distance, in centimeters. If not set then use the default settings. |
+| `CameraModifiers` `@editable` | `CameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | camera modifier は、独自のロジックでカメラの挙動を変える仕組み。camera modifier の Evaluate 関数は、（それまでに実行されたすべての modifier を反映した）現在のカメラの状態を受け取り、出力したいカメラの状態を返す。 |
+| `NearClippingPlaneDistance` `@editable` | `var NearClippingPlaneDistance<native><public>:?float = external {}` | ニアクリッピング面の距離（センチメートル）を必要に応じて上書きする。未設定ならデフォルト設定を使う。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetExitTransition](GetExitTransition.md) | Get transition to use when exiting this camera mode to transition to `DestinationCamera`. `GetExitTransition` of the out |
-| [GetEnterTransition](GetEnterTransition.md) | Get transition to use when entering this camera mode from `SourceCamera`. Only used if `GetExitTransition` of `SourceCam |
+| [GetExitTransition](GetExitTransition.md) | このカメラから DestinationCamera へ切り替わるときの遷移を返す（既定は失敗し、行き先の GetEnterTransition が使われる）。 |
+| [GetEnterTransition](GetEnterTransition.md) | SourceCamera からこのカメラへ切り替わるときの遷移を返す（既定は短い線形ブレンド）。失敗すると遷移なしで切り替わる。 |
 
 ## 挙動のまとめ
 - `NearClippingPlaneDistance:?float` の既定は 4 種とも `false`（未設定 = 既定の設定を使う）（v44.00）。

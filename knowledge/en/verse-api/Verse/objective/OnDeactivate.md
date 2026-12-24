@@ -23,7 +23,7 @@ using { /Verse.org/Progression }
 using { /Verse.org/Simulation }
 
 ondeactivate_example := class(objective):
-    # 停止されたときに呼ばれる
+    # Called when stopped
     OnDeactivate<override>()<transacts>:void =
         Print("objective stopped")
 ```

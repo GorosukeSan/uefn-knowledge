@@ -33,6 +33,6 @@ register_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人を追跡対象にする。
+        # Tracks whoever pressed it.
         Device.Register(Agent)
 ```

@@ -26,14 +26,14 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 体験のルートにある simulation entity を返す。取れないと失敗する。
+# Returns the simulation entity at the root of the experience. Fails if it cannot be obtained.
 getsimulationentity_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
 
     OnBegin<override>()<suspends>:void =
         if (Entity := Prop.GetSimulationEntity[]):
-            Print("simulation entity が取れた")
+            Print("Got the simulation entity")
         else:
-            Print("simulation entity が無い")
+            Print("There is no simulation entity")
 ```

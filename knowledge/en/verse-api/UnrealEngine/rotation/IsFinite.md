@@ -18,7 +18,7 @@
 - v44.00: `IsFinite[] of the identity rotation / Yaw90` → `identity=ok yaw90=ok`
 
 ## Notes
-- `/Verse.org/SpatialMath` version: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/IsFinite.md).
+- `/Verse.org/SpatialMath` version: [../../Verse/rotation/IsFinite.md](../../Verse/rotation/README.md).
 
 ## Example
 ```verse

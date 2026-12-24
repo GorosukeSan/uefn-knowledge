@@ -37,11 +37,11 @@ rarity_component<native><public> := class<final_super>(component):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 持っている entity が epic 以上か
+# Whether the held entity is epic or higher
 IsEpicOrBetter(E:entity)<decides><reads>:epic_rarity =
     epic_rarity[E.GetComponent[rarity_component].Rarity]
 
-# レア度を付ける（AddComponents は no_rollback なので普通の関数の中で呼ぶ）
+# Assign a rarity (AddComponents is no_rollback, so call it inside an ordinary function)
 Mark(E:entity):void =
     E.AddComponents(array{rarity_component{Entity := E, Rarity := rare_rarity{}}})
 ```

@@ -28,7 +28,7 @@ canactivate_example := class(objective):
     Veto:locked_error = locked_error{}
     var Unlocked:logic = false
 
-    # 解除されるまで開始を拒否する
+    # Refuse to start until released
     CanActivate<override>()<reads>:result(void, []objective_error) =
         if (Unlocked?):
             MakeSuccess()

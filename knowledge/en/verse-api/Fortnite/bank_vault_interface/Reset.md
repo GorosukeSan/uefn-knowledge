@@ -23,7 +23,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 金庫を既定の状態に戻し、デバイスを非アクティブ化して全ウィークポイントを最大体力まで回復する。
+# Returns the vault to its default state, deactivates the device, and restores all weak points to maximum health.
 reset_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

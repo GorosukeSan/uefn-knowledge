@@ -1,6 +1,6 @@
 # navigation_path_destination_non_navigable_error
 
-> 要約: There is currently no navigable point at the destination.
+> 要約: 目的地に、現在は移動可能な点がない。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言

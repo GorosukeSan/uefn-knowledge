@@ -32,5 +32,5 @@ gettransform_example := class(creative_device):
         Spawner.Spawn()
         if (Poly := Spawner.GetActiveRolyPoly[]?):
             Transform := Poly.GetTransform()
-            Print("位置 X={Transform.Translation.X}")
+            Print("Position X={Transform.Translation.X}")
 ```

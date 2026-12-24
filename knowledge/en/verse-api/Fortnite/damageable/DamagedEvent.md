@@ -24,7 +24,7 @@ using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# ダメージを受けたときに知らせるイベント。
+# Event that signals when damage is taken.
 damagedevent_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
@@ -32,5 +32,5 @@ damagedevent_example := class(creative_device):
             Character.DamagedEvent().Subscribe(OnDamaged)
 
     OnDamaged(Result:damage_result):void =
-        Print("ダメージを受けた")
+        Print("Took damage")
 ```

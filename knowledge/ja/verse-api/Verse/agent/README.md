@@ -1,7 +1,43 @@
 # agent
 
-> 要約: ゲームに参加する者（player や NPC）。entity の子クラス。
+> 要約: ゲームに参加している者を表します。人（[player](../player/README.md)）もNPCも`agent`です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
+
+## 使いどころ
+イベントが「だれがしたか」を渡すときの型です。人でもNPCでも同じ扱いでよい処理は、`agent`のまま受け渡しします。点数や状態を人ごとに持つなら、`[agent]int`のように鍵に使えます。
+
+人だけにしたい処理では、`player[Agent]`で変えます。
+
+`agent`は「だれか」を表すだけで、体は別の`entity`です。立っている場所を知りたいときは、操作している体をたどります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# interactable_component と同じ entity に付ける。押した人までの距離を出す
+distance_checker_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        if (Interactable := Entity.GetComponent[interactable_component]):
+            loop:
+                Agent := Interactable.SucceededEvent.Await()
+                if (Position := GetBodyPosition[Agent]):
+                    Meters := Distance(Position, Entity.GetGlobalTransform().Translation) / 100.0
+                    Print("{Meters} m away")
+
+    # 体が無ければ失敗する
+    GetBodyPosition(Agent:agent)<decides><transacts>:vector3 =
+        Body := Agent.GetPossessedEntities()[0].Entity
+        Body.GetGlobalTransform().Translation
+```
+
+## 動きと注意点
+`agent`自身の`GetGlobalTransform()`を読んでも、`player`ではいつも原点が返ります（v44.10）。場所は、サンプルのように体から読みます。
+
+`GetPossessedEntities()`は、プレイヤーでは1つ返りました（v44.00）。体が出ていない間は空になることも考えて、`[0]`が失敗した場合も書いておきます。
+
+逆に、体の`entity`からだれなのかを知るには、`possessable_component`の`Agent?`を読みます。メッシュに触れた相手を調べるときの書き方です（[mesh_component](../mesh_component/README.md)）。
 
 ## 宣言
 ```verse
@@ -9,27 +45,10 @@ agent<native><public> := class<unique><epic_internal>(entity):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetPossessedEntities](GetPossessedEntities.md)（拡張） | All entities possessed by this agent. |
-| [IsEntityPossessed](IsEntityPossessed.md)（拡張） | Checks if an entity is possessed. |
+| `GetPossessedEntities`（拡張） | 操作している体の`possessable_component`を全部返します |
+| `IsEntityPossessed`（拡張） | その体を操作していれば成功します |
 
-## 実機での挙動
-- v44.00: `プレイヤーを agent として見たときの entity としての様子（シーン・親・子・component の数）` → `isPlayer=true inScene=true parentIsSim=false children=1 components=4`
-
-## 注意点
-- `AddComponents` と `AddEntities` は、エラーを出さずに無視される（v44.10）。`AddTag` は使え、リスポーン後も残る。→ PlayerEntity
-
-## 例
-```verse
-using { /Verse.org/Simulation }
-using { /Verse.org/Input }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-# agent がプレイヤーなら入力を取る
-IsHuman(A:agent):logic =
-    if (player[A]):
-        return true
-    false
-```
+## 関連
+- [人に物をくっつける](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)

@@ -139,7 +139,7 @@ The parent lookup happens once at start and the result is kept as an option. If 
         Opened := transform:
             Translation := Closed.Translation + vector3{Up := OpenHeight}
 ```
-"Lower from wherever it is now" can let error accumulate. Returning to the `Closed` captured at start lands in the same spot every time. Because it is a local transform, moving the parent keeps the door in place relative to it ([SetLocalTransform](../../verse-api/Verse/entity/SetLocalTransform.md)). The call sets the value directly, with no interpolation.
+"Lower from wherever it is now" can let error accumulate. Returning to the `Closed` captured at start lands in the same spot every time. Because it is a local transform, moving the parent keeps the door in place relative to it ([SetLocalTransform](../../verse-api/Verse/entity/README.md)). The call sets the value directly, with no interpolation.
 
 #### Interactions while open are not awaited
 The `loop` goes wait, open, sleep, close. During `Sleep` it is not at `SucceededEvent.Await()`, so another interaction does not extend the open time. The closing line is in a `defer`, so the door is not left open if this is stopped during the `Sleep` ([defer](../../verse-language/defer.md)). To extend it, `race` the sleep against the next interaction ([race](../../verse-language/race.md)).

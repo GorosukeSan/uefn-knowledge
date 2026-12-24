@@ -29,12 +29,12 @@ gameplay_camera_device<public> := class<abstract><epic_internal>(creative_device
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [AddTo](AddTo.md) | Adds the camera to the `Agent`'s camera stack and pushes it to be the active camera. |
-| [AddToAll](AddToAll.md) | Adds the camera to all `Agent`s camera stacks and pushes it to be the active camera. |
-| [RemoveFrom](RemoveFrom.md) | Removes the camera from the `Agent`'s camera stack and pops from being the active camera replacing it with the next one |
-| [RemoveFromAll](RemoveFromAll.md) | Removes the camera from all `Agent`s camera stacks and pops from being the active camera replacing it with the next one |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [AddTo](AddTo.md) | カメラを`Agent`のカメラスタックに追加し、アクティブなカメラにする。 |
+| [AddToAll](AddToAll.md) | カメラをすべての`Agent`のカメラスタックに追加し、アクティブなカメラにする。 |
+| [RemoveFrom](RemoveFrom.md) | カメラを`Agent`のカメラスタックから外す。アクティブだった場合は、スタックの次のカメラに切り替わる。 |
+| [RemoveFromAll](RemoveFromAll.md) | カメラをすべての`Agent`のカメラスタックから外す。アクティブだった場合は、スタックの次のカメラに切り替わる。 |
 
 ## 挙動のまとめ
 - カメラはプレイヤーごとの「スタック」に積まれ、いちばん上が使われる。外すと次のものに戻る（digest。実機で確かめた）。

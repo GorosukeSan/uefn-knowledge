@@ -28,7 +28,7 @@ MakeNear<constructor>(Source:camera_state)<computes> := camera_state:
     CloneCameraState<constructor>(Source)
 
 evaluate_example := class(camera_modifier):
-    # 受け取った camera_state の近クリップ面だけを変える
+    # Change only the near clip plane of the received camera_state
     Evaluate<override>(InValue:camera_state)<reads>:camera_state =
         MakeNear(InValue)
 ```

@@ -26,7 +26,7 @@ SetRadius<public>(Radius:float):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 占領エリアの半径（m）を設定する。
+# Sets the radius (m) of the capture area.
 setradius_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

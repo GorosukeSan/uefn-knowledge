@@ -28,10 +28,10 @@ npc_target_info<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Target` | `Target<native><public>:entity` | The entity that was detected. |
-| `HasLineOfSight` | `var<private> HasLineOfSight<native><public>:logic` | True if the target can be seen. |
-| `Attitude` | `var<private> Attitude<native><public>:team_attitude` | Attitude toward this target. |
-| `LastKnownPosition` | `var<private> LastKnownPosition<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | Last known position of this target. |
+| `Target` | `Target<native><public>:entity` | 検出されたentity。 |
+| `HasLineOfSight` | `var<private> HasLineOfSight<native><public>:logic` | 対象が見える場合はtrue。 |
+| `Attitude` | `var<private> Attitude<native><public>:team_attitude` | この対象に対する態度。 |
+| `LastKnownPosition` | `var<private> LastKnownPosition<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | この対象が最後に確認された位置。 |
 | `OnUpdateEvent` | `OnUpdateEvent<native><public>:listenable(tuple()) = external {}` |  |
 
 ## 注意点

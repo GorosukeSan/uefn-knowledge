@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# （fort_character など）体力を設定する。最大値を超える値・0 以下の扱いを確認。
+# Sets the health (of a fort_character and so on). Check how values above the maximum and 0 or less are handled.
 sethealth_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

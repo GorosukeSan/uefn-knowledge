@@ -1,6 +1,6 @@
 # mesh_part_handle
 
-> 要約: Refers to the mesh_component and optional mesh_part at one end of a sweep_hit, overlap_hit or collision_hit, without granting access to them.
+> 要約: sweep_hit、overlap_hit、collision_hit の片側にある mesh_component と、任意の mesh_part を指す。ただし、それらへのアクセスはできない。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 宣言

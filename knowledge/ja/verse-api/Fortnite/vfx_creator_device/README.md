@@ -67,20 +67,20 @@ vfx_creator_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [ToggleEnabled](ToggleEnabled.md) | Toggles between `Enable` and `Disable`. |
-| [Begin](Begin.md) | Starts playing the effect. |
-| [BeginForAll](BeginForAll.md) | Starts the effect at every `agent`'s location. This option is only valid if *Stick to Player* is enabled. |
-| [End](End.md) | Ends playing the effect. |
-| [EndForAll](EndForAll.md) | Ends the effect at every `agent`'s locations. This option is only valid if *Stick to Player* is enabled. |
-| [Toggle](Toggle.md) | Toggles between `Begin` and `End`. |
-| [ToggleForAll](ToggleForAll.md) | Toggles between `BeginForAll` and `EndForAll`. |
-| [TogglePause](TogglePause.md) | Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the e |
-| [TogglePauseForAll](TogglePauseForAll.md) | Pauses the effect at every `agent`'s locations if it is playing, or resumes the effect if it is paused. When paused the |
-| [Remove](Remove.md) | Removes the effect from `Agent` and continues playing at the device location. This option is only valid if *Stick to Pla |
-| [RemoveFromAll](RemoveFromAll.md) | Removes the effect for every `agent` and continues playing at the device location. This option is only valid if *Stick t |
-| [SpawnAt](SpawnAt.md) | Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `ToggleEnabled` | `Enable` と `Disable` を切り替える。 |
+| `Begin` | エフェクトの再生を開始する。`Agent` を取るオーバーロードもある。 |
+| [BeginForAll](BeginForAll.md) | すべての `agent` の位置でエフェクトを開始する。 |
+| `End` | エフェクトの再生を終了する。`Agent` を取るオーバーロードもある。 |
+| [EndForAll](EndForAll.md) | すべての `agent` の位置でエフェクトを終了する。 |
+| `Toggle` | `Begin` と `End` を切り替える。`Agent` を取るオーバーロードもある。 |
+| `ToggleForAll` | `BeginForAll` と `EndForAll` を切り替える。 |
+| `TogglePause` | エフェクトが再生中なら一時停止し、一時停止中なら再開する。一時停止するとエフェクトはその場で静止する。`Agent` を取るオーバーロードもある。 |
+| `TogglePauseForAll` | すべての `agent` の位置で、エフェクトが再生中なら一時停止し、一時停止中なら再開する。一時停止するとエフェクトはその場で静止する。 |
+| [Remove](Remove.md) | `Agent` からエフェクトを切り離し、デバイスの位置で再生を続ける。 |
+| [RemoveFromAll](RemoveFromAll.md) | すべての `agent` からエフェクトを切り離し、デバイスの位置で再生を続ける。 |
+| [SpawnAt](SpawnAt.md) | `Agent` の位置にエフェクトをスポーンする。 |
 
 ## 実機での挙動
 - v44.00: `Enable（置いたまま呼べるか）` → `no error`

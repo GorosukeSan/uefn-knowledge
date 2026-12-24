@@ -1,6 +1,6 @@
 # map_material_source
 
-> 要約: Map image taken from a material.
+> 要約: materialから取ったマップ画像。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
@@ -18,7 +18,7 @@ map_material_source<native><public> := class<final>(map_source):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Material` | `Material<native><public>:material` | Material to show as the map. |
+| `Material` | `Material<native><public>:material` | マップとして表示するmaterial。 |
 
 ## 実機での挙動
 - v44.00: UI 用のマテリアルの色がそのまま出て、半透明の分は後ろが透けた。パラメータのあるマテリアルは `M_Map{}` と作って渡す（目視のみ）。

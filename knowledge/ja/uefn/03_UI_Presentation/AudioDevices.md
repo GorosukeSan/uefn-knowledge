@@ -21,7 +21,7 @@
 
 ### 2. 場所BGMはプレイヤー別スタック
 
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/SceneGraph }
@@ -35,8 +35,7 @@ place_music_component<public> := class<final_super>(component):
     Music:audio_player_device = audio_player_device{}
     var Subscriptions:[]cancelable = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         set Subscriptions = array:
             Zone.AgentEntersEvent.Subscribe(OnEntered)
             Zone.AgentExitsEvent.Subscribe(OnExited)
@@ -97,7 +96,7 @@ NewStack := for (M : Stack, M <> Music) { M }
 
 ### 4. ミキサーの登録変化はDeactivate → 待機 → Activateで掛け直す
 
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/SceneGraph }
@@ -114,8 +113,7 @@ mixer_reapply_component<public> := class<final_super>(component):
     var Ticket:int = 0
     var Subscriptions:[]cancelable = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         set Subscriptions = array:
             Zone.AgentEntersEvent.Subscribe(OnEntered)
             Zone.AgentExitsEvent.Subscribe(OnExited)

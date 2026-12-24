@@ -27,6 +27,6 @@ ArcCos<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# 誤差ではみ出しても NaN と 0 を取り違えないよう、先に範囲へ収める
+# Clamp to the range first so that error overshoot does not mix up NaN and 0
 AngleBetween(CosValue:float)<reads>:float = ArcCos(Clamp(CosValue, -1.0, 1.0))
 ```

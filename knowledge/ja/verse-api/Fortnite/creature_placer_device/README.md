@@ -31,12 +31,12 @@ creature_placer_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | Signaled when a creature is spawned. Sends the `agent` creature who was spawned. |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(?agent) = external {}` | Signaled when the creature is eliminated. * Sends the `agent` that eliminated the creature. * Sends `false` if the creature was eliminated by something other th |
+| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | creature が生成されたときに通知する。生成された creature の `agent` を渡す。 |
+| `EliminatedEvent` | `EliminatedEvent<public>:listenable(?agent) = external {}` | creature が排除されたときに通知する。creature を排除した `agent` を渡す。`agent` 以外（乗り物など）に排除された場合は `false` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Spawn](Spawn.md) | Spawns the creature. |
-| [Despawn](Despawn.md) | Despawns the creature. |
-| [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
+| `Spawn` | クリーチャーをスポーンする。 |
+| `Despawn` | クリーチャーをデスポーンする。 |
+| `SpawnAt` | 指定位置にクリーチャーをスポーンし、スポーンした `agent` を返す。最大スポーン数に達していれば false を返す。回転を省略するとデバイスの回転を使う。ロードに時間がかかるため待機する（`<suspends>`）。 |

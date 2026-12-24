@@ -22,14 +22,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# デバイスの枠が有効なら `true` を返す。
+# Returns `true` if the device border is enabled.
 getshowborder_example := class(creative_device):
     @editable
     Target:billboard_device = billboard_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Target.GetShowBorder() = true):
-            Print("GetShowBorder は true")
+            Print("GetShowBorder is true")
         else:
-            Print("GetShowBorder は false")
+            Print("GetShowBorder is false")
 ```

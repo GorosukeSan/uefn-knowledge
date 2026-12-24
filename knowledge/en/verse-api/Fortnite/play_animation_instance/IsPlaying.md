@@ -36,7 +36,7 @@ isplaying_example := class(creative_device):
         if (Sequence := Animation?, Character := Agent.GetFortCharacter[], Controller := Character.GetPlayAnimationController[]):
             Instance := Controller.Play(Sequence)
             if (Instance.IsPlaying[]):
-                Print("再生中")
+                Print("Playing")
             else:
-                Print("再生していない")
+                Print("Not playing")
 ```

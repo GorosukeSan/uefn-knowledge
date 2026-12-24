@@ -43,5 +43,5 @@ wait_example := class(creative_device):
 
     Run(Nav:navigatable)<suspends>:void =
         Nav.Wait(?Duration := 2.0)
-        Print("2 秒待った")
+        Print("Waited 2 seconds")
 ```

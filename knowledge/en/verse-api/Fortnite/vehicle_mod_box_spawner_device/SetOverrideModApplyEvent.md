@@ -31,10 +31,10 @@ setoverridemodapplyevent_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # true にすると MOD は付かず ModApplyOverriddenEvent だけが出る。
+        # When true, the MOD is not applied and only ModApplyOverriddenEvent fires.
         Device.SetOverrideModApplyEvent(true)
         Device.ModApplyOverriddenEvent.Subscribe(OnOverridden)
 
     OnOverridden(Result:tuple(?agent, fort_vehicle, int)):void =
-        Print("MOD の適用が上書きされた 番号 {Result(2)}")
+        Print("MOD application was overridden, number {Result(2)}")
 ```

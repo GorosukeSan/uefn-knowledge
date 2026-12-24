@@ -13,6 +13,8 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | そのまま使えるサンプルがほしい | [06 サンプル集](uefn/06_Samples/_Index.md) |
 | Verse を書く（全般） | [CodingConventions](uefn/01_VerseLanguage/CodingConventions.md) → [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) → [EffectSpecifiersAndNoRollback](uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md) → [ConcurrencyRules](uefn/01_VerseLanguage/ConcurrencyRules.md) |
 | コンパイルエラーの番号から原因を知る | [CompileErrorCodes](uefn/01_VerseLanguage/CompileErrorCodes.md) |
+| ログに出たエラーの文から原因を知る | [ErrorLogIndex](uefn/05_Tooling_AIWorkflow/ErrorLogIndex.md) |
+| エラーは出ないのに思ったとおりに動かない | [RuntimeSymptoms](uefn/01_VerseLanguage/RuntimeSymptoms.md) |
 | 「成功が返るのに値や位置が変わらない」 | [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) |
 | 消費と付与を「全部成功か全部取り消し」にしたい | [AtomicTransactions](uefn/01_VerseLanguage/AtomicTransactions.md) |
 | イベント・購読・タスクの終わらせ方 | [EventAndTaskSemantics](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [SubscriptionLifecycle](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [RaceSyncBranch](uefn/01_VerseLanguage/RaceSyncBranch.md) |
@@ -20,7 +22,7 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | 公開済みの島のコードを変える | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
 | 古い版のコードを新しい UEFN に移す | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
 | entity / component の組み方を決める | [ComponentLifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [OneComponentPerBasePerEntity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [SceneEventRouting](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
-| 1 つの API の宣言・失敗するか・実機での挙動を確かめる | [Verse API リファレンス](verse-api/README.md) |
+| 1 つの API の使いどころ・失敗する条件・動きを調べる | [Verse API リファレンス](verse-api/README.md) |
 
 ## カテゴリ
 | カテゴリ | 内容 | 状態 |
@@ -31,6 +33,6 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | [04 ゲームプレイ・プラットフォーム](uefn/04_Gameplay_Platform/_Index.md) | デバイス、参加・退出・ラウンド、チーム、アイテム、公開 | 公開 |
 | [05 ツール・AI との協働](uefn/05_Tooling_AIWorkflow/_Index.md) | UEFN の MCP・Python、PCG、ビルドと保存の安全手順 | 公開 |
 | [06 サンプル集](uefn/06_Samples/_Index.md) | コピーして 1 ファイルとして使える Verse | 公開 |
-| [Verse API リファレンス](verse-api/README.md) | 型・関数ごとの宣言、宣言から分かる性質、実機での挙動 | 公開 |
+| [Verse API リファレンス](verse-api/README.md) | 型ごとの使いどころと使い方、注意点、宣言、UEFN での動き | 公開 |
 | [Verse の文法](verse-language/_Index.md) | 型・構文・指定子を 1 つずつ（書き方、決まり、サンプル、よくある間違い） | 公開 |
 | [UE6: Scene Graph](ue6/SceneGraph/_Index.md)・[UEFN と共通の機能](ue6/Features/_Index.md)・[プラグイン](ue6/Plugins/_Index.md) | UE6 開発版の使い方と仕組み（UEFN で同じになるとは限らない） | 公開 |

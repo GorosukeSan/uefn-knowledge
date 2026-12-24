@@ -1,7 +1,51 @@
 # entity.SendDown
 
-> Summary: Send a scene event to this entity and then down the hierarchy. First, SendDown/OnReceive will be invoked on each component on this entity. Next, SendDown will be invoked on each child entity.  Consuming the event at any point will halt propagation. Returns true if any participant consumed the event.
+> Summary: Hands a `scene_event` to the entity's own components and then to its descendants. The sender does not need to know who listens, which suits announcements such as "the round has started".
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+round_started_event<public> := class(scene_event):
+    RoundNumber<public>:int = 1
+
+# Goes on the parent of the whole game
+round_announcer_component<public> := class<final_super>(component):
+    @editable
+    RoundSeconds:float = 60.0
+
+    OnSimulate<override>()<suspends>:void =
+        # Wait until the descendants' components are ready
+        Sleep(0.0)
+        var RoundNumber:int = 1
+        loop:
+            Entity.SendDown(round_started_event{RoundNumber := RoundNumber})
+            Sleep(RoundSeconds)
+            set RoundNumber += 1
+
+# Can go on any descendant
+round_listener_component<public> := class<final_super>(component):
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if (Started := round_started_event[SceneEvent]):
+            Print("round {Started.RoundNumber}")
+        # It is an announcement, so do not consume it
+        false
+```
+
+The receiver checks the event type in `OnReceive` and returns `false`, meaning "I got it, pass it on".
+
+The `Sleep(0.0)` at the start is there because an event sent before the descendants' components are ready would be missed.
+
+## Behavior and notes
+Components on the same entity receive it as well. If a receiver sits next to the sender, it hears its own event.
+
+When a receiver returns `true`, the event reaches no further entity and the call returns `true`. For a request meant for a single recipient, this tells you whether anyone took it. For an announcement, one receiver returning `true` by mistake silences every entity that would have come after it, which can include neighboring branches and not only what is below it ([consumption rules](../../../uefn/02_SceneGraphDesign/SceneEventConsumption.md)).
+
+Components outside the scene do not receive it. A `player` is not under the simulation root, so sending from the root does not reach it either.
+
+`component` has a function with the same name, but that one delivers only to that single component. If you write `SendDown(…)` without `Entity.` inside a component, the descendants do not receive the event.
 
 ## Declaration
 ```verse
@@ -9,33 +53,5 @@
 SendDown<native><native_callable><final><public>(SceneEvent:scene_event):logic
 ```
 
-## Properties (from the declaration)
-- Called from native code (many of these are meant to be overridden, for example event receivers)
-- `<final>`: cannot be overridden in a derived class
-- No effect specifier (the default `<no_rollback>`: cannot be called in a failure context)
-
-## Behavior in the editor
-- v44.00: `SendDown a non-consumed event from the parent with receivers on parent and child` → `ret=false parent=1 child=1`
-- v44.00: `SendDown from the parent for an event the parent consumes` → `ret=true parent=1 child=0`
-- v44.00: `With parent > two children > grandchild (all with components), SendDown a non-consumed event from the parent and look at each receive count` → `ret=false parent=1 k1=1 k2=1 grand=1` — second direction: with receivers on the parent and child and an event that does not consume, ret=false parent=1 child=1
-
-## Specification
-- When consumed (`OnReceive` is true), the rest of the frontier is not visited (loop condition `!bConsumed`). It is still delivered to the remaining components on the same entity (UEFN editor record: when the parent consumes, it does not reach the child).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-
-ping_event := class(scene_event){}
-
-# 子孫へ通知する。component は OnReceive で受ける
-Broadcast(E:entity):logic =
-    E.SendDown(ping_event{})
-
-listener_component := class<final_super>(component):
-    OnReceive<override>(SceneEvent:scene_event):logic =
-        if (ping_event[SceneEvent]):
-            false   # 消費しない
-        else:
-            false
-```
+## Related
+- [How far a scene_event travels](../../../uefn/02_SceneGraphDesign/SceneEventRouting.md)

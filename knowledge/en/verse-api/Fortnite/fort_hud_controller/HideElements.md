@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/UI }
 using { /Verse.org/Simulation }
 
-# HUD の要素を全員に隠す（Show / Reset で戻す）。
+# Hides HUD elements for everyone (restore with Show / Reset).
 hideelements_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Playspace := GetPlayspace()

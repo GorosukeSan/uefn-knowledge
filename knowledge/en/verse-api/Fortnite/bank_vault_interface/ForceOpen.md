@@ -23,7 +23,7 @@ ForceOpen<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 残りのウィークポイントを破壊して金庫の扉を開ける。デバイスが有効である必要がある。
+# Destroys the remaining weak points and opens the vault door. The device must be enabled.
 forceopen_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

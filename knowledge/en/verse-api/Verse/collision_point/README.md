@@ -20,7 +20,7 @@ collision_point<native><public> := class<concrete>(collision_element):
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 位置 P に重なっているものの数
+# Number of things overlapping position P
 CountAt(E:entity, P:vector3):int =
     var N:int = 0
     for (Hit : E.FindOverlapHits(transform{Translation := P}, collision_point{})):

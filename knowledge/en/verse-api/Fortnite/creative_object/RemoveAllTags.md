@@ -30,7 +30,7 @@ using { /Verse.org/Simulation/Tags }
 door_tag := class(tag){}
 other_tag := class(tag){}
 
-# 指定した種類のタグをすべて外す。
+# Removes all tags of the given type.
 removealltags_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -39,7 +39,7 @@ removealltags_example := class(creative_device):
         Prop.AddTag(door_tag{})
         Prop.AddTag(door_tag{})
         if (Prop.RemoveAllTags[door_tag]):
-            Print("door_tag をすべて外した")
+            Print("Removed all door_tag tags")
         else:
-            Print("外すタグが無かった")
+            Print("There were no tags to remove")
 ```

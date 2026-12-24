@@ -1,7 +1,90 @@
 # component
 
-> 要約: SceneGraph でロジックとデータを書くための基底クラス。`Entity` と `TickEvents` を持つ。
+> 要約: `entity`に付ける部品の基底クラスです。処理とデータはこれを継承したクラスに書き、`entity`に付けて動かします。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+「触れたら光る」「3秒ごとに回る」のような働きを、1つの部品として書くときに使います。部品にしておけば、置いた`entity`のどれにでも付けられ、組み合わせも自由に変えられます。
+
+自作するときは、必ず`class<final_super>(component)`と書きます。`<final_super>`が無いと`entity`に付けられません。その自作クラスをさらに継承する側には、書かなくて大丈夫です。
+
+同じ基底の仲間は、1つの`entity`に1つまでです。エディタでは2つ目を付けられず（v43.00）、コードで足しても2つ目は動きません（v44.00）。`light_component`から派生した明かりを2つ置きたければ、`entity`を2つに分けます（[同じ基底のcomponentは1つだけ](../../../uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。
+
+## 使い方
+重なった人を合図に、明かりを点滅させる警報の例です。購読、待ちとループ、片付けを、それぞれの関数に分けています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# メッシュと明かりの付いた entity に付ける
+alarm_component<public> := class<final_super>(component):
+    @editable
+    BlinkCount:int = 5
+
+    @editable
+    BlinkSeconds:float = 0.3
+
+    AlarmRequested:event() = event(){}
+    var Subscriptions:[]cancelable = array{}
+
+    # すぐ終わる準備
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            set Subscriptions = array{Mesh.EntityEnteredEvent.Subscribe(OnEntered)}
+
+    # 待つ処理
+    OnSimulate<override>()<suspends>:void =
+        if (Light := Entity.GetComponent[light_component]):
+            Light.Disable()
+            loop:
+                AlarmRequested.Await()
+                Blink(Light)
+
+    # 片付け
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        (super:)OnEndSimulation()
+
+    OnEntered(Other:entity):void =
+        # 人の体のときだけ鳴らす
+        if (Other.GetComponent[possessable_component].Agent?):
+            AlarmRequested.Signal()
+
+    Blink(Light:light_component)<suspends>:void =
+        for (Index := 1..BlinkCount):
+            Light.Enable()
+            Sleep(BlinkSeconds)
+            Light.Disable()
+            Sleep(BlinkSeconds)
+```
+
+書く場所は、待つかどうかで決めます。すぐ終わる準備や購読は[OnBeginSimulation](OnBeginSimulation.md)、`Sleep`や`Await`を使う処理は[OnSimulate](OnSimulate.md)、購読の解除は[OnEndSimulation](OnEndSimulation.md)です。購読した関数の中では待てないので、`AlarmRequested.Signal()`で`OnSimulate`へ渡しています。
+
+ほかの`component`からの知らせは、[OnReceive](OnReceive.md)で受け取れます。毎フレームの処理が物理の前後どちらかに決まっている場合は、`TickEvents.PrePhysics`か`TickEvents.PostPhysics`を購読します。渡される値は前回からの秒数です。
+
+## 呼ばれる順番
+1. `OnAddedToScene`: シーンに入ったとき
+2. `OnBeginSimulation`: 動き始めるとき
+3. `OnSimulate`: その直後に始まり、待ちながら動き続ける
+4. `OnSimulate`の中断: 外されるとき、まずここが止まる
+5. `OnEndSimulation`
+6. `OnRemovingFromScene`: シーンから外れる直前
+
+普段は`OnBeginSimulation`から`OnEndSimulation`までで足ります。`OnAddedToScene`と`OnRemovingFromScene`は、動き始める前に外される可能性がある物の後始末などに使います。
+
+## 動きと注意点
+`entity`を別の親へ移すと、終わりから始まりまでがもう一度呼ばれます（v44.10）。1度しか呼ばれない前提で書かず、始まりで作った物は終わりで片付ける形にします。
+
+`RemoveFromEntity()`は、`entity`を残したまま、その部品だけを外します。戻せるのは元の`entity`だけで、戻すと`OnAddedToScene`から始まり直します。
+
+`IsInScene[]`は`OnRemovingFromScene`の中まで、`IsSimulating[]`は`OnEndSimulation`の中まで成功します（v44.00）。片付けの途中で「もう外れたか」を見分ける用途には使えません。
+
+`component`の`SendDown`は、その部品1つの`OnReceive`だけを呼びます。同じ`entity`の別の部品にも、子にも届きませんでした（v44.00）。`Entity.`を付け忘れると、エラーにならずにこちらが呼ばれます。同じ`entity`のほかの部品や子にも届けたいときは、[Entity.SendDown](../entity/SendDown.md)を使います。
 
 ## 宣言
 ```verse
@@ -113,40 +196,25 @@ component<native><public> := class<abstract><unique><castable><final_super_base>
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Entity` | `Entity<native><predicts><public>:entity` | The parent entity of this component. * Components must have a parent entity pointer provided when being constructed. * Components cannot be moved between parent |
-| `TickEvents` | `var<private> TickEvents<protected>:tick_events = external {}` | Set callbacks to `TickEvents.PrePhysics` and `TickEvents.PostPhysics` to receive per-frame updates before and after physics is updated on your object. |
+| フィールド | 説明 |
+| --- | --- |
+| `Entity` | 付いている`entity`。作るときに必ず渡します |
+| `TickEvents` | 毎フレーム、物理の前（`PrePhysics`）と後（`PostPhysics`）に届くイベント |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnAddedToScene](OnAddedToScene.md) | Called when the component is added to the scene by parenting it under the simulation entity or another entity already in |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called when the component begins simulating within the scene. * Use this to set up TickEvent callbacks or other setup th |
-| [OnSimulate](OnSimulate.md) | Called when the component begins simulating within the scene. * Use this to add asynchronous/suspends update logic for a |
-| [OnEndSimulation](OnEndSimulation.md) | Called when the component ends simulation within the scene. * Simulation ends on a component when the experience resets, |
-| [OnRemovingFromScene](OnRemovingFromScene.md) | Called when the component is about to be removed from the scene. * Components are removed from a scene when the parent e |
-| [RemoveFromEntity](RemoveFromEntity.md) | Removes the component from the entity. * Removed components are removed from the scene and can only be added back to the |
-| [IsInScene](IsInScene.md) | Succeeds if the component is currently in the scene. * After `OnAddedToScene` is called this call succeeds. * After `OnR |
-| [IsSimulating](IsSimulating.md) | Succeeds if the component is currently simulating. * After `OnBeginSimulation` is called this call succeeds. * After `On |
-| [SendDown](SendDown.md) | Send a scene event to this component, invoking OnReceive.  Returns true if any participant consumed the event. |
-| [OnReceive](OnReceive.md) | Respond to a scene event. Return true to consume the event and halt propagation to the next entity. |
+| `OnAddedToScene` | シーンに入ったときに呼ばれます |
+| [OnBeginSimulation](OnBeginSimulation.md) | 動き始めるときに呼ばれます。準備と購読を書きます |
+| [OnSimulate](OnSimulate.md) | 続けて呼ばれる、待てる関数です。ループを書きます |
+| [OnEndSimulation](OnEndSimulation.md) | 動き終わるときに呼ばれます。解除と片付けを書きます |
+| `OnRemovingFromScene` | シーンから外れる直前に呼ばれます |
+| [OnReceive](OnReceive.md) | 送られてきた`scene_event`を受け取ります |
+| `SendDown` | この部品だけに`scene_event`を渡します |
+| `RemoveFromEntity` | この部品を`entity`から外します |
+| `IsInScene` | シーンにいれば成功します |
+| `IsSimulating` | 動いている間は成功します |
 
-## 仕様
-
-## 注意点
-- 実機の記録（`[B26-...]` など）は各フックのページにある。UEFN で呼び出し順を確かめた記録は、足す → シーンに入れる → 外す の一巡（`Added,Begin,Simulate,End,Removing`）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-c := class<final_super>(component):
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
-    OnSimulate<override>()<suspends>:void =
-        Sleep(0.0)
-    OnEndSimulation<override>():void =
-        (super:)OnEndSimulation()
-```
+## 関連
+- [componentの寿命](../../../uefn/02_SceneGraphDesign/ComponentLifecycle.md)
+- [呼ばれる順番の実測](../../../uefn/02_SceneGraphDesign/CallOrder.md)

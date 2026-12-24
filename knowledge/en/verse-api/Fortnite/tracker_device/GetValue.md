@@ -40,6 +40,6 @@ getvalue_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 全体の値と押した人の値を読む。
-        Print("全体 {Device.GetValue()} / 自分 {Device.GetValue(Agent)}")
+        # Reads the overall value and the value of whoever pressed it.
+        Print("Overall {Device.GetValue()} / yours {Device.GetValue(Agent)}")
 ```

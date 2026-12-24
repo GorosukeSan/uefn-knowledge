@@ -22,7 +22,7 @@ ResetAffectedTeam<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# *Affected Team*オプションを初期値に戻す。
+# Resets the *Affected Team* option to its initial value.
 resetaffectedteam_example := class(creative_device):
     @editable
     Target:hud_controller_device = hud_controller_device{}

@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# ダウン状態での最大移動速度を設定する。
+# Sets the maximum movement speed while downed.
 setmaxspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

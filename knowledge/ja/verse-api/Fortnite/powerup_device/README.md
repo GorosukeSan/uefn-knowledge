@@ -54,21 +54,21 @@ powerup_device<public> := class<abstract><epic_internal>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ItemPickedUpEvent` | `ItemPickedUpEvent<public>:listenable(agent) = external {}` | Signaled when the powerup is picked up by an `agent`. Sends the `agent` that picked up the powerup. |
+| `ItemPickedUpEvent` | `ItemPickedUpEvent<public>:listenable(agent) = external {}` | powerup が `agent` に拾われたときに通知する。powerup を拾った `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Spawn](Spawn.md) | Spawns the powerup into the experience so users can interact with it. |
-| [Despawn](Despawn.md) | Despawns this powerup from the experience. |
-| [SetDuration](SetDuration.md) | Updates the *Duration* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any current |
-| [GetDuration](GetDuration.md) | Returns the *Duration* that this powerup will be active for on any player it is applied to. |
-| [GetRemainingTime](GetRemainingTime.md) | If the `Agent` has the effect applied to them, this will return the remaining time the effect has. Returns -1.0 if the e |
-| [HasEffect](HasEffect.md) | Returns the `Agent` has the powerup's effect (or another of the same type) applied to them. |
-| [IsSpawned](IsSpawned.md) | Succeeds if the powerup is currently spawned. |
-| [Pickup](Pickup.md) | Grants this powerup to `Agent`. |
-| [Clear](Clear.md) | Removes the powerup effect from `Agent`. |
-| [ClearForAll](ClearForAll.md) | Removes the powerup effect without an agent reference. Requires *Apply To* set to *All Players*. |
+| `Spawn` | パワーアップを体験内にスポーンさせ、ユーザーが触れられるようにする。 |
+| `Despawn` | このパワーアップを体験からデスポーンさせる。 |
+| `SetDuration` | このパワーアップの*Duration*を更新する。デバイスで定義された最小値・最大値の範囲に収められ、すでに適用中の効果には反映されない。 |
+| `GetDuration` | このパワーアップが適用されたプレイヤーに対して有効な時間*Duration*を返す。 |
+| `GetRemainingTime` | `Agent`に効果が適用されていれば、その残り時間を返す。効果が無期限なら-1.0、`Agent`に効果がなければ0.0を返す。 |
+| `HasEffect` | `Agent`にこのパワーアップの効果（または同じ種類の別の効果）が適用されていれば成功する（`<decides>`）。 |
+| `IsSpawned` | パワーアップが現在スポーンしていれば成功する（`<decides>`）。 |
+| `Pickup` | このパワーアップを`Agent`に付与する。`Agent`なしのオーバーロードもある。 |
+| `Clear` | `Agent`からパワーアップ効果を取り除く。 |
+| [ClearForAll](ClearForAll.md) | エージェントを指定せずにパワーアップ効果を取り除く。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

@@ -104,15 +104,15 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 | [HealedEvent](HealedEvent.md) |  |
 | [Enable](Enable.md) | Enables the turret to rotate, target, and track. |
 | [Disable](Disable.md) | Disables the turret, causing it to close and ignore its activation radius. |
-| [UseDefaultTeam](UseDefaultTeam.md) | Set the turret to the Default Team. * Only usable if `Possible Targets` is not set to `Everyone`. |
-| [UseTeamWildlifeAndCreatures](UseTeamWildlifeAndCreatures.md) | Set the turret to the Wildlife & Creatures team. * Only usable if `Possible Targets` is not set to `Everyone`. |
-| [SetTeam](SetTeam.md) | Set the turret to the same team as the supplied `Agent`. * Only usable if `Possible Targets` is not set to `Everyone`. |
+| `UseDefaultTeam` | Set the turret to the Default Team. * Only usable if `Possible Targets` is not set to `Everyone`. |
+| `UseTeamWildlifeAndCreatures` | Set the turret to the Wildlife & Creatures team. * Only usable if `Possible Targets` is not set to `Everyone`. |
+| `SetTeam` | Set the turret to the same team as the supplied `Agent`. * Only usable if `Possible Targets` is not set to `Everyone`. |
 | [GetTarget](GetTarget.md) | Returns the `agent` currently targeted by the device. |
 | [SetTarget](SetTarget.md) | Set the supplied `Agent` as the turret's target. * The target will only change if `Agent` is within the activation radiu |
 | [ClearTarget](ClearTarget.md) | Clears the turret's current target and returns the turret to searching for targets. * If the current target is still in |
-| [SetDamage](SetDamage.md) | Sets the amount of damage the turret will do per shot to targets to `Damage`. |
-| [SetActivationRange](SetActivationRange.md) | Sets the range in meters at which the turret will activate to `Range`. This is clamped between `2.0` and `100.0` meters. |
-| [SetTargetRange](SetTargetRange.md) | Sets the range in meters at which the turret will target to `Range`. This is clamped between `2.0` and `100.0` meters. S |
+| `SetDamage` | Sets the amount of damage the turret will do per shot to targets to `Damage`. |
+| `SetActivationRange` | Sets the range in meters at which the turret will activate to `Range`. This is clamped between `2.0` and `100.0` meters. |
+| `SetTargetRange` | Sets the range in meters at which the turret will target to `Range`. This is clamped between `2.0` and `100.0` meters. Setting it lower than 2m will disable Targeting. |
 
 ## Behavior in the editor
 - v44.00: `Health and target as placed` → `health=2000.000000/2000.000000 target=none`

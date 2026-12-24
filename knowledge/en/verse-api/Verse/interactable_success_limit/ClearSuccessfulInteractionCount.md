@@ -24,7 +24,7 @@ ClearSuccessfulInteractionCount<native><public>()<transacts>:void
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 使い切った component をもう一度使えるようにする
+# Make a used-up component usable again
 Refill(C:basic_interactable_component)<transacts>:void =
     if (S := C.SuccessLimit?):
         S.ClearSuccessfulInteractionCount()

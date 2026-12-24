@@ -26,7 +26,7 @@ Despawn<public>(Instigator:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 出ているガードを消す（agent を渡すとその agent が消したことになる）。
+# Removes the spawned guards (if you pass an agent, it counts as removed by that agent).
 despawn_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

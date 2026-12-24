@@ -27,13 +27,13 @@ button<native><public> := class<final>(widget):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Slot` | `Slot<native><public>:button_slot` | The child widget of the button. Used only during initialization of the widget and not modified by SetSlot. |
-| `TriggeringInputAction` | `var TriggeringInputAction<public>:?input_action(logic) = external {}` | The UI input action that will trigger the Click event of this button. |
+| `Slot` | `Slot<native><public>:button_slot` | ボタンの子ウィジェット。ウィジェットの初期化時にだけ使われ、SetSlot では書き換わらない。 |
+| `TriggeringInputAction` | `var TriggeringInputAction<public>:?input_action(logic) = external {}` | このボタンの Click イベントを発生させる UI の入力アクション。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetWidget](SetWidget.md) | Sets the child widget slot. |
-| [OnClick](OnClick.md) | Subscribable event that fires when the button is clicked. |
+| [SetWidget](SetWidget.md) | button の中身の widget を差し替える。 |
+| [OnClick](OnClick.md) | button が押されたときのイベント（widget_message）。 |
 | [HighlightEvent](HighlightEvent.md) |  |
 | [UnhighlightEvent](UnhighlightEvent.md) |  |

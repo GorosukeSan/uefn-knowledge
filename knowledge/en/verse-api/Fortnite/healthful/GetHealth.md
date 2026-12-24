@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# オブジェクトの現在の体力を返す。値は0.0から`GetMaxHealth`の間。
+# Returns the object's current health. The value is between 0.0 and `GetMaxHealth`.
 gethealth_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -36,5 +36,5 @@ gethealth_example := class(creative_device):
             Character := Agent.GetFortCharacter[]
         then:
             Value := Character.GetHealth()
-            Print("GetHealth の値: {Value}")
+            Print("GetHealth value: {Value}")
 ```

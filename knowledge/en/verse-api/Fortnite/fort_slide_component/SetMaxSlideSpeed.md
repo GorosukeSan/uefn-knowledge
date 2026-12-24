@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# MaxSlideSpeed を設定する（公開フィールド MaxSlideSpeed で読める）。
+# Sets MaxSlideSpeed (readable through the public field MaxSlideSpeed).
 setmaxslidespeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

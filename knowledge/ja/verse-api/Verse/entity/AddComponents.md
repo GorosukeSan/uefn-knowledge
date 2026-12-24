@@ -1,7 +1,48 @@
 # entity.AddComponents
 
-> 要約: component を entity に付ける。同じ型（同じ基底系列）の component は 1 つの entity に 1 つだけシーンに入る（2 つ目は付くがシーンには入らない）。
+> 要約: `component`を`entity`に付けます。シーンにいる`entity`なら、その場で動き出します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+実行中に作った`entity`の中身を組み立てるときや、条件がそろったときだけ機能を足したいときに使います。`component`は、`Entity := 付ける相手`を書いて作ります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 一定時間だけ効く強化。終わったら自分で外れる
+power_up_component<public> := class<final_super>(component):
+    Seconds<public>:float = 5.0
+
+    OnSimulate<override>()<suspends>:void =
+        Print("power up: start")
+        Sleep(Seconds)
+        Print("power up: end")
+        RemoveFromEntity()
+
+# 強化を配る側
+power_up_giver_component<public> := class<final_super>(component):
+    # もう付いていれば足さない。足せたら true
+    Give<public>(Target:entity):logic =
+        if (Target.GetComponent[power_up_component]):
+            false
+        else:
+            Target.AddComponents(array{power_up_component{Entity := Target, Seconds := 8.0}})
+            true
+```
+
+`Give`が先に`GetComponent[]`で調べているのは、同じ`component`を2つ付けても、2つ目は動かないためです。
+
+## 動きと注意点
+`OnAddedToScene`、`OnBeginSimulation`、`OnSimulate`の順に呼ばれます。v44.00では、`AddComponents`が返った時点で3つとも呼ばれていました。設定値は、付けたあとに書くのではなく、サンプルの`Seconds := 8.0`のように作るときに渡しておきます。
+
+シーンに入っていない`entity`に付けた場合は、まだ何も呼ばれません。`AddEntities`でシーンに入ったときに、まとめて動き出します。中身を全部付けてから`AddEntities`すると、部品がそろった状態で始められます。
+
+同じ基底の`component`は、1つの`entity`に1つまでです。守らなくてもエラーは出ません。v44.00で同じ型を2つ付けると、`GetComponents()`には2つ並びましたが、2つ目はシーンに入らず、`GetComponent[]`が返したのは1つ目でした。
+
+作ったときと違う`entity`に付けることは、サポートされていません。v44.00ではログにエラーが出るだけで付いてしまいますが、今後の版で禁止されると告知されています。付け先ごとに新しく作ってください。
+
+相手が`player`や`agent`の場合は、エラーも出ずに無視されます（v44.10）。
 
 ## 宣言
 ```verse
@@ -16,32 +57,6 @@
 AddComponents<native><final><public>(Components:[]component):void
 ```
 
-## 性質（宣言から）
-- `<final>`: 派生で上書きできない
-- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-- v44.00: `シミュレーション中の entity に AddComponents → 1 フレーム後のライフサイクル` → `log=Added,Begin,Simulate inScene=true simulating=true`
-- v44.00: `AddComponents の直後（同じフレーム）のライフサイクル` → `log=Added,Begin,Simulate`
-- v44.00: `同じ型の component を 2 回 AddComponents` → `count=2 p1InScene=true p2InScene=false get=P1`
-- v44.00: `シーンに入っていない entity に AddComponents` → `log= inScene=false`
-- v44.00: `Entity := X で作った component を Y.AddComponents` → `onY=true onX=false Entity=X:false`
-- v44.00: `シーンに入っていない entity に先に AddComponents し、後でシミュレーション entity へ AddEntities したときのライフサイクルを見る` → `log=Added,Begin,Simulate inScene=t simulating=t` — 2方向目: シミュレーション中の entity に AddComponents → Added,Begin,Simulate
-- v44.00: `同じ型の 2 つを 1 回の AddComponents(array{P1, P2}) で渡し、GetComponents・FindDescendantComponents・IsInScene で見る` → `count=2 find=1 p1InScene=t p2InScene=f get=P1` — 2方向目: 2 回に分けた AddComponents で count=2 p1InScene=true p2InScene=false get=P1
-
-## 仕様
-- digest の規則: (1) 全 component を entity の子として追加、(2) entity がシーン内なら `OnAddedToScene` を呼ぶ、(3) entity がシミュレーション中なら `OnBeginSimulation` を呼ぶ。この順序（UEFN 実機の記録: `Added,Begin,Simulate`）。
-- 追加を許されない component はスキップされる（digest）。ただし同じ基底系列の 2 つ目はスキップされず、2 件目として entity のリストに入り、シーンには入らない（UEFN 実機の記録: `count=2 p1InScene=true p2InScene=false`）。
-- component は作ったときの `Entity` に付けるもの。別の entity に付けるのは未サポートで、当てにしてはいけない（digest）。UEFN 実機の記録では、`Entity := X` で作った component を `Y.AddComponents` すると Y に入り、X には入らず、component の `Entity` は X ではなくなった。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-score_component := class<final_super>(component):
-    var Score:int = 0
-
-# 実行時に component を足す
-AddScore(E:entity):void =
-    E.AddComponents(array{score_component{Entity := E}})
-```
+## 関連
+- [同じ基底のcomponentは1つだけ](../../../uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
+- [componentの寿命](../../../uefn/02_SceneGraphDesign/ComponentLifecycle.md)

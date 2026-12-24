@@ -1,7 +1,51 @@
 # component.OnBeginSimulation
 
-> 要約: シーンに入った後、シミュレーションが始まるときに呼ばれる（OnAddedToScene の後、OnSimulate の前）。
+> 要約: `component`が動き始めるときに1回呼ばれます。購読、初期の見た目、覚えておく値の準備など、すぐ終わる仕事を書く場所です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+`Sleep`や`Await`は使えません。待つ処理は、このすぐあとに始まる[OnSimulate](OnSimulate.md)に書きます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 範囲のメッシュと同じ entity に付ける。今いる物の数を数える
+area_occupancy_component<public> := class<final_super>(component):
+    var Count<private>:int = 0
+    var Subscriptions<private>:[]cancelable = array{}
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        set Count = 0
+        if (Mesh := Entity.GetComponent[mesh_component]):
+            set Subscriptions = array:
+                Mesh.EntityEnteredEvent.Subscribe(OnEntered)
+                Mesh.EntityExitedEvent.Subscribe(OnExited)
+        else:
+            Print("occupancy: no mesh on this entity")
+
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        (super:)OnEndSimulation()
+
+    OnEntered(Other:entity):void =
+        set Count += 1
+
+    OnExited(Other:entity):void =
+        set Count -= 1
+```
+
+最初の行の`(super:)OnBeginSimulation()`は、継承元の準備を先に済ませるためのものです。自作の基底クラスや`basic_interactable_component`を継承したときに、書き忘れると親の側の準備が抜けます。
+
+## 動きと注意点
+ほかの部品の準備が済んでいる、とは考えないでください。同じ段階の中でどの部品が先に呼ばれるかは決まっていません。隣の部品を`GetComponent[]`で取って設定を読む程度にとどめ、相手が動いている前提の処理は`OnSimulate`の`Sleep(0.0)`のあとに回します。
+
+実行中に作ったプレハブを、この中で動かすのも避けます。根の`component`から`SetGlobalTransform`で動かすと、子の`entity`が元の場所に残りました（v43.00）。
+
+`entity`を別の親に移したときや、アイテムを`AddItem`でインベントリに入れたときは、もう一度呼ばれます（v44.10）。購読はサンプルのように`OnEndSimulation`で解除して、呼ばれた回数だけ増えないようにします。
 
 ## 宣言
 ```verse
@@ -11,26 +55,6 @@
 OnBeginSimulation<native><native_callable><protected>():void
 ```
 
-## 性質（宣言から）
-- ネイティブから呼ばれる（イベントの受け口などで、上書きして使うものが多い）
-- `<protected>`: 派生クラスの中からだけ呼べる
-- 効果指定なし（既定の `<no_rollback>`: 失敗コンテキストでは呼べない）
-
-## 実機での挙動
-- v44.00: `シーン内の entity に足して 0.1 秒後のフックの順番` → `log=Added,Begin,Simulate`
-
-## 仕様
-- 同じ `AddComponents` の配列で、尋ねる側を相手より前に並べると、`OnBeginSimulation` の中で `GetComponent` した相手の `IsSimulating[]` が失敗した。相手を先に並べると成功した（v43.00）。
-- 実行時に作った entity（プレハブなど）を、根 component の `OnBeginSimulation` の中で `SetGlobalTransform` で動かすと、子の entity は作られた場所に残る。`OnSimulate` の `Sleep(0.0)` の後で動かすと子も付いてくる（v43.00）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-c := class<final_super>(component):
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
-        # 購読・同期の初期化はここ。待つ処理は OnSimulate へ
-        Print("begin")
-```
+## 関連
+- [componentの寿命](../../../uefn/02_SceneGraphDesign/ComponentLifecycle.md)
+- [呼ばれる順番の実測](../../../uefn/02_SceneGraphDesign/CallOrder.md)

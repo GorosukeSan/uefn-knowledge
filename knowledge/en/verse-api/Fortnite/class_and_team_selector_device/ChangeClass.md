@@ -21,7 +21,7 @@ ChangeClass<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `Agent` のクラスを変更する。
+# Changes the class of `Agent`.
 changeclass_example := class(creative_device):
     @editable
     Target:class_and_team_selector_device = class_and_team_selector_device{}

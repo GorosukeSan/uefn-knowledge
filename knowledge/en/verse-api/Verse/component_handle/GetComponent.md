@@ -32,6 +32,6 @@ GetComponent<public>()<decides><reads>:t = external {}
 ```verse
 for (Hit : Self.Entity.FindOverlapHits()):
     if (MyMesh := Hit.SourceMeshHandle.GetComponent[], OtherMesh := Hit.TargetMeshHandle.GetComponent[]):
-        # どの自分のメッシュが、どの相手のメッシュに重なったか
+        # Which of your meshes overlapped which of the other's meshes
         OnPartOverlap(MyMesh, OtherMesh)
 ```

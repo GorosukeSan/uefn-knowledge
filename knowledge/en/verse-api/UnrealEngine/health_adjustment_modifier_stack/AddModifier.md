@@ -24,6 +24,6 @@ using { /Verse.org/Simulation }
 addmodifier_example := class(health_adjustment_modifier){}
 
 Add(Stack:health_adjustment_modifier_stack)<transacts>:cancelable =
-    # 返る cancelable で外せる
+    # Can be removed with the returned cancelable
     Stack.AddModifier(addmodifier_example{})
 ```

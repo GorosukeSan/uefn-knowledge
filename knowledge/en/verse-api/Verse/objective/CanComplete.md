@@ -27,7 +27,7 @@ blocked_error := class(objective_error){}
 cancomplete_example := class(objective):
     Veto:blocked_error = blocked_error{}
 
-    # 成功で完了するときだけ許可する
+    # Allow only when completing with success
     CanComplete<override>(Reason:complete_objective_reason)<reads>:result(void, []objective_error) =
         if (succeed_objective_reason[Reason]):
             MakeSuccess()

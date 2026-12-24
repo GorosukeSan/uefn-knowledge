@@ -1,6 +1,6 @@
 # Verse.Round
 
-> 要約: Returns `Val` rounded to the nearest `int`. When the fractional part of `Val` is `0.5`, rounds to the nearest *even* `int` (per the IEEE-754 default rounding mode). Fails if `not IsFinite(Val)`.
+> 要約: `Val` を最も近い `int` に丸めて返す。`Val` の小数部が `0.5` の場合は、最も近い*偶数*の `int` に丸める（IEEE-754 のデフォルトの丸めモード）。`not IsFinite(Val)` なら失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

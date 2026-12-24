@@ -20,7 +20,7 @@ lootable_component<public> := class<final_super><abstract>(component):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SelectLoot](SelectLoot.md) | Returns loot entities, as determined by `Instigator`. Fails if a loot selection cannot be made. |
+| [SelectLoot](SelectLoot.md) | 抽選した entity の配列を返す（Instigator は抽選させた entity）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

@@ -36,7 +36,7 @@ setlinkedspawnerfromagent_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Target.SetLinkedSpawnerFromAgent[Agent]):
-            Print("SetLinkedSpawnerFromAgent が成功した")
+            Print("SetLinkedSpawnerFromAgent succeeded")
         else:
-            Print("SetLinkedSpawnerFromAgent が失敗した")
+            Print("SetLinkedSpawnerFromAgent failed")
 ```

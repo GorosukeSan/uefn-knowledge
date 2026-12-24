@@ -1,7 +1,86 @@
 # health_component
 
-> 要約: 既定の体力コンポーネント。順序付きの体力プールに対してダメージと回復の `scene_event` を処理する。ダメージ・回復のモディファイアや `OnDamaged`・`OnHealed`・`OnDied` を持つ。
+> 要約: Scene Graphのentityに体力を持たせるcomponentです。壊せる物や自作の敵を作るときに付けます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+
+## 使いどころ
+体力、シールドのような層、軽減や弱点の倍率までをまとめて扱えます。プレイヤーの体力を増減したいだけなら、[fort_character](../../Fortnite/fort_character/README.md)の`Damage`や`Heal`を使う方が簡単です。
+
+## 使い方
+体力の1本1本を「プール」と呼びます。付けただけではプールが無いので、`AddHealthPool`で足すところから始めます。次の例は、4回たたくと壊れるクリスタルです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/HealthPipeline }
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+crystal_health_tag<public> := class(health_pool_tag){}
+
+# 体力 100 のクリスタル。health_component と同じ entity に付ける
+crystal_component<public> := class<final_super>(component):
+    @editable
+    HitButton:?button_device = false
+
+    @editable
+    MaxHealth:float = 100.0
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Health := Entity.GetComponent[health_component], Button := HitButton?):
+            Health.AddHealthPool(health_pool_entry{Tag := crystal_health_tag{}, CurrentValue := MaxHealth, MaxValue := MaxHealth})
+            set Subscriptions = array:
+                Health.OnDamaged.Subscribe(OnDamaged)
+                Health.OnDied.Subscribe(OnDied)
+                Button.InteractedWithEvent.Subscribe(OnHit)
+
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        (super:)OnEndSimulation()
+
+    OnHit(Agent:agent):void =
+        Damage := damage_event:
+            Context := health_adjustment_context{Instigator := option{Agent}}
+            Entries := array{health_adjustment_entry{HealthDelta := 30.0}}
+        Entity.SendUp(Damage)
+
+    OnDamaged(Result:health_adjustment_result):void =
+        if (Pool := Entity.GetComponent[health_component].GetHealthPool[crystal_health_tag]):
+            Print("残り: {Pool.CurrentValue}")
+
+    OnDied():void =
+        Entity.RemoveFromParent()
+```
+
+ダメージを与える関数はありません。[damage_event](../damage_event/README.md)を作り、相手のentityの`SendUp`で送ります。回復は[healing_event](../healing_event/README.md)を同じように送ります。
+
+体力が無くなっても、entityは自動では消えません。`OnDied`で見た目を消す、報酬を出す、といった続きを自分で書きます。
+
+## 動きと注意点
+### 複数のプール
+プールは足した順に減ります。シールドを先に減らしたいなら、シールド、体力の順に足してください。シールドで受けきれなかった分は、次のプールへ回ります。
+
+同じプールを2回足すと2本になります。`CurrentValue`が`MaxValue`を超えていても直されないので、値は足す前に合わせておきます。
+
+### 生きているかの判断
+`IsAlive[]`は、残りのあるプールが1つでもあれば成功します。プールを足す前は「生きていない」扱いなので、開始直後に調べると失敗します。
+
+0になった後でも、回復を送ればまた生きている状態に戻ります。倒れた物を復活させたくないなら、`OnDied`でentityを外すか、回復を送らないようにします。
+
+### 効いた量を知る
+送った後の`Event.Result`か、`OnDamaged`で届く結果を見ます。残り70の相手に100を送ると、減るのは70で、残りの30は`Excess`に入ります。与えたダメージで得点を付けるなら、送った量ではなく結果の量を使いましょう。
+
+### 軽減と倍率
+軽減は、イベント、プール、componentの3か所に付けられ、全部掛け合わされます。どれか1つでも0にすると、ダメージは通りません。書き方は[体力の扱い](../../../uefn/04_Gameplay_Platform/HealthPipeline.md)にあります。
+
+### 使える版
+v43.00で入り、v44.00からは公開する島でも使えます。v44.00ではプールをDetailsパネルで設定できなくなったので、コードから足します。
 
 ## 宣言
 ```verse
@@ -128,29 +207,29 @@ health_component<native><public> := class<final_super>(component):
     OnReceive<override>(SceneEvent:scene_event):logic = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `DamageModifiers` | `var DamageModifiers<public>:health_adjustment_modifier_stack = external {}` | Component-layer damage modifier stack. |
-| `HealingModifiers` | `var HealingModifiers<public>:health_adjustment_modifier_stack = external {}` | Component-layer healing modifier stack. |
-| `OnDamaged` | `OnDamaged<native><final><public>:listenable(health_adjustment_result) = external {}` | Signaled after a damage event is processed, with the result that was applied. |
-| `OnHealed` | `OnHealed<native><final><public>:listenable(health_adjustment_result) = external {}` | Signaled after a healing event is processed, with the result that was applied. |
-| `OnDied` | `OnDied<native><final><public>:listenable(tuple()) = external {}` | Signaled when an adjustment takes IsAlive from succeeding to failing. |
+| フィールド | 説明 |
+| --- | --- |
+| `DamageModifiers` | このcomponentが受けるダメージに掛ける倍率。 |
+| `HealingModifiers` | このcomponentが受ける回復に掛ける倍率。 |
+| `OnDamaged` | ダメージを処理した後に、結果と一緒に知らせる。 |
+| `OnHealed` | 回復を処理した後に、結果と一緒に知らせる。 |
+| `OnDied` | 残りのあるプールが無くなったときに知らせる。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetHealthPools](GetHealthPools.md) | The health pools, in adjustment-application order. |
-| [GetHealthPool](GetHealthPool.md) | The first pool whose identity Tag is an instance of PoolTag; fails when none match. |
-| [AddHealthPool](AddHealthPool.md) | Appends a pool (applied after the existing pools). |
-| [RemoveHealthPool](RemoveHealthPool.md) | Removes the given pool instance (health_pool_entry is unique). |
-| [SignalDamaged](SignalDamaged.md) | Signals OnDamaged and broadcasts the native delegate mirror; native because the underlying event signal is no_rollback. |
-| [SignalHealed](SignalHealed.md) | Signals OnHealed and broadcasts the native delegate mirror; native because the underlying event signal is no_rollback. |
-| [SignalDied](SignalDied.md) | Signals OnDied and broadcasts the native delegate mirror; native because the underlying event signal is no_rollback. |
-| [IsAlive](IsAlive.md) | Succeeds while the component is alive; override to change the gate. |
-| [OnReceive](OnReceive.md) | Adjustments arrive as scene events (senders build them and SendUp to the target). A processed event is consumed to stop |
+| `GetHealthPools` | プールを減る順に全部返す。 |
+| `GetHealthPool` | 指定したタグの、最初のプールを返す。無ければ失敗する。 |
+| `AddHealthPool` | プールを最後に足す。 |
+| `RemoveHealthPool` | 渡したプールを外す。足していない物なら何も起きない。 |
+| `SignalDamaged` | 派生クラスから`OnDamaged`を出す。体力は変わらない。 |
+| `SignalHealed` | 派生クラスから`OnHealed`を出す。体力は変わらない。 |
+| `SignalDied` | 派生クラスから`OnDied`を出す。体力は変わらず、呼んだ回数だけ届く。 |
+| `IsAlive` | 残りのあるプールが1つでもあれば成功する。 |
+| `OnReceive` | ダメージや回復のイベントを受けたときにエンジンが呼ぶ。 |
 
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [damage_event](../damage_event/README.md)
+- [health_pool_entry](../health_pool_entry/README.md)
+- [体力の扱い](../../../uefn/04_Gameplay_Platform/HealthPipeline.md)

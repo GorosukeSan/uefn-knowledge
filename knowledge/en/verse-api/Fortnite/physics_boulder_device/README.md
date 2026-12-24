@@ -40,6 +40,6 @@ physics_boulder_device<public> := class<concrete><final>(physics_object_base_dev
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [DestroyBase](DestroyBase.md) | Destroys the boulder's base. |
-| [ReleaseRollingBoulder](ReleaseRollingBoulder.md) | Releases the boulder sitting on the base, if there is one. |
-| [DestroyRollingBoulder](DestroyRollingBoulder.md) | Destroys the current rolling boulder. |
+| `DestroyBase` | Destroys the boulder's base. |
+| `ReleaseRollingBoulder` | Releases the boulder sitting on the base, if there is one. |
+| `DestroyRollingBoulder` | Destroys the current rolling boulder. |

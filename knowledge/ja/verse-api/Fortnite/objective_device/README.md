@@ -53,7 +53,7 @@ objective_device<public> := class<concrete><final>(creative_device_base, healthf
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DestroyedEvent` | `DestroyedEvent<public>:listenable(agent) = external {}` | Signaled when this device has been destroyed by an `agent`. Sends the `agent` that destroyed this device. |
+| `DestroyedEvent` | `DestroyedEvent<public>:listenable(agent) = external {}` | このdeviceが`agent`に破壊されたときに通知する。このdeviceを破壊した`agent`を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
@@ -66,12 +66,12 @@ objective_device<public> := class<concrete><final>(creative_device_base, healthf
 | [DamagedEvent](DamagedEvent.md) |  |
 | [Heal](Heal.md) |  |
 | [HealedEvent](HealedEvent.md) |  |
-| [Show](Show.md) | Shows this device in the world. |
-| [Hide](Hide.md) | Hides this device from the world. |
-| [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates an objective pulse at `Agent`'s location pointing toward this device. |
-| [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse at `Agent`'s location. |
-| [Destroy](Destroy.md) | Destroys the objective item. This is done regardless of the visibility or health of the item. |
-| [SetInvulnerable](SetInvulnerable.md) | Sets the device either invulnerable or damageable |
+| `Show` | このデバイスをワールドに表示する。 |
+| [Hide](Hide.md) | このデバイスをワールドから隠す。 |
+| `ActivateObjectivePulse` | `Agent`の位置から、このデバイスの方向を指す目標パルスを起動する。 |
+| `DeactivateObjectivePulse` | `Agent`の位置の目標パルスを停止する。 |
+| [Destroy](Destroy.md) | 目標アイテムを破壊する。アイテムの表示状態や体力に関係なく行われる。 |
+| [SetInvulnerable](SetInvulnerable.md) | デバイスを無敵にするか、ダメージを受けるようにするかを`logic`で設定する。 |
 
 ## 実機での挙動
 - v44.00: `置いたままの体力` → `health=100.000000/100.000000`

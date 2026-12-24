@@ -33,7 +33,7 @@ collectible_object_device<public> := class<concrete><final>(creative_device_base
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Show](Show.md) | Makes the collectible visible. |
-| [Hide](Hide.md) | Makes the collectible invisible. |
-| [Respawn](Respawn.md) | Immediately respawns the object for the instigating agent. This will be affected by the option *Consume If Collected By* |
-| [RespawnForAll](RespawnForAll.md) | Immediately respawns the object for all agents. |
+| `Show` | Makes the collectible visible. |
+| `Hide` | Makes the collectible invisible. |
+| `Respawn` | Immediately respawns the object for the instigating agent. This will be affected by the option *Consume If Collected By*. |
+| `RespawnForAll` | Immediately respawns the object for all agents. |

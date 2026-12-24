@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `InAgent`を`fort_vehicle`に乗せようとする。空席がない場合など乗せられないときは失敗する（`<decides>`）。
+# Tries to put `InAgent` into the `fort_vehicle`. Fails if they cannot get in, for example when there is no free seat (`<decides>`).
 addagent_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -38,7 +38,7 @@ addagent_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.AddAgent[Agent]):
-                Print("AddAgent が成功した")
+                Print("AddAgent succeeded")
             else:
-                Print("AddAgent が失敗した")
+                Print("AddAgent failed")
 ```

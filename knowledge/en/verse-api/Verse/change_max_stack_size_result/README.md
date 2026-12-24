@@ -31,11 +31,11 @@ change_max_stack_size_result<native><public> := class<epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 上限が無制限になったら知らせる
+# Notify when the limit becomes unlimited
 Watch(S:stackable_component):cancelable =
     S.ChangeMaxStackSizeEvent.Subscribe(OnChange)
 
 OnChange(R:change_max_stack_size_result):void =
     if (not R.CurrentMaxStackSize?):
-        Print("無制限になった")
+        Print("Became unlimited")
 ```

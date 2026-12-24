@@ -25,11 +25,11 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /Verse.org/Colors }
 
 settext_example := class(creative_device):
-    Label<localizes>:message = "決定"
+    Label<localizes>:message = "OK"
 
     OnBegin<override>()<suspends>:void =
         Button := button_loud{DefaultText := Label}
         Button.SetText(NewLabel)
 
-    NewLabel<localizes>:message = "キャンセル"
+    NewLabel<localizes>:message = "Cancel"
 ```

@@ -25,7 +25,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# スパイアが起動していれば成功し、停止していれば失敗する（`<decides>`）。
+# Succeeds if the spire is activated and fails if it is deactivated (`<decides>`).
 isactivated_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}
@@ -40,7 +40,7 @@ isactivated_example := class(creative_device):
 
     Use(Target:has_spire_functionality):void =
         if (Target.IsActivated[]):
-            Print("IsActivated が成功した")
+            Print("IsActivated succeeded")
         else:
-            Print("IsActivated が失敗した")
+            Print("IsActivated failed")
 ```

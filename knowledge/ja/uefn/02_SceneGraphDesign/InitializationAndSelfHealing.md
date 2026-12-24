@@ -10,7 +10,9 @@ componentの`OnBeginSimulation`は、兄弟や他のentityの準備を待ちま�
 ## 対処のしかた
 
 ### 1. 初期化で取ってよいのは自分のentityと子孫だけ
-`OnBeginSimulation`や`OnSimulate`で情報を取ってよいのは、自分のentityと子孫からだけです。Find系、親、Playspace、デバイス参照は、ラウンド開始のイベントまで待ちましょう。
+`OnBeginSimulation`や`OnSimulate`で情報を取ってよいのは、自分のentityと子孫からだけです。Find系、親、Playspaceは、ラウンド開始のイベントまで待ちましょう。
+
+デバイスの関数を呼び始めるのは、ラウンド開始からです。ゲームが始まった直後の`OnBeginSimulation`や`OnSimulate`の先頭では、デバイスの準備が終わっていません。`OnSimulate`で`SubscribeRoundStarted`を購読して、渡した関数の中で呼んでください。イベントの購読だけなら、`OnSimulate`の先頭で構いません（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
 
 他のentityから取ったものは「取得済みか」をoptionで持って、使う前に確認します。まだの場合は取り直すか、ログを残してあげてください。
 

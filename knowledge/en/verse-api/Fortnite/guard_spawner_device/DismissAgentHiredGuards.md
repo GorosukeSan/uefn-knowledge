@@ -24,7 +24,7 @@ DismissAgentHiredGuards<public>(Instigator:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# agent が雇ったガードを解雇する（DismissedEvent）。
+# Dismisses the guards hired by the agent (DismissedEvent).
 dismissagenthiredguards_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}

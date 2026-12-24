@@ -28,5 +28,5 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 getstepsize_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Slider := slider_regular{DefaultMinValue := 0.0, DefaultMaxValue := 10.0, DefaultStepSize := 1.0}
-        Print("刻み幅 {Slider.GetStepSize()}")
+        Print("Step size {Slider.GetStepSize()}")
 ```

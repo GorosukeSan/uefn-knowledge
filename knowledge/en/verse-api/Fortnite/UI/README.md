@@ -6,6 +6,6 @@
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [ShowHUDElements](ShowHUDElements.md) | Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().ShowElements()`. Shows a se |
+| `ShowHUDElements` | Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().ShowElements()`. Shows a set of HUD elements. |
 | [HideHUDElements](HideHUDElements.md) | Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().HideElements()`. Hides a se |
 | [ResetHUDElementVisibility](ResetHUDElementVisibility.md) | Deprecated. This function affects all players. Please use `fort_playspace.GetHUDController().ResetElementVisibility()`. |

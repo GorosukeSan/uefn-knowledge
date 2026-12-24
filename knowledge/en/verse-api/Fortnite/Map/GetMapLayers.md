@@ -41,5 +41,5 @@ getmaplayers_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         Entity.AddMapLayer(MakeLayer())
         Layers := Entity.GetMapLayers()
-        Print("登録中のマップ層: {Layers.Length} 個")
+        Print("Registered map layers: {Layers.Length}")
 ```

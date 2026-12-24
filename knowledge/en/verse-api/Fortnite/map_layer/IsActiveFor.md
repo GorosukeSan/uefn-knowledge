@@ -46,7 +46,7 @@ isactivefor_example := class<final_super>(component):
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             for (Player : Playspace.GetPlayers()):
                 if (Layer.IsActiveFor[Player]):
-                    Print("この層が表示されている")
+                    Print("This layer is shown")
                 else:
-                    Print("この層は表示されていない")
+                    Print("This layer is not shown")
 ```

@@ -18,7 +18,7 @@ Err<native><public>(Message:string)<computes><predicts>:false
 
 ## Example
 ```verse
-# 到達しないはずの枝の印として使う
+# Use as a marker for a branch that should be unreachable
 Pick(Kind:int)<computes>:string =
     if (Kind = 0) then "zero"
     else if (Kind = 1) then "one"

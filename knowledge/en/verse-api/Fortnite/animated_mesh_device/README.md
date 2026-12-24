@@ -20,6 +20,6 @@ animated_mesh_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Play](Play.md) | Starts or resumes playback of the animation. |
-| [Pause](Pause.md) | Pauses playback of the animation. |
-| [PlayReverse](PlayReverse.md) | Starts or resumes reverse playback of the animation. |
+| `Play` | Starts or resumes playback of the animation. |
+| `Pause` | Pauses playback of the animation. |
+| `PlayReverse` | Starts or resumes reverse playback of the animation. |

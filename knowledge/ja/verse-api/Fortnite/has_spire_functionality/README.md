@@ -55,23 +55,23 @@ has_spire_functionality<public> := interface<epic_internal>(enableable):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ActivationDistance` | `var ActivationDistance<public>:float` | Determines the distance where approaching players activate the Spire. |
-| `ActivateEvent` | `ActivateEvent<public>:listenable(?agent)` | Triggers when the Spire becomes activated from players entering the `Activation Distance` |
-| `DeactivateEvent` | `DeactivateEvent<public>:listenable(tuple())` | Triggers when the Spire becomes deactivated, either from players leaving the `Activation Distance` |
-| `DestroyEvent` | `DestroyEvent<public>:listenable(?agent)` | Triggers when the Spire is destroyed from damage or events |
-| `MaxHealth` | `var<private> MaxHealth<public>:float` | The maximum health of this Spire. |
-| `Health` | `var Health<public>:float` | The Spire's current health. Clamped between 0 and `MaxHealth`. * Setting this value does nothing if the Spire is destroyed. |
-| `ShowMapIcon` | `var ShowMapIcon<public>:logic` | Determines if a Spire-specific icon should be displayed on the map while the Spire is spawned |
+| `ActivationDistance` | `var ActivationDistance<public>:float` | 近づいてきたプレイヤーがSpireを起動する距離を決める。 |
+| `ActivateEvent` | `ActivateEvent<public>:listenable(?agent)` | プレイヤーが`Activation Distance`に入ってSpireが起動したときに発生する。 |
+| `DeactivateEvent` | `DeactivateEvent<public>:listenable(tuple())` | プレイヤーが`Activation Distance`から出るなどしてSpireが停止したときに発生する。 |
+| `DestroyEvent` | `DestroyEvent<public>:listenable(?agent)` | ダメージやイベントでSpireが破壊されたときに発生する。 |
+| `MaxHealth` | `var<private> MaxHealth<public>:float` | このSpireの最大体力。 |
+| `Health` | `var Health<public>:float` | Spireの現在の体力。0〜`MaxHealth`の範囲に制限される。* Spireが破壊されている場合、この値を設定しても何も起きない。 |
+| `ShowMapIcon` | `var ShowMapIcon<public>:logic` | Spireが出現している間、Spire専用のアイコンをマップに表示するかどうかを決める。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsActivated](IsActivated.md) | If this Spire is currently activated. * Succeeds if activated. Fails if deactivated * An activated will react to enemies |
-| [Spawn](Spawn.md) | Spawns the Spire, causing it to become visible and enabling collision *  Does nothing if the Spire is already spawned or |
-| [IsSpawned](IsSpawned.md) | Succeeds if this Spire is in a spawned state. Fails if the Spire is destroyed or has not spawned. |
-| [Destroy](Destroy.md) | Sets the Spire’s health to zero, destroying it. |
-| [IsDestroyed](IsDestroyed.md) | Succeeds if this Spire’s health has reached 0. Fails otherwise |
-| [Reset](Reset.md) | Resets the Spire to its initial state. |
+| [IsActivated](IsActivated.md) | スパイアが起動していれば成功し、停止していれば失敗する（`<decides>`）。 |
+| [Spawn](Spawn.md) | スパイアをスポーンさせ、表示してコリジョンを有効にする。すでにスポーン済み、または破壊済みの場合は何もしない。 |
+| [IsSpawned](IsSpawned.md) | スパイアがスポーン済みなら成功する。破壊済み、または未スポーンなら失敗する（`<decides>`）。 |
+| [Destroy](Destroy.md) | スパイアの体力をゼロにして破壊する。 |
+| [IsDestroyed](IsDestroyed.md) | スパイアの体力が0になっていれば成功する（`<decides>`）。 |
+| [Reset](Reset.md) | スパイアを初期状態に戻す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

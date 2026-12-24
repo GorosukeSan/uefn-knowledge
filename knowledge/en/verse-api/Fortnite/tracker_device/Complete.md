@@ -42,5 +42,5 @@ complete_example := class(creative_device):
         Device.Complete(Agent)
 
     OnComplete(Agent:agent):void =
-        Print("トラッカー完了")
+        Print("Tracker complete")
 ```

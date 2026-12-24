@@ -24,7 +24,7 @@ using { /Verse.org/Simulation }
 
 using { /Verse.org/Simulation }
 
-# 合流した量を数える
+# Count the merged amount
 merge_counter := class<final_super>(component, has_merge_rules):
     var Merged:int = 0
     OnMergeInto<override>(TargetEntity:entity, MergeAmount:int)<transacts>:void =

@@ -17,8 +17,8 @@ elimination_result<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EliminatedCharacter` | `EliminatedCharacter<native><public>:fort_character` | The `fort_character` eliminated from the match by `EliminatingCharacter`. |
-| `EliminatingCharacter` | `EliminatingCharacter<native><public>:?fort_character` | `fort_character` that eliminated `EliminatedCharacter` from the match. `EliminatingCharacter` will be false when `EliminatedCharacter` was eliminated through no |
+| `EliminatedCharacter` | `EliminatedCharacter<native><public>:fort_character` | `EliminatingCharacter` によって試合から排除された `fort_character`。 |
+| `EliminatingCharacter` | `EliminatingCharacter<native><public>:?fort_character` | `EliminatedCharacter` を試合から排除した `fort_character`。環境ダメージなど、キャラクター以外の行為で `EliminatedCharacter` が排除された場合、`EliminatingCharacter` は false になる。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

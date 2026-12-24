@@ -20,5 +20,5 @@ health_powerup_device<public> := class<concrete><final>(powerup_device):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetMagnitude](SetMagnitude.md) | Sets the *Magnitude* for this powerup, clamped to the Min and Max defined in the device. Will not apply to any currently |
-| [GetMagnitude](GetMagnitude.md) | Returns the current *Magnitude* for the powerup. For the Health Powerup, this is the amount of health or shield that the |
+| `SetMagnitude` | パワーアップの*Magnitude*を設定する。デバイスで定義された最小値・最大値の範囲に収められ、すでに適用中の効果には反映されない。 |
+| `GetMagnitude` | パワーアップの現在の*Magnitude*を返す。ヘルスパワーアップでは、加算または減算される体力・シールドの量。 |

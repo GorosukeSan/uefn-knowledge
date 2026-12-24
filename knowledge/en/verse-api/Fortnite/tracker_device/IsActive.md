@@ -35,7 +35,7 @@ isactive_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsActive[Agent]):
-            Print("割り当て中")
+            Print("Assigned")
         else:
-            Print("割り当てなし")
+            Print("Not assigned")
 ```

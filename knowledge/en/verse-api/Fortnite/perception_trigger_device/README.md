@@ -47,7 +47,7 @@ perception_trigger_device<public> := class<concrete><final>(trigger_base_device)
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetPerceivedAgents](GetPerceivedAgents.md) | Returns an array of agents that are currently of the class defined by this device. |
-| [IsPerceived](IsPerceived.md) | Succeeds when `Agent` is registered to this checkpoint. |
-| [GetLookingAtDeviceAgents](GetLookingAtDeviceAgents.md) | Returns an array of agents that are currently of the class defined by this device. |
-| [IsLookingAtDevice](IsLookingAtDevice.md) | Succeeds when `Agent` is registered to this checkpoint. |
+| `GetPerceivedAgents` | Returns an array of agents that are currently of the class defined by this device. |
+| `IsPerceived` | Succeeds when `Agent` is registered to this checkpoint. |
+| `GetLookingAtDeviceAgents` | Returns an array of agents that are currently of the class defined by this device. |
+| `IsLookingAtDevice` | Succeeds when `Agent` is registered to this checkpoint. |

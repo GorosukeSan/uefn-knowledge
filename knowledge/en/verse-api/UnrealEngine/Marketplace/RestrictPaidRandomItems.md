@@ -23,7 +23,7 @@ using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Simulation }
 
 CanSellRandom(Player:player)<reads>:logic =
-    # 有料ランダムアイテムに制限があるプレイヤーでは成功する
+    # Succeeds for players with restrictions on paid random items
     if (RestrictPaidRandomItems[Player]):
         false
     else:

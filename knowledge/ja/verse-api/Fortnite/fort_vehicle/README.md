@@ -84,33 +84,33 @@ fort_vehicle<native><public> := interface<unique><epic_internal>(positional, hea
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Speed` | `var<private> Speed<public>:float` | The current speed of the vehicle in m/s. |
-| `FuelUsageDriving` | `var<private> FuelUsageDriving<public>:float` | Amount of fuel used per second while driving. |
-| `FuelUsageBoosting` | `var<private> FuelUsageBoosting<public>:float` | Amount of fuel used per second while boosting. |
-| `FuelUsageIdle` | `var<private> FuelUsageIdle<public>:float` | Amount of fuel used per second while idle. |
-| `BoostRemaining` | `var<private> BoostRemaining<public>:?float` | The boost state of the vehicle. If the vehicle uses boost, this value will be between 0.0 and `BoostCapacity`. Otherwise, this value will be false. |
-| `BoostCapacity` | `var<private> BoostCapacity<public>:?float` | The maximum boost capacity of the vehicle. If the vehicle uses boost, this value will be between 1.0 and Inf. Otherwise, this value will be false. |
+| `Speed` | `var<private> Speed<public>:float` | 乗り物の現在の速さ（m/s）。 |
+| `FuelUsageDriving` | `var<private> FuelUsageDriving<public>:float` | 運転中に毎秒使う燃料の量。 |
+| `FuelUsageBoosting` | `var<private> FuelUsageBoosting<public>:float` | ブースト中に毎秒使う燃料の量。 |
+| `FuelUsageIdle` | `var<private> FuelUsageIdle<public>:float` | 待機中に毎秒使う燃料の量。 |
+| `BoostRemaining` | `var<private> BoostRemaining<public>:?float` | 乗り物のブーストの状態。ブーストを使う乗り物では、0.0から`BoostCapacity`までの値になる。それ以外の場合、この値はfalseになる。 |
+| `BoostCapacity` | `var<private> BoostCapacity<public>:?float` | 乗り物のブーストの最大容量。ブーストを使う乗り物では、1.0からInfまでの値になる。それ以外の場合、この値はfalseになる。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsOnGround](IsOnGround.md) | Succeeds if this `fort_vehicle` is standing on ground. |
-| [IsInAir](IsInAir.md) | Succeeds if this `fort_vehicle` is standing in air. |
-| [IsInWater](IsInWater.md) | Succeeds if this `fort_vehicle` is standing in water. |
+| [IsOnGround](IsOnGround.md) | `fort_vehicle`が地面の上にあれば成功する（`<decides>`）。 |
+| [IsInAir](IsInAir.md) | `fort_vehicle`が空中にあれば成功する（`<decides>`）。 |
+| [IsInWater](IsInWater.md) | `fort_vehicle`が水上・水中にあれば成功する（`<decides>`）。 |
 | [GetPassengers](GetPassengers.md) |  |
-| [GetOccupants](GetOccupants.md) | Returns an array with all `agent` currently occupying the vehicle. |
-| [GetDrivers](GetDrivers.md) | Returns an array with all the current drivers of the vehicle, which is usually a single agent. |
-| [GetFuelRemaining](GetFuelRemaining.md) | Returns the fuel state of the vehicle. If the vehicle uses fuel, this value will be between 0.0 and `GetFuelCapacity`. O |
-| [GetFuelCapacity](GetFuelCapacity.md) | Returns the maximum fuel capacity of the vehicle. If the vehicle uses fuel, this value will be between 1.0 and Inf. Othe |
-| [SetFuelRemaining](SetFuelRemaining.md) | Sets remaining amount of fuel. Clamped between 0.0 and max fuel capacity. |
-| [TeleportTo](TeleportTo.md) | Teleports the `fort_vehicle` to the specified `Position` and `Rotation`. |
-| [SetFuelUsageDriving](SetFuelUsageDriving.md) | Sets amount of fuel used per second while driving. |
-| [SetFuelUsageBoosting](SetFuelUsageBoosting.md) | Sets amount of fuel used per second while boosting. |
-| [SetFuelUsageIdle](SetFuelUsageIdle.md) | Sets amount of fuel used per second while idle. |
-| [RemoveAgent](RemoveAgent.md) | Removes the specified agent from the vehicle. Fails if the agent is not in the vehicle. |
-| [RemoveAll](RemoveAll.md) | Removes all occupying agents from the vehicle. |
-| [AddAgent](AddAgent.md) | Attempts to add the agent to the `fort_vehicle`. If there are no empty seats, or the agent cannot otherwise be placed in |
-| [GetSeats](GetSeats.md) | Returns an array of all `fort_vehicle_seat`s in the `fort_vehicle`. |
+| [GetOccupants](GetOccupants.md) | 乗り物に乗っているすべての`agent`を配列で返す。 |
+| [GetDrivers](GetDrivers.md) | 乗り物の現在の運転手を`[]agent`で返す。通常は1人。 |
+| [GetFuelRemaining](GetFuelRemaining.md) | 乗り物の残り燃料を返す。燃料を使う場合は0.0から`GetFuelCapacity`の間、使わない場合は-1.0。 |
+| [GetFuelCapacity](GetFuelCapacity.md) | 乗り物の最大燃料容量を返す。燃料を使う場合は1.0からInf、使わない場合は-1.0。 |
+| [SetFuelRemaining](SetFuelRemaining.md) | 残り燃料を設定する。0.0から最大燃料容量の範囲に収められる。 |
+| [TeleportTo](TeleportTo.md) | `fort_vehicle`を指定した`Position`と`Rotation`へテレポートする。失敗することがある（`<decides>`）。 |
+| [SetFuelUsageDriving](SetFuelUsageDriving.md) | 運転中に1秒あたり消費する燃料の量を設定する。 |
+| [SetFuelUsageBoosting](SetFuelUsageBoosting.md) | ブースト中に1秒あたり消費する燃料の量を設定する。 |
+| [SetFuelUsageIdle](SetFuelUsageIdle.md) | アイドル中に1秒あたり消費する燃料の量を設定する。 |
+| [RemoveAgent](RemoveAgent.md) | 指定した`agent`を乗り物から降ろす。その`agent`が乗っていない場合は失敗する（`<decides>`）。 |
+| [RemoveAll](RemoveAll.md) | 乗り物に乗っているすべての`agent`を降ろす。 |
+| [AddAgent](AddAgent.md) | `InAgent`を`fort_vehicle`に乗せようとする。空席がない場合など乗せられないときは失敗する（`<decides>`）。 |
+| [GetSeats](GetSeats.md) | `fort_vehicle`のすべての`fort_vehicle_seat`を配列で返す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

@@ -47,7 +47,7 @@ npc_sidekick_component<native><public> := class<final_super><epic_internal>(side
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetMood](GetMood.md) | Get the Sidekick's current mood. |
+| `GetMood` | Get the Sidekick's current mood. |
 | [PlayReaction](PlayReaction.md) | Request to play a given reaction on the Sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
 | [ApplyEquippedSidekickCosmetic](ApplyEquippedSidekickCosmetic.md) | Apply the look and customizations of agent's currently equipped Sidekick to this Sidekick NPC. This will fail if the NPC |
 

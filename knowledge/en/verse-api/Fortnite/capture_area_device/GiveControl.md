@@ -21,7 +21,7 @@ GiveControl<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# agent のチームにエリアを占領させる（ControlChangeEvent）。
+# Makes the agent's team capture the area (ControlChangeEvent).
 givecontrol_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

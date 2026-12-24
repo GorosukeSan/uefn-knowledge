@@ -14,7 +14,7 @@
 - Extension function: call `X.ApplyPitch(...)` on a value of `rotation`
 
 ## Specification
-- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
+- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
 - editor record (applying Pitch 30 twice gives X → (0.5, 0, 0.866)).
 

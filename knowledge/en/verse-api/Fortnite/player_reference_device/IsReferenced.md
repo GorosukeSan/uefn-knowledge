@@ -35,7 +35,7 @@ isreferenced_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.IsReferenced[Agent]):
-            Print("参照されているプレイヤー")
+            Print("Referenced player")
         else:
-            Print("参照されていない")
+            Print("Not referenced")
 ```

@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# ShoulderBash を設定する（公開フィールド ShoulderBash で読める）。
+# Sets ShoulderBash (readable through the public field ShoulderBash).
 setshoulderbash_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

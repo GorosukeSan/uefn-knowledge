@@ -20,6 +20,6 @@ Tanh<native><public>(X:float)<reads><predicts>:float
 
 ## Example
 ```verse
-# -1〜1 をなめらかに 0〜1 へ（X = 0 で 0.5）
+# Smoothly map -1 to 1 onto 0 to 1 (0.5 at X = 0)
 Soft01(X:float)<reads>:float = (Tanh(X) + 1.0) / 2.0
 ```

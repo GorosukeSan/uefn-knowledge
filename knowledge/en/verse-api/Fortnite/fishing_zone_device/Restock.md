@@ -24,7 +24,7 @@ Restock<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 釣り上げて取り除かれたアイテムをすべて在庫に戻す。
+# Restocks all items that were removed by being fished up.
 restock_example := class(creative_device):
     @editable
     Target:fishing_zone_device = fishing_zone_device{}

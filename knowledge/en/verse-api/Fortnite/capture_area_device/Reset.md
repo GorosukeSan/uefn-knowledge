@@ -24,7 +24,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 全チームの占領を解く。
+# Clears the capture of all teams.
 reset_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}

@@ -26,6 +26,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 two_rolls := class(loot_roll_calculator):
-    # 状況に関係なく 2 回引く
+    # Roll twice regardless of the situation
     GetRollCount<override>(Context:loot_context)<transacts>:int = 2
 ```

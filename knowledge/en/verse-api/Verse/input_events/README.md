@@ -1,7 +1,72 @@
 # input_events
 
-> Summary: Input_events is a container for user input events which can be subscribed to. * Use the 'GetPlayerInput' and 'GetInputEvents' functions to retrieve an input_events object for a given player. * Low-level notifications of current user input: BeginDetectEvent, DetectionOngoingEvent, and EndDetectEvent. * High-level notifications of triggered events: TriggerActivationEvent and CancelActivationEvent.  /—----------<-------\ BeginDetectEvent -> DetectionOngoingEvent -> TriggerActivationEvent -> EndDetectEvent /\                         /\                                            / \---------------------> CancelActivationEvent ----------------------/
+> Summary: The events of one action: press, hold, release and so on. Get them with `player_input.GetInputEvents(Action)`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Input`
+
+## Choosing an event
+| Goal | Event |
+| --- | --- |
+| React once per press | `BeginDetectEvent` |
+| Finish on release, or learn how long it was held | `EndDetectEvent` |
+| Know that the action succeeded | `TriggerActivationEvent` |
+| Know that it was released before succeeding | `CancelActivationEvent` |
+| Show progress while waiting for success | `DetectionOngoingEvent` |
+
+Counting presses with `TriggerActivationEvent` may give twice the number. For `Jump`, two presses of the space bar sent it four times (v44.00). It may arrive on release as well as on press. When the number of presses matters, choose `BeginDetectEvent`.
+
+## How to use it
+This device builds up power while crouch is held and releases it when the button is let go.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Input/Character }
+using { /Verse.org/Input }
+using { /Verse.org/Simulation }
+
+charge_release_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    # Seconds to reach full charge
+    @editable
+    FullSeconds:float = 2.0
+
+    OnBegin<override>()<suspends>:void =
+        Agent := StartButton.InteractedWithEvent.Await()
+        if (Player := player[Agent], Input := GetPlayerInput[Player]):
+            RunCharge(Input.GetInputEvents(Crouch))
+
+    RunCharge(Events:input_events(logic))<suspends>:void =
+        loop:
+            Events.BeginDetectEvent.Await()
+            race:
+                block:
+                    Released := Events.EndDetectEvent.Await()
+                    Release(Released(1))
+                block:
+                    Sleep(FullSeconds)
+                    Print("Fully charged")
+                    # Keep waiting for the release
+                    Sleep(Inf)
+
+    Release(HeldSeconds:float):void =
+        if (HeldSeconds >= FullSeconds):
+            Print("Strong attack")
+        else:
+            Print("Weak attack")
+```
+
+`BeginDetectEvent` and `EndDetectEvent` always come as a pair, whether or not the action succeeds. Clean up the effects of holding in `EndDetectEvent` and they never stay on.
+
+The second value of `EndDetectEvent` is the number of seconds since the press began, so you do not have to store the time yourself.
+
+## Behavior and notes
+- The order is `BeginDetectEvent`, `DetectionOngoingEvent`, then `TriggerActivationEvent` or `CancelActivationEvent`, then `EndDetectEvent`. `TriggerActivationEvent` may arrive in the same frame as `BeginDetectEvent`.
+- The first value is always the `player`. Only `EndDetectEvent` has no action value. Its second value is the time in seconds. Match the parameters of the function you pass to `Subscribe`.
+- Nothing arrives while the mapping that contains the action is off ([player_input](../player_input/README.md)).
+- The type with the same name in `/UnrealEngine.com/ControlInput` is deprecated.
 
 ## Declaration
 ```verse
@@ -48,18 +113,6 @@ input_events<native><public>(t:type) := class:
     EndDetectEvent<native><predicts><public>:listenable(tuple(player, float)) = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
-
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `TriggerActivationEvent` | `TriggerActivationEvent<native><predicts><public>:listenable(tuple(player, t)) = external {}` | This input has met all required conditions and has successfully fired. Most of the time, you should bind to this event. Tuple payload: 0: the player generating |
-| `CancelActivationEvent` | `CancelActivationEvent<native><predicts><public>:listenable(tuple(player, t, float)) = external {}` | This input has been canceled before activation. For example, if the key is released before a “Press and Hold” time threshold. Tuple payload: 0: the player gener |
-| `BeginDetectEvent` | `BeginDetectEvent<native><predicts><public>:listenable(tuple(player, t)) = external {}` | Detection has started for this input e.g. a required key is now held down. Note: TriggerActivationEvent may also occur this frame, but this event will always be |
-| `DetectionOngoingEvent` | `DetectionOngoingEvent<native><predicts><public>:listenable(tuple(player, t, float)) = external {}` | Detection for this input is still being processed. For example, a time threshold may not be met. Tuple payload: 0: the player generating this event 1: the value |
-| `EndDetectEvent` | `EndDetectEvent<native><predicts><public>:listenable(tuple(player, float)) = external {}` | Detection has finished e.g. no required keys are now down. Will always fire as a pair with BeginDetectEvent. Tuple payload: 0: the player generating this event |
-
-## Functions
-| Function | Description (digest) |
-| --- | --- |
-| [Input_input_events_Variance](Input_input_events_Variance.md) |  |
+## Related
+- [player_input](../player_input/README.md)
+- [learn: holding and releasing](https://learn.gorosuke.net/en/input-camera/input/hold-release/)

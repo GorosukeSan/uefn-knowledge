@@ -1,6 +1,6 @@
 # Verse.Min
 
-> 要約: Returns the minimum of `X` and `Y`.
+> 要約: `X` と `Y` の小さい方を返す。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

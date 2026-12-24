@@ -20,8 +20,8 @@
 - v44.00: `(3,4,100) の LengthSquaredXY` → `25.000000`
 
 ## 注意点
-- 水平距離は `DistanceXY` / `DistanceSquaredXY`（[../SpatialMath/DistanceXY.md](../SpatialMath/DistanceXY.md)）が `(V2 - V1).LengthSquaredXY()` と同じ。
-- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/LengthSquaredForwardLeft.md](../../Verse/vector3/LengthSquaredForwardLeft.md)（Up を無視する。Z = Up なので同じ平面）。
+- 水平距離は `DistanceXY` / `DistanceSquaredXY`（[../SpatialMath/DistanceXY.md](../SpatialMath/README.md)）が `(V2 - V1).LengthSquaredXY()` と同じ。
+- `/Verse.org/SpatialMath` 版: [../../Verse/vector3/LengthSquaredForwardLeft.md](../../Verse/vector3/README.md)（Up を無視する。Z = Up なので同じ平面）。
 
 ## 例
 ```verse

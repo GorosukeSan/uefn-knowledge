@@ -31,5 +31,5 @@ getmaxhealth_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Spawner.Spawn()
         if (Poly := Spawner.GetActiveRolyPoly[]?):
-            Print("最大体力 {Poly.GetMaxHealth()}")
+            Print("Max health {Poly.GetMaxHealth()}")
 ```

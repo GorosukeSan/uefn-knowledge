@@ -21,7 +21,7 @@ Enable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にする。
+# Enables this device.
 enable_example := class(creative_device):
     @editable
     Target:class_and_team_selector_device = class_and_team_selector_device{}

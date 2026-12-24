@@ -39,15 +39,15 @@ race_manager_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `RaceBeganEvent` | `RaceBeganEvent<public>:listenable(agent) = external {}` | Signaled when the race begins. Sends the `agent` that started the race. |
-| `RaceCompletedEvent` | `RaceCompletedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` finishes the race. Sends the `agent` that finished the race. |
-| `FirstLapCompletedEvent` | `FirstLapCompletedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` completes their first lap. Sends the `agent` that finished the lap. |
-| `LapCompletedEvent` | `LapCompletedEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` completes a lap. Sends the `agent` that finished the lap. |
+| `RaceBeganEvent` | `RaceBeganEvent<public>:listenable(agent) = external {}` | レースが始まったときに通知する。レースを開始した `agent` を送る。 |
+| `RaceCompletedEvent` | `RaceCompletedEvent<public>:listenable(agent) = external {}` | `agent` がレースを完走したときに通知する。完走した `agent` を送る。 |
+| `FirstLapCompletedEvent` | `FirstLapCompletedEvent<public>:listenable(agent) = external {}` | `agent` が最初の周回を終えたときに通知する。周回を終えた `agent` を送る。 |
+| `LapCompletedEvent` | `LapCompletedEvent<public>:listenable(agent) = external {}` | `agent` が周回を終えたときに通知する。周回を終えた `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Begin](Begin.md) | Begins the race. |
-| [End](End.md) | Ends the race. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Begin` | レースを開始する。 |
+| `End` | レースを終了する。 |

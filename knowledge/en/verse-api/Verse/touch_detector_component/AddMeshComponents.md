@@ -25,6 +25,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Watch(Detector:touch_detector_component, Meshes:[]mesh_component)<transacts>:void =
-    # 接触を調べるメッシュを足す
+    # Add meshes to check for contact
     Detector.AddMeshComponents(Meshes)
 ```

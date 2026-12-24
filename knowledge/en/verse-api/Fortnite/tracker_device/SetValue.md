@@ -43,6 +43,6 @@ setvalue_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人の値を 3 にする。
+        # Sets the value of whoever pressed it to 3.
         Device.SetValue(Agent, 3)
 ```

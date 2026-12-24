@@ -42,13 +42,13 @@ basic_quest<native><public> := class<abstract>((/Verse.org:)Progression.quest, (
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [CanActivate](CanActivate.md) | Succeeds if this quest may be activated: this quest's own errors concatenated with the inner `Objective`'s `CanActivate` |
-| [CanDeactivate](CanDeactivate.md) | Succeeds if this quest may be deactivated: this quest's own errors concatenated with the inner `Objective`'s `CanDeactiv |
-| [CanComplete](CanComplete.md) | Succeeds if this quest may be completed: this quest's own errors concatenated with the inner `Objective`'s `CanComplete` |
-| [OnActivate](OnActivate.md) | Called when this quest activates; propagates the activation to the `Objective`. |
-| [OnDeactivate](OnDeactivate.md) | Called when this quest deactivates; propagates to the `Objective`. |
-| [OnComplete](OnComplete.md) | Called when this quest completes; grants `Rewards` only for a `succeed_objective_reason`. |
-| [OnJoin](OnJoin.md) | Called when a participant joins this quest; enrolls `agent_quest_participant` memberships as `Objective` contributors wh |
-| [OnAbandon](OnAbandon.md) | Called when a participant abandons this quest; withdraws an `agent_quest_participant` membership's `Objective` contribut |
-| [SetObjective](SetObjective.md) | Writes `Objective`, moves the contributing agents across and activates it if this quest is still running; completes this |
-| [SetRewards](SetRewards.md) | Writes `Rewards` and refreshes what this quest shows in the quest UI. |
+| [CanActivate](CanActivate.md) | このクエストを有効化できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanActivate` のエラーを連結して返す。 |
+| [CanDeactivate](CanDeactivate.md) | このクエストを無効化できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanDeactivate` のエラーを連結して返す。 |
+| [CanComplete](CanComplete.md) | このクエストを完了できるなら成功する。クエスト自身のエラーと、内側の `Objective` の `CanComplete` のエラーを連結して返す。 |
+| [OnActivate](OnActivate.md) | このクエストが有効化されたときに呼ばれ、有効化を `Objective` へ伝える。 |
+| [OnDeactivate](OnDeactivate.md) | このクエストが無効化されたときに呼ばれ、それを `Objective` へ伝える。 |
+| [OnComplete](OnComplete.md) | このクエストが完了したときに呼ばれる。`succeed_objective_reason` の場合にだけ `Rewards` を付与する。 |
+| [OnJoin](OnJoin.md) | 参加者がこのクエストに参加したときに呼ばれる。`Info` が `Contribute` を持ち、`Objective` がそれを追跡する場合、`agent_quest_participant` の所属を `Objective` の貢献者として登録する。 |
+| [OnAbandon](OnAbandon.md) | 参加者がこのクエストを放棄したときに呼ばれる。`OnJoin` の逆で、`agent_quest_participant` の所属が `Objective` へ行った貢献を取り下げる。 |
+| [SetObjective](SetObjective.md) | `Objective` を書き込み、貢献しているエージェントを移し、クエストがまだ進行中なら新しい目標を有効化する。新しい目標がすでに完了していれば、このクエストも完了させる。 |
+| [SetRewards](SetRewards.md) | `Rewards` を書き込み、クエスト UI に表示される内容を更新する。 |

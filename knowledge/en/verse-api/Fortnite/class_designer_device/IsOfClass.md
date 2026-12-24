@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `Agent` がこのデバイスで定義された *Class* に属していれば成功する（`<decides>`）。
+# Succeeds if `Agent` belongs to the *Class* defined by this device (`<decides>`).
 isofclass_example := class(creative_device):
     @editable
     Target:class_designer_device = class_designer_device{}
@@ -35,7 +35,7 @@ isofclass_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Target.IsOfClass[Agent]):
-            Print("IsOfClass が成功した")
+            Print("IsOfClass succeeded")
         else:
-            Print("IsOfClass が失敗した")
+            Print("IsOfClass failed")
 ```

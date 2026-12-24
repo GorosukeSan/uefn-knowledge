@@ -6,9 +6,9 @@
 ## 値
 | 名前 | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Modal` | `Modal<public>:rational = external {}` | Highest priority, for example confirmation dialogs. |
-| `Menu` | `Menu<public>:rational = external {}` | Full-screen states such as pause, inventory, or shop. |
-| `HUD` | `HUD<public>:rational = external {}` | Overlays that coexist with the world, such as radial menus and quick-slots. |
-| `Game` | `Game<public>:rational = external {}` | Primary gameplay interaction. Lowest predefined priority. |
+| `Modal` | `Modal<public>:rational = external {}` | 最も高い優先度。確認ダイアログなどに使う。 |
+| `Menu` | `Menu<public>:rational = external {}` | ポーズ、inventory、ショップなどの全画面の状態。 |
+| `HUD` | `HUD<public>:rational = external {}` | ラジアルメニューやクイックスロットなど、ワールドと同時に表示するオーバーレイ。 |
+| `Game` | `Game<public>:rational = external {}` | 主となるゲームプレイの操作。定義済みの中で最も低い優先度。 |
 
 ## 関数

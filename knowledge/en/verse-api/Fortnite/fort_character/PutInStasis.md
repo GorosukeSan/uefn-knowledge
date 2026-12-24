@@ -1,6 +1,6 @@
 # fort_character.PutInStasis
 
-> Summary: Puts this `fort_character` into stasis, preventing certain types of movement specified by `Args`.
+> Summary: Holds the character in place until `ReleaseFromStasis` is called. Use it for a start line, a cutscene, or to kill leftover momentum after a teleport.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
@@ -9,35 +9,55 @@
 PutInStasis<public>(Args:stasis_args)<transacts>:void
 ```
 
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
+## How to use it
+The three `logic` fields of `stasis_args` choose what stays allowed. Use `AllowTurning := true` to let players look around while waiting, and `false` when the camera must stay fixed too.
 
-## Behavior in the editor
-- v43.12: `SetLinearVelocity during PutInStasis → movement after 0.3 seconds → Release` → `moved=0.000000`
-<!-- CHK:BEGIN -->
-- v44.00: `PutInStasis in the air → 0.5 s → ReleaseFromStasis → 0.5 s` → fall 0cm → 305cm
-
-## Example
+(type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# キャラクターを 3 秒間止める。回って周りを見るのだけは許す。
-putinstasis_example := class(creative_device):
+# Holds everyone in place, counts to three, then releases them together
+start_line_device := class(creative_device):
     @editable
-    Trigger:button_device = button_device{}
+    StartButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        Trigger.InteractedWithEvent.Subscribe(OnPressed)
+        loop:
+            StartButton.InteractedWithEvent.Await()
+            HoldAndRelease()
 
-    OnPressed(Agent:agent):void =
-        spawn{Freeze(Agent)}
-
-    Freeze(Agent:agent)<suspends>:void =
-        if (Character := Agent.GetFortCharacter[]):
-            Character.PutInStasis(stasis_args{AllowTurning := true})
-            Sleep(3.0)
-            Character.ReleaseFromStasis()
+    HoldAndRelease()<suspends>:void =
+        Runners := for:
+            Player : GetPlayspace().GetPlayers()
+            Character := Player.GetFortCharacter[]
+            Character.IsActive[]
+        do:
+            Character
+        for (Runner : Runners):
+            Runner.PutInStasis(stasis_args{AllowTurning := true, AllowFalling := true, AllowEmotes := false})
+        for (Count := 0..2):
+            Print("{3 - Count}")
+            Sleep(1.0)
+        for (Runner : Runners):
+            Runner.ReleaseFromStasis()
 ```
+
+The held characters are kept in `Runners` and the same array is used for the release. Collecting everyone again just before the release would miss, for example, people eliminated during the count, and no longer match who was held.
+
+## Held in the air, the body floats
+Without `AllowFalling`, a character held in the air stays at that height. On v44.00 it did not drop at all during 0.5 seconds of stasis, then fell about 3 m in the 0.5 seconds after release.
+
+If someone may be mid-jump, set `AllowFalling := true` as above, or wait for `IsOnGround[]` first.
+
+## Order with teleports
+`TeleportTo[]` fails right after `PutInStasis`, so move first and hold second. To turn a held character, release, call `TeleportTo[]` and hold again, all in the same frame.
+
+## Holding from several features
+Stasis does not stack. If a menu and a cutscene hold the same person, the first `ReleaseFromStasis` also ends the other hold. Create one owner that counts the reasons and releases only when none are left ([how to write it](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md), section 8).
+
+## Related
+- [stasis_args](../stasis_args/README.md)
+- [TeleportTo](TeleportTo.md)

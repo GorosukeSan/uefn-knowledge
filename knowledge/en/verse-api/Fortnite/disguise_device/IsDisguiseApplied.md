@@ -23,7 +23,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `player` にこのデバイスのディスガイズが適用されていれば成功する（`<decides>`）。
+# Succeeds if this device's disguise is applied to `player` (`<decides>`).
 isdisguiseapplied_example := class(creative_device):
     @editable
     Target:disguise_device = disguise_device{}
@@ -36,7 +36,7 @@ isdisguiseapplied_example := class(creative_device):
     OnPressed(Agent:agent):void =
         if (Player := player[Agent]):
             if (Target.IsDisguiseApplied[Player]):
-                Print("IsDisguiseApplied が成功した")
+                Print("IsDisguiseApplied succeeded")
             else:
-                Print("IsDisguiseApplied が失敗した")
+                Print("IsDisguiseApplied failed")
 ```

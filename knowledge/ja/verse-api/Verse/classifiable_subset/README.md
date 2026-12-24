@@ -20,11 +20,11 @@ classifiable_subset<native><public>(element_type:type) := class<final><computes>
 | 関数 | digest の説明 |
 | --- | --- |
 | [Verse_classifiable_subset_Variance](Verse_classifiable_subset_Variance.md) |  |
-| [CovarianceConstraint](CovarianceConstraint.md) | Temporary function for constraining variance correctly. |
-| [Contains](Contains.md)（拡張） | Succeeds if `element_type` is present in `InSet`. |
-| [ContainsAll](ContainsAll.md)（拡張） | Succeeds if all the `element_types` are present in `InSet`. |
-| [ContainsAny](ContainsAny.md)（拡張） | Succeeds if any of the `element_types` are present in `InSet`. |
-| [FilterByType](FilterByType.md)（拡張） | Returns a new set that contains all the elements in `InSet` that are of type `element_type`. |
+| [CovarianceConstraint](CovarianceConstraint.md) | 変性を正しく制約するための一時的な関数。要素型 `element_type` のオプションを返す。 |
+| [Contains](Contains.md)（拡張） | その型（または子クラス）の要素が入っていれば成功する（@experimental）。 |
+| [ContainsAll](ContainsAll.md)（拡張） | 配列の型が全部入っていれば成功。 |
+| [ContainsAny](ContainsAny.md)（拡張） | 配列の型のどれかが入っていれば成功。 |
+| [FilterByType](FilterByType.md)（拡張） | 指定した型（と派生）の要素だけの集合を返す。 |
 
 ## 実機での挙動
 - v44.00: `空の集合、{a} + {parent} の和集合で Contains` → `empty.tag=f union.a=t union.parent=t union.child=f`

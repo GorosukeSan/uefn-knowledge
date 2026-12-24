@@ -59,8 +59,8 @@ texture_block<native><public> := class(widget):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [SetImage](SetImage.md) | Sets the image to render. |
-| [GetImage](GetImage.md) | Gets the image to render. |
+| `SetImage` | Sets the image to render. |
+| `GetImage` | Gets the image to render. |
 | [SetTint](SetTint.md) | Sets the tint applied to the image. |
 | [GetTint](GetTint.md) | Gets the tint applied to the image. |
 | [SetDesiredSize](SetDesiredSize.md) | Sets the size this widget desired to be displayed in. |

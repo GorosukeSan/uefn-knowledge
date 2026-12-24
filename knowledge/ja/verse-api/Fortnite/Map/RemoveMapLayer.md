@@ -1,6 +1,6 @@
 # Map.RemoveMapLayer
 
-> 要約: Removes a `map_layer` from the simulation entity. Returns an error if the layer is not registered.
+> 要約: simulation entityから`map_layer`を取り除く。レイヤーが登録されていない場合はエラーを返す。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

@@ -49,18 +49,18 @@ sweep_hit<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | The source component and volume (query input). For compound inputs (like an entity hierarchy) this will be a component/volume in that hierarchy. The SourceGloba |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | The source volume (query input). |
-| `SourceStartGlobalTransform` | `SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | The source volume transform at the start of the sweep. |
-| `SourceHitTranslation` | `SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The world-space translation (relative to SourceStartGlobalTransform) of SourceVolume when it touches TargetVolume. |
-| `TargetComponent` | `TargetComponent<native><public>:component` | The component that was hit by SourceVolume. |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | The volume that was hit by SourceVolume. |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the source end of the hit |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the target end of the hit |
-| `SourceHitDistance` | `SourceHitDistance<native><public>:float = external {}` | The Distance along the sweep at which SourceVolume touches TargetVolume. |
-| `ContactPosition` | `ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The point of contact between SourceVolume and TargetVolume. |
-| `ContactNormal` | `ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The normal on TargetVolume at the HitPosition. |
-| `ContactFaceNormal` | `ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | If TargetVolume is a polygonal object (mesh, convex hull, etc.) and the contact point is on an edge or vertex, this is the most-opposing face normal of the face |
+| `SourceComponent` | `SourceComponent<native><public>:?component` | source の component と volume（クエリの入力）。複合的な入力（entity の階層など）の場合は、その階層内の component/volume になる。SourceGlobalTransform は、sweep の開始時点の SourceVolume の transform。球のような単一の volume を入力した場合、volume と transform は sweep の入力そのもので、component は false。 |
+| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | source の volume（クエリの入力）。 |
+| `SourceStartGlobalTransform` | `SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | sweep の開始時点の source の volume の transform。 |
+| `SourceHitTranslation` | `SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | SourceVolume が TargetVolume に接触するときの、ワールド空間の移動量（SourceStartGlobalTransform からの相対値）。 |
+| `TargetComponent` | `TargetComponent<native><public>:component` | SourceVolume が当たった component。 |
+| `TargetVolume` | `TargetVolume<native><public>:collision_element` | SourceVolume が当たった volume。 |
+| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
+| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
+| `SourceHitDistance` | `SourceHitDistance<native><public>:float = external {}` | sweep に沿って、SourceVolume が TargetVolume に接触するまでの距離。 |
+| `ContactPosition` | `ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | SourceVolume と TargetVolume の接触点。 |
+| `ContactNormal` | `ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | HitPosition における TargetVolume の法線。 |
+| `ContactFaceNormal` | `ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | TargetVolume が多面体（mesh、凸包など）で、接触点が辺や頂点にある場合は、その辺や頂点を共有する面の法線のうち、最も向かい合うもの。それ以外の場合は HitNormal と同じ。 |
 
 ## 宣言
 ```verse

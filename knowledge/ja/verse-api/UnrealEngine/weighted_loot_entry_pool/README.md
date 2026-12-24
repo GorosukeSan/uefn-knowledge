@@ -24,12 +24,12 @@ weighted_loot_entry_pool<public> := class<concrete>(weighted_loot_entry):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Pool` `@editable` | `Pool<public>:loot_pool = external {}` | The nested `loot_pool` to select from when this entry is selected. Defaults to an empty `weighted_loot_pool`. |
+| `Pool` `@editable` | `Pool<public>:loot_pool = external {}` | このエントリが選ばれたときに、さらに抽選する入れ子の `loot_pool`。デフォルトは空の `weighted_loot_pool`。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetEntryValue](GetEntryValue.md) | Returns the result of `Pool.SelectLoot`. Fails if `Pool.SelectLoot` fails. |
+| [GetEntryValue](GetEntryValue.md) | 中の Pool で抽選した結果を返す（プールの入れ子）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

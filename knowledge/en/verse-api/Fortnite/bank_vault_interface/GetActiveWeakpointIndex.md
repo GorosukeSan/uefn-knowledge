@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# アクティブなウィークポイントのインデックス（0始まり）を返す。
+# Returns the index (0-based) of the active weak point.
 getactiveweakpointindex_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}
@@ -37,7 +37,7 @@ getactiveweakpointindex_example := class(creative_device):
 
     Use(Target:bank_vault_interface):void =
         if (Value := Target.GetActiveWeakpointIndex[]):
-            Print("GetActiveWeakpointIndex の結果: {Value}")
+            Print("GetActiveWeakpointIndex result: {Value}")
         else:
-            Print("GetActiveWeakpointIndex が失敗した")
+            Print("GetActiveWeakpointIndex failed")
 ```

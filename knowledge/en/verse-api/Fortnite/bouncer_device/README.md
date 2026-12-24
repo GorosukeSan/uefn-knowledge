@@ -35,5 +35,5 @@ bouncer_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables bouncing on this device, as well as any visual and audio effects. |
-| [Disable](Disable.md) | Disables bouncing on this device, as well as any visual and audio effects. |
+| `Enable` | Enables bouncing on this device, as well as any visual and audio effects. |
+| `Disable` | Disables bouncing on this device, as well as any visual and audio effects. |

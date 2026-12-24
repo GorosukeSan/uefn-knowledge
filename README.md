@@ -27,7 +27,7 @@ Problem-solving notes for **UEFN (Unreal Editor for Fortnite)** and the **Verse*
 | `knowledge/*/uefn/06_Samples` | Samples: Verse you can copy (movement, coins and items, game flow, gimmicks, HUDs, reusable parts) | Published |
 | `knowledge/*/verse-language` | Verse language items: one page per type, syntax or specifier | Published |
 | `knowledge/*/ue6` | UE6 development branch: Scene Graph, PCG, Dataflow, plugins | Published |
-| `knowledge/*/verse-api` | Verse API reference: one page per type and function (declaration, properties, observed behaviour) | Published |
+| `knowledge/*/verse-api` | Verse API reference: one page per type, with extra pages for functions that need them (when and how to use it, notes, declaration, observed behaviour) | Published |
 | `knowledge/*/uefn-reference` | Material nodes and Niagara modules, one page each | In preparation |
 
 ## Use with AI

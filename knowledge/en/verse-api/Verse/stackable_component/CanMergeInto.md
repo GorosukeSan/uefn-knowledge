@@ -25,7 +25,7 @@ CanMergeInto<native_callable><public>(TargetEntity:entity)<decides><reads>:void 
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 両方向で確かめる
+# Check both directions
 CanMerge(A:stackable_component, B:stackable_component)<reads>:logic =
     if (A.CanMergeInto[B.Entity], B.CanMergeInto[A.Entity]) then true else false
 ```

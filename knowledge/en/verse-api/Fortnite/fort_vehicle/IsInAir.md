@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# `fort_vehicle`が空中にあれば成功する（`<decides>`）。
+# Succeeds if the `fort_vehicle` is in the air (`<decides>`).
 isinair_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -38,7 +38,7 @@ isinair_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.IsInAir[]):
-                Print("IsInAir が成功した")
+                Print("IsInAir succeeded")
             else:
-                Print("IsInAir が失敗した")
+                Print("IsInAir failed")
 ```

@@ -27,6 +27,6 @@ setmagnitude_example := class(creative_device):
     Device:stat_powerup_device = stat_powerup_device{}
 
     OnBegin<override>()<suspends>:void =
-        # すでに適用された効果には反映されない。
+        # Not applied to effects that have already been applied.
         Device.SetMagnitude(5.0)
 ```

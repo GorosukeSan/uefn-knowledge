@@ -28,5 +28,5 @@ getactivetimerremaining_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("タイマー残り {Device.GetActiveTimerRemaining()} 秒")
+        Print("Timer remaining {Device.GetActiveTimerRemaining()} seconds")
 ```

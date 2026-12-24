@@ -22,7 +22,7 @@ loot_weight_calculator<public> := class<abstract>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetWeight](GetWeight.md) | Returns the selection weight of the owning entry for `Context`, evaluated once per call to SelectLoot. Entries with a we |
+| [GetWeight](GetWeight.md) | 抽選の重みを返す（派生クラスで決める）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

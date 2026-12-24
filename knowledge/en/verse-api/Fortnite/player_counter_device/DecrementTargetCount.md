@@ -31,5 +31,5 @@ decrementtargetcount_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Device.DecrementTargetCount()
-        Print("目標 {Device.GetTargetCount()} 人")
+        Print("Target: {Device.GetTargetCount()}")
 ```

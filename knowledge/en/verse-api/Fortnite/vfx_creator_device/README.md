@@ -67,17 +67,17 @@ vfx_creator_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [ToggleEnabled](ToggleEnabled.md) | Toggles between `Enable` and `Disable`. |
-| [Begin](Begin.md) | Starts playing the effect. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `ToggleEnabled` | Toggles between `Enable` and `Disable`. |
+| `Begin` | Starts playing the effect. |
 | [BeginForAll](BeginForAll.md) | Starts the effect at every `agent`'s location. This option is only valid if *Stick to Player* is enabled. |
-| [End](End.md) | Ends playing the effect. |
+| `End` | Ends playing the effect. |
 | [EndForAll](EndForAll.md) | Ends the effect at every `agent`'s locations. This option is only valid if *Stick to Player* is enabled. |
-| [Toggle](Toggle.md) | Toggles between `Begin` and `End`. |
-| [ToggleForAll](ToggleForAll.md) | Toggles between `BeginForAll` and `EndForAll`. |
-| [TogglePause](TogglePause.md) | Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the e |
-| [TogglePauseForAll](TogglePauseForAll.md) | Pauses the effect at every `agent`'s locations if it is playing, or resumes the effect if it is paused. When paused the |
+| `Toggle` | Toggles between `Begin` and `End`. |
+| `ToggleForAll` | Toggles between `BeginForAll` and `EndForAll`. |
+| `TogglePause` | Pauses the effect if the effect is running. If the effect is paused, unpauses the effect. Pausing an effect causes the effect to freeze in place. |
+| `TogglePauseForAll` | Pauses the effect at every `agent`'s locations if it is playing, or resumes the effect if it is paused. When paused the effect freezes in place. |
 | [Remove](Remove.md) | Removes the effect from `Agent` and continues playing at the device location. This option is only valid if *Stick to Pla |
 | [RemoveFromAll](RemoveFromAll.md) | Removes the effect for every `agent` and continues playing at the device location. This option is only valid if *Stick t |
 | [SpawnAt](SpawnAt.md) | Spawns the effect at `Agent`'s location. This option is only valid if *Stick to Player* is enabled. |

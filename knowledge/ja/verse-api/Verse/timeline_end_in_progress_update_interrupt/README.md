@@ -1,6 +1,6 @@
 # timeline_end_in_progress_update_interrupt
 
-> 要約: Indicates that a timeline update was not run because the timeline is currently being ended.
+> 要約: timeline が終了処理中のため、timeline の更新が実行されなかったことを示す。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

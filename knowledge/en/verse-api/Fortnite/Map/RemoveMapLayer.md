@@ -44,7 +44,7 @@ removemaplayer_example := class<final_super>(component):
         Entity.AddMapLayer(Layer)
         Result := Entity.RemoveMapLayer(Layer)
         if (Result.GetSuccess[]):
-            Print("マップ層を外した")
+            Print("Map layer removed")
         else:
-            Print("外せなかった（登録されていない）")
+            Print("Could not remove (not registered)")
 ```

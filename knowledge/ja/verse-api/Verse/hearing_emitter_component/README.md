@@ -1,7 +1,27 @@
 # hearing_emitter_component
 
-> 要約: エンティティが聞かれる対象であることを示すコンポーネント（`spatial_sense_emitter` を実装）。受動的な発信の有効化 `PassiveEmissionEnabled` を持つ。
+> 要約: entityを「聞かれる側」にするcomponent。鳴り続ける音と、1回だけの音の両方を出せる。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+[hearing_detector_component](../hearing_detector_component/README.md)に気付いてほしいentityに付けます。出し方は2つあるので、音の種類で選びます。
+
+- **鳴り続ける音**: `PassiveEmissionEnabled`をtrueにしておきます。エンジン音のように、近くにいる間ずっと聞こえる物に使います
+- **1回だけの音**: [Emit](Emit.md)を呼びます。足音や爆発のように、その瞬間だけ気付かせる物に使います
+
+## 使い方
+`PassiveEmissionEnabled`は初期値がfalseで、エディタからは変えられません。鳴り続ける音を使うときは、付けたあとにVerseでtrueにします。
+
+鳴り続ける音の大きさは`PassiveEmissionLoudness`、種類は`PassiveEmissionSoundTags`で決めます。タグを付けておくと、聞く側のフィルターで「爆発だけに反応する」のような絞り込みができます。`PassiveEmissionLoudness`には初期値が無いので、Verseで作るときは必ず渡します。
+
+`Emit`には、音量と位置を入れた[hearing_data](../hearing_data/README.md)を渡します。`PassiveEmissionEnabled`がfalseでも届くので、普段は静かにしておき、必要なときだけ音を出せます。
+
+## 動きと注意点
+v44.00で、検出箱の中から`Loudness`を80にして`Emit`すると、`Instant`のイベントが1件届きました。`Instant`は始まりだけで、`Inactive`は来ません。受け取る側は、終わりを待たない作りにします。
+
+手に持った道具の音を持ち主の音として扱いたい場合は、[GetRepresentedEntity](GetRepresentedEntity.md)を上書きします。
+
+このcomponentはexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -43,23 +63,20 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 宣言 | 説明 |
 | --- | --- | --- |
-| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | Whether passive emission is active. When true, this emitter is discoverable by hearing detectors via its passive channel. Emit pulses are unaffected. |
-| `PassiveEmissionLoudness` `@editable` | `var PassiveEmissionLoudness<public>:float` | Passive Loudness at the source, in decibels. |
-| `PassiveEmissionSoundTags` `@editable` | `var PassiveEmissionSoundTags<public>:[]tag = external {}` | Passive emission Tags applied to this emitter's sound. |
+| `PassiveEmissionEnabled` | `var PassiveEmissionEnabled<public>:logic = external {}` | 鳴り続ける音を出すか。`Emit`には影響しない。 |
+| `PassiveEmissionLoudness` `@editable` | `var PassiveEmissionLoudness<public>:float` | 鳴り続ける音の大きさ（デシベル）。 |
+| `PassiveEmissionSoundTags` `@editable` | `var PassiveEmissionSoundTags<public>:[]tag = external {}` | 鳴り続ける音に付けるタグ。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity this emitter attributes perceptions to. Override for dynamic attribution. Defaults to the emitter's o |
-| [GetPassiveHearingData](GetPassiveHearingData.md) | Returns this emitter's passive hearing_data. |
-| [Emit](Emit.md) | Fires a one-shot hearing_detection_event with DetectionState = Instant to overlapping detectors, carrying the given Sens |
+| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
+| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | 音を、どのentityのものとして扱うかを返す。上書きできる。 |
+| [GetPassiveHearingData](GetPassiveHearingData.md) | 鳴り続ける音の、いまの`hearing_data`を返す。 |
+| [Emit](Emit.md) | 重なっているdetectorへ、1回だけの音を届ける。 |
 
-## 仕様
-- 実機の記録（このページの他の関数ページ）: `GetPassiveHearingData` の値、`GetRepresentedEntity` が自分の entity、`RegisterEmitter[]` が 2 回目に失敗、`Emit` の `Instant`。
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

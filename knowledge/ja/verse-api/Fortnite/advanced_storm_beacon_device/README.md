@@ -27,5 +27,5 @@ advanced_storm_beacon_device<public> := class<concrete><final>(creative_device_b
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [TeleportTo](TeleportTo.md) | Teleports the `advanced_storm_beacon_device` to the specified `Position` and `Rotation`. Existing storms will not target |
-| [MoveTo](MoveTo.md) | Moves the `advanced_storm_beacon_device` to the specified `Position` and `Rotation` over the specified time, in seconds. |
+| [TeleportTo](TeleportTo.md) | `advanced_storm_beacon_device` を指定した位置・回転へテレポートする。既存の嵐は新しい位置を狙わないが、新しく生成される嵐は狙う。失敗することがある（`<decides>`）。 |
+| [MoveTo](MoveTo.md) | `advanced_storm_beacon_device` を指定した位置・回転へ、指定秒数かけて移動する。既存の嵐は新しい位置を狙わないが、新しく生成される嵐は狙う。待機する（`<suspends>`）。 |

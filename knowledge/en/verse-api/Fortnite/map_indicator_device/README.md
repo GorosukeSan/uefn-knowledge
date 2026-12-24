@@ -25,5 +25,5 @@ map_indicator_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-| [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates an objective pulse at `Agent`'s location pointing toward this device. |
-| [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse at `Agent`'s location. |
+| `ActivateObjectivePulse` | Activates an objective pulse at `Agent`'s location pointing toward this device. |
+| `DeactivateObjectivePulse` | Deactivates the objective pulse at `Agent`'s location. |

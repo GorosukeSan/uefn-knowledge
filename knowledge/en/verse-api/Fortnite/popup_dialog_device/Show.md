@@ -38,6 +38,6 @@ show_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人にだけポップアップを出す。
+        # Shows the popup only to whoever pressed it.
         Device.Show(Agent)
 ```

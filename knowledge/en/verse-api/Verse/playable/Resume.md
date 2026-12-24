@@ -20,6 +20,6 @@ Resume<public>():void
 using { /Verse.org/Simulation }
 
 Control(Target:playable):void =
-    # 再開
+    # Resume
     Target.Resume()
 ```

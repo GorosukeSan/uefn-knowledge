@@ -27,5 +27,5 @@ getbuttontext_example := class(creative_device):
     Device:popup_dialog_device = popup_dialog_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("ボタン 1: {Device.GetButtonText(0)}")
+        Print("Button 1: {Device.GetButtonText(0)}")
 ```

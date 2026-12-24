@@ -37,6 +37,6 @@ disable_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人にだけ無効にする。
+        # Disables it only for whoever pressed it.
         Device.Disable(Agent)
 ```

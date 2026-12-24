@@ -36,6 +36,6 @@ Max<public>(X:float, Y:float)<computes><predicts>:float := (X > Y) or (X = NaN) 
 
 ## Example
 ```verse
-# 上限 100 に抑える（NaN はそのまま NaN）
+# Cap at an upper limit of 100 (NaN stays NaN)
 CapAt100(X:float)<computes>:float = Min(X, 100.0)
 ```

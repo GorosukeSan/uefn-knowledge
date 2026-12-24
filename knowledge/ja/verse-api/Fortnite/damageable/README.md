@@ -21,8 +21,8 @@ damageable<native><public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Damage](Damage.md) | Damage the `damageable` object anonymously by `Amount`. Setting `Amount` to less than 0 will cause no damage. Use `Damag |
-| [DamagedEvent](DamagedEvent.md) | Signaled when damage is applied to the `damageable` object. |
+| [Damage](Damage.md) | ダメージを与える（シールドから減る）。 |
+| [DamagedEvent](DamagedEvent.md) | `damageable` オブジェクトにダメージが与えられたときに通知される。`damage_result` を送る `listenable`。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

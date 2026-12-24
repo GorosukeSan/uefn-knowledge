@@ -25,10 +25,10 @@ touch_filter<public> := type {_(:touch_detection_event)<decides><reads>:void}
 
 ## Syntax (v43.12)
 ```verse
-# 全部通す
+# Let everything through
 AcceptAllTouch(E:touch_detection_event)<decides><reads>:void = {}
 
-# 始まりだけ通す（例）
+# Let only the start through (example)
 AcceptBeginOnly(E:touch_detection_event)<decides><reads>:void =
     E.DetectionState = sense_detection_state.Active
 ```

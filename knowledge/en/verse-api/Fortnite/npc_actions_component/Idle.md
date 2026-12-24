@@ -25,5 +25,5 @@ idle_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         if (Actions := Entity.GetComponent[npc_actions_component]):
             Actions.Idle(?Duration := 3.0)
-            Print("3 秒待った")
+            Print("Waited 3 seconds")
 ```

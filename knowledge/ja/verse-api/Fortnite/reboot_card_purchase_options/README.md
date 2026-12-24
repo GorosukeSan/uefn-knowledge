@@ -19,6 +19,6 @@ reboot_card_purchase_options<public> := class<concrete><final>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CostToPurchaseRebootCard` | `var CostToPurchaseRebootCard<public>:int = external {}` | Determines how much of the set currency it costs to purchase an eliminated player's reboot card. Clamped between `0` and `99999`. |
-| `ShowItemRarityOnInteractPrompt` | `var ShowItemRarityOnInteractPrompt<public>:logic = external {}` | Determines if the item's rarity is displayed to the player if they are missing resources. |
-| `CanPurchaseExpiredRebootCard` | `var CanPurchaseExpiredRebootCard<public>:logic = external {}` | Determines if players can purchase a reboot card when the timer has expired. |
+| `CostToPurchaseRebootCard` | `var CostToPurchaseRebootCard<public>:int = external {}` | 脱落したプレイヤーの reboot card の購入に、設定した通貨がいくら必要かを決める。`0` から `99999` の範囲に収められる。 |
+| `ShowItemRarityOnInteractPrompt` | `var ShowItemRarityOnInteractPrompt<public>:logic = external {}` | プレイヤーの資源が足りないときに、アイテムのレアリティを表示するかどうかを決める。 |
+| `CanPurchaseExpiredRebootCard` | `var CanPurchaseExpiredRebootCard<public>:logic = external {}` | タイマーが切れた後でも reboot card を購入できるかどうかを決める。 |

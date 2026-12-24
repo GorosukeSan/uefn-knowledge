@@ -27,12 +27,12 @@ cosmetic<native><public> := class<abstract><unique><castable>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Styles` `@editable` | `Styles<native><public>:[cosmetic_style]castable_concrete_subtype(cosmetic_prefab) = external {}` | The prefab that presents this cosmetic in each style. The DefaultCosmeticStyle prefab's description_component and icon_component are the cosmetic's display data |
+| `Styles` `@editable` | `Styles<native><public>:[cosmetic_style]castable_concrete_subtype(cosmetic_prefab) = external {}` | この cosmetic を各スタイルで表示する prefab。DefaultCosmeticStyle の prefab が持つ description_component と icon_component が、cosmetic の表示データになる。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetName](GetName.md) | Display name, read from the default style's prefab. |
-| [GetDescription](GetDescription.md) | Full description, read from the default style's prefab. |
-| [GetShortDescription](GetShortDescription.md) | Short description, read from the default style's prefab. |
-| [GetIcon](GetIcon.md) | Icon, if the default style's prefab has one. |
+| [GetName](GetName.md) | 表示名。デフォルトスタイルの prefab から読み取る。 |
+| [GetDescription](GetDescription.md) | 詳しい説明文。デフォルトスタイルの prefab から読み取る。 |
+| [GetShortDescription](GetShortDescription.md) | 短い説明文。デフォルトスタイルの prefab から読み取る。 |
+| [GetIcon](GetIcon.md) | アイコン。デフォルトスタイルの prefab が持っている場合に得られる。 |

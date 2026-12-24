@@ -20,7 +20,7 @@ collision_channel_to_interaction<public> := type {_(:collision_channel)<computes
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# dynamic だけ Block、あとは Overlap
+# Block only for dynamic, Overlap for the rest
 DynamicOnlyBlocks(Channel:collision_channel)<computes>:collision_interaction =
     if (CollisionChannels.dynamic[Channel]):
         return collision_interaction.Block

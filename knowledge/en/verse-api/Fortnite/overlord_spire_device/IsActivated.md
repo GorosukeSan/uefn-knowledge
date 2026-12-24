@@ -32,7 +32,7 @@ isactivated_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsActivated[]):
-            Print("スパイアは起動中")
+            Print("The spire is activated")
         else:
-            Print("スパイアは停止中")
+            Print("The spire is deactivated")
 ```

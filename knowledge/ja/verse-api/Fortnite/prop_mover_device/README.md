@@ -72,27 +72,27 @@ prop_mover_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `EnabledEvent` | `EnabledEvent<public>:listenable(tuple()) = external {}` | Signaled when this device is enabled. |
-| `DisabledEvent` | `DisabledEvent<public>:listenable(tuple()) = external {}` | Signaled when this device is disabled. |
-| `BeganEvent` | `BeganEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop movement begins. |
-| `EndedEvent` | `EndedEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop movement ends. |
-| `FinishedEvent` | `FinishedEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop reaches its destination. |
-| `MovementModeChangedEvent` | `MovementModeChangedEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop changes its direction. |
-| `AgentHitEvent` | `AgentHitEvent<public>:listenable(agent) = external {}` | Signaled when the prop hits an `agent`. Sends the `agent` hit by the prop. |
-| `AIHitEvent` | `AIHitEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop hits a creature, animal, or NPC. |
-| `PropHitEvent` | `PropHitEvent<public>:listenable(tuple()) = external {}` | Signaled when the prop hits another prop. |
+| `EnabledEvent` | `EnabledEvent<public>:listenable(tuple()) = external {}` | この device が有効になったときに通知する。 |
+| `DisabledEvent` | `DisabledEvent<public>:listenable(tuple()) = external {}` | この device が無効になったときに通知する。 |
+| `BeganEvent` | `BeganEvent<public>:listenable(tuple()) = external {}` | prop の移動が始まったときに通知する。 |
+| `EndedEvent` | `EndedEvent<public>:listenable(tuple()) = external {}` | prop の移動が終わったときに通知する。 |
+| `FinishedEvent` | `FinishedEvent<public>:listenable(tuple()) = external {}` | prop が目的地に着いたときに通知する。 |
+| `MovementModeChangedEvent` | `MovementModeChangedEvent<public>:listenable(tuple()) = external {}` | prop が向きを変えたときに通知する。 |
+| `AgentHitEvent` | `AgentHitEvent<public>:listenable(agent) = external {}` | prop が `agent` に当たったときに通知する。prop が当たった `agent` を送る。 |
+| `AIHitEvent` | `AIHitEvent<public>:listenable(tuple()) = external {}` | prop がクリーチャー、動物、NPC に当たったときに通知する。 |
+| `PropHitEvent` | `PropHitEvent<public>:listenable(tuple()) = external {}` | prop が別の prop に当たったときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Moves the prop to its original position. |
-| [Begin](Begin.md) | Begins the prop moving. |
-| [End](End.md) | Ends the prop moving. |
-| [Advance](Advance.md) | Moves the prop forward based on this device's default configuration, ignoring the prop's previous movement. |
-| [Reverse](Reverse.md) | Reverses the prop's moving direction. |
-| [SetTargetDistance](SetTargetDistance.md) | Sets the total distance (in meters) that the prop will move. |
-| [GetTargetDistance](GetTargetDistance.md) | Returns the total distance (in meters) that the prop will move. |
-| [SetTargetSpeed](SetTargetSpeed.md) | Sets the speed (in meters per second) at which the prop will move to its destination. |
-| [GetTargetSpeed](GetTargetSpeed.md) | Returns the speed (in meters per second) at which the prop mover will move the prop to its destination. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Reset](Reset.md) | プロップを元の位置へ戻す。 |
+| [Begin](Begin.md) | プロップの移動を開始する。 |
+| [End](End.md) | プロップの移動を終了する。 |
+| [Advance](Advance.md) | プロップの以前の移動を無視して、このデバイスの既定設定に基づいてプロップを前方へ動かす。 |
+| [Reverse](Reverse.md) | プロップの移動方向を反転する。 |
+| [SetTargetDistance](SetTargetDistance.md) | プロップが移動する合計距離（メートル）を設定する。 |
+| [GetTargetDistance](GetTargetDistance.md) | プロップが移動する合計距離（メートル）を返す。 |
+| [SetTargetSpeed](SetTargetSpeed.md) | プロップが目的地まで移動する速度（メートル毎秒）を設定する。 |
+| [GetTargetSpeed](GetTargetSpeed.md) | プロップが目的地まで移動する速度（メートル毎秒）を返す。 |

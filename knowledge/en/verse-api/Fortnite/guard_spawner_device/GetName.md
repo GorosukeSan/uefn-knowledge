@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# ガードの名前を返す。
+# Returns the name of the guards.
 getname_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetName()
-        Print("GetName の値: {Value}")
+        Print("GetName value: {Value}")
 ```

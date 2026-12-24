@@ -1,6 +1,6 @@
 # inventory_component.RemoveItem
 
-> 要約: アイテムをインベントリから外す。結果は result（成功なら外した量など）。
+> 要約: アイテムを入れ物から外します。貸した武器を返してもらう、鍵を使ったら無くす、といった回収に使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
@@ -10,30 +10,56 @@
 RemoveItem<native><final><public>(Item:entity)<transacts>:result(remove_item_result, []remove_item_error)
 ```
 
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- `<final>`: 派生で上書きできない
-- `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
+## 使い方
+渡すのは、外したいアイテムのentityそのものです。配ったときのentityを覚えておくと、同じ種類の別の物を取り上げずに済みます。
 
-## 挙動のまとめ
-- 入っていない item ではエラー 1 件、イベントは出ない（v44.00）。
-
-## 実機での挙動
-- v44.00: `AddItem した item を RemoveItem ×2` → `first=ok amount=1 second=error items=0 itemInScene=false`
-- v44.00: `RemoveItem の戻り値（RemovedAmount・RemovedItems・Inventory・ModifiedItem）とイベント` → `ret=amount=1 items=1 invIsSelf=t modified=none events: add=1 remove=1 equip=0 unequip=0 changeInv=1(none->Inv) changeEq=0(?)`
-- v44.00: `入れていない item を RemoveItem（エラーの数とイベント）` → `notIn=error(1) events: add=0 remove=0 equip=0 unequip=0 changeInv=0(?->?) changeEq=0(?)`
-- v44.00: `装備中の item を RemoveItem（UnequipItemEvent が出るか）` → `removeEquipped=ok isEquippedAfter=f equippedItems=0 events: add=1 remove=1 equip=1 unequip=1 changeInv=1(none->Inv) changeEq=2(f)`
-
-## 例
+（型チェック済み・v44.10）
 ```verse
+using { /Fortnite.com/Armory }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
 using { /UnrealEngine.com/Itemization }
+using { /UnrealEngine.com/Temporary/Diagnostics }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-Discard(Bag:inventory_component, Item:entity)<transacts>:void =
-    R := Bag.RemoveItem(Item)
-    if (Removed := R.GetSuccess[]):
-        Print("removed: {Removed.RemovedItems.Length}")
-    else:
-        Print("could not remove")
+# エリアの中だけピストルを貸す。出たら、貸した物だけを返してもらう
+pistol_rental_device := class(creative_device):
+    @editable
+    Range:volume_device = volume_device{}
+
+    var Lent:[agent]entity = map{}
+
+    OnBegin<override>()<suspends>:void =
+        Range.AgentEntersEvent.Subscribe(OnEnter)
+        Range.AgentExitsEvent.Subscribe(OnExit)
+
+    OnEnter(Agent:agent):void =
+        for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
+            Pistol := pistol_template{}
+            Added := Hotbar.AddItem(Pistol, ?AllowMergeItems := false)
+            if (Added.GetSuccess[], set Lent[Agent] = Pistol) {}
+
+    OnExit(Agent:agent):void =
+        if:
+            Pistol := Lent[Agent]
+            Item := Pistol.GetComponent[item_component]
+            # 今どこに入っているか。捨てられていれば失敗する
+            Inventory := Item.GetParentInventory[]
+        then:
+            Removed := Inventory.RemoveItem(Pistol)
+            if (Removed.GetError[]):
+                Print("返してもらえなかった")
 ```
+
+持ち主がどの入れ物に移したか分からないので、外す前に`GetParentInventory[]`で今の場所を調べています。地面に捨てられていれば、ここで失敗します。
+
+## 外した後
+外したアイテムはどの入れ物にも入っておらず、世界にも出ません。地面に置きたいときは、`RemoveItem`ではなく`item_component`の[Drop](../item_component/Drop.md)を使います。装備していた物は、外すと同時に装備も解けます。
+
+## 結果はいったん変数で受ける
+入っていないアイテムを渡すとエラーが返ります。結果は例のように変数で受けてから調べてください。`if`の条件の中で`RemoveItem(…).GetSuccess[]`と書くと、後ろの条件が1つでも失敗したときに、取り外しごと巻き戻ります（[巻き戻し](../../../uefn/01_VerseLanguage/FailableRollback.md)）。
+
+## 関連
+- [inventory_component](README.md)
+- [アイテムの保持とドロップ](../../../uefn/04_Gameplay_Platform/CustomItemRetentionAndDrop.md)

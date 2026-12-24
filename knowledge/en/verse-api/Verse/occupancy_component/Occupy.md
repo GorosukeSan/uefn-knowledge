@@ -26,7 +26,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Sit(Seat:occupancy_component, Who:entity)<transacts>:void =
-    # 無効、またはすでに占有されていると失敗する
+    # Fails if disabled or already occupied
     if (Seat.Occupy[Who]):
         Print("seated")
     else:

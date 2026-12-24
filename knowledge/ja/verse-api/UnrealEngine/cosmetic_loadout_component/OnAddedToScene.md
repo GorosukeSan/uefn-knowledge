@@ -1,6 +1,6 @@
 # cosmetic_loadout_component.OnAddedToScene
 
-> 要約: Applies the authored loadout through the same path a runtime change takes.
+> 要約: エディタで設定した loadout を、実行中に変更するときと同じ経路で適用する。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言

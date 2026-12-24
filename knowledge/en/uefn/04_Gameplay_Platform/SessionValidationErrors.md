@@ -33,7 +33,7 @@
 | State | How the editor looks | What happens | Fix |
 |---|---|---|---|
 | A required `@editable` (no default) has no value | A number looks like 0 (MCP also reads 0) | Validation reports an uninitialized property and the session does not start. BuildAll passes | Enter it once even if 0 is fine. Writing 0 over 0 did not remain in the saved data, so enter another value and then set it back to 0 |
-| The class pointed to by a type reference (such as `castable_concrete_subtype`) was deleted | It becomes empty. **Both validation and build pass** | When that type is instantiated in game you get `Attempted to instantiate a null class` and all of the island's Verse stops | Enter the value again or remove the part. Before deleting a class, find the placements that use it |
+| The class pointed to by a type reference (such as `castable_concrete_subtype`) was deleted | It becomes empty. **Both validation and build pass** | When that type is instantiated in game you get `Attempted to instantiate a null class` and Verse stops (for how much stops, see section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)) | Enter the value again or remove the part. Before deleting a class, find the placements that use it |
 | A component with required fields was added in the editor while the game is running | It can be added | The empty state before values are entered reaches the running game and Verse stops with `Attempt to read a NULL value` | Stop the game before adding (`StopGame` via MCP) |
 
 - The first two can be seen by reading the `.uasset`: an unset field is absent from the saved data including its name, and an empty reference has the name with a content of 0. You can check mechanically after saving.
@@ -42,6 +42,16 @@
 - Symptom: nothing is unsaved, yet both start and push stop at `Save Packages To Revision Control`. The log says `SourceControl: Error: Failed to stage path …/Saved/Canvas/Lore/…, path is a nested repository`.
 - Cause: `.loreignore` does not exclude `Saved`. If you add a `.loreignore` of a few lines to a project that had only the old `.urcignore`, the exclusions of `.urcignore` stop being used entirely.
 - Fix: copy the contents of `.urcignore` into `.loreignore`, then write the lines you want to add at the end.
+
+### 1.3 The session does not start because there are too many files
+- Symptom: the build and the validation before upload pass, but session setup stops partway. In v44.10 the log said:
+  ```
+  Module version has too many staged files after validation. Count: 1115, Maximum: 1024. Content-Sentry generated more files than allowed.
+  ```
+- `Count` is the current number and `Maximum` is the limit. The error code is `candidate_handler_too_many_staged_files`.
+- What is counted: that project had 1,073 `.verse` files, so the `.verse` files alone were over the limit of 1024. The message also says that the validation side (Content-Sentry) generated files. Leave some room even when you have fewer than 1024 `.verse` files.
+- Fix: merge small, related `.verse` files in the same folder into one file to reduce the number.
+- To look up other log messages, see [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md).
 
 ### 2. Do not save in a state where Verse classes cannot be read (key points; details in items 1 and 4 of [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md))
 - If you save a level in a state where the build does not pass (before the rebuild right after a sync, a merge conflict, a BuildAll that includes a package another user has locked), a version with all of an entity's Verse components detached is saved. After saving, check that the component name strings remain in the `.uasset`.
@@ -85,3 +95,4 @@
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)
+- [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

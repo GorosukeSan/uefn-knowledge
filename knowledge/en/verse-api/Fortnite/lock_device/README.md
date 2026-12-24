@@ -29,9 +29,9 @@ lock_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Lock](Lock.md) | Locks the door. `Agent` is the instigator of the action. |
-| [Unlock](Unlock.md) | Unlocks the door. `Agent` is the instigator of the action. |
-| [ToggleLocked](ToggleLocked.md) | Toggles between `Lock` and `Unlock`. `Agent` is the instigator of the action. |
-| [Open](Open.md) | Opens the door. `Agent` is the instigator of the action. |
-| [Close](Close.md) | Closes the door. `Agent` is the instigator of the action. |
-| [ToggleOpened](ToggleOpened.md) | Toggles between `Open` and `Close`. `Agent` is the instigator of the action. |
+| `Lock` | Locks the door. `Agent` is the instigator of the action. |
+| `Unlock` | Unlocks the door. `Agent` is the instigator of the action. |
+| `ToggleLocked` | Toggles between `Lock` and `Unlock`. `Agent` is the instigator of the action. |
+| `Open` | Opens the door. `Agent` is the instigator of the action. |
+| `Close` | Closes the door. `Agent` is the instigator of the action. |
+| `ToggleOpened` | Toggles between `Open` and `Close`. `Agent` is the instigator of the action. |

@@ -32,10 +32,10 @@ radio_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Play](Play.md) | Starts playing audio from this device. |
-| [Stop](Stop.md) | Stops playing audio from this device. |
-| [Register](Register.md) | Adds the specified agent as a target for the Radio to play audio from |
-| [Unregister](Unregister.md) | Removes the specified agent as a target for the Radio to play audio from if previously Registered |
-| [UnregisterAll](UnregisterAll.md) | Removes all previously registered agents as targets for the Radio to play audio from |
-| [Show](Show.md) | Shows this device in the world. |
-| [Hide](Hide.md) | Hides this device from the world. |
+| `Play` | このデバイスからオーディオの再生を開始する。 |
+| [Stop](Stop.md) | このデバイスからのオーディオ再生を停止する。 |
+| `Register` | 指定した `Agent` を、ラジオがオーディオを再生する対象として追加する。 |
+| `Unregister` | 以前に登録された指定の `Agent` を、ラジオがオーディオを再生する対象から外す。 |
+| [UnregisterAll](UnregisterAll.md) | 以前に登録したすべてのエージェントを、ラジオがオーディオを再生する対象から外す。 |
+| [Show](Show.md) | このデバイスをワールドに表示する。 |
+| [Hide](Hide.md) | このデバイスをワールドから非表示にする。 |

@@ -27,5 +27,5 @@ gettargetspeed_example := class(creative_device):
     Device:prop_mover_device = prop_mover_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("移動速度 {Device.GetTargetSpeed()} m/s")
+        Print("Travel speed {Device.GetTargetSpeed()} m/s")
 ```

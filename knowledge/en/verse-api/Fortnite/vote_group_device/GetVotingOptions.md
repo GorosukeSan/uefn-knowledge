@@ -29,5 +29,5 @@ getvotingoptions_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Options := Device.GetVotingOptions()
-        Print("選択肢: {Options.Length} 個")
+        Print("Options: {Options.Length}")
 ```

@@ -1,5 +1,19 @@
 # Changelog
 
+## v0.9.0 (2026-12-24)
+- `verse-api`: about 100 of the most used types are rewritten as prose: when to use them, how to choose, the order of calls, and what to watch for, with one complete sample per type. The entry page lists them by task.
+- `verse-api`: pages that only repeated the declaration are gone. Short functions are now in the table on the page of their type, and the old addresses redirect there.
+- `verse-api`: brought in line with the v44.10 digest, with a page of changes per version (Changes) and pages for weapons, items and collision channels.
+- New: ErrorLogIndex (look up a message from a log) and RuntimeSymptoms (no error, but wrong behavior).
+- 12 new samples: TeamBalance, TagGame, EliminationStreak, DamageZone, CollectAll, HoldToActivate, ChasePlayer, PatrolRoute, BlinkingLight, QuizFloor, ComboCounter, ObjectiveHud.
+- Fix: positions in NpcSpawnerDevices are in cm, not meters.
+- Fix: `Scale` in a `keyframed_movement_delta` is additive, so the examples write `Scale := vector3{}`.
+- Fix: `component.SendDown` reaches that one component only.
+- Fix: moving a character. `SetGlobalTransform` works as well as `TeleportTo`; a destination above the floor is what pulls the character back.
+- Fix: a component should call device functions from round start. At the top of `OnSimulate` devices are not ready yet.
+- Fix: `SetLinearVelocity`, `keyframed_movement_component.Stop`, `ResetOrigin` and `GetPlaybackTime` pages now state what was measured in v44.10.
+- Fix: pages that disagreed about subscriptions after a respawn, device calls at start, and `GetPlaybackTime`.
+
 ## v0.8.1 (2026-12-24)
 - Code blocks no longer carry the "fragment" label. Notes that followed the label stay as plain comments.
 

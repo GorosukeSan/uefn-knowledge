@@ -23,6 +23,6 @@ using { /Verse.org/Chat }
 using { /Verse.org/Simulation }
 
 Reset(Session:ai_session)<transacts>:void =
-    # 会話の履歴を消して最初からやり直す
+    # Clear the conversation history and start over
     Session.ClearHistory()
 ```

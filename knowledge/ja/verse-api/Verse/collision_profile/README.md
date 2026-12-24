@@ -26,8 +26,8 @@ collision_profile<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:collision_channel = external {}` | The collision channel for the owning object. |
-| `GetChannelInteraction` | `GetChannelInteraction<native><public>:collision_channel_to_interaction = external {}` | How the owning object should interact with other objects.GetChannelInteraction is a function which maps a collision_channel to a collision_interaction. It can b |
+| `Channel` | `Channel<native><public>:collision_channel = external {}` | 所有するオブジェクトの衝突チャンネル。 |
+| `GetChannelInteraction` | `GetChannelInteraction<native><public>:collision_channel_to_interaction = external {}` | 所有するオブジェクトが他のオブジェクトとどう相互作用するか。GetChannelInteraction は collision_channel を collision_interaction に対応付ける関数で、単純な if 文の並びとして実装できる。たとえばカメラ以外の全チャンネルをブロックする場合: BlockAllIgnoreCamera(Channel:collision_channel)<computes>:collision_interaction = if (CollisionChannels.camera[Channel]): return collision_interaction.Ignore return collision_interaction.Block MyProfile<public>:collision_profile = MakeCollisionProfile(CollisionChannels.dynamic, BlockAllIgnoreCamera) |
 
 ## 実機での挙動
 - v44.00: `collision_sphere{} の既定の CollisionProfile（チャンネルと反応）` → `sphereDefault=[stationary] vsStationary=B vsDynamic=B`

@@ -32,6 +32,6 @@ settarget_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人をスパイアの標的にする。
+        # Makes whoever pressed it the spire's target.
         Device.SetTarget(option{Agent})
 ```

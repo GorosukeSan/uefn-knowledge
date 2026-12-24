@@ -21,18 +21,18 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# しゃがむ。
+# Crouches.
 crouch_example := class(creative_device):
     @editable
     Spawner:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 最初にスポーンした見張りに対して動かす
+        # Run it on the first guard that spawns
         Guard := Spawner.SpawnedEvent.Await()
         if (Character := Guard.GetFortCharacter[], Entity := Character.GetEntity[], Actions := Entity.GetComponent[guard_actions_component]):
             Result := Actions.Crouch()
             if (Result.GetSuccess[]):
-                Print("Crouch: 成功")
+                Print("Crouch: succeeded")
             else:
-                Print("Crouch: 失敗")
+                Print("Crouch: failed")
 ```

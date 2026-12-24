@@ -17,5 +17,5 @@ fire_volume_device<public> := class<concrete><final>(effect_volume_device):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Extinguish](Extinguish.md) | Extinguishes objects inside this device area. |
-| [Ignite](Ignite.md) | Ignites objects inside this device area. |
+| `Extinguish` | Extinguishes objects inside this device area. |
+| `Ignite` | Ignites objects inside this device area. |

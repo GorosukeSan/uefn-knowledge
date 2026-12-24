@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# FreeFallLateralFriction を設定する（公開フィールド FreeFallLateralFriction で読める）。
+# Sets FreeFallLateralFriction (readable through the public field FreeFallLateralFriction).
 setfreefalllateralfriction_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

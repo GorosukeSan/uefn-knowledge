@@ -1,6 +1,6 @@
 # timeline.GetElements
 
-> 要約: Retrieve all the elements on this timeline
+> 要約: この timeline のすべての要素を取得する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
 
 ## 宣言

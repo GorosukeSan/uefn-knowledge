@@ -164,7 +164,9 @@ interfaceから既定値の無いフィールドを継承した場合は、`Fiel
 
 ### 8. componentの`OnBeginSimulation` / `OnSimulate`で取得してよいのは「自分のentityと子孫」だけ
 
-Find系や親、Playspace、デバイス参照など、他のentityから取る処理は、ラウンド開始後（開始イベント）まで待ちましょう。その前だと、相手の初期化がまだ終わっていないことがあります。取ったものは「取得済みか」をoptionで持って、使う前に確かめ、まだなら取り直すかログを残してください。
+Find系や親、Playspaceなど、他のentityから取る処理は、ラウンド開始後（開始イベント）まで待ちましょう。その前だと、相手の初期化がまだ終わっていないことがあります。取ったものは「取得済みか」をoptionで持って、使う前に確かめ、まだなら取り直すかログを残してください。
+
+デバイスの関数は、`OnSimulate`で`SubscribeRoundStarted`を購読して、渡した関数の中で呼び始めます（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
 
 事前検査の道具を、先に共通部品として置いておくのがオススメです。依存先のcomponentが見つかるまでログを出しながら待つ関数と、失敗を「初期化失敗」の一覧に残す関数です。一覧を見れば黙って止まるのを防げて、通しテストでは0件を合格の基準にできます。
 

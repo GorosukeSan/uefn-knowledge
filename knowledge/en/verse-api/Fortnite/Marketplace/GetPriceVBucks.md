@@ -32,5 +32,5 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 getpricevbucks_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Price := MakePriceVBucks(500.0)
-        Print("価格 {GetPriceVBucks(Price)} V-Bucks")
+        Print("Price {GetPriceVBucks(Price)} V-Bucks")
 ```

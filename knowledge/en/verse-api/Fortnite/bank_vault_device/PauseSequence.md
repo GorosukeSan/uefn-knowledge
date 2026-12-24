@@ -22,7 +22,7 @@ PauseSequence<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 手順を止める（弱点にダメージが入らなくなる）。
+# Pauses the sequence (weak points no longer take damage).
 pausesequence_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

@@ -1,7 +1,86 @@
 # transform
 
-> Summary: A combination of scale, rotation, and translation, applied in that order.
+> Summary: One value that holds a position (`Translation`), an orientation (`Rotation`) and a size (`Scale`). You read it, build it and pass it whenever you move an entity or a device.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SpatialMath`
+
+## When to use it
+`GetGlobalTransform()` returns this type, and `SetGlobalTransform()` takes it. Entities, devices, props and characters all use the same type for `GetGlobalTransform()`.
+
+| Field | Content | Value when omitted |
+| --- | --- | --- |
+| `Translation` | Position in centimeters ([vector3](../vector3/README.md)) | The origin |
+| `Rotation` | Orientation ([rotation](../rotation/README.md)) | No rotation |
+| `Scale` | Size multiplier, one per axis | 1 |
+
+`transform{}` means "at the origin, not rotated, original size". If you fill in only the position and pass it to `SetGlobalTransform`, the orientation and size go back to these defaults. To change one part, read the current value and copy the parts you want to keep.
+
+## How to use it
+### Change one part
+This component changes only the height and keeps the orientation and size.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+lift_up_component<public> := class<final_super>(component):
+
+    # How far to raise it (cm)
+    @editable
+    RiseCentimeters:float = 200.0
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        Current := Entity.GetGlobalTransform()
+        NewTransform := transform:
+            Translation := Current.Translation + vector3{Up := RiseCentimeters}
+            Rotation := Current.Rotation
+            Scale := Current.Scale
+        Entity.SetGlobalTransform(NewTransform)
+```
+
+### Find a position relative to something
+For a position such as "2 m in front of the device", rotate the offset by the orientation of the device, then add the position of the device. This device moves the player who pressed the button to its front and turns them to face it.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+face_to_face_device := class(creative_device):
+
+    @editable
+    CallButton:button_device = button_device{}
+
+    # Where to stand, seen from this device (cm)
+    @editable
+    StandOffset:vector3 = vector3{Forward := 200.0}
+
+    OnBegin<override>()<suspends>:void =
+        CallButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        Base := GetGlobalTransform()
+        StandPosition := Base.Translation + StandOffset * Base.Rotation
+        # Half a turn from the device's orientation faces it
+        HalfTurn := MakeRotationDegrees(vector3{Up := 1.0}, 180.0)
+        Moved := logic:
+            Character := Agent.GetFortCharacter[]
+            Character.TeleportTo[StandPosition, Base.Rotation * HalfTurn]
+        if (not Moved?):
+            Print("Could not move the player")
+```
+
+`StandOffset * Base.Rotation` makes "forward" mean forward as seen from the device, whichever way it faces. Without the rotation, the player would always be moved 2 m along the world's forward axis.
+
+## Behavior and notes
+- Multiplying a `vector3` by a whole `transform` (`Offset * Base`) applies scale, then rotation, then translation. If the target is scaled to 2, a 2 m offset becomes 4 m. To ignore scale, use `Rotation` and `Translation` separately as above.
+- The v44.10 digest has no operator that multiplies two `transform` values. Apply them from the inside out: `(Offset * Inner) * Outer`.
+- A `transform` cannot be stored in save data. Save a `vector3` when you need to keep a position.
+- `/UnrealEngine.com/Temporary/SpatialMath` has a type with the same name, and `GetTransform()` returns that one. Call `GetGlobalTransform()` to get this type ([the two SpatialMath modules](../../UnrealEngine/SpatialMath/README.md)).
 
 ## Declaration
 ```verse
@@ -21,52 +100,7 @@ transform<native><public> := struct<concrete><computes><predicts><uht_comparable
     Scale<native><predicts><public>:vector3 = external {}
 ```
 
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `Translation` `@editable` | `Translation<native><predicts><public>:vector3 = external {}` | The location of this `transform`. |
-| `Rotation` `@editable` | `Rotation<native><predicts><public>:rotation = external {}` | The rotation of this `transform`. |
-| `Scale` `@editable` | `Scale<native><predicts><public>:vector3 = external {}` | The scale of this `transform`. |
-
-## Fields and defaults
-| Field | Type | Default |
-|---|---|---|
-| `Translation` | vector3 | `vector3{Forward:=0.0, Left:=0.0, Up:=0.0}` |
-| `Rotation` | rotation | `IdentityRotation()` |
-| `Scale` | vector3 | `vector3{Forward:=1.0, Left:=1.0, Up:=1.0}` (`@units("x")`) |
-- The type is a struct of `<concrete><computes><uht_comparable>`. Unlike vector3, it is not `<persistable>` (v43.12 digest).
-
-## Order of application (composition order)
-- The order is scale (component-wise) → rotation → translation (digest description: "scale, rotation, and translation, applied in that order").
-- Scale is applied to the local axes before rotation. For example: applying (L=1) to `Scale = (F2, L3, U1)`, `Rotation = Up axis 90 degrees` and `Translation = (F100)` makes L 3 times larger → rotated, −Forward 3 → added, `Forward = 97` (`t12_vec_rot_tf`).
-
-## Operations and functions (`/Verse.org/SpatialMath`, v43.12 digest)
-| Form | Result | Effect |
-|---|---|---|
-| `V * T` (vector3 × transform) | A vector3 scaled → rotated → translated | `<reads>` |
-| `ToString(T)` | `{Translation = …, Rotation = …, Scale = …}` | `<reads>` |
-- The `/UnrealEngine.com` version has `TransformVector` and `TransformVectorNoScale` (→ [UnrealEngine/transform](../../UnrealEngine/transform/README.md), [TransformVector](../../UnrealEngine/SpatialMath/TransformVector.md)). To convert between the two transforms, use [FromTransform](../../UnrealEngine/SpatialMath/FromTransform.md).
-- The entity's position is held in this type by `transform_component` of `/Verse.org/SceneGraph` and others.
-
-## Behavior in the editor
-- v44.00: `Defaults of transform{} and ToString` → `default translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=1.000000,U=1.000000,F=1.000000) identityRot=true str={Translation = {Forward = 0.000000, Left = 0.000000, Up = 0.000000}, Rotation = {Axis = {Forward = -1.000000, Left = 0.000000, Up = 0.000000}, Angle = 0.000000}, Scale = {Forward = 1.000000, Left = 1.000000, Up = 1.000000}}`
-- v44.00: `Apply a transform with Translation F+100, Yaw 90, and Scale 2 to the point (F=1) (is the order scale → rotate → translate?)` → `point(F=1)*T=(L=-2.000000,U=0.000000,F=100.000000)`
-
-## Notes
-- `transform{}` is the "do nothing" transform (`V * transform{} = V`).
-- `Scale` is a per-component scale and is applied to the axes before rotation (local axes).
-- Composing and inverting transforms is not available as of v43.12.
-
-## Example
-```verse
-using { /Verse.org/SpatialMath }
-
-MakeTf()<reads>:transform =
-    transform:
-        Translation := vector3{Forward := 100.0}
-        Rotation := MakeRotationDegrees(vector3{Up := 1.0}, 90.0)
-        Scale := vector3{Forward := 2.0, Left := 2.0, Up := 2.0}
-
-# transform どうしの * は v43.12 時点では無いので、順に当てる
-ApplyBoth(V:vector3, Inner:transform, Outer:transform)<reads>:vector3 = (V * Inner) * Outer
-```
+## Related
+- [entity.SetGlobalTransform](../entity/SetGlobalTransform.md)
+- [entity.SetLocalTransform](../entity/README.md)
+- [Coordinate systems and conversion from Blueprints](../../../uefn/02_SceneGraphDesign/CoordinatesAndBpConversion.md)

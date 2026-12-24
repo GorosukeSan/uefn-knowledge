@@ -43,6 +43,6 @@ using { /Verse.org/Simulation }
 UnionSize()<transacts>:void =
     A := MakeClassifiableSubset(array{1, 2})
     B := MakeClassifiableSubset(array{2, 3})
-    # 2 つの集合を合わせる
+    # Combine two sets
     Merged := A + B
 ```

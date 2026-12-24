@@ -26,6 +26,6 @@ clearforall_example := class(creative_device):
     Device:health_powerup_device = health_powerup_device{}
 
     OnBegin<override>()<suspends>:void =
-        # Apply To が All Players のときだけ使える。
+        # Can only be used when Apply To is All Players.
         Device.ClearForAll()
 ```

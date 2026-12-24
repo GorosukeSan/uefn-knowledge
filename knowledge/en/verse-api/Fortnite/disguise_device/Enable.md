@@ -22,7 +22,7 @@ Enable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にし、入力を待ち受けるようにする。
+# Enables this device so that it listens for inputs.
 enable_example := class(creative_device):
     @editable
     Target:disguise_device = disguise_device{}

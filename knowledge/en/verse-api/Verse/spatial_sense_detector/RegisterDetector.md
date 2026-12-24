@@ -27,7 +27,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Enroll(Detector:spatial_sense_detector)<transacts>:?cancelable =
-    # component でない実装や登録済みの detector では失敗する
+    # Fails for implementations that are not components or for an already registered detector
     if (Registration := Detector.RegisterDetector[]):
         option{Registration}
     else:

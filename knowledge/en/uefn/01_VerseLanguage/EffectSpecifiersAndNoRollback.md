@@ -231,7 +231,7 @@ Design premise: assume there is no way to keep a per-player value only on the cl
 #### 9-5. Rules for reading and writing transforms from the predicting side
 In the v44.10 digest, the descriptions of `GetGlobalTransform` / `SetGlobalTransform` state rules for calls on the client from `<predicts>` code.
 - `SetGlobalTransform`: a new transform_component cannot be added from client-side `<predicts>`. Attach transform_component to entities you move by prediction outside `<predicts>` (for example during construction on the server).
-- Calling `SetGlobalTransform` on the client moves only the local copy, which is later confirmed or corrected by the replicated value. A transform driven from outside Scene Graph, such as character movement, is reverted to the server value later even if you write it.
+- Calling `SetGlobalTransform` on the client moves only the local copy, which is later confirmed or corrected by the replicated value. A transform driven from outside Scene Graph, such as character movement, refuses the write from the client (digest description, v44.10).
 - A transform that follows (itself or through an ancestor) an origin other than an entity is refused for reads and writes from `<predicts>` (because that origin cannot be rolled back during re-simulation).
 - `entity.IsInScene[]` can be called from `<predicts>`. Code that keeps holding a reference to an entity should check with it before reading.
 - `player_input.GetInputEvents` is documented as "subscribe during server setup; handlers marked `<predicts>` also run on the client".

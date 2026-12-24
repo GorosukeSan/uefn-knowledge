@@ -22,8 +22,8 @@ fort_dolly_framing_camera_modifier<native><public> := class<concrete>(fort_base_
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CanMoveHorizontally` `@editable` | `CanMoveHorizontally<native><public>:logic = external {}` | Whether the dolly can move horizontally. |
-| `CanMoveVertically` `@editable` | `CanMoveVertically<native><public>:logic = external {}` | Whether the dolly can move vertically. |
+| `CanMoveHorizontally` `@editable` | `CanMoveHorizontally<native><public>:logic = external {}` | ドリーが水平方向に動けるかどうか。 |
+| `CanMoveVertically` `@editable` | `CanMoveVertically<native><public>:logic = external {}` | ドリーが垂直方向に動けるかどうか。 |
 
 ## 挙動のまとめ
 - Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。

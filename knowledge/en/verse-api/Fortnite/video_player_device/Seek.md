@@ -29,6 +29,6 @@ seek_example := class(creative_device):
     Device:video_player_device = video_player_device{}
 
     OnBegin<override>()<suspends>:void =
-        # Triggered Seek Time の位置へシークする。
+        # Seeks to the Triggered Seek Time position.
         Device.Seek()
 ```

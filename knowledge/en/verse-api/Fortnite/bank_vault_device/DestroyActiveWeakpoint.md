@@ -22,7 +22,7 @@ DestroyActiveWeakpoint<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 今の弱点を壊す（DestroyWeakpointEvent）。
+# Destroys the current weak point (DestroyWeakpointEvent).
 destroyactiveweakpoint_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}

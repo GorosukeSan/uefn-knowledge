@@ -25,7 +25,7 @@ CanMergeInto<override>(TargetEntity:entity)<decides><reads>:void = external {}
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 2 つの stackable が互いに合流可能か
+# Whether the two stackables can merge with each other
 Compatible(A:stackable_component, B:stackable_component)<reads>:logic =
     if (A.CanMergeInto[B.Entity], B.CanMergeInto[A.Entity]) then true else false
 ```

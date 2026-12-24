@@ -56,7 +56,7 @@ contact_point<native><public> := struct<epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 最も深くめり込んだ接触点の深さ
+# Depth of the most deeply penetrating contact point
 MaxDepth(H:collision_hit):float =
     var Deepest:float = 0.0
     for (P : H.ContactPoints):

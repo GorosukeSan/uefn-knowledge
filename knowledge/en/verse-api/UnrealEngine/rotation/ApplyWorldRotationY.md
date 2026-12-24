@@ -14,7 +14,7 @@
 - Extension function: call `X.ApplyWorldRotationY(...)` on a value of `rotation`
 
 ## Specification
-- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
+- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
 - the in-editor record shows X staying at (0, 1, 0) after Yaw 90 (it does not move because it is around the world Y axis), which is consistent with rotating around the world axis.
 

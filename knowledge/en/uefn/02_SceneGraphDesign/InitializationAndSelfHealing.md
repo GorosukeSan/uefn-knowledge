@@ -1,6 +1,6 @@
 # What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs
 
-> Summary: In OnBeginSimulation / OnSimulate, fetch only your own entity and its descendants. Fetch other entities, the parent, the Playspace and device references after the round starts, and keep "already fetched?" in an option. When a Push or round restart rebuilds the simulation, held references go stale, so remove registrations only your own, at your own end. Recover from missed events with a periodic watchdog.
+> Summary: In OnBeginSimulation / OnSimulate, fetch only your own entity and its descendants. Fetch other entities, the parent and the Playspace after the round starts, start calling device functions at round start, and keep "already fetched?" in an option. When a Push or round restart rebuilds the simulation, held references go stale, so remove registrations only your own, at your own end. Recover from missed events with a periodic watchdog.
 > Applies to: UEFN v43.12
 
 ## Problem / Background
@@ -11,7 +11,8 @@
 ## Solution
 
 ### 1. At initialization, fetch only your own entity and its descendants
-- In `OnBeginSimulation` / `OnSimulate`, the only thing you should do is take information from your own entity (and its descendants). Wait for the round-start event before Find-style calls, the parent, the Playspace and device references.
+- In `OnBeginSimulation` / `OnSimulate`, the only thing you should do is take information from your own entity (and its descendants). Wait for the round-start event before Find-style calls, the parent and the Playspace.
+- Start calling device functions at round start. In `OnBeginSimulation` and at the top of `OnSimulate`, right as the game starts, devices are not ready yet. Subscribe with `SubscribeRoundStarted` in `OnSimulate` and call them inside the function you pass. Subscribing to device events is fine at the top of `OnSimulate` (item 0 of [DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
 - Keep "already fetched?" for anything taken from another entity in an option, and check before use. If it is not there yet, fetch again or leave a log line.
 - Make this rule a review checklist item, and move the affected components to wait for round start. The general form of waiting is step 4 of [ComponentLifecycle](ComponentLifecycle.md).
 

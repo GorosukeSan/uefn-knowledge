@@ -27,7 +27,7 @@ using { /Verse.org/Verse }
 vinfo := class(has_voice_member_info):
     var CanBroadcast<override>:logic = true
 
-# 無効なら有効にする
+# Enable if disabled
 EnsureOn(C:voice_channel(vinfo)):void =
     if (not C.IsEnabled[]):
         C.Enable()

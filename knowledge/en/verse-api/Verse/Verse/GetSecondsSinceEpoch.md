@@ -22,6 +22,6 @@ GetSecondsSinceEpoch<native><public>()<reads>:float
 
 ## Example
 ```verse
-# 時刻を整数の秒にする（失敗しうるので <decides>）
+# Turn the time into integer seconds (<decides> because it can fail)
 NowSeconds()<reads><decides>:int = Floor[GetSecondsSinceEpoch()]
 ```

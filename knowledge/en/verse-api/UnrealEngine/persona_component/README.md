@@ -89,5 +89,5 @@ persona_component<native><public> := class<final_super>(component):
 | [SetPersonality](SetPersonality.md) |  |
 | [GetAISession](GetAISession.md) | The session which will process all this persona's prompts When the persona is in a voice channel, every session in that |
 | [SetVoice](SetVoice.md) |  |
-| [PromptToTalk](PromptToTalk.md) | Prompts the session with instructions and speaks the result to the channel parameter. Fails if the interrupt rule preven |
+| `PromptToTalk` | Prompts the session with instructions and speaks the result to the channel parameter. Fails if the interrupt rule prevents the prompt being submitted or the persona isn't in a channel. |
 | [OnReceive](OnReceive.md) |  |

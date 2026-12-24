@@ -20,7 +20,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# マズルフラッシュの演出に使う`?particle_system`を設定する。
+# Sets the `?particle_system` used for the muzzle flash effect.
 setmuzzleflash_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

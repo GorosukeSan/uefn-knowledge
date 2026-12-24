@@ -20,6 +20,6 @@ enableable<native><public> := interface<public>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enable this object. |
-| [Disable](Disable.md) | Disable this object. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the object is enabled, fails if it’s disabled. |
+| [Enable](Enable.md) | 有効にする。 |
+| [Disable](Disable.md) | 無効にする。 |
+| [IsEnabled](IsEnabled.md) | 有効なら成功、無効なら失敗する。 |

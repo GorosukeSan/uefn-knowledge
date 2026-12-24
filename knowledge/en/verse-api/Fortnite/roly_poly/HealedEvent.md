@@ -34,5 +34,5 @@ healedevent_example := class(creative_device):
             Poly.HealedEvent().Subscribe(OnHealed)
 
     OnHealed(Result:healing_result):void =
-        Print("ローリーポリーが回復した")
+        Print("The Rolly Polly was healed")
 ```

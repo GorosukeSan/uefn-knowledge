@@ -40,15 +40,15 @@ creature_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | Signaled when a creature is spawned. Sends the `agent` creature who was spawned. |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a creature is eliminated. `Source` is the `agent` that has eliminated the creature. If the creature was eliminated by a non-agent then `Source` is |
+| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | creature が生成されたときに通知する。生成された creature の `agent` を渡す。 |
+| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | creature が排除されたときに通知する。`Source` は creature を排除した `agent` である。agent 以外に排除された場合、`Source` は 'false' になる。`Target` は排除された creature である。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SpawnAt](SpawnAt.md) | Spawn a creature at the given position. When Rotation is not provided, it will default to the Device's rotation. Returns |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [DestroySpawner](DestroySpawner.md) | Destroys this device. |
-| [EliminateCreatures](EliminateCreatures.md) | Eliminates all creatures spawned by this device. |
-| [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
+| `SpawnAt` | 指定位置にクリーチャーをスポーンし、スポーンした `agent` を返す。最大スポーン数に達していれば false を返す。回転を省略するとデバイスの回転を使う。ロードに時間がかかるため待機する（`<suspends>`）。 |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `DestroySpawner` | このデバイスを破棄する。 |
+| `EliminateCreatures` | このデバイスがスポーンしたクリーチャーをすべて倒す。 |
+| `GetSpawnLimit` | デバイスのスポーン上限数を返す。 |

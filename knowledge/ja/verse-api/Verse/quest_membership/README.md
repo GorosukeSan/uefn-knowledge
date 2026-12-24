@@ -20,9 +20,9 @@ quest_membership<native><public> := class<final><epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Quest` | `Quest<native><public>:quest` | The quest this membership belongs to. |
-| `Participant` | `Participant<native><public>:quest_participant` | The participant in this membership. |
-| `Info` | `Info<native><public>:quest_participant_info` | This membership's live participation info. |
+| `Quest` | `Quest<native><public>:quest` | この membership が属する quest。 |
+| `Participant` | `Participant<native><public>:quest_participant` | この membership の participant。 |
+| `Info` | `Info<native><public>:quest_participant_info` | この membership の現在の参加情報。 |
 
 ## 仕様（宣言）
 - `M.Info` の `SetContribute(false)` などは membership を通して呼べ、実機でも反映される。

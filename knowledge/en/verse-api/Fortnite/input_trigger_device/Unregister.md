@@ -22,7 +22,7 @@ Unregister<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `Agent`を登録プレイヤーのリストから外す。
+# Removes `Agent` from the list of registered players.
 unregister_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}

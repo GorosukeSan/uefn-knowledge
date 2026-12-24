@@ -28,5 +28,5 @@ gettriggercountremaining_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("残りのトリガー回数 {Device.GetTriggerCountRemaining()}")
+        Print("Triggers remaining: {Device.GetTriggerCountRemaining()}")
 ```

@@ -23,7 +23,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 小道具を 200cm 持ち上げ、行きと帰りを繰り返す（PingPong）。
+# Lifts the prop by 200cm and repeats forward and back (PingPong).
 setanimation_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}

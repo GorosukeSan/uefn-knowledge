@@ -23,7 +23,7 @@ using { /Fortnite.com/Armory }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 1発ごとの拡散の広がり速度の倍率を`float`で設定する。
+# Sets the per-shot spread expansion rate multiplier as a `float`.
 setexpansionratemultiplierpershot_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()

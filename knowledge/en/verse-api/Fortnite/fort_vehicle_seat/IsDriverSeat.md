@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# このシートが運転席なら成功する（`<decides>`）。
+# Succeeds if this seat is the driver seat (`<decides>`).
 isdriverseat_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -39,7 +39,7 @@ isdriverseat_example := class(creative_device):
             Seat := Vehicle.GetSeats()[0]
         then:
             if (Seat.IsDriverSeat[]):
-                Print("IsDriverSeat が成功した")
+                Print("IsDriverSeat succeeded")
             else:
-                Print("IsDriverSeat が失敗した")
+                Print("IsDriverSeat failed")
 ```

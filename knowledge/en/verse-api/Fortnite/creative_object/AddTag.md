@@ -29,7 +29,7 @@ using { /Verse.org/Simulation/Tags }
 door_tag := class(tag){}
 other_tag := class(tag){}
 
-# オブジェクトにタグを付ける。外すときに使う tag_key が返る。
+# Adds a tag to the object. A tag_key used to remove it is returned.
 addtag_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -37,7 +37,7 @@ addtag_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Key := Prop.AddTag(door_tag{})
         if (Prop.ContainsTag[door_tag]):
-            Print("door_tag が付いた")
+            Print("door_tag added")
         if (Prop.RemoveTag[Key]):
-            Print("door_tag を外した")
+            Print("door_tag removed")
 ```

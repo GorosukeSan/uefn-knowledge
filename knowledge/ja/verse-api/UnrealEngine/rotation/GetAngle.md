@@ -23,8 +23,8 @@
 
 ## 注意点
 - 角度は 0〜π に正規化されない。Z 軸 -60 度は軸が反対向きの 60 度、Z 軸 300 度は 300 度を返す。
-- 「どれだけ回っているか」を比べるときは、π を超えたら `2π - 角度` に直す。2 つの回転の差なら `AngularDistance`（[../SpatialMath/AngularDistance.md](../SpatialMath/AngularDistance.md)）。
-- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/GetAngleRadians.md](../../Verse/rotation/GetAngleRadians.md) / [GetAngleDegrees](../../Verse/rotation/GetAngleDegrees.md)。
+- 「どれだけ回っているか」を比べるときは、π を超えたら `2π - 角度` に直す。2 つの回転の差なら `AngularDistance`（[../SpatialMath/AngularDistance.md](../SpatialMath/README.md)）。
+- `/Verse.org/SpatialMath` 版: [../../Verse/rotation/GetAngleRadians.md](../../Verse/rotation/README.md) / [GetAngleDegrees](../../Verse/rotation/README.md)。
 
 ## 例
 ```verse

@@ -29,7 +29,7 @@ subscribe_example := class<final_super>(component):
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
-        # 物理更新の前に毎フレーム呼ばれる
+        # Called every frame before the physics update
         set Cancelable = option{TickEvents.PrePhysics.Subscribe(OnPrePhysics)}
 
     OnEndSimulation<override>():void =

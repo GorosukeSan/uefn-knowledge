@@ -24,7 +24,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# アニメーションの状態を読み、再生中でなければ再生する。
+# Reads the animation state and plays the animation if it is not already playing.
 getstate_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -35,5 +35,5 @@ getstate_example := class(creative_device):
             if (State = animation_controller_state.Stopped):
                 Controller.Play()
             else if (State = animation_controller_state.AnimationNotSet):
-                Print("アニメーションが設定されていない")
+                Print("No animation is set")
 ```

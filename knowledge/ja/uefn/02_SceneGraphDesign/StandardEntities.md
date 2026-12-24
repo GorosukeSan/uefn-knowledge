@@ -150,5 +150,5 @@ NPCのひな形は`@experimental`なので、これを使った島はv44.10の�
 - [PlayerEntity](PlayerEntity.md)
 - [CallOrder](CallOrder.md)
 - [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)
-- [guard_template](../../verse-api/Fortnite/guard_template/README.md)
-- [AddItem](../../verse-api/UnrealEngine/inventory_component/AddItem.md)
+- [guard_template](../../verse-api/Fortnite/README.md)
+- [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

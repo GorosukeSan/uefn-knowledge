@@ -33,6 +33,6 @@ increment_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押すたびに値を 1 増やす。
+        # Increases the value by 1 on each press.
         Device.Increment(Agent)
 ```

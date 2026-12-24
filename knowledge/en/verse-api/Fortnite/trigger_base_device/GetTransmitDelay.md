@@ -27,5 +27,5 @@ gettransmitdelay_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("通知までの待ち {Device.GetTransmitDelay()} 秒")
+        Print("Delay before notifying: {Device.GetTransmitDelay()} seconds")
 ```

@@ -37,7 +37,7 @@ round_subscriber<public> := interface(round_handler, cancelable_holder):
         Ended := Manager.SubscribeRoundEnded(Target.OnRoundEnded)
         Target.AddCancelables(array{Started, Ended})
 
-# Caller: subscribe in OnBeginSimulation and cancel everything in OnEndSimulation
+# Caller: subscribe in OnSimulate and cancel everything in OnEndSimulation
 round_feature_component<public> := class<final_super>(component, round_subscriber):
     var Cancelables:[]cancelable = array{}
 
@@ -49,8 +49,7 @@ round_feature_component<public> := class<final_super>(component, round_subscribe
             X.Cancel()
         set Cancelables = array{}
 
-    OnBeginSimulation<override>():void =
-        (super:)OnBeginSimulation()
+    OnSimulate<override>()<suspends>:void =
         Entity.BindRounds(Self)
 
     OnEndSimulation<override>():void =
@@ -60,7 +59,7 @@ round_feature_component<public> := class<final_super>(component, round_subscribe
     OnRoundStarted<override>()<suspends>:void =
         Sleep(1.0)
 ```
-(type-checked, v44.00)
+(type-checked, v44.10)
 - `round_handler` is the interface in step 5 below (`OnRoundStarted<suspends>` / `OnRoundEnded`). The signatures in the v43 digest are `SubscribeRoundStarted(Callback:type{_()<suspends>:void}):cancelable` and `SubscribeRoundEnded(Callback:type{_():void}):cancelable`.
 - If you subscribe with `SubscribeRoundStarted` during a round, the callback is called immediately, and it is cancelled when the round ends. A component created mid-game need not check whether the round has started.
 - According to the official documentation, Scene Graph components run `OnBeginSimulation` / `OnSimulate` even in the edit session before the game starts. Put in-game-only work (such as showing UI) on the `OnRoundStarted` side.
@@ -122,7 +121,7 @@ match_feature_component<public> := class<final_super>(component, match_handler):
     OnPlay<override>(P:player):void = {}
     OnLeave<override>(P:player):void = {}
 ```
-(type-checked, v44.00)
+(type-checked, v44.10)
 
 ### 5. Give an interface an event with an initial value and a default implementation (mixin)
 ```verse
@@ -135,7 +134,7 @@ round_handler<public> := interface:
 The implementing side only needs to write `race: AwaitStart() / RoundEndedEvent.Await()` to stop waiting when the round ends.
 
 ### 6. Standard initialization steps (for Managers)
-1. Bind the round subscriptions in `OnBeginSimulation`.
+1. Bind the round subscriptions in `OnSimulate`.
 2. Start the main work in `OnRoundStarted<suspends>` (create round-lifetime subscriptions here).
 3. If needed, the join/leave subscriptions (step 4).
 

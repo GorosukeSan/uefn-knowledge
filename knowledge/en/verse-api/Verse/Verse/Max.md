@@ -36,6 +36,6 @@ Max<public>(X:float, Y:float)<computes><predicts>:float := (X > Y) or (X = NaN) 
 
 ## Example
 ```verse
-# 0 以上に切り上げる（NaN はそのまま NaN）
+# Raise to 0 or more (NaN stays NaN)
 NonNegative(X:float)<computes>:float = Max(X, 0.0)
 ```

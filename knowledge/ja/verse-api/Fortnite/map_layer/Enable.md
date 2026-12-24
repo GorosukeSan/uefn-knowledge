@@ -1,6 +1,6 @@
 # map_layer.Enable
 
-> 要約: Allows this layer to apply.
+> 要約: このレイヤーを適用できるようにする。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

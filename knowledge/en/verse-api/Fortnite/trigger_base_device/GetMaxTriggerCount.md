@@ -28,5 +28,5 @@ getmaxtriggercount_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("最大回数 {Device.GetMaxTriggerCount()}（0 は無制限）")
+        Print("Max trigger count {Device.GetMaxTriggerCount()} (0 means unlimited)")
 ```

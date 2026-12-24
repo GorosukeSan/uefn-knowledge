@@ -26,9 +26,9 @@ using { /Verse.org/Colors }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 gettext_example := class(creative_device):
-    Label<localizes>:message = "決定"
+    Label<localizes>:message = "OK"
 
     OnBegin<override>()<suspends>:void =
         Button := button_loud{DefaultText := Label}
-        Print("ボタンの文字: {Button.GetText()}")
+        Print("Button text: {Button.GetText()}")
 ```

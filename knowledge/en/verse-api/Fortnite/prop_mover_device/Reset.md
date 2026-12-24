@@ -27,6 +27,6 @@ reset_example := class(creative_device):
     Device:prop_mover_device = prop_mover_device{}
 
     OnBegin<override>()<suspends>:void =
-        # プロップを元の位置に戻す。
+        # Returns the prop to its original position.
         Device.Reset()
 ```

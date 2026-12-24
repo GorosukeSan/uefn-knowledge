@@ -168,51 +168,51 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Invincible` | `var Invincible<public>:logic = external {}` | Whether the guard can receive damage. |
-| `InitialHealth` | `var InitialHealth<public>:float = external {}` | Determines the starting health of the guard. This value is clamped between 1 and 10000. |
-| `MaxHealth` | `var MaxHealth<public>:float = external {}` | The health value of the guard. This value is clamped between 1 and 10000. |
-| `InitialShield` | `var InitialShield<public>:float = external {}` | Determines the starting shield of the guard. This value is clamped between 1 and 10000. |
-| `MaxShield` | `var MaxShield<public>:float = external {}` | Determines the maximum shield value of the guard. This value is clamped between 1 and 10000. |
-| `PatrolRange` | `var PatrolRange<public>:float = external {}` | Distance in centimeters from its spawn position from which the guard will peacefully roam. This value is clamped between 200.0 and 25000.0. |
-| `VisibilityRange` | `var VisibilityRange<public>:float = external {}` | Determines the range, in centimeters, from which the guard will respond. This value is clamped between 0.0 and 25000.0. |
-| `Accuracy` | `var Accuracy<public>:guard_spawner_accuracy = external {}` | Determines how the guard uses its `VisibilityRange` as defined by `guard_spawner_visibility_range_restriction`. |
-| `ShowHealthBar` | `var ShowHealthBar<public>:logic = external {}` | If true, displays the guard's health to players. |
-| `DisplayAlertness` | `var DisplayAlertness<public>:logic = external {}` | Determines if the guard displays its alertness level over its head. |
-| `VisibilityRangeRestriction` | `var VisibilityRangeRestriction<public>:guard_spawner_visibility_range_restriction = external {}` | Determines how the guard uses its `VisibilityRange` as defined by `guard_spawner_visibility_range_restriction`. |
-| `CanBeHired` | `var CanBeHired<public>:logic = external {}` | If true, agents can hire the guard. |
-| `RestoreHealthAndShieldOnHire` | `var RestoreHealthAndShieldOnHire<public>:logic = external {}` | Determines if the guard is healed when it is hired. |
-| `DespawnOnDismissal` | `var DespawnOnDismissal<public>:logic = external {}` | Determines if the guard despawns when it is dismissed. |
-| `ObeyCommands` | `var ObeyCommands<public>:logic = external {}` | Determines if the guard obeys ping commands from its hired player. |
-| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | Signaled when a guard is spawned. Sends the `agent` guard who was spawned. |
-| `AlertedEvent` | `AlertedEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard has identified an opponent. `Source` is the guard who is aware. `Target` is the agent who alerted the guard. |
-| `TargetLostEvent` | `TargetLostEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard has lost track of a target. `Source` is the guard that lost track of a target. `Target` is the `agent` no longer targeted by the guard. |
-| `SuspiciousEvent` | `SuspiciousEvent<public>:listenable(agent) = external {}` | Signaled when a guard becomes suspicious. Sends the `agent` guard who is suspicious. |
-| `UnawareEvent` | `UnawareEvent<public>:listenable(agent) = external {}` | Signaled when a guard becomes unaware. Sends the `agent` guard who is unaware. |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when guard is damaged. `Source` is the `agent` that damaged the guard. If the guard was damaged by a non-agent then `false` is returned. `Target` is th |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard is eliminated. `Source` is the `agent` that eliminated the guard. If the guard was eliminated by a non-agent then `Source` is 'false'. `Ta |
-| `EliminatingEvent` | `EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard eliminates an agent. `Source` is the guard that eliminated the agent. `Target` is the agent that was eliminated. |
-| `HiredEvent` | `HiredEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard is hired by a player. `Source` is the `agent` who hired the guard. `Target` is the guard that was hired. |
-| `DismissedEvent` | `DismissedEvent<public>:listenable(device_ai_interaction_result) = external {}` | Signaled when a guard is dismissed by a player. `Source` is the `agent` who dismissed the guard. `Target` is the guard that was dismissed. |
+| `Invincible` | `var Invincible<public>:logic = external {}` | ガードがダメージを受けられるかどうか。 |
+| `InitialHealth` | `var InitialHealth<public>:float = external {}` | ガードの開始時の体力を決める。値は1〜10000の範囲に制限される。 |
+| `MaxHealth` | `var MaxHealth<public>:float = external {}` | ガードの体力の値。値は1〜10000の範囲に制限される。 |
+| `InitialShield` | `var InitialShield<public>:float = external {}` | ガードの開始時のシールドを決める。値は1〜10000の範囲に制限される。 |
+| `MaxShield` | `var MaxShield<public>:float = external {}` | ガードのシールドの最大値を決める。値は1〜10000の範囲に制限される。 |
+| `PatrolRange` | `var PatrolRange<public>:float = external {}` | 出現位置からの距離（センチメートル）。ガードはこの範囲で、戦闘していないときに歩き回る。値は200.0〜25000.0の範囲に制限される。 |
+| `VisibilityRange` | `var VisibilityRange<public>:float = external {}` | ガードが反応する距離（センチメートル）を決める。値は0.0〜25000.0の範囲に制限される。 |
+| `Accuracy` | `var Accuracy<public>:guard_spawner_accuracy = external {}` | `guard_spawner_visibility_range_restriction`で定義される`VisibilityRange`を、ガードがどう使うかを決める。 |
+| `ShowHealthBar` | `var ShowHealthBar<public>:logic = external {}` | trueの場合、ガードの体力をプレイヤーに表示する。 |
+| `DisplayAlertness` | `var DisplayAlertness<public>:logic = external {}` | ガードが頭上に警戒レベルを表示するかどうかを決める。 |
+| `VisibilityRangeRestriction` | `var VisibilityRangeRestriction<public>:guard_spawner_visibility_range_restriction = external {}` | `guard_spawner_visibility_range_restriction`で定義される`VisibilityRange`を、ガードがどう使うかを決める。 |
+| `CanBeHired` | `var CanBeHired<public>:logic = external {}` | trueの場合、agentはガードを雇える。 |
+| `RestoreHealthAndShieldOnHire` | `var RestoreHealthAndShieldOnHire<public>:logic = external {}` | 雇われたときにガードを回復するかどうかを決める。 |
+| `DespawnOnDismissal` | `var DespawnOnDismissal<public>:logic = external {}` | 解雇されたときにガードが消える（despawnする）かどうかを決める。 |
+| `ObeyCommands` | `var ObeyCommands<public>:logic = external {}` | 雇ったプレイヤーのピンによる指示にガードが従うかどうかを決める。 |
+| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | ガードが出現したときに通知する。出現した`agent`であるガードを送る。 |
+| `AlertedEvent` | `AlertedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが敵を認識したときに通知する。`Source`は気づいたガード。`Target`はガードを警戒させたagent。 |
+| `TargetLostEvent` | `TargetLostEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが対象を見失ったときに通知する。`Source`は対象を見失ったガード。`Target`はガードが狙わなくなった`agent`。 |
+| `SuspiciousEvent` | `SuspiciousEvent<public>:listenable(agent) = external {}` | ガードが不審に思い始めたときに通知する。不審に思っている`agent`であるガードを送る。 |
+| `UnawareEvent` | `UnawareEvent<public>:listenable(agent) = external {}` | ガードが気づいていない状態になったときに通知する。気づいていない`agent`であるガードを送る。 |
+| `DamagedEvent` | `DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがダメージを受けたときに通知する。`Source`はガードにダメージを与えた`agent`。agent以外によるダメージの場合は`false`が返る。`Target`はダメージを受けたガード。 |
+| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが撃破されたときに通知する。`Source`はガードを撃破した`agent`。agent以外に撃破された場合、`Source`は'false'になる。`Target`は撃破されたガード。 |
+| `EliminatingEvent` | `EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがagentを撃破したときに通知する。`Source`はagentを撃破したガード。`Target`は撃破されたagent。 |
+| `HiredEvent` | `HiredEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがプレイヤーに雇われたときに通知する。`Source`はガードを雇った`agent`。`Target`は雇われたガード。 |
+| `DismissedEvent` | `DismissedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがプレイヤーに解雇されたときに通知する。`Source`はガードを解雇した`agent`。`Target`は解雇されたガード。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. Guards will start to spawn. |
-| [Disable](Disable.md) | Disables this device. Guards will despawn if *Despawn Guards When Disabled* is set. |
-| [Reset](Reset.md) | Resets the spawn count allowing spawning of a new batch of guards. |
-| [Spawn](Spawn.md) | Tries to spawn a guard. |
-| [Despawn](Despawn.md) | Despawns guards. |
-| [Hire](Hire.md) | Hires guards to `Instigator`'s team. |
-| [DismissAllHiredGuards](DismissAllHiredGuards.md) | Dismisses all hired guards. |
-| [DismissAgentHiredGuards](DismissAgentHiredGuards.md) | Dismisses all hired guards that were recruited by `Instigator`. |
-| [ForceAttackTarget](ForceAttackTarget.md) | Forces guards to attack `Target`, bypassing perception checks. 'ForgetTime' ranges from 0.0 to 600.0 (in seconds, defaul |
-| [SetGuardsHireable](SetGuardsHireable.md) | Allows guards to be hired. |
-| [SetGuardsNotHireable](SetGuardsNotHireable.md) | Prevents guards from being hired. |
-| [GetSpawnLimit](GetSpawnLimit.md) | Returns the spawn limit of the device. |
-| [GetAgents](GetAgents.md) | Get all agents created by this device. |
-| [SetName](SetName.md) | Sets the name of the guard in the hire the guard conversation and elimination feed. |
-| [GetName](GetName.md) | Gets the name of the guard in the hire the guard conversation and elimination feed. |
-| [SpawnAt](SpawnAt.md) | Spawn a guard at the given position. When Rotation is not provided, it will default to the Device`s rotation. Returns th |
+| [Enable](Enable.md) | デバイスを有効にする。 |
+| [Disable](Disable.md) | デバイスを無効にする。 |
+| [Reset](Reset.md) | デバイスを初期状態に戻す（出した数の数えなど）。 |
+| [Spawn](Spawn.md) | ガードを出す（agent を渡すとその agent が出したことになる）。 |
+| [Despawn](Despawn.md) | 出ているガードを消す（agent を渡すとその agent が消したことになる）。 |
+| [Hire](Hire.md) | 出ているガードを agent に雇わせる（HiredEvent）。 |
+| [DismissAllHiredGuards](DismissAllHiredGuards.md) | 雇われているガードをすべて解雇する。 |
+| [DismissAgentHiredGuards](DismissAgentHiredGuards.md) | agent が雇ったガードを解雇する（DismissedEvent）。 |
+| [ForceAttackTarget](ForceAttackTarget.md) | 気づいたかどうかに関係なく、ガードに標的を襲わせる。 |
+| [SetGuardsHireable](SetGuardsHireable.md) | ガードを雇えるようにする。 |
+| [SetGuardsNotHireable](SetGuardsNotHireable.md) | ガードを雇えないようにする。 |
+| [GetSpawnLimit](GetSpawnLimit.md) | デバイスの設定にある出現数の上限値を返す。Spawn を重ねてもこの値で止まらない。 |
+| [GetAgents](GetAgents.md) | このデバイスが出したガードの一覧を返す。 |
+| [SetName](SetName.md) | ガードの名前を設定する。 |
+| [GetName](GetName.md) | ガードの名前を返す。 |
+| [SpawnAt](SpawnAt.md) | 位置（と向き）を指定してガードを出し、その agent を返す。 |
 
 ## 実機での挙動
 - v44.00: `置いたままの数・上限・名前・設定値` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`

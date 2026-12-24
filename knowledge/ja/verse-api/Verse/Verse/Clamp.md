@@ -1,6 +1,6 @@
 # Verse.Clamp
 
-> 要約: Constrains the value of `Val` between `A` and `B`. Robustly handles different argument orderings. Returns the median of `Val`, `A`, and `B`, such that comparisons with `NaN` operate as if `NaN > +Inf`.
+> 要約: `Val` の値を `A` と `B` の間に収める。引数の順序が違っても正しく処理する。`Val`、`A`、`B` の中央値を返し、`NaN` との比較は `NaN > +Inf` であるかのように扱う。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

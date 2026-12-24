@@ -25,7 +25,7 @@ using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# instigator が agent を指していれば、その agent を返す。
+# Returns the agent if the instigator refers to one.
 getinstigatoragent_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -36,7 +36,7 @@ getinstigatoragent_example := class(creative_device):
     OnPressed(Agent:agent):void =
         Instigator := Agent.GetInstigator()
         if (Source := Instigator.GetInstigatorAgent[]):
-            Print("agent が取れた")
+            Print("Got the agent")
         else:
-            Print("agent ではない")
+            Print("Not an agent")
 ```

@@ -1,6 +1,6 @@
 # navigation_path_segment
 
-> 要約: One segment of a path, from `Start` to `End`.
+> 要約: 経路の 1 区間。`Start` から `End` まで。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言
@@ -26,8 +26,8 @@ navigation_path_segment<public> := class<unique><castable><epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Start` | `Start<public>:navigation_point` | Where this segment starts. |
-| `End` | `End<public>:navigation_point` | Where this segment ends. |
+| `Start` | `Start<public>:navigation_point` | この segment の始点。 |
+| `End` | `End<public>:navigation_point` | この segment の終点。 |
 
 ## 仕様
 - UEFN 実機の記録: 出発と行き先が同じ点のとき、`segs=1` で、始点と終点は同じ座標（`L=-3.28, U=102.85, F=-245.80`）。

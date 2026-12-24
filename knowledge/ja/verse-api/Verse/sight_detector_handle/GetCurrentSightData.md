@@ -1,7 +1,35 @@
 # sight_detector_handle.GetCurrentSightData
 
-> 要約: detector がいま見ている emitter の sight_data を返す（handle はイベントの Detector / Emitter から得る）。見えていなければ失敗。
+> 要約: 見えている最中のemitterの、いまの`sight_data`を返す。検出が続いていなければ失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+見つけた相手を目で追い続けるときに使います。`Position`が見えた場所、`DetectorPosition`が見ている側の場所です。見つけた瞬間と見失った瞬間だけで足りるなら、イベントの`DetectionState`を見れば十分です。
+
+## 使い方
+イベントの`Detector`から呼び、引数には同じイベントの`Emitter`を渡します。どちらもhandleのままで大丈夫です。
+
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/Simulation }
+
+# 見えている間、見えやすさを 0.5 秒ごとに表示する
+WatchClarity(Event:sight_detection_event)<suspends>:void =
+    loop:
+        if (Data := Event.Detector.GetCurrentSightData[Event.Emitter]):
+            Print("clarity: {Data.Clarity}")
+        else:
+            break
+        Sleep(0.5)
+```
+（型チェック済み・v44.10）
+
+検出が終わると失敗するので、そのままループの出口になります。
+
+## 動きと注意点
+v44.00で動かしたときは、500 cm前方の箱に対して成功し、`Clarity`は1.0でした。emitterの`PassiveEmissionEnabled`をfalseにすると失敗します。相手を一時的に見えなくすると、見失ったときと同じ扱いになるわけです。
+
+v43.12までは、同じ名前の関数がdetectorのcomponentにありました。そちらはv44.00で無くなっています。
 
 ## 宣言
 ```verse
@@ -10,25 +38,7 @@
 GetCurrentSightData<public>(Emitter:component_handle(sight_emitter_component))<transacts><decides>:sight_data = external {}
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 実機での挙動
-- v44.00: `前方 500 の箱 / PassiveEmissionEnabled を false にした後` → `inCone=clarity=1.000000 pos=(L=-1200.000000,U=2000.000000,F=500.000000) passiveOff=fail`
-
-## 仕様
-- 実機: 前方 500 の箱で成功（`clarity=1.000000 pos=(L=-1200,U=2000,F=500)`）、`PassiveEmissionEnabled` を false にした後で失敗（`passiveOff=fail`）。
-
-## 例
-```verse
-using { /Verse.org/Perception }
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-OnSeen(Event:sight_detection_event):void =
-    if (Data := Event.Detector.GetCurrentSightData[Event.Emitter]):
-        Print("clarity: {Data.Clarity}")
-    else:
-        Print("もう見えていない")
-```
+## 関連
+- [sight_detection_event](../sight_detection_event/README.md)
+- [sight_data](../sight_data/README.md)
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

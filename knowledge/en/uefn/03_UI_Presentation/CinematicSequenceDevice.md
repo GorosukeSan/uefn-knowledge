@@ -20,6 +20,18 @@
 - To resync, `Stop` once and replay, or "record the position → `GoToEndAndStop` → `Play` → `SetPlaybackFrame`".
 - For a player who joined after the start, assign one device from the per-player pool (3 below) and align it to the elapsed seconds.
 - Prepare a with-sound and a without-sound sequence and switch while carrying over the position with `GetPlaybackTime`; this works as a mute switch.
+- After playing a device with no sequence assigned, `GetPlaybackTime` returns `NaN` and stays `NaN` even after stopping; `GetSequenceLength` is 0 (v44.10). With a sequence assigned, it returned ordinary numbers while playing, paused and stopped. Check the value before passing it to another device.
+
+```verse
+# Switch from Current to Next, carrying over the position (both set to Everyone)
+SwitchSequence(Current:cinematic_sequence_device, Next:cinematic_sequence_device):void =
+    Position := Current.GetPlaybackTime()
+    Current.Stop()
+    Next.Play()
+    # If it is NaN, do not pass it on; Next plays from the start
+    if (Position.IsFinite[]):
+        Next.SetPlaybackTime(Position)
+```
 
 ### 3. Per-player playback with a device pool
 - Line up as many devices (Affect = Instigator) referencing the same sequence as there are players, lend them out from a pool of free indices with `Play(Player)` / `Stop(Player)`, and return them on leave. Returning in `defer` avoids missing one.

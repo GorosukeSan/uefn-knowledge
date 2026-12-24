@@ -47,7 +47,7 @@ trigger_base_device<public> := class<abstract><epic_internal>(creative_device_ba
 | --- | --- |
 | [Enable](Enable.md) | Enables this device. |
 | [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the number of times this device has been activated. This will set `GetTriggerCountRemaining` back to `0` |
+| [Reset](Reset.md) | Starts counting the activations again. The remaining count returns to the limit set with `SetMaxTriggerCount` (v44.00). |
 | [SetMaxTriggerCount](SetMaxTriggerCount.md) | Sets the maximum amount of times this device can trigger. * `0` can be used to indicate no limit on trigger count. * `Ma |
 | [GetMaxTriggerCount](GetMaxTriggerCount.md) | Gets the maximum amount of times this device can trigger. * `0` indicates no limit on trigger count. |
 | [GetTriggerCountRemaining](GetTriggerCountRemaining.md) | Returns the number of times that this device can still be triggered before hitting `GetMaxTriggerCount`. Returns `0` if |
@@ -57,4 +57,5 @@ trigger_base_device<public> := class<abstract><epic_internal>(creative_device_ba
 | [GetTransmitDelay](GetTransmitDelay.md) | Gets the time (in seconds) which must pass after triggering, before this device informs other external devices that it h |
 
 ## Notes
+- The digest comment on `Reset` says it sets `GetTriggerCountRemaining` back to `0`. In v44.00, after a limit of 2 was used up, the remaining count became 2, not `0`, and the device could fire again.
 - Because of `<epic_internal>`, it cannot be inherited or used directly from user code.

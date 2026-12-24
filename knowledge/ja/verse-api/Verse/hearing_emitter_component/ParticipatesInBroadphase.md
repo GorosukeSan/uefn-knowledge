@@ -1,19 +1,21 @@
 # hearing_emitter_component.ParticipatesInBroadphase
 
-> 要約: 広い範囲の当たり検出（broadphase）に参加するかを返す（派生から呼ぶ）。
-> 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+> 要約: emitterを、重なりの検索の対象に入れるかどうかを返す、v43.12までの関数。
+> 対象: UEFN v43.12 ／ モジュール: `/Verse.org/Perception`
 
-## 宣言
+v44.00のdigestから無くなりました。代わりの関数はありません。
+
+## 使っていた場合の直し方
+派生クラスの中からだけ呼べる関数で、v43.12では`true`を返しました。
+
+falseを返すように上書きして、鳴り続ける音を見つからなくしていた場合は、`PassiveEmissionEnabled`をfalseにする方法へ替えてください。1回だけの音の`Emit`は、falseのままでも届きます。
+
+上書きが残っていると、親の関数が見つからないというエラーになります。その行は消して大丈夫です。
+
+## 宣言（v43.12まで）
 ```verse
 ParticipatesInBroadphase<protected>()<transacts>:logic = external {}
 ```
 
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- `<protected>`: 派生クラスの中からだけ呼べる
-
-## 実機での挙動
-- v43.12: `派生クラスから ParticipatesInBroadphase()` → `broadphase=true`
-
-## 仕様
-- 実機（v43.12）: 派生クラスから `ParticipatesInBroadphase()` を呼ぶと `broadphase=true`。
+## 関連
+- [hearing_emitter_component](README.md)

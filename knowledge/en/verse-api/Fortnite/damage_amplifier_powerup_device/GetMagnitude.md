@@ -23,12 +23,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# パワーアップの現在の *Magnitude* を返す。
+# Returns the current *Magnitude* of the powerup.
 getmagnitude_example := class(creative_device):
     @editable
     Target:damage_amplifier_powerup_device = damage_amplifier_powerup_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetMagnitude()
-        Print("GetMagnitude の値: {Value}")
+        Print("GetMagnitude value: {Value}")
 ```

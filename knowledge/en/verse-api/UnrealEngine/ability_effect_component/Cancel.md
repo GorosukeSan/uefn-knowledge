@@ -24,7 +24,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Stop(Effect:ability_effect_component)<transacts>:void =
-    # CanCancel が許可しなければ失敗する
+    # Fails unless CanCancel allows it
     if (Effect.Cancel[ability_ended{}]):
         Print("cancelled")
     else:

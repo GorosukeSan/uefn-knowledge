@@ -26,6 +26,6 @@ using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
 SetLabel(Item:button, Label:widget):void =
-    # ボタンの中身を差し替える
+    # Replace the contents of the button
     Item.SetWidget(button_slot{Widget := Label})
 ```

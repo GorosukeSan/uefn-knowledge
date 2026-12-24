@@ -27,7 +27,7 @@ no_quit_error := class(quest_error){}
 canabandon_example := class(quest):
     Veto:no_quit_error = no_quit_error{}
 
-    # 放棄を拒否する
+    # Refuse abandoning
     CanAbandon<override>(Participant:quest_participant, Info:quest_participant_info)<reads>:result(void, []quest_error) =
         MakeError(array{Veto})
 ```

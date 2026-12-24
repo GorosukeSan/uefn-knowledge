@@ -32,7 +32,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 getentertransition_example := class(perspective_camera_component):
-    # 切り替わるときの遷移を滑らかな 1 秒のブレンドにする
+    # Make the transition on switching a smooth 1-second blend
     GetEnterTransition<override>(SourceCamera:camera_component)<transacts><decides>:camera_transition =
         camera_transition{Blend := camera_mode_blend_smoothstep{}, Duration := 1.0}
 ```

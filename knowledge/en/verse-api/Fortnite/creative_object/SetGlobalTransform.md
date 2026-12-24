@@ -22,7 +22,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 小道具のグローバルのトランスフォームを 100cm 持ち上げる。
+# Lifts the prop's global transform by 100cm.
 setglobaltransform_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}

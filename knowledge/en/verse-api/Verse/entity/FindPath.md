@@ -1,7 +1,39 @@
 # entity.FindPath
 
-> Summary: Finds a path for `Instigator` from `StartPosition` to `DestinationPosition`, both world positions in centimeters. Returns the path, or why no path was found.
+> Summary: Finds a walkable path between two points around obstacles. Use it to route an entity you move yourself, as opposed to an NPC. It only returns the path; it does not move the entity.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+using { /Verse.org/Navigation }
+
+# Goes on a moving entity. Checks in advance whether it can walk to Goal
+path_planner_component<public> := class<final_super>(component):
+    # Returns the points to pass through, only if the path reaches Goal
+    PlanRoute<public>(Goal:vector3)<transacts><decides>:[]vector3 =
+        Start := Entity.GetGlobalTransform().Translation
+        Result := Entity.FindPath(Start, Goal)
+        Path := Result.GetSuccess[]
+        Path.CanReachDestination?
+        for (Segment : Path.Segments):
+            Segment.End.Position
+```
+
+Read the path with `GetSuccess[]` and the reason for failure with `GetError[]`. `Segments` are line segments in order from the start, so following each `End.Position` leads toward the destination.
+
+`CanReachDestination?` is part of the condition because a path that only leads part of the way can be returned when the destination is out of reach.
+
+## Behavior and notes
+Nothing can be found in a level without a navmesh. In v44.00, even a point 400 cm in front of the player's feet gave `navigation_path_start_non_navigable_error`. If you get this error while there is a floor, suspect the navmesh first.
+
+The name of the error does not prove that the start point is the problem. In that same level, a destination 50 m up in the air and an `Instigator` that was not a character gave the same error.
+
+A path describes the moment it was found. It does not change when a wall appears later, so check `IsStale[]` and search again.
+
+It is marked `@experimental`, so it cannot be used in a published island. [NavigationFindPath](../../../uefn/02_SceneGraphDesign/NavigationFindPath.md) shows how to move along a path.
 
 ## Declaration
 ```verse
@@ -10,43 +42,4 @@
 @export_metadata {Category := "NavigationRequirements"; Key := "Default"; Value := ""}
 # Finds a path for `Instigator` from `StartPosition` to `DestinationPosition`, both world positions in centimeters. Returns the path, or why no path was found.
 (Instigator:entity).FindPath<public>(StartPosition:(/Verse.org/SpatialMath:)vector3, DestinationPosition:(/Verse.org/SpatialMath:)vector3)<transacts>:result(navigation_path, navigation_path_error) = external {}
-```
-
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-- Extension function: call `X.FindPath(...)` on a value of `entity`
-
-## Behavior in the editor
-- v44.00: `With the player's entity as Instigator, 400 cm forward from the feet` → `error=start_non_navigable`
-- v44.00: `An entity whose Instigator is not a character (just created)` → `error=start_non_navigable`
-- v44.00: `Destination is in the air 50 m up / departure is in the air 50 m up` → `air_dest:error=start_non_navigable air_start:error=start_non_navigable`
-- v44.00: `Start and destination the same point / 1km away (off the floor)` → `same:ok segs=1 reach=true stale=f [(L=-3.283064,U=102.849461,F=-245.795120)->(L=-3.283064,U=102.849461,F=-245.795120)] far:error=start_non_navigable`
-
-## Specification
-- If the start and destination are the same point, there is 1 segment (UEFN editor record: `same:ok segs=1 reach=true stale=f`).
-- In a level without a navmesh, it is `start_non_navigable` even with the player entity as Instigator. Passing a just-created entity also gives `start_non_navigable`, not `invalid_instigator`.
-- A point in the air (50m up) gives `start_non_navigable` as either start or destination. The same for 1km away (off the floor). `destination_non_navigable` on the destination side has not appeared in the editor.
-
-## Notes
-- In a level with no navmesh, even with the player's entity as the Instigator it became `start_non_navigable`. It succeeded only when the start and destination were the same point (segments=1). Even with a non-character entity as the Instigator, `start_non_navigable` was returned instead of `invalid_instigator` (v44.00).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Chat }
-using { /Verse.org/AgentGroup }
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/Simulation }
-
-# 経路の終点位置の並びを返す（失敗したら空）
-EndPoints(Mover:entity, From:vector3, To:vector3):[]vector3 =
-    Result := Mover.FindPath(From, To)
-    if (Path := Result.GetSuccess[]):
-        for (S : Path.Segments):
-            S.End.Position
-    else:
-        array{}
 ```

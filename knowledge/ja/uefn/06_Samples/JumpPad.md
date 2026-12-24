@@ -107,7 +107,7 @@ jump_pad_setting := class<concrete>:
 デバイスが持てる強さは1つだけです。`Launch`は`<suspends>`ではないので、この2行の間に待ちは入れられず、Verse側で別の台の処理が割り込んで強さを書き換えることはありません（[suspends](../../verse-language/suspends.md)）。ここに`Sleep`を足して遅れて飛ばす形にするなら、待った後で`Impulse`を入れるようにします。先に入れてから待つと、その間に踏まれた別の台の値で飛びます。
 
 ### SetLinearVelocityではなくデバイスを使う
-Verseから`fort_character`の速度を直接変える関数もありますが、島の物理が無効だと何も起きません。v44.00のセッションでは、地上・空中のどちらでも動きませんでした（[SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)）。このサンプルがデバイスを経由しているのはそのためです。
+Verseから`fort_character`の速度を直接変える関数もありますが、島の物理が無効だと何も起きません（[SetLinearVelocity](../../verse-api/Fortnite/fort_character/SetLinearVelocity.md)）。このサンプルがデバイスを経由しているのはそのためです。
 
 ## 置き方
 

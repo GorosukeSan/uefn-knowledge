@@ -1,6 +1,6 @@
 # map_rotation_mode
 
-> 要約: Whether the minimap rotates with the player.
+> 要約: ミニマップがプレイヤーに合わせて回転するかどうか。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

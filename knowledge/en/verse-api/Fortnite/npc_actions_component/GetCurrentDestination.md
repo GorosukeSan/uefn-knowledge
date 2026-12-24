@@ -26,7 +26,7 @@ getcurrentdestination_example := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
         if (Actions := Entity.GetComponent[npc_actions_component]):
             if (Destination := Actions.GetCurrentDestination[]):
-                Print("目的地 X={Destination.Forward}")
+                Print("Destination X={Destination.Forward}")
             else:
-                Print("移動中ではない")
+                Print("Not moving")
 ```

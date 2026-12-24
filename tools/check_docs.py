@@ -89,7 +89,7 @@ def check() -> tuple[list[str], list[str]]:
                     errors.append(f"{where}: missing summary line")
                 if not re.search(spec["applies"], text, re.M):
                     errors.append(f"{where}: missing or malformed 'applies to' line")
-                if API_SECTION[lang] not in text and p.name != "README.md":  # module READMEs list members only
+                if API_SECTION[lang] not in text and p.name not in ("README.md", "Changes.md"):  # module READMEs list members only; Changes.md is the version history
                     errors.append(f"{where}: missing section '{API_SECTION[lang]}'")
             elif topic:
                 spec = {**HEAD[lang], **AREA_HEAD.get(rel.split("/")[0], HEAD)[lang]}

@@ -15,7 +15,7 @@
 
 ## Specification
 - Implementation: `InitialRotation.Quaternion * FQuat(UpVector, YawRightRadians)` (around local +Z).
-- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
+- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
 - in-editor record (X → (0, 1, 0) at Yaw 90).
 

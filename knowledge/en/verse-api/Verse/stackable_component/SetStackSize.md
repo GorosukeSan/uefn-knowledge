@@ -25,7 +25,7 @@ SetStackSize<final><native><public>(NewStackSize:int)<transacts>:void
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 上限を超えない範囲で足す（超える分は無視される）
+# Add within the limit (the excess is ignored)
 Add(S:stackable_component, N:int)<transacts>:void =
     S.SetStackSize(S.StackSize + N)
 ```

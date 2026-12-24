@@ -32,5 +32,5 @@ spawn_example := class(creative_device):
         Device.Spawn()
 
     OnSpawned(Animal:agent):void =
-        Print("野生動物が出た")
+        Print("Wildlife spawned")
 ```

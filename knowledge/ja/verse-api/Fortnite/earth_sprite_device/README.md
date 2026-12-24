@@ -46,18 +46,18 @@ earth_sprite_device<public> := class<concrete><final>(creative_device_base, enab
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `WeaponConsumedEvent` | `WeaponConsumedEvent<public>:listenable(agent) = external {}` | Triggers when a player gives the Earth Sprite a weapon. Sends the triggering `agent`. |
-| `GrantTimerCompletedEvent` | `GrantTimerCompletedEvent<public>:listenable(?agent) = external {}` | Triggers when the grant timer has completed. Sends the triggering `agent`. |
+| `WeaponConsumedEvent` | `WeaponConsumedEvent<public>:listenable(agent) = external {}` | プレイヤーが Earth Sprite に武器を渡したときに発火する。引き起こした `agent` を渡す。 |
+| `GrantTimerCompletedEvent` | `GrantTimerCompletedEvent<public>:listenable(?agent) = external {}` | 付与タイマーが完了したときに発火する。引き起こした `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, and resets all trade counts the Sprite is tracking. |
-| [Disable](Disable.md) | Disable the device. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [EnableItemGranting](EnableItemGranting.md) | Enable the device's ability to grant items. |
-| [DisableItemGranting](DisableItemGranting.md) | Disable the device's ability to grant items. Can still interact and consume weapons. |
-| [Hide](Hide.md) | Makes the Earth Sprite invisible. |
-| [Show](Show.md) | Makes the Earth Sprite visible. |
-| [EnableTradingForPlayer](EnableTradingForPlayer.md) | Allows a `agent` to trade, and will reset the `agent`'s trade count for this Sprite. |
-| [DisableTradingForPlayer](DisableTradingForPlayer.md) | Prevents the `agent` from trading. |
+| `Enable` | このデバイスを有効にし、スプライトが記録しているトレード回数をすべてリセットする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `IsEnabled` | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| `EnableItemGranting` | アイテムを付与する機能を有効にする。 |
+| `DisableItemGranting` | アイテムを付与する機能を無効にする。操作や武器の消費は引き続きできる。 |
+| `Hide` | Earth Sprite を見えなくする。 |
+| `Show` | Earth Sprite を見えるようにする。 |
+| `EnableTradingForPlayer` | `Agent` がトレードできるようにし、このスプライトでのトレード回数をリセットする。 |
+| `DisableTradingForPlayer` | `Agent` がトレードできないようにする。 |

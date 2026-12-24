@@ -95,7 +95,7 @@ The events change the alive count and `RunWave` does the waiting. `RunWave` only
             Spawner.EliminatedEvent.Subscribe(OnEliminated)
         Spawner.Enable()
 ```
-`Spawn` only tries to spawn and returns nothing. Adding one per call would also count NPCs that never appeared, for example because of the spawner's limit, and the wave would wait for enemies that do not exist. So the count goes up on `SpawnedEvent`, when one actually appears ([Spawn](../../verse-api/Fortnite/npc_spawner_device/Spawn.md)).
+`Spawn` only tries to spawn and returns nothing. Adding one per call would also count NPCs that never appeared, for example because of the spawner's limit, and the wave would wait for enemies that do not exist. So the count goes up on `SpawnedEvent`, when one actually appears ([Spawn](../../verse-api/Fortnite/npc_spawner_device/README.md)).
 
 Subscribe before `Enable`. Subscribing afterwards risks missing whatever appeared in between. The subscriptions are all cancelled together in `OnEnd`.
 

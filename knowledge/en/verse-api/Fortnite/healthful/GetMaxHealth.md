@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# オブジェクトの最大体力を返す。値は1.0からInfの間。
+# Returns the object's maximum health. The value is between 1.0 and Inf.
 getmaxhealth_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -35,5 +35,5 @@ getmaxhealth_example := class(creative_device):
             Character := Agent.GetFortCharacter[]
         then:
             Value := Character.GetMaxHealth()
-            Print("GetMaxHealth の値: {Value}")
+            Print("GetMaxHealth value: {Value}")
 ```

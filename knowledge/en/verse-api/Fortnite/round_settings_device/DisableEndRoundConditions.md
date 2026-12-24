@@ -22,6 +22,6 @@ disableendroundconditions_example := class(creative_device):
     Device:round_settings_device = round_settings_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 終了条件を無効にして、EndRound で手動終了にする。
+        # Disables the end conditions so the round is ended manually with EndRound.
         Device.DisableEndRoundConditions()
 ```

@@ -22,7 +22,7 @@ ResetAffectedClass<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# *Affected Class*オプションを初期値に戻す。
+# Resets the *Affected Class* option to its initial value.
 resetaffectedclass_example := class(creative_device):
     @editable
     Target:hud_controller_device = hud_controller_device{}

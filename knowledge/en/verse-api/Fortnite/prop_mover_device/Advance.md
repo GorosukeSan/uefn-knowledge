@@ -27,6 +27,6 @@ advance_example := class(creative_device):
     Device:prop_mover_device = prop_mover_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 以前の移動を無視して、既定の設定で前へ動かす。
+        # Moves forward with the default settings, ignoring previous movement.
         Device.Advance()
 ```

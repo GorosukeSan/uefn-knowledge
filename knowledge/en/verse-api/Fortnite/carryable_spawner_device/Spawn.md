@@ -21,7 +21,7 @@ Spawn<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# キャリアブルがまだ存在しなければ、このデバイスからスポーンする。
+# Spawns a carryable from this device if one does not already exist.
 spawn_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

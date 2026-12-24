@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# SprintAcceleration を設定する（公開フィールド SprintAcceleration で読める）。
+# Sets SprintAcceleration (readable through the public field SprintAcceleration).
 setsprintacceleration_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

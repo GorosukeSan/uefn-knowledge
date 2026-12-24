@@ -48,7 +48,7 @@ setlevel_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.SetLevel[Agent, 2]):
-            Print("レベルを 2 にした（値は 0 に戻る）")
+            Print("Set the level to 2 (the value goes back to 0)")
         else:
-            Print("レベルを設定できない")
+            Print("Could not set the level")
 ```

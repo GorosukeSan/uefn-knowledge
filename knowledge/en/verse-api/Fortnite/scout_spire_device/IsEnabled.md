@@ -31,7 +31,7 @@ isenabled_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsEnabled[]):
-            Print("デバイスは有効")
+            Print("The device is enabled")
         else:
-            Print("デバイスは無効")
+            Print("The device is disabled")
 ```

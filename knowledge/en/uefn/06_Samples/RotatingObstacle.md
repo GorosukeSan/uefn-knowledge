@@ -133,7 +133,7 @@ Freeze<public>(Seconds:float)<suspends>:void =
         Mover.Play()
 ```
 
-Pause stops and Play resumes from the same point. Stop rewinds the playback position, so it cannot resume midway. In a v44.00 session, Stop left the entity in the pose where it stopped ([Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)).
+Pause stops and Play resumes from the same point. Stop rewinds the playback position, so it cannot resume midway. In a v44.00 session, Stop left the entity in the pose where it stopped ([Stop](../../verse-api/Verse/keyframed_movement_component/README.md)).
 
 #### Swing like a pendulum
 

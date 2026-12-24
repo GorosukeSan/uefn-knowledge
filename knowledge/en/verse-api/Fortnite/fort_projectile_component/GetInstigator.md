@@ -24,13 +24,13 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# このプロジェクタイルを発射した`entity`を返す。失敗することがある（`<decides>`）。
+# Returns the `entity` that fired this projectile. This can fail (`<decides>`).
 getinstigator_example := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         if (Comp := Entity.GetComponent[fort_projectile_component]):
             if (Result := Comp.GetInstigator[]):
-                Print("GetInstigator で値が取れた")
+                Print("GetInstigator returned a value")
             else:
-                Print("GetInstigator が失敗した")
+                Print("GetInstigator failed")
 ```

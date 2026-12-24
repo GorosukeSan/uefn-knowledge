@@ -30,7 +30,7 @@ using { /Verse.org/Simulation/Tags }
 door_tag := class(tag){}
 other_tag := class(tag){}
 
-# 指定した種類のタグがすべて付いているかを調べる。
+# Checks whether all tags of the given types are attached.
 containsalltags_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -39,5 +39,5 @@ containsalltags_example := class(creative_device):
         Prop.AddTag(door_tag{})
         Prop.AddTag(other_tag{})
         if (Prop.ContainsAllTags[array{door_tag, other_tag}]):
-            Print("両方のタグが付いている")
+            Print("Both tags are attached")
 ```

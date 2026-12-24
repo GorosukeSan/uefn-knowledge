@@ -1,6 +1,6 @@
 # map_layer.IsActiveFor
 
-> 要約: Succeeds when this layer supplies the map the agent sees. Fails if another source or the island map does.
+> 要約: このレイヤーがagentに見えるマップを提供しているなら成功する。別のsourceや島のマップが提供している場合は失敗する。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

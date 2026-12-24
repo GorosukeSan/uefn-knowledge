@@ -29,11 +29,11 @@ camera_lens<native><public> := class<computes>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `FocalLengthMillimeters` | `FocalLengthMillimeters<native><public>:float = external {}` | Focal length of the lens in millimeters. |
-| `FStop` | `FStop<native><public>:float = external {}` | Aperture of the lens in FStop. |
-| `SqueezeFactor` | `SqueezeFactor<native><public>:float = external {}` | Squeeze factor for anamorphic lenses. |
-| `BladeCount` | `BladeCount<native><public>:int = external {}` | Number of blades of diaphragm. |
-| `FocusDistance` | `FocusDistance<native><public>:?float = external {}` | Focus distance in centimeters. If not set, then depth of field will be disabled |
+| `FocalLengthMillimeters` | `FocalLengthMillimeters<native><public>:float = external {}` | レンズの焦点距離（ミリメートル）。 |
+| `FStop` | `FStop<native><public>:float = external {}` | レンズの絞り（FStop）。 |
+| `SqueezeFactor` | `SqueezeFactor<native><public>:float = external {}` | アナモルフィックレンズのスクイーズ係数。 |
+| `BladeCount` | `BladeCount<native><public>:int = external {}` | 絞り羽根の枚数。 |
+| `FocusDistance` | `FocusDistance<native><public>:?float = external {}` | ピント距離（センチメートル）。未設定の場合、被写界深度は無効になる。 |
 
 ## 挙動のまとめ
 - 既定値: 焦点距離 12 mm・F 値 2.8・スクイーズ 1・羽根 0・FocusDistance は未設定（v44.00）。

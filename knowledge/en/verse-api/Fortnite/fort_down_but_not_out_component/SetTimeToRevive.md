@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 蘇生に必要な時間を設定する。
+# Sets the time required to revive.
 settimetorevive_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

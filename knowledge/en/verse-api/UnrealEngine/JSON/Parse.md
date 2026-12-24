@@ -25,5 +25,5 @@ Load(Text:string)<transacts>:void =
     if (Root := Parse[Text], Fields := Root.AsObject[], Name := Fields["name"].AsString[]):
         Print("name: {Name}")
     else:
-        Print("JSON を読めなかった")
+        Print("Could not read the JSON")
 ```

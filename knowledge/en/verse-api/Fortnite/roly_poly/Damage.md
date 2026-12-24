@@ -43,5 +43,5 @@ damage_example := class(creative_device):
         Spawner.Spawn()
         if (Poly := Spawner.GetActiveRolyPoly[]?):
             Poly.Damage(20.0)
-            Print("体力 {Poly.GetHealth()}")
+            Print("Health {Poly.GetHealth()}")
 ```

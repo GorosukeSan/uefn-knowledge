@@ -20,7 +20,7 @@ Destroy<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# スパイアの体力をゼロにして破壊する。
+# Sets the spire's health to zero and destroys it.
 destroy_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}

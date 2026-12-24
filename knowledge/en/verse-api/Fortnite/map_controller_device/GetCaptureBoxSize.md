@@ -28,5 +28,5 @@ getcaptureboxsize_example := class(creative_device):
     Device:map_controller_device = map_controller_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("キャプチャ範囲 {Device.GetCaptureBoxSize()} m")
+        Print("Capture range {Device.GetCaptureBoxSize()} m")
 ```

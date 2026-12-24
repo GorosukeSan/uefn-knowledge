@@ -22,4 +22,4 @@ vehicle_spawner_baller_device<public> := class<concrete><final>(vehicle_spawner_
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [RefillEnergy](RefillEnergy.md) | Refills the vehicle's energy. |
+| `RefillEnergy` | Refills the vehicle's energy. |

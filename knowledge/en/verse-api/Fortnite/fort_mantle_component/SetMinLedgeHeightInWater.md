@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# MinLedgeHeightInWater を設定する（公開フィールド MinLedgeHeightInWater で読める）。
+# Sets MinLedgeHeightInWater (readable through the public field MinLedgeHeightInWater).
 setminledgeheightinwater_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

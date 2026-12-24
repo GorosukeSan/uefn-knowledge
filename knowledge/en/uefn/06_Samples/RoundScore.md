@@ -116,7 +116,7 @@ The message goes inside because it is shown only when the write succeeded.
                 set Finished = true
                 EndGameDevice.Activate(Player)
 ```
-`Activate` has no effect specifier, so it cannot be called in a failure context. It is therefore not listed in a condition but called in the `then` part. With `Finished` set first, nothing that arrives after the call adds points ([end_game_device.Activate](../../verse-api/Fortnite/end_game_device/Activate.md)).
+`Activate` has no effect specifier, so it cannot be called in a failure context. It is therefore not listed in a condition but called in the `then` part. With `Finished` set first, nothing that arrives after the call adds points ([end_game_device.Activate](../../verse-api/Fortnite/end_game_device/README.md)).
 
 #### Remove a leaving player by rebuilding what stays
 ```verse

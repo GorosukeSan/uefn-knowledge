@@ -77,13 +77,13 @@ sentry_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Spawn](Spawn.md) | Spawns the sentry. |
-| [DestroySentry](DestroySentry.md) | Destroys the current sentry. |
-| [JoinTeam](JoinTeam.md) | Sets the sentry to the same team `Agent` is on. |
-| [ResetTeam](ResetTeam.md) | Resets the sentry to the original team designated in the device options. |
-| [Pacify](Pacify.md) | Puts the sentry into the pacify state, preventing from entering the alert (attacking) state. |
-| [EnableAlert](EnableAlert.md) | Puts the sentry into the alert state. |
-| [Target](Target.md) | Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry. |
-| [ResetAlertCooldown](ResetAlertCooldown.md) | Resets the alert state. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Spawn` | Spawns the sentry. |
+| `DestroySentry` | Destroys the current sentry. |
+| `JoinTeam` | Sets the sentry to the same team `Agent` is on. |
+| `ResetTeam` | Resets the sentry to the original team designated in the device options. |
+| `Pacify` | Puts the sentry into the pacify state, preventing from entering the alert (attacking) state. |
+| `EnableAlert` | Puts the sentry into the alert state. |
+| `Target` | Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry. |
+| `ResetAlertCooldown` | Resets the alert state. |

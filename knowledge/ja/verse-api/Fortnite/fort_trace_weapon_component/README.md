@@ -223,47 +223,47 @@ fort_trace_weapon_component<native><public> := class<internal>(fort_weapon_compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Damage` `@editable` | `var<private> Damage<native><public>:float = external {}` | The damage dealt by the weapon |
-| `EnvironmentalDamageMultiplier` `@editable` | `var<private> EnvironmentalDamageMultiplier<native><public>:float = external {}` | The damage multiplier for the environment |
-| `RangeDamageMultiplier` `@editable` | `var<private> RangeDamageMultiplier<native><public>:[]fort_range_damage_multiplier = external {}` | Range based damage multiplier |
-| `MaxRange` `@editable` | `var<private> MaxRange<native><public>:float = external {}` | The max range of the weapon |
-| `FireRate` `@editable` | `var<private> FireRate<native><public>:float = external {}` | The fire rate of the weapon |
-| `ReloadTime` `@editable` | `var<private> ReloadTime<native><public>:float = external {}` | The reload time of the weapon |
-| `ExpansionRateMultiplierPerShot` `@editable` | `var<private> ExpansionRateMultiplierPerShot<native><public>:float = external {}` | The multiplier that affects the weapon spread expansion per shot |
-| `CooldownRateMultiplierOverTime` `@editable` | `var<private> CooldownRateMultiplierOverTime<native><public>:float = external {}` | The multiplier that affects the weapon spread cooldown over time when not shooting |
-| `IdleSpreadMultiplier` `@editable` | `var<private> IdleSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while idle |
-| `MovingSpreadMultiplier` `@editable` | `var<private> MovingSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while moving |
-| `CrouchingSpreadMultiplier` `@editable` | `var<private> CrouchingSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while crouching |
-| `SlidingSpreadMultiplier` `@editable` | `var<private> SlidingSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while sliding |
-| `SprintingSpreadMultiplier` `@editable` | `var<private> SprintingSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while sprinting |
-| `AimDownSightSpreadMultiplier` `@editable` | `var<private> AimDownSightSpreadMultiplier<native><public>:float = external {}` | The multiplier that affects the weapon spread while aiming down sights |
-| `RecoilMultiplier` `@editable` | `var<private> RecoilMultiplier<native><public>:float = external {}` | The multiplier that affects the recoil of the weapon |
-| `AimDownSightRecoilMultiplier` `@editable` | `var<private> AimDownSightRecoilMultiplier<native><public>:float = external {}` | The multiplier that affects the recoil of the weapon when aiming down sights |
-| `MagazineCapacity` `@editable` | `var<private> MagazineCapacity<native><public>:int = external {}` | The magazine size of the weapon |
-| `ShotAmmoCost` `@editable` | `var<private> ShotAmmoCost<native><public>:int = external {}` | The amount of ammo consumed per shot |
-| `MuzzleOffset` `@editable` | `var<private> MuzzleOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | The transform by which to offset the weapon muzzle |
-| `MuzzleFlash` `@editable` | `var<private> MuzzleFlash<native><public>:?particle_system = external {}` | The particle system to use for weapon muzzle flash |
-| `BulletTracer` `@editable` | `var<private> BulletTracer<native><public>:?particle_system = external {}` | The particle system to use for weapon bullet tracers. The FX system's HitDistance parameter will update with impact distance or max range of the weapon. |
-| `EjectionPortOffset` `@editable` | `var<private> EjectionPortOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | The transform by which to offset the bullet shell ejection FX |
-| `BulletShells` `@editable` | `var<private> BulletShells<native><public>:?particle_system = external {}` | The particle system to use for weapon bullet shells |
-| `WeaponFireSound` `@editable` | `var<private> WeaponFireSound<native><public>:[]sound_wave = external {}` | The sounds to use when firing the weapon |
-| `EquipSound` `@editable` | `var<private> EquipSound<native><public>:[]sound_wave = external {}` | The sounds to use when equipping the weapon |
-| `AimingDownSightsStartSound` `@editable` | `var<private> AimingDownSightsStartSound<native><public>:[]sound_wave = external {}` | The sounds to use when starting aiming down sights |
-| `AimingDownSightsEndSound` `@editable` | `var<private> AimingDownSightsEndSound<native><public>:[]sound_wave = external {}` | The sounds to use when ending aiming down sights |
-| `ReloadStartSound` `@editable` | `var<private> ReloadStartSound<native><public>:[]sound_wave = external {}` | The sounds to use when starting a reload |
-| `ReloadInsertSound` `@editable` | `var<private> ReloadInsertSound<native><public>:[]sound_wave = external {}` | The sounds to use when inserting a magazine during reload |
-| `ReloadEndSound` `@editable` | `var<private> ReloadEndSound<native><public>:[]sound_wave = external {}` | The sounds to use when finishing a reload |
-| `OutOfAmmoSound` `@editable` | `var<private> OutOfAmmoSound<native><public>:[]sound_wave = external {}` | The sounds to use when the weapon is out of ammo |
-| `AllowAimDownSightsInAir` `@editable` | `var<private> AllowAimDownSightsInAir<native><public>:logic = external {}` | Enable/Disable Aim Down Sights while in the air |
-| `AllowAimDownSightsDuringReload` `@editable` | `var<private> AllowAimDownSightsDuringReload<native><public>:logic = external {}` | Enable/Disable Aim Down Sights while the weapon is reloading |
+| `Damage` `@editable` | `var<private> Damage<native><public>:float = external {}` | 武器が与えるダメージ。 |
+| `EnvironmentalDamageMultiplier` `@editable` | `var<private> EnvironmentalDamageMultiplier<native><public>:float = external {}` | 環境物に対するダメージ倍率。 |
+| `RangeDamageMultiplier` `@editable` | `var<private> RangeDamageMultiplier<native><public>:[]fort_range_damage_multiplier = external {}` | 距離に応じたダメージ倍率。 |
+| `MaxRange` `@editable` | `var<private> MaxRange<native><public>:float = external {}` | 武器の最大射程。 |
+| `FireRate` `@editable` | `var<private> FireRate<native><public>:float = external {}` | 武器の連射速度。 |
+| `ReloadTime` `@editable` | `var<private> ReloadTime<native><public>:float = external {}` | 武器のリロード時間。 |
+| `ExpansionRateMultiplierPerShot` `@editable` | `var<private> ExpansionRateMultiplierPerShot<native><public>:float = external {}` | 1発ごとの武器の拡散の広がりに影響する倍率。 |
+| `CooldownRateMultiplierOverTime` `@editable` | `var<private> CooldownRateMultiplierOverTime<native><public>:float = external {}` | 撃っていない間に、時間とともに武器の拡散が収まる速さに影響する倍率。 |
+| `IdleSpreadMultiplier` `@editable` | `var<private> IdleSpreadMultiplier<native><public>:float = external {}` | 待機中の武器の拡散に影響する倍率。 |
+| `MovingSpreadMultiplier` `@editable` | `var<private> MovingSpreadMultiplier<native><public>:float = external {}` | 移動中の武器の拡散に影響する倍率。 |
+| `CrouchingSpreadMultiplier` `@editable` | `var<private> CrouchingSpreadMultiplier<native><public>:float = external {}` | しゃがみ中の武器の拡散に影響する倍率。 |
+| `SlidingSpreadMultiplier` `@editable` | `var<private> SlidingSpreadMultiplier<native><public>:float = external {}` | スライディング中の武器の拡散に影響する倍率。 |
+| `SprintingSpreadMultiplier` `@editable` | `var<private> SprintingSpreadMultiplier<native><public>:float = external {}` | スプリント中の武器の拡散に影響する倍率。 |
+| `AimDownSightSpreadMultiplier` `@editable` | `var<private> AimDownSightSpreadMultiplier<native><public>:float = external {}` | 照準を覗いている（ADS）間の武器の拡散に影響する倍率。 |
+| `RecoilMultiplier` `@editable` | `var<private> RecoilMultiplier<native><public>:float = external {}` | 武器の反動に影響する倍率。 |
+| `AimDownSightRecoilMultiplier` `@editable` | `var<private> AimDownSightRecoilMultiplier<native><public>:float = external {}` | 照準を覗いている（ADS）ときの武器の反動に影響する倍率。 |
+| `MagazineCapacity` `@editable` | `var<private> MagazineCapacity<native><public>:int = external {}` | 武器のマガジンの容量。 |
+| `ShotAmmoCost` `@editable` | `var<private> ShotAmmoCost<native><public>:int = external {}` | 1発ごとに消費する弾薬の量。 |
+| `MuzzleOffset` `@editable` | `var<private> MuzzleOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 武器の銃口をずらすtransform。 |
+| `MuzzleFlash` `@editable` | `var<private> MuzzleFlash<native><public>:?particle_system = external {}` | 武器のマズルフラッシュに使うパーティクルシステム。 |
+| `BulletTracer` `@editable` | `var<private> BulletTracer<native><public>:?particle_system = external {}` | 武器の弾道（トレーサー）に使うパーティクルシステム。FXシステムのHitDistanceパラメーターは、着弾までの距離か武器の最大射程に合わせて更新される。 |
+| `EjectionPortOffset` `@editable` | `var<private> EjectionPortOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 薬莢の排出エフェクトをずらすtransform。 |
+| `BulletShells` `@editable` | `var<private> BulletShells<native><public>:?particle_system = external {}` | 武器の薬莢に使うパーティクルシステム。 |
+| `WeaponFireSound` `@editable` | `var<private> WeaponFireSound<native><public>:[]sound_wave = external {}` | 武器を撃つときに使うサウンド。 |
+| `EquipSound` `@editable` | `var<private> EquipSound<native><public>:[]sound_wave = external {}` | 武器を装備するときに使うサウンド。 |
+| `AimingDownSightsStartSound` `@editable` | `var<private> AimingDownSightsStartSound<native><public>:[]sound_wave = external {}` | 照準を覗き始めるときに使うサウンド。 |
+| `AimingDownSightsEndSound` `@editable` | `var<private> AimingDownSightsEndSound<native><public>:[]sound_wave = external {}` | 照準を覗くのをやめるときに使うサウンド。 |
+| `ReloadStartSound` `@editable` | `var<private> ReloadStartSound<native><public>:[]sound_wave = external {}` | リロードを始めるときに使うサウンド。 |
+| `ReloadInsertSound` `@editable` | `var<private> ReloadInsertSound<native><public>:[]sound_wave = external {}` | リロード中にマガジンを差し込むときに使うサウンド。 |
+| `ReloadEndSound` `@editable` | `var<private> ReloadEndSound<native><public>:[]sound_wave = external {}` | リロードを終えるときに使うサウンド。 |
+| `OutOfAmmoSound` `@editable` | `var<private> OutOfAmmoSound<native><public>:[]sound_wave = external {}` | 武器の弾薬が切れたときに使うサウンド。 |
+| `AllowAimDownSightsInAir` `@editable` | `var<private> AllowAimDownSightsInAir<native><public>:logic = external {}` | 空中で照準を覗く（ADS）ことを有効・無効にする。 |
+| `AllowAimDownSightsDuringReload` `@editable` | `var<private> AllowAimDownSightsDuringReload<native><public>:logic = external {}` | 武器のリロード中に照準を覗く（ADS）ことを有効・無効にする。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [OnRemovingFromScene](OnRemovingFromScene.md) |  |
-| [BeginFire](BeginFire.md) | Begins firing the weapon, as if the wielder had pressed the fire input and kept holding it. |
-| [EndFire](EndFire.md) | Ends firing the weapon, as if the wielder had released the fire input. |
-| [IsFiring](IsFiring.md) | Fails if the weapon is not currently firing. Note that this could fail even if 'BeginFire' was called when the weapon is |
+| [BeginFire](BeginFire.md) | 武器の発射を開始する。使用者が発射入力を押し続けた状態と同じ。 |
+| [EndFire](EndFire.md) | 武器の発射を終了する。使用者が発射入力を離した状態と同じ。 |
+| [IsFiring](IsFiring.md) | 撃っている最中なら成功。 |
 | [SetDamage](SetDamage.md) |  |
 | [SetEnvironmentalDamageMultiplier](SetEnvironmentalDamageMultiplier.md) |  |
 | [SetRangeDamageMultiplier](SetRangeDamageMultiplier.md) |  |

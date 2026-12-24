@@ -22,7 +22,7 @@ UnregisterAll<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 登録プレイヤーのリストを空にする。
+# Clears the list of registered players.
 unregisterall_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}

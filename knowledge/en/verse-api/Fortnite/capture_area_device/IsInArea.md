@@ -26,7 +26,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# agent がエリアの中にいれば成功する。
+# Succeeds if the agent is inside the area.
 isinarea_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}
@@ -38,7 +38,7 @@ isinarea_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Target.IsInArea[Agent]):
-            Print("IsInArea が成功した")
+            Print("IsInArea succeeded")
         else:
-            Print("IsInArea が失敗した")
+            Print("IsInArea failed")
 ```

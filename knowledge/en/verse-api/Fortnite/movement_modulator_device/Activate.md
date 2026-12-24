@@ -32,6 +32,6 @@ activate_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人に移動効果を与える。
+        # Applies the movement effect to whoever pressed it.
         Device.Activate(Agent)
 ```

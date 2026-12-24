@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# このデバイスで定義された *Class* に現在属する `agent` の配列を返す。
+# Returns an array of `agent`s currently in the *Class* defined by this device.
 getclassmembers_example := class(creative_device):
     @editable
     Target:class_designer_device = class_designer_device{}
 
     OnBegin<override>()<suspends>:void =
         Agents := Target.GetClassMembers()
-        Print("GetClassMembers: {Agents.Length} 人")
+        Print("GetClassMembers: {Agents.Length} agents")
 ```

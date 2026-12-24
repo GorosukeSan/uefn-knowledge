@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 空中での制御のしやすさ（エアコントロール）を設定する。
+# Sets how easy it is to steer in the air (air control).
 setaircontrol_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

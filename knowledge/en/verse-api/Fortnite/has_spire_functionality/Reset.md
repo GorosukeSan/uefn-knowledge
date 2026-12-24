@@ -20,7 +20,7 @@
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# スパイアを初期状態に戻す。
+# Returns the spire to its initial state.
 reset_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}

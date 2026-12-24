@@ -150,7 +150,7 @@ prop_tween_device := class(creative_device):
 A creative_prop has MoveTo. A marker prop defines the destination without typing numbers. Reading the transform of a destroyed prop is a runtime error, so IsValid is checked first.
 
 ## Anti-patterns
-- Expecting Stop to return to the start: in a v44.00 session it stopped in place. Play the reverse movement instead. See [Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md).
+- Expecting Stop to return to the start: it stops in place (v44.10). Place the entity with `SetGlobalTransform` after stopping, or play the reverse movement to return smoothly. See [Stop](../../verse-api/Verse/keyframed_movement_component/README.md).
 - Calling SetKeyframes without Play.
 
 ## Related

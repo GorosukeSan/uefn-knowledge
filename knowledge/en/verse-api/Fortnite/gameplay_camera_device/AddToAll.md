@@ -25,7 +25,7 @@ AddToAll<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# カメラをすべての`Agent`のカメラスタックに追加し、アクティブなカメラにする。
+# Adds the camera to every `Agent`'s camera stack and makes it the active camera.
 addtoall_example := class(creative_device):
     @editable
     Target:gameplay_camera_first_person_device = gameplay_camera_first_person_device{}

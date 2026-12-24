@@ -62,10 +62,10 @@
 - [camera_transition_initial_orientation](camera_transition_initial_orientation/README.md) (enum)
 - [camera_transition](camera_transition/README.md) (class)
 - [camera_mode_blend](camera_mode_blend/README.md) (class)
-- [camera_mode_blend_pop](camera_mode_blend_pop/README.md) (class)
+- `camera_mode_blend_pop` (class)
 - [camera_mode_blend_linear](camera_mode_blend_linear/README.md) (class)
-- [camera_mode_blend_smoothstep](camera_mode_blend_smoothstep/README.md) (class)
-- [camera_mode_blend_smootherstep](camera_mode_blend_smootherstep/README.md) (class)
+- `camera_mode_blend_smoothstep` (class)
+- `camera_mode_blend_smootherstep` (class)
 - [camera_mode_blend_orbit](camera_mode_blend_orbit/README.md) (class)
 - [orthographic_camera_component](orthographic_camera_component/README.md) (class)
 - [perspective_camera_component](perspective_camera_component/README.md) (class)
@@ -109,6 +109,7 @@
 - [float_range](float_range/README.md) (struct)
 
 ### `/Verse.org/SceneGraph/CollisionChannels`
+- [CollisionChannels](CollisionChannels/README.md) (6 classes)
 
 ### `/Verse.org/SceneGraph/CollisionProfiles`
 - [Module level](CollisionProfiles/README.md) (0 functions, 8 values)
@@ -244,7 +245,7 @@
 - [member_info_interface](member_info_interface/README.md) (interface)
 - [agent_group_interface](agent_group_interface/README.md) (interface, 2 functions)
 - [agent_group](agent_group/README.md) (class, 5 functions)
-- [add_member_error](add_member_error/README.md) (class)
+- `add_member_error` (class)
 - [remove_member_error](remove_member_error/README.md) (class)
 
 ### `/Verse.org/Input`
@@ -254,9 +255,9 @@
 - [input_events](input_events/README.md) (class, 1 function)
 - [input_evaluation_phase](input_evaluation_phase/README.md) (enum)
 - [input_event](input_event/README.md) (class, 1 function)
-- [logic_input_event](logic_input_event/README.md) (class)
-- [float_input_event](float_input_event/README.md) (class)
-- [vector_input_event](vector_input_event/README.md) (class)
+- `logic_input_event` (class)
+- `float_input_event` (class)
+- `vector_input_event` (class)
 - [player_input](player_input/README.md) (class, 5 functions)
 - [deproject_results](deproject_results/README.md) (struct)
 

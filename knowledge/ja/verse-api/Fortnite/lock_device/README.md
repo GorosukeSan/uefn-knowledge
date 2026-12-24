@@ -29,9 +29,9 @@ lock_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Lock](Lock.md) | Locks the door. `Agent` is the instigator of the action. |
-| [Unlock](Unlock.md) | Unlocks the door. `Agent` is the instigator of the action. |
-| [ToggleLocked](ToggleLocked.md) | Toggles between `Lock` and `Unlock`. `Agent` is the instigator of the action. |
-| [Open](Open.md) | Opens the door. `Agent` is the instigator of the action. |
-| [Close](Close.md) | Closes the door. `Agent` is the instigator of the action. |
-| [ToggleOpened](ToggleOpened.md) | Toggles between `Open` and `Close`. `Agent` is the instigator of the action. |
+| `Lock` | ドアをロックする。`Agent`は操作の実行者。 |
+| `Unlock` | ドアのロックを解除する。`Agent`は操作の実行者。 |
+| `ToggleLocked` | ロックとアンロックを切り替える。`Agent`は操作の実行者。 |
+| `Open` | ドアを開ける。`Agent`は操作の実行者。 |
+| `Close` | ドアを閉じる。`Agent`は操作の実行者。 |
+| `ToggleOpened` | 開くと閉じるを切り替える。`Agent`は操作の実行者。 |

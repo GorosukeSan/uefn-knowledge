@@ -29,5 +29,5 @@ getactiveagents_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Agents := Device.GetActiveAgents()
-        Print("割り当て中: {Agents.Length} 人")
+        Print("Assigned: {Agents.Length}")
 ```

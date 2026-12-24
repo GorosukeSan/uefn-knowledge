@@ -30,7 +30,7 @@ using { /Verse.org/Simulation/Tags }
 door_tag := class(tag){}
 other_tag := class(tag){}
 
-# AddTag が返した tag_key に対応するタグを外す。外せたら成功する。
+# Removes the tag matching the tag_key returned by AddTag. Succeeds if it was removed.
 removetag_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -38,7 +38,7 @@ removetag_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Key := Prop.AddTag(door_tag{})
         if (Prop.RemoveTag[Key]):
-            Print("タグを外した")
+            Print("Removed the tag")
         else:
-            Print("外すタグが無かった")
+            Print("There were no tags to remove")
 ```

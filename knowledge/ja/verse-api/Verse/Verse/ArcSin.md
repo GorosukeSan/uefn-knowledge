@@ -1,6 +1,6 @@
 # Verse.ArcSin
 
-> 要約: Returns the inverse sine (arcsine) of `X` as a value in radians if `-1.0 <= X <= 1.0`.
+> 要約: `-1.0 <= X <= 1.0` なら、`X` の逆正弦（アークサイン）をラジアンで返す。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

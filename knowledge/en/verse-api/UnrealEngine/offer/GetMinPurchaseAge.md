@@ -40,7 +40,7 @@ using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Simulation }
 
 MinAge(Item:offer)<computes>:?int =
-    # 地域とプラットフォームごとの最小購入年齢
+    # Minimum purchase age per region and platform
     if (Age := Item.GetMinPurchaseAge[ "JP", "", "PC"]):
         option{Age}
     else:

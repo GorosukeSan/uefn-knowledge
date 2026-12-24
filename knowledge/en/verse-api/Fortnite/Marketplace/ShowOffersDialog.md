@@ -39,5 +39,5 @@ showoffersdialog_example := class(creative_device):
         if (Player := player[Agent], Chosen := Offer?):
             spawn{ShowOffersDialog(Player, array{Chosen}, ?Title := ShopTitle)}
 
-    ShopTitle<localizes>:message = "おすすめ"
+    ShopTitle<localizes>:message = "Recommended"
 ```

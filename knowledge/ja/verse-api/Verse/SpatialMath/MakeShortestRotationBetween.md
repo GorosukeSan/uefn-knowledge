@@ -1,7 +1,73 @@
 # SpatialMath.MakeShortestRotationBetween
 
-> 要約: Makes the smallest angular `rotation` from `InitialVector` to `FinalVector` two vectors of arbitrary length such that: `InitialVector * MakeShortestRotationBetween(InitialVector, FinalVector) = FinalVector` and `MakeShortestRotationBetween(InitialVector, FinalVector)?.GetAngleRadians()` is as small as possible.
+> 要約: ある方向を、別の方向へ向ける一番短い回転を作る関数。「相手の方を向かせる」ときの定番です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 使いどころ
+相手の位置が分かっていて、そちらへ向けたいときに使います。1つ目に「今の前」、2つ目に「向けたい方向」を渡します。entityの前は`Forward`なので、1つ目はたいてい`vector3{Forward := 1.0}`です。
+
+2つの`vector3`の長さは関係ありません。位置の差をそのまま渡せます。
+
+## 使い方
+一番近い人の方を、左右にだけ向き続ける案内役のcomponentです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Playspaces }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+face_nearest_component<public> := class<final_super>(component):
+
+    # この距離より近い人を見る（cm）
+    @editable
+    NoticeDistance:float = 1000.0
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            Sleep(0.0)
+            if (Target := FindNearestPosition[]):
+                FaceTo(Target)
+
+    # 近くに動ける人がいなければ失敗する
+    FindNearestPosition()<transacts><decides>:vector3 =
+        Here := Entity.GetGlobalTransform().Translation
+        var Nearest:?vector3 = false
+        var NearestDistance:float = NoticeDistance
+        for:
+            Player : Entity.GetPlayspaceForEntity[].GetPlayers()
+            Character := Player.GetFortCharacter[]
+            Character.IsActive[]
+            Position := Character.GetGlobalTransform().Translation
+            PlayerDistance := Distance(Here, Position)
+            PlayerDistance < NearestDistance
+        do:
+            set Nearest = option{Position}
+            set NearestDistance = PlayerDistance
+        Nearest?
+
+    FaceTo(Target:vector3):void =
+        Current := Entity.GetGlobalTransform()
+        Offset := Target - Current.Translation
+        FlatOffset := vector3{Forward := Offset.Forward, Left := Offset.Left}
+        if (not FlatOffset.IsAlmostZero[1.0]):
+            NewTransform := transform:
+                Translation := Current.Translation
+                Rotation := MakeShortestRotationBetween(vector3{Forward := 1.0}, FlatOffset)
+                Scale := Current.Scale
+            Entity.SetGlobalTransform(NewTransform)
+```
+
+`Up`を抜いた`FlatOffset`を渡しているのは、相手が高い所にいるときに、体ごと後ろへ反らせないためです。砲台のように上下にも向けたい場合は、`Offset`をそのまま渡します。
+
+## 動きと注意点
+- 長さ0の`vector3`を渡しても失敗しません。回していない回転が返るので、急に正面を向いたように見えます。例では、重なっているときは今の向きのまま何もしないようにしました。
+- ちょうど真後ろへ向ける場合は、どちら回りも同じ長さです。回る軸は関数の側で決まるので、軸を選びたいときは`MakeRotationDegrees(軸, 180.0)`で作ります。
+- 決まるのは「前をどこへ向けるか」だけで、頭の上をそろえる働きはありません。斜め上へ向けたときに傾きが気になる場合は、左右と上下の角度に分けて[MakeRotationFromYawPitchRollDegrees](MakeRotationFromYawPitchRollDegrees.md)で作ります。
+- 一瞬で向きが変わります。少しずつ向けたい場合は、この結果を[Slerp](Slerp.md)の行き先にします。
+- ある向き`A`から別の向き`B`への回転（どちらも`rotation`）が欲しい場合は、`A.Invert() * B`と書きます。
 
 ## 宣言
 ```verse
@@ -12,30 +78,6 @@
 MakeShortestRotationBetween<native><public>(InitialVector:vector3, FinalVector:vector3)<reads><converges><predicts>:rotation
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-- `<converges>`: 必ず終わる純粋な計算
-
-## 仕様
-  - `NormAB = Sqrt(|A|² × |B|²)`、`W = NormAB + Dot(A, B)`。
-  - `W >= 1e-6 × NormAB` なら、四元数 (Cross(A, B), W) を正規化（A から B への最短の回転）。
-- 長さは結果に関係しない（`Forward` → `Left × 5` も 90 度）。
-- 逆向きとみなす範囲は「2 つの角度が 180 度から約 0.08 度以内」（1 + cos θ < 1e-6）。その中ではちょうど 180 度の回転になり、FinalVector と少しずれる。
-- 回転どうしの版は v43.12 digest には無い。
-
-## 実機での挙動
-- v44.00: `Forward → Left の最短回転で Forward を回す` → `result={Forward = -0.000000, Left = 1.000000, Up = 0.000000} angle=90.000000`
-- v44.00: `斜めの 2 ベクトルの間の回転を当てた結果と、角度を内積の ArcCos と比べる` → `vector=1 angle=1`
-
-## 注意点
-- 逆向きのときの回転軸は、入力の向きから決まる 1 本に固定される（Forward の逆は Up 軸まわり、Up の逆は Left 軸まわり）。キャラクターの向きを反転するときに、上下が逆になる軸を選ばれることがあるので、軸を決めたいときは `MakeRotationDegrees(軸, 180.0)` を使う。
-- 長さ 0 のベクトルを渡しても失敗せず恒等回転になる。向きが決まらないことに気づけないので、必要なら先に長さを確かめる。
-- ねじれ（向きの軸まわりの回転）は最小になるだけで、「上」をそろえる機能は無い。
-
-## 例
-```verse
-using { /Verse.org/SpatialMath }
-
-# Dir の向きを Target の向きへ回す回転
-AimAt(Dir:vector3, Target:vector3)<reads>:rotation = MakeShortestRotationBetween(Dir, Target)
-```
+## 関連
+- [rotation](../rotation/README.md)
+- [一番近いプレイヤーを追いかける](../../../uefn/06_Samples/ChasePlayer.md)

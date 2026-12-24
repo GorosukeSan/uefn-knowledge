@@ -33,11 +33,11 @@ navigatable<public> := interface<epic_internal>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetCurrentDestination](GetCurrentDestination.md) | Return the current destination of the character |
-| [NavigateTo](NavigateTo.md) | Navigate toward the specified target |
-| [StopNavigation](StopNavigation.md) | Stop navigation |
-| [Wait](Wait.md) | Wait for a specific duration |
-| [SetMovementSpeedMultiplier](SetMovementSpeedMultiplier.md) | Apply a multiplier on the movement speed (Multiplier is clamped between 0.5 and 2) |
+| [GetCurrentDestination](GetCurrentDestination.md) | キャラクターの現在の目的地を`vector3`で返す。失敗することがある（`<decides>`）。 |
+| [NavigateTo](NavigateTo.md) | 指定した`Target`へ向かって移動する。完了まで待機し（`<suspends>`）、`navigation_result`を返す。`?MovementType`・`?ReachRadius`・`?AllowPartialPath`で挙動を指定できる。 |
+| [StopNavigation](StopNavigation.md) | ナビゲーションを停止する。 |
+| [Wait](Wait.md) | 指定した時間（`?Duration`）だけ待機する（`<suspends>`）。 |
+| [SetMovementSpeedMultiplier](SetMovementSpeedMultiplier.md) | 移動速度に倍率をかける。`Multiplier`は0.5から2の範囲に収められる。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

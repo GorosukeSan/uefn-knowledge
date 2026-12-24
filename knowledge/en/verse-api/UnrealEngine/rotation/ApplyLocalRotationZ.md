@@ -14,7 +14,7 @@
 - Extension function: call `X.ApplyLocalRotationZ(...)` on a value of `rotation`
 
 ## Specification
-- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/DegreesToRadians.md)).
+- All angles are in **radians**. To convert from degrees, use `DegreesToRadians` ([../SpatialMath/DegreesToRadians.md](../SpatialMath/README.md)).
 - `Q * D` (local) rotates around the current axes, and `D * Q` (world) rotates around the world axes.
 - editor record (applying local Z 90 to Pitch 90 gives Y → (0, 0, -1)).
 

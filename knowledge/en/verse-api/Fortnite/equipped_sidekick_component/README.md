@@ -58,9 +58,9 @@ equipped_sidekick_component<native><public> := class<final_super><epic_internal>
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [GetMood](GetMood.md) | Get the Sidekick's current mood. |
+| `GetMood` | Get the Sidekick's current mood. |
 | [PlayReaction](PlayReaction.md) | Request to play a given reaction on the sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
-| [GetOwningAgent](GetOwningAgent.md) | Get the agent that owns this Sidekick. |
+| `GetOwningAgent` | Get the agent that owns this Sidekick. |
 
 ## Notes
 - Because of `epic_internal`, user code cannot inherit from or create it.

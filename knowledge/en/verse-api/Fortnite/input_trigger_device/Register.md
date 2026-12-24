@@ -22,7 +22,7 @@ Register<public>(Agent:agent):void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# `Agent`を登録プレイヤーのリストに追加する。
+# Adds `Agent` to the list of registered players.
 register_example := class(creative_device):
     @editable
     Target:input_trigger_device = input_trigger_device{}

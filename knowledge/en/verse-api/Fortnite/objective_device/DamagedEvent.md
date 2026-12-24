@@ -32,5 +32,5 @@ damagedevent_example := class(creative_device):
         Device.DamagedEvent().Subscribe(OnDamaged)
 
     OnDamaged(Result:damage_result):void =
-        Print("目標がダメージを受けた")
+        Print("The objective took damage")
 ```

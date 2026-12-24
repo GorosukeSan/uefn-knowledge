@@ -43,7 +43,7 @@ using { /Verse.org/Simulation }
 
 potion := class<concrete>(entity){}
 
-# 同じ種類（potion）どうしだけ重なる、最大 10 個のスタック
+# A stack of up to 10 that only combines with the same kind (potion)
 MakeStack(E:entity):basic_stackable_component =
     basic_stackable_component{Entity := E, StackSize := 3, MaxStackSize := option{10}, split_prefab_type := potion}
 ```

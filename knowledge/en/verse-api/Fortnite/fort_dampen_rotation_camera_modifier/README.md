@@ -1,9 +1,18 @@
 # fort_dampen_rotation_camera_modifier
 
-> Summary: Camera modifier that smooths the camera's rotation using a critically damped spring. Each axis is damped independently, so a camera can ease into a new yaw while pitching immediately. A damping factor of zero leaves that axis undamped.
-> Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+> Summary: Camera modifier that smoothed the camera's rotation with a spring-like lag, up to v43.12.
+> Applies to: UEFN v43.12 | Module: `/Fortnite.com/SceneGraphCameras`
 
-## Declaration
+Removed from the digest in v44.00. There is no replacement that does the same thing.
+
+## What to do if you used it
+Each axis was separate, so a camera could ease into a turn while following pitch at once. Code that still refers to this type gives error 3506 from v44.00, so take those lines out.
+
+If you only want to soften sudden changes, `BoomLengthInterpolationSettings` of [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md) and `PushInterpolationSettings` of [fort_collision_push_camera_modifier](../fort_collision_push_camera_modifier/README.md) can help. They apply [critically damped](../fort_critical_damper_camera_value_interpolation_settings/README.md) interpolation to the boom length and to being pushed out of walls. They do not smooth the camera's rotation itself.
+
+See [SceneGraphCamera](../../../uefn/03_UI_Presentation/SceneGraphCamera.md) for how to put a whole camera together.
+
+## Declaration up to v43.12
 ```verse
 @available {MinUploadedAtFNVersion := 4300}
 @experimental
@@ -14,9 +23,12 @@ fort_dampen_rotation_camera_modifier<native><public> := class<concrete>(camera_m
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 - `@experimental`: experimental feature. Cannot be used on published islands
 
-## Fields
+## Fields up to v43.12
 | Field | Declaration | Description (digest) |
 | --- | --- | --- |
 | `YawDampingFactor` `@editable` | `var YawDampingFactor<native><public>:float = external {}` | Damping factor for the camera yaw. |
 | `PitchDampingFactor` `@editable` | `var PitchDampingFactor<native><public>:float = external {}` | Damping factor for the camera pitch. |
 | `RollDampingFactor` `@editable` | `var RollDampingFactor<native><public>:float = external {}` | Damping factor for the camera roll. |
+
+## Related
+- [fort_dampen_translation_camera_modifier](../fort_dampen_translation_camera_modifier/README.md)

@@ -25,7 +25,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Draw(Entry:weighted_loot_entry, Context:loot_context)<transacts>:void =
-    # MaxSelectionCount があれば、選ばれるたびに残りが減る
+    # With MaxSelectionCount, the remaining count drops each time it is selected
     if (Loot := Entry.SelectAndDecrementCount[Context]):
         Print("drawn: {Loot.Length}")
 ```

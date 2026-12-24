@@ -46,18 +46,18 @@ water_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AgentEntersWaterEvent` | `AgentEntersWaterEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` enters the water. Sends `agent` that entered the water. |
-| `AgentExitsWaterEvent` | `AgentExitsWaterEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` exits the water. Sends `agent` that exited the water. |
-| `VerticalFillingCompletedEvent` | `VerticalFillingCompletedEvent<public>:listenable(tuple()) = external {}` | Signals when the volume is filled to the water level set in the *Default Vertical Water Percentage* option. |
-| `VerticalEmptyingCompletedEvent` | `VerticalEmptyingCompletedEvent<public>:listenable(tuple()) = external {}` | Signals when the water volume is completely empty. |
+| `AgentEntersWaterEvent` | `AgentEntersWaterEvent<public>:listenable(agent) = external {}` | `agent` が水に入ったときに通知する。水に入った `agent` を送る。 |
+| `AgentExitsWaterEvent` | `AgentExitsWaterEvent<public>:listenable(agent) = external {}` | `agent` が水から出たときに通知する。水から出た `agent` を送る。 |
+| `VerticalFillingCompletedEvent` | `VerticalFillingCompletedEvent<public>:listenable(tuple()) = external {}` | ボリュームが *Default Vertical Water Percentage* オプションで設定した水位まで満たされたときに通知する。 |
+| `VerticalEmptyingCompletedEvent` | `VerticalEmptyingCompletedEvent<public>:listenable(tuple()) = external {}` | 水のボリュームが完全に空になったときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the water level in the volume to the value set in the *Default Vertical Water Percentage* option. |
-| [BeginVerticalEmptying](BeginVerticalEmptying.md) | Starts vertically emptying the water in the volume. |
-| [BeginVerticalFilling](BeginVerticalFilling.md) | Starts vertically filling the water in the volume. |
-| [StopVerticalMovement](StopVerticalMovement.md) | Stops filling or emptying the volume. |
-| [ResumeVerticalMovement](ResumeVerticalMovement.md) | Resumes either filling or emptying the volume. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Reset](Reset.md) | ボリューム内の水位を、*Default Vertical Water Percentage* オプションの値へ戻す。 |
+| [BeginVerticalEmptying](BeginVerticalEmptying.md) | ボリューム内の水を縦方向に減らし始める。 |
+| [BeginVerticalFilling](BeginVerticalFilling.md) | ボリューム内の水を縦方向に増やし始める。 |
+| [StopVerticalMovement](StopVerticalMovement.md) | ボリュームの水を増やす、または減らす動作を止める。 |
+| [ResumeVerticalMovement](ResumeVerticalMovement.md) | ボリュームの水を増やす、または減らす動作を再開する。 |

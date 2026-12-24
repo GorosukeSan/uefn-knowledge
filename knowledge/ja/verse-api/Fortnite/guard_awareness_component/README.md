@@ -38,18 +38,18 @@ guard_awareness_component<native><public> := class<final_super><epic_internal>(n
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DetectedObstacle` | `var<private> DetectedObstacle<native><public>:?entity = external {}` | Potentially detected obstacle. |
-| `DetectObstacleEvent` | `DetectObstacleEvent<native><public>:listenable(entity) = external {}` | Event when a new obstacle is detected. |
-| `ForgetObstacleEvent` | `ForgetObstacleEvent<native><public>:listenable(entity) = external {}` | Event when the current obstacle was forgotten. |
-| `PrimaryThreat` | `var<private> PrimaryThreat<native><public>:?npc_target_info = external {}` | Information about the primary threat. |
-| `PrimaryThreatChangeEvent` | `PrimaryThreatChangeEvent<native><public>:listenable(npc_target_info) = external {}` | Event when the primary threat has changed. |
-| `AlertLevel` | `var<private> AlertLevel<native><public>:guard_alert_level = external {}` | Current alert level. |
-| `AlertLevelChangeEvent` | `AlertLevelChangeEvent<native><public>:listenable(guard_alert_level) = external {}` | Event when the alert level has changed. |
+| `DetectedObstacle` | `var<private> DetectedObstacle<native><public>:?entity = external {}` | 検出した可能性のある障害物。 |
+| `DetectObstacleEvent` | `DetectObstacleEvent<native><public>:listenable(entity) = external {}` | 新しい障害物を検出したときのイベント。 |
+| `ForgetObstacleEvent` | `ForgetObstacleEvent<native><public>:listenable(entity) = external {}` | 今の障害物を忘れたときのイベント。 |
+| `PrimaryThreat` | `var<private> PrimaryThreat<native><public>:?npc_target_info = external {}` | 最も優先する脅威の情報。 |
+| `PrimaryThreatChangeEvent` | `PrimaryThreatChangeEvent<native><public>:listenable(npc_target_info) = external {}` | 最も優先する脅威が変わったときのイベント。 |
+| `AlertLevel` | `var<private> AlertLevel<native><public>:guard_alert_level = external {}` | 今の警戒レベル。 |
+| `AlertLevelChangeEvent` | `AlertLevelChangeEvent<native><public>:listenable(guard_alert_level) = external {}` | 警戒レベルが変わったときのイベント。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetAlertLevel](GetAlertLevel.md) | Get the current alert level for a specific target. |
+| `GetAlertLevel` | 指定した`Target`に対する現在の警戒レベル`guard_alert_level`を返す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

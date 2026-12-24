@@ -33,6 +33,6 @@ destroy_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人が目標を破壊したことにする。
+        # Counts the objective as destroyed by whoever pressed it.
         Device.Destroy(Agent)
 ```

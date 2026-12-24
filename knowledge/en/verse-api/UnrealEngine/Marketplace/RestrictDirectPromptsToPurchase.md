@@ -22,7 +22,7 @@ using { /UnrealEngine.com/Marketplace }
 using { /Verse.org/Simulation }
 
 CanPrompt(Player:player)<reads>:logic =
-    # 直接の購入案内に制限があるプレイヤーでは成功する
+    # Succeeds for players with restrictions on direct purchase prompts
     if (RestrictDirectPromptsToPurchase[Player]):
         false
     else:

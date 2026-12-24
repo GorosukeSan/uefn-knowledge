@@ -11,8 +11,8 @@ creative_object_interface<native><public> := interface<epic_internal>(positional
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetTags](GetTags.md)（拡張） | Returns a queryable `tag_view` which can be used to query the tags on `CreativeObject`. |
-| [GetPlayspace](GetPlayspace.md)（拡張） | Returns the `fort_playspace` that `CreativeObject` belongs to. |
+| [GetTags](GetTags.md)（拡張） | `CreativeObject` のタグを調べられる `tag_view` を返す。 |
+| `GetPlayspace`（拡張） | `CreativeObject` が属する `fort_playspace` を返す。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# FreeFallMaxLateralSpeed を設定する（公開フィールド FreeFallMaxLateralSpeed で読める）。
+# Sets FreeFallMaxLateralSpeed (readable through the public field FreeFallMaxLateralSpeed).
 setfreefallmaxlateralspeed_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

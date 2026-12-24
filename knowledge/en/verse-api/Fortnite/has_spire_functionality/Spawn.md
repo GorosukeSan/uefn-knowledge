@@ -21,7 +21,7 @@ Spawn<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# スパイアをスポーンさせ、表示してコリジョンを有効にする。すでにスポーン済み、または破壊済みの場合は何もしない。
+# Spawns the spire, shows it and enables collision. Does nothing if it has already spawned or is destroyed.
 spawn_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}

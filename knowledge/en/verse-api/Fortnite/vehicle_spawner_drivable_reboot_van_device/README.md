@@ -80,9 +80,9 @@ vehicle_spawner_drivable_reboot_van_device<public> := class<concrete><final>(veh
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [EnableReboot](EnableReboot.md) | Enable the device. |
-| [DisableReboot](DisableReboot.md) | Disable the device. |
-| [IsEnabledReboot](IsEnabledReboot.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [EnableRevive](EnableRevive.md) | Enable the revival seat. |
-| [DisableRevive](DisableRevive.md) | Disable the revival seat. |
-| [IsEnabledRevive](IsEnabledRevive.md) | Succeeds if the revival seat is enabled, fails if it's disabled. |
+| `EnableReboot` | Enable the device. |
+| `DisableReboot` | Disable the device. |
+| `IsEnabledReboot` | Succeeds if the device is enabled, fails if it's disabled. |
+| `EnableRevive` | Enable the revival seat. |
+| `DisableRevive` | Disable the revival seat. |
+| `IsEnabledRevive` | Succeeds if the revival seat is enabled, fails if it's disabled. |

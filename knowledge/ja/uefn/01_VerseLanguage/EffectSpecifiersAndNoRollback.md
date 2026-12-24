@@ -272,7 +272,7 @@ v44.10のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に�
 
 クライアントの`<predicts>`からは、transform_componentを新しく足せません。予測で動かすentityには、サーバーで組み立てるときなど、`<predicts>`の外でtransform_componentを付けておきましょう。
 
-クライアントで`SetGlobalTransform`を呼ぶと手元のコピーだけが動き、後から複製された値で確定か補正がされます。キャラクターの移動のようにScene Graphの外が動かしているtransformは、書いても後でサーバーの値に戻されます。
+クライアントで`SetGlobalTransform`を呼ぶと手元のコピーだけが動き、後から複製された値で確定か補正がされます。キャラクターの移動のようにScene Graphの外が動かしているtransformは、クライアントから書いても受け付けられません（digestの説明、v44.10）。
 
 自分か祖先がentity以外のoriginに従っているtransformは、`<predicts>`からの読み書きを拒否されます。再シミュレーションで、そのoriginを巻き戻せないためです。
 

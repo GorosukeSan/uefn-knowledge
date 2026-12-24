@@ -44,7 +44,7 @@ addmaplayer_example := class<final_super>(component):
         Layer := MakeLayer()
         Result := Entity.AddMapLayer(Layer)
         if (Result.GetSuccess[]):
-            Print("マップ層を登録した")
+            Print("Map layer registered")
         else:
-            Print("登録できなかった（ワールドにない、または登録済み）")
+            Print("Could not register (not in the world, or already registered)")
 ```

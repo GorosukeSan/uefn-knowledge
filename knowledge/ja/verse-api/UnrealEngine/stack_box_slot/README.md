@@ -1,7 +1,91 @@
 # stack_box_slot
 
-> 要約: `stack_box` ウィジェット用のスロット構造体。子ウィジェット、配置、パディング、配分 `Distribution` を持つ。
+> 要約: [stack_box](../stack_box/README.md)に並べる1つ分の設定です。余白、そろえ方、残りの場所をどれだけもらうかを決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 使い方
+名前と点数を左右に離した行を作り、縦に積む例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+PlainText<localizes>(Text:string):message = "{Text}"
+ScoreNumber<localizes>(Score:int):message = "{Score}"
+
+ranking_row := struct:
+    Name:string
+    Score:int
+
+ranking_board_device := class(creative_device):
+
+    @editable
+    ShowButton:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Agent := ShowButton.InteractedWithEvent.Await()
+            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
+                Board := MakeBoard()
+                PlayerUI.AddWidget(Board)
+                Sleep(5.0)
+                PlayerUI.RemoveWidget(Board)
+
+    MakeBoard():canvas =
+        Rows := array:
+            ranking_row{Name := "Alpha", Score := 1200}
+            ranking_row{Name := "Bravo", Score := 950}
+            ranking_row{Name := "Charlie", Score := 80}
+        RowSlots := for (Index -> Row : Rows):
+            # 2行目から上を空ける
+            TopGap := if (Index > 0) then 12.0 else 0.0
+            stack_box_slot:
+                HorizontalAlignment := horizontal_alignment.Fill
+                VerticalAlignment := vertical_alignment.Top
+                Padding := margin{Top := TopGap}
+                Widget := MakeRow(Row)
+        List := stack_box{Orientation := orientation.Vertical, Slots := RowSlots}
+        # 幅400・高さ200。左上から(100, 100)
+        ListSlot := MakeCanvasSlot(List, vector2{X := 100.0, Y := 100.0}, ?Size := vector2{X := 400.0, Y := 200.0})
+        canvas{Slots := array{ListSlot}}
+
+    MakeRow(Row:ranking_row):stack_box =
+        stack_box:
+            Orientation := orientation.Horizontal
+            Slots := array:
+                # 残りの幅を全部もらい、左にそろえる
+                stack_box_slot:
+                    Distribution := option{1.0}
+                    HorizontalAlignment := horizontal_alignment.Left
+                    Widget := text_block{DefaultText := PlainText(Row.Name), DefaultTextColor := NamedColors.White}
+                stack_box_slot:
+                    Widget := text_block{DefaultText := ScoreNumber(Row.Score), DefaultTextColor := NamedColors.Yellow}
+```
+
+名前のスロットにだけ`Distribution := option{1.0}`を付けています。残りの幅を名前がもらうので、点数は右端へ押し出されます。
+
+行を積む側では`HorizontalAlignment := horizontal_alignment.Fill`と書いて、行を板の幅いっぱいに広げています。省くと行は文字の幅のまま中央に置かれ、右端がそろいません。
+
+## 残りの場所の分け方
+`Distribution`は、並ぶ向きの残りを分ける割合です。
+
+| 書き方 | もらう場所 |
+| --- | --- |
+| 省く（`false`） | ウィジェットがほしい大きさの分だけ |
+| `option{1.0}`が1つ | 残りの全部 |
+| `option{1.0}`と`option{2.0}` | 残りを1対2で分ける |
+
+残りを分けるには、`stack_box`自身に決まった幅や高さが必要です。`SizeToContent`の`canvas_slot`へ入れると中身の大きさまで縮むので、残りがありません。
+
+そろえ方（`HorizontalAlignment`・`VerticalAlignment`）は、もらった場所の中での位置です。
+
+## 動きと注意点
+- そろえ方を省くと、縦も横も`Center`です（v44.00）。左にそろえたい一覧では`Left`、広げたい行では`Fill`を必ず書いてください。
+- 項目の間を空けるときは、2つ目以降の上側だけに`Padding`を付けると、上下の端に余分なすき間が出ません。
 
 ## 宣言
 ```verse
@@ -26,17 +110,7 @@ stack_box_slot<native><public> := struct:
     Distribution<native><public>:?float = external {}
 ```
 
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Widget` | `Widget<native><public>:widget` | The widget assigned to this slot. |
-| `HorizontalAlignment` | `HorizontalAlignment<native><public>:horizontal_alignment = external {}` | Horizontal alignment of the widget inside the slot. This alignment is only applied after the layout space for the widget slot is created and determines the widg |
-| `VerticalAlignment` | `VerticalAlignment<native><public>:vertical_alignment = external {}` | Vertical alignment of the widget inside the slot. This alignment is only applied after the layout space for the widget slot is created and determines the widget |
-| `Padding` | `Padding<native><public>:margin = external {}` | Empty distance in pixels that surrounds the widget inside the slot. Assumes 1080p resolution. |
-| `Distribution` | `Distribution<native><public>:?float = external {}` | The available space will be distributed proportionally. If not set, the slot will use the desired size of the widget. |
-
-## 実機での挙動
-- v44.00: `stack_box_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0・`Distribution` は `false`。画面でも、縦の stack_box では子が上から希望サイズのまま並び、横方向は中央に出た（横の stack_box では左から並び、縦方向が中央）。幅いっぱいに広げるなら `Fill` を書く。
-
-## 仕様（宣言）
-- 実機: 片方だけ `Distribution := 1.0` にした縦の stack_box を足して画面に載せられた（親は stack_box になった）。
+## 関連
+- [horizontal_alignment](../horizontal_alignment/README.md)
+- [vertical_alignment](../vertical_alignment/README.md)
+- [margin](../margin/README.md)

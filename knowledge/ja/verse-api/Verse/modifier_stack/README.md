@@ -28,8 +28,8 @@ modifier_stack<native><public>(t:type) := class(modifier(t)):
 | --- | --- |
 | [Verse_modifier_stack_Variance_Inherited](Verse_modifier_stack_Variance_Inherited.md) |  |
 | [Verse_modifier_stack_Variance](Verse_modifier_stack_Variance.md) |  |
-| [Evaluate](Evaluate.md) | Returns a t which is the input evaluated against each modifier in the stack, executed in stack order. |
-| [AddModifier](AddModifier.md) | Add a Modifier to the end of the stack, so it is evaluated after all existing modifiers. Returns a cancelable which can |
+| [Evaluate](Evaluate.md) | 入力をスタックの modifier に順に通した値を返す。 |
+| [AddModifier](AddModifier.md) | modifier をスタックの最後に加える（既存のものの後で評価される）。外すための cancelable を返す。 |
 
 ## 注意点
 - 公式ドキュメント（https://dev.epicgames.com/documentation/fortnite/build-reusable-steps-with-the-modifier-stack-api-in-fortnite 。実機ではない）: stack の途中や先頭へ modifier を差し込む方法は無い。後ろに回したい modifier を Cancel して、新しいものの後で積み直す（Cancel の cancelable を配列で持っておく）。`AddModifier` は常に末尾に足す。Cancel した分の代わりは入らず、残りの modifier がそのまま評価される。

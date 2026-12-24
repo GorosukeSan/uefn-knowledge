@@ -123,12 +123,12 @@ tracker_device<public> := class<concrete><final>(creative_device_base):
 | [Load](Load.md) | Loads tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
 | [LoadForAll](LoadForAll.md) | Loads tracked progress for all valid `agent`s. Only valid if *Use Persistence* is set to *Use*. |
 | [ClearPersistence](ClearPersistence.md) | Clears tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
-| [SetDescriptionText](SetDescriptionText.md) | Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 64 character l |
+| `SetDescriptionText` | Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 64 character limit. |
 | [SetTarget](SetTarget.md) | Sets the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= TargetValue <= 100 |
 | [GetTarget](GetTarget.md) | Returns the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= GetTarget <= 10 |
 | [SetValue](SetValue.md) | Sets the current tracked value for the device for all active players. |
 | [GetValue](GetValue.md) | Returns the current total tracked value for all players. |
-| [SetTitleText](SetTitleText.md) | Sets the title for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 32 character limit |
+| `SetTitleText` | Sets the title for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 32 character limit. |
 | [IsActive](IsActive.md) | Is true if `Agent` currently has the tracker active. |
 | [HasReachedTarget](HasReachedTarget.md) | Is true if `Agent` has reached the *TargetValue* for the tracker. |
 | [GetActiveAgents](GetActiveAgents.md) | Returns an array of agents that currently have this tracker active. |

@@ -28,5 +28,5 @@ incrementtargetcount_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Device.IncrementTargetCount()
-        Print("目標 {Device.GetTargetCount()} 人")
+        Print("Target: {Device.GetTargetCount()}")
 ```

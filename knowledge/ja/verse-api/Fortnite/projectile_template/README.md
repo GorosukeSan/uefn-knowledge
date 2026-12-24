@@ -17,4 +17,4 @@ projectile_template<native><public> := class<concrete>(entity):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ProjectileComponent` | `ProjectileComponent<native><public>:?fort_projectile_component = external {}` | Projectile component required to define the behavior of the projectile. Can be changed in derived entities. |
+| `ProjectileComponent` | `ProjectileComponent<native><public>:?fort_projectile_component = external {}` | projectile の挙動を定義するために必要な projectile の component。派生した entity で変更できる。 |

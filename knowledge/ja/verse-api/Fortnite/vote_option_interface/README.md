@@ -38,14 +38,14 @@ vote_option_interface<public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CastVoteEvent` | `CastVoteEvent<public>:listenable(agent)` | Triggered when a vote is cast by ‘agent’ |
-| `WinVoteEvent` | `WinVoteEvent<public>:listenable(?agent)` | Triggered if this option wins the vote. |
+| `CastVoteEvent` | `CastVoteEvent<public>:listenable(agent)` | ‘agent’ が投票したときに発生する。 |
+| `WinVoteEvent` | `WinVoteEvent<public>:listenable(?agent)` | この選択肢が投票に勝ったときに発生する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [CastVote](CastVote.md) | Attempts to cast a vote for ‘Agent’ If the voting agent has votes remaining and the voting group has started a vote, the |
-| [GetVoteCount](GetVoteCount.md) | Returns the total votes cast for this option. |
-| [GetVoteGroup](GetVoteGroup.md) | Returns the group device this option corresponds to, if any. Fails if the option is not in a group, or there is no corre |
-| [HasAgentVoted](HasAgentVoted.md) | Succeeds if `Agent` has voted for this option, fails if not. |
-| [GetOptionDescription](GetOptionDescription.md) | The string to display to the user when choosing which option to select. |
+| [CastVote](CastVote.md) | `Agent` の票をこの選択肢に投じようと試みる。投票グループが投票を開始していて、`Agent` に残り票があれば成功し、なければ失敗する（`<decides>`）。 |
+| [GetVoteCount](GetVoteCount.md) | この選択肢に投じられた票の合計を返す。 |
+| [GetVoteGroup](GetVoteGroup.md) | この選択肢に対応するグループデバイスがあれば `?vote_group_device` として返す。グループに属していない場合や、同じ ID のグループデバイスがない場合は失敗する。 |
+| [HasAgentVoted](HasAgentVoted.md) | `Agent` がこの選択肢に投票済みなら成功し、していなければ失敗する。失敗することがある（`<decides>`）。 |
+| [GetOptionDescription](GetOptionDescription.md) | ユーザーが選択肢を選ぶときに表示するテキスト（`message`）を返す。 |

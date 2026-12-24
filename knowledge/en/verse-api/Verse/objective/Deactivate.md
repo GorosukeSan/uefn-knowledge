@@ -23,7 +23,7 @@ using { /Verse.org/Simulation }
 
 Stop(O:objective)<transacts>:logic =
     R := O.Deactivate()
-    # 実行中でなければエラーになる
+    # Error if it is not running
     if (R.GetSuccess[]):
         true
     else:

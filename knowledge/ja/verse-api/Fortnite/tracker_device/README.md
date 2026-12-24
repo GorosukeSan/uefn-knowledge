@@ -104,34 +104,34 @@ tracker_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CompleteEvent` | `CompleteEvent<public>:listenable(agent) = external {}` | Signaled when the tracked value reaches `GetTarget` for an `agent`. Sends the `agent` that reached `GetTarget` for their tracked value. |
+| `CompleteEvent` | `CompleteEvent<public>:listenable(agent) = external {}` | ある `agent` の追跡値が `GetTarget` に達したときに通知する。追跡値が `GetTarget` に達した `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Reset](Reset.md) | Resets the progress for `Agent` (and any `agent`s sharing progress). |
-| [Assign](Assign.md) | Assigns the device to `Agent` (and any `agent`s sharing progress). |
-| [AssignToAll](AssignToAll.md) | Assigns this device to all valid `agent`s. |
-| [Remove](Remove.md) | Removes this device from `Agent` (and any `agent`s sharing progress). |
-| [RemoveFromAll](RemoveFromAll.md) | Removes this device from all valid `agent`s. |
-| [Complete](Complete.md) | The objective immediately completes. |
-| [Increment](Increment.md) | Increases the tracked value by *Amount to Change on Received Signal* for `Agent`. |
-| [Decrement](Decrement.md) | Decrease the tracked value by *Amount to Change on Received Signal* for `Agent`. |
-| [IncreaseTargetValue](IncreaseTargetValue.md) | Increases the target value for `Agent` by 1. |
-| [DecreaseTargetValue](DecreaseTargetValue.md) | Decreases the target value for `Agent` by 1. |
-| [Save](Save.md) | Saves tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
-| [Load](Load.md) | Loads tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
-| [LoadForAll](LoadForAll.md) | Loads tracked progress for all valid `agent`s. Only valid if *Use Persistence* is set to *Use*. |
-| [ClearPersistence](ClearPersistence.md) | Clears tracked progress for `Agent`. Only valid if *Use Persistence* is set to *Use*. |
-| [SetDescriptionText](SetDescriptionText.md) | Sets a description for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 64 character l |
-| [SetTarget](SetTarget.md) | Sets the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= TargetValue <= 100 |
-| [GetTarget](GetTarget.md) | Returns the target value that must be achieved in order for `CompleteEvent` to trigger. Clamped to `0 <= GetTarget <= 10 |
-| [SetValue](SetValue.md) | Sets the current tracked value for the device for all active players. |
-| [GetValue](GetValue.md) | Returns the current total tracked value for all players. |
-| [SetTitleText](SetTitleText.md) | Sets the title for the `tracker_device`, which is displayed if *Show on HUD* is enabled. `Text` has a 32 character limit |
-| [IsActive](IsActive.md) | Is true if `Agent` currently has the tracker active. |
-| [HasReachedTarget](HasReachedTarget.md) | Is true if `Agent` has reached the *TargetValue* for the tracker. |
-| [GetActiveAgents](GetActiveAgents.md) | Returns an array of agents that currently have this tracker active. |
+| [Reset](Reset.md) | agent の値を初期値に戻す。 |
+| [Assign](Assign.md) | agent にこのトラッカーを割り当てる。 |
+| [AssignToAll](AssignToAll.md) | 全員にこのトラッカーを割り当てる。 |
+| [Remove](Remove.md) | agent からこのトラッカーを外す。 |
+| [RemoveFromAll](RemoveFromAll.md) | 全員からこのトラッカーを外す。 |
+| [Complete](Complete.md) | CompleteEvent を出し、agent の割り当てを外す。値は変わらず、HasReachedTarget も成功にならない。 |
+| [Increment](Increment.md) | agent の値を 1 増やす。 |
+| [Decrement](Decrement.md) | agent の値を 1 減らす。 |
+| [IncreaseTargetValue](IncreaseTargetValue.md) | agent の目標値を 1 増やす。 |
+| [DecreaseTargetValue](DecreaseTargetValue.md) | agent の目標値を 1 減らす。 |
+| [Save](Save.md) | `Agent` の追跡中の進捗を保存する。 |
+| [Load](Load.md) | `Agent` の追跡中の進捗を読み込む。 |
+| [LoadForAll](LoadForAll.md) | 有効なすべての `agent` の追跡中の進捗を読み込む。 |
+| [ClearPersistence](ClearPersistence.md) | `Agent` の追跡中の進捗を消去する。 |
+| `SetDescriptionText` | HUD に出す説明を変える。 |
+| [SetTarget](SetTarget.md) | 目標の値を設定する。 |
+| [GetTarget](GetTarget.md) | 目標の値を返す。 |
+| [SetValue](SetValue.md) | 今の値を設定する（全体・チーム番号・agent ごとの 3 種類）。 |
+| [GetValue](GetValue.md) | 今の値を返す（全体・チーム番号・agent）。 |
+| `SetTitleText` | HUD に出す題名を変える。 |
+| [IsActive](IsActive.md) | agent に割り当て中なら成功する。 |
+| [HasReachedTarget](HasReachedTarget.md) | agent の値が目標に届いていれば成功する。 |
+| [GetActiveAgents](GetActiveAgents.md) | 割り当て中の agent の一覧を返す。 |
 
 ## 実機での挙動
 - v44.00: `置いたままの GetTarget / GetValue() / GetActiveAgents` → `target=10 value=0 active=1`

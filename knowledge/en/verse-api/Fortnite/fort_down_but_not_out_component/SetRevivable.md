@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# ダウン状態で蘇生できるかどうかを `logic` で設定する。
+# Sets with a `logic` whether the downed player can be revived.
 setrevivable_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

@@ -74,7 +74,7 @@ quest<native><public> := class<abstract>(objective):
 ```verse
 using { /Verse.org/Progression }
 
-# 何もしない quest（Collection だけ渡して作る）
+# A quest that does nothing (made by passing only a Collection)
 plain_quest := class(quest){}
 
 Make(Co:quest_collection)<transacts>:quest =

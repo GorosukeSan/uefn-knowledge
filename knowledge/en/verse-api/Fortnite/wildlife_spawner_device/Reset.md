@@ -27,6 +27,6 @@ reset_example := class(creative_device):
     Device:wildlife_spawner_device = wildlife_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 総出現数の数えを戻す。
+        # Resets the total spawn count.
         Device.Reset()
 ```

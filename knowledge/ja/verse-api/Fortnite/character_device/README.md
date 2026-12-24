@@ -30,16 +30,16 @@ character_device<public> := class<concrete>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `InteractedWithEvent` | `InteractedWithEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` interacts with this device. Sends the `agent` that interacted with this device. |
+| `InteractedWithEvent` | `InteractedWithEvent<public>:listenable(agent) = external {}` | `agent` がこの device を操作したときに通知する。この device を操作した `agent` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Show](Show.md) | Shows this device. |
-| [Hide](Hide.md) | Hides this device. |
-| [PlayEmote](PlayEmote.md) | Plays an emote on the character created by this device. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Show` | このデバイスを表示する。 |
+| `Hide` | このデバイスを隠す。 |
+| `PlayEmote` | このデバイスが作ったキャラクターにエモートを再生させる。 |
 
 ## 注意点
 - 公式ドキュメントでは、キャラクターを操作できるのは Interact Type が Send Event Only のときだけ（既定は Do Not Interact）。このときだけ Interaction Text（150 文字まで）と Interact Time が出る。`InteractedWithEvent` を使うなら、先に Interact Type を Send Event Only にする。

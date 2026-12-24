@@ -30,14 +30,14 @@ using { /Verse.org/Simulation/Tags }
 door_tag := class(tag){}
 other_tag := class(tag){}
 
-# 指定した種類のタグが付いているかを調べる。
+# Checks whether a tag of the given type is attached.
 containstag_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
 
     OnBegin<override>()<suspends>:void =
         if (Prop.ContainsTag[door_tag]):
-            Print("door_tag が付いている")
+            Print("door_tag is attached")
         else:
-            Print("door_tag は付いていない")
+            Print("door_tag is not attached")
 ```

@@ -1,6 +1,6 @@
 # cosmetic.GetName
 
-> 要約: Display name, read from the default style's prefab.
+> 要約: 表示名。デフォルトスタイルの prefab から読み取る。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 宣言

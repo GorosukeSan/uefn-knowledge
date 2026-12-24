@@ -24,7 +24,7 @@ using { /Fortnite.com/FortPlayerUtilities }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 観戦者が見ている agent を返す。観戦していなければ失敗する。
+# Returns the agent the spectator is watching. Fails if they are not spectating.
 getspectatedagent_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -34,7 +34,7 @@ getspectatedagent_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Target := Agent.GetSpectatedAgent[]):
-            Print("観戦中の相手が取れた")
+            Print("Got the spectated agent")
         else:
-            Print("観戦していない")
+            Print("Not spectating")
 ```

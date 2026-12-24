@@ -51,7 +51,7 @@ using { /Verse.org/Verse }
 vinfo := class(has_voice_member_info):
     var CanBroadcast<override>:logic = true
 
-# どの種類のチャンネルでも、基底の chat_channel で止められる
+# Any kind of channel can be stopped through the base chat_channel
 Mute(C:chat_channel(vinfo)):void =
     C.Disable()
 ```

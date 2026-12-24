@@ -29,10 +29,10 @@ hearing_detection_event<public> := class(sense_detection_event):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Emitter` | `Emitter<public>:component_handle(hearing_emitter_component)` | The `hearing_emitter_component` that produced this detection. |
-| `Detector` | `Detector<public>:hearing_detector_handle` | The `hearing_detector_component` that observed this detection. |
-| `DetectionState` | `DetectionState<override>:sense_detection_state` | Active or Inactive for passive audible sources. Instant for one-shot pulses fired via Emit. |
-| `HearingData` | `HearingData<public>:hearing_data` | Snapshot of the hearing_data at event time. |
+| `Emitter` | `Emitter<public>:component_handle(hearing_emitter_component)` | この検知を発生させた `hearing_emitter_component`。 |
+| `Detector` | `Detector<public>:hearing_detector_handle` | この検知を観測した `hearing_detector_component`。 |
+| `DetectionState` | `DetectionState<override>:sense_detection_state` | 受動的に聞こえ続ける音源では Active または Inactive。Emit で発した単発のパルスでは Instant。 |
+| `HearingData` | `HearingData<public>:hearing_data` | イベント発生時点の hearing_data のスナップショット。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

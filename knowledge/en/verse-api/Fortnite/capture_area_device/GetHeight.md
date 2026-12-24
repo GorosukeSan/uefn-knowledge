@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 占領エリアの高さ（m）を返す。
+# Returns the height (m) of the capture area.
 getheight_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}
 
     OnBegin<override>()<suspends>:void =
         Value := Target.GetHeight()
-        Print("GetHeight の値: {Value}")
+        Print("GetHeight value: {Value}")
 ```

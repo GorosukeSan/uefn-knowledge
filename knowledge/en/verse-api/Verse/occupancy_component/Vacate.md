@@ -26,6 +26,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Leave(Seat:occupancy_component)<transacts>:void =
-    # 占有されていなければ何もしない
+    # Does nothing if not occupied
     Seat.Vacate()
 ```

@@ -42,13 +42,13 @@ fort_auto_rotate_camera_modifier_settings<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `IsEnabled` `@editable` | `var IsEnabled<native><public>:logic = external {}` | Whether to enable auto-rotation |
-| `Direction` `@editable` | `Direction<native><public>:fort_camera_auto_rotate_direction = external {}` | The direction to re-align towards |
-| `WaitTime` `@editable` | `WaitTime<native><public>:float = external {}` | The time in seconds, to wait before re-aligning. |
-| `DisableThreshold` `@editable` | `DisableThreshold<native><public>:float = external {}` | The minimum player-induced/manual rotation in radians, to deactivate auto-rotation. |
-| `ShouldAutoRotateYaw` `@editable` | `ShouldAutoRotateYaw<native><public>:logic = external {}` | Whether to auto-rotate yaw. |
-| `ShouldAutoRotatePitch` `@editable` | `ShouldAutoRotatePitch<native><public>:logic = external {}` | Whether to auto-rotate pitch. |
-| `InterpolationSettings` `@editable` | `InterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when re-aligning towards the auto-rotate direction. |
+| `IsEnabled` `@editable` | `var IsEnabled<native><public>:logic = external {}` | 自動回転を有効にするかどうか。 |
+| `Direction` `@editable` | `Direction<native><public>:fort_camera_auto_rotate_direction = external {}` | 向きを戻す先の方向。 |
+| `WaitTime` `@editable` | `WaitTime<native><public>:float = external {}` | 向きを戻し始めるまで待つ時間（秒）。 |
+| `DisableThreshold` `@editable` | `DisableThreshold<native><public>:float = external {}` | 自動回転を止めるのに必要な、プレイヤーの操作（手動）による最小の回転量（ラジアン）。 |
+| `ShouldAutoRotateYaw` `@editable` | `ShouldAutoRotateYaw<native><public>:logic = external {}` | yaw を自動回転するかどうか。 |
+| `ShouldAutoRotatePitch` `@editable` | `ShouldAutoRotatePitch<native><public>:logic = external {}` | pitch を自動回転するかどうか。 |
+| `InterpolationSettings` `@editable` | `InterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | 自動回転の方向へ向きを戻すときに使う補間設定。 |
 
 ## 挙動のまとめ
 - 既定値: IsEnabled false・Direction Facing・WaitTime 1.0 秒・DisableThreshold 0.000175 rad（約 0.01 度）・ShouldAutoRotateYaw / Pitch true・InterpolationSettings は基底の `fort_camera_value_interpolation_settings`（v44.00、boom arm の既定 と単独で作った既定）。

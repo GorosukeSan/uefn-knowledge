@@ -65,7 +65,9 @@ if (Q := Total / Count):        # fails if Count = 0
 ```
 
 ### 4. The range of int differs by runtime
-An int in the Verse VM is arbitrary precision, but BPVM (the current UEFN runtime) uses 64 bits, and overflow is a runtime error. An int beyond 64 bits can be neither string-interpolated nor persisted (-> [PersistableTypeRules](PersistableTypeRules.md)). Keep accumulated values within 64 bits.
+On BPVM an int has 64 bits, and a calculation that overflows is a runtime error at that point. On VerseVM an int has arbitrary precision, so the calculation itself does not stop (v44.00 sessions). However, formatting a value beyond 64 bits or passing it to `Mod` is a runtime error there ([verse-language/int](../../verse-language/int.md)).
+
+An int beyond 64 bits cannot be persisted either (-> [PersistableTypeRules](PersistableTypeRules.md)). Keep accumulated values within 64 bits. To tell which VM is running, see [UseVerseVmOption](../05_Tooling_AIWorkflow/UseVerseVmOption.md).
 ```verse
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))
 ```

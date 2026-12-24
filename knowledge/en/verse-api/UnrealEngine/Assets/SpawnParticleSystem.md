@@ -26,6 +26,6 @@ using { /Verse.org/SpatialMath }
 using { /Verse.org/Simulation }
 
 Burst(Effect:particle_system, Where:vector3)<transacts>:cancelable =
-    # 返る cancelable で途中で止められる
+    # The returned cancelable can stop it midway
     SpawnParticleSystem(Effect, Where, ?StartDelay := 0.5)
 ```

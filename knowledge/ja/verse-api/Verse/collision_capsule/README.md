@@ -17,8 +17,8 @@ collision_capsule<native><public> := class(collision_element):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Radius` | `var Radius<public>:float = external {}` | The radius of the capsule |
-| `Length` | `var Length<public>:float = external {}` | The length of the capsule's cylindrical section (distance between the two end cap centers) |
+| `Radius` | `var Radius<public>:float = external {}` | カプセルの半径。 |
+| `Length` | `var Length<public>:float = external {}` | カプセルの円柱部分の長さ（両端の半球の中心間の距離）。 |
 
 ## 実機での挙動
 - v44.10: 作って置いただけでは人は乗れず、壁にもならない。`FindOverlapHits` / `FindSweepHits` に渡す形として使う。当たりの結果で得た `TargetVolume` を書き換えても元の mesh は変わらない（→ MeshCollision）

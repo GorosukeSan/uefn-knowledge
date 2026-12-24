@@ -1,7 +1,61 @@
 # entity.FindSweepHits
 
-> Summary: Find objects in the scene that would intersect this entity if it were swept from its location along the Displacement vector.
+> Summary: Answers "what would I hit if I moved from here to there" without moving anything. Use it to stop something you move yourself in front of a wall, or pass a point to get a ray cast.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+| Arguments | What is swept | What is returned |
+| --- | --- | --- |
+| Displacement | The entity's own mesh from its current position | Up to the first thing that blocks it |
+| Displacement and `transform` | The entity's own mesh from the given place | Up to the first thing that blocks it |
+| Displacement, `transform`, `collision_volume` | Only the shape you pass | Everything along the way |
+
+The displacement is not a destination but a difference in world directions, in centimeters. Results are sorted nearest first.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# Goes on a dropped item. Finds the floor below and puts the item on it
+snap_to_floor_component<public> := class<final_super>(component):
+    @editable
+    MaxDropCentimeters:float = 1000.0
+
+    OnSimulate<override>()<suspends>:void =
+        if (FloorPosition := FindFloorBelow[]):
+            var NewTransform:transform = Entity.GetGlobalTransform()
+            set NewTransform.Translation = FloorPosition
+            Entity.SetGlobalTransform(NewTransform)
+        else:
+            Print("snap_to_floor: no floor below")
+
+    # Sorted nearest first, so the first hit that is not this entity is the floor
+    FindFloorBelow()<transacts><decides>:vector3 =
+        Start := Entity.GetGlobalTransform()
+        Down := vector3{Up := -MaxDropCentimeters}
+        Floors := for:
+            Hit : Entity.FindSweepHits(Down, Start, collision_point{})
+            Hit.TargetMeshHandle.GetEntity[] <> Entity
+        do:
+            Hit.ContactPosition
+        Floors[0]
+```
+
+Passing `collision_point{}` tests a line with no thickness. Because the results are sorted, the first one that passes your filter is the nearest. `ContactPosition` gives the point that was hit, `ContactNormal` the direction of the surface, and `SourceHitDistance` how far away it is.
+
+## Behavior and notes
+**To get things farther back, pass a shape.** Sweeping the entity's own mesh toward two objects in a row returned only the nearer one. Testing the same line with a point returned both (v43.12).
+
+**Anything already overlapping at the start is returned with distance 0**, such as the floor under an object you move. Decide how to treat distance 0 before using the value as the distance to a wall.
+
+**The forms that move the entity's own mesh do not move the meshes of its children.** An entity with no mesh of its own, only one on a child, found nothing (v43.12). Call it on the child that has the mesh, or pass a shape.
+
+**It can hit yourself and your children.** Passing a shape can return the calling entity, and even the forms that move your own mesh can return your children (v43.12). Filter them out as the sample does.
+
+**A mesh with `Queryable` set to false, or one that was `Disable()`d, is passed through.** A mesh with only `Collidable` set to false is still hit (v43.12).
+
+With the forms based on its own mesh, a character's entity found nothing (v44.00). To test below or in front of a person, pass a point or a shape.
 
 ## Declaration
 ```verse
@@ -11,7 +65,7 @@
 # encountered before the first block. Hits are sorted by hit distance, so the blocking hit will be last.
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3)<transacts>:generator(sweep_hit) = external {}
 
-# 同上（GlobalTransform から動かす）
+# Same as above, starting from StartGlobalTransform
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:generator(sweep_hit) = external {}
 
 # Find all objects in the scene that would intersect Volume if they were swept from GlobalTransform along the Displacement vector
@@ -19,54 +73,6 @@
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts>:generator(sweep_hit) = external {}
 ```
 
-## Arguments and return values
-| Form | What moves | Returned range |
-|---|---|---|
-| ① `(Displacement)` | The entity's mesh from its current position | The first blocking hit (1 result) and the Overlap just before it |
-| ② `(Displacement, StartGlobalTransform)` | The entity's mesh from a specified position | Same as above |
-| ③ `(Displacement, StartGlobalTransform, Volume)` | Only the volume you pass | Everything hit along the path (the digest does not say "up to the first block") |
-- `Displacement` is the movement amount in world space (cm, LUF).
-- Return value: `generator(sweep_hit)`. Nearest first.
-
-## Failures and effects
-- `<transacts>`. It does not fail.
-
-## Behavior in the editor
-(v43.12)
-| Case | Situation | Result |
-|---|---|---|
-| Overlapping at start | ① From B (already overlapping A) toward C, 500 ahead | 2 hits: A (distance 0, overlapping from the start) and C (distance 250). Source handle = B, Target handle = the mesh and entity of A / C |
-| Straight line | ① Toward Y1 and Y2 lined up in a straight line (not overlapping at first) | **1 result** (the nearer Y1, distance 200). The farther Y2 is not returned |
-| Same line | ③ `collision_point` along the same line | **2 items** (Y1 at distance 150, Y2 at distance 450) |
-| Point | ③ from above to C with a point | 1 result. `SourceComponent` is false, `SourceMeshHandle.GetComponent[]` fails, and `GetEntity[]` is not the entity that was called |
-| Descendant | ① From a parent P with a mesh, with a child Q ahead | Hits the child Q (distance 50). Your own descendants are not excluded as targets |
-| Parent without mesh | ① From a parent PE without a mesh (the child CQ has the mesh) | 0 results. The child's mesh is not used as the Source |
-| Child only hit | ① A layout where the parent P's mesh is not hit, only the child's mesh is (Overlap of ② in the same layout also gives 0 items) | 0 items |
-| Point from above | ③ with a point, from above the character downward | 2 results: the character (a non-mesh component) and the thing below it (a non-mesh component of another entity) |
-| Target side | The target's `Queryable = false` | No hit |
-| Target side | The other side's `Disable()` | Does not hit. Hits with `Collidable = false` |
-- v44.00: `FindSweepHits(300 down) of the character entity itself (no volume; the Source side handle)` → `charEntity.FindSweepHits(down300) n=0 `
-- v44.00: `Place a 0.2x cube 300 ahead and Sweep toward the character without volume` → `cubeSweep: [other comp=fail targetComp=transform@other vol=element(other) at=(-82,-95,232)][src=cube][other comp=fail targetComp=transform@other vol=element(other) at=(-111,-103,143)][src=cube]`
-
-## Notes
-- ① and ② "stop at the first block". If you want everything behind it too (a piercing bullet, etc.), check with the volume or point of ③.
-- A target that already overlaps from the start is returned with distance 0. When doing push-out checks in your own movement, decide in advance how to handle distance 0.
-- ① and ② move only the entity's own mesh. The meshes of child entities are not used. On the other hand, your own children can be hit as targets.
-- ③ can also hit the calling entity itself (same reasoning as Overlap).
-- `mesh_component.Disable()` (disables the component. It was removed not only from drawing but also from collision queries). Make an invisible but solid wall with `Visible = false` (existing know-how).
-
-## Example
-```verse
-# 点の Sweep でレイキャストの代わりにする（最初のブロック以外も返る点に注意）
-RaycastDown(Context:entity, From:vector3, Length:float)<transacts>:?entity =
-    var Result:?entity = false
-    Start := transform:
-        Translation := From
-        Rotation := IdentityRotation()
-        Scale := vector3{Left := 1.0, Up := 1.0, Forward := 1.0}
-    for (Hit : Context.FindSweepHits(vector3{Up := -Length}, Start, collision_point{})):
-        if (not Result?, Other := Hit.TargetMeshHandle.GetEntity[]):
-            set Result = option{Other}
-    Result
-```
-(This form builds in v43.10. Because a volume is passed, `Context` itself can also be hit)
+## Related
+- [Getting the thing you hit](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [Collision rules](../../../uefn/02_SceneGraphDesign/MeshCollision.md)

@@ -6,6 +6,6 @@
 ## 値
 | 名前 | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DefaultCosmeticStyle` | `DefaultCosmeticStyle<public>:cosmetic_style = external {}` | The style every cosmetic provides. Its prefab is the cosmetic's display data, and the fallback for styles the cosmetic does not provide. |
+| `DefaultCosmeticStyle` | `DefaultCosmeticStyle<public>:cosmetic_style = external {}` | すべての cosmetic が用意するスタイル。その prefab が cosmetic の表示データになり、cosmetic が用意していないスタイルの代わりにも使われる。 |
 
 ## 関数

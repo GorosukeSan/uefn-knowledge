@@ -39,16 +39,16 @@ timeline_element_span<native><public> := class<abstract>(timeline_element):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BeginTime` `@editable` | `var<private> BeginTime<native><public>:float = external {}` | The time this span begins. Defaults to 0.0.Must be <> NaN and <= EndTime in order for it to be updated or queriedMay be +/- Inf |
-| `EndTime` `@editable` | `var<private> EndTime<native><public>:float = external {}` | The time this span ends. Defaults to Inf.Must be <> NaN and >= BeginTime in order for it to be updated or queriedMay be +/- Inf. |
+| `BeginTime` `@editable` | `var<private> BeginTime<native><public>:float = external {}` | この span が始まる時刻。デフォルトは 0.0。更新やクエリの対象になるには、NaN でなく EndTime 以下である必要がある。+/- Inf でもよい。 |
+| `EndTime` `@editable` | `var<private> EndTime<native><public>:float = external {}` | この span が終わる時刻。デフォルトは Inf。更新やクエリの対象になるには、NaN でなく BeginTime 以上である必要がある。+/- Inf でもよい。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetRange](SetRange.md) | Called to modify the timeline's range by assigning its begin and end times. |
-| [Begin](Begin.md) | Called when the timeline's update range, specified by `Range` first enters this element's spanReturns an optional interr |
-| [Update](Update.md) | Called when the timeline is updated with a range that overlaps this span's range.Returns an optional interrupt reason th |
-| [End](End.md) | Called when this element will no longer update having previously had `Begin` called.This may happen if an Update occurs |
+| [SetRange](SetRange.md) | 区間の BeginTime と EndTime をまとめて設定する。 |
+| [Begin](Begin.md) | `Range` で指定される timeline の更新範囲が、この要素の span に最初に入ったときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新を途中で打ち切る。 |
+| [Update](Update.md) | この span の範囲に重なる範囲で timeline が更新されたときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新ループを途中で打ち切る。 |
+| [End](End.md) | `Begin` が呼ばれたこの要素が、それ以上更新されなくなるときに呼ばれる。Update によって時刻がこの span を出た場合や、timeline 自体が終了した場合に起こる。明確な範囲を指定した `(timeline:)Update` の呼び出しでこの span が終了する場合、`Range` には指定された値が入り、それ以外では未設定になる。`Reason` は要素が終了する任意の理由で、中断や途中の打ち切りも含まれる。 |
 
 ## 仕様
 - UEFN 実機の記録: 既定値は `(0, Inf)`。`SetRange(1, 3)` → `(1, 3)`、`SetRange(5, 2)`（逆順）→ そのまま `(5, 2)`。逆順は拒否されない。

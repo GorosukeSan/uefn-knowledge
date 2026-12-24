@@ -1,6 +1,6 @@
 # Verse.Max
 
-> 要約: Returns the maximum of `X` and `Y`.
+> 要約: `X` と `Y` の大きい方を返す。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

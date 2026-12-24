@@ -1,6 +1,6 @@
 # item_component.Equip
 
-> Summary: Attempts to equip this item within the inventory it is currently in. Fails if not in an inventory or if equip_item_query_event contains any errors after querying.
+> Summary: Equips the item. Use it to make a player hold a weapon you just gave them, or switch to a certain tool.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
 
 ## Declaration
@@ -11,29 +11,50 @@
 Equip<final><native><public>()<transacts>:result(false, []equip_item_error)
 ```
 
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- `<final>`: cannot be overridden in a derived class
-- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
+## How to use it
+The item must already be in an inventory. This example switches to the next item in the weapon hotbar on each press.
 
-## Behavior summary
-- Equipping twice in a row succeeds both times, and EquipItemEvent fires only once (v44.00, the second also succeeds).
-
-## Behavior in the editor
-- v44.00: `Equip an item that was put into the inventory` → `equip=ok isEquipped=true equippedItems=1`
-- v44.00: `Equip an item that is not in the inventory` → `equipOutsideInventory=error`
-- v44.00: `Equip twice (result of the second and number of events)` → `first=ok second=ok events: add=1 remove=0 equip=1 unequip=0 changeInv=1(none->Inv) changeEq=1(t)`
-
-## Example
+(type-checked, v44.10)
 ```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
 using { /UnrealEngine.com/Itemization }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-Wear(Item:item_component)<transacts>:void =
-    R := Item.Equip()
-    if (Errors := R.GetError[]):
-        Print("equip failed: {Errors.Length}")
-    else:
-        Print("equipped")
+# Switches whoever presses the button to the next item in the weapon hotbar
+next_weapon_device := class(creative_device):
+    @editable
+    SwitchButton:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        SwitchButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
+            EquipNext(Hotbar)
+
+    EquipNext(Hotbar:fort_inventory_weapon_hotbar_component):void =
+        Items := for (ItemEntity : Hotbar.GetItems(), Item := ItemEntity.GetComponent[item_component]):
+            Item
+        # Starts from the first item when nothing is held
+        var NextIndex:int = 0
+        for (Index -> Item : Items, Item.IsEquipped[]):
+            set NextIndex = Index + 1
+        if (Next := Items[NextIndex] or Items[0]):
+            Next.Equip()
 ```
+
+A player's weapons are not on the player itself but in a [fort_inventory_weapon_hotbar_component](../../Fortnite/fort_inventory_weapon_hotbar_component/README.md) among its descendants. Find it with `FindDescendantComponents` and take each `item_component` from its contents.
+
+## Reading the result
+`Equip` is not called with `[]`; it returns a `result`. To check it, write `Result := Item.Equip()` and then `if (Result.GetSuccess[])`.
+
+It returns an error when the item is outside any inventory, or when the container refuses. Check that you are not equipping an item you have not given out yet. Calling it on an equipped item succeeds, but `EquipItemEvent` does not fire again (v44.00).
+
+## The previous item may stay equipped
+Equipping two items in a row in a custom inventory left the first one equipped too (v44.00). To allow only one, take the equipped items from `GetEquippedItems()` and `Unequip` them before equipping the next. `GetEquippedItems` cannot be called inside an `if` or `for` condition, so store the result in a variable first.
+
+## Related
+- [item_component](README.md)
+- [Weapon hotbar slots](../../../uefn/04_Gameplay_Platform/InventorySlots.md)

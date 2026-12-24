@@ -28,7 +28,7 @@ cancel_example := class(creative_device):
     Device:rng_device = rng_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 進行中の数値生成を取り消す。
+        # Cancels the number generation in progress.
         Device.Activate()
         Device.Cancel()
 ```

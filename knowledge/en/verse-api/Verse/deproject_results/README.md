@@ -28,7 +28,7 @@ deproject_results<native><public> := struct:
 using { /Verse.org/Input }
 using { /Verse.org/SpatialMath }
 
-# カメラから 10m 先の点
+# A point 10m ahead of the camera
 FarPoint(R:deproject_results):vector3 =
     R.Origin + R.Direction * 1000.0
 ```

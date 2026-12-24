@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 連続ジャンプごとの速度倍率を `[]float` で設定する。
+# Sets the velocity multiplier for each chained jump as a `[]float`.
 setjumpchainvelocityscalars_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

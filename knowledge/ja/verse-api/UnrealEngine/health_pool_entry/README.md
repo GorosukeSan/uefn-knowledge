@@ -41,14 +41,14 @@ health_pool_entry<native><public> := class<concrete><unique>:
 | --- | --- | --- |
 | `CurrentValue` `@editable` | `var CurrentValue<native><public>:float = external {}` |  |
 | `MaxValue` `@editable` | `var MaxValue<native><public>:float = external {}` |  |
-| `Tag` `@editable` | `Tag<native><public>:health_pool_tag = external {}` | The pool's identity tag; fixed at setup (non-var) so identity cannot change while the pool is live. |
-| `DamageModifiers` | `var DamageModifiers<public>:health_adjustment_modifier_stack = external {}` | Pool-layer damage modifier stack. |
-| `HealingModifiers` | `var HealingModifiers<public>:health_adjustment_modifier_stack = external {}` | Pool-layer healing modifier stack. |
+| `Tag` `@editable` | `Tag<native><public>:health_pool_tag = external {}` | プールを識別する tag。セットアップ時に固定される（var ではない）ため、プールの稼働中に識別が変わることはない。 |
+| `DamageModifiers` | `var DamageModifiers<public>:health_adjustment_modifier_stack = external {}` | プール層のダメージ modifier スタック。 |
+| `HealingModifiers` | `var HealingModifiers<public>:health_adjustment_modifier_stack = external {}` | プール層の回復 modifier スタック。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [CanProcessAdjustment](CanProcessAdjustment.md) | Gates whether this pool processes an adjustment entry; the default processes everything - override for pool-specific rul |
+| [CanProcessAdjustment](CanProcessAdjustment.md) | このプールがその増減を処理できるなら成功。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

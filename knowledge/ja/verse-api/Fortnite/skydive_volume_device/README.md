@@ -39,15 +39,15 @@ skydive_volume_device<public> := class<concrete><final>(effect_volume_device):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AgentEntersEvent` | `AgentEntersEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` enters the volume. Sends the `agent` that entered the volume. |
-| `AgentExitsEvent` | `AgentExitsEvent<public>:listenable(agent) = external {}` | Signaled when an `agent` exits the volume. Sends the `agent` that exited the volume. |
-| `ZoneOccupiedEvent` | `ZoneOccupiedEvent<public>:listenable(agent) = external {}` | Signaled when the zone changes from empty to occupied. Sends the `agent` that entered the volume. |
-| `ZoneEmptiedEvent` | `ZoneEmptiedEvent<public>:listenable(agent) = external {}` | Signaled when the zone changes from occupied to empty. Sends the `agent` that last left the volume. |
+| `AgentEntersEvent` | `AgentEntersEvent<public>:listenable(agent) = external {}` | `agent` がボリュームに入ったときに通知する。ボリュームに入った `agent` を送る。 |
+| `AgentExitsEvent` | `AgentExitsEvent<public>:listenable(agent) = external {}` | `agent` がボリュームから出たときに通知する。ボリュームから出た `agent` を送る。 |
+| `ZoneOccupiedEvent` | `ZoneOccupiedEvent<public>:listenable(agent) = external {}` | ゾーンが空の状態から誰かがいる状態に変わったときに通知する。ボリュームに入った `agent` を送る。 |
+| `ZoneEmptiedEvent` | `ZoneEmptiedEvent<public>:listenable(agent) = external {}` | ゾーンが誰かがいる状態から空の状態に変わったときに通知する。最後にボリュームを出た `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [EnableVolumeLocking](EnableVolumeLocking.md) | Enables volume locking which prevents users from leaving the volume once they've entered. |
-| [DisableVolumeLocking](DisableVolumeLocking.md) | Disables volume locking which prevents users from leaving the volume once they've entered. |
-| [IsInVolume](IsInVolume.md) | Is true when `Agent` is in the volume. |
-| [GetAgentsInVolume](GetAgentsInVolume.md) | Returns an array of agents that are currently occupying the volume. |
+| [EnableVolumeLocking](EnableVolumeLocking.md) | ボリューム内ロックを有効にして、いったん入ったユーザーがボリュームから出られないようにする。 |
+| [DisableVolumeLocking](DisableVolumeLocking.md) | ボリューム内ロックを無効にする。 |
+| [IsInVolume](IsInVolume.md) | `Agent` がボリューム内にいれば成功する。失敗することがある（`<decides>`）。 |
+| [GetAgentsInVolume](GetAgentsInVolume.md) | 現在ボリューム内にいるエージェントの配列を返す。 |

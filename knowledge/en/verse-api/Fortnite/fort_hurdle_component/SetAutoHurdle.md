@@ -21,7 +21,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# AutoHurdle を設定する（公開フィールド AutoHurdle で読める）。
+# Sets AutoHurdle (readable through the public field AutoHurdle).
 setautohurdle_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

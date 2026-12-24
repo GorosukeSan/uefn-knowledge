@@ -27,5 +27,5 @@ getcount_example := class(creative_device):
     Device:player_counter_device = player_counter_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("数えている人数 {Device.GetCount()} 人")
+        Print("Counted players {Device.GetCount()}")
 ```

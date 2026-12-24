@@ -73,21 +73,21 @@ persona_component<native><public> := class<final_super>(component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Personality` | `var<private> Personality<public>:message = external {}` | The personality of the persona |
-| `Voice` | `var<private> Voice<public>:voice_model = external {}` | The voice assigned to this persona. |
-| `PromptInterruptionRule` | `var PromptInterruptionRule<public>:persona_interruption_rule = external {}` | How the persona will handle overlapping prompts. |
-| `StartHearEvent` | `StartHearEvent<native><public>:listenable(agent) = external {}` | Listenable which is signaled when the player starts prompting the persona. |
-| `StopHearEvent` | `StopHearEvent<native><public>:listenable(agent) = external {}` | Listenable which is signaled when the player finishes prompting the persona. |
-| `StartSayEvent` | `StartSayEvent<native><public>:listenable(tuple(?agent, cancelable)) = external {}` | Listenable which is signaled when the persona begins speaking (before moderation resolves). 1/ The agent (if involved) that prompted the response. 2/ Cancelable |
-| `CommitSayEvent` | `CommitSayEvent<native><public>:listenable(tuple(?agent, message)) = external {}` | Listenable which is signaled when the spoken message is finalized (after moderation). Contains the actual message delivered — either the original or the canned |
-| `StopSayEvent` | `StopSayEvent<native><public>:listenable(logic) = external {}` | Listenable which is signaled when the target stops talking. 1/ logic that is true when interrupted |
-| `PromptFailureEvent` | `PromptFailureEvent<native><public>:listenable(ai_error) = external {}` | Listenable which is signaled when the persona was requested to talk, either by a player or prompt and failed. Callback receives: 1) The persona which had the fa |
+| `Personality` | `var<private> Personality<public>:message = external {}` | persona の性格。 |
+| `Voice` | `var<private> Voice<public>:voice_model = external {}` | この persona に割り当てた声。 |
+| `PromptInterruptionRule` | `var PromptInterruptionRule<public>:persona_interruption_rule = external {}` | prompt が重なったときに persona がどう扱うか。 |
+| `StartHearEvent` | `StartHearEvent<native><public>:listenable(agent) = external {}` | プレイヤーが persona への prompt を始めたときに通知する listenable。 |
+| `StopHearEvent` | `StopHearEvent<native><public>:listenable(agent) = external {}` | プレイヤーが persona への prompt を終えたときに通知する listenable。 |
+| `StartSayEvent` | `StartSayEvent<native><public>:listenable(tuple(?agent, cancelable)) = external {}` | persona が話し始めたとき（モデレーションの判定が出る前）に通知する listenable。1/ 応答のきっかけになった agent（関係する場合）。2/ persona の発話を止めるための cancelable。 |
+| `CommitSayEvent` | `CommitSayEvent<native><public>:listenable(tuple(?agent, message)) = external {}` | 発話したメッセージが（モデレーション後に）確定したときに通知する listenable。実際に届けられたメッセージ（元の文か、差し替えの定型文）を含む。1/ 応答のきっかけになった agent（関係する場合）。2/ 実際に話された最終的なメッセージ。 |
+| `StopSayEvent` | `StopSayEvent<native><public>:listenable(logic) = external {}` | 対象が話し終えたときに通知する listenable。1/ 途中で中断された場合に true になる logic。 |
+| `PromptFailureEvent` | `PromptFailureEvent<native><public>:listenable(ai_error) = external {}` | プレイヤーまたは prompt から persona に発話を要求して失敗したときに通知する listenable。コールバックが受け取るのは、1) 失敗が起きた persona、2) エラー。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [SetPersonality](SetPersonality.md) |  |
-| [GetAISession](GetAISession.md) | The session which will process all this persona's prompts When the persona is in a voice channel, every session in that |
+| [GetAISession](GetAISession.md) | persona の AI 会話セッション（ai_session）を返す。 |
 | [SetVoice](SetVoice.md) |  |
-| [PromptToTalk](PromptToTalk.md) | Prompts the session with instructions and speaks the result to the channel parameter. Fails if the interrupt rule preven |
+| `PromptToTalk` | 指示（`Instructions`）でセッションに問いかけ、その結果をチャンネルへ音声で話させる。割り込みルールで送信できない場合や、ペルソナがチャンネルにいない場合は失敗する（`<decides>`）。`PromptInterrupt` を取るオーバーロードもある。 |
 | [OnReceive](OnReceive.md) |  |

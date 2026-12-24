@@ -35,6 +35,6 @@ assign_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人にトラッカーを割り当てる。
+        # Assigns the tracker to whoever pressed it.
         Device.Assign(Agent)
 ```

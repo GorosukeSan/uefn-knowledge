@@ -24,7 +24,7 @@ using { /Fortnite.com/Game }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 回復したときに知らせるイベント。
+# Event that signals when healed.
 healedevent_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
@@ -32,5 +32,5 @@ healedevent_example := class(creative_device):
             Character.HealedEvent().Subscribe(OnHealed)
 
     OnHealed(Result:healing_result):void =
-        Print("回復した")
+        Print("Healed")
 ```

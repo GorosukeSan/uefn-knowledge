@@ -26,6 +26,6 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
 Shout(Emitter:hearing_emitter_component):void =
-    # 一度だけ鳴らす。重なっている detector に Instant で届く
+    # Play just once. It reaches overlapping detectors as Instant
     Emitter.Emit(hearing_data{Loudness := 0.8})
 ```

@@ -29,7 +29,7 @@ using { /UnrealEngine.com/Temporary/UI }
 using { /Verse.org/Simulation }
 
 Bounce(Direction:vector2, Normal:vector2)<reads>:vector2 =
-    # 法線が 0 ベクトルなどのときは反射せず元の向きを返す
+    # Returns the original direction without reflecting when the normal is a zero vector, for example
     if (Reflected := ReflectVector[Direction, Normal]):
         Reflected
     else:

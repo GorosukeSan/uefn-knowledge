@@ -35,13 +35,13 @@ healing_cactus_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | Triggers when the plant grows. |
-| `BurstEvent` | `BurstEvent<public>:listenable(?agent) = external {}` | Triggers when the plant bursts, passing in the triggering `agent`. |
+| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | 植物が成長したときに発生する。 |
+| `BurstEvent` | `BurstEvent<public>:listenable(?agent) = external {}` | 植物がはじけたときに発生し、引き起こした`agent`を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables the device to allow interaction and let it grow. |
-| [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
-| [Grow](Grow.md) | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If |
-| [Burst](Burst.md) | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players |
+| `Enable` | デバイスを有効にし、インタラクションと成長を許可する。 |
+| `Disable` | デバイスを無効にし、インタラクションと成長を止める。 |
+| `Grow` | デバイスが有効なら植物を成長させる。`Infinite Regrowths`が`false`なら`Maximum Regrowths`で回数が制限される。 |
+| `Burst` | デバイスが有効なら植物を破裂させる。トリガーした`agent`を渡せる。`agent`がない場合、`Heal Targets`が`Everyone`のときだけプレイヤーが回復する。 |

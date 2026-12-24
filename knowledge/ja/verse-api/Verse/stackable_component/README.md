@@ -46,19 +46,19 @@ stackable_component<native><public> := class<abstract><final_super>(component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `StackSize` `@editable` | `var<private> StackSize<native><public>:int = external {}` | The current amount of this entity held in the stack. |
-| `MaxStackSize` `@editable` | `var<private> MaxStackSize<native><public>:?int = external {}` | The maximum amount this component can hold. If unset, it holds an unlimited amount. |
+| `StackSize` `@editable` | `var<private> StackSize<native><public>:int = external {}` | この entity がスタックに持っている現在の量。 |
+| `MaxStackSize` `@editable` | `var<private> MaxStackSize<native><public>:?int = external {}` | この component が保持できる最大量。未設定なら無制限に保持できる。 |
 | `ChangeStackSizeEvent` | `ChangeStackSizeEvent<native><final><public>:listenable(change_stack_size_result) = external {}` |  |
 | `ChangeMaxStackSizeEvent` | `ChangeMaxStackSizeEvent<native><final><public>:listenable(change_max_stack_size_result) = external {}` |  |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetStackSize](SetStackSize.md) | Sets the stack size of this component. If the provided stack size is invalid, e.g. negative or exceeding MaxStackSize, s |
-| [SetMaxStackSize](SetMaxStackSize.md) | Sets the maximum stack size for this component. If NewMaxStackSize is false, stack size is unlimited. If ClampStackSize |
+| [SetStackSize](SetStackSize.md) | スタック数を設定する。負の値や MaxStackSize を超える値は無視される（変わらない）。 |
+| [SetMaxStackSize](SetMaxStackSize.md) | 最大スタック数を設定する（false で無制限）。ClampStackSize := true なら今の数を新しい上限に丸める。 |
 | [Split](Split.md) |  |
-| [CanMergeInto](CanMergeInto.md) | Succeeds if this entity can be merged into the target entity. Merging an entity with itself will always fail. Note that |
-| [MergeInto](MergeInto.md) | Attempts to merge this entity into the specified entity. Fails if entities cannot be merged. If TargetAmount is specifie |
+| [CanMergeInto](CanMergeInto.md) | この entity を相手へ合流できるなら成功。自分自身へは常に失敗。両方向で確かめる必要がある。 |
+| [MergeInto](MergeInto.md) | この entity のスタックを相手へ合流させる。TargetAmount で量を指定できる。合流できなければ失敗。 |
 | [OnBeginSimulation](OnBeginSimulation.md) |  |
 | [OnEndSimulation](OnEndSimulation.md) |  |
 

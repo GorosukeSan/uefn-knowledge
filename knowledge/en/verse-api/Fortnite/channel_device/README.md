@@ -24,4 +24,4 @@ channel_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Transmit](Transmit.md) | Calls `ReceivedTransmitEvent`, optionally with `Agent` as the instigator. |
+| `Transmit` | Calls `ReceivedTransmitEvent`, optionally with `Agent` as the instigator. |

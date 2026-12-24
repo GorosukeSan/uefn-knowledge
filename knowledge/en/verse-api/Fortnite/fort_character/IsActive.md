@@ -1,6 +1,6 @@
 # fort_character.IsActive
 
-> Summary: Succeeds if this `fort_character` is in the world and has not been eliminated. Most fort_character actions will silently fail if this fails. Please test IsActive if you want to handle these failure cases rather than allow them to silently fail.
+> Summary: Succeeds while the character is in the world and not eliminated. Use it before touching the body after a delay, and to wait for a respawn.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
@@ -9,37 +9,54 @@
 IsActive<public>()<transacts><decides>:void
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
+## Getting the character is not enough
+While a player is eliminated, `GetFortCharacter[]` still succeeds and `GetEntity[]` returns the old body left where it fell. Without `IsActive[]` in a zone or distance check, that body counts as someone inside.
 
-## Behavior in the editor
-- v44.00: `Each Is...[] while spawned and standing` → `active=1 ground=1 air=0 falling=0 crouch=0 water=0 glide=0 fly=0 dbno=0 vulnerable=1`
-<!-- CHK:BEGIN -->
+Most operations on an eliminated character also fail without an error. If you need to know that a call would have no effect, put `IsActive[]` before it.
 
-## Notes
-- Many operations fail silently while inactive
+## Waiting for a respawn
+This example waits for an elimination, then gives the weapon again after the respawn.
 
-## Example
+(type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
-using { /UnrealEngine.com/Temporary/Diagnostics }
 
-isactive_example := class(creative_device):
+# Gives the weapon again once an eliminated player has respawned
+rearm_device := class(creative_device):
     @editable
-    Trigger:button_device = button_device{}
+    WeaponGranter:item_granter_device = item_granter_device{}
 
     OnBegin<override>()<suspends>:void =
-        Trigger.InteractedWithEvent.Subscribe(OnPressed)
+        for (Player : GetPlayspace().GetPlayers()):
+            spawn{RearmLoop(Player)}
 
-    OnPressed(Agent:agent):void =
-        if:
-            Character := Agent.GetFortCharacter[]
-        then:
-            if (Character.IsActive[]):
-                Print("IsActive が成功した")
+    RearmLoop(Player:player)<suspends>:void =
+        if (Character := Player.GetFortCharacter[]):
+            loop:
+                Character.EliminatedEvent().Await()
+                WaitForRespawn(Player, Character)
+                if (Player.IsActive[]):
+                    WeaponGranter.GrantItem(Player)
+                else:
+                    break
+
+    # Returns when the player has respawned or left the island
+    WaitForRespawn(Player:player, Character:fort_character)<suspends>:void =
+        # Wait a little so the body just eliminated is not checked
+        Sleep(0.5)
+        loop:
+            if (Player.IsActive[], not Character.IsActive[]):
+                Sleep(0.1)
             else:
-                Print("IsActive が失敗した")
+                break
 ```
+
+The `fort_character` is the same object after a respawn, so comparing it with the old one tells you nothing. Wait for `IsActive[]` to fail once and succeed again.
+
+`Player.IsActive[]` is a different function that checks whether the person is still on the island. Without it, the loop for someone who left while waiting would never end.
+
+## Related
+- [EliminatedEvent](EliminatedEvent.md)
+- [Attaching things to a person (what happens on respawn)](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)

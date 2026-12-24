@@ -6,5 +6,5 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [MakeNavigationTarget](MakeNavigationTarget.md) | Generate a navigation_target from any position. |
-| [GetNPCBehavior](GetNPCBehavior.md) | Returns the `npc_behavior` for `InAgent`. |
+| [MakeNavigationTarget](MakeNavigationTarget.md) | 任意の位置から `navigation_target` を作る。 |
+| [GetNPCBehavior](GetNPCBehavior.md) | `InAgent` の `npc_behavior` を返す。失敗することがある（`<decides>`）。 |

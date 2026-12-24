@@ -30,10 +30,10 @@ using { /UnrealEngine.com/Temporary/Diagnostics }
 
 door_tag := class(tag){}
 
-# タグを持つオブジェクトを配列で返す（非推奨。FindCreativeObjectsWithTag を使う）。
+# Returns the objects with the tag as an array (deprecated. Use FindCreativeObjectsWithTag).
 getcreativeobjectswithtag_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Objects := GetCreativeObjectsWithTag(door_tag{})
-        Print("door_tag のオブジェクト: {Objects.Length} 個")
+        Print("door_tag objects: {Objects.Length}")
 ```

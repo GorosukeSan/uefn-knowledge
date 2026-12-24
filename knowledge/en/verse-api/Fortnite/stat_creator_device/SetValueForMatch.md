@@ -37,7 +37,7 @@ setvalueformatch_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.SetValueForMatch[10]):
-            Print("マッチの値を 10 にした")
+            Print("Set the match value to 10")
         else:
-            Print("設定できない")
+            Print("Could not set it")
 ```

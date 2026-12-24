@@ -30,7 +30,7 @@ getlevelformatch_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Level := Device.GetLevelForMatch[]):
-            Print("マッチのレベル {Level}")
+            Print("Match level {Level}")
         else:
-            Print("Scope がマッチではない")
+            Print("Scope is not match")
 ```

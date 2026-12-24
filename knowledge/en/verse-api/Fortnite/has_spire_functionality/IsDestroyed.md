@@ -22,7 +22,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# スパイアの体力が0になっていれば成功する（`<decides>`）。
+# Succeeds if the spire's health is 0 (`<decides>`).
 isdestroyed_example := class(creative_device):
     @editable
     Spire:scout_spire_device = scout_spire_device{}
@@ -37,7 +37,7 @@ isdestroyed_example := class(creative_device):
 
     Use(Target:has_spire_functionality):void =
         if (Target.IsDestroyed[]):
-            Print("IsDestroyed が成功した")
+            Print("IsDestroyed succeeded")
         else:
-            Print("IsDestroyed が失敗した")
+            Print("IsDestroyed failed")
 ```

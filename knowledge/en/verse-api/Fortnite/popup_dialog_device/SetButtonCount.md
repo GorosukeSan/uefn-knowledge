@@ -30,6 +30,6 @@ setbuttoncount_example := class(creative_device):
     Device:popup_dialog_device = popup_dialog_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 表示中のポップアップには反映されない。
+        # Not applied to a popup that is already shown.
         Device.SetButtonCount(2)
 ```

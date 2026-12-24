@@ -1,7 +1,88 @@
 # vector3
 
-> 要約: `float` 成分 3 つ（`Forward`・`Left`・`Up`、既定値 0.0）の struct。UE のワールドの X・−Y・Z にあたる（LUF）。`<persistable>` で、`=` で比べられる。演算子は `+ - * /` と前置 `-`。
+> 要約: 前（`Forward`）・左（`Left`）・上（`Up`）の3つの数で、位置や「どちらへどれだけ」というずれを表す値です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
+
+## 軸の向きと単位
+位置や距離として使うときの単位はcmです。`vector3{Forward := 300.0}`は「前へ3m」で、書かなかった成分は0になります。右はLeftのマイナス、下はUpのマイナスで表します。
+
+| `/Verse.org`の成分 | エディターや旧来のAPIのX・Y・Z |
+| --- | --- |
+| `Forward` | X |
+| `Left` | Yの符号を逆にした値 |
+| `Up` | Z |
+
+X・Y・Zの値を写すときに間違えやすいのが`Left`です。Yは右が正なので、(1, 2, 3)は`Forward`が1、`Left`が-2、`Up`が3になります。符号を変えずに入れると、左右が反転した場所に出ます。大きさの倍率（`Scale`）は向きではないので、Yの値をそのまま`Left`に入れます。
+
+## 使い方
+### 目的地へ、決まった速さで進む
+位置どうしの引き算、長さ、方向の取り出しを組み合わせた例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+slide_to_goal_component<public> := class<final_super>(component):
+
+    # 今の位置から見た行き先（cm）
+    @editable
+    GoalOffset:vector3 = vector3{Forward := 500.0, Up := 100.0}
+
+    # 1秒に進む距離（cm）
+    @editable
+    Speed:float = 200.0
+
+    OnSimulate<override>()<suspends>:void =
+        Goal := Entity.GetGlobalTransform().Translation + GoalOffset
+        var LastTime:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            StepLength := Speed * (Now - LastTime)
+            set LastTime = Now
+            Arrived := StepToward(Goal, StepLength)
+            if (Arrived?):
+                break
+        Print("着いた")
+
+    # 1歩進む。着いたらtrue
+    StepToward(Goal:vector3, StepLength:float):logic =
+        Current := Entity.GetGlobalTransform()
+        Offset := Goal - Current.Translation
+        Arrived := logic{Offset.Length() <= StepLength}
+        NewPosition :=
+            if (Arrived?):
+                Goal
+            else:
+                Current.Translation + Offset.MakeUnitVector() * StepLength
+        NewTransform := transform:
+            Translation := NewPosition
+            Rotation := Current.Rotation
+            Scale := Current.Scale
+        Entity.SetGlobalTransform(NewTransform)
+        Arrived
+```
+
+`Goal - Current.Translation`は「行き先 - 今の位置」で、行き先までのずれになります。逆に引くと、反対へ進みます。ずれを`MakeUnitVector()`で長さ1にして、進みたい距離を掛けると、どれだけ離れていても同じ速さになります。
+
+残りが1歩より短いときに目的地へ置いて終えているのは、行き過ぎて往復するのを防ぐためです。同時に、長さ0のずれを`MakeUnitVector()`へ渡すのも防いでいます（[MakeUnitVector](MakeUnitVector.md)）。
+
+### 範囲の中かを調べる
+2点の距離は[Distance](../SpatialMath/README.md)で測れます。ジャンプで外れてほしくない判定には、高さを無視する`DistanceForwardLeft`が向いています。ずれをすでに持っているなら、`Length()`と`LengthForwardLeft()`が同じ役目をします。
+
+たくさんの相手と比べる処理では、`Offset.LengthSquared() <= Radius * Radius`のように2乗どうしで比べると、平方根の計算を省けます。
+
+### 同じ位置かを調べる
+`=`は、小数の最後の桁まで同じときだけ成功します。計算して作った位置を比べる場合は、許す差を渡して`IsAlmostEqual[A, B, 0.01]`と書きます。0に近いかどうかなら`V.IsAlmostZero[0.01]`です。どちらも成分ごとの差を見るので、斜めのずれは許した値より少し長くても成功します。
+
+## 動きと注意点
+- 数を掛けるときは`V * 2.0`と書きます。`V * 2`のように整数を掛ける形はありません。
+- `V * W`と`V / W`は成分ごとの掛け算・割り算です。内積は`DotProduct`、外積は`CrossProduct`で求めます。
+- 0で割っても失敗せず、成分が`Inf`か`NaN`になります。`NaN`は`=`で自分自身と一致してしまうので、`=`では見つけられません。`V.IsFinite[]`は、3成分とも普通の数なら`V`を返し、そうでなければ失敗します。
+- セーブデータに入れられます。`transform`と`rotation`は入れられないので、位置だけを保存する場合に使います。
+- `/UnrealEngine.com/Temporary/SpatialMath`の`vector3`は別の型で、そのままでは代入も足し算もできません（[2つのSpatialMathの違い](../../UnrealEngine/SpatialMath/README.md)）。
 
 ## 宣言
 ```verse
@@ -21,89 +102,46 @@ vector3<native><public> := struct<concrete><computes><persistable><uht_comparabl
     Forward<native><predicts><public>:float = external {}
 ```
 
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `Left` `@editable` | `Left<native><predicts><public>:float = external {}` | The Left (was -Y) component of this vector. |
-| `Up` `@editable` | `Up<native><predicts><public>:float = external {}` | The Up (was Z) component of this vector. |
-| `Forward` `@editable` | `Forward<native><predicts><public>:float = external {}` | The Forward (was X) component of this vector. |
+拡張関数:
 
-## 関数
-| 関数 | digest の説明 |
-| --- | --- |
-| [MakeUnitVector](MakeUnitVector.md)（拡張） | Makes a unit length `vector3` pointing in the same direction of `V`. |
-| [Length](Length.md)（拡張） | Returns the length of `V`. |
-| [LengthSquared](LengthSquared.md)（拡張） | Returns the squared length of `V`. |
-| [LengthForwardLeft](LengthForwardLeft.md)（拡張） | Returns the length of `V` as if `V.Up = 0.0`. |
-| [LengthSquaredForwardLeft](LengthSquaredForwardLeft.md)（拡張） | Returns the squared length of `V` as if `V.Up = 0.0`. |
-| [IsFinite](IsFinite.md)（拡張） | Returns `V` if all components are finite. Fails if any of the components are not finite. |
-| [IsAlmostZero](IsAlmostZero.md)（拡張） | Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`. |
-
-## フィールドと既定値
-| フィールド | 既定値 | 意味 |
-|---|---|---|
-| `Forward` | `0.0` | 前（UE の X） |
-| `Left` | `0.0` | 左（UE の −Y。UE の Y は右） |
-| `Up` | `0.0` | 上（UE の Z） |
-- 宣言の並びは Left・Up・Forward だが、`ToString` の並びは Forward・Left・Up。
-- 型は `<computes><persistable><uht_comparable>` の struct。`=` で比べられる（完全一致。NaN どうしも一致する）。`<persistable>` なのでセーブデータに入れられる（transform は `<persistable>` ではない）。
-- 単位は UE と同じ cm（距離として使うとき）。
-
-## 座標の向き（LUF）
-- 拡大率（Scale）のような「向きでない」値は符号を変えない（`FromScalarFVector`）。`/UnrealEngine.com` との変換も向き用 `FromVector3` と拡大用 `FromScalarVector3` に分かれている（→ [FromVector3](../../UnrealEngine/SpatialMath/FromVector3.md)・[FromScalarVector3](../../UnrealEngine/SpatialMath/FromScalarVector3.md)）。
-- 外積の向き: [CrossProduct](../SpatialMath/CrossProduct.md) は Forward×Left=+Up、[CrossProductLeftHanded](../SpatialMath/CrossProductLeftHanded.md) は −Up（UE の X×Y=Z と同じ向きになるのは LeftHanded の方）。
-
-## 演算子（`/Verse.org/SpatialMath`）
-| 演算 | 左 | 右 | 結果 | 効果 |
-|---|---|---|---|---|
-| `+` | vector3 | vector3 | 成分ごとの和 | `<computes>` |
-| `-` | vector3 | vector3 | 成分ごとの差 | `<computes>` |
-| `-`（前置） | — | vector3 | 各成分の符号反転 | `<computes>` |
-| `*` | vector3 | vector3 | 成分ごとの積 | `<computes>` |
-| `*` | vector3 | float | 各成分 × 数 | `<computes>` |
-| `*` | float | vector3 | 数 × 各成分 | `<computes>` |
-| `*` | vector3 | rotation | ベクトルを回す | `<reads><converges>` |
-| `*` | vector3 | transform | 拡大 → 回転 → 移動 | `<reads>` |
-| `*` | rotation | rotation | 回転の合成 | `<reads><converges>` |
-| `/` | vector3 | float | 各成分 ÷ 数 | `<computes>` |
-| `/` | vector3 | vector3 | 成分ごとの商 | `<computes>` |
-- 詳細: [operator'+'](../SpatialMath/operator_add.md) / [operator'-'](../SpatialMath/operator_sub.md) / [prefix'-'](../SpatialMath/prefix_sub.md) / [operator'*'](../SpatialMath/operator_mul.md) / [operator'/'](../SpatialMath/operator_div.md)
-
-## vector3 を受け取るモジュール関数
-| 関数 | 内容 | 効果 |
-|---|---|---|
-| [DotProduct](../SpatialMath/DotProduct.md) | 内積 | `<reads>` |
-| [CrossProduct](../SpatialMath/CrossProduct.md) / [CrossProductLeftHanded](../SpatialMath/CrossProductLeftHanded.md) | 外積（右手 / 左手） | `<reads>` |
-| [Distance](../SpatialMath/Distance.md) / [DistanceSquared](../SpatialMath/DistanceSquared.md) | 距離 / 距離の 2 乗 | `<reads>` |
-| [DistanceForwardLeft](../SpatialMath/DistanceForwardLeft.md) / [DistanceSquaredForwardLeft](../SpatialMath/DistanceSquaredForwardLeft.md) | Up を無視した距離 | `<reads>` |
-| [Lerp](../SpatialMath/Lerp.md) | 線形補間（外挿する） | `<reads>` |
-| [ReflectVector](../SpatialMath/ReflectVector.md) | 鏡映（法線は中で正規化） | `<reads>` |
-| [IsAlmostEqual](../SpatialMath/IsAlmostEqual.md) | 成分ごとの差 ≤ 許容差 | `<computes><decides>` |
-| [ToString](../SpatialMath/ToString.md) | `{Forward = …, Left = …, Up = …}` | `<reads>` |
-| [MakeShortestRotationBetween](../SpatialMath/MakeShortestRotationBetween.md) / [MakeRotationRadians](../SpatialMath/MakeRotationRadians.md) | ベクトルから回転を作る | `<reads>` |
-
-## /UnrealEngine.com の vector3 との違い
-| | `/Verse.org/SpatialMath` | `/UnrealEngine.com/Temporary/SpatialMath` |
-|---|---|---|
-| 成分 | `Forward` / `Left` / `Up` | `X` / `Y`（右）/ `Z` |
-| `MakeUnitVector` | `()` で呼ぶ、失敗しない（0 で NaN） | `[]` で呼ぶ、0 に近い（全成分 ≤ 1e-8）・非有限で失敗 |
-| `ReflectVector` | 失敗しない | 法線を正規化できないと失敗 |
-| 水平の長さ・距離 | `...ForwardLeft` | `...XY` |
-| 外積 | `CrossProduct`（右手）と `CrossProductLeftHanded` | `CrossProduct`（UE の向き） |
-| 変換 | — | `FromVector3`（向き、Y を反転）/ `FromScalarVector3`（拡大率、反転しない） |
-- UE 版のページ: [UnrealEngine/vector3](../../UnrealEngine/vector3/README.md)・[UnrealEngine/SpatialMath](../../UnrealEngine/SpatialMath/README.md)。
-
-## 注意点
-- `MakeUnitVector` は失敗しない。0 ベクトルは NaN になるので、先に `IsAlmostZero` で除く（[MakeUnitVector](MakeUnitVector.md)）。
-- `V * 2` は通らない（`vector3 * int` は無い）。`V * 2.0`。
-- `rotation * V`・`transform * V` は無い。ベクトルを左に書く（`V * R`・`V * T`）。
-- NaN の検出は `=` ではなく `IsFinite[]`。
-
-## 例
 ```verse
-using { /Verse.org/SpatialMath }
+# Makes a unit length `vector3` pointing in the same direction of `V`.
+(V:vector3).MakeUnitVector<public>()<reads><predicts>:vector3 = external {}
 
-Origin():vector3 = vector3{}                       # 全成分 0.0
-UpOnly():vector3 = vector3{Up := 5.0}              # 省いた成分は 0.0
-Same(A:vector3, B:vector3)<computes><decides>:void = A = B   # 完全一致の比較
+# Returns the length of `V`.
+(V:vector3).Length<public>()<reads><predicts>:float = external {}
+
+# Returns the squared length of `V`.
+(V:vector3).LengthSquared<public>()<computes><predicts>:float = external {}
+
+# Returns the length of `V` as if `V.Up = 0.0`.
+(V:vector3).LengthForwardLeft<public>()<reads><predicts>:float = external {}
+
+# Returns the squared length of `V` as if `V.Up = 0.0`.
+(V:vector3).LengthSquaredForwardLeft<public>()<reads><predicts>:float = external {}
+
+# Returns `V` if all components are finite.
+# Fails if any of the components are not finite.
+(V:vector3).(/Verse.org/SpatialMath:)IsFinite<public>()<computes><decides><predicts>:vector3 = external {}
+
+# Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
+(V:vector3).(/Verse.org/SpatialMath:)IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides><predicts>:void = external {}
 ```
+
+## 関数と演算子
+| 書き方 | 結果 |
+| --- | --- |
+| `A + B`、`A - B`、`-A` | 成分ごとの和・差・符号の反転 |
+| `V * 2.0`、`2.0 * V`、`V / 2.0` | 長さを変える |
+| `V * Rotation` | 向きを回す（[operator'*'](../SpatialMath/operator_mul.md)） |
+| `V * Transform` | 大きさ・回転・移動を順に当てる |
+| [`V.MakeUnitVector()`](MakeUnitVector.md) | 向きはそのままで、長さを1にする |
+| `V.Length()`、`V.LengthSquared()` | 長さ、長さの2乗 |
+| `V.LengthForwardLeft()`、`V.LengthSquaredForwardLeft()` | 高さを無視した長さ、その2乗 |
+| `V.IsFinite[]` | `NaN`と`Inf`が無ければ`V`を返す。あれば失敗する |
+| `V.IsAlmostZero[Tolerance]` | 3成分とも0から`Tolerance`以内なら成功する |
+
+## 関連
+- [SpatialMath（距離・内積・補間）](../SpatialMath/README.md)
+- [learn: vector3で距離と方向を求める](https://learn.gorosuke.net/verse-math/vector/vector3/)
+- [一番近いプレイヤーを追いかける](../../../uefn/06_Samples/ChasePlayer.md)

@@ -20,7 +20,7 @@ SortBy<native><public>((Array:[]t, Less:type {_(:t, :t)<computes><decides>:void}
 using { /UnrealEngine.com/Temporary }
 
 Ascending(Values:[]int)<computes>:[]int =
-    # 比較関数が「左が右より小さい」ときに成功する
+    # Succeeds when the comparison function says left is less than right
     SortBy(Values, Less)
 
 Less(A:int, B:int)<computes><decides>:void =

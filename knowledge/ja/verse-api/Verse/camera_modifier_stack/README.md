@@ -17,7 +17,7 @@ camera_modifier_stack<native><public> := class(modifier_stack(camera_state)):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Evaluate](Evaluate.md) | Returns a camera_state which is the input evaluated against each modifier in the stack, executed in stack order. |
+| [Evaluate](Evaluate.md) | スタックの modifier を順に通した camera_state を返す。 |
 
 ## 挙動のまとめ
 - Verse で `camera_modifier_stack{}` を作って `AddModifier` で積んでも、`Evaluate` は入力をそのまま返した（積んだ modifier が呼ばれない）（v44.00、2 つ積んだときと Up+100）。

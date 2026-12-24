@@ -32,6 +32,6 @@ resumesequence_example := class(creative_device):
     Device:pulse_trigger_device = pulse_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 非推奨の ResumeSequence の代わりに ResumePulse を使う。
+        # Use ResumePulse instead of the deprecated ResumeSequence.
         Device.ResumePulse()
 ```

@@ -20,6 +20,6 @@ damage_args<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | Player, agent, etc. that instigated the damage to the object. |
-| `Source` | `Source<native><public>:?game_action_causer = external {}` | Player, weapon, vehicle, etc. that damaged the object. |
-| `Amount` | `Amount<native><public>:float` | Amount of damage to apply to the object. |
+| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | 対象へのダメージを引き起こしたプレイヤーや agent など。 |
+| `Source` | `Source<native><public>:?game_action_causer = external {}` | 対象にダメージを与えたプレイヤー、武器、乗り物など。 |
+| `Amount` | `Amount<native><public>:float` | 対象に与えるダメージ量。 |

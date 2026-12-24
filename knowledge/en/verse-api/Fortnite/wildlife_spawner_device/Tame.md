@@ -32,6 +32,6 @@ tame_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人の仲間にする。
+        # Makes it a companion of whoever pressed it.
         Device.Tame(Agent)
 ```

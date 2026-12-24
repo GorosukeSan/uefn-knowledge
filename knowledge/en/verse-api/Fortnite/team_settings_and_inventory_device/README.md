@@ -72,9 +72,9 @@ team_settings_and_inventory_device<public> := class<concrete><final>(creative_de
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [EndRound](EndRound.md) | Ends the round and *Team* wins the round. |
+| `EndRound` | Ends the round and *Team* wins the round. |
 | [IsOnTeam](IsOnTeam.md) | Is true if `Agent` is on *Team*. |
 | [GetTeamMembers](GetTeamMembers.md) | Returns an array of agents that are currently of the team defined by this device. |
-| [RemoveTemporaryMemberFromTeam](RemoveTemporaryMemberFromTeam.md) | Removes the `agent` from its Temporary Team. Decides based on whether the `agent` was on a Temporary Team. This will ret |
-| [RemoveTemporaryMembersFromTeam](RemoveTemporaryMembersFromTeam.md) | Returns all temporary team members for this Device's Team Setting Value back to their original Teams. If the device is c |
+| `RemoveTemporaryMemberFromTeam` | Removes the `agent` from its Temporary Team. Decides based on whether the `agent` was on a Temporary Team. This will return them to the team they were on before they joined a Temporary Team |
+| `RemoveTemporaryMembersFromTeam` | Returns all temporary team members for this Device's Team Setting Value back to their original Teams. If the device is configured to All, then this function will remove all Temporary Team members from any Temporary Team they are on, returning them to their original team. |
 | [RespawnAtPlayerSpawner](RespawnAtPlayerSpawner.md) | Spawn `Player` from the most appropriate `player_spawner_device` available (team match, highest priority, enemy proximit |

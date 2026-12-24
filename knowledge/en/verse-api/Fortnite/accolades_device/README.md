@@ -29,6 +29,6 @@ accolades_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Award](Award.md) | Awards the XP to `agent`. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Award` | Awards the XP to `agent`. |

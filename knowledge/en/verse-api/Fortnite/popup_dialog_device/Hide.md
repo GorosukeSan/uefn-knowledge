@@ -37,6 +37,6 @@ hide_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人のポップアップだけ閉じる。
+        # Closes the popup only for whoever pressed it.
         Device.Hide(Agent)
 ```

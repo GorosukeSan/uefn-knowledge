@@ -1,7 +1,64 @@
 # entity.FindOverlapHits
 
-> Summary: Find all objects in the scene that currently overlap this entity.
+> Summary: Finds what overlaps a place, once, at the moment of the call. It answers "who is inside the blast right now" or "would this bump into something if I put it here".
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+If you want to be told when something enters or leaves, use `EntityEnteredEvent` on [mesh_component](../mesh_component/README.md). To know what would be hit on the way somewhere, use [FindSweepHits](FindSweepHits.md).
+
+| Arguments | What is tested |
+| --- | --- |
+| None | The entity's own mesh at its current position |
+| `transform` | The entity's own mesh as if it were placed there (it does not move) |
+| `transform` and `collision_volume` | Only the shape you pass, such as `collision_sphere` or `collision_box` |
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Goes on a bomb entity. Collects the people in range when it goes off
+blast_component<public> := class<final_super>(component):
+    @editable
+    RadiusCentimeters:float = 300.0
+
+    @editable
+    FuseSeconds:float = 3.0
+
+    OnSimulate<override>()<suspends>:void =
+        Sleep(FuseSeconds)
+        Victims := FindVictims()
+        Print("blast hit {Victims.Length} agents")
+        Entity.RemoveFromParent()
+
+    FindVictims()<transacts>:[]agent =
+        Center := Entity.GetGlobalTransform()
+        Area := collision_sphere{Radius := RadiusCentimeters}
+        var Victims:[]agent = array{}
+        for:
+            Hit : Entity.FindOverlapHits(Center, Area)
+            Body := Hit.TargetMeshHandle.GetEntity[]
+            # The floor and the bomb itself are not a person's body, so they drop out here
+            Victim := Body.GetComponent[possessable_component].Agent?
+            not Victims.Find[Victim]
+        do:
+            set Victims += array{Victim}
+        Victims
+```
+
+There is one result for each pair of overlapping shapes, so a single target can appear several times. The sample uses `Find[]` to avoid counting the same person twice.
+
+Take the other entity with `TargetMeshHandle.GetEntity[]`; for a person, go from `possessable_component` to the `agent`. If nothing is there the result is simply empty, not a failure.
+
+## Behavior and notes
+**When you pass a shape, the calling entity is included.** In that form the entity only says which scene to search. The two forms that use your own mesh do not return you (v43.12).
+
+**The forms that use your own mesh ignore the meshes of child entities.** They find nothing when the mesh sits on a child or when the entity has no mesh (v43.12). A character's entity with no arguments also found nothing (v44.00). To search around a person, pass a shape.
+
+**Things in constant contact, such as the floor, count as hits.** Do not judge by the number of hits; filter by the other entity's components or tags.
+
+**Meshes with `Queryable` set to false are not found.** To count those as well, compare positions instead.
+
+**StaticMesh actors placed directly in the level are not found.** Only Scene Graph entities and `creative_prop` are returned ([Scene Graph constraints](../../../uefn/02_SceneGraphDesign/SceneGraphApiConstraints.md)).
 
 ## Declaration
 ```verse
@@ -17,42 +74,6 @@
 (Entity:entity).FindOverlapHits<public>(GlobalTransform:(/Verse.org/SpatialMath:)transform, Volume:collision_volume)<transacts>:generator(overlap_hit) = external {}
 ```
 
-## Arguments and return values
-| Form | Arguments | What is overlapped |
-|---|---|---|
-| ① `()` | None | The entity's mesh at its current position |
-| ② `(GlobalTransform)` | The world transform assumed for the placement | Uses the entity's mesh at that position (without actually moving it) |
-| ③ `(GlobalTransform, Volume)` | Position and `collision_volume` (`collision_sphere` / `collision_box` / `collision_capsule` / `collision_point`, etc.) | Only the volume passed |
-- Return value: `generator(overlap_hit)`. Iterate with `for`. One item per overlapping pair.
-
-## Failures and effects
-- `<transacts>`. It does not fail (empty if there are 0 results).
-
-## Behavior in the editor
-(v43.12)
-| Case | Form | Result |
-|---|---|---|
-| Overlap | ① `A.FindOverlapHits()` on overlapping cubes A and B | 1 item (B). A itself is not returned. `SourceComponent` = A's mesh, and the Source / Target handles point to A / B |
-| Overlapping position | ② `A.FindOverlapHits(Transform)` (a position overlapping B) | 1 result (B). Source = A's mesh; A itself is not returned |
-| — | ③ `A.FindOverlapHits(Transform, collision_sphere{Radius := 30.0})` (where A and B overlap) | 2 hits (B and **A itself**). `SourceComponent` is false, `SourceMeshHandle.GetComponent[]` fails, and `SourceMeshHandle.GetEntity[]` is the **simulation entity**. The same whether called from B or from the simulation entity |
-| Child overlap | ② A parent P with a mesh, moved to where only the child overlaps (the parent's mesh does not overlap the target) | 0 results. The child entity's mesh is not used |
-- v44.00: `A.FindOverlapHits() on cubes A and B overlapped with an offset of 50` → `hits=4 hitOther=true withSourceComponent=4`
-- v44.00: `FindOverlapHits(transform) when A is placed far away (Up+5000)` → `hits=0 hitOther=false withSourceComponent=0`
-- v44.00: `Place a collision_sphere of radius 10 at the center of B and FindOverlapHits(transform, volume)` → `hits=9 hitOther=true withSourceComponent=0`
-- v44.00: `FindOverlapHits() of the character entity itself (no volume; the Source side handle)` → `charEntity.FindOverlapHits() n=0 `
-- v44.00: `FindOverlapHits() / FindSweepHits(300 down) of the player (agent) entity` → `playerEntity overlap=0 sweepDown=0`
-- v44.00: `Compare FindOverlapHits for two meshes (100 cm cubes) with the overlap expected from the distance between centres` → `d50.000000:1 d90.000000:1 d110.000000:0 d300.000000:0 `
-
-## Notes
-- ③ "only decides the field", so to exclude yourself, remove yourself (`GetEntity[]` / `TargetComponent.Entity`) from the result.
-- This does not match the "compound inputs (like an entity hierarchy)" comment of `overlap_hit`. To test with multiple meshes, call it once for each entity that has a mesh.
-- Floors are also returned as overlaps. Sweep is better suited to checking a destination.
-- Targets are Scene Graph entities and creative_prop. A StaticMesh actor placed in the level is not returned (`UEFN\Knowhow\Knowledge\02_SceneGraphDesign\SceneGraphApiConstraints.md`).
-
-## Example
-```verse
-# 自分のメッシュと重なっている相手の entity を集める
-GetOverlappingEntities(Source:entity)<transacts>:[]entity =
-    for (Hit : Source.FindOverlapHits(), Other := Hit.TargetMeshHandle.GetEntity[]):
-        Other
-```
+## Related
+- [Getting the thing you hit](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [Designing area detection](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)

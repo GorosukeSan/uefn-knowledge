@@ -22,8 +22,8 @@ camera_transition<native><public> := class<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Blend` `@editable` | `Blend<native><public>:camera_mode_blend = external {}` | Controls how the camera transition blends between the outgoing camera and incoming camera. |
-| `Duration` `@editable` | `Duration<native><public>:float = external {}` | Sets the duration of the camera transition, in seconds. |
+| `Blend` `@editable` | `Blend<native><public>:camera_mode_blend = external {}` | 切り替え元のカメラと切り替え先のカメラを、カメラ遷移でどうブレンドするかを制御する。 |
+| `Duration` `@editable` | `Duration<native><public>:float = external {}` | カメラ遷移にかける時間（秒）。 |
 
 ## 挙動のまとめ
 - 既定値: linear / 0.2 秒（v44.00、`camera_transition{}` の既定 と、GetEnterTransition の既定の戻り値）。

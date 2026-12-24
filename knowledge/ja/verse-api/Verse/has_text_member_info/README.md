@@ -22,8 +22,8 @@ has_text_member_info<native><public> := interface(member_info_interface):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `CanSend` | `var CanSend<public>:logic = external {}` | Determines if the participant can send text messages to the channel. If false, the participant can still see users and messages in the text chat widget. |
-| `MessageStyle` | `var MessageStyle<public>:?text_message_style = external {}` | The text styling for this participant in the channel. If false, `MessageStyle` as defined by the channel is used. |
+| `CanSend` | `var CanSend<public>:logic = external {}` | 参加者がチャンネルにテキストメッセージを送れるかどうか。false でも、テキストチャットのウィジェットでユーザーとメッセージは見られる。 |
+| `MessageStyle` | `var MessageStyle<public>:?text_message_style = external {}` | このチャンネルでの、この参加者の文字のスタイル。false の場合は、チャンネルが定義する `MessageStyle` を使う。 |
 
 ## 例
 ```verse

@@ -1,6 +1,6 @@
 # fort_field_of_view_camera_modifier
 
-> 要約: Camera modifier that sets the camera's horizontal field of view, by changing the lens focal length to match the camera's sensor. Orthographic cameras are left unchanged.
+> 要約: カメラの水平画角を設定するcamera modifier。カメラのセンサーに合わせてレンズの焦点距離を変えることで実現する。平行投影（orthographic）のカメラは変更されない。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
 
 ## 宣言
@@ -21,7 +21,7 @@ fort_field_of_view_camera_modifier<native><public> := class<concrete>(camera_mod
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `FieldOfView` `@editable` | `var FieldOfView<native><public>:float = external {}` | Horizontal field of view in radians, specified for an aspect ratio of 16:9, the same as perspective_camera_component's FieldOfView. Clamped between 1 and 179 de |
+| `FieldOfView` `@editable` | `var FieldOfView<native><public>:float = external {}` | 水平画角（ラジアン）。perspective_camera_componentのFieldOfViewと同じく、アスペクト比16:9を基準に指定する。1〜179度の範囲に制限される。 |
 
 ## 挙動のまとめ
 - Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。

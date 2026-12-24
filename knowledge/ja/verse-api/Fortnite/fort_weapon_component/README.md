@@ -19,8 +19,8 @@ fort_weapon_component<native><public> := class<abstract><final_super><internal>(
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `IsHolstered` | `var<private> IsHolstered<native><public>:logic = external {}` | Indicates whether the weapon is currently holstered |
-| `HolsterChangedEvent` | `HolsterChangedEvent<native><final><public>:listenable(tuple()) = external {}` | Event that is signalled when the weapon holster state changes |
+| `IsHolstered` | `var<private> IsHolstered<native><public>:logic = external {}` | 武器が今しまわれているかどうかを示す。 |
+| `HolsterChangedEvent` | `HolsterChangedEvent<native><final><public>:listenable(tuple()) = external {}` | 武器をしまう状態が変わったときに通知するイベント。 |
 
 ## 関数
 | 関数 | digest の説明 |

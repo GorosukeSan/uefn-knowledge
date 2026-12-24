@@ -22,7 +22,7 @@ using { /Fortnite.com/Vehicles }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# 残り燃料を設定する。0.0から最大燃料容量の範囲に収められる。
+# Sets the remaining fuel. Clamped to the range from 0.0 to the maximum fuel capacity.
 setfuelremaining_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

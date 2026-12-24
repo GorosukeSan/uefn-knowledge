@@ -30,6 +30,6 @@ Quotient<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 
 ## Example
 ```verse
-# 秒を「分」と「秒」に分ける
+# Split seconds into "minutes" and "seconds"
 SplitSeconds(S:int)<computes><decides>:tuple(int, int) = (Quotient[S, 60], Mod[S, 60])
 ```

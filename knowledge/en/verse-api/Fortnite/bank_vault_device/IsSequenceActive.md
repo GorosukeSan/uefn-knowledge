@@ -24,14 +24,14 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 手順が進行中（止めていない）なら成功する。
+# Succeeds if the sequence is in progress (not paused).
 issequenceactive_example := class(creative_device):
     @editable
     Target:bank_vault_device = bank_vault_device{}
 
     OnBegin<override>()<suspends>:void =
         if (Target.IsSequenceActive[]):
-            Print("IsSequenceActive が成功した")
+            Print("IsSequenceActive succeeded")
         else:
-            Print("IsSequenceActive が失敗した")
+            Print("IsSequenceActive failed")
 ```

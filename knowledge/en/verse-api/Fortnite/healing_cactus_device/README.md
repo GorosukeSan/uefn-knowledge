@@ -41,7 +41,7 @@ healing_cactus_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables the device to allow interaction and let it grow. |
-| [Disable](Disable.md) | Disables the device to prevent interaction and growth. |
-| [Grow](Grow.md) | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If |
-| [Burst](Burst.md) | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players |
+| `Enable` | Enables the device to allow interaction and let it grow. |
+| `Disable` | Disables the device to prevent interaction and growth. |
+| `Grow` | Grows the plant if the device is enabled. If `Infinite Regrowths` is `false`, this is limited by `Maximum Regrowths`. If someone is too close, the plant won't grow until they move away. |
+| `Burst` | Burst the plant if the device is enabled, passing in the triggering `agent`. If there is no triggering `agent`, players will only be healed if `Heal Targets` is set to `Everyone`. |

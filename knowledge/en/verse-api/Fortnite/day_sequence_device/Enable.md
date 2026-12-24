@@ -22,7 +22,7 @@ Enable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを有効にする。
+# Enables this device.
 enable_example := class(creative_device):
     @editable
     Target:day_sequence_device = day_sequence_device{}

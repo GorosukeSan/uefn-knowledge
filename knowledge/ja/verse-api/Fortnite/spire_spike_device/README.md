@@ -77,28 +77,28 @@ spire_spike_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `KnockbackEvent` | `KnockbackEvent<public>:listenable(tuple()) = external {}` | Triggers when the Spire Spike does its knockback ability. |
-| `DestroyEvent` | `DestroyEvent<public>:listenable(?agent) = external {}` | Triggers when the Spire Spike is destroyed. Includes the `agent` that destroyed it, if any. |
-| `CurrentHealth` | `var CurrentHealth<public>:float = external {}` | The current health of the Spire Spike. Setting to `0.0` or negative will destroy the Spire Spike. Clamps to the maximum of MaxHealth. |
-| `MaxHealth` | `var MaxHealth<public>:float = external {}` | The max health of the Spire Spike. Must be greater than or equal to `1.0`. Current health will be scaled up or down based on the scale difference between the ol |
-| `IsInvulnerable` | `var IsInvulnerable<public>:logic = external {}` | Determines if the Spire Spike can take any damage. |
-| `CanGrantItems` | `var CanGrantItems<public>:logic = external {}` | Determine if the Spire Spike should drop loot when destroyed or not. |
-| `ShouldChargeKnockbackOnPlayerProximity` | `var ShouldChargeKnockbackOnPlayerProximity<public>:logic = external {}` | Determines if the knockback ability should charge once a player has entered the trigger range. |
-| `ShouldKnockbackChargeFromTakingDamage` | `var ShouldKnockbackChargeFromTakingDamage<public>:logic = external {}` | Determines if taking damage should start the knockback charge timer. If the timer was already active and this is true, taking damage will restart the timer. |
-| `KnockbackTriggerRange` | `var KnockbackTriggerRange<public>:float = external {}` | The range (in meters) a player needs to be within to trigger the proximity countdown. This is also the range of the knockback abilities affected targets. Clampe |
-| `HorizontalKnockbackMultiplier` | `var HorizontalKnockbackMultiplier<public>:float = external {}` | Horizontal force on the knockback ability. Clamped between `0.0` and `100.0`. |
-| `VerticalKnockbackMultiplier` | `var VerticalKnockbackMultiplier<public>:float = external {}` | Vertical force on the knockback ability. Clamped between `0.0` and `100.0`. |
-| `AdditionalVerticalKnockback` | `var AdditionalVerticalKnockback<public>:float = external {}` | Additive vertical force on the knockback ability. Clamped between `0.0` and `100.0`. |
-| `ShouldKnockbackDestroyStructures` | `var ShouldKnockbackDestroyStructures<public>:logic = external {}` | Determines if structures should be destroyed if a player is knocked back into them. |
-| `KnockbackChargeTimerLength` | `var KnockbackChargeTimerLength<public>:float = external {}` | The length of the knockback charge timer in seconds, regardless of the timer's current state. Clamped between `0.0` and `60.0`. |
-| `KnockbackChargeTimer` | `var KnockbackChargeTimer<public>:float = external {}` | The remaining time (in seconds) on the knockback charge timer. Clamped between `0.0` and `60.0`. * When setting, this also sets the length of this Spire Spike's |
+| `KnockbackEvent` | `KnockbackEvent<public>:listenable(tuple()) = external {}` | Spire Spike がノックバック能力を使ったときに発生する。 |
+| `DestroyEvent` | `DestroyEvent<public>:listenable(?agent) = external {}` | Spire Spike が破壊されたときに発生する。破壊した `agent` がいれば含まれる。 |
+| `CurrentHealth` | `var CurrentHealth<public>:float = external {}` | Spire Spike の現在の体力。`0.0` 以下に設定すると Spire Spike は破壊される。上限は MaxHealth。 |
+| `MaxHealth` | `var MaxHealth<public>:float = external {}` | Spire Spike の最大体力。`1.0` 以上であること。現在の体力は、古い MaxHealth と新しい MaxHealth の比率に応じて増減する。 |
+| `IsInvulnerable` | `var IsInvulnerable<public>:logic = external {}` | Spire Spike がダメージを受けるかどうかを決める。 |
+| `CanGrantItems` | `var CanGrantItems<public>:logic = external {}` | Spire Spike が破壊されたときに戦利品を落とすかどうかを決める。 |
+| `ShouldChargeKnockbackOnPlayerProximity` | `var ShouldChargeKnockbackOnPlayerProximity<public>:logic = external {}` | プレイヤーが発動範囲に入ったら、ノックバック能力のチャージを始めるかどうかを決める。 |
+| `ShouldKnockbackChargeFromTakingDamage` | `var ShouldKnockbackChargeFromTakingDamage<public>:logic = external {}` | ダメージを受けたときにノックバックのチャージタイマーを開始するかどうかを決める。タイマーが動作中でこれが true なら、ダメージを受けるとタイマーが最初から始まる。 |
+| `KnockbackTriggerRange` | `var KnockbackTriggerRange<public>:float = external {}` | 近接カウントダウンを始めるためにプレイヤーが入る必要がある距離（メートル）。ノックバック能力が影響する対象の範囲でもある。`2.0` から `10.0` の範囲に収められる。 |
+| `HorizontalKnockbackMultiplier` | `var HorizontalKnockbackMultiplier<public>:float = external {}` | ノックバック能力の水平方向の力。`0.0` から `100.0` の範囲に収められる。 |
+| `VerticalKnockbackMultiplier` | `var VerticalKnockbackMultiplier<public>:float = external {}` | ノックバック能力の垂直方向の力。`0.0` から `100.0` の範囲に収められる。 |
+| `AdditionalVerticalKnockback` | `var AdditionalVerticalKnockback<public>:float = external {}` | ノックバック能力の加算の垂直方向の力。`0.0` から `100.0` の範囲に収められる。 |
+| `ShouldKnockbackDestroyStructures` | `var ShouldKnockbackDestroyStructures<public>:logic = external {}` | プレイヤーがノックバックされて建築物にぶつかったときに、建築物を破壊するかどうかを決める。 |
+| `KnockbackChargeTimerLength` | `var KnockbackChargeTimerLength<public>:float = external {}` | タイマーの現在の状態に関係ない、ノックバックのチャージタイマーの長さ（秒）。`0.0` から `60.0` の範囲に収められる。 |
+| `KnockbackChargeTimer` | `var KnockbackChargeTimer<public>:float = external {}` | ノックバックのチャージタイマーの残り時間（秒）。`0.0` から `60.0` の範囲に収められる。設定すると、この Spire Spike の以後のノックバックのチャージタイマーの長さも設定される。動作中のタイマーがない場合、取得すると `0.0` が返る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Destroy](Destroy.md) | Destroy the Spire Spike. Will cause the Spire Spike to drop its loot. |
-| [Spawn](Spawn.md) | Spawn the Spire Spike. Resets CurrentHealth back to max health. Resets any timers currently active. |
-| [Despawn](Despawn.md) | Despawns the Spire Spike. It will not drop loot. |
-| [IsSpawned](IsSpawned.md) | Returns if Spire Spike is currently spawned. |
-| [Knockback](Knockback.md) | Force the Spire Spike to trigger its knockback ability immediately. |
-| [ChargeKnockback](ChargeKnockback.md) | Force begins the knockback charge timer. Will restart the charge timer if already active. |
+| `Destroy` | スパイアスパイクを破壊する。ルートをドロップする。`Instigator` は破壊の発信元（`?agent`）。 |
+| `Spawn` | スパイアスパイクをスポーンする。`CurrentHealth` を最大体力へ戻し、動作中のタイマーもリセットする。 |
+| `Despawn` | スパイアスパイクをデスポーンする。ルートはドロップしない。 |
+| `IsSpawned` | スパイアスパイクが現在スポーンしているかを返す。失敗することがある（`<decides>`）。 |
+| `Knockback` | スパイアスパイクにノックバック能力を今すぐ発動させる。 |
+| `ChargeKnockback` | ノックバックのチャージタイマーを強制的に開始する。すでに動作中なら再始動する。 |

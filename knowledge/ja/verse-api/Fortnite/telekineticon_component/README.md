@@ -53,19 +53,19 @@ telekineticon_component<native><public> := class<final_super>(component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `GrabRange` `@editable` | `var GrabRange<public>:float = external {}` | The distance, in cm, objects can be grabbed. If `0.0`, `NaN`, or a negative value is provided, there is no range. If `Inf` is provided, any object in the playsp |
-| `StartingGrabDistance` `@editable` | `var StartingGrabDistance<public>:?float = external {}` | The distance in front of the grabbing agent, in cm, the physical prop is held, along the agent`s forward vector. If false, the object stays where it was grabbed |
-| `CurrentHoldDistance` `@editable` | `var CurrentHoldDistance<public>:?float = external {}` | The current distance, in cm, from the grabbing agent to the physical prop, along the agent`s forward vector. If false, no physical prop is currently being held. |
-| `HoldPointType` `@editable` | `var HoldPointType<public>:telekineticon_hold_point = external {}` | Determines where on the object the object is grabbed. |
-| `HoldOrientationType` `@editable` | `var HoldOrientationType<public>:telekineticon_hold_orientation = external {}` | Determines the object`s rotation when grabbed. |
-| `HoldStiffness` `@editable` | `var HoldStiffness<public>:float = external {}` | The strength of the acceleration, in cm/second^2, that holds the physical prop. With a 1kg prop - ~`1.0` would allow the object to be dragged on the ground when |
-| `BreakDistance` `@editable` | `var BreakDistance<public>:float = external {}` | The hold breaks when an applied force pushes the object past this distance, in cm, from its hold position.  Larger values will allow the object to be pushed aro |
-| `GrabPropEvent` | `GrabPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when an object is grabbed. Provides the held `creative_prop`. |
-| `DropPropEvent` | `DropPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when a grabbed object is dropped. Provides the dropped `creative_prop`. |
-| `BreakHoldPropEvent` | `BreakHoldPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when the hold on a grabbed object is broken by forces being applied to it.  Provides the `creative_prop` that is no longer being grabbed. |
+| `GrabRange` `@editable` | `var GrabRange<public>:float = external {}` | 物体をつかめる距離（cm）。`0.0`、`NaN`、負の値を指定すると射程はない。`Inf` を指定すると、playspace 内のどの物体にも効果が及ぶ。 |
+| `StartingGrabDistance` `@editable` | `var StartingGrabDistance<public>:?float = external {}` | つかんだ agent の前方ベクトルに沿って、物理 prop を保持する agent の前方の距離（cm）。false なら、agent の位置を基準に、物体はつかんだ場所にとどまる。`0.0`、`NaN`、負の値を指定すると、距離 `0.0` cm で保持する。`Inf` を指定すると、可能な限り遠い距離で保持する。 |
+| `CurrentHoldDistance` `@editable` | `var CurrentHoldDistance<public>:?float = external {}` | つかんだ agent から、その前方ベクトルに沿った物理 prop までの現在の距離（cm）。false なら、現在物理 prop を保持していない。prop を保持中に false を設定すると、prop は放される。`0.0`、`NaN`、負の値を指定すると、距離 `0.0` cm で保持する。`Inf` を指定すると、可能な限り遠い距離で保持する。 |
+| `HoldPointType` `@editable` | `var HoldPointType<public>:telekineticon_hold_point = external {}` | 物体のどこをつかむかを決める。 |
+| `HoldOrientationType` `@editable` | `var HoldOrientationType<public>:telekineticon_hold_orientation = external {}` | つかんだときの物体の回転を決める。 |
+| `HoldStiffness` `@editable` | `var HoldStiffness<public>:float = external {}` | 物理 prop を保持する加速度の強さ（cm/秒^2）。1kg の prop の場合、`1.0` 程度だとプレイヤーが動いたときに物体を地面の上で引きずれる。`10.0` 程度だと上を向いたときに地面から持ち上がるが、ある距離までに限られる。`100.0` 程度だと多少ぐらつきながら保持する。`1000.0` 程度だとぐらつきがごく小さく、固く保持する。`0.0`、`NaN`、負の値を指定すると `0.0` に切り上げられる。`Inf` を指定すると保持は剛体的になり、力は保持中の物体に影響しない。 |
+| `BreakDistance` `@editable` | `var BreakDistance<public>:float = external {}` | 加えられた力で物体が保持位置からこの距離（cm）を超えて押されると、保持が外れる。値が大きいほど、物体は押し動かされてもばねのように保持位置へ戻る。`0.0`、`NaN`、負の値を指定すると、物理的な干渉が少しでもあれば物体を落とす。`Inf` を指定すると、保持は外れない。 |
+| `GrabPropEvent` | `GrabPropEvent<native><final><public>:listenable(creative_prop) = external {}` | 物体がつかまれたときに呼ばれる。保持された `creative_prop` を渡す。 |
+| `DropPropEvent` | `DropPropEvent<native><final><public>:listenable(creative_prop) = external {}` | つかんだ物体を放したときに呼ばれる。放された `creative_prop` を渡す。 |
+| `BreakHoldPropEvent` | `BreakHoldPropEvent<native><final><public>:listenable(creative_prop) = external {}` | つかんでいる物体の保持が、加えられた力で外れたときに呼ばれる。つかめなくなった `creative_prop` を渡す。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Drop](Drop.md) | If the item has a grabbed object, drop it. Fails if no object is being grabbed. |
-| [GetHeldProp](GetHeldProp.md) | Get the current object being grabbed. Fails if no object is being grabbed. |
+| [Drop](Drop.md) | 掴んでいるオブジェクトがあれば手放す。何も掴んでいなければ失敗する（`<decides>`）。 |
+| [GetHeldProp](GetHeldProp.md) | 現在掴んでいるオブジェクト（`creative_prop`）を返す。何も掴んでいなければ失敗する（`<decides>`）。 |

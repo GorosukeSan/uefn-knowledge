@@ -31,12 +31,12 @@ open_door_args := struct:
 
 Register(Session:ai_session)<transacts>:cancelable =
     Definition := prompt_binding_definition{Name := OpenName, Description := OpenDescription}
-    # AI がこの動作を選ぶと OnOpen が呼ばれる
+    # OnOpen is called when the AI chooses this action
     Session.RegisterAction(Definition, false, open_door_args, OnOpen)
 
 OnOpen(Args:open_door_args)<transacts>:void =
     Print("open for {Args.Seconds}")
 
-OpenName<localizes>:message = "ドアを開ける"
-OpenDescription<localizes>:message = "指定した秒数だけドアを開ける"
+OpenName<localizes>:message = "Open the door"
+OpenDescription<localizes>:message = "Opens the door for the given number of seconds"
 ```

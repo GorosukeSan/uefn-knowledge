@@ -48,6 +48,6 @@ activate_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人を起点に乱数を振る。
+        # Rolls a random number with whoever pressed it as the instigator.
         Device.Activate(Agent)
 ```

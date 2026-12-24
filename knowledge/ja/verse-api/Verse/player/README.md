@@ -1,7 +1,46 @@
 # player
 
-> 要約: 人が操作する agent。IsActive は参加中で、まだ抜けていないときに成功する。
+> 要約: 人が操作している参加者です。[agent](../agent/README.md)の一種で、NPCは含みません。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
+
+## 使いどころ
+多くのイベントは、相手を`agent`で渡してきます。UIを出す、入力を受け取る、記録を残すといった、人だけにする処理では`player[Agent]`と書いて`player`に変えます。NPCなら失敗するので、そのまま見分けにも使えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# 島に残る記録。鍵はプレイヤー
+var SavedOpenCount:weak_map(player, int) = map{}
+
+# interactable_component と同じ entity に付ける
+open_counter_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        if (Interactable := Entity.GetComponent[interactable_component]):
+            loop:
+                Agent := Interactable.SucceededEvent.Await()
+                # 人だけを数える
+                if (Player := player[Agent]):
+                    AddOpen(Player)
+
+    AddOpen(Player:player):void =
+        if:
+            Player.IsActive[]
+            NewCount := (SavedOpenCount[Player] or 0) + 1
+            set SavedOpenCount[Player] = NewCount
+        then:
+            Print("opened {NewCount} times")
+```
+
+記録を`weak_map(player, …)`に残すときは、読み書きのたびに`IsActive[]`を確かめます。抜けた人の`player`を鍵にすると、失敗ではなく実行時エラーになって、処理が止まってしまうためです。待ったあとは、同じ人でも確かめ直します。この`weak_map`は島のセーブデータになり、公開したあとでは消せないので、形を決めてから作ります（[セーブデータの作り方](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)）。
+
+## 動きと注意点
+`player`は[entity](../entity/README.md)でもありますが、物を付ける先にはなりません。`AddComponents`も`AddEntities`も、エラーを出さずに無視されます（v44.10）。頭の上に明かりを付けるなら、キャラクターの`entity`に付けます（[人に物をくっつける](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)）。
+
+`AddTag`は使えます。キャラクターの`entity`と違ってリスポーンしても替わらないので、「この人は鍵を持っている」のような印は`player`に付けると残ります。
+
+画面のどこに見えているかを調べるには、[ProjectWorldToViewport](ProjectWorldToViewport.md)を使います。
 
 ## 宣言
 ```verse
@@ -11,28 +50,8 @@ player<native><public> := class<unique><persistent><module_scoped_var_weak_map_k
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [IsActive](IsActive.md) | Succeeds when this `player` may be used as a module-scoped `var` `weak_map` key. This coincides with the corresponding p |
-| [ProjectWorldToViewport](ProjectWorldToViewport.md)（拡張） | Transforms a 3D world position to viewport space coordinates in centimeters. Returns a vector3 where `Left` is the horiz |
-| [DeprojectViewportToWorld](DeprojectViewportToWorld.md)（拡張） | Transforms the given viewport space coordinates into 3D world origin and direction vectors. ViewportPosition is in centi |
-
-## 実機での挙動
-- v44.00: `プレイヤーの IsActive とプレイヤー数` → `active=true players=1`
-
-## 注意点
-- `AddComponents` と `AddEntities` は、エラーを出さずに無視される（v44.10）。`AddTag` は使え、リスポーン後も残る。→ PlayerEntity
-
-## 例
-```verse
-using { /Verse.org/Simulation }
-using { /Verse.org/Input }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-# agent が player のときだけ入力を取る
-GetInput(A:agent):?player_input =
-    if (P := player[A]):
-        return option{GetPlayerInput[P]}
-    false
-```
+| `IsActive` | 参加中で、まだ抜けていなければ成功します |
+| [ProjectWorldToViewport](ProjectWorldToViewport.md)（拡張） | ワールドの点が画面のどこに見えるかを返します |
+| `DeprojectViewportToWorld`（拡張） | 画面の点から奥へ向かう線の、始点と向きを返します |

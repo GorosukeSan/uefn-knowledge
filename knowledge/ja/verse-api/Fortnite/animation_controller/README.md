@@ -44,20 +44,20 @@ animation_controller<native><public> := class<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `KeyframeReachedEvent` | `KeyframeReachedEvent<native><public>:listenable(tuple(int, logic)) = external {}` | Signaled each time a keyframe is reached. Callback(KeyframeIndex:int, InReverse:logic). Note that the KeyframeIndex in the callback is generally in [1, NumDelta |
-| `MovementCompleteEvent` | `MovementCompleteEvent<native><public>:listenable(tuple()) = external {}` | Signaled when the entire animation is complete. This will only fire for `OneShot` animations. |
-| `StateChangedEvent` | `StateChangedEvent<native><public>:listenable(tuple()) = external {}` | Signaled when the state has changed. Use `GetState` to get the new state. |
+| `KeyframeReachedEvent` | `KeyframeReachedEvent<native><public>:listenable(tuple(int, logic)) = external {}` | キーフレームに到達するたびに通知する。Callback(KeyframeIndex:int, InReverse:logic)。callback の KeyframeIndex は基本的に [1, NumDeltaKeyframes] の範囲だが、PingPong アニメーションで逆再生される最後のキーフレームだけはインデックス 0 になる。これは、SetAnimation が*差分*のキーフレームを受け取るのに対し、この event は特定のキーフレームに到達したことを listener に知らせるためである。 |
+| `MovementCompleteEvent` | `MovementCompleteEvent<native><public>:listenable(tuple()) = external {}` | アニメーション全体が完了したときに通知する。`OneShot` アニメーションでのみ発火する。 |
+| `StateChangedEvent` | `StateChangedEvent<native><public>:listenable(tuple()) = external {}` | 状態が変化したときに通知する。新しい状態は `GetState` で取得する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [AwaitNextKeyframe](AwaitNextKeyframe.md) | Suspends at the callsite until the next `keyframe_delta` is finished. This will also return if the animation is aborted |
-| [Play](Play.md) | Starts or resumes playback of the animation. |
-| [Pause](Pause.md) | Pauses the animation if it is already playing. |
-| [Stop](Stop.md) | Stops playback and resets the animation to the first keyframe. Also resets the prop transform. Calling this method is va |
-| [GetState](GetState.md) | Returns the current state of this `animation_controller`. |
-| [IsValid](IsValid.md) | Succeeds if this `animation_controller`s target is still valid (i.e., the target has not been disposed of either via `Di |
-| [SetAnimation](SetAnimation.md) | Sets the animation for the `animation_controller`. Animations are processed in the order provided in `Keyframes`. See no |
+| [AwaitNextKeyframe](AwaitNextKeyframe.md) | 次の `keyframe_delta` が終わるまで呼び出し側を待機させる（`<suspends>`）。アニメーションが中断された場合や再生中でない場合も戻る。戻った理由は `await_next_keyframe_result` で分かる。 |
+| [Play](Play.md) | アニメーションの再生を開始、または再開する。 |
+| [Pause](Pause.md) | 再生中のアニメーションを一時停止する。 |
+| [Stop](Stop.md) | 再生を止めて最初のキーフレームに戻し、プロップのトランスフォームもリセットする。`Playing` か `Paused` の状態で呼べる。 |
+| [GetState](GetState.md) | この `animation_controller` の現在の状態を `animation_controller_state` で返す。 |
+| [IsValid](IsValid.md) | この `animation_controller` の対象がまだ有効なら成功する（`<decides>`）。`Dispose` や外部要因で破棄されていると失敗する。 |
+| [SetAnimation](SetAnimation.md) | `Keyframes` の順に処理されるアニメーションを設定する。`Mode` で `animation_mode` を指定できる。 |
 
 ## 注意点
 - `epic_internal` のため、ユーザーコードから継承・生成はできない。

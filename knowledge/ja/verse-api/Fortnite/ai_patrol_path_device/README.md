@@ -35,15 +35,15 @@ ai_patrol_path_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `NodeReachedEvent` | `NodeReachedEvent<public>:listenable(agent) = external {}` | Signaled when a guard reaches this device. |
-| `NextNodeUnreachableEvent` | `NextNodeUnreachableEvent<public>:listenable(agent) = external {}` | Signaled when a guard cannot reach the next `ai_patrol_path_device`. |
-| `PatrolPathStartedEvent` | `PatrolPathStartedEvent<public>:listenable(agent) = external {}` | Signaled when a guard starts moving on the patrol path. |
-| `PatrolPathStoppedEvent` | `PatrolPathStoppedEvent<public>:listenable(agent) = external {}` | Signaled when a guard stops moving on the patrol path. |
+| `NodeReachedEvent` | `NodeReachedEvent<public>:listenable(agent) = external {}` | guard がこの device に到達したときに通知する。 |
+| `NextNodeUnreachableEvent` | `NextNodeUnreachableEvent<public>:listenable(agent) = external {}` | guard が次の `ai_patrol_path_device` に到達できないときに通知する。 |
+| `PatrolPathStartedEvent` | `PatrolPathStartedEvent<public>:listenable(agent) = external {}` | guard が巡回経路の移動を始めたときに通知する。 |
+| `PatrolPathStoppedEvent` | `PatrolPathStoppedEvent<public>:listenable(agent) = external {}` | guard が巡回経路の移動をやめたときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Assign](Assign.md) | Assign an AI to this patrol path. |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [GoToNextPatrolGroup](GoToNextPatrolGroup.md) | Commands patroller to follow the *Next Patrol Path Group* instead of the default *Patrol Path Group*. |
+| `Assign` | `Patroller` のAIをこの巡回パスに割り当てる。 |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `GoToNextPatrolGroup` | `Patroller` に、既定の巡回パスグループではなく「次の巡回パスグループ」に従うよう命じる。 |

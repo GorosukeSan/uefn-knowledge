@@ -31,5 +31,5 @@ spawnbox_example := class(creative_device):
         Device.SpawnBox()
 
     OnSpawned(Index:int):void =
-        Print("箱が出現 MOD 番号 {Index}")
+        Print("A box appeared, MOD number {Index}")
 ```

@@ -19,7 +19,7 @@ subscribable<native><public>(t:type) := interface:
 | 関数 | digest の説明 |
 | --- | --- |
 | [Verse_subscribable_Variance](Verse_subscribable_Variance.md) |  |
-| [Subscribe](Subscribe.md) | Registers `Callback` to be invoked on matching calls to `signable.Signal`. Returns an unsubscriber object. Call `cancela |
+| [Subscribe](Subscribe.md) | コールバック関数を登録し、解除用の cancelable を返す。 |
 
 ## 実機での挙動
 - v44.00: `event(int) を subscribable(int) として Subscribe → Signal(6)` → `count=1 sum=6`

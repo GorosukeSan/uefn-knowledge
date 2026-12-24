@@ -1,6 +1,6 @@
 # navigation_path_invalid_instigator_error
 
-> 要約: `Instigator` is gone or not in the scene.
+> 要約: `Instigator` が存在しないか、シーンにいない。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
 
 ## 宣言

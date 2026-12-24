@@ -28,7 +28,7 @@
 
 ## 注意点
 - 掛け算は int だけ。割り算や float 倍は `ToVector2` してから。
-- 関連: [vector2](../vector2/README.md)、[../SpatialMath/DotProduct.md](../SpatialMath/DotProduct.md)、[../SpatialMath/Equals.md](../SpatialMath/Equals.md)。
+- 関連: [vector2](../vector2/README.md)、[../SpatialMath/DotProduct.md](../SpatialMath/README.md)、[../SpatialMath/Equals.md](../SpatialMath/README.md)。
 
 ## 例
 ```verse

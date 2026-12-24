@@ -1,7 +1,70 @@
 # switch_device
 
-> 要約: オン・オフを切り替えて、つないだデバイスを動かすスイッチ。
+> 要約: オンとオフの状態を覚えておくスイッチです。プレイヤーの操作でも、コードからでも切り替えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+電源やレバーのように、「今どちらか」が後から必要になる仕掛けに使います。押した瞬間だけ分かればいいなら[button_device](../button_device/README.md)の方が簡単です。`logic`の変数で状態を持つのと違い、操作の案内、時間で戻る動き、保存までデバイスが受け持ちます。
+
+## 使い方
+切り替わった瞬間は`TurnedOnEvent`と`TurnedOffEvent`で受け、今の状態は`GetCurrentState[]`で読みます。オンなら成功、オフなら失敗です。
+
+次の例は、発電機のスイッチがオンの間だけ門を開けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+power_gate_device := class(creative_device):
+
+    @editable
+    PowerSwitch:switch_device = switch_device{}
+
+    @editable
+    Gate:barrier_device = barrier_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            PowerSwitch.TurnedOnEvent.Subscribe(OnTurnedOn)
+            PowerSwitch.TurnedOffEvent.Subscribe(OnTurnedOff)
+        # 最初の状態に門を合わせる
+        if (PowerSwitch.GetCurrentState[]):
+            Gate.Disable()
+        else:
+            Gate.Enable()
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnTurnedOn(Agent:agent):void =
+        Gate.Disable()
+
+    OnTurnedOff(Agent:agent):void =
+        Gate.Enable()
+```
+
+始めに`GetCurrentState[]`で門をそろえているのは、イベントが切り替わったときにしか届かないからです。最初からオンのスイッチを置いた場合、この処理が無いと、門が閉じたままになります。
+
+### コードから切り替える
+誰の操作かを伝えるなら`TurnOn(Agent)`・`TurnOff(Agent)`・`ToggleState(Agent)`、値を決めて入れるだけなら`SetState(true)`です。前の3つは、v44.00で`TurnedOnEvent`や`TurnedOffEvent`も1回ずつ届きました。
+
+### 時間がたったら元に戻す
+`SetStateResetTime(秒)`を設定しておくと、切り替えてからその秒数で元に戻ります。秒数は、デバイス側で決まっている最小と最大の間に収められます。あと何秒かは`GetCurrentResetTime()`で読めます。変えた秒数が効くのは次に切り替えたときからで、もう動いている分には効きません。`0.0`を渡すと、戻る動きが無くなります。
+
+### 1人ずつ別の状態にする
+*Store State Per Player*を*Yes*にすると、状態が人ごとに分かれます。この場合は`GetCurrentState[Agent]`と`SetState(Agent, …)`を使います。残り秒数も`GetCurrentResetTime(Agent)`で読みます。`Agent`を渡さない方は、*Yes*のときは`-1.0`を返す関数だとdigestに書かれています。
+
+*No*のときは、`Agent`を渡しても全体の状態が変わります。v44.00では、1人に`SetState(Agent, true)`を呼ぶと、全体の状態もオンになりました。`SetStateResetTime(Agent, …)`で1人に設定した秒数も、全体とほかの人の`GetStateResetTime`で同じ値が読めました。どちらの設定かは`IsStatePerAgent[]`で調べます。
+
+## 動きと注意点
+- 無効の間に`TurnOn(Agent)`や`SetState(true)`を呼んでも、オフのままでした（v44.00）。
+- `GetCurrentResetTime()`と`GetStateResetTime()`は、戻る時間を使っていないときに`-1.0`を返します。残り秒数を画面に出すなら、先に0以上かを確かめてください。`GetCurrentResetTime`は`if`の条件の中では呼べないので、変数で受けてから比べます。
+- `CheckState(Agent)`を呼ぶと、今の状態に応じて`IfOnWhenCheckedEvent`か`IfOffWhenCheckedEvent`のどちらかが届きます。エディタでほかのデバイスをつないでいるときの分岐に使うもので、Verseの中だけなら`GetCurrentState[]`で足ります。
 
 ## 宣言
 ```verse
@@ -126,43 +189,39 @@ switch_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `TurnedOnEvent` | `TurnedOnEvent<public>:listenable(agent) = external {}` | Signaled when the switch is turned on by the specified `agent`. Sends the `agent` that turned on the device. |
-| `TurnedOffEvent` | `TurnedOffEvent<public>:listenable(agent) = external {}` | Signaled when the switch is turned off by the specified `agent`. Sends the `agent` that turned off the device. |
-| `IfOnWhenCheckedEvent` | `IfOnWhenCheckedEvent<public>:listenable(tuple()) = external {}` | Signaled if the switch is on when the state is checked. |
-| `IfOffWhenCheckedEvent` | `IfOffWhenCheckedEvent<public>:listenable(tuple()) = external {}` | Signaled if the switch is off when the state is checked. |
-| `StateSaveEvent` | `StateSaveEvent<public>:listenable(tuple()) = external {}` | Signaled when the switch state is saved. |
-| `StateChangesEvent` | `StateChangesEvent<public>:listenable(tuple()) = external {}` | Signaled when the switch state changes. |
-| `StateLoadEvent` | `StateLoadEvent<public>:listenable(agent) = external {}` | Signaled when the switch state is loaded by the specified `agent`. Sends the `agent` that loaded the state on the device. |
-| `ClearEvent` | `ClearEvent<public>:listenable(agent) = external {}` | Signaled when the persistent data is cleared by the specified `agent`. Sends the `agent` that cleared persistent data on the device. |
+| `TurnedOnEvent` | `listenable(agent)` | オンになったときに届く。切り替えた人を渡す。 |
+| `TurnedOffEvent` | `listenable(agent)` | オフになったときに届く。切り替えた人を渡す。 |
+| `IfOnWhenCheckedEvent` | `listenable(tuple())` | `CheckState`を呼んだとき、オンなら届く。 |
+| `IfOffWhenCheckedEvent` | `listenable(tuple())` | `CheckState`を呼んだとき、オフなら届く。 |
+| `StateSaveEvent` | `listenable(tuple())` | 状態を保存したときに届く。 |
+| `StateChangesEvent` | `listenable(tuple())` | 状態が変わったときに届く。 |
+| `StateLoadEvent` | `listenable(agent)` | 保存した状態を読み込んだときに届く。読み込んだ人を渡す。 |
+| `ClearEvent` | `listenable(agent)` | 保存データを消したときに届く。消した人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [TurnOn](TurnOn.md) | Turns on this device with `Agent` acting as the instigator of the action. |
-| [TurnOff](TurnOff.md) | Turns off the device with `Agent` acting as the instigator of the action. |
-| [ToggleState](ToggleState.md) | Toggles between `TurnOn` and `TurnOff` with `Agent` acting as the instigator of the action. |
-| [LoadState](LoadState.md) | Loads the device state with `Agent` acting as the instigator of the action. |
-| [SaveState](SaveState.md) | Saves the device state with `Agent` acting as the instigator of the action. |
-| [LoadStateForAll](LoadStateForAll.md) | Loads the device state for all players. |
-| [SaveStateForAll](SaveStateForAll.md) | Saves the device state for all players |
-| [CheckState](CheckState.md) | Checks the device state with `Agent` acting as the instigator of the action. |
-| [ClearPersistenceData](ClearPersistenceData.md) | Clears persistence data for `Agent`. |
-| [ClearAllPersistenceData](ClearAllPersistenceData.md) | Clears persistence data for all `agent`s. |
-| [GetCurrentState](GetCurrentState.md) | Succeeds if the current state of this switch is on, fails otherwise. Use this overload  of `GetCurrentState` when this d |
-| [IsStatePerAgent](IsStatePerAgent.md) | Query whether this device has a single global on/off state, or has a personalized on/off state for each individual agent |
-| [SetInteractionTime](SetInteractionTime.md) | Sets the *Interaction Time* required to activate this device (in seconds). |
-| [GetInteractionTime](GetInteractionTime.md) | Returns the *Interaction Time* required to activate this device (in seconds). |
-| [SetTurnOnInteractionText](SetTurnOnInteractionText.md) | Sets the *Turn On Text* to be displayed to a user when the switch is currently off, and offers an interaction to switch |
-| [SetTurnOffInteractionText](SetTurnOffInteractionText.md) | Sets the *Turn Off Text* to be displayed to a user when the switch is currently on, and offers an interaction to switch |
-| [SetState](SetState.md) | Sets the state of the switch to a specific value for a specific `Agent`. Use when the device has *Store State Per Player |
-| [SetStateResetTime](SetStateResetTime.md) | Updates the *State Reset Time* for the device, in seconds, clamped to the Min and Max defined in the device. This will n |
-| [GetStateResetTime](GetStateResetTime.md) | Returns the value of *State Reset Time*, in seconds, for the device. Returns -1.0 if *State Reset Time* is not used. |
-| [GetCurrentResetTime](GetCurrentResetTime.md) | Returns the time, in seconds, before the switch will reset itself to default. Returns -1.0 if *Store State Per Player* i |
-
-## 実機での挙動
-- v44.00: `置いたままの状態・設定` → `state=off perAgent=false interaction=0.000000 resetTime=-1.000000 currentReset=-1.000000`
-<!-- CHK:BEGIN -->
+| `Enable` | 使えるようにする。 |
+| `Disable` | 使えないようにする。 |
+| `TurnOn` | `Agent`の操作としてオンにする。 |
+| `TurnOff` | `Agent`の操作としてオフにする。 |
+| `ToggleState` | `Agent`の操作としてオンとオフを入れ替える。 |
+| `LoadState` | `Agent`の操作として、保存した状態を読み込む。 |
+| `SaveState` | `Agent`の操作として、今の状態を保存する。 |
+| `LoadStateForAll` | 全員分の状態を読み込む。 |
+| `SaveStateForAll` | 全員分の状態を保存する。 |
+| `CheckState` | 今の状態を調べて、オンかオフのイベントを送る。 |
+| `ClearPersistenceData` | `Agent`の保存データを消す。 |
+| `ClearAllPersistenceData` | 全員の保存データを消す。 |
+| `GetCurrentState` | オンなら成功し、オフなら失敗する。 |
+| `IsStatePerAgent` | 状態が人ごとに分かれていれば成功する。 |
+| `SetInteractionTime` | 操作に必要な秒数を設定する。 |
+| `GetInteractionTime` | 操作に必要な秒数を返す。 |
+| `SetTurnOnInteractionText` | オフのときに出る案内の文を設定する（150文字まで）。 |
+| `SetTurnOffInteractionText` | オンのときに出る案内の文を設定する（150文字まで）。 |
+| `SetState` | オンかオフかを値で設定する。 |
+| `SetStateResetTime` | 元の状態に戻るまでの秒数を設定する。`0.0`で戻らない。負の数で最初の設定に戻す。 |
+| `GetStateResetTime` | 元の状態に戻るまでの秒数の設定を返す。使っていなければ`-1.0`。 |
+| `GetCurrentResetTime` | あと何秒で元に戻るかを返す。戻る時間を使っていなければ`-1.0`。 |

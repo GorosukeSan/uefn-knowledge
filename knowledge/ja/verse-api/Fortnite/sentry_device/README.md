@@ -66,24 +66,24 @@ sentry_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AlertedEvent` | `AlertedEvent<public>:listenable(agent) = external {}` | Signaled when the sentry is alerted to an `agent`. Sends the `agent` who alerted the sentry. |
-| `ExitsAlertEvent` | `ExitsAlertEvent<public>:listenable(tuple()) = external {}` | Signaled when the sentry exists the alert state. |
-| `EntersAlertCooldownEvent` | `EntersAlertCooldownEvent<public>:listenable(tuple()) = external {}` | Signaled when the sentry enters the alert state. |
-| `AttackingEvent` | `AttackingEvent<public>:listenable(agent) = external {}` | Signaled when a sentry attacks an `agent`. Sends the `agent` who is being attacked. |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(?agent) = external {}` | Signaled when a sentry is eliminated. Sends the `agent` that eliminated the sentry. If the sentry was eliminated by a non-agent then `false` is returned. |
-| `EliminatingACreatureEvent` | `EliminatingACreatureEvent<public>:listenable(tuple()) = external {}` | Signaled when the sentry eliminates a creature. |
-| `EliminatingAgentEvent` | `EliminatingAgentEvent<public>:listenable(agent) = external {}` | Signaled when a sentry eliminates an `agent`. Sends the `agent` who was eliminated by the sentry. |
+| `AlertedEvent` | `AlertedEvent<public>:listenable(agent) = external {}` | sentry が `agent` に気づいて警戒したときに通知する。sentry を警戒させた `agent` を送る。 |
+| `ExitsAlertEvent` | `ExitsAlertEvent<public>:listenable(tuple()) = external {}` | sentry が警戒状態を抜けたときに通知する。 |
+| `EntersAlertCooldownEvent` | `EntersAlertCooldownEvent<public>:listenable(tuple()) = external {}` | sentry が警戒状態に入ったときに通知する。 |
+| `AttackingEvent` | `AttackingEvent<public>:listenable(agent) = external {}` | sentry が `agent` を攻撃したときに通知する。攻撃されている `agent` を送る。 |
+| `EliminatedEvent` | `EliminatedEvent<public>:listenable(?agent) = external {}` | sentry が脱落したときに通知する。sentry を脱落させた `agent` を送る。agent 以外に脱落させられた場合は `false` が返る。 |
+| `EliminatingACreatureEvent` | `EliminatingACreatureEvent<public>:listenable(tuple()) = external {}` | sentry がクリーチャーを脱落させたときに通知する。 |
+| `EliminatingAgentEvent` | `EliminatingAgentEvent<public>:listenable(agent) = external {}` | sentry が `agent` を脱落させたときに通知する。sentry に脱落させられた `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Spawn](Spawn.md) | Spawns the sentry. |
-| [DestroySentry](DestroySentry.md) | Destroys the current sentry. |
-| [JoinTeam](JoinTeam.md) | Sets the sentry to the same team `Agent` is on. |
-| [ResetTeam](ResetTeam.md) | Resets the sentry to the original team designated in the device options. |
-| [Pacify](Pacify.md) | Puts the sentry into the pacify state, preventing from entering the alert (attacking) state. |
-| [EnableAlert](EnableAlert.md) | Puts the sentry into the alert state. |
-| [Target](Target.md) | Sets the sentry to target `Agent`. The sentry will not target agents on the same team as the sentry. |
-| [ResetAlertCooldown](ResetAlertCooldown.md) | Resets the alert state. |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Spawn` | セントリーをスポーンする。 |
+| `DestroySentry` | 現在のセントリーを破壊する。 |
+| `JoinTeam` | セントリーを `Agent` と同じチームにする。 |
+| `ResetTeam` | セントリーをデバイスオプションで指定された元のチームへ戻す。 |
+| `Pacify` | セントリーをなだめ状態にして、警戒（攻撃）状態に入らないようにする。 |
+| `EnableAlert` | セントリーを警戒状態にする。 |
+| `Target` | セントリーに `Agent` を標的にさせる。セントリーと同じチームのエージェントは標的にしない。 |
+| `ResetAlertCooldown` | 警戒状態をリセットする。 |

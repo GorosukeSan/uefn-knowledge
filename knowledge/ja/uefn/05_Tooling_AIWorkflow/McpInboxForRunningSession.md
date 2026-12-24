@@ -37,7 +37,7 @@
 
 ## 4. エディタから見えないもの
 
-エディタのログ（`Saved/Logs`）や`GetVerseOutput`で見えるのは、**UEFNセッションのものだけ**です。**公開前の非公開版（Private）のサーバーの`Print`やVerseの実行時エラーは、手元のエディタからは読めません**（v43.12時点）。
+エディタのログ（`Saved/Logs`）や`GetVerseOutput`で見えるのは、**UEFNセッションのものだけ**です。**公開前の非公開版（Private）のサーバーの`Print`やVerseの実行時エラーは、手元のエディタからは読めません**（v43.12時点）。実行時エラーは、Creator Portalの`Technical`にある**Verse Errors**タブで見られます（[ErrorLogIndex](ErrorLogIndex.md)）。
 
 切り分けるときは、同じサーバーで正常な人がいたかを見ます。個別の状態が壊れたのか、Verse全体が止まったのかが分かります。もしVerseが止まった場合は、そのサーバーの全員が影響を受けます。あわせて、公開版・非公開版・UEFNセッションのどれで起きたかも確認します。
 

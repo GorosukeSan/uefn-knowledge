@@ -44,19 +44,19 @@ vote_group_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BeginVoteEvent` | `BeginVoteEvent<final><public>:listenable(tuple()) = external {}` | Triggered when voting begins. |
-| `EndVoteEvent` | `EndVoteEvent<final><public>:listenable(tuple()) = external {}` | Triggered when voting has completed. |
-| `VoteTiedEvent` | `VoteTiedEvent<final><public>:listenable(tuple()) = external {}` | Triggered when voting ends and at least two options are tied for first place. |
+| `BeginVoteEvent` | `BeginVoteEvent<final><public>:listenable(tuple()) = external {}` | 投票が始まったときに発生する。 |
+| `EndVoteEvent` | `EndVoteEvent<final><public>:listenable(tuple()) = external {}` | 投票が終わったときに発生する。 |
+| `VoteTiedEvent` | `VoteTiedEvent<final><public>:listenable(tuple()) = external {}` | 投票が終了して、2 つ以上の選択肢が 1 位で同点のときに発生する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [BeginVote](BeginVote.md) | Allows votes to be cast for this group’s options, and starts a timer if applicable. |
-| [EndVote](EndVote.md) | Prevents any more votes from being cast and picks a winner based on vote count. |
-| [GetVotingOptions](GetVotingOptions.md) | Get the list of options currently in this voting group. |
-| [GetTimeLimit](GetTimeLimit.md) | The amount of time this poll is available before ending, in seconds. If set to zero, the poll will not be ended by a tim |
-| [GetPollQuestion](GetPollQuestion.md) | The display text for this poll. For example the string “What to have for lunch?” |
-| [GetMaxVotesPerPlayer](GetMaxVotesPerPlayer.md) | The total number of times each player can vote in this poll. If zero or less, players cannot vote. |
+| [BeginVote](BeginVote.md) | このグループの選択肢への投票を受け付け始め、該当する場合はタイマーを開始する。 |
+| [EndVote](EndVote.md) | これ以上の投票を受け付けず、得票数に基づいて勝者を決める。 |
+| [GetVotingOptions](GetVotingOptions.md) | この投票グループに現在含まれる選択肢（`vote_option_interface`）のリストを返す。 |
+| [GetTimeLimit](GetTimeLimit.md) | 投票が終了するまでの受付時間（秒）を返す。0 の場合は時間制限では終了しない。 |
+| [GetPollQuestion](GetPollQuestion.md) | この投票の表示テキスト（`message`）を返す。例：「昼食は何にする？」 |
+| [GetMaxVotesPerPlayer](GetMaxVotesPerPlayer.md) | 各プレイヤーがこの投票で投票できる合計回数を返す。0 以下の場合、プレイヤーは投票できない。 |
 
 ## 実機での挙動
 <!-- CHK:BEGIN -->

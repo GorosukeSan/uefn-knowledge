@@ -23,9 +23,9 @@ entitlement_change<native><public>(t:type) := class<internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Entitlement` | `Entitlement<native><public>:t` | Entitlement that has changed in quantity. |
-| `Quantity` | `Quantity<native><public>:int` | Total quantity of the entitlement now owned. |
-| `Change` | `Change<native><public>:int` | Change to the original quantity of entitlement. |
+| `Entitlement` | `Entitlement<native><public>:t` | 数量が変わった entitlement。 |
+| `Quantity` | `Quantity<native><public>:int` | 現在所有している entitlement の合計数。 |
+| `Change` | `Change<native><public>:int` | 元の entitlement の数量からの増減。 |
 
 ## 関数
 | 関数 | digest の説明 |

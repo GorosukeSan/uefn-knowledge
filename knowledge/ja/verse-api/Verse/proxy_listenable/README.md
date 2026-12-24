@@ -27,8 +27,8 @@ proxy_listenable<native><public>(payload:type) := class<internal>(listenable(pay
 | --- | --- |
 | [Verse_proxy_listenable_Variance_Inherited](Verse_proxy_listenable_Variance_Inherited.md) |  |
 | [Verse_proxy_listenable_Variance](Verse_proxy_listenable_Variance.md) |  |
-| [Subscribe](Subscribe.md) | Subscribe to the underlying listenable with the specified callback.Identical in behavior to subscribing to the underlyin |
-| [Await](Await.md) | Await the signal of the underlying listenable.Identical in behavior to awaiting the underlying listenable directly if it |
+| [Subscribe](Subscribe.md) | 元の listenable に直接 Subscribe したのと同じ。返る cancelable で外せる。 |
+| [Await](Await.md) | 元の listenable の次の Signal まで待ち、payload を返す。 |
 
 ## 実機での挙動
 - v44.00: `proxy をさらに MakeProxyListenable して Subscribe → 元の event で Signal(2)` → `nestedProxy count=1 sum=2`

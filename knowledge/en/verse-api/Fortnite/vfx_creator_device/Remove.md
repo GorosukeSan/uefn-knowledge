@@ -34,6 +34,6 @@ remove_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人から切り離し、デバイスの位置で再生を続ける。
+        # Detaches from whoever pressed it and keeps playing at the device position.
         Device.Remove(Agent)
 ```

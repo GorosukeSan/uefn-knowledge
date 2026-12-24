@@ -32,6 +32,6 @@ unregister_example := class(creative_device):
         Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
-        # 押した人を数から外す。
+        # Removes whoever pressed it from the count.
         Device.Unregister(Agent)
 ```

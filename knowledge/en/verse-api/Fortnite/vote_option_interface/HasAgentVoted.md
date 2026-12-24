@@ -37,7 +37,7 @@ hasagentvoted_example := class(creative_device):
 
     Check(Choice:vote_option_interface, Agent:agent):void =
         if (Choice.HasAgentVoted[Agent]):
-            Print("投票済み")
+            Print("Already voted")
         else:
-            Print("未投票")
+            Print("Not voted yet")
 ```

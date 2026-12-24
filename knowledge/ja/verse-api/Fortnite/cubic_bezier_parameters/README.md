@@ -24,7 +24,7 @@ cubic_bezier_parameters<native><public> := struct<computes>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `X0` | `X0<native><public>:float = external {}` | X value of the P1 control point. `0.0 <= X0 <= 1.0` or an error will be generated when calling `animation_controller.SetAnimation`. |
-| `Y0` | `Y0<native><public>:float = external {}` | Y value of the P1 control point. |
-| `X1` | `X1<native><public>:float = external {}` | X value of the P2 control point. `0.0 <= X1 <= 1.0 or an error will be generated when calling `animation_controller.SetAnimation`. |
-| `Y1` | `Y1<native><public>:float = external {}` | Y value of the P2 control point. |
+| `X0` | `X0<native><public>:float = external {}` | 制御点 P1 の X 値。`0.0 <= X0 <= 1.0` でないと、`animation_controller.SetAnimation` を呼んだときにエラーが発生する。 |
+| `Y0` | `Y0<native><public>:float = external {}` | 制御点 P1 の Y 値。 |
+| `X1` | `X1<native><public>:float = external {}` | 制御点 P2 の X 値。`0.0 <= X1 <= 1.0` でないと、`animation_controller.SetAnimation` を呼んだときにエラーが発生する。 |
+| `Y1` | `Y1<native><public>:float = external {}` | 制御点 P2 の Y 値。 |

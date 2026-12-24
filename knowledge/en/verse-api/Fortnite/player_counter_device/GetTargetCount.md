@@ -27,5 +27,5 @@ gettargetcount_example := class(creative_device):
     Device:player_counter_device = player_counter_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("目標人数 {Device.GetTargetCount()} 人")
+        Print("Target player count {Device.GetTargetCount()}")
 ```

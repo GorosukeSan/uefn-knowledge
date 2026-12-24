@@ -36,8 +36,11 @@ offer<native><public> := class<abstract><castable><internal>(has_icon, has_descr
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetMinPurchaseAge](GetMinPurchaseAge.md) | Override this method to restrict availability of an offer in certain regions and minimum ages.  Parameters: CountryCode: |
+| [GetMinPurchaseAge](GetMinPurchaseAge.md) | オファーの提供を地域や最低年齢で制限するために上書きするメソッド。国コード・地域コード・プラットフォームを受け取り、その地域での最低購入年齢を返す。販売を許可しない場合は失敗する（`<decides>`）。 |
 
 ## 注意点
 - `<internal>` のためユーザーコードからは直接作れない。引数や変数の型としては書ける。
 - `Price` の金額は、`price_vbucks[Item.Price]` でキャストして [GetPriceVBucks](../Marketplace/GetPriceVBucks.md) に渡すと読める（v44.10）。
+
+## 関連
+- [price_vbucks](../price_vbucks/README.md)

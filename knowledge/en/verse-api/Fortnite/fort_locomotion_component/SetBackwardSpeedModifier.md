@@ -25,7 +25,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# BackwardSpeedModifier を設定する（公開フィールド BackwardSpeedModifier で読める）。
+# Sets BackwardSpeedModifier (readable through the public field BackwardSpeedModifier).
 setbackwardspeedmodifier_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

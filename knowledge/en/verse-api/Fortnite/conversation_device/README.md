@@ -98,14 +98,14 @@ conversation_device<public> := class<concrete><final>(creative_device_base, enab
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. An enabled conversation device will listen for inputs and trigger conversations. |
-| [Disable](Disable.md) | Disables this device. A disabled conversation device will not listen for inputs and trigger conversations. |
-| [IsEnabled](IsEnabled.md) | Check if the device is enabled. |
-| [InitiateConversation](InitiateConversation.md) | Begins the assigned conversation with the `agent`. The conversation will not start if the device or the `agent` are othe |
-| [IsAgentInConversation](IsAgentInConversation.md) | Check if an `agent` is in an active conversation. |
-| [CanInitiateConversation](CanInitiateConversation.md) | Check if an `agent` can initiate a conversation. |
-| [EndConversation](EndConversation.md) | Ends the assigned conversation with the `agent`. |
-| [EndConversationForAll](EndConversationForAll.md) | Ends all active conversations with this device. |
-| [ShowConversation](ShowConversation.md) | Show the conversation UI for an 'agent'. This will work with Box and Custom UI. |
-| [HideConversation](HideConversation.md) | Hide the conversation UI for an 'agent'. Responses cannot be selected while the UI is hidden. This will work with Box an |
-| [GetActiveConversationsCount](GetActiveConversationsCount.md) | Returns the count of currently-active conversations with this device. |
+| `Enable` | Enables this device. An enabled conversation device will listen for inputs and trigger conversations. |
+| `Disable` | Disables this device. A disabled conversation device will not listen for inputs and trigger conversations. |
+| `IsEnabled` | Check if the device is enabled. |
+| `InitiateConversation` | Begins the assigned conversation with the `agent`. The conversation will not start if the device or the `agent` are otherwise incapable of having a conversation. |
+| `IsAgentInConversation` | Check if an `agent` is in an active conversation. |
+| `CanInitiateConversation` | Check if an `agent` can initiate a conversation. |
+| `EndConversation` | Ends the assigned conversation with the `agent`. |
+| `EndConversationForAll` | Ends all active conversations with this device. |
+| `ShowConversation` | Show the conversation UI for an 'agent'. This will work with Box and Custom UI. |
+| `HideConversation` | Hide the conversation UI for an 'agent'. Responses cannot be selected while the UI is hidden. This will work with Box and Custom UI. |
+| `GetActiveConversationsCount` | Returns the count of currently-active conversations with this device. |

@@ -115,7 +115,7 @@ Mover.Play()
 
 ### 途中で止めたい
 
-`Pause()`で止めて、`Play()`で止めた所から再開できます。`Stop()`も、v44.00のセッションでは止めた位置に残りました。ただし次の`Play()`は続きからではなく、アニメーションを最初から始めます（[Stop](../../verse-api/Verse/keyframed_movement_component/Stop.md)）。往復の範囲を保ちたいときは`Pause()`を使ってください。
+`Pause()`で止めて、`Play()`で止めた所から再開できます。`Stop()`も、止めた位置に残ります（v44.10）。ただし次の`Play()`は続きからではなく、アニメーションを最初から始めます（[Stop](../../verse-api/Verse/keyframed_movement_component/README.md)）。往復の範囲を保ちたいときは`Pause()`を使ってください。
 
 ```verse
 Mover.Pause()

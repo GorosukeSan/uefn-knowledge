@@ -21,13 +21,13 @@ has_objective_contributors<native><public> := interface:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Contributors` | `var<protected> Contributors<native><public>:[]agent = external {}` | Contributing agents, one record per `AddContributor` call. Write them through `AddContributor` / `RemoveContributor`. |
+| `Contributors` | `var<protected> Contributors<native><public>:[]agent = external {}` | 貢献した agent の一覧。`AddContributor` の呼び出し 1 回につき 1 件記録される。`AddContributor` / `RemoveContributor` で書き換える。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [AddContributor](AddContributor.md) | Records `Agent` as a contributor. |
-| [RemoveContributor](RemoveContributor.md) | Records that `Agent` no longer contributes. |
+| [AddContributor](AddContributor.md) | `Agent` を貢献者として記録する。 |
+| [RemoveContributor](RemoveContributor.md) | `Agent` がもう貢献していないものとして記録する。 |
 
 ## 仕様（宣言）
 - 実機の記録: 同じプレイヤーで `AddContributor` を 2 回呼ぶと `Contributors.Length` は 1 → 2（重複は別の記録として残る）。

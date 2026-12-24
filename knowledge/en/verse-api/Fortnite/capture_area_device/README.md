@@ -137,8 +137,8 @@ capture_area_device<public> := class<concrete><final>(creative_device_base):
 | [Reset](Reset.md) | Resets control of this device for all teams. |
 | [GiveControl](GiveControl.md) | Gives control of this device to the capturing `agent`'s team. |
 | [Neutralize](Neutralize.md) | Clears control of this device for all teams. |
-| [ActivateObjectivePulse](ActivateObjectivePulse.md) | Activates the objective pulse for this device. |
-| [DeactivateObjectivePulse](DeactivateObjectivePulse.md) | Deactivates the objective pulse for this device. |
+| `ActivateObjectivePulse` | Activates the objective pulse for this device. |
+| `DeactivateObjectivePulse` | Deactivates the objective pulse for this device. |
 | [SetHeight](SetHeight.md) | Sets the *Capture Height* (in meters) of the capture area. |
 | [GetHeight](GetHeight.md) | Returns the *Capture Height* (in meters) of the capture area. |
 | [SetRadius](SetRadius.md) | Sets the *Capture Radius* (in meters) of the capture area. |

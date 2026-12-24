@@ -28,7 +28,7 @@
 
 ## Notes
 - Multiplication is int only. For division or float multiples, `ToVector2` first.
-- Related: [vector2](../vector2/README.md), [../SpatialMath/DotProduct.md](../SpatialMath/DotProduct.md), [../SpatialMath/Equals.md](../SpatialMath/Equals.md).
+- Related: [vector2](../vector2/README.md), [../SpatialMath/DotProduct.md](../SpatialMath/README.md), [../SpatialMath/Equals.md](../SpatialMath/README.md).
 
 ## Example
 ```verse

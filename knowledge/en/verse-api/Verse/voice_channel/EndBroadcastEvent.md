@@ -25,7 +25,7 @@ using { /Verse.org/AgentGroup }
 using { /Verse.org/Simulation }
 
 Watch(Channel:voice_channel(has_voice_member_info)):cancelable =
-    # 話し終えたエージェントを受け取る
+    # Receive the agent that finished speaking
     Channel.EndBroadcastEvent().Subscribe(OnStopped)
 
 OnStopped(Member:agent):void =

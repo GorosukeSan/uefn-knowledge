@@ -43,7 +43,7 @@ restrictdirectpromptstopurchase_example := class(creative_device):
 
     Run(Player:player)<suspends>:void =
         if (RestrictDirectPromptsToPurchase[Player]):
-            Print("購入への直接誘導は制限されている")
+            Print("Direct prompts to purchase are restricted")
         else:
-            Print("制限されていない")
+            Print("Not restricted")
 ```

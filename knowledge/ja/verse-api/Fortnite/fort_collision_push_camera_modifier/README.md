@@ -38,12 +38,12 @@ fort_collision_push_camera_modifier<native><public> := class<concrete>(camera_mo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `IgnoreEntities` `@editable` | `var IgnoreEntities<native><public>:[]entity = external {}` | Collision will ignore the specified entities only. |
-| `IgnoreEntitiesAndDescendants` `@editable` | `var IgnoreEntitiesAndDescendants<native><public>:[]entity = external {}` | Collision will ignore the specified entities and all their descendants. If an entity is in both arrays, then this one takes precedence as being in IgnoreEntitie |
-| `SafeLocationOffset` `@editable` | `var SafeLocationOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | Global-space offset from the target to the line trace's end. |
-| `CollisionSphereRadius` `@editable` | `var CollisionSphereRadius<native><public>:float = external {}` | Sphere radius to use for collision shape cast. |
-| `PushInterpolationSettings` `@editable` | `PushInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when pushing camera out, away from the pivot point. |
-| `PullInterpolationSettings` `@editable` | `PullInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | Interpolation settings to use when pulling camera in, towards the pivot point. |
+| `IgnoreEntities` `@editable` | `var IgnoreEntities<native><public>:[]entity = external {}` | 衝突判定は、指定した entity だけを無視する。 |
+| `IgnoreEntitiesAndDescendants` `@editable` | `var IgnoreEntitiesAndDescendants<native><public>:[]entity = external {}` | 衝突判定は、指定した entity とそのすべての子孫を無視する。entity が両方の配列にある場合は、こちらが優先される。IgnoreEntities に入れても entity の子孫が判定対象から外れるわけではなく、子孫が追加されないだけである。 |
+| `SafeLocationOffset` `@editable` | `var SafeLocationOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 対象から line trace の終点までのグローバル空間のオフセット。 |
+| `CollisionSphereRadius` `@editable` | `var CollisionSphereRadius<native><public>:float = external {}` | 衝突判定の shape cast に使う球の半径。 |
+| `PushInterpolationSettings` `@editable` | `PushInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | pivot から離れる方向へカメラを押し出すときに使う補間設定。 |
+| `PullInterpolationSettings` `@editable` | `PullInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | pivot に向かってカメラを引き寄せるときに使う補間設定。 |
 
 ## 挙動のまとめ
 - Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。

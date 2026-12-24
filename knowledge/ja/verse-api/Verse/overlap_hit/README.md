@@ -34,13 +34,13 @@ overlap_hit<native><public> := struct<epic_internal>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | The source component and volume (query input). For compound inputs (like an entity hierarchy) this will be a component/volume in that hierarchy. The SourceTrans |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | The source volume (query input) |
-| `SourceGlobalTransform` | `SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | The source volume transform |
-| `TargetComponent` | `TargetComponent<native><public>:component` | The component that was hit by SourceVolume |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | The volume that was hit by SourceVolume |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the source end of the hit |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the target end of the hit |
+| `SourceComponent` | `SourceComponent<native><public>:?component` | source の component と volume（クエリの入力）。複合的な入力（entity の階層など）の場合は、その階層内の component/volume になる。SourceTransform は、overlap テストに使った SourceVolume の transform。球のような単一の volume を入力した場合、source の volume と transform は overlap テストの入力そのもので、component は false。 |
+| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | source の volume（クエリの入力）。 |
+| `SourceGlobalTransform` | `SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | source の volume の transform。 |
+| `TargetComponent` | `TargetComponent<native><public>:component` | SourceVolume が当たった component。 |
+| `TargetVolume` | `TargetVolume<native><public>:collision_element` | SourceVolume が当たった volume。 |
+| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
+| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
 
 ## 宣言
 ```verse

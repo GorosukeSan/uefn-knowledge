@@ -24,7 +24,7 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 指定した`agent`を乗り物から降ろす。その`agent`が乗っていない場合は失敗する（`<decides>`）。
+# Removes the given `agent` from the vehicle. Fails if that `agent` is not in it (`<decides>`).
 removeagent_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}
@@ -38,7 +38,7 @@ removeagent_example := class(creative_device):
             Vehicle := Character.GetVehicle[]
         then:
             if (Vehicle.RemoveAgent[Agent]):
-                Print("RemoveAgent が成功した")
+                Print("RemoveAgent succeeded")
             else:
-                Print("RemoveAgent が失敗した")
+                Print("RemoveAgent failed")
 ```

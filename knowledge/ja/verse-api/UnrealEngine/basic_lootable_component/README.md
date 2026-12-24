@@ -33,10 +33,10 @@ basic_lootable_component<public> := class(lootable_component):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetLootPools](GetLootPools.md) | Returns this component's loot pools, in the order `SelectLoot` queries them. |
-| [AddLootPool](AddLootPool.md) | Adds `Pool` after this component's existing loot pools. A pool that is added more than once is queried once for each tim |
-| [RemoveLootPool](RemoveLootPool.md) | Removes the first occurrence of `Pool` from this component's loot pools. Fails if `Pool` is not one of this component's |
-| [SelectLoot](SelectLoot.md) | Calls `SelectLoot` on each pool returned by `GetLootPools` and returns an array combining all of the results. |
+| [GetLootPools](GetLootPools.md) | 今のプールの配列を返す。 |
+| [AddLootPool](AddLootPool.md) | 抽選に使うプールを足す。 |
+| [RemoveLootPool](RemoveLootPool.md) | プールを外す。入っていなければ失敗。 |
+| [SelectLoot](SelectLoot.md) | SourceLootPools のすべてのプールで抽選した entity をまとめて返す。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

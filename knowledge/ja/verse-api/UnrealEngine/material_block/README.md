@@ -38,16 +38,16 @@ material_block<native><public> := class(widget):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DefaultImage` | `DefaultImage<native><public>:material` | The image to render. Used only during initialization of the widget and not modified by SetImage. |
-| `DefaultTint` | `DefaultTint<native><public>:color = external {}` | Tinting applied to the image. Used only during initialization of the widget and not modified by SetTint. |
-| `DefaultDesiredSize` | `DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}` | The size this widget desired to be displayed in. Used only during initialization of the widget and not modified by SetDesiredSize. |
+| `DefaultImage` | `DefaultImage<native><public>:material` | 描画する画像。ウィジェットの初期化時にだけ使われ、SetImage では書き換わらない。 |
+| `DefaultTint` | `DefaultTint<native><public>:color = external {}` | 画像にかける色味（tint）。ウィジェットの初期化時にだけ使われ、SetTint では書き換わらない。 |
+| `DefaultDesiredSize` | `DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}` | このウィジェットが表示したい大きさ。ウィジェットの初期化時にだけ使われ、SetDesiredSize では書き換わらない。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetImage](SetImage.md) | Sets the image to render. |
-| [GetImage](GetImage.md) | Gets the image to render. |
-| [SetTint](SetTint.md) | Sets the tint applied to the image. |
-| [GetTint](GetTint.md) | Gets the tint applied to the image. |
-| [SetDesiredSize](SetDesiredSize.md) | Sets the size this widget desired to be displayed in. |
-| [GetDesiredSize](GetDesiredSize.md) | Gets the size this widget desired to be displayed in. |
+| [SetImage](SetImage.md) | 描画する画像を設定する。 |
+| [GetImage](GetImage.md) | 描画する画像（`material`）を返す。 |
+| [SetTint](SetTint.md) | 画像にかけるティントを設定する。 |
+| [GetTint](GetTint.md) | 画像にかけられているティント（`color`）を返す。 |
+| [SetDesiredSize](SetDesiredSize.md) | ウィジェットが表示されたいサイズを設定する。 |
+| [GetDesiredSize](GetDesiredSize.md) | ウィジェットが表示されたいサイズを返す。 |

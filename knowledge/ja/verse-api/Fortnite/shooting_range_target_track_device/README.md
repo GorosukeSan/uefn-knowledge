@@ -71,30 +71,30 @@ shooting_range_target_track_device<public> := class<concrete><final>(creative_de
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | Signaled when target is hit in the bullseye area. |
-| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | Signaled when the target is hit by a player. |
-| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target is hit by a player. |
-| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves up slightly, making it harder to hit. |
-| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves down slightly, making it harder to hit. |
-| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves from laying flat to standing upright. |
-| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | Signaled when the target moves from standing upright to laying flat. |
+| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | 的の中心部に当たったときに通知する。 |
+| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | 的にプレイヤーの攻撃が当たったときに通知する。 |
+| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | 的にプレイヤーの攻撃が当たったときに通知する。 |
+| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | 的が少し上に動き、当てにくくなったときに通知する。 |
+| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | 的が少し下に動き、当てにくくなったときに通知する。 |
+| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | 的が寝た状態から起き上がって直立したときに通知する。 |
+| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | 的が直立した状態から倒れて寝たときに通知する。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the target to its initial settings. |
-| [HopUp](HopUp.md) | Moves an active (standing upright) target attached to the track up slightly, in an effort to make it harder to hit |
-| [HopDown](HopDown.md) | Moves an active (standing upright) target attached to the track down slightly, in an effort to make it harder to hit |
-| [PopUp](PopUp.md) | Causes the target attached to the track to transition from lying flat (inactive) to standing upright (active) |
-| [PopDown](PopDown.md) | Causes the target attached to the track to transition from standing upright (active) to lying flat (inactive) |
-| [EnableTrackMovement](EnableTrackMovement.md) | Enables movement on the track. This does not start the target moving, it only enables movement. |
-| [DisableTrackMovement](DisableTrackMovement.md) | Disables movement on the track. This prevents any movement from occurring, until track movement is enabled again. |
-| [ActivateTrack](ActivateTrack.md) | Activates the movement track. |
-| [DeactivateTrack](DeactivateTrack.md) | Deactivates the movement track. |
-| [MoveToEnd](MoveToEnd.md) | Starts the target moving toward the end of the track. |
-| [MoveToStart](MoveToStart.md) | Starts the target moving toward the start of the track. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [Reset](Reset.md) | ターゲットを初期設定の状態へ戻す。 |
+| [HopUp](HopUp.md) | トラックに取り付けられたアクティブな（直立している）ターゲットを少し上げて、当てにくくする。 |
+| [HopDown](HopDown.md) | トラックに取り付けられたアクティブな（直立している）ターゲットを少し下げて、当てにくくする。 |
+| [PopUp](PopUp.md) | トラックに取り付けられたターゲットを倒れた状態（非アクティブ）から直立した状態（アクティブ）へ遷移させる。 |
+| [PopDown](PopDown.md) | トラックに取り付けられたターゲットを直立した状態（アクティブ）から倒れた状態（非アクティブ）へ遷移させる。 |
+| `EnableTrackMovement` | トラック上の移動を有効にする。ターゲットの移動自体は開始しない。 |
+| `DisableTrackMovement` | トラック上の移動を無効にし、再び有効にするまで移動が起きないようにする。 |
+| `ActivateTrack` | 移動トラックをアクティブにする。 |
+| `DeactivateTrack` | 移動トラックを非アクティブにする。 |
+| `MoveToEnd` | ターゲットをトラックの終端へ向けて移動させ始める。 |
+| `MoveToStart` | ターゲットをトラックの始端へ向けて移動させ始める。 |
 
 ## 実機での挙動
 - v44.00: `PopUp → PopUpEvent / PopDownEvent の回数` → `popUp→ popUp=0 popDown=0`

@@ -51,12 +51,12 @@ pulse_trigger_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
 | [Begin](Begin.md) | Starts the damage pulse. |
-| [End](End.md) | Stops the damage pulse. |
+| `End` | Stops the damage pulse. |
 | [ResumeSequence](ResumeSequence.md) | This function is deprecated. Use `ResumePulse` instead of this. Resumes the damage sequence from the last position where |
-| [ResumePulse](ResumePulse.md) | Resumes the damage pulse from the last position where it was stopped. |
+| `ResumePulse` | Resumes the damage pulse from the last position where it was stopped. |
 | [SetDamage](SetDamage.md) | Sets the damage to be applied to those hit by an active pulse. Clamped between `0 <= GetDamage <= 100000`. Pulse visuals |
 | [GetDamage](GetDamage.md) | Returns the damage to be applied to those hit by an active pulse. Clamped between `0 <= GetDamage <= 100000`. |
 | [SetLoopCount](SetLoopCount.md) | Sets the total number of times this pulse will complete before ending. `LoopCount = 0` indicates the pulse should contin |

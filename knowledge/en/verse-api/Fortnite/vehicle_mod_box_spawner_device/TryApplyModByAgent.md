@@ -37,7 +37,7 @@ tryapplymodbyagent_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.TryApplyModByAgent[0, Agent]):
-            Print("MOD を付けた")
+            Print("Applied the MOD")
         else:
-            Print("車に乗っていない")
+            Print("Not in a vehicle")
 ```

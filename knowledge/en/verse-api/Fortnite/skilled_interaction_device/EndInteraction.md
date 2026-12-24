@@ -40,5 +40,5 @@ endinteraction_example := class(creative_device):
 
     OnPressed(Agent:agent):void =
         if (Device.EndInteraction[Agent]):
-            Print("インタラクションを終えた")
+            Print("Interaction ended")
 ```

@@ -1,6 +1,6 @@
 # fort_ability_span.AbilitySpanStarted
 
-> 要約: Called when the timeline reaches BeginTime. Canceled when the span stops if it is still running; work started with `spawn` keeps running.
+> 要約: timeline が BeginTime に達したときに呼ばれる。span の停止時にまだ実行中であればキャンセルされる。`spawn` で始めた処理は実行し続ける。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
 
 ## 宣言

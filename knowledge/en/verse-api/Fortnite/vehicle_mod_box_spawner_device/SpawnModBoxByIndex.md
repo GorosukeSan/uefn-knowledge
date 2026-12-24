@@ -31,7 +31,7 @@ spawnmodboxbyindex_example := class(creative_device):
     Device:vehicle_mod_box_spawner_device = vehicle_mod_box_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
-        # 使える番号のときだけ箱を出す。使えない番号では箱が出ない。
+        # Spawns a box only for a usable number. No box appears for an unusable number.
         if (Device.IsValidIndex[1]):
             Device.SpawnModBoxByIndex(1)
 ```

@@ -24,7 +24,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# 再生を始めて、次のキーフレームに着くまで待つ。
+# Starts playback and waits until the next keyframe is reached.
 awaitnextkeyframe_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}
@@ -34,7 +34,7 @@ awaitnextkeyframe_example := class(creative_device):
             Controller.Play()
             Result := Controller.AwaitNextKeyframe()
             if (Result = await_next_keyframe_result.KeyframeReached):
-                Print("次のキーフレームに着いた")
+                Print("Reached the next keyframe")
             else:
-                Print("着く前に止まった")
+                Print("Stopped before reaching it")
 ```

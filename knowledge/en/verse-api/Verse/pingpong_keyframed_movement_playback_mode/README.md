@@ -21,10 +21,10 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SceneGraph/KeyframedMovement }
 using { /Verse.org/SpatialMath }
 
-# 100cm 上へ行って戻る往復を続ける
+# Keep going 100cm up and back
 Shuttle(Mover:keyframed_movement_component):void =
     Mover.SetKeyframes(
-        array{keyframed_movement_delta{Transform := transform{Translation := vector3{Up := 100.0}}, Duration := 1.0}},
+        array{keyframed_movement_delta{Transform := transform{Translation := vector3{Up := 100.0}, Scale := vector3{}}, Duration := 1.0}},
         pingpong_keyframed_movement_playback_mode{})
     Mover.Play()
 ```

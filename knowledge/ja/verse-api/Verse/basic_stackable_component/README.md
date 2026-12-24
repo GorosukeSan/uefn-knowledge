@@ -22,13 +22,13 @@ basic_stackable_component<native><public> := class(stackable_component):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `split_prefab_type` `@editable` | `split_prefab_type<native><public>:castable_concrete_subtype(entity) = external {}` | The prefab used when this entity merges with another or when it is split into a new instance. |
+| `split_prefab_type` `@editable` | `split_prefab_type<native><public>:castable_concrete_subtype(entity) = external {}` | この entity が他と合体するときや、分割して新しいインスタンスを作るときに使う prefab。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
 | [Split](Split.md) |  |
-| [CanMergeInto](CanMergeInto.md) | Succeeds if this entity can be merged into the target entity. Merging an entity with itself will always fail. |
+| [CanMergeInto](CanMergeInto.md) | （basic_stackable_component）この entity を相手へ合流できるなら成功。自分自身へは常に失敗。 |
 
 ## 仕様
 - 既定の `entity` のままだと、`split_prefab_type{}` で作られる entity に `stackable_component` が付かず、`Split` の中の `GetComponent[stackable_component]` が失敗して全体が巻き戻る。プレハブ未設定では `Split[2]` が失敗し、`StackSize` は 5 のまま（UEFN 実機の記録）。

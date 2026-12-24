@@ -29,7 +29,7 @@ ispassingtest_example := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         if (Device.IsPassingTest[]):
-            Print("人数が目標の条件を満たしている")
+            Print("The player count meets the target condition")
         else:
-            Print("条件を満たしていない")
+            Print("The condition is not met")
 ```

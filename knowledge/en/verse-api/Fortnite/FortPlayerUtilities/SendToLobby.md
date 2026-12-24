@@ -19,7 +19,7 @@ using { /Fortnite.com/Devices }
 using { /Fortnite.com/FortPlayerUtilities }
 using { /Verse.org/Simulation }
 
-# プレイヤーをロビーに戻す。
+# Sends the player back to the lobby.
 sendtolobby_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

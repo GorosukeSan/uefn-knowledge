@@ -1,7 +1,40 @@
 # entity.FindDescendantEntitiesWithTag
 
-> Summary: Finds all descendant entities including `InEntity` that has any tags of type `tag_type`. When querying from the simulation entity, the simulation entity itself is not included in the results. The order of the returned entities is unspecified and subject to change.
+> Summary: Collects the entities that have a given tag from the entity itself and its descendants. You can handle everything you marked without wiring an `@editable` reference to each one.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/Simulation/Tags }
+using { /Verse.org/SceneGraph }
+
+trap_tag<public> := class(tag){}
+# Also found when searching for trap_tag
+spike_trap_tag<public> := class(trap_tag){}
+
+# Goes on the parent of the traps. Call ClearTraps when the round ends
+trap_group_component<public> := class<final_super>(component):
+    # Returns how many were removed
+    ClearTraps<public>():int =
+        # If this entity has the tag too, keep it
+        Traps := for (Trap : Entity.FindDescendantEntitiesWithTag(trap_tag), Trap <> Entity):
+            Trap
+        for (Trap : Traps):
+            Trap.RemoveFromParent()
+        Traps.Length
+```
+
+If the body changes parents or children, collect the result into an array first, as in the sample. That way the hierarchy does not change during the search.
+
+## Behavior and notes
+The entity you start from is included if it has the tag. The exception is a search from the simulation root: the digest says the root itself is not included.
+
+Derived tags are found too. With `spike_trap_tag` derived from `trap_tag`, the same function finds either all traps or only the spikes. An untagged entity in between does not stop the search from going deeper.
+
+An entity that was only created and tagged is not found. It appears once `AddEntities` puts it in the scene. A tag on a `player` is not found by a search from the root either (v44.10).
+
+The order is unspecified, so for nearest-first or numbered order, sort the collected array yourself.
 
 ## Declaration
 ```verse
@@ -9,28 +42,4 @@
 # When querying from the simulation entity, the simulation entity itself is not included in the results.
 # The order of the returned entities is unspecified and subject to change.
 (InEntity:entity).FindDescendantEntitiesWithTag<native><public>(tag_type:castable_subtype(tag))<transacts>:generator(entity)
-```
-
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- Extension function: call `X.FindDescendantEntitiesWithTag(...)` on a value of `entity`
-
-## Behavior in the editor
-- v44.00: `Tag a on itself, a child, and a grandchild, and not on another child → count` → `3`
-- v44.00: `In a tree where tags are on only the grandchild and a child on another branch (none on the one in between), compare the count with the count made by recursing with ContainsTag` → `find=2 manual=2` — second direction: tag a on itself, a child, and a grandchild → 3
-
-## Specification
-- In the brute-force path, `InEntity` itself is checked first. If it matches the type it is included (UEFN editor record: added to itself, child and grandchild, 3 results).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation/Tags }
-
-zone_tag := class(tag){}
-
-# 子孫のうち zone_tag を付けた entity
-Zones(E:entity):[]entity =
-    for (X : E.FindDescendantEntitiesWithTag(zone_tag)):
-        X
 ```

@@ -31,11 +31,11 @@ change_stack_size_result<native><public> := class<epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 個数が減ったときだけ知らせる
+# Notify only when the count decreases
 Watch(S:stackable_component):cancelable =
     S.ChangeStackSizeEvent.Subscribe(OnChange)
 
 OnChange(R:change_stack_size_result):void =
     if (R.CurrentStackSize < R.PreviousStackSize):
-        Print("減った: {R.PreviousStackSize} -> {R.CurrentStackSize}")
+        Print("Decreased: {R.PreviousStackSize} -> {R.CurrentStackSize}")
 ```

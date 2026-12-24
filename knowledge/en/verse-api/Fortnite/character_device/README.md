@@ -35,11 +35,11 @@ character_device<public> := class<concrete>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Show](Show.md) | Shows this device. |
-| [Hide](Hide.md) | Hides this device. |
-| [PlayEmote](PlayEmote.md) | Plays an emote on the character created by this device. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Show` | Shows this device. |
+| `Hide` | Hides this device. |
+| `PlayEmote` | Plays an emote on the character created by this device. |
 
 ## Notes
 - According to the official docs, the character can be interacted with only when Interact Type is Send Event Only (default Do Not Interact). Only then do Interaction Text (up to 150 characters) and Interact Time appear. To use `InteractedWithEvent`, set Interact Type to Send Event Only first.

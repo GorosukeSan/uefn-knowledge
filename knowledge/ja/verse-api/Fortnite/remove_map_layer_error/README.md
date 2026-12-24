@@ -1,6 +1,6 @@
 # remove_map_layer_error
 
-> 要約: Error returned when a layer cannot be removed.
+> 要約: レイヤーを削除できないときに返されるエラー。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言

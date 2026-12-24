@@ -35,11 +35,11 @@ customizable_light_device<public> := class<concrete><final>(creative_device_base
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the light to its initial state. |
-| [TurnOn](TurnOn.md) | Turns on the light. |
-| [TurnOff](TurnOff.md) | Turns off the light. |
-| [Toggle](Toggle.md) | Toggles between `TurnOn` and `TurnOff`. |
-| [DimLight](DimLight.md) | Dims the light by *Dimming Amount*. |
-| [UndimLight](UndimLight.md) | Brightens the light by *Dimming Amount*. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Reset` | Resets the light to its initial state. |
+| `TurnOn` | Turns on the light. |
+| `TurnOff` | Turns off the light. |
+| `Toggle` | Toggles between `TurnOn` and `TurnOff`. |
+| `DimLight` | Dims the light by *Dimming Amount*. |
+| `UndimLight` | Brightens the light by *Dimming Amount*. |

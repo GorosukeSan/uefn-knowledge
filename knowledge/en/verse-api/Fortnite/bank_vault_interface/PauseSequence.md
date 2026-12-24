@@ -20,7 +20,7 @@ PauseSequence<public>():void
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# ウィークポイントのダメージ判定を無効にして各進行を固定する。
+# Disables weak point damage detection to freeze each progress.
 pausesequence_example := class(creative_device):
     @editable
     Vault:bank_vault_device = bank_vault_device{}

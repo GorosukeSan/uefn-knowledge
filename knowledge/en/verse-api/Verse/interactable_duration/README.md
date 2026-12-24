@@ -48,11 +48,11 @@ interactable_duration<native><public> := class<concrete>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 2 秒の長押しで、同時に 1 人まで
+# Hold for 2 seconds, one person at a time
 MakeHold():interactable_duration =
     interactable_duration{InteractDuration := 2.0, MaxSimultaneousInteractors := option{1}}
 
-# 設定を後から変える
+# Change the settings later
 ShortenHold(D:interactable_duration)<transacts>:void =
     set D.InteractDuration = 0.5
     set D.MaxSimultaneousInteractors = false

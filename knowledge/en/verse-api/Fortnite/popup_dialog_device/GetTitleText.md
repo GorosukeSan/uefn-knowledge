@@ -27,5 +27,5 @@ gettitletext_example := class(creative_device):
     Device:popup_dialog_device = popup_dialog_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("題名: {Device.GetTitleText()}")
+        Print("Title: {Device.GetTitleText()}")
 ```

@@ -17,8 +17,8 @@ widget_message<native><public> := struct:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Player` | `Player<native><public>:player` | The `player` that triggered the `event`. |
-| `Source` | `Source<native><public>:widget` | The `widget` that triggered the `event`. |
+| `Player` | `Player<native><public>:player` | `event` を起こした `player`。 |
+| `Source` | `Source<native><public>:widget` | `event` を起こした `widget`。 |
 
 ## 仕様（宣言）
 - `widget_message<native><public> := struct`。フィールドは `Player:player`（イベントを起こしたプレイヤー）と `Source:widget`（起こした widget）の 2 つだけ。

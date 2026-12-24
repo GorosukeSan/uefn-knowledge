@@ -1,6 +1,6 @@
 # fort_hurdle_component
 
-> 要約: Component encapsulating traversal over low obstacles at full forward speed
+> 要約: 低い障害物を、前進の全速力のまま乗り越える動きをまとめたcomponent。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
 
 ## 宣言
@@ -34,8 +34,8 @@ fort_hurdle_component<native><public> := class<final_super><epic_internal>(compo
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `AutoHurdle` `@editable` | `var<private> AutoHurdle<native><public>:logic = external {}` | Whether the character automatically hurdles. |
-| `HurdleOverJumpableObjects` `@editable` | `var<private> HurdleOverJumpableObjects<native><public>:logic = external {}` | Whether the character can hurdle over low obstacles when they can be jumped over. |
+| `AutoHurdle` `@editable` | `var<private> AutoHurdle<native><public>:logic = external {}` | キャラクターが自動で障害物を飛び越える（hurdle）かどうか。 |
+| `HurdleOverJumpableObjects` `@editable` | `var<private> HurdleOverJumpableObjects<native><public>:logic = external {}` | ジャンプで越えられる低い障害物を、キャラクターがhurdleで越えられるかどうか。 |
 | `HurdleEvent` | `HurdleEvent<native><public>:listenable(entity) = external {}` |  |
 
 ## 関数

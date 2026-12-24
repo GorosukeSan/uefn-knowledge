@@ -26,8 +26,8 @@ beacon_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [AddToShowList](AddToShowList.md) | Adds the specified `agent` to a list of `agent`s that the Beacon will be shown to. This list of `agent`s is maintained s |
-| [RemoveFromShowList](RemoveFromShowList.md) | Removes the specified `agent` from the show list. The `agent` will still see the Beacon if they meet the Team Visibility |
-| [RemoveAllFromShowList](RemoveAllFromShowList.md) | Removes all `agent`s from the show list. `Agent`s will still see the Beacon if they meet the Team Visibility check. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [AddToShowList](AddToShowList.md) | Beacon を表示する `agent` のリストに `Agent` を追加する。このリストは Team Visibility の設定とは別に管理される。 |
+| [RemoveFromShowList](RemoveFromShowList.md) | 表示リストから `Agent` を外す。Team Visibility の条件を満たしていれば引き続き表示される。 |
+| [RemoveAllFromShowList](RemoveAllFromShowList.md) | 表示リストから `agent` をすべて外す。Team Visibility の条件を満たす `agent` には引き続き表示される。 |

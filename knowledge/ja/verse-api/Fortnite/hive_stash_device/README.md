@@ -109,31 +109,31 @@ hive_stash_device<public> := class<concrete><final>(creative_device_base, enable
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `OpenEvent` | `OpenEvent<public>:listenable(?agent) = external {}` | Triggers whenever the hive stash is opened, returning the instigating `agent` if applicable. |
-| `RescueEvent` | `RescueEvent<public>:listenable(agent) = external {}` | Triggers whenever an `agent` is rescued, either by the hive stash opening with a linked spawner, or by calling `RescueAgent` while the hive stash is closed. * R |
-| `RescueAnimationEndEvent` | `RescueAnimationEndEvent<public>:listenable(agent) = external {}` | Triggers when the rescue animation ends. * Returns the rescued `agent`. |
-| `ShouldKeepLinkOnReset` | `var ShouldKeepLinkOnReset<public>:logic = external {}` | Whether to keep or clear a spawner link when `Reset` is called. Links can always be cleared with `ClearSpawnerLink`. * `true` by default. |
-| `ShouldPlayRescuedAnimation` | `var ShouldPlayRescuedAnimation<public>:logic = external {}` | Whether an `agent` spawned from registered data or teleported by `FreeAgent` plays a short animation to get them off the hive stash. * The animation may not wor |
-| `CanBeDamaged` | `var CanBeDamaged<public>:logic = external {}` | Whether the hive stash can be damaged. * `true` by default. |
-| `CanDropItems` | `var CanDropItems<public>:logic = external {}` | Whether the hive stash drops items when opened. This can happen in addition to an `agent` being rescued. * `true` by default. |
-| `InteractTextOverride` | `var InteractTextOverride<public>:message = external {}` | If set, this overrides the text shown when interacting while the hive stash is closed. |
-| `HiveStashStyle` | `var HiveStashStyle<public>:hive_stash_style = external {}` | Determines what players can see inside the hive stash, as well as its interaction text. This does not affect what comes out of the hive stash when it opens. See |
+| `OpenEvent` | `OpenEvent<public>:listenable(?agent) = external {}` | hive stashが開けられるたびに発生し、該当する場合は引き起こした`agent`を返す。 |
+| `RescueEvent` | `RescueEvent<public>:listenable(agent) = external {}` | `agent`が救出されるたびに発生する。spawnerとリンクしたhive stashが開いた場合と、閉じているhive stashに`RescueAgent`を呼んだ場合がある。* 救出された`agent`を返す。 |
+| `RescueAnimationEndEvent` | `RescueAnimationEndEvent<public>:listenable(agent) = external {}` | 救出アニメーションが終わったときに発生する。* 救出された`agent`を返す。 |
+| `ShouldKeepLinkOnReset` | `var ShouldKeepLinkOnReset<public>:logic = external {}` | `Reset`を呼んだときに、spawnerとのリンクを保つか消すかを決める。リンクは`ClearSpawnerLink`でいつでも消せる。* 標準は`true`。 |
+| `ShouldPlayRescuedAnimation` | `var ShouldPlayRescuedAnimation<public>:logic = external {}` | 登録されたデータから出現したか、`FreeAgent`でテレポートされた`agent`が、hive stashから降りる短いアニメーションを再生するかどうか。* 平均的なプレイヤーの骨格以外では、アニメーションが正しく動かない場合がある。* 標準は`true`。 |
+| `CanBeDamaged` | `var CanBeDamaged<public>:logic = external {}` | hive stashがダメージを受けるかどうか。* 標準は`true`。 |
+| `CanDropItems` | `var CanDropItems<public>:logic = external {}` | 開いたときにhive stashがアイテムを落とすかどうか。`agent`の救出と同時に起こることもある。* 標準は`true`。 |
+| `InteractTextOverride` | `var InteractTextOverride<public>:message = external {}` | 設定した場合、hive stashが閉じているときのインタラクトで表示される文字を上書きする。 |
+| `HiveStashStyle` | `var HiveStashStyle<public>:hive_stash_style = external {}` | プレイヤーから見えるhive stashの中身と、インタラクトの文字を決める。開いたときに中から出てくるものには影響しない。詳しくは`SetLinkedSpawner`と`SetLinkedSpawnerFromAgent`を参照。* `Empty`は何も表示せず、`Break Open`と出る。* `Loot`は宝箱を表示し、`Break Open`と出る。* `Trapped`は浮かぶキャラクターを表示し、`Rescue`と出る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, allowing players to interact with it. |
-| [Disable](Disable.md) | Disable the device, preventing players from interacting with it. Changes to health and state, such as those caused by da |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [GetHealth](GetHealth.md) | Get the device's current health. |
-| [SetHealth](SetHealth.md) | Set the device's current health. |
-| [GetMaxHealth](GetMaxHealth.md) | Get the device's current maximum health. |
-| [SetMaxHealth](SetMaxHealth.md) | Set the device's current maximum health. |
-| [SetLinkedSpawnerFromAgent](SetLinkedSpawnerFromAgent.md) | If `Agent` was spawned by a `guard_spawner_device` or `npc_spawner_device`, link the hive stash to that spawner. This ov |
-| [SetLinkedSpawner](SetLinkedSpawner.md) | Link the hive stash to `GuardSpawner`. This overrides the hive stash's existing link if one exists. * If the hive stash |
-| [ClearSpawnerLink](ClearSpawnerLink.md) | Clear the link between the hive stash and a spawner device. |
-| [HasLinkedSpawner](HasLinkedSpawner.md) | Succeeds if the device currently has a linked spawner, fails otherwise. |
-| [Open](Open.md) | Open the hive stash. If a spawner is linked, trigger it and rescue the resulting `agent` from the hive stash. * When the |
-| [IsOpen](IsOpen.md) | Succeeds if the hive stash is currently open, fails otherwise. |
-| [RescueAgent](RescueAgent.md) | Teleport `Agent` to the hive stash. If `ShouldPlayRescuedAnimation` is `true`, they will play a short animation to get o |
-| [Reset](Reset.md) | Reset the hive stash. This closes it, sets it to full health, and sets `ShouldPlayRescuedAnimation`, `CanBeDamaged`, `Ca |
+| `Enable` | デバイスを有効にし、プレイヤーが操作できるようにする。 |
+| `Disable` | デバイスを無効にし、プレイヤーが操作できないようにする。ダメージによる体力や状態の変化は引き続き適用される。 |
+| `IsEnabled` | デバイスが有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| `GetHealth` | デバイスの現在の体力を返す。 |
+| `SetHealth` | デバイスの現在の体力を設定する。 |
+| `GetMaxHealth` | デバイスの現在の最大体力を返す。 |
+| `SetMaxHealth` | デバイスの現在の最大体力を設定する。 |
+| [SetLinkedSpawnerFromAgent](SetLinkedSpawnerFromAgent.md) | `Agent`が`guard_spawner_device`または`npc_spawner_device`から生まれていれば、そのスポナーにハイブスタッシュを紐づける。既存の紐づけは上書きされる。失敗することがある（`<decides>`）。 |
+| `SetLinkedSpawner` | ハイブスタッシュを`guard_spawner_device`または`npc_spawner_device`に紐づける。既存の紐づけは上書きされる。開いたときにそのスポナーを作動させ、出てきた`agent`を救出する。 |
+| `ClearSpawnerLink` | ハイブスタッシュとスポナーデバイスの紐づけを解除する。 |
+| `HasLinkedSpawner` | スポナーが紐づけられていれば成功し、なければ失敗する（`<decides>`）。 |
+| `Open` | ハイブスタッシュを開く。スポナーが紐づいていればそれを作動させ、出てきた`agent`を救出する。`ShouldPlayRescuedAnimation`が`true`なら、救出時に降りるアニメーションを再生する。 |
+| `IsOpen` | ハイブスタッシュが開いていれば成功し、そうでなければ失敗する（`<decides>`）。 |
+| [RescueAgent](RescueAgent.md) | `Agent`をハイブスタッシュへテレポートする。`ShouldPlayRescuedAnimation`が`true`なら降りるアニメーションを再生する。閉じている場合は、紐づいたスポナーを無視して先に破裂して開く（紐づけは解除されない）。 |
+| `Reset` | ハイブスタッシュをリセットする。閉じて体力を全回復し、`ShouldPlayRescuedAnimation`・`CanBeDamaged`・`CanDropItems`・`InteractTextOverride`・`HiveStashStyle`を初期値に戻す。 |

@@ -17,7 +17,7 @@ camera_mode_blend_orbit<native><public> := class<concrete>(camera_mode_blend):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `DrivingBlend` | `DrivingBlend<native><public>:camera_mode_blend = external {}` | The underlying blend used by the orbit blend. This controls how the interpolation is performed during the orbit blend. |
+| `DrivingBlend` | `DrivingBlend<native><public>:camera_mode_blend = external {}` | orbit blend の土台として使うブレンド。orbit blend 中の補間の仕方はこれで制御する。 |
 
 ## 実機での挙動
 - v44.00: `camera_mode_blend_orbit{} の DrivingBlend の既定と指定` → `defaultDriving=linear set=linear`

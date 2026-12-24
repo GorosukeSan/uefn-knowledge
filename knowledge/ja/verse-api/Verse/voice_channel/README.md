@@ -51,13 +51,13 @@ voice_channel<native><public>(member_info:subtype(has_voice_member_info)) := cla
 | --- | --- |
 | [Chat_voice_channel_Variance_Inherited](Chat_voice_channel_Variance_Inherited.md) |  |
 | [Chat_voice_channel_Variance](Chat_voice_channel_Variance.md) |  |
-| [Enable](Enable.md) | Allows users to communicate on the channel. |
-| [Disable](Disable.md) | Disables users from communicating on the channel. |
-| [IsEnabled](IsEnabled.md) | Returns if any user can communicate on the channel. |
-| [IsMemberSpeaking](IsMemberSpeaking.md) | Checks to see if a given member is speaking on the `voice_channel`. Fails if the agent is not a member of the channel, o |
-| [BeginBroadcastEvent](BeginBroadcastEvent.md) | Signalled when a member of this channel starts speaking on it. Returns a subscribable with a payload of the speaking `ag |
-| [EndBroadcastEvent](EndBroadcastEvent.md) | Signalled when a member of this channel stops speaking on it. Returns a subscribable with a payload of the `agent` that |
-| [CanBroadcastChangeEvent](CanBroadcastChangeEvent.md) | Signalled when a member's `CanBroadcast` changes while they hold one of the channel's slots. Returns a subscribable with |
+| [Enable](Enable.md) | ユーザーがこのチャンネルで通信できるようにする。 |
+| [Disable](Disable.md) | ユーザーがこのチャンネルで通信できないようにする。 |
+| [IsEnabled](IsEnabled.md) | 誰かがこのチャンネルで通信できる状態なら成功する。失敗することがある（`<decides>`）。 |
+| [IsMemberSpeaking](IsMemberSpeaking.md) | `Agent` が `voice_channel` で話しているかを調べる。メンバーでない、または今話していないときは失敗する（`<decides>`）。 |
+| [BeginBroadcastEvent](BeginBroadcastEvent.md) | チャンネルのメンバーが話し始めたときに通知される。話している `agent` を送る `listenable(agent)` を返す。 |
+| [EndBroadcastEvent](EndBroadcastEvent.md) | チャンネルのメンバーが話し終えたときに通知される。話し終えた `agent` を送る `listenable(agent)` を返す。 |
+| [CanBroadcastChangeEvent](CanBroadcastChangeEvent.md) | チャンネルの枠を持つメンバーの `CanBroadcast` が変わったときに通知される。メンバーと新しい `CanBroadcast` の値を送る `listenable` を返す。 |
 
 ## 例
 ```verse

@@ -32,13 +32,13 @@ has_quest_presentation<native><public> := interface(has_icon, has_description):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ShowNotification` | `var<private> ShowNotification<native><public>:logic` | Whether notifications play for this quest. Write it with `SetShowNotification`. |
-| `AllowFavorite` | `var<private> AllowFavorite<native><public>:logic` | Whether players may favorite this quest. Write it with `SetAllowFavorite`. |
-| `Categories` | `var<private> Categories<native><public>:[]quest_category` | The categories this quest is grouped under; an empty array leaves it uncategorized. Write it with `SetCategories`. |
+| `ShowNotification` | `var<private> ShowNotification<native><public>:logic` | この quest の通知を再生するかどうか。`SetShowNotification` で書き換える。 |
+| `AllowFavorite` | `var<private> AllowFavorite<native><public>:logic` | プレイヤーがこの quest をお気に入りにできるかどうか。`SetAllowFavorite` で書き換える。 |
+| `Categories` | `var<private> Categories<native><public>:[]quest_category` | この quest が属するカテゴリ。空の配列なら未分類になる。`SetCategories` で書き換える。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SetShowNotification](SetShowNotification.md) | Sets `ShowNotification` and refreshes this quest in the quest UI; an unchanged write does nothing. |
-| [SetAllowFavorite](SetAllowFavorite.md) | Sets `AllowFavorite` and refreshes this quest in the quest UI; an unchanged write does nothing. |
-| [SetCategories](SetCategories.md) | Sets `Categories` and refreshes this quest in the quest UI; an unchanged write does nothing. |
+| [SetShowNotification](SetShowNotification.md) | `ShowNotification` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |
+| [SetAllowFavorite](SetAllowFavorite.md) | `AllowFavorite` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |
+| [SetCategories](SetCategories.md) | `Categories` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |

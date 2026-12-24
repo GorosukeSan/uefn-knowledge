@@ -52,12 +52,12 @@ earth_sprite_device<public> := class<concrete><final>(creative_device_base, enab
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enable the device, and resets all trade counts the Sprite is tracking. |
-| [Disable](Disable.md) | Disable the device. |
-| [IsEnabled](IsEnabled.md) | Succeeds if the device is enabled, fails if it's disabled. |
-| [EnableItemGranting](EnableItemGranting.md) | Enable the device's ability to grant items. |
-| [DisableItemGranting](DisableItemGranting.md) | Disable the device's ability to grant items. Can still interact and consume weapons. |
-| [Hide](Hide.md) | Makes the Earth Sprite invisible. |
-| [Show](Show.md) | Makes the Earth Sprite visible. |
-| [EnableTradingForPlayer](EnableTradingForPlayer.md) | Allows a `agent` to trade, and will reset the `agent`'s trade count for this Sprite. |
-| [DisableTradingForPlayer](DisableTradingForPlayer.md) | Prevents the `agent` from trading. |
+| `Enable` | Enable the device, and resets all trade counts the Sprite is tracking. |
+| `Disable` | Disable the device. |
+| `IsEnabled` | Succeeds if the device is enabled, fails if it's disabled. |
+| `EnableItemGranting` | Enable the device's ability to grant items. |
+| `DisableItemGranting` | Disable the device's ability to grant items. Can still interact and consume weapons. |
+| `Hide` | Makes the Earth Sprite invisible. |
+| `Show` | Makes the Earth Sprite visible. |
+| `EnableTradingForPlayer` | Allows a `agent` to trade, and will reset the `agent`'s trade count for this Sprite. |
+| `DisableTradingForPlayer` | Prevents the `agent` from trading. |

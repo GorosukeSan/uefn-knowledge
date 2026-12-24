@@ -24,7 +24,7 @@ using { /UnrealEngine.com/Temporary/UI }
 using { /Verse.org/Simulation }
 
 IsNear(A:vector2, B:vector2)<reads>:logic =
-    # 平方根を避けて距離 10 以内かを調べる
+    # Check whether it is within distance 10 while avoiding a square root
     if (DistanceSquared(A, B) <= 100.0):
         true
     else:

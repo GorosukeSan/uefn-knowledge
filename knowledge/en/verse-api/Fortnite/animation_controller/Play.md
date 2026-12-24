@@ -21,7 +21,7 @@ using { /Fortnite.com/Devices/CreativeAnimation }
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# アニメーションの再生を開始、または再開する。
+# Starts or resumes animation playback.
 play_example := class(creative_device):
     @editable
     Prop:creative_prop = creative_prop{}

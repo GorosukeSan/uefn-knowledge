@@ -44,5 +44,5 @@ getpurchasedentitlements_example := class(creative_device):
 
     Show(Player:player)<suspends>:void =
         Owned := GetPurchasedEntitlements(Player, entitlement)
-        Print("購入済みの権利の種類: {Owned.Length}")
+        Print("Purchased entitlement types: {Owned.Length}")
 ```

@@ -27,13 +27,13 @@ keyframed_movement_delta<native><public> := class<final><concrete>:
 | `Duration` `@editable` | `Duration<native><public>:float = external {}` | Duration of this keyframe in seconds. |
 | `Easing` `@editable` | `(/Verse.org/SceneGraph/KeyframedMovement/keyframed_movement_delta:)Easing<native><public>:easing_function = external {}` | Easing function to use for playback. |
 
-## Behavior in the editor
-- v44.00: `Defaults of keyframed_movement_delta{}` → `translation=(L=0.000000,U=0.000000,F=0.000000) scale=(L=0.000000,U=0.000000,F=0.000000) duration=0.000000 easeAt0.25=0.250000`
-- v44.00: `Another way to build: read Scale in 3 ways: specifying only Duration, explicitly Transform := transform{}, and a transform with only Translation. Also the = comparison of the default Transform and transform{}` → `only Duration: scale=(L=0.000000,U=0.000000,F=0.000000) | Transform := transform: scale=(L=1.000000,U=1.000000,F=1.000000) | Transform with only Translation: scale=(L=1.000000,U=1.000000,F=1.000000) translation=(L=0.000000,U=5.000000,F=0.000000) | default transform equals transform: false`
-- v44.00: `Check by behavior: play a delta with the default Transform and a delta with an explicit transform{} on a cube, and compare Scale after 0.5 seconds (does the default 0 take effect)` → `after play: default-Transform delta scale=(L=1.000000,U=1.000000,F=1.000000) | explicit transform delta scale=(L=2.000000,U=2.000000,F=2.000000)`
+## How to use it
+One segment of the array you pass to `SetKeyframes` on `keyframed_movement_component`. It holds how far to move from the end of the previous segment, not a destination. To go up 1 m and come back, line up two segments with `Up := 100.0` and `Up := -100.0`.
 
-## Notes
-- The default Scale is (0, 0, 0), not 1.
+## Behavior and notes
+When you write `Transform`, also write `Scale := vector3{}`. `Scale` is additive too, so leaving it out adds the `transform` default of 1. In v44.00, playing such a segment on a cube of scale 1 doubled its size. If you leave out `Transform` altogether, the change in `Scale` is 0.
+
+`Duration` defaults to 0 seconds, so always set how long the move takes.
 
 ## Example
 ```verse
@@ -43,7 +43,8 @@ using { /Verse.org/SpatialMath }
 
 MakeStep(UpCm:float, Seconds:float):keyframed_movement_delta =
     keyframed_movement_delta:
-        Transform := transform{Translation := vector3{Up := UpCm}}
+        # Left out, Scale adds 1 and the object doubles in size
+        Transform := transform{Translation := vector3{Up := UpCm}, Scale := vector3{}}
         Duration := Seconds
         Easing := ease_out_cubic_bezier_easing_function{}
 ```

@@ -25,6 +25,6 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
 Offset(Volume:collision_volume)<transacts>:vector3 =
-    # 持ち主から見た体積の位置
+    # Volume position as seen from the owner
     Volume.GetLocalTransform().Translation
 ```

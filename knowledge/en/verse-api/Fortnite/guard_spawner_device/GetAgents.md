@@ -22,12 +22,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# このデバイスが出したガードの一覧を返す。
+# Returns the list of guards spawned by this device.
 getagents_example := class(creative_device):
     @editable
     Target:guard_spawner_device = guard_spawner_device{}
 
     OnBegin<override>()<suspends>:void =
         Agents := Target.GetAgents()
-        Print("GetAgents: {Agents.Length} 人")
+        Print("GetAgents: {Agents.Length} agents")
 ```

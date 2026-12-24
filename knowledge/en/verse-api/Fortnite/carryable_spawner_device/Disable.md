@@ -23,7 +23,7 @@ Disable<override>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にし、入力の待ち受けとイベント送信を止める。無効の間、存在するキャリアブルはスポーン解除される。
+# Disables this device and stops listening for inputs and sending events. While disabled, any existing carryable is despawned.
 disable_example := class(creative_device):
     @editable
     Target:carryable_spawner_device = carryable_spawner_device{}

@@ -22,7 +22,7 @@
 - v44.00: `Yaw90 の GetLocalForward / Right / Up` → `fwd=(X=0.000000,Y=1.000000,Z=0.000000) right=(X=-1.000000,Y=0.000000,Z=0.000000) up=(X=0.000000,Y=0.000000,Z=1.000000)`
 
 ## 注意点
-- `/Verse.org/SpatialMath` 版は [GetForwardAxis](../../Verse/rotation/GetForwardAxis.md)。`/Verse.org` は Left が +、こちらは Right が + なので、右向きは `-GetLeftAxis()` に当たる。
+- `/Verse.org/SpatialMath` 版は [GetForwardAxis](../../Verse/rotation/README.md)。`/Verse.org` は Left が +、こちらは Right が + なので、右向きは `-GetLeftAxis()` に当たる。
 
 ## 例
 ```verse

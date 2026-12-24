@@ -28,12 +28,12 @@ using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
-# エリアの中にいる agent の一覧を返す。
+# Returns the list of agents inside the area.
 getagentsinvolume_example := class(creative_device):
     @editable
     Target:capture_area_device = capture_area_device{}
 
     OnBegin<override>()<suspends>:void =
         Agents := Target.GetAgentsInVolume()
-        Print("GetAgentsInVolume: {Agents.Length} 人")
+        Print("GetAgentsInVolume: {Agents.Length} agents")
 ```

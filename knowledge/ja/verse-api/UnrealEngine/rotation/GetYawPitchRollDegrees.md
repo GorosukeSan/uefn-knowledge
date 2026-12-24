@@ -20,7 +20,7 @@
 
 ## 仕様
 - 範囲: Yaw と Roll は -180〜180、Pitch は -90〜90。Pitch が ±90 を超える回転は、Yaw と Roll を 180 ずらした形で返る（Pitch 100 → (180, 80, -180)）。
-- 約束は `MakeRotationFromYawPitchRollDegrees`（[../SpatialMath/MakeRotationFromYawPitchRollDegrees.md](../SpatialMath/MakeRotationFromYawPitchRollDegrees.md)）と同じ: Yaw は +Z まわり（正で右）、Pitch は新しい Y まわり（正で機首上げ）、Roll は新しい X まわり（正で +X から見て時計回り）。
+- 約束は `MakeRotationFromYawPitchRollDegrees`（[../SpatialMath/MakeRotationFromYawPitchRollDegrees.md](../SpatialMath/README.md)）と同じ: Yaw は +Z まわり（正で右）、Pitch は新しい Y まわり（正で機首上げ）、Roll は新しい X まわり（正で +X から見て時計回り）。
 - `<reads>`（`@vm_no_effect_token`）。
 - 実機記録（Yaw 200 → -160、Pitch 100 → (180, 80, -180)）。
 

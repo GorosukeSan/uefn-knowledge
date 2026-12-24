@@ -27,11 +27,11 @@ using { /Fortnite.com/Marketplace }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 consumeentitlement_example := class(creative_device):
-    # 消費する権利の型（entitlement を継承した <concrete> のクラス）は呼び出し側から受け取る。
+    # The entitlement type to consume (a <concrete> class derived from entitlement) is passed in by the caller.
     Consume(Player:player, ItemType:concrete_subtype(entitlement))<suspends>:void =
         Consumed := ConsumeEntitlement(Player, ItemType, ?Count := 1)
         if (Consumed?):
-            Print("権利を 1 個消費した")
+            Print("Consumed 1 entitlement")
         else:
-            Print("消費できなかった")
+            Print("Could not consume")
 ```

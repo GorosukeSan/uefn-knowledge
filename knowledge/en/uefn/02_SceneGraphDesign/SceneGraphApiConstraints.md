@@ -124,7 +124,7 @@ Make the orbit (Forward/Left), vertical (Up) and rotation separate components; e
 ### 6. keyframed_movement_component
 - Pass `keyframed_movement_delta{Transform, Duration, Easing}` to `SetKeyframes(array{...}, pingpong_keyframed_movement_playback_mode{})` (there are also `loop_` / `oneshot_` versions; v43 digest). The delta's Scale is `vector3{}` (zero). Set `PlayOnStart=false` and call `Play()` / `Pause()` from another component.
 - It moves smoothly on everyone's screen (position is not synchronized every frame).
-- While held at the open position, SetGlobalTransform does not return it. The digest says `Stop` resets to the initial state, but calling it in the middle of a move in a v44.00 session left the object where it was. To return it, play a short oneshot with a delta from the current position to the placed position.
+- After the movement has finished, `SetGlobalTransform` can put the object back. While it is playing, the write is overwritten by the movement on the next frame, so call `Stop` or `Pause` first. The digest says `Stop` resets to the initial state, but on its own it leaves the object where it is (v44.10). To return it smoothly, play a short oneshot with a delta from the current position to the placed position.
 
 ### 7. Light: get it by the base type or by a derived type
 With `GetComponent[light_component]` you can operate the `ColorFilter` of every kind because `GetComponent` on a base type returns the attached derived component. `Intensity` and `AttenuationRadius` (option types) require naming a derived type such as `sphere_light_component`; on other kinds nothing happens.
@@ -138,8 +138,9 @@ With `GetComponent[light_component]` you can operate the `ColorFilter` of every 
 The engine's built-in basic-shape meshes have no concrete Verse class and their materials cannot be swapped → import a mesh of the same dimensions into the project. Assign material parameters by creating a generated class for the MI (set through typed fields). Make an emissive color glow with values above 1.
 
 ### 10. Collision cannot be changed per person
-For a one-way footing ("pass through from below and stand on top"), keep the mesh solid and move a player who is rising from directly below onto the top surface with SetGlobalTransform.
-- According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you only lift the player, keep the Rotation of the current `GetGlobalTransform()` and change only Translation.
+For a one-way footing ("pass through from below and stand on top"), keep the mesh solid and move a player who is rising from directly below onto the top surface with `fort_character.TeleportTo[]`. Pass the current view (`GetGlobalViewTransform().Rotation`) as the rotation so the camera direction does not change.
+- `TeleportTo[]` can fail, so check where the player arrived. `SetGlobalTransform` on the character's entity moves the player too. With either one, a destination above the floor can pull the player back (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
+- If you do write to the entity, the camera direction turns with it (v44.00 release notes). Keep the Rotation from `GetGlobalTransform()` and pass a transform with only Translation changed.
 ### 11. Whether a mesh is included in NPC navigation (`CanAffectNavigation`, v43)
 - `mesh_component.CanAffectNavigation` (`var`, logic). The default is true; writing false at runtime and reading back gives false (v43.00).
 - Digest description: the collision of a true mesh affects AI navigation (a collision that stops the pawn is also required). NPCs do not route around a false mesh. It is a server-side value and is not replicated.

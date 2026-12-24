@@ -20,6 +20,6 @@ Play<public>():void
 using { /Verse.org/Simulation }
 
 Control(Target:playable):void =
-    # 再生
+    # Play
     Target.Play()
 ```

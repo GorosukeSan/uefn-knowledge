@@ -27,5 +27,5 @@ getresetdelay_example := class(creative_device):
     Device:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("再発動までの待ち {Device.GetResetDelay()} 秒")
+        Print("Delay before it can trigger again: {Device.GetResetDelay()} seconds")
 ```

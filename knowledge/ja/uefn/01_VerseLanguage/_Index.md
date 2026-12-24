@@ -43,6 +43,7 @@ Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約�
 
 ## ビルド・規約・API・版の移行
 - [CompileErrorCodes](CompileErrorCodes.md) — コンパイルエラー番号と回避策（早見表）
+- [RuntimeSymptoms](RuntimeSymptoms.md) — 実行時の症状から引く早見表（値が変わらない・イベントが来ない・処理が止まる）
 - [CodingConventions](CodingConventions.md) — Verse コーディング規約（チェック項目）
 - [ApiBehaviorGotchas](ApiBehaviorGotchas.md) — Verse から呼ぶ API の挙動のハマりどころ
 - [VersionMigration](VersionMigration.md) — UEFN バージョン更新時の Verse API 移行

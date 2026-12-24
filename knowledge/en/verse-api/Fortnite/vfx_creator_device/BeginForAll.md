@@ -29,6 +29,6 @@ beginforall_example := class(creative_device):
     Device:vfx_creator_device = vfx_creator_device{}
 
     OnBegin<override>()<suspends>:void =
-        # Stick to Player が有効なときだけ働く。
+        # Works only when Stick to Player is enabled.
         Device.BeginForAll()
 ```

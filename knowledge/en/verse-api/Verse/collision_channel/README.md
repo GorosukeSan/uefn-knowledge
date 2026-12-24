@@ -20,7 +20,10 @@ collision_channel<native><public> := class<concrete><epic_internal>:
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# camera チャンネルかどうか
+# Whether it is a camera channel
 IsCamera(Channel:collision_channel):logic =
     if (CollisionChannels.camera[Channel]) then true else false
 ```
+
+## Related
+- [CollisionChannels](../CollisionChannels/README.md)

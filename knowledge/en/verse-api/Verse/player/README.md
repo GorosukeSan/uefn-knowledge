@@ -1,7 +1,46 @@
 # player
 
-> Summary: player
+> Summary: A participant controlled by a person. It is a kind of [agent](../agent/README.md) and does not include NPCs.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
+
+## When to use it
+Many events hand you an `agent`. For work that only makes sense for people, such as showing UI, reading input or saving records, write `player[Agent]` to turn it into a `player`. It fails for an NPC, so it also tells the two apart.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Records that persist, keyed by player
+var SavedOpenCount:weak_map(player, int) = map{}
+
+# Goes on the same entity as an interactable_component
+open_counter_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        if (Interactable := Entity.GetComponent[interactable_component]):
+            loop:
+                Agent := Interactable.SucceededEvent.Await()
+                # Count people only
+                if (Player := player[Agent]):
+                    AddOpen(Player)
+
+    AddOpen(Player:player):void =
+        if:
+            Player.IsActive[]
+            NewCount := (SavedOpenCount[Player] or 0) + 1
+            set SavedOpenCount[Player] = NewCount
+        then:
+            Print("opened {NewCount} times")
+```
+
+When you keep records in a `weak_map(player, …)`, check `IsActive[]` every time you read or write. Using the `player` of someone who has left as a key is a runtime error, not a failure, and stops your code. Check again after any wait, even for the same person. Such a `weak_map` is your island's save data and cannot be removed after publishing, so settle its shape first ([save data patterns](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)).
+
+## Behavior and notes
+A `player` is also an [entity](../entity/README.md), but you cannot attach things to it. Both `AddComponents` and `AddEntities` are ignored without an error (v44.10). To put a light above someone's head, attach it to the character's entity ([attaching things to people](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
+
+`AddTag` does work. Unlike the character's entity, the `player` is not replaced on respawn, so a mark such as "has the key" survives if you put it here.
+
+To find where something appears on the person's screen, use [ProjectWorldToViewport](ProjectWorldToViewport.md).
 
 ## Declaration
 ```verse
@@ -11,28 +50,8 @@ player<native><public> := class<unique><persistent><module_scoped_var_weak_map_k
 ```
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [IsActive](IsActive.md) | Succeeds when this `player` may be used as a module-scoped `var` `weak_map` key. This coincides with the corresponding p |
-| [ProjectWorldToViewport](ProjectWorldToViewport.md) (extension) | Transforms a 3D world position to viewport space coordinates in centimeters. Returns a vector3 where `Left` is the horiz |
-| [DeprojectViewportToWorld](DeprojectViewportToWorld.md) (extension) | Transforms the given viewport space coordinates into 3D world origin and direction vectors. ViewportPosition is in centi |
-
-## Behavior in the editor
-- v44.00: `IsActive of a player and the number of players` → `active=true players=1`
-
-## Notes
-- `AddComponents` and `AddEntities` are ignored without any error (v44.10). `AddTag` can be used and remains after respawn. → PlayerEntity
-
-## Example
-```verse
-using { /Verse.org/Simulation }
-using { /Verse.org/Input }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-# agent が player のときだけ入力を取る
-GetInput(A:agent):?player_input =
-    if (P := player[A]):
-        return option{GetPlayerInput[P]}
-    false
-```
+| `IsActive` | Succeeds while the player is in the game |
+| [ProjectWorldToViewport](ProjectWorldToViewport.md) (extension) | Returns where a world position appears on the screen |
+| `DeprojectViewportToWorld` (extension) | Returns the origin and direction of a ray going into the world from a point on the screen |

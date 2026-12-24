@@ -35,7 +35,7 @@ Every page in this repository follows the same shape, so that both people and AI
 ## Code samples
 - A complete sample starts with `using` and shows where the code lives (component, class, function), who calls it, and how the caller uses the result. It can be pasted as a single file.
 - `(type-checked, v44.00)` means the sample passed the Verse type checker (it does not prove runtime behaviour in UEFN).
-- A block that does not start with `using` is an excerpt for explanation; one starting with `# NG:` is a bad example that causes an error or a bug.
+- A block without the "type-checked" note is an excerpt for explanation; one starting with `# NG:` is a bad example that causes an error or a bug.
 - When the right usage depends on the situation, the page splits it into `### When …` subsections, each with its own sample.
 
 ## Images

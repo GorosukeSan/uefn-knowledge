@@ -20,7 +20,7 @@ Disable<public>():void = external {}
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
 
-# このデバイスを無効にする。
+# Disables this device.
 disable_example := class(creative_device):
     @editable
     Target:gameplay_camera_first_person_device = gameplay_camera_first_person_device{}

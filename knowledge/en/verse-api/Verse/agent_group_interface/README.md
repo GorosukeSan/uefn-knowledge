@@ -47,7 +47,7 @@ using { /Verse.org/Verse }
 score_info := class(member_info_interface):
     var Score:int = 0
 
-# 追加・削除は agent_group 側で行い、読む側は interface で受ける
+# Add and remove on the agent_group side; readers receive it as an interface
 CountMembers(G:agent_group_interface(score_info))<reads>:int =
     G.GetMemberMap().Length
 

@@ -24,7 +24,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# HorizontalVelocity を設定する（公開フィールド HorizontalVelocity で読める）。
+# Sets HorizontalVelocity (readable through the public field HorizontalVelocity).
 sethorizontalvelocity_example := class(creative_device):
     @editable
     Trigger:button_device = button_device{}

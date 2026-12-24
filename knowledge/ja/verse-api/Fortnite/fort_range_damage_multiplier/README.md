@@ -19,5 +19,5 @@ fort_range_damage_multiplier<native><public> := struct<concrete>:
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Range` `@editable` | `Range<native><public>:float = external {}` | The distance at which to apply the damage multiplier |
-| `DamageMultiplier` `@editable` | `DamageMultiplier<native><public>:float = external {}` | The multiplier applied to the damage at the specified range |
+| `Range` `@editable` | `Range<native><public>:float = external {}` | ダメージ倍率を適用する距離。 |
+| `DamageMultiplier` `@editable` | `DamageMultiplier<native><public>:float = external {}` | 指定した距離でダメージにかける倍率。 |

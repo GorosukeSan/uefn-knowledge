@@ -40,7 +40,7 @@ fishing_zone_device<public> := class<concrete><final>(creative_device_base):
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Reset](Reset.md) | Resets the number of available uses for this device back to *Uses Allowed*. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Reset` | Resets the number of available uses for this device back to *Uses Allowed*. |
 | [Restock](Restock.md) | Returns all caught and removed items to the inventory. This only works when *Pool Type* is set to *Device Inventory*. |

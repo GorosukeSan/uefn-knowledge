@@ -11,8 +11,8 @@
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [IsFinite](IsFinite.md)（拡張） | Returns `X` if `X` is finite. Fails if `X` is one of:` * `+Inf` * `-Inf` * `NaN` |
-| [IsAlmostZero](IsAlmostZero.md)（拡張） | Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`. |
+| [IsFinite](IsFinite.md)（拡張） | 有限の値ならその値を返して成功、NaN・無限大なら失敗。 |
+| [IsAlmostZero](IsAlmostZero.md)（拡張） | `Abs(Val) <= AbsoluteTolerance` なら成功（許容差は絶対値、境界ちょうどは成功）。NaN は失敗。拡張関数なので `X.IsAlmostZero[Tol]` と呼ぶ。 |
 
 ## 実機での挙動
 - v44.00: `Floor(-1.5)・Round(±2.5)・Int(-1.7)・Floor(Inf)・Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`

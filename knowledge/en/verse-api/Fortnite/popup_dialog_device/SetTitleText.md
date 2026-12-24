@@ -31,5 +31,5 @@ settitletext_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Device.SetTitleText(Title)
 
-    Title<localizes>:message = "確認"
+    Title<localizes>:message = "Confirm"
 ```

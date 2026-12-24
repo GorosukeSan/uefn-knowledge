@@ -17,5 +17,5 @@ class_designer_device<public> := class<concrete><final>(creative_device_base):
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [GetClassMembers](GetClassMembers.md) | Returns an array of agents that are currently of *Class* defined by this device. |
-| [IsOfClass](IsOfClass.md) | Is true if `Agent` is on *Class* defined by this device. |
+| [GetClassMembers](GetClassMembers.md) | このデバイスで定義された *Class* に現在属する `agent` の配列を返す。 |
+| [IsOfClass](IsOfClass.md) | `Agent` がこのデバイスで定義された *Class* に属していれば成功する（`<decides>`）。 |

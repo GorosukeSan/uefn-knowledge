@@ -1,6 +1,6 @@
 # map_zoom_fixed
 
-> 要約: Zoom by an explicit multiplier. A larger number means a higher level of zoom.
+> 要約: 明示した倍率でズームする。数が大きいほど拡大される。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
 
 ## 宣言
@@ -18,7 +18,7 @@ map_zoom_fixed<native><public> := class<concrete><computes><final>(map_zoom):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `Factor` | `Factor<native><public>:float = external {}` | Zoom multiplier. Must be greater than `0.0`. An appearance with a `NaN`, `Inf`, `-Inf`, zero or negative factor is ignored when set on a layer. |
+| `Factor` | `Factor<native><public>:float = external {}` | ズーム倍率。`0.0`より大きい必要がある。倍率が`NaN`、`Inf`、`-Inf`、0、負の見た目は、レイヤーに設定しても無視される。 |
 
 ## 実機での挙動
 - v44.00: Factor 1 は写した範囲のほぼ全体、5 が既定、10 は 5 の 2 倍の大きさで出た。0 と NaN は、層に set したとき Appearance ごと無視される。

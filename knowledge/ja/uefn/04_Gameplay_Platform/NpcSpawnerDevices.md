@@ -17,7 +17,7 @@
 
 デバイス側は、「ゲーム開始時に有効」をOFF、「有効化でスポーン」をON、「無効化でNPCを消す」をONにします。
 
-Verse側は`OnSimulate`で`Disable()`します。デバイスの準備を待つためで、OnBeginでは行いません。開始で`Reset()` → `Enable()`、終了で`Disable()` → `DespawnAll(false)`です。
+Verse側でスポナーを呼ぶのは、ラウンド開始の関数の中からにします。ゲームが始まった直後に`Spawn`や`SpawnAt`を呼んでも、NPCは出ません（v44.10）。開始で`Reset()` → `Enable()`、終了で`Disable()` → `DespawnAll(false)`です。
 
 ### 2. スポーン直後は有限リトライ、取れたものは覚えておく
 
@@ -61,9 +61,9 @@ using { /UnrealEngine.com/Temporary/SpatialMath }
 spawner_tag<public> := class(tag){}
 
 npc_round_spawn_component<public> := class<final_super>(component):
-    # 自分の位置からこの距離（メートル）以内のスポナーだけ使う
+    # 自分の位置からこの距離（cm）以内のスポナーだけ使う
     @editable
-    var SpawnerSearchRadius<public>:float = 10.0
+    var SpawnerSearchRadius<public>:float = 1000.0
 
     var RoundCancelables:[]cancelable = array{}
     var CurrentNpc:?agent = false
@@ -92,8 +92,8 @@ npc_round_spawn_component<public> := class<final_super>(component):
             Spawned := Spawner.SpawnAt(Here)
             set CurrentNpc = Spawned
 
-    # 位置は /Verse.org/SpatialMath（メートル）にそろえる。
-    # Object.GetTransform() は /UnrealEngine.com/Temporary/SpatialMath（cm）なので FromVector3 で変換してから距離を測る
+    # 位置は /Verse.org/SpatialMath の型にそろえる（単位はどちらの型も cm）。
+    # Object.GetTransform() は /UnrealEngine.com/Temporary/SpatialMath の型なので FromVector3 で変換してから距離を測る
     FindSpawner(Position:(/Verse.org/SpatialMath:)vector3)<decides><transacts>:npc_spawner_device =
         var Best:?npc_spawner_device = false
         var BestDistance:float = SpawnerSearchRadius
@@ -125,7 +125,7 @@ Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場
 
 会話チャンネルなどの付随する設定を片付ける場合は、ラウンド終了（`SubscribeRoundEnded`）で別に行います。このとき、NPCの参照は消さないでください。
 
-位置の型には注意が必要です。`SpawnAt`と`Entity.GetGlobalTransform()`は`/Verse.org/SpatialMath`（メートル）、`Object.GetTransform()`は`/UnrealEngine.com/Temporary/SpatialMath`（cm）です。`Distance`に混ぜるとエラーになるので、`FromVector3`でそろえてから測ります。
+位置の型には注意が必要です。`SpawnAt`と`Entity.GetGlobalTransform()`は`/Verse.org/SpatialMath`、`Object.GetTransform()`は`/UnrealEngine.com/Temporary/SpatialMath`の型です。単位はどちらもcmですが、軸の表し方が違います。`Distance`に混ぜるとエラーになるので、`FromVector3`でそろえてから測ります。サンプルの`SpawnerSearchRadius`は1000.0なので、10m以内のスポナーを探します。
 
 出てきたNPCの`persona_component`、`npc_actions_component`、`guard_actions_component`は、`NpcAgent.GetComponent[...]`で読みます。無ければ`FindDescendantComponents`の先頭で読みます。AI会話のNPCは[ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)にあります。
 

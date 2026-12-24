@@ -27,5 +27,5 @@ getname_example := class(creative_device):
     Device:stat_creator_device = stat_creator_device{}
 
     OnBegin<override>()<suspends>:void =
-        Print("ステート名 {Device.GetName()}")
+        Print("Stat name {Device.GetName()}")
 ```

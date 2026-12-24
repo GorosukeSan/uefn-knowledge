@@ -1,6 +1,6 @@
 # timer_event_anchor
 
-> 要約: Defines the positional semantics of a time value passed to `timer.MakeSecondsEvent` or `timer.MakeIntervalEvent`. Positive values defined from the start or the end of the timer always lie inside its range regardless of Start/End ordering, and move relative to `StartSeconds` or `EndSeconds` if they change while the timer is playing.
+> 要約: `timer.MakeSecondsEvent` や `timer.MakeIntervalEvent` に渡す時間の値が、どの位置を指すかの意味を定義する。タイマーの開始または終了を基準に定義した正の値は、Start/End の大小関係にかかわらず常にその範囲内にあり、タイマーの再生中に `StartSeconds` や `EndSeconds` が変わると、それに合わせて位置が移る。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 宣言

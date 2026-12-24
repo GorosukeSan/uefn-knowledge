@@ -1,6 +1,6 @@
 # fort_character.GetEntity
 
-> Summary: Returns the entity associated with this `fort_character`. Use this when interacting with APIs that require an `entity` reference.
+> Summary: Returns the entity of the character's body. Scene Graph features start here: changing run speed or jumping, or attaching a light or marker to the body.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
 
 ## Declaration
@@ -9,38 +9,49 @@
 GetEntity<public>()<transacts><decides>:entity
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
+## How to use it
+The body's entity already has a component for each kind of movement, such as running, crouching, jumping and swimming. Take one out to change its values, or stop it with `Disable`.
 
-## Behavior in the editor
-- v43.12: `Number of components, parent, and children of the character's entity` → `ok comps=7 parentIsSim=true children=0`
-- v44.00: `Which movement components the character's entity has (GetComponent one by one)` → `locomotion=y sprint=y crouch=y jump=y skydive=y glide=y swim=y slide=y mantle=y hurdle=y boosted_jump=y down_but_not_out=y strafe=y`
-- v44.00: `Descendants of the character entity (count, local positions, components) and the number of descendants of the player` → `charIsPlayer=f charParentIsPlayer=f charKinds=[other,transform,other,other,other,other,other,other,other,other,other,other,other,other,other,other,other,other,other,other] charDescendants=0 offsets: playerDescendants=16`
-<!-- CHK:BEGIN -->
-
-## Example
+(type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices }
 using { /Fortnite.com/Characters }
-using { /Verse.org/Simulation }
+using { /Fortnite.com/Devices }
 using { /Verse.org/SceneGraph }
-using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Simulation }
 
-# キャラクターの entity を返す（Scene Graph の API に渡す用）。
-getentity_example := class(creative_device):
+# An area where nobody can jump
+no_jump_zone_device := class(creative_device):
     @editable
-    Trigger:button_device = button_device{}
+    Zone:volume_device = volume_device{}
 
     OnBegin<override>()<suspends>:void =
-        Trigger.InteractedWithEvent.Subscribe(OnPressed)
+        Zone.AgentEntersEvent.Subscribe(OnEnter)
+        Zone.AgentExitsEvent.Subscribe(OnExit)
 
-    OnPressed(Agent:agent):void =
-        if:
-            Character := Agent.GetFortCharacter[]
-        then:
-            if (Result := Character.GetEntity[]):
-                Print("GetEntity で値が取れた")
-            else:
-                Print("GetEntity が失敗した")
+    OnEnter(Agent:agent):void =
+        if (Jump := GetJump[Agent]):
+            Jump.Disable()
+
+    OnExit(Agent:agent):void =
+        if (Jump := GetJump[Agent]):
+            Jump.Enable()
+
+    # Do not keep the component; take it from the current body each time
+    GetJump(Agent:agent)<transacts><decides>:fort_jump_component =
+        Agent.GetFortCharacter[].GetEntity[].GetComponent[fort_jump_component]
 ```
+
+Whether the body, the entity or the component is missing, the answer is the same "do nothing", so `GetJump` chains them in one line.
+
+## Do not keep it
+After a respawn `GetEntity[]` returns a different entity (v44.10). Tags, children and components attached to the old body are not carried over. Touching an old entity you stored does not reach the current body, so get it again every time.
+
+Reattach decorations after each respawn. For a mark that must survive, put a tag on the `player` instead of the body.
+
+## Attaching to the player shows nothing
+A `player` is an entity too, but it is separate from the body and is not its parent. Components and child entities added to a `player` silently do not attach. Put anything visible on the body's entity ([attaching things to a person](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
+
+## Related
+- [fort_locomotion_component](../fort_locomotion_component/README.md)
+- [fort_jump_component](../fort_jump_component/README.md)
+- [List of movement components](../../../uefn/04_Gameplay_Platform/CharacterMovementWorkarounds.md)

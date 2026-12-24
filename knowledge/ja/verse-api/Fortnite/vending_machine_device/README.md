@@ -27,12 +27,12 @@ vending_machine_device<public> := class<concrete><final>(creative_device_base):
 ## フィールド
 | フィールド | 宣言 | digest の説明 |
 | --- | --- | --- |
-| `ItemSpawnedEvent` | `ItemSpawnedEvent<public>:listenable(agent) = external {}` | Signaled when an item is spawned from this device. Sends the `agent` that used this device. |
+| `ItemSpawnedEvent` | `ItemSpawnedEvent<public>:listenable(agent) = external {}` | この device からアイテムが出現したときに通知する。device を使った `agent` を送る。 |
 
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [CycleToNextItem](CycleToNextItem.md) | Cycles the screen to show the next item. |
-| [SpawnItem](SpawnItem.md) | Spawns an item. |
+| [Enable](Enable.md) | このデバイスを有効にする。 |
+| [Disable](Disable.md) | このデバイスを無効にする。 |
+| [CycleToNextItem](CycleToNextItem.md) | 画面の表示を次のアイテムへ切り替える。 |
+| [SpawnItem](SpawnItem.md) | アイテムをスポーンする。 |

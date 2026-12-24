@@ -33,7 +33,7 @@ applydefaultvisuals_example := class(creative_device):
     OnBegin<override>()<suspends>:void =
         Settings := Device.ModBoxOverallSettings
         if (Settings.ApplyDefaultVisuals[]):
-            Print("既定の見た目に戻した")
+            Print("Restored the default visuals")
         else:
-            Print("カスタムリストに空きスロットがあり戻せない")
+            Print("Cannot restore because the custom list has an empty slot")
 ```

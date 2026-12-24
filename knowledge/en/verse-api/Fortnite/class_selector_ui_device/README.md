@@ -44,6 +44,6 @@ class_selector_ui_device<public> := class<concrete><final>(creative_device_base)
 ## Functions
 | Function | Description (digest) |
 | --- | --- |
-| [Enable](Enable.md) | Enables this device. |
-| [Disable](Disable.md) | Disables this device. |
-| [Show](Show.md) | Show the *Class Selector UI* to `Agent`. |
+| `Enable` | Enables this device. |
+| `Disable` | Disables this device. |
+| `Show` | Show the *Class Selector UI* to `Agent`. |

@@ -20,7 +20,7 @@ loot_pool<native><public> := class<abstract><unique>:
 ## 関数
 | 関数 | digest の説明 |
 | --- | --- |
-| [SelectLoot](SelectLoot.md) | Returns the entities to be granted as loot, as determined by `Context`. Fails if a loot selection cannot be made. |
+| [SelectLoot](SelectLoot.md) | プールから抽選した entity の配列を返す（派生クラスで決める）。 |
 
 ## 注意点
 - 実験的（`@experimental`）な機能。

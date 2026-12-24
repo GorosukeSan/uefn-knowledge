@@ -36,12 +36,12 @@ using { /Verse.org/Simulation/Tags }
 
 door_tag := class(tag){}
 
-# creative_device_base の型（button_device など）から、door_tag を持つオブジェクトを探す。
+# Finds objects with door_tag from a creative_device_base type (such as button_device).
 findcreativeobjectswithtag_example := class(creative_device):
     @editable
     Button:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
         for (Object : Button.FindCreativeObjectsWithTag(door_tag)):
-            Print("見つけた")
+            Print("Found it")
 ```
