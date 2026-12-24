@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.2 (2026-12-24)
+
+- Fix: NPC conversations. The Persona Modifier is not limited to Custom characters, and `Print` hides the text an NPC says.
+
 ## v0.9.1 (2026-12-24)
 - `verse-api`: every type page is now written as prose, with when to use it, how to choose, what to watch for and a sample. Function pages that only repeated the declaration moved into the page of their type, and the old addresses redirect there.
 - `verse-api`: the package lists now say what each type is for, in both languages.

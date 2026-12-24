@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## When to use it
-You do not add it with `AddComponent`. Put the Persona modifier on an NPC character definition and the spawned NPC has it.
+You do not add it with `AddComponent`. Put the Persona Modifier on an NPC character definition and the spawned NPC has it.
 
 The modifier sets the starting personality, voice and interruption rule. Use this component from the NPC's behavior class to change them during play, for example to suit the player or the story so far. [Talking with AI characters](../../../uefn/04_Gameplay_Platform/ConversationsAndPersonaNpc.md) covers the whole setup.
 
@@ -48,7 +48,7 @@ A personality alone is not enough. Put the player and the NPC in the same [voice
 `PromptToTalk[instructions, channel]` tells it what to talk about. Pass instructions such as "greet the player and ask their name", not the line itself. It fails when the NPC is not in the channel, or when it is speaking and may not be interrupted.
 
 ### Getting what it said
-When `StartSayEvent` arrives, the content has not been checked yet. For subtitles, use the text from `CommitSayEvent`, which comes after the check. If the answer was found unsuitable, it carries the replacement text.
+When `StartSayEvent` arrives, the content has not been checked yet. For subtitles, use the text from `CommitSayEvent`, which comes after the check. If the answer was found unsuitable, it carries the replacement text. Passing the text to `Print` logs only `[Redacted]` and a number.
 
 ## Declaration
 ```verse

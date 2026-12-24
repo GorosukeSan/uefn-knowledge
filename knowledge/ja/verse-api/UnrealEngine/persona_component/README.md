@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 使いどころ
-自分で`AddComponent`する物ではありません。NPCキャラクター定義にPersonaのモディファイアを付けると、出てきたNPCに付いています。
+自分で`AddComponent`する物ではありません。NPCキャラクター定義にPersona Modifierを付けると、出てきたNPCに付いています。
 
 最初の性格、声、割り込みの扱いは、そのモディファイアで決められます。相手や進み具合に合わせてプレイ中に変えたいときに、NPCの行動のクラスからこのcomponentを使います。会話の準備の全体は[AIのNPCと会話](../../../uefn/04_Gameplay_Platform/ConversationsAndPersonaNpc.md)にまとめています。
 
@@ -48,7 +48,7 @@ gatekeeper_behavior := class(npc_behavior):
 `PromptToTalk[指示, チャンネル]`で、話す内容を指示します。渡すのはせりふそのものではなく、「あいさつをして、名前を聞いて」のような指示です。NPCがチャンネルに入っていないときと、話している途中で割り込みが許されていないときは失敗します。
 
 ### 話した内容を受け取る
-`StartSayEvent`が届いた時点では、まだ内容の確認が終わっていません。字幕には、確認のあとに届く`CommitSayEvent`の文章を使います。不適切と判断されたときは、差し替えられた文章が入っています。
+`StartSayEvent`が届いた時点では、まだ内容の確認が終わっていません。字幕には、確認のあとに届く`CommitSayEvent`の文章を使います。不適切と判断されたときは、差し替えられた文章が入っています。`Print`に渡すと、ログでは`[Redacted]`と番号になり、中身は読めません。
 
 ## 宣言
 ```verse

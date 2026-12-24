@@ -7,7 +7,7 @@
 
 `/UnrealEngine.com/Conversations`の`persona_component`を使うと、NPCがプレイヤーとボイスで会話したり、指示で動いたり、文字で答えたりできます。v41.30で実験的機能ではなくなり、使った島も公開できるようになりました。ただし、公式ドキュメントによると、ブランドの島（brand islands）では使えません。条件は変わることがあるので、公開の前に公式の案内を確かめてください。
 
-personaは、`AddComponent`で付けるものではありません。Custom型のNPC Character DefinitionにPersona Modifierを付けると、自動で付きます（1定義に1persona）。NPCでない普通のentityに置く構成はサポート外で、動きません。
+personaは、`AddComponent`で付けるものではありません。NPCキャラクター定義にPersona Modifierを付けると、自動で付きます（1定義に1persona）。NPCでない普通のentityに置く構成はサポート外で、動きません。
 
 つまずきやすいのは、NPC定義にVerseの`npc_behavior`を指定していない場合です。出てきたNPCのagentから`GetComponent[persona_component]`が取れず、失敗もせず無反応に見えます。Persona Modifierだけでは足りません。
 
@@ -113,7 +113,7 @@ Release():void =
 
 近づいた・離れたを知らせるイベントはありません。NPCの`GetFortCharacter[].GetTransform().Translation`と各プレイヤーの距離を0.25秒ごとに比べて、`[player]logic`で変化だけ拾います。台座に[02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)の共有detectorを置いて、`PlayerEnteredEvent` / `PlayerExitedEvent`を使っても大丈夫です。
 
-NPCの発話は`CommitSayEvent:listenable(tuple(?agent, message))`、誰が話しかけたかは`StartHearEvent:listenable(agent)`で分かります。
+NPCの発話は`CommitSayEvent:listenable(tuple(?agent, message))`、誰が話しかけたかは`StartHearEvent:listenable(agent)`で分かります。`CommitSayEvent`の文は、`Print`に渡すとログでは`[Redacted]`と番号になります。中身を読みたいときは、HUDメッセージに出してください。
 
 質問を受けず、話すだけのNPCなら、`SetConversationTarget`せずに`Persona.PromptToTalk[TextMessage(指示), Channel]`を呼びます。personaがチャンネルにいないか、割り込み規則で止められていると失敗します（`<decides>`）。
 

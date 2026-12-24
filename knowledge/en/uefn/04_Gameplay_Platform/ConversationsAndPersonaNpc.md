@@ -4,7 +4,7 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- `persona_component` is not something you attach with Verse's `AddComponent`. **It is attached automatically when you add a Persona Modifier to a Custom-type NPC Character Definition** (one persona per definition). Putting it on an ordinary entity (not an NPC) is unsupported and does not work.
+- `persona_component` is not something you attach with Verse's `AddComponent`. **It is attached automatically when you add a Persona Modifier to an NPC Character Definition** (one persona per definition). Putting it on an ordinary entity (not an NPC) is unsupported and does not work.
 - **If the NPC definition does not specify a Verse `npc_behavior`, `GetComponent[persona_component]` cannot be obtained from the spawned NPC's agent** (it neither fails nor responds; it just looks inert). The Persona Modifier alone is not enough.
 - The Persona Modifier sets the starting personality, voice and interruption rule. To reuse one NPC definition with different settings per pedestal, set them in Verse at start.
 - A player can talk to a persona only when **the player's and the NPC's agents are in the same voice_channel** and `SetConversationTarget` has been done. If any of them is missed, it stays silent without failing.
@@ -82,7 +82,7 @@ Release():void =
     set SaySubscription = false
 ```
 - For approach and leaving, compare the distance between the NPC's `GetFortCharacter[].GetTransform().Translation` and each player every 0.25 s and pick up only changes with a `[player]logic` (there is no event that reports proximity). You can also put the shared detector from [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) on the pedestal and use `PlayerEnteredEvent` / `PlayerExitedEvent`.
-- The NPC's speech is `CommitSayEvent:listenable(tuple(?agent, message))`, and who spoke to it is `StartHearEvent:listenable(agent)`.
+- The NPC's speech is `CommitSayEvent:listenable(tuple(?agent, message))`, and who spoke to it is `StartHearEvent:listenable(agent)`. If you pass the `CommitSayEvent` text to `Print`, the log shows `[Redacted]` and a number instead. To read it, show it on a HUD Message device.
 - For an NPC that only talks (does not take questions), skip `SetConversationTarget` and use `Persona.PromptToTalk[TextMessage(instruction), Channel]`. It fails (`<decides>`) if the persona is not in the channel or is blocked by the interruption rule.
 
 The next example is an NPC that only speaks.
