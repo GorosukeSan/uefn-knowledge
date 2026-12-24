@@ -11,7 +11,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.argv[2]);
 const ORIGIN = "https://knowledge.gorosuke.net", NAME = "UEFN Knowledge";
 const read = f => fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
-const write = (f, text) => { const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), {recursive:true}); fs.writeFileSync(to, text); };
+// browsers must not translate code, and a double arrow must not turn into an emoji
+const steady = html => html.replace(/(<pre>)?<code>/g, (all, pre) => pre ? '<pre translate="no"><code>' : '<code translate="no">')
+  .replace(/>[^<]*\u2194[^<]*</g, text => text.replace(/\u2194(?!\ufe0e)/g, "\u2194\ufe0e"));
+const write = (f, text) => { if (f.endsWith(".html")) text = steady(text); const to = path.join(OUT, f); fs.mkdirSync(path.dirname(to), {recursive:true}); fs.writeFileSync(to, text); };
 const tag = text => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
 // ---------- take search.html apart
@@ -125,6 +128,7 @@ function page({lang, title, suffix = NAME, desc, address, pair, image, index = t
 <meta charset="utf-8">
 ${CSP}
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111722" media="(prefers-color-scheme: dark)">
