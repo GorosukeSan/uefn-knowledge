@@ -27,10 +27,7 @@ weighted_loot_device := class(creative_device):
     LootButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        Subscription := LootButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        LootButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Entry := PickEntry[]):
@@ -110,7 +107,7 @@ loot_entry := class<concrete>:
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 ```
-乱数を引くまではロールバックできる処理で、`GrantItem`はロールバックできない呼び出しです。条件には選ぶ処理だけを置きます。サブスクライブした`cancelable`は`defer`で解除し、`Sleep(Inf)`で`OnBegin`を終わらせないようにしています（[defer](../../verse-language/defer.md)）。
+乱数を引くまではロールバックできる処理で、`GrantItem`はロールバックできない呼び出しです。条件には選ぶ処理だけを置きます。
 
 ## 置き方
 1. `weighted_loot_device`をレベルに置きます。

@@ -40,25 +40,14 @@ choice_menu_device := class(creative_device):
 
     ChosenSignal:event(tuple(player, int)) = event(tuple(player, int)){}
 
-    # 仕掛けが終わるときに、開いているメニューを全部閉じる
-    CloseEvent:event() = event(){}
-
     var Opened:[player]logic = map{}
-    var Subscriptions:[]cancelable = array{}
 
     # 誰が何番目（0 始まり）を選んだかを知らせる
     ChosenEvent<public>():listenable(tuple(player, int)) =
         ChosenSignal
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            OpenButton.InteractedWithEvent.Subscribe(OnInteracted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseEvent.Signal()
+        OpenButton.InteractedWithEvent.Subscribe(OnInteracted)
 
     OnInteracted(Agent:agent):void =
         if (Player := player[Agent], not Opened[Player]?, set Opened[Player] = true):
@@ -71,7 +60,7 @@ choice_menu_device := class(creative_device):
         if (Index := Answer?):
             ChosenSignal.Signal(Player, Index)
 
-    # 選ばれた番号を返す。選ばずに抜けたか、仕掛けが終わったら false
+    # 選ばれた番号を返す。選ばずに抜けたら false
     Ask(Player:player)<suspends>:?int =
         var Result:?int = false
         if (PlayerUI := GetPlayerUI[Player], Choices.Length > 0):
@@ -91,7 +80,7 @@ choice_menu_device := class(creative_device):
             set Result = AwaitPick(Player, PlayerUI, Buttons, Picked)
         Result
 
-    # 押される、本人が抜ける、仕掛けが終わる、のどれかまで待つ
+    # 押されるか、本人が抜けるまで待つ
     AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
         var Result:?int = false
         race:
@@ -102,7 +91,6 @@ choice_menu_device := class(creative_device):
                 Index := Picked.Await()
                 set Result = option{Index}
             WaitUntilLeft(Player)
-            CloseEvent.Await()
         Result
 
     # 開いている印を消す
@@ -155,7 +143,7 @@ choice_menu_device := class(creative_device):
 ## 全体の流れ
 1. ボタンの仕掛けが使われたら、まだ開いていない人の`Run`を`spawn`します。
 2. `Ask`が`Choices`の数だけボタンを作り、番号を覚えた受け口をサブスクライブします。
-3. 押される、本人が抜ける、仕掛けが終わる、のどれかまで待って`?int`を返します。
+3. 押されるか、本人が抜けるまで待って`?int`を返します。
 4. 番号があれば、`Run`が`ChosenSignal`で知らせます。
 
 「聞いて答えを返す」`Ask`と、「答えをどうするか」を決める`Run`を分けています。画面の後片付けは`Ask`の中で終わるので、結果を使う側は窓のことを気にしません。
@@ -188,7 +176,7 @@ menu_click_relay := class:
 ```
 「選ばれなかった」がある処理ですが、待つ関数に`<decides>`は付けられません（V3656）。そこで失敗ではなくoptionで表します。`Ask`も同じ型のまま返し、`Run`が`if (Index := Answer?):`で受けます（[decides](../../verse-language/decides.md)）。
 
-`Result`に入れるのは、ボタンが選ばれた分岐だけです。ほかの2つが先に終わった場合は`false`のまま返ります。
+`Result`に入れるのは、ボタンが選ばれた分岐だけです。本人が先に抜けた場合は`false`のまま返ります。
 
 ### 後片付けは、追加した直後のdeferにまとめる
 ```verse
@@ -212,8 +200,8 @@ menu_click_relay := class:
 
 `Signal`はためておかれないので、`Picked.Await()`に着く前に鳴った分は受け取れません。`Await`の前の待ちは、これ以上増やさないでください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
-### 閉じる理由を3つ並べる
-`AwaitPick`の`race`には、ボタン待ち、本人の退出、`CloseEvent`を並べています。どれかが終わると残りは取り消されます（[race](../../verse-language/race.md)）。`spawn`した`Run`はサブスクライブを解除しても止まらないので、`OnEnd`の`CloseEvent.Signal()`が無いと開いたまま残ります。
+### 閉じる理由を2つ並べる
+`AwaitPick`の`race`には、ボタン待ちと本人の退出を並べています。どちらかが終わると、もう一方は取り消されます（[race](../../verse-language/race.md)）。ボタンだけを待つと、選ぶ前に抜けた人のタスクが残ります。
 
 `race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
@@ -258,7 +246,6 @@ menu_click_relay := class:
                 Index := Picked.Await()
                 set Result = option{Index}
             WaitUntilLeft(Player)
-            CloseEvent.Await()
             Sleep(15.0)
 ```
 投票のように全員を待たせたくない場面で使えます。

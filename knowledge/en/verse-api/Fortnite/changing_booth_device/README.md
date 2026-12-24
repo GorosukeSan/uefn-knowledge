@@ -32,22 +32,14 @@ wait_for_booth_device := class(creative_device):
 
     CountChangedEvent:event() = event(){}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Booth.PlayerEnterEvent.Subscribe(OnEntered)
-            Booth.PlayerExitEvent.Subscribe(OnExited)
+        Booth.PlayerEnterEvent.Subscribe(OnEntered)
+        Booth.PlayerExitEvent.Subscribe(OnExited)
         StartButton.InteractedWithEvent.Await()
         race:
             WaitUntilEmpty()
             Sleep(MaxWaitSeconds)
         StartGate.Disable()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     WaitUntilEmpty()<suspends>:void =
         loop:

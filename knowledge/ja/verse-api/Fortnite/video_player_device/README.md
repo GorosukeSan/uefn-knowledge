@@ -25,15 +25,8 @@ theater_button_device := class(creative_device):
     # いま全画面で見ている人
     var IsWatching:[agent]logic = map{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{SeatButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        SeatButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         WasWatching := IsWatching[Agent] or false

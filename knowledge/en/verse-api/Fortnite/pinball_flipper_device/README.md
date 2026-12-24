@@ -22,15 +22,8 @@ remote_flipper_device := class(creative_device):
     @editable
     Flipper:pinball_flipper_device = pinball_flipper_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{LaunchButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        LaunchButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         Flipper.Activate(Agent)

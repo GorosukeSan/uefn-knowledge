@@ -29,21 +29,13 @@ group_gate_device := class(creative_device):
     @editable
     RequiredCount:int = 4
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Counter.SetTargetCount(RequiredCount)
         Counter.ShowInfoPanel()
-        set Subscriptions = array:
-            Counter.CountSucceedsEvent.Subscribe(OpenGate)
-            Counter.CountFailsEvent.Subscribe(CloseGate)
+        Counter.CountSucceedsEvent.Subscribe(OpenGate)
+        Counter.CountFailsEvent.Subscribe(CloseGate)
         # 始まった時点の人数でも、どちらかの関数を呼ばせる
         Counter.CompareToTarget()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OpenGate():void =
         Gate.Disable()

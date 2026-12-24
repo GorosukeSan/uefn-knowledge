@@ -31,10 +31,7 @@ weighted_loot_device := class(creative_device):
     LootButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        Subscription := LootButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        LootButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Entry := PickEntry[]):
@@ -114,7 +111,7 @@ The result found mid-loop is held in an option and unwrapped by `Picked?` on the
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 ```
-Everything up to drawing the number can be rolled back; `GrantItem` cannot, so only the choice goes in the condition. The `cancelable` from the subscription is released by `defer`, and `Sleep(Inf)` keeps `OnBegin` from ending ([defer](../../verse-language/defer.md)).
+Everything up to drawing the number can be rolled back; `GrantItem` cannot, so only the choice goes in the condition.
 
 ### How to place it
 1. Place `weighted_loot_device` in the level.

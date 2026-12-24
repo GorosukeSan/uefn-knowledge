@@ -27,8 +27,6 @@ fill_tank_device := class(creative_device):
     @editable
     Door:barrier_device = barrier_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # Start empty, with nobody in the area
         set Tank.ProgressState = progress_device_state.Pause
@@ -36,22 +34,15 @@ fill_tank_device := class(creative_device):
         set Tank.ProgressTarget = 100.0
         set Tank.ProgressRate = 10.0
         set Tank.RegressRate = 5.0
-        set Subscriptions = array:
+        Subscriptions := array:
             ChargeArea.AgentEntersEvent.Subscribe(OnEntered)
             ChargeArea.AgentExitsEvent.Subscribe(OnExited)
         Tank.FillEvent.Await()
         # Keep it full
-        CancelSubscriptions()
-        set Tank.ProgressState = progress_device_state.Pause
-        Door.Disable()
-
-    OnEnd<override>():void =
-        CancelSubscriptions()
-
-    CancelSubscriptions():void =
         for (Subscription : Subscriptions):
             Subscription.Cancel()
-        set Subscriptions = array{}
+        set Tank.ProgressState = progress_device_state.Pause
+        Door.Disable()
 
     OnEntered(Agent:agent):void =
         set Tank.ProgressState = progress_device_state.Progress

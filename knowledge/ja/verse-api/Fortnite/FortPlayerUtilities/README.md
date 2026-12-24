@@ -20,14 +20,8 @@ restart_button_device := class(creative_device):
     @editable
     StartMarker:creative_prop = creative_prop{}
 
-    var Subscription:?cancelable = false
-
     OnBegin<override>()<suspends>:void =
-        set Subscription = option{RestartButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        if (Active := Subscription?):
-            Active.Cancel()
+        RestartButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         Agent.Respawn(StartMarker.GetGlobalTransform())

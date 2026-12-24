@@ -40,18 +40,12 @@ checkpoint_respawn_device := class(creative_device):
 
     # Per player: index of the furthest section reached
     var Progress:[player]int = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         for (Index -> Stage : Stages):
             Listener := stage_listener{Owner := Self, Index := Index}
-            set Subscriptions += array{Stage.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
-        set Subscriptions += array{GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Stage.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     Reach(Player:player, Index:int):void =
         Best := Progress[Player] or -1
@@ -83,8 +77,6 @@ stage_listener := class:
     Index:int
 ```
 `TriggeredEvent` hands the handler only a `?agent`, not the trigger it came from. So one small object is created per section, holding its number, and its method is what gets subscribed. You do not write a handler per section; adding an element to `Stages` extends the course.
-
-The returned `cancelable` values are kept in an array and cancelled in `OnEnd` ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 #### Treat "not registered" as -1
 `Best := Progress[Player] or -1` supplies -1 when the map has no entry. The first section is number 0, so a first-time player passes the same "further than before" comparison and needs no separate branch ([or](../../verse-language/or.md)).

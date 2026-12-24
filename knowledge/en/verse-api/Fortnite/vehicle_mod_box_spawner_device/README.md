@@ -26,16 +26,9 @@ mod_upgrade_device := class(creative_device):
     # Boxes broken by each driver
     var BrokenCounts:[agent]int = map{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         BoxSpawner.SetOverrideModApplyEvent(true)
-        set Subscriptions = array{BoxSpawner.ModApplyOverriddenEvent.Subscribe(OnBoxBroken)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        BoxSpawner.ModApplyOverriddenEvent.Subscribe(OnBoxBroken)
 
     OnBoxBroken(MaybeDriver:?agent, Vehicle:fort_vehicle, BoxIndex:int):void =
         if (Driver := MaybeDriver?):

@@ -25,18 +25,10 @@ mud_zone_device := class(creative_device):
     @editable
     MudMovement:player_movement_settings_device = player_movement_settings_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         MudMovement.RemoveFromAll()
-        set Subscriptions = array:
-            MudZone.AgentEntersEvent.Subscribe(OnEntered)
-            MudZone.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        MudZone.AgentEntersEvent.Subscribe(OnEntered)
+        MudZone.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         MudMovement.AddTo(Agent)

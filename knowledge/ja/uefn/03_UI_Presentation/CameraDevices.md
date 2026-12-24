@@ -49,17 +49,12 @@ camera_spot_device<public> := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Playspace := GetPlayspace()
-        EnterSubscription := Zone.AgentEntersEvent.Subscribe(OnEntered)
-        ExitSubscription := Zone.AgentExitsEvent.Subscribe(OnExited)
-        JoinSubscription := Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded)
-        defer:
-            EnterSubscription.Cancel()
-            ExitSubscription.Cancel()
-            JoinSubscription.Cancel()
+        Zone.AgentEntersEvent.Subscribe(OnEntered)
+        Zone.AgentExitsEvent.Subscribe(OnExited)
+        Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded)
         # すでにいるプレイヤーと、あとから参加するプレイヤーの両方に付ける
         for (Player : Playspace.GetPlayers()):
             DefaultCamera.AddTo(Player)
-        Sleep(Inf)
 
     OnPlayerAdded(Player:player):void =
         DefaultCamera.AddTo(Player)
@@ -122,10 +117,7 @@ camera_switch_device<public> := class(creative_device):
     WideCamera:gameplay_camera_orbit_device = gameplay_camera_orbit_device{}
 
     OnBegin<override>()<suspends>:void =
-        PressSubscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Player := player[Agent]):

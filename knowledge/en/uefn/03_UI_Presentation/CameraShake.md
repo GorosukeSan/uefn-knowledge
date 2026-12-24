@@ -36,10 +36,7 @@ personal_shake_device<public> := class(creative_device):
     Seconds:float = 1.0
 
     OnBegin<override>()<suspends>:void =
-        PressSubscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Fort := Agent.GetFortCharacter[]):
@@ -75,10 +72,7 @@ wide_shake_device<public> := class(creative_device):
     Seconds:float = 1.0
 
     OnBegin<override>()<suspends>:void =
-        PressSubscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         spawn{Shake()}

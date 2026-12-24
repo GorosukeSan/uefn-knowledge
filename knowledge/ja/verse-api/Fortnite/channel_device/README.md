@@ -27,18 +27,11 @@ all_switches_device := class(creative_device):
 
     var PressedCount:int = 0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         for (Switch : Switches):
             # 同じスイッチを何度も数えない
             Switch.SetMaxTriggerCount(1)
-            set Subscriptions += array{Switch.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Switch.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         set PressedCount += 1

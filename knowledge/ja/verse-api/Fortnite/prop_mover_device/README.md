@@ -35,19 +35,11 @@ closing_wall_device := class(creative_device):
     @editable
     SpeedMetersPerSecond:float = 2.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         WallMover.SetTargetDistance(DistanceMeters)
         WallMover.SetTargetSpeed(SpeedMetersPerSecond)
-        set Subscriptions = array:
-            Lever.InteractedWithEvent.Subscribe(OnLeverPulled)
-            WallMover.AgentHitEvent.Subscribe(OnAgentHit)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Lever.InteractedWithEvent.Subscribe(OnLeverPulled)
+        WallMover.AgentHitEvent.Subscribe(OnAgentHit)
 
     OnLeverPulled(Agent:agent):void =
         WallMover.Begin()

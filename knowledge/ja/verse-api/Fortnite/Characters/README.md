@@ -26,15 +26,8 @@ shock_button_device := class(creative_device):
     @editable
     DamageAmount:float = 20.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ShockButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ShockButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         # agentのままでは渡せないので、instigatorに変換する

@@ -49,20 +49,13 @@ progress_device := class(creative_device):
     @editable
     MessageDevice:hud_message_device = hud_message_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     BestText<localizes>(Stage:int):message = "最高到達: ステージ {Stage}"
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ShowButton.InteractedWithEvent.Subscribe(OnShow)}
+        ShowButton.InteractedWithEvent.Subscribe(OnShow)
         for (Index -> Trigger : StageTriggers):
             Listener := stage_listener{Owner := Self, Stage := Index + 1}
-            set Subscriptions += array{Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
 
     Reach(Agent:agent, Stage:int):void =
         if (Player := player[Agent], SaveBestStage[Player, Stage]):
@@ -120,7 +113,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ### ステージ番号はlistenerに持たせる
 `TriggeredEvent`が渡すのは`?agent`だけで、どのトリガーかは分かりません。そこで1つごとに`stage_listener`を作り、そのメソッドをサブスクライブします。番号は`Index + 1`なので、配列に並べた順がそのままステージ順です。
 
-`?agent`なのは、人がいなくてもトリガーは動くことがあるためで、`MaybeAgent?`で人がいるときだけ先へ進みます。サブスクライブは`cancelable`を集めて`OnEnd`で解除します。
+`?agent`なのは、人がいなくてもトリガーは動くことがあるためで、`MaybeAgent?`で人がいるときだけ先へ進みます。
 
 ## 置き方
 1. このdeviceを置き、ステージの区切りごとにトリガーを置きます。

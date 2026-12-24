@@ -33,15 +33,8 @@ staring_statue_device := class(creative_device):
     @editable
     StareSeconds:float = 2.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Statue.AgentLooksAtDeviceEvent.Subscribe(OnLooked)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Statue.AgentLooksAtDeviceEvent.Subscribe(OnLooked)
 
     OnLooked(Agent:agent):void =
         spawn{CountStare(Agent)}

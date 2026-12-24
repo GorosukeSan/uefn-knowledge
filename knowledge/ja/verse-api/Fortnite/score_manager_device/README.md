@@ -44,16 +44,9 @@ target_range_device := class(creative_device):
     @editable
     Targets:[]score_target = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = for (Target : Targets):
+        for (Target : Targets):
             Target.Setup()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 ```
 
 次に入れる点はデバイスに1つしかなく、全員で共有しています。そのため`GivePoints`の中で、設定と`Activate`を続けて書いています。間に`Sleep`などの待ちを挟むと、ほかの人の点数に書き換わることがあります。

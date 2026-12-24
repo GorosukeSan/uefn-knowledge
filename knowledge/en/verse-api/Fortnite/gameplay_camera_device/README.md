@@ -31,18 +31,9 @@ hallway_view_device := class(creative_device):
     @editable
     Camera:gameplay_camera_fixed_point_device = gameplay_camera_fixed_point_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Zone.AgentEntersEvent.Subscribe(OnEntered)
-            Zone.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        Camera.RemoveFromAll()
+        Zone.AgentEntersEvent.Subscribe(OnEntered)
+        Zone.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         Camera.AddTo(Agent)

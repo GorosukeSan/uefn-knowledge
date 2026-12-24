@@ -30,10 +30,7 @@ patchwork_switch_device<public> := class(creative_device):
     var Playing:logic = true
 
     OnBegin<override>()<suspends>:void =
-        Subscription := ToggleButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        ToggleButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         set Playing = if (Playing?) then false else true

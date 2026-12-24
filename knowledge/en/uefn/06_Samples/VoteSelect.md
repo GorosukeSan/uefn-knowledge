@@ -58,9 +58,6 @@ vote_select_device := class(creative_device):
         Close()
         Decide()
 
-    OnEnd<override>():void =
-        Close()
-
     # Closes voting; later presses are ignored
     Close():void =
         for (Subscription : Subscriptions):
@@ -131,13 +128,13 @@ The key is the player, so pressing again only replaces the value. No "has alread
 ```
 Keeping a total per choice would require subtracting on every re-vote and departure, and forgetting one would leave it wrong. Recounting from the list of votes cannot drift. With `Value = ChoiceIndex` in the condition, votes for other numbers never enter the body ([for](../../verse-language/for.md)).
 
-#### Make closing safe to call more than once
+#### Stop taking votes at closing time
 ```verse
         for (Subscription : Subscriptions):
             Subscription.Cancel()
         set Subscriptions = array{}
 ```
-`Close` is called both at closing time and from `OnEnd`. The array is emptied after cancelling, so the second call has nothing left to cancel. Neither `Close` nor `Decide` waits, so votes cannot change between closing and the end of the count ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
+The `cancelable` values are kept in an array so that presses and departures after closing time cannot change the votes. The array is emptied after cancelling, so nothing old carries over to the next vote. Neither `Close` nor `Decide` waits, so votes cannot change between closing and the end of the count ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 #### Collect the candidates on a tie, then draw
 ```verse

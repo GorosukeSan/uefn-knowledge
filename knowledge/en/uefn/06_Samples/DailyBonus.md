@@ -48,10 +48,7 @@ daily_bonus_device := class(creative_device):
     AlreadyMessage:hud_message_device = hud_message_device{}
 
     OnBegin<override>()<suspends>:void =
-        Subscription := ClaimButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        ClaimButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Player := player[Agent]):
@@ -114,9 +111,6 @@ An `agent` is not necessarily a player, and only a `player` can key the save. Mi
 
 #### Grant after recording
 `GrantItem` cannot be rolled back, so it cannot be part of `TryClaimToday` in the condition. The record is therefore committed first. That order prevents double grants, at the price of not being able to retry a day whose grant did not work. A granter with nothing registered uses up the day.
-
-#### Unsubscribe in a defer
-`OnBegin` waits at `Sleep(Inf)`, and the `defer` cancels the subscription when it ends. [ItemShop](ItemShop.md) describes the form that cancels in `OnEnd`.
 
 ### How to place it
 1. Place one `daily_bonus_device`.

@@ -34,21 +34,10 @@ dialog_box_device := class(creative_device):
 
     NextText<localizes>:message = "次へ"
 
-    # 仕掛けが終わるときに、開いている窓を全部閉じる
-    CloseEvent:event() = event(){}
-
     var Talking:[player]logic = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            TalkButton.InteractedWithEvent.Subscribe(OnInteracted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseEvent.Signal()
+        TalkButton.InteractedWithEvent.Subscribe(OnInteracted)
 
     OnInteracted(Agent:agent):void =
         # 開いている間は、2 枚目を出さない
@@ -70,7 +59,7 @@ dialog_box_device := class(creative_device):
                 PlayerUI.RemoveWidget(Window)
             WaitForClose(Player, PlayerUI, Body, NextButton)
 
-    # 読み終わる、本人が抜ける、仕掛けが終わる、のどれかまで待つ
+    # 読み終わるか、本人が抜けるまで待つ
     WaitForClose(Player:player, PlayerUI:player_ui, Body:text_block, NextButton:button_loud)<suspends>:void =
         race:
             block:
@@ -78,7 +67,6 @@ dialog_box_device := class(creative_device):
                 PlayerUI.SetFocus(NextButton)
                 ShowLines(Body, NextButton)
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
@@ -133,7 +121,7 @@ dialog_box_device := class(creative_device):
 ## 全体の流れ
 1. ボタンの仕掛けが使われたら、まだ開いていない人に印を付けて`Talk`を`spawn`します。
 2. `Talk`は窓を作って画面に足し、`WaitForClose`を呼びます。その中の`ShowLines`が1ページずつ本文を替えます。
-3. 読み終わる、本人が抜ける、仕掛けが終わる、のどれかで`race`が終わります。
+3. 読み終わるか、本人が抜けると、`race`が終わります。
 4. 抜けるときに`defer`が窓を外し、開いている印を消します。
 
 1人の会話を1本のタスクにしているので、今どのページかを変数で持つ必要がありません。窓を足す所と外す所は、どちらも`Talk`にあります。
@@ -169,13 +157,10 @@ dialog_box_device := class(creative_device):
 ### 閉じる理由はraceに並べる
 ```verse
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 ```
-ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`は最初に終わった分岐で決まり、残りを取り消すので、3つの終わり方を分岐にするだけで済みます（[race](../../verse-language/race.md)）。
+ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`は最初に終わった分岐で決まり、残りを取り消すので、終わり方を分岐として並べるだけで済みます（[race](../../verse-language/race.md)）。
 
 `race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
-
-`CloseEvent`が要るのは、`spawn`した`Talk`がサブスクライブの解除では止まらないからです。`OnEnd`で`Signal`すると、開いている全員の`race`が終わります。
 
 ### 退出は、本人の分が来るまで待ち直す
 ```verse
@@ -212,7 +197,6 @@ dialog_box_device := class(creative_device):
                 ShowLines(Body, NextButton)
                 FinishedSignal.Signal(Player)
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 ```
 最後まで読んだ人だけに知らせます。途中で抜けた場合は呼ばれません。
 

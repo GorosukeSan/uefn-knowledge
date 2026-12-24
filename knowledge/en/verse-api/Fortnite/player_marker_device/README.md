@@ -24,15 +24,8 @@ bounty_marker_device := class(creative_device):
     @editable
     BountyMarker:player_marker_device = player_marker_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{EliminationManager.EliminationEvent.Subscribe(OnEliminated)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        EliminationManager.EliminationEvent.Subscribe(OnEliminated)
 
     OnEliminated(MaybeEliminator:?agent):void =
         if (Eliminator := MaybeEliminator?):

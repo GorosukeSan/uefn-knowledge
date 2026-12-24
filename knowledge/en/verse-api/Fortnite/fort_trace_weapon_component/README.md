@@ -32,10 +32,7 @@ strong_pistol_device := class(creative_device):
     MagazineCapacity:int = 6
 
     OnBegin<override>()<suspends>:void =
-        Subscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):

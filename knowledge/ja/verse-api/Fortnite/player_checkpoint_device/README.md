@@ -24,15 +24,8 @@ boss_checkpoint_device := class(creative_device):
     @editable
     Checkpoint:player_checkpoint_device = player_checkpoint_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{BossDoorButton.InteractedWithEvent.Subscribe(OnDoorOpened)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        BossDoorButton.InteractedWithEvent.Subscribe(OnDoorOpened)
 
     OnDoorOpened(Opener:agent):void =
         for (Player : GetPlayspace().GetPlayers(), not Checkpoint.IsRegistered[Player]):

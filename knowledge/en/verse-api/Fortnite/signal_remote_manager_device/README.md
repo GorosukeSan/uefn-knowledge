@@ -26,19 +26,12 @@ remote_gate_device := class(creative_device):
     Trap:explosive_device = explosive_device{}
 
     var IsGateClosed:logic = true
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         # Matches the gate to the initial value of the variable
         Gate.Enable()
-        set Subscriptions = array:
-            RemoteManager.PrimarySignalEvent.Subscribe(OnPrimary)
-            RemoteManager.SecondarySignalEvent.Subscribe(OnSecondary)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        RemoteManager.PrimarySignalEvent.Subscribe(OnPrimary)
+        RemoteManager.SecondarySignalEvent.Subscribe(OnSecondary)
 
     OnPrimary(Agent:agent):void =
         if (IsGateClosed?):

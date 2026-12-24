@@ -27,20 +27,13 @@ coin_field_device := class(creative_device):
     @editable
     RespawnSeconds:float = 30.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = for (Coin : Coins):
+        for (Coin : Coins):
             Coin.CollectedEvent.Subscribe(OnCollected)
         loop:
             Sleep(RespawnSeconds)
             for (Coin : Coins):
                 Coin.RespawnForAll()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnCollected(Agent:agent):void =
         ScoreManager.Activate(Agent)

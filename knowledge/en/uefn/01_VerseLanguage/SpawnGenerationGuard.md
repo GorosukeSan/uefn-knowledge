@@ -96,15 +96,9 @@ effect_button_device<public> := class(creative_device):
     Button<public>:button_device = button_device{}
 
     var Busy<private>:logic = false
-    var Subscription<private>:?cancelable = false
 
     OnBegin<override>()<suspends>:void =
-        set Subscription = option{Button.InteractedWithEvent.Subscribe(OnTriggered)}
-
-    OnEnd<override>():void =
-        if (Active := Subscription?):
-            Active.Cancel()
-        set Subscription = false
+        Button.InteractedWithEvent.Subscribe(OnTriggered)
 
     # A Subscribe callback is not <suspends>, so spawn the work that waits
     OnTriggered(Agent:agent):void =

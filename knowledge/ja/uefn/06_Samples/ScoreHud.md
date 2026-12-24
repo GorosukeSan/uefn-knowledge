@@ -28,26 +28,16 @@ score_hud_device := class(creative_device):
 
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
-    var Roots:[player]canvas = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-            ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
-        for (Player : GetPlayspace().GetPlayers()):
-            OnPlayerAdded(Player)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
-            PlayerUI.RemoveWidget(Root)
-        set Subscriptions = array{}
+        # 始め直しても前の状態が残らないようにする
         set Scores = map{}
         set Labels = map{}
-        set Roots = map{}
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
+        for (Player : GetPlayspace().GetPlayers()):
+            OnPlayerAdded(Player)
 
     AddScore<public>(Player:player, Amount:int):void =
         var Score:int = Amount
@@ -62,15 +52,13 @@ score_hud_device := class(creative_device):
             AddScore(Player, PointsPerTrigger)
 
     OnPlayerAdded(Player:player):void =
-        if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
+        if (not Labels[Player], PlayerUI := GetPlayerUI[Player]):
             Label := text_block:
                 DefaultText := ScoreText(0)
                 DefaultTextColor := NamedColors.White
                 DefaultTextSize := 36.0
-            Root := MakeRoot(Label)
-            PlayerUI.AddWidget(Root)
+            PlayerUI.AddWidget(MakeRoot(Label))
             if (set Labels[Player] = Label) {}
-            if (set Roots[Player] = Root) {}
             # すでに点があれば、その値を出す
             AddScore(Player, 0)
 
@@ -86,10 +74,6 @@ score_hud_device := class(creative_device):
         for (Key -> Value : Labels, Key <> Player):
             if (set NewLabels[Key] = Value) {}
         set Labels = NewLabels
-        var NewRoots:[player]canvas = map{}
-        for (Key -> Value : Roots, Key <> Player):
-            if (set NewRoots[Key] = Value) {}
-        set Roots = NewRoots
 
     # 右上に寄せて、うしろに黒い下地を敷く
     MakeRoot(Label:text_block):canvas =
@@ -115,26 +99,25 @@ score_hud_device := class(creative_device):
 1. 参加・退出・triggerの3つをサブスクライブし、すでにいる人にも画面を作ります。
 2. triggerが鳴ると、鳴らした人の`Scores`に点を足します。
 3. 足した後、その人の文字だけを`SetText`で書き換えます。
-4. 抜けた人の分は3つのmapから外し、終了時は画面の部品ごと片付けます。
+4. 抜けた人の分は、2つのmapから外します。
 
-点（`Scores`）、文字（`Labels`）、下地ごとの部品（`Roots`）を別々に持つのは、寿命と使う場面が違うからです。点は画面が出せない人の分も残し、文字は書き換えに、`Roots`は取り外しに使います。
+点（`Scores`）と文字（`Labels`）を別々に持つのは、画面が出せない人の点も残すためです。文字は書き換えに使います。
 
 ## 解説
 ### 画面の部品は、人をキーにして持つ
 ```verse
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
-    var Roots:[player]canvas = map{}
 ```
 1つの`text_block`を全員で使い回すと、誰かの点が全員の画面に出ます。部品は親を1つしか持てないので、下地ごと人数分作ります。キーが`player`なのは、相手が体ではなく「画面の持ち主」だからです。リスポーンしても同じキーで引けます。
 
-`Root`は`Label`を包んだ外側なので、中の`Label`を覚えておかないと後で文字を書き換えられません。`SetText`で済むので、部品は作り直しません。
+画面に足すのは`Label`を包んだ外側の`canvas`なので、中の`Label`を覚えておかないと後で文字を書き換えられません。`SetText`で済むので、部品は作り直しません。
 
 ### 2重に作らない条件は、1つにまとめる
 ```verse
-        if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
+        if (not Labels[Player], PlayerUI := GetPlayerUI[Player]):
 ```
-`OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Roots[Player]`で受け止めます。サブスクライブと`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+`OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Labels[Player]`で受け止めます。サブスクライブと`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 「もう作ってある」と「画面が取れない」は、どちらも何もしないので、同じ条件に並べています。作った後の`AddScore(Player, 0)`は、0点を足して表示を通すためのものです。点を先に持っていた人にはその値が出ます。
 
@@ -161,14 +144,12 @@ mapへの書き込みは失敗する可能性がある式なので、`if`など�
 ```
 ここで使えるmapにはキーを消す書き方が無いので、残すキーだけを新しいmapに入れ直します（[map](../../verse-language/map.md)）。誰を残すかは`for`の条件、書き込みは本体、という分け方です。消さないと、長いセッションで使わない部品がたまります。
 
-### 終了時は、部品を外してから印も消す
+### 開始時に、前の記録を空にする
 ```verse
-        for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
-            PlayerUI.RemoveWidget(Root)
+        set Scores = map{}
+        set Labels = map{}
 ```
-`GetPlayerUI`が失敗する人は、条件で飛ばされて次の人へ進みます。1人の失敗で残りが片付かなくなることはありません。
-
-そのあとmapを空にします。`Roots`に古い印が残っていると、`OnBegin`がもう一度走ったときに「作ってある」と見なされ、得点が出ません。サブスクライブは自動では外れないので、`cancelable`も解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+ゲームが終わって始め直されると、`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Labels`に前の分が残っていると「作ってある」と見なされ、得点が出ません。`Scores`が残っていると、前のゲームの点から始まります。
 
 ## 置き方
 1. レベルに`score_hud_device`を置きます。
@@ -188,7 +169,7 @@ mapへの書き込みは失敗する可能性がある式なので、`if`など�
         for (Label : Labels):
             Label.SetText(TotalText(Total))
 ```
-自分の点の代わりに合計を出す形です。参加したときも`AddScore(Player, 0)`を通るので、途中から入った人にも今の合計が出ます。`OnEnd`では`Total`も0に戻してください。両方を出す場合は、文字をもう1つ作ってください。
+自分の点の代わりに合計を出す形です。参加したときも`AddScore(Player, 0)`を通るので、途中から入った人にも今の合計が出ます。`OnBegin`の先頭で、`Total`も0に戻してください。両方を出す場合は、文字をもう1つ作ってください。
 
 ### 目標の点に届いたら知らせたい
 ```verse

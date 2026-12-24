@@ -49,18 +49,11 @@ running_rule_device := class(creative_device):
     @editable
     AirControl:float = 1.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{TeamSettings.TeamMemberSpawnedEvent.Subscribe(OnSpawned)}
+        TeamSettings.TeamMemberSpawnedEvent.Subscribe(OnSpawned)
         # サブスクライブより前に出ていた人の分
         for (Player : GetPlayspace().GetPlayers()):
             spawn{ApplyTo(Player)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnSpawned(Agent:agent):void =
         spawn{ApplyTo(Agent)}

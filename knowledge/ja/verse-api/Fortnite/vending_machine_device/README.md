@@ -27,18 +27,11 @@ timed_shop_device := class(creative_device):
     @editable
     OpenAfterSeconds:float = 60.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{VendingMachine.ItemSpawnedEvent.Subscribe(OnPurchased)}
+        VendingMachine.ItemSpawnedEvent.Subscribe(OnPurchased)
         VendingMachine.Disable()
         Sleep(OpenAfterSeconds)
         VendingMachine.Enable()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     # Agent は買った人
     OnPurchased(Agent:agent):void =

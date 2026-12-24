@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.3 (2026-12-24)
+
+- Simplified the device samples: a `creative_device` no longer cancels its subscriptions when the game ends, because Fortnite cleans up after it. Components still cancel in `OnEndSimulation`.
+- Code is no longer translated by browsers, and numbers are not turned into phone links.
+
 ## v0.9.2 (2026-12-24)
 
 - Fix: NPC conversations. The Persona Modifier is not limited to Custom characters, and `Print` hides the text an NPC says.

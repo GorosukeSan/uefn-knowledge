@@ -38,21 +38,13 @@ hunt_request_device := class(creative_device):
     TitleText<localizes>:message = "見張りの依頼"
     DescriptionText<localizes>:message = "森の敵を倒そう"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Tracker.SetTarget(TargetCount)
         Tracker.SetTitleText(TitleText)
         Tracker.SetDescriptionText(DescriptionText)
-        set Subscriptions = array:
-            AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
-            EliminationManager.EliminationEvent.Subscribe(OnEliminated)
-            Tracker.CompleteEvent.Subscribe(OnCompleted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
+        EliminationManager.EliminationEvent.Subscribe(OnEliminated)
+        Tracker.CompleteEvent.Subscribe(OnCompleted)
 
     OnAccepted(Agent:agent):void =
         # 進行中に押し直しても、数を戻さない

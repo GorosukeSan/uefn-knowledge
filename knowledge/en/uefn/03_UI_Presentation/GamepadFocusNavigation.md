@@ -44,10 +44,7 @@ menu_focus_device := class(creative_device):
     CloseText<localizes>:message = "Close"
 
     OnBegin<override>()<suspends>:void =
-        Subscription := OpenButton.InteractedWithEvent.Subscribe(OnOpen)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        OpenButton.InteractedWithEvent.Subscribe(OnOpen)
 
     OnOpen(Agent:agent):void =
         if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):

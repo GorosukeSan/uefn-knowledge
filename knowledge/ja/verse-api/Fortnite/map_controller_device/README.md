@@ -23,17 +23,9 @@ map_switch_device := class(creative_device):
     # 拡大図を見ている人
     var Viewers:[]agent = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            SwitchButton.InteractedWithEvent.Subscribe(OnPressed)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        SwitchButton.InteractedWithEvent.Subscribe(OnPressed)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     OnPressed(Agent:agent):void =
         if (Viewers.Find[Agent]):

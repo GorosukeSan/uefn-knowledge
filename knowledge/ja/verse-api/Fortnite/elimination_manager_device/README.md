@@ -27,17 +27,9 @@ elimination_notice_device := class(creative_device):
     EliminatorText<localizes>:message = "倒した！"
     EliminatedText<localizes>:message = "倒された…"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            EliminationManager.EliminationEvent.Subscribe(OnElimination)
-            EliminationManager.EliminatedEvent.Subscribe(OnEliminated)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        EliminationManager.EliminationEvent.Subscribe(OnElimination)
+        EliminationManager.EliminatedEvent.Subscribe(OnEliminated)
 
     OnElimination(MaybeEliminator:?agent):void =
         if (Eliminator := MaybeEliminator?):

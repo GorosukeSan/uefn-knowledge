@@ -24,20 +24,12 @@ rail_in_use_device := class(creative_device):
     # いま滑っている人
     var Riders:[]agent = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Rail.SetRailColor(NamedColors.Green)
-        set Subscriptions = array:
-            Rail.StartedGrindingEvent.Subscribe(OnStarted)
-            Rail.EndedGrindingEvent.Subscribe(OnEnded)
-            # 滑ったまま島を抜けた人も外す
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnEnded)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Rail.StartedGrindingEvent.Subscribe(OnStarted)
+        Rail.EndedGrindingEvent.Subscribe(OnEnded)
+        # 滑ったまま島を抜けた人も外す
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnEnded)
 
     OnStarted(Agent:agent):void =
         set Riders += array{Agent}

@@ -24,17 +24,9 @@ poison_swamp_device := class(creative_device):
     @editable
     PoisonScreen:post_process_device = post_process_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Swamp.AgentEntersEvent.Subscribe(OnEntered)
-            Swamp.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Swamp.AgentEntersEvent.Subscribe(OnEntered)
+        Swamp.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         PoisonScreen.BlendIn(Agent)

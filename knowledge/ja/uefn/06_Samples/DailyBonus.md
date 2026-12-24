@@ -44,10 +44,7 @@ daily_bonus_device := class(creative_device):
     AlreadyMessage:hud_message_device = hud_message_device{}
 
     OnBegin<override>()<suspends>:void =
-        Subscription := ClaimButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        ClaimButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Player := player[Agent]):
@@ -110,9 +107,6 @@ TryClaimToday(Player:player)<decides><transacts>:void =
 
 ### 渡すのは記録の後
 `GrantItem`はロールバックできないので、条件の中の`TryClaimToday`には含められません。そこで先に記録を確定させています。二重に渡ることは防げる代わりに、渡せなかった日の取り直しはできない順番です。granterに登録が無いと、その日の分は何も渡らずに終わります。
-
-### サブスクライブはdeferで解除する
-`OnBegin`は`Sleep(Inf)`で止めておき、終わるときに`defer`でサブスクライブを解除します。`OnEnd`で解除する形は[ItemShop](ItemShop.md)で説明しています。
 
 ## 置き方
 1. `daily_bonus_device`をレベルに1つ置きます。

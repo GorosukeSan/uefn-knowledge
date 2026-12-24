@@ -30,17 +30,9 @@ medic_locker_device := class(creative_device):
 
     ChangedText<localizes>:message = "衛生兵になりました"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            MedicButton.InteractedWithEvent.Subscribe(OnPressed)
-            MedicSelector.ClassSwitchedEvent.Subscribe(OnClassSwitched)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        MedicButton.InteractedWithEvent.Subscribe(OnPressed)
+        MedicSelector.ClassSwitchedEvent.Subscribe(OnClassSwitched)
 
     OnPressed(Agent:agent):void =
         MedicSelector.ChangeClass(Agent)

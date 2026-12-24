@@ -23,15 +23,8 @@ gate_tag_device := class(creative_device):
     @editable
     OpenButton:button_device = button_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{OpenButton.InteractedWithEvent.Subscribe(OnOpenPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        OpenButton.InteractedWithEvent.Subscribe(OnOpenPressed)
 
     OnOpenPressed(Agent:agent):void =
         var OpenedCount:int = 0

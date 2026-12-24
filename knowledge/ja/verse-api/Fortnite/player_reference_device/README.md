@@ -27,17 +27,9 @@ king_display_device := class(creative_device):
     @editable
     StatSound:audio_player_device = audio_player_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            ThroneButton.InteractedWithEvent.Subscribe(OnThronePressed)
-            KingDisplay.TrackedStatChangedEvent.Subscribe(OnStatChanged)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ThroneButton.InteractedWithEvent.Subscribe(OnThronePressed)
+        KingDisplay.TrackedStatChangedEvent.Subscribe(OnStatChanged)
 
     OnThronePressed(Agent:agent):void =
         # すでに王様なら、登録し直さない

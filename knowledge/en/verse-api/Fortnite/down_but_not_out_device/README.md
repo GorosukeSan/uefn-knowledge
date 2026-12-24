@@ -27,17 +27,9 @@ rescue_support_device := class(creative_device):
 
     DownedText<localizes>:message = "A teammate is down"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            DownState.AgentDownedEvent.Subscribe(OnDowned)
-            WaveClearedTrigger.TriggeredEvent.Subscribe(OnWaveCleared)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DownState.AgentDownedEvent.Subscribe(OnDowned)
+        WaveClearedTrigger.TriggeredEvent.Subscribe(OnWaveCleared)
 
     OnDowned(Agent:agent):void =
         HUDMessage.Show(DownedText)

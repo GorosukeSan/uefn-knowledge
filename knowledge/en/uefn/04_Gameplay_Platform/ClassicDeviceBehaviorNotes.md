@@ -43,16 +43,10 @@ map_vote_device := class(creative_device):
     DesertOption:vote_option_device = vote_option_device{}
 
     OnBegin<override>()<suspends>:void =
-        StartSubscription := StartButton.InteractedWithEvent.Subscribe(OnStartPressed)
-        ForestSubscription := ForestOption.WinVoteEvent.Subscribe(OnForestWin)
-        DesertSubscription := DesertOption.WinVoteEvent.Subscribe(OnDesertWin)
-        TieSubscription := VoteGroup.VoteTiedEvent.Subscribe(OnTied)
-        defer:
-            StartSubscription.Cancel()
-            ForestSubscription.Cancel()
-            DesertSubscription.Cancel()
-            TieSubscription.Cancel()
-        Sleep(Inf)
+        StartButton.InteractedWithEvent.Subscribe(OnStartPressed)
+        ForestOption.WinVoteEvent.Subscribe(OnForestWin)
+        DesertOption.WinVoteEvent.Subscribe(OnDesertWin)
+        VoteGroup.VoteTiedEvent.Subscribe(OnTied)
 
     OnStartPressed(Agent:agent):void =
         # Voting fails until BeginVote() is called
@@ -95,10 +89,7 @@ storm_recenter_device := class(creative_device):
     MoveButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        MoveSubscription := MoveButton.InteractedWithEvent.Subscribe(OnMovePressed)
-        defer:
-            MoveSubscription.Cancel()
-        Sleep(Inf)
+        MoveButton.InteractedWithEvent.Subscribe(OnMovePressed)
 
     OnMovePressed(Agent:agent):void =
         if (Character := Agent.GetFortCharacter[]):

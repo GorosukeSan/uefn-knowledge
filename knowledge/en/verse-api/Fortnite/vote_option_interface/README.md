@@ -39,9 +39,6 @@ vote_board_device := class(creative_device):
                 set Subscriptions += array{Option.CastVoteEvent.Subscribe(OnVoted)}
             ShowCounts()
 
-    OnEnd<override>():void =
-        StopListening()
-
     StopListening():void =
         for (Subscription : Subscriptions):
             Subscription.Cancel()

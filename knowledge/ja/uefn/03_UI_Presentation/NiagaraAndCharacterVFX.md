@@ -73,10 +73,7 @@ burst_vfx_device := class(creative_device):
     LifetimeSeconds:float = 3.0
 
     OnBegin<override>()<suspends>:void =
-        Subscription := TriggerButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        TriggerButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         spawn{Burst()}

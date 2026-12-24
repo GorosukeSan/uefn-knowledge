@@ -64,10 +64,7 @@ prop_spawn_device := class(creative_device):
     SpawnButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        SpawnSubscription := SpawnButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            SpawnSubscription.Cancel()
-        Sleep(Inf)
+        SpawnButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         Here := GetTransform()
@@ -146,10 +143,7 @@ prop_look_device := class(creative_device):
     var LookIndex:int = 0
 
     OnBegin<override>()<suspends>:void =
-        ChangeSubscription := ChangeButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            ChangeSubscription.Cancel()
-        Sleep(Inf)
+        ChangeButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if:

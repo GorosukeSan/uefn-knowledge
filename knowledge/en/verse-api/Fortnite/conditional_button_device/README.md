@@ -32,19 +32,11 @@ delivery_gate_device := class(creative_device):
 
     ShortageText<localizes>(Count:int):message = "{Count} more needed"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # 0 is the first key item in the Details panel
         DeliveryButton.SetItemCountRequired(0, RequiredCount)
-        set Subscriptions = array:
-            DeliveryButton.ActivatedEvent.Subscribe(OnDelivered)
-            DeliveryButton.NotEnoughItemsEvent.Subscribe(OnNotEnough)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DeliveryButton.ActivatedEvent.Subscribe(OnDelivered)
+        DeliveryButton.NotEnoughItemsEvent.Subscribe(OnNotEnough)
 
     OnDelivered(Agent:agent):void =
         Gate.Disable()

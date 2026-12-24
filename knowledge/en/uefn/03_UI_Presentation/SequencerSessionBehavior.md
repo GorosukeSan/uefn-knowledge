@@ -35,10 +35,7 @@ cutscene_cleanup_device := class(creative_device):
     EndTrigger:trigger_device = trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        EndSubscription := EndTrigger.TriggeredEvent.Subscribe(OnEndRequested)
-        defer:
-            EndSubscription.Cancel()
-        Sleep(Inf)
+        EndTrigger.TriggeredEvent.Subscribe(OnEndRequested)
 
     OnEndRequested(MaybeAgent:?agent):void =
         Sequence.Stop()

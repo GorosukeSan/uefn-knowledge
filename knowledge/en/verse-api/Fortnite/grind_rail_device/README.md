@@ -24,20 +24,12 @@ rail_in_use_device := class(creative_device):
     # Players on the rail now
     var Riders:[]agent = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Rail.SetRailColor(NamedColors.Green)
-        set Subscriptions = array:
-            Rail.StartedGrindingEvent.Subscribe(OnStarted)
-            Rail.EndedGrindingEvent.Subscribe(OnEnded)
-            # Also remove players who leave the island while grinding
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnEnded)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Rail.StartedGrindingEvent.Subscribe(OnStarted)
+        Rail.EndedGrindingEvent.Subscribe(OnEnded)
+        # Also remove players who leave the island while grinding
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnEnded)
 
     OnStarted(Agent:agent):void =
         set Riders += array{Agent}

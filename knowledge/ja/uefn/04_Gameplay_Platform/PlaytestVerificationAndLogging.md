@@ -38,10 +38,7 @@ arrival_probe_device := class(creative_device):
     ProbeWaits:[]float = array{0.0, 0.5, 0.5, 1.0, 3.0}
 
     OnBegin<override>()<suspends>:void =
-        ArriveSubscription := Teleporter.TeleportedEvent.Subscribe(OnArrived)
-        defer:
-            ArriveSubscription.Cancel()
-        Sleep(Inf)
+        Teleporter.TeleportedEvent.Subscribe(OnArrived)
 
     OnArrived(Agent:agent):void =
         spawn{ Probe(Agent) }

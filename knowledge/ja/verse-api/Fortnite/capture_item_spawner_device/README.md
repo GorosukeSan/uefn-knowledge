@@ -22,18 +22,10 @@ flag_carrier_device := class(creative_device):
     @editable
     CarrierMarker:player_marker_device = player_marker_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Flag.ItemPickedUpEvent.Subscribe(OnPickedUp)
-            Flag.ItemDroppedEvent.Subscribe(OnReleased)
-            Flag.ItemCapturedEvent.Subscribe(OnReleased)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Flag.ItemPickedUpEvent.Subscribe(OnPickedUp)
+        Flag.ItemDroppedEvent.Subscribe(OnReleased)
+        Flag.ItemCapturedEvent.Subscribe(OnReleased)
 
     OnPickedUp(Agent:agent):void =
         CarrierMarker.Attach(Agent)

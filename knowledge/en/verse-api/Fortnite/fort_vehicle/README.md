@@ -24,14 +24,8 @@ course_out_device := class(creative_device):
     @editable
     ReturnMarker:creative_prop = creative_prop{}
 
-    var Subscription:?cancelable = false
-
     OnBegin<override>()<suspends>:void =
-        set Subscription = option{OutZone.AgentEntersEvent.Subscribe(OnCourseOut)}
-
-    OnEnd<override>():void =
-        if (Active := Subscription?):
-            Active.Cancel()
+        OutZone.AgentEntersEvent.Subscribe(OnCourseOut)
 
     OnCourseOut(Agent:agent):void =
         Destination := ReturnMarker.GetGlobalTransform()

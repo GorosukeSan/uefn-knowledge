@@ -33,19 +33,11 @@ time_trial_device := class(creative_device):
 
     var IsRunning:logic = false
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Timer.SetMaxDuration(LimitSeconds)
-        set Subscriptions = array:
-            StartButton.InteractedWithEvent.Subscribe(OnStartPressed)
-            GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)
-            Timer.FailureEvent.Subscribe(OnFailure)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        StartButton.InteractedWithEvent.Subscribe(OnStartPressed)
+        GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)
+        Timer.FailureEvent.Subscribe(OnFailure)
 
     OnStartPressed(Agent:agent):void =
         # Clear the time left from the last attempt first

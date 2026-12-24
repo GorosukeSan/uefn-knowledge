@@ -198,13 +198,10 @@ per_player_label_device<public> := class(creative_device):
     Ready<localizes>:message = "Ready"
 
     OnBegin<override>()<suspends>:void =
-        LeaveSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-        defer:
-            LeaveSubscription.Cancel()
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (Player : GetPlayspace().GetPlayers()):
             Hud.Add(Player)
             Hud.SetFor(Player, Ready)
-        Sleep(Inf)
 
     OnPlayerRemoved(Player:player):void =
         # Do not clean up if this person is still here

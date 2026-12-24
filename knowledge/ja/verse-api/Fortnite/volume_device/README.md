@@ -32,15 +32,8 @@ room_transfer_device := class(creative_device):
     @editable
     Destination:teleporter_device = teleporter_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{DepartButton.InteractedWithEvent.Subscribe(OnDepart)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DepartButton.InteractedWithEvent.Subscribe(OnDepart)
 
     OnDepart(Presser:agent):void =
         # NPC は飛ばして、プレイヤーだけを移す

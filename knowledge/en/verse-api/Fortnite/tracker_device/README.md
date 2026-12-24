@@ -38,21 +38,13 @@ hunt_request_device := class(creative_device):
     TitleText<localizes>:message = "Guard duty"
     DescriptionText<localizes>:message = "Defeat the enemies in the forest"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Tracker.SetTarget(TargetCount)
         Tracker.SetTitleText(TitleText)
         Tracker.SetDescriptionText(DescriptionText)
-        set Subscriptions = array:
-            AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
-            EliminationManager.EliminationEvent.Subscribe(OnEliminated)
-            Tracker.CompleteEvent.Subscribe(OnCompleted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
+        EliminationManager.EliminationEvent.Subscribe(OnEliminated)
+        Tracker.CompleteEvent.Subscribe(OnCompleted)
 
     OnAccepted(Agent:agent):void =
         # Pressing again during the request does not reset the count

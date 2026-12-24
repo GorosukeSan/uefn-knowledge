@@ -78,10 +78,7 @@ area_travel_device := class(creative_device):
     var Busy:logic = false
 
     OnBegin<override>()<suspends>:void =
-        TravelSubscription := TravelButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            TravelSubscription.Cancel()
-        Sleep(Inf)
+        TravelButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (not Busy?):

@@ -37,25 +37,18 @@ wave_spawner_device := class(creative_device):
     CheckIntervalSeconds:float = 0.5
 
     var AliveCount:int = 0
-    var Subscriptions:[]cancelable = array{}
 
     WaveText<localizes>(Wave:int):message = "ウェーブ {Wave}"
 
     OnBegin<override>()<suspends>:void =
         # 始め直しても前の状態が残らないようにする
         set AliveCount = 0
-        set Subscriptions = array:
-            Spawner.SpawnedEvent.Subscribe(OnSpawned)
-            Spawner.EliminatedEvent.Subscribe(OnEliminated)
+        Spawner.SpawnedEvent.Subscribe(OnSpawned)
+        Spawner.EliminatedEvent.Subscribe(OnEliminated)
         Spawner.Enable()
         for (WaveIndex -> Size : WaveSizes):
             RunWave(WaveIndex + 1, Size)
         ClearTrigger.Trigger()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     RunWave(Wave:int, Size:int)<suspends>:void =
         Sleep(RestSeconds)
@@ -93,7 +86,7 @@ wave_spawner_device := class(creative_device):
 ```
 `Spawn`は「出そうとする」だけの関数で、戻り値がありません。呼んだ回数を足すと、スポナーの上限などで出られなかった分まで数えてしまい、倒す相手がいないのに次へ進めなくなります。そのため、実際に出たときの`SpawnedEvent`で足します（[Spawn](../../verse-api/Fortnite/npc_spawner_device/README.md)）。
 
-サブスクライブは`Enable`より先に済ませます。後からサブスクライブすると、その間に出た分を数え落とすおそれがあります。解除は`OnEnd`で、まとめて行います。
+サブスクライブは`Enable`より先に済ませます。後からサブスクライブすると、その間に出た分を数え落とすおそれがあります。
 
 ### 1つのウェーブを、待てる関数にする
 ```verse

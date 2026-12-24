@@ -22,15 +22,8 @@ treasure_news_device := class(creative_device):
     @editable
     TreasureFeed:elimination_feed_device = elimination_feed_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ChestButton.InteractedWithEvent.Subscribe(OnOpened)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ChestButton.InteractedWithEvent.Subscribe(OnOpened)
 
     OnOpened(Agent:agent):void =
         TreasureFeed.Activate(Agent)

@@ -32,15 +32,8 @@ arena_start_device := class(creative_device):
     @editable
     Exits:[]teleporter_device = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{StartButton.InteractedWithEvent.Subscribe(OnStart)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        StartButton.InteractedWithEvent.Subscribe(OnStart)
 
     OnStart(Presser:agent):void =
         for:

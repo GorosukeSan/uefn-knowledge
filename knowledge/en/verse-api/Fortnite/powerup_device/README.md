@@ -28,16 +28,9 @@ blessing_device := class(creative_device):
     @editable
     Blessing:damage_amplifier_powerup_device = damage_amplifier_powerup_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Blessing.SetDuration(15.0)
-        set Subscriptions = array{ShrineButton.InteractedWithEvent.Subscribe(OnPrayed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ShrineButton.InteractedWithEvent.Subscribe(OnPrayed)
 
     OnPrayed(Agent:agent):void =
         if (not Blessing.HasEffect[Agent]):

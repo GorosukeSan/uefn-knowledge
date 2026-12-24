@@ -53,20 +53,13 @@ progress_device := class(creative_device):
     @editable
     MessageDevice:hud_message_device = hud_message_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     BestText<localizes>(Stage:int):message = "Best: stage {Stage}"
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ShowButton.InteractedWithEvent.Subscribe(OnShow)}
+        ShowButton.InteractedWithEvent.Subscribe(OnShow)
         for (Index -> Trigger : StageTriggers):
             Listener := stage_listener{Owner := Self, Stage := Index + 1}
-            set Subscriptions += array{Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
 
     Reach(Agent:agent, Stage:int):void =
         if (Player := player[Agent], SaveBestStage[Player, Stage]):
@@ -124,7 +117,7 @@ Not a player, already left, or not further: in every case nothing is shown, so t
 #### Let a listener carry the stage number
 `TriggeredEvent` passes only an `?agent`, not which trigger fired. So one `stage_listener` is created per trigger and its method is subscribed. The number is `Index + 1`, so the order in the array is the stage order.
 
-The payload is `?agent` because a trigger can fire without a person, and `MaybeAgent?` continues only when there is one. The `cancelable` values are collected and cancelled in `OnEnd`.
+The payload is `?agent` because a trigger can fire without a person, and `MaybeAgent?` continues only when there is one.
 
 ### How to place it
 1. Place this device and one trigger per stage boundary.

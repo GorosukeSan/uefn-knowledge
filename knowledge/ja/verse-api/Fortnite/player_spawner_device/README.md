@@ -26,16 +26,9 @@ spawn_equipment_device := class(creative_device):
     @editable
     Granter:item_granter_device = item_granter_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = for (Spawner : Spawners):
+        for (Spawner : Spawners):
             Spawner.SpawnedEvent.Subscribe(OnSpawned)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     # 復帰したときにも呼ばれる
     OnSpawned(Agent:agent):void =

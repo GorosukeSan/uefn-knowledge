@@ -24,22 +24,14 @@ power_gate_device := class(creative_device):
     @editable
     Gate:barrier_device = barrier_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            PowerSwitch.TurnedOnEvent.Subscribe(OnTurnedOn)
-            PowerSwitch.TurnedOffEvent.Subscribe(OnTurnedOff)
+        PowerSwitch.TurnedOnEvent.Subscribe(OnTurnedOn)
+        PowerSwitch.TurnedOffEvent.Subscribe(OnTurnedOff)
         # Match the gate to the initial state
         if (PowerSwitch.GetCurrentState[]):
             Gate.Disable()
         else:
             Gate.Enable()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnTurnedOn(Agent:agent):void =
         Gate.Disable()

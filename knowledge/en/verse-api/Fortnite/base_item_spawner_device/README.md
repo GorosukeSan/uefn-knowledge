@@ -26,19 +26,12 @@ pickup_counter_device := class(creative_device):
 
     var PickupCounts:[agent]int = map{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Watch(GroundItem)
         Watch(DroppedItem)
 
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-
     Watch(Spawner:base_item_spawner_device):void =
-        set Subscriptions += array{Spawner.ItemPickedUpEvent.Subscribe(OnPickedUp)}
+        Spawner.ItemPickedUpEvent.Subscribe(OnPickedUp)
 
     OnPickedUp(Agent:agent):void =
         Count := (PickupCounts[Agent] or 0) + 1

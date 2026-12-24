@@ -48,10 +48,7 @@ speed_boost_device := class(creative_device):
     SpeedScale:float = 1.5
 
     OnBegin<override>()<suspends>:void =
-        Subscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Body := Agent.GetFortCharacter[].GetEntity[]):

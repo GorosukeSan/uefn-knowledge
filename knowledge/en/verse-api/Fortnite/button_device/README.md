@@ -37,18 +37,11 @@ supply_box_device := class(creative_device):
 
     PromptText<localizes>:message = "Take supplies"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         BoxButton.SetInteractionText(PromptText)
         BoxButton.SetInteractionTime(HoldSeconds)
         BoxButton.SetMaxTriggerCount(StockCount)
-        set Subscriptions = array{BoxButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        BoxButton.InteractedWithEvent.Subscribe(OnPressed)
 
     # Agent is the player who finished the hold
     OnPressed(Agent:agent):void =

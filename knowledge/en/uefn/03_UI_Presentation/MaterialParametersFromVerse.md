@@ -128,10 +128,7 @@ prop_material_device := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         Lamp.SetMaterial(IdleMaterial)
-        Subscription := ToggleButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        ToggleButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         case (State):

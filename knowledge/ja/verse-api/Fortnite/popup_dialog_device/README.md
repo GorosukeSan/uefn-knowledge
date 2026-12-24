@@ -38,7 +38,6 @@ entry_confirm_device := class(creative_device):
 
     # 答えを待っている人
     var Waiting:[]agent = array{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         Popup.SetTitleText(TitleText)
@@ -46,16 +45,10 @@ entry_confirm_device := class(creative_device):
         Popup.SetButtonCount(2)
         Popup.SetButtonText(EnterText, 0)
         Popup.SetButtonText(CancelText, 1)
-        set Subscriptions = array:
-            EntryButton.InteractedWithEvent.Subscribe(OnEntryPressed)
-            Popup.RespondingButtonEvent.Subscribe(OnAnswered)
-            Popup.DismissedEvent.Subscribe(OnClosed)
-            Popup.TimeOutEvent.Subscribe(OnClosed)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        EntryButton.InteractedWithEvent.Subscribe(OnEntryPressed)
+        Popup.RespondingButtonEvent.Subscribe(OnAnswered)
+        Popup.DismissedEvent.Subscribe(OnClosed)
+        Popup.TimeOutEvent.Subscribe(OnClosed)
 
     OnEntryPressed(Agent:agent):void =
         if (not Waiting.Find[Agent]):

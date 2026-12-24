@@ -38,20 +38,10 @@ hand_particle_device := class(creative_device):
     Particle:?particle_system = false
 
     var Showing:[player]hand_particle = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Button.InteractedWithEvent.Subscribe(OnPressed)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        # Stop the effects that are still running
-        for (Player -> Current : Showing):
-            Stop(Player)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     OnPressed(Agent:agent):void =
         if:

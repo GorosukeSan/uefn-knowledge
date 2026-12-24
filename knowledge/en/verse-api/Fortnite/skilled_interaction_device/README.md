@@ -28,18 +28,10 @@ lockpick_device := class(creative_device):
     @editable
     AlarmTrigger:trigger_device = trigger_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            DoorButton.InteractedWithEvent.Subscribe(OnDoorTouched)
-            Lockpick.InteractionSucceededEvent.Subscribe(OnSucceeded)
-            Lockpick.InteractionFailedEvent.Subscribe(OnFailed)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DoorButton.InteractedWithEvent.Subscribe(OnDoorTouched)
+        Lockpick.InteractionSucceededEvent.Subscribe(OnSucceeded)
+        Lockpick.InteractionFailedEvent.Subscribe(OnFailed)
 
     OnDoorTouched(Agent:agent):void =
         if (Lockpick.BeginInteraction[Agent]) {}

@@ -31,11 +31,7 @@ prop_pool_device := class(creative_device):
     @editable
     LifetimeSeconds:float = 5.0
 
-    # Tells props that are out to stop waiting when the game ends
-    EndedEvent:event() = event(){}
-
     var FreeIndexes:[]int = array{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         # Clear what a previous run may have left
@@ -43,13 +39,7 @@ prop_pool_device := class(creative_device):
         for (Index -> Prop : Props, Prop.IsValid[]):
             Prop.Hide()
             set FreeIndexes += array{Index}
-        set Subscriptions = array{SpawnButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        EndedEvent.Signal()
+        SpawnButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if:
@@ -75,9 +65,7 @@ prop_pool_device := class(creative_device):
             # Clear the motion from the last use (does nothing without physics)
             Prop.SetLinearVelocity(vector3{})
             Prop.SetAngularVelocity(vector3{})
-            race:
-                Sleep(LifetimeSeconds)
-                EndedEvent.Await()
+            Sleep(LifetimeSeconds)
         # Return it even if it could not be brought out, unless it was destroyed
         if (Prop.IsValid[]):
             Prop.Hide()
@@ -121,8 +109,6 @@ An empty list fails at `FreeIndexes[0]` and goes to "no free prop". All three ex
 
 #### Detach the waiting part with spawn
 `OnPressed` is an event handler and is not `<suspends>`, so `Use`, which sleeps, runs as a spawned task. Each press gets its own, so several props can be out without waiting on each other ([spawn](../../verse-language/spawn.md)).
-
-A spawned task does not stop with its caller. That is why `Sleep` races against `EndedEvent`: the `Signal` in `OnEnd` cuts the wait short.
 
 #### Return the number even if the move failed
 ```verse

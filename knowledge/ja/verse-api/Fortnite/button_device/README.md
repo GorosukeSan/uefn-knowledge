@@ -37,18 +37,11 @@ supply_box_device := class(creative_device):
 
     PromptText<localizes>:message = "補給品を受け取る"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         BoxButton.SetInteractionText(PromptText)
         BoxButton.SetInteractionTime(HoldSeconds)
         BoxButton.SetMaxTriggerCount(StockCount)
-        set Subscriptions = array{BoxButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        BoxButton.InteractedWithEvent.Subscribe(OnPressed)
 
     # Agent は最後まで押した人
     OnPressed(Agent:agent):void =

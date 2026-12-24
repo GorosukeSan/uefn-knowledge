@@ -39,17 +39,9 @@ speed_potion_device := class(creative_device):
     @editable
     EffectSeconds:float = 5.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            PotionButton.InteractedWithEvent.Subscribe(OnDrink)
-            Trap.TriggeredEvent.Subscribe(OnTrapped)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        PotionButton.InteractedWithEvent.Subscribe(OnDrink)
+        Trap.TriggeredEvent.Subscribe(OnTrapped)
 
     OnDrink(Agent:agent):void =
         Boost := movement_modulator_speed{SpeedMultiplier := Multiplier, Duration := EffectSeconds}

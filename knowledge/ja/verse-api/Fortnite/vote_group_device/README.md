@@ -37,23 +37,15 @@ rule_vote_device := class(creative_device):
     @editable
     VoteSeconds:float = 20.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            NightButton.InteractedWithEvent.Subscribe(OnNightPressed)
-            FogButton.InteractedWithEvent.Subscribe(OnFogPressed)
-            NightOption.WinVoteEvent.Subscribe(OnNightWin)
-            FogOption.WinVoteEvent.Subscribe(OnFogWin)
-            VoteGroup.VoteTiedEvent.Subscribe(OnTied)
+        NightButton.InteractedWithEvent.Subscribe(OnNightPressed)
+        FogButton.InteractedWithEvent.Subscribe(OnFogPressed)
+        NightOption.WinVoteEvent.Subscribe(OnNightWin)
+        FogOption.WinVoteEvent.Subscribe(OnFogWin)
+        VoteGroup.VoteTiedEvent.Subscribe(OnTied)
         VoteGroup.BeginVote()
         Sleep(VoteSeconds)
         VoteGroup.EndVote()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnNightPressed(Agent:agent):void =
         Vote(Agent, NightOption)

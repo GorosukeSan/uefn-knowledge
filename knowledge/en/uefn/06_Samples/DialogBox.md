@@ -38,21 +38,10 @@ dialog_box_device := class(creative_device):
 
     NextText<localizes>:message = "Next"
 
-    # Closes every open window when the device ends
-    CloseEvent:event() = event(){}
-
     var Talking:[player]logic = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            TalkButton.InteractedWithEvent.Subscribe(OnInteracted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseEvent.Signal()
+        TalkButton.InteractedWithEvent.Subscribe(OnInteracted)
 
     OnInteracted(Agent:agent):void =
         # While one is open, do not open a second one
@@ -74,7 +63,7 @@ dialog_box_device := class(creative_device):
                 PlayerUI.RemoveWidget(Window)
             WaitForClose(Player, PlayerUI, Body, NextButton)
 
-    # Waits until the lines are read, the player leaves, or the device ends
+    # Waits until the lines are read or the player leaves
     WaitForClose(Player:player, PlayerUI:player_ui, Body:text_block, NextButton:button_loud)<suspends>:void =
         race:
             block:
@@ -82,7 +71,6 @@ dialog_box_device := class(creative_device):
                 PlayerUI.SetFocus(NextButton)
                 ShowLines(Body, NextButton)
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 
     ShowLines(Body:text_block, NextButton:button_loud)<suspends>:void =
         for (Line : Lines):
@@ -137,7 +125,7 @@ dialog_box_device := class(creative_device):
 ### How it flows
 1. When the button device is used, mark a player who has no window open and `spawn` `Talk`.
 2. `Talk` builds the window, adds it to the screen and calls `WaitForClose`, where `ShowLines` swaps the text page by page.
-3. The `race` ends when reading finishes, the player leaves, or the device ends.
+3. The `race` ends when reading finishes or the player leaves.
 4. On the way out the `defer`s remove the window and clear the mark.
 
 One conversation is one task, so no variable has to remember the current page, and the window is added and removed in the same function, `Talk`.
@@ -173,13 +161,10 @@ The `defer` that removes the window comes right after `AddWidget`. A `defer` is 
 #### List the reasons to close in a race
 ```verse
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 ```
-Waiting only for the button would leave a task behind when the player leaves mid-way. A `race` is decided by the first branch to finish and cancels the rest, so three endings are just three branches ([race](../../verse-language/race.md)).
+Waiting only for the button would leave a task behind when the player leaves mid-way. A `race` is decided by the first branch to finish and cancels the rest, so each way of ending is just one more branch ([race](../../verse-language/race.md)).
 
 The `race` is in `WaitForClose`, not directly in `Talk`. In sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
-
-`CloseEvent` is needed because cancelling a subscription does not stop a spawned `Talk`. Signalling it in `OnEnd` ends every open `race`.
 
 #### Keep waiting until the leaver is this player
 ```verse
@@ -216,7 +201,6 @@ The window is added with `ui_input_mode.All`, so forgetting to close it would ke
                 ShowLines(Body, NextButton)
                 FinishedSignal.Signal(Player)
             WaitUntilLeft(Player)
-            CloseEvent.Await()
 ```
 Only players who read to the end are signalled. Nothing fires if they leave midway.
 

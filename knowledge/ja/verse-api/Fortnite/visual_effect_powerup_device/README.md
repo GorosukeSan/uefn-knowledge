@@ -23,16 +23,9 @@ spotted_glow_device := class(creative_device):
     @editable
     Glow:visual_effect_powerup_device = visual_effect_powerup_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Glow.SetDuration(20.0)
-        set Subscriptions = array{SensorTrigger.TriggeredEvent.Subscribe(OnSpotted)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        SensorTrigger.TriggeredEvent.Subscribe(OnSpotted)
 
     OnSpotted(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

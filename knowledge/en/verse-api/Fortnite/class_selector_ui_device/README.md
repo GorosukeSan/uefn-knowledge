@@ -28,17 +28,9 @@ class_equipment_device := class(creative_device):
     @editable
     EquipmentGranters:[]item_granter_device = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            ChangeButton.InteractedWithEvent.Subscribe(OnChangePressed)
-            ClassUI.ClassChangedEvent.Subscribe(OnClassChanged)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ChangeButton.InteractedWithEvent.Subscribe(OnChangePressed)
+        ClassUI.ClassChangedEvent.Subscribe(OnClassChanged)
 
     OnChangePressed(Agent:agent):void =
         ClassUI.Show(Agent)

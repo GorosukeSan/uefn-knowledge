@@ -31,7 +31,6 @@ round_score_device := class(creative_device):
 
     var Scores:[player]int = map{}
     var Finished:logic = false
-    var Subscriptions:[]cancelable = array{}
 
     ScoreText<localizes>(Score:int, Target:int):message = "Score {Score} / {Target}"
 
@@ -39,14 +38,8 @@ round_score_device := class(creative_device):
         # Clear what a previous run may have left
         set Scores = map{}
         set Finished = false
-        set Subscriptions = array:
-            ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     OnTriggered(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

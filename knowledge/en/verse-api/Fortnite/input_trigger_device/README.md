@@ -28,15 +28,8 @@ return_to_base_device := class(creative_device):
     @editable
     HoldSeconds:float = 3.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Input.PressedEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Input.PressedEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         spawn{ReturnAfterHold(Agent)}

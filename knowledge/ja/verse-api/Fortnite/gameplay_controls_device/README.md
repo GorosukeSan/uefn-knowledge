@@ -22,17 +22,9 @@ side_scroll_section_device := class(creative_device):
     @editable
     SideControls:gameplay_controls_side_scroller_device = gameplay_controls_side_scroller_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            SectionArea.AgentEntersEvent.Subscribe(OnEntered)
-            SectionArea.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        SectionArea.AgentEntersEvent.Subscribe(OnEntered)
+        SectionArea.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         SideControls.AddTo(Agent)

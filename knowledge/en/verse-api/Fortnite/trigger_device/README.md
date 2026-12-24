@@ -29,19 +29,12 @@ alarm_device := class(creative_device):
     @editable
     IntervalSeconds:float = 30.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{AlarmTrigger.TriggeredEvent.Subscribe(OnAlarm)}
+        AlarmTrigger.TriggeredEvent.Subscribe(OnAlarm)
         loop:
             Sleep(IntervalSeconds)
             # Nobody caused this one, so no agent is passed
             AlarmTrigger.Trigger()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnAlarm(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

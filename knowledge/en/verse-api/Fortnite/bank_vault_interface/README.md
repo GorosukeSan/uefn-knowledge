@@ -27,7 +27,7 @@ vault_watcher := class:
     Vault:bank_vault_interface
     var HasOpened:logic = false
 
-    Watch():cancelable =
+    Watch():void =
         Vault.OpenEvent.Subscribe(OnOpened)
 
     OnOpened(MaybeAgent:?agent):void =
@@ -47,7 +47,6 @@ all_vaults_device := class(creative_device):
     ExitBarrier:barrier_device = barrier_device{}
 
     var RemainingCount:int = 0
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         var Vaults:[]bank_vault_interface = Doors
@@ -56,12 +55,7 @@ all_vaults_device := class(creative_device):
         set RemainingCount = Vaults.Length
         for (Vault : Vaults):
             Watcher := vault_watcher{Owner := Self, Vault := Vault}
-            set Subscriptions += array{Watcher.Watch()}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Watcher.Watch()
 
     OnVaultOpened():void =
         set RemainingCount -= 1

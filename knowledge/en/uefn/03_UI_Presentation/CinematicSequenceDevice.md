@@ -65,10 +65,7 @@ pool_user_device<public> := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         set Pool = option{sequence_pool{Devices := Sequences, Free := for (I := 0..Sequences.Length - 1) { I }}}
-        PressSubscription := Button.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Player := player[Agent], P := Pool?):
@@ -98,10 +95,7 @@ late_join_sync_device<public> := class(creative_device):
     OnBegin<override>()<suspends>:void =
         set StartSeconds = GetSimulationElapsedTime()
         set Free = for (I := 0..PlayerSequences.Length - 1) { I }
-        JoinSubscription := GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
-        defer:
-            JoinSubscription.Cancel()
-        Sleep(Inf)
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
 
     OnPlayerAdded(Player:player):void =
         spawn{JoinLate(Player)}

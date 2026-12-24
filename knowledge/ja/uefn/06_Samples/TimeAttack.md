@@ -28,7 +28,6 @@ time_attack_device := class(creative_device):
     MessageDevice:hud_message_device = hud_message_device{}
 
     var StartTimes:[player]float = map{}
-    var Subscriptions:[]cancelable = array{}
 
     TimeText<localizes>(Seconds:int, Tenths:int, Hundredths:int):message = "タイム {Seconds}.{Tenths}{Hundredths} 秒"
     BestText<localizes>(Seconds:int, Tenths:int, Hundredths:int):message = "自己ベスト {Seconds}.{Tenths}{Hundredths} 秒"
@@ -36,15 +35,9 @@ time_attack_device := class(creative_device):
     OnBegin<override>()<suspends>:void =
         # 始め直しても前の状態が残らないようにする
         set StartTimes = map{}
-        set Subscriptions = array:
-            StartTrigger.TriggeredEvent.Subscribe(OnStart)
-            GoalTrigger.TriggeredEvent.Subscribe(OnGoal)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        StartTrigger.TriggeredEvent.Subscribe(OnStart)
+        GoalTrigger.TriggeredEvent.Subscribe(OnGoal)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     OnStart(MaybeAgent:?agent):void =
         if (Player := player[MaybeAgent?], set StartTimes[Player] = GetSimulationElapsedTime()) {}

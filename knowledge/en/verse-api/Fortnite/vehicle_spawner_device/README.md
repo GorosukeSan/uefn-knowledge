@@ -35,17 +35,9 @@ garage_device := class(creative_device):
     # The player to seat in the next car
     var NextDriver:?agent = false
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            CallButton.InteractedWithEvent.Subscribe(OnCallPressed)
-            Garage.SpawnedEvent.Subscribe(OnCarSpawned)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        CallButton.InteractedWithEvent.Subscribe(OnCallPressed)
+        Garage.SpawnedEvent.Subscribe(OnCarSpawned)
 
     OnCallPressed(Agent:agent):void =
         # Ignore other presses until the previous player's car has spawned

@@ -27,11 +27,7 @@ prop_pool_device := class(creative_device):
     @editable
     LifetimeSeconds:float = 5.0
 
-    # 終わったら、出ている分の待ちを打ち切る合図
-    EndedEvent:event() = event(){}
-
     var FreeIndexes:[]int = array{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         # 始め直しても前の状態が残らないようにする
@@ -39,13 +35,7 @@ prop_pool_device := class(creative_device):
         for (Index -> Prop : Props, Prop.IsValid[]):
             Prop.Hide()
             set FreeIndexes += array{Index}
-        set Subscriptions = array{SpawnButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        EndedEvent.Signal()
+        SpawnButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if:
@@ -71,9 +61,7 @@ prop_pool_device := class(creative_device):
             # 前に出したときの勢いを消す（物理が無効なら何も起きない）
             Prop.SetLinearVelocity(vector3{})
             Prop.SetAngularVelocity(vector3{})
-            race:
-                Sleep(LifetimeSeconds)
-                EndedEvent.Await()
+            Sleep(LifetimeSeconds)
         # 出せなくても返す。壊された物だけは一覧に戻さない
         if (Prop.IsValid[]):
             Prop.Hide()
@@ -117,8 +105,6 @@ prop_pool_device := class(creative_device):
 
 ### 待つ処理はspawnで切り離す
 `OnPressed`はイベントのハンドラで、`<suspends>`ではありません。`Sleep`する`Use`は`spawn`で別のタスクにします。押すたびに1つずつ動くので、何個か同時に出ていても互いに待ちません（[spawn](../../verse-language/spawn.md)）。
-
-`spawn`したタスクは呼び出し元と一緒には止まりません。そこで`EndedEvent`と`Sleep`を`race`させ、`OnEnd`の`Signal`で待ちを打ち切れるようにしています。
 
 ### 移動できなくても、返す処理は通る
 ```verse

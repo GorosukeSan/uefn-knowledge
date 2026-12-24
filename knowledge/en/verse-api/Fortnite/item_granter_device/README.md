@@ -32,15 +32,8 @@ finish_reward_device := class(creative_device):
 
     var Finishers:[]agent = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)
 
     OnGoalReached(MaybeAgent:?agent):void =
         if:

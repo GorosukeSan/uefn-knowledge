@@ -41,25 +41,18 @@ wave_spawner_device := class(creative_device):
     CheckIntervalSeconds:float = 0.5
 
     var AliveCount:int = 0
-    var Subscriptions:[]cancelable = array{}
 
     WaveText<localizes>(Wave:int):message = "Wave {Wave}"
 
     OnBegin<override>()<suspends>:void =
         # Clear what a previous run may have left
         set AliveCount = 0
-        set Subscriptions = array:
-            Spawner.SpawnedEvent.Subscribe(OnSpawned)
-            Spawner.EliminatedEvent.Subscribe(OnEliminated)
+        Spawner.SpawnedEvent.Subscribe(OnSpawned)
+        Spawner.EliminatedEvent.Subscribe(OnEliminated)
         Spawner.Enable()
         for (WaveIndex -> Size : WaveSizes):
             RunWave(WaveIndex + 1, Size)
         ClearTrigger.Trigger()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     RunWave(Wave:int, Size:int)<suspends>:void =
         Sleep(RestSeconds)
@@ -97,7 +90,7 @@ The events change the alive count and `RunWave` does the waiting. `RunWave` only
 ```
 `Spawn` only tries to spawn and returns nothing. Adding one per call would also count NPCs that never appeared, for example because of the spawner's limit, and the wave would wait for enemies that do not exist. So the count goes up on `SpawnedEvent`, when one actually appears ([Spawn](../../verse-api/Fortnite/npc_spawner_device/README.md)).
 
-Subscribe before `Enable`. Subscribing afterwards risks missing whatever appeared in between. The subscriptions are all cancelled together in `OnEnd`.
+Subscribe before `Enable`. Subscribing afterwards risks missing whatever appeared in between.
 
 #### Make one wave a function that can wait
 ```verse

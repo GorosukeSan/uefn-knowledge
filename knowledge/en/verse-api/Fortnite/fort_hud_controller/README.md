@@ -18,19 +18,9 @@ maze_hud_device := class(creative_device):
 
     HiddenElements:[]hud_element_identifier = array{creative_hud_identifier_minimap{}}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            MazeZone.AgentEntersEvent.Subscribe(OnEnter)
-            MazeZone.AgentExitsEvent.Subscribe(OnExit)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        # Do not leave it hidden for players still in the maze
-        for (Player : GetPlayspace().GetPlayers()):
-            GetPlayspace().GetHUDController().ResetElementsForPlayer(Player, HiddenElements)
+        MazeZone.AgentEntersEvent.Subscribe(OnEnter)
+        MazeZone.AgentExitsEvent.Subscribe(OnExit)
 
     OnEnter(Agent:agent):void =
         if (Player := player[Agent]):

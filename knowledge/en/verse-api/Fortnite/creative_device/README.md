@@ -9,7 +9,7 @@ Inherit from it when you want to connect placed buttons and triggers with your o
 If you are building with entities (Scene Graph), inherit from `component` instead. `creative_device` fits best as the coordinator of existing devices such as buttons and timers.
 
 ## How to use it
-Start with `OnBegin`. It is called when the game starts, and because it is `<suspends>` you can wait inside it with `Sleep` or `Await`. It is also the place to subscribe to events. Put cleanup in `OnEnd`.
+Start with `OnBegin`. It is called when the game starts, and because it is `<suspends>` you can wait inside it with `Sleep` or `Await`. It is also the place to subscribe to events. Override `OnEnd` only when you want to run your own logic as the game ends. You do not need it to cancel subscriptions.
 
 This device removes the barrier of a gate 10 seconds after the start, and closes it again when a button is pressed.
 
@@ -29,24 +29,17 @@ gate_timer_device := class(creative_device):
     @editable
     OpenDelaySeconds:float = 10.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # Subscribe before waiting, so the button works during the wait
-        set Subscriptions = array{CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)}
+        CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)
         Sleep(OpenDelaySeconds)
         Gate.Disable()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnClosePressed(Agent:agent):void =
         Gate.Enable()
 ```
 
-The subscription comes before `Sleep`, so presses during the 10 seconds before the gate opens are received too. In the opposite order they would be lost. The handler only closes the gate, though, so it still opens after 10 seconds even if someone pressed the button during the wait. `OnEnd` cancels the subscription so that an old one does not react a second time if `OnBegin` runs again ([subscription lifetime](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
+The subscription comes before `Sleep`, so presses during the 10 seconds before the gate opens are received too. In the opposite order they would be lost. The handler only closes the gate, though, so it still opens after 10 seconds even if someone pressed the button during the wait. Fortnite cleans up when the game ends, so the example does not cancel the subscription ([subscription lifetime](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ### Working with players
 `OnBegin` does not hand you a player. Get the participants with `GetPlayspace().GetPlayers()` (this needs `using { /Fortnite.com/Playspaces }`). It contains only the players on the island at that moment. To treat late joiners the same way, also subscribe to `GetPlayspace().PlayerAddedEvent()` ([players and rounds](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
@@ -63,7 +56,7 @@ One device can hold several tags of the same type. The `tag_key` returned by `Ad
 
 ## Behavior and notes
 - The build succeeds even if an `@editable` reference is left unassigned. When nothing reacts, check the Details panel first.
-- Code started with `spawn` inside `OnEnd` may never run. Write the final cleanup directly in `OnEnd`, without waiting.
+- Code started with `spawn` inside `OnEnd` may never run. If you want your own logic to run as the game ends, write it directly in `OnEnd`, without waiting.
 - With an empty array, `ContainsAllTags[]` succeeds and `ContainsAnyTag[]` fails. If you collect the types at runtime, decide first what an empty list should mean.
 - To reach entities on the Scene Graph side, get the topmost one with `GetSimulationEntity[]` and go down from there. In v44.00 it succeeded inside `OnBegin`.
 

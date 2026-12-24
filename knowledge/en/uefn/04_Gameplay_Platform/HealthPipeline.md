@@ -185,8 +185,7 @@ DealTrapDamage(Target:fort_character, Owner:agent, Source:trap_damage_source):vo
     Target.Damage(damage_args{Instigator := option{Owner.GetInstigator()}, Source := option{Source}, Amount := 20.0})
 
 trap_damage_watcher := class:
-    # The caller keeps the returned cancelable and Cancels it when no longer needed
-    Watch(Target:fort_character):cancelable =
+    Watch(Target:fort_character):void =
         Target.DamagedEvent().Subscribe(OnDamaged)
 
     OnDamaged(Result:damage_result):void =
@@ -196,18 +195,12 @@ trap_damage_watcher := class:
 # Where: one device in the level. Subscribes for each player present at start, then applies the trap damage
 trap_demo_device := class(creative_device):
 
-    var Subscriptions : []cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Source := trap_damage_source{}
         Watcher := trap_damage_watcher{}
         for (Player : GetPlayspace().GetPlayers(), Character := Player.GetFortCharacter[]):
-            set Subscriptions += array{Watcher.Watch(Character)}
+            Watcher.Watch(Character)
             DealTrapDamage(Character, Player, Source)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
 ```
 
 ### 9. Key points of implementing "more damage for attackers below a health threshold"

@@ -32,19 +32,11 @@ delivery_gate_device := class(creative_device):
 
     ShortageText<localizes>(Count:int):message = "あと{Count}個必要です"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # 0 は、詳細パネルで 1 つ目に登録したアイテム
         DeliveryButton.SetItemCountRequired(0, RequiredCount)
-        set Subscriptions = array:
-            DeliveryButton.ActivatedEvent.Subscribe(OnDelivered)
-            DeliveryButton.NotEnoughItemsEvent.Subscribe(OnNotEnough)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DeliveryButton.ActivatedEvent.Subscribe(OnDelivered)
+        DeliveryButton.NotEnoughItemsEvent.Subscribe(OnNotEnough)
 
     OnDelivered(Agent:agent):void =
         Gate.Disable()

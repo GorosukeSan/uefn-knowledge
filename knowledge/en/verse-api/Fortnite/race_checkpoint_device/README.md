@@ -28,15 +28,8 @@ race_shortcut_device := class(creative_device):
     @editable
     NextCheckpoint:race_checkpoint_device = race_checkpoint_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ShortcutTrigger.TriggeredEvent.Subscribe(OnShortcut)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ShortcutTrigger.TriggeredEvent.Subscribe(OnShortcut)
 
     OnShortcut(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

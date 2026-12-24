@@ -26,17 +26,9 @@ area_warning_device := class(creative_device):
 
     WarningText<localizes>(Target:agent):message = "{Target}さん、この先は危険です"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            DangerArea.AgentEntersEvent.Subscribe(OnEntered)
-            DangerArea.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DangerArea.AgentEntersEvent.Subscribe(OnEntered)
+        DangerArea.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         # 0.0 は、Hide を呼ぶまで出し続ける

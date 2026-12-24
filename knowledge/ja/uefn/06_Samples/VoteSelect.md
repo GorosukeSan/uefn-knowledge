@@ -54,9 +54,6 @@ vote_select_device := class(creative_device):
         Close()
         Decide()
 
-    OnEnd<override>():void =
-        Close()
-
     # 締め切り。以後の押下は受け付けない
     Close():void =
         for (Subscription : Subscriptions):
@@ -127,13 +124,13 @@ vote_listener := class:
 ```
 番号ごとの合計を別に持つと、押し直しや退出のたびに引き算が必要になり、どれか1つを忘れるとずれます。票の一覧から数え直せば、ずれようがありません。条件に`Value = ChoiceIndex`を置いているので、他の番号の票は本体に入りません（[for](../../verse-language/for.md)）。
 
-### 締め切りは、何回呼んでも同じにする
+### 締め切ったら、受け付けを止める
 ```verse
         for (Subscription : Subscriptions):
             Subscription.Cancel()
         set Subscriptions = array{}
 ```
-`Close`は、締め切りと`OnEnd`の両方から呼びます。解除したら配列を空にするので、2回目は解除する物がありません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`cancelable`を配列に集めておくのは、締め切った後に押された分や、退出した人の分で票が変わらないようにするためです。解除したら配列を空にして、次の投票に古い分を持ち越しません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 同票は、候補を集めてから引く
 ```verse

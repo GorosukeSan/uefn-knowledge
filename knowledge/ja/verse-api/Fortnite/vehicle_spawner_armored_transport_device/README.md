@@ -19,15 +19,8 @@ truck_heist_device := class(creative_device):
     @editable
     LootGranter:item_granter_device = item_granter_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Truck.Vault.OpenEvent.Subscribe(OnVaultOpened)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Truck.Vault.OpenEvent.Subscribe(OnVaultOpened)
 
     # 最後に弱点を攻撃した人が届く。コードで開けたときは空
     OnVaultOpened(MaybeAgent:?agent):void =

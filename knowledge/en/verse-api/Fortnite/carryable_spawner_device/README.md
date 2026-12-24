@@ -29,10 +29,8 @@ hot_potato_device := class(creative_device):
     @editable
     FuseSeconds:float = 20.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Bomb.ExplodeEvent.Subscribe(OnExploded)}
+        Bomb.ExplodeEvent.Subscribe(OnExploded)
         loop:
             Agent := StartButton.InteractedWithEvent.Await()
             if (Starter := player[Agent]):
@@ -41,11 +39,6 @@ hot_potato_device := class(creative_device):
                 Sleep(FuseSeconds)
                 # No agent passed: ExplodeEvent sends the last carrier
                 Bomb.Explode()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnExploded(MaybeLoser:?agent, CaughtInBlast:[]agent):void =
         if (Loser := MaybeLoser?):

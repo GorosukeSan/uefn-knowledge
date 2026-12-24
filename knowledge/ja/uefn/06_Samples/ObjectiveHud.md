@@ -59,28 +59,22 @@ objective_hud_device := class(creative_device):
     var CurrentText:?message = false
     var Completed:[int]logic = map{}
     var Views:[player]objective_view = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        # 始め直しても前の状態が残らないようにする
+        set Completed = map{}
+        set Views = map{}
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (Index -> Objective : Objectives):
             Listener := objective_listener{Owner := Self, Index := Index}
-            set Subscriptions += array{Objective.DoneTrigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
+            Objective.DoneTrigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
         for (Index -> Objective : Objectives):
             ShowAll(Objective.Text)
             WaitUntilCompleted(Index)
             ShowAll(DoneText)
             Sleep(DoneSeconds)
         CloseAll()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseAll()
-        set Completed = map{}
 
     # 達成を記録してから、待っている流れを起こす
     Complete<public>(Index:int):void =
@@ -247,8 +241,8 @@ objective_listener := class:
 
 キーは`player`です。復帰して体が替わっても、同じキーで引けます。
 
-### 終了時は、記録も空にする
-`OnEnd`ではサブスクライブを解除し、画面を外して、`Completed`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。前の記録が残っていると、終わった目標が飛ばされてしまいます。
+### 開始時に、前の記録を空にする
+`OnBegin`の先頭で、`Completed`と`Views`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Completed`に前の記録が残っていると、終わった目標が飛ばされます。`Views`が残っていると、画面を作ってあると見なされ、目標が出ません。
 
 ## 置き方
 1. レベルに`objective_hud_device`を置きます。

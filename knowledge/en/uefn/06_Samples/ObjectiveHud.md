@@ -63,28 +63,22 @@ objective_hud_device := class(creative_device):
     var CurrentText:?message = false
     var Completed:[int]logic = map{}
     var Views:[player]objective_view = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        # Clear what a previous run may have left
+        set Completed = map{}
+        set Views = map{}
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
         for (Index -> Objective : Objectives):
             Listener := objective_listener{Owner := Self, Index := Index}
-            set Subscriptions += array{Objective.DoneTrigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
+            Objective.DoneTrigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
         for (Index -> Objective : Objectives):
             ShowAll(Objective.Text)
             WaitUntilCompleted(Index)
             ShowAll(DoneText)
             Sleep(DoneSeconds)
         CloseAll()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseAll()
-        set Completed = map{}
 
     # Record the completion, then wake the waiting flow
     Complete<public>(Index:int):void =
@@ -251,8 +245,8 @@ A player whose `GetPlayerUI` failed right after joining comes through here again
 
 The key is `player`, so it still matches after a respawn gives the player a new body.
 
-#### Empty the record at the end
-`OnEnd` cancels the subscriptions, removes the widgets and empties `Completed`. When a game ends and starts again, `OnBegin` of a device can run a second time (section 9-4 of [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)), and an old record would make it skip objectives that were finished before.
+#### Empty the old records at the start
+`OnBegin` first empties `Completed` and `Views`. When a game ends and starts again, `OnBegin` of a device can run a second time (section 9-4 of [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry in `Completed` would make it skip objectives that were finished before, and an old entry in `Views` would make it think the widget exists and show nothing.
 
 ### How to place it
 1. Place an `objective_hud_device` in the level.

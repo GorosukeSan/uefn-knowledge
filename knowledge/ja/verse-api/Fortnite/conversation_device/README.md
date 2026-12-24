@@ -25,17 +25,10 @@ quest_villager_device := class(creative_device):
     @editable
     VillageGate:barrier_device = barrier_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # 何人でも同時に話せるようにする
         set Villager.AllowedConversationCount = 16
-        set Subscriptions = array{Villager.OnConversationEvent.Subscribe(OnChoice)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Villager.OnConversationEvent.Subscribe(OnChoice)
 
     # 番号は会話グラフの Conversation Event ノードと合わせる
     OnChoice(Agent:agent, EventNumber:int):void =

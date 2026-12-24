@@ -26,19 +26,11 @@ turret_hack_device := class(creative_device):
     @editable
     RewardGranter:item_granter_device = item_granter_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Turret.SetActivationRange(30.0)
         Turret.SetTargetRange(25.0)
-        set Subscriptions = array:
-            Terminal.InteractedWithEvent.Subscribe(OnHacked)
-            Turret.DestroyedEvent.Subscribe(OnDestroyed)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Terminal.InteractedWithEvent.Subscribe(OnHacked)
+        Turret.DestroyedEvent.Subscribe(OnDestroyed)
 
     OnHacked(Agent:agent):void =
         Turret.SetTeam(Agent)

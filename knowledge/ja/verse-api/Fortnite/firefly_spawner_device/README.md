@@ -27,16 +27,9 @@ firefly_collection_device := class(creative_device):
 
     var CollectedCounts:[agent]int = map{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = for (Spawner : FireflySpawners):
+        for (Spawner : FireflySpawners):
             Spawner.OnFirefliesCollected.Subscribe(OnCollected)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnCollected(Agent:agent):void =
         Count := (CollectedCounts[Agent] or 0) + 1

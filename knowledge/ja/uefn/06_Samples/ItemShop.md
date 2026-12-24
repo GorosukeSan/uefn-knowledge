@@ -37,14 +37,9 @@ coin_shop_device := class(creative_device):
     var Coins:[agent]int = map{}
 
     OnBegin<override>()<suspends>:void =
-        EarnSubscription := EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
-        BuySubscription := BuyButton.InteractedWithEvent.Subscribe(OnBuy)
-        LeaveSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
-        defer:
-            EarnSubscription.Cancel()
-            BuySubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
+        BuyButton.InteractedWithEvent.Subscribe(OnBuy)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     OnEarn(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):
@@ -117,15 +112,13 @@ coin_shop_device := class(creative_device):
 ```
 `trigger_device`のイベントは`?agent`を渡します。人がきっかけではない反応では空なので、`?`で取り出せたときだけ先へ進みます。内側の`set`は失敗する可能性があるために`if`で受けているだけです。1つの条件にまとめても動きは同じですが、「誰か」を調べる行と書き換える行を分けた方が読めます。ボタンの`InteractedWithEvent`は`agent`を渡すので、`OnBuy`にはこの段がありません。
 
-### Sleep(Inf)は、解除を遅らせるためにある
+### OnBeginは、サブスクライブするだけ
 ```verse
-        defer:
-            EarnSubscription.Cancel()
-            BuySubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
+        BuyButton.InteractedWithEvent.Subscribe(OnBuy)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 ```
-`defer`はブロックを抜けるときに実行されます（[defer](../../verse-language/defer.md)）。`Sleep(Inf)`が無いと、サブスクライブした直後に`OnBegin`が終わり、3つとも解除されて何も反応しない店になります。サブスクライブの行と解除の行が近くに並ぶので、足し忘れにも気付きやすい形です。`cancelable`をclassの変数に持って、`OnEnd`で解除する形もあります。
+`OnBegin`が最後まで進んで終わっても、サブスクライブは残ります。ボタンやトリガーが反応するたびにハンドラが呼ばれるので、待ち続ける行は要りません。ゲームが終わるときの解除も、deviceでは書かなくて大丈夫です（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 財布は人ごと、抜けたら行を消す
 残高の鍵は`agent`なので、復帰で体が替わっても残ります。抜けた人の行は`Forget`が「残す人だけで作り直す」形で消します（[失敗式のイディオム](../01_VerseLanguage/FailableIdioms.md)）。
@@ -171,16 +164,12 @@ shop_listener := class:
     OnPressed(Buyer:agent):void =
         Owner.Sell(Buyer, Item)
 
-# OnBegin の defer より前に足す
-ItemSubscriptions := for (Product : Items):
+# OnBegin に足す
+for (Product : Items):
     Product.BuyButton.InteractedWithEvent.Subscribe(shop_listener{Owner := Self, Item := Product}.OnPressed)
-
-# OnBegin の defer の中に足す
-for (Subscription : ItemSubscriptions):
-    Subscription.Cancel()
 ```
 
-イベントが渡すのは押した人だけで、どの商品のボタンかは入っていません。そこで、商品を持たせた`shop_listener`を商品ごとに作り、そのメソッドをサブスクライブします。解除は、ほかのサブスクライブと同じ`defer`に足します。商品ごとに`spawn`して`Await`で待つ形でも書けますが、`spawn`したタスクは`OnBegin`が終わっても止まらないので、止める仕組みが別に要ります（[spawn](../../verse-language/spawn.md)）。
+イベントが渡すのは押した人だけで、どの商品のボタンかは入っていません。そこで、商品を持たせた`shop_listener`を商品ごとに作り、そのメソッドをサブスクライブします。
 
 ### 1人1回しか買えないようにしたい
 買った人を`var Bought:[agent]logic`に覚えて、「まだ買っていない・払える・記録できた」を1つの条件に並べます。

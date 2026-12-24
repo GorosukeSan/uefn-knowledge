@@ -24,17 +24,10 @@ jukebox_device := class(creative_device):
 
     var IsPlaying:logic = false
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # Start from silence, even if the music is already playing
         Radio.Stop()
-        set Subscriptions = array{PlayButton.InteractedWithEvent.Subscribe(OnPressed)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        PlayButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (IsPlaying?):

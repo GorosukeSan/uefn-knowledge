@@ -30,20 +30,13 @@ hill_score_device := class(creative_device):
 
     # 陣地を持っているチーム。中立なら空
     var MaybeOwner:?team = false
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Hill.ControlChangeEvent.Subscribe(OnCaptured)
-            Hill.NeutralizeEvent.Subscribe(OnNeutralized)
+        Hill.ControlChangeEvent.Subscribe(OnCaptured)
+        Hill.NeutralizeEvent.Subscribe(OnNeutralized)
         loop:
             Sleep(ScoreInterval)
             GiveScore()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnCaptured(Agent:agent):void =
         if (Team := GetPlayspace().GetTeamCollection().GetTeam[Agent]):

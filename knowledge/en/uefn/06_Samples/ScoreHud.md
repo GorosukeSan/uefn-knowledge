@@ -32,26 +32,16 @@ score_hud_device := class(creative_device):
 
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
-    var Roots:[player]canvas = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-            ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
-        for (Player : GetPlayspace().GetPlayers()):
-            OnPlayerAdded(Player)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
-            PlayerUI.RemoveWidget(Root)
-        set Subscriptions = array{}
+        # Clear what a previous run may have left
         set Scores = map{}
         set Labels = map{}
-        set Roots = map{}
+        GetPlayspace().PlayerAddedEvent().Subscribe(OnPlayerAdded)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+        ScoreTrigger.TriggeredEvent.Subscribe(OnTriggered)
+        for (Player : GetPlayspace().GetPlayers()):
+            OnPlayerAdded(Player)
 
     AddScore<public>(Player:player, Amount:int):void =
         var Score:int = Amount
@@ -66,15 +56,13 @@ score_hud_device := class(creative_device):
             AddScore(Player, PointsPerTrigger)
 
     OnPlayerAdded(Player:player):void =
-        if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
+        if (not Labels[Player], PlayerUI := GetPlayerUI[Player]):
             Label := text_block:
                 DefaultText := ScoreText(0)
                 DefaultTextColor := NamedColors.White
                 DefaultTextSize := 36.0
-            Root := MakeRoot(Label)
-            PlayerUI.AddWidget(Root)
+            PlayerUI.AddWidget(MakeRoot(Label))
             if (set Labels[Player] = Label) {}
-            if (set Roots[Player] = Root) {}
             # If points already exist, show them
             AddScore(Player, 0)
 
@@ -90,10 +78,6 @@ score_hud_device := class(creative_device):
         for (Key -> Value : Labels, Key <> Player):
             if (set NewLabels[Key] = Value) {}
         set Labels = NewLabels
-        var NewRoots:[player]canvas = map{}
-        for (Key -> Value : Roots, Key <> Player):
-            if (set NewRoots[Key] = Value) {}
-        set Roots = NewRoots
 
     # Pinned to the top right, with a black backing
     MakeRoot(Label:text_block):canvas =
@@ -119,16 +103,15 @@ score_hud_device := class(creative_device):
 1. Subscribe to join, leave and the trigger, then create a HUD for players already there.
 2. When the trigger fires, add points to the triggering player's entry in `Scores`.
 3. After adding, rewrite only that player's label with `SetText`.
-4. Drop leavers from all three maps, and remove the widgets when the device ends.
+4. Drop leavers from both maps.
 
-Points (`Scores`), labels (`Labels`) and outer widgets (`Roots`) are kept apart because they have different jobs. A score is kept even for a player with no screen, the label is for rewriting, and the root is for removal.
+Points (`Scores`) and labels (`Labels`) are kept apart so that a score is kept even for a player with no screen. The label is for rewriting.
 
 ### Explanation
 #### Key the widgets by player
 ```verse
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
-    var Roots:[player]canvas = map{}
 ```
 If one `text_block` were shared, one player's score would show on every screen. A widget can only have one parent, so the whole tree is built per player. The key is `player` rather than a body, because what matters is who owns the screen, and it stays the same across respawns.
 
@@ -136,9 +119,9 @@ If one `text_block` were shared, one player's score would show on every screen. 
 
 #### Merge the conditions that prevent a second HUD
 ```verse
-        if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
+        if (not Labels[Player], PlayerUI := GetPlayerUI[Player]):
 ```
-`OnPlayerAdded` is called both by the join event and by the loop over players already present. The join event has also been seen arriving twice for one player, so `not Roots[Player]` makes sure only one HUD is built however often it is called. As long as nothing waits between subscribing and looping, either order is safe ([joining and rounds](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
+`OnPlayerAdded` is called both by the join event and by the loop over players already present. The join event has also been seen arriving twice for one player, so `not Labels[Player]` makes sure only one HUD is built however often it is called. As long as nothing waits between subscribing and looping, either order is safe ([joining and rounds](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
 
 "Already built" and "no screen available" both mean doing nothing, so they share one condition. The `AddScore(Player, 0)` afterwards adds nothing; it runs the display path so existing points appear.
 
@@ -165,14 +148,12 @@ Do not merge the two. For a player with no label yet, the whole condition would 
 ```
 The maps here have no key removal, so the entries to keep are copied into a new map ([map](../../verse-language/map.md)). The `for` condition picks what stays and the body does the write. Without this, unused widgets pile up over a long session.
 
-#### Remove the widgets, then forget them
+#### Empty the old records at the start
 ```verse
-        for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
-            PlayerUI.RemoveWidget(Root)
+        set Scores = map{}
+        set Labels = map{}
 ```
-A player for whom `GetPlayerUI` fails is skipped by the condition and the loop goes on, so one failure does not leave the rest behind.
-
-The maps are emptied afterwards. An old entry left in `Roots` would make a second run of `OnBegin` think the HUD exists and show nothing. Subscriptions are not undone automatically either, so the `cancelable` values are cancelled ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
+When a game ends and starts again, `OnBegin` can run a second time (section 9-4 of [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry left in `Labels` would make it think the HUD exists and show nothing, and an old entry in `Scores` would carry points over from the previous game.
 
 ### How to place it
 1. Place a `score_hud_device` in the level.
@@ -192,7 +173,7 @@ The maps are emptied afterwards. An old entry left in `Roots` would make a secon
         for (Label : Labels):
             Label.SetText(TotalText(Total))
 ```
-This shows the total instead of the player's own score. Joining also goes through `AddScore(Player, 0)`, so late joiners see the current total. Reset `Total` to 0 in `OnEnd` as well. To show both, create a second label.
+This shows the total instead of the player's own score. Joining also goes through `AddScore(Player, 0)`, so late joiners see the current total. Reset `Total` to 0 at the top of `OnBegin` as well. To show both, create a second label.
 
 #### Signal when a goal score is reached
 ```verse

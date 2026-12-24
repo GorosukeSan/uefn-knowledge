@@ -33,17 +33,9 @@ delivery_guide_device := class(creative_device):
     @editable
     DestinationArea:volume_device = volume_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
-            DestinationArea.AgentEntersEvent.Subscribe(OnArrived)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
+        DestinationArea.AgentEntersEvent.Subscribe(OnArrived)
 
     OnAccepted(Agent:agent):void =
         DestinationBeacon.AddToShowList(Agent)

@@ -41,14 +41,9 @@ coin_shop_device := class(creative_device):
     var Coins:[agent]int = map{}
 
     OnBegin<override>()<suspends>:void =
-        EarnSubscription := EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
-        BuySubscription := BuyButton.InteractedWithEvent.Subscribe(OnBuy)
-        LeaveSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
-        defer:
-            EarnSubscription.Cancel()
-            BuySubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
+        BuyButton.InteractedWithEvent.Subscribe(OnBuy)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     OnEarn(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):
@@ -121,15 +116,13 @@ Someone who never earned has no row, so `Coins[Agent]` fails. Deciding the defau
 ```
 The `trigger_device` event passes `?agent`, which is empty when no player caused it, so `?` gates the rest. The inner `if` exists only because the map write can fail. Merging the two would behave the same, but keeping "who is it" apart from "change the balance" reads better. The button's `InteractedWithEvent` passes an `agent`, so `OnBuy` has no such step.
 
-#### Sleep(Inf) is what delays the unsubscribe
+#### OnBegin only subscribes
 ```verse
-        defer:
-            EarnSubscription.Cancel()
-            BuySubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
+        BuyButton.InteractedWithEvent.Subscribe(OnBuy)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 ```
-`defer` runs when its block is exited ([defer](../../verse-language/defer.md)). Without `Sleep(Inf)`, `OnBegin` would end right after subscribing, cancel all three, and leave a shop that never reacts. Keeping subscribe and cancel lines close together also makes a missing one easy to spot. You can also keep the `cancelable` values in class variables and cancel them in `OnEnd`.
+The subscriptions stay after `OnBegin` runs to its end. The handlers are called each time the button or trigger fires, so no line is needed to keep it waiting. A device does not need to cancel them when the game ends either ([subscription lifetime](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 #### One wallet per person, removed on leave
 The balance is keyed by `agent`, so it survives the body change on respawn. `Forget` removes a leaver's row by rebuilding the map from the players who stay ([failable idioms](../01_VerseLanguage/FailableIdioms.md)).
@@ -175,16 +168,12 @@ shop_listener := class:
     OnPressed(Buyer:agent):void =
         Owner.Sell(Buyer, Item)
 
-# Add before the defer in OnBegin
-ItemSubscriptions := for (Product : Items):
+# Add to OnBegin
+for (Product : Items):
     Product.BuyButton.InteractedWithEvent.Subscribe(shop_listener{Owner := Self, Item := Product}.OnPressed)
-
-# Add inside the defer in OnBegin
-for (Subscription : ItemSubscriptions):
-    Subscription.Cancel()
 ```
 
-The event passes only the buyer, not which product's button it was. So one `shop_listener` holding its product is made per product, and its method is subscribed. Cancel these in the same `defer` as the others. Spawning one task per product that waits with `Await` also works, but a spawned task does not stop when `OnBegin` ends, so it would need its own way to stop ([spawn](../../verse-language/spawn.md)).
+The event passes only the buyer, not which product's button it was. So one `shop_listener` holding its product is made per product, and its method is subscribed.
 
 #### Once per player
 Remember buyers in `var Bought:[agent]logic` and list "not bought yet, can pay, recorded" in one condition.

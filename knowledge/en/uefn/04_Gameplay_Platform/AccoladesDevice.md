@@ -41,12 +41,8 @@ elimination_accolade_device := class(creative_device):
     var Counts:[agent]int = map{}
 
     OnBegin<override>()<suspends>:void =
-        EliminationSubscription := Manager.EliminationEvent.Subscribe(OnEliminated)
-        LeaveSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-        defer:
-            EliminationSubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        Manager.EliminationEvent.Subscribe(OnEliminated)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     OnEliminated(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

@@ -35,17 +35,9 @@ garage_device := class(creative_device):
     # 次に出る車に乗せる人
     var NextDriver:?agent = false
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            CallButton.InteractedWithEvent.Subscribe(OnCallPressed)
-            Garage.SpawnedEvent.Subscribe(OnCarSpawned)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        CallButton.InteractedWithEvent.Subscribe(OnCallPressed)
+        Garage.SpawnedEvent.Subscribe(OnCarSpawned)
 
     OnCallPressed(Agent:agent):void =
         # 前の人の車が出るまでは、次の人を受け付けない

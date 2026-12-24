@@ -1,12 +1,15 @@
 # Subscribe の cancelable 管理（二重サブスクライブの防止）
 
-> 要約: ラウンドを重ねるとイベントの処理が二重・三重に呼ばれる、という人向けに、Subscribeの戻り値を必ず解除する仕組みを紹介します。
+> 要約: ラウンドを重ねるとイベントの処理が二重・三重に呼ばれる、という人向けに、解除が要る場面と、Subscribeの戻り値をまとめて解除する仕組みを紹介します。
 > 対象: UEFN v43.00
 
-## 戻り値を捨てると残ります
-`listenable.Subscribe`は`cancelable`を返します。これを捨てると、componentのシミュレーションが終わってもサブスクライブが残る場合があります。
+## 解除が要る場面
+`listenable.Subscribe`は`cancelable`を返します。解除が要るかどうかは、どこでサブスクライブするかで変わります。
 
-ラウンドが再開するたびにサブスクライブし直す作りだと、`OnRoundStarted`や入場イベントの処理が重複して呼ばれていきます。そのため、サブスクライブしたら必ず解除する仕組みを、型（interface）や`cancelable_set`で作っておきましょう。
+- **`creative_device`**: ゲームが終わるときの後始末はFortnite側がしてくれます。終了のための解除は書かなくて大丈夫です。`OnBegin`でサブスクライブするだけにして、戻り値も持たなくて構いません。
+- **`component`**: 自分で片付けます。戻り値を捨てると、シミュレーションが終わってもサブスクライブが残る場合があるので、`OnEndSimulation`で解除します。
+
+どちらの場合も、ラウンドごとやプレイヤーごとのように、ゲームの途中でやめるサブスクライブは自分で解除します。ラウンドが再開するたびにサブスクライブし直す作りだと、`OnRoundStarted`や入場イベントの処理が重複して呼ばれていきます。こうした解除を忘れない仕組みを、型（interface）や`cancelable_set`で作っておきましょう。
 
 ## 管理の仕方
 
@@ -52,7 +55,7 @@ player_watch_component<public> := class<final_super>(component):
 
 参加と退出の2つのサブスクライブを`cancelable_set`にまとめて、OnEndSimulationでまとめて解除しています。解除する所が1つなので、解除の書き忘れが起きにくくなります。
 
-`Device.SomeEvent.Subscribe(Handler)`のように戻り値を捨てる書き方は避けましょう。プレイヤーごとのサブスクライブは、`[agent]cancelable`のようにmapで持って、退出したときにCancelしてあげてください。
+componentの中や、途中で解除するサブスクライブでは、`Device.SomeEvent.Subscribe(Handler)`のように戻り値を捨てる書き方は避けましょう。プレイヤーごとのサブスクライブは、`[agent]cancelable`のようにmapで持って、退出したときにCancelしてあげてください。
 
 ### 2. 解除の忘れを型で防ぐ
 `cancelable_owner`というinterface（`AddCancelables` / `ClearCancelables`）を用意します。ラウンド終了と`OnEndSimulation`で`ClearCancelables`します。
@@ -83,18 +86,11 @@ button_panel_device<public> := class(creative_device):
     @editable
     Buttons<public>:[]button_device = array{}
 
-    var Subscriptions<private>:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        # for は式の配列を返すので、cancelable の配列をそのまま受け取れる
-        set Subscriptions = for (Index -> Button : Buttons):
+        # ボタンごとに番号を持たせてサブスクライブする
+        for (Index -> Button : Buttons):
             Button.InteractedWithEvent.Subscribe(
                 subscription_wrapper(int){ExtraData := Index, OutputFunc := OnButtonPressed}.InputFunc)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     # どのボタンから来たかを Index で受け取る
     OnButtonPressed(Agent:agent, Index:int):void =

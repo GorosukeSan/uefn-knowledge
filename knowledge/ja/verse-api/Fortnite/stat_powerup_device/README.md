@@ -25,15 +25,8 @@ treasure_chest_device := class(creative_device):
     @editable
     Treasure:stat_powerup_device = stat_powerup_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{ChestButton.InteractedWithEvent.Subscribe(OnOpened)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ChestButton.InteractedWithEvent.Subscribe(OnOpened)
 
     OnOpened(Agent:agent):void =
         # 5・10・15 のどれか

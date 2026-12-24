@@ -27,17 +27,9 @@ infiltration_device := class(creative_device):
     @editable
     AlarmTrigger:trigger_device = trigger_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Locker.InteractedWithEvent.Subscribe(OnLockerUsed)
-            GuardUniform.BreakDisguiseEvent.Subscribe(OnDisguiseBroken)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Locker.InteractedWithEvent.Subscribe(OnLockerUsed)
+        GuardUniform.BreakDisguiseEvent.Subscribe(OnDisguiseBroken)
 
     OnLockerUsed(Agent:agent):void =
         if (Player := player[Agent]):

@@ -25,16 +25,9 @@ escalating_reboot_device := class(creative_device):
     @editable
     ExtraSecondsPerReboot:float = 30.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         set Van.RechargeTimerLength = BaseSeconds
-        set Subscriptions = array{Van.RebootEvent.Subscribe(OnRebooted)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Van.RebootEvent.Subscribe(OnRebooted)
 
     # Agent は復帰を始めた人
     OnRebooted(Agent:agent):void =

@@ -25,17 +25,9 @@ shooting_range_device := class(creative_device):
     @editable
     WeaponRemover:item_remover_device = item_remover_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            RangeArea.AgentEntersEvent.Subscribe(OnEntered)
-            RangeArea.AgentExitsEvent.Subscribe(OnExited)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        RangeArea.AgentEntersEvent.Subscribe(OnEntered)
+        RangeArea.AgentExitsEvent.Subscribe(OnExited)
 
     OnEntered(Agent:agent):void =
         WeaponGranter.GrantItem(Agent)

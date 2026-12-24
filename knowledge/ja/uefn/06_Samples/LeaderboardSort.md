@@ -27,20 +27,13 @@ leaderboard_device := class(creative_device):
     RankLimit:int = 3
 
     var Scores:[player]int = map{}
-    var Subscriptions:[]cancelable = array{}
 
     LineText<localizes>(Rank:int, Who:agent, Score:int):message = "{Rank}位 {Who} {Score}点"
     LineBreak<localizes>:message = "\n"
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            ScoreButton.InteractedWithEvent.Subscribe(OnScored)
-            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        ScoreButton.InteractedWithEvent.Subscribe(OnScored)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     OnScored(Agent:agent):void =
         if (Player := player[Agent]):

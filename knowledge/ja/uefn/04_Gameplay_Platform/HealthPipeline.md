@@ -224,8 +224,7 @@ DealTrapDamage(Target:fort_character, Owner:agent, Source:trap_damage_source):vo
     Target.Damage(damage_args{Instigator := option{Owner.GetInstigator()}, Source := option{Source}, Amount := 20.0})
 
 trap_damage_watcher := class:
-    # 呼び出し側は戻り値の cancelable を保持し、不要になったら Cancel する
-    Watch(Target:fort_character):cancelable =
+    Watch(Target:fort_character):void =
         Target.DamagedEvent().Subscribe(OnDamaged)
 
     OnDamaged(Result:damage_result):void =
@@ -235,18 +234,12 @@ trap_damage_watcher := class:
 # 置き場所: レベルに 1 つ置くデバイス。開始時にいる各プレイヤーをサブスクライブしてから、罠のダメージを与える
 trap_demo_device := class(creative_device):
 
-    var Subscriptions : []cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         Source := trap_damage_source{}
         Watcher := trap_damage_watcher{}
         for (Player : GetPlayspace().GetPlayers(), Character := Player.GetFortCharacter[]):
-            set Subscriptions += array{Watcher.Watch(Character)}
+            Watcher.Watch(Character)
             DealTrapDamage(Character, Player, Source)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
 ```
 
 `fort_character`などの`damageable`は、`Damage(damage_args)`を受けます。`Damage(Amount)`だけだと、与えた人の情報が残りません。呼び出し側は、`DamagedEvent`をサブスクライブしてから`DealTrapDamage`を呼びます。

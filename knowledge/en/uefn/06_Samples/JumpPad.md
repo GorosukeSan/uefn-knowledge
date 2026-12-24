@@ -46,20 +46,13 @@ jump_pad_device := class(creative_device):
     @editable
     Pads:[]jump_pad_setting = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # No wait between launches, and no speed effect
         set Modulator.ResetDelay = 0.0
         set Modulator.Speed = false
         for (Setting : Pads):
             Listener := jump_pad_listener{Owner := Self, Setting := Setting}
-            set Subscriptions += array{Setting.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Setting.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
 
     Launch(Agent:agent, Setting:jump_pad_setting):void =
         Push := movement_modulator_impulse:

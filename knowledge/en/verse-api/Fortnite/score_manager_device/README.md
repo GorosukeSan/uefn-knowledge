@@ -44,16 +44,9 @@ target_range_device := class(creative_device):
     @editable
     Targets:[]score_target = array{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = for (Target : Targets):
+        for (Target : Targets):
             Target.Setup()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 ```
 
 The device holds only one "next award", shared by everyone. That is why `GivePoints` sets it and calls `Activate` right after. With a wait such as `Sleep` in between, another player's points could overwrite it.

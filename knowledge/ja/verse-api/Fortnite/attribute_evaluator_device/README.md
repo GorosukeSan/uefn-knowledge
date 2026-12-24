@@ -32,18 +32,10 @@ veteran_door_device := class(creative_device):
 
     DeniedText<localizes>:message = "まだ条件を満たしていません"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            DoorButton.InteractedWithEvent.Subscribe(OnPressed)
-            Evaluator.PassEvent.Subscribe(OnPassed)
-            Evaluator.FailEvent.Subscribe(OnFailed)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        DoorButton.InteractedWithEvent.Subscribe(OnPressed)
+        Evaluator.PassEvent.Subscribe(OnPassed)
+        Evaluator.FailEvent.Subscribe(OnFailed)
 
     OnPressed(Agent:agent):void =
         Evaluator.EvaluateAgent(Agent)

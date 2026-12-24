@@ -38,17 +38,9 @@ experience_device := class(creative_device):
     @editable
     GainPerElimination:int = 30
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            EliminationManager.EliminationEvent.Subscribe(OnEliminated)
-            Experience.LevelChangedEvent.Subscribe(OnLevelChanged)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        EliminationManager.EliminationEvent.Subscribe(OnEliminated)
+        Experience.LevelChangedEvent.Subscribe(OnLevelChanged)
 
     OnEliminated(MaybeEliminator:?agent):void =
         if (Eliminator := MaybeEliminator?):

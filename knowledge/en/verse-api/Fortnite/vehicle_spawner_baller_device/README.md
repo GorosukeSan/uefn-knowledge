@@ -22,17 +22,9 @@ baller_station_device := class(creative_device):
     @editable
     StationTrigger:trigger_device = trigger_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            StationTrigger.TriggeredEvent.Subscribe(OnStationReached)
-            Baller.OutOfEnergyEvent.Subscribe(OnOutOfEnergy)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        StationTrigger.TriggeredEvent.Subscribe(OnStationReached)
+        Baller.OutOfEnergyEvent.Subscribe(OnOutOfEnergy)
 
     OnStationReached(MaybeAgent:?agent):void =
         Baller.RefillEnergy()

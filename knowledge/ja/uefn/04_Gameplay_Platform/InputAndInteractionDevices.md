@@ -36,14 +36,9 @@ section_input_device := class(creative_device):
     Input:input_trigger_device = input_trigger_device{}
 
     OnBegin<override>()<suspends>:void =
-        EnterSubscription := EnterTrigger.TriggeredEvent.Subscribe(OnEnter)
-        ExitSubscription := ExitTrigger.TriggeredEvent.Subscribe(OnExit)
-        KeySubscription := Input.PressedEvent.Subscribe(OnKeyPressed)
-        defer:
-            EnterSubscription.Cancel()
-            ExitSubscription.Cancel()
-            KeySubscription.Cancel()
-        Sleep(Inf)
+        EnterTrigger.TriggeredEvent.Subscribe(OnEnter)
+        ExitTrigger.TriggeredEvent.Subscribe(OnExit)
+        Input.PressedEvent.Subscribe(OnKeyPressed)
 
     OnEnter(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

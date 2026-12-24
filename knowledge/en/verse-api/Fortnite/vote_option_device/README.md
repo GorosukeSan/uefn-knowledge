@@ -27,18 +27,10 @@ vote_booth_device := class(creative_device):
 
     CountText<localizes>(Count:int):message = "{Count} votes"
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            VoteButton.InteractedWithEvent.Subscribe(OnPressed)
-            Option.CastVoteEvent.Subscribe(OnVoted)
+        VoteButton.InteractedWithEvent.Subscribe(OnPressed)
+        Option.CastVoteEvent.Subscribe(OnVoted)
         ShowCount()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnPressed(Agent:agent):void =
         Accepted := logic{Option.CastVote[Agent]}

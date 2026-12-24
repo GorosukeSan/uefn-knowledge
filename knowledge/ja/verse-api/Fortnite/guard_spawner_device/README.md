@@ -31,10 +31,8 @@ guard_alarm_device := class(creative_device):
     @editable
     RewardGranter:item_granter_device = item_granter_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Spawner.EliminatedEvent.Subscribe(OnGuardEliminated)}
+        Spawner.EliminatedEvent.Subscribe(OnGuardEliminated)
 
         # 設定は、これから出すガードにだけ効く
         set Spawner.MaxHealth = 200.0
@@ -46,11 +44,6 @@ guard_alarm_device := class(creative_device):
                 MaybeGuard := Spawner.SpawnAt(GuardPost.GetGlobalTransform().Translation)
                 if (MaybeGuard?):
                     Spawner.ForceAttackTarget(Intruder, ?ForgetTime := 20.0)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnGuardEliminated(Result:device_ai_interaction_result):void =
         # 人以外に倒されたときは Source が空

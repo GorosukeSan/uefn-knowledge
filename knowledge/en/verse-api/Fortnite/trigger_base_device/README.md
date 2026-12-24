@@ -28,17 +28,10 @@ limited_trap_device := class(creative_device):
     @editable
     RefillButton:button_device = button_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         TrapTrigger.SetMaxTriggerCount(5)
         TrapTrigger.SetResetDelay(2.0)
-        set Subscriptions = array{RefillButton.InteractedWithEvent.Subscribe(OnRefill)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        RefillButton.InteractedWithEvent.Subscribe(OnRefill)
 
     OnRefill(Agent:agent):void =
         # Start counting from zero again

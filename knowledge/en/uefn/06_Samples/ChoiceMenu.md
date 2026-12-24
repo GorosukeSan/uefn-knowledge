@@ -44,25 +44,14 @@ choice_menu_device := class(creative_device):
 
     ChosenSignal:event(tuple(player, int)) = event(tuple(player, int)){}
 
-    # Closes every open menu when the device ends
-    CloseEvent:event() = event(){}
-
     var Opened:[player]logic = map{}
-    var Subscriptions:[]cancelable = array{}
 
     # Signals who picked which index (starting at 0)
     ChosenEvent<public>():listenable(tuple(player, int)) =
         ChosenSignal
 
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            OpenButton.InteractedWithEvent.Subscribe(OnInteracted)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
-        CloseEvent.Signal()
+        OpenButton.InteractedWithEvent.Subscribe(OnInteracted)
 
     OnInteracted(Agent:agent):void =
         if (Player := player[Agent], not Opened[Player]?, set Opened[Player] = true):
@@ -75,7 +64,7 @@ choice_menu_device := class(creative_device):
         if (Index := Answer?):
             ChosenSignal.Signal(Player, Index)
 
-    # Returns the picked index, or false if the player left or the device ended first
+    # Returns the picked index, or false if the player left first
     Ask(Player:player)<suspends>:?int =
         var Result:?int = false
         if (PlayerUI := GetPlayerUI[Player], Choices.Length > 0):
@@ -95,7 +84,7 @@ choice_menu_device := class(creative_device):
             set Result = AwaitPick(Player, PlayerUI, Buttons, Picked)
         Result
 
-    # Waits until a button is picked, the player leaves, or the device ends
+    # Waits until a button is picked or the player leaves
     AwaitPick(Player:player, PlayerUI:player_ui, Buttons:[]button_loud, Picked:event(int))<suspends>:?int =
         var Result:?int = false
         race:
@@ -106,7 +95,6 @@ choice_menu_device := class(creative_device):
                 Index := Picked.Await()
                 set Result = option{Index}
             WaitUntilLeft(Player)
-            CloseEvent.Await()
         Result
 
     # Clear the "open" mark
@@ -192,7 +180,7 @@ A `for` returns an array of the body values, so the list of choices becomes the 
 ```
 "Nothing chosen" is possible, but a function that waits cannot be `<decides>` (V3656). So it is expressed as an option instead of a failure, and the caller receives it with `if (Index := Answer?):` ([decides](../../verse-language/decides.md)).
 
-Only the branch where a button was picked writes `Result`. If either of the other two finishes first, `false` is returned.
+Only the branch where a button was picked writes `Result`. If the player leaves first, `false` is returned.
 
 #### Put the cleanup in a defer right after adding
 ```verse
@@ -216,8 +204,8 @@ Focus is applied after the next update rather than right after adding. `Choices.
 
 A `Signal` is not stored, so one that fires before `Picked.Await()` is reached is not received. Do not add any more waiting before the `Await` ([events and tasks](../01_VerseLanguage/EventAndTaskSemantics.md)).
 
-#### List the three reasons to close
-The `race` in `AwaitPick` holds the button wait, the player leaving, and `CloseEvent`. When one finishes the rest are cancelled ([race](../../verse-language/race.md)). A spawned `Run` does not stop when subscriptions are cancelled, so without `CloseEvent.Signal()` in `OnEnd` the menu would stay open.
+#### List the two reasons to close
+The `race` in `AwaitPick` holds the button wait and the player leaving. When one finishes the other is cancelled ([race](../../verse-language/race.md)). Waiting only for the button would leave a task behind when a player leaves without choosing.
 
 The `race` is not written directly in `Ask` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
 
@@ -262,7 +250,6 @@ Who picked which number goes out as a tuple, and outside code cannot `Signal` it
                 Index := Picked.Await()
                 set Result = option{Index}
             WaitUntilLeft(Player)
-            CloseEvent.Await()
             Sleep(15.0)
 ```
 Useful where one player should not hold everyone up, such as a vote.

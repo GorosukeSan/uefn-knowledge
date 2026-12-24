@@ -24,17 +24,9 @@ patrol_control_device := class(creative_device):
     @editable
     PatrolPath:ai_patrol_path_device = ai_patrol_path_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array:
-            Spawner.SpawnedEvent.Subscribe(OnGuardSpawned)
-            PatrolPath.NextNodeUnreachableEvent.Subscribe(OnBlocked)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Spawner.SpawnedEvent.Subscribe(OnGuardSpawned)
+        PatrolPath.NextNodeUnreachableEvent.Subscribe(OnBlocked)
 
     OnGuardSpawned(Guard:agent):void =
         PatrolPath.Assign(Guard)

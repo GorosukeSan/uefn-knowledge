@@ -100,10 +100,7 @@ team_teleport_device := class(creative_device):
     Button : button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        PressSubscription := Button.InteractedWithEvent.Subscribe(SendToTeamTeleporter)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        Button.InteractedWithEvent.Subscribe(SendToTeamTeleporter)
 
     # ボタンを押した人を、自分のチームのテレポーターへ送る
     SendToTeamTeleporter(Agent:agent):void =

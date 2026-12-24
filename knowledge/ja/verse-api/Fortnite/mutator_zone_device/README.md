@@ -27,15 +27,8 @@ dance_stage_device := class(creative_device):
     @editable
     HoldSeconds:float = 3.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        set Subscriptions = array{Stage.AgentBeginsEmotingEvent.Subscribe(OnEmoteStarted)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        Stage.AgentBeginsEmotingEvent.Subscribe(OnEmoteStarted)
 
     OnEmoteStarted(Agent:agent):void =
         spawn{RewardDance(Agent)}

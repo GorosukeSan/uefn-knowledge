@@ -26,10 +26,7 @@ shotgun_stand_device<public> := class(creative_device):
     GiveButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        Subscription := GiveButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            Subscription.Cancel()
-        Sleep(Inf)
+        GiveButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Agent:agent):void =
         if (Player := player[Agent]):

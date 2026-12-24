@@ -9,7 +9,7 @@
 entityに機能を足していく作り方（Scene Graph）なら、こちらではなく`component`を継承します。ボタンやタイマーなど、既存のデバイスをまとめる司令塔には`creative_device`が向いています。
 
 ## 使い方
-書き始めるのは`OnBegin`です。ゲームが始まると呼ばれる関数で、`<suspends>`なので、中で`Sleep`や`Await`を使って待てます。イベントのサブスクライブもここで行います。片付けは`OnEnd`に書きます。
+書き始めるのは`OnBegin`です。ゲームが始まると呼ばれる関数で、`<suspends>`なので、中で`Sleep`や`Await`を使って待てます。イベントのサブスクライブもここで行います。`OnEnd`は、ゲームが終わるときに独自の処理をしたい場合だけ書きます。サブスクライブの解除のためには要りません。
 
 次の例は、開始から10秒たつと門のバリアを消し、ボタンが押されたら閉め直すデバイスです。
 
@@ -29,24 +29,17 @@ gate_timer_device := class(creative_device):
     @editable
     OpenDelaySeconds:float = 10.0
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # 待つ前にサブスクライブして、待っている間もボタンを受け付ける
-        set Subscriptions = array{CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)}
+        CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)
         Sleep(OpenDelaySeconds)
         Gate.Disable()
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     OnClosePressed(Agent:agent):void =
         Gate.Enable()
 ```
 
-サブスクライブを`Sleep`より先に書いているので、門が開くのを待っている10秒の間に押された分も届きます。順番を逆にすると、その分は届きません。ただし、この例は門を閉めるだけなので、待っている間に押しても、10秒たてば門は開きます。`OnEnd`でサブスクライブを解除しているのは、`OnBegin`がもう一度走ったときに、前のサブスクライブが残って二重に反応しないようにするためです（[サブスクライブの寿命](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
+サブスクライブを`Sleep`より先に書いているので、門が開くのを待っている10秒の間に押された分も届きます。順番を逆にすると、その分は届きません。ただし、この例は門を閉めるだけなので、待っている間に押しても、10秒たてば門は開きます。終了時の後始末はFortnite側がするので、サブスクライブの解除は書いていません（[サブスクライブの寿命](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 参加者を扱う
 `OnBegin`は「誰か」を渡してくれません。参加者は`GetPlayspace().GetPlayers()`で取ります（`using { /Fortnite.com/Playspaces }`が要ります）。ここに入るのは、その時点で島にいる人だけです。途中参加の人にも同じ処理をしたい場合は、`GetPlayspace().PlayerAddedEvent()`もサブスクライブします（[参加とラウンド](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
@@ -63,7 +56,7 @@ gate_timer_device := class(creative_device):
 
 ## 動きと注意点
 - `@editable`の相手をつなぎ忘れても、ビルドは通ります。何も反応しないときは、まず詳細パネルの設定を見てください。
-- `OnEnd`の中で`spawn`した処理は、実行されないことがあります。終わりの処理は、待たずに済む形で`OnEnd`に直接書きます。
+- `OnEnd`の中で`spawn`した処理は、実行されないことがあります。ゲームが終わるときに独自の処理をしたい場合は、待たずに済む形で`OnEnd`に直接書きます。
 - 空の配列を渡すと、`ContainsAllTags[]`は成功し、`ContainsAnyTag[]`は失敗します。調べる型を実行中に集める場合は、1つも無いときの扱いを先に決めておきましょう。
 - Scene Graph側のentityを触りたい場合は、`GetSimulationEntity[]`で一番上のentityを取って、そこからたどります。v44.00では`OnBegin`の中から取れました。
 
@@ -150,7 +143,7 @@ creative_device<native><public> := class<concrete>(creative_object_interface):
 | 関数 | 説明 |
 | --- | --- |
 | `OnBegin` | ゲームが始まると呼ばれる。上書きして開始時の処理を書く。中で待てる。 |
-| `OnEnd` | ゲームが終わると呼ばれる。上書きして片付けを書く。 |
+| `OnEnd` | ゲームが終わると呼ばれる。終了時に独自の処理をしたいときに上書きする。 |
 | `GetTransform` | 位置・回転・スケールを返す（単位はcm、`Temporary/SpatialMath`の型）。 |
 | `TeleportTo` | 指定した位置と回転へすぐに移す。移せなければ失敗する。 |
 | [MoveTo](MoveTo.md) | 指定した秒数をかけて移動する。着くまで待つ。 |

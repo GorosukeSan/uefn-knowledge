@@ -27,19 +27,11 @@ slide_course_device := class(creative_device):
     @editable
     Grind:grind_powerup_device = grind_powerup_device{}
 
-    var Subscriptions:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
         # ゴールに着かなかった人も、60秒で元に戻す
         Grind.SetDuration(60.0)
-        set Subscriptions = array:
-            StartTrigger.TriggeredEvent.Subscribe(OnStarted)
-            GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+        StartTrigger.TriggeredEvent.Subscribe(OnStarted)
+        GoalTrigger.TriggeredEvent.Subscribe(OnGoalReached)
 
     OnStarted(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):

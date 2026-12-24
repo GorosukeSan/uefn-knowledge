@@ -50,14 +50,9 @@ upgrade_station_device := class(creative_device):
     var Progress:[agent]upgrade_progress = map{}
 
     OnBegin<override>()<suspends>:void =
-        EarnSubscription := EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
-        UpgradeSubscription := UpgradeButton.InteractedWithEvent.Subscribe(OnUpgrade)
-        LeaveSubscription := GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
-        defer:
-            EarnSubscription.Cancel()
-            UpgradeSubscription.Cancel()
-            LeaveSubscription.Cancel()
-        Sleep(Inf)
+        EarnTrigger.TriggeredEvent.Subscribe(OnEarn)
+        UpgradeButton.InteractedWithEvent.Subscribe(OnUpgrade)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     GetProgress(Agent:agent)<transacts>:upgrade_progress =
         Progress[Agent] or upgrade_progress{}

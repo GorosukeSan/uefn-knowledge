@@ -42,10 +42,7 @@ relay_device := class(creative_device):
     Counter:player_counter_device = player_counter_device{}
 
     OnBegin<override>()<suspends>:void =
-        PressSubscription := StartButton.InteractedWithEvent.Subscribe(OnPressed)
-        defer:
-            PressSubscription.Cancel()
-        Sleep(Inf)
+        StartButton.InteractedWithEvent.Subscribe(OnPressed)
 
     OnPressed(Presser:agent):void =
         Relay.Trigger(Presser)

@@ -34,18 +34,12 @@ checkpoint_respawn_device := class(creative_device):
 
     # 人ごとの、いちばん先まで進んだ区間の番号
     var Progress:[player]int = map{}
-    var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
         for (Index -> Stage : Stages):
             Listener := stage_listener{Owner := Self, Index := Index}
-            set Subscriptions += array{Stage.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)}
-        set Subscriptions += array{GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)}
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
+            Stage.Trigger.TriggeredEvent.Subscribe(Listener.OnTriggered)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 
     Reach(Player:player, Index:int):void =
         Best := Progress[Player] or -1
@@ -77,8 +71,6 @@ stage_listener := class:
     Index:int
 ```
 `TriggeredEvent`がハンドラに渡すのは`?agent`だけで、どのトリガーから来たかは分かりません。そこで区間の数だけ小さなobjectを作り、番号を持たせてそのメソッドをサブスクライブしています。区間ごとのハンドラを手で書き並べる必要がなく、`Stages`の要素を増やすだけでコースを延ばせます。
-
-戻り値の`cancelable`は配列に持っておき、`OnEnd`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 「未登録」は-1にそろえる
 `Best := Progress[Player] or -1`は、mapに無いときの値を-1にしています。最初の区間の番号は0なので、初めて触れた人も「今より先」の1本の比較で通ります。「まだ無い場合」の分岐を別に書かずに済むわけです（[or](../../verse-language/or.md)）。

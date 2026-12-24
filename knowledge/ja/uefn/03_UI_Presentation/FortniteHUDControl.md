@@ -46,12 +46,8 @@ hud_demo_device<public> := class(creative_device):
 
     OnBegin<override>()<suspends>:void =
         set Hider = option{hud_hider{Playspace := GetPlayspace(), Elements := array{creative_hud_identifier_minimap{}, creative_hud_identifier_health{}}}}
-        HideSubscription := HideButton.InteractedWithEvent.Subscribe(OnHide)
-        ResetSubscription := ResetButton.InteractedWithEvent.Subscribe(OnReset)
-        defer:
-            HideSubscription.Cancel()
-            ResetSubscription.Cancel()
-        Sleep(Inf)
+        HideButton.InteractedWithEvent.Subscribe(OnHide)
+        ResetButton.InteractedWithEvent.Subscribe(OnReset)
 
     OnHide(Agent:agent):void =
         if (Player := player[Agent], H := Hider?):
@@ -117,10 +113,7 @@ hud_move_device<public> := class(creative_device):
     Zone:mutator_zone_device = mutator_zone_device{}
 
     OnBegin<override>()<suspends>:void =
-        EnterSubscription := Zone.AgentEntersEvent.Subscribe(OnEntered)
-        defer:
-            EnterSubscription.Cancel()
-        Sleep(Inf)
+        Zone.AgentEntersEvent.Subscribe(OnEntered)
 
     OnEntered(Agent:agent):void =
         if (Player := player[Agent]):

@@ -1,10 +1,13 @@
 # Managing the cancelable from Subscribe (preventing double subscriptions)
 
-> Summary: If you discard the `cancelable` returned by `listenable.Subscribe`, the subscription is never released and the handler fires two or three times across rounds. Enforce "every subscription registers its cancellation" with a type (an interface) or a `cancelable_set`.
+> Summary: When a subscription is not cancelled, its handler can fire two or three times across rounds. This page shows when you need to cancel, and how to manage the `cancelable` returned by `listenable.Subscribe` with a type (an interface) or a `cancelable_set`.
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- `Subscribe` returns a `cancelable`. If you discard it, the subscription can outlive the component's simulation. If you subscribe again every time a round restarts, handlers for `OnRoundStarted` or area-entry events are called in duplicate.
+- `Subscribe` returns a `cancelable`. Whether you need to cancel depends on where you subscribe.
+  - **`creative_device`**: Fortnite takes care of the cleanup when the game ends. You do not need to cancel for that. Just subscribe in `OnBegin`; you do not have to keep the return value.
+  - **`component`**: you clean up yourself. If you discard the return value, the subscription can outlive the component's simulation, so cancel it in `OnEndSimulation`.
+- In both cases, cancel subscriptions that stop partway through the game, such as per-round or per-player ones. If you subscribe again every time a round restarts, handlers for `OnRoundStarted` or area-entry events are called in duplicate.
 - If round-scoped state is kept, it survives even when the device is reset at the round switch (for example, it stays `InProgress` and never plays).
 - A `Subscribe` callback cannot receive extra arguments, so you cannot tell which device it came from.
 
@@ -72,18 +75,11 @@ button_panel_device<public> := class(creative_device):
     @editable
     Buttons<public>:[]button_device = array{}
 
-    var Subscriptions<private>:[]cancelable = array{}
-
     OnBegin<override>()<suspends>:void =
-        # for is an expression that returns an array, so the cancelables can be taken as an array directly
-        set Subscriptions = for (Index -> Button : Buttons):
+        # Subscribe to each button with its number attached
+        for (Index -> Button : Buttons):
             Button.InteractedWithEvent.Subscribe(
                 subscription_wrapper(int){ExtraData := Index, OutputFunc := OnButtonPressed}.InputFunc)
-
-    OnEnd<override>():void =
-        for (Subscription : Subscriptions):
-            Subscription.Cancel()
-        set Subscriptions = array{}
 
     # Receives which button it came from as Index
     OnButtonPressed(Agent:agent, Index:int):void =
@@ -106,7 +102,7 @@ Required when one handler receives events from several devices of the same kind.
 - A fix that discards everything at once can have side effects. If the bulk discard is called right after registering, it also removes your own subscription. The way to remove old references is "at the end of your own simulation remove only your own registrations, and the new one overwrites at its start".
 
 ## Anti-patterns
-- Discarding the return value of `Device.SomeEvent.Subscribe(Handler)`.
+- Discarding the return value of `Device.SomeEvent.Subscribe(Handler)` in a component, or for a subscription you cancel partway through the game.
 - Leaving per-player subscriptions in place without storing them in a map (hold them as `[agent]cancelable` and Cancel on leave).
 
 ## Related
