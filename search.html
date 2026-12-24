@@ -502,7 +502,7 @@ function applyLang(){
   $("#menu").setAttribute("aria-label", t.menu); $("#closeMenu").setAttribute("aria-label", t.close);
   $("#drawer").setAttribute("aria-label", t.chapters); $("#skip").textContent = t.skip;
   $("#brand").href = homeUrl();
-  $("#footer").innerHTML = `<a href="https://learn.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Juku</a><a href="https://library.gorosuke.net/${lang}/">Verse Library</a><a href="${REPO}">GitHub</a>
+  $("#footer").innerHTML = `<a href="https://learn.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Juku</a><a href="https://library.gorosuke.net/${lang}/">Verse Library</a><a href="https://report.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Report</a><a href="${REPO}">GitHub</a>
     <a href="${REPO}/blob/main/${lang === "ja" ? "CONVENTIONS.ja.md" : "CONVENTIONS.md"}">${t.conv}</a><p>${t.unofficial}</p>`;
 }
 function setLang(l){ lang = l; try { localStorage.setItem("ks.lang", l); } catch (e) {} applyLang(); }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.5 (2026-12-24)
+
+- The footer links to Gorosuke Report.
+
 ## v0.9.4 (2026-12-24)
 
 - The site can draw node graphs and Niagara stacks from text (` ```nodes ` and ` ```niagara ` blocks).
