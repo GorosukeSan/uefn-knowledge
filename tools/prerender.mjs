@@ -132,6 +132,7 @@ ${CSP}
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="${unlisted ? "noindex, nofollow, noarchive" : index ? "max-image-preview:large" : "noindex, follow"}">
 ${unlisted ? '<meta name="referrer" content="no-referrer">' : ""}
+${view === "home" ? '<meta name="google-site-verification" content="7R2FEpv5yNzRc0IIbfvH947LdbipNp-SriAedGlkjeM">' : ""}
 ${address ? `<link rel="canonical" href="${abs}">` : ""}
 ${links}
 <meta property="og:type" content="${view === "doc" ? "article" : "website"}">
