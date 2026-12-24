@@ -220,6 +220,75 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{.topbar,.drawer,.toc,.pager,.footer,.code__copy{display:none!important}.shell--docs,.shell--docs main{display:block}}
+/* nodes:begin */
+/* ノードグラフと Niagara のスタック。色はサイトの変数に乗せ、変えたいときは --ng-* を上書きする。 */
+.ng{
+  --g:var(--ng-bg,var(--surface));--n:var(--ng-node,var(--bg));--i:var(--ng-ink,var(--text));--d:var(--ng-dim,var(--muted));--l:var(--ng-line,var(--line));
+  --f:"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,"Noto Sans Mono","DejaVu Sans Mono","BIZ UDGothic","Hiragino Sans","Noto Sans JP","Yu Gothic",monospace;
+  --red:#b3261e;--org:#a34a00;--gold:#806000;--grn:#2c7a32;--teal:#0b7674;--blue:#1a64c4;--vio:#7440c0;--pink:#b42a86;--gray:#5f6b7c;
+  margin:1.6rem 0;max-width:100%;color:var(--i)}
+@media (prefers-color-scheme:dark){.ng{--red:#ff7b72;--org:#ffa45c;--gold:#e8c34a;--grn:#7ed184;--teal:#4fd0c4;--blue:#7ab4ff;--vio:#c09bff;--pink:#ff8fd0;--gray:#a3afc0}}
+.ng figcaption{margin-top:.5rem;color:var(--d);font-size:.85rem;text-align:center}
+.ng-view{overflow-x:auto;border:1px solid var(--l);border-radius:6px;background:var(--g)}
+.ng-view svg{display:block;max-width:none;margin:0 auto}
+.ng text{fill:var(--i);font:12px var(--f);letter-spacing:0;white-space:pre}
+.ng .ng-t,.ng .ng-h{font-size:13px;font-weight:700}
+.ng .ng-l,.ng .ng-s{font-size:11px}
+.ng .ng-h,.ng .ng-s,.ng .ng-m text{fill:#fff}
+.ng .ng-m text{font-size:14px;font-weight:700}
+.ng-m{fill:#fff}
+.ng .ng-e{text-anchor:end}
+.ng-n{fill:var(--n);stroke:var(--d)}
+.ng-pill{stroke:var(--teal);stroke-width:2}
+.ng-pill.r-const{stroke:var(--gold)}
+.ng-b{fill:var(--b)}
+.r-event{--b:#9c2620}.r-function{--b:#1c5a9e}.r-pure{--b:#2c6b3a}.r-variable{--b:#0f7078}.r-branch{--b:#4d5768}.r-const{--b:#75630f}.r-output{--b:#6d4326}.r-node{--b:#584a94}
+.ng-v{fill:var(--g);stroke:var(--l)}
+.ng-c{stroke:var(--d)}
+.ng-k{fill:var(--g)}
+.ng-a{stroke:var(--gold);stroke-width:3}
+.ng-o{fill:var(--d);fill-opacity:.1;stroke:var(--d);stroke-dasharray:5 4}
+.ng-ob{stroke:var(--d);stroke-opacity:.5}
+.ng-g,.ng-w{fill:none;stroke:var(--g);stroke-width:6}
+.ng-w{stroke:var(--c);stroke-width:2}
+.ng-w.t-exec{stroke-width:3.5}
+.ng-p{fill:var(--n);stroke:var(--c);stroke-width:2}
+.ng-p.on{fill:var(--c)}
+.t-exec{--c:var(--i)}.t-any{--c:var(--gray)}.t-bool,.t-delegate{--c:var(--red)}
+.t-float,.t-material{--c:var(--grn)}.t-int,.t-byte,.t-enum{--c:var(--teal)}
+.t-vector,.t-vector2,.t-vector4,.t-color{--c:var(--gold)}.t-transform,.t-map{--c:var(--org)}
+.t-object,.t-struct,.t-texture{--c:var(--blue)}.t-name,.t-class,.t-rotator,.t-quat{--c:var(--vio)}.t-string,.t-text{--c:var(--pink)}
+.nst{font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}
+.nst-sys,.nst-e{border:1px solid var(--d);border-radius:6px;background:var(--g);overflow:hidden}
+.nst-sys{margin-bottom:.75rem}
+.nst-es{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.75rem;align-items:start}
+.nst-h{padding:.45rem .7rem;border-bottom:1px solid var(--d);background:var(--n)}
+.nst-t{font-size:.95rem;font-weight:700}
+.nst-k{color:var(--d);font-size:.92em}
+.nst-g,.nst-x{margin-left:.5rem;padding:0 .4rem;border:1px solid var(--d);border-radius:3px;font-size:.75rem;font-weight:400}
+.nst-x{border-style:dashed}
+.nst-s{border-left:5px solid var(--c)}
+.nst-ss>.nst-i+.nst-i{border-top:1px solid var(--l)}
+.nst-sn{padding:.25rem .6rem;color:var(--c);font-weight:700}
+.s-system{--c:var(--blue)}.s-emitter{--c:var(--org)}.s-particle{--c:var(--grn)}.s-event{--c:var(--vio)}.s-simulation{--c:var(--teal)}.s-render{--c:var(--red)}
+.nst-m{margin:0 .5rem .4rem;padding:.3rem .6rem;border:1px solid var(--l);border-radius:4px;background:var(--n)}
+.nst .off .nst-mn,.nst-e.off .nst-t{color:var(--d);text-decoration:line-through}
+.nst .nst-x{display:inline-block;color:var(--i)}
+.nst-mn{font-weight:700}
+.nst-in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.6rem;border-top:1px dotted var(--l)}
+.nst-n{color:var(--d)}
+.nst-v{font-family:var(--f);font-size:.95em}
+.nst-sub{margin-left:.35rem;padding-left:.6rem;border-left:2px solid var(--l)}
+.nst-link{padding:0 .35rem;border:1px solid var(--vio);border-radius:3px;color:var(--vio)}
+.nst-link::before{content:"→ "}
+.nst-note{display:block;margin:.2rem .6rem;padding-left:.5rem;border-left:3px solid var(--gold)}
+.nst-m .nst-note{margin-inline:0}
+.nst svg{vertical-align:middle}
+.nst-c{outline:1px solid var(--d)}
+.nst-curve{border:1px solid var(--l)}
+.nst-curve polyline{fill:none;stroke:var(--grn);stroke-width:2}
+.nst-curve circle{fill:var(--grn)}
+/* nodes:end */
 </style>
 </head>
 <body>
@@ -764,6 +833,7 @@ function code(lines, info, base, declaration){
   const checked = (info.match(/,checked=(v[\d.]+)/) || [])[1];
   return `<div class="code"><pre><code>${html}</code></pre><button class="code__copy" type="button">${UI[lang].copy}</button>${checked ? `<small class="code__note">${UI[lang].checked} ${checked}</small>` : ""}</div>`;
 }
+const FIGURE = /^\s*`{3,}\s*(nodes|niagara)\s*$/m;
 // "(type-checked, v44.10)" next to a Verse block moves into the block as a small note
 const CHECKED = /\s*[（(](?:型チェック済み|type-checked)[・、,]\s*(v\d+(?:\.\d+)*)(?:[。.;,]\s*[^（()）]*(?:未検証|未確認|unverified|not verified)[^（()）]*)?[)）]/i;
 function noteChecked(lines){
@@ -779,6 +849,476 @@ function noteChecked(lines){
   });
   return out;
 }
+// nodes:begin
+const NODES = (() => {
+/**
+ * 短い文字の書き方 → ノードグラフ（SVG）と Niagara のスタック（HTML）。書き方は README.md。
+ * 依存なしの純粋な関数だけなので、ブラウザでも Node でも同じ物が出る。
+ * CSP で style 属性が使えないサイトがあるため、位置は SVG の属性、色はクラスで付ける。
+ */
+
+/** line は、柵の中での行番号（1 から）。 */
+class FigureError extends Error {
+  constructor(line, message, text = "") { super(message); this.name = "FigureError"; this.line = line; this.text = text; }
+}
+
+const isFigure = name => name === "nodes" || name === "niagara";
+
+function figure(name, code) {
+  const lines = code.replace(/\r\n?/g, "\n").split("\n");
+  const fail = (at, message) => { throw Object.assign(new FigureError(at + 1, message, (lines[at] || "").trim()), {code}); };
+  const ja = (code.match(/^\s*lang\s+(ja|en)\s*$/m) || [, /[\u3040-\u30ff\u4e00-\u9fff]/.test(code) ? "ja" : "en"])[1] === "ja";
+  // タブは幅が決まらず、字下げの深さを読み違える
+  lines.forEach((l, i) => { if (/^\s*\t/.test(l)) fail(i, "字下げは空白で書く（タブは使えない）"); });
+  const html = name === "nodes" ? graph(lines, fail, ja) : stack(lines, fail, ja);
+  return `<figure class="ng" lang="${ja ? "ja" : "en"}" translate="no">${html}</figure>`;
+}
+
+/** 間違いの知らせ。source（柵を含む文章の全体）があれば、その中での行番号にする。 */
+function explain(error, source = "") {
+  const at = source.replace(/\r\n?/g, "\n").indexOf(error.code + "\n```"), line = at < 0 ? 0 : source.replace(/\r\n?/g, "\n").slice(0, at).split("\n").length - 1;
+  return `${at < 0 ? "図の " : ""}${line + error.line} 行目: ${error.message}${error.text ? `（${error.text}）` : ""}`;
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const skip = l => !l.trim() || /^\s*(#(?=\s|$)|lang\s+(ja|en)\s*$)/.test(l);
+const HEX = /^#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})$/i;
+
+// ---------- ノードグラフ
+
+const KIND = {blueprint:["ブループリント", "Blueprint"], material:["マテリアル", "Material"], niagara:["Niagara モジュール", "Niagara module"], graph:["ノードグラフ", "Node graph"]};
+const ROLES = "event function pure variable branch const output node".split(" ");
+const TYPES = "exec any bool int float byte enum string name text vector vector2 vector4 rotator quat transform color object class struct texture material delegate map".split(" ");
+// 題の帯の印。色が見分けられなくても、ノードの種類が分かるようにする
+const MARK = {
+  event:'<path d="M0-5 5 0 0 5-5 0z"/>', branch:'<path d="M-5 0h4l5-4M-1 0l5 4" fill="none" stroke="#fff" stroke-width="2"/>',
+  function:'<text x="-3" y="5">f</text>', pure:'<text x="-4" y="5">=</text>', output:'<path d="M-5-5h10v10h-10zM-2-2v4h4v-4z" fill-rule="evenodd"/>',
+};
+const ROW = 22, PAD = 20;
+
+/** 等幅の文字の幅の上限。どの環境の等幅フォントでも、これより広くならない。 */
+const textWidth = (s, size) => [...s].reduce((w, c) => w + (c <= "\u024f" ? .61 : c > "\uffff" ? 1.4 : 1), 0) * size;
+
+function wrap(s, size, max) {
+  const out = [""];
+  for (const word of s.match(/[\x21-\u024f]+\s*|\s+|[^]/gu) || []) {
+    if (out[out.length - 1] && textWidth(out[out.length - 1] + word.trimEnd(), size) > max) out.push("");
+    out[out.length - 1] += word;
+  }
+  return out.map(l => l.trim());
+}
+
+function parseGraph(lines, fail) {
+  const g = {kind:"", title:"", nodes:[], wires:[], comments:[]}, ids = new Map();
+  let node = null;
+  const place = (s, i, n) => {
+    const m = s.match(/^(.*?)\s*@(\+?)\s*(-?\d+)\s*,\s*(-?\d+)$/);
+    if (!m) { if (/\s@/.test(s)) fail(i, "位置は「@ 横,縦」か「@+ 横,縦」で書く"); return s; }
+    n[m[2] ? "shift" : "at"] = [+m[3], +m[4]];
+    return m[1];
+  };
+  const add = (id, i, n) => {
+    if (ids.has(id)) fail(i, `ノードの名前 ${id} が 2 回ある`);
+    ids.set(id, n); g.nodes.push(n);
+    return Object.assign(n, {id, line:i, ins:[], outs:[], notes:[]});
+  };
+  lines.forEach((raw, i) => {
+    if (skip(raw)) return;
+    const l = raw.trim();
+    let m;
+    if (!g.kind) {
+      if (!(m = l.match(/^(\w+)(?:\s*:\s*(.+))?$/)) || !Object.hasOwn(KIND, m[1])) fail(i, `1 行目は ${Object.keys(KIND).join("・")} のどれか（続けて「: 題」）`);
+      g.kind = m[1]; g.title = m[2] || "";
+    } else if (/^\s/.test(raw)) {
+      if (!node) fail(i, "字下げした行の上にノードが無い");
+      if ((m = l.match(/^!\s*(.+)$/))) { node.notes.push(m[1]); return; }
+      if (node.reroute || !(m = l.match(/^([<>])\s*(.*)$/))) fail(i, "ノードの中に書けるのは「< 入力」「> 出力」「! 注釈」");
+      const eq = m[2].match(/^(.*?)\s*(?:^|\s)=\s*(.*)$/), typed = (eq ? eq[1] : m[2]).match(/^(.*?)\s*:\s*([\w]+)(\[\])?$/);
+      const pin = {name:typed ? typed[1] : eq ? eq[1] : m[2], out:m[1] === ">", many:!!(typed && typed[3]), line:i, node, wires:0};
+      pin.type = typed ? typed[2] : !m[2] ? "exec" : g.kind === "material" ? "float" : "any";
+      if (!TYPES.includes(pin.type)) fail(i, `型 ${pin.type} は無い（${TYPES.join("・")}）`);
+      if (eq) { if (pin.out || pin.type === "exec" || !eq[2]) fail(i, "値を書けるのは、実行以外の入力ピンだけ"); pin.value = eq[2]; }
+      const side = pin.out ? node.outs : node.ins;
+      if (side.some(p => p.name === pin.name)) fail(i, `ピン「${pin.name}」が同じ側に 2 回ある`);
+      side.push(pin);
+    } else if ((m = l.match(/^reroute\s+([\w-]+)((?:\s*@.*)?)$/))) {
+      node = add(m[1], i, {role:"reroute", reroute:true, title:""});
+      place(m[2] && " " + m[2].trim(), i, node);
+      for (const side of ["ins", "outs"]) node[side].push({name:"", out:side === "outs", type:"", line:i, node, wires:0});
+    } else if ((m = l.match(/^comment\s+([\w\s,-]+?)\s*:\s*(.+)$/))) {
+      node = null; g.comments.push({ids:m[1].split(/[\s,]+/).filter(Boolean), title:m[2], line:i});
+    } else if ((m = l.match(/^([a-z]+)\s+([\w-]+)\s*:\s*(.+)$/)) && ROLES.includes(m[1])) {
+      node = add(m[2], i, {role:m[1]});
+      const [title, ...sub] = place(m[3], i, node).split(/\s+\|\s+/);
+      node.title = title; node.sub = sub.join(" | ");
+    } else if (/->/.test(l)) { node = null; g.wires.push({text:l, line:i}); }
+    else fail(i, `読めない行。ノードは「種類 名前: 題」（種類は ${ROLES.join("・")}・reroute・comment）、線は「a.ピン -> b.ピン」`);
+  });
+  if (!g.nodes.length) fail(0, "ノードが 1 つも無い");
+
+  // 実行ピンは毎回同じなので、書かなくても付ける
+  if (g.kind === "blueprint") for (const n of g.nodes) {
+    const exec = (side, out) => side.some(p => p.type === "exec") || side.unshift({name:"", out, type:"exec", line:n.line, node:n, wires:0});
+    if (["function", "branch"].includes(n.role)) exec(n.ins, false);
+    if (["event", "function"].includes(n.role)) exec(n.outs, true);
+  }
+  for (const c of g.comments) c.nodes = c.ids.map(id => ids.get(id) || fail(c.line, `囲みの中のノード ${id} が無い`));
+
+  const pick = (end, out, other, i) => {
+    const [, id, name] = end.match(/^([\w-]+)(?:\.(.+))?$/) || fail(i, `線の端「${end}」が読めない（ノードの名前.ピンの名前）`);
+    const n = ids.get(id), side = out ? n.outs : n.ins, way = out ? "出力" : "入力";
+    if (name !== undefined) return side.find(p => p.name === name) || fail(i, `${id} に${way}ピン「${name}」が無い（あるのは ${side.map(p => p.name || "名前なし").join("・") || "0 個"}）`);
+    const exec = side.filter(p => p.type === "exec"), data = side.filter(p => p.type !== "exec");
+    if (exec.length && (!other || other.type === "exec" || !other.type)) return exec[0];
+    const bare = data.filter(p => !p.name);
+    return data.length === 1 ? data[0] : bare.length ? bare[0] : fail(i, `${id} の${way}ピンが 1 つに決まらない。${id}.ピンの名前 と書く`);
+  };
+  g.wires = g.wires.flatMap(({text, line}) => {
+    const ends = text.split(/\s*->\s*/), out = [];
+    for (const e of ends) { const id = e.split(".")[0]; if (!ids.has(id)) fail(line, id ? `ノード ${id} が無い` : "線の片方の端が空になっている"); }
+    for (let k = 1; k < ends.length; k++) {
+      const [a, b] = [ends[k - 1], ends[k]], named = s => s.includes(".");
+      let from, to;
+      if (named(a)) { from = pick(a, true, null, line); to = pick(b, false, from, line); }
+      else if (named(b)) { to = pick(b, false, null, line); from = pick(a, true, to, line); }
+      else {
+        // どちらも省いたときは、両方に実行ピンがあれば実行の線、無ければ 1 つだけのデータの線
+        const has = (id, side) => ids.get(id)[side].some(p => p.type === "exec" || !p.type);
+        const data = {type:has(a, "outs") && has(b, "ins") ? "exec" : "data"};
+        from = pick(a, true, data, line); to = pick(b, false, data, line);
+      }
+      out.push({from, to, line});
+    }
+    return out;
+  });
+  for (let again = true; again;) {
+    again = false;
+    for (const {from, to} of g.wires) if (from.type && !to.type) { for (const p of [...to.node.ins, ...to.node.outs]) { p.type = from.type; p.many = from.many; } again = true; }
+  }
+  for (const n of g.nodes) if (n.reroute) for (const p of [...n.ins, ...n.outs]) p.type ||= "any";
+  for (const {from, to, line} of g.wires) {
+    if ((from.type === "exec") !== (to.type === "exec")) fail(line, "実行のピンとデータのピンはつなげない");
+    if (to.value !== undefined) fail(line, `線をつないだピン「${to.name}」に値が書いてある`);
+    from.wires++; to.wires++;
+    if (g.kind !== "graph" && to.type !== "exec" && to.wires > 1) fail(line, `入力ピン「${to.name}」に線が 2 本ある`);
+    if (g.kind === "blueprint" && from.type === "exec" && from.wires > 1) fail(line, `実行の出力ピン「${from.name || from.node.title}」から線が 2 本出ている`);
+  }
+  return g;
+}
+
+function measure(n) {
+  if (n.reroute) { Object.assign(n, {w:12, h:12, full:12}); n.ins[0].x = n.outs[0].x = 6; n.ins[0].y = n.outs[0].y = 6; }
+  else {
+    const label = p => textWidth(p.name, 12) + (p.value === undefined ? 0 : (p.name ? 8 : 0) + textWidth(p.value, 11) + 12 + (HEX.test(p.value) ? 16 : 0));
+    n.pill = ["variable", "const"].includes(n.role) && !n.sub && !n.ins.length && n.outs.length === 1 && !n.outs[0].name;
+    n.head = n.pill ? 0 : n.sub ? 42 : 28;
+    const rows = Math.max(n.ins.length, n.outs.length);
+    let w = n.pill ? textWidth(n.title, 13) + 44 : Math.max(110, textWidth(n.title, 13) + (MARK[n.role] ? 42 : 24), textWidth(n.sub, 11) + (MARK[n.role] ? 42 : 24));
+    for (let r = 0; r < rows; r++) w = Math.max(w, (n.ins[r] ? 24 + label(n.ins[r]) : 0) + (n.outs[r] ? 24 + label(n.outs[r]) : 0) + 16);
+    n.w = Math.ceil(w); n.h = n.pill ? 30 : n.head + rows * ROW + 10;
+    [...n.ins, ...n.outs].forEach(p => { p.x = p.out ? n.w - 12 : 12; p.y = n.pill ? 15 : n.head + 5 + ROW * ((p.out ? n.outs : n.ins).indexOf(p) + .5); });
+    n.full = n.w;
+  }
+  n.noteLines = [];
+  n.box = n.h;
+  if (n.notes.length) {
+    n.noteW = Math.max(n.w, 170);
+    n.noteLines = n.notes.flatMap(t => wrap(t, 11, n.noteW - 24));
+    n.noteW = Math.ceil(Math.max(...n.noteLines.map(t => textWidth(t, 11))) + 24);
+    n.box = n.h + 6 + n.noteLines.length * 16 + 10;
+    n.full = Math.max(n.w, n.noteW);
+  }
+}
+
+/** 左から右の列に分け、線がまっすぐに近づくように縦の位置を決める。座標が書いてあれば、それを使う。 */
+function layout(g, fail) {
+  const {nodes, wires} = g;
+  nodes.forEach(measure);
+  const fixed = nodes.filter(n => n.at);
+  if (fixed.length && fixed.length < nodes.length) fail(nodes.find(n => !n.at).line, "「@ 横,縦」は全部のノードに書く（一部だけずらすときは「@+ 横,縦」）");
+  for (const w of wires) w.via = [];
+  if (fixed.length) nodes.forEach(n => { [n.x, n.y] = n.at; });
+  else {
+    const next = new Map(nodes.map(n => [n, []])), back = new Set(), state = new Map();
+    for (const w of wires) next.get(w.from.node).push(w);
+    const order = [];
+    const walk = n => { state.set(n, 1); for (const w of next.get(n)) { const s = state.get(w.to.node); if (s === 1) back.add(w); else if (!s) walk(w.to.node); } state.set(n, 2); order.unshift(n); };
+    nodes.forEach(n => state.get(n) || walk(n));
+    nodes.forEach(n => { n.rank = 0; n.exec = [...n.ins, ...n.outs].some(p => p.type === "exec"); });
+    const ahead = n => next.get(n).filter(w => !back.has(w));
+    for (const n of order) for (const w of ahead(n)) w.to.node.rank = Math.max(w.to.node.rank, n.rank + 1);
+    // 値を渡すだけのノードは、使う所のすぐ左に寄せる
+    for (const n of order.slice().reverse()) if (!n.exec && ahead(n).length) n.rank = Math.min(...ahead(n).map(w => w.to.node.rank)) - 1;
+
+    // 列をまたぐ線には通り道を置き、間のノードの下に隠れないようにする
+    const items = [...nodes], links = [], lanes = new Map();
+    for (const w of wires) {
+      if (back.has(w)) continue;
+      let a = w.from.node, ay = w.from.y;
+      for (let r = a.rank + 1; r < w.to.node.rank; r++) {
+        const key = r + " " + nodes.indexOf(w.from.node) + " " + w.from.node.outs.indexOf(w.from);
+        let lane = lanes.get(key);
+        if (!lane) {
+          lanes.set(key, lane = {lane:true, rank:r, box:8, full:0, exec:w.from.type === "exec"});
+          items.push(lane); links.push({a, ay, b:lane, by:4, exec:lane.exec});
+        }
+        w.via.push(lane); a = lane; ay = 4;
+      }
+      links.push({a, ay, b:w.to.node, by:w.to.y, exec:w.from.type === "exec"});
+    }
+    const cols = [];
+    for (const n of items) (cols[n.rank] ||= []).push(n);
+    const gap = (a, b) => a.lane || b.lane ? 16 : 26;
+    for (const c of cols) { c.sort((a, b) => !!b.exec - !!a.exec); let y = 0; c.forEach((n, i) => { n.y = y; y += n.box + (c[i + 1] ? gap(n, c[i + 1]) : 0); }); }
+    const settle = (c, left, right) => {
+      for (const n of c) {
+        let sum = 0, all = 0;
+        for (const l of links) {
+          const near = l.b === n && left ? l.a.y + l.ay - l.by : l.a === n && right ? l.b.y + l.by - l.ay : null, k = l.exec ? 20 : 1;
+          if (near !== null) { sum += near * k; all += k; }
+        }
+        n.want = all ? sum / all : n.y;
+      }
+      c.sort((a, b) => a.want - b.want);
+      // 重ならない範囲で、望みの位置からのずれが一番小さくなる並べ方（重い方＝実行の線を優先）
+      const blocks = [];
+      let off = 0;
+      c.forEach((n, i) => {
+        if (i) off += c[i - 1].box + gap(c[i - 1], n);
+        n.off = off;
+        const k = n.exec ? 20 : 1;
+        blocks.push({sum:(n.want - off) * k, k, list:[n]});
+        while (blocks.length > 1 && blocks[blocks.length - 2].sum / blocks[blocks.length - 2].k > blocks[blocks.length - 1].sum / blocks[blocks.length - 1].k) {
+          const b = blocks.pop(), a = blocks[blocks.length - 1];
+          a.sum += b.sum; a.k += b.k; a.list.push(...b.list);
+        }
+      });
+      for (const b of blocks) for (const n of b.list) n.y = Math.round(b.sum / b.k + n.off);
+    };
+    for (let s = 0; s < 8; s++) {
+      for (let r = 0; r < cols.length; r++) settle(cols[r], true, s > 5);
+      for (let r = cols.length - 1; r >= 0; r--) settle(cols[r], s > 5, true);
+    }
+    let x = 0;
+    for (const c of cols) {
+      const w = Math.max(...c.map(n => n.full));
+      for (const n of c) { n.x = n.lane || n.exec || c === cols[cols.length - 1] ? x : x + w - n.full; n.left = x; n.right = x + w; }
+      x += w + 64;
+    }
+    // 囲みに入っていないノードは、囲みの外（下）へ出す
+    for (let turn = 0, moved = true; moved && turn < 40; turn++) {
+      moved = false;
+      for (const c of g.comments) for (const n of nodes) {
+        const b = boxOf(c, g);
+        if (c.nodes.includes(n) || n.x > b.x + b.w || n.x + n.full < b.x || n.y > b.y + b.h + 40 || n.y + n.box < b.y - 4) continue;
+        n.y = b.y + b.h + 44; moved = true;
+        const col = cols[n.rank].sort((p, q) => p.y - q.y);
+        for (let k = col.indexOf(n) + 1; k < col.length; k++) col[k].y = Math.max(col[k].y, col[k - 1].y + col[k - 1].box + gap(col[k - 1], col[k]));
+      }
+    }
+  }
+  for (const n of nodes) if (n.shift) { n.x += n.shift[0]; n.y += n.shift[1]; }
+}
+
+function boxOf(c, g) {
+  // 囲みの中の囲みは、外側をひとまわり大きくする
+  const inner = g.comments.filter(o => o !== c && o.nodes.length < c.nodes.length && o.nodes.every(n => c.nodes.includes(n))).map(o => boxOf(o, g));
+  const all = [...c.nodes.map(n => ({x:n.x, y:n.y, w:n.full, h:n.box})), ...inner];
+  const x = Math.min(...all.map(b => b.x)) - 14, y = Math.min(...all.map(b => b.y)) - 40;
+  return {x, y, w:Math.max(Math.max(...all.map(b => b.x + b.w)) + 14 - x, Math.ceil(textWidth(c.title, 13)) + 24), h:Math.max(...all.map(b => b.y + b.h)) + 14 - y};
+}
+
+function graph(lines, fail, ja) {
+  const g = parseGraph(lines, fail);
+  layout(g, fail);
+  const boxes = g.comments.map(c => ({...boxOf(c, g), title:c.title})).sort((a, b) => b.w * b.h - a.w * a.h);
+  const curves = g.wires.map(w => {
+    const a = w.from.node, b = w.to.node, [sx, sy, ex, ey] = [a.x + w.from.x, a.y + w.from.y, b.x + w.to.x, b.y + w.to.y], points = [[sx, sy]];
+    // 幅の広いノードと同じ列では、列の端まで水平に進めて、そのノードの下を斜めに通らないようにする
+    const lanes = a.rank < b.rank;
+    if (lanes && a.right - sx > 12) points.push([a.right, sy, true]);
+    for (const l of w.via) points.push([l.left, l.y + 4], [l.right, l.y + 4, true]);
+    if (lanes && ex - b.left > 12) points.push([b.left, ey], [ex, ey, true]); else points.push([ex, ey]);
+    const xs = [], ys = [];
+    let d = `M${sx},${sy}`;
+    for (let k = 1; k < points.length; k++) {
+      const [[ax, ay], [bx, by, flat]] = [points[k - 1], points[k]];
+      const c = flat ? 0 : bx > ax ? Math.max(Math.min(24, bx - ax), (bx - ax) / 2) : Math.min(140, 50 + (ax - bx) * .3);
+      d += flat ? `H${bx}` : `C${ax + c} ${ay} ${bx - c} ${by} ${bx} ${by}`;
+      xs.push(ax + c * .75, bx - c * .75); ys.push(ay, by);
+    }
+    return {d, xs, ys, type:w.from.type};
+  });
+  const xs = [...g.nodes.flatMap(n => [n.x, n.x + n.full]), ...boxes.flatMap(b => [b.x, b.x + b.w]), ...curves.flatMap(c => c.xs)];
+  const ys = [...g.nodes.flatMap(n => [n.y, n.y + n.box]), ...boxes.flatMap(b => [b.y, b.y + b.h]), ...curves.flatMap(c => c.ys)];
+  const [x0, y0] = [Math.floor(Math.min(...xs)) - PAD, Math.floor(Math.min(...ys)) - PAD];
+  const [w, h] = [Math.ceil(Math.max(...xs)) + PAD - x0, Math.ceil(Math.max(...ys)) + PAD - y0];
+
+  const text = (x, y, cls, s) => `<text x="${x}" y="${y}"${cls && ` class="${cls}"`}>${esc(s)}</text>`;
+  const pinShape = (n, p) => {
+    const [x, y] = [n.x + p.x, n.y + p.y], cls = `ng-p t-${p.type}${p.wires ? " on" : ""}`;
+    return p.type === "exec" ? `<path class="${cls}" d="M${x - 4} ${y - 5}l9 5-9 5z"/>`
+      : p.many ? `<path class="${cls}" d="M${x - 4} ${y - 4}h8v8h-8z"/>` : `<circle class="${cls}" cx="${x}" cy="${y}" r="4.5"/>`;
+  };
+  const draw = n => {
+    if (n.reroute) return pinShape(n, {...n.ins[0], wires:1}) + note(n);
+    let s = `<rect class="ng-n${n.pill ? ` ng-pill r-${n.role}` : ""}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${n.pill ? 15 : 6}"/>`;
+    if (n.pill) s += text(n.x + 14, n.y + 19.5, "ng-t", n.title);
+    else {
+      const tx = n.x + (MARK[n.role] ? 30 : 12);
+      s += `<path class="ng-b r-${n.role}" d="M${n.x} ${n.y + n.head}v${6 - n.head}q0-6 6-6h${n.w - 12}q6 0 6 6v${n.head - 6}z"/>`
+        + (MARK[n.role] ? `<g class="ng-m" transform="translate(${n.x + 16} ${n.y + 14})">${MARK[n.role]}</g>` : "")
+        + text(tx, n.y + 18.5, "ng-h", n.title) + (n.sub ? text(tx, n.y + 34, "ng-s", n.sub) : "");
+    }
+    for (const p of [...n.ins, ...n.outs]) {
+      s += pinShape(n, p);
+      const y = n.y + p.y + 4, wide = textWidth(p.name, 12);
+      if (p.out) { if (p.name) s += `<text class="ng-e" x="${n.x + p.x - 12}" y="${y}">${esc(p.name)}</text>`; continue; }
+      let x = n.x + p.x + 12;
+      if (p.name) s += text(x, y, "", p.name);
+      if (p.value === undefined) continue;
+      if (p.name) x += wide + 8;
+      const hex = HEX.test(p.value), vw = textWidth(p.value, 11) + 12 + (hex ? 16 : 0);
+      s += `<rect class="ng-v" x="${x.toFixed(1)}" y="${y - 12.5}" width="${vw.toFixed(1)}" height="17" rx="3"/>`
+        + (hex ? `<rect class="ng-c" x="${(x + 5).toFixed(1)}" y="${y - 9.5}" width="11" height="11" fill="${p.value}"/>` : "")
+        + text((x + (hex ? 22 : 6)).toFixed(1), y - .5, "ng-l", p.value);
+    }
+    return s + note(n);
+  };
+  const note = n => !n.noteLines.length ? "" : `<path class="ng-k" d="M${n.x} ${n.y + n.h + 6}h${n.noteW}v${n.box - n.h - 6}h${-n.noteW}z"/><path class="ng-a" d="M${n.x + 1.5} ${n.y + n.h + 6}v${n.box - n.h - 6}"/>`
+    + n.noteLines.map((t, k) => text(n.x + 12, n.y + n.h + 23 + k * 16, "ng-l", t)).join("");
+  const svg = boxes.map(b => `<rect class="ng-o" x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="6"/><path class="ng-ob" d="M${b.x} ${b.y + 26}h${b.w}"/>` + text(b.x + 12, b.y + 18, "ng-t", b.title)).join("")
+    + curves.map(c => `<path class="ng-g" d="${c.d}"/><path class="ng-w t-${c.type}" d="${c.d}"/>`).join("") + g.nodes.map(draw).join("");
+  const name = KIND[g.kind][ja ? 0 : 1];
+  return view(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${esc(describe(g, ja))}">${svg}</svg>`,
+    g.title ? `${name}: ${g.title}` : name) + (g.title ? `<figcaption>${esc(g.title)}</figcaption>` : "");
+}
+
+const view = (html, name) => `<div class="ng-view" tabindex="0" role="region" aria-label="${esc(name)}">${html}</div>`;
+
+/** 図が見えない人のための文。どのノードのどのピンから、どこへつながるか。 */
+function describe(g, ja) {
+  const titles = new Map();
+  for (const n of g.nodes) titles.set(n.title, (titles.get(n.title) || 0) + 1);
+  const q = n => { const s = n.reroute ? (ja ? "中継点 " : "reroute ") + n.id : titles.get(n.title) > 1 ? `${n.title} (${n.id})` : n.title; return ja ? `「${s}」` : `"${s}"`; };
+  const end = p => q(p.node) + (p.name ? (ja ? `の ${p.name}` : `, ${p.name}`) : "");
+  const out = [ja ? `ノード ${g.nodes.length} 個。` : `${g.nodes.length} nodes.`];
+  for (const {from, to} of g.wires) out.push(ja ? `${end(from)} から ${end(to)} へ、${from.type === "exec" ? "実行" : from.type}の線。` : `${from.type} wire from ${end(from)} to ${end(to)}.`);
+  for (const n of g.nodes) {
+    for (const p of n.ins) if (p.value !== undefined) out.push(ja ? `${end(p)} は ${p.value}。` : `${end(p)} is ${p.value}.`);
+    for (const t of n.notes) out.push(ja ? `${q(n)}の注釈: ${t}。` : `Note on ${q(n)}: ${t}.`);
+  }
+  for (const c of g.comments) out.push(ja ? `囲み「${c.title}」に ${c.nodes.map(q).join("、")}。` : `Comment "${c.title}" holds ${c.nodes.map(q).join(", ")}.`);
+  return out.join(ja ? "" : " ");
+}
+
+// ---------- Niagara のスタック
+
+const STAGES = ["System Spawn", "System Update", "Emitter Spawn", "Emitter Update", "Particle Spawn", "Particle Update", "Event Handler", "Simulation Stage", "Render"];
+
+/** 字下げの深さで、入れ子の木にする。 */
+function tree(lines, fail) {
+  const root = {kids:[], depth:-1}, path = [root];
+  lines.forEach((raw, i) => {
+    if (skip(raw)) return;
+    const depth = raw.search(/\S/);
+    while (path[path.length - 1].depth >= depth) path.pop();
+    const up = path[path.length - 1], text = raw.trim();
+    if (up.kids.length && up.kids[0].depth !== depth) fail(i, "字下げの深さが、同じ段の上の行とそろっていない");
+    const it = {text, line:i, depth, kids:[]};
+    up.kids.push(it); path.push(it);
+  });
+  return root.kids;
+}
+
+function stack(lines, fail, ja) {
+  const t = (a, b) => ja ? a : b;
+  const div = (cls, body, role = "") => `<div class="${cls}"${role && ` role="${role}"`}>${body}</div>`;
+  const list = (cls, all) => all.length ? div(cls, all.map(x => div("nst-i", x, "listitem")).join(""), "list") : "";
+  const span = (cls, s) => `<span class="${cls}">${esc(s)}</span>`;
+  const offBadge = () => span("nst-x", t("無効", "Off"));
+  const flags = it => {
+    const m = it.text.match(/^(.*?)\s*\(off\)$/);
+    return m ? [m[1], true] : [it.text, false];
+  };
+  const notes = it => it.kids.filter(k => k.text[0] === "!").map(k => { if (k.kids.length) fail(k.kids[0].line, "注釈の下には何も書けない"); return span("nst-note", k.text.slice(1).trim()); }).join("");
+  const kids = it => it.kids.filter(k => k.text[0] !== "!");
+
+  const pairs = (s, i, what) => {
+    const all = s.split(/\s*,\s*/).map(x => x.match(/^(-?[\d.]+)\s*:\s*(\S+)$/) || fail(i, `${what} は「時間:値, 時間:値」で書く`)).map(m => [+m[1], m[2]]);
+    if (all.length < 2 || all.some(([x], k) => !Number.isFinite(x) || (k && x <= all[k - 1][0]))) fail(i, `${what} は、時間の小さい順に 2 点以上書く`);
+    return all;
+  };
+  const value = (s, i) => {
+    let m;
+    if (HEX.test(s)) return `<svg class="nst-c" width="12" height="12" aria-hidden="true"><rect width="12" height="12" fill="${s}"/></svg> ${esc(s)}`;
+    if ((m = s.match(/^range\s+(.*)$/))) {
+      const e = m[1].split(/\s*\.\.\s*/);
+      if (e.length !== 2 || !e[0] || !e[1]) fail(i, "range は「range 最小 .. 最大」で書く");
+      return span("nst-k", t("範囲", "Range")) + ` ${esc(e[0])} – ${esc(e[1])}`;
+    }
+    if ((m = s.match(/^link\s+(\S.*)$/))) return span("nst-link", m[1]);
+    if ((m = s.match(/^dynamic\s+(\S.*)$/))) return span("nst-k", t("動的", "Dynamic")) + " " + esc(m[1]);
+    if ((m = s.match(/^curve\s+(.*)$/))) {
+      const all = pairs(m[1], i, "curve").map(([x, y]) => [x, Number.isFinite(+y) ? +y : fail(i, "curve の値は数で書く")]);
+      const [x0, x1] = [all[0][0], all[all.length - 1][0]], ys = all.map(p => p[1]), [lo, hi] = [Math.min(...ys), Math.max(...ys)];
+      const at = all.map(([x, y]) => [(3 + (x - x0) / (x1 - x0) * 90).toFixed(1), (hi === lo ? 14 : 25 - (y - lo) / (hi - lo) * 22).toFixed(1)]);
+      return `<svg class="nst-curve" width="96" height="28" aria-hidden="true"><polyline points="${at.join(" ")}"/>${at.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.5"/>`).join("")}</svg> `
+        + span("nst-k", t("カーブ", "Curve")) + " " + esc(all.map(p => p.join(":")).join(", "));
+    }
+    if ((m = s.match(/^colors\s+(.*)$/))) {
+      const all = pairs(m[1], i, "colors"), rgb = c => { if (!HEX.test(c)) fail(i, `色「${c}」は #rrggbb で書く`); const h = c.length < 6 ? [...c.slice(1)].map(x => x + x).join("") : c.slice(1); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); };
+      const stops = all.map(([x, c]) => [x, rgb(c)]), n = 32, [x0, x1] = [stops[0][0], stops[stops.length - 1][0]];
+      let bar = "";
+      for (let k = 0; k < n; k++) {
+        const x = x0 + (x1 - x0) * k / (n - 1), b = Math.max(1, stops.findIndex(p => p[0] >= x)), [[ax, ac], [bx, bc]] = [stops[b - 1], stops[b]];
+        bar += `<rect x="${k * 3}" width="3.5" height="12" fill="#${ac.map((c, j) => Math.round(c + (bc[j] - c) * (x - ax) / (bx - ax)).toString(16).padStart(2, "0")).join("")}"/>`;
+      }
+      return `<svg class="nst-c" width="96" height="12" aria-hidden="true">${bar}</svg> ` + span("nst-k", t("色のカーブ", "Color curve")) + " " + esc(all.map(p => p.join(":")).join(", "));
+    }
+    if ((m = s.match(/^(range|link|dynamic|curve|colors)\b/))) fail(i, `${m[1]} の後に中身が無い`);
+    return esc(s);
+  };
+  const input = it => {
+    const m = it.text.match(/^(.+?)\s*=\s*(.+)$/);
+    if (!m) fail(it.line, "入力は「名前 = 値」で書く");
+    if (kids(it).length && !/^dynamic\s/.test(m[2])) fail(it.line, "下に入力を書けるのは「= dynamic 名前」だけ");
+    return div("nst-in", span("nst-n", m[1]) + `<span class="nst-v">${value(m[2], it.line)}</span>`) + notes(it) + list("nst-sub", kids(it).map(input));
+  };
+  const module = it => {
+    const [name, off] = flags(it);
+    if (/=/.test(name)) fail(it.line, "ここにはモジュールの名前を書く（入力は 1 段深く）");
+    return `<div class="nst-m${off ? " off" : ""}">${div("nst-mn", esc(name) + (off ? offBadge() : ""))}${notes(it)}${list("nst-ins", kids(it).map(input))}</div>`;
+  };
+  const stage = system => it => {
+    const m = it.text.match(/^([\w ]+?)(?:\s*:\s*(.+))?$/), k = m ? STAGES.indexOf(m[1]) : -1;
+    if (k < 0 || (system ? k > 1 : k < 2)) fail(it.line, `段の名前は ${(system ? STAGES.slice(0, 2) : STAGES.slice(2)).join("・")}`);
+    if (m[2] && k !== 6 && k !== 7) fail(it.line, "名前を付けられる段は Event Handler と Simulation Stage だけ");
+    return `<div class="nst-s s-${m[1].split(" ")[0].toLowerCase()}">${div("nst-sn", esc(m[0]))}${notes(it)}${list("nst-ms", kids(it).map(module))}</div>`;
+  };
+
+  let title = "", system = "", emitters = [];
+  const names = [];
+  tree(lines, fail).forEach((it, i) => {
+    const m = it.text.match(/^(system|emitter)\s+(.+)$/);
+    if (!m) fail(it.line, "字下げの無い行は「system 名前」か「emitter 名前: cpu」");
+    if (m[1] === "system") {
+      if (i) fail(it.line, "system は 1 行目に 1 つだけ");
+      title = m[2];
+      system = div("nst-sys", div("nst-h", span("nst-k", t("システム", "System")) + " " + span("nst-t", title)) + notes(it) + list("nst-ss", kids(it).map(stage(true))));
+      return;
+    }
+    const e = m[2].match(/^(.+?)\s*:\s*(cpu|gpu)(\s*,\s*off)?$/);
+    if (!e) fail(it.line, "エミッターは「emitter 名前: cpu」か「gpu」（無効なら「, off」を続ける）");
+    names.push(e[1]);
+    emitters.push(`<div class="nst-e${e[3] ? " off" : ""}">${div("nst-h", span("nst-k", t("エミッター", "Emitter")) + " " + span("nst-t", e[1]) + span("nst-g", e[2].toUpperCase()) + (e[3] ? offBadge() : ""))}${notes(it)}${list("nst-ss", kids(it).map(stage(false)))}</div>`);
+  });
+  if (!system && !emitters.length) fail(0, "system か emitter が 1 つも無い");
+  return `<div class="nst" role="group" aria-label="${esc("Niagara: " + (title || names.join(", ")))}">${system}${list("nst-es", emitters)}</div>`;
+}
+return {FigureError, isFigure, figure, explain, textWidth, parseGraph, layout};
+})();
+// nodes:end
 function md2html(md, base){
   const lines = noteChecked(md.replace(/\r/g,"").split("\n")); let html = "", i = 0, part = "";
   const api = base.includes("/verse-api/");
@@ -788,7 +1328,11 @@ function md2html(md, base){
   const fence = () => {
     const [, pad, ticks, info] = lines[i++].match(FENCE), buf = [];
     while (i < lines.length && !lines[i].trim().startsWith(ticks)) buf.push(lines[i].slice(0, pad.length).trim() ? lines[i] : lines[i].slice(pad.length)), i++;
-    i++; return code(buf, info, base, api && !members && base.endsWith("/README.md") && /^(宣言|Declaration)$/.test(part));
+    i++;
+    // the hosted app.js has no drawing code: a page with a diagram is loaded as a whole (renderDoc)
+    if (FIGURE.test(ticks + info) && typeof NODES !== "undefined") try { return NODES.figure(info, buf.join("\n")); }
+      catch (e){ if (window.figureError) window.figureError(base + ": " + NODES.explain(e, md)); }          // a mistake: the text as written
+    return code(buf, info, base, api && !members && base.endsWith("/README.md") && /^(宣言|Declaration)$/.test(part));
   };
   while (i < lines.length){
     const l = lines[i];
@@ -836,7 +1380,7 @@ function md2html(md, base){
 function markText(root, terms){
   if (!terms.length) return null;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); const nodes = []; let n;
-  while ((n = walker.nextNode())) nodes.push(n);
+  while ((n = walker.nextNode())) if (!n.parentElement.closest("svg")) nodes.push(n);   // a <span> inside a picture would hide its text
   let first = null;
   for (const node of nodes){
     const html = highlight(node.nodeValue, terms);
@@ -888,6 +1432,7 @@ async function renderDoc(path, heading, q, restore){
     catch (e){ if (current === path){ setView("search"); $("#main").innerHTML = `<p class="empty">${t.fetchFail}</p>`; } return; }
     if (current !== path) return;                    // another page was opened while this one was loading
   }
+  if (SITE && FIGURE.test(p.md)) return location.reload();
   setView("doc"); document.title = bare(p.title) + " | UEFN Knowledge";
   $("#main").innerHTML = docHtml(p, renderTree(bookOf(p), path));
   settle(heading, q, restore);

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.4 (2026-12-24)
+
+- The site can draw node graphs and Niagara stacks from text (` ```nodes ` and ` ```niagara ` blocks).
+
 ## v0.9.3 (2026-12-24)
 
 - Simplified the device samples: a `creative_device` no longer cancels its subscriptions when the game ends, because Fortnite cleans up after it. Components still cancel in `OnEndSimulation`.

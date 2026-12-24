@@ -19,19 +19,22 @@ const tag = text => createHash("sha1").update(text).digest("hex").slice(0, 10);
 
 // ---------- take search.html apart
 const html = read("search.html");
-const css = html.match(/<style>\n?([\s\S]*?)<\/style>/)[1];
-const app = html.match(/<script>\n?([\s\S]*?)<\/script>/)[1];
+// the diagrams (```nodes, ```niagara) are drawn here, so only the pages that have one get their style, and the script none of it
+const DRAW = /^(?:\/\*|\/\/) nodes:begin.*\n([\s\S]*?)^(?:\/\*|\/\/) nodes:end.*\n/m;
+const style = html.match(/<style>\n?([\s\S]*?)<\/style>/)[1], whole = html.match(/<script>\n?([\s\S]*?)<\/script>/)[1];
+if (!DRAW.test(style) || !DRAW.test(whole)) throw new Error("search.html: the nodes:begin / nodes:end marks were not found");
+const css = style.replace(DRAW, ""), nodesCss = style.match(DRAW)[1], app = whole.replace(DRAW, "");
 const icon = html.match(/<link rel="icon"[^>]*>/)[0];
 const body = html.slice(html.indexOf("<body>") + 6, html.indexOf('<script src="search-index.js">')).trim();
 if (!css || !app || !body) throw new Error("search.html has changed shape");
 
 // ---------- run its functions here. Anything that touches the browser goes to a stand-in that does nothing
 const nothing = new Proxy(function(){}, {get:(_, k) => k === Symbol.toPrimitive ? () => "" : nothing, apply:() => nothing, set:() => true});
-const cut = app.indexOf("// ---------- start");
+const cut = whole.indexOf("// ---------- start");
 if (cut < 0) throw new Error("search.html: the start section was not found");
 const kit = new Function("window", "document", "location", "history", "localStorage", "navigator", "matchMedia", "addEventListener",
-  app.slice(0, cut) + "\nreturn {addPages, PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use(l){ lang = l; }};")(
-  {SITE:"/"}, nothing, nothing, nothing, nothing, {language:"ja"}, () => nothing, () => {});
+  whole.slice(0, cut) + "\nreturn {addPages, PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use(l){ lang = l; }};")(
+  {SITE:"/", figureError:message => { throw new Error("diagram: " + message); }}, nothing, nothing, nothing, nothing, {language:"ja"}, () => nothing, () => {});
 const {PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use} = kit;
 for (const [file, name] of [["search-index.js", "SEARCH_INDEX"], ["search-index-api.js", "SEARCH_INDEX_API"]]){
   const window = {}; new Function("window", read(file))(window); kit.addPages(window[name].pages);
@@ -64,8 +67,8 @@ kit.addPages(HIDDEN);
 
 // ---------- one HTML page
 const script = 'window.SITE="/";\n' + app;
-write("app.css", css); write("app.js", script);
-const v = {css:tag(css), app:tag(script)};
+write("app.css", css); write("app.js", script); write("nodes.css", nodesCss);
+const v = {css:tag(css), app:tag(script), nodes:tag(nodesCss)};
 const CSP = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">`;
 const json = x => JSON.stringify(x).replace(/</g, "\\u003c");
 const clip = (s, n) => [...s].length > n ? [...s].slice(0, n - 1).join("") + "…" : s;
@@ -151,7 +154,7 @@ ${links}
 <meta property="og:image:alt" content="${esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 ${icon}
-<link rel="stylesheet" href="/app.css?v=${v.css}">
+<link rel="stylesheet" href="/app.css?v=${v.css}">${/<figure class="ng"/.test(main) ? `\n<link rel="stylesheet" href="/nodes.css?v=${v.nodes}">` : ""}
 ${graph ? `<script type="application/ld+json">${json({"@context":"https://schema.org", "@graph":graph})}</script>` : ""}
 <script defer src="${files[lang].nav}"></script>
 ${unlisted ? `<script defer src="/unlisted.js?v=${unlisted}"></script>` : ""}
