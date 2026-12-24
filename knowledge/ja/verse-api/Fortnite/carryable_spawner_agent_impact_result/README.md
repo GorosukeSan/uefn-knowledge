@@ -1,7 +1,38 @@
 # carryable_spawner_agent_impact_result
 
-> 要約: `device_event_carryable_spawner_agent_impact` のペイロードを表す構造体。
+> 要約: 持ち運べる物が人に当たったときの、当たった人・投げた人・ダメージの組です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+[carryable_spawner_device](../carryable_spawner_device/README.md)の`AgentCollideEvent`で届きます。ダメージが0の設定でも届くので、ドッジボールのように「当てたら得点」というルールが作れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# 投げた物を相手に直接当てたら得点
+dodgeball_score_device := class(creative_device):
+    @editable
+    Ball:carryable_spawner_device = carryable_spawner_device{}
+
+    @editable
+    ScoreManager:score_manager_device = score_manager_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Ball.AgentCollideEvent.Subscribe(OnHit)
+
+    OnHit(Result:carryable_spawner_agent_impact_result):void =
+        if:
+            Result.ImpactedFromThrow?
+            Thrower := Result.Source?
+            Target := Result.Target?
+            Thrower <> Target
+        then:
+            ScoreManager.Activate(Thrower)
+```
+
+転がって触れただけの当たりを除くには、`ImpactedFromThrow`を見ます。投げた人がいないときの`Source`は、その物を出現させた人です。
 
 ## 宣言
 ```verse
@@ -21,12 +52,9 @@ carryable_spawner_agent_impact_result<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Target` | `Target<native><public>:?agent` | carryable の衝撃を受けた agent。 |
-| `Source` | `Source<native><public>:?agent` | 衝撃の原因となった agent。投げた者か、投げた者がいない場合は carryable の生成を引き起こした agent。 |
-| `Damage` | `Damage<native><public>:float` | 衝撃によって与えられたダメージ。 |
-| `ImpactedFromThrow` | `ImpactedFromThrow<native><public>:logic` | 衝撃が投げられたことによる直接のものかどうか（跳ね返りや転がりによる間接的な命中ではない）。 |
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| `Target` | `?agent` | 当たった人。 |
+| `Source` | `?agent` | 投げた人。いなければ、出現させた人。 |
+| `Damage` | `float` | 与えたダメージ。 |
+| `ImpactedFromThrow` | `logic` | 投げて直接当たったなら`true`。跳ね返りや転がりは`false`。 |

@@ -175,7 +175,7 @@ dialog_box_device := class(creative_device):
 
 `race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 
-`CloseEvent`が要るのは、`spawn`した`Talk`が購読の解除では止まらないからです。`OnEnd`で`Signal`すると、開いている全員の`race`が終わります。
+`CloseEvent`が要るのは、`spawn`した`Talk`がサブスクライブの解除では止まらないからです。`OnEnd`で`Signal`すると、開いている全員の`race`が終わります。
 
 ### 退出は、本人の分が来るまで待ち直す
 ```verse

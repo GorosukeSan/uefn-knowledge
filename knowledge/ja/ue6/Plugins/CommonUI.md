@@ -11,7 +11,7 @@ CommonUIは、「活性化ウィジェット」の階層で入力・フォーカ
 
 ほかに、入力の種類（キーボード・マウス / ゲームパッド / タッチ）の検出とアイコンの切り替え、ボタンとスタイル、使える操作を並べるアクションバーがあります。
 
-プラグインは正式版ですが、既定では無効です（EnhancedInputに依存）。ただ、既定で有効なSlateDebuggerが依存しているため、有効にしていないつもりでも読み込まれている場合があります。
+プラグインは正式版ですが、デフォルトでは無効です（EnhancedInputに依存）。ただ、デフォルトで有効なSlateDebuggerが依存しているため、有効にしていないつもりでも読み込まれている場合があります。
 
 ## 使い方
 
@@ -46,7 +46,7 @@ MenuStack->AddWidget<UPauseMenu>(PauseMenuClass);
 
 ### よく使う設定
 
-| 項目 | 既定 | 使い方 |
+| 項目 | デフォルト | 使い方 |
 |---|---|---|
 | `bAutoActivate` | false | 構築時に活性化する |
 | `bIsBackHandler` | false | 戻る操作を受ける |
@@ -54,13 +54,13 @@ MenuStack->AddWidget<UPauseMenu>(PauseMenuClass);
 | `bAutoRestoreFocus` | false | 戻ったとき前のフォーカスを復元 |
 | `InputMapping` | なし | 活性化中だけEIのIMCを足す（EI連携が有効なとき） |
 
-`FUIInputConfig`の既定は、UIのみ（Menu）です。
+`FUIInputConfig`のデフォルトは、UIのみ（Menu）です。
 
 アクションバーに画面固有の操作を出したい場合は、`RegisterUIActionBinding`で登録して`UCommonBoundActionBar`を置きます。表示されるのは、活性化している階層上の登録だけです。
 
 ### 入力の種類で表示を切り替える
 
-`UCommonInputSubsystem`の`GetCurrentInputType`と`OnInputMethodChanged`を使います。高速な切り替えは保護されていて、既定で3秒に30回を超えると1秒の冷却が入ります。
+`UCommonInputSubsystem`の`GetCurrentInputType`と`OnInputMethodChanged`を使います。高速な切り替えは保護されていて、デフォルトで3秒に30回を超えると1秒の冷却が入ります。
 
 ### 調べる道具
 
@@ -76,13 +76,13 @@ ExperimentalのCommonUIToolset（エディタ専用）を有効にすると、MC
 
 スタックの最上段が非活性化すると自動で取り除かれて、下の画面が活性になります。
 
-ボタンのAcceptキーの扱いは`CommonButtonAcceptKeyHandling`で決まります。C++の既定は`Ignore`です。一方、Blankテンプレートから新規作成したプロジェクトには`TriggerClick`が書かれます。移行したプロジェクトでは、挙動が違うことがあります。
+ボタンのAcceptキーの扱いは`CommonButtonAcceptKeyHandling`で決まります。C++のデフォルトは`Ignore`です。一方、Blankテンプレートから新規作成したプロジェクトには`TriggerClick`が書かれます。移行したプロジェクトでは、挙動が違うことがあります。
 
 ## 落とし穴
 
 ビューポートクライアントが未設定だと、「CommonGameViewportClientを使っていない」というエラーがPIEのたびに出ます。この状態ではUIの入力が正しく届きません。CVar `CommonUI.Debug.CheckGameViewportClientValid=0`で黙らせても直らないので、設定の方を直してください。
 
-活性化ウィジェットは、既定では非活性です。ビューポートに追加しただけでは活性化しないので、`ActivateWidget`を呼ぶか、スタックに積みます。
+活性化ウィジェットは、デフォルトでは非活性です。ビューポートに追加しただけでは活性化しないので、`ActivateWidget`を呼ぶか、スタックに積みます。
 
 `Menu`モード中は、ゲーム側の入力が止まります。操作が効かなくなったら入力設定を疑いましょう。
 

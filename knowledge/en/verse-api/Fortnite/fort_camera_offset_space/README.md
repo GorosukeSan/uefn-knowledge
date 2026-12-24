@@ -1,7 +1,28 @@
 # fort_camera_offset_space
 
-> Summary: fort_camera_offset_space
+> Summary: Which directions a camera offset follows.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+Set it as `OffsetSpace` of [fort_offset_camera_modifier](../fort_offset_camera_modifier/README.md).
+
+| Value | Follows | Use it to |
+| --- | --- | --- |
+| `CameraSpace` | The camera's direction (default) | Move sideways as seen on screen, as in an over-the-shoulder view |
+| `PivotSpace` | The direction of the camera's pivot | Move relative to the point the camera turns around |
+| `GlobalSpace` | World directions | Raise the camera straight up whichever way it faces |
+
+## How to use it
+```verse
+# Raise the camera 1 m whichever way it faces
+fort_offset_camera_modifier:
+    TranslationOffset := vector3{Up := 100.0}
+    OffsetSpace := fort_camera_offset_space.GlobalSpace
+```
+
+## Behavior and notes
+- Offsetting a left-facing camera forward by 100 cm moved it left with `CameraSpace` and toward world forward with `GlobalSpace` (v44.00).
+- On a camera with no other modifiers, `PivotSpace` gave the same result as `CameraSpace` (v44.00).
 
 ## Declaration
 ```verse
@@ -14,10 +35,5 @@ fort_camera_offset_space<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
-## Behavior summary
-- `<native><public>`.
-
-## Behavior in the editor
-- v44.00: `Name the 3 values of fort_camera_offset_space with case and compare with =` → `camera=CameraSpace pivot=PivotSpace global=GlobalSpace eq=f`
-- v44.00: `offset (Left 50, Up 25, Forward 100, yaw 30) on a yaw 90 camera in CameraSpace / PivotSpace / GlobalSpace` → `camera=(-100,25,50)y120p0 pivot=(-100,25,50)y120p0 global=(50,25,100)y120p0`
-- v44.00: the difference between CameraSpace and PivotSpace when stacked after the boom arm could not be determined because view readings did not settle. GlobalSpace shifted toward the world Forward.
+## Related
+- [fort_offset_camera_modifier](../fort_offset_camera_modifier/README.md)

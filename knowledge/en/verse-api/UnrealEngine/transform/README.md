@@ -1,7 +1,45 @@
 # transform
-
-> Summary: A combination of scale, rotation, and translation, applied in that order.
+> Summary: The older type that combines a position, a rotation and a scale. `GetTransform()` of devices and props returns it.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+
+## When to use it
+There is little reason to create one yourself any more. Replace `GetTransform()` with `GetGlobalTransform()` and you receive the same information as a [transform](../../Verse/transform/README.md) from `/Verse.org/SpatialMath`. Since v44.00, `TeleportTo` and `SpawnProp` also take the new type.
+
+Where the old type remains, for example in `@editable` values already placed, convert it with [FromTransform](../SpatialMath/README.md) before use. That is safer than converting the position, rotation and scale one by one: the sign of left and right must not flip for a scale, and `FromTransform` handles that difference.
+
+## How to use it
+This example moves a prop to a goal that is stored in the level as the old type.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Temporary }
+using { /Verse.org/Simulation }
+
+prop_goal_device := class(creative_device):
+    @editable
+    MovingProp:creative_prop = creative_prop{}
+
+    # Keep the old type so that the value set in the level survives
+    @editable
+    Goal:SpatialMath.transform = SpatialMath.transform:
+        Scale := SpatialMath.vector3{X := 1.0, Y := 1.0, Z := 1.0}
+
+    @editable
+    MoveSeconds:float = 2.0
+
+    OnBegin<override>()<suspends>:void =
+        # From here on, only the new type is needed
+        NewGoal := SpatialMath.FromTransform(Goal)
+        Result := MovingProp.MoveTo(NewGoal, MoveSeconds)
+        if (Result = move_to_result.WillNotReachDestination):
+            Print("The prop could not reach the goal")
+```
+
+## Applying it to a point
+`TransformVector(T, V)` applies a `transform` to a point: scale, then rotation, then translation. With the new type you write `V * T`. `TransformVectorNoScale(T, V)`, which leaves out the scale, corresponds to `V * T.Rotation + T.Translation`.
+
+Neither type can go into save data. Save only the position as a `vector3`.
 
 ## Declaration
 ```verse
@@ -10,23 +48,11 @@
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Scale` `@editable` | `Scale<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}` | The scale of this `transform`. |
-| `Rotation` `@editable` | `Rotation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation = external {}` | The rotation of this `transform`. |
-| `Translation` `@editable` | `Translation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}` | The location of this `transform`. |
+| `Translation` | `(/UnrealEngine.com/Temporary/SpatialMath:)vector3` | Position (cm). |
+| `Rotation` | `(/UnrealEngine.com/Temporary/SpatialMath:)rotation` | Rotation ([rotation](../rotation/README.md)). |
+| `Scale` | `(/UnrealEngine.com/Temporary/SpatialMath:)vector3` | Size multiplier per axis. |
 
-## Specification
-### Correspondence with `/Verse.org/SpatialMath`
-
-## Notes
-- The transform of `/Verse.org` has been confirmed in the UEFN editor to have a Scale of (1, 1, 1) for `transform{}` (in [../../Verse/transform/README.md](../../Verse/transform/README.md)).
-
-## Example
-```verse
-using { /UnrealEngine.com/Temporary/SpatialMath }
-
-ExTr(P:vector3)<reads>:vector3 =
-    T := transform{Translation := vector3{X := 100.0}, Scale := vector3{X := 2.0, Y := 2.0, Z := 2.0}}
-    TransformVector(T, P)
-```
+## Related
+- [How the two SpatialMath modules differ](../SpatialMath/README.md)

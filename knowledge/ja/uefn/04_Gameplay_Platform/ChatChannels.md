@@ -25,6 +25,7 @@ room_chat_component<public> := class<final_super>(component):
 
     var Group:?agent_group(room_text_member) = false
     var Channel:?text_channel(room_text_member) = false
+    var ChatHost:?entity = false
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
@@ -36,8 +37,20 @@ room_chat_component<public> := class<final_super>(component):
                 NewChannel.Enable()
                 set Group = option{NewGroup}
                 set Channel = option{NewChannel}
+                set ChatHost = option{Simulation}
             else:
                 Print("AddChatChannel failed")
+
+    # 部屋を閉じるときは、登録も外す
+    OnEndSimulation<override>():void =
+        if (Host := ChatHost?, RoomChannel := Channel?):
+            Removed := Host.RemoveChatChannel(RoomChannel)
+            if (not Removed.GetSuccess[]):
+                Print("RemoveChatChannel failed")
+        set Group = false
+        set Channel = false
+        set ChatHost = false
+        (super:)OnEndSimulation()
 
     Join<public>(Member:agent):void =
         if (RoomGroup := Group?):
@@ -94,9 +107,9 @@ Verseのチャンネルは、パーティーチャット、ささやき、プレ
 
 一時停止と削除は別モノです。`Disable` / `Enable`は、メンバーを残したまま誰も送れなくするので、カットシーンやロビーに向いています。島のVerseチャンネルは、`GetTextChannels`で全部取れます。
 
-`RemoveChatChannel`は登録を外す操作で、プレイヤーは島の既定のGame Chatに戻ります。作り直す場合は、先にエージェントグループを空にしてから登録してください。空にしないと、新しいチャンネルが同じグループを使い、全員が元の部屋に戻ってしまいます。
+`RemoveChatChannel`は登録を外す操作で、プレイヤーは島のデフォルトのGame Chatに戻ります。作り直す場合は、先にエージェントグループを空にしてから登録してください。空にしないと、新しいチャンネルが同じグループを使い、全員が元の部屋に戻ってしまいます。
 
-途中参加にも気を付けます。脱落を拾う購読は、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
+途中参加にも気を付けます。脱落を拾うサブスクライブは、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
 
 ## 関連
 - [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)（AIのNPCと話すためのvoice_channel）

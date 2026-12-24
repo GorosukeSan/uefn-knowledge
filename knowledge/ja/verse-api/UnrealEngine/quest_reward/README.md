@@ -1,7 +1,59 @@
 # quest_reward
 
-> 要約: クエストが参加者へ渡す報酬の単位を表す抽象クラス。サブクラス化してアイテムなどを付与する。付与イベント `GrantEvent` を持つ。
+> 要約: クエストの報酬1つ分です。継承して、渡す処理を`OnGrant`に書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
+
+## 使い方
+次の例は、受け取る人のコインを増やす報酬です。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+# ラウンドの間だけ使うコインの記録
+coin_book := class:
+    var Coins:[agent]int = map{}
+
+    Add(Agent:agent, Amount:int)<transacts>:void =
+        Current := Coins[Agent] or 0
+        if (set Coins[Agent] = Current + Amount) {}
+
+coin_reward := class(quest_reward):
+    Book:coin_book
+    Amount:int
+
+    OnGrant<override>(Memberships:[]quest_membership)<transacts>:void =
+        for:
+            Membership : Memberships
+            Participant := agent_quest_participant[Membership.Participant]
+        do:
+            Book.Add(Participant.Agent, Amount)
+```
+
+`OnGrant`には、受け取る人がまとめて1回で届きます。人数分呼ばれるわけではないので、中で`for`を使って配ります。
+
+作るときは、`Name`、`Description`、`ShortDescription`、`Icon`も渡します。どれか1つでも抜けるとエラー3600です。
+
+## 動きと注意点
+### 使えない関数がある
+`OnGrant`は`<transacts>`なので、ロールバックできない処理は呼べません。スコアマネージャーの`Activate`などのデバイスの関数を直接呼ぶと、エラーV3512になります。その場合は、報酬の`GrantEvent`をサブスクライブして、そちらで呼びます。
+
+### 渡さない条件を付ける
+断り方は2つあり、結果が違います。
+
+| オーバーライドする関数 | 断ったとき |
+| --- | --- |
+| `CanGrant` | だれにも渡らず、`Grant`はエラーを返す |
+| `CanReceive` | その人だけ外れる。`Grant`は成功のまま |
+
+「この報酬は今は配らない」なら`CanGrant`、「もう持っている人には渡さない」なら`CanReceive`です。`CanReceive`で全員が外れても、`OnGrant`は空の配列で1回呼ばれました（v44.00）。
+
+### 自分で渡す
+[basic_quest](../basic_quest/README.md)に入れた報酬は自動で渡ります。クエストの外で使うときだけ`Grant`を呼びます。同じ人を2回並べて渡しても、渡るのは1回だけです（v44.00）。
+
+だれが受け取れるかを先に見せたいなら`Preview`を使います。実際には何も渡りません。
 
 ## 宣言
 ```verse
@@ -31,15 +83,20 @@ quest_reward<native><public> := class<abstract><unique><castable>(has_icon, has_
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `GrantEvent` | `GrantEvent<native><final><public>:listenable(quest_reward_grant_event_data) = external {}` | `Grant` が受け取り手を `OnGrant` に渡した後に通知する。 |
+| `GrantEvent` | `listenable(quest_reward_grant_event_data)` | 報酬を渡した |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Grant](Grant.md) | この報酬を `Memberships` に付与し、`OnGrant` に渡した所属を返す。`CanGrant` を確認し、`CanReceive` が受け入れる所属を残し、重複を除いて `OnGrant` に渡す。 |
-| [Preview](Preview.md) | `Grant` がいま支払うはずの `quest_membership` の配列を返す。支払いやイベント発火は行わない。 |
-| [CanGrant](CanGrant.md) | この報酬を付与できるかどうかを返す。既定では成功し、拒否はエラーの戻り値で表す。 |
-| [CanReceive](CanReceive.md) | `Membership` がこの報酬を受け取れるなら成功する。既定では成功し、拒否された所属は付与から外れるだけで、`Grant` のエラーにはならない。 |
-| [OnGrant](OnGrant.md) | `CanReceive` が受け付けた `Memberships` に対して、この報酬を実際に届ける。 |
+| `OnGrant` | 渡す処理を書く |
+| `CanGrant` | この報酬を配ってよいか |
+| `CanReceive` | その人が受け取ってよいか |
+| `Grant` | 渡して、受け取った人を返す |
+| `Preview` | 今渡したらだれが受け取るかを返す |
+
+## 関連
+- [basic_quest](../basic_quest/README.md)
+- [entitlement_quest_reward](../entitlement_quest_reward/README.md)
+- [quest_reward_grant_event_data](../quest_reward_grant_event_data/README.md)

@@ -23,7 +23,7 @@
 
 ### 3. Build "things you can pick up" with Scene Graph
 - Just `AddComponents` a mesh, `item_component` and `fort_item_pickup_interactable_component` to a bare `entity{}` and it becomes a pickable item. To put it in the world, use `item_component.Drop[transform]`.
-- Pickup is judged by whether the result of `ChangeInventoryEvent.Await()` is Some (went into an inventory) or None (went to the world).
+- Pickup is judged by whether the result of `ChangeInventoryEvent.Await()` has a value in `CurrentInventory` (went into an inventory) or `false` (went to the world).
 - "One per person" receives `add_item_query_event` and returns `Query.AddError(...)` (works for both pickup and granting). For simple cases `MaxStackSize = 1` is enough.
 - To detect holder changes (equipped / inventory), wait on `race(ChangeEquippedEvent, ChangeInventoryEvent)` and put it in a base that calls attach/detach only when something changed.
 
@@ -54,21 +54,22 @@
 - For handling custom items after handing them out, such as save data, team changes, drops and holding → [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md).
 
 ### 9. Rarity and appearance settings (v43.00 to v43.12)
-- The value of `rarity_component` is a constant on the Fortnite side, not a Verse class. Confirm the type in the digest and read and write the constant first.
+- Set the rarity of a Fortnite item by putting a value such as `FortniteRarities.Epic` into `Rarity` of its `rarity_component`. Prefer these over the `/Verse.org/SceneGraph` classes such as `epic_rarity{}`.
 - An item prefab's rarity is a subobject, and the default is `RarityPrivate`. Replacing it with a subobject of the correct class (the engine's rarity class) made it settable. A reference to the standard rarity (Common) can be rejected by the project's asset reference policy.
 - Standard weapon components that are `class<internal>` / `var<private>` in Verse (such as `fort_trace_weapon_component`) can be neither inherited nor overridden, so do the adjustment with "a dedicated component that remembers the prefab's initial values and applies values when the rarity changes" (an extension of section 5).
 
 ### 10. `AddItem` vs `AddItemDistribute`, and the number of hotbar slots
 - `inventory_component.AddItem` puts the item only into that inventory and does not look at child inventories. `AddItemDistribute` searches child inventories too for a place. A player's inventory is split into child inventories such as weapons, building and harvesting tools.
-- Which child it goes into depends on `item_component.Categories`. An item without the `WorldItem` category goes into the weapon hotbar only when there is no other room. If it "does not show in the hotbar", check the categories.
+- Whether it goes into the weapon hotbar is affected by `item_component.Categories`. An item without the `WorldItem` category goes into the weapon hotbar only when there is no other room. If it "does not show in the hotbar", check the categories.
 - The number of hotbar slots can be changed with `fort_inventory_weapon_hotbar_component.SetMaxSlots(count)`. Find the component with `FindDescendantComponents` as in 2 ([InventorySlots](InventorySlots.md)).
 
-### 11. Putting a template ability (`template_ability`) on an item
-- The official docs give these steps. Enable Scene Graph and Custom Items and Inventory in the project settings.
+### 11. Putting a template ability (`fort_template_ability`) on an item
+- The official docs give these steps in the editor. Enable Scene Graph and Custom Items and Inventory in the project settings.
 - Attach `item_component` (at least one entry in `Categories`) and `fort_item_ability_component` to the item prefab.
-- Add `template_ability` to `fort_item_ability_component.ItemAbilities` and set `InputTrigger` (an input action asset), `TargetQuery` (`self_ability_target_query` to apply to yourself) and `AbilityElements` (the sequence of effects applied together or with delays). To make it usable only while equipped, add it to `ItemEquippedAbilities`.
-- Example effects: `fort_ability_status_effect_burn_point` (periodic health damage) and `fort_ability_status_effect_pepper_point` (movement speed up). Each effect can have `StatusEffectDuration` and `Time`.
+- Add `fort_template_ability` to `fort_item_ability_component.ItemAbilities` and set `InputTrigger` (an input action asset), `TargetQuery` (`fort_self_ability_target_query` to apply to yourself) and `AbilityElements` (the sequence of effects applied together or with delays). To make it usable only while equipped, add it to `ItemEquippedAbilities`.
+- Example effects: `fort_ability_status_effect_burn_point` (damage at regular intervals) and `fort_ability_status_effect_pepper_point` (movement speed up). Each effect can have `StatusEffectDuration` and `Time`.
 - To grant it, pass the item entity made from the prefab to `AddItem` of the player's weapon hotbar component.
+- In Verse, passing a `fort_template_ability` to `AddItemAbility` does not match the type (V3509). To do it from Verse alone, call `Use` and `Cancel` as the item is equipped and unequipped ([fort_item_ability_component](../../verse-api/Fortnite/fort_item_ability_component/README.md) has an example).
 - There is also a way to attach particles to body parts from Verse alone, with no item or editor settings: put `fort_ability_particle_system_element_span` in a `fort_template_ability` and `Use` it on the character entity (seen on v44.10).
 
 ### 12. Star Wars Force powers
@@ -86,7 +87,7 @@
 ### 14. Grant items handed out by Verse after the round has started
 - On v44.10, inventory is reset at round start. If you hand out immediately in `OnSimulate` or `PlayerAddedEvent`, `AddItem` returns success and the item reads as being in the hotbar, but it disappears when the round starts.
 - Hand out inside the function passed to `SubscribeRoundStarted` of `Entity.GetFortRoundManager[]`. If the round has already started it is called at once. For late joiners, hand out in `PlayerAddedEvent` (only during a round), and clear the "already given" record at round start.
-- A held item (`held_item_template`) causes an error with `AddItemDistribute` to the player's root inventory. Find the weapon hotbar and `AddItem`.
+- For a held item (`held_item_template`), find the weapon hotbar and call `AddItem`, as in the example.
 
 An example that gives everyone an item at round start (type-checked, v44.00; late-join handling omitted).
 

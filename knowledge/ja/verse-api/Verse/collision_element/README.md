@@ -1,7 +1,30 @@
 # collision_element
 
-> 要約: 1 つの体積と 1 つの collision_profile を持つ体積の基底（CollisionProfile を変えられる）。
+> 要約: 球や箱など、一つの形をまとめて扱うための型です。当たりの結果の`TargetVolume`で受け取ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+自分で作るときは、[collision_sphere](../collision_sphere/README.md)、[collision_box](../collision_box/README.md)、[collision_capsule](../collision_capsule/README.md)、[collision_point](../collision_point/README.md)のどれかを使います。この型の名前を書くのは、どの形でも受け取れる関数を作るときくらいです。
+
+## 使い方
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 調べる範囲を、球でも箱でも渡せるようにする
+CountTouching<public>(Center:entity, Area:collision_element)<transacts>:int =
+    Others := for:
+        Hit : Center.FindOverlapHits(Center.GetGlobalTransform(), Area)
+        Hit.TargetMeshHandle.GetEntity[] <> Center
+    do:
+        Hit
+    Others.Length
+```
+
+## 動きと注意点
+- `CollisionProfile`を変えても、調べる相手は絞れません。v44.00で、すべてを無視する`IgnoreAll`の形を渡しても、`FindOverlapHits`と`FindSweepHits`は相手を返しました。相手は、受け取ったあとの条件で絞ります。
+- メッシュに当たったときの`TargetVolume`は、球や箱とは限りません。digestによると三角形の形が入ることもあるので、`collision_sphere[Hit.TargetVolume]`のような変換は、失敗する前提で書きます。
 
 ## 宣言
 ```verse
@@ -12,28 +35,10 @@ collision_element<native><public> := class<abstract>(collision_volume):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CollisionProfile` | `var CollisionProfile<public>:collision_profile = external {}` | この volume の collision_profile。 |
+| `CollisionProfile` | `collision_profile` | 物理での、ほかの物との関わり方。 |
 
-## 実機での挙動
-- v44.10: 作って置いただけでは人は乗れず、壁にもならない。`FindOverlapHits` / `FindSweepHits` に渡す形として使う。当たりの結果で得た `TargetVolume` を書き換えても元の mesh は変わらない（→ MeshCollision）
-- v44.00: `cube の中心で、CollisionProfile を IgnoreAll / OverlapAll にした球の FindOverlapHits` → `ignoreAll hits=1 overlapAll hits=1`
-- v44.00: `別の形・別のプロファイル: 球ではなく collision_box、DynamicIgnoreAll / StationaryBlockAll / StationaryOverlapAll で cube の中心の FindOverlapHits。離れた位置を対照に置く` → `box at cube center: DynamicIgnoreAll=1 StationaryBlockAll=1 StationaryOverlapAll=1 | control, box 500 above: IgnoreAll=0 OverlapAll=0`
-- v44.00: `別のクエリ: FindSweepHits でも IgnoreAll の球が当たるか。Queryable := false の球と比べる（FindOverlapHits も）` → `sweep through cube: IgnoreAll=1 BlockAll=1 IgnoreAll+Queryable=false=1 | overlap at center: IgnoreAll=1 Queryable=false=1`
-
-## 仕様
-- digest の説明どおりなら `Ignore` の組はクエリで検出されないはずだが、UEFN 実機の記録では、`CollisionProfile` を `IgnoreAll` にした球・箱でも `FindOverlapHits` と `FindSweepHits` が 1 件返った（`OverlapAll` と同じ。`Queryable := false` でも 1 件）。クエリでは `IgnoreAll` で除外されていない。
-
-## 注意点
-- FindOverlapHits では、球の CollisionProfile を IgnoreAll にしても重なりは返る（OverlapAll と同じ 1 件）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# 当たった体積が球なら半径を返す
-RadiusOf(Hit:overlap_hit):float =
-    if (S := collision_sphere[Hit.TargetVolume]) then S.Radius else -1.0
-```
+## 関連
+- [collision_volume](../collision_volume/README.md)
+- [collision_profile](../collision_profile/README.md)

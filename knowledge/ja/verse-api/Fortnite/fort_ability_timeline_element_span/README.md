@@ -1,7 +1,13 @@
 # fort_ability_timeline_element_span
 
-> 要約: アビリティのタイムラインで、区間にわたる要素の基底クラス。`Timeline` の要素を継承する。
+> 要約: 能力の「この間ずっと起きること」の土台になる型です。パーティクルや能力値の変化がこれを継承しています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
+
+## 使いどころ
+この型を直接使うことはありません。どの`…_span`にも、始まりと終わりの秒数があります。自分の処理を差し込むときは[fort_ability_span](../fort_ability_span/README.md)を継承します。
+
+## 動きと注意点
+パーティクルのspanで`EndTime := Inf`を試すと、続かずにすぐ終わりました。同じ能力に0.5秒のpointがあるときは、そこで終わりました（v44.10）。止めるまで続けたい場合は`100000.0`のような長い時間を入れます。
 
 ## 宣言
 ```verse
@@ -17,7 +23,10 @@ fort_ability_timeline_element_span<native><public> := class<concrete>((/Verse.or
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BeginTime` `@editable` | `var BeginTime<override>:float = external {}` |  |
-| `EndTime` `@editable` | `var EndTime<override>:float = external {}` |  |
+| `BeginTime` | `float` | 始まる秒数。 |
+| `EndTime` | `float` | 終わる秒数。`BeginTime`以上にします。 |
+
+## 関連
+- [fort_template_ability](../fort_template_ability/README.md)

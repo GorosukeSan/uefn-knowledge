@@ -1,7 +1,42 @@
 # healthful
 
-> 要約: 体力の状態を持ち、倒されうる Fortnite オブジェクトが実装するインターフェース。
+> 要約: 体力の今の値と上限を、読んだり直接決めたりするインターフェースです。`fort_character`が持っています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
+
+## 使いどころ
+体力バーを自作する、ラウンド開始時に全員を同じ体力にそろえる、体力200の役を作る、といったときに使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# ボタンを押した人を、体力の多い役にする
+tank_role_device := class(creative_device):
+    @editable
+    Button:button_device = button_device{}
+
+    @editable
+    TankHealth:float = 200.0
+
+    OnBegin<override>()<suspends>:void =
+        Button.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        if (Character := Agent.GetFortCharacter[]):
+            Character.SetMaxHealth(TankHealth)
+            Character.SetHealth(TankHealth)
+```
+
+体力バーの長さは`GetHealth() / GetMaxHealth()`で出せます。
+
+## 動きと注意点
+`SetHealth(0.0)`では倒せません。1.0より下にはならないためで、倒すときは[damageable](../damageable/README.md)の`Damage`を使います。
+
+`SetMaxHealth`は、今の体力も同じ割合で動かします。体力100のときに上限を50にすると体力も50になり、100に戻すと体力も100に戻りました（v44.00）。上限を変えた後に、必要な値を`SetHealth`で入れ直すと確実です。
+
+復帰すると新しいキャラクターになります。上限は`GetMaxHealth()`で確かめ、違っていれば設定し直します。
 
 ## 宣言
 ```verse
@@ -25,12 +60,9 @@ healthful<native><public> := interface<epic_internal>:
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetHealth](GetHealth.md) | オブジェクトの現在の体力を返す。値は0.0から`GetMaxHealth`の間。 |
-| [SetHealth](SetHealth.md) | （fort_character など）体力を設定する。最大値を超える値・0 以下の扱いを確認。 |
-| [GetMaxHealth](GetMaxHealth.md) | オブジェクトの最大体力を返す。値は1.0からInfの間。 |
-| [SetMaxHealth](SetMaxHealth.md) | オブジェクトの最大体力を設定する。値は1.0以上に収められ、現在の体力は新旧の最大体力の比率に応じて増減する。 |
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| `GetHealth` | 今の体力。 |
+| `SetHealth` | 体力を決めます。1.0〜上限に収まります。 |
+| `GetMaxHealth` | 体力の上限。 |
+| `SetMaxHealth` | 上限を変えます。今の体力も同じ割合で変わります。 |

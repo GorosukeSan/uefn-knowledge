@@ -1,7 +1,16 @@
 # camera_transition_initial_orientation
 
-> Summary: Controls the initial orientation of the incoming camera when a `camera_transition` starts.
+> Summary: Which way the incoming camera faces first after a switch.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+As of v44.10, no public function or field takes this value. [camera_transition](../camera_transition/README.md) only lets you set `Blend` and `Duration`. To match the direction after a switch, rotate the camera's entity in code.
+
+| Value | First direction |
+| --- | --- |
+| `PreviousYawPitch` | The same direction as the previous camera |
+| `PreviousAbsoluteTarget` | Toward the place the previous camera last looked at |
+| `PreviousRelativeTarget` | Toward that place, shifted by how far things have moved and turned since |
 
 ## Declaration
 ```verse
@@ -18,8 +27,5 @@ camera_transition_initial_orientation<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4110}` (usable in projects uploaded with v41.10 or later)
 
-## Behavior summary
-- Values can be compared with `=` (the same values match, different values do not) (v44.00).
-
-## Behavior in the editor
-- v44.00: `Name the values of camera_transition_initial_orientation with case and compare with =` → `a=PreviousYawPitch b=PreviousRelativeTarget equal=f self=t`
+## Related
+- [camera_transition](../camera_transition/README.md)

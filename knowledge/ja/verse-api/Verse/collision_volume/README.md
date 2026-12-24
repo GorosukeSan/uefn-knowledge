@@ -1,7 +1,16 @@
 # collision_volume
 
-> 要約: 衝突形状の基底（Collidable・Queryable の切り替えとローカル transform）。
+> 要約: 当たり判定の形すべての基底クラスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+`FindOverlapHits`と`FindSweepHits`が受け取る形の型で、結果の`SourceVolume`もこの型です。実際に作って渡すのは[collision_sphere](../collision_sphere/README.md)や[collision_box](../collision_box/README.md)で、この型を直接作ることはありません。
+
+ここにある`Collidable`と`Queryable`は、形ごとの切り替えです。壁を通れるようにするといった、置いてあるメッシュの当たりを変えたいときは、[mesh_component](../mesh_component/README.md)の同じ名前のフィールドを使います。
+
+## 動きと注意点
+- 当たりの結果から取った形を書き換えても、相手は変わりません。結果はコピーです（v44.10）。
+- 自分で作った形は、`Collidable`も`Queryable`も`true`で始まります。`Queryable`を`false`にした球を`FindOverlapHits`に渡しても、結果は変わりませんでした（v44.00）。
 
 ## 宣言
 ```verse
@@ -21,20 +30,16 @@ collision_volume<native><public> := class<abstract>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Collidable` | `var Collidable<public>:logic = external {}` | この volume の衝突を有効/無効にする。 |
-| `Queryable` | `var Queryable<public>:logic = external {}` | この volume に対する空間クエリを有効/無効にする。 |
+| `Collidable` | `logic` | ぶつかる対象にするか。 |
+| `Queryable` | `logic` | 調べる関数の対象にするか。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetLocalTransform](GetLocalTransform.md) | 体積のローカル transform を返す。 |
-| [SetLocalTransform](SetLocalTransform.md) | 体積の、持ち主（entity の component など）に対するローカル transform を設定する。 |
+| `GetLocalTransform` | 持ち主から見た位置を返す。作っただけの形では、原点で大きさ1。 |
+| `SetLocalTransform` | 持ち主から見た位置を変える。 |
 
-## 実機での挙動
-- v44.10: 作って置いただけでは人は乗れず、壁にもならない。`FindOverlapHits` / `FindSweepHits` に渡す形として使う。当たりの結果で得た `TargetVolume` を書き換えても元の mesh は変わらない（→ MeshCollision）
-- v44.00: `collision_sphere / collision_box を作っただけのときの Collidable・Queryable` → `sphere=(collidable=true,queryable=true) box=(collidable=true,queryable=true)`
-
-## 仕様
-- 実機: `collision_sphere` / `collision_box` を作っただけの `Collidable` と `Queryable` はどちらも true。
+## 関連
+- [見えない壁を作る](../../../uefn/02_SceneGraphDesign/MeshCollision.md)

@@ -1,7 +1,37 @@
 # collision_capsule
 
-> 要約: Up 軸に沿ったカプセルの体積（Radius と Length）。
+> 要約: 当たりを調べるときに渡す、縦長で両端の丸い形です。立っている人の体の代わりに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+テレポート先に人が立てるか、敵がこの隙間を通れるかを調べるのに使います。球では背の高さを表せず、箱では角が壁に引っかかるので、人の体にはこの形が合います。
+
+## 使い方
+足元の位置を渡して、人が立てる空きがあるかを調べる例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+HasRoomForPerson<public>(Context:entity, Feet:vector3)<transacts><decides>:void =
+    BodyHeight := 150.0
+    # 床に触れないように浮かせる
+    Clearance := 10.0
+    Body := collision_capsule{Radius := 35.0, Length := BodyHeight}
+    Center := transform{Translation := Feet + vector3{Up := Clearance + BodyHeight / 2.0}}
+    Blockers := for (Hit : Context.FindOverlapHits(Center, Body)):
+        Hit
+    Blockers.Length = 0
+```
+
+渡すのは足元ではなく中心です。高さの半分だけ上げないと、下半分が床に埋まります。
+
+## 動きと注意点
+- `Length`には、丸い両端も含めた全長を入れます。v43.00で測ると、中心から上下に届く長さは`Length`の半分でした。v44.10のdigestのコメントは「両端の半球の中心の間の長さ」のままで、この結果と食い違っています。ぎりぎりの隙間を調べるときは、使う版で長さを確かめておきます。
+- 太さより短い`Length`を入れても、直径より低くはなりません。`Radius`が40なら、少なくとも高さ80cmの球になります。
+- 書かないと、`Radius`は50、`Length`は100です（v44.00）。
 
 ## 宣言
 ```verse
@@ -15,24 +45,11 @@ collision_capsule<native><public> := class(collision_element):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Radius` | `var Radius<public>:float = external {}` | カプセルの半径。 |
-| `Length` | `var Length<public>:float = external {}` | カプセルの円柱部分の長さ（両端の半球の中心間の距離）。 |
+| `Radius` | `float` | 太さの半径（cm、デフォルト50）。 |
+| `Length` | `float` | 両端の丸みも含めた縦の長さ（cm、デフォルト100）。 |
 
-## 実機での挙動
-- v44.10: 作って置いただけでは人は乗れず、壁にもならない。`FindOverlapHits` / `FindSweepHits` に渡す形として使う。当たりの結果で得た `TargetVolume` を書き換えても元の mesh は変わらない（→ MeshCollision）
-- v44.00: `collision_capsule{} の既定値と、B の 200 上に Length 400 / 100 のカプセル` → `default=(R=50.000000,L=100.000000) tall=hits=15 hitOther=true withSourceComponent=0 short=hits=0 hitOther=false withSourceComponent=0`
-
-## 仕様
-- フィールドは `Radius`（既定 50.0）と `Length`（既定 100.0）。UEFN 実機の記録: `default=(R=50.000000,L=100.000000)`。
-- UEFN 実機の記録: B の 200 上に置いた Length 400 のカプセルは 15 件、Length 100 は 0 件（円柱部分が長いほど届く）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-TotalHeight(C:collision_capsule):float =
-    C.Length + 2.0 * C.Radius
-```
+## 関連
+- [プレイヤーのテレポートとスタシス](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)
+- [Scene Graphの制約](../../../uefn/02_SceneGraphDesign/SceneGraphApiConstraints.md)

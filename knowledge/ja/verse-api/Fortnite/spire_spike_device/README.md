@@ -1,7 +1,56 @@
 # spire_spike_device
 
-> 要約: 破壊すると戦利品を落とす、破壊可能な環境プロップのデバイス。プレイヤーが近づくとノックバック攻撃を行い、ノックバックや破壊のイベントを持つ。
+> 要約: 近づいた人をノックバックさせる柱です。壊すとアイテムを落とします。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+「飛ばされる前に壊せるか」を競う、宝箱と罠を兼ねた障害物です。撃ってくる敵が欲しい場合は[scout_spire_device](../scout_spire_device/README.md)を使います。
+
+ノックバックされた人は、ダメージも落下ダメージも受けません。倒すための罠ではなく、位置を崩すための罠です。
+
+## 使い方
+次の例は、近づいただけでは反応せず、撃たれるとチャージを始める柱です。壊すと、30秒後にまた現れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+shot_charged_spike_device := class(creative_device):
+
+    @editable
+    Spike:spire_spike_device = spire_spike_device{}
+
+    @editable
+    RespawnSeconds:float = 30.0
+
+    OnBegin<override>()<suspends>:void =
+        set Spike.ShouldChargeKnockbackOnPlayerProximity = false
+        set Spike.ShouldKnockbackChargeFromTakingDamage = true
+        set Spike.KnockbackChargeTimerLength = 2.0
+        set Spike.KnockbackTriggerRange = 6.0
+        # 開始時に出ていない設定でも動くように、1 本目もここで出す
+        Spike.Spawn()
+        loop:
+            Spike.DestroyEvent.Await()
+            Sleep(RespawnSeconds)
+            Spike.Spawn()
+```
+
+チャージが始まるきっかけは2つあり、別々に切り替えられます。
+
+- `ShouldChargeKnockbackOnPlayerProximity`: 人が範囲に入ったとき
+- `ShouldKnockbackChargeFromTakingDamage`: ダメージを受けたとき
+
+ダメージの方は、チャージ中に撃たれると最初からやり直しになります。撃ち続けている間はノックバックが来ないので、連射できる武器が有利です。
+
+コードから動かす場合は、`ChargeKnockback`でチャージを始め、`Knockback`ですぐに発動させます。
+
+## 動きと注意点
+- `KnockbackChargeTimer`（残り時間）に値を入れると、今の残りだけでなく、次からのチャージの長さも変わります。チャージしていないときに読むと`0.0`です。
+- `KnockbackTriggerRange`は、反応する距離とノックバックが届く範囲を兼ねています。単位はメートルで、2〜10です。
+- アイテムを落とすのは`Destroy`の方で、`Despawn`では落としません。`CanGrantItems`を`false`にすると、壊しても落とさなくなります。
+- `CurrentHealth`に`0.0`以下を入れると壊れます。`MaxHealth`を変えると、今の体力も同じ比率で増減します。
 
 ## 宣言
 ```verse
@@ -75,30 +124,30 @@ spire_spike_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `KnockbackEvent` | `KnockbackEvent<public>:listenable(tuple()) = external {}` | Spire Spike がノックバック能力を使ったときに発生する。 |
-| `DestroyEvent` | `DestroyEvent<public>:listenable(?agent) = external {}` | Spire Spike が破壊されたときに発生する。破壊した `agent` がいれば含まれる。 |
-| `CurrentHealth` | `var CurrentHealth<public>:float = external {}` | Spire Spike の現在の体力。`0.0` 以下に設定すると Spire Spike は破壊される。上限は MaxHealth。 |
-| `MaxHealth` | `var MaxHealth<public>:float = external {}` | Spire Spike の最大体力。`1.0` 以上であること。現在の体力は、古い MaxHealth と新しい MaxHealth の比率に応じて増減する。 |
-| `IsInvulnerable` | `var IsInvulnerable<public>:logic = external {}` | Spire Spike がダメージを受けるかどうかを決める。 |
-| `CanGrantItems` | `var CanGrantItems<public>:logic = external {}` | Spire Spike が破壊されたときに戦利品を落とすかどうかを決める。 |
-| `ShouldChargeKnockbackOnPlayerProximity` | `var ShouldChargeKnockbackOnPlayerProximity<public>:logic = external {}` | プレイヤーが発動範囲に入ったら、ノックバック能力のチャージを始めるかどうかを決める。 |
-| `ShouldKnockbackChargeFromTakingDamage` | `var ShouldKnockbackChargeFromTakingDamage<public>:logic = external {}` | ダメージを受けたときにノックバックのチャージタイマーを開始するかどうかを決める。タイマーが動作中でこれが true なら、ダメージを受けるとタイマーが最初から始まる。 |
-| `KnockbackTriggerRange` | `var KnockbackTriggerRange<public>:float = external {}` | 近接カウントダウンを始めるためにプレイヤーが入る必要がある距離（メートル）。ノックバック能力が影響する対象の範囲でもある。`2.0` から `10.0` の範囲に収められる。 |
-| `HorizontalKnockbackMultiplier` | `var HorizontalKnockbackMultiplier<public>:float = external {}` | ノックバック能力の水平方向の力。`0.0` から `100.0` の範囲に収められる。 |
-| `VerticalKnockbackMultiplier` | `var VerticalKnockbackMultiplier<public>:float = external {}` | ノックバック能力の垂直方向の力。`0.0` から `100.0` の範囲に収められる。 |
-| `AdditionalVerticalKnockback` | `var AdditionalVerticalKnockback<public>:float = external {}` | ノックバック能力の加算の垂直方向の力。`0.0` から `100.0` の範囲に収められる。 |
-| `ShouldKnockbackDestroyStructures` | `var ShouldKnockbackDestroyStructures<public>:logic = external {}` | プレイヤーがノックバックされて建築物にぶつかったときに、建築物を破壊するかどうかを決める。 |
-| `KnockbackChargeTimerLength` | `var KnockbackChargeTimerLength<public>:float = external {}` | タイマーの現在の状態に関係ない、ノックバックのチャージタイマーの長さ（秒）。`0.0` から `60.0` の範囲に収められる。 |
-| `KnockbackChargeTimer` | `var KnockbackChargeTimer<public>:float = external {}` | ノックバックのチャージタイマーの残り時間（秒）。`0.0` から `60.0` の範囲に収められる。設定すると、この Spire Spike の以後のノックバックのチャージタイマーの長さも設定される。動作中のタイマーがない場合、取得すると `0.0` が返る。 |
+| `KnockbackEvent` | `listenable(tuple())` | ノックバックを使ったときに届く。 |
+| `DestroyEvent` | `listenable(?agent)` | 壊れたときに届く。壊した人がいれば渡す。 |
+| `CurrentHealth` | `float` | 今の体力。`0.0`以下にすると壊れる。 |
+| `MaxHealth` | `float` | 体力の最大値（1以上）。変えると今の体力も同じ比率で変わる。 |
+| `IsInvulnerable` | `logic` | ダメージを受けないようにするか。 |
+| `CanGrantItems` | `logic` | 壊れたときにアイテムを落とすか。 |
+| `ShouldChargeKnockbackOnPlayerProximity` | `logic` | 人が範囲に入るとチャージを始めるか。 |
+| `ShouldKnockbackChargeFromTakingDamage` | `logic` | ダメージでチャージを始めるか。チャージ中なら最初からやり直す。 |
+| `KnockbackTriggerRange` | `float` | 反応する距離と、ノックバックが届く範囲（2〜10m）。 |
+| `HorizontalKnockbackMultiplier` | `float` | 横へ飛ばす力（0〜100）。 |
+| `VerticalKnockbackMultiplier` | `float` | 上へ飛ばす力（0〜100）。 |
+| `AdditionalVerticalKnockback` | `float` | 上へ飛ばす力に加算する分（0〜100）。 |
+| `ShouldKnockbackDestroyStructures` | `logic` | 飛ばされた人がぶつかった建築物を壊すか。 |
+| `KnockbackChargeTimerLength` | `float` | チャージの長さ（0〜60秒）。 |
+| `KnockbackChargeTimer` | `float` | チャージの残り時間（0〜60秒）。入れると、次からの長さも変わる。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Destroy` | スパイアスパイクを破壊する。ルートをドロップする。`Instigator` は破壊の発信元（`?agent`）。 |
-| `Spawn` | スパイアスパイクをスポーンする。`CurrentHealth` を最大体力へ戻し、動作中のタイマーもリセットする。 |
-| `Despawn` | スパイアスパイクをデスポーンする。ルートはドロップしない。 |
-| `IsSpawned` | スパイアスパイクが現在スポーンしているかを返す。失敗することがある（`<decides>`）。 |
-| `Knockback` | スパイアスパイクにノックバック能力を今すぐ発動させる。 |
-| `ChargeKnockback` | ノックバックのチャージタイマーを強制的に開始する。すでに動作中なら再始動する。 |
+| `Destroy` | 壊してアイテムを落とす。壊した人を`?agent`で渡せる。 |
+| `Spawn` | 出現させる。体力は最大値に戻り、動いているタイマーもリセットされる。 |
+| `Despawn` | アイテムを落とさずに消す。 |
+| `IsSpawned` | 出現していれば成功する。 |
+| `Knockback` | すぐにノックバックを使う。 |
+| `ChargeKnockback` | チャージを始める。チャージ中なら最初からやり直す。 |

@@ -80,7 +80,7 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ```verse
                     Scale := vector3{}
 ```
-キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`の既定値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
+キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`のデフォルト値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ### 同じ形のキーフレームは、forの戻り値で作る
 ```verse

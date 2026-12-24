@@ -1,7 +1,15 @@
 # cosmetic_prefab
 
-> 要約: cosmetic 用の entity prefab。icon_component と description_component が、cosmetic のアイコン、名前、説明文を提供する。
+> 要約: 見た目のアイテムの中身になるprefabです。名前、説明、アイコンのcomponentがまとまっています。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+
+## 使い方
+Fortniteのアウトフィットを作るときは、これを直接ではなく、体型ごとの土台（[masculine_medium_outfit_template](../../Fortnite/masculine_medium_outfit_template/README.md)など）を元にします。
+
+この型が出てくるのは、`cosmetic`の`Styles`にprefabのクラスを入れるときです。渡すのは`my_prefab{}`のような値ではなく、`my_prefab`というクラスの名前です。
+
+## 動きと注意点
+着せ替え画面に出る名前と絵は、このprefabの`DescriptionComponent`と`IconComponent`に入れた物です。土台から作っただけだと、土台の名前がそのまま出ます。
 
 ## 宣言
 ```verse
@@ -18,11 +26,14 @@ cosmetic_prefab<native><public> := class<concrete>(entity):
     DescriptionComponent<native><public>:description_component = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CosmeticComponent` | `CosmeticComponent<native><public>:cosmetic_component = external {}` | この entity が cosmetic であることを示す。 |
-| `IconComponent` | `IconComponent<native><public>:icon_component = external {}` | この cosmetic を表すアイコンを提供する。 |
-| `DescriptionComponent` | `DescriptionComponent<native><public>:description_component = external {}` | この cosmetic の名前と説明文を提供する。 |
+| `CosmeticComponent` | `cosmetic_component` | 見た目のアイテムであることを示すcomponent |
+| `IconComponent` | `icon_component` | アイコン |
+| `DescriptionComponent` | `description_component` | 名前と説明 |
+
+## 関連
+- [cosmetic](../cosmetic/README.md)
+- [icon_component](../../Verse/icon_component/README.md)
+- [description_component](../../Verse/description_component/README.md)

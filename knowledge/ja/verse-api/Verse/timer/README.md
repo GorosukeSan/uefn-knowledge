@@ -156,9 +156,9 @@ timer<public> := class(clock, playable):
 | フィールド | 説明 |
 | --- | --- |
 | `ReferenceClock` `@editable` | もとにする時計。`SecondsSinceEpochClock`を渡します。省略できません |
-| `PlayRate` `@editable` | 進む速さの倍率。既定は1.0。負の値では終点から離れていきます |
-| `StartSeconds` `@editable` | 始まりの秒。既定は0.0 |
-| `EndSeconds` `@editable` | 終わりの秒。既定は`Inf` |
+| `PlayRate` `@editable` | 進む速さの倍率。デフォルトは1.0。負の値では終点から離れていきます |
+| `StartSeconds` `@editable` | 始まりの秒。デフォルトは0.0 |
+| `EndSeconds` `@editable` | 終わりの秒。デフォルトは`Inf` |
 
 ## 関数
 | 関数 | 説明 |

@@ -1,7 +1,78 @@
 # map_layer
-
-> 要約: グループのメンバーに、島のマップの代わりに表示するマップ。表示する中身は`View`、見た目は`Appearance`、順位は`Priority`で指定する。レイヤーは重ならない。agentが見るのは1つだけで、自分を含むグループを持つ有効なレイヤーのうち`Priority`が最も高いもの。
+> 要約: プレイヤーに見せる1枚の地図です。見せる相手・映す物・見た目・優先度をまとめて持ちます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
+
+## 使い方
+探索中の人にだけ、手描きの宝の地図を見せる例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/UI/Map }
+using { /Verse.org/AgentGroup }
+using { /Verse.org/Assets }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+treasure_map_member := class(has_map_member_info):
+    # false なら、地図の側の見た目を使う
+    Appearance<override>:?map_appearance = false
+
+treasure_map_component<public> := class<final_super>(component):
+    @editable
+    MapImage<public>:texture
+
+    # 絵が表す範囲の一辺（cm）
+    @editable
+    MapWidth:float = 20000.0
+
+    Explorers:agent_group(treasure_map_member) = agent_group(treasure_map_member){}
+    var ActiveLayer:?map_layer(treasure_map_member) = false
+
+    # ラウンドごとに動くので、毎回登録し直される
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        Layer := map_layer(treasure_map_member):
+            Group := Explorers
+            View := map_texture_source:
+                Center := vector3{}
+                Width := MapWidth
+                Image := MapImage
+            Priority := 10.0
+        Added := Entity.AddMapLayer(Layer)
+        if (Added.GetSuccess[]):
+            set ActiveLayer = option{Layer}
+        else:
+            Print("地図を登録できなかった")
+
+    OnEndSimulation<override>():void =
+        if (Layer := ActiveLayer?):
+            Removed := Entity.RemoveMapLayer(Layer)
+            if (Removed.GetError[]):
+                Print("地図の登録を外せなかった")
+        set ActiveLayer = false
+        (super:)OnEndSimulation()
+
+    ShowTo<public>(Agent:agent):void =
+        Explorers.AddMember(Agent, treasure_map_member{})
+
+    HideFrom<public>(Agent:agent):void =
+        Explorers.RemoveMember(Agent)
+```
+
+`ShowTo`で入れた人だけ地図が変わり、`HideFrom`で元に戻ります。人の出入りは`Group`に任せ、地図は1枚を使い回します。componentが終わるときは、`RemoveMapLayer`で登録を外します。
+
+## 動きと注意点
+### 見えるのは1人につき1枚
+地図は重なりません。その人が`Group`にいて有効な地図のうち、`Priority`が一番高い1枚だけが見えます。同じ値なら、後から有効になった方です。「いつもの地図に印だけ足す」ことはできないので、印も含めた絵を用意します。
+
+[map_controller_device](../map_controller_device/README.md)も同じ順番に加わります。起動したデバイスは優先度0の地図と同じ扱いで、1の地図には負け、-1の地図には勝ちました（v44.00）。必ず見せたい地図は、1以上にしておきます。
+
+### 見えているかを調べる
+`IsActiveFor[Agent]`は、本当にその人に見えているかを返します。ただし、切り替えた直後は前の結果が返るので、少し待ってから読みます（0.3秒待つと正しく読めました。v44.00）。`IsEnabled[]`の方は「止めていないか」だけなので、誰も入っていなくても成功します。
+
+### 無視される値
+`View`の幅を0以下にする、`Priority`に`NaN`を入れるといった設定は、エラーも出さずに無視され、前の値が残ります。変わらないときは、計算した値を疑ってください。
 
 ## 宣言
 ```verse
@@ -43,24 +114,22 @@ map_layer<native><public>(member_info:subtype(has_map_member_info)) := class<fin
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Group` | `Group<public>:agent_group_interface(member_info)` | このマップを見る人。 |
-| `View` | `var View<public>:map_source = external {}` | 画像と、その画像がカバーする範囲。どのレイヤーも1つ持つ。中心の成分が`NaN`、`Inf`、`-Inf`のview、または幅が`NaN`、`Inf`、`-Inf`、0、負のviewは、設定しても無視される。 |
-| `Appearance` | `var Appearance<public>:map_appearance = external {}` | グループ全体の見た目。不透明度、歩行時の不透明度、ズーム倍率が`NaN`、`Inf`、`-Inf`の見た目や、ズーム倍率が0か負の見た目は、設定しても無視される。 |
-| `Priority` | `var Priority<public>:float = external {}` | 優先度が最も高いものが勝つ。優先度が同じ場合は、agentに対して最後に有効になったsourceが勝つ（登録、有効化、agentがグループに入ったのが後のもの）。Map Controller deviceも同じ順位付けに参加する。`NaN`、`Inf`、`-Inf`を設定しても無視される。 |
+| `Group` | `agent_group_interface(member_info)` | 見せる相手の集まり。 |
+| `View` | `map_source` | 映す物と範囲。 |
+| `Appearance` | `map_appearance` | 見た目。 |
+| `Priority` | `float` | 優先度。大きい方が見える。デフォルトは0。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [UI_Map_map_layer_Variance](UI_Map_map_layer_Variance.md) |  |
-| [Enable](Enable.md) | このレイヤーを適用できるようにする。 |
-| [Disable](Disable.md) | このレイヤーの登録を外さずに、適用を止める。 |
-| [IsEnabled](IsEnabled.md) | このレイヤーが有効なら成功する。無効なら失敗する。 |
-| [IsActiveFor](IsActiveFor.md) | このレイヤーがagentに見えるマップを提供しているなら成功する。別のsourceや島のマップが提供している場合は失敗する。 |
+| `Enable` | 使えるようにする。 |
+| `Disable` | 登録したまま止める。 |
+| `IsEnabled` | 止めていなければ成功する。 |
+| `IsActiveFor` | その人に今見えていれば成功する。 |
+| `UI_Map_map_layer_Variance` | エンジンの内部用。呼べない。 |
 
-## 実機での挙動
-- v44.00: `View を Width NaN・0・-1・Inf・Center NaN で set → View.Width を読み返し（無視されるか）→ 正しい値で set` → `default=10000.000000 NaN=10000.000000 zero=10000.000000 neg=10000.000000 Inf=10000.000000 centerNaN=10000.000000 good=7000.000000 centerF=100.000000`
-- v44.00: `map_layer・map_appearance の見た目（1 段階 1 フィールド。段階ごとに撮影）` → `done`
-- v44.00: 登録した層の View と Appearance はミニマップの画面にそのとおり出た。全体の説明は まとめ → MapLayer。
-- v44.00: 既定値: Priority 0、View の Width 500。Priority に NaN・Inf を入れても 0 のまま。
+## 関連
+- [Map（登録の関数）](../Map/README.md)
+- [マップのVerse API](../../../uefn/03_UI_Presentation/MapVerseApi.md)

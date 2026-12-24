@@ -24,11 +24,11 @@ loudness_reader_component<public> := class<final_super>(component):
 
     # detector の Subscribe で、この entity を受け手にしておく
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Hearing := hearing_detection_event[SceneEvent]):
-            case (Hearing.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Hearing}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Hearing := hearing_detection_event[SceneEvent]
+            Hearing.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Hearing}
         false
 
     # もう聞こえていなければ失敗する

@@ -19,7 +19,7 @@
 
 ### 2. エディタ照合
 
-MCP（EntityToolset / SceneTools / ObjectTools / CaptureViewport）で、Island Settings、デバイス設定、地点の数、IDといったレベルの実配置値を読みます。そしてコードの前提と照らします。コードの既定値は信じず、レベルで上書きされた値を実測しましょう。
+MCP（EntityToolset / SceneTools / ObjectTools / CaptureViewport）で、Island Settings、デバイス設定、地点の数、IDといったレベルの実配置値を読みます。そしてコードの前提と照らします。コードのデフォルト値は信じず、レベルで上書きされた値を実測しましょう。
 
 次に、「配置数 × コードの組み合わせ」から、具体的なバグ候補をP1〜P3で並べます。同じイベントを複数の地点componentが全員分処理して、多重テレポートになる、といった候補です。
 

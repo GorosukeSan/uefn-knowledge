@@ -50,7 +50,7 @@ camera_switcher := class:
 - Code up to v42 has examples of `AddCamera[Camera, GlobalModifierPosition]`, **passing a modifier-position constant as the priority**. From v43 on the constant does not exist, giving 3506 Unknown identifier. Pass an explicit integer priority.
 
 #### When using a placed camera (return success as a logic)
-- This switches in a camera entity (with a `camera_component`) placed in the level. With `PushCamera` above, nothing happens when the `if` fails and the caller cannot tell. Returning success as a `logic` lets the caller branch. It is called from, for example, a switch-event handler; if `Show` returns `false`, the camera was not switched.
+- This switches in a camera entity (with a `camera_component`) placed in the level. `PushCamera` above removes the previous camera first, and if the `if` then fails, the caller cannot tell. Returning success as a `logic` lets the caller branch. It is called from, for example, a switch-event handler; if `Show` returns `false`, this camera is not shown.
 - When you create the camera entity at runtime, use the order in 6 (`AddEntities` -> `Sleep(0.0)` -> `AddModifier` -> `AddCamera`) with the same way of holding `Handles`. No complete runtime-creation sample is included (the kinds and order of modifiers vary by case).
 
 (type-checked, v44.00)
@@ -70,9 +70,9 @@ placed_camera_component<public> := class<final_super>(component):
 
     var Handles:[player]cancelable = map{}
 
-    # Caller: for example a handler for a switch event. false means nothing happened
+    # Caller: for example a handler for a switch event. false means the camera is not shown
     # (the camera is not on an entity / not in the scene / the director would contain itself,
-    #  or the player's director could not be found)
+    #  or the player's director could not be found). One shown earlier has already been removed
     Show<public>(Player:player):logic =
         Hide(Player)
         if:
@@ -106,15 +106,39 @@ placed_camera_component<public> := class<final_super>(component):
 
 ```verse
 # A look-only modifier meant for every camera (for example, a shake) goes on Presentation
-# Get Director with GetCameraDirector from 1. ShakeModifier is your own modifier(camera_state), made as in 3
+# Get Director with GetCameraDirector from 1. ShakeModifier is your own class derived from camera_modifier, made as in 3
 Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 # To remove it, call Handle.Cancel()
 ```
 
-### 3. Custom modifiers: for a subclass whose Evaluate cannot be overridden, implement modifier(camera_state)
-- `camera_modifier` is a class implementing `modifier(camera_state)` that overrides `Evaluate(InValue:camera_state)<reads>:camera_state`.
-- To change behavior of a class whose `Evaluate` cannot be overridden (a `<native>` class such as the `fort_*_camera_modifier` types), do not derive from it; write your own class that implements `modifier(camera_state)` (release notes (v44.00)).
-- Make a slightly changed `camera_state` by cloning with `CloneCameraState` / `CloneCameraBody` / `CloneCameraLens` first.
+### 3. Custom modifiers: derive from camera_modifier and override Evaluate
+To write your own, derive from `camera_modifier` and override `Evaluate(InValue:camera_state)<reads>:camera_state`. `InValue` is the result of the modifiers before it, and what you return goes to the next one.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# Changes only the location and copies everything else
+MakeMovedState<constructor>(Source:camera_state, Location:vector3)<computes> := camera_state:
+    RenderLocation := Location
+    CloneCameraState<constructor>(Source)
+
+# Keeps the camera at or above MinUp
+floor_limit_modifier := class(camera_modifier):
+    MinUp:float
+
+    Evaluate<override>(InValue:camera_state)<reads>:camera_state =
+        Location := InValue.RenderLocation
+        if (Location.Up < MinUp):
+            MakeMovedState(InValue, vector3{Left := Location.Left, Up := MinUp, Forward := Location.Forward})
+        else:
+            InValue
+```
+
+- Copy the `camera_state` with `CloneCameraState` as above and write only what changes. `CloneCameraLens` and `CloneCameraBody` copy the lens and body in the same way.
+- A class that implements `modifier(camera_state)` directly can be passed to `AddModifier`, but in v44.00 it had no effect on the camera. The [official documentation](https://dev.epicgames.com/documentation/fortnite/build-reusable-steps-with-the-modifier-stack-api-in-fortnite) also says to derive from `camera_modifier`.
+- You cannot override `Evaluate` of the `fort_*_camera_modifier` types. To change their result, stack your own modifier derived from `camera_modifier` after them. [camera_modifier](../../verse-api/Verse/camera_modifier/README.md) has a full sample that also attaches one to a camera.
 
 ### 4. Build following and framing from part modifiers (official in v44.00)
 - Official (no `@experimental`; digest (v44.00)): `fort_attach_to_entity_camera_modifier` (`TargetEntity`, `ShouldFollowTranslation` / `ShouldFollowOrientation`), `fort_boom_arm_camera_modifier` (rotates yaw / pitch from input, `BoomOffset`), `fort_offset_camera_modifier` (`TranslationOffset` / `RotationOffset`, `OffsetSpace` = Camera / Pivot / Global), `fort_collision_push_camera_modifier` (pushes out of walls, `IgnoreEntities(AndDescendants)`), `fort_set_translation_camera_modifier` / `fort_set_rotation_camera_modifier` (replace with global values), `fort_panning_framing_camera_modifier` / `fort_dolly_framing_camera_modifier` (fit `TargetEntities:[entity]float` to fixed screen positions).
@@ -127,7 +151,7 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 - Re-placing the Transform on the server every frame stutters at the server update interval.
 - Re-place only when the movement or rotation exceeds a threshold (for example 30 cm movement / 10 degrees rotation).
 - Compare angle differences with the dot product (Cos) of direction vectors rather than subtracting angles, to avoid the wrap-around at +/-180 degrees.
-- In a v43.00 session, modifiers centered on a different entity did not work, and only the manual method, "move the camera entity on the server every frame to behind the target",  worked. With v44.00's attach to entity + boom arm, an entity other than the player can also be followed.
+- In a v43.00 session, modifiers centered on a different entity did not work, and only the manual method, "move the camera entity on the server every frame to behind the target", worked. With v44.00's attach to entity + boom arm, an entity other than the player can also be followed.
 - To make a viewer's camera target a different entity, do not attach a camera to the followed object; instead "swap the target of the viewer's camera" (the viewer's input and HUD stay as they are).
 
 ### 6. Pitfalls when stacking modifiers on a runtime-created camera
@@ -162,7 +186,7 @@ set Camera.NearClippingPlaneDistance = option{10.0}
 - The set-aside procedure (v43.12): do not delete classes, `@editable` or enums, so that placed components are not dropped on save. For prefab-derived entities, remove them from the prefab itself (removing only the instance brings it back). With experimental off, MCP `RemoveComponent` rejects the class as "excluded by class filter", so remove it with editor Python, then `ApplyPrefabEdits` and save.
 
 ### 10. Blends and volumes
-- A standard camera switches with a 0.2 second linear blend (official documentation). There are four blend types, Cut / Linear / SmoothStep / SmootherStep, and the length is given in seconds.
+- A standard camera switches with a 0.2 second linear blend (official documentation). There are five blend types, Pop (instant) / Linear / SmoothStep / SmootherStep / Orbit, and the length is given in seconds ([choosing one](../../verse-api/Verse/camera_transition/README.md)).
 - To specify the next blend at runtime, use a blended camera that implements the `transition_configurable` interface (the blended_*_camera_component classes in the official sample have that shape).
 - `trigger_camera_volume_component` adds its camera, with a priority, to the player's own director only while the player is inside the volume. The default priority is 100. Among overlapping volumes the higher priority wins, and leaving it returns to the lower one.
 - `VolumeOccupancy` in the official sample keeps enter and exit one-to-one even if the same player is reported twice, for example on respawn. It is a useful reference when adding and removing cameras on volume enter and exit.

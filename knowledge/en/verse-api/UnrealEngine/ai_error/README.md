@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Conversations`
 
 ## When to use it
-You receive it from the result of [ai_session.Prompt](../ai_session/Prompt.md) and from `PromptFailureEvent` of [persona_component](../persona_component/README.md).
+You receive it from the result of [ai_session.Prompt](../ai_session/README.md) and from `PromptFailureEvent` of [persona_component](../persona_component/README.md).
 
 The AI does not always answer. Prepare a fixed line so that a conversation does not stall, and decide by the reason whether to try again. If the reason does not matter, handling the case where `GetSuccess[]` fails is enough.
 

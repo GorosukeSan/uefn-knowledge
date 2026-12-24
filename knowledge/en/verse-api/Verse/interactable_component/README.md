@@ -30,12 +30,16 @@ light_switch_component<public> := class<final_super>(component):
             loop:
                 Interactable.SucceededEvent.Await()
                 Toggle(Light)
-                # Hide the prompt while resting
-                Interactable.Disable()
-                Sleep(RestSeconds)
-                Interactable.Enable()
+                Rest(Interactable)
         else:
             Print("light_switch: interactable or light is missing")
+
+    # Hides the prompt while resting. Always turns back on, even if it ends midway
+    Rest(Interactable:interactable_component)<suspends>:void =
+        Interactable.Disable()
+        defer:
+            Interactable.Enable()
+        Sleep(RestSeconds)
 
     Toggle(Light:light_component):void =
         if (Light.IsEnabled[]):

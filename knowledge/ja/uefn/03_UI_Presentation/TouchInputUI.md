@@ -57,7 +57,7 @@ touch_ui_device<public> := class(creative_device):
         var WasTouch:logic = logic{IsTouch[Player]}
         loop:
             Sleep(0.25)
-            if (not Player.IsActive[]):
+            if (not GetPlayspace().GetPlayers().Find[Player]):
                 return
             NowTouch := logic{IsTouch[Player]}
             if (NowTouch <> WasTouch):
@@ -72,7 +72,7 @@ touch_ui_device<public> := class(creative_device):
 
 ShowOnceは、画面を出す瞬間に1回だけ判定して、その画面が出ている間は変えません。入力方法を途中で切り替えても追従しないので、追従させたい場合はWatchInputの方を使います。
 
-WatchInputは`Sleep`ループで読んで、変わったときだけUIを更新します。`Player.IsActive[]`が失敗したら（プレイヤーが抜けたら）終わります。呼び出し元は`OnBegin`の`spawn`です。
+WatchInputは`Sleep`ループで読んで、変わったときだけUIを更新します。プレイヤーが抜けて`GetPlayers()`の一覧からいなくなったら終わります。呼び出し元は`OnBegin`の`spawn`です。
 
 ### 2. タッチボタンから押下をVerseに届ける
 
@@ -102,7 +102,7 @@ ActionWidgetと枠画像をVisibilityバインドで隠すのは前提です。�
 
 ActionWidgetの絵は`IA_Interact`ですが、入力トリガーデバイスの「クリエイティブ入力 カスタム6（インタラクト）」は別のアクションです。ユーザーのキー設定によっては、標準のキーと違うことがあります。入力トリガーの「標準アクション」で選べるのは、射撃・照準・しゃがむ・ダッシュ・ジャンプだけです。
 
-Verseの`(/Fortnite.com/Input:)Character`にある入力は次のとおりです。Reload / WeaponPrimary / WeaponSecondary / Crouch / Sprint / Jump / Interact / Moveです（v44.00のdigest。Interact・InteractMapping・Moveに`@experimental`は付いていません）。カスタム6を`Character.Interact`の購読に置き換えると、案内の絵と一致します。
+Verseの`(/Fortnite.com/Input:)Character`にある入力は次のとおりです。Reload / WeaponPrimary / WeaponSecondary / Crouch / Sprint / Jump / Interact / Moveです（v44.00のdigest。Interact・InteractMapping・Moveに`@experimental`は付いていません）。カスタム6を`Character.Interact`のサブスクライブに置き換えると、案内の絵と一致します。
 
 ただしEnhanced Input版は入力の消費ができず、持っているアイテムの使用や照準も同時に出ます。消費が要る所は置き換えないでください。
 
@@ -117,11 +117,11 @@ Verseの`(/Fortnite.com/Input:)Character`にある入力は次のとおりです
 3. 位置はCanvasスロットのアンカーで決め、**Apply Canvas Transformをオンにします**（オフだと位置が無視されます）
 4. HUD ControllerデバイスのOverride Touch LayoutにそのWBPを入れて、デバイスを有効にします
 
-置かなかったボタンは既定のままです。別のレイアウトに切り替えたい場合は、別のWBPを指す別のHUD Controllerデバイスを有効にします。有効なOverride Touch Layoutが無ければ、既定のボタンに戻ります。
+置かなかったボタンはデフォルトのままです。別のレイアウトに切り替えたい場合は、別のWBPを指す別のHUD Controllerデバイスを有効にします。有効なOverride Touch Layoutが無ければ、デフォルトのボタンに戻ります。
 
 動かせるボタンは、Jump・Shoot・Crouch・Reload・Secondary Ability・Sprint・Backpack・Map Ping・Toggle Autofire・Toggle Mapです。乗り物では、Boost・Horn・Brake・Aim・Brake/Coast・Switch Seat・Throttleです。隠したボタンはタッチ端末で押せなくなるので、そのゲームで要る操作は隠さないでください。
 
-Verseで既定アクションの購読をやめた場合も、対応するタッチボタンが自動で隠れます。購読に数えられるのは、`input_events`のTriggerActivationEvent・BeginDetectEvent・DetectionOngoingEvent・EndDetectEvent・CancelActivationEventのどれかです。
+Verseでデフォルトアクションのサブスクライブをやめた場合も、対応するタッチボタンが自動で隠れます。サブスクライブに数えられるのは、`input_events`のTriggerActivationEvent・BeginDetectEvent・DetectionOngoingEvent・EndDetectEvent・CancelActivationEventのどれかです。
 
 mapping単位でまとめて隠すなら`player_input.RemoveInputMapping`、戻すなら`AddInputMapping`です。既存のmappingは、TraversalMapping（移動・ジャンプ系）とRangedWeaponMapping（武器系）です。
 

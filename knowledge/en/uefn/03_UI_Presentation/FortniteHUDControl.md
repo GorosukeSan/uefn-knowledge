@@ -112,7 +112,7 @@ hud_move_device<public> := class(creative_device):
         HUD.HideElementsForPlayer(Player, Elements)
         # If another process restores the HUD in the same frame, wait one frame and hide again only for a player who is still in the target area.
         Sleep(0.0)
-        if (Player.IsActive[], Zone.IsInVolume[Player]):
+        if (GetPlayspace().GetPlayers().Find[Player], Zone.IsInVolume[Player]):
             HUD.HideElementsForPlayer(Player, Elements)
 ```
 

@@ -1,21 +1,44 @@
-# Character (module-level functions and values)
+# Character (module)
 
-> Summary: Character (module-level functions and values)
+> Summary: The module that holds input actions for the controls Fortnite already has: jumping, sprinting, firing and so on.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Input/Character`
 
-## Values
-| Name | Declaration | Description (digest) |
-| --- | --- | --- |
-| `RangedWeaponMapping` | `RangedWeaponMapping<public>:input_mapping = external {}` |  |
-| `Reload` | `Reload<public>:input_action(logic) = external {}` |  |
-| `WeaponPrimary` | `WeaponPrimary<public>:input_action(logic) = external {}` |  |
-| `WeaponSecondary` | `WeaponSecondary<public>:input_action(logic) = external {}` |  |
-| `TraversalMapping` | `TraversalMapping<public>:input_mapping = external {}` |  |
-| `Crouch` | `Crouch<public>:input_action(logic) = external {}` |  |
-| `Sprint` | `Sprint<public>:input_action(logic) = external {}` |  |
-| `Jump` | `Jump<public>:input_action(logic) = external {}` |  |
-| `Interact` | `Interact<public>:input_action(logic) = external {}` |  |
-| `InteractMapping` | `InteractMapping<public>:input_mapping = external {}` |  |
-| `Move` | `Move<public>:input_action((/Verse.org/SpatialMath:)vector3) = external {}` |  |
+## How to use it
+Pass one to `GetInputEvents` on [player_input](../../Verse/player_input/README.md) to hear when that player presses the control. It follows the player's own key bindings, so you always listen for "the jump button".
 
-## Functions
+This waits until the player presses jump.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Input/Character }
+using { /Verse.org/Input }
+using { /Verse.org/Simulation }
+
+WaitForJump(Player:player)<suspends>:void =
+    if (Input := GetPlayerInput[Player]):
+        Input.GetInputEvents(Jump).BeginDetectEvent.Await()
+```
+
+## Behavior and notes
+- `Move` carries a `vector3` with the direction and strength of the stick. The others are `logic`.
+- The three names ending in `Mapping` are `input_mapping`s for `AddInputMapping`.
+- For keys of your own, make an input action asset ([input mapping](../../../uefn/03_UI_Presentation/MenuInputMapping.md)).
+
+## Values
+| Name | Type | Description |
+| --- | --- | --- |
+| `Move` | `input_action(vector3)` | Moving |
+| `Jump` | `input_action(logic)` | Jump |
+| `Crouch` | `input_action(logic)` | Crouch |
+| `Sprint` | `input_action(logic)` | Sprint |
+| `Interact` | `input_action(logic)` | Interact |
+| `WeaponPrimary` | `input_action(logic)` | The weapon's primary action |
+| `WeaponSecondary` | `input_action(logic)` | The weapon's secondary action |
+| `Reload` | `input_action(logic)` | Reload |
+| `TraversalMapping` | `input_mapping` | The movement controls |
+| `RangedWeaponMapping` | `input_mapping` | The ranged weapon controls |
+| `InteractMapping` | `input_mapping` | The interact controls |
+
+## Related
+- [player_input](../../Verse/player_input/README.md)
+- [input_events](../../Verse/input_events/README.md)

@@ -160,7 +160,7 @@ The lower limit on `Speed` avoids dividing by zero when `MoveSpeed` is 0.
 `Scale` in a keyframe is the amount added. The default in `transform` is 1, so leaving it out makes the mover grow on every segment. `MakeStep` keeps this in one place (section 6 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
 
 ### How to place it
-1. Create an empty entity (for example `Route`) and add `patrol_route_component`. Leave its rotation at 0 and its scale at 1.
+1. Create an empty entity (for example `Route`) and add `patrol_route_component`. You can rotate it, but leave its scale at 1. At a scale of 2 the mover also goes twice as fast.
 2. Directly under it, place the entity to move and add `mesh_component` and `keyframed_movement_component`. This is the first stop.
 3. Also directly under it, place an empty entity for each further stop and add `patrol_point_component`.
 4. Set `Order` on the points in visiting order. Using 10, 20, 30 leaves room to insert points later.
@@ -189,6 +189,9 @@ The inner `if` is separate so that `else` only means "pause". Merged into one, a
 
 #### Chase a player when one is found
 The chasing movement is in [ChasePlayer](ChasePlayer.md). Do not run `keyframed_movement_component` playback and `SetGlobalTransform` on the same entity at the same time; switch which one moves it.
+
+## Accuracy
+The mover stops within about the distance it covers in 1/30 of a second from each point (about 20 cm when `MoveSpeed` is 600).
 
 ## Anti-patterns
 - Moving the points during play: they are read once at the start, so the route does not change.

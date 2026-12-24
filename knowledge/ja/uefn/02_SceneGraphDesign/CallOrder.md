@@ -16,7 +16,7 @@ equipped_light_component<public> := class<final_super>(component):
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
-        # 何度呼ばれても増えないように、前の購読を解いてから始める
+        # 何度呼ばれても増えないように、前のサブスクライブを解除してから始める
         Unsubscribe()
         if (Item := Entity.GetComponent[item_component]):
             set Subscription = option{Item.ChangeEquippedEvent.Subscribe(OnEquippedChanged)}
@@ -49,7 +49,7 @@ equipped_light_component<public> := class<final_super>(component):
 
 アイテムを装備している間だけ、そのentityの明かりを点けるcomponentです。itemに付けたcomponentは、`AddItem`のたびに一度止まって始まり直します。つまり`OnBeginSimulation`は何度も呼ばれます。
 
-そのまま購読すると、呼ばれた回数だけ購読が増えてしまいます。そこで最初に前の購読を解いて、`OnEndSimulation`でも片付けています。「装備している間だけ」の処理は`ChangeEquippedEvent`で始めて終えると、撃破と復帰でも対で届くのでオススメです。
+そのままサブスクライブすると、呼ばれた回数だけサブスクライブが増えてしまいます。そこで最初に前のサブスクライブを解除して、`OnEndSimulation`でも片付けています。「装備している間だけ」の処理は`ChangeEquippedEvent`で始めて終えると、撃破と復帰でも対で届くのでオススメです。
 
 ## 分かったこと
 

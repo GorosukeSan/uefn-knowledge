@@ -9,7 +9,7 @@
 向きに関係なく近くにいれば気付く作りなら、[hearing_detector_component](../hearing_detector_component/README.md)の方が合います。視覚は、どちらの側にもメッシュが要りません。
 
 ## 使い方
-視界の広さを`HalfAngle`（ラジアン）、届く距離を`Range`（cm）で決めます。**どちらも初期値が無いので、Verseで作るときは必ず渡します。** そのあと[Subscribe](Subscribe.md)で受け手とフィルターを登録します。全体のコードは[Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)のサンプルを見てください。
+視界の広さを`HalfAngle`（ラジアン）、届く距離を`Range`（cm）で決めます。視界は、entityの前（Forward）の向きに伸びます。**どちらも初期値が無いので、Verseで作るときは必ず渡します。** そのあと`Subscribe`で受け手とフィルターを登録します。全体のコードは[Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)のサンプルを見てください。
 
 視界の端で「見つけた・見失った」が細かく入れ替わる場合は、`HysteresisAngle`と`HysteresisRange`に余裕を足します。見失う判定だけが広くなります。
 
@@ -74,10 +74,10 @@ sight_detector_component<native><public> := class<final_super>(component):
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
-| [OnSimulate](OnSimulate.md) | 動いている間の処理。 |
-| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
-| [Subscribe](Subscribe.md) | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
+| `OnBeginSimulation` | 始まりに呼ばれる。 |
+| `OnSimulate` | 動いている間の処理。 |
+| `OnEndSimulation` | 終わりに呼ばれる。 |
+| `Subscribe` | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
 
 ## 関連
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

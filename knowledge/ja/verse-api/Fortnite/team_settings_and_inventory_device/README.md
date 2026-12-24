@@ -1,7 +1,59 @@
 # team_settings_and_inventory_device
 
-> 要約: My Island 設定では足りないチームとインベントリの構成を提供するデバイス。敵撃破、チームメンバーの撃破・スポーン、リスポーン切れなどのイベントを持つ。
+> 要約: 1つのチームを受け持ち、そのチームの撃破・出現・リスポーン切れを知らせ、ラウンドの勝ちも決められるデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+チームの残機、チームだけが入れる部屋、「先に条件を満たしたチームの勝ち」のように、人ではなくチームで判定したいときに使います。どのチームを受け持つかはエディタの「チーム」（*Team*）で決めるので、チームの数だけ置きます。
+
+人のチームを変えるのは[class_and_team_selector_device](../class_and_team_selector_device/README.md)か[fort_team_collection](../fort_team_collection/README.md)です。ラウンドを「この人のチームの勝ち」で終わらせたいなら、[round_settings_device](../round_settings_device/README.md)の`EndRound(Agent)`も使えます。
+
+## 使い方
+次の例は、赤チームの残機を数え、尽きたら青チームの勝ちでラウンドを終わらせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+shared_lives_device := class(creative_device):
+
+    # Team を赤にしたデバイス
+    @editable
+    RedTeam:team_settings_and_inventory_device = team_settings_and_inventory_device{}
+
+    # Team を青にしたデバイス
+    @editable
+    BlueTeam:team_settings_and_inventory_device = team_settings_and_inventory_device{}
+
+    @editable
+    RedLives:int = 10
+
+    OnBegin<override>()<suspends>:void =
+        var LivesLeft:int = RedLives
+        loop:
+            RedTeam.TeamMemberEliminatedEvent.Await()
+            set LivesLeft -= 1
+            if (LivesLeft <= 0):
+                break
+        BlueTeam.EndRound()
+```
+
+`EndRound`は、そのデバイスのチームを勝者にします。負けた側ではなく、勝たせたい側のデバイスで呼ぶのがポイントです。
+
+### チームの人を調べる
+その人が味方かどうかは`IsOnTeam`、全員に何かをするなら`GetTeamMembers`です。「チーム全員がゴールしたか」を調べるときは、先に人数が0でないことを確かめてください。空の配列を`for`で回すと一度も失敗しないので、無人のチームが条件を満たしてしまいます。
+
+### 決まった場所から出し直す
+`RespawnAtPlayerSpawner(Player)`は、チームや優先度、敵との近さから合うスポナーを選んで出します。2つ目の引数にスポナーの配列を渡すと、その中から選びます。合うスポナーが無いと空からの降下になるので、必ず地上に出したい島では、使えるスポナーをチームの数だけ用意します。生きている人に呼んだときの動きは、「生存しているプレイヤーをリスポーン」（*Respawn Alive Players*）の設定で決まります。
+
+### 一時的なチーム
+エモートでほかのチームへ誘えるようにするかは、`AllowTemporaryTeamMemberInvitations`で決めます。`true`で許可、`false`で禁止、空なら島の設定に従います。誘われて移った人は、`RemoveTemporaryMemberFromTeam`で元のチームへ戻します。
+
+## 動きと注意点
+- `TeamMemberSpawnedEvent`は、最初の出現でも届きます。リスポーンだけを数えたいときは、一度出た人を覚えておきます。
+- `TeamOutOfRespawnsEvent`は、出られる回数に上限があるときのイベントです。エディタの「スポーン上限」（*Spawn Limit*）に、最初の1回も含めた回数を入れておきます。
+- `TeamMemberEliminatedEvent`は、ダウンした時点では届かず、最後まで倒されたときに届きます（[イベントの使い分け](../../../uefn/04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)）。
 
 ## 宣言
 ```verse
@@ -61,20 +113,24 @@ team_settings_and_inventory_device<public> := class<concrete><final>(creative_de
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `EnemyEliminatedEvent` | `EnemyEliminatedEvent<public>:listenable(agent) = external {}` | *Team* のメンバーが敵を脱落させたときに通知する。敵を脱落させたチームメンバーの `agent` を送る。 |
-| `TeamMemberEliminatedEvent` | `TeamMemberEliminatedEvent<public>:listenable(agent) = external {}` | *Team* のメンバーが脱落したときに通知する。脱落した `agent` を送る。 |
-| `TeamMemberSpawnedEvent` | `TeamMemberSpawnedEvent<public>:listenable(agent) = external {}` | *Team* のメンバーが出現したときに通知する。出現した `agent` を送る。 |
-| `TeamOutOfRespawnsEvent` | `TeamOutOfRespawnsEvent<public>:listenable(tuple()) = external {}` | *Team* のリスポーンがなくなったときに通知する。 |
-| `AllowTemporaryTeamMemberInvitations` | `var AllowTemporaryTeamMemberInvitations<public>:?logic = external {}` | この変数はユーザーオプション 'Dynamic Team Emotes' に対応する。値を変えても、既存の一時チームメンバーの状態には影響しない。一時チームにいるプレイヤーは、この値に関係なくチーム離脱のエモートを引き続き使える。取り得る値は、未設定なら Island Settings の全体設定を使い、TRUE ならこのチームのメンバーはエモートで他のプレイヤーを自分のチームに招待でき、FALSE ならこのチームのメンバーはエモートで他のプレイヤーをこのチームに招待できない。 |
+| `EnemyEliminatedEvent` | `listenable(agent)` | チームの誰かが敵を倒したときに届く。倒した人を渡す。 |
+| `TeamMemberEliminatedEvent` | `listenable(agent)` | チームの誰かが倒されたときに届く。倒された人を渡す。 |
+| `TeamMemberSpawnedEvent` | `listenable(agent)` | チームの誰かが出現したときに届く。その人を渡す。 |
+| `TeamOutOfRespawnsEvent` | `listenable(tuple())` | チームのリスポーンが尽きたときに届く。 |
+| `AllowTemporaryTeamMemberInvitations` | `?logic` | エモートでチームへ誘えるか。空なら島の設定に従う。変えても、すでに移っている人には影響しない。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `EndRound` | ラウンドを終了し、*Team* をラウンドの勝者にする。 |
-| [IsOnTeam](IsOnTeam.md) | `Agent` が *Team* に所属していれば成功する。失敗することがある（`<decides>`）。 |
-| [GetTeamMembers](GetTeamMembers.md) | このデバイスで定義されたチームに現在所属しているエージェントの配列を返す。 |
-| `RemoveTemporaryMemberFromTeam` | `agent` を一時チームから外し、一時チームに入る前に所属していたチームへ戻す。 |
-| `RemoveTemporaryMembersFromTeam` | このデバイスの Team Setting Value に対応する一時チームのメンバー全員を、元のチームへ戻す。デバイスが All に設定されている場合は、すべての一時チームのメンバーを元のチームへ戻す。 |
-| [RespawnAtPlayerSpawner](RespawnAtPlayerSpawner.md) | 条件（チーム一致、優先度、敵との距離など）に最も合う `player_spawner_device` から `Player` をスポーンさせる。生存中のプレイヤーに対する挙動は *Should Respawn Alive Players* 設定に従う。`SpawnerGroup` でスポナーを指定するオーバーロードもある。 |
+| `EndRound` | このチームの勝ちでラウンドを終わらせる。 |
+| `IsOnTeam` | その人がこのチームなら成功する。 |
+| `GetTeamMembers` | 今チームにいる人の配列を返す。 |
+| `RespawnAtPlayerSpawner` | 合うスポナーから出す。候補のスポナーを配列で渡す形もある。 |
+| `RemoveTemporaryMemberFromTeam` | 1人を、一時的なチームに入る前のチームへ戻す。 |
+| `RemoveTemporaryMembersFromTeam` | このチームに一時的にいる人を全員戻す。*Team*がAllなら、全チームの分を戻す。 |
+
+## 関連
+- [撃破・リスポーン・観戦と終了判定](../../../uefn/04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)
+- [全員の到着でラウンドを終わらせる（learn.gorosuke.net）](https://learn.gorosuke.net/device/progress/round-end/)

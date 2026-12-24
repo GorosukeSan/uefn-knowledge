@@ -1,7 +1,54 @@
 # persona_component
 
-> 要約: NPC のペルソナを扱うコンポーネント。性格 `Personality`、声 `Voice`、割り込みルール、聞き取り開始・終了のイベントなどを持つ。
+> 要約: 話しかけると答えるAIのNPCの、性格、声、話し方を受け持つcomponentです。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
+
+## 使いどころ
+自分で`AddComponent`する物ではありません。NPCキャラクター定義にPersonaのモディファイアを付けると、出てきたNPCに付いています。
+
+最初の性格、声、割り込みの扱いは、そのモディファイアで決められます。相手や進み具合に合わせてプレイ中に変えたいときに、NPCの行動のクラスからこのcomponentを使います。会話の準備の全体は[AIのNPCと会話](../../../uefn/04_Gameplay_Platform/ConversationsAndPersonaNpc.md)にまとめています。
+
+## 使い方
+次の例は、出てきたNPCを、ぶっきらぼうな門番にします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/AI }
+using { /UnrealEngine.com/Conversations }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+GatekeeperText<localizes>:message = "ぶっきらぼうな門番。返事は短い。門の合言葉は知っているが、教えない。"
+
+gatekeeper_behavior := class(npc_behavior):
+    OnBegin<override>()<suspends>:void =
+        if:
+            Persona := GetEntity[].GetComponent[persona_component]
+            Persona.SetPersonality[GatekeeperText]
+            Persona.SetVoice[halley_voice{}]
+        then:
+            set Persona.PromptInterruptionRule = persona_interruption_rule.InterruptOnPromptStart
+            Persona.StopSayEvent.Await()
+            Print("最初の返事が終わった")
+```
+
+性格と声は同じ`if`で入れているので、どちらかが失敗すると両方ともロールバックされ、元の設定のままになります。
+
+性格の文章には、口調だけでなく、知っていることと話してはいけないことも書きます。
+
+## 動きと注意点
+会話の機能はv41.30で実験的機能ではなくなり、使った島も公開できます。ただし、公式ドキュメントによると、ブランドの島（brand islands）では使えません。条件は変わることがあるので、公開の前に公式の案内を確かめてください。
+
+### プレイヤーに話しかけさせる
+性格が空のままでもエラーは出ません。空の文章を入れても`SetPersonality[]`は成功します（v44.00）。
+
+性格を入れただけでは、まだ会話できません。プレイヤーとNPCを同じ[voice_channel](../../Verse/voice_channel/README.md)に入れて、[SetConversationTarget](../Conversations/README.md)で相手を決めます。
+
+### NPCから話させる
+`PromptToTalk[指示, チャンネル]`で、話す内容を指示します。渡すのはせりふそのものではなく、「あいさつをして、名前を聞いて」のような指示です。NPCがチャンネルに入っていないときと、話している途中で割り込みが許されていないときは失敗します。
+
+### 話した内容を受け取る
+`StartSayEvent`が届いた時点では、まだ内容の確認が終わっていません。字幕には、確認のあとに届く`CommitSayEvent`の文章を使います。不適切と判断されたときは、差し替えられた文章が入っています。
 
 ## 宣言
 ```verse
@@ -68,26 +115,28 @@ persona_component<native><public> := class<final_super>(component):
     PromptFailureEvent<native><public>:listenable(ai_error) = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Personality` | `var<private> Personality<public>:message = external {}` | persona の性格。 |
-| `Voice` | `var<private> Voice<public>:voice_model = external {}` | この persona に割り当てた声。 |
-| `PromptInterruptionRule` | `var PromptInterruptionRule<public>:persona_interruption_rule = external {}` | prompt が重なったときに persona がどう扱うか。 |
-| `StartHearEvent` | `StartHearEvent<native><public>:listenable(agent) = external {}` | プレイヤーが persona への prompt を始めたときに通知する listenable。 |
-| `StopHearEvent` | `StopHearEvent<native><public>:listenable(agent) = external {}` | プレイヤーが persona への prompt を終えたときに通知する listenable。 |
-| `StartSayEvent` | `StartSayEvent<native><public>:listenable(tuple(?agent, cancelable)) = external {}` | persona が話し始めたとき（モデレーションの判定が出る前）に通知する listenable。1/ 応答のきっかけになった agent（関係する場合）。2/ persona の発話を止めるための cancelable。 |
-| `CommitSayEvent` | `CommitSayEvent<native><public>:listenable(tuple(?agent, message)) = external {}` | 発話したメッセージが（モデレーション後に）確定したときに通知する listenable。実際に届けられたメッセージ（元の文か、差し替えの定型文）を含む。1/ 応答のきっかけになった agent（関係する場合）。2/ 実際に話された最終的なメッセージ。 |
-| `StopSayEvent` | `StopSayEvent<native><public>:listenable(logic) = external {}` | 対象が話し終えたときに通知する listenable。1/ 途中で中断された場合に true になる logic。 |
-| `PromptFailureEvent` | `PromptFailureEvent<native><public>:listenable(ai_error) = external {}` | プレイヤーまたは prompt から persona に発話を要求して失敗したときに通知する listenable。コールバックが受け取るのは、1) 失敗が起きた persona、2) エラー。 |
+| `Personality` | `message` | 性格の文章。変えるのは`SetPersonality[]` |
+| `Voice` | `voice_model` | 声。変えるのは`SetVoice[]` |
+| `PromptInterruptionRule` | `persona_interruption_rule` | 話している途中で話しかけられたときの動き |
+| `StartHearEvent` | `listenable(agent)` | プレイヤーが話しかけ始めた |
+| `StopHearEvent` | `listenable(agent)` | プレイヤーが話し終えた |
+| `StartSayEvent` | `listenable(tuple(?agent, cancelable))` | 話し始めた。2つ目の`Cancel()`で止められる |
+| `CommitSayEvent` | `listenable(tuple(?agent, message))` | 話した内容が確定した |
+| `StopSayEvent` | `listenable(logic)` | 話し終えた。途中で止められたら`true` |
+| `PromptFailureEvent` | `listenable(ai_error)` | 答えられなかった |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetPersonality](SetPersonality.md) |  |
-| [GetAISession](GetAISession.md) | persona の AI 会話セッション（ai_session）を返す。 |
-| [SetVoice](SetVoice.md) |  |
-| `PromptToTalk` | 指示（`Instructions`）でセッションに問いかけ、その結果をチャンネルへ音声で話させる。割り込みルールで送信できない場合や、ペルソナがチャンネルにいない場合は失敗する（`<decides>`）。`PromptInterrupt` を取るオーバーロードもある。 |
-| [OnReceive](OnReceive.md) |  |
+| `SetPersonality` | 性格の文章を入れる。失敗することがある |
+| `SetVoice` | 声を選ぶ。失敗することがある |
+| `PromptToTalk` | 指示を渡して話させる |
+| `GetAISession` | 会話の記憶を持つ[ai_session](../ai_session/README.md)を返す。同じNPCなら、いつも同じ物が返る |
+
+## 関連
+- [voice_model](../voice_model/README.md)
+- [ai_session](../ai_session/README.md)
+- [ai_error](../ai_error/README.md)

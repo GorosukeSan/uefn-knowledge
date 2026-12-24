@@ -1,7 +1,12 @@
 # children_streaming_policy
 
-> Summary: Child entities client streaming modes
+> Summary: An enum for whether child entities load together with their parent or separately.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## How to use it
+With `Atomic`, the children are there whenever the parent is, which suits a door and its handle. With `Discrete`, children load on their own, so the parent can be visible before they are.
+
+No function or field takes this value, so it cannot be set from Verse (v44.10).
 
 ## Declaration
 ```verse
@@ -13,12 +18,11 @@ children_streaming_policy<native><public> := enum:
     Discrete
 ```
 
-## Example
-```verse
-using { /Verse.org/SceneGraph }
+## Values
+| Value | Meaning |
+| --- | --- |
+| `Atomic` | Loaded together with the parent |
+| `Discrete` | Loaded separately from the parent |
 
-IsTogether(P:children_streaming_policy):logic =
-    case (P):
-        children_streaming_policy.Atomic => true
-        children_streaming_policy.Discrete => false
-```
+## Related
+- [entity_streaming_policy](../entity_streaming_policy/README.md)

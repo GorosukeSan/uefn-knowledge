@@ -1,7 +1,14 @@
 # timeline_update_range
-
-> 要約: timeline 内の再生範囲を表す構造体。範囲と向きの両方を 2 つの float で表す。逆再生では PreviousTime >= CurrentTime になる点に注意。+/- Inf は有効な値。NaN が 1 つでもあれば無効とみなす。そうした範囲では新しい更新は行われず、Begin 済みの span はすべて `End` される。
+> 要約: [timeline](../timeline/README.md)を「どこからどこまで進めるか」を表す組です。`Update`に渡します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
+
+## 使いどころ
+`PreviousTime`に前回の時刻、`CurrentTime`にいまの時刻を入れます。前回の`CurrentTime`を次の`PreviousTime`にしていくと、点の抜けや二重の呼び出しが起きません。`CurrentTime`の方を小さくすれば、ロールバックになります。
+
+[timeline_element_span](../timeline_element_span/README.md)の`Update`にも同じ型が届きます。こちらは、その区間の中で進んだ分だけに切り取られた範囲です。
+
+## 動きと注意点
+無限大は使えます。どちらかがNaNだと範囲として無効になり、新しい要素は動かず、始まっていた区間は終わります。
 
 ## 宣言
 ```verse
@@ -18,7 +25,11 @@ timeline_update_range<native><public> := struct<computes>:
 - `@available {MinUploadedAtFNVersion := 4410}`（v44.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `PreviousTime` | `PreviousTime<native><public>:float` | 範囲の開始。逆再生では EndTime 以上になることがある点に注意。 |
-| `CurrentTime` | `CurrentTime<native><public>:float` | 現在の時刻。逆再生では EndTime 以下になることがある点に注意。 |
+| `PreviousTime` | `float` | 進む前の時刻。 |
+| `CurrentTime` | `float` | 進んだ後の時刻。 |
+
+## 関連
+- [timeline](../timeline/README.md)
+- [timeline_element_span](../timeline_element_span/README.md)

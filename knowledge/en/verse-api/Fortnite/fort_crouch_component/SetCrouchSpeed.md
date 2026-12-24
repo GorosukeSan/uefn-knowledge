@@ -3,7 +3,7 @@
 > Summary: Set the crouched movement speed with a single value, up to v43.12.
 > Applies to: UEFN v43.12 | Module: `/Fortnite.com/Characters`
 
-Removed from the digest in v44.00. Use [SetCrouchRunSpeed](SetCrouchRunSpeed.md), [SetCrouchJogSpeed](SetCrouchJogSpeed.md) and [SetCrouchWalkSpeed](SetCrouchWalkSpeed.md) instead.
+Removed from the digest in v44.00. Use `SetCrouchRunSpeed`, `SetCrouchJogSpeed` and `SetCrouchWalkSpeed` instead.
 
 ## How to rewrite it
 In v44.00 the single speed was split by how the character moves. The `CrouchSpeed` field also became three: `CrouchWalkSpeed`, `CrouchJogSpeed` and `CrouchRunSpeed`.
@@ -22,7 +22,7 @@ SetAllCrouchSpeeds(Character:entity, Speed:float)<transacts>:void =
 ```
 (type-checked, v44.10)
 
-To slow down only sideways or backward movement, adjust the multipliers (0 to 1) with [SetSidewaysSpeedModifier](SetSidewaysSpeedModifier.md) and [SetBackwardSpeedModifier](SetBackwardSpeedModifier.md) instead of the speeds.
+To slow down only sideways or backward movement, adjust the multipliers (0 to 1) with `SetSidewaysSpeedModifier` and `SetBackwardSpeedModifier` instead of the speeds.
 
 ## Declaration up to v43.12
 ```verse

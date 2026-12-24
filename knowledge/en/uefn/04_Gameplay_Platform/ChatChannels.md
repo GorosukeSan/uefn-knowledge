@@ -28,6 +28,7 @@ room_chat_component<public> := class<final_super>(component):
 
     var Group:?agent_group(room_text_member) = false
     var Channel:?text_channel(room_text_member) = false
+    var ChatHost:?entity = false
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
@@ -39,8 +40,20 @@ room_chat_component<public> := class<final_super>(component):
                 NewChannel.Enable()
                 set Group = option{NewGroup}
                 set Channel = option{NewChannel}
+                set ChatHost = option{Simulation}
             else:
                 Print("AddChatChannel failed")
+
+    # Unregisters the channel when the room closes
+    OnEndSimulation<override>():void =
+        if (Host := ChatHost?, RoomChannel := Channel?):
+            Removed := Host.RemoveChatChannel(RoomChannel)
+            if (not Removed.GetSuccess[]):
+                Print("RemoveChatChannel failed")
+        set Group = false
+        set Channel = false
+        set ChatHost = false
+        (super:)OnEndSimulation()
 
     Join<public>(Member:agent):void =
         if (RoomGroup := Group?):

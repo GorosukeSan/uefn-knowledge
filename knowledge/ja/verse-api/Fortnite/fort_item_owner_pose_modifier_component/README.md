@@ -1,7 +1,38 @@
 # fort_item_owner_pose_modifier_component
-
-> 要約: アイテムの所有者のポーズを変えるコンポーネント。`item_owner_pose_modifier_component` を継承する。
+> 要約: アイテムを装備した人の構え方を変えるcomponentです。松明を掲げる、地図を両手で広げる、といった持ち方を選べます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
+
+## 使いどころ
+自作の手持ちアイテムの見た目が、銃を持つ姿勢のままで不自然なときに使います。`held_item_template`には最初から付いているので、`GetComponent`で取り出して構えを替えるだけです。自分で作って付けることはできません（`<epic_internal>`）。
+
+公式ドキュメントでは、使えるのは`held_item_template`だけです。ほかの武器のテンプレートに付けると、検証でエラーになるとされています。
+
+## 使い方
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# held_item_template から作ったアイテムに付ける。地図を広げる構えにする
+map_pose_component<public> := class<final_super>(component):
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Pose := Entity.GetComponent[fort_item_owner_pose_modifier_component]):
+            Pose.SetEquippedPose(option{fort_character_pose_modifier_map{}})
+```
+
+選べる構えは5つです。
+
+| 値 | 合う物 |
+| --- | --- |
+| `fort_character_pose_modifier_fire_torch` | 松明。何もしないときの構え |
+| `fort_character_pose_modifier_flashlight` | 懐中電灯 |
+| `fort_character_pose_modifier_map` | 地図 |
+| `fort_character_pose_modifier_consumable_small` | 小さい飲み物や食べ物 |
+| `fort_character_pose_modifier_consumable_large` | 大きい飲み物や食べ物 |
+
+装備している最中に替えることもできます。`false`を渡すと、構えの指定が無くなります。設定した値は、シーンに入れる前に替えた場合も、外した後も残っています（v44.00）。
 
 ## 宣言
 ```verse
@@ -18,17 +49,15 @@ fort_item_owner_pose_modifier_component<native><public> := class<final><epic_int
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `EquippedPose` `@editable` | `var<private> EquippedPose<native><public>:?fort_character_pose_modifier = external {}` | このitemを装備したときに適用するアニメーションレイヤー。持ち主に独自のアニメーション処理が要らないitemでは、未設定でよい。 |
+| `EquippedPose` | `?fort_character_pose_modifier` | 装備したときの構え。`false`なら指定なし。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnAddedToScene](OnAddedToScene.md) |  |
-| [OnRemovingFromScene](OnRemovingFromScene.md) |  |
-| [SetEquippedPose](SetEquippedPose.md) |  |
+| `SetEquippedPose` | 構えを替える。`false`で指定を外す。 |
+| `OnAddedToScene`、`OnRemovingFromScene` | シーンに入ったとき、外れるときの処理。 |
 
-## 注意点
-- 公式ドキュメントでは、`held_item_template` 以外に付けると検証でエラーになる（メッセージは「This can only be used on the held_item_template」）。武器テンプレートでない entity も、`held_item_template` 以外の武器テンプレートも同じ。既に付いているのは `held_item_template` だけで、対応するのもそれだけ（実機ではない）。
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [アイテムの設計](../../../uefn/02_SceneGraphDesign/SceneGraphItemPatterns.md)

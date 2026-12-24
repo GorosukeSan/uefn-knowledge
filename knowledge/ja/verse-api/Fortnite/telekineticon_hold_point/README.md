@@ -1,7 +1,10 @@
 # telekineticon_hold_point
 
-> 要約: `telekineticon_component.HoldPoint` に使い、オブジェクトのどの位置を保持するかを決める列挙型（`enum<open>`）。
+> 要約: 離れてつかんだ物の、どこを持つかを選ぶ値です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
+
+## 使いどころ
+[telekineticon_component](../telekineticon_component/README.md)の`HoldPointType`に入れます。`GrabPoint`は照準で狙った所を持つので、長い板の端をつまむような持ち方になります。`CenterOfMass`は重心を持つので、どこを狙っても安定します。物を並べるパズルなら`CenterOfMass`が扱いやすいです。
 
 ## 宣言
 ```verse

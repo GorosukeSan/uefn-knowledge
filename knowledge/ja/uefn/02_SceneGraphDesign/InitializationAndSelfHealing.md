@@ -12,7 +12,7 @@ componentの`OnBeginSimulation`は、兄弟や他のentityの準備を待ちま�
 ### 1. 初期化で取ってよいのは自分のentityと子孫だけ
 `OnBeginSimulation`や`OnSimulate`で情報を取ってよいのは、自分のentityと子孫からだけです。Find系、親、Playspaceは、ラウンド開始のイベントまで待ちましょう。
 
-デバイスの関数を呼び始めるのは、ラウンド開始からです。ゲームが始まった直後の`OnBeginSimulation`や`OnSimulate`の先頭では、デバイスの準備が終わっていません。`OnSimulate`で`SubscribeRoundStarted`を購読して、渡した関数の中で呼んでください。イベントの購読だけなら、`OnSimulate`の先頭で構いません（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
+デバイスの関数を呼び始めるのは、ラウンド開始からです。ゲームが始まった直後の`OnBeginSimulation`や`OnSimulate`の先頭では、デバイスの準備が終わっていません。`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼んでください。イベントのサブスクライブだけなら、`OnSimulate`の先頭で構いません（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
 
 他のentityから取ったものは「取得済みか」をoptionで持って、使う前に確認します。まだの場合は取り直すか、ログを残してあげてください。
 
@@ -76,7 +76,7 @@ player_watchdog_component<public> := class<final_super>(component):
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             Present := Playspace.GetPlayers()
             var Next:[player]logic = map{}
-            for (Player : Present, Player.IsActive[]):
+            for (Player : Present):
                 if (not Registered[Player]):
                     Print("registered a missing player")
                 if (set Next[Player] = true) {}

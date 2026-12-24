@@ -18,6 +18,7 @@ using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
 # 左上にエリア名を出しておき、ボタンが押されたら中央上に警告を 3 秒足す
+# 出すのは、始まったときにいる人だけ
 area_hud_device := class(creative_device):
     @editable
     AlarmButton:button_device = button_device{}

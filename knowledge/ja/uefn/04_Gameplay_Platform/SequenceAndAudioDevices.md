@@ -44,7 +44,7 @@ sequence_stop_component<public> := class<final_super>(component):
     var LastSelfStop:float = -100.0
     var StoppedSubscription:?cancelable = false
 
-    # 誰が呼ぶか: OnSimulate が StoppedEvent を購読し、cancelable を保持する
+    # 誰が呼ぶか: OnSimulate が StoppedEvent をサブスクライブし、cancelable を保持する
     OnSimulate<override>()<suspends>:void =
         if (Device := Sequence?):
             set StoppedSubscription = option{Device.StoppedEvent.Subscribe(OnStopped)}
@@ -89,7 +89,7 @@ sequence_wait_component<public> := class<final_super>(component):
 
     var RoundSubscription:?cancelable = false
 
-    # 誰が呼ぶか: OnSimulate が round manager に購読する。始まった直後はデバイスの準備が終わっていない
+    # 誰が呼ぶか: OnSimulate が round manager にサブスクライブする。始まった直後はデバイスの準備が終わっていない
     OnSimulate<override>()<suspends>:void =
         if (Manager := Entity.GetFortRoundManager[]):
             Subscription := Manager.SubscribeRoundStarted(PlayAndWait)
@@ -114,6 +114,8 @@ sequence_wait_component<public> := class<final_super>(component):
 ```
 
 再生して終わりを待つだけなら、これで大丈夫です。自分の停止と区別しなくてよい場合に使います。
+
+シーケンスを割り当てていないデバイスや、視認性が全員でないデバイスでは再生が始まらず、`Await()`から戻りません。
 
 ### 4. Data Layerは読み込み用とUnload用の2本のシーケンスで切り替える
 

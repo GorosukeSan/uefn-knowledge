@@ -1,55 +1,102 @@
 # vector3
-
-> Summary: 3-dimensional vector with `float` components.
+> Summary: The older type for positions and directions, with X (forward), Y (right) and Z (up). New code should use [vector3](../../Verse/vector3/README.md) from `/Verse.org/SpatialMath`.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
+
+## When to use it
+The module it belongs to, `/UnrealEngine.com/Temporary/SpatialMath`, is deprecated as of v44.00. There are two reasons to keep it for now.
+
+- **Save data of a published island**: changing the type of a saved field to the new `vector3` gives error 3645. With the old type you can keep reading and writing it.
+- **`@editable` values already placed**: changing the type loses the values set in the level. Write them down first if you change it.
+
+Everywhere else, read positions with `GetGlobalTransform()` and you get the new type from the start.
+
+## How to use it
+This example keeps saving the old type and uses the new type everywhere else.
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Temporary }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+# Save data of a published island. Do not change the type of Position
+checkpoint_save := class<final><persistable>:
+    Position:SpatialMath.vector3 = SpatialMath.vector3{}
+
+# Call this after loading. The result is the new type, ready for TeleportTo
+LoadPosition(Save:checkpoint_save)<reads>:vector3 =
+    SpatialMath.FromVector3(Save.Position)
+
+# Call this right before saving
+MakeSave(Position:vector3)<transacts>:checkpoint_save =
+    OldPosition := SpatialMath.FromVector3(Position)
+    checkpoint_save{Position := OldPosition}
+```
+
+[FromVector3](../SpatialMath/FromVector3.md) converts in both directions and flips the sign of left and right for you, so there is no need to write `Left := -Y` yourself.
+
+## Rewriting to the new type
+| Old type | Type in `/Verse.org` |
+| --- | --- |
+| `X` | `Forward` |
+| `Y` | `-Left` (sign flipped) |
+| `Z` | `Up` |
+| `LengthXY()`, `LengthSquaredXY()` | `LengthForwardLeft()`, `LengthSquaredForwardLeft()` |
+| `MakeUnitVector[]` | `MakeUnitVector()` (does not fail) |
+
+Watch out for `MakeUnitVector`. The old one fails when the length is close to 0 (all three components at about 0.00000001 or less) or a component is `NaN` or `Inf`. The new one does not fail and turns a zero length into a `NaN` direction. If your code relied on the failure in an `if`, add a condition such as `not Offset.IsAlmostZero[1.0]` first.
+
+## Behavior and notes
+- As a position, the unit is centimeters.
+- `LengthSquared()` is enough for comparing distances. Square the other side too, as in `Offset.LengthSquared() < Radius * Radius`.
+- `IsAlmostZero[]` needs a tolerance every time. A negative tolerance always fails.
+- `V * W` and `V / W` work per component. Dot and cross products are [functions of the module](../SpatialMath/README.md).
 
 ## Declaration
 ```verse
 # 3-dimensional vector with `float` components.
 (/UnrealEngine.com/Temporary/SpatialMath:)vector3<native><public> := struct<concrete><computes><persistable>:
+
+# Makes a unit length `vector3` pointing in the same direction of `V`.
+# Fails if `V.IsAlmostZero[] or not V.IsFinite[]`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)MakeUnitVector<public>()<decides><reads>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+
+# Returns the length of `V`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)Length<public>()<reads>:float = external {}
+
+# Returns the squared length of `V`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)LengthSquared<public>()<computes><predicts>:float = external {}
+
+# Returns the length of `V` as if `V.Z = 0.0`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).LengthXY<public>()<reads>:float = external {}
+
+# Returns the squared length of `V` as if `V.Z = 0.0`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).LengthSquaredXY<public>()<reads>:float = external {}
+
+# Returns `V` if all components are finite.
+# Fails if any of the components are not finite.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)IsFinite<public>()<computes><decides>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}
+
+# Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`.
+(V:(/UnrealEngine.com/Temporary/SpatialMath:)vector3).(/UnrealEngine.com/Temporary/SpatialMath:)IsAlmostZero<public>(AbsoluteTolerance:float)<computes><decides>:void = external {}
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `X` `@editable` | `X<native><predicts><public>:float = external {}` |  |
-| `Y` `@editable` | `Y<native><predicts><public>:float = external {}` |  |
-| `Z` `@editable` | `Z<native><predicts><public>:float = external {}` |  |
+| `X` | `float` | Positive is forward. 0 if omitted. |
+| `Y` | `float` | Positive is right. 0 if omitted. |
+| `Z` | `float` | Positive is up. 0 if omitted. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [MakeUnitVector](MakeUnitVector.md) (extension) | Makes a unit length `vector3` pointing in the same direction of `V`. Fails if `V.IsAlmostZero[] or not V.IsFinite[]`. |
-| [Length](Length.md) (extension) | Returns the length of `V`. |
-| [LengthSquared](LengthSquared.md) (extension) | Returns the squared length of `V`. |
-| [LengthXY](LengthXY.md) (extension) | Returns the length of `V` as if `V.Z = 0.0`. |
-| [LengthSquaredXY](LengthSquaredXY.md) (extension) | Returns the squared length of `V` as if `V.Z = 0.0`. |
-| [IsFinite](IsFinite.md) (extension) | Returns `V` if all components are finite. Fails if any of the components are not finite. |
-| [IsAlmostZero](IsAlmostZero.md) (extension) | Succeeds when each component of `V` is within `AbsoluteTolerance` of `0.0`. |
+| `MakeUnitVector` (extension) | Returns the same direction with a length of 1. Fails if there is no direction. |
+| `Length`, `LengthSquared` (extension) | Return the length and its square. |
+| `LengthXY`, `LengthSquaredXY` (extension) | Return the length ignoring height, and its square. |
+| `IsFinite` (extension) | Returns the value if it has no `NaN` or `Inf`. Fails otherwise. |
+| `IsAlmostZero` (extension) | Succeeds if all three components are within the tolerance of 0. |
 
-## Specification
-| Item | Details | Basis |
-|---|---|---|
-| Operators | `-V`, `V + V`, `V - V`, `V * V` (per component), `V * float`, `float * V`, `V / float`, `V / V` (per component) | digest |
-| Module functions | `DotProduct`, `CrossProduct`, `Distance`, `DistanceSquared`, `DistanceXY`, `DistanceSquaredXY`, `Lerp`, `ReflectVector[]`, `IsAlmostEqual[]`, `ToString` | digest ([../SpatialMath/README.md](../SpatialMath/README.md)) |
-- The unit is cm (UE world coordinates). The coordinate system is X forward, Y right, Z up (UE's left-handed system).
-### Correspondence with `/Verse.org/SpatialMath`
-| This one | `/Verse.org/SpatialMath` ([../../Verse/vector3/README.md](../../Verse/vector3/README.md)) |
-|---|---|
-| X (forward) | Forward |
-| Y (right) | -Left (opposite sign) |
-| Z (up) | Up |
-| `LengthXY` / `LengthSquaredXY` | `LengthForwardLeft` / `LengthSquaredForwardLeft` |
-### Deprecated
-
-## Notes
-- `CrossProduct` follows the component formulas (`X = V1.Y*V2.Z - V1.Z*V2.Y` …). In the left-handed system with X forward, Y right, Z up, `CrossProduct(forward, right)` = up ((1,0,0)×(0,1,0) = (0,0,1)).
-
-## Example
-```verse
-using { /UnrealEngine.com/Temporary/SpatialMath }
-
-ExV3(A:vector3, B:vector3)<computes>:float =
-    C := A * B + A * 2.0 - B / 3.0
-    C.LengthSquared()
-```
+## Related
+- [How the two SpatialMath modules differ](../SpatialMath/README.md)
+- [Converting and migrating between the two SpatialMath modules](../../../uefn/01_VerseLanguage/SpatialMathTypes.md)

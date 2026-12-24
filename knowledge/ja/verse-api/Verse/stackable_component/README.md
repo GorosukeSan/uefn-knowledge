@@ -1,7 +1,61 @@
 # stackable_component
-
-> 要約: エンティティに付けると他のエンティティとマージ（スタック）できるようになる抽象コンポーネント。スタックサイズ変更のイベントなどを持つ。
+> 要約: 同じ種類のアイテムを1つにまとめて、「弾 30個」のように数で持てるようにするcomponentです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+この型は元になる抽象クラスです。アイテムに付けるのは[basic_stackable_component](../basic_stackable_component/README.md)で、数を読む・増やす・分けるといった操作は、どちらもここの関数で行います。まとまり方を自分で決めたいときだけ、この型から派生して`Split`と`CanMergeInto`を書きます。
+
+武器のように1つずつ持つ物には要りません。
+
+## 使い方
+数を減らしてから効果を出す、消耗品の使い方です。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# アイテムの entity から Amount 個使う。足りなければ失敗し、1個も減らない
+UseItems(Item:entity, Amount:int)<transacts><decides>:void =
+    Amount > 0
+    Stack := Item.GetComponent[stackable_component]
+    Stack.StackSize >= Amount
+    Stack.SetStackSize(Stack.StackSize - Amount)
+
+# 呼ぶ側: 使えたときだけ効果を出す
+DrinkPotion(Item:entity):void =
+    if (UseItems[Item, 1]):
+        Print("回復した")
+        RemoveIfEmpty(Item)
+    else:
+        Print("足りない")
+
+# 使い切ったら、インベントリからも外す
+RemoveIfEmpty(Item:entity):void =
+    if:
+        Stack := Item.GetComponent[stackable_component]
+        Stack.StackSize <= 0
+        Inventory := Item.GetComponent[item_component].GetParentInventory[]
+    then:
+        Inventory.RemoveItem(Item)
+```
+
+`StackSize`は外から書き換えられないので、変えるときは`SetStackSize`を呼びます。この関数は、負の数や上限を超えた数を渡すと、**エラーも出さずに何もしません**。先に自分で足りるかを調べているのはそのためです。0は渡せますが、数が0になるだけなので、例では`RemoveItem`でインベントリからも外しています。
+
+## 動きと注意点
+### 上限
+`MaxStackSize`が`false`なら、何個でも入ります。`basic_stackable_component`の上限はデフォルトで1なので、まとめたいアイテムでは必ず設定します（v44.00）。
+
+`SetMaxStackSize`で上限を下げても、今の数は減りません。8個のときに上限を5にしても8個のままでした。`?ClampStackSize := true`を付けると、新しい上限に収まります（v44.00）。
+
+### まとめる
+`A.MergeInto[B]`は、AをBへ入れます。入り切らない分はAに残ります。Aの5個を、あと1個しか入らないBへ入れると、Aが4個、Bが3個になりました。全部入ってAが0個になると、Aのentityはシーンから外れます（v44.00）。まとめた後にAを触る処理があるなら、残っているかを確かめてください。
+
+digestは、まとめられるかを両方向で調べるように書いています。`A.CanMergeInto[B]`と`B.CanMergeInto[A]`を並べます。自分自身や、`stackable_component`の無い相手では失敗します。
+
+### 分ける
+`Split[Amount]`は、分けた分の新しいentityを返します。`basic_stackable_component`では、分けてできるアイテムのプレハブを設定していないと失敗し、数は減りません。
 
 ## 宣言
 ```verse
@@ -44,37 +98,23 @@ stackable_component<native><public> := class<abstract><final_super>(component):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `StackSize` `@editable` | `var<private> StackSize<native><public>:int = external {}` | この entity がスタックに持っている現在の量。 |
-| `MaxStackSize` `@editable` | `var<private> MaxStackSize<native><public>:?int = external {}` | この component が保持できる最大量。未設定なら無制限に保持できる。 |
-| `ChangeStackSizeEvent` | `ChangeStackSizeEvent<native><final><public>:listenable(change_stack_size_result) = external {}` |  |
-| `ChangeMaxStackSizeEvent` | `ChangeMaxStackSizeEvent<native><final><public>:listenable(change_max_stack_size_result) = external {}` |  |
+| `StackSize` | `int` | 今の数。読むだけ。デフォルトは1。 |
+| `MaxStackSize` | `?int` | まとめられる上限。`false`なら無制限。 |
+| `ChangeStackSizeEvent` | `listenable(change_stack_size_result)` | 数が変わったときに届く。前と後の数が入っている（[change_stack_size_result](../change_stack_size_result/README.md)）。 |
+| `ChangeMaxStackSizeEvent` | `listenable(change_max_stack_size_result)` | 上限が変わったときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetStackSize](SetStackSize.md) | スタック数を設定する。負の値や MaxStackSize を超える値は無視される（変わらない）。 |
-| [SetMaxStackSize](SetMaxStackSize.md) | 最大スタック数を設定する（false で無制限）。ClampStackSize := true なら今の数を新しい上限に丸める。 |
-| [Split](Split.md) |  |
-| [CanMergeInto](CanMergeInto.md) | この entity を相手へ合流できるなら成功。自分自身へは常に失敗。両方向で確かめる必要がある。 |
-| [MergeInto](MergeInto.md) | この entity のスタックを相手へ合流させる。TargetAmount で量を指定できる。合流できなければ失敗。 |
-| [OnBeginSimulation](OnBeginSimulation.md) |  |
-| [OnEndSimulation](OnEndSimulation.md) |  |
+| `SetStackSize` | 数を変える。範囲の外なら何もしない。 |
+| `SetMaxStackSize` | 上限を変える。`?ClampStackSize := true`で、今の数も収める。 |
+| `CanMergeInto` | 相手へまとめられるなら成功する。 |
+| `MergeInto` | 相手へまとめる。`?TargetAmount`で数を決められる。できなければ失敗する。 |
+| `Split` | 指定した数を分けて、新しいentityで返す。できなければ失敗する。 |
+| `OnBeginSimulation`、`OnEndSimulation` | componentの始まりと終わりの処理。外した後も数は残っている。 |
 
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# スタックを 1 つ増やす（上限を超える値は無視される）
-AddOne(S:stackable_component)<transacts>:void =
-    S.SetStackSize(S.StackSize + 1)
-
-# 個数が変わるたびに差を出す
-Watch(S:stackable_component):cancelable =
-    S.ChangeStackSizeEvent.Subscribe(OnChange)
-
-OnChange(R:change_stack_size_result):void =
-    Print("{R.PreviousStackSize} -> {R.CurrentStackSize}")
-```
+## 関連
+- [basic_stackable_component](../basic_stackable_component/README.md)
+- [アイテムの設計（数を数える）](../../../uefn/02_SceneGraphDesign/SceneGraphItemPatterns.md)

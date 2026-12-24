@@ -1,7 +1,14 @@
 # navigation_path_invalid_instigator_error
 
-> Summary: `Instigator` is gone or not in the scene.
+> Summary: The `entity` looking for a path is gone or not in the scene.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
+
+## Behavior and notes
+This is the reason when you keep searching for an enemy that was removed or an entity you detached with `RemoveFromParent`. Searching again does not help, so end the movement loop.
+
+Mind the order of the checks. In a level without a navmesh, calling it on an `entity` that was never in the scene returned the [start error](../navigation_path_start_non_navigable_error/README.md) in v44.00. Testing `Entity.IsInScene[]` before `FindPath` is more reliable.
+
+It is `@experimental`, so you cannot use it in a published island.
 
 ## Declaration
 ```verse
@@ -11,18 +18,5 @@
 navigation_path_invalid_instigator_error<public> := class<computes><epic_internal>(navigation_path_error):
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-
-## Specification
-- UEFN editor record: even with a non-character entity (just created, not put in the scene) as `Instigator`, `start_non_navigable` was returned instead of this type. This type has not appeared in the editor.
-
-## Example
-```verse
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-Is(E:navigation_path_error):logic =
-    if (navigation_path_invalid_instigator_error[E]) then true else false
-```
+## Related
+- [navigation_path_error](../navigation_path_error/README.md)

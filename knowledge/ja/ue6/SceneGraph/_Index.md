@@ -15,7 +15,7 @@ UE6 開発版（main）の Scene Graph。UEFN とは版が違うので、同じ�
 - [ActorBridge](ActorBridge.md) — AActor と Scene Graph の橋渡し（SimulationEntity / LevelEntity / ActorEntity、UE6）
 
 ## 実行と当たり判定
-- [Execution_Simulation](Execution_Simulation.md) — 1 フレームの実行順・Tick の購読・Mass と複製（UE6）
+- [Execution_Simulation](Execution_Simulation.md) — 1 フレームの実行順・Tick のサブスクライブ・Mass と複製（UE6）
 - [Collision](Collision.md) — Scene Graph の当たり判定: 重なりイベント・オーバーラップと掃引・形の落とし穴（UE6）
 - [Streaming_Registry](Streaming_Registry.md) — entity の検索（Find 系）とストリーミング（UE6）
 

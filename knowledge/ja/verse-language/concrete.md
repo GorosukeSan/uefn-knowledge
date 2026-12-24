@@ -32,7 +32,7 @@ concrete_demo_device := class(creative_device):
 
 spawn_tableは「何を出すか」を型のまま持つclassです。Kindに`strong_enemy`を入れてからMakeを呼ぶと、Healthが300の敵が生成されます。
 
-`<concrete>`は、全フィールドに既定値があることを要求する指定子です。既定値がそろっているので、`concrete_subtype`で型の値を持って、`T{}`で生成できるというわけです。
+`<concrete>`は、全フィールドにデフォルト値があることを要求する指定子です。デフォルト値がそろっているので、`concrete_subtype`で型の値を持って、`T{}`で生成できるというわけです。
 
 ## 書き方
 ```verse
@@ -46,17 +46,17 @@ settings := struct<concrete>:
 | interface | 付けられません（V3596） |
 
 ## 守ること
-既定値の無いフィールドがあるとV3519です。interfaceから継承したフィールドにも既定値が要ります。なお、子classはconcreteでなくても大丈夫です。`<abstract>`と一緒に付けるとV3632になります。
+デフォルト値の無いフィールドがあるとV3519です。interfaceから継承したフィールドにもデフォルト値が要ります。なお、子classはconcreteでなくても大丈夫です。`<abstract>`と一緒に付けるとV3632になります。
 
 生成するときに必ず値を渡させたいclassには、付けないでおきましょう。
 
 ## concrete_subtypeから生成するとき
 `concrete_subtype(c)`の値`T`から`T{}`で作れるのは、`T`がclassのフィールドにあるときです。関数の引数で受けた`T`は、UEFNのビルドでV3545になります。
 
-また、`<concrete>`の無いclassは、全フィールドに既定値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。UEFNの外の型チェッカーは、この2つを通すので気を付けてください。
+また、`<concrete>`の無いclassは、全フィールドにデフォルト値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。UEFNの外の型チェッカーは、この2つを通すので気を付けてください。
 
 ## デバイスや@editableとの関係
-`creative_device`は`<concrete>`です。v43系の型チェッカーでは、派生classに既定値の無いフィールドがあるとV3519になります。既定値を書いておきましょう。`@editable`で編集するstructも`<concrete>`にしておきましょう。
+`creative_device`は`<concrete>`です。v43系の型チェッカーでは、派生classにデフォルト値の無いフィールドがあるとV3519になります。デフォルト値を書いておきましょう。`@editable`で編集するstructも`<concrete>`にしておきましょう。
 
 ## 関連
 [abstract](abstract.md) ／ [castable](castable.md) ／ [editable](editable.md) ／ [subtype](subtype.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

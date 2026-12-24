@@ -53,7 +53,7 @@ To let people through, set `Queryable` to false. The name suggests turning off `
 | Invisible wall or floor | The mesh's `Visible = false` |
 | Get enter and exit notifications | The mesh's `EntityEnteredEvent` / `EntityExitedEvent` |
 | Check who is at a place right now | `FindOverlapHits` with a shape such as `collision_box` |
-| Check what is ahead | `FindSweepHits` with the same shapes |
+| Check what is ahead | `FindSweepHits` with the same shapes ([ray casts](Raycast.md)) |
 
 ### Collidable and Queryable
 | Collidable | Queryable | A player dropped from above (v44.10) |
@@ -117,6 +117,7 @@ Set `Queryable` to false.
 - Expecting detection from a mesh with `Queryable = false`.
 
 ## Related
+- [Raycast](Raycast.md)
 - [VolumeZoneDesign](VolumeZoneDesign.md)
 - [MeshPartHandle](MeshPartHandle.md)
 - [mesh_component](../../verse-api/Verse/mesh_component/README.md)

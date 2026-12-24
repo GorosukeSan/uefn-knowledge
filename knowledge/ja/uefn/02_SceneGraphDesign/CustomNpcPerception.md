@@ -37,16 +37,21 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Verse }
 
-# 目の entity に付ける
+# NPC のいちばん上の entity に付ける。体のメッシュは、この entity か子孫に置く
 line_of_sight_component<public> := class<final_super>(component):
-    # 自分の体と相手の体を除いて、遮る物が無ければ成功
+    # 自分と相手の、体と持ち物を除いて、遮る物が無ければ成功
     CanSee<public>(Eye:vector3, Target:entity)<decides><transacts>:void =
         TargetPosition := Target.GetGlobalTransform().Translation
+        # 手に持ったアイテムは、キャラクターではなく
+        # プレイヤー（agent）の子孫として当たる
+        Owner:entity = if (Agent := Target.GetComponent[possessable_component].Agent?) then Agent else Target
         Blockers := for:
             Hit : Entity.FindSweepHits(TargetPosition - Eye, transform{Translation := Eye}, collision_point{})
             Hit.TargetVolume.Collidable?
-            not IsPartOf[Hit.TargetComponent.Entity, Entity]
-            not IsPartOf[Hit.TargetComponent.Entity, Target]
+            Other := Hit.TargetMeshHandle.GetEntity[]
+            not IsPartOf[Other, Entity]
+            not IsPartOf[Other, Target]
+            not IsPartOf[Other, Owner]
         do:
             Hit
         Blockers.Length = 0
@@ -58,7 +63,7 @@ line_of_sight_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-当たった物のうち、自分の体と相手の体を外して、何も残らなければ「見えた」と判断しています。
+当たった物のうち、自分の体と、相手の体・持ち物を外して、何も残らなければ「見えた」と判断しています。目だけの子entityに付けると、親にある自分の体が遮る物に数えられるので、体ごと含むentityに付けてください。
 
 ### 3. 見つけるまでと見失うまでに時間を持たせる
 見えている秒数をためていき、届いたら発見にします。見えなくなったら減らします。見失うほうも、見えない秒数が届くまで待つので、角を曲がっただけでは切り替わりません。

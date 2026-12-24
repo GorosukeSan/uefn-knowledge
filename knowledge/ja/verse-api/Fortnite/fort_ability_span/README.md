@@ -1,7 +1,42 @@
 # fort_ability_span
 
-> 要約: ability の timeline 上の一定の区間で、独自の Verse の処理を server 上で実行する。継承して AbilitySpanStarted と AbilitySpanStopped を override し、そのサブクラスを ability に追加する。fort_ability_span 自体は追加しないこと。単体では何もしない。
+> 要約: 能力の「ここからここまで」の始まりと終わりで、自分のVerseを動かす要素です。派生クラスで2つの関数を書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
+
+## 使いどころ
+盾を出してからしまう、ドアを開けてから閉める、のように、始めたことを必ず片付けたい処理に使います。1回だけなら[fort_ability_point](../fort_ability_point/README.md)の方が短く書けます。
+
+## 使い方
+光を出して、能力が終わったら消す要素です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Abilities }
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Abilities }
+using { /Verse.org/Simulation }
+
+light_span := class(fort_ability_span):
+
+    Light:customizable_light_device
+
+    AbilitySpanStarted<override>(AbilityEffect:ability_effect_component)<suspends>:void =
+        Light.TurnOn()
+
+    AbilitySpanStopped<override>(AbilityEffect:ability_effect_component)<suspends>:void =
+        Light.TurnOff()
+
+    Cancel<override>()<transacts>:void = {}
+```
+
+`Cancel`も書かないとコンパイルが通りません。使うときは`BeginTime`と`EndTime`を付けて[fort_template_ability](../fort_template_ability/README.md)の`AbilityElements`へ入れます。この型自体を入れても何も起きません。
+
+## 動きと注意点
+0.2〜0.6秒の要素では、`AbilitySpanStarted`が0.20秒、`AbilitySpanStopped`が0.60秒に呼ばれました。`BeginTime`が0なら、呼ばれるのは`Use`の次のフレームです（v44.10）。`AbilitySpanStarted`の中でまだ待っていても、終わりが来ると先に取り消されます（v44.00）。
+
+途中で能力を`Cancel`すると、その呼び出しの中で`AbilitySpanStopped`が呼ばれます。5秒の要素を0.5秒で取り消して確かめました（v44.00）。片付けはこちらに書けば漏れません。
+
+`AbilitySpanStopped`の中で長く待つと、能力が終わった時点で取り消されます。待たずに片付けるか、`spawn`で切り離します。
 
 ## 宣言
 ```verse
@@ -18,10 +53,7 @@ fort_ability_span<native><public> := class(fort_ability_timeline_element_span):
 - `@available {MinUploadedAtFNVersion := 4310}`（v43.10 以降にアップロードしたプロジェクトで使える）
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AbilitySpanStarted](AbilitySpanStarted.md) | timeline が BeginTime に達したときに呼ばれる。span の停止時にまだ実行中であればキャンセルされる。`spawn` で始めた処理は実行し続ける。 |
-| [AbilitySpanStopped](AbilitySpanStopped.md) | timeline が EndTime に達したとき、または ability が先に終了したとき（EndTime が Inf の場合を含む）に呼ばれる。ability の終了時にまだ実行中であればキャンセルされる。`spawn` で始めた処理は実行し続ける。 |
-
-## 実機での挙動
-- `AbilitySpanStarted` は `Use` の次のフレーム、`AbilitySpanStopped` は時間切れか `Cancel` の中で呼ばれる。止まるとき、続いている `AbilitySpanStarted` が先に取り消される（v44.10）。→ AbilityParticles
+| `AbilitySpanStarted` | `BeginTime`になったときに呼ばれます。 |
+| `AbilitySpanStopped` | `EndTime`になったとき、または能力が先に終わったときに呼ばれます。 |

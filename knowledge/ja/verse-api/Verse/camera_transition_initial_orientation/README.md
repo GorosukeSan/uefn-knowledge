@@ -1,7 +1,16 @@
 # camera_transition_initial_orientation
 
-> 要約: `camera_transition` 開始時に、入ってくるカメラの初期向きをどうするかを決める列挙型（`enum<open>`）。
+> 要約: 切り替わった先のカメラが、最初にどちらを向くかを表す列挙型です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+v44.10の時点では、この値を渡せる公開の関数やフィールドがありません。[camera_transition](../camera_transition/README.md)で決められるのは、`Blend`と`Duration`の二つです。切り替えた後の向きをそろえたい場合は、カメラの`entity`の向きをコードで合わせます。
+
+| 値 | 最初の向き |
+| --- | --- |
+| `PreviousYawPitch` | 前のカメラと同じ向き |
+| `PreviousAbsoluteTarget` | 前のカメラが最後に見ていた場所へ向く |
+| `PreviousRelativeTarget` | 前のカメラが最後に見ていた場所を、その後の移動と回転の分だけずらして向く |
 
 ## 宣言
 ```verse
@@ -18,8 +27,5 @@ camera_transition_initial_orientation<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
-## 挙動のまとめ
-- 値は `=` で比べられる（同じ値どうしは一致、違う値は不一致）（v44.00）。
-
-## 実機での挙動
-- v44.00: `camera_transition_initial_orientation の値を case で名前にする・= で比べる` → `a=PreviousYawPitch b=PreviousRelativeTarget equal=f self=t`
+## 関連
+- [camera_transition](../camera_transition/README.md)

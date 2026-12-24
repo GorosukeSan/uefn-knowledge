@@ -1,7 +1,50 @@
 # animation_controller
 
-> 要約: `creative_prop` の位置を動かしたりアニメーションさせたりするためのクラス。`creative_prop.GetAnimationController` で取得し、`SetAnimation` で動きを組み立てる。
+> 要約: 小道具を、決めたとおりに動かします。往復する床、回る障害物、開く門などを、毎フレームの処理を書かずに作れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+
+## 使い方
+小道具の[GetAnimationController](../creative_prop/GetAnimationController.md)で取り出します。動きを[keyframe_delta](../keyframe_delta/README.md)の配列で渡して、`Play()`で始めます。
+
+次の例は、門を3秒かけて上げて、上がりきったら知らせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Devices/CreativeAnimation }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+OpenGate(Gate:creative_prop)<suspends>:void =
+    Lift := keyframe_delta:
+        DeltaTransform := transform{Translation := vector3{Up := 400.0}}
+        Time := 3.0
+        Interpolation := InterpolationTypes.EaseInOut
+    if (Controller := Gate.GetAnimationController[]):
+        Controller.SetAnimation(array{Lift}, ?Mode := animation_mode.OneShot)
+        Controller.Play()
+        Result := Controller.AwaitNextKeyframe()
+        if (Result = await_next_keyframe_result.KeyframeReached):
+            Print("門が開いた")
+```
+
+`SetAnimation`だけでは動きません。動きを入れた時点では止まっていて、`Play()`を呼ぶと動き出します。
+
+## 動きと注意点
+### 一時停止と停止
+`Pause()`で止めたあと`Play()`を呼ぶと、止まった所から続きます。
+
+`Stop()`は、小道具を止めるためだけに使います。digestの説明には最初の位置へ戻すとありますが、v44.00で動いている途中に呼ぶと、その場で止まったままでした。元の場所へ戻したいなら、始める前に`GetGlobalTransform()`で位置を覚えておき、`Stop()`のあとに`TeleportTo[]`で戻します。
+
+### 動いている間に別の方法で動かさない
+動いている小道具を`TeleportTo[]`で動かすと、`AwaitNextKeyframe()`が5秒待っても返りませんでした（v44.00）。先に`Stop()`で止めてから動かします。
+
+### イベント
+- `KeyframeReachedEvent`は、着いたキーフレームの番号と、逆向きに動いているかを渡します。番号は1から始まります。往復（`PingPong`）で最初の位置へ戻ったときだけ0です。
+- `MovementCompleteEvent`が届くのは、1回だけの再生（`OneShot`）のときです。繰り返しの動きでは`KeyframeReachedEvent`を使います。
+
+### 動かせない小道具
+建物に付いた壁、宝箱、ラマなどは動かせません。UEFNで「Register with Structural Grid」を有効にした小道具も、状態が`InvalidObject`になります。
 
 ## 宣言
 ```verse
@@ -42,22 +85,25 @@ animation_controller<native><public> := class<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `KeyframeReachedEvent` | `KeyframeReachedEvent<native><public>:listenable(tuple(int, logic)) = external {}` | キーフレームに到達するたびに通知する。Callback(KeyframeIndex:int, InReverse:logic)。callback の KeyframeIndex は基本的に [1, NumDeltaKeyframes] の範囲だが、PingPong アニメーションで逆再生される最後のキーフレームだけはインデックス 0 になる。これは、SetAnimation が*差分*のキーフレームを受け取るのに対し、この event は特定のキーフレームに到達したことを listener に知らせるためである。 |
-| `MovementCompleteEvent` | `MovementCompleteEvent<native><public>:listenable(tuple()) = external {}` | アニメーション全体が完了したときに通知する。`OneShot` アニメーションでのみ発火する。 |
-| `StateChangedEvent` | `StateChangedEvent<native><public>:listenable(tuple()) = external {}` | 状態が変化したときに通知する。新しい状態は `GetState` で取得する。 |
+| `KeyframeReachedEvent` | `listenable(tuple(int, logic))` | キーフレームに着いた（番号、逆向きか） |
+| `MovementCompleteEvent` | `listenable(tuple())` | 1回だけの再生が終わった |
+| `StateChangedEvent` | `listenable(tuple())` | 状態が変わった |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AwaitNextKeyframe](AwaitNextKeyframe.md) | 次の `keyframe_delta` が終わるまで呼び出し側を待機させる（`<suspends>`）。アニメーションが中断された場合や再生中でない場合も戻る。戻った理由は `await_next_keyframe_result` で分かる。 |
-| [Play](Play.md) | アニメーションの再生を開始、または再開する。 |
-| [Pause](Pause.md) | 再生中のアニメーションを一時停止する。 |
-| [Stop](Stop.md) | 再生を止めて最初のキーフレームに戻し、プロップのトランスフォームもリセットする。`Playing` か `Paused` の状態で呼べる。 |
-| [GetState](GetState.md) | この `animation_controller` の現在の状態を `animation_controller_state` で返す。 |
-| [IsValid](IsValid.md) | この `animation_controller` の対象がまだ有効なら成功する（`<decides>`）。`Dispose` や外部要因で破棄されていると失敗する。 |
-| [SetAnimation](SetAnimation.md) | `Keyframes` の順に処理されるアニメーションを設定する。`Mode` で `animation_mode` を指定できる。 |
+| `SetAnimation` | 動きと繰り返し方を入れる |
+| `Play` | 始める、または続きから動かす |
+| `Pause` | 一時停止する |
+| `Stop` | 止める。元の位置へは自分で戻す |
+| `AwaitNextKeyframe` | 次のキーフレームに着くまで待つ。動いていなければすぐ返る |
+| `GetState` | 今の状態を返す |
+| `IsValid` | 動かす小道具がまだあれば成功する |
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [keyframe_delta](../keyframe_delta/README.md)
+- [animation_mode](../animation_mode/README.md)
+- [InterpolationTypes](../InterpolationTypes/README.md)
+- [出現・消滅・浮遊の動きの演出](../../../uefn/03_UI_Presentation/PropMotionPresentation.md)

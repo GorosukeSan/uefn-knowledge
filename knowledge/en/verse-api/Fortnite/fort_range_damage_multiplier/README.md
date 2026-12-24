@@ -1,7 +1,18 @@
 # fort_range_damage_multiplier
 
-> Summary: Struct that defines a range based damage multiplier
+> Summary: A struct that says how damage scales at one distance. List several to make a gun that weakens with range.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Armory`
+
+## When to use it
+Pass an array of them to `SetRangeDamageMultiplier` of [fort_trace_weapon_component](../fort_trace_weapon_component/README.md). It replaces the original list, so write every distance you need. `assault_rifle_template` comes with five entries (v44.00).
+
+```verse
+Weapon.SetRangeDamageMultiplier(array:
+    fort_range_damage_multiplier{Range := 0.0, DamageMultiplier := 1.0}
+    fort_range_damage_multiplier{Range := 5000.0, DamageMultiplier := 0.6}
+    fort_range_damage_multiplier{Range := 10000.0, DamageMultiplier := 0.3}
+)
+```
 
 ## Declaration
 ```verse
@@ -17,7 +28,7 @@ fort_range_damage_multiplier<native><public> := struct<concrete>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Range` `@editable` | `Range<native><public>:float = external {}` | The distance at which to apply the damage multiplier |
-| `DamageMultiplier` `@editable` | `DamageMultiplier<native><public>:float = external {}` | The multiplier applied to the damage at the specified range |
+| `Range` | `float` | The distance this multiplier applies at. |
+| `DamageMultiplier` | `float` | Damage multiplier, 0 to 10. |

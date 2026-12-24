@@ -26,7 +26,7 @@ using { /Verse.org/SceneGraph }
 player_challenge_component<public> := class<final_super>(component):
     var Cancelables:[]cancelable = array{}
 
-    # 誰が呼ぶか: OnSimulate が参加を購読し、すでにいるプレイヤーにも同じ関数を通す
+    # 誰が呼ぶか: OnSimulate が参加をサブスクライブし、すでにいるプレイヤーにも同じ関数を通す
     OnSimulate<override>()<suspends>:void =
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             set Cancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded)}
@@ -67,7 +67,7 @@ player_challenge_component<public> := class<final_super>(component):
             Sleep(1.0)
 ```
 
-1人ずつ独立して進むチャレンジのサンプルです。OnSimulateで参加を購読して、raceの片側に退出待ちのAwaitLeaveを置いています。
+1人ずつ独立して進むチャレンジのサンプルです。OnSimulateで参加をサブスクライブして、raceの片側に退出待ちのAwaitLeaveを置いています。
 
 そのプレイヤーが抜けるとAwaitLeaveが先に終わるので、PlayGameは自動でキャンセルされます。deferはキャンセルされたときも実行されるので、抜けた側の後始末はそこに書けます。
 
@@ -130,13 +130,13 @@ team_challenge_component<public> := class<final_super>(component):
 
 ### 5. 退出時に止めるべきもの
 
-Eliminatedなどのプレイヤーごとの購読は、`[player]cancelable`のmapで持ちます。退出時は、スタシスなどの解除と、購読のCancelを対で呼びます。
+Eliminatedなどのプレイヤーごとのサブスクライブは、`[player]cancelable`のmapで持ちます。退出時は、スタシスなどの解除と、サブスクライブのCancelを対で呼びます。
 
 スタシス、カメラのAddTo、HUD非表示、入力Mappingといったデバイスの状態は、付けた機能が外します。外し忘れても次の参加者には影響しませんが、同じプレイヤーにはラウンドをまたいで残ります。
 
 ### 6. 離脱の通知は「チームを移す前」に出す
 
-区画Aから抜けるときに、プレイヤーを既定チームへ移した後でカメラや曲を止めようとすると、止まりません。デバイスの「発信者のチームだけに流す」の対象から、もう外れているためです。離脱の通知を先に送ってから、チームを移してください。
+区画Aから抜けるときに、プレイヤーをデフォルトチームへ移した後でカメラや曲を止めようとすると、止まりません。デバイスの「発信者のチームだけに流す」の対象から、もう外れているためです。離脱の通知を先に送ってから、チームを移してください。
 
 ミキサーの掛け直しも順番があって、入った側は、出た側より0.2秒後に掛ける必要がありました（[03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の4）。
 

@@ -1,7 +1,19 @@
 # weighted_loot_entry_item
 
-> Summary: A `weighted_loot_entry` that returns a new instance of `EntityType` when selected.
+> Summary: An option meaning "this item, with this weight". It is the one you use most in a draw.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
+
+## When to use it
+Set `EntityType` to the prefab type you want and pass it to `AddOption` of a [weighted_loot_pool](../weighted_loot_pool/README.md).
+
+```verse
+weighted_loot_entry_item:
+    EntityType := pistol_template
+    WeightCalculator := loot_weight_calculator_fixed{Weight := 3.0}
+    MaxSelectionCount := option{1}
+```
+
+It takes a type, so do not add `{}`. Each selection creates one new entity with default values. To change its damage or rarity, set it after you receive it, or prepare a prefab with the values already set.
 
 ## Declaration
 ```verse
@@ -21,14 +33,14 @@ weighted_loot_entry_item<public> := class<concrete>(weighted_loot_entry):
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `EntityType` `@editable` | `EntityType<public>:castable_concrete_subtype(entity) = external {}` | The type of `entity` to instantiate when this entry is selected. |
+| `EntityType` | `castable_concrete_subtype(entity)` | The type of item to give. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetEntryValue](GetEntryValue.md) | Returns an array containing one new instance of `EntityType`, constructed with default values. |
+| `GetEntryValue` | Creates and returns one new item. Called by the pool. |
 
-## Notes
-- Experimental (`@experimental`) feature.
+## Related
+- [weighted_loot_entry (weight and limit)](../weighted_loot_entry/README.md)

@@ -1,7 +1,27 @@
 # Verse.ToDiagnostic
 
-> 要約: 任意の値（`any`）を、診断ログにだけ出る不透明な `diagnostic` にする。中身はコードから読めない。`Print` に渡すか、`string` と `+` でつなぐと diagnostic のまま連結できる。
+> 要約: どんな値でも、ログに出せる形（[diagnostic](../diagnostic/README.md)）にします。デバッグ用です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+`"{Value}"`で文字列にできるのは、数値など一部の型だけです。`entity`や`struct`、配列の中身を見たいときにこれを使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# entity に付いている component を、本当の型名で一覧にする
+PrintComponents(Target:entity):void =
+    for (Item : Target.GetComponents()):
+        Print("component: " + ToDiagnostic(Item))
+```
+
+`entity`や`component`は、型名とレベルの中の場所が出ます。`component`型の変数に入っている物が、実際にはどの派生クラスなのかも分かります（v44.10）。
+
+## 動きと注意点
+- できた値はログに出すためだけの物で、`string`には戻せません。中身で条件を分けることもできません。
+- 配列とtupleは同じ見た目になります。`array{1, 2}`も`(1, 2)`も`(1, 2)`と出ます（v44.10）。
 
 ## 宣言
 ```verse
@@ -9,16 +29,5 @@
 ToDiagnostic<native><public>(Value:any)<reads><predicts>:diagnostic
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.10: どんな値も渡せる。class・entity・component は本当の型名とレベルの中の場所、struct は型名とフィールド、rational は `2/3` の形で出る。digest に無い型（`replication_component` など）の名前も分かる。`array{1, 2}` と `(1, 2)` はどちらも `(1, 2)` で見分けられない（→ PlayerStandardInfo）
-- v44.00: `vector3・配列・string を ToDiagnostic して string と + で Print` → `printed`
-
-## 例
-```verse
-using { /Verse.org/Verse }
-LogValue(Label:string, V:any)<transacts>:void =
-    Print(Label + ": " + ToDiagnostic(V))
-```
+## 関連
+- [diagnostic](../diagnostic/README.md)

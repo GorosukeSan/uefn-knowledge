@@ -73,7 +73,6 @@ chase_player_component<public> := class<final_super>(component):
 
     # Position of a player who is not eliminated and is closer than Range. Fails otherwise
     GetPositionWithin(Player:player, Range:float)<transacts><decides>:vector3 =
-        Player.IsActive[]
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
         Position := Character.GetEntity[].GetGlobalTransform().Translation
@@ -124,14 +123,13 @@ To make an NPC walk, use a spawner and `npc_actions_component.NavigateTo` instea
 #### Keep the "can still chase" conditions in one place
 ```verse
     GetPositionWithin(Player:player, Range:float)<transacts><decides>:vector3 =
-        Player.IsActive[]
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
         Position := Character.GetEntity[].GetGlobalTransform().Translation
         GetGap(Position) < Range
         Position
 ```
-A player who left fails at `Player.IsActive[]`, an eliminated one at `Character.IsActive[]`, and one who is too far at the distance line. For the chaser they all mean the same thing, "cannot chase any more", so they are listed in one function. Choosing and chasing both use it and differ only in the distance they pass, so a condition you add later applies to both.
+A player who left or was eliminated fails at `Character.IsActive[]`, and one who is too far fails at the distance line. For the chaser they all mean the same thing, "cannot chase any more", so they are listed in one function. Choosing and chasing both use it and differ only in the distance they pass, so a condition you add later applies to both.
 
 What it remembers is the `player`, not the character. The body entity is a different one after a respawn, so the position is looked up from `GetFortCharacter[]` every time ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
 
@@ -170,7 +168,7 @@ When you build a new `transform`, a `Scale` you leave out becomes the default of
 1. Place the entity that should chase and add a `mesh_component`.
 2. Add `chase_player_component` to the same entity.
 3. Make the front of the mesh face `Forward`. If it does not, move the mesh to a child entity and correct it with the child's rotation.
-4. Set `MoveSpeed`, `FindDistance`, `LoseDistance` and `StopDistance`. Distances are in cm.
+4. Set `MoveSpeed`, `FindDistance`, `LoseDistance` and `StopDistance`. Distances are in cm. Make `StopDistance` larger than the distance from the center of the mesh to its face plus about 50 cm. If it is smaller, a mesh with collision pushes the player along as it moves.
 
 ### Variations
 #### Switch when someone much closer appears

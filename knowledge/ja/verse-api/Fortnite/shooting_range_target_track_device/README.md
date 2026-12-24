@@ -1,7 +1,60 @@
 # shooting_range_target_track_device
 
-> 要約: プレイヤーが撃って様々なイベントを起こせる、カスタマイズ可能なポップアップターゲットを並べたトラックのデバイス。ブルズアイヒットやノックダウンなどのイベントを持つ。
+> 要約: レールの上を左右に動く、射撃の的です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+動く的を狙わせたいときに使います。起こす・倒す・当たりを受け取る、の使い方は、動かない的の[shooting_range_target_device](../shooting_range_target_device/README.md)と同じです。このページでは、レールの動かし方を説明します。
+
+## 使い方
+スタートすると的が端から端へ往復し、倒されると止まります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+moving_target_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    @editable
+    Target:shooting_range_target_track_device = shooting_range_target_track_device{}
+
+    # 端から端まで動くのにかかる秒数
+    @editable
+    TripSeconds:float = 4.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            StartButton.InteractedWithEvent.Await()
+            Target.Reset()
+            Target.EnableTrackMovement()
+            race:
+                Target.KnockdownEvent.Await()
+                MoveBackAndForth()
+            Target.DisableTrackMovement()
+
+    MoveBackAndForth()<suspends>:void =
+        loop:
+            Target.MoveToEnd()
+            Sleep(TripSeconds)
+            Target.MoveToStart()
+            Sleep(TripSeconds)
+```
+
+デフォルトの設定では、的はゲームの開始時から自分で動き続けます。コードで動かすときは、詳細パネルの*Active at Game Start*・*Continuous Movement*・*Move on Proximity*をオフにします。レールの長さ（*Length*）は1タイルしかないので、伸ばしてから、片道にかかる時間を`TripSeconds`に入れます。
+
+`MoveToEnd`はレールの終点へ、`MoveToStart`は始点へ向かわせます。着いたことを知らせるイベントはないので（v44.10）、往復させるなら片道にかかる秒数を待ってから折り返します。
+
+### 動きを許す関数と、動かす関数
+`EnableTrackMovement`は、レールで動けるようにするだけで、的は動き出しません。動かすには、続けて`ActivateTrack`や`MoveToEnd`を呼びます。`DisableTrackMovement`の後は、もう一度許すまで動きません。
+
+## 動きと注意点
+- 始めから起きている的に`PopUp`を呼んでも、`PopUpEvent`は届きません。無効の間に`PopDown`を呼んだときも、イベントは届きません（いずれもv44.00）。
+- 倒された的は、デフォルトでは2秒後に自分で起き上がります。倒れたままにするなら、*Reset Time Type*を*Never*にします。
+- `Reset`は始めの姿勢に戻します。倒れた的に呼ぶと起き上がり、`PopUpEvent`も届きました（v44.00）。
 
 ## 宣言
 ```verse
@@ -69,33 +122,29 @@ shooting_range_target_track_device<public> := class<concrete><final>(creative_de
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | 的の中心部に当たったときに通知する。 |
-| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | 的にプレイヤーの攻撃が当たったときに通知する。 |
-| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | 的にプレイヤーの攻撃が当たったときに通知する。 |
-| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | 的が少し上に動き、当てにくくなったときに通知する。 |
-| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | 的が少し下に動き、当てにくくなったときに通知する。 |
-| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | 的が寝た状態から起き上がって直立したときに通知する。 |
-| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | 的が直立した状態から倒れて寝たときに通知する。 |
+| `BullseyeHitEvent` | `listenable(tuple())` | 中心に当たったときに届く。 |
+| `HitEvent` | `listenable(tuple())` | 当たったときに届く。 |
+| `KnockdownEvent` | `listenable(tuple())` | 倒されたときに届く（digestの説明は`HitEvent`と同じ「プレイヤーが当てたとき」）。 |
+| `HopUpEvent` | `listenable(tuple())` | 少し上へずれたときに届く。 |
+| `HopDownEvent` | `listenable(tuple())` | 少し下へずれたときに届く。 |
+| `PopUpEvent` | `listenable(tuple())` | 起き上がったときに届く。 |
+| `PopDownEvent` | `listenable(tuple())` | 倒れたときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [Reset](Reset.md) | ターゲットを初期設定の状態へ戻す。 |
-| [HopUp](HopUp.md) | トラックに取り付けられたアクティブな（直立している）ターゲットを少し上げて、当てにくくする。 |
-| [HopDown](HopDown.md) | トラックに取り付けられたアクティブな（直立している）ターゲットを少し下げて、当てにくくする。 |
-| [PopUp](PopUp.md) | トラックに取り付けられたターゲットを倒れた状態（非アクティブ）から直立した状態（アクティブ）へ遷移させる。 |
-| [PopDown](PopDown.md) | トラックに取り付けられたターゲットを直立した状態（アクティブ）から倒れた状態（非アクティブ）へ遷移させる。 |
-| `EnableTrackMovement` | トラック上の移動を有効にする。ターゲットの移動自体は開始しない。 |
-| `DisableTrackMovement` | トラック上の移動を無効にし、再び有効にするまで移動が起きないようにする。 |
-| `ActivateTrack` | 移動トラックをアクティブにする。 |
-| `DeactivateTrack` | 移動トラックを非アクティブにする。 |
-| `MoveToEnd` | ターゲットをトラックの終端へ向けて移動させ始める。 |
-| `MoveToStart` | ターゲットをトラックの始端へ向けて移動させ始める。 |
-
-## 実機での挙動
-- v44.00: `PopUp → PopUpEvent / PopDownEvent の回数` → `popUp→ popUp=0 popDown=0`
-<!-- CHK:BEGIN -->
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `Reset` | 始めの状態に戻す。 |
+| `HopUp` | 起きている的を、少し上へずらす。 |
+| `HopDown` | 起きている的を、少し下へずらす。 |
+| `PopUp` | 的を起こす。 |
+| `PopDown` | 的を倒す。 |
+| `EnableTrackMovement` | レールで動けるようにする。これだけでは動き出さない。 |
+| `DisableTrackMovement` | レールで動けないようにする。 |
+| `ActivateTrack` | レールの動きを始める。 |
+| `DeactivateTrack` | レールの動きを止める。 |
+| `MoveToEnd` | レールの終点へ向かわせる。 |
+| `MoveToStart` | レールの始点へ向かわせる。 |

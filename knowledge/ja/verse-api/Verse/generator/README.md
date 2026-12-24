@@ -1,86 +1,85 @@
 # generator
 
-> 要約: `generator(t)` は「`for` で順に取り出すことだけができる」要素の並びの型。エンジン側の検索 API（`FindDescendantEntities`・`FindCreativeObjectsWithTag`・`FindOverlapHits` など）の戻り値に使われる。ユーザーのコードからは値を作れず、配列も渡せない。`Length`・添字・`=`・`+`・文字列化は無い。
-> 対象: UEFN v44.10 ／ モジュール:
+> 要約: エンジンの検索が返す、`for`で1つずつ取り出すための並びです。数を数えたりインデックスで取ったりするときは、先に配列へ移します。
+> 対象: UEFN v44.10 ／ モジュール: 組み込み（`using`は不要）
 
-## 宣言
-```verse
-generator(t)        # 組み込みの型を作る式。丸かっこで書く
-```
-- 型の別名は付けられる（`int_gen := generator(int)`）。
+## 使いどころ
+`FindDescendantEntities`や`FindOverlapHits`などの検索関数の戻り値として受け取ります。自分のコードで作ることはできません。自作の関数で一覧を返すときは、普通の配列（`[]entity`など）を使います。
 
-## できること
-| 書き方 | 結果 |
-|---|---|
-| `for (X : G) { ... }` | 1 つずつ取り出せる。フィルタ（`for (X : G, X > 1)`）、キャスト（`for (C : G, M := mesh_component[C])`）、2 つ重ねる（`for (A : G, B : A.FindDescendantEntities(entity))`）も使える |
-| `A := for (X : G) { X }` | 配列 `[]t` に変換する。数・添字・`Last[]` などが要るときはこの形にしてから使う |
-| 引数・戻り値・ローカル定数の型 | `F(G:generator(t))`、`F():generator(entity) = E.FindDescendantEntities(entity)`、`G := E.Find...()` |
-| 要素型を広げて渡す（共変） | `generator(mesh_component)` → `generator(component)`、`generator(entity)` → `generator(any)` は通る |
-| 型引数つきの関数 | `ToArray(G:generator(t) where t:type):[]t = for (X : G) { X }` は通る |
-| 同じ値を 2 回 `for` で回す | 型の上では通る（実行結果は「実行時の中身」を参照） |
-
-## できないこと
-| 書き方 | エラー |
-|---|---|
-| `G.Length` | 3506（Unknown member `Length` in `generator(...)`） |
-| `G[0]`、`set G[0] = ...` | 3509（`operator'()'` の候補が配列だけ） |
-| 配列を `generator(t)` として渡す・返す・初期化する（`F(array{1, 2})`、`X:generator(int) = array{}`） | 3509 / 3510（`[]t` は `generator(t)` の部分型ではない）。UEFN 43.00 相当の古いコンパイラでも同じ |
-| `generator(t)` を `[]t` に入れる（`A:[]int = G`） | 3510 |
-| `sync (X : G)`・`race`・`rush` で回す | 3552（「Concurrent macro with iterator is not currently supported」。配列でも同じ） |
-
-## `I -> X : G` の形
-- 配列では `I -> X : A` の `I` は添字（`int`）だが、`generator` では **`I` も `X` も要素の型** になる（コンパイラが key・value 両方を要素型にしている）。添字を数えたいときは配列にしてから `I -> X : A` で回すか、`var` で数える。
-- 型エラーにはならないので、`I` を `int` として使ったところで初めて 3509 が出る。
-
-## 効果
-- `for (X : G) { set N += 1 }` のように `var` を使う関数には `<allocates>` 以上が要る（generator とは関係なく `var` の決まり）。
-
-## 実行時の中身
-- 並び順は API ごとの探索順で、公開された決まりは無い。順番に頼らない。
-
-## 配列と分けている理由
-Epic の公式の説明は見つかっていない。以下は根拠ごとに分けて書く。
-- `generator` という名前は、Verse の最初の版から「将来使う予約語」（`ReservedFuture`）として押さえてあり、FN 29.30 で型として使えるようになった。
-- タグ検索の配列版 `GetCreativeObjectsWithTag(s)`（`[]creative_object_interface` を返す）は `@deprecated` になり、generator 版の `FindCreativeObjectsWithTag` に置き換えられた（v43.12 digest）。
-- 戻り値の型を「`for` で回せる」だけにしておけば、後で中身を lazy（回した分だけ探す・途中で抜ければ残りは探さない）に変えても、利用側のコードは変わらない。最初から `[]t` を返していると、利用側が `Length` や添字を使うので、lazy に変えると壊れる。
-**コミュニティでの説明（非公式）**
-- Epic の開発者フォーラム（2024-11）では、利用者（Epic のスタッフではない）が「配列にパフォーマンスの問題が見つかったため」と答えている。公式の裏付けは無い。
-**今の実装との関係**
-- 今の UEFN（v43.12）では、呼んだ時点で全部集めた配列を返している（→「実行時の中身」）。なので配列にしてから使っても損はほぼ無い。
-
-## generator を返す公開 API（v43.12 digest）
-| パッケージ | 関数 | 要素型 |
-|---|---|---|
-| `/Verse.org/SceneGraph` | `(entity).FindDescendantEntities(entity_type)`、`FindAncestorEntities(entity_type)` | `entity_type` |
-| 〃 | `(entity).FindDescendantEntitiesWithComponent(component_type)`、`FindAncestorEntitiesWithComponent(component_type)` | `entity` |
-| 〃 | `(entity).FindDescendantComponents(component_type)`、`FindAncestorComponents(component_type)` | `component_type` |
-| 〃 | `(entity).FindDescendantEntitiesWithTag(tag_type)`、`FindAncestorEntitiesWithTag(tag_type)` | `entity` |
-| 〃 | `(entity).FindOverlapHits(...)`（3 種） | `overlap_hit` |
-| 〃 | `(entity).FindSweepHits(...)`（3 種） | `sweep_hit` |
-| `/Fortnite.com/...` | `(creative_device / creative_device_base / npc_behavior / entity).FindCreativeObjectsWithTag(...)`（tag の型・tag の値の 2 種ずつ） | `creative_object_interface` |
-| `/UnrealEngine.com/...` | `FindItems()`（`<reads>`） | `entity` |
-| 〃 | `FindInventories()`（`<reads>`） | `inventory_component` |
-- `<epic_internal>` では `mesh_component.GetMaterials()`（`generator(material)`）や `listenable(generator(collision_hit))` 型の衝突イベントがある（→ `EpicInternal/Verse/mesh_component/`）。
-
-## 例
+## 使い方
+（型チェック済み・v44.10）
 ```verse
 using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
 using { /Verse.org/Simulation/Tags }
+using { /Verse.org/SpatialMath }
 
-# 子孫のメッシュを全部集めて数える
-CountMeshes(Root:entity)<transacts>:int =
-    Meshes := for (C : Root.FindDescendantComponents(mesh_component)) { C }
-    Meshes.Length
+coin_tag<public> := class(tag){}
 
-# 最初の 1 つだけ欲しい
-FirstTagged(Root:entity, T:castable_subtype(tag))<transacts><decides>:entity =
-    All := for (E : Root.FindDescendantEntitiesWithTag(T)) { E }
-    All[0]
+# コインを子に持つ entity に付ける
+coin_finder_component<public> := class<final_super>(component):
 
-# generator をそのまま受けて配列に直す汎用関数
-ToArray(G:generator(t) where t:type):[]t = for (X : G) { X }
+    # 1 つずつ見れば済むので、generator をそのまま回す
+    FindNearest<public>(From:vector3)<transacts><decides>:entity =
+        var Nearest:?entity = false
+        var NearestDistance:float = Inf
+        for:
+            Coin : Entity.FindDescendantEntitiesWithTag(coin_tag)
+            CoinDistance := Distance(From, Coin.GetGlobalTransform().Translation)
+            CoinDistance < NearestDistance
+        do:
+            set Nearest = option{Coin}
+            set NearestDistance = CoinDistance
+        Nearest?
+
+    # 数が要るので、先に配列へ移す
+    CountCoins<public>()<transacts>:int =
+        Coins := for (Coin : Entity.FindDescendantEntitiesWithTag(coin_tag)):
+            Coin
+        Coins.Length
 ```
 
-## 注意点
-- 数・最初の要素・添字が要るときは、まず `for` で配列にする。何度も使う結果は配列にして持っておく（検索を呼び直すとその都度探索が走る）。
-- クラスのフィールドに `generator(t)` 型は書けるが、初期値に配列を入れられないので、実質エンジンの戻り値を入れるときしか使えない。
+受け取った後にすることで選びます。最後まで見て1つに絞る、全部に同じことをする、というだけなら、そのまま`for`で回します。数、最初の1つ、インデックスのどれかが要るなら配列に移します。
+
+配列にしておけば、同じ結果を何度でも使えます。検索の関数を呼び直すと、そのたびに探し直しになります。
+
+## できることとできないこと
+| 書き方 | 結果 |
+| --- | --- |
+| `for (Item : Found)` | 使える。条件での絞り込み、`Mesh := mesh_component[Item]`のようなキャスト、`for`の入れ子も書ける |
+| `for (Item : Found) { Item }` | 同じ要素の配列になる |
+| 引数や戻り値の型に`generator(entity)`と書く | 使える。`generator(mesh_component)`は`generator(component)`の引数に渡せる |
+| `Found.Length` | エラー3506 |
+| `Found[0]` | エラー3509 |
+| 配列を`generator(t)`の引数に渡す | エラー3509 |
+| `generator(t)`を`[]t`の変数に入れる | エラー3510 |
+| `sync`・`race`・`rush`で回す | エラー3552（配列でも同じ） |
+
+## 動きと注意点
+**`I -> X`の`I`は番号になりません。** 配列では`I`がインデックスですが、`generator`では`I`も`X`も要素です。書いただけではエラーにならず、`I`を数として使った所で初めてエラー3509になります。番号が要るときは、配列に移してから回します。
+
+**順番は、関数の説明に書いてある物だけを頼りにします。** `FindSweepHits`は近い順と決まっていますが、子を探す関数の説明に順番の決まりはありません。並べたいときは、配列に移してから自分で並べ替えます。
+
+## 宣言
+組み込みの型なので、`using`は要りません。要素の型を丸かっこで書きます。
+
+```verse
+generator(t)
+```
+
+## generatorを返す関数（v44.10）
+| 関数 | 要素の型 |
+| --- | --- |
+| `FindDescendantEntities(entity_type)`、`FindAncestorEntities(entity_type)` | 渡した`entity`の型 |
+| `FindDescendantEntitiesWithComponent(…)`、`FindAncestorEntitiesWithComponent(…)` | `entity` |
+| `FindDescendantComponents(component_type)`、`FindAncestorComponents(component_type)` | 渡した`component`の型 |
+| `FindDescendantEntitiesWithTag(…)`、`FindAncestorEntitiesWithTag(…)` | `entity` |
+| `FindOverlapHits(…)` | `overlap_hit` |
+| `FindSweepHits(…)` | `sweep_hit` |
+| `FindCreativeObjectsWithTag(…)` | `creative_object_interface` |
+| インベントリの`FindItems()` | `entity` |
+| インベントリの`FindInventories()` | `inventory_component` |
+
+## 関連
+- [文法の側から見たgenerator](../../../verse-language/generator.md)
+- [entity](../entity/README.md)

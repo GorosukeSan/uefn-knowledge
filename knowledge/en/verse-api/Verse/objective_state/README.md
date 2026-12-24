@@ -1,7 +1,30 @@
 # objective_state
-
-> Summary: Lifecycle state of an objective.
+> Summary: The stage an [objective](../objective/README.md) is in. Read it from `State`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
+
+## When to use it
+It does not tell success from failure; both are `Complete`. To know the result, check the reason when [CompleteEvent](../objective_complete_event_data/README.md) arrives and keep it yourself.
+
+## How to use it
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+PrintState(Goal:objective):void =
+    case (Goal.State):
+        objective_state.Inactive => Print("Not started")
+        objective_state.Active => Print("In progress")
+        objective_state.Complete => Print("Done")
+        _ => {}
+```
+
+The enum is `<open>`, so `case` needs a `_` line. Values may be added later.
+
+## Behavior and notes
+Calling `Complete` on an objective that never started goes straight to `Complete` without passing `Active`. `OnActivate` is not called in that case, so code that runs at the end must not assume the start code has run.
+
+A `progress_objective` returns from `Complete` to `Active` when `SetProgress` lowers it below the required amount (v44.00).
 
 ## Declaration
 ```verse
@@ -15,19 +38,13 @@ objective_state<native><public> := enum<open>:
     Complete
 ```
 
-## Specification (declarations)
-- Editor record: a new objective is `Inactive`, `Activate` makes it `Active`, `Deactivate` returns it to `Inactive`, and `Complete` makes it `Complete`.
-- Editor record: `Complete` while not started goes directly from `Inactive` to `Complete`. `Activate` on an already `Complete` objective is an error and it stays `Complete`.
-- Editor record (`progress_objective`): doing `SetProgress` with a value reaching the required amount makes it `Complete` even before Activate, and going back to a value short of it returns it to `Active` (see the `progress_objective.SetProgress` page).
+## Values
+| Value | Description |
+| --- | --- |
+| `Inactive` | Not started, or stopped. |
+| `Active` | Running. |
+| `Complete` | Completed. |
 
-## Example
-```verse
-using { /Verse.org/Progression }
-
-StateName(S:objective_state)<computes>:string =
-    case (S):
-        objective_state.Inactive => "inactive"
-        objective_state.Active => "active"
-        objective_state.Complete => "complete"
-        _ => "other"
-```
+## Related
+- [objective](../objective/README.md)
+- [complete_objective_reason](../complete_objective_reason/README.md)

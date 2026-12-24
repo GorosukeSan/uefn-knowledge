@@ -104,24 +104,24 @@ ability_tracker_component := class<final_super>(component):
 
 取り消しの理由は`cancel_reason`の派生で分けます。どの理由なら止まるのかは、`CanCancel`に書いてあげます。
 
-二重の発動は、`CanUse`の`ActiveEffects.Length = 0`で防ぎます。ただ、効果componentを2のやり方で差し替えると、v44.00のセッションでは`Use`のあとも`ActiveEffects`が0のままでした。差し替えて使う場合は、追跡のcomponentに「動作中」を持たせましょう。
+二重の発動は、`CanUse`の`ActiveEffects.Length = 0`で防ぎます。効果componentを2のやり方で差し替えても、v44.00のセッションでは、動いている間は1、終わると0になりました。
 
 掛け直したいときは、先に取り消しを送ってから発動を送ります。
 
 `heal_effect_component`が効果のentityで動くようにするには、次の2が必要です。また、`ability_tracker_component`をキャラクターに付ける部分は、サンプルに入っていません。`HealAbility`（`EffectPrefab`を指定した`heal_ability`）を持たせて生成してください。
 
-### 2. 自作の効果componentが動かないときは、既定のcomponentを外す
-`ability_effect`は、はじめから既定の`ability_effect_component`を持っています。v44.00では、外さないまま自作のものを`AddComponents`しても付かず、`OnBeginUse`も呼ばれません。
+### 2. 自作の効果componentが動かないときは、デフォルトのcomponentを外す
+`ability_effect`は、はじめからデフォルトの`ability_effect_component`を持っています。v44.00では、外さないまま自作のものを`AddComponents`しても付かず、`OnBeginUse`も呼ばれません。
 
-既定の`AbilityComponent`を`RemoveFromEntity()`してから、自作のものを`AddComponents`してあげます。そうすると、`Use`で`OnBeginUse`が、`Cancel[...]`で`CanCancel` → `OnEndUse`の順に呼ばれます。
+デフォルトの`AbilityComponent`を`RemoveFromEntity()`してから、自作のものを`AddComponents`してあげます。そうすると、`Use`で`OnBeginUse`が、`Cancel[...]`で`CanCancel` → `OnEndUse`の順に呼ばれます。
 
-注意したいのは、付け直したあとも、フィールドの`AbilityComponent`は外した既定のcomponentを指したままになることです。自作のものは`GetComponent[自作の型]`で取ってください。
+注意したいのは、付け直したあとも、フィールドの`AbilityComponent`は外したデフォルトのcomponentを指したままになることです。自作のものは`GetComponent[自作の型]`で取ってください。
 
 ### 3. 標準の状態異常（アイスなど）
 
 標準の状態異常は`fort_ability_status_effect_point`で付けます。持続時間の`StatusEffectDuration`に入れられる最小の値は0です。
 
-テンプレート能力（`template_ability`）をアイテムに載せる手順は、[04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)の11を見てください。
+テンプレート能力（`fort_template_ability`）をアイテムに載せる手順は、[04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)の11を見てください。
 
 ## やりがちな失敗
 `Use`しただけで`EndUseEvent`を待たないと、終わった効果のentityが残ってしまいます。持続時間0の効果を、外す手段を決めないまま付けてしまうのも困りものです。

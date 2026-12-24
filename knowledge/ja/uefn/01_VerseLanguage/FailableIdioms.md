@@ -1,13 +1,13 @@
-# 失敗式の小さなイディオム（logic 化・既定値・map 操作・変化検知）
+# 失敗式の小さなイディオム（logic 化・デフォルト値・map 操作・変化検知）
 
-> 要約: 失敗する可能性がある式の結果をlogicにしたい、失敗したら既定値にしたい、mapから1件だけ消したい、値が変わったときだけ通知したい。そんなときの書き方をまとめています。
+> 要約: 失敗する可能性がある式の結果をlogicにしたい、失敗したらデフォルト値にしたい、mapから1件だけ消したい、値が変わったときだけ通知したい。そんなときの書き方をまとめています。
 > 対象: UEFN v43.00
 
 Verseでは、整数の除算や剰余、丸め（`Quotient[]`、`Mod[]`、`Floor[]`、`Round[]`）、mapの参照や代入が失敗式です。そのままでは値として使えないので、よく使う受け方を順番に見ていきましょう。
 
 また、v43.00の時点では、mapから1件だけ削除するAPIはありません。
 
-### 1. 失敗式をlogicにするときは`logic{}`
+## 1. 失敗式をlogicにするときは`logic{}`
 ```verse
 Moved := logic{Character.TeleportTo[Pos, Rot]}
 Unchanged := logic{Previous = Current}
@@ -17,7 +17,7 @@ if (not Unchanged?):
 
 `if (式) then true else false`とは書きません。logicの判定は`X?`か`not X?`で、`X = false`とも書きません。等しくないことは`X <> Y`です。
 
-### 2. 失敗式に既定値を付けるのは`or`
+## 2. 失敗式にデフォルト値を付けるのは`or`
 ```verse
 Minutes := Floor[Seconds / 60.0] or 0
 Rest := Mod[Total, 60] or 0
@@ -26,15 +26,15 @@ Dep := Entity.GetComponent[dep_component] or Err("missing")
 
 小数1桁で表示したい場合は、`Tenths := Round[Seconds * 10.0] or 0`としてから、`"{Quotient[Tenths, 10] or 0}.{Mod[Tenths, 10] or 0}"`のように組み立てます。
 
-#### 失敗したら既定値にする場合
-NaNなどで計算に失敗しても、表示が崩れない値で埋めれば十分、という場面があります。そんなときは`or`で既定値を付けてあげるのがオススメです。
+### 失敗したらデフォルト値にする場合
+NaNなどで計算に失敗しても、表示が崩れない値で埋めれば十分、という場面があります。そんなときは`or`でデフォルト値を付けてあげるのがオススメです。
 
 ```verse
 using { /Verse.org/Simulation }
 
 # 残り時間の表示文字列を作る class。UI を更新する処理から呼ぶ
 time_text_builder<public> := class:
-    # 失敗しうる計算（Floor / Mod / Round / Quotient）に or で既定値を付ける。if は要らない
+    # 失敗しうる計算（Floor / Mod / Round / Quotient）に or でデフォルト値を付ける。if は要らない
     BuildText<public>(Seconds:float):string =
         Minutes := Floor[Seconds / 60.0] or 0
         Rest := Mod[Floor[Seconds] or 0, 60] or 0
@@ -47,10 +47,10 @@ time_text_builder<public> := class:
 ```
 （型チェック済み・v44.00）
 
-### 3. intからfloatは`1.0 * I`
+## 3. intからfloatは`1.0 * I`
 ループで足していくような変換は要りません。
 
-### 4. mapの書き込みと1件削除
+## 4. mapの書き込みと1件削除
 ```verse
 using { /Verse.org/Simulation }
 
@@ -61,7 +61,7 @@ RemoveKey<public>(M:[k]v, Key:k where k:subtype(comparable), v:type):[k]v =
         if (set Kept[K] = V) {}  # map への書き込みは失敗しうる式なので if で受ける
     Kept
 
-# プレイヤーごとの購読を持つ class。参加の処理から Track、退出の処理から Untrack を呼ぶ
+# プレイヤーごとのサブスクライブを持つ class。参加の処理から Track、退出の処理から Untrack を呼ぶ
 per_player_subscriptions<public> := class:
     var Subscriptions:[agent]cancelable = map{}
 
@@ -78,7 +78,7 @@ per_player_subscriptions<public> := class:
 
 消したいキー以外を詰め直して、新しいmapに置き換えています。プレイヤーごとのcancelableは`[agent]cancelable`で持っておき、退出時にCancelしてから、この形で削除します。
 
-#### mapへの書き込みが効かないとき・logicのmapを読むとき
+### mapへの書き込みが効かないとき・logicのmapを読むとき
 `if (set M[K] = V) {}`は書き込み、`if (M[K] = V) {}`は比較です。`set`を書き忘れると値を比べるだけになり、何も書き込まれません。
 
 値がlogicのmapは、`M[K]?`まで書いてください。`if (M[K])`はキーがあるかどうかを見ているだけなので、値が`false`でも成功してしまいます。
@@ -89,7 +89,7 @@ if (Done[Agent]?):      # 値が true のときだけ
     Reward(Agent)
 ```
 
-### 5. forの失敗フィルター
+## 5. forの失敗フィルター
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -143,7 +143,7 @@ Snapshot := for (Bot : Bots, P := Bot.Avatar.GetPosition[]):
     P
 ```
 
-### 6. 変わったときだけ通知する
+## 6. 変わったときだけ通知する
 ```verse
 # CanGrab は別に定義する <decides> 関数
 grab_watcher := class:                       # module 直下に var は置けないので class に持たせる
@@ -158,10 +158,10 @@ grab_watcher := class:                       # module 直下に var は置けな
 
 前回の値を覚えておいて、違うときだけSignalしています。`?agent`どうしが同じかどうかは、`logic{A? = B? or (not A?, not B?)}`で調べます。状態をリセットしたいときは、`LastState`をfalseに戻すと、もう一度送られます。
 
-### 7. 失敗式をつなげてデータを読む
+## 7. 失敗式をつなげてデータを読む
 JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を1つのifの条件につなげます。どこかで失敗すればelseに流れるので、エラー処理が1か所で済みます。数値がintで入っている場合に備えて、`AsFloat[] or 1.0 * AsInt[]`のように書いておくと安心です。
 
-### 8. 汎用の検索の拡張関数
+## 8. 汎用の検索の拡張関数
 ```verse
 # has_id は ID:string を持つ interface
 (Items:[]t where t:subtype(has_id)).FindByID<public>(ID:string)<decides><transacts>:t =
@@ -172,10 +172,10 @@ JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を
 
 代入の右辺に置くforは、`{ }`の形かブロック形で書いてください。これを1つ用意しておけば、システムごとに同じ検索の関数を複製しなくて済みます。
 
-### 9. 公式ドキュメントによる補足
+## 9. 公式ドキュメントによる補足
 失敗は例外ではなく、「値が出ない」ことです。範囲をチェックしてからアクセスするのではなく、`if (Item := Items[I])`のようにアクセス自体を条件にします。
 
-失敗する可能性がある式は、ifの条件、forのヘッダ、`<decides>`関数の本体といった失敗コンテキストにしか書けません。`<decides>`の無い関数で`X := Find[Name]`とそのまま書くと3512になります。`or`で既定値を付ければ、ifは要りません。
+失敗する可能性がある式は、ifの条件、forのヘッダ、`<decides>`関数の本体といった失敗コンテキストにしか書けません。`<decides>`の無い関数で`X := Find[Name]`とそのまま書くと3512になります。`or`でデフォルト値を付ければ、ifは要りません。
 
 `A? or B? or Default`は左から試して、最初に成功した値を返します。キャストがダメだったときの代わり（`type_a[X] or type_b[X]`）にも使えます。左右の型に関係がないと結果が`any`になるので気を付けてください（→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)の6）。
 

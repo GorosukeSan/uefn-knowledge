@@ -79,7 +79,7 @@ daily_bonus_device := class(creative_device):
 daily_bonus_data := class<final><persistable>:
     LastClaimDay:int = -1
 ```
-「今日受け取った」という`logic`を保存すると、誰かが翌日に`false`へ戻す必要があります。日の番号なら、比べるだけで毎日自然に受け取れる状態になります。既定値の`-1`は「まだ一度も受け取っていない」の意味です。後で項目を足して、受け取る前に記録だけ作るようになっても、どの日の番号より小さいので、その日の分を受け取れます。保存の型の条件は[persistable](../../verse-language/persistable.md)にあります。
+「今日受け取った」という`logic`を保存すると、誰かが翌日に`false`へ戻す必要があります。日の番号なら、比べるだけで毎日自然に受け取れる状態になります。デフォルト値の`-1`は「まだ一度も受け取っていない」の意味です。後で項目を足して、受け取る前に記録だけ作るようになっても、どの日の番号より小さいので、その日の分を受け取れます。保存の型の条件は[persistable](../../verse-language/persistable.md)にあります。
 
 ### 記録が無い場合と、古くない場合を分ける
 ```verse
@@ -109,10 +109,10 @@ TryClaimToday(Player:player)<decides><transacts>:void =
 `agent`にはプレイヤー以外も含まれ、保存のキーにできるのは`player`だけです。外側が外れたら何もしない、内側が外れたら「受け取り済み」を出す、と扱いが違います。まとめて`else`を付けると、プレイヤーでない場合にもメッセージの側へ進みます。
 
 ### 渡すのは記録の後
-`GrantItem`は巻き戻せないので、条件の中の`TryClaimToday`には含められません。そこで先に記録を確定させています。二重に渡ることは防げる代わりに、渡せなかった日の取り直しはできない順番です。granterに登録が無いと、その日の分は何も渡らずに終わります。
+`GrantItem`はロールバックできないので、条件の中の`TryClaimToday`には含められません。そこで先に記録を確定させています。二重に渡ることは防げる代わりに、渡せなかった日の取り直しはできない順番です。granterに登録が無いと、その日の分は何も渡らずに終わります。
 
-### 購読はdeferで解除する
-`OnBegin`は`Sleep(Inf)`で止めておき、終わるときに`defer`で購読を解除します。`OnEnd`で解除する形は[ItemShop](ItemShop.md)で説明しています。
+### サブスクライブはdeferで解除する
+`OnBegin`は`Sleep(Inf)`で止めておき、終わるときに`defer`でサブスクライブを解除します。`OnEnd`で解除する形は[ItemShop](ItemShop.md)で説明しています。
 
 ## 置き方
 1. `daily_bonus_device`をレベルに1つ置きます。
@@ -129,7 +129,7 @@ JstOffsetSeconds:float = 14400.0
 ```
 
 ### 連続で受け取った日数を数えたい
-`daily_bonus_data`に`Streak:int = 0`を足します。前回が`Today - 1`なら1増やし、それ以外は1に戻します。今の保存の行は`daily_bonus_data{LastClaimDay := Today}`で作り直すので、そのままでは`Streak`が既定値に戻ります。`Streak`も指定して作ってください。公開後でも、既定値のあるフィールドは後から足せます（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
+`daily_bonus_data`に`Streak:int = 0`を足します。前回が`Today - 1`なら1増やし、それ以外は1に戻します。今の保存の行は`daily_bonus_data{LastClaimDay := Today}`で作り直すので、そのままでは`Streak`がデフォルト値に戻ります。`Streak`も指定して作ってください。公開後でも、デフォルト値のあるフィールドは後から足せます（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
 
 ## 気をつけること
 - `GetSecondsSinceEpoch`は、同じフレーム・同じトランザクションの中では同じ値を返します。日の判定にはそれで十分です。

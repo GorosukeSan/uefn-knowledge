@@ -1,7 +1,65 @@
 # fort_vehicle
 
-> 要約: Fortnite の乗り物が実装する主要な API。`positional`・`healthful`・`damageable` などを継承する。
+> 要約: 車などの乗り物を表す型です。だれが乗っているか、燃料、速さが分かり、乗り降りやテレポートもさせられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
+
+## 使いどころ
+乗っている人のキャラクターから、`GetVehicle[]`で取り出します。乗り物に乗っていなければ失敗するので、「車で来た人だけ」の判定にもなります。
+
+## 使い方
+次の例は、コースの外に置いたゾーンに車が入ったら、目印の場所へ戻します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Vehicles }
+using { /Verse.org/Simulation }
+
+course_out_device := class(creative_device):
+    # コースの外を囲むゾーン
+    @editable
+    OutZone:mutator_zone_device = mutator_zone_device{}
+
+    @editable
+    ReturnMarker:creative_prop = creative_prop{}
+
+    var Subscription:?cancelable = false
+
+    OnBegin<override>()<suspends>:void =
+        set Subscription = option{OutZone.AgentEntersEvent.Subscribe(OnCourseOut)}
+
+    OnEnd<override>():void =
+        if (Active := Subscription?):
+            Active.Cancel()
+
+    OnCourseOut(Agent:agent):void =
+        Destination := ReturnMarker.GetGlobalTransform()
+        if:
+            Vehicle := Agent.GetFortCharacter[].GetVehicle[]
+            Vehicle.TeleportTo[Destination.Translation, Destination.Rotation]
+        then:
+            Print("コースに戻した")
+```
+
+移すのは、乗っている人ではなく乗り物のほうです。`TeleportTo[]`は移せないと失敗するので、`if`の条件に入れます。
+
+## 動きと注意点
+### 乗せる・降ろす
+`AddAgent[]`は、空いている席へ座らせます。満席だと失敗し、もう乗っている人に呼んだときも失敗しました（v44.00）。席を選びたいなら[fort_vehicle_seat](../fort_vehicle_seat/README.md)を使います。
+
+`RemoveAgent[]`は、乗っていない人に呼ぶと失敗します。全員降ろすなら`RemoveAll()`です。
+
+### 燃料
+燃料を使わない乗り物では、`GetFuelRemaining()`も`GetFuelCapacity()`も`-1.0`です。割合をゲージに出すときは、先に0以上かどうかを見ます。
+
+燃料をゲームに使うなら、先に乗り物スポナーの燃料の設定を確かめてください。デフォルトの設定のまま置いた車では、`SetFuelRemaining`を呼んでも残量は最大のままで、`SetFuelUsageIdle(10.0)`にして人を乗せても減りませんでした（v44.00）。
+
+### 速さの単位
+`Speed`はm/秒です。時速で見せるなら3.6を掛けます。
+
+### 乗っている人の一覧
+`GetPassengers()`は非推奨です。`GetOccupants()`が`agent`の配列を返すので、必要なら`GetFortCharacter[]`でキャラクターにします。
 
 ## 宣言
 ```verse
@@ -82,35 +140,39 @@ fort_vehicle<native><public> := interface<unique><epic_internal>(positional, hea
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Speed` | `var<private> Speed<public>:float` | 乗り物の現在の速さ（m/s）。 |
-| `FuelUsageDriving` | `var<private> FuelUsageDriving<public>:float` | 運転中に毎秒使う燃料の量。 |
-| `FuelUsageBoosting` | `var<private> FuelUsageBoosting<public>:float` | ブースト中に毎秒使う燃料の量。 |
-| `FuelUsageIdle` | `var<private> FuelUsageIdle<public>:float` | 待機中に毎秒使う燃料の量。 |
-| `BoostRemaining` | `var<private> BoostRemaining<public>:?float` | 乗り物のブーストの状態。ブーストを使う乗り物では、0.0から`BoostCapacity`までの値になる。それ以外の場合、この値はfalseになる。 |
-| `BoostCapacity` | `var<private> BoostCapacity<public>:?float` | 乗り物のブーストの最大容量。ブーストを使う乗り物では、1.0からInfまでの値になる。それ以外の場合、この値はfalseになる。 |
+| `Speed` | `float` | 今の速さ（m/秒） |
+| `FuelUsageDriving` | `float` | 走っている間に1秒で減る燃料 |
+| `FuelUsageBoosting` | `float` | ブースト中に1秒で減る燃料 |
+| `FuelUsageIdle` | `float` | 止まっている間に1秒で減る燃料 |
+| `BoostRemaining` | `?float` | ブーストの残り。ブーストの無い乗り物では`false` |
+| `BoostCapacity` | `?float` | ブーストの最大量。ブーストの無い乗り物では`false` |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [IsOnGround](IsOnGround.md) | `fort_vehicle`が地面の上にあれば成功する（`<decides>`）。 |
-| [IsInAir](IsInAir.md) | `fort_vehicle`が空中にあれば成功する（`<decides>`）。 |
-| [IsInWater](IsInWater.md) | `fort_vehicle`が水上・水中にあれば成功する（`<decides>`）。 |
-| [GetPassengers](GetPassengers.md) |  |
-| [GetOccupants](GetOccupants.md) | 乗り物に乗っているすべての`agent`を配列で返す。 |
-| [GetDrivers](GetDrivers.md) | 乗り物の現在の運転手を`[]agent`で返す。通常は1人。 |
-| [GetFuelRemaining](GetFuelRemaining.md) | 乗り物の残り燃料を返す。燃料を使う場合は0.0から`GetFuelCapacity`の間、使わない場合は-1.0。 |
-| [GetFuelCapacity](GetFuelCapacity.md) | 乗り物の最大燃料容量を返す。燃料を使う場合は1.0からInf、使わない場合は-1.0。 |
-| [SetFuelRemaining](SetFuelRemaining.md) | 残り燃料を設定する。0.0から最大燃料容量の範囲に収められる。 |
-| [TeleportTo](TeleportTo.md) | `fort_vehicle`を指定した`Position`と`Rotation`へテレポートする。失敗することがある（`<decides>`）。 |
-| [SetFuelUsageDriving](SetFuelUsageDriving.md) | 運転中に1秒あたり消費する燃料の量を設定する。 |
-| [SetFuelUsageBoosting](SetFuelUsageBoosting.md) | ブースト中に1秒あたり消費する燃料の量を設定する。 |
-| [SetFuelUsageIdle](SetFuelUsageIdle.md) | アイドル中に1秒あたり消費する燃料の量を設定する。 |
-| [RemoveAgent](RemoveAgent.md) | 指定した`agent`を乗り物から降ろす。その`agent`が乗っていない場合は失敗する（`<decides>`）。 |
-| [RemoveAll](RemoveAll.md) | 乗り物に乗っているすべての`agent`を降ろす。 |
-| [AddAgent](AddAgent.md) | `InAgent`を`fort_vehicle`に乗せようとする。空席がない場合など乗せられないときは失敗する（`<decides>`）。 |
-| [GetSeats](GetSeats.md) | `fort_vehicle`のすべての`fort_vehicle_seat`を配列で返す。 |
+| `GetVehicle`（拡張） | キャラクターが乗っている乗り物を返す。乗っていなければ失敗する |
+| `GetOccupants` | 乗っている全員を返す |
+| `GetDrivers` | 運転している人を返す。ふつうは1人 |
+| `GetSeats` | 席の一覧を返す |
+| `AddAgent` | 空いている席に座らせる |
+| `RemoveAgent` | 1人を降ろす |
+| `RemoveAll` | 全員を降ろす |
+| `TeleportTo` | 位置と回転を渡して移す。移せなければ失敗する |
+| `IsOnGround` | 地面にいれば成功する |
+| `IsInAir` | 空中にいれば成功する |
+| `IsInWater` | 水中にいれば成功する |
+| `GetFuelRemaining` | 燃料の残りを返す |
+| `GetFuelCapacity` | 燃料の最大量を返す |
+| `SetFuelRemaining` | 燃料の残りを変える。0から最大量の間に収まる |
+| `SetFuelUsageDriving` | 走っている間に減る量を変える |
+| `SetFuelUsageBoosting` | ブースト中に減る量を変える |
+| `SetFuelUsageIdle` | 止まっている間に減る量を変える |
+| `GetPassengers` | 非推奨。`GetOccupants`を使う |
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [fort_vehicle_seat](../fort_vehicle_seat/README.md)
+- [vehicle_spawner_device](../vehicle_spawner_device/README.md)
+- [fuel_pump_device](../fuel_pump_device/README.md)
+- [fort_character](../fort_character/README.md)

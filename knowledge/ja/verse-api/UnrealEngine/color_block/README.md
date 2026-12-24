@@ -124,9 +124,9 @@ color_block<native><public> := class<final>(widget):
 ## フィールド
 | フィールド | 説明 |
 | --- | --- |
-| `DefaultColor` | 作るときの色。既定は白。 |
-| `DefaultOpacity` | 作るときの不透明度。0.0で透明、1.0（既定）で不透明。 |
-| `DefaultDesiredSize` | 作るときの希望の大きさ（px）。既定は32×32。 |
+| `DefaultColor` | 作るときの色。デフォルトは白。 |
+| `DefaultOpacity` | 作るときの不透明度。0.0で透明、1.0（デフォルト）で不透明。 |
+| `DefaultDesiredSize` | 作るときの希望の大きさ（px）。デフォルトは32×32。 |
 
 ## 関数
 | 関数 | 説明 |

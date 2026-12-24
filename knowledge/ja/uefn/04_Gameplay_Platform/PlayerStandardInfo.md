@@ -69,8 +69,8 @@ playerとキャラクターは別の木にいます。キャラクターのentit
 
 インベントリは、編集・建築・収集・武器・通貨・資源・弾薬・罠などの種類ごとに、InventoryRootの下に並んでいます。標準のアイテムには`item_component`・`description_component`・`rarity_component`が付いていました。
 
-### キャラクターのcomponentと既定値
-| component | 既定の値 |
+### キャラクターのcomponentとデフォルト値
+| component | デフォルトの値 |
 |---|---|
 | `fort_locomotion_component` | WalkSpeed 200、JogSpeed 350、RunSpeed 550、Acceleration 700、AirControl 0.95 |
 | `fort_sprint_component` | SprintSpeed 770、SprintAcceleration 700、SprintEnergyCost 15 |

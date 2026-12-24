@@ -1,7 +1,20 @@
 # fort_set_translation_camera_modifier
 
-> Summary: Camera modifier that sets the camera's translation, replacing whatever the camera state arrived with rather than offsetting it. The translation is always in global-space.
+> Summary: A camera part that replaces the camera's position with a set one. The rotation stays as it is.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+Use it to move a follow camera to a set place for a moment, or to change where the view is drawn from without moving the camera's entity. For a camera that never moves, placing its entity there is enough.
+
+## How to use it
+```verse
+# In world coordinates
+fort_set_translation_camera_modifier{Translation := vector3{Left := 0.0, Up := 800.0, Forward := -400.0}}
+```
+
+The position from earlier parts is discarded, so adding this after a following part stops the following. Later parts start from this position. A [fort_offset_camera_modifier](../fort_offset_camera_modifier/README.md) added after it shifts from the set place.
+
+To set the direction too, add [fort_set_rotation_camera_modifier](../fort_set_rotation_camera_modifier/README.md). To face a target, add [fort_panning_framing_camera_modifier](../fort_panning_framing_camera_modifier/README.md).
 
 ## Declaration
 ```verse
@@ -16,17 +29,9 @@ fort_set_translation_camera_modifier<native><public> := class<concrete>(camera_m
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Translation` `@editable` | `var Translation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The global-space translation to set on the camera. |
+| `Translation` `@editable` | `vector3` | Where the view is drawn from (world coordinates, cm). |
 
-## Behavior summary
-- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (v44.00, no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`).
-
-## Behavior in the editor
-- v44.00: `Default Translation and Evaluate of fort_set_translation_camera_modifier{} (input (1,2,3))` → `defaultTranslation=(0.000000,0.000000,0.000000) evaluated=(1.000000,2.000000,3.000000)`
-- v44.00: `Evaluate with Translation (10,20,30) (input (1,2,3), yaw 45)` → `loc=(1.000000,2.000000,3.000000) rot=(yaw=45.000000,pitch=0.000000,roll=0.000000)`
-- v44.00: `Change Translation with set and read back, stack on a generic stack and Evaluate` → `afterSet=(0.000000,700.000000,0.000000) viaStack=(0.000000,0.000000,0.000000)`
-- v44.00: `Stack set_translation (Up 300, Forward -200 from the base) on a camera at the base position and show it. Further stack offset (Global Left 50) after it` → `setOnly=(0,300,-200)y90p0 setThenOffset=(50,300,-200)y90p0`
-- v44.00: on a camera shown on screen, only the position takes the specified value and the orientation does not change. An offset stacked after it is added to that position.
-- v44.00: stacking it on CameraModifiers of a camera not shown on screen and calling Evaluate never returned, and the session disconnected (twice; the same when run alone). Just stacking it on a camera shown on screen works normally. Do not call Evaluate from Verse.
+## Related
+- [camera_modifier](../../Verse/camera_modifier/README.md)

@@ -1,7 +1,43 @@
 # debug_draw
 
-> Summary: debug draw class to draw debug shapes on screen.
+> Summary: A development tool that draws lines, spheres, boxes, arrows and text in the level. Use it to see things that are normally invisible, such as ranges or where an NPC is heading.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/Diagnostics`
+
+## How to use it
+This connects the points of a patrol route with arrows.
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Colors }
+using { /Verse.org/SpatialMath }
+
+route_channel := class(debug_draw_channel){}
+
+ShowRoute(Points:[]vector3):void =
+    Drawer := debug_draw{Channel := route_channel}
+    Drawer.ClearChannel()
+    for (Index -> Point : Points):
+        Drawer.DrawSphere(Point, ?Radius := 20.0, ?DrawDurationPolicy := debug_draw_duration_policy.Persistent)
+        if (Next := Points[Index + 1]):
+            Drawer.DrawArrow(Point, Next, ?Color := NamedColors.Yellow, ?DrawDurationPolicy := debug_draw_duration_policy.Persistent)
+```
+
+How long a shape stays is set by [debug_draw_duration_policy](../debug_draw_duration_policy/README.md). Shapes that stay forever pile up when you draw again, so the code clears them first with `ClearChannel()`.
+
+## Behavior and notes
+### Separate things by channel
+A channel groups what you draw. Make a class based on `debug_draw_channel` for each purpose, such as routes and hit areas, and you can hide or clear one without the other.
+
+- `HideChannel()` and `ShowChannel()` hide or show the channel for everyone
+- `ClearChannel()` removes everything drawn on the channel
+- `Clear()` removes only what this `debug_draw` drew
+
+### Coordinate types
+Positions can be either `vector3`, from `/Verse.org/SpatialMath` or `/UnrealEngine.com/Temporary/SpatialMath`.
+
+### When nothing appears
+Turn on both "Debug" and "Verse Debug Draw" in Island Settings in UEFN. The shapes show only while you play in a session, not in a published island or in the UEFN viewport. The setting is per user, so everyone testing with you has to turn it on too.
 
 ## Declaration
 ```verse
@@ -78,23 +114,28 @@ debug_draw<native><public> := class:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:subtype(debug_draw_channel) = external {}` | Channel will be used to clear specific debug draw. |
+| `Channel` | `subtype(debug_draw_channel)` | The channel to draw on |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| `ShowChannel` | Show Debug Draw for the channel for all users. |
-| `HideChannel` | Hide Debug Draw for the channel for all users. |
-| `ClearChannel` | Clears all debug draw for the channel. |
-| `Clear` | Clears all debug draw from this debug_draw instance. |
-| `DrawSphere` | Draws a sphere at the named location, and using the provided draw parameters. |
-| `DrawBox` | Draws a box at the named location, and using the provided draw parameters |
-| `DrawCapsule` | Draws a capsule at the named location, and using the provided draw parameters. |
-| `DrawCone` | Draws a cone at the named location, and using the provided draw parameters. |
-| `DrawCylinder` | Draws a cylinder at the named location, and using the provided draw parameters. |
-| `DrawLine` | Draws a line from Start to End locations, and using the provided draw parameters. |
-| `DrawPoint` | Draws a point at the named location, and using the provided draw parameters. |
-| `DrawArrow` | Draws an arrow pointing from Start to End locations, and using the provided draw parameters. |
-| `DrawText` | Draws a 3D text using the provided draw parameters. |
+| `DrawPoint` | Draws a point |
+| `DrawLine` | Draws a line between two points |
+| `DrawArrow` | Draws an arrow from start to end |
+| `DrawSphere` | Draws a sphere |
+| `DrawBox` | Draws a box |
+| `DrawCapsule` | Draws a capsule |
+| `DrawCylinder` | Draws a cylinder |
+| `DrawCone` | Draws a cone |
+| `DrawText` | Draws text in the level |
+| `ShowChannel` | Shows the channel to everyone |
+| `HideChannel` | Hides the channel from everyone |
+| `ClearChannel` | Clears the channel |
+| `Clear` | Clears what this `debug_draw` drew |
+
+## Related
+- [debug_draw_duration_policy](../debug_draw_duration_policy/README.md)
+- [log](../log/README.md)
+- [Official documentation: debug draw](https://dev.epicgames.com/documentation/en-us/uefn/debug-your-game-with-debug-draw-in-verse)

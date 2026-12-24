@@ -1,7 +1,29 @@
 # fort_collision_push_camera_modifier
 
-> 要約: ワールドのコリジョンからカメラを押し出すカメラモディファイア。`camera_modifier` を継承する。
+> 要約: カメラと対象の間に壁が入ったら、壁の手前まで近づけて、めり込みを防ぐモディファイアです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+三人称カメラなど、カメラを後ろへ引く組み合わせの最後に積みます。室内や狭い道がある島では、ほぼ必ず要ります。
+
+## 使い方
+追っている本人は壁として数えないように、`IgnoreEntitiesAndDescendants`へ入れておきます。キャラクターの子の`entity`（持ち物など）もまとめて外れます。
+
+```verse
+# Targetは追っているキャラクターのentity
+fort_collision_push_camera_modifier:
+    IgnoreEntitiesAndDescendants := array{Target}
+    CollisionSphereRadius := 20.0
+```
+
+v44.00で、6 m後ろに引いたカメラとの間に箱を置くと、カメラは箱の手前の2.65 mまで近づきました。箱を`IgnoreEntities`に入れると、6 mのままでした。透けて見えてもよい柵や草は、こうして外しておくと、視点が細かく前後しません。
+
+すべてのカメラに掛けるなら、[camera_director_component](../../Verse/camera_director_component/README.md)の`PostCameraModifiers`に積みます。カメラを切り替えている途中でも、計算が1回で済みます。
+
+## 動きと注意点
+- `CollisionSphereRadius`は、壁を調べるときの球の半径です。デフォルトは10 cm（v44.00）。壁の角が画面に入るなら、大きくしてみてください。
+- 近づくときは`PullInterpolationSettings`、離れるときは`PushInterpolationSettings`が使われます。近づくのは速く、戻るのはゆっくりにすると、壁の中が映りにくく、動きも落ち着きます。
+- 当たり判定のある乗り物などを追うと、接地しているときだけ一人称のように近づくことがあります。対象を`IgnoreEntitiesAndDescendants`に入れたか、まず確かめます。
 
 ## 宣言
 ```verse
@@ -36,19 +58,15 @@ fort_collision_push_camera_modifier<native><public> := class<concrete>(camera_mo
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `IgnoreEntities` `@editable` | `var IgnoreEntities<native><public>:[]entity = external {}` | 衝突判定は、指定した entity だけを無視する。 |
-| `IgnoreEntitiesAndDescendants` `@editable` | `var IgnoreEntitiesAndDescendants<native><public>:[]entity = external {}` | 衝突判定は、指定した entity とそのすべての子孫を無視する。entity が両方の配列にある場合は、こちらが優先される。IgnoreEntities に入れても entity の子孫が判定対象から外れるわけではなく、子孫が追加されないだけである。 |
-| `SafeLocationOffset` `@editable` | `var SafeLocationOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 対象から line trace の終点までのグローバル空間のオフセット。 |
-| `CollisionSphereRadius` `@editable` | `var CollisionSphereRadius<native><public>:float = external {}` | 衝突判定の shape cast に使う球の半径。 |
-| `PushInterpolationSettings` `@editable` | `PushInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | pivot から離れる方向へカメラを押し出すときに使う補間設定。 |
-| `PullInterpolationSettings` `@editable` | `PullInterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | pivot に向かってカメラを引き寄せるときに使う補間設定。 |
+| `IgnoreEntities` `@editable` | `[]entity` | 壁として数えない`entity`。子は含まない。 |
+| `IgnoreEntitiesAndDescendants` `@editable` | `[]entity` | 壁として数えない`entity`。子孫も含む。 |
+| `SafeLocationOffset` `@editable` | `vector3` | 壁を調べる線の終点を、対象からずらす量（ワールドの向き）。 |
+| `CollisionSphereRadius` `@editable` | `float` | 壁を調べる球の半径（cm）。 |
+| `PushInterpolationSettings` `@editable` | `fort_camera_value_interpolation_settings` | 対象から離れて戻るときの動き方。 |
+| `PullInterpolationSettings` `@editable` | `fort_camera_value_interpolation_settings` | 対象へ近づくときの動き方。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `fort_collision_push_camera_modifier{} の既定値と、空中（BasePos）で Evaluate したときのずれ` → `default ignore=0/0 safe=(0.000000,0.000000,0.000000) radius=10.000000 push=base pull=base evaluatedInAir=(0.000000,0.000000,0.000000)`
-- v44.00: `IgnoreEntities・SafeLocationOffset・CollisionSphereRadius を set して読み返す、立方体の中心で Evaluate` → `ignore=1 safe=(0.000000,10.000000,0.000000) radius=30.000000 insideCube delta=(0.000000,0.000000,0.000000)`
-- v44.00: `attach（entity）+ boom（Forward -600）の間に 100 cm の箱を置く: collision push なし / あり / 箱を IgnoreEntities` → ` k0=(0,0,-600)y0p0 k1=(0,0,-265)y0p0 k2=(0,0,-600)y0p0`
+## 関連
+- [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)
+- [camera_modifier](../../Verse/camera_modifier/README.md)

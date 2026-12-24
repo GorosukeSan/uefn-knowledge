@@ -43,7 +43,7 @@ settings_user_component<public> := class<final_super>(component):
 
 JSONは、標準の`/UnrealEngine.com/JSON`で読みます。v43.00の時点では真偽値を取り出す関数が無いので、0/1の数値にしておきます。intとfloatは相互に許容する読み関数を作ってあげて、範囲外はMinimumに丸めます。
 
-アセットの参照はJSONに書けないので、キー名から子entityの対応するcomponentを引きます。読み込み中は`<transacts>`で直接ログを出しにくいため、メッセージをレポートに溜めて最後にまとめてPrintします。参照があるのに取れないときは、黙って既定値に落とさずにログを出しましょう。
+アセットの参照はJSONに書けないので、キー名から子entityの対応するcomponentを引きます。読み込み中は`<transacts>`で直接ログを出しにくいため、メッセージをレポートに溜めて最後にまとめてPrintします。参照があるのに取れないときは、黙ってデフォルト値に落とさずにログを出しましょう。
 
 ### 2. 二段構成: prepare（検査のみ）→ execute
 
@@ -94,7 +94,7 @@ def read_csv_text(path):
 - **1行 = prefabのインスタンス1つ**です。インスタンスは`CSV_<Id>`のようなentity名で行と対応付けます。
 - **列名はprefabの構造から自動生成します**。形は`<子 entity 名>/<component クラス>.<フィールド>`で、ルートは`.`です。型も`ListComponentProperties`でprefabから読むので、Python側にスキーマを持たなくて済みます。prefabを変えたら雛形を作り直してください。
 - **シートに出すのは自作componentだけです**（モジュールの接頭辞で判定）。エンジンやFortniteのcomponentを含めると、メッシュの描画設定だけで20列以上になります。
-- **空セルは書かず、prefabの既定値のままです**。`Info:`列は反映しません。
+- **空セルは書かず、prefabのデフォルト値のままです**。`Info:`列は反映しません。
 - 値はMCPで書ける型（数値・bool・文字列・enum）だけです（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）。アセット参照、message、配列は、キー列から引く方式にします。
 - データの単位は子entityで表します（例: 1能力 = 1子entity）。子entityの名前は列名になるので、改名は「列名の移行」として扱います。
 

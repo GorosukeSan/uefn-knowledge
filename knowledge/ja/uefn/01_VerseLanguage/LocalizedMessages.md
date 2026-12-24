@@ -4,7 +4,7 @@
 > 対象: UEFN v43.00（§6 の観察は v43.12）
 
 ## よくある場面
-UIに表示する文言を組み立てる関数を`<decides><transacts>`にしたり、`option{ view{Text := Msg(X)} }`の中で作ったりすると3512になります。クラスのフィールドの既定値にmessageを置きたい、という場面もありますよね。順番に見ていきましょう。
+UIに表示する文言を組み立てる関数を`<decides><transacts>`にしたり、`option{ view{Text := Msg(X)} }`の中で作ったりすると3512になります。クラスのフィールドのデフォルト値にmessageを置きたい、という場面もありますよね。順番に見ていきましょう。
 
 ### 1. 表示する文ごとに`<localizes>`のmessageを定義する
 文全体を1つのmessageにして、変わる部分だけを引数（string、int、float）にします。呼ぶ側は文を選んで、messageのまま表示に渡してあげます。
@@ -84,8 +84,8 @@ shop_view_builder<public> := class:
 
 `for`は式で、本体の値を集めた配列を返します。`MakeViews`はその配列をそのまま戻り値にしています。
 
-### 3. フィールドの既定値は引数なしの`<localizes>`定数
-クラスのフィールドの既定値として使うmessageは、引数なしの`<localizes>`定数で定義します。
+### 3. フィールドのデフォルト値は引数なしの`<localizes>`定数
+クラスのフィールドのデフォルト値として使うmessageは、引数なしの`<localizes>`定数で定義します。
 
 ### 4. 文字列の中の`{` `}`は補間になる
 JSONのような波かっこを含む文字列は、`\{` `\}`とエスケープしてください。
@@ -101,7 +101,7 @@ intの引数は桁区切りのカンマ付きで表示されます（1000は"1,0
 
 文章の断片をつなぎ合わせるのではなく、1つの完全な文として定義してください。messageは文字列リテラルで初期化して、型の`message`をはっきり書きます。未知のエスケープ文字は使えません。
 
-messageのまま連結したい場合は、標準の`Join(Messages:[]message, Separator:message)<transacts>:message`を使います。messageの中身（キー、既定文、置換）は`<epic_internal>`で読めません。v43.00の時点では、`<localizes>`以外でmessageを組み立てる方法もありません。
+messageのまま連結したい場合は、標準の`Join(Messages:[]message, Separator:message)<transacts>:message`を使います。messageの中身（キー、デフォルト文、置換）は`<epic_internal>`で読めません。v43.00の時点では、`<localizes>`以外でmessageを組み立てる方法もありません。
 
 ### 6. 島内取引がある島は、訳が全言語そろっていないとアップロードが止まる
 V-Bucksのオファーがある島では、messageの訳が全言語で空でないことが必要です。空があると「島内取引は全ての使用可能な言語に翻訳する必要があります」と出て止まります。

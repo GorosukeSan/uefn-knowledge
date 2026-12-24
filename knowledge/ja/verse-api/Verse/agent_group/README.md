@@ -1,7 +1,50 @@
 # agent_group
-
-> 要約: 共通の所有元を持つエージェントの集合を表すクラス。`agent_group_interface` を継承し、メンバーとその情報を保持する。
+> 要約: 人の集まりと、1人ずつの情報をまとめて持つクラスです。チャットや地図で「誰に」を決めるときに渡します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/AgentGroup`
+
+## 使いどころ
+[text_channel](../text_channel/README.md)・[voice_channel](../voice_channel/README.md)・[map_layer](../../Fortnite/map_layer/README.md)は、対象の人をこの型で受け取ります。後からメンバーを足すだけで、チャンネルや地図の対象も変わります。
+
+自分のパーティーやギルドの管理にも使えます。出入りのイベントが付いているのが、`[agent]int`のような普通のmapとの違いです。島のチーム分けには使いません。そちらは`fort_team_collection`です。
+
+## 使い方
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/AgentGroup }
+using { /Verse.org/Simulation }
+
+party_member := class(member_info_interface):
+    var Points:int = 0
+
+party := class:
+    Members:agent_group(party_member) = agent_group(party_member){}
+
+    Join(Agent:agent):void =
+        # もういる人を足し直すと、点が0に戻ってしまう
+        if (not Members.GetMemberMap()[Agent]):
+            Members.AddMember(Agent, party_member{})
+
+    AddPoints(Agent:agent, Amount:int):void =
+        if (Info := Members.GetMemberMap()[Agent]):
+            set Info.Points += Amount
+
+    GetTotal()<transacts>:int =
+        var Total:int = 0
+        for (Agent -> Info : Members.GetMemberMap()):
+            set Total += Info.Points
+        Total
+```
+
+1人ずつの情報は、`member_info_interface`を継承した自作のクラスに書きます。情報が要らなければ、中身は空で構いません。
+
+## 動きと注意点
+### 足す、外すは何度呼んでもよい
+すでにいる人を`AddMember`すると、情報だけが新しい物に置き換わります。2回呼んでも人数は増えません。`RemoveMember`は、いない人に呼んでも成功します（v44.00）。
+
+「初めて入った人だけ」に何かしたいときは、結果ではなく`AddMemberEvent`で受け取ります。入れ替えのときに届くのは`MemberInfoChangeEvent`の方です。
+
+### 情報の中身だけを変えたとき
+`set Info.Points += 1`のように、情報の中の変数を変えても`MemberInfoChangeEvent`は届きません。これが届くのは、`AddMember`で情報ごと置き換えたときです。画面を更新する合図にしたいなら、置き換えるか、自分のイベントを用意します。
 
 ## 宣言
 ```verse
@@ -37,34 +80,16 @@ agent_group<native><public>(member_info:subtype(member_info_interface)) := class
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AgentGroup_agent_group_VarVariance` | `var (/Verse.org/AgentGroup/agent_group:)AgentGroup_agent_group_VarVariance<private>:?tuple(member_info) = external {}` |  |
-| `AddMemberEvent` | `AddMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | agent がこの agent group への参加に成功するたびに通知する。参加した agent と、その member_info を渡す。 |
-| `RemoveMemberEvent` | `RemoveMemberEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | agent がこの agent group からの脱退に成功するたびに通知する。脱退した agent と、その member_info を渡す。 |
-| `MemberInfoChangeEvent` | `MemberInfoChangeEvent<override><native><final>:listenable(tuple(agent, member_info)) = external {}` | ある agent の MemberInfo クラスが作り直されるたびに通知する。更新された agent と、新しい member_info を渡す。 |
+| `AddMemberEvent` | `listenable(tuple(agent, member_info))` | 入ったときに、その人と情報が届く。 |
+| `RemoveMemberEvent` | `listenable(tuple(agent, member_info))` | 抜けたときに、その人と情報が届く。 |
+| `MemberInfoChangeEvent` | `listenable(tuple(agent, member_info))` | 情報が置き換わったときに、その人と新しい情報が届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AgentGroup_agent_group_Variance_Inherited](AgentGroup_agent_group_Variance_Inherited.md) |  |
-| [AgentGroup_agent_group_Variance](AgentGroup_agent_group_Variance.md) |  |
-| [GetMemberMap](GetMemberMap.md) | このエージェントグループのメンバーを、メンバー情報つきの `[agent]member_info` マップで返す。 |
-| [AddMember](AddMember.md) | グループに agent を加える。既にいれば、その agent の member info を置き換える（result は成功）。 |
-| [RemoveMember](RemoveMember.md) | グループから agent を外す。いなくても result は成功する。 |
-
-## 例
-```verse
-using { /Verse.org/AgentGroup }
-using { /Verse.org/Simulation }
-using { /Verse.org/Verse }
-
-score_info := class(member_info_interface):
-    var Score:int = 0
-
-# グループにプレイヤーを入れ、メンバー情報を書き換える
-Join(G:agent_group(score_info), P:player):void =
-    G.AddMember(P, score_info{Score := 0})
-    if (I := G.GetMemberMap()[P]):
-        set I.Score = 10
-```
+| `AddMember` | 入れる。いれば情報を置き換える。 |
+| `RemoveMember` | 外す。 |
+| `GetMemberMap` | メンバーと情報を、`[agent]member_info`のmapで返す。 |
+| `AgentGroup_agent_group_Variance`、`AgentGroup_agent_group_Variance_Inherited` | エンジンの内部用。呼べない。 |

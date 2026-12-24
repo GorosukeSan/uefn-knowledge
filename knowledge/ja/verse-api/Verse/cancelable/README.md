@@ -79,5 +79,5 @@ cancelable<native><public> := interface:
 | `Cancel` | 登録などを取り消します |
 
 ## 関連
-- [購読と解除の管理](../../../uefn/02_SceneGraphDesign/SubscriptionAndCancelables.md)
+- [サブスクライブと解除の管理](../../../uefn/02_SceneGraphDesign/SubscriptionAndCancelables.md)
 - [event.Subscribe](../event/Subscribe.md)

@@ -9,7 +9,7 @@ The event's `TouchData` is fixed at the moment of the transition. Ask the handle
 You cannot construct one. Use the one that arrives as `Detector` in [touch_detection_event](../touch_detection_event/README.md). To operate the detector itself, get the component back with `GetComponent[]`.
 
 ## How to use it
-You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it on `Active` and clear it on `Inactive`.
+You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it only on `Active`. Clearing it on `Inactive` would also lose the current one when a different, earlier target ends. `GetCurrentTouchData` fails once the detection is over, so nothing needs clearing.
 
 ```verse
 using { /Verse.org/Perception }
@@ -23,11 +23,11 @@ contact_reader_component<public> := class<final_super>(component):
 
     # Pass this entity as the receiver to the detector's Subscribe
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Touch := touch_detection_event[SceneEvent]):
-            case (Touch.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Touch}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Touch := touch_detection_event[SceneEvent]
+            Touch.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Touch}
         false
 
     # Fails once the contact has ended

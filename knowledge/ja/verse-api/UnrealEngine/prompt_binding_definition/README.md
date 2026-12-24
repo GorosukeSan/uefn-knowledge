@@ -1,7 +1,29 @@
 # prompt_binding_definition
 
-> 要約: セッションに登録する機能を記述する構造体。`Name` と `Description` がモデルに渡される。
+> 要約: AIのNPCに選ばせる動作の、名前と説明です。AIはこの2つを読んで、いつ使うかを決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
+
+## 使い方
+[ai_session](../ai_session/README.md)の`RegisterAction`に渡します。次の例は、頼まれたら店を開くようにします。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Conversations }
+using { /Verse.org/Simulation }
+
+OpenShopName<localizes>:message = "店を開く"
+OpenShopDescription<localizes>:message = "商品を見たい、買いたいと言われたときに使う"
+
+open_shop_choice := struct:
+    # 品物を急いで見たがっているか
+    IsHurried:logic
+
+AllowOpenShop(Session:ai_session, OnChosen:type{_(:open_shop_choice):void}):cancelable =
+    Definition := prompt_binding_definition{Name := OpenShopName, Description := OpenShopDescription}
+    Session.RegisterAction(Definition, false, open_shop_choice, OnChosen)
+```
+
+`Description`には、動作の内容より、使う場面を書きます。「店を開く」だけより「商品を見たいと言われたとき」まで書いたほうが、AIが迷いません。
 
 ## 宣言
 ```verse
@@ -15,10 +37,11 @@ prompt_binding_definition<native><public> := struct:
     Description<native><public>:message
 ```
 
-- `@available {MinUploadedAtFNVersion := 4120}`（v41.20 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Name` | `Name<native><public>:message` | AI prompt がどの capability を呼ぶか判断するときに見る、人が読める名前。 |
-| `Description` | `Description<native><public>:message` | AI prompt がいつ、なぜこの capability を選ぶべきかを説明する。 |
+| `Name` | `message` | 動作の名前 |
+| `Description` | `message` | いつ、何のために使うか |
+
+## 関連
+- [ai_session](../ai_session/README.md)

@@ -8,6 +8,8 @@ Use it to build custom items, and to make a player equip or drop a weapon they a
 
 The container is [inventory_component](../inventory_component/README.md). Operations on a single item (equip, drop, where is it now) are here; listing contents and moving them in and out are on the container.
 
+For your first item, the easy start is [held_item_template](../../Fortnite/held_item_template/README.md), which already has this component and everything else an item needs. Then add components of your own, like the one below.
+
 ## How to use it
 Adding your own component to an item lets it react to being equipped. This lantern glows only while it is held.
 
@@ -117,7 +119,7 @@ item_component<native><public> := class<final_super>(component):
 | --- | --- |
 | `ChangeInventoryEvent` | Signaled when the item changes inventory. |
 | `ChangeEquippedEvent` | Signaled when the item is equipped or unequipped. Read `IsItemEquipped` to tell which. |
-| `Categories` | Category marks, used to decide which inventory accepts the item. Empty by default. |
+| `Categories` | Categories of the item ([FortniteItemCategories](../../Fortnite/FortniteItemCategories/README.md)). Empty by default. |
 
 ## Functions
 | Function | Description |

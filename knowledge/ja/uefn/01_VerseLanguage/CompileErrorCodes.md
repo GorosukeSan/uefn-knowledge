@@ -30,11 +30,11 @@
 | **3588**（参照の曖昧さ） | 使った場所で名前の候補が複数あるとき。フィールド名やローカル名が、アセットのモジュール名（`Animations`, `Character`, `UI`）やクラスのフィールドと同じ場合です。別の親フォルダの下に同じ名前のSystemフォルダ（例: テスト用の`_Test/FooSystem/`）があって、`using { FooSystem }`の候補が2つになる場合もあります。また、自分の`UI`モジュール（フォルダ）を参照するファイルで`using { /Verse.org/SceneGraph }`もしていると、v44.00でSceneGraphに入った`UI`モジュールとぶつかります（`using { UI.Sub }`でも`UI.Sub.X`でも。v43.12まではぶつかりませんでした） | 使う側で`(/Fortnite.com/Input:)Character.X`のように完全修飾するか、名前を変えます。テスト用フォルダは`FooSystemTest`のように別の名前にします。`UI`の衝突は親モジュールから書く（`using { Parent.UI.Sub }`）か、プロジェクト自身のモジュールからの相対パスで書きます（アカウント名を含むパスは書きません）。この衝突はstandaloneの型チェッカーでは出ません（空のモジュールはダイジェストに載らないためです） | [NameResolutionAndModules](NameResolutionAndModules.md) |
 | **3593** | (a) v42まで: 別フォルダのアセット（UMG, VFX, Geometry, Texture）をVerseから参照した（internal module） (b) `<epic_internal>`のAPIを呼んだ（例: v43.00の`task.Cancel`。v44.10のdigestには無く、3506になります）。`<epic_internal>`のattributeクラスを`@export_metadata`のように書いても同じで、メッセージは「Invalid access of epic_internal class」です (c) `class<internal>`のフィールドを`<private>`にした（「Data member … less accessible than the constructor」） (d) `<public>`の関数の引数や戻り値に、アセットの生成クラス（MI・メッシュ）を使った（生成クラスはプロジェクトに`<scoped>`なのでpublicにできません。`<internal>`にするとビルドは通ります） (e) classの`<private>` / `<protected>`のメンバーや、`<public>`を付けていない（internalの）ものを外から使った（「Invalid access of private / protected / internal data」） | (a) アセットは動かさず、公開用のmoduleファイルで`Folder<public> := module:`を宣言します（[DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)） (b) 使えません。taskを止めたい場合は停止eventとraceさせます (c) フィールドの公開範囲をコンストラクター以上にします（`var<internal> X<public>`など） (d) その関数を`<internal>`にします。publicな型のprivateフィールドに持つのは問題ありません (e) 公開範囲を見直します | [NameResolutionAndModules](NameResolutionAndModules.md), [EventAndTaskSemantics](EventAndTaskSemantics.md), [AccessSpecifiers](AccessSpecifiers.md) |
 | **3680**（componentの継承） | componentの派生の基底に`<final_super>`が無いとき。componentを直接継承するクラスには`<final_super>`が必要です | 基底を`class<final_super>(component)`にします。その派生には付けても付けなくても大丈夫です | [02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md) |
-| **3582** | フィールドの初期値（既定値）で関数を呼んだとき（"divergent calls cannot define data-members"）。`<computes>`の関数でも同じです。例外として、`MakeProxyListenable`のような標準の`<converges>`関数は初期値に書けます（ClassInitializationの2） | `block:`か`<constructor>`で入れます | [ClassInitialization](ClassInitialization.md) |
-| **3600** | アーキタイプ`X{}`で、既定値の無いフィールドを渡していないとき（WBPのVerseフィールドに既定値が無い場合など）。`timeline_element_point`を`Time`なしで作ると「Object archetype must initialize data member `Time`」になります（[TimerAndPlayable](TimerAndPlayable.md)） | フィールドに既定値を書くか、生成するときに渡します | [ClassInitialization](ClassInitialization.md) |
+| **3582** | フィールドの初期値（デフォルト値）で関数を呼んだとき（"divergent calls cannot define data-members"）。`<computes>`の関数でも同じです。例外として、`MakeProxyListenable`のような標準の`<converges>`関数は初期値に書けます（ClassInitializationの2） | `block:`か`<constructor>`で入れます | [ClassInitialization](ClassInitialization.md) |
+| **3600** | アーキタイプ`X{}`で、デフォルト値の無いフィールドを渡していないとき（WBPのVerseフィールドにデフォルト値が無い場合など）。`timeline_element_point`を`Time`なしで作ると「Object archetype must initialize data member `Time`」になります（[TimerAndPlayable](TimerAndPlayable.md)） | フィールドにデフォルト値を書くか、生成するときに渡します | [ClassInitialization](ClassInitialization.md) |
 | **3604** | 属性は正しいのに、その場所では使えないとき（例: `@editable`に`castable_subtype(...)`） | `concrete_subtype(...)`にします | [ClassAndTypeDesign](ClassAndTypeDesign.md) |
 | **3662** | `<persistable>`クラスに、`entity`や`concrete_subtype(entity)`などのpersistableでない型を入れた | 文字列IDなどで保存して、復元するときに対応表から引きます | [SaveDataPatterns](SaveDataPatterns.md) |
-| Linker task graph cycle（リンク段階のエラー。番号なし） | persistableの既定値に、同じモジュールの定数を書いた | 既定値をリテラルにします | [SaveDataPatterns](SaveDataPatterns.md) |
+| Linker task graph cycle（リンク段階のエラー。番号なし） | persistableのデフォルト値に、同じモジュールの定数を書いた | デフォルト値をリテラルにします | [SaveDataPatterns](SaveDataPatterns.md) |
 | 同名.verseでコンパイルエラー | フォルダが違っても、basenameが同じ.verseがある | プロジェクト全体で一意の名前にします（大文字小文字は区別せずに照合されます） | [NameResolutionAndModules](NameResolutionAndModules.md) |
 | 同名関数の二重定義 | 別のファイルに同じシグネチャの関数がある（例: `ToMessage`） | 共通モジュールに1つだけ置くか、`<internal>`で隠します | [NameResolutionAndModules](NameResolutionAndModules.md) |
 | 9002（実行時リンクを完了できない） | `<suspends>`の関数の名前が、末尾の数字だけ違う（`Case_0`と`Case_1`）。`Found existing type 'task_…' that is already being created`と一緒に出ます。型チェックでは見つからず、エディタのビルドで出ます | 名前の末尾を英字にします | — |
@@ -82,7 +82,7 @@ v42のProgression API（`progress_quest_objective`、`JoinQuest`）を使うコ�
 | 番号 | 意味 | 対処 |
 |---|---|---|
 | 2000 | 到達しないコード（syncの枝の、returnより後ろの式で出ます） | `return` / `break` / `Sleep(Inf)`の後ろを消します |
-| **2011** | `set X = 失敗する可能性がある式`の、失敗の意味が将来変わります。2011の警告が出るのは言語バージョン0で、v44.10の型チェッカーの既定（言語バージョン1）では、3502の「Failure in the right operand of 'set ... = ...' is not yet implemented」のエラーになります | 先にローカルで受けてから`set`します |
+| **2011** | `set X = 失敗する可能性がある式`の、失敗の意味が将来変わります。2011の警告が出るのは言語バージョン0で、v44.10の型チェッカーのデフォルト（言語バージョン1）では、3502の「Failure in the right operand of 'set ... = ...' is not yet implemented」のエラーになります | 先にローカルで受けてから`set`します |
 | **2304** | 実験的（experimental）機能を使っています。リリースノート（v44.00）では、使うとプロジェクトを公開できないとされています | 本番のコードではdigestで`@experimental`を確かめて、そうでない代替を使います（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)の8） |
 
 ```verse
@@ -141,13 +141,13 @@ v44.00の`UI`モジュールとの3588と、vector2の3518も、digestを読む�
 
 エラーが出ないのに思った通りに動かないときは、次も疑ってみてください。
 
-- 失敗コンテキストでの副作用は巻き戻ります（[FailableRollback](FailableRollback.md)）。
+- 失敗コンテキストでの副作用はロールバックされます（[FailableRollback](FailableRollback.md)）。
 - `Sleep(Inf)`の後の文には到達しません。ログは待つ前に出します（警告2000が出る場合があります）。
 - 退出したplayerをキーにweak_mapに触ると、ランタイムエラーになります（[SaveDataPatterns](SaveDataPatterns.md)）。
 - 型の違う値同士の`=`（intとfloat、optionと中身、別のenum型）は常に失敗します（[EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)）。
 - 待っている側がいないeventのSignalは、ためておかれずに消えます。1回のSignalで、それまでにAwaitした全員が起きます（[EventAndTaskSemantics](EventAndTaskSemantics.md)）。
 - `<localizes>`の`{Name}`がパラメータ名と違うと、置き換わらずにそのまま表示されます（[LocalizedMessages](LocalizedMessages.md)）。
-- 失敗して巻き戻る失敗コンテキストの中のdeferは、実行されません（[DeferCleanup](DeferCleanup.md)）。
+- 失敗してロールバックされる失敗コンテキストの中のdeferは、実行されません（[DeferCleanup](DeferCleanup.md)）。
 - `Err()`は回復できない実行時エラーで、呼び出し元の処理も止まります（[OutcomeTypes](OutcomeTypes.md)）。
 - `Round`は偶数丸めで、stringの`Length`はバイト数です（[EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)）。
 - UIのイベント名が大文字小文字だけ違う別ウィジェットがあると、片方のVerseイベントが届かなくなることがあります（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。

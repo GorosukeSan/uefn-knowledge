@@ -37,7 +37,7 @@ Pushのログに`Verse path '…' has ClassSuper path '…' that is not register
 3. 失敗したら`Unequip`
 4. それでもだめなら`RemoveFromParent`
 
-`RemoveItem` / `Unequip`をifやnotの条件内で呼ぶと、失敗したときに取り外しごと巻き戻ります。結果を変数で受けてから調べてください（[01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)）。
+`RemoveItem` / `Unequip`をifやnotの条件内で呼ぶと、失敗したときに取り外しごとロールバックされます。結果を変数で受けてから調べてください（[01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)）。
 
 落とせないアイテムを作りたい場合は、方法が2つあります。
 
@@ -85,7 +85,7 @@ given_item_remover_component<public> := class<final_super>(component):
                 Print("[item_remover] 取り出せないので、階層から外す")
                 ItemEntity.RemoveFromParent()
 
-    # 結果は変数で受ける。条件の中で呼ぶと、失敗時に巻き戻る
+    # 結果は変数で受ける。条件の中で呼ぶと、失敗時にロールバックされる
     TakeOut(Item:item_component, ItemEntity:entity):void =
         if (Inventory := Item.GetParentInventory[]):
             RemoveResult := Inventory.RemoveItem(ItemEntity)
@@ -115,9 +115,9 @@ given_item_remover_component<public> := class<final_super>(component):
 | アイテムが外れた後も、spawnした処理がcomponentの一覧を触ってしまう | `OnEndSimulation`で終了の印を立て、処理を「終了待ち」とraceします |
 | `OnBeginSimulation`からspawnしたループが、component終了後も動いて"not valid (pending kill)"になる | `OnSimulate`で回します |
 
-### 4. 実行時に作ったアイテムは、原点から150 mを超えて付与するとアイコン・名前が既定に戻る
+### 4. 実行時に作ったアイテムは、原点から150 mを超えて付与するとアイコン・名前がデフォルトに戻る
 
-原点から15000cmより遠い所で、実行時に生成したアイテムを`AddItemDistribute`すると、アイコンなどが既定の汎用武器になります。Epicの既知の不具合FORT-1163708で、カリング距離と一致しています。
+原点から15000cmより遠い所で、実行時に生成したアイテムを`AddItemDistribute`すると、アイコンなどがデフォルトの汎用武器になります。Epicの既知の不具合FORT-1163708で、カリング距離と一致しています。
 
 回避するには、持ち主のキャラの近くに`item_component`を置いて（`PlaceInWorldAt`）から`AddItemDistribute`します。入らなければ`RemoveFromParent`で世界から外します。
 
@@ -131,7 +131,7 @@ given_item_remover_component<public> := class<final_super>(component):
 
 ### 6. 1つのフィールドに別の意味を持たせない
 
-アイテムのスタック数を「残り時間の単位数」のように別の意味で使うと、プレハブの既定と、別の付与経路の`Count`で値が食い違いやすくなります。
+アイテムのスタック数を「残り時間の単位数」のように別の意味で使うと、プレハブのデフォルトと、別の付与経路の`Count`で値が食い違いやすくなります。
 
 単位を変えたら、アイテムを付与する全部の経路をgrepして揃えてください。そもそもスタック数を時間などに流用せず、専用の欄を作るのがオススメです。
 

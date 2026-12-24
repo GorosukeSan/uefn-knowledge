@@ -8,7 +8,7 @@ v43でUEFNにPCG（プロシージャル生成）が入って、レベルの見�
 
 というのも、PCGの生成物は作り直し（Regenerate）のたびに全部消えて、作り直されるからです。手で足したcomponentや@editableの値は残りません。
 
-ほかにも、「アクタ」と「entity」で作れる条件が違っていて、Fortniteの組み込みメッシュではentityを作れません。ノードの座標は既定でワールド基準なので、ボリュームを動かしても生成物が付いてきません。PCGグラフをMCPやエディタで組む前に、この辺りを知っておきましょう。
+ほかにも、「アクタ」と「entity」で作れる条件が違っていて、Fortniteの組み込みメッシュではentityを作れません。ノードの座標はデフォルトでワールド基準なので、ボリュームを動かしても生成物が付いてきません。PCGグラフをMCPやエディタで組む前に、この辺りを知っておきましょう。
 
 ## 組み合わせ方
 
@@ -40,7 +40,7 @@ PCGが作ったentityにも、エディタ上ではEntityToolset.AddComponentで
 向きは「ロジックのentity → PCG」にそろえましょう。ロジック側のentityに目印のcomponentを付けておいて、PCGはそれを読んで見た目を飾る、という形です。
 
 ### 4. ツールの注意
-「ポイントを作成」や「ポイントグリッドを作成」の座標は、既定でワールド基準（coordinateSpace = World）です。`LocalComponent`にしないと、ボリュームを動かしても点が動かず、生成物が原点に重なります。
+「ポイントを作成」や「ポイントグリッドを作成」の座標は、デフォルトでワールド基準（coordinateSpace = World）です。`LocalComponent`にしないと、ボリュームを動かしても点が動かず、生成物が原点に重なります。
 
 生成物はPCGボリュームのアウトライナーフォルダに入らず、ルートに出ます。フォルダ分けは生成の後でできますが、作り直すたびにやり直しです。PCGボリュームを消すと生成物も一緒に消えます。ExecuteGraphInstanceをもう一度実行すると、前の生成物は消えて作り直されます。
 
@@ -73,7 +73,7 @@ Packed Meshは、1つのentity（名前は`PackedMeshEntity`。`transform_compon
 
 使えるのは、Verseクラスを持つメッシュだけです（プロジェクトに入れたメッシュと、Scene Graphのmesh_componentの組み込み形状）。Fortniteのアセットは使えません。取り込んだ直後は、1回Verseをビルドしてクラスを作ってください。クラスがないメッシュは、警告`Invalid asset component class ...`が出て飛ばされます。
 
-カスタムのマテリアルは、UsageのUsed with Instanced Static Meshesをオンにしないと、既定のマテリアルで描かれます。
+カスタムのマテリアルは、UsageのUsed with Instanced Static Meshesをオンにしないと、デフォルトのマテリアルで描かれます。
 
 Verseの`Enable()` / `Disable()` / `Visible` / `Collidable` / `Queryable` / `CanAffectNavigation`は全体に効きます（Disableすると描画も当たりも消えます）。1つのentityなのでまるごと読み込まれて、World Partitionではストリーミングされません。
 
@@ -86,7 +86,7 @@ v44.10時点では、次のことができません。
 - ゲーム中に走るPCGで作ること（生成できるのは編集中だけです）。
 - 1ノードで2つ以上作ること（PCGコンポーネントのIs Partitionedがオンなら、パーティションごとに1つです）。
 
-当たりは、既定では当たりを持つメッシュ全部に付きます。メモリは1個ごとに使うので、草や花はCollidableとQueryableをオフにしましょう（この2つは当たりを消すだけで、足すことはできません）。ナビゲーションへの影響は、既定でオフです。なお、Visibleをオフにしても当たりは残ります。
+当たりは、デフォルトでは当たりを持つメッシュ全部に付きます。メモリは1個ごとに使うので、草や花はCollidableとQueryableをオフにしましょう（この2つは当たりを消すだけで、足すことはできません）。ナビゲーションへの影響は、デフォルトでオフです。なお、Visibleをオフにしても当たりは残ります。
 
 既知の問題もあります。packed meshのentityがレベルで唯一のentityだと保存されないので、保存前に別の空のentityを足してください。組み込みの球・円柱・円錐を使うと、レベルの検証が`/Engine/EngineMaterials/DefaultMaterial`の参照で落ちます。立方体か自作のメッシュを使いましょう。
 

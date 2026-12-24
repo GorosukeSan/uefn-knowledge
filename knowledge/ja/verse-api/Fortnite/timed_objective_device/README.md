@@ -1,7 +1,45 @@
 # timed_objective_device
 
-> 要約: プレイヤーがタイマーを開始・停止して目標を進める（攻撃/防衛の爆弾など）ゲームモードを構成するデバイス。開始・終了・一時停止・再開・再スタート・完了のイベントを持つ。
+> 要約: 爆弾の設置と解除のように、始めたタイマーを止められるか、間に合わずに完了するかを争う目標を作るデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+攻める側が起動し、守る側が止めに行くゲームに使います。誰が始めて誰が止めたかがイベントで届くのが、ただ時間を計る[timer_device](../timer_device/README.md)との違いです。壊すことが目標なら[objective_device](../objective_device/README.md)を使います。
+
+## 使い方
+終わり方は2つで、止められると`EndedEvent`、時間まで進むか`Complete`を呼ぶと`CompletedEvent`が届きます。次の例は、完了したら始めた人のチームの勝ち、止められたら止めた人のチームの勝ちにします。
+
+置いたままでは、どのチームも始められ、どのチームも止められます。攻める側が自分で止めて勝つことがないように、エディタの「起動チームフィルタ」（*Start Team Filter*）を攻める側、「停止チームフィルタ」（*Stop Team Filter*）を守る側のチームにしておきます。完了までの長さは「時間」（*Time*）で、デフォルトは10秒です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+bomb_round_device := class(creative_device):
+
+    @editable
+    Bomb:timed_objective_device = timed_objective_device{}
+
+    @editable
+    RoundSettings:round_settings_device = round_settings_device{}
+
+    OnBegin<override>()<suspends>:void =
+        # 先に起きたほうで決着する
+        Winner := race:
+            Bomb.CompletedEvent.Await()
+            Bomb.EndedEvent.Await()
+        RoundSettings.EndRound(Winner)
+```
+
+どちらのイベントも人を渡しますが、意味が違います。`CompletedEvent`は始めた人（`Complete`で完了させたときは、その人）、`EndedEvent`は止めた人です。始める側と止める側を設定で分けてあれば、どちらも勝った側の人なので、そのまま`EndRound`へ渡せます。
+
+プレイヤーに触らせずに進めたいときは、`Begin`、`Pause`、`Resume`、`End`、`Complete`を呼びます。どれも`agent`が必要で、その人が操作したものとして扱われます。`Enable`と`Disable`も1人ずつなので、見学の人などに触らせたくない場合は、その人ごとに`Disable`を呼びます。
+
+## 動きと注意点
+- デフォルトの設定では、`Begin`、`Pause`、`Resume`、`Complete`を呼ぶと、対応するイベントが1回ずつ届きました（v44.00）。
+- 初めからやり直すには、`End`で止めてから`Restart`を呼びます。このとき、`BeganEvent`と`RestartedEvent`の両方が届きます。進行中に`Restart`を呼んでも、残り時間は戻りません。一時停止中に呼んでも、動き出しません。どちらの場合も、イベントは届きません（v44.10）。
+- 完了した後にどうなるかは、エディタの「タイマー終了時のアクション」（*Completion Behavior*）で決まります。デフォルトの「無効化」では、`Enable(Agent)`を呼ぶまで`Begin`が効きません。「リセット」ならそのまま`Begin`で始められ、「再起動」なら自動でもう一度始まります（v44.10）。
 
 ## 宣言
 ```verse
@@ -63,25 +101,29 @@ timed_objective_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BeganEvent` | `BeganEvent<public>:listenable(agent) = external {}` | 目標が始まったときに通知する。タイマーを開始した `agent` を送る。 |
-| `EndedEvent` | `EndedEvent<public>:listenable(agent) = external {}` | 目標が終わったときに通知する。タイマーを停止した `agent` を送る。 |
-| `PausedEvent` | `PausedEvent<public>:listenable(agent) = external {}` | 目標が一時停止されたときに通知する。タイマーを一時停止した `agent` を送る。 |
-| `ResumedEvent` | `ResumedEvent<public>:listenable(agent) = external {}` | 目標が再開されたときに通知する。タイマーを再開した `agent` を送る。 |
-| `RestartedEvent` | `RestartedEvent<public>:listenable(agent) = external {}` | 目標がやり直されたときに通知する。タイマーをやり直した `agent` を送る。 |
-| `CompletedEvent` | `CompletedEvent<public>:listenable(agent) = external {}` | 目標が完了したときに通知する。タイマーを開始した、または `Complete` を呼んで完了させた `agent` を送る。 |
+| `BeganEvent` | `listenable(agent)` | 始まったときに届く。始めた人を渡す。 |
+| `EndedEvent` | `listenable(agent)` | 止められて終わったときに届く。止めた人を渡す。 |
+| `PausedEvent` | `listenable(agent)` | 一時停止したときに届く。止めた人を渡す。 |
+| `ResumedEvent` | `listenable(agent)` | 再開したときに届く。再開した人を渡す。 |
+| `RestartedEvent` | `listenable(agent)` | 止まっている状態から、やり直したときに届く。やり直した人を渡す。 |
+| `CompletedEvent` | `listenable(agent)` | 完了したときに届く。始めた人か、`Complete`で完了させた人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | `Agent` に対して目標を有効にする。 |
-| [Disable](Disable.md) | `Agent` に対して目標を無効にする。 |
-| [Show](Show.md) | このデバイスを表示する。 |
-| [Hide](Hide.md) | このデバイスを非表示にする。 |
-| [Begin](Begin.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を開始する。 |
-| [End](End.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を終了する。 |
-| [Pause](Pause.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を一時停止する。 |
-| [Resume](Resume.md) | `Agent` をこのデバイスと操作したユーザーとして、一時停止した目標を再開する。 |
-| [Restart](Restart.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を再開始（リスタート）する。 |
-| [Complete](Complete.md) | `Agent` をこのデバイスと操作したユーザーとして、目標を完了する。 |
+| `Begin` | その人が操作したものとして始める。 |
+| `End` | その人が操作したものとして止める。 |
+| `Pause` | 一時停止する。 |
+| `Resume` | 一時停止から再開する。 |
+| `Restart` | 止まっている状態から、やり直す。 |
+| `Complete` | すぐに完了させる。 |
+| `Enable` | その人が使えるようにする。 |
+| `Disable` | その人が使えないようにする。 |
+| `Show` | 見えるようにする。 |
+| `Hide` | 見えないようにする。 |
+
+## 関連
+- [ラウンドを終わらせるround_settings_device](../round_settings_device/README.md)
+- [壊す・守る対象のobjective_device](../objective_device/README.md)

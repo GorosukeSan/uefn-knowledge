@@ -1,7 +1,25 @@
 # rarity
-
-> Summary: Rarity may be used by gameplay and presentation systems to classify and rank things.
+> Summary: The base type of rarity values. All five rarities belong to it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## The five steps
+Each type inherits from the one to its left: `common_rarity` → `uncommon_rarity` → `rare_rarity` → `epic_rarity` → `legendary_rarity`. So `rare_rarity[Rank]` succeeds for epic and legendary too. To check for exactly rare, add `not epic_rarity[Rank]`.
+
+Each one has a `Color` that you can use directly for the frame of an item. `rarity{}` and `common_rarity{}` share the same gray (v44.00).
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/SceneGraph }
+
+# Makes an item frame in the color of its rarity
+MakeFrame(Rank:rarity):color_block =
+    color_block:
+        DefaultColor := Rank.Color
+        DefaultDesiredSize := vector2{X := 96.0, Y := 96.0}
+```
+
+The type is `<unique>`, so two values made with `epic_rarity{}` are not equal with `=`. Check the step with a cast.
 
 ## Declaration
 ```verse
@@ -15,26 +33,9 @@ rarity<native><public> := class<castable><concrete><unique><allocates>:
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` `@editable` | `Color<native><public>:color = external {}` |  |
+| `Color` | `color` | The color of this step. |
 
-## Behavior in the editor
-- v44.00: `Color of rarity{} and common_rarity{}` → `rarity=(R=0.215864,G=0.215845,B=0.215845) common=(R=0.215864,G=0.215845,B=0.215845)`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-using { /Verse.org/Colors }
-
-# Tier number (the base is 0)
-Tier(R:rarity):int =
-    if (legendary_rarity[R]) then 5
-    else if (epic_rarity[R]) then 4
-    else if (rare_rarity[R]) then 3
-    else if (uncommon_rarity[R]) then 2
-    else if (common_rarity[R]) then 1
-    else 0
-```
+## Related
+- [rarity_component (attaching it to an entity)](../rarity_component/README.md)

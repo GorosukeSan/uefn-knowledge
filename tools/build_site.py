@@ -69,7 +69,7 @@ def write_redirects(out: Path) -> int:
                 continue
             to = "/" + home.relative_to(out).as_posix() + "/"
             old.parent.mkdir(parents=True, exist_ok=True)
-            old.write_text(f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex">'
+            old.write_text(f'<!doctype html><html lang="{lang}"><meta charset="utf-8"><title>Moved</title>'
                            f'<link rel="canonical" href="https://knowledge.gorosuke.net{to}"><meta http-equiv="refresh" content="0; url={to}"><a href="{to}">{to}</a></html>\n', encoding="utf-8")
             n += 1
     return n

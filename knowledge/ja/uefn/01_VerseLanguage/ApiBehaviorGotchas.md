@@ -20,7 +20,7 @@ using { /Fortnite.com/Characters }
 crouch_counter<public> := class:
     var CrouchCount<private>:int = 0
 
-    # キャラクターを受け取った側（スポーン時の処理など）が呼ぶ。戻り値は購読をやめるときに Cancel する
+    # キャラクターを受け取った側（スポーン時の処理など）が呼ぶ。戻り値はサブスクライブをやめるときに Cancel する
     Watch<public>(Character:fort_character):cancelable =
         Character.CrouchedEvent().Subscribe(OnCrouchChanged)
 
@@ -65,7 +65,7 @@ using { /Verse.org/Verse }
 # 商品の価格を文字にする。ショップの表示を作る側から呼ぶ。V-Bucks の価格でなければ空の文字
 OfferPriceText(Item:offer):string =
     if (Price := price_vbucks[Item.Price]):
-        # GetPriceVBucks は巻き戻せない関数なので、条件ではなく本体で呼ぶ
+        # GetPriceVBucks はロールバックできない関数なので、条件ではなく本体で呼ぶ
         Amount := GetPriceVBucks(Price)
         if (Whole := Round[Amount]) then "{Whole} V-Bucks" else ""
     else:
@@ -76,7 +76,7 @@ OfferPriceText(Item:offer):string =
 
 ### 6. デバイス参照フィールドの型
 
-設定し忘れをログで知らせたい場合は、`@editable`をoption型のデバイス（`?xxx_device = false`）にします。既定値付き（`xxx_device = xxx_device{}`）にすると、未設定でもダミーを呼び出して何も起きないだけになり、「設定し忘れています」というログを出せません。
+設定し忘れをログで知らせたい場合は、`@editable`をoption型のデバイス（`?xxx_device = false`）にします。デフォルト値付き（`xxx_device = xxx_device{}`）にすると、未設定でもダミーを呼び出して何も起きないだけになり、「設定し忘れています」というログを出せません。
 
 v43.00のリリースノートには、オプション型の`@editable`にデバイスを入れるとクラッシュする不具合を直したと載っています。それより前の版では、エディタでデバイスを設定したときにクラッシュすることがありました。
 
@@ -88,7 +88,7 @@ v43.00のリリースノートには、オプション型の`@editable`にデバ
 
 `Persona.GetAISession().Prompt(message, response_type)`に渡すstructには、string型のフィールドを置けません。使えるのは数値・`message`・`logic`・enum・agentと、それらのstructや配列だけです。
 
-文字で答えてほしい場合はmessage型にして、既定値には`<localizes>`の空messageを使います。結果は`GetSuccess[]`か`GetError[]`で受け取ります。使い方は[04_Gameplay_Platform/ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)の5にあります。
+文字で答えてほしい場合はmessage型にして、デフォルト値には`<localizes>`の空messageを使います。結果は`GetSuccess[]`か`GetError[]`で受け取ります。使い方は[04_Gameplay_Platform/ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)の5にあります。
 
 ### 7b2. 振る舞いの無いNPCはVerseからcomponentを読めない
 

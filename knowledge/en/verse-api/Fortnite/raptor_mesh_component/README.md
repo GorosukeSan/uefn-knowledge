@@ -1,7 +1,26 @@
 # raptor_mesh_component
 
-> Summary: raptor_mesh_component
+> Summary: The mesh of a raptor made from `raptor_template`. The body and the eyes have separate materials.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Characters`
+
+## How to use it
+This shows that a raptor is angry by changing only its eyes.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Verse.org/Assets }
+using { /Verse.org/SceneGraph }
+
+SetEyes(Animal:entity, EyeMaterial:material):void =
+    for (Mesh : Animal.FindDescendantComponents(raptor_mesh_component)):
+        set Mesh.ML_JungleRaptor_Dinosaur_eye = EyeMaterial
+```
+
+The mesh is on a child `entity`, so look for it with `FindDescendantComponents`. [Spawning wildlife from Verse](../../../uefn/04_Gameplay_Platform/WildlifeEntities.md) covers how to make one.
+
+## Behavior and notes
+It is `@experimental`, so you cannot use it in a published island.
 
 ## Declaration
 ```verse
@@ -15,14 +34,14 @@ raptor_mesh_component<public> := class<final><epic_internal>(mesh_component):
     var ML_JungleRaptor_Dinosaur_eye<public>:material = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `ML_JungleRaptor_Dinosaur` `@editable` | `var ML_JungleRaptor_Dinosaur<public>:material = external {}` |  |
-| `ML_JungleRaptor_Dinosaur_eye` `@editable` | `var ML_JungleRaptor_Dinosaur_eye<public>:material = external {}` |  |
+| `ML_JungleRaptor_Dinosaur` | `material` | Material of the body |
+| `ML_JungleRaptor_Dinosaur_eye` | `material` | Material of the eyes |
 
-## Notes
-- Cannot be used from user code because of `<epic_internal>`. Experimental feature.
+## Related
+- [mesh_component](../../Verse/mesh_component/README.md)
+- [boar_mesh_component](../boar_mesh_component/README.md)
+- [chicken_mesh_component](../chicken_mesh_component/README.md)
+- [wolf_mesh_component](../wolf_mesh_component/README.md)

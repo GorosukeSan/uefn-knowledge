@@ -1,7 +1,12 @@
 # epic_rarity
 
-> Summary: epic_rarity
+> Summary: The second highest rarity: epic, purple.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Set `epic_rarity{}` in a [rarity_component](../rarity_component/README.md). `epic_rarity[Rank]` succeeds for epic and legendary only, which suits effects such as a special glow for the top two ranks.
+
+Its color is (0.133, 0.040, 0.192) in linear values (v44.00). For Fortnite items, choose `Epic` from [FortniteRarities](../../Fortnite/FortniteRarities/README.md).
 
 ## Declaration
 ```verse
@@ -13,23 +18,6 @@ epic_rarity<public> := class<allocates>(rare_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Color of epic_rarity and casts to rare_rarity / legendary_rarity` → `color=(R=0.133192,G=0.040255,B=0.191768) isRare=true isLegendary=false`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Create an entity with epic_rarity
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := epic_rarity{}}
-
-# Whether it is epic_rarity or higher
-IsAtLeast(R:rarity)<decides><reads>:epic_rarity =
-    epic_rarity[R]
-```
+| `Color` | `color` | The color of this rank. |

@@ -1,7 +1,12 @@
 # rare_rarity
 
-> 要約: レア（uncommon_rarity の子）。
+> 要約: 5段階の真ん中のレアリティ（レア、青）です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+`rare_rarity{}`を[rarity_component](../rarity_component/README.md)に入れます。「レア以上なら演出を出す」という条件は、`rare_rarity[Rank]`だけで書けます。エピックとレジェンダリーも、この型を継承しているためです。
+
+色のリニアの値は(0.177, 0.097, 0.871)でした（v44.00）。ちょうどレアだけを選ぶ書き方は[rarity](../rarity/README.md)を見てください。
 
 ## 宣言
 ```verse
@@ -13,23 +18,6 @@ rare_rarity<public> := class<allocates>(uncommon_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## 実機での挙動
-- v44.00: `rare_rarity の Color と uncommon_rarity へのキャスト` → `color=(R=0.177392,G=0.096786,B=0.870880) isUncommon=true`
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# rare_rarity を付けた entity を作る
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := rare_rarity{}}
-
-# rare_rarity 以上かどうか
-IsAtLeast(R:rarity)<decides><reads>:rare_rarity =
-    rare_rarity[R]
-```
+| `Color` | `color` | この段階を表す色。 |

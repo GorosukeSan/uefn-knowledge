@@ -58,7 +58,7 @@ toast_queue_component<public> := class<final_super>(component):
 
     # 通知を列の後ろに足す
     Push<public>(Player:player, Text:message):void =
-        if (Player.IsActive[], State := GetState[Player]):
+        if (State := States[Player]):
             set State.Pending += array{Text}
             Extra := State.Pending.Length - MaxPending
             if (Extra > 0, Kept := State.Pending.Slice[Extra]):
@@ -69,22 +69,20 @@ toast_queue_component<public> := class<final_super>(component):
 
     OnPlayerAdded(Player:player):void =
         # 同じ人の参加が 2 回届いても、1 回だけ出す
-        if (not States[Player]):
+        if (not States[Player], set States[Player] = toast_queue_state{}):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         if (State := States[Player]):
             State.CloseEvent.Signal()
         var NewStates:[player]toast_queue_state = map{}
         for (Key -> Value : States, Key <> Player):
             if (set NewStates[Key] = Value) {}
         set States = NewStates
-
-    GetState(Player:player)<decides><transacts>:toast_queue_state =
-        if (not States[Player]):
-            set States[Player] = toast_queue_state{}
-        States[Player]
 
     Drain(Player:player, State:toast_queue_state)<suspends>:void =
         defer:
@@ -154,14 +152,11 @@ toast_queue_state := class:
 
 列、実行中の印、停止の合図は寿命が同じなので、1つにまとめています。
 
-### 「無ければ作る」は、decidesの関数にまとめる
+### 状態は、参加したときにだけ作る
 ```verse
-    GetState(Player:player)<decides><transacts>:toast_queue_state =
-        if (not States[Player]):
-            set States[Player] = toast_queue_state{}
-        States[Player]
+        if (State := States[Player]):
 ```
-`Push`側の`Player.IsActive[], State := GetState[Player]`は、退出した人の状態を作らないための並びです。`IsActive[]`が失敗すれば`GetState`は呼ばれません。`set`があるので`<transacts>`が必要で、呼んだ条件が失敗すれば作った分も戻ります（[decides](../../verse-language/decides.md)）。
+`Push`は、状態がある人にだけ通知を足し、無ければ何もしません。`Push`の中で「無ければ作る」と、抜けた人へ遅れて通知が来たときに、片付けた状態がまたできてしまいます。`Player.IsActive[]`は抜けた瞬間にはまだ成功するので、これでは防げません。
 
 ### 印を立ててから、spawnする
 ```verse
@@ -199,11 +194,11 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 
 ### 参加の2重通知は、状態の有無で止める
 ```verse
-        if (not States[Player]):
+        if (not States[Player], set States[Player] = toast_queue_state{}):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
 ```
-参加の知らせは、同じ人の分が2回届いた例があります（[効果指定子と no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)）。最初の`Push`で状態ができるので、2回目は通りません。`Push`は条件ではなく本体に置きます。指定子の無い関数は、失敗コンテキストでは呼べないからです（V3512、[failure](../../verse-language/failure.md)）。
+参加の知らせは、同じ人の分が2回届いた例があります（[エフェクト指定子と no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)）。状態が無いことを確かめ、同じ条件で作っているので、2回目は通りません。`Push`は条件ではなく本体に置きます。指定子の無い関数は、失敗コンテキストでは呼べないからです（V3512、[failure](../../verse-language/failure.md)）。
 
 ## 置き方
 1. entityを作り、`toast_queue_component`を付けます。
@@ -239,5 +234,5 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 見本は、参加した人に2件の通知を出します。実際に使うときは`OnPlayerAdded`の中身を変えてください。
 
 ## 関連
-- [購読の後始末](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [サブスクライブの後始末](../01_VerseLanguage/SubscriptionLifecycle.md)
 - [得点の表示](ScoreHud.md)

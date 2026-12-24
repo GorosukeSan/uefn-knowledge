@@ -30,7 +30,7 @@ hotbar_size_component<public> := class<final_super>(component):
             set Joined = option{Subscription}
 
     OnSimulate<override>()<suspends>:void =
-        # 購読する前からいた人
+        # サブスクライブする前からいた人
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             for (Player : Playspace.GetPlayers()):
                 OnPlayerAdded(Player)
@@ -48,15 +48,15 @@ hotbar_size_component<public> := class<final_super>(component):
     Apply(Player:player)<suspends>:void =
         var Tries:int = 0
         loop:
-            # 待っている間に抜けた人や、component が終わったあとは続けない
-            if (Joined?, Player.IsActive[]) {}
-            else:
-                break
             Resized := ResizeHotbar(Player)
             set Tries += 1
             if (Resized? or Tries >= MaxTries):
                 break
             Sleep(RetrySeconds)
+            # 待っている間に抜けた人や、component が終わったあとは続けない
+            if (Joined?, Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]) {}
+            else:
+                break
 
     # ホットバーを見つけて変えられたら true
     ResizeHotbar(Player:player):logic =
@@ -116,4 +116,4 @@ for (Hotbar : Player.FindDescendantComponents(fort_inventory_weapon_hotbar_compo
 
 ## 関連
 - [PlayerStandardInfo](PlayerStandardInfo.md)
-- [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/SetMaxSlots.md)
+- [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/README.md)

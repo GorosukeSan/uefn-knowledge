@@ -41,13 +41,19 @@ corner_hud_device := class(creative_device):
     ShowButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        loop:
-            Agent := ShowButton.InteractedWithEvent.Await()
-            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
-                Hud := MakeHud()
-                PlayerUI.AddWidget(Hud)
-                Sleep(5.0)
-                PlayerUI.RemoveWidget(Hud)
+        ShowButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    # Shown separately per player, so nobody waits while another player is looking
+    OnPressed(Agent:agent):void =
+        if (PlayerUI := GetPlayerUI[player[Agent]]):
+            spawn{ShowHud(PlayerUI)}
+
+    ShowHud(PlayerUI:player_ui)<suspends>:void =
+        Hud := MakeHud()
+        PlayerUI.AddWidget(Hud)
+        defer:
+            PlayerUI.RemoveWidget(Hud)
+        Sleep(5.0)
 
     MakeHud():canvas =
         canvas:

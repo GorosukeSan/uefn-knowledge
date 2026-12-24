@@ -1,7 +1,65 @@
 # fort_vehicle
 
-> Summary: Main API implemented by Fortnite vehicles.
+> Summary: A vehicle such as a car. It tells you who is riding, how much fuel is left and how fast it goes, and lets you seat, remove or teleport.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
+
+## When to use it
+Get it from a rider's character with `GetVehicle[]`. It fails for anyone not in a vehicle, so it also works as a check for "arrived by car".
+
+## How to use it
+This sends a car back to a marker when it enters a zone placed outside the course.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Vehicles }
+using { /Verse.org/Simulation }
+
+course_out_device := class(creative_device):
+    # Zone that covers the area outside the course
+    @editable
+    OutZone:mutator_zone_device = mutator_zone_device{}
+
+    @editable
+    ReturnMarker:creative_prop = creative_prop{}
+
+    var Subscription:?cancelable = false
+
+    OnBegin<override>()<suspends>:void =
+        set Subscription = option{OutZone.AgentEntersEvent.Subscribe(OnCourseOut)}
+
+    OnEnd<override>():void =
+        if (Active := Subscription?):
+            Active.Cancel()
+
+    OnCourseOut(Agent:agent):void =
+        Destination := ReturnMarker.GetGlobalTransform()
+        if:
+            Vehicle := Agent.GetFortCharacter[].GetVehicle[]
+            Vehicle.TeleportTo[Destination.Translation, Destination.Rotation]
+        then:
+            Print("Back on the course")
+```
+
+Teleport the vehicle, not the player in it. `TeleportTo[]` fails when it cannot move there, so call it in the `if` condition.
+
+## Behavior and notes
+### Seating and removing
+`AddAgent[]` puts the agent in a free seat. It fails when the vehicle is full, and it also failed for an agent who was already in it (v44.00). To choose the seat, use [fort_vehicle_seat](../fort_vehicle_seat/README.md).
+
+`RemoveAgent[]` fails for someone who is not in the vehicle. `RemoveAll()` empties it.
+
+### Fuel
+For a vehicle that does not use fuel, both `GetFuelRemaining()` and `GetFuelCapacity()` return `-1.0`. Check for zero or more before you show a gauge.
+
+If fuel matters in your game, check the fuel settings on the vehicle spawner first. On a car from a spawner left at its default settings, `SetFuelRemaining` left the tank full, and `SetFuelUsageIdle(10.0)` used no fuel even with someone inside (v44.00).
+
+### Unit of speed
+`Speed` is in meters per second. Multiply by 3.6 for km/h.
+
+### Listing the riders
+`GetPassengers()` is deprecated. `GetOccupants()` returns an array of `agent`; use `GetFortCharacter[]` if you need the characters.
 
 ## Declaration
 ```verse
@@ -82,35 +140,39 @@ fort_vehicle<native><public> := interface<unique><epic_internal>(positional, hea
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Speed` | `var<private> Speed<public>:float` | The current speed of the vehicle in m/s. |
-| `FuelUsageDriving` | `var<private> FuelUsageDriving<public>:float` | Amount of fuel used per second while driving. |
-| `FuelUsageBoosting` | `var<private> FuelUsageBoosting<public>:float` | Amount of fuel used per second while boosting. |
-| `FuelUsageIdle` | `var<private> FuelUsageIdle<public>:float` | Amount of fuel used per second while idle. |
-| `BoostRemaining` | `var<private> BoostRemaining<public>:?float` | The boost state of the vehicle. If the vehicle uses boost, this value will be between 0.0 and `BoostCapacity`. Otherwise, this value will be false. |
-| `BoostCapacity` | `var<private> BoostCapacity<public>:?float` | The maximum boost capacity of the vehicle. If the vehicle uses boost, this value will be between 1.0 and Inf. Otherwise, this value will be false. |
+| `Speed` | `float` | Current speed in m/s |
+| `FuelUsageDriving` | `float` | Fuel used per second while driving |
+| `FuelUsageBoosting` | `float` | Fuel used per second while boosting |
+| `FuelUsageIdle` | `float` | Fuel used per second while idle |
+| `BoostRemaining` | `?float` | Boost left. `false` if the vehicle has no boost |
+| `BoostCapacity` | `?float` | Maximum boost. `false` if the vehicle has no boost |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [IsOnGround](IsOnGround.md) | Succeeds if this `fort_vehicle` is standing on ground. |
-| [IsInAir](IsInAir.md) | Succeeds if this `fort_vehicle` is standing in air. |
-| [IsInWater](IsInWater.md) | Succeeds if this `fort_vehicle` is standing in water. |
-| [GetPassengers](GetPassengers.md) |  |
-| [GetOccupants](GetOccupants.md) | Returns an array with all `agent` currently occupying the vehicle. |
-| [GetDrivers](GetDrivers.md) | Returns an array with all the current drivers of the vehicle, which is usually a single agent. |
-| [GetFuelRemaining](GetFuelRemaining.md) | Returns the fuel state of the vehicle. If the vehicle uses fuel, this value will be between 0.0 and `GetFuelCapacity`. O |
-| [GetFuelCapacity](GetFuelCapacity.md) | Returns the maximum fuel capacity of the vehicle. If the vehicle uses fuel, this value will be between 1.0 and Inf. Othe |
-| [SetFuelRemaining](SetFuelRemaining.md) | Sets remaining amount of fuel. Clamped between 0.0 and max fuel capacity. |
-| [TeleportTo](TeleportTo.md) | Teleports the `fort_vehicle` to the specified `Position` and `Rotation`. |
-| [SetFuelUsageDriving](SetFuelUsageDriving.md) | Sets amount of fuel used per second while driving. |
-| [SetFuelUsageBoosting](SetFuelUsageBoosting.md) | Sets amount of fuel used per second while boosting. |
-| [SetFuelUsageIdle](SetFuelUsageIdle.md) | Sets amount of fuel used per second while idle. |
-| [RemoveAgent](RemoveAgent.md) | Removes the specified agent from the vehicle. Fails if the agent is not in the vehicle. |
-| [RemoveAll](RemoveAll.md) | Removes all occupying agents from the vehicle. |
-| [AddAgent](AddAgent.md) | Attempts to add the agent to the `fort_vehicle`. If there are no empty seats, or the agent cannot otherwise be placed in |
-| [GetSeats](GetSeats.md) | Returns an array of all `fort_vehicle_seat`s in the `fort_vehicle`. |
+| `GetVehicle` (extension) | Returns the vehicle a character is in. Fails if there is none |
+| `GetOccupants` | Returns everyone in the vehicle |
+| `GetDrivers` | Returns the drivers, usually one |
+| `GetSeats` | Returns the seats |
+| `AddAgent` | Puts an agent in a free seat |
+| `RemoveAgent` | Removes one agent |
+| `RemoveAll` | Removes everyone |
+| `TeleportTo` | Moves the vehicle to a position and rotation. Fails if it cannot |
+| `IsOnGround` | Succeeds while on the ground |
+| `IsInAir` | Succeeds while in the air |
+| `IsInWater` | Succeeds while in water |
+| `GetFuelRemaining` | Returns the fuel left |
+| `GetFuelCapacity` | Returns the maximum fuel |
+| `SetFuelRemaining` | Sets the fuel left, kept between 0 and the maximum |
+| `SetFuelUsageDriving` | Sets the fuel used while driving |
+| `SetFuelUsageBoosting` | Sets the fuel used while boosting |
+| `SetFuelUsageIdle` | Sets the fuel used while idle |
+| `GetPassengers` | Deprecated. Use `GetOccupants` |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [fort_vehicle_seat](../fort_vehicle_seat/README.md)
+- [vehicle_spawner_device](../vehicle_spawner_device/README.md)
+- [fuel_pump_device](../fuel_pump_device/README.md)
+- [fort_character](../fort_character/README.md)

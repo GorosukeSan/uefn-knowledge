@@ -5,7 +5,7 @@
 
 ## はじめに
 
-v42まで、Verse用フォルダ以外にあるアセットのモジュールは、既定でinternalでした。そのため`using`すると、3593（Invalid access of internal module）になります（[04_Gameplay_Platform/VerseFileNamingAndAssetModules](../04_Gameplay_Platform/VerseFileNamingAndAssetModules.md)、[01_VerseLanguage/NameResolutionAndModules](../01_VerseLanguage/NameResolutionAndModules.md)も同じ扱いです）。
+v42まで、Verse用フォルダ以外にあるアセットのモジュールは、デフォルトでinternalでした。そのため`using`すると、3593（Invalid access of internal module）になります（[04_Gameplay_Platform/VerseFileNamingAndAssetModules](../04_Gameplay_Platform/VerseFileNamingAndAssetModules.md)、[01_VerseLanguage/NameResolutionAndModules](../01_VerseLanguage/NameResolutionAndModules.md)も同じ扱いです）。
 
 v43.00のリリースノートでは、リフレクトされたアセットを持つモジュールはプロジェクト全体から見えるとされています（[02_SceneGraphDesign/SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md)の6と同じ前提）。もし3593が出た場合は、次の方法で公開しましょう。
 

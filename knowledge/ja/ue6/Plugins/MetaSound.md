@@ -3,15 +3,15 @@
 > 要約: UE6でMetaSoundを組んでいて「音が止まらない」「繋いだ線が消えた」「Stopした音が鳴り直せない」と困る人向けに、原因と書き方をまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-MetaSoundは、音をDSPグラフで作る仕組みです。UE6でも既定で有効になっています。
+MetaSoundは、音をDSPグラフで作る仕組みです。UE6でもデフォルトで有効になっています。
 
 | 種類 | 役目 |
 |---|---|
 | MetaSound Source | 単体で鳴る音。AudioComponentやPlay Soundでそのまま使える |
 | MetaSound Patch | 他のグラフに置く部品。単体では鳴らない |
-| プリセット | 親の構造を引き継ぎ、入力の既定値だけを変えられる |
+| プリセット | 親の構造を引き継ぎ、入力のデフォルト値だけを変えられる |
 
-グラフはブロック単位で実行されます。既定は100 Hzで、サンプルレートはデバイスの値、無ければ48000です。音楽向けのノードは[Harmonix](Harmonix.md)にあります。
+グラフはブロック単位で実行されます。デフォルトは100 Hzで、サンプルレートはデバイスの値、無ければ48000です。音楽向けのノードは[Harmonix](Harmonix.md)にあります。
 
 ## ワンショットの音が残り続ける
 
@@ -25,7 +25,7 @@ MetaSoundは、音をDSPグラフで作る仕組みです。UE6でも既定で�
 
 注意したいのは、名前や型が合わないパラメータが黙って捨てられることです。「送っているのに効かない」という場合は、`au.MetaSound.Parameter.EnableWarningOnIgnoredParameter 1`で警告を出してみましょう。
 
-コンストラクタ入力は、音を作るときに1回だけ読まれるので、再生中に変えても効きません。次回以降の既定値は、iniかコンソールの`au.MetaSound.AddDefaultOverride <アセット> <入力> <値>`で上書きできます。再生中の音だけ変えたい場合は`au.MetaSound.SetInputParameter`です。
+コンストラクタ入力は、音を作るときに1回だけ読まれるので、再生中に変えても効きません。次回以降のデフォルト値は、iniかコンソールの`au.MetaSound.AddDefaultOverride <アセット> <入力> <値>`で上書きできます。再生中の音だけ変えたい場合は`au.MetaSound.SetInputParameter`です。
 
 ## よく使う組み方
 
@@ -65,11 +65,11 @@ unreal.EditorAssetLibrary.save_loaded_asset(asset)
 
 ## AIツール（MCP）で作る
 
-`MetaSoundToolset`（Experimental、エディタ専用、既定で無効）を使うと、ノード検索、グラフの作成と編集、アセット化ができます。
+`MetaSoundToolset`（Experimental、エディタ専用、デフォルトで無効）を使うと、ノード検索、グラフの作成と編集、アセット化ができます。
 
 ピン名は推測せずに、`DescribeNodeClass`で読んでから使ってください。一括の`Connect`は先に全部を検証するので、1本でも名前が違うと何も適用されません。
 
-**開いているアセットにAttachしたbuilderへ`BuildToAsset`すると、複製ができてしまいます。** 元のアセットを直したいときは`CommitBuilderToAsset`を使ってください。プリセットのbuilderでは構造を変えられず、変えられるのは既定値だけです。
+**開いているアセットにAttachしたbuilderへ`BuildToAsset`すると、複製ができてしまいます。** 元のアセットを直したいときは`CommitBuilderToAsset`を使ってください。プリセットのbuilderでは構造を変えられず、変えられるのはデフォルト値だけです。
 
 ## 繋ぐときの注意
 

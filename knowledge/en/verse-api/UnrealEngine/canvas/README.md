@@ -18,6 +18,7 @@ using { /Verse.org/Colors }
 using { /Verse.org/Simulation }
 
 # Keeps the area name at the top left, and adds a warning at the top center for 3 seconds
+# Only for players present at the start
 area_hud_device := class(creative_device):
     @editable
     AlarmButton:button_device = button_device{}

@@ -1,7 +1,44 @@
 # keyframe_delta
 
-> 要約: キーフレームの絶対位置ではなく差分（デルタ）で指定する構造体。初期位置を基準に扱えるようにする。
+> 要約: 小道具の動きの1区間です。「今の場所から、どれだけ、何秒かけて動くか」を書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices/CreativeAnimation`
+
+## 使い方
+行き先の座標ではなく、前の位置からの差を書きます。レベルのどこに置いた小道具でも、同じ動きを使い回せます。
+
+次の例は、上がる、少し待つ、下りる、を繰り返すエレベーターです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Devices/CreativeAnimation }
+using { /Verse.org/SpatialMath }
+
+StartElevator(Platform:creative_prop, Height:float):void =
+    Rise := keyframe_delta:
+        DeltaTransform := transform{Translation := vector3{Up := Height}}
+        Time := 3.0
+        Interpolation := InterpolationTypes.EaseInOut
+    Hold := keyframe_delta{Time := 2.0}
+    Lower := keyframe_delta:
+        DeltaTransform := transform{Translation := vector3{Up := -Height}}
+        Time := 3.0
+        Interpolation := InterpolationTypes.EaseInOut
+    if (Controller := Platform.GetAnimationController[]):
+        Controller.SetAnimation(array{Rise, Hold, Lower, Hold}, ?Mode := animation_mode.Loop)
+        Controller.Play()
+```
+
+待つ区間は、移動を書かずに`Time`だけを入れて作ります。
+
+## 動きと注意点
+### 移動を書く場所は2つある
+`DeltaTransform`は`/Verse.org/SpatialMath`の型、`DeltaLocation`・`DeltaRotation`・`DeltaScale`は古い`/UnrealEngine.com/Temporary/SpatialMath`の型です。新しく書くなら`DeltaTransform`だけで足ります。
+
+両方に値を入れると、合わせて使われます。移動は足し算、大きさは掛け算、回転は`DeltaRotation`のあとに`DeltaTransform`です。片方が無視されるわけではないので、二重に動いたときはここを確かめます。
+
+### 向きはワールドが基準
+移動の向きは、小道具の向きではなくワールドの軸で決まります。斜めに置いた扉を扉の横方向へ動かしたいなら、小道具の回転で移動の向きを変えてから渡します。
 
 ## 宣言
 ```verse
@@ -28,11 +65,16 @@ keyframe_delta<native><public> := struct:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DeltaLocation` | `DeltaLocation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}` | `creative_prop`の目標位置。cm単位のワールド空間の座標で、`creative_prop`の初期位置が座標(0,0)となる。`DeltaTransform`の平行移動に加算される。 |
-| `DeltaRotation` | `DeltaRotation<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)rotation = external {}` | `creative_prop`の目標の回転。回転は`creative_prop`の開始時の回転を基準にする。先にこれを適用し、続けて`DeltaTransform`の回転を適用する。 |
-| `DeltaScale` | `DeltaScale<native><public>:(/UnrealEngine.com/Temporary/SpatialMath:)vector3 = external {}` | `creative_prop`の目標の大きさ。大きさは`creative_prop`の開始時のScaleに掛け合わされる。`DeltaTransform`の大きさとも掛け合わされる。 |
-| `DeltaTransform` | `DeltaTransform<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | `creative_prop`の目標のtransformの差分（ワールド空間、cm単位）。他の差分と組み合わされ、平行移動は`DeltaLocation`に加算、回転は`DeltaRotation`の後に適用、大きさは`DeltaScale`に掛け合わされる。 |
-| `Time` | `Time<native><public>:float` | `creative_prop`が前のフレームからこのフレームまでアニメーションする時間（秒）。 |
-| `Interpolation` | `Interpolation<native><public>:cubic_bezier_parameters = external {}` | この`keyframe_delta`の補間方法。標準の補間の選択肢は`InterpolationTypes`を参照。独自の補間を作るには`cubic_bezier_parameters`を参照。標準は`InterpolationTypes.Linear`。 |
+| `DeltaTransform` | `transform` | 移動・回転・大きさの差（`/Verse.org`の型） |
+| `Time` | `float` | かける秒数 |
+| `Interpolation` | `cubic_bezier_parameters` | 速さの付け方。省略すると一定の速さ |
+| `DeltaLocation` | `vector3` | 移動の差（古い型、cm） |
+| `DeltaRotation` | `rotation` | 回転の差（古い型） |
+| `DeltaScale` | `vector3` | 大きさの倍率（古い型） |
+
+## 関連
+- [animation_controller](../animation_controller/README.md)
+- [InterpolationTypes](../InterpolationTypes/README.md)
+- [cubic_bezier_parameters](../cubic_bezier_parameters/README.md)

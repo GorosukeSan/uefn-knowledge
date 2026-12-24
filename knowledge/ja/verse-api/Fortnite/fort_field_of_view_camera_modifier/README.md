@@ -1,7 +1,16 @@
 # fort_field_of_view_camera_modifier
 
-> 要約: カメラの水平画角を設定するcamera modifier。カメラのセンサーに合わせてレンズの焦点距離を変えることで実現する。平行投影（orthographic）のカメラは変更されない。
+> 要約: カメラの画角を途中で変えるモディファイアです。`@experimental`なので、公開する島では使えません。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+画角を変えたいだけなら、カメラの`FieldOfView`を直接書き換えます（[perspective_camera_component](../../Verse/perspective_camera_component/README.md)）。こちらは公開する島でも使えます。
+
+このモディファイアが役立つのは、`PostCameraModifiers`に積んで、どのカメラが出ていても同じように画角を変えたいときです。いまは手元で試すだけにとどめます。
+
+## 動きと注意点
+- 単位はラジアンで、画面が16:9のときの横の画角です。デフォルトは約1.57（90度）でした（v44.00）。
+- digestによると、1〜179度に収めて使われます。遠近のないカメラには効きません。
 
 ## 宣言
 ```verse
@@ -19,15 +28,10 @@ fort_field_of_view_camera_modifier<native><public> := class<concrete>(camera_mod
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `FieldOfView` `@editable` | `var FieldOfView<native><public>:float = external {}` | 水平画角（ラジアン）。perspective_camera_componentのFieldOfViewと同じく、アスペクト比16:9を基準に指定する。1〜179度の範囲に制限される。 |
+| `FieldOfView` `@editable` | `float` | 横の画角（ラジアン、16:9の画面で）。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `fort_field_of_view_camera_modifier{} の既定の FieldOfView と Evaluate 後の焦点距離（入力は既定のレンズ・センサー）` → `defaultFov=1.570796 inFocal=12.000000 outFocal=12.000000 sensor=24.000000`
-- v44.00: `FieldOfView π/2 と π/3 で Evaluate した焦点距離（センサー幅 24mm なら 12 と 20.78）` → `fov90deg focal=12.000000 fov60deg focal=12.000000`
-- v44.00: `FieldOfView 0 / 4.0（229 度）/ 90.0（度のつもり）で Evaluate（1〜179 度に clamp と digest）` → `fov0 focal=12.000000 fov4rad focal=12.000000 fov90(deg-like) focal=12.000000 readBack0=0.000000`
-- v44.00: `Orthographic の camera_state に通したときの焦点距離・FieldOfView を set して読み返し` → `ortho focal=12.000000 afterSet=1.570796 focalAfterSet=12.000000`
+## 関連
+- [camera_modifier](../../Verse/camera_modifier/README.md)
+- [カメラの公開可否と選び方](../../../uefn/04_Gameplay_Platform/CameraDevicesForPublishing.md)

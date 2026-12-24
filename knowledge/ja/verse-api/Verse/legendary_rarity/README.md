@@ -1,7 +1,12 @@
 # legendary_rarity
 
-> 要約: レジェンダリー（epic_rarity の子）。
+> 要約: いちばん上のレアリティ（レジェンダリー、金）です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+`legendary_rarity{}`を[rarity_component](../rarity_component/README.md)に入れます。`common_rarity`からの5段階では一番上なので、その中で`legendary_rarity[Rank]`が成功するのはレジェンダリーだけです。
+
+ミシックとエキゾチックは、この並びには入っていません。使いたいときは[FortniteRarities](../../Fortnite/FortniteRarities/README.md)から選びます。色のリニアの値は(0.584, 0.396, 0.060)でした（v44.00）。
 
 ## 宣言
 ```verse
@@ -13,23 +18,6 @@ legendary_rarity<public> := class<allocates>(epic_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## 実機での挙動
-- v44.00: `legendary_rarity の Color、epic_rarity へのキャスト、2 つ作って = で比べる` → `color=(R=0.583742,G=0.395766,B=0.059477) isEpic=true unique=different`
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# legendary_rarity を付けた entity を作る
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := legendary_rarity{}}
-
-# legendary_rarity 以上かどうか
-IsAtLeast(R:rarity)<decides><reads>:legendary_rarity =
-    legendary_rarity[R]
-```
+| `Color` | `color` | この段階を表す色。 |

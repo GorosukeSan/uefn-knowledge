@@ -1,7 +1,18 @@
 # gameplay_camera_orbit_device
 
-> 要約: ターゲットを追従し、手動で回転できる視点にカメラを更新するデバイス。`gameplay_camera_device` を継承する。
+> 要約: 対象に付いていき、プレイヤーが手で周りを回せるカメラデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+標準の三人称に近い操作のまま、距離や高さだけ変えたいときに使います。引いた視点、乗り物、ボス戦などです。
+
+## 使い方
+付け外しは[gameplay_camera_device](../gameplay_camera_device/README.md)の関数です。寄りと引きを切り替えたいときは、距離の違うデバイスを2台置いて付け替えます。画角や距離は、Verseからは変えられません（v44.00時点）。
+
+## 動きと注意点
+- 普段はプレイヤーの周りを回ります。小道具などを追わせるには、エディタの設定でフォーカスターゲットを上書きします。対象は1台に一つなので、人ごとに違う物を追うなら人数分のデバイスを置きます。
+- 追う物にScene Graphの`entity`は選べません（v43.10）。
+- デバイスの細かな設定と、思った向きにならないときの直し方は、[カメラデバイスでの演出](../../../uefn/03_UI_Presentation/CameraDevices.md)の4、6、7にあります。
 
 ## 宣言
 ```verse
@@ -9,7 +20,5 @@
 gameplay_camera_orbit_device<public> := class<concrete><final>(gameplay_camera_device):
 ```
 
-## 挙動のまとめ
-- 固定点の上に積むと、視点は根の近く (−48, 72, −96) になった（プレイヤーを追う）。
-- 視点は `fort_character.GetGlobalViewTransform()` で確かめた（プレイヤーの子孫の camera_component の数は、どのデバイスを足しても 1 のまま。デバイスのカメラは Scene Graph の camera_component として見えない）。
-- Scene Graph のカメラ（`camera_director_component.AddCamera`）とは別の仕組み。プレイヤーの子孫の camera_component は 1 のまま。
+## 関連
+- [gameplay_camera_device](../gameplay_camera_device/README.md)

@@ -9,7 +9,7 @@
 自分では作れません。[hearing_detection_event](../hearing_detection_event/README.md)の`Detector`として届くものを使います。detectorそのものを操作したいときは、`GetComponent[]`でcomponentに戻します。
 
 ## 使い方
-`Detector`と`Emitter`の両方が要るので、イベントごと残しておくのが簡単です。`Active`で残し、`Inactive`で消します。
+`Detector`と`Emitter`の両方が要るので、イベントごと残しておくのが簡単です。残すのは`Active`のときだけです。`Inactive`で消すと、先に検出していた別の相手が外れただけで、いまの相手の分まで消えます。終わったかどうかは、`GetCurrentHearingData`が失敗することでわかります。
 
 ```verse
 using { /Verse.org/Perception }
@@ -23,11 +23,11 @@ loudness_reader_component<public> := class<final_super>(component):
 
     # detector の Subscribe で、この entity を受け手にしておく
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Hearing := hearing_detection_event[SceneEvent]):
-            case (Hearing.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Hearing}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Hearing := hearing_detection_event[SceneEvent]
+            Hearing.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Hearing}
         false
 
     # もう聞こえていなければ失敗する

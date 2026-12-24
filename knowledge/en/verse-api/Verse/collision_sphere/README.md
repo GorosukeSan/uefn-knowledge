@@ -1,7 +1,26 @@
 # collision_sphere
 
-> Summary: A collision sphere.
+> Summary: A sphere to pass to collision queries. It checks "within this radius" regardless of direction.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Use it for anything decided by distance from a center, such as a blast or a pickup range. Passed to [FindSweepHits](../entity/FindSweepHits.md), it also checks the path of a thick projectile.
+
+## How to use it
+```verse
+# Within 3 m
+Entity.FindOverlapHits(Entity.GetGlobalTransform(), collision_sphere{Radius := 300.0})
+
+# What a projectile of radius 20 cm hits on its way 10 m forward
+Entity.FindSweepHits(vector3{Forward := 1000.0}, Start, collision_sphere{Radius := 20.0})
+```
+
+If you check a projectile with [collision_point](../collision_point/README.md), it can slip past things it visibly touches. A sphere with the visible radius reduces the mismatch.
+
+## Behavior and notes
+- Without `Radius` it is 50 cm (v44.00).
+- Anything touching the edge is included, not only things fully inside. To decide by center, filter by the distance to the target's position.
+- Creating one does not make a wall or floor ([collision rules](../../../uefn/02_SceneGraphDesign/MeshCollision.md)).
 
 ## Declaration
 ```verse
@@ -12,26 +31,10 @@ collision_sphere<native><public> := class(collision_element):
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Radius` | `var Radius<public>:float = external {}` | The radius of the sphere |
+| `Radius` | `float` | Radius (cm, default 50). |
 
-## Behavior in the editor
-- v44.10: just creating and placing it, people cannot stand on it and it is not a wall. Use it as a shape to pass to `FindOverlapHits` / `FindSweepHits`. Rewriting `TargetVolume` obtained from a hit result does not change the original mesh (→ MeshCollision)
-- v44.00: `Default Radius of collision_sphere{}, and overlap of spheres with radius 1000 / 10 at 1000 above the cube` → `defaultRadius=50.000000 r1000=hits=11 hitOther=true withSourceComponent=0 r10=hits=0 hitOther=false withSourceComponent=0`
-
-## Specification
-- UEFN editor record: a sphere placed 1000 above a cube gave 11 results with radius 1000 and 0 with radius 10 (when passed to `FindOverlapHits`). Changing the radius changes whether they overlap.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# Count overlaps at E's position with a 30cm radius sphere
-Overlaps(E:entity):int =
-    var N:int = 0
-    for (Hit : E.FindOverlapHits(E.GetGlobalTransform(), collision_sphere{Radius := 30.0})):
-        set N += 1
-    N
-```
+## Related
+- [A sample that collects people in range](../entity/FindOverlapHits.md)
+- [collision_box](../collision_box/README.md)

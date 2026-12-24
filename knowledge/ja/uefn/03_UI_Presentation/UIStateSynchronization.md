@@ -67,6 +67,7 @@ coin_view<public> := class:
 
 （型チェック済み・v44.00）
 ```verse
+using { /Fortnite.com/Playspaces }
 using { /Verse.org/Simulation }
 
 # 同フレームの「戻し」に勝つ: 1 フレーム待ち、まだ対象かを再確認してから隠す
@@ -75,9 +76,9 @@ hud_hider<public> := class:
     var IsInArea<public>:logic = true   # 場所にいる間は true。出たら false にする
 
     # 呼ぶ側: 退出処理のあとで spawn する
-    HideAfterFrame<public>(Player:player)<suspends>:void =
+    HideAfterFrame<public>(Playspace:fort_playspace, Player:player)<suspends>:void =
         Sleep(0.0)
-        if (Player.IsActive[], IsInArea = true):
+        if (Playspace.GetPlayers().Find[Player], IsInArea = true):
             set HudVisible = false
 ```
 

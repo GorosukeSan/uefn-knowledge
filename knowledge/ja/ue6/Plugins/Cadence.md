@@ -1,11 +1,11 @@
 # Cadence: 固定ステップのネットワーク物理と予測（UE6）
 
-> 要約: Cadenceを有効にしたのに何も起きない、という場合の原因（`cadence.Enable`や物理の設定）と、巻き戻し予測の使い方を紹介します。
+> 要約: Cadenceを有効にしたのに何も起きない、という場合の原因（`cadence.Enable`や物理の設定）と、ロールバック予測の使い方を紹介します。
 > 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
-固定の時間ステップで動く、ネットワーク物理の仕組みです（Experimental、既定で無効）。ゲームスレッドとChaosの物理をまとめて巻き戻して、再シミュレーションするクライアント予測のプラグインです。
+固定の時間ステップで動く、ネットワーク物理の仕組みです（Experimental、デフォルトで無効）。ゲームスレッドとChaosの物理をまとめてロールバックして、再シミュレーションするクライアント予測のプラグインです。
 
 サーバーの状態と予測した状態を比べて、ずれていれば巻き戻してやり直します。これは物理とゲームプレイの両方が対象です。Enhanced Inputの入力もフレームごとに記録して複製し、やり直すときに再生します。さらに、クライアントのティックのずれを合わせるために、時間の進みを少し伸び縮みさせます。
 
@@ -20,7 +20,7 @@
 1. `.uproject`でCadenceを有効にして、エディタを再起動します。
 2. プロジェクト設定をそろえます。
    - `Physics Prediction > Enable Physics Prediction`をON（OFFだと補正されません）
-   - 既定のフレームモデルでは`Tick Physics Async`もON
+   - デフォルトのフレームモデルでは`Tick Physics Async`もON
    - `p.ForceDisableAsyncPhysics`は0
    - PIEの固定FPS（ServerFixedFPS / ClientFixedFPS）は使いません
 3. CVar `cadence.Enable 1`にしてPIEを始めます。
@@ -41,20 +41,20 @@ cadence.Enable=1
 
 | 値 | 名前 | 動き |
 |---|---|---|
-| 1（既定） | VariableFrame | エンジンの1フレームで`World->Tick`を1回。物理は非同期の固定ステップ |
+| 1（デフォルト） | VariableFrame | エンジンの1フレームで`World->Tick`を1回。物理は非同期の固定ステップ |
 | 0 | FixedSubTick | 1フレームで固定dtの`World->Tick`をN回回し、物理の1ステップと1対1にする。`MaxPhysicsDeltaTime`は固定dt以上が必要 |
 
 サーバーと全クライアントで、同じ値にそろえてください。
 
 ### 主なCVar
 
-| CVar | 既定 | 意味 |
+| CVar | デフォルト | 意味 |
 |---|---|---|
 | `cadence.Enable` | 0 | 全体のスイッチ |
 | `cadence.FrameModel` | 1 | 上の表 |
 | `cadence.FixedDeltaTime` | 1/30 | 固定ステップの秒数 |
 | `cadence.MaxSubstepsPerOuterFrame` | 8 | 固定サブティックの1フレームの上限。超えた分は捨てる |
-| `cadence.VariableFrame.ResimAlways` | 1 | サーバーの状態が届くたびに巻き戻す。0はしきい値を超えたときだけ |
+| `cadence.VariableFrame.ResimAlways` | 1 | サーバーの状態が届くたびにロールバックする。0はしきい値を超えたときだけ |
 | `CadenceInput.EnableRecording` | 1 | 入力の記録 |
 
 見た目のなめらかさは`cadence.RenderSmoothing.*`で調整します。ずれ合わせは`cadence.TickOffset.*`と`cadence.TimeDilation.*`、差のしきい値は`cadence.StateCache.*ThresholdCm`などです。
@@ -63,13 +63,13 @@ cadence.Enable=1
 
 エンジンには「ワールドのTickを誰が回すか」の差し込み口があり、そこにCadenceの駆動役が入ります。有効なフレームだけ、通常のTickの代わりに自分で回します。
 
-再シミュレーションはゲームスレッドの1か所から指示します。ゲームプレイと物理ソルバーを、同じフレーム番号に巻き戻します。
+再シミュレーションはゲームスレッドの1か所から指示します。ゲームプレイと物理ソルバーを、同じフレーム番号にロールバックします。
 
 入力は`UCadencePlayerInput`（`UEnhancedPlayerInput`の派生）が、実行されたEnhanced Inputのデリゲートをフレームごとに記録します。プロジェクト全体で使うなら`DefaultPlayerInputClass`に指定します。1人分だけなら`APlayerController::OverridePlayerInputClass`を使ってあげましょう。
 
 ## 落とし穴
 
-有効にしただけでは何も起きません。`cadence.Enable`の既定は0だからです。
+有効にしただけでは何も起きません。`cadence.Enable`のデフォルトは0だからです。
 
 また、設定が足りない場合は、PIEは続きますがCadenceは働きません。ログの`REFUSING to enable`の行を確かめてください。
 

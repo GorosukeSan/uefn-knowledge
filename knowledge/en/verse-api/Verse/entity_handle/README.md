@@ -1,26 +1,33 @@
 # entity_handle
 
-> Summary: A reference to an entity. Get the entity itself with `GetEntity[]`.
+> Summary: A reference to a particular `entity`. `GetEntity[]` returns the `entity` it refers to.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## When to use it
-Query results and events hand you one to tell you which entity is involved. It is not the entity itself, so take the entity out with `GetEntity[]` before using it.
-
-Normally you take it out right away. Handles cannot be compared or used as map keys. To remember something per target, use the `entity` you took out as the key.
+Hit results and sight or hearing events use it to tell you who was involved. Take the `entity` out with `GetEntity[]` right away and work with that.
 
 ## How to use it
-You get one mainly from these three places.
+This removes whatever a handle refers to, if it is still in the scene.
 
-- `SourceMeshHandle` and `TargetMeshHandle` of `overlap_hit`, `sweep_hit` and `collision_hit`. Their type is the derived `mesh_part_handle`
-- `DetectedEntity` of perception events, and `GetRepresentedEntity()` of emitters (from v44.00)
-- [MakeEntityHandle](../SceneGraph/MakeEntityHandle.md), which makes one from an entity (from v44.00, experimental)
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
 
-`component_handle(t)` and `mesh_part_handle` derive from `entity_handle`, so you can pass them to arguments of this type as is. You can also cast back, as in `mesh_part_handle[Handle]`.
+RemoveTarget(Handle:entity_handle):void =
+    if:
+        Target := Handle.GetEntity[]
+        Target.IsInScene[]
+    then:
+        Target.RemoveFromParent()
+```
+
+[component_handle](../component_handle/README.md) and [mesh_part_handle](../mesh_part_handle/README.md) are built on this type, so you can pass either of them to this function. In the other direction, cast with `mesh_part_handle[Handle]` to see whether an `entity_handle` you received refers to a mesh.
 
 ## Behavior and notes
-`GetEntity[]` succeeded even for a target already removed from the scene (v43.12 and v44.00). Getting the entity does not mean it is still in the scene, so check `IsInScene[]` before touching it.
-
-You cannot construct one directly, as in `entity_handle{}`, or inherit from it (error 3593).
+- `GetEntity[]` succeeds even after the target has left the scene (v43.12 and v44.00). Check `IsInScene[]` before touching it.
+- You cannot compare handles or use them as `map` keys. To remember something for each target, use the `entity` as the key.
+- `entity_handle{}` does not work (error V3593). To make one from your own `entity`, use `MakeEntityHandle(Entity)`. It is experimental, so an island that uses it cannot be published (v44.10).
 
 ## Declaration
 ```verse
@@ -31,12 +38,10 @@ entity_handle<public> := class<computes><epic_internal>:
     GetEntity<public>()<decides><reads>:entity = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
-
 ## Functions
 | Function | Description |
 | --- | --- |
-| [GetEntity](GetEntity.md) | Returns the entity it refers to. Fails if it cannot be accessed. |
+| [GetEntity](GetEntity.md) | Returns the `entity`. Fails when it cannot |
 
 ## Related
 - [component_handle](../component_handle/README.md)

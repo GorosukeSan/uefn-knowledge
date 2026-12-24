@@ -1,7 +1,64 @@
 # player_reference_device
 
-> 要約: 撃破数や被撃破数などの `agent` の統計を、他のデバイスや `agent` に中継するデバイス。
+> 要約: プレイヤーを1人だけ覚えて、その人のホログラムと、撃破数などの成績を映すデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+首位の人を広場に映す、王様役の人をみんなに知らせる、といった「いま注目の1人」を見せる場面に使います。何の成績を追うかは詳細パネルで決めます。
+
+人を覚えるだけなら、`var King:?agent = false`のような変数で十分です。このデバイスを使うのは、姿や数字を見せたいときです。
+
+## 使い方
+王座のボタンを押した人を映し、その人の成績が動くたびに音を鳴らします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+king_display_device := class(creative_device):
+
+    @editable
+    ThroneButton:button_device = button_device{}
+
+    @editable
+    KingDisplay:player_reference_device = player_reference_device{}
+
+    @editable
+    StatSound:audio_player_device = audio_player_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            ThroneButton.InteractedWithEvent.Subscribe(OnThronePressed)
+            KingDisplay.TrackedStatChangedEvent.Subscribe(OnStatChanged)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnThronePressed(Agent:agent):void =
+        # すでに王様なら、登録し直さない
+        if (not KingDisplay.IsReferenced[Agent]):
+            KingDisplay.Register(Agent)
+
+    OnStatChanged(King:agent):void =
+        StatSound.Play()
+```
+
+追いかける成績は、詳細パネルの「トラッキングする統計データ」（*Stat to Track*）で選びます。デフォルトは「なし」なので、撃破数やスコアなどに変えておかないと、`TrackedStatChangedEvent`は届きません。
+
+`Register`を呼ぶと、前の人と入れ替わります。いま映しているのが誰かは、`GetAgent`か、特定の人かどうかを調べる`IsReferenced`で分かります。誰も映さない状態に戻すのは`Clear`です。
+
+成績の値は`GetStatValue`で`int`として読めます。変わったときに知りたいなら、繰り返し読まずに`TrackedStatChangedEvent`をサブスクライブします。渡されるのは人だけなので、値は届いた後に`GetStatValue`で読みます。
+
+## 動きと注意点
+- 登録のたびに`AgentUpdatedEvent`が届きます。すでに誰かいるときは`AgentReplacedEvent`も届き、これは同じ人を登録し直したときも同じです（v44.00）。王様が替わった回数を数えるなら、先に`IsReferenced`で同じ人を除きます。
+- `Activate`の説明は、digestでは「ラウンドやゲームを終える」です。v44.00で呼んだときは、ゲームは続き、`ActivatedEvent`が届いただけでした。ラウンドを終わらせる目的なら、[end_game_device](../end_game_device/README.md)を使います。
+- `ActivatedEvent`が届くのは、有効で、人が登録されているときだけです（v44.00）。
+- 無効の間に`Register`を呼んだときは、`AgentUpdatedEvent`も`AgentUpdateFailsEvent`も届きませんでした（v44.00）。先に`Enable`してから登録し、入れ替わったかは`IsReferenced`で確かめます。
 
 ## 宣言
 ```verse
@@ -53,22 +110,22 @@ player_reference_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | この device が作動したときに通知する。device に保持している `agent` を送る。 |
-| `TrackedStatChangedEvent` | `TrackedStatChangedEvent<public>:listenable(agent) = external {}` | この device が追跡している統計が更新されたときに通知する。device に保持している `agent` を送る。 |
-| `AgentUpdatedEvent` | `AgentUpdatedEvent<public>:listenable(agent) = external {}` | この device が追跡している `agent` が更新されたときに通知する。device に保持された新しい `agent` を送る。 |
-| `AgentUpdateFailsEvent` | `AgentUpdateFailsEvent<public>:listenable(agent) = external {}` | この device が追跡する `agent` の更新に失敗したときに通知する。device に保持しようとした `agent` を送る。 |
-| `AgentReplacedEvent` | `AgentReplacedEvent<public>:listenable(agent) = external {}` | この device が追跡している `agent` が置き換えられたときに通知する。device に保持された新しい `agent` を送る。 |
+| `ActivatedEvent` | `listenable(agent)` | `Activate`したときに届く。登録中の人を渡す。 |
+| `TrackedStatChangedEvent` | `listenable(agent)` | 追っている成績が変わったときに届く。登録中の人を渡す。 |
+| `AgentUpdatedEvent` | `listenable(agent)` | 人を登録したときに届く。登録した人を渡す。 |
+| `AgentUpdateFailsEvent` | `listenable(agent)` | 登録できなかったときに届く。登録しようとした人を渡す。 |
+| `AgentReplacedEvent` | `listenable(agent)` | すでに登録があるところへ登録したときに届く。新しい人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [Activate](Activate.md) | ラウンドまたはゲームを終了する。 |
-| [Register](Register.md) | `Agent`をこのデバイスが追跡する`agent`として登録する。 |
-| [Clear](Clear.md) | このデバイスの状態を消去する。 |
-| [IsReferenced](IsReferenced.md) | `Agent`がデバイスの参照しているプレイヤーなら成功する（`<decides>`）。 |
-| [GetAgent](GetAgent.md) | デバイスが現在参照している`agent`を`?agent`で返す。 |
-| [GetStatValue](GetStatValue.md) | デバイスが現在追跡しているスタット値を`int`で返す。 |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `Activate` | デバイスを作動させる（digestの説明は「ラウンドやゲームを終える」）。 |
+| `Register` | 渡した人を登録する。前の人とは入れ替わる。 |
+| `Clear` | 登録を消す。 |
+| `IsReferenced` | 渡した人が登録中の人なら成功する。 |
+| `GetAgent` | 登録中の人を返す。いなければ`false`。 |
+| `GetStatValue` | 追っている成績の値を返す。 |

@@ -57,7 +57,7 @@ cooldown_component := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. 開始時に、同じentityのinteractable_componentの成功と、プレイヤーの退出を購読します。
+1. 開始時に、同じentityのinteractable_componentの成功と、プレイヤーの退出をサブスクライブします。
 2. 操作が成功したら`OnInteracted`が、その人の「次に使える時刻」と今の時刻を比べます。
 3. 時刻が来ていなければ残り秒数を出し、来ていれば次の時刻を書いて`GrantedEvent`で知らせます。
 4. 抜けた人の記録は`OnPlayerRemoved`で消します。
@@ -109,8 +109,8 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 
 放っておいても動きは変わりませんが、出入りが多い島では使われない記録が増え続けます。
 
-### 購読は終了時に外し、外へはlistenableで渡す
-2つの購読の`cancelable`は配列に集め、`OnEndSimulation`で解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。外へ見せる`GrantedEvent`は`listenable`なので、受ける側から勝手に`Signal`されません。通知はためておかれないので、受ける側がAwaitしていない間の通知は失われます（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+### サブスクライブは終了時に外し、外へはlistenableで渡す
+2つのサブスクライブの`cancelable`は配列に集め、`OnEndSimulation`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。外へ見せる`GrantedEvent`は`listenable`なので、受ける側から勝手に`Signal`されません。通知はためておかれないので、受ける側がAwaitしていない間の通知は失われます（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ## 置き方
 1. 押される物のentityに、basic_interactable_componentを付けます。
@@ -152,4 +152,4 @@ basic_interactable_componentにはCooldownPerAgentという項目があります
 
 ## 関連
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)
-- [購読と cancelable](../02_SceneGraphDesign/SubscriptionAndCancelables.md)
+- [サブスクライブと cancelable](../02_SceneGraphDesign/SubscriptionAndCancelables.md)

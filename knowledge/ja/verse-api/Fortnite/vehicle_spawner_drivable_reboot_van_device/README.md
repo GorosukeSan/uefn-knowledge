@@ -1,7 +1,53 @@
 # vehicle_spawner_drivable_reboot_van_device
 
-> 要約: `vehicle_spawner_device` と `reboot_van_interface` を実装する、運転可能なリブートバンのスポナー。再充電・リブート・カード購入のイベントや、再充電時間・進行減衰などの設定を持つ。
+> 要約: 運転できるリブートバンを出すデバイスです。倒された味方をゲームに戻す機能を、走る車に載せたものです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+味方の復帰場所をプレイヤーが動かせるようにしたいときに使います。場所を固定するなら[reboot_van_device](../reboot_van_device/README.md)です。車としての出し直しや乗り降りは、[vehicle_spawner_device](../vehicle_spawner_device/README.md)と同じです。
+
+## 使い方
+復帰が成功するたびに、次に使えるまでの時間を30秒ずつ延ばす例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+escalating_reboot_device := class(creative_device):
+
+    @editable
+    Van:vehicle_spawner_drivable_reboot_van_device = vehicle_spawner_drivable_reboot_van_device{}
+
+    @editable
+    BaseSeconds:float = 60.0
+
+    @editable
+    ExtraSecondsPerReboot:float = 30.0
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Van.RechargeTimerLength = BaseSeconds
+        set Subscriptions = array{Van.RebootEvent.Subscribe(OnRebooted)}
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    # Agent は復帰を始めた人
+    OnRebooted(Agent:agent):void =
+        set Van.RechargeTimerLength += ExtraSecondsPerReboot
+```
+
+時間の変数は2つあります。`RechargeTimerLength`は次からの長さ、`RechargeTimer`は今動いているタイマーの残りです。タイマーが動いていないときの`RechargeTimer`は、読むと`0.0`で、書いても何も起きません。使えるようになった時点は`RechargeCompleteEvent`で受けます。
+
+### 復帰と蘇生は別の機能
+**リブート**は倒されてゲームから抜けた味方を戻し、**リバイブ**はダウン中（DBNO）の人を蘇生席で起こします。有効・無効も`EnableReboot`と`EnableRevive`に分かれています。片方だけ使わせたいなら、もう片方を`DisableReboot`か`DisableRevive`で切ります。乗り物を出す側を止める`Disable`とは別です。
+
+### リブートカードを売る
+`CanPurchaseRebootCard`を`true`にすると、倒された味方のカードを買えるようになります。条件は`PurchaseRebootCardOptions`に[reboot_card_purchase_options](../reboot_card_purchase_options/README.md)を入れて決めます。
 
 ## 宣言
 ```verse
@@ -64,25 +110,28 @@ vehicle_spawner_drivable_reboot_van_device<public> := class<concrete><final>(veh
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `RechargeCompleteEvent` | `RechargeCompleteEvent<override>:listenable(?agent) = external {}` | Reboot Van のリチャージが終わったときに発生する。`agent` は最後に操作したプレイヤー。 |
-| `RebootEvent` | `RebootEvent<override>:listenable(agent) = external {}` | Reboot Van が一組のプレイヤーのリブートを終えたときに発生する。`agent` はリブートを開始したプレイヤー。 |
-| `RechargeTimerLength` | `var RechargeTimerLength<override>:float = external {}` | タイマーの現在の状態に関係ない、リチャージタイマーの長さ（秒）。`0.0` から `3600.0` の範囲に収められる。 |
-| `RechargeTimer` | `var RechargeTimer<override>:float = external {}` | リチャージタイマーの残り時間（秒）。`0.0` から `3600.0` の範囲に収められる。動作中のタイマーがない場合、取得すると `0.0` が返り、設定しても何も起こらない。 |
-| `RebootProgressDecay` | `var RebootProgressDecay<override>:reboot_progress_decay_behavior = external {}` | Reboot Van を誰も操作していないときに、リブートの進行度が減る速さ。Custom Decay は減少率に独自の倍率を設定する。Instant Reset は進行度を即座に 0 に戻す。Battle Royale は Battle Royale の減少率を使う。 |
-| `DecayRateMultiplier` | `var DecayRateMultiplier<override>:?float = external {}` | リブートの進行度の減少率にかける倍率。`0.1` から `2.0` の範囲に収められる。`RebootProgressDecay` が `Custom Decay` の場合にのみ使われる。 |
-| `RebootCardPurchaseEvent` | `RebootCardPurchaseEvent<override>:listenable(agent) = external {}` | プレイヤーが Reboot Card を購入したときに発生する。`agent` は Reboot Card を購入したプレイヤー。 |
-| `CanPurchaseRebootCard` | `var CanPurchaseRebootCard<override>:logic = external {}` | 脱落したプレイヤーの reboot card をプレイヤーが購入できるかどうかを決める。 |
-| `PurchaseRebootCardOptions` | `var PurchaseRebootCardOptions<override>:?reboot_card_purchase_options = external {}` | reboot card の購入設定。`CanPurchaseRebootCard` が `true` の場合にのみ使われる。 |
-| `ReviveCompleteEvent` | `ReviveCompleteEvent<public>:listenable(agent) = external {}` | Reboot Van がプレイヤーの DBNO からの蘇生を終えたときに発生する。`agent` は蘇生されたプレイヤー。 |
+| `RechargeCompleteEvent` | `listenable(?agent)` | 再充電が終わったときに届く。最後に操作した人を渡す。 |
+| `RebootEvent` | `listenable(agent)` | 復帰が終わったときに届く。始めた人を渡す。 |
+| `RechargeTimerLength` | `var float` | 再充電にかかる秒数（0.0〜3600.0）。 |
+| `RechargeTimer` | `var float` | 今の再充電の残り秒数。動いていないときは`0.0`で、書いても何も起きない。 |
+| `RebootProgressDecay` | `var reboot_progress_decay_behavior` | 誰も操作していない間に、復帰の進み具合が減る速さの決め方。 |
+| `DecayRateMultiplier` | `var ?float` | 減る速さの倍率（0.1〜2.0）。`RebootProgressDecay`が*Custom Decay*のときだけ使う。 |
+| `RebootCardPurchaseEvent` | `listenable(agent)` | リブートカードが買われたときに届く。買った人を渡す。 |
+| `CanPurchaseRebootCard` | `var logic` | 倒された人のカードを買えるかどうか。 |
+| `PurchaseRebootCardOptions` | `var ?reboot_card_purchase_options` | カードを買う条件。`CanPurchaseRebootCard`が`true`のときだけ使う。 |
+| `ReviveCompleteEvent` | `listenable(agent)` | ダウン中の人を起こし終えたときに届く。起きた人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `EnableReboot` | デバイスを有効にする。 |
-| `DisableReboot` | デバイスを無効にする。 |
-| `IsEnabledReboot` | デバイスが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
-| `EnableRevive` | 復活シートを有効にする。 |
-| `DisableRevive` | 復活シートを無効にする。 |
-| `IsEnabledRevive` | 復活シートが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
+| `EnableReboot` | 味方の復帰（リブート）を使えるようにする。 |
+| `DisableReboot` | 味方の復帰（リブート）を使えなくする。 |
+| `IsEnabledReboot` | リブートが有効なら成功し、無効なら失敗する。 |
+| `EnableRevive` | ダウン中の人を起こす蘇生席を使えるようにする。 |
+| `DisableRevive` | 蘇生席を使えなくする。 |
+| `IsEnabledRevive` | 蘇生席が有効なら成功し、無効なら失敗する。 |
+
+## 関連
+- [reboot_van_device](../reboot_van_device/README.md)

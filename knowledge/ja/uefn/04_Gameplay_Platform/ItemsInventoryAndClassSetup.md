@@ -35,23 +35,23 @@
 
 素の`entity{}`に、メッシュ・`item_component`・`fort_item_pickup_interactable_component`を`AddComponents`するだけで、拾えるアイテムになります。ワールドへ出すときは`item_component.Drop[transform]`です。
 
-拾われたかどうかは、`ChangeInventoryEvent.Await()`の結果で判定します。Someならインベントリに入った、Noneならワールドへ出た、ということです。
+拾われたかどうかは、`ChangeInventoryEvent.Await()`の結果で判定します。`CurrentInventory`に値があればインベントリに入った、`false`ならワールドへ出た、ということです。
 
 「1人1つまで」にしたい場合は、`add_item_query_event`を受けて`Query.AddError(...)`を返します。拾いと付与の両方に効きます。単純な場合は`MaxStackSize = 1`でも大丈夫です。
 
-持ち手の変化（装備/インベントリ）の検知は、基底にまとめます。`race(ChangeEquippedEvent, ChangeInventoryEvent)`を待ち、変わったときだけ付け外しを呼びます。
+装備とインベントリの変化を調べる処理は、継承元のクラスにまとめます。`race(ChangeEquippedEvent, ChangeInventoryEvent)`を待ち、変わったときだけ付け外しを呼びます。
 
 ### 4. キャラに追従するVFXはVisual Effect Powerup Device
 
 自作のNiagaraをソケットに付けるVisual Effect Powerupを使います。走っても追従し、全員に見えます。外すときは`Clear`です（41.20以降）。
 
-custom Effect Exclusivity Indexが同じだと、後から付けた方に置き換わります。既定値どうしは全部排他になるので、部位ごとに番号を分けてください。1つのPowerupデバイスは1か所でしか使えません。
+custom Effect Exclusivity Indexが同じだと、後から付けた方に置き換わります。デフォルト値どうしは全部排他になるので、部位ごとに番号を分けてください。1つのPowerupデバイスは1か所でしか使えません。
 
 ちなみに、VerseではNiagaraを`particle_system_component`（アセットごとのサブクラス）として扱います。
 
 ### 5. 継承できない標準componentは公開Setterを実行時に呼ぶ
 
-prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き込みます。表に無い項目は、開始時に捕まえておいた既定値へ戻します。
+prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き込みます。表に無い項目は、開始時に捕まえておいたデフォルト値へ戻します。
 
 エンジン側のモディファイア（NPC定義のスケール・体力）とVerseの倍率は、掛け算になります。どちらか一方にまとめてください。
 
@@ -83,38 +83,40 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 手に持つ小道具のように、装備の外から直接`Pickup`するモノにも注意が必要です。装備側の見た目を置き換えてしまい、しまっても元に戻りません。出す前に重なる装備の見た目を外して、しまったら着け直してあげます。
 
-従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いても既定のまま動きます（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)）。
+従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いてもデフォルトのまま動きます（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)）。
 
 保存データ・チーム移動・ドロップ・預かりなど、配った後の自作アイテムの扱いは[CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)にまとめています。
 
 ### 9. レアリティ・見た目の設定（v43.00〜v43.12）
 
-`rarity_component`の値はFortnite側の定数で、Verseのクラスではありません。digestで型を確かめ、定数を優先して読み書きしてください。
+Fortniteのアイテムのレアリティは、`rarity_component`の`Rarity`に`FortniteRarities.Epic`のような値を入れて決めます。`/Verse.org/SceneGraph`の`epic_rarity{}`などのクラスより、こちらを優先してください。
 
-アイテムprefabのレアリティはサブオブジェクトで、既定は`RarityPrivate`です。エンジンのレアリティのクラスのサブオブジェクトに差し替えると、設定できました。標準のレアリティ（Common）の参照は、プロジェクトのアセット参照ポリシーで拒否されることがあります。
+アイテムprefabのレアリティはサブオブジェクトで、デフォルトは`RarityPrivate`です。エンジンのレアリティのクラスのサブオブジェクトに差し替えると、設定できました。標準のレアリティ（Common）の参照は、プロジェクトのアセット参照ポリシーで拒否されることがあります。
 
-`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承も上書きもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行います。5の延長です。
+`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承もオーバーライドもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行います。5の延長です。
 
 ### 10. `AddItem`と`AddItemDistribute`、ホットバーの枠数
 
 `inventory_component.AddItem`はそのインベントリだけに入れて、子のインベントリは見ません。`AddItemDistribute`は子も含めて、入る所を探します。プレイヤーのインベントリは、武器・建築・収集ツールなどの子インベントリに分かれています。
 
-どの子に入るかは`item_component.Categories`で変わります。`WorldItem`カテゴリの無いアイテムは、ほかに空きが無いときだけ武器のホットバーに入ります。もし「ホットバーに出ない」場合は、カテゴリを確かめてみましょう。
+武器のホットバーに入るかどうかには、`item_component.Categories`が関わります。`WorldItem`カテゴリの無いアイテムは、ほかに空きが無いときだけ武器のホットバーに入ります。もし「ホットバーに出ない」場合は、カテゴリを確かめてみましょう。
 
 ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します（[InventorySlots](InventorySlots.md)）。
 
-### 11. テンプレート能力（`template_ability`）をアイテムに載せる
+### 11. テンプレート能力（`fort_template_ability`）をアイテムに載せる
 
-公式ドキュメントでは、次の順で設定します。
+公式ドキュメントでは、エディタで次の順に設定します。
 
 1. プロジェクト設定で、Scene GraphとCustom Items and Inventoryを有効にする。
 2. アイテムprefabに、`item_component`（`Categories`に分類を1つ以上）と`fort_item_ability_component`を付ける。
-3. `fort_item_ability_component.ItemAbilities`に`template_ability`を足す。装備中だけ使えるようにする場合は`ItemEquippedAbilities`に足す。
-4. `InputTrigger`（入力アクションのアセット）、`TargetQuery`（自分に掛けるなら`self_ability_target_query`）、`AbilityElements`を設定する。
+3. `fort_item_ability_component.ItemAbilities`に`fort_template_ability`を足す。装備中だけ使えるようにする場合は`ItemEquippedAbilities`に足す。
+4. `InputTrigger`（入力アクションのアセット）、`TargetQuery`（自分に掛けるなら`fort_self_ability_target_query`）、`AbilityElements`を設定する。
 
-`AbilityElements`は、同時または時間差で掛ける効果の並びです。例えば、`fort_ability_status_effect_burn_point`は周期的な体力ダメージ、`fort_ability_status_effect_pepper_point`は移動速度アップです。各効果には`StatusEffectDuration`と`Time`を持てます。
+`AbilityElements`は、同時または時間差で掛ける効果の並びです。例えば、`fort_ability_status_effect_burn_point`は一定の間隔のダメージ、`fort_ability_status_effect_pepper_point`は移動速度アップです。各効果には`StatusEffectDuration`と`Time`を持てます。
 
 付与するときは、プレイヤーの武器ホットバーcomponentの`AddItem`に、prefabから作ったアイテムentityを渡します。
+
+Verseの`AddItemAbility`に`fort_template_ability`を渡すと、型が合わずV3509になります。Verseだけで作るなら、装備の変化に合わせて`Use`と`Cancel`を呼びます（[fort_item_ability_component](../../verse-api/Fortnite/fort_item_ability_component/README.md)に例があります）。
 
 ちなみに、アイテムもエディタの設定も使わず、Verseだけで粒を体の部位に付ける方法もあります。`fort_template_ability`に`fort_ability_particle_system_element_span`を入れて、キャラクターのentityへ`Use`します。
 
@@ -139,7 +141,7 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 ### 13. 持ち物の構えを変える`fort_item_owner_pose_modifier_component`
 
-装備したときに、持ち主のキャラクターを別の構えにするcomponentです（公式ドキュメント）。`held_item_template`にだけ付いていて、`EquippedPose`の既定はたいまつです。他のentityに付けると検証エラーになり、Verseから付け外しもできません。
+装備したときに、持ち主のキャラクターを別の構えにするcomponentです（公式ドキュメント）。`held_item_template`にだけ付いていて、`EquippedPose`のデフォルトはたいまつです。他のentityに付けると検証エラーになり、Verseから付け外しもできません。
 
 設定はDetailsの`Equipped Pose`で、実行時は`SetEquippedPose`です。しまうと元の構えに戻ります。
 
@@ -193,13 +195,13 @@ starting_item_component<public> := class<final_super>(component):
 
 そのため、`Entity.GetFortRoundManager[]`の`SubscribeRoundStarted`に渡した関数の中で配ります。ラウンドが既に始まっていれば、すぐに呼ばれます。途中から入った人には`PlayerAddedEvent`で（ラウンド中のときだけ）配り、「配った人」の記録はラウンドの開始で空にします。
 
-また、held item（`held_item_template`）は、プレイヤーの根の持ち物へ`AddItemDistribute`するとエラーになります。武器のホットバーを探して`AddItem`してあげます。
+また、held item（`held_item_template`）は、上の例のように武器のホットバーを探して`AddItem`してあげます。
 
 ## やってしまいがちなこと
 
 クラスの開始アイテムとVerseの付与は併用しないでください。ラウンドごとのクラスの再適用も避けます。
 
-両手など複数の部位を占める装備には`ExtraSockets`を設定し、配るときは`AllowMergeItems`を既定のままにしないようにしましょう。
+両手など複数の部位を占める装備には`ExtraSockets`を設定し、配るときは`AllowMergeItems`をデフォルトのままにしないようにしましょう。
 
 ## 関連
 - [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)

@@ -37,6 +37,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Verse }
 
+# For an entity that enters the scene once. If you remove it and add it back, it opens again from wherever it is
 swing_door_component<public> := class<final_super>(component):
 
     # A positive angle opens to the left (keep it under 180)

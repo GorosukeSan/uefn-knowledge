@@ -1,7 +1,31 @@
 # quest_membership
-
-> 要約: クエストと参加者を参加情報とともに結び付ける記録クラス。`Quest`・`Participant`・`Info` を持つ。
+> 要約: 「だれが、どのクエストに、どんな立場で参加しているか」を表す1件の記録です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+[quest](../quest/README.md)の`Join`が成功したときの戻り値と、参加や放棄のイベントの中身がこれです。自分で作ることはできません。
+
+`Info`は写しではなく、参加中の値そのものです。`Membership.Info.SetReceive(false)`のように呼ぶと、参加したあとでも立場を変えられます。
+
+## 使い方
+あるクエストの参加者のうち、報酬を受け取る人だけを集めます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+GetRewardedAgents(Quest:quest)<reads>:[]agent =
+    if (Members := Quest.Collection.Quests[Quest]):
+        for:
+            Member : Members
+            Member.Info.Receive?
+            Participant := agent_quest_participant[Member.Participant]
+        do:
+            Participant.Agent
+    else:
+        array{}
+```
 
 ## 宣言
 ```verse
@@ -18,15 +42,13 @@ quest_membership<native><public> := class<final><epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Quest` | `Quest<native><public>:quest` | この membership が属する quest。 |
-| `Participant` | `Participant<native><public>:quest_participant` | この membership の participant。 |
-| `Info` | `Info<native><public>:quest_participant_info` | この membership の現在の参加情報。 |
+| `Quest` | `quest` | 参加しているクエスト。 |
+| `Participant` | `quest_participant` | 参加者。 |
+| `Info` | `quest_participant_info` | 参加のしかた。 |
 
-## 仕様（宣言）
-- `M.Info` の `SetContribute(false)` などは membership を通して呼べ、実機でも反映される。
-- 実機の記録: Join の成功側の `Info` は渡した参加情報と同じ内容（`ok(c=1o=1r=1)`）。
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [quest](../quest/README.md)
+- [quest_collection](../quest_collection/README.md)
+- [quest_participant_info](../quest_participant_info/README.md)

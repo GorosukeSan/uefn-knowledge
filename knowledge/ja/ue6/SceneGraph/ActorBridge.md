@@ -72,7 +72,7 @@ transformは双方向に同期します。アクター側を動かすと、す�
 
 ## GetParentが失敗するとき
 
-`GetParent[]`は、simulation_entityでは必ず失敗します。コンソール変数の`entity.fortnite.BlockSimulationEntityParentGetter`が、既定で有効になっているためです。
+`GetParent[]`は、simulation_entityでは必ず失敗します。コンソール変数の`entity.fortnite.BlockSimulationEntityParentGetter`が、デフォルトで有効になっているためです。
 
 クライアント側の連携は、設定や複製に依存します。entityはサーバーから届くまで存在しないので、最初からあるものと思わないようにしましょう。
 

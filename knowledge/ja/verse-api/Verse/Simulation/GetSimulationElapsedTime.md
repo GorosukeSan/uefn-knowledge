@@ -1,7 +1,29 @@
 # Simulation.GetSimulationElapsedTime
 
-> 要約: シミュレーション開始からの経過秒を返す。
+> 要約: ゲームの世界が動き始めてからの秒数を返します。2回呼んだ差で、経過時間を測ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
+
+## 使い方
+始まりの時刻を覚えておき、終わりに引き算します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+lap_timer := class:
+    var StartSeconds:float = 0.0
+
+    Start():void =
+        set StartSeconds = GetSimulationElapsedTime()
+
+    GetLapSeconds()<transacts>:float =
+        GetSimulationElapsedTime() - StartSeconds
+```
+
+残り時間を出すときも同じで、「制限時間 − 経過時間」を毎回計算します。1秒ずつ引いていくより、ずれが出ません。
+
+## 動きと注意点
+セッションごとに数え直しになるので、値を保存して次回に使うことはできません。日付や、前に遊んだときからの時間が必要なら、[GetSecondsSinceEpoch](../Verse/GetSecondsSinceEpoch.md)を使います。
 
 ## 宣言
 ```verse
@@ -9,18 +31,5 @@
 GetSimulationElapsedTime<native><public>()<transacts>:float
 ```
 
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-
-## 実機での挙動
-- v44.00: `0.5 秒の Sleep をはさんだ差` → `diff=0.500906 positive=true`
-- v44.00: `Sleep(1.5) の前後で GetSecondsSinceEpoch と GetSimulationElapsedTime の差。Sleep(0.0) と Sleep(-1.0) の進み` → `epoch=1.512000 sim=1.511297 zero=0.033390 negative=0.000000`
-
-## 例
-```verse
-using { /Verse.org/Simulation }
-Elapsed()<suspends>:float =
-    Start := GetSimulationElapsedTime()
-    Sleep(0.5)
-    GetSimulationElapsedTime() - Start
-```
+## 関連
+- [Sleep](Sleep.md)

@@ -7,7 +7,7 @@
 
 キーを文字列にすると、綴りを間違えても実行するまで分かりません。かといって型で指定しようとしても、`@editable`は`castable_subtype(...)`を受け付けず、3604になります。型パラメータを2つ取る汎用のタグ検索関数が、3509になったこともあります。
 
-標準の機能にも落とし穴があります。entitlementやentitlement_offerの派生は、`<concrete>`でないと`@editable`やAPIに渡せません。また、武器のトレース系など一部のFortnite標準componentは、`class<internal>`で値が`var<private>`なので、`<override>`で既定値を変えられません。
+標準の機能にも落とし穴があります。entitlementやentitlement_offerの派生は、`<concrete>`でないと`@editable`やAPIに渡せません。また、武器のトレース系など一部のFortnite標準componentは、`class<internal>`で値が`var<private>`なので、`<override>`でデフォルト値を変えられません。
 
 ## 設計の型
 
@@ -17,7 +17,7 @@
 
 ```verse
 route_key := class<abstract><castable>:
-no_route_key := class<concrete>(route_key):   # 何にも一致しないプレースホルダ（既定値用）
+no_route_key := class<concrete>(route_key):   # 何にも一致しないプレースホルダ（デフォルト値用）
 
 router_component := class<final_super>(component):
     @editable
@@ -67,7 +67,7 @@ child_spawner_component<public> := class<final_super>(spawner_component):
 
 spawner_componentは「作って、置いて、待つ」という流れだけを持っています。何を作ってどこに置くかは、派生のchild_spawner_componentがprotectedの関数を埋めて決めます。
 
-ライフサイクルやイベント購読、後片付けは基底に集めておくと、派生で書き忘れることがなくなります。具象クラスにも`<final_super>`を付けることが多いです。ちなみに、基底の`@editable`の既定値は派生で`<override>`できるので、入力アクションだけ差し替えて別のアイテムを作る、といった使い方もできます。
+ライフサイクルやイベントサブスクライブ、後片付けは基底に集めておくと、派生で書き忘れることがなくなります。具象クラスにも`<final_super>`を付けることが多いです。ちなみに、基底の`@editable`のデフォルト値は派生で`<override>`できるので、入力アクションだけ差し替えて別のアイテムを作る、といった使い方もできます。
 
 ### 4. 引数クラスの継承とダウンキャストでAPIを共通化
 
@@ -106,7 +106,7 @@ interfaceには、初期値付きのフィールド（event）とデフォルト
 
 ### 6. 標準componentの値は公開Setterで実行時に書く
 
-継承で既定値を変えられない標準componentは、`SetDamage()`などの公開Setterを実行時に呼びます。発射体系のように継承できるものでも、継承元の既定値はVerseでは変えられないので、prefab側で設定してください。
+継承でデフォルト値を変えられない標準componentは、`SetDamage()`などの公開Setterを実行時に呼びます。発射体系のように継承できるものでも、継承元のデフォルト値はVerseでは変えられないので、prefab側で設定してください。
 
 v43では、組み込みエンティティクラスの`<final>`が外れました。pistol_template / assault_rifle_template / sub_machine_gun_template / shotgun_template / held_item_templateが対象です。`class<concrete><final>(entity)`から`class<concrete>(entity)`に変わりました。projectile_templateは`<internal>`も外れています。Items（約300）とWeapons（約1100）の個別のentityクラスからも`<final>`が外れています。
 
@@ -114,7 +114,7 @@ v43では、組み込みエンティティクラスの`<final>`が外れまし�
 
 ただし、継承元によって中身が違います。v43.00で、アサルトライフルの個別の武器クラスを継承して出すと、componentは7個（item_componentあり）、子entityは0個でした。fort_weapon_componentもfort_trace_weapon_componentもありません。一方、pistol_templateにはfort_trace_weapon_componentがあります。武器として使う場合は、出したあとに`GetComponent[fort_trace_weapon_component]`が取れるかを確かめてください。
 
-Verseだけで「テンプレート」を作ることもできます。`*_template`もエディタのプレハブも、正体はentityを継承したクラスです（プレハブはAssets.digest.verseに生成されます）。`my_item := class<concrete>(held_item_template)`と継承して、`my_item{...}`と書けば、毎回新しいインスタンスができます。コピーなので、クラスの既定値を実行時に書き換える方法はありません。
+Verseだけで「テンプレート」を作ることもできます。`*_template`もエディタのプレハブも、正体はentityを継承したクラスです（プレハブはAssets.digest.verseに生成されます）。`my_item := class<concrete>(held_item_template)`と継承して、`my_item{...}`と書けば、毎回新しいインスタンスができます。コピーなので、クラスのデフォルト値を実行時に書き換える方法はありません。
 
 componentは、生成したあとにAddComponentsで足してあげます（`<transacts>`の中では呼べません）。
 
@@ -152,7 +152,7 @@ coin_entitlement := class<concrete>(entitlement):
 
 丸括弧の`T(x)`はアップキャスト専用で、ダウンキャストに使うとエラーです。`T[x]`が使えるのはクラスとinterfaceだけで、int・struct・配列には使えません。`container(string)[X]`のようなパラメトリック型はキャスト先にできず、`class<castable>`をパラメトリックにすることもできません。必要なら`int_container := class<castable>(container(int))`のような具体的なサブクラスを作りましょう。
 
-`concrete_subtype`や`castable_concrete_subtype`で持った型から`T{}`で生成できるのは、その型がクラスのフィールドにあるときだけです。引数で受けた型に書くと「is not a macro」になります。作れるのは既定値のままのものだけで、`T{Health := 150}`のような指定はできません。abstractクラスはconcrete_subtypeに入れられず、`subtype([]int)`のような複合型はエイリアスを付けてから使います。
+`concrete_subtype`や`castable_concrete_subtype`で持った型から`T{}`で生成できるのは、その型がクラスのフィールドにあるときだけです。引数で受けた型に書くと「is not a macro」になります。作れるのはデフォルト値のままのものだけで、`T{Health := 150}`のような指定はできません。abstractクラスはconcrete_subtypeに入れられず、`subtype([]int)`のような複合型はエイリアスを付けてから使います。
 
 型パラメータまわりの決まりは次の通りです。
 

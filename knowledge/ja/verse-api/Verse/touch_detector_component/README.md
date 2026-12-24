@@ -11,14 +11,14 @@
 ## 使い方
 相手には[touch_emitter_component](../touch_emitter_component/README.md)、自分にはこのcomponentとメッシュを用意します。`Meshes`を空にしておくと、自分のentityの`mesh_component`が使われます。乗り物のようにメッシュが多い場合は、`Meshes`に並べます。
 
-`Subscribe`に受け手のentityとフィルターを渡すと、フィルターを通ったイベントが受け手の`OnReceive`に届きます。購読する人がいない間は、何も調べません。
+`Subscribe`に受け手のentityとフィルターを渡すと、フィルターを通ったイベントが受け手の`OnReceive`に届きます。サブスクライブする人がいない間は、何も調べません。
 
 ```verse
 using { /Verse.org/Perception }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# 同じ entity の touch_detector_component に購読して、触れた・離れたを受け取る
+# 同じ entity の touch_detector_component にサブスクライブして、触れた・離れたを受け取る
 touch_listener_component<public> := class<final_super>(component):
 
     var Subscription:?cancelable = false
@@ -53,6 +53,8 @@ touch_listener_component<public> := class<final_super>(component):
 v43.12では、detectorを付けた床にキャラクターを立たせても、壁に押し付けても、イベントは来ませんでした。v44.00で、箱をkeyframeで動かして通した場合も同じです。keyframeで動かした物は、衝突のイベントを出さないためです。動くギミックに使う前に、その動かし方で通知が来るかを確かめてください。
 
 イベントは`SendDown`で届くので、受け手の子のentityにも伝わります。`OnReceive`でtrueを返すと、そこで止まります。
+
+`AddMeshComponents`に同じメッシュを2回渡すと、`Meshes`にも2件入ります（v44.00）。
 
 このcomponentはexperimentalなので、使った島は公開できません。
 
@@ -93,12 +95,12 @@ touch_detector_component<public> := class<final_super>(component):
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [Subscribe](Subscribe.md) | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
-| [AddMeshComponents](AddMeshComponents.md) | 見張るメッシュを増やす。購読中ならすぐ反映される。 |
-| [RemoveMeshComponents](RemoveMeshComponents.md) | 見張るメッシュを減らす。購読中ならすぐ反映される。 |
-| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
-| [OnSimulate](OnSimulate.md) | 動いている間の処理。 |
-| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
+| `Subscribe` | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
+| `AddMeshComponents` | 見張るメッシュを増やす。サブスクライブ中ならすぐ反映される。 |
+| `RemoveMeshComponents` | 見張るメッシュを減らす。サブスクライブ中ならすぐ反映される。 |
+| `OnBeginSimulation` | 始まりに呼ばれる。 |
+| `OnSimulate` | 動いている間の処理。 |
+| `OnEndSimulation` | 終わりに呼ばれる。 |
 
 ## 関連
 - [touch_detection_event](../touch_detection_event/README.md)

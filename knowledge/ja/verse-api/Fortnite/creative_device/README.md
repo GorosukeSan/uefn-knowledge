@@ -9,7 +9,7 @@
 entityに機能を足していく作り方（Scene Graph）なら、こちらではなく`component`を継承します。ボタンやタイマーなど、既存のデバイスをまとめる司令塔には`creative_device`が向いています。
 
 ## 使い方
-書き始めるのは`OnBegin`です。ゲームが始まると呼ばれる関数で、`<suspends>`なので、中で`Sleep`や`Await`を使って待てます。イベントの購読もここで行います。片付けは`OnEnd`に書きます。
+書き始めるのは`OnBegin`です。ゲームが始まると呼ばれる関数で、`<suspends>`なので、中で`Sleep`や`Await`を使って待てます。イベントのサブスクライブもここで行います。片付けは`OnEnd`に書きます。
 
 次の例は、開始から10秒たつと門のバリアを消し、ボタンが押されたら閉め直すデバイスです。
 
@@ -32,7 +32,7 @@ gate_timer_device := class(creative_device):
     var Subscriptions:[]cancelable = array{}
 
     OnBegin<override>()<suspends>:void =
-        # 待つ前に購読して、待っている間もボタンを受け付ける
+        # 待つ前にサブスクライブして、待っている間もボタンを受け付ける
         set Subscriptions = array{CloseButton.InteractedWithEvent.Subscribe(OnClosePressed)}
         Sleep(OpenDelaySeconds)
         Gate.Disable()
@@ -46,10 +46,10 @@ gate_timer_device := class(creative_device):
         Gate.Enable()
 ```
 
-購読を`Sleep`より先に書いているので、門が開くのを待っている10秒の間もボタンは効きます。順番を逆にすると、待っている間に押された分は届きません。`OnEnd`で購読を解除しているのは、`OnBegin`がもう一度走ったときに、前の購読が残って二重に反応しないようにするためです（[購読の寿命](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
+サブスクライブを`Sleep`より先に書いているので、門が開くのを待っている10秒の間に押された分も届きます。順番を逆にすると、その分は届きません。ただし、この例は門を閉めるだけなので、待っている間に押しても、10秒たてば門は開きます。`OnEnd`でサブスクライブを解除しているのは、`OnBegin`がもう一度走ったときに、前のサブスクライブが残って二重に反応しないようにするためです（[サブスクライブの寿命](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 参加者を扱う
-`OnBegin`は「誰か」を渡してくれません。参加者は`GetPlayspace().GetPlayers()`で取ります（`using { /Fortnite.com/Playspaces }`が要ります）。ここに入るのは、その時点で島にいる人だけです。途中参加の人にも同じ処理をしたい場合は、`GetPlayspace().PlayerAddedEvent()`も購読します（[参加とラウンド](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+`OnBegin`は「誰か」を渡してくれません。参加者は`GetPlayspace().GetPlayers()`で取ります（`using { /Fortnite.com/Playspaces }`が要ります）。ここに入るのは、その時点で島にいる人だけです。途中参加の人にも同じ処理をしたい場合は、`GetPlayspace().PlayerAddedEvent()`もサブスクライブします（[参加とラウンド](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 ### デバイス自身を動かす
 すぐに移すなら`TeleportTo[]`か`SetGlobalTransform`、時間をかけて動かすなら[MoveTo](MoveTo.md)です。`TeleportTo[]`は失敗する可能性がある関数なので、移せなかったときの処理を`else`に書けます。`SetGlobalTransform`は失敗を知らせません。

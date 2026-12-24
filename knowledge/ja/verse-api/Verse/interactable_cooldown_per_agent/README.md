@@ -1,7 +1,46 @@
 # interactable_cooldown_per_agent
 
-> 要約: agent ごとのクールダウン（Duration 秒）。
+> 要約: [basic_interactable_component](../basic_interactable_component/README.md)に付ける、1人ごとのクールダウンです。成功した本人だけが、しばらく使えなくなります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+「1人10秒に1回」の補給箱や、1人に使い続けられると困る物に合います。待っている間も、ほかの人は使えます。全員を止めるなら[interactable_cooldown](../interactable_cooldown/README.md)です。両方を付けることもできます。
+
+## 使い方
+`basic_interactable_component`の`CooldownPerAgent`に入れます。残り時間は1人ずつ読み書きできるので、「敵を倒したらすぐにまた使える」といった効果も作れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# CooldownPerAgent を設定した basic_interactable_component と同じ entity に付ける
+supply_cooldown_component<public> := class<final_super>(component):
+    # この人のクールダウンを終わらせる
+    Reset<public>(Agent:agent):void =
+        if (Cooldown := FindCooldown[]):
+            Cooldown.SetRemainingDurationForAgent(Agent, 0.0)
+
+    # 残り秒数。クールダウン中でなければ 0
+    GetWaitSeconds<public>(Agent:agent)<transacts>:float =
+        if (Cooldown := FindCooldown[]):
+            Cooldown.GetRemainingDurationForAgent(Agent)
+        else:
+            0.0
+
+    FindCooldown()<transacts><decides>:interactable_cooldown_per_agent =
+        Entity.GetComponent[basic_interactable_component].CooldownPerAgent?
+```
+
+`Reset`は、まだ使ったことのない人に呼んでも問題ありません。
+
+## 動きと注意点
+- 4秒に設定して`Start[]`が成功すると、残りは直後に約3.9秒、1秒後に約2.9秒でした（v44.00）。
+- `SetRemainingDurationForAgent`で2秒を入れると、その人の`CanInteract[]`は失敗します。0に戻すと、すぐに使えるようになります（v44.00）。
+- どの`component`にも入れていない物に`SetRemainingDurationForAgent`を呼んでも、残りは0のままでした（v44.00）。先に`CooldownPerAgent`へ入れておきます。
+- 本人が長押ししている途中でクールダウンを始めると、その長押しは取り消されます。
+- `Duration`をあとから変えても、もう待っている人の残り時間は変わりません。
+- 変数の`RemainingDuration`は非推奨です。`GetRemainingDurationForAgent`を使います。
 
 ## 宣言
 ```verse
@@ -30,36 +69,13 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | interaction が成功した後、その agent が次の interaction を始められるようになるまでの時間（秒）。0.0 より大きい場合にだけ使われる。この値を変えても、すでにクールダウン中の agent の残り時間には影響しない。同時に interaction できる人数が限られるとき、他の agent に interaction する時間を与える。 |
-| `RemainingDuration` | `var<private> RemainingDuration<native><public>:[agent]float = external {}` | 非推奨。特定の agent がこの component で interaction を始められるようになるまでの、クールダウンの残り秒数。代わりに GetRemainingDurationForAgent を使う。 |
-| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(agent) = external {}` | agent ごとのクールダウンが終わったときに通知する。クールダウンの対象だった agent を送る。 |
+| `Duration` | `float` | 成功した本人が、次に使えるまでの秒数。0より大きいときだけ働く |
+| `ExpiredEvent` | `listenable(agent)` | クールダウンが終わったときに届く。待っていた人を渡す |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetRemainingDurationForAgent](SetRemainingDurationForAgent.md) | その agent の個人クールダウンの残り秒を設定する。 |
-| [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | その agent の個人クールダウンの残り秒。 |
-
-## 実機での挙動
-- v44.00: `interactable_cooldown_per_agent{} の既定値` → `default=(duration=0.000000)`
-
-## 仕様
-- 宣言は `class<concrete>`（digest）。`interactable_cooldown_per_agent{}` で作れ、既定は `Duration` = 0.0（UEFN 実機の記録）。`basic_interactable_component` の `CooldownPerAgent` に持たせる。
-- 5 秒設定→0 を書けば即解除、インタラクトしていない agent にも設定できる（確認の記録、v43.00 実機: `0 → 5 を設定 → 1 秒後 4 → 0 を設定 → 0`）。
-- 4 秒の設定で `Start[]` が成功した直後は約 3.9 秒、1 秒後は約 2.9 秒（UEFN 実機の記録）。時間とともに減る。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 1 人あたり 3 秒のクールダウンを付ける
-MakeCooldown():interactable_cooldown_per_agent =
-    interactable_cooldown_per_agent{Duration := 3.0}
-
-# agent がクールダウンから戻ったら知らせる
-Watch(Cd:interactable_cooldown_per_agent)<suspends>:agent =
-    Cd.ExpiredEvent.Await()
-```
+| `GetRemainingDurationForAgent` | その人の残り秒数を返す。クールダウン中でなければ0 |
+| `SetRemainingDurationForAgent` | その人の残り秒数を設定する。`0.0`で解除 |

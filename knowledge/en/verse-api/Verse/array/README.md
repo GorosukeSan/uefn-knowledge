@@ -37,6 +37,7 @@ waiting_line_device := class(creative_device):
         JoinButton.InteractedWithEvent.Subscribe(OnJoin)
         LeaveButton.InteractedWithEvent.Subscribe(OnLeave)
         NextButton.InteractedWithEvent.Subscribe(OnNext)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     # Adds a player at the end unless already in line
     OnJoin(Agent:agent):void =
@@ -46,6 +47,11 @@ waiting_line_device := class(creative_device):
     OnLeave(Agent:agent):void =
         if (Rest := Waiting.RemoveFirstElement[Agent]):
             set Waiting = Rest
+
+    # Also removes players who quit the game while in line
+    OnPlayerRemoved(Player:player):void =
+        if (not GetPlayspace().GetPlayers().Find[Player]):
+            OnLeave(Player)
 
     OnNext(Staff:agent):void =
         if (First := Waiting[0], Rest := Waiting.RemoveElement[0]):

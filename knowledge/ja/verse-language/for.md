@@ -6,7 +6,7 @@
 ## 書き方
 ```verse
 for (X : Values):                  # 要素
-for (I -> X : Values):             # 添字と要素
+for (I -> X : Values):             # インデックスと要素
 for (K -> V : Table):              # map のキーと値
 for (I := 0..3):                   # 範囲（両端を含む）
 for (X : Values, X > 1, Y := Table[X]):   # 絞り込みと束縛
@@ -28,7 +28,7 @@ for_demo_device := class(creative_device):
         for (X : Values, X > 0):
             X * 2
 
-    # 添字で引けたものだけ集める
+    # インデックスで引けたものだけ集める
     Pick(Values:[]int, Indices:[]int)<transacts>:[]int =
         for (I : Indices, X := Values[I]):
             X
@@ -40,7 +40,7 @@ for_demo_device := class(creative_device):
             Print("{I}: {X}")
 ```
 
-DoublePositiveは正の要素だけを2倍にし、Pickは添字で引けたものだけを集めます。存在しない添字は飛ばされるので、範囲外かどうかを先に調べる必要がありません。
+DoublePositiveは正の要素だけを2倍にし、Pickはインデックスで引けたものだけを集めます。存在しないインデックスは飛ばされるので、範囲外かどうかを先に調べる必要がありません。
 
 括弧の中の条件や、失敗する可能性がある式で失敗した要素は飛ばされます。そのため、本体で要素を飛ばそうとせず、条件は括弧の中に書きましょう。
 
@@ -60,7 +60,7 @@ mapを回しても、結果はmapにはなりません。`[string]int`として�
 
 ## 括弧の中でできること
 
-括弧の中は失敗コンテキストです。失敗した要素で行った`set`は巻き戻ります。`set`を書くには、関数に`<transacts>`が必要です。
+括弧の中は失敗コンテキストです。失敗した要素で行った`set`はロールバックされます。`set`を書くには、関数に`<transacts>`が必要です。
 
 束縛した名前は、後ろの条件と本体で使えます。`for`の後で使おうとするとV3506です。`<suspends>`の関数は呼べません（V3512）。
 

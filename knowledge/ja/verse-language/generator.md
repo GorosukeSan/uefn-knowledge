@@ -1,6 +1,6 @@
 # generator
 
-> 要約: エンジンの検索で返ってきた結果の数を数えたい、添字で取りたい、というときの`generator`の扱い方を紹介します。
+> 要約: エンジンの検索で返ってきた結果の数を数えたい、インデックスで取りたい、というときの`generator`の扱い方を紹介します。
 > 対象: UEFN v44.10
 
 ## 書き方
@@ -20,7 +20,7 @@ using { /Verse.org/SceneGraph }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 child_counter_component := class<final_super>(component):
-    # 配列に集めれば Length と添字が使える
+    # 配列に集めれば Length とインデックスが使える
     ToEntityArray(Source:generator(entity))<transacts>:[]entity =
         for (Item : Source):
             Item
@@ -33,11 +33,11 @@ child_counter_component := class<final_super>(component):
 
 FindDescendantEntitiesの結果を、`for`で配列に集めてから数えています。`for (X : Source)`で取り出すと結果は配列になるので、これだけで変換できます。
 
-数える、添字で取る、何度も使う、のどれかをしたい場合は、先にこうしておきましょう。
+数える、インデックスで取る、何度も使う、のどれかをしたい場合は、先にこうしておきましょう。
 
 ## そのままではできないこと
 
-`.Length`はV3506、添字の`G[0]`はV3509です。配列を`generator`の引数に渡して代用することもできません（V3509）。
+`.Length`はV3506、インデックスの`G[0]`はV3509です。配列を`generator`の引数に渡して代用することもできません（V3509）。
 
 自分でgeneratorを作る式もなく、`generator(int){}`はV3506になります。
 

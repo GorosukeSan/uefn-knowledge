@@ -31,7 +31,7 @@ Verse の言語そのもの（型・構文・指定子・演算子）を 1 ペ�
 - [not](not.md) — not
 - [and](and.md) — and
 - [or](or.md) — or
-- [effects](effects.md) — 効果指定子
+- [effects](effects.md) — エフェクト指定子
 - [var](var.md) — var
 - [set](set.md) — set
 - [let](let.md) — let（アーキタイプの中の中間値）
@@ -64,7 +64,7 @@ Verse の言語そのもの（型・構文・指定子・演算子）を 1 ペ�
 - [rush](rush.md) — rush
 - [branch](branch.md) — branch
 
-## 効果指定子
+## エフェクト指定子
 - [suspends](suspends.md) — suspends
 - [decides](decides.md) — decides
 - [transacts](transacts.md) — transacts

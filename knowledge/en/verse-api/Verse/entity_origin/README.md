@@ -1,7 +1,23 @@
 # entity_origin
 
-> Summary: class to provide alternative origin to the 'transform_component' as an entity
+> Summary: A wrapper for using an entity as a reference point. Since v44.00 you can pass the entity directly and do without it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Up to v43.12, [SetOrigin](../entity/SetOrigin.md) did not accept an entity as it was, so it had to be wrapped in this type. To update old code, just remove the wrapper.
+
+## How to use it
+```verse
+# Up to v43.12
+Follower.SetOrigin(entity_origin{Entity := Target})
+
+# From v44.00
+Follower.SetOrigin(Target)
+```
+
+## Behavior and notes
+- The wrapped form still works in v44.00, so there is no hurry to change it.
+- If the target moves after you wrap it, `GetTransform()` changes too. It does not remember the position at the time of wrapping (v44.00).
 
 ## Declaration
 ```verse
@@ -14,20 +30,14 @@ entity_origin<native><public> := class<final>(origin):
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Entity` `@editable` | `Entity<native><public>:entity` |  |
+| `Entity` `@editable` | `entity` | The entity to use as the reference. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetTransform](GetTransform.md) |  |
+| `GetTransform` | Returns the entity's world position, rotation and scale. |
 
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-Follow(A:entity, B:entity)<transacts>:void =
-    A.SetOrigin(entity_origin{Entity := B})
-```
+## Related
+- [origin](../origin/README.md)

@@ -1,7 +1,44 @@
 # pinball_flipper_device
 
-> 要約: 触れたプレイヤーを動かし、ダメージやスコアを与えるデバイス。既定ではどのプレイヤーが正面から触れても作動する。
+> 要約: 触れた人を打ち出す、回転する板です。ダメージや得点も付けられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+デフォルトでは、正面に触れた人が作動させます。板が反時計回りに回り、触れた人を少し上向きに弾き飛ばします。その場で弾くだけの丸い障害物なら[pinball_bumper_device](../pinball_bumper_device/README.md)を使います。
+
+## 使い方
+次の例は、離れた場所のボタンでフリッパーを動かし、上に乗った仲間を打ち出します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+remote_flipper_device := class(creative_device):
+
+    @editable
+    LaunchButton:button_device = button_device{}
+
+    @editable
+    Flipper:pinball_flipper_device = pinball_flipper_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array{LaunchButton.InteractedWithEvent.Subscribe(OnPressed)}
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnPressed(Agent:agent):void =
+        Flipper.Activate(Agent)
+```
+
+デフォルトでは、人が触れたときやダメージを受けたときも板が動きます。ボタンだけで動かすこの例では、「接近で起動」（*Trigger on Proximity*）と「ダメージで起動」（*Trigger on Damage*）を「いいえ」にします。そうしないと、上に乗った仲間が自分で作動させてしまいます。
+
+`Activate(Agent)`には、作動させた人を渡します。`ActivatedEvent`が渡すのも作動させた人なので、このボタンの使い方では、打ち出された人ではなくボタンを押した人が届くことになります。飛ばされた側を知りたいなら、板の上に[volume_device](../volume_device/README.md)を重ねて調べます。
 
 ## 宣言
 ```verse
@@ -22,13 +59,13 @@ pinball_flipper_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | このdeviceが`agent`によって起動されたときに通知する。このdeviceを起動した`agent`を送る。 |
+| `ActivatedEvent` | `listenable(agent)` | 作動させた人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
 | `Enable` | このデバイスを有効にする。 |
 | `Disable` | このデバイスを無効にする。 |
-| `Activate` | `Agent`にこのデバイスを起動させる。 |
+| `Activate` | 渡した人が作動させたことにして動かす。 |

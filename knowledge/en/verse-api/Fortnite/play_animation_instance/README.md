@@ -1,7 +1,35 @@
 # play_animation_instance
 
-> Summary: An animation instance created from play_animation_controller.Play that can be queried and manipulated.
+> Summary: One running animation. Use it to stop the animation, wait for the end or check how far along it is.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Animation/PlayAnimation`
+
+## How to use it
+`Play` on [play_animation_controller](../play_animation_controller/README.md) returns it. This keeps a working animation going until a job is done, then stops it.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Animation/PlayAnimation }
+using { /Verse.org/Assets }
+using { /Verse.org/Concurrency }
+using { /Verse.org/Simulation }
+
+WorkUntil(Controller:play_animation_controller, WorkLoop:animation_sequence, DoneEvent:awaitable(tuple()))<suspends>:void =
+    Instance := Controller.Play(WorkLoop, ?PlayCount := 1000.0)
+    defer:
+        Instance.Stop()
+    race:
+        DoneEvent.Await()
+        # Also ends if another animation takes over
+        Instance.Await()
+```
+
+To stop the animation, call `Stop()` on the value `Play` returned. `play_animation_controller` itself has no function for stopping, so keep that value if you plan to stop early.
+
+## Behavior and notes
+- `IsPlaying[]` also succeeds while blending (`BlendingIn` and `BlendingOut`).
+- There is no pause (v44.10). To hold a pose, play with a very small `?PlayRate`.
+- To line up the next move, `BlendingOutEvent` comes earlier than `CompletedEvent`. It fires as the character starts to return to its normal pose.
+- `BlendedInEvent` fires once blending in has finished and the animation fully drives the pose.
 
 ## Declaration
 ```verse
@@ -33,20 +61,22 @@ play_animation_instance<native><public> := class<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `CompletedEvent` | `CompletedEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is completed. |
-| `InterruptedEvent` | `InterruptedEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is interrupted. |
-| `BlendedInEvent` | `BlendedInEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation has finished to blend out. |
-| `BlendingOutEvent` | `BlendingOutEvent<native><public>:listenable(tuple()) = external {}` | Event triggered when the animation is beginning to blend out. |
+| `CompletedEvent` | `listenable(tuple())` | Played to the end |
+| `InterruptedEvent` | `listenable(tuple())` | Was interrupted |
+| `BlendedInEvent` | `listenable(tuple())` | Finished blending in |
+| `BlendingOutEvent` | `listenable(tuple())` | Started blending out |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetState](GetState.md) | Returns the state of the animation playback. |
-| [Stop](Stop.md) | Stops the animation. |
-| [Await](Await.md) | Helper function that waits for the animation to complete or be interrupted. |
-| [IsPlaying](IsPlaying.md) | Helper function that succeeds if the state is Playing, BlendingIn, or BlendingOut. |
+| `Stop` | Stops the animation |
+| `Await` | Waits until it ends or is interrupted and returns how it ended |
+| `IsPlaying` | Succeeds while it is playing |
+| `GetState` | Returns the current state |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [play_animation_controller](../play_animation_controller/README.md)
+- [play_animation_state](../play_animation_state/README.md)
+- [play_animation_result](../play_animation_result/README.md)

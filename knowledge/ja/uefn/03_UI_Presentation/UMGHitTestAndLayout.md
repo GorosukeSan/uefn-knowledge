@@ -11,7 +11,7 @@
 
 背景や枠の画像（Visible）をパネルの後の子として足すと、ZOrderが同じ0なら、枠はボタンの上に描かれます。Visibleなので、クリックも奪います。パネルのスロットの`zOrder`を上げれば直ります（枠をHitTestInvisibleにする方法もあります）。
 
-`Draw As Box`の枠用Imageは、Visibilityの既定がVisibleです。RootCanvasの最後の子として全面に置くと、パネルごとボタンを覆います。
+`Draw As Box`の枠用Imageは、VisibilityのデフォルトがVisibleです。RootCanvasの最後の子として全面に置くと、パネルごとボタンを覆います。
 
 順番を直すときに、`MoveWidget`（並べ替え）は使わないでください。スロットが作り直されて、位置と大きさが消えることがあります。`SizeBox`の幅指定や`Spacer`は、クラス制限やMCPの許可リストで拒否されることがあるので、幅は透明なImageで作ります。
 

@@ -1,7 +1,34 @@
 # Verse.Mod
 
-> Summary: Returns the remainder of `X/Y` as defined by Euclidean division, i.e.: * `Mod[X,Y] = X - Quotient(X/Y)*Y` * `0 <= Mod[X,Y] < Abs(Y)` Fails if `Y=0`.
+> Summary: Returns the remainder of dividing two `int`s. The result is never negative, even for negative input.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+It is handy for an index that wraps around, such as menu items or patrol points.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+menu_cursor := class:
+    Items:[]string
+    var Index:int = 0
+
+    # Step is 1 for next, -1 for previous
+    Move(Step:int):void =
+        if (NewIndex := Mod[Index + Step, Items.Length]):
+            set Index = NewIndex
+
+    GetCurrent()<transacts><decides>:string =
+        Items[Index]
+```
+
+Going back from the first item gives `-1`, but `Mod[-1, 5]` is `4`, so you can use it directly as an array index.
+
+## Behavior and notes
+- It fails when the divisor is 0. In the example, nothing happens when `Items` is empty.
+- In C++ and C#, `%` gives a negative remainder for a negative number. Watch for this when porting code.
+- There is no `float` version (v44.10). To keep an angle within one turn, compute it yourself, for example with `X - Y * Floor[X / Y]`.
 
 ## Declaration
 ```verse
@@ -13,23 +40,5 @@
 Mod<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<computes>`: pure computation
-
-## Behavior in the editor
-- v44.00: `Mod[7,3], [-7,3], [7,-3], [1,0]` → `1 2 1 div0=fail`
-
-## Specification
-- The sign rule is "the remainder is 0 or more" regardless of the sign of Y. It differs from `%` in C / C++ / C# (follows the sign of X) and from `%` in Python (follows the sign of Y).
-- `<computes>` (pure). There is no float version of Mod as of v43.12.
-
-## Notes
-- When wrapping an array index (`Mod[I - 1, N]`), the result is never negative, so it can be used directly as an index.
-- When used with a positive Y, it is the same as the mathematical mod. With a negative Y, the result differs from a language whose mod "follows the sign of Y" (`Mod[7, -3]` is 1; in Python it is -2).
-
-## Example
-```verse
-WrapIndex(I:int, N:int)<computes><decides>:int = Mod[I, N]
-# WrapIndex[-1, 5] = 4
-```
+## Related
+- [Floor](Floor.md)

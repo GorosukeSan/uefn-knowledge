@@ -9,7 +9,7 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 
 以前はAnimNextという名前でしたが、Unreal Animation Framework（UAF）に改名されました。クラス名は`UUAF*`に変わっています。ただ、ファイル名やCVar（`a.AnimNext.*`）には旧名が残っています。
 
-関連するプラグインはすべてExperimentalで、既定は無効です。ただしEntityFrameworkを有効にすると、依存としてUAF系も一緒に有効になります。
+関連するプラグインはすべてExperimentalで、デフォルトは無効です。ただしEntityFrameworkを有効にすると、依存としてUAF系も一緒に有効になります。
 
 ランタイムは2つあります。旧来のTrait（トレイトスタック）は非推奨に向かっていて、新しいノードはAnimNode / AnimOp側に作ります。モーションマッチングのように、両方にノードがある機能もあります。
 
@@ -62,15 +62,15 @@ Verseから使えるのは、`skeletal_animation`と`PlaySkeletalAnimation`、`e
 
 ゲーム側との受け渡しは変数で行います。出力変数は「最後に終わった評価」の値になるので、その点に気を付けてください。
 
-所有者が`ACharacter`でMeshに出力する場合は、`bSetupCharacterMovementDependency`（既定true）により、CharacterMovementの後に評価します。
+所有者が`ACharacter`でMeshに出力する場合は、`bSetupCharacterMovementDependency`（デフォルトtrue）により、CharacterMovementの後に評価します。
 
 ## 落とし穴
 
 `bEnableAnimation`がtrueのままだと、UAFは何も書かず、毎フレーム警告が出ます。実行中に切り替えると参照ポーズの不一致の警告が出るので、最初からfalseにしておきましょう。
 
-`InitMethod`の既定`InitializeAndPauseInEditor`は、エディタでは1回評価して止まります。PIEでは動くので、壊れているわけではありません。
+`InitMethod`のデフォルト`InitializeAndPauseInEditor`は、エディタでは1回評価して止まります。PIEでは動くので、壊れているわけではありません。
 
-SequencePlayerの`LoopMode`は、既定の`Auto`だとアニメ側の`bLoop`に従います。繰り返したい場合は`ForceLoop`にしてあげます。
+SequencePlayerの`LoopMode`は、デフォルトの`Auto`だとアニメ側の`bLoop`に従います。繰り返したい場合は`ForceLoop`にしてあげます。
 
 ワーカースレッドで動くので、ゲームスレッドのオブジェクトは直接読まず、変数にコピーして渡します。名前で指定する`SetVariable`は非推奨なので、変数参照を取る版を使いましょう。
 

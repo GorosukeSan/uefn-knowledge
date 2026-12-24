@@ -26,7 +26,7 @@ limits := class<final>:       # cannot be derived
 - A `<final>` field without a default, or a `<final>` function without a body, is V3673.
 - A field initializer may refer to a previously declared `<final>` field (V3502 if it is not final).
 - A `<persistable>` class must be `<final>` (V3663 in the UEFN build; the type checker outside UEFN lets it through).
-- Non-final can become final after publishing, but not the reverse.
+- After publishing, `<final>` can be removed but not added.
 
 ## Samples
 (type-checked, v44.10)

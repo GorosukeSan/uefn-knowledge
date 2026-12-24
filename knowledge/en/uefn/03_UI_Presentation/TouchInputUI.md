@@ -26,7 +26,7 @@
 
 #### Reading once, and reading periodically
 - Read once: decide at the moment the screen is shown and keep it while that screen is up (`ShowOnce`). It does not follow a switch of input method.
-- Read periodically: read in a `Sleep` loop and update the UI only when it changes (`WatchInput`). End when `Player.IsActive[]` fails (the player left). The caller is a `spawn` in `OnBegin`.
+- Read periodically: read in a `Sleep` loop and update the UI only when it changes (`WatchInput`). End when the player has left and is no longer in `GetPlayers()`. The caller is a `spawn` in `OnBegin`.
 
 (type-checked, v44.00)
 ```verse
@@ -54,7 +54,7 @@ touch_ui_device<public> := class(creative_device):
         var WasTouch:logic = logic{IsTouch[Player]}
         loop:
             Sleep(0.25)
-            if (not Player.IsActive[]):
+            if (not GetPlayspace().GetPlayers().Find[Player]):
                 return
             NowTouch := logic{IsTouch[Player]}
             if (NowTouch <> WasTouch):

@@ -95,7 +95,7 @@ loot_entry := class<concrete>:
 ```
 重みが70・25・5で`Remaining`が80なら、70を引いて10、25を引いて0以下になり、2番目が当たりです。`for`の条件は要素ごとに調べ直されるので、本体で引いた後の`Remaining`が次の回の条件に効きます。当たりが決まった後の候補では本体が1行も動かないので、`Picked`は上書きされません。
 
-一方、`Remaining <= 0`は本体の`if`でなければいけません。引く前ではなく、引いた後の値を見る判定だからです。引き算ごと条件に移すと、今度は外れた回の引き算が巻き戻り、いつまでも減らなくなります。
+一方、`Remaining <= 0`は本体の`if`でなければいけません。引く前ではなく、引いた後の値を見る判定だからです。引き算ごと条件に移すと、今度は外れた回の引き算がロールバックされ、いつまでも減らなくなります。
 
 条件で外しても、残りの要素は調べられます。`for`だけを抜ける`break`は無いので、候補がとても多いときは、`return`で抜ける関数の形にします（[for](../../verse-language/for.md)）。
 
@@ -110,7 +110,7 @@ loot_entry := class<concrete>:
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 ```
-乱数を引くまでは巻き戻せる処理で、`GrantItem`は巻き戻せない呼び出しです。条件には選ぶ処理だけを置きます。購読した`cancelable`は`defer`で解除し、`Sleep(Inf)`で`OnBegin`を終わらせないようにしています（[defer](../../verse-language/defer.md)）。
+乱数を引くまではロールバックできる処理で、`GrantItem`はロールバックできない呼び出しです。条件には選ぶ処理だけを置きます。サブスクライブした`cancelable`は`defer`で解除し、`Sleep(Inf)`で`OnBegin`を終わらせないようにしています（[defer](../../verse-language/defer.md)）。
 
 ## 置き方
 1. `weighted_loot_device`をレベルに置きます。

@@ -98,21 +98,21 @@ vote_select_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. ボタンごとに`vote_listener`を作って購読し、番号を覚えさせます。
+1. ボタンごとに`vote_listener`を作ってサブスクライブし、番号を覚えさせます。
 2. 締め切りまでの間、押した人の票を`Votes`に書きます。
-3. 締め切って購読とボタンを止め、票を数えます。
+3. 締め切ってサブスクライブとボタンを止め、票を数えます。
 4. 一番多い番号（同じ票数ならくじ）の`ResultTriggers`を鳴らします。
 
 票は「人ごとに1つ」で持ち、番号ごとの合計は持ちません。合計は締め切りのときに数えれば足りるためです。
 
 ## 解説
-### ボタンの番号は、購読する物に持たせる
+### ボタンの番号は、サブスクライブする物に持たせる
 ```verse
 vote_listener := class:
     Owner:vote_select_device
     ChoiceIndex:int
 ```
-`InteractedWithEvent`が渡すのは押した`agent`だけで、どのボタンかは分かりません。番号を持つobjectをボタンの数だけ作り、そのメソッドを購読すると、ボタンが何個あっても受ける関数は1つで済みます。`for (Index -> Button : VoteButtons)`の添字が、そのまま番号です。
+`InteractedWithEvent`が渡すのは押した`agent`だけで、どのボタンかは分かりません。番号を持つobjectをボタンの数だけ作り、そのメソッドをサブスクライブすると、ボタンが何個あっても受ける関数は1つで済みます。`for (Index -> Button : VoteButtons)`のインデックスが、そのまま番号です。
 
 ### 1人1票は、mapの上書きで作る
 ```verse
@@ -133,7 +133,7 @@ vote_listener := class:
             Subscription.Cancel()
         set Subscriptions = array{}
 ```
-`Close`は、締め切りと`OnEnd`の両方から呼びます。解除したら配列を空にするので、2回目は解除する物がありません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`Close`は、締め切りと`OnEnd`の両方から呼びます。解除したら配列を空にするので、2回目は解除する物がありません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 同票は、候補を集めてから引く
 ```verse
@@ -189,7 +189,7 @@ vote_listener := class:
 ## 気をつけること
 `ResultTriggers`の数がボタンより少ないと、その番号が勝ったときは何も起こりません。数と順番をそろえてください。
 
-`OnBegin`の先頭で`Votes`を空にし、ボタンを`Enable`しているのは、前回の票と、締め切りで無効にしたボタンを残さないためです。1回のゲームの中で何度も投票する場合も、同じように戻してから購読し直します。仕掛けを使い回すときの考え方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を参照してください。
+`OnBegin`の先頭で`Votes`を空にし、ボタンを`Enable`しているのは、前回の票と、締め切りで無効にしたボタンを残さないためです。1回のゲームの中で何度も投票する場合も、同じように戻してからサブスクライブし直します。仕掛けを使い回すときの考え方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を参照してください。
 
 ## 関連
 - [人数がそろったら開始](CountdownStart.md)

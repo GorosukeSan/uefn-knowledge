@@ -1,7 +1,34 @@
 # interactable_duration
 
-> 要約: 長押しの秒数（InteractDuration）と同時にインタラクトできる人数の上限（MaxSimultaneousInteractors）。
+> 要約: [basic_interactable_component](../basic_interactable_component/README.md)を長押しにする設定です。長押しの秒数と、同時に操作できる人数を決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+宝箱を開ける、仲間を救助するなど、操作している間は無防備になる、という駆け引きを作りたい物に使います。秒数が`0.0`以下なら、押した瞬間に成功します。
+
+## 使い方
+`basic_interactable_component`の`InteractableDuration`に入れます。中の値はあとから変えられるので、強化で速く開くようにする、といったことができます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# InteractableDuration を設定した basic_interactable_component と同じ entity に付ける
+quick_hands_component<public> := class<final_super>(component):
+    # 長押しの秒数を半分にする
+    Halve<public>():void =
+        if (Hold := Entity.GetComponent[basic_interactable_component].InteractableDuration?):
+            set Hold.InteractDuration = Hold.InteractDuration * 0.5
+```
+
+長押し中の1人だけを短くしたいなら、`SetRemainingInteractDurationForAgent`で、その人の残り秒数を設定します。
+
+## 動きと注意点
+- 長押し中に`InteractDuration`を変えると、残りは「新しい秒数 − すでに押した秒数」になります。0以下になれば、その場で成功します。
+- `MaxSimultaneousInteractors`を現在の人数より少なくしても、長押し中の人は取り消されません。新しく始められなくなるだけです。`false`なら人数の制限はありません。
+- `GetRemainingInteractDurationForAgent[]`は、長押し中でない人では失敗します。
+- コードから呼ぶ`Start[]`は、長押しを待たずに成功まで進みます（v44.00）。3秒に設定しても0.5秒後には終わっていて、残り秒数は読めませんでした。長押しの動作は、実際にボタンを押して確かめてください。
 
 ## 宣言
 ```verse
@@ -25,35 +52,13 @@ interactable_duration<native><public> := class<concrete>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `InteractDuration` | `var InteractDuration<public>:float = external {}` | interaction を成功させるために、agent がオブジェクトに interaction し続ける必要がある秒数。0.0 以下なら即座に成功する。interaction 中に設定した場合、その値は次の interaction に使われ、残り時間は新しい値から現在の経過時間を引いた値に更新される。引いた結果が 0 以下なら、すぐに完了する。 |
-| `MaxSimultaneousInteractors` | `var MaxSimultaneousInteractors<public>:?int = external {}` | 同時に interaction できる最大人数。false は無制限。この値は、何人の agent が interaction を進行させられるかを表す。現在の進行中の数より小さい値に変えても、進行中の interaction はキャンセルされないが、新しい interaction は始まらない。 |
+| `InteractDuration` | `float` | 長押しの秒数。`0.0`以下ならすぐに成功 |
+| `MaxSimultaneousInteractors` | `?int` | 同時に操作できる人数。`false`なら無制限 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetRemainingInteractDurationForAgent](GetRemainingInteractDurationForAgent.md) | 長押しインタラクトの残り秒。インタラクト中でなければ失敗。v43.12 の実機では、Verse の `Start[]` が長押しを待たずに成功まで進むため、Start の直後も失敗した。 |
-| [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | 長押しインタラクトの残り秒を設定する。v43.12 の実機では、Verse の `Start[]` がその場で成功まで進むため、長押し中に設定する検証はできていない。 |
-
-## 実機での挙動
-- v44.00: `interactable_duration{} の既定値` → `default=(duration=0.000000,maxSimul=none)`
-
-## 仕様
-- `interactable_duration{}` で作れる（`<concrete>` で全フィールドに既定がある）。既定は `InteractDuration` = 0.0、`MaxSimultaneousInteractors` = 未設定（UEFN 実機の記録）。
-- Verse の `Start[]` は長押しを待たずに成功まで進む（UEFN 実機の記録: 2 秒の設定でも `Start[]` の 0.1 秒後に成功済み）。この設定が効くのは、プレイヤーが実際にインタラクトする場面。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 2 秒の長押しで、同時に 1 人まで
-MakeHold():interactable_duration =
-    interactable_duration{InteractDuration := 2.0, MaxSimultaneousInteractors := option{1}}
-
-# 設定を後から変える
-ShortenHold(D:interactable_duration)<transacts>:void =
-    set D.InteractDuration = 0.5
-    set D.MaxSimultaneousInteractors = false
-```
+| `GetRemainingInteractDurationForAgent` | 長押し中の人の残り秒数を返す。長押し中でなければ失敗する |
+| `SetRemainingInteractDurationForAgent` | 長押し中の人の残り秒数を設定する |

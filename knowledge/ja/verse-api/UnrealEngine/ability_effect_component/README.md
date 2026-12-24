@@ -1,7 +1,48 @@
 # ability_effect_component
-
-> 要約: アビリティのプレハブエンティティに必ず付くコンポーネント。アビリティのライフサイクルを扱い、`Context` と `Ability` を持つ。
+> 要約: 効果のentityに付いて、始まり・終わり・取り消しを受け持つcomponentです。派生クラスに、効果の中身を書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Abilities`
+
+## 使い方
+5秒間続き、本人が取り消したときだけ途中で止まる効果です。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Abilities }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 本人がやめたときの理由
+player_stop := class(cancel_reason){}
+
+glow_effect_component := class<final_super>(ability_effect_component):
+    @editable
+    Lifetime:float = 5.0
+
+    OnSimulate<override>()<suspends>:void =
+        Sleep(Lifetime)
+        EndUse(false)
+
+    CanCancel<override>(Reason:cancel_reason)<transacts><decides>:void =
+        player_stop[Reason]
+
+    OnBeginUse<override>()<transacts>:void =
+        Print("光り始めた")
+
+    OnEndUse<override>(Reason:?cancel_reason)<transacts>:void =
+        # どの終わり方でも、ここで元に戻す
+        Print("元に戻した")
+```
+
+時間切れなど、自分で終わらせるときは`EndUse(false)`を呼びます。外から止めたいときは`Cancel[理由]`で、こちらは`CanCancel`が断ると失敗します。
+
+## 動きと注意点
+### 始まりと終わりの順番
+発動すると`OnBeginUse`、取り消すと`CanCancel` → `OnEndUse(理由)`の順に呼ばれます。`EndUse(false)`で終えると、`OnEndUse`の理由は`false`です。効果のentityが`RemoveFromParent`で外されたときも、理由付きで`OnEndUse`が呼ばれました（v44.00）。
+
+どの終わり方でも`OnEndUse`を通るので、速さを戻す、エフェクトを消すといった後片付けは、すべてここに書きます。
+
+### 呼ばれないとき
+効果のentityに付けたのに何も起きないなら、デフォルトのcomponentが残っています。外してから付ける手順は[ability_effect](../ability_effect/README.md)にあります。
 
 ## 宣言
 ```verse
@@ -26,21 +67,19 @@ ability_effect_component<native><public> := class<final_super>(component):
 - `@available {MinUploadedAtFNVersion := 4130}`（v41.30 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Context` | `var<protected> Context<native><public>:?ability_context = external {}` |  |
-| `Ability` | `var<protected> Ability<native><public>:?ability(ability_context, ability_effect) = external {}` |  |
+| `Context` | `?ability_context` | 発動のときに渡されたデータ。発動していなければ`false`。 |
+| `Ability` | `?ability(ability_context, ability_effect)` | この効果を作った能力。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnBeginUse](OnBeginUse.md) |  |
-| [OnEndUse](OnEndUse.md) |  |
-| [EndUse](EndUse.md) |  |
-| [Cancel](Cancel.md) |  |
-| [CanCancel](CanCancel.md) |  |
+| `OnBeginUse` | 効果が始まったときに呼ばれる。派生クラスでオーバーライドする。 |
+| `OnEndUse` | 効果が終わったときに、理由と一緒に呼ばれる。派生クラスでオーバーライドする。 |
+| `EndUse` | 効果を終える。派生クラスの中から呼ぶ。 |
+| `Cancel` | 理由を付けて外から止める。断られたら失敗する。 |
+| `CanCancel` | 取り消してよければ成功する。オーバーライドして条件を決める。 |
 
-## 実機での挙動
-- v44.00: 自作の `ability_effect_component` を効果の entity（`ability_effect`）で動かすには、既定の `AbilityComponent` を `RemoveFromEntity()` してから自作のものを `AddComponents` する。こうすると `Use` で `OnBeginUse`、`Cancel[ability_ended{}]` で `CanCancel` → `OnEndUse(ability_ended)` の順に呼ばれる。
-- v44.00: 既定の component を外さずに `AddComponents` しても付かない（`GetComponent[自作の型]` が失敗、component の数は 1 のまま）。`ability_effect{AbilityComponent := 自作}` と書くとフィールドは自作のものになるが、entity には付かず（`GetComponent` は失敗）、`OnBeginUse` も呼ばれない。
-- v44.00: 外して付け直した後も、フィールド `AbilityComponent` は外した既定の component を指したまま。自作のものは `GetComponent[自作の型]` で取る。
+## 関連
+- [能力の組み立て](../../../uefn/02_SceneGraphDesign/AbilityEffects.md)

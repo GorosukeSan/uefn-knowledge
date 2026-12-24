@@ -1,7 +1,12 @@
 # legendary_rarity
 
-> Summary: legendary_rarity
+> Summary: The highest rarity: legendary, gold.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Set `legendary_rarity{}` in a [rarity_component](../rarity_component/README.md). It is the top of the five ranks starting at `common_rarity`, so among those `legendary_rarity[Rank]` succeeds only for legendary.
+
+Mythic and exotic are not part of this set; choose them from [FortniteRarities](../../Fortnite/FortniteRarities/README.md). Its color is (0.584, 0.396, 0.060) in linear values (v44.00).
 
 ## Declaration
 ```verse
@@ -13,23 +18,6 @@ legendary_rarity<public> := class<allocates>(epic_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Color of legendary_rarity, cast to epic_rarity, and comparing two created instances with =` → `color=(R=0.583742,G=0.395766,B=0.059477) isEpic=true unique=different`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Create an entity with legendary_rarity
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := legendary_rarity{}}
-
-# Whether it is legendary_rarity or higher
-IsAtLeast(R:rarity)<decides><reads>:legendary_rarity =
-    legendary_rarity[R]
-```
+| `Color` | `color` | The color of this rank. |

@@ -1,7 +1,27 @@
 # fort_set_rotation_camera_modifier
 
-> 要約: カメラが受け取った状態を上書きして、カメラの回転を設定するカメラモディファイア。`camera_modifier` を継承する。
+> 要約: カメラの向きを、決めた向きに置き換えるモディファイアです。位置は変えません。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+見下ろしや横スクロールのように、対象に付いていきながら写す向きは変えたくないときに使います。向きを少し足すだけなら[fort_offset_camera_modifier](../fort_offset_camera_modifier/README.md)の`RotationOffset`です。
+
+## 使い方
+真下を写す見下ろしカメラなら、「付いていく → 向きを決める → 引く」の順に積みます。
+
+```verse
+# Followはfort_attach_to_entity_camera_modifier
+# 2つ目の値が上下の角度で、負の値が下向き
+DownRotation := MakeRotationFromYawPitchRollDegrees(0.0, -90.0, 0.0)
+LookDown := fort_set_rotation_camera_modifier{Rotation := DownRotation}
+Camera.CameraModifiers.AddModifier(Follow)
+Camera.CameraModifiers.AddModifier(LookDown)
+# 下を向いたあとなので、カメラから見た後ろ＝上空へ引く
+PullUp := fort_offset_camera_modifier{TranslationOffset := vector3{Forward := -1200.0}}
+Camera.CameraModifiers.AddModifier(PullUp)
+```
+
+向きを決めるモディファイアを最後に積むと、`CameraSpace`でのずらしは元の向きで計算されたあとになるので、思った場所へ引けません。
 
 ## 宣言
 ```verse
@@ -16,15 +36,9 @@ fort_set_rotation_camera_modifier<native><public> := class<concrete>(camera_modi
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Rotation` `@editable` | `var Rotation<native><public>:(/Verse.org/SpatialMath:)rotation = external {}` | カメラに設定するグローバル空間の回転。 |
+| `Rotation` `@editable` | `rotation` | 写す向き（ワールドの向き）。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `fort_set_rotation_camera_modifier{} の既定の Rotation と Evaluate（入力 yaw 30）` → `defaultRotation=(yaw=0.000000,pitch=0.000000,roll=0.000000) evaluatedRot=(yaw=30.000000,pitch=0.000000,roll=0.000000) loc=(1.000000,2.000000,3.000000)`
-- v44.00: `Rotation yaw90 pitch-20 で Evaluate → set で yaw-45 にしてもう一度` → `set90/-20=(yaw=30.000000,pitch=0.000000,roll=0.000000) loc=(1.000000,2.000000,3.000000) afterSetMinus45=(yaw=30.000000,pitch=0.000000,roll=0.000000)`
-- v44.00: `yaw 90 のカメラに set_rotation（yaw 0）と offset（Forward 100、CameraSpace）を、順番を変えて積む` → `offsetThenSetRot=(-100,0,0)y0p0 setRotThenOffset=(0,0,100)y0p0`
-- v44.00: カメラの位置はそのままで、向きだけ指定の yaw 90 になった。全体 → SceneGraphCameras
+## 関連
+- [camera_modifier](../../Verse/camera_modifier/README.md)

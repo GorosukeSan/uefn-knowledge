@@ -36,6 +36,7 @@ key_mission_device := class(creative_device):
     OnBegin<override>()<suspends>:void =
         KeyTrigger.TriggeredEvent.Subscribe(OnKeyFound)
         GetPlayspace().PlayerAddedEvent().Subscribe(ShowLabel)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(ForgetLabel)
         for (Player : GetPlayspace().GetPlayers()):
             ShowLabel(Player)
 
@@ -54,9 +55,16 @@ key_mission_device := class(creative_device):
             Refresh(Label)
             PlayerUI.AddWidget(PlaceOnScreen(Label))
 
+    ForgetLabel(Leaver:player):void =
+        if (not GetPlayspace().GetPlayers().Find[Leaver]):
+            var Rest:[player]text_block = map{}
+            for (Player -> Label : Labels, Player <> Leaver):
+                if (set Rest[Player] = Label) {}
+            set Labels = Rest
+
     OnKeyFound(MaybeAgent:?agent):void =
         set FoundKeys += 1
-        for (Player -> Label : Labels, Player.IsActive[]):
+        for (Player : GetPlayspace().GetPlayers(), Label := Labels[Player]):
             Refresh(Label)
 
     Refresh(Label:text_block):void =
@@ -81,14 +89,14 @@ key_mission_device := class(creative_device):
 
 文字の型は`string`ではなく`message`です。`<localizes>`を付けて宣言し、変わる部分は引数で渡します。
 
-部品はプレイヤーごとに1つ作り、`Labels`に入れておきます。1つを全員で使い回すと、人によって違う文字を出せません。`ShowLabel`は後から来た人にも使うので、その時点の数を`Refresh`で入れてから画面に足しています。
+部品はプレイヤーごとに1つ作り、`Labels`に入れておきます。1つを全員で使い回すと、人によって違う文字を出せません。`ShowLabel`は後から来た人にも使うので、その時点の数を`Refresh`で入れてから画面に足しています。抜けた人の分は`ForgetLabel`で外します。残しておくと、同じ人が戻ってきたときに、文字が出ません。
 
 ## 動きと注意点
 ### 色は必ず指定する
 何も指定しないと、文字は黒、大きさは32です。暗い場面では読めないので、`DefaultTextColor`は毎回書きます。
 
 ### 影は、ずれと不透明度の両方を入れる
-影の不透明度は既定が0です。色とずれを決めても、`DefaultShadowOpacity`を上げないと見えません。`DefaultShadowOffset`は`?vector2`なので`option{…}`で包みます。Xを増やすと右、Yを増やすと下にずれ、`SetShadowOffset(false)`で影を外せます。
+影の不透明度はデフォルトが0です。色とずれを決めても、`DefaultShadowOpacity`を上げないと見えません。`DefaultShadowOffset`は`?vector2`なので`option{…}`で包みます。Xを増やすと右、Yを増やすと下にずれ、`SetShadowOffset(false)`で影を外せます。
 
 ### 右寄せと省略は部品任せにしない
 v44.00では、幅600の枠に入れて`SetJustification(text_justification.Right)`にしても、文字は左に出たままでした。右に寄せるときは、入れる側のslotの`HorizontalAlignment`で寄せます。
@@ -133,9 +141,9 @@ text_block<native><public> := class<final>(text_base):
 ## フィールド
 | フィールド | 説明 |
 | --- | --- |
-| `DefaultShadowOffset` | 影をずらす量（px）。既定は無し（`false`）。 |
-| `DefaultShadowColor` | 影の色。既定は黒。 |
-| `DefaultShadowOpacity` | 影の不透明度（0.0〜1.0）。既定は0.0で、見えない。 |
+| `DefaultShadowOffset` | 影をずらす量（px）。デフォルトは無し（`false`）。 |
+| `DefaultShadowColor` | 影の色。デフォルトは黒。 |
+| `DefaultShadowOpacity` | 影の不透明度（0.0〜1.0）。デフォルトは0.0で、見えない。 |
 
 ## 関数
 | 関数 | 説明 |

@@ -1,7 +1,19 @@
 # weighted_loot_entry_item
 
-> 要約: 選ばれたときに `EntityType` の新しいインスタンスを返す `weighted_loot_entry`。
+> 要約: 「このアイテムが、この重みで出る」という候補です。抽選ではこれを一番よく使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
+
+## 使いどころ
+`EntityType`に出したいプレハブの型を入れて、[weighted_loot_pool](../weighted_loot_pool/README.md)の`AddOption`へ渡します。
+
+```verse
+weighted_loot_entry_item:
+    EntityType := pistol_template
+    WeightCalculator := loot_weight_calculator_fixed{Weight := 3.0}
+    MaxSelectionCount := option{1}
+```
+
+渡すのは型なので、`{}`は付けません。選ばれるたびに、新しいentityが初期値のまま1つ作られます。威力やレアリティを変えたい場合は、受け取ってから設定するか、設定済みのプレハブを用意します。
 
 ## 宣言
 ```verse
@@ -21,14 +33,14 @@ weighted_loot_entry_item<public> := class<concrete>(weighted_loot_entry):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `EntityType` `@editable` | `EntityType<public>:castable_concrete_subtype(entity) = external {}` | このエントリが選ばれたときに生成する `entity` の型。 |
+| `EntityType` | `castable_concrete_subtype(entity)` | 出すアイテムの型。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetEntryValue](GetEntryValue.md) | EntityType の entity を 1 つ作って返す。 |
+| `GetEntryValue` | 新しいアイテムを1つ作って返します。プールが呼びます。 |
 
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [weighted_loot_entry（重みと上限）](../weighted_loot_entry/README.md)

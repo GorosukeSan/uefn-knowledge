@@ -1,7 +1,40 @@
 # interactable_cooldown
 
-> 要約: インタラクト後の全体クールダウン（Duration 秒、RemainingDuration、終わると ExpiredEvent）。
+> 要約: [basic_interactable_component](../basic_interactable_component/README.md)に付ける、全員共通のクールダウンです。だれかが成功すると、全員がしばらく使えなくなります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+回復の泉やみんなで使うレバーのように、使うと充電が必要になる物に合います。使った本人だけを待たせたいなら[interactable_cooldown_per_agent](../interactable_cooldown_per_agent/README.md)です。
+
+## 使い方
+`basic_interactable_component`の`Cooldown`に入れます。クールダウンが終わると`ExpiredEvent`が届くので、また使えることを見た目で知らせられます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Cooldown を設定した basic_interactable_component と、明かりのある entity に付ける
+fountain_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        if:
+            Fountain := Entity.GetComponent[basic_interactable_component]
+            Cooldown := Fountain.Cooldown?
+            Light := Entity.GetComponent[light_component]
+        then:
+            loop:
+                Fountain.SucceededEvent.Await()
+                # クールダウン中は明かりを消す
+                Light.Disable()
+                Cooldown.ExpiredEvent.Await()
+                Light.Enable()
+```
+
+## 動きと注意点
+- `Duration`のデフォルト値は`0.0`で、このままでは働きません。0より大きい値を入れます。
+- 途中で`Duration`を変えても、進行中のクールダウンの残り時間は変わりません。進行中の分を変えたいときは`RemainingDuration`の方を書き換えます。
+- クールダウンが始まると、ほかの人の長押しは取り消されます。何人も同時に長押しできる物に付けると、1人が成功した瞬間に、残りの全員がやり直しになります。
+- 5秒に設定して`Start[]`が成功した直後は、`CanInteract[]`が失敗し、残りは約4.9秒でした（v44.00）。残りは[basic_interactable_component](../basic_interactable_component/README.md)の`GetRemainingCooldownDurationAffectingAgent`でも読めます。
 
 ## 宣言
 ```verse
@@ -21,27 +54,8 @@ interactable_cooldown<native><public> := class<concrete>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | interaction が成功した後、誰であれ次の interaction を始められるようになるまでの秒数。0.0 より大きい場合にだけ使われる。この値を変えても RemainingDuration には影響しない。component でクールダウンが始まると、他の interaction はすべてキャンセルされる。 |
-| `RemainingDuration` | `var<public> RemainingDuration<public>:float = external {}` | この component で新しい interaction を始められるようになるまでの、クールダウンの残り秒数。 |
-| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(tuple()) = external {}` | 共有のクールダウンが終わったときに通知する。 |
-
-## 実機での挙動
-- v44.00: `interactable_cooldown{} の既定値` → `default=(duration=0.000000,remaining=0.000000)`
-
-## 仕様
-- 宣言は `class<concrete>`（digest）。`interactable_cooldown{}` で作れ、既定は `Duration` = 0.0・`RemainingDuration` = 0.0（UEFN 実機の記録）。`basic_interactable_component` の `Cooldown`（`?interactable_cooldown`）に持たせる。
-- 5 秒の設定で `Start[]` が成功した直後、`CanInteract[]` は失敗し、`GetRemainingCooldownDurationAffectingAgent` は約 4.9 秒（UEFN 実機の記録）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 5 秒のクールダウンが明けたら知らせる
-WatchCooldown(C:basic_interactable_component)<suspends>:void =
-    if (Cd := C.Cooldown?):
-        Cd.ExpiredEvent.Await()
-        Print("クールダウン明け")
-```
+| `Duration` | `float` | クールダウンの秒数。0より大きいときだけ働く |
+| `RemainingDuration` | `float` | 残り秒数 |
+| `ExpiredEvent` | `listenable(tuple())` | クールダウンが終わったときに届く |

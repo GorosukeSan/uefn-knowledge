@@ -68,7 +68,7 @@ v43.xのままの`Locomotion.SetSprintSpeed` / `Crouch.SetCrouchSpeed` / `Skydiv
 
 これらのcomponentが付いているのは`fort_player_character`です。自作のプレイヤーキャラクターのentity prefabで、`LocomotionComponent` / `SprintComponent` / `JumpComponent` / `CrouchComponent` / `SlideComponent` / `MantleComponent` / `SkydiveComponent` / `StrafeComponent` / `CosmeticLoadoutComponent`などをフィールドで持っています。Custom Player Character（Fort Player Template + Cosmetic API）は、v44.00のリリースノートでは正式版です。
 
-既定のプレイヤーのentityには、v43.00では`fort_locomotion_component`がありませんでした。v44.10では、遊んでいるプレイヤーのentityにも付いていました（[WildlifeEntities](WildlifeEntities.md)の5）。使う前に、`FindDescendantComponents(fort_sprint_component)`などで有無を確かめてください。
+デフォルトのプレイヤーのentityには、v43.00では`fort_locomotion_component`がありませんでした。v44.10では、遊んでいるプレイヤーのentityにも付いていました（[WildlifeEntities](WildlifeEntities.md)の5）。使う前に、`FindDescendantComponents(fort_sprint_component)`などで有無を確かめてください。
 
 また、v44.00でMovement ModulatorデバイスにVerse APIが追加されました。デバイス1台で、人ごとに倍率と時間を変えた加速を掛けられます。
 
@@ -126,7 +126,7 @@ boost_example := class(creative_device):
 
 `fort_down_but_not_out_component`があると、倒されても即脱落せずダウン状態（`MaxSpeed`で這う）になります。味方が`TimeToRevive`秒押し続ければ蘇生します。`Revivable`をfalseにすると蘇生できません。`PercentageHealthAfterRevive`は、蘇生後の体力の割合です。
 
-`fort_jump_component`の`JumpChainInterval`と`JumpChainVelocityScalars`は、連続ジャンプの間隔とペナルティです（添字0が1回目）。`fort_locomotion_component.AirControl`は0.0〜1.0です。
+`fort_jump_component`の`JumpChainInterval`と`JumpChainVelocityScalars`は、連続ジャンプの間隔とペナルティです（インデックス0が1回目）。`fort_locomotion_component.AirControl`は0.0〜1.0です。
 
 pawnは、プロジェクト設定 > Character Template ClassのPawn Selectionで選びます。物理が無効なら、Default / None（カメラだけの軽いpawn、体なし）/ 自作のcharacter template / `fort_player_character`から選べます。物理（Enable Physics (Beta)）が有効な場合は、Physics CharacterとNoneです。
 

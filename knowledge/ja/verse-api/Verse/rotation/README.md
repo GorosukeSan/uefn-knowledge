@@ -37,6 +37,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Verse }
 
+# シーンに1回だけ入れる物の例。外して入れ直すと、そのときの向きから、また開く
 swing_door_component<public> := class<final_super>(component):
 
     # 正の角度で左へ開く（180度未満）

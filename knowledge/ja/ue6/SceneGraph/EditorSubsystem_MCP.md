@@ -5,7 +5,7 @@
 
 `SceneGraphEditorSubsystem`を使うと、entityやプレハブの作成・変更・調査を、MCPやPythonから操作できます。MCPのツールセット名は`EntityEditor.SceneGraphEditorSubsystem`です。
 
-ツールの公開は、コンソール変数の`SceneGraphEditorSubsystem.EnableToolset`（既定で有効）で切り替えます。無効にしても、Pythonからは呼べます。
+ツールの公開は、コンソール変数の`SceneGraphEditorSubsystem.EnableToolset`（デフォルトで有効）で切り替えます。無効にしても、Pythonからは呼べます。
 
 ## 用意されているツール
 

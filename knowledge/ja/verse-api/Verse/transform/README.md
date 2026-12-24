@@ -24,6 +24,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
+# シーンに1回だけ入れる物の例。外して入れ直すと、その分また上がる
 lift_up_component<public> := class<final_super>(component):
 
     # 持ち上げる高さ（cm）

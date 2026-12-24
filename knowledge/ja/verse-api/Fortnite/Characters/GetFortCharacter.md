@@ -78,7 +78,7 @@ start_point_component<public> := class<final_super>(component):
 待つ時間には上限を付けています。途中で抜けた人の体はもう現れないので、上限が無いと、いつまでも回り続けるためです。
 
 ## 動きと注意点
-- リスポーンしても、返ってくる`fort_character`は同じ物です。`EliminatedEvent`などの購読は張り直さなくても続きます。
+- リスポーンしても、返ってくる`fort_character`は同じ物です。`EliminatedEvent`などのサブスクライブは張り直さなくても続きます。
 - 一方、`GetEntity[]`で取れるentityは、リスポーンのたびに別の物へ替わります。体に付けたcomponentや子entityは、付け直しが要ります（[プレイヤーのentity](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)）。
 
 ## 宣言

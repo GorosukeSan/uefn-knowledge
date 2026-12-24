@@ -19,7 +19,7 @@ WBPを作ると、3D用のentityクラス`<WBP名>_entity`が生成されます�
 
 吹き出しはUMGではなく、板メッシュと生成したマテリアルインスタンスで作ることもできます（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）。
 
-### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」を既定にする
+### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」をデフォルトにする
 
 ```verse
 ShowSignFor(Player:player, Parent:entity):void =
@@ -32,9 +32,9 @@ ShowSignFor(Player:player, Parent:entity):void =
 
 順番を逆にして`AddEntities`の後に呼ぶと、1フレームだけ全員に見えることがあります。先に呼んでおきましょう。
 
-引数の意味と効果指定子は[02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の3にまとめています。
+引数の意味とエフェクト指定子は[02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の3にまとめています。
 
-この関数は効果指定子が無い（no_rollback相当）です。`if`の条件や`<transacts>`の関数の中では呼ばないでください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の6）。
+この関数はエフェクト指定子が無い（no_rollback相当）です。`if`の条件や`<transacts>`の関数の中では呼ばないでください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の6）。
 
 途中参加した人にも出したい場合は、`false`（全員）にせず、いつも対象の一覧を渡します。
 
@@ -86,6 +86,9 @@ per_player_sign_component := class<abstract><final_super>(component):
             if (set Signs[Viewer] = Sign) {}
 
     HideSign(Viewer:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Viewer]):
+            return
         if (Sign := Signs[Viewer]):
             Sign.RemoveFromParent()
         var Rest:[player]entity = map{}
@@ -120,7 +123,7 @@ WBPをアセットエディタで開いてから、Compile → 保存 → BuildA
 
 消えたフィールドは、4bの手順（WBPをアセットエディタで開いてからビルド）で戻せます。4bで済むなら、焼き込みは必須ではないです。
 
-また、`_entity`クラスのentityには、エディタで文言を書く場所がありません。EntityToolsetのcomponentプロパティにもObjectToolsetにも出ず、message型フィールドの既定値もMCPからは入りません。この点でも、文言はWBP側に持たせる方が扱いやすいです。
+また、`_entity`クラスのentityには、エディタで文言を書く場所がありません。EntityToolsetのcomponentプロパティにもObjectToolsetにも出ず、message型フィールドのデフォルト値もMCPからは入りません。この点でも、文言はWBP側に持たせる方が扱いやすいです。
 
 スコアや残り時間のように実行中に変わる表示は、2DのUI（player_ui）を先に検討してみてください。メッシュ＋マテリアル（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）という方法もあります。
 

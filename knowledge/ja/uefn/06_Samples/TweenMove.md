@@ -89,7 +89,7 @@ sliding_door_component := class<final_super>(component):
             # Scale は「増える分」なので 0 にする。省くと 1 になり、動くたびに大きくなる
             Transform := transform{Translation := vector3{Up := Offset}, Scale := vector3{}}
 ```
-キーフレームは今の状態からの差分です。位置は+300と-300を渡せば往復し、大きさを変えないなら0を足します。`transform`の`Scale`の既定値は1なので、位置だけを書いた形とは意味が変わります。
+キーフレームは今の状態からの差分です。位置は+300と-300を渡せば往復し、大きさを変えないなら0を足します。`transform`の`Scale`のデフォルト値は1なので、位置だけを書いた形とは意味が変わります。
 
 ### 回数の決まった再生を選ぶ
 `oneshot`にしているのは、終わりが決まっていて`FinishedEvent`が来るからです。`loop`や`pingpong`の再生は終わりがないので、同じように待つと次の行へ進みません。往復し続ける足場のように、終わりを待たないものに使います。

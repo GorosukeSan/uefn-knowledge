@@ -1,6 +1,6 @@
 # touch_detection_event
 
-> 要約: 触れた・離れたを知らせるイベント。`touch_detector_component`に購読した受け手の`OnReceive`に届く。
+> 要約: 触れた・離れたを知らせるイベント。`touch_detector_component`にサブスクライブした受け手の`OnReceive`に届く。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
 
 ## 使い方

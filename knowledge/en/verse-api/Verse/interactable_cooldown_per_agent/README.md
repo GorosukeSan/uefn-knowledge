@@ -1,7 +1,46 @@
 # interactable_cooldown_per_agent
 
-> Summary: Used to set a cooldown per agent when interacted.
+> Summary: The per-person cooldown for a [basic_interactable_component](../basic_interactable_component/README.md). Only the one who succeeded has to wait.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+It fits a supply box each person may use every 10 seconds, or anything one person should not hog. Others can use it in the meantime. To stop everyone, use [interactable_cooldown](../interactable_cooldown/README.md). You can set both.
+
+## How to use it
+Put it in `CooldownPerAgent` on the `basic_interactable_component`. You can read and write the remaining time per person, which allows effects such as "an elimination makes it ready again".
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Attach next to a basic_interactable_component with CooldownPerAgent set
+supply_cooldown_component<public> := class<final_super>(component):
+    # Ends this person's cooldown
+    Reset<public>(Agent:agent):void =
+        if (Cooldown := FindCooldown[]):
+            Cooldown.SetRemainingDurationForAgent(Agent, 0.0)
+
+    # Seconds left, or 0 when there is no cooldown
+    GetWaitSeconds<public>(Agent:agent)<transacts>:float =
+        if (Cooldown := FindCooldown[]):
+            Cooldown.GetRemainingDurationForAgent(Agent)
+        else:
+            0.0
+
+    FindCooldown()<transacts><decides>:interactable_cooldown_per_agent =
+        Entity.GetComponent[basic_interactable_component].CooldownPerAgent?
+```
+
+Calling `Reset` for someone who has not used it yet is fine.
+
+## Behavior and notes
+- With 4 seconds set, about 3.9 seconds remained right after `Start[]` succeeded and about 2.9 one second later (v44.00).
+- Setting 2 seconds with `SetRemainingDurationForAgent` makes that person's `CanInteract[]` fail. Setting it back to 0 makes it usable at once (v44.00).
+- `SetRemainingDurationForAgent` on an object not assigned to any `component` left the remaining time at 0 (v44.00). Put it in `CooldownPerAgent` first.
+- Starting a cooldown while that person is holding cancels the hold.
+- Changing `Duration` later does not change the time left for people already waiting.
+- The `RemainingDuration` variable is deprecated. Use `GetRemainingDurationForAgent`.
 
 ## Declaration
 ```verse
@@ -30,36 +69,13 @@ interactable_cooldown_per_agent<native><public> := class<concrete>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Duration` `@editable` | `var Duration<native><public>:float = external {}` | The duration in seconds after a successful interaction, before the interacting agent can initiate a subsequent interaction. This is only used if the duration is |
-| `RemainingDuration` | `var<private> RemainingDuration<native><public>:[agent]float = external {}` | Deprecated. The cooldown remaining, in seconds, before a particular agent is able to initiate an interaction on this component. Use GetRemainingDurationForAgent |
-| `ExpiredEvent` | `ExpiredEvent<native><public>:listenable(agent) = external {}` | Event which fires when the per agent cooldown expires. Sends the agent which was previously affected by the cooldown. |
+| `Duration` | `float` | Seconds before the same person can use it again. Only used when above 0 |
+| `ExpiredEvent` | `listenable(agent)` | Fires when it ends, with the person who was waiting |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [SetRemainingDurationForAgent](SetRemainingDurationForAgent.md) | Set the remaining per agent cooldown duration in seconds, for the agent supplied.When a cooldown starts on the component |
-| [GetRemainingDurationForAgent](GetRemainingDurationForAgent.md) | Get the remaining per agent cooldown duration in seconds, for the agent supplied. Returns zero when that agent has no co |
-
-## Behavior in the editor
-- v44.00: `Defaults of interactable_cooldown_per_agent{}` → `default=(duration=0.000000)`
-
-## Specification
-- The declaration is `class<concrete>` (digest). Create it with `interactable_cooldown_per_agent{}`; the default is `Duration` = 0.0 (UEFN editor record). Held in `CooldownPerAgent` of `basic_interactable_component`.
-- Set 5 seconds, then writing 0 cancels it immediately, and it can be set even for an agent who has not interacted (check record, v43.00, in the editor: `0 → set 5 → 4 after 1 s → set 0 → 0`).
-- With a 4 second setting, right after `Start[]` succeeds it is about 3.9 seconds, and 1 second later about 2.9 seconds (UEFN editor record). It decreases over time.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Apply a 3-second cooldown per player
-MakeCooldown():interactable_cooldown_per_agent =
-    interactable_cooldown_per_agent{Duration := 3.0}
-
-# Notify when an agent comes off cooldown
-Watch(Cd:interactable_cooldown_per_agent)<suspends>:agent =
-    Cd.ExpiredEvent.Await()
-```
+| `GetRemainingDurationForAgent` | Returns that person's remaining seconds, 0 when there is no cooldown |
+| `SetRemainingDurationForAgent` | Sets that person's remaining seconds. `0.0` clears it |

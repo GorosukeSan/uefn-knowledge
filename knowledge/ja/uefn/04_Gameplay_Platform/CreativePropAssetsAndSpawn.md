@@ -15,9 +15,9 @@ propのBlueprint（`creative_prop_asset`）を作り、Verseから出したり�
 
 ### 1. `creative_prop_asset`の`@editable`は人が詳細パネルで入れる
 
-MCP（`SetComponentProperty` / `ObjectToolset`）やPythonで書くと、エディタ上では読み戻せても保存されません。読み込み直すと、既定のピンクの箱（`DefaultCreativePropAsset`）に戻りました（[05_Tooling_AIWorkflow/McpEditableTypeMatrix](../05_Tooling_AIWorkflow/McpEditableTypeMatrix.md)の6）。
+MCP（`SetComponentProperty` / `ObjectToolset`）やPythonで書くと、エディタ上では読み戻せても保存されません。読み込み直すと、デフォルトのピンクの箱（`DefaultCreativePropAsset`）に戻りました（[05_Tooling_AIWorkflow/McpEditableTypeMatrix](../05_Tooling_AIWorkflow/McpEditableTypeMatrix.md)の6）。
 
-Prefabの中の欄（配列を含む）も同じで、componentを置き直すと空に戻ります。未設定のまま実行すると既定のprop（物理なし）が出るので、物理で動かすつもりの物が動きません。
+Prefabの中の欄（配列を含む）も同じで、componentを置き直すと空に戻ります。未設定のまま実行するとデフォルトのprop（物理なし）が出るので、物理で動かすつもりの物が動きません。
 
 そこで、アセットの欄だけ人が詳細パネルで入れて、数値・entity・置いたアクタの参照はMCPで入れます。人に頼むときは「欄 / 入れるアセット」の表を渡して、入れるタイミング（componentを置き直した後）もはっきり伝えましょう。
 
@@ -43,7 +43,7 @@ Prefabを作り直して、レベルには置かず、実行時にVerseから生
 
 位置と回転はcmです（`/UnrealEngine.com/Temporary/SpatialMath`）。上限はscript deviceあたり100、島全体で200で、超えると`spawn_prop_result.TooManyProps`です。
 
-もう1つ、`SpawnProp`自体は`<transacts>`ですが、包んだ自作関数に指定子を付けないと、既定でno_rollbackになります。そのため`if`の条件の中で呼ぶと3512になりました。条件の外で通常の文として受けてから判定してください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の1）。
+もう1つ、`SpawnProp`自体は`<transacts>`ですが、包んだ自作関数に指定子を付けないと、デフォルトでno_rollbackになります。そのため`if`の条件の中で呼ぶと3512になりました。条件の外で通常の文として受けてから判定してください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の1）。
 
 ## 見た目と当たり判定
 
@@ -89,9 +89,9 @@ propのBlueprintには、アクタ側とコンポーネント側の2か所にメ
 
 ### 5. 配置ごとのマテリアル上書きはゲームで効かない → 色はメッシュに持たせる
 
-レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、全部メッシュ既定のマテリアルになりました（v43.12）。
+レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、全部メッシュデフォルトのマテリアルになりました（v43.12）。
 
-色違いは、「形 × 色」のメッシュ（マテリアル枠の既定を変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。見た目はセッションで見てください。
+色違いは、「形 × 色」のメッシュ（マテリアル枠のデフォルトを変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。見た目はセッションで見てください。
 
 ### 6. 床・壁は当たり判定のあるpropで組む
 
@@ -172,13 +172,13 @@ prop_look_device := class(creative_device):
 
 Verseのdigestには、propのアセットが出てきません。どのプロジェクトのAssets digestにも`creative_prop_asset`の値はなく、v43.10時点ではVerseから名前で参照する方法もありません。
 
-エディタ上では、欄の型は`/VerseDevices/_Verse/VNI/VerseDevices.Devices_creative_prop_asset`（オブジェクトへの参照）です。そのオブジェクトの`assetForEditor`に、propのBlueprintクラス（`..._C`）が入ります。既定値は`/VerseDevices/_Verse/VNI/VerseDevices.Default__Devices:__verse_0x88F30926_DefaultCreativePropAsset`で、`assetForEditor`は空です。
+エディタ上では、欄の型は`/VerseDevices/_Verse/VNI/VerseDevices.Devices_creative_prop_asset`（オブジェクトへの参照）です。そのオブジェクトの`assetForEditor`に、propのBlueprintクラス（`..._C`）が入ります。デフォルト値は`/VerseDevices/_Verse/VNI/VerseDevices.Default__Devices:__verse_0x88F30926_DefaultCreativePropAsset`で、`assetForEditor`は空です。
 
 一覧は、エディタのPythonでアセットレジストリの`BlueprintGeneratedClass`を引いて作ります。タグ`NativeParentClass`がBuildingPropの派生のものに絞ってください。プロジェクトのContentで作ったpropのBlueprintも、同じ条件で入ります。
 
 v43.10の結果は21,743クラスでした。内訳はBuildingPropが19,938、BuildingPropWallが1,171、FortCreativeDeviceProp（デバイス）が484、ほか少数です。置き場所は`/Game`が約1.2万で、残りはWildEstate・Hera・Hermes・CRG_Propsなどの各プラグインです。
 
-なお、この値はMCPからは入れられません。`SetDeviceProperty`にBlueprintクラスのパスを渡すと「is not valid Devices_creative_prop_asset」になります。`ObjectToolset.SetProperties`で包みのオブジェクトを新しく作っても同じです。値は既にあるオブジェクトへの参照で、メモリ上には既定の2つしかありませんでした。
+なお、この値はMCPからは入れられません。`SetDeviceProperty`にBlueprintクラスのパスを渡すと「is not valid Devices_creative_prop_asset」になります。`ObjectToolset.SetProperties`で包みのオブジェクトを新しく作っても同じです。値は既にあるオブジェクトへの参照で、メモリ上にはデフォルトの2つしかありませんでした。
 
 欄は1の通り人が詳細パネルで入れて、この一覧は「どれを入れるか」を渡す表として使いましょう。
 

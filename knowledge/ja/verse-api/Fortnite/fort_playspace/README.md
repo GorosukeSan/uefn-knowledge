@@ -39,7 +39,7 @@ ready_check_device := class(creative_device):
         if (not Members[Player], set Members[Player] = false) {}
 
     OnLeft(Leaver:player):void =
-        if (not Leaver.IsActive[]):
+        if (not GetPlayspace().GetPlayers().Find[Leaver]):
             var Rest:[player]logic = map{}
             for (Player -> IsReady : Members, Player <> Leaver):
                 if (set Rest[Player] = IsReady) {}
@@ -58,7 +58,7 @@ ready_check_device := class(creative_device):
             ExitBarrier.Disable()
 ```
 
-`PlayerAddedEvent`は、購読した後に来た人しか知らせません。先にいた人は`GetPlayers`で取り出して、同じ`OnJoined`へ渡します。購読と`GetPlayers`の間に`Sleep`などの待ちを入れると、その間に来た人を落とすので、続けて書きます。
+`PlayerAddedEvent`は、サブスクライブした後に来た人しか知らせません。先にいた人は`GetPlayers`で取り出して、同じ`OnJoined`へ渡します。サブスクライブと`GetPlayers`の間に`Sleep`などの待ちを入れると、その間に来た人を落とすので、続けて書きます。
 
 `OnJoined`の`not Members[Player]`は、同じ人で2回呼ばれたときに、準備済みを消さないための確認です。
 
@@ -71,7 +71,7 @@ ready_check_device := class(creative_device):
 `ParticipantAddedEvent`と`ParticipantRemovedEvent`も、同じようにAIを含めた参加と退出の知らせです。
 
 ### ラウンドをまたぐとき
-ラウンド制の島では、ラウンドが始まるたびに受け取り直し、参加と退出の購読もやり直します。前のラウンドの購読は`Cancel`してください（[参加とラウンドの流れ](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+ラウンド制の島では、ラウンドが始まるたびに受け取り直し、参加と退出のサブスクライブもやり直します。前のラウンドのサブスクライブは`Cancel`してください（[参加とラウンドの流れ](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 ## 宣言
 ```verse

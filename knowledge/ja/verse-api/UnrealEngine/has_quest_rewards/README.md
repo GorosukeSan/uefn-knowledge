@@ -1,7 +1,35 @@
 # has_quest_rewards
 
-> 要約: 報酬リスト `Rewards` を持つクエストが実装するインターフェース。
+> 要約: 報酬の一覧を持つクエストのインターフェースです。[basic_quest](../basic_quest/README.md)が実装しているので、ふだんはそこから使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
+
+## 使い方
+次の例は、クリアの前に、もらえる報酬の名前を並べます。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+ShowRewards(Quest:has_quest_rewards, Memberships:[]quest_membership):void =
+    for (Reward -> Recipients : Quest.PreviewRewards(Memberships), Recipients.Length > 0):
+        Print(Reward.Name)
+```
+
+`PreviewRewards`は調べるだけで、何も渡しません。今は配れない報酬は、結果に入ってきません。
+
+## 動きと注意点
+### 報酬は自動で渡る
+`basic_quest`では、成功したときに自動で渡ります。自分でも`GrantRewards`を呼ぶと、二重に渡ります。
+
+`basic_quest`を使わないクエストでは、自分で`GrantRewards`を呼びます。渡した参加の記録のうち、`Receive`が`true`の人だけが受け取ります。
+
+### 一部だけ失敗したとき
+`GrantRewards`がエラーを返しても、渡せた報酬はそのままです。エラーを見て最初からやり直すと、渡せていた分がもう一度渡ってしまいます。
+
+### 人と報酬の組で断る
+`CanReceive(参加の記録, 報酬)`をオーバーライドすると、「この人にはこの報酬だけ渡さない」ができます。断っても、ほかの人やほかの報酬には影響しません。
 
 ## 宣言
 ```verse
@@ -28,14 +56,18 @@ has_quest_rewards<native><public> := interface:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Rewards` | `var<protected> Rewards<native><public>:[]quest_reward = external {}` | `GrantRewards` が対象となる membership に支払う報酬。`SetRewards` で書き換える。 |
+| `Rewards` | `[]quest_reward` | 報酬の一覧。変えるのは`SetRewards` |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GrantRewards](GrantRewards.md) | `Rewards` のすべての報酬を配列の順に、`Info` が `Receive` を持ち `CanReceive` が受け入れる所属へ付与し、`Grant` が成功した報酬ごとの受取人を返す。エラーは一部が付与されなかったことを表す。 |
-| [PreviewRewards](PreviewRewards.md) | いま `GrantRewards` を呼んだ場合に付与される内容を返す。`CanGrant` が拒否する報酬は含まれず、空のリストは誰にも支払われない報酬を表す。 |
-| [SetRewards](SetRewards.md) | 報酬のリストを置き換える。何も付与されず、イベントも発火しない。 |
-| [CanReceive](CanReceive.md) | `Membership` がこのクエストから `Reward` を受け取れるなら成功する。既定では全員を受け入れる。拒否された所属は、その報酬のリストから外れるだけでエラーにはならない。 |
+| `SetRewards` | 報酬の一覧を替える。この時点では何も渡らず、イベントも出ない |
+| `PreviewRewards` | 今渡したら、だれが何を受け取るかを返す |
+| `GrantRewards` | 全部の報酬を並び順に渡し、報酬ごとに受け取った人を返す |
+| `CanReceive` | その人がその報酬を受け取ってよいか |
+
+## 関連
+- [quest_reward](../quest_reward/README.md)
+- [basic_quest](../basic_quest/README.md)

@@ -62,7 +62,7 @@ toast_queue_component<public> := class<final_super>(component):
 
     # Add a notification to the back of the queue
     Push<public>(Player:player, Text:message):void =
-        if (Player.IsActive[], State := GetState[Player]):
+        if (State := States[Player]):
             set State.Pending += array{Text}
             Extra := State.Pending.Length - MaxPending
             if (Extra > 0, Kept := State.Pending.Slice[Extra]):
@@ -73,22 +73,20 @@ toast_queue_component<public> := class<final_super>(component):
 
     OnPlayerAdded(Player:player):void =
         # Show once, even if the same player is reported twice
-        if (not States[Player]):
+        if (not States[Player], set States[Player] = toast_queue_state{}):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         if (State := States[Player]):
             State.CloseEvent.Signal()
         var NewStates:[player]toast_queue_state = map{}
         for (Key -> Value : States, Key <> Player):
             if (set NewStates[Key] = Value) {}
         set States = NewStates
-
-    GetState(Player:player)<decides><transacts>:toast_queue_state =
-        if (not States[Player]):
-            set States[Player] = toast_queue_state{}
-        States[Player]
 
     Drain(Player:player, State:toast_queue_state)<suspends>:void =
         defer:
@@ -158,14 +156,11 @@ toast_queue_state := class:
 
 The queue, the running mark and the stop signal share a lifetime, so they are bundled.
 
-#### Put "create if missing" in a decides function
+#### Create the state only on join
 ```verse
-    GetState(Player:player)<decides><transacts>:toast_queue_state =
-        if (not States[Player]):
-            set States[Player] = toast_queue_state{}
-        States[Player]
+        if (State := States[Player]):
 ```
-In `Push`, the order `Player.IsActive[], State := GetState[Player]` avoids creating state for someone who left: if `IsActive[]` fails, `GetState` is never called. The `set` requires `<transacts>`, and if the calling condition fails, what was created is rolled back ([decides](../../verse-language/decides.md)).
+`Push` adds a notice only for a player who has a state, and otherwise does nothing. If `Push` created missing states, a late notice for someone who left would bring back the state that was just cleaned up. `Player.IsActive[]` cannot prevent this, because it still succeeds at the moment of leaving.
 
 #### Raise the mark before spawning
 ```verse
@@ -203,11 +198,11 @@ Removing `State` from the map does not end the running task, which keeps its own
 
 #### Stop double join notices by checking the state
 ```verse
-        if (not States[Player]):
+        if (not States[Player], set States[Player] = toast_queue_state{}):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
 ```
-The join event has been seen arriving twice for the same player ([effect specifiers and no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). The first `Push` creates the state, so the second time does not pass. `Push` is in the body, not the condition, because a function with no effect specifier cannot be called in a failure context (V3512, [failure](../../verse-language/failure.md)).
+The join event has been seen arriving twice for the same player ([effect specifiers and no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). The condition checks that there is no state and creates it, so the second time does not pass. `Push` is in the body, not the condition, because a function with no effect specifier cannot be called in a failure context (V3512, [failure](../../verse-language/failure.md)).
 
 ### How to place it
 1. Create an entity and add `toast_queue_component`.

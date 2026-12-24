@@ -75,6 +75,9 @@ score_hud_device := class(creative_device):
             AddScore(Player, 0)
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         var NewScores:[player]int = map{}
         for (Key -> Value : Scores, Key <> Player):
             if (set NewScores[Key] = Value) {}
@@ -109,7 +112,7 @@ score_hud_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 参加・退出・triggerの3つを購読し、すでにいる人にも画面を作ります。
+1. 参加・退出・triggerの3つをサブスクライブし、すでにいる人にも画面を作ります。
 2. triggerが鳴ると、鳴らした人の`Scores`に点を足します。
 3. 足した後、その人の文字だけを`SetText`で書き換えます。
 4. 抜けた人の分は3つのmapから外し、終了時は画面の部品ごと片付けます。
@@ -131,7 +134,7 @@ score_hud_device := class(creative_device):
 ```verse
         if (not Roots[Player], PlayerUI := GetPlayerUI[Player]):
 ```
-`OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Roots[Player]`で受け止めます。購読と`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+`OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Roots[Player]`で受け止めます。サブスクライブと`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 「もう作ってある」と「画面が取れない」は、どちらも何もしないので、同じ条件に並べています。作った後の`AddScore(Player, 0)`は、0点を足して表示を通すためのものです。点を先に持っていた人にはその値が出ます。
 
@@ -143,7 +146,7 @@ score_hud_device := class(creative_device):
 ```
 mapへの書き込みは失敗する可能性がある式なので、`if`などの失敗コンテキストが要ります。本体ですることは無いので`{}`です。
 
-この2つは1つの`if`にまとめません。まとめると、文字がまだ無い人は条件全体が失敗し、直前に書いた点まで巻き戻ります（[failure](../../verse-language/failure.md)）。画面が無くても点は残したいので、分けています。
+この2つは1つの`if`にまとめません。まとめると、文字がまだ無い人は条件全体が失敗し、直前に書いた点までロールバックされます（[failure](../../verse-language/failure.md)）。画面が無くても点は残したいので、分けています。
 
 ### messageは引数付きの関数で作る
 ```verse
@@ -165,7 +168,7 @@ mapへの書き込みは失敗する可能性がある式なので、`if`など�
 ```
 `GetPlayerUI`が失敗する人は、条件で飛ばされて次の人へ進みます。1人の失敗で残りが片付かなくなることはありません。
 
-そのあとmapを空にします。`Roots`に古い印が残っていると、`OnBegin`がもう一度走ったときに「作ってある」と見なされ、得点が出ません。購読は自動では外れないので、`cancelable`も解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+そのあとmapを空にします。`Roots`に古い印が残っていると、`OnBegin`がもう一度走ったときに「作ってある」と見なされ、得点が出ません。サブスクライブは自動では外れないので、`cancelable`も解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 置き方
 1. レベルに`score_hud_device`を置きます。

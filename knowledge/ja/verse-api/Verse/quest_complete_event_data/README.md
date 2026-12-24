@@ -1,7 +1,11 @@
 # quest_complete_event_data
-
-> 要約: `quest_collection.CompleteEvent` が届けるデータ構造体。`Quest` と完了理由 `Reason` を持つ。
+> 要約: [quest_collection](../quest_collection/README.md)の`CompleteEvent`で届く、終わったクエストとその理由の組です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+コレクションのどのクエストが終わっても同じイベントに届くので、`Quest`で見分けます。自分のクエストの型なら、`party_quest[Data.Quest]`のようにキャストして中身を使えます。
+
+届くのは、参加者の人数と関係なく1回です。人ごとの処理をしたいときは、[quest_membership_complete_event_data](../quest_membership_complete_event_data/README.md)の方を受け取ります。サブスクライブの例は[quest_collection](../quest_collection/README.md)にあります。
 
 ## 宣言
 ```verse
@@ -15,10 +19,11 @@ quest_complete_event_data<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Quest` | `Quest<native><public>:quest` | 達成された quest。 |
-| `Reason` | `Reason<native><public>:complete_objective_reason` | 達成された理由。 |
+| `Quest` | `quest` | 終わったクエスト。 |
+| `Reason` | `complete_objective_reason` | 終わった理由。成功か失敗かをキャストで見分ける。 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [quest_collection](../quest_collection/README.md)
+- [complete_objective_reason](../complete_objective_reason/README.md)

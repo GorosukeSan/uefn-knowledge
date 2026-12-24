@@ -69,9 +69,9 @@ ToolTipには文字列を直接書けず、書くとV3509になります。上�
 
 `var`、`<private>`、option、map、tuple、`?entity`、`concrete_subtype`のフィールドに付けても、型チェックを通ります。一方、`?any`のフィールドはV3604になります。
 
-## 既定値とstruct
+## デフォルト値とstruct
 
-既定値の無い`@editable`は、v43系の型チェッカーではV3519になります。既定値を書きましょう。
+デフォルト値の無い`@editable`は、v43系の型チェッカーではV3519になります。デフォルト値を書きましょう。
 
 structを編集できるようにしたい場合は、`struct<concrete>`にします。
 

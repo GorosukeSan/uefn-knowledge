@@ -25,7 +25,7 @@ i := interface<unique>:
 
 - Subclasses inherit unique.
 - A unique instance written as a field default is a separate instance for each constructed object.
-- After publishing, a non-unique class cannot become unique (the reverse is fine).
+- After publishing, `<unique>` can be added but not removed.
 - `agent`, `player`, `fort_character` and others have it. Use it to tell individuals apart (keys for per-player state, register and unregister). Data where equal values are interchangeable should be a struct.
 
 ## Observed behaviour

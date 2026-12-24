@@ -1,6 +1,6 @@
 # CollisionChannels
 
-> 要約: 当たり判定で「相手は何の仲間か」を分ける6種類の型。`collision_profile`を自分で作るときに使う。
+> 要約: 当たり判定のために、物を種類分けする6つの型。`collision_profile`を自分で作るときに使う。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/CollisionChannels`
 
 ## 使いどころ
@@ -9,7 +9,7 @@
 全部に同じ当たり方をさせるだけなら、[CollisionProfiles](../CollisionProfiles/README.md)にできあいの設定が8つあります。まずそちらを見て、合う物が無いときに自分で組んでください。
 
 ## 使い方
-チャンネルは2つの場面で出てきます。1つは、自分がどの仲間かを決めるとき。もう1つは、相手がどの仲間かを調べるときです。調べるときは、`CollisionChannels.dynamic[Channel]`のようにキャストします。
+チャンネルは2つの場面で出てきます。1つは、自分がどの種類かを決めるとき。もう1つは、相手がどの種類かを調べるときです。調べるときは、`CollisionChannels.dynamic[Channel]`のようにキャストします。
 
 ```verse
 using { /Verse.org/SceneGraph }
@@ -41,7 +41,9 @@ DynamicStopper():collision_profile =
 種類は今のところこの6つだけで、自分では足せません。
 
 ## 動きと注意点
-当たり方は、両方の設定の弱い方で決まります。こちらが`Block`でも、相手が`Ignore`なら素通りです。思ったように止まらないときは、相手の設定も確かめてください。
+`FindSweepHits`や`FindOverlapHits`に渡す形に入れても、当たる相手は絞れませんでした（v44.10、v44.00）。相手は、結果を受け取ってから条件で選びます（[レイキャストを飛ばす](../../../uefn/02_SceneGraphDesign/Raycast.md)）。
+
+digestの説明では、当たり方は両方の設定の弱い方で決まります。こちらが`Block`でも、相手が`Ignore`なら素通りです。思ったように止まらないときは、相手の設定も確かめてください。
 
 できあいの8つの設定が自分のチャンネルに使っているのは、`stationary`・`dynamic`・`visibility`だけでした（v44.00）。
 

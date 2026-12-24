@@ -186,7 +186,7 @@ death_watch_component<public> := class<final_super>(component):
 | `fort_shield` | 0/100 |
 | `fort_health` | 100/100 |
 
-値は`fort_character.GetHealth()` / `GetShield()`と一致しました。取り出すときは、`/Fortnite.com/FortHealthPipeline`のタグで`GetHealthPool[fort_health_tag]`のようにします。先頭はシールドではなくovershieldなので、添字で取らないでください。
+値は`fort_character.GetHealth()` / `GetShield()`と一致しました。取り出すときは、`/Fortnite.com/FortHealthPipeline`のタグで`GetHealthPool[fort_health_tag]`のようにします。先頭はシールドではなくovershieldなので、インデックスで取らないでください。
 
 プレイヤーに`SendUp`したdamage_eventは、**効いてもconsumedがいつもfalse**です。効いたかどうかは`GetHealth()`の前後差で見ます。
 
@@ -232,7 +232,7 @@ trap_damage_watcher := class:
         if (Causer := Result.Source?, Trap := trap_damage_source[Causer]):
             Print("罠のダメージ: {Result.Amount}")
 
-# 置き場所: レベルに 1 つ置くデバイス。開始時にいる各プレイヤーを購読してから、罠のダメージを与える
+# 置き場所: レベルに 1 つ置くデバイス。開始時にいる各プレイヤーをサブスクライブしてから、罠のダメージを与える
 trap_demo_device := class(creative_device):
 
     var Subscriptions : []cancelable = array{}
@@ -249,7 +249,7 @@ trap_demo_device := class(creative_device):
             Subscription.Cancel()
 ```
 
-`fort_character`などの`damageable`は、`Damage(damage_args)`を受けます。`Damage(Amount)`だけだと、与えた人の情報が残りません。呼び出し側は、`DamagedEvent`を購読してから`DealTrapDamage`を呼びます。
+`fort_character`などの`damageable`は、`Damage(damage_args)`を受けます。`Damage(Amount)`だけだと、与えた人の情報が残りません。呼び出し側は、`DamagedEvent`をサブスクライブしてから`DealTrapDamage`を呼びます。
 
 `Instigator:?game_action_instigator`は与えた人です。agentはそのまま入らないので、`Agent.GetInstigator()`で変換します。受け取る側は`GetInstigatorAgent[]`でagentに戻します。
 

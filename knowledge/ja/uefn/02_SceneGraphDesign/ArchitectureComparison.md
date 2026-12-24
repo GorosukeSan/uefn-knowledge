@@ -19,14 +19,14 @@ scene_eventは兄弟には届かないので、全体への通知はSimulationEn
 機能ごとにフォルダとmoduleを分けて、アクセス指定子で公開する範囲を絞ります。依存は、共通基盤から上の機能への一方向です（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
 
 ### 4. 寿命をはっきりさせて、後片付けは1か所に
-購読のcancelableは寿命ごとに持ちます。そして`OnEndSimulation`、`defer`、終端イベントのどれかで必ず片付けます。
+サブスクライブのcancelableは寿命ごとに持ちます。そして`OnEndSimulation`、`defer`、終端イベントのどれかで必ず片付けます。
 
 途中で打ち切る経路は`race`に集めます。後始末は`defer`か「必ず通る1本の終端」に置きましょう（[SubscriptionAndCancelables](SubscriptionAndCancelables.md) / [ComponentLifecycle](ComponentLifecycle.md) / [LifecycleLayersAndSingleTermination](LifecycleLayersAndSingleTermination.md)）。
 
 ### 5. プレイヤーごとの状態は1か所に集める
 状態IDの集合、slot entity、コントローラーオブジェクトなど、どの形にしても「プレイヤーごとの状態と退出時の掃除」は1か所で持ちます。
 
-途中参加に備えて、今いるプレイヤーを先に処理してから購読します（[PerPlayerEntityPattern](PerPlayerEntityPattern.md) / [PlayerStateTags](PlayerStateTags.md)）。
+途中参加に備えて、今いるプレイヤーを先に処理してからサブスクライブします（[PerPlayerEntityPattern](PerPlayerEntityPattern.md) / [PlayerStateTags](PlayerStateTags.md)）。
 
 ### 6. 配置で組み替えられるようにする
 子entityを設定データにする、Order付きの子entityを並べる、Actionを子に足すだけで増える、タグを付けるだけで対象に入る、といった形です。Verseを書き換えずに、エディターやMCPのレベル構成で組める範囲を広げます（[ChildEntitiesAsData](ChildEntitiesAsData.md) / [EventHubAndActionPlugins](EventHubAndActionPlugins.md) / [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)）。
@@ -78,7 +78,7 @@ NPCの振る舞い、デバイス、いろいろな所をまとめて操作す�
 ## やりがちな失敗
 - ルート直下からSendDownして、兄弟に届かない。
 - 全体配信のイベントを消費して、受け手が順番に依存してしまう。
-- cancelableを捨ててしまい、二重に購読してしまう。
+- cancelableを捨ててしまい、二重にサブスクライブしてしまう。
 - 途中で打ち切られると飛ばされる位置に、後始末を置いてしまう。
 - 1つのentityに、同じ基底のcomponentを2つ付けてしまう。
 

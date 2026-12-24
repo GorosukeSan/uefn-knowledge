@@ -53,7 +53,7 @@ touch_emitter_component<public> := class<final_super>(component):
 | Function | Description |
 | --- | --- |
 | [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity perceptions are attributed to. Can be overridden. |
-| [OnRemovingFromScene](OnRemovingFromScene.md) | Called when the component leaves the scene. |
+| `OnRemovingFromScene` | Called when the component leaves the scene. |
 
 ## Related
 - [touch_detection_event](../touch_detection_event/README.md)

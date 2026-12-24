@@ -27,12 +27,20 @@ NotReadyMessage<localizes>:message = "Not ready"
 # メッシュの付いた entity に付ける
 chest_component<public> := class<final_super>(component):
     OnSimulate<override>()<suspends>:void =
-        Chest := MakeInteractable()
-        Entity.AddComponents(array{Chest})
+        Chest := GetOrAddInteractable()
         loop:
             Agent := Chest.SucceededEvent.Await()
             Wait := Chest.GetRemainingCooldownDurationAffectingAgent(Agent)
             Print("chest opened. next in {Wait} seconds")
+
+    # シーンに入り直したときは、前に付けた物を使う
+    GetOrAddInteractable():basic_interactable_component =
+        if (Existing := Entity.GetComponent[basic_interactable_component]):
+            Existing
+        else:
+            Added := MakeInteractable()
+            Entity.AddComponents(array{Added})
+            Added
 
     MakeInteractable():basic_interactable_component =
         basic_interactable_component:

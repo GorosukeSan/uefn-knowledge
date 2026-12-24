@@ -1,7 +1,89 @@
 # carryable_spawner_device
 
-> 要約: 持ち運べるオブジェクトを体験内にスポーンするデバイス。`enableable` を実装する。
+> 要約: 持ち運べる物を1つ出すデバイスです。拾う・落とす・投げる・ぶつかる・爆発する、のそれぞれをイベントで受け取れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+運んで届ける荷物、投げてぶつける球、持っていると爆発する爆弾のように、「いま誰が持っているか」がルールになる遊びに使います。旗のように、取って届けることを得点にするアイテムなら、[capture_item_spawner_device](../capture_item_spawner_device/README.md)です。
+
+## 使い方
+爆弾の押し付け合いを作ってみます。始まってから20秒で爆発し、最後に持っていた人が失点します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+hot_potato_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    @editable
+    Bomb:carryable_spawner_device = carryable_spawner_device{}
+
+    # 失点の値を入れておく
+    @editable
+    PenaltyScore:score_manager_device = score_manager_device{}
+
+    @editable
+    FuseSeconds:float = 20.0
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array{Bomb.ExplodeEvent.Subscribe(OnExploded)}
+        loop:
+            Agent := StartButton.InteractedWithEvent.Await()
+            if (Starter := player[Agent]):
+                Bomb.Spawn()
+                Bomb.ForcePlayerToCarry(Starter)
+                Sleep(FuseSeconds)
+                # 人を渡さないので、最後に持っていた人が ExplodeEvent に届く
+                Bomb.Explode()
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnExploded(MaybeLoser:?agent, CaughtInBlast:[]agent):void =
+        if (Loser := MaybeLoser?):
+            PenaltyScore.Activate(Loser)
+```
+
+デフォルトの設定では、ゲームの開始時に自動で1つ出て、投げたり落としたりして何かに当たると爆発し、5秒後にまた出てきます。20秒ちょうどで爆発する爆弾にするには、詳細パネルで次の5つをオフにします。
+
+- 「自動的にスポーン」（*Spawn Automatically*）
+- 「自動でリスポーン」（*Respawn Automatically*）
+- 投げて当たったときの爆発（*Explode on Throw Impact*）
+- 「衝突時に爆発」（*Explode on Collision*）
+- 「運搬可能物がダメージを受けるか」（*Carryable Takes Damage*）
+
+`ForcePlayerToCarry`は、離れている人の手元にも物を移します。渡せるのは`agent`ではなく`player`なので、`player[Agent]`で変換してから呼びます。乗り物に乗っている人や、デバイスのフィルターに合わない人では何も起きません。持てたかどうかは`PickUpEvent`で分かります。
+
+いま誰が持っているかは`CarryingAgent`、いまの位置は`CarryableObjectTransform`です。どちらも空のことがあるので、`?`で取り出します。
+
+### 手放したことを受ける
+手放し方によって届くイベントが分かれています。
+
+| イベント | 届くとき |
+| --- | --- |
+| `DropEvent` | 落とした。倒された、乗り物に乗ったなどで落とさせられたときも含む |
+| `ThrowEvent` | 投げた |
+| `ReleaseEvent` | 理由を問わず手放した。上の2つに加えて、消えた、ほかの人に取られた、も含む |
+
+持っている間だけ足を遅くするような処理は、`PickUpEvent`で始めて`ReleaseEvent`で戻します。`DropEvent`だけで戻すと、投げたときに遅いままになります。
+
+### 当たった相手を受ける
+`AgentCollideEvent`は、ダメージが0でも届きます。中身の[carryable_spawner_agent_impact_result](../carryable_spawner_agent_impact_result/README.md)には、当てた人と当たった人、ダメージ、直接投げて当たったのかどうかが入っています。ドッジボールなら、`ImpactedFromThrow?`のときだけアウトにすれば、転がった球に触れた人を除けます。
+
+## 動きと注意点
+- 出せるのは1つだけです。残っている間に`Spawn`を呼んでも増えません。
+- 持っている間に`Despawn`を呼ぶと、手元からも消えます（v44.00）。`Disable`でも、出ている物は消えます。
+- 爆発すると物は無くなります（v44.00）。「自動でリスポーン」がオンなら、デフォルトで5秒後にまた出ます。出す時機をコードで決めるならオフにして、`Spawn`を呼びます。
+- `ExplodeEvent`が渡す`?agent`は、`Explode(Agent)`に渡した人か、壊した人です。どちらもいなければ、最後に持っていた人になります。
+- 体力やダメージの変数は、詳細パネルの設定につながっています。名前が違う物もあり、`ImpactDamage`は*Impact Character Damage*、`CanTakeDamage`は*Takes Damage*です。`ImpactDamage`は、ぶつかる勢いで増減してから相手に入ります。
 
 ## 宣言
 ```verse
@@ -125,42 +207,41 @@ carryable_spawner_device<public> := class<concrete><final>(creative_device_base,
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SpawnEvent` | `SpawnEvent<public>:listenable(tuple()) = external {}` | `Spawn` 関数またはタイマーによって carryable が生成されたときに通知する。 |
-| `ExplodeEvent` | `ExplodeEvent<public>:listenable(tuple(?agent, []agent)) = external {}` | carryable が爆発したときに通知する。引き起こした `agent` がいれば返す。*Explode* 関数に渡した `agent`、または carryable に致命的なダメージを与えた agent がそれにあたる。それ以外の場合は、最後にアイテムを運んでいた `agent` になる。爆発に巻き込まれた `agent` の配列も返す。 |
-| `PickUpEvent` | `PickUpEvent<public>:listenable(agent) = external {}` | `agent` が carryable を拾ったときに通知する。 |
-| `DropEvent` | `DropEvent<public>:listenable(agent) = external {}` | `agent` が carryable を落としたときに通知する。手動で落とした場合に加え、脱落など持ち運びに対応していない状態になって強制的に落とした場合も含む。 |
-| `ThrowEvent` | `ThrowEvent<public>:listenable(agent) = external {}` | `agent` が carryable を投げたときに通知する。 |
-| `ReleaseEvent` | `ReleaseEvent<public>:listenable(agent) = external {}` | `agent` が carryable を持ち運ぶのをやめたときに通知する。落とす、投げる、消滅する、他のプレイヤーに強制的に拾われる場合を含む。 |
-| `AgentCollideEvent` | `AgentCollideEvent<public>:listenable(carryable_spawner_agent_impact_result) = external {}` | carryable が agent に衝突したときに通知する。与えるダメージは、衝突時の速度と device の *Impact Damage* 設定に基づく。この event は、与えるダメージが 0 でも発火する。 |
-| `CarryingAgent` | `var<private> CarryingAgent<public>:?agent = external {}` | carryable を持ち運んでいる `agent` がいれば、その `agent`。 |
-| `CarryableObjectTransform` | `var<private> CarryableObjectTransform<public>:?(/UnrealEngine.com/Temporary/SpatialMath:)transform = external {}` | carryable がワールド内に存在する場合の、carryable の transform。 |
-| `InitialSpawnVelocity` | `var InitialSpawnVelocity<public>:float = external {}` | device の *Initial Spawn Velocity* オプションに対応する。carryable が最初に生成されるときに与える速度（メートル毎秒）。 |
-| `InitialSpawnAngle` | `var InitialSpawnAngle<public>:float = external {}` | device の *Initial Spawn Angle* オプションに対応する。carryable が最初に生成されるとき、ランダムに放り出される方向を決める円錐の角度（度）。 |
-| `CanTakeDamage` | `var CanTakeDamage<public>:logic = external {}` | device の *Takes Damage* オプションに対応する。carryable がダメージを受けるか（破壊できるか）どうか。 |
-| `StartingHealth` | `var StartingHealth<public>:float = external {}` | device の *Starting Health* オプションに対応する。carryable が生成されたときの体力。 |
-| `ImpactDamage` | `var ImpactDamage<public>:float = external {}` | device の *Impact Character Damage* オプションに対応する。carryable が当たったキャラクターに与えるダメージ量。実際に与えるダメージは、この値を衝撃の大きさに応じて増減して計算する。 |
-| `ImpactEnvironmentalDamage` | `var ImpactEnvironmentalDamage<public>:float = external {}` | device の *Impact Environmental Damage* オプションに対応する。carryable が当たったワールド内の物に与えるダメージ量。実際に与えるダメージは、この値を衝撃の大きさに応じて増減して計算する。 |
-| `ExplosionDamage` | `var ExplosionDamage<public>:float = external {}` | device の *Explosion Character Damage* オプションに対応する。carryable の爆発に巻き込まれたキャラクターに与えるダメージ量。 |
-| `ExplosionEnvironmentalDamage` | `var ExplosionEnvironmentalDamage<public>:float = external {}` | device の *Explosion Environmental Damage* オプションに対応する。carryable の爆発に巻き込まれたワールド内の物に与えるダメージ量。 |
-| `ExplosionRadius` | `var ExplosionRadius<public>:float = external {}` | device の *Explosion Radius* オプションに対応する。carryable の爆発の半径（メートル）。 |
-| `ExplosionImpulse` | `var ExplosionImpulse<public>:float = external {}` | device の *Explosion Impulse* オプションに対応する。carryable の爆発が与えるノックバックの衝撃の強さ。 |
+| `SpawnEvent` | `listenable(tuple())` | 物が出たときに届く。`Spawn`でも、タイマーでも届く。 |
+| `ExplodeEvent` | `listenable(tuple(?agent, []agent))` | 爆発したときに届く。爆発させた人（いなければ最後に持っていた人）と、巻き込まれた人の配列を渡す。 |
+| `PickUpEvent` | `listenable(agent)` | 拾ったときに届く。拾った人を渡す。 |
+| `DropEvent` | `listenable(agent)` | 落としたときに届く。倒されるなどして落とさせられたときも含む。 |
+| `ThrowEvent` | `listenable(agent)` | 投げたときに届く。投げた人を渡す。 |
+| `ReleaseEvent` | `listenable(agent)` | 理由を問わず、持つのをやめたときに届く。 |
+| `AgentCollideEvent` | `listenable(carryable_spawner_agent_impact_result)` | 人に当たったときに届く。ダメージが0でも届く。 |
+| `CarryingAgent` | `?agent` | いま持っている人。いなければ`false`。読むだけ。 |
+| `CarryableObjectTransform` | `?(/UnrealEngine.com/Temporary/SpatialMath:)transform` | いまの位置と向き。物が無ければ`false`。読むだけ。 |
+| `InitialSpawnVelocity` | `var float` | 出た瞬間に与える速さ（メートル毎秒）。 |
+| `InitialSpawnAngle` | `var float` | 出るときに、ばらけて飛ぶ方向の広さ（円錐の角度、度）。 |
+| `CanTakeDamage` | `var logic` | ダメージを受けるか（壊せるか）どうか。 |
+| `StartingHealth` | `var float` | 出たときの体力。 |
+| `ImpactDamage` | `var float` | ぶつかった相手に与えるダメージ。実際の量は、当たりの強さで増減する。 |
+| `ImpactEnvironmentalDamage` | `var float` | ぶつかった物に与えるダメージ。実際の量は、当たりの強さで増減する。 |
+| `ExplosionDamage` | `var float` | 爆発に巻き込まれた人に与えるダメージ。 |
+| `ExplosionEnvironmentalDamage` | `var float` | 爆発に巻き込まれた物に与えるダメージ。 |
+| `ExplosionRadius` | `var float` | 爆発の半径（メートル）。 |
+| `ExplosionImpulse` | `var float` | 爆発で吹き飛ばす強さ。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Spawn](Spawn.md) | キャリアブルがまだ存在しなければ、このデバイスからスポーンする。 |
-| [Despawn](Despawn.md) | キャリアブルが存在すれば消す（デスポーン）。 |
-| [IsSpawned](IsSpawned.md) | キャリアブルがワールドに存在しなければ失敗する（`<decides>`）。 |
-| [Explode](Explode.md) | キャリアブルが存在すれば爆発させる。`Agent` を渡すオーバーロードもある。 |
-| [ForcePlayerToCarry](ForcePlayerToCarry.md) | 指定した `player` にキャリアブルを持たせ、手元へテレポートする。ビークル内など持てない状態や、デバイスのフィルターを通らない場合は無視される。 |
-| `SetCarryableMesh` | キャリアブルのメッシュを設定する。スポーン済みなら即時反映され、以後スポーンするものにも適用される。 |
-| `SetCarryableMaterial` | キャリアブルのマテリアルを設定する。`Index` で適用するマテリアルスロットを指定する。スポーン済みなら即時反映され、以後スポーンするものにも適用される。 |
-| [Enable](Enable.md) | このデバイスを有効にし、入力の待ち受けとイベント送信を行えるようにする。 |
-| [Disable](Disable.md) | このデバイスを無効にし、入力の待ち受けとイベント送信を止める。無効の間、存在するキャリアブルはスポーン解除される。 |
-| [IsEnabled](IsEnabled.md) | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| `Spawn` | 物を出す。すでにあれば何もしない。 |
+| `Despawn` | 出ている物を消す。 |
+| `IsSpawned` | 物が出ていれば成功する。 |
+| `Explode` | 爆発させる。`Agent`を渡すと、その人が爆発させたことになる。 |
+| `ForcePlayerToCarry` | 渡した人の手元へ移して、持たせる。持てない状態なら何もしない。 |
+| `SetCarryableMesh` | 物のメッシュを変える。出ている物にも、これから出る物にも効く。 |
+| `SetCarryableMaterial` | 物のマテリアルを変える。`?Index`はメッシュの何番目のマテリアルか。出ている物にも、これから出る物にも効く。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。出ている物も消える。 |
+| `IsEnabled` | 有効なら成功し、無効なら失敗する。 |
 
-## 実機での挙動
-- v44.00: エディタのアセットから配置すると、置いたときのスクリプトのエラー（CurrentMinigame を読めない）が返るが、デバイスは置かれていて動く。持たせている間の Despawn で IsSpawned は 0 になる
-<!-- CHK:BEGIN -->
+## 関連
+- [従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)

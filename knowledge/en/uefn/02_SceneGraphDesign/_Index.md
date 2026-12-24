@@ -59,5 +59,6 @@ How to structure entities and components, event flow, lifecycle, runtime constru
 - [SceneGraphInputSubscription](SceneGraphInputSubscription.md) — Scene Graph Input (entities receive input as scene_events; experimental in v44.00)
 - [NavigationFindPath](NavigationFindPath.md) — Scene Graph Navigation pathfinding (FindPath; experimental in v44.00)
 - [MeshCollision](MeshCollision.md) — Making an invisible wall (Queryable decides whether people are blocked)
+- [Raycast](Raycast.md) — Casting a line to find what a player looks at or where a shot lands (which settings work, and how to filter hits)
 - [MeshPartHandle](MeshPartHandle.md) — Finding out who was hit through a handle
 - [AbilityParticles](AbilityParticles.md) — Attach a Niagara effect to hands or head with Verse only

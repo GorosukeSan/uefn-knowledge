@@ -7,7 +7,7 @@
 
 ショップで「コストは消費したのに、付与に失敗した」となると、プレイヤーはお金だけ失ってしまいます。返金する処理を手で書くこともできますが、書き忘れや漏れが起きやすいです。
 
-Verseには、失敗したら書き換えを巻き戻すトランザクションがあります。ただし、戻せるのは`<transacts>`の操作だけです。
+Verseには、失敗したら書き換えをロールバックするトランザクションがあります。ただし、戻せるのは`<transacts>`の操作だけです。
 
 戻せないno_rollbackな操作には、一部の通貨消費API、引数付きの`<localizes>`メッセージ生成、デバイスのActivate類などがあります。これらは失敗コンテキストの中では呼べず、3512になります。
 
@@ -97,7 +97,7 @@ TryPayは、先にGoldを引いてから、残高が0以上かを確認してい
 
 `set`を含む式は、`<transacts>`の文脈でしか使えません。関数に指定子を付けないとno_rollbackになるので、状態を書き換える関数には`<transacts>`を明示してください（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)の6）。
 
-SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すれば巻き戻ります。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelは購読が残ったままでした。読みやすさを考えると、購読とcancelableの保存は失敗コンテキストの外で行う方がオススメです。
+SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すればロールバックされます。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelはサブスクライブが残ったままでした。読みやすさを考えると、サブスクライブとcancelableの保存は失敗コンテキストの外で行う方がオススメです。
 
 ## やってしまいがちな書き方
 

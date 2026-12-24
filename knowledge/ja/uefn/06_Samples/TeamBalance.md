@@ -81,7 +81,7 @@ team_balance_component<public> := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. 始まったら参加の通知を購読し、すぐに`ShuffleTeams`で今いる全員を分けます。
+1. 始まったら参加の通知をサブスクライブし、すぐに`ShuffleTeams`で今いる全員を分けます。
 2. `ShuffleTeams`は全員の順番を混ぜて、トランプを配るように1人ずつ順にチームへ入れます。
 3. 途中で人が来たら、チームごとの人数を数えて、いちばん少ないチームへ入れます。
 
@@ -94,7 +94,7 @@ team_balance_component<public> := class<final_super>(component):
             Player
         Members.Length
 ```
-人数を自分の変数で持つと、退出やほかの仕掛けによるチーム変更のたびに合わせる必要があります。1か所でも忘れると、ずっとずれたままです。所属はチームの側が知っているので、要るときに聞いて数えれば、退出の通知を購読しなくても済みます。
+人数を自分の変数で持つと、退出やほかの仕掛けによるチーム変更のたびに合わせる必要があります。1か所でも忘れると、ずっとずれたままです。所属はチームの側が知っているので、要るときに聞いて数えれば、退出の通知をサブスクライブしなくても済みます。
 
 `for`は値の配列を返し、条件から外れた人は配列に入りません。そのため、残った配列の長さがそのまま人数です。判定を本体の`if`に移すと、外れた人の分も要素が1つできて、いつも全員の数になってしまいます（[for](../../verse-language/for.md)）。
 
@@ -132,7 +132,7 @@ team_balance_component<public> := class<final_super>(component):
 ```verse
                 if (Collection.AddToTeam[Player, Team]) {}
 ```
-`AddToTeam`は失敗する可能性がある関数なので、`if`の条件で呼びます。ここで「失敗したときだけ知らせたい」と`if (not Collection.AddToTeam[…])`にするのは間違いです。`not`の中で成功した書き換えは巻き戻るので、チームが変わりません（[not](../../verse-language/not.md)）。
+`AddToTeam`は失敗する可能性がある関数なので、`if`の条件で呼びます。ここで「失敗したときだけ知らせたい」と`if (not Collection.AddToTeam[…])`にするのは間違いです。`not`の中で成功した書き換えはロールバックされるので、チームが変わりません（[not](../../verse-language/not.md)）。
 
 失敗するのは、渡したチームがその`fort_team_collection`のモノでないときです。ここでは同じ`Collection`から取ったチームを渡しているので、空の`{}`にしています。
 
@@ -144,7 +144,7 @@ team_balance_component<public> := class<final_super>(component):
             Playspace.GetTeamCollection().AddToTeam[Player, Team]
         then:
 ```
-どれが失敗しても「チームを変えない」で同じなので、ネストせずに並べています。`AddToTeam`はいちばん後ろなので、後の条件が外れて巻き戻ることもありません。
+どれが失敗しても「チームを変えない」で同じなので、ネストせずに並べています。`AddToTeam`はいちばん後ろなので、後の条件が外れてロールバックされることもありません。
 
 ## 置き方
 1. 島の設定で、チームの数を`TeamCount`以上にします。
@@ -153,7 +153,7 @@ team_balance_component<public> := class<final_super>(component):
 
 ## 「こうしたい」のとき
 ### ラウンドごとに分け直したい
-`using { /Fortnite.com/Game }`を足し、`OnBeginSimulation`の`ShuffleTeams()`を消して、ラウンド開始の購読に替えます。
+`using { /Fortnite.com/Game }`を足し、`OnBeginSimulation`の`ShuffleTeams()`を消して、ラウンド開始のサブスクライブに替えます。
 
 ```verse
         # OnBeginSimulation の if の後に足す
@@ -163,13 +163,13 @@ team_balance_component<public> := class<final_super>(component):
     OnRoundStarted<private>()<suspends>:void =
         ShuffleTeams()
 ```
-`SubscribeRoundStarted`は、ラウンドの途中で購読するとすぐに呼ばれます。そのため、最初の1回を別に呼ぶ必要はありません。
+`SubscribeRoundStarted`は、ラウンドの途中でサブスクライブするとすぐに呼ばれます。そのため、最初の1回を別に呼ぶ必要はありません。
 
 ### 誰かが抜けて差が開いたら、1人移したい
-元のコードは、抜けた後の偏りを次に来た人で埋めます。待たずに直す場合は、退出も購読します。
+元のコードは、抜けた後の偏りを次に来た人で埋めます。待たずに直す場合は、退出もサブスクライブします。
 
 ```verse
-            # OnBeginSimulation の購読を差し替える
+            # OnBeginSimulation のサブスクライブを差し替える
             set Subscriptions = array:
                 Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded)
                 Playspace.PlayerRemovedEvent().Subscribe(OnPlayerRemoved)

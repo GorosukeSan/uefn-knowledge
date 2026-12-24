@@ -1,7 +1,13 @@
 # gameplay_camera_fixed_angle_device
 
-> 要約: 固定した角度に基づいてカメラの視点と回転を更新するデバイス。`gameplay_camera_device` を継承する。
+> 要約: 決めた角度のままプレイヤーに付いていくカメラデバイスです。見下ろしや横スクロールの画面を作れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+画面の向きを変えずに、広い場所を歩かせたいときに使います。カメラの場所まで固定したいなら[gameplay_camera_fixed_point_device](../gameplay_camera_fixed_point_device/README.md)です。
+
+## 使い方
+付け外しは[gameplay_camera_device](../gameplay_camera_device/README.md)の関数で行います。横スクロールのゲームなら、動ける方向を絞るデバイスと組み合わせます。遠近のない画面にする設定も、デバイスの「投影モード」にあります（[カメラデバイスでの演出](../../../uefn/03_UI_Presentation/CameraDevices.md)の12）。
 
 ## 宣言
 ```verse
@@ -9,6 +15,5 @@
 gameplay_camera_fixed_angle_device<public> := class<concrete><final>(gameplay_camera_device):
 ```
 
-## 挙動のまとめ
-- 視点は `fort_character.GetGlobalViewTransform()` で確かめた（プレイヤーの子孫の camera_component の数は、どのデバイスを足しても 1 のまま。デバイスのカメラは Scene Graph の camera_component として見えない）。
-- Scene Graph のカメラ（`camera_director_component.AddCamera`）とは別の仕組み。プレイヤーの子孫の camera_component は 1 のまま。
+## 関連
+- [gameplay_camera_device](../gameplay_camera_device/README.md)

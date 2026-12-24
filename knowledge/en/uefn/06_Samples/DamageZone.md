@@ -217,7 +217,8 @@ The wait is kept per body, so a player who steps on gets the first hit at the ne
 ```
 
 ## Anti-patterns
-- Expecting health to drop first. `Damage` takes from the shield when there is one ([Damage](../../verse-api/Fortnite/damageable/Damage.md)). Passing only an amount also carries no information about who dealt it.
+- Expecting damage right after a respawn. With default island settings, health did not drop for about 5 seconds after a respawn, even on the floor (v44.10). `DamagedEvent` still arrives during that time, with an amount of 0.
+- Expecting health to drop first. `Damage` takes from the shield when there is one ([Damage](../../verse-api/Fortnite/damageable/README.md)). Passing only an amount also carries no information about who dealt it.
 - Relying on an exact interval. `Sleep` returns on an update after the requested time, so the interval is slightly longer than `IntervalSeconds`.
 - Placing spawn points inside the floor. Players who are inside from the start produce no enter event ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 - Adding meshes later. They are collected once at the start, so a mesh added afterwards is not part of the floor.

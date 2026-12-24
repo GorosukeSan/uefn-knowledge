@@ -1,7 +1,12 @@
 # uncommon_rarity
 
-> Summary: uncommon_rarity
+> Summary: The second lowest rarity: uncommon, green.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Set `uncommon_rarity{}` in `Rarity` of a [rarity_component](../rarity_component/README.md). `uncommon_rarity[Rank]` also succeeds for rare and above, so it alone expresses "everything except common".
+
+Its color is a deep green, (0.083, 0.176, 0.024) in linear values (v44.00). See [rarity](../rarity/README.md) for comparing ranks.
 
 ## Declaration
 ```verse
@@ -13,23 +18,6 @@ uncommon_rarity<public> := class<allocates>(common_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Color of uncommon_rarity and cast to common_rarity` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Create an entity with uncommon_rarity
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := uncommon_rarity{}}
-
-# Whether it is uncommon_rarity or higher
-IsAtLeast(R:rarity)<decides><reads>:uncommon_rarity =
-    uncommon_rarity[R]
-```
+| `Color` | `color` | The color of this rank. |

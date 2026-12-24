@@ -35,7 +35,7 @@ v44.00では、エディタ内のUnreal Assistantから外部のAIエージェ�
 
 Generate Client Configを押すと、`.../Fortnite/FortniteGame`に`.mcp.json`が作られます。AIのCLIやアプリは、その`.mcp.json`があるフォルダから起動してください。
 
-既定のポート8000がほかのサービスとぶつかるときは、同じ画面でポートを変えます。サーバーの起動・停止は、ドキュメントではエディタを閉じて開き直す手順です。同じ画面にはStart Serverボタンもあります。
+デフォルトのポート8000がほかのサービスとぶつかるときは、同じ画面でポートを変えます。サーバーの起動・停止は、ドキュメントではエディタを閉じて開き直す手順です。同じ画面にはStart Serverボタンもあります。
 
 ### 認証がないことに注意
 
@@ -63,7 +63,7 @@ Generate Client Configを押すと、`.../Fortnite/FortniteGame`に`.mcp.json`�
 
 Customの欄には、資格情報を書かないでください。パネルとエディタのログに表示されてしまいます。秘密の情報は、環境変数かエージェント自身の設定ファイルで渡します。
 
-Windowsでは、npmの入れ先（`npm config get prefix`、既定は`%APPDATA%\npm`）がPATHに無いと見つけてもらえません。Customに`.cmd`のフルパスを書くか（`%APPDATA%`は展開されません）、PATHに足してから、ランチャーをトレイからも終了して起動し直してください。
+Windowsでは、npmの入れ先（`npm config get prefix`、デフォルトは`%APPDATA%\npm`）がPATHに無いと見つけてもらえません。Customに`.cmd`のフルパスを書くか（`%APPDATA%`は展開されません）、PATHに足してから、ランチャーをトレイからも終了して起動し直してください。
 
 「30秒答えない」と出たら、指定したコマンドがACPアダプターかを確かめます。終了コードしか出ないときは、コンソールで`Log LogAIAssistant Verbose`にしてOutput Logを見ます。パネルが見えない、編集が反映されて見えないというときは、MCPサーバーが動いているかを疑いましょう。ちなみに、入力欄のEnterは改行で、送信は矢印ボタンです。
 

@@ -1,7 +1,12 @@
 # loot_weight_calculator_fixed
 
-> Summary: A `loot_weight_calculator` that returns the same weight for every `loot_context`.
+> Summary: The simplest choice: always the same weight.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
+
+## When to use it
+Set it in an option's `WeightCalculator`, as in `loot_weight_calculator_fixed{Weight := 3.0}`. An option without one counts as 1.0, so your baseline options do not need it.
+
+Weights are ratios to the other options. An option set to 0 never came out in testing (v44.00), so you can switch something off without deleting it.
 
 ## Declaration
 ```verse
@@ -21,14 +26,11 @@ loot_weight_calculator_fixed<public> := class<final>(loot_weight_calculator):
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Weight` `@editable` | `Weight<public>:type {_X:float where 0.000000 <= _X, _X <= Inf} = external {}` | The weight returned by `GetWeight`. |
+| `Weight` | `type {_X:float where 0.000000 <= _X, _X <= Inf}` | The weight, 0 or more. `Inf` is allowed. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetWeight](GetWeight.md) | Returns `Weight`, ignoring `Context`. |
-
-## Notes
-- Experimental (`@experimental`) feature.
+| `GetWeight` | Returns `Weight`. |

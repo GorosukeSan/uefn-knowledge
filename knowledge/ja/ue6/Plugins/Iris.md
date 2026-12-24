@@ -13,7 +13,7 @@ UPROPERTYと`GetLifetimeReplicatedProps`を使う普通のコードは、ほぼ�
 
 ### 有効にする
 
-Irisはビルドに含まれていますが、実行時は既定で無効です。使うにはプラグインの有効化に加えて、次の2つのCVarが必要です。`net.Iris.UseIrisReplication=1`と、`net.SubObjects.DefaultUseSubObjectReplicationList=1`です。
+Irisはビルドに含まれていますが、実行時はデフォルトで無効です。使うにはプラグインの有効化に加えて、次の2つのCVarが必要です。`net.Iris.UseIrisReplication=1`と、`net.SubObjects.DefaultUseSubObjectReplicationList=1`です。
 
 1. `.uproject`でIrisプラグイン（Beta）を有効にします。
 2. `DefaultEngine.ini`に次を足します。
@@ -41,7 +41,7 @@ Net.IsPushModelEnabled=1
 | `IsNetRelevantFor`の上書き | 呼ばれない。フィルタやグループで表す |
 | ReplicationGraph | 作られない |
 | `FFastArraySerializer` | そのまま動く。新しく書くなら`FIrisFastArraySerializer` |
-| `ForceNetUpdate` | `net.Iris.EnableForceNetUpdate`は既定false |
+| `ForceNetUpdate` | `net.Iris.EnableForceNetUpdate`はデフォルトfalse |
 
 構造体をリストに追加する場合は、次の形です。
 
@@ -64,7 +64,7 @@ Net.IsPushModelEnabled=1
 
 Pollの頻度、フィルタ、差分圧縮を、クラスごとに指定しています。フィルタの`None`は常に関連、`NotRouted`は送らないという意味です。
 
-標準の空間フィルタは`Spatial`で、セルは20000、カリング距離の既定は15000です。差分圧縮の既定の対象は、Pawn、PlayerStateなどに限られます。
+標準の空間フィルタは`Spatial`で、セルは20000、カリング距離のデフォルトは15000です。差分圧縮のデフォルトの対象は、Pawn、PlayerStateなどに限られます。
 
 チーム専用にしたい場合は、`UReplicationSystem`でグループを作り、`AddInclusionFilterGroup`と`SetGroupFilterStatus`を使います。
 
@@ -82,7 +82,7 @@ Scene Graphのentityは、1つが1つのルートオブジェクトになりま�
 
 サブオブジェクトは、登録済みリストに入れていないと届きません。
 
-Push Modelの既定は実質オフです（`Net.IsPushModelEnabled`はfalse、`bWithPushModel`はエディタのみ）。宣言しておいて`MARK_PROPERTY_DIRTY`を忘れると、届かないので気をつけてください。
+Push Modelのデフォルトは実質オフです（`Net.IsPushModelEnabled`はfalse、`bWithPushModel`はエディタのみ）。宣言しておいて`MARK_PROPERTY_DIRTY`を忘れると、届かないので気をつけてください。
 
 `bAlwaysRelevant`などのアクターの`NetPriority`を1.0未満にすると、ensureになります。配置済みで`DORM_Initial`のアクターは、Flushするまで登録されません。
 

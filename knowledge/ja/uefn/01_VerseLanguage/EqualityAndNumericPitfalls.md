@@ -100,7 +100,7 @@ score_math<public> := class:
         else:
             0
 
-    # float → int は失敗しうるので [] で呼び、or で既定値を付ける
+    # float → int は失敗しうるので [] で呼び、or でデフォルト値を付ける
     ToWhole<public>(Value:float):int =
         Floor[Value] or 0
 

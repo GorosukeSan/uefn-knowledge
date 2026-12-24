@@ -1,17 +1,17 @@
 # Chaos: 物理の設定・非同期物理・破壊・ネットワーク予測（UE6）
 
-> 要約: 非同期物理を切り替えても効かない、壊れた破片の位置が取れない、といった場合の原因と、UE6のChaosの既定値を紹介します。
+> 要約: 非同期物理を切り替えても効かない、壊れた破片の位置が取れない、といった場合の原因と、UE6のChaosのデフォルト値を紹介します。
 > 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
 剛体、破壊（Geometry Collection）、布、肉（Flesh）、車両、ネットワーク物理をまとめて持つ物理エンジンです。剛体の中核はエンジン本体にあって、ほかは多くがプラグインになっています。
 
-| 機能 | プラグイン | 状態・既定 |
+| 機能 | プラグイン | 状態・デフォルト |
 |---|---|---|
-| 破壊ツール | ChaosEditor（Geometry Collectionも依存で有効になる） | Beta、既定で有効 |
-| 布（従来型） | Chaos Cloth | 既定で有効 |
-| 布（Cloth Asset / Outfit） | ChaosClothAsset / ChaosOutfitAsset | 既定で無効（OutfitはBeta） |
+| 破壊ツール | ChaosEditor（Geometry Collectionも依存で有効になる） | Beta、デフォルトで有効 |
+| 布（従来型） | Chaos Cloth | デフォルトで有効 |
+| 布（Cloth Asset / Outfit） | ChaosClothAsset / ChaosOutfitAsset | デフォルトで無効（OutfitはBeta） |
 | 車両 | ChaosVehiclesPlugin / ChaosModularVehicle | Experimental、無効 |
 | 肉・変形体 | ChaosFlesh | Experimental、無効 |
 | 物理で姿勢を追従 | PhysicsControl | 正式版 |
@@ -20,9 +20,9 @@
 
 ## 使い方
 
-### 主な既定値
+### 主なデフォルト値
 
-| 設定 | 既定 |
+| 設定 | デフォルト |
 |---|---|
 | 重力 | -980 |
 | 非同期物理（`bTickPhysicsAsync`） | 無効（固定dtは1/30秒） |
@@ -37,7 +37,7 @@
 1. プロジェクト設定 > Physics > Framerateで`Tick Physics Async`をONにします。ワールドを作り直すと反映されます。
 2. アクターかコンポーネントの`bAsyncPhysicsTickEnabled`をtrueにします。
 3. `AsyncPhysicsTickActor` / `AsyncPhysicsTickComponent`（BlueprintではAsync Physics Tick）で、力やトルクを加えます。
-4. 表示は補間されます（`p.UseAsyncInterpolation`）。遅れは固定dt × `p.AsyncInterpolationMultiplier`（既定2）です。
+4. 表示は補間されます（`p.UseAsyncInterpolation`）。遅れは固定dt × `p.AsyncInterpolationMultiplier`（デフォルト2）です。
 
 ### 剛体をネットワークで予測する
 
@@ -62,9 +62,9 @@ gc.set_notify_breaks(True)
 gc.on_chaos_break_event.add_callable(on_break)
 ```
 
-割れたことを受け取りたい場合は、`bNotifyBreaks`（既定false）をtrueにします。そのうえで、割れたときに呼ぶ関数を登録してあげます。
+割れたことを受け取りたい場合は、`bNotifyBreaks`（デフォルトfalse）をtrueにします。そのうえで、割れたときに呼ぶ関数を登録してあげます。
 
-参考までに、1 mの立方体を41片に割ったもの（密度2500）を床に落とすと、次のようになりました。既定のしきい値のまま、約10 m/sの着地で6片、約24 m/sで全部割れています。
+参考までに、1 mの立方体を41片に割ったもの（密度2500）を床に落とすと、次のようになりました。デフォルトのしきい値のまま、約10 m/sの着地で6片、約24 m/sで全部割れています。
 
 ### Physics AssetをMCPで編集する
 
@@ -88,7 +88,7 @@ ExperimentalのPhysicsToolsetsを有効にすると、`PhysicsAssetToolset`が�
 
 `bTickPhysicsAsync`はワールド作成時に決まるので、実行中に切り替えても効きません。
 
-設定画面の`bSubsteppingAsync`は、参照しているコードが見当たりません（2026-11のmain）。`p.Chaos.Solver.Iterations.*`は既定が-1（プロジェクト設定を使う）で、値を入れると全ソルバーを上書きします。
+設定画面の`bSubsteppingAsync`は、参照しているコードが見当たりません（2026-11のmain）。`p.Chaos.Solver.Iterations.*`はデフォルトが-1（プロジェクト設定を使う）で、値を入れると全ソルバーを上書きします。
 
 `GeometryCollectionActor`は、破片が落ちてもアクターの位置が変わりません。壊れた先の位置を知りたい場合は、ルートのtransformを`GetRootCurrentTransform`で読みます。
 

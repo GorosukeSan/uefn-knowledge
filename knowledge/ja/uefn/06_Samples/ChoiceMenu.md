@@ -154,7 +154,7 @@ choice_menu_device := class(creative_device):
 
 ## 全体の流れ
 1. ボタンの仕掛けが使われたら、まだ開いていない人の`Run`を`spawn`します。
-2. `Ask`が`Choices`の数だけボタンを作り、番号を覚えた受け口を購読します。
+2. `Ask`が`Choices`の数だけボタンを作り、番号を覚えた受け口をサブスクライブします。
 3. 押される、本人が抜ける、仕掛けが終わる、のどれかまで待って`?int`を返します。
 4. 番号があれば、`Run`が`ChosenSignal`で知らせます。
 
@@ -170,16 +170,16 @@ menu_click_relay := class:
     OnClicked(Message:widget_message):void =
         Picked.Signal(Index)
 ```
-`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つobjectをボタンごとに作り、そのメソッドを購読します。ラムダやネスト関数で番号を閉じ込める書き方は、v44.10の時点では使えません（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つobjectをボタンごとに作り、そのメソッドをサブスクライブします。ラムダやネスト関数で番号を閉じ込める書き方は、v44.10の時点では使えません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 全部の受け口が同じ`Picked`に流すので、待つ側は1か所です。
 
-### forで配列を作り、次のforで購読する
+### forで配列を作り、次のforでサブスクライブする
 ```verse
             Buttons := for (Choice : Choices):
                 button_loud{DefaultText := Choice.Label}
 ```
-`for`は本体の値を集めた配列を返すので、「選択肢の並び」がそのまま「ボタンの並び」になります（[for](../../verse-language/for.md)）。次の`for`で添字と一緒に回して購読し、`cancelable`を集めます。並び順が同じなので、添字がそのまま選んだ番号です。
+`for`は本体の値を集めた配列を返すので、「選択肢の並び」がそのまま「ボタンの並び」になります（[for](../../verse-language/for.md)）。次の`for`でインデックスと一緒に回してサブスクライブし、`cancelable`を集めます。並び順が同じなので、インデックスがそのまま選んだ番号です。
 
 ### 答えは?intで返す
 ```verse
@@ -197,7 +197,7 @@ menu_click_relay := class:
                 for (Click : Clicks):
                     Click.Cancel()
 ```
-`defer`は、書いたブロックを抜けるときに実行されます。ここでは`if`の中なので、`Result`を返すより前に窓と購読が片付きます。`ChosenSignal`を受けた側が処理を始めるときには、メニューは残っていません（[defer](../../verse-language/defer.md)）。
+`defer`は、書いたブロックを抜けるときに実行されます。ここでは`if`の中なので、`Result`を返すより前に窓とサブスクライブが片付きます。`ChosenSignal`を受けた側が処理を始めるときには、メニューは残っていません（[defer](../../verse-language/defer.md)）。
 
 開いている印の`defer`は`Run`の先頭にあり、知らせ終わってから下ろします。
 
@@ -213,7 +213,7 @@ menu_click_relay := class:
 `Signal`はためておかれないので、`Picked.Await()`に着く前に鳴った分は受け取れません。`Await`の前の待ちは、これ以上増やさないでください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ### 閉じる理由を3つ並べる
-`AwaitPick`の`race`には、ボタン待ち、本人の退出、`CloseEvent`を並べています。どれかが終わると残りは取り消されます（[race](../../verse-language/race.md)）。`spawn`した`Run`は購読を解いても止まらないので、`OnEnd`の`CloseEvent.Signal()`が無いと開いたまま残ります。
+`AwaitPick`の`race`には、ボタン待ち、本人の退出、`CloseEvent`を並べています。どれかが終わると残りは取り消されます（[race](../../verse-language/race.md)）。`spawn`した`Run`はサブスクライブを解除しても止まらないので、`OnEnd`の`CloseEvent.Signal()`が無いと開いたまま残ります。
 
 `race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
 

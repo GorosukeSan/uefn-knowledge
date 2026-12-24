@@ -25,7 +25,7 @@
 
 ### 3. 「いま中にいる人」は発火時点で問い合わせる
 
-一斉移動などは、トリガーが発火した瞬間の`volume_device.GetAgentsInVolume()`で対象を決めます。Enterの積み上げに頼らないでください。入口のVolumeではexitedを購読しません。開始時のテレポート直後に必ず来てしまうからです。
+一斉移動などは、トリガーが発火した瞬間の`volume_device.GetAgentsInVolume()`で対象を決めます。Enterの積み上げに頼らないでください。入口のVolumeではexitedをサブスクライブしません。開始時のテレポート直後に必ず来てしまうからです。
 
 ### 4. 重なったentityからプレイヤーを取り出す共通関数を1つ持つ
 
@@ -138,7 +138,7 @@ roster_component<public> := class<final_super>(component):
 
 Volumeの入退場イベントの一般的な性質は、[02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)にあります。HUDの非表示のような効果が出現直後に外れる話は、5の後半を見てください。
 
-### 10. 状態IDの変化は「購読して列に積み、待ち手が順に報告」にする
+### 10. 状態IDの変化は「サブスクライブして列に積み、待ち手が順に報告」にする
 
 1つの処理の中で状態IDを何個も変える箇所では、通知が抜けることがあります。区画の切り替えで全員のIDを付け外しする、区画IDと所属を続けて付ける、などです。Signalはキューされないので、報告係がAwaitのループで1つずつ待ち、報告の途中に`Sleep`などの別の待ちがあると、その間に来たSignalは失われます。
 

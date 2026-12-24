@@ -1,57 +1,62 @@
 # mesh_part_handle
 
-> Summary: Refers to the mesh_component and optional mesh_part at one end of a sweep_hit, overlap_hit or collision_hit, without granting access to them.
+> Summary: The reference in a hit result that says which mesh was hit. `GetEntity[]` gives the `entity`, `GetComponent[]` gives the mesh.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
+## When to use it
+It arrives as `SourceMeshHandle` (your side) and `TargetMeshHandle` (the other side) of an [overlap_hit](../overlap_hit/README.md), [sweep_hit](../sweep_hit/README.md) or [collision_hit](../collision_hit/README.md). Use `GetEntity[]` for who was hit and `GetComponent[]` for which mesh. Despite the name, there is no usable function yet that returns the part.
+
+## How to use it
+This checks what an entity would hit first if it moved forward.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+# Attach to an entity that has a mesh
+bumper_component<public> := class<final_super>(component):
+    @editable
+    ReachCentimeters:float = 300.0
+
+    CheckAhead<public>():void =
+        Ahead := Entity.GetGlobalTransform().Rotation.GetForwardAxis() * ReachCentimeters
+        # Hits come nearest first, so the first one that is not this entity is what it hits first
+        Targets := for:
+            Hit : Entity.FindSweepHits(Ahead)
+            Other := Hit.TargetMeshHandle.GetEntity[]
+            Other <> Entity
+        do:
+            Hit.TargetMeshHandle
+        if (First := Targets[0]):
+            if (First.GetComponent[]):
+                Print("a mesh such as a box or a floor is in the way")
+            else:
+                Print("a person is in the way")
+```
+
+The failure of `GetComponent[]` is used as an answer here, "not a mesh", rather than an error. When a person is hit, only `GetEntity[]` succeeds and gives the character's `entity`.
+
+## Behavior and notes
+- A person gives one reference per query. It is not split into head, body and so on (v44.00).
+- An item in someone's hand is a separate reference. `GetComponent[]` succeeds on it and gives the item's mesh (v44.00).
+- When you pass a shape such as `collision_sphere` to the query, `GetComponent[]` fails on your side and `GetEntity[]` returns the simulation entity, not the one you called it on (v43.12). Call the query without a shape if you need your side.
+- You can still read a reference after its target left the scene (v43.12). If you keep one for later, check `IsInScene[]` first.
+- You cannot construct one (error V3593), compare two with `=`, or use one as a map key (error V3509). To remember a target, use the `entity` you took out as the key.
+
 ## Declaration
 ```verse
 @available {MinUploadedAtFNVersion := 4300}
 # Refers to the mesh_component and optional mesh_part at one end of a sweep_hit, overlap_hit or collision_hit, without granting access to them.
 mesh_part_handle<public> := class<computes><final><epic_internal>(component_handle(mesh_component)):
-```
-
-- `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
-
-## Declaration
-```verse
-# /Verse.org/SceneGraph
-@available {MinUploadedAtFNVersion := 4300}
-# Refers to the mesh_component and optional mesh_part at one end of a sweep_hit, overlap_hit or collision_hit, without granting access to them.
-mesh_part_handle<public> := class<computes><final><epic_internal>(component_handle(mesh_component)):
-```
-```verse
-mesh_part_handle<public> := class<computes><final><epic_internal>(component_handle(mesh_component)):
-    @experimental
-    GetMeshPart<epic_internal>()<reads><decides>:mesh_part = GetMeshPart_Internal[MeshPart?]
-    @experimental
-    MeshPart<epic_internal>:?mesh_part = false
 ```
 
 ## Functions
-| Function | Available (v43.10) | Details |
-|---|---|---|
-| [GetEntity](../entity_handle/GetEntity.md) | Yes | The entity at the end |
-| [GetComponent](../component_handle/GetComponent.md) | ○ | The end `mesh_component`. Fails for ends that are not meshes and for the Source side of volume queries |
-| GetMeshPart | × (`<epic_internal>`) | The end mesh_part. Calling it gives error 3593 "illegal access to epic_internal function" (v43.12) |
-
-## Compile-time constraints (v43.12)
-| ID | Code | Result |
-|---|---|---|
-| — | `mesh_part_handle{}` | Error 3593 (cannot be constructed) |
-| - | Inherit with `class(entity_handle)` | Error 3593 |
-| — | `H1 = H2` | Error 3509 (not comparable) |
-| — | `[mesh_part_handle]int` | Error 3509 (cannot be used as a map key) |
-| — | `H.Component` | Error 3593 (epic_internal data) |
-| - | `mesh_part_handle[EntityHandle]` / `mesh_part_handle[ComponentHandle]` | Passes (can be downcast) |
-| Holding | `var Kept:?mesh_part_handle = false` / `set Kept = option{Hit.TargetMeshHandle}` | Passes (can be held) |
-
-## Behavior in the editor (v43.12)
-- Entity to entity: Source = the calling entity and its mesh, Target = the other entity and its mesh.
-- Source of volume queries: no component; the entity is the simulation entity.
-- The handle of a removed object can still be read.
-- v44.00: for Overlap / Sweep hitting a player (fort_character), there is only one player handle per query. `GetEntity[]` = the character entity, `GetComponent[]` fails, and TargetComponent is the transform_component of the character entity. The same at any body height and in the air; it is not split by body part.
-- v44.00: a held item in hand is a separate handle (the item's entity; `GetComponent[]` succeeds = the item's mesh_component). The same contents whether equipped or placed on the ground.
+| Function | Description |
+| --- | --- |
+| [GetEntity](../entity_handle/GetEntity.md) | Returns the `entity` on that side |
+| [GetComponent](../component_handle/GetComponent.md) | Returns the `mesh_component` on that side, or fails if it is not a mesh |
 
 ## Related
-- [entity_handle](../entity_handle/README.md) / [component_handle](../component_handle/README.md)
-- [overlap_hit](../overlap_hit/README.md) / [sweep_hit](../sweep_hit/README.md) / [collision_hit](../collision_hit/README.md)
+- [Finding out who was hit through a handle](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)

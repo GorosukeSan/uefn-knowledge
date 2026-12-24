@@ -20,7 +20,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 limits := class<final>:
-    # final のフィールドは既定値が必要で、上書きできない
+    # final のフィールドはデフォルト値が必要で、上書きできない
     Width<final>:int = 8
     Height<final>:int = 4
     Cells:int = Width * Height
@@ -43,7 +43,7 @@ final_demo_device := class(creative_device):
 |---|---|
 | `class<final>` | 可 |
 | class・interfaceのメソッド | 可（本体が必要） |
-| classのフィールド、`var` | 可（既定値が必要） |
+| classのフィールド、`var` | 可（デフォルト値が必要） |
 | struct・interfaceの型そのもの、`a<final> := class:` | 不可（V3596） |
 | モジュール直下の定義・関数 | 不可（V3674） |
 
@@ -53,13 +53,13 @@ classに付けるときは、名前側ではなく`class<final>`の位置に書�
 
 `class<final>`を継承するとV3569です。`<final>`のメソッドをoverrideするとV3568になり、interfaceのメソッドでも同じです。
 
-`<final>`のフィールドをアーキタイプや子で上書きしてもV3568になります。また、既定値の無い`<final>`フィールドや、本体の無い`<final>`関数はV3673です。
+`<final>`のフィールドをアーキタイプや子で上書きしてもV3568になります。また、デフォルト値の無い`<final>`フィールドや、本体の無い`<final>`関数はV3673です。
 
 ## persistableと公開後
 
 `<persistable>`なclassには`<final>`が必須で、無いとUEFNのビルドでV3663になります。UEFNの外の型チェッカーは通るので注意してください。
 
-非finalからfinalへの変更は公開後もできますが、逆はできません。
+公開した後で`<final>`を外すことはできますが、付けることはできません。継承させないclassには、公開前に付けておきましょう。
 
 ## 関連
 [abstract](abstract.md) ／ [final_super](final_super.md) ／ [override](override.md) ／ [persistable](persistable.md) ／ [継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)

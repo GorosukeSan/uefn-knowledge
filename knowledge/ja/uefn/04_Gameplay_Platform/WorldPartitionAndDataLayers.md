@@ -27,14 +27,14 @@ MapCheckの「空間ロードされたactorを参照」の警告は、公開を�
 
 ### 2. 演出で出し入れするactorは常に読み込む
 
-2回目の再生で前回の物が残ったり、区画へ移った直後の1〜2フレームだけ既定表示の物が映ったりします。特定の人にだけ演出が出ない、区間の終わりの「元に戻す」が届かず物が残る、という症状もあります。
+2回目の再生で前回の物が残ったり、区画へ移った直後の1〜2フレームだけデフォルト表示の物が映ったりします。特定の人にだけ演出が出ない、区間の終わりの「元に戻す」が届かず物が残る、という症状もあります。
 
-空間ロードありのactorは、その人がそばにいない間は読み込まれず、その間にシーケンスの表示キーが過ぎてしまいます。後で読み込まれると、表示や非表示がレベルの既定のままの状態で現れます。
+空間ロードありのactorは、その人がそばにいない間は読み込まれず、その間にシーケンスの表示キーが過ぎてしまいます。後で読み込まれると、表示や非表示がレベルのデフォルトのままの状態で現れます。
 
 対策は組み合わせて使います。
 
 1. 演出で出し入れする物は、常に読み込みます（`is_spatially_loaded=False`）。
-2. レベルの既定を「ゲームで非表示」にしておきます。
+2. レベルのデフォルトを「ゲームで非表示」にしておきます。
 3. 次の区間の最初の1フレームを「前の区間の最後の値」にする、前処理用と後処理用のシーケンスを別に作ります。
 
 ただし、空間ロードをオフにしても、2回目に残る症状が直らないことがあります。出し入れをVerseのcomponentに移すと直りますが、毎フレーム書く位置はクライアントに段で届いてカクつきます（→ [03_UI_Presentation](../03_UI_Presentation/_Index.md)の演出関連のページ）。「オフにしたから直った」と決めつけないようにしましょう。
@@ -51,7 +51,7 @@ MapCheckの「空間ロードされたactorを参照」の警告は、公開を�
 
 初期状態がUnloadedのデータレイヤーに入れたアセットは、読み込む仕組みが無いと、ゲーム中は出ません。キャラクターデバイスは、データレイヤーに入れられません。
 
-詳しい順序と途中退出の扱いは、[03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)の6・9を参照してください。Verseの修正とレベルのデータレイヤー設定は組で扱い、片方だけ巻き戻さないようにします。
+詳しい順序と途中退出の扱いは、[03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)の6・9を参照してください。Verseの修正とレベルのデータレイヤー設定は組で扱い、片方だけロールバックしないようにします。
 
 （型チェック済み・v44.10）
 ```verse
@@ -94,7 +94,7 @@ area_travel_device := class(creative_device):
         LoadSequence.Play(Agent)
         Sleep(MoveDelaySeconds)
         # 待つ間に抜けた人は移さない
-        if (Player := player[Agent], Player.IsActive[]):
+        if (Player := player[Agent], GetPlayspace().GetPlayers().Find[Player]):
             Teleporter.Teleport(Agent)
             Sleep(LoadingSeconds() - MoveDelaySeconds)
 

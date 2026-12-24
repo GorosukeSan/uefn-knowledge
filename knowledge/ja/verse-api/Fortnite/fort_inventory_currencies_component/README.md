@@ -1,7 +1,12 @@
 # fort_inventory_currencies_component
 
-> 要約: Fortnite の通貨のインベントリ。`fort_inventory_component` を継承する。
+> 要約: ゴールドのような通貨のインベントリです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
+
+## 使いどころ
+所持金を画面に出す、買い物の前に足りるかを調べる、といったときに中身の`StackSize`を読みます。枠の上限はありません。
+
+通貨でない物は入りません。自作の`held_item_template`を`AddItem`するとエラーになりました（v44.00）。
 
 ## 宣言
 ```verse
@@ -9,9 +14,5 @@
 fort_inventory_currencies_component<native><public> := class<final>(fort_inventory_component):
 ```
 
-## 挙動のまとめ
-- `class<final>(fort_inventory_component)`。プレイヤーの持ち物にあるものは player の子孫から `FindDescendantComponents` で探す。
-- プレイヤーの根のインベントリ（種類の付かない inventory_component）の直下に、fort インベントリが 9 つ並ぶ（GetInventories は 9）。
-
-## 実機での挙動
-- v44.00: `通貨の枠に held_item_template を AddItem` → `heldIntoCurrencies=error items=0`
+## 関連
+- [fort_inventory_component（共通の説明）](../fort_inventory_component/README.md)

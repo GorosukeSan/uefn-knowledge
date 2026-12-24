@@ -66,7 +66,7 @@ round_score_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 開始時に、得点のトリガーと退出のイベントを購読します。
+1. 開始時に、得点のトリガーと退出のイベントをサブスクライブします。
 2. トリガーが鳴ると`AddScore`が点を1つ足して、本人の画面に出します。
 3. 目標に届いたら`Finished`を立てて、終了の仕掛けを動かします。
 
@@ -103,7 +103,7 @@ round_score_device := class(creative_device):
                 MessageDevice.Show(Player, ScoreText(NewScore, TargetScore), ?DisplayTime := 2.0)
             if (NewScore >= TargetScore):
 ```
-2つを1つの条件に並べると、目標に届かないときに条件全体が失敗し、直前の`set`が巻き戻ります。点がいつまでもたまりません。`set Map[Key]`は失敗コンテキストに書く必要がありますが、それは「ほかの条件と一緒にする」という意味ではありません（[failure](../../verse-language/failure.md)）。
+2つを1つの条件に並べると、目標に届かないときに条件全体が失敗し、直前の`set`がロールバックされます。点がいつまでもたまりません。`set Map[Key]`は失敗コンテキストに書く必要がありますが、それは「ほかの条件と一緒にする」という意味ではありません（[failure](../../verse-language/failure.md)）。
 
 表示のほうは、書けたときだけ出すので内側に置いています。
 
@@ -140,7 +140,7 @@ round_score_device := class(creative_device):
         if (Character := Result.EliminatingCharacter?, Character <> Result.EliminatedCharacter, Agent := Character.GetAgent[]):
             AddScore(Agent)
 ```
-開始時にいる人のキャラクターを購読する形です。`for`の条件に`GetFortCharacter[]`を置いているので、キャラクターがまだ無い人は本体に入らず、そのまま次の人に進みます。途中から入る人も数えたい場合は、`PlayerAddedEvent`で、入った人の分だけ購読を足してください。`SubscribeCharacters()`をもう一度呼ぶと、前からいる人が二重に購読されて2点ずつ入ります。
+開始時にいる人のキャラクターをサブスクライブする形です。`for`の条件に`GetFortCharacter[]`を置いているので、キャラクターがまだ無い人は本体に入らず、そのまま次の人に進みます。途中から入る人も数えたい場合は、`PlayerAddedEvent`で、入った人の分だけサブスクライブを足してください。`SubscribeCharacters()`をもう一度呼ぶと、前からいる人が二重にサブスクライブされて2点ずつ入ります。
 
 ### チーム戦にしたい
 このコードには`using { /Fortnite.com/Teams }`の追加が必要です。

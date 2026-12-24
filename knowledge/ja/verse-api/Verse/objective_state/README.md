@@ -1,7 +1,30 @@
 # objective_state
-
-> 要約: 目標のライフサイクル状態を表す列挙型（`enum<open>`）。
+> 要約: [objective](../objective/README.md)がいまどの段階にあるかを表す値です。`State`で読めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+成功と失敗の区別は、この値にはありません。どちらも`Complete`です。結果まで知りたいときは、[CompleteEvent](../objective_complete_event_data/README.md)が届いたときに理由を調べて、自分で残しておきます。
+
+## 使い方
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+PrintState(Goal:objective):void =
+    case (Goal.State):
+        objective_state.Inactive => Print("Not started")
+        objective_state.Active => Print("In progress")
+        objective_state.Complete => Print("Done")
+        _ => {}
+```
+
+`<open>`なenumなので、`case`には`_`の行が要ります。あとから値が増えることがあるためです。
+
+## 動きと注意点
+始めていない目標に`Complete`を呼ぶと、`Active`を通らずに`Complete`になります。このときは`OnActivate`が呼ばれないので、終わりの処理では、始まりの処理が済んでいると決めつけないでください。
+
+`progress_objective`は、`SetProgress`で必要な量より下に戻すと、`Complete`から`Active`に戻ります（v44.00）。
 
 ## 宣言
 ```verse
@@ -15,19 +38,13 @@ objective_state<native><public> := enum<open>:
     Complete
 ```
 
-## 仕様（宣言）
-- 実機の記録: 新しい objective は `Inactive`、`Activate` で `Active`、`Deactivate` で `Inactive` に戻る、`Complete` で `Complete`。
-- 実機の記録: 未開始のまま `Complete` すると `Inactive` から直接 `Complete` になる。`Complete` 済みの objective への `Activate` はエラーで `Complete` のまま。
-- 実機の記録（`progress_objective`）: 必要量に届いた値を `SetProgress` すると、Activate 前でも `Complete` になり、届かない値に戻すと `Active` に戻る（`progress_objective.SetProgress` ページを参照）。
+## 値
+| 値 | 説明 |
+| --- | --- |
+| `Inactive` | まだ始まっていないか、止めてある。 |
+| `Active` | 進行中。 |
+| `Complete` | 終わった。 |
 
-## 例
-```verse
-using { /Verse.org/Progression }
-
-StateName(S:objective_state)<computes>:string =
-    case (S):
-        objective_state.Inactive => "inactive"
-        objective_state.Active => "active"
-        objective_state.Complete => "complete"
-        _ => "other"
-```
+## 関連
+- [objective](../objective/README.md)
+- [complete_objective_reason](../complete_objective_reason/README.md)

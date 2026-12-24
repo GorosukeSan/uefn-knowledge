@@ -19,7 +19,7 @@ Canvasのカードは、足す・つなぐ・動かす・書き出すまで、MC
 
 `Generate UVs`（外部）と`Create UVs`（このPC）、`Generate Topology`（外部）と`Simplify Mesh`（このPC）は、名前が似ているので注意してください。Prompt to Meshなどの`Subcanvases`のカードは、設定が空で返るので、この方法では見分けられません。動かしてよい種類には入れないでください。
 
-`ListCardActions`の`preferred`は、外部へ送るカードを先に勧めます。また、`RefineCard`は、ツールのスキーマで`bRun`の既定がtrueになっているので、省くとそのまま送られます。`bRun: false`ならカードが足されるだけで、送られません。
+`ListCardActions`の`preferred`は、外部へ送るカードを先に勧めます。また、`RefineCard`は、ツールのスキーマで`bRun`のデフォルトがtrueになっているので、省くとそのまま送られます。`bRun: false`ならカードが足されるだけで、送られません。
 
 クレジットを使う前に、生成カードを置いたときのエディタのログ（`LogIncludedModels … [Credits] Estimate`）で、見積もりと残高を確かめましょう。プロンプトは英語で書いてください。日本語は、送信した後に`Prompts must be written in English`で断られました。
 
@@ -106,7 +106,7 @@ PatchBuilderの片は、少なくしすぎると伸びます。`recompute_mesh_u
 
 正面1枚だけでは奥行きが決まらず、試した箱は薄くなりました。透明なガラスは黒くなることがあるので、不透明で頼んで後で材質を替えます。形を自分で決めたいときは、荒い形を作って4方向から撮り、その絵を描き直させてから渡します。
 
-`CreateLODs`の切り替わりの既定は早めなので、`set_lod_screen_sizes`で調整してください。生成物の原点は中央にあるので、床に置く物は高さの半分だけ上げます。
+`CreateLODs`の切り替わりのデフォルトは早めなので、`set_lod_screen_sizes`で調整してください。生成物の原点は中央にあるので、床に置く物は高さの半分だけ上げます。
 
 内容チェックで`prohibited content`と断られることがあります。言い換えて通そうとせず、別の作り方にしてください。
 

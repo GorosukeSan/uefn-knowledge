@@ -1,7 +1,12 @@
 # fort_inventory_resources_component
 
-> Summary: `fort_inventory_resources_component` is the inventory for Fortnite resources.
+> Summary: The inventory for building materials: wood, stone and metal.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
+
+## When to use it
+Use it in a crafting station of your own to check and spend what the player has. Read the amount from the `stackable_component` of the item inside. There is no slot limit.
+
+It does not accept anything else: trying to add an assault rifle returned an error (v44.00).
 
 ## Declaration
 ```verse
@@ -9,9 +14,6 @@
 fort_inventory_resources_component<native><public> := class<final>(fort_inventory_component):
 ```
 
-## Behavior summary
-- `class<final>(fort_inventory_component)`. To find the one in the player's belongings, search with `FindDescendantComponents` among the descendants of the player.
-- Directly under the player's root inventory (an untyped inventory_component) there are 9 fort inventories (GetInventories returns 9).
-
-## Behavior in the editor
-- v44.00: `AddItem an assault rifle to the material slot` → `weaponIntoResources=error items=0 onPlayerEntity=f`
+## Related
+- [fort_inventory_component (shared notes)](../fort_inventory_component/README.md)
+- [stackable_component](../../Verse/stackable_component/README.md)

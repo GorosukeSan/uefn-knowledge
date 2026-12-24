@@ -37,13 +37,19 @@ square_grid_device := class(creative_device):
     CellStep:vector2 = vector2{X := 96.0, Y := 96.0}
 
     OnBegin<override>()<suspends>:void =
-        loop:
-            Agent := ShowButton.InteractedWithEvent.Await()
-            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
-                Grid := MakeGrid()
-                PlayerUI.AddWidget(Grid)
-                Sleep(5.0)
-                PlayerUI.RemoveWidget(Grid)
+        ShowButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    # Shown separately per player, so nobody waits while another player is looking
+    OnPressed(Agent:agent):void =
+        if (PlayerUI := GetPlayerUI[player[Agent]]):
+            spawn{ShowGrid(PlayerUI)}
+
+    ShowGrid(PlayerUI:player_ui)<suspends>:void =
+        Grid := MakeGrid()
+        PlayerUI.AddWidget(Grid)
+        defer:
+            PlayerUI.RemoveWidget(Grid)
+        Sleep(5.0)
 
     MakeGrid():canvas =
         Slots := for:

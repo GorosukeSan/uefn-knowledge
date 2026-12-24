@@ -1,7 +1,11 @@
 # map_zoom_fixed
-
-> 要約: 明示した倍率でズームする。数が大きいほど拡大される。
+> 要約: ミニマップを、決めた倍率で拡大します。数が大きいほど、近くだけが大きく映ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
+
+## 使いどころ
+1で[map_source](../map_source/README.md)に入れた範囲のほぼ全体が映り、デフォルトは5、10にするとその2倍の大きさになりました（v44.00）。倍率は写す範囲に対する物なので、`Width`を変えたら見え方も変わります。
+
+0以下の数や`NaN`を入れると、拡大だけでなく[map_appearance](../map_appearance/README.md)全体が無視されます。スライダーなどから数を作るときは、下限を決めておいてください。
 
 ## 宣言
 ```verse
@@ -16,9 +20,6 @@ map_zoom_fixed<native><public> := class<concrete><computes><final>(map_zoom):
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Factor` | `Factor<native><public>:float = external {}` | ズーム倍率。`0.0`より大きい必要がある。倍率が`NaN`、`Inf`、`-Inf`、0、負の見た目は、レイヤーに設定しても無視される。 |
-
-## 実機での挙動
-- v44.00: Factor 1 は写した範囲のほぼ全体、5 が既定、10 は 5 の 2 倍の大きさで出た。0 と NaN は、層に set したとき Appearance ごと無視される。
+| `Factor` | `float` | 倍率。0より大きい数。 |

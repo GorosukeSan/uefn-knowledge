@@ -41,7 +41,7 @@ message_log := class:
             List.RemoveWidget(Oldest)
             set Lines = Rest
 
-# Adds a line to everyone's log each time someone steps on the trigger
+# Adds a line to everyone's log each time someone steps on the trigger. Only players present at the start get a log
 message_log_device := class(creative_device):
     @editable
     CheckpointTrigger:trigger_device = trigger_device{}

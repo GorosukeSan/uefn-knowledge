@@ -1,7 +1,68 @@
 # quest
-
-> 要約: 動的な参加と最終的な完了状態を持つ達成可能な目標（`objective` を継承する抽象クラス）。`Collection` と参加・離脱のイベントを持つ。
+> 要約: 人が参加したり抜けたりできる目標です。[objective](../objective/README.md)を継承していて、「だれが参加しているか」と「どの集まりに属するか」が加わります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+「目標を達成したら報酬」という普通のクエストは、このクラスではなく`basic_quest`で作ります。中の目標が終わるとクエストも終わり、報酬も配られます。
+
+`quest`を直接継承するのは、報酬が要らないときや、終わり方をすべて自分で決めたいときです。どちらも参加と放棄の扱いはこのページのとおりです。
+
+## 使い方
+定員のあるクエストです。いまの参加人数は、属している[quest_collection](../quest_collection/README.md)に聞きます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+quest_full_error := class(quest_error){}
+
+party_quest := class(quest):
+    MaxMembers:int = 4
+    FullError:quest_full_error = quest_full_error{}
+
+    CanJoin<override>(Participant:quest_participant, Info:quest_participant_info)<reads>:result(void, []quest_error) =
+        if:
+            Members := Collection.Quests[Self]
+            Members.Length >= MaxMembers
+        then:
+            MakeError(array{FullError})
+        else:
+            MakeSuccess()
+
+# 参加できたら true を返す
+JoinParty(Quest:party_quest, Participant:quest_participant)<transacts>:logic =
+    Joined := Quest.Join(Participant, quest_participant_info{})
+    if (Joined.GetSuccess[]):
+        true
+    else:
+        # 満員のほか、参加中の人やクエストが終わった後でもここに来る
+        Print("Could not join")
+        false
+```
+
+`Collection`にはデフォルト値が無いので、作るときに必ず渡します。省くとエラー3600になります。参加するのは`agent`そのものではなく、[quest_participant](../quest_participant/README.md)です。`agent_quest_participant{Agent := Player}`を1人に1つだけ作り、参加にも放棄にも同じ物を渡します。
+
+## 参加と放棄
+`Join`と`Abandon`は`result`を返します。v44.00では次の結果でした。
+
+| 呼び方 | 結果 |
+| --- | --- |
+| `Activate`する前に`Join` | 成功する |
+| 参加中の人がもう一度`Join` | エラー |
+| 終わったクエストに`Join` | エラー |
+| 参加していない人が`Abandon` | エラー |
+
+参加すると、クエスト、参加者、コレクションの順に`OnJoin`が呼ばれます。放棄ではこの逆順で`OnAbandon`が呼ばれます。だれかが抜けても、クエストは残りの人のために続きます。
+
+## 動きと注意点
+終わるのは1回だけです。普通の`objective`と違い、2回目の`Complete`はエラーになります。もう一度遊ばせるときは、新しいクエストを作ります。
+
+クエストには「失敗」という状態がありません。勝ち負けは[complete_objective_reason](../complete_objective_reason/README.md)で伝わり、参加者全員に同じ理由が届きます。人ごとに成否を分けたいなら、クエストも人ごとに作ります。
+
+`OnComplete`は、クエスト、参加者（人数分）、コレクションの順に呼ばれます（v44.00）。クエストの`OnComplete`をオーバーライドするときは、中で`(super:)OnComplete(Reason)`を呼んでください。呼ばないと、クエストは完了しません。
+
+`SetCollection`でほかのコレクションに移すと、参加者もそのまま移ります。このとき参加と放棄のイベントは出ません。
 
 ## 宣言
 ```verse
@@ -48,35 +109,24 @@ quest<native><public> := class<abstract>(objective):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Collection` | `var<private> Collection<native><public>:quest_collection` | この quest が属する collection。archetype では必ず指定する。`SetCollection` で書き換える。 |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの quest に参加したときに通知する。新しい `quest_membership` を送る。 |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの quest を放棄したときに通知する。取り除かれた `quest_membership` を送る。 |
+| `Collection` | `quest_collection` | 属しているコレクション。作るときに必ず渡し、あとからは`SetCollection`で変える。 |
+| `JoinEvent` | `listenable(quest_membership)` | 参加したときに、新しい[quest_membership](../quest_membership/README.md)を届ける。 |
+| `AbandonEvent` | `listenable(quest_membership)` | 抜けたときに、外れた`quest_membership`を届ける。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Join](Join.md) | `Participant` を `Info` つきでこのクエストに加え、新しい `quest_membership` を返す。拒否された場合はエラーを返し、`CanJoin` が拒否したときはその側のエラーを返す。 |
-| [Abandon](Abandon.md) | `Participant` をこのクエストから外す。拒否された場合はエラーを返し、`CanAbandon` が拒否したときはその側のエラーを返す。 |
-| [SetCollection](SetCollection.md) | このクエストとそのメンバーシップを `InCollection` へ移す。`JoinEvent` や `AbandonEvent` は発火しない。 |
-| [CanJoin](CanJoin.md) | `Participant` が `Info` でこのクエストに参加してよいときに成功する。既定では成功し、エラーを返すと拒否になる。 |
-| [CanAbandon](CanAbandon.md) | `Participant` がこのクエストを放棄してよいときに成功する。`Info` は外れるメンバーシップが持っていた参加情報。既定では成功し、エラーを返すと拒否になる。 |
-| [OnJoin](OnJoin.md) | 参加者がこのクエストに参加したときに呼ばれる。 |
-| [OnAbandon](OnAbandon.md) | 参加者がこのクエストを放棄したときに呼ばれる。 |
-| [OnComplete](OnComplete.md) | このクエストが完了したときに呼ばれる。 |
+| `Join` | 参加させて、`quest_membership`を返す。 |
+| `Abandon` | 参加をやめさせる。 |
+| `SetCollection` | ほかのコレクションへ、参加者ごと移す。 |
+| `CanJoin`、`CanAbandon` | してよいかを答える。[quest_error](../quest_error/README.md)を返すと断れる。 |
+| `OnJoin`、`OnAbandon`、`OnComplete` | そうなったときに呼ばれる。オーバーライドして使う。 |
 
-## 仕様（宣言）
-- 実機の記録: quest は作った時点で collection の `Quests` に載り、membership は 0 件（`coll.quests=1(this=0)`）。`Activate` しなくても `Join` はできる。
-- 実機の記録: 1 回目の `Complete` の後に 2 回目の `Complete` を呼ぶとエラー結果。素の `objective` では 2 回目も `ok` で `OnComplete` がもう一度呼ばれるので、quest のほうが厳しい。
-
-## 例
-```verse
-using { /Verse.org/Progression }
-
-# 何もしない quest（Collection だけ渡して作る）
-plain_quest := class(quest){}
-
-Make(Co:quest_collection)<transacts>:quest =
-    plain_quest{Collection := Co}
-```
+## 関連
+- [quest_collection](../quest_collection/README.md)
+- [quest_participant](../quest_participant/README.md)
+- [quest_participant_info](../quest_participant_info/README.md)
+- [basic_quest](../../UnrealEngine/basic_quest/README.md)
+- [有料アイテムとクエスト](../../../uefn/04_Gameplay_Platform/EntitlementsAndOffers.md)

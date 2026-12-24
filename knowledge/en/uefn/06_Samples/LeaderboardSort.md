@@ -108,7 +108,7 @@ For a first-time player `Scores[Player]` fails, so `or 0` supplies zero. `ShowBo
 ```
 The comparison for `SortBy` does not return a `logic`; it answers by succeeding or failing. Being `<computes>`, it cannot touch state, so it holds only the comparison ([decides](../../verse-language/decides.md)).
 
-For a tie neither order succeeds. `SortBy` is stable, so the input order remains, which is the order of insertion into the map ([SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)).
+For a tie neither order succeeds. `SortBy` is stable, so the input order remains, which is the order of insertion into the map ([SortBy](../../verse-api/UnrealEngine/Temporary/README.md)).
 
 #### Cut to the top entries in the for condition
 ```verse
@@ -163,5 +163,5 @@ Compute the rank from the number of players with a higher score instead of the p
 - Converting the player's name to a string. Pass the `agent` to `LineText` as is (item 1 of [UITextLocalization](../03_UI_Presentation/UITextLocalization.md)).
 
 ## Related
-- [SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)
+- [SortBy](../../verse-api/UnrealEngine/Temporary/README.md)
 - [First to N points wins](RoundScore.md)

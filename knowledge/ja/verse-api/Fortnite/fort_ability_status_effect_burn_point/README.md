@@ -1,7 +1,19 @@
 # fort_ability_status_effect_burn_point
 
-> 要約: タイムライン上の一点で燃焼のステータス効果を与える要素。`fort_ability_status_effect_point` を継承する。
+> 要約: 対象を燃やして、少しずつダメージを与える要素です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
+
+## 使いどころ
+火炎瓶や炎の剣の追加効果に使います。毎秒の量は`DamagePerSecond`、長さは継承元の`StatusEffectDuration`で決めるので、合計はおよそ2つの積になります。
+
+```verse
+Burn := fort_ability_status_effect_burn_point:
+    Time := 0.0
+    DamagePerSecond := 5.0
+    StatusEffectDuration := 4.0
+```
+
+水に入ったら消す、のような仕掛けは[removal_point](../fort_ability_status_effect_removal_point/README.md)で作れます。
 
 ## 宣言
 ```verse
@@ -14,6 +26,9 @@ fort_ability_status_effect_burn_point<native><public> := class<final>(fort_abili
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DamagePerSecond` `@editable` | `var DamagePerSecond<native><public>:float = external {}` |  |
+| `DamagePerSecond` | `float` | 1秒あたりのダメージ。0以上。 |
+
+## 関連
+- [fort_template_ability](../fort_template_ability/README.md)

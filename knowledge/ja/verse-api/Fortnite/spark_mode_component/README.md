@@ -1,7 +1,18 @@
 # spark_mode_component
 
-> 要約: Spark モードに対応するエンティティを管理するコンポーネント。通行不可地形に入るときや視覚的な混雑を避けるとき、エンティティを浮遊する火花に変える。常時有効化と開始・終了のイベントを持つ。
+> 要約: Sidekick（相棒）が「宙に浮くスパーク」の姿に変わる仕組みを調べたり、固定したりするcomponentです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
+
+## 使いどころ
+Sidekickは、通れない地形に入ったときや、周りがごちゃつくのを避けるときに、自動でスパークの姿になります。いつもスパークのままにしたい場合は`SparkModeAlwaysActive`を`true`にします。狭い迷路や、視界をふさぎたくない射撃戦に向いています。
+
+```verse
+KeepSpark(Sidekick:entity):void =
+    if (Spark := Sidekick.GetComponent[spark_mode_component]):
+        set Spark.SparkModeAlwaysActive = true
+```
+
+姿が変わる瞬間に演出を足すなら、2つのイベントを待ちます。自分で作って付けることはできないので、Sidekickのentityから`GetComponent`で取り出します。
 
 ## 宣言
 ```verse
@@ -23,11 +34,11 @@ spark_mode_component<native><public> := class<final_super><epic_internal>(compon
 - `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SparkModeAlwaysActive` | `var SparkModeAlwaysActive<public>:logic = external {}` | この値を true にすると、spark モードの自動切り替えをオフにして、常に spark モードにできる。 |
-| `BeginSparkModeEvent` | `BeginSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Sidekick が spark モードに入ったときに通知する。 |
-| `EndSparkModeEvent` | `EndSparkModeEvent<native><public>:listenable(tuple()) = external {}` | Sidekick が spark モードを抜けたときに通知する。 |
+| `SparkModeAlwaysActive` | `logic` | `true`にすると、いつもスパークの姿になります。 |
+| `BeginSparkModeEvent` | `listenable(tuple())` | スパークになったときに届きます。 |
+| `EndSparkModeEvent` | `listenable(tuple())` | 元の姿に戻ったときに届きます。 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは使えない。
+## 関連
+- [sidekick_component](../sidekick_component/README.md)

@@ -192,9 +192,9 @@ combo_button_component<public> := class<final_super>(component):
         else:
             1.0
 ```
-倍率を変数に持つと、増えたときと切れたときの両方で直すことになります。回数から毎回出せば、ずれません。既定の値では、5回で1.5倍、10回で2倍、上限が3倍です。
+倍率を変数に持つと、増えたときと切れたときの両方で直すことになります。回数から毎回出せば、ずれません。デフォルトの値では、5回で1.5倍、10回で2倍、上限が3倍です。
 
-`Quotient[]`は、`HitsPerStep`が0だと失敗します。その場合は`else`で1.0倍にするので、設定を間違えても得点は入ります（[Quotient](../../verse-api/Verse/Verse/Quotient.md)）。
+`Quotient[]`は、`HitsPerStep`が0だと失敗します。その場合は`else`で1.0倍にするので、設定を間違えても得点は入ります（[Quotient](../../verse-api/Verse/Verse/README.md)）。
 
 `GetCount`と`GetMultiplier`には`<transacts>`を付けています。`if`の条件からも呼べるので、「10回以上続いていたら」のような条件に並べられます。
 
@@ -255,7 +255,7 @@ mapのキーは`player`なので、復帰で体が替わってもコンボは続
         if (Count > (BestCounts[Player] or 0)):
             if (set BestCounts[Player] = Count) {}
 ```
-`BreakCombo`の`Forget(Player)`の前で`RecordBest(Player, State.Count)`を呼びます。`Forget`はコンボが切れるたびに通るので、最高記録はそこでは消しません。抜けた人の記録は、`PlayerRemovedEvent`に別の関数を購読して消してください。
+`BreakCombo`の`Forget(Player)`の前で`RecordBest(Player, State.Count)`を呼びます。`Forget`はコンボが切れるたびに通るので、最高記録はそこでは消しません。抜けた人の記録は、`PlayerRemovedEvent`に別の関数をサブスクライブして消してください。
 
 ## 気をつけること
 - このサンプルの得点は、ログに出すだけです。画面に出す場合は[ScoreHud](ScoreHud.md)の`AddScore`のような入口に渡してください。

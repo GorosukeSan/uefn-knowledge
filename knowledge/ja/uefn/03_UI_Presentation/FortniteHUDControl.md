@@ -134,14 +134,14 @@ hud_move_device<public> := class(creative_device):
         HUD.HideElementsForPlayer(Player, Elements)
         # 同じフレームで他の処理が HUD を戻すことがあるので、1 フレーム待ち、まだ対象のエリアにいるプレイヤーだけもう一度隠す
         Sleep(0.0)
-        if (Player.IsActive[], Zone.IsInVolume[Player]):
+        if (GetPlayspace().GetPlayers().Find[Player], Zone.IsInVolume[Player]):
             HUD.HideElementsForPlayer(Player, Elements)
 ```
 （型チェック済み・v44.00）
 
 エリアに入ったら、前の非表示を戻してから新しく隠すコードです。順番が逆だと、隠した直後に戻されます。
 
-同じフレームで他の処理がHUDを戻すこともあるので、`Sleep(0.0)`の後に、プレイヤーが有効でまだエリアにいるかを確かめて隠し直しています（[UIStateSynchronization](UIStateSynchronization.md)）。1フレームだけ見えるのは許容します。
+同じフレームで他の処理がHUDを戻すこともあるので、`Sleep(0.0)`の後に、プレイヤーがまだ島にいて、エリアの中にいるかを確かめて隠し直しています（[UIStateSynchronization](UIStateSynchronization.md)）。1フレームだけ見えるのは許容します。
 
 強制テレポートやデバイスの適用でHUDが戻る場合もあります。着地や適用が終わって固定されるまで、隠し直してください。
 

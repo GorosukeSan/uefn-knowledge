@@ -30,12 +30,16 @@ light_switch_component<public> := class<final_super>(component):
             loop:
                 Interactable.SucceededEvent.Await()
                 Toggle(Light)
-                # 休んでいる間は、表示も消す
-                Interactable.Disable()
-                Sleep(RestSeconds)
-                Interactable.Enable()
+                Rest(Interactable)
         else:
             Print("light_switch: interactable or light is missing")
+
+    # 休んでいる間は、表示も消す。途中で終わっても、必ず受け付ける状態に戻す
+    Rest(Interactable:interactable_component)<suspends>:void =
+        Interactable.Disable()
+        defer:
+            Interactable.Enable()
+        Sleep(RestSeconds)
 
     Toggle(Light:light_component):void =
         if (Light.IsEnabled[]):

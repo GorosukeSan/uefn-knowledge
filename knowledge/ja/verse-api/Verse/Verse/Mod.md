@@ -1,7 +1,34 @@
 # Verse.Mod
 
-> 要約: 整数の余りを返す（ユークリッド除算）。結果は常に `0 <= 余り < |Y|`（`Mod[-7, 3] = 2`、`Mod[7, -3] = 1`、`Mod[-7, -3] = 2`）。[Quotient](Quotient.md) と組で `X = Quotient[X,Y] * Y + Mod[X,Y]`。Y = 0 なら失敗。`Mod[-2^63, -1]` は失敗ではなく実行時エラー `ErrRuntime_IntegerOverflow`。
+> 要約: `int`の割り算の余りを返します。負の数を渡しても、余りは0以上になります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+メニューの項目や見回りの地点のように、最後まで行ったら最初に戻る番号を作るときに便利です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+menu_cursor := class:
+    Items:[]string
+    var Index:int = 0
+
+    # Step は、次へなら 1、前へなら -1
+    Move(Step:int):void =
+        if (NewIndex := Mod[Index + Step, Items.Length]):
+            set Index = NewIndex
+
+    GetCurrent()<transacts><decides>:string =
+        Items[Index]
+```
+
+1つ前に戻る側で`-1`になっても、`Mod[-1, 5]`は`4`なので、そのまま配列のインデックスに使えます。
+
+## 動きと注意点
+- 割る数が0なら失敗します。上の例で`Items`が空のときは、何も起きません。
+- C++やC#の`%`は、負の数を割ると余りも負になります。移植するときは答えが変わるので気を付けてください。
+- `float`用はありません（v44.10）。角度を1周の中に収めたいときは、`X - Y * Floor[X / Y]`のように自分で計算します。
 
 ## 宣言
 ```verse
@@ -13,23 +40,5 @@
 Mod<native><public>(X:int, Y:int)<computes><decides><predicts>:int
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<computes>`: 純粋な計算
-
-## 実機での挙動
-- v44.00: `Mod[7,3], [-7,3], [7,-3], [1,0]` → `1 2 1 div0=fail`
-
-## 仕様
-- 符号の規則は Y の符号によらず「余りは 0 以上」。C / C++ / C# の `%`（X の符号に従う）とも、Python の `%`（Y の符号に従う）とも違う。
-- `<computes>`（純粋）。float 版の Mod は v43.12 時点では無い。
-
-## 注意点
-- 配列の添字を巻き戻すとき（`Mod[I - 1, N]`）に負にならないので、そのまま添字に使える。
-- 正の Y で使う限り数学の mod と同じ。負の Y では「Y の符号に従う」言語の mod と結果が違う（`Mod[7, -3]` は 1。Python なら -2）。
-
-## 例
-```verse
-WrapIndex(I:int, N:int)<computes><decides>:int = Mod[I, N]
-# WrapIndex[-1, 5] = 4
-```
+## 関連
+- [Floor](Floor.md)

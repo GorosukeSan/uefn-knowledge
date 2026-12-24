@@ -37,7 +37,9 @@ stage_loader_component<public> := class<final_super>(component):
 
 外から止める関数は、v44.10のdigestにはありません。`race`で`Await()`の側を打ち切っても、止まるのは待つことだけで、処理は最後まで進みます。途中で止めたい処理は、中止の`event`と本体を`race`させる関数を作り、それを`spawn`します。
 
-`spawn`した処理は、始めた側が途中で止められても、一緒には止まりません。`component`と寿命をそろえたいなら、`OnSimulate`の中の`branch`を使います。
+`spawn`した処理は、始めた側が途中で止められても、一緒には止まりません。`component`と一緒に終わらせたいなら、`OnSimulate`の中で`branch`を使い、`OnSimulate`の最後に`Sleep(Inf)`を置くなどして待ち続けます。
+
+`OnSimulate`が先に終わると、`branch`の処理が続くかどうかは「Verse VMを使用」の設定で変わります（v44.10）。オフなら、`branch`を書いた関数が終わった時点で止まります。オンなら、その関数を呼んだタスクが終わるまで続きます。
 
 ## 宣言
 ```verse

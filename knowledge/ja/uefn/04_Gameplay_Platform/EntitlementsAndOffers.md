@@ -10,8 +10,8 @@ V-Bucksで売る商品を作ると、次のような所でつまずきやすい�
 - digestの説明では、`GetPurchasedEntitlements`に基底の`entitlement`を渡すと、永久に返りません。
 - `BuyOffer`は、購入画面が閉じるまで返りません（suspends）。
 - 参加直後は所有確認に数秒かかります。その前に走った装備の復元は、所有を知らないままです。
-- v44.10のdigestには、offerから金額を返す関数がありません。画面に出す値段は、offerに設定した値と同じ定数を自分で持って使います。
-- V-Bucks購入が成立するのは公開された島だけです。編集セッションでは、画面の流れしか確認できません。
+- 画面に出す値段を別の定数で持つと、実際の値段とずれます。offerの`Price`を`price_vbucks[Item.Price]`でキャストし、`GetPriceVBucks`で読みます（下の8）。
+- 編集セッションと非公開のプレイテストは、購入のお試しです。公式ドキュメントによると、V-Bucksは減らず、買った権利はセッションの終わりに消えます。
 - Offerの`EntitlementType`をコピペで別商品のまま残すと、購入しても別の商品が付与され、所持判定も狂います。
 
 ## 作り方
@@ -47,7 +47,7 @@ entitlementの派生とofferの派生は、どちらも`<concrete>`にします�
 
 offerに渡すのはentitlementの値ではなく型（`concrete_subtype`）です。そのため、`MaxCount`や`Consumable`を実行時に変えて売ることはできません。条件ごとにentitlementの型を分けましょう。
 
-もしランダムな中身の商品なら`PaidRandomItem`、有料エリアなら`PaidArea`をtrueにして申告します。どちらも`entitlement`のフィールドです。年齢や国による販売制限に関わるので、既定のままにしないでください。
+もしランダムな中身の商品なら`PaidRandomItem`、有料エリアなら`PaidArea`をtrueにして申告します。どちらも`entitlement`のフィールドです。年齢や国による販売制限に関わるので、デフォルトのままにしないでください。
 
 ### 2. 購入: spawnして処理中ガード
 
@@ -69,13 +69,13 @@ offerに渡すのはentitlementの値ではなく型（`concrete_subtype`）で�
 
 型ごとに呼ぶ代わりに、共通の中間抽象クラス（`class<abstract>(entitlement)`）を作って渡す方法もあります。digestの説明では、`GetPurchasedEntitlements`は派生した型のentitlementも含めて返します。第2引数は`subtype(entitlement)`なので、抽象クラスも渡せます。
 
-確認が終わったら、`GetEntitlementsChangedEvent(Player, Type).Await()`のループで変化を監視します。島の外や別セッションでの購入も反映できます。`Await()`の戻り値の2番目が変化の配列で、各要素の`Quantity > 0`なら解放します。ループは、プレイヤーの退出イベントとraceして終わらせます。
+変化は、`GetEntitlementsChangedEvent(Player, Type).Await()`のループで監視します。確認が終わってから始めると、その間の変化を受け取れないので、先に待ち始めてから確認します（[例](../../verse-api/UnrealEngine/entitlement_change/README.md)）。島の外や別セッションでの購入も反映できます。`Await()`の戻り値の2番目が変化の配列で、各要素の`Quantity > 0`なら解放します。ループは、プレイヤーの退出イベントとraceして終わらせます。
 
 参加直後の装備の復元は所有確認より先に走るので、確認が終わったらもう一度復元を走らせましょう。
 
 返金や取り消しにも備えておきましょう。変化の監視を「`Quantity > 0`で解放」だけにすると、0になったときに再ロックする処理がありません。
 
-「`Quantity <= 0`で解放を取り消す」も足して、公開された島で動きを見てください。
+「`Quantity <= 0`で解放を取り消す」も足しましょう。編集セッションや非公開のプレイテストで、デバッグコマンドの**Force Remove Entitlements**を使うと、減ったときの動きを確かめられます。
 
 ### 4. 検証項目
 
@@ -99,7 +99,7 @@ v43.00でProgression APIが作り直されました。`/Verse.org/Progression`�
 
 #### 実機で確かめた動き
 
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 
 ```verse
 using { /Verse.org/Simulation }
@@ -117,7 +117,8 @@ coin_reward := class(quest_reward):
 
 collect_quest := class(basic_quest, has_quest_presentation){}
 
-StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progress_objective =
+# Participant は 1 人に 1 つだけ作り、使い回す
+StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Icon:texture):progress_objective =
     Goal := progress_objective{RequiredProgress := 5.0}
     Quest := collect_quest:
         Objective := Goal
@@ -135,15 +136,17 @@ StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progr
         Description := QuestText("Receive coins")
         ShortDescription := QuestText("Coins")
     Quest.SetRewards(array{Reward})
-    Joined := Quest.Join(agent_quest_participant{Agent := Player}, quest_participant_info{})
-    if (not Joined.GetSuccess[]) then Print("Join failed")
-    Quest.Activate()
+    Joined := Quest.Join(Participant, quest_participant_info{})
+    if (Joined.GetSuccess[]):
+        Quest.Activate()
+    else:
+        Print("Join failed")
     Goal   # Goal.SetProgress(...)で進める。5になるとクエストが完了し、報酬が渡る
 ```
 
-クエストを作って参加させる関数です。呼び出し側は戻り値の`progress_objective`を受け取り、`SetProgress`で進めます。
+クエストを作って参加させる関数です。`Participant`には、1人に1つだけ作った`agent_quest_participant{Agent := Player}`を渡します。呼び出し側は戻り値の`progress_objective`を受け取り、`SetProgress`で進めます。
 
-**参加**: `fort_quest_collection{}`に入れたquestに、`agent_quest_participant{Agent := Player}`と`quest_participant_info{}`で`Join`すると成功し、`OnJoin`が呼ばれます。`quest_participant_info{}`の既定は、Contribute / Observe / Receiveがすべてtrueです。
+**参加**: `fort_quest_collection{}`に入れたquestに、`agent_quest_participant{Agent := Player}`と`quest_participant_info{}`で`Join`すると成功し、`OnJoin`が呼ばれます。`quest_participant_info{}`のデフォルトは、Contribute / Observe / Receiveがすべてtrueです。
 
 **進捗**: `progress_objective`は、Progressが`RequiredProgress`以上になると自動でCompleteになります。Activateしていなくても、`SetProgress`でCompleteになります。境界の注意は[01_VerseLanguage/ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)の7dにあります。
 
@@ -161,19 +164,19 @@ StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progr
 
 #### 公式ドキュメントから
 
-**状態と遷移**: questはInactive / Active / Completeの3状態です。Completeになったquestはそのまま固定で、新しい参加は断られます。objectiveはCompleteからActiveへ戻ることもあります。`progress_objective`が目標を下回ったときや、自作objectiveを再Activateしたときです。questの完了は1回だけですが、objectiveは複数回完了を報告する可能性があります。
+**状態と遷移**: questはInactive / Active / Completeの3状態です。Completeになったquestはそのまま固定で、新しい参加は断られます。objectiveはCompleteからActiveへ戻ることもあります。`progress_objective`の進み具合を、`SetProgress`で目標より下に戻したときです。完了したobjectiveをもう一度`Activate`してもエラーになり、Completeのままです（v44.00）。questの完了は1回だけですが、objectiveは複数回完了を報告する可能性があります。
 
-**完了の順序**: `CompleteEvent`（コミット時に届く）→ `CanComplete` → `OnComplete`の順です。`CanComplete`は上書きできますが、迂回はできません。`OnComplete`を上書きして`(super:)OnComplete(Reason)`を呼ばないと、questは完了しません。
+**完了の順序**: `CanComplete`で確かめる → `State`がCompleteになる → `OnComplete`の順です。`CompleteEvent`は、`Complete`を呼んだ処理が終わったあと（コミット時）に届きます。`CanComplete`はオーバーライドできますが、迂回はできません。`OnComplete`をオーバーライドして`(super:)OnComplete(Reason)`を呼ばないと、questは完了しません。
 
 **失敗の状態はありません**: 勝ち負けを分けるのは、完了の理由（`succeed_objective_reason`か`fail_objective_reason`）だけです。`basic_quest`が報酬を配るのは、成功の理由のときだけです。失敗は参加者全員に及ぶので、人ごとに失敗させたい場合は人ごとにquestを作ります。負けたかどうかは`State`ではわからないので、`CompleteEvent`の時点で理由を保存してください。やり直すときは新しいquestを作ります。
 
-**報酬**: 配るのは、成功で完了したときの1回だけです。対象は`Info.Receives`がtrueのmembershipだけです。quest側の`CanReceive(Membership, Reward)`で、報酬ごとに外すこともできます。`OnComplete`の中で放棄した参加者は受け取れません。報酬の失敗（実行時エラーやエラー結果）は警告ログになるだけで、完了は取り消されません。
+**報酬**: 配るのは、成功で完了したときの1回だけです。対象は`Info.Receive`がtrueのmembershipだけです。quest側の`CanReceive(Membership, Reward)`で、報酬ごとに外すこともできます。`OnComplete`の中で放棄した参加者は受け取れません。報酬の失敗（実行時エラーやエラー結果）は警告ログになるだけで、完了は取り消されません。
 
-**ロールバックできない呼び出しは`OnGrant`に書かないでください**: `OnGrant`は`<transacts>`なので、`item_granter_device.GrantItem`のような巻き戻せない関数は呼べません。報酬クラスの`GrantEvent`を購読して、ハンドラで渡します。この場合、`OnGrant`は空にします。
+**ロールバックできない呼び出しは`OnGrant`に書かないでください**: `OnGrant`は`<transacts>`なので、`item_granter_device.GrantItem`のようなロールバックできない関数は呼べません。報酬クラスの`GrantEvent`をサブスクライブして、ハンドラで渡します。この場合、`OnGrant`は空にします。
 
-**放棄**: 進行中でも完了後でもできます。`CanAbandon`は結果を返すので、拒否に理由を付けられます。後始末は`AbandonEvent`の1か所に書きましょう。自発的な放棄も、コードからの除外も、同じ道を通ります。`has_objective_contributors`を実装したobjectiveは、放棄しても貢献者の配列を触りません。そのため、`RemoveContributor(Agent)`を自分で呼んでください。
+**放棄**: 進行中でも完了後でもできます。`CanAbandon`は結果を返すので、拒否に理由を付けられます。後始末は`AbandonEvent`の1か所に書きましょう。自発的な放棄も、コードからの除外も、同じ道を通ります。`has_objective_contributors`を実装したobjectiveでは、`RemoveContributor(Agent)`も自分で呼びます。digestの説明では`basic_quest`の`OnAbandon`が貢献者から外しますが、もう登録の無い人に呼んでも何も起きないので、呼んでおけばどちらでも困りません。
 
-**参加者**: 1人につき`quest_participant`は1つで、セッション中は使い回します。同じagentの参加者を2つ作ると、2つ目は断られます。`quest_participant_info`の`Contributes`を後から変えれば、再参加なしで観戦から貢献者へ変えられます。`Observes`はquest画面に出すかどうかです。
+**参加者**: 1人につき`quest_participant`は1つで、セッション中は使い回します。同じagentの参加者を2つ作ると、2つ目は断られます。`quest_participant_info`の`Contribute`を後から`SetContribute`で変えれば、再参加なしで観戦から貢献者へ変えられます。`Observe`はquest画面に出すかどうかです。
 
 **進行モデル**: 次の4種があります。
 
@@ -182,7 +185,7 @@ StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progr
 | Personal | 人ごとに1つ。進捗も人ごと |
 | Assisted | 人ごとに1つ。誰かの行動が参加者全員へ波及 |
 | Shared | 全員で1つ。セッション限りで、人ごとの保存は不可 |
-| Co-op | 人ごとに1つ。`Contributes := true, Observes := false, Receives := false`の裏方 |
+| Co-op | 人ごとに1つ。`Contribute := true, Observe := false, Receive := false`の裏方 |
 
 個人用は、人ごとにquestを作って実現します。進捗はquest（objective）のインスタンスの上にあり、参加者の上にはありません。
 
@@ -198,7 +201,7 @@ StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progr
 
 もし既存の消耗品版をプレハブ複製して作る場合は、アイテムのIDを必ず別にしてください。同じIDだと、個数の保存が消耗品版とぶつかります。使っても減らないので、使用間隔を長めにして連打を防ぎます。
 
-表示名を変える派生は、`description_component`のフィールドの既定値上書きではなく、`OnAddedToScene`で設定します（[01_VerseLanguage/InheritanceAndOverride](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
+表示名を変える派生は、`description_component`のフィールドのデフォルト値のオーバーライドではなく、`OnAddedToScene`で設定します（[01_VerseLanguage/InheritanceAndOverride](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
 
 ### 7. 所有判定は1か所に寄せる
 
@@ -210,7 +213,7 @@ Epicの`bundle_offer`（複数のofferの束）は、中身の一部をすでに
 
 ### 8. 購入画面のアイコン・価格・購入可否（v43.00〜v43.12）
 
-**購入画面（Offer）のアイコンはエディタから設定できません**。`entitlement`の`Icon`はVerseクラスの既定値です。`entitlement`は型（`concrete_subtype`）で渡すので、実行時にも差し替えられません。
+**購入画面（Offer）のアイコンはエディタから設定できません**。`entitlement`の`Icon`はVerseクラスのデフォルト値です。`entitlement`は型（`concrete_subtype`）で渡すので、実行時にも差し替えられません。
 
 Verseが参照するテクスチャは、アセットのモジュール（`VerseAsset/Texture`など）に置きます。テクスチャがdigestに出ない間は、Verseを変えずに`BuildAll`（空配列）します。digestに出たのを確かめてから、Verseを追加してください。
 

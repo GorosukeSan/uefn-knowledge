@@ -67,7 +67,9 @@ time_trial_device := class(creative_device):
 
 `SetMaxDuration`で長さを決め、`Reset`で頭に戻してから`Start`します。`Reset`を挟んでいるのは、前の挑戦の残り時間を引き継がないためです。始める前にゴールへ触れた人の分で成功にならないよう、挑戦中かどうかは`IsRunning`で覚えています。ゴールしたときは、`Pause`で時計を止めて、成功の処理をその場で行います。
 
-時間切れのときに`SuccessEvent`と`FailureEvent`のどちらが届くかは、詳細パネルの*Success on Timer End*で決まります。元の設定では成功の方です。「時間切れは失敗」にしたいこの例では、オフにしておきます。
+時計は全員で1つなので、1人ずつ挑戦する場合の例です。挑戦中にほかの人がボタンを押すと始めからになり、ゴールもだれが触れても成功になります。
+
+時間切れのときに`SuccessEvent`と`FailureEvent`のどちらが届くかは、詳細パネルの「タイマーが終了すると成功になる」（*Success on Timer End*）で決まります。元の設定では成功の方です。「時間切れは失敗」にしたいこの例では、オフにしておきます。
 
 時計を途中で終わらせる`Complete`もあります。置いたままの設定では、始めてから`Complete`を呼ぶと`SuccessEvent`が1回届きました（v43.12）。
 
@@ -82,7 +84,7 @@ Timer.SetActiveDuration(Timer.GetActiveDuration() + 5.0)
 `SetActiveDuration`が変えるのは今の残りだけで、`SetMaxDuration`で決めた長さは変わりません。演出の間だけ止めるなら、`Pause`と`Resume`を使います。
 
 ### 1人ずつ別の時間にする
-元の設定では、全員で1つの時間を共有します。この状態では、`GetActiveDuration(Agent)`も全体と同じ値を返しました（v44.00）。詳細パネルの*Applies To*をプレイヤーごとに変えてから、`Start(Agent)`のように`Agent`を渡す形で呼びます。どちらの設定かは`IsStatePerAgent[]`で調べられます。
+元の設定では、全員で1つの時間を共有します。この状態では、`GetActiveDuration(Agent)`も全体と同じ値を返しました（v44.00）。詳細パネルの「対象者」（*Applies To*）をプレイヤーごとに変えてから、`Start(Agent)`のように`Agent`を渡す形で呼びます。どちらの設定かは`IsStatePerAgent[]`で調べられます。
 
 ## 動きと注意点
 - `Reset`が戻す先は、`SetMaxDuration`の長さです。残りを10秒にして始めたタイマーも、`Reset`すると元の60秒に戻りました（v44.00）。毎回10秒で始めたいなら、`SetMaxDuration`の方を10秒にします。

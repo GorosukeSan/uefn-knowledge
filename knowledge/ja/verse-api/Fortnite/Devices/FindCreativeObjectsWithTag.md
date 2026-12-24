@@ -1,7 +1,52 @@
 # Devices.FindCreativeObjectsWithTag
 
-> 要約: `tag_type` のタグを持つ全クリエイティブオブジェクトの `creative_object_interface` を `generator` で返す。シーンにない `entity` で呼ぶと何も見つからない。
+> 要約: entityから、タグの付いたデバイスやpropを探します。Scene Graphのcomponentからデバイスを使いたいときの入口です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+componentの中では、`creative_device`のように`FindCreativeObjectsWithTag`をそのまま呼べません。代わりに、自分のentityから呼びます。デバイスの中で探す場合は[creative_device.FindCreativeObjectsWithTag](../creative_device/FindCreativeObjectsWithTag.md)を使います。
+
+## 使い方
+次の例は、ラウンドが始まると、タグの付いたバリアをすべて開けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Game }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/Simulation/Tags }
+
+event_gate_tag := class(tag){}
+
+open_gates_component := class<final_super>(component):
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnSimulate<override>()<suspends>:void =
+        if (Manager := Entity.GetFortRoundManager[]):
+            set Subscriptions = array{Manager.SubscribeRoundStarted(OpenGates)}
+
+    OnEndSimulation<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+        (super:)OnEndSimulation()
+
+    # ラウンドが始まると呼ばれる
+    OpenGates()<suspends>:void =
+        for (Object : Entity.FindCreativeObjectsWithTag(event_gate_tag), Gate := barrier_device[Object]):
+            Gate.Disable()
+```
+
+`OnSimulate`の先頭で直接`Disable`を呼ばないのは、始まった直後だとデバイスの準備が終わっておらず、呼んでも効かないことがあるためです。`SubscribeRoundStarted`に渡した関数の中なら動きます（[デバイスを動かす起点](../../../uefn/04_Gameplay_Platform/DeviceReferenceAndLookup.md)）。
+
+タグを付けるのは、レベルに置いたデバイスの方です。見つかる物は[creative_object_interface](../creative_object_interface/README.md)なので、`barrier_device[Object]`で変換してから使います。
+
+## 動きと注意点
+- シーンに入っていないentityから呼ぶと、何も見つかりません。
+- 一つも見つからなくても失敗にはならず、`for`が0回で終わります。タグの付け忘れに気付けるように、数を数えておくと安心です。
+- 値（`event_gate_tag{}`）を渡す形は非推奨です。型を渡します。
 
 ## 宣言
 ```verse
@@ -12,38 +57,4 @@
 # DEPRECATED - use corresponding extension methods that takes a tag type instead of a tag instance.
 # Generates a `creative_object_interface` for every creative object that has been marked with the specified `Tag`. Will not find anything if called on an `entity` that is not in the scene.
 (InEntity:entity).FindCreativeObjectsWithTag<native><public>(Tag:tag)<transacts>:generator(creative_object_interface)
-```
-
-- オーバーロード: 2 個
-
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- 拡張関数: `entity` の値に対して `X.FindCreativeObjectsWithTag(...)` と呼ぶ
-- `@deprecated {Message := "Use the overload that takes a tag type instead of a tag instance."}`: 非推奨
-
-## 実機での挙動
-- v44.00: `どこにも付けていないタグで、型で探す / 値で探す（entity から）` → `byType=0 byValue=0`
-
-## 注意点
-- タグインスタンスを取るオーバーロードは非推奨
-
-## 例
-```verse
-using { /Fortnite.com/Devices }
-using { /Verse.org/Simulation }
-using { /UnrealEngine.com/Temporary/Diagnostics }
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation/Tags }
-
-door_tag := class(tag){}
-
-# シミュレーション entity から、door_tag を持つオブジェクトを探す。
-findcreativeobjectswithtag_example := class(creative_device):
-
-    OnBegin<override>()<suspends>:void =
-        if (Entity := GetSimulationEntity[]):
-            var Count:int = 0
-            for (Object : Entity.FindCreativeObjectsWithTag(door_tag)):
-                set Count += 1
-            Print("door_tag のオブジェクト: {Count} 個")
 ```

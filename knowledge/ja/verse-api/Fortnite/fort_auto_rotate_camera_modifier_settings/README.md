@@ -1,7 +1,25 @@
 # fort_auto_rotate_camera_modifier_settings
 
-> 要約: ブームアームカメラモディファイアの自動回転設定。
+> 要約: プレイヤーが視点を動かしていないときに、カメラの向きを自動で戻すための設定です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+[fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)の`AutoRotateSettings`に入れます。digestによると、`WaitTime`の秒数だけ操作が無いと、`Direction`の向きへ戻し始めます。
+
+ただし、v44.00で試したときは、有効にしてもカメラが回りませんでした。これを前提に操作を決める前に、使う版で動くか確かめてください。
+
+## 使い方
+```verse
+AutoRotateSettings := fort_auto_rotate_camera_modifier_settings:
+    IsEnabled := true
+    Direction := fort_camera_auto_rotate_direction.Movement
+    WaitTime := 2.0
+```
+
+## 動きと注意点
+- v44.00で回らなかったときは、待ち時間を0.5秒にし、4種類の`Direction`をそれぞれ設定して、キャラクターを4秒走らせました。走る操作はコードから入力しています。
+- デフォルトは無効で、`Direction`は`Facing`、`WaitTime`は1秒、左右と上下はどちらも回す設定です（v44.00）。
+- `DisableThreshold`の単位はラジアンです。デフォルトは約0.000175（0.01度）なので、少しでも視点を動かすと止まる設定です（v44.00）。
 
 ## 宣言
 ```verse
@@ -40,23 +58,17 @@ fort_auto_rotate_camera_modifier_settings<native><public> := class<concrete>:
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `IsEnabled` `@editable` | `var IsEnabled<native><public>:logic = external {}` | 自動回転を有効にするかどうか。 |
-| `Direction` `@editable` | `Direction<native><public>:fort_camera_auto_rotate_direction = external {}` | 向きを戻す先の方向。 |
-| `WaitTime` `@editable` | `WaitTime<native><public>:float = external {}` | 向きを戻し始めるまで待つ時間（秒）。 |
-| `DisableThreshold` `@editable` | `DisableThreshold<native><public>:float = external {}` | 自動回転を止めるのに必要な、プレイヤーの操作（手動）による最小の回転量（ラジアン）。 |
-| `ShouldAutoRotateYaw` `@editable` | `ShouldAutoRotateYaw<native><public>:logic = external {}` | yaw を自動回転するかどうか。 |
-| `ShouldAutoRotatePitch` `@editable` | `ShouldAutoRotatePitch<native><public>:logic = external {}` | pitch を自動回転するかどうか。 |
-| `InterpolationSettings` `@editable` | `InterpolationSettings<native><public>:fort_camera_value_interpolation_settings = external {}` | 自動回転の方向へ向きを戻すときに使う補間設定。 |
+| `IsEnabled` `@editable` | `logic` | 自動で戻すか。 |
+| `Direction` `@editable` | `fort_camera_auto_rotate_direction` | どの向きへ戻すか。 |
+| `WaitTime` `@editable` | `float` | 戻し始めるまでの秒数。 |
+| `DisableThreshold` `@editable` | `float` | プレイヤーがこれ以上視点を回したら止める（ラジアン）。 |
+| `ShouldAutoRotateYaw` `@editable` | `logic` | 左右の向きを戻すか。 |
+| `ShouldAutoRotatePitch` `@editable` | `logic` | 上下の向きを戻すか。 |
+| `InterpolationSettings` `@editable` | `fort_camera_value_interpolation_settings` | 戻すときの補間。 |
 
-## 挙動のまとめ
-- 既定値: IsEnabled false・Direction Facing・WaitTime 1.0 秒・DisableThreshold 0.000175 rad（約 0.01 度）・ShouldAutoRotateYaw / Pitch true・InterpolationSettings は基底の `fort_camera_value_interpolation_settings`（v44.00、boom arm の既定 と単独で作った既定）。
-- WaitTime（秒）待ってから Direction の向きへ戻す。プレイヤーが DisableThreshold（rad）以上回すと止まる（digest）。
-
-## 実機での挙動
-- v44.00: `boom arm の既定の AutoRotateSettings の各値` → `enabled=f dir=Facing wait=1.000000 threshold=0.000175 yaw=t pitch=t interp=base`
-- v44.00: `fort_auto_rotate_camera_modifier_settings を作って値を入れ、IsEnabled を set、boom arm に渡して読む` → `set enabledAfterSet=f dir=Movement wait=2.500000 interp=damper(3.000000) viaBoom=Movement standaloneDefault=Facing/1.000000`
-- v44.00: `boom arm の自動回転（Facing、待ち 0.5 秒）: キャラを yaw 90 へ向けた後の視点の向き。自動回転なしと比べる` → ` auto0: start=(0,100,-400)y0p0 turned: (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 | auto1: start=(-2583,-79,3282)y0p0 turned: (-2583,-79,3282)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 (0,100,-400)y0p0 |`
-- v44.00: `boom arm の自動回転（待ち 0.5 秒）に補間を入れて、東（D）へ 4 秒走る: critical damper で 4 種類の向き、pop で 2 種類` → `done`
-- v44.00: 有効にして東へ 4 秒走らせても、視点の yaw は 0 のまま（Direction 4 種類、補間は既定・critical damper・pop）。入力は ApplyInput。
+## 関連
+- [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)
+- [fort_camera_auto_rotate_direction](../fort_camera_auto_rotate_direction/README.md)
+- [fort_camera_value_interpolation_settings](../fort_camera_value_interpolation_settings/README.md)

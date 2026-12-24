@@ -1,7 +1,37 @@
 # npc_target_info
 
-> Summary: Information about a perceived target.
+> Summary: What an NPC knows about one target: who it is, whether it is in view, friend or enemy, and where it was last seen.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
+
+## How to use it
+You get it from [npc_awareness_component](../npc_awareness_component/README.md). This picks the closest enemy that is in view.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/AI }
+using { /Fortnite.com/Teams }
+using { /Verse.org/SpatialMath }
+
+# Fails when no enemy is in view
+NearestVisibleEnemy(Awareness:npc_awareness_component, From:vector3)<transacts><decides>:npc_target_info =
+    var Nearest:?npc_target_info = false
+    var NearestDistance:float = Inf
+    for:
+        Info : Awareness.DetectedTargets
+        Info.HasLineOfSight?
+        Info.Attitude = team_attitude.Hostile
+        TargetDistance := Distance(From, Info.LastKnownPosition)
+        TargetDistance < NearestDistance
+    do:
+        set Nearest = option{Info}
+        set NearestDistance = TargetDistance
+    Nearest?
+```
+
+A target stays in the list for a while after `HasLineOfSight` turns `false`. To send the NPC after someone who hid, use `LastKnownPosition` as the destination.
+
+## Behavior and notes
+The values change over time. Subscribe to `OnUpdateEvent` to know when they do.
 
 ## Declaration
 ```verse
@@ -23,16 +53,15 @@ npc_target_info<native><public> := class<epic_internal>:
     OnUpdateEvent<native><public>:listenable(tuple()) = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 3900}` (usable in projects uploaded with v39.00 or later)
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Target` | `Target<native><public>:entity` | The entity that was detected. |
-| `HasLineOfSight` | `var<private> HasLineOfSight<native><public>:logic` | True if the target can be seen. |
-| `Attitude` | `var<private> Attitude<native><public>:team_attitude` | Attitude toward this target. |
-| `LastKnownPosition` | `var<private> LastKnownPosition<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | Last known position of this target. |
-| `OnUpdateEvent` | `OnUpdateEvent<native><public>:listenable(tuple()) = external {}` |  |
+| `Target` | `entity` | The target |
+| `HasLineOfSight` | `logic` | `true` while the target is in view |
+| `Attitude` | `team_attitude` | Friendly, neutral or hostile |
+| `LastKnownPosition` | `vector3` | The last known position |
+| `OnUpdateEvent` | `listenable(tuple())` | The information changed |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [npc_awareness_component](../npc_awareness_component/README.md)
+- [team_attitude](../team_attitude/README.md)

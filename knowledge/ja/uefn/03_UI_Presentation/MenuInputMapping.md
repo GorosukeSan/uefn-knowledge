@@ -5,7 +5,7 @@
 
 ## メニューを開くと入力が届かない
 
-`ui_input_mode.All`の間は、キャラクター操作の入力アクションが届きません。代わりに使うUI用の入力アクション（`/Verse.org/Input/UI`のNextTabなど）は、`MenuNavigationMapping`を有効にしないと届かず、この設定は既定で無効です。
+`ui_input_mode.All`の間は、キャラクター操作の入力アクションが届きません。代わりに使うUI用の入力アクション（`/Verse.org/Input/UI`のNextTabなど）は、`MenuNavigationMapping`を有効にしないと届かず、この設定はデフォルトで無効です。
 
 付け外しにも落とし穴があります。閉じてすぐ開き直すと、古いWidgetの後始末（`RemoveInputMapping`）が新しいWidgetの`AddInputMapping`より後に来て、開いたのに入力が効かなくなります。
 
@@ -50,7 +50,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 `GetPlayerInput`は`/Verse.org/Input`のものを使います（`/UnrealEngine.com/ControlInput`版は非推奨です）。
 
-キャラクター操作のMappingは既定で有効なので、外さないでください。外すと移動できなくなります。`InteractMapping`（v44.00のdigestでは`@experimental`なし）も、足すだけにして外しません。
+キャラクター操作のMappingはデフォルトで有効なので、外さないでください。外すと移動できなくなります。`InteractMapping`（v44.00のdigestでは`@experimental`なし）も、足すだけにして外しません。
 
 ### 2. 押した瞬間だけ欲しい入力はBeginDetectEventを待つ
 
@@ -58,7 +58,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 1回の押下では、`BeginDetectEvent`、（`DetectionOngoingEvent`）、`TriggerActivationEvent`、`EndDetectEvent`の順に届きます（digestの説明）。`BeginDetectEvent`と`EndDetectEvent`は必ず1対で発火するので、押下を数えるなら`BeginDetectEvent`が確実です。
 
-### 3. 使えるUI入力と既定キー
+### 3. 使えるUI入力とデフォルトキー
 
 | アクション | キーボード | パッド |
 |---|---|---|
@@ -74,7 +74,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 そのため、v43.xでは、パッドのBボタンで閉じるUIは作れません。戻るにはBack（Esc / ビューボタン）を使いましょう。EscはFortnite側のメニューに取られて届かないこともあるので、武器のセカンダリなど別の入力にも割り当てておくのがオススメです。
 
-### 5. 付け外しの結論: 参照カウントを既定にする
+### 5. 付け外しの結論: 参照カウントをデフォルトにする
 
 閉じるときに外さない形にすると、`MenuNavigationMapping`が、最初に画面を出した時点から有効のままになります。v43.10のセッションでは、EscがUI Backに、EがNextTabに取られて、Fortniteメニューもインタラクトも効かなくなりました。使う画面が無くなったら外すのが正しい形です。
 
@@ -93,9 +93,9 @@ v44.00には新しい入力の仕組みもあります。`@experimental`なの�
 
 `player_input.AddMapping(InputMapping)<transacts>:cancelable`は、呼ぶたびに1つの「hold」になり、すべてのholdがCancelされるまでmappingが有効です。返ってきた`cancelable`のCancelは、その呼び出しの分だけを外します。これなら1の参照カウントを自前で書かなくて済みます。ただ、公開する島では1の`AddInputMapping` / `RemoveInputMapping`と参照カウントを使ってください。`RemoveInputMapping`ではholdが外れないので、両方を混ぜてはいけません。
 
-`player_input.Subscribe(E:entity, Priority:rational)<transacts>:cancelable`を使うと、entityが`input_event`のscene eventを受け取ります。componentの`OnReceive`をoverrideして、`logic_input_event` / `float_input_event` / `vector_input_event`に型で当てて処理します（`input_event(t)`のままでは当てられません）。`true`を返すとconsumeして、優先度の低い方には届きません。entityがシーンに無い間は届かず、戻れば購読し直さなくても届きます。
+`player_input.Subscribe(E:entity, Priority:rational)<transacts>:cancelable`を使うと、entityが`input_event`のscene eventを受け取ります。componentの`OnReceive`をoverrideして、`logic_input_event` / `float_input_event` / `vector_input_event`に型で当てて処理します（`input_event(t)`のままでは当てられません）。`true`を返すとconsumeして、優先度の低い方には届きません。entityがシーンに無い間は届かず、戻ればサブスクライブし直さなくても届きます。
 
-優先度は`InputPriorities`の帯で、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度なら購読した順になります。ダイアログを`Modal`、メニューを`Menu`で購読して、ダイアログの側でconsumeすると、下のメニューには届きません。
+優先度は`InputPriorities`の帯で、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度ならサブスクライブした順になります。ダイアログを`Modal`、メニューを`Menu`でサブスクライブして、ダイアログの側でconsumeすると、下のメニューには届きません。
 
 `input_event`の中身は`Player`、`Action`、`Value`（EndDetectでは0）、`Phase`（`input_evaluation_phase`: BeginDetect / DetectionOngoing / TriggerActivation / CancelActivation / EndDetect）、`ElapsedSeconds`です。押下を1回数える場合は、`Phase = BeginDetect`かTriggerActivationを選びます。
 
@@ -106,7 +106,7 @@ v44.00には新しい入力の仕組みもあります。`@experimental`なの�
 - 入力アクションを`=`で比べると、一致していても失敗することがある
 - `Move`の`Left`成分は、右へ動くと正の値になる
 
-`GetInputEvents`はサーバーのセットアップ中に購読します。`<predicts>`のハンドラはクライアントでも動きます。
+`GetInputEvents`はサーバーのセットアップ中にサブスクライブします。`<predicts>`のハンドラはクライアントでも動きます。
 
 ### 7. 同じMappingをループで何度もAddしない。キャラクターごとに1回
 

@@ -1,7 +1,17 @@
 # change_stack_size_result
 
-> Summary: change_stack_size_result
+> Summary: Tells you a stack's count before and after a change.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+It arrives on `ChangeStackSizeEvent` of `stackable_component`. Use it to refresh a counter, or to show "+3" only when the count goes up.
+
+```verse
+OnChanged(Result:change_stack_size_result):void =
+    Difference := Result.CurrentStackSize - Result.PreviousStackSize
+    if (Difference > 0):
+        Print("+{Difference}")
+```
 
 ## Declaration
 ```verse
@@ -17,25 +27,11 @@ change_stack_size_result<native><public> := class<epic_internal>:
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `StackableComponent` | `StackableComponent<native><public>:stackable_component` |  |
-| `PreviousStackSize` | `PreviousStackSize<native><public>:int` |  |
-| `CurrentStackSize` | `CurrentStackSize<native><public>:int` |  |
+| `StackableComponent` | `stackable_component` | The component whose count changed. |
+| `PreviousStackSize` | `int` | Count before. |
+| `CurrentStackSize` | `int` | Count after. |
 
-## Notes
-- Cannot be used directly from user code because of `<epic_internal>`.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Notify only when the count decreases
-Watch(S:stackable_component):cancelable =
-    S.ChangeStackSizeEvent.Subscribe(OnChange)
-
-OnChange(R:change_stack_size_result):void =
-    if (R.CurrentStackSize < R.PreviousStackSize):
-        Print("Decreased: {R.PreviousStackSize} -> {R.CurrentStackSize}")
-```
+## Related
+- [stackable_component](../stackable_component/README.md)

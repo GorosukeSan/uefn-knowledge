@@ -67,7 +67,7 @@ jump_pad_device := class(creative_device):
 
 ## 全体の流れ
 1. 開始時に、共有するmovement_modulator_deviceの待ち時間と速度の効果を切ります。
-2. 台ごとに、設定を持たせた`jump_pad_listener`でトリガーを購読します。
+2. 台ごとに、設定を持たせた`jump_pad_listener`でトリガーをサブスクライブします。
 3. 踏まれたら、その台の強さを`Impulse`に入れます。
 4. 踏んだ人にだけ`Activate`します。
 
@@ -83,10 +83,10 @@ jump_pad_setting := class<concrete>:
 ```
 トリガーと強さを別々の配列にすると、並び順がずれたときに別の台の強さで飛びます。1つのclassにすれば、エディタで要素を足す・消すときも組のまま動きます。
 
-`<concrete>`は、全部のフィールドに既定値があることを求める指定子です。エディタで`Pads`に要素を足すと既定値で作られるので、そろえておきます（[concrete](../../verse-language/concrete.md)）。
+`<concrete>`は、全部のフィールドにデフォルト値があることを求める指定子です。エディタで`Pads`に要素を足すとデフォルト値で作られるので、そろえておきます（[concrete](../../verse-language/concrete.md)）。
 
-### どの台かは、購読する側が覚える
-`TriggeredEvent`が渡すのは`?agent`だけです。`jump_pad_listener`に設定を持たせてそのメソッドを購読すると、踏まれた時点で強さが手元にあり、番号で引き直す必要がありません。
+### どの台かは、サブスクライブする側が覚える
+`TriggeredEvent`が渡すのは`?agent`だけです。`jump_pad_listener`に設定を持たせてそのメソッドをサブスクライブすると、踏まれた時点で強さが手元にあり、番号で引き直す必要がありません。
 
 `MaybeAgent?`は、`agent`が入っていなければ失敗します。コードなどで`agent`なしに作動した場合は、何もせずに終わります（[trigger_device](../../verse-api/Fortnite/trigger_device/README.md)）。
 

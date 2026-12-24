@@ -1,7 +1,39 @@
 # collision_point
 
-> Summary: A collision point.
+> Summary: A point with no size to pass to collision queries. Swept along a line, it works as a raycast.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Pass it to [FindSweepHits](../entity/FindSweepHits.md) to check along a line, such as whether there is a clear view or where the floor is. It has no size to set, so just write `collision_point{}`.
+
+## How to use it
+This checks whether something blocks the line from a guard to its target.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+# Succeeds when nothing is in the way
+CanSee<public>(Guard:entity, Target:entity)<transacts><decides>:void =
+    Eye := Guard.GetGlobalTransform().Translation
+    ToTarget := Target.GetGlobalTransform().Translation - Eye
+    Obstacles := for:
+        Hit : Guard.FindSweepHits(ToTarget, transform{Translation := Eye}, collision_point{})
+        Other := Hit.TargetMeshHandle.GetEntity[]
+        Other <> Guard
+        Other <> Target
+    do:
+        Other
+    Obstacles.Length = 0
+```
+
+## Behavior and notes
+- The displacement is the difference from the start, not the destination.
+- When the target is a character, an item in its hand is hit as an entity of its own, so this sample counts it as something in the way. See [Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md) for how to leave it out.
+- With `FindOverlapHits` it checks whether that point is inside something. In v44.00 a point inside a box was found and a point outside gave no results.
+- It can be too thin. If a guard "sees" through tiny gaps, use a small [collision_sphere](../collision_sphere/README.md) instead.
 
 ## Declaration
 ```verse
@@ -9,21 +41,6 @@
 collision_point<native><public> := class<concrete>(collision_element):
 ```
 
-## Behavior in the editor
-- v44.00: `FindOverlapHits with a collision_point placed inside and outside B` → `inside=hits=10 hitOther=true withSourceComponent=0 outside=hits=0 hitOther=false withSourceComponent=0`
-
-## Specification
-- UEFN editor record: with the point inside B, 10 results; outside, 0. Even without volume you can check "whether the point is inside the other".
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# Number of things overlapping position P
-CountAt(E:entity, P:vector3):int =
-    var N:int = 0
-    for (Hit : E.FindOverlapHits(transform{Translation := P}, collision_point{})):
-        set N += 1
-    N
-```
+## Related
+- [Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md)
+- [Building an enemy's sight](../../../uefn/02_SceneGraphDesign/CustomNpcPerception.md)

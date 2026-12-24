@@ -69,7 +69,6 @@ chase_player_component<public> := class<final_super>(component):
 
     # 倒れておらず、Range より近い人の位置。それ以外は失敗する
     GetPositionWithin(Player:player, Range:float)<transacts><decides>:vector3 =
-        Player.IsActive[]
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
         Position := Character.GetEntity[].GetGlobalTransform().Translation
@@ -120,14 +119,13 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 ### 追えるかどうかの条件は1か所に並べる
 ```verse
     GetPositionWithin(Player:player, Range:float)<transacts><decides>:vector3 =
-        Player.IsActive[]
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
         Position := Character.GetEntity[].GetGlobalTransform().Translation
         GetGap(Position) < Range
         Position
 ```
-抜けた人は`Player.IsActive[]`、倒れた人は`Character.IsActive[]`、離れた人は距離の行で失敗します。追う側にとってはどれも「もう追えない」で同じ扱いなので、1つの関数に並べました。選ぶときも追うときも同じ関数を使うので、違うのは渡す距離だけです。条件を足すときも、片方だけ直し忘れることがありません。
+抜けた人と倒れた人は`Character.IsActive[]`、離れた人は距離の行で失敗します。追う側にとってはどれも「もう追えない」で同じ扱いなので、1つの関数に並べました。選ぶときも追うときも同じ関数を使うので、違うのは渡す距離だけです。条件を足すときも、片方だけ直し忘れることがありません。
 
 覚えておくのはキャラクターではなく`player`です。体のentityは復帰すると別の物になるため、位置は毎回`GetFortCharacter[]`からたどり直します（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
 
@@ -160,13 +158,13 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 `KeepGap`は、`StopDistance`に0が入っていても1cm以上になります。向きを出すのに`Gap`で割っているので、真上に重なって0で割るのを避けるためです。
 
 ### 位置だけでなく、大きさも引き継ぐ
-`transform`を新しく作ると、書かなかった`Scale`は既定値の1になります。拡大して置いた物が動き出したとたんに元の大きさへ戻らないように、`Current.Scale`を渡しています。`Rotation`は、`Forward`を相手の方へ向ける回転です。置いたときの傾きは引き継ぎません。
+`transform`を新しく作ると、書かなかった`Scale`はデフォルト値の1になります。拡大して置いた物が動き出したとたんに元の大きさへ戻らないように、`Current.Scale`を渡しています。`Rotation`は、`Forward`を相手の方へ向ける回転です。置いたときの傾きは引き継ぎません。
 
 ## 置き方
 1. 追いかけさせたいentityを置いて、`mesh_component`を付けます。
 2. 同じentityに`chase_player_component`を付けます。
 3. メッシュの正面が`Forward`を向くようにします。違う場合は、メッシュを子entityに移して、子の回転で合わせます。
-4. `MoveSpeed`、`FindDistance`、`LoseDistance`、`StopDistance`を決めます。単位はcmです。
+4. `MoveSpeed`、`FindDistance`、`LoseDistance`、`StopDistance`を決めます。単位はcmです。`StopDistance`は、メッシュの中心から面までの長さに50cmほど足した値より大きくします。小さいと、コリジョンのあるメッシュは相手を押しながら進みます。
 
 ## 「こうしたい」のとき
 ### もっと近い人が来たら、相手を替えたい
@@ -203,7 +201,7 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 ## 気をつけること
 - 壁や段差は調べていません。障害物を避けさせたい場合は、[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の4の`FindSweepHits`で先に当たりを調べます。経路を求める[FindPath](../02_SceneGraphDesign/NavigationFindPath.md)もありますが、v44.00では`@experimental`です。
 - 高さは追いません。距離も高さを除いて測るので、真上や真下の階にいる人も「近い人」になります。
-- 途中参加の人は、次に探すときから候補に入ります。`GetPlayers()`を毎回呼んでいるので、参加の通知を購読する必要はありません。
+- 途中参加の人は、次に探すときから候補に入ります。`GetPlayers()`を毎回呼んでいるので、参加の通知をサブスクライブする必要はありません。
 - `loop`は`OnSimulate`から呼ばれているため、componentのシミュレーションが終わると一緒に止まります。
 - 追いついたときに何かを起こす処理は入っていません。
 

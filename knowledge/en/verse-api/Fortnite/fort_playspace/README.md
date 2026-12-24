@@ -39,7 +39,7 @@ ready_check_device := class(creative_device):
         if (not Members[Player], set Members[Player] = false) {}
 
     OnLeft(Leaver:player):void =
-        if (not Leaver.IsActive[]):
+        if (not GetPlayspace().GetPlayers().Find[Leaver]):
             var Rest:[player]logic = map{}
             for (Player -> IsReady : Members, Player <> Leaver):
                 if (set Rest[Player] = IsReady) {}

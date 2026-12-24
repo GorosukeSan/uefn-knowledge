@@ -60,7 +60,7 @@ moving_platform_component<public> := class<final_super>(component):
 ```
 `GetComponent`は、付いていなければ失敗します。足し忘れは置くときに起きやすいので、黙って終わらせず`else`で`Print`しています。外れた場合にすることがあるので、`if`と`else`の形です。
 
-`SetKeyframes`と`Play`は条件に並べず、本体で呼びます。効果指定の無い関数は巻き戻せないため、失敗コンテキストでは呼べません（[SetKeyframes](../../verse-api/Verse/keyframed_movement_component/SetKeyframes.md)）。
+`SetKeyframes`と`Play`は条件に並べず、本体で呼びます。効果指定の無い関数はロールバックできないため、失敗コンテキストでは呼べません（[SetKeyframes](../../verse-api/Verse/keyframed_movement_component/SetKeyframes.md)）。
 
 ### 行き先ではなく、移動量を並べる
 ```verse
@@ -79,7 +79,7 @@ moving_platform_component<public> := class<final_super>(component):
             Translation := Move
             Scale := vector3{Forward := 0.0, Left := 0.0, Up := 0.0}
 ```
-差分の`Scale`は「増える分」です。`transform{}`の既定の`Scale`は1なので、省くと区間ごとに大きさを足す指定になってしまいます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。4か所で同じ書き忘れをしないように、`MakeStep`にまとめています。
+差分の`Scale`は「増える分」です。`transform{}`のデフォルトの`Scale`は1なので、省くと区間ごとに大きさを足す指定になってしまいます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。4か所で同じ書き忘れをしないように、`MakeStep`にまとめています。
 
 ### 渡すだけでは動かない
 `SetKeyframes`は経路を設定するだけで、`Play()`を呼ぶまで始まりません。また、呼んだ時点の位置が新しい基準になります。再生の途中でもう一度呼ぶと、途中の場所を起点に往復するようになるので、呼ぶのは`OnSimulate`の最初の1回だけにしています。

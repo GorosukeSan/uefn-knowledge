@@ -1,48 +1,58 @@
 # float
 
-> Summary: float
+> Summary: The built-in type for decimal numbers. Dividing by zero is not an error; the calculation goes on with `Inf` or `NaN`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
 
-## Declaration
+## When to use it
+Use it for time, distance and ratios. Count things such as items and score in [int](../../../verse-language/int.md), which has no rounding error. The basics are on the [language page for float](../../../verse-language/float.md); this page covers where values go wrong and how to stop it.
+
+## How to use it
+Before you display the result of a division or turn it into an `int`, check that it is finite with `IsFinite[]`.
+
+(type-checked, v44.10)
 ```verse
-# Built-in float
+using { /Verse.org/Simulation }
+
+accuracy_counter := class:
+    var Shots:int = 0
+    var Hits:int = 0
+
+    # Hit rate, or 0 before the first shot
+    GetRate()<transacts>:float =
+        Rate := (Hits * 1.0) / (Shots * 1.0)
+        if (Value := Rate.IsFinite[]):
+            Value
+        else:
+            0.0
 ```
 
+With no shots fired yet, `0.0 / 0.0` is `NaN`. `IsFinite[]` returns the value when it is finite and fails for `NaN` and `Inf`, which is where the 0 comes in. Only division between two `int` values fails on zero; `float` division carries on silently.
+
+## Conversion
+From `int` to `float`, multiply: `I * 1.0`. `I + 0.0` does not compile because the types do not match.
+
+From `float` to `int` there are four functions, and they differ on `.5` and on negative numbers. All of them fail for `NaN` and `Inf`.
+
+| Function | Direction | 1.7 | -1.7 | 2.5 |
+| --- | --- | --- | --- | --- |
+| [Round](../Verse/Round.md) | Nearest; exactly half goes to the even one | 2 | -2 | 2 |
+| [Floor](../Verse/Floor.md) | Down | 1 | -2 | 2 |
+| `Ceil` | Up | 2 | -1 | 3 |
+| [Int](../Verse/Int.md) | Toward zero | 1 | -1 | 2 |
+
+## Behavior and notes
+- `1.0 / 0.0` is `Inf` and `0.0 / 0.0` is `NaN`. Results that are too large also become `Inf` (v44.00).
+- Test for `NaN` with `X = NaN`. In Verse `NaN = NaN` holds, so the `X <> X` trick from other languages never finds it. Comparing `NaN` with `<` or `>` fails both ways.
+- Comparing computed values with `=` misses because of rounding error. Use `X.IsAlmostZero[0.001]` for "close to 0" and [IsAlmostEqual](../Verse/IsAlmostEqual.md) for "close to each other". The last argument is the allowed difference, and a difference of exactly that size succeeds.
+- Many functions return `NaN` or `Inf` instead of failing for inputs they cannot handle, such as `Sqrt(-1.0)` or `Ln(0.0)`. They are listed in the [Verse module](../Verse/README.md).
+- `-0.0` and `0.0` are equal and print the same.
+
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [IsFinite](IsFinite.md) (extension) | Returns `X` if `X` is finite. Fails if `X` is one of:` * `+Inf` * `-Inf` * `NaN` |
-| [IsAlmostZero](IsAlmostZero.md) (extension) | Succeeds if `Val` is within `AbsoluteTolerance` of `0.0`. |
+| `IsFinite` (extension) | Returns the value if it is finite, and fails for `NaN` and `Inf` |
+| `IsAlmostZero` (extension) | Succeeds if the value is within the given distance of 0. Fails for `NaN` |
 
-## Behavior in the editor
-- v44.00: `Floor(-1.5), Round(±2.5), Int(-1.7), Floor(Inf), Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
-- v44.00: `1/0, -1/0, 0/0, Inf, NaN = NaN, overflow, and the display of 1/3` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
-- v44.00: `Boundary inputs: Round values in 0.5 steps (0.5 to 4.5, negative values), values around 2.5, and 5/2 and -7/2 made by calculation` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
-- v44.00: `Compare with another function: Int with positive and negative values side by side with Floor / Ceil (if it truncates toward 0, it matches Ceil for negative values)` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
-
-## Specification
-### Value ranges and special values
-- 64-bit IEEE-754 double precision. The maximum value is `1.7976931348623157e308`. `Inf` and `NaN` can be written as constants of `/Verse.org/Verse`. `PiFloat` is also a constant.
-- Dividing by 0 gives neither an error nor a failure (`1.0/0.0 = Inf`, `0.0/0.0 = NaN`). Overflow just gives Inf.
-- **`NaN = NaN` holds** (the opposite of IEEE-754). `NaN <> NaN` is false. `NaN < 1.0`, `NaN > 1.0` and `NaN > Inf` are all false.
-- -0.0 and 0.0 are not distinguished (`-0.0 = 0.0` holds, and the display is also `0.000000`). Many native functions normalize their arguments with `Extensionalize` (`X + 0.0`) to turn -0.0 into +0.0 before calculating (Sqrt, Tan, ArcTan(Y, X), Ln, the base of Pow).
-### Related functions (/Verse.org/Verse)
-| Kind | Function |
-|---|---|
-| Make an int (can fail) | [Round](../Verse/Round.md) (round half to even), [Floor](../Verse/Floor.md), [Ceil](../Verse/Ceil.md), [Int](../Verse/Int.md) (toward 0) |
-| Checks | [IsFinite](IsFinite.md), [IsAlmostZero](IsAlmostZero.md), [IsAlmostEqual](../Verse/IsAlmostEqual.md) |
-| Comparing / clamping | [Min](../Verse/Min.md), [Max](../Verse/Max.md), [Clamp](../Verse/Clamp.md), [Sgn](../Verse/Sgn.md), `Abs` |
-| Trigonometric (radians) | [Sin](../Verse/Sin.md), [Cos](../Verse/Cos.md), [Tan](../Verse/Tan.md), [ArcSin](../Verse/ArcSin.md), [ArcCos](../Verse/ArcCos.md), [ArcTan](../Verse/ArcTan.md) |
-| Hyperbolic functions | [Sinh](../Verse/Sinh.md), [Cosh](../Verse/Cosh.md), [Tanh](../Verse/Tanh.md), [ArSinh](../Verse/ArSinh.md), [ArCosh](../Verse/ArCosh.md), [ArTanh](../Verse/ArTanh.md) |
-| Exponent and logarithm | [Exp](../Verse/Exp.md), [Ln](../Verse/Ln.md), [Log](../Verse/Log.md), [Pow](../Verse/Pow.md), [Sqrt](../Verse/Sqrt.md) |
-| Interpolation | [Lerp](../Verse/Lerp.md) |
-| String | [ToString](../Verse/ToString.md) (`%f` format, 6 digits) |
-### Converting to and from int
-- int → float: `I * 1.0` (there is an int × float `*`). `I + 0.0` is a type error (→ [operator_add](../Verse/operator_add.md)).
-- float → int: Round / Floor / Ceil / Int (all `<decides>`; they fail for NaN and Inf, and give a runtime error beyond ±2^63).
-- For inputs outside the domain, most functions return NaN / Inf rather than failing (Sqrt(-1), Ln(0), ArCosh(0.5), etc.). The exceptions are ArcSin and ArcCos, which clamp the input to [-1, 1].
-
-## Notes
-- Round rounds half to even (2.5 → 2, -2.5 → -2), and Int truncates toward 0 (-1.7 → -1).
-- Whether something is NaN can be checked with `X = NaN` (the `X != X` of other languages cannot be used). Whether it is finite can be checked with `X.IsFinite[]`.
-- Dividing by 0 does not cause an error, so NaN and Inf can spread unnoticed. Conversion to int (Round, etc.) fails, which stops it before that.
+## Related
+- [float](../../../verse-language/float.md)
+- [Pitfalls in comparison, numbers and strings](../../../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

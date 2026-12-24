@@ -5,11 +5,11 @@
 
 ## 何をするものか
 
-PCG（Procedural Content Generation）は、ノードのグラフでレベルに物を生成する機能です。本体の`PCG`プラグインは既定で有効になっています。関連する拡張は`PCGInterops`配下の別プラグインで、こちらは既定では無効です。
+PCG（Procedural Content Generation）は、ノードのグラフでレベルに物を生成する機能です。本体の`PCG`プラグインはデフォルトで有効になっています。関連する拡張は`PCGInterops`配下の別プラグインで、こちらはデフォルトでは無効です。
 
 | プラグイン | 内容 | 状態 |
 |---|---|---|
-| `PCG` | 本体 | 既定で有効 |
+| `PCG` | 本体 | デフォルトで有効 |
 | `PCGEntityFrameworkInterop` | Scene GraphのentityとVerseタグ | 無効・Beta |
 | `PCGGeometryScriptInterop` | Dynamic Mesh、Mesh Sampler | 無効・Beta |
 | `PCGExternalDataInterop` | 外部データの読み込み | 無効・Beta |
@@ -30,7 +30,7 @@ Get Landscape Data → Surface Sampler → Transform Points → Static Mesh Spaw
 
 ### よく使うノード
 
-| ノード | 主な設定（既定） | 注意 |
+| ノード | 主な設定（デフォルト） | 注意 |
 |---|---|---|
 | Surface Sampler | `PointsPerSquaredMeter` 0.1、`PointExtents` 50、`Looseness` 1 | 下の「仕組み」の密度の上限 |
 | Spline Sampler | 線上か内部か、分割・距離・個数 | 閉じたスプラインの内側も埋められる |
@@ -81,7 +81,7 @@ Add Static Mesh Entitiesが使えるのは、**Verseのアセットリフレク�
 
 グラフはフレーム予算つきで非同期に実行されます。予算は`pcg.FrameTime`（ゲーム、5 ms）と`pcg.EditorFrameTime`（エディタ、15 ms）です。同じ入力と設定の結果は、キャッシュされます。
 
-結果は、ノードのSeedとコンポーネントのSeed（既定42）の組で決まります。多くのサンプラは位置から点のSeedを作るので、ボリュームを動かすと結果も変わります。
+結果は、ノードのSeedとコンポーネントのSeed（デフォルト42）の組で決まります。多くのサンプラは位置から点のSeedを作るので、ボリュームを動かすと結果も変わります。
 
 Surface Samplerのセルは、`PointExtents`の2倍より小さくなりません。Extentsが50なら、1 m²あたり1点が上限です。もっと密にしたい場合は、Extentsを小さくします。
 
@@ -103,7 +103,7 @@ node, settings = graph.add_node_of_type(unreal.PCGAddVerseStaticMeshComponent)
 
 `add_node_of_type`にノードの型を渡すと、ノードと設定が返ってきます。
 
-`GetNativeNodeSchema`の`default`は、実際の既定値と違うことがあります（0やfalseと出ます）。そのまま信じないようにしましょう。
+`GetNativeNodeSchema`の`default`は、実際のデフォルト値と違うことがあります（0やfalseと出ます）。そのまま信じないようにしましょう。
 
 `ExecuteGraphInstance`はすぐ返りますが、エディタがTickしないと処理は進みません。
 

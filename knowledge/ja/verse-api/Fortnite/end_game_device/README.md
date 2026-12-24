@@ -48,11 +48,11 @@ goal_finish_device := class(creative_device):
 
 最初のゴールを`loop`と`Await`で待っているので、2人目以降がゴールしても処理は重なりません。トリガーがコードから`agent`なしで鳴った場合は、次のゴールを待ち続けます。
 
-ラウンドとゲームのどちらを終わらせるかは*What to End*、誰を勝ちにするかは*Winning Team*で決めます。渡した人のチームを勝ちにしたいなら、*Winning Team*を*Activating Team*に変えておきます。
+ラウンドとゲームのどちらを終わらせるかは「終了の対象」（*What to End*）、誰を勝ちにするかは「勝っているチーム」（*Winning Team*）で決めます。渡した人のチームを勝ちにしたいなら、「勝っているチーム」を「起動するチーム」（*Activating Team*）に変えておきます。
 
 ## 動きと注意点
 - `Activate`は、`if`の条件のような失敗コンテキストの中では呼べません。勝敗の判定を条件に書き、`Activate`は`then`の側に置きます。
-- *Activating Team*を決めているときは、渡した人のチームが合わないと終わりません。
+- 「起動するチーム」を決めているときは、渡した人のチームが合わないと終わりません。
 
 ## 宣言
 ```verse
@@ -64,7 +64,7 @@ end_game_device<public> := class<concrete><final>(creative_device_base):
     # Disables this device.
     Disable<public>():void = external {}
 
-    # Ends the round/game. Uses `Agent`'s team to determine if the round/game ends when *Activating Team* is enabled.
+    # Ends the round/game. Uses `Agent`'s team to determine if the round/game ends when 「起動するチーム」 is enabled.
     Activate<public>(Agent:agent):void = external {}
 ```
 
@@ -73,7 +73,7 @@ end_game_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | `Enable` | 使えるようにする。 |
 | `Disable` | 使えないようにする。 |
-| `Activate` | ラウンドかゲームを終わらせる。*Activating Team*を決めているときは、`Agent`のチームで判定する。 |
+| `Activate` | ラウンドかゲームを終わらせる。「起動するチーム」を決めているときは、`Agent`のチームで判定する。 |
 
 ## 関連
 - [先に決めた点を取った人の勝ちにする](../../../uefn/06_Samples/RoundScore.md)

@@ -55,7 +55,7 @@ arena_entry_device := class(creative_device):
 
 ## 動きと注意点
 ### 復帰したとき
-倒されて復帰しても、`fort_character`は同じ物のままです。イベントの購読は続くので、張り直すと通知が2回届きます。一方、`GetEntity[]`の返すentityは別の物に替わるので、体に付けた物は付け直しです（[GetEntity](GetEntity.md)）。
+倒されて復帰しても、`fort_character`は同じ物のままです。イベントのサブスクライブは続くので、張り直すと通知が2回届きます。一方、`GetEntity[]`の返すentityは別の物に替わるので、体に付けた物は付け直しです（[GetEntity](GetEntity.md)）。
 
 ### 今の姿勢を調べる
 `IsOnGround[]`、`IsCrouching[]`などは、その状態のときに成功します。着地を待つなら、`Sleep`を挟みながら`IsOnGround[]`が成功するまで繰り返します。途中で倒されると着地しないこともあるので、`IsActive[]`か時間切れも一緒に見てください。
@@ -63,7 +63,7 @@ arena_entry_device := class(creative_device):
 落下中は`IsInAir[]`と`IsFalling[]`の両方が成功します。v44.00で150m上から落としたときは、着地まで`IsGliding[]`が一度も成功しませんでした。高い所から落ちたことを拾うなら`IsFalling[]`を見ます。
 
 ### 姿勢が変わった瞬間を知る
-`JumpedEvent()`、`CrouchedEvent()`、`SprintedEvent()`を購読します。しゃがみとダッシュは、始めたときとやめたときの両方で届くので、回数を数えるなら2つ目の`logic`で絞ります。
+`JumpedEvent()`、`CrouchedEvent()`、`SprintedEvent()`をサブスクライブします。しゃがみとダッシュは、始めたときとやめたときの両方で届くので、回数を数えるなら2つ目の`logic`で絞ります。
 
 ```verse
 OnCrouched(Character:fort_character, IsCrouching:logic):void =

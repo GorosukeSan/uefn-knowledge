@@ -1,7 +1,31 @@
 # equipped_sidekick_component
 
-> 要約: `agent` が装備しているサイドキックの機能を管理するコンポーネント。`sidekick_component` を継承する。
+> 要約: プレイヤーが連れているサイドキックを操作するcomponentです。隠す、自動の反応を止める、話しかけられないようにする、といったことができます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
+
+## 使い方
+次の例は、かくれんぼやムービーの間だけサイドキックを隠して、終わったら元に戻します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/Simulation }
+
+HideFor(Sidekick:equipped_sidekick_component, Seconds:float)<suspends>:void =
+    # もう隠れているなら、戻すのは先に隠した側に任せる
+    if (Sidekick.Show?):
+        set Sidekick.Show = false
+        defer:
+            set Sidekick.Show = true
+        Sleep(Seconds)
+```
+
+`defer`に戻す処理を書いておくと、途中で打ち切られたときも消えたままになりません。
+
+## 動きと注意点
+- `AutomaticReactionsEnabled`は、プレイヤーの様子に合わせて勝手に反応する機能です。自分で`PlayReaction[]`を使う場面では、`false`にしておくと、勝手な反応が混ざりません。
+- `DefaultInteractionEnabled`は、サイドキックに話しかけたときの、もともとの反応です。すぐ近くにボタンや宝箱がある島では、`false`にするとインタラクトの取り違えを防げます。
+- 気分の固定は[sidekick_component](../sidekick_component/README.md)と同じです。
 
 ## 宣言
 ```verse
@@ -42,25 +66,24 @@ equipped_sidekick_component<native><public> := class<final_super><epic_internal>
     var DefaultInteractionEnabled<public>:logic = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<override>:?sidekick_mood = external {}` | 通常、Sidekick はゲーム内の行動に応じて気分が変わる。この値を指定すると、Sidekick は渡した気分に固定され、自動の気分システムは上書きされる。 |
-| `ChangeMoodEvent` | `ChangeMoodEvent<override><native>:listenable(tuple(sidekick_mood, sidekick_mood)) = external {}` | 内部の気分システムまたは上書きの適用によって、Sidekick の気分が変わるたびに通知する。(前の気分, 新しい気分) を返す。 |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を始めたときに通知し、再生を始めたリアクションを返す。 |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を終えたときに通知し、再生したリアクションを返す。 |
-| `Show` | `var Show<override>:logic = external {}` | Sidekick が表示されているかどうか。 |
-| `AutomaticReactionsEnabled` | `var AutomaticReactionsEnabled<public>:logic = external {}` | Sidekick はプレイヤーの状態に反応するアニメーションを再生する。このシステムが有効かどうか。 |
-| `DefaultInteractionEnabled` | `var DefaultInteractionEnabled<public>:logic = external {}` | Sidekick にはプレイヤー向けの操作が組み込まれている。false に設定すると無効にできる。 |
+| `Show` | `logic` | 見えているか |
+| `AutomaticReactionsEnabled` | `logic` | プレイヤーの様子に自動で反応するか |
+| `DefaultInteractionEnabled` | `logic` | もともとのインタラクトを受け付けるか |
+| `MoodOverride` | `?sidekick_mood` | 気分を固定する。`false`なら自動 |
+| `ChangeMoodEvent` | `listenable(tuple(sidekick_mood, sidekick_mood))` | 気分が変わった（前、後） |
+| `StartPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが始まった |
+| `StopPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが終わった |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `GetMood` | サイドキックの現在のムードを `sidekick_mood` で返す。 |
-| [PlayReaction](PlayReaction.md) | サイドキックに指定のリアクションを再生するよう要求する。すぐに再生される保証はなく、`StartPlayReactionEvent` で監視する。再生できないリアクションなら失敗する（`<decides>`）。 |
-| `GetOwningAgent` | このサイドキックを所有する `agent` を返す。取得できなければ失敗する（`<decides>`）。 |
+| `GetOwningAgent` | 連れている人を返す。分からなければ失敗する |
+| `PlayReaction` | リアクションを頼む。できないものなら失敗する |
+| `GetMood` | 今の気分を返す |
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [sidekick_component](../sidekick_component/README.md)
+- [sidekick_reaction](../sidekick_reaction/README.md)

@@ -1,7 +1,26 @@
 # shieldable
 
-> 要約: シールドを持つ Fortnite オブジェクトが実装するインターフェース。シールドは体力状態を変えずに受けるダメージを肩代わりする防護手段。
+> 要約: シールドの今の値と上限を、読んだり決めたりするインターフェースです。`fort_character`が持っています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
+
+## 使いどころ
+シールドだけを配る、シールド無しのルールにする、割れた瞬間に音を鳴らす、といったときに使います。
+
+```verse
+# シールドが割れるまで待つ
+WaitForBreak(Character:fort_character)<suspends>:void =
+    loop:
+        Character.DamagedShieldEvent().Await()
+        if (Character.GetShield() <= 0.0):
+            break
+```
+
+シールド無しにするなら`SetMaxShield(0.0)`です。上限が0の間は、シールドも0のままです。
+
+## 動きと注意点
+上限を超える値は切り詰められます。`SetMaxShield(30.0)`の後に`SetShield(80.0)`とすると30になりました（v44.00）。両方を増やすときは、上限を先に変えます。
+
+1回の攻撃でシールドが割れて体力まで減ると、`DamagedShieldEvent`にはシールドの分だけ、[damageable](../damageable/README.md)の`DamagedEvent`には体力の分だけが届きます（v44.00）。合計のダメージは2つを足して求めます。
 
 ## 宣言
 ```verse
@@ -30,14 +49,11 @@ shieldable<native><public> := interface<epic_internal>:
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetShield](GetShield.md) | オブジェクトのシールド量を返す。値は 0.0 から `MaxShield` の間になる。 |
-| [SetShield](SetShield.md) | シールドを設定する。 |
-| [GetMaxShield](GetMaxShield.md) | オブジェクトの最大シールド量を返す。値は 0.0 から無限大の間になる。 |
-| [SetMaxShield](SetMaxShield.md) | オブジェクトの最大シールド量を設定する。値は 0.0 から無限大の範囲に制限され、現在のシールド量は新旧の最大値の比率に応じて増減する。 |
-| [DamagedShieldEvent](DamagedShieldEvent.md) | シールドがダメージを受けたときに通知されるイベント。`damage_result` を送る。 |
-| [HealedShieldEvent](HealedShieldEvent.md) | シールドが回復されたときに通知されるイベント。`healing_result` を送る。 |
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは実装できない。
+| `GetShield` | 今のシールド。 |
+| `SetShield` | シールドを決めます。0〜上限に収まります。 |
+| `GetMaxShield` | シールドの上限。 |
+| `SetMaxShield` | 上限を変えます。digestでは、今のシールドも同じ割合で変わるとされています。 |
+| `DamagedShieldEvent` | シールドが減ると[damage_result](../damage_result/README.md)が届きます。 |
+| `HealedShieldEvent` | シールドが回復すると[healing_result](../healing_result/README.md)が届きます。 |

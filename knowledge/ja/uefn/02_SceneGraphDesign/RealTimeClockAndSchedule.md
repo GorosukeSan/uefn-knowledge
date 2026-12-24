@@ -83,7 +83,7 @@ v43の`timer`は、実時刻のスケジュールには使いません。止め�
 
 状態の通知は、`StateChangedEventInternal<private>:event(tuple(old, new))`と、`MakeProxyListenable`で作る公開listenableにします（[01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)の3）。Signalするのは、`State`か`CycleIndex`が前回と違うときだけです。
 
-Action（Kit）は、状態変化を購読するほかに**`ApplyCurrent(Snapshot)`**を1つ持ちます。同じ値で何度呼んでも結果が同じになる（冪等な）ように書いてください。呼ぶのは次のような場面です。
+Action（Kit）は、状態変化をサブスクライブするほかに**`ApplyCurrent(Snapshot)`**を1つ持ちます。同じ値で何度呼んでも結果が同じになる（冪等な）ように書いてください。呼ぶのは次のような場面です。
 
 サーバがイベント期間の途中で始まった場合は、最初のtickのOngoingを「今の位置に合わせる」として扱います。「NotStartedからOngoingが始まった」とは扱いません。シーケンスは`Play`と`SetPlaybackTime(Elapsed)`で合わせて、許容時間を過ぎていたら再生しません（[03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)）。
 

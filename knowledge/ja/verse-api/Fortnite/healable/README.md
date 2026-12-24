@@ -1,7 +1,35 @@
 # healable
 
-> 要約: 回復を受けられる Fortnite オブジェクトが実装するインターフェース。
+> 要約: 回復できる物に共通のインターフェースです。`fort_character`の体力を`Heal`で戻します。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
+
+## 使いどころ
+回復ゾーン、チェックポイントでの全回復、倒したときのごほうびなどに使います。何分のいくつまで戻すかを決めたいときは、足し算の`Heal`より[healthful](../healthful/README.md)の`SetHealth`が向いています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# チェックポイントに着いた人の体力とシールドを満タンにする
+checkpoint_heal_device := class(creative_device):
+    @editable
+    Checkpoint:volume_device = volume_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Checkpoint.AgentEntersEvent.Subscribe(Refill)
+
+    Refill(Agent:agent):void =
+        if (Character := Agent.GetFortCharacter[]):
+            Character.Heal(Character.GetMaxHealth())
+            Character.SetShield(Character.GetMaxShield())
+```
+
+## 動きと注意点
+`Heal`で戻るのは体力だけで、余った分がシールドへ回ることはありません（v44.00）。シールドも戻すなら、例のように[shieldable](../shieldable/README.md)の`SetShield`を足します。
+
+`HealedEvent`は、体力が満タンで増えなかったときにも届きました（v44.00）。「実際に増えたか」で演出を変えるなら、前後の`GetHealth()`を比べてください。
 
 ## 宣言
 ```verse
@@ -19,10 +47,7 @@ healable<native><public> := interface<epic_internal>:
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Heal](Heal.md) | 回復する（最大値まで）。 |
-| [HealedEvent](HealedEvent.md) | `healable`オブジェクトが回復を受けたときに通知される。`healing_result`を送る`listenable`を返す。 |
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| `Heal` | 回復します。`float`だけ渡すと匿名、[healing_args](../healing_args/README.md)を渡すと誰が回復させたかが残ります。 |
+| `HealedEvent` | 回復すると[healing_result](../healing_result/README.md)が届きます。 |

@@ -11,14 +11,16 @@ Choose hearing when something should be noticed through a wall, and [sight_detec
 ## How to use it
 Put it on an entity with a mesh. The shape of that mesh is the hearing range. An overlap-only collision setting is enough.
 
-Pass a receiver entity and a filter to [Subscribe](Subscribe.md). Check the loudness in the filter to ignore quiet sounds. Read the event in the receiver's `OnReceive` by casting it with `hearing_detection_event[SceneEvent]`.
+Pass a receiver entity and a filter to `Subscribe`. Check the loudness in the filter to ignore quiet sounds. Read the event in the receiver's `OnReceive` by casting it with `hearing_detection_event[SceneEvent]`.
 
 To read the value again while it is heard, ask the event's `Detector` with [GetCurrentHearingData](../hearing_detector_handle/GetCurrentHearingData.md). Up to v43.12 that function was on this component.
 
 ## Behavior and notes
 Two points never detect each other. Put a mesh on at least one of the listening and the heard side.
 
-When run on v44.00, a one-shot sound from `Emit` arrived, but the lasting sound of an emitter placed inside the detection box did not produce a `Subscribe` event. For sounds that must be noticed, `Emit` is the easier way.
+According to the digest, a lasting sound is found when `PassiveEmissionEnabled` on the emitter is `true`, so set it to `true` from Verse. On v44.00, an emitter left at the initial `false` inside the detection box produced no `Subscribe` event. One-shot sounds from `Emit` arrived even while it was `false`.
+
+Override `OnSpatialChange` in a subclass to receive overlap changes directly. In v44.00 it was called with `Active` repeatedly while overlapping, and once with `Inactive` on separating. To react only the first time, remember which emitter you have seen.
 
 This component is experimental, so an island that uses it cannot be published.
 
@@ -56,11 +58,11 @@ hearing_detector_component<native><public> := class<final_super>(component, spat
 ## Functions
 | Function | Description |
 | --- | --- |
-| [OnSimulate](OnSimulate.md) | Runs while simulating. |
-| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
-| [Subscribe](Subscribe.md) | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
-| [OnSpatialChange](OnSpatialChange.md) | Called when an overlap starts and ends. Override it in a subclass. |
+| `OnSimulate` | Runs while simulating. |
+| `OnEndSimulation` | Called at the end. |
+| `OnBeginSimulation` | Called at the start. |
+| `Subscribe` | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
+| `OnSpatialChange` | Called when an overlap starts and ends. Override it in a subclass. |
 
 ## Related
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

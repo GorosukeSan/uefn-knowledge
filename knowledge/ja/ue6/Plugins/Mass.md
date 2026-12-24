@@ -21,12 +21,12 @@ Scene Graphのエンティティも、シーンに入ると内部でMassエン�
 
 ## 有効にする
 
-`MassGameplay`は既定で無効ですが、Scene Graph側のプラグインが依存しているので、最初から有効になっていました。`MassAI`・`MassCrowd`・`MassGameplayToolset`を使う場合は、プロジェクトで有効にします。
+`MassGameplay`はデフォルトで無効ですが、Scene Graph側のプラグインが依存しているので、最初から有効になっていました。`MassAI`・`MassCrowd`・`MassGameplayToolset`を使う場合は、プロジェクトで有効にします。
 
 ## コードを書かずにN体出す
 
 1. 設定アセット（`MassEntityConfigAsset`）に移動・速度・デバッグ表示のトレイトを足して**保存**します。専用のファクトリは無いので、`DataAssetFactory`で作ります。
-2. ZoneGraphを使う場合は、レーンプロファイルを作ります。既定は0個で、プロジェクトの`Config/DefaultPlugins.ini`の`[/Script/ZoneGraph.ZoneGraphSettings]`に書いて再起動します。`DefaultZoneGraph.ini`に書いても読まれません。
+2. ZoneGraphを使う場合は、レーンプロファイルを作ります。デフォルトは0個で、プロジェクトの`Config/DefaultPlugins.ini`の`[/Script/ZoneGraph.ZoneGraphSettings]`に書いて再起動します。`DefaultZoneGraph.ini`に書いても読まれません。
 3. `ZoneShape`を置いて、LaneProfileを設定します。
 4. `MassSpawner`を置いて数と生成器を指定し、PIEを始めます。生成器が無いと何も出ません。
 
@@ -90,7 +90,7 @@ protected:
 
 ## いつ、どの順で動くのか
 
-実行フェーズはPrePhysics（既定）、StartPhysics、DuringPhysics、EndPhysics、PostPhysics、FrameEndです。UE6では、名前を指定して独自のフェーズも登録できます。
+実行フェーズはPrePhysics（デフォルト）、StartPhysics、DuringPhysics、EndPhysics、PostPhysics、FrameEndです。UE6では、名前を指定して独自のフェーズも登録できます。
 
 順番はグループと前後の指定（iniで上書き可）に加えて、クエリの読み書きの要件から決まります。同じフラグメントを書く2つのプロセッサは、並列になりません。
 

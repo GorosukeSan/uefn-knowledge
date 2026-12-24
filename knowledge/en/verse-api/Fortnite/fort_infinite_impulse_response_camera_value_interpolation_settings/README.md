@@ -1,7 +1,18 @@
 # fort_infinite_impulse_response_camera_value_interpolation_settings
 
-> Summary: Infinite impulse response filter interpolator.
+> Summary: Smooths the value with a filter. There is nothing to adjust.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+Use it for evening out small shakes. To choose how long catching up takes, use [fort_critical_damper_camera_value_interpolation_settings](../fort_critical_damper_camera_value_interpolation_settings/README.md).
+
+## How to use it
+```verse
+BoomLengthInterpolationSettings := fort_infinite_impulse_response_camera_value_interpolation_settings{}
+```
+
+## Behavior and notes
+- In v44.00, after moving a boom arm's target 500 cm, the camera was still about 80 cm short after 2 seconds. That is too slow for following a target that moves a lot.
 
 ## Declaration
 ```verse
@@ -12,7 +23,6 @@ fort_infinite_impulse_response_camera_value_interpolation_settings<public> := cl
 
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
-## Behavior in the editor
-- v44.00: `Casts between IIR and double IIR, and between pop and accel` → `iirIsDouble=f doubleIsIir=f popIsAccel=f`
-- v44.00: `IIR (default) with the same motion` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 | settled=(500,0,-300)y0p0`
-- v44.00: `Jump the target of attach + boom arm (Forward -300) 500 forward and read 20 times every 0.1 seconds: IIR (default)` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-268)y0p0 (0,0,-209)y0p0 (0,0,-183)y0p0 (0,0,-158)y0p0 (0,0,-113)y0p0 (0,0,-93)y0p0 (0,0,-56)y0p0 (0,0,-39)y0p0 (0,0,-10)y0p0 (0,0,17)y0p0 (0,0,29)y0p0 (0,0,40)y0p0 (0,0,60)y0p0 (0,0,69)y0p0 (0,0,85)y0p0 (0,0,100)y0p0 (0,0,106)y0p0 (0,0,112)y0p0 (0,0,123)y0p0 | settled=(0,0,191)y0p0`
+## Related
+- [fort_double_infinite_impulse_response_camera_value_interpolation_settings](../fort_double_infinite_impulse_response_camera_value_interpolation_settings/README.md)
+- [Comparison of the kinds](../fort_boom_arm_camera_modifier/README.md)

@@ -27,7 +27,7 @@ touchable_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-部品ではなく持ち主に触れたことにしたい場合は、派生クラスで[GetRepresentedEntity](GetRepresentedEntity.md)を上書きします。
+部品ではなく持ち主に触れたことにしたい場合は、派生クラスで[GetRepresentedEntity](GetRepresentedEntity.md)をオーバーライドします。
 
 ## 動きと注意点
 プレイヤーとNPCのキャラクターは、v44.00の時点では触覚で検出できません。キャラクターのentityに付けること自体はできますが、v43.12で動かしたときもイベントは来ませんでした。人が触れたことを知りたい場合は、トリガーの仕掛けや重なりの検索を使ってください。
@@ -52,8 +52,8 @@ touch_emitter_component<public> := class<final_super>(component):
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | 検知を、どのentityのものとして扱うかを返す。上書きできる。 |
-| [OnRemovingFromScene](OnRemovingFromScene.md) | シーンから外れるときに呼ばれる。 |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | 検知を、どのentityのものとして扱うかを返す。オーバーライドできる。 |
+| `OnRemovingFromScene` | シーンから外れるときに呼ばれる。 |
 
 ## 関連
 - [touch_detection_event](../touch_detection_event/README.md)

@@ -31,7 +31,7 @@
 - After a rename, running "update localization" can bring back the pre-rename words. For changes like renames, check file timestamps and contents again before and after updating localization.
 
 ### 5. Items to check before publishing
-- The age requirement for in-island purchases, developer program registration, and the age-rating (IARC) answers. V-Bucks purchases only work on a published island; an editing session only lets you check the screen flow ([EntitlementsAndOffers](EntitlementsAndOffers.md)).
+- The age requirement for in-island purchases, developer program registration, and the age-rating (IARC) answers. You can try V-Bucks purchases in editing sessions and private playtests: no V-Bucks are deducted, and purchased entitlements are removed when the session ends. Real charges happen only on a published island ([EntitlementsAndOffers](EntitlementsAndOffers.md)).
 - Do not put SNS links or account names inside the island. Guide players through the creator profile feature to the official page instead, and read the latest rules before publishing.
 
 ## Anti-patterns

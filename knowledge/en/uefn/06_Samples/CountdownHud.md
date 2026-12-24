@@ -75,6 +75,9 @@ countdown_hud_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         var NewLabels:[player]text_block = map{}
         for (Key -> Value : Labels, Key <> Player):
             if (set NewLabels[Key] = Value) {}

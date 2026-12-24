@@ -28,8 +28,9 @@ UEFNのVerseは、同じコードをBPVMとVerseVMのどちらでも動かせま
 | intの範囲（→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)） | 64ビット。あふれると実行時エラー | 任意精度 |
 | raceでキャンセルされた枝の、関数スコープの`defer` | 同じ関数に書いた`race`・`sync`・`rush`で待っている間に止められると、実行されない（v44.10）。それ以外は実行される | 実行される。順は勝った枝 → 負けた枝（後に書いたものから） |
 | raceの負けた枝の開始（→ [ConcurrencyRules](ConcurrencyRules.md)） | 開始されない | 開始されない |
+| `branch`を書いた関数が、呼び出し元のタスクより先に終わったとき（v44.10。→ [ConcurrencyRules](ConcurrencyRules.md)の5） | `branch`の処理は関数の終わりで止まる | 呼び出し元のタスクが続く間は動き続ける |
 | `Await`していた`race`の枝が`Signal`で勝ち、raceを抜けた直後に読んだ、Subscribeした関数の結果（v44.10） | まだ呼ばれていない | 呼ばれた後 |
-| `color_alpha{}`の既定の`A`（v44.10） | 0.0 | 1.0 |
+| `color_alpha{}`のデフォルトの`A`（v44.10） | 0.0 | 1.0 |
 | Verseデバッガー（alpha） | 使えない | 使える |
 | 永続データ（v44.00） | — | `void`値の永続化がBPVMと互換。mapに新しいキーを足しても保存されないことがあった不具合も修正 |
 
@@ -37,6 +38,8 @@ UEFNのVerseは、同じコードをBPVMとVerseVMのどちらでも動かせま
 
 ### 3. どちらでも同じ結果にする書き方
 intは64ビットの範囲に収めましょう。上限を`Min`で抑えておくと安心です。
+
+関数の終わりより長く続けたい処理は、`branch`ではなく`spawn`で始めます。`branch`は関数の中だけで並べたい処理に使い、関数の終わりで止まる前提にも、続く前提にも頼らないようにします。
 
 `defer`を書いた関数には、`race`・`sync`・`rush`を直接書かないようにしましょう。別の関数に分けて呼べば、途中で止められても、どちらのVMでも`defer`が実行されます。後片付けをraceの後ろに置く形もあります（[DeferCleanup](DeferCleanup.md)、[RaceSyncBranch](RaceSyncBranch.md)）。
 

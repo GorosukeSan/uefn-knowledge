@@ -120,6 +120,9 @@ objective_hud_device := class(creative_device):
             Show(Player, Text)
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         var Kept:[player]objective_view = map{}
         for (Key -> Value : Views, Key <> Player):
             if (set Kept[Key] = Value) {}
@@ -163,7 +166,7 @@ objective_hud_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 参加と退出、全部の目標のトリガーを購読します。
+1. 参加と退出、全部の目標のトリガーをサブスクライブします。
 2. `Objectives`の先頭から、文を全員に出し、その目標が達成されるまで待ちます。
 3. トリガーが鳴ると`Complete`が達成を記録し、待っている流れを起こします。
 4. 「達成！」を`DoneSeconds`だけ見せて、次の目標へ進みます。
@@ -196,7 +199,7 @@ objective_step := class<concrete>:
 ```
 `DoneTrigger.TriggeredEvent.Await()`を順番に待つだけだと、「達成！」を見せている間に次のトリガーが鳴ったとき、誰も待っていないので失われます。目標は二度と終わりません（[EventAndTaskSemantics](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
-そこで、全部のトリガーを最初から購読して、鳴ったことを`Completed`に残します。イベントは「何か変わった」と起こすためだけに使います。
+そこで、全部のトリガーを最初からサブスクライブして、鳴ったことを`Completed`に残します。イベントは「何か変わった」と起こすためだけに使います。
 
 ### 待つ側は、記録を見てから待つ
 ```verse
@@ -215,7 +218,7 @@ objective_listener := class:
     Owner:objective_hud_device
     Index:int
 ```
-`TriggeredEvent`が渡すのは、鳴らした人（`?agent`）だけです。番号を持つobjectを目標の数だけ作り、そのメソッドを購読すると、どの目標のことか分かります。[VoteSelect](VoteSelect.md)のボタンと同じ形です。
+`TriggeredEvent`が渡すのは、鳴らした人（`?agent`）だけです。番号を持つobjectを目標の数だけ作り、そのメソッドをサブスクライブすると、どの目標のことか分かります。[VoteSelect](VoteSelect.md)のボタンと同じ形です。
 
 進みは全員で1つなので、誰が鳴らしたかは見ていません。仕掛けから鳴らして`agent`が空の場合も、同じように達成になります。
 
@@ -245,7 +248,7 @@ objective_listener := class:
 キーは`player`です。復帰して体が替わっても、同じキーで引けます。
 
 ### 終了時は、記録も空にする
-`OnEnd`では購読を解除し、画面を外して、`Completed`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。前の記録が残っていると、終わった目標が飛ばされてしまいます。
+`OnEnd`ではサブスクライブを解除し、画面を外して、`Completed`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。前の記録が残っていると、終わった目標が飛ばされてしまいます。
 
 ## 置き方
 1. レベルに`objective_hud_device`を置きます。

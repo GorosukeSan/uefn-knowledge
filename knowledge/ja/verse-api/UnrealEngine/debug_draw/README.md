@@ -1,7 +1,43 @@
 # debug_draw
 
-> 要約: 画面にデバッグ用の図形を描画するクラス。描画チャンネル `Channel` を持つ。
+> 要約: レベルの中に、線、球、箱、矢印、文字などを描く、開発用のクラスです。見えない範囲や、NPCの行き先を目で確かめるときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+
+## 使い方
+次の例は、巡回する地点を順番に矢印で結びます。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Temporary/Diagnostics }
+using { /Verse.org/Colors }
+using { /Verse.org/SpatialMath }
+
+route_channel := class(debug_draw_channel){}
+
+ShowRoute(Points:[]vector3):void =
+    Drawer := debug_draw{Channel := route_channel}
+    Drawer.ClearChannel()
+    for (Index -> Point : Points):
+        Drawer.DrawSphere(Point, ?Radius := 20.0, ?DrawDurationPolicy := debug_draw_duration_policy.Persistent)
+        if (Next := Points[Index + 1]):
+            Drawer.DrawArrow(Point, Next, ?Color := NamedColors.Yellow, ?DrawDurationPolicy := debug_draw_duration_policy.Persistent)
+```
+
+描いた物は、[debug_draw_duration_policy](../debug_draw_duration_policy/README.md)で決めた間だけ残ります。ずっと残す設定で何度も描くと重なっていくので、描き直す前に`ClearChannel()`で消しています。
+
+## 動きと注意点
+### チャンネルで分ける
+チャンネルは、描いた物の仲間分けです。`debug_draw_channel`を継承したクラスを、「経路」「当たり判定」のように用途ごとに作っておくと、片方だけを隠したり消したりできます。
+
+- `HideChannel()`と`ShowChannel()`は、全員の画面で、そのチャンネルを隠す・出す
+- `ClearChannel()`は、そのチャンネルに描いた物を全部消す
+- `Clear()`は、この`debug_draw`で描いた物だけを消す
+
+### 座標の型
+位置には、`/Verse.org/SpatialMath`と`/UnrealEngine.com/Temporary/SpatialMath`のどちらの`vector3`も渡せます。
+
+### 描けないとき
+UEFNの島の設定（IslandSettings）で「Debug」と「Verse Debug Draw」を有効にします。描いた物が見えるのは編集セッションの中だけで、公開した島やUEFNのビューポートには出ません。この設定は人ごとなので、一緒に試す人にも有効にしてもらいます。
 
 ## 宣言
 ```verse
@@ -78,23 +114,28 @@ debug_draw<native><public> := class:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:subtype(debug_draw_channel) = external {}` | 特定のデバッグ描画だけを消すときに使うチャンネル。 |
+| `Channel` | `subtype(debug_draw_channel)` | 描いた物を入れるチャンネル |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `ShowChannel` | 隠したチャンネルの描画を再び見せる。 |
-| `HideChannel` | そのチャンネルの描画を隠す（描いたものは消えない）。 |
-| `ClearChannel` | そのチャンネルの描画をすべて消す。 |
-| `Clear` | この debug_draw で描いたものを消す。 |
-| `DrawSphere` | デバッグ用の図形を描く（チャンネルごとに表示・消去できる）。公開した島では描かれない。 |
-| `DrawBox` | 回転付きの箱を描く（Extent は半分の大きさ）。 |
-| `DrawCapsule` | カプセルを描く。 |
-| `DrawCone` | 円錐を描く（原点・向き・高さ・角度）。 |
-| `DrawCylinder` | 2 点を結ぶ円柱を描く。 |
-| `DrawLine` | 2 点の間に線を描く（Verse.org と旧来の SpatialMath の vector3 の両方を受け取る）。 |
-| `DrawPoint` | 点を描く。 |
-| `DrawArrow` | 矢印を描く。 |
-| `DrawText` | 3D 空間の位置に文字を描く。 |
+| `DrawPoint` | 点を描く |
+| `DrawLine` | 2点を結ぶ線を描く |
+| `DrawArrow` | 始点から終点への矢印を描く |
+| `DrawSphere` | 球を描く |
+| `DrawBox` | 箱を描く |
+| `DrawCapsule` | カプセルを描く |
+| `DrawCylinder` | 円柱を描く |
+| `DrawCone` | 円すいを描く |
+| `DrawText` | レベルの中に文字を描く |
+| `ShowChannel` | チャンネルを全員に見せる |
+| `HideChannel` | チャンネルを全員から隠す |
+| `ClearChannel` | チャンネルに描いた物を消す |
+| `Clear` | この`debug_draw`で描いた物を消す |
+
+## 関連
+- [debug_draw_duration_policy](../debug_draw_duration_policy/README.md)
+- [log](../log/README.md)
+- [公式ドキュメント: デバッグ描画](https://dev.epicgames.com/documentation/en-us/uefn/debug-your-game-with-debug-draw-in-verse)

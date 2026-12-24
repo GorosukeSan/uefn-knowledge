@@ -1,7 +1,13 @@
 # gameplay_camera_fixed_angle_device
 
-> Summary: Used to update the camera’s current viewpoint and rotation based on a fixed angle.
+> Summary: A camera device that follows the player at a fixed angle, for top-down or side-scrolling views.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
+
+## When to use it
+Use it when players move through a large area and the view should not turn. To fix the camera's place as well, use [gameplay_camera_fixed_point_device](../gameplay_camera_fixed_point_device/README.md).
+
+## How to use it
+Use the functions of [gameplay_camera_device](../gameplay_camera_device/README.md). For a side scroller, combine it with a device that limits movement direction. The device also has a projection mode setting for a view without perspective ([Camera devices](../../../uefn/03_UI_Presentation/CameraDevices.md), section 12).
 
 ## Declaration
 ```verse
@@ -9,6 +15,5 @@
 gameplay_camera_fixed_angle_device<public> := class<concrete><final>(gameplay_camera_device):
 ```
 
-## Behavior summary
-- The view was checked with `fort_character.GetGlobalViewTransform()` (the number of camera_component among the player's descendants stays 1 whichever device is added; a device camera does not appear as a Scene Graph camera_component).
-- A separate mechanism from the Scene Graph camera (`camera_director_component.AddCamera`). The number of camera_component among the player's descendants stays 1.
+## Related
+- [gameplay_camera_device](../gameplay_camera_device/README.md)

@@ -1,7 +1,12 @@
 # loot_roll_calculator_fixed
 
-> Summary: A `loot_roll_calculator` that returns the same number of selections for every `loot_context`.
+> Summary: Always draws the same number of items.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
+
+## When to use it
+Create a [weighted_loot_pool](../weighted_loot_pool/README.md) with `RollCalculator := loot_roll_calculator_fixed{Rolls := 3}` to draw three. Without it, one is drawn.
+
+The number is how many times it draws, so the same item can repeat. To get three different ones, set `MaxSelectionCount` to `option{1}` on each option.
 
 ## Declaration
 ```verse
@@ -21,14 +26,11 @@ loot_roll_calculator_fixed<public> := class<final>(loot_roll_calculator):
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Rolls` `@editable` | `Rolls<public>:type {_X:int where 0 <= _X} = external {}` | The number of selections returned by `GetRollCount`. |
+| `Rolls` | `type {_X:int where 0 <= _X}` | How many to draw. 0 gives an empty result. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetRollCount](GetRollCount.md) | Returns `Rolls`, ignoring `Context`. |
-
-## Notes
-- Experimental (`@experimental`) feature.
+| `GetRollCount` | Returns `Rolls`. |

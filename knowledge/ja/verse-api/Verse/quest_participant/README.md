@@ -1,7 +1,38 @@
 # quest_participant
-
-> 要約: クエストに参加してメンバーシップを保持する主体の抽象クラス。`agent_quest_participant` が1人のエージェント用。参加・離脱・完了のイベントを持つ。
+> 要約: クエストに参加する「参加者」です。プレイヤー1人のこともあれば、チームを1つの参加者として扱うこともできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+プレイヤーを参加させるなら、派生クラスを作る必要はありません。`agent_quest_participant{Agent := Player}`をそのまま使います。
+
+チームで1つの参加枠にしたいときや、参加したときの処理をまとめたいときに、このクラスを継承します。
+
+## 使い方
+プレイヤーごとに参加者を1つ作り、使い回す入れ物です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+participant_book := class:
+    var Participants:[agent]quest_participant = map{}
+
+    GetParticipant(Player:agent)<transacts>:quest_participant =
+        if (Existing := Participants[Player]):
+            Existing
+        else:
+            NewParticipant := agent_quest_participant{Agent := Player}
+            if (set Participants[Player] = NewParticipant) {}
+            NewParticipant
+```
+
+`<unique>`なクラスなので、同じ人からでも作り直すと別の参加者になります。作り直した参加者では、クエストへの2つ目の参加は断られ、放棄にも元の参加者が要ります。1人に1つ作って、ずっと同じものを渡してください。
+
+## 動きと注意点
+参加したとき、`OnJoin`はクエスト側のあとに呼ばれます。`OnAbandon`は、参加の記録が消える前に呼ばれるので、中でまだ参加中の情報を見られます。
+
+`CompleteEvent`は、参加しているクエストが終わるたびに1回届きます。中身は[quest_membership_complete_event_data](../quest_membership_complete_event_data/README.md)で、どのクエストかは`Membership.Quest`でわかります。
 
 ## 宣言
 ```verse
@@ -30,20 +61,18 @@ quest_participant<native><public> := class<abstract><unique><castable>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | この participant が quest に参加したときに通知する。新しい `quest_membership` を送る。 |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | この participant が quest を放棄したときに通知する。取り除かれた `quest_membership` を送る。 |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_membership_complete_event_data) = external {}` | この participant が参加している quest が達成されたときに通知する。 |
+| `JoinEvent` | `listenable(quest_membership)` | この参加者がクエストに参加したときに届く。 |
+| `AbandonEvent` | `listenable(quest_membership)` | この参加者がクエストを抜けたときに届く。 |
+| `CompleteEvent` | `listenable(quest_membership_complete_event_data)` | 参加しているクエストが終わったときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnJoin](OnJoin.md) | この参加者が `Quest` に参加した後に呼ばれる。 |
-| [OnAbandon](OnAbandon.md) | この参加者が `Quest` を放棄するときに、メンバーシップが外れる前に呼ばれる。`Info` は外れるメンバーシップが持っていた参加情報。 |
-| [OnComplete](OnComplete.md) | この参加者のいるクエストが完了した後に呼ばれる。 |
+| `OnJoin`、`OnAbandon`、`OnComplete` | 参加、放棄、完了のときに呼ばれる。オーバーライドして使う。 |
 
-## 仕様（宣言）
-- 実機の記録: 参加者の `OnJoin` は quest の `OnJoin` の後・collection の `OnJoin` の前に呼ばれる。完了時は quest → 参加者 → collection の順。
-- 実機の記録: 同じ参加者が 2 つの quest に参加すると、`Participants` の自分の配列に 2 件並ぶ（`coll.participants=1(this=2)`）。
-- 実機の記録: Abandon すると `Participants` からその参加者のキーごと消える（`coll.participants=0(this=-1)`）。
+## 関連
+- [quest](../quest/README.md)
+- [quest_participant_info](../quest_participant_info/README.md)
+- [quest_membership](../quest_membership/README.md)

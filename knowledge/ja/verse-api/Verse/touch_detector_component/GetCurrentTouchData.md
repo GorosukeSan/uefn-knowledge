@@ -24,11 +24,11 @@ contact_reader_component<public> := class<final_super>(component):
 
     # detector の Subscribe で、この entity を受け手にしておく
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Touch := touch_detection_event[SceneEvent]):
-            case (Touch.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Touch}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Touch := touch_detection_event[SceneEvent]
+            Touch.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Touch}
         false
 
     # もう離れていれば失敗する

@@ -1,7 +1,23 @@
 # ease_in_out_cubic_bezier_easing_function
 
-> Summary: `EaseInOut` animations are similar to `Ease` but the start and end animation speed is symmetric.
+> Summary: The symmetric curve that starts slowly and stops slowly.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+
+## When to use it
+It is the first choice for things that go back and forth in the scene, such as doors, lifts and moving platforms. Because it is symmetric, it looks the same played in reverse.
+
+## How to use it
+```verse
+# A lift that carries people up
+Step := keyframed_movement_delta:
+    Transform := transform{Translation := vector3{Up := 600.0}, Scale := vector3{}}
+    Duration := 3.0
+    Easing := ease_in_out_cubic_bezier_easing_function{}
+```
+
+## Behavior and notes
+- The curve applies to each keyframe. If you split a long path into many keyframes and use it on all of them, the entity nearly stops at each one. To pass through without slowing, use [linear_easing_function](../linear_easing_function/README.md) for the keyframes in between.
+- Progress at a quarter, half and three quarters of the time was 0.13, 0.50 and 0.87 (v44.00).
 
 ## Declaration
 ```verse
@@ -16,20 +32,6 @@ ease_in_out_cubic_bezier_easing_function<native><public> := class<final><concret
     Y1<override>:float = external {}
 ```
 
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `X0` | `X0<override>:float = external {}` |  |
-| `Y0` | `Y0<override>:float = external {}` |  |
-| `X1` | `X1<override>:float = external {}` |  |
-| `Y1` | `Y1<override>:float = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Control points and evaluated values of ease_in_out_cubic_bezier_easing_function{}` → `X0=0.420000 Y0=0.000000 X1=0.580000 Y1=1.000000 @0.25=0.129162 @0.5=0.500000 @0.75=0.870838`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph/KeyframedMovement }
-
-Smooth():easing_function = ease_in_out_cubic_bezier_easing_function{}
-```
+## Related
+- [Move doors and platforms smoothly](../../../uefn/06_Samples/TweenMove.md)
+- [Choosing a curve](../Easing/README.md)

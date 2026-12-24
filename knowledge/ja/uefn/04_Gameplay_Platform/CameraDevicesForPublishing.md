@@ -62,7 +62,7 @@ v44.00でカメラ系に残るのはFOVモディファイアくらいですが�
 
 借り物のカメラは、元の用途の設定を引き継ぎます。別の用途で作ったOrbit Cameraを「プレイヤーを隠す」がオンのまま借りると、プレイヤーの姿が消えます。流用するときは、元の用途だけの設定を洗い直してください。
 
-Third Person Controlsは、既定で`AddToPlayersOnStart`がオンです。気づかないうちに全員に付くので注意してください（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の5）。
+Third Person Controlsは、デフォルトで`AddToPlayersOnStart`がオンです。気づかないうちに全員に付くので注意してください（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の5）。
 
 ## 関連
 - [03_UI_Presentation/CameraDevices](../03_UI_Presentation/CameraDevices.md)

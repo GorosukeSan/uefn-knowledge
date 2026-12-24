@@ -207,7 +207,7 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags,
 | `FindAncestorEntitiesWithTag` (extension) | Searches the ancestors for entities that have a tag type |
 | `FindAncestorComponents` (extension) | Collects components of a type from the ancestors |
 | [FindOverlapHits](FindOverlapHits.md) (extension) | Finds what overlaps a place |
-| [FindSweepHits](FindSweepHits.md) (extension) | Finds what would be hit by a move, nearest first |
+| [FindSweepHits](FindSweepHits.md) (extension) | Finds what would be hit by a move, nearest first. Also used for [ray casts](../../../uefn/02_SceneGraphDesign/Raycast.md) |
 | [FindPath](FindPath.md) (extension) | Finds a walkable path between two points (`@experimental`) |
 | [AddComponents](AddComponents.md) | Adds components. They start at once if the entity is in the scene |
 | [AddEntities](AddEntities.md) | Adds children, moving them from any previous parent |

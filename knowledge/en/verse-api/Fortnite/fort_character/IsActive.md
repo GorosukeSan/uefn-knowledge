@@ -34,28 +34,32 @@ rearm_device := class(creative_device):
 
     RearmLoop(Player:player)<suspends>:void =
         if (Character := Player.GetFortCharacter[]):
-            loop:
-                Character.EliminatedEvent().Await()
-                WaitForRespawn(Player, Character)
-                if (Player.IsActive[]):
+            race:
+                AwaitLeave(Player)
+                loop:
+                    Character.EliminatedEvent().Await()
+                    WaitForRespawn(Character)
                     WeaponGranter.GrantItem(Player)
-                else:
-                    break
 
-    # Returns when the player has respawned or left the island
-    WaitForRespawn(Player:player, Character:fort_character)<suspends>:void =
+    AwaitLeave(Player:player)<suspends>:void =
+        loop:
+            GetPlayspace().PlayerRemovedEvent().Await()
+            if (not GetPlayspace().GetPlayers().Find[Player]):
+                break
+
+    # Returns when the player has respawned
+    WaitForRespawn(Character:fort_character)<suspends>:void =
         # Wait a little so the body just eliminated is not checked
         Sleep(0.5)
         loop:
-            if (Player.IsActive[], not Character.IsActive[]):
-                Sleep(0.1)
-            else:
+            if (Character.IsActive[]):
                 break
+            Sleep(0.1)
 ```
 
 The `fort_character` is the same object after a respawn, so comparing it with the old one tells you nothing. Wait for `IsActive[]` to fail once and succeed again.
 
-`Player.IsActive[]` is a different function that checks whether the person is still on the island. Without it, the loop for someone who left while waiting would never end.
+The loop runs in a `race` with `AwaitLeave`. Someone who leaves is no longer in `GetPlayers()`, and the waiting stops there. Without it, the loop for someone who left would stay behind, still waiting for an elimination. `Player.IsActive[]` is a different function with the same name, used before touching save data ([player](../../Verse/player/README.md)).
 
 ## Related
 - [EliminatedEvent](EliminatedEvent.md)

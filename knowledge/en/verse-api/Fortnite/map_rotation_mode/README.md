@@ -1,7 +1,11 @@
 # map_rotation_mode
-
-> Summary: Whether the minimap rotates with the player.
+> Summary: Chooses whether the minimap rotates with the player. Goes into `RotationMode` of [map_appearance](../map_appearance/README.md).
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
+
+## When to use it
+Keep `Default` in most cases and respect the player's own setting. Use `Off` only for maps that become unreadable when turned, such as images with text.
+
+In a v44.00 session, `On` did not rotate the map; only the arrow turned. Check the real display before relying on rotation.
 
 ## Declaration
 ```verse
@@ -19,5 +23,9 @@ map_rotation_mode<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
-## Behavior in the editor
-- v44.00: comparing On / Off with the player turned to yaw 90, the map did not rotate and only the arrow did (visual check only).
+## Values
+| Value | Description |
+| --- | --- |
+| `Default` | Follows the player's setting. |
+| `On` | Rotates with the player. |
+| `Off` | Keeps a fixed orientation. |

@@ -1,7 +1,28 @@
 # cosmetic_style
 
-> 要約: cosmetic を表示するときのスタイル。Fortnite や LEGO など。スタイルは一意で名前を持つモジュールレベルのインスタンスで、同一性（identity）で比較される。
+> 要約: 同じアウトフィットを、遊ぶ島の種類に合わせて違う形で見せるための区分です。自分で作るときに使うのは`DefaultCosmeticStyle`だけです。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+
+## 使い方
+`cosmetic`の`Styles`で、prefabと結び付ける鍵として使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /UnrealEngine.com/Characters/Cosmetics }
+
+# エディタで作ったprefabのクラスの代わり
+ranger_prefab := class(feminine_medium_outfit_template){}
+
+ranger_outfit := class<concrete>(fort_outfit_cosmetic):
+    Styles<override>:[cosmetic_style]castable_concrete_subtype(cosmetic_prefab) =
+        map{DefaultCosmeticStyle => ranger_prefab}
+```
+
+`DefaultCosmeticStyle`に入れたprefabは、名前とアイコンの元にもなります。必ず1つ入れておきます。
+
+## 動きと注意点
+新しいスタイルは自分では作れません。
 
 ## 宣言
 ```verse
@@ -15,10 +36,12 @@ cosmetic_style<native><public> := class<unique><final><allocates><epic_internal>
     Description<public>:message
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Name` | `Name<public>:message` | このスタイルの表示名。 |
-| `Description` | `Description<public>:message` | このスタイルの詳しい説明文。 |
+| `Name` | `message` | 表示名 |
+| `Description` | `message` | 説明 |
+
+## 関連
+- [cosmetic](../cosmetic/README.md)
+- [cosmetic_prefab](../cosmetic_prefab/README.md)

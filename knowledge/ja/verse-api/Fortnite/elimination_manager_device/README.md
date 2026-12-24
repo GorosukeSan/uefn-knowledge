@@ -6,7 +6,7 @@
 ## 使いどころ
 「倒すと弾薬が落ちる」のような報酬に使います。落とす品と、対象にする撃破の条件は詳細パネルで決めます。
 
-アイテムは要らず、キャラクター1人ずつの撃破を細かく調べたいなら、[EliminatedEvent](../fort_character/EliminatedEvent.md)を購読します。
+アイテムは要らず、キャラクター1人ずつの撃破を細かく調べたいなら、[EliminatedEvent](../fort_character/EliminatedEvent.md)をサブスクライブします。
 
 ## 使い方
 イベントは2つあり、名前が似ています。`EliminatedEvent`は倒された人、`EliminationEvent`は倒した人を渡します。

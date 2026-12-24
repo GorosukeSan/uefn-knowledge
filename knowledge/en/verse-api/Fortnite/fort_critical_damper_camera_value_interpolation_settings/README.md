@@ -1,7 +1,22 @@
 # fort_critical_damper_camera_value_interpolation_settings
 
-> Summary: A value interpolator that uses a spring-mass system to converge towards the target value.
+> Summary: Settings that chase the target fast at first and ease in as it gets close, without overshooting. This motion is called critical damping.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+This is the first choice for giving a follow camera a natural lag. One number, `DampingFactor`, takes it from snappy to relaxed.
+
+## How to use it
+```verse
+# Catch up quickly
+BoomLengthInterpolationSettings := fort_critical_damper_camera_value_interpolation_settings{DampingFactor := 10.0}
+```
+
+A larger `DampingFactor` catches up sooner. In v44.00, after moving a boom arm's target 500 cm, `10.0` took about 1 second and `3.0` nearly 2 seconds.
+
+## Behavior and notes
+- Left out, it is `1.0`, which is quite slow. The setting a boom arm starts with is `5.0` (v44.00).
+- A negative value is accepted without an error (v44.00). If the value comes from an `@editable`, limit it to more than 0.
 
 ## Declaration
 ```verse
@@ -15,12 +30,9 @@ fort_critical_damper_camera_value_interpolation_settings<native><public> := clas
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `DampingFactor` | `DampingFactor<native><public>:float = external {}` | The damping factor of the spring-mass system. |
+| `DampingFactor` | `float` | How fast it catches up. Larger is faster. |
 
-## Behavior in the editor
-- v44.00: `Pass to a critical damper with a negative DampingFactor and to Push / Pull of collision push, and read` → `negative=damper(-2.000000) push=damper(-2.000000) pull=pop`
-- v44.00: `Jump the target of attach + boom arm (Forward -300): BoomLengthInterpolationSettings = critical damper 3` → `start=(300,0,0)y90p0 move: (300,0,0)y90p0 (309,0,0)y90p0 (362,0,0)y90p0 (362,0,0)y90p0 (433,0,0)y90p0 (504,0,0)y90p0 (569,0,0)y90p0 (598,0,0)y90p0 (646,0,0)y90p0 (667,0,0)y90p0 (700,0,0)y90p0 (714,0,0)y90p0 | settled=(800,0,0)y90p0`
-- v44.00: `Jump the target of attach + boom arm (Forward -300) 500 forward and read 20 times every 0.1 seconds: critical damper 3` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-291)y0p0 (0,0,-239)y0p0 (0,0,-204)y0p0 (0,0,-131)y0p0 (0,0,-96)y0p0 (0,0,-31)y0p0 (0,0,-31)y0p0 (0,0,46)y0p0 (0,0,46)y0p0 (0,0,101)y0p0 (0,0,115)y0p0 (0,0,137)y0p0 (0,0,146)y0p0 (0,0,161)y0p0 (0,0,161)y0p0 (0,0,176)y0p0 (0,0,180)y0p0 (0,0,186)y0p0 (0,0,186)y0p0 | settled=(0,0,200)y0p0`
-- v44.00: `Jump the target of attach + boom arm (Forward -300) 500 forward and read 20 times every 0.1 seconds: critical damper 10` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-228)y0p0 (0,0,-108)y0p0 (0,0,73)y0p0 (0,0,123)y0p0 (0,0,173)y0p0 (0,0,185)y0p0 (0,0,191)y0p0 (0,0,197)y0p0 (0,0,199)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 | settled=(0,0,200)y0p0`
+## Related
+- [Comparison of the kinds](../fort_boom_arm_camera_modifier/README.md)

@@ -72,7 +72,7 @@ state_view_component<public> := class<final_super>(component):
 
 ### 2. v43以降: 自前eventをSubscribeする
 
-#### 購読してcancelableを持つ場合
+#### サブスクライブしてcancelableを持つ場合
 
 （型チェック済み・v44.00）
 ```verse
@@ -85,7 +85,7 @@ score_board_component<public> := class<final_super>(component):
     # Subscribe の戻り値。解除するまで持っておく
     var ScoreSubscription<private>:?cancelable = false
 
-    # 動き始めたときに 1 回だけ購読する
+    # 動き始めたときに 1 回だけサブスクライブする
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         set ScoreSubscription = option{ScoreChanged.Subscribe(OnScoreChanged)}
@@ -102,11 +102,11 @@ score_board_component<public> := class<final_super>(component):
         Print("点数: {NewScore}")
 ```
 
-「来たら関数を呼ぶ」だけでいいときや、component以外で受けたいときはこちらです。`OnBeginSimulation`で購読して、`OnEndSimulation`で解除してあげましょう。戻り値の`cancelable`は必ず持っておいて、終了時に`Cancel()`します。捨ててしまうと二重購読の原因になります（[SubscriptionLifecycle](SubscriptionLifecycle.md)）。
+「来たら関数を呼ぶ」だけでいいときや、component以外で受けたいときはこちらです。`OnBeginSimulation`でサブスクライブして、`OnEndSimulation`で解除してあげましょう。戻り値の`cancelable`は必ず持っておいて、終了時に`Cancel()`します。捨ててしまうと二重サブスクライブの原因になります（[SubscriptionLifecycle](SubscriptionLifecycle.md)）。
 
 `Signal`は、Subscribeしたコールバックをその場で呼び出します（`signalable.Signal`の説明の通りです）。コールバックは`<suspends>`にできないので、待ちが要る処理はコールバックから`spawn`するか、1のAwaitループにしてください。
 
-`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶと巻き戻りの対象になります（[AtomicTransactions](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
+`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶとロールバックの対象になります（[AtomicTransactions](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
 
 ### 3. 公開するイベントは`MakeProxyListenable`でSignalできない形にする
 
@@ -142,7 +142,7 @@ door_alarm_component<public> := class<final_super>(component):
 
 宣言は`MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`です。中身を隠したラッパーを返すので、キャストで元の`event`に戻すこともできません。v42まではこの関数が無く、公開イベントを`Signal`できない形で出す標準の方法がありませんでした。
 
-元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接の購読の両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`から起きた直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の`Await`の枝が勝って、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
+元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接のサブスクライブの両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`から起きた直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の`Await`の枝が勝って、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
 
 想定される書き方は「非公開の`event`フィールド＋公開の`listenable`フィールド」です。`MakeProxyListenable`は`<converges>`なので初期化式で呼べます。前に宣言した`<final>`で非`@editable`のフィールドを参照できる決まりは、主にここで使います（[ClassInitialization](ClassInitialization.md)）。標準の`playable`インターフェースも同じ形です（[TimerAndPlayable](TimerAndPlayable.md)の4）。
 

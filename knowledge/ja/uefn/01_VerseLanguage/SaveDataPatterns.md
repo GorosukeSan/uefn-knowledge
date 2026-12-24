@@ -16,7 +16,7 @@
 ```verse
 # 全体は 2 の完全な例
 save_data := class<final><persistable>:
-    DataVersion:int = 1             # 既定値はリテラル（同 module の定数だと Linker cycle）
+    DataVersion:int = 1             # デフォルト値はリテラル（同 module の定数だと Linker cycle）
     Coins:int = 0
     Unlocked:[]string = array{}
 
@@ -37,17 +37,17 @@ SetSaveData<public>(Player:player, Data:save_data)<decides><transacts>:void =
 
 入口が`<decides>`なので、呼び出す側は失敗したときの扱いを書かないとビルドが通りません。そのため、チェック漏れが起きないというわけです。
 
-`GetCoins`のような公開関数は、失敗時の既定値（0 / false / 空 / 失敗enum）を中で決めてあげると、呼び出し側で確認しなくて済みます。
+`GetCoins`のような公開関数は、失敗時のデフォルト値（0 / false / 空 / 失敗enum）を中で決めてあげると、呼び出し側で確認しなくて済みます。
 
-初期値はリテラルで書くのがオススメです。同じモジュールの定数を既定値にすると、型チェックは通っても、ビルドで「Linker cycle」のエラーになることがあります。
+初期値はリテラルで書くのがオススメです。同じモジュールの定数をデフォルト値にすると、型チェックは通っても、ビルドで「Linker cycle」のエラーになることがあります。
 
 ### 2. 更新はコピーして一部を上書き
-更新するときは、`<constructor>`で全フィールドをコピーして、変えたい所だけ上書きします。下の例では、AddCoinsは全部成功したときだけ確定して、GetCoinsは失敗したら既定値にしています。
+更新するときは、`<constructor>`で全フィールドをコピーして、変えたい所だけ上書きします。下の例では、AddCoinsは全部成功したときだけ確定して、GetCoinsは失敗したらデフォルト値にしています。
 
 ```verse
 using { /Verse.org/Simulation }
 
-# セーブデータの型。既定値はリテラルで書く
+# セーブデータの型。デフォルト値はリテラルで書く
 save_data<public> := class<final><persistable>:
     DataVersion<public>:int = 1
     Coins<public>:int = 0
@@ -86,7 +86,7 @@ AddCoins<public>(Player:player, Amount:int)<decides><transacts>:void =
         MakeSaveData<constructor>(Current)
     SetSaveData[Player, Updated]
 
-# 失敗したら既定値にする場合: 公開関数は既定値を内部で決め、呼び出し側に確認を求めない
+# 失敗したらデフォルト値にする場合: 公開関数はデフォルト値を内部で決め、呼び出し側に確認を求めない
 GetCoins<public>(Player:player)<transacts>:int =
     if (Data := GetSaveData[Player]):
         Data.Coins
@@ -103,7 +103,7 @@ coin_rewarder<public> := class:
 ```
 （型チェック済み・v44.00）
 
-フィールドを追加したら、コピー用コンストラクタにも必ず追記してください。漏れると、ほかの更新のたびに、その値が既定値に戻ってしまいます。
+フィールドを追加したら、コピー用コンストラクタにも必ず追記してください。漏れると、ほかの更新のたびに、その値がデフォルト値に戻ってしまいます。
 
 委譲の前に書いた`Coins`はそのまま残り、コピー用コンストラクタの`Coins := Src.Coins`では上書きされません。公式ドキュメントには「委譲より前の初期化は無視される」とありますが、v43.00の実機ではこう動きます（[ClassInitialization](ClassInitialization.md)）。
 
@@ -118,7 +118,7 @@ coin_rewarder<public> := class:
 `entity` / `concrete_subtype(entity)`は保存できません（3662）。アイテムなどは「ID文字列 → 個数」の`[string]int`で保存して、復元するときはIDからprefabへの対応表を引いてあげます。
 
 ### 5. スキーマ変更のルール
-既定値付きのフィールドを追加する分には、今あるセーブもそのまま読めます。逆に、フィールドの削除や改名をすると、今あるセーブが読めなくなります。公開後は行わないでください（公開前でも、全参照が0件なのを確認します）。
+デフォルト値付きのフィールドを追加する分には、今あるセーブもそのまま読めます。逆に、フィールドの削除や改名をすると、今あるセーブが読めなくなります。公開後は行わないでください（公開前でも、全参照が0件なのを確認します）。
 
 将来の移行に備えて、`DataVersion`を持たせておきます。保存するIDは`enum<open><persistable>`にすると、後から値を追加できます。closedの`enum<persistable>`は公開後に追加できず、openにも変えられません。
 
@@ -137,7 +137,7 @@ entitlementの所有は、Epic側の情報が正しいモノです。セッシ�
 参加直後の装備の復元は所有確認より先に走るので、確認が終わった後にもう一度復元してあげましょう。
 
 ### 8. 読み込みと保存の決まり
-プレイヤーが参加すると、保存済みのデータがモジュールスコープのすべての永続weak_mapに読み込まれます。初めてのプレイヤーにはデータが無いので、読むときは「あれば使う、無ければ既定値」にします。
+プレイヤーが参加すると、保存済みのデータがモジュールスコープのすべての永続weak_mapに読み込まれます。初めてのプレイヤーにはデータが無いので、読むときは「あれば使う、無ければデフォルト値」にします。
 
 更新はvarフィールドを書き換えるのではなく、値ごと作り直して`set`します。また、intは保存時に64ビットまでで、範囲外は実行時エラーになるので、累積値は範囲を確認しましょう。
 

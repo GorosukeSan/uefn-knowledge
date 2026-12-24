@@ -1,7 +1,70 @@
 # shooting_range_target_device
 
-> 要約: `agent` が撃って様々なイベントを起こせる、カスタマイズ可能な単体のポップアップターゲットのデバイス。ブルズアイヒットやノックダウン、出入りのイベントを持つ。
+> 要約: 起き上がったり倒れたりする、射撃の的です。当たったことや、中心に当たったことを知らせてくれます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+的当てのミニゲームや、撃つと扉が開くスイッチに使います。公式ドキュメントには「ターゲット ダミー」（*Target Dummy*）の名前で載っています。レールの上を動く的にしたいなら[shooting_range_target_track_device](../shooting_range_target_track_device/README.md)です。
+
+## 使い方
+的をランダムに1枚ずつ起こし、倒れる前に撃てたら数えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Random }
+using { /Verse.org/Simulation }
+
+target_gallery_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    @editable
+    Targets:[]shooting_range_target_device = array{}
+
+    @editable
+    ShowSeconds:float = 1.5
+
+    @editable
+    ResultMessage:hud_message_device = hud_message_device{}
+
+    ScoreText<localizes>(Score:int):message = "命中 {Score}"
+
+    OnBegin<override>()<suspends>:void =
+        for (Target : Targets):
+            Target.PopDown()
+        StartButton.InteractedWithEvent.Await()
+        var Score:int = 0
+        for (Turn := 1..20, Target := Shuffle(Targets)[0]):
+            IsHit := ShowTarget(Target)
+            if (IsHit?):
+                set Score += 1
+        ResultMessage.SetText(ScoreText(Score))
+        ResultMessage.Show()
+
+    # 時間内に撃てたら true を返す
+    ShowTarget(Target:shooting_range_target_device)<suspends>:logic =
+        Target.PopUp()
+        IsHit := race:
+            block:
+                Target.HitEvent.Await()
+                true
+            block:
+                Sleep(ShowSeconds)
+                false
+        Target.PopDown()
+        Sleep(0.5)
+        IsHit
+```
+
+デフォルトでは、倒れた的が2秒後に自分で起き上がります。例のように起こす順番をコードで決めるなら、詳細パネルの「リセット タイムの種類」（*Reset Time Type*）と「ポップ アップ遅延の種類」（*Pop Up Delay Type*）を、どちらも*Never*にしておきます。
+
+`PopUp`で起き上がり、`PopDown`で倒れます。`HopUp`と`HopDown`は、起きている的を少しだけ上下にずらし、狙いにくくする関数です。
+
+当たりのイベントは3種類あります。どこかに当たれば`HitEvent`、中心なら`BullseyeHitEvent`、倒れるだけのダメージがたまると`KnockdownEvent`です。1つの的で点を付けるイベントは、どれか1つに決めておきます。いくつも点につなぐと、1発で重ねて入るおそれがあります。
+
+どのイベントも、撃った人は渡しません。1人用ならそのまま使えますが、対戦で得点を分けるなら、的のある場所や順番で人を決めておく必要があります。
 
 ## 宣言
 ```verse
@@ -51,23 +114,26 @@ shooting_range_target_device<public> := class<concrete><final>(creative_device_b
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BullseyeHitEvent` | `BullseyeHitEvent<public>:listenable(tuple()) = external {}` | 的の中心部に当たったときに通知する。 |
-| `HitEvent` | `HitEvent<public>:listenable(tuple()) = external {}` | 的に `agent` の攻撃が当たったときに通知する。 |
-| `KnockdownEvent` | `KnockdownEvent<public>:listenable(tuple()) = external {}` | 的が倒れるだけのダメージを受けたときに通知する。 |
-| `HopUpEvent` | `HopUpEvent<public>:listenable(tuple()) = external {}` | 的が少し上に動き、当てにくくなったときに通知する。 |
-| `HopDownEvent` | `HopDownEvent<public>:listenable(tuple()) = external {}` | 的が少し下に動き、当てにくくなったときに通知する。 |
-| `PopUpEvent` | `PopUpEvent<public>:listenable(tuple()) = external {}` | 的が寝た状態から起き上がって直立したときに通知する。 |
-| `PopDownEvent` | `PopDownEvent<public>:listenable(tuple()) = external {}` | 的が直立した状態から倒れて寝たときに通知する。 |
+| `BullseyeHitEvent` | `listenable(tuple())` | 中心に当たったときに届く。 |
+| `HitEvent` | `listenable(tuple())` | 当たったときに届く。 |
+| `KnockdownEvent` | `listenable(tuple())` | ダメージがたまって倒れたときに届く。 |
+| `HopUpEvent` | `listenable(tuple())` | 少し上へずれたときに届く。 |
+| `HopDownEvent` | `listenable(tuple())` | 少し下へずれたときに届く。 |
+| `PopUpEvent` | `listenable(tuple())` | 起き上がったときに届く。 |
+| `PopDownEvent` | `listenable(tuple())` | 倒れたときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスを有効にする。 |
-| `Disable` | このデバイスを無効にする。 |
-| `Reset` | ターゲットを初期設定の状態へ戻す。 |
-| `HopUp` | アクティブな（直立している）ターゲットを少し上げて、当てにくくする。 |
-| `HopDown` | アクティブな（直立している）ターゲットを少し下げて、当てにくくする。 |
-| `PopUp` | ターゲットを倒れた状態（非アクティブ）から直立した状態（アクティブ）へ遷移させる。 |
-| `PopDown` | ターゲットを直立した状態（アクティブ）から倒れた状態（非アクティブ）へ遷移させる。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `Reset` | 始めの状態に戻す。 |
+| `HopUp` | 起きている的を、少し上へずらす。 |
+| `HopDown` | 起きている的を、少し下へずらす。 |
+| `PopUp` | 的を起こす。 |
+| `PopDown` | 的を倒す。 |
+
+## 関連
+- [的当てゲーム（learn.gorosuke.net）](https://learn.gorosuke.net/mini-game/basic/shooting-range/)

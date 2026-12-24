@@ -7,7 +7,7 @@
 
 NPCの「見る・聞く・触れる」を自前の距離計算で書くと、感覚ごとに作り直しになります。Perception APIは、どの感覚も同じ形で扱えるようにしたものです。自作の感覚も、同じ形で足せます。
 
-`/Verse.org/Perception`は、「感じられる側のemitter component」と「感じる側のdetector component」の組でできています。そこにフィルター付きの購読と、共通のイベント`sense_detection_event`が加わります。標準で視覚・聴覚・触覚があります。
+`/Verse.org/Perception`は、「感じられる側のemitter component」と「感じる側のdetector component」の組でできています。そこにフィルター付きのサブスクライブと、共通のイベント`sense_detection_event`が加わります。標準で視覚・聴覚・触覚があります。
 
 v43.10で新しく追加された、experimentalの機能です。同じ範囲を自分で実装する方法は、[CustomNpcPerception](CustomNpcPerception.md)にあります。
 
@@ -15,11 +15,11 @@ v43.10で新しく追加された、experimentalの機能です。同じ範囲�
 
 ### 1. 部品と流れ
 
-まず言葉を整理します。**emitter**は感じられる側のcomponentで、たとえば`sight_emitter_component`です。**detector**は感じる側のcomponentで、**receiver**はdetectorに購読したentityです。
+まず言葉を整理します。**emitter**は感じられる側のcomponentで、たとえば`sight_emitter_component`です。**detector**は感じる側のcomponentで、**receiver**はdetectorにサブスクライブしたentityです。
 
 **represented entity**は、検出された「本体」を表します。普通はemitter自身のentityです。持っている銃が持ち主として扱われる、のように別のentityも指せます。
 
-流れは、「detectorにフィルター付きで購読する → 検出が起きるとイベントが来る」だけです。detectorは購読されるまで何もしません。emitterは、そのentityがシーンに入ったときに登録されます。
+流れは、「detectorにフィルター付きでサブスクライブする → 検出が起きるとイベントが来る」だけです。detectorはサブスクライブされるまで何もしません。emitterは、そのentityがシーンに入ったときに登録されます。
 
 届くイベントは`sense_detection_event`の派生で、`DetectedEntity`と`DetectionState`を持っています。`DetectionState`は、**Active（検出が始まった）/ Inactive（終わった）/ Instant（一瞬だけ）**の3つです。`sense_detection_state`はopenなenumなので、`case`には`_`の節が必要です。
 
@@ -27,9 +27,9 @@ v43.10で新しく追加された、experimentalの機能です。同じ範囲�
 
 - 標準の感覚をそのまま使う
 - `spatial_sense_emitter` / `spatial_sense_detector`を実装して空間の感覚を自作し、`RegisterEmitter[]` / `RegisterDetector[]`で登録する
-- 感覚を全部自作して、購読者へ`SendDown`する
+- 感覚を全部自作して、サブスクライブした側へ`SendDown`する
 
-### 2. サンプル: 視覚を購読して受け取る
+### 2. サンプル: 視覚をサブスクライブして受け取る
 
 ```verse
 using { /Verse.org/Simulation }
@@ -37,7 +37,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Perception }
 using { /Verse.org/Verse }
 
-# 目の entity に付ける。sight_detector_component を作って購読し、結果を自分で受け取る
+# 目の entity に付ける。sight_detector_component を作ってサブスクライブし、結果を自分で受け取る
 watcher_component<public> := class<final_super>(component):
     var Subscription:?cancelable = false
 
@@ -68,7 +68,7 @@ watcher_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-これは見る側のコードです。`sight_detector_component`を作って付け、購読して結果を自分で受け取っています。`Subscribe`の1つ目の引数が受け手のentity、2つ目がフィルターで、成功したイベントだけが届きます。
+これは見る側のコードです。`sight_detector_component`を作って付け、サブスクライブして結果を自分で受け取っています。`Subscribe`の1つ目の引数が受け手のentity、2つ目がフィルターで、成功したイベントだけが届きます。
 
 見られる側のentityには、`sight_emitter_component`を付けておいてください。
 
@@ -110,7 +110,7 @@ detectorのメッシュが、`touch_emitter_component`を持つentityかその�
 
 ### 7. 自作の空間の感覚の規則
 
-emitterは`OnBeginSimulation`で`RegisterEmitter[]`を呼び、返ってきたcancelableを`OnEndSimulation`でcancelします。detectorは最初の購読者が付いたときに`RegisterDetector[]`を呼び、最後の購読者が去ったらcancelします。
+emitterは`OnBeginSimulation`で`RegisterEmitter[]`を呼び、返ってきたcancelableを`OnEndSimulation`でcancelします。detectorは最初にサブスクライブされたときに`RegisterDetector[]`を呼び、最後の1人が解除したらcancelします。
 
 登録が失敗するのは、すでに同じ役で登録済みの場合、実装者がcomponentでない場合、エディタのビューポートのようにゲームが動いていない場合です。成功したときだけ保持して、失敗したら後で再試行できるようにしておきます。
 
@@ -128,7 +128,7 @@ v44.00で、イベントが持つentityとcomponentの参照がhandle型にな�
 
 検出中のデータは、イベントの`Detector`ハンドルに聞きます。`Event.Detector.GetCurrentSightData[Event.Emitter]`のような形で、検出が終わっていれば失敗します。後で聞きたい場合は、両方のhandleを持っておいてください。
 
-emitterの`GetRepresentedEntity`は`entity_handle`を返します。上書きするときは、`MakeEntityHandle(Target)`で包んであげます。
+emitterの`GetRepresentedEntity`は`entity_handle`を返します。オーバーライドするときは、`MakeEntityHandle(Target)`で包んであげます。
 
 ## やりがちな失敗
 

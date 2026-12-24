@@ -1,7 +1,73 @@
 # objective
-
-> 要約: `Inactive`・`Active`・`Complete` のライフサイクルを持つ追跡可能な作業単位。状態 `State` と完了・進捗・有効化・無効化のイベントを持つ。
+> 要約: 「5個集める」「地点を守る」のような、達成したかどうかを追える目標の基底クラスです。始まる、止まる、終わる、の流れを持っています。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+数を数えるだけの目標なら、自分で派生を作る前に`progress_objective`を見てください。`RequiredProgress`を決めて`SetProgress`を呼べば、届いたところで自動的に終わります。
+
+自分で派生を作るのは、終わる条件が数では表せないときや、始めてよい条件を付けたいときです。人が参加して報酬も受け取るなら、[quest](../quest/README.md)か`basic_quest`にします。
+
+## 使い方
+3種類の遺物を集めたら終わる目標です。同じ遺物は2回数えません。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+
+relic_kind := enum:
+    Sun
+    Moon
+    Star
+
+StartText<localizes>:message = "0 / 3"
+RelicProgress<localizes>(Found:int, Goal:int):message = "{Found} / {Goal}"
+
+relic_objective := class(objective):
+    Goal:int = 3
+    var Found:[]relic_kind = array{}
+    var ProgressText:message = StartText
+
+    GetProgress<override>()<reads>:message =
+        ProgressText
+
+    AddRelic(Kind:relic_kind):void =
+        if:
+            State <> objective_state.Complete
+            not Found.Find[Kind]
+        then:
+            set Found += array{Kind}
+            set ProgressText = RelicProgress(Found.Length, Goal)
+            SignalProgressEvent()
+            if (Found.Length >= Goal):
+                Complete(succeed_objective_reason{})
+```
+
+`GetProgress`は画面に出すための`message`を返します。`<reads>`の関数なので、数を埋め込む文は中で組み立てられません。進めたときに作って、変数に入れておきます。進んだことを知らせる`SignalProgressEvent`は派生クラスの中からしか呼べないので、進める関数も目標の側に置きます。
+
+## 状態の移り方
+作った直後は`Inactive`です。`Activate`で`Active`、`Deactivate`で`Inactive`に戻り、`Complete`で`Complete`になります。
+
+| 呼び方 | 結果（v44.00） |
+| --- | --- |
+| 動いている目標に`Activate` | エラー |
+| 終わった目標に`Activate` | エラー。`Complete`のまま |
+| 動いていない目標に`Deactivate` | エラー |
+| 始めていない目標に`Complete` | 成功する |
+| 終わった目標に`Complete` | もう一度成功し、`OnComplete`も再び呼ばれる |
+
+最後の行が落とし穴です。`OnComplete`で報酬を配っていると、二重に渡ります。上の例のように、`State`が`Complete`でないことを確かめてから呼びます。
+
+## 始める・止める・終えるを断る
+`CanActivate`、`CanDeactivate`、`CanComplete`をオーバーライドしてエラーを返すと、対応する操作を断れます。返したエラーは、そのまま`Activate`などの戻り値になります。
+
+これらは`<reads>`なので、調べるだけの関数です。値を変える処理は、成功したあとに呼ばれる`OnActivate`、`OnDeactivate`、`OnComplete`に書きます。作り方は[objective_error](../objective_error/README.md)にあります。
+
+## 動きと注意点
+`Activate`、`Deactivate`、`Complete`は失敗しても止まらず、`result`を返します。`if`の条件にそのまま書けないので、`Goal.Activate().GetSuccess[]`のように調べます。
+
+`Complete`は、`CanComplete`で確かめる、`State`を`Complete`にする、`OnComplete`を呼ぶ、の順に進みます。`CanComplete`が断ると、`State`は変わらず、`OnComplete`も呼ばれません。`CompleteEvent`が届くのは、`Complete`を呼んだ処理が終わったあとです。直後の行では、まだ届いていません（v44.00）。
+
+`Complete`に渡した理由は、`OnComplete`と`CompleteEvent`にそのまま届きます。成功と失敗の区別は[complete_objective_reason](../complete_objective_reason/README.md)で付けます。
 
 ## 宣言
 ```verse
@@ -63,47 +129,28 @@ objective<native><public> := class<abstract><castable><unique>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `State` | `var<private> State<native><public>:objective_state = external {}` | この objective のライフサイクル上の状態。 |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(objective_complete_event_data) = external {}` | この objective が達成されたときに通知する。 |
-| `ProgressEvent` | `ProgressEvent<native><final><public>:listenable(objective) = external {}` | この objective の進捗が変わったときに通知する。 |
-| `ActivateEvent` | `ActivateEvent<native><final><public>:listenable(objective) = external {}` | この objective が有効化されたときに通知する。 |
-| `DeactivateEvent` | `DeactivateEvent<native><final><public>:listenable(objective) = external {}` | この objective が無効化されたときに通知する。 |
+| `State` | `objective_state` | いまの状態。書き換えは`Activate`などの関数で行う。 |
+| `ActivateEvent` | `listenable(objective)` | 始まったときに、この目標を届ける。 |
+| `DeactivateEvent` | `listenable(objective)` | 止まったときに、この目標を届ける。 |
+| `ProgressEvent` | `listenable(objective)` | 進み具合が変わったときに、この目標を届ける。 |
+| `CompleteEvent` | `listenable(objective_complete_event_data)` | 終わったときに、目標と理由を届ける。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetProgress](GetProgress.md) | 進捗を表す `message`（例: `"3 / 10"`）を返す。 |
-| [SignalProgressEvent](SignalProgressEvent.md) | Signals `ProgressEvent`. |
-| [Activate](Activate.md) | この目標を開始する。すでに実行中か、型が開始を拒むときはエラーを返し、それ以外では `CanActivate` が返したエラーを返す。 |
-| [CanActivate](CanActivate.md) | この目標を有効化してよいときに成功する。既定では成功する。エラーを返すと拒否（拒否権）になる。 |
-| [OnActivate](OnActivate.md) | この目標が開始されたときに呼ばれる。 |
-| [Deactivate](Deactivate.md) | この目標を停止する。実行中でないときはエラーを返し、それ以外では `CanDeactivate` が返したエラーを返す。 |
-| [CanDeactivate](CanDeactivate.md) | この目標を無効化してよいときに成功する。既定では成功する。エラーを返すと拒否になる。 |
-| [OnDeactivate](OnDeactivate.md) | この目標が停止したときに呼ばれる。 |
-| [Complete](Complete.md) | `Reason` でこの目標が完了したと報告する。型が報告を拒むときはエラーを返し、それ以外では `CanComplete` が返したエラーを返す。 |
-| [CanComplete](CanComplete.md) | `Reason` でこの目標を完了してよいときに成功する。既定では成功する。エラーを返すと拒否になる。 |
-| [OnComplete](OnComplete.md) | この目標が完了した後に呼ばれる。複数回呼ばれることがある。 |
+| `Activate` | 目標を始める。 |
+| `Deactivate` | 目標を止める。 |
+| `Complete` | 理由を付けて目標を終える。 |
+| `GetProgress` | 進み具合を表す`message`を返す。オーバーライドして使う。 |
+| `SignalProgressEvent` | `ProgressEvent`を出す。派生クラスの中から呼ぶ。 |
+| `CanActivate`、`CanDeactivate`、`CanComplete` | してよいかを答える。エラーを返すと断れる。 |
+| `OnActivate`、`OnDeactivate`、`OnComplete` | そうなったあとに呼ばれる。オーバーライドして使う。 |
 
-## 仕様（宣言）
-- 状態遷移（実機の記録）: 新しい objective は `Inactive`。`Activate` 後は `Active`、`Deactivate` で `Inactive` に戻る。`Complete` 後は `Complete`。未開始のまま `Complete` しても `Complete` になる。
-
-## 例
-```verse
-using { /Verse.org/Progression }
-using { /Verse.org/Simulation }
-
-kill_goal := class(objective):
-    var Kills:int = 0
-    GetProgress<override>()<reads>:message = KillProgress
-
-KillProgress<localizes>:message = "kills"
-
-Watch(O:objective):void =
-    O.CompleteEvent.Subscribe(OnDone)
-
-OnDone(D:objective_complete_event_data):void =
-    if (succeed_objective_reason[D.Reason]):
-        Print("goal done")
-```
+## 関連
+- [quest](../quest/README.md)
+- [progress_objective](../../UnrealEngine/progress_objective/README.md)
+- [objective_state](../objective_state/README.md)
+- [objective_complete_event_data](../objective_complete_event_data/README.md)
+- [有料アイテムとクエスト](../../../uefn/04_Gameplay_Platform/EntitlementsAndOffers.md)

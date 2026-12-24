@@ -24,6 +24,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
+# For an entity that enters the scene once. If you remove it and add it back, it moves the same distance again
 slide_to_goal_component<public> := class<final_super>(component):
 
     # Destination, relative to the current position (cm)

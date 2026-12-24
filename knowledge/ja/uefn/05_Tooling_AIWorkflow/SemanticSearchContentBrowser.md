@@ -27,7 +27,7 @@ Fortniteのアセットは、読み取り専用の索引がUEFNに入ってい�
 
 あとは、普通の言葉で入力するだけです（例はwooden crate、glowing neon sign、low-poly rockなど）。フォルダ・コレクション・クラスのフィルターは、並べ替えの前に対象を絞ります。
 
-似たものを探したいときは、Find Similarです。アセットを右クリックして選ぶと`/find-similar <アセットのパス>`が入ります。既定では、今のフォルダだけを探します。選んだアセットが索引にない場合は、結果が出ません。
+似たものを探したいときは、Find Similarです。アセットを右クリックして選ぶと`/find-similar <アセットのパス>`が入ります。デフォルトでは、今のフォルダだけを探します。選んだアセットが索引にない場合は、結果が出ません。
 
 ### 4. MCPから
 `SemanticSearchToolset.SemanticSearchToolset`のSearchなどで、同じ索引を呼べます。

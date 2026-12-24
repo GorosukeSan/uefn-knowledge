@@ -1,7 +1,32 @@
 # Simulation.GetSession
 
-> 要約: 今のセッションを返す。
+> 要約: 今のセッションを返します。`weak_map(session, …)`のキーにして、どこからでも読める値を1つ持つために使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
+
+## 使い方
+モジュール直下の`var`には、`weak_map`しか置けません。そこで、セッションをキーにして値を1つだけ入れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+var RoundCounts:weak_map(session, int) = map{}
+
+GetRoundCount()<transacts>:int =
+    if (Count := RoundCounts[GetSession()]):
+        Count
+    else:
+        0
+
+AddRound():void =
+    if (set RoundCounts[GetSession()] = GetRoundCount() + 1):
+        Print("ラウンド {GetRoundCount()}")
+```
+
+値が増えてきたら、mapを増やすのではなく、クラスを1つ作ってその中にまとめると管理しやすくなります。
+
+## 動きと注意点
+今は「現在のラウンドに対応するセッション」ですが、将来はゲーム全体で1つに変わる可能性があります。ラウンドが変わると値も消える、という動きには頼らず、消したい値はラウンドの始めに自分で初期化します。
 
 ## 宣言
 ```verse
@@ -10,19 +35,6 @@
 GetSession<native><public>()<reads>:session
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.00: `GetSession().Environment()（プレイセッション中）` → `env=Edit`
-
-## 例
-```verse
-using { /Verse.org/Simulation }
-var Counts:weak_map(session, int) = map{}
-Bump()<transacts>:void =
-    if (N := Counts[GetSession()]):
-        if (set Counts[GetSession()] = N + 1) {}
-    else:
-        if (set Counts[GetSession()] = 1) {}
-```
+## 関連
+- [session](../session/README.md)
+- [weak_map のキー選び](../../../uefn/01_VerseLanguage/WeakMapScopes.md)

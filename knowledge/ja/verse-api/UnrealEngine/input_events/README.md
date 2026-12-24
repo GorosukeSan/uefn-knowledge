@@ -1,7 +1,21 @@
 # input_events
 
-> 要約: 入力イベントをまとめたコンテナ（パラメトリッククラス）。旧モジュールのもので、代わりに `/Verse.org/Input` の `input_events` を使う。
+> 要約: 1つの操作の入力イベントをまとめた、古いほうの型です。非推奨なので、`/Verse.org/Input`の[input_events](../../Verse/input_events/README.md)を使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/ControlInput`
+
+## 置き換え方
+役割は同じで、名前だけが変わっています。
+
+| 古い名前 | 新しい名前 | 届くとき |
+| --- | --- | --- |
+| `DetectionBeginEvent` | `BeginDetectEvent` | 押し始めた |
+| `DetectionOngoingEvent` | `DetectionOngoingEvent` | 成立を待っている |
+| `ActivationTriggeredEvent` | `TriggerActivationEvent` | 操作が成立した |
+| `ActivationCanceledEvent` | `CancelActivationEvent` | 成立する前にやめた |
+| `DetectionEndEvent` | `EndDetectEvent` | 離した |
+
+## 動きと注意点
+押した回数を数えるなら`BeginDetectEvent`を使います。`TriggerActivationEvent`は、1回押しただけで2回届くことがあります。
 
 ## 宣言
 ```verse
@@ -19,22 +33,7 @@
 (/UnrealEngine.com/ControlInput:)input_events<native><public>(t:type) := class:
 ```
 
-- `@available {MinUploadedAtFNVersion := 3630}`（v36.30 以降にアップロードしたプロジェクトで使える）
-- `@deprecated`: 非推奨
-
-## フィールド
-| フィールド | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `ActivationTriggeredEvent` | `ActivationTriggeredEvent<native><public>:listenable(tuple(player, t)) = external {}` | This input has met all required conditions and has successfully fired. Most of the time, you should bind to this event. Tuple payload: 0: the player generating |
-| `ActivationCanceledEvent` | `ActivationCanceledEvent<native><public>:listenable(tuple(player, t, float)) = external {}` | This input has been canceled before activation. For example, if the key is released before a “Press and Hold” time threshold. Tuple payload: 0: the player gener |
-| `DetectionBeginEvent` | `DetectionBeginEvent<native><public>:listenable(tuple(player, t)) = external {}` | Detection has started for this input e.g. a required key is now held down. Note: ActivationTriggeredEvent may also occur this frame, but this event will always |
-| `DetectionOngoingEvent` | `DetectionOngoingEvent<native><public>:listenable(tuple(player, t, float)) = external {}` | Detection for this input is still being processed. For example, a time threshold may not be met. Tuple payload: 0: the player generating this event 1: the value |
-| `DetectionEndEvent` | `DetectionEndEvent<native><public>:listenable(tuple(player, float)) = external {}` | Detection has finished e.g. no required keys are now down. Will always fire as a pair with DetectionBegin. Tuple payload: 0: the player generating this event 1: |
-
-## 関数
-| 関数 | digest の説明 |
-| --- | --- |
-| [ControlInput_input_events_Variance](ControlInput_input_events_Variance.md) |  |
-
-## 注意点
-- 非推奨: `/Verse.org/Input` の `input_events` を使う。
+## 関連
+- [input_events](../../Verse/input_events/README.md)
+- [player_input](../../Verse/player_input/README.md)
+- [ControlInput](../ControlInput/README.md)

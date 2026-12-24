@@ -1,7 +1,53 @@
 # wilds_plant_device
 
-> 要約: プレイヤーが起爆して打ち上げられる爆発する実を持つ植物を作るデバイス。成長・爆発・打ち上げのイベントを持つ。
+> 要約: 爆発する実をつける植物を出すデバイスです。実は、その場で爆発させることも、飛ばすこともできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+飛ばしてぶつける天然の爆弾や、連鎖して道を切り開く仕掛けに使います。爆発や回復をする置き物は、効果で選びます。
+
+| 起こること | 使うデバイス |
+| --- | --- |
+| 実が爆発する。飛ばしてぶつけられる | `wilds_plant_device` |
+| 実がはじけて、近くの人が回復する | [healing_cactus_device](../healing_cactus_device/README.md) |
+| 樽が飛んで爆発し、周りにニトロを与える | [nitro_barrel_spawner_device](../nitro_barrel_spawner_device/README.md) |
+
+## 使い方
+次の例は、1本目が爆発すると、並べた植物が0.4秒おきに続けて爆発します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+chain_blast_device := class(creative_device):
+
+    @editable
+    FirstPlant:wilds_plant_device = wilds_plant_device{}
+
+    # 爆発させたい順に並べる
+    @editable
+    NextPlants:[]wilds_plant_device = array{}
+
+    @editable
+    StepSeconds:float = 0.4
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            FirstPlant.ExplodeEvent.Await()
+            for (Plant : NextPlants):
+                Sleep(StepSeconds)
+                Plant.Explode()
+```
+
+2本目からは`Explode`で起爆しています。待っているのは1本目のイベントだけなので、途中の植物を撃っても連鎖は始まりません。
+
+### 育つ回数を決める
+`SetInfiniteRegrowths(false)`と`SetMaximumRegrowths(3)`を組で呼ぶと、3回育ち直したところで終わります。この回数は、デバイスが動き始めてからの合計です。`Disable`してから`Enable`しても、数え直しにはなりません。
+
+## 動きと注意点
+- `LaunchEvent`は実を飛ばしたとき、`ExplodeEvent`は植物か、飛ばした実が爆発したときに届きます。爆発の方が渡すのは、最初に飛ばした人か、その場で爆発させた人です。
+- どちらも`?agent`なので、人が見つからなければ`false`です。
 
 ## 宣言
 ```verse
@@ -42,18 +88,18 @@ wilds_plant_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `GrowEvent` | `GrowEvent<public>:listenable(tuple()) = external {}` | 植物が成長するたびに通知する。 |
-| `ExplodeEvent` | `ExplodeEvent<public>:listenable(?agent) = external {}` | 植物または発射した飛翔体が爆発するたびに通知する。飛翔体を最初に発射した、または即時爆発を起こした `agent` を送る。`agent` が見つからない場合は `false` を送る。 |
-| `LaunchEvent` | `LaunchEvent<public>:listenable(?agent) = external {}` | 植物が飛翔体を発射するたびに通知する。このイベントを引き起こした `agent` を送る。`agent` が見つからない場合は `false` を送る。 |
+| `GrowEvent` | `listenable(tuple())` | 植物が育ったときに届く。 |
+| `ExplodeEvent` | `listenable(?agent)` | 植物か、飛ばした実が爆発したときに届く。最初に飛ばした人か、起爆した人がいれば渡す。 |
+| `LaunchEvent` | `listenable(?agent)` | 実を飛ばしたときに届く。飛ばした人がいれば渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | デバイスを有効にして、操作と成長ができるようにする。 |
-| `Disable` | デバイスを無効にして、操作と成長ができないようにする。 |
-| `Grow` | デバイスが有効なら、植物を成長させる。 |
-| `Explode` | デバイスが有効なら、植物を爆発させる。 |
-| `SetInfiniteRegrowths` | 植物が、弾を発射した後や破壊された後に常に再成長できるかどうかを設定する。 |
-| [SetMaximumRegrowths](SetMaximumRegrowths.md) | 植物が、弾を発射した後や破壊された後に再成長できる回数を設定する。デバイスの生存期間全体に適用され、`Enable` と `Disable` の影響を受けない。 |
+| `Enable` | 有効にする。育つようになり、触れられる。 |
+| `Disable` | 無効にする。育たず、触れられない。 |
+| `Grow` | 育てる。上限を付けている場合は、その回数まで。 |
+| `Explode` | 有効なら爆発させる。 |
+| `SetInfiniteRegrowths` | 何度でも育ち直すかを決める。 |
+| `SetMaximumRegrowths` | 育ち直せる回数の上限を決める。 |

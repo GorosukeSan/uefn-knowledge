@@ -1,7 +1,10 @@
 # WallDynamo_BR_CH1S1_Rare
 
-> Summary: Deprecated. Please use WallDynamo_OG_CH1S1_Rare instead.
+> Summary: Deprecated. Use `WallDynamo_OG_CH1S1_Rare` instead. This is the old class of the wall dynamo trap (Rare).
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
+
+## When to use it
+Replace `WallDynamo_BR_CH1S1_Rare{}` with `WallDynamo_OG_CH1S1_Rare{}`. In the name, only `BR_CH1S1` changes to `OG_CH1S1`. See [Items](../Items/README.md) for how to give it to a player.
 
 ## Declaration
 ```verse
@@ -11,6 +14,3 @@ WallDynamo_BR_CH1S1_Rare<public> := class<concrete>(entity):
 ```
 
 - `@deprecated {Message := "Please use WallDynamo_OG_CH1S1_Rare instead."}`: deprecated
-
-## Notes
-- Deprecated: use `WallDynamo_OG_CH1S1_Rare`.

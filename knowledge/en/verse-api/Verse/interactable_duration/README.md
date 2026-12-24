@@ -1,7 +1,34 @@
 # interactable_duration
 
-> Summary: Used to set an interaction duration.
+> Summary: The [basic_interactable_component](../basic_interactable_component/README.md) setting that turns a press into a hold. It sets how long to hold and how many people can hold at once.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Use it when the time spent should be a risk, as with opening a chest or rescuing a teammate. At `0.0` or less, a press succeeds at once.
+
+## How to use it
+Put it in `InteractableDuration` on the `basic_interactable_component`. Its values can change later, so an upgrade can make things open faster.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Attach next to a basic_interactable_component with InteractableDuration set
+quick_hands_component<public> := class<final_super>(component):
+    # Halves the hold time
+    Halve<public>():void =
+        if (Hold := Entity.GetComponent[basic_interactable_component].InteractableDuration?):
+            set Hold.InteractDuration = Hold.InteractDuration * 0.5
+```
+
+To shorten it only for one person who is holding, set their remaining seconds with `SetRemainingInteractDurationForAgent`.
+
+## Behavior and notes
+- Changing `InteractDuration` during a hold sets the remaining time to the new length minus the time already held. At 0 or less, it succeeds on the spot.
+- Lowering `MaxSimultaneousInteractors` does not cancel people who are already holding. It only stops new ones. `false` means no limit.
+- `GetRemainingInteractDurationForAgent[]` fails for anyone who is not holding.
+- `Start[]` called from code goes straight to success without waiting for the hold (v44.00). With 3 seconds set, it was already over after 0.5 seconds and the remaining time could not be read. Test holds by actually pressing the button.
 
 ## Declaration
 ```verse
@@ -25,35 +52,13 @@ interactable_duration<native><public> := class<concrete>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `InteractDuration` | `var InteractDuration<public>:float = external {}` | The number of seconds an agent must spend interacting with the object to successfully complete an interaction. 0.0 or less results in an immediate successful in |
-| `MaxSimultaneousInteractors` | `var MaxSimultaneousInteractors<public>:?int = external {}` | The max number of simultaneous interactors. A value of false is unlimited.  This value represents how many agents may have active interactions. If this changes |
+| `InteractDuration` | `float` | Seconds to hold. `0.0` or less succeeds at once |
+| `MaxSimultaneousInteractors` | `?int` | How many people can hold at once. `false` means no limit |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetRemainingInteractDurationForAgent](GetRemainingInteractDurationForAgent.md) | Returns an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this comp |
-| [SetRemainingInteractDurationForAgent](SetRemainingInteractDurationForAgent.md) | Sets an agent’s remaining duration, in seconds, for interaction. Fails if the agent is not interacting with this compone |
-
-## Behavior in the editor
-- v44.00: `Defaults of interactable_duration{}` → `default=(duration=0.000000,maxSimul=none)`
-
-## Specification
-- Create it with `interactable_duration{}` (all fields have defaults with `<concrete>`). The defaults are `InteractDuration` = 0.0 and `MaxSimultaneousInteractors` = unset (UEFN editor record).
-- `Start[]` from Verse advances to success without waiting for the hold (UEFN editor record: even with a 2 second setting it had already succeeded 0.1 seconds after `Start[]`). This setting takes effect when a player actually interacts.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Hold for 2 seconds, one person at a time
-MakeHold():interactable_duration =
-    interactable_duration{InteractDuration := 2.0, MaxSimultaneousInteractors := option{1}}
-
-# Change the settings later
-ShortenHold(D:interactable_duration)<transacts>:void =
-    set D.InteractDuration = 0.5
-    set D.MaxSimultaneousInteractors = false
-```
+| `GetRemainingInteractDurationForAgent` | Returns the remaining seconds for someone holding. Fails otherwise |
+| `SetRemainingInteractDurationForAgent` | Sets the remaining seconds for someone holding |

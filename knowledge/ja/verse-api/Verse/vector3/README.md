@@ -24,6 +24,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
+# シーンに1回だけ入れる物の例。外して入れ直すと、そこからまた同じだけ進む
 slide_to_goal_component<public> := class<final_super>(component):
 
     # 今の位置から見た行き先（cm）

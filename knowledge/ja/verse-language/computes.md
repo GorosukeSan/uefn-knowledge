@@ -30,7 +30,7 @@ computes_demo_device := class(creative_device):
         Print("x={Sum.X} y={Sum.Y} f={Factorial(5)}")
 ```
 
-`<computes>`は、状態の読み書きや確保をしない、同じ入力に同じ結果を返すという効果指定子です。Addは2つの座標を足すだけ、Factorialは階乗を計算するだけなので付けられます。
+`<computes>`は、状態の読み書きや確保をしない、同じ入力に同じ結果を返すというエフェクト指定子です。Addは2つの座標を足すだけ、Factorialは階乗を計算するだけなので付けられます。
 
 終わることまでは約束していないので、Factorialのような再帰も書けます。
 

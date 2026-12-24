@@ -1,7 +1,25 @@
 # weighted_loot_entry_pool
 
-> 要約: 選ばれたときに、入れ子の `loot_pool` から選んだルートを返す `weighted_loot_entry`。
+> 要約: 選ばれたら、中にある別のプールでもう一度抽選する候補です。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
+
+## 使いどころ
+「まずレアリティを決めて、その中から武器を決める」という2段階の抽選に使います。1段目は出やすさだけ、2段目は中身だけを考えればよいので、武器を足しても全体の確率は変わりません。
+
+```verse
+Weapons := weighted_loot_pool{}
+Weapons.AddOption(weighted_loot_entry_item{EntityType := assault_rifle_template})
+Weapons.AddOption(weighted_loot_entry_item{EntityType := shotgun_template})
+
+Chest := weighted_loot_pool{}
+Chest.AddOption(weighted_loot_entry_item:
+    EntityType := pistol_template
+    WeightCalculator := loot_weight_calculator_fixed{Weight := 9.0}
+)
+Chest.AddOption(weighted_loot_entry_pool{Pool := Weapons})
+```
+
+`Pool`を決めないと空のプールになり、選ばれても何も出ません。それでも引いた回数には数えられます（v44.00）。
 
 ## 宣言
 ```verse
@@ -22,14 +40,14 @@ weighted_loot_entry_pool<public> := class<concrete>(weighted_loot_entry):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Pool` `@editable` | `Pool<public>:loot_pool = external {}` | このエントリが選ばれたときに、さらに抽選する入れ子の `loot_pool`。デフォルトは空の `weighted_loot_pool`。 |
+| `Pool` | `loot_pool` | 選ばれたときに抽選するプール。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetEntryValue](GetEntryValue.md) | 中の Pool で抽選した結果を返す（プールの入れ子）。 |
+| `GetEntryValue` | 中のプールの抽選結果を返します。中が失敗すると失敗します。 |
 
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [weighted_loot_entry（重みと上限）](../weighted_loot_entry/README.md)

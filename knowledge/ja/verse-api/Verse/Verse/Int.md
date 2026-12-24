@@ -1,7 +1,24 @@
 # Verse.Int
 
-> 要約: 0 方向へ切り捨てて int にする。NaN・無限大では失敗。int の範囲を超える有限の値は失敗ではなく実行時エラーでセッションが止まる。
+> 要約: 小数部分を捨てて、`float`を`int`にします。正の数でも負の数でも、0に近い方になります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+左右の傾きや座標のように、正と負を同じ扱いにしたい値に向いています。[Floor](Floor.md)だと`-0.5`が`-1`になり、0の周りで左右がそろいません。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# 中央から何マス離れているか。左は負、右は正
+GetCellOffset(OffsetCentimeters:float, CellSize:float)<transacts><decides>:int =
+    Int[OffsetCentimeters / CellSize]
+```
+
+## 動きと注意点
+- `Int[1.9]`は`1`、`Int[-1.9]`は`-1`です（v44.00）。
+- `NaN`と`Inf`では失敗します。
+- `Int[1.0e30]`のように`int`に入りきらない値では、`if`の中でも失敗にならず、実行時エラーでセッションのVerseがすべて止まりました（v43.12）。とても大きな値になる可能性があるなら、先に`X > -9.0e18, X < 9.0e18`のように範囲を調べます。
 
 ## 宣言
 ```verse
@@ -10,25 +27,6 @@
 Int<native><public>(Val:float)<decides><reads><predicts>:int
 ```
 
-## 性質（宣言から）
-- 失敗しうる（`[]` で呼び、`if` などの失敗コンテキストで使う）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v43.12: `Int[1.0e30]` は**失敗しない**。「An unrecoverable Verse runtime error occurred: ErrRuntime_IntegerBoundsExceeded: A value does not fall inside the representable range of a Verse integer」でセッションの Verse がすべて止まる（`if` の中で呼んでも同じ。エディタにダイアログが出る）。
-- v44.00: `Int[1.9], Int[-1.9]` → `1,-1`
-
-## 仕様
-- `GetIntegerOrRuntimeError`: 丸めた値が `>= 2^63` か `< -2^63` なら実行時エラー `ErrRuntime_IntegerBoundsExceeded`（失敗ではない。`if` の中でも止まる）。範囲内なら int64 にする。Ceil / Floor / Round / Int の 4 つで同じ扱い。
-- 受け付ける範囲: 丸めた結果が `-9223372036854775808`（-2^63）以上、`9223372036854775808.0`（2^63）未満。float で表せる 2^63 未満の最大値は `9223372036854774784.0`。
-- `<reads>` が付いているのは宣言がそうなっているため。`<computes>` の関数からは呼べない。
-- 0 の向きへ切り捨てる（小数部分を捨てる）。正の値では Floor、負の値では Ceil と同じ。
-
-## 注意点
-- `<decides>` だが、int に収まらない有限の値では失敗ではなく実行時エラーになる。大きな値が来うるときは、先に範囲を確かめてから呼ぶ（例: `if (X < 4.0e18, X > -4.0e18, I := Int[X])`）。
-
-## 例
-```verse
-Truncate(X:float)<reads>:int =
-    if (X > -9.0e18, X < 9.0e18, I := Int[X]) then I else 0
-```
+## 関連
+- [Round](Round.md)
+- [Floor](Floor.md)

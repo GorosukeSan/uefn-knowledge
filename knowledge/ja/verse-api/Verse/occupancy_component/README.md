@@ -1,7 +1,53 @@
 # occupancy_component
 
-> 要約: 自分の entity を、他の 1 つの entity に占有させ、その占有者の agent に操作（possess）させられるようにする component。
+> 要約: 1つの物を、同時に1人だけが使えるようにする`component`です。だれが使っているかを覚えていて、使用中なら断ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+操作パネルや受付のように、「使用中」の状態がある物に向いています。
+
+`Occupy[]`が成功しても、人の位置や姿勢は変わりません（v44.10）。座らせたいなら[chair_device](../../Fortnite/chair_device/README.md)を使います。
+
+## 使い方
+ボタンを押した人が10秒だけ使える操作パネルの例です。渡すのは`agent`ではなく、キャラクターの`entity`です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# interactable_component と occupancy_component の付いた entity に付ける
+control_panel_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        if:
+            Button := Entity.GetComponent[interactable_component]
+            Occupancy := Entity.GetComponent[occupancy_component]
+        then:
+            loop:
+                Agent := Button.SucceededEvent.Await()
+                if (Body := Agent.GetFortCharacter[].GetEntity[]):
+                    spawn{Use(Occupancy, Body)}
+
+    Use(Occupancy:occupancy_component, Body:entity)<suspends>:void =
+        if (Occupancy.Occupy[Body]):
+            Print("操作中")
+            Sleep(10.0)
+            Occupancy.Vacate()
+        else:
+            # 使っている本人がもう一度押したときも、ここに来る
+            Print("使用中です")
+```
+
+先に空いているかを調べず、`Occupy[]`が成功するかどうかだけで決めています。調べるための`CanOccupy[]`は、v44.00では使用中でも無効でも成功したので、判断には使えません。
+
+使い終わったら`Vacate()`を呼びます。だれも使っていないときに呼んでも何も起きないので、後片付けの処理からそのまま呼べます。
+
+## 動きと注意点
+- `Occupy[]`は、使用中か、`Disable()`されていると失敗します。
+- `Disable()`しても、使用中の人はそのままです。追い出すなら`Vacate()`も呼びます。
+- 作った直後は有効です（v44.00）。
+- `OccupiedEvent`と`VacatedEvent`は、`Occupy[]`と`Vacate()`のたびに1回ずつ届きます。ランプの色を変えるような見た目の処理は、これをサブスクライブする別の`component`に分けられます。
 
 ## 宣言
 ```verse
@@ -36,27 +82,22 @@ occupancy_component<native><public> := class<final_super>(possessable_component,
     VacatedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Occupant` | `var<private> Occupant<native><final><public>:?entity = external {}` | 現在この component を占有している entity。 |
-| `OccupiedEvent` | `OccupiedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}` | 占有者がこれを占有したときに通知する。受け取る値は（この component、占有した entity）。 |
-| `VacatedEvent` | `VacatedEvent<native><final><public>:listenable(tuple(occupancy_component, entity)) = external {}` | 占有者が離れたときに通知する。受け取る値は（この component、直前まで占有していた entity）。 |
+| `Occupant` | `?entity` | 使用中の`entity`。だれも使っていなければ`false` |
+| `OccupiedEvent` | `listenable(tuple(occupancy_component, entity))` | 使われ始めたときに届く |
+| `VacatedEvent` | `listenable(tuple(occupancy_component, entity))` | 空いたときに届く。使っていた`entity`を渡す |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | これを有効にし、占有できるようにする。 |
-| [Disable](Disable.md) | 無効にする。無効の occupancy_component は占有できない（今の占有者はそのまま）。 |
-| [IsEnabled](IsEnabled.md) | 有効なら成功する。 |
-| [Vacate](Vacate.md) | 占有者を外す。占有されていないときは何もしない。 |
-| [Occupy](Occupy.md) | NewOccupant でこの component を占有する。無効、またはすでに占有されているときは失敗する。 |
-| [CanOccupy](CanOccupy.md) | 占有できる（有効で、まだ占有されていない）かを返す。 |
+| `Occupy` | 使用中にする。すでに使用中か無効なら失敗する |
+| `Vacate` | 空きに戻す。もともと空いていれば何もしない |
+| `CanOccupy` | 使えるかを調べる関数だが、v44.00では使用中でも成功した |
+| `Enable` | 使えるようにする |
+| `Disable` | 新しく使えないようにする |
+| `IsEnabled` | 有効なら成功する |
 
-## 実機での挙動
-- v44.00: `OccupiedEvent / VacatedEvent を Subscribe して Occupy → Vacate（届いた回数と相手）` → `occupied=1 sameComp=t vacated=1 sameComp=t`
-
-## 仕様
-- 実機: `OccupiedEvent` / `VacatedEvent` を `Subscribe` して `Occupy` → `Vacate` すると、それぞれ 1 回、相手の component は自分自身だった（`occupied=1 sameComp=t vacated=1 sameComp=t`）。
+## 関連
+- [possessable_component](../possessable_component/README.md)

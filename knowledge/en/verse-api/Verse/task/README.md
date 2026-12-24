@@ -37,7 +37,9 @@ stage_loader_component<public> := class<final_super>(component):
 
 The v44.10 digest has no function to stop a task from outside. Cutting off `Await()` with a `race` only stops the waiting; the work runs to the end. If you need to stop it midway, write a function that races the work against a cancel `event`, and `spawn` that.
 
-Spawned code does not stop when the code that started it is cancelled. To tie it to the component's lifetime, use `branch` inside `OnSimulate`.
+Spawned code does not stop when the code that started it is cancelled. To end it together with the component, use `branch` inside `OnSimulate` and keep `OnSimulate` waiting, for example with `Sleep(Inf)` as its last line.
+
+If `OnSimulate` finishes first, whether the `branch` keeps running depends on the Use Verse VM setting (v44.10). With it off, the branch stops when the function that contains it returns. With it on, it runs until the task that called that function ends.
 
 ## Declaration
 ```verse

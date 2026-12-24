@@ -1,7 +1,30 @@
 # Verse.Err
 
-> Summary: Halts the Verse runtime with error `Message`.
+> Summary: Stops Verse with a message. It is a last resort for something that should never happen.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+It never returns, so you can write it where any type is expected. That lets it fill a branch that has no sensible value.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# A 3-lane course. Any other number is a bug in the caller
+GetLaneOffset(Lane:int)<computes>:float =
+    case (Lane):
+        0 => -300.0
+        1 => 0.0
+        2 => 300.0
+        _ => Err("Lane must be 0, 1 or 2")
+```
+
+Do not use it for things that happen in normal play, such as not having enough coins. Return those to the caller with `<decides>` or a [result](../result/README.md).
+
+## Behavior and notes
+- The next line does not run, and neither does cleanup written in `defer` (v44.00).
+- More than the calling function stops. When called inside a spawned task, it also stopped the caller and other tasks spawned from the same device. Code in other `component`s and devices kept running (v44.10).
+- Changes made earlier in the same frame are rolled back. A `Print` just before it is marked `(Rolling Back)` (v44.00).
 
 ## Declaration
 ```verse
@@ -9,18 +32,6 @@
 Err<native><public>(Message:string)<computes><predicts>:false
 ```
 
-## Properties (from the declaration)
-- `<computes>`: pure computation
-
-## Behavior in the editor
-- v44.00: neither `Print` on the line after `Err` nor `Print` inside the reserved defer appeared. `Print` after the last suspend (including lines before `Err`) had `(Rolling Back)` attached in the output (the running transaction is rolled back)
-- v44.10: calling `Err` inside a spawned task also stopped the caller and another task spawned earlier from the same device, without running their defer. Loops in another component and another device kept running until the error window was closed
-
-## Example
-```verse
-# Use as a marker for a branch that should be unreachable
-Pick(Kind:int)<computes>:string =
-    if (Kind = 0) then "zero"
-    else if (Kind = 1) then "one"
-    else Err("unknown kind")
-```
+## Related
+- [result](../result/README.md)
+- [Runtime symptoms and their causes](../../../uefn/01_VerseLanguage/RuntimeSymptoms.md)

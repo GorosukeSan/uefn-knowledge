@@ -11,7 +11,7 @@ v42までは、時間を数えるには`Sleep`のループか、`GetSimulationEl
 ## 使い方
 
 ### 1. 作り方は`ReferenceClock := SecondsSinceEpochClock`
-`ReferenceClock:clock`は`@editable`で、既定値がありません。`clock`は`<epic_internal>`のinterfaceなので自作できず、渡せるのは標準の`SecondsSinceEpochClock`だけです。
+`ReferenceClock:clock`は`@editable`で、デフォルト値がありません。`clock`は`<epic_internal>`のinterfaceなので自作できず、渡せるのは標準の`SecondsSinceEpochClock`だけです。
 
 ```verse
 using { /Verse.org/Verse }
@@ -166,7 +166,7 @@ round_timer_component<public> := class<final_super>(component):
         set Subscriptions = array{Warning.Subscribe(OnWarning), Tick.Subscribe(OnTick)}
         Match.Play()
         Match.StopEvent.Await()
-        # Stop しても event はタイマーに残るので、購読と event の両方を Cancel する
+        # Stop しても event はタイマーに残るので、サブスクライブと event の両方を Cancel する
         for (Subscription : Subscriptions):
             Subscription.Cancel()
         Warning.Cancel()
@@ -180,7 +180,7 @@ round_timer_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-30秒のラウンドで、残り5秒で警告して、1秒ごとに経過を出しています。最後は購読とeventの両方をCancelしてください。
+30秒のラウンドで、残り5秒で警告して、1秒ごとに経過を出しています。最後はサブスクライブとeventの両方をCancelしてください。
 
 0 → 6のtimerと5 → 0のカウントダウンでの動きはこの通りです。
 
@@ -225,7 +225,7 @@ Run():void =
 | やったこと | 呼ばれた順・結果 |
 |---|---|
 | `Update` 0 → 4 | 点1 → Begin → Update(1.5→2) → 点2 → Update(2→2.5) → End → 点3。足した順ではなく時刻の順 |
-| `Update` 4 → 0 | 点3 → Begin → Update(2.5→2) → 点2 → Update(2→1.5) → End → 点1。逆向きも既定で動く |
+| `Update` 4 → 0 | 点3 → Begin → Update(2.5→2) → 点2 → Update(2→1.5) → End → 点1。逆向きもデフォルトで動く |
 | 0 → 2、続けて2 → 4 | 区間は呼び出しをまたいで続く。2の点は1回目だけ |
 | 区間の途中で`End(false)` | 区間のEndが1回。2回目の`End`では何も呼ばれない |
 | 点の`Update`の中で同じtimelineを`Update`（再入） | 内側は成功。外側はそこで止まり、エラーを返す |

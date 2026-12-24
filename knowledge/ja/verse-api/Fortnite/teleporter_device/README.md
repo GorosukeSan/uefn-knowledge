@@ -59,7 +59,7 @@ arena_start_device := class(creative_device):
 - 無効の間に`Teleport(Agent)`を呼んでも、プレイヤーはその場から動きませんでした。`Enable`した後は、テレポーターの位置へ移りました（v44.00）。`Enable`と`Disable`の結果は、同じ処理の中ですぐ`IsEnabled[]`に反映されます。
 - 行き先をつないでいないテレポーターで`Activate`を呼んでも、動きませんでした（v44.00）。呼び寄せたいだけなら`Teleport`を使います。
 - 行き来できる扉にするには、`ActivateLinkToTarget`を入口と出口の両方で呼びます。digestでも、両方で有効にする必要があるとされています。
-- 小道具も移せます（v43.00以降にアップロードしたプロジェクト）。`Teleport(Prop)`と`Activate(Prop)`を使い、出入りは`EnterPropEvent`と`TeleportPropEvent`で受けます。物理で転がる小道具なら、詳細パネルの*Allow Physics Props*をオンにしておきます。
+- 小道具も移せます（v43.00以降にアップロードしたプロジェクト）。`Teleport(Prop)`と`Activate(Prop)`を使い、出入りは`EnterPropEvent`と`TeleportPropEvent`で受けます。物理で転がる小道具なら、詳細パネルの「物理演算小道具を許可」（*Allow Physics Props*）をオンにしておきます。
 
 ## 宣言
 ```verse

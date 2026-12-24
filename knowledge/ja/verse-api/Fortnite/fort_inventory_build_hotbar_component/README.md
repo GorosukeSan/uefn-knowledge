@@ -1,7 +1,12 @@
 # fort_inventory_build_hotbar_component
 
-> 要約: UEFN における Fortnite のビルドツール用インベントリ。`fort_inventory_component` を継承する。
+> 要約: 建築の道具（壁・床・階段・屋根）のインベントリです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
+
+## 使いどころ
+中身を出し入れする場面はほとんどありません。最初から道具が4つ入っていて、枠も4つです（v44.00）。
+
+建築を禁止したいだけなら、道具を外すより先に、アイランド設定の建築の項目を見てください。中の道具は`CanRemoveItem`が成功しましたが、どれも装備中の扱いではなかったので、「今建築中か」をここから知ることはできませんでした（v44.00）。
 
 ## 宣言
 ```verse
@@ -9,10 +14,5 @@
 fort_inventory_build_hotbar_component<native><public> := class<final>(fort_inventory_component):
 ```
 
-## 挙動のまとめ
-- `class<final>(fort_inventory_component)`。プレイヤーの持ち物にあるものは player の子孫から `FindDescendantComponents` で探す。
-- GetMaxSlots は 4、建築の道具が 4 つ入っている（v44.00）。
-- プレイヤーの根のインベントリ（種類の付かない inventory_component）の直下に、fort インベントリが 9 つ並ぶ（GetInventories は 9）。
-
-## 実機での挙動
-- v44.00: `建築のホットバーの 4 つの装備状態と、1 つ目の CanRemoveItem（外さない）` → `buildItemsEquipped=---- canRemoveFirst=ok`
+## 関連
+- [fort_inventory_component（共通の説明）](../fort_inventory_component/README.md)

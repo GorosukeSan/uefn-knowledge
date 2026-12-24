@@ -1,7 +1,29 @@
 # Verse.Round
 
-> Summary: Returns `Val` rounded to the nearest `int`. When the fractional part of `Val` is `0.5`, rounds to the nearest *even* `int` (per the IEEE-754 default rounding mode). Fails if `not IsFinite(Val)`.
+> Summary: Rounds a `float` to the nearest `int`. An exact half goes to the even number.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+Use it to show a computed value as a whole number, such as a percentage.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Completion rate, 0% when there is nothing to do
+FormatPercent(Done:int, Total:int)<transacts>:string =
+    if (Percent := Round[Done * 100.0 / (Total * 1.0)]):
+        "{Percent}%"
+    else:
+        "0%"
+```
+
+An error such as `2.9999999999999996` still becomes `3`, where [Floor](Floor.md) and [Int](Int.md) would give `2`. Use `Round` whenever the result is supposed to be a whole number.
+
+## Behavior and notes
+- It differs a little from everyday rounding: `0.5` gives `0`, `1.5` gives `2` and `2.5` gives `2`. To always round halves up, write `Floor[X + 0.5]`.
+- It fails for `NaN` and `Inf`.
+- For a value too large for `int` (beyond about ±9.2 × 10^18), it does not fail but raises a runtime error that stops Verse. An `if` does not prevent this, so check the range first when values can get that large.
 
 ## Declaration
 ```verse
@@ -10,27 +32,6 @@
 Round<native><public>(Val:float)<decides><reads><predicts>:int
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-
-## Behavior in the editor
-- v44.00: `.5 cases of Round (0.5, 1.5, 2.5, -0.5, -1.5)` → `0.5:0 1.5:2 2.5:2 -0.5:0 -1.5:-2`
-
-## Specification
-- `GetIntegerOrRuntimeError`: if the rounded value is `>= 2^63` or `< -2^63`, a runtime error `ErrRuntime_IntegerBoundsExceeded` occurs (not a failure; it stops even inside `if`). If it is in range, it becomes int64. Ceil / Floor / Round / Int all behave the same way.
-- Accepted range: the rounded result is `-9223372036854775808` (-2^63) or more and below `9223372036854775808.0` (2^63). The largest float below 2^63 is `9223372036854774784.0`.
-- `<reads>` is attached because the declaration has it. It cannot be called from a function with `<computes>`.
-
-## Notes
-- It is not round-half-up (.5 is not always rounded up). When you always want .5 to go up, use `Floor[X + 0.5]` (watch the direction for negative values).
-- A finite value out of range does not make `<decides>` fail; it stops with a runtime error. When large values may arrive, check the range first, as in `X > -9.0e18, X < 9.0e18`, before calling.
-- A value that became 2.9999999999999996 through rounding error also becomes 3, so when converting a calculation result to an int, Round is safer than Floor / Int (→ [Floor](Floor.md)).
-
-## Example
-```verse
-SafeRound(X:float)<reads><decides>:int =
-    X > -9.0e18
-    X < 9.0e18
-    Round[X]
-```
+## Related
+- [Floor](Floor.md)
+- [Int](Int.md)

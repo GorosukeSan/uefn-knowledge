@@ -1,7 +1,54 @@
 # skydive_volume_device
 
-> 要約: プレイヤーをスカイダイブ状態にするゾーンを作るデバイス。`effect_volume_device` を継承し、押し出す力や打ち上げ速度を設定でき、入退場やゾーン占有のイベントを持つ。
+> 要約: 入った人をスカイダイブの状態にして、風で押し上げたり運んだりする範囲を作るデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+上の階へ運ぶ風のエレベーターや、空中を通り抜けるチューブに使います。風の向きはデバイスの向きと同じなので、傾けて並べると曲がった道も作れます。一度だけ跳ね上げるなら[crash_pad_device](../crash_pad_device/README.md)で足ります。
+
+## 使い方
+開始前の待機場所を作ってみます。範囲に入った人を空中に浮かべたまま閉じ込めておき、人数がそろったら一斉に放します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+sky_lobby_device := class(creative_device):
+
+    @editable
+    SkyLobby:skydive_volume_device = skydive_volume_device{}
+
+    @editable
+    RequiredPlayers:int = 4
+
+    # 人数がそろわなくても始める秒数
+    @editable
+    MaxWaitSeconds:float = 60.0
+
+    OnBegin<override>()<suspends>:void =
+        SkyLobby.EnableVolumeLocking()
+        race:
+            WaitForPlayers()
+            Sleep(MaxWaitSeconds)
+        SkyLobby.DisableVolumeLocking()
+        SkyLobby.Disable()
+
+    WaitForPlayers()<suspends>:void =
+        loop:
+            if (SkyLobby.GetAgentsInVolume().Length >= RequiredPlayers):
+                break
+            SkyLobby.AgentEntersEvent.Await()
+```
+
+デフォルトの範囲は幅・奥行き・高さとも1タイルで、「押す力」（*Push Force*）は0.0です。待機場所に使うなら、詳細パネルで広さを変え、体を浮かせておける強さに調整します。
+
+`EnableVolumeLocking`は、入った人が外へ出られないようにします。止めずに閉じ込めたままにすると進めなくなるので、`DisableVolumeLocking`を必ず呼びます。風そのものは、親の[effect_volume_device](../effect_volume_device/README.md)にある`Enable`と`Disable`で切り替えます。
+
+### 誰がいるかを調べる
+人が入る・出るたびに`AgentEntersEvent`と`AgentExitsEvent`が届きます。`ZoneOccupiedEvent`は空の範囲に最初の1人が入ったとき、`ZoneEmptiedEvent`は最後の1人が出たときだけです。「誰かがいる間だけ扇風機を回す」なら、この2つを使うと人数を数えずに済みます。
+
+今いる人は`GetAgentsInVolume`で配列、特定の人がいるかは`IsInVolume[Agent]`で分かります。v44.00では、テレポートで出入りさせたときも、イベントと一覧の両方に反映されました。
 
 ## 宣言
 ```verse
@@ -37,17 +84,17 @@ skydive_volume_device<public> := class<concrete><final>(effect_volume_device):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AgentEntersEvent` | `AgentEntersEvent<public>:listenable(agent) = external {}` | `agent` がボリュームに入ったときに通知する。ボリュームに入った `agent` を送る。 |
-| `AgentExitsEvent` | `AgentExitsEvent<public>:listenable(agent) = external {}` | `agent` がボリュームから出たときに通知する。ボリュームから出た `agent` を送る。 |
-| `ZoneOccupiedEvent` | `ZoneOccupiedEvent<public>:listenable(agent) = external {}` | ゾーンが空の状態から誰かがいる状態に変わったときに通知する。ボリュームに入った `agent` を送る。 |
-| `ZoneEmptiedEvent` | `ZoneEmptiedEvent<public>:listenable(agent) = external {}` | ゾーンが誰かがいる状態から空の状態に変わったときに通知する。最後にボリュームを出た `agent` を送る。 |
+| `AgentEntersEvent` | `listenable(agent)` | 人が範囲に入ったときに届く。 |
+| `AgentExitsEvent` | `listenable(agent)` | 人が範囲から出たときに届く。 |
+| `ZoneOccupiedEvent` | `listenable(agent)` | 空だった範囲に、最初の1人が入ったときに届く。 |
+| `ZoneEmptiedEvent` | `listenable(agent)` | 最後の1人が出て、空になったときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [EnableVolumeLocking](EnableVolumeLocking.md) | ボリューム内ロックを有効にして、いったん入ったユーザーがボリュームから出られないようにする。 |
-| [DisableVolumeLocking](DisableVolumeLocking.md) | ボリューム内ロックを無効にする。 |
-| [IsInVolume](IsInVolume.md) | `Agent` がボリューム内にいれば成功する。失敗することがある（`<decides>`）。 |
-| [GetAgentsInVolume](GetAgentsInVolume.md) | 現在ボリューム内にいるエージェントの配列を返す。 |
+| `EnableVolumeLocking` | 入った人が出られないようにする。 |
+| `DisableVolumeLocking` | また出られるようにする。 |
+| `IsInVolume` | 渡した人が範囲にいれば成功する。 |
+| `GetAgentsInVolume` | いま範囲にいる人を返す。 |

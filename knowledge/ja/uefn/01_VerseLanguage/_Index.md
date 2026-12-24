@@ -3,11 +3,11 @@
 Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約と対象の UEFN の版がある。エラー番号から探すときは [CompileErrorCodes](CompileErrorCodes.md) から。
 
 ## 失敗・トランザクション・エフェクト
-- [FailableRollback](FailableRollback.md) — 失敗コンテキストでの巻き戻し（if 条件・not の中で副作用を呼ばない）
+- [FailableRollback](FailableRollback.md) — 失敗コンテキストでのロールバック（if 条件・not の中で副作用を呼ばない）
 - [AtomicTransactions](AtomicTransactions.md) — トランザクションによる原子的な更新（消費＋付与を一括で確定）
 - [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md) — エフェクト指定子と no_rollback（エラー 3512 の回避）
 - [LocalizedMessages](LocalizedMessages.md) — `<localizes>` メッセージの作り方と制約
-- [FailableIdioms](FailableIdioms.md) — 失敗式の小さなイディオム（logic 化・既定値・map 操作・変化検知）
+- [FailableIdioms](FailableIdioms.md) — 失敗式の小さなイディオム（logic 化・デフォルト値・map 操作・変化検知）
 - [OutcomeTypes](OutcomeTypes.md) — 成否と理由の返し方（logic より result / enum / option）
 
 ## 構文・値・型
@@ -21,7 +21,7 @@ Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約�
 - [ClassInitialization](ClassInitialization.md) — クラスの初期化（フィールドの初期化式・block・アーキタイプ・コンストラクタ）
 - [InheritanceAndOverride](InheritanceAndOverride.md) — 継承・override・super・シャドーイングの規則
 - [ClassAndTypeDesign](ClassAndTypeDesign.md) — クラス・型の設計（castable キー、concrete、テンプレートメソッド、継承の制約）
-- [AccessSpecifiers](AccessSpecifiers.md) — アクセス指定子（既定は internal・読み書きの分離・経路全体の可視性）
+- [AccessSpecifiers](AccessSpecifiers.md) — アクセス指定子（デフォルトは internal・読み書きの分離・経路全体の可視性）
 - [NameResolutionAndModules](NameResolutionAndModules.md) — 名前衝突・モジュール公開・ファイル名の一意性
 - [PublishCompatibilityRules](PublishCompatibilityRules.md) — 公開後の互換性の規則（削除・改名・エフェクト・指定子）
 
@@ -30,7 +30,7 @@ Verse 言語の仕様とハマりどころ。各ページの冒頭に、要約�
 - [RaceSyncBranch](RaceSyncBranch.md) — race / sync / branch の使い方とハマりどころ
 - [EventAndTaskSemantics](EventAndTaskSemantics.md) — event と task の意味（Signal はキューされない）
 - [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md) — 自前 event の待ち方（Await ループと v43 の Subscribe）と非 suspends ハンドラからの橋渡し
-- [SubscriptionLifecycle](SubscriptionLifecycle.md) — Subscribe の cancelable 管理（二重購読の防止）
+- [SubscriptionLifecycle](SubscriptionLifecycle.md) — Subscribe の cancelable 管理（二重サブスクライブの防止）
 - [SpawnGenerationGuard](SpawnGenerationGuard.md) — spawn した遅延処理を世代番号で無効化する
 - [DeferCleanup](DeferCleanup.md) — defer による後片付けの一元化
 - [FrameTimingAndSleep](FrameTimingAndSleep.md) — 同フレームの処理順と Sleep の使い分け

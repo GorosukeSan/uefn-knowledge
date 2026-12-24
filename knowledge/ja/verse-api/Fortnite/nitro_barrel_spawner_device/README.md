@@ -1,7 +1,45 @@
 # nitro_barrel_spawner_device
 
-> 要約: 破壊されると周囲にニトロを与える環境プロップを作るデバイス。
+> 要約: 飛ばすと爆発し、周りの人や物にニトロを与える樽を出すデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+乗り物のコースの途中や、混戦をかき回す仕掛けに使います。ダメージを与える爆発が欲しい場合の選び方は[wilds_plant_device](../wilds_plant_device/README.md)にあります。
+
+## 使い方
+次の例は、爆発するたびに少しずつ遠くへ飛ぶようになる樽です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+growing_barrel_device := class(creative_device):
+
+    @editable
+    Barrel:nitro_barrel_spawner_device = nitro_barrel_spawner_device{}
+
+    @editable
+    StepMultiplier:float = 0.25
+
+    OnBegin<override>()<suspends>:void =
+        Barrel.AllowRespawn()
+        Barrel.SetRespawnDelay(10.0)
+        var Force:float = 1.0
+        loop:
+            Barrel.SetLaunchForceMultiplier(Force)
+            Barrel.ExplodedEvent.Await()
+            set Force = Min(Force + StepMultiplier, 2.0)
+```
+
+倍率は0.25〜2.0の範囲に収められるので、上げ続けても2倍で止まります。例では`Min`で同じ上限を付け、手元の値も範囲から外れないようにしています。
+
+### 復活を止める
+`DisallowRespawn`を呼ぶと、次の樽は出ません。復活を待っている途中で呼んでも、その回の樽は出なくなります。
+
+## 動きと注意点
+- 復活までの時間は0〜1000秒です。待っている途中で`SetRespawnDelay`を呼ぶと、その待ち時間にも効きます。
+- `Disable`を呼ぶと、置いてある樽が消え、復活までの待ち時間もリセットされます。`Enable`で新しい樽が出ます。
 
 ## 宣言
 ```verse
@@ -45,21 +83,21 @@ nitro_barrel_spawner_device<public> := class<concrete><final>(creative_device_ba
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `LaunchedEvent` | `LaunchedEvent<public>:listenable(?agent) = external {}` | `agent`が樽を打ち出したときに発生する。打ち出した`agent`を送る。打ち出したのがagentでない場合は`false`を送る。 |
-| `ExplodedEvent` | `ExplodedEvent<public>:listenable(?agent) = external {}` | 打ち出された樽が爆発したときに発生する。打ち出した`agent`を送る。打ち出したのがagentでない場合は`false`を送る。 |
+| `LaunchedEvent` | `listenable(?agent)` | 樽が飛ばされたときに届く。人が飛ばしたのでなければ`false`。 |
+| `ExplodedEvent` | `listenable(?agent)` | 飛ばされた樽が爆発したときに届く。渡すのは飛ばした人。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | デバイスを有効にしバレルを表示する。無効だった場合は、有効にすると新しいバレルがスポーンする。 |
-| `Disable` | デバイスを無効にしバレルを隠す。既存のバレルは取り除かれ、リスポーンの遅延もリセットされる。 |
-| `IsEnabled` | バレルが有効で表示されていれば成功する（`<decides>`）。 |
-| [SetLaunchForceMultiplier](SetLaunchForceMultiplier.md) | バレルを打ち上げる力にかける倍率を設定する。 |
-| `GetLaunchForceMultiplier` | バレルを打ち上げる力の倍率を返す。 |
-| `AllowRespawn` | バレルが爆発したあと、*RespawnDelay*秒待ってリスポーンすることを許可する。 |
-| `DisallowRespawn` | バレルがリスポーンしないようにする。*RespawnDelay*のカウントダウンは始まらず、すでに始まっていても終了時にリスポーンしない。 |
-| `IsRespawnAllowed` | バレルのリスポーンが許可されていれば成功する（`<decides>`）。 |
-| [SetRespawnDelay](SetRespawnDelay.md) | バレルがリスポーンするまでの遅延を秒で設定する。遅延のカウントダウン中に設定すると、そのタイマーを上書きする。 |
-| `GetRespawnDelay` | 爆発してからリスポーンする（許可されている場合）までの遅延を秒で返す。 |
+| `Enable` | 樽を出して有効にする。 |
+| `Disable` | 樽を消して無効にする。 |
+| `IsEnabled` | 樽が有効で、見えていれば成功する。 |
+| `SetLaunchForceMultiplier` | 飛ばす力の倍率を決める（0.25〜2.0）。 |
+| `GetLaunchForceMultiplier` | 飛ばす力の倍率を返す。 |
+| `AllowRespawn` | 爆発の後に樽が復活するようにする。 |
+| `DisallowRespawn` | 樽が復活しないようにする。 |
+| `IsRespawnAllowed` | 復活する設定なら成功する。 |
+| `SetRespawnDelay` | 爆発してから復活するまでの秒数を決める（0〜1000）。 |
+| `GetRespawnDelay` | 爆発してから復活するまでの秒数を返す。 |

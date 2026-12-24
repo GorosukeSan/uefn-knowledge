@@ -42,11 +42,11 @@ i := interface<unique>:
 | `<persistable>`との併用 | V3664 |
 | `<computes>`の関数で生成する | V3512（生成が確保になる） |
 
-子クラスもuniqueを引き継ぎます。フィールドの既定値にuniqueなインスタンスを書いた場合も、生成したオブジェクトごとに別のインスタンスになります。
+子クラスもuniqueを引き継ぎます。フィールドのデフォルト値にuniqueなインスタンスを書いた場合も、生成したオブジェクトごとに別のインスタンスになります。
 
-## 公開後は増やせない
+## 公開後は外せない
 
-公開したあとで、uniqueでないclassをuniqueに変えることはできません。逆に外すのは大丈夫です。後から比べたくなりそうなclassは、公開前に決めておきましょう。
+公開したあとで、`<unique>`を外すことはできません。逆に、uniqueでないclassに付け足すのは大丈夫です。比べる必要があるか迷うclassは、付けずに公開しておくと、後から選べます。
 
 ## 関連
 - [allocates](allocates.md) / [persistable](persistable.md) / [map](map.md) / [comparison](comparison.md)

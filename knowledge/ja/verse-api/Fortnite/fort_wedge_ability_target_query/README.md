@@ -1,7 +1,22 @@
 # fort_wedge_ability_target_query
 
-> 要約: くさび形の範囲を探すアビリティのターゲットクエリ。`ability_target_query` を継承する。
+> 要約: 前方の扇形にいる相手を、まとめて能力の対象にする選び方です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
+
+## 使いどころ
+なぎ払いや衝撃波のような、近くを巻き込む能力に使います。`Radius`で届く距離、`Angle`で広さ、`Height`で上下の厚みを決めます。
+
+```verse
+# 前方90度、4mまで
+set Ability.TargetQuery = option:
+    fort_wedge_ability_target_query:
+        Targets := array{fort_target_query_affiliation.Hostile}
+        Radius := 400.0
+        Angle := DegreesToRadians(90.0)
+        Height := 200.0
+```
+
+`Angle`は度ではなくラジアンです。`90.0`と書くと範囲の外の値になります。周り全部を対象にするなら、上限の約6.283を入れます。
 
 ## 宣言
 ```verse
@@ -28,10 +43,10 @@ fort_wedge_ability_target_query<native><public> := class<concrete>(ability_targe
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Targets` `@editable` | `Targets<native><public>:[]fort_target_query_affiliation = external {}` |  |
-| `Radius` `@editable` | `Radius<native><public>:float = external {}` |  |
-| `Angle` `@editable` | `Angle<native><public>:float = external {}` |  |
-| `Height` `@editable` | `Height<native><public>:float = external {}` |  |
-| `HeightOffset` `@editable` | `HeightOffset<native><public>:float = external {}` |  |
+| `Targets` | `[]fort_target_query_affiliation` | 対象にしてよい相手（[fort_target_query_affiliation](../fort_target_query_affiliation/README.md)）。 |
+| `Radius` | `float` | 届く距離（cm）。 |
+| `Angle` | `float` | 扇の開き（ラジアン）。0〜約6.283。 |
+| `Height` | `float` | 上下の厚み（cm）。 |
+| `HeightOffset` | `float` | 扇を上下にずらす量（cm）。 |

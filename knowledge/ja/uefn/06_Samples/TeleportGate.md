@@ -61,7 +61,7 @@ teleport_gate_component<public> := class<final_super>(component):
             return
         Goal := Destination.GetGlobalTransform()
         Position := Goal.Translation + vector3{Up := ArrivalHeight}
-        # 移れなかったときは条件全体が失敗し、着いた先の記録も巻き戻る
+        # 移れなかったときは条件全体が失敗し、着いた先の記録もロールバックされる
         if (Character := Agent.GetFortCharacter[], set Arrived[Body] = Destination, Character.TeleportTo[Position, Goal.Rotation]) {}
 
     Leave(Body:entity, Gate:entity):void =
@@ -92,7 +92,7 @@ gate_listener := class:
     Gate:entity
     Destination:entity
 ```
-入退場イベントが渡すのは、入ってきたentityだけです。どのメッシュのイベントかは分からないので、ゲートごとにobjectを作り、そのメソッドを購読します。戻り値の`cancelable`は配列に集め、`OnEndSimulation`で解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+入退場イベントが渡すのは、入ってきたentityだけです。どのメッシュのイベントかは分からないので、ゲートごとにobjectを作り、そのメソッドをサブスクライブします。戻り値の`cancelable`は配列に集め、`OnEndSimulation`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 往復は、時間ではなく「出たか」で止める
 ```verse
@@ -109,7 +109,7 @@ gate_listener := class:
 ```
 記録を先に書くのは、移った時点でもう「着いたばかり」になっているようにするためです。そのうえで、移れなかったときは記録を残したくありません。
 
-`TeleportTo`は`<decides><transacts>`なので、記録の`set`と同じ条件に並べられます。移動が失敗すると条件全体が失敗し、先に書いた`set`は巻き戻ります。失敗した場合の後始末を`else`に書く必要がないわけです（[decides](../../verse-language/decides.md)）。本体ですることは無いので、`{}`にしています。
+`TeleportTo`は`<decides><transacts>`なので、記録の`set`と同じ条件に並べられます。移動が失敗すると条件全体が失敗し、先に書いた`set`はロールバックされます。失敗した場合の後始末を`else`に書く必要がないわけです（[decides](../../verse-language/decides.md)）。本体ですることは無いので、`{}`にしています。
 
 順番を入れ替えて、`TeleportTo`の後に記録すると、移った先の入場を先に処理された場合に送り返してしまいます。
 

@@ -5,7 +5,7 @@
 
 オンラインAPIでは、ログイン、セッション、ロビー、フレンド、プレゼンス、実績などを扱います。担当するのは「どのサーバーにつなぐか」までで、つないだ後の複製はNetDriverと[Iris](Iris.md)の話になります。
 
-UE6のオンラインAPIは2世代あります。v1はOnlineSubsystemで、こちらが既定です。v2はOnline Servicesです。
+UE6のオンラインAPIは2世代あります。v1はOnlineSubsystemで、こちらがデフォルトです。v2はOnline Servicesです。
 
 | | v1 OnlineSubsystem | v2 Online Services |
 |---|---|---|
@@ -13,7 +13,7 @@ UE6のオンラインAPIは2世代あります。v1はOnlineSubsystemで、こ�
 | 非同期 | デリゲートを登録して待つ | `Op->OnComplete(...)`で結果を受ける |
 | ロビー | セッションの設定で代用（EOS） | 専用の`ILobbies` |
 | 属性 | 自由なkey-value | iniで定義するスキーマ |
-| 状態 | 既定で有効。非推奨の印は無い | 自分で有効にする |
+| 状態 | デフォルトで有効。非推奨の印は無い | 自分で有効にする |
 
 EOSの実装は両方にあります。v2の場合、Game Servicesだけなら`OnlineServicesEOSGS`、フレンドやプレゼンスなどEpicアカウント系も含むなら`OnlineServicesEOS`です。EOS SDKの読み込みは`EOSShared`が共通で管理し、P2P通信は`SocketSubsystemEOS`の`UNetDriverEOS`が担当します。
 

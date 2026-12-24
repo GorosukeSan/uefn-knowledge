@@ -1,7 +1,32 @@
 # camera_transition
 
-> 要約: カメラ切り替えの遷移（Blend と Duration 秒）。
+> 要約: カメラが切り替わるときの、ブレンドのしかたと秒数の組です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+[camera_component](../camera_component/README.md)の`GetEnterTransition`か`GetExitTransition`をオーバーライドして、戻り値として返します。自分で`AddCamera[]`へ渡すことはありません。
+
+## 使い方
+`Blend`には、次のどれかを入れます。
+
+| `Blend` | 切り替わり方 |
+| --- | --- |
+| `camera_mode_blend_pop{}` | ブレンドせずに一瞬で切り替える |
+| `camera_mode_blend_linear{}` | 同じ速さで動かす |
+| `camera_mode_blend_smoothstep{}` | 動き始めと終わりをゆっくりにする |
+| `camera_mode_blend_smootherstep{}` | smoothstepよりさらになめらかに始めて止まる |
+| [camera_mode_blend_orbit](../camera_mode_blend_orbit/README.md) | 見ている中心の周りを回り込む |
+
+```verse
+# GetEnterTransitionの戻り値
+camera_transition{Blend := camera_mode_blend_smoothstep{}, Duration := 0.8}
+```
+
+場面を区切りたいなら`pop`、同じ場所を別の角度から見せるなら`smoothstep`が使いやすい組み合わせです。
+
+## 動きと注意点
+- `camera_transition{}`のままなら、`linear`で0.2秒です（v44.00）。
+- `Duration`は負の値でもそのまま入ります（v44.00）。`@editable`の秒数を渡すなら、0以上に制限しておきます。
 
 ## 宣言
 ```verse
@@ -20,14 +45,10 @@ camera_transition<native><public> := class<concrete>:
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Blend` `@editable` | `Blend<native><public>:camera_mode_blend = external {}` | 切り替え元のカメラと切り替え先のカメラを、カメラ遷移でどうブレンドするかを制御する。 |
-| `Duration` `@editable` | `Duration<native><public>:float = external {}` | カメラ遷移にかける時間（秒）。 |
+| `Blend` `@editable` | `camera_mode_blend` | 二つのカメラのブレンドのしかた。 |
+| `Duration` `@editable` | `float` | 切り替えにかける秒数。 |
 
-## 挙動のまとめ
-- 既定値: linear / 0.2 秒（v44.00、`camera_transition{}` の既定 と、GetEnterTransition の既定の戻り値）。
-
-## 実機での挙動
-- v44.00: `camera_transition{} の既定値と Blend・Duration を指定したとき` → `default=(blend=linear,duration=0.200000) set=(blend=smoothstep,duration=0.500000)`
-- v44.00: `camera_transition の Duration に -1 / 0 を入れて読む` → `negative=linear/-1.000000 zeroPop=pop/0.000000 orbitDriving=smootherstep`
+## 関連
+- [camera_component](../camera_component/README.md)

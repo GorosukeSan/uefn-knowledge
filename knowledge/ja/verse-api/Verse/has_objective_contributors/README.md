@@ -1,7 +1,52 @@
 # has_objective_contributors
-
-> 要約: 貢献したエージェントを追跡する目標型に実装するインターフェース。`Contributors` を持つ。
+> 要約: 目標の側に「だれが進めているか」を記録させるためのinterfaceです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+自分の目標にこれを実装して`basic_quest`に入れると、クエストに参加した人が自動で加わります。加わるのは、[quest_participant_info](../quest_participant_info/README.md)の`Contribute`が`true`のプレイヤーです。
+
+目標の中から「参加者が全員ゾーンにいるか」のように調べたいときに使います。
+
+## 使い方
+参加者全員が報告したら終わる目標です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+roll_call_objective := class(objective, has_objective_contributors):
+    var Reported:[agent]logic = map{}
+
+    Report(Player:agent)<transacts>:void =
+        if (set Reported[Player] = true) {}
+        CheckDone()
+
+    # クエストを抜けた人に呼ぶ。報告の記録も消す
+    Leave(Player:agent)<transacts>:void =
+        RemoveContributor(Player)
+        var Rest:[agent]logic = map{}
+        for (Other -> HasReported : Reported, Other <> Player):
+            if (set Rest[Other] = HasReported) {}
+        set Reported = Rest
+        CheckDone()
+
+    CheckDone()<transacts>:void =
+        Waiting := for (Contributor : Contributors, not Reported[Contributor]):
+            Contributor
+
+        if:
+            State <> objective_state.Complete
+            Contributors.Length > 0
+            Waiting.Length = 0
+        then:
+            Complete(succeed_objective_reason{})
+```
+
+だれかがクエストを抜けたら、`Leave`を呼びます。digestの説明では`basic_quest`の`OnAbandon`も貢献者から外しますが、もう登録の無い人に`RemoveContributor`を呼んでも何も起きないので（v44.00）、自分でも呼んでおきます。
+
+## 動きと注意点
+`Contributors`は、`AddContributor`を呼んだ回数だけ項目が増えます。同じ人を2回加えると2件になり、`RemoveContributor`で減るのは1件ずつです（v44.00）。人数を数えるときは、重なりに気を付けます。
 
 ## 宣言
 ```verse
@@ -19,16 +64,17 @@ has_objective_contributors<native><public> := interface:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Contributors` | `var<protected> Contributors<native><public>:[]agent = external {}` | 貢献した agent の一覧。`AddContributor` の呼び出し 1 回につき 1 件記録される。`AddContributor` / `RemoveContributor` で書き換える。 |
+| `Contributors` | `[]agent` | 進めている人の一覧。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AddContributor](AddContributor.md) | `Agent` を貢献者として記録する。 |
-| [RemoveContributor](RemoveContributor.md) | `Agent` がもう貢献していないものとして記録する。 |
+| `AddContributor` | 進める人として加える。 |
+| `RemoveContributor` | 進める人から外す。 |
 
-## 仕様（宣言）
-- 実機の記録: 同じプレイヤーで `AddContributor` を 2 回呼ぶと `Contributors.Length` は 1 → 2（重複は別の記録として残る）。
-- 実機の記録: 空の状態で `RemoveContributor` すると何も起きず（長さ 0）、2 回 Add して 1 回 Remove すると 1 件残る。
+## 関連
+- [objective](../objective/README.md)
+- [quest_participant_info](../quest_participant_info/README.md)
+- [basic_quest](../../UnrealEngine/basic_quest/README.md)

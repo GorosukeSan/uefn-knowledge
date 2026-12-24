@@ -1,7 +1,29 @@
 # Verse.Pow
 
-> 要約: A の B 乗（float だけ。int 版は v43.12 時点では無い）。失敗しない。負の底に整数でない指数は NaN（`Pow(-8.0, 1.0/3.0) = NaN`）、`Pow(0.0, 0.0) = 1`、`Pow(1.0, NaN) = 1`、`Pow(NaN, 0.0) = 1`、`Pow(0.0, -1.0) = Inf`。
+> 要約: べき乗を計算します。`Pow(2.0, 10.0)`は`1024.0`です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+レベルが上がるごとに必要な経験値を1.2倍にする、といった増え方を作れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# レベル 1 は 100、そのあとは 1.2 倍ずつ増える
+GetRequiredExperience(Level:int)<transacts>:int =
+    if (Required := Round[100.0 * Pow(1.2, (Level - 1) * 1.0)]):
+        Required
+    else:
+        100
+```
+
+`int`用は無いので、回数は`Level * 1.0`のように`float`に直して渡します（v44.10）。
+
+## 動きと注意点
+- 失敗はしません。負の数に小数のべき乗を使うと`NaN`になります。3乗根のつもりで書いた`Pow(-8.0, 1.0 / 3.0)`も`NaN`です（v44.00）。負の数の3乗根は`Sgn(X) * Pow(Abs(X), 1.0 / 3.0)`で出します。
+- `Pow(0.0, 0.0)`は`1.0`です（v44.00）。
+- レベルのように増え続ける値では、結果もすぐに大きくなります。上限を決めておくと安全です。
 
 ## 宣言
 ```verse
@@ -11,30 +33,5 @@
 Pow<native><public>(A:float, B:float)<reads><predicts>:float
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.00: `Pow(2,10), Pow(-8,1/3), Pow(0,0)` → `1024.000000 NaN 1.000000`
-
-## 仕様
-```cpp
-double Pow(double X, double Exponent)
-{
-    // Verse defines Pow(1, NaN) = 1; not every libm does.
-    if (X == 1.0) { return 1.0; }
-    return FMath::Pow(uLang::CMath::Extensionalize(X), Exponent);
-}
-```
-- 底が 1 なら指数によらず 1（NaN・Inf でも）。それ以外は C の `pow`。
-- 底は `Extensionalize` で -0.0 → +0.0 にそろえられるので、`Pow(-0.0, -1.0)` は C の `pow` の -Inf ではなく **Inf**。
-- あふれると Inf、小さすぎると 0（エラーにならない）。
-
-## 注意点
-- 負の数の 3 乗根は `Pow` では出ない。`Sgn(X) * Pow(Abs(X), 1.0 / 3.0)` とする。
-- int の累乗は無いので、int の指数は `Pow(A, B * 1.0)`（int × float は float）か、ループで掛ける。
-
-## 例
-```verse
-PowInt(A:float, B:int)<reads>:float = Pow(A, B * 1.0)
-```
+## 関連
+- [float](../float/README.md)

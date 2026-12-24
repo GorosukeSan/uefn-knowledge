@@ -54,15 +54,15 @@ hotbar_size_component<public> := class<final_super>(component):
     Apply(Player:player)<suspends>:void =
         var Tries:int = 0
         loop:
-            # Stop if the player left or this component ended while waiting
-            if (Joined?, Player.IsActive[]) {}
-            else:
-                break
             Resized := ResizeHotbar(Player)
             set Tries += 1
             if (Resized? or Tries >= MaxTries):
                 break
             Sleep(RetrySeconds)
+            # Stop if the player left or this component ended while waiting
+            if (Joined?, Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]) {}
+            else:
+                break
 
     # True when a hotbar was found and resized
     ResizeHotbar(Player:player):logic =
@@ -117,4 +117,4 @@ Items you cannot select normally must be equipped from Verse, and you need your 
 
 ## Related
 - [PlayerStandardInfo](PlayerStandardInfo.md)
-- [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/SetMaxSlots.md)
+- [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/README.md)

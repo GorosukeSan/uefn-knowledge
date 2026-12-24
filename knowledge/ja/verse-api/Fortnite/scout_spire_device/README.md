@@ -1,7 +1,60 @@
 # scout_spire_device
 
-> 要約: プレイヤーに様々な攻撃をしてくるボス的な環境エンカウンターのデバイス。起動距離、体力、シールド、レーザー攻撃のダメージなどを設定でき、起動・停止・破壊のイベントを持つ。
+> 要約: 近づいた人をレーザーで撃つ、小型のスパイアです。無敵のシールドをVerseから切り替えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+通路をふさぐ見張りや、ボスの前の関門に使います。複数のアビリティを持つボスなら[overlord_spire_device](../overlord_spire_device/README.md)です。出現や破壊の状態の読み方は、2つに共通の[has_spire_functionality](../has_spire_functionality/README.md)で説明しています。
+
+## 使い方
+次の例は、発電機のボタンをすべて押すまでシールドが消えないスパイアです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+shielded_spire_device := class(creative_device):
+
+    @editable
+    Spire:scout_spire_device = scout_spire_device{}
+
+    @editable
+    Generators:[]button_device = array{}
+
+    var PressedCount:int = 0
+
+    AllPressedEvent:event() = event(){}
+
+    OnBegin<override>()<suspends>:void =
+        Spire.Enable()
+        Spire.Spawn()
+        set Spire.IsShieldActive = true
+        Subscriptions := for (Generator : Generators):
+            Generator.SetMaxTriggerCount(1)
+            Generator.InteractedWithEvent.Subscribe(OnGeneratorPressed)
+        AllPressedEvent.Await()
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Spire.IsShieldActive = false
+
+    OnGeneratorPressed(Agent:agent):void =
+        set PressedCount += 1
+        if (PressedCount = Generators.Length):
+            AllPressedEvent.Signal()
+```
+
+シールドが付いている間は、いくら撃ってもダメージが入りません。シールドを消した後は、普通に壊せます。押す順番は自由で、同じボタンを2回押しても数えないように、各ボタンは1回だけ使えるようにしています。
+
+### レーザーの強さを決める
+避けやすさは`LaserChargeTime`（撃つまでのチャージ）で、次に撃つまでの間は`LaserCooldownTime`で決まります。1回に狙える人数は`LasersPerCharge`です。1にすると、1人が狙われている間にほかの人が動けます。
+
+チャージの始まりの`BeginChargeLaserEvent`で警告音を鳴らすと、チャージの長さがそのまま避けるための時間になります。撃ったときの`EndChargeAndFireLaserEvent`は、何人を撃っても1回だけ届きます。
+
+## 動きと注意点
+- `Despawn`は、エフェクトを出さずにすぐ消します。壊したことにしたい場合は`Destroy`を使います。
+- 出現していないときに`IsEnabled[]`を呼ぶと、次に出現したときに有効かどうかが返ります。今戦える状態かを知りたい場合は、`IsSpawned[]`も一緒に調べます。
+- 体力のデフォルトは500でした（v44.00）。
 
 ## 宣言
 ```verse
@@ -134,42 +187,42 @@ scout_spire_device<public> := class<concrete><final>(creative_device_base, has_s
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivationDistance` | `var ActivationDistance<override>:float = external {}` | 近づいてきたプレイヤーがSpireを起動する距離を決める。* 値は`500.0`〜`10000.0` cmの範囲に制限される。 |
-| `ActivateEvent` | `ActivateEvent<override>:listenable(?agent) = external {}` | プレイヤーが`Activation Distance`に入ってSpireが起動したときに発生する。 |
-| `DeactivateEvent` | `DeactivateEvent<override>:listenable(tuple()) = external {}` | プレイヤーが`Activation Distance`から出るなどしてSpireが停止したときに発生する。 |
-| `DestroyEvent` | `DestroyEvent<override>:listenable(?agent) = external {}` | ダメージやイベントでSpireが破壊されたときに発生する。* 破壊した`agent`がいれば含まれる。 |
-| `MaxHealth` | `var MaxHealth<override>:float = external {}` | このSpireの最大体力。 |
-| `Health` | `var Health<override>:float = external {}` | Spireの現在の体力。0〜`MaxHealth`の範囲に制限される。* Spireが破壊されている場合、この値を設定しても何も起きない。 |
-| `ShowMapIcon` | `var ShowMapIcon<override>:logic = external {}` | Spire が出現している間、マップに Spire 専用のアイコンを表示するかどうかを決める。 |
-| `IsShieldActive` | `var IsShieldActive<public>:logic = external {}` | この Spire の無敵シールドが作動中かどうか。作動中は Spire はダメージを受けない。Spire が破壊されている場合、この値を設定しても何も起こらない。 |
-| `LaserAttackDamageToPlayers` | `var LaserAttackDamageToPlayers<public>:float = external {}` | レーザー攻撃がプレイヤーに与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAttackDamageToVehicles` | `var LaserAttackDamageToVehicles<public>:float = external {}` | レーザー攻撃が乗り物に与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAttackDamageToBuildings` | `var LaserAttackDamageToBuildings<public>:float = external {}` | レーザー攻撃が建築物に与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAttackDamageToWildlife` | `var LaserAttackDamageToWildlife<public>:float = external {}` | レーザー攻撃が野生動物に与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAttackDamageToCreatures` | `var LaserAttackDamageToCreatures<public>:float = external {}` | レーザー攻撃がクリーチャーに与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAttackDamageToGuards` | `var LaserAttackDamageToGuards<public>:float = external {}` | レーザー攻撃がガードに与える合計ダメージを決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserChargeTime` | `var LaserChargeTime<public>:float = external {}` | Spire がレーザー攻撃をチャージするのにかかる時間を決める。値は `0.5` から `60.0` の範囲に収められる。 |
-| `LaserCooldownTime` | `var LaserCooldownTime<public>:float = external {}` | レーザー攻撃を使った後、次に使えるまで Spire が待つ時間を決める。値は `0.5` から `60.0` の範囲に収められる。 |
-| `LaserHorizontalImpulseForce` | `var LaserHorizontalImpulseForce<public>:float = external {}` | レーザー攻撃の対象に加える衝撃の、距離に応じた乗算の水平方向の力を決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserVerticalImpulseForce` | `var LaserVerticalImpulseForce<public>:float = external {}` | レーザー攻撃の対象に加える衝撃の、距離に応じた乗算の垂直方向の力を決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LaserAdditionalVerticalImpulseForce` | `var LaserAdditionalVerticalImpulseForce<public>:float = external {}` | レーザー攻撃の対象に加える衝撃の、加算の垂直方向の力を決める。値は `0.0` から `10000.0` の範囲に収められる。 |
-| `LasersPerCharge` | `var LasersPerCharge<public>:int = external {}` | Spire がチャージ攻撃 1 回でレーザーを撃てる対象の数を決める。値は `1` から `50` の範囲に収められる。 |
-| `LaserEffectRadius` | `var LaserEffectRadius<public>:float = external {}` | レーザーが当たった位置を中心とした爆風の半径を決める。値は `100.0` から `1000.0` の範囲に収められる。 |
-| `BeginChargeLaserEvent` | `BeginChargeLaserEvent<public>:listenable(tuple()) = external {}` | Spire がレーザー攻撃を始めたときに発生する。 |
-| `EndChargeAndFireLaserEvent` | `EndChargeAndFireLaserEvent<public>:listenable(tuple()) = external {}` | Spire がレーザー攻撃を発射したときに発生する。複数の対象を撃っても発生するのは 1 回。 |
+| `ActivationDistance` | `float` | この距離まで近づくと起動する（500〜10000cm）。 |
+| `ActivateEvent` | `listenable(?agent)` | 人が近づいて起動したときに届く。 |
+| `DeactivateEvent` | `listenable(tuple())` | 人が離れるなどして止まったときに届く。 |
+| `DestroyEvent` | `listenable(?agent)` | 壊れたときに届く。壊した人がいれば渡す。 |
+| `MaxHealth` | `float` | 体力の最大値。 |
+| `Health` | `float` | 今の体力。壊れた後に入れても何も起きない。 |
+| `ShowMapIcon` | `logic` | 出現している間、マップにアイコンを出すか。 |
+| `IsShieldActive` | `logic` | 無敵のシールドが付いているか。壊れた後に入れても何も起きない。 |
+| `LaserAttackDamageToPlayers` | `float` | レーザーがプレイヤーに与えるダメージ。 |
+| `LaserAttackDamageToVehicles` | `float` | レーザーが乗り物に与えるダメージ。 |
+| `LaserAttackDamageToBuildings` | `float` | レーザーが建築物に与えるダメージ。 |
+| `LaserAttackDamageToWildlife` | `float` | レーザーが野生動物に与えるダメージ。 |
+| `LaserAttackDamageToCreatures` | `float` | レーザーがクリーチャーに与えるダメージ。 |
+| `LaserAttackDamageToGuards` | `float` | レーザーがガードに与えるダメージ。 |
+| `LaserChargeTime` | `float` | 撃つまでのチャージの秒数（0.5〜60）。 |
+| `LaserCooldownTime` | `float` | 撃った後、次に使えるまでの秒数（0.5〜60）。 |
+| `LaserHorizontalImpulseForce` | `float` | 当たった相手を横へ飛ばす力。距離に応じて変わる（0〜10000）。 |
+| `LaserVerticalImpulseForce` | `float` | 当たった相手を上へ飛ばす力。距離に応じて変わる（0〜10000）。 |
+| `LaserAdditionalVerticalImpulseForce` | `float` | 上へ飛ばす力に加算する分（0〜10000）。 |
+| `LasersPerCharge` | `int` | 1回のチャージで撃てる相手の数（1〜50）。 |
+| `LaserEffectRadius` | `float` | 当たった所から広がる爆風の半径（100〜1000）。 |
+| `BeginChargeLaserEvent` | `listenable(tuple())` | レーザーのチャージを始めたときに届く。 |
+| `EndChargeAndFireLaserEvent` | `listenable(tuple())` | レーザーを撃ったときに届く。何人撃っても1回。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | デバイスを有効にして、`Activation Distance` 内にプレイヤーが入るとスパイアが起動するようにする。破壊済みか、すでに有効の場合は何もしない。 |
-| `Disable` | デバイスを無効にしてスパイアを非アクティブにし、挙動と攻撃を止め、`Activation Distance` 内にプレイヤーが入っても起動しないようにする。破壊済みか、すでに無効の場合は何もしない。 |
-| [IsEnabled](IsEnabled.md) | スパイアが有効なら成功し、無効なら失敗する。無効の間は敵やプレイヤーに反応せず、ダメージも受けない。失敗することがある（`<decides>`）。 |
-| `IsActivated` | スパイアが現在アクティブかを返す。アクティブなら成功し、非アクティブなら失敗する。失敗することがある（`<decides>`）。 |
-| `Spawn` | スパイアをスポーンして、表示とコリジョンを有効にする。すでにスポーン済みか破壊済みの場合は何もしない。 |
-| `IsSpawned` | スパイアがスポーン済みなら成功し、破壊済みかまだスポーンしていなければ失敗する。失敗することがある（`<decides>`）。 |
-| `Destroy` | スパイアの体力を 0 にして破壊する。スポーンされていないか、すでに破壊されている場合は何もしない。 |
-| `IsDestroyed` | スパイアの体力が 0 になっていれば成功し、そうでなければ失敗する。失敗することがある（`<decides>`）。 |
-| `Reset` | スパイアを初期状態へ戻す。 |
-| `Despawn` | エフェクトを再生せずに、スパイアを即座に非表示にする。すでに破壊またはデスポーンされている場合は何もしない。 |
+| `Enable` | 有効にする。人が近づくと起動する。 |
+| `Disable` | 無効にする。攻撃も反応も止まる。 |
+| `IsEnabled` | 有効なら成功する。出現していない間は、次に出現したときの状態を答える。 |
+| `IsActivated` | 起動して戦っていれば成功する。 |
+| `Spawn` | 出現させる。すでに出現しているか、壊れた後なら何もしない。 |
+| `IsSpawned` | 出現していれば成功する。 |
+| `Destroy` | 体力を0にして壊す。出現していなければ何もしない。 |
+| `IsDestroyed` | 壊れていれば成功する。 |
+| `Reset` | 最初の状態に戻す。 |
+| `Despawn` | エフェクトなしで、すぐに消す。 |

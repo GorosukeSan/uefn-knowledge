@@ -1,7 +1,10 @@
 # Grenade_BR_CH4MS1_Common
 
-> 要約: 武器・アイテム `Grenade_BR_CH4MS1_Common` を表す `entity` プレハブ。旧版のため `Grenade_OG_CH1S1_Common` が代わりに用意されている。
+> 要約: 非推奨です。代わりに`Grenade_OG_CH1S1_Common`を使います。手榴弾（Common）の、以前の名前のクラスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
+
+## 使いどころ
+`Grenade_BR_CH4MS1_Common{}`と書いてある所を、`Grenade_OG_CH1S1_Common{}`に置き換えます。変わるのは、名前の`BR_CH4MS1`が`OG_CH1S1`になる所だけです。渡し方は[Items](../Items/README.md)にまとめています。
 
 ## 宣言
 ```verse
@@ -11,6 +14,3 @@ Grenade_BR_CH4MS1_Common<public> := class<concrete>(entity):
 ```
 
 - `@deprecated {Message := "Please use Grenade_OG_CH1S1_Common instead."}`: 非推奨
-
-## 注意点
-- 非推奨: `Grenade_OG_CH1S1_Common` を使う。

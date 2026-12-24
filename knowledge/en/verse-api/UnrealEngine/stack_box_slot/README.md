@@ -27,13 +27,19 @@ ranking_board_device := class(creative_device):
     ShowButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        loop:
-            Agent := ShowButton.InteractedWithEvent.Await()
-            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
-                Board := MakeBoard()
-                PlayerUI.AddWidget(Board)
-                Sleep(5.0)
-                PlayerUI.RemoveWidget(Board)
+        ShowButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    # Shown separately per player, so nobody waits while another player is looking
+    OnPressed(Agent:agent):void =
+        if (PlayerUI := GetPlayerUI[player[Agent]]):
+            spawn{ShowBoard(PlayerUI)}
+
+    ShowBoard(PlayerUI:player_ui)<suspends>:void =
+        Board := MakeBoard()
+        PlayerUI.AddWidget(Board)
+        defer:
+            PlayerUI.RemoveWidget(Board)
+        Sleep(5.0)
 
     MakeBoard():canvas =
         Rows := array:

@@ -34,28 +34,32 @@ rearm_device := class(creative_device):
 
     RearmLoop(Player:player)<suspends>:void =
         if (Character := Player.GetFortCharacter[]):
-            loop:
-                Character.EliminatedEvent().Await()
-                WaitForRespawn(Player, Character)
-                if (Player.IsActive[]):
+            race:
+                AwaitLeave(Player)
+                loop:
+                    Character.EliminatedEvent().Await()
+                    WaitForRespawn(Character)
                     WeaponGranter.GrantItem(Player)
-                else:
-                    break
 
-    # 復帰するか、島から抜けたら戻る
-    WaitForRespawn(Player:player, Character:fort_character)<suspends>:void =
+    AwaitLeave(Player:player)<suspends>:void =
+        loop:
+            GetPlayspace().PlayerRemovedEvent().Await()
+            if (not GetPlayspace().GetPlayers().Find[Player]):
+                break
+
+    # 復帰したら戻る
+    WaitForRespawn(Character:fort_character)<suspends>:void =
         # 倒された直後の体を見ないように、少し待ってから調べ始める
         Sleep(0.5)
         loop:
-            if (Player.IsActive[], not Character.IsActive[]):
-                Sleep(0.1)
-            else:
+            if (Character.IsActive[]):
                 break
+            Sleep(0.1)
 ```
 
 `fort_character`は復帰しても同じ物なので、「前と違うか」を比べても復帰には気づけません。`IsActive[]`が一度失敗して、また成功するのを待ちます。
 
-`Player.IsActive[]`は、その人がまだ島にいるかを見る別の関数です。これを一緒に見ないと、待っている間に抜けた人のループが終わりません。
+くり返しは、`AwaitLeave`と`race`で並べています。抜けた人は`GetPlayers()`の一覧からいなくなるので、そこで待つのをやめます。これが無いと、抜けた人の分のループが、倒されるのを待ったまま残ります。`Player.IsActive[]`は名前が同じ別の関数で、セーブデータに触る前の確認に使います（[player](../../Verse/player/README.md)）。
 
 ## 関連
 - [EliminatedEvent](EliminatedEvent.md)

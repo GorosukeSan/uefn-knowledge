@@ -1,7 +1,66 @@
 # map_controller_device
-
-> 要約: マップとミニマップの挙動を制御するデバイス。`agent` ごとの有効化は自動でも行える。
+> 要約: その場所に入った人の地図を、狭い範囲の拡大図などに切り替えるデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+ダンジョンに入ったら、その階だけの地図にするといった使い方です。範囲や見た目はデバイスのオプションで決めておき、Verseからは「誰に、いつ」だけを操作します。地図の絵を差し替えたり、人ごとに違う物を見せたりするなら[map_layer](../map_layer/README.md)を使います。
+
+## 使い方
+ボタンを押すたびに、その人の地図を拡大図と元の地図で切り替えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+map_switch_device := class(creative_device):
+    @editable
+    SwitchButton:button_device = button_device{}
+
+    @editable
+    CloseUpMap:map_controller_device = map_controller_device{}
+
+    # 拡大図を見ている人
+    var Viewers:[]agent = array{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            SwitchButton.InteractedWithEvent.Subscribe(OnPressed)
+            GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnPressed(Agent:agent):void =
+        if (Viewers.Find[Agent]):
+            set Viewers = Viewers.RemoveAllElements(Agent)
+            CloseUpMap.Deactivate(Agent)
+        else:
+            set Viewers += array{Agent}
+            CloseUpMap.Activate(Agent)
+
+    # 抜けた人の記録を消す
+    OnPlayerRemoved(Player:player):void =
+        set Viewers = Viewers.RemoveAllElements(Player)
+```
+
+ボタンだけで切り替えるので、詳細パネルの*Activate Automatically*（自動で起動）と*Activate on Trigger*（範囲に入ると起動）は、どちらもオフにします。オンだと、ボタンを押す前から拡大図になる人がいて、`Viewers`の記録とずれます。
+
+`Activate`と`Deactivate`は、`Agent`を渡すとその人だけ、渡さないと全員が対象です。
+
+## 動きと注意点
+### いくつも重なったとき
+同じ人に複数のデバイスが効いていると、オプションの*Map Priority*が一番高い物が見えます。`Deactivate`すると次に高い物へ、無ければ元の地図へ戻ります。Verseの`map_layer`と一緒に使う場合、デバイスは優先度0の地図と同じ扱いでした（v44.00）。
+
+### DisableとDeactivateの違い
+`Deactivate`は、その人の表示をやめるだけです。`Disable`はデバイスそのものを止めるので、全員の表示が消えます。*Activate on Trigger*を使っていても、範囲に入ったときに起動しなくなります。
+
+### 範囲の大きさ
+`SetCaptureBoxSize`の単位は**メートル**で、25〜2500に収められます。cmのつもりで5000を渡すと、2500mになります（v44.00）。写す範囲と、入ったら起動する範囲の両方が変わります。
 
 ## 宣言
 ```verse
@@ -43,17 +102,14 @@ map_controller_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Activate](Activate.md) | マップコントローラーを`Agent`のマップコントローラースタックに追加する。複数が有効な場合は*Map Priority*が最も高いものが使われる。`Agent`を省略するオーバーロードもある。 |
-| [Deactivate](Deactivate.md) | マップコントローラーを`Agent`のスタックから外す。次に優先度の高いものが使われ、なければ既定の動作に戻る。`Agent`を省略するオーバーロードもある。 |
-| [Enable](Enable.md) | デバイスを有効にする。イベント、または*Activate on Trigger*のトリガーで起動できるようになる。 |
-| [Disable](Disable.md) | デバイスを無効にする。体験内のすべての`agent`に対して非アクティブになり、トリガー機能とイベントへの反応も止まる。 |
-| [SetCaptureBoxSize](SetCaptureBoxSize.md) | *Capture Box Size*（メートル）を設定する。マップのキャプチャ画像と起動トリガーの両方に使う領域の縦横の長さ。 |
-| [GetCaptureBoxSize](GetCaptureBoxSize.md) | *Capture Box Size*（メートル）を返す。 |
+| `Activate` | この地図を使わせる。 |
+| `Deactivate` | この地図をやめて、次の優先度の物へ戻す。 |
+| `Enable` | デバイスを使えるようにする。 |
+| `Disable` | デバイスを止める。全員の表示も消える。 |
+| `SetCaptureBoxSize` | 範囲の一辺をメートルで決める。 |
+| `GetCaptureBoxSize` | 範囲の一辺をメートルで返す。 |
 
-## 実機での挙動
-<!-- CHK:BEGIN -->
-- v44.00: `優先 1 の層（P が見る）と map_controller_device.Activate(P) の順番ごとの IsActiveFor、優先 -1 の層` → `before=1 afterControllerActivate=1 prio-1=1 prio100=1 afterDeactivate=1`
-- v44.00: `優先 1 の層と map_controller_device.Activate(P)。0.5 秒ずつ待って IsActiveFor: 層だけ → 装置を Activate → 層を -1 → 0 → 100 → 装置を Deactivate → 層を入れ直さずに優先 0` → `layer1 en=1 act=1 | +controller en=1 act=1 | prio-1 en=1 act=0 | prio0 en=1 act=1 | prio100 en=1 act=1 | prio-1,deactivated en=1 act=1`
-- v44.00: map_layer との優先順位: Activate した装置は優先度 0 の層と同じ扱い。優先度 1 の層には負け、-1 の層には勝つ。
+## 関連
+- [マップのVerse API](../../../uefn/03_UI_Presentation/MapVerseApi.md)

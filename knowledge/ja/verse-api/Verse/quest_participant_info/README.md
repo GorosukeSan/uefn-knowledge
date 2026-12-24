@@ -1,7 +1,31 @@
 # quest_participant_info
-
-> 要約: 参加者がクエストとどう関わるかを表すクラス（`member_info_interface` を継承）。`Contribute`・`Observe`・`Receive` を持つ。
+> 要約: 参加のしかたを表す3つのスイッチです。進める人か、見る人か、報酬を受け取る人かを、参加ごとに決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+普通に参加させるなら`quest_participant_info{}`のままで大丈夫です。3つとも最初から`true`です。
+
+観戦者として加えたい、途中参加の人には報酬を渡さない、といったときに変えます。
+
+## 使い方
+報酬を受け取らない参加者として加えます。3つの値は作るときに直接書けないので、作ってから`Set`の関数で変えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+
+JoinWithoutReward(Quest:quest, Participant:quest_participant)<transacts>:void =
+    Info := quest_participant_info{}
+    Info.SetReceive(false)
+    Joined := Quest.Join(Participant, Info)
+    if (Joined.GetError[]):
+        Print("Could not join")
+```
+
+## 動きと注意点
+参加したあとでも、`quest_membership`の`Info`に対して同じ関数を呼べば変えられます（v44.00）。
+
+`Contribute`を`false`にしても、`SetProgress`のような関数を呼ぶこと自体は止まりません。その人の行動で進めるかどうかは、呼ぶ前に`Info.Contribute?`で確かめます。
 
 ## 宣言
 ```verse
@@ -30,19 +54,20 @@ quest_participant_info<native><public> := class<castable>(member_info_interface)
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Contribute` | `var<private> Contribute<native><public>:logic = external {}` | この participant が quest の進捗を進められるかどうか。デフォルトは `true`。`SetContribute` で書き換える。 |
-| `Observe` | `var<private> Observe<native><public>:logic = external {}` | この participant が quest の状態を観察できるかどうか。デフォルトは `true`。`SetObserve` で書き換える。 |
-| `Receive` | `var<private> Receive<native><public>:logic = external {}` | この participant が報酬を受け取れるかどうか。デフォルトは `true`。`SetReceive` で書き換える。 |
+| `Contribute` | `logic` | クエストを進める人か。最初は`true`。 |
+| `Observe` | `logic` | クエストの様子を見る人か。最初は`true`。 |
+| `Receive` | `logic` | 報酬を受け取る人か。最初は`true`。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetContribute](SetContribute.md) | `Contribute` を設定する。この情報を持つクエストへの貢献者として、この参加者を登録または解除する。 |
-| [SetObserve](SetObserve.md) | `Observe` を設定する。この情報を持つクエストの観察者として、この参加者を登録または解除する。 |
-| [SetReceive](SetReceive.md) | `Receive` を設定する。この情報を持つクエストの報酬受取人として、この参加者を登録または解除する。 |
+| `SetContribute` | `Contribute`を変える。 |
+| `SetObserve` | `Observe`を変える。 |
+| `SetReceive` | `Receive`を変える。 |
 
-## 仕様（宣言）
-- 実機の記録: `quest_participant_info{}` の既定は `c=1o=1r=1`（Contribute・Observe・Receive が全部 true）。
-- 実機の記録: Join 済みの membership の `Info` に `SetContribute(false)` すると、membership の `Info` も、collection から引いた membership の `Info` も `c=0` になる（`member`・`inColl`）。
+## 関連
+- [quest](../quest/README.md)
+- [quest_membership](../quest_membership/README.md)
+- [quest_participant](../quest_participant/README.md)

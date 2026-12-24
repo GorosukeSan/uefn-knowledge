@@ -57,7 +57,7 @@ lift_component<public> := class<final_super>(component):
             Mover.Play()
 ```
 
-エンティティを2 m持ち上げて、往復させる例です。ここで注意したいのは、キーフレームの`Transform`が**差分**だという点です。`Scale`の既定は0で、0が「変化なし」になります。
+エンティティを2 m持ち上げて、往復させる例です。ここで注意したいのは、キーフレームの`Transform`が**差分**だという点です。`Scale`のデフォルトは0で、0が「変化なし」になります。
 
 `SetKeyframes`のほかに、`Play` / `Pause` / `Stop`、`FinishedEvent`などがあります。再生はoneshot / loop / pingpong、イージングはlinear / ease / ease_in / ease_out / ease_in_outから選べます。
 

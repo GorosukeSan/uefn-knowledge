@@ -18,7 +18,7 @@ streak_result<public> := struct:
     Count<public>:int
     Points<public>:int
 
-# 1 人分の連続数と購読
+# 1 人分の連続数とサブスクライブ
 player_streak := class:
     Owner:elimination_streak_component
     Player:player
@@ -26,7 +26,7 @@ player_streak := class:
     var Character:?fort_character = false
     var Subscription:?cancelable = false
 
-    # 前と同じ fort_character なら、購読はそのまま続ける
+    # 前と同じ fort_character なら、サブスクライブはそのまま続ける
     Watch(NewCharacter:fort_character):void =
         if (not Character? = NewCharacter):
             Stop()
@@ -82,7 +82,7 @@ elimination_streak_component<public> := class<final_super>(component):
         set Streaks = map{}
         (super:)OnEndSimulation()
 
-    # 今いる人の行だけを残し、体が取れた人から購読する
+    # 今いる人の行だけを残し、体が取れた人からサブスクライブする
     Refresh<private>(Players:[]player):void =
         var Next:[player]player_streak = map{}
         for (Player : Players):
@@ -116,41 +116,41 @@ elimination_streak_component<public> := class<final_super>(component):
 
 ## 全体の流れ
 1. 一定の間隔で今いる人を調べ、1人に1つ`player_streak`を用意します。
-2. キャラクターが取れた人から、`EliminatedEvent`を購読します。
+2. キャラクターが取れた人から、`EliminatedEvent`をサブスクライブします。
 3. 誰かが倒されたら、その人の連続を0に戻します。
 4. 倒した人がいれば、その人の連続を1つ伸ばし、点を計算して`StreakEvent`で知らせます。
 
 「倒した」という通知を、倒した側で待っているのではありません。`EliminatedEvent`は倒された側のキャラクターに届き、中身に「誰が倒したか」が入っています。1回の通知で、片方を0に戻し、もう片方を伸ばします。
 
 ## 解説
-### 復帰しても購読は続く
+### 復帰してもサブスクライブは続く
 ```verse
         if (not Character? = NewCharacter):
             Stop()
             set Character = option{NewCharacter}
 ```
-復帰すると、キャラクターのentityは別の物になります。一方、`fort_character`は同じ物のままで、`EliminatedEvent`の購読も続きます（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のたびに購読し直すと、1回倒されただけで通知が2回届きます。
+復帰すると、キャラクターのentityは別の物になります。一方、`fort_character`は同じ物のままで、`EliminatedEvent`のサブスクライブも続きます（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のたびにサブスクライブし直すと、1回倒されただけで通知が2回届きます。
 
-そこで、前と同じ`fort_character`なら何もしません。違う物が返ってきたときは、`Stop`で古い購読を解除してから新しい方を購読します。どちらの場合も、購読はいつも1人に1つです。
+そこで、前と同じ`fort_character`なら何もしません。違う物が返ってきたときは、`Stop`で古いサブスクライブを解除してから新しい方をサブスクライブします。どちらの場合も、サブスクライブはいつも1人に1つです。
 
-まだ購読していないときは`Character?`が失敗するので、`not`の中が外れて、初めての購読に進みます。
+まだサブスクライブしていないときは`Character?`が失敗するので、`not`の中が外れて、初めてのサブスクライブに進みます。
 
 ### 参加した直後の空振りを、次の確認で拾う
 ```verse
             if (Character := Player.GetFortCharacter[]):
                 Streak.Watch(Character)
 ```
-参加した瞬間は、キャラクターがまだ取れないことがあります。参加の通知で1回だけ購読する作りだと、そこで失敗した人はずっと数えられません。定期的に調べ直していれば、取れるようになった次の確認で購読できます。
+参加した瞬間は、キャラクターがまだ取れないことがあります。参加の通知で1回だけサブスクライブする作りだと、そこで失敗した人はずっと数えられません。定期的に調べ直していれば、取れるようになった次の確認でサブスクライブできます。
 
 この`if`は`for`の条件にまとめません。キャラクターが取れない人も、`Next`には残す必要があるからです。条件に入れると本体が丸ごと飛ばされ、たまたま取れなかった人の連続が消えてしまいます。
 
-### 抜けた人は、購読を解除してから外す
+### 抜けた人は、サブスクライブを解除してから外す
 ```verse
         for (Player -> Streak : Streaks, not Next[Player]):
             Streak.Stop()
         set Streaks = Next
 ```
-`Next`は今いる人だけで作った新しいmapです。前のmapにいて`Next`にいない人が、抜けた人になります。mapから外すだけでは購読が残るので、先に`Stop`を呼びます。
+`Next`は今いる人だけで作った新しいmapです。前のmapにいて`Next`にいない人が、抜けた人になります。mapから外すだけではサブスクライブが残るので、先に`Stop`を呼びます。
 
 ### 誰の通知かは、受け取る側に持たせる
 ```verse
@@ -158,7 +158,7 @@ elimination_streak_component<public> := class<final_super>(component):
         set Count = 0
         Owner.CreditEliminator(Player, Result)
 ```
-1人に1つの`player_streak`のメソッドを購読しているので、「誰が倒されたか」は自分の`Player`で分かります。連続数・購読・見ているキャラクターを同じclassに入れておけば、3つのmapを別々にそろえる手間もありません。
+1人に1つの`player_streak`のメソッドをサブスクライブしているので、「誰が倒されたか」は自分の`Player`で分かります。連続数・サブスクライブ・見ているキャラクターを同じclassに入れておけば、3つのmapを別々にそろえる手間もありません。
 
 ### 点が入る条件は、1つのifに並べる
 ```verse
@@ -176,12 +176,12 @@ elimination_streak_component<public> := class<final_super>(component):
 ```verse
         BasePoints + Min(Count - 1, MaxBonusSteps) * BonusPerStep
 ```
-既定の値だと、100、150、200と増えて、6人目からは350のままです。上限が無いと、強い人が1人いるだけで追いつけない差になります。
+デフォルトの値だと、100、150、200と増えて、6人目からは350のままです。上限が無いと、強い人が1人いるだけで追いつけない差になります。
 
 ## 置き方
 1. シーンにentityを1つ置き、`elimination_streak_component`を付けます。場所はどこでも大丈夫です。
 2. `BasePoints`、`BonusPerStep`、`MaxBonusSteps`を入れます。
-3. 点をためる処理は入っていません。`StreakEvent`を購読して、`Points`を得点の仕組みに足してください。
+3. 点をためる処理は入っていません。`StreakEvent`をサブスクライブして、`Points`を得点の仕組みに足してください。
 
 ## 「こうしたい」のとき
 ### 連続数を本人の画面に出したい
@@ -261,11 +261,11 @@ streak_notice_component<public> := class<final_super>(component):
 ## 気をつけること
 - クラスの変更や手動のリスポーンが、撃破として届くことがあります。遊んでいる途中でクラスを変える島では、連続がそこで切れます（[EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の8）。
 - 2人が相打ちになると、先に倒れた人は0に戻った後で1つ伸びるので、1が残ります。
-- キャラクターが取れるようになってから購読が始まるまでに、`CheckSeconds`ぶんの間があくことがあります。その間に倒された分は数えません。
-- 数えるのは、プレイヤーを倒したときだけです。NPCを倒した数も入れたい場合は、[WaveSpawner](WaveSpawner.md)のようにスポナーの`EliminatedEvent`を購読します。
+- キャラクターが取れるようになってからサブスクライブが始まるまでに、`CheckSeconds`ぶんの間があくことがあります。その間に倒された分は数えません。
+- 数えるのは、プレイヤーを倒したときだけです。NPCを倒した数も入れたい場合は、[WaveSpawner](WaveSpawner.md)のようにスポナーの`EliminatedEvent`をサブスクライブします。
 - 続けて倒した数ではなく、決めた点に先に届いた人を勝ちにするなら[RoundScore](RoundScore.md)を使ってください。
 
 ## 関連
 - [撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)
 - [EliminatedEvent](../../verse-api/Fortnite/fort_character/EliminatedEvent.md)
-- [購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)

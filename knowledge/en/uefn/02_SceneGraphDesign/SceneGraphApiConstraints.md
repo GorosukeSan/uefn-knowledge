@@ -20,24 +20,31 @@ If you design without knowing the constraints of standard components, you find o
 - `SetPresentableToPlayers` also has no effect specifier, so it cannot be called inside `<transacts>` / a failure context (the declaration is `(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`).
 
 ### 3. Substitute FindSweepHits (sweeping a point) for raycasts
-```verse
-# Own helper (not an official API): returns the agent if the entity or one of its ancestors is an agent. Used to identify characters and their held items
-(E:entity).FindRootAgent<public>()<decides><transacts>:agent =
-    if (A := agent[E]) then A else E.GetParent[].FindRootAgent[]
+Which settings work and how to filter targets are covered in [Raycast](Raycast.md). This section has a ground search example and finer points about the checks.
 
-FindGroundBelow(Start:transform, Length:float)<transacts>:?vector3 =
-    var Best:?sweep_hit = false
-    for:
-        Hit : Entity.FindSweepHits(vector3{Up := -Length}, Start, collision_point{})
+```verse
+# Own helper (not an official API): succeeds if E or one of its ancestors is a character or a player. Used to identify characters and their held items
+(E:entity).IsCharacterPart<public>()<decides><transacts>:void =
+    if:
+        not agent[E]
+        not E.GetComponent[possessable_component].Agent?
+    then:
+        Parent := E.GetParent[]
+        Parent.IsCharacterPart[]
+
+FindGroundBelow(Start:transform, SearchLength:float)<decides><transacts>:vector3 =
+    Grounds := for:
+        Hit : Entity.FindSweepHits(vector3{Up := -SearchLength}, Start, collision_point{})
         Hit.TargetVolume.Collidable?
-        not Hit.TargetComponent.Entity.FindRootAgent[]
+        not Hit.TargetComponent.Entity.IsCharacterPart[]
     do:
-        if (Cur := Best?, Cur.SourceHitDistance <= Hit.SourceHitDistance) {} else { set Best = option{Hit} }
-    if (H := Best?) then option{Start.Translation + vector3{Up := -H.SourceHitDistance}} else false
+        Hit.ContactPosition
+    # Sorted nearest first, so the first one is the nearest ground
+    Grounds[0]
 ```
-- `entity` has no `GetAgent` (the `GetAgent` in the v43 digest is a method of `fort_character` and similar). To get an agent from an entity, use the cast `agent[Entity]`, or go through the components with `fort_character[C].GetAgent[]` ([VolumeZoneDesign](VolumeZoneDesign.md), item 3). To walk up to ancestors, write your own helper like the one above.
-- The digest does not describe the order of hits, so the code above does not rely on it and picks the smallest `SourceHitDistance`.
-- Compute the position as "start point + SourceHitDistance", not from ContactPosition.
+- `entity` has no `GetAgent` (the `GetAgent` in the v43 digest is a method of `fort_character` and similar). The cast `agent[Entity]` does not recognize a character's entity. To get the agent, use `Entity.GetComponent[possessable_component].Agent?`. Walking up from a held item leads to the player's entity, not the character's. `agent[Entity]` does recognize that one, so the helper above checks both.
+- Hits are sorted nearest first, so the first one that passes the conditions is the nearest ground.
+- Read the position from `ContactPosition`. For a point, it is the same as moving `SourceHitDistance` from the start.
 - **Getting the mesh that was hit (v43)**: `overlap_hit` / `sweep_hit` gained `SourceMeshHandle` / `TargetMeshHandle` (`mesh_part_handle`). `TargetMeshHandle.GetComponent[]` returns the `mesh_component` that was hit (the same as `TargetComponent`), `TargetMeshHandle.GetEntity[]` returns the other entity, and `SourceMeshHandle.GetComponent[]` returns your own mesh. They work for both Overlap and Sweep (v43.00). The handle type itself is `<epic_internal>` (you cannot create one), and `GetComponent[]` / `GetEntity[]` fail for a counterpart you cannot access, so read them in a failure context.
 ```verse
 for:
@@ -176,6 +183,7 @@ For a one-way footing ("pass through from below and stand on top"), keep the mes
 - Designing on the assumption of deriving from a standard component that cannot be inherited.
 
 ## Related
+- [Raycast](Raycast.md)
 - [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
 - [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
 - [VolumeZoneDesign](VolumeZoneDesign.md)

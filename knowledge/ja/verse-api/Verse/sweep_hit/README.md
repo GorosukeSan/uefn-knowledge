@@ -1,7 +1,72 @@
 # sweep_hit
 
-> 要約: スイープの結果 1 件（当たった距離・接点・法線・相手の component と体積）。
+> 要約: [FindSweepHits](../entity/FindSweepHits.md)が返す、「動かしたら何に、どこで当たるか」の1件分です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+当たった相手だけでなく、場所と面の向きが入っているのが[overlap_hit](../overlap_hit/README.md)との違いです。着弾の跡を置く、壁で跳ね返す、床の上に物を下ろす、といった処理に使います。
+
+| 知りたいこと | 読む物 |
+| --- | --- |
+| 相手の`entity` | `TargetMeshHandle.GetEntity[]` |
+| 触れた点 | `ContactPosition` |
+| 当たった面の向き | `ContactNormal` |
+| 当たるまでに進める距離 | `SourceHitDistance` |
+
+## 使い方
+壁や床に当たるたびに跳ね返りながら、まっすぐ飛び続ける球の例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+bouncing_ball_component<public> := class<final_super>(component):
+
+    @editable
+    RadiusCentimeters:float = 25.0
+
+    @editable
+    StartVelocity:vector3 = vector3{Forward := 600.0, Left := 200.0}
+
+    OnSimulate<override>()<suspends>:void =
+        var Velocity:vector3 = StartVelocity
+        var LastTime:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            Move := Velocity * (Now - LastTime)
+            set LastTime = Now
+            if (Hit := FindWall[Move]):
+                set Velocity = ReflectVector(Velocity, Hit.ContactNormal)
+            else:
+                Current := Entity.GetGlobalTransform()
+                NewTransform := transform:
+                    Translation := Current.Translation + Move
+                    Rotation := Current.Rotation
+                    Scale := Current.Scale
+                Entity.SetGlobalTransform(NewTransform)
+
+    # 近い順に並ぶので、残った先頭がいちばん手前
+    FindWall(Move:vector3)<transacts><decides>:sweep_hit =
+        Start := transform{Translation := Entity.GetGlobalTransform().Translation}
+        Ball := collision_sphere{Radius := RadiusCentimeters}
+        Walls := for:
+            Hit : Entity.FindSweepHits(Move, Start, Ball)
+            Hit.TargetMeshHandle.GetEntity[] <> Entity
+            # 離れていく面は無視する。跳ね返った直後に同じ壁へ張り付かない
+            DotProduct(Move, Hit.ContactNormal) < 0.0
+        do:
+            Hit
+        Walls[0]
+```
+
+## 動きと注意点
+- `SourceHitDistance`は、形の表面ではなく形そのものが進む距離です。v44.00で、300cm先の1辺100cmの箱へ半径10cmの球を動かすと、300から箱の半分と球の半径を引いた240cmでした。球の中心をその距離だけ進めれば、ちょうど触れる位置になります。始めから重なっている相手では0になります（v43.10）。
+- `SourceComponent`は、`entity`のメッシュで調べたときに、どの`component`が当たったかを示します。形を渡して調べたときは空です。
+- 箱の角や辺に当たると、`ContactNormal`は面にまっすぐとは限りません。どの面に当たったかで決めたいときは、`ContactFaceNormal`を使います。
+- キャラクターは、見た目の形ではなく縦長のカプセルとして当たります。v44.00では、半径約32cm、中心から上下に約75cmでした。頭の先や広げた腕には当たりません。
 
 ## 宣言
 ```verse
@@ -47,61 +112,22 @@ sweep_hit<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | source の component と volume（クエリの入力）。複合的な入力（entity の階層など）の場合は、その階層内の component/volume になる。SourceGlobalTransform は、sweep の開始時点の SourceVolume の transform。球のような単一の volume を入力した場合、volume と transform は sweep の入力そのもので、component は false。 |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | source の volume（クエリの入力）。 |
-| `SourceStartGlobalTransform` | `SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | sweep の開始時点の source の volume の transform。 |
-| `SourceHitTranslation` | `SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | SourceVolume が TargetVolume に接触するときの、ワールド空間の移動量（SourceStartGlobalTransform からの相対値）。 |
-| `TargetComponent` | `TargetComponent<native><public>:component` | SourceVolume が当たった component。 |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | SourceVolume が当たった volume。 |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
-| `SourceHitDistance` | `SourceHitDistance<native><public>:float = external {}` | sweep に沿って、SourceVolume が TargetVolume に接触するまでの距離。 |
-| `ContactPosition` | `ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | SourceVolume と TargetVolume の接触点。 |
-| `ContactNormal` | `ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | HitPosition における TargetVolume の法線。 |
-| `ContactFaceNormal` | `ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | TargetVolume が多面体（mesh、凸包など）で、接触点が辺や頂点にある場合は、その辺や頂点を共有する面の法線のうち、最も向かい合うもの。それ以外の場合は HitNormal と同じ。 |
-
-## 宣言
-```verse
-# /Verse.org/SceneGraph
-# The results of a sweep query. See entity.FindSweepHits(). We will get one sweep_hit for each intersection of any volume in SourceVolumes with any other volume.
-sweep_hit<native><public> := struct<epic_internal>:
-    SourceComponent<native><public>:?component
-    SourceVolume<native><public>:collision_volume
-    SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform
-    SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    TargetComponent<native><public>:component
-    TargetVolume<native><public>:collision_element
-    @available {MinUploadedAtFNVersion := 4300}
-    SourceMeshHandle<public>:mesh_part_handle
-    @available {MinUploadedAtFNVersion := 4300}
-    TargetMeshHandle<public>:mesh_part_handle
-    SourceHitDistance<native><public>:float = external {}
-    ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-```
-
-## フィールド
-| フィールド | 内容 | 実機（v43.10） |
-|---|---|---|
-| `SourceComponent` | 動かした側の component（単体の体積なら false） | ③ の点 Sweep で false |
-| `SourceStartGlobalTransform` | 動かし始めの transform | 実機では見ていない |
-| `SourceHitTranslation` | 当たったときの、開始位置からの移動量（ワールド） | 実機では見ていない |
-| `TargetComponent` / `TargetVolume` | 当たった相手 | — |
-| `SourceMeshHandle` / `TargetMeshHandle` | 両端の [mesh_part_handle](../mesh_part_handle/README.md) | Overlap と同じ対応 |
-| `SourceHitDistance` | 当たるまでの距離（cm） | 100cm の cube 同士、中心間 300 → 200。最初から重なっていれば 0 |
-| `ContactPosition` | 接触点 | 中心 Up=600 の cube に上から点 → Up=650（上面） |
-| `ContactNormal` | 相手側の法線 | 実機では見ていない |
-| `ContactFaceNormal` | 辺・頂点に当たったときの、最も向かい合う面の法線 | 実機では見ていない |
-
-## 注意点
-- 距離の近い順に並ぶ。entity の形（①②）では最後の 1 件がブロック（digest）。
+| `TargetMeshHandle` | `mesh_part_handle` | 当たった相手のメッシュ。`GetEntity[]`で相手を取り出す。 |
+| `TargetComponent` | `component` | 当たった相手の`component`。 |
+| `TargetVolume` | `collision_element` | 当たった相手の形。 |
+| `ContactPosition` | `vector3` | 触れた点（ワールド）。 |
+| `ContactNormal` | `vector3` | 触れた点での面の向き。 |
+| `ContactFaceNormal` | `vector3` | 角や辺に当たったときに、いちばん正面にある面の向き。 |
+| `SourceHitDistance` | `float` | 当たるまでに進んだ距離（cm）。 |
+| `SourceHitTranslation` | `vector3` | 当たるまでに進んだ移動量。 |
+| `SourceStartGlobalTransform` | `transform` | 動かし始めの位置。 |
+| `SourceVolume` | `collision_volume` | 動かした形。 |
+| `SourceComponent` | `?component` | 動かした側の`component`。形を渡したときは`false`。 |
+| `SourceMeshHandle` | `mesh_part_handle` | 動かした側のメッシュ。 |
 
 ## 関連
-- [entity.FindSweepHits](../entity/FindSweepHits.md) / [overlap_hit](../overlap_hit/README.md)
-
-## 実機での挙動
-- v44.00: `cube の手前 300 から +Forward へ 600、半径 10 の球をスイープ` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
-- v44.00: プレイヤーへ点の Sweep をすると、根から高さ -60〜+70 で当たり、ContactPosition の前後の距離は 17〜32 cm（半径 32 cm・高さ ±75 cm のカプセルの形に合う）。+85 cm より上と、左右 40 cm ずらした線は当たらない。
+- [レイキャストを飛ばす](../../../uefn/02_SceneGraphDesign/Raycast.md)
+- [当たった相手を取り出す](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [スイープの使い方（learn.gorosuke.net）](https://learn.gorosuke.net/useful-api/entity/sweep-hits/)

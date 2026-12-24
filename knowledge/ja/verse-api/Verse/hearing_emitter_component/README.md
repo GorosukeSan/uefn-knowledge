@@ -7,10 +7,10 @@
 [hearing_detector_component](../hearing_detector_component/README.md)に気付いてほしいentityに付けます。出し方は2つあるので、音の種類で選びます。
 
 - **鳴り続ける音**: `PassiveEmissionEnabled`をtrueにしておきます。エンジン音のように、近くにいる間ずっと聞こえる物に使います
-- **1回だけの音**: [Emit](Emit.md)を呼びます。足音や爆発のように、その瞬間だけ気付かせる物に使います
+- **1回だけの音**: `Emit`を呼びます。足音や爆発のように、その瞬間だけ気付かせる物に使います
 
 ## 使い方
-`PassiveEmissionEnabled`は初期値がfalseで、エディタからは変えられません。鳴り続ける音を使うときは、付けたあとにVerseでtrueにします。
+`PassiveEmissionEnabled`は初期値がfalseで、エディタからは変えられません。digestの説明では、trueの間だけ、鳴り続ける音として聞く側に見つかります。使うときは、付けたあとにVerseでtrueにします。
 
 鳴り続ける音の大きさは`PassiveEmissionLoudness`、種類は`PassiveEmissionSoundTags`で決めます。タグを付けておくと、聞く側のフィルターで「爆発だけに反応する」のような絞り込みができます。`PassiveEmissionLoudness`には初期値が無いので、Verseで作るときは必ず渡します。
 
@@ -19,7 +19,7 @@
 ## 動きと注意点
 v44.00で、検出箱の中から`Loudness`を80にして`Emit`すると、`Instant`のイベントが1件届きました。`Instant`は始まりだけで、`Inactive`は来ません。受け取る側は、終わりを待たない作りにします。
 
-手に持った道具の音を持ち主の音として扱いたい場合は、[GetRepresentedEntity](GetRepresentedEntity.md)を上書きします。
+手に持った道具の音を持ち主の音として扱いたい場合は、[GetRepresentedEntity](GetRepresentedEntity.md)をオーバーライドします。
 
 このcomponentはexperimentalなので、使った島は公開できません。
 
@@ -72,11 +72,11 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
-| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | 音を、どのentityのものとして扱うかを返す。上書きできる。 |
-| [GetPassiveHearingData](GetPassiveHearingData.md) | 鳴り続ける音の、いまの`hearing_data`を返す。 |
-| [Emit](Emit.md) | 重なっているdetectorへ、1回だけの音を届ける。 |
+| `OnBeginSimulation` | 始まりに呼ばれる。 |
+| `OnEndSimulation` | 終わりに呼ばれる。 |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | 音を、どのentityのものとして扱うかを返す。オーバーライドできる。 |
+| `GetPassiveHearingData` | 鳴り続ける音の、いまの`hearing_data`を返す。 |
+| `Emit` | 重なっているdetectorへ、1回だけの音を届ける。 |
 
 ## 関連
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

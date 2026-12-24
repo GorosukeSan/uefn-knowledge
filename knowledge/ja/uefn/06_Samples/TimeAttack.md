@@ -155,7 +155,7 @@ floatをそのまま差し込むと桁が長くなるので、100倍して丸め
 ## 「こうしたい」のとき
 ### 途中でやり直せるようにしたい
 ```verse
-# class に足し、OnBegin の購読に ResetTrigger を加える（やり直し）
+# class に足し、OnBegin のサブスクライブに ResetTrigger を加える（やり直し）
     @editable
     ResetTrigger:trigger_device = trigger_device{}
 
@@ -163,7 +163,7 @@ floatをそのまま差し込むと桁が長くなるので、100倍して丸め
         if (Player := player[MaybeAgent?]):
             Forget(Player)
 ```
-購読には`ResetTrigger.TriggeredEvent.Subscribe(OnReset)`を足します。落下地点にトリガーを置くと、計測がリセットされます。
+サブスクライブには`ResetTrigger.TriggeredEvent.Subscribe(OnReset)`を足します。落下地点にトリガーを置くと、計測がリセットされます。
 
 ### 今いる中の最速を知らせたい
 ```verse

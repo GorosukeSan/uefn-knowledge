@@ -34,7 +34,7 @@ if (First := Items[0], Second := Items[1]):   # カンマなら両方使える
 ```verse
 using { /Verse.org/Simulation }
 
-# 既定の enum は closed。後から値を足さない種類に使う
+# デフォルトの enum は closed。後から値を足さない種類に使う
 game_phase<public> := enum:
     Waiting
     Playing
@@ -66,7 +66,7 @@ phase_presenter<public> := class:
         case (Phase):
             game_phase.Playing => 2
 
-    # 呼んだ側: 失敗する関数には or で既定値を付ける
+    # 呼んだ側: 失敗する関数には or でデフォルト値を付ける
     Show<public>(Phase:game_phase, Kind:drop_kind):void =
         Bonus := PlayingBonus[Phase] or 1
         Print("{PhaseLabel(Phase)}: {DropValue(Kind) * Bonus}")
@@ -74,7 +74,7 @@ phase_presenter<public> := class:
 
 caseが使えるのはint・logic・char・string・enum（とrefinement型）だけで、floatやオブジェクト、タプルには使えません。
 
-closed enum（既定）は、全部の値を書けば`_`は要りません。逆に全部書いた後に`_`を足すと、到達不能の警告が出ます。一部だけ扱う場合は`_`を書くか、`<decides>`の中で使います（該当が無ければ失敗します）。どちらも無いと3512です。重複したcaseや、`_`より後ろのcaseは3616になります。
+closed enum（デフォルト）は、全部の値を書けば`_`は要りません。逆に全部書いた後に`_`を足すと、到達不能の警告が出ます。一部だけ扱う場合は`_`を書くか、`<decides>`の中で使います（該当が無ければ失敗します）。どちらも無いと3512です。重複したcaseや、`_`より後ろのcaseは3616になります。
 
 `enum<open>`は、全部の値を書いても`_`か`<decides>`が必須です。意図してたどり着かないcaseを残すときは、そのcaseに`@ignore_unreachable`を付けてください。
 
@@ -92,7 +92,7 @@ round_rewarder<public> := class:
 
     # 条件を満たす要素だけ処理する場合: continue の代わりに条件節でフィルターする
     RewardTopPlayers<public>(Players:[]player):void =
-        for (P : Players, P.IsActive[], Score := Scores[P], Score > 100):
+        for (P : Players, Score := Scores[P], Score > 100):
             Reward(P)   # 失敗した要素は本体を実行せず結果にも入らない。副作用は本体に置く
 
     # 条件を満たす要素の配列が欲しい場合: for は配列を返す式

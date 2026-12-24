@@ -1,7 +1,60 @@
 # trigger_base_device
 
-> 要約: 各種トリガーデバイスの基底クラス。派生に `trigger_device` や `perception_trigger_device` などがある。
+> 要約: トリガーの仲間に共通する、回数の上限・待ち時間・遅れをまとめた親の型です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+この型を直接作ることはできません（`<epic_internal>`）。`@editable`には、受け継いだ型を書きます。
+
+- [trigger_device](../trigger_device/README.md): 踏む、またはコードの`Trigger`で作動する
+- [perception_trigger_device](../perception_trigger_device/README.md): 見た・見られたことで作動する
+- [attribute_evaluator_device](../attribute_evaluator_device/README.md): 人の状態が条件に合うかを調べる
+
+作動したことを受け取るイベントは、それぞれの型のページにあります。
+
+## 使い方
+何度踏まれても2秒に1回だけ、全部で5回まで作動する罠です。使い切ったら、ボタンで補充します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+limited_trap_device := class(creative_device):
+
+    @editable
+    TrapTrigger:trigger_device = trigger_device{}
+
+    @editable
+    RefillButton:button_device = button_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        TrapTrigger.SetMaxTriggerCount(5)
+        TrapTrigger.SetResetDelay(2.0)
+        set Subscriptions = array{RefillButton.InteractedWithEvent.Subscribe(OnRefill)}
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnRefill(Agent:agent):void =
+        # 作動した回数を数え直す
+        TrapTrigger.Reset()
+```
+
+回数の上限は0〜20で、`0`は無制限です。20回より多く数えたいなら、イベントを受けて自分の変数で数えます。
+
+`GetTriggerCountRemaining`の`0`には、「使い切った」と「上限なし」の2つの意味があります。残り回数を画面に出すなら、先に`GetMaxTriggerCount`が`0`でないかを見ます。
+
+### 待ち時間と遅れ
+`SetResetDelay`は、作動してから次に作動できるまでの秒数です。`SetTransmitDelay`は、作動してからほかのデバイスに伝わるまでの秒数です。後者はVerseのイベントも遅らせます。0.5秒にすると、0.2秒後にはまだ届かず、0.8秒後には届いていました（v44.00）。
+
+## 動きと注意点
+- 無効の間は、コードから`Trigger`を呼んでも作動しません（v44.00）。
+- `Reset`のdigestには「残りの回数が`0`に戻る」とあります。v44.00で上限を2にして使い切ってから呼ぶと、残りは2に戻り、また作動しました。
 
 ## 宣言
 ```verse
@@ -43,19 +96,15 @@ trigger_base_device<public> := class<abstract><epic_internal>(creative_device_ba
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。無効の間は `Trigger` しても発動しない。 |
-| [Reset](Reset.md) | 作動した回数を数え直す。残りの回数は、`SetMaxTriggerCount`で決めた上限に戻る（v44.00）。 |
-| [SetMaxTriggerCount](SetMaxTriggerCount.md) | 発動できる回数の上限を設定する。`0` は無制限で、指定した値は [0,20] の範囲に収められる。 |
-| [GetMaxTriggerCount](GetMaxTriggerCount.md) | このデバイスがトリガーできる最大回数を返す。`0` は回数に上限がないことを表す。 |
-| [GetTriggerCountRemaining](GetTriggerCountRemaining.md) | `GetMaxTriggerCount` に達するまでに、あと何回トリガーできるかを返す。`GetMaxTriggerCount` が無制限なら `0` を返す。 |
-| [SetResetDelay](SetResetDelay.md) | 発動してから、もう一度発動できるようになるまでの秒数を設定する（回数の上限に達していない場合）。 |
-| [GetResetDelay](GetResetDelay.md) | 発動してから、もう一度発動できるようになるまでの秒数を返す（回数の上限に達していない場合）。 |
-| [SetTransmitDelay](SetTransmitDelay.md) | 発動してから、外部のデバイスに発動を伝えるまでの秒数を設定する。 |
-| [GetTransmitDelay](GetTransmitDelay.md) | 発動してから、外部のデバイスに発動を伝えるまでの秒数を返す。 |
-
-## 注意点
-- `Reset`のdigestのコメントには「`GetTriggerCountRemaining`が`0`に戻る」とあります。v44.00で上限を2にして使い切ってから呼ぶと、残りは`0`ではなく2になり、また鳴らせました。
-- `<epic_internal>` のためユーザーコードから直接継承・利用できない。
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。無効の間は作動しない。 |
+| `Reset` | 作動した回数を数え直す。 |
+| `SetMaxTriggerCount` | 作動できる回数の上限を決める（0〜20）。`0`は無制限。 |
+| `GetMaxTriggerCount` | 作動できる回数の上限を返す。`0`は無制限。 |
+| `GetTriggerCountRemaining` | あと何回作動できるかを返す。無制限のときは`0`。 |
+| `SetResetDelay` | 次に作動できるまでの秒数を決める。 |
+| `GetResetDelay` | 次に作動できるまでの秒数を返す。 |
+| `SetTransmitDelay` | 作動してから伝わるまでの秒数を決める。 |
+| `GetTransmitDelay` | 作動してから伝わるまでの秒数を返す。 |

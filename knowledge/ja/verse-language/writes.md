@@ -16,7 +16,7 @@ box := class:
         set Value = 1
 ```
 
-`<writes>`は、状態の書き込みを表す効果指定子です。ただ、`set`にはreads・writes・allocatesの3つが必要なので、`<writes>`だけでは`set`できません。
+`<writes>`は、状態の書き込みを表すエフェクト指定子です。ただ、`set`にはreads・writes・allocatesの3つが必要なので、`<writes>`だけでは`set`できません。
 
 Putのように3つ並べれば書けますが、普通の書き込みなら`<transacts>`を使うのがオススメです。`<writes>`だけを付けると、`set`の行でV3512になります。
 

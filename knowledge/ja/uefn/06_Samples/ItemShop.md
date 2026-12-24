@@ -74,7 +74,7 @@ coin_shop_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. `OnBegin`で、稼ぐ・買う・抜けるの3つのイベントを購読して待ち続けます。
+1. `OnBegin`で、稼ぐ・買う・抜けるの3つのイベントをサブスクライブして待ち続けます。
 2. `EarnTrigger`が反応したら、反応させた人の残高を足します。
 3. `BuyButton`が押されたら、`TrySpend`で「足りるか調べて減らす」を一度に行います。
 4. 払えたらアイテムを渡し、払えなければ不足のメッセージを出します。
@@ -91,7 +91,7 @@ coin_shop_device := class(creative_device):
 ```
 `Current >= Cost`が成り立たなければ、そこで関数ごと失敗して、下の`set`には進みません。「払える」と「払った」が同じ成否になるので、呼ぶ側が確認を忘れる書き方ができなくなります。
 
-`<decides>`で失敗にし、`<transacts>`で巻き戻せる関数にしています。この2つがそろうと、呼ぶ側の条件にほかの条件を並べたとき、後ろが失敗すれば支払いも取り消されます（[decides](../../verse-language/decides.md)）。
+`<decides>`で失敗にし、`<transacts>`でロールバックできる関数にしています。この2つがそろうと、呼ぶ側の条件にほかの条件を並べたとき、後ろが失敗すれば支払いも取り消されます（[decides](../../verse-language/decides.md)）。
 
 ### 渡す処理は条件ではなく本体に置く
 ```verse
@@ -101,14 +101,14 @@ coin_shop_device := class(creative_device):
         else:
             ShortageMessage.Show(Agent)
 ```
-`GrantItem`は巻き戻せない呼び出しなので、条件の中には書けません（V3512）。そのため、渡せたかどうかで支払いを戻すことはできません。`else`に来るのは`TrySpend`が失敗したときだけ、という形を保っておくと、不足のメッセージがそのまま正しい内容になります。条件を増やす場合は、理由ごとに`if`を分けます。
+`GrantItem`はロールバックできない呼び出しなので、条件の中には書けません（V3512）。そのため、渡せたかどうかで支払いを戻すことはできません。`else`に来るのは`TrySpend`が失敗したときだけ、という形を保っておくと、不足のメッセージがそのまま正しい内容になります。条件を増やす場合は、理由ごとに`if`を分けます。
 
 ### 残高が無い人は0として扱う
 ```verse
     GetCoins(Agent:agent)<transacts>:int =
         Coins[Agent] or 0
 ```
-一度も稼いでいない人はmapに行がなく、`Coins[Agent]`は失敗します。既定値をここで決めておくので、稼ぐ側も払う側も「初めての人」の分岐が要りません。`<transacts>`を付けているのは、`<decides>`の`TrySpend`から呼ぶためです。指定子の無い関数は、そこから呼べません。
+一度も稼いでいない人はmapに行がなく、`Coins[Agent]`は失敗します。デフォルト値をここで決めておくので、稼ぐ側も払う側も「初めての人」の分岐が要りません。`<transacts>`を付けているのは、`<decides>`の`TrySpend`から呼ぶためです。指定子の無い関数は、そこから呼べません。
 
 ### 人の確認と書き込みは分けて書く
 ```verse
@@ -125,7 +125,7 @@ coin_shop_device := class(creative_device):
             LeaveSubscription.Cancel()
         Sleep(Inf)
 ```
-`defer`はブロックを抜けるときに実行されます（[defer](../../verse-language/defer.md)）。`Sleep(Inf)`が無いと、購読した直後に`OnBegin`が終わり、3つとも解除されて何も反応しない店になります。購読の行と解除の行が近くに並ぶので、足し忘れにも気付きやすい形です。`cancelable`をclassの変数に持って、`OnEnd`で解除する形もあります。
+`defer`はブロックを抜けるときに実行されます（[defer](../../verse-language/defer.md)）。`Sleep(Inf)`が無いと、サブスクライブした直後に`OnBegin`が終わり、3つとも解除されて何も反応しない店になります。サブスクライブの行と解除の行が近くに並ぶので、足し忘れにも気付きやすい形です。`cancelable`をclassの変数に持って、`OnEnd`で解除する形もあります。
 
 ### 財布は人ごと、抜けたら行を消す
 残高の鍵は`agent`なので、復帰で体が替わっても残ります。抜けた人の行は`Forget`が「残す人だけで作り直す」形で消します（[失敗式のイディオム](../01_VerseLanguage/FailableIdioms.md)）。
@@ -180,7 +180,7 @@ for (Subscription : ItemSubscriptions):
     Subscription.Cancel()
 ```
 
-イベントが渡すのは押した人だけで、どの商品のボタンかは入っていません。そこで、商品を持たせた`shop_listener`を商品ごとに作り、そのメソッドを購読します。解除は、ほかの購読と同じ`defer`に足します。商品ごとに`spawn`して`Await`で待つ形でも書けますが、`spawn`したタスクは`OnBegin`が終わっても止まらないので、止める仕組みが別に要ります（[spawn](../../verse-language/spawn.md)）。
+イベントが渡すのは押した人だけで、どの商品のボタンかは入っていません。そこで、商品を持たせた`shop_listener`を商品ごとに作り、そのメソッドをサブスクライブします。解除は、ほかのサブスクライブと同じ`defer`に足します。商品ごとに`spawn`して`Await`で待つ形でも書けますが、`spawn`したタスクは`OnBegin`が終わっても止まらないので、止める仕組みが別に要ります（[spawn](../../verse-language/spawn.md)）。
 
 ### 1人1回しか買えないようにしたい
 買った人を`var Bought:[agent]logic`に覚えて、「まだ買っていない・払える・記録できた」を1つの条件に並べます。

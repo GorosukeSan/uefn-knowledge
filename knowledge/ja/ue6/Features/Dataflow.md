@@ -9,7 +9,7 @@ PCGがレベルに物を置く道具なのに対して、Dataflowは**アセッ�
 
 | 対象 | プラグインの状態 |
 |---|---|
-| Dataflowエディタ本体 | 既定で有効 |
+| Dataflowエディタ本体 | デフォルトで有効 |
 | Geometry Collection（破壊） | Beta |
 | Cloth Asset | 別プラグイン |
 | Flesh、GeometryDataflow、StrokeField、Mutable連携 | Experimental |
@@ -51,7 +51,7 @@ unreal.DataflowBlueprintLibrary.regenerate_asset_from_dataflow(gc, False)
 unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Rock", only_if_is_dirty=False)
 ```
 
-テンプレートからGeometry Collectionを作り、再生成してから保存する流れです。中身は、静的メッシュ（既定はCube）→ コレクション化 → UniformFracture → 終端、という構成になっています。
+テンプレートからGeometry Collectionを作り、再生成してから保存する流れです。中身は、静的メッシュ（デフォルトはCube）→ コレクション化 → UniformFracture → 終端、という構成になっています。
 
 まず壊れ方を見たいだけなら、このテンプレートが手軽でオススメです。
 
@@ -118,7 +118,7 @@ unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=Fals
 
 ノードには、同じ表示名で旧版と`_v2`があるものがあります。`get_node_type_info`の非推奨の印を見て選んでください。`FBoundingBoxDataflowNode`と`FCollectionTransformSelectionAllDataflowNode`は、5.8で非推奨です。
 
-ピン名を間違えた場合は、エラー文にそのノードのピン一覧が出ます。任意型の未接続の出力は既定の型になるので、先に`set_pin_type`で決めておくと安心です。
+ピン名を間違えた場合は、エラー文にそのノードのピン一覧が出ます。任意型の未接続の出力はデフォルトの型になるので、先に`set_pin_type`で決めておくと安心です。
 
 もしノードが一覧に出ない場合は、対象のプラグインが有効か確かめます。
 

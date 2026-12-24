@@ -36,6 +36,7 @@ key_mission_device := class(creative_device):
     OnBegin<override>()<suspends>:void =
         KeyTrigger.TriggeredEvent.Subscribe(OnKeyFound)
         GetPlayspace().PlayerAddedEvent().Subscribe(ShowLabel)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(ForgetLabel)
         for (Player : GetPlayspace().GetPlayers()):
             ShowLabel(Player)
 
@@ -54,9 +55,16 @@ key_mission_device := class(creative_device):
             Refresh(Label)
             PlayerUI.AddWidget(PlaceOnScreen(Label))
 
+    ForgetLabel(Leaver:player):void =
+        if (not GetPlayspace().GetPlayers().Find[Leaver]):
+            var Rest:[player]text_block = map{}
+            for (Player -> Label : Labels, Player <> Leaver):
+                if (set Rest[Player] = Label) {}
+            set Labels = Rest
+
     OnKeyFound(MaybeAgent:?agent):void =
         set FoundKeys += 1
-        for (Player -> Label : Labels, Player.IsActive[]):
+        for (Player : GetPlayspace().GetPlayers(), Label := Labels[Player]):
             Refresh(Label)
 
     Refresh(Label:text_block):void =
@@ -81,7 +89,7 @@ key_mission_device := class(creative_device):
 
 Text is a `message`, not a `string`. Declare it with `<localizes>` and pass the changing parts as arguments.
 
-Each player gets their own widget, kept in `Labels`. A single shared widget could not show different text to different people. `ShowLabel` also serves late arrivals, so it calls `Refresh` to put in the current count before adding the widget.
+Each player gets their own widget, kept in `Labels`. A single shared widget could not show different text to different people. `ShowLabel` also serves late arrivals, so it calls `Refresh` to put in the current count before adding the widget. `ForgetLabel` drops the entry of anyone who leaves. If it stayed, the text would not appear when the same person came back.
 
 ## Behavior and notes
 ### Always set the color

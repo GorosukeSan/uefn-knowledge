@@ -76,9 +76,9 @@ placed_camera_component<public> := class<final_super>(component):
 
     var Handles:[player]cancelable = map{}
 
-    # 呼ぶ側: 切り替えのイベントのハンドラなど。false なら何も起きていない
+    # 呼ぶ側: 切り替えのイベントのハンドラなど。false なら新しく見せられていない
     # （カメラが entity に付いていない / シーンに無い / ディレクターが自分を含む のどれか、
-    #   またはプレイヤーのディレクターが取れなかった）
+    #   またはプレイヤーのディレクターが取れなかった）。前に見せていた分は、先に外れている
     Show<public>(Player:player):logic =
         Hide(Player)
         if:
@@ -104,7 +104,7 @@ placed_camera_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 ```
 
-こちらは、レベルに置いた`camera_component`付きのentityに切り替えて見せる形です。先ほどのPushCameraは`if`が失敗すると何も起きず、呼んだ側からは分かりません。Showは成否を`logic`で返すので、`false`ならカメラは切り替わっていないと判断できます。呼ぶのは、切り替えのイベントのハンドラなどです。
+こちらは、レベルに置いた`camera_component`付きのentityに切り替えて見せる形です。先ほどのPushCameraは、前のカメラを外した後の`if`が失敗しても、呼んだ側からは分かりません。Showは成否を`logic`で返すので、`false`ならこのカメラは映っていないと判断できます。呼ぶのは、切り替えのイベントのハンドラなどです。
 
 実行時にカメラentityを作る場合は、節6の順（`AddEntities` → `Sleep(0.0)` → `AddModifier` → `AddCamera`）で、`Handles`の持ち方は同じです。モディファイアの種類と順番が場面で変わるので、完全なサンプルは付けていません。
 
@@ -116,7 +116,7 @@ placed_camera_component<public> := class<final_super>(component):
 
 ```verse
 # 全カメラに掛けたい見た目だけのモディファイア（例: シェイク）は Presentation に
-# Director は節 1 の GetCameraDirector で取る。ShakeModifier は節 3 の方法で自作した modifier(camera_state)
+# Director は節 1 の GetCameraDirector で取る。ShakeModifier は節 3 の方法で自作した camera_modifier の派生クラス
 Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 # 外すときは Handle.Cancel()
 ```
@@ -125,20 +125,44 @@ Handle := Director.PresentationCameraModifiers.AddModifier(ShakeModifier)
 
 | レイヤー | 使いどころ |
 |---|---|
-| Pre | 全カメラ共通の既定値 |
+| Pre | 全カメラ共通のデフォルト |
 | Main | 有効カメラと、その`CameraModifiers` |
 | Post | カメラ間ブレンド後の最終ゲームプレイ状態。衝突判定や反動など、ブレンド中に二重に掛けたくないもの |
 | Presentation | 見た目だけのもの。カメラシェイクのように、照準や移動方向に影響させたくないもの |
 
 `modifier_stack.AddModifier(Modifier:modifier(t))<transacts>:cancelable`は引数が1つで、スタックの末尾に足します。位置の引数と`FirstPosition` / `LastPosition`は、v44.00時点のdigestにありません。
 
-### 3. 自作モディファイア: Evaluateをoverrideできないサブクラスはmodifier(camera_state)を実装
+### 3. 自作モディファイア: camera_modifierを継承してEvaluateをオーバーライドする
 
-`camera_modifier`は`modifier(camera_state)`を実装したクラスで、`Evaluate(InValue:camera_state)<reads>:camera_state`をオーバーライドして使います。
+自作するときは`camera_modifier`を継承し、`Evaluate(InValue:camera_state)<reads>:camera_state`をオーバーライドします。前のモディファイアまでの結果が`InValue`に届き、返した値が次へ渡ります。
 
-ただ、`fort_*_camera_modifier`のように、`<native>`で`Evaluate`をオーバーライドできないクラスもあります。その振る舞いを変えたいときは、派生させるのではなく、`modifier(camera_state)`を自分で実装したクラスを作りましょう（リリースノート（v44.00））。
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
 
-`camera_state`を少しだけ変えた値は、`CloneCameraState` / `CloneCameraBody` / `CloneCameraLens`で複製してから作ります。
+# 位置だけを変え、残りは元の値を写す
+MakeMovedState<constructor>(Source:camera_state, Location:vector3)<computes> := camera_state:
+    RenderLocation := Location
+    CloneCameraState<constructor>(Source)
+
+# カメラの高さを MinUp より下げない
+floor_limit_modifier := class(camera_modifier):
+    MinUp:float
+
+    Evaluate<override>(InValue:camera_state)<reads>:camera_state =
+        Location := InValue.RenderLocation
+        if (Location.Up < MinUp):
+            MakeMovedState(InValue, vector3{Left := Location.Left, Up := MinUp, Forward := Location.Forward})
+        else:
+            InValue
+```
+
+`camera_state`は、上のように`CloneCameraState`で複製して、変えたい所だけを書きます。レンズやボディも、`CloneCameraLens` / `CloneCameraBody`で同じように複製できます。
+
+`modifier(camera_state)`を直接実装したクラスも`AddModifier`には渡せますが、v44.00ではカメラに効きませんでした。[公式ドキュメント](https://dev.epicgames.com/documentation/fortnite/build-reusable-steps-with-the-modifier-stack-api-in-fortnite)でも、`camera_modifier`を継承するよう案内されています。
+
+`fort_*_camera_modifier`の`Evaluate`は、オーバーライドできません。結果を変えたいときは、`camera_modifier`を継承した自作のモディファイアを後ろに積みます。カメラに付ける所までのサンプルは、[camera_modifier](../../verse-api/Verse/camera_modifier/README.md)にあります。
 
 ### 4. 部品モディファイアで追従・構図を組む（v44.00で正式版）
 
@@ -184,9 +208,9 @@ v43.00のセッションでは、別のentityを中心にしたモディファ�
 
 ### 7. FOV・クリップ面・物理カメラ
 
-`perspective_camera_component.FieldOfView`はラジアンです。度の値をそのまま入れないように注意してください。16:9基準の水平画角で、超ワイド画面ではHor+で広がります。度からラジアンへは`Deg * PiFloat / 180.0`で変換します。既定値は1.570796（= π/2）です（v43.12のセッションで読んだ値）。
+`perspective_camera_component.FieldOfView`はラジアンです。度の値をそのまま入れないように注意してください。16:9基準の水平画角で、超ワイド画面ではHor+で広がります。度からラジアンへは`Deg * PiFloat / 180.0`で変換します。デフォルトは1.570796（= π/2）です（v43.12のセッションで読んだ値）。
 
-`camera_component.NearClippingPlaneDistance`は`var ...:?float`の`@editable`で、`false`なら既定の設定が使われます。`camera_state.NearClippingPlaneDistance`も`?float`です。Far clipping（`FarClippingPlaneDistance`）は削除されていて、v44.00時点ではありません（digestとリリースノートの両方）。
+`camera_component.NearClippingPlaneDistance`は`var ...:?float`の`@editable`で、`false`なら標準の設定が使われます。`camera_state.NearClippingPlaneDistance`も`?float`です。Far clipping（`FarClippingPlaneDistance`）は削除されていて、v44.00時点ではありません（digestとリリースノートの両方）。
 
 物理カメラの`camera_body.ISO` / `ShutterSpeed`（秒）は、`camera_state.PhysicalCameraWeight`が0.5を超えるときだけ露出に効きます。`camera_lens.FocusDistance:?float`（cm）もあって、未設定なら被写界深度はなしです。
 
@@ -221,9 +245,9 @@ v43.12でのコメントアウト退避の手順は次のとおりです。
 
 ### 10. ブレンドとボリュームの扱い
 
-標準のカメラは、0.2秒の線形ブレンドで切り替わります（公式ドキュメント）。ブレンドの種類はCut / Linear / SmoothStep / SmootherStepの4つで、長さは秒で決めます。実行時に次のブレンドを指定したい場合は、`transition_configurable`インターフェースを実装したブレンド付きカメラを使います（公式サンプルのblended_*_camera_componentがこの形です）。
+標準のカメラは、0.2秒の線形ブレンドで切り替わります（公式ドキュメント）。ブレンドの種類はPop（瞬時）/ Linear / SmoothStep / SmootherStep / Orbitの5つで、長さは秒で決めます（[選び方](../../verse-api/Verse/camera_transition/README.md)）。実行時に次のブレンドを指定したい場合は、`transition_configurable`インターフェースを実装したブレンド付きカメラを使います（公式サンプルのblended_*_camera_componentがこの形です）。
 
-`trigger_camera_volume_component`は、プレイヤーがボリュームに入っている間だけ、そのプレイヤー自身のディレクターにカメラを優先度つきで足してくれます。優先度の既定は100です。ボリュームが重なると優先度が高い方が勝ち、出ると低い方に戻ります。
+`trigger_camera_volume_component`は、プレイヤーがボリュームに入っている間だけ、そのプレイヤー自身のディレクターにカメラを優先度つきで足してくれます。優先度のデフォルトは100です。ボリュームが重なると優先度が高い方が勝ち、出ると低い方に戻ります。
 
 公式サンプルの`VolumeOccupancy`は、リスポーンなどで同じプレイヤーが2回報告されても、enterとexitを1対1に保ちます。ボリュームの出入りでカメラを足し外しするときの参考になります。
 

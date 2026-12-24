@@ -11,14 +11,16 @@
 ## 使い方
 メッシュのあるentityに付けます。そのメッシュの形が、そのまま聞こえる範囲になります。重なりだけのコリジョン設定で足ります。
 
-[Subscribe](Subscribe.md)に、受け手のentityとフィルターを渡します。フィルターで音量を見れば、小さい音を無視できます。届いたイベントは、受け手の`OnReceive`で`hearing_detection_event[SceneEvent]`にキャストして読みます。
+`Subscribe`に、受け手のentityとフィルターを渡します。フィルターで音量を見れば、小さい音を無視できます。届いたイベントは、受け手の`OnReceive`で`hearing_detection_event[SceneEvent]`にキャストして読みます。
 
 聞こえている間の値をもう一度見たいときは、イベントの`Detector`に[GetCurrentHearingData](../hearing_detector_handle/GetCurrentHearingData.md)で聞きます。v43.12まではこのcomponentにあった関数です。
 
 ## 動きと注意点
 点と点では検出が起きません。聞く側と聞かせる側の、少なくとも片方にメッシュを付けてください。
 
-v44.00で動かしたときは、`Emit`で出した1回だけの音は届きましたが、鳴り続ける音の方は、emitterを検出箱の中に置いても`Subscribe`のイベントが届きませんでした。確実に気付かせたい音は、`Emit`で出す形が扱いやすいです。
+digestの説明では、鳴り続ける音は、emitterの`PassiveEmissionEnabled`が`true`のときに見つかります。Verseから`true`にしておきます。v44.00で初期値の`false`のまま検出箱の中に置くと、`Subscribe`のイベントは届きませんでした。`Emit`で出した1回だけの音は、`false`のままでも届きました。
+
+派生クラスで`OnSpatialChange`をオーバーライドすると、重なりの変化を直接受け取れます。v44.00では、重なっている間に`Active`が何度も呼ばれ、離れると`Inactive`が1回呼ばれました。最初の1回だけに反応したいときは、相手を覚えておきます。
 
 このcomponentはexperimentalなので、使った島は公開できません。
 
@@ -56,11 +58,11 @@ hearing_detector_component<native><public> := class<final_super>(component, spat
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [OnSimulate](OnSimulate.md) | 動いている間の処理。 |
-| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
-| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
-| [Subscribe](Subscribe.md) | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
-| [OnSpatialChange](OnSpatialChange.md) | 重なり始めと終わりに呼ばれる。派生クラスで上書きする。 |
+| `OnSimulate` | 動いている間の処理。 |
+| `OnEndSimulation` | 終わりに呼ばれる。 |
+| `OnBeginSimulation` | 始まりに呼ばれる。 |
+| `Subscribe` | 受け手とフィルターを登録する。戻り値を`Cancel()`すると止まる。 |
+| `OnSpatialChange` | 重なり始めと終わりに呼ばれる。派生クラスでオーバーライドする。 |
 
 ## 関連
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

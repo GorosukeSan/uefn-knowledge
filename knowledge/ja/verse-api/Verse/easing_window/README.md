@@ -1,7 +1,33 @@
 # easing_window
 
-> 要約: イージング関数と相対的な時間窓を組み合わせた構造体。`Easing` を持つ。
+> 要約: アニメーションの始めと終わりを、何秒かけて、どんなイージングでブレンドするかを決める設定です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+`PlaySkeletalAnimation[]`の`EaseInWindow`と`EaseOutWindow`、[easeable](../easeable/README.md)の`EaseOut`に渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/Verse/Easing }
+
+# 0.3 秒で手を振り始め、0.8 秒かけて元の姿勢へ戻る
+Wave(Actor:entity, Animation:skeletal_animation):void =
+    Quick := easing_window{Easing := EaseOut, Duration := 0.3}
+    Slow := easing_window{Easing := EaseInOut, Duration := 0.8}
+    if (Actor.PlaySkeletalAnimation[Animation, ?EaseInWindow := Quick, ?EaseOutWindow := Slow]):
+        Print("手を振った")
+    else:
+        Print("再生できなかった")
+```
+
+立ち姿勢から手を振るアニメーションへ移るような場面で、`Duration`を短くするとキビキビと、長くするとやわらかく切り替わります。
+
+`Offset`は、ブレンドする時間帯を前後にずらす秒数です。始まりの方に正の値を入れると、その分だけ遅れて始まります。始まりに負の値、終わりに正の値を入れると、ポーズが止まって見える時間を作れます。
+
+## 動きと注意点
+`@experimental`なので、公開する島では使えません。
 
 ## 宣言
 ```verse
@@ -25,24 +51,9 @@ easing_window<native><public> := struct<concrete>:
     Offset<native>:float = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4100}`（v41.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Easing` | `(/Verse.org/SceneGraph/easing_window:)Easing<native>:type {_(:float)<reads>:float} = external {}` | 適用するイージング関数。 |
-| `Duration` `@editable` | `Duration<native>:float = external {}` | イージング区間の長さ（秒）。 |
-| `Offset` `@editable` | `Offset<native>:float = external {}` | イージング区間のオフセット（秒）。オフセットを使うと、easing modifier の内部タイムラインに対して区間を後ろや前にずらせる。たとえば ease-in の区間を後ろにずらす（+Offset）と、ブレンドが後で起こる、つまり遅れる。ease-in に負のオフセット、ease-out に正のオフセットを与えると、（時間で変化する対象について）対象が「止まった」状態を観察できる。 |
-
-## 注意点
-- 実験的（`@experimental`）な機能。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Verse/Easing }
-
-Slow():easing_window =
-    easing_window{Easing := EaseIn, Duration := 0.8, Offset := 0.1}
-```
+| `Easing` | `type {_(:float)<reads>:float}` | イージングの関数。[Easing](../Easing/README.md)モジュールの物を渡せる |
+| `Duration` | `float` | ブレンドの長さ（秒） |
+| `Offset` | `float` | ブレンドの開始をずらす秒数 |

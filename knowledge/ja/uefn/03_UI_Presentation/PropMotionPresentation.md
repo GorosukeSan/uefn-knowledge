@@ -99,7 +99,7 @@ Up := keyframe_delta:
     Interpolation := InterpolationTypes.EaseInOut
 ```
 
-v44.00では`keyframe_delta.DeltaTransform:(/Verse.org/SpatialMath:)transform`が使えて、`DeltaLocation` / `DeltaRotation`（旧`Temporary/SpatialMath`の型）は既定値付きになりました（digest（v44.00））。新しく書くなら`DeltaTransform`だけ渡せば、旧SpatialMathの型を使わずに済みます。
+v44.00では`keyframe_delta.DeltaTransform:(/Verse.org/SpatialMath:)transform`が使えて、`DeltaLocation` / `DeltaRotation`（旧`Temporary/SpatialMath`の型）はデフォルト値付きになりました（digest（v44.00））。新しく書くなら`DeltaTransform`だけ渡せば、旧SpatialMathの型を使わずに済みます。
 
 もし両方渡した場合は、移動は足し算、回転は`DeltaRotation`の後に`DeltaTransform`の回転、拡大は掛け算で合わさります。`Loop`にするときは、移動と回転の合計が0になるようにしてください。
 
@@ -113,7 +113,7 @@ propの耐久力は、Prop Manipulatorデバイスの「Modify Prop Health」を
 
 ### 4. 動く床・回る障害物でプレイヤーを押したいなら、小道具移動装置
 
-動く物でプレイヤーを押したいときは、`prop_mover_device`（小道具移動装置）を使います。「On Player Collision Behavior」で、プレイヤーに当たったときの動きをContinue（そのまま進む）・Stop・Reverse・Push（プレイヤーを押しのける）から選べます。当たったときのダメージ（Player Damage On Collision）は既定で10なので、押すだけなら0にしてください（公式ドキュメント）。
+動く物でプレイヤーを押したいときは、`prop_mover_device`（小道具移動装置）を使います。「On Player Collision Behavior」で、プレイヤーに当たったときの動きをContinue（そのまま進む）・Stop・Reverse・Push（プレイヤーを押しのける）から選べます。当たったときのダメージ（Player Damage On Collision）はデフォルトで10なので、押すだけなら0にしてください（公式ドキュメント）。
 
 回転させるときは、Movement ModeをRotationにします。移動と回転は同時にはできません。「Prop Selection」でFrom Referenceを選ぶと、動かすpropを参照で指定できます。回転の中心は「Rotation Pivot Point」で、Object Pivot・Object Center・Prop Mover Positionから選びます。
 

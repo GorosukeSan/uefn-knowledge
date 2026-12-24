@@ -1,7 +1,41 @@
 # equip_item_query_event
 
-> 要約: アイテム装備時に使う `scene_event`で、装備を拒否（拒否権の行使）できる。`Item` と `Errors` を持つ。
+> 要約: アイテムを構える直前に「装備してよいか」を尋ねてくるイベントです。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
+
+## 使いどころ
+持ってはいられるが、条件がそろうまで構えられない武器を作れます。レベル不足、充電中、チーム専用、といった制限です。拾わせたくないだけなら[add_item_query_event](../add_item_query_event/README.md)で断ります。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+charging := class<computes>(equip_item_error){}
+
+# 充電が済むまで構えられない（item_component と同じ entity に付ける）
+charged_item_component<public> := class<final_super>(component):
+    @editable
+    ChargeSeconds:float = 10.0
+
+    Reject:charging = charging{}
+    var Ready:logic = false
+
+    OnSimulate<override>()<suspends>:void =
+        Sleep(ChargeSeconds)
+        set Ready = true
+
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if:
+            Query := equip_item_query_event[SceneEvent]
+            not Ready?
+        then:
+            Query.AddError(Reject)
+        false
+```
+
+アイテムのentityに付けたcomponentにも、インベントリのentityに付けたcomponentにも届きました。断ると`IsEquipped[]`は失敗したままです（v44.00）。`CanEquip`で調べただけでも届くので、ここでは判定だけをします。
 
 ## 宣言
 ```verse
@@ -15,12 +49,12 @@ equip_item_query_event<native><public> := class(scene_event):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Item` | `Item<native><public>:item_component` |  |
-| `Errors` | `var<private> Errors<native><public>:[]equip_item_error = external {}` |  |
+| `Item` | `item_component` | 構えようとしているアイテム。 |
+| `Errors` | `[]equip_item_error` | これまでに断った理由の一覧。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AddError](AddError.md) |  |
+| `AddError` | 理由を渡して断ります。 |

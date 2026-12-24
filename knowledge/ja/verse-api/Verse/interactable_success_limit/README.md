@@ -1,7 +1,36 @@
 # interactable_success_limit
 
-> 要約: 成功できる回数の上限（MaxSuccessfulInteractions）と今までの成功回数。
+> 要約: [basic_interactable_component](../basic_interactable_component/README.md)を、決めた回数だけ成功したら使えなくする設定です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+「3回で空になる補給箱」のように、全員で合わせた回数を決めたいときに使います。「1人1回」は、この設定では作れません。`SucceededEvent`で届いた`agent`を、`[agent]int`のmapで数えます。
+
+## 使い方
+`basic_interactable_component`の`SuccessLimit`に入れます。`ClearSuccessfulInteractionCount()`で回数を0に戻すと、また使えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# SuccessLimit を設定した basic_interactable_component と同じ entity に付ける
+supply_stock_component<public> := class<final_super>(component):
+    # 残りの回数。上限が無ければ失敗する
+    GetStock<public>()<transacts><decides>:int =
+        Limit := Entity.GetComponent[basic_interactable_component].SuccessLimit?
+        Limit.MaxSuccessfulInteractions? - Limit.SuccessfulInteractionCount
+
+    # ラウンドの始めに呼ぶ
+    Refill<public>():void =
+        if (Limit := Entity.GetComponent[basic_interactable_component].SuccessLimit?):
+            Limit.ClearSuccessfulInteractionCount()
+```
+
+## 動きと注意点
+- 上限に達すると、長押し中の人は取り消され、だれも使えなくなります。
+- `MaxSuccessfulInteractions`のデフォルト値は`false`で、無制限です。
+- コードから`Start[]`で成功させた分は回数に入らず、上限1回でも`CanInteract[]`は成功したままでした（v44.00）。上限の動作は、実際に押して確かめてください。
 
 ## 宣言
 ```verse
@@ -19,32 +48,12 @@ interactable_success_limit<native><public> := class<concrete>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `MaxSuccessfulInteractions` | `var MaxSuccessfulInteractions<public>:?int = external {}` | この component に対して interaction を成功させられる回数。false は無制限。SuccessfulInteractionCount が MaxSuccessfulInteractions に達すると、進行中の interaction はすべてキャンセルされ、この component は interaction できなくなる。 |
-| `SuccessfulInteractionCount` | `var SuccessfulInteractionCount<public>:int = external {}` | この component で interaction が成功した回数。 |
+| `MaxSuccessfulInteractions` | `?int` | 成功できる回数。`false`なら無制限 |
+| `SuccessfulInteractionCount` | `int` | いままでに成功した回数 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [ClearSuccessfulInteractionCount](ClearSuccessfulInteractionCount.md) | 成功回数（SuccessfulInteractionCount）を 0 に戻す。v43.12 の実機では、Verse の `Start[]` による成功では SuccessfulInteractionCount が増えず、上限 1 回でも CanInteract は成功のままだった。 |
-
-## 実機での挙動
-- v44.00: `interactable_success_limit{} の既定と、成功回数を 1 にして ClearSuccessfulInteractionCount` → `defaultMax=none count set1=0 afterClear=0`
-
-## 仕様
-- 宣言は `class<concrete>`（digest）。`interactable_success_limit{}` で作れ、`MaxSuccessfulInteractions` は未設定（無制限）、`SuccessfulInteractionCount` は 0（UEFN 実機の記録）。`basic_interactable_component` の `SuccessLimit` に持たせる。
-- v44.00 の実機では、Verse の `Start[]` による成功では `SuccessfulInteractionCount` が増えず、上限 1 回でも `CanInteract[]` は成功のままだった（UEFN 実機の記録）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 3 回まで使える
-MakeLimit():interactable_success_limit =
-    interactable_success_limit{MaxSuccessfulInteractions := option{3}}
-
-Remaining(S:interactable_success_limit):?int =
-    if (M := S.MaxSuccessfulInteractions?) then option{M - S.SuccessfulInteractionCount} else false
-```
+| `ClearSuccessfulInteractionCount` | 成功した回数を0に戻す |

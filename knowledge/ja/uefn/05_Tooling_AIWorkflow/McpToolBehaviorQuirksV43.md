@@ -7,7 +7,7 @@ MCPの応答が「成功」でも、実際には見えていない、書けて�
 
 このページは、[McpCapabilityMatrix](McpCapabilityMatrix.md)の表を補うものです。1〜9はv43.00〜v43.12のエディタと実機で起きたこと、10はv44.10での変更です。
 
-### 1. アセットレジストリ系の読み取りはv43.00で当てにならない
+## 1. アセットレジストリ系の読み取りはv43.00で当てにならない
 
 `AssetToolset.GetReferencers`は、レベルに置いた配置物（`__ExternalActors__`）を参照元に数えません。多数置いたメッシュでも0件でした（v42.40では件数が出ていました）。Verseからの参照もレジストリに載らないので、使用中のテクスチャも空になります。
 
@@ -22,7 +22,7 @@ MCPの応答が「成功」でも、実際には見えていない、書けて�
 
 一方、v43.00からは`StaticMeshToolset.GenerateLods` / `SetQualityLevelMinLod` / `GetQualityLevelMinLod`、`AssetToolset.ValidateAssets` / `Delete` / `ReloadAsset`、`InsightsToolset.MemorySnapshotToolset`が使えるようになりました。トリガーとデバイスの接続を作る`AddEventBinding`も使えます。
 
-### 2. `ObjectToolset.GetProperties`の癖
+## 2. `ObjectToolset.GetProperties`の癖
 
 **読めないプロパティを1つでも頼むと、呼び出しごと失敗します**。`bAllowCullDistanceVolume`、ライトの`castDynamicShadows`、`visibilityBasedAnimTickOption`などです。失敗したら項目を1つずつに分けて読み、読めるものだけに絞りましょう。
 
@@ -30,7 +30,7 @@ MCPの応答が「成功」でも、実際には見えていない、書けて�
 
 いったん`["BodySetup"]`のように参照を取り、返ったオブジェクトを`instance`にして読んでください（例: `<Asset>:BodySetup_0`に`DefaultInstance.CollisionProfileName`）。それでも辿れない入れ子は、エディタ内Pythonで辿ります。コンポーネント配下のサブオブジェクトをrefPathに使うと、`not valid Object/BaseComponent`になることもあります。
 
-### 3. 従来デバイスの設定は「値」と「`<名>_Override`」の2本立て
+## 3. 従来デバイスの設定は「値」と「`<名>_Override`」の2本立て
 
 従来のデバイスは、値とは別のbool `<名>_Override`がtrueのときだけ、値が使われます（v43.10）。Pythonの`set_editor_property`で値だけを書いても反映されず、値は入ったのにOverrideがfalseのままになります。`DeviceToolset.SetClassicDeviceOption`なら、両方をまとめて扱ってくれます。
 
@@ -42,9 +42,9 @@ MCPの応答が「成功」でも、実際には見えていない、書けて�
 
 書く前に全部の欄を控えて、書いた直後と保存後に全欄を比べ、意図しない変更は戻してください。欄の名前はリストで確かめてから渡します（間違った名前だと読み取りも失敗します）。ほかの設定に依存している項目は、依存元のオプションを先に変えないと変更できません。
 
-ちなみに「問題だ」と決めつけるのは、既定の値と比べてからにしてください。既定値を「使われていない値」と読み違えやすいです。
+ちなみに「問題だ」と決めつけるのは、デフォルトの値と比べてからにしてください。デフォルト値を「使われていない値」と読み違えやすいです。
 
-### 4. 死んだイベントバインディングは`RemoveEventBinding`で消えない
+## 4. 死んだイベントバインディングは`RemoveEventBinding`で消えない
 
 送り元のデバイスが削除済みで存在しないバインディングや、イベント名が`None`のものは、`RemoveEventBinding`で削除できません。
 
@@ -52,7 +52,7 @@ MCPの応答が「成功」でも、実際には見えていない、書けて�
 
 **消すものだけが入っていることを確認してから**、そのプロパティを空にして外してください。そのあと全デバイスを列挙し直して、0本になったかを確かめます。
 
-### 5. componentの配置まわり
+## 5. componentの配置まわり
 
 **`abstract`にしたcomponentは、MCPでentityから外せません**（`The component class ... is abstract`）。基底を`<abstract>`にして派生に分ける設計へ変えるときは、配置を先に直してください。
 
@@ -67,7 +67,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 - 素のentityの型は`/EntityFramework/_Verse/VNI/Entity.entity`です（`BaseEntity`はclass filterで使えません）。
 - 新しいタグのクラスをデバイスのInternalTagに指定するには、先にVerseへそのクラスを足してビルドしておきます（ビルド前は`not valid Class`になります）。
 
-### 6. 書けない・読めないもの（追加。人に頼む一覧に載せる）
+## 6. 書けない・読めないもの（追加。人に頼む一覧に載せる）
 
 [McpCapabilityMatrix](McpCapabilityMatrix.md)に載っていないものや、結果が変わったものです。書けないものは、最初から人への依頼として台帳に載せておきましょう。
 
@@ -77,7 +77,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 | Verseクラスの配列`@editable`の要素 | ×（v43.12時点） | クラス指定の要素を足すと`not valid VerseCode-...-id_reference`で拒否されます。配列は子entityのcomponentに持たせます（`[]entity`は書けます） |
 | デバイス配列の要素 | ×（v43.12時点） | `is not valid <デバイス型>`になります |
 | 配列の「要素を変えつつ数を減らす」書き込み | × | `ArrayRemove: elements changed alongside the size change`になります。いったん`[]`にしてから入れ直します |
-| 既定のレアリティ（Commonなど）の参照 | ×（v43.12時点） | `refused by the project's asset reference policy`で拒否されます |
+| デフォルトのレアリティ（Commonなど）の参照 | ×（v43.12時点） | `refused by the project's asset reference policy`で拒否されます |
 | Verse componentのtexture欄 | ×（v43.12時点） | 差し替えるときは、同じパス・同じ名前でアセットの中身だけを入れ替えます（ローカライズ版テクスチャも同じ形です） |
 | シーケンサーのGameplay Eventキーの時刻・Cutの`Can Blend`・Niagara値トラックの「どの値か」 | × | PythonでもSequencerツールでも読み書きできません。時刻は`.uasset`の名前の表と、EventChannelの時間（800 tick = 1フレーム）から読みます |
 | UMGボタンの`navigation`（パッドの移動先指定） | × | `ListProperties`に出ず、`GetProperties`も`could not be read`になります |
@@ -86,7 +86,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 | enumの変更 | ×（v43.12時点） | 派生componentによる継承で置き分けます |
 | `Material`のOpaque → Maskedの変更 | △ | Pythonで変えても、`get_blend_mode`がOpaqueのままになることがあります。変えたあとに読み戻します |
 
-### 7. アセットの取り込み・名前変更
+## 7. アセットの取り込み・名前変更
 
 `SoundWaveToolset.ImportFile` / `import_asset`（MCP）は、既存のアセットを上書きできません（`already exists`）。元を変えずに`_Loud`のような別名で取り込んで、参照を付け替えます。取り込んだあとは、長さとチャンネル数を確認してください。
 
@@ -98,7 +98,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 
 ちなみに、取り込みの前に`SoundWave`の`Volume`を上げても、聞こえ方は変わりませんでした（元が0 dBFS付近で、最終段のリミッターに当たります）。音量を上げたいときは、WAV自体をゲインとリミッターで加工して差し替えます。
 
-### 8. 状況によるMCPの止まり方
+## 8. 状況によるMCPの止まり方
 
 エディタのオフスクリーン俯瞰撮影中に、シェーダーコンパイルでゲームスレッドが数分以上止まって、MCPが`Request timed out` / `Server unavailable`を返し続けることがあります。ログのフレームが進むのを待てば復帰します。復帰したら、編集済みの内容を読み直してください。
 
@@ -108,7 +108,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 
 同じエラーを3回再現したら、それ以上は繰り返さず、ログを見て再起動をお願いしましょう。
 
-#### 接続や書き込みのつまずき
+### 接続や書き込みのつまずき
 
 - マテリアルを再コンパイルするたびに、無関係なアニメBPの警告ログが混ざって、結果が返らないことがあります。1回ずつ呼んで、読み戻しで進み具合を確かめましょう。
 - MCPに接続できないときは、エディタのログ（`Saved/Logs/`内の`VerseBuild: Error`行）から診断を取れます。Verseの出力がJSON（entries配列）で返るときは、行のgrepではなくパースします。
@@ -116,7 +116,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 - シネマティックシーケンスデバイスに複製直後のシーケンスを設定すると、`'シーケンス' の許可値にない`で失敗しました（日本語表示のメッセージです）。`DeviceToolset.GetDeviceProperties`はレベル内パスを`ScriptDevice`として無効と返しましたが、`execute_python`（`toolset_registry`経由）に切り替えると書き込めました。
 - そのデバイスを何台も置くときは、まず1台置いて`ListClassicDeviceOptions`で既存の値を読みます。残りの配置と設定は`execute_tool_script`で1回にまとめて読み戻すと速いです（`SetActorFolder`は引数が必須です）。
 
-#### マテリアルをMCPで組むとき
+### マテリアルをMCPで組むとき
 
 `connect_expressions`が、出力名`""`で失敗することがあります（例: Subtract → ComponentMask）。出力名と入力名を確かめるか、別の構成で組み直してください。`Recompile`と`GetGraph`の引数名は`materialOrFunction`で、コンパイルの確認は`GetStatistics`で行います。
 
@@ -124,7 +124,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 
 Distance Field（`DistanceToNearestSurface`）を使う接触発光は、pixel instructionsが増えたかで反映を確かめられます。ただし、モバイルでは無効になります。
 
-### 9. 読み取りの前提
+## 9. 読み取りの前提
 
 記録や過去の確認に書いたデバイス設定値は、古くなっていることがあります。記録では「オフ」でも、実際のレベルではオンになっていることがあります。デバイス設定は、いつもレベルからMCPで実際の値を読みましょう。
 
@@ -132,7 +132,7 @@ MCPのPythonでアセットのサムネイルを書き出すと、ウィジェ�
 
 Verseが参照しているアセットを洗い出すときは、プロジェクトのVerseダイジェストのうちアセット一覧（`<Project>-Assets`の`*.digest.verse`）と、Verseの識別子を突き合わせます。コメントや文字列の中の名前は、参照ではありません。
 
-### 10. v44.10のMCPの変更（v43の記録を読むときの補足）
+## 10. v44.10のMCPの変更（v43の記録を読むときの補足）
 
 v43の記録を読むときは、v44.10の次の変化も知っておくと安心です。
 

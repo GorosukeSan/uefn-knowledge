@@ -57,7 +57,7 @@ clock_component<public> := class<final_super>(component):
 
 ## Tickとそのほか
 
-`TickEvents`はコンポーネントごとの登録ではなく、**ワールドで共有するイベント**を返します。公開されているのは`PrePhysics`と`PostPhysics`です。購読の扱いは[Execution_Simulation](Execution_Simulation.md)で説明しています。
+`TickEvents`はコンポーネントごとの登録ではなく、**ワールドで共有するイベント**を返します。公開されているのは`PrePhysics`と`PostPhysics`です。サブスクライブの扱いは[Execution_Simulation](Execution_Simulation.md)で説明しています。
 
 `OnReceive`でtrueを返しても、同じエンティティの他のコンポーネントには届きます。また、ネット対応のコンポーネントが初期化されると、複製用のコンポーネントが自動で付きます。
 

@@ -1,7 +1,27 @@
 # collision_interaction
 
-> Summary: Specifies how a collision volume pair should interact. See collision_profile.
+> Summary: How two objects react when they meet: ignore each other, detect the overlap only, or collide.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## How to use it
+`GetChannelInteraction` on a [collision_profile](../collision_profile/README.md) returns one of these for each channel of the other side.
+
+When the two sides disagree, the weaker one wins. From weak to strong the order is `Ignore`, `Overlap`, `Block`, so if one says `Block` and the other `Ignore`, they ignore each other. If something does not stop as expected, check both settings.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+
+# Stops at static objects, overlaps moving ones
+GhostReaction(Channel:collision_channel)<computes>:collision_interaction =
+    if (CollisionChannels.stationary[Channel]):
+        collision_interaction.Block
+    else:
+        collision_interaction.Overlap
+```
+
+## Behavior and notes
+In v44.00, `FindOverlapHits` and `FindSweepHits` still returned one hit for a shape whose setting returned only `Ignore`. To leave certain objects out of a search, filter the results afterwards.
 
 ## Declaration
 ```verse
@@ -15,20 +35,9 @@ collision_interaction<native><public> := enum:
     Block
 ```
 
-## Behavior in the editor
-- v44.00: `The responses of StationaryBlockAll and DynamicIgnoreAll from both directions` → `stationaryBlockAll vs dynamic=B dynamicIgnoreAll vs stationary=I`
-
-## Specification
-- How it is used in queries (digest description of `FindSweepHits`): all `Overlap` up to the first `Block` are returned, in distance order, with `Block` last. In UEFN editor records, even with the `Ignore` profile 1 each of `FindOverlapHits` / `FindSweepHits` was returned, which does not match the description that `Ignore` is not detected.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-Describe(I:collision_interaction):string =
-    case (I):
-        collision_interaction.Ignore => "ignore"
-        collision_interaction.Overlap => "overlap"
-        collision_interaction.Block => "block"
-```
+## Values
+| Value | Meaning |
+| --- | --- |
+| `Ignore` | They ignore each other |
+| `Overlap` | The overlap can be detected, but they do not collide |
+| `Block` | It can be detected, and they collide |

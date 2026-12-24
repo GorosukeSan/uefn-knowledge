@@ -1,7 +1,49 @@
 # reboot_van_interface
 
-> 要約: リブートバンが備えるイベントや設定をまとめたインターフェース。`reboot_van_device` などが実装する。
+> 要約: 置いてあるリブートバンと、乗って動かせるリブートバンに共通する操作です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+[reboot_van_device](../reboot_van_device/README.md)と[vehicle_spawner_drivable_reboot_van_device](../vehicle_spawner_drivable_reboot_van_device/README.md)が実装しています。自分のクラスには付けられません（`<epic_internal>`）。両方を島に置いて、まとめて止めたり待ち時間をそろえたりするときに、引数の型として使います。
+
+## 使い方
+次の例は、ボスが出ている間だけ、すべてのリブートバンを使えなくします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+boss_reboot_lock_device := class(creative_device):
+
+    @editable
+    ParkedVan:reboot_van_device = reboot_van_device{}
+
+    @editable
+    DrivableVan:vehicle_spawner_drivable_reboot_van_device = vehicle_spawner_drivable_reboot_van_device{}
+
+    @editable
+    Boss:overlord_spire_device = overlord_spire_device{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Boss.SpawnEvent.Await()
+            SetRebootAllowed(ParkedVan, false)
+            SetRebootAllowed(DrivableVan, false)
+            Boss.DestroyEvent.Await()
+            SetRebootAllowed(ParkedVan, true)
+            SetRebootAllowed(DrivableVan, true)
+
+    SetRebootAllowed(Van:reboot_van_interface, Allowed:logic):void =
+        if (Allowed?):
+            Van.EnableReboot()
+        else:
+            Van.DisableReboot()
+```
+
+関数の名前が`Enable`ではなく`EnableReboot`なのは、乗り物のスポナーの方が、乗り物としての`Enable`も持っているためです。`EnableReboot`と`DisableReboot`は、リブートの機能だけを切り替えます。
+
+それぞれの値の意味は[reboot_van_device](../reboot_van_device/README.md)で説明しています。
 
 ## 宣言
 ```verse
@@ -51,24 +93,21 @@ reboot_van_interface<public> := interface<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `RechargeCompleteEvent` | `RechargeCompleteEvent<public>:listenable(?agent)` | Reboot Van のリチャージが終わったときに発生する。`agent` は最後に操作したプレイヤー。 |
-| `RebootEvent` | `RebootEvent<public>:listenable(agent)` | Reboot Van が一組のプレイヤーのリブートを終えたときに発生する。`agent` はリブートを開始したプレイヤー。 |
-| `RechargeTimerLength` | `var RechargeTimerLength<public>:float` | タイマーの現在の状態に関係ない、リチャージタイマーの長さ（秒）。`0.0` から `3600.0` の範囲に収められる。 |
-| `RechargeTimer` | `var RechargeTimer<public>:float` | リチャージタイマーの残り時間（秒）。`0.0` から `3600.0` の範囲に収められる。動作中のタイマーがない場合、取得すると `0.0` が返り、設定しても何も起こらない。 |
-| `RebootProgressDecay` | `var RebootProgressDecay<public>:reboot_progress_decay_behavior` | Reboot Van を誰も操作していないときに、リブートの進行度が減る速さ。Custom Decay は減少率に独自の倍率を設定する。Instant Reset は進行度を即座に 0 に戻す。Battle Royale は Battle Royale の減少率を使う。 |
-| `DecayRateMultiplier` | `var DecayRateMultiplier<public>:?float` | リブートの進行度の減少率にかける倍率。`0.1` から `2.0` の範囲に収められる。`RebootProgressDecay` が `Custom Decay` の場合にのみ使われる。 |
-| `RebootCardPurchaseEvent` | `RebootCardPurchaseEvent<public>:listenable(agent)` | プレイヤーが Reboot Card を購入したときに発生する。`agent` は Reboot Card を購入したプレイヤー。 |
-| `CanPurchaseRebootCard` | `var CanPurchaseRebootCard<public>:logic` | 脱落したプレイヤーの reboot card をプレイヤーが購入できるかどうかを決める。 |
-| `PurchaseRebootCardOptions` | `var PurchaseRebootCardOptions<public>:?reboot_card_purchase_options` | reboot card の購入設定。`CanPurchaseRebootCard` が `true` の場合にのみ使われる。 |
+| `RechargeCompleteEvent` | `listenable(?agent)` | 待ち時間が終わり、また使えるようになったときに届く。最後に使った人がいれば渡す。 |
+| `RebootEvent` | `listenable(agent)` | 仲間を戻し終えたときに、リブートを始めた人を渡す。 |
+| `RechargeTimerLength` | `float` | 使った後の待ち時間の長さ（0〜3600秒）。 |
+| `RechargeTimer` | `float` | 待ち時間の残り（0〜3600秒）。待っていなければ`0.0`。 |
+| `RebootProgressDecay` | `reboot_progress_decay_behavior` | 誰も触っていないとき、進み具合がどう減るか。 |
+| `DecayRateMultiplier` | `?float` | 進み具合が減る速さの倍率（0.1〜2.0）。`CustomDecay`のときだけ使われる。 |
+| `RebootCardPurchaseEvent` | `listenable(agent)` | リブートカードを買った人を渡す。 |
+| `CanPurchaseRebootCard` | `logic` | 倒された人のカードを買えるようにするか。 |
+| `PurchaseRebootCardOptions` | `?reboot_card_purchase_options` | カードを買うときの値段など。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [EnableReboot](EnableReboot.md) | デバイスを有効にする。 |
-| [DisableReboot](DisableReboot.md) | デバイスを無効にする。 |
-| [IsEnabledReboot](IsEnabledReboot.md) | デバイスが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは実装・利用できない。
+| `EnableReboot` | 使えるようにする。 |
+| `DisableReboot` | 使えないようにする。 |
+| `IsEnabledReboot` | 使える状態なら成功する。 |

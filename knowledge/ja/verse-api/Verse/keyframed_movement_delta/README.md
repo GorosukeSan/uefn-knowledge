@@ -31,9 +31,9 @@ keyframed_movement_delta<native><public> := class<final><concrete>:
 `keyframed_movement_component`の`SetKeyframes`に渡す配列の、1 区間分です。行き先の座標ではなく、直前の区間の終わりからどれだけ動くかを書きます。上へ 1 m 動いて戻る動きなら、`Up := 100.0`と`Up := -100.0`の 2 つを並べます。
 
 ## 動きと注意点
-`Transform`を書くときは、`Scale := vector3{}`も書いてください。`Scale`も足し算なので、省くと`transform`の既定値の 1 が足されます。v44.00 で大きさ 1 の cube に再生すると、2 倍の大きさになりました。`Transform`ごと省いたときは、`Scale`の変化は 0 です。
+`Transform`を書くときは、`Scale := vector3{}`も書いてください。`Scale`も足し算なので、省くと`transform`のデフォルト値の 1 が足されます。v44.00 で大きさ 1 の cube に再生すると、2 倍の大きさになりました。`Transform`ごと省いたときは、`Scale`の変化は 0 です。
 
-`Duration`の既定値は 0 秒です。動く時間は必ず入れてください。
+`Duration`のデフォルト値は 0 秒です。動く時間は必ず入れてください。
 
 ## 例
 ```verse

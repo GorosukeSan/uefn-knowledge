@@ -1,7 +1,72 @@
 # fort_trace_weapon_component
 
-> 要約: （武器 entity）ヒットスキャン武器の component。
+> 要約: 銃の性能が全部入っているcomponentです。威力、連射、弾数、拡散、音まで、ゲーム中に変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
+
+## 使いどころ
+配る前に自分用の強さにする、強化台で威力を上げる、レアリティで差を付ける、といった調整に使います。`pistol_template`や`assault_rifle_template`には最初から付いています。
+
+値は`Damage`のように読み、`SetDamage(50.0)`のように「`Set`＋名前」の関数で変えます。直接`set`はできません。
+
+## 使い方
+ピストルを強くしてから渡すdeviceです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Armory }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
+using { /UnrealEngine.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+strong_pistol_device := class(creative_device):
+
+    @editable
+    Button:button_device = button_device{}
+
+    @editable
+    Damage:float = 60.0
+
+    @editable
+    MagazineCapacity:int = 6
+
+    OnBegin<override>()<suspends>:void =
+        Subscription := Button.InteractedWithEvent.Subscribe(OnPressed)
+        defer:
+            Subscription.Cancel()
+        Sleep(Inf)
+
+    OnPressed(Agent:agent):void =
+        for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
+            Added := Hotbar.AddItem(MakePistol())
+            if (Added.GetError[]):
+                Print("空きが無かった")
+
+    MakePistol():entity =
+        Pistol := pistol_template{}
+        if (Weapon := Pistol.GetComponent[fort_trace_weapon_component]):
+            Weapon.SetDamage(Damage)
+            Weapon.SetMagazineCapacity(MagazineCapacity)
+            Weapon.SetReloadTime(1.0)
+            # 近くは2倍、遠くは半分
+            Weapon.SetRangeDamageMultiplier(array:
+                fort_range_damage_multiplier{Range := 0.0, DamageMultiplier := 2.0}
+                fort_range_damage_multiplier{Range := 5000.0, DamageMultiplier := 0.5}
+            )
+        Pistol
+```
+
+設定は、シーンに入れる前でも後でも同じように効きました（v44.00）。渡した後の武器を強化するなら、持ち主から`FindDescendantComponents(fort_trace_weapon_component)`で探します。
+
+## 動きと注意点
+Fortniteの武器すべてに付いているわけではありません。個別のアサルトライフルのクラスには無かったので（v43.12）、`GetComponent`の失敗に備えてください。
+
+`Set…`の関数はロールバックできず、`if`の条件や`<transacts>`の関数の中では呼べません。範囲の外を渡すと、`float`の負の値は0に、`MagazineCapacity`は1に、`ShotAmmoCost`は0に収まりました（v44.00）。
+
+`BeginFire`は、持ち主が発射ボタンを押し続けたのと同じ動きです。持ち主のいない武器で呼んでも撃たず、`IsFiring[]`は失敗したままでした（v44.00）。置いただけの武器を砲台のように撃たせることはできませんでした。
+
+`IsFiring[]`は実際に撃っているかを調べるので、`BeginFire`の後でもリロード中などは失敗することがあります。
 
 ## 宣言
 ```verse
@@ -221,83 +286,52 @@ fort_trace_weapon_component<native><public> := class<internal>(fort_weapon_compo
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Damage` `@editable` | `var<private> Damage<native><public>:float = external {}` | 武器が与えるダメージ。 |
-| `EnvironmentalDamageMultiplier` `@editable` | `var<private> EnvironmentalDamageMultiplier<native><public>:float = external {}` | 環境物に対するダメージ倍率。 |
-| `RangeDamageMultiplier` `@editable` | `var<private> RangeDamageMultiplier<native><public>:[]fort_range_damage_multiplier = external {}` | 距離に応じたダメージ倍率。 |
-| `MaxRange` `@editable` | `var<private> MaxRange<native><public>:float = external {}` | 武器の最大射程。 |
-| `FireRate` `@editable` | `var<private> FireRate<native><public>:float = external {}` | 武器の連射速度。 |
-| `ReloadTime` `@editable` | `var<private> ReloadTime<native><public>:float = external {}` | 武器のリロード時間。 |
-| `ExpansionRateMultiplierPerShot` `@editable` | `var<private> ExpansionRateMultiplierPerShot<native><public>:float = external {}` | 1発ごとの武器の拡散の広がりに影響する倍率。 |
-| `CooldownRateMultiplierOverTime` `@editable` | `var<private> CooldownRateMultiplierOverTime<native><public>:float = external {}` | 撃っていない間に、時間とともに武器の拡散が収まる速さに影響する倍率。 |
-| `IdleSpreadMultiplier` `@editable` | `var<private> IdleSpreadMultiplier<native><public>:float = external {}` | 待機中の武器の拡散に影響する倍率。 |
-| `MovingSpreadMultiplier` `@editable` | `var<private> MovingSpreadMultiplier<native><public>:float = external {}` | 移動中の武器の拡散に影響する倍率。 |
-| `CrouchingSpreadMultiplier` `@editable` | `var<private> CrouchingSpreadMultiplier<native><public>:float = external {}` | しゃがみ中の武器の拡散に影響する倍率。 |
-| `SlidingSpreadMultiplier` `@editable` | `var<private> SlidingSpreadMultiplier<native><public>:float = external {}` | スライディング中の武器の拡散に影響する倍率。 |
-| `SprintingSpreadMultiplier` `@editable` | `var<private> SprintingSpreadMultiplier<native><public>:float = external {}` | スプリント中の武器の拡散に影響する倍率。 |
-| `AimDownSightSpreadMultiplier` `@editable` | `var<private> AimDownSightSpreadMultiplier<native><public>:float = external {}` | 照準を覗いている（ADS）間の武器の拡散に影響する倍率。 |
-| `RecoilMultiplier` `@editable` | `var<private> RecoilMultiplier<native><public>:float = external {}` | 武器の反動に影響する倍率。 |
-| `AimDownSightRecoilMultiplier` `@editable` | `var<private> AimDownSightRecoilMultiplier<native><public>:float = external {}` | 照準を覗いている（ADS）ときの武器の反動に影響する倍率。 |
-| `MagazineCapacity` `@editable` | `var<private> MagazineCapacity<native><public>:int = external {}` | 武器のマガジンの容量。 |
-| `ShotAmmoCost` `@editable` | `var<private> ShotAmmoCost<native><public>:int = external {}` | 1発ごとに消費する弾薬の量。 |
-| `MuzzleOffset` `@editable` | `var<private> MuzzleOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 武器の銃口をずらすtransform。 |
-| `MuzzleFlash` `@editable` | `var<private> MuzzleFlash<native><public>:?particle_system = external {}` | 武器のマズルフラッシュに使うパーティクルシステム。 |
-| `BulletTracer` `@editable` | `var<private> BulletTracer<native><public>:?particle_system = external {}` | 武器の弾道（トレーサー）に使うパーティクルシステム。FXシステムのHitDistanceパラメーターは、着弾までの距離か武器の最大射程に合わせて更新される。 |
-| `EjectionPortOffset` `@editable` | `var<private> EjectionPortOffset<native><public>:(/Verse.org/SpatialMath:)transform = external {}` | 薬莢の排出エフェクトをずらすtransform。 |
-| `BulletShells` `@editable` | `var<private> BulletShells<native><public>:?particle_system = external {}` | 武器の薬莢に使うパーティクルシステム。 |
-| `WeaponFireSound` `@editable` | `var<private> WeaponFireSound<native><public>:[]sound_wave = external {}` | 武器を撃つときに使うサウンド。 |
-| `EquipSound` `@editable` | `var<private> EquipSound<native><public>:[]sound_wave = external {}` | 武器を装備するときに使うサウンド。 |
-| `AimingDownSightsStartSound` `@editable` | `var<private> AimingDownSightsStartSound<native><public>:[]sound_wave = external {}` | 照準を覗き始めるときに使うサウンド。 |
-| `AimingDownSightsEndSound` `@editable` | `var<private> AimingDownSightsEndSound<native><public>:[]sound_wave = external {}` | 照準を覗くのをやめるときに使うサウンド。 |
-| `ReloadStartSound` `@editable` | `var<private> ReloadStartSound<native><public>:[]sound_wave = external {}` | リロードを始めるときに使うサウンド。 |
-| `ReloadInsertSound` `@editable` | `var<private> ReloadInsertSound<native><public>:[]sound_wave = external {}` | リロード中にマガジンを差し込むときに使うサウンド。 |
-| `ReloadEndSound` `@editable` | `var<private> ReloadEndSound<native><public>:[]sound_wave = external {}` | リロードを終えるときに使うサウンド。 |
-| `OutOfAmmoSound` `@editable` | `var<private> OutOfAmmoSound<native><public>:[]sound_wave = external {}` | 武器の弾薬が切れたときに使うサウンド。 |
-| `AllowAimDownSightsInAir` `@editable` | `var<private> AllowAimDownSightsInAir<native><public>:logic = external {}` | 空中で照準を覗く（ADS）ことを有効・無効にする。 |
-| `AllowAimDownSightsDuringReload` `@editable` | `var<private> AllowAimDownSightsDuringReload<native><public>:logic = external {}` | 武器のリロード中に照準を覗く（ADS）ことを有効・無効にする。 |
+| `Damage` | `float` | 1発の威力。0〜1000。`assault_rifle_template`は35（この表のデフォルト値はv44.00の実測）。 |
+| `EnvironmentalDamageMultiplier` | `float` | 建物などへの威力の倍率。 |
+| `RangeDamageMultiplier` | `[]fort_range_damage_multiplier` | 距離ごとの威力の倍率。`assault_rifle_template`には5段階入っています（[fort_range_damage_multiplier](../fort_range_damage_multiplier/README.md)）。 |
+| `MaxRange` | `float` | 弾が届く距離（cm）。`assault_rifle_template`は27500。 |
+| `FireRate` | `float` | 連射の速さ。0〜25で、大きいほど速くなります。`assault_rifle_template`は3.9。 |
+| `ReloadTime` | `float` | リロードの秒数。0〜10。`assault_rifle_template`は2.53。 |
+| `MagazineCapacity` | `int` | マガジンに入る数。1〜1000。`assault_rifle_template`は25。 |
+| `ShotAmmoCost` | `int` | 1発で使う弾の数。0〜10で、`assault_rifle_template`は1。0なら減りません。 |
+| `ExpansionRateMultiplierPerShot` | `float` | 撃つたびに拡散が広がる速さの倍率。 |
+| `CooldownRateMultiplierOverTime` | `float` | 広がった拡散が戻る速さの倍率。 |
+| `IdleSpreadMultiplier` | `float` | 立ち止まっているときの拡散の倍率。0〜10。 |
+| `MovingSpreadMultiplier` | `float` | 移動中の拡散の倍率。 |
+| `CrouchingSpreadMultiplier` | `float` | しゃがみ中の拡散の倍率。 |
+| `SlidingSpreadMultiplier` | `float` | スライディング中の拡散の倍率。 |
+| `SprintingSpreadMultiplier` | `float` | 全力で走っているときの拡散の倍率。 |
+| `AimDownSightSpreadMultiplier` | `float` | 照準をのぞいているときの拡散の倍率。 |
+| `RecoilMultiplier` | `float` | 反動の倍率。ここまでの拡散と反動の倍率は、どれも0〜10で、`assault_rifle_template`は1.0。 |
+| `AimDownSightRecoilMultiplier` | `float` | 照準をのぞいているときの反動の倍率。 |
+| `MuzzleOffset` | `(/Verse.org/SpatialMath:)transform` | 銃口の位置。 |
+| `MuzzleFlash` | `?particle_system` | 銃口の光。`false`で無しにできます。 |
+| `BulletTracer` | `?particle_system` | 弾の軌跡。素材の`HitDistance`パラメーターには、着弾までの距離か、武器の最大射程が入ります。 |
+| `EjectionPortOffset` | `(/Verse.org/SpatialMath:)transform` | 薬きょうが出る位置。 |
+| `BulletShells` | `?particle_system` | 薬きょうのパーティクル。 |
+| `WeaponFireSound` | `[]sound_wave` | 発射音。 |
+| `EquipSound` | `[]sound_wave` | 構えたときの音。 |
+| `AimingDownSightsStartSound` | `[]sound_wave` | 照準をのぞくときの音。 |
+| `AimingDownSightsEndSound` | `[]sound_wave` | 照準を戻すときの音。 |
+| `ReloadStartSound` | `[]sound_wave` | リロードの始まりの音。 |
+| `ReloadInsertSound` | `[]sound_wave` | 弾を込める音。 |
+| `ReloadEndSound` | `[]sound_wave` | リロードの終わりの音。 |
+| `OutOfAmmoSound` | `[]sound_wave` | 弾切れの音。 |
+| `AllowAimDownSightsInAir` | `logic` | 空中で照準をのぞけるか。`assault_rifle_template`は`false`。 |
+| `AllowAimDownSightsDuringReload` | `logic` | リロード中に照準をのぞけるか。`assault_rifle_template`は`true`。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnRemovingFromScene](OnRemovingFromScene.md) |  |
-| [BeginFire](BeginFire.md) | 武器の発射を開始する。使用者が発射入力を押し続けた状態と同じ。 |
-| [EndFire](EndFire.md) | 武器の発射を終了する。使用者が発射入力を離した状態と同じ。 |
-| [IsFiring](IsFiring.md) | 撃っている最中なら成功。 |
-| [SetDamage](SetDamage.md) |  |
-| [SetEnvironmentalDamageMultiplier](SetEnvironmentalDamageMultiplier.md) |  |
-| [SetRangeDamageMultiplier](SetRangeDamageMultiplier.md) |  |
-| [SetMaxRange](SetMaxRange.md) |  |
-| [SetFireRate](SetFireRate.md) |  |
-| [SetReloadTime](SetReloadTime.md) |  |
-| [SetExpansionRateMultiplierPerShot](SetExpansionRateMultiplierPerShot.md) |  |
-| [SetCooldownRateMultiplierOverTime](SetCooldownRateMultiplierOverTime.md) |  |
-| [SetIdleSpreadMultiplier](SetIdleSpreadMultiplier.md) |  |
-| [SetMovingSpreadMultiplier](SetMovingSpreadMultiplier.md) |  |
-| [SetCrouchingSpreadMultiplier](SetCrouchingSpreadMultiplier.md) |  |
-| [SetSlidingSpreadMultiplier](SetSlidingSpreadMultiplier.md) |  |
-| [SetSprintingSpreadMultiplier](SetSprintingSpreadMultiplier.md) |  |
-| [SetAimDownSightSpreadMultiplier](SetAimDownSightSpreadMultiplier.md) |  |
-| [SetRecoilMultiplier](SetRecoilMultiplier.md) |  |
-| [SetAimDownSightRecoilMultiplier](SetAimDownSightRecoilMultiplier.md) |  |
-| [SetMagazineCapacity](SetMagazineCapacity.md) |  |
-| [SetShotAmmoCost](SetShotAmmoCost.md) |  |
-| [SetMuzzleOffset](SetMuzzleOffset.md) |  |
-| [SetMuzzleFlash](SetMuzzleFlash.md) |  |
-| [SetBulletTracer](SetBulletTracer.md) |  |
-| [SetEjectionPortOffset](SetEjectionPortOffset.md) |  |
-| [SetBulletShells](SetBulletShells.md) |  |
-| [SetWeaponFireSound](SetWeaponFireSound.md) |  |
-| [SetEquipSound](SetEquipSound.md) |  |
-| [SetAimingDownSightsStartSound](SetAimingDownSightsStartSound.md) |  |
-| [SetAimingDownSightsEndSound](SetAimingDownSightsEndSound.md) |  |
-| [SetReloadStartSound](SetReloadStartSound.md) |  |
-| [SetReloadInsertSound](SetReloadInsertSound.md) |  |
-| [SetReloadEndSound](SetReloadEndSound.md) |  |
-| [SetOutOfAmmoSound](SetOutOfAmmoSound.md) |  |
-| [SetAllowAimDownSightsInAir](SetAllowAimDownSightsInAir.md) |  |
-| [SetAllowAimDownSightsDuringReload](SetAllowAimDownSightsDuringReload.md) |  |
+| `Set…` | `SetDamage`・`SetFireRate`のように、上の表の名前に`Set`を付けた関数がそれぞれあります。 |
+| `BeginFire` | 撃ち始めます。 |
+| `EndFire` | 撃つのをやめます。 |
+| `IsFiring` | 今撃っていれば成功します。 |
+| `OnRemovingFromScene` | エンジンが呼びます。 |
 
-## 実機での挙動
-- v43.12: `AssaultRifle_BR_PreSeason_Common{} を作ってシーンに入れ、付いている component の種類` → `kinds=other,other,item,other,other,other,transform`
-- v44.00: `assault_rifle_template{}` の `GetComponent[fort_trace_weapon_component]` は成功する。既定値は Damage 35.0・FireRate 3.9・MaxRange 27500.0・ReloadTime 2.53・MagazineCapacity 25・ShotAmmoCost 1・倍率はすべて 1.0・RangeDamageMultiplier 5 段・WeaponFireSound 3 個・ほかの音は 1 個・AllowAimDownSightsDuringReload true・AllowAimDownSightsInAir false。float の setter は負の値を 0.0 に、MagazineCapacity は 1 未満を 1 に、ShotAmmoCost は 0 未満を 0 にする
+## 関連
+- [Weapons](../Weapons/README.md)
+- [fort_multi_trace_weapon_component](../fort_multi_trace_weapon_component/README.md)
+- [learn: 武器の性能](https://learn.gorosuke.net/custom-item/weapon/weapon-stats/)

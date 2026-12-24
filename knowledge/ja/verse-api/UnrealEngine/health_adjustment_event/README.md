@@ -1,7 +1,11 @@
 # health_adjustment_event
-
-> 要約: 体力調整を表す抽象の `scene_event`。送信側が作って `entity.SendUp` で届け、受信側が処理する。`Context`・`Entries`・`Modifiers`・`Result` を持つ。
+> 要約: [damage_event](../damage_event/README.md)と[healing_event](../healing_event/README.md)に共通の中身です。作るときに使うのは、この2つの方です。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/HealthPipeline`
+
+## 使いどころ
+送る前に`Context`（誰が）と`Entries`（どれだけ）を入れ、送った後に`Result`を読みます。`Modifiers`は、「この攻撃だけ会心で2倍」のように、**その1回だけ**に掛ける倍率です。いつも効く防御力などは、受ける側の[health_component](../health_component/README.md)に付けます。
+
+この型名を直接書くのは、`OnReceive`でダメージも回復もまとめて受けたいときくらいです。`health_adjustment_event[SceneEvent]`とキャストすれば両方に当てはまり、`damage_event[SceneEvent]`ならダメージだけになります。
 
 ## 宣言
 ```verse
@@ -23,12 +27,9 @@ health_adjustment_event<native><public> := class<abstract><epic_internal>(scene_
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Context` | `Context<native><public>:health_adjustment_context = external {}` |  |
-| `Entries` | `Entries<native><public>:[]health_adjustment_entry = external {}` |  |
-| `Modifiers` | `var Modifiers<public>:health_adjustment_modifier_stack = external {}` |  |
-| `Result` | `var Result<native><public>:?health_adjustment_result = external {}` |  |
-
-## 注意点
-- 実験的（`@experimental`）な機能。`<epic_internal>` のためユーザーコードからは直接使えない。
+| `Context` | `health_adjustment_context` | 誰によるものか。 |
+| `Entries` | `[]health_adjustment_entry` | 変える量の一覧。 |
+| `Modifiers` | `health_adjustment_modifier_stack` | この1回だけに掛ける倍率。送る前に入れる。 |
+| `Result` | `?health_adjustment_result` | 効いた結果。処理されるまで`false`。 |

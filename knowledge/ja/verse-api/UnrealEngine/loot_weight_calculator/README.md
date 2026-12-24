@@ -1,7 +1,25 @@
 # loot_weight_calculator
 
-> 要約: `weighted_loot_entry` の選択ウェイトを計算する抽象クラス。サブクラスで `GetWeight` をオーバーライドする。
+> 要約: 候補の出やすさを、抽選のたびに計算する型です。派生クラスの`GetWeight`に式を書きます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
+
+## 使いどころ
+開けた人や試合の状況で確率を変えるときに使います。いつも同じでよければ[loot_weight_calculator_fixed](../loot_weight_calculator_fixed/README.md)で足ります。次の例は、負けているチームに良い物を出やすくします。
+
+```verse
+comeback_weight := class(loot_weight_calculator):
+    Behind:score_board
+
+    GetWeight<override>(Context:loot_context)<transacts>:float =
+        if (Behind.IsLosing[Context]):
+            5.0
+        else:
+            1.0
+```
+
+`score_board`は、負けているかを調べる自作のクラスです。0以下を返した候補は出ません。`Inf`を返すと必ず出るので、「10回外れたら確定」という天井も作れます。
+
+重みは`SelectLoot`1回につき1度だけ計算されます。3個引く抽選の途中で値が変わることはありません。
 
 ## 宣言
 ```verse
@@ -20,9 +38,6 @@ loot_weight_calculator<public> := class<abstract>:
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetWeight](GetWeight.md) | 抽選の重みを返す（派生クラスで決める）。 |
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+| `GetWeight` | この候補の重みを返します。 |

@@ -62,9 +62,9 @@ OnSimulate<override>()<suspends>:void =
 
 `GetPlayerInput`は`/Verse.org/Input`の`<transacts><decides>`の関数で、`player`を受け取ります。agentのままでは渡せません。
 
-入力は、`AddInputMapping`をして`GetInputEvents(Action).BeginDetectEvent.Await()`で受けます。押している間の処理は、BeginとEndをraceします。v43.12までは、入力はこの2つの購読だけでした。
+入力は、`AddInputMapping`をして`GetInputEvents(Action).BeginDetectEvent.Await()`で受けます。押している間の処理は、BeginとEndをraceします。v43.12までは、入力はこの2つのサブスクライブだけでした。
 
-v44.00では別の受け方も入りました。アイテムのentityを`player_input.Subscribe(Entity, InputPriorities.Game)`で購読させて、`OnReceive`で受ける形です。
+v44.00では別の受け方も入りました。アイテムのentityを`player_input.Subscribe(Entity, InputPriorities.Game)`でサブスクライブさせて、`OnReceive`で受ける形です。
 
 装備中だけ有効にするのに向いた`AddMapping`も入りました。呼ぶたびに1つ保持して、cancelableで自分の分だけ外せます。ただ、どちらも`@experimental`なので、公開する島では使えません（[SceneGraphInputSubscription](SceneGraphInputSubscription.md)）。
 
@@ -80,9 +80,9 @@ v44.00では別の受け方も入りました。アイテムのentityを`player_
 
 ### 5. 交換・強化は`<decides><transacts>` 1関数で原子化
 
-`RemoveItem`と`AddItemDistribute`を1つの関数に並べて、resultは`GetSuccess[]`で失敗するようにします。書き方と、巻き戻せない通貨払いの手動の補償は、[01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)を見てください。
+`RemoveItem`と`AddItemDistribute`を1つの関数に並べて、resultは`GetSuccess[]`で失敗するようにします。書き方と、ロールバックできない通貨払いの手動の補償は、[01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)を見てください。
 
-呼び出し側で`not SwapAndAdd[...]`と書くと、成功しても巻き戻ってしまいます（[01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)）。
+呼び出し側で`not SwapAndAdd[...]`と書くと、成功してもロールバックされてしまいます（[01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)）。
 
 もう一つ、装備通知（`ChangeEquippedEvent`）の中では入れ替えないでください。1フレーム待ってから行います。
 
@@ -96,7 +96,7 @@ v44.00では別の受け方も入りました。アイテムのentityを`player_
 
 ### 7. 見た目データの読み取り
 
-アイコン、レア度、説明は標準componentから読みます。
+アイコン、レアリティ、説明は標準componentから読みます。
 
 ### 8. Pushでクラスが作り直されたとき、持ち物の古いアイテムが残る
 
@@ -112,7 +112,7 @@ Push Changesのログに`Verse path '…' has ClassSuper path '…' that is not 
 
 クエリのイベントには「外す理由」が入っていないので、コードの`RemoveItem`（入れ替えや回収）まで拒否してしまいます。代わりに、`ChangeInventoryEvent`で持ち物の外へ出たのを見て、自分のentityを消します。配る側が外すときは、先に`AllowRemoval`を呼んで、消されないようにしてください。
 
-外す手順は、`RemoveItem`、失敗なら`Unequip`、それでもだめなら`RemoveFromParent`です。`RemoveItem`や`Unequip`を`if`の条件の中で呼ぶと、失敗したときに取り外しごと巻き戻ります。結果を変数で受けてから調べてください。
+外す手順は、`RemoveItem`、失敗なら`Unequip`、それでもだめなら`RemoveFromParent`です。`RemoveItem`や`Unequip`を`if`の条件の中で呼ぶと、失敗したときに取り外しごとロールバックされます。結果を変数で受けてから調べてください。
 
 ### 9. 落とせないアイテム
 
@@ -136,7 +136,7 @@ prefabがテンプレートの子の場合は、`item_component`を自作compone
 
 預けている間に起きた実行時エラーの型は、[InitializationAndSelfHealing](InitializationAndSelfHealing.md)の4を見てください。寿命で消えた後も縮める処理や、外れた後もcomponentの一覧を触る処理の話です。
 
-### 11. 原点から遠い場所でカスタムアイテムを付与すると、アイコン・名前が既定に戻る
+### 11. 原点から遠い場所でカスタムアイテムを付与すると、アイコン・名前がデフォルトに戻る
 
 原点から15000cmより遠い所で、実行時に作ったアイテムを`AddItemDistribute`すると、アイコンなどがデフォルトの汎用武器になることがあります。
 

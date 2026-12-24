@@ -187,7 +187,7 @@ hold_to_activate_component<public> := class<final_super>(component):
 1. entityを作り、範囲にするメッシュ（コリジョンのプロファイルが重なりを通すもの）を付けます。
 2. 同じentityに`hold_to_activate_component`を付けます。
 3. `HoldSeconds`と`RestSeconds`を入れ、`LeaveRule`を選びます。
-4. 作動したときの動きは、別のcomponentで`ActivatedEvent`を購読して作ります。
+4. 作動したときの動きは、別のcomponentで`ActivatedEvent`をサブスクライブして作ります。
 
 ## 「こうしたい」のとき
 ### 作動したら壁を消したい

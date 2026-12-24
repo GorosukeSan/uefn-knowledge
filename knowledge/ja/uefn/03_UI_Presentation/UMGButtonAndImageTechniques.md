@@ -15,7 +15,7 @@ v42系では、`CreateWidgetBlueprint`の親に指定できるボタンは`UEFN_
 
 Custom Button（`UIFrameworkCustomButtonWidget`）はUserWidgetではないので継承できません。WBPの中に置いて使います。
 
-Loudの子WBPに子ウィジェットを足すと、親のツリーが置き換わって、親BPの処理が警告を出します。Loudを継承する場合はウィジェットを足さず、クラス既定値（text = ""、backgroundMaterial、borderMaterial）だけを変えてください。
+Loudの子WBPに子ウィジェットを足すと、親のツリーが置き換わって、親BPの処理が警告を出します。Loudを継承する場合はウィジェットを足さず、クラスデフォルト値（text = ""、backgroundMaterial、borderMaterial）だけを変えてください。
 
 ### 2. 透明ボタン + 下に重ねた画像 / TextBlock
 
@@ -49,7 +49,7 @@ texture型のVerseフィールドを、`MVVMK2Node_MakeBrushFromSoftTexture`を�
 
 はまりやすい所は次のとおりです。
 
-- ComponentMaskの既定はRGの両方なので、片軸のマスクになりません
+- ComponentMaskのデフォルトはRGの両方なので、片軸のマスクになりません
 - オフセットは、拡大する前に引きます
 - 作成直後の`CaptureAssetImage`は、シェーダーが未コンパイルで透明に写ります
 - Verseの`color`にはAが無いので、透明度は別のパラメータにします

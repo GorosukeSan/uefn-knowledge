@@ -3,7 +3,7 @@
 > 要約: 依存先がまだ準備できていない、後片付けが走る順番が分からない、という場合に、componentの各フックで何をするかを整理します。
 > 対象: UEFN v44.00
 
-Scene Graphのcomponentは、すぐ済む設定や購読を`OnBeginSimulation`で行います。待ちやループは`OnSimulate`、後始末は`OnSimulate`冒頭の`defer`と`OnEndSimulation`です。
+Scene Graphのcomponentは、すぐ済む設定やサブスクライブを`OnBeginSimulation`で行います。待ちやループは`OnSimulate`、後始末は`OnSimulate`冒頭の`defer`と`OnEndSimulation`です。
 
 まず知っておきたいのは、同じフェーズの中でどのcomponentが先に呼ばれるかは保証されないことです。プレイヤー管理などの依存先が、まだ準備できていないことがあります。また、`OnReceive`は`<suspends>`ではないので、中では待てません。
 
@@ -40,7 +40,7 @@ shutdown_order_component<public> := class<final_super>(component):
 ### 1. 各フックでやること
 | フック | やること |
 |---|---|
-| `OnBeginSimulation` | 先頭で`(super:)OnBeginSimulation()`を呼びます。購読・マテリアル設定・タグ付け・entity生成などの同期処理と、裏で動く物のような外部リソースの生成もここです |
+| `OnBeginSimulation` | 先頭で`(super:)OnBeginSimulation()`を呼びます。サブスクライブ・マテリアル設定・タグ付け・entity生成などの同期処理と、裏で動く物のような外部リソースの生成もここです |
 | `OnSimulate<suspends>` | 待ちとループ。冒頭の`defer:`を後始末のフックとして使います |
 | `OnReceive` | 条件のチェックと`event.Signal()`だけにします。戻り値は原則`false`です |
 | `OnEndSimulation` | `Cancel()` / `RemoveFromParent()` / `RemoveTag`をして、最後に`(super:)OnEndSimulation()`を呼びます。`OnBeginSimulation`で作った外部リソースもここで解放します |
@@ -96,7 +96,7 @@ session_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-`OnBeginSimulation`で購読して、`OnSimulate`で待ち、`OnEndSimulation`で解除する一通りの形です。`OnReceive`は条件を見てSignalするだけなので、時間のかかる処理は`OnSimulate`側のRunSessionに任せます。
+`OnBeginSimulation`でサブスクライブして、`OnSimulate`で待ち、`OnEndSimulation`で解除する一通りの形です。`OnReceive`は条件を見てSignalするだけなので、時間のかかる処理は`OnSimulate`側のRunSessionに任せます。
 
 ### 2. 子孫への送信や動き出しは1フレーム待つ
 `OnSimulate`の最初で`Sleep(0.0)`してから、SendDownや移動を始めます。同じentityの見た目のcomponentなどがそろう前に送ると、最初の知らせを取りこぼします。
@@ -116,7 +116,7 @@ session_component<public> := class<final_super>(component):
 
 digestの`GetComponent`には「AddedToScene / BeginSimulationのフェーズ中に呼ぶと、相手を同じフェーズまで進めてから返す」と書いてあります。v43.00のセッションでは、上のように並び順で結果が変わりました。
 
-配列の並び順で結果が変わるので、並び順には頼らないでください。フックの中で取った兄弟のcomponentは、設定値を読む程度にしておきます。相手の購読や初期化が済んでいる前提の処理は、`OnSimulate`の`Sleep(0.0)`の後で行いましょう。
+配列の並び順で結果が変わるので、並び順には頼らないでください。フックの中で取った兄弟のcomponentは、設定値を読む程度にしておきます。相手のサブスクライブや初期化が済んでいる前提の処理は、`OnSimulate`の`Sleep(0.0)`の後で行いましょう。
 
 ### 4. 依存先の初期化は「準備完了イベントをAwait」で待つ
 依存先のManagerが初期化されないとプレイヤー別のデータを引けない場合に、`Sleep(0.1)`を挟んで順番を作る実装はよくあります。実用的ですが、タイミング頼みです。

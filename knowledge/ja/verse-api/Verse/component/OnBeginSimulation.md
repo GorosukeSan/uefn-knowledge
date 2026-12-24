@@ -1,6 +1,6 @@
 # component.OnBeginSimulation
 
-> 要約: `component`が動き始めるときに1回呼ばれます。購読、初期の見た目、覚えておく値の準備など、すぐ終わる仕事を書く場所です。
+> 要約: `component`が動き始めるときに1回呼ばれます。サブスクライブ、初期の見た目、覚えておく値の準備など、すぐ終わる仕事を書く場所です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 `Sleep`や`Await`は使えません。待つ処理は、このすぐあとに始まる[OnSimulate](OnSimulate.md)に書きます。
@@ -45,7 +45,7 @@ area_occupancy_component<public> := class<final_super>(component):
 
 実行中に作ったプレハブを、この中で動かすのも避けます。根の`component`から`SetGlobalTransform`で動かすと、子の`entity`が元の場所に残りました（v43.00）。
 
-`entity`を別の親に移したときや、アイテムを`AddItem`でインベントリに入れたときは、もう一度呼ばれます（v44.10）。購読はサンプルのように`OnEndSimulation`で解除して、呼ばれた回数だけ増えないようにします。
+`entity`を別の親に移したときや、アイテムを`AddItem`でインベントリに入れたときは、もう一度呼ばれます（v44.10）。サブスクライブはサンプルのように`OnEndSimulation`で解除して、呼ばれた回数だけ増えないようにします。
 
 ## 宣言
 ```verse

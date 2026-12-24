@@ -1,7 +1,60 @@
 # sentry_device
 
-> 要約: スポーンした場所で、範囲に入ったプレイヤーを通常は攻撃するAIボットを生成するデバイス。警戒・攻撃・撃破などのイベントを持つ。
+> 要約: 置いた場所を守り、近づいたプレイヤーを攻撃するボットを出すデバイスです。チームや警戒の状態をVerseから変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+入口の番兵や、ハッキングして味方にできる砲台のような仕掛けに使います。歩き回って探す敵にするなら[guard_spawner_device](../guard_spawner_device/README.md)です（[敵を出すデバイスの選び方](../creature_spawner_device/README.md)）。
+
+## 使い方
+次の例は、端末を長押しすると、20秒だけ自分のチームの味方になるセントリーです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+sentry_hack_device := class(creative_device):
+
+    @editable
+    Terminal:button_device = button_device{}
+
+    @editable
+    Sentry:sentry_device = sentry_device{}
+
+    @editable
+    HoldSeconds:float = 3.0
+
+    @editable
+    AllySeconds:float = 20.0
+
+    OnBegin<override>()<suspends>:void =
+        Terminal.SetInteractionTime(HoldSeconds)
+        loop:
+            Hacker := Terminal.InteractedWithEvent.Await()
+            Terminal.Disable()
+            Sentry.JoinTeam(Hacker)
+            Sleep(AllySeconds)
+            Sentry.ResetTeam()
+            Terminal.Enable()
+```
+
+`JoinTeam`は、渡した人と同じチームに入れる関数です。元のチームへ戻すには`ResetTeam`を呼びます。元のチームを自分で控えておく必要はありません。
+
+### 見逃す、追わせる
+ステルスの場面では、次の3つを組み合わせます。
+
+- `Pacify`: 攻撃しない状態にします。開始前のムービー中などに使います。
+- `EnableAlert`: 警戒できる状態に戻します。`Pacify`で止めたセントリーを、また動かすときに呼びます。
+- `Target(Agent)`: 狙う相手を決めます。セントリーと同じチームの人は狙いません。
+
+### 状態の変化を受け取る
+見つかると`AlertedEvent`、攻撃されると`AttackingEvent`で、その相手が届きます。警戒が解けたときの`ExitsAlertEvent`は、人を渡しません。
+
+## 動きと注意点
+- `EliminatedEvent`は倒した人を渡しますが、人以外が倒したときは`false`です。
+- `EntersAlertCooldownEvent`は、狙う相手をすべて見失い、警戒のクールダウンに入ったときに届きます。digestのコメントには「警戒状態に入ったとき」とありますが、見つかった合図ではありません。見つかった合図には、相手も分かる`AlertedEvent`を使います。
+- デフォルトでは、倒されても1秒後に復活します（「タイマーに合わせてリスポーンする」（*Respawn on a Timer*））。「倒したら先へ進める」という場面や、`DestroySentry`で片付けたい場面では、オフにしておきます。
 
 ## 宣言
 ```verse
@@ -64,26 +117,26 @@ sentry_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AlertedEvent` | `AlertedEvent<public>:listenable(agent) = external {}` | sentry が `agent` に気づいて警戒したときに通知する。sentry を警戒させた `agent` を送る。 |
-| `ExitsAlertEvent` | `ExitsAlertEvent<public>:listenable(tuple()) = external {}` | sentry が警戒状態を抜けたときに通知する。 |
-| `EntersAlertCooldownEvent` | `EntersAlertCooldownEvent<public>:listenable(tuple()) = external {}` | sentry が警戒状態に入ったときに通知する。 |
-| `AttackingEvent` | `AttackingEvent<public>:listenable(agent) = external {}` | sentry が `agent` を攻撃したときに通知する。攻撃されている `agent` を送る。 |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(?agent) = external {}` | sentry が脱落したときに通知する。sentry を脱落させた `agent` を送る。agent 以外に脱落させられた場合は `false` が返る。 |
-| `EliminatingACreatureEvent` | `EliminatingACreatureEvent<public>:listenable(tuple()) = external {}` | sentry がクリーチャーを脱落させたときに通知する。 |
-| `EliminatingAgentEvent` | `EliminatingAgentEvent<public>:listenable(agent) = external {}` | sentry が `agent` を脱落させたときに通知する。sentry に脱落させられた `agent` を送る。 |
+| `AlertedEvent` | `listenable(agent)` | セントリーに見つかった人を渡す。 |
+| `ExitsAlertEvent` | `listenable(tuple())` | 警戒が解けたときに届く。 |
+| `EntersAlertCooldownEvent` | `listenable(tuple())` | 狙う相手をすべて見失ったときに届く。 |
+| `AttackingEvent` | `listenable(agent)` | 攻撃されている人を渡す。 |
+| `EliminatedEvent` | `listenable(?agent)` | セントリーを倒した人を渡す。人以外なら`false`。 |
+| `EliminatingACreatureEvent` | `listenable(tuple())` | セントリーがクリーチャーを倒したときに届く。 |
+| `EliminatingAgentEvent` | `listenable(agent)` | セントリーに倒された人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
 | `Enable` | このデバイスを有効にする。 |
 | `Disable` | このデバイスを無効にする。 |
-| `Spawn` | セントリーをスポーンする。 |
-| `DestroySentry` | 現在のセントリーを破壊する。 |
-| `JoinTeam` | セントリーを `Agent` と同じチームにする。 |
-| `ResetTeam` | セントリーをデバイスオプションで指定された元のチームへ戻す。 |
-| `Pacify` | セントリーをなだめ状態にして、警戒（攻撃）状態に入らないようにする。 |
-| `EnableAlert` | セントリーを警戒状態にする。 |
-| `Target` | セントリーに `Agent` を標的にさせる。セントリーと同じチームのエージェントは標的にしない。 |
-| `ResetAlertCooldown` | 警戒状態をリセットする。 |
+| `Spawn` | セントリーを出す。 |
+| `DestroySentry` | 今いるセントリーを壊す。 |
+| `JoinTeam` | 渡した人と同じチームにする。 |
+| `ResetTeam` | 設定で決めた元のチームに戻す。 |
+| `Pacify` | 攻撃しない状態にする。 |
+| `EnableAlert` | 警戒できる状態に戻す。`Pacify`を解くときに使う。 |
+| `Target` | 狙う相手を決める。同じチームの人は狙わない。 |
+| `ResetAlertCooldown` | 警戒の状態をリセットする。 |

@@ -1,7 +1,74 @@
 # roly_poly_spawner_device
 
-> 要約: ローリーポーリーをスポーンさせるデバイス。自動リスポーン、リスポーン遅延、無敵、最大体力、エネルギーなどを設定できる。
+> 要約: 乗って転がれる生き物、ローリーポリーを出すデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+生き物に乗って走るレースや、怯えた相手をなだめて仲間にする場面に使います。ふつうの乗り物なら[vehicle_spawner_device](../vehicle_spawner_device/README.md)、敵や動物なら[敵を出すデバイスの選び方](../creature_spawner_device/README.md)を見てください。
+
+1台が同時に出すのは1体だけです。何匹も走らせたいときは、その数だけ置きます。
+
+## 使い方
+次の例は、ボタンを押した人をローリーポリーに乗せます。いなければ、先に出してから乗せます。逃げてしまったら5秒後に新しく出ます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+roly_poly_ride_device := class(creative_device):
+
+    @editable
+    CallButton:button_device = button_device{}
+
+    @editable
+    Spawner:roly_poly_spawner_device = roly_poly_spawner_device{}
+
+    OnBegin<override>()<suspends>:void =
+        set Spawner.UnlimitedEnergy = true
+        set Spawner.CanBeFrightened = false
+        set Spawner.AutomaticRespawn = true
+        set Spawner.RespawnDelay = 5.0
+        Spawner.Enable()
+        loop:
+            Rider := CallButton.InteractedWithEvent.Await()
+            if (not Spawner.GetActiveRolyPoly[]?):
+                SpawnAndWait()
+            Spawner.Ride(Rider)
+
+    SpawnAndWait()<suspends>:void =
+        # 待ち始めてから出すので、合図を取りこぼさない
+        race:
+            Spawner.SpawnEvent.Await()
+            block:
+                Spawner.Spawn()
+                # 出なかったときに、いつまでも待たない
+                Sleep(3.0)
+```
+
+ふるまいは、設定ではなくVerseのフィールドでも変えられます。例で決めているのは次の3つです。
+
+- `UnlimitedEnergy`: 転がり続けても疲れて去らない
+- `CanBeFrightened`: 攻撃されても丸まらない
+- `AutomaticRespawn`と`RespawnDelay`: 逃げた後に、自動で次を出す
+
+`Spawn`を呼ぶのは、1体もいないときだけです。`Spawn`は今いる1体を去らせるので、毎回呼ぶと、ほかの人が乗っている最中でも消えてしまいます。出たことは`SpawnEvent`で確かめてから`Ride`を呼びます。
+
+`Ride`は乗せようと試みる関数で、結果を返しません。実際に乗ったことは`RideEvent`で受けます。
+
+### 今いる1体を操作する
+体力やエネルギーを変えるには、`GetActiveRolyPoly`で[roly_poly](../roly_poly/README.md)を受け取ります。`<decides>`で、しかも`?roly_poly`を返すので、`[]`と`?`の両方を付けます。
+
+```verse
+# 乗っている間に、エネルギーを満タンに戻す
+if (RolyPoly := Spawner.GetActiveRolyPoly[]?):
+    set RolyPoly.Energy = 100.0
+```
+
+## 動きと注意点
+- `Spawn`は、今いる1体を去らせてから新しく出します。無効のときに呼んでも、何も起きません。
+- `Dismiss`で去らせたときも、`AutomaticRespawn`が`true`なら次が出ます。完全に終わらせるなら`Disable`を呼びます。
+- 怯えて丸まったときの`FrightenEvent`と、また開いたときの`SootheEvent`は、`?agent`を渡します。
 
 ## 宣言
 ```verse
@@ -94,36 +161,36 @@ roly_poly_spawner_device<public> := class<concrete><final>(creative_device_base,
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AutomaticRespawn` | `var AutomaticRespawn<public>:logic = external {}` | true なら、spawner が有効な間に Roly Poly が逃げると、RespawnDelay の後に新しい Roly Poly が出現する。 |
-| `RespawnDelay` | `var RespawnDelay<public>:float = external {}` | AutomaticRespawn が true の場合に、逃げた後の再出現まで待つ秒数。 |
-| `SpawnOnEnabled` | `var SpawnOnEnabled<public>:spawn_on_enable_behavior = external {}` | Never でなければ、spawner を有効化するとすぐに Roly Poly が出現する。IfNone は、活動中の Roly Poly がいない場合にだけ出現させる。 |
-| `DismissOnDisabled` | `var DismissOnDisabled<public>:logic = external {}` | true なら、spawner を無効化すると活動中の Roly Poly がすぐに退去する。 |
-| `Invulnerable` | `var Invulnerable<public>:logic = external {}` | Roly Poly が攻撃を受けてもダメージを受けるかどうかを決める。 |
-| `MaxHealth` | `var MaxHealth<public>:float = external {}` | Roly Poly が逃げ出すまでに受けるダメージ量を決める。 |
-| `UnlimitedEnergy` | `var UnlimitedEnergy<public>:logic = external {}` | Roly Poly が転がり回った後に疲れて去るかどうかを決める。 |
-| `StartingEnergy` | `var StartingEnergy<public>:float = external {}` | Roly Poly が出現するときのエネルギー量を決める。 |
-| `CanBeFrightened` | `var CanBeFrightened<public>:logic = external {}` | Roly Poly が攻撃されたときに丸まって隠れるかどうかを決める。 |
-| `StartFrightened` | `var StartFrightened<public>:logic = external {}` | Roly Poly が丸まった状態で出現するかどうかを決める。 |
-| `SelfSootheEnabled` | `var SelfSootheEnabled<public>:logic = external {}` | 怯えた Roly Poly が自分から丸まりを解くかどうかを決める。 |
-| `SelfSootheTime` | `var SelfSootheTime<public>:float = external {}` | Roly Poly が丸まって隠れたまま、自分から丸まりを解くまでの時間（秒）を決める。 |
-| `SootheTime` | `var SootheTime<public>:float = external {}` | Roly Poly が丸まりを解くまでに、プレイヤーがなだめる必要がある時間（秒）を決める。 |
-| `BuckPlayerWhenDamaged` | `var BuckPlayerWhenDamaged<public>:logic = external {}` | Roly Poly がダメージを受けたときに、乗っているプレイヤーを降ろすかどうかを決める。 |
-| `SpawnEvent` | `SpawnEvent<public>:listenable(tuple()) = external {}` | この device が Roly Poly を出現または再出現させたときに通知する。 |
-| `FleeEvent` | `FleeEvent<public>:listenable(tuple()) = external {}` | 出現した Roly Poly が逃げたときに通知する。 |
-| `RideEvent` | `RideEvent<public>:listenable(agent) = external {}` | 出現した Roly Poly に 'agent' が入ったときに通知する。Roly Poly に入った 'agent' を送る。 |
-| `DismountEvent` | `DismountEvent<public>:listenable(agent) = external {}` | 出現した Roly Poly から 'agent' が出たときに通知する。Roly Poly から出た 'agent' を送る。 |
-| `FrightenEvent` | `FrightenEvent<public>:listenable(?agent) = external {}` | 'agent' が原因で、出現した Roly Poly が丸まって隠れたときに通知する。 |
-| `SootheEvent` | `SootheEvent<public>:listenable(?agent) = external {}` | 怯えた後の出現した Roly Poly を、'agent' が丸まりを解かせたときに通知する。 |
+| `AutomaticRespawn` | `logic` | 逃げた後に、`RespawnDelay`秒たつと次を出すか。 |
+| `RespawnDelay` | `float` | 次を出すまでの秒数。 |
+| `SpawnOnEnabled` | `spawn_on_enable_behavior` | 有効にしたときにすぐ出すか。`IfNone`は、いないときだけ出す。 |
+| `DismissOnDisabled` | `logic` | 無効にしたときに、今いる1体を去らせるか。 |
+| `Invulnerable` | `logic` | 攻撃を受けてもダメージを受けないようにするか。 |
+| `MaxHealth` | `float` | どれだけダメージを受けると逃げ出すか。 |
+| `UnlimitedEnergy` | `logic` | 転がっても疲れないようにするか。 |
+| `StartingEnergy` | `float` | 出たときのエネルギー。 |
+| `CanBeFrightened` | `logic` | 攻撃されると丸まって隠れるか。 |
+| `StartFrightened` | `logic` | 丸まった状態で出すか。 |
+| `SelfSootheEnabled` | `logic` | 丸まった後、自分で開くか。 |
+| `SelfSootheTime` | `float` | 自分で開くまでの秒数。 |
+| `SootheTime` | `float` | プレイヤーがなだめて開くまでの秒数。 |
+| `BuckPlayerWhenDamaged` | `logic` | ダメージを受けたときに、乗っている人を降ろすか。 |
+| `SpawnEvent` | `listenable(tuple())` | 出たときに届く。 |
+| `FleeEvent` | `listenable(tuple())` | 逃げたときに届く。 |
+| `RideEvent` | `listenable(agent)` | 乗った人を渡す。 |
+| `DismountEvent` | `listenable(agent)` | 降りた人を渡す。 |
+| `FrightenEvent` | `listenable(?agent)` | 怯えて丸まったときに届く。原因の人がいれば渡す。 |
+| `SootheEvent` | `listenable(?agent)` | なだめられて開いたときに届く。なだめた人がいれば渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | スポナーを有効にする。有効な間、スポナーは最大1体のアクティブなローリーポリーを維持する。 |
-| `Disable` | スポナーを無効にし、（`DismissOnDisabled` が `true` なら）アクティブなローリーポリーを解除して、以降のスポーンを止める。保留中のリスポーンタイマーもキャンセルされる。 |
-| `IsEnabled` | スポナーが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
-| `Spawn` | ローリーポリーを今すぐスポーンする。すでにアクティブなものがいれば先に解除してからスポーンする。スポナーが無効の場合は何もしない。 |
-| `Dismiss` | アクティブなローリーポリーがいれば解除する。`AutomaticRespawn` が `true` なら、`RespawnDelay` 秒のリスポーンタイマーが作られる。 |
-| `Ride` | `Agent` を、スポーンしたローリーポリーの乗り手にしようと試みる。 |
-| `GetActiveRolyPoly` | 現在アクティブなローリーポリーを `?roly_poly` として返す。失敗することがある（`<decides>`）。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。待っていた次の1体も出なくなる。 |
+| `IsEnabled` | 有効なら成功する。 |
+| `Spawn` | 今いる1体を去らせて、新しく出す。 |
+| `Dismiss` | 今いる1体を去らせる。 |
+| `Ride` | 渡した人を乗せようとする。 |
+| `GetActiveRolyPoly` | 今いる1体を`?roly_poly`で返す。 |

@@ -1,7 +1,57 @@
 # camera_component
 
-> 要約: カメラの物理的な本体・レンズや撮影上の特性を表す抽象コンポーネント。
+> 要約: Scene Graphのカメラすべての基底クラスです。置いた位置と向きから景色を写し、ほかのカメラとの切り替わり方もここで決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+固定視点や見せ場のように、Fortniteの標準とは違う所から写したいときに使います。このクラスは`abstract`なので、`entity`に付けるのは次のどれかです。
+
+| 写し方 | component |
+| --- | --- |
+| 遠くの物ほど小さく写る、普通のカメラ | [perspective_camera_component](../perspective_camera_component/README.md) |
+| 遠近を付けずに写す（見下ろし、横スクロール） | [orthographic_camera_component](../orthographic_camera_component/README.md) |
+| 焦点距離やセンサーの大きさで画角を決める | [physical_camera_component](../physical_camera_component/README.md) |
+
+コードを書かずに固定点や一人称へ切り替えるだけなら、カメラのデバイス（[gameplay_camera_device](../../Fortnite/gameplay_camera_device/README.md)）でも足ります。
+
+## 使い方
+カメラは、置いただけでは画面に出ません。プレイヤーの[camera_director_component](../camera_director_component/README.md)に`AddCamera[]`で渡すと、そのプレイヤーの画面に写ります。
+
+切り替わり方を変えるには、カメラを継承して`GetEnterTransition`と`GetExitTransition`をオーバーライドします。次のカメラは、入るときは1秒かけてなめらかに寄り、ほかのカメラへ出るときは一瞬で切り替わります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 見せ場に置くカメラ。perspective_camera_componentの代わりにentityへ付ける
+reveal_camera_component<public> := class(perspective_camera_component):
+    @editable
+    EnterSeconds<public>:float = 1.0
+
+    # ほかのカメラから、このカメラへ入るとき
+    GetEnterTransition<override>(SourceCamera:camera_component)<transacts><decides>:camera_transition =
+        camera_transition{Blend := camera_mode_blend_smoothstep{}, Duration := EnterSeconds}
+
+    # このカメラから、ほかのカメラへ出るとき
+    GetExitTransition<override>(DestinationCamera:camera_component)<transacts><decides>:camera_transition =
+        camera_transition{Blend := camera_mode_blend_pop{}, Duration := 0.0}
+```
+
+この二つは自分で呼ぶ関数ではなく、切り替わるときにカメラの仕組みから呼ばれます。決まる順番は次のとおりです。
+
+1. 出ていくカメラの`GetExitTransition`が成功すれば、それを使います。
+2. 失敗したら、入ってくるカメラの`GetEnterTransition`を使います。
+3. それも失敗したら、ブレンドせずに切り替わります。
+
+オーバーライドしなければ、出る側はいつも失敗し、入る側は0.2秒の`camera_mode_blend_linear`を返します。つまり、普段は入ってくるカメラが決めます。出る側をオーバーライドすると行き先のカメラの設定より優先されるので、「このカメラから出るときは必ずこうしたい」という場合だけにしてください。引数のカメラを見れば、相手ごとに切り替わり方を分けることもできます。
+
+### 見え方をあとから加工する
+追従、揺れ、壁よけなどは`CameraModifiers`にモディファイアを積んで作ります。モディファイアの選び方は[camera_modifier](../camera_modifier/README.md)にまとめています。
+
+## 動きと注意点
+- 一つの`entity`に付くカメラは一つです。v44.00でperspectiveとorthographicを一緒に`AddComponents`へ渡すと、付いたのはperspectiveだけでした。写し方を切り替えたいときは、`entity`を分けます。
+- `NearClippingPlaneDistance`は、これより手前の物を写さない距離（cm）です。`false`ならデフォルトの設定になり、v44.00ではどのカメラも最初は`false`でした。負の値もそのまま入ってしまうので、計算した値を入れるなら0より大きいことを確かめておきます。
 
 ## 宣言
 ```verse
@@ -31,26 +81,18 @@ camera_component<native><public> := class<final_super><abstract>(component):
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CameraModifiers` `@editable` | `CameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | camera modifier は、独自のロジックでカメラの挙動を変える仕組み。camera modifier の Evaluate 関数は、（それまでに実行されたすべての modifier を反映した）現在のカメラの状態を受け取り、出力したいカメラの状態を返す。 |
-| `NearClippingPlaneDistance` `@editable` | `var NearClippingPlaneDistance<native><public>:?float = external {}` | ニアクリッピング面の距離（センチメートル）を必要に応じて上書きする。未設定ならデフォルト設定を使う。 |
+| `CameraModifiers` `@editable` | `modifier_stack(camera_state)` | このカメラの見え方を順に加工するモディファイアの列。 |
+| `NearClippingPlaneDistance` `@editable` | `?float` | これより手前を写さない距離（cm）。`false`ならデフォルトの設定。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetExitTransition](GetExitTransition.md) | このカメラから DestinationCamera へ切り替わるときの遷移を返す（既定は失敗し、行き先の GetEnterTransition が使われる）。 |
-| [GetEnterTransition](GetEnterTransition.md) | SourceCamera からこのカメラへ切り替わるときの遷移を返す（既定は短い線形ブレンド）。失敗すると遷移なしで切り替わる。 |
+| `GetEnterTransition` | ほかのカメラから入るときの切り替わり方を返す。オーバーライドして使う。 |
+| `GetExitTransition` | ほかのカメラへ出るときの切り替わり方を返す。オーバーライドして使う。 |
 
-## 挙動のまとめ
-- `NearClippingPlaneDistance:?float` の既定は 4 種とも `false`（未設定 = 既定の設定を使う）（v44.00）。
-- `NearClippingPlaneDistance` は `option{5.0}` / `option{-3.0}` / `false` をそのまま読み返せた。負の値も弾かない（v44.00）。
-- 1 つの entity に perspective と orthographic を 1 回の AddComponents で両方渡すと、camera_component は 1 つしか付かず、後の orthographic は `GetComponent` で見つからない（v44.00）。
-- component が持つ `CameraModifiers` の `Evaluate` は、入力の RenderLocation をカメラの entity の位置で置き換えて返した（入力 Up=1 → entity の位置 (0, 2000, -800)）（v44.00）。
-
-## 実機での挙動
-- v44.00: `4 種のカメラの NearClippingPlaneDistance の既定値` → `persp=none ortho=none phys=none director=none`
-- v44.00: `perspective の NearClippingPlaneDistance に 5 / -3 / false を set して読み返す` → `set5=5.000000 setMinus3=-3.000000 setFalse=none`
-- v44.00: `perspective の CameraModifiers（component が持つ stack）に Up+100 を積んで Evaluate（入力 Up=1）` → `empty=(0.000000,2000.000000,-800.000000) withShift=(0.000000,2000.000000,-800.000000) afterCancel=(0.000000,2000.000000,-800.000000)`
-- v44.00: `entity に付いた camera_component の数と、4 種のキャスト` → `cameraComponentsOnEntity=1 isCam0=t directorIsCam=t perspIsDirector=f`
-- v44.00: `1 つの entity に perspective と orthographic を両方 AddComponents` → `sameEntityTwoKinds cameraComponents=1 getPersp=t getOrtho=f`
+## 関連
+- [camera_transition](../camera_transition/README.md)
+- [Scene Graphのカメラ](../../../uefn/03_UI_Presentation/SceneGraphCamera.md)
+- [カメラの公開可否と選び方](../../../uefn/04_Gameplay_Platform/CameraDevicesForPublishing.md)

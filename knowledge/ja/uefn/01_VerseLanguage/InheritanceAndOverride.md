@@ -81,20 +81,20 @@ SetRespawn((local:)Respawn:logic):void =   # 同名のメソッド Respawn が�
 とはいえ自分のコードでは、まず名前を具体的にする方が読みやすいです（→ [NameResolutionAndModules](NameResolutionAndModules.md)の1）。
 
 ### 5. `<final>` / `<unique>` / interfaceの性質
-`<final>`はクラス（継承の禁止）、メソッド（以後overrideの禁止）、フィールド（アーキタイプで上書きできない。既定値が必須）に付けられます。
+`<final>`はクラス（継承の禁止）、メソッド（以後overrideの禁止）、フィールド（アーキタイプで上書きできない。デフォルト値が必須）に付けられます。
 
 クラスに付けるときは、`my_class := class<final>:`のようにclassの方に書いてください。`my_class<final> := class:`と識別子の側に書くと、v44.10の型チェッカーでは3596になります。v43.00ではエラーにならずに無視されて、継承できるままでした。interfaceやstructの型そのものに付けると3596です。interfaceのメンバーに付けると実装が必須になり、継承先にも伝わります。
 
-`<unique>`の無いクラスは`=`で比較できず、mapのキーにもできません。`<unique>`を付けると同一性で比べられます。`<unique>`なinterfaceを1つ実装すれば、クラスもuniqueになります。既定値にuniqueなインスタンスを書いても、生成されたオブジェクトはそれぞれ別のインスタンスを持ちます。
+`<unique>`の無いクラスは`=`で比較できず、mapのキーにもできません。`<unique>`を付けると同一性で比べられます。`<unique>`なinterfaceを1つ実装すれば、クラスもuniqueになります。デフォルト値にuniqueなインスタンスを書いても、生成されたオブジェクトはそれぞれ別のインスタンスを持ちます。
 
-interfaceは、既定値付きのフィールド、本体付きのメソッド、`var`を持てます。2つのinterfaceが同じ名前のフィールドを持つと別々の実体になるので、`(iface_a:)Power`のように区別します。ダイヤモンド継承はできますが、`class(i, i)`のように同じinterfaceを直接2回書くと3592になります。
+interfaceは、デフォルト値付きのフィールド、本体付きのメソッド、`var`を持てます。2つのinterfaceが同じ名前のフィールドを持つと別々の実体になるので、`(iface_a:)Power`のように区別します。ダイヤモンド継承はできますが、`class(i, i)`のように同じinterfaceを直接2回書くと3592になります。
 
 ### 6. `<final_super>`は「系統」を固定する
 `<final_super>`は継承を禁止するものではありません。「このクラスと子孫の間に、中間のクラスを挟めない」ことを保証します。
 
 `GetCastableFinalSuperClass[base, Instance]`は、baseを直接継承している`<final_super>`クラス（系統の代表）を返して、無ければ失敗します。Scene Graphのcomponentが「種類ごとに1つ」を判定する仕組みの土台です。
 
-### 7. `description_component`の派生で、messageの既定値を上書きしない
+### 7. `description_component`の派生で、messageのデフォルト値を上書きしない
 アイテムごとに`description_component`の派生を作って、`var Name<override>:message = 定数`で名前を持たせると、UEFNの外で動かすスタンドアロンの型チェッカーは通るのに、UEFNのBuildAllではエラーになります（v43.10）。digestの宣言は`var Name<override>:message = external {}`です。
 
 `OnAddedToScene`で、`(super:)OnAddedToScene()`の後に`set`する形にすると通ります。

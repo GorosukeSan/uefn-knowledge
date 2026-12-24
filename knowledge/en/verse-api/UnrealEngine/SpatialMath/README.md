@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## When to use it
-This module is marked as deprecated as of v44.00. Write new code with [/Verse.org/SpatialMath](../../Verse/SpatialMath/README.md) and limit this one to cases like these:
+This module is marked as deprecated as of v44.00, and Epic has announced that using it will produce warnings from v45.00. Write new code with [/Verse.org/SpatialMath](../../Verse/SpatialMath/README.md) and limit this one to cases like these:
 
 - Receiving a value from an API that returns the old types, such as `GetTransform()`
 - Reading save data stored as the old `vector3`, or `@editable` values already placed in a level

@@ -21,10 +21,10 @@ entity / component の組み立て方、イベントの流れ、ライフサイ�
 - [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md) — タグと interface キャストによる疎結合な発見
 - [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md) — 通知の順序と「受け付けたら完了する」約束（合図・待ち・確定判定）
 
-## ライフサイクル・購読
+## ライフサイクル・サブスクライブ
 - [ComponentLifecycle](ComponentLifecycle.md) — component のライフサイクル（OnBeginSimulation / OnSimulate / OnReceive / OnEndSimulation）
 - [CallOrder](CallOrder.md) — componentとインベントリはどの順で呼ばれるか
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md) — 購読と cancelable の管理（寿命ごとに分ける）
+- [SubscriptionAndCancelables](SubscriptionAndCancelables.md) — サブスクライブと cancelable の管理（寿命ごとに分ける）
 - [LifecycleLayersAndSingleTermination](LifecycleLayersAndSingleTermination.md) — ライフサイクルの層分けと「必ず通る 1 本の終端」
 - [InitializationAndSelfHealing](InitializationAndSelfHealing.md) — 初期化で取ってよいもの・再構築で古くなる参照・定期見張り
 - [SharedResourceRefCountOwner](SharedResourceRefCountOwner.md) — 共有デバイス・共有設定の「持ち主」を 1 つ作る（人ごとの参照カウント）
@@ -59,5 +59,6 @@ entity / component の組み立て方、イベントの流れ、ライフサイ�
 - [SceneGraphInputSubscription](SceneGraphInputSubscription.md) — Scene Graph Input（entity が入力を scene_event で受ける。v44.00 では experimental）
 - [NavigationFindPath](NavigationFindPath.md) — Scene Graph Navigation の経路探索（FindPath。v44.00 では experimental）
 - [MeshCollision](MeshCollision.md) — 見えない壁を作る（人が止まるかはQueryableで決まる）
+- [Raycast](Raycast.md) — 線を飛ばして、視線の先や弾の当たる所を調べる（効く設定と、相手の絞り方）
 - [MeshPartHandle](MeshPartHandle.md) — 当たった相手が誰かをhandleから調べる
 - [AbilityParticles](AbilityParticles.md) — Niagaraの素材をVerseだけで手や頭に付ける

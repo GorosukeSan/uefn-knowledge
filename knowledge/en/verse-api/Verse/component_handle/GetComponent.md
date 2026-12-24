@@ -1,37 +1,38 @@
 # component_handle.GetComponent
 
-> Summary: component_handle.GetComponent
+> Summary: Returns the `component` a handle refers to, or fails when it cannot.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/component_handle(t)`
+
+## How to use it
+Call it when you want to act on the other side's `component`, for example to recolor the mesh that was hit. If you only need to know which `entity` it was, [GetEntity](../entity_handle/GetEntity.md) is enough.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Hides every mesh that overlaps
+HideOverlapping(Center:entity):void =
+    for:
+        Hit : Center.FindOverlapHits()
+        Mesh := Hit.TargetMeshHandle.GetComponent[]
+        Mesh.IsInScene[]
+    do:
+        set Mesh.Visible = false
+```
+
+From a [mesh_part_handle](../mesh_part_handle/README.md) you get a `mesh_component`. Cast again if you need a specific mesh type.
+
+## Behavior and notes
+It fails in these cases (v43.12).
+
+- The other side was not a mesh, as with a character. `GetEntity[]` still succeeds.
+- `SourceMeshHandle` from a search where you passed a shape such as `collision_sphere`. A shape has no `component`.
+
+It succeeds even after the other side has left the scene. If you kept the handle for later, check `IsInScene[]` first, as above.
 
 ## Declaration
 ```verse
 # /Verse.org/SceneGraph/component_handle(t)
 GetComponent<public>()<decides><reads>:t = external {}
-```
-
-## Arguments and return values
-- No arguments.
-- Return value: `t` (in `mesh_part_handle`, `mesh_component`). To get a specific mesh type, cast it as in `cube[C]`.
-
-## Failures and effects
-- `<decides>`. Because it is `<reads>`, it cannot be called from `<computes>`, but can be called from `<transacts>`.
-- When it fails (v43.12):
-  - `SourceMeshHandle` of a query that was passed a volume (`collision_sphere` / `collision_point`, etc.). In this case `SourceComponent` is also false.
-  - `TargetMeshHandle` when the other side is a component that is not a mesh (applied to a character). `GetEntity[]` succeeds.
-- When it keeps succeeding: after the other side was removed from the scene. The `IsInScene[]` of the returned component failed.
-
-## Behavior in the editor (v43.12)
-- Overlap / Sweep between entities:
-  - `SourceMeshHandle.GetComponent[]` = the mesh of the entity that called the query. The same as `overlap_hit.SourceComponent`.
-  - Same as `TargetMeshHandle.GetComponent[]` = `TargetComponent`.
-
-## Notes
-- It is still returned after removal, so when you take it from a held handle, check `IsInScene[]`.
-
-## Example
-```verse
-for (Hit : Self.Entity.FindOverlapHits()):
-    if (MyMesh := Hit.SourceMeshHandle.GetComponent[], OtherMesh := Hit.TargetMeshHandle.GetComponent[]):
-        # Which of your meshes overlapped which of the other's meshes
-        OnPartOverlap(MyMesh, OtherMesh)
 ```

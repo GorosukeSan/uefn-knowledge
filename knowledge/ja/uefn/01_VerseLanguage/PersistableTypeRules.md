@@ -55,7 +55,7 @@ grid_pos<public> := struct<persistable>:
     X<public>:int = 0
     Y<public>:int = 0
 
-# セーブデータ本体は class<final><persistable>。var・親クラス・<unique> は持たない。既定値はリテラル
+# セーブデータ本体は class<final><persistable>。var・親クラス・<unique> は持たない。デフォルト値はリテラル
 profile_data<public> := class<final><persistable>:
     Version<public>:int = 1
     Coins<public>:int = 0
@@ -79,7 +79,7 @@ WithReward<public>(Src:profile_data, Kind:reward_kind, Amount:int)<transacts>:pr
 # 報酬を記録する。報酬を渡す処理から if の条件で呼ぶ。失敗したら書き込みごと取り消される
 SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transacts>:void =
     Player.IsActive[]
-    Current := Profiles[Player] or profile_data{}   # 未保存なら既定値
+    Current := Profiles[Player] or profile_data{}   # 未保存ならデフォルト値
     set Profiles[Player] = WithReward(Current, Kind, Amount)
 ```
 （型チェック済み・v44.00）
@@ -89,14 +89,14 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 ### 5. 保存先
 保存先は、モジュールスコープの`var X:weak_map(player, t)`です。プレイヤーが参加すると、保存済みのデータがすべての永続weak_mapに読み込まれます。キーを1つ書き換えると、その値が次のセッション用に保存されます。
 
-初めて来たプレイヤーには保存データが無いので、読むときは必ず「あれば使う、無ければ既定値」にしてください。全プレイヤー分が参加時に読み込まれるため、1人あたりのデータ量は抑えておきましょう。また、永続weak_mapは全体の読み取りや`set M = map{}`での全置換ができず、1エントリずつ扱います。
+初めて来たプレイヤーには保存データが無いので、読むときは必ず「あれば使う、無ければデフォルト値」にしてください。全プレイヤー分が参加時に読み込まれるため、1人あたりのデータ量は抑えておきましょう。また、永続weak_mapは全体の読み取りや`set M = map{}`での全置換ができず、1エントリずつ扱います。
 
 persistent varの数は、プロジェクト全体で6個が上限です。そのうちクラス以外の値のweak_mapは3個までで、超えると3502になります（[WeakMapScopes](WeakMapScopes.md)）。単純な値をweak_mapごとに分けず、persistableクラス1つのフィールドとしてまとめて持つのがオススメです。
 
 ### 6. 公開後に変えられること・変えられないこと
 | 種類 | できる | できない |
 |---|---|---|
-| persistable class | 既定値付きフィールドの追加（旧データは既定値で補われる） | フィールドの削除・型変更 |
+| persistable class | デフォルト値付きフィールドの追加（旧データはデフォルト値で補われる） | フィールドの削除・型変更 |
 | persistable struct | — | フィールドの追加・削除 |
 | `enum<open><persistable>` | 値の追加 | 値の削除 |
 | `enum<persistable>`（closed） | — | 値の追加、openへの変更 |

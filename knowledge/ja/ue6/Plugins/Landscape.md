@@ -9,7 +9,7 @@ Landscapeはエンジン本体の機能なので、プラグインを有効に�
 |---|---|---|
 | Landscape Patch | メッシュなどに付けて動かすと、地形が追従するパッチ | 正式版 |
 | Landmass | 地形ブラシ（Waterが依存） | フォルダはExperimental |
-| Virtual Heightfield Mesh | RVTの高さから遠景まで細かく描く。地形データは持たない | Experimental、既定で無効 |
+| Virtual Heightfield Mesh | RVTの高さから遠景まで細かく描く。地形データは持たない | Experimental、デフォルトで無効 |
 | Mesh Partition | 大規模なメッシュ地形。Landscapeとは別の仕組み | Experimental |
 
 ## Pythonでレイヤーを操作する
@@ -49,7 +49,7 @@ for layer in ss.get_edit_layer_names(land):     # 下から順
 
 塗りたいのに塗れないときは、Procedural・Splines・Patchのレイヤーを選んでいないか見てみましょう。塗る場合は、普通のレイヤーを作ります。
 
-レイヤーの数には上限があり、プロジェクト設定`MaxNumberOfLayers`（既定8）で決まります。9個目や、2つ目のSplinesを作ろうとすると失敗します。
+レイヤーの数には上限があり、プロジェクト設定`MaxNumberOfLayers`（デフォルト8）で決まります。9個目や、2つ目のSplinesを作ろうとすると失敗します。
 
 ## 地形は手で作る
 
@@ -57,18 +57,18 @@ Pythonの`spawn_actor_from_class(unreal.Landscape, ...)`や、MCPのアクター
 
 ## Naniteを有効にする
 
-プロパティ`bEnableNanite`（Pythonでは`enable_nanite`）は、既定で無効です。ここで注意なのが入れる場所です。World Partitionの分割プロキシに直接入れても変わりません。親の`Landscape`に入れると、全部のプロキシに反映されます。
+プロパティ`bEnableNanite`（Pythonでは`enable_nanite`）は、デフォルトで無効です。ここで注意なのが入れる場所です。World Partitionの分割プロキシに直接入れても変わりません。親の`Landscape`に入れると、全部のプロキシに反映されます。
 
 また、有効にしただけではNaniteメッシュは作られません。CVarの`landscape.Nanite.LiveRebuildOnModification`を1にしてから、`enable_nanite`をFalse → Trueと切り替えるとビルドが走ります。64プロキシで約70秒かかりました。終わったら0に戻しておきましょう。
 
-| CVar | 既定 | 意味 |
+| CVar | デフォルト | 意味 |
 |---|---|---|
 | `landscape.RenderNanite` | 1 | Naniteで描く |
 | `landscape.Nanite.LiveRebuildOnModification` | 0 | 編集のたびに作り直す |
 | `landscape.Nanite.MultithreadBuild` | 1 | 並列ビルド |
 | `landscape.Nanite.UpdateLag` | 0.25 | 変更からビルドまでの秒数 |
 
-既定では、地形を編集してもNaniteの表示は更新されません。継ぎ目が見える場合は、`bNaniteSkirtEnabled`と`NaniteSkirtDepth`でスカートを付けてあげます。
+デフォルトでは、地形を編集してもNaniteの表示は更新されません。継ぎ目が見える場合は、`bNaniteSkirtEnabled`と`NaniteSkirtDepth`でスカートを付けてあげます。
 
 ## Landscape Patch
 
@@ -84,7 +84,7 @@ World Partitionのマップでは、地形が`ALandscapeStreamingProxy`に分か
 
 ## ほかの機能と一緒に使う
 
-PCGは地形を読む側です。`Get Landscape Data`と`Surface Sampler`を使うと、地形の上に点を打てます。`UPCGComponent`は、既定では地形が変わると反応して作り直します。地形を書き換えるPCGノードは、2026-11のmainでは見つかりませんでした。
+PCGは地形を読む側です。`Get Landscape Data`と`Surface Sampler`を使うと、地形の上に点を打てます。`UPCGComponent`は、デフォルトでは地形が変わると反応して作り直します。地形を書き換えるPCGノードは、2026-11のmainでは見つかりませんでした。
 
 Waterで地形を削りたい場合は、編集レイヤーを持つ地形と、ブラシの登録が必要です（[Water](Water.md)）。
 

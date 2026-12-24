@@ -15,7 +15,7 @@
 
 セーブに触る関数は、「取得」と「書き込み」の2つの`<decides><transacts>`関数だけにします。先頭で`Player.IsActive[]`を確認すると、呼ぶ側は失敗の扱いを必ず書くことになります。
 
-取得でも書き込みでも、アクセスのたびに毎回確かめます。呼ぶ側が確認済みのはず、と思い込んで省かないでください。コイン数の取得のような公開する便利関数は、失敗時の値（0 / false / 空 / 失敗enum）を中で決めます。未登録のときだけ既定値を保存して、既存のレコードは上書きしません。
+取得でも書き込みでも、アクセスのたびに毎回確かめます。呼ぶ側が確認済みのはず、と思い込んで省かないでください。コイン数の取得のような公開する便利関数は、失敗時の値（0 / false / 空 / 失敗enum）を中で決めます。未登録のときだけデフォルト値を保存して、既存のレコードは上書きしません。
 
 それと、moduleスコープの`weak_map(player, …)`（persistent var）は、公開後に消せません。型も変えられず、足すだけです（公式ドキュメント）。下のサンプルのSaveDataもその1つです。
 
@@ -46,7 +46,7 @@ GetCoins<public>(Player:player):int =
     else:
         0
 
-# 入口 2: 書き込み。未登録なら既定値から始め、全項目を写して書く
+# 入口 2: 書き込み。未登録ならデフォルト値から始め、全項目を写して書く
 AddCoins<public>(Player:player, Amount:int)<decides><transacts>:void =
     Player.IsActive[]
     Old := if (Existing := SaveData[Player]) then Existing else player_save{}
@@ -82,11 +82,11 @@ reward_component<public> := class<final_super>(component):
 
 ボタンが押されたら報酬を足すサンプルです（ボタンは購入完了などの代わりです）。取得だけならGetCoins、足すときはAddCoinsを使います。退出済みなら失敗するので、呼ぶ側で扱いを決めます。
 
-#### 既定値だけ保存する（未登録のときだけ）
+#### デフォルト値だけ保存する（未登録のときだけ）
 
 ```verse
 # 上のサンプルの続き（同じファイルに足す）。SaveData は上で定義済み
-# 未登録のときだけ既定値を保存する。既存のレコードは上書きしない
+# 未登録のときだけデフォルト値を保存する。既存のレコードは上書きしない
 EnsureSave<public>(Player:player)<decides><transacts>:void =
     Player.IsActive[]
     if (not SaveData[Player]):
@@ -114,7 +114,7 @@ restore_guard_component<public> := class<final_super>(component):
     var Serials:[player]int = map{}
     var JoinCancelables:[]cancelable = array{}
 
-    # 誰が呼ぶか: OnSimulate が参加と退出を購読し、既存プレイヤーにも Restore を通し、最後に定期保存のループへ入る
+    # 誰が呼ぶか: OnSimulate が参加と退出をサブスクライブし、既存プレイヤーにも Restore を通し、最後に定期保存のループへ入る
     OnSimulate<override>()<suspends>:void =
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             set JoinCancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded), Playspace.PlayerRemovedEvent().Subscribe(OnPlayerRemoved)}
@@ -181,15 +181,15 @@ restore_guard_component<public> := class<final_super>(component):
 
 V-Bucksで買ったものの所有は、Epicのentitlementが正です。セーブには書きません（[EntitlementsAndOffers](EntitlementsAndOffers.md)）。
 
-セッション内だけの共有状態や変更通知のイベントは、`weak_map(session, …)`に置きます。UIや分析は、保存処理に依存せずにそのイベントを購読できます。
+セッション内だけの共有状態や変更通知のイベントは、`weak_map(session, …)`に置きます。UIや分析は、保存処理に依存せずにそのイベントをサブスクライブできます。
 
 ゲーム内通貨をセーブ側で正として持ち、Fortniteのアイテム所持数と同期する場合は、どちらが正かを決めておきましょう。そのうえで、VerseからFortnite（付与数の設定）と、FortniteからVerse（変化の検知）の両方向を回します。
 
 ### 6. スキーマ変更のルール
 
-フィールドの追加は、既定値付きなら既存のセーブもそのまま読めます。ただ、全フィールドをコピーするコンストラクタを使っている場合は、新しいフィールドのコピーを必ず足してください。漏れると、毎回既定値に戻ります。
+フィールドの追加は、デフォルト値付きなら既存のセーブもそのまま読めます。ただ、全フィールドをコピーするコンストラクタを使っている場合は、新しいフィールドのコピーを必ず足してください。漏れると、毎回デフォルト値に戻ります。
 
-フィールドの削除や型の変更は、既存のセーブが読めなくなるので、公開後は行わないでください。将来の移行に備えて、既定値付きのDataVersionを持ちます。既定値はリテラルにします。同じモジュールの定数を書いたら、Linkerの循環エラーになりました。
+フィールドの削除や型の変更は、既存のセーブが読めなくなるので、公開後は行わないでください。将来の移行に備えて、デフォルト値付きのDataVersionを持ちます。デフォルト値はリテラルにします。同じモジュールの定数を書いたら、Linkerの循環エラーになりました。
 
 IDのenumは`<open><persistable>`にすると、後から値を追加できます。廃止した値は消さずに、「無効化リスト」で扱います。closedのpersistable enumは公開後に値を追加できないので、綴りの修正は公開前に済ませます。
 
@@ -205,7 +205,7 @@ Verseではプレイヤーの安定IDを取れません（v43.00の時点）。�
 
 - moduleスコープの`weak_map(player, …)`そのものを、公開後に消さない。名前や型も変えず、足すだけにします（公式ドキュメント。上限6個に数えます）。
 - 保存はclass1つにします（`weak_map(player, …)`の変数1個。上限6に余裕を残します）。
-- 項目はすべて既定値付きで、足すだけで広げられるようにします。structは公開後にフィールドを足せないので、増えそうなものには使いません。値を足せないenumも同じです（6）。
+- 項目はすべてデフォルト値付きで、足すだけで広げられるようにします。structは公開後にフィールドを足せないので、増えそうなものには使いません。値を足せないenumも同じです（6）。
 - 見た目の所持やモード別のベストスコアのように種類が増えていくものは、文字列キーで持ちます。知らないキーは「無い」扱いです。
 - DataVersionを持ちます（6）。
 - 読み書きの入口は取得と書き込みの2つに絞り、書くときは全項目を写してから書きます（1・6）。EnsureSaveは初期化専用で、同じくIsActiveを確認します。

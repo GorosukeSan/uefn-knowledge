@@ -1,7 +1,56 @@
 # overlap_hit
 
-> 要約: 重なりの結果 1 件（Source / Target の component・体積・transform）。
+> 要約: [FindOverlapHits](../entity/FindOverlapHits.md)が返す、「今ここで重なっている相手」の1件分です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+相手が誰かと、相手のどの`component`かが分かります。触れた点や面の向きは入っていません。それが要るなら、[sweep_hit](../sweep_hit/README.md)を返す`FindSweepHits`を使います。
+
+## 使い方
+結果は`entity`ごとに届くので、「どこに当たったか」で処理を変えられます。ボスの弱点を子の`entity`として作り、当たった中に弱点があればダメージを増やす例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 弱点のメッシュを持つ子のentityに付ける、目印
+weak_point_component<public> := class<final_super>(component) {}
+
+# 剣を持つentityに付ける
+sword_component<public> := class<final_super>(component):
+
+    @editable
+    ReachCentimeters:float = 120.0
+
+    @editable
+    Damage:float = 20.0
+
+    @editable
+    WeakPointRate:float = 3.0
+
+    # 振った瞬間に呼ぶ。Bossに当たらなければ失敗する
+    DamageTo<public>(Boss:entity)<transacts><decides>:float =
+        HitParts := for:
+            Hit : Entity.FindOverlapHits(Entity.GetGlobalTransform(), collision_sphere{Radius := ReachCentimeters})
+            Part := Hit.TargetMeshHandle.GetEntity[]
+            BelongsTo[Part, Boss]
+        do:
+            Part
+        HitParts.Length > 0
+        WeakParts := for (Part : HitParts, Part.GetComponent[weak_point_component]):
+            Part
+        if (WeakParts.Length > 0) then Damage * WeakPointRate else Damage
+
+    BelongsTo(Part:entity, Boss:entity)<transacts><decides>:void =
+        Part = Boss or Part.GetParent[] = Boss
+```
+
+## 動きと注意点
+- 一つの相手から何件も届くことがあります。件数を人数として数えず、`entity`や`agent`でまとめてから数えます。
+- 一つの`entity`に二つのメッシュを付けて重ねても、届いたのは1件だけでした（v43.00）。部位を分けたいときは、上の例のように`entity`を分けます。
+- `TargetVolume`は、調べた結果のコピーです。書き換えても、相手の当たり判定は変わりません。プレイヤーの場合は、球や箱などの形として取り出すこともできませんでした（v44.00）。
+- 自分では作れません。テストで仮の結果を渡したいときは、`entity`を受け取る関数に分けておくと、そこだけを試せます。
 
 ## 宣言
 ```verse
@@ -32,47 +81,16 @@ overlap_hit<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | source の component と volume（クエリの入力）。複合的な入力（entity の階層など）の場合は、その階層内の component/volume になる。SourceTransform は、overlap テストに使った SourceVolume の transform。球のような単一の volume を入力した場合、source の volume と transform は overlap テストの入力そのもので、component は false。 |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | source の volume（クエリの入力）。 |
-| `SourceGlobalTransform` | `SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | source の volume の transform。 |
-| `TargetComponent` | `TargetComponent<native><public>:component` | SourceVolume が当たった component。 |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | SourceVolume が当たった volume。 |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
-
-## 宣言
-```verse
-# /Verse.org/SceneGraph
-# The results of an overlap query. See entity.FindOverlapHits(). We will get one overlap_hit for each intersection of any volume in SourceVolumes with any other volume.
-overlap_hit<native><public> := struct<epic_internal>:
-    SourceComponent<native><public>:?component
-    SourceVolume<native><public>:collision_volume
-    SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform
-    TargetComponent<native><public>:component
-    TargetVolume<native><public>:collision_element
-    @available {MinUploadedAtFNVersion := 4300}
-    SourceMeshHandle<public>:mesh_part_handle
-    @available {MinUploadedAtFNVersion := 4300}
-    TargetMeshHandle<public>:mesh_part_handle
-```
-- `struct<epic_internal>`: 自分では作れない（結果として受け取るだけ）。
-
-## フィールド
-| フィールド | 内容 | 実機（v43.10） |
-|---|---|---|
-| `SourceComponent` | 問い合わせ側の component。単体の体積を渡したときは false | entity の形（①②）では自分のメッシュ、体積の形（③）では false |
-| `SourceVolume` | 問い合わせ側の体積 | 実機では見ていない |
-| `SourceGlobalTransform` | `SourceVolume` を判定に使ったときの transform | 実機では見ていない |
-| `TargetComponent` | 当たった相手の component | 相手のメッシュ |
-| `TargetVolume` | 当たった相手の体積 | 実機では見ていない |
-| `SourceMeshHandle` | 問い合わせ側の端（[mesh_part_handle](../mesh_part_handle/README.md)） | ①②: 自分のメッシュと自分。③: component なし、entity は simulation entity |
-| `TargetMeshHandle` | 相手の端 | 相手のメッシュと entity（`TargetComponent` と同じもの） |
+| `TargetMeshHandle` | `mesh_part_handle` | 重なった相手のメッシュ。`GetEntity[]`で相手を取り出す。 |
+| `TargetComponent` | `component` | 重なった相手の`component`。 |
+| `TargetVolume` | `collision_element` | 重なった相手の形。 |
+| `SourceVolume` | `collision_volume` | 調べるのに使った形。 |
+| `SourceGlobalTransform` | `transform` | 調べた位置。 |
+| `SourceComponent` | `?component` | 調べた側の`component`。形を渡したときは`false`。 |
+| `SourceMeshHandle` | `mesh_part_handle` | 調べた側のメッシュ。 |
 
 ## 関連
-- [entity.FindOverlapHits](../entity/FindOverlapHits.md) / [sweep_hit](../sweep_hit/README.md) / `MeshPartHandle`
-
-## 実機での挙動
-- v44.00: プレイヤーの根に置いた球の Overlap で、プレイヤーのヒットは 1 件だけ（TargetComponent = キャラ entity の transform_component、TargetVolume は 4 つの公開の形のどれにもキャストできない置き物）。
-- v44.00: `体積で調べた overlap_hit の中身（B に当たったもの）` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`
+- [当たった相手を取り出す](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [範囲検知の設計](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)

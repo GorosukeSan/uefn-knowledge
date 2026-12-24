@@ -26,10 +26,12 @@ notice_device := class(creative_device):
     OpenButton:button_device = button_device{}
 
     OnBegin<override>()<suspends>:void =
-        loop:
-            Agent := OpenButton.InteractedWithEvent.Await()
-            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
-                ShowNotice(PlayerUI)
+        OpenButton.InteractedWithEvent.Subscribe(OnOpen)
+
+    # 人ごとに別々に開くので、ほかの人が閉じるのを待たせない
+    OnOpen(Agent:agent):void =
+        if (PlayerUI := GetPlayerUI[player[Agent]]):
+            spawn{ShowNotice(PlayerUI)}
 
     ShowNotice(PlayerUI:player_ui)<suspends>:void =
         CloseButton := button_loud{DefaultText := CloseText}
@@ -41,9 +43,10 @@ notice_device := class(creative_device):
         CloseButton.OnClick().Await()
 
     MakeScreen(CloseButton:button_loud):canvas =
+        Center := vector2{X := 0.5, Y := 0.5}
         ButtonSlot := canvas_slot:
-            Anchors := anchors{Minimum := vector2{X := 0.5, Y := 0.5}, Maximum := vector2{X := 0.5, Y := 0.5}}
-            Alignment := vector2{X := 0.5, Y := 0.5}
+            Anchors := anchors{Minimum := Center, Maximum := Center}
+            Alignment := Center
             Widget := CloseButton
         canvas{Slots := array{ButtonSlot}}
 ```

@@ -1,7 +1,30 @@
 # cosmetic_loadout_component
 
-> 要約: ベースとなるキャラクターの entity に付く。
+> 要約: キャラクターが今着けている見た目のアイテムを持っているcomponentです。`SetCosmetic`で着替えさせます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
+
+## 使い方
+Fortniteのキャラクターには、これを継承した`fort_cosmetic_loadout_component`が最初から付いています。次の例は、赤チームと青チームでアウトフィットをそろえます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /UnrealEngine.com/Characters/Cosmetics }
+using { /UnrealEngine.com/Characters/Cosmetics/Outfits }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+DressForTeam(Agent:agent, TeamOutfit:castable_concrete_subtype(cosmetic)):void =
+    if (Loadout := Agent.GetFortCharacter[].GetEntity[].GetComponent[fort_cosmetic_loadout_component]):
+        Loadout.SetCosmetic(OutfitCosmeticCategory, TeamOutfit)
+```
+
+キャラクターの`entity`から探し、アウトフィットはクラスの名前で渡します。リスポーンすると元の見た目に戻るので、リスポーンのたびに呼びます。
+
+## 動きと注意点
+- 自分でキャラクターに付けることはできません。もともと付いている物を使います。
+- 着ている物を外す関数は無いので（v44.10）、別のアウトフィットで置き換えます。
+- 島に入ったときから着せておくなら、[fort_player_character](../../Fortnite/fort_player_character/README.md)を元にしたprefabで`CosmeticLoadout`に入れておきます。
 
 ## 宣言
 ```verse
@@ -18,15 +41,17 @@ cosmetic_loadout_component<native><public> := class<final_super><epic_internal>(
     OnAddedToScene<override>():void = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CosmeticLoadout` `@editable` | `var<private> CosmeticLoadout<native><public>:[cosmetic_category]castable_concrete_subtype(cosmetic) = external {}` |  |
+| `CosmeticLoadout` | `[cosmetic_category]castable_concrete_subtype(cosmetic)` | 場所ごとに、今着けている物 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetCosmetic](SetCosmetic.md) | NewCosmetic を Category に入れる。そこに入っていたものは置き換わる。 |
-| [OnAddedToScene](OnAddedToScene.md) | エディタで設定した loadout を、実行中に変更するときと同じ経路で適用する。 |
+| `SetCosmetic` | 渡した場所に着ける。前の物とは入れ替わる |
+
+## 関連
+- [cosmetic](../cosmetic/README.md)
+- [cosmetic_category](../cosmetic_category/README.md)
+- [自作の見た目をプレイヤーに着せる](../../../uefn/03_UI_Presentation/CustomOutfitCosmetics.md)

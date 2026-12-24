@@ -1,7 +1,25 @@
 # Verse.Join
 
-> 要約: 配列の要素を区切り文字でつなぐ。string 版（`<computes>`）と message 版（`<transacts>`、v41.00 以降）がある。区切りは要素の間にだけ入り、先頭にも末尾にも付かない。空配列は空文字、要素 1 つは区切りなしでその要素。
+> 要約: 配列の要素を、間に区切りを入れて1つにつなぎます。`string`用と`message`用があります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+一覧を1行で表示したいときに使います。区切りは間にだけ入るので、最後の余分なカンマを消す処理は要りません。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# スコアの一覧を「120 / 95 / 80」の形にする
+FormatScores(Scores:[]int)<transacts>:string =
+    Texts := for (Score : Scores):
+        ToString(Score)
+    Join(Texts, " / ")
+```
+
+## 動きと注意点
+- 配列が空なら空の文字列、1つだけなら区切り無しでその要素になります。
+- プレイヤーに見せる文は、`message`の配列でつなぐと翻訳できる形のまま扱えます。`message`用は、v41.00以降にアップロードしたプロジェクトで使えます。
 
 ## 宣言
 ```verse
@@ -13,18 +31,5 @@ Join<native><public>(Messages:[]message, Separator:message)<transacts>:message
 Join<native><public>(Strings:[]string, Separator:string)<computes><predicts>:string
 ```
 
-- オーバーロード: 2 個
-
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- `@available {MinUploadedAtFNVersion := 4100}`（v41.00 以降にアップロードしたプロジェクトで使える）
-- `<computes>`: 純粋な計算
-
-## 実機での挙動
-- v44.00: `Join({"a","b","c"}, ", ") / 空 / 1 個` → `a, b, c||x`
-- v44.00: `Join・Concatenate を + でつないだものと比べる。ToDiagnostic と文字列への埋め込み` → `join=1 joinLen=5 concat=1 one=1 empty=0`
-
-## 例
-```verse
-Csv(A:[]int)<computes>:string = Join(for (X : A) { ToString(X) }, ",")
-```
+## 関連
+- [ToString](ToString.md)

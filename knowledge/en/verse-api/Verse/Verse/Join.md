@@ -1,7 +1,25 @@
 # Verse.Join
 
-> Summary: Makes a `message` by concatenating `Separator` between the elements of `Messages`.
+> Summary: Connects the elements of an array with a separator between them. There are versions for `string` and `message`.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+Use it to show a list on one line. The separator only goes between elements, so there is no trailing comma to remove.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Turns scores into "120 / 95 / 80"
+FormatScores(Scores:[]int)<transacts>:string =
+    Texts := for (Score : Scores):
+        ToString(Score)
+    Join(Texts, " / ")
+```
+
+## Behavior and notes
+- An empty array gives an empty string, and a single element comes back without a separator.
+- For text players see, joining an array of `message`s keeps it translatable. The `message` version needs a project uploaded with v41.00 or later.
 
 ## Declaration
 ```verse
@@ -13,18 +31,5 @@ Join<native><public>(Messages:[]message, Separator:message)<transacts>:message
 Join<native><public>(Strings:[]string, Separator:string)<computes><predicts>:string
 ```
 
-- Overloads: 2
-
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-- `@available {MinUploadedAtFNVersion := 4100}` (usable in projects uploaded with v41.00 or later)
-- `<computes>`: pure computation
-
-## Behavior in the editor
-- v44.00: `Join({"a","b","c"}, ", ") / empty / one element` → `a, b, c||x`
-- v44.00: `Compare Join, Concatenate with joining by +. ToDiagnostic and string interpolation` → `join=1 joinLen=5 concat=1 one=1 empty=0`
-
-## Example
-```verse
-Csv(A:[]int)<computes>:string = Join(for (X : A) { ToString(X) }, ",")
-```
+## Related
+- [ToString](ToString.md)

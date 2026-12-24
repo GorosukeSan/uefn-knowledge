@@ -95,7 +95,7 @@ NotifySelf():void =
 | 受け手が1つに決まっていて、関数を呼ぶだけ | 祖先探索やワールド探索で辿って直接呼びます（[ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)） |
 | 同じ親の下に同種の受け手が複数あり、特定の1つだけ動かしたい（Widgetが2つある等） | 起動時に`FindDescendantComponents`で集めて直接呼びます（SendDownだと両方開きます。2つが別々の子entityにあると、閉じる通知は先に受けた方が消費してしまいます。同じentityのcomponent同士なら、消費しても両方に届きます） |
 | 局所的な1対1（Widget → 対象機能等） | 通常の`event(tuple(player, ...))`を使います |
-| 実行時生成のentityも含めて誰でも購読したい | 管理componentに公開`event(T)`を持たせて、scene_eventと**二本立て**にします |
+| 実行時生成のentityも含めて誰でもサブスクライブしたい | 管理componentに公開`event(T)`を持たせて、scene_eventと**二本立て**にします |
 
 ### 5. 実行時生成entity向けには公開eventを併設する
 
@@ -109,7 +109,7 @@ player_registry_component<public> := class<final_super>(component):
 
 v43.00からは、自前の`event(t)`も`Subscribe`できます。cancelableが返り、実行時にコールバックが呼ばれて、Cancelした後は呼ばれません。v42までは3506になってできず、Awaitで受けるしかありませんでした。
 
-購読する場合は、cancelableを寿命ごとに管理してください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
+サブスクライブする場合は、cancelableを寿命ごとに管理してください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
 
 ### 6. 誤受信防止に送り元を持たせる
 

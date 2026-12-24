@@ -7,8 +7,8 @@
 - The digest says that passing the base `entitlement` to `GetPurchasedEntitlements` never returns.
 - `BuyOffer` does not return until the purchase screen closes (suspends).
 - Right after joining, the ownership check takes a few seconds, and an equipment restore that ran before it does not know about ownership.
-- The v44.10 digest has no function that returns the amount from an offer. For the price shown on screen, keep your own constant with the same value you set on the offer.
-- V-Bucks purchases work only on a published island; in an edit session you can only check the screen flow.
+- A separate constant for the price shown on screen drifts from the actual price. Cast the offer's `Price` with `price_vbucks[Item.Price]` and read it with `GetPriceVBucks` (section 8).
+- Purchases in edit sessions and private playtests are trial runs. According to the official documentation, no V-Bucks are deducted and the purchased entitlements are removed when the session ends.
 - If you copy and paste an Offer and leave `EntitlementType` pointing at another product, buying grants the other product and ownership checks go wrong.
 
 ## Solution
@@ -54,10 +54,10 @@ ItemA<public> := module:
 - The source of truth for ownership is Epic's side. Do not write it to saves; hold it as "unlocked only for this session" and discard it on leave.
 - At round start and on mid-game join, spawn one task per player × concrete Entitlement type and check with `GetPurchasedEntitlements(Player, Type)`. The return value is an array, and the owned count is judged by the second element of the tuple, as in `Result[0](1) > 0`.
 - Do the check **only once on join**. If every watcher spawned per type redoes the check of all types each time, it becomes E² calls of `GetPurchasedEntitlements` per player for E types. Instead of one call per type, you can also create an intermediate abstract class common to the product types (`class<abstract>(entitlement)`) and pass it. The digest says `GetPurchasedEntitlements` includes entitlements of derived types, and the second parameter is `subtype(entitlement)`, so an abstract class is accepted.
-- Then watch for changes with a loop of `GetEntitlementsChangedEvent(Player, Type).Await()` (this also reflects purchases made outside the island or in another session). The second value returned by `Await()` is an array of changes; unlock if an element's `Quantity > 0`. End the loop by racing it against the player's leave event.
+- Watch for changes with a loop of `GetEntitlementsChangedEvent(Player, Type).Await()`. Start waiting before you run the check, because a change during the check would otherwise be missed ([example](../../verse-api/UnrealEngine/entitlement_change/README.md)). (This also reflects purchases made outside the island or in another session.) The second value returned by `Await()` is an array of changes; unlock if an element's `Quantity > 0`. End the loop by racing it against the player's leave event.
 - After the ownership check completes, run the equipment restore once more (the restore right after joining runs before the check).
 - Prepare for refunds and revocations. If watching for changes only "unlocks on `Quantity > 0`", nothing re-locks when `Quantity` becomes 0.
-- Add "revoke the unlock when `Quantity <= 0`" and watch how it behaves on a published island.
+- Add "revoke the unlock when `Quantity <= 0`" and test it in an editing session or private playtest with the debug command **Force Remove Entitlements**.
 
 ### 4. Checklist items
 - Mechanically check that Offers and Entitlements correspond one to one (for example, grep that the module name of the offer matches the module name of its `EntitlementType`).
@@ -81,7 +81,7 @@ ItemA<public> := module:
 - **Objective state**: a second `Activate` is err. `Complete` is ok even the second time and `OnComplete` is called again (not idempotent). `Complete` also works on an objective that was not Activated. `CompleteEvent` arrives.
 - **Presentation**: once you implement `has_quest_presentation`, you must initialize `ShowNotification` / `AllowFavorite` / `Categories` and `Icon` / `Name` / `Description` / `ShortDescription` in the archetype (without them you get 3600). `SetShowNotification` / `SetAllowFavorite` work (create with false then set true, and the read-back is true). Subclasses of `quest_reward` also need `Icon` / `Name` / `Description` / `ShortDescription` initialized.
 
-A function that creates a quest and makes a player join it (type-checked, v44.00). The caller receives the returned `progress_objective` and advances it with `SetProgress`.
+A function that creates a quest and makes a player join it (type-checked, v44.10). For `Participant`, pass the one `agent_quest_participant{Agent := Player}` you created for that person. The caller receives the returned `progress_objective` and advances it with `SetProgress`.
 
 ```verse
 using { /Verse.org/Simulation }
@@ -99,7 +99,8 @@ coin_reward := class(quest_reward):
 
 collect_quest := class(basic_quest, has_quest_presentation){}
 
-StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progress_objective =
+# Create one Participant per person and reuse it
+StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Icon:texture):progress_objective =
     Goal := progress_objective{RequiredProgress := 5.0}
     Quest := collect_quest:
         Objective := Goal
@@ -117,23 +118,25 @@ StartCollectQuest(Player:agent, Collection:quest_collection, Icon:texture):progr
         Description := QuestText("Receive coins")
         ShortDescription := QuestText("Coins")
     Quest.SetRewards(array{Reward})
-    Joined := Quest.Join(agent_quest_participant{Agent := Player}, quest_participant_info{})
-    if (not Joined.GetSuccess[]) then Print("Join failed")
-    Quest.Activate()
+    Joined := Quest.Join(Participant, quest_participant_info{})
+    if (Joined.GetSuccess[]):
+        Quest.Activate()
+    else:
+        Print("Join failed")
     Goal   # advance progress with Goal.SetProgress(...). When it reaches 5 the quest completes and the reward is granted
 ```
 - `Complete` is not idempotent, so before calling it yourself, check that `State` is not already Complete. A custom objective that grants rewards in `OnComplete` will grant them twice.
 - To wait for completion use `Quest.CompleteEvent` or the collection's `CompleteEvent`. The structure `race { progress update / completion event.Await() }` works as is.
 
 #### From the official docs
-- **States and transitions**: a quest has three states, Inactive / Active / Complete. A completed quest stays that way and refuses new participants. An objective can go from Complete back to Active (when a `progress_objective` falls below the target, or when you re-Activate your own objective). A quest completes only once, but an objective may report completion several times.
-- **Completion order**: `CompleteEvent` (arrives on commit) → `CanComplete` → `OnComplete`. You can override `CanComplete` but not bypass it. If you override `OnComplete` without calling `(super:)OnComplete(Reason)`, the quest does not complete.
+- **States and transitions**: a quest has three states, Inactive / Active / Complete. A completed quest stays that way and refuses new participants. An objective can go from Complete back to Active (when `SetProgress` lowers a `progress_objective` below the target). Calling `Activate` on a completed objective is an error and it stays Complete (v44.00). A quest completes only once, but an objective may report completion several times.
+- **Completion order**: `CanComplete` is checked → `State` becomes Complete → `OnComplete`. `CompleteEvent` arrives after the code that called `Complete` has finished (on commit). You can override `CanComplete` but not bypass it. If you override `OnComplete` without calling `(super:)OnComplete(Reason)`, the quest does not complete.
 - **There is no failed state**: only the completion reason (`succeed_objective_reason` or `fail_objective_reason`) separates win from loss. `basic_quest` grants rewards only for the success reason. Failure applies to all participants (for per-person failure make a quest per person). `State` does not tell you whether it was lost, so save the reason at `CompleteEvent`. To retry, create a new quest.
-- **Rewards**: granted once, when completed successfully. Only memberships with `Info.Receives` true are targets. The quest's `CanReceive(Membership, Reward)` can exclude per reward. A participant who abandons inside `OnComplete` does not receive it. A failing reward (runtime error or error result) only logs a warning and does not cancel completion.
+- **Rewards**: granted once, when completed successfully. Only memberships with `Info.Receive` true are targets. The quest's `CanReceive(Membership, Reward)` can exclude per reward. A participant who abandons inside `OnComplete` does not receive it. A failing reward (runtime error or error result) only logs a warning and does not cancel completion.
 - **Do not put calls that cannot roll back in `OnGrant`**: `OnGrant` is `<transacts>`, so it cannot call irreversible functions such as `item_granter_device.GrantItem`. Subscribe to the reward class's `GrantEvent` and give it in the handler (leave `OnGrant` empty).
-- **Abandoning**: allowed both in progress and after completion. `CanAbandon` returns a result, so you can attach a reason to a refusal. Write cleanup in one place, `AbandonEvent` (voluntary abandoning and removal from code go the same way). An objective implementing `has_objective_contributors` does not touch its contributor array on abandon, so call `RemoveContributor(Agent)` yourself.
-- **Participants**: one `quest_participant` per person (reuse it during the session). If you make two participants for the same agent, the second is refused. Changing `Contributes` in `quest_participant_info` later turns an observer into a contributor without rejoining. `Observes` is whether it shows on the quest screen.
-- **Progress models**: four kinds, Personal (one per person, per-person progress), Assisted (one per person, anyone's action spreads to all participants), Shared (one for everyone; session only and cannot be saved per person) and Co-op (one per person, behind the scenes with `Contributes := true, Observes := false, Receives := false`). Make per-person ones by creating a quest per person. Progress lives on the quest (objective) instance, not on the participant.
+- **Abandoning**: allowed both in progress and after completion. `CanAbandon` returns a result, so you can attach a reason to a refusal. Write cleanup in one place, `AbandonEvent` (voluntary abandoning and removal from code go the same way). With an objective implementing `has_objective_contributors`, also call `RemoveContributor(Agent)` yourself. According to the digest, `OnAbandon` of `basic_quest` withdraws the contributor, but a call for someone who has no entry does nothing, so calling it is safe either way.
+- **Participants**: one `quest_participant` per person (reuse it during the session). If you make two participants for the same agent, the second is refused. Changing `Contribute` in `quest_participant_info` later with `SetContribute` turns an observer into a contributor without rejoining. `Observe` is whether it shows on the quest screen.
+- **Progress models**: four kinds, Personal (one per person, per-person progress), Assisted (one per person, anyone's action spreads to all participants), Shared (one for everyone; session only and cannot be saved per person) and Co-op (one per person, behind the scenes with `Contribute := true, Observe := false, Receive := false`). Make per-person ones by creating a quest per person. Progress lives on the quest (objective) instance, not on the participant.
 - **Saving**: quest progress is not saved automatically. Build the saving yourself ([SaveDataOperations](SaveDataOperations.md)).
 - **Notifications**: implementing `has_quest_presentation` shows a notification every time progress or state changes. Setting `ShowNotification` to false suppresses it, but the value is not read until the quest screen's next update, so set the final value before the call that changes progress. A quest cannot change its own flag on completion, so the side advancing progress manages it by computing `NewProgress >= RequiredProgress` first.
 - **Nesting**: `SetObjective(InObjective)` can put another quest in a quest's objective (build a form where completing A advances B yourself). `basic_quest` has only one objective. A quest can belong to only one `quest_collection`, but you can make any number of collections.

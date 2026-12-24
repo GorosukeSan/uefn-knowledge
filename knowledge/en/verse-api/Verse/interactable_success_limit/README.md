@@ -1,7 +1,36 @@
 # interactable_success_limit
 
-> Summary: Used to set a limit of times to interact.
+> Summary: The [basic_interactable_component](../basic_interactable_component/README.md) setting that disables it after a number of successes.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Use it when everyone shares one count, such as a supply box that is empty after three uses. It cannot do "once per person". For that, count the `agent` from `SucceededEvent` in an `[agent]int` map.
+
+## How to use it
+Put it in `SuccessLimit` on the `basic_interactable_component`. `ClearSuccessfulInteractionCount()` resets the count so it can be used again.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/SceneGraph }
+
+# Attach next to a basic_interactable_component with SuccessLimit set
+supply_stock_component<public> := class<final_super>(component):
+    # Uses left. Fails when there is no limit
+    GetStock<public>()<transacts><decides>:int =
+        Limit := Entity.GetComponent[basic_interactable_component].SuccessLimit?
+        Limit.MaxSuccessfulInteractions? - Limit.SuccessfulInteractionCount
+
+    # Call at the start of a round
+    Refill<public>():void =
+        if (Limit := Entity.GetComponent[basic_interactable_component].SuccessLimit?):
+            Limit.ClearSuccessfulInteractionCount()
+```
+
+## Behavior and notes
+- On reaching the limit, holds in progress are canceled and nobody can use it.
+- `MaxSuccessfulInteractions` defaults to `false`, which means no limit.
+- Successes made with `Start[]` from code were not counted, and `CanInteract[]` still succeeded with a limit of 1 (v44.00). Test the limit by actually pressing.
 
 ## Declaration
 ```verse
@@ -19,32 +48,12 @@ interactable_success_limit<native><public> := class<concrete>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `MaxSuccessfulInteractions` | `var MaxSuccessfulInteractions<public>:?int = external {}` | The number of times the component can be successfully interacted with. A value of false is unlimited. When SuccessfulInteractionCount reaches MaxSuccessfulInter |
-| `SuccessfulInteractionCount` | `var SuccessfulInteractionCount<public>:int = external {}` | The number of times this component has had a successful interaction. |
+| `MaxSuccessfulInteractions` | `?int` | How many successes are allowed. `false` means no limit |
+| `SuccessfulInteractionCount` | `int` | Successes so far |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [ClearSuccessfulInteractionCount](ClearSuccessfulInteractionCount.md) | Resets the counter for the times this component has had a successful interaction. |
-
-## Behavior in the editor
-- v44.00: `Defaults of interactable_success_limit{}, and ClearSuccessfulInteractionCount after setting the success count to 1` → `defaultMax=none count set1=0 afterClear=0`
-
-## Specification
-- The declaration is `class<concrete>` (digest). Create it with `interactable_success_limit{}`; `MaxSuccessfulInteractions` is unset (unlimited) and `SuccessfulInteractionCount` is 0 (UEFN editor record). Held in `SuccessLimit` of `basic_interactable_component`.
-- In the editor of v44.00, success by `Start[]` from Verse did not increase `SuccessfulInteractionCount`, and `CanInteract[]` stayed successful even with a limit of 1 (UEFN editor record).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Can be used up to 3 times
-MakeLimit():interactable_success_limit =
-    interactable_success_limit{MaxSuccessfulInteractions := option{3}}
-
-Remaining(S:interactable_success_limit):?int =
-    if (M := S.MaxSuccessfulInteractions?) then option{M - S.SuccessfulInteractionCount} else false
-```
+| `ClearSuccessfulInteractionCount` | Resets the count to 0 |

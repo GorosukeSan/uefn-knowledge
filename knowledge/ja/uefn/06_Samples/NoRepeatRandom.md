@@ -82,11 +82,11 @@ shuffle_bag := class:
 ```
 `Items`が空だと、`Refill`の後も袋は空で、`Bag[0]`が失敗します。`<decides>`が失敗すると、そこまでの`set`は`Refill`の中のぶんも含めて戻るので、中途半端な状態は残りません。呼ぶ側は空文字などの代わりの値を調べる必要がなく、`if (Topic := Deck.Draw[]):`と書くだけです（[decides](../../verse-language/decides.md)）。
 
-### 中で呼ぶ関数にも、巻き戻せる指定が要る
+### 中で呼ぶ関数にも、ロールバックできる指定が要る
 ```verse
     Refill()<transacts>:void =
 ```
-`Draw`は`<decides>`なので、中は失敗コンテキストです。指定の無い関数は巻き戻せないので、そこからは呼べません（V3512）。`Refill`に`<transacts>`を付けると呼べるようになり、`Refill`の書き換えは`Draw`の失敗と一緒に取り消されます。中で使う`Shuffle`も`<transacts>`です（[transacts](../../verse-language/transacts.md)）。
+`Draw`は`<decides>`なので、中は失敗コンテキストです。指定の無い関数はロールバックできないので、そこからは呼べません（V3512）。`Refill`に`<transacts>`を付けると呼べるようになり、`Refill`の書き換えは`Draw`の失敗と一緒に取り消されます。中で使う`Shuffle`も`<transacts>`です（[transacts](../../verse-language/transacts.md)）。
 
 ### 先頭を取り出すのは、残りを作り直す操作
 ```verse
@@ -103,7 +103,7 @@ shuffle_bag := class:
         Mixed := Shuffle(Items)
         set Bag = Mixed
 ```
-この2行は、並べ直しが要るかどうかに関係なく必ず行います。下の`if`の条件に入れてしまうと、先頭が直前と違う（いつもの）場合に条件が失敗して、袋への書き込みまで巻き戻ります。
+この2行は、並べ直しが要るかどうかに関係なく必ず行います。下の`if`の条件に入れてしまうと、先頭が直前と違う（いつもの）場合に条件が失敗して、袋への書き込みまでロールバックされます。
 
 ### 並べ直すのは、全部そろったときだけ
 ```verse
@@ -161,7 +161,7 @@ DrawFor(Player:player)<transacts><decides>:string =
         set Decks[Player] = shuffle_bag{Items := Topics}
     Decks[Player].Draw[]
 
-# PlayerRemovedEvent に購読させる
+# PlayerRemovedEvent にサブスクライブさせる
 Forget(Gone:player):void =
     var Kept:[player]shuffle_bag = map{}
     for (Player->Deck : Decks, Player <> Gone):
@@ -176,7 +176,7 @@ Forget(Gone:player):void =
 
 `Topics`に同じ文字が2つ入っていると、続けて出る可能性があります。
 
-レア度のように出る確率を変えたい場合は、重み付きの抽選（[WeightedLoot](WeightedLoot.md)）を使ってください。
+レアリティのように出る確率を変えたい場合は、重み付きの抽選（[WeightedLoot](WeightedLoot.md)）を使ってください。
 
 ## 関連
 - [Shuffle](../../verse-api/Verse/Random/README.md)

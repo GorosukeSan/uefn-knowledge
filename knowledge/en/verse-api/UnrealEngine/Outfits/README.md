@@ -1,11 +1,26 @@
-# Outfits (module-level functions and values)
+# Outfits (module)
 
-> Summary: Outfits (module-level functions and values)
+> Summary: The module that holds `OutfitCosmeticCategory`, the slot for outfits.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Characters/Cosmetics/Outfits`
 
-## Values
-| Name | Declaration | Description (digest) |
-| --- | --- | --- |
-| `OutfitCosmeticCategory` | `OutfitCosmeticCategory<public>:cosmetic_category = external {}` |  |
+## How to use it
+Pass it as the first argument of `SetCosmetic`. It needs its own `using` line in addition to `Cosmetics`.
 
-## Functions
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Characters }
+using { /UnrealEngine.com/Characters/Cosmetics }
+using { /UnrealEngine.com/Characters/Cosmetics/Outfits }
+
+WearMannequin(Loadout:cosmetic_loadout_component):void =
+    Loadout.SetCosmetic(OutfitCosmeticCategory, creative_mannequin_outfit)
+```
+
+## Values
+| Name | Type | Description |
+| --- | --- | --- |
+| `OutfitCosmeticCategory` | `cosmetic_category` | The slot for outfits |
+
+## Related
+- [cosmetic_loadout_component](../cosmetic_loadout_component/README.md)
+- [cosmetic_category](../cosmetic_category/README.md)

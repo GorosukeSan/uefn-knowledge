@@ -1,7 +1,46 @@
 # service_station_device
 
-> 要約: 車両の給油と修理を自動で行うサービスステーションのデバイス。体力・ダメージ・有効化に対応し、車両の入退場や給油・修理の開始と終了のイベントを持つ。
+> 要約: 乗り入れた乗り物に、給油と修理を自動で行う整備所です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+レースのピットや、乗り物で戦うゲームの補給地点に使います。燃料だけを限られた量で渡したいなら[fuel_pump_device](../fuel_pump_device/README.md)です。こちらは、乗り入れるだけで給油と修理が始まる一方、残りの燃料を扱う関数はありません。
+
+## 使い方
+次の例は、修理が終わったことを乗っている人に知らせます。整備が済んだのに気付かず止まったままになるのを防げます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Vehicles }
+using { /Verse.org/Simulation }
+
+pit_notice_device := class(creative_device):
+
+    @editable
+    Station:service_station_device = service_station_device{}
+
+    @editable
+    ReadyMessage:hud_message_device = hud_message_device{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Vehicle := Station.VehicleRepairEndEvent.Await()
+            for (Occupant : Vehicle.GetOccupants()):
+                ReadyMessage.Show(Occupant)
+```
+
+イベントが渡すのは[fort_vehicle](../fort_vehicle/README.md)で、人ではありません。知らせる相手は`GetOccupants()`で調べます。運転手だけでなく、同乗者も入ります。
+
+給油と修理は別々に終わります。両方が済んでから知らせたい場合は、`VehicleFuelingEndEvent`も受けて、乗り物ごとに2つの完了を記録します。
+
+### 壊せる整備所にする
+整備所には体力があり、相手の補給を断つ目標にできます。壊すには、`SetHealth`ではなく`Damage`を使います。`SetHealth`の下限は1なので、0にはできないためです。
+
+```verse
+# 一度に残りの体力をすべて減らして壊す
+Station.Damage(Station.GetHealth())
+```
 
 ## 宣言
 ```verse
@@ -65,25 +104,25 @@ service_station_device<public> := class<concrete><final>(creative_device_base, h
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `VehicleEnteredEvent` | `VehicleEnteredEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物がサービスステーションに入ったときに発生し、入った乗り物を返す。 |
-| `VehicleExitedEvent` | `VehicleExitedEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物がサービスステーションから出たときに発生し、出た乗り物を返す。 |
-| `VehicleFuelingBeginEvent` | `VehicleFuelingBeginEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物の給油の最初のティックで発生し、給油された乗り物を返す。 |
-| `VehicleFuelingEndEvent` | `VehicleFuelingEndEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物の燃料が満タンになったときに発生し、給油された乗り物を返す。 |
-| `VehicleRepairBeginEvent` | `VehicleRepairBeginEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物の修理が始まったときに発生し、修理された乗り物を返す。 |
-| `VehicleRepairEndEvent` | `VehicleRepairEndEvent<public>:listenable(fort_vehicle) = external {}` | 乗り物の体力が満タンになったときに発生し、修理された乗り物を返す。 |
+| `VehicleEnteredEvent` | `listenable(fort_vehicle)` | 入ってきた乗り物を渡す。 |
+| `VehicleExitedEvent` | `listenable(fort_vehicle)` | 出ていった乗り物を渡す。 |
+| `VehicleFuelingBeginEvent` | `listenable(fort_vehicle)` | 給油が始まった乗り物を渡す。 |
+| `VehicleFuelingEndEvent` | `listenable(fort_vehicle)` | 燃料が満タンになった乗り物を渡す。 |
+| `VehicleRepairBeginEvent` | `listenable(fort_vehicle)` | 修理が始まった乗り物を渡す。 |
+| `VehicleRepairEndEvent` | `listenable(fort_vehicle)` | 体力が満タンになった乗り物を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `GetHealth` | オブジェクトの体力を返す。値は 0.0 から `GetMaxHealth` の間になる。 |
-| [SetHealth](SetHealth.md) | オブジェクトの体力を `Health` に設定する。値は 1.0 から `GetMaxHealth` の範囲に制限される。 |
-| `GetMaxHealth` | オブジェクトの最大体力を返す。値は 1.0 から無限大の間になる。 |
-| `SetMaxHealth` | オブジェクトの最大体力を設定する。値は 1.0 から無限大の範囲に制限され、現在の体力は新旧の最大体力の比率に応じて増減する。 |
-| `Damage` | `damageable` オブジェクトに `Amount` ぶんのダメージを発信元なしで与える。`Amount` が 0 未満ならダメージは発生せず、発信元とダメージ元が分かる場合は `damage_args` を取るオーバーロードを使う。 |
-| `DamagedEvent` | `damageable` オブジェクトにダメージが与えられたときに通知されるイベント。`damage_result` を送る。 |
-| `Enable` | このオブジェクトを有効にする。 |
-| `Disable` | このオブジェクトを無効にする。 |
-| `IsEnabled` | オブジェクトが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
-| `IsAnyVehicleInside` | サービスステーション内にいずれかの乗り物がいるかを調べる。いれば成功し、いなければ失敗する（`<decides>`）。 |
+| `GetHealth` | 整備所の今の体力を返す。 |
+| `SetHealth` | 整備所の今の体力を決める（1〜最大値）。 |
+| `GetMaxHealth` | 整備所の体力の最大値を返す。 |
+| `SetMaxHealth` | 整備所の体力の最大値を決める。今の体力も同じ比率で変わる。 |
+| `Damage` | 整備所にダメージを与える。与えた人も伝えるなら`damage_args`を渡す。 |
+| `DamagedEvent` | 整備所がダメージを受けたときに[damage_result](../damage_result/README.md)を渡す。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `IsEnabled` | 有効なら成功する。 |
+| `IsAnyVehicleInside` | 中に乗り物がいれば成功する。 |

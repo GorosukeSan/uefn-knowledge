@@ -1,7 +1,14 @@
 # navigation_path_destination_non_navigable_error
 
-> 要約: 目的地に、現在は移動可能な点がない。
+> 要約: 経路の目的地に、歩ける場所が無かったことを表します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
+
+## 動きと注意点
+空中や壁の中のように、立てない場所を目的地にしたときの理由です。クリックした場所や乱数で決めた場所へ向かわせるなら、このエラーのときだけ、行き先を選び直すとよいでしょう。
+
+ただし出発点の判定が先に落ちると、こちらは返りません。v44.00でナビメッシュの無いレベルから50m上の空中を目指すと、返ったのは[出発点のエラー](../navigation_path_start_non_navigable_error/README.md)でした。
+
+`@experimental`なので、公開する島では使えません。
 
 ## 宣言
 ```verse
@@ -11,19 +18,5 @@
 navigation_path_destination_non_navigable_error<public> := class<computes><epic_internal>(navigation_path_error):
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
-## 仕様
-- UEFN 実機の記録: 行き先が 50m 上の空中のとき、実機で返ったのは `start_non_navigable`（出発側のエラー）。この型は実機では出ていない。
-- 出発点に移動できる場所があり、行き先だけ無い、という条件で出るはず（digest の説明から）。ナビメッシュの無いレベルでは、出発点の判定が先に落ちる。
-
-## 例
-```verse
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-Is(E:navigation_path_error):logic =
-    if (navigation_path_destination_non_navigable_error[E]) then true else false
-```
+## 関連
+- [navigation_path_error](../navigation_path_error/README.md)

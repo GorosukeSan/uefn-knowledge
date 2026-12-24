@@ -1,7 +1,23 @@
 # entity_origin
 
-> 要約: `transform_component` に代わりの原点としてエンティティを与えるクラス（`origin` を継承）。
+> 要約: `entity`を位置の基準として渡すための型です。v44.00からは、`entity`を直接渡せるので使わなくて済みます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+v43.12までは、[SetOrigin](../entity/SetOrigin.md)に`entity`をそのまま渡せず、この型で包んでいました。古いコードを直すときは、包みを外すだけです。
+
+## 使い方
+```verse
+# v43.12まで
+Follower.SetOrigin(entity_origin{Entity := Target})
+
+# v44.00から
+Follower.SetOrigin(Target)
+```
+
+## 動きと注意点
+- 包む書き方もv44.00で動くので、急いで直す必要はありません。
+- 包んだあとに相手が動けば、`GetTransform()`の値も変わります。包んだ時点の位置を覚えているわけではありません（v44.00）。
 
 ## 宣言
 ```verse
@@ -14,20 +30,14 @@ entity_origin<native><public> := class<final>(origin):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Entity` `@editable` | `Entity<native><public>:entity` |  |
+| `Entity` `@editable` | `entity` | 基準にする相手。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetTransform](GetTransform.md) |  |
+| `GetTransform` | 相手のワールドの位置・向き・大きさを返す。 |
 
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-Follow(A:entity, B:entity)<transacts>:void =
-    A.SetOrigin(entity_origin{Entity := B})
-```
+## 関連
+- [origin](../origin/README.md)

@@ -7,10 +7,10 @@
 Add it to an entity you want a [hearing_detector_component](../hearing_detector_component/README.md) to notice. There are two ways to emit; choose by the kind of sound.
 
 - **A lasting sound**: keep `PassiveEmissionEnabled` true. Use it for things heard the whole time you are near, such as an engine
-- **A one-shot sound**: call [Emit](Emit.md). Use it for things noticed at one moment, such as footsteps or explosions
+- **A one-shot sound**: call `Emit`. Use it for things noticed at one moment, such as footsteps or explosions
 
 ## How to use it
-`PassiveEmissionEnabled` starts as false and cannot be changed in the editor. To use the lasting sound, set it to true from Verse after adding the component.
+`PassiveEmissionEnabled` starts as false and cannot be changed in the editor. According to the digest, detectors can find the lasting sound while it is true. To use it, set the field to true from Verse after adding the component.
 
 Set the loudness of the lasting sound with `PassiveEmissionLoudness` and its kind with `PassiveEmissionSoundTags`. With tags, the listener's filter can narrow things down, for example to explosions only. `PassiveEmissionLoudness` has no default, so always pass it when you create the component in Verse.
 
@@ -72,11 +72,11 @@ hearing_emitter_component<native><public> := class<final_super>(component, spati
 ## Functions
 | Function | Description |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
-| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
+| `OnBeginSimulation` | Called at the start. |
+| `OnEndSimulation` | Called at the end. |
 | [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity the sound is attributed to. Can be overridden. |
-| [GetPassiveHearingData](GetPassiveHearingData.md) | Returns the current `hearing_data` of the lasting sound. |
-| [Emit](Emit.md) | Delivers a one-shot sound to overlapping detectors. |
+| `GetPassiveHearingData` | Returns the current `hearing_data` of the lasting sound. |
+| `Emit` | Delivers a one-shot sound to overlapping detectors. |
 
 ## Related
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

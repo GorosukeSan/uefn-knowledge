@@ -91,9 +91,9 @@ componentを作ったときと別のentityへ`AddComponents`したり、entity�
 - `SetGlobalTransform`をプレイヤーのキャラクターentityにかけると、視点も回るようになりました（[TeleportAndStasis](TeleportAndStasis.md)の9）。
 - インベントリの削除イベントは、削除が終わってから届くようになりました（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)）。
 - vehicleに付けたentity（`entity_origin`経由を含む）が、消えたりカクついたりしなくなりました。
-- `fort_locomotion_component.RunSpeed`は、「スプリントしていないときの速度」から「走っているときの（既定では前進の）速度」という意味に変わりました。
+- `fort_locomotion_component.RunSpeed`は、「スプリントしていないときの速度」から「走っているときの（デフォルトでは前進の）速度」という意味に変わりました。
 - `/UnrealEngine.com/Temporary/SpatialMath`は非推奨です。`TeleportTo` / `Respawn` / `keyframe_delta.DeltaTransform` / `GetGlobalViewTransform`には`/Verse.org/SpatialMath`版が入りました。
-- Conversationsの既定モデルが変わりました（[ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)）。
+- Conversationsのデフォルトモデルが変わりました（[ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)）。
 - MCPのツールセットが大きく入れ替わりました。`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`に、`PlaceDevice`は`LevelToolset.AddToSceneFromAsset`に、Verseのビルドは`SolarisEditor.VerseSourceEditorSubsystem.BuildAll`になりました（[05_Tooling_AIWorkflow](../05_Tooling_AIWorkflow/_Index.md)側）。
 
 #### 置き換えに使える新しいAPI

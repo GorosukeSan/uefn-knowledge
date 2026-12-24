@@ -1,7 +1,66 @@
 # wildlife_spawner_device
 
-> 要約: 野生動物（NPC）を出して、その性質（飼いならし・騎乗・エネルギーなど）を決めるデバイス。
+> 要約: イノシシやオオカミのような動物を出すデバイスです。手なずける、背中に乗せる、乗っている間に減るエネルギーを増減する、といった操作もVerseからできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+狩りの獲物、連れて歩く仲間、乗り物代わりの動物を出したいときに使います。人型の敵なら[guard_spawner_device](../guard_spawner_device/README.md)か[npc_spawner_device](../npc_spawner_device/README.md)です。
+
+デバイスを置かずに、動物をScene Graphのentityとして出す方法もあります。ただしv44.00の時点では実験的な機能で、公開する島では使えません（[野生動物をVerseから出す](../../../uefn/04_Gameplay_Platform/WildlifeEntities.md)）。
+
+## 使い方
+ボタンを押すと決まった場所に動物が出て、押した人の仲間になり、そのまま乗せてくれる「うまや」です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+stable_device := class(creative_device):
+
+    @editable
+    CallButton:button_device = button_device{}
+
+    @editable
+    Spawner:wildlife_spawner_device = wildlife_spawner_device{}
+
+    # 動物を出す位置の目印
+    @editable
+    StableMarker:creative_prop = creative_prop{}
+
+    OnBegin<override>()<suspends>:void =
+        # 出す前に決めておく
+        set Spawner.CanTame = true
+        set Spawner.CanRide = true
+        set Spawner.SpeedMultiplier = 1.5
+
+        loop:
+            Agent := CallButton.InteractedWithEvent.Await()
+            MaybeAnimal := Spawner.SpawnAt(StableMarker.GetGlobalTransform().Translation)
+            if (MaybeAnimal?):
+                Spawner.Tame(Agent)
+                Spawner.Ride(Agent)
+```
+
+動かす前に、詳細パネルの「タイマーでスポーン」（*Spawn on Timer*）をオフにしておきます。オンのままだと、ボタンを押さなくても動物が出てきます。
+
+乗れるかどうかは、出す前に`CanRide`で決めます。設定は次に出る動物から効くので、順番が逆だと、最初の1頭には乗れません。`CanRide`が`false`の配置では、`Ride`を呼んでも`RiddenEvent`は届きませんでした（v44.00）。
+
+`Tame`と`Ride`には、動物ではなくプレイヤーを渡します。`Ride`は、いちばん近い動物の所へその人を移してから乗せる関数です。呼んだ動物に乗せたいので、例のボタンと目印は近くに置き、ほかの動物からは離します。
+
+### 走れる距離を決める
+乗っている間のエネルギーは`InitialEnergy`と`MaxEnergy`（0〜100）で決めます。途中のにんじんで回復、沼で消耗、という仕掛けは`RestoreEnergy(Agent)`と`ConsumeEnergy(Agent)`です。1回に増減する量は引数ではなく、`EnergyRestorationAmount`と`EnergyConsumptionAmount`に入れておきます。
+
+### 強さを変える
+`Damage`や`MaxHealth`は`?float`です。`false`なら動物ごとの元の値、数を入れるときは`option{50.0}`のように包みます。プレイヤーへのダメージだけを変えたいなら`DamageToPlayer`を使います。
+
+## 動きと注意点
+- **上限を超えて`Spawn`を呼ぶと、いちばん古い動物が倒されます。** 出せずに終わるのではなく、入れ替わります。このときの新しい動物は`ForceSpawnedEvent`で知らされます。置いたままの設定では、`GetSpawnLimit`は10で、調べた時点ですでに4頭出ていました（v44.00）。`SpawnAt`の方は、上限に達していると`false`を返します。
+- `Despawn(Agent)`は、渡した人が倒したことになり、`EliminatedEvent`が届きます（v44.00）。撃破に報酬を付けているなら、片付けたいだけのときに報酬が出ないよう注意してください。
+- 上限からあふれて倒された動物は、`EliminatedEvent`の`Source`が空になります。`Source`があるときだけ報酬を渡せば、狩った分だけを数えられます。
+- `SpawnAt`で出る位置は、指定した場所から少しずれることがあります。v44.00では約12cmずれました。
+- `DestroySpawner`はデバイスそのものを壊します。その後に`Spawn`を呼んでも、動物は増えませんでした（v44.00）。一時的に止めるだけなら`Disable`を使います。
+- `TamedFollowDistance`と`WanderRange`の単位はメートルです。ガードのデバイスの距離はcmなので、数をそのまま写さないようにします。
 
 ## 宣言
 ```verse
@@ -181,57 +240,57 @@ wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Damage` | `var Damage<public>:?float = external {}` | 値を指定すると、野生動物の `Damage` 値を上書きする。上書きを指定しなければ、野生動物の既定の `Damage` が使われる。値は 1.0 から 500.0 の範囲に収められる。 |
-| `DamageToPlayer` | `var DamageToPlayer<public>:?float = external {}` | 値を指定すると、プレイヤーにダメージを与えるときの野生動物の `Damage` 値を上書きする。上書きを指定しなければ、野生動物の既定の `Damage` が使われる。値は 1.0 から 500.0 の範囲に収められる。 |
-| `DamageToEnvironment` | `var DamageToEnvironment<public>:?float = external {}` | 値を指定すると、環境にダメージを与えるときの野生動物の `Damage` 値を上書きする。上書きを指定しなければ、野生動物の既定の `Damage` が使われる。値は 1.0 から 500.0 の範囲に収められる。 |
-| `SpeedMultiplier` | `var SpeedMultiplier<public>:float = external {}` | 値を指定すると、`SpeedMultiplier` の値が野生動物の既定の速さに適用される。上書きを指定しなければ、野生動物は既定の速さで移動する。値は 0.1 から 2.0 の範囲に収められる。 |
-| `TamedFollowDistance` | `var TamedFollowDistance<public>:?float = external {}` | 野生動物が、手なずけたプレイヤーからこの距離（メートル）以内にいようとする。値を指定すると、野生動物の `TamedFollowDistance` 値を上書きする。上書きを指定しなければ、野生動物の既定の `TamedFollowDistance` が使われる。値は 2.0 から 30.0 の範囲に収められる。 |
-| `WanderRange` | `var WanderRange<public>:?float = external {}` | 出現位置から野生動物が穏やかに歩き回る距離（メートル）。値を指定すると、野生動物の `WanderRange` 値を上書きする。上書きを指定しなければ、野生動物の既定の `WanderRange` が使われる。値は 10.0 から 100.0 の範囲に収められる。 |
-| `Invincible` | `var Invincible<public>:logic = external {}` | NPC がダメージを受けるかどうか。 |
-| `MaxHealth` | `var MaxHealth<public>:?float = external {}` | 値を指定すると、野生動物の `MaxHealth` 値を上書きする。上書きを指定しなければ、野生動物の既定の体力が使われる。値は 1.0 から 10000.0 の範囲に収められる。 |
-| `InitialEnergy` | `var InitialEnergy<public>:int = external {}` | 野生動物が出現するときの、騎乗エネルギーの量。値は 0 から 100 の範囲に収められる。 |
-| `MaxEnergy` | `var MaxEnergy<public>:int = external {}` | 野生動物が出現するときの、騎乗エネルギーの最大値。値は 0 から 100 の範囲に収められる。 |
-| `EnergyRestorationAmount` | `var EnergyRestorationAmount<public>:int = external {}` | `RestoreEnergy` 関数を呼んだときに回復する騎乗エネルギーの量。値は 0 から 100 の範囲に収められる。 |
-| `EnergyConsumptionAmount` | `var EnergyConsumptionAmount<public>:int = external {}` | `ConsumeEnergy` 関数を呼んだときに消費する騎乗エネルギーの量。値は 0 から 100 の範囲に収められる。 |
-| `CanTame` | `var CanTame<public>:logic = external {}` | true で野生動物が手なずけに対応していれば、agent はその NPC を手なずけられる。 |
-| `CanRide` | `var CanRide<public>:logic = external {}` | true なら、agent は野生動物に乗れる。 |
-| `PreventDismount` | `var PreventDismount<public>:logic = external {}` | true なら、agent はインタラクト操作で手動で野生動物から降りることができない。 |
-| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | この device が野生動物を出現させたときに通知する。出現した野生動物の `agent` を送る。 |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | 野生動物が脱落したときに通知する。`Source` は野生動物を脱落させた `agent`。野生動物が agent 以外に脱落させられた場合や、出現数の上限を超えた後に Spawn 関数が呼ばれて最も古い野生動物が脱落した場合、`Source` は 'false' になる。`Target` は脱落した野生動物。 |
-| `EliminatingEvent` | `EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}` | 野生動物が agent を脱落させたときに通知する。`Source` は agent を脱落させた野生動物。`Target` は脱落させられた agent。 |
-| `TamedEvent` | `TamedEvent<public>:listenable(device_ai_interaction_result) = external {}` | 野生動物が手なずけられたときに通知する。`Source` は手なずけた `agent`。`Target` は手なずけられた野生動物。 |
-| `UntamedEvent` | `UntamedEvent<public>:listenable(device_ai_interaction_result) = external {}` | 野生動物の手なずけが解除されたときに通知する。`Source` は野生動物を手なずけていた `agent`。`Target` は手なずけが解除された野生動物。 |
-| `ForceSpawnedEvent` | `ForceSpawnedEvent<public>:listenable(agent) = external {}` | 野生動物が強制出現して、最も古い野生動物が脱落するときに通知する。出現した野生動物の `agent` を送る。 |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}` | wildlife がダメージを受けたときに通知する。`Source` は wildlife にダメージを与えた `agent`。`agent` 以外からダメージを受けた場合は `false` が返る。`Target` はダメージを受けた wildlife。 |
-| `SomethingIsEatenEvent` | `SomethingIsEatenEvent<public>:listenable(agent) = external {}` | wildlife が Shroom や Meat などの pickup を食べたときに通知する。食べた wildlife を送る。 |
-| `RiddenEvent` | `RiddenEvent<public>:listenable(device_ai_interaction_result) = external {}` | `agent` が wildlife に乗ったときに通知する。`Source` は wildlife に乗り始めた `agent`。`Target` は乗られた wildlife。 |
-| `DismountedEvent` | `DismountedEvent<public>:listenable(device_ai_interaction_result) = external {}` | `agent` が wildlife から降りたときに通知する。`Source` は wildlife から降りた `agent`。`Target` は降りられた wildlife。 |
+| `Damage` | `var ?float` | 与えるダメージ（1.0〜500.0）。`false`なら、動物ごとの元の値。 |
+| `DamageToPlayer` | `var ?float` | プレイヤーに与えるダメージ（1.0〜500.0）。`false`なら、動物ごとの元の値。 |
+| `DamageToEnvironment` | `var ?float` | 建物などの環境に与えるダメージ（1.0〜500.0）。`false`なら、動物ごとの元の値。 |
+| `SpeedMultiplier` | `var float` | 動物の元の速さに掛ける倍率（0.1〜2.0）。 |
+| `TamedFollowDistance` | `var ?float` | 手なずけた人から離れすぎないようにする距離（メートル、2.0〜30.0）。`false`なら、動物ごとの元の値。 |
+| `WanderRange` | `var ?float` | 戦っていないときに、出た位置から歩き回る距離（メートル、10.0〜100.0）。`false`なら、動物ごとの元の値。 |
+| `Invincible` | `var logic` | 無敵にするかどうか。`true`なら、ダメージを受けない。 |
+| `MaxHealth` | `var ?float` | 最大体力（1.0〜10000.0）。`false`なら、動物ごとの元の値。 |
+| `InitialEnergy` | `var int` | 出たときの騎乗エネルギー（0〜100）。 |
+| `MaxEnergy` | `var int` | 騎乗エネルギーの最大値（0〜100）。 |
+| `EnergyRestorationAmount` | `var int` | `RestoreEnergy`を呼んだときに回復する量（0〜100）。 |
+| `EnergyConsumptionAmount` | `var int` | `ConsumeEnergy`を呼んだときに減る量（0〜100）。 |
+| `CanTame` | `var logic` | `true`なら、手なずけに対応した動物をプレイヤーが手なずけられる。 |
+| `CanRide` | `var logic` | `true`なら、プレイヤーが乗れる。 |
+| `PreventDismount` | `var logic` | `true`なら、プレイヤーは自分の操作では降りられない。 |
+| `SpawnedEvent` | `listenable(agent)` | 動物が出たときに届く。出た動物を渡す。 |
+| `EliminatedEvent` | `listenable(device_ai_interaction_result)` | 動物が倒されたときに届く。`Source`は倒した人、`Target`は倒された動物。人以外に倒されたときと、上限を超えて`Spawn`を呼び、いちばん古い動物が消えたときは、`Source`が`false`。 |
+| `EliminatingEvent` | `listenable(device_ai_interaction_result)` | 動物が誰かを倒したときに届く。`Source`は倒した動物、`Target`は倒された相手。 |
+| `TamedEvent` | `listenable(device_ai_interaction_result)` | 動物が手なずけられたときに届く。`Source`は手なずけた人、`Target`はその動物。 |
+| `UntamedEvent` | `listenable(device_ai_interaction_result)` | 手なずけが解けたときに届く。`Source`は手なずけていた人、`Target`はその動物。 |
+| `ForceSpawnedEvent` | `listenable(agent)` | 上限を超えて動物が出て、いちばん古い動物が消えるときに届く。新しく出た動物を渡す。 |
+| `DamagedEvent` | `listenable(device_ai_interaction_result)` | 動物がダメージを受けたときに届く。`Source`は与えた人（人でなければ`false`）、`Target`は受けた動物。 |
+| `SomethingIsEatenEvent` | `listenable(agent)` | 動物がキノコや肉などの落ちている物を食べたときに届く。食べた動物を渡す。 |
+| `RiddenEvent` | `listenable(device_ai_interaction_result)` | 人が動物に乗ったときに届く。`Source`は乗った人、`Target`は乗られた動物。 |
+| `DismountedEvent` | `listenable(device_ai_interaction_result)` | 人が動物から降りたときに届く。`Source`は降りた人、`Target`は乗られていた動物。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | デバイスを有効にする。 |
-| [Disable](Disable.md) | デバイスを無効にする。 |
-| [Reset](Reset.md) | 総出現数の数え（Total Spawn Count）を戻す。 |
-| [Spawn](Spawn.md) | 野生動物を出す（数の上限を超えると古いものから消える）。 |
-| [Despawn](Despawn.md) | 野生動物を消す（渡した agent が倒したことになる）。 |
-| [DestroySpawner](DestroySpawner.md) | デバイスそのものを壊す（渡した agent が壊したことになる）。 |
-| [Tame](Tame.md) | 野生動物を agent の仲間にする（TamedEvent）。 |
-| [Untame](Untame.md) | agent の仲間になっている野生動物を野生に戻す（UntamedEvent）。 |
-| [UntameAll](UntameAll.md) | 仲間になっている野生動物をすべて野生に戻す。 |
-| [Ride](Ride.md) | agent をいちばん近い野生動物の所へ移して乗せる（RiddenEvent）。 |
-| [Dismount](Dismount.md) | agent を野生動物から降ろす（DismountedEvent）。 |
-| [DismountAll](DismountAll.md) | 乗っている全員を野生動物から降ろす。 |
-| `RestoreEnergy` | agent が乗っている野生動物のエネルギーを戻す。 |
-| `RestoreEnergyForAll` | 出ている野生動物すべてのエネルギーを戻す。 |
-| `ConsumeEnergy` | agent が乗っている野生動物のエネルギーを減らす。 |
-| `ConsumeEnergyForAll` | 出ている野生動物すべてのエネルギーを減らす。 |
-| [GetSpawnLimit](GetSpawnLimit.md) | 同時に出せる数の上限を返す。 |
-| [GetAgents](GetAgents.md) | このデバイスが出した野生動物の一覧を返す。 |
-| [SpawnAt](SpawnAt.md) | 位置（と向き）を指定して野生動物を出し、その agent を返す。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。無効の間の`Spawn`は何も出さない（v44.00）。 |
+| `Reset` | *Total Spawn Count*（出した数の合計）の数えを戻す。 |
+| `Spawn` | 動物を1頭出す。上限を超えるときは、いちばん古い動物が倒される。 |
+| `Despawn` | 出ている動物を消す。渡した人が倒したことになる。 |
+| `DestroySpawner` | デバイスそのものを壊す。渡した人が壊したことになる。 |
+| `Tame` | 動物を、渡した人の仲間にする。`TamedEvent`が届く。 |
+| `Untame` | 渡した人の仲間になっている動物を、野生に戻す。 |
+| `UntameAll` | 仲間になっている動物を、すべて野生に戻す。 |
+| `Ride` | 渡した人を、いちばん近い動物の所へ移して乗せる。 |
+| `Dismount` | 渡した人を動物から降ろす。乗っていなければ何も起きない。 |
+| `DismountAll` | 乗っている人を全員降ろす。 |
+| `RestoreEnergy` | 渡した人の動物のエネルギーを`EnergyRestorationAmount`だけ増やす。 |
+| `RestoreEnergyForAll` | すべての動物のエネルギーを`EnergyRestorationAmount`だけ増やす。 |
+| `ConsumeEnergy` | 渡した人の動物のエネルギーを`EnergyConsumptionAmount`だけ減らす。 |
+| `ConsumeEnergyForAll` | すべての動物のエネルギーを`EnergyConsumptionAmount`だけ減らす。 |
+| `GetSpawnLimit` | 同時に出せる数の上限を返す。 |
+| `GetAgents` | このデバイスが出した動物のうち、今いるものを返す。 |
+| `SpawnAt` | 位置と向きを決めて動物を出し、読み込みを待って返す。上限に達していれば`false`。`?Rotation`を省くとデバイスの向きになる。 |
 
-## 実機での挙動
-- v44.00: `置いたままの数・上限・設定値` → `agents=4 limit=10 canTame=true canRide=false energy=100/100 speed=1.000000 invincible=false`
-<!-- CHK:BEGIN -->
+## 関連
+- [野生動物をVerseから出す](../../../uefn/04_Gameplay_Platform/WildlifeEntities.md)
+- [NPCスポナーとNPCの制御](../../../uefn/04_Gameplay_Platform/NpcSpawnerDevices.md)

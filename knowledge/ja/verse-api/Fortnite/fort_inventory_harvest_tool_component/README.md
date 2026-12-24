@@ -1,7 +1,39 @@
 # fort_inventory_harvest_tool_component
 
-> 要約: UEFN における Fortnite の収穫ツール用インベントリ。`fort_inventory_component` を継承する。
+> 要約: ツルハシを入れておく、1枠だけのインベントリです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
+
+## 使いどころ
+ツルハシに持ち替えさせたいときに使います。中のアイテムを取り出して`Equip`すると、装備された状態になりました（v44.00）。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
+using { /UnrealEngine.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 採掘エリアに入った人を、ツルハシに持ち替えさせる
+mine_entrance_device := class(creative_device):
+    @editable
+    Mine:volume_device = volume_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Mine.AgentEntersEvent.Subscribe(EquipPickaxe)
+
+    EquipPickaxe(Agent:agent):void =
+        for:
+            Inventory : Agent.FindDescendantComponents(fort_inventory_harvest_tool_component)
+            Tool : Inventory.GetItems()
+            Item := Tool.GetComponent[item_component]
+        do:
+            Equipped := Item.Equip()
+            if (Equipped.GetError[]):
+                Print("持ち替えられなかった")
+```
+
+枠が1つしか無いので、別の道具に替えるなら先に今の物を外します。入ったまま`AddItem`するとエラーです。
 
 ## 宣言
 ```verse
@@ -9,9 +41,5 @@
 fort_inventory_harvest_tool_component<native><public> := class<final>(fort_inventory_component):
 ```
 
-## 挙動のまとめ
-- `class<final>(fort_inventory_component)`。プレイヤーの持ち物にあるものは player の子孫から `FindDescendantComponents` で探す。
-- プレイヤーの根のインベントリ（種類の付かない inventory_component）の直下に、fort インベントリが 9 つ並ぶ（GetInventories は 9）。
-
-## 実機での挙動
-- v44.00: `収集ツールの枠のアイテム（つるはし）を Equip / IsEquipped` → `pickaxeEquip=ok isEquipped=t hasPickup=f inScene=t`
+## 関連
+- [fort_inventory_component（共通の説明）](../fort_inventory_component/README.md)

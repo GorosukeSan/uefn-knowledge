@@ -5,17 +5,17 @@
 
 ## はじめに
 
-`/UnrealEngine.com/Conversations`の`persona_component`を使うと、NPCがプレイヤーとボイスで会話したり、指示で動いたり、文字で答えたりできます。ただし実験的機能（警告2304）なので、公開する島では使えません。
+`/UnrealEngine.com/Conversations`の`persona_component`を使うと、NPCがプレイヤーとボイスで会話したり、指示で動いたり、文字で答えたりできます。v41.30で実験的機能ではなくなり、使った島も公開できるようになりました。ただし、公式ドキュメントによると、ブランドの島（brand islands）では使えません。条件は変わることがあるので、公開の前に公式の案内を確かめてください。
 
 personaは、`AddComponent`で付けるものではありません。Custom型のNPC Character DefinitionにPersona Modifierを付けると、自動で付きます（1定義に1persona）。NPCでない普通のentityに置く構成はサポート外で、動きません。
 
 つまずきやすいのは、NPC定義にVerseの`npc_behavior`を指定していない場合です。出てきたNPCのagentから`GetComponent[persona_component]`が取れず、失敗もせず無反応に見えます。Persona Modifierだけでは足りません。
 
-また、話せるのは、プレイヤーとNPCのagentが同じvoice_channelにいて、`SetConversationTarget`された状態だけです。どれか1つでも忘れると、無言のまま失敗もしません。性格・声・割り込み規則はエディターから触れないので、開始時にVerseで入れてあげます。
+また、話せるのは、プレイヤーとNPCのagentが同じvoice_channelにいて、`SetConversationTarget`された状態だけです。どれか1つでも忘れると、無言のまま失敗もしません。性格・声・割り込み規則の最初の値は、Persona Modifierで決められます。1つのNPC定義を使い回して台座ごとに変えるなら、開始時にVerseで入れてあげます。
 
-ボイスチャットが必要で、返答は英語のみです。プロジェクト設定で、Scene Graphの実験的機能とLLM会話を有効にします。LLMのセッション（会話の記憶）はラウンドごとに消えます。
+ボイスチャットが必要で、返答は英語のみです。LLMのセッション（会話の記憶）はラウンドごとに消えます。
 
-言語モデルは、v44.00でConversationsの既定が`gemma-4-26b-npc-v1`になりました。Gemini 3.1 Flash-Liteは2027-02-28に提供が終わると告知されています。モデルを指定する設定の島は、それまでに既定モデルへ移してください。
+言語モデルは、v44.00でConversationsのデフォルトが`gemma-4-26b-npc-v1`になりました。Gemini 3.1 Flash-Liteは2027-02-28に提供が終わると告知されています。モデルを指定する設定の島は、それまでにデフォルトモデルへ移してください。
 
 ## 組み立て方
 
@@ -59,14 +59,14 @@ NPCを出すのは、ラウンド開始（`fort_round_manager.SubscribeRoundStar
 
 割り込み規則は`set Persona.PromptInterruptionRule = persona_interruption_rule.IgnoreUntilFinished | InterruptOnPromptStart | InterruptOnResponseStart`のように、3つから1つを入れます。
 
-どの声か、どの規則かは、enumや文字列の`@editable`にはしません。digestの`voice_model`派生に直接対応しないためです。抽象`voice_profile_component` / `interrupt_profile_component`の派生を、台座entityに1つ付けて選びます。
+声や規則をenumの`@editable`で選ぶなら、`case`で値ごとに`voice_model`の派生へ対応させる処理が要ります。ここではその対応表を書かずに済むように、抽象`voice_profile_component` / `interrupt_profile_component`の派生を、台座entityに1つ付けて選びます。
 
 NPCと台座は別のentityなので、`GetComponent`で台座側を読んで、`ApplyTo(Persona)`でpersonaに入れてあげます。
 
 ### 3. 会話チャンネルの作り方
 
 ```verse
-# 台座 component のメソッドの抜粋（Entity / Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription は台座 component のフィールド）
+# 台座 component のメソッドの抜粋（Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription は台座 component の var のフィールド。値が入る前の扱いは省略）
 using { /Verse.org/Chat }
 using { /Verse.org/AgentGroup }
 using { /UnrealEngine.com/Conversations }
@@ -75,9 +75,11 @@ npc_member_info := class(has_voice_member_info):
     var CanBroadcast<override>:logic = true
 
 # NPC の準備ができたとき（1 回）
-Setup(NpcAgent:agent, Persona:persona_component):void =
-    Group := agent_group(npc_member_info){}
-    Channel := voice_channel(npc_member_info){Name := TextMessage("NPC"), Group := Group}
+Setup(NewNpc:agent, NewPersona:persona_component):void =
+    set NpcAgent = NewNpc
+    set Persona = NewPersona
+    set Group = agent_group(npc_member_info){}
+    set Channel = voice_channel(npc_member_info){Name := TextMessage("NPC"), Group := Group}
     NpcJoined := Group.AddMember(NpcAgent, npc_member_info{})      # NPC もメンバーにする
     if (Simulation := Entity.GetSimulationEntity[]):
         Added := Simulation.AddChatChannel(Channel)                # シミュレーションに登録
@@ -100,6 +102,9 @@ Release():void =
     LeftNpc := Group.RemoveMember(NpcAgent)
     if (Simulation := Entity.GetSimulationEntity[]):
         Removed := Simulation.RemoveChatChannel(Channel)
+    if (Say := SaySubscription?):
+        Say.Cancel()
+    set SaySubscription = false
 ```
 
 公式ドキュメントの手順です。チャンネルを作ってシミュレーションに登録し、近づいた人を会話相手にする形です。`agent_group`には、プレイヤーだけでなくNPCのagentも入れてください。NPCを入れ忘れると会話相手にできません。`AddChatChannel`も忘れないようにします。
@@ -112,7 +117,7 @@ NPCの発話は`CommitSayEvent:listenable(tuple(?agent, message))`、誰が話�
 
 質問を受けず、話すだけのNPCなら、`SetConversationTarget`せずに`Persona.PromptToTalk[TextMessage(指示), Channel]`を呼びます。personaがチャンネルにいないか、割り込み規則で止められていると失敗します（`<decides>`）。
 
-次の例も実験的機能を使います。セッションでは動かせますが、入れたままだと島を公開できません（警告2304）。試作用のプロジェクトで使ってください。
+次は、話すだけのNPCの例です。
 
 （型チェック済み・v44.10）
 ```verse
@@ -211,16 +216,15 @@ else if (Error := Result.GetError[]):
 
 `Prompt`はsuspendsです。ハンドラから`spawn`して、処理中フラグと`defer`で二重に尋ねないようにします。
 
-### 6. 制限の一覧（v43.00）
+### 6. 制限の一覧
 
 | 項目 | 内容 |
 |---|---|
-| 公開 | `@experimental`。使うと島を公開できない（警告2304）。セッション・編集中は動く |
-| 前提設定 | Scene Graphの実験的機能、LLM会話（Conversations）を有効化 |
+| 公開 | できる（v41.30から）。ブランドの島では使えない |
 | 音声 | ボイスチャットが必要。返答は英語のみ |
 | 記憶 | LLMセッションはラウンドごとに消える |
 | personaの数 | キャラクター定義1つに1persona。Verseで追加はできない |
-| 設定 | 性格・声・割り込みはエディターから触れない。Verseで入れる |
+| 設定 | 性格・声・割り込みの最初の値はPersona Modifierで決める。プレイ中に変えるならVerse |
 
 ### 7. モデル・音声・保護者設定・通報
 

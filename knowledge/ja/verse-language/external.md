@@ -34,7 +34,7 @@ external_demo_device := class(creative_device):
 
 ## 中身は読み取れません
 
-digestの`external {}`からは、実装も既定値も分かりません。`message`のフィールドの既定値も、同じようにこう表示されます（[LocalizedMessages](../uefn/01_VerseLanguage/LocalizedMessages.md)）。
+digestの`external {}`からは、実装もデフォルト値も分かりません。`message`のフィールドのデフォルト値も、同じようにこう表示されます（[LocalizedMessages](../uefn/01_VerseLanguage/LocalizedMessages.md)）。
 
 また、externalは定義の名前にも使えません（V3514）。
 

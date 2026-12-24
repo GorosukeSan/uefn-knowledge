@@ -10,7 +10,7 @@ EliminatedEvent<public>():listenable(elimination_result)
 ```
 
 ## 使い方
-購読するのは、倒される側のキャラクターです。倒した人へ点を付けるときは、届いた`elimination_result`の`EliminatingCharacter`からたどります。
+サブスクライブするのは、倒される側のキャラクターです。倒した人へ点を付けるときは、届いた`elimination_result`の`EliminatingCharacter`からたどります。
 
 （型チェック済み・v44.10）
 ```verse
@@ -45,8 +45,8 @@ elimination_score_device := class(creative_device):
 
 `EliminatingCharacter`は`?fort_character`で、環境ダメージのように相手がキャラクターでなければ空です。ただし、値があれば必ず相手がいるわけではありません。v44.00で本人の`Damage(10000.0)`を呼んで倒したときも、値が入っていました。そのため、倒された本人と違うことも条件に並べています。
 
-## 購読は1人に1回
-復帰しても`fort_character`は同じ物で、購読も続きます。スポーンのたびに購読を足すと、1回倒されただけで関数が何回も呼ばれます。スポーンで購読する作りにするなら、前の`cancelable`を`Cancel`してから付け直してください。
+## サブスクライブは1人に1回
+復帰しても`fort_character`は同じ物で、サブスクライブも続きます。スポーンのたびにサブスクライブを足すと、1回倒されただけで関数が何回も呼ばれます。スポーンでサブスクライブする作りにするなら、前の`cancelable`を`Cancel`してから付け直してください。
 
 上の例が見ているのは、始まったときにいた人だけです。後から来た人は[fort_playspace](../fort_playspace/README.md)の`PlayerAddedEvent`で足します。入退場まで含めた完成形は[EliminationStreak](../../../uefn/06_Samples/EliminationStreak.md)にあります。
 

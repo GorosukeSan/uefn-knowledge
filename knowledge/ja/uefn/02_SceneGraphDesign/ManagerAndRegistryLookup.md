@@ -96,7 +96,7 @@ mapから1件だけ除きたい場合は、そのキー以外を詰め直しま�
 Forget(Agent:agent):void =
     var Kept:[agent]runner = map{}
     for (Key -> Value : Runners, Key <> Agent):
-        # map への set は失敗しうるので if の条件に置く。成功するので巻き戻らない
+        # map への set は失敗しうるので if の条件に置く。成功するのでロールバックされない
         if (set Kept[Key] = Value) {}
     set Runners = Kept
 ```

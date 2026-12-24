@@ -37,13 +37,19 @@ square_grid_device := class(creative_device):
     CellStep:vector2 = vector2{X := 96.0, Y := 96.0}
 
     OnBegin<override>()<suspends>:void =
-        loop:
-            Agent := ShowButton.InteractedWithEvent.Await()
-            if (Player := player[Agent], PlayerUI := GetPlayerUI[Player]):
-                Grid := MakeGrid()
-                PlayerUI.AddWidget(Grid)
-                Sleep(5.0)
-                PlayerUI.RemoveWidget(Grid)
+        ShowButton.InteractedWithEvent.Subscribe(OnPressed)
+
+    # 人ごとに別々に出すので、表示中にほかの人が押しても待たせない
+    OnPressed(Agent:agent):void =
+        if (PlayerUI := GetPlayerUI[player[Agent]]):
+            spawn{ShowGrid(PlayerUI)}
+
+    ShowGrid(PlayerUI:player_ui)<suspends>:void =
+        Grid := MakeGrid()
+        PlayerUI.AddWidget(Grid)
+        defer:
+            PlayerUI.RemoveWidget(Grid)
+        Sleep(5.0)
 
     MakeGrid():canvas =
         Slots := for:
@@ -60,7 +66,7 @@ square_grid_device := class(creative_device):
 
 ## 動きと注意点
 - 計算する関数は`/UnrealEngine.com/Temporary/UI`にあります。同じファイルで`/UnrealEngine.com/Temporary/SpatialMath`も`using`すると、`Lerp`や`+`がどちらの物か決まらず、エラー3518になります。UIのファイルでは`UI`だけを`using`してください。
-- `MakeUnitVector[]`は、長さが0に近いか、`NaN`や`Inf`が入っていると失敗します。`vector3`の`/Verse.org`版とは違い、失敗で分かれられます。
+- `MakeUnitVector[]`は、長さが0に近いか、`NaN`や`Inf`が入っていると失敗します。`vector3`の`/Verse.org`版とは違い、失敗したかどうかで処理を分けられます。
 - 整数だけでよい場合は[vector2i](../vector2i/README.md)があります。`ToVector2`と`ToVector2i[]`で変換できます。後者は小数を0の方へ切り捨てます。
 - セーブデータに入れられます。
 

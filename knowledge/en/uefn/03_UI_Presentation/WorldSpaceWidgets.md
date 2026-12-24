@@ -73,6 +73,9 @@ per_player_sign_component := class<abstract><final_super>(component):
             if (set Signs[Viewer] = Sign) {}
 
     HideSign(Viewer:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Viewer]):
+            return
         if (Sign := Signs[Viewer]):
             Sign.RemoveFromParent()
         var Rest:[player]entity = map{}

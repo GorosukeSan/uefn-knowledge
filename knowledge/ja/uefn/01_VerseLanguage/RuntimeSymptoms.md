@@ -15,9 +15,9 @@
 
 | 分かれ目 | ログの見え方 | 次に見る所 |
 |---|---|---|
-| 呼ばれていない | 処理の先頭の`Print`が出ない | 購読、イベントの送り先、componentやデバイスの配置 |
+| 呼ばれていない | 処理の先頭の`Print`が出ない | サブスクライブ、イベントの送り先、componentやデバイスの配置 |
 | 条件で外れている | 先頭は出て、条件の中の`Print`が出ない | 条件を1つずつ分けて、外れた側にも`Print`を書く |
-| 巻き戻っている | 処理は通ったのに、後で読むと値が元のまま | `if`の条件や`not`の中で呼んでいる書き換え |
+| ロールバックされている | 処理は通ったのに、後で読むと値が元のまま | `if`の条件や`not`の中で呼んでいる書き換え |
 
 ```verse
 using { /Fortnite.com/Characters }
@@ -66,13 +66,13 @@ press_probe_component<public> := class<final_super>(component):
 
 （型チェック済み・v44.10）
 
-ボタンを押すたびに回数を数えるcomponentです。「購読した」が出て「1 呼ばれた」が出なければ、ボタンの設定か配置の問題です。「条件で外れた」が出れば、呼ばれてはいるけれど条件を通っていません。
+ボタンを押すたびに回数を数えるcomponentです。「サブスクライブした」が出て「1 呼ばれた」が出なければ、ボタンの設定か配置の問題です。「条件で外れた」が出れば、呼ばれてはいるけれど条件を通っていません。
 
-「1」と「2」で`Presses`が1つ増えていれば、書き換えは確定しています。試しに`Reached`を使わず、`if (AddPress()?):`と条件の中で呼んでみてください。しきい値に届くまでは条件が失敗するので、`set`も巻き戻って`Presses`は0のままです。
+「1」と「2」で`Presses`が1つ増えていれば、書き換えは確定しています。試しに`Reached`を使わず、`if (AddPress()?):`と条件の中で呼んでみてください。しきい値に届くまでは条件が失敗するので、`set`もロールバックされて`Presses`は0のままです。
 
 外側の条件は、外れたときに理由を出したいので、`else`を付けて分けています。`Reached?`の判定を中にネストしているのは、しきい値に届かなくても、数えた分を残したいためです。
 
-巻き戻った処理の`Print`には、ログで`(Rolling Back)`が付きます。これも手掛かりになります（[FailableRollback](FailableRollback.md)）。`Print`の先頭には、`[press_probe]`のような固定の文字を付けておくと、ログを絞りやすくなります（[04_Gameplay_Platform/PlaytestVerificationAndLogging](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)の2）。
+ロールバックされた処理の`Print`には、ログで`(Rolling Back)`が付きます。これも手掛かりになります（[FailableRollback](FailableRollback.md)）。`Print`の先頭には、`[press_probe]`のような固定の文字を付けておくと、ログを絞りやすくなります（[04_Gameplay_Platform/PlaytestVerificationAndLogging](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)の2）。
 
 ## 症状ごとの原因と直し方
 
@@ -80,8 +80,8 @@ press_probe_component<public> := class<final_super>(component):
 
 | 症状 | 原因の候補 | 直し方の入口 | 詳細 |
 |---|---|---|---|
-| 数えた値が増えない、動かした物が動かない | 書き換える関数を`if`の条件の中で呼び、条件が失敗して巻き戻った | 条件の外で呼んで、`if`では戻り値だけを判定します | [FailableRollback](FailableRollback.md)の1 |
-| 成功が返るのに、位置や値が変わらない | `if (not X[])`の形で呼んだ。`not`の中は、成功しても巻き戻る | 条件の外で`logic{X[]}`に受けてから判定します | [FailableRollback](FailableRollback.md)の2 |
+| 数えた値が増えない、動かした物が動かない | 書き換える関数を`if`の条件の中で呼び、条件が失敗してロールバックされた | 条件の外で呼んで、`if`では戻り値だけを判定します | [FailableRollback](FailableRollback.md)の1 |
+| 成功が返るのに、位置や値が変わらない | `if (not X[])`の形で呼んだ。`not`の中は、成功してもロールバックされる | 条件の外で`logic{X[]}`に受けてから判定します | [FailableRollback](FailableRollback.md)の2 |
 | 条件がいつも外れて、`else`に進む | 型の違う値を`=`で比べた（`0 = 0.0`、optionの`Opt = 42`など） | 左右の型をそろえます。optionは`Opt? = 42`と書きます | [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)の1 |
 | 取り出した値を書き換えても、元が変わらない | struct・配列・map・タプルは、代入や引数でコピーされる | 共有したい状態はclassで持ちます | [MutabilityAndContainers](MutabilityAndContainers.md)の1 |
 | プレイヤーを移したのに、すぐ後に見ると元の場所か途中にいる | 行き先が床から浮いている（`TeleportTo`でも`SetGlobalTransform`でも起きます） | 行き先を床の高さに合わせます。合わせられないときは、着地してから横だけもう一度移します | [04_Gameplay_Platform/TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1 |
@@ -97,8 +97,8 @@ press_probe_component<public> := class<final_super>(component):
 | `Signal`したのに、待っている側が起きない | その瞬間に誰も`Await`していない。`Signal`はためておかれない | 状態を変数に記録してから`Signal`し、起きた側は状態を読みます | [EventAndTaskSemantics](EventAndTaskSemantics.md)の1 |
 | `scene_event`を送ったのに、相手に届かない | 相手が兄弟のentityにいる。`SendUp`は祖先、`SendDown`は子孫にだけ届く | 共通の親を通すか、SimulationEntityから`SendDown`します | [02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)の1 |
 | `scene_event`が、受け手によって届いたり届かなかったりする | 途中のcomponentの`OnReceive`が`true`を返し、次のentityへ進まない | 全員に配るイベントでは`false`を返します | [02_SceneGraphDesign/SceneEventConsumption](../02_SceneGraphDesign/SceneEventConsumption.md)の2 |
-| 購読したはずのハンドラが、一度も呼ばれない | 失敗した条件の中で`Subscribe`した。購読も無かったことになる | 購読と`cancelable`の保存は、失敗コンテキストの外で行います | [SubscriptionLifecycle](SubscriptionLifecycle.md)の5 |
-| ラウンドを重ねると、処理が二重・三重に動く | `Subscribe`の戻り値を捨てていて、前のラウンドの購読が残っている | `cancelable`を持っておき、終了時にまとめて解除します | [SubscriptionLifecycle](SubscriptionLifecycle.md)の1 |
+| サブスクライブしたはずのハンドラが、一度も呼ばれない | 失敗した条件の中で`Subscribe`した。サブスクライブも無かったことになる | サブスクライブと`cancelable`の保存は、失敗コンテキストの外で行います | [SubscriptionLifecycle](SubscriptionLifecycle.md)の5 |
+| ラウンドを重ねると、処理が二重・三重に動く | `Subscribe`の戻り値を捨てていて、前のラウンドのサブスクライブが残っている | `cancelable`を持っておき、終了時にまとめて解除します | [SubscriptionLifecycle](SubscriptionLifecycle.md)の1 |
 | 1回しゃがむ・1回押すだけで、2回動く | `CrouchedEvent`は立ち上がったとき、`TriggerActivationEvent`は離したときにも届く | しゃがみは`Payload(1)?`で絞り、押した瞬間は`BeginDetectEvent`で受けます | [ApiBehaviorGotchas](ApiBehaviorGotchas.md)の1 |
 
 ### 処理が止まる・終わらない・消えずに残る
@@ -110,7 +110,7 @@ press_probe_component<public> := class<final_super>(component):
 | 「3秒後に閉じる」が、次に開いた表示まで閉じる | 前に`spawn`した遅延処理が残っている | 世代番号を進めて、起きたときに同じ番号の場合だけ実行します | [SpawnGenerationGuard](SpawnGenerationGuard.md)の1 |
 | 表示やフラグが戻らずに残る | 離脱や中断の道で、後片付けを通っていない | 開始した直後に`defer`を書いてから、`race`で待ちます | [DeferCleanup](DeferCleanup.md)の1 |
 | `defer`を書いたのに、後片付けが実行されない | Verse VMを使わないセッションで、`defer`と同じ関数の`race`・`sync`・`rush`を待つ間に止められた（v44.10） | `race`を別の関数に出して、`defer`を書いた関数から呼びます | [DeferCleanup](DeferCleanup.md)の4 |
-| 保存や送信の処理が、途中で消える | `branch`で始めた。囲む関数を抜けるとキャンセルされる | 最後までやり切る処理は`spawn`で始めます | [ConcurrencyRules](ConcurrencyRules.md)の5 |
+| 保存や送信の処理が、途中で消える | `branch`で始めた。呼び出し元のタスクが終わるとキャンセルされる。「Verse VMを使用」がオフのセッションでは、`branch`を書いた関数が終わった時点で止まる（v44.10） | 最後までやり切る処理は`spawn`で始めます | [ConcurrencyRules](ConcurrencyRules.md)の5 |
 | 島のVerse全体が止まる | 待機も`break`も無い`loop`、待機が`if`の片方にしか無い`loop`、自分を呼ぶ再帰、`scene_event`の循環など | 当てはまる形をスクリプトで一覧にしてから読みます | [ControlFlowPitfalls](ControlFlowPitfalls.md)の8 |
 
 ### 画面とボタン
@@ -119,7 +119,7 @@ press_probe_component<public> := class<final_super>(component):
 |---|---|---|---|
 | ボタンを押しても、Verseに届かない | 大文字小文字だけ違うイベント名（`OKEvent`と`OkEvent`など）が、別のWBPにある | digestのイベント名を大文字小文字を無視して検索し、片方を改名します | [03_UI_Presentation/UMGHitTestAndLayout](../03_UI_Presentation/UMGHitTestAndLayout.md)の8 |
 | ボタンを押しても、Verseに届かない | 枠や背景の画像がボタンより手前にあり、クリックを奪っている | ボタンの`zOrder`を上げるか、画像をHitTestInvisibleにします | [03_UI_Presentation/UMGHitTestAndLayout](../03_UI_Presentation/UMGHitTestAndLayout.md)の1 |
-| ゲームパッドだけ、決定が効かない | WBPに既定のフォーカスが無い。または、`SetFocus`の時点でボタンが非表示 | クラス既定値でフォーカス先を決め、表示してから`SetFocus`します | [03_UI_Presentation/GamepadFocusNavigation](../03_UI_Presentation/GamepadFocusNavigation.md)の6 |
+| ゲームパッドだけ、決定が効かない | WBPにデフォルトのフォーカスが無い。または、`SetFocus`の時点でボタンが非表示 | クラスデフォルト値でフォーカス先を決め、表示してから`SetFocus`します | [03_UI_Presentation/GamepadFocusNavigation](../03_UI_Presentation/GamepadFocusNavigation.md)の6 |
 | UMGのアニメが再生されない | Conditionが`Equal 1`のような一致条件なのに、合図の値を増やし続けている | 「More Than 0」にするか、合図を1と2の交互にします | [03_UI_Presentation/UMGAnimationTrigger](../03_UI_Presentation/UMGAnimationTrigger.md)の1 |
 | UMGのアニメが再生されない | `AddWidget`の直後に値を変えて、初期値として扱われた | 0.1秒ほど待ってから値を書きます | [03_UI_Presentation/UMGAnimationTrigger](../03_UI_Presentation/UMGAnimationTrigger.md)の2 |
 | コインや進行度の表示が、実際の値とずれる | 通知に載った値をそのまま表示していて、途中の通知を落とした | 通知は合図として使い、待つ直前に大元の値を読み直します | [03_UI_Presentation/UIStateSynchronization](../03_UI_Presentation/UIStateSynchronization.md)の1 |
@@ -153,7 +153,7 @@ press_probe_component<public> := class<final_super>(component):
 
 | 症状 | 原因の候補 | 直し方の入口 | 詳細 |
 |---|---|---|---|
-| 一部の人だけ、参加時の処理が動かない | `GetPlayers()`の処理と`PlayerAddedEvent`の購読の間に、`Sleep`などの待ちがある | 2つを同じ同期ブロックに並べ、登録済みの人は飛ばします | [04_Gameplay_Platform/PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の2 |
+| 一部の人だけ、参加時の処理が動かない | `GetPlayers()`の処理と`PlayerAddedEvent`のサブスクライブの間に、`Sleep`などの待ちがある | 2つを同じ同期ブロックに並べ、登録済みの人は飛ばします | [04_Gameplay_Platform/PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の2 |
 | 参加した人に、BGMやHUDが出ない | キャラクターがまだ無いうちに、1回だけ処理した | 初回スポーンの後に、もう一度掛け直します | [04_Gameplay_Platform/PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の7 |
 | リスポーンしたら、付けた物が消えた | キャラクターのentityが別の物に替わった（v44.10） | 復帰のたびに、今のentityへ付け直します | [02_SceneGraphDesign/PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md) |
 | 撃破されて観戦中の人を、`TeleportTo`で戻せない | 観戦中は`fort_character`を持っていない | `Agent.Respawn`を使います | [04_Gameplay_Platform/EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の4 |
@@ -167,7 +167,7 @@ press_probe_component<public> := class<final_super>(component):
 | 配ったアイテムが、ラウンドの開始で消える | 持ち物がラウンドの開始でリセットされる前に配った | `SubscribeRoundStarted`に渡した関数の中で配ります | [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)の14 |
 | Verseから呼んでも、仕掛けが反応しない | ゲームが始まった直後（componentの`OnBeginSimulation`や`OnSimulate`の先頭）に呼んでいて、デバイスの準備が終わっていない | `SubscribeRoundStarted`に渡した関数の中で呼びます | [04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0 |
 | スクリプトやMCPで書いたデバイスの設定が効かない | 値は入っているのに、対になる`_Override`がfalse | `SetClassicDeviceOption`で書き、`_Override`も確かめます | [04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)の1 |
-| 合図だけで動かすトリガーが、勝手に動く | 「プレイヤーによる起動」などが既定でオンなので、踏んだ人にも反応する | プレイヤー・乗り物・水による起動を、3つともオフにします | [04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)の5 |
+| 合図だけで動かすトリガーが、勝手に動く | 「プレイヤーによる起動」などがデフォルトでオンなので、踏んだ人にも反応する | プレイヤー・乗り物・水による起動を、3つともオフにします | [04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)の5 |
 
 ### セッションとセーブ
 
@@ -179,7 +179,7 @@ press_probe_component<public> := class<final_super>(component):
 | 保存したら、entityのVerse componentが全部消えた | ビルドが通らない状態でレベルを保存した | 保存はビルドが通ってからにします。消えた分はAutosavesから戻します | [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)の1 |
 | 入り直すと、手持ちが空になっている | 参加直後の復元が終わる前に、定期保存が空の状態で上書きした | 復元が終わるまで、定期保存を止めます | [SaveDataPatterns](SaveDataPatterns.md)の6 |
 | 抜けた人のセーブを書こうとすると、エラーになる | 退出した後は、セーブに書き込めない | 保存の入口の先頭で`Player.IsActive[]`を確かめます | [SaveDataPatterns](SaveDataPatterns.md)の1 |
-| 更新したら、今までのセーブが読めない | 公開した後に、保存するクラスのフィールドを消したか、改名した。v44.10からは、読み込みに失敗すると参加も失敗する | 公開後は消さずに、既定値付きのフィールドを足すだけにします | [SaveDataPatterns](SaveDataPatterns.md)の5 |
+| 更新したら、今までのセーブが読めない | 公開した後に、保存するクラスのフィールドを消したか、改名した。v44.10からは、読み込みに失敗すると参加も失敗する | 公開後は消さずに、デフォルト値付きのフィールドを足すだけにします | [SaveDataPatterns](SaveDataPatterns.md)の5 |
 
 ## やってしまいがちな調べ方
 

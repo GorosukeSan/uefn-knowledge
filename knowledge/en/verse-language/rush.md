@@ -18,7 +18,7 @@
 - Every arm is always started, even when the first finishes without waiting.
 - The remaining arms run to the end alongside the statements after rush, and their defers run normally.
 - The remaining arms are children of the current task.
-  - They keep running after the function containing rush returns, while the same task continues.
+  - In a session with "Use Verse VM" on, they keep running after the function containing rush returns, while the same task continues. For work that must outlast the function, use [spawn](spawn.md), which does not depend on the setting.
   - Outer cancellation (such as losing a race) stops them and runs their defers.
   - Inside a spawned task they are cancelled when that task ends.
 

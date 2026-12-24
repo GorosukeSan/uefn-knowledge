@@ -14,7 +14,7 @@ To have the wielder found when a held weapon is seen, override [GetRepresentedEn
 ## Behavior and notes
 On v44.00, the value that could be read while in view was no longer available after `PassiveEmissionEnabled` was set to false.
 
-[GetSightData](GetSightData.md) returns the value as seen from the position you pass. `Clarity` was 1.0 from both 500 cm and 5000 cm. To make distant targets harder to see, work out the distance yourself.
+`GetSightData` returns the value as seen from the position you pass. `Clarity` was 1.0 from both 500 cm and 5000 cm. To make distant targets harder to see, work out the distance yourself.
 
 This component is experimental, so an island that uses it cannot be published.
 
@@ -57,10 +57,10 @@ sight_emitter_component<native><public> := class<final_super>(component):
 ## Functions
 | Function | Description |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
-| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
+| `OnBeginSimulation` | Called at the start. |
+| `OnEndSimulation` | Called at the end. |
 | [GetRepresentedEntity](GetRepresentedEntity.md) | Returns the entity a sighting is attributed to. Can be overridden. |
-| [GetSightData](GetSightData.md) | Returns the current `sight_data` as seen from the given position. |
+| `GetSightData` | Returns the current `sight_data` as seen from the given position. |
 
 ## Related
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

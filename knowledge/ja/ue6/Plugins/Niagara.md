@@ -3,7 +3,7 @@
 > 要約: UE6のNiagaraで「やり直したのに前の粒子が残る」「サーバーで起動しない」と困る人向けに、再生と停止の呼び分けを、C++とVerseの両方でまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-NiagaraはUE6でも既定で有効です。System（アセット）の中にエミッタを並べて、モジュールで粒子を作ります。エミッタはCPUかGPUで動きますが、SystemとEmitterのスクリプトは常にCPUです。GPUに移るのはParticleスクリプトだけです。
+NiagaraはUE6でもデフォルトで有効です。System（アセット）の中にエミッタを並べて、モジュールで粒子を作ります。エミッタはCPUかGPUで動きますが、SystemとEmitterのスクリプトは常にCPUです。GPUに移るのはParticleスクリプトだけです。
 
 ## コードから出して止める
 
@@ -60,14 +60,14 @@ EventsはCPUが必要で、GPU専用のData InterfaceとSimulation StageはGPU�
 
 ## AIツール（MCP）
 
-`NiagaraToolsets`（Experimental、エディタ専用、既定で無効）で、Systemの作成、構成の読み取り、モジュールの追加、入力の設定、スタックの警告確認ができます。
+`NiagaraToolsets`（Experimental、エディタ専用、デフォルトで無効）で、Systemの作成、構成の読み取り、モジュールの追加、入力の設定、スタックの警告確認ができます。
 
 1. テンプレートから作ります。
 2. `GetEmitterTopology`で名前を確かめます。
 3. `SetStackInputData`で変えます。
 4. `GetStackIssues`で確認します。
 
-コンパイル中の確認系は完了を待ちます。待ち時間はCVarの`NiagaraToolset.CompileWaitTimeoutSeconds`で、既定は120秒です。
+コンパイル中の確認系は完了を待ちます。待ち時間はCVarの`NiagaraToolset.CompileWaitTimeoutSeconds`で、デフォルトは120秒です。
 
 ## 数を確かめる
 

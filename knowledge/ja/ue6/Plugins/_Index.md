@@ -32,7 +32,7 @@ UE6 開発版（main）に入っているプラグインの使い方・仕組み
 - [Water](Water.md) — Water: 水域・Water Zone・浮力の使い方とはまりどころ
 
 ## ワールド・モデリング
-- [WorldPartition](WorldPartition.md) — World Partition: 自動ストリーミング・Data Layer・HLOD の UE6 の既定値と注意点
+- [WorldPartition](WorldPartition.md) — World Partition: 自動ストリーミング・Data Layer・HLOD の UE6 のデフォルト値と注意点
 - [Landscape](Landscape.md) — Landscape: 編集レイヤー・Nanite・Python からの操作（UE6）
 - [ModelingTools](ModelingTools.md) — Modeling Mode / Geometry Script: エディタでメッシュを作る・スクリプトで作る
 - [Interchange](Interchange.md) — Interchange: FBX・glTF などの新しいインポート経路（UE6）

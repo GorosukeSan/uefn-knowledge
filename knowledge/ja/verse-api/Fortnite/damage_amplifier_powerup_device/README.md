@@ -1,7 +1,44 @@
 # damage_amplifier_powerup_device
 
-> 要約: `agent` の与ダメージを一時的に増幅するパワーアップデバイス。そのとき使っている武器すべてに適用される。`powerup_device` を継承する。
+> 要約: 拾った人の与えるダメージを、しばらくの間だけ何倍かにするパワーアップです。使っている武器の種類は問いません。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+取り合いになる強化アイテムや、負けているチームへの助けに使います。特定の武器だけを強くすることはできません。
+
+出す・消す、効果の時間、コードから直接付ける、といった共通の使い方は[powerup_device](../powerup_device/README.md)にまとめてあります。このページでは倍率だけを説明します。
+
+## 使い方
+祭壇を使うたびに、倍率が0.5ずつ上がっていきます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+power_altar_device := class(creative_device):
+
+    @editable
+    AltarButton:button_device = button_device{}
+
+    @editable
+    DamageBoost:damage_amplifier_powerup_device = damage_amplifier_powerup_device{}
+
+    OnBegin<override>()<suspends>:void =
+        DamageBoost.SetMagnitude(1.5)
+        DamageBoost.SetDuration(20.0)
+        loop:
+            Agent := AltarButton.InteractedWithEvent.Await()
+            DamageBoost.Pickup(Agent)
+            # 次の人は、もう少し強くなる
+            DamageBoost.SetMagnitude(DamageBoost.GetMagnitude() + 0.5)
+```
+
+このデバイスは、置いたままだとゲームの開始時に島にも現れ、触れた人が直接拾えます。コードからだけ渡すなら、プレイヤーの手が届かない場所に置きます。
+
+`SetMagnitude`に入れるのはダメージの倍率で、`2.0`なら2倍です。元の設定は、2倍で3秒でした（v44.00）。デバイスの上限を超える値は上限に収まり、負の数を入れると0になりました（v44.00）。
+
+倍率を変えても、すでに付いている人の効果は変わりません。例のように、先に`SetMagnitude`、次に`Pickup`の順で呼びます。
 
 ## 宣言
 ```verse
@@ -18,7 +55,10 @@ damage_amplifier_powerup_device<public> := class<concrete><final>(powerup_device
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetMagnitude](SetMagnitude.md) | パワーアップの *Magnitude* を設定する。デバイスで決めた最小・最大に丸められ、すでに適用中の効果には反映されない。Damage Amplifier Powerup ではダメージ倍率にあたる。 |
-| [GetMagnitude](GetMagnitude.md) | パワーアップの現在の *Magnitude* を返す。Damage Amplifier Powerup ではダメージ倍率にあたる。 |
+| `SetMagnitude` | ダメージの倍率を決める。デバイスの上限と下限に収まり、付いている効果には反映されない。 |
+| `GetMagnitude` | ダメージの倍率を返す。 |
+
+## 関連
+- [powerup_device](../powerup_device/README.md)

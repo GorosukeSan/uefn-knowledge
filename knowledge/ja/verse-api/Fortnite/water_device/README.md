@@ -1,7 +1,54 @@
 # water_device
 
-> 要約: 泳ぐ・釣り・ボート運転ができる水のボリュームを作って操作するデバイス。入水・出水や、水位の上昇・下降の完了のイベントを持つ。
+> 要約: 泳ぐ・釣りをする・ボートを走らせるための水場を作るデバイスです。水位を上げたり下げたりすることもできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+だんだん水が上がってくる部屋や、水を抜くと道が現れる仕掛けに使います。水に入った・出たことも分かるので、「水に落ちたら失敗」の判定にもなります。
+
+## 使い方
+レバーを引くと水が上がり、満ちてから10秒で引いていく部屋です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+flood_room_device := class(creative_device):
+
+    @editable
+    Lever:button_device = button_device{}
+
+    # 始めの水位を 0 にして、空の部屋から始める
+    @editable
+    Water:water_device = water_device{}
+
+    @editable
+    HoldSeconds:float = 10.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Lever.InteractedWithEvent.Await()
+            Water.BeginVerticalFilling()
+            Water.VerticalFillingCompletedEvent.Await()
+            Sleep(HoldSeconds)
+            Water.BeginVerticalEmptying()
+            Water.VerticalEmptyingCompletedEvent.Await()
+```
+
+空の部屋から始めるので、詳細パネルの「垂直方向の水の初期パーセンテージ」（*Default Vertical Water Percentage*）を0にしておきます。デフォルトは100で、始めから満ちた状態です。
+
+この設定が決めるのは始めの水位だけです。`BeginVerticalFilling`は、設定が何％でも水場のいちばん上まで満たし、満ちると`VerticalFillingCompletedEvent`が届きます。途中の高さで止めたいときは`StopVerticalMovement`を使います。
+
+止めた水位から続きを動かすのは`ResumeVerticalMovement`です。`Reset`を呼ぶと、詳細パネルで決めた始めの水位に戻ります。
+
+### 水に入った人を調べる
+出入りは`AgentEntersWaterEvent`と`AgentExitsWaterEvent`で届きます。水の中にいる人の一覧を返す関数はないので（v44.10）、必要なら自分の変数で数えます。
+
+## 動きと注意点
+- 無効の間に`BeginVerticalFilling`を呼んでも、満ちたイベントは届きませんでした（v44.00）。先に`Enable`しておかないと、`Await`で止まったままになります。
+- もう満ちているときに`BeginVerticalFilling`を呼んでも、`VerticalFillingCompletedEvent`は届きません。`Reset`で水位が戻ったときも、完了のイベントは届きません（いずれもv44.10）。どちらも`Await`で待つと止まったままになります。
+- 水が動く時間は、水場の高さと、詳細パネルの注入・放出の速さで決まります。デフォルトの速さは毎分60タイルで、高さ4タイルの水場は空から約4秒で満ちました（v44.10）。大きさを変えても動くように、秒数ではなく完了のイベントを待ちます。
 
 ## 宣言
 ```verse
@@ -44,20 +91,20 @@ water_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AgentEntersWaterEvent` | `AgentEntersWaterEvent<public>:listenable(agent) = external {}` | `agent` が水に入ったときに通知する。水に入った `agent` を送る。 |
-| `AgentExitsWaterEvent` | `AgentExitsWaterEvent<public>:listenable(agent) = external {}` | `agent` が水から出たときに通知する。水から出た `agent` を送る。 |
-| `VerticalFillingCompletedEvent` | `VerticalFillingCompletedEvent<public>:listenable(tuple()) = external {}` | ボリュームが *Default Vertical Water Percentage* オプションで設定した水位まで満たされたときに通知する。 |
-| `VerticalEmptyingCompletedEvent` | `VerticalEmptyingCompletedEvent<public>:listenable(tuple()) = external {}` | 水のボリュームが完全に空になったときに通知する。 |
+| `AgentEntersWaterEvent` | `listenable(agent)` | 人が水に入ったときに届く。 |
+| `AgentExitsWaterEvent` | `listenable(agent)` | 人が水から出たときに届く。 |
+| `VerticalFillingCompletedEvent` | `listenable(tuple())` | いちばん上まで満ちたときに届く。 |
+| `VerticalEmptyingCompletedEvent` | `listenable(tuple())` | 空になったときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [Reset](Reset.md) | ボリューム内の水位を、*Default Vertical Water Percentage* オプションの値へ戻す。 |
-| [BeginVerticalEmptying](BeginVerticalEmptying.md) | ボリューム内の水を縦方向に減らし始める。 |
-| [BeginVerticalFilling](BeginVerticalFilling.md) | ボリューム内の水を縦方向に増やし始める。 |
-| [StopVerticalMovement](StopVerticalMovement.md) | ボリュームの水を増やす、または減らす動作を止める。 |
-| [ResumeVerticalMovement](ResumeVerticalMovement.md) | ボリュームの水を増やす、または減らす動作を再開する。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `Reset` | 水位を*Default Vertical Water Percentage*の値に戻す。 |
+| `BeginVerticalEmptying` | 水を減らし始める。 |
+| `BeginVerticalFilling` | 水を増やし始める。いちばん上まで満ちる。 |
+| `StopVerticalMovement` | 水位の動きを止める。 |
+| `ResumeVerticalMovement` | 止めた水位の動きを再開する。 |

@@ -1,7 +1,32 @@
 # fort_vehicle_seat
 
-> Summary: Represents a seat in a `fort_vehicle`.
+> Summary: One seat in a vehicle. You can see who is sitting there and choose the seat an agent takes.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Vehicles`
+
+## How to use it
+You get them from `GetSeats()` on [fort_vehicle](../fort_vehicle/README.md). This seats an agent in a free seat other than the driver's.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Vehicles }
+using { /Verse.org/Simulation }
+
+# Fails when no passenger seat is free
+SeatAsPassenger(Vehicle:fort_vehicle, Agent:agent)<transacts><decides>:void =
+    FreeSeats := for:
+        Seat : Vehicle.GetSeats()
+        not Seat.IsDriverSeat[]
+        not Seat.Occupant?
+    do:
+        Seat
+    FreeSeats[0].SetOccupant[option{Agent}]
+```
+
+`AddAgent[]` does not let you choose the seat. Use this for someone who should ride along but not drive.
+
+## Behavior and notes
+- `SetOccupant[]` could not move someone straight from another seat of the same vehicle (v44.00). Remove them first with `SetOccupant[false]` or `RemoveAgent[]`.
+- `SetOccupant[false]` removes the person in the seat. On an empty seat it failed (v44.00).
 
 ## Declaration
 ```verse
@@ -21,16 +46,16 @@ fort_vehicle_seat<native><public> := class<unique><epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Occupant` | `var<private> Occupant<public>:?agent` | The `agent` currently occupying this seat, if any. |
-| `Vehicle` | `var<private> Vehicle<public>:fort_vehicle` | The `fort_vehicle` this seat belongs to. |
+| `Occupant` | `?agent` | Who is sitting here. `false` when the seat is free |
+| `Vehicle` | `fort_vehicle` | The vehicle this seat belongs to |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [IsDriverSeat](IsDriverSeat.md) | Succeeds if this is a driver seat. |
-| [SetOccupant](SetOccupant.md) | Attempts to seat `Agent` into this seat. Fails if the seat is occupied or the agent cannot be seated. Setting the occupa |
+| `IsDriverSeat` | Succeeds for the driver's seat |
+| `SetOccupant` | Seats an agent, or removes them with `false`. Fails if, for example, someone is already there |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [fort_vehicle](../fort_vehicle/README.md)

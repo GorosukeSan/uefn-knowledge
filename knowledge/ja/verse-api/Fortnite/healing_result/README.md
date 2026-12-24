@@ -1,7 +1,20 @@
 # healing_result
 
-> 要約: Fortnite オブジェクトの回復イベントの結果を表す構造体。
+> 要約: 回復したときに届く、「誰が、誰を、どれだけ」の結果です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Game`
+
+## 使いどころ
+[healable](../healable/README.md)の`HealedEvent`と、[shieldable](../shieldable/README.md)の`HealedShieldEvent`で届きます。回復した数字を頭の上に出したり、回復させた人へ点を入れたりできます。
+
+```verse
+OnHealed(Result:healing_result):void =
+    if:
+        Healer := Result.Instigator?.GetInstigatorAgent[]
+    then:
+        ScoreManager.Activate(Healer)
+```
+
+`Instigator`と`Source`は、コードから量だけで回復させたときなどに`false`になります。[damage_result](../damage_result/README.md)と同じ形なので、受け取り方もそろえられます。
 
 ## 宣言
 ```verse
@@ -21,12 +34,9 @@ healing_result<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Target` | `Target<native><public>:healable` | 回復された対象。 |
-| `Amount` | `Amount<native><public>:float` | `Target`に適用された回復量。 |
-| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | `Target`の回復を引き起こしたプレイヤーやagentなど。ダメージがコードや環境などによって引き起こされた場合はfalseになりうる。 |
-| `Source` | `Source<native><public>:?game_action_causer = external {}` | `Target`を回復したプレイヤー、武器、乗り物など。ダメージがコードや環境などによって起きた場合はfalseになりうる。 |
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| `Target` | `healable` | 回復した相手。 |
+| `Amount` | `float` | 回復の量。 |
+| `Instigator` | `?game_action_instigator` | 回復させた人。分からなければ`false`。 |
+| `Source` | `?game_action_causer` | 回復させた物。分からなければ`false`。 |

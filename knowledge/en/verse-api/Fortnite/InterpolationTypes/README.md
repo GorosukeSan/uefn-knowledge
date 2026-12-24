@@ -1,15 +1,45 @@
-# InterpolationTypes (module-level functions and values)
+# InterpolationTypes (module)
 
-> Summary: InterpolationTypes (module-level functions and values)
+> Summary: Five ready-made ways for a prop to speed up and slow down.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes`
 
-## Values
-| Name | Declaration | Description (digest) |
-| --- | --- | --- |
-| `Linear` | `(/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes:)Linear<public>:cubic_bezier_parameters = external {}` | `Linear` animations move at a constant speed. |
-| `Ease` | `(/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes:)Ease<public>:cubic_bezier_parameters = external {}` | `Ease` animations start slowly, speed up, then end slowly. The speed of the animation is slightly slower at the end than the start. |
-| `EaseIn` | `(/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes:)EaseIn<public>:cubic_bezier_parameters = external {}` | `EaseIn` animations start slow, then speed up towards the end. |
-| `EaseOut` | `(/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes:)EaseOut<public>:cubic_bezier_parameters = external {}` | `EaseOut` animations start fast, then slow down towards the end. |
-| `EaseInOut` | `(/Fortnite.com/Devices/CreativeAnimation/InterpolationTypes:)EaseInOut<public>:cubic_bezier_parameters = external {}` | `EaseInOut` animations are similar to `Ease` but the start and end animation speed is symmetric. |
+## How to use it
+Put one in `Interpolation` on a [keyframe_delta](../keyframe_delta/README.md). This is a press that starts slowly and slams down.
 
-## Functions
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices/CreativeAnimation }
+using { /Verse.org/SpatialMath }
+
+PressMotion(Height:float):[]keyframe_delta =
+    Slam := keyframe_delta:
+        DeltaTransform := transform{Translation := vector3{Up := -Height}}
+        Time := 0.4
+        Interpolation := InterpolationTypes.EaseIn
+    Return := keyframe_delta:
+        DeltaTransform := transform{Translation := vector3{Up := Height}}
+        Time := 2.0
+        Interpolation := InterpolationTypes.EaseInOut
+    array{Slam, Return}
+```
+
+As a starting point, try `EaseInOut` for platforms and doors that go back and forth, `EaseIn` for falling things and `EaseOut` for things that shoot out and settle. If you write nothing, it is `Linear`.
+
+## Behavior and notes
+Each step speeds up and slows down on its own. When you split a full turn into three steps, use `Linear`, or the prop seems to stop at every step.
+
+To shape the curve yourself, use [cubic_bezier_parameters](../cubic_bezier_parameters/README.md).
+
+## Values
+| Name | Type | Description |
+| --- | --- | --- |
+| `Linear` | `cubic_bezier_parameters` | Constant speed |
+| `Ease` | `cubic_bezier_parameters` | Slow, fast, then slow. The end is slightly slower than the start |
+| `EaseIn` | `cubic_bezier_parameters` | Starts slowly and speeds up |
+| `EaseOut` | `cubic_bezier_parameters` | Starts fast and slows down |
+| `EaseInOut` | `cubic_bezier_parameters` | Slow at both ends, evenly |
+
+## Related
+- [keyframe_delta](../keyframe_delta/README.md)
+- [cubic_bezier_parameters](../cubic_bezier_parameters/README.md)
+- [animation_controller](../animation_controller/README.md)

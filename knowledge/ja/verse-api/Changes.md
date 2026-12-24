@@ -16,7 +16,7 @@
 | [v44.00](#v4400) | カメラとHealthPipelineが正式版、移動の部品とコスメ、ハンドル型 | あり |
 | [v43.12](#v4312) | 宣言の変更なし | なし |
 | [v43.10](#v4310) | Perception、LootPools、カメラの部品 | あり |
-| [v43.00](#v4300) | `event`の購読、`timer`、クエストの作り直し | あり |
+| [v43.00](#v4300) | `event`のサブスクライブ、`timer`、クエストの作り直し | あり |
 
 ## v44.10
 消えたAPIはありません。v44.00で通っていたコードは、宣言の面ではそのまま使えます。
@@ -29,8 +29,8 @@
 | [`timer.MakeIntervalEvent`](Verse/timer/MakeIntervalEvent.md)（実験的） | 決めた間隔で繰り返し知らせるイベントを作る |
 | [`timer_event`](Verse/timer_event/README.md)、[`timer_event_anchor`](Verse/timer_event_anchor/README.md)（どちらも実験的） | 上の2つが返すイベントと、時刻をどこから数えるかの指定 |
 | [`timeline`](Verse/timeline/README.md)（実験的） | 時刻や区間を持つ要素を並べて、渡した範囲の分だけ動かす |
-| [`timeline_element_point.Update`](Verse/timeline_element_point/Update.md)、`CanUpdateForwards`、`CanUpdateBackwards` | 1つの時刻を通ったときの処理と、進む向き・戻る向きで動かすかどうか |
-| [`timeline_element_span.Begin`](Verse/timeline_element_span/Begin.md)、[`timeline_element_span.Update`](Verse/timeline_element_span/Update.md)、[`timeline_element_span.End`](Verse/timeline_element_span/End.md) | 区間に入ったとき、区間の中、区間を出たときの処理 |
+| [`timeline_element_point.Update`](Verse/timeline_element_point/README.md)、`CanUpdateForwards`、`CanUpdateBackwards` | 1つの時刻を通ったときの処理と、進む向き・戻る向きで動かすかどうか |
+| [`timeline_element_span.Begin`](Verse/timeline_element_span/README.md)、[`timeline_element_span.Update`](Verse/timeline_element_span/README.md)、[`timeline_element_span.End`](Verse/timeline_element_span/README.md) | 区間に入ったとき、区間の中、区間を出たときの処理 |
 | [`timeline_update_range`](Verse/timeline_update_range/README.md)、[`timeline_finish_reason`](Verse/timeline_finish_reason/README.md) | 更新する範囲と、終わった理由 |
 | [`timeline_update_interrupt`](Verse/timeline_update_interrupt/README.md)、[`timeline_end_in_progress_update_interrupt`](Verse/timeline_end_in_progress_update_interrupt/README.md)（実験的）、[`timeline_reentrant_update_interrupt`](Verse/timeline_reentrant_update_interrupt/README.md)（実験的） | 更新が途中で打ち切られたことを表す型 |
 
@@ -90,7 +90,7 @@
 | --- | --- |
 | [`fort_sprint_component`](Fortnite/fort_sprint_component/README.md)、[`fort_slide_component`](Fortnite/fort_slide_component/README.md)、[`fort_mantle_component`](Fortnite/fort_mantle_component/README.md)、[`fort_hurdle_component`](Fortnite/fort_hurdle_component/README.md)、[`fort_boosted_jump_component`](Fortnite/fort_boosted_jump_component/README.md)、[`fort_strafe_component`](Fortnite/fort_strafe_component/README.md) | スプリントやスライディングなど、動きごとの設定 |
 | [`fort_player_character`](Fortnite/fort_player_character/README.md) | 自作のプレイヤーキャラクターの元になるentity |
-| `fort_outfit_cosmetic_component`、`fort_cosmetic_loadout_component` | 見た目（コスチューム）の扱い |
+| `fort_outfit_cosmetic_component`、`fort_cosmetic_loadout_component` | 見た目（アウトフィット）の扱い |
 | [`movement_modulator_device`](Fortnite/movement_modulator_device/README.md)の`ApplyMovementSpeed`、`ClearMovementSpeed`など | 移動モジュレーターの効果と設定をコードから扱う |
 | `/Fortnite.com/UI/Map`の[`map_layer`](Fortnite/map_layer/README.md) | マップに自分のレイヤーを重ねる |
 | `TeleportTo`、`Respawn`、`SpawnProp`、`GetGlobalViewTransform`、`keyframe_delta.DeltaTransform` | `/Verse.org/SpatialMath`の型のまま渡せる形が加わる |
@@ -121,7 +121,7 @@ v43.10と比べて、宣言の変更はありません。
 ### 変わった宣言
 | 宣言 | 変わった所 |
 | --- | --- |
-| [`modifier_stack.AddModifier`](Verse/modifier_stack/AddModifier.md) | 順番を渡す`Position`が消えて、引数は`Modifier`だけになる |
+| [`modifier_stack.AddModifier`](Verse/modifier_stack/README.md) | 順番を渡す`Position`が消えて、引数は`Modifier`だけになる |
 | `self_ability_target_query` | 非推奨になり、`fort_self_ability_target_query`の別名として残る |
 | [`camera_transition_initial_orientation`](Verse/camera_transition_initial_orientation/README.md) | 値が後から増える`<open>`のenumになる |
 | `/Fortnite.com/Input/Character`の`Move`、`Interact`、`InteractMapping` | `@experimental`が外れる |
@@ -159,7 +159,7 @@ v43.10と比べて、宣言の変更はありません。
 ### 変わった宣言
 | 宣言 | 変わった所 |
 | --- | --- |
-| [`event`](Verse/event/README.md) | `listenable`になり、`Subscribe`で購読できる |
+| [`event`](Verse/event/README.md) | `listenable`になり、`Subscribe`でサブスクライブできる |
 | [`agent_group`](Verse/agent_group/README.md)の`AddMember`、`RemoveMember` | 戻り値の`result`の、成功したときの値が`void`になる |
 | [`timeline_element`](Verse/timeline_element/README.md) | `<abstract>`になり、`Order`が増える |
 | `/Fortnite.com/Items`と`/Fortnite.com/Weapons`のclass、武器のひな形 | `<final>`が外れて、継承できる |
@@ -173,7 +173,7 @@ v43.10と比べて、宣言の変更はありません。
 | [`clock`](Verse/clock/README.md)、`SecondsSinceEpochClock` | 時刻を読むための共通の形と、エポック秒の時計 |
 | [`timer`](Verse/timer/README.md)、[`playable`](Verse/playable/README.md)（実験的） | 始める、止める、最初に戻すができる秒数計 |
 | 配列の`Last` | 最後の要素を取り出す |
-| `MakeProxyListenable`、[`proxy_listenable`](Verse/proxy_listenable/README.md) | 別の`listenable`を元にした購読の口を作る |
+| `MakeProxyListenable`、[`proxy_listenable`](Verse/proxy_listenable/README.md) | 別の`listenable`を元にしたサブスクライブの口を作る |
 | [`health_component`](UnrealEngine/health_component/README.md)など（実験的） | 体力とダメージを扱う`HealthPipeline`モジュール |
 | [`entity_handle`](Verse/entity_handle/README.md)、[`component_handle`](Verse/component_handle/README.md)、[`mesh_part_handle`](Verse/mesh_part_handle/README.md) | entity、component、メッシュの一部を指す値 |
 | [`overlap_hit`](Verse/overlap_hit/README.md)と[`sweep_hit`](Verse/sweep_hit/README.md)の`SourceMeshHandle`、`TargetMeshHandle` | 当たったメッシュを調べる |

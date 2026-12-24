@@ -9,7 +9,7 @@ The event's `SightData` is the value from when it arrived. Ask the handle when y
 You cannot construct one. Use the one that arrives as `Detector` in [sight_detection_event](../sight_detection_event/README.md). To operate the detector itself, get the component back with `GetComponent[]`.
 
 ## How to use it
-You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it on `Active` and clear it on `Inactive`.
+You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it only on `Active`. Clearing it on `Inactive` would also lose the current one when a different, earlier target ends. `GetCurrentSightData` fails once the detection is over, so nothing needs clearing.
 
 ```verse
 using { /Verse.org/Perception }
@@ -23,11 +23,11 @@ clarity_reader_component<public> := class<final_super>(component):
 
     # Pass this entity as the receiver to the detector's Subscribe
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Sight := sight_detection_event[SceneEvent]):
-            case (Sight.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Sight}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Sight := sight_detection_event[SceneEvent]
+            Sight.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Sight}
         false
 
     # Fails once it is out of view

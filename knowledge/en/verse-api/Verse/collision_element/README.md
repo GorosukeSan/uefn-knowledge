@@ -1,7 +1,30 @@
 # collision_element
 
-> Summary: Base class for collision_volumes that consist of a single volume with a single collision_profile and collision_material for the whole volume. This covers most volume types used in queries and physics, except compound types like a mesh. A query will always return an element rather than a general volume. For example when colliding with a mesh, the element will be a collision_triangle, which is a collision_element and has a single material, rather than a collision_triangle_mesh, which is not an element and has a material palette.
+> Summary: The common type for single shapes such as spheres and boxes. You receive it as `TargetVolume` in query results.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+To create a shape, use [collision_sphere](../collision_sphere/README.md), [collision_box](../collision_box/README.md), [collision_capsule](../collision_capsule/README.md) or [collision_point](../collision_point/README.md). You mostly write this type's name in a function that accepts any of them.
+
+## How to use it
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Lets the caller pass a sphere, a box or any other shape as the area
+CountTouching<public>(Center:entity, Area:collision_element)<transacts>:int =
+    Others := for:
+        Hit : Center.FindOverlapHits(Center.GetGlobalTransform(), Area)
+        Hit.TargetMeshHandle.GetEntity[] <> Center
+    do:
+        Hit
+    Others.Length
+```
+
+## Behavior and notes
+- Changing `CollisionProfile` does not filter what you find. In v44.00, a shape set to `IgnoreAll` still got results from both `FindOverlapHits` and `FindSweepHits`. Filter the results by your own conditions.
+- `TargetVolume` is not always a sphere or box when a mesh is hit. According to the digest it can be a triangle, so expect casts such as `collision_sphere[Hit.TargetVolume]` to fail.
 
 ## Declaration
 ```verse
@@ -12,28 +35,10 @@ collision_element<native><public> := class<abstract>(collision_volume):
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `CollisionProfile` | `var CollisionProfile<public>:collision_profile = external {}` | The collision_profile for this volume. |
+| `CollisionProfile` | `collision_profile` | How it interacts with other things in physics. |
 
-## Behavior in the editor
-- v44.10: just creating and placing it, people cannot stand on it and it is not a wall. Use it as a shape to pass to `FindOverlapHits` / `FindSweepHits`. Rewriting `TargetVolume` obtained from a hit result does not change the original mesh (→ MeshCollision)
-- v44.00: `At the center of a cube, FindOverlapHits with a sphere whose CollisionProfile is IgnoreAll / OverlapAll` → `ignoreAll hits=1 overlapAll hits=1`
-- v44.00: `A different shape and profile: collision_box instead of a sphere, FindOverlapHits at the center of the cube with DynamicIgnoreAll / StationaryBlockAll / StationaryOverlapAll. Place a distant position as a control` → `box at cube center: DynamicIgnoreAll=1 StationaryBlockAll=1 StationaryOverlapAll=1 | control, box 500 above: IgnoreAll=0 OverlapAll=0`
-- v44.00: `Another query: does an IgnoreAll sphere also hit with FindSweepHits? Compare with a sphere with Queryable := false (also FindOverlapHits)` → `sweep through cube: IgnoreAll=1 BlockAll=1 IgnoreAll+Queryable=false=1 | overlap at center: IgnoreAll=1 Queryable=false=1`
-
-## Specification
-- Following the digest description, a `Ignore` pair should not be detected by queries, but in UEFN editor records, spheres and boxes with `CollisionProfile` set to `IgnoreAll` still returned 1 each of `FindOverlapHits` and `FindSweepHits` (the same as `OverlapAll`; also 1 with `Queryable := false`). Queries do not exclude by `IgnoreAll`.
-
-## Notes
-- With FindOverlapHits, the overlap is still returned even when the sphere's CollisionProfile is set to IgnoreAll (the same 1 result as OverlapAll).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# Return the radius if the hit volume is a sphere
-RadiusOf(Hit:overlap_hit):float =
-    if (S := collision_sphere[Hit.TargetVolume]) then S.Radius else -1.0
-```
+## Related
+- [collision_volume](../collision_volume/README.md)
+- [collision_profile](../collision_profile/README.md)

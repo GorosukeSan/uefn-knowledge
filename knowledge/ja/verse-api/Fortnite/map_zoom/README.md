@@ -1,7 +1,14 @@
 # map_zoom
-
-> 要約: ズームの指定方法の基底。
+> 要約: ミニマップの拡大の決め方を表す、元になる型です。倍率で決めるか、全体を収めるかの2つがあります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
+
+## 使いどころ
+直接は作れません。次のどちらかを[map_appearance](../map_appearance/README.md)の`Zoom`に入れます。
+
+- [map_zoom_fixed](../map_zoom_fixed/README.md): 倍率を数で決める。周りだけを大きく見せたいとき
+- [map_zoom_full_frame](../map_zoom_full_frame/README.md): 地図の全体を枠に収める。小さい闘技場など
+
+何も入れないと、倍率5の`map_zoom_fixed`です（v44.00）。
 
 ## 宣言
 ```verse
@@ -11,6 +18,3 @@ map_zoom<native><public> := class<abstract><computes><epic_internal>:
 ```
 
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-
-## 実機での挙動
-- v44.00: 層の既定の Appearance の Zoom は map_zoom_fixed（Factor 5）だった。

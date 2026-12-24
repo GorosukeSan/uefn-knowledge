@@ -223,7 +223,7 @@ collect_count<public> := struct<computes>:
 ```
 取った物を全員で1つの配列にします。1つ取るごとに全員の残りが減るので、知らせも全員分を出します。取った物はもう誰にも要らないため、`Hide`で見た目と当たりを消します。
 
-記録が人ごとではないので、`Forget`と`PlayerRemovedEvent`の購読は消します。`OnEndSimulation`は`set Taken = array{}`に変えます。抜けた人が取った分も残るので、途中で人が減ってもゴールできなくなることはありません。集める物とゴールのcomponentは、そのまま使えます。
+記録が人ごとではないので、`Forget`と`PlayerRemovedEvent`のサブスクライブは消します。`OnEndSimulation`は`set Taken = array{}`に変えます。抜けた人が取った分も残るので、途中で人が減ってもゴールできなくなることはありません。集める物とゴールのcomponentは、そのまま使えます。
 
 ### 残りの数をバーで出したい
 [ProgressBarHud](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。

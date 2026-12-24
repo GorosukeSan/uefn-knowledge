@@ -1,7 +1,22 @@
 # add_item_result
 
-> 要約: アイテム追加の結果を表すクラス。追加されたアイテム（`AddedItems`）と変更されたアイテム（`ModifiedItems`）を持つ。
+> 要約: アイテムが入った結果です。新しく増えた物と、既にある物へ足された分が分かれています。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
+
+## 使いどころ
+`AddItem`が成功したときの値や、`AddItemEvent`で受け取ります。弾や素材のようにまとめられる物は、渡したentityがそのまま入るとは限りません。既にあるスタックに足されると、`AddedItems`ではなく`ModifiedItems`に出ます。
+
+```verse
+OnAdded(Result:add_item_result):void =
+    for (Item : Result.AddedItems):
+        Print("新しい枠に入った")
+    for:
+        Changed : Result.ModifiedItems
+        Stack := Changed(0).GetComponent[stackable_component]
+    do:
+        # Changed(1) は足される前の数
+        Print("{Stack.StackSize - Changed(1)}個増えた")
+```
 
 ## 宣言
 ```verse
@@ -14,10 +29,10 @@ add_item_result<native><public> := class<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AddedItems` | `AddedItems<native><public>:[]entity` | このトランザクションの結果、この inventory に新しく追加されたアイテム。 |
-| `ModifiedItems` | `ModifiedItems<native><public>:[]tuple(entity, int)` | このトランザクションの結果スタック数が変わったアイテムと、変わる前のスタック数。 |
+| `AddedItems` | `[]entity` | 新しく入ったアイテムのentity。 |
+| `ModifiedItems` | `[]tuple(entity, int)` | 数が変わったアイテムと、変わる前の数の組。 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [inventory_component](../inventory_component/README.md)

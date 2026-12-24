@@ -72,7 +72,7 @@ leaderboard_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 開始時に、ボタンの操作とプレイヤーの退出を購読します。
+1. 開始時に、ボタンの操作とプレイヤーの退出をサブスクライブします。
 2. 押されたら`Scores`のその人の点を1増やし、`ShowBoard`を呼びます。
 3. `Ranking`が`Scores`を`score_entry`の配列に移し、`SortBy`で点の高い順にします。
 4. `ShowBoard`が上位だけを行にして、改行でつないで表示します。
@@ -86,7 +86,7 @@ leaderboard_device := class(creative_device):
             if (set Scores[Player] = Current + 1):
                 ShowBoard()
 ```
-初めての人は`Scores[Player]`が失敗するので、`or 0`で0点にします。`ShowBoard`は条件に入れず本体に置いています。表示の呼び出しは巻き戻せないので、条件の中からは呼べません。
+初めての人は`Scores[Player]`が失敗するので、`or 0`で0点にします。`ShowBoard`は条件に入れず本体に置いています。表示の呼び出しはロールバックできないので、条件の中からは呼べません。
 
 ### 並べ替えの前に、structの配列へ移す
 ```verse
@@ -104,7 +104,7 @@ leaderboard_device := class(creative_device):
 ```
 `SortBy`の比較は`logic`を返す関数ではなく、成功か失敗かで答える`<decides>`の関数です。`<computes>`なので状態には触れず、点の比較のような判定だけを書きます（[decides](../../verse-language/decides.md)）。
 
-同点はどちらも成功しません。`SortBy`は安定ソートなので、そのときは渡した順、つまりmapに入った順が残ります（[SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)）。
+同点はどちらも成功しません。`SortBy`は安定ソートなので、そのときは渡した順、つまりmapに入った順が残ります（[SortBy](../../verse-api/UnrealEngine/Temporary/README.md)）。
 
 ### 上位の絞り込みはforの条件でする
 ```verse
@@ -161,5 +161,5 @@ SortByは`/UnrealEngine.com/Temporary`のモジュールにあります。名前
 プレイヤー名は、stringに変換せず、`LineText`に`agent`をそのまま渡します（[UITextLocalization](../03_UI_Presentation/UITextLocalization.md)の1）。
 
 ## 関連
-- [SortBy](../../verse-api/UnrealEngine/Temporary/SortBy.md)
+- [SortBy](../../verse-api/UnrealEngine/Temporary/README.md)
 - [先取点で勝ち](RoundScore.md)

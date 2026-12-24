@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/SpatialMath`
 
 ## 使いどころ
-このモジュールはv44.00で非推奨とされています。新しいコードは[/Verse.org/SpatialMath](../../Verse/SpatialMath/README.md)で書き、こちらは次のような場面に限るのがオススメです。
+このモジュールはv44.00で非推奨とされ、v45.00からは使うと警告が出ると告知されています。新しいコードは[/Verse.org/SpatialMath](../../Verse/SpatialMath/README.md)で書き、こちらは次のような場面に限るのがオススメです。
 
 - `GetTransform()`のように、古い型を返すAPIの値を受け取る
 - 古い`vector3`で保存したセーブデータや、配置済みの`@editable`の値を読む

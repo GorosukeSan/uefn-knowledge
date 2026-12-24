@@ -35,7 +35,7 @@ crouch_signal_device := class(creative_device):
     WatchPlayer(Player:player)<suspends>:void =
         race:
             WatchCrouch(Player)
-            WaitUntilInactive(Player)
+            WaitUntilLeft(Player)
 
     WatchCrouch(Player:player)<suspends>:void =
         Input := WaitForInput(Player)
@@ -51,10 +51,10 @@ crouch_signal_device := class(creative_device):
                 return Input
             Sleep(0.5)
 
-    WaitUntilInactive(Player:player)<suspends>:void =
+    WaitUntilLeft(Player:player)<suspends>:void =
         loop:
             Sleep(1.0)
-            if (not Player.IsActive[]):
+            if (not GetPlayspace().GetPlayers().Find[Player]):
                 break
 ```
 
@@ -62,7 +62,7 @@ There are three steps: get the entry point with `GetPlayerInput[Player]`, get th
 
 `GetPlayerInput[]` may fail right after a player joins. Giving up after one try would leave that player without input for the whole session, so the code keeps trying.
 
-For players who leave, `WaitUntilInactive` on the other side of the `race` ends the work. If you use `Subscribe` instead, keep the returned `cancelable` and call `Cancel()` at the same point.
+For players who leave, `WaitUntilLeft` on the other side of the `race` ends the work. If you use `Subscribe` instead, keep the returned `cancelable` and call `Cancel()` at the same point.
 
 ## Input mappings
 An action sends events only while an input mapping that contains it is active. Character controls such as jump and crouch are active from the start.

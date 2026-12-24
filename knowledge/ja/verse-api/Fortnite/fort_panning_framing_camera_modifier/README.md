@@ -1,7 +1,24 @@
 # fort_panning_framing_camera_modifier
 
-> 要約: 対象を、その場で回転してフレーミングするカメラモディファイア。`fort_base_framing_camera_modifier` を継承する。
+> 要約: カメラの場所はそのままで、首を振って相手を画面に収め続けるモディファイアです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+観客席からの中継や、相手を追う防犯カメラのような写し方に使います。向きを変えずに横から追いたいなら、[fort_dolly_framing_camera_modifier](../fort_dolly_framing_camera_modifier/README.md)です。
+
+## 使い方
+```verse
+# Targetはキャラクターのentity。左右だけ首を振る
+fort_panning_framing_camera_modifier:
+    TargetEntities := map{Target => 1.0}
+    CanPitch := false
+```
+
+レベルに置いたカメラに、これを一つ積むだけで動きます。相手がジャンプするたびに画面が上下するのが気になるなら、上のように`CanPitch`を`false`にします。画面のどこに収めるか、どのくらい機敏に追うかは、[共通の設定](../fort_base_framing_camera_modifier/README.md)で決めます。
+
+## 動きと注意点
+- v44.00で、横へ走るキャラクターを追わせると、カメラは同じ場所のまま91度まで回って写し続けました。近くを通る相手ほど大きく首を振ることになるので、道から離して置くと見やすくなります。
+- 相手を瞬間移動させると、すぐには向かず、デフォルトのままで1秒足らずかけて追いつきました（v44.00）。
 
 ## 宣言
 ```verse
@@ -20,16 +37,11 @@ fort_panning_framing_camera_modifier<native><public> := class<concrete>(fort_bas
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CanYaw` `@editable` | `CanYaw<native><public>:logic = external {}` | カメラが左右に回転（yaw）できるかどうか。 |
-| `CanPitch` `@editable` | `CanPitch<native><public>:logic = external {}` | カメラが上下に回転（pitch）できるかどうか。 |
+| `CanYaw` `@editable` | `logic` | 左右に首を振るか。 |
+| `CanPitch` `@editable` | `logic` | 上下に首を振るか。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `fort_panning_framing_camera_modifier{} の既定値` → `panning init=t ideal=(0.500000,0.500000) damp=10.000000 low=none reengage=1.000000 disengage=1.000000 anticip=0.000000 dead=(0.200000,0.200000,0.200000,0.200000) soft=(0.050000,0.050000,0.050000,0.050000) targets=0 yaw=t pitch=t`
-- v44.00: `panning: 前方右の target で、初回から理想の構図で Evaluate（入力 BasePos・yaw 0）` → `damp=5.000000 low=1.000000 delta=(0.000000,0.000000,0.000000) rot=(yaw=0.000000,pitch=0.000000,roll=0.000000)`
-- v44.00: `yaw 0 のカメラから Forward 800・Left 400 の entity を panning framing で追う → entity を Left -400 へ動かす` → `start=(-2975,-1999,3800)y-27p0 moved: (-2975,-1999,3800)y-27p0 (0,0,0)y-17p0 (0,0,0)y7p0 (0,0,0)y20p0 (0,0,0)y24p0 (0,0,0)y25p0 (0,0,0)y25p0 (0,0,0)y26p0 (0,0,0)y26p0 (0,0,0)y26p0 (0,0,0)y26p0 (0,0,0)y26p0 settled=(0,0,0)y26p0`
-- v44.00: 横へ走るキャラクターを、カメラを動かさずに yaw 0 → 91 まで回して画面に収め続けた。全体 → SceneGraphCameras
+## 関連
+- [fort_base_framing_camera_modifier](../fort_base_framing_camera_modifier/README.md)
+- [camera_modifier](../../Verse/camera_modifier/README.md)

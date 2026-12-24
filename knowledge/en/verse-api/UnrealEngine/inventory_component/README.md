@@ -52,7 +52,7 @@ A player's belongings are not one container. Weapons, building pieces, materials
 ### AddItem and AddItemDistribute
 `AddItem` uses only the inventory you call it on. `AddItemDistribute` also considers the inventories inside it.
 
-On v44.00, `AddItemDistribute` put the item in the inventory it was called on, even with another inventory inside, unless something chose otherwise. To direct it to an inner one, handle [find_inventory_event](../find_inventory_event/README.md) in a component there and choose itself. Giving a weapon to a player's topmost inventory returned an error. When you know the destination, finding that inventory and calling `AddItem` is more dependable.
+On v44.00, `AddItemDistribute` put the item in the inventory it was called on, even with another inventory inside, unless something chose otherwise. To direct it to an inner one, handle [find_inventory_event](../find_inventory_event/README.md) in a component there and choose itself. Giving a weapon to a player's topmost inventory, on the other hand, put it in the weapon hotbar (v44.00). When you know the destination, finding that inventory and calling `AddItem` is more dependable.
 
 ### Moving from another inventory
 `AddItem` on an item that is in another inventory moves it. The old one signals `RemoveItemEvent` and the new one `AddItemEvent`, so there is no need to remove it first. Adding an item again to the inventory it is already in also succeeds, but the count does not grow and no event fires (v44.00).

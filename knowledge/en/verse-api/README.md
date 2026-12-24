@@ -24,7 +24,7 @@ The types used most in the samples and articles, by task. Each page explains whe
 | Settings, tags and random | [editable](Verse/editable/README.md), [tag](Verse/tag/README.md), [Random](Verse/Random/README.md) |
 
 ## How to read a page
-- **When to use it / How to use it**: what it is for, how to choose between similar types, and the order of calls. The most used types have been rewritten as prose first.
+- **When to use it / How to use it**: what it is for, how to choose between similar types, and the order of calls.
 - **Behavior and notes / Behavior in the editor**: results from running it in UEFN. `v44.00` and so on is the version it ran on. Newer versions may behave differently.
 - **Declaration**: taken as is from the v44.10 digest (the API declarations Epic publishes). The comments are Epic's descriptions.
 - **Properties (from the declaration)**: what follows from the specifiers (`<decides>`, `<transacts>`, `<suspends>` …): where it can be called from, and whether it can fail.

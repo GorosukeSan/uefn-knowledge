@@ -9,7 +9,7 @@ UE6でも標準の入力システムです。「ジャンプ」などの論理�
 
 いつ成立とするか（押した瞬間、長押し、タップなど）は**トリガー**で決めます。値の加工（デッドゾーン、反転、軸の入れ替えなど）は**モディファイア**の役目です。
 
-プラグインは正式版で、既定で有効になっています。
+プラグインは正式版で、デフォルトで有効になっています。
 
 ## 使い方
 
@@ -57,7 +57,7 @@ Holdを閾値0.5秒で試すと、0.2秒で離した場合はStarted 1、Cancele
 
 長押しを途中で離すと`Completed`ではなく`Canceled`になります。`Completed`だけを受けていると、途中で離した分を取りこぼすというわけです。
 
-もしWとSを同時に押して相殺したい場合は、アクションの`AccumulationBehavior`を`Cumulative`にしてください。既定は、絶対値が大きいほうを採ります。
+もしWとSを同時に押して相殺したい場合は、アクションの`AccumulationBehavior`を`Cumulative`にしてください。デフォルトは、絶対値が大きいほうを採ります。
 
 ### テスト・自動化で入力を流す
 
@@ -73,7 +73,7 @@ MCPの場合は、ExperimentalのInputToolsetを有効にすると、`ApplyInput
 
 ## 仕組み
 
-`AddMappingContext`の`Priority`は、**大きいほど優先**です。高いほうのアクションの`bConsumeInput`（既定true）によって、同じキーの低いほうは処理されません。
+`AddMappingContext`の`Priority`は、**大きいほど優先**です。高いほうのアクションの`bConsumeInput`（デフォルトtrue）によって、同じキーの低いほうは処理されません。
 
 追加したIMCが反映されるのは、次のフレームからです（`bForceImmediately`で即時）。モディファイアは「キー割り当て側 → アクション側」の順に掛かります。
 
@@ -94,11 +94,11 @@ MCPの場合は、ExperimentalのInputToolsetを有効にすると、`ApplyInput
 
 ## 落とし穴
 
-IMCを足した直後、押しっぱなしのキーは一度離すまで無視されます。これはboolのアクションの場合で、`bIgnoreAllPressedKeysUntilRelease`が既定trueだからです。
+IMCを足した直後、押しっぱなしのキーは一度離すまで無視されます。これはboolのアクションの場合で、`bIgnoreAllPressedKeysUntilRelease`がデフォルトtrueだからです。
 
 `Scalar`や`Scale By Delta Time`をboolのアクションに付けると、ensureの警告が出ます。
 
-ポーズ中にも反応させたいアクションは、`bTriggerWhenPaused`をtrueにします。また、長押しの時間は、既定ではスローモーションの影響を受けません（`bAffectedByTimeDilation`がfalse）。
+ポーズ中にも反応させたいアクションは、`bTriggerWhenPaused`をtrueにします。また、長押しの時間は、デフォルトではスローモーションの影響を受けません（`bAffectedByTimeDilation`がfalse）。
 
 設定の`DefaultMappingContexts`はゲーム本体のコンテンツ向けです。プラグイン内のIMCは、コードで足してあげましょう。
 

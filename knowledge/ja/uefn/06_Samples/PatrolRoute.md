@@ -153,10 +153,10 @@ Route (patrol_route_component)
 `Speed`の下限は、`MoveSpeed`に0が入ったときに0で割らないためのものです。
 
 ### 差分のScaleは0にする
-キーフレームの`Scale`は「増える分」です。`transform`の既定値は1なので、省くと区間ごとに大きくなります。書く所を`MakeStep`の1か所にまとめています（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
+キーフレームの`Scale`は「増える分」です。`transform`のデフォルト値は1なので、省くと区間ごとに大きくなります。書く所を`MakeStep`の1か所にまとめています（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ## 置き方
-1. 空のentityを作り（名前は`Route`など）、`patrol_route_component`を付けます。回転は0、拡大は1のままにします。
+1. 空のentityを作り（名前は`Route`など）、`patrol_route_component`を付けます。向きは回してもかまいません。拡大は1のままにします。2倍にすると、進む速さも2倍になります。
 2. その直下に動かしたいentityを置き、`mesh_component`と`keyframed_movement_component`を付けます。ここが1つ目の点です。
 3. 同じく直下に、2つ目からの点になる空のentityを置き、`patrol_point_component`を付けます。
 4. 点の`Order`に、通る順の数を入れます。後で間に点を足すなら、10、20、30のように空けておくと楽です。
@@ -187,6 +187,7 @@ Route (patrol_route_component)
 追いかける動きは[ChasePlayer](ChasePlayer.md)の形です。`keyframed_movement_component`の再生と`SetGlobalTransform`を同じentityに同時に使わず、どちらが動かすかを切り替えてください。
 
 ## 気をつけること
+- 止まる位置は、点から最大で30分の1秒に進む距離くらいずれます（`MoveSpeed`が600なら約20cm）。
 - 点を読むのは始めの1回だけです。遊んでいる途中で点を動かしても、道順は変わりません。
 - 動く物は、直下で最初に見つかった1つだけです。2つ動かしたい場合は、`Route`ごと複製します。
 - 移動は点と点を結ぶ直線で、向きは変わりません。間に壁があっても避けないので、曲がり角にも点を置きます。

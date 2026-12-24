@@ -1,7 +1,87 @@
 # bank_vault_interface
 
-> 要約: 金庫の開閉シーケンスを扱うインターフェース。`enableable` を継承し、開始や開放などのイベントを持つ。
+> 要約: 置き型の金庫と装甲輸送車の金庫を、同じコードで扱うための型です。始める・止める・弱点を壊す操作と、開いたことを知らせるイベントを持ちます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+この型の金庫は2種類あります。
+
+| 金庫 | 受け取り方 |
+| --- | --- |
+| 置き型の扉 | [bank_vault_device](../bank_vault_device/README.md)を、そのまま渡す |
+| 装甲輸送車の荷台 | [vehicle_spawner_armored_transport_device](../vehicle_spawner_armored_transport_device/README.md)の`Vault` |
+
+片方だけを使うなら、この型を意識する必要はありません。「どちらの金庫でもよい」という関数やクラスを書くときに、引数やフィールドの型にします。`<epic_internal>`が付いているので、自分のクラスで実装して新しい金庫を作ることはできません。
+
+## 使い方
+島にある金庫を、置き型も輸送車もまとめて数え、全部開いたら出口のバリアを消す例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# 金庫 1 つ分の見張り
+vault_watcher := class:
+    Owner:all_vaults_device
+    Vault:bank_vault_interface
+    var HasOpened:logic = false
+
+    Watch():cancelable =
+        Vault.OpenEvent.Subscribe(OnOpened)
+
+    OnOpened(MaybeAgent:?agent):void =
+        if (not HasOpened?):
+            set HasOpened = true
+            Owner.OnVaultOpened()
+
+all_vaults_device := class(creative_device):
+
+    @editable
+    Doors:[]bank_vault_device = array{}
+
+    @editable
+    Trucks:[]vehicle_spawner_armored_transport_device = array{}
+
+    @editable
+    ExitBarrier:barrier_device = barrier_device{}
+
+    var RemainingCount:int = 0
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        var Vaults:[]bank_vault_interface = Doors
+        for (Truck : Trucks):
+            set Vaults += array{Truck.Vault}
+        set RemainingCount = Vaults.Length
+        for (Vault : Vaults):
+            Watcher := vault_watcher{Owner := Self, Vault := Vault}
+            set Subscriptions += array{Watcher.Watch()}
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnVaultOpened():void =
+        set RemainingCount -= 1
+        if (RemainingCount = 0):
+            ExitBarrier.Disable()
+```
+
+2つの配列を`[]bank_vault_interface`にまとめたので、その先は金庫の種類で分ける必要がありません。`HasOpened`を見ているのは、`Reset`で閉じた金庫がもう一度開いても、1つと数えるためです。
+
+弱点が順番に出る流れ、かかる時間の計算、時間切れでやり直す書き方は、[bank_vault_device](../bank_vault_device/README.md)にまとめています。
+
+## 動きと注意点
+v44.00のセッションで、弱点5個の金庫をこの型で受けて順に動かした結果です。
+
+- `PauseSequence`で止めると`IsSequenceActive`は失敗しますが、弱点の番号と体力は読めました。「止まっている」と「始まっていない」は、`GetActiveWeakpointIndex`が成功するかどうかで見分けられます。
+- `ForceOpen`で開けたときに届いたのは`OpenEvent`だけで、残りの弱点の`DestroyWeakpointEvent`は届きませんでした。弱点を壊した数でスコアを付けるなら、一気に開けた分は数に入りません。
+- `ForceOpen`の後も`GetActiveWeakpointIndex`は最後の弱点の番号を返し、体力は`0.0`でした。開いたかどうかは番号や体力では調べず、`OpenEvent`で受け取ります。
+- `Reset`の後は、番号も体力も読めない、始める前の状態に戻りました。
+
+`StartSequence`、`ForceOpen`、`Reset`と、弱点を壊す・回復する関数は、金庫が有効な間に呼びます。
 
 ## 宣言
 ```verse
@@ -73,32 +153,35 @@ bank_vault_interface<public> := interface<epic_internal>(enableable):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `StartSequenceEvent` | `StartSequenceEvent<public>:listenable(?agent)` | プレイヤーまたは event によって金庫の開放シーケンスが開始されたときに発火する。該当する場合は、この event を引き起こした `agent` を渡す。 |
-| `OpenEvent` | `OpenEvent<public>:listenable(?agent)` | 弱点の破壊または event によって金庫が開いたときに発火する。最後に弱点にダメージを与えた `agent` を渡す。外部からのダメージがなければシーケンスを開始した `agent` を渡し、シーケンスが関数で開始された場合は none を渡す。 |
-| `ActivateWeakpointEvent` | `ActivateWeakpointEvent<public>:listenable(tuple(?agent, int))` | 弱点が起動したときに発火する。弱点は光り始めるが、続く `WeakpointVulnerableEvent` まではダメージを受け付けない。金庫を起動した `agent`（シーケンスが関数で開始された場合は none）と、弱点の `int` インデックス（起動順に 0〜4）を渡す。 |
-| `WeakpointVulnerableEvent` | `WeakpointVulnerableEvent<public>:listenable(tuple(?agent, int))` | 弱点がダメージを受け付ける状態になったときに発火する。金庫を起動した `agent`（シーケンスが関数で開始された場合は none）と、弱点の `int` インデックス（起動順に 0〜4）を渡す。 |
-| `DestroyWeakpointEvent` | `DestroyWeakpointEvent<public>:listenable(tuple(?agent, int))` | 弱点が破壊されたときに発火する。最後に弱点にダメージを与えた `agent`（外部からのダメージがなければシーケンスを開始した `agent`、シーケンスが関数で開始された場合は none）と、弱点の `int` インデックス（起動順に 0〜4）を渡す。 |
-| `RequireThermite` | `var RequireThermite<public>:logic` | 金庫の開放シーケンスを始めるためにドアを操作するとき、プレイヤーにテルミットが必要かどうか。 |
-| `WeakpointDamagePerSecond` | `var WeakpointDamagePerSecond<public>:float` | 起動中の弱点に毎秒与えるダメージ。負の値は弱点を回復する。弱点にダメージを与えられるのは、金庫のシーケンスが作動している間だけである。 |
-| `WeakpointTakesExternalDamage` | `var WeakpointTakesExternalDamage<public>:logic` | 金庫のシーケンスが作動している間、弱点が武器やアイテムからダメージを受けるかどうか。 |
-| `MaxWeakpointHealth` | `var<internal> MaxWeakpointHealth<public>:float` | この device の弱点の最大体力。 |
+| `StartSequenceEvent` | `listenable(?agent)` | 手順が始まったときに届く。始めた人を渡し、いなければ空。 |
+| `OpenEvent` | `listenable(?agent)` | 金庫が開いたときに届く。最後に弱点を攻撃した人か、始めた人を渡す。コードから始めたときは空のことがある。 |
+| `ActivateWeakpointEvent` | `listenable(tuple(?agent, int))` | 弱点が光り始めたときに届く。始めた人（いなければ空）と、出た順の番号（0〜4）を渡す。まだダメージは通らない。 |
+| `WeakpointVulnerableEvent` | `listenable(tuple(?agent, int))` | 弱点にダメージが通るようになったときに届く。渡す物は`ActivateWeakpointEvent`と同じ。 |
+| `DestroyWeakpointEvent` | `listenable(tuple(?agent, int))` | 弱点が壊れたときに届く。最後に攻撃した人（いなければ始めた人か空）と番号を渡す。 |
+| `RequireThermite` | `var logic` | 扉を操作して始めるのに、テルミットが要るかどうか。 |
+| `WeakpointDamagePerSecond` | `var float` | 出ている弱点が毎秒減る量。負の数なら回復する。 |
+| `WeakpointTakesExternalDamage` | `var logic` | 手順の間、武器やアイテムでも弱点が減るかどうか。 |
+| `MaxWeakpointHealth` | `var float` | 弱点1つの最大体力。読むだけで、Verseからは変えられない。 |
 
 ## 関数
-| 関数 | digest の説明 |
-| --- | --- |
-| [ForceOpen](ForceOpen.md) | 残りのウィークポイントを破壊して金庫の扉を開ける。デバイスが有効である必要がある。 |
-| [StartSequence](StartSequence.md) | サーマイトなしで金庫の扉を開けるシーケンスを開始する。一時停止中なら再開する。デバイスが有効である必要がある。 |
-| [PauseSequence](PauseSequence.md) | ウィークポイントのダメージ判定を無効にして各進行を固定する。ウィークポイントはシーケンスがアクティブな間のみダメージを受ける。 |
-| [Reset](Reset.md) | 金庫を既定の状態に戻し、デバイスを非アクティブ化して全ウィークポイントを最大体力まで回復する。デバイスが有効である必要がある。 |
-| [IsSequenceActive](IsSequenceActive.md) | 金庫のシーケンスが進行中で、一時停止していなければ成功する（`<decides>`）。 |
-| [DestroyActiveWeakpoint](DestroyActiveWeakpoint.md) | アクティブなウィークポイントを破壊する。デバイスが有効で、アクティブなウィークポイントが必要。 |
-| [RestoreActiveWeakpoint](RestoreActiveWeakpoint.md) | アクティブなウィークポイントを全回復する。デバイスが有効で、アクティブなウィークポイントが必要。 |
-| [GetActiveWeakpointIndex](GetActiveWeakpointIndex.md) | アクティブなウィークポイントのインデックス（0始まり）を返す。デバイスの有効状態に関係なく取得でき、アクティブなものがなければ失敗する（`<decides>`）。 |
-| [GetWeakpointCount](GetWeakpointCount.md) | ウィークポイントの総数を返す。 |
-| [GetActiveWeakpointHealth](GetActiveWeakpointHealth.md) | アクティブなウィークポイントの体力を `float` で返す。アクティブなものがなければ失敗する（`<decides>`）。 |
-| [SetActiveWeakpointHealth](SetActiveWeakpointHealth.md) | アクティブなウィークポイントの体力を設定する。`0.0` または false で破壊され、`WeakpointMaxHealth` が上限になる。 |
+`Enable`・`Disable`・`IsEnabled`は`enableable`から引き継いでいます。
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| 関数 | 説明 |
+| --- | --- |
+| `StartSequence` | テルミットなしで手順を始める。止めていたなら続きから進む。 |
+| `PauseSequence` | 弱点の進み具合を保ったまま、手順を止める。止めている間はダメージが通らない。 |
+| `ForceOpen` | 残りの弱点を壊して扉を開ける。 |
+| `Reset` | 手順を止めて、弱点をすべて最大体力に戻す。続けて使うときの書き方は[bank_vault_device](../bank_vault_device/README.md)を参照。 |
+| `IsSequenceActive` | 手順が進んでいれば成功する。一時停止中は失敗する。 |
+| `GetWeakpointCount` | 弱点の数を返す。`if`の条件の中では呼べないので、先に変数へ受ける。 |
+| `GetActiveWeakpointIndex` | 出ている弱点の番号（0から）を返す。無効の間も読める。出ていなければ失敗する。 |
+| `GetActiveWeakpointHealth` | 出ている弱点の体力を返す。出ていなければ失敗する。 |
+| `SetActiveWeakpointHealth` | 出ている弱点の体力を変える。最大体力で止まり、`0.0`で壊れる。 |
+| `DestroyActiveWeakpoint` | 出ている弱点を壊す。 |
+| `RestoreActiveWeakpoint` | 出ている弱点を最大体力に戻す。 |
+
+## 関連
+- [bank_vault_device](../bank_vault_device/README.md)
+- [vehicle_spawner_armored_transport_device](../vehicle_spawner_armored_transport_device/README.md)

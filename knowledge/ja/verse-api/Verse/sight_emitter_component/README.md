@@ -9,12 +9,12 @@
 ## 使い方
 何も設定しなければ、entityの位置の1点だけで見えるかどうかを決めます。大きい物や、体の一部が物陰から出る相手では、`VisibilityPoints`に複数の点を入れてください。そのうちの1点でも見えれば見つかります。ただし、entityの位置自体が円すいの中に入っている必要はあります。
 
-手に持った武器が見えたら持ち主が見つかる、という形にしたいときは、[GetRepresentedEntity](GetRepresentedEntity.md)を上書きします。
+手に持った武器が見えたら持ち主が見つかる、という形にしたいときは、[GetRepresentedEntity](GetRepresentedEntity.md)をオーバーライドします。
 
 ## 動きと注意点
 v44.00では、`PassiveEmissionEnabled`をfalseにすると、見えている最中に取れていた値が取れなくなりました。
 
-[GetSightData](GetSightData.md)は、渡した位置から見た値を返します。500 cmと5000 cmのどちらから聞いても`Clarity`は1.0でした。遠いほど見えにくくしたい場合は、距離を自分で計算してください。
+`GetSightData`は、渡した位置から見た値を返します。500 cmと5000 cmのどちらから聞いても`Clarity`は1.0でした。遠いほど見えにくくしたい場合は、距離を自分で計算してください。
 
 このcomponentはexperimentalなので、使った島は公開できません。
 
@@ -57,10 +57,10 @@ sight_emitter_component<native><public> := class<final_super>(component):
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | 始まりに呼ばれる。 |
-| [OnEndSimulation](OnEndSimulation.md) | 終わりに呼ばれる。 |
-| [GetRepresentedEntity](GetRepresentedEntity.md) | 見つかったときに、どのentityのものとして扱うかを返す。上書きできる。 |
-| [GetSightData](GetSightData.md) | 渡した位置から見た、いまの`sight_data`を返す。 |
+| `OnBeginSimulation` | 始まりに呼ばれる。 |
+| `OnEndSimulation` | 終わりに呼ばれる。 |
+| [GetRepresentedEntity](GetRepresentedEntity.md) | 見つかったときに、どのentityのものとして扱うかを返す。オーバーライドできる。 |
+| `GetSightData` | 渡した位置から見た、いまの`sight_data`を返す。 |
 
 ## 関連
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

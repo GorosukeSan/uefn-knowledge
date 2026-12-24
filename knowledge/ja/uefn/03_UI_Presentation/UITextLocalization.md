@@ -14,7 +14,7 @@ TextMessage<localizes>(Text:string):message = "{Text}"
 Label.SetText(TextMessage("Score: {Score}"))
 ```
 
-`string`を渡したい場合は、このように引数付きの`<localizes>`関数を1つ用意します。クラスのフィールドの既定値にするmessageは、引数なしの`<localizes>`定数にします。プレイヤー名はstringに変換せず、agentをlocalized messageに埋め込んでください。
+`string`を渡したい場合は、このように引数付きの`<localizes>`関数を1つ用意します。クラスのフィールドのデフォルト値にするmessageは、引数なしの`<localizes>`定数にします。プレイヤー名はstringに変換せず、agentをlocalized messageに埋め込んでください。
 
 ただし、動的に組み立てた文字列を`TextMessage`に渡しても、中身の文字列はpoに入らないので翻訳されません（5）。翻訳したい文は、固定の文を持つ`<localizes>`定数にしましょう。
 
@@ -33,12 +33,12 @@ TextMessage<localizes>(Text:string):message = "{Text}"
 score_label_component<public> := class<final_super>(component):
     var Label<public>:text_block = text_block{}
 
-    # 呼ぶ側: スコアが変わったときのイベントのハンドラ（OnBeginSimulation で購読する）など
+    # 呼ぶ側: スコアが変わったときのイベントのハンドラ（OnBeginSimulation でサブスクライブする）など
     ShowScore<public>(Score:int):void =
         Label.SetText(TextMessage("Score: {Score}"))
 ```
 
-スコアが変わったときのイベントのハンドラなどからShowScoreを呼ぶと、text_blockの表示が更新されます。ハンドラは`OnBeginSimulation`で購読します。
+スコアが変わったときのイベントのハンドラなどからShowScoreを呼ぶと、text_blockの表示が更新されます。ハンドラは`OnBeginSimulation`でサブスクライブします。
 
 ### 2. 引数付き`<localizes>`は`<decides>` / `<transacts>` / `option{}`の中で作れない
 
@@ -80,7 +80,7 @@ price_view<public> := class:
 
 GetPriceLabelは、ifの条件に入る前にMsgを作って、`?message`で返しています。売り物でなければ`false`になるので、表示側のラベルは空になります。
 
-#### 失敗したら既定値のmessageにする場合
+#### 失敗したらデフォルト値のmessageにする場合
 
 （型チェック済み・v44.00）
 ```verse
@@ -89,7 +89,7 @@ using { /Verse.org/Simulation }
 UnknownItemName<localizes>:message = "Unknown item"
 ItemName<localizes>(Name:string):message = "{Name}"
 
-# 失敗したら既定値の message にする
+# 失敗したらデフォルト値の message にする
 item_name_view<public> := class:
     Names<public>:[int]string = map{}
 
@@ -100,7 +100,7 @@ item_name_view<public> := class:
             UnknownItemName
 ```
 
-空にするのではなく既定の文を出したいときは、失敗した側の`else`で、固定の`<localizes>`定数を返します。
+空にするのではなくデフォルトの文を出したいときは、失敗した側の`else`で、固定の`<localizes>`定数を返します。
 
 ### 3. @editableのツールチップとカテゴリはlocalizes定数で揃える
 
@@ -123,7 +123,7 @@ my_countdown_component<public> := class<final_super>(component):
 
 システムごとにツールチップ定義ファイルを置いて、ツールチップの文とカテゴリ名を`<localizes>:message`で定義します。`Categories := array{大分類, 小分類}`の2段にするのがオススメです。
 
-ツールチップには、単位（メートル・センチ・秒）、0にしたときの意味、既定値、関係する他の設定を書きます。「既定のままだと何も起きない」のような落とし穴も書いておくと、置いた人が迷いません。数値には、`@editable_number`で`MinValue` / `MaxValue`を必ず付けてください。
+ツールチップには、単位（メートル・センチ・秒）、0にしたときの意味、デフォルト値、関係する他の設定を書きます。「デフォルトのままだと何も起きない」のような落とし穴も書いておくと、置いた人が迷いません。数値には、`@editable_number`で`MinValue` / `MaxValue`を必ず付けてください。
 
 付け方の手本には、v43.00で更新されたシーングラフ機能サンプルが参考になります。
 
@@ -145,7 +145,7 @@ Exportをやり直しても、手で直した訳はすべて残り、新しいms
 
 自動翻訳は、「Open（空き枠）」を動詞で訳したり、`{Money}`のような差し込みを壊したりすることがあります。差し込みの数と名前が原文と同じかを、機械的に照合しましょう。
 
-WBPのテキストの既定値は、英語にしておきます。日本語のままだと、Exportのたびに翻訳元が日本語になります。
+WBPのテキストのデフォルト値は、英語にしておきます。日本語のままだと、Exportのたびに翻訳元が日本語になります。
 
 表示名を変えたいときは、enumの値などの中の名前は変えず、`<localizes>`の英語の文と各言語のpo・用語集だけを差し替えます。これならセーブデータやレベルの参照に影響しません。長くなる言語は、意訳で短くします。
 

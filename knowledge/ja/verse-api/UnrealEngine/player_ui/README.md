@@ -67,6 +67,14 @@ heal_menu_device := class(creative_device):
                 Healer.Pickup(Player)
             block:
                 CancelButton.OnClick().Await()
+            # 開いたままゲームを抜けた人の分も片付ける
+            WaitUntilLeft(Player)
+
+    WaitUntilLeft(Player:player)<suspends>:void =
+        loop:
+            Sleep(1.0)
+            if (not GetPlayspace().GetPlayers().Find[Player]):
+                break
 
     PlaceAtCenter(Content:widget):canvas =
         Center := vector2{X := 0.5, Y := 0.5}

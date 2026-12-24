@@ -1,7 +1,22 @@
 # map_material_source
-
-> Summary: Map image taken from a material.
+> Summary: Uses a material as the map, for maps that move or change color.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
+
+## When to use it
+Use a UI material. For a material with parameters, create it from Verse as `M_Map{}` and pass it. Colors appear unchanged and translucent parts let the background through (v44.00).
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/UI/Map }
+using { /Verse.org/Assets }
+using { /Verse.org/SpatialMath }
+
+# Pass a UI material made in the project as MapMaterial, for example M_Map{}
+MakeMaterialView(ArenaCenter:vector3, MapMaterial:material):map_source =
+    map_material_source{Center := ArenaCenter, Width := 12000.0, Material := MapMaterial}
+```
+
+For a single still picture, [map_texture_source](../map_texture_source/README.md) is enough.
 
 ## Declaration
 ```verse
@@ -16,9 +31,6 @@ map_material_source<native><public> := class<final>(map_source):
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Material` | `Material<native><public>:material` | Material to show as the map. |
-
-## Behavior in the editor
-- v44.00: the color of a UI material appeared as is, and the translucent part showed what is behind. A material with parameters is created as `M_Map{}` and passed (visual check only).
+| `Material` | `material` | The material to use as the map. |

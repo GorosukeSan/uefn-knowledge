@@ -5,7 +5,7 @@
 
 UMG Viewmodelプラグイン（ModelViewViewModel）は、ViewModelの値とWidgetをバインディングでつなぐ仕組みです。値を持つのは`UMVVMViewModelBase`を派生したViewModelで、FieldNotify付きの値が変わると通知します。各UserWidgetに付くView（`UMVVMView`）が、その通知を受けてバインディングと条件を実行します。
 
-プラグインはBetaで、既定では無効です。ただ、既定で有効なMetaSoundが依存しているので、プロジェクトファイルに書かなくても有効になっていました。
+プラグインはBetaで、デフォルトでは無効です。ただ、デフォルトで有効なMetaSoundが依存しているので、プロジェクトファイルに書かなくても有効になっていました。
 
 バインディングはWidget BlueprintのView Bindingsパネルで作り、コンパイル結果は全インスタンスで共有されます。バインディング元は、`INotifyFieldValueChanged`を実装していれば、Widget以外のどのクラスでも大丈夫です。
 
@@ -62,7 +62,7 @@ Manual以外で後から差し替えたい場合は、「Create Public Setter」
 | モード | 向き | 補足 |
 |---|---|---|
 | OneTimeToDestination | VM → Widget | 初期化時とVMの再セット時だけ |
-| OneWayToDestination（既定） | VM → Widget | 通知のたびに実行 |
+| OneWayToDestination（デフォルト） | VM → Widget | 通知のたびに実行 |
 | TwoWay | 両方向 | 変換関数は使えない |
 | OneWayToSource | Widget → VM | 初期化時には実行されない |
 
@@ -77,11 +77,11 @@ floatとdouble、整数どうし、`FLinearColor`と`FSlateColor`は、変換関
 | Immediate | 値が変わった瞬間に実行 |
 | Delayed | フレームの終わりにまとめて実行 |
 | Tick | 値の変化に関係なく毎フレーム実行 |
-| Auto（既定） | 複数の値から発火するbindingはDelayed、それ以外はImmediate |
+| Auto（デフォルト） | 複数の値から発火するbindingはDelayed、それ以外はImmediate |
 
 DelayedやAutoはフレーム末に反映されます。同じフレームの中では、まだ反映されていないものとして処理を書きましょう。
 
-既定値はCVarの`MVVM.DefaultExecutionMode`で、読み取り専用なので変えるには再起動が必要です。bindingごとの上書きもできます。
+デフォルト値はCVarの`MVVM.DefaultExecutionMode`で、読み取り専用なので変えるには再起動が必要です。bindingごとの上書きもできます。
 
 ## 5. 配列を一覧に出す
 
@@ -89,7 +89,7 @@ ListViewの場合は、エントリWidgetに項目のVMをManualで足します�
 
 ## 6. PythonとAIツールから組む
 
-MVVMToolset（Experimental、エディタ専用、既定で無効）を有効にすると、VMの作成、FieldNotify付き変数の追加、binding・イベント・条件の作成を、AIツールとPythonから実行できます。書き込み系の多くはPIE中は使えません。
+MVVMToolset（Experimental、エディタ専用、デフォルトで無効）を有効にすると、VMの作成、FieldNotify付き変数の追加、binding・イベント・条件の作成を、AIツールとPythonから実行できます。書き込み系の多くはPIE中は使えません。
 
 素のPythonでも、VMのBlueprint作成、bindingの追加、PIE中の`set_view_model`はできます。`MVVMEditorSubsystem.add_view_model`も使えますが、Creation TypeはManualになります。
 
@@ -97,7 +97,7 @@ MVVMToolset（Experimental、エディタ専用、既定で無効）を有効に
 
 ## 更新されないときに見る所
 
-セッターが「この値が変わった」と通知すると、Viewは購読しているフィールドに紐づくbindingと条件を実行します。`A.B.Value`のような長いパスは、途中のオブジェクトが入れ替わると評価し直されます。`SetViewModel`した瞬間には、そのVMの全bindingがすぐ動きます。
+セッターが「この値が変わった」と通知すると、Viewはサブスクライブしているフィールドに紐づくbindingと条件を実行します。`A.B.Value`のような長いパスは、途中のオブジェクトが入れ替わると評価し直されます。`SetViewModel`した瞬間には、そのVMの全bindingがすぐ動きます。
 
 1回しか更新されない場合は、**FieldNotifyの付け忘れ**を疑いましょう。コンパイルは通ってInfoメッセージが出るだけなので、気づきにくいです。FieldNotifyの無い変数は通知を送っても届きませんが、`ExecuteViewModelBindings`で全bindingを実行し直せば反映されます。
 

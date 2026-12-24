@@ -7,11 +7,10 @@
 It handles health, layers such as shields, and multipliers for armor or weak points together. If you only want to change a player's health, `Damage` and `Heal` on [fort_character](../../Fortnite/fort_character/README.md) are easier.
 
 ## How to use it
-Each bar of health is called a pool. A new component has none, so start by adding one with `AddHealthPool`. This crystal breaks after four hits.
+Each bar of health is called a pool. A new component has none, so start by adding one with `AddHealthPool`. This crystal breaks after four interactions.
 
 (type-checked, v44.10)
 ```verse
-using { /Fortnite.com/Devices }
 using { /UnrealEngine.com/HealthPipeline }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 using { /Verse.org/SceneGraph }
@@ -19,11 +18,8 @@ using { /Verse.org/Simulation }
 
 crystal_health_tag<public> := class(health_pool_tag){}
 
-# A crystal with 100 health. Attach next to a health_component
+# A crystal with 100 health. Each interaction takes 30
 crystal_component<public> := class<final_super>(component):
-    @editable
-    HitButton:?button_device = false
-
     @editable
     MaxHealth:float = 100.0
 
@@ -31,12 +27,17 @@ crystal_component<public> := class<final_super>(component):
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
-        if (Health := Entity.GetComponent[health_component], Button := HitButton?):
-            Health.AddHealthPool(health_pool_entry{Tag := crystal_health_tag{}, CurrentValue := MaxHealth, MaxValue := MaxHealth})
+        if:
+            Health := Entity.GetComponent[health_component]
+            Interactable := Entity.GetComponent[interactable_component]
+        then:
+            # Do not add it twice when the entity re-enters the scene
+            if (not Health.GetHealthPool[crystal_health_tag]):
+                Health.AddHealthPool(health_pool_entry{Tag := crystal_health_tag{}, CurrentValue := MaxHealth, MaxValue := MaxHealth})
             set Subscriptions = array:
                 Health.OnDamaged.Subscribe(OnDamaged)
                 Health.OnDied.Subscribe(OnDied)
-                Button.InteractedWithEvent.Subscribe(OnHit)
+                Interactable.SucceededEvent.Subscribe(OnHit)
 
     OnEndSimulation<override>():void =
         for (Subscription : Subscriptions):
@@ -58,9 +59,13 @@ crystal_component<public> := class<final_super>(component):
         Entity.RemoveFromParent()
 ```
 
+Put four components on the crystal's entity: a mesh, `health_component`, [basic_interactable_component](../../Verse/basic_interactable_component/README.md) and this one.
+
 There is no function that deals damage. Create a [damage_event](../damage_event/README.md) and send it with `SendUp` on the target entity. To heal, send a [healing_event](../healing_event/README.md) the same way.
 
 The entity does not disappear by itself at zero health. Write what follows in `OnDied`: removing it, giving a reward, and so on.
+
+On v44.00 some weapons do not damage entities. If players should break it with a weapon, first check that the weapon you plan to use takes health away.
 
 ## Behavior and notes
 ### Several pools

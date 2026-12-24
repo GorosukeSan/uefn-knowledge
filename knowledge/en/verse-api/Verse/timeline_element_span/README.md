@@ -1,7 +1,39 @@
 # timeline_element_span
-
-> Summary: A timeline element that spans a range of time.Begin/Update/End will be called in that order for each element. For any given update of its owning timeline, span events are called with the following semantics:    - End is called on any elements that have ended this update    - For each element existing at the current range, Begin is called (if necessary), then UpdateZero-duration spans will never have Begin/Update/End called on them.Therefore, spans are guaranteed to have at least one Update call in-between a Begin and End call
+> Summary: A stretch of time on a [timeline](../timeline/README.md). `Begin` is called on entering, `Update` during it, and `End` on leaving.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Timeline`
+
+## When to use it
+Use it for work that must be cleaned up, such as showing a shield only between 2 and 5 seconds. Start and end live in one class, so the cleanup is not forgotten.
+
+## How to use it
+The shape of an effect that lasts for the span. This one prints how far through the span it is, from 0 to 1. It divides by the length, so pass `EndTime` as well when you create it.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/Timeline }
+
+fade_span := class(timeline_element_span):
+
+    Begin<override>():?timeline_update_interrupt =
+        Print("Fade start")
+        false
+
+    Update<override>(Range:timeline_update_range):?timeline_update_interrupt =
+        Rate := (Range.CurrentTime - BeginTime) / (EndTime - BeginTime)
+        Print("Fade {Rate}")
+        false
+
+    End<override>(Reason:?timeline_finish_reason):void =
+        Print("Fade end")
+```
+
+## Behavior and notes
+`Reason` in `End` helps tell whether time ran past the span or `End` on the `timeline` cut it off. It holds the [timeline_finish_reason](../timeline_finish_reason/README.md) given when cutting off.
+
+A span continues across calls to `Update`. Even if one `Update` jumps over the whole span, `Begin`, `Update` and `End` are each called in order.
+
+It starts at 0 and ends at infinity by default. A span whose start is after its end, or whose length is zero, is never called and gives no error (v44.10). Use [timeline_element_point](../timeline_element_point/README.md) for something instant.
 
 ## Declaration
 ```verse
@@ -37,28 +69,20 @@ timeline_element_span<native><public> := class<abstract>(timeline_element):
 - `@available {MinUploadedAtFNVersion := 4200}` (usable in projects uploaded with v42.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `BeginTime` `@editable` | `var<private> BeginTime<native><public>:float = external {}` | The time this span begins. Defaults to 0.0.Must be <> NaN and <= EndTime in order for it to be updated or queriedMay be +/- Inf |
-| `EndTime` `@editable` | `var<private> EndTime<native><public>:float = external {}` | The time this span ends. Defaults to Inf.Must be <> NaN and >= BeginTime in order for it to be updated or queriedMay be +/- Inf. |
+| `BeginTime` | `float` | Start time. 0 at first. |
+| `EndTime` | `float` | End time. Infinity at first. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [SetRange](SetRange.md) | Called to modify the timeline's range by assigning its begin and end times. |
-| [Begin](Begin.md) | Called when the timeline's update range, specified by `Range` first enters this element's spanReturns an optional interr |
-| [Update](Update.md) | Called when the timeline is updated with a range that overlaps this span's range.Returns an optional interrupt reason th |
-| [End](End.md) | Called when this element will no longer update having previously had `Begin` called.This may happen if an Update occurs |
+| `SetRange` | Changes the start and end. |
+| `Begin` | Called on entering the span. |
+| `Update` | Called while inside the span, with the range covered. |
+| `End` | Called on leaving the span or when cut off. |
 
-## Specification
-- UEFN editor record: the default is `(0, Inf)`. `SetRange(1, 3)` → `(1, 3)`, `SetRange(5, 2)` (reverse order) → `(5, 2)` as is. Reverse order is not rejected.
-- UEFN editor record: initialization (`BeginTime := 5, EndTime := 2` and `7, -3`) also accepts reverse order and negative values.
-- UEFN editor record: equal values `(3, 3)`, negative reverse order `(-3, -5)` and `(Inf, -Inf)` also go in as is. The same on another derived class.
-
-## Example
-```verse
-using { /Verse.org/Timeline }
-
-Length(S:timeline_element_span):float =
-    S.EndTime - S.BeginTime
-```
+## Related
+- [timeline](../timeline/README.md)
+- [timeline_element_point](../timeline_element_point/README.md)
+- [timeline_finish_reason](../timeline_finish_reason/README.md)

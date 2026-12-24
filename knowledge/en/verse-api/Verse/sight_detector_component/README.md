@@ -9,7 +9,7 @@ Use it for guards or security cameras that should react only when a target is in
 If being near is enough regardless of direction, [hearing_detector_component](../hearing_detector_component/README.md) fits better. Sight needs no mesh on either side.
 
 ## How to use it
-Set the width of the view with `HalfAngle` (radians) and its reach with `Range` (cm). **Neither has a default, so always pass both when you create it in Verse.** Then register a receiver and a filter with [Subscribe](Subscribe.md). See the sample in [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md) for the whole code.
+Set the width of the view with `HalfAngle` (radians) and its reach with `Range` (cm). The cone points along the Forward axis of the entity. **Neither has a default, so always pass both when you create it in Verse.** Then register a receiver and a filter with `Subscribe`. See the sample in [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md) for the whole code.
 
 If "spotted" and "lost" flicker at the edge of the view, add some slack to `HysteresisAngle` and `HysteresisRange`. Only the check for losing the target gets wider.
 
@@ -74,10 +74,10 @@ sight_detector_component<native><public> := class<final_super>(component):
 ## Functions
 | Function | Description |
 | --- | --- |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
-| [OnSimulate](OnSimulate.md) | Runs while simulating. |
-| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
-| [Subscribe](Subscribe.md) | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
+| `OnBeginSimulation` | Called at the start. |
+| `OnSimulate` | Runs while simulating. |
+| `OnEndSimulation` | Called at the end. |
+| `Subscribe` | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
 
 ## Related
 - [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

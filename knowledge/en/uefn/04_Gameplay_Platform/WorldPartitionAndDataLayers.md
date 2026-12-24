@@ -79,7 +79,7 @@ area_travel_device := class(creative_device):
         LoadSequence.Play(Agent)
         Sleep(MoveDelaySeconds)
         # Do not move a player who left during the wait
-        if (Player := player[Agent], Player.IsActive[]):
+        if (Player := player[Agent], GetPlayspace().GetPlayers().Find[Player]):
             Teleporter.Teleport(Agent)
             Sleep(LoadingSeconds() - MoveDelaySeconds)
 

@@ -1,35 +1,34 @@
 # CollisionProfiles（モジュール直下の関数・値）
 
-> 要約: よく使う collision_profile の定数（Stationary / Dynamic × IgnoreAll / OverlapAll / BlockAll など）。
+> 要約: よく使う当たり判定の設定を、そのまま使える形で8つ用意したモジュールです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/CollisionProfiles`
 
-## 値
-| 名前 | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `StationaryIgnoreAll` | `StationaryIgnoreAll<public>:collision_profile = external {}` | Stationary の衝突チャンネル。全チャンネルを Ignore する。 |
-| `StationaryOverlapAll` | `StationaryOverlapAll<public>:collision_profile = external {}` | Stationary の衝突チャンネル。全チャンネルに Overlap する。 |
-| `StationaryBlockAll` | `StationaryBlockAll<public>:collision_profile = external {}` | Stationary の衝突チャンネル。全チャンネルを Block する。 |
-| `DynamicIgnoreAll` | `DynamicIgnoreAll<public>:collision_profile = external {}` | Dynamic の衝突チャンネル。全チャンネルを Ignore する。 |
-| `DynamicOverlapAll` | `DynamicOverlapAll<public>:collision_profile = external {}` | Dynamic の衝突チャンネル。全チャンネルに Overlap する。 |
-| `DynamicBlockAll` | `DynamicBlockAll<public>:collision_profile = external {}` | Dynamic の衝突チャンネル。全チャンネルを Block する。 |
-| `StationaryBlockVisible` | `StationaryBlockVisible<public>:collision_profile = external {}` | Stationary の衝突チャンネル。visibility 以外の全チャンネルを Block する（見えない壁やガラスなどに使う）。 |
-| `VisibilityOverlapAll` | `VisibilityOverlapAll<public>:collision_profile = external {}` | Visibility の衝突チャンネル。全チャンネルに Overlap する（可視判定などに使う）。 |
+## 使い方
+名前は「自分の種類」と「当たり方」の組み合わせです。動かない物なら`Stationary`、動く物なら`Dynamic`で始まる方から選び、止めるなら`BlockAll`、重なりだけ見るなら`OverlapAll`、関わらないなら`IgnoreAll`にします。
 
-## 実機での挙動
-- v44.00: `各プロファイルの自分のチャンネルと、各プロファイルの Channel を相手にしたときの反応（I/O/B、並びは表の行と同じ順）` → `StationaryIgnoreAll[stationary]=IIIIIIII StationaryOverlapAll[stationary]=OOOOOOOO StationaryBlockAll[stationary]=BBBBBBBB DynamicIgnoreAll[dynamic]=IIIIIIII DynamicOverlapAll[dynamic]=OOOOOOOO DynamicBlockAll[dynamic]=BBBBBBBB StationaryBlockVisible[stationary]=BBBBBBBI VisibilityOverlapAll[visibility]=OOOOOOOO `
-
-## 仕様
-- UEFN 実機の記録: 8 つを自分のチャンネルで見ると、`StationaryIgnoreAll` / `DynamicIgnoreAll` は 8 チャンネルすべて `I`、`...OverlapAll` はすべて `O`、`...BlockAll` はすべて `B`。`StationaryBlockVisible` は `BBBBBBBI`（最後の visibility だけ Ignore）、`VisibilityOverlapAll` はすべて `O`。上の表と一致。
-
-## 例
+（型チェック済み・v44.10）
 ```verse
 using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
 
-# 当たり判定を Overlap だけに切り替える
-MakeTrigger(S:collision_sphere)<transacts>:void =
-    set S.CollisionProfile = CollisionProfiles.DynamicOverlapAll
+# ぶつからず、重なりだけを見る球
+MakeSensorSphere(RadiusCentimeters:float):collision_sphere =
+    collision_sphere{Radius := RadiusCentimeters, CollisionProfile := CollisionProfiles.DynamicOverlapAll}
 ```
+
+1つの相手だけ扱いを変えたい場合は、[collision_profile](../collision_profile/README.md)を自分で作ります。ただし、`FindSweepHits`や`FindOverlapHits`に渡す形では、設定を変えても当たる相手は絞れませんでした（v44.10、v44.00）。相手は、結果を受け取ってから条件で選びます（[レイキャストを飛ばす](../../../uefn/02_SceneGraphDesign/Raycast.md)）。
+
+## 値
+| 名前 | 型 | 説明 |
+| --- | --- | --- |
+| `StationaryIgnoreAll` | `collision_profile` | 動かない物。すべて無視する |
+| `StationaryOverlapAll` | `collision_profile` | 動かない物。重なりだけ検出する |
+| `StationaryBlockAll` | `collision_profile` | 動かない物。すべてとぶつかる。形のデフォルト |
+| `DynamicIgnoreAll` | `collision_profile` | 動く物。すべて無視する |
+| `DynamicOverlapAll` | `collision_profile` | 動く物。重なりだけ検出する |
+| `DynamicBlockAll` | `collision_profile` | 動く物。すべてとぶつかる |
+| `StationaryBlockVisible` | `collision_profile` | 動かない物。`visibility`以外とぶつかる。見えない壁やガラス向け |
+| `VisibilityOverlapAll` | `collision_profile` | 見えるかどうかを調べる用途。重なりだけ検出する |
 
 ## 関連
 - [CollisionChannels](../CollisionChannels/README.md)
+- [collision_sphere](../collision_sphere/README.md)

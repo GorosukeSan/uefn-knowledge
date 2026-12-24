@@ -48,7 +48,7 @@ child_counter_component<public> := class<final_super>(component):
 
 ## ストリーミング
 
-ストリーミングが有効になるのは、そのレベルのlevel_entityの下に`streaming_component`があるときだけです。コンソール変数の`Entity.Streaming.Enable`は、既定で有効になっています。
+ストリーミングが有効になるのは、そのレベルのlevel_entityの下に`streaming_component`があるときだけです。コンソール変数の`Entity.Streaming.Enable`は、デフォルトで有効になっています。
 
 `streaming_component`は実験的でepic_internalなので、ユーザーのVerseからは使えません。設定できるのは、読み込み方（Spatial / NonSpatial / Persistent）、子の扱い（Atomic / Discrete）、距離（m）です。
 

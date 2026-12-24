@@ -1,7 +1,77 @@
 # vehicle_mod_box_settings
 
-> 要約: `vehicle_mod_box_spawner_device` と組み合わせて使う、ビークルモッドボックスの設定クラス。塗装色・アイコン・アイコン色・アイコンのスケールを持つ。
+> 要約: 車の改造パーツ（MOD）が入った箱の、色とアイコンを変えるための設定です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+[vehicle_mod_box_spawner_device](../vehicle_mod_box_spawner_device/README.md)が出す箱の見た目を、Verseから変えるための型です。自分で作って渡すのではなく、デバイスが持っている物を取り出して書き換えます。
+
+| 変える箱 | 取り出す所 |
+| --- | --- |
+| そのデバイスの箱全部 | `ModBoxOverallSettings` |
+| カスタムリストの1件だけ | `ModBoxCustomListSettings[番号]`（0が1番目） |
+
+ただし、v44.00のセッションで`ModBoxOverallSettings`の`PaintColor`と`IconScale`を書き換えたところ、直後に読み返しても元の値のままで、続けて呼んだ`ApplyDefaultVisuals`も失敗しました。色やアイコンは詳細パネルで決めておき、途中で変えたいときは、次の例のようにデバイスごと切り替える方が確実です。
+
+## 使い方
+ボーナスタイムの間だけ、コース上の箱を金色の箱に入れ替える例です。色は詳細パネルで付けておき、Verseは出すデバイスを切り替えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+bonus_box_device := class(creative_device):
+
+    # 普段の箱
+    @editable
+    NormalSpawners:[]vehicle_mod_box_spawner_device = array{}
+
+    # 金色にしておいた、ボーナスタイム用の箱
+    @editable
+    BonusSpawners:[]vehicle_mod_box_spawner_device = array{}
+
+    # ボーナスタイムが始まるまでの秒数
+    @editable
+    SecondsUntilBonus:float = 120.0
+
+    @editable
+    BonusSeconds:float = 30.0
+
+    OnBegin<override>()<suspends>:void =
+        Sleep(SecondsUntilBonus)
+        SwitchBoxes(NormalSpawners, BonusSpawners)
+        Sleep(BonusSeconds)
+        SwitchBoxes(BonusSpawners, NormalSpawners)
+
+    SwitchBoxes(OldSpawners:[]vehicle_mod_box_spawner_device, NewSpawners:[]vehicle_mod_box_spawner_device):void =
+        for (Spawner : OldSpawners):
+            # DespawnBox は有効な間しか効かないので、先に呼ぶ
+            Spawner.DespawnBox()
+            Spawner.Disable()
+        for (Spawner : NewSpawners):
+            Spawner.Enable()
+            Spawner.SpawnBox()
+```
+
+`BonusSpawners`に入れるデバイスは、詳細パネルで次の3つを変えます。
+
+- 「全体のビジュアルスタイル」（*Overall Visual Style*）を「カスタム(ペイントのみ)」（*Custom (Paint Only)*）にする
+- 「ペイントカラー」（*Paint Color*）を金色にする
+- 「ゲーム開始時に有効化」をオフにする。オンのままだと、金色の箱が最初から出ます
+
+デバイスが別なので、色だけでなく、ボーナス用に強いMODを選んでおくこともできます。
+
+### リストの1件だけ見た目を変える
+「スポーン可能なMOD」（*Possible Mods*）を「カスタムリスト」（*Custom List*）にすると、詳細パネルの「MOD 1: ビジュアルスタイル」のような設定で、MODごとに色やアイコンを決められます。`ModBoxCustomListSettings`に中身が入るのもこのときだけで、ほかの設定では空の配列です。
+
+## 動きと注意点
+digestの説明では、それぞれの値は次のように働きます。
+
+- 箱がデフォルトの見た目のときに`PaintColor`か`Icon`を入れると、元の絵柄が消えて、その色やアイコンだけの無地の箱になります。
+- `IconColor`と`IconScale`は、`Icon`を入れているときだけ効きます。`IconScale`は0.1〜2.0の範囲に収められます。
+- `PaintColor`・`Icon`・`IconColor`は`option`です。1つだけ取り消すなら`false`を入れます。
+- `Icon`を読み返せるのは、自分のテクスチャを入れているときだけです。
 
 ## 宣言
 ```verse
@@ -31,14 +101,17 @@ vehicle_mod_box_settings<public> := class<final><public>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `PaintColor` | `var PaintColor<public>:?color = external {}` | mod box の独自の塗装色。対応する mod box が既定の見た目を使っている場合は、その塗装色の無地の箱になる。この値を `false` に設定すると、独自の塗装色が取り除かれる。 |
-| `Icon` | `var Icon<public>:?texture = external {}` | mod box の独自アイコン。自分のテクスチャでない限り、この値の取得は失敗する。対応する mod box が既定の見た目を使っている場合は、そのアイコンが付いた無地の箱になる。この値を `false` に設定すると、独自アイコンが取り除かれる。 |
-| `IconColor` | `var IconColor<public>:?color = external {}` | mod box のアイコンの独自の色。この項目のアイコンが設定されていなければ効果はない。この値を `false` に設定すると、独自のアイコン色が取り除かれる。 |
-| `IconScale` | `var IconScale<public>:float = external {}` | mod box のアイコンの拡大倍率。`0.1` から `2.0` の範囲に収められる。この項目のアイコンが設定されていなければ効果はない。既定値は `1.0`。 |
+| `PaintColor` | `var ?color` | 箱の色。`false`なら塗らない。 |
+| `Icon` | `var ?texture` | 箱に付けるアイコン。`false`なら付けない。 |
+| `IconColor` | `var ?color` | アイコンの色。`false`なら色を変えない。 |
+| `IconScale` | `var float` | アイコンの大きさの倍率（0.1〜2.0）。デフォルトは`1.0`。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [ApplyDefaultVisuals](ApplyDefaultVisuals.md) | モッドボックスの見た目の設定をリセットし、関連付けられたモッドボックスを既定の（カスタマイズされていない）見た目に戻す。失敗することがある（`<decides>`）。 |
+| `ApplyDefaultVisuals` | 見た目の設定を消して、デフォルトの箱に戻す。カスタムリストの「空のスロット」（*Empty Slot*）では失敗する。 |
+
+## 関連
+- [vehicle_mod_box_spawner_device](../vehicle_mod_box_spawner_device/README.md)

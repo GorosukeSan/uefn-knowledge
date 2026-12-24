@@ -1,7 +1,39 @@
 # classifiable_subset
 
-> Summary: A `classifiable_subset` is a container that holds a set of elements. A classifiable_subset can hold multiple elements of the same type.
+> Summary: A set that holds things of different types and lets you ask by type whether something is in it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## When to use it
+It fits things whose kinds are classes, such as items or buffs. You can also search an array by casting in a `for`, but here it is one line: `Contains[sword]`.
+
+It is `@experimental`, so you cannot use it in a published island. There, do the same with an array and a `for`.
+
+## How to use it
+Pass an array to `MakeClassifiableSubset`.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/Verse }
+
+weapon := class<castable>{}
+sword := class(weapon){}
+bow := class(weapon){}
+
+ShowWeapons():void =
+    Owned := MakeClassifiableSubset(array{sword{}, sword{}})
+    Found := MakeClassifiableSubset(array{bow{}})
+    # Combine the two sets
+    All := Owned + Found
+    if (All.ContainsAll[array{sword, bow}]):
+        Print("has both sword and bow")
+```
+
+Derived classes count too. If `sword` inherits from `weapon`, `Contains[weapon]` also finds it.
+
+## Behavior and notes
+- You cannot change its contents. To add something, make a new set with `+`.
+- With an empty array, `ContainsAll[]` succeeds and `ContainsAny[]` fails (v44.00).
 
 ## Declaration
 ```verse
@@ -14,17 +46,13 @@ classifiable_subset<native><public>(element_type:type) := class<final><computes>
     CovarianceConstraint<protected>():?element_type = external {}
 ```
 
-- `@experimental`: experimental feature. Cannot be used on published islands
-
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [Verse_classifiable_subset_Variance](Verse_classifiable_subset_Variance.md) |  |
-| [CovarianceConstraint](CovarianceConstraint.md) | Temporary function for constraining variance correctly. |
-| [Contains](Contains.md) (extension) | Succeeds if `element_type` is present in `InSet`. |
-| [ContainsAll](ContainsAll.md) (extension) | Succeeds if all the `element_types` are present in `InSet`. |
-| [ContainsAny](ContainsAny.md) (extension) | Succeeds if any of the `element_types` are present in `InSet`. |
-| [FilterByType](FilterByType.md) (extension) | Returns a new set that contains all the elements in `InSet` that are of type `element_type`. |
+| `Contains` (extension) | Succeeds if it holds something of that type or a derived one |
+| `ContainsAll` (extension) | Succeeds if every given type is present |
+| `ContainsAny` (extension) | Succeeds if any given type is present |
+| `FilterByType` (extension) | Returns a new set with only the things of that type |
 
-## Behavior in the editor
-- v44.00: `Contains on an empty set and on the union of {a} + {parent}` → `empty.tag=f union.a=t union.parent=t union.child=f`
+## Related
+- [tag_view](../tag_view/README.md)

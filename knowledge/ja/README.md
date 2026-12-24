@@ -17,7 +17,7 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 | エラーは出ないのに思ったとおりに動かない | [RuntimeSymptoms](uefn/01_VerseLanguage/RuntimeSymptoms.md) |
 | 「成功が返るのに値や位置が変わらない」 | [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) |
 | 消費と付与を「全部成功か全部取り消し」にしたい | [AtomicTransactions](uefn/01_VerseLanguage/AtomicTransactions.md) |
-| イベント・購読・タスクの終わらせ方 | [EventAndTaskSemantics](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [SubscriptionLifecycle](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [RaceSyncBranch](uefn/01_VerseLanguage/RaceSyncBranch.md) |
+| イベント・サブスクライブ・タスクの終わらせ方 | [EventAndTaskSemantics](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [SubscriptionLifecycle](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [RaceSyncBranch](uefn/01_VerseLanguage/RaceSyncBranch.md) |
 | セーブデータ（永続化）を設計する | [SaveDataPatterns](uefn/01_VerseLanguage/SaveDataPatterns.md) → [PersistableTypeRules](uefn/01_VerseLanguage/PersistableTypeRules.md) → [WeakMapScopes](uefn/01_VerseLanguage/WeakMapScopes.md) |
 | 公開済みの島のコードを変える | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
 | 古い版のコードを新しい UEFN に移す | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
@@ -27,7 +27,7 @@ UEFN と Verse の問題解決ノート。1 ファイル 1 トピックで、各
 ## カテゴリ
 | カテゴリ | 内容 | 状態 |
 |---|---|---|
-| [01 Verse 言語](uefn/01_VerseLanguage/_Index.md) | 失敗コンテキストと巻き戻し、エフェクト指定子、並行処理、イベント、永続化、型設計、コンパイルエラー番号、版の移行 | 公開 |
+| [01 Verse 言語](uefn/01_VerseLanguage/_Index.md) | 失敗コンテキストとロールバック、エフェクト指定子、並行処理、イベント、永続化、型設計、コンパイルエラー番号、版の移行 | 公開 |
 | [02 Scene Graph の設計](uefn/02_SceneGraphDesign/_Index.md) | entity / component の構成、ライフサイクル、イベント配送、実行時の生成 | 公開 |
 | [03 UI・演出](uefn/03_UI_Presentation/_Index.md) | UMG、HUD、入力、カメラ、オーディオ、VFX | 公開 |
 | [04 ゲームプレイ・プラットフォーム](uefn/04_Gameplay_Platform/_Index.md) | デバイス、参加・退出・ラウンド、チーム、アイテム、公開 | 公開 |

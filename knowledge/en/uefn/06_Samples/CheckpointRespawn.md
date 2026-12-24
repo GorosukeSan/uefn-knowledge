@@ -147,7 +147,7 @@ Use [FallReset](FallReset.md), which moves the player before they are eliminated
 
 - Depending on the device settings, `Register` can clear the inventory. Check this on islands where players carry items.
 - In a v44.00 session, registering the same player twice listed them twice in `GetRegisteredAgents`. Do not use it to count players.
-- `Register` is ignored while the device is disabled ([Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md)).
+- `Register` is ignored while the device is disabled ([Register](../../verse-api/Fortnite/player_checkpoint_device/README.md)).
 
 ## Related
-[Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md) / [FallReset](FallReset.md) / [TeleportGate](TeleportGate.md)
+[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) / [FallReset](FallReset.md) / [TeleportGate](TeleportGate.md)

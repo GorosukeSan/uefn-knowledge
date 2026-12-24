@@ -46,15 +46,20 @@ solo_challenge_device := class(creative_device):
 
     AwaitLeave(Playspace:fort_playspace, Target:agent)<suspends>:void =
         loop:
-            Leaver := Playspace.PlayerRemovedEvent().Await()
-            if (Leaver = Target, not Leaver.IsActive[]):
+            Playspace.PlayerRemovedEvent().Await()
+            if (not Playspace.GetPlayers().Find[Target]):
                 break
 ```
 
-イベントは誰が抜けても届くので、待っている相手かどうかを毎回比べます。後始末を`defer`に書いておくと、時間切れでも退出でも同じ所を通ります。
+イベントは誰が抜けても届くので、待っている相手が`GetPlayers()`の一覧からいなくなったかを毎回調べます。後始末を`defer`に書いておくと、時間切れでも退出でも同じ所を通ります。
 
-## 退出ではないのに届くことがある
-ゲームの開始時に、まだいる人の分が届くことがあります。届いただけで記録を消すと、遊んでいる人の状態まで消えてしまいます。`not Player.IsActive[]`で、本当に抜けたかを確かめてから片付けましょう。
+## まだいる人の分が届いた場合
+公式ドキュメントには、セッションの開始時に、まだいる人の分が届くことがあると書かれています。届いただけで記録を消すと、遊んでいる人の状態まで消えてしまいます。`not Playspace.GetPlayers().Find[Player]`で、一覧に入っていないことを確かめてから片付けましょう。
+
+## 届いた時点の状態
+抜けた人は、もう`GetPlayers()`の一覧から外れています。渡された`player`は、`map`の鍵としてそのまま使えます。
+
+一方、`Player.IsActive[]`はまだ成功します（v44.10）。片付けを`not Player.IsActive[]`で分けると、抜けた人の分が残ったままになります。
 
 ## 抜けた人に対してしてはいけないこと
 抜けた後のプレイヤーのセーブデータには書き込めません。退出時にまとめて保存するのではなく、点数が変わった時点で保存しておきます。画面に出したUIは、`RemoveWidget`で外さなくても構いません。部品を覚えているmapから、その人の分を外します。

@@ -84,7 +84,7 @@ player_session_component<public> := class<final_super>(component):
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
         if (Playspace := Entity.GetPlayspaceForEntity[]):
-            # 先にいる人を作り、その後で途中参加と退出を購読する
+            # 先にいる人を作り、その後で途中参加と退出をサブスクライブする
             for (Player : Playspace.GetPlayers()):
                 Add(Player)
             set Subscriptions = array{
@@ -107,6 +107,9 @@ player_session_component<public> := class<final_super>(component):
                 spawn{Session.Run()}
 
     RemovePlayer<private>(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         if (Session := Sessions[Player]):
             Session.DisposedEvent.Signal()
         var Rest:[player]player_session = map{}
@@ -139,7 +142,7 @@ hud_component<public> := class<final_super>(component):
 
 どの方式でも、次の5つは共通です。
 
-1. 生成は「既存プレイヤーを先に処理 → PlayerAddedを購読」の順にします（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
+1. 生成は「既存プレイヤーを先に処理 → PlayerAddedをサブスクライブ」の順にします（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
 2. 退出でも停止でも、viewや付属物が消えるようにします。detachイベントかDisposeを使います。
 3. 依存する側のManagerは、コントローラーの生成後に引く必要があります。固定の`Sleep`で待たず、「準備完了event」をAwaitします。
 4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。

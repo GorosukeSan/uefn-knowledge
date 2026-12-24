@@ -1,7 +1,45 @@
 # hud_controller_device
 
-> 要約: プレイヤーまたはチームに対して、HUD の一部を表示・非表示にするデバイス。`hud_message_device` などと併用する。
+> 要約: 体力バーやミニマップなど、画面の標準の表示を、チームやクラスごとに隠したり出したりするデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+「鬼のチームだけミニマップを隠す」のように、隠す物と相手を詳細パネルで決めて、有効・無効で切り替えたいときに使います。隠す表示そのものはVerseから選べません。
+
+プレイヤー1人ずつ、場面ごとに違う物を隠したいなら、`fort_hud_controller`を使います。戻すときの注意も含めて[標準HUDの表示制御](../../../uefn/03_UI_Presentation/FortniteHUDControl.md)にまとめてあります。
+
+## 使い方
+Verseから変えられるのは「誰に効かせるか」です。妨害装置を使った人のチームの表示を、10秒だけこのデバイスの設定に変えてみます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+hud_jammer_device := class(creative_device):
+
+    @editable
+    JammerButton:button_device = button_device{}
+
+    # 隠す表示を詳細パネルで選んでおく
+    @editable
+    HudController:hud_controller_device = hud_controller_device{}
+
+    @editable
+    JamSeconds:float = 10.0
+
+    OnBegin<override>()<suspends>:void =
+        HudController.Disable()
+        loop:
+            Agent := JammerButton.InteractedWithEvent.Await()
+            HudController.UpdateAffectedTeam(Agent)
+            HudController.Enable()
+            Sleep(JamSeconds)
+            HudController.Disable()
+            HudController.ResetAffectedTeam()
+```
+
+`UpdateAffectedTeam`に渡すのはチームの番号ではなく、そのチームに入っている人です。クラスで分けるときは`UpdateAffectedClass`を使います。書き換えた対象は残るので、使い終わったら`ResetAffectedTeam`か`ResetAffectedClass`で、詳細パネルの値に戻しておきます。
 
 ## 宣言
 ```verse
@@ -27,11 +65,14 @@ hud_controller_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| `UpdateAffectedClass` | *Affected Class*オプションを`Agent`のクラスに設定する。 |
-| `UpdateAffectedTeam` | *Affected Team*オプションを`Agent`のチームに設定する。 |
-| [ResetAffectedClass](ResetAffectedClass.md) | *Affected Class*オプションを初期値に戻す。 |
-| [ResetAffectedTeam](ResetAffectedTeam.md) | *Affected Team*オプションを初期値に戻す。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `UpdateAffectedClass` | 効かせる相手を、渡した人のクラスにする。 |
+| `UpdateAffectedTeam` | 効かせる相手を、渡した人のチームにする。 |
+| `ResetAffectedClass` | 効かせるクラスを、始めの値に戻す。 |
+| `ResetAffectedTeam` | 効かせるチームを、始めの値に戻す。 |
+
+## 関連
+- [標準HUDの表示制御](../../../uefn/03_UI_Presentation/FortniteHUDControl.md)

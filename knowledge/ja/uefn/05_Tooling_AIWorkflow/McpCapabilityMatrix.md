@@ -192,7 +192,7 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | Verseフィールド追加 | △ | `VerseFieldsToolset.AddVerseField` → `WidgetBlueprintEditorSubsystem.CompileWidgetBlueprint` → `BuildAll`でdigestに反映。新規WBPは開いてCompile / 保存しないと再起動後に消えました | 一覧のみ（挙動はv43.xの実測） |
 | ウィジェット追加 | △ | `WidgetBlueprintEditorSubsystem.CreateAndAddWidget`（v43.xの`AddWidget`）。v43.xでは`UEFN_TextBlock`などBP派生は追加できず、Imageを置いて`ReplaceWidgetWithTemplate`（`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`）にしました。HorizontalBoxは候補に出ずStackBox(Orient_Horizontal)（[McpUmgWidgetWorkflow](McpUmgWidgetWorkflow.md)） | 一覧のみ（挙動はv43.xの実測） |
 | SizeBoxのWidthOverride / HeightOverride | × → Python | `ObjectToolset.SetProperties`は許可リストで拒否。UEFN Pythonの`set_width_override()` / `set_height_override()`で設定できました | v43.xの実測 |
-| message型Verseフィールドの既定値 | × | `AddVerseField` / `EditVerseField`のdefaultValueを渡しても空のままです。実行時にVerseから書き込みます | v43.xの実測 |
+| message型Verseフィールドのデフォルト値 | × | `AddVerseField` / `EditVerseField`のdefaultValueを渡しても空のままです。実行時にVerseから書き込みます | v43.xの実測 |
 | `description_component`の名前・説明（`message`型） | × 読めず書けない | v43.00〜v43.12で同じです。失敗した書き込みでもパッケージがdirtyになります（[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の6） | v43.xの実測 |
 | プロパティバインド（変換付き含む） | ○ | `MVVMToolset.CreateViewBinding`。`conversionName`はクラス名/関数名だけで指定（フルパスだと変換なしで作られる）。v44.00で引数の順が変わり、`sourceContext` / `destinationContext`が後ろに回りました（名前で渡せば影響なし） | 一覧のみ（挙動はv43.xの実測） |
 | 変換関数のピン（反転など）の値 | × | Verse側に反転済みboolを用意 | v43.xの実測 |
@@ -211,13 +211,13 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | ビューモード変更 | ○ | `EditorAppToolset.SetViewportViewMode`（`VMI_Unlit` / `VMI_Lit`など。不正な値はエラーに有効な値の一覧が入る）。取得ツールは無いので最後に`VMI_Lit`に戻します | v44.00実行 |
 | アセットエディタを開く | ○ | `EditorAppToolset.OpenEditorForAsset` | 一覧のみ |
 | Sequencerの編集 | ○ | v44.00: 作成は`LevelSequenceEditorBlueprintLibrary.CreateLevelSequence`、開くのは`LevelSequenceEditorSubsystem.OpenLevelSequenceAsync`、アクタは`AddActors`、トラック・セクション・キーは`SequencerScripting.*`、Control Rigは`ControlRigSequencerEditorLibrary`。v43.xの`animation_toolset`での実測（開いていないと多くがerror、EventTrack・条件・カスタムバインディング・spawnableはクラスフィルタで不可、Control Rigはアセットが無く不可）は、v44.00のツールの結果ではありません（[SequencerAndAnimationPython](SequencerAndAnimationPython.md)） | 一覧のみ |
-| PCGグラフの作成・ボリューム配置・生成 | ○ | v44.00は`PCGEditor.PCGEditorSubsystem`と`PCGToolset.PCGToolset`が並びます。`ExecuteGraphInstance`の引数は`executionSource`（v43.xは`pCGVolume`）で、予約して直ちに返る → `WaitForGraphInstance`をawait（説明文）。v43.xの実測: 「ポイントを作成」の座標は既定でワールド基準 → `coordinateSpace: LocalComponent`、生成物はボリュームのアウトライナーフォルダに入らない、ボリュームを消すと生成物も消える（[PcgAndSceneGraph](PcgAndSceneGraph.md)） | 一覧のみ |
+| PCGグラフの作成・ボリューム配置・生成 | ○ | v44.00は`PCGEditor.PCGEditorSubsystem`と`PCGToolset.PCGToolset`が並びます。`ExecuteGraphInstance`の引数は`executionSource`（v43.xは`pCGVolume`）で、予約して直ちに返る → `WaitForGraphInstance`をawait（説明文）。v43.xの実測: 「ポイントを作成」の座標はデフォルトでワールド基準 → `coordinateSpace: LocalComponent`、生成物はボリュームのアウトライナーフォルダに入らない、ボリュームを消すと生成物も消える（[PcgAndSceneGraph](PcgAndSceneGraph.md)） | 一覧のみ |
 | PCGでentityを作る | △ | v43.xでは「スタティックメッシュエンティティを追加」はプロジェクトに読み込んだメッシュだけです。組み込みメッシュは何も作られません（[PcgAndSceneGraph](PcgAndSceneGraph.md)）。v44.10ではこのノードが`Spawn Static Mesh Entities`に置き換わりました | v43.xの実測 |
 | PCGの生成物に手でcomponent・@editableを足す | △ | 付けられるが、Regenerateでentityは全部作り直され、手で足したものは消える → 生成物には手を足しません | v43.xの実測 |
 | シーンキャプチャ（オフスクリーン撮影） | △ | `SceneCaptureToolset.Capture`。v43.xではLit / BaseColor / HDRは撮れ、ShaderComplexityは空の画像。エディタ専用の表示や3D UMGの看板は写りません（[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)、[TransparentIconCapture](TransparentIconCapture.md)） | v43.xの実測 |
 | PCGのネイティブノードの一覧・指定 | △ | `ListNativeNodes`はエディタの表示言語の名前を返しました（日本語エディタで「ウェイト」等）。ノード名はハードコードせず一覧から取ります（[PcgAndSceneGraph](PcgAndSceneGraph.md)の4） | v43.xの実測 |
 | ゲームプレイタグの一覧 | △ | `GameplayTagsToolset.ListTags`は`parentTag:""`だと大量（数万件）が返り、ルート付近の名前が崩れました。親を指定して辿ります。Verseのタグは`VerseTagsEditorSubsystem.ListTags` | v43.xの実測 |
-| MetaSound / カーブアトラス / プレイヤーステート | △ | カーブアトラスは ○。MetaSoundは組み込みソースのプリセット作成・既定値設定まで ○、`BuildToAsset`は失敗 | v43.xの実測 |
+| MetaSound / カーブアトラス / プレイヤーステート | △ | カーブアトラスは ○。MetaSoundは組み込みソースのプリセット作成・デフォルト値設定まで ○、`BuildToAsset`は失敗 | v43.xの実測 |
 | GeometryTools（DynamicMeshに形状を足す） | × | 対象のDynamicMeshComponent / DynamicMeshActorがクラスフィルタで作れません | v43.xの実測 |
 | PCGのスプライン描画（DrawSpline） | × | タイムアウトし、エディタが描画モードのまま残る → `SetEditorMode EM_Default` | v43.xの実測 |
 

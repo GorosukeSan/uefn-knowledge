@@ -1,27 +1,27 @@
 # プレイヤー参加とラウンド境界のライフサイクル
 
-> 要約: 最初からいたプレイヤーを取りこぼす、次のラウンドに古い購読が残る。そんなときの、参加の拾い方とラウンドごとの作り直し・後始末の書き方です。
+> 要約: 最初からいたプレイヤーを取りこぼす、次のラウンドに古いサブスクライブが残る。そんなときの、参加の拾い方とラウンドごとの作り直し・後始末の書き方です。
 > 対象: UEFN v43.00
 
 ## ここでつまずきやすい
 
 プレイヤー単位の処理を書き始めると、最初にぶつかるのが「いつ取るか」と「いつ片付けるか」です。OnBeginSimulationはsuspendsではないので、デバイスやPlayspaceの準備を待てません。
 
-PlayerAddedEventは、購読する前にすでに入っていたプレイヤーの分は来ません。また、OnEndSimulationは呼ばれないケースがあります。そこだけに後始末を書くと、UIや参加状態、VFXが次のゲームへ持ち越されます。
+PlayerAddedEventは、サブスクライブする前にすでに入っていたプレイヤーの分は来ません。また、OnEndSimulationは呼ばれないケースがあります。そこだけに後始末を書くと、UIや参加状態、VFXが次のゲームへ持ち越されます。
 
 参加した直後は、CharacterやGetPlayerInput、所有確認などがまだ取れないこともあります。
 
-### 1. Playspaceとプレイヤー購読はOnRoundStartedで毎回取り直す
+### 1. PlayspaceとプレイヤーサブスクライブはOnRoundStartedで毎回取り直す
 
-ここでのOnRoundStartedとOnRoundEndedは、自分で書くハンドラのことで、componentの標準メソッドではありません。登録先は、`Entity.GetFortRoundManager[]`で取ったfort_round_managerです。SubscribeRoundStarted（suspendsのハンドラ）とSubscribeRoundEndedに登録します。戻り値のcancelableは持っておいて、購読と解除を一組にします。
+ここでのOnRoundStartedとOnRoundEndedは、自分で書くハンドラのことで、componentの標準メソッドではありません。登録先は、`Entity.GetFortRoundManager[]`で取ったfort_round_managerです。SubscribeRoundStarted（suspendsのハンドラ）とSubscribeRoundEndedに登録します。戻り値のcancelableは持っておいて、サブスクライブと解除を一組にします。
 
 `GetPlayspaceForEntity[]`はOnRoundStartedの中で呼びます。Playspaceをラウンドをまたいで持ち続けないようにしてください。
 
-PlayerAddedEventやPlayerRemovedEventのようなラウンドごとの購読は、「ラウンド用cancelable集合」に入れます。ラウンドをまたいで持つ購読とは別の集合にしておきます。ラウンド中に保持も購読もせず、その都度使うだけの処理は気にしなくて大丈夫です。
+PlayerAddedEventやPlayerRemovedEventのようなラウンドごとのサブスクライブは、「ラウンド用cancelable集合」に入れます。ラウンドをまたいで持つサブスクライブとは別の集合にしておきます。ラウンド中に保持もサブスクライブもせず、その都度使うだけの処理は気にしなくて大丈夫です。
 
 ### 2. 既存プレイヤーと途中参加者の両方を同じ関数で拾い、二重処理を防ぐ
 
-`GetPlayers()`の全員への処理と、PlayerAddedEventの購読は、間にsuspendsを挟まない同じ同期ブロックで行います。同期ブロック内なら、購読と走査のどちらが先でも隙間はできません。間にSleepやデバイス探索の待ちを挟むと、その間に入った人を落としてしまいます。
+`GetPlayers()`の全員への処理と、PlayerAddedEventのサブスクライブは、間にsuspendsを挟まない同じ同期ブロックで行います。同期ブロック内なら、サブスクライブと走査のどちらが先でも隙間はできません。間にSleepやデバイス探索の待ちを挟むと、その間に入った人を落としてしまいます。
 
 受け側は「すでに登録済みなら何もしない」という冪等な作りにします。`[player]`のmapにあるか、子entityに同じプレイヤーのviewがあるか、などで確認します。
 
@@ -38,7 +38,7 @@ player_state := class:
 
 player_round_component<public> := class<final_super>(component):
     var ManagerCancelables:[]cancelable = array{}
-    # ラウンドごとに張る購読（ラウンドをまたぐ購読とは別の集合）
+    # ラウンドごとに張るサブスクライブ（ラウンドをまたぐサブスクライブとは別の集合）
     var RoundCancelables:[]cancelable = array{}
     var PlayerStates:[player]player_state = map{}
 
@@ -58,12 +58,12 @@ player_round_component<public> := class<final_super>(component):
     # SubscribeRoundStarted に登録したハンドラ。Playspace はここで毎回取り直す
     OnRoundStarted()<suspends>:void =
         if (Playspace := Entity.GetPlayspaceForEntity[]):
-            # 購読と既存プレイヤーの走査の間に suspends を挟まない
-            set RoundCancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded), Playspace.PlayerRemovedEvent().Subscribe(OnPlayerRemoved)}
+            # サブスクライブと既存プレイヤーの走査の間に suspends を挟まない
+            set RoundCancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded), Playspace.PlayerRemovedEvent().Subscribe(OnPlayerLeft)}
             for (Player : Playspace.GetPlayers()):
                 OnPlayerAdded(Player)
 
-    # ラウンド終了: 全員を退出と同じ処理に通し、購読を解除する
+    # ラウンド終了: 全員を退出と同じ処理に通し、サブスクライブを解除する
     OnRoundEnded():void =
         for (Player -> State : PlayerStates):
             OnPlayerRemoved(Player)
@@ -80,6 +80,11 @@ player_round_component<public> := class<final_super>(component):
         # Subscribe のハンドラは suspends にできないので spawn
         spawn{WatchPlayer(Player, State)}
 
+    # 退出の知らせ。まだいる人に届いた場合は、片付けない
+    OnPlayerLeft(Player:player):void =
+        if (not Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            OnPlayerRemoved(Player)
+
     # 退出処理（ラウンド終了でも同じ関数を通す）
     OnPlayerRemoved(Player:player):void =
         if (State := PlayerStates[Player]):
@@ -89,18 +94,17 @@ player_round_component<public> := class<final_super>(component):
                 if (set Remaining[Other] = OtherState) {}
             set PlayerStates = Remaining
 
-    # プレイヤーごとに 1 本の見張り。退出の合図か IsActive が落ちたら終わる
+    # プレイヤーごとに 1 本の見張り。退出の合図が来るか、GetPlayers() の一覧からいなくなったら終わる
     WatchPlayer(Player:player, State:player_state)<suspends>:void =
         race:
             State.StopEvent.Await()
             loop:
-                if (Player.IsActive[]):
-                    Sleep(0.5)
-                else:
+                Sleep(0.5)
+                if (not Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
                     break
 ```
 
-OnSimulateがround managerに登録して、ラウンド開始で購読と既存プレイヤーの走査をまとめて行うサンプルです。2回目のOnPlayerAddedは何もせずに帰るので、同じ人が2回処理されることはありません。
+OnSimulateがround managerに登録して、ラウンド開始でサブスクライブと既存プレイヤーの走査をまとめて行うサンプルです。2回目のOnPlayerAddedは何もせずに帰るので、同じ人が2回処理されることはありません。
 
 cancelableは配列に入れておき、解除は`for`でCancelしてから配列を作り直します（配列にAddはありません）。待ち受けループで書きたい場合は、`for (P : GetPlayers()) AddView(P)`の後に`loop: AddView(Playspace.PlayerAddedEvent().Await())`と書きます。
 
@@ -114,7 +118,7 @@ OnEndSimulationは、呼ばれない場合に備えた予備（fallback）です
 
 ### 4. プレイヤー単位の状態は1つのオブジェクトに集約し、退出でDispose
 
-`[player]player_controller`のように、状態、UI、購読（cancelable配列）、付属entity、DisposedEventを1つのオブジェクトに集めます。参加で生成して`spawn{Run()}`し、退出で`Dispose()`してからRemoveKeyします。`Dispose()`の中では、cancelableをまとめてCancelし、`DisposedEvent.Signal`を呼びます。
+`[player]player_controller`のように、状態、UI、サブスクライブ（cancelable配列）、付属entity、DisposedEventを1つのオブジェクトに集めます。参加で生成して`spawn{Run()}`し、退出で`Dispose()`してからRemoveKeyします。`Dispose()`の中では、cancelableをまとめてCancelし、`DisposedEvent.Signal`を呼びます。
 
 こうしておくと、他の機能は`race: Controller.DisposedEvent.Await() / loop: ...`と書くだけで、退出時にプレイヤー単位のループが自動で終わります。
 
@@ -122,9 +126,9 @@ Scene Graphなら、player_managerがプレイヤーごとにslot entityを作�
 
 ### 5. プレイヤーを見張るループの型
 
-プレイヤーごとに1本のコルーチンを持たせると、状態はmapではなくローカル変数に置けます。ループの中で`Player.IsActive[]`が失敗したらbreakします。
+プレイヤーごとに1本のコルーチンを持たせると、状態はmapではなくローカル変数に置けます。ループの中で、`GetPlayers()`の一覧にその人がいなくなったらbreakします。抜けた瞬間の`Player.IsActive[]`はまだ成功するので、ここでは使いません。
 
-参加直後に少し遅れて表示する場合は、spawn内で待った後にもう一度IsActiveを確認してください。GetPlayerInputがまだ取れないこともあるので、未購読のプレイヤーは見張りのたびに取り直します。着地や離陸などは、直前の値と比べて変わった瞬間だけを検出します。
+参加直後に少し遅れて表示する場合は、spawn内で待った後にもう一度、`GetPlayers()`の一覧にいるかを確認してください。GetPlayerInputがまだ取れないこともあるので、未サブスクライブのプレイヤーは見張りのたびに取り直します。着地や離陸などは、直前の値と比べて変わった瞬間だけを検出します。
 
 ### 6. 自前の全体イベントは「ラウンドごとに再送される」ことを前提にする
 
@@ -191,7 +195,7 @@ digestの説明では、`fort_round_manager.RoundNumber`は、最初のラウン
 
 クライアントのロード完了をVerseから待とうとしたり、上限の無い待ちで開始を止めたりするのは避けましょう。OnBeginSimulationで取ったPlayspaceを、ラウンドをまたいで使い続けるのも同じです。
 
-`GetPlayers()`の走査だけで購読しないと、途中参加者が無視されます。逆に、購読だけして既存プレイヤーを走査しないのも抜けになります。後始末をOnEndSimulationにだけ書いたり、参加直後に一度だけ`GetPlayerInput[]`やCharacterを取って失敗したら諦めたり、という書き方にも気を付けてください。
+`GetPlayers()`の走査だけでサブスクライブしないと、途中参加者が無視されます。逆に、サブスクライブだけして既存プレイヤーを走査しないのも抜けになります。後始末をOnEndSimulationにだけ書いたり、参加直後に一度だけ`GetPlayerInput[]`やCharacterを取って失敗したら諦めたり、という書き方にも気を付けてください。
 
 ## 関連
 - [PlayerLeaveCleanup](PlayerLeaveCleanup.md)

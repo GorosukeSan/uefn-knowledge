@@ -1,7 +1,71 @@
 # vote_option_interface
 
-> 要約: 投票における個々の選択肢を表すインターフェース。`CastVoteEvent`（投票時）と `WinVoteEvent`（勝利時）を持つ。
+> 要約: 投票グループから選択肢をまとめて取り出したときの、1つ分の型です。票を入れる、数える、選択肢の文を読む、ができます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+[vote_group_device](../vote_group_device/README.md)の`GetVotingOptions`が、この型の配列を返します。選択肢を1つずつ`@editable`でつながなくても、グループを1つ渡すだけで全部の選択肢を扱えるので、投票の画面や集計の表示に向いています。
+
+選択肢ごとに違うボタンや処理を割り当てるなら、[vote_option_device](../vote_option_device/README.md)を`@editable`で直接つなぐ方が簡単です。持っている関数とイベントは同じです。
+
+## 使い方
+投票が始まるたびに選択肢を集め、「選択肢の文: 票数」を看板に並べる例です。選択肢を増やしても、足すのは看板だけで済みます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+vote_board_device := class(creative_device):
+
+    @editable
+    VoteGroup:vote_group_device = vote_group_device{}
+
+    # 選択肢の数だけ並べる
+    @editable
+    Boards:[]billboard_device = array{}
+
+    LineText<localizes>(Name:message, Count:int):message = "{Name}: {Count}"
+
+    var Options:[]vote_option_interface = array{}
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            VoteGroup.BeginVoteEvent.Await()
+            StopListening()
+            set Options = VoteGroup.GetVotingOptions()
+            for (Option : Options):
+                set Subscriptions += array{Option.CastVoteEvent.Subscribe(OnVoted)}
+            ShowCounts()
+
+    OnEnd<override>():void =
+        StopListening()
+
+    StopListening():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnVoted(Voter:agent):void =
+        ShowCounts()
+
+    ShowCounts():void =
+        for (Index -> Option : Options, Board := Boards[Index]):
+            Board.SetText(LineText(Option.GetOptionDescription(), Option.GetVoteCount()))
+            Board.UpdateDisplay()
+```
+
+このデバイスがするのは表示だけです。投票を始める`BeginVote`と、票を入れる`CastVote`は別の所で呼びます。`BeginVote`は、このデバイスの`OnBegin`が動いた後に呼んでください。先に始まると`BeginVoteEvent`を受け取れず、その回は表示されません。
+
+選択肢の文は、`vote_option_device`の詳細パネルの「投票オプションのテキスト」に入れた物が出ます。置いたままだと空でした（v44.00）。看板と選択肢の組み合わせは配列の順番で決まるので、看板の前で投票させる作りには使わず、集計の表示だけにします。
+
+## 動きと注意点
+- `CastVote`は、投票が始まっていないときと、その人の票が残っていないときに失敗します。v44.00では、`BeginVote`の前は失敗して票数は0のまま、始めた後は成功して1になりました。
+- 1人が2票以上入れられる設定にしても、同じ選択肢に入れられるのは1人1票までです。
+- 投票済みかを先に調べる必要はありません。`CastVote`の成否で分かります。`HasAgentVoted`は、その人が「この選択肢に」入れたかどうかなので、選んだ項目に印を付けるときに使います。
+- `if (not Option.CastVote[Agent])`と書くと、入れた票がロールバックされます。正しい書き方は[vote_option_device](../vote_option_device/README.md)にあります。
+- `GetVoteCount`・`GetVoteGroup`・`GetOptionDescription`は、`if`や`for`の条件の中では呼べません。先に変数へ受けてから比べます。
 
 ## 宣言
 ```verse
@@ -36,16 +100,21 @@ vote_option_interface<public> := interface:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CastVoteEvent` | `CastVoteEvent<public>:listenable(agent)` | ‘agent’ が投票したときに発生する。 |
-| `WinVoteEvent` | `WinVoteEvent<public>:listenable(?agent)` | この選択肢が投票に勝ったときに発生する。 |
+| `CastVoteEvent` | `listenable(agent)` | この選択肢に票が入ったときに届く。投票した人を渡す。 |
+| `WinVoteEvent` | `listenable(?agent)` | この選択肢が勝ったときに届く。渡される`agent`は空の場合もある。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [CastVote](CastVote.md) | `Agent` の票をこの選択肢に投じようと試みる。投票グループが投票を開始していて、`Agent` に残り票があれば成功し、なければ失敗する（`<decides>`）。 |
-| [GetVoteCount](GetVoteCount.md) | この選択肢に投じられた票の合計を返す。 |
-| [GetVoteGroup](GetVoteGroup.md) | この選択肢に対応するグループデバイスがあれば `?vote_group_device` として返す。グループに属していない場合や、同じ ID のグループデバイスがない場合は失敗する。 |
-| [HasAgentVoted](HasAgentVoted.md) | `Agent` がこの選択肢に投票済みなら成功し、していなければ失敗する。失敗することがある（`<decides>`）。 |
-| [GetOptionDescription](GetOptionDescription.md) | ユーザーが選択肢を選ぶときに表示するテキスト（`message`）を返す。 |
+| `CastVote` | その人の票を入れる。始まっていないか、票が残っていなければ失敗する。 |
+| `HasAgentVoted` | その人がこの選択肢に投票していれば成功する。 |
+| `GetVoteCount` | この選択肢の票の数を返す。 |
+| `GetVoteGroup` | 属しているグループを`?vote_group_device`で返す。同じ名前のグループが無ければ空。 |
+| `GetOptionDescription` | 選択肢として見せる文を返す。 |
+
+## 関連
+- [vote_group_device](../vote_group_device/README.md)
+- [vote_option_device](../vote_option_device/README.md)
+- [投票でステージやルールを決める](../../../uefn/06_Samples/VoteSelect.md)

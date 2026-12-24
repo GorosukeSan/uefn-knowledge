@@ -1,7 +1,26 @@
 # raptor_mesh_component
 
-> 要約: `mesh_component` を継承する `raptor_mesh_component`。実験的（`@experimental`）なクラス。
+> 要約: `raptor_template`で出したラプターの見た目のメッシュです。体と目のマテリアルを別々に変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
+
+## 使い方
+次の例は、怒った状態を目の色だけで見せます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Verse.org/Assets }
+using { /Verse.org/SceneGraph }
+
+SetEyes(Animal:entity, EyeMaterial:material):void =
+    for (Mesh : Animal.FindDescendantComponents(raptor_mesh_component)):
+        set Mesh.ML_JungleRaptor_Dinosaur_eye = EyeMaterial
+```
+
+メッシュは子の`entity`に付いているので、`FindDescendantComponents`で探します。出し方は[野生動物をVerseから出す](../../../uefn/04_Gameplay_Platform/WildlifeEntities.md)にまとめています。
+
+## 動きと注意点
+`@experimental`なので、公開する島では使えません。
 
 ## 宣言
 ```verse
@@ -15,14 +34,14 @@ raptor_mesh_component<public> := class<final><epic_internal>(mesh_component):
     var ML_JungleRaptor_Dinosaur_eye<public>:material = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ML_JungleRaptor_Dinosaur` `@editable` | `var ML_JungleRaptor_Dinosaur<public>:material = external {}` |  |
-| `ML_JungleRaptor_Dinosaur_eye` `@editable` | `var ML_JungleRaptor_Dinosaur_eye<public>:material = external {}` |  |
+| `ML_JungleRaptor_Dinosaur` | `material` | 体のマテリアル |
+| `ML_JungleRaptor_Dinosaur_eye` | `material` | 目のマテリアル |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは使えない。実験的機能。
+## 関連
+- [mesh_component](../../Verse/mesh_component/README.md)
+- [boar_mesh_component](../boar_mesh_component/README.md)
+- [chicken_mesh_component](../chicken_mesh_component/README.md)
+- [wolf_mesh_component](../wolf_mesh_component/README.md)

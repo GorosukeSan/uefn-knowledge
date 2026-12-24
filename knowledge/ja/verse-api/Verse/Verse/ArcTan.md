@@ -1,7 +1,27 @@
 # Verse.ArcTan
 
-> 要約: 逆正接（ラジアン）。1 引数版は -π/2〜π/2、2 引数版 `ArcTan(Y, X)` は点 (X, Y) の角度を -π より大きく π 以下で返す（**Y が先**）。`ArcTan(0.0, 0.0) = 0.0`。
+> 要約: 逆正接です。2つの引数を渡す`ArcTan(Y, X)`を使うと、点がどの方向にあるかを角度で出せます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+ミニマップの矢印や、相手が自分から見てどちらにいるかを出すときに使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SpatialMath }
+
+# From から見た To の方向。前が 0 度、左が正
+GetHeadingDegrees(From:vector3, To:vector3)<reads>:float =
+    Offset := To - From
+    ArcTan(Offset.Left, Offset.Forward) * 180.0 / PiFloat
+```
+
+答えはラジアンで、`-π`より大きく`π`以下です。`Y`を先に書くのを忘れないでください。逆にすると、違う方向になります。
+
+## 動きと注意点
+- 同じ場所どうしで`ArcTan(0.0, 0.0)`になっても、`0.0`が返ります。
+- 引数が1つの`ArcTan(X)`は、傾きから角度を出します。範囲は`-π/2`から`π/2`で、後ろ側の方向は区別できません。
+- 上の角度は、ワールドの前を0度にした値です。キャラクターの向きを基準にしたいときは、その向きの角度を引きます。引いた答えが-180〜180度の外に出たら、360度を足すか引くかして戻します。
 
 ## 宣言
 ```verse
@@ -17,23 +37,6 @@ ArcTan<native><public>(X:float)<reads><predicts>:float
 ArcTan<native><public>(Y:float, X:float)<reads><predicts>:float
 ```
 
-- オーバーロード: 2 個
-
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.00: `ArcTan(1), ArcTan(1, -1)` → `0.785398 two=2.356194`
-
-## 仕様
-- `FMath::Atan2` は `X == 0 && Y == 0` なら 0 を返し、それ以外は C の `atan2`。
-- `Extensionalize` で -0.0 を +0.0 にそろえるので、`ArcTan(-0.0, -1.0)` は C の `atan2` の -π ではなく **π** になる。範囲は宣言のコメントどおり `-π < 結果 <= π`。
-
-## 注意点
-- 引数の順は `ArcTan(Y, X)`（C の `atan2` と同じ）。`ArcTan(X, Y)` と書くと角度が 90° ずれる。
-- /Verse.org の座標は左手系（Forward / Left / Up）。平面上の向きを出すときは、どの 2 軸を X・Y として渡すかで回る向きが変わる。
-
-## 例
-```verse
-Angle(Y:float, X:float)<reads>:float = ArcTan(Y, X) * 180.0 / PiFloat   # 度
-```
+## 関連
+- [vector3](../vector3/README.md)
+- [rotation](../rotation/README.md)

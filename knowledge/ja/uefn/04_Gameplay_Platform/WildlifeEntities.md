@@ -67,7 +67,7 @@ v43.00のセッションで、ラウンドが始まり直した直後に出し�
 
 スプリント関係は`fort_sprint_component`に移りました。`SprintSpeed`、`SetSprintAcceleration`、`SetSprintEnergyCost`などはこちらにあります。`fort_locomotion_component`からは`SprintSpeed` / `SetSprintSpeed`が削除されたので、v43.xの`Locomotion.SetSprintSpeed(...)`はv44.00のdigestには無い呼び出しです。
 
-`RunSpeed`の意味も変わっています。v43.12までは「スプリントしていないときの速度」でした。v44.00のdigestの説明では「走っているときの速度」で、既定では前進がラン扱いなので、前進の速度になります。
+`RunSpeed`の意味も変わっています。v43.12までは「スプリントしていないときの速度」でした。v44.00のdigestの説明では「走っているときの速度」で、デフォルトでは前進がラン扱いなので、前進の速度になります。
 
 野生動物の速度を変える前に、`FindDescendantComponents(fort_sprint_component)`などで`fort_sprint_component`の有無を確かめましょう。
 

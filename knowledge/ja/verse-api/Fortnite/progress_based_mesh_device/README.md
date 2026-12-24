@@ -1,7 +1,74 @@
 # progress_based_mesh_device
 
-> 要約: 進行の変化をメッシュの遷移に結びつけるデバイス。進行に応じてメッシュが遷移する。
+> 要約: 進み具合に合わせてメッシュが切り替わるデバイスです。たまっていくタンクや、少しずつ建つ建物を作れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+進み具合を、数字ではなく見た目で伝えたいときに使います。どの進み具合でどのメッシュを出すかは、詳細パネルの「Visuals」のカテゴリーで決めます。
+
+## 使い方
+進み方は2通りあります。素材を1個入れるたびに増やすように、決まった量を足すなら`CurrentProgress`を直接書き換えます。時間に合わせて増減させるなら、速さを決めて`ProgressState`を切り替えます。
+
+次の例は後者で、エリアに人がいる間だけタンクがたまり、いなくなると減っていきます。満タンになったら扉が開きます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+fill_tank_device := class(creative_device):
+
+    @editable
+    ChargeArea:volume_device = volume_device{}
+
+    @editable
+    Tank:progress_based_mesh_device = progress_based_mesh_device{}
+
+    @editable
+    Door:barrier_device = barrier_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        # 誰もいない、空の状態から始める
+        set Tank.ProgressState = progress_device_state.Pause
+        set Tank.CurrentProgress = 0.0
+        set Tank.ProgressTarget = 100.0
+        set Tank.ProgressRate = 10.0
+        set Tank.RegressRate = 5.0
+        set Subscriptions = array:
+            ChargeArea.AgentEntersEvent.Subscribe(OnEntered)
+            ChargeArea.AgentExitsEvent.Subscribe(OnExited)
+        Tank.FillEvent.Await()
+        # 満タンのまま止める
+        CancelSubscriptions()
+        set Tank.ProgressState = progress_device_state.Pause
+        Door.Disable()
+
+    OnEnd<override>():void =
+        CancelSubscriptions()
+
+    CancelSubscriptions():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnEntered(Agent:agent):void =
+        set Tank.ProgressState = progress_device_state.Progress
+
+    OnExited(Agent:agent):void =
+        if (ChargeArea.GetAgentsInVolume().Length = 0):
+            set Tank.ProgressState = progress_device_state.Regress
+```
+
+速さは1秒あたりの量です。目標が100で`ProgressRate`が10なら、10秒で満タンになります。`FillEvent`は目標に届いたとき、`EmptyEvent`は0になったときに届くので、毎回`CurrentProgress`を見張る必要はありません。
+
+出た人の処理で`GetAgentsInVolume`を調べているのは、1人が出ても、まだ残っている人がいるかもしれないためです。退出やテレポートでは「出た」イベントが来ないことがあり、そのときはだれもいなくてもたまり続けます。確実に止めたいなら、イベントの代わりに`GetAgentsInVolume`を0.5秒ごとなどに調べて切り替えます。
+
+## 動きと注意点
+- `CurrentProgress`は、0から`ProgressTarget`までに収められます。目標を今の値より下げると、今の値も目標まで下がります。
+- `ProgressChangeEvent`は値が変わるたびに届きます。段階が変わったときだけ演出を出すなら、メッシュが切り替わったときの`ProgressThresholdCrossEvent`を使います。
+- 切り替えるのではなく、一つのメッシュで液体が増えるように見せる方法もあります。マテリアルに`FillAmount`というパラメータを作ると、進み具合が0〜1で入ります（[従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)）。
 
 ## 宣言
 ```verse
@@ -47,14 +114,14 @@ progress_based_mesh_device<public> := class<concrete><final>(creative_device_bas
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ProgressTarget` | `var ProgressTarget<public>:float = external {}` | 進行度の目標値で、ユーザーオプション 'ProgressTarget' に対応する。設定した値は 0 から 100 の範囲に収められる。'ProgressTarget' を 'CurrentProgress' より小さい値にすると、'CurrentProgress' は 'ProgressTarget' に切り詰められ、しきい値関連のイベントが発生する。 |
-| `CurrentProgress` | `var CurrentProgress<public>:float = external {}` | この device が ProgressTarget に向けて現在までに進んだ進行度。値は 0 から Progress Target の範囲に収められる。変更すると、定義した ThresholdMeshes に応じてメッシュが切り替わる。 |
-| `ProgressState` | `var ProgressState<public>:progress_device_state = external {}` | この device の現在の状態。 |
-| `ProgressRate` | `var ProgressRate<public>:float = external {}` | 進行の速さで、ユーザーオプション 'ProgressRate' に対応する。device が Progress 状態のとき、'CurrentProgress' は 'ProgressTarget' に達するまで 1 秒ごとにこの値だけ増える。'CurrentProgress' は直接変更することもできるので、この値の利用は必須ではない。 |
-| `RegressRate` | `var RegressRate<public>:float = external {}` | 後退の速さで、ユーザーオプション 'RegressRate' に対応する。device が Regress 状態のとき、'CurrentProgress' は 0 になるまで 1 秒ごとにこの値だけ減る。'CurrentProgress' は直接変更することもできるので、この値の利用は必須ではない。 |
-| `FillEvent` | `FillEvent<public>:listenable(tuple()) = external {}` | 'CurrentProgress' が 'ProgressTarget' に達するたびに発生するイベント。 |
-| `EmptyEvent` | `EmptyEvent<public>:listenable(tuple()) = external {}` | 'CurrentProgress' が 0 になるたびに発生するイベント。 |
-| `ProgressChangeEvent` | `ProgressChangeEvent<public>:listenable(float) = external {}` | 直接の変更でも Progress や Regress 状態によるものでも、'CurrentProgress' の値が変わるたびに発生するイベント。 |
-| `ProgressThresholdCrossEvent` | `ProgressThresholdCrossEvent<public>:listenable(float) = external {}` | 'CurrentProgress' の値が新しいしきい値を満たし、この device がメッシュを切り替えるたびに発生するイベント。ThresholdMeshe フィールドは、Unreal Editor Fortnite で progress_based_mesh_device のインスタンスの 'Visuals' カテゴリにある。 |
+| `ProgressTarget` | `float` | 目標の値（0〜100）。 |
+| `CurrentProgress` | `float` | 今の進み具合。変えると、段階に合わせてメッシュが切り替わる。 |
+| `ProgressState` | `progress_device_state` | 進む・戻る・止まるのどの状態か。 |
+| `ProgressRate` | `float` | `Progress`のとき、1秒に増える量。 |
+| `RegressRate` | `float` | `Regress`のとき、1秒に減る量。 |
+| `FillEvent` | `listenable(tuple())` | 目標に届くたびに届く。 |
+| `EmptyEvent` | `listenable(tuple())` | 0になるたびに届く。 |
+| `ProgressChangeEvent` | `listenable(float)` | 進み具合が変わるたびに届く。 |
+| `ProgressThresholdCrossEvent` | `listenable(float)` | 段階が変わって、メッシュが切り替わるたびに届く。 |

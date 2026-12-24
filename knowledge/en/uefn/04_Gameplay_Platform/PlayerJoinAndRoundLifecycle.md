@@ -55,7 +55,7 @@ player_round_component<public> := class<final_super>(component):
     OnRoundStarted()<suspends>:void =
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             # No suspends between subscribing and scanning the existing players
-            set RoundCancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded), Playspace.PlayerRemovedEvent().Subscribe(OnPlayerRemoved)}
+            set RoundCancelables = array{Playspace.PlayerAddedEvent().Subscribe(OnPlayerAdded), Playspace.PlayerRemovedEvent().Subscribe(OnPlayerLeft)}
             for (Player : Playspace.GetPlayers()):
                 OnPlayerAdded(Player)
 
@@ -76,6 +76,11 @@ player_round_component<public> := class<final_super>(component):
         # A Subscribe handler cannot be suspends, so spawn
         spawn{WatchPlayer(Player, State)}
 
+    # Leave notification. Do not clean up if this person is still here
+    OnPlayerLeft(Player:player):void =
+        if (not Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            OnPlayerRemoved(Player)
+
     # Leave handling (round end goes through the same function)
     OnPlayerRemoved(Player:player):void =
         if (State := PlayerStates[Player]):
@@ -85,14 +90,13 @@ player_round_component<public> := class<final_super>(component):
                 if (set Remaining[Other] = OtherState) {}
             set PlayerStates = Remaining
 
-    # One watcher per player. It ends on the leave signal or when IsActive turns false
+    # One watcher per player. It ends on the leave signal or when the player is no longer in GetPlayers()
     WatchPlayer(Player:player, State:player_state)<suspends>:void =
         race:
             State.StopEvent.Await()
             loop:
-                if (Player.IsActive[]):
-                    Sleep(0.5)
-                else:
+                Sleep(0.5)
+                if (not Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
                     break
 ```
 - When writing it as a waiting loop: after `for (P : GetPlayers()) AddView(P)`, do `loop: AddView(Playspace.PlayerAddedEvent().Await())`.
@@ -109,8 +113,8 @@ player_round_component<public> := class<final_super>(component):
 
 ### 5. Patterns for loops that watch a player
 - If you use one coroutine per player, state can live in local variables rather than a map.
-- Break when `Player.IsActive[]` fails inside the loop.
-- For delayed display right after joining, wait inside the spawn and re-check `IsActive[]` before acting.
+- Break when the player is no longer in `GetPlayers()` inside the loop. `Player.IsActive[]` can still succeed after someone leaves, so do not use it here.
+- For delayed display right after joining, wait inside the spawn and re-check that the player is in `GetPlayers()` before acting.
 - `GetPlayerInput` may be unavailable right after joining, so retry on every watch tick for players not yet subscribed.
 - Detect landing, takeoff and similar only at the moment the value changes from the previous one.
 

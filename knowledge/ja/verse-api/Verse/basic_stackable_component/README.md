@@ -1,7 +1,43 @@
 # basic_stackable_component
 
-> 要約: `stackable_component` を継承するスタック可能コンポーネントの基本実装。
+> 要約: アイテムをスタックして「ポーション 3個」のように持てるようにする、標準のcomponentです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+ポーション、弾、素材など、同じ物をいくつも持つアイテムに付けます。数を読む・減らす操作は、継承元の[stackable_component](../stackable_component/README.md)で説明しています。
+
+## 使い方
+最初の数と上限を決めて、アイテムに足します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Armory }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+potion := class<concrete>(held_item_template){}
+
+MakePotions(Count:int):entity =
+    Potion := potion{}
+    Potion.AddComponents(array:
+        basic_stackable_component:
+            Entity := Potion
+            StackSize := Count
+            MaxStackSize := option{10}
+    )
+    Potion
+```
+
+後から分けるアイテムなら、エディタでこのcomponentを付けたプレハブを作り、`split_prefab_type`にそのプレハブ自身を選びます。
+
+## 動きと注意点
+`split_prefab_type`を決めないと、`Split[2]`は失敗して数も減りません。デフォルトの`entity`にはstackableが付いていないためで、必ずstackableの付いたプレハブを指定します（v44.00）。
+
+`Split`に今の全部の数を渡すと、新しい物は作られず、自分のentityがそのまま返ります。0、負の数、持っている以上の数では失敗します（v44.00）。
+
+上限のデフォルトは1です。`MaxStackSize`を決めないと、スタックできません。
+
+`CanMergeInto`は、プレハブの型が違うと失敗します。相手が満杯でも成功するので、空きがあるかは別に調べてください（v44.00）。
 
 ## 宣言
 ```verse
@@ -20,30 +56,12 @@ basic_stackable_component<native><public> := class(stackable_component):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `split_prefab_type` `@editable` | `split_prefab_type<native><public>:castable_concrete_subtype(entity) = external {}` | この entity が他と合体するときや、分割して新しいインスタンスを作るときに使う prefab。 |
+| `split_prefab_type` | `castable_concrete_subtype(entity)` | 分けたときに作るプレハブの型。`stackable_component`が付いた物を選びます。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Split](Split.md) |  |
-| [CanMergeInto](CanMergeInto.md) | （basic_stackable_component）この entity を相手へ合流できるなら成功。自分自身へは常に失敗。 |
-
-## 仕様
-- 既定の `entity` のままだと、`split_prefab_type{}` で作られる entity に `stackable_component` が付かず、`Split` の中の `GetComponent[stackable_component]` が失敗して全体が巻き戻る。プレハブ未設定では `Split[2]` が失敗し、`StackSize` は 5 のまま（UEFN 実機の記録）。
-- 既定同士（どちらも `entity`）は合流できるが、`split_prefab_type` が違う相手へは失敗する。逆向きも失敗（UEFN 実機の記録: `sameDefault=ok toOtherPrefab=fail otherToA=fail`）。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-using { /Verse.org/Simulation }
-
-potion := class<concrete>(entity){}
-
-# 同じ種類（potion）どうしだけ重なる、最大 10 個のスタック
-MakeStack(E:entity):basic_stackable_component =
-    basic_stackable_component{Entity := E, StackSize := 3, MaxStackSize := option{10}, split_prefab_type := potion}
-```
+| `Split` | 指定した数を分けて、新しいentityを返します。 |
+| `CanMergeInto` | 相手とまとめられる種類なら成功します。自分自身では失敗します。 |

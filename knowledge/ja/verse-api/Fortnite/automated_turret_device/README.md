@@ -1,7 +1,69 @@
 # automated_turret_device
 
-> 要約: 近くの標的を探して撃つタレット。
+> 要約: 近づいた相手を見つけて撃つ、据え置きの自動タレットです。体力を持っていて、壊すことも、直すこともできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+通路の見張りや拠点の守りに使います。歩き回って追いかけてくる敵が欲しいなら[guard_spawner_device](../guard_spawner_device/README.md)の方が合います。
+
+## 使い方
+端末を操作した人のチームにタレットが寝返り、減っていた体力も満タンになります。壊した人には報酬を渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+turret_hack_device := class(creative_device):
+
+    # Possible Targets は Everyone 以外にしておく
+    @editable
+    Turret:automated_turret_device = automated_turret_device{}
+
+    @editable
+    Terminal:button_device = button_device{}
+
+    @editable
+    RewardGranter:item_granter_device = item_granter_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        Turret.SetActivationRange(30.0)
+        Turret.SetTargetRange(25.0)
+        set Subscriptions = array:
+            Terminal.InteractedWithEvent.Subscribe(OnHacked)
+            Turret.DestroyedEvent.Subscribe(OnDestroyed)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnHacked(Agent:agent):void =
+        Turret.SetTeam(Agent)
+        Turret.SetHealth(Turret.GetMaxHealth())
+
+    # 人以外に壊されたときは空
+    OnDestroyed(MaybeAgent:?agent):void =
+        if (Attacker := MaybeAgent?):
+            RewardGranter.GrantItem(Attacker)
+```
+
+`SetTeam(Agent)`は、渡した人と同じチームのタレットにします。だれを撃つかをチームで決めるので、詳細パネルの「可能なターゲット」（*Possible Targets*）がデフォルトの「全員」のままだと効きません。
+
+作動は2段階です。`SetActivationRange`の範囲に人が入ると動き出して`ActivatedEvent`が届き、`SetTargetRange`の範囲で標的を探します。どちらもメートルで、2〜100に収められます。`SetTargetRange`は、2より小さくすると狙うのをやめます。
+
+### 標的を指定する
+`SetTarget(Agent)`で、特定の人を狙わせられます。ただし効くのは、その人が作動範囲にいて、タレットから直接見えていて、「可能なターゲット」に合うチームで、ダウンしていないときだけです。v44.00で遠くにいる人を渡したときは、エラーも出ず、`GetTarget`も空のままでした。狙えたかどうかは、`TargetFoundEvent`か`GetTarget`で確かめます。
+
+標的を外すのは`ClearTarget`です。相手がまだ範囲にいると、すぐに狙い直すことが多いので、撃つのをやめさせたいなら`Disable`や`SetTargetRange(0.0)`と組み合わせます。
+
+## 動きと注意点
+- 体力の元の値は2000でした（v44.00）。`SetHealth`で最大より大きい数を入れても、最大で止まります。
+- **`SetMaxHealth`は、今の体力も同じ割合で変えます。** 半分に減ったタレットの最大を2倍にすると、今の体力も1000から2000になりました（v44.00）。最大だけを増やしたいときは、先に`GetHealth`で読んでおいて、後で`SetHealth`で戻します。
+- `HealedEvent`は、満タンのときに`Heal`を呼んでも、量が0で届きました（v44.00）。直した回数を数えるなら、`healing_result`の`Amount`が0より大きいときだけにします。`Amount`に入るのは渡した量ではなく、実際に回復した量です。
+- `ActivatedEvent`・`DamagedEvent`・`DestroyedEvent`は`?agent`を渡します。人以外がきっかけのときは空です。
 
 ## 宣言
 ```verse
@@ -85,35 +147,31 @@ automated_turret_device<public> := class<concrete><final>(creative_device_base, 
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(?agent) = external {}` | 作動範囲に誰もいない状態で誰かが入ったときに発火する。作動させた `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(?agent) = external {}` | タレットがダメージを受けたときに発火する。引き起こした `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
-| `DestroyedEvent` | `DestroyedEvent<public>:listenable(?agent) = external {}` | タレットが破壊されたときに発火する。引き起こした `agent` を渡す。作動させたのが agent でない場合は `false` が返る。 |
-| `TargetFoundEvent` | `TargetFoundEvent<public>:listenable(agent) = external {}` | タレットがターゲットを見つけたときに発火する。見つけた `agent` を渡す。 |
-| `TargetLostEvent` | `TargetLostEvent<public>:listenable(agent) = external {}` | タレットがターゲットを見失ったときに発火する。見失った `agent` を渡す。 |
+| `ActivatedEvent` | `listenable(?agent)` | ほかに誰もいない作動範囲に、人が入ったときに届く。 |
+| `DamagedEvent` | `listenable(?agent)` | ダメージを受けたときに届く。与えた人を渡し、人でなければ`false`。 |
+| `DestroyedEvent` | `listenable(?agent)` | 壊されたときに届く。壊した人を渡し、人でなければ`false`。 |
+| `TargetFoundEvent` | `listenable(agent)` | 標的を見つけたときに届く。見つけた相手を渡す。 |
+| `TargetLostEvent` | `listenable(agent)` | 標的を見失ったときに届く。見失った相手を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetHealth](GetHealth.md) |  |
-| [SetHealth](SetHealth.md) |  |
-| [GetMaxHealth](GetMaxHealth.md) |  |
-| [SetMaxHealth](SetMaxHealth.md) |  |
-| [Heal](Heal.md) |  |
-| [HealedEvent](HealedEvent.md) |  |
-| [Enable](Enable.md) | タレットを動かす（回転・探索・追尾）。 |
-| [Disable](Disable.md) | タレットを止める（閉じて、近づいても動かない）。 |
-| `UseDefaultTeam` | タレットのチームを設定どおりに戻す。 |
-| `UseTeamWildlifeAndCreatures` | タレットを野生動物・クリーチャーのチームにする。 |
-| `SetTeam` | タレットを agent と同じチームにする。 |
-| [GetTarget](GetTarget.md) | 今の標的の agent を返す（いなければ false）。 |
-| [SetTarget](SetTarget.md) | agent を標的にする。 |
-| [ClearTarget](ClearTarget.md) | 標的を外して探し直す。 |
-| `SetDamage` | 1 発のダメージを設定する。 |
-| `SetActivationRange` | 動き出す距離（m、2〜100 に丸める）を設定する。 |
-| `SetTargetRange` | 標的を狙う距離（m）を設定する。 |
-
-## 実機での挙動
-- v44.00: `置いたままの体力と標的` → `health=2000.000000/2000.000000 target=none`
-<!-- CHK:BEGIN -->
+| `GetHealth` | 今の体力を返す。 |
+| `SetHealth` | 体力を設定する。最大体力で止まる。 |
+| `GetMaxHealth` | 最大体力を返す。 |
+| `SetMaxHealth` | 最大体力を設定する。今の体力も同じ割合で変わる。 |
+| `Heal` | 体力を回復する。量か[healing_args](../healing_args/README.md)を渡す。 |
+| `HealedEvent` | 回復を知らせるイベントを返す（`HealedEvent()`と括弧を付ける）。[healing_result](../healing_result/README.md)が届く。 |
+| `Enable` | 動かす。回転・探索・追尾をする。 |
+| `Disable` | 止める。閉じて、近づいても反応しない。 |
+| `UseDefaultTeam` | デフォルトのチームに戻す（*Possible Targets*が`Everyone`のときは効かない）。 |
+| `UseTeamWildlifeAndCreatures` | 野生動物とクリーチャーのチームにする（*Possible Targets*が`Everyone`のときは効かない）。 |
+| `SetTeam` | 渡した人と同じチームにする（*Possible Targets*が`Everyone`のときは効かない）。 |
+| `GetTarget` | 今の標的を返す。いなければ`false`。 |
+| `SetTarget` | 渡した人を標的にする。範囲・見通し・チームの条件を満たすときだけ変わる。 |
+| `ClearTarget` | 標的を外して、探し直す。 |
+| `SetDamage` | 1発のダメージを設定する。 |
+| `SetActivationRange` | 動き出す距離をメートルで設定する（2〜100）。 |
+| `SetTargetRange` | 狙う距離をメートルで設定する（2〜100）。2より小さいと狙わなくなる。 |

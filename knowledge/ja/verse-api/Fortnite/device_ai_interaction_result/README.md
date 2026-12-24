@@ -1,7 +1,13 @@
 # device_ai_interaction_result
-
-> 要約: `device_event_ai_interaction` のペイロードを表す構造体。
+> 要約: ガードや動物を出すデバイスのイベントで届く、「誰が、誰に」の組です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+`guard_spawner_device`の`EliminatedEvent`や`DamagedEvent`、動物のスポナーの`TamedEvent`などで届きます。普通のデバイスのイベントが`agent`を1つだけ渡すのに対し、NPCと相手の両方が要る場面なので2つ入っています。
+
+どちらが`Source`でどちらが`Target`かは、イベントごとに違います。名前だけで決めず、[guard_spawner_device](../guard_spawner_device/README.md)などのイベントの説明で確かめてください。
+
+どちらも`?agent`です。プレイヤー以外の原因で倒れたときなど、相手がいない場合に備えて`if (Player := player[Result.Source?])`の形で受けます。
 
 ## 宣言
 ```verse
@@ -15,10 +21,7 @@ device_ai_interaction_result<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Source` | `Source<native><public>:?agent` | インタラクションを引き起こした agent（任意）。 |
-| `Target` | `Target<native><public>:?agent` | `Source` の対象となった agent（任意）。 |
-
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+| `Source` | `?agent` | 行動を起こした側。いなければ`false`。 |
+| `Target` | `?agent` | `Source`の相手。いなければ`false`。 |

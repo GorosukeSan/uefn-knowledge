@@ -1,7 +1,24 @@
 # session_environment
-
-> 要約: セッションの環境を表す enum（Edit / Private / Live）。
+> 要約: 今動いているのが、制作中のセッション・プレイテスト・公開版のどれかを表す値です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
+
+## 使いどころ
+`GetSession().Environment()`で取れます。デバッグ用のボタンや文字を、公開版に出してしまう事故を防ぐのに使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# 公開版でなければ成功する
+IsDebugAllowed()<transacts><decides>:void =
+    GetSession().Environment() <> session_environment.Live
+
+ShowDebugText():void =
+    if (IsDebugAllowed[]):
+        Print("デバッグ表示")
+```
+
+「`Edit`のときだけ出す」ではなく「`Live`でなければ出す」と書くと、プレイテストでも確かめられます。V-Bucksの購入は`Edit`とプレイテストでも試せますが、公式ドキュメントによると、V-Bucksは減らず、買った権利はセッションの終わりに消えます（[Marketplace](../../UnrealEngine/Marketplace/README.md)）。
 
 ## 宣言
 ```verse
@@ -15,9 +32,12 @@ session_environment<native><public> := enum:
     Live
 ```
 
-## 実機での挙動
-- v44.00: `Environment() を session_environment.Edit / Live と = で比べる` → `isEdit=true isLive=false`
+## 値
+| 値 | 説明 |
+| --- | --- |
+| `Edit` | UEFNから始めたセッション。 |
+| `Private` | プレイテスト。 |
+| `Live` | 公開版。 |
 
-## 仕様
-- `Edit`: UEFN 内で始めたセッション。`Private`: プレイテスト。`Live`: 公開版（digest の説明）。
-- UEFN のセッションで `Edit` と `=` が true、`Live` と `=` が false。
+## 関連
+- [デバッグ機能を公開版に出さない](../../../uefn/04_Gameplay_Platform/DebugFeaturesAndPublishSafety.md)

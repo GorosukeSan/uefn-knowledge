@@ -17,8 +17,16 @@ overhead_light_component<public> := class<final_super>(component):
     @editable
     HeightCentimeters:float = 250.0
 
+    var HasLamp:logic = false
+
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
+        # シーンに入り直したときに、2つ目を作らない
+        if (not HasLamp?):
+            set HasLamp = true
+            AddLamp()
+
+    AddLamp():void =
         Lamp := entity{}
         Offset := transform{Translation := vector3{Up := HeightCentimeters}}
         Lamp.AddComponents(array{

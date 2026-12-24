@@ -1,7 +1,78 @@
 # texture_block
-
-> 要約: テクスチャを表示するウィジェット。画像・ティント・希望サイズ・タイリングの初期値を持つ。
+> 要約: テクスチャ（画像）を画面に出す部品です。アイコン、地図、絵のカードに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 使いどころ
+絵を1枚出すならこれです。一色の四角で足りるなら[color_block](../color_block/README.md)、動く模様やゲージのように絵を計算で変えたいなら[material_block](../material_block/README.md)を選びます。
+
+`DefaultImage`にはデフォルト値が無く、画像なしでは作れません。画像があるときだけ出したい場合は、`?texture`で受けて、中身があるときに作ります。
+
+## 使い方
+全員の画面の左上にアイコンを出し、ミッションが始まったら絵と色を替える例です。画像は2枚とも、エディターで入れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Assets }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+mission_icon_device := class(creative_device):
+
+    @editable
+    LockedImage:?texture = false
+
+    @editable
+    OpenImage:?texture = false
+
+    @editable
+    MissionStart:trigger_device = trigger_device{}
+
+    var IsOpen:logic = false
+
+    # 部品は1人に1つ
+    var Icons:[player]texture_block = map{}
+
+    OnBegin<override>()<suspends>:void =
+        GetPlayspace().PlayerAddedEvent().Subscribe(ShowIcon)
+        for (Player : GetPlayspace().GetPlayers()):
+            ShowIcon(Player)
+        MissionStart.TriggeredEvent.Await()
+        set IsOpen = true
+        for (Icon : Icons):
+            Refresh(Icon)
+
+    ShowIcon(Player:player):void =
+        if (Image := LockedImage?, PlayerUI := GetPlayerUI[Player]):
+            Icon := texture_block:
+                DefaultImage := Image
+                DefaultTint := NamedColors.DimGray
+                DefaultDesiredSize := vector2{X := 64.0, Y := 64.0}
+            if (set Icons[Player] = Icon) {}
+            Refresh(Icon)
+            Slot := MakeCanvasSlot(Icon, vector2{X := 40.0, Y := 40.0})
+            PlayerUI.AddWidget(canvas{Slots := array{Slot}})
+
+    Refresh(Icon:texture_block):void =
+        if (IsOpen?, Image := OpenImage?):
+            Icon.SetImage(Image)
+            Icon.SetTint(NamedColors.White)
+```
+
+絵は`SetImage`で差し替えられるので、状態ごとに部品を作り直す必要はありません。`SetTint`の色は、画像に掛け算されます。4色の画像に赤を掛けると、赤い成分だけが残りました（v44.00）。色を変えて使うアイコンは、白で描いておくと指定した色がそのまま出ます。
+
+## 動きと注意点
+### 大きさは画像から決まらない
+何も指定しないと、画像の解像度に関係なく32×32で出ます。`DefaultDesiredSize`は毎回書いておきましょう。効くのは、入れる側が部品の大きさに合わせるとき（`SizeToContent := true`のcanvasなど）で、`Fill`のslotでは枠の大きさになります（[color_blockの説明](../color_block/README.md)）。
+
+`SetDesiredSize`は値を丸めません。負の数もそのまま入るので、計算した大きさは先に`Clamp`します。
+
+### 画像を並べて埋める
+枠より小さい画像は、デフォルトでは引き伸ばされます（`Stretch`）。同じ模様をくり返したいときは、`SetTiling(image_tiling.Repeat, image_tiling.Repeat)`のように、横、縦の順で渡します。
+
+### 色を読んで比べない
+デフォルトの色は白ですが、`GetTint()`で読むと(1.000018, 0.999926, 0.999927)で、ちょうど1にはなりません（v44.00）。状態の判定には使わないでください。
 
 ## 宣言
 ```verse
@@ -48,25 +119,26 @@ texture_block<native><public> := class(widget):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DefaultImage` | `DefaultImage<native><public>:texture` | 描画する画像。ウィジェットの初期化時にだけ使われ、SetImage では書き換わらない。 |
-| `DefaultTint` | `DefaultTint<native><public>:color = external {}` | 画像にかける色味（tint）。ウィジェットの初期化時にだけ使われ、SetTint では書き換わらない。 |
-| `DefaultDesiredSize` | `DefaultDesiredSize<native><public>:(/UnrealEngine.com/Temporary/UI:)vector2 = external {}` | このウィジェットが表示したい大きさ。ウィジェットの初期化時にだけ使われ、SetDesiredSize では書き換わらない。 |
-| `DefaultHorizontalTiling` | `DefaultHorizontalTiling<native><public>:image_tiling = external {}` | 横方向のタイリング設定。ウィジェットの初期化時にだけ使われ、SetTiling では書き換わらない。 |
-| `DefaultVerticalTiling` | `DefaultVerticalTiling<native><public>:image_tiling = external {}` | 縦方向のタイリング設定。ウィジェットの初期化時にだけ使われ、SetTiling では書き換わらない。 |
+| `DefaultImage` | `texture` | 出す画像。必ず書く。 |
+| `DefaultTint` | `color` | 作るときに画像へ掛ける色。デフォルトは白（元の色のまま）。 |
+| `DefaultDesiredSize` | `(/UnrealEngine.com/Temporary/UI:)vector2` | 作るときの希望の大きさ（px）。デフォルトは32×32。 |
+| `DefaultHorizontalTiling` | `image_tiling` | 作るときの横の埋め方（[image_tiling](../image_tiling/README.md)）。デフォルトは`Stretch`。 |
+| `DefaultVerticalTiling` | `image_tiling` | 作るときの縦の埋め方。デフォルトは`Stretch`。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `SetImage` | 描画する画像を `InImage` に設定する。 |
-| `GetImage` | 描画する画像（`texture`）を返す。 |
-| [SetTint](SetTint.md) | 画像に適用する色味を `InColor` に設定する。 |
-| [GetTint](GetTint.md) | 画像に適用している色味（`color`）を返す。 |
-| [SetDesiredSize](SetDesiredSize.md) | このウィジェットが表示されたいサイズを `InDesiredSize` に設定する。 |
-| [GetDesiredSize](GetDesiredSize.md) | このウィジェットが表示されたいサイズ（`vector2`）を返す。 |
-| [SetTiling](SetTiling.md) | 画像が割り当て領域より小さいときのタイリング方法を、水平・垂直それぞれ設定する。 |
-| [GetTiling](GetTiling.md) | 水平・垂直それぞれの `image_tiling` を組にして返す。 |
+| `SetImage` | 画像を差し替える。 |
+| `GetImage` | 出している画像を返す。 |
+| `SetTint` | 画像に掛ける色を変える。 |
+| `GetTint` | 掛けている色をACES 2065-1の値で返す。 |
+| `SetDesiredSize` | 希望の大きさ（px）を変える。 |
+| `GetDesiredSize` | 希望の大きさを返す。 |
+| `SetTiling` | 枠より小さい画像の埋め方を、横、縦の順で変える。 |
+| `GetTiling` | 埋め方を（横, 縦）の組で返す。 |
 
-## 実機での挙動
-- v44.00: `既定の読み返し → SetDesiredSize(400, 400)・SetTint(赤)・SetTiling(Repeat, Stretch) → 読み返し → SetDesiredSize(-10, 0) → 読み返し` → `default size=(32.000000,32.000000) tint=(1.000018,0.999926,0.999927) tiling=Stretch/Stretch | set size=(400.000000,400.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch | sizeNeg size=(-10.000000,0.000000) tint=(0.439638,0.089699,0.017510) tiling=Repeat/Stretch`
+## 関連
+- [WBPを使わないUI](../../../uefn/03_UI_Presentation/VerseOnlyUI.md)
+- [image_tiling](../image_tiling/README.md)

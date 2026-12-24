@@ -1,7 +1,53 @@
 # capsule_light_component
 
-> 要約: カプセル形状から全方向に光を放つライトコンポーネント（`light_component` を継承）。強度・減衰半径・光源半径などを持つ。
+> 要約: 細長い光源から、周り全体を照らす明かりです。蛍光灯やネオン管のような光に使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+丸い電球なら[sphere_light_component](../sphere_light_component/README.md)、天井のパネルのような平たい面なら[rect_light_component](../rect_light_component/README.md)が向いています。
+
+## 使い方
+何度かちらついてから点く蛍光灯の例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# capsule_light_componentと同じentityに付ける
+fluorescent_tube_component<public> := class<final_super>(component):
+    @editable
+    TubeLengthCentimeters:float = 120.0
+
+    @editable
+    FlickerCount:int = 4
+
+    # 明かりは最初から点いているので、消した状態で始める
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Light := Entity.GetComponent[capsule_light_component]):
+            Light.Disable()
+
+    # スイッチを入れたときにspawnする
+    TurnOn<public>()<suspends>:void =
+        if (Light := Entity.GetComponent[capsule_light_component]):
+            set Light.SourceLength = TubeLengthCentimeters
+            set Light.SourceRadius = 2.0
+            for (Index := 1..FlickerCount):
+                Light.Enable()
+                Sleep(0.05)
+                Light.Disable()
+                Sleep(0.1)
+            Light.Enable()
+```
+
+光源は`entity`の上方向（Z軸）に伸びます。天井に横向きで付けたい場合は、`entity`を90度倒します。
+
+## 動きと注意点
+- 付けた時点で点灯しています。消えた状態から始めるなら、上のように`OnBeginSimulation`で`Disable`します。
+- `SourceLength`と`SourceRadius`は、光源そのものの長さと太さです。どちらも0にすると、一点から光る明かりになります。
+- 光源の形が影を落とす物にめり込むと、影が乱れることがあります。蛍光灯のメッシュより、少し小さめにします。
+- `AttenuationRadius`は、広いほど処理が重くなります。`option{800.0}`のように包んで入れます。
 
 ## 宣言
 ```verse
@@ -25,18 +71,13 @@ capsule_light_component<native><public> := class<final>(light_component):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Intensity` | `var Intensity<public>:float = external {}` | 放つ可視光の強さを SI 単位の Candela で設定する。ColorFilter より前の値として指定する（ColorFilter は強さの計算後に各色成分に掛けられるため、実際の光の強さが変わることがある）。 |
-| `AttenuationRadius` | `var AttenuationRadius<public>:?float = external {}` | ライトの影響が見える範囲。影響範囲をここで打ち切るのは物理的には正しくないが、パフォーマンス上とても重要で、大きいライトほど負荷が高くなる。光の減衰は逆二乗の法則に基づく。AttenuationRadius の終端付近では、急な打ち切りを避けるため、光の寄与を 0 へなめらかに落とす補正が追加でかかる。 |
-| `SourceRadius` | `var SourceRadius<public>:float = external {}` | ローカル Z 軸まわりのカプセル形状の光源の半径（センチメートル）。影を落とすジオメトリと光源の形状が交差すると、影が乱れることがある。 |
-| `SourceLength` | `var SourceLength<public>:float = external {}` | ローカル Z 軸に沿ったカプセル形状の光源の長さ（センチメートル）。影を落とすジオメトリと光源の形状が交差すると、影が乱れることがある。 |
+| `Intensity` | `float` | 明るさ（カンデラ）。`ColorFilter`を掛ける前の値。 |
+| `AttenuationRadius` | `?float` | 光が届く範囲（cm）。 |
+| `SourceRadius` | `float` | 光源の半径（cm）。 |
+| `SourceLength` | `float` | 光源の長さ（cm）。 |
 
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-Tube(L:capsule_light_component):void =
-    set L.SourceLength = 120.0
-    set L.SourceRadius = 4.0
-```
+## 関連
+- [light_component](../light_component/README.md)
+- [点滅する明かり](../../../uefn/06_Samples/BlinkingLight.md)

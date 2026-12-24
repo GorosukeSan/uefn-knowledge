@@ -40,7 +40,7 @@ T:castable_concrete_subtype(base)
 |---|---|---|---|
 | `subtype(base)` | 不可 | 不可（V3545） | 派生でない型はV3509 |
 | `castable_subtype(base)` | 可 | 不可（V3545） | `<castable>`の無い型はV3509 |
-| `concrete_subtype(base)` | 不可（V3678） | 可 | `<abstract>`、既定値の無いフィールドがあるclassはV3509 |
+| `concrete_subtype(base)` | 不可（V3678） | 可 | `<abstract>`、デフォルト値の無いフィールドがあるclassはV3509 |
 | `castable_concrete_subtype(base)` | 可 | 可 | 上の両方 |
 
 キャストしたいのか、値を作りたいのか、その両方なのかで選んであげましょう。丸かっこで書くので、`subtype[a]`と書くとV3511になります。
@@ -49,7 +49,7 @@ T:castable_concrete_subtype(base)
 
 `T{}`を作れるのは、`T`がclassのフィールドのときだけです。関数の引数で受けると、型チェッカーは通りますが、UEFNのビルドではV3545になります。
 
-入れるclassには`<concrete>`が必要です。無いと、全フィールドに既定値があってもUEFNのビルドではV3509になります（型チェッカーは通します）。
+入れるclassには`<concrete>`が必要です。無いと、全フィールドにデフォルト値があってもUEFNのビルドではV3509になります（型チェッカーは通します）。
 
 また、`T{}`ではフィールドを指定できません（V3552）。
 

@@ -3,7 +3,7 @@
 > 要約: しゃがみ移動の速さを1つの値で決める、v43.12までの関数。
 > 対象: UEFN v43.12 ／ モジュール: `/Fortnite.com/Characters`
 
-v44.00のdigestから無くなりました。代わりは[SetCrouchRunSpeed](SetCrouchRunSpeed.md)・[SetCrouchJogSpeed](SetCrouchJogSpeed.md)・[SetCrouchWalkSpeed](SetCrouchWalkSpeed.md)です。
+v44.00のdigestから無くなりました。代わりは、[fort_crouch_component](README.md)の`SetCrouchRunSpeed`、`SetCrouchJogSpeed`、`SetCrouchWalkSpeed`です。
 
 ## 書き換え方
 v44.00で、1つだった速さが動き方ごとに分かれました。フィールドの`CrouchSpeed`も、`CrouchWalkSpeed`・`CrouchJogSpeed`・`CrouchRunSpeed`の3つに変わっています。
@@ -22,7 +22,7 @@ SetAllCrouchSpeeds(Character:entity, Speed:float)<transacts>:void =
 ```
 （型チェック済み・v44.10）
 
-横と後ろだけ遅くしたい場合は、速さではなく[SetSidewaysSpeedModifier](SetSidewaysSpeedModifier.md)と[SetBackwardSpeedModifier](SetBackwardSpeedModifier.md)の倍率（0から1）で調整します。
+横と後ろだけ遅くしたい場合は、速さではなく`SetSidewaysSpeedModifier`と`SetBackwardSpeedModifier`の倍率（0〜1）で調整します。
 
 ## 宣言（v43.12まで）
 ```verse

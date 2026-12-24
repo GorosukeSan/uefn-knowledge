@@ -1,7 +1,25 @@
 # quest_reward_grant_event_data
 
-> Summary: Delivered by `quest_reward.GrantEvent`.
+> Summary: What arrives when a reward is given: which reward, and who received it.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Progression`
+
+## How to use it
+You receive it from `GrantEvent` on a [quest_reward](../quest_reward/README.md). This logs how many people received it.
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Simulation }
+
+WatchReward(Reward:quest_reward):cancelable =
+    Reward.GrantEvent.Subscribe(OnGranted)
+
+OnGranted(Data:quest_reward_grant_event_data):void =
+    if (Data.Recipients.Length > 0):
+        Print("Recipients: {Data.Recipients.Length}")
+```
+
+The event may also arrive with an empty `Recipients` when nobody could receive the reward. Check it before you show a message.
 
 ## Declaration
 ```verse
@@ -15,10 +33,10 @@ quest_reward_grant_event_data<native><public> := struct<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Reward` | `Reward<native><public>:quest_reward` | The reward that was granted. |
-| `Recipients` | `Recipients<native><public>:[](/Verse.org:)Progression.quest_membership` | The memberships the reward was issued to, which may be empty. |
+| `Reward` | `quest_reward` | The reward that was given |
+| `Recipients` | `[]quest_membership` | Who received it |
 
-## Notes
-- Cannot be used directly from user code because of `<epic_internal>`.
+## Related
+- [quest_reward](../quest_reward/README.md)

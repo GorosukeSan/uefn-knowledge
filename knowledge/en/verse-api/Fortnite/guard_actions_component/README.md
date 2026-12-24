@@ -1,7 +1,59 @@
 # guard_actions_component
-
-> Summary: Fortnite Guards AI actions management
+> Summary: Makes a guard NPC attack, crouch, jump, roam and more. Moving comes from [npc_actions_component](../npc_actions_component/README.md), which it inherits.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
+
+## When to use it
+It is only for NPCs of the guard type. On a Custom NPC the calls report no error and simply do nothing. If nothing happens, check the type in the NPC definition first.
+
+## How to use it
+A guard that roams its post, and approaches and attacks when it notices an enemy.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+post_guard_behavior := class(npc_behavior):
+    # Radius of the post (cm)
+    @editable
+    PostRadius:float = 1000.0
+
+    OnBegin<override>()<suspends>:void =
+        if:
+            Npc := GetAgent[]
+            Actions := Npc.GetComponent[guard_actions_component]
+            Awareness := Npc.GetComponent[guard_awareness_component]
+        then:
+            Post := Npc.GetGlobalTransform().Translation
+            Actions.Tether(Post, PostRadius)
+            loop:
+                # Roam until it notices someone
+                if (Threat := Awareness.PrimaryThreat?):
+                    Fight(Actions, Threat.Target)
+                else:
+                    race:
+                        Awareness.PrimaryThreatChangeEvent.Await()
+                        Actions.RoamAround()
+                Sleep(0.5)
+
+    Fight(Actions:guard_actions_component, Enemy:entity)<suspends>:void =
+        Approach := Actions.MoveInRangeToAttack()
+        if (Approach.GetSuccess[]):
+            Actions.Attack(Enemy)
+```
+
+`RoamAround` and `Attack` do not return until they finish. In a `race` with "noticed an enemy", roaming is cut short at that moment.
+
+## Behavior and notes
+### Always tether before roaming
+`RoamAround` takes no range. Unless you set a center and radius (cm) with `Tether` first, the guard walks off without limit.
+
+### It attacks only what it has noticed
+`Attack` fails for a target that has not been detected. Calling `MoveInRangeToAttack` instead does not help, because it approaches the current target and fails in the same way when there is none. Come closer with `NavigateTo` and let the guard notice first.
+
+### Reading the result
+Every action returns `result(void, ai_action_error_type)`, with three reasons for failure: failed while running, cancelled, or not allowed to start. `Crouch` never ends by itself, so limit it with a `race` or call `StandUp`.
 
 ## Declaration
 ```verse
@@ -50,19 +102,20 @@ guard_actions_component<native><public> := class<final_super><epic_internal>(npc
 - `@available {MinUploadedAtFNVersion := 3900}` (usable in projects uploaded with v39.00 or later)
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [RoamAround](RoamAround.md) | Roam around the current position. Use 'Tether' to specify the radius; otherwise, the Fortnite guard will roam anywhere. |
-| [MoveInRangeToAttack](MoveInRangeToAttack.md) | Move in range to attack the current target. |
-| [Crouch](Crouch.md) | Change stance to crouch. Will never complete unless interrupted. |
-| [StandUp](StandUp.md) | Go back to standing. |
-| [Jump](Jump.md) | Trigger a jump. |
-| [Slide](Slide.md) | Trigger a slide. |
-| [PlayRandomEmote](PlayRandomEmote.md) | Play a random emote from the character emotes bank. |
-| [Revive](Revive.md) | Revive the specified target. |
-| [Attack](Attack.md) | Attack the target. The target must have been detected. |
-| [Tether](Tether.md) | Tether the NPC to a position. 'Radius' is in centimeters. |
-| [Untether](Untether.md) | Untether the NPC. |
+| `RoamAround` | Roams around the current position. `Tether` sets the range. |
+| `Tether` | Ties the guard to a position or entity within a radius (cm). |
+| `Untether` | Releases the tether. |
+| `Attack` | Attacks a target it has detected. |
+| `MoveInRangeToAttack` | Moves close enough to attack the current target. |
+| `Revive` | Revives a target. |
+| `Crouch` | Crouches. Does not end until interrupted. |
+| `StandUp` | Stands up. |
+| `Jump` | Jumps. |
+| `Slide` | Slides. |
+| `PlayRandomEmote` | Plays a random emote from its set. |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [NPC spawners and control](../../../uefn/04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [guard_awareness_component (what it noticed)](../guard_awareness_component/README.md)

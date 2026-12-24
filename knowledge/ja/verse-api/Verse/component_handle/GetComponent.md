@@ -1,37 +1,38 @@
 # component_handle.GetComponent
 
-> 要約: handle が指す component を型 `t` で返す。`mesh_part_handle` では当たったメッシュ（`mesh_component`）。体積を渡したクエリの Source 側と、メッシュでない相手（キャラクターなど）の Target 側では失敗する。
+> 要約: 参照が指している`component`を返します。取り出せないときは失敗します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/component_handle(t)`
+
+## 使い方
+当たったメッシュの色を変える、明かりを消す、のように、相手の`component`を操作したいときに呼びます。どの`entity`かが分かればよいだけなら、[GetEntity](../entity_handle/GetEntity.md)で足ります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 重なっているメッシュを、すべて見えなくする
+HideOverlapping(Center:entity):void =
+    for:
+        Hit : Center.FindOverlapHits()
+        Mesh := Hit.TargetMeshHandle.GetComponent[]
+        Mesh.IsInScene[]
+    do:
+        set Mesh.Visible = false
+```
+
+[mesh_part_handle](../mesh_part_handle/README.md)から取れるのは`mesh_component`です。自分で作ったメッシュの型として扱いたいときは、もう一度キャストします。
+
+## 動きと注意点
+失敗するのは、次の場合です（v43.12）。
+
+- 相手がキャラクターのように、メッシュではない`component`だった。このときも`GetEntity[]`は成功します。
+- `collision_sphere`などの形を渡して検索したときの、`SourceMeshHandle`。形には`component`が無いためです。
+
+シーンから外した相手でも成功します。参照を取っておいた場合は、上の例のように`IsInScene[]`を確かめてから使います。
 
 ## 宣言
 ```verse
 # /Verse.org/SceneGraph/component_handle(t)
 GetComponent<public>()<decides><reads>:t = external {}
-```
-
-## 引数・戻り値
-- 引数なし。
-- 戻り値: `t`（`mesh_part_handle` では `mesh_component`）。具体的なメッシュの型が欲しいときは `cube[C]` のようにキャストする。
-
-## 失敗・効果
-- `<decides>`。`<reads>` なので `<computes>` からは呼べない、`<transacts>` からは呼べる。
-- 失敗するとき（v43.12）:
-  - 体積（`collision_sphere` / `collision_point` など）を渡したクエリの `SourceMeshHandle`。このとき `SourceComponent` も false。
-  - 相手がメッシュでない component のときの `TargetMeshHandle`（キャラクターに当てた）。`GetEntity[]` は成功する。
-- 成功し続けるとき: 相手をシーンから外した後。返った component の `IsInScene[]` は失敗した。
-
-## 実機での挙動（v43.12）
-- entity 同士の Overlap / Sweep:
-  - `SourceMeshHandle.GetComponent[]` = クエリを呼んだ entity のメッシュ。`overlap_hit.SourceComponent` と同じもの。
-  - `TargetMeshHandle.GetComponent[]` = `TargetComponent` と同じもの。
-
-## 注意点
-- 外した後も返るので、保持した handle から取り出したら `IsInScene[]` を確かめる。
-
-## 例
-```verse
-for (Hit : Self.Entity.FindOverlapHits()):
-    if (MyMesh := Hit.SourceMeshHandle.GetComponent[], OtherMesh := Hit.TargetMeshHandle.GetComponent[]):
-        # どの自分のメッシュが、どの相手のメッシュに重なったか
-        OnPartOverlap(MyMesh, OtherMesh)
 ```

@@ -190,7 +190,7 @@ widget_manager_component<public> := class<final_super>(component):
 
 全部閉じるときは、playspaceのプレイヤー一覧ではなくmapのキーを回します。こうすると退出した人の分も閉じられます。ずっと出しておくHUDだけは、「リスポーン後も残す」フラグをoverrideして残してください。
 
-閉じた後は、widget側の後始末の関数（自作の`OnRemoved`で、Epicのイベントではありません）を呼んで、ボタンのSubscribeを解除します。購読が残るのを防ぐためです。
+閉じた後は、widget側の後始末の関数（自作の`OnRemoved`で、Epicのイベントではありません）を呼んで、ボタンのSubscribeを解除します。サブスクライブが残るのを防ぐためです。
 
 ### 5. 生存期間はrun関数のraceとdeferで縛る
 

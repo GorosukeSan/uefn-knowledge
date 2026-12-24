@@ -1,12 +1,12 @@
 # fort_inventory_component
 
-> 要約: プレイヤーが最初から持っている入れ物（武器、建築、素材など）に共通の型です。[inventory_component](../../UnrealEngine/inventory_component/README.md)に、枠の数を調べる`GetMaxSlots`が加わっています。
+> 要約: プレイヤーが最初から持っているインベントリ（武器、建築、素材など）に共通の型です。[inventory_component](../../UnrealEngine/inventory_component/README.md)に、枠の数を調べる`GetMaxSlots`が加わっています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Itemization`
 
 ## 使いどころ
 武器を渡す前に空きを数える、持ち物の画面を自作する、といったときに使います。入れる、外す、中を調べる、は継承元の関数をそのまま使います。
 
-自分では作れない型です。宝箱やカバンのような自作の入れ物は、`inventory_component`で作ります。
+自分では作れない型です。宝箱やカバンのような自作のインベントリは、`inventory_component`で作ります。
 
 ## 使い方
 この型でまとめて探すこともできますが、普通は種類ごとの型で探します。次の例は、武器ホットバーの空きを数えます。
@@ -36,12 +36,12 @@ free_slot_device := class(creative_device):
             Print("空き: {MaxSlots - Hotbar.GetItems().Length}")
 ```
 
-入れ物はプレイヤー自身のentityではなく、その子孫に付いています。参加した直後はまだ無いことがあるので、開始時に使うなら、少し待ってから何回か探し直します。
+インベントリはプレイヤー自身のentityではなく、その子孫に付いています。参加した直後はまだ無いことがあるので、開始時に使うなら、少し待ってから何回か探し直します。
 
 ## 枠の数
-`GetMaxSlots[]`は、枠の上限が無い入れ物では失敗します。v44.00のプレイヤーでは次のとおりでした。
+`GetMaxSlots[]`は、枠の上限が無いインベントリでは失敗します。v44.00のプレイヤーでは次のとおりでした。
 
-| 入れ物 | 枠の数 |
+| インベントリ | 枠の数 |
 | --- | --- |
 | 武器ホットバー | 5 |
 | 建築 | 4 |
@@ -62,7 +62,7 @@ fort_inventory_component<native><public> := class<epic_internal>(inventory_compo
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `GetMaxSlots` | 枠の数を返す。上限の無い入れ物では失敗する。 |
+| `GetMaxSlots` | 枠の数を返す。上限の無いインベントリでは失敗する。 |
 
 ## 関連
 - [fort_inventory_weapon_hotbar_component](../fort_inventory_weapon_hotbar_component/README.md)

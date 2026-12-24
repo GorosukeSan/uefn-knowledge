@@ -5,7 +5,7 @@
 
 報酬・分析・ミッション・演出のたびに各機能へ呼び出しを足していくと、機能同士のつながりがどんどん増えます。
 
-そこで、スケジュール・インタラクト・報酬ハブ・出来事の受け口といった「起点」を1つ置きます。処理は、子孫のAction componentか、他のManagerの公開イベントを購読するプラグインに任せる形です。既存の機能を直さずに、演出や報酬やミッションを増やせます。
+そこで、スケジュール・インタラクト・報酬ハブ・出来事の受け口といった「起点」を1つ置きます。処理は、子孫のAction componentか、他のManagerの公開イベントをサブスクライブするプラグインに任せる形です。既存の機能を直さずに、演出や報酬やミッションを増やせます。
 
 なお、`ReceiveStateChanged`・`ReceiveUpdate`・`ApplyCurrent`・`SubmitAnalytics`・Router・Dispatchingフラグといった名前は自作のものです。この形の例として書いています。公式のAPIではありません。
 
@@ -78,7 +78,7 @@ reward_root_component<public> := class<final_super>(component):
 
 分析の送信も同じ形です。機能は`SubmitAnalytics(Agent, Key)`を呼ぶだけで、同じentityのRouterが、キーをキャストできるかで送信先を選びます。送り元のentityを見て、誤って受け取らないようにします。
 
-### 4. Managerが公開イベントを出し、プラグインが購読する
+### 4. Managerが公開イベントを出し、プラグインがサブスクライブする
 各Managerは、`event(tuple(player, id))`を公開する決まりにします。購入、ポイントの増減、タスクの開始と完了などです。
 
 ミッション管理は、`@editable Missions:[]mission_base`（抽象クラスの配列）を持ちます。`race`で、全ミッションの`Run()`と完了通知を並行して回します。

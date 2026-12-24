@@ -1,7 +1,49 @@
 # prop_o_matic_manager_device
 
-> 要約: Prop-o-Matic 武器の機能と、プレイヤーが使ったときのゲームの反応をカスタマイズするデバイス。
+> 要約: 物に化ける武器「Prop-O-Matic」のルールを決めるデバイスです。化けた人の位置を知らせるタイミングも変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+プロップハントのように、物に化けて隠れるゲームに使います。決まった場所に隠れさせるなら[hiding_prop_device](../hiding_prop_device/README.md)です。
+
+このデバイスはルールを決めるだけで、武器は配りません。隠れる側には[item_granter_device](../item_granter_device/README.md)などでProp-O-Maticを渡しておきます。
+
+## 使い方
+隠れる側が有利すぎると終わらないので、時間がたつほど見つけやすくします。次の例は、最初の60秒は知らせず、その後は20秒ごと、残りわずかになったら5秒ごとに位置を知らせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+prop_hunt_pace_device := class(creative_device):
+
+    @editable
+    Manager:prop_o_matic_manager_device = prop_o_matic_manager_device{}
+
+    @editable
+    QuietSeconds:float = 60.0
+
+    @editable
+    MiddleSeconds:float = 120.0
+
+    OnBegin<override>()<suspends>:void =
+        Manager.SetShowPropsRemaining(true)
+        Manager.SetPingProps(false)
+        Sleep(QuietSeconds)
+        Manager.SetPingFrequency(20.0)
+        Manager.SetPingProps(true)
+        Sleep(MiddleSeconds)
+        Manager.SetPingFrequency(5.0)
+```
+
+ピンは、化けている人の居場所を探す側に知らせる合図です。`SetPingProps`で自動のピンを使うかどうか、`SetPingFrequency`で間隔を決めます。
+
+### 決まったときだけ知らせる
+自動のピンを切っておき、コードから出すこともできます。全員なら`PingPlayerProps`、1人だけなら`PingPlayerProp(Agent)`です。化けていない人に出しても意味がないので、`IsPlayerProp[Agent]`で調べてから呼ぶと、対象を絞れます。
+
+## 動きと注意点
+- 化けるときのイベントは2つあります。始めた瞬間の`BeginEnteringDisguiseEvent`と、化け終わった`FinishEnteringDisguiseEvent`です。隠れた人数を数えるなら、後の方と`ExitingDisguiseEvent`を組にします。
 
 ## 宣言
 ```verse
@@ -49,21 +91,21 @@ prop_o_matic_manager_device<public> := class<concrete><final>(creative_device_ba
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BeginEnteringDisguiseEvent` | `BeginEnteringDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装を始めたときに通知する。変装を始めた `agent` を送る。 |
-| `FinishEnteringDisguiseEvent` | `FinishEnteringDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装し終えたときに通知する。変装し終えた `agent` を送る。 |
-| `ExitingDisguiseEvent` | `ExitingDisguiseEvent<public>:listenable(agent) = external {}` | `agent` が変装を解いたときに通知する。変装を解いた `agent` を送る。 |
-| `PingPlayerPropEvent` | `PingPlayerPropEvent<public>:listenable(agent) = external {}` | プレイヤーが化けた prop に ping が打たれたときに通知する。ping を打たれた `agent` を送る。 |
-| `PingAllPlayerPropsEvent` | `PingAllPlayerPropsEvent<public>:listenable(tuple()) = external {}` | プレイヤーが化けたすべての prop に ping が打たれたときに通知する。 |
+| `BeginEnteringDisguiseEvent` | `listenable(agent)` | 化け始めた人を渡す。 |
+| `FinishEnteringDisguiseEvent` | `listenable(agent)` | 化け終わった人を渡す。 |
+| `ExitingDisguiseEvent` | `listenable(agent)` | 元の姿に戻った人を渡す。 |
+| `PingPlayerPropEvent` | `listenable(agent)` | ピンで位置を知らせられた人を渡す。 |
+| `PingAllPlayerPropsEvent` | `listenable(tuple())` | 化けている全員にピンが出たときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `SetPingProps` | プロップのピンのオン・オフを切り替える。 |
-| `SetPingFrequency` | ピンの間隔（時間）を調整する。 |
-| `SetShowPropsRemaining` | UI に残りのプロップ数を表示するかどうかを切り替える。 |
-| `SetShowPropPingCooldown` | プロップのピンのクールダウン表示のオン・オフを切り替える。 |
-| `PingPlayerProps` | 現在プロップとして隠れているすべてのプレイヤーを手動でピンする。 |
-| `PingPlayerProp` | プロップになっている指定プレイヤーを手動でピンする。 |
-| `IsPlayerProp` | 指定したプレイヤーが現在プロップとして隠れているかを返す。失敗することがある（`<decides>`）。 |
+| `SetPingProps` | 自動のピンを使うかを決める。 |
+| `SetPingFrequency` | 自動のピンの間隔を決める。 |
+| `SetShowPropsRemaining` | 残っている人数を画面に出すかを決める。 |
+| `SetShowPropPingCooldown` | 次のピンまでの時間を画面に出すかを決める。 |
+| `PingPlayerProps` | 化けている全員にピンを出す。 |
+| `PingPlayerProp` | 渡した人が化けていれば、ピンを出す。 |
+| `IsPlayerProp` | 渡した人が化けていれば成功する。 |

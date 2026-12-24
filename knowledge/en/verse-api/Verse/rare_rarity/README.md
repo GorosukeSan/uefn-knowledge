@@ -1,7 +1,12 @@
 # rare_rarity
 
-> Summary: rare_rarity
+> Summary: The middle of the five rarities: rare, blue.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Set `rare_rarity{}` in a [rarity_component](../rarity_component/README.md). "Play an effect for rare or better" is just `rare_rarity[Rank]`, because epic and legendary derive from this type.
+
+Its color is (0.177, 0.097, 0.871) in linear values (v44.00). See [rarity](../rarity/README.md) for picking exactly rare.
 
 ## Declaration
 ```verse
@@ -13,23 +18,6 @@ rare_rarity<public> := class<allocates>(uncommon_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Color of rare_rarity and a cast to uncommon_rarity` → `color=(R=0.177392,G=0.096786,B=0.870880) isUncommon=true`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Create an entity with rare_rarity
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := rare_rarity{}}
-
-# Whether it is rare_rarity or higher
-IsAtLeast(R:rarity)<decides><reads>:rare_rarity =
-    rare_rarity[R]
-```
+| `Color` | `color` | The color of this rank. |

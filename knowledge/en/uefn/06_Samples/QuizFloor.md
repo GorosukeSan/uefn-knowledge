@@ -200,6 +200,9 @@ quiz_floor_component<public> := class<final_super>(component):
             ShowQuestion(Player, Text)
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         var KeptPanels:[player]quiz_panel = map{}
         for (Key -> Value : Panels, Key <> Player):
             if (set KeptPanels[Key] = Value) {}

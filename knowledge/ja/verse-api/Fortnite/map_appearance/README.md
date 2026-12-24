@@ -1,7 +1,31 @@
 # map_appearance
-
-> 要約: マップの見た目一式。優先度で勝ったレイヤーがすべてを提供する。
+> 要約: 地図の見た目をまとめた物です。拡大の度合い、形、回転、濃さを決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/UI/Map`
+
+## 使いどころ
+変えたい項目だけを書いて、[map_layer](../map_layer/README.md)の`Appearance`に入れます。書かなかった項目はデフォルトの値です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/UI/Map }
+
+# 拡大を2倍にして、少し薄く見せる
+ShowFaintMap(Layer:map_layer(has_map_member_info)):void =
+    set Layer.Appearance = map_appearance:
+        Zoom := map_zoom_fixed{Factor := 2.0}
+        Opacity := 0.6
+```
+
+項目ごとに混ざることはなく、丸ごと入れ替わります。今の濃さを残して拡大だけ変えたいなら、`Opacity := Layer.Appearance.Opacity`のように写します。
+
+1人だけ違う見た目にするときは、その人のメンバー情報（`has_map_member_info`の`Appearance`）に入れます。
+
+## 動きと注意点
+- `Opacity`が0より小さいと見えなくなり、1より大きくても1と同じ濃さです。読み返すと、丸める前の数がそのまま返ります（v44.00）。
+- `Zoom`の倍率が0以下、または濃さが`NaN`だと、見た目全体の設定が無視されます。
+- `Shape`を`Circular`にしても、v44.00のミニマップは四角のままでした。`RotationMode`を`On`にした場合も、地図は回らず矢印だけが回りました。円形や回転に頼った画面にする前に、実際の表示を確かめてください。
+- `WalkingOpacity`を0.1にして走っても、v44.00のミニマップの濃さは変わって見えませんでした。
+- `MaskedMaterial`で切り抜けるのは、テクスチャの地図です。ワールドを写す地図には効きません。
 
 ## 宣言
 ```verse
@@ -40,20 +64,12 @@ map_appearance<native><public> := struct<concrete><computes>:
 - `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Zoom` | `Zoom<native><public>:map_zoom = external {}` | ミニマップのズーム具合。 |
-| `Shape` | `Shape<native><public>:map_shape = external {}` | ミニマップのパネルの形。 |
-| `RotationMode` | `RotationMode<native><public>:map_rotation_mode = external {}` | ミニマップがプレイヤーに合わせて回転するかどうか。 |
-| `Opacity` | `Opacity<native><public>:float = external {}` | マップの不透明度。有効な範囲は`0.0`〜`1.0`で、それ以外の値は範囲内に制限される。不透明度が`NaN`、`Inf`、`-Inf`の見た目は、レイヤーに設定しても無視される。 |
-| `ShowInfoPanel` | `ShowInfoPanel<native><public>:logic = external {}` | 全画面マップのゲーム情報パネルを表示するかどうか。 |
-| `WalkingOpacity` | `WalkingOpacity<native><public>:?float = external {}` | キャラクターが移動している間のマップの不透明度。有効な範囲は`0.0`〜`1.0`で、それ以外の値は範囲内に制限される。歩行時の不透明度が`NaN`、`Inf`、`-Inf`の見た目は、レイヤーに設定しても無視される。未設定なら標準の不透明度のまま。 |
-| `MaskedMaterial` | `MaskedMaterial<native><public>:?material = external {}` | マップ画像をマスクするmaterial。未設定ならマスクしない。ライブキャプチャーはこれを無視する。 |
-
-## 実機での挙動
-- v44.00: `Appearance を Opacity 2・-1・NaN、Zoom Factor 0・NaN・2 で set → 読み返し。既定の Appearance の値` → `default zoom=fixed(5.000000) op=1.000000 info=1 | op2=2.000000 | op-1=-1.000000 | opNaN=-1.000000 zoom=fixed(2.000000) | zoom0: fixed(2.000000) op=-1.000000 | zoomNaN: fixed(2.000000) op=-1.000000 | zoom3: fixed(3.000000) op=0.500000`
-- v44.00: 画面での効果: Zoom 1・5・10 と full_frame で写る広さが変わる。Opacity 0.3 で透け、5 は 1 と同じ、-1 は消える。読み返しの値は丸められない。
-- v44.00: Shape の Circular・RotationMode の On は、ミニマップの画面に違いが出なかった（目視のみ）。
-- v44.00: MaskedMaterial はテクスチャの地図に重なり、map_capture_source の地図では無視された（目視のみ）。
-- v44.00: `map_appearance の各フィールドと map_source の種類を 14 秒ずつ出して撮影（時刻表つき）` → `steps=2 addErrors=0`
-- v44.00: WalkingOpacity を 0.1 にして走っている間のミニマップは、未設定のときと同じ濃さに見えた（目視のみ）。全体マップでの違いは見ていない。
+| `Zoom` | `map_zoom` | 拡大の度合い。デフォルトは5倍（[map_zoom_fixed](../map_zoom_fixed/README.md)）。 |
+| `Shape` | `map_shape` | ミニマップの形（[map_shape](../map_shape/README.md)）。 |
+| `RotationMode` | `map_rotation_mode` | 向きに合わせて回すか（[map_rotation_mode](../map_rotation_mode/README.md)）。 |
+| `Opacity` | `float` | 濃さ。0〜1。 |
+| `ShowInfoPanel` | `logic` | 全体マップで、ゲーム情報の欄を出すか。 |
+| `WalkingOpacity` | `?float` | 動いている間の濃さ。`false`なら変えない。 |
+| `MaskedMaterial` | `?material` | 地図を切り抜くマテリアル。 |

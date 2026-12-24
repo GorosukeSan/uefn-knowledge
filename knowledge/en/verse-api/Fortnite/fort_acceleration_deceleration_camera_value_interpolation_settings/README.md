@@ -1,7 +1,25 @@
 # fort_acceleration_deceleration_camera_value_interpolation_settings
 
-> Summary: A value interpolator that first accelerates up to a maximum speed, and then decelerates before reaching the target value.
+> Summary: Speeds up at the start, holds a top speed, then slows down to a stop.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+Use it to show the start and stop gently, like a camera on a crane. For a quick chase, [fort_critical_damper_camera_value_interpolation_settings](../fort_critical_damper_camera_value_interpolation_settings/README.md) is easier to tune.
+
+## How to use it
+When interpolating a distance, think of the speed in cm/s, and of acceleration and deceleration in cm/s².
+
+```verse
+BoomLengthInterpolationSettings := fort_acceleration_deceleration_camera_value_interpolation_settings:
+    Acceleration := 500.0
+    Deceleration := 500.0
+    MaxSpeed := 400.0
+```
+
+In v44.00, after moving a boom arm's target 500 cm, these settings caught up in about 2 seconds.
+
+## Behavior and notes
+- Always write all three. The defaults are acceleration 1, deceleration 1 and top speed 10 (v44.00), so catching up over 500 cm would take more than 50 seconds.
 
 ## Declaration
 ```verse
@@ -21,13 +39,11 @@ fort_acceleration_deceleration_camera_value_interpolation_settings<native><publi
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Acceleration` | `Acceleration<native><public>:float = external {}` | The acceleration rate at the start of interpolation. |
-| `Deceleration` | `Deceleration<native><public>:float = external {}` | The deceleration rate at the end of interpolation. |
-| `MaxSpeed` | `MaxSpeed<native><public>:float = external {}` | The maximum speed reachable during interpolation. |
+| `Acceleration` | `float` | Acceleration at the start. |
+| `Deceleration` | `float` | Deceleration before stopping. |
+| `MaxSpeed` | `float` | Top speed on the way. |
 
-## Behavior in the editor
-- v44.00: `Make accel/decel with values, pass it to BoomLengthInterpolationSettings of the boom arm and read it` → `set=accel(a=100.000000,d=50.000000,max=400.000000) viaBoom=accel(a=100.000000,d=50.000000,max=400.000000) isBase=t`
-- v44.00: `acceleration_deceleration (500 / 500 / 400) with the same motion` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 | settled=(500,0,-300)y0p0`
-- v44.00: `Jump the target of attach + boom arm (Forward -300) 500 forward and read 20 times every 0.1 seconds: acceleration_deceleration (500 / 500 / 400)` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-299)y0p0 (0,0,-292)y0p0 (0,0,-285)y0p0 (0,0,-263)y0p0 (0,0,-249)y0p0 (0,0,-215)y0p0 (0,0,-195)y0p0 (0,0,-146)y0p0 (0,0,-120)y0p0 (0,0,-66)y0p0 (0,0,-40)y0p0 (0,0,13)y0p0 (0,0,40)y0p0 (0,0,90)y0p0 (0,0,131)y0p0 (0,0,148)y0p0 (0,0,148)y0p0 (0,0,185)y0p0 (0,0,185)y0p0 | settled=(0,0,200)y0p0`
+## Related
+- [Comparison of the kinds](../fort_boom_arm_camera_modifier/README.md)

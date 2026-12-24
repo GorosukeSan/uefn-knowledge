@@ -18,7 +18,7 @@ v43.00で書けない、または書き方に注意が要る`@editable`は次の
 
 ちなみに、未設定のアセット参照やデバイス参照は、ラッパーがなくても`SetComponentProperty`にrefPathを渡せば入ります。v42にあった制約は解消されています。
 
-### 1. デバイス参照は「非option・既定値付き・1フィールド1台」
+### 1. デバイス参照は「非option・デフォルト値付き・1フィールド1台」
 
 ```verse
 using { /Verse.org/Simulation }
@@ -26,7 +26,7 @@ using { /Verse.org/SceneGraph }
 using { /Fortnite.com/Devices }
 
 my_component<public> := class<final_super>(component):
-    # MCP で savedActor を書ける形: 非 option + 既定値
+    # MCP で savedActor を書ける形: 非 option + デフォルト値
     @editable
     Target<public>:audio_player_device = audio_player_device{}
 
@@ -43,7 +43,7 @@ my_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-音を鳴らすデバイスを参照するcomponentです。`Target`のように、optionにせず既定値を付けて、1つのフィールドに1台を入れる形にしています。
+音を鳴らすデバイスを参照するcomponentです。`Target`のように、optionにせずデフォルト値を付けて、1つのフィールドに1台を入れる形にしています。
 
 書き込むときは、`SetComponentProperty`に`{"refPath":"<アクタパス>"}`を渡します。ラッパー（`__verse_0x<hash>_<Field>`または`<型>_0`）が自動で作られて、`savedActor`に入ります。一度もエディタで設定していないフィールドでも書けます。
 
@@ -67,7 +67,7 @@ my_component<public> := class<final_super>(component):
 | 色・数値のリスト | 1値ずつの`@editable`を並べる |
 | 数値設定一式 | double / bool / intに寄せる、またはJSON文字列の`@editable`（[CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)） |
 
-### 4. コード既定値 ＋ @editableのマージ（エディタ優先）
+### 4. コードデフォルト値 ＋ @editableのマージ（エディタ優先）
 
 入力アクションのように、MCPで設定できない配列はどうするかという話です。
 
@@ -84,13 +84,13 @@ GetActions()<transacts>:[]input_action =
     Result
 ```
 
-Verseのコードに既定値を書いておき、同じキーが`@editable`側にあれば、そちらを優先します。こうしておくと、エディタで差し替える口も残ります。`input_action` / `key_type` / `HasKey`は一般的な名前にしているので、キーが同じかの判定はプロジェクトの型に合わせてください。
+Verseのコードにデフォルト値を書いておき、同じキーが`@editable`側にあれば、そちらを優先します。こうしておくと、エディタで差し替える口も残ります。`input_action` / `key_type` / `HasKey`は一般的な名前にしているので、キーが同じかの判定はプロジェクトの型に合わせてください。
 
 ### 5. 入れ子の設定クラスはサブオブジェクト経由で書く
 
 `class<concrete>`の設定クラスを`@editable Settings:my_settings = my_settings{}`で持つと、`SetComponentProperty`では書けず、エラーも出ません。`GetComponentProperty`で得たサブオブジェクトに、`ObjectToolset.SetProperties`を使います。
 
-手順が1段増えるので、頻繁に自動で入れる値はcomponentの直下に置くほうが扱いやすいです。ただ、直下の値をSettingsに移すと、レベルやprefabで上書きしていた値が既定値に戻るので注意してください。
+手順が1段増えるので、頻繁に自動で入れる値はcomponentの直下に置くほうが扱いやすいです。ただ、直下の値をSettingsに移すと、レベルやprefabで上書きしていた値がデフォルト値に戻るので注意してください。
 
 ### 6. 書けない値は「エディタ作業リスト」を出力する
 
@@ -106,13 +106,13 @@ Verseのコードに既定値を書いておき、同じキーが`@editable`側�
 
 Verseクラスの配列を持つ設定の塊を別の場所にもう1つ作りたいときは、値をMCPで写そうとせず、**entityの木ごと複製して位置をずらしましょう**。中の参照は複製側へ付け替わるので、外への参照だけ直せば大丈夫です。ワールド全体からタグで探すデバイスは、場所ごとのタグと番号の欄で分けます。
 
-`@editable`を変えたり消したりする前には、MCPで配置値を読んでください。読まれていない欄や、既定値のままの欄は消して大丈夫です。
+`@editable`を変えたり消したりする前には、MCPで配置値を読んでください。読まれていない欄や、デフォルト値のままの欄は消して大丈夫です。
 
 ## やりがちな失敗
 
 自動化する前提のcomponentに、`[]my_class`や`?device`の`@editable`を足してしまうことがあります。「`@editable`は非option、配列は子entity」を決まりにして、lintで数えましょう。
 
-`SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスは黙って無視されます。また、コードの既定値だけにして、エディタで差し替える口を消さないようにしましょう。
+`SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスは黙って無視されます。また、コードのデフォルト値だけにして、エディタで差し替える口を消さないようにしましょう。
 
 ## 関連
 - [McpEditableTypeMatrix](McpEditableTypeMatrix.md)

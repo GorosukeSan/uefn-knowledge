@@ -12,6 +12,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
+# シーンに1回だけ入れる物の例。外して入れ直すと、倍率がもう一度掛かる
 stretch_component<public> := class<final_super>(component):
 
     # 置いたときの大きさに掛ける倍率

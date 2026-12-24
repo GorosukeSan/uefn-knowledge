@@ -1,7 +1,34 @@
 # widget_message
-
-> 要約: `widget` が発するイベントに渡されるパラメータ構造体。`Player` と `Source` を持つ。
+> 要約: UIのイベントが渡してくる値です。操作した人（`Player`）と、操作された部品（`Source`）が入っています。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 使いどころ
+`button.OnClick()`や`slider_regular.OnValueChanged()`をサブスクライブした関数の引数になります。サブスクライブではなく`Await()`で待った場合も、戻り値として受け取れます。
+
+`Player`は、同じ画面を全員に出しているときに役立ちます。押した人だけに買い物をさせたり、押した人の画面だけを閉じたりできます。
+
+`Source`の型は`widget`なので、そのままでは「どのボタンか」を番号や値段として取り出せません。ボタンが並ぶ画面では、ボタンごとに番号や値段を持つクラスを作り、そのクラスの関数をサブスクライブする形が書きやすいです。
+
+## 使い方
+押した人の点だけを増やす例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Simulation }
+
+click_score := class:
+    var Scores:[player]int = map{}
+
+    # 画面を出すときに、人数分のボタンへ呼ぶ
+    Watch(Button:button_loud):cancelable =
+        Button.OnClick().Subscribe(OnClicked)
+
+    OnClicked(Message:widget_message):void =
+        Current := Scores[Message.Player] or 0
+        if (set Scores[Message.Player] = Current + 1) {}
+```
 
 ## 宣言
 ```verse
@@ -15,11 +42,10 @@ widget_message<native><public> := struct:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Player` | `Player<native><public>:player` | `event` を起こした `player`。 |
-| `Source` | `Source<native><public>:widget` | `event` を起こした `widget`。 |
+| `Player` | `player` | 操作した人。 |
+| `Source` | `widget` | 操作された部品。 |
 
-## 仕様（宣言）
-- `widget_message<native><public> := struct`。フィールドは `Player:player`（イベントを起こしたプレイヤー）と `Source:widget`（起こした widget）の 2 つだけ。
-- `Player` を使えば、全員に同じ UI を出している場面でも、押した人だけの処理ができる（プレイヤー単位の状態は `[player]...` の map で持つ）。
+## 関連
+- [選択肢のメニュー](../../../uefn/06_Samples/ChoiceMenu.md)

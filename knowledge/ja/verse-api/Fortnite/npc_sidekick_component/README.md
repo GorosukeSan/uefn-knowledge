@@ -1,7 +1,35 @@
 # npc_sidekick_component
 
-> 要約: NPC のサイドキックの機能を管理するコンポーネント。`sidekick_component` を継承する。
+> 要約: NPCとして出したサイドキックを操作するcomponentです。プレイヤーが装備しているサイドキックと同じ見た目に変えることもできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
+
+## 使い方
+気分やリアクションの使い方は[sidekick_component](../sidekick_component/README.md)と同じです。ここだけにあるのは、見た目を写す`ApplyEquippedSidekickCosmetic[]`です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# NPC の見た目を、その人が装備しているサイドキックに合わせる
+DressLikeSidekickOf(Npc:entity, Owner:agent):void =
+    if:
+        Sidekick := Npc.GetComponent[npc_sidekick_component]
+        Sidekick.ApplyEquippedSidekickCosmetic[Owner]
+    then:
+        Print("見た目を合わせた")
+        if (Sidekick.PlayReaction[sidekick_reaction.Happy]) {}
+```
+
+リアクションを同じ`if`の条件に並べないのは、リアクションが失敗したときに、写した見た目までロールバックされるためです。
+
+`ApplyEquippedSidekickCosmetic[]`が失敗するのは、次のどちらかのときです。
+
+- NPCの定義で、見た目をFortniteのサイドキックにしていない
+- 渡した人が、ロッカーでサイドキックを装備していない
+
+サイドキックを持っていないプレイヤーもいるので、失敗したら元の見た目のまま進むように作ります。
 
 ## 宣言
 ```verse
@@ -34,22 +62,22 @@ npc_sidekick_component<native><public> := class<final_super><epic_internal>(side
     ApplyEquippedSidekickCosmetic<native><public>(Agent:agent)<transacts><decides>:void
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<override>:?sidekick_mood = external {}` | 通常、Sidekick はゲーム内の行動に応じて気分が変わる。この値を指定すると、Sidekick は渡した気分に固定され、自動の気分システムは上書きされる。 |
-| `ChangeMoodEvent` | `ChangeMoodEvent<override><native>:listenable(tuple(sidekick_mood, sidekick_mood)) = external {}` | 内部の気分の仕組みや上書きによって、Sidekickの気分が変わるたびに通知する。以前の気分と新しい気分を返す。 |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を始めたときに通知し、再生を始めたリアクションを返す。 |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Sidekick がリアクションの再生を終えたときに通知し、再生したリアクションを返す。 |
+| `MoodOverride` | `?sidekick_mood` | 気分を固定する。`false`なら自動 |
+| `ChangeMoodEvent` | `listenable(tuple(sidekick_mood, sidekick_mood))` | 気分が変わった（前、後） |
+| `StartPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが始まった |
+| `StopPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが終わった |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `GetMood` | サイドキックの現在のムード`sidekick_mood`を返す。 |
-| [PlayReaction](PlayReaction.md) | サイドキックに`Reaction`の再生を要求する。再生できない場合は失敗する（`<decides>`）。 |
-| [ApplyEquippedSidekickCosmetic](ApplyEquippedSidekickCosmetic.md) | `Agent`が現在装備しているサイドキックの見た目とカスタマイズを、このサイドキックNPCに適用する。失敗することがある（`<decides>`）。 |
+| `ApplyEquippedSidekickCosmetic` | 渡した人が装備しているサイドキックの見た目と設定を、このNPCに写す |
+| `PlayReaction` | リアクションを頼む。できないものなら失敗する |
+| `GetMood` | 今の気分を返す |
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [sidekick_component](../sidekick_component/README.md)
+- [npc_spawner_device](../npc_spawner_device/README.md)
+- [NPC スポナーと NPC の制御](../../../uefn/04_Gameplay_Platform/NpcSpawnerDevices.md)

@@ -42,7 +42,7 @@ snap_to_floor_component<public> := class<final_super>(component):
         Floors[0]
 ```
 
-Passing `collision_point{}` tests a line with no thickness. Because the results are sorted, the first one that passes your filter is the nearest. `ContactPosition` gives the point that was hit, `ContactNormal` the direction of the surface, and `SourceHitDistance` how far away it is.
+Passing `collision_point{}` tests a line with no thickness. Because the results are sorted, the first one that passes your filter is the nearest. `ContactPosition` gives the point that was hit, `ContactNormal` the direction of the surface, and `SourceHitDistance` how far away it is. See [Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md) for the settings that work and how to filter targets.
 
 ## Behavior and notes
 **To get things farther back, pass a shape.** Sweeping the entity's own mesh toward two objects in a row returned only the nearer one. Testing the same line with a point returned both (v43.12).
@@ -74,5 +74,6 @@ With the forms based on its own mesh, a character's entity found nothing (v44.00
 ```
 
 ## Related
+- [Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md)
 - [Getting the thing you hit](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
 - [Collision rules](../../../uefn/02_SceneGraphDesign/MeshCollision.md)

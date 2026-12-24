@@ -25,7 +25,7 @@ experimentalの洗い出しは、digestの`@experimental`宣言と、全部の`.
 
 ちなみに、experimentalを切った状態では、MCPの`RemoveComponent`が該当クラスを「class filterで除外」と拒否しました。このときはエディタ内Pythonで取り除いて、`ApplyPrefabEdits`とパッケージの保存まで行いました。
 
-戻す前提で一時的に外す場合は、prefabなどアセット側の変更がVerseの巻き戻しでは戻らないことに注意してください。Contentの外にバックアップを置いておきます（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)）。
+戻す前提で一時的に外す場合は、prefabなどアセット側の変更がVerseのロールバックでは戻らないことに注意してください。Contentの外にバックアップを置いておきます（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)）。
 
 #### 使用例: 中身だけ止めたcomponent
 
@@ -80,7 +80,7 @@ entityを消すときは、そのentityを指す参照がレベルの別の場�
 `@editable ...:logic = 既定`のようなトグルが「どこでもオフ」と言えるのは、次の3つがそろったときだけです。
 
 1. レベル上の全entityの現在値をMCPで読みます（entityを再帰で列挙 → componentの一覧 → プロパティの読み取り）。
-2. `.uasset` / `.umap`を調べます。`__verse_0x<hash>_<名前>`は、既定値から変えた欄にだけ現れます。上書きのない`@editable`は、消しても名前を変えても失われるものがありません。
+2. `.uasset` / `.umap`を調べます。`__verse_0x<hash>_<名前>`は、デフォルト値から変えた欄にだけ現れます。上書きのない`@editable`は、消しても名前を変えても失われるものがありません。
 3. CSV・JSON・Pythonが書き込む欄を調べます。そこにだけ現れるトグルがあります。
 
 実行時に出すprefabに同じcomponentがないかも、確かめておきましょう。
@@ -91,7 +91,7 @@ MCPの走査には見落としがあります。入力アクションの中の�
 
 prefabに埋め込まれたアセット（アニメーションなど）は、MCPで別のcomponentに移すときは、「読む → 付ける → 読み戻す → 保存して保存ファイルも確認」の順にして、ロックを事前に確かめましょう。
 
-これから作る場合は、オフにできる機能を使う側のcomponentに詰め込まず、別のcomponentに分けるのがオススメです。付いていなければ既定値や機能オフで動くようにすると、付ける・付けないで選べます。
+これから作る場合は、オフにできる機能を使う側のcomponentに詰め込まず、別のcomponentに分けるのがオススメです。付いていなければデフォルト値や機能オフで動くようにすると、付ける・付けないで選べます。
 
 ### 5. 削除候補の表に書く5点
 外す前に、componentごとに次の項目を表にまとめます。

@@ -7,7 +7,7 @@ Scene Graphは、「entity（入れ物）を木構造に組んで、component（
 
 ## 有効にする
 
-`EntityFramework`プラグインは**Beta**で、**既定では無効**です。`.uproject`で有効にしてあげます。手順は[ProjectSetup](ProjectSetup.md)にまとめています。
+`EntityFramework`プラグインは**Beta**で、**デフォルトでは無効**です。`.uproject`で有効にしてあげます。手順は[ProjectSetup](ProjectSetup.md)にまとめています。
 
 Verseの公開APIも、このプラグインが持っています。依存するプラグインは、VerseEngine、VerseSimulation、VerseTags、VerseSpatialMath、MassGameplay、Niagaraなどです。
 

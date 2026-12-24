@@ -1,7 +1,22 @@
 # fort_wedge_ability_target_query
 
-> Summary: fort_wedge_ability_target_query
+> Summary: Targets everyone inside a wedge in front.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Abilities`
+
+## When to use it
+Use it for abilities that catch a nearby group, such as a sweep or a shockwave. `Radius` is the reach, `Angle` the width, and `Height` the vertical thickness.
+
+```verse
+# 90 degrees in front, up to 4 m
+set Ability.TargetQuery = option:
+    fort_wedge_ability_target_query:
+        Targets := array{fort_target_query_affiliation.Hostile}
+        Radius := 400.0
+        Angle := DegreesToRadians(90.0)
+        Height := 200.0
+```
+
+`Angle` is in radians, not degrees; writing `90.0` is out of range. To cover all around, use the maximum of about 6.283.
 
 ## Declaration
 ```verse
@@ -28,10 +43,10 @@ fort_wedge_ability_target_query<native><public> := class<concrete>(ability_targe
 - `@available {MinUploadedAtFNVersion := 4200}` (usable in projects uploaded with v42.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Targets` `@editable` | `Targets<native><public>:[]fort_target_query_affiliation = external {}` |  |
-| `Radius` `@editable` | `Radius<native><public>:float = external {}` |  |
-| `Angle` `@editable` | `Angle<native><public>:float = external {}` |  |
-| `Height` `@editable` | `Height<native><public>:float = external {}` |  |
-| `HeightOffset` `@editable` | `HeightOffset<native><public>:float = external {}` |  |
+| `Targets` | `[]fort_target_query_affiliation` | Who may be targeted ([fort_target_query_affiliation](../fort_target_query_affiliation/README.md)). |
+| `Radius` | `float` | How far it reaches, in cm. |
+| `Angle` | `float` | Opening of the wedge in radians, 0 to about 6.283. |
+| `Height` | `float` | Vertical thickness in cm. |
+| `HeightOffset` | `float` | How far to shift the wedge up or down, in cm. |

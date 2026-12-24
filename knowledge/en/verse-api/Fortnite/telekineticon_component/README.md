@@ -1,7 +1,47 @@
 # telekineticon_component
 
-> Summary: telekineticon_component
+> Summary: The component of a tool that grabs and lifts things from a distance. You can change its reach and grip.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Items`
+
+## When to use it
+Use it for puzzles where players carry boxes to build steps, or games of throwing things around. Get this component from the tool's entity to change its values or learn what was grabbed.
+
+## How to use it
+This makes objects feel heavy: they follow slowly and slip away when they catch on something.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Items }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+heavy_grab_component := class<final_super>(component):
+
+    OnSimulate<override>()<suspends>:void =
+        if (Grabber := Entity.GetComponent[telekineticon_component]):
+            set Grabber.HoldStiffness = 80.0
+            set Grabber.BreakDistance = 150.0
+            set Grabber.HoldPointType = telekineticon_hold_point.CenterOfMass
+            loop:
+                Grabber.GrabPropEvent.Await()
+                race:
+                    Grabber.DropPropEvent.Await()
+                    block:
+                        Grabber.BreakHoldPropEvent.Await()
+                        Print("It slipped away")
+```
+
+The events deliver a `creative_prop`. To react only to your puzzle boxes, compare it with them.
+
+## Behavior and notes
+While nothing is held, both `GetHeldProp[]` and `Drop[]` fail (v44.00).
+
+The initial values were 750 for the reach, 1250 for the grip and 500 for the break distance (v44.00).
+
+As a guide for `HoldStiffness` with a 1 kg object: 1 drags it on the ground, 10 lifts it a little, 100 holds it with some wobble, and 1000 holds it nearly still. With `Inf`, collisions do not move it at all.
+
+With `GrabRange` at 0 or below nothing can be grabbed, and with `Inf` anything on the island can. `BreakDistance` is the opposite: at 0 any contact makes it drop, and with `Inf` it never slips.
 
 ## Declaration
 ```verse
@@ -51,21 +91,21 @@ telekineticon_component<native><public> := class<final_super>(component):
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `GrabRange` `@editable` | `var GrabRange<public>:float = external {}` | The distance, in cm, objects can be grabbed. If `0.0`, `NaN`, or a negative value is provided, there is no range. If `Inf` is provided, any object in the playsp |
-| `StartingGrabDistance` `@editable` | `var StartingGrabDistance<public>:?float = external {}` | The distance in front of the grabbing agent, in cm, the physical prop is held, along the agent`s forward vector. If false, the object stays where it was grabbed |
-| `CurrentHoldDistance` `@editable` | `var CurrentHoldDistance<public>:?float = external {}` | The current distance, in cm, from the grabbing agent to the physical prop, along the agent`s forward vector. If false, no physical prop is currently being held. |
-| `HoldPointType` `@editable` | `var HoldPointType<public>:telekineticon_hold_point = external {}` | Determines where on the object the object is grabbed. |
-| `HoldOrientationType` `@editable` | `var HoldOrientationType<public>:telekineticon_hold_orientation = external {}` | Determines the object`s rotation when grabbed. |
-| `HoldStiffness` `@editable` | `var HoldStiffness<public>:float = external {}` | The strength of the acceleration, in cm/second^2, that holds the physical prop. With a 1kg prop - ~`1.0` would allow the object to be dragged on the ground when |
-| `BreakDistance` `@editable` | `var BreakDistance<public>:float = external {}` | The hold breaks when an applied force pushes the object past this distance, in cm, from its hold position.  Larger values will allow the object to be pushed aro |
-| `GrabPropEvent` | `GrabPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when an object is grabbed. Provides the held `creative_prop`. |
-| `DropPropEvent` | `DropPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when a grabbed object is dropped. Provides the dropped `creative_prop`. |
-| `BreakHoldPropEvent` | `BreakHoldPropEvent<native><final><public>:listenable(creative_prop) = external {}` | Called when the hold on a grabbed object is broken by forces being applied to it.  Provides the `creative_prop` that is no longer being grabbed. |
+| `GrabRange` | `float` | How far away it can grab, in cm. |
+| `StartingGrabDistance` | `?float` | Distance at which a grabbed object is held, in cm. `false` keeps the distance it was grabbed at. |
+| `CurrentHoldDistance` | `?float` | Current hold distance in cm, or `false` when holding nothing. Setting `false` lets go. |
+| `HoldPointType` | `telekineticon_hold_point` | Where on the object to hold ([telekineticon_hold_point](../telekineticon_hold_point/README.md)). |
+| `HoldOrientationType` | `telekineticon_hold_orientation` | Orientation while held ([telekineticon_hold_orientation](../telekineticon_hold_orientation/README.md)). |
+| `HoldStiffness` | `float` | How firmly it holds. |
+| `BreakDistance` | `float` | The hold breaks when pushed farther than this from the hold position, in cm. |
+| `GrabPropEvent` | `listenable(creative_prop)` | Fires when something is grabbed. |
+| `DropPropEvent` | `listenable(creative_prop)` | Fires when it is dropped. |
+| `BreakHoldPropEvent` | `listenable(creative_prop)` | Fires when force breaks the hold. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [Drop](Drop.md) | If the item has a grabbed object, drop it. Fails if no object is being grabbed. |
-| [GetHeldProp](GetHeldProp.md) | Get the current object being grabbed. Fails if no object is being grabbed. |
+| `Drop` | Lets go. Fails if nothing is held. |
+| `GetHeldProp` | Returns the held object. Fails if nothing is held. |

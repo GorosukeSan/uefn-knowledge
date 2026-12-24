@@ -7,11 +7,10 @@
 体力、シールドのような層、軽減や弱点の倍率までをまとめて扱えます。プレイヤーの体力を増減したいだけなら、[fort_character](../../Fortnite/fort_character/README.md)の`Damage`や`Heal`を使う方が簡単です。
 
 ## 使い方
-体力の1本1本を「プール」と呼びます。付けただけではプールが無いので、`AddHealthPool`で足すところから始めます。次の例は、4回たたくと壊れるクリスタルです。
+体力の1本1本を「プール」と呼びます。付けただけではプールが無いので、`AddHealthPool`で足すところから始めます。次の例は、4回インタラクトすると壊れるクリスタルです。
 
 （型チェック済み・v44.10）
 ```verse
-using { /Fortnite.com/Devices }
 using { /UnrealEngine.com/HealthPipeline }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 using { /Verse.org/SceneGraph }
@@ -19,11 +18,8 @@ using { /Verse.org/Simulation }
 
 crystal_health_tag<public> := class(health_pool_tag){}
 
-# 体力 100 のクリスタル。health_component と同じ entity に付ける
+# 体力 100 のクリスタル。インタラクトするたびに 30 減る
 crystal_component<public> := class<final_super>(component):
-    @editable
-    HitButton:?button_device = false
-
     @editable
     MaxHealth:float = 100.0
 
@@ -31,12 +27,17 @@ crystal_component<public> := class<final_super>(component):
 
     OnBeginSimulation<override>():void =
         (super:)OnBeginSimulation()
-        if (Health := Entity.GetComponent[health_component], Button := HitButton?):
-            Health.AddHealthPool(health_pool_entry{Tag := crystal_health_tag{}, CurrentValue := MaxHealth, MaxValue := MaxHealth})
+        if:
+            Health := Entity.GetComponent[health_component]
+            Interactable := Entity.GetComponent[interactable_component]
+        then:
+            # シーンに入り直したときに、2回足さない
+            if (not Health.GetHealthPool[crystal_health_tag]):
+                Health.AddHealthPool(health_pool_entry{Tag := crystal_health_tag{}, CurrentValue := MaxHealth, MaxValue := MaxHealth})
             set Subscriptions = array:
                 Health.OnDamaged.Subscribe(OnDamaged)
                 Health.OnDied.Subscribe(OnDied)
-                Button.InteractedWithEvent.Subscribe(OnHit)
+                Interactable.SucceededEvent.Subscribe(OnHit)
 
     OnEndSimulation<override>():void =
         for (Subscription : Subscriptions):
@@ -58,9 +59,13 @@ crystal_component<public> := class<final_super>(component):
         Entity.RemoveFromParent()
 ```
 
+クリスタルのentityに、メッシュ、`health_component`、[basic_interactable_component](../../Verse/basic_interactable_component/README.md)、このcomponentの4つを付けて使います。
+
 ダメージを与える関数はありません。[damage_event](../damage_event/README.md)を作り、相手のentityの`SendUp`で送ります。回復は[healing_event](../healing_event/README.md)を同じように送ります。
 
 体力が無くなっても、entityは自動では消えません。`OnDied`で見た目を消す、報酬を出す、といった続きを自分で書きます。
+
+v44.00では、一部の武器の弾はentityに当たってもダメージになりません。武器で壊せる物にするときは、使う武器で減るかを先に確かめましょう。
 
 ## 動きと注意点
 ### 複数のプール

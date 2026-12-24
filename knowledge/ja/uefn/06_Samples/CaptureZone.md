@@ -120,7 +120,7 @@ capture_zone_component<public> := class<final_super>(component):
 ```
 答えは「このチーム」か「決まらない」の2つなので、`logic`とチームを別々に返さず、`<decides>`で失敗させています。呼ぶ側は`if (Team := GetSoleTeam[]):`と書くだけで、決まらなかったときのチームを間違って使うことがありません。
 
-`<transacts>`も要ります。関数の中で`Teams`という変数を書き換えていて、しかも`if`の条件から呼ばれるためです。`<decides>`だけだと巻き戻せない関数（no_rollback）のままなので、`if`の条件に書いた所がV3512になります（[decides](../../verse-language/decides.md)）。
+`<transacts>`も要ります。関数の中で`Teams`という変数を書き換えていて、しかも`if`の条件から呼ばれるためです。`<decides>`だけだとロールバックできない関数（no_rollback）のままなので、`if`の条件に書いた所がV3512になります（[decides](../../verse-language/decides.md)）。
 
 最後の2行は、`Teams.Length = 1`が条件、`Teams[0]`が戻り値です。0チームも2チームも、同じ1行で関数ごと失敗します。
 
@@ -141,7 +141,7 @@ capture_zone_component<public> := class<final_super>(component):
 
 `not Teams.Find[Team]`は、まだ数えていないチームだけを通す条件です。`do:`で足した結果は次の回の条件から見えるので、同じチームの2人目はここで外れます。
 
-書き換えを`do:`に置いているのにも理由があります。条件の中は失敗コンテキストで、失敗した回の`set`は巻き戻ります。条件は調べるだけ、書き換えは`do:`だけ、と分けておくと、どこまで残るのかを考えずに済みます（[for](../../verse-language/for.md)）。
+書き換えを`do:`に置いているのにも理由があります。条件の中は失敗コンテキストで、失敗した回の`set`はロールバックされます。条件は調べるだけ、書き換えは`do:`だけ、と分けておくと、どこまで残るのかを考えずに済みます（[for](../../verse-language/for.md)）。
 
 条件に並べるか、`do:`の中で`if`にするかは、「外れた物に何かするか」で決めています。ここでは外れた体に用が無いので、条件に並べて`do:`ごと飛ばします。外れた体を光らせる、のような処理があるなら、`do:`の中で`if` / `else`に分けます。
 
@@ -167,7 +167,7 @@ capture_zone_component<public> := class<final_super>(component):
         set Occupants = for (Body : Occupants, Body <> Other):
             Body
 ```
-`for`は、本体の値を集めた配列を返す式です。条件を「残す物」にすると、それがそのまま新しい配列になります。添字を探して`RemoveElement`する書き方と比べて、見つからない場合の分岐が要らず、同じ物が2つ入っていても全部外れます。
+`for`は、本体の値を集めた配列を返す式です。条件を「残す物」にすると、それがそのまま新しい配列になります。インデックスを探して`RemoveElement`する書き方と比べて、見つからない場合の分岐が要らず、同じ物が2つ入っていても全部外れます。
 
 `Step`でも同じ形で、シーンから消えた体を外しています。退出のイベントが来なかったときの備えです。
 
@@ -182,7 +182,7 @@ capture_zone_component<public> := class<final_super>(component):
 ### loopをOnSimulateに置く
 `loop`を`spawn`で始めず`OnSimulate`の中に書いているのは、componentが終わるときに一緒に止まるからです。`spawn`で始めた処理はcomponentとは別に動き続けるので、止める仕組みを自分で足すことになります。
 
-一方、`Subscribe`は自動では外れません。戻り値の`cancelable`を`Subscriptions`に持っておき、`OnEndSimulation`で解除しています（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+一方、`Subscribe`は自動では外れません。戻り値の`cancelable`を`Subscriptions`に持っておき、`OnEndSimulation`で解除しています（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 外にはlistenableだけを見せる
 ```verse
@@ -193,7 +193,7 @@ capture_zone_component<public> := class<final_super>(component):
     CapturedEvent<public>():listenable(team) =
         CapturedSignal
 ```
-`event`をそのまま公開すると、外のコードからも`Signal`でき、占領していないのに「占領した」と知らせられてしまいます。`listenable`は待つことと購読することしかできない型なので、公開するのはこちらだけにします。
+`event`をそのまま公開すると、外のコードからも`Signal`でき、占領していないのに「占領した」と知らせられてしまいます。`listenable`は待つこととサブスクライブすることしかできない型なので、公開するのはこちらだけにします。
 
 旗の色や音は、このイベントを受ける側に置きます。見た目を変えても、占領の決まりには触らずに済みます。
 
@@ -204,7 +204,7 @@ capture_zone_component<public> := class<final_super>(component):
 1. entityを作り、範囲にしたいメッシュ（当たりが重なり（Overlap）になるもの）を付けます。
 2. 同じentityに`capture_zone_component`を付けます。
 3. `CaptureSeconds`を決めます。
-4. 占領されたときの演出は、別のcomponentから`CapturedEvent`を購読して作ります。
+4. 占領されたときの演出は、別のcomponentから`CapturedEvent`をサブスクライブして作ります。
 
 ## 「こうしたい」のとき
 ### 離れたら進みを戻したい

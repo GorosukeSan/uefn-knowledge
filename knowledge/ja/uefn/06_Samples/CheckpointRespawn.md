@@ -62,7 +62,7 @@ checkpoint_respawn_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 開始時に、区間ごとのトリガーを「何番目か」を持たせた`stage_listener`で購読します。
+1. 開始時に、区間ごとのトリガーを「何番目か」を持たせた`stage_listener`でサブスクライブします。
 2. 触れられたら、`agent`を`player`にして`Reach`へ渡します。
 3. `Reach`は今までより先の区間のときだけ番号を覚え、`Register`で復帰する場所を登録します。
 4. 抜けた人の記録は`Forget`で消します。
@@ -76,9 +76,9 @@ stage_listener := class:
     Owner:checkpoint_respawn_device
     Index:int
 ```
-`TriggeredEvent`がハンドラに渡すのは`?agent`だけで、どのトリガーから来たかは分かりません。そこで区間の数だけ小さなobjectを作り、番号を持たせてそのメソッドを購読しています。区間ごとのハンドラを手で書き並べる必要がなく、`Stages`の要素を増やすだけでコースを延ばせます。
+`TriggeredEvent`がハンドラに渡すのは`?agent`だけで、どのトリガーから来たかは分かりません。そこで区間の数だけ小さなobjectを作り、番号を持たせてそのメソッドをサブスクライブしています。区間ごとのハンドラを手で書き並べる必要がなく、`Stages`の要素を増やすだけでコースを延ばせます。
 
-戻り値の`cancelable`は配列に持っておき、`OnEnd`で解除します（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+戻り値の`cancelable`は配列に持っておき、`OnEnd`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 「未登録」は-1にそろえる
 `Best := Progress[Player] or -1`は、mapに無いときの値を-1にしています。最初の区間の番号は0なので、初めて触れた人も「今より先」の1本の比較で通ります。「まだ無い場合」の分岐を別に書かずに済むわけです（[or](../../verse-language/or.md)）。
@@ -88,9 +88,9 @@ stage_listener := class:
         if (Index > Best, Stage := Stages[Index], set Progress[Player] = Index):
             Stage.Checkpoint.Register(Player)
 ```
-3つのどれが外れても「何もしない」で同じなので、段を重ねずに1つにまとめています。条件は左から調べるため、引き返して古いトリガーを踏んだだけなら最初の比較で終わり、書き換えには進みません。`set`はいちばん後ろなので、区間を取り出せなかったときに番号だけ進むこともありません。後ろに条件を足しても、そこで失敗すれば`set`は巻き戻ります（[if](../../verse-language/if.md)）。
+3つのどれが外れても「何もしない」で同じなので、段を重ねずに1つにまとめています。条件は左から調べるため、引き返して古いトリガーを踏んだだけなら最初の比較で終わり、書き換えには進みません。`set`はいちばん後ろなので、区間を取り出せなかったときに番号だけ進むこともありません。後ろに条件を足しても、そこで失敗すれば`set`はロールバックされます（[if](../../verse-language/if.md)）。
 
-一方、`Register`は条件に並べられません。効果指定の無い関数は巻き戻せないため、失敗コンテキストでは呼べないからです。調べて確定させる所までを条件、デバイスを動かす所を本体、と分かれます。
+一方、`Register`は条件に並べられません。効果指定の無い関数はロールバックできないため、失敗コンテキストでは呼べないからです。調べて確定させる所までを条件、デバイスを動かす所を本体、と分かれます。
 
 ### 抜けた人は、残す物でmapを作り直す
 ```verse
@@ -141,7 +141,7 @@ if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
 
 - `Register`は、デバイスの設定によってはインベントリを消します。武器やアイテムを持たせる島では、設定を確かめてください。
 - v44.00のセッションでは、同じ人を2回`Register`すると、`GetRegisteredAgents`に2回入りました。人数を数える用途には使わないでください。
-- デバイスが無効の間の`Register`は無視されます（[Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md)）。
+- デバイスが無効の間の`Register`は無視されます（[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md)）。
 
 ## 関連
-[Register](../../verse-api/Fortnite/player_checkpoint_device/Register.md) ／ [FallReset](FallReset.md) ／ [TeleportGate](TeleportGate.md)
+[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) ／ [FallReset](FallReset.md) ／ [TeleportGate](TeleportGate.md)

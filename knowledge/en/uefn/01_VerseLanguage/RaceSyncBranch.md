@@ -148,7 +148,9 @@ OnSimulate<override>()<suspends>:void =
 ```
 
 ### 5. branch to run a sub-task within a stage in the background
-A `branch:` is cancelled automatically when the parent suspends function ends. Use it for a sub-timer within a stage ("hide the guidance text after N seconds") while the main body keeps waiting.
+Use `branch:` for work that only runs alongside the rest of the function, such as a sub-timer within a stage ("hide the guidance text after N seconds") while the main body keeps waiting. It is cancelled automatically when the caller's task ends or is cancelled.
+
+If the function containing the branch ends first, the work stops there in a session with "Use Verse VM" off, and keeps running while the caller's task continues with it on (v44.10). If the function may return before the sub-timer finishes, start the timer with `spawn` (section 5 of [ConcurrencyRules](ConcurrencyRules.md)).
 
 ### 6. Waiting for "any one" of an array of any length: recursive bisecting race
 ```verse
@@ -176,7 +178,7 @@ To know which element won, make `F` an adapter that also returns an ID, such as 
 - race starts the branches from the top, and as soon as one branch completes without suspending, the race is decided and later branches are not started. The incident in 1 comes from this.
 - For a race with a timeout that returns `option{V}` and `false`, state the return type explicitly as `?t` (otherwise it widens to `comparable` and cannot be unwrapped with `?`). If both branches already have the same type, as with `Cleared` in 2, there is no problem.
 - `rush` does not cancel losing branches. Do not confuse it with race.
-- A branch is cancelled when the enclosing function exits. Use spawn for work that must run to the end. Writing branch / rush directly in a loop body gives 3552.
+- A `branch` can stop when its function or the caller's task ends. Use spawn for work that must run to the end. Writing branch / rush directly in a loop body gives 3552.
 - sync needs two or more branches that can suspend (3538). The form in 4 works because both are suspends.
 - A `return` written directly in a branch returns from the whole function. At build time: a race as the last expression of a function gives 3534, a `break` in a race branch inside a loop gives 3581, and return / break inside a branch gives 3556 (-> [ConcurrencyRules](ConcurrencyRules.md)). Do not write them in branches; receive the winner's value and branch outside.
 - Details -> [ConcurrencyRules](ConcurrencyRules.md).

@@ -1,7 +1,18 @@
 # change_equipped_result
 
-> Summary: change_equipped_result
+> Summary: Tells you whether an item was drawn or put away. It arrives on `ChangeEquippedEvent` of `item_component`.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Itemization`
+
+## When to use it
+Use it for items that glow or speed the player up only while held. One event covers both directions, so branch on `IsItemEquipped`.
+
+```verse
+OnChanged(Result:change_equipped_result):void =
+    if (Result.IsItemEquipped?):
+        StartEffect()
+    else:
+        StopEffect()
+```
 
 ## Declaration
 ```verse
@@ -12,10 +23,10 @@ change_equipped_result<native><public> := class<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `ItemComponent` | `ItemComponent<native><public>:item_component` |  |
-| `IsItemEquipped` | `IsItemEquipped<native><public>:logic` |  |
+| `ItemComponent` | `item_component` | The item whose state changed. |
+| `IsItemEquipped` | `logic` | `true` when equipped, `false` when put away. |
 
-## Notes
-- Cannot be used directly from user code because of `<epic_internal>`.
+## Related
+- [item_component](../item_component/README.md)

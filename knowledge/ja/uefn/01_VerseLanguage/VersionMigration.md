@@ -25,14 +25,14 @@ v42.40 → v43.00のdigestの差分とリリースノート、実機での結果
 #### 2-1. 汎用APIと言語
 | 変更 | 内容 | 対応 |
 |---|---|---|
-| `event`の購読 | `event(t)`が`listenable(t)`を継承し、`Subscribe(Callback(:t):void)<transacts>:cancelable`を追加（`@available{MinUploadedAtFNVersion := 4300}`）。`event(int)` / `event()`でSubscribeでき、`listenable(int)`へも代入できる。Cancel後はコールバックが呼ばれない | Awaitループはそのまま使用可能。購読するならcancelableを保持（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)、[SubscriptionLifecycle](SubscriptionLifecycle.md)） |
-| `MakeProxyListenable` / `proxy_listenable` | `MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`。中身を隠してSignalさせない形。proxyのAwait / Subscribeは、元への直接の購読と同じタイミングで値を受け取る | 公開イベントは「非公開event ＋ 公開listenable」（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の3） |
+| `event`のサブスクライブ | `event(t)`が`listenable(t)`を継承し、`Subscribe(Callback(:t):void)<transacts>:cancelable`を追加（`@available{MinUploadedAtFNVersion := 4300}`）。`event(int)` / `event()`でSubscribeでき、`listenable(int)`へも代入できる。Cancel後はコールバックが呼ばれない | Awaitループはそのまま使用可能。サブスクライブするならcancelableを保持（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)、[SubscriptionLifecycle](SubscriptionLifecycle.md)） |
+| `MakeProxyListenable` / `proxy_listenable` | `MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`。中身を隠してSignalさせない形。proxyのAwait / Subscribeは、元への直接のサブスクライブと同じタイミングで値を受け取る | 公開イベントは「非公開event ＋ 公開listenable」（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の3） |
 | `agent_group.AddMember` / `RemoveMember` | 戻り値が`result(comparable, …_error)` → `result(void, …_error)`。リリースノートに記載なし | **戻り値を変数に受けるだけ、または`GetSuccess[]`で成否を見るだけなら直さなくて大丈夫**。成功値を`comparable`として使っていた場合だけ修正 |
 | `tag_view` / `GetTags` | `tag_view`と`creative_object_interface.GetTags()`に`@deprecated`（移行先は`has_tags`）。`tag_search_criteria`も非推奨 | 警告が出る。entity / creative objectの`has_tags`（`ContainsTag[型]`など）か`FindCreativeObjectsWithTag(型)`へ |
 | 配列の`Last[]` | `(Input:[]t).Last()<computes><decides>:t`（空なら失敗）と`Last(OffsetFromLast:int)`（`Length <= OffsetFromLast`か負で失敗）。`@available{4300}`。`[1,2,3].Last[]`=3、`Last[1]`=2、空配列と`Last[3]`は失敗 | 自作の`Last[]`拡張は3532 / 3518で衝突するので、名前を変える（→ [NameResolutionAndModules](NameResolutionAndModules.md)） |
 | `clock` / `SecondsSinceEpochClock` | `clock := interface<computes><epic_internal>`、メソッドは`GetSeconds()<reads>:float`だけ。`SecondsSinceEpochClock:clock`はUnix秒で、`GetSecondsSinceEpoch()`と同じ値 | clockは`<epic_internal>`なので自作できない（3593）。経過時間は`GetSimulationElapsedTime()` |
 | `timer`（`@experimental`） | `timer := class(clock, playable)`。`@editable ReferenceClock:clock`、`@editable var PlayRate / StartSeconds / EndSeconds:float`、`SetSeconds(NewSeconds:float):void`、`GetSeconds<override><final>()<reads>:float`。`ReferenceClock := SecondsSinceEpochClock`で作成でき、終点で`StopEvent(Finished)`、Stopで開始値に戻る | 使い方は[TimerAndPlayable](TimerAndPlayable.md)。BuildAllで2304は出ないが、`@experimental`なので公開する島では使わない |
-| `playable`（`@experimental`） | `Play()` / `Pause()` / `Resume()` / `Stop()`（すべて`:void`、指定子なし）、`var<protected> IsPlaying<public>` / `IsPaused<public>:logic`、`PlayEvent` / `PauseEvent` / `ResumeEvent:listenable()`、`StopEvent:listenable(playable_stop_reason)`。実装側は`<protected>`の`SignalablePlayEvent`などをSignal。自作クラスで実装でき、購読側に届く | `playable_stop_reason`は`enum<open>`（Explicit / Finished）なのでcaseに`_`が必要（→ [TimerAndPlayable](TimerAndPlayable.md)の4） |
+| `playable`（`@experimental`） | `Play()` / `Pause()` / `Resume()` / `Stop()`（すべて`:void`、指定子なし）、`var<protected> IsPlaying<public>` / `IsPaused<public>:logic`、`PlayEvent` / `PauseEvent` / `ResumeEvent:listenable()`、`StopEvent:listenable(playable_stop_reason)`。実装側は`<protected>`の`SignalablePlayEvent`などをSignal。自作クラスで実装でき、サブスクライブ側に届く | `playable_stop_reason`は`enum<open>`（Explicit / Finished）なのでcaseに`_`が必要（→ [TimerAndPlayable](TimerAndPlayable.md)の4） |
 | `awaitable` | `<native>`が外れただけ（使い方は同じ） | なし |
 | `timeline_element.Order` | `/Verse.org/Timeline`の要素に`@editable Order:rational`。Begin / Updateは昇順、Endは降順 | → [TimerAndPlayable](TimerAndPlayable.md)の5 |
 | `Diagnostics.export_metadata` | `<epic_internal>`のattribute。自作コードに`@export_metadata`を書くと3593 | 使わない |
@@ -40,7 +40,7 @@ v42.40 → v43.00のdigestの差分とリリースノート、実機での結果
 | フィールド初期化での参照 | 前に宣言した`<final>`で非`@editable`のフィールドを初期化式で参照可能 | → [ClassInitialization](ClassInitialization.md) |
 | persistent varの上限 | **プロジェクト全体で6個**、クラス以外の値のweak_mapは3個まで（3502）。リリースノートの「1モジュールあたり4 → 6」はモジュール単位に読めて誤解しやすい | → [WeakMapScopes](WeakMapScopes.md)の5 |
 
-##### 使用例: eventの購読と配列のLast
+##### 使用例: eventのサブスクライブと配列のLast
 
 ```verse
 using { /Verse.org/Simulation }
@@ -179,7 +179,7 @@ componentの付け替え（構築したentity以外への`AddComponents`、entit
 
 entity / prefabの名前は、Verseの識別子の規則に従います（空白と先頭の数字は不可）。新しく作るモノから適用されます。
 
-Skeletal Meshをmesh componentにするプロジェクト設定もあります。新規プロジェクトは既定でONで、一度ONにすると戻せません。ONにするとassetの名前が`SK_X_asset`になり、`SK_X`を渡していたコードは3509になります。今あるプロジェクトは、ONにしなければ影響ありません。
+Skeletal Meshをmesh componentにするプロジェクト設定もあります。新規プロジェクトはデフォルトでONで、一度ONにすると戻せません。ONにするとassetの名前が`SK_X_asset`になり、`SK_X`を渡していたコードは3509になります。今あるプロジェクトは、ONにしなければ影響ありません。
 
 ジェネレーターだけの`first{X : Xs}`は、失敗する可能性がある式になりました。`set`の右辺とmapリテラルのキーには置けず3502になるので、先に定数へ入れてください。
 

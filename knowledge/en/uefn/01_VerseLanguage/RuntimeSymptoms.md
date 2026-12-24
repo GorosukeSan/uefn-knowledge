@@ -107,7 +107,7 @@ This component counts button presses.
 | "Close after 3 seconds" also closes the next display | A delayed task from an earlier `spawn` is still running | Advance a generation number, and act only if it is still the same on waking | [SpawnGenerationGuard](SpawnGenerationGuard.md), section 1 |
 | A display or flag stays on and is not restored | The path for leaving or being interrupted skips the cleanup | Write `defer` right after starting, then wait with `race` | [DeferCleanup](DeferCleanup.md), section 1 |
 | You wrote a `defer`, but the cleanup does not run | In a session without Verse VM, the task was stopped while waiting in a `race`, `sync` or `rush` in the same function as the `defer` (v44.10) | Move the `race` to another function and call it from the function that has the `defer` | [DeferCleanup](DeferCleanup.md), section 4 |
-| Saving or sending disappears halfway | It was started with `branch`, which is cancelled when the enclosing function exits | Start work that must finish with `spawn` | [ConcurrencyRules](ConcurrencyRules.md), section 5 |
+| Saving or sending disappears halfway | It was started with `branch`, which is cancelled when the caller's task ends. In a session with "Use Verse VM" off, it stops as soon as the function containing the `branch` ends (v44.10) | Start work that must finish with `spawn` | [ConcurrencyRules](ConcurrencyRules.md), section 5 |
 | All Verse on the island stops | A `loop` with no wait and no `break`, a `loop` that waits in only one branch of an `if`, self-recursion, a cycle of `scene_event`s and so on | List the places that match these shapes with a script, then read them | [ControlFlowPitfalls](ControlFlowPitfalls.md), section 8 |
 
 ### Screens and buttons

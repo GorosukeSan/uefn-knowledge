@@ -24,11 +24,11 @@ clarity_reader_component<public> := class<final_super>(component):
 
     # detector の Subscribe で、この entity を受け手にしておく
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Sight := sight_detection_event[SceneEvent]):
-            case (Sight.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Sight}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Sight := sight_detection_event[SceneEvent]
+            Sight.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Sight}
         false
 
     # もう見えていなければ失敗する

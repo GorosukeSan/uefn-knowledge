@@ -41,17 +41,17 @@ CineCameraを`add_actors`すると、Camera Cutトラックも自動で付きま
 
 ## 書き出す（MRQ / MRG）
 
-MovieRenderPipelineは既定で無効なので、有効にして再起動してください。
+MovieRenderPipelineはデフォルトで無効なので、有効にして再起動してください。
 
 1. `MoviePipelineQueueSubsystem`のキューに`create_job_from_sequence`します。
 2. `apply_default_configuration_type_to_job`を呼びます。`get_basic_config()`の`override_*`をTrueにしてから、出力先や解像度などを入れます。
 3. `render_queue_with_executor(unreal.MoviePipelinePIEExecutor)`を呼びます。
 
-新しいジョブの既定は、項目を絞った**Basic**設定です。この手順で、640×360のPNGを10フレーム書き出せました。
+新しいジョブのデフォルトは、項目を絞った**Basic**設定です。この手順で、640×360のPNGを10フレーム書き出せました。
 
 グラフを使う場合は`set_graph_preset`です。パストレーサー、時間方向のサンプル数、ウォームアップ、CVar、レイヤーごとの差し替えなどのノードがあります。パストレーサーのノードのクラス名は`MovieGraphPathTracerRenderPassNode`です。古い名前を書いた説明もあるので注意してください。
 
-MovieRenderPipelineToolset（Experimental、既定で無効）は、専用ツールではなく手順の説明だけです。実際の操作は、Pythonの実行ツールでAPIを直接呼びます。
+MovieRenderPipelineToolset（Experimental、デフォルトで無効）は、専用ツールではなく手順の説明だけです。実際の操作は、Pythonの実行ツールでAPIを直接呼びます。
 
 ## シーケンスからVerseを呼ぶ
 
@@ -63,7 +63,7 @@ MovieRenderPipelineToolset（Experimental、既定で無効）は、専用ツー
 
 ## フレーム番号の単位
 
-データは、Level Sequence → MovieScene → バインディング → トラック → セクション → チャンネル → キーの順に入っています。フレーム番号はTick Resolution（既定24000 fps）で保存されて、UIではDisplay Rate（既定30 fps）で扱います。
+データは、Level Sequence → MovieScene → バインディング → トラック → セクション → チャンネル → キーの順に入っています。フレーム番号はTick Resolution（デフォルト24000 fps）で保存されて、UIではDisplay Rate（デフォルト30 fps）で扱います。
 
 ハマりやすいのは単位の混在です。範囲とキーはDisplay Rateですが、Pre-rollとPost-rollはTickです。また、範囲の終わりは含まれないので、上の例の0〜300は299フレームまでになります。
 

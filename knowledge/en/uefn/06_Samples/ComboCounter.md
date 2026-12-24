@@ -198,7 +198,7 @@ The map is written before `spawn`. A spawned task runs on the spot until its fir
 ```
 A stored multiplier would have to be updated both when the combo grows and when it breaks. Computing it from the count every time cannot drift. With the defaults, 5 in a row gives 1.5x, 10 gives 2x, and the cap is 3x.
 
-`Quotient[]` fails when `HitsPerStep` is 0. The `else` then returns 1.0, so points are still awarded with a wrong setting ([Quotient](../../verse-api/Verse/Verse/Quotient.md)).
+`Quotient[]` fails when `HitsPerStep` is 0. The `else` then returns 1.0, so points are still awarded with a wrong setting ([Quotient](../../verse-api/Verse/Verse/README.md)).
 
 `GetCount` and `GetMultiplier` are `<transacts>`, so they can be called from an `if` condition, for example "if there are 10 or more in a row".
 

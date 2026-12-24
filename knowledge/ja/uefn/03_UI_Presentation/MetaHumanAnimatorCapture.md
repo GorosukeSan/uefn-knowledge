@@ -68,9 +68,9 @@ UEFNでは、アシスタント（またはMCP経由の外部エージェント�
 
 Content BrowserのAll > Content > CaptureManager > Importsに、capture dataアセットができます。
 
-既定の変換はWindows Media Frameworkです。FFmpegにすると対応形式が広がり、fpsが不正になる危険も減ります。Live Link HubのSettings > Plugins > Capture ManagerでUse Third Party Encoderをオンにして、ffmpeg.exeのパスを入れます。
+デフォルトの変換はWindows Media Frameworkです。FFmpegにすると対応形式が広がり、fpsが不正になる危険も減ります。Live Link HubのSettings > Plugins > Capture ManagerでUse Third Party Encoderをオンにして、ffmpeg.exeのパスを入れます。
 
-次にソルブです。Content BrowserでMetaHuman > MetaHuman Performanceを作り、Footage Capture Dataに取り込んだ映像を入れます。既定では顔だけなので、必要に応じて変えます。
+次にソルブです。Content BrowserでMetaHuman > MetaHuman Performanceを作り、Footage Capture Dataに取り込んだ映像を入れます。デフォルトでは顔だけなので、必要に応じて変えます。
 
 | やりたいこと | 設定 |
 |---|---|

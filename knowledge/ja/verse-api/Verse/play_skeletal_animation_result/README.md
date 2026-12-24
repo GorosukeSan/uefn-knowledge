@@ -1,7 +1,27 @@
 # play_skeletal_animation_result
 
-> 要約: スケルタルアニメーション再生の結果を表す構造体。`Animation` と `Easeable` を持つ。
+> 要約: `PlaySkeletalAnimation[]`の戻り値です。始めたアニメーションを、あとで止めるために取っておきます。実験的機能なので、公開する島では使えません。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+座っている間だけ流す、話しかけられたらやめる、のように、終わりをこちらで決めたいアニメーションで使います。最後まで流すだけなら、受け取らなくて構いません。
+
+## 使い方
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Interruptedが届いたら、なめらかに元の姿勢へ戻す
+PlayUntil<public>(Actor:entity, Idle:skeletal_animation, Interrupted:event())<suspends>:void =
+    if (Playing := Actor.PlaySkeletalAnimation[Idle]):
+        Interrupted.Await()
+        Playing.Easeable.EaseOut()
+```
+
+## 動きと注意点
+- `EaseOut()`は、止まりかけのときや、もう止まったあとに呼んでも害はありません（digest）。終わったかどうかを調べずに呼べます。
+- ブレンドにかける時間は、再生するときの`EaseOutWindow`で決めるか、`EaseOut`に[easing_window](../easing_window/README.md)を渡して決めます。
 
 ## 宣言
 ```verse
@@ -19,19 +39,10 @@ play_skeletal_animation_result<public> := struct<epic_internal>:
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Animation` | `Animation:skeletal_animation` | 再生された skeletal_animation。 |
-| `Easeable` | `Easeable:easeable` | ブレンドの制御に使う easeable インターフェイス。 |
+| `Animation` | `skeletal_animation` | 再生したアニメーション。 |
+| `Easeable` | `easeable` | 再生を終わらせるときに使うインターフェイス。 |
 
-## 注意点
-- 実験的（`@experimental`）な機能。`<epic_internal>` のためユーザーコードからは直接使えない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-Play(E:entity, A:skeletal_animation)<transacts>:void =
-    if (R := E.PlaySkeletalAnimation[A]):
-        R.Easeable.EaseOut(easing_window{Duration := 1.0})
-```
+## 関連
+- [skeletal_animation](../skeletal_animation/README.md)

@@ -54,7 +54,7 @@ MCPの`ValkyrieFortniteToolset.MemoryCalculationToolset`は、計算済みの結
 自作メッシュの複雑さは、メッシュエディタのNanite SettingsにあるKeep Triangle Percentで下げます。静的メッシュの頂点数の警告には従ってください（[EditorLaunchAndMigration](EditorLaunchAndMigration.md)）。
 
 ### 4. Memory Snapshot（実行中のメモリの内訳）
-実行中の内訳を見るときは、Spatial ProfilerのMemory Usageを選んで、Take Snapshotします。使うには、Launch SessionのメニューのMonitor Performanceをオン（既定）にして、セッションを始める前に有効にしておいてください。
+実行中の内訳を見るときは、Spatial ProfilerのMemory Usageを選んで、Take Snapshotします。使うには、Launch SessionのメニューのMonitor Performanceをオン（デフォルト）にして、セッションを始める前に有効にしておいてください。
 
 対象は、ローカル起動のPCクライアントとモバイルのクライアントです。リモートPCやコンソールのセッションでは使えません。
 
@@ -64,7 +64,7 @@ MCPの`ValkyrieFortniteToolset.MemoryCalculationToolset`は、計算済みの結
 
 - 永続レベルだけ
 - Scene Graphだけ（entityとcomponent。互いの関係は出ません）
-- プロジェクト外を隠す、参照アクター無しを隠す、推定メモリ無しを隠す（この3つは既定でオンです）
+- プロジェクト外を隠す、参照アクター無しを隠す、推定メモリ無しを隠す（この3つはデフォルトでオンです）
 - 1 MiB未満・影響1%未満を隠す
 
 詳細のReference Byで参照元がわかって、Jump to AssetやJump to Actorで移れます。
@@ -84,7 +84,7 @@ Spatial Profilerは、位置つきの測定値を2Dのヒートマップで見�
 
 Actor Countは、時間の指標と合わせて読みましょう。Shaders Loaded Countが多いのは、マテリアルが多いか複雑、というサインです。
 
-閾値はプロファイル（Desktop・Console・Mobile・Default）ごとで、セルの集計は既定で中央値です。ヒートマップの向きはクライアントのミニマップと同じで、エディタとは違います。ダブルクリックすると、その場所へ移れます。
+閾値はプロファイル（Desktop・Console・Mobile・Default）ごとで、セルの集計はデフォルトで中央値です。ヒートマップの向きはクライアントのミニマップと同じで、エディタとは違います。ダブルクリックすると、その場所へ移れます。
 
 Loading Rangeなどの表示は、World Settingsと自動では連動しません。設定を変えた場合は、手で合わせてください。
 

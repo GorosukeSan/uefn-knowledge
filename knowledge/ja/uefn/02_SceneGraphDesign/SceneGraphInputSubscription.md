@@ -7,11 +7,11 @@
 
 これまでの入力は、`GetPlayerInput[Player]`、`AddInputMapping`、`GetInputEvents(Action)`と進んで、各イベントをAwaitやSubscribeする形でした。そのため、メニューやHUDとゲーム操作が同じ入力を取り合う場合の順番は、自分で管理するしかありませんでした。
 
-Scene Graph Inputでは、`player_input.Subscribe(entity, 優先度)`で購読すると、入力がscene_eventとしてentityに届きます。優先度の高い順に配られて、受け手がconsumeすれば、下に流さないこともできます。
+Scene Graph Inputでは、`player_input.Subscribe(entity, 優先度)`でサブスクライブすると、入力がscene_eventとしてentityに届きます。優先度の高い順に配られて、受け手がconsumeすれば、下に流さないこともできます。
 
 場所は`/Verse.org/Input`で、`@available{MinUploadedAtFNVersion := 4400}`と`@experimental`が付いています。v43.12まではUEFNにありませんでした。
 
-公開する島では使えないので、公開する場合は、これまでの`GetInputEvents`の購読を使ってください。
+公開する島では使えないので、公開する場合は、これまでの`GetInputEvents`のサブスクライブを使ってください。
 
 ## 使い方
 
@@ -19,7 +19,7 @@ Scene Graph Inputでは、`player_input.Subscribe(entity, 優先度)`で購読�
 
 | 宣言 | 内容 |
 |---|---|
-| `player_input.Subscribe<public>(E:entity, Priority:rational)<transacts>:cancelable` | Eにこのプレイヤーの入力の`input_event`を届けます。Priorityの大きい順に配り、同じPriorityは購読した順です。cancelするまで続きます。Eがシーンの外にいる間は届かず、戻れば購読し直さなくても届きます |
+| `player_input.Subscribe<public>(E:entity, Priority:rational)<transacts>:cancelable` | Eにこのプレイヤーの入力の`input_event`を届けます。Priorityの大きい順に配り、同じPriorityはサブスクライブした順です。cancelするまで続きます。Eがシーンの外にいる間は届かず、戻ればサブスクライブし直さなくても届きます |
 | `player_input.AddMapping<public>(InputMapping)<transacts>:cancelable` | input_mappingを有効にします。呼ぶたびに1つ保持して、全部の保持が外れるまで有効のままです。cancelで外れるのは、その呼び出しの分だけです。`RemoveInputMapping`では、この保持は外れません |
 | `input_event(t) := class<epic_internal>(scene_event)` | `Player`、`Action:input_action(t)`、`Value:t`、`Phase:input_evaluation_phase`、`ElapsedSeconds` |
 | `logic_input_event` / `float_input_event` / `vector_input_event` | 受けるときはこの3つにキャストします。総称の`input_event(t)`には直接マッチできません |
@@ -50,7 +50,7 @@ menu_input_component<public> := class<final_super>(component):
     HandlePress(Player:player):void =
         Close()
 
-    # 呼ぶ側: メニューを開く処理から呼ぶ。購読と mapping の保持を取る
+    # 呼ぶ側: メニューを開く処理から呼ぶ。サブスクライブと mapping の保持を取る
     Open<public>(Player:player):void =
         if (Input := GetPlayerInput[Player], Mapping := MenuMapping?):
             set Subs = array{Input.Subscribe(Entity, InputPriorities.Menu), Input.AddMapping(Mapping)}
@@ -63,9 +63,9 @@ menu_input_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-メニューを開くときに購読とmappingを取って、閉じるときに両方cancelする例です。押されたら`OnReceive`がtrueを返してconsumeするので、下の優先度には届きません。
+メニューを開くときにサブスクライブしてmappingを取り、閉じるときに両方cancelする例です。押されたら`OnReceive`がtrueを返してconsumeするので、下の優先度には届きません。
 
-購読と`AddMapping`はcancelableを返すので、開いている間だけ持っておきます。閉じるときや終了のときにCancelしてください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)と同じ扱いです）。
+サブスクライブと`AddMapping`はcancelableを返すので、開いている間だけ持っておきます。閉じるときや終了のときにCancelしてください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)と同じ扱いです）。
 
 `AddMapping`は参照カウントなので、複数の画面が同じmappingを使っても大丈夫です。先に閉じた側が、相手の分まで外すことはありません。これまでの`AddInputMapping` / `RemoveInputMapping`とは混ぜないでください。
 
@@ -91,13 +91,13 @@ consumeしたイベントは、`GetInputEvents`のdelegateにも届きません�
 
 mappingの中の、**名前の無いアクションのイベントも来ます。** 必ず`Event.Action`を確かめて振り分けてください。mappingの優先度は設定できません。
 
-購読の寿命にもクセがあります。entityを`RemoveFromParent()`すると受信は止まりますが、購読は残るので、戻せばまた受けます。`cancel`は2回呼んでも、プレイヤーが去った後に呼んでも安全です。
+サブスクライブの寿命にもクセがあります。entityを`RemoveFromParent()`すると受信は止まりますが、サブスクライブは残るので、戻せばまた受けます。`cancel`は2回呼んでも、プレイヤーが去った後に呼んでも安全です。
 
-**entityとその子の両方を購読しないでください。** イベントは購読したentityから下へ流れるので、子が2回受けることになります。
+**entityとその子の両方をサブスクライブしないでください。** イベントはサブスクライブしたentityから下へ流れるので、子が2回受けることになります。
 
-`PlayerRemovedEvent`は、セッション開始時にも来ることがあります。後片付けの前に、`not Player.IsActive[]`を確かめてください。
+`PlayerRemovedEvent`は、セッション開始時に、まだいる人の分が届くこともあります（公式ドキュメント）。後片付けの前に、その人が`GetPlayers()`の一覧に入っていないことを確かめてください。抜けた人の`Player.IsActive[]`は、この時点ではまだ成功するので使えません。
 
-Fortniteの標準操作でだけ有効なアクションは、そのアクションを含むmappingを`AddMapping`で有効にしないと、購読に何も届きません。
+Fortniteの標準操作でだけ有効なアクションは、そのアクションを含むmappingを`AddMapping`で有効にしないと、サブスクライブに何も届きません。
 
 ほかに、パケット落ちで入力が欠ける件なども、v44.00で修正が告知されています。
 

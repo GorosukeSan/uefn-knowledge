@@ -71,6 +71,9 @@ countdown_hud_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         var NewLabels:[player]text_block = map{}
         for (Key -> Value : Labels, Key <> Player):
             if (set NewLabels[Key] = Value) {}
@@ -173,7 +176,7 @@ countdown_hud_component<public> := class<final_super>(component):
     FinishedEvent<public>():listenable(tuple()) =
         FinishedSignal
 ```
-値の無い`event()`は、`listenable(tuple())`として公開できます。外は待つか購読するだけで、勝手に時間切れにはできません。
+値の無い`event()`は、`listenable(tuple())`として公開できます。外は待つかサブスクライブするだけで、勝手に時間切れにはできません。
 
 `Signal`はためておかれないので、待つ側は時間切れより前に待ち始めてください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。直後の`break`で、2回目は鳴りません。
 
@@ -182,7 +185,7 @@ countdown_hud_component<public> := class<final_super>(component):
         for (Player -> Root : Roots, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(Root)
 ```
-`OnSimulate`のループはcomponentと一緒に止まりますが、追加した部品と購読は残るので、`OnEndSimulation`で外します。抜けた人は`PlayerRemovedEvent`でmapを作り直して外しておきます。
+`OnSimulate`のループはcomponentと一緒に止まりますが、追加した部品とサブスクライブは残るので、`OnEndSimulation`で外します。抜けた人は`PlayerRemovedEvent`でmapを作り直して外しておきます。
 
 ## 置き方
 1. entityを作り、`countdown_hud_component`を付けます。

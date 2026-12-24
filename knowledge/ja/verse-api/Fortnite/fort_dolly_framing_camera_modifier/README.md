@@ -1,7 +1,22 @@
 # fort_dolly_framing_camera_modifier
 
-> 要約: 対象を、カメラに対して左右の横レール上を動いてフレーミングするカメラモディファイア。`fort_base_framing_camera_modifier` を継承する。
+> 要約: カメラの向きはそのままで、横や縦に動いて相手を画面に収め続けるモディファイアです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+横スクロールや、レールに乗せたカメラのような写し方に使います。カメラの場所を変えたくないなら、[fort_panning_framing_camera_modifier](../fort_panning_framing_camera_modifier/README.md)です。
+
+## 使い方
+横スクロールなら、道の横にカメラを置いて、横だけ動けるようにします。ジャンプしても画面の高さが変わらないので、足場との位置が分かりやすくなります。
+
+```verse
+# Targetはキャラクターのentity
+fort_dolly_framing_camera_modifier:
+    TargetEntities := map{Target => 1.0}
+    CanMoveVertically := false
+```
+
+横と縦は、カメラから見た向きです。前後には動かないので、相手が奥へ行くとそのぶん小さく写ります。画面のどこに収めるかは、[共通の設定](../fort_base_framing_camera_modifier/README.md)で決めます。
 
 ## 宣言
 ```verse
@@ -20,15 +35,11 @@ fort_dolly_framing_camera_modifier<native><public> := class<concrete>(fort_base_
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CanMoveHorizontally` `@editable` | `CanMoveHorizontally<native><public>:logic = external {}` | ドリーが水平方向に動けるかどうか。 |
-| `CanMoveVertically` `@editable` | `CanMoveVertically<native><public>:logic = external {}` | ドリーが垂直方向に動けるかどうか。 |
+| `CanMoveHorizontally` `@editable` | `logic` | 横に動くか。 |
+| `CanMoveVertically` `@editable` | `logic` | 縦に動くか。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `dolly: 前方右の target を TargetEntities に set、初回から理想の構図で Evaluate（入力 BasePos）` → `targets=1 dead=0.100000 delta=(0.000000,0.000000,0.000000) rot=(yaw=0.000000,pitch=0.000000,roll=0.000000)`
-- v44.00: `同じ配置で dolly framing（横も縦も動ける）` → `start=(378,-101,13)y0p0 moved: (378,-101,13)y0p0 (378,-101,13)y0p0 (251,37,0)y0p0 (-55,114,0)y0p0 (-158,139,0)y0p0 (-212,153,0)y0p0 (-220,155,0)y0p0 (-221,155,0)y0p0 (-221,155,0)y0p0 (-221,155,0)y0p0 (-221,155,0)y0p0 (-221,155,0)y0p0 settled=(-221,155,0)y0p0`
-- v44.00: 横へ走るキャラクターを、向きを変えずにカメラを横へ動かして追った。全体 → SceneGraphCameras
+## 関連
+- [fort_base_framing_camera_modifier](../fort_base_framing_camera_modifier/README.md)
+- [camera_modifier](../../Verse/camera_modifier/README.md)

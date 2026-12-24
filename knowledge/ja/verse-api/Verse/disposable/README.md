@@ -1,7 +1,32 @@
 # disposable
 
-> 要約: 寿命が限られた物の interface（Dispose で後始末）。invalidatable はこれに IsValid を足したもの。
+> 要約: 使い終わったら`Dispose()`で片付ける物のインターフェースです。身近な例は`creative_prop`で、`Dispose()`を呼ぶとレベルから消えます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+この型のまま受け取るのは、種類の違う物をまとめて片付けるときです。まだ残っているかも知りたいなら、`IsValid[]`が足された[invalidatable](../invalidatable/README.md)で受けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# ラウンドの間に出した物を覚えておき、終わりにまとめて消す
+round_cleanup := class:
+    var Spawned:[]disposable = array{}
+
+    Track(Item:disposable):void =
+        set Spawned += array{Item}
+
+    Clear():void =
+        for (Item : Spawned):
+            Item.Dispose()
+        set Spawned = array{}
+```
+
+## 動きと注意点
+`creative_prop`は、2回`Dispose()`してもエラーになりませんでした（v44.00）。先に壊された物が混ざっていても、そのまま呼んで大丈夫です。
+
+自分のクラスに実装する場合は、2回目を無視する処理も自分で書きます。`Dispose()`は呼ばれた回数だけ実行されます。
 
 ## 宣言
 ```verse
@@ -12,12 +37,9 @@ disposable<native><public> := interface:
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Dispose](Dispose.md) | その物の後始末をする（creative_prop なら消える）。 |
+| `Dispose` | 片付ける。`creative_prop`ならレベルから消える |
 
-## 実機での挙動
-- v44.00: `creative_prop を 2 回 Dispose（エラーにならないか）` → `doubleDispose valid=f`
-
-## 仕様
-- `Dispose` を呼ぶたびに実装が実行される（2 回呼んで `disposed | disposed`）。2 回目を無視するかは実装側。UEFN 実機の creative_prop は 2 回呼んでもエラーにならない。
+## 関連
+- [creative_prop](../../Fortnite/creative_prop/README.md)

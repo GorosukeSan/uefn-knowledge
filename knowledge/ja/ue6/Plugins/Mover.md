@@ -3,7 +3,7 @@
 > 要約: UE6のMoverを試したい人向けに、動くポーンの作り方と、「サーバーから移動を指示しても動かない」「状態が毎フレーム消える」などのハマりどころをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-Moverは、アクタの移動をネットワーク予測とロールバックに対応した形で動かすプラグインです。Character Movement Component（CMC）の後継候補で、中心になるのは`UMoverComponent`です。移動モードなどを部品として差し替えられます。Experimentalで既定では無効なので、APIとデータ形式は予告なく変わる可能性があります。
+Moverは、アクタの移動をネットワーク予測とロールバックに対応した形で動かすプラグインです。Character Movement Component（CMC）の後継候補で、中心になるのは`UMoverComponent`です。移動モードなどを部品として差し替えられます。Experimentalでデフォルトでは無効なので、APIとデータ形式は予告なく変わる可能性があります。
 
 CMCと大きく違うのは次の点です。
 
@@ -16,7 +16,7 @@ CMCと大きく違うのは次の点です。
 
 | バックエンド | 用途 |
 |---|---|
-| Network Prediction（既定） | 通常のネットワーク・スタンドアロン |
+| Network Prediction（デフォルト） | 通常のネットワーク・スタンドアロン |
 | Standalone | ネットワーク不要のとき。予測のコストを省く |
 | Chaos Networked Physics（ChaosMover） | 物理駆動のキャラ |
 
@@ -57,7 +57,7 @@ void ADemoPawn::ProduceInput_Implementation(int32 SimTimeMs, FMoverInputCmdConte
 |---|---|
 | テレポート / 速度を与える | `FTeleportEffect` / `FApplyVelocityEffect` |
 | ダッシュ・打ち上げ | レイヤードムーブ（`FLayeredMove_LinearVelocity`、`ULaunchMoveLogic`） |
-| ジャンプ | 入力の`bIsJumpJustPressed`。強さは`JumpUpwardsSpeed`（既定500 cm/s） |
+| ジャンプ | 入力の`bIsJumpJustPressed`。強さは`JumpUpwardsSpeed`（デフォルト500 cm/s） |
 | モードを切り替える | `QueueNextMode`、入力の`SuggestedMovementMode`、Transition |
 | 外部（カットシーンなど）で動かす | `SetOperationalMode`で外部制御にする |
 
@@ -70,7 +70,7 @@ PIEの専用サーバー構成では、**サーバー側のプレイヤーポー
 ほかにも、次のような挙動があります。
 
 - `ExternalControl`にしたあとの`SetActorLocation`はそのまま反映されて、モード名は`None`になります。
-- `BackendClass`はレベル上のインスタンスでは変えられません。クラスかBlueprintの既定値で設定してください。
+- `BackendClass`はレベル上のインスタンスでは変えられません。クラスかBlueprintのデフォルト値で設定してください。
 - Pythonから`jump`、`queue_next_mode`、モードや移動の登録は呼べます。構造体を渡すレイヤードムーブや効果のキュー系は呼べません。
 - 状態のタグは`Mover.IsOnGround` `Mover.IsInAir` `Mover.IsFalling`のようなドット区切りです。
 
@@ -89,7 +89,7 @@ PIEの専用サーバー構成では、**サーバー側のプレイヤーポー
 ほかにも引っかかる所がいくつかあります。
 
 - 標準の移動セットにSwimmingは入りません。自分でモードを足して、名前を`Swimming`にします。
-- `MaxWalkSlopeCosine`は角度ではなくcosの値です（既定0.71）。
+- `MaxWalkSlopeCosine`は角度ではなくcosの値です（デフォルト0.71）。
 - レイヤードムーブの`DurationMs = 0`は「1回だけ」で、無期限は負の値です。`PreferredMode`は開始時だけ効きます。
 - レベル上のインスタンスで`MovementModes`の要素を消したり差し替えたりすると、動かなくなることがあります。
 - ChaosMoverはテレポート効果が効かず、遅延が増え、非物理アクタと同期しません。

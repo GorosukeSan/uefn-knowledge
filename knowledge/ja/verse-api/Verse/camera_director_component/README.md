@@ -1,7 +1,71 @@
 # camera_director_component
 
-> 要約: カメラの選択と、有効なカメラが変わるときのブレンドを担当するコンポーネント（`camera_component` を継承）。
+> 要約: どのカメラを画面に出すかを、優先度で決める係です。プレイヤーごとに一つあり、`AddCamera[]`でカメラを渡すとその人の画面が切り替わります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+Scene Graphのカメラを画面に出すときは、必ずここを通ります。自分で`entity`に付ける必要は普段なく、プレイヤーが最初から持っている物を探して使います。
+
+すべてのカメラに揺れや壁よけを掛けたいときも、カメラ1台ずつではなくここへ積みます。
+
+## 使い方
+調べるとしばらく景色を見せてくれる、展望台の例です。カメラと[interactable_component](../interactable_component/README.md)を付けた`entity`に、この`component`も付けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+lookout_component<public> := class<final_super>(component):
+    @editable
+    ShowSeconds<public>:float = 5.0
+
+    # 大きいほうが画面に出る
+    @editable
+    CameraPriority<public>:int = 10
+
+    OnSimulate<override>()<suspends>:void =
+        if (Interactable := Entity.GetComponent[interactable_component]):
+            loop:
+                Agent := Interactable.SucceededEvent.Await()
+                spawn{ShowTo(Agent)}
+
+    ShowTo(Agent:agent)<suspends>:void =
+        if:
+            Camera := Entity.GetComponent[camera_component]
+            Director := GetDirector[Agent]
+            Handle := Director.AddCamera[Camera, CameraPriority]
+        then:
+            defer:
+                Handle.Cancel()
+            Sleep(ShowSeconds)
+
+    # プレイヤーのディレクターは、agentの子孫に一つだけある
+    GetDirector(Agent:agent)<transacts><decides>:camera_director_component =
+        first:
+            Director : Agent.FindDescendantComponents(camera_director_component)
+```
+
+`AddCamera[]`が返す`cancelable`は、そのカメラを外すときに使います。捨ててしまうと外せなくなるので、時間で戻すなら上のように`defer`で、イベントで戻すならプレイヤーごとのmapに持っておきます。残ったカメラが無くなると、Fortniteの標準のカメラに戻ります。
+
+### 優先度を決める
+いちばん大きい優先度のカメラが画面に出ます。普段の視点を0、エリアの視点を10、演出を100のように間を空けておくと、演出が終わって`Cancel`したときに、残った中でいちばん高い視点へ自然に戻ります。型は`rational`なので、`int`はそのまま渡せて、負の数や`1/2`も使えます。
+
+### すべてのカメラにモディファイアを掛ける
+モディファイア（[camera_modifier](../camera_modifier/README.md)）は、目的に合う層へ`AddModifier`で積みます。上から順に計算されます。
+
+| 層 | 向いている物 |
+| --- | --- |
+| `PreCameraModifiers` | すべてのカメラに共通の初期値 |
+| （出ているカメラの`CameraModifiers`） | そのカメラだけの追従や構図 |
+| `PostCameraModifiers` | 壁よけや武器の反動。切り替え中のブレンドが終わった結果に1回だけ掛かる |
+| `PresentationCameraModifiers` | 画面の揺れなど、見た目だけの物 |
+
+## 動きと注意点
+- `AddCamera[]`が失敗するのは、カメラが`entity`に付いていない、その`entity`がシーンにいない、ディレクターの中に自分自身が入ってしまう、のどれかです。実行時にカメラを作るときは、`AddEntities`でシーンに入れてから渡します。
+- ディレクターの`CameraModifiers`は、足したカメラには掛かりません。入れ子にしたディレクターが、出すカメラを持っていないときの写り方を決めるだけなので、プレイヤーのディレクターに積んでも何も起きません。
+- v44.00で優先度100のカメラを足すと、0.5秒後には`fort_character`の`GetViewLocation()`も変わっていました。視点の位置を使う処理は、カメラを切り替えた影響を受けます。
+- 同じカメラを2回足すと、`cancelable`も2つ返り、両方を`Cancel`するまでカメラが残ります。足し直すときは、先に前の分を`Cancel`しておくと安全です。
 
 ## 宣言
 ```verse
@@ -58,22 +122,18 @@ camera_director_component<native><public> := class<final_super>(camera_component
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `PreCameraModifiers` `@editable` | `PreCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | どの camera_component を評価するよりも前に、Pre-Camera レイヤーで実行する modifier のスタック。カメラシステム全体で共有したいデフォルト値の設定に向く。 |
-| `PostCameraModifiers` `@editable` | `PostCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Pre-Camera レイヤーと Main レイヤー（アクティブな camera_component）を評価した後に実行する modifier のスタック。カメラ間をブレンドしている場合、Post Camera の modifier は、ブレンド中の全カメラを評価した後のブレンド結果に対して実行される。Post Camera レイヤーは、衝突判定や武器の反動など、ブレンド中に何度も実行したくない modifier に向く。 |
-| `PresentationCameraModifiers` `@editable` | `PresentationCameraModifiers<native><public>:modifier_stack(camera_state) = external {}` | Pre-Camera、Main、Post-Camera の各レイヤーの後に実行する modifier のスタック。Presentation レイヤーは、カメラシェイクのような見た目だけの演出に使うことを想定している。将来的には、PostCameraModifiers レイヤーでカメラシステムの「ゲームプレイ」上の状態（照準やキャラクターの移動などに使う）を定義できるようにする意図がある。プレイヤーの照準や移動方向に影響させたくない見た目だけの演出は、Presentation レイヤーに置ける。 |
+| `PreCameraModifiers` `@editable` | `modifier_stack(camera_state)` | どのカメラよりも先に計算する層。 |
+| `PostCameraModifiers` `@editable` | `modifier_stack(camera_state)` | カメラとブレンドのあとに計算する層。 |
+| `PresentationCameraModifiers` `@editable` | `modifier_stack(camera_state)` | 最後に計算する、見た目だけの層。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [AddCamera](AddCamera.md) | director にカメラを優先度付きで加え、外すための cancelable を返す。entity に付いていない・シーンにない・自分を入れ子にする場合は失敗。 |
+| `AddCamera` | カメラを優先度付きで足し、外すための`cancelable`を返す。足せなければ失敗する。 |
 
-## 挙動のまとめ
-- プレイヤーのディレクターは player（agent）の entity に 1 つだけ付いている（`P.FindDescendantComponents(camera_director_component)` が 1 件、その `Entity` は player 自身）（v44.00）。
-- プレイヤーのディレクターの `NearClippingPlaneDistance` は `false`、Pre / Post には何も積まれていない（入力 Up=1 をそのまま返す）。
-- Pre に +1、Post に +10、Presentation に +100 を積んで各 stack を Evaluate すると 2 / 11 / 101（各 stack は自分の modifier だけを通す）（v44.00）。
-
-## 実機での挙動
-- v44.00: `director の Pre / Post / Presentation に +1 / +10 / +100 を積み、それぞれの stack を Evaluate（入力 Up=1）` → `pre=2.000000 post=11.000000 presentation=101.000000 own=111.000000`
-- v44.00: `プレイヤーのディレクターの NearClippingPlaneDistance と、既に積まれている Pre / Post の効果（入力 Up=1）` → `n=1 near=none pre=1.000000 post=1.000000`
+## 関連
+- [camera_component](../camera_component/README.md)
+- [Scene Graphのカメラ](../../../uefn/03_UI_Presentation/SceneGraphCamera.md)
+- [視点の切り替え（learn.gorosuke.net）](https://learn.gorosuke.net/component-docs/camera/camera-director-component/)

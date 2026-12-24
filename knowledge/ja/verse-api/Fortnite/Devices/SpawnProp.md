@@ -1,7 +1,72 @@
 # Devices.SpawnProp
 
-> 要約: `creative_prop_asset` から `creative_prop` を指定した位置・回転（cm単位）にスポーンする。アセットの相対スケールが適用される。`creative_prop` の可否と `spawn_prop_result` のタプルを返す。
+> 要約: アセットからpropを1個出します。出したpropと、うまくいったかどうかの結果を組で返します。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+飛び出すコインや、プレイヤーが置く足場のように、数や場所が遊びの中で決まる物に使います。最初から場所が決まっているなら、レベルに置いた[creative_prop](../creative_prop/README.md)を`Show`と`Hide`で切り替える方が簡単です。
+
+## 使い方
+次の例は、ボタンを押すたびに足場を一つ出し、3つを超えたら古い物から消します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+platform_builder_device := class(creative_device):
+
+    @editable
+    BuildButton:button_device = button_device{}
+
+    @editable
+    PlatformAsset:creative_prop_asset = DefaultCreativePropAsset
+
+    @editable
+    MaxPlatforms:int = 3
+
+    var Platforms:[]creative_prop = array{}
+
+    var BuiltCount:int = 0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            BuildButton.InteractedWithEvent.Await()
+            BuildNext()
+
+    BuildNext():void =
+        # 1 段ごとに 2 メートル先、1 メートル上へ置く
+        Step := BuiltCount * 1.0
+        Base := GetGlobalTransform()
+        Position := Base.Translation + vector3{Forward := 200.0 * Step, Left := 0.0, Up := 100.0 * Step}
+        SpawnResult := SpawnProp(PlatformAsset, Position, Base.Rotation)
+        if (Platform := SpawnResult(0)?):
+            set BuiltCount += 1
+            set Platforms += array{Platform}
+            RemoveOldest()
+
+    RemoveOldest():void =
+        if:
+            Platforms.Length > MaxPlatforms
+            Oldest := Platforms[0]
+            Rest := Platforms.RemoveElement[0]
+        then:
+            Oldest.Dispose()
+            set Platforms = Rest
+```
+
+返ってくるのは組なので、`SpawnResult(0)`でprop、`SpawnResult(1)`で[spawn_prop_result](../spawn_prop_result/README.md)を取り出します。propは`?creative_prop`なので、出せなかったときのために`?`で確かめます。
+
+`SpawnProp`の呼び出しを`if`の条件に入れず、先に変数で受けているのは、失敗したときに理由を調べられるようにするためです。
+
+古い物を消しているのは、出せる数に上限があるためです。1台のデバイスで100個、島全体で200個を超えると、`TooManyProps`が返ります。使い終わった物は`Dispose`で消します。
+
+## 動きと注意点
+- 位置と回転を渡す形なら、アセットで決めた大きさで出ます。`transform`を渡す形では、アセット側の大きさが1倍に戻りました（v43.10）。大きさを付けたアセットでは、位置と回転の方を使います。
+- 位置にNaNが入っていると、何も出ずに`InvalidSpawnPoint`が返りました（v44.00）。
+- 島から遠く離れた位置を渡しても、`Ok`が返りました（v44.00）。結果が`Ok`でも、見える所に出たとは限りません。
+- `/Verse.org/SpatialMath`の型を渡す形は、v44.00以降にアップロードしたプロジェクトで使えます。
 
 ## 宣言
 ```verse
@@ -30,34 +95,4 @@ SpawnProp<native><public>(Asset:creative_prop_asset, Transform:(/Verse.org/Spati
 # 0: Instance of a `creative_prop`. False if no `creative_prop` could be created. See `spawn_prop_result` for failure cases.
 # 1: Success or failure results.
 SpawnProp<native><public>(Asset:creative_prop_asset, Position:(/Verse.org/SpatialMath:)vector3, Rotation:(/Verse.org/SpatialMath:)rotation)<transacts>:tuple(?creative_prop, spawn_prop_result)
-```
-
-- オーバーロード: 4 個
-
-## 性質（宣言から）
-- `<transacts>`: 失敗コンテキストで呼ぶと、失敗時に副作用が巻き戻される
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-
-## 実機での挙動
-- v44.00: `DefaultCreativePropAsset で SpawnProp（Verse の transform）→ 結果。位置に NaN、島の外（1e8cm）も試す` → `default=1/Ok nan=0/InvalidSpawnPoint far=1/Ok`
-
-## 例
-```verse
-using { /Fortnite.com/Devices }
-using { /Verse.org/Simulation }
-using { /UnrealEngine.com/Temporary/Diagnostics }
-
-# 小道具のアセットから creative_prop をスポーンし、少し待って破棄する。
-spawnprop_example := class(creative_device):
-    @editable
-    Asset:creative_prop_asset = DefaultCreativePropAsset
-
-    OnBegin<override>()<suspends>:void =
-        SpawnResult := SpawnProp(Asset, GetTransform())
-        if (Prop := SpawnResult(0)?):
-            Print("スポーンした")
-            Sleep(5.0)
-            Prop.Dispose()
-        else:
-            Print("スポーンできなかった")
 ```

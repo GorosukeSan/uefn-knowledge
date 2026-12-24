@@ -1,7 +1,72 @@
 # sweep_hit
 
-> Summary: The results of a sweep query. See entity.FindSweepHits(). We will get one sweep_hit for each intersection of any volume in SourceVolumes with any other volume.
+> Summary: One result from [FindSweepHits](../entity/FindSweepHits.md): what would be hit on the way, and where.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Unlike [overlap_hit](../overlap_hit/README.md), it includes the position and the direction of the surface as well as what was hit. Use it to place an impact mark, bounce off a wall, or set something down on the floor.
+
+| What you want | What to read |
+| --- | --- |
+| The entity that was hit | `TargetMeshHandle.GetEntity[]` |
+| The point of contact | `ContactPosition` |
+| The direction of the surface | `ContactNormal` |
+| How far it can move before the hit | `SourceHitDistance` |
+
+## How to use it
+This ball flies straight and bounces off every wall and floor it meets.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+bouncing_ball_component<public> := class<final_super>(component):
+
+    @editable
+    RadiusCentimeters:float = 25.0
+
+    @editable
+    StartVelocity:vector3 = vector3{Forward := 600.0, Left := 200.0}
+
+    OnSimulate<override>()<suspends>:void =
+        var Velocity:vector3 = StartVelocity
+        var LastTime:float = GetSimulationElapsedTime()
+        loop:
+            Sleep(0.0)
+            Now := GetSimulationElapsedTime()
+            Move := Velocity * (Now - LastTime)
+            set LastTime = Now
+            if (Hit := FindWall[Move]):
+                set Velocity = ReflectVector(Velocity, Hit.ContactNormal)
+            else:
+                Current := Entity.GetGlobalTransform()
+                NewTransform := transform:
+                    Translation := Current.Translation + Move
+                    Rotation := Current.Rotation
+                    Scale := Current.Scale
+                Entity.SetGlobalTransform(NewTransform)
+
+    # Results are sorted by distance, so the first one left is the nearest
+    FindWall(Move:vector3)<transacts><decides>:sweep_hit =
+        Start := transform{Translation := Entity.GetGlobalTransform().Translation}
+        Ball := collision_sphere{Radius := RadiusCentimeters}
+        Walls := for:
+            Hit : Entity.FindSweepHits(Move, Start, Ball)
+            Hit.TargetMeshHandle.GetEntity[] <> Entity
+            # Ignore surfaces it is leaving, so it does not stick to the wall it just hit
+            DotProduct(Move, Hit.ContactNormal) < 0.0
+        do:
+            Hit
+        Walls[0]
+```
+
+## Behavior and notes
+- `SourceHitDistance` is how far the shape itself travels, not its surface. In v44.00, sweeping a sphere of radius 10 cm toward a 100 cm box 300 cm away gave 240 cm: 300 minus half the box and the sphere's radius. Move the center of the sphere by that distance and it just touches. For something it already overlaps at the start, the distance is 0 (v43.10).
+- `SourceComponent` tells you which component hit when you sweep the entity's own meshes. It is empty when you pass a shape.
+- At the edge or corner of a box, `ContactNormal` may not be perpendicular to a face. Use `ContactFaceNormal` when you need the face that was hit.
+- A character is hit as an upright capsule, not by its visible shape. In v44.00 it had a radius of about 32 cm and reached about 75 cm above and below the center. The top of the head and outstretched arms are not hit.
 
 ## Declaration
 ```verse
@@ -47,61 +112,22 @@ sweep_hit<native><public> := struct<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | The source component and volume (query input). For compound inputs (like an entity hierarchy) this will be a component/volume in that hierarchy. The SourceGloba |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | The source volume (query input). |
-| `SourceStartGlobalTransform` | `SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | The source volume transform at the start of the sweep. |
-| `SourceHitTranslation` | `SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The world-space translation (relative to SourceStartGlobalTransform) of SourceVolume when it touches TargetVolume. |
-| `TargetComponent` | `TargetComponent<native><public>:component` | The component that was hit by SourceVolume. |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | The volume that was hit by SourceVolume. |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the source end of the hit |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the target end of the hit |
-| `SourceHitDistance` | `SourceHitDistance<native><public>:float = external {}` | The Distance along the sweep at which SourceVolume touches TargetVolume. |
-| `ContactPosition` | `ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The point of contact between SourceVolume and TargetVolume. |
-| `ContactNormal` | `ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | The normal on TargetVolume at the HitPosition. |
-| `ContactFaceNormal` | `ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | If TargetVolume is a polygonal object (mesh, convex hull, etc.) and the contact point is on an edge or vertex, this is the most-opposing face normal of the face |
-
-## Declaration
-```verse
-# /Verse.org/SceneGraph
-# The results of a sweep query. See entity.FindSweepHits(). We will get one sweep_hit for each intersection of any volume in SourceVolumes with any other volume.
-sweep_hit<native><public> := struct<epic_internal>:
-    SourceComponent<native><public>:?component
-    SourceVolume<native><public>:collision_volume
-    SourceStartGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform
-    SourceHitTranslation<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    TargetComponent<native><public>:component
-    TargetVolume<native><public>:collision_element
-    @available {MinUploadedAtFNVersion := 4300}
-    SourceMeshHandle<public>:mesh_part_handle
-    @available {MinUploadedAtFNVersion := 4300}
-    TargetMeshHandle<public>:mesh_part_handle
-    SourceHitDistance<native><public>:float = external {}
-    ContactPosition<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    ContactNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-    ContactFaceNormal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}
-```
-
-## Fields
-| Field | Description | In the editor (v43.10) |
-|---|---|---|
-| `SourceComponent` | The moving side's component (false for a standalone volume) | false for the point Sweep of ③ |
-| `SourceStartGlobalTransform` | The transform at the start of the movement | Not checked in the editor |
-| `SourceHitTranslation` | The movement from the start position at the time of the hit (world) | Not checked in the editor |
-| `TargetComponent` / `TargetVolume` | The target that was hit | — |
-| `SourceMeshHandle` / `TargetMeshHandle` | The [mesh_part_handle](../mesh_part_handle/README.md) at both ends | Same correspondence as Overlap |
-| `SourceHitDistance` | Distance until the hit (cm) | Between 100cm cubes, 300 between centers → 200. 0 if they overlap from the start |
-| `ContactPosition` | Contact point | A point from above onto a cube centered at Up=600 → Up=650 (top face) |
-| `ContactNormal` | The normal on the target side | Not checked in the editor |
-| `ContactFaceNormal` | The normal of the most facing face when an edge or vertex is hit | Not checked in the editor |
-
-## Notes
-- Sorted nearest first. For entity shapes (① and ②), the last item is the block (digest).
+| `TargetMeshHandle` | `mesh_part_handle` | The mesh that was hit. `GetEntity[]` gives the entity. |
+| `TargetComponent` | `component` | The component that was hit. |
+| `TargetVolume` | `collision_element` | The shape that was hit. |
+| `ContactPosition` | `vector3` | The point of contact, in world space. |
+| `ContactNormal` | `vector3` | The surface direction at that point. |
+| `ContactFaceNormal` | `vector3` | At an edge or corner, the direction of the most opposing face. |
+| `SourceHitDistance` | `float` | Distance traveled before the hit (cm). |
+| `SourceHitTranslation` | `vector3` | Movement made before the hit. |
+| `SourceStartGlobalTransform` | `transform` | The starting transform. |
+| `SourceVolume` | `collision_volume` | The shape that was swept. |
+| `SourceComponent` | `?component` | The component that was swept. `false` when you pass a shape. |
+| `SourceMeshHandle` | `mesh_part_handle` | The mesh that was swept. |
 
 ## Related
-- [entity.FindSweepHits](../entity/FindSweepHits.md) / [overlap_hit](../overlap_hit/README.md)
-
-## Behavior in the editor
-- v44.00: `Sweep a sphere of radius 10 from 300 in front of the cube, 600 along +Forward` → `distance=240.000000 contact=(L=0.000000,U=2000.000000,F=850.000000) normal=(L=0.000000,U=0.000000,F=-1.000000) hitTranslation=(L=0.000000,U=0.000000,F=240.000004) sourceComp=none`
-- v44.00: a point Sweep at the player hits at heights -60 to +70 from the root, and the front-back distance of ContactPosition is 17 to 32 cm (fits the shape of a capsule of radius 32 cm and height ±75 cm). Above +85 cm, and lines offset 40 cm left or right, do not hit.
+- [Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md)
+- [Getting the entity that was hit](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [learn: using sweeps](https://learn.gorosuke.net/en/useful-api/entity/sweep-hits/)

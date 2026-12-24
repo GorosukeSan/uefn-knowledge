@@ -59,7 +59,7 @@ player_watchdog_component<public> := class<final_super>(component):
         if (Playspace := Entity.GetPlayspaceForEntity[]):
             Present := Playspace.GetPlayers()
             var Next:[player]logic = map{}
-            for (Player : Present, Player.IsActive[]):
+            for (Player : Present):
                 if (not Registered[Player]):
                     Print("registered a missing player")
                 if (set Next[Player] = true) {}

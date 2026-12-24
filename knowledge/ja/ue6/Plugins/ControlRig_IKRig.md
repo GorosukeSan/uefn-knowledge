@@ -11,7 +11,7 @@
 
 **IK Retargeter**はアニメを別のスケルトンへ移すもので、処理はOp（操作）の積み重ねになっています。
 
-Control Rig、IK Rig、RigVMは正式版で、既定で有効です。Control Rig Modules、Spline、PhysicsはBetaで、こちらも既定で有効です。
+Control Rig、IK Rig、RigVMは正式版で、デフォルトで有効です。Control Rig Modules、Spline、PhysicsはBetaで、こちらもデフォルトで有効です。
 
 ## 使い方
 
@@ -31,7 +31,7 @@ controller.add_unit_node_from_struct_path(
 editor_asset.recompile_vm()
 ```
 
-UE6の新しいControl Rigは、Blueprintではないアセット（`ControlRigRuntimeAsset`）が既定です。作ったばかりのグラフは空なので、Forwards Solveのノードは自分で足してあげます。
+UE6の新しいControl Rigは、Blueprintではないアセット（`ControlRigRuntimeAsset`）がデフォルトです。作ったばかりのグラフは空なので、Forwards Solveのノードは自分で足してあげます。
 
 階層の編集は、`get_hierarchy_controller()`の`add_bone`、`add_null`、`add_control`、`import_bones_from_asset`などで行います。多くの関数は、Pythonの同等コマンドを出力する引数を持っています。
 
@@ -66,7 +66,7 @@ Sequencerの操作は`ControlRigSequencerLibrary`にまとまっていて、多�
 
 ## 仕組み
 
-編集用（`ControlRigEditorAsset`）と実行用（`ControlRigRuntimeAsset`）が分かれました。CVar `RigVM.BlueprintIndependentAssets`（既定true）が新方式を選びます。旧BPから移す関数もあります。
+編集用（`ControlRigEditorAsset`）と実行用（`ControlRigRuntimeAsset`）が分かれました。CVar `RigVM.BlueprintIndependentAssets`（デフォルトtrue）が新方式を選びます。旧BPから移す関数もあります。
 
 Retargeterのチェーン対応は、Opごとに持ちます。IKゴールを加工するOp（Blend to Source、Speed Plant、Stride Warp、Floor Constraintなど）は、Run IK Rigの子にしてください。
 

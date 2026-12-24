@@ -1,7 +1,46 @@
 # roly_poly
 
-> 要約: `roly_poly_spawner_device` からスポーンするローリーポーリー。位置・体力・回復・ダメージの各インターフェースを実装し、`Energy`（0〜100 に丸められる）を取得・設定できる。
+> 要約: [roly_poly_spawner_device](../roly_poly_spawner_device/README.md)が出した、ローリーポリーそのものです。体力やエネルギーを変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+自分で作る型ではなく、スポナーの`GetActiveRolyPoly[]?`で受け取ります。乗っている途中で回復させる、弱ったら合図を出すといった、「今いる1体」の操作に使います。
+
+## 使い方
+次の例は、給水所に触れるとローリーポリーのエネルギーと体力を戻します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+water_station_device := class(creative_device):
+
+    @editable
+    StationTrigger:trigger_device = trigger_device{}
+
+    @editable
+    Spawner:roly_poly_spawner_device = roly_poly_spawner_device{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            StationTrigger.TriggeredEvent.Await()
+            # 今いる 1 体を、その場で取り直す
+            if (RolyPoly := Spawner.GetActiveRolyPoly[]?):
+                set RolyPoly.Energy = 100.0
+                RolyPoly.SetHealth(RolyPoly.GetMaxHealth())
+```
+
+触れるたびに`GetActiveRolyPoly`から取り直しているのは、逃げたり出し直されたりすると、別の1体になるためです。フィールドに取っておくと、もういない相手を操作することになります。
+
+### 怯えさせる、なだめる
+`SetFrightened(true, option{Agent})`で怯えさせ、`false`でなだめます。渡した人は、スポナーの`FrightenEvent`や`SootheEvent`でそのまま届きます（v44.00）。人が乗っているときは、振り落として着地してから丸まるので、イベントが届くまで数秒かかることがあります。
+
+## 動きと注意点
+- `SetHealth`では0にできません。`SetHealth(0.0)`を呼ぶと1になりました（v44.00）。去らせるには、スポナーの`Dismiss`を呼びます。
+- 体力のデフォルトは800でした（v44.00）。`SetMaxHealth`で最大値を変えると、今の体力も同じ比率で変わります。
+- `Damage`で与えたダメージでは、乗っている人は振り落とされません。負の値を渡しても、回復にはなりません。
+- v44.00でコードから`Heal`と`Damage`を呼ぶと、体力は変わりましたが、`HealedEvent`と`DamagedEvent`は届きませんでした。コードから変えたときの演出は、呼んだ所で始めます。
 
 ## 宣言
 ```verse
@@ -61,20 +100,20 @@ roly_poly<public> := class<concrete><final>(positional, healthful, healable, dam
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Energy` | `var Energy<public>:float = external {}` | 出現した Roly Poly のエネルギー量を設定・取得する。エネルギーは 0 から 100 の範囲に収められる。 |
+| `Energy` | `float` | エネルギー（0〜100）。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetTransform](GetTransform.md) | ローリーポリーのトランスフォームを返す。 |
-| [GetHealth](GetHealth.md) | ローリーポリーの体力を返す。値は 0.0 から `GetMaxHealth` の間になる。 |
-| [SetHealth](SetHealth.md) | ローリーポリーの体力を `Health` に設定する。値は 1.0 から `GetMaxHealth` の範囲に制限される。 |
-| [GetMaxHealth](GetMaxHealth.md) | ローリーポリーの最大体力を返す。値は 1.0 から 9999.0 の間になる。 |
-| [SetMaxHealth](SetMaxHealth.md) | ローリーポリーの最大体力を設定する。値は 1.0 から 9999.0 の範囲に制限され、現在の体力は新旧の最大体力の比率に応じて増減する。 |
-| [Heal](Heal.md) | ローリーポリーを `Amount` ぶん発信元なしで回復する。`Amount` が 0 未満なら回復せず、発信元と回復元が分かる場合は `healing_args` を取るオーバーロードを使う。 |
-| [HealedEvent](HealedEvent.md) | ローリーポリーが回復されたときに通知されるイベント。`healing_result` を送る。 |
-| [Damage](Damage.md) | ローリーポリーに、`Amount` ぶんのダメージを発信元なしで与える。`Amount` が 0 未満ならダメージは発生せず、発信元とダメージ元が分かる場合は `damage_args` を取るオーバーロードを使う。 |
-| [DamagedEvent](DamagedEvent.md) | ローリーポリーにダメージが与えられたときに通知されるイベント。`damage_result` を送る。 |
-| [SetFrightened](SetFrightened.md) | ローリーポリーの怯え状態を設定する。`true` で怯えさせ、`false` でなだめる。`Agent` を渡すと、通知されるイベントの `agent` として返される。 |
+| `GetTransform` | 今の位置と回転を返す。 |
+| `GetHealth` | 今の体力を返す。 |
+| `SetHealth` | 今の体力を決める（1〜最大値）。 |
+| `GetMaxHealth` | 体力の最大値を返す。 |
+| `SetMaxHealth` | 体力の最大値を決める（1〜9999）。今の体力も同じ比率で変わる。 |
+| `Heal` | 回復させる。回復させた人も伝えるなら`healing_args`を渡す。 |
+| `HealedEvent` | 回復したときに[healing_result](../healing_result/README.md)を渡す。 |
+| `Damage` | ダメージを与える。与えた人も伝えるなら`damage_args`を渡す。 |
+| `DamagedEvent` | ダメージを受けたときに[damage_result](../damage_result/README.md)を渡す。 |
+| `SetFrightened` | 怯えさせるか、なだめる。原因の人を渡せる。 |

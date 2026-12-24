@@ -24,6 +24,7 @@ using { /Fortnite.com/Input/Character }
 using { /Verse.org/Input }
 using { /Verse.org/Simulation }
 
+# Single-player example. Only the first player to press the button can use it
 charge_release_device := class(creative_device):
 
     @editable

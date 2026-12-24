@@ -67,6 +67,8 @@ time_trial_device := class(creative_device):
 
 Set the length with `SetMaxDuration`, go back to the beginning with `Reset`, then call `Start`. `Reset` keeps the time left from the last attempt from carrying over. `IsRunning` remembers whether an attempt is under way, so touching the goal before the start does not count as a success. When the goal is reached, `Pause` stops the clock and the success is handled right there.
 
+Everyone shares one clock, so this example is for one challenger at a time. If someone else presses the button during an attempt, it starts over, and anyone who touches the goal makes it a success.
+
 Whether `SuccessEvent` or `FailureEvent` arrives when the time runs out depends on *Success on Timer End* in the Details panel. By default it is success. This example treats running out of time as a failure, so turn it off.
 
 There is also `Complete`, which ends the timer early. With the default settings, calling it after `Start` sent `SuccessEvent` once (v43.12).

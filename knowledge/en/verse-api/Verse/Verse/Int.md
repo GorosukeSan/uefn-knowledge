@@ -1,7 +1,24 @@
 # Verse.Int
 
-> Summary: Returns the `int` that equals `Val` without the fractional part. Fails if `not IsFinite(val)`.
+> Summary: Drops the fraction to turn a `float` into an `int`. Both positive and negative numbers go toward 0.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+It suits values where positive and negative should be treated alike, such as an offset from the center. With [Floor](Floor.md), `-0.5` becomes `-1` and the two sides of 0 no longer match.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Cells from the center: negative left, positive right
+GetCellOffset(OffsetCentimeters:float, CellSize:float)<transacts><decides>:int =
+    Int[OffsetCentimeters / CellSize]
+```
+
+## Behavior and notes
+- `Int[1.9]` is `1` and `Int[-1.9]` is `-1` (v44.00).
+- It fails for `NaN` and `Inf`.
+- For a value that does not fit in an `int`, such as `Int[1.0e30]`, it did not fail even inside an `if`; a runtime error stopped all Verse in the session (v43.12). If large values are possible, check the range first, for example with `X > -9.0e18, X < 9.0e18`.
 
 ## Declaration
 ```verse
@@ -10,25 +27,6 @@
 Int<native><public>(Val:float)<decides><reads><predicts>:int
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-
-## Behavior in the editor
-- v43.12: `Int[1.0e30]` **does not fail**. "An unrecoverable Verse runtime error occurred: ErrRuntime_IntegerBoundsExceeded: A value does not fall inside the representable range of a Verse integer" stops all Verse in the session (the same if called inside `if`; a dialog appears in the editor).
-- v44.00: `Int[1.9], Int[-1.9]` → `1,-1`
-
-## Specification
-- `GetIntegerOrRuntimeError`: if the rounded value is `>= 2^63` or `< -2^63`, a runtime error `ErrRuntime_IntegerBoundsExceeded` occurs (not a failure; it stops even inside `if`). If it is in range, it becomes int64. Ceil / Floor / Round / Int all behave the same way.
-- Accepted range: the rounded result is `-9223372036854775808` (-2^63) or more and below `9223372036854775808.0` (2^63). The largest float below 2^63 is `9223372036854774784.0`.
-- `<reads>` is attached because the declaration has it. It cannot be called from a function with `<computes>`.
-- Truncates toward 0 (discards the fractional part). For positive values it is the same as Floor, and for negative values the same as Ceil.
-
-## Notes
-- It is `<decides>`, but for a finite value that does not fit in int it causes a runtime error rather than a failure. When large values can arrive, check the range before calling.
-
-## Example
-```verse
-Truncate(X:float)<reads>:int =
-    if (X > -9.0e18, X < 9.0e18, I := Int[X]) then I else 0
-```
+## Related
+- [Round](Round.md)
+- [Floor](Floor.md)

@@ -1,7 +1,10 @@
 # change_max_stack_size_result
 
-> Summary: change_max_stack_size_result
+> Summary: Tells you that a stack's limit changed.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+It arrives on `ChangeMaxStackSizeEvent` of `stackable_component`. Use it in a display that also shows the limit, like "3 / 10". Both values are `?int`, and `false` means no limit. Do not read it as 0; branch with `if (Max := Result.CurrentMaxStackSize?)`.
 
 ## Declaration
 ```verse
@@ -17,25 +20,11 @@ change_max_stack_size_result<native><public> := class<epic_internal>:
 - `@available {MinUploadedAtFNVersion := 4000}` (usable in projects uploaded with v40.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `StackableComponent` | `StackableComponent<native><public>:stackable_component` |  |
-| `PreviousMaxStackSize` | `PreviousMaxStackSize<native><public>:?int` |  |
-| `CurrentMaxStackSize` | `CurrentMaxStackSize<native><public>:?int` |  |
+| `StackableComponent` | `stackable_component` | The component whose limit changed. |
+| `PreviousMaxStackSize` | `?int` | Limit before. `false` means none. |
+| `CurrentMaxStackSize` | `?int` | Limit now. `false` means none. |
 
-## Notes
-- Cannot be used directly from user code because of `<epic_internal>`.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# Notify when the limit becomes unlimited
-Watch(S:stackable_component):cancelable =
-    S.ChangeMaxStackSizeEvent.Subscribe(OnChange)
-
-OnChange(R:change_max_stack_size_result):void =
-    if (not R.CurrentMaxStackSize?):
-        Print("Became unlimited")
-```
+## Related
+- [stackable_component](../stackable_component/README.md)

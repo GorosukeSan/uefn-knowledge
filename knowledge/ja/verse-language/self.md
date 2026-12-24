@@ -42,7 +42,7 @@ Run():void = Register(Self)
 | `set Self.Value = ...`（varフィールド） | 書き換えられる |
 | `set Self = c{}` | V3509 |
 | モジュール直下の関数、拡張関数`(X:int).F()`の中 | V3548 |
-| フィールドの既定値に`option{Self}` | V3502 |
+| フィールドのデフォルト値に`option{Self}` | V3502 |
 | `self`（小文字）/ 定義の名前に`Self` | V3506 / V3514 |
 
 先頭は大文字です。うっかり`self`と小文字で書くとエラーになります。

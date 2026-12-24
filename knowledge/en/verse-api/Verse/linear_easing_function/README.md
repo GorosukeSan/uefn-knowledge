@@ -1,7 +1,23 @@
 # linear_easing_function
 
-> Summary: `Linear` animations move at a constant speed.
+> Summary: The curve for moving at the same speed from start to finish.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+
+## When to use it
+Use it for mechanical movement, such as conveyor belts, turning gears or clock hands. It also suits a path of several keyframes that should not slow down at each one.
+
+It is the curve you get when you leave out `Easing` in `keyframed_movement_delta`. To speed up or slow down, name another curve ([choosing a curve](../Easing/README.md)).
+
+## How to use it
+```verse
+Step := keyframed_movement_delta:
+    Transform := transform{Translation := vector3{Left := 500.0}, Scale := vector3{}}
+    Duration := 4.0
+    Easing := linear_easing_function{}
+```
+
+## Behavior and notes
+- Doors and lifts look jerky with it, both when they start and when they stop. For back-and-forth movement that players watch, [ease_in_out_cubic_bezier_easing_function](../ease_in_out_cubic_bezier_easing_function/README.md) looks more natural.
 
 ## Declaration
 ```verse
@@ -16,23 +32,5 @@ linear_easing_function<native><public> := class<final><concrete><computes>(cubic
     Y1<override>:float = external {}
 ```
 
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `X0` | `X0<override>:float = external {}` |  |
-| `Y0` | `Y0<override>:float = external {}` |  |
-| `X1` | `X1<override>:float = external {}` |  |
-| `Y1` | `Y1<override>:float = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Control points and evaluated values of linear_easing_function{}` → `X0=0.000000 Y0=0.000000 X1=1.000000 Y1=1.000000 @0.25=0.250000 @0.5=0.500000 @0.75=0.750000`
-
-## Specification
-- The default of `keyframed_movement_delta.Easing`. `Easing.Evaluate(0.25)` of `keyframed_movement_delta{}` is 0.25 (UEFN editor record).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph/KeyframedMovement }
-
-Plain():easing_function = linear_easing_function{}
-```
+## Related
+- [SetKeyframes](../keyframed_movement_component/SetKeyframes.md)

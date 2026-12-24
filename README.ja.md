@@ -19,7 +19,7 @@
 
 | 場所 | 内容 | 状態 |
 |---|---|---|
-| `knowledge/*/uefn/01_VerseLanguage` | Verse 言語: 失敗コンテキストと巻き戻し、エフェクト指定子、並行処理、イベント、永続化、型設計、コンパイルエラー番号、版の移行 | 公開 |
+| `knowledge/*/uefn/01_VerseLanguage` | Verse 言語: 失敗コンテキストとロールバック、エフェクト指定子、並行処理、イベント、永続化、型設計、コンパイルエラー番号、版の移行 | 公開 |
 | `knowledge/*/uefn/02_SceneGraphDesign` | Scene Graph の設計: entity / component の構成、ライフサイクル、イベント配送、実行時の生成 | 公開 |
 | `knowledge/*/uefn/03_UI_Presentation` | UI と演出: UMG、Verse だけの UI、入力、カメラ、アニメ、音、VFX・画質 | 公開 |
 | `knowledge/*/uefn/04_Gameplay_Platform` | ゲームプレイとプラットフォーム: プレイヤーとラウンド、ヘルス、アイテム、デバイス、NPC、セーブ、公開、版の移行 | 公開 |

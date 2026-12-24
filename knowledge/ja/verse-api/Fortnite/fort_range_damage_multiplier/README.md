@@ -1,7 +1,18 @@
 # fort_range_damage_multiplier
 
-> 要約: 距離に応じたダメージ倍率を定義する構造体。
+> 要約: 「この距離なら威力は何倍」を1つ表すstructです。いくつか並べて、離れるほど弱くなる銃を作ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
+
+## 使いどころ
+[fort_trace_weapon_component](../fort_trace_weapon_component/README.md)の`SetRangeDamageMultiplier`へ配列で渡します。渡すと元の並びと入れ替わるので、必要な距離は全部書いてください。`assault_rifle_template`には最初から5つ入っています（v44.00）。
+
+```verse
+Weapon.SetRangeDamageMultiplier(array:
+    fort_range_damage_multiplier{Range := 0.0, DamageMultiplier := 1.0}
+    fort_range_damage_multiplier{Range := 5000.0, DamageMultiplier := 0.6}
+    fort_range_damage_multiplier{Range := 10000.0, DamageMultiplier := 0.3}
+)
+```
 
 ## 宣言
 ```verse
@@ -17,7 +28,7 @@ fort_range_damage_multiplier<native><public> := struct<concrete>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Range` `@editable` | `Range<native><public>:float = external {}` | ダメージ倍率を適用する距離。 |
-| `DamageMultiplier` `@editable` | `DamageMultiplier<native><public>:float = external {}` | 指定した距離でダメージにかける倍率。 |
+| `Range` | `float` | この倍率を当てはめる距離。 |
+| `DamageMultiplier` | `float` | 威力の倍率。0〜10。 |

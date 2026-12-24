@@ -1,12 +1,15 @@
 # Simulation (module-level functions and values)
 
-> Summary: Simulation (module-level functions and values)
+> Summary: The module with `Sleep`, the time since the world began, access to the current session, and the settings for `@editable`. Almost every Verse file has a `using` for it.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [GetSession](GetSession.md) | Returns the `session` corresponding to the current round.  The result can be used with `weak_map` to implement global va |
-| [Sleep](Sleep.md) | Waits specified number of seconds and then resumes. If `Seconds` = 0.0 then it waits until next tick/frame/update. If `S |
-| [GetSimulationElapsedTime](GetSimulationElapsedTime.md) | Get the seconds that have elapsed since the world began simulating |
-| MakeLocalizableValue |  |
+| `Sleep` | Waits for a number of seconds |
+| `GetSimulationElapsedTime` | Seconds since the start. Use it to measure elapsed time |
+| `GetSession` | The current session, used as the key of a `weak_map(session, …)` |
+
+## Related
+- [session](../session/README.md)
+- [editable](../editable/README.md)

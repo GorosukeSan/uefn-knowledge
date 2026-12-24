@@ -1,7 +1,67 @@
 # disguise_device
 
-> 要約: プレイヤーに見た目の変装を適用するデバイス。変装の内容と適用条件はデバイス側で定義する。`enableable` を実装する。
+> 要約: プレイヤーの見た目を、決めた姿に変えるデバイスです。変装がばれた（壊れた）ことも、誰がばらしたかと一緒に知らせてくれます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+潜入ゲームで警備員に化ける、隠れんぼで全員を同じ見た目にする、といった場面に使います。変わるのは見た目だけです。体力や装備まで変えたいなら、ヒーローデバイスのような別の仕組みと組み合わせます（[従来デバイスのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)の5）。
+
+どの姿にするか、何をしたら変装が壊れるかは、詳細パネルで決めます。デフォルトでは、ダメージを受けたとき（「ダメージ時に変装を強制解除」、*Disguise Breaks on Damage*）と、敵にダメージを与えたとき（「攻撃時に変装を強制解除」、*Disguise Breaks on Attack*）に壊れます。
+
+## 使い方
+ロッカーで変装し、撃たれるなどして変装が壊れたら警報が鳴る例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+infiltration_device := class(creative_device):
+
+    @editable
+    Locker:button_device = button_device{}
+
+    @editable
+    GuardUniform:disguise_device = disguise_device{}
+
+    @editable
+    AlarmTrigger:trigger_device = trigger_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            Locker.InteractedWithEvent.Subscribe(OnLockerUsed)
+            GuardUniform.BreakDisguiseEvent.Subscribe(OnDisguiseBroken)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnLockerUsed(Agent:agent):void =
+        if (Player := player[Agent]):
+            GuardUniform.ApplyDisguise(Player)
+
+    # MaybeBreaker はばらした人。いなければ空
+    OnDisguiseBroken(Player:player, MaybeBreaker:?agent):void =
+        AlarmTrigger.Trigger(Player)
+```
+
+`ApplyDisguise`が受け取るのは`player`なので、イベントで届いた`agent`は`player[Agent]`で変換します。デバイスのフィルターに合わない人や、「既存の変装を置き換える」（*Replace Existing Disguise*、digestでは*Stomp Existing Disguise*）をオフにしたときの、別の変装をしている人には効きません。着けられたことは`ApplyDisguiseEvent`か`IsDisguiseApplied`で分かります。
+
+### 「壊れた」と「脱いだ」は別のイベント
+攻撃などで壊れたときは`BreakDisguiseEvent`、`RemoveDisguise`で外したときや別の変装に替わったときは`RemoveDisguiseEvent`です。両方が同時に届くことはありません。「変装していない状態」に戻す処理は、2つともに付けます。
+
+### ほかの変装もまとめて扱う
+`Any`の付く関数とイベントは、別の変装デバイスや変装キットで着けた物も対象にします。検問所のように「何でもいいから変装していれば通す」なら`IsAnyDisguiseApplied`、「このデバイスの制服だけ」なら`IsDisguiseApplied`を使います。
+
+このデバイスで着けたり外したりしたときは、`ApplyDisguiseEvent`と`ApplyAnyDisguiseEvent`、`RemoveDisguiseEvent`と`RemoveAnyDisguiseEvent`のように、両方のイベントが届きます（v44.00）。同じ処理を両方に付けると、2回動きます。
+
+## 動きと注意点
+- 無効にしても、着けている変装はそのままです。全員を元の姿に戻すなら、人ごとに`RemoveDisguise`を呼びます。
+- 無効の間の`ApplyDisguise`は効きません（v44.00）。
+- 復活するたびに着け直したいなら、`ShouldApplyDisguiseOnPlayerSpawn`を`true`にします。
 
 ## 宣言
 ```verse
@@ -71,24 +131,24 @@ disguise_device<public> := class<concrete><final>(creative_device_base, enableab
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ApplyDisguiseEvent` | `ApplyDisguiseEvent<public>:listenable(player) = external {}` | この device の変装が `player` に正常に適用されたときに通知する。 |
-| `ApplyAnyDisguiseEvent` | `ApplyAnyDisguiseEvent<public>:listenable(player) = external {}` | 何らかの変装が `player` に正常に適用されたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。 |
-| `BreakDisguiseEvent` | `BreakDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | この device が `player` に適用した変装が破られたときに通知する。2 つ目の任意の `agent` は、変装を破った者（ダメージや脱落で破れた場合はダメージの原因）を表す。変装が破れる条件は device のユーザーオプションで設定する。 |
-| `BreakAnyDisguiseEvent` | `BreakAnyDisguiseEvent<public>:listenable(tuple(player, ?agent)) = external {}` | `player` に適用されていた何らかの変装が破られたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。2 つ目の任意の `agent` は、変装を破った者（ダメージや脱落で破れた場合はダメージの原因）を表す。変装が破れる条件は device のユーザーオプションで設定する。 |
-| `RemoveDisguiseEvent` | `RemoveDisguiseEvent<public>:listenable(player) = external {}` | この device が `player` に適用した変装が解除されたときに通知する。解除は、*Remove Disguise* 関数の呼び出しや、別の変装への置き換えで起こる。変装が破られた場合、この event は発火しない。 |
-| `RemoveAnyDisguiseEvent` | `RemoveAnyDisguiseEvent<public>:listenable(player) = external {}` | `player` に適用されていた何らかの変装が解除されたときに通知する。どの disguise device による変装も、disguise kit による変装も含む。解除は、*Remove Disguise* 関数の呼び出しや、別の変装への置き換えで起こる。変装が破られた場合、この event は発火しない。 |
-| `ShouldApplyDisguiseOnPlayerSpawn` | `var ShouldApplyDisguiseOnPlayerSpawn<public>:logic = external {}` | *Should Apply Disguise on Spawn* ユーザーオプションに対応する。true の場合、プレイヤーが device のフィルターオプションを満たしていれば、スポーンしてすぐに device がそのプレイヤーに変装を適用する。 |
+| `ApplyDisguiseEvent` | `listenable(player)` | このデバイスの変装を着けたときに届く。 |
+| `ApplyAnyDisguiseEvent` | `listenable(player)` | どの変装でも、着けたときに届く。 |
+| `BreakDisguiseEvent` | `listenable(tuple(player, ?agent))` | このデバイスの変装が壊れたときに届く。着けていた人と、壊した人（いなければ空）を渡す。 |
+| `BreakAnyDisguiseEvent` | `listenable(tuple(player, ?agent))` | どの変装でも、壊れたときに届く。着けていた人と、壊した人（いなければ空）を渡す。 |
+| `RemoveDisguiseEvent` | `listenable(player)` | このデバイスの変装が外されたか、別の変装に替わったときに届く。壊れたときは届かない。 |
+| `RemoveAnyDisguiseEvent` | `listenable(player)` | どの変装でも、外されたか替わったときに届く。壊れたときは届かない。 |
+| `ShouldApplyDisguiseOnPlayerSpawn` | `var logic` | 出現・復活したときに、自動で変装させるかどうか（詳細パネルの「プレイヤーのスポーン時に変装を適用」、*Apply Disguise on Player Spawn*）。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [ApplyDisguise](ApplyDisguise.md) | `player` にディスガイズを適用する。デバイスのフィルターを通らない場合や、別のディスガイズがあり *Stomp Existing Disguise* が false の場合は適用されない。 |
-| [RemoveDisguise](RemoveDisguise.md) | このデバイスが適用したディスガイズがあれば、`player` から解除する。 |
-| [RemoveAnyDisguise](RemoveAnyDisguise.md) | `player` から適用中のディスガイズを解除する。他のディスガイズデバイスやディスガイズキットによるものも含む。 |
-| [IsDisguiseApplied](IsDisguiseApplied.md) | `player` にこのデバイスのディスガイズが適用されていれば成功する（`<decides>`）。 |
-| [IsAnyDisguiseApplied](IsAnyDisguiseApplied.md) | `player` に何らかのディスガイズが適用されていれば成功する（`<decides>`）。他のディスガイズデバイスやディスガイズキットによるものも含む。 |
-| [Enable](Enable.md) | このデバイスを有効にし、入力を待ち受けるようにする。 |
-| [Disable](Disable.md) | このデバイスを無効にし、入力の待ち受けを止める。このデバイスが適用したディスガイズは無効化しても解除されない。 |
-| [IsEnabled](IsEnabled.md) | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| `ApplyDisguise` | 渡した人を変装させる。 |
+| `RemoveDisguise` | このデバイスで着けた変装を外す。 |
+| `RemoveAnyDisguise` | どの変装でも外す。 |
+| `IsDisguiseApplied` | このデバイスの変装をしていれば成功する。 |
+| `IsAnyDisguiseApplied` | 何かの変装をしていれば成功する。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。着けている変装は外れない。 |
+| `IsEnabled` | 有効なら成功し、無効なら失敗する。 |

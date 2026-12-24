@@ -124,6 +124,9 @@ objective_hud_device := class(creative_device):
             Show(Player, Text)
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         var Kept:[player]objective_view = map{}
         for (Key -> Value : Views, Key <> Player):
             if (set Kept[Key] = Value) {}

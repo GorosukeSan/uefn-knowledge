@@ -1,7 +1,14 @@
 # navigation_path_destination_non_navigable_error
 
-> Summary: There is currently no navigable point at the destination.
+> Summary: There is no walkable place at the destination of the path.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
+
+## Behavior and notes
+This is the reason for a destination nobody can stand on, such as a point in the air or inside a wall. If you send movers to a clicked or random position, pick a new destination when you see this one.
+
+You do not get it when the check on the start fails first. Aiming 50 m up in the air in a level without a navmesh returned the [start error](../navigation_path_start_non_navigable_error/README.md) in v44.00.
+
+It is `@experimental`, so you cannot use it in a published island.
 
 ## Declaration
 ```verse
@@ -11,19 +18,5 @@
 navigation_path_destination_non_navigable_error<public> := class<computes><epic_internal>(navigation_path_error):
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-
-## Specification
-- UEFN editor record: when the destination was 50m up in the air, what was returned in the editor was `start_non_navigable` (the start-side error). This type has not appeared in the editor.
-- It should appear when there is a navigable place at the start and none only at the destination (from the digest description). In a level without a navmesh, the start check fails first.
-
-## Example
-```verse
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-Is(E:navigation_path_error):logic =
-    if (navigation_path_destination_non_navigable_error[E]) then true else false
-```
+## Related
+- [navigation_path_error](../navigation_path_error/README.md)

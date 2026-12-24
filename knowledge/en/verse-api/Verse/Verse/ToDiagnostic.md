@@ -1,7 +1,27 @@
 # Verse.ToDiagnostic
 
-> Summary: Converts any Verse value into an opaque diagnostic message.
+> Summary: Makes any value printable to the log, as a [diagnostic](../diagnostic/README.md). It is for debugging.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+`"{Value}"` only works for numbers and a few other types. Use this to look inside an `entity`, a `struct` or an array.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Lists the components on an entity by their real type names
+PrintComponents(Target:entity):void =
+    for (Item : Target.GetComponents()):
+        Print("component: " + ToDiagnostic(Item))
+```
+
+For an `entity` or `component` it shows the type name and where it is in the level. You can also see which derived class is really behind a `component` variable (v44.10).
+
+## Behavior and notes
+- The result is only for logging. You cannot turn it into a `string` or branch on its contents.
+- Arrays and tuples look the same. Both `array{1, 2}` and `(1, 2)` print as `(1, 2)` (v44.10).
 
 ## Declaration
 ```verse
@@ -9,16 +29,5 @@
 ToDiagnostic<native><public>(Value:any)<reads><predicts>:diagnostic
 ```
 
-## Properties (from the declaration)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-
-## Behavior in the editor
-- v44.10: any value can be passed. class / entity / component show their real type name and location in the level, struct shows the type name and fields, and rational appears in the form `2/3`. The names of types not in the digest (such as `replication_component`) are also visible. `array{1, 2}` and `(1, 2)` are both `(1, 2)` and cannot be told apart (→ PlayerStandardInfo)
-- v44.00: `ToDiagnostic of vector3, an array and a string, and Print with string and +` → `printed`
-
-## Example
-```verse
-using { /Verse.org/Verse }
-LogValue(Label:string, V:any)<transacts>:void =
-    Print(Label + ": " + ToDiagnostic(V))
-```
+## Related
+- [diagnostic](../diagnostic/README.md)

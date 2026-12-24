@@ -54,6 +54,8 @@ On v43.12, no event arrived when a character stood on a floor with a detector or
 
 Events are delivered with `SendDown`, so they also reach the receiver's child entities. Returning true from `OnReceive` stops them there.
 
+Passing the same mesh to `AddMeshComponents` twice puts it in `Meshes` twice (v44.00).
+
 This component is experimental, so an island that uses it cannot be published.
 
 ## Declaration
@@ -93,12 +95,12 @@ touch_detector_component<public> := class<final_super>(component):
 ## Functions
 | Function | Description |
 | --- | --- |
-| [Subscribe](Subscribe.md) | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
-| [AddMeshComponents](AddMeshComponents.md) | Adds meshes to watch. Takes effect at once while subscribed. |
-| [RemoveMeshComponents](RemoveMeshComponents.md) | Removes meshes from the watch list. Takes effect at once while subscribed. |
-| [OnBeginSimulation](OnBeginSimulation.md) | Called at the start. |
-| [OnSimulate](OnSimulate.md) | Runs while simulating. |
-| [OnEndSimulation](OnEndSimulation.md) | Called at the end. |
+| `Subscribe` | Registers a receiver and a filter. `Cancel()` the returned value to stop. |
+| `AddMeshComponents` | Adds meshes to watch. Takes effect at once while subscribed. |
+| `RemoveMeshComponents` | Removes meshes from the watch list. Takes effect at once while subscribed. |
+| `OnBeginSimulation` | Called at the start. |
+| `OnSimulate` | Runs while simulating. |
+| `OnEndSimulation` | Called at the end. |
 
 ## Related
 - [touch_detection_event](../touch_detection_event/README.md)

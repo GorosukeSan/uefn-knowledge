@@ -1,7 +1,14 @@
 # navigation_point
 
-> 要約: 経路の segment が始まる、または終わる場所。
+> 要約: 経路の線分の端にある点です。`Position`から、ワールドでの位置をセンチメートルで読めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Navigation`
+
+## 使い方
+[navigation_path_segment](../navigation_path_segment/README.md)の`Start`と`End`が、この型です。値は`Position`だけなので、`Segment.End.Position`のように、続けて書いて取り出します。
+
+`FindPath`に渡した出発点は、そのまま最初の点の`Position`に出ました（v44.00）。床の高さに合わせてくれるわけではないので、足元の位置を渡しておくと、たどるときに高さの直しが要りません。
+
+`@experimental`なので、公開する島では使えません。
 
 ## 宣言
 ```verse
@@ -15,23 +22,10 @@ navigation_point<public> := class<unique><castable><epic_internal>:
     Position<public>:(/Verse.org/SpatialMath:)vector3
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}`（v44.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3` | この点のワールド位置（センチメートル）。 |
+| `Position` | `vector3` | ワールドでの位置（センチメートル） |
 
-## 仕様
-- UEFN 実機の記録: 出発点の `Position` は `(L=-3.283064, U=102.849461, F=-245.795120)`。入力の位置が、そのまま始点・終点の `Position` に出る。
-
-## 例
-```verse
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-Up(P:navigation_point):float =
-    P.Position.Up
-```
+## 関連
+- [navigation_path](../navigation_path/README.md)

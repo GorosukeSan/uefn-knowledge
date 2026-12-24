@@ -173,9 +173,9 @@ if obj:
 ```
 
 ### 13. v44.10で使えたGeometry Scriptと物理アセットのAPI
-- **UVの自己重なり**: `GeometryScript_MeshRepair.find_self_overlapping_uv_islands(mesh, uv_channel)`が「自分と重なるUVの島」を返し、`repair_self_overlapping_uv_islands(mesh, uv_channel, GeometryScriptUVOverlapRepairOptions)`で直します。`method`は`SPLIT`（継ぎ目を足して分ける。既定）と`RECOMPUTE`（その部分のUVを作り直す）です。直した後は詰め直されないので、続けてRepackしてください（説明文より）。球を平面に投影して重ねた島1つは、どちらの方法でも直せて、直した後の検出は0になります。違う島どうしの重なりは対象外です。
+- **UVの自己重なり**: `GeometryScript_MeshRepair.find_self_overlapping_uv_islands(mesh, uv_channel)`が「自分と重なるUVの島」を返し、`repair_self_overlapping_uv_islands(mesh, uv_channel, GeometryScriptUVOverlapRepairOptions)`で直します。`method`は`SPLIT`（継ぎ目を足して分ける。デフォルト）と`RECOMPUTE`（その部分のUVを作り直す）です。直した後は詰め直されないので、続けてRepackしてください（説明文より）。球を平面に投影して重ねた島1つは、どちらの方法でも直せて、直した後の検出は0になります。違う島どうしの重なりは対象外です。
 - **メッシュの健康診断**: `GeometryScript_MeshQueries.get_mesh_inspection_summary(mesh)`が、頂点と三角形の数、境界、bowtie、縮退三角形、UVチャンネルごとの継ぎ目などを1回で返します。
-- **XAtlas**: `GeometryScriptXAtlasOptions`には`fix_winding`（既定False）があります。UVAtlas方式は`GeometryScript_EditorMeshUVs.auto_generate_uv_atlas_mesh_u_vs`です（エディタ専用）。
+- **XAtlas**: `GeometryScriptXAtlasOptions`には`fix_winding`（デフォルトFalse）があります。UVAtlas方式は`GeometryScript_EditorMeshUVs.auto_generate_uv_atlas_mesh_u_vs`です（エディタ専用）。
 - **物理アセット**: `unreal.get_editor_subsystem(unreal.FortPhysicsAssetEditorSubsystem)`で取ります。エンジン側の`PhysicsAssetEditorSubsystem`はクラスはありますが、取得するとNoneです。テーパーカプセルは`get_tapered_capsule_properties(pa, body, index)`で中心、回転、半径2つ、長さが読めて、凸包は`get_convex_properties`で頂点が読めます。形ごとの数は`get_primitive_count`です。`create_body`などのオプションは`FortPhysicsAssetCreateBodyOptions`です（エンジン側の型を渡すと変換エラー）。`PhysicsAssetFactory`からの新規作成はNoneになり、作れません。
 - `PhysicsAsset`の`skeletal_body_setups`は、Pythonからは読めません（プロパティが無いと言われます）。形の情報は上のSubsystemから読んでください。
 

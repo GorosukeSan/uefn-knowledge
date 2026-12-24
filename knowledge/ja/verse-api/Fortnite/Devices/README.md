@@ -1,17 +1,36 @@
 # Devices（モジュール直下の関数・値）
 
-> 要約: `Devices` モジュール。エディターで指定する `creative_prop_asset` 変数の既定値 `DefaultCreativePropAsset` を持つ。
+> 要約: `/Fortnite.com/Devices`にある、どのデバイスにも属さない関数と値です。propを出す関数と、タグで探す関数があります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
-## 値
-| 名前 | 宣言 | digest の説明 |
-| --- | --- | --- |
-| `DefaultCreativePropAsset` | `DefaultCreativePropAsset<public>:creative_prop_asset = external {}` | エディタで指定する `creative_prop_asset` 変数を作るときに使う既定の asset。 |
-
-## 関数
-| 関数 | digest の説明 |
+## 使いどころ
+| やりたいこと | 使う物 |
 | --- | --- |
-| [SpawnProp](SpawnProp.md) | `creative_prop_asset` から `creative_prop` を指定した位置・回転（cm単位）にスポーンする。アセットの相対スケールが適用される。`creative_prop` の可否と `spawn_prop_result` のタプルを返す。 |
-| [GetCreativeObjectsWithTag](GetCreativeObjectsWithTag.md) | 指定した `Tag` が付いた全クリエイティブオブジェクトの配列を返す。 |
-| [GetCreativeObjectsWithTags](GetCreativeObjectsWithTags.md) | `SearchCriteria` に一致するタグを持つクリエイティブオブジェクトの配列を返す。 |
-| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) | `tag_type` のタグを持つ全クリエイティブオブジェクトの `creative_object_interface` を `generator` で返す。シーンにない `entity` で呼ぶと何も見つからない。 |
+| コードからpropを出す | [SpawnProp](SpawnProp.md) |
+| 出すpropのフィールドに初期値を入れる | `DefaultCreativePropAsset`（[creative_prop_asset](../creative_prop_asset/README.md)） |
+| Scene Graphのcomponentから、タグの付いたデバイスやpropを探す | [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) |
+| 自分で書いたデバイスの中から探す | [creative_device.FindCreativeObjectsWithTag](../creative_device/FindCreativeObjectsWithTag.md) |
+
+## 動きと注意点
+`GetCreativeObjectsWithTag`と`GetCreativeObjectsWithTags`は非推奨です。新しいコードでは`FindCreativeObjectsWithTag`を使います。
+
+2つ目の関数は、「このタグが必要」「このタグは除く」をまとめて指定できました。置き換えるときは、見つけた物を`ContainsTag`で絞ります。
+
+```verse
+# 開けてよいタグが付き、鍵のタグが付いていない物だけ
+for (Object : FindCreativeObjectsWithTag(gate_tag), not Object.ContainsTag[locked_tag]):
+    OpenGate(Object)
+```
+
+## 宣言
+```verse
+@deprecated {Message := "Use `FindCreativeObjectsWithTag` instead."}
+# DEPRECATED - use `FindCreativeObjectsWithTag` instead.
+# Returns an array containing all creative objects which have been marked with the specified `Tag`.
+GetCreativeObjectsWithTag<native><public>(Tag:tag)<transacts>:[]creative_object_interface
+
+@deprecated {Message := "Use `FindCreativeObjectsWithTag` instead."}
+# DEPRECATED - use `FindCreativeObjectsWithTag` instead.
+# Returns an array containing creative objects which have tag(s) matching the specified `SearchCriteria`.
+GetCreativeObjectsWithTags<native><public>(SearchCriteria:tag_search_criteria)<transacts>:[]creative_object_interface
+```

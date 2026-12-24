@@ -22,7 +22,7 @@
 - The task is independent of the caller: spawned inside the losing arm of a `race`, it still runs to the end.
 - The only `task` member is `Await()<suspends>`. `Cancel` is not in the v44.00 digest (V3506).
 - `Await()` returns at once for a finished task, and gives the same value however often or from however many places it is called. Losing a race cancels only the `Await`, not the task.
-- For work you need to stop, do not spawn it: put it in a [race](race.md) arm, or use [branch](branch.md) (stops when the current task ends).
+- For work you need to stop, do not spawn it: put it in a [race](race.md) arm. For work that only runs alongside the rest of the function, use [branch](branch.md); whether a `branch` stops when the function ends depends on "Use Verse VM".
 - To run steps in sequence, put them in a `<suspends>` function and call that.
 - For a number of concurrent jobs known only at run time, collect spawned tasks in an array with `for` and `Await()` them in order.
 - `Sleep(0.0)` waits for the next update, `Sleep(Inf)` returns only when cancelled, and a negative value returns without waiting, according to the digest comment.

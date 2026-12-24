@@ -1,7 +1,14 @@
 # navigation_point
 
-> Summary: A place where a path segment starts or ends.
+> Summary: A point at the end of a path segment. `Position` gives its world position in centimeters.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Navigation`
+
+## How to use it
+`Start` and `End` of a [navigation_path_segment](../navigation_path_segment/README.md) have this type. `Position` is its only value, so read it in one go with `Segment.End.Position`.
+
+The start position passed to `FindPath` came back unchanged as the first point (v44.00). It is not snapped to the floor, so pass the position at the feet if you want to follow the path without fixing the height.
+
+It is `@experimental`, so you cannot use it in a published island.
 
 ## Declaration
 ```verse
@@ -15,23 +22,10 @@ navigation_point<public> := class<unique><castable><epic_internal>:
     Position<public>:(/Verse.org/SpatialMath:)vector3
 ```
 
-- `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3` | The point's world position, in centimeters. |
+| `Position` | `vector3` | World position in centimeters |
 
-## Specification
-- UEFN editor record: `Position` of the start point is `(L=-3.283064, U=102.849461, F=-245.795120)`. The input position appears as is in `Position` of the start and end points.
-
-## Example
-```verse
-using { /Verse.org/Navigation }
-using { /Verse.org/SpatialMath }
-using { /Verse.org/SceneGraph }
-
-Up(P:navigation_point):float =
-    P.Position.Up
-```
+## Related
+- [navigation_path](../navigation_path/README.md)

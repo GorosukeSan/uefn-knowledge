@@ -196,6 +196,9 @@ quiz_floor_component<public> := class<final_super>(component):
             ShowQuestion(Player, Text)
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         var KeptPanels:[player]quiz_panel = map{}
         for (Key -> Value : Panels, Key <> Player):
             if (set KeptPanels[Key] = Value) {}
@@ -334,7 +337,7 @@ quiz_question := class<concrete>:
 問題の長さで枠が伸び縮みすると、1問ごとに画面が動いて見えます。枠を固定し、問題文は`AutoWrap`で折り返します。折り返す文字を`SetText`で替えるときは、slotの`HorizontalAlignment`を`Fill`にしてください。前の短い文の幅に縛られるのを防げます（[VerseOnlyUI](../03_UI_Presentation/VerseOnlyUI.md)の11）。
 
 ### 片付けは、終了と退出の両方で行う
-`OnSimulate`の待ちはcomponentと一緒に止まりますが、画面の部品と購読は残ります。`OnEndSimulation`で`ClosePanels`と`Cancel`を呼び、正解数も空にします（[SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)）。途中で抜けた人の分は、`OnPlayerRemoved`が残す人だけでmapを作り直して消します。
+`OnSimulate`の待ちはcomponentと一緒に止まりますが、画面の部品とサブスクライブは残ります。`OnEndSimulation`で`ClosePanels`と`Cancel`を呼び、正解数も空にします（[SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)）。途中で抜けた人の分は、`OnPlayerRemoved`が残す人だけでmapを作り直して消します。
 
 ## 置き方
 1. 親のentityを作り、`quiz_floor_component`を付けます。
@@ -388,7 +391,7 @@ quiz_question := class<concrete>:
             if (Questions.Length > 0, GetCorrectCount(Player) = Questions.Length):
                 PerfectSignal.Signal(Player)
 ```
-渡す処理は、`PerfectEvent`を購読する別のcomponentに書きます。
+渡す処理は、`PerfectEvent`をサブスクライブする別のcomponentに書きます。
 
 ## 気をつけること
 - `Sleep(1.0)`を並べて数えるので、実際の時間は`AnswerSeconds`より数フレーム長くなります（[FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。

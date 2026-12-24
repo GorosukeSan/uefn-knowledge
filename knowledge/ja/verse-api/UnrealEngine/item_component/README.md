@@ -6,7 +6,9 @@
 ## 使いどころ
 自作のアイテムを作るときと、プレイヤーが持っている武器をVerseから装備させたり落とさせたりするときに使います。
 
-入れ物の側は[inventory_component](../inventory_component/README.md)です。アイテム1つに対する操作（装備する、落とす、今どこにあるか）はこちら、中身の一覧や出し入れは入れ物の方、と分かれています。
+持ち物を入れる側は[inventory_component](../inventory_component/README.md)です。アイテム1つに対する操作（装備する、落とす、今どこにあるか）はこちら、中身の一覧や出し入れはインベントリの方、と分かれています。
+
+初めてアイテムを作るなら、このcomponentを含む一式がそろった[held_item_template](../../Fortnite/held_item_template/README.md)から始めるのが簡単です。そこに、次のような自分のcomponentを足していきます。
 
 ## 使い方
 アイテムに自分のcomponentを足すと、装備に合わせた動きを付けられます。次の例は、手に持っている間だけ光るランタンです。
@@ -50,9 +52,9 @@ lantern_component<public> := class<final_super>(component):
 
 ## 動きと注意点
 ### 子にしただけでは持ち物にならない
-インベントリのあるentityへ`AddEntities`で子として足しても、入ったことにはなりません。`GetParentInventory[]`も`Equip`も失敗します。入れるときは`PickUp`か、入れ物の`AddItem`を使います。
+インベントリのあるentityへ`AddEntities`で子として足しても、入ったことにはなりません。`GetParentInventory[]`も`Equip`も失敗します。入れるときは`PickUp`か、インベントリの`AddItem`を使います。
 
-外すときも同じです。`RemoveFromParent`だけだと、アイテムは親から離れるのに、入れ物の`GetItems`には数えられたまま残ります。`RemoveItem`か`Drop`で外しましょう。
+外すときも同じです。`RemoveFromParent`だけだと、アイテムは親から離れるのに、インベントリの`GetItems`には数えられたまま残ります。`RemoveItem`か`Drop`で外しましょう。
 
 ### 移すと装備は外れる
 別のインベントリへ移したり、`RemoveItem`で外したりすると、装備も外れます。移した先でも持たせたいなら、もう一度`Equip`を呼びます。
@@ -117,7 +119,7 @@ item_component<native><public> := class<final_super>(component):
 | --- | --- |
 | `ChangeInventoryEvent` | 入っているインベントリが変わったときに知らせる。 |
 | `ChangeEquippedEvent` | 装備した、外したときに知らせる。どちらかは`IsItemEquipped`で読む。 |
-| `Categories` | 種類の印。どのインベントリに入るかの判断に使われる。既定は空。 |
+| `Categories` | アイテムの分類（[FortniteItemCategories](../../Fortnite/FortniteItemCategories/README.md)）。デフォルトは空。 |
 
 ## 関数
 | 関数 | 説明 |

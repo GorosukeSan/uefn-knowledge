@@ -35,16 +35,21 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Verse }
 
-# Attached to the eye entity
+# Attach to the top entity of the NPC, with the body mesh on it or its descendants
 line_of_sight_component<public> := class<final_super>(component):
-    # Succeeds when nothing blocks the view, ignoring own body and the target's body
+    # Succeeds when nothing blocks the view, ignoring the bodies and held items of both sides
     CanSee<public>(Eye:vector3, Target:entity)<decides><transacts>:void =
         TargetPosition := Target.GetGlobalTransform().Translation
+        # A held item is hit as a descendant of the player (agent),
+        # not of the character
+        Owner:entity = if (Agent := Target.GetComponent[possessable_component].Agent?) then Agent else Target
         Blockers := for:
             Hit : Entity.FindSweepHits(TargetPosition - Eye, transform{Translation := Eye}, collision_point{})
             Hit.TargetVolume.Collidable?
-            not IsPartOf[Hit.TargetComponent.Entity, Entity]
-            not IsPartOf[Hit.TargetComponent.Entity, Target]
+            Other := Hit.TargetMeshHandle.GetEntity[]
+            not IsPartOf[Other, Entity]
+            not IsPartOf[Other, Target]
+            not IsPartOf[Other, Owner]
         do:
             Hit
         Blockers.Length = 0
@@ -55,6 +60,8 @@ line_of_sight_component<public> := class<final_super>(component):
             IsPartOf[E.GetParent[], Root]
 ```
 (type-checked, v44.10)
+
+If nothing is left after dropping your own body and the target's body and held items, the target counts as seen. Do not attach this to a child entity used only as the eyes: your own body on the parent would then count as a blocker.
 
 ### 3. Take time to spot and to lose
 - Accumulate the seconds the target is visible and spot it when the threshold is reached; decrease when not visible. Losing works the same way. Turning a corner does not flip the state.

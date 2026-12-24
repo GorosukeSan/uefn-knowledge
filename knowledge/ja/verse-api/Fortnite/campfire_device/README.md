@@ -1,7 +1,52 @@
 # campfire_device
 
-> 要約: `agent` が体力を回復するために使えるキャンプファイアをワールドに置くデバイス。
+> 要約: そばにいる人の体力を少しずつ回復する焚き火です。火をつける・消す、薪を足す、をコードからもできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+道中の休憩所や、火をつけておくことが条件になる仕掛けに使います。その場で一気に回復させたいなら[health_powerup_device](../health_powerup_device/README.md)や[item_granter_device](../item_granter_device/README.md)の方が合います。
+
+## 使い方
+火をつけると20秒だけ燃え、その後30秒は使えない休憩所です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+rest_stop_device := class(creative_device):
+
+    @editable
+    Campfire:campfire_device = campfire_device{}
+
+    @editable
+    BurnSeconds:float = 20.0
+
+    @editable
+    CooldownSeconds:float = 30.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            # Agent は火をつけた人
+            Agent := Campfire.LitEvent.Await()
+            Sleep(BurnSeconds)
+            Campfire.Extinguish(Agent)
+            Campfire.Disable()
+            Sleep(CooldownSeconds)
+            Campfire.Enable()
+```
+
+火がついている間は、およそ1秒ごとに`CampfirePulseEvent`が届きます（v44.00）。回復を受けた人は`AgentPulsedEvent`で1人ずつ届くので、「10回あたったら成功」のように、休んだ量を数えられます。範囲に入っただけの人は`AgentEntersEffectAreaEvent`です。
+
+`AddWood`が要るのは、詳細パネルの「木材を使用」（*Uses Wood*）を「はい」にしたときです。デフォルトは「いいえ」で、薪がなくても燃え続けます。
+
+### 火の状態を覚える
+火がついているかを返す関数はありません（v44.10）。必要なら、`LitEvent`と`ExtinguishedEvent`をサブスクライブして、自分の変数で覚えます。
+
+## 動きと注意点
+- 無効にすると、燃えていた火の回復も止まりますが、`ExtinguishedEvent`は届きません。火の状態を変数で覚えているなら、`DisabledEvent`でも「消えた」にします。
+- もう一度有効にしても、火は戻りません。`Enable`のあとに`Light`を呼びます。
+- 無効の間に`Light`を呼んでも火はつきません。燃えている火に`Light`、消えている火に`Extinguish`を呼んだときも、イベントは届きません（いずれもv44.00）。
 
 ## 宣言
 ```verse
@@ -53,22 +98,22 @@ campfire_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AgentEntersEffectAreaEvent` | `AgentEntersEffectAreaEvent<public>:listenable(agent) = external {}` | `agent` がこの device の効果範囲に入ったときに通知する。入った `agent` を渡す。 |
-| `AgentExitsEffectAreaEvent` | `AgentExitsEffectAreaEvent<public>:listenable(agent) = external {}` | `agent` がこの device の効果範囲から出たときに通知する。出た `agent` を渡す。 |
-| `CampfirePulseEvent` | `CampfirePulseEvent<public>:listenable(tuple()) = external {}` | この device がパルスを発生させたときに通知する。 |
-| `AgentPulsedEvent` | `AgentPulsedEvent<public>:listenable(agent) = external {}` | この device が発生させたパルスが `agent` に作用したときに通知する。作用を受けた `agent` を渡す。 |
-| `LitEvent` | `LitEvent<public>:listenable(agent) = external {}` | `agent` がこの device に点火したときに通知する。点火した `agent` を渡す。 |
-| `ExtinguishedEvent` | `ExtinguishedEvent<public>:listenable(agent) = external {}` | `agent` がこの device の火を消したときに通知する。消した `agent` を渡す。 |
-| `EnabledEvent` | `EnabledEvent<public>:listenable(tuple()) = external {}` | この device が有効になったときに通知する。 |
-| `DisabledEvent` | `DisabledEvent<public>:listenable(tuple()) = external {}` | この device が無効になったときに通知する。 |
+| `AgentEntersEffectAreaEvent` | `listenable(agent)` | 効果の範囲に人が入ったときに届く。 |
+| `AgentExitsEffectAreaEvent` | `listenable(agent)` | 効果の範囲から人が出たときに届く。 |
+| `CampfirePulseEvent` | `listenable(tuple())` | 回復の波が出るたびに届く。 |
+| `AgentPulsedEvent` | `listenable(agent)` | 回復の波を受けた人ごとに届く。 |
+| `LitEvent` | `listenable(agent)` | 火がついたときに届く。つけた人を渡す。 |
+| `ExtinguishedEvent` | `listenable(agent)` | 火が消されたときに届く。消した人を渡す。 |
+| `EnabledEvent` | `listenable(tuple())` | 有効になったときに届く。 |
+| `DisabledEvent` | `listenable(tuple())` | 無効になったときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [AddWood](AddWood.md) | このデバイスに薪を加える。 |
-| [Light](Light.md) | このデバイスに火をつける。 |
-| [Extinguish](Extinguish.md) | このデバイスの火を消す。 |
+| `Enable` | このデバイスを有効にする。 |
+| `Disable` | このデバイスを無効にする。 |
+| `AddWood` | 薪を足す。 |
+| `Light` | 火をつける。渡した人がつけたことになる。 |
+| `Extinguish` | 火を消す。渡した人が消したことになる。 |

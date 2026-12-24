@@ -9,7 +9,7 @@ The event's `HearingData` is the value from when hearing started. Ask the handle
 You cannot construct one. Use the one that arrives as `Detector` in [hearing_detection_event](../hearing_detection_event/README.md). To operate the detector itself, get the component back with `GetComponent[]`.
 
 ## How to use it
-You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it on `Active` and clear it on `Inactive`.
+You need both `Detector` and `Emitter`, so the simplest way is to keep the whole event. Store it only on `Active`. Clearing it on `Inactive` would also lose the current one when a different, earlier target ends. `GetCurrentHearingData` fails once the detection is over, so nothing needs clearing.
 
 ```verse
 using { /Verse.org/Perception }
@@ -23,11 +23,11 @@ loudness_reader_component<public> := class<final_super>(component):
 
     # Pass this entity as the receiver to the detector's Subscribe
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Hearing := hearing_detection_event[SceneEvent]):
-            case (Hearing.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Hearing}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Hearing := hearing_detection_event[SceneEvent]
+            Hearing.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Hearing}
         false
 
     # Fails once it is no longer heard

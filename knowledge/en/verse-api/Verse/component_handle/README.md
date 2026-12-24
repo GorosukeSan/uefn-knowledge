@@ -1,17 +1,33 @@
 # component_handle
 
-> Summary: A reference to a component of type `t`. Get the component itself with `GetComponent[]`.
+> Summary: A reference to a particular `component`. `GetComponent[]` returns the `component` it refers to.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
 
 ## When to use it
-`Emitter` and `Detector` of perception events, `TargetMeshHandle` of hit results and so on are of this type or derive from it. Use it when you need to know which component was involved.
+It arrives as `Emitter` and `Detector` in sight and hearing events, or as `TargetMeshHandle` in hit results. If you only need to know who it was, `GetEntity[]` is enough. Call `GetComponent[]` when you want to read or change the `component` itself.
 
-If the entity is all you need, the inherited `GetEntity[]` is enough. Call `GetComponent[]` to read or change values on the component itself.
+## How to use it
+This turns off the light a handle refers to.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+TurnOff(Handle:component_handle(light_component)):void =
+    if:
+        Light := Handle.GetComponent[]
+        Light.IsInScene[]
+    then:
+        Light.Disable()
+```
+
+The type argument says what kind of `component` it refers to. What you get from a `component_handle(light_component)` can be used as a light right away.
 
 ## Behavior and notes
-`GetComponent[]` can fail. On v43.12 it failed on a `TargetMeshHandle` whose target was not a mesh component. `GetEntity[]` still succeeded there, so you can carry on with the entity.
-
-You cannot construct one or inherit from it. With the perception API, pass handles around as they are. Some functions take a handle rather than a component, such as `GetCurrentSightData`.
+- `GetComponent[]` can fail, for example when what was hit has no mesh. `GetEntity[]` still succeeds then, so you can carry on with the `entity` (v43.12).
+- You cannot create one yourself or inherit from it.
+- Some functions take the handle rather than the `component`. Pass them the handle you received, without unwrapping it.
 
 ## Declaration
 ```verse
@@ -24,13 +40,11 @@ component_handle<public>(t:subtype(component)) := class<computes><epic_internal>
     GetComponent<public>()<decides><reads>:t = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
-
 ## Functions
 | Function | Description |
 | --- | --- |
-| [GetComponent](GetComponent.md) | Returns the component it refers to. Fails if it cannot be accessed. |
-| [GetEntity](../entity_handle/GetEntity.md) | Inherited. Returns the entity the component is attached to. |
+| [GetComponent](GetComponent.md) | Returns the `component`. Fails when it cannot |
+| [GetEntity](../entity_handle/GetEntity.md) | Returns the `entity` the `component` is on |
 
 ## Related
 - [entity_handle](../entity_handle/README.md)

@@ -5,7 +5,7 @@
 
 ## デバイス参照でつまずく所
 
-`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが確率的に取れません。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、黙って失敗しました（v43.00）。componentの`OnSimulate`の先頭から呼んでも同じでした（v44.10、4回）。直接呼んでも、開始済みラウンドの購読で即時に呼んでも起きます。
+`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが確率的に取れません。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、黙って失敗しました（v43.00）。componentの`OnSimulate`の先頭から呼んでも同じでした（v44.10、4回）。直接呼んでも、開始済みラウンドのサブスクライブで即時に呼んでも起きます。
 
 Scene Graphのcomponentでは、`@editable`でレベルのデバイスを選べない、割り当てが保存されない、ということがありました。MCPで書けるデバイス参照も、非オプション型の`@editable`だけです。
 
@@ -17,13 +17,13 @@ Scene Graphのcomponentでは、`@editable`でレベルのデバイスを選べ�
 
 ### 0. デバイスを動かす起点はラウンド開始に置く
 
-componentからデバイスを動かすときは、`OnSimulate`で`SubscribeRoundStarted`を購読して、渡した関数の中で呼んでください。ゲームが始まった直後は、`@editable`の参照でも、デバイスの準備が終わっていません。
+componentからデバイスを動かすときは、`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼んでください。ゲームが始まった直後は、`@editable`の参照でも、デバイスの準備が終わっていません。
 
 v44.10で試すと、`OnBeginSimulation`から呼んでも`OnSimulate`の先頭から呼んでも、`SpawnAt`は`false`を返し、`Trigger`のイベントも届かず、位置も(0, 0, 0)でした。効き始めたのは、`Trigger`が約1秒後、`SpawnAt`が約2〜3秒後です。ラウンド開始の関数の中からなら、`SpawnAt`は1回目で通りました。
 
 イベントのSubscribeだけなら、`OnSimulate`の先頭で構いません。
 
-特にラウンド購読は注意が必要です。`SubscribeRoundStarted`は、開始済みならすぐに実行されます。`OnBeginSimulation`で購読すると、デバイスが未初期化のままコールバックが走ってしまいます。`OnSimulate`で購読すれば、渡した関数の中でデバイスを呼べます。
+特にラウンドサブスクライブは注意が必要です。`SubscribeRoundStarted`は、開始済みならすぐに実行されます。`OnBeginSimulation`でサブスクライブすると、デバイスが未初期化のままコールバックが走ってしまいます。`OnSimulate`でサブスクライブすれば、渡した関数の中でデバイスを呼べます。
 
 デバイス以外の、ほかのentityやPlayspaceを取る時点は、[InitializationAndSelfHealing](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の1を見てください。
 
@@ -44,7 +44,7 @@ zone_device_tag := class(tag){}
     race:
         Sleep(2.0)
         loop:
-            # FindCreativeObjectsWithTag は generator を返すので、for で配列にしてから添字で取る
+            # FindCreativeObjectsWithTag は generator を返すので、for で配列にしてからインデックスで取る
             Targets := for (Object : Owner.FindCreativeObjectsWithTag(TagType)) { Object }
             if (Target := Targets[0]):
                 set Found = option{Target}
@@ -152,7 +152,7 @@ busy_marker_device := class(creative_device):
 
 ## やってしまいがちなこと
 
-`OnBeginSimulation`で一度だけ探すと、失敗したときに無言で機能が止まります。そこや、そこで始めたラウンド購読から`@editable`のデバイスを呼ぶと、初期化前で失敗するので、`OnSimulate`で始めたラウンド購読の関数へ移してください。
+`OnBeginSimulation`で一度だけ探すと、失敗したときに無言で機能が止まります。そこや、そこで始めたラウンドサブスクライブから`@editable`のデバイスを呼ぶと、初期化前で失敗するので、`OnSimulate`で始めたラウンドサブスクライブの関数へ移してください。
 
 「ビルドが通った」ことは、配置や設定が正しい根拠になりません。仕組みを複製した後は、参照先の確認も忘れないようにしましょう。
 

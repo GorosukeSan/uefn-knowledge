@@ -1,7 +1,31 @@
 # Verse.GetSecondsSinceEpoch
 
-> 要約: UNIX 時刻（1970-01-01 UTC からの秒、うるう秒なし）を float で返す。値は「トランザクション時刻」で、フレームの先頭でだけ更新される。同じフレーム内・同じトランザクション内では何度呼んでも同じ値。
+> 要約: 現実の時刻を、1970年1月1日（UTC）からの秒数で返します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+デイリーボーナスのように、遊んでいない間の時間も数えたいときに使います。秒数を1日の長さで割ると「何日目か」の番号になり、前回と違えば日付が変わっています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+SecondsPerDay:float = 86400.0
+JapanOffsetSeconds:float = 32400.0
+
+# 日本時間での、今日の番号
+GetTodayNumber()<transacts><decides>:int =
+    Floor[(GetSecondsSinceEpoch() + JapanOffsetSeconds) / SecondsPerDay]
+
+CanClaimDailyBonus(LastClaimedDay:int)<transacts><decides>:void =
+    GetTodayNumber[] > LastClaimedDay
+```
+
+日本時間の0時で切り替えたいので、9時間を足しています。前回の番号はセーブデータに入れておきます。
+
+## 動きと注意点
+- 値が変わるのはフレームごとです。同じフレームの中では、重い処理の前後で呼んでも差は0です（v44.00）。処理にかかった時間を測る用途には使えません。
+- 試合の中の経過時間なら、[GetSimulationElapsedTime](../Simulation/GetSimulationElapsedTime.md)で足ります。
 
 ## 宣言
 ```verse
@@ -9,19 +33,6 @@
 GetSecondsSinceEpoch<native><public>()<reads>:float
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.00: `GetSecondsSinceEpoch() の値` → `plausible 1796534622.484000`
-- v44.00: `小数部（ミリ秒の刻み）` → `ms=727.999926 sec=0.728000`
-- v44.00: `Sleep(1.5) の前後で GetSecondsSinceEpoch と GetSimulationElapsedTime の差。Sleep(0.0) と Sleep(-1.0) の進み` → `epoch=1.512000 sim=1.511297 zero=0.033390 negative=0.000000`
-
-## 注意点
-- UEFN ではフレームごとに更新される。UEFN 実機（v44.00）: 続けて 2 回で差 0、`Sleep(0.0)` の後で 0.033（1 フレーム）、`Sleep(1.0)` の後で 1.035、20 万回のループの前後で 0（同じフレームの中では変わらない）。小数部はミリ秒の刻み（`0.728`）。
-
-## 例
-```verse
-# 時刻を整数の秒にする（失敗しうるので <decides>）
-NowSeconds()<reads><decides>:int = Floor[GetSecondsSinceEpoch()]
-```
+## 関連
+- [実時刻スケジュールの設計](../../../uefn/02_SceneGraphDesign/RealTimeClockAndSchedule.md)
+- [セーブデータ](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)

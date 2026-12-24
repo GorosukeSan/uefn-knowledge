@@ -1,7 +1,39 @@
 # log
-
-> 要約: 既定のログにメッセージを送るクラス。ログチャンネル `Channel` と既定のログレベル `DefaultLevel` を持つ。
+> 要約: チャンネル名と重要度を付けてログを出すためのクラスです。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/Diagnostics`
+
+## 使いどころ
+その場で値を見たいだけなら`Print`で足ります。仕組みが増えて、どの処理が出したログなのかわからなくなってきたら、こちらに替えます。チャンネル名が付くので、出力をその名前で絞り込めます。
+
+警告とふつうの記録を分けたいときにも使います。重要度は[log_level](../log_level/README.md)で決めます。
+
+## 使い方
+`log_channel`の派生クラスを1つ作り、それを`Channel`に渡します。クラスの名前がそのままチャンネルの名前になります。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Temporary/Diagnostics }
+
+shop_log := class(log_channel){}
+
+shop_service := class:
+    Logger:log = log{Channel := shop_log}
+
+    Buy(Price:int, Gold:int):void =
+        if (Gold >= Price):
+            Logger.Print("Bought for {Price}")
+        else:
+            Logger.Print("Not enough gold: {Gold} / {Price}", ?Level := log_level.Warning)
+```
+
+`Channel`に渡すのは値ではなく型なので、`{}`は付けません。
+
+## 動きと注意点
+出力される場所は`Print()`と同じです。チャンネル名は`モジュール名-クラス名`の形になり、`log_level.Warning`を付けた行は警告として扱われます（v43.12）。
+
+`?Level`を省くと、`DefaultLevel`の重要度になります。こちらの初期値は`Normal`です。
+
+`log`の関数は`<computes>`なので、`Print()`を呼べる場所ならどこでも使えます。`PrintCallStack`は、いまの場所までにどの関数を通ってきたかを出します。同じ関数がいろいろな所から呼ばれていて、どれが原因かわからないときに役立ちます。
 
 ## 宣言
 ```verse
@@ -25,13 +57,17 @@ log<native><public> := class:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Channel` | `Channel<native><public>:subtype(log_channel)` | メッセージを出力するとき、チャンネルのクラス名が接頭辞として付く。例: '[log_channel]: #Message |
-| `DefaultLevel` | `DefaultLevel<native><predicts><public>:log_level = external {}` | 表示するメッセージのデフォルトのログレベルを設定する。ログレベルの詳細は log_level の enum を参照。デフォルトは log_level.Normal。 |
+| `Channel` | `subtype(log_channel)` | ログに付ける名前になる`log_channel`の型。必ず渡す。 |
+| `DefaultLevel` | `log_level` | `?Level`を省いたときの重要度。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Print](Print.md) | ログに出す（log_channel ごと、レベル付き）。 |
-| [PrintCallStack](PrintCallStack.md) | 指定したログレベルで、現在のスクリプトのコールスタックを出力する。 |
+| `Print` | 文字列か`diagnostic`をログに出す。 |
+| `PrintCallStack` | いまの呼び出し履歴をログに出す。 |
+
+## 関連
+- [log_level](../log_level/README.md)
+- [遊んで確かめる・ログを見る](../../../uefn/04_Gameplay_Platform/PlaytestVerificationAndLogging.md)

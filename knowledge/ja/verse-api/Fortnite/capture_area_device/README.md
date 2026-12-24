@@ -1,7 +1,89 @@
 # capture_area_device
 
-> 要約: 入ったプレイヤーで効果を起こすエリア。チームで占領したり、持っている間に点を入れたり、アイテムを届ける場所にしたりできる。
+> 要約: チームで取り合う陣地や、物を届ける納品所を作るデバイスです。誰が入ったか、どのチームが取ったかを知らせます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+陣取り、持っている間だけ点が入る丘、アイテムの納品に使います。入ったことが分かれば十分なら[volume_device](../volume_device/README.md)、人数で判定したいなら[player_counter_device](../player_counter_device/README.md)のほうが設定は少なく済みます。取り合いの進み方を自分で決めたいときは、Verseで書く[陣取りのサンプル](../../../uefn/06_Samples/CaptureZone.md)があります。
+
+## 使い方
+次の例は、陣地を取ったチームのうち、中に立っている人に点を入れ続けます。
+
+置いたままでは、どのチームも陣地を取れません。エディタの「チームにより奪取可能」（*Can be Captured By Team*）を「全て」にしておきます。点はコードで入れるので、デバイス側の「定期スコア」（*Periodic Scoring*）はオフのままにします。両方で入れると二重になります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Teams }
+using { /Verse.org/Simulation }
+
+hill_score_device := class(creative_device):
+
+    @editable
+    Hill:capture_area_device = capture_area_device{}
+
+    @editable
+    ScoreManager:score_manager_device = score_manager_device{}
+
+    @editable
+    ScoreInterval:float = 2.0
+
+    # 陣地を持っているチーム。中立なら空
+    var MaybeOwner:?team = false
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            Hill.ControlChangeEvent.Subscribe(OnCaptured)
+            Hill.NeutralizeEvent.Subscribe(OnNeutralized)
+        loop:
+            Sleep(ScoreInterval)
+            GiveScore()
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnCaptured(Agent:agent):void =
+        if (Team := GetPlayspace().GetTeamCollection().GetTeam[Agent]):
+            set MaybeOwner = option{Team}
+
+    OnNeutralized(MaybeAgent:?agent):void =
+        set MaybeOwner = false
+
+    GiveScore():void =
+        Teams := GetPlayspace().GetTeamCollection()
+        if (OwnerTeam := MaybeOwner?):
+            for (Agent : Hill.GetAgentsInVolume(), Teams.IsOnTeam[Agent, OwnerTeam]):
+                ScoreManager.Activate(Agent)
+```
+
+`ControlChangeEvent`が渡すのはチームではなく、取った人です。その人のチームに直して覚えておくと、取った本人が島を抜けても点は入り続けます。配るときは、中にいる人のうちそのチームの人だけを`for`の条件で選んでいます。中立に戻ったら`NeutralizeEvent`で忘れます。
+
+### イベントの選び方
+| 知りたいこと | イベント |
+| --- | --- |
+| 誰かが入った・出た | `AgentEntersEvent`、`AgentExitsEvent` |
+| 無人から1人目が入った、最後の1人が出た | `FirstAgentEntersEvent`、`LastAgentExitsEvent` |
+| 取り始めた、取り終わった | `ControlChangeStartsEvent`、`ControlChangeEvent` |
+| 相手が入って取り合いになった | `AreaIsContestedEvent` |
+| アイテムが届いた・消費された | `ItemIsDeliveredEvent`、`ItemIsConsumedEvent` |
+
+取っている途中の進み具合は`CaptureProgress`で読めます。`0.0`から始まり`1.0`で取り終わりなので、進みを示すバーにそのまま使えます。ただし、置いたままでは「制圧時間」（*Control Time*）が「即時」で、入るとすぐに取り終わります。途中を見せたいなら秒数を入れておきます。中立に戻る設定や、時間で減る設定があると、`0.0`へ向かって下がります。
+
+### コードから持ち主を変える
+`GiveControl(Agent)`はその人のチームに陣地を渡し、`Neutralize`は誰の物でもない状態に戻します。`Reset`も占領を解きますが、`NeutralizeEvent`は届きませんでした（v44.00）。イベントで明かりや点を切り替えているなら`Neutralize`を使います。
+
+取らせない時間を作る関数は2つあり、`GiveControl`への効き方が違います（v44.00）。
+
+- `Disable`: デバイスごと止まり、`GiveControl`も効きません。digestの説明では、`CaptureProgress`も`0.0`になります。
+- `DisallowCapture`: プレイヤーには取らせませんが、コードからの`GiveControl`は効きます。演出で持ち主を決めたいときはこちらです。
+
+## 動きと注意点
+- `SetRadius`と`SetHeight`に渡す値は、v44.00では5.0までで、それより大きい値は5.0になりました。単位はdigestの説明ではメートルですが、エディタの「キャプチャー範囲」（*Capture Radius*）はタイルです。置いたままの0.25でも、中心から横に1.5m離れた人が中に入っていました（v44.00）。数字だけで決めず、実際に立って広さを確かめてください。
+- `GetAgentsInVolume`と`IsInArea`はその時点で中にいる人を調べます。テレポートで中へ移した人も数に入りました（v44.00）。ただし、中心の床の高さちょうどへの`TeleportTo`は失敗したので、行き先は150cmほど上にします。
+- `NeutralizeEvent`だけは`?agent`を渡します。中立にした人がいない場合もあるので、中身を確かめてから使います。
 
 ## 宣言
 ```verse
@@ -110,42 +192,42 @@ capture_area_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AgentEntersEvent` | `AgentEntersEvent<public>:listenable(agent) = external {}` | `agent` がこの device のエリアに入ったときに通知する。エリアに入った `agent` を渡す。 |
-| `AgentExitsEvent` | `AgentExitsEvent<public>:listenable(agent) = external {}` | `agent` がこの device のエリアから出たときに通知する。エリアから出た `agent` を渡す。 |
-| `FirstAgentEntersEvent` | `FirstAgentEntersEvent<public>:listenable(agent) = external {}` | 最初の `agent` がこの device のエリアに入ったときに通知する。エリアに入った `agent` を渡す。 |
-| `LastAgentExitsEvent` | `LastAgentExitsEvent<public>:listenable(agent) = external {}` | 最後の `agent` がこの device のエリアから出たときに通知する。エリアから出た `agent` を渡す。 |
-| `AreaIsContestedEvent` | `AreaIsContestedEvent<public>:listenable(agent) = external {}` | この device が争奪状態になったときに通知する。争っている `agent` を渡す。 |
-| `AreaIsScoredEvent` | `AreaIsScoredEvent<public>:listenable(agent) = external {}` | この device でスコアが入ったときに通知する。スコアを入れた `agent` を渡す。 |
-| `ControlChangeStartsEvent` | `ControlChangeStartsEvent<public>:listenable(agent) = external {}` | この device の支配の切り替わりが始まったときに通知する。切り替えを引き起こしている `agent` を渡す。 |
-| `ControlChangeEvent` | `ControlChangeEvent<public>:listenable(agent) = external {}` | この device の支配が切り替わったときに通知する。切り替えを引き起こした `agent` を渡す。 |
-| `NeutralizeEvent` | `NeutralizeEvent<public>:listenable(?agent) = external {}` | この device が中立状態になったときに通知する。エリアを中立化した `agent`（中立化した時点でエリア内にいるプレイヤーのうち、最も長くエリアにいる者を優先）がいれば渡す。 |
-| `ItemIsConsumedEvent` | `ItemIsConsumedEvent<public>:listenable(agent) = external {}` | この device がアイテムを消費したときに通知する。アイテムをこの device に提供した `agent` を渡す。 |
-| `ItemIsDeliveredEvent` | `ItemIsDeliveredEvent<public>:listenable(agent) = external {}` | アイテムがこの device に届けられたときに通知する。アイテムを届けた `agent` を渡す。 |
-| `CaptureProgress` | `var<private> CaptureProgress<public>:float = external {}` | capture area の現在の占領の進み具合。チームがエリアを占領していくと値は 0.0 から 1.0 へ増え、1.0 は完全に占領されたエリアを表す。device が中立化や減衰に対応している場合、中立に戻るにつれて値は 0.0 に向かって下がる。device が無効な場合、占領の進み具合は 0.0 になる。 |
+| `AgentEntersEvent` | `listenable(agent)` | 誰かが入ったときに届く。入った人を渡す。 |
+| `AgentExitsEvent` | `listenable(agent)` | 誰かが出たときに届く。出た人を渡す。 |
+| `FirstAgentEntersEvent` | `listenable(agent)` | 最初の1人が入ったときに届く。その人を渡す。 |
+| `LastAgentExitsEvent` | `listenable(agent)` | 最後の1人が出たときに届く。その人を渡す。 |
+| `AreaIsContestedEvent` | `listenable(agent)` | 取り合いになったときに届く。争っている人を渡す。 |
+| `AreaIsScoredEvent` | `listenable(agent)` | 点が入ったときに届く。点を入れた人を渡す。 |
+| `ControlChangeStartsEvent` | `listenable(agent)` | 持ち主が変わり始めたときに届く。きっかけの人を渡す。 |
+| `ControlChangeEvent` | `listenable(agent)` | 持ち主が変わったときに届く。取った人を渡す。 |
+| `NeutralizeEvent` | `listenable(?agent)` | 中立になったときに届く。中にいる人のうち、いちばん長くいた人を渡す（いなければ空）。 |
+| `ItemIsConsumedEvent` | `listenable(agent)` | アイテムが消費されたときに届く。出した人を渡す。 |
+| `ItemIsDeliveredEvent` | `listenable(agent)` | アイテムが届けられたときに届く。届けた人を渡す。 |
+| `CaptureProgress` | `float` | 取っている進み具合（0.0〜1.0）。読み取り専用。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | デバイスを有効にする。 |
-| [Disable](Disable.md) | デバイスを無効にする。 |
-| [ToggleEnabled](ToggleEnabled.md) | 有効と無効を入れ替える。 |
-| [AllowCapture](AllowCapture.md) | 占領できるようにする。 |
-| [DisallowCapture](DisallowCapture.md) | 占領できないようにする。 |
-| [ToggleCaptureAllowed](ToggleCaptureAllowed.md) | 占領できる・できないを入れ替える。 |
-| [Reset](Reset.md) | 全チームの占領を解く。 |
-| [GiveControl](GiveControl.md) | agent のチームにエリアを占領させる（ControlChangeEvent）。 |
-| [Neutralize](Neutralize.md) | どのチームの占領でもない状態に戻す（NeutralizeEvent）。 |
-| `ActivateObjectivePulse` | 目標を示す光の波（パルス）を出す。 |
-| `DeactivateObjectivePulse` | 目標を示すパルスを止める。 |
-| [SetHeight](SetHeight.md) | 占領エリアの高さ（m）を設定する。 |
-| [GetHeight](GetHeight.md) | 占領エリアの高さ（m）を返す。 |
-| [SetRadius](SetRadius.md) | 占領エリアの半径（m）を設定する。 |
-| [GetRadius](GetRadius.md) | 占領エリアの半径（m）を返す。 |
-| [GetAgentsInVolume](GetAgentsInVolume.md) | エリアの中にいる agent の一覧を返す。 |
-| [IsInArea](IsInArea.md) | agent がエリアの中にいれば成功する。 |
+| `Enable` | デバイスを有効にする。 |
+| `Disable` | デバイスを無効にする。 |
+| `ToggleEnabled` | 有効と無効を入れ替える。 |
+| `AllowCapture` | プレイヤーが取れるようにする。 |
+| `DisallowCapture` | プレイヤーが取れないようにする。 |
+| `ToggleCaptureAllowed` | 取れる・取れないを入れ替える。 |
+| `GiveControl` | その人のチームの物にする。 |
+| `Neutralize` | 誰の物でもない状態に戻し、`NeutralizeEvent`を出す。 |
+| `Reset` | 全チームの占領を解く。 |
+| `GetAgentsInVolume` | 中にいる人の配列を返す。 |
+| `IsInArea` | その人が中にいれば成功する。 |
+| `SetRadius` | 半径をメートルで設定する。 |
+| `GetRadius` | 半径をメートルで返す。 |
+| `SetHeight` | 高さをメートルで設定する。 |
+| `GetHeight` | 高さをメートルで返す。 |
+| `ActivateObjectivePulse` | この場所を示すパルスを出す。 |
+| `DeactivateObjectivePulse` | パルスを止める。 |
 
-## 実機での挙動
-- v44.00: `置いたままの半径・高さ・中の agent 数` → `radius=0.250000 height=0.250000 agentsInVolume=0`
-<!-- CHK:BEGIN -->
+## 関連
+- [範囲に居続けたチームが陣地を取る](../../../uefn/06_Samples/CaptureZone.md)
+- [旗を出すcapture_item_spawner_device](../capture_item_spawner_device/README.md)

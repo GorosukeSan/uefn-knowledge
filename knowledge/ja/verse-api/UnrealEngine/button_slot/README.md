@@ -1,7 +1,13 @@
 # button_slot
-
-> 要約: `button` ウィジェット用のスロット構造体。子ウィジェット、水平・垂直の配置、パディングを持つ。
+> 要約: [button](../button/README.md)の中身と、その置き方をまとめた値です。`button{Slot := button_slot{Widget := …}}`の形で渡します。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 使いどころ
+書く必要があるのは`Widget`だけです。揃えを省くと、縦も横も中央に置かれます。400×200のボタンに80×40の部品を入れると、真ん中に出ました（v44.00）。
+
+中身をボタンいっぱいに広げたいときは、[HorizontalAlignment](../horizontal_alignment/README.md)と[VerticalAlignment](../vertical_alignment/README.md)を両方`Fill`にします。文字の周りに余白が欲しければ`Padding`です。単位は1920×1080の画面で考えたpxで、省くと0です。
+
+作った後で中身を替えるときも、新しい`button_slot`を`button.SetWidget`に渡します。
 
 ## 宣言
 ```verse
@@ -21,12 +27,9 @@ button_slot<native><public> := struct:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Widget` | `Widget<native><public>:widget` | The widget assigned to this slot. |
-| `HorizontalAlignment` | `HorizontalAlignment<native><public>:horizontal_alignment = external {}` | Horizontal alignment of the widget inside the slot. |
-| `VerticalAlignment` | `VerticalAlignment<native><public>:vertical_alignment = external {}` | Vertical alignment of the widget inside the slot. |
-| `Padding` | `Padding<native><public>:margin = external {}` | Empty distance in pixels that surrounds the widget inside the slot. Assumes 1080p resolution. |
-
-## 実機での挙動
-- v44.00: `button_slot{Widget := W}` の揃えは `Center` / `Center`、`Padding` は全部 0。画面でも、400x200 の button の中の 80x40 が縦横とも中央に出た。
+| `Widget` | `widget` | 中に入れる部品。必ず書く。 |
+| `HorizontalAlignment` | `horizontal_alignment` | 横の揃え。デフォルトは`Center`。 |
+| `VerticalAlignment` | `vertical_alignment` | 縦の揃え。デフォルトは`Center`。 |
+| `Padding` | `margin` | 部品の周りの余白（px）。デフォルトは0。 |

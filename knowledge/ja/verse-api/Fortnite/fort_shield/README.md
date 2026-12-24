@@ -1,7 +1,12 @@
 # fort_shield
 
-> 要約: Fortnite の「シールド」ヘルスプールを表すクラス。識別は `fort_shield_tag` に固定される。`health_pool_entry` を継承する。
+> 要約: Fortniteのキャラクターの「シールド」にあたるプールです。体力より先に減ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/FortHealthPipeline`
+
+## 使いどころ
+[health_component](../../UnrealEngine/health_component/README.md)から`GetHealthPool[fort_shield_tag]`で取り出します。参加した直後のプレイヤーでは、今の値が0、上限が100でした（v44.00）。
+
+シールドにだけ効く軽減を付けたいときは、このプールの`DamageModifiers`に足します。値を読んだり決めたりするだけなら、[shieldable](../shieldable/README.md)の`GetShield()`と`SetShield()`で足ります。
 
 ## 宣言
 ```verse
@@ -14,6 +19,6 @@ fort_shield<native><public> := class<concrete><final>(health_pool_entry):
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Tag` | `Tag<override>:health_pool_tag = external {}` |  |
+| `Tag` | `health_pool_tag` | `fort_shield_tag`に固定です。 |

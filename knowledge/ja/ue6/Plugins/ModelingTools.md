@@ -11,7 +11,7 @@ UE6では、Geometry Scriptが正式版で、Modeling Modeとツール群はBeta
 | 画面のツール | Modeling Mode（約100個。形の追加、PolyEdit、ブーリアン、リメッシュ、スカルプト、UV、ベイク、LODなど） |
 | スクリプト | Geometry Script（BlueprintとPython） |
 
-何も足していないプロジェクトでも、Modeling ModeとGeometry Scriptが使えました。既定で有効なスケルタルメッシュ編集プラグインが、依存で有効にしてくれるためです。
+何も足していないプロジェクトでも、Modeling ModeとGeometry Scriptが使えました。デフォルトで有効なスケルタルメッシュ編集プラグインが、依存で有効にしてくれるためです。
 
 ## PythonでメッシュをStatic Meshにする
 
@@ -45,17 +45,17 @@ unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 
 レベルに直接置きたい場合は、`DynamicMeshActor`をspawnして、`get_dynamic_mesh_component().get_dynamic_mesh()`に形を足します。レベルを保存すれば、メッシュも残ります。一時的なメッシュを使い回すなら、`DynamicMeshPool`の`request_mesh` / `return_all_meshes`があります。
 
-パラメータを変えるたびに作り直すアクタは、Blueprintで`GeneratedDynamicMeshActor`を親にします（エディタ専用）。また、`apply_perlin_noise_to_mesh2`は既定の強さだと数単位しか動かないので、`base_layer`を変えてあげます。
+パラメータを変えるたびに作り直すアクタは、Blueprintで`GeneratedDynamicMeshActor`を親にします（エディタ専用）。また、`apply_perlin_noise_to_mesh2`はデフォルトの強さだと数単位しか動かないので、`base_layer`を変えてあげます。
 
 ## Modeling Modeで作ったものの保存先
 
-既定では、生成アセットは自動フォルダ（`_GENERATED`）に作られ、**自動保存されません**。場所や形式はエディタ設定で変えられます。
+デフォルトでは、生成アセットは自動フォルダ（`_GENERATED`）に作られ、**自動保存されません**。場所や形式はエディタ設定で変えられます。
 
 Modeling Modeのツールは対話操作用で、Pythonからは動かせません。スクリプトで作りたい場合はGeometry Scriptを使いましょう。
 
 ## MCPのGeometryToolset
 
-GeometryToolsetはExperimentalですが、既定で有効です。`DynamicMeshComponent`にbox・cylinder・sphere・cone・torus・discを足せます。
+GeometryToolsetはExperimentalですが、デフォルトで有効です。`DynamicMeshComponent`にbox・cylinder・sphere・cone・torus・discを足せます。
 
 ツールセット名は`geometry_toolset.geometry_ops.GeometryTools`で、`component`と`transform`は必須です。負の寸法はエラーになります。
 
@@ -69,7 +69,7 @@ UE6では、DynamicMeshの付属属性を名前とスコープのキーで引く
 
 ## アセットにするときの注意
 
-`create_new_static_mesh_asset_from_mesh`で作ったメッシュは、Naniteが既定で無効です。[Interchange](Interchange.md)の取り込みは既定で有効なので、同じつもりでいると違いが出ます。
+`create_new_static_mesh_asset_from_mesh`で作ったメッシュは、Naniteがデフォルトで無効です。[Interchange](Interchange.md)の取り込みはデフォルトで有効なので、同じつもりでいると違いが出ます。
 
 アセット化の関数はエディタ専用で、パッケージ版では使えません。VerseにはDynamicMeshやGeometry ScriptのAPIが見当たらないので、Scene Graphで使う場合は先にStatic Meshアセットにしてあげます。
 

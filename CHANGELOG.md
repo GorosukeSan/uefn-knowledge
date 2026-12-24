@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.9.1 (2026-12-24)
+- `verse-api`: every type page is now written as prose, with when to use it, how to choose, what to watch for and a sample. Function pages that only repeated the declaration moved into the page of their type, and the old addresses redirect there.
+- `verse-api`: the package lists now say what each type is for, in both languages.
+- New: Raycast (what a line hits, leaving out a character and the items it holds, placing a marker, stopping before a wall).
+- Fix: samples were traced step by step for two or more players, repeated use, players leaving halfway, and cleanup.
+- Fix: `branch` stops when its function returns while Verse VM is off, and keeps going while it is on.
+- Fix: `Player.IsActive[]` still succeeds at the moment a player leaves, so the samples check `GetPlayers()` instead.
+- Fix: islands with conversational NPCs can be published since v41.30.
+- Fix: device setting names and defaults on the Japanese pages match the v44.10 editor.
+- Japanese pages use one word for each term (subscribe, default, index, rollback, effect specifier).
+- Site: clearer page titles for search, last-modified dates in the sitemap, and a list of the pages in each section.
+
 ## v0.9.0 (2026-12-24)
 - `verse-api`: about 100 of the most used types are rewritten as prose: when to use them, how to choose, the order of calls, and what to watch for, with one complete sample per type. The entry page lists them by task.
 - `verse-api`: pages that only repeated the declaration are gone. Short functions are now in the table on the page of their type, and the old addresses redirect there.

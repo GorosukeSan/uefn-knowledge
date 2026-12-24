@@ -69,6 +69,9 @@ progress_bar_hud_component<public> := class<final_super>(component):
         (super:)OnEndSimulation()
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         var NewViews:[player]progress_bar_view = map{}
         for (Key -> Value : Views, Key <> Player):
             if (set NewViews[Key] = Value) {}

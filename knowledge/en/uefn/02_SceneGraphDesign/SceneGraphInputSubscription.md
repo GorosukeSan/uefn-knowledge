@@ -71,7 +71,7 @@ menu_input_component<public> := class<final_super>(component):
 - **Events from unnamed actions in a mapping also arrive.** Always check `Event.Action`. Mapping priority cannot be set.
 - **Subscription lifetime**: after `RemoveFromParent()` the entity stops receiving but the subscription stays; returning it resumes. Calling `cancel` twice, or after the player left, is safe.
 - **Do not subscribe both an entity and its child.** Events flow down from the subscribed entity, so the child receives twice.
-- `PlayerRemovedEvent` can also arrive at session start. Check `not Player.IsActive[]` before cleanup.
+- According to the official documentation, `PlayerRemovedEvent` can also arrive at session start for a player who is still there. Before cleanup, make sure the player is not in `GetPlayers()`. `Player.IsActive[]` does not work here, because it still succeeds for the leaver at this moment.
 - Actions available only with Fortnite's standard controls reach nothing unless a mapping containing them is enabled with `AddMapping`.
 - The v44.00 release notes also announce fixes such as inputs being lost on packet loss.
 - The official example compares actions with `Event.Action = Character.Jump`. Because of the limitation in 3, do not rely on this form in v44.00.

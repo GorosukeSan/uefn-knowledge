@@ -1,7 +1,47 @@
 # telekineticon_component
 
-> 要約: オブジェクトをつかんで操作するテレキネシスコンポーネント。つかむ（`GrabPropEvent`）、落とす（`DropPropEvent`）、保持が壊れる（`BreakHoldPropEvent`）のイベントを持つ。
+> 要約: 物を離れた所からつかんで持ち上げる道具のcomponentです。届く距離や、つかむ強さを変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Items`
+
+## 使いどころ
+箱を運んで足場にするパズルや、物を投げ合う遊びに使います。道具のentityからこのcomponentを取り出して、値を変えたり、つかんだことを知ったりします。
+
+## 使い方
+重い物のように、ゆっくり付いてきて、引っかかると外れる設定にする例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Items }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+heavy_grab_component := class<final_super>(component):
+
+    OnSimulate<override>()<suspends>:void =
+        if (Grabber := Entity.GetComponent[telekineticon_component]):
+            set Grabber.HoldStiffness = 80.0
+            set Grabber.BreakDistance = 150.0
+            set Grabber.HoldPointType = telekineticon_hold_point.CenterOfMass
+            loop:
+                Grabber.GrabPropEvent.Await()
+                race:
+                    Grabber.DropPropEvent.Await()
+                    block:
+                        Grabber.BreakHoldPropEvent.Await()
+                        Print("引っかかって外れた")
+```
+
+イベントで届くのは`creative_prop`です。パズルの箱だけに反応させたいなら、届いた物と比べます。
+
+## 動きと注意点
+何もつかんでいないと、`GetHeldProp[]`も`Drop[]`も失敗します（v44.00）。
+
+最初の値は、届く距離750、つかむ強さ1250、外れる距離500でした（v44.00）。
+
+`HoldStiffness`の目安は、1kgの物で、1なら地面を引きずる、10なら少し浮く、100ならゆれながら持つ、1000ならほぼ固定です。`Inf`にすると、ぶつかっても動きません。
+
+`GrabRange`は、0や負の値だとつかめず、`Inf`だと島の中のどこでも届きます。`BreakDistance`は逆に、0だと何かに触れただけで落とし、`Inf`だと外れません。
 
 ## 宣言
 ```verse
@@ -51,21 +91,21 @@ telekineticon_component<native><public> := class<final_super>(component):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `GrabRange` `@editable` | `var GrabRange<public>:float = external {}` | 物体をつかめる距離（cm）。`0.0`、`NaN`、負の値を指定すると射程はない。`Inf` を指定すると、playspace 内のどの物体にも効果が及ぶ。 |
-| `StartingGrabDistance` `@editable` | `var StartingGrabDistance<public>:?float = external {}` | つかんだ agent の前方ベクトルに沿って、物理 prop を保持する agent の前方の距離（cm）。false なら、agent の位置を基準に、物体はつかんだ場所にとどまる。`0.0`、`NaN`、負の値を指定すると、距離 `0.0` cm で保持する。`Inf` を指定すると、可能な限り遠い距離で保持する。 |
-| `CurrentHoldDistance` `@editable` | `var CurrentHoldDistance<public>:?float = external {}` | つかんだ agent から、その前方ベクトルに沿った物理 prop までの現在の距離（cm）。false なら、現在物理 prop を保持していない。prop を保持中に false を設定すると、prop は放される。`0.0`、`NaN`、負の値を指定すると、距離 `0.0` cm で保持する。`Inf` を指定すると、可能な限り遠い距離で保持する。 |
-| `HoldPointType` `@editable` | `var HoldPointType<public>:telekineticon_hold_point = external {}` | 物体のどこをつかむかを決める。 |
-| `HoldOrientationType` `@editable` | `var HoldOrientationType<public>:telekineticon_hold_orientation = external {}` | つかんだときの物体の回転を決める。 |
-| `HoldStiffness` `@editable` | `var HoldStiffness<public>:float = external {}` | 物理 prop を保持する加速度の強さ（cm/秒^2）。1kg の prop の場合、`1.0` 程度だとプレイヤーが動いたときに物体を地面の上で引きずれる。`10.0` 程度だと上を向いたときに地面から持ち上がるが、ある距離までに限られる。`100.0` 程度だと多少ぐらつきながら保持する。`1000.0` 程度だとぐらつきがごく小さく、固く保持する。`0.0`、`NaN`、負の値を指定すると `0.0` に切り上げられる。`Inf` を指定すると保持は剛体的になり、力は保持中の物体に影響しない。 |
-| `BreakDistance` `@editable` | `var BreakDistance<public>:float = external {}` | 加えられた力で物体が保持位置からこの距離（cm）を超えて押されると、保持が外れる。値が大きいほど、物体は押し動かされてもばねのように保持位置へ戻る。`0.0`、`NaN`、負の値を指定すると、物理的な干渉が少しでもあれば物体を落とす。`Inf` を指定すると、保持は外れない。 |
-| `GrabPropEvent` | `GrabPropEvent<native><final><public>:listenable(creative_prop) = external {}` | 物体がつかまれたときに呼ばれる。保持された `creative_prop` を渡す。 |
-| `DropPropEvent` | `DropPropEvent<native><final><public>:listenable(creative_prop) = external {}` | つかんだ物体を放したときに呼ばれる。放された `creative_prop` を渡す。 |
-| `BreakHoldPropEvent` | `BreakHoldPropEvent<native><final><public>:listenable(creative_prop) = external {}` | つかんでいる物体の保持が、加えられた力で外れたときに呼ばれる。つかめなくなった `creative_prop` を渡す。 |
+| `GrabRange` | `float` | つかめる距離（cm）。 |
+| `StartingGrabDistance` | `?float` | つかんだ物を持つ距離（cm）。`false`なら、つかんだ時の距離のままです。 |
+| `CurrentHoldDistance` | `?float` | 今持っている距離（cm）。何も持っていなければ`false`。`false`を入れると手放します。 |
+| `HoldPointType` | `telekineticon_hold_point` | 物のどこを持つか（[telekineticon_hold_point](../telekineticon_hold_point/README.md)）。 |
+| `HoldOrientationType` | `telekineticon_hold_orientation` | 持っている間の向き（[telekineticon_hold_orientation](../telekineticon_hold_orientation/README.md)）。 |
+| `HoldStiffness` | `float` | つかむ強さ。 |
+| `BreakDistance` | `float` | 持つ位置からこれ以上ずれると外れます（cm）。 |
+| `GrabPropEvent` | `listenable(creative_prop)` | つかんだときに届きます。 |
+| `DropPropEvent` | `listenable(creative_prop)` | 手放したときに届きます。 |
+| `BreakHoldPropEvent` | `listenable(creative_prop)` | 力がかかって外れたときに届きます。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Drop](Drop.md) | 掴んでいるオブジェクトがあれば手放す。何も掴んでいなければ失敗する（`<decides>`）。 |
-| [GetHeldProp](GetHeldProp.md) | 現在掴んでいるオブジェクト（`creative_prop`）を返す。何も掴んでいなければ失敗する（`<decides>`）。 |
+| `Drop` | 持っている物を手放します。何も無ければ失敗します。 |
+| `GetHeldProp` | 持っている物を返します。何も無ければ失敗します。 |

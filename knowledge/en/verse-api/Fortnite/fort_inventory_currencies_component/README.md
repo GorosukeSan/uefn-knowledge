@@ -1,7 +1,12 @@
 # fort_inventory_currencies_component
 
-> Summary: `fort_inventory_currencies_component` is the inventory for Fortnite currencies.
+> Summary: The inventory for currencies such as gold.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Itemization`
+
+## When to use it
+Read `StackSize` of its items to show a player's money or to check that they can afford something. It has no slot limit.
+
+Things that are not currency do not go in: `AddItem` with a custom `held_item_template` returned an error (v44.00).
 
 ## Declaration
 ```verse
@@ -9,9 +14,5 @@
 fort_inventory_currencies_component<native><public> := class<final>(fort_inventory_component):
 ```
 
-## Behavior summary
-- `class<final>(fort_inventory_component)`. To find the one in the player's belongings, search with `FindDescendantComponents` among the descendants of the player.
-- Directly under the player's root inventory (an untyped inventory_component) there are 9 fort inventories (GetInventories returns 9).
-
-## Behavior in the editor
-- v44.00: `AddItem a held_item_template to the currency slot` → `heldIntoCurrencies=error items=0`
+## Related
+- [fort_inventory_component (shared notes)](../fort_inventory_component/README.md)

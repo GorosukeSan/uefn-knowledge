@@ -94,6 +94,9 @@ player_session_component<public> := class<final_super>(component):
                 spawn{Session.Run()}
 
     RemovePlayer<private>(Player:player):void =
+        # Do not clean up if this person is still here
+        if (Entity.GetPlayspaceForEntity[].GetPlayers().Find[Player]):
+            return
         if (Session := Sessions[Player]):
             Session.DisposedEvent.Signal()
         var Rest:[player]player_session = map{}

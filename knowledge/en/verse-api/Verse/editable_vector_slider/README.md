@@ -12,6 +12,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 using { /Verse.org/SpatialMath }
 
+# For an entity that enters the scene once. If you remove it and add it back, the multiplier applies again
 stretch_component<public> := class<final_super>(component):
 
     # Multiplier for the placed size

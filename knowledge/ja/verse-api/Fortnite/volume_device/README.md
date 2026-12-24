@@ -11,7 +11,7 @@
 ## 使い方
 調べ方は2通りあり、何を知りたいかで選びます。
 
-- 出入りした瞬間に動かしたいなら、`AgentEntersEvent`と`AgentExitsEvent`を購読します。
+- 出入りした瞬間に動かしたいなら、`AgentEntersEvent`と`AgentExitsEvent`をサブスクライブします。
 - 今の状態を知りたいなら、`GetAgentsInVolume()`か`IsInVolume[Agent]`で、その場で問い合わせます。
 
 次の例は、ボタンが押された瞬間に部屋の中にいるプレイヤーを、まとめて別の場所へ移します。

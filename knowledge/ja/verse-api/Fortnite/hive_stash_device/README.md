@@ -1,7 +1,71 @@
 # hive_stash_device
 
-> 要約: 中に何かが入っているかもしれない、奇妙な有機物のデバイス。`enableable` と `healthful` を実装する。
+> 要約: 壊すかインタラクトして開ける、有機的な見た目の入れ物です。中から仲間のガードやNPCを助け出したり、アイテムを出したりできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+「捕まっている仲間を助け出す」場面に使います。鍵の掛かる宝箱なら[hero_chest_device](../hero_chest_device/README.md)です（[選び方](../hero_chest_device/README.md)）。
+
+## 使い方
+中から人を出すには、[guard_spawner_device](../guard_spawner_device/README.md)か[npc_spawner_device](../npc_spawner_device/README.md)を`SetLinkedSpawner`で結び付けます。開くとスポナーが動き、出てきたガードがスタッシュから降りてきます。
+
+次の例は、助けたガードがそのまま味方になるスタッシュです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+rescue_mission_device := class(creative_device):
+
+    @editable
+    Stash:hive_stash_device = hive_stash_device{}
+
+    @editable
+    AllySpawner:guard_spawner_device = guard_spawner_device{}
+
+    OnBegin<override>()<suspends>:void =
+        AllySpawner.SetGuardsHireable()
+        Stash.SetLinkedSpawner(AllySpawner)
+        set Stash.HiveStashStyle = hive_stash_style.Trapped
+        MaybeRescuer := Stash.OpenEvent.Await()
+        Stash.RescueAnimationEndEvent.Await()
+        # 開けた人が分からないこともある
+        if (Rescuer := MaybeRescuer?):
+            AllySpawner.Hire(Rescuer)
+```
+
+ガードスポナーは、「タイマーでスポーン」（*Spawn on Timer*）をオフ、「スポーン回数」（*Spawn Count*）を1にしておきます。時間で出る設定だと、スタッシュを開ける前からスポナーの場所にガードが現れます。「スポーン回数」のデフォルトは4です。
+
+`CanDropItems`のデフォルトは`true`なので、助け出すのと一緒にアイテムも出ます。仲間だけを出すなら`false`にします。
+
+雇うのを`RescueEvent`ではなく`RescueAnimationEndEvent`まで待っているのは、スタッシュから降りる動きが終わってから、仲間として動き出させるためです。
+
+見た目を決める`HiveStashStyle`は、中身とは関係がありません。[hive_stash_style](../hive_stash_style/README.md)を`Trapped`にしても、スポナーを結び付けていなければ誰も出てきません。反対に、見た目を空にしておいて中から敵を出すこともできます。
+
+### 倒された仲間をスタッシュに入れる
+`SetLinkedSpawnerFromAgent[Agent]`は、その`agent`を出したスポナーを探して結び付けます。次のどちらかに当たると失敗します。
+
+- ガードかNPCのスポナーから出た`agent`ではない（プレイヤーなど）
+- もう倒されている
+
+倒された後では間に合わないので、連れて歩いている間に結び付けておきます。
+
+```verse
+# 連れている仲間の出どころを覚えさせる
+if (Stash.SetLinkedSpawnerFromAgent[Companion]):
+    set Stash.HiveStashStyle = hive_stash_style.Trapped
+```
+
+### 今いる人をスタッシュから登場させる
+`RescueAgent(Agent)`は、新しく出すのではなく、今いる人をスタッシュへテレポートさせます。閉じていれば先に破裂して開きますが、このとき結び付けたスポナーは動きません。結び付きも残ります。ゲームを抜けた人など、テレポートできない相手には何も起きません。
+
+## 動きと注意点
+- 出てきたガードやNPCは、スポナー側の上限と数に従います。開いたのに誰も出ないときは、スポナーの上限を見ます。
+- `Disable`で止まるのは操作だけです。ダメージで体力が減り、開くことは止まりません。完全に守るなら`CanBeDamaged`も`false`にします。
+- `Reset`は閉じて体力を満タンに戻し、見た目やアイテムの設定も最初の値に戻します。助け出す動きの途中では効きません。
+- `Reset`してもスポナーとの結び付きは残ります。消したいときは`ShouldKeepLinkOnReset`を`false`にしておくか、`ClearSpawnerLink`を呼びます。
+- 降りる動きは、普通のプレイヤーと骨格が違うキャラクターでは崩れることがあります。`ShouldPlayRescuedAnimation`を`false`にすると、動きを省けます。
 
 ## 宣言
 ```verse
@@ -107,33 +171,33 @@ hive_stash_device<public> := class<concrete><final>(creative_device_base, enable
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `OpenEvent` | `OpenEvent<public>:listenable(?agent) = external {}` | hive stashが開けられるたびに発生し、該当する場合は引き起こした`agent`を返す。 |
-| `RescueEvent` | `RescueEvent<public>:listenable(agent) = external {}` | `agent`が救出されるたびに発生する。spawnerとリンクしたhive stashが開いた場合と、閉じているhive stashに`RescueAgent`を呼んだ場合がある。* 救出された`agent`を返す。 |
-| `RescueAnimationEndEvent` | `RescueAnimationEndEvent<public>:listenable(agent) = external {}` | 救出アニメーションが終わったときに発生する。* 救出された`agent`を返す。 |
-| `ShouldKeepLinkOnReset` | `var ShouldKeepLinkOnReset<public>:logic = external {}` | `Reset`を呼んだときに、spawnerとのリンクを保つか消すかを決める。リンクは`ClearSpawnerLink`でいつでも消せる。* 標準は`true`。 |
-| `ShouldPlayRescuedAnimation` | `var ShouldPlayRescuedAnimation<public>:logic = external {}` | 登録されたデータから出現したか、`FreeAgent`でテレポートされた`agent`が、hive stashから降りる短いアニメーションを再生するかどうか。* 平均的なプレイヤーの骨格以外では、アニメーションが正しく動かない場合がある。* 標準は`true`。 |
-| `CanBeDamaged` | `var CanBeDamaged<public>:logic = external {}` | hive stashがダメージを受けるかどうか。* 標準は`true`。 |
-| `CanDropItems` | `var CanDropItems<public>:logic = external {}` | 開いたときにhive stashがアイテムを落とすかどうか。`agent`の救出と同時に起こることもある。* 標準は`true`。 |
-| `InteractTextOverride` | `var InteractTextOverride<public>:message = external {}` | 設定した場合、hive stashが閉じているときのインタラクトで表示される文字を上書きする。 |
-| `HiveStashStyle` | `var HiveStashStyle<public>:hive_stash_style = external {}` | プレイヤーから見えるhive stashの中身と、インタラクトの文字を決める。開いたときに中から出てくるものには影響しない。詳しくは`SetLinkedSpawner`と`SetLinkedSpawnerFromAgent`を参照。* `Empty`は何も表示せず、`Break Open`と出る。* `Loot`は宝箱を表示し、`Break Open`と出る。* `Trapped`は浮かぶキャラクターを表示し、`Rescue`と出る。 |
+| `OpenEvent` | `listenable(?agent)` | 開いたときに届く。開けた人が分かれば渡す。 |
+| `RescueEvent` | `listenable(agent)` | 助け出された`agent`を渡す。スポナーから出たときと、閉じた状態で`RescueAgent`を呼んだときに届く。 |
+| `RescueAnimationEndEvent` | `listenable(agent)` | 降りる動きが終わった`agent`を渡す。 |
+| `ShouldKeepLinkOnReset` | `logic` | `Reset`でスポナーとの結び付きを残すか。デフォルトは`true`。 |
+| `ShouldPlayRescuedAnimation` | `logic` | 出てきた人が降りる動きをするか。デフォルトは`true`。 |
+| `CanBeDamaged` | `logic` | ダメージを受けるか。デフォルトは`true`。 |
+| `CanDropItems` | `logic` | 開いたときにアイテムも落とすか。デフォルトは`true`。 |
+| `InteractTextOverride` | `message` | 閉じているときのインタラクトの文を置き換える。 |
+| `HiveStashStyle` | `hive_stash_style` | 中に見える物と、インタラクトの文。中身は変わらない。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | デバイスを有効にし、プレイヤーが操作できるようにする。 |
-| `Disable` | デバイスを無効にし、プレイヤーが操作できないようにする。ダメージによる体力や状態の変化は引き続き適用される。 |
-| `IsEnabled` | デバイスが有効なら成功し、無効なら失敗する（`<decides>`）。 |
-| `GetHealth` | デバイスの現在の体力を返す。 |
-| `SetHealth` | デバイスの現在の体力を設定する。 |
-| `GetMaxHealth` | デバイスの現在の最大体力を返す。 |
-| `SetMaxHealth` | デバイスの現在の最大体力を設定する。 |
-| [SetLinkedSpawnerFromAgent](SetLinkedSpawnerFromAgent.md) | `Agent`が`guard_spawner_device`または`npc_spawner_device`から生まれていれば、そのスポナーにハイブスタッシュを紐づける。既存の紐づけは上書きされる。失敗することがある（`<decides>`）。 |
-| `SetLinkedSpawner` | ハイブスタッシュを`guard_spawner_device`または`npc_spawner_device`に紐づける。既存の紐づけは上書きされる。開いたときにそのスポナーを作動させ、出てきた`agent`を救出する。 |
-| `ClearSpawnerLink` | ハイブスタッシュとスポナーデバイスの紐づけを解除する。 |
-| `HasLinkedSpawner` | スポナーが紐づけられていれば成功し、なければ失敗する（`<decides>`）。 |
-| `Open` | ハイブスタッシュを開く。スポナーが紐づいていればそれを作動させ、出てきた`agent`を救出する。`ShouldPlayRescuedAnimation`が`true`なら、救出時に降りるアニメーションを再生する。 |
-| `IsOpen` | ハイブスタッシュが開いていれば成功し、そうでなければ失敗する（`<decides>`）。 |
-| [RescueAgent](RescueAgent.md) | `Agent`をハイブスタッシュへテレポートする。`ShouldPlayRescuedAnimation`が`true`なら降りるアニメーションを再生する。閉じている場合は、紐づいたスポナーを無視して先に破裂して開く（紐づけは解除されない）。 |
-| `Reset` | ハイブスタッシュをリセットする。閉じて体力を全回復し、`ShouldPlayRescuedAnimation`・`CanBeDamaged`・`CanDropItems`・`InteractTextOverride`・`HiveStashStyle`を初期値に戻す。 |
+| `Enable` | 操作できるようにする。 |
+| `Disable` | 操作できないようにする。ダメージは受ける。 |
+| `IsEnabled` | 有効なら成功する。 |
+| `GetHealth` | 今の体力を返す。 |
+| `SetHealth` | 今の体力を決める。 |
+| `GetMaxHealth` | 体力の最大値を返す。 |
+| `SetMaxHealth` | 体力の最大値を決める。 |
+| `SetLinkedSpawnerFromAgent` | その`agent`を出したスポナーを結び付ける。プレイヤーや、倒された後の相手では失敗する。 |
+| `SetLinkedSpawner` | ガードかNPCのスポナーを結び付ける。前の結び付きは上書きされる。 |
+| `ClearSpawnerLink` | スポナーとの結び付きを消す。 |
+| `HasLinkedSpawner` | スポナーが結び付いていれば成功する。 |
+| `Open` | 開ける。結び付いたスポナーがあれば、中から出す。 |
+| `IsOpen` | 開いていれば成功する。 |
+| `RescueAgent` | 今いる人をスタッシュへテレポートさせる。閉じていれば先に開く。 |
+| `Reset` | 閉じて体力を満タンにし、設定を最初の値に戻す。 |

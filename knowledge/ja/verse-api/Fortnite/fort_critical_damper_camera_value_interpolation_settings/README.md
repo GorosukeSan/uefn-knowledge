@@ -1,7 +1,22 @@
 # fort_critical_damper_camera_value_interpolation_settings
 
-> 要約: ばねと質量の系で目標値へ収束させる値の補間設定。
+> 要約: 始めは速く追いかけ、目標に近づくとゆるやかになる補間設定です。行きすぎて揺れ戻ることのない、臨界減衰という動きです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+追従カメラの遅れを自然に見せたいときの第一候補です。`DampingFactor`一つで、きびきびした動きからゆったりした動きまで調整できます。
+
+## 使い方
+```verse
+# 素早く追いつかせる
+BoomLengthInterpolationSettings := fort_critical_damper_camera_value_interpolation_settings{DampingFactor := 10.0}
+```
+
+`DampingFactor`は、大きいほど早く追いつきます。v44.00でブームアームの対象を500 cm先へ動かすと、`10.0`では約1秒、`3.0`では2秒近くかかりました。
+
+## 動きと注意点
+- 書かなければ`1.0`で、かなりゆっくりです。ブームアームに最初から入っている設定は`5.0`です（v44.00）。
+- 負の値を入れてもエラーにならず、そのまま入ります（v44.00）。`@editable`の値を渡す場合は、0より大きい値に制限しておきます。
 
 ## 宣言
 ```verse
@@ -15,12 +30,9 @@ fort_critical_damper_camera_value_interpolation_settings<native><public> := clas
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DampingFactor` | `DampingFactor<native><public>:float = external {}` | ばねと質量の系の減衰係数。 |
+| `DampingFactor` | `float` | 追いつく速さ。大きいほど速い。 |
 
-## 実機での挙動
-- v44.00: `critical damper に負の DampingFactor・collision push の Push / Pull に渡して読む` → `negative=damper(-2.000000) push=damper(-2.000000) pull=pop`
-- v44.00: `attach + boom arm（Forward -300）で目標を飛ばす: BoomLengthInterpolationSettings = critical damper 3` → `start=(300,0,0)y90p0 move: (300,0,0)y90p0 (309,0,0)y90p0 (362,0,0)y90p0 (362,0,0)y90p0 (433,0,0)y90p0 (504,0,0)y90p0 (569,0,0)y90p0 (598,0,0)y90p0 (646,0,0)y90p0 (667,0,0)y90p0 (700,0,0)y90p0 (714,0,0)y90p0 | settled=(800,0,0)y90p0`
-- v44.00: `attach + boom arm（Forward -300）で目標を前へ 500 飛ばし、0.1 秒ごとに 20 回読む: critical damper 3` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-291)y0p0 (0,0,-239)y0p0 (0,0,-204)y0p0 (0,0,-131)y0p0 (0,0,-96)y0p0 (0,0,-31)y0p0 (0,0,-31)y0p0 (0,0,46)y0p0 (0,0,46)y0p0 (0,0,101)y0p0 (0,0,115)y0p0 (0,0,137)y0p0 (0,0,146)y0p0 (0,0,161)y0p0 (0,0,161)y0p0 (0,0,176)y0p0 (0,0,180)y0p0 (0,0,186)y0p0 (0,0,186)y0p0 | settled=(0,0,200)y0p0`
-- v44.00: `attach + boom arm（Forward -300）の目標を前へ 500 飛ばし、0.1 秒ごとに 20 回読む: critical damper 10` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-228)y0p0 (0,0,-108)y0p0 (0,0,73)y0p0 (0,0,123)y0p0 (0,0,173)y0p0 (0,0,185)y0p0 (0,0,191)y0p0 (0,0,197)y0p0 (0,0,199)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 (0,0,200)y0p0 | settled=(0,0,200)y0p0`
+## 関連
+- [6種類の比較の表](../fort_boom_arm_camera_modifier/README.md)

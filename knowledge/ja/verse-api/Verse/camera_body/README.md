@@ -1,7 +1,38 @@
 # camera_body
 
-> 要約: 物理カメラのボディ（センサーの大きさとずれ mm・ISO・シャッター速度）。@experimental。
+> 要約: 実物のカメラの本体にあたる設定です。センサーの大きさ、ISO感度、シャッタースピードをまとめて持ちます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+[physical_camera_component](../physical_camera_component/README.md)の`Body`に入れて使います。レンズの側の設定は[camera_lens](../camera_lens/README.md)です。画角だけを変えたい場合は、`Body`ではなくレンズの焦点距離を変えるほうが簡単です。
+
+## 使い方
+暗い場所で明るく写すために、ISOを上げてシャッターを長くする例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 元の設定をコピーして、ISOとシャッターだけ変える
+MakeLowLightBody<constructor>(Source:camera_body)<computes> := camera_body:
+    ISO := 1600.0
+    ShutterSpeed := 1.0 / 30.0
+    CloneCameraBody<constructor>(Source)
+
+# physical_camera_componentと同じentityに付ける
+low_light_body_component<public> := class<final_super>(component):
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Camera := Entity.GetComponent[physical_camera_component]):
+            set Camera.Body = MakeLowLightBody(Camera.Body)
+```
+
+フィールドは後から書き換えられないので、新しい`camera_body`を作って丸ごと入れ替えます。`CloneCameraBody`を使うと、書かなかった項目は元の値のままになります。
+
+## 動きと注意点
+- `ISO`と`ShutterSpeed`が明るさに影響するのは、[camera_state](../camera_state/README.md)の`PhysicalCameraWeight`が`0.5`より大きい間だけです。
+- デフォルトは、センサーが24×13.5 mm、ずれなし、ISO 100、シャッターが約0.0167秒（1/60秒）です（v44.00）。
 
 ## 宣言
 ```verse
@@ -30,19 +61,15 @@ camera_body<native><public> := class<computes>:
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SensorWidthMillimeters` | `SensorWidthMillimeters<native><public>:float = external {}` | カメラセンサーの幅（ミリメートル）。 |
-| `SensorHeightMillimeters` | `SensorHeightMillimeters<native><public>:float = external {}` | カメラセンサーの高さ（ミリメートル）。 |
-| `SensorHorizontalOffsetMillimeters` | `SensorHorizontalOffsetMillimeters<native><public>:float = external {}` | カメラセンサーの水平方向のずらし量。 |
-| `SensorVerticalOffsetMillimeters` | `SensorVerticalOffsetMillimeters<native><public>:float = external {}` | カメラセンサーの垂直方向のずらし量。 |
-| `ISO` | `ISO<native><public>:float = external {}` | カメラセンサーの光に対する感度（ISO 値、単位なし）。camera state の `PhysicalCameraWeight` が `0.5` を超えている間だけ露出に影響する。 |
-| `ShutterSpeed` | `ShutterSpeed<native><public>:float = external {}` | カメラのシャッタースピード。1 フレームごとにシャッターが開いている時間を秒で指定する。camera state の `PhysicalCameraWeight` が `0.5` を超えている間だけ露出に影響する。 |
+| `SensorWidthMillimeters` | `float` | センサーの幅（mm）。大きいほど広く写る。 |
+| `SensorHeightMillimeters` | `float` | センサーの高さ（mm）。 |
+| `SensorHorizontalOffsetMillimeters` | `float` | センサーの横のずれ（mm）。 |
+| `SensorVerticalOffsetMillimeters` | `float` | センサーの縦のずれ（mm）。 |
+| `ISO` | `float` | ISO感度。 |
+| `ShutterSpeed` | `float` | シャッターが開いている時間（秒）。1/500秒なら`0.002`。 |
 
-## 挙動のまとめ
-- 既定値: センサー 24 × 13.5 mm・オフセット (0, 0)・ISO 100・シャッター 0.016667 秒（1/60）（v44.00）。
-- 全フィールドを指定して作り、`CloneCameraBody` した複製も同じ値（36 × 24、ISO 800、1/500 秒）（v44.00）。
-
-## 実機での挙動
-- v44.00: `camera_body{} の既定値` → `sensor=24.000000x13.500000 offset=(0.000000,0.000000) iso=100.000000 shutter=0.016667`
-- v44.00: `camera_body の全フィールドを指定して読む・CloneCameraBody` → `set=(36.000000x24.000000 off=1.500000,-2.000000 iso=800.000000 shutter=0.002000) clone=(36.000000x24.000000 iso=800.000000 shutter=0.002000)`
+## 関連
+- [physical_camera_component](../physical_camera_component/README.md)
+- [camera_lens](../camera_lens/README.md)

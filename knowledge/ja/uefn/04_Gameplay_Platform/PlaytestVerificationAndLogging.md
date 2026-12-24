@@ -118,7 +118,7 @@ Verseだけの反映は、全体の反映の直後に1回しか通らないこ�
 
 壊れた状態がセッション中に戻らない不具合は、試すたびに新しいセッションにします。試す順は、壊れない見込みの変種からです。
 
-試験用の変更は巻き戻す前提で別に持ち、残す修正だけを外に記録してから戻します（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の7）。効かなかった試しは、変更履歴に1行だけ残すと、同じことを繰り返さずに済みます。
+試験用の変更はロールバックする前提で別に持ち、残す修正だけを外に記録してから戻します（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の7）。効かなかった試しは、変更履歴に1行だけ残すと、同じことを繰り返さずに済みます。
 
 試験用のアイテムは、ラウンド開始の後に配ってください。ラウンドの開始で持ち物がリセットされるので、島への参加直後に配ると消えます（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)の14）。「渡されない」ときは、まずログの時刻で付与が成功したかを確かめましょう。
 

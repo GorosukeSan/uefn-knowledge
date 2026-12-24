@@ -1,7 +1,41 @@
 # held_item_template
 
-> 要約: クリエイター側でカスタマイズできる手持ちアイテムの `entity` プレハブ。
+> 要約: 手に持てる自作アイテムのプレハブの元です。拾う、持つ、見た目、アイテムとしての情報が最初からそろっています。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Armory`
+
+## 使いどころ
+鍵、旗、ポーションのように、撃たない道具を作るときに使います。エディタでプレハブを作るほか、Verseだけでも`class<concrete>(held_item_template){}`で作れます。銃にしたい場合は`pistol_template`などの武器用のテンプレートを選びます。
+
+作った物を渡すには、プレイヤーの武器ホットバーを探して`AddItem`します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Armory }
+using { /Fortnite.com/Devices }
+using { /Fortnite.com/Itemization }
+using { /UnrealEngine.com/Itemization }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+torch := class<concrete>(held_item_template){}
+
+# ボタンを押した人にたいまつを渡す
+torch_stand_device := class(creative_device):
+    @editable
+    Button:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Button.InteractedWithEvent.Subscribe(OnPressed)
+
+    OnPressed(Agent:agent):void =
+        for (Hotbar : Agent.FindDescendantComponents(fort_inventory_weapon_hotbar_component)):
+            Added := Hotbar.AddItem(torch{})
+            if (Added.GetError[]):
+                Print("空きが無い")
+```
+
+## 動きと注意点
+シーンに置くと、そのまま拾える物になります。最初から付いているcomponentは、拾う・構え・メッシュ・アイテムなど8個でした（v44.00）。能力のcomponentは入っていないので、持っている間の効果は[fort_item_ability_component](../fort_item_ability_component/README.md)のページの例のように自分で足します。
 
 ## 宣言
 ```verse
@@ -12,7 +46,6 @@ held_item_template<public> := class<concrete>(entity):
 
 - `@available {MinUploadedAtFNVersion := 4230}`（v42.30 以降にアップロードしたプロジェクトで使える）
 
-## 実機での挙動
-- v44.00: `held_item_template{} を作っただけで付いている component と子 entity` → `kinds=[pickup,pose,other,mesh,other,other,other,item] descendants=0 hasItem=t`
-- v44.00: `held_item_template{} の component を型ごとに GetComponent で確かめる` → `twoInstancesDistinct=t pose=t pickup=t ability=f mesh=t transform=f`
-- v44.00: `held_item_template をシーンにそのまま置いた（拾える物になる）ときの状態` → `inWorld parentInv=none pos=(L=400.000000,U=0.000000,F=0.000000) pickupEnabled=t`
+## 関連
+- [fort_inventory_weapon_hotbar_component](../fort_inventory_weapon_hotbar_component/README.md)
+- [独自アイテムを作る](../../../uefn/04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

@@ -1,6 +1,6 @@
 # MCP で Niagara を組む・撮るときの癖
 
-> 要約: MCPで作ったNiagaraが「何も写らない」「白い粒が混ざる」「既定のマテリアルになる」というときの原因と、作り方・撮り方の手順をまとめました。
+> 要約: MCPで作ったNiagaraが「何も写らない」「白い粒が混ざる」「デフォルトのマテリアルになる」というときの原因と、作り方・撮り方の手順をまとめました。
 > 対象: UEFN v43.00
 
 `NiagaraToolset_System` / `NiagaraToolset_Component`でNiagaraシステムを作って、置いて撮るときの話です。MCPで作ったNiagaraは、「何も写らない」「作り直したら消えた」といったことが続きやすく、原因は1つずつ別でした。
@@ -27,7 +27,7 @@ Niagaraのboolは、trueが**-1**です（`{"value": -1}`）。EditCondition付�
 
 ## 3. マテリアルの使用フラグ
 
-粒子用のマテリアルは、使用フラグ（`bUsedWithNiagaraSprites` / `MeshParticles` / `Ribbons`）を立ててください。立てないと、エラーも出ずに、実行時に既定のマテリアルで描かれます。エディタPythonでは`used_with_niagara_sprites`のような名前です。
+粒子用のマテリアルは、使用フラグ（`bUsedWithNiagaraSprites` / `MeshParticles` / `Ribbons`）を立ててください。立てないと、エラーも出ずに、実行時にデフォルトのマテリアルで描かれます。エディタPythonでは`used_with_niagara_sprites`のような名前です。
 
 「色が違う」と調整を続ける前に、まずこのフラグを確かめるのがオススメです。メッシュ粒子のマテリアルを差し替えるときは、レンダラーの`OverrideMaterials`と`bOverrideMaterials`を使います。
 

@@ -44,7 +44,7 @@ sliding_door_component<public> := class<final_super>(component):
 | `pingpong_keyframed_movement_playback_mode{}` | 最後まで行くと、逆向きにたどって戻る |
 
 ## 動きと注意点
-**`transform`には`Scale := vector3{}`を必ず書きます。** 大きさも「足す量」として扱われるためです。`transform{Translation := …}`のように`Scale`を省くと、`transform`の既定の1が足されます。v44.00で1回再生すると、1倍だった物が2倍になりました。`Transform`のフィールドごと書かない場合は、足す量は0です。
+**`transform`には`Scale := vector3{}`を必ず書きます。** 大きさも「足す量」として扱われるためです。`transform{Translation := …}`のように`Scale`を省くと、`transform`のデフォルトの1が足されます。v44.00で1回再生すると、1倍だった物が2倍になりました。`Transform`のフィールドごと書かない場合は、足す量は0です。
 
 呼ぶだけでは動き始めません。続けて`Play()`します。動いている途中で呼ぶと、今の動きは止まります。
 

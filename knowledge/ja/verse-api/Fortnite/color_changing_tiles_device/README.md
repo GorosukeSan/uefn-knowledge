@@ -1,7 +1,64 @@
 # color_changing_tiles_device
 
-> 要約: `agent` が触れると色が変わるタイルを作るデバイス。
+> 要約: プレイヤーが触れると色が変わるタイルです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+床を塗り合う陣取りや、すべての色をそろえるパズルに使います。色を変えた人は`ActivatedEvent`で届きますが、今何色かを調べる関数はありません。塗った結果を判定するなら、誰が最後に色を変えたかをVerseの側で覚えておきます。
+
+## 使い方
+次の例は、並べたタイルを塗り合い、ボタンで結果を締めて、一番多く持っている人のチームの色ですべてを染めます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+# タイル 1 枚と、最後に塗った人
+tile_owner := class:
+    Tile:color_changing_tiles_device
+    var MaybeOwner:?agent = false
+
+    OnPainted(Agent:agent):void =
+        set MaybeOwner = option{Agent}
+
+paint_contest_device := class(creative_device):
+
+    @editable
+    Tiles:[]color_changing_tiles_device = array{}
+
+    @editable
+    FinishButton:button_device = button_device{}
+
+    OnBegin<override>()<suspends>:void =
+        Owners := for (Tile : Tiles):
+            tile_owner{Tile := Tile}
+        Subscriptions := for (Owner : Owners):
+            Owner.Tile.ActivatedEvent.Subscribe(Owner.OnPainted)
+        FinishButton.InteractedWithEvent.Await()
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        MaybeWinner := FindWinner(Owners)
+        if (Winner := MaybeWinner?):
+            for (Tile : Tiles):
+                Tile.SetTeam(Winner)
+
+    FindWinner(Owners:[]tile_owner):?agent =
+        var Counts:[agent]int = map{}
+        var Best:?agent = false
+        var BestCount:int = 0
+        for (Owner : Owners, Agent := Owner.MaybeOwner?):
+            Count := (Counts[Agent] or 0) + 1
+            if (set Counts[Agent] = Count) {}
+            if (Count > BestCount):
+                set BestCount = Count
+                set Best = option{Agent}
+        Best
+```
+
+1枚ずつ`tile_owner`を作っているのは、`ActivatedEvent`が渡すのは人だけで、どのタイルかが分からないためです。持ち主をタイルごとに上書きしていくので、塗り返された分は自然に前の人から減ります。
+
+`SetTeam`は、渡した人のチームの色にする関数です。`Reset`を呼ぶと、設定で決めた最初の状態に戻ります。
 
 ## 宣言
 ```verse
@@ -31,16 +88,16 @@ color_changing_tiles_device<public> := class<concrete><final>(creative_device_ba
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivatedEvent` | `ActivatedEvent<public>:listenable(agent) = external {}` | この device の色が変わったときに通知する。この device を操作した `agent` を渡す。 |
+| `ActivatedEvent` | `listenable(agent)` | 色が変わったときに届く。触れた人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
 | `Enable` | このデバイスを有効にする。 |
 | `Disable` | このデバイスを無効にする。 |
 | `Show` | このデバイスをワールドに表示する。 |
 | `Hide` | このデバイスをワールドから隠す。 |
-| `Reset` | このデバイスを初期設定に戻す。 |
-| `SetTeam` | タイルの色を `Agent` のチームカラーにする。 |
+| `Reset` | 設定で決めた最初の状態に戻す。 |
+| `SetTeam` | タイルを、渡した人のチームの色にする。 |

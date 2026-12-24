@@ -225,6 +225,9 @@ per_player_label_device<public> := class(creative_device):
         Sleep(Inf)
 
     OnPlayerRemoved(Player:player):void =
+        # まだいる人に届いた場合は、片付けない
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         Hud.Forget(Player)
 ```
 

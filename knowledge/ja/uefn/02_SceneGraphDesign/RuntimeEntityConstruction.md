@@ -102,7 +102,7 @@ v43のリリースノートには「テンプレートから作ったプレハ�
 
 関数は**entityの拡張関数**の`(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`で、componentには呼べません。引数の**`false`は全員に見せる、`option{array{}}`は誰にも見せない**という意味です。
 
-今の値は`GetPresentableToPlayers()<transacts>`で読めます。Set側には効果指定子が無いので、`<transacts>`の関数や`if`の失敗コンテキストの中では呼べません。`MinUploadedAtFNVersion := 3800`が付いています。
+今の値は`GetPresentableToPlayers()<transacts>`で読めます。Set側にはエフェクト指定子が無いので、`<transacts>`の関数や`if`の失敗コンテキストの中では呼べません。`MinUploadedAtFNVersion := 3800`が付いています。
 
 たとえば「中にいる人にはVolumeを見せない」場合は、本物のVolumeをQueryableは残したまま`Visible=false`にします。そして見た目専用のentity（Collidable/Queryable=false）を実行時に作って、出し分けます。
 

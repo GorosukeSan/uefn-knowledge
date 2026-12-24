@@ -1,7 +1,17 @@
 # widget_visibility
-
-> Summary: Used by `widget.SetVisibility` determine how a `widget` is shown in the user interface.
+> Summary: Chooses whether a widget is shown, hidden while keeping its space, or hidden with its space closed up. Pass it to `widget.SetVisibility`.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
+
+## Choosing a value
+| Value | Shown | Space | Good for |
+| --- | --- | --- | --- |
+| `Visible` | Yes | Takes it | The normal state, and the value when you set nothing |
+| `Hidden` | No | Keeps it | A line that comes and goes, such as "Not enough coins" |
+| `Collapsed` | No | Closes it up | Removing unused rows from a list |
+
+The difference is clear inside a `stack_box`. With `Collapsed` the rows below move up, so choose `Hidden` where buttons must not shift each time something hides.
+
+Hiding a parent also hides what is inside it, but `GetVisibility()` of a child returns the child's own value. `Visible` does not mean that it can be seen on the screen ([widget](../widget/README.md)).
 
 ## Declaration
 ```verse
@@ -14,10 +24,3 @@ widget_visibility<native><public> := enum:
     # The `widget` is invisible and occupies layout space.
     Hidden
 ```
-
-## Behavior in the editor
-- v44.00: `Default → parent Collapsed → parent Hidden → parent Visible → child Collapsed (GetVisibility of child and parent)` → `start child=Visible parent=Visible | parentCollapsed child=Visible parent=Collapsed | parentHidden child=Visible parent=Hidden | parentVisible child=Visible parent=Visible | childCollapsed child=Collapsed parent=Visible`
-
-## Specification (declarations)
-- `Visible`: visible and also takes up layout space. The default (in the editor: `GetVisibility` of a widget with nothing set is `Visible`).
-- Even with `Hidden` / `Collapsed` set on the parent, the child's `GetVisibility` stays the child's own value (default `Visible`) (in the editor).

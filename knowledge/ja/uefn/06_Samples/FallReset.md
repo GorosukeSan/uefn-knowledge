@@ -99,7 +99,7 @@ fall_reset_component<public> := class<final_super>(component):
 `SafeSpots`の鍵は`player`です。倒れて復帰すると体は別の物になりますが、覚えた場所は引き続き使えます。抜けた人の分は`Forget`で、残す物を新しいmapに入れ直して消します（[map](../../verse-language/map.md)）。
 
 ### 参加者は毎回取り直す
-`OnSimulate`の`loop`は、回るたびに`GetPlayers()`を呼びます。途中参加の人も次の回から対象になり、参加の通知を購読する必要がありません。`loop`を`OnSimulate`に直接書いているので、componentが終わるときに一緒に止まります。`CheckSeconds`を短くすると早く戻せるぶん、調べる回数が増えます。
+`OnSimulate`の`loop`は、回るたびに`GetPlayers()`を呼びます。途中参加の人も次の回から対象になり、参加の通知をサブスクライブする必要がありません。`loop`を`OnSimulate`に直接書いているので、componentが終わるときに一緒に止まります。`CheckSeconds`を短くすると早く戻せるぶん、調べる回数が増えます。
 
 ## 置き方
 

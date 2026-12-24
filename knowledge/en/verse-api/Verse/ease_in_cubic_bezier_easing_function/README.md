@@ -1,7 +1,23 @@
 # ease_in_cubic_bezier_easing_function
 
-> Summary: `EaseIn` animations start slow, then speed up towards the end.
+> Summary: The curve that starts slowly and gets faster toward the end.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+
+## When to use it
+Use it for movement that ends at full speed: a falling ceiling, a rocket taking off, or something leaving the screen.
+
+## How to use it
+```verse
+# A heavy ceiling comes down
+Step := keyframed_movement_delta:
+    Transform := transform{Translation := vector3{Up := -400.0}, Scale := vector3{}}
+    Duration := 0.8
+    Easing := ease_in_cubic_bezier_easing_function{}
+```
+
+## Behavior and notes
+- It stops dead at its fastest point. A thud or a shake on `FinishedEvent` makes the stop convincing. It does not suit things that should stop gently.
+- Progress at a quarter, half and three quarters of the time was 0.09, 0.32 and 0.62 (v44.00).
 
 ## Declaration
 ```verse
@@ -16,20 +32,6 @@ ease_in_cubic_bezier_easing_function<native><public> := class<final><concrete><c
     Y1<override>:float = external {}
 ```
 
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `X0` | `X0<override>:float = external {}` |  |
-| `Y0` | `Y0<override>:float = external {}` |  |
-| `X1` | `X1<override>:float = external {}` |  |
-| `Y1` | `Y1<override>:float = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Control points and evaluated values of ease_in_cubic_bezier_easing_function{}` → `X0=0.420000 Y0=0.000000 X1=1.000000 Y1=1.000000 @0.25=0.093465 @0.5=0.315357 @0.75=0.621862`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph/KeyframedMovement }
-
-Accelerate():easing_function = ease_in_cubic_bezier_easing_function{}
-```
+## Related
+- [ease_out_cubic_bezier_easing_function](../ease_out_cubic_bezier_easing_function/README.md)
+- [Choosing a curve](../Easing/README.md)

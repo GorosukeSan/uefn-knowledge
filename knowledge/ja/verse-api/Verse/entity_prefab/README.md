@@ -1,7 +1,12 @@
 # entity_prefab
 
-> 要約: エディターで定義されたプレハブへの参照型。生成されたダイジェストコードだけが参照すべきものとされる。
+> 要約: エディタで作ったプレハブを指す型です。自動で作られるコードのための物で、自分のコードには書きません。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+プレハブをVerseから出したいときは、プレハブと同じ名前のクラスを使います。エディタで`crate`というプレハブを作ると、プロジェクトの`Assets.digest.verse`に`crate`というクラスができ、`crate{}`で作って`AddEntities`で置けます。
+
+作ったあとの扱いは、ほかの[entity](../entity/README.md)と同じです。
 
 ## 宣言
 ```verse
@@ -10,13 +15,5 @@
 entity_prefab<native><public> := class<computes><epic_internal>:
 ```
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-Has(P:?entity_prefab):logic =
-    if (P?) then true else false
-```
+## 関連
+- [entity.AddEntities](../entity/AddEntities.md)

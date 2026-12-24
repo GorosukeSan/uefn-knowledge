@@ -1,7 +1,76 @@
 # movement_modulator_device
 
-> 要約: `agent` と乗り物の速度を一時的に変えるデバイス。
+> 要約: 踏んだ人や乗り物を、しばらく速くしたり、前や上へ飛ばしたりするデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+ダッシュ床、ジャンプ台、加速の薬のように、短い時間だけ動きを変えたいときに使います。Verseから呼べば、踏んでいない人にも効果を付けられます。
+
+速度の効果は、付けてから決めた秒数で切れます（デフォルトは3秒）。範囲の中にいる間ずっと速くしたい場合は、走る速さそのものを変える[範囲のサンプル](../../../uefn/06_Samples/SpeedZone.md)の形が合います。ジャンプの高さやスタミナまで変えるなら、[移動のcomponent](../../../uefn/04_Gameplay_Platform/CharacterMovementWorkarounds.md)を使います。
+
+## 使い方
+効果の付け方は2つあります。
+
+- `Activate(Agent)`: デバイスの`Speed`と`Impulse`をそのまま付けます。踏んだときと同じ効果を出したいときに使います。
+- `ApplyMovementSpeed(Agent, …)`: 引数で渡した速度だけを付けます。強さや秒数をその場で決めたいときに使います。
+
+次の例は、薬を飲むと5秒だけ速くなり、罠を踏むとその場で切れます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+speed_potion_device := class(creative_device):
+
+    @editable
+    PotionButton:button_device = button_device{}
+
+    @editable
+    Trap:trigger_device = trigger_device{}
+
+    @editable
+    Modulator:movement_modulator_device = movement_modulator_device{}
+
+    # 元の速さに掛ける倍率
+    @editable
+    Multiplier:float = 1.5
+
+    @editable
+    EffectSeconds:float = 5.0
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array:
+            PotionButton.InteractedWithEvent.Subscribe(OnDrink)
+            Trap.TriggeredEvent.Subscribe(OnTrapped)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnDrink(Agent:agent):void =
+        Boost := movement_modulator_speed{SpeedMultiplier := Multiplier, Duration := EffectSeconds}
+        Modulator.ApplyMovementSpeed(Agent, Boost)
+
+    OnTrapped(MaybeAgent:?agent):void =
+        if (Agent := MaybeAgent?):
+            Modulator.ClearMovementSpeed(Agent)
+```
+
+`ClearMovementSpeed`が消すのは速度の効果だけで、飛ばされている途中の勢いは止まりません。全員の効果をまとめて外すなら`DeactivateForAll`です。
+
+### 飛ばす向きと強さ
+`Impulse`に[movement_modulator_impulse](../movement_modulator_impulse/README.md)を入れると、`Activate`で相手を飛ばせます。効くのは前と上の成分だけで、横へは飛ばせません。前がデバイスの向きか踏んだ人の向きかは`ShouldUseInstigatorForward`で選びます。1台で強さを変えながら使い回す形は、[ジャンプ台のサンプル](../../../uefn/06_Samples/JumpPad.md)にあります。
+
+## 動きと注意点
+- `ResetDelay`は、作動してから次に作動できるまでの秒数です。負の数にすると、1回で終わりになります。デフォルトは`0.0`で、大勢が続けて使えます。
+- 無効の間に`Activate`を呼んでも`ActivationEvent`は届かず、有効に戻すと呼ぶたびに1回ずつ届きました（v44.00）。
+- `Speed`を`false`にすると速度の効果、`Impulse`を入れなければ飛ばす効果が付きません。片方だけ使うときは、もう片方を空にします。
+- 効果を受けている最中に`SpeedMultiplier`を変えても、その人の速さは変わりません。付け直す必要があります。
+- 当たり判定の`DoesBaseCollide`は、土台が見えているときだけ効きます。
 
 ## 宣言
 ```verse
@@ -68,27 +137,31 @@ movement_modulator_device<public> := class<concrete><final>(creative_device_base
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ActivationEvent` | `ActivationEvent<public>:listenable(agent) = external {}` | このdeviceが`agent`によって起動されたときに通知する。このdeviceを起動した`agent`を送る。 |
-| `Speed` | `var Speed<public>:?movement_modulator_speed = external {}` | deviceを踏んだときに、agentや操縦中の乗り物に適用する、速度の倍率と持続時間の効果。falseなら速度の効果は適用されない。 |
-| `Impulse` | `var Impulse<public>:?movement_modulator_impulse = external {}` | deviceを踏んだagentに適用するimpulse（衝撃）の効果。値を指定しなければ、impulseは適用されない。 |
-| `ResetDelay` | `var ResetDelay<public>:float = external {}` | deviceが起動してから、再び起動できるようになるまでの時間（秒）。負の値にすると、deviceはリセットされない。 |
-| `ShouldAffectPlayers` | `var ShouldAffectPlayers<public>:logic = external {}` | deviceの土台を踏んだプレイヤーがdeviceを起動できるかどうかを決める。 |
-| `ShouldAffectNPCs` | `var ShouldAffectNPCs<public>:logic = external {}` | deviceの土台を踏んだ、プレイヤーではないagentがdeviceを起動できるかどうかを決める。 |
-| `ShouldShowBase` | `var ShouldShowBase<public>:logic = external {}` | 土台を表示するかどうかを決める。 |
-| `ShouldPlayBaseVisualEffects` | `var ShouldPlayBaseVisualEffects<public>:logic = external {}` | VFXを表示するかどうかを決める。 |
-| `DoesBaseCollide` | `var DoesBaseCollide<public>:logic = external {}` | deviceの土台に当たり判定があるかどうかを決める。表示されている場合にだけ当たり判定に影響する。 |
-| `ShouldPlayActivateEffects` | `var ShouldPlayActivateEffects<public>:logic = external {}` | deviceが起動したときに、音と視覚のエフェクトをagentに適用するかどうかを決める。 |
-| `BaseColor` | `var BaseColor<public>:color = external {}` | deviceの土台の色を変える。`NaN`、`Inf`、`-Inf`のチャンネルを持つ色は無視される。 |
+| `ActivationEvent` | `listenable(agent)` | 作動したときに届く。作動させた人を渡す。 |
+| `Speed` | `?movement_modulator_speed` | 作動したときに付ける速度の効果。`false`なら付けない。 |
+| `Impulse` | `?movement_modulator_impulse` | 作動したときに飛ばす力。空なら飛ばさない。 |
+| `ResetDelay` | `float` | 次に作動できるまでの秒数。負の数なら二度と作動しない。 |
+| `ShouldAffectPlayers` | `logic` | プレイヤーが踏んだときに作動するか。 |
+| `ShouldAffectNPCs` | `logic` | NPCが踏んだときに作動するか。 |
+| `ShouldShowBase` | `logic` | 土台を見せるか。 |
+| `DoesBaseCollide` | `logic` | 土台に当たり判定を付けるか（見えているときだけ）。 |
+| `BaseColor` | `color` | 土台の色。`NaN`や`Inf`を含む色は無視される。 |
+| `ShouldPlayBaseVisualEffects` | `logic` | 土台のエフェクトを出すか。 |
+| `ShouldPlayActivateEffects` | `logic` | 作動したとき、相手に音とエフェクトを付けるか。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [Activate](Activate.md) | このデバイスの移動効果を`Agent`に適用する。 |
-| [Deactivate](Deactivate.md) | `Agent`から移動効果を取り除く。 |
-| [DeactivateForAll](DeactivateForAll.md) | すべての`agent`から移動効果を取り除く。 |
-| `ClearMovementSpeed` | 指定した`Agent`から、このdeviceが適用した移動速度の効果を消す。速度やimpulseには影響しない。 |
-| `ApplyMovementSpeed` | 指定した`SpeedEffect`を`Agent`に適用する。 |
+| `Activate` | デバイスの効果を1人に付ける。 |
+| `Deactivate` | 1人から効果を外す。 |
+| `DeactivateForAll` | 全員から効果を外す。 |
+| `ApplyMovementSpeed` | 渡した速度の効果を1人に付ける。 |
+| `ClearMovementSpeed` | 1人から速度の効果だけを外す。 |
+| `Enable` | デバイスを有効にする。 |
+| `Disable` | デバイスを無効にする。 |
+
+## 関連
+- [踏んだら打ち上げるジャンプ台](../../../uefn/06_Samples/JumpPad.md)
+- [範囲に入っている間だけ速くする](../../../uefn/06_Samples/SpeedZone.md)

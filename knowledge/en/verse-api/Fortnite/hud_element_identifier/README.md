@@ -31,6 +31,9 @@ clean_view_device<public> := class(creative_device):
         Subscription := HideButton.InteractedWithEvent.Subscribe(OnPressed)
         defer:
             Subscription.Cancel()
+            # Bring back what was hidden when the device ends
+            for (Player : GetPlayspace().GetPlayers()):
+                GetPlayspace().GetHUDController().ResetElementsForPlayer(Player, Hidden)
         Sleep(Inf)
 
     OnPressed(Agent:agent):void =

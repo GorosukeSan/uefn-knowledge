@@ -207,6 +207,9 @@ per_player_label_device<public> := class(creative_device):
         Sleep(Inf)
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         Hud.Forget(Player)
 ```
 

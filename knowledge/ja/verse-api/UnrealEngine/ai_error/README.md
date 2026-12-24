@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Conversations`
 
 ## 使いどころ
-[ai_session.Prompt](../ai_session/Prompt.md)の戻り値と、[persona_component](../persona_component/README.md)の`PromptFailureEvent`で受け取ります。
+[ai_session.Prompt](../ai_session/README.md)の戻り値と、[persona_component](../persona_component/README.md)の`PromptFailureEvent`で受け取ります。
 
 AIの答えは、いつも返ってくるとは限りません。失敗したときに会話が止まらないよう、決まったせりふを用意しておき、理由によってやり直すかどうかを決めます。理由を分けなくてよいなら、`GetSuccess[]`が失敗したときの処理だけで十分です。
 

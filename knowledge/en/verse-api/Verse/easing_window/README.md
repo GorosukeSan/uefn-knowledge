@@ -1,7 +1,33 @@
 # easing_window
 
-> Summary: An easing function combined with a relative time window
+> Summary: The setting for how long, and with what easing curve, an animation blends in or out.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## How to use it
+Pass it as `EaseInWindow` or `EaseOutWindow` to `PlaySkeletalAnimation[]`, or to `EaseOut` on an [easeable](../easeable/README.md).
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/Verse/Easing }
+
+# Starts waving over 0.3 s and returns to the pose over 0.8 s
+Wave(Actor:entity, Animation:skeletal_animation):void =
+    Quick := easing_window{Easing := EaseOut, Duration := 0.3}
+    Slow := easing_window{Easing := EaseInOut, Duration := 0.8}
+    if (Actor.PlaySkeletalAnimation[Animation, ?EaseInWindow := Quick, ?EaseOutWindow := Slow]):
+        Print("waving")
+    else:
+        Print("could not play")
+```
+
+When a character goes from standing to waving, a short `Duration` looks crisp and a long one looks soft.
+
+`Offset` moves the blend earlier or later in seconds. A positive value on the ease-in delays it. A negative offset on the ease-in, or a positive one on the ease-out, lets you see the target held still.
+
+## Behavior and notes
+It is `@experimental`, so you cannot use it in a published island.
 
 ## Declaration
 ```verse
@@ -25,24 +51,9 @@ easing_window<native><public> := struct<concrete>:
     Offset<native>:float = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4100}` (usable in projects uploaded with v41.00 or later)
-- `@experimental`: experimental feature. Cannot be used on published islands
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Easing` | `(/Verse.org/SceneGraph/easing_window:)Easing<native>:type {_(:float)<reads>:float} = external {}` | Easing function to apply |
-| `Duration` `@editable` | `Duration<native>:float = external {}` | Duration of the easing window in seconds |
-| `Offset` `@editable` | `Offset<native>:float = external {}` | Offset of the easing window in seconds The offset allows the window to be moved later or earlier relative to the easing modifier’s internal timeline. For exampl |
-
-## Notes
-- Experimental (`@experimental`) feature.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Verse/Easing }
-
-Slow():easing_window =
-    easing_window{Easing := EaseIn, Duration := 0.8, Offset := 0.1}
-```
+| `Easing` | `type {_(:float)<reads>:float}` | The easing function. Those in the [Easing](../Easing/README.md) module fit |
+| `Duration` | `float` | Length of the blend in seconds |
+| `Offset` | `float` | How many seconds to shift the blend |

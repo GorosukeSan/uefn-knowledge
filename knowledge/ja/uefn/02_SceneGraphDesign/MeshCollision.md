@@ -44,7 +44,7 @@ blinking_wall_component<public> := class<final_super>(component):
 | 見えない壁や床 | meshの`Visible = false` |
 | 入った・出たを受け取る | meshの`EntityEnteredEvent` / `EntityExitedEvent` |
 | 今その場所にだれがいるかを調べる | `FindOverlapHits`と、`collision_box`などの形 |
-| 進む先に何があるかを調べる | `FindSweepHits`と、同じ形 |
+| 進む先に何があるかを調べる | `FindSweepHits`と、同じ形（[レイキャスト](Raycast.md)） |
 
 ### CollidableとQueryable
 | Collidable | Queryable | 上から落とした人（v44.10） |
@@ -113,6 +113,7 @@ sphere_census_component<public> := class<final_super>(component):
 - `Queryable = false`にすると検知も止まります。
 
 ## 関連
+- [Raycast](Raycast.md)
 - [VolumeZoneDesign](VolumeZoneDesign.md)
 - [MeshPartHandle](MeshPartHandle.md)
 - [mesh_component](../../verse-api/Verse/mesh_component/README.md)

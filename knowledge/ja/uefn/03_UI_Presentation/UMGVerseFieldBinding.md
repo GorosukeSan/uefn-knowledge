@@ -7,7 +7,7 @@
 
 WBPにVerseフィールドを持たせて、View Bindingで見た目に反映する、というのが基本の形です。ここで引っかかりやすいのが次の3つです。
 
-- Verseフィールドに既定値が無いと、Verseで`W_X{}`を生成した瞬間にエラー3600になります
+- Verseフィールドにデフォルト値が無いと、Verseで`W_X{}`を生成した瞬間にエラー3600になります
 - texture型のフィールドは「未設定」に戻せません
 - bool → Visibilityの自動変換は、falseがCollapsed（大きさ0）、trueがVisibleです。レイアウト崩れやクリックの奪取はここから起こります
 
@@ -60,11 +60,11 @@ AwaitSlot(Clicked:event(tuple(int)), Injected:event(int))<suspends>:int =
 
 WBPの型に依存しないように、eventだけを引数で受ける形にしました。`AwaitChoice`は押されたボタンをenumにして返し、`AwaitSlot`は9で触れる番号付きボタン向けです。どちらもsuspendsの文脈から呼びます。
 
-### 2. フィールドの既定値は必ず入れる
+### 2. フィールドのデフォルト値は必ず入れる
 
-stringやmessageなどは、`W_ExampleMenu{SelectedId := ""}`のように生成時に値を入れるか、WBP側で既定値を設定します。忘れるとエラー3600です。
+stringやmessageなどは、`W_ExampleMenu{SelectedId := ""}`のように生成時に値を入れるか、WBP側でデフォルト値を設定します。忘れるとエラー3600です。
 
-texture型は既定値が必須です。MCPの`EditVerseField(newDefaultValue)`などでエディタ側に入れておけば、Verse側の初期化は要りません。
+texture型はデフォルト値が必須です。MCPの`EditVerseField(newDefaultValue)`などでエディタ側に入れておけば、Verse側の初期化は要りません。
 
 ### 3. 表示・非表示はlogicフィールド → Visibilityバインドで行う
 
@@ -145,7 +145,7 @@ UMGのボタンのeventは、`event(tuple())`と`event(tuple(int))`の2種類で
 
 - WBPを作り直した後はdigestが古いままなので、エラーの行を一時的に外してビルドし、digestを作り直してから名前を確かめます
 - WBPを読み込み直すと、ボタンのクリックの配線が外れることがあります。Verseフィールドのパネルでフィールドを一度編集 → コンパイル → 保存で戻ります
-- texture型のフィールドは既定値が必須なので、小さな透明PNGを`TextureToolset.ImportFile`で取り込んで入れます
+- texture型のフィールドはデフォルト値が必須なので、小さな透明PNGを`TextureToolset.ImportFile`で取り込んで入れます
 
 ### 11. MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと再起動後にVerseが壊れうる
 
@@ -188,7 +188,7 @@ Verseフィールドの編集欄のAttributesに`@editable`を足して、`Categ
 
 ## やってしまいがちなこと
 
-- stringフィールドを既定値なしで追加すると、生成時に3600になります
+- stringフィールドをデフォルト値なしで追加すると、生成時に3600になります
 - 文言を""にして非表示の代わりにしないでください
 - グリッドの空き枠は、Collapsedにしないでください
 - 装飾画像の表示切替をbool→Visibilityで行うと、下のボタンが押せなくなります

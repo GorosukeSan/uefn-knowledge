@@ -9,15 +9,15 @@ v42系では、未設定のアセット参照やデバイス参照はMCPから�
 
 注意したいのは、`SetComponentProperty`は書けなかったときもエラーを返さない場合があることです（入れ子クラス）。読み戻さないと失敗に気付けません。また、このページの結果はv43.00の`SetComponentProperty`のものです。v44.00の一覧にはこのツールが無く、componentを`ObjectToolset`の`instance`に渡して書きます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
 
-### 1. 書き込み方（共通）
+## 1. 書き込み方（共通）
 
 書き込むときは`EntityToolset.SetComponentProperty {component, propertyName: <Verse 名>, value: <JSON 文字列>}`を使います。アセット・entity・component・アクタ・クラスのような参照型は、`value`に`{"refPath": "<パス>"}`をJSON化して渡します。
 
 読み戻しは`GetComponentProperty`です。アセット型とデバイス型は、ラッパーのサブオブジェクトのrefPathが返ってきます。そのオブジェクトを`ObjectToolset.GetProperties`で読みます（アセットは`assetForEditor`、デバイスは`savedActor`です）。
 
-ラッパーの名前は、既定値のあるアセット型だと`__verse_0x…`、`?texture`のようなoptionのアセット型だと`<component>.Assets_<型>_0`です。差分を取る道具を作るときは、両方の形を実体のパスに直してから比べてください。直さないと、毎回「違う」と判定されてしまいます。
+ラッパーの名前は、デフォルト値のあるアセット型だと`__verse_0x…`、`?texture`のようなoptionのアセット型だと`<component>.Assets_<型>_0`です。差分を取る道具を作るときは、両方の形を実体のパスに直してから比べてください。直さないと、毎回「違う」と判定されてしまいます。
 
-### 2. 結果一覧
+## 2. 結果一覧
 
 ○は`SetComponentProperty`で書けて読み戻しも一致、△は別の手段なら書ける、×は書けない、です。
 
@@ -32,7 +32,7 @@ v42系では、未設定のアセット参照やデバイス参照はMCPから�
 | 汎用アセット（未設定・非option） | `@editable P<public>:material`（mesh / texture / particle_systemも同じ） | ○ | `{"refPath":"/<Proj>/.../M_X.M_X"}`。ラッパー`Assets_<型>_0`が自動で作られ、`assetForEditor`に入ります |
 | 汎用アセット（option） | `@editable P:?material = false` | ○ | 同上 |
 | 生成マテリアル型（option / 未設定） | `@editable P:?M_X = false` | ○ | `{"refPath": <M_X のアセット>}` |
-| 生成マテリアル型（既定値つき） | `@editable P:M_X = M_X{}` | △ | 値はサブオブジェクト`__verse_0x<hash>_<Field>`。`Color`や`Intensity`などのパラメータは`ObjectToolset.SetProperties`でインスタンスごとに書けます |
+| 生成マテリアル型（デフォルト値つき） | `@editable P:M_X = M_X{}` | △ | 値はサブオブジェクト`__verse_0x<hash>_<Field>`。`Color`や`Intensity`などのパラメータは`ObjectToolset.SetProperties`でインスタンスごとに書けます |
 | entity | `@editable P:?entity = false` | ○ | entityのrefPath |
 | entityの配列 | `@editable P:[]entity = array{}` | ○ | `[{"refPath":...}]` |
 | 組み込みcomponent | `@editable P:?mesh_component = false`（particle_system_componentも同じ） | ○ | 付いているcomponentのrefPath（サブクラスも入ります） |
@@ -47,23 +47,23 @@ v42系では、未設定のアセット参照やデバイス参照はMCPから�
 | デバイスの配列 | `@editable P:[]audio_player_device = array{}` | × | 「not valid audio_player_device」 |
 | Verseクラスインスタンスの配列 | `@editable P:[]my_settings = array{}` | × | 要素がnull |
 
-### 3. コンパイル時の制約
+## 3. コンパイル時の制約
 
 `RMaterial:material`のような初期値なしの`@editable`には、`<public>`が必要です。コンストラクタより公開範囲が狭いと作れないためで、付けないとエラー3593になります。
 
-componentは`<concrete>`にできません。基底の`Entity`メンバーに初期値がないので、エラー3519になります。そのため`concrete_subtype(component)`の`@editable`には既定値を置けません。`subtype(component)`か`concrete_subtype(entity)`を使いましょう。
+componentは`<concrete>`にできません。基底の`Entity`メンバーに初期値がないので、エラー3519になります。そのため`concrete_subtype(component)`の`@editable`にはデフォルト値を置けません。`subtype(component)`か`concrete_subtype(entity)`を使いましょう。
 
-`creative_device_base`は抽象クラスなので、既定値に`creative_device_base{}`は書けません（エラー3571）。
+`creative_device_base`は抽象クラスなので、デフォルト値に`creative_device_base{}`は書けません（エラー3571）。
 
 ちなみに、マテリアルを作るとVerse側にマテリアルと同じ名前の`material`サブクラスが生成され、パラメータが`@editable var`になります。Niagaraの場合は、`particle_system_component`のサブクラス`NS_X`と、`NS_X_asset:particle_system`の2つが生成されます。
 
-### 4. 保存とSoundWave
+## 4. 保存とSoundWave
 
 読み戻しで一致することと、保存ファイルに残ることは別です。6の`creative_prop_asset`は、読み戻せるのに保存されません。書いたあとはレベルを保存して、読み込み直した値も見てください。
 
 sound_waveは、AssetToolsetのクラスフィルタでSoundWaveの検索が拒否されます（v43.10）。
 
-### 5. デバイス参照やアニメーションを書くとき
+## 5. デバイス参照やアニメーションを書くとき
 
 5と6は、v43.10のエディタで見た結果です。
 
@@ -86,11 +86,11 @@ call("EditorToolset.ObjectToolset", "GetProperties", {"instance": w["counter90"]
 
 NPCの定義の中のVerseのbehavior（キャラクターの修飾子の下）は、`EntityToolset`の`Component`引数に渡せず、「not valid BaseComponent」になります。プレハブの中は、`<pkg>.Default__<Name>_C:...`のrefPathで読めます。
 
-### 6. `creative_prop_asset`は書いても保存されない
+## 6. `creative_prop_asset`は書いても保存されない
 
-`@editable P:creative_prop_asset = DefaultCreativePropAsset`の欄は注意が必要です。`SetComponentProperty`や`ObjectToolset`（ラッパー`Devices_creative_prop_asset`の`assetForEditor`にprop BPの`_C`）、Pythonで書くと、エディタ上では読み戻せます。ところが保存したファイルには入らず、読み込み直すと既定のピンクの箱に戻ってしまいます。
+`@editable P:creative_prop_asset = DefaultCreativePropAsset`の欄は注意が必要です。`SetComponentProperty`や`ObjectToolset`（ラッパー`Devices_creative_prop_asset`の`assetForEditor`にprop BPの`_C`）、Pythonで書くと、エディタ上では読み戻せます。ところが保存したファイルには入らず、読み込み直すとデフォルトのピンクの箱に戻ってしまいます。
 
-BPを直接渡すと型が合わず、既定オブジェクトは「asset reference policy」で拒否されます。8通り以上を試してすべて失敗し、保存されたのは詳細パネルで入れたものだけでした。Prefabの中の同じ欄も同じです。
+BPを直接渡すと型が合わず、デフォルトオブジェクトは「asset reference policy」で拒否されます。8通り以上を試してすべて失敗し、保存されたのは詳細パネルで入れたものだけでした。Prefabの中の同じ欄も同じです。
 
 保存されたかどうかは、読み戻しでは判断できません。保存ファイル（.umapや外部アクタの.uasset）のバイナリに、`<BP名>_C`があるかで確かめてください。
 

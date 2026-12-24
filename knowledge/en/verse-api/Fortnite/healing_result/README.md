@@ -1,7 +1,20 @@
 # healing_result
 
-> Summary: Results for healing events on Fortnite objects.
+> Summary: Arrives when something is healed: who healed whom, and by how much.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Game`
+
+## When to use it
+You get it on `HealedEvent` of [healable](../healable/README.md) and `HealedShieldEvent` of [shieldable](../shieldable/README.md). Show the number above the player's head, or give a point to the healer.
+
+```verse
+OnHealed(Result:healing_result):void =
+    if:
+        Healer := Result.Instigator?.GetInstigatorAgent[]
+    then:
+        ScoreManager.Activate(Healer)
+```
+
+`Instigator` and `Source` are `false` when, for example, code healed with an amount only. It has the same shape as [damage_result](../damage_result/README.md), so you can handle both alike.
 
 ## Declaration
 ```verse
@@ -21,12 +34,9 @@ healing_result<native><public> := struct<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Target` | `Target<native><public>:healable` | Object that was healed. |
-| `Amount` | `Amount<native><public>:float` | Amount of healing applied to `Target`. |
-| `Instigator` | `Instigator<native><public>:?game_action_instigator = external {}` | Player, agent, etc. that instigated healing of the `Target`. Can be false when damage is instigated by code, the environment, etc. |
-| `Source` | `Source<native><public>:?game_action_causer = external {}` | Player, weapon, vehicle, etc. that healed `Target`. Can be false when damage is caused by code, the environment, etc. |
-
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+| `Target` | `healable` | Who was healed. |
+| `Amount` | `float` | How much was healed. |
+| `Instigator` | `?game_action_instigator` | Who healed, or `false` if unknown. |
+| `Source` | `?game_action_causer` | What healed, or `false` if unknown. |

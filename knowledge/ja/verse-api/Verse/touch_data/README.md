@@ -1,7 +1,16 @@
 # touch_data
-
-> 要約: 接触の知覚データ。元の collision_hit をそのまま持つため、受け取る側は衝撃、接触位置、法線、相手の entity への参照、そのほかプラットフォームが公開する衝突の項目を取得できる。
+> 要約: 触れた瞬間のぶつかり方です。中身は[collision_hit](../collision_hit/README.md)1つです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+[touch_detection_event](../touch_detection_event/README.md)の`TouchData`として届きます。火花を出す位置が欲しいときは、`Hit`の`ContactPoints`を使います。
+
+だれが触れたかを知るだけなら、イベントの`DetectedEntity`で足ります。`Hit`では、`SourceMeshHandle`が触れられた側、`TargetMeshHandle`が触れてきた側のメッシュです。
+
+## 動きと注意点
+値は、触れ始めか離れた瞬間のものです。触れている間に動いていく接触点は、[GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md)で聞き直します。
+
+この型はexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -17,26 +26,11 @@ touch_data<public> := class<castable>:
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Hit` | `Hit<public>:collision_hit` | この検知を発生させた collision hit。 |
+| `Hit` | `collision_hit` | 触れたときの衝突の情報。 |
 
-## 宣言
-```verse
-# /Verse.org/Perception
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
-# Touch perception data. Carries the underlying collision_hit verbatim so consumers get impulse, contact location, normal,
-# other-entity reference, and any other collision fields the platform exposes.
-touch_data<public> := class<castable>:
-    Hit<public>:collision_hit
-```
-
-## フィールド
-| フィールド | 内容 |
-|---|---|
-| `Hit` | [collision_hit](../collision_hit/README.md)。`SourceMeshHandle` = detector 側の mesh、`TargetMeshHandle` = 相手（emitter 側）の mesh、`ContactPoints` = 接触点 |
-
-## 手に入る場所
-- `touch_detection_event.TouchData`（状態が変わった瞬間の値）
-- イベントの`Detector`で呼ぶ[GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md)（接触中の最新値）
+## 関連
+- [touch_detection_event](../touch_detection_event/README.md)
+- [touch_detector_component](../touch_detector_component/README.md)
+- [collision_hit](../collision_hit/README.md)

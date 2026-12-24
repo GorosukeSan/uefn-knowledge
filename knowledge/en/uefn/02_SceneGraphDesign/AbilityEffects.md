@@ -19,7 +19,7 @@
 
 - `Use` puts the effect entity from `MakeAbility` under the entity you pass. So a `SendDown` to the parent also delivers cancellation to running effects, with no code that searches the children.
 - Separate cancellation reasons with subclasses of `cancel_reason`. Write which reason stops the effect in `CanCancel`.
-- Prevent double activation with `ActiveEffects.Length = 0` in `CanUse`. However, when the effect component is swapped as in section 2, `ActiveEffects` stayed 0 after `Use` in a v44.00 session. If you swap the component, keep a "running" flag in the tracking component. To reapply, send cancellation first, then activation.
+- Prevent double activation with `ActiveEffects.Length = 0` in `CanUse`. With the effect component swapped as in section 2, `ActiveEffects` was also 1 while running and 0 once it ended in a v44.00 session. To reapply, send cancellation first, then activation.
 
 ```verse
 using { /Fortnite.com/Characters }
@@ -109,7 +109,7 @@ The sender gets the character entity and calls `SendDown(activate_heal_event{Ins
 
 ### 3. Built-in status effects (ice, ...)
 - Built-in status effects are applied with `fort_ability_status_effect_point`. The minimum value of its duration, `StatusEffectDuration`, is 0.
-- For putting a template ability (`template_ability`) on an item, see section 11 of [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md).
+- For putting a template ability (`fort_template_ability`) on an item, see section 11 of [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md).
 
 ## Anti-patterns
 - Calling `Use` without waiting for `EndUseEvent`, leaving finished effect entities behind.

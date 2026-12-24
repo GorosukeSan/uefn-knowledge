@@ -112,7 +112,7 @@ prefab内の子entityは、`GetEntityTransform`が(0, 0, 0)を返します。実
 
 置いてあるcomponentは古いクラスパスのまま残ります。移動したら`RemoveComponent` → 新しいクラスで`AddComponent`して、`@editable`を入れ直してください。
 
-**機能を消すときは、レベルの配置を先に消してから、コードを消してください**。置いたままクラス（やそのフォルダ）を消しても、ビルドはエラーなしで通ります。置いてあったcomponentは、entityから黙って消える場合と、クラスパスだけの空のcomponentが残る場合がありました。どちらも同じセッションで起きていて、既定値のままか、親の下かは条件ではありませんでした。
+**機能を消すときは、レベルの配置を先に消してから、コードを消してください**。置いたままクラス（やそのフォルダ）を消しても、ビルドはエラーなしで通ります。置いてあったcomponentは、entityから黙って消える場合と、クラスパスだけの空のcomponentが残る場合がありました。どちらも同じセッションで起きていて、デフォルト値のままか、親の下かは条件ではありませんでした。
 
 Verseのファイルやフォルダの削除は`VerseSourceEditorSubsystem.Delete {path, bRecursive}`で、v44.00では「.verseだけを含むフォルダ」を消せます。**.verse以外のファイル（README.mdなど）があるフォルダは消せない**ので、READMEを先に消しましょう。
 
@@ -146,7 +146,7 @@ SetEntityTransformは常にワールド座標です。位置だけを渡すと**
 
 EntityToolsetはcomponent直下までしか読めません。参照ラッパー、配列の要素、バインディングの中身のようなサブオブジェクトは`is not valid BaseComponent`になります。
 
-この場合は、`ObjectToolset.GetProperties`でハッシュ名のサブオブジェクト（`<comp>.__verse_0x<hash>_<Field>`）を読んでください。ハッシュは保存済みの`.uasset` / T3Dをgrepして調べます。ハッシュ名は、既定値から変えたフィールドにしか現れません。
+この場合は、`ObjectToolset.GetProperties`でハッシュ名のサブオブジェクト（`<comp>.__verse_0x<hash>_<Field>`）を読んでください。ハッシュは保存済みの`.uasset` / T3Dをgrepして調べます。ハッシュ名は、デフォルト値から変えたフィールドにしか現れません。
 
 `ObjectToolset.SetProperties`の`values`は**JSON文字列**で渡してください（v44.00も同じです）。v43.xではオブジェクトで渡すと、エラーにならずfalseが返って何も変わりませんでした。
 

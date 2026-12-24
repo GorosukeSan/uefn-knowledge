@@ -1,7 +1,10 @@
 # projectile_impact_result
 
-> 要約: 発射物が当たったときの結果のペイロード。
+> 要約: 弾が当たった場所と相手をまとめた結果です。[fort_projectile_component](../fort_projectile_component/README.md)の`OnImpactEvent`で届きます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Abilities`
+
+## 使いどころ
+`Location`は爆発やデカールを出す位置に、`Normal`はその向きを面にそろえるのに使います。`HitEntity`は、地形のようにentityでない物に当たると`false`になります。相手がいる前提で書かず、必ず`if (Target := Result.HitEntity?)`で取り出してください。
 
 ## 宣言
 ```verse
@@ -21,8 +24,8 @@ projectile_impact_result<native><public> := struct<concrete>:
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Location` | `Location<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 着弾点のワールド座標上の位置。 |
-| `Normal` | `Normal<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | 着弾点における、ワールド座標系の表面の法線。 |
-| `HitEntity` | `HitEntity<native><public>:?entity = external {}` | 着弾が entity に対するものだった場合の、当たった entity（ワールドの地形・構造物なら false）。 |
+| `Location` | `(/Verse.org/SpatialMath:)vector3` | 当たった位置。 |
+| `Normal` | `(/Verse.org/SpatialMath:)vector3` | 当たった面の向き。 |
+| `HitEntity` | `?entity` | 当たった相手。entityでなければ`false`。 |

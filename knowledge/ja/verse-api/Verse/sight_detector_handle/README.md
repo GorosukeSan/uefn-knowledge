@@ -9,7 +9,7 @@
 自分では作れません。[sight_detection_event](../sight_detection_event/README.md)の`Detector`として届くものを使います。detectorそのものを操作したいときは、`GetComponent[]`でcomponentに戻します。
 
 ## 使い方
-`Detector`と`Emitter`の両方が要るので、イベントごと残しておくのが簡単です。`Active`で残し、`Inactive`で消します。
+`Detector`と`Emitter`の両方が要るので、イベントごと残しておくのが簡単です。残すのは`Active`のときだけです。`Inactive`で消すと、先に検出していた別の相手が外れただけで、いまの相手の分まで消えます。終わったかどうかは、`GetCurrentSightData`が失敗することでわかります。
 
 ```verse
 using { /Verse.org/Perception }
@@ -23,11 +23,11 @@ clarity_reader_component<public> := class<final_super>(component):
 
     # detector の Subscribe で、この entity を受け手にしておく
     OnReceive<override>(SceneEvent:scene_event):logic =
-        if (Sight := sight_detection_event[SceneEvent]):
-            case (Sight.DetectionState):
-                sense_detection_state.Active => set LastEvent = option{Sight}
-                sense_detection_state.Inactive => set LastEvent = false
-                _ => {}
+        if:
+            Sight := sight_detection_event[SceneEvent]
+            Sight.DetectionState = sense_detection_state.Active
+        then:
+            set LastEvent = option{Sight}
         false
 
     # もう見えていなければ失敗する

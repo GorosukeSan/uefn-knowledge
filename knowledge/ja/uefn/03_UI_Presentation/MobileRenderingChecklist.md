@@ -25,7 +25,7 @@ LOD BiasやLOD Groupの変更はPCにも効くので、モバイルだけ良く�
 
 ### 2. 空のキューブマップの粗さ・縞
 
-空のマテリアルで、Float Precision ModeをFull（モバイル既定は16bit）、Compression QualityをHighestにします。ASTCのブロックが細かくなり、PCのBCには影響しません。
+空のマテリアルで、Float Precision ModeをFull（モバイルデフォルトは16bit）、Compression QualityをHighestにします。ASTCのブロックが細かくなり、PCのBCには影響しません。
 
 モバイル（ES3_1）の空は、明るい側をなだらかに抑える作りと、抑えが無い作りで見た目が変わります。Overlayの重ねは[LightingAndNonLumen](LightingAndNonLumen.md)を見てください。
 

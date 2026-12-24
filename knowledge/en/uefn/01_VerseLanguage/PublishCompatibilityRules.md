@@ -23,7 +23,7 @@
 ### 3. Class specifiers
 | Change | Allowed? |
 |---|---|
-| non-final → final, non-unique → unique, abstract → non-abstract | Yes |
+| final → non-final, non-unique → unique, abstract → non-abstract | Yes |
 | The reverse | No |
 | Adding or removing `<castable>` | No (also inherited by subclasses) |
 | Removing `<final_super>`, changing the parent | No |

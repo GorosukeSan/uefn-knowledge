@@ -1,7 +1,12 @@
 # entity_streaming_policy
 
-> Summary: Entity client streaming modes
+> Summary: An enum for when an `entity` is loaded for a player.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## How to use it
+On a large island, distant things are left unloaded to save work. `Spatial` takes part in that and loads by location. `NonSpatial` does not depend on location, and `Persistent` stays loaded at all times.
+
+No function or field takes this value, so it cannot be set from Verse (v44.10).
 
 ## Declaration
 ```verse
@@ -15,13 +20,12 @@ entity_streaming_policy<native><public> := enum:
     Persistent
 ```
 
-## Example
-```verse
-using { /Verse.org/SceneGraph }
+## Values
+| Value | Meaning |
+| --- | --- |
+| `Spatial` | Loaded by location |
+| `NonSpatial` | Loaded without regard to location |
+| `Persistent` | Always loaded |
 
-Describe(P:entity_streaming_policy):string =
-    case (P):
-        entity_streaming_policy.Spatial => "spatial"
-        entity_streaming_policy.NonSpatial => "non-spatial"
-        entity_streaming_policy.Persistent => "persistent"
-```
+## Related
+- [children_streaming_policy](../children_streaming_policy/README.md)

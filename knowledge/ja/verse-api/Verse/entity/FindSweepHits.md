@@ -42,7 +42,7 @@ snap_to_floor_component<public> := class<final_super>(component):
         Floors[0]
 ```
 
-`collision_point{}`を渡すと、太さのない線で調べられます。近い順なので、欲しい条件で絞った先頭がいちばん手前です。当たった場所は`ContactPosition`、面の向きは`ContactNormal`、そこまでの距離は`SourceHitDistance`で読めます。
+`collision_point{}`を渡すと、太さのない線で調べられます。近い順なので、欲しい条件で絞った先頭がいちばん手前です。当たった場所は`ContactPosition`、面の向きは`ContactNormal`、そこまでの距離は`SourceHitDistance`で読めます。効く設定や相手の絞り方は、[レイキャストを飛ばす](../../../uefn/02_SceneGraphDesign/Raycast.md)にまとめています。
 
 ## 動きと注意点
 **奥の相手まで欲しいなら、形を渡します。** 自分のメッシュを動かす形で一直線に並んだ2つを調べると、手前の1つしか返りませんでした。同じ線を点で調べると、2つとも返りました（v43.12）。
@@ -74,5 +74,6 @@ snap_to_floor_component<public> := class<final_super>(component):
 ```
 
 ## 関連
+- [レイキャストを飛ばす](../../../uefn/02_SceneGraphDesign/Raycast.md)
 - [当たった相手を取り出す](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
 - [当たり判定の決まり](../../../uefn/02_SceneGraphDesign/MeshCollision.md)

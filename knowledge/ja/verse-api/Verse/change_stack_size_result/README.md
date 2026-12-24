@@ -1,7 +1,17 @@
 # change_stack_size_result
 
-> 要約: スタックサイズ変更の結果を表すクラス。対象コンポーネント、変更前後のスタックサイズを持つ。
+> 要約: スタックの数が、いくつからいくつに変わったかを伝える結果です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+`stackable_component`の`ChangeStackSizeEvent`で届きます。残り数の表示を更新したり、増えたときだけ「+3」と出したりできます。
+
+```verse
+OnChanged(Result:change_stack_size_result):void =
+    Difference := Result.CurrentStackSize - Result.PreviousStackSize
+    if (Difference > 0):
+        Print("+{Difference}")
+```
 
 ## 宣言
 ```verse
@@ -17,25 +27,11 @@ change_stack_size_result<native><public> := class<epic_internal>:
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `StackableComponent` | `StackableComponent<native><public>:stackable_component` |  |
-| `PreviousStackSize` | `PreviousStackSize<native><public>:int` |  |
-| `CurrentStackSize` | `CurrentStackSize<native><public>:int` |  |
+| `StackableComponent` | `stackable_component` | 数が変わったcomponent。 |
+| `PreviousStackSize` | `int` | 変わる前の数。 |
+| `CurrentStackSize` | `int` | 変わった後の数。 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# 個数が減ったときだけ知らせる
-Watch(S:stackable_component):cancelable =
-    S.ChangeStackSizeEvent.Subscribe(OnChange)
-
-OnChange(R:change_stack_size_result):void =
-    if (R.CurrentStackSize < R.PreviousStackSize):
-        Print("減った: {R.PreviousStackSize} -> {R.CurrentStackSize}")
-```
+## 関連
+- [stackable_component](../stackable_component/README.md)

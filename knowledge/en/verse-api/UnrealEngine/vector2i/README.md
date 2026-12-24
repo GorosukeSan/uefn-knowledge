@@ -1,7 +1,34 @@
 # vector2i
 
-> Summary: 2-dimensional vector with `int` components.
+> Summary: A pair of whole numbers, `X` and `Y`. Use it where fractions would make no sense, such as cells on a grid.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
+
+## How to use it
+This moves a piece on a board by one cell. A move off the board fails.
+
+(type-checked, v44.10)
+```verse
+using { /UnrealEngine.com/Temporary/UI }
+
+BoardSize:int = 8
+
+Step(Cell:vector2i, Direction:vector2i)<transacts><decides>:vector2i =
+    Next := Cell + Direction
+    0 <= Next.X
+    Next.X < BoardSize
+    0 <= Next.Y
+    Next.Y < BoardSize
+    Next
+```
+
+You can add, subtract and multiply by a whole number.
+
+## Behavior and notes
+It cannot be divided or multiplied by a fraction. Convert it to a [vector2](../vector2/README.md) with `ToVector2` first. Screen positions with fractions also use `vector2`.
+
+`ToVector2i[]`, the conversion back from `vector2`, truncates toward 0. Since -0.9 also becomes 0 (v44.00), round each component with `Floor` first when you turn negative positions into cells.
+
+`Equals[A, B]` tells you whether two cells are the same. The value can go into save data as it is.
 
 ## Declaration
 ```verse
@@ -10,31 +37,18 @@
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `X` `@editable` | `X<native><predicts><public>:int = external {}` |  |
-| `Y` `@editable` | `Y<native><predicts><public>:int = external {}` |  |
+| `X` | `int` | Horizontal value |
+| `Y` | `int` | Vertical value |
 
-## Specification
-| Item | Details | Basis |
-|---|---|---|
-| Specifier | `<concrete><computes><persistable>` | digest |
-| Operators | `-V`, `V + V`, `V - V`, `V * int`, `int * V` | digest |
-| Module functions | `DotProduct` (returns int)`Equals[]` (succeeds if all components are equal) / `ToString`-`ToVector2` (`<transacts>`) / `ToVector2i[]` | digest |
-- There are no extension functions (`Length` etc.). When you need the length, convert to float with `ToVector2`.
-### Packages and deprecation
-- v43.12: `/UnrealEngine.com/Temporary/SpatialMath`, no `@deprecated`.
-- As of v43.12, there is no type corresponding to `/Verse.org`.
+## Functions
+| Function | Description |
+| --- | --- |
+| [ToVector2](../UI/README.md) | Converts to a `vector2` |
+| [ToVector2i](../UI/README.md) | Makes one from a `vector2`. Can fail |
+| [Equals](../UI/README.md) | Succeeds when the two are equal |
+| [DotProduct](../UI/README.md) | Returns the dot product as an `int` |
 
-## Notes
-- Multiplication is int only. For division or float multiples, `ToVector2` first.
-- Related: [vector2](../vector2/README.md), [../SpatialMath/DotProduct.md](../SpatialMath/README.md), [../SpatialMath/Equals.md](../SpatialMath/README.md).
-
-## Example
-```verse
-using { /UnrealEngine.com/Temporary/SpatialMath }
-
-ExV2i(A:vector2i)<transacts>:vector2 =
-    B := A * 2 + (-A)
-    ToVector2(B)
-```
+## Related
+- [vector2](../vector2/README.md)

@@ -1,7 +1,12 @@
 # export_metadata
 
-> 要約: カテゴリ・キー・値を持つエクスポート用メタデータのアトリビュート。
+> 要約: digestの宣言に、エディタや公開の仕組みへ渡す情報を付けるための属性です。自分のコードには付けられません。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Diagnostics`
+
+## 使い方
+digestを読んでいて`@export_metadata {Category := …; Key := …; Value := …}`を見かけても、その型の使い方には関係ありません。読み飛ばして大丈夫です。
+
+使ってよいかどうかに関わる属性は、使えるようになった版を示す[@available](../../../verse-language/available.md)と、公開する島では使えないことを示す[@experimental](../../../verse-language/experimental.md)です。
 
 ## 宣言
 ```verse
@@ -19,11 +24,8 @@ export_metadata<epic_internal> := class<computes>(attribute):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Category` | `Category<public>:string` |  |
-| `Key` | `Key<public>:string` |  |
-| `Value` | `Value<public>:string` |  |
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+| `Category` | `string` | 情報の分類 |
+| `Key` | `string` | 項目の名前 |
+| `Value` | `string` | 値 |

@@ -1,7 +1,42 @@
 # timeline_element_point
-
-> 要約: 時間軸上の 1 点を表す要素（Time）。
+> 要約: [timeline](../timeline/README.md)の上の1点です。その時刻を通ったときに`Update`が1回呼ばれます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
+
+## 使いどころ
+音を鳴らす、敵を出す、セリフを出す、のように瞬間で終わる処理に使います。続いている間ずっと動かしたいものは[timeline_element_span](../timeline_element_span/README.md)です。
+
+## 使い方
+渡した[event](../event/README.md)に合図を送る点です。処理そのものを外に置けるので、同じクラスを何度も使えます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Timeline }
+
+signal_point := class(timeline_element_point):
+    Signal:event() = event(){}
+
+    Update<override>():?timeline_update_interrupt =
+        Signal.Signal()
+        false
+
+AddCue(Sequence:timeline, At:float, Cue:event())<transacts>:void =
+    NewPoint := signal_point:
+        Time := At
+        Signal := Cue
+        CanUpdateBackwards := false
+    if (Sequence.AddElement[NewPoint]) {}
+```
+
+`Time`にはデフォルト値が無く、作るときに省くと3600になります。
+
+## 動きと注意点
+`Update`は、続けてよければ`false`を返します。`option{timeline_update_interrupt{}}`を返すと、`timeline`の進行がそこで止まります。
+
+最初の状態では、逆再生でも呼ばれます。敵が2回出るなど、逆向きで動くと困るものは`CanUpdateBackwards`を`false`にします。
+
+`SetTime`は、無限大やNaNでもそのまま受け取ります。NaNにした点は一度も呼ばれないので、計算で時刻を決めるときは0で割っていないかを見てください（v44.10）。
+
+詳細パネルで編集できるように`<concrete>`を付けるなら、`var Time<override>:float = 0.0`とデフォルト値を足します。
 
 ## 宣言
 ```verse
@@ -34,30 +69,19 @@ timeline_element_point<native><public> := class<abstract>(timeline_element):
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CanUpdateForwards` `@editable` | `CanUpdateForwards<native><public>:logic = external {}` | timeline を順方向に更新しているときに、この point を更新するかどうかを示す。 |
-| `CanUpdateBackwards` `@editable` | `CanUpdateBackwards<native><public>:logic = external {}` | timeline を逆方向に更新しているときに、この point を更新するかどうかを示す。 |
-| `Time` `@editable` | `var<private> Time<native><public>:float` | この point の時刻。+/-Inf でもよい。NaN は更新もクエリもされない。 |
+| `Time` | `float` | この点の時刻（秒）。作るときに必ず渡す。 |
+| `CanUpdateForwards` | `logic` | 順方向に進むときに呼ぶか。 |
+| `CanUpdateBackwards` | `logic` | 逆方向に進むときに呼ぶか。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetTime](SetTime.md) | 点の時刻を設定する（Time を読むと変わっている）。 |
-| [Update](Update.md) | この point に重なる範囲で timeline が更新されたときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新ループを途中で打ち切る。 |
+| `SetTime` | 時刻を変える。 |
+| `Update` | この時刻を通ったときに呼ばれる。オーバーライドして使う。 |
 
-## 実機での挙動
-- v44.00: `fort_ability_damage_point{} に SetTime(0.75) して Time と Amount の既定値` → `damagePoint time=0.750000 amount=100.000000`
-
-## 仕様
-- UEFN 実機の記録: `SetTime(2.5)` → 2.5、`SetTime(-1.0)` → -1（負の値も入る）。
-- UEFN 実機の記録: ダメージ点（`fort_ability_damage_point`）に `SetTime(0.75)` すると `Time` = 0.75。`Amount` の既定値は 100。
-- UEFN 実機の記録: 初期化で `Time := -2`（別の派生で -4）、`SetTime` に -1 / -Inf / NaN を入れても、そのまま `Time` に入る。
-
-## 例
-```verse
-using { /Verse.org/Timeline }
-
-Peek(P:timeline_element_point):float =
-    P.Time
-```
+## 関連
+- [timeline](../timeline/README.md)
+- [timeline_element_span](../timeline_element_span/README.md)
+- [timeline_update_interrupt](../timeline_update_interrupt/README.md)

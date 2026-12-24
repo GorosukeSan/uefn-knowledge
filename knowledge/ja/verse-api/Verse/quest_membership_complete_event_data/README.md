@@ -1,7 +1,26 @@
 # quest_membership_complete_event_data
-
-> 要約: `quest_participant.CompleteEvent` が届けるデータ構造体。`Membership` と `Reason` を持つ。
+> 要約: [quest_participant](../quest_participant/README.md)の`CompleteEvent`で届く、終わったクエストへの参加の記録と理由の組です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+参加者1人につき1回届くので、その人の画面に結果を出す、その人の成績に数える、といった処理に向いています。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+# 参加者のクエストが 1 つ終わるまで待ち、報酬の対象かを知らせる
+WatchReward(Participant:quest_participant)<suspends>:void =
+    Data := Participant.CompleteEvent.Await()
+    if:
+        succeed_objective_reason[Data.Reason]
+        Data.Membership.Info.Receive?
+    then:
+        Print("Reward granted")
+```
+
+クエストは`Membership.Quest`、立場は`Membership.Info`で読めます。
 
 ## 宣言
 ```verse
@@ -15,13 +34,12 @@ quest_membership_complete_event_data<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Membership` | `Membership<native><public>:quest_membership` | 達成された quest における、この participant の membership。 |
-| `Reason` | `Reason<native><public>:complete_objective_reason` | quest が達成された理由。 |
+| `Membership` | `quest_membership` | 終わったクエストへの、この参加者の記録。 |
+| `Reason` | `complete_objective_reason` | 終わった理由。 |
 
-## 仕様（宣言）
-- digest: 完了した quest の中の、この参加者の membership が `Membership` に入る。参加者が複数いれば参加者ごとに 1 回ずつ届く（実機: `P.OnComplete` が 2 回）。
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [quest_participant](../quest_participant/README.md)
+- [quest_membership](../quest_membership/README.md)
+- [quest_complete_event_data](../quest_complete_event_data/README.md)

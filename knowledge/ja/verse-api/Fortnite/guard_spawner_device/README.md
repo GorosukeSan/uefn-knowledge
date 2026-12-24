@@ -1,7 +1,88 @@
 # guard_spawner_device
 
-> 要約: 見回りをして他の agent を襲うガードを出すデバイス。
+> 要約: 見回りをして、見つけた相手を襲うガードを出すデバイスです。体力や見える距離、雇えるかどうかもVerseから変えられます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+警備中の敵や、プレイヤーが雇って連れ歩く味方を、手早く用意したいときに使います。巡回、発見、射撃はガードが自分でするので、Verseに書くのは「いつ出すか」と「倒されたらどうするか」だけです。
+
+見た目や振る舞いを自分で作ったNPCを出すなら、[npc_spawner_device](../npc_spawner_device/README.md)を使います。イノシシやオオカミのような動物は[wildlife_spawner_device](../wildlife_spawner_device/README.md)です。
+
+## 使い方
+侵入者がトリガーを踏むと、持ち場にガードが1体出て、その人を追いかける例です。倒した人には報酬を渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+guard_alarm_device := class(creative_device):
+
+    @editable
+    AlarmTrigger:trigger_device = trigger_device{}
+
+    @editable
+    Spawner:guard_spawner_device = guard_spawner_device{}
+
+    # ガードを出す位置の目印
+    @editable
+    GuardPost:creative_prop = creative_prop{}
+
+    @editable
+    RewardGranter:item_granter_device = item_granter_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        set Subscriptions = array{Spawner.EliminatedEvent.Subscribe(OnGuardEliminated)}
+
+        # 設定は、これから出すガードにだけ効く
+        set Spawner.MaxHealth = 200.0
+        set Spawner.InitialHealth = 200.0
+
+        loop:
+            MaybeIntruder := AlarmTrigger.TriggeredEvent.Await()
+            if (Intruder := MaybeIntruder?, Spawner.GetAgents().Length = 0):
+                MaybeGuard := Spawner.SpawnAt(GuardPost.GetGlobalTransform().Translation)
+                if (MaybeGuard?):
+                    Spawner.ForceAttackTarget(Intruder, ?ForgetTime := 20.0)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnGuardEliminated(Result:device_ai_interaction_result):void =
+        # 人以外に倒されたときは Source が空
+        if (Player := Result.Source?):
+            RewardGranter.GrantItem(Player)
+```
+
+動かす前に、詳細パネルで2つの設定を変えます。「タイマーでスポーン」（*Spawn on Timer*）はオフにします。オンのままだと、トリガーを踏む前からガードが出て、例の条件に合わなくなります。倒されるたびに何度でも出したいので、「無限スポーンを許可」（*Allow Infinite Spawn*）はオンにします。
+
+`SpawnAt`は読み込みを待ってから、出したガードを`?agent`で返します。出した数がデバイスの上限に達しているときは`false`です。出たことを確かめてから`ForceAttackTarget`を呼ぶと、まだ気づいていない相手でも襲わせられます。`?ForgetTime`（0〜600秒）と`?ForgetDistance`（0〜100000cm）は、見失った相手をあきらめるまでの時間と距離です。どちらも省くと最大の値になるので、逃げ切れるゲームにしたいなら短くしておきます。
+
+体力などの設定は、次に出るガードから効きます。例のように、必ず出す前に書き換えてください。置いたままの値は、体力100、シールド0、`PatrolRange`が1000、`VisibilityRange`が4000でした（v44.00）。
+
+### 味方として雇わせる
+`SetGuardsHireable`で雇えるようにしてから、`Hire(Agent)`を呼びます。
+
+```verse
+# 出ているガードを、Agent のチームの味方にする
+Spawner.SetGuardsHireable()
+Spawner.Hire(Agent)
+```
+
+雇われたことは`HiredEvent`で分かります。`CanBeHired`は判定に使えません。v44.00では、`SetGuardsHireable`を呼んだ後も`false`のままなのに、`Hire`は成功しました。
+
+解雇するには、全員なら`DismissAllHiredGuards`、1人が雇った分だけなら`DismissAgentHiredGuards`を呼びます。解雇してもガードはその場に残り、`GetAgents`の数も減りませんでした（v44.00）。解雇と同時に消したいなら、ガードを出す前に`DespawnOnDismissal`を`true`にしておきます。
+
+## 動きと注意点
+- **引数なしの`Spawn`は、上限で止まりません。** `GetSpawnLimit`が1のデバイスで3回呼ぶと、ガードは3体になりました（v44.00）。数を守りたいときは、`GetAgents().Length`を見てから呼びます。
+- 無効の間に`Spawn`を呼んでも、ガードは出ません。`Enable`するとガードが出始めるので、続けて`Spawn`を呼ぶと2体になりました（v44.00）。1体だけ欲しい所で、両方を呼ばないようにします。
+- `Reset`が戻すのは出した数の数えだけで、今いるガードは残ります。片付けるのは`Despawn`です。`Despawn(Agent)`は、渡した人が倒したことになります。
+- `EliminatedEvent`と`DamagedEvent`の`Source`は攻撃した側、`Target`はガードです。落下などで倒れたときは`Source`が空なので、`?`で取り出してから使います。`AlertedEvent`は逆に、`Source`が気づいたガードです。
+- 距離の単位はcmです。巡回の範囲`PatrolRange`は200〜25000、気づく距離`VisibilityRange`は0〜25000の範囲に収められます。
 
 ## 宣言
 ```verse
@@ -166,54 +247,54 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Invincible` | `var Invincible<public>:logic = external {}` | ガードがダメージを受けられるかどうか。 |
-| `InitialHealth` | `var InitialHealth<public>:float = external {}` | ガードの開始時の体力を決める。値は1〜10000の範囲に制限される。 |
-| `MaxHealth` | `var MaxHealth<public>:float = external {}` | ガードの体力の値。値は1〜10000の範囲に制限される。 |
-| `InitialShield` | `var InitialShield<public>:float = external {}` | ガードの開始時のシールドを決める。値は1〜10000の範囲に制限される。 |
-| `MaxShield` | `var MaxShield<public>:float = external {}` | ガードのシールドの最大値を決める。値は1〜10000の範囲に制限される。 |
-| `PatrolRange` | `var PatrolRange<public>:float = external {}` | 出現位置からの距離（センチメートル）。ガードはこの範囲で、戦闘していないときに歩き回る。値は200.0〜25000.0の範囲に制限される。 |
-| `VisibilityRange` | `var VisibilityRange<public>:float = external {}` | ガードが反応する距離（センチメートル）を決める。値は0.0〜25000.0の範囲に制限される。 |
-| `Accuracy` | `var Accuracy<public>:guard_spawner_accuracy = external {}` | `guard_spawner_visibility_range_restriction`で定義される`VisibilityRange`を、ガードがどう使うかを決める。 |
-| `ShowHealthBar` | `var ShowHealthBar<public>:logic = external {}` | trueの場合、ガードの体力をプレイヤーに表示する。 |
-| `DisplayAlertness` | `var DisplayAlertness<public>:logic = external {}` | ガードが頭上に警戒レベルを表示するかどうかを決める。 |
-| `VisibilityRangeRestriction` | `var VisibilityRangeRestriction<public>:guard_spawner_visibility_range_restriction = external {}` | `guard_spawner_visibility_range_restriction`で定義される`VisibilityRange`を、ガードがどう使うかを決める。 |
-| `CanBeHired` | `var CanBeHired<public>:logic = external {}` | trueの場合、agentはガードを雇える。 |
-| `RestoreHealthAndShieldOnHire` | `var RestoreHealthAndShieldOnHire<public>:logic = external {}` | 雇われたときにガードを回復するかどうかを決める。 |
-| `DespawnOnDismissal` | `var DespawnOnDismissal<public>:logic = external {}` | 解雇されたときにガードが消える（despawnする）かどうかを決める。 |
-| `ObeyCommands` | `var ObeyCommands<public>:logic = external {}` | 雇ったプレイヤーのピンによる指示にガードが従うかどうかを決める。 |
-| `SpawnedEvent` | `SpawnedEvent<public>:listenable(agent) = external {}` | ガードが出現したときに通知する。出現した`agent`であるガードを送る。 |
-| `AlertedEvent` | `AlertedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが敵を認識したときに通知する。`Source`は気づいたガード。`Target`はガードを警戒させたagent。 |
-| `TargetLostEvent` | `TargetLostEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが対象を見失ったときに通知する。`Source`は対象を見失ったガード。`Target`はガードが狙わなくなった`agent`。 |
-| `SuspiciousEvent` | `SuspiciousEvent<public>:listenable(agent) = external {}` | ガードが不審に思い始めたときに通知する。不審に思っている`agent`であるガードを送る。 |
-| `UnawareEvent` | `UnawareEvent<public>:listenable(agent) = external {}` | ガードが気づいていない状態になったときに通知する。気づいていない`agent`であるガードを送る。 |
-| `DamagedEvent` | `DamagedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがダメージを受けたときに通知する。`Source`はガードにダメージを与えた`agent`。agent以外によるダメージの場合は`false`が返る。`Target`はダメージを受けたガード。 |
-| `EliminatedEvent` | `EliminatedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードが撃破されたときに通知する。`Source`はガードを撃破した`agent`。agent以外に撃破された場合、`Source`は'false'になる。`Target`は撃破されたガード。 |
-| `EliminatingEvent` | `EliminatingEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがagentを撃破したときに通知する。`Source`はagentを撃破したガード。`Target`は撃破されたagent。 |
-| `HiredEvent` | `HiredEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがプレイヤーに雇われたときに通知する。`Source`はガードを雇った`agent`。`Target`は雇われたガード。 |
-| `DismissedEvent` | `DismissedEvent<public>:listenable(device_ai_interaction_result) = external {}` | ガードがプレイヤーに解雇されたときに通知する。`Source`はガードを解雇した`agent`。`Target`は解雇されたガード。 |
+| `Invincible` | `var logic` | 無敵にするかどうか。`true`なら、ダメージを受けない。 |
+| `InitialHealth` | `var float` | 出たときの体力（1〜10000）。 |
+| `MaxHealth` | `var float` | 体力の最大値（1〜10000）。 |
+| `InitialShield` | `var float` | 出たときのシールド（1〜10000）。 |
+| `MaxShield` | `var float` | シールドの最大値（1〜10000）。 |
+| `PatrolRange` | `var float` | 戦っていないときに、出た位置から歩き回る距離（cm、200.0〜25000.0）。 |
+| `VisibilityRange` | `var float` | 相手に気づく距離（cm、0.0〜25000.0）。 |
+| `Accuracy` | `var guard_spawner_accuracy` | ガードの射撃の正確さ。`Low`・`Moderate`・`High`・`VeryHigh`から選ぶ（[guard_spawner_accuracy](../guard_spawner_accuracy/README.md)）。 |
+| `ShowHealthBar` | `var logic` | `true`なら、ガードの体力をプレイヤーに表示する。 |
+| `DisplayAlertness` | `var logic` | 頭の上に警戒の度合いを表示するかどうか。 |
+| `VisibilityRangeRestriction` | `var guard_spawner_visibility_range_restriction` | `VisibilityRange`を、標的がいない間だけ使うか、常に使うか（[guard_spawner_visibility_range_restriction](../guard_spawner_visibility_range_restriction/README.md)）。 |
+| `CanBeHired` | `var logic` | `true`なら雇える。`SetGuardsHireable`を呼んでも、この値は変わらなかった（v44.00）。 |
+| `RestoreHealthAndShieldOnHire` | `var logic` | 雇われたときに、体力とシールドを回復するかどうか。 |
+| `DespawnOnDismissal` | `var logic` | 解雇されたときに、ガードを消すかどうか。 |
+| `ObeyCommands` | `var logic` | 雇った人がピンで出した指示に従うかどうか。 |
+| `SpawnedEvent` | `listenable(agent)` | ガードが出たときに届く。出たガードを渡す。 |
+| `AlertedEvent` | `listenable(device_ai_interaction_result)` | ガードが敵に気づいたときに届く。`Source`は気づいたガード、`Target`は見つかった相手。 |
+| `TargetLostEvent` | `listenable(device_ai_interaction_result)` | ガードが相手を見失ったときに届く。`Source`は見失ったガード、`Target`は狙われていた相手。 |
+| `SuspiciousEvent` | `listenable(agent)` | ガードが怪しみ始めたときに届く。怪しんでいるガードを渡す。 |
+| `UnawareEvent` | `listenable(agent)` | ガードが何にも気づいていない状態になったときに届く。そのガードを渡す。 |
+| `DamagedEvent` | `listenable(device_ai_interaction_result)` | ガードがダメージを受けたときに届く。`Source`は与えた人（人でなければ`false`）、`Target`は受けたガード。 |
+| `EliminatedEvent` | `listenable(device_ai_interaction_result)` | ガードが倒されたときに届く。`Source`は倒した人（人でなければ`false`）、`Target`は倒されたガード。 |
+| `EliminatingEvent` | `listenable(device_ai_interaction_result)` | ガードが誰かを倒したときに届く。`Source`は倒したガード、`Target`は倒された相手。 |
+| `HiredEvent` | `listenable(device_ai_interaction_result)` | ガードが雇われたときに届く。`Source`は雇った人、`Target`は雇われたガード。 |
+| `DismissedEvent` | `listenable(device_ai_interaction_result)` | ガードが解雇されたときに届く。`Source`は解雇した人、`Target`は解雇されたガード。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | デバイスを有効にする。 |
-| [Disable](Disable.md) | デバイスを無効にする。 |
-| [Reset](Reset.md) | デバイスを初期状態に戻す（出した数の数えなど）。 |
-| [Spawn](Spawn.md) | ガードを出す（agent を渡すとその agent が出したことになる）。 |
-| [Despawn](Despawn.md) | 出ているガードを消す（agent を渡すとその agent が消したことになる）。 |
-| [Hire](Hire.md) | 出ているガードを agent に雇わせる（HiredEvent）。 |
-| [DismissAllHiredGuards](DismissAllHiredGuards.md) | 雇われているガードをすべて解雇する。 |
-| [DismissAgentHiredGuards](DismissAgentHiredGuards.md) | agent が雇ったガードを解雇する（DismissedEvent）。 |
-| [ForceAttackTarget](ForceAttackTarget.md) | 気づいたかどうかに関係なく、ガードに標的を襲わせる。 |
-| [SetGuardsHireable](SetGuardsHireable.md) | ガードを雇えるようにする。 |
-| [SetGuardsNotHireable](SetGuardsNotHireable.md) | ガードを雇えないようにする。 |
-| [GetSpawnLimit](GetSpawnLimit.md) | デバイスの設定にある出現数の上限値を返す。Spawn を重ねてもこの値で止まらない。 |
-| [GetAgents](GetAgents.md) | このデバイスが出したガードの一覧を返す。 |
-| [SetName](SetName.md) | ガードの名前を設定する。 |
-| [GetName](GetName.md) | ガードの名前を返す。 |
-| [SpawnAt](SpawnAt.md) | 位置（と向き）を指定してガードを出し、その agent を返す。 |
+| `Enable` | 有効にする。ガードが出始める。 |
+| `Disable` | 無効にする。*Despawn Guards When Disabled*がオンなら、出ているガードも消える。 |
+| `Reset` | 出した数の数えを戻し、また出せるようにする。 |
+| `Spawn` | デバイスの場所にガードを出す。`Instigator`を渡すと、*Auto Hire When Spawned*が*Triggering Player*のとき、その人に雇われた状態で出る。 |
+| `Despawn` | 出ているガードを消す。`Instigator`を渡すと、その人が倒したことになる。 |
+| `Hire` | 出ているガードを、渡した人のチームに雇わせる。 |
+| `DismissAllHiredGuards` | 雇われているガードをすべて解雇する。 |
+| `DismissAgentHiredGuards` | 渡した人が雇ったガードを、すべて解雇する。 |
+| `ForceAttackTarget` | 気づいているかに関係なく、`Target`を襲わせる。`?ForgetTime`は秒、`?ForgetDistance`はcm。 |
+| `SetGuardsHireable` | ガードを雇えるようにする。 |
+| `SetGuardsNotHireable` | ガードを雇えないようにする。 |
+| `GetSpawnLimit` | デバイスに設定した出現数の上限を返す。 |
+| `GetAgents` | このデバイスが出したガードのうち、今いるものを返す。 |
+| `SetName` | 雇うときの会話と、撃破の通知に出る名前を設定する。 |
+| `GetName` | 設定した名前を`string`で返す。 |
+| `SpawnAt` | 位置と向きを決めてガードを出し、読み込みを待って返す。出せなければ`false`。`?Rotation`を省くとデバイスの向きになる。 |
 
-## 実機での挙動
-- v44.00: `置いたままの数・上限・名前・設定値` → `agents=0 limit=1 name= hireable=false health=100.000000/100.000000 shield=0.000000/0.000000 patrol=1000.000000 visibility=4000.000000`
-<!-- CHK:BEGIN -->
+## 関連
+- [NPCスポナーとNPCの制御](../../../uefn/04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [ウェーブで敵を出す](../../../uefn/06_Samples/WaveSpawner.md)

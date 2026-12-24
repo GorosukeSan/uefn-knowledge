@@ -1,7 +1,38 @@
 # quest_participant
-
-> Summary: An identity that joins quests and holds memberships. `agent_quest_participant` is a single agent; subclass `quest_participant` for any other identity, such as a team, and enroll its agents from `OnJoin` and `OnAbandon`. * A player: one participant per player, each owning its own quests. * A team: one participant for the team, so its members share a single membership. * The match: one participant every player in the game contributes to.
+> Summary: A participant that joins quests. It can be one player, or a whole team treated as one.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
+
+## When to use it
+To enroll a player you need no subclass. Use `agent_quest_participant{Agent := Player}` as is.
+
+Inherit from this class when a team should share one membership, or when you want to group the code that runs on joining.
+
+## How to use it
+A holder that creates one participant per player and reuses it.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+participant_book := class:
+    var Participants:[agent]quest_participant = map{}
+
+    GetParticipant(Player:agent)<transacts>:quest_participant =
+        if (Existing := Participants[Player]):
+            Existing
+        else:
+            NewParticipant := agent_quest_participant{Agent := Player}
+            if (set Participants[Player] = NewParticipant) {}
+            NewParticipant
+```
+
+The class is `<unique>`, so creating it again for the same person gives a different participant. A quest refuses a second participant for the same agent, and leaving needs the original one. Create one per person and always pass the same one.
+
+## Behavior and notes
+On joining, `OnJoin` is called after the quest's own. `OnAbandon` is called before the membership is removed, so the membership can still be read inside it.
+
+`CompleteEvent` arrives once for each joined quest that completes. It carries a [quest_membership_complete_event_data](../quest_membership_complete_event_data/README.md), and `Membership.Quest` tells you which quest.
 
 ## Declaration
 ```verse
@@ -30,20 +61,18 @@ quest_participant<native><public> := class<abstract><unique><castable>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when this participant joins a quest; sends the new `quest_membership`. |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | Signaled when this participant abandons a quest; sends the removed `quest_membership`. |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_membership_complete_event_data) = external {}` | Signaled when a quest this participant is in completes. |
+| `JoinEvent` | `listenable(quest_membership)` | Sent when this participant joins a quest. |
+| `AbandonEvent` | `listenable(quest_membership)` | Sent when this participant leaves a quest. |
+| `CompleteEvent` | `listenable(quest_membership_complete_event_data)` | Sent when a joined quest completes. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [OnJoin](OnJoin.md) | Called after this participant has joined `Quest`. |
-| [OnAbandon](OnAbandon.md) | Called as this participant abandons `Quest`, before the membership is removed; `Info` is the participation the dropped m |
-| [OnComplete](OnComplete.md) | Called after a quest this participant is in has completed. |
+| `OnJoin`, `OnAbandon`, `OnComplete` | Called on joining, leaving and completion. Meant to be overridden. |
 
-## Specification (declarations)
-- Editor record: the participant's `OnJoin` is called after the quest's `OnJoin` and before the collection's `OnJoin`. On completion the order is quest → participant → collection.
-- Editor record: when the same participant joins 2 quests, their own array in `Participants` holds 2 items (`coll.participants=1(this=2)`).
-- Editor record: on Abandon, that participant's key disappears from `Participants` (`coll.participants=0(this=-1)`).
+## Related
+- [quest](../quest/README.md)
+- [quest_participant_info](../quest_participant_info/README.md)
+- [quest_membership](../quest_membership/README.md)

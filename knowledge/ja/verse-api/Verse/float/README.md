@@ -1,48 +1,58 @@
 # float
 
-> 要約: 64 ビットの浮動小数点数。0 での割り算や Inf・NaN の扱い。
+> 要約: 小数を表す組み込みの型です。0で割ってもエラーにならず、`Inf`や`NaN`になって計算が続きます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
-## 宣言
+## 使いどころ
+時間、距離、割合に使います。個数やスコアのように数える物は、誤差の出ない[int](../../../verse-language/int.md)にします。書き方の基本は[float（言語）](../../../verse-language/float.md)にあり、このページでは、値がおかしくなる所と、その止め方をまとめます。
+
+## 使い方
+割り算の結果を画面に出したり、`int`にしたりする前に、有限の値かどうかを`IsFinite[]`で確かめます。
+
+（型チェック済み・v44.10）
 ```verse
-# 組み込み型 float
+using { /Verse.org/Simulation }
+
+accuracy_counter := class:
+    var Shots:int = 0
+    var Hits:int = 0
+
+    # 命中率。1 発も撃っていなければ 0
+    GetRate()<transacts>:float =
+        Rate := (Hits * 1.0) / (Shots * 1.0)
+        if (Value := Rate.IsFinite[]):
+            Value
+        else:
+            0.0
 ```
 
+まだ1発も撃っていないと、`0.0 / 0.0`で`NaN`になります。`IsFinite[]`は、有限なら値をそのまま返し、`NaN`や`Inf`なら失敗するので、ここで0に置き換えられます。0で割ったときに失敗するのは、`int`どうしの割り算だけです。`float`の割り算は、何も知らせずに先へ進みます。
+
+## 数値の変換
+`int`から`float`へは、`I * 1.0`と掛けます。`I + 0.0`は型が合わず、コンパイルできません。
+
+`float`から`int`へは4つの関数があり、`.5`と負の数で答えが変わります。どれも`NaN`と`Inf`では失敗します。
+
+| 関数 | 向き | 1.7 | -1.7 | 2.5 |
+| --- | --- | --- | --- | --- |
+| [Round](../Verse/Round.md) | 近い方。ちょうど半分なら偶数 | 2 | -2 | 2 |
+| [Floor](../Verse/Floor.md) | 小さい方 | 1 | -2 | 2 |
+| `Ceil` | 大きい方 | 2 | -1 | 3 |
+| [Int](../Verse/Int.md) | 0に近い方 | 1 | -1 | 2 |
+
+## 動きと注意点
+- `1.0 / 0.0`は`Inf`、`0.0 / 0.0`は`NaN`です。大きすぎる計算も`Inf`になります（v44.00）。
+- `NaN`かどうかは`X = NaN`で確かめられます。Verseでは`NaN = NaN`が成り立つので、ほかの言語で使う`X <> X`では見つかりません。`NaN`と`<`や`>`で比べると、どちらも失敗します。
+- 計算した値を`=`で比べると、誤差で外れます。0に近いかは`X.IsAlmostZero[0.001]`、2つが近いかは[IsAlmostEqual](../Verse/IsAlmostEqual.md)で見ます。最後の引数は許容する誤差で、ちょうどその値までが成功です。
+- `Sqrt(-1.0)`や`Ln(0.0)`のように計算できない入力でも、多くの関数は失敗せずに`NaN`や`Inf`を返します。使う関数の一覧は[Verseモジュール](../Verse/README.md)にあります。
+- `-0.0`と`0.0`は等しく、表示も同じです。
+
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [IsFinite](IsFinite.md)（拡張） | 有限の値ならその値を返して成功、NaN・無限大なら失敗。 |
-| [IsAlmostZero](IsAlmostZero.md)（拡張） | `Abs(Val) <= AbsoluteTolerance` なら成功（許容差は絶対値、境界ちょうどは成功）。NaN は失敗。拡張関数なので `X.IsAlmostZero[Tol]` と呼ぶ。 |
+| `IsFinite`（拡張） | 有限ならその値を返す。`NaN`と`Inf`では失敗する |
+| `IsAlmostZero`（拡張） | 0との差が、渡した値以下なら成功する。`NaN`では失敗する |
 
-## 実機での挙動
-- v44.00: `Floor(-1.5)・Round(±2.5)・Int(-1.7)・Floor(Inf)・Floor(7/-3)` → `floor(-1.5)=-2 round(2.5)=2 round(-2.5)=-2 int(-1.7)=-1 floorInf=fail floor(7/-3)=-3`
-- v44.00: `1/0・-1/0・0/0・Inf・NaN = NaN・オーバーフロー・1/3 の表示` → `1/0=Inf -1/0=-Inf 0/0=NaN infLit=Inf nanEq=true big=Inf tiny=0.333333`
-- v44.00: `境界の入力: 0.5 刻みの値（0.5〜4.5、負の値）、2.5 の前後、計算で作った 5/2 と -7/2 を Round` → `round: 0.5=0 1.5=2 2.5=2 3.5=4 4.5=4 -0.5=0 -1.5=-2 -3.5=-4 2.4999999=2 2.5000001=3 computed(5/2)=2 computed(-7/2)=-4`
-- v44.00: `別の関数と比べる: Int を正負の値で、Floor / Ceil と並べる（0 向きの切り捨てなら負の値で Ceil と同じ）` → `int: 1.7=1 -0.2=0 -1.7=-1 0.9999999=0 -0.9999999=0 2.0=2 -2.0=-2 | compare -1.7: floor=-2 ceil=-1 int=-1 | compare 1.7: floor=1 ceil=2 int=1`
-
-## 仕様
-### 値の範囲と特別な値
-- 64 ビットの IEEE-754 倍精度。最大値 `1.7976931348623157e308`。`Inf`・`NaN` は `/Verse.org/Verse` の定数として書ける。`PiFloat` も定数。
-- 0 で割ってもエラーにも失敗にもならない（`1.0/0.0 = Inf`、`0.0/0.0 = NaN`）。あふれても Inf になるだけ。
-- **`NaN = NaN` が成り立つ**（IEEE-754 と逆）。`NaN <> NaN` は偽。`NaN < 1.0`・`NaN > 1.0`・`NaN > Inf` はどれも偽。
-- -0.0 と 0.0 は区別されない（`-0.0 = 0.0` が成り立ち、表示も `0.000000`）。ネイティブ関数の多くは引数を `Extensionalize`（`X + 0.0`）して -0.0 を +0.0 にしてから計算する（Sqrt・Tan・ArcTan(Y, X)・Ln・Pow の底）。
-### 関係する関数（/Verse.org/Verse）
-| 種類 | 関数 |
-|---|---|
-| int にする（失敗あり） | [Round](../Verse/Round.md)（偶数丸め）・[Floor](../Verse/Floor.md)・[Ceil](../Verse/Ceil.md)・[Int](../Verse/Int.md)（0 向き） |
-| 判定 | [IsFinite](IsFinite.md)・[IsAlmostZero](IsAlmostZero.md)・[IsAlmostEqual](../Verse/IsAlmostEqual.md) |
-| 比べる・収める | [Min](../Verse/Min.md)・[Max](../Verse/Max.md)・[Clamp](../Verse/Clamp.md)・[Sgn](../Verse/Sgn.md)・`Abs` |
-| 三角関数（ラジアン） | [Sin](../Verse/Sin.md)・[Cos](../Verse/Cos.md)・[Tan](../Verse/Tan.md)・[ArcSin](../Verse/ArcSin.md)・[ArcCos](../Verse/ArcCos.md)・[ArcTan](../Verse/ArcTan.md) |
-| 双曲線関数 | [Sinh](../Verse/Sinh.md)・[Cosh](../Verse/Cosh.md)・[Tanh](../Verse/Tanh.md)・[ArSinh](../Verse/ArSinh.md)・[ArCosh](../Verse/ArCosh.md)・[ArTanh](../Verse/ArTanh.md) |
-| 指数・対数 | [Exp](../Verse/Exp.md)・[Ln](../Verse/Ln.md)・[Log](../Verse/Log.md)・[Pow](../Verse/Pow.md)・[Sqrt](../Verse/Sqrt.md) |
-| 補間 | [Lerp](../Verse/Lerp.md) |
-| 文字列 | [ToString](../Verse/ToString.md)（`%f` 形式・6 桁） |
-### int との行き来
-- int → float: `I * 1.0`（int × float の `*` がある）。`I + 0.0` は型エラー（→ [operator_add](../Verse/operator_add.md)）。
-- float → int: Round / Floor / Ceil / Int（すべて `<decides>`、NaN・Inf で失敗、±2^63 を超えると実行時エラー）。
-- 定義域の外の入力は、ほとんどの関数で失敗ではなく NaN・Inf を返す（Sqrt(-1)・Ln(0)・ArCosh(0.5) など）。例外は ArcSin・ArcCos で、入力を [-1, 1] に切り詰める。
-
-## 注意点
-- Round は偶数丸め（2.5 → 2、-2.5 → -2）で、Int は 0 に向かって切り捨てる（-1.7 → -1）。
-- NaN かどうかは `X = NaN` で確かめられる（他の言語の `X != X` は使えない）。有限かどうかは `X.IsFinite[]`。
-- 0 で割ってもエラーにならないので、NaN・Inf が気づかないうちに広がる。int にする前（Round など）に失敗で止まる。
+## 関連
+- [float](../../../verse-language/float.md)
+- [比較・数値・文字列の落とし穴](../../../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

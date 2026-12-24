@@ -1,7 +1,36 @@
 # Verse.Lerp
 
-> 要約: From から To へ Parameter で線形補間する。Parameter が 0〜1 の外でも外挿する（`Lerp(0, 10, 2) = 20`、`Lerp(0, 10, -0.5) = -5`）。式は `From*(1 - Parameter) + To*Parameter` で、Parameter が 0 / 1 のとき From / To がちょうど返る。
+> 要約: 2つの値の間を、割合で取り出します。`0.0`なら始まり、`1.0`なら終わり、`0.5`なら真ん中です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+音量や大きさを、時間をかけて変えるときの基本の形です。経過時間から割合を出し、`Lerp`に渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+# Seconds 秒かけて From から To へ変え、途中の値を毎フレーム Apply に渡す
+Animate(From:float, To:float, Seconds:float, Apply:type {_(:float):void})<suspends>:void =
+    StartSeconds := GetSimulationElapsedTime()
+    loop:
+        Elapsed := GetSimulationElapsedTime() - StartSeconds
+        if (Elapsed >= Seconds):
+            break
+        Apply(Lerp(From, To, Elapsed / Seconds))
+        Sleep(0.0)
+    # 最後は、ちょうど To で終わらせる
+    Apply(To)
+```
+
+割り算の前に終わりかどうかを見ているので、`Seconds`に`0.0`を渡しても`NaN`にはならず、すぐに`To`になります。
+
+割合を[Easing](../Easing/README.md)の関数に通してから渡すと、始めと終わりがなめらかになります。
+
+## 動きと注意点
+- 割合が0〜1の外でも止まらず、その先まで伸ばした値になります。`Lerp(0.0, 10.0, 1.5)`は`15.0`です。収めたいときは割合を`Clamp`します。
+- 引数はどれも有限の値にします。
+- 反対に、値から割合を求めるには`(Value - From) / (To - From)`と書きます。専用の関数はありません（v44.10）。
 
 ## 宣言
 ```verse
@@ -12,21 +41,5 @@
 Lerp<native><public>(From:float, To:float, Parameter:float)<reads><predicts>:float
 ```
 
-## 性質（宣言から）
-- `<reads>`: 状態を読む（`<computes>` の関数からは呼べない）
-
-## 実機での挙動
-- v44.00: `Lerp(0,10,0.25), Lerp(0,10,1.5)` → `2.500000 out=15.000000`
-
-## 仕様
-- `From + (To - From) * Parameter` の形と違い、`To - From` を作らないので、`Lerp(1.0e308, -1.0e308, 0.5)` でもあふれずに 0 になる。
-- 宣言のコメント「すべての引数が有限であることを期待している」。Inf を入れると `Inf * 0` で NaN になる（`Lerp(0.0, Inf, 0.0) = NaN`）。
-
-## 注意点
-- 範囲の中に収めたいときは `Lerp(A, B, Clamp(T, 0.0, 1.0))`。
-- 逆の計算（値から Parameter を求める InverseLerp）は `/Verse.org/Verse` には v43.12 時点では無い。`(V - A) / (B - A)` を自分で書く。
-
-## 例
-```verse
-Smooth(From:float, To:float, T:float)<reads>:float = Lerp(From, To, Clamp(T, 0.0, 1.0))
-```
+## 関連
+- [Clamp](Clamp.md)

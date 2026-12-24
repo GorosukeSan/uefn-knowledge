@@ -1,7 +1,20 @@
 # vehicle_spawner_rocketracing_device
 
-> 要約: `vehicle_spawner_device` を継承し、ロケットレーシング用車両を設定してスポーンさせるデバイス。車両から降りる入力を許可するかを決める `AllowVehicleExitInput` を持つ。
+> 要約: Rocket Racingの車を出すデバイスです。出し直しや乗り降りのイベントは[vehicle_spawner_device](../vehicle_spawner_device/README.md)と同じです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使い方
+この型だけの設定が`AllowVehicleExitInput`です。`false`にすると、降りるボタンを押しても車から降りられません。レースの途中で車を捨てて走られると困るときに使います。
+
+```verse
+# スタートのとき
+set RaceCar.AllowVehicleExitInput = false
+
+# ゴールしたとき
+set RaceCar.AllowVehicleExitInput = true
+```
+
+止められるのは、プレイヤーが自分で降りる操作だけです。元の値は`true`です。
 
 ## 宣言
 ```verse
@@ -12,6 +25,6 @@ vehicle_spawner_rocketracing_device<public> := class<concrete><final>(vehicle_sp
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `AllowVehicleExitInput` | `var AllowVehicleExitInput<public>:logic = external {}` | プレイヤーが手動で乗り物から降りられるかどうか。`false` の場合、通常の降車入力ではプレイヤーは乗り物から降りない。既定は `true`。 |
+| `AllowVehicleExitInput` | `var logic` | プレイヤーが自分の操作で降りられるかどうか。デフォルトは`true`。 |

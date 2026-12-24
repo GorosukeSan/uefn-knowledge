@@ -1,7 +1,27 @@
 # collision_interaction
 
-> 要約: 2 つの体積の反応（Ignore・Overlap・Block）。
+> 要約: 2つの物が出会ったときの当たり方です。無視する、重なりだけ検出する、ぶつかって止まる、の3つがあります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+[collision_profile](../collision_profile/README.md)の`GetChannelInteraction`が、相手のチャンネルごとにこの値を返します。
+
+2つの物で設定が違うときは、弱い方に決まります。`Ignore`、`Overlap`、`Block`の順に強くなるので、片方が`Block`でも、もう片方が`Ignore`なら無視です。止めたいのに止まらないときは、両方の設定を見てください。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+
+# 動かない物では止まり、動く物とは重なる
+GhostReaction(Channel:collision_channel)<computes>:collision_interaction =
+    if (CollisionChannels.stationary[Channel]):
+        collision_interaction.Block
+    else:
+        collision_interaction.Overlap
+```
+
+## 動きと注意点
+v44.00では、`Ignore`だけを返す設定の形を渡しても、`FindOverlapHits`と`FindSweepHits`は相手を1件返しました。検索の結果から特定の相手を外したいときは、受け取ったあとに条件で絞ります。
 
 ## 宣言
 ```verse
@@ -15,20 +35,9 @@ collision_interaction<native><public> := enum:
     Block
 ```
 
-## 実機での挙動
-- v44.00: `StationaryBlockAll と DynamicIgnoreAll の反応を両方向から` → `stationaryBlockAll vs dynamic=B dynamicIgnoreAll vs stationary=I`
-
-## 仕様
-- クエリでの使われ方（digest の `FindSweepHits` の説明）: 最初の `Block` までのすべての `Overlap` が返り、距離順で、`Block` が最後。UEFN 実機の記録では `Ignore` のプロファイルでも `FindOverlapHits` / `FindSweepHits` が 1 件返っていて、`Ignore` で検出されない、という説明どおりにはなっていない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-Describe(I:collision_interaction):string =
-    case (I):
-        collision_interaction.Ignore => "ignore"
-        collision_interaction.Overlap => "overlap"
-        collision_interaction.Block => "block"
-```
+## 値
+| 値 | 意味 |
+| --- | --- |
+| `Ignore` | 互いに無視する |
+| `Overlap` | 重なりは検出できるが、物理ではぶつからない |
+| `Block` | 検出でき、物理でもぶつかる |

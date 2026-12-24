@@ -1,7 +1,38 @@
 # execution_listenable
 
-> 要約: 物理フェーズなどからの DeltaTime ベースのコールバックを購読・待機できる `listenable(float)`。
+> 要約: 毎フレーム、物理の前か後に届くイベントの型です。`component`の`TickEvents.PrePhysics`と`TickEvents.PostPhysics`がこれです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+`listenable(float)`なので、`Subscribe`と`Await`の両方が使えます。届く値は、前のフレームからの経過秒です。
+
+- `Subscribe`: 動いている間、ずっと毎フレーム処理する。返る`cancelable`を`OnEndSimulation`で外す
+- `Await`: `OnSimulate`の中で、次のフレームまで1回だけ待つ
+
+`Subscribe`のサンプルと、前と後の選び方は[tick_events](../tick_events/README.md)にあります。`Await`は次のように使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 動き始めてから、2 秒かけて 0 から 1 へ進む
+fade_component<public> := class<final_super>(component):
+    OnSimulate<override>()<suspends>:void =
+        var Elapsed:float = 0.0
+        loop:
+            if (Elapsed >= 2.0):
+                break
+            # 待つのと同時に、進んだ秒数を受け取る
+            set Elapsed += TickEvents.PostPhysics.Await()
+            Apply(Clamp(Elapsed / 2.0, 0.0, 1.0))
+
+    Apply(Progress:float):void =
+        Print("progress {Progress}")
+```
+
+## 動きと注意点
+30fpsほどで動いていたセッションでは、1秒間に`PrePhysics`と`PostPhysics`がそれぞれ30回届き、値は約0.033でした。`Cancel()`すると、そこで止まります（v44.00）。回数はフレームレートで変わるので、動く量は必ず届いた秒数を掛けて計算します。
 
 ## 宣言
 ```verse
@@ -16,13 +47,7 @@ execution_listenable<native><public> := class<epic_internal>(listenable(float)):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Await](Await.md) | 次の TickEvents の段階まで待ち、DeltaTime を返す。 |
-| [Subscribe](Subscribe.md) | TickEvents の PrePhysics / PostPhysics に毎フレーム呼ばれる関数を登録する。引数は前フレームからの経過秒。 |
-
-## 仕様
-- UEFN 実機: `TickEvents.PrePhysics`・`PostPhysics` を 1 秒購読して各 30 回、最後の DeltaTime 0.033394。
-
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+| `Await` | 次に届くまで待ち、前のフレームからの経過秒を返す |
+| `Subscribe` | 毎フレーム呼ぶ関数を登録する。引数は前のフレームからの経過秒 |

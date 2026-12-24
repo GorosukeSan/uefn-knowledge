@@ -1,7 +1,40 @@
 # has_quest_presentation
 
-> 要約: クエストの表示設定を制御するためにクエストに実装するインターフェース。通知表示、お気に入りの可否、カテゴリを持つ。
+> 要約: クエストを、Fortniteのクエスト画面でどう見せるかを決めるインターフェースです。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
+
+## 使い方
+[basic_quest](../basic_quest/README.md)と一緒に継承します。次の例は、達成の通知を出し、お気に入りには入れられないクエストを作ります。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Assets }
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+island_quest := class(basic_quest, has_quest_presentation){}
+
+AppleName<localizes>:message = "りんご集め"
+AppleDescription<localizes>:message = "りんごを5個集める"
+
+MakeAppleQuest(Goal:progress_objective, Home:quest_collection, AppleIcon:texture, Categories:[]quest_category):island_quest =
+    island_quest:
+        Objective := Goal
+        Collection := Home
+        Name := AppleName
+        Description := AppleDescription
+        ShortDescription := AppleDescription
+        Icon := AppleIcon
+        ShowNotification := true
+        AllowFavorite := false
+        Categories := Categories
+```
+
+名前、説明、短い説明、アイコンも含めて、7つの値を全部渡します。どれか1つでも抜けるとエラー3600です。画面に出すには、クエストを`fort_quest_collection`に入れておく必要もあります。
+
+## 動きと注意点
+あとから変えるときは、`set`ではなく`SetShowNotification`などの関数を使います。関数で変えると、クエスト画面の表示も新しくなります。今と同じ値を渡したときは何も起こりません。
 
 ## 宣言
 ```verse
@@ -30,15 +63,20 @@ has_quest_presentation<native><public> := interface(has_icon, has_description):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `ShowNotification` | `var<private> ShowNotification<native><public>:logic` | この quest の通知を再生するかどうか。`SetShowNotification` で書き換える。 |
-| `AllowFavorite` | `var<private> AllowFavorite<native><public>:logic` | プレイヤーがこの quest をお気に入りにできるかどうか。`SetAllowFavorite` で書き換える。 |
-| `Categories` | `var<private> Categories<native><public>:[]quest_category` | この quest が属するカテゴリ。空の配列なら未分類になる。`SetCategories` で書き換える。 |
+| `ShowNotification` | `logic` | 通知を出すか |
+| `AllowFavorite` | `logic` | お気に入りに入れられるか |
+| `Categories` | `[]quest_category` | どの見出しに入れるか。空ならどこにも入らない |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetShowNotification](SetShowNotification.md) | `ShowNotification` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |
-| [SetAllowFavorite](SetAllowFavorite.md) | `AllowFavorite` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |
-| [SetCategories](SetCategories.md) | `Categories` を設定し、クエスト UI のこのクエストを更新する。値が変わらない場合は何もしない。 |
+| `SetShowNotification` | 通知を出すかを変える |
+| `SetAllowFavorite` | お気に入りに入れられるかを変える |
+| `SetCategories` | 見出しを変える |
+
+## 関連
+- [quest_category](../quest_category/README.md)
+- [basic_quest](../basic_quest/README.md)
+- [島内取引](../../../uefn/04_Gameplay_Platform/EntitlementsAndOffers.md)

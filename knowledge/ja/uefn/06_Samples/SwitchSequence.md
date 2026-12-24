@@ -140,11 +140,11 @@ switch_sequence_component<public> := class<final_super>(component):
 ```
 扉でない子（スイッチ）は条件で失敗して、本体を実行せずに次の子へ進みます。外れた子にすることが無いので、本体の`if`ではなく条件に置いています。扉が何枚あっても、この2行のままです。`GetEntities`が返すのは直接の子だけなので、扉を孫に置くと開きません。
 
-### 購読はoptionで持って、終わるときに外す
+### サブスクライブはoptionで持って、終わるときに外す
 ```verse
             set Subscription = option{Button.SucceededEvent.Subscribe(OnPressed)}
 ```
-`interactable_component`が無ければ購読しないので、持つ型は`?cancelable`です。`Subscribe`の戻り値を捨てると、componentが終わっても購読が残る場合があります（[購読の寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`interactable_component`が無ければサブスクライブしないので、持つ型は`?cancelable`です。`Subscribe`の戻り値を捨てると、componentが終わってもサブスクライブが残る場合があります（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 置き方
 1. 親のentityを1つ作り、`switch_sequence_component`を付けて、`SwitchCount`にスイッチの数を入れます。

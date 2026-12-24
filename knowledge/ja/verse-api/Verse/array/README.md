@@ -37,6 +37,7 @@ waiting_line_device := class(creative_device):
         JoinButton.InteractedWithEvent.Subscribe(OnJoin)
         LeaveButton.InteractedWithEvent.Subscribe(OnLeave)
         NextButton.InteractedWithEvent.Subscribe(OnNext)
+        GetPlayspace().PlayerRemovedEvent().Subscribe(OnPlayerRemoved)
 
     # まだ並んでいない人だけ、末尾に足す
     OnJoin(Agent:agent):void =
@@ -46,6 +47,11 @@ waiting_line_device := class(creative_device):
     OnLeave(Agent:agent):void =
         if (Rest := Waiting.RemoveFirstElement[Agent]):
             set Waiting = Rest
+
+    # 並んだままゲームを抜けた人も外す
+    OnPlayerRemoved(Player:player):void =
+        if (not GetPlayspace().GetPlayers().Find[Player]):
+            OnLeave(Player)
 
     OnNext(Staff:agent):void =
         if (First := Waiting[0], Rest := Waiting.RemoveElement[0]):

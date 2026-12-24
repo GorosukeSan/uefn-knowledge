@@ -75,7 +75,7 @@ countdown_start_device := class(creative_device):
 ```
 `logic`を返す関数にもできますが、`<decides>`にすると、呼ぶ側は`HasEnoughPlayers[]`と`not HasEnoughPlayers[]`の両方を、そのまま条件に書けます。本体は比較の1行だけで、成り立たなければ失敗です。
 
-`<decides>`と並べて`<transacts>`を書くのは、`GetPlayers`が`<transacts>`で、`if`の条件から呼ぶ関数は巻き戻せる必要があるためです（[decides](../../verse-language/decides.md)）。
+`<decides>`と並べて`<transacts>`を書くのは、`GetPlayers`が`<transacts>`で、`if`の条件から呼ぶ関数はロールバックできる必要があるためです（[decides](../../verse-language/decides.md)）。
 
 `GetPlayers`が返すのは人間のプレイヤーだけです。AIも人数に入れたい場合は`GetParticipants`を使います。
 

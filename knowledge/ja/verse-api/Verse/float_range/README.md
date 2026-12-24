@@ -1,7 +1,30 @@
 # float_range
 
-> 要約: 最小値と最大値の組（@experimental）。
+> 要約: 最小値と最大値を1組で持つ構造体です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+「出現間隔は2〜5秒」のような幅を、2つの変数に分けずに持てます。ただ、入っているかを調べる関数や、範囲に収める関数は付いていません（v44.10）。[Clamp](../Verse/Clamp.md)などに2つの値を渡して使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Random }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+wave_spawner_component<public> := class<final_super>(component):
+    Interval:float_range = float_range{Minimum := 2.0, Maximum := 5.0}
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            Sleep(GetRandomFloat(Interval.Minimum, Interval.Maximum))
+            Print("spawn")
+```
+
+`@experimental`なので、公開する島では使えません。公開する島では、同じ形の構造体を自分で作るのが早道です。
+
+## 動きと注意点
+最小と最大を逆に入れても、エラーにはならず、そのまま入ります（v44.00）。`Clamp`は順番が逆でも正しく働きますが、自分で比べる処理では、だれも入らない範囲になってしまいます。何も書かずに作ると、どちらも`0.0`です。
 
 ## 宣言
 ```verse
@@ -14,33 +37,8 @@ float_range<native><public> := struct<concrete>:
     Maximum<native><public>:float = external {}
 ```
 
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Minimum` | `Minimum<native><public>:float = external {}` |  |
-| `Maximum` `@editable` | `Maximum<native><public>:float = external {}` |  |
-
-## 実機での挙動
-- v44.00: `float_range{} の既定値と Minimum > Maximum で作ったとき` → `default=(0.000000,0.000000) reversed=(2.000000,1.000000)`
-- v44.00: `別の作り方: 既定値の var に Minimum > Maximum を set、配列に入れて読む、関数を通して返す` → `set after default (3.000000,1.000000) | inArray (9.000000,-9.000000) | through function (7.000000,6.000000)`
-- v44.00: `境界の入力: Minimum = Maximum、負の値の逆順（-1, -5）、Inf と -Inf の逆順` → `equal (2.000000,2.000000) | negative reversed (-1.000000,-5.000000) | Inf reversed (Inf,-Inf)`
-
-## 仕様
-- `/Verse.org/SceneGraph` の struct（`@experimental`）。フィールドは `Minimum:float` と `Maximum:float` の 2 つだけで、どちらも既定値は 0.0。
-- 作るときに値を確かめる処理は無い（Minimum > Maximum・Inf・NaN もそのまま入る。UEFN 実機）。
-- digest のコメント「値が範囲に入るには min <= max でなければならない」は、範囲を使う側（エンジンの関数）の前提で、struct 自身は守らせない。
-- 範囲に入っているかを確かめる関数・範囲で Clamp する関数は v43.12 時点では無い（自分で `Clamp(X, R.Minimum, R.Maximum)` を書く。[Clamp](../Verse/Clamp.md) は両端の順を並べ替えるので、逆順の float_range でもそのまま使える）。
-
-## 注意点
-- Minimum > Maximum で作ってもエラーにならず、そのまま保持される。
-- `@experimental` なので、公開する島では使えない。
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-InRange(X:float, R:float_range)<computes><decides>:void =
-    X >= Min(R.Minimum, R.Maximum)
-    X <= Max(R.Minimum, R.Maximum)
-```
+| `Minimum` | `float` | 範囲の小さい方 |
+| `Maximum` | `float` | 範囲の大きい方 |

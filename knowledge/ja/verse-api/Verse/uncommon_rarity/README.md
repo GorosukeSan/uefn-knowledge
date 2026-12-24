@@ -1,7 +1,12 @@
 # uncommon_rarity
 
-> 要約: アンコモン（common_rarity の子）。
+> 要約: 下から2番目のレアリティ（アンコモン、緑）です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+[rarity_component](../rarity_component/README.md)の`Rarity`に`uncommon_rarity{}`と入れます。`uncommon_rarity[Rank]`は、レア以上でも成功します。「ドロップ品の中でコモンを除く」という条件が、これ1つで書けます。
+
+色は深い緑で、リニアの値は(0.083, 0.176, 0.024)でした（v44.00）。段階の比べ方は[rarity](../rarity/README.md)にあります。
 
 ## 宣言
 ```verse
@@ -13,23 +18,6 @@ uncommon_rarity<public> := class<allocates>(common_rarity):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Color` | `Color<override>:color = external {}` |  |
-
-## 実機での挙動
-- v44.00: `uncommon_rarity の Color と common_rarity へのキャスト` → `color=(R=0.082672,G=0.175590,B=0.024076) isCommon=true kind=uncommon`
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-
-# uncommon_rarity を付けた entity を作る
-Mark(E:entity):rarity_component =
-    rarity_component{Entity := E, Rarity := uncommon_rarity{}}
-
-# uncommon_rarity 以上かどうか
-IsAtLeast(R:rarity)<decides><reads>:uncommon_rarity =
-    uncommon_rarity[R]
-```
+| `Color` | `color` | この段階を表す色。 |

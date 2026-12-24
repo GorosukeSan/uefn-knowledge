@@ -79,6 +79,9 @@ score_hud_device := class(creative_device):
             AddScore(Player, 0)
 
     OnPlayerRemoved(Player:player):void =
+        # Do not clean up if this person is still here
+        if (GetPlayspace().GetPlayers().Find[Player]):
+            return
         var NewScores:[player]int = map{}
         for (Key -> Value : Scores, Key <> Player):
             if (set NewScores[Key] = Value) {}

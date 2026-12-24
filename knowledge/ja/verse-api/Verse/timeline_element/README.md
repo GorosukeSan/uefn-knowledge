@@ -1,7 +1,16 @@
 # timeline_element
-
-> 要約: タイムラインに追加できる要素の抽象クラス（`cancelable` を継承）。
+> 要約: [timeline](../timeline/README.md)に載せる要素の基底クラスです。点と区間の2種類があります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
+
+## 使いどころ
+このクラスを直接継承することは、ふつうありません。ある瞬間に1回だけ動かすなら[timeline_element_point](../timeline_element_point/README.md)、始まりと終わりがあるなら[timeline_element_span](../timeline_element_span/README.md)を継承します。
+
+`GetElements`で返ってきた要素を見分けるときは、`timeline_element_point[Element]`のようにキャストします。
+
+## 動きと注意点
+同じ時刻に重なったとき、`Begin`と`Update`は`Order`の小さい順に、`End`は大きい順に呼ばれます。先に始めたものほど後に終わる、入れ子の順番です。
+
+`Order`の型は`rational`ですが、`Order := 2`のように整数をそのまま書けます。`2/1`は失敗することがある割り算として扱われるので、そのままでは書けません（3512）。
 
 ## 宣言
 ```verse
@@ -16,19 +25,11 @@ timeline_element<native><public> := class<abstract>(cancelable):
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Order` `@editable` | `Order<native><public>:rational = external {}` | 同じ timeline 上の他の要素との間で、この要素の挙動をどの順に並べるかを定義する。要素の Begin/Update 関数は `Order` の昇順、End 関数は降順で呼ばれる。 |
+| `Order` | `rational` | 同じ時刻の中での順番。小さい方が先に始まる。 |
 
-## 仕様
-- モジュールは `/Verse.org/Timeline`。Fortnite 側の具体クラス（`fort_ability_timeline_element_point` など）が、これを継承して `concrete` にしている（digest）。UEFN 実機の記録はそれらで確認している。
-
-## 例
-```verse
-using { /Verse.org/Timeline }
-
-Describe(E:timeline_element):string =
-    if (timeline_element_span[E]) then "span"
-    else if (timeline_element_point[E]) then "point"
-    else "other"
-```
+## 関連
+- [timeline](../timeline/README.md)
+- [timeline_element_point](../timeline_element_point/README.md)
+- [timeline_element_span](../timeline_element_span/README.md)

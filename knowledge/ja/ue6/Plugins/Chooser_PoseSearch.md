@@ -41,7 +41,7 @@ unreal.log(result)    # どの行も通らなければ None
 
 ### Motion Matchingでロコモーションを作る
 
-1. Pose Search Schemaを作ります。スケルトンを指定して、TrajectoryチャンネルとPoseチャンネルを足します（Poseの既定の骨は`foot_l` / `foot_r`。違うスケルトンでは直します）。
+1. Pose Search Schemaを作ります。スケルトンを指定して、TrajectoryチャンネルとPoseチャンネルを足します（Poseのデフォルトの骨は`foot_l` / `foot_r`。違うスケルトンでは直します）。
 2. Pose Search Databaseを作り、Schemaを指定してアニメを追加し、索引の作成が終わるのを待ちます。
 3. AnimGraphで`Motion Matching` → `Pose History` → Output Poseとつなぎます。慣性ブレンドを使うなら、Inertializationノードが必要です。
 4. CharacterMovementの軌跡は`PoseSearchGenerateTransformTrajectory`で作り、Pose Historyの`TransformTrajectory`に渡します。Moverは`UMoverTrajectoryPredictor`を使います（[Mover](Mover.md)）。
@@ -49,9 +49,9 @@ unreal.log(result)    # どの行も通らなければ None
 
 複数のDatabaseを比べたい場合は、同じNormalization Setに入れてあげましょう。
 
-### 主な既定値
+### 主なデフォルト値
 
-| 項目 | 既定 |
+| 項目 | デフォルト |
 |---|---|
 | SchemaのSampleRate | 30 Hz |
 | TrajectoryチャンネルのWeight | 7.0（ほかのチャンネルは1.0） |

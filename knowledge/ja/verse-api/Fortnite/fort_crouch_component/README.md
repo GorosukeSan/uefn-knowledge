@@ -1,7 +1,42 @@
 # fort_crouch_component
 
-> 要約: しゃがみ移動の速さと有効・無効。
+> 要約: しゃがんで動く速さを決め、しゃがんだことと立ったことを知らせてくれる`component`です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Characters`
+
+## 使いどころ
+隠れて進むゲームで、しゃがんだ人だけ見つかりにくくする、低い通路をゆっくり進ませる、といった場面に使います。
+
+## 使い方
+しゃがんでいる間だけ「隠れている」とみなす例です。イベントは切り替わった瞬間にしか届かないので、結果を変数に持っておき、見張りの側はそれを読みます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Characters }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+stealth_state := class:
+    Body:entity
+    var IsHidden<public>:logic = false
+
+    # ゲームに入ったときにspawnする
+    Watch<public>()<suspends>:void =
+        if (Crouch := Body.GetComponent[fort_crouch_component]):
+            Crouch.SetCrouchRunSpeed(180.0)
+            loop:
+                Crouch.EnterCrouchEvent.Await()
+                set IsHidden = true
+                Crouch.ExitCrouchEvent.Await()
+                set IsHidden = false
+```
+
+### 三つの速さ
+前へ進む速さは`CrouchRunSpeed`です。前へ進む間はいつも「走っている」扱いになるためで、`CrouchWalkSpeed`だけを変えても、前へ進む速さは変わりません。後ろ向きなど前以外には`CrouchJogSpeed`が使われ、横と後ろへ動くときは、さらに倍率が掛かります。
+
+## 動きと注意点
+- 立っているときの速さには影響しません。横と後ろの倍率も、[fort_locomotion_component](../fort_locomotion_component/README.md)とは別に持っています。
+- v43.12までの`CrouchSpeed`と[SetCrouchSpeed](SetCrouchSpeed.md)は、v44.00で三つの速さに分かれました。
+- デフォルトの値は、v44.00で標準のキャラクターから読んだ物です。リスポーンするとデフォルトに戻り、待っている関数も前の体を見たままになります。上の例は、新しい体で作り直してください。
 
 ## 宣言
 ```verse
@@ -52,31 +87,25 @@ fort_crouch_component<native><public> := class<final_super><epic_internal>(compo
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CrouchWalkSpeed` `@editable` | `var<private> CrouchWalkSpeed<native><public>:float = external {}` | しゃがみ歩きのときの地上での速度（cm/s）。 |
-| `CrouchJogSpeed` `@editable` | `var<private> CrouchJogSpeed<native><public>:float = external {}` | しゃがみジョグのときの地上での速度（cm/s）。キャラクターは前に進むときは常に走るため、後退など前進以外のときに適用される。 |
-| `CrouchRunSpeed` `@editable` | `var<private> CrouchRunSpeed<native><public>:float = external {}` | しゃがみ走り中の地上での速さ（cm/s）。標準では前進中のキャラクターは常に走っている扱いになるため、これがしゃがんで前進するときの速さになる。 |
-| `SidewaysSpeedModifier` `@editable` | `var SidewaysSpeedModifier<override><native>:float = external {}` | しゃがんで横移動しているときの地上速度の倍率（0.0〜1.0）。 |
-| `BackwardSpeedModifier` `@editable` | `var BackwardSpeedModifier<override><native>:float = external {}` | しゃがんで後ろに移動しているときの地上速度の倍率（0.0〜1.0）。 |
-| `EnterCrouchEvent` | `EnterCrouchEvent<native><public>:listenable(entity) = external {}` |  |
-| `ExitCrouchEvent` | `ExitCrouchEvent<native><public>:listenable(entity) = external {}` |  |
+| `CrouchRunSpeed` `@editable` | `float` | しゃがんで前へ進む速さ（cm/秒、デフォルト250）。 |
+| `CrouchJogSpeed` `@editable` | `float` | しゃがんで前以外へ動く速さ（cm/秒、デフォルト225）。 |
+| `CrouchWalkSpeed` `@editable` | `float` | しゃがんで歩く速さ（cm/秒、デフォルト200）。 |
+| `SidewaysSpeedModifier` `@editable` | `float` | 横へ動くときの倍率（0〜1、デフォルト0.8）。 |
+| `BackwardSpeedModifier` `@editable` | `float` | 後ろへ動くときの倍率（0〜1、デフォルト0.65）。 |
+| `EnterCrouchEvent` | `listenable(entity)` | しゃがんだときに届く。 |
+| `ExitCrouchEvent` | `listenable(entity)` | しゃがむのをやめたときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetCrouchWalkSpeed](SetCrouchWalkSpeed.md) |  |
-| [SetCrouchJogSpeed](SetCrouchJogSpeed.md) |  |
-| [SetCrouchRunSpeed](SetCrouchRunSpeed.md) |  |
-| [SetSidewaysSpeedModifier](SetSidewaysSpeedModifier.md) |  |
-| [SetBackwardSpeedModifier](SetBackwardSpeedModifier.md) |  |
-| [Enable](Enable.md) |  |
-| [Disable](Disable.md) |  |
-| [IsEnabled](IsEnabled.md) |  |
+| `SetCrouchRunSpeed` / `SetCrouchJogSpeed` / `SetCrouchWalkSpeed` | それぞれの速さを変える（0〜10000）。 |
+| `SetSidewaysSpeedModifier` / `SetBackwardSpeedModifier` | 横と後ろの倍率を変える。範囲の外は0〜1に収まる。 |
+| `Enable` / `Disable` | しゃがめるようにする / 禁止する。 |
+| `IsEnabled` | しゃがめるなら成功する。 |
+| [SetCrouchSpeed](SetCrouchSpeed.md) | v43.12までの関数。v44.00で無くなった。 |
 
-## 実機での挙動
-- v43.12: `fort_crouch_component の IsEnabled` → `no component`
-
-## 注意点
-- v43.12 のエディターでは、プレイヤーのキャラクターの entity・player の entity・シミュレーション全体のどこにも、この component は付いていなかった。この版の既定のキャラクターでは使われていなかった。
-- `v44.10` の記録では、標準のキャラクターの entity にこの component が付いていた（1 人で確認）。
+## 関連
+- [fort_locomotion_component](../fort_locomotion_component/README.md)
+- [しゃがみの調整（learn.gorosuke.net）](https://learn.gorosuke.net/component-docs/character/fort-crouch-component/)

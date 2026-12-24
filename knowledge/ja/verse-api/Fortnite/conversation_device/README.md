@@ -1,7 +1,62 @@
 # conversation_device
 
-> 要約: Conversation Graph で作った会話を設定・開始するデバイス。`enableable` を実装し、割り当てた会話が起動する。
+> 要約: 会話グラフで作った会話を始め、選ばれた選択肢をVerseで受け取るデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+依頼を受けるかどうかを選ばせる村人や、選択肢で進む物語に使います。話す内容と選択肢の分岐はコンテンツブラウザの会話グラフで作り、Verseは「選ばれた後に何が起きるか」を受け持ちます。選択肢が要らず、話しかけたことだけ分かればよいなら[character_device](../character_device/README.md)で足ります。
+
+## 使い方
+会話グラフの選択肢の先にConversation Eventノードを置き、番号を付けておきます。その番号が`OnConversationEvent`で届きます。次の例は、1番で依頼の品を渡し、2番で村の門を開けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+quest_villager_device := class(creative_device):
+
+    @editable
+    Villager:conversation_device = conversation_device{}
+
+    @editable
+    QuestItem:item_granter_device = item_granter_device{}
+
+    @editable
+    VillageGate:barrier_device = barrier_device{}
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        # 何人でも同時に話せるようにする
+        set Villager.AllowedConversationCount = 16
+        set Subscriptions = array{Villager.OnConversationEvent.Subscribe(OnChoice)}
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    # 番号は会話グラフの Conversation Event ノードと合わせる
+    OnChoice(Agent:agent, EventNumber:int):void =
+        case (EventNumber):
+            1 => QuestItem.GrantItem(Agent)
+            2 => VillageGate.Disable()
+            _ => {}
+```
+
+グラフの作り方と、最初につまずきやすい所は[従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)にあります。
+
+### コードから話しかけさせる
+`InitiateConversation(Agent)`を呼ぶと、インタラクトを待たずに会話が始まります。始められない状態の人には何も起きないので、始まらなかったときに別のことをしたい場合は、先に`CanInitiateConversation[Agent]`で調べます。
+
+## 動きと注意点
+- 同時に話せる人数は`AllowedConversationCount`で決まります。詳細パネルの「会話の上限数」（*Number of Conversations Allowed*）と同じ物で、デフォルトは1人です。例では16に上げています。下げても、始まっている会話は切れません。
+- `EndEvent`は会話が終わったとき、`CancelEvent`は`EndConversation`などで途中で終わらせたときに届きます。
+- 「会話のタイプ」（*Conversation Type*）のデフォルトは「放射状」（*Radial*）です。次の`HideConversation`と`CharactersPerSecond`は、「ボックス」（*Box*）か「カスタム」（*Custom*）のときだけ働きます。
+- `HideConversation`は会話を終わらせず、画面だけを隠します。隠している間は選択肢を選べません。
+- `CharactersPerSecond`は1秒に出る文字数で、0.25〜100です。`false`にすると、文がすぐにすべて出ます。
+- `SpeakerName`や`CharactersPerSecond`を変えても、始まっている会話は変わりません。次の会話から使われます。
 
 ## 宣言
 ```verse
@@ -82,30 +137,30 @@ conversation_device<public> := class<concrete><final>(creative_device_base, enab
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `OnConversationEvent` | `OnConversationEvent<public>:listenable(tuple(agent, int)) = external {}` | この event に結び付けた選択肢ノードが `agent` に選ばれたときに通知する。event を引き起こした `agent` を渡し、`EventNumber` は Conversation Event ノードで指定した番号である。 |
-| `EndEvent` | `EndEvent<public>:listenable(agent) = external {}` | 会話が終了したときに通知する。 |
-| `CancelEvent` | `CancelEvent<public>:listenable(agent) = external {}` | EndConversation または EndConversationForAll によって会話が途中で終了したときに通知する。 |
-| `SpeakerName` | `var SpeakerName<public>:message = external {}` | device の話者名。値を変更しても、進行中の会話は更新されない。SpeakerName の値は、会話を開始するときに使う既定値である。 |
-| `ShowNameWhenNearby` | `var ShowNameWhenNearby<public>:logic = external {}` | 近くにいるときに、この device が話者を表示するかどうか。 |
-| `ShowIndicatorBubble` | `var ShowIndicatorBubble<public>:logic = external {}` | 近くにいるときに、この device が Indicator Bubble を表示するかどうか。 |
-| `IndicatorBubbleRange` | `var IndicatorBubbleRange<public>:float = external {}` | Indicator Bubble が見える距離。range[0, 25] にクランプされる。 |
-| `ShowConversationTextInWorldSpace` | `var ShowConversationTextInWorldSpace<public>:logic = external {}` | Radial UI タイプを使う場合に、この device が会話テキストをワールド空間に表示するかどうか。 |
-| `AllowedConversationCount` | `var AllowedConversationCount<public>:int = external {}` | この device で同時に行える会話の数を設定する。この呼び出しの時点で進行中の会話が許可数より多くても、どの会話も終了しない。 |
-| `CharactersPerSecond` | `var CharactersPerSecond<public>:?float = external {}` | Speech ノードが起動したときに、1 秒あたりに表示していく文字数（一定の速度）。該当する speech ノード内の文字はそのまま 1 文字ずつ表示され、合字にはまとまらない。値を変更しても、進行中の会話は更新されない。Box UI と Custom UI で使える。CharactersPerSecond の値は、会話を開始するときに使う既定値である。CharactersPerSecond は 0.25〜100.0 にクランプされる。false に設定すると、すべての文字が即座に表示される。 |
+| `OnConversationEvent` | `listenable(tuple(agent, int))` | Conversation Eventノードにつながった選択肢が選ばれたときに、人と番号を渡す。 |
+| `EndEvent` | `listenable(agent)` | 会話が終わった人を渡す。 |
+| `CancelEvent` | `listenable(agent)` | `EndConversation`か`EndConversationForAll`で途中で終わった人を渡す。 |
+| `SpeakerName` | `message` | 話す人の名前。次に始まる会話から使われる。 |
+| `ShowNameWhenNearby` | `logic` | 近づいたときに、話す人の名前を出すか。 |
+| `ShowIndicatorBubble` | `logic` | 近づいたときに、話しかけられる印の吹き出しを出すか。 |
+| `IndicatorBubbleRange` | `float` | 吹き出しが見える距離（0〜25）。 |
+| `ShowConversationTextInWorldSpace` | `logic` | Radial UIのとき、会話の文をワールドの中に出すか。 |
+| `AllowedConversationCount` | `int` | 同時に話せる人数。下げても、始まっている会話は切れない。 |
+| `CharactersPerSecond` | `?float` | 1秒に出す文字の数（0.25〜100）。`false`ならすぐにすべて出す。Box UIとCustom UIで使える。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスを有効にする。有効の間は入力を待ち受け、会話を開始する。 |
-| `Disable` | このデバイスを無効にする。無効の間は入力を待ち受けず、会話も開始しない。 |
-| `IsEnabled` | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
-| `InitiateConversation` | `Agent` との割り当て済みの会話を開始する。デバイスや `agent` が会話できない状態なら開始されない。 |
-| `IsAgentInConversation` | `Agent` が進行中の会話にいれば成功する（`<decides>`）。 |
-| `CanInitiateConversation` | `Agent` が会話を開始できるか確認する。開始できなければ失敗する（`<decides>`）。 |
-| `EndConversation` | `Agent` との割り当て済みの会話を終了する。 |
-| `EndConversationForAll` | このデバイスでの進行中の会話をすべて終了する。 |
-| `ShowConversation` | `agent` の会話UIを表示する。Box と Custom UI の両方で動作する。 |
-| `HideConversation` | `agent` の会話UIを隠す。UIが隠れている間は応答を選べない。Box と Custom UI の両方で動作する。 |
-| `GetActiveConversationsCount` | このデバイスで現在進行中の会話の数を返す。 |
+| `Enable` | 有効にする。話しかけられるようになる。 |
+| `Disable` | 無効にする。会話が始まらなくなる。 |
+| `IsEnabled` | 有効なら成功する。 |
+| `InitiateConversation` | 渡した人との会話を始める。始められない状態なら何も起きない。 |
+| `IsAgentInConversation` | 渡した人が会話中なら成功する。 |
+| `CanInitiateConversation` | 渡した人が会話を始められるなら成功する。 |
+| `EndConversation` | 渡した人との会話を終わらせる。 |
+| `EndConversationForAll` | このデバイスの会話をすべて終わらせる。 |
+| `ShowConversation` | 隠した会話の画面を出す。Box UIとCustom UIで使える。 |
+| `HideConversation` | 会話の画面を隠す。隠している間は選べない。Box UIとCustom UIで使える。 |
+| `GetActiveConversationsCount` | 今行われている会話の数を返す。 |

@@ -1,7 +1,99 @@
 # tracker_device
 
-> 要約: agent ごとの目標（数を数える課題）を作って HUD に出すデバイス。
+> 要約: 「薬草を3つ集める」のような目標を人ごとに割り当て、進み具合をHUDに出し、達成を知らせるデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+クエストや課題のように、数を集めると終わる目標に使います。数の管理と画面の表示を1台がまとめて受け持つので、自分でUIを作る必要がありません。タイトルと説明は1台に1組なので、内容の違うクエストはその数だけ置きます。
+
+勝敗やスコアボードに使う数なら、[stat_creator_device](../stat_creator_device/README.md)か[score_manager_device](../score_manager_device/README.md)を選びます。全員で1つの「今やること」を順に出したいときは、UIで作る[目標の表示](../../../uefn/06_Samples/ObjectiveHud.md)もあります。
+
+## 使い方
+目標と文を決める、`Assign`で渡す、`Increment`で進める、`CompleteEvent`で報酬を渡す、という順です。次の例は、倒した数を数える、何度でも受けられる依頼です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+hunt_request_device := class(creative_device):
+
+    @editable
+    AcceptButton:button_device = button_device{}
+
+    @editable
+    EliminationManager:elimination_manager_device = elimination_manager_device{}
+
+    # 「トラッキングする統計データ」は「イベント」、
+    # 「ゲーム開始時に割り当て」と「途中参加時に割り当て」はオフにしておく
+    @editable
+    Tracker:tracker_device = tracker_device{}
+
+    @editable
+    Reward:item_granter_device = item_granter_device{}
+
+    @editable
+    TargetCount:int = 5
+
+    TitleText<localizes>:message = "見張りの依頼"
+    DescriptionText<localizes>:message = "森の敵を倒そう"
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        Tracker.SetTarget(TargetCount)
+        Tracker.SetTitleText(TitleText)
+        Tracker.SetDescriptionText(DescriptionText)
+        set Subscriptions = array:
+            AcceptButton.InteractedWithEvent.Subscribe(OnAccepted)
+            EliminationManager.EliminationEvent.Subscribe(OnEliminated)
+            Tracker.CompleteEvent.Subscribe(OnCompleted)
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OnAccepted(Agent:agent):void =
+        # 進行中に押し直しても、数を戻さない
+        if (not Tracker.IsActive[Agent]):
+            Tracker.Reset(Agent)
+            Tracker.Assign(Agent)
+
+    OnEliminated(MaybeEliminator:?agent):void =
+        if (Eliminator := MaybeEliminator?):
+            Tracker.Increment(Eliminator)
+
+    OnCompleted(Agent:agent):void =
+        Reward.GrantItem(Agent)
+```
+
+`Assign`していない人に`Increment`を呼んでも、数は増えません。依頼を受けていない人が敵を倒したときの分岐を、自分で書かなくて済むわけです。
+
+目標に届くと`CompleteEvent`が1回届き、割り当ては自動で外れます。このとき数は目標のまま残るので、もう一度受けてもらうには、`Assign`の前に`Reset`で0に戻します。1回きりの依頼にするなら、`Reset`の代わりに`HasReachedTarget`で達成済みかを調べて、渡さないようにします。
+
+### 外す・割り当て直す
+`Remove`で外しても、数は消えません。`Assign`し直すと続きから始まります。別のトラッカーに切り替えるときは、`Remove`のあと`Sleep(0.0)`を挟んでから次を`Assign`すると、二重に表示されるのを防げます。
+
+### 数がそろう前に達成させる
+`Complete`を呼ぶと、`CompleteEvent`が届いて割り当てが外れます。ただし数は途中のままで、`HasReachedTarget`も成功しません（v44.00）。外れるのは渡した1人だけで、ほかの人の割り当ては残りました。後から「達成した人」を調べたい場合は、`CompleteEvent`を受けた時点で自分で記録しておきます。
+
+### 数を直接入れる・チームで読む
+1回で5つ進めるような場面では、`GetValue(Agent)`で読んだ数に足して`SetValue`で入れます。`SetValue`と`GetValue`には、全員・チーム番号・`agent`の3つの形があります。
+
+チーム番号の形では、番号の始まりに気をつけてください。v44.00では、1つ目のチームの人に入れた値は`GetValue(1)`で返り、`GetValue(0)`は`0`でした。
+
+`agent`の形でも、「共有」（*Sharing*）を「チーム」にしていればチーム全員、「すべて」なら全員の値が変わります。
+
+### 次に来たときまで残す
+`Save`、`Load`、`LoadForAll`、`ClearPersistence`は、「持続データを使用」（*Use Persistence*）をオンにしたデバイスだけで働きます。
+
+## 動きと注意点
+- 置いたままの設定では、`Assign`を呼ぶ前から全員に割り当て済みでした（v44.00）。依頼として渡したいときは、エディタの「ゲーム開始時に割り当て」（*Assign on Game Start*）と「途中参加時に割り当て」（*Assign When Joining in Progress*）をオフにしておきます。
+- 「トラッキングする統計データ」（*Stat to Track*）のデフォルトは「撃破」です。上の例のように`Increment`で数えるときは、「イベント」（*Events*）に変えておかないと、1回の撃破がデバイスの分とコードの分で二重に入ります。
+- `Increment`と`Decrement`で変わる量は、エディタの「イベント時に変化させる量」（*Amount to Change on Event*）で決まり、デフォルトは1です。値が0のときに`Decrement`を呼んでも、0のままでした（v44.00）。
+- `SetTarget`に渡せるのは0〜10000で、範囲の外は丸められます。0は「すぐ達成」ではなく、いつまでも達成にならない設定です。
+- タイトルは32文字、説明は64文字までで、「HUDに表示」（*Show on HUD*）が「なし」以外のときに出ます。
 
 ## 宣言
 ```verse
@@ -102,37 +194,37 @@ tracker_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CompleteEvent` | `CompleteEvent<public>:listenable(agent) = external {}` | ある `agent` の追跡値が `GetTarget` に達したときに通知する。追跡値が `GetTarget` に達した `agent` を送る。 |
+| `CompleteEvent` | `listenable(agent)` | 値が目標に届いたとき、または`Complete`を呼んだときに届く。その人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Reset](Reset.md) | agent の値を初期値に戻す。 |
-| [Assign](Assign.md) | agent にこのトラッカーを割り当てる。 |
-| [AssignToAll](AssignToAll.md) | 全員にこのトラッカーを割り当てる。 |
-| [Remove](Remove.md) | agent からこのトラッカーを外す。 |
-| [RemoveFromAll](RemoveFromAll.md) | 全員からこのトラッカーを外す。 |
-| [Complete](Complete.md) | CompleteEvent を出し、agent の割り当てを外す。値は変わらず、HasReachedTarget も成功にならない。 |
-| [Increment](Increment.md) | agent の値を 1 増やす。 |
-| [Decrement](Decrement.md) | agent の値を 1 減らす。 |
-| [IncreaseTargetValue](IncreaseTargetValue.md) | agent の目標値を 1 増やす。 |
-| [DecreaseTargetValue](DecreaseTargetValue.md) | agent の目標値を 1 減らす。 |
-| [Save](Save.md) | `Agent` の追跡中の進捗を保存する。 |
-| [Load](Load.md) | `Agent` の追跡中の進捗を読み込む。 |
-| [LoadForAll](LoadForAll.md) | 有効なすべての `agent` の追跡中の進捗を読み込む。 |
-| [ClearPersistence](ClearPersistence.md) | `Agent` の追跡中の進捗を消去する。 |
-| `SetDescriptionText` | HUD に出す説明を変える。 |
-| [SetTarget](SetTarget.md) | 目標の値を設定する。 |
-| [GetTarget](GetTarget.md) | 目標の値を返す。 |
-| [SetValue](SetValue.md) | 今の値を設定する（全体・チーム番号・agent ごとの 3 種類）。 |
-| [GetValue](GetValue.md) | 今の値を返す（全体・チーム番号・agent）。 |
-| `SetTitleText` | HUD に出す題名を変える。 |
-| [IsActive](IsActive.md) | agent に割り当て中なら成功する。 |
-| [HasReachedTarget](HasReachedTarget.md) | agent の値が目標に届いていれば成功する。 |
-| [GetActiveAgents](GetActiveAgents.md) | 割り当て中の agent の一覧を返す。 |
+| `Assign` | 1人に割り当てる（進み具合を共有している人にも）。 |
+| `AssignToAll` | 全員に割り当てる。 |
+| `Remove` | 1人から外す。数は残る。 |
+| `RemoveFromAll` | 全員から外す。数は残る。 |
+| `Reset` | 1人の数を初めの値に戻す（共有している人も）。 |
+| `Increment` | 設定した変化量だけ数を増やす。 |
+| `Decrement` | 設定した変化量だけ数を減らす。 |
+| `SetValue` | 今の数を入れる。全員・チーム番号・`agent`の3つの形がある。 |
+| `GetValue` | 今の数を返す。引数なしは全員の合計で、チーム番号と`agent`の形もある。 |
+| `SetTarget` | 目標の数を設定する（0〜10000。0なら達成にならない）。 |
+| `GetTarget` | 目標の数を返す。 |
+| `IncreaseTargetValue` | その人の目標を1増やす。 |
+| `DecreaseTargetValue` | その人の目標を1減らす。 |
+| `Complete` | 数に関係なく、その場で達成にする。 |
+| `HasReachedTarget` | 数が目標に届いていれば成功する。 |
+| `IsActive` | 割り当て中なら成功する。 |
+| `GetActiveAgents` | 割り当て中の人の配列を返す。 |
+| `SetTitleText` | HUDに出すタイトルを設定する（32文字まで）。 |
+| `SetDescriptionText` | HUDに出す説明を設定する（64文字まで）。 |
+| `Save` | 1人の進み具合を保存する。 |
+| `Load` | 1人の進み具合を読み込む。 |
+| `LoadForAll` | 全員の進み具合を読み込む。 |
+| `ClearPersistence` | 1人の保存した進み具合を消す。 |
 
-## 実機での挙動
-- v44.00: `置いたままの GetTarget / GetValue() / GetActiveAgents` → `target=10 value=0 active=1`
-<!-- CHK:BEGIN -->
+## 関連
+- [今やることを1行で出し、終わったら次へ進む](../../../uefn/06_Samples/ObjectiveHud.md)
+- [トラッカーの設定と表示（learn.gorosuke.net）](https://learn.gorosuke.net/device/reward/tracker/)

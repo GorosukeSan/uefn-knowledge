@@ -29,8 +29,8 @@ No API was removed. As far as declarations go, code that built on v44.00 keeps w
 | [`timer.MakeIntervalEvent`](Verse/timer/MakeIntervalEvent.md) (experimental) | Makes an event that fires repeatedly at a fixed interval |
 | [`timer_event`](Verse/timer_event/README.md), [`timer_event_anchor`](Verse/timer_event_anchor/README.md) (both experimental) | The event those two return, and where its time is counted from |
 | [`timeline`](Verse/timeline/README.md) (experimental) | Lines up elements that have a time or a range, and runs the part you pass in |
-| [`timeline_element_point.Update`](Verse/timeline_element_point/Update.md), `CanUpdateForwards`, `CanUpdateBackwards` | What to do when a point in time is passed, and whether it runs going forward or backward |
-| [`timeline_element_span.Begin`](Verse/timeline_element_span/Begin.md), [`timeline_element_span.Update`](Verse/timeline_element_span/Update.md), [`timeline_element_span.End`](Verse/timeline_element_span/End.md) | What to do on entering, inside and leaving a range |
+| [`timeline_element_point.Update`](Verse/timeline_element_point/README.md), `CanUpdateForwards`, `CanUpdateBackwards` | What to do when a point in time is passed, and whether it runs going forward or backward |
+| [`timeline_element_span.Begin`](Verse/timeline_element_span/README.md), [`timeline_element_span.Update`](Verse/timeline_element_span/README.md), [`timeline_element_span.End`](Verse/timeline_element_span/README.md) | What to do on entering, inside and leaving a range |
 | [`timeline_update_range`](Verse/timeline_update_range/README.md), [`timeline_finish_reason`](Verse/timeline_finish_reason/README.md) | The range to update, and why something finished |
 | [`timeline_update_interrupt`](Verse/timeline_update_interrupt/README.md), [`timeline_end_in_progress_update_interrupt`](Verse/timeline_end_in_progress_update_interrupt/README.md) (experimental), [`timeline_reentrant_update_interrupt`](Verse/timeline_reentrant_update_interrupt/README.md) (experimental) | Types that say an update was cut short |
 
@@ -121,7 +121,7 @@ This version changed how cameras are put together. The all-in-one parts are gone
 ### Changed
 | Declaration | What changed |
 | --- | --- |
-| [`modifier_stack.AddModifier`](Verse/modifier_stack/AddModifier.md) | `Position`, which set the order, is gone. `Modifier` is the only parameter |
+| [`modifier_stack.AddModifier`](Verse/modifier_stack/README.md) | `Position`, which set the order, is gone. `Modifier` is the only parameter |
 | `self_ability_target_query` | Deprecated, and kept as an alias of `fort_self_ability_target_query` |
 | [`camera_transition_initial_orientation`](Verse/camera_transition_initial_orientation/README.md) | Became an `<open>` enum, which can gain values later |
 | `Move`, `Interact`, `InteractMapping` in `/Fortnite.com/Input/Character` | No longer `@experimental` |

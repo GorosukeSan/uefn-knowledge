@@ -5,11 +5,11 @@
 
 ## まず、なぜ効かないのか
 
-従来デバイスの設定欄の多くは、値そのものと、別のbool（`<名前>_Override`）の2本立てになっています。`_Override`がfalseのままだと、値を書いても既定のまま動きます。
+従来デバイスの設定欄の多くは、値そのものと、別のbool（`<名前>_Override`）の2本立てになっています。`_Override`がfalseのままだと、値を書いてもデフォルトのまま動きます。
 
 Pythonの`set_editor_property`で値だけを書くと、`_Override`が付きません。見た目は設定済みなのに効かない、という跡が残ってしまいます。
 
-MCPやPythonで設定を書く前と後や、既定でオンの設定を疑うときに読んでください。なお、v44.00で`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`などに入れ替わりました（[ApiVersionMigration](ApiVersionMigration.md)）。このページの手順は、v43.xの名前で書いています。
+MCPやPythonで設定を書く前と後や、デフォルトでオンの設定を疑うときに読んでください。なお、v44.00で`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`などに入れ替わりました（[ApiVersionMigration](ApiVersionMigration.md)）。このページの手順は、v43.xの名前で書いています。
 
 ## 読み書きの手順
 
@@ -48,13 +48,13 @@ v43.12で、ゼロ重力系のゾーンの開始時設定を書いたら、重�
 
 複製した直後のシーケンスをデバイスに設定して、失敗したことがあります。このときは、`execute_python`経由に切り替えると書けました。
 
-### 5. 既定でオンの設定を疑う
+### 5. デフォルトでオンの設定を疑う
 
-トリガー装置の「プレイヤーによる起動 / 乗り物による起動 / 水による起動」は、既定でオンです。置いただけで、意図しない相手にも反応します。
+トリガー装置の「プレイヤーによる起動 / 乗り物による起動 / 水による起動」は、デフォルトでオンです。置いただけで、意図しない相手にも反応します。
 
 たとえば、シーケンスからの合図だけで動かすトリガーをエリア中央の床に置くと、通りかかったプレイヤーが踏んでも作動します。合図だけで動かすトリガーは、3つの起動をオフにしてください。
 
-Third Person Controlsも、既定で`AddToPlayersOnStart`がオンです。使う場面だけ付けたい場合は、オフにしてあげます。
+Third Person Controlsも、デフォルトで`AddToPlayersOnStart`がオンです。使う場面だけ付けたい場合は、オフにしてあげます。
 
 他の用途で作ったカメラデバイスを流用するときは、プレイヤーを隠すなどの設定が残っていないか洗い直しましょう（[CameraDevicesForPublishing](CameraDevicesForPublishing.md)の「共有のカメラ制御デバイス」）。
 
@@ -90,7 +90,7 @@ Verseから使えるのは、`Enable` / `Disable` / `SetRailColor` / `Hide` / `S
 
 ### 8. v44.10で変わる読み書き
 
-v44.10では、`ListClassicDeviceOptions`が、各オプションに`defaultValue`と`bIsDefault`（既定のままか）を返します（島設定・シネマティックシーケンス・Audio Playerのオプション）。過去の記録に頼らなくても、5の洗い出しや2の読み戻しに使えます。
+v44.10では、`ListClassicDeviceOptions`が、各オプションに`defaultValue`と`bIsDefault`（デフォルトのままか）を返します（島設定・シネマティックシーケンス・Audio Playerのオプション）。過去の記録に頼らなくても、5の洗い出しや2の読み戻しに使えます。
 
 数値は、`currentValue`（例: "1.000000"）をそのまま`SetClassicDeviceOption`に渡して通りました。
 

@@ -1,7 +1,26 @@
 # fort_offset_camera_modifier
 
-> 要約: 指定した空間でカメラをオフセットするカメラモディファイア。`camera_modifier` を継承する。
+> 要約: カメラの位置と向きを、決めた分だけずらすモディファイアです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+肩越しに少し横へずらす、上から見下ろす位置に上げる、といった微調整に使います。ずらす量ではなく置く場所を決めたいなら、[fort_set_translation_camera_modifier](../fort_set_translation_camera_modifier/README.md)です。
+
+## 使い方
+どの向きを基準にずらすかを`OffsetSpace`で選びます。右肩越しのように「写している向きから見て横」なら`CameraSpace`、いつも真上へ上げるような「世界の向き」なら`GlobalSpace`です。
+
+```verse
+# 右肩越し。Leftの負が右
+fort_offset_camera_modifier:
+    TranslationOffset := vector3{Left := -60.0, Up := 20.0}
+    OffsetSpace := fort_camera_offset_space.CameraSpace
+```
+
+指定しなければ`CameraSpace`になります（v44.00）。
+
+## 動きと注意点
+- 積む順番で結果が変わります。`CameraSpace`で前へ100 cmずらす場合、先に積むと元の向きの前へ、[fort_set_rotation_camera_modifier](../fort_set_rotation_camera_modifier/README.md)のあとに積むと、向け直した先の前へ動きます。
+- 写している間に外したり足したりしても大丈夫です。v44.00では、0.5〜1秒ほどで画面に反映されました。瞬間に合わせたい演出では、この遅れを見込んでおきます。
 
 ## 宣言
 ```verse
@@ -24,21 +43,12 @@ fort_offset_camera_modifier<native><public> := class<concrete>(camera_modifier):
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `TranslationOffset` `@editable` | `var TranslationOffset<native><public>:(/Verse.org/SpatialMath:)vector3 = external {}` | カメラに加える位置のオフセット。 |
-| `RotationOffset` `@editable` | `var RotationOffset<native><public>:(/Verse.org/SpatialMath:)rotation = external {}` | カメラに加える回転のオフセット。 |
-| `OffsetSpace` `@editable` | `OffsetSpace<native><public>:fort_camera_offset_space = external {}` | オフセットを適用する基準の空間。 |
+| `TranslationOffset` `@editable` | `vector3` | 位置をずらす量（cm）。 |
+| `RotationOffset` `@editable` | `rotation` | 向きをずらす量。 |
+| `OffsetSpace` `@editable` | `fort_camera_offset_space` | ずらす向きの基準。 |
 
-## 挙動のまとめ
-- Verse から `Evaluate` を呼ぶと、入力の camera_state がそのまま返る（v44.00、直接呼ぶ方法と、汎用の `modifier_stack(camera_state)` に積んで呼ぶ方法、どの fort_* modifier も効かなかった）。
-
-## 実機での挙動
-- v44.00: `fort_offset_camera_modifier{} の既定値と Evaluate` → `default translation=(0.000000,0.000000,0.000000) rotation=(yaw=0.000000,pitch=0.000000,roll=0.000000) space=CameraSpace evaluated=(1.000000,2.000000,3.000000)`
-- v44.00: `Forward+100 を Global / Camera / Pivot の空間で、yaw 90 のカメラ（原点）に Evaluate` → `global=(0.000000,0.000000,0.000000) camera=(0.000000,0.000000,0.000000) pivot=(0.000000,0.000000,0.000000)`
-- v44.00: `RotationOffset yaw10（Camera 空間）で yaw30 を Evaluate → TranslationOffset を set して原点で` → `rot30+10=(yaw=30.000000,pitch=0.000000,roll=0.000000) afterSetUp5=(0.000000,0.000000,0.000000)`
-- v44.00: `set translation (Up100) と offset (Up+5, Global) を順番を変えて汎用 stack で Evaluate` → `setThenOffset=(0.000000,0.000000,0.000000) offsetThenSet=(0.000000,0.000000,0.000000)`
-- v44.00: `出している間に offset を変える（TranslationOffset を set）→ modifier を Cancel で外す（0.15 秒ごと）` → `up100=(0,100,0)y0p0 set300: (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 (0,100,0)y0p0 removed: (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0 (0,300,0)y0p0`
-- v44.00: `出している間に offset（Global Up 300）を Cancel で外す → 0.5 秒ごとに 6 秒読む。別の offset を AddModifier で足す → 0.5 秒ごとに 4 秒` → `up300=(0,300,0)y0p0 removed: (0,300,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 (0,0,0)y0p0 added150: (0,0,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0 (0,150,0)y0p0`
-- v44.00: GlobalSpace の Up 200 で、カメラが 200 上がった。全体 → SceneGraphCameras
-- v44.00: 出している間に Cancel で外す・AddModifier で足すと、0.5〜1 秒で視点に反映された。
+## 関連
+- [camera_modifier](../../Verse/camera_modifier/README.md)
+- [fort_camera_offset_space](../fort_camera_offset_space/README.md)

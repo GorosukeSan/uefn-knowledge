@@ -63,6 +63,7 @@ coin_view<public> := class:
 
 (type-checked, v44.00)
 ```verse
+using { /Fortnite.com/Playspaces }
 using { /Verse.org/Simulation }
 
 # Beat a same-frame "revert": wait one frame, re-check the target, then hide
@@ -71,9 +72,9 @@ hud_hider<public> := class:
     var IsInArea<public>:logic = true   # true while in the area; set to false on leaving
 
     # Caller: spawn this after the exit processing
-    HideAfterFrame<public>(Player:player)<suspends>:void =
+    HideAfterFrame<public>(Playspace:fort_playspace, Player:player)<suspends>:void =
         Sleep(0.0)
-        if (Player.IsActive[], IsInArea = true):
+        if (Playspace.GetPlayers().Find[Player], IsInArea = true):
             set HudVisible = false
 ```
 

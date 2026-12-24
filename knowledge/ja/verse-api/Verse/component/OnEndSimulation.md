@@ -1,6 +1,6 @@
 # component.OnEndSimulation
 
-> 要約: `component`が動き終わるときに呼ばれます。`OnBeginSimulation`で始めた購読を解除し、作った物を片付ける場所です。
+> 要約: `component`が動き終わるときに呼ばれます。`OnBeginSimulation`で始めたサブスクライブを解除し、作った物を片付ける場所です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 （型チェック済み・v44.10）
@@ -52,7 +52,7 @@ player_lights_component<public> := class<final_super>(component):
 
 `OnBeginSimulation`まで進まなかった`component`では呼ばれません。その前に外される可能性があり、`OnAddedToScene`で何かを作っているなら、片付けは`OnRemovingFromScene`に書きます。
 
-ほかの`entity`やデバイスのイベントを購読しているときは、特に忘れないでください。解除しないと、自分が外れたあとも関数が呼ばれ続けることがあります（[SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
+ほかの`entity`やデバイスのイベントをサブスクライブしているときは、特に忘れないでください。解除しないと、自分が外れたあとも関数が呼ばれ続けることがあります（[SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 宣言
 ```verse

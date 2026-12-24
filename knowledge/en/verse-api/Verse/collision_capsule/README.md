@@ -1,7 +1,37 @@
 # collision_capsule
 
-> Summary: A collision capsule aligned along the Z axis.
+> Summary: An upright shape with rounded ends to pass to collision queries. It stands in for a standing person's body.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Use it to check whether a person can stand at a teleport destination, or whether an enemy fits through a gap. A sphere cannot express height, and the corners of a box catch on walls, so this shape fits a body best.
+
+## How to use it
+This takes the position of the feet and checks whether there is room for a person.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+using { /Verse.org/SpatialMath }
+
+HasRoomForPerson<public>(Context:entity, Feet:vector3)<transacts><decides>:void =
+    BodyHeight := 150.0
+    # Raised so it does not touch the floor
+    Clearance := 10.0
+    Body := collision_capsule{Radius := 35.0, Length := BodyHeight}
+    Center := transform{Translation := Feet + vector3{Up := Clearance + BodyHeight / 2.0}}
+    Blockers := for (Hit : Context.FindOverlapHits(Center, Body)):
+        Hit
+    Blockers.Length = 0
+```
+
+Pass the center, not the feet. Without raising it by half the height, the lower half sinks into the floor.
+
+## Behavior and notes
+- Pass the full length, including the rounded ends, as `Length`. Measured in v43.00, the capsule reached half of `Length` up and down from its center. The digest comment in v44.10 still says it is the distance between the centers of the two end caps, which does not match. When checking a tight gap, measure it in the version you use.
+- A `Length` shorter than the width does not make it lower than its diameter. With a `Radius` of 40, it is at least a sphere 80 cm high.
+- Left out, `Radius` is 50 and `Length` is 100 (v44.00).
 
 ## Declaration
 ```verse
@@ -15,24 +45,11 @@ collision_capsule<native><public> := class(collision_element):
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Radius` | `var Radius<public>:float = external {}` | The radius of the capsule |
-| `Length` | `var Length<public>:float = external {}` | The length of the capsule's cylindrical section (distance between the two end cap centers) |
+| `Radius` | `float` | Radius (cm, default 50). |
+| `Length` | `float` | Vertical length including the rounded ends (cm, default 100). |
 
-## Behavior in the editor
-- v44.10: just creating and placing it, people cannot stand on it and it is not a wall. Use it as a shape to pass to `FindOverlapHits` / `FindSweepHits`. Rewriting `TargetVolume` obtained from a hit result does not change the original mesh (→ MeshCollision)
-- v44.00: `Defaults of collision_capsule{} and capsules of Length 400 / 100 placed 200 above B` → `default=(R=50.000000,L=100.000000) tall=hits=15 hitOther=true withSourceComponent=0 short=hits=0 hitOther=false withSourceComponent=0`
-
-## Specification
-- The fields are `Radius` (default 50.0) and `Length` (default 100.0). UEFN editor record: `default=(R=50.000000,L=100.000000)`.
-- UEFN editor record: a capsule of Length 400 placed 200 above B gave 15 results and Length 100 gave 0 (the longer the cylinder part, the farther it reaches).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-TotalHeight(C:collision_capsule):float =
-    C.Length + 2.0 * C.Radius
-```
+## Related
+- [Teleporting and holding players](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)
+- [Scene Graph constraints](../../../uefn/02_SceneGraphDesign/SceneGraphApiConstraints.md)

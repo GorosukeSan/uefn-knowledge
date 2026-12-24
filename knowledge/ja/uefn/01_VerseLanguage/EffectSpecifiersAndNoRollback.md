@@ -1,6 +1,6 @@
 # エフェクト指定子と no_rollback（エラー 3512 の回避）
 
-> 要約: ifの条件で関数を呼んだら、エラー3512「effects that are not allowed by its context」が出て困ったときのページです。巻き戻せない処理（no_rollback）や`<suspends>`をどこで呼べばいいのかと、指定子の付け方を紹介します。v44.10のクライアント側予測`<predicts>`と`dictate:`は9にあります。
+> 要約: ifの条件で関数を呼んだら、エラー3512「effects that are not allowed by its context」が出て困ったときのページです。ロールバックできない処理（no_rollback）や`<suspends>`をどこで呼べばいいのかと、指定子の付け方を紹介します。v44.10のクライアント側予測`<predicts>`と`dictate:`は9にあります。
 > 対象: UEFN v44.10（節 9。ほかは v43.00〜v44.00）
 
 指定子ごとのページ: [effects](../../verse-language/effects.md) / [suspends](../../verse-language/suspends.md) / [decides](../../verse-language/decides.md) / [transacts](../../verse-language/transacts.md) / [reads](../../verse-language/reads.md) / [writes](../../verse-language/writes.md) / [allocates](../../verse-language/allocates.md) / [computes](../../verse-language/computes.md) / [converges](../../verse-language/converges.md) / [predicts](../../verse-language/predicts.md)
@@ -56,12 +56,12 @@ activation_manager<public> := class:
 ```
 （型チェック済み・v44.00）
 
-中で`scene_event`を送って答えを問い合わせる自作関数は、no_rollbackになります。`SendUp`や`SendDown`はv43.10のdigestで指定子が付いていないためです。`SpawnProp`を包んだ自作関数も同じで、`SpawnProp`自体は`<transacts>`でも、包んだ側に指定子がなければ既定のno_rollbackになります（6）。
+中で`scene_event`を送って答えを問い合わせる自作関数は、no_rollbackになります。`SendUp`や`SendDown`はv43.10のdigestで指定子が付いていないためです。`SpawnProp`を包んだ自作関数も同じで、`SpawnProp`自体は`<transacts>`でも、包んだ側に指定子がなければデフォルトのno_rollbackになります（6）。
 
 こういう関数を`if (T := Entity.QueryX(Agent)?)`のように呼ぶと3512になります。`Result := Entity.QueryX(Agent)`と通常の文で受けてから、`if (T := Result?)`にしましょう。
 
 ### 2. no_rollbackを含む処理は「成功イベント」側で行う
-開始時のハンドラのように`<transacts>`を求められるコールバックでは、判定だけにします。巻き戻せない本処理は、`SucceededEvent`のような成功・完了イベントを購読した側で行ってあげましょう。
+開始時のハンドラのように`<transacts>`を求められるコールバックでは、判定だけにします。ロールバックできない本処理は、`SucceededEvent`のような成功・完了イベントをサブスクライブした側で行ってあげましょう。
 
 `interactable_component`には、始まったときの`StartedEvent`と、完了したときの`SucceededEvent`があります。長押し（InteractDurationが0より大きい設定）では、この2つは別のタイミングで発火します。完了時の処理は、`OnStarted`や`StartedEvent`ではなく`SucceededEvent`に置いてください。
 
@@ -251,7 +251,7 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 #### 9-4. 実行時の動き
 まず、クライアントが1つの場合です。クライアントで動くのは、入力イベントと`TickEvents.PrePhysics`にSubscribeした`<predicts>`関数です。サーバーのループなどから呼んだ`<predicts>`関数、`dictate:`の中、そこから`spawn`した処理は、クライアントでは動きません。
 
-サーバーとクライアントが同じ`<predicts>`のvarを書き合うと、普通の実行順どおりサーバーの値が確定して、クライアントはそれに置き換わります。予測で書いた値が後から上書きされることはあっても、サーバー側の値が予測の値に巻き戻ることはありません。
+サーバーとクライアントが同じ`<predicts>`のvarを書き合うと、普通の実行順どおりサーバーの値が確定して、クライアントはそれに置き換わります。予測で書いた値が後から上書きされることはあっても、サーバー側の値が予測の値にロールバックされることはありません。
 
 予測で`+= 1`、サーバーだけで`+= 10`のように重ねても、予測の分が二重に足されることはありません。クライアントには「サーバーで確定した値＋まだ確定していない自分の入力」が表示されます。
 
@@ -265,7 +265,7 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 
 ゲームが終わって始め直されると（2人目が観戦画面から入り直したときに起きました）、仕掛けの`OnBegin`はもう一度走りますが、componentの`OnBeginSimulation`は走り直しませんでした。同じプレイヤーの`PlayerAddedEvent`が2回届いて、入力が二重につながることもありました。入力をつなぐときは、プレイヤーごとに「つないだかどうか」を覚えておきましょう。
 
-設計するときは、プレイヤーごとに違う値をクライアントだけに残す書き方は無い、と考えてください。公式ドキュメントでは、サーバーは、購読した物と`<predicts>`フィールドでたどれる物のうち、そのプレイヤーの範囲にある物を同期するとされています。プレイヤーごとに違う位置にしたいものは、プレイヤーごとに別のentity（や値）をサーバー側で持ちます。
+設計するときは、プレイヤーごとに違う値をクライアントだけに残す書き方は無い、と考えてください。公式ドキュメントでは、サーバーは、サブスクライブした物と`<predicts>`フィールドでたどれる物のうち、そのプレイヤーの範囲にある物を同期するとされています。プレイヤーごとに違う位置にしたいものは、プレイヤーごとに別のentity（や値）をサーバー側で持ちます。
 
 #### 9-5. 予測側からtransformを読み書きするときの規則
 v44.10のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に、`<predicts>`のコードからクライアントで呼んだときの規則が書かれています。
@@ -274,9 +274,9 @@ v44.10のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に�
 
 クライアントで`SetGlobalTransform`を呼ぶと手元のコピーだけが動き、後から複製された値で確定か補正がされます。キャラクターの移動のようにScene Graphの外が動かしているtransformは、クライアントから書いても受け付けられません（digestの説明、v44.10）。
 
-自分か祖先がentity以外のoriginに従っているtransformは、`<predicts>`からの読み書きを拒否されます。再シミュレーションで、そのoriginを巻き戻せないためです。
+自分か祖先がentity以外のoriginに従っているtransformは、`<predicts>`からの読み書きを拒否されます。再シミュレーションで、そのoriginをロールバックできないためです。
 
-`entity.IsInScene[]`は`<predicts>`から呼べます。entityの参照を持ち続けるコードは、読む前にこれで確かめてください。`player_input.GetInputEvents`は「サーバーのセットアップ中に購読し、`<predicts>`のハンドラはクライアントでも動く」と書かれています。
+`entity.IsInScene[]`は`<predicts>`から呼べます。entityの参照を持ち続けるコードは、読む前にこれで確かめてください。`player_input.GetInputEvents`は「サーバーのセットアップ中にサブスクライブし、`<predicts>`のハンドラはクライアントでも動く」と書かれています。
 
 ## やりがちな失敗
 3512を消すために判定の関数ごとno_rollbackにしてしまうと、呼び出し元を全部書き換える羽目になります。早めに「判定」と「実行」を分けておきましょう。`<suspends><decides>`を書こうとするのも、よくある失敗です。

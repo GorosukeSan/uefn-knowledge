@@ -1,7 +1,12 @@
 # lootable_component
 
-> Summary: A component for entities that can return loot on request.
+> Summary: The base of components that return contents on request.
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/LootPools`
+
+## When to use it
+To draw from a list of options, use the ready-made [basic_lootable_component](../basic_lootable_component/README.md). Derive from this type when you want to decide in some other way. For example, a chest that always gives a key the opener does not have can be made by writing `SelectLoot` yourself.
+
+If the opening code looks for `GetComponent[lootable_component]`, the same code opens chests that decide differently. It is `@experimental`, so published islands cannot use it (as of v44.10).
 
 ## Declaration
 ```verse
@@ -18,9 +23,6 @@ lootable_component<public> := class<final_super><abstract>(component):
 - `@experimental`: experimental feature. Cannot be used on published islands
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [SelectLoot](SelectLoot.md) | Returns loot entities, as determined by `Instigator`. Fails if a loot selection cannot be made. |
-
-## Notes
-- Experimental (`@experimental`) feature.
+| `SelectLoot` | Returns the content entities. The argument is who opened it, or `false`. Fails if nothing can be selected. |

@@ -36,6 +36,8 @@ open_counter_component<public> := class<final_super>(component):
 記録を`weak_map(player, …)`に残すときは、読み書きのたびに`IsActive[]`を確かめます。抜けた人の`player`を鍵にすると、失敗ではなく実行時エラーになって、処理が止まってしまうためです。待ったあとは、同じ人でも確かめ直します。この`weak_map`は島のセーブデータになり、公開したあとでは消せないので、形を決めてから作ります（[セーブデータの作り方](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)）。
 
 ## 動きと注意点
+`IsActive[]`は、抜けた瞬間に失敗へ変わるわけではありません。[PlayerRemovedEvent](../../Fortnite/fort_playspace/PlayerRemovedEvent.md)が届いた時点では、抜けた人でもまだ成功します（v44.10）。今いるかどうかは、`GetPlayers()`の一覧に入っているかを`GetPlayers().Find[Player]`で調べます。退出の片付けも、こちらで分けます。
+
 `player`は[entity](../entity/README.md)でもありますが、物を付ける先にはなりません。`AddComponents`も`AddEntities`も、エラーを出さずに無視されます（v44.10）。頭の上に明かりを付けるなら、キャラクターの`entity`に付けます（[人に物をくっつける](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)）。
 
 `AddTag`は使えます。キャラクターの`entity`と違ってリスポーンしても替わらないので、「この人は鍵を持っている」のような印は`player`に付けると残ります。
@@ -52,6 +54,6 @@ player<native><public> := class<unique><persistent><module_scoped_var_weak_map_k
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `IsActive` | 参加中で、まだ抜けていなければ成功します |
+| `IsActive` | `weak_map(player, …)`の鍵に使えるときに成功します。抜けた瞬間は、まだ成功します |
 | [ProjectWorldToViewport](ProjectWorldToViewport.md)（拡張） | ワールドの点が画面のどこに見えるかを返します |
 | `DeprojectViewportToWorld`（拡張） | 画面の点から奥へ向かう線の、始点と向きを返します |

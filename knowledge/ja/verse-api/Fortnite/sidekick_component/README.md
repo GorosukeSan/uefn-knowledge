@@ -1,7 +1,46 @@
 # sidekick_component
 
-> 要約: すべての Sidekick に共通する機能を管理するコンポーネント。ムードの上書き（`MoodOverride`）、ムード変更・リアクション再生のイベント、待機アニメの有効化などを持つ。
+> 要約: サイドキックの気分を決めたり、喜ぶ・踊るなどのリアクションをさせたりするcomponentです。NPCのサイドキックと、プレイヤーが連れているサイドキックに共通です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
+
+## 使いどころ
+実際に付いているのは、これを継承した次の2つです。どちらにも使う処理なら、引数の型を`sidekick_component`にしておけば1つで済みます。
+
+- NPCのサイドキック: [npc_sidekick_component](../npc_sidekick_component/README.md)
+- プレイヤーが装備しているサイドキック: [equipped_sidekick_component](../equipped_sidekick_component/README.md)
+
+## 使い方
+次の例は、ゴールしたときにサイドキックを踊らせて、踊り終わるまで待ちます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/Simulation }
+
+DanceAtGoal(Sidekick:sidekick_component)<suspends>:void =
+    if (Sidekick.PlayReaction[sidekick_reaction.Dance]):
+        race:
+            Sleep(10.0)
+            loop:
+                Finished := Sidekick.StopPlayReactionEvent.Await()
+                if (Finished = sidekick_reaction.Dance):
+                    break
+```
+
+`PlayReaction[]`は「やってほしい」と頼む関数で、すぐに始まるとは限りません。終わりを待つときは、`StopPlayReactionEvent`で、頼んだリアクションが終わったことを確かめます。始まらないまま待ち続けないように、時間の上限も付けています。
+
+## 動きと注意点
+### 気分
+サイドキックの気分は、ふだんはゲームの状況に合わせて変わります。`MoodOverride`に値を入れると、その気分のまま変わらなくなります。自動に戻すときは`false`を入れます。
+
+```verse
+set Sidekick.MoodOverride = option{sidekick_mood.Worried}
+```
+
+`ChangeMoodEvent`は、変わる前の気分と変わった後の気分を渡してきます。
+
+### 何もしていないときのしぐさ
+待っている間のしぐさは、最初から有効です。会話のシーンで動いてほしくないときは、`IdleAnticsEnabled`を`false`にします。
 
 ## 宣言
 ```verse
@@ -33,22 +72,21 @@ sidekick_component<native><public> := class<abstract><final_super><epic_internal
     var IdleAnticsEnabled<public>:logic = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}`（v38.00 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<public>:?sidekick_mood = external {}` | 通常、Sidekick はゲーム内の行動に応じて気分が変わる。この値を指定すると、Sidekick は渡した気分に固定され、自動の気分システムは上書きされる。 |
-| `ChangeMoodEvent` | `ChangeMoodEvent<native><public>:listenable(tuple(sidekick_mood, sidekick_mood))` | 内部の気分の仕組みや上書きによって、Sidekickの気分が変わるたびに通知する。以前の気分と新しい気分を返す。 |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Sidekick がリアクションの再生を始めたときに通知し、再生を始めたリアクションを返す。 |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<native><public>:listenable(sidekick_reaction)` | Sidekick がリアクションの再生を終えたときに通知し、再生したリアクションを返す。 |
-| `IdleAnticsEnabled` | `var IdleAnticsEnabled<public>:logic = external {}` | Sidekick のアンティック（個性を表す待機アニメーション）の有効・無効を切り替える。既定では有効。 |
+| `MoodOverride` | `?sidekick_mood` | 気分を固定する。`false`なら自動 |
+| `IdleAnticsEnabled` | `logic` | 待っている間のしぐさをするか |
+| `ChangeMoodEvent` | `listenable(tuple(sidekick_mood, sidekick_mood))` | 気分が変わった（前、後） |
+| `StartPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが始まった |
+| `StopPlayReactionEvent` | `listenable(sidekick_reaction)` | リアクションが終わった |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `GetMood` | サイドキックの現在のムード（`sidekick_mood`）を返す。 |
-| `PlayReaction` | サイドキックに指定のリアクションを再生するよう要求する。すぐに再生されるとは限らず、監視には `StartPlayReactionEvent` を使う。サイドキックがそのリアクションを再生できない場合は失敗する（`<decides>`）。 |
+| `PlayReaction` | リアクションを頼む。そのサイドキックができないものなら失敗する |
+| `GetMood` | 今の気分を返す |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは使えない。
+## 関連
+- [sidekick_reaction](../sidekick_reaction/README.md)
+- [sidekick_mood](../sidekick_mood/README.md)

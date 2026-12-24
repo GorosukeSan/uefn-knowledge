@@ -1,7 +1,30 @@
 # float_range
 
-> Summary: A range with a minimum and maximum value. For a value to fall inside of this range, the min value must be less than or equal to the max value.
+> Summary: A struct that holds a minimum and a maximum as a pair.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## How to use it
+It keeps a span such as "spawn every 2 to 5 seconds" together instead of in two variables. It has no functions to test or clamp a value (v44.10), so pass the two numbers to [Clamp](../Verse/Clamp.md) and similar functions.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Random }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+wave_spawner_component<public> := class<final_super>(component):
+    Interval:float_range = float_range{Minimum := 2.0, Maximum := 5.0}
+
+    OnSimulate<override>()<suspends>:void =
+        loop:
+            Sleep(GetRandomFloat(Interval.Minimum, Interval.Maximum))
+            Print("spawn")
+```
+
+It is `@experimental`, so you cannot use it in a published island. There, a struct of your own with the same two fields does the job.
+
+## Behavior and notes
+Swapping the minimum and maximum is not an error; the values are stored as given (v44.00). `Clamp` copes with the swapped order, but a comparison you write yourself becomes a range nothing falls into. Both default to `0.0`.
 
 ## Declaration
 ```verse
@@ -14,33 +37,8 @@ float_range<native><public> := struct<concrete>:
     Maximum<native><public>:float = external {}
 ```
 
-- `@experimental`: experimental feature. Cannot be used on published islands
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Minimum` | `Minimum<native><public>:float = external {}` |  |
-| `Maximum` `@editable` | `Maximum<native><public>:float = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Default of float_range{} and when created with Minimum > Maximum` → `default=(0.000000,0.000000) reversed=(2.000000,1.000000)`
-- v44.00: `A different construction: set Minimum > Maximum on a var with a default value, put it in an array and read it, return it through a function` → `set after default (3.000000,1.000000) | inArray (9.000000,-9.000000) | through function (7.000000,6.000000)`
-- v44.00: `Boundary inputs: Minimum = Maximum, reversed order of negative values (-1, -5), and reversed order of Inf and -Inf` → `equal (2.000000,2.000000) | negative reversed (-1.000000,-5.000000) | Inf reversed (Inf,-Inf)`
-
-## Specification
-- A struct of `/Verse.org/SceneGraph` (`@experimental`). It has only two fields, `Minimum:float` and `Maximum:float`, and both default to 0.0.
-- There is no value checking at construction (Minimum > Maximum, Inf and NaN are accepted as is; UEFN, in the editor).
-- The digest comment "for a value to be in the range, min <= max must hold" is a precondition for the users of the range (engine functions); the struct itself does not enforce it.
-- There is no function to check whether a value is in a range or to Clamp to a range as of v43.12 (write `Clamp(X, R.Minimum, R.Maximum)` yourself. [Clamp](../Verse/Clamp.md) reorders the two ends, so it can be used as is even with a reversed float_range).
-
-## Notes
-- Creating it with Minimum > Maximum is not an error; the values are kept as they are.
-- Because it is `@experimental`, it cannot be used in a published island.
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-InRange(X:float, R:float_range)<computes><decides>:void =
-    X >= Min(R.Minimum, R.Maximum)
-    X <= Max(R.Minimum, R.Maximum)
-```
+| `Minimum` | `float` | The lower end |
+| `Maximum` | `float` | The upper end |

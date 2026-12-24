@@ -1,7 +1,17 @@
 # widget_visibility
-
-> 要約: `widget.SetVisibility` で、ウィジェットをどう表示するかを決める列挙型。
+> 要約: 部品を見せるか、場所だけ残して隠すか、場所ごと詰めて隠すかを選ぶ値です。`widget.SetVisibility`に渡します。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 値の選び方
+| 値 | 見えるか | 場所 | 合う場面 |
+| --- | --- | --- | --- |
+| `Visible` | 見える | 取る | ふだんの表示。何も設定しないときの値 |
+| `Hidden` | 見えない | 取ったまま | 「コインが足りない」のような、出たり消えたりする一言 |
+| `Collapsed` | 見えない | 詰める | 一覧から使わない行を無くすとき |
+
+`stack_box`の中で比べると違いがよく分かります。`Collapsed`にすると下の行が上がってくるので、隠すたびにボタンの位置がずれて困る場所では`Hidden`にします。
+
+親を隠すと中の部品も見えなくなりますが、子の`GetVisibility()`は子自身の値を返します。`Visible`が返っても、画面に見えているとは限りません（[widget](../widget/README.md)）。
 
 ## 宣言
 ```verse
@@ -14,10 +24,3 @@ widget_visibility<native><public> := enum:
     # The `widget` is invisible and occupies layout space.
     Hidden
 ```
-
-## 実機での挙動
-- v44.00: `既定 → 親を Collapsed → 親を Hidden → 親を Visible → 子を Collapsed（子・親の GetVisibility）` → `start child=Visible parent=Visible | parentCollapsed child=Visible parent=Collapsed | parentHidden child=Visible parent=Hidden | parentVisible child=Visible parent=Visible | childCollapsed child=Collapsed parent=Visible`
-
-## 仕様（宣言）
-- `Visible`: 見えて、レイアウトの場所も取る。既定値（実機: 何も設定しない widget の `GetVisibility` は `Visible`）。
-- 親に `Hidden` / `Collapsed` を設定しても、子の `GetVisibility` は子自身の値（既定 `Visible`）のまま（実機）。

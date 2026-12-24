@@ -53,7 +53,7 @@ BuildAllを挟まずに古いdigestを見ると、`AddVerseField`の成功が返
 
 それでも生成クラスやdigestに出ないときは、[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の7b（WBPをアセットエディタで開いてからCompile → 保存 → BuildAll）の手順です。新規に作ったWBPには、`OpenEditorForAsset`を含む追加の手順が要ります（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の1）。
 
-フィールドの既定値は型で扱いが違います。texture型は`EditVerseField(newDefaultValue)`で入れます。message型は、MCPから入れても空のままです（v43.00）。配置ごとに固定の文言を出すなら、WBPを複製してTextBlockに直接書きます（[WorldSpaceWidgets](WorldSpaceWidgets.md)の5）。また、v43.00では開き直した後にVerseフィールドが生成クラスから消えて、3506になったことがあります（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の8）。
+フィールドのデフォルト値は型で扱いが違います。texture型は`EditVerseField(newDefaultValue)`で入れます。message型は、MCPから入れても空のままです（v43.00）。配置ごとに固定の文言を出すなら、WBPを複製してTextBlockに直接書きます（[WorldSpaceWidgets](WorldSpaceWidgets.md)の5）。また、v43.00では開き直した後にVerseフィールドが生成クラスから消えて、3506になったことがあります（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の8）。
 
 Verseフィールドを外すときは、`RemoveVerseField`の前後に`ListWidgetViewBindings` / `RemoveWidgetViewBinding`でView Bindingも外してください。残っていると「プロパティ パス … Noneが無効」（日本語表示のエディタでの文言）でコンパイルに失敗します。
 
@@ -71,7 +71,7 @@ Verseフィールドを外すときは、`RemoveVerseField`の前後に`ListWidg
 
 これで、エディタで配線したときと同じFunction形（SelfContext）になります。実行先に内部変数名の`VerseFieldInternalVariable_<名>`を渡すとProperty扱いになり、ボタンが反応しません。
 
-引数付きeventの引数の値は、MCPから書けません。毎回手で作らず、配線済みのWidgetを`AssetTools.duplicate`すると、view eventとピンの既定値ごと引き継がれます。`RenameWidget`にも追従します。
+引数付きeventの引数の値は、MCPから書けません。毎回手で作らず、配線済みのWidgetを`AssetTools.duplicate`すると、view eventとピンのデフォルト値ごと引き継がれます。`RenameWidget`にも追従します。
 
 すでにある配線は、BlueprintViewの`events`要素を`get_properties(["eventPath","destinationPath","savedPins"])`で読めます。`ListWidgetViewEvents`の方は、張れる候補の一覧です。作り直しや削除の手順は、[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4・5にあります。
 

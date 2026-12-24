@@ -33,7 +33,7 @@ world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world
 subsystem = unreal.get_world_subsystem(world, unreal.SmartObjectSubsystem)
 
 request = unreal.SmartObjectRequest()
-# 既定の QueryBox は大きさゼロなので、必ず広げる
+# デフォルトの QueryBox は大きさゼロなので、必ず広げる
 request.set_editor_property("query_box", unreal.Box(
     unreal.Vector(-1000, -1000, -1000), unreal.Vector(1000, 1000, 1000)))
 
@@ -42,7 +42,7 @@ for result in results or []:
     print(result)
 ```
 
-PIEのサーバー側ワールドで、スロットを検索する例です。注目してほしいのは`QueryBox`を広げている所で、既定は大きさゼロなので、**広げないと0件です。**
+PIEのサーバー側ワールドで、スロットを検索する例です。注目してほしいのは`QueryBox`を広げている所で、デフォルトは大きさゼロなので、**広げないと0件です。**
 
 BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約は`mark_smart_object_slot_as_claimed`で、**戻り値の予約ハンドルは必ず持っておき、終わったら`mark_smart_object_slot_as_free`を呼んでください。** ちなみに、定義のスロットは`set_editor_property`ではなく`import_text`で書き込みます。
 
@@ -56,19 +56,19 @@ BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約
 
 ## World Partitionで遠くのものも見つける
 
-コンポーネントの`bCanBePartOfCollection`（既定false）をtrueにします。常時ロードの場所に`SmartObjectPersistentCollection`を置いて、コレクションのビルダーを実行してください。こうすると、アクタがアンロードされても予約状態が残ります。
+コンポーネントの`bCanBePartOfCollection`（デフォルトfalse）をtrueにします。常時ロードの場所に`SmartObjectPersistentCollection`を置いて、コレクションのビルダーを実行してください。こうすると、アクタがアンロードされても予約状態が残ります。
 
 ## 予約したのに奪われる
 
 スロットの状態は`Free` → `Claimed` → `Occupied`と進みます。予約には優先度があるので、**高い優先度のClaimは、低い優先度で予約済みのスロットを奪えます。** 奪われたことは、無効化コールバックを登録していないと分かりません。
 
-検索結果には、既定では予約済みと無効のスロットは出てきません。利用者タグ、ActivityTagsへのクエリ、BehaviorDefinitionの型などで絞れます。1件だけ返す検索は、番号の若いスロットを返すとは限りません。
+検索結果には、デフォルトでは予約済みと無効のスロットは出てきません。利用者タグ、ActivityTagsへのクエリ、BehaviorDefinitionの型などで絞れます。1件だけ返す検索は、番号の若いスロットを返すとは限りません。
 
 ## ハマりやすい所
 
 **クライアントにはSubsystemがありません。** サーバーで決めて、結果をレプリケートしてあげます。また、**BehaviorDefinitionの無いスロットは、予約できても使用中にできません。**
 
-タグの合成方針は、既定がOverrideです。スロットに1つでもタグを入れると、定義側のタグは無視されます。両方使いたい場合はCombineにしてください。プロジェクト設定を変えても、既存アセットは変わりません。
+タグの合成方針は、デフォルトがOverrideです。スロットに1つでもタグを入れると、定義側のタグは無視されます。両方使いたい場合はCombineにしてください。プロジェクト設定を変えても、既存アセットは変わりません。
 
 登録されないときは、次の所を見てみましょう。定義の検証に失敗したオブジェクトは黙って登録されないので、ログの`LogSmartObject`を確認します。`ai.smartobject.DisableRuntime`が有効な場合も、何も登録されません。
 

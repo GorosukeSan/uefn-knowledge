@@ -1,7 +1,29 @@
 # Simulation.GetSimulationElapsedTime
 
-> Summary: Get the seconds that have elapsed since the world began simulating
+> Summary: Returns the seconds since the world began simulating. Subtract two calls to measure elapsed time.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Simulation`
+
+## How to use it
+Remember the time at the start and subtract at the end.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+lap_timer := class:
+    var StartSeconds:float = 0.0
+
+    Start():void =
+        set StartSeconds = GetSimulationElapsedTime()
+
+    GetLapSeconds()<transacts>:float =
+        GetSimulationElapsedTime() - StartSeconds
+```
+
+Do the same for time remaining: compute the limit minus the elapsed time each time. That stays accurate, unlike subtracting one second at a time.
+
+## Behavior and notes
+It starts over for each new session, so do not save it for the next one. For dates, or the time since someone last played, use [GetSecondsSinceEpoch](../Verse/GetSecondsSinceEpoch.md).
 
 ## Declaration
 ```verse
@@ -9,18 +31,5 @@
 GetSimulationElapsedTime<native><public>()<transacts>:float
 ```
 
-## Properties (from the declaration)
-- `<transacts>`: when called in a failure context, side effects are rolled back on failure
-
-## Behavior in the editor
-- v44.00: `Difference with a 0.5-second Sleep in between` → `diff=0.500906 positive=true`
-- v44.00: `Difference between GetSecondsSinceEpoch and GetSimulationElapsedTime across Sleep(1.5). Advance during Sleep(0.0) and Sleep(-1.0)` → `epoch=1.512000 sim=1.511297 zero=0.033390 negative=0.000000`
-
-## Example
-```verse
-using { /Verse.org/Simulation }
-Elapsed()<suspends>:float =
-    Start := GetSimulationElapsedTime()
-    Sleep(0.5)
-    GetSimulationElapsedTime() - Start
-```
+## Related
+- [Sleep](Sleep.md)

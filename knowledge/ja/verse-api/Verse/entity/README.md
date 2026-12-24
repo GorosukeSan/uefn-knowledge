@@ -207,7 +207,7 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags,
 | `FindAncestorEntitiesWithTag`（拡張） | 祖先から、指定したtagの付いた`entity`を探します |
 | `FindAncestorComponents`（拡張） | 祖先に付いている、指定した型の`component`を集めます |
 | [FindOverlapHits](FindOverlapHits.md)（拡張） | その場所で重なる相手を調べます |
-| [FindSweepHits](FindSweepHits.md)（拡張） | 動かしたら当たる相手を、近い順に調べます |
+| [FindSweepHits](FindSweepHits.md)（拡張） | 動かしたら当たる相手を、近い順に調べます。[レイキャスト](../../../uefn/02_SceneGraphDesign/Raycast.md)にも使います |
 | [FindPath](FindPath.md)（拡張） | 2点の間を歩く経路を探します（`@experimental`） |
 | [AddComponents](AddComponents.md) | `component`を付けます。シーンにいれば、すぐに動き出します |
 | [AddEntities](AddEntities.md) | 子を足します。別の親がいる子は付け替えます |

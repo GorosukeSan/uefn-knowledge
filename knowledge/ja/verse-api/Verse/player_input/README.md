@@ -35,7 +35,7 @@ crouch_signal_device := class(creative_device):
     WatchPlayer(Player:player)<suspends>:void =
         race:
             WatchCrouch(Player)
-            WaitUntilInactive(Player)
+            WaitUntilLeft(Player)
 
     WatchCrouch(Player:player)<suspends>:void =
         Input := WaitForInput(Player)
@@ -51,10 +51,10 @@ crouch_signal_device := class(creative_device):
                 return Input
             Sleep(0.5)
 
-    WaitUntilInactive(Player:player)<suspends>:void =
+    WaitUntilLeft(Player:player)<suspends>:void =
         loop:
             Sleep(1.0)
-            if (not Player.IsActive[]):
+            if (not GetPlayspace().GetPlayers().Find[Player]):
                 break
 ```
 
@@ -62,7 +62,7 @@ crouch_signal_device := class(creative_device):
 
 `GetPlayerInput[]`は、参加した直後には失敗することがあります。1回であきらめると、その人の操作だけずっと受け取れなくなるので、取れるまで繰り返しています。
 
-島を出た人の処理は、`race`のもう一方の`WaitUntilInactive`が終わらせます。`Subscribe`で受ける場合は、返ってきた`cancelable`を持っておき、同じタイミングで`Cancel()`してください。
+島を出た人の処理は、`race`のもう一方の`WaitUntilLeft`が終わらせます。`Subscribe`で受ける場合は、返ってきた`cancelable`を持っておき、同じタイミングで`Cancel()`してください。
 
 ## 入力マッピング
 操作のイベントは、その操作を含む入力マッピングが有効な間だけ届きます。ジャンプやしゃがみなど、キャラクターの操作は最初から有効です。

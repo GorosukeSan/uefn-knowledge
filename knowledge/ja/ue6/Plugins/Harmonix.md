@@ -11,7 +11,7 @@ HarmonixはMetaSoundの上でMIDIを扱うプラグインです。MIDIファイ�
 
 曲に合わせる方法は2つあります。MetaSoundの中だけで拍に合わせてTriggerを出すか、ゲーム側でMusic Clockを読んで、イベントや時刻の問い合わせに使うかです。
 
-Harmonixと、依存するMusic EnvironmentはどちらもExperimentalで、既定は無効です。`.uproject`で有効にして再起動すれば使えて、MetaSoundも一緒に有効になります。
+Harmonixと、依存するMusic EnvironmentはどちらもExperimentalで、デフォルトは無効です。`.uproject`で有効にして再起動すれば使えて、MetaSoundも一緒に有効になります。
 
 ## 使い方
 
@@ -44,7 +44,7 @@ PythonからPIE中の時計を読む例です。`Start`の直後のフレーム�
 
 | やりたいこと | 使うもの |
 |---|---|
-| 曲を鳴らして拍に合わせる | `DriveMethod = MetaSound`（既定）と出力`MIDI Clock` |
+| 曲を鳴らして拍に合わせる | `DriveMethod = MetaSound`（デフォルト）と出力`MIDI Clock` |
 | 音を鳴らさずテンポだけ欲しい | `DriveMethod = WallClock`と`TempoMap`（MIDIファイル） |
 | コードだけで作る | `CreateMetasoundDrivenMusicClock` / `CreateWallClockDrivenMusicClock` |
 | マテリアルを拍で光らせる | Music TempometerコンポーネントとMaterial Parameter Collection |
@@ -59,10 +59,10 @@ PythonからPIE中の時計を読む例です。`Start`の直後のフレーム�
 |---|---|---|
 | `AudioRenderTime` | いま音を作っている位置 | 次の音楽イベントの予約 |
 | `ExperiencedTime` | プレイヤーがいま聞いて見ている位置（遅延の校正済みなら） | 入力の判定 |
-| `VideoRenderTime` | 画面に出る時刻。関数と拍イベントの既定 | 見た目の同期 |
+| `VideoRenderTime` | 画面に出る時刻。関数と拍イベントのデフォルト | 見た目の同期 |
 | `RawAudioRenderTime` | なめらかにする前の値 | デバッグ |
 
-拍イベントの時刻は、既定で`VideoRenderTime`です。入力の判定には`ExperiencedTime`を使いましょう。
+拍イベントの時刻は、デフォルトで`VideoRenderTime`です。入力の判定には`ExperiencedTime`を使いましょう。
 
 校正をしていない状態では、VideoRender / AudioRender / Experiencedは同じ値になり、Rawだけが10〜40 msずれました。
 
@@ -78,7 +78,7 @@ UE6では、エンジン全体の`UMusicClockSourceManager`への登録は非推
 
 ## 落とし穴
 
-MetaSoundの出力名は、既定で`MIDI Clock`です。違う名前の場合は、`MetasoundOutputName`を合わせてください。
+MetaSoundの出力名は、デフォルトで`MIDI Clock`です。違う名前の場合は、`MetasoundOutputName`を合わせてください。
 
 `MetasoundsAudioComponent`はエディタやPythonから書けません。同じアクターのAudioComponentを使うか、`ConnectToMetasoundOnAudioComponent`で接続します。
 

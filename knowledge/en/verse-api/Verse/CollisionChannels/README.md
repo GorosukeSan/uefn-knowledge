@@ -41,7 +41,9 @@ Put the finished profile into `CollisionProfile` of a shape such as `collision_s
 These six are all there is for now, and you cannot add your own.
 
 ## Behavior and notes
-The reaction is the weaker of the two sides' settings. Even if you return `Block`, the other side passes through if it says `Ignore`. When something is not stopped as expected, check the other side's profile too.
+In a shape passed to `FindSweepHits` or `FindOverlapHits`, the profile did not change what is hit (v44.10 and v44.00). Filter the results with conditions instead ([Casting a ray](../../../uefn/02_SceneGraphDesign/Raycast.md)).
+
+According to the digest, the reaction is the weaker of the two sides' settings. Even if you return `Block`, the other side passes through if it says `Ignore`. When something is not stopped as expected, check the other side's profile too.
 
 The eight ready-made profiles use only `stationary`, `dynamic` and `visibility` as their own channel (v44.00).
 

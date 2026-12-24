@@ -1,7 +1,39 @@
 # physics_tree_device
 
-> 要約: 切り倒せて、プレイヤー・乗り物・クリーチャー・構造物にダメージを与える物理ツリーのデバイス。`physics_object_base_device` を継承する。
+> 要約: 切り倒せる木です。倒れた丸太が、人・乗り物・クリーチャー・建物にダメージを与えます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+倒して橋や障害物にする木、敵の上に落とす罠に使います。坂を転がる岩なら[physics_boulder_device](../physics_boulder_device/README.md)です。
+
+## 使い方
+木は、倒れると「丸太」と「切り株」に分かれ、それぞれ別に壊れます。次の例は、切り倒されてから30秒後に残りを片付け、木を元に戻します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+regrowing_tree_device := class(creative_device):
+
+    @editable
+    Tree:physics_tree_device = physics_tree_device{}
+
+    @editable
+    RegrowSeconds:float = 30.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Tree.TreeKnockedDownEvent.Await()
+            Sleep(RegrowSeconds)
+            Tree.DestroyLog()
+            Tree.DestroyStump()
+            Tree.SpawnObject()
+```
+
+丸太を消しても、切り株は一緒に消えません。両方を片付けてから`SpawnObject`を呼びます。
+
+プレイヤーに切らせず、合図で倒すこともできます。`ReleaseLog`を呼ぶと、立っている木から丸太を切り離します。
 
 ## 宣言
 ```verse
@@ -30,16 +62,16 @@ physics_tree_device<public> := class<concrete><final>(physics_object_base_device
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `TreeSpawnedEvent` | `TreeSpawnedEvent<public>:listenable(tuple()) = external {}` | 木が出現したときに通知する。 |
-| `LogDestroyedEvent` | `LogDestroyedEvent<public>:listenable(tuple()) = external {}` | 木からできた丸太が破壊されたときに通知する。 |
-| `StumpDestroyedEvent` | `StumpDestroyedEvent<public>:listenable(tuple()) = external {}` | 木からできた切り株が破壊されたときに通知する。 |
-| `TreeKnockedDownEvent` | `TreeKnockedDownEvent<public>:listenable(tuple()) = external {}` | 木が倒れるのに十分なダメージを受けたときに通知する。 |
+| `TreeSpawnedEvent` | `listenable(tuple())` | 木が出たときに届く。 |
+| `LogDestroyedEvent` | `listenable(tuple())` | 丸太が壊れたときに届く。 |
+| `StumpDestroyedEvent` | `listenable(tuple())` | 切り株が壊れたときに届く。 |
+| `TreeKnockedDownEvent` | `listenable(tuple())` | ダメージがたまって木が倒れたときに届く。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `ReleaseLog` | 木から丸太を切り離す（丸太がある場合）。 |
-| `DestroyLog` | 現在の丸太を破壊する。 |
-| `DestroyStump` | 現在の切り株を破壊する。 |
+| `ReleaseLog` | 木から丸太を切り離す。 |
+| `DestroyLog` | 今ある丸太を壊す。 |
+| `DestroyStump` | 今ある切り株を壊す。 |

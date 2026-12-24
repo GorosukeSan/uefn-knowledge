@@ -82,7 +82,7 @@ menu_focus_device := class(creative_device):
             block:
                 AwaitLeave(Player)
                 false
-        if (Player.IsActive[]):
+        if (GetPlayspace().GetPlayers().Find[Player]):
             PlayerUI.RemoveWidget(Root)
         if (Confirmed?):
             Print("confirmed")

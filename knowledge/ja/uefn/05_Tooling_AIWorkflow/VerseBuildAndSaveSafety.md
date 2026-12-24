@@ -83,7 +83,7 @@ v43.00のMCPでは、セッション中の`SessionToolset.PushChanges(bVerseOnly
 UEFNの外で動くVerse型チェッカーは速くて便利です。ただ、次のものはUEFNのBuildAllでだけエラーになります（v43.10）。
 
 - 「関数を引数で受けて`Subscribe`に渡す」共通ヘルパーは、UEFNで3502になります。サブスクライブは呼び出し側に直接書きます。
-- `description_component`の派生で、messageの既定値を上書きした場合と、足したフィールド名が既存の名前と衝突した場合にもエラーになります（[01_VerseLanguage/InheritanceAndOverride](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
+- `description_component`の派生で、messageのデフォルト値を上書きした場合と、足したフィールド名が既存の名前と衝突した場合にもエラーになります（[01_VerseLanguage/InheritanceAndOverride](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
 
 さらに、ダイジェストを読むだけの型チェッカーでは検出できない衝突が2つあります（v44.00）。
 

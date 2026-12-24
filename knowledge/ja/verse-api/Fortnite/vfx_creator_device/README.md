@@ -1,7 +1,58 @@
 # vfx_creator_device
 
-> 要約: 独自のビジュアルエフェクトを作ってカスタマイズするデバイス。`vfx_spawner_device` が用意済みエフェクトから選ぶのに対し、より自由度が高い。
+> 要約: 粒子の形や色を詳細パネルで決めて、自分のエフェクトを作るデバイスです。その場で出すことも、プレイヤーに付けることもできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+Niagaraを使わずに、オーラや煙などの簡単なエフェクトを作りたいときに使います。用意されたものから選ぶだけでよければ[vfx_spawner_device](../vfx_spawner_device/README.md)が手軽です。凝った物はNiagaraで作ります（[Niagaraとキャラクターのエフェクト](../../../uefn/03_UI_Presentation/NiagaraAndCharacterVFX.md)）。
+
+## 使い方
+祭壇に触れた人に、10秒だけオーラを付けます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+altar_aura_device := class(creative_device):
+
+    @editable
+    Altar:button_device = button_device{}
+
+    # Stick to Player をオンにしておく
+    @editable
+    Aura:vfx_creator_device = vfx_creator_device{}
+
+    @editable
+    AuraSeconds:float = 10.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            Agent := Altar.InteractedWithEvent.Await()
+            spawn{GiveAura(Agent)}
+
+    # 人ごとに 10 秒を数える
+    GiveAura(Agent:agent)<suspends>:void =
+        Aura.Begin(Agent)
+        Sleep(AuraSeconds)
+        Aura.End(Agent)
+```
+
+待つ処理を`spawn`しているので、10秒の間にほかの人が触れても、その人にもオーラが付きます。同じ人が途中で触れ直した場合は、最初に触れてから10秒で消えます。
+
+人を渡す関数は、詳細パネルの「プレイヤーに付着」（*Stick to Player*）をオンにしたときだけ働きます。デフォルトはオフです。「有効時にエフェクトを開始」（*Start Effects When Enabled*）はデフォルトでオンなので、触れるまで何も出したくないときはオフにします。どの関数も成否を返さないので、「何も起きない」ときはまず「プレイヤーに付着」を見ます。
+
+| したいこと | デバイスの場所 | 1人 | 全員 |
+| --- | --- | --- | --- |
+| 出す | `Begin()` | `Begin(Agent)` | `BeginForAll()` |
+| 止める | `End()` | `End(Agent)` | `EndForAll()` |
+| 出す・止めるを切り替える | `Toggle()` | `Toggle(Agent)` | `ToggleForAll()` |
+| その場で固める・また動かす | `TogglePause()` | `TogglePause(Agent)` | `TogglePauseForAll()` |
+
+### 外して、元の場所に戻す
+`End`はエフェクトを止めます。`Remove`は人から外したうえで、デバイスの場所で流し続けます。「持っていた聖火を台に戻す」ような見せ方なら`Remove`、消したいだけなら`End`です。
+
+出ているかどうかを返す関数はないので（v44.10）、`Toggle`を何か所からも呼ぶと、どちらの状態か分からなくなります。状態を決めたい所では`Begin`と`End`を使います。
 
 ## 宣言
 ```verse
@@ -65,23 +116,22 @@ vfx_creator_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスを有効にする。 |
-| `Disable` | このデバイスを無効にする。 |
-| `ToggleEnabled` | `Enable` と `Disable` を切り替える。 |
-| `Begin` | エフェクトの再生を開始する。`Agent` を取るオーバーロードもある。 |
-| [BeginForAll](BeginForAll.md) | すべての `agent` の位置でエフェクトを開始する。 |
-| `End` | エフェクトの再生を終了する。`Agent` を取るオーバーロードもある。 |
-| [EndForAll](EndForAll.md) | すべての `agent` の位置でエフェクトを終了する。 |
-| `Toggle` | `Begin` と `End` を切り替える。`Agent` を取るオーバーロードもある。 |
-| `ToggleForAll` | `BeginForAll` と `EndForAll` を切り替える。 |
-| `TogglePause` | エフェクトが再生中なら一時停止し、一時停止中なら再開する。一時停止するとエフェクトはその場で静止する。`Agent` を取るオーバーロードもある。 |
-| `TogglePauseForAll` | すべての `agent` の位置で、エフェクトが再生中なら一時停止し、一時停止中なら再開する。一時停止するとエフェクトはその場で静止する。 |
-| [Remove](Remove.md) | `Agent` からエフェクトを切り離し、デバイスの位置で再生を続ける。 |
-| [RemoveFromAll](RemoveFromAll.md) | すべての `agent` からエフェクトを切り離し、デバイスの位置で再生を続ける。 |
-| [SpawnAt](SpawnAt.md) | `Agent` の位置にエフェクトをスポーンする。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `ToggleEnabled` | 有効と無効を切り替える。 |
+| `Begin` | 出し始める。`Agent`を渡すと、その人の位置で出す（*Stick to Player*がオンのときだけ）。 |
+| `BeginForAll` | 全員の位置で出し始める（*Stick to Player*がオンのときだけ）。 |
+| `End` | 止める。`Agent`を渡すと、その人の分だけ（*Stick to Player*がオンのときだけ）。 |
+| `EndForAll` | 全員の分を止める（*Stick to Player*がオンのときだけ）。 |
+| `Toggle` | `Begin`と`End`を切り替える。 |
+| `ToggleForAll` | `BeginForAll`と`EndForAll`を切り替える。 |
+| `TogglePause` | その場で固めるか、また動かす。`Agent`を渡すと、その人の分だけ。 |
+| `TogglePauseForAll` | 全員の分を、その場で固めるか、また動かす。 |
+| `Remove` | 渡した人から外し、デバイスの場所で流し続ける（*Stick to Player*がオンのときだけ）。 |
+| `RemoveFromAll` | 全員から外し、デバイスの場所で流し続ける（*Stick to Player*がオンのときだけ）。 |
+| `SpawnAt` | 渡した人の位置にエフェクトを出す（*Stick to Player*がオンのときだけ）。 |
 
-## 実機での挙動
-- v44.00: `Enable（置いたまま呼べるか）` → `no error`
-<!-- CHK:BEGIN -->
+## 関連
+- [Niagaraとキャラクターのエフェクト](../../../uefn/03_UI_Presentation/NiagaraAndCharacterVFX.md)

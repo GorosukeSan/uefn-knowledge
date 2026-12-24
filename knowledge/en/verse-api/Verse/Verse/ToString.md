@@ -1,7 +1,29 @@
 # Verse.ToString
 
-> Summary: Makes a `string` representation of `Val`.
+> Summary: Turns a number or character into a string. Writing `"{Value}"` gives the same result.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+Inside a sentence, `"{Value}"` is shorter. Use `ToString` when you want just the value as a string, for example to turn an array of numbers into an array of strings.
+
+A `float` always has six decimals: `1.5` becomes `1.500000`. To show fewer, split it into the whole part and the decimals yourself.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Shows a value of 0 or more with one decimal: 12.34 becomes "12.3"
+FormatOneDecimal(Value:float)<transacts><decides>:string =
+    Tenths := Round[Value * 10.0]
+    Whole := Floor(Tenths / 10)
+    Fraction := Mod[Tenths, 10]
+    "{Whole}.{Fraction}"
+```
+
+## Behavior and notes
+- Large values show every digit, as in `100000000000000000000.000000`. `NaN` and `Inf` appear as `NaN` and `Inf` (v44.00).
+- Two values that print the same may still differ, because anything past the sixth decimal is hidden.
+- When you pass a number as an argument of a `message`, it is formatted for the player's language, with separators and so on ([Localize](Localize.md)).
 
 ## Declaration
 ```verse
@@ -18,30 +40,6 @@ ToString<public>(String:string)<computes><predicts>:string = external {}
 ToString<native><public>(Character:char)<computes><predicts>:string
 ```
 
-- Overloads: 4
-
-## Properties (from the declaration)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-- `<computes>`: pure computation
-
-## Behavior in the editor
-- v44.00: `ToString(1.5), (0.1), (-3), (1.0e20), NaN, infinity` → `f=1.500000 f2=0.100000 i=-3 big=100000000000000000000.000000 nan=NaN inf=Inf`
-
-## Specification
-  - NaN → `NaN`, +Inf → `Inf`, -Inf → `-Inf`.
-  - Large values are not shown in exponent notation; all digits are shown (`1.0e20` → `100000000000000000000.000000`; the maximum float is 309 digits).
-  - Digits from the 7th decimal place are rounded (`0.0000005` → `0.000000`, `0.0000015` → `0.000002`). The binary value is rounded as is, so the direction for values that look like .5 in decimal is not consistent.
-  - -0.0 is `0.000000` (as a Verse value, there is no distinction between -0.0 and 0.0). A small negative value becomes `-0.000000` (`-0.0000001`).
-- int version: equivalent to `Printf("%lld")`. `<computes>`.
-
-## Notes
-- When using it for display, format the digits yourself (for example, turn `Round[X * 100.0]` into an int before making it a string). Since it is fixed at 6 digits, extra 0s are added, as with `1.500000`.
-- Even if the display is the same, the values are not necessarily the same (`0.1 + 0.2` is shown as `0.300000` but is not equal to 0.3).
-
-## Example
-```verse
-IntStr(I:int)<computes>:string = ToString(I)
-FloatStr(F:float)<reads>:string = ToString(F)
-Percent(Part:float, Whole:float)<reads>:string =
-    if (Whole <> 0.0, P := Round[Part / Whole * 100.0]) then "{P}%" else "-"
-```
+## Related
+- [Join](Join.md)
+- [How to build `<localizes>` messages and their constraints](../../../uefn/01_VerseLanguage/LocalizedMessages.md)

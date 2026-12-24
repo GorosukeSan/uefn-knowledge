@@ -1,7 +1,38 @@
 # emp_volume_hazard_rocketracing_device
 
-> 要約: Rocket Racing の乗り物を減速させる設定可能な EMP ボリューム型ハザード。
+> 要約: 範囲に入ったRocket Racingの乗り物を減速させる仕掛けです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+Rocket Racingのコースで、避けて走らせたい場所に置きます。加速させる[boost_pad_rocketracing_device](../boost_pad_rocketracing_device/README.md)と対になるデバイスで、関数とイベントの名前も同じです。2つを交互に切り替える関門の例は、そちらのページにあります。
+
+## 使い方
+先頭の1台がかかると5秒だけ止まり、後続を通す使い方です。追い抜きのきっかけになります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+leader_penalty_device := class(creative_device):
+
+    @editable
+    EmpHazard:emp_volume_hazard_rocketracing_device = emp_volume_hazard_rocketracing_device{}
+
+    @editable
+    RestSeconds:float = 5.0
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            EmpHazard.TriggerEvent.Await()
+            EmpHazard.Disable()
+            Sleep(RestSeconds)
+            EmpHazard.Enable()
+```
+
+減速の強さと長さは決まっていて、変えられません。デバイスの設定で選べるのは範囲の形で、Verseから変えられるのは有効か無効かだけです。
+
+`TriggerEvent`が渡す`?agent`は、かかった乗り物を運転している人です。その人に通知を出すなら、`?`で取り出してから使います。
 
 ## 宣言
 ```verse
@@ -21,13 +52,13 @@ emp_volume_hazard_rocketracing_device<public> := class<concrete><final>(creative
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `TriggerEvent` | `TriggerEvent<public>:listenable(?agent) = external {}` | Rocket Racing Vehicle がこの device を作動させたときに通知し、該当する場合は作動させた乗り物を運転している `agent` を返す。 |
+| `TriggerEvent` | `listenable(?agent)` | Rocket Racingの乗り物がかかったときに届く。運転している人を渡し、いなければ空。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスを有効にする。有効の間は Rocket Racing ビークルを減速させる。 |
-| `Disable` | このデバイスを無効にする。無効の間は Rocket Racing ビークルに影響しない。 |
-| `IsEnabled` | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
+| `Enable` | 有効にする。乗り物を減速させる。 |
+| `Disable` | 無効にする。乗り物に影響しない。 |
+| `IsEnabled` | 有効なら成功する。 |

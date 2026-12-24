@@ -74,7 +74,7 @@ progress_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 開始時に、ボタンと各ステージのトリガーを購読します。トリガーは`stage_listener`がステージ番号を持ちます。
+1. 開始時に、ボタンと各ステージのトリガーをサブスクライブします。トリガーは`stage_listener`がステージ番号を持ちます。
 2. トリガーを踏むと`Reach`が`SaveBestStage`を呼び、記録が伸びたときだけ本人に表示します。
 3. ボタンを押すと`OnShow`が`LoadBestStage`で読み、本人に表示します。
 4. 保存先は`ProgressMap`1つで、触るのは読み書きの2つの関数だけです。
@@ -108,7 +108,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
     Stage > LoadBestStage[Player]
     set ProgressMap[Player] = progress_data{BestStage := Stage}
 ```
-`<decides>`の関数では、行がそのまま条件になります。比較が外れるとそこで関数が失敗し、下の`set`は実行されません。`if`で包まなくても、記録が下がらないことが保証できます。`<transacts>`も付いているので、呼び出し元の条件がこの後で失敗すれば、書き込みも巻き戻ります（[decides](../../verse-language/decides.md)）。
+`<decides>`の関数では、行がそのまま条件になります。比較が外れるとそこで関数が失敗し、下の`set`は実行されません。`if`で包まなくても、記録が下がらないことが保証できます。`<transacts>`も付いているので、呼び出し元の条件がこの後で失敗すれば、書き込みもロールバックされます（[decides](../../verse-language/decides.md)）。
 
 ### 保存できたことを、表示の条件にする
 ```verse
@@ -118,9 +118,9 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 プレイヤーでない、抜けた、記録が伸びていない。どれでも何も出さないので、1つの条件に並べています。`SaveBestStage`が`logic`ではなく失敗で答えるから、こう書けます。外れた理由ごとに文を変えたくなった場合は、比較を呼ぶ側に出して`if`を分けます。
 
 ### ステージ番号はlistenerに持たせる
-`TriggeredEvent`が渡すのは`?agent`だけで、どのトリガーかは分かりません。そこで1つごとに`stage_listener`を作り、そのメソッドを購読します。番号は`Index + 1`なので、配列に並べた順がそのままステージ順です。
+`TriggeredEvent`が渡すのは`?agent`だけで、どのトリガーかは分かりません。そこで1つごとに`stage_listener`を作り、そのメソッドをサブスクライブします。番号は`Index + 1`なので、配列に並べた順がそのままステージ順です。
 
-`?agent`なのは、人がいなくてもトリガーは動くことがあるためで、`MaybeAgent?`で人がいるときだけ先へ進みます。購読は`cancelable`を集めて`OnEnd`で解除します。
+`?agent`なのは、人がいなくてもトリガーは動くことがあるためで、`MaybeAgent?`で人がいるときだけ先へ進みます。サブスクライブは`cancelable`を集めて`OnEnd`で解除します。
 
 ## 置き方
 1. このdeviceを置き、ステージの区切りごとにトリガーを置きます。
@@ -130,7 +130,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ## 「こうしたい」のとき
 ### 保存する項目を増やしたい
 ```verse
-# 項目を足す。新しいフィールドには既定値を付け、書くときは全部の値を写す
+# 項目を足す。新しいフィールドにはデフォルト値を付け、書くときは全部の値を写す
 progress_data := class<final><persistable>:
     BestStage:int = 0
     ClearCount:int = 0
@@ -140,7 +140,7 @@ AddClear(Player:player)<decides><transacts>:void =
     Old := ProgressMap[Player] or progress_data{}
     set ProgressMap[Player] = progress_data{BestStage := Old.BestStage, ClearCount := Old.ClearCount + 1}
 ```
-既定値があれば、今までのセーブもそのまま読めます。書くときに写し忘れたフィールドは、既定値に戻ってしまいます。SaveBestStageの側も同じように直してください。
+デフォルト値があれば、今までのセーブもそのまま読めます。書くときに写し忘れたフィールドは、デフォルト値に戻ってしまいます。SaveBestStageの側も同じように直してください。
 
 ### 続きから始めたい
 復帰地点をステージの順に並べた配列を用意して、`LoadBestStage[Player] - 1`番目へ移動させます。配列は0番から始まるので、1を引きます。記録がない人は-1番になり、配列を引く所で失敗するので、最初の地点のままにしておけます。移動の書き方は[テレポートとステイシス](../04_Gameplay_Platform/TeleportAndStasis.md)を参照してください。

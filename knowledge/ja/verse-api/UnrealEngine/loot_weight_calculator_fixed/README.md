@@ -1,7 +1,12 @@
 # loot_weight_calculator_fixed
 
-> 要約: すべての `loot_context` に対して同じウェイトを返す `loot_weight_calculator`。
+> 要約: いつも同じ重みを返す、一番簡単な決め方です。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
+
+## 使いどころ
+候補の`WeightCalculator`に`loot_weight_calculator_fixed{Weight := 3.0}`のように入れます。何も入れない候補は重み1.0として扱われるので、基準にする候補には書かなくてもかまいません。
+
+重みはほかの候補との比です。0にした候補は6回引いても出ませんでした（v44.00）。一時的に出したくない物は、候補を消さずに0にできます。
 
 ## 宣言
 ```verse
@@ -21,14 +26,11 @@ loot_weight_calculator_fixed<public> := class<final>(loot_weight_calculator):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Weight` `@editable` | `Weight<public>:type {_X:float where 0.000000 <= _X, _X <= Inf} = external {}` | `GetWeight` が返す重み。 |
+| `Weight` | `type {_X:float where 0.000000 <= _X, _X <= Inf}` | 重み。0以上で、`Inf`も入れられます。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetWeight](GetWeight.md) | 決まった重み（Weight）を返す。 |
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+| `GetWeight` | `Weight`をそのまま返します。 |

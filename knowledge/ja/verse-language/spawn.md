@@ -47,7 +47,7 @@ StartCountdownは、Countdownを別のタスクとして始めて、`task(int)`�
 
 ## 書ける場所
 
-`<suspends>`でない関数でも、効果指定子が無ければ`spawn`を書けます。逆に、`<transacts>`や`<computes>`の関数の中と、`if`の条件の中ではV3512になります。
+`<suspends>`でない関数でも、エフェクト指定子が無ければ`spawn`を書けます。逆に、`<transacts>`や`<computes>`の関数の中と、`if`の条件の中ではV3512になります。
 
 ## 始まるタイミング
 
@@ -59,7 +59,7 @@ StartCountdownは、Countdownを別のタスクとして始めて、`task(int)`�
 
 `task`のメンバーは`Await()<suspends>`だけです。`Cancel`はv44.00のdigestに無いので、書くとV3506になります。
 
-もし途中で止めたい処理がある場合は、`spawn`せずに[race](race.md)の腕に入れてあげましょう。今のタスクが終わったら止まってほしいときは、[branch](branch.md)を使います。
+もし途中で止めたい処理がある場合は、`spawn`せずに[race](race.md)の腕に入れてあげましょう。関数の中だけで並べたい処理には、[branch](branch.md)を使います。ただし、`branch`が関数の終わりで止まるかどうかは「Verse VMを使用」の設定で変わります。
 
 ## Awaitの使い方
 

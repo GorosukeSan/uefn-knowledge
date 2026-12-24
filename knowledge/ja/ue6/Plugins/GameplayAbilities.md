@@ -14,7 +14,7 @@
 | GameplayCue | 見た目と音。`GameplayCue.*`タグで呼ぶ |
 | AbilityTask | アビリティ内の非同期処理（待ち、モンタージュ、移動） |
 
-プラグインは正式版で、既定は無効です（依存で有効になっていることがあります）。
+プラグインは正式版で、デフォルトは無効です（依存で有効になっていることがあります）。
 
 ## 使い方
 
@@ -73,7 +73,7 @@ GEを作るツールはありません。書き込み系は、ユーザーの許
 
 | 複製モード | 内容 |
 |---|---|
-| `Full` | 既定 |
+| `Full` | デフォルト |
 | `Mixed` | 所有者に完全、他はタグとCueのみ。プレイヤー向け |
 | `Minimal` | AI向け。所有者のあるASCでは使わない |
 
@@ -85,13 +85,13 @@ GEを作るツールはありません。書き込み系は、ユーザーの許
 
 ## 落とし穴
 
-InstancingPolicyの既定は`InstancedPerExecution`です。扱いやすいのは`InstancedPerActor`の方ですが、変数が残るのでEndAbilityで戻してあげましょう。
+InstancingPolicyのデフォルトは`InstancedPerExecution`です。扱いやすいのは`InstancedPerActor`の方ですが、変数が残るのでEndAbilityで戻してあげましょう。
 
 空のBlueprintアビリティは、`CommitAbility`も`EndAbility`も呼ばれないので、発動したまま残ります。
 
 PythonでBlueprintのCDOを書き換えたら、再コンパイルしてください。再コンパイルしないで試すと、インスタンスは古い値で作られました。`FGameplayModifierInfo`の項目は`set_editor_property`で書けないので、`import_text`を使います。
 
-InstantのGEのハンドルは、`IsValid()`がfalseになります。成功したかは`WasSuccessfullyApplied()`で見てください。追加効果には、SetByCallerが既定で引き継がれません（`bOnApplicationCopyDataFromOriginalSpec`）。
+InstantのGEのハンドルは、`IsValid()`がfalseになります。成功したかは`WasSuccessfullyApplied()`で見てください。追加効果には、SetByCallerがデフォルトで引き継がれません（`bOnApplicationCopyDataFromOriginalSpec`）。
 
 Cueの開始処理は、OnBecomeRelevant / OnCeaseRelevantに置きましょう。OnBurstは途中参加で抜けることがあります。
 

@@ -1,7 +1,56 @@
 # overlap_hit
 
-> Summary: The results of an overlap query. See entity.FindOverlapHits(). We will get one overlap_hit for each intersection of any volume in SourceVolumes with any other volume.
+> Summary: One result from [FindOverlapHits](../entity/FindOverlapHits.md): something overlapping at this moment.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+It tells you what is overlapping and which component of it. It has no contact point or surface direction. If you need those, use `FindSweepHits`, which returns [sweep_hit](../sweep_hit/README.md).
+
+## How to use it
+Results come per entity, so you can act on where something was hit. Here a boss has its weak point as a child entity, and damage goes up when the weak point is among the hits.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# A marker for the child entity that holds the weak point's mesh
+weak_point_component<public> := class<final_super>(component) {}
+
+# Put this on the sword's entity
+sword_component<public> := class<final_super>(component):
+
+    @editable
+    ReachCentimeters:float = 120.0
+
+    @editable
+    Damage:float = 20.0
+
+    @editable
+    WeakPointRate:float = 3.0
+
+    # Call this at the moment of the swing. Fails when Boss is not hit
+    DamageTo<public>(Boss:entity)<transacts><decides>:float =
+        HitParts := for:
+            Hit : Entity.FindOverlapHits(Entity.GetGlobalTransform(), collision_sphere{Radius := ReachCentimeters})
+            Part := Hit.TargetMeshHandle.GetEntity[]
+            BelongsTo[Part, Boss]
+        do:
+            Part
+        HitParts.Length > 0
+        WeakParts := for (Part : HitParts, Part.GetComponent[weak_point_component]):
+            Part
+        if (WeakParts.Length > 0) then Damage * WeakPointRate else Damage
+
+    BelongsTo(Part:entity, Boss:entity)<transacts><decides>:void =
+        Part = Boss or Part.GetParent[] = Boss
+```
+
+## Behavior and notes
+- One target can produce several results. Do not count results as people. Group them by entity or agent first.
+- Two meshes on one entity produced only one result (v43.00). To tell parts apart, give each its own entity as above.
+- `TargetVolume` is a copy made for the result. Changing it does not change the target's collision. For players it could not be cast to a sphere, box or other shape (v44.00).
+- You cannot create one yourself. To test with made-up results, move the logic into a function that takes an entity and test that.
 
 ## Declaration
 ```verse
@@ -32,47 +81,16 @@ overlap_hit<native><public> := struct<epic_internal>:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `SourceComponent` | `SourceComponent<native><public>:?component` | The source component and volume (query input). For compound inputs (like an entity hierarchy) this will be a component/volume in that hierarchy. The SourceTrans |
-| `SourceVolume` | `SourceVolume<native><public>:collision_volume` | The source volume (query input) |
-| `SourceGlobalTransform` | `SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform` | The source volume transform |
-| `TargetComponent` | `TargetComponent<native><public>:component` | The component that was hit by SourceVolume |
-| `TargetVolume` | `TargetVolume<native><public>:collision_element` | The volume that was hit by SourceVolume |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the source end of the hit |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | Handle to the mesh part on the target end of the hit |
-
-## Declaration
-```verse
-# /Verse.org/SceneGraph
-# The results of an overlap query. See entity.FindOverlapHits(). We will get one overlap_hit for each intersection of any volume in SourceVolumes with any other volume.
-overlap_hit<native><public> := struct<epic_internal>:
-    SourceComponent<native><public>:?component
-    SourceVolume<native><public>:collision_volume
-    SourceGlobalTransform<native><public>:(/Verse.org/SpatialMath:)transform
-    TargetComponent<native><public>:component
-    TargetVolume<native><public>:collision_element
-    @available {MinUploadedAtFNVersion := 4300}
-    SourceMeshHandle<public>:mesh_part_handle
-    @available {MinUploadedAtFNVersion := 4300}
-    TargetMeshHandle<public>:mesh_part_handle
-```
-- `struct<epic_internal>`: cannot be created by yourself (you only receive it as a result).
-
-## Fields
-| Field | Description | In the editor (v43.10) |
-|---|---|---|
-| `SourceComponent` | The querying component. false when a standalone volume is passed | For the entity forms (① ②) it is its own mesh; for the volume form (③) it is false |
-| `SourceVolume` | The querying side's volume | Not checked in the editor |
-| `SourceGlobalTransform` | The transform when `SourceVolume` is used for the check | Not checked in the editor |
-| `TargetComponent` | The component of the target that was hit | The target's mesh |
-| `TargetVolume` | The volume of the other side that was hit | Not checked in the editor |
-| `SourceMeshHandle` | The querying side's end ([mesh_part_handle](../mesh_part_handle/README.md)) | ①②: its own mesh and itself. ③: no component; the entity is a simulation entity |
-| `TargetMeshHandle` | The other side's edge | The other side's mesh and entity (the same as `TargetComponent`) |
+| `TargetMeshHandle` | `mesh_part_handle` | The overlapping mesh. `GetEntity[]` gives the entity. |
+| `TargetComponent` | `component` | The overlapping component. |
+| `TargetVolume` | `collision_element` | The overlapping shape. |
+| `SourceVolume` | `collision_volume` | The shape used for the test. |
+| `SourceGlobalTransform` | `transform` | Where the test was made. |
+| `SourceComponent` | `?component` | The component used for the test. `false` when you pass a shape. |
+| `SourceMeshHandle` | `mesh_part_handle` | The mesh used for the test. |
 
 ## Related
-- [entity.FindOverlapHits](../entity/FindOverlapHits.md) / [sweep_hit](../sweep_hit/README.md) / `MeshPartHandle`
-
-## Behavior in the editor
-- v44.00: with an Overlap of a sphere placed at the player root, there is only 1 player hit (TargetComponent = the transform_component of the character entity, and TargetVolume is an opaque object that cannot be cast to any of the 4 public shapes).
-- v44.00: `Contents of an overlap_hit found with a volume (the one that hit B)` → `sourceComp=none sourcePos=(L=0.000000,U=2000.000000,F=750.000000) targetIsMesh=true targetSphere=false`
+- [Getting the entity that was hit](../../../uefn/02_SceneGraphDesign/MeshPartHandle.md)
+- [Designing detection areas](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)

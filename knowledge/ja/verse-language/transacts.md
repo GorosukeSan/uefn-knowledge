@@ -11,7 +11,7 @@ using { /Verse.org/Simulation }
 counter := class:
     var Total:int = 0
 
-    # 状態を書き換え、失敗したら巻き戻せる
+    # 状態を書き換え、失敗したらロールバックできる
     Add(Amount:int)<transacts>:void =
         set Total += Amount
 
@@ -21,7 +21,7 @@ counter := class:
         Total >= 0
 ```
 
-`<transacts>`は、状態の読み書きや確保をまとめて許可する効果指定子です。失敗したときに巻き戻せる（no_rollbackでない）ことも表します。
+`<transacts>`は、状態の読み書きや確保をまとめて許可するエフェクト指定子です。失敗したときにロールバックできる（no_rollbackでない）ことも表します。
 
 TrySpendは、先に`Total`から引いてから、0以上かを調べています。判定に失敗すると引き算ごと取り消されるので、残高がマイナスのまま残ることはありません。
 

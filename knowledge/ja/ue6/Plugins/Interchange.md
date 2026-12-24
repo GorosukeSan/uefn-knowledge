@@ -11,7 +11,7 @@
 2. Pipelineがノードを見て、何をどう作るかを決めます
 3. Factoryがアセットやアクターを作ります
 
-本体のInterchange・Interchange Editor・Interchange Assetsは正式版で、既定で有効です。OpenUSD、OpenVDB、布アセットなどの拡張はExperimentalで、既定は無効です。
+本体のInterchange・Interchange Editor・Interchange Assetsは正式版で、デフォルトで有効です。OpenUSD、OpenVDB、布アセットなどの拡張はExperimentalで、デフォルトは無効です。
 
 ## 使い方
 
@@ -21,7 +21,7 @@
 
 - `AssetImportTask.factory`に`unreal.FbxFactory()`などを指定したとき（FBXもOBJも旧経路）
 - MCPの`StaticMeshToolset.ImportFile`（FBX / OBJ）と`SkeletalMeshToolset.ImportFile`
-- 音声（Interchangeの音声翻訳器は既定で無効）
+- 音声（Interchangeの音声翻訳器はデフォルトで無効）
 
 ファクトリを明示すると旧FBXインポーターになるのが、特に引っかかりやすい所です。同じメッシュを取り込み直すと、次のように違いました。
 
@@ -32,7 +32,7 @@
 
 どちらを通ったかは、`asset_import_data`の型（`InterchangeAssetImportData`か`FbxStaticMeshImportData`）で分かります。ログが`LogInterchange*`か`LogFbx`かでも見分けられます。
 
-### 形式ごとの既定
+### 形式ごとのデフォルト
 
 | 形式 | Interchange | レベルへ取り込み（ToLevel） |
 |---|---|---|
@@ -41,7 +41,7 @@
 | glTF / glb | 常に有効 | |
 | 画像（PNG、EXR、TGA、PSDなど） | 有効 | |
 | 音声（WAV、MP3、OGGなど） | 無効 | |
-| USD | プラグインが既定で無効 | 無効 |
+| USD | プラグインがデフォルトで無効 | 無効 |
 
 切り替えたい場合は、CVar `Interchange.FeatureFlags.Import.<形式>`です。
 
@@ -55,14 +55,14 @@ source = unreal.InterchangeManager.create_source_data("C:/Import/chair.fbx")
 
 params = unreal.ImportAssetParameters()
 params.is_automated = True          # 画面を出さない
-params.replace_existing = False     # 既定は True（上書き）
+params.replace_existing = False     # デフォルトは True（上書き）
 params.destination_name = "SM_Chair"
 
 for path in manager.import_asset("/Game/Props", source, params):
     unreal.log(path)                # 同期。作ったオブジェクトのパスが返る
 ```
 
-`InterchangeManager`を使って、画面を出さずにFBXを取り込む例です。`replace_existing`の既定はTrueなので、上書きしたくない場合はこのようにFalseにしてください。
+`InterchangeManager`を使って、画面を出さずにFBXを取り込む例です。`replace_existing`のデフォルトはTrueなので、上書きしたくない場合はこのようにFalseにしてください。
 
 `AssetTools.import_asset_tasks`も、`factory`を空にすればInterchangeを通ります。ただし`AssetImportTask.result`はPythonから読めないので、`imported_object_paths`を使ってください。
 
@@ -70,7 +70,7 @@ for path in manager.import_asset("/Game/Props", source, params):
 
 `params.override_pipelines`に、パイプラインアセットの`SoftObjectPath`を入れます。標準のアセット用は`/Interchange/Pipelines/DefaultAssetsPipeline`です。
 
-Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`を上書きします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。Pythonのパイプラインは一時的なクラスなので、設定の既定値はスクリプトに書いておきましょう。
+Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`を上書きします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。Pythonのパイプラインは一時的なクラスなので、設定のデフォルト値はスクリプトに書いておきましょう。
 
 ## 仕組み
 
@@ -84,7 +84,7 @@ MCPのEditorToolsetには、Interchange専用のツールはありません。`T
 
 ファクトリを指定すると旧経路になり、NaniteがOFFになります。これはStaticMeshでの結果です。
 
-逆にInterchangeでは、`bBuildNanite`の既定が有効です。三角形の少ない小物もNaniteになります。
+逆にInterchangeでは、`bBuildNanite`のデフォルトが有効です。三角形の少ない小物もNaniteになります。
 
 glTFは`<フォルダ>/<ファイル名>/StaticMeshes/`のように下の階層へ入り、戻り値の順番も決まっていません。型で選んであげましょう。
 

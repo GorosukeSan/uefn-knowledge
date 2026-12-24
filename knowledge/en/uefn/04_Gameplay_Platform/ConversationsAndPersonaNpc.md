@@ -1,15 +1,16 @@
 # AI NPCs and conversations (Conversations / persona_component)
 
-> Summary: For building, from Verse, NPCs that talk to players by voice, act on instructions and answer in text using `persona_component` from `/UnrealEngine.com/Conversations`. The persona is attached on the character definition side; Verse only reads, configures and connects it. It is an experimental feature (warning 2304), so it cannot be used on an island you publish. Passing a disallowed type to `Prompt` causes a runtime error.
+> Summary: For building, from Verse, NPCs that talk to players by voice, act on instructions and answer in text using `persona_component` from `/UnrealEngine.com/Conversations`. The persona is attached on the character definition side; Verse only reads, configures and connects it. It left Experimental in v41.30, so islands that use it can be published. Passing a disallowed type to `Prompt` causes a runtime error.
 > Applies to: UEFN v43.00
 
 ## Problem / Background
 - `persona_component` is not something you attach with Verse's `AddComponent`. **It is attached automatically when you add a Persona Modifier to a Custom-type NPC Character Definition** (one persona per definition). Putting it on an ordinary entity (not an NPC) is unsupported and does not work.
 - **If the NPC definition does not specify a Verse `npc_behavior`, `GetComponent[persona_component]` cannot be obtained from the spawned NPC's agent** (it neither fails nor responds; it just looks inert). The Persona Modifier alone is not enough.
-- The persona settings (personality, voice, interruption rule) cannot be touched from the editor. Set them in Verse at start.
+- The Persona Modifier sets the starting personality, voice and interruption rule. To reuse one NPC definition with different settings per pedestal, set them in Verse at start.
 - A player can talk to a persona only when **the player's and the NPC's agents are in the same voice_channel** and `SetConversationTarget` has been done. If any of them is missed, it stays silent without failing.
 - A `string` field in the response struct of `ai_session.Prompt` cannot be used.
-- Constraints (official docs): voice chat is required, replies are in English only, `@experimental` (warning 2304, the island cannot be published), the Scene Graph experimental features and LLM conversation must be enabled in project settings, and the LLM session (conversation memory) is cleared every round.
+- Constraints (official docs): voice chat is required, replies are in English only, brand islands are not supported, and the LLM session (conversation memory) is cleared every round.
+- Publishing: conversations left Experimental in v41.30, so islands that use them can be published. Conditions can change, so check the official guidance before you publish.
 - Language model used: the v44.00 release notes announce that the default model for Conversations became `gemma-4-26b-npc-v1`. The same release notes announce that Gemini 3.1 Flash-Lite will end service on 2027-02-28. An island using a setting that specifies the model should move to the default model before then.
 
 ## Solution
@@ -36,11 +37,11 @@ persona_behavior := class(npc_behavior):
 - Personality: `Persona.SetPersonality[TextMessage(string)]` (`<decides>`; Print on failure). The string is `@editable`.
 - Voice: `Persona.SetVoice[voice_model]` (`<decides>`). Use the `voice_model` subclasses in the digest such as `moxie_voice{}` / `elmira_voice{}` / `orin_voice{}` / `halley_voice{}` / `terns_voice{}`.
 - Interruption: `set Persona.PromptInterruptionRule = persona_interruption_rule.IgnoreUntilFinished | InterruptOnPromptStart | InterruptOnResponseStart`.
-- Choose "which voice" and "which rule" not with an enum `@editable` but by attaching one subclass of the abstract `voice_profile_component` / `interrupt_profile_component` to the pedestal entity. Apply it to the NPC-side persona with `ApplyTo(Persona)` from the pedestal's component (the NPC and the pedestal are different entities, so read the pedestal side with `GetComponent` and pass it).
+- An enum `@editable` for the voice or the rule needs a `case` that maps each value to a `voice_model` subclass or a rule. To avoid that table, this design attaches one subclass of the abstract `voice_profile_component` / `interrupt_profile_component` to the pedestal entity. Apply it to the NPC-side persona with `ApplyTo(Persona)` from the pedestal's component (the NPC and the pedestal are different entities, so read the pedestal side with `GetComponent` and pass it).
 
 ### 3. Creating the conversation channel
 ```verse
-# Excerpt of pedestal component methods (Entity / Group / Channel / Persona / NearbyPlayers / SaySubscription are fields of the pedestal component)
+# Excerpt of pedestal component methods (Group / Channel / Persona / NpcAgent / NearbyPlayers / SaySubscription are var fields of the pedestal component; handling them before they are set is left out)
 using { /Verse.org/Chat }
 using { /Verse.org/AgentGroup }
 using { /UnrealEngine.com/Conversations }
@@ -49,9 +50,11 @@ npc_member_info := class(has_voice_member_info):
     var CanBroadcast<override>:logic = true
 
 # When the NPC is ready (once)
-Setup(NpcAgent:agent, Persona:persona_component):void =
-    Group := agent_group(npc_member_info){}
-    Channel := voice_channel(npc_member_info){Name := TextMessage("NPC"), Group := Group}
+Setup(NewNpc:agent, NewPersona:persona_component):void =
+    set NpcAgent = NewNpc
+    set Persona = NewPersona
+    set Group = agent_group(npc_member_info){}
+    set Channel = voice_channel(npc_member_info){Name := TextMessage("NPC"), Group := Group}
     NpcJoined := Group.AddMember(NpcAgent, npc_member_info{})      # make the NPC a member too
     if (Simulation := Entity.GetSimulationEntity[]):
         Added := Simulation.AddChatChannel(Channel)                # register with the simulation
@@ -74,12 +77,15 @@ Release():void =
     LeftNpc := Group.RemoveMember(NpcAgent)
     if (Simulation := Entity.GetSimulationEntity[]):
         Removed := Simulation.RemoveChatChannel(Channel)
+    if (Say := SaySubscription?):
+        Say.Cancel()
+    set SaySubscription = false
 ```
 - For approach and leaving, compare the distance between the NPC's `GetFortCharacter[].GetTransform().Translation` and each player every 0.25 s and pick up only changes with a `[player]logic` (there is no event that reports proximity). You can also put the shared detector from [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) on the pedestal and use `PlayerEnteredEvent` / `PlayerExitedEvent`.
 - The NPC's speech is `CommitSayEvent:listenable(tuple(?agent, message))`, and who spoke to it is `StartHearEvent:listenable(agent)`.
 - For an NPC that only talks (does not take questions), skip `SetConversationTarget` and use `Persona.PromptToTalk[TextMessage(instruction), Channel]`. It fails (`<decides>`) if the persona is not in the channel or is blocked by the interruption rule.
 
-The next example also uses the experimental feature. It can run in a session, but an island that contains it cannot be published (warning 2304), so keep it in a prototype project.
+The next example is an NPC that only speaks.
 
 (type-checked, v44.10)
 ```verse
@@ -170,15 +176,14 @@ else if (Error := Result.GetError[]):
 - **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`). In v43.12, passing `string` to `Prompt` and an ordinary class to `RegisterAction` stopped all Verse in the session. How much stops differs by error (section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)).
 - `Prompt` is suspends. `spawn` it from the handler and avoid asking twice with an in-progress flag plus `defer`.
 
-### 6. Summary of limits (v43.00)
+### 6. Summary of limits
 | Item | Content |
 |---|---|
-| Publishing | `@experimental` → an island that uses it cannot be published (warning 2304). Works in sessions and while editing |
-| Prerequisite settings | Enable the Scene Graph experimental features and LLM conversation (Conversations) |
+| Publishing | Allowed since v41.30. Not supported on brand islands |
 | Audio | Voice chat is required. Replies are in English only |
 | Memory | The LLM session is cleared every round |
 | Number of personas | One persona per character definition. Cannot be added in Verse |
-| Settings | Personality, voice and interruption cannot be touched from the editor. Set them in Verse |
+| Settings | The Persona Modifier sets the starting personality, voice and interruption rule. Use Verse to change them during play |
 
 ### 7. Models, voice, parental controls and reporting
 - According to the official docs, response text is produced by `gemma-4-26b-npc-v1` hosted by Epic (Google's Gemma 4 26B A4B tuned for NPC conversation), and Eleven v4 Turbo turns it into voice. The official page announces that from 2027-03-01 every island using conversations will be on this model.
@@ -194,7 +199,7 @@ else if (Error := Result.GetError[]):
 - Forgetting to put the NPC's agent into the `agent_group` (adding only the player does not make the NPC a conversation partner). Do not forget `AddChatChannel` either.
 - Holding the NPC spawner as an `@editable` device reference (there are cases where it cannot be set from MCP or is not saved; find it by tag).
 - Carrying approached players across rounds without `ClearConversationTarget` / `RemoveMember`.
-- Making "which voice" an enum or string `@editable` (it does not map directly to the digest's `voice_model` subclasses; choose with a derived component).
+- Making "which voice" a string `@editable` (a typo goes unnoticed; use a derived component, or an enum mapped with `case`).
 
 ## Related
 - [NpcSpawnerDevices](NpcSpawnerDevices.md)

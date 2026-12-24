@@ -34,7 +34,7 @@ internal_demo_device := class(creative_device):
 
 tokenは型が`<public>`で、`class<internal>`なので、モジュールの外から型は見えても生成はできません。外のコードはMakeTokenを呼んで受け取ります。
 
-別のモジュールで`class<internal>`を直接生成しようとすると、V3593になります。また、`class<internal>`に既定値の無い`<private>`フィールドを置いた場合も、V3593になります。
+別のモジュールで`class<internal>`を直接生成しようとすると、V3593になります。また、`class<internal>`にデフォルト値の無い`<private>`フィールドを置いた場合も、V3593になります。
 
 ## どこから使えるのか
 

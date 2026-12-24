@@ -18,7 +18,7 @@ ExternalAssets<public> := module:
         Meshes<public> := module {}
 ```
 
-Verse用フォルダ以外にあるアセットのモジュールは、v42までは既定でinternalでした。そのため`using`すると、エラー3593（Invalid access of internal module）になります。
+Verse用フォルダ以外にあるアセットのモジュールは、v42まではデフォルトでinternalでした。そのため`using`すると、エラー3593（Invalid access of internal module）になります。
 
 v43.00のリリースノートでは、リフレクトされたアセットを持つモジュールはプロジェクト全体から見えるとされています。もし3593が出た場合は、上のようにContent直下の公開用の.verseで、module宣言をしてあげましょう（→ [05_Tooling_AIWorkflow/DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)）。必要な階層だけ`X<public> := module:`を入れ子で宣言して、参照元はコメントで残しておきます。
 

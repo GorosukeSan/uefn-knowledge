@@ -1,7 +1,39 @@
 # timeline_element_span
-
-> 要約: 一定の時間範囲にわたるタイムライン要素の抽象クラス。Begin・Update・End がこの順に呼ばれる。
+> 要約: [timeline](../timeline/README.md)の上の区間です。入ったときに`Begin`、間は`Update`、出たときに`End`が呼ばれます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Timeline`
+
+## 使いどころ
+「2秒から5秒の間だけ盾を出す」のように、始めたら必ず片付けたい処理に使います。始まりと終わりを1つのクラスに書けるので、片付け忘れを防げます。
+
+## 使い方
+区間の間だけentityを光らせるような処理の形です。ここでは、区間のどこまで進んだかを0から1で出します。長さで割るので、作るときに`EndTime`も渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+using { /Verse.org/Timeline }
+
+fade_span := class(timeline_element_span):
+
+    Begin<override>():?timeline_update_interrupt =
+        Print("Fade start")
+        false
+
+    Update<override>(Range:timeline_update_range):?timeline_update_interrupt =
+        Rate := (Range.CurrentTime - BeginTime) / (EndTime - BeginTime)
+        Print("Fade {Rate}")
+        false
+
+    End<override>(Reason:?timeline_finish_reason):void =
+        Print("Fade end")
+```
+
+## 動きと注意点
+`End`の`Reason`は、時間が過ぎて終わったのか、`timeline`の`End`で打ち切られたのかを見分ける手がかりです。打ち切るときに渡した[timeline_finish_reason](../timeline_finish_reason/README.md)が入ります。
+
+区間は`Update`の呼び出しをまたいで続きます。1回の`Update`で区間を通り過ぎても、`Begin`、`Update`、`End`は1回ずつ順に呼ばれます。
+
+始まりは0、終わりは無限大が初期値です。始まりが終わりより後ろの区間や、長さが0の区間は、エラーにならないまま一度も呼ばれません（v44.10）。瞬間の処理は[timeline_element_point](../timeline_element_point/README.md)にします。
 
 ## 宣言
 ```verse
@@ -37,28 +69,20 @@ timeline_element_span<native><public> := class<abstract>(timeline_element):
 - `@available {MinUploadedAtFNVersion := 4200}`（v42.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BeginTime` `@editable` | `var<private> BeginTime<native><public>:float = external {}` | この span が始まる時刻。デフォルトは 0.0。更新やクエリの対象になるには、NaN でなく EndTime 以下である必要がある。+/- Inf でもよい。 |
-| `EndTime` `@editable` | `var<private> EndTime<native><public>:float = external {}` | この span が終わる時刻。デフォルトは Inf。更新やクエリの対象になるには、NaN でなく BeginTime 以上である必要がある。+/- Inf でもよい。 |
+| `BeginTime` | `float` | 始まりの時刻。最初は0。 |
+| `EndTime` | `float` | 終わりの時刻。最初は無限大。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetRange](SetRange.md) | 区間の BeginTime と EndTime をまとめて設定する。 |
-| [Begin](Begin.md) | `Range` で指定される timeline の更新範囲が、この要素の span に最初に入ったときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新を途中で打ち切る。 |
-| [Update](Update.md) | この span の範囲に重なる範囲で timeline が更新されたときに呼ばれる。任意の中断理由を返し、設定されている場合は現在の更新ループを途中で打ち切る。 |
-| [End](End.md) | `Begin` が呼ばれたこの要素が、それ以上更新されなくなるときに呼ばれる。Update によって時刻がこの span を出た場合や、timeline 自体が終了した場合に起こる。明確な範囲を指定した `(timeline:)Update` の呼び出しでこの span が終了する場合、`Range` には指定された値が入り、それ以外では未設定になる。`Reason` は要素が終了する任意の理由で、中断や途中の打ち切りも含まれる。 |
+| `SetRange` | 始まりと終わりを変える。 |
+| `Begin` | 区間に入ったときに呼ばれる。 |
+| `Update` | 区間の中を進む間に、進んだ範囲を渡して呼ばれる。 |
+| `End` | 区間を出たときか、打ち切られたときに呼ばれる。 |
 
-## 仕様
-- UEFN 実機の記録: 既定値は `(0, Inf)`。`SetRange(1, 3)` → `(1, 3)`、`SetRange(5, 2)`（逆順）→ そのまま `(5, 2)`。逆順は拒否されない。
-- UEFN 実機の記録: 初期化（`BeginTime := 5, EndTime := 2` と `7, -3`）でも逆順・負の値が入る。
-- UEFN 実機の記録: 同じ値 `(3, 3)`、負の逆順 `(-3, -5)`、`(Inf, -Inf)` もそのまま入る。別の派生クラスでも同じ。
-
-## 例
-```verse
-using { /Verse.org/Timeline }
-
-Length(S:timeline_element_span):float =
-    S.EndTime - S.BeginTime
-```
+## 関連
+- [timeline](../timeline/README.md)
+- [timeline_element_point](../timeline_element_point/README.md)
+- [timeline_finish_reason](../timeline_finish_reason/README.md)

@@ -1,11 +1,11 @@
 # Concurrency rules (race / rush / sync / branch / spawn and cancellation)
 
-> Summary: `race` does not start branches that have not started once it is decided. `rush` does not cancel the losing branches. `branch` is cancelled when the enclosing function exits, while `spawn` survives. Cancellation only takes effect at a suspension point. Refer to this when choosing a concurrency structure, or when writing early returns or cleanup after cancellation (implementation patterns are in [RaceSyncBranch](RaceSyncBranch.md)).
+> Summary: `race` does not start branches that have not started once it is decided. `rush` does not cancel the losing branches. `branch` is cancelled when the task that started it ends or is cancelled, and whether it also stops when its function ends depends on "Use Verse VM"; `spawn` survives in every case. Cancellation only takes effect at a suspension point. Refer to this when choosing a concurrency structure, or when writing early returns or cleanup after cancellation (implementation patterns are in [RaceSyncBranch](RaceSyncBranch.md)).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
 - race and rush differ by one keyword, but treat the losing branches in opposite ways.
-- A save task started with branch is cancelled halfway when the enclosing function ends.
+- A save task started with branch can be cancelled halfway when the function containing the branch, or the caller's task, ends.
 - A long loop with no suspension point runs to the end even if cancelled.
 - A `return` inside a branch of a concurrent expression returns from the whole function, unlike how it looks.
 
@@ -17,7 +17,7 @@
 | `sync` | all branches | - | a tuple in written order (not completion order) |
 | `race` | the first branch | running branches are cancelled, **branches not yet started are not started** | the winning branch's value (type is the common supertype) |
 | `rush` | the first branch | **not cancelled** (they run until the enclosing async context ends) | the first branch's value |
-| `branch` | returns immediately | cancelled when the enclosing function's scope exits | none |
+| `branch` | returns immediately | cancelled when the caller's task ends or is cancelled. What happens when the function ends depends on "Use Verse VM" (section 5) | none |
 | `spawn` | returns immediately | outlives its creator | `task(t)` |
 
 ### 2. How a race is decided
@@ -58,13 +58,21 @@ answer_wait_component<public> := class<final_super>(component):
 A sync with only one branch that can suspend gives 3538. Mixing in immediate expressions is fine.
 
 ### 5. Lifetimes of branch and spawn
-- A branch task is cancelled the moment the enclosing function's scope exits (normal end, failure, or cancellation from above), and only its defer runs.
-- Start work that must run to completion, such as saving or sending, with `spawn`. Rewriting a branch as a spawn changes its lifetime.
+Use `spawn` for work that must outlast the function, and `branch` for work that only runs alongside the rest of the function. What happens when the function containing the branch ends first depends on "Use Verse VM" in Session Options (v44.10).
+
+| Situation | Off | On |
+|---|---|---|
+| The function containing the branch ends | Stops | Keeps running while the caller's task continues |
+| The caller's task ends or loses a `race` | Stops | Stops |
+| Started with `spawn` instead | Runs to the end | Runs to the end |
+
+- Whenever it stops, its defer runs with either setting.
+- To get the same behaviour with both settings, rely neither on it stopping at the end of the function nor on it continuing. To stop it at a set point, put the whole function that contains the branch in a `race`. Start work that must run to completion, such as saving or sending, with `spawn`.
 - `spawn` can also be written inside an immediate function, a constructor and module initialization. The body must, however, be a call to a `<suspends>` function. Spawning a `<decides>` function directly gives 3511 and 3538. Handle failure with an `if` inside a suspends wrapper, then spawn that.
 - spawn absorbs suspends, and an if condition absorbs failure. This is why async work can be started from an immediate function. Writing `Sleep` / `Await` / `race` / `branch` and the like directly in an immediate context gives 3512 with the v44.10 type checker.
 - A spawn body runs on the spot up to its first wait and then returns to the caller (see section 4 of [SpawnGenerationGuard](SpawnGenerationGuard.md)).
 - According to the release notes, a bug that occurred when a parametric `<suspends>` function (one taking type parameters) was called with `spawn` was fixed in v44.00.
-- Writing `return` / `break` in the body of a `branch` gives 3556. Use branch as "a spawn bound to the caller's lifetime" and do not touch outer control flow.
+- Writing `return` / `break` in the body of a `branch` gives 3556. Do not touch outer control flow from inside a branch.
 
 ### 6. rush / branch cannot be written directly in a loop body
 3552, to stop background tasks from growing without limit. Extract the contents into a `<suspends>` function and call that function from the loop.

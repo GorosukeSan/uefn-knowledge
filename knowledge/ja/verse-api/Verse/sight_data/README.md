@@ -1,7 +1,26 @@
 # sight_data
-
-> 要約: 視覚の知覚データ。明瞭さ `Clarity`、位置 `Position`、検出者の位置 `DetectorPosition` を持つ。
+> 要約: 視覚で何かを見つけたときの、はっきりさと位置です。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+[sight_detection_event](../sight_detection_event/README.md)の`SightData`として届きます。こちらは見つけた瞬間の値です。見えている間の新しい値は、[GetCurrentSightData](../sight_detector_handle/GetCurrentSightData.md)で聞きます。
+
+相手までの距離が要るときは、`Position`と`DetectorPosition`の差から計算します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/SpatialMath }
+
+# 2 m 以内なら、すぐに気付く
+IsClose(Data:sight_data)<reads><decides>:void =
+    Distance(Data.Position, Data.DetectorPosition) <= 200.0
+```
+
+## 動きと注意点
+`Clarity`は0から1の値ですが、v44.00では500 cmでも5000 cmでも1.0でした。遠いほど見つかりにくくしたいなら、`Clarity`ではなく、上のように計った距離で決めます。
+
+この型はexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -23,15 +42,13 @@ sight_data<public> := class<castable>:
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Clarity` | `Clarity<public>:float = external {}` | 知覚した entity の見え方の明瞭さ。`0.0`（見えない）から `1.0`（完全にはっきり見える）まで。 |
-| `Position` | `Position<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | イベントが届いた時点の、対象の entity のグローバル位置。 |
-| `DetectorPosition` | `DetectorPosition<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | イベントが届いた時点の、detector のグローバル位置。 |
+| `Clarity` | `float` | 見え方のはっきりさ。0が見えない、1がはっきり見える。 |
+| `Position` | `(/Verse.org/SpatialMath:)vector3` | 見つけた相手の位置。 |
+| `DetectorPosition` | `(/Verse.org/SpatialMath:)vector3` | 見ている側の位置。 |
 
-## 仕様
-- 実機: 500 手前の点から呼んだ `GetSightData` は `clarity=1.000000`、`pos` は emitter の位置、`det` は渡した点。上 5000 の点からでも `clarity=1.000000`。
-- 実機: 見えている emitter の `GetCurrentSightData` は `clarity=1.000000 pos=(L=-1200,U=2000,F=500)`。
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [sight_detection_event](../sight_detection_event/README.md)
+- [sight_emitter_component](../sight_emitter_component/README.md)
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

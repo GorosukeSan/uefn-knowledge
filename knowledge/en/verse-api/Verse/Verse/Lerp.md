@@ -1,7 +1,36 @@
 # Verse.Lerp
 
-> Summary: Used to linearly interpolate/extrapolate between `From` (when `Parameter = 0.0`) and `To` (when `Parameter = 1.0`). Expects that all arguments are finite. Returns `From*(1 - Parameter) + To*Parameter`.
+> Summary: Takes a value between two others by ratio: `0.0` is the start, `1.0` the end and `0.5` the middle.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+This is the basic way to change something like a volume or size over time: turn the elapsed time into a ratio and pass it to `Lerp`.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Goes from From to To over Seconds, passing each value to Apply
+Animate(From:float, To:float, Seconds:float, Apply:type {_(:float):void})<suspends>:void =
+    StartSeconds := GetSimulationElapsedTime()
+    loop:
+        Elapsed := GetSimulationElapsedTime() - StartSeconds
+        if (Elapsed >= Seconds):
+            break
+        Apply(Lerp(From, To, Elapsed / Seconds))
+        Sleep(0.0)
+    # Finish at exactly To
+    Apply(To)
+```
+
+The check for the end comes before the division, so passing `0.0` for `Seconds` goes straight to `To` instead of producing `NaN`.
+
+Run the ratio through a function from [Easing](../Easing/README.md) first for a smoother start and end.
+
+## Behavior and notes
+- A ratio outside 0 to 1 keeps going past the ends. `Lerp(0.0, 10.0, 1.5)` is `15.0`. Use `Clamp` on the ratio to stop at the ends.
+- All arguments should be finite.
+- To go the other way, from a value to a ratio, write `(Value - From) / (To - From)`. There is no function for it (v44.10).
 
 ## Declaration
 ```verse
@@ -12,21 +41,5 @@
 Lerp<native><public>(From:float, To:float, Parameter:float)<reads><predicts>:float
 ```
 
-## Properties (from the declaration)
-- `<reads>`: Reads the state (cannot be called from a `<computes>` function)
-
-## Behavior in the editor
-- v44.00: `Lerp(0,10,0.25), Lerp(0,10,1.5)` → `2.500000 out=15.000000`
-
-## Specification
-- Unlike the form of `From + (To - From) * Parameter`, it does not create `To - From`, so even with `Lerp(1.0e308, -1.0e308, 0.5)` it gives 0 without overflowing.
-- The declaration comment says "expects all arguments to be finite". Passing Inf gives NaN in `Inf * 0` (`Lerp(0.0, Inf, 0.0) = NaN`).
-
-## Notes
-- To keep a value within a range, use `Lerp(A, B, Clamp(T, 0.0, 1.0))`.
-- The inverse (InverseLerp, which finds Parameter from a value) is not available for `/Verse.org/Verse` as of v43.12. Write `(V - A) / (B - A)` yourself.
-
-## Example
-```verse
-Smooth(From:float, To:float, T:float)<reads>:float = Lerp(From, To, Clamp(T, 0.0, 1.0))
-```
+## Related
+- [Clamp](Clamp.md)

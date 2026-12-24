@@ -1,7 +1,77 @@
 # player_counter_device
 
-> 要約: 範囲内などで数えたプレイヤーの数を目標と比べ、結果を出すデバイス。
+> 要約: 島や範囲の中にいるプレイヤーを数え、目標の人数と合っているかを知らせるデバイスです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+「4人そろったら開く扉」「全員が部屋に入ったら開始」のように、誰が来たかではなく何人いるかで進めたいときに使います。今の人数と必要な人数は、情報パネルでそのまま島の中に出せます。
+
+1人が入っただけで反応してよいなら、[volume_device](../volume_device/README.md)の`AgentEntersEvent`で足ります。チームの陣取りには[capture_area_device](../capture_area_device/README.md)があります。
+
+## 使い方
+人数が目標と合うと`CountSucceedsEvent`、合わないと`CountFailsEvent`が届きます。次の例は、必要な人数がそろっている間だけ通れる門です。
+
+置いたままでは、島にいる人を範囲に関係なく数え、目標とちょうど同じ人数のときだけ合ったことになります。この例では、エディタの「ゾーンを使用」（*Use Zone*）をオンにして範囲を決め、「プレイヤー数を比較する」（*Compare Player Count*）を「以上」（*Equal or More*）にしておきます。「同値」（*Equal To*）のままだと、4人の門に5人目が来たときに閉まります。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+group_gate_device := class(creative_device):
+
+    @editable
+    Counter:player_counter_device = player_counter_device{}
+
+    @editable
+    Gate:barrier_device = barrier_device{}
+
+    @editable
+    RequiredCount:int = 4
+
+    var Subscriptions:[]cancelable = array{}
+
+    OnBegin<override>()<suspends>:void =
+        Counter.SetTargetCount(RequiredCount)
+        Counter.ShowInfoPanel()
+        set Subscriptions = array:
+            Counter.CountSucceedsEvent.Subscribe(OpenGate)
+            Counter.CountFailsEvent.Subscribe(CloseGate)
+        # 始まった時点の人数でも、どちらかの関数を呼ばせる
+        Counter.CompareToTarget()
+
+    OnEnd<override>():void =
+        for (Subscription : Subscriptions):
+            Subscription.Cancel()
+        set Subscriptions = array{}
+
+    OpenGate():void =
+        Gate.Disable()
+
+    CloseGate():void =
+        Gate.Enable()
+```
+
+イベントを受けるだけでは、始まった時点の状態に門が合いません。サブスクライブしたあとに`CompareToTarget`を1回呼ぶと、その場で比べてどちらかのイベントが届くので、最初の状態も同じ関数でそろいます。
+
+そのあとは、数えている人が増えたり減ったりするたびに比べます（デフォルトの設定）。目標は、`SetTargetCount`のほか`IncrementTargetCount`と`DecrementTargetCount`でも変えられ、変えるとすぐに比べ直します。ただし、`SetTargetCount`の後にイベントが届くのは、成功と失敗が入れ替わったときだけです（v44.10）。同じ結果をもう一度受け取りたいときは、`CompareToTarget`を呼びます。
+
+### 数えている人に何かをする
+`GetCountedAgents`で配列を受け取って`for`で回すのが、いちばん単純です。エディタでつないだデバイスへ1人ずつ信号を送りたいときは、`TransmitForAllCounted`を呼ぶと、数えている人の数だけ`CountedEvent`が出ます（[イベントのつなぎ方](../../../uefn/04_Gameplay_Platform/DeviceEventBindingPatterns.md)）。
+
+### 数える人を自分で決める
+範囲ではなく「受付を済ませた人」を数えたい場合は、`Register`で登録し、エディタの「登録されたプレイヤーをカウントする」（*Count Registered Players*）を「共通集合」（*Intersection*）にします。デバイスの条件に合う人のうち、登録した人だけを数える設定です。デフォルトの「和集合」（*Union*）では、登録していない人も条件に合えば数に入ります。
+
+`Register`で数が増えても、`CountedEvent`は届きませんでした（v44.00）。登録した人への処理は、`Register`を呼んだ所に続けて書きます。`Unregister`のほうは`RemovedEvent`が届きます。
+
+### チームの変更を拾う
+数える対象をチームで絞ると、別のチームへ移った人の`RemovedEvent`が届きます。どこでチームが変わったかを問わずに拾えるので、チームごとに1台置いて監視に使えます（[設定のしかた](../../../uefn/04_Gameplay_Platform/TeamsAsIsolationZones.md)の4）。
+
+## 動きと注意点
+- `Reset`が戻すのは目標の人数だけです。数えている人は消えないので、空にしたいときは`UnregisterAll`を呼びます。
+- 無効の間に`Register`しても数に入りませんでした（v44.00）。`Enable`してから登録します。
+- 同じ人を2回`Register`しても、数は1のままでした（v44.00）。
+- 目標が0のときに`DecrementTargetCount`を呼んでも、0より下がりませんでした（v44.00）。
 
 ## 宣言
 ```verse
@@ -83,36 +153,36 @@ player_counter_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CountSucceedsEvent` | `CountSucceedsEvent<public>:listenable(tuple()) = external {}` | プレイヤー数が*Target Player Count*と一致したときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。 |
-| `CountFailsEvent` | `CountFailsEvent<public>:listenable(tuple()) = external {}` | プレイヤー数が*Target Player Count*と一致しないときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。 |
-| `CountedEvent` | `CountedEvent<public>:listenable(agent) = external {}` | 有効なプレイヤーがゾーンに入って数えられたときに通知する。*Target Player Count*と照らし合わせる頻度は、deviceの設定で制御できる。新しく数えられた`agent`を送る。 |
-| `RemovedEvent` | `RemovedEvent<public>:listenable(agent) = external {}` | プレイヤーがこのdeviceに数えられなくなったとき（ゾーンから出る、ゲームを抜ける、別の`team`やクラスに割り当てられるなど）に通知する。数えられなくなった`agent`を送る。 |
+| `CountSucceedsEvent` | `listenable(tuple())` | 比べた結果、人数が目標の条件を満たしていたときに届く。 |
+| `CountFailsEvent` | `listenable(tuple())` | 比べた結果、人数が目標の条件を満たしていなかったときに届く。 |
+| `CountedEvent` | `listenable(agent)` | 範囲に入って数えられたときに届く。その人を渡す。 |
+| `RemovedEvent` | `listenable(agent)` | 範囲を出る、抜ける、チームやクラスが変わるなどで、数えられなくなったときに届く。その人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | デバイスを有効にする。 |
-| [Disable](Disable.md) | デバイスを無効にする（無効中は数えない）。 |
-| [Reset](Reset.md) | Reset を呼んでも、数えている人数と IsCounted は変わらない。 |
-| [IncrementTargetCount](IncrementTargetCount.md) | 目標人数を 1 増やす。 |
-| [DecrementTargetCount](DecrementTargetCount.md) | 目標人数を 1 減らす。 |
-| [CompareToTarget](CompareToTarget.md) | 今の人数を目標と比べて CountSucceedsEvent か CountFailsEvent を出す。 |
-| [TransmitForAllCounted](TransmitForAllCounted.md) | 数えている agent ごとに CountedEvent を出し直す。 |
-| [Register](Register.md) | agent を数に入れる。別々の人を 1 回ずつ Register しても CountedEvent は出ない。同じ人を 2 回続けて Register すると、数は 1 のまま CountedEvent が 1 回出た。 |
-| [Unregister](Unregister.md) | agent を数から外す（RemovedEvent が出る）。 |
-| [UnregisterAll](UnregisterAll.md) | 全員を数から外す。 |
-| [ShowInfoPanel](ShowInfoPanel.md) | 情報パネルを出す。 |
-| [HideInfoPanel](HideInfoPanel.md) | 情報パネルを隠す。 |
-| [IsShowingInfoPanel](IsShowingInfoPanel.md) | 情報パネルを出していれば成功する。 |
-| [SetTargetCount](SetTargetCount.md) | 目標人数を設定する。 |
-| [GetTargetCount](GetTargetCount.md) | 目標人数を返す。 |
-| [GetCount](GetCount.md) | 今数えている人数を返す。 |
-| [IsPassingTest](IsPassingTest.md) | 今の人数が目標の条件を満たしていれば成功する。 |
-| [IsCounted](IsCounted.md) | agent が数に入っていれば成功する。 |
-| [GetCountedAgents](GetCountedAgents.md) | 数えている agent の一覧を返す。 |
+| `Enable` | 数え始める。 |
+| `Disable` | 数えるのを止める。 |
+| `GetCount` | 今数えている人数を返す。 |
+| `GetCountedAgents` | 数えている人の配列を返す。 |
+| `IsCounted` | その人を数えていれば成功する。 |
+| `SetTargetCount` | 目標の人数を設定し、すぐに比べる。 |
+| `GetTargetCount` | 目標の人数を返す。 |
+| `IncrementTargetCount` | 目標を1増やし、すぐに比べる。 |
+| `DecrementTargetCount` | 目標を1減らし、すぐに比べる。 |
+| `Reset` | 目標を、エディタで決めた人数に戻す。増減させた後なら、すぐに比べ直す。 |
+| `CompareToTarget` | 今の人数を目標と比べて、結果のイベントを出す。 |
+| `IsPassingTest` | 今の人数が目標の条件を満たしていれば成功する。 |
+| `TransmitForAllCounted` | 数えている人の数だけ`CountedEvent`を出す。 |
+| `Register` | 登録プレイヤーの一覧に加える。 |
+| `Unregister` | 登録プレイヤーの一覧から外す。 |
+| `UnregisterAll` | 登録プレイヤーの一覧を空にする。 |
+| `ShowInfoPanel` | 今の人数と必要な人数のパネルを出す。 |
+| `HideInfoPanel` | パネルを隠す。 |
+| `IsShowingInfoPanel` | パネルを出していれば成功する。 |
 
-## 実機での挙動
-- v44.00: `置いたままの数・目標・判定・情報パネル` → `count=1 target=2 passing=false panel=true counted=1`
-<!-- CHK:BEGIN -->
+## 関連
+- [デバイス同士のイベントのつなぎ方](../../../uefn/04_Gameplay_Platform/DeviceEventBindingPatterns.md)
+- [チームを使った区画の分け方](../../../uefn/04_Gameplay_Platform/TeamsAsIsolationZones.md)

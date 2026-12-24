@@ -1,23 +1,23 @@
-# World Partition: 自動ストリーミング・Data Layer・HLOD の UE6 の既定値と注意点
+# World Partition: 自動ストリーミング・Data Layer・HLOD の UE6 のデフォルト値と注意点
 
-> 要約: UE6のWorld Partitionで「Data Layerが切り替わらない」「配置したアクタがPIEで消える」と困る人向けに、UE6の既定値と注意点をまとめています。
+> 要約: UE6のWorld Partitionで「Data Layerが切り替わらない」「配置したアクタがPIEで消える」と困る人向けに、UE6のデフォルト値と注意点をまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
 World Partitionは、1つの大きなワールドをセル単位で自動的に読み込む仕組みです。アクタごとのファイル（OFPA）で保存して、エディタでは必要な範囲だけを読み込みます。プラグインではなく、エンジン本体の機能です。
 
 | 要素 | 役割 |
 |---|---|
-| Runtime Hash | 実行時のセル分割。UE6の新規マップ既定は`WorldPartitionRuntimeHashSet` |
+| Runtime Hash | 実行時のセル分割。UE6の新規マップデフォルトは`WorldPartitionRuntimeHashSet` |
 | Streaming Source | どこを読み込むかの基準（プレイヤーや任意のコンポーネント） |
 | Data Layer | アクタのグループをUnloaded / Loaded / Activatedで切り替える |
 | HLOD | 遠景の代理メッシュ |
 | Level Instance | 別レベルを部品として置く |
 
-新規マップでWorld Partitionを使うかどうかは、既定がfalseです（プロジェクト設定で変えられる）。ちなみに、Scene Graphのエンティティは**別のストリーミング**を使うので、Data LayerやHLODの影響を受けません。
+新規マップでWorld Partitionを使うかどうかは、デフォルトがfalseです（プロジェクト設定で変えられる）。ちなみに、Scene Graphのエンティティは**別のストリーミング**を使うので、Data LayerやHLODの影響を受けません。
 
 ## グリッドを決める
 
-World SettingsのRuntime Hashで、パーティションの`CellSize`と`LoadingRange`を決めます。新規マップの既定はCellSize 12800、LoadingRange 25600の2Dです。Open Worldテンプレートは25200 / 76800で、作り方によってグリッドが違います。
+World SettingsのRuntime Hashで、パーティションの`CellSize`と`LoadingRange`を決めます。新規マップのデフォルトはCellSize 12800、LoadingRange 25600の2Dです。Open Worldテンプレートは25200 / 76800で、作り方によってグリッドが違います。
 
 小物用の細かいパーティションを足して、アクタの`RuntimeGrid`で振り分けることもできます。PIEで`wp.Runtime.ToggleDrawRuntimeHash2D`を打つと、セルと読み込み範囲が見えます。生成エラーはMessage Logの「Streaming Generation」に出ます。
 
@@ -38,13 +38,13 @@ World SettingsのRuntime Hashで、パーティションの`CellSize`と`Loading
 
 ## HLODと一括処理
 
-HLOD Layerを作ってWorld Settingsの既定に設定し、BuildメニューかPythonの`build_hlods`で作ります。グリッドの設定はHLOD Layerではなく、パーティション側で行います。
+HLOD Layerを作ってWorld Settingsのデフォルトに設定し、BuildメニューかPythonの`build_hlods`で作ります。グリッドの設定はHLOD Layerではなく、パーティション側で行います。
 
 MCPのLevelToolset（Experimental、エディタ専用）では、World Partitionのマップ作成（`bWorldPartition=true`）、未ロードを含むアクタ検索、Data Layerの取得ができます。ロード・アンロードやLevel Instanceの操作もできます。
 
 ## 専用サーバーと参照の注意
 
-**専用サーバーは、既定ではストリーミングしません**（`wp.Runtime.EnableServerStreaming` = 0の状態で、全部を読み込む）。有効にすると、プレイヤーから遠いサーバー側のAIや物理が消えるので気を付けてください。
+**専用サーバーは、デフォルトではストリーミングしません**（`wp.Runtime.EnableServerStreaming` = 0の状態で、全部を読み込む）。有効にすると、プレイヤーから遠いサーバー側のAIや物理が消えるので気を付けてください。
 
 互いに参照するアクタは同じセルにまとめられます。何でも参照する管理用アクタがあると、参照先が1つの大きなセルにまとまります。
 
@@ -55,13 +55,13 @@ MCPのLevelToolset（Experimental、エディタ専用）では、World Partitio
 ## そのほかの落とし穴
 
 - `bBlockOnSlowStreaming`は、読み込みが遅れるとゲームスレッドを待たせます。
-- Level Instanceの既定（Embedded）は中身がメインのセルに分配されるので、まとめての表示切り替えはできません。まとめて扱う場合はStandaloneにします。
+- Level Instanceのデフォルト（Embedded）は中身がメインのセルに分配されるので、まとめての表示切り替えはできません。まとめて扱う場合はStandaloneにします。
 - 未ロードのアクタは、検索や一括編集の対象になりません。
 - OFPAのファイル名はハッシュなので、コミットの漏れ（削除ファイル）に注意してください。
 
 ## UE5からの変化
 
-既定のRuntime Hashは、SpatialHash系からRuntimeHashSetになりました。ラベルベースの古いData Layerは非推奨で、Data Layerはアセットが必須です（5.8）。HLODのグリッド設定はパーティション側に移り（5.7）、`UDataLayerSubsystem`は`UDataLayerManager`に変わっています。
+デフォルトのRuntime Hashは、SpatialHash系からRuntimeHashSetになりました。ラベルベースの古いData Layerは非推奨で、Data Layerはアセットが必須です（5.8）。HLODのグリッド設定はパーティション側に移り（5.7）、`UDataLayerSubsystem`は`UDataLayerManager`に変わっています。
 
 ## 関連
 - [Landscape](Landscape.md)

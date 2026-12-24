@@ -1,7 +1,38 @@
 # has_voice_member_info
 
-> 要約: `voice_channel` の権限などを指定するインターフェース（`member_info_interface` を継承）。配信可否 `CanBroadcast` を持つ。
+> 要約: [voice_channel](../voice_channel/README.md)のメンバー1人ずつに、話せるかどうかを決めるためのインターフェースです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Chat`
+
+## 使いどころ
+`voice_channel`は、このインターフェースを継承したクラスをメンバー情報に使います。自分のクラスを1つ作り、`CanBroadcast`をオーバーライドします。全員が話せる部屋なら、`true`にしておくだけで済みます。
+
+## 使い方
+マイクを1本だけ回すトークショーの例です。話せるのは、いつも1人だけです。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/AgentGroup }
+using { /Verse.org/Chat }
+using { /Verse.org/Simulation }
+
+# 入った直後は聞くだけ
+stage_member<public> := class(has_voice_member_info):
+    var CanBroadcast<override>:logic = false
+
+# Speaker だけを話せるようにする。部屋にいない人なら失敗して、今の話し手はそのまま
+PassMic<public>(Stage:agent_group(stage_member), Speaker:agent)<transacts><decides>:void =
+    Members := Stage.GetMemberMap()
+    Members[Speaker]
+    for (Member -> Info : Members):
+        set Info.CanBroadcast = logic{Member = Speaker}
+```
+
+呼ぶ側は`if (PassMic[Stage, Guest])`のように受けます。話し手が部屋を抜けると、話せる人はいなくなります。抜けたときに、残った人のだれかへもう一度`PassMic`を呼びます。
+
+## 動きと注意点
+`CanBroadcast`は、`set`で変えるとそのまま効きます。変えたときには、チャンネルの`CanBroadcastChangeEvent()`に本人と新しい値が届きます（v44.00）。「マイクが回ってきた」という表示は、これをサブスクライブして出せます。
+
+`false`の人も、ほかの人の声は聞こえます。聞こえないようにしたいときは、`RemoveMember`で部屋から外します。
 
 ## 宣言
 ```verse
@@ -16,27 +47,10 @@ has_voice_member_info<native><public> := interface(member_info_interface):
 - `@available {MinUploadedAtFNVersion := 4000}`（v40.00 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `CanBroadcast` | `var CanBroadcast<public>:logic = external {}` | 参加者がチャンネルにボイスメッセージを送れるかどうか。false でも、発言している人の声は聞こえ、ソーシャルオーバーレイのパネルでユーザーも見られる。 |
+| `CanBroadcast` | `logic` | 話せるかどうか。 |
 
-## 例
-```verse
-using { /Verse.org/Chat }
-using { /Verse.org/AgentGroup }
-using { /Verse.org/SceneGraph }
-using { /Verse.org/Simulation }
-using { /Verse.org/Verse }
-
-voice_info := class(has_voice_member_info):
-    var CanBroadcast<override>:logic = true
-
-# 聞くだけの参加者として追加する
-AddListener(G:agent_group(voice_info), A:agent):void =
-    G.AddMember(A, voice_info{CanBroadcast := false})
-
-# 参加済みの人から送信権を外す
-Silence(G:agent_group(voice_info), A:agent):void =
-    if (I := G.GetMemberMap()[A]):
-        set I.CanBroadcast = false
-```
+## 関連
+- [has_text_member_info](../has_text_member_info/README.md)
+- [agent_group](../agent_group/README.md)

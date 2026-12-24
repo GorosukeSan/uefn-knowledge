@@ -30,7 +30,7 @@ BuildAllを挟まずに古いdigestを見ると、「AddVerseFieldは成功し�
 
 もう1つ、Widget名とVerseフィールド名は同じ名前空間です。衝突しない名前にしてください。
 
-message型のフィールドは、`AddVerseField`や`EditVerseField`でdefaultValueを渡しても空のままです（v43.00。`ListVerseFields`で見ると空です）。文言の既定値はMCPでは入りません。
+message型のフィールドは、`AddVerseField`や`EditVerseField`でdefaultValueを渡しても空のままです（v43.00。`ListVerseFields`で見ると空です）。文言のデフォルト値はMCPでは入りません。
 
 代わりに、TextBlockのTextへ直接書くか、人がエディタで入れます。配置ごとに文言が違うなら、WBPを複製して焼き込みます（[03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)の5）。Verseから実行時に書き込む形は、v43.00で開き直したあとにフィールドが型から消え、3506になることがあります（[03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)の8）。
 
@@ -118,7 +118,7 @@ Conditionの実行先に`UserWidget.PlaySound`を使うと、コンパイルで�
 - UniformGridPanelの`MinDesiredSlotWidth/Height`
 - 共通ボタン派生のボタンの`OverrideDefaultHeight` / `ButtonHeight`
 
-直すときは`ObjectTools.reset_properties`で既定値へ戻し、大きさはSizeBox・padding・Canvasスロットで出します。paddingは検証に掛かりません。作業が終わったかどうかは、セッション開始（保存時のValidation）まで通して判断してください。
+直すときは`ObjectTools.reset_properties`でデフォルト値へ戻し、大きさはSizeBox・padding・Canvasスロットで出します。paddingは検証に掛かりません。作業が終わったかどうかは、セッション開始（保存時のValidation）まで通して判断してください。
 
 ビルドエラーが「ウィジェットの新しいメンバーが見つからない」のときは、ビルド時刻とログを見ましょう。新しい版が読み込まれる前に、古い定義でビルドしていることがあります。その場合は、後続のビルドが通ります。
 
@@ -154,7 +154,7 @@ unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 
 `EditorAssetLibrary`は旧ライブラリで、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)では非推奨とされています。ここでは、UEFNで動かした形のまま使っています。
 
-WBPのクラス既定値（`bIsFocusable`や`desiredFocusWidget`など）を変えるときは、`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で設定して、Compileと保存をします。
+WBPのクラスデフォルト値（`bIsFocusable`や`desiredFocusWidget`など）を変えるときは、`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で設定して、Compileと保存をします。
 
 `color`型や`material`型などのVerseフィールドを新しく足したら、ウィジェットを構築する箇所で初期値を入れてください。入れないと、構築する側で3600になります。ちなみに、アイコンをmaterialのテクスチャパラメータにすると、円形クリップもmaterial側でできます。
 

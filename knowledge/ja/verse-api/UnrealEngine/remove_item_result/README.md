@@ -1,7 +1,12 @@
 # remove_item_result
 
-> 要約: アイテム削除の結果を表すクラス。`Inventory`、削除量 `RemovedAmount`、削除されたアイテム、変更されたアイテムを持つ。
+> 要約: アイテムが出ていった結果です。丸ごと出たのか、数だけ減ったのかを見分けられます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
+
+## 使いどころ
+`RemoveItem`が成功したときの値や、インベントリの`RemoveItemEvent`で受け取ります。減った数だけを知りたいなら`RemovedAmount`で足ります。
+
+まとめて持つ物を一部だけ減らしたときは、`RemovedItems`が空で、`ModifiedItem`に「残ったアイテムと、減る前の数」が入ります。`RemovedItems`だけを見る処理では、この場合を見落とします。
 
 ## 宣言
 ```verse
@@ -20,12 +25,12 @@ remove_item_result<native><public> := class<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Inventory` | `Inventory<native><public>:inventory_component` | アイテムが取り除かれた inventory。 |
-| `RemovedAmount` | `RemovedAmount<native><public>:int` | このトランザクションの結果取り除かれたアイテムの合計スタック数。 |
-| `RemovedItems` | `RemovedItems<native><public>:[]entity` | このトランザクションの結果、この inventory から取り除かれたアイテム。 |
-| `ModifiedItem` | `ModifiedItem<native><public>:?tuple(entity, int)` | このトランザクションの結果スタック数が変わったアイテム。 |
+| `Inventory` | `inventory_component` | 出ていった元のインベントリ。 |
+| `RemovedAmount` | `int` | 減った数の合計。 |
+| `RemovedItems` | `[]entity` | 丸ごと出たアイテム。 |
+| `ModifiedItem` | `?tuple(entity, int)` | 数だけ減ったアイテムと、減る前の数。 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [inventory_component.RemoveItem](../inventory_component/RemoveItem.md)

@@ -1,7 +1,58 @@
 # spot_light_component
 
-> 要約: 一点から円錐状に光を放つスポットライトコンポーネント（`light_component` を継承）。強度・減衰半径・光源半径・内外の円錐角を持つ。
+> 要約: 1点から円すい形に照らす明かりです。懐中電灯、舞台の照明、見張りのサーチライトに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+照らす場所をはっきり見せたいときに選びます。周り全体を明るくしたいなら、[sphere_light_component](../sphere_light_component/README.md)のほうが向いています。
+
+## 使い方
+見つけたら光を絞って赤くし、見失ったら元に戻すサーチライトの例です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Colors }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# spot_light_componentと同じentityに付ける
+searchlight_component<public> := class<final_super>(component):
+
+    @editable
+    LockedAngleDegrees:float = 12.0
+
+    # 見張りの側がSignalする
+    Found<public>:event() = event(){}
+    Lost<public>:event() = event(){}
+
+    OnSimulate<override>()<suspends>:void =
+        if (Light := Entity.GetComponent[spot_light_component]):
+            NormalInner := Light.InnerConeAngleDegrees
+            NormalOuter := Light.OuterConeAngleDegrees
+            NormalColor := Light.ColorFilter
+            # 見つけている途中で終わっても、元の光に戻す
+            defer:
+                set Light.InnerConeAngleDegrees = NormalInner
+                set Light.OuterConeAngleDegrees = NormalOuter
+                set Light.ColorFilter = NormalColor
+            loop:
+                Found.Await()
+                set Light.InnerConeAngleDegrees = LockedAngleDegrees * 0.8
+                set Light.OuterConeAngleDegrees = LockedAngleDegrees
+                set Light.ColorFilter = NamedColors.Red
+                Lost.Await()
+                set Light.InnerConeAngleDegrees = NormalInner
+                set Light.OuterConeAngleDegrees = NormalOuter
+                set Light.ColorFilter = NormalColor
+```
+
+### 二つの角度
+内側の円すい（`InnerConeAngleDegrees`）の中はいちばん明るく、外側（`OuterConeAngleDegrees`）へ向かって暗くなります。二つを近づけると縁のくっきりした舞台照明に、離すと柔らかい明かりになります。上のサーチライトが、内側を外側の8割にしているのはそのためです。
+
+## 動きと注意点
+- digestによると、内側は0〜80度、外側は1〜80度に収められます。それより広く照らしたいなら、ほかの種類の明かりにします。
+- `AttenuationRadius`は光の届く長さで、広いほど処理が重くなります。`option{1500.0}`のように包んで入れます。
+- 光っている円すいの見た目は、当たり判定ではありません。照らされた人を見つけるには、角度と距離を自分で計算します（[敵の視界を作る](../../../uefn/02_SceneGraphDesign/CustomNpcPerception.md)）。
 
 ## 宣言
 ```verse
@@ -30,20 +81,14 @@ spot_light_component<native><public> := class<final>(light_component):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Intensity` | `var Intensity<public>:float = external {}` | 放つ可視光の強さを SI 単位の Candela で設定する。ColorFilter より前の値として指定する（ColorFilter は強さの計算後に各色成分に掛けられるため、実際の光の強さが変わることがある）。 |
-| `AttenuationRadius` | `var AttenuationRadius<public>:?float = external {}` | ライトの影響が見える範囲（センチメートル）。影響範囲をここで打ち切るのは物理的には正しくないが、パフォーマンス上とても重要で、大きいライトほど負荷が高くなる。光の減衰は逆二乗の法則に基づく。AttenuationRadius の終端付近では、急な打ち切りを避けるため、光の寄与を 0 へなめらかに落とす補正が追加でかかる。 |
-| `SourceRadius` | `var SourceRadius<public>:float = external {}` | 光源の形状の半径（センチメートル）。影を落とすジオメトリと光源の形状が交差すると、影が乱れることがある。 |
-| `InnerConeAngleDegrees` | `var InnerConeAngleDegrees<public>:float = external {}` | ライトの内側のコーン角度（度）。0.0 から 80.0 の範囲に丸められる。 |
-| `OuterConeAngleDegrees` | `var OuterConeAngleDegrees<public>:float = external {}` | ライトの外側のコーン角度（度）。1.0 から 80.0 の範囲に丸められる。 |
+| `Intensity` | `float` | 明るさ（カンデラ）。 |
+| `InnerConeAngleDegrees` | `float` | いちばん明るい範囲の角度。 |
+| `OuterConeAngleDegrees` | `float` | 光が届く範囲の角度。 |
+| `AttenuationRadius` | `?float` | 光が届く長さ（cm）。 |
+| `SourceRadius` | `float` | 光源の半径（cm）。 |
 
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-
-Narrow(L:spot_light_component):void =
-    set L.InnerConeAngleDegrees = 10.0
-    set L.OuterConeAngleDegrees = 25.0
-    set L.AttenuationRadius = option{800.0}
-```
+## 関連
+- [light_component](../light_component/README.md)
+- [スポットライトの設定（learn.gorosuke.net）](https://learn.gorosuke.net/component-docs/light/spot-light-component/)

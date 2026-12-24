@@ -13,7 +13,7 @@
 
 ### 1. WBPの必須設定
 
-UserWidgetのクラス既定値で、`bIsFocusable = true`と`DesiredFocusWidget = <常に表示されるボタン>`を設定してください。ルートのWidgetがfocusableでないと、`SetFocus`は効きません。
+UserWidgetのクラスデフォルト値で、`bIsFocusable = true`と`DesiredFocusWidget = <常に表示されるボタン>`を設定してください。ルートのWidgetがfocusableでないと、`SetFocus`は効きません。
 
 フォーカスさせるボタン自体のVisibilityは`Visible`にします。`SelfHitTestInvisible`だとフォーカスが入りません。
 
@@ -89,7 +89,7 @@ menu_focus_device := class(creative_device):
             block:
                 AwaitLeave(Player)
                 false
-        if (Player.IsActive[]):
+        if (GetPlayspace().GetPlayers().Find[Player]):
             PlayerUI.RemoveWidget(Root)
         if (Confirmed?):
             Print("confirmed")
@@ -125,13 +125,13 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 ダイアログで下のメニューを覆っても、止まるのはマウスだけです。ダイアログを出している間は、下のメニューを`SetEnabled(false)`にします（[WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)）。
 
-### 6. パッドで決定が効かない2つの原因: 既定フォーカスが無い、SetFocusの時点でボタンが非表示
+### 6. パッドで決定が効かない2つの原因: デフォルトフォーカスが無い、SetFocusの時点でボタンが非表示
 
-1つ目は、クラス既定値が`bIsFocusable = false` / `desiredFocusWidget = None`のままのケースです。`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で`true`とボタン名を設定して、Compileしてから保存します。1の値が戻らないかも、保存後に読み直してください。
+1つ目は、クラスデフォルト値が`bIsFocusable = false` / `desiredFocusWidget = None`のままのケースです。`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で`true`とボタン名を設定して、Compileしてから保存します。1の値が戻らないかも、保存後に読み直してください。
 
 2つ目は、`SetFocus`を含む`ShowUI`を呼んだ後で、OKボタンの表示フラグをtrueにしているケースです。フォーカスを当てる時点ではボタンがCollapsedなので効きません。表示状態を先に決めてから`SetFocus`します。
 
-最初のフォーカス先は、WBPのクラス既定値の`desiredFocusWidget`で決まります。Verse側の`SetFocus`はWBPを指すだけで、どのボタンにするかはWBP任せです。そのため、初期フォーカスを変えるのにVerseは要りません。
+最初のフォーカス先は、WBPのクラスデフォルト値の`desiredFocusWidget`で決まります。Verse側の`SetFocus`はWBPを指すだけで、どのボタンにするかはWBP任せです。そのため、初期フォーカスを変えるのにVerseは要りません。
 
 ### 7. Verseからフォーカスするボタンを指定する
 
@@ -139,7 +139,7 @@ VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43
 
 代わりに、`AddViewCondition`の実行先に、destinationContextとしてウィジェットのボタンと`SetFocus`を渡し、引数なしの関数として作ります。intの`SpotlightFocusRequest`の1000〜1999を各ボタンに割り当てる、のように合図を決めます。
 
-ただ、マウスからパッドに持ち替えた瞬間に、CommonUIが`Focused desired target <WBP>`で既定ボタンへ当て直します。入力方法が変わった通知はVerseに無いので、`PreferredInputMethod`を0.25秒ごとに見て、パッドに変わったらもう一度フォーカスを移します（[TouchInputUI](TouchInputUI.md)）。
+ただ、マウスからパッドに持ち替えた瞬間に、CommonUIが`Focused desired target <WBP>`でデフォルトボタンへ当て直します。入力方法が変わった通知はVerseに無いので、`PreferredInputMethod`を0.25秒ごとに見て、パッドに変わったらもう一度フォーカスを移します（[TouchInputUI](TouchInputUI.md)）。
 
 ### 8. 買えないときも購入ボタンを無効にしない
 

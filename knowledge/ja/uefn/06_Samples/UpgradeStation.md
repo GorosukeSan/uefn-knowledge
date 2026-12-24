@@ -101,12 +101,12 @@ upgrade_station_device := class(creative_device):
 段階ごとの違い（値段と報酬）はエディタの配列に、進み具合は人ごとのmapに分けています。コードは「次の1段」しか扱わないので、段階を何段に増やしても処理は同じです。
 
 ## 解説
-### 今の段階を、そのまま次の設定の添字にする
+### 今の段階を、そのまま次の設定のインデックスにする
 ```verse
         Current := GetProgress(Agent)
         if (Next := Levels[Current.Level]):
 ```
-`Level`は「済んだ段数」です。0なら`Levels[0]`が次の段になり、全部終えると添字が範囲外になって`Levels[...]`が失敗します。配列のアクセスが失敗する式なので、最大かどうかの比較を別に書く必要がありません（[array](../../verse-language/array.md)）。
+`Level`は「済んだ段数」です。0なら`Levels[0]`が次の段になり、全部終えるとインデックスが範囲外になって`Levels[...]`が失敗します。配列のアクセスが失敗する式なので、最大かどうかの比較を別に書く必要がありません（[array](../../verse-language/array.md)）。
 
 ### ポイントと段階は、1つのstructにする
 ```verse
@@ -121,7 +121,7 @@ upgrade_progress := struct:
     GetProgress(Agent:agent)<transacts>:upgrade_progress =
         Progress[Agent] or upgrade_progress{}
 ```
-行が無い人には、全部既定値の`upgrade_progress{}`を返します。稼ぐときも払うときも、同じ初期値から始まります。
+行が無い人には、全部デフォルト値の`upgrade_progress{}`を返します。稼ぐときも払うときも、同じ初期値から始まります。
 
 ### 最大と不足は、別のelseに分ける
 ```verse
@@ -133,7 +133,7 @@ upgrade_progress := struct:
         else:
             MaxMessage.Show(Agent)
 ```
-`if (Next := …, TryLevelUp[…]):`とまとめると書くのは短くなりますが、`else`が1つになり、最大なのか不足なのかが分かりません。出すメッセージが違うのでネストします。`GrantItem`を本体に置いているのは、条件の中には巻き戻せない呼び出しを書けないためです。
+`if (Next := …, TryLevelUp[…]):`とまとめると書くのは短くなりますが、`else`が1つになり、最大なのか不足なのかが分かりません。出すメッセージが違うのでネストします。`GrantItem`を本体に置いているのは、条件の中にはロールバックできない呼び出しを書けないためです。
 
 ### 払うと上がるは、失敗する関数の中で1組にする
 ```verse

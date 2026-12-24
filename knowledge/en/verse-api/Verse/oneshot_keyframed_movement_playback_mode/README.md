@@ -1,7 +1,21 @@
 # oneshot_keyframed_movement_playback_mode
 
-> Summary: Play once and stop.
+> Summary: The value that tells `keyframed_movement_component` to move once and stop.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+
+## When to use it
+Use it for movements that end on arrival, such as an opening door or a lift going up a floor. Pass it with `{}` as the second argument of [SetKeyframes](../keyframed_movement_component/SetKeyframes.md).
+
+## How to use it
+```verse
+Mover.SetKeyframes(array{Step}, oneshot_keyframed_movement_playback_mode{})
+Mover.Play()
+Mover.FinishedEvent.Await()
+```
+
+## Behavior and notes
+- Of the three playback modes, only this one ends. Code that waits for `FinishedEvent` before going on needs this mode.
+- The entity stays where it arrives. In v44.00 an entity moved up 100 cm was still 100 cm up afterward, and `IsPlaying[]` failed.
 
 ## Declaration
 ```verse
@@ -9,22 +23,6 @@
 oneshot_keyframed_movement_playback_mode<native><public> := class<final><concrete><computes>(keyframed_movement_playback_mode):
 ```
 
-## Behavior in the editor
-- v44.00: `Play Up+100 / 0.2 seconds as oneshot and check after 0.5 seconds` → `after0.5s up=100.000000 playing=false`
-
-## Specification
-- UEFN editor record: Up+100 over 0.5 seconds, linear, `OneShot` → `midUp=53.430854 playingMid=true endUp=100.000000 playingEnd=false` (after 0.25 and 0.85 seconds).
-
-## Example
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SceneGraph/KeyframedMovement }
-using { /Verse.org/SpatialMath }
-
-OnDone():void = {}
-
-PlayOnce(Mover:keyframed_movement_component, Deltas:[]keyframed_movement_delta):void =
-    Mover.FinishedEvent.Subscribe(OnDone)
-    Mover.SetKeyframes(Deltas, oneshot_keyframed_movement_playback_mode{})
-    Mover.Play()
-```
+## Related
+- [loop_keyframed_movement_playback_mode](../loop_keyframed_movement_playback_mode/README.md)
+- [Move doors and platforms smoothly](../../../uefn/06_Samples/TweenMove.md)

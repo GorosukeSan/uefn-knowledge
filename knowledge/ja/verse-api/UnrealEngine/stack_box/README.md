@@ -41,7 +41,7 @@ message_log := class:
             List.RemoveWidget(Oldest)
             set Lines = Rest
 
-# 誰かがトリガーを踏むたびに、全員の履歴に 1 行足す
+# 誰かがトリガーを踏むたびに、全員の履歴に 1 行足す。履歴を出すのは、始まったときにいる人だけ
 message_log_device := class(creative_device):
     @editable
     CheckpointTrigger:trigger_device = trigger_device{}
@@ -113,7 +113,7 @@ stack_box<native><public> := class<final>(widget):
 | フィールド | 説明 |
 | --- | --- |
 | `Slots` | 作るときに入れておく中身。後の追加と削除は反映されない。 |
-| `Orientation` | 並べる向き。`orientation.Vertical`か`orientation.Horizontal`。既定値が無いので必ず書く。 |
+| `Orientation` | 並べる向き。`orientation.Vertical`か`orientation.Horizontal`。デフォルト値が無いので必ず書く。 |
 
 ## 関数
 | 関数 | 説明 |

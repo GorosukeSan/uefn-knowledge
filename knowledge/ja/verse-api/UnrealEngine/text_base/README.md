@@ -1,7 +1,55 @@
 # text_base
-
-> 要約: テキスト系ウィジェットの抽象基底クラス。テキスト・色・サイズ・不透明度・揃え・はみ出し方の初期値を持つ。
+> 要約: [text_block](../../Fortnite/text_block/README.md)の元になる型で、文字・色・大きさ・折り返しの設定がここにまとまっています。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Temporary/UI`
+
+## 使いどころ
+この型そのものは作れません。画面に出すときは`text_block`を作り、ここにあるフィールドと関数を`text_block`からそのまま使います。
+
+自分で書く場面があるとすれば、「文字の部品なら何でも受け取る関数」の引数の型です。
+
+## 使い方
+作るときの値は`Default…`のフィールド、作った後の変更は`Set…`の関数です。`AutoWrap`・`WrapWidth`・`WrappingPolicy`だけは`var`なので、`set`で変えます。
+
+次の例は、残り時間の文字を受け取って、残り10秒から目立たせるクラスです。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Colors }
+using { /Verse.org/Simulation }
+
+SecondsText<localizes>(Seconds:int):message = "残り {Seconds} 秒"
+
+countdown_label := class:
+    # text_block を渡して作る
+    Label:text_base
+    HurrySeconds:int = 10
+
+    # 1秒ごとに呼ぶ
+    Refresh(Seconds:int):void =
+        Label.SetText(SecondsText(Seconds))
+        if (Seconds <= HurrySeconds):
+            Label.SetTextColor(NamedColors.Orange)
+            Label.SetTextSize(56.0)
+        else:
+            Label.SetTextColor(NamedColors.White)
+            Label.SetTextSize(36.0)
+```
+
+`SetText`に渡せるのは`message`だけなので、数を入れたい文は`<localizes>`の関数で作ります（[文字の翻訳と組み立て](../../../uefn/03_UI_Presentation/UITextLocalization.md)）。
+
+## 動きと注意点
+### 何も書かないときの値
+文字は空、色は黒、大きさは32、不透明度は1.0、揃えは`Left`、はみ出しは`Clip`です（v44.00）。黒い文字は暗い場面で見えないので、色は毎回書いておきます。
+
+### 大きさは丸められない
+`SetTextSize`は、0や負の数、`NaN`でもそのまま受け取ります（v44.00）。画面からの距離などで大きさを計算するなら、渡す前に`Clamp`で範囲に収めてください。
+
+### 右寄せと省略が見た目に出ないことがある
+v44.00では、幅600の枠で`Right`にしても文字は左のままで、幅200の枠で`Ellipsis`にしても「…」にならずはみ出しました。右に寄せたいときは、入れる側のslotの`HorizontalAlignment`で寄せます。`canvas_slot`に直接入れた文字なら、`Alignment`と`Anchors`で寄せます。
+
+### 読み戻した値で判断しない
+`GetTextColor`は、色を別の基準（ACES 2065-1）に直した値を返します。`NamedColors.Green`で作った文字を読むと、約(0.08, 0.18, 0.02)でした。`GetJustification`も、`InvariantRight`を設定すると`Right`を返します。色や揃えで状態を見分けず、元になった値を自分で持っておきます。
 
 ## 宣言
 ```verse
@@ -73,33 +121,34 @@ text_base<native><public> := class<abstract>(widget):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DefaultText` | `DefaultText<native><localizes><public>:message = external {}` | ユーザーに表示するテキスト。ウィジェットの初期化時にのみ使われ、SetText では変更されない。 |
-| `DefaultTextColor` | `DefaultTextColor<native><public>:color = external {}` | 表示する文字の色。ウィジェットの初期化時にだけ使われ、SetTextColor では書き換わらない。 |
-| `DefaultTextSize` | `DefaultTextSize<native><public>:float = external {}` | 表示する文字の大きさ。ウィジェットの初期化時にだけ使われ、SetTextSize では書き換わらない。 |
-| `DefaultTextOpacity` | `DefaultTextOpacity<native><public>:type {_X:float where 0.000000 <= _X, _X <= 1.000000} = external {}` | 表示する文字の不透明度。ウィジェットの初期化時にだけ使われ、SetTextOpacity では書き換わらない。 |
-| `DefaultJustification` | `DefaultJustification<native><public>:text_justification = external {}` | ユーザーに表示するときの行揃え。ウィジェットの初期化時にだけ使われ、SetJustification では書き換わらない。 |
-| `DefaultOverflowPolicy` | `DefaultOverflowPolicy<native><public>:text_overflow_policy = external {}` | 文字が許される長さを超えたときの扱いを決めるポリシー。ウィジェットの初期化時にだけ使われ、SetOverflowPolicy では書き換わらない。 |
-| `AutoWrap` | `var AutoWrap<public>:logic = external {}` | 文字を自動で折り返すかどうか。 |
-| `WrapWidth` | `var WrapWidth<public>:float = external {}` | 文字の長さがこの幅を超えると次の行に折り返す。値が 0 以下なら折り返さない。 |
-| `WrappingPolicy` | `var WrappingPolicy<public>:text_wrapping_policy = external {}` | 行をどこで区切れるかを決める折り返しポリシー。 |
+| `DefaultText` | `message` | 作るときの文字。デフォルトは空。 |
+| `DefaultTextColor` | `color` | 作るときの色。デフォルトは黒。 |
+| `DefaultTextSize` | `float` | 作るときの大きさ。デフォルトは32。 |
+| `DefaultTextOpacity` | `type {_X:float where 0.000000 <= _X, _X <= 1.000000}` | 作るときの不透明度。0.0で透明、1.0（デフォルト）で不透明。 |
+| `DefaultJustification` | `text_justification` | 作るときの行の揃え（[text_justification](../text_justification/README.md)）。デフォルトは`Left`。 |
+| `DefaultOverflowPolicy` | `text_overflow_policy` | 作るときの、はみ出した文字の扱い（[text_overflow_policy](../text_overflow_policy/README.md)）。デフォルトは`Clip`。 |
+| `AutoWrap` | `logic` | `true`なら、枠の幅で自動的に折り返す。 |
+| `WrapWidth` | `float` | この幅（px）を超えたら折り返す。0以下なら効かない。 |
+| `WrappingPolicy` | `text_wrapping_policy` | 折り返してよい場所の決め方（[text_wrapping_policy](../text_wrapping_policy/README.md)）。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetText](SetText.md) | 表示する文字を設定する（GetText は string で返る）。 |
-| [GetText](GetText.md) | 表示している文字を string で返す。 |
-| [SetJustification](SetJustification.md) | 文字の揃え方を設定する。 |
-| [GetJustification](GetJustification.md) | 文字の揃え方（text_justification）を返す。 |
-| [SetOverflowPolicy](SetOverflowPolicy.md) | 文字があふれたときの扱いを設定する。 |
-| [GetOverflowPolicy](GetOverflowPolicy.md) | 文字があふれたときの扱い（Clip / Ellipsis）を返す。 |
-| [SetTextColor](SetTextColor.md) | 文字の色を設定する。 |
-| [GetTextColor](GetTextColor.md) | 文字の色を返す。 |
-| [SetTextSize](SetTextSize.md) | 文字の大きさを設定する。 |
-| [GetTextSize](GetTextSize.md) | 文字の大きさを返す。 |
-| [SetTextOpacity](SetTextOpacity.md) | 文字の不透明度を設定する。 |
-| [GetTextOpacity](GetTextOpacity.md) | 文字の不透明度（0〜1）を返す。 |
+| `SetText` | 文字を変える。画面に足す前でも効く。 |
+| `GetText` | 今の文字を`string`で返す。 |
+| `SetTextColor` | 色を変える。 |
+| `GetTextColor` | 色をACES 2065-1の値で返す。 |
+| `SetTextSize` | 大きさを変える。値は丸められない。 |
+| `GetTextSize` | 大きさを返す。 |
+| `SetTextOpacity` | 不透明度（0.0〜1.0）を変える。 |
+| `GetTextOpacity` | 不透明度を返す。 |
+| `SetJustification` | 行の揃えを変える。 |
+| `GetJustification` | 行の揃えを返す。`Invariant…`は`Left`か`Right`で返る。 |
+| `SetOverflowPolicy` | はみ出した文字の扱いを変える。 |
+| `GetOverflowPolicy` | はみ出した文字の扱いを返す。 |
 
-## 仕様（宣言）
-- 実機の既定値: 色は黒 (0, 0, 0)、サイズ 32.0、不透明度 1.0、揃えは `Left`、はみ出しは `Clip`、テキストは空。
+## 関連
+- [text_block（画面に出す例と影）](../../Fortnite/text_block/README.md)
+- [残り時間のHUD](../../../uefn/06_Samples/CountdownHud.md)

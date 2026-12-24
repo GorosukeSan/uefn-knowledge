@@ -1,6 +1,6 @@
 # inventory_component.RemoveItem
 
-> 要約: アイテムを入れ物から外します。貸した武器を返してもらう、鍵を使ったら無くす、といった回収に使います。
+> 要約: アイテムをインベントリから外します。貸した武器を返してもらう、鍵を使ったら無くす、といった回収に使います。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 宣言
@@ -52,13 +52,13 @@ pistol_rental_device := class(creative_device):
                 Print("返してもらえなかった")
 ```
 
-持ち主がどの入れ物に移したか分からないので、外す前に`GetParentInventory[]`で今の場所を調べています。地面に捨てられていれば、ここで失敗します。
+持ち主がどのインベントリに移したか分からないので、外す前に`GetParentInventory[]`で今の場所を調べています。地面に捨てられていれば、ここで失敗します。
 
 ## 外した後
-外したアイテムはどの入れ物にも入っておらず、世界にも出ません。地面に置きたいときは、`RemoveItem`ではなく`item_component`の[Drop](../item_component/Drop.md)を使います。装備していた物は、外すと同時に装備も解けます。
+外したアイテムはどのインベントリにも入っておらず、世界にも出ません。地面に置きたいときは、`RemoveItem`ではなく`item_component`の[Drop](../item_component/Drop.md)を使います。装備していた物は、外すと同時に装備も解けます。
 
 ## 結果はいったん変数で受ける
-入っていないアイテムを渡すとエラーが返ります。結果は例のように変数で受けてから調べてください。`if`の条件の中で`RemoveItem(…).GetSuccess[]`と書くと、後ろの条件が1つでも失敗したときに、取り外しごと巻き戻ります（[巻き戻し](../../../uefn/01_VerseLanguage/FailableRollback.md)）。
+入っていないアイテムを渡すとエラーが返ります。結果は例のように変数で受けてから調べてください。`if`の条件の中で`RemoveItem(…).GetSuccess[]`と書くと、後ろの条件が1つでも失敗したときに、取り外しごとロールバックされます（[ロールバック](../../../uefn/01_VerseLanguage/FailableRollback.md)）。
 
 ## 関連
 - [inventory_component](README.md)

@@ -1,7 +1,25 @@
 # quest_reward_grant_event_data
 
-> 要約: `quest_reward.GrantEvent` が届けるデータ構造体。報酬 `Reward` と受け取り手 `Recipients` を持つ。
+> 要約: 報酬を渡したときに届く情報です。どの報酬を、だれが受け取ったかが入っています。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
+
+## 使い方
+[quest_reward](../quest_reward/README.md)の`GrantEvent`で受け取ります。次の例は、受け取った人数を記録します。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Simulation }
+
+WatchReward(Reward:quest_reward):cancelable =
+    Reward.GrantEvent.Subscribe(OnGranted)
+
+OnGranted(Data:quest_reward_grant_event_data):void =
+    if (Data.Recipients.Length > 0):
+        Print("受け取った人数: {Data.Recipients.Length}")
+```
+
+受け取れる人がいないと、`Recipients`が空のまま届くことがあります。「獲得」と表示するなら、先に中身があるかを見ます。
 
 ## 宣言
 ```verse
@@ -15,10 +33,10 @@ quest_reward_grant_event_data<native><public> := struct<epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Reward` | `Reward<native><public>:quest_reward` | 付与された報酬。 |
-| `Recipients` | `Recipients<native><public>:[](/Verse.org:)Progression.quest_membership` | 報酬が発行された membership。空の場合もある。 |
+| `Reward` | `quest_reward` | 渡した報酬 |
+| `Recipients` | `[]quest_membership` | 受け取った人 |
 
-## 注意点
-- `<epic_internal>` のためユーザーコードからは直接使えない。
+## 関連
+- [quest_reward](../quest_reward/README.md)

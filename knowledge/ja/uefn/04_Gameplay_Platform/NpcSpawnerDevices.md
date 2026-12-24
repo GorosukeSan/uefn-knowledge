@@ -68,7 +68,7 @@ npc_round_spawn_component<public> := class<final_super>(component):
     var RoundCancelables:[]cancelable = array{}
     var CurrentNpc:?agent = false
 
-    # 誰が呼ぶか: OnSimulate が round manager に購読する
+    # 誰が呼ぶか: OnSimulate が round manager にサブスクライブする
     OnSimulate<override>()<suspends>:void =
         if (Manager := Entity.GetFortRoundManager[]):
             set RoundCancelables = array{Manager.SubscribeRoundStarted(OnRoundStarted)}
@@ -192,7 +192,7 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 
 **移動・注視（`npc_actions_component`）**: `GetFortCharacter[]`で取った`fort_character`から、`GetComponent[npc_actions_component]`で引きます。Custom / Guard / Wildlifeのどれでも、`NavigateTo`と`Focus`が使えます。`navigation_target`はagentか位置から作ります。`NavigateTo`の戻りは、成功・失敗の種類を持つ`result`です。
 
-`Focus(Pos)`は`?LockFocus`が既定でtrueで、呼び出しが完了しません。他の動作と`race`で並べ、各ブロックは同じ`result`型で終えます。
+`Focus(Pos)`は`?LockFocus`がデフォルトでtrueで、呼び出しが完了しません。他の動作と`race`で並べ、各ブロックは同じ`result`型で終えます。
 
 **リーシュ（持ち場の半径）はガード専用**です。`GetComponent[guard_actions_component]`で引き、`Tether(位置, 半径)` / `Tether(entity, 半径)` / `Untether()`を使います。v44.10時点の公式ドキュメントでは、CustomとWildlifeは使えません。内側と外側の2つの半径（cm）があります。
 
@@ -207,7 +207,7 @@ VerseのNPC動作クラスを改名・削除すると、使っていたスポナ
 
 **スポナーの設定**: デバイスはBetaで、公開はできますが変更で壊れる可能性があります。`Spawn Count`は同時に出せる数で、1回の有効化では1体ずつ出ます。`Total Spawn Limit`は`Allow Infinite Spawn`がfalseのときの生涯の上限で、`Reset Total Spawn Count`で戻せます。
 
-`Spawn Through Walls`の既定はtrue、`Despawn AIs When Disabled`の既定はfalseです。スポナー側の`Additional NPC Character Modifiers`は、定義側のモディファイアを上書きします。`NPC Behavior Script Override`で、定義の振る舞いを差し替えることもできます。
+`Spawn Through Walls`のデフォルトはtrue、`Despawn AIs When Disabled`のデフォルトはfalseです。スポナー側の`Additional NPC Character Modifiers`は、定義側のモディファイアを上書きします。`NPC Behavior Script Override`で、定義の振る舞いを差し替えることもできます。
 
 Characterデバイスは、`Interact Type`を`Send Event Only`にしたときだけ操作できます。`Character Slot`を使うと、Character Device Controllerからまとめて操作できます。`Use Live Link`はエディタ専用です。
 

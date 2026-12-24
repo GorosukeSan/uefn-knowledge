@@ -7,8 +7,8 @@ UE6開発版のソースには、MetaHuman一式がプラグインとして入�
 
 | 役目 | プラグイン | 状態 |
 |---|---|---|
-| SDK（読み込み・検証・配布） | MetaHuman SDK | 既定で有効。依存でRigLogicとGroom（HairStrands）も有効になる |
-| Creator（エディタ内で作る・編集する） | MetaHuman Creator（`MetaHumanCharacter`） | Beta、既定で無効 |
+| SDK（読み込み・検証・配布） | MetaHuman SDK | デフォルトで有効。依存でRigLogicとGroom（HairStrands）も有効になる |
+| Creator（エディタ内で作る・編集する） | MetaHuman Creator（`MetaHumanCharacter`） | Beta、デフォルトで無効 |
 | Animator（動画・深度・音声から顔のアニメを作る） | MetaHuman Animator（`MetaHumanAnimator`） | 正式版扱い。自分で有効にする |
 | Live Link（顔のリアルタイム取り込み） | MetaHuman Live Link | 必要なら有効にする |
 
@@ -35,7 +35,7 @@ if subsystem.try_add_object_to_edit(character):
 
 ## AIツール（MCP）から操作する
 
-MCP向けのツールセットは、どれもExperimentalで既定は無効です。`AllMetaHumanToolsets`を使うと、まとめて有効にできます。
+MCP向けのツールセットは、どれもExperimentalでデフォルトは無効です。`AllMetaHumanToolsets`を使うと、まとめて有効にできます。
 
 - MetaHumanGenerator: 作成、編集セッションの開始と終了、体型・肌・目・毛・衣装の取得と設定ができます。編集が終わったら、終了を呼びます。
 - MetaHumanAnimatorToolset: 撮影データからIdentityを作り、演技を処理してアニメを書き出します。

@@ -1,7 +1,31 @@
 # equipped_sidekick_component
 
-> Summary: Component to manage functionality specifically for an agent's equipped Sidekick.
+> Summary: Controls the Sidekick a player brings along. You can hide it, stop its automatic reactions or turn off its interaction.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
+
+## How to use it
+This hides the Sidekick for a while, for hide-and-seek or a cutscene, and brings it back afterwards.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/Simulation }
+
+HideFor(Sidekick:equipped_sidekick_component, Seconds:float)<suspends>:void =
+    # If it is already hidden, whoever hid it first brings it back
+    if (Sidekick.Show?):
+        set Sidekick.Show = false
+        defer:
+            set Sidekick.Show = true
+        Sleep(Seconds)
+```
+
+Restoring it in `defer` means it comes back even if the function is cancelled halfway.
+
+## Behavior and notes
+- `AutomaticReactionsEnabled` lets it react to what the player does. Set it to `false` when you use `PlayReaction[]` yourself, so its own reactions do not mix with yours.
+- `DefaultInteractionEnabled` is the built-in response when a player interacts with the Sidekick. Set it to `false` if buttons or chests stand close by, so players do not trigger the wrong one.
+- Fixing the mood works as on [sidekick_component](../sidekick_component/README.md).
 
 ## Declaration
 ```verse
@@ -42,25 +66,24 @@ equipped_sidekick_component<native><public> := class<final_super><epic_internal>
     var DefaultInteractionEnabled<public>:logic = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `MoodOverride` | `var MoodOverride<override>:?sidekick_mood = external {}` | By default, Sidekicks will change their mood depending on actions in the game. This value will lock the Sidekick into the mood passed in, overriding the automat |
-| `ChangeMoodEvent` | `ChangeMoodEvent<override><native>:listenable(tuple(sidekick_mood, sidekick_mood)) = external {}` | Signaled whenever the Sidekick's mood changes, either via the underlying mood system, or an override is applied. Returns (Previous Mood, New Mood). |
-| `StartPlayReactionEvent` | `StartPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Signaled when the Sidekick starts to play a reaction, returns the reaction that started playing. |
-| `StopPlayReactionEvent` | `StopPlayReactionEvent<override><native>:listenable(sidekick_reaction) = external {}` | Signaled when the Sidekick ends playing a reaction, returns the reaction that played. |
-| `Show` | `var Show<override>:logic = external {}` | Is the Sidekick visible? |
-| `AutomaticReactionsEnabled` | `var AutomaticReactionsEnabled<public>:logic = external {}` | The Sidekick will run animations to react to the state of the player. Is this system enabled? |
-| `DefaultInteractionEnabled` | `var DefaultInteractionEnabled<public>:logic = external {}` | Sidekicks have a built-in player interaction; this can be disabled by setting this to false. |
+| `Show` | `logic` | Whether it is visible |
+| `AutomaticReactionsEnabled` | `logic` | Whether it reacts to the player on its own |
+| `DefaultInteractionEnabled` | `logic` | Whether the built-in interaction works |
+| `MoodOverride` | `?sidekick_mood` | Fixes the mood. `false` means automatic |
+| `ChangeMoodEvent` | `listenable(tuple(sidekick_mood, sidekick_mood))` | The mood changed (before, after) |
+| `StartPlayReactionEvent` | `listenable(sidekick_reaction)` | A reaction started |
+| `StopPlayReactionEvent` | `listenable(sidekick_reaction)` | A reaction ended |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| `GetMood` | Get the Sidekick's current mood. |
-| [PlayReaction](PlayReaction.md) | Request to play a given reaction on the sidekick. This reaction is not guaranteed to play immediately; instead, the Star |
-| `GetOwningAgent` | Get the agent that owns this Sidekick. |
+| `GetOwningAgent` | Returns the owner. Fails if there is none |
+| `PlayReaction` | Asks for a reaction. Fails if it cannot be done |
+| `GetMood` | Returns the current mood |
 
-## Notes
-- Because of `epic_internal`, user code cannot inherit from or create it.
+## Related
+- [sidekick_component](../sidekick_component/README.md)
+- [sidekick_reaction](../sidekick_reaction/README.md)

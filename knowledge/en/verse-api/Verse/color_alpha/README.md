@@ -1,7 +1,32 @@
 # color_alpha
 
-> Summary: Represents colors as RGB triples in the ACES 2065-1 color space with an additional alpha channel A. This reasons about the `Color` and alpha (`A`) as separate concepts instead of as a single concept. All values are stored strictly as unopinionated floats but, when interpreted as a color with alpha, ranges for `A` are `0.0` (transparent) to `1.0` (opaque). Color values are not premultiplied. Component values are linear (i.e. `*gamma* = 1.0`).
+> Summary: A [color](../color/README.md) together with an opacity `A`, from `0.0` (transparent) to `1.0` (opaque).
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Colors`
+
+## How to use it
+Use it to pass a translucent color around as one value, and to compute the result of layering colors. This builds a panel whose color is the base with a faint red laid over it.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Colors }
+using { /UnrealEngine.com/Temporary/UI }
+
+# A panel in the base color with a faint red over it
+MakeDangerPanel(Base:color)<transacts><decides>:color_block =
+    Tint := MakeColorAlpha(1.0, 0.1, 0.1, ?A := 0.4)
+    Opaque := MakeColorAlpha(Base.R, Base.G, Base.B)
+    Mixed := Over[Tint, Opaque]
+    color_block{DefaultColor := Mixed.Color}
+```
+
+`Over[top, bottom]` returns the color you see when one is laid over the other. It fails only when `A` is `0.0` on both.
+
+UI widgets take the color and the opacity separately. Their opacity type is limited to 0 to 1, so passing `A` directly does not compile. Pass only `Color`, or write the opacity as a literal number.
+
+## Behavior and notes
+Always write `A`. When it is left out, as in `color_alpha{Color := ...}`, it was `0.0` in v44.10 sessions without the Verse VM and `1.0` in sessions with it. In the first case the color is invisible.
+
+`MakeColorAlpha(R, G, B)` without `A` gives `1.0` in both, so it is the safer way to build one from components.
 
 ## Declaration
 ```verse
@@ -22,18 +47,12 @@ color_alpha<native><public> := struct<concrete><computes><persistable><uht_compa
     A<native><predicts><public>:float = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
-
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Color` `@editable` | `Color<native><predicts><public>:color = external {}` | `Color` component of this `color_alpha`. |
-| `A` `@editable` | `A<native><predicts><public>:float = external {}` | Alpha component of this `color_alpha`. |
+| `Color` | `color` | The color |
+| `A` | `float` | Opacity from `0.0` to `1.0` |
 
-## Behavior in the editor
-- v44.00: `Default of color_alpha{} and MakeColorAlpha(1,0.5,0) (A omitted)` → `default=(Color=(R=0.000000,G=0.000000,B=0.000000),A=0.000000) made=(Color=(R=1.000000,G=0.500000,B=0.000000),A=1.000000)`
-- v44.00: `A of color_alpha{} / with only Color specified / MakeColorAlpha (A omitted) / MakeColorAlpha (?A := 0.25)` → `default_A=0.000000 onlyColor_A=0.000000 make_A=1.000000 makeExplicit_A=0.250000`
-- v44.10: `A` of the same four → `0.0 / 0.0 / 1.0 / 0.25` in a session without the Verse VM, `1.0 / 1.0 / 1.0 / 0.25` in a session with it
-
-## Notes
-- v44.10: the default `A` of `color_alpha{}` and `color_alpha{Color := ...}` is 0.0 in sessions that do not use the Verse VM and 1.0 in sessions that do. When A is omitted in `MakeColorAlpha(R, G, B)`, it is 1.0 on both. Always write A.
+## Related
+- [color](../color/README.md)
+- [Colors](../Colors/README.md)

@@ -59,6 +59,6 @@ GetRepresentedEntity<public>()<transacts>:entity_handle = external {}
 ```
 
 ## Related
-- [MakeEntityHandle](../SceneGraph/MakeEntityHandle.md)
+- [MakeEntityHandle](../SceneGraph/README.md)
 - [entity_handle](../entity_handle/README.md)
 - [hearing_detection_event](../hearing_detection_event/README.md)

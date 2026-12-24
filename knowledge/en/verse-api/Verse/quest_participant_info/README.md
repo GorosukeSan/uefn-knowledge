@@ -1,7 +1,31 @@
 # quest_participant_info
-
-> Summary: Describes how a participant relates to a quest.
+> Summary: Three switches that describe how someone takes part: whether they advance the quest, observe it, and receive its rewards.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Progression`
+
+## When to use it
+For ordinary participation, `quest_participant_info{}` is enough. All three start as `true`.
+
+Change them to add someone as a spectator, or to give latecomers no reward.
+
+## How to use it
+Adds a participant who receives no reward. The three values cannot be written at creation, so change them with the `Set` functions afterwards.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Progression }
+
+JoinWithoutReward(Quest:quest, Participant:quest_participant)<transacts>:void =
+    Info := quest_participant_info{}
+    Info.SetReceive(false)
+    Joined := Quest.Join(Participant, Info)
+    if (Joined.GetError[]):
+        Print("Could not join")
+```
+
+## Behavior and notes
+You can still change them after joining by calling the same functions on the `Info` of the `quest_membership` (v44.00).
+
+Setting `Contribute` to `false` does not stop anyone from calling functions such as `SetProgress`. Check `Info.Contribute?` before you advance the quest for that person's action.
 
 ## Declaration
 ```verse
@@ -30,19 +54,20 @@ quest_participant_info<native><public> := class<castable>(member_info_interface)
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Contribute` | `var<private> Contribute<native><public>:logic = external {}` | Whether this participant may make progress on the quest; `true` by default. Write it with `SetContribute`. |
-| `Observe` | `var<private> Observe<native><public>:logic = external {}` | Whether this participant may observe quest state; `true` by default. Write it with `SetObserve`. |
-| `Receive` | `var<private> Receive<native><public>:logic = external {}` | Whether this participant may receive rewards; `true` by default. Write it with `SetReceive`. |
+| `Contribute` | `logic` | Whether they may advance the quest. `true` at first. |
+| `Observe` | `logic` | Whether they may observe the quest. `true` at first. |
+| `Receive` | `logic` | Whether they may receive rewards. `true` at first. |
 
 ## Functions
-| Function | Description (digest) |
+| Function | Description |
 | --- | --- |
-| [SetContribute](SetContribute.md) | Sets `Contribute`, enrolling or withdrawing this participant's contribution on the quest that holds this info. |
-| [SetObserve](SetObserve.md) | Sets `Observe`, enrolling or withdrawing this participant as an observer of the quest that holds this info. |
-| [SetReceive](SetReceive.md) | Sets `Receive`, enrolling or withdrawing this participant as a reward recipient of the quest that holds this info. |
+| `SetContribute` | Changes `Contribute`. |
+| `SetObserve` | Changes `Observe`. |
+| `SetReceive` | Changes `Receive`. |
 
-## Specification (declarations)
-- Editor record: the default of `quest_participant_info{}` is `c=1o=1r=1` (Contribute, Observe and Receive are all true).
-- Editor record: doing `SetContribute(false)` on `Info` of a joined membership makes both `Info` of the membership and `Info` of the membership looked up from the collection `c=0` (`member`, `inColl`).
+## Related
+- [quest](../quest/README.md)
+- [quest_membership](../quest_membership/README.md)
+- [quest_participant](../quest_participant/README.md)

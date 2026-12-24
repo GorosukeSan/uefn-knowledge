@@ -1,7 +1,25 @@
 # camera_modifier_stack
 
-> 要約: カメラ状態用のモディファイアスタック（`modifier_stack(camera_state)` を継承）。
+> 要約: カメラのモディファイアを順番に並べておく、スタックの型です。普段は自分で作らず、カメラが持っているスタックに追加します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+モディファイアを追加する先は、[camera_component](../camera_component/README.md)の`CameraModifiers`か、[camera_director_component](../camera_director_component/README.md)の三つのスタックです。
+
+## 使い方
+```verse
+# Followは追従のモディファイア、LiftUpは上へずらすモディファイア
+Camera.CameraModifiers.AddModifier(Follow)
+LiftHandle := Camera.CameraModifiers.AddModifier(LiftUp)
+# LiftUpだけを外す
+LiftHandle.Cancel()
+```
+
+追加した順に計算されます。同じモディファイアでも、順番を入れ替えると結果が変わります。
+
+## 動きと注意点
+- `camera_modifier_stack{}`を自分で作って`Evaluate`を呼び出しても、追加したモディファイアは使われず、渡した値がそのまま返りました（v44.00）。
+- 追加できるのは`modifier(camera_state)`ですが、カメラに効くのは[camera_modifier](../camera_modifier/README.md)を継承したものだけです。
 
 ## 宣言
 ```verse
@@ -15,15 +33,10 @@ camera_modifier_stack<native><public> := class(modifier_stack(camera_state)):
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Evaluate](Evaluate.md) | スタックの modifier を順に通した camera_state を返す。 |
+| `Evaluate` | 渡した状態に、モディファイアを順に適用した結果を返す。カメラの側が呼び出すので、自分では呼ばない。 |
 
-## 挙動のまとめ
-- Verse で `camera_modifier_stack{}` を作って `AddModifier` で積んでも、`Evaluate` は入力をそのまま返した（積んだ modifier が呼ばれない）（v44.00、2 つ積んだときと Up+100）。
-
-## 実機での挙動
-- v44.00: `camera_modifier を継がず modifier(camera_state) を実装した Left+5 を、camera_modifier_stack / 汎用 stack で` → `rawInCameraStack=0.000000 rawInGeneric=5.000000 stackIsModifier=f`
-
-## 注意点
-- 公式ドキュメント（modifier stack のガイド）でも、`modifier(camera_state)` を直接実装したクラスはカメラの stack に積めるが効果が無く、`camera_modifier` を継ぐ必要があるとされている（上の実機結果と一致）。
+## 関連
+- [camera_modifier](../camera_modifier/README.md)
+- [camera_state](../camera_state/README.md)

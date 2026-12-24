@@ -1,7 +1,18 @@
 # fort_infinite_impulse_response_camera_value_interpolation_settings
 
-> 要約: 無限インパルス応答フィルターによる値の補間設定。
+> 要約: フィルターで値をなめらかにする補間設定です。調整できる項目はありません。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/SceneGraphCameras`
+
+## 使いどころ
+細かい揺れをならす程度に使います。追いつく時間を決めたい場合は、[fort_critical_damper_camera_value_interpolation_settings](../fort_critical_damper_camera_value_interpolation_settings/README.md)を使います。
+
+## 使い方
+```verse
+BoomLengthInterpolationSettings := fort_infinite_impulse_response_camera_value_interpolation_settings{}
+```
+
+## 動きと注意点
+- v44.00でブームアームの対象を500 cm先へ動かすと、2秒たっても約80 cm足りませんでした。大きく動く相手を追うカメラには遅すぎます。
 
 ## 宣言
 ```verse
@@ -12,7 +23,6 @@ fort_infinite_impulse_response_camera_value_interpolation_settings<public> := cl
 
 - `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
 
-## 実機での挙動
-- v44.00: `IIR と double IIR・pop と accel の間のキャスト` → `iirIsDouble=f doubleIsIir=f popIsAccel=f`
-- v44.00: `同じ動きで IIR（既定）` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (0,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 (500,0,-300)y0p0 | settled=(500,0,-300)y0p0`
-- v44.00: `attach + boom arm（Forward -300）の目標を前へ 500 飛ばし、0.1 秒ごとに 20 回読む: IIR（既定）` → `start=(0,0,-300)y0p0 move: (0,0,-300)y0p0 (0,0,-268)y0p0 (0,0,-209)y0p0 (0,0,-183)y0p0 (0,0,-158)y0p0 (0,0,-113)y0p0 (0,0,-93)y0p0 (0,0,-56)y0p0 (0,0,-39)y0p0 (0,0,-10)y0p0 (0,0,17)y0p0 (0,0,29)y0p0 (0,0,40)y0p0 (0,0,60)y0p0 (0,0,69)y0p0 (0,0,85)y0p0 (0,0,100)y0p0 (0,0,106)y0p0 (0,0,112)y0p0 (0,0,123)y0p0 | settled=(0,0,191)y0p0`
+## 関連
+- [fort_double_infinite_impulse_response_camera_value_interpolation_settings](../fort_double_infinite_impulse_response_camera_value_interpolation_settings/README.md)
+- [6種類の比較の表](../fort_boom_arm_camera_modifier/README.md)

@@ -1,7 +1,50 @@
 # progress_objective
 
-> 要約: 必要な閾値に向かう数値の進捗を追跡し、`Progress >= RequiredProgress` で完了する `objective`。
+> 要約: 「10個集める」のように、数で進む目標です。必要な数に届くと、自動で終わります。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Progression`
+
+## 使いどころ
+数えるだけの目標なら、[objective](../../Verse/objective/README.md)を継承しなくても、これで足ります。参加する人や報酬も扱うなら、[basic_quest](../basic_quest/README.md)の`Objective`に入れます。
+
+## 使い方
+次の例は、コインを拾うたびに1つ進め、10枚で終わったら知らせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /UnrealEngine.com/Progression }
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+coin_goal := class:
+    Goal:progress_objective = progress_objective{RequiredProgress := 10.0}
+
+    Start():void =
+        Goal.Activate()
+
+    AddCoin():void =
+        Goal.SetProgress(Goal.Progress + 1.0)
+
+    WaitUntilDone()<suspends>:void =
+        Goal.CompleteEvent.Await()
+        Print("全部集めた")
+```
+
+`SetProgress`に渡すのは、増やす量ではなく、進めたあとの値です。1つ進めるなら、今の`Progress`に1を足して渡します。
+
+## 動きと注意点
+### 範囲は自動で収まる
+`SetProgress`に大きすぎる値を渡しても`RequiredProgress`まで、負の値を渡しても0までです。数えすぎを自分で防ぐ必要はありません。
+
+ただし`NaN`を渡すと、必要な数まで進んで終わってしまいました（v44.00）。割り算の結果を渡すときは、0で割っていないかを先に確かめます。
+
+### 始める前でも進む
+`Activate`する前に`SetProgress`を呼んでも値は入り、必要な数に届けば終わります。先に終わっていた場合、そのあとの`Activate`は成功しますが、状態は`Complete`のままです（v44.00）。開始前に拾った分を数えたくないなら、`State`が`Active`かどうかを見てから呼びます。
+
+### 終わったあとに戻る
+終わった目標の値を下げると、`Active`に戻ります（v44.00）。この目標の`CompleteEvent`で報酬を渡していると、もう一度終わって二重に渡ることがあります。`basic_quest`に入れた場合は、クエストが終わるのは1回だけなので、報酬も1回です。
+
+### 必要な数を変える
+`SetRequiredProgress`で今の進み具合以下まで下げると、`Progress`も新しい値まで下がり、その場で終わります。digestによると、下げたときに`ProgressEvent`も届きます。負の値や`NaN`は0として扱われます。参加人数に合わせて減らすときは、終わってもよいタイミングかを確かめます。最初から0にした目標は、始めた時点で終わっています。
 
 ## 宣言
 ```verse
@@ -28,14 +71,19 @@ progress_objective<native><public> := class((/Verse.org:)Progression.objective):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Progress` | `var<private> Progress<native><public>:float = external {}` | `RequiredProgress` に向けた現在の進捗。エディタで設定した値は有効化時に `[0, RequiredProgress]` に丸められる。`SetProgress` で書き換える。 |
-| `RequiredProgress` | `var<private> RequiredProgress<native><public>:float` | 達成に必要な進捗の目標値。エディタで設定した値は丸められず、`0` なら有効化した時点で達成扱いになる。`SetRequiredProgress` で書き換える。 |
+| `Progress` | `float` | 今の進み具合。変えるのは`SetProgress` |
+| `RequiredProgress` | `float` | 終わるのに必要な値。変えるのは`SetRequiredProgress` |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [GetProgress](GetProgress.md) | 進み具合を message で返す（例: "3 / 10" のような文字）。 |
-| [SetProgress](SetProgress.md) | 進み具合を設定する。値は 0〜RequiredProgress に丸められる。Activate 前は、必要量に届かない値なら State は Inactive のまま（必要量以上を設定すると Complete になる）。Activate 後も、必要量に届くと Complete になり、そこから下げると Active に戻る。 |
-| [SetRequiredProgress](SetRequiredProgress.md) | 必要な進み具合を設定する。 |
+| `SetProgress` | 進み具合を、渡した値にする |
+| `SetRequiredProgress` | 必要な値を変える |
+| `GetProgress` | 「3 / 10」の形の`message`を返す |
+
+## 関連
+- [basic_quest](../basic_quest/README.md)
+- [objective](../../Verse/objective/README.md)
+- [objective_state](../../Verse/objective_state/README.md)

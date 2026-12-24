@@ -25,35 +25,42 @@ digestは、ローカルのVerseプロジェクトの`Digests`配下や、`*.dig
 
 また、`fort_projectile_component`の`GetInstigator[]`を派生の`OnSimulate`の先頭で呼ぶと、まだ値が入っておらず失敗することがあります。`Sleep`を挟んでから読むと取れます。
 
-`AddComponents`やrarity componentの付け外しのような巻き戻せないAPIは、`<transacts>`の失敗コンテキストの中で呼ばないでください。
+`AddComponents`やrarity componentの付け外しのようなロールバックできないAPIは、`<transacts>`の失敗コンテキストの中で呼ばないでください。
 
 `AddComponents`に渡すのは、そのentityを指定して作ったcomponentだけです。別のentityへの付け替えは、v44.00でサポート外です（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の6）。
 
-`SetPresentableToPlayers`も効果指定子が無いので、`<transacts>`や失敗コンテキストの中では呼べません。宣言は`(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`です。
+`SetPresentableToPlayers`もエフェクト指定子が無いので、`<transacts>`や失敗コンテキストの中では呼べません。宣言は`(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`です。
 
 ### 3. レイキャストはFindSweepHits（点の掃引）で代用
 
-```verse
-# 自前ヘルパー（公式 API ではない）: entity かその祖先が agent ならそれを返す。キャラクターと持ち物の判定に使う
-(E:entity).FindRootAgent<public>()<decides><transacts>:agent =
-    if (A := agent[E]) then A else E.GetParent[].FindRootAgent[]
+設定の効き方や相手の絞り方は、[Raycast](Raycast.md)にまとめています。ここでは、地面を探す例と、判定の細かい注意を紹介します。
 
-FindGroundBelow(Start:transform, Length:float)<transacts>:?vector3 =
-    var Best:?sweep_hit = false
-    for:
-        Hit : Entity.FindSweepHits(vector3{Up := -Length}, Start, collision_point{})
+```verse
+# 自前ヘルパー（公式 API ではない）: E かその祖先が、キャラクターかプレイヤーなら成功する。キャラクターと持ち物の判定に使う
+(E:entity).IsCharacterPart<public>()<decides><transacts>:void =
+    if:
+        not agent[E]
+        not E.GetComponent[possessable_component].Agent?
+    then:
+        Parent := E.GetParent[]
+        Parent.IsCharacterPart[]
+
+FindGroundBelow(Start:transform, SearchLength:float)<decides><transacts>:vector3 =
+    Grounds := for:
+        Hit : Entity.FindSweepHits(vector3{Up := -SearchLength}, Start, collision_point{})
         Hit.TargetVolume.Collidable?
-        not Hit.TargetComponent.Entity.FindRootAgent[]
+        not Hit.TargetComponent.Entity.IsCharacterPart[]
     do:
-        if (Cur := Best?, Cur.SourceHitDistance <= Hit.SourceHitDistance) {} else { set Best = option{Hit} }
-    if (H := Best?) then option{Start.Translation + vector3{Up := -H.SourceHitDistance}} else false
+        Hit.ContactPosition
+    # 近い順に並ぶので、先頭がいちばん近い地面
+    Grounds[0]
 ```
 
-点を下へ掃引して、地面の位置を探すコードです。当たった中から`SourceHitDistance`がいちばん小さいものを選んでいます。FindRootAgentは公式APIではなく自前のヘルパーで、キャラクターと持ち物を除外するために使っています。
+点を下へ飛ばして、地面の位置を探すコードです。結果は近い順に並ぶので、条件で絞った先頭がいちばん近い地面です。IsCharacterPartは公式APIではなく自前のヘルパーで、キャラクターと持ち物を除外するために使っています。
 
-`entity`には`GetAgent`がありません。`GetAgent`は`fort_character`などのメソッドです。entityからagentを取るには、`agent[Entity]`のキャストか、componentを回して`fort_character[C].GetAgent[]`を使います（[VolumeZoneDesign](VolumeZoneDesign.md)の3）。祖先まで辿る場合は、上のような自前ヘルパーを書きましょう。
+`entity`には`GetAgent`がありません。`GetAgent`は`fort_character`などのメソッドです。キャラクターのentityは、`agent[Entity]`のキャストでは見分けられません。agentを取るには、`Entity.GetComponent[possessable_component].Agent?`を使います。一方、手に持ったアイテムの親をたどると、キャラクターではなくプレイヤーのentityに着きます。こちらは`agent[Entity]`で見分けられるので、上のヘルパーでは両方を調べています。
 
-ヒットの順番はdigestに書かれていないので、上のコードは順番に頼らず、`SourceHitDistance`で選んでいます。位置はContactPositionを使わず、「始点からSourceHitDistance分」で出してください。
+当たった位置は`ContactPosition`で読めます。点を飛ばした場合は、始点から`SourceHitDistance`だけ進んだ位置と同じです。
 
 v43では、**当たったメッシュを取る**こともできます。`overlap_hit`と`sweep_hit`に、`SourceMeshHandle`と`TargetMeshHandle`（`mesh_part_handle`）が入りました。
 
@@ -249,6 +256,7 @@ v44.00から、新しく作るentityやprefabの名前はVerseの識別子の規
 標準componentと同じ役割のcomponentを自作することと、継承できない標準componentの派生を前提に設計することは、避けましょう。
 
 ## 関連
+- [Raycast](Raycast.md)
 - [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
 - [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
 - [VolumeZoneDesign](VolumeZoneDesign.md)

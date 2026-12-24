@@ -1,7 +1,77 @@
 # day_sequence_device
 
-> 要約: 時間経過に合わせて島のライティングと大気を制御するデバイス。視覚効果のフェードイン・アウトや個別の切り替えができる。`enableable` を実装する。
+> 要約: 時刻、太陽、霧、空、雲など、島全体の光と空気を決めるデバイスです。どの項目もVerseから読み書きでき、少しずつ変えることもできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+夕方から夜へ進むホラー、ボスが出ると霧が濃くなる場面のように、ゲームの進み具合で空を変えたいときに使います。
+
+変わるのは、全員が見る島の景色です。範囲を決めて、そこにいる人だけに見せることもできます。人によって違う画面にしたい場合は、[post_process_device](../post_process_device/README.md)を使います。ずっと同じ見た目でよければ、詳細パネルで決めるだけで、コードは要りません。
+
+## 使い方
+5分かけて18時から24時へ進め、夜が更けるほど霧を濃くします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+nightfall_device := class(creative_device):
+
+    @editable
+    Sky:day_sequence_device = day_sequence_device{}
+
+    @editable
+    NightfallSeconds:float = 300.0
+
+    @editable
+    FinalFogDensity:float = 2.0
+
+    OnBegin<override>()<suspends>:void =
+        # 時刻と霧の値を使えるようにする
+        set Sky.DayNightCycleMode = day_night_cycle_mode.FixedTime
+        set Sky.ShouldOverrideFog = true
+        set Sky.IsFogEnabled = true
+
+        StartTime := GetSimulationElapsedTime()
+        loop:
+            Elapsed := GetSimulationElapsedTime() - StartTime
+            # 0.0 から 1.0 へ進む
+            Progress := Min(1.0, Elapsed / NightfallSeconds)
+            set Sky.DayNightCycleTime = 18.0 + 6.0 * Progress
+            set Sky.FogDensity = FinalFogDensity * Progress
+            if (Progress >= 1.0):
+                break
+            Sleep(0.5)
+```
+
+書き換える前に、2つの準備をします。
+
+- 時刻を使うには、`DayNightCycleMode`を`FixedTime`・`StartAtSpecifiedTime`・`LocalFixedTime`のどれかにします。ほかのモードでは、`DayNightCycleTime`を書いても使われません（[day_night_cycle_mode](../day_night_cycle_mode/README.md)）。
+- 太陽や霧の値を使うには、組ごとのスイッチを`true`にします。霧の値だけを書いても、`ShouldOverrideFog`が`false`なら見た目は変わりません。
+
+| 変えたい物 | 先に`true`にする変数 |
+| --- | --- |
+| 太陽の光（`Sunlight…`、`IsSun…`） | `ShouldOverrideSunlight` |
+| 霧（`Fog…`、`SecondaryFog…`、`SunlightVolumetricScattering`） | `ShouldOverrideFog` |
+| 空から届く環境光（`Skylight…`） | `ShouldOverrideSkylight` |
+| 空の色、太陽と月の見た目、星 | `ShouldOverrideSky` |
+| 雲（`Cloud…`） | `ShouldOverrideCloud` |
+
+### なめらかに切り替える
+`FadeIn`と`FadeOut`は、このデバイスの効果をまとめて付けたり消したりします。昼用と夜用のデバイスを置き、夜用は始めに`FadeOut`しておきます。夜になったら`FadeIn`を呼べば、値を1つずつ動かさなくても切り替わります。両方が効いているときは、`Priority`が大きいデバイスの設定が上に重なります。
+
+`FadeSpeed`は秒数ではなく速さの倍率です。`1.0`が元の速さで、`0.0`にすると途中で止まります。
+
+### 一部の場所だけに効かせる
+`IsVolumeEnabled`を`true`にすると、`VolumeExtent`で決めた箱の中だけになります。境目のなじませ方は`BlendMode`で選びます（[day_sequence_blend_mode](../day_sequence_blend_mode/README.md)）。`VolumeExtent`の単位はcmですが、詳細パネルの同じ項目はメートルです。
+
+## 動きと注意点
+- Verseから書いた値が残るのは、ラウンドが終わるまでです。その後は詳細パネルの値に戻るので、次のラウンドの始めにもう一度書きます。
+- プレイヤーが出てきた瞬間に見せたい景色は、詳細パネルで決めておきます。Verseでの変更は`OnBegin`から当てます。
+- 数値の項目は、範囲の外を渡すと端の値になります（角度の2つだけは0〜360で一周します）。`NaN`や`Inf`は無視されます。
+- v43.10以降にアップロードしたプロジェクトで使えます。
+- 太陽を消しただけでは真っ暗になりません。暗闇の作り方は[こちら](../../../uefn/03_UI_Presentation/DarknessAndFlashlight.md)です。
 
 ## 宣言
 ```verse
@@ -198,75 +268,77 @@ day_sequence_device<public> := class<concrete><final>(creative_device_base, enab
     var CloudDirectionY<public>:float = external {}
 ```
 
-- `@available {MinUploadedAtFNVersion := 4310}`（v43.10 以降にアップロードしたプロジェクトで使える）
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `DayNightCycleMode` | `var DayNightCycleMode<public>:day_night_cycle_mode = external {}` | device の *Day Night Cycle Mode* オプションに対応する。この device が昼夜サイクルの時刻をどう制御するか。 |
-| `DayNightCycleTime` | `var DayNightCycleTime<public>:float = external {}` | device の *Day Night Cycle Time* オプションに対応する。`0.0` から `24.0` までの時間で表す時刻。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`DayNightCycleMode` が `FixedTime`、`StartAtSpecifiedTime`、`LocalFixedTime` のときに使う。 |
-| `Priority` | `var Priority<public>:int = external {}` | device の *Priority* オプションに対応する。他の Day Sequence device に対するこの device の優先度。優先度の高い device の設定は、低い device の設定の上に適用される。 |
-| `FadeSpeed` | `var FadeSpeed<public>:float = external {}` | device の *Fade Speed* オプションに対応する。`FadeIn` と `FadeOut` の単位を持たない速度倍率で、`1.0` が device の既定値。`0.0` はフェードの進行を止める。`NaN`、`Inf`、`-Inf` の設定は無視される。 |
-| `IsVolumeEnabled` | `var IsVolumeEnabled<public>:logic = external {}` | device の *Use Volume* オプションに対応する。`true` の場合、この device は自身の volume 内でだけ設定を適用し、`BlendMode` に従ってブレンドする。 |
-| `BlendMode` | `var BlendMode<public>:day_sequence_blend_mode = external {}` | device の *Blending* オプションに対応する。この device が volume の境界で設定をどうブレンドするか。`IsVolumeEnabled` が `true` のときだけ使う。 |
-| `BlendDistance` | `var BlendDistance<public>:float = external {}` | device の *Blend Distance* オプションに対応する。設定をブレンドする、volume の境界からの距離（センチメートル）。`0.0` から `1000000.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`BlendMode` が `Volume` のときだけ使う。 |
-| `BlendTime` | `var BlendTime<public>:float = external {}` | device の *Blend Time* オプションに対応する。設定をブレンドするのにかける時間（秒）。`0.0` から `1000000.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`BlendMode` が `Volume` または `Time` のときだけ使う。 |
-| `VolumeExtent` | `var VolumeExtent<public>:(/Verse.org/SpatialMath:)vector3 = external {}` | device の *Volume Extent X*、*Volume Extent Y*、*Volume Extent Z* オプションに対応する。トリガー volume の Forward、Left、Up 軸方向の大きさ（センチメートル）で、各軸とも `0.0` 以上。Details パネルではこれらのオプションはメートルで表示される。`0.0` 未満の値は `0.0` にクランプされる。ある軸が `0.0` の場合、volume はその軸方向に 5 センチメートルまで縮む。`NaN`、`Inf`、`-Inf` の成分を持つ値は無視される。`IsVolumeEnabled` が `true` のときだけ使う。 |
-| `ShouldOverrideSunlight` | `var ShouldOverrideSunlight<public>:logic = external {}` | device の *Override Sunlight* オプションに対応する。`true` の場合、この device の太陽光の設定が適用される。 |
-| `IsSunEnabled` | `var IsSunEnabled<public>:logic = external {}` | device の *Enable Sun Component* オプションに対応する。`true` の場合、この device の sun component が有効になる。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `SunlightIntensity` | `var SunlightIntensity<public>:float = external {}` | device の *Sunlight Intensity* オプションに対応する。太陽光の強さ（ルクス）で、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `SunlightColor` | `var SunlightColor<public>:color = external {}` | device の *Sunlight Color* オプションに対応する。太陽光の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `IsSunFlareEnabled` | `var IsSunFlareEnabled<public>:logic = external {}` | device の *Enable Sun Flare* オプションに対応する。`true` の場合、太陽のフレアが有効になる。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `SunlightRotationZ` | `var SunlightRotationZ<public>:float = external {}` | device の *Sunlight Rotation Z* オプションに対応する。Z 軸まわりの太陽光の回転（度）。`0.0` から `360.0` の範囲外の値は一周して折り返す。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `SunlightRotationX` | `var SunlightRotationX<public>:float = external {}` | device の *Sunlight Rotation X* オプションに対応する。X 軸まわりの太陽光の回転（度）。`0.0` から `360.0` の範囲外の値は一周して折り返す。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSunlight` が `true` のときだけ使う。 |
-| `ShouldOverrideFog` | `var ShouldOverrideFog<public>:logic = external {}` | device の *Override Fog* オプションに対応する。`true` の場合、この device の霧の設定が適用される。 |
-| `IsFogEnabled` | `var IsFogEnabled<public>:logic = external {}` | device の *Enable Fog Component* オプションに対応する。`true` の場合、この device の fog component が有効になる。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `FogDensity` | `var FogDensity<public>:float = external {}` | device の *Fog Density* オプションに対応する。単位を持たない霧の濃さで、`0.0` から `10.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `FogColor` | `var FogColor<public>:color = external {}` | device の *Fog Color* オプションに対応する。霧の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `FogHeightFalloff` | `var FogHeightFalloff<public>:float = external {}` | device の *Fog Height Falloff* オプションに対応する。高さに応じて霧の濃さが薄れていく度合い。単位を持たず、`0.0` から `2.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `FogDirectionalInscatteringColor` | `var FogDirectionalInscatteringColor<public>:color = external {}` | device の *Fog Directional Inscattering Color* オプションに対応する。太陽の方向に向かう霧の散乱光の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `FogMaxOpacity` | `var FogMaxOpacity<public>:float = external {}` | device の *Fog Max Opacity* オプションに対応する。霧の最大不透明度で、`0.0` から `1.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `SecondaryFogDensity` | `var SecondaryFogDensity<public>:float = external {}` | device の *Secondary Fog Density* オプションに対応する。単位を持たない 2 層目の霧の濃さで、`0.0` から `10.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `SecondaryFogFalloff` | `var SecondaryFogFalloff<public>:float = external {}` | device の *Secondary Fog Falloff* オプションに対応する。高さに応じて 2 層目の霧の濃さが薄れていく度合い。単位を持たず、`0.0` から `2.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `SecondaryFogOffset` | `var SecondaryFogOffset<public>:float = external {}` | device の *Secondary Fog Offset* オプションに対応する。device を基準にした、2 層目の霧の高さのオフセット（センチメートル）。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `SunlightVolumetricScattering` | `var SunlightVolumetricScattering<public>:float = external {}` | device の *Sunlight Volumetric Scattering* オプションに対応する。霧の中での太陽光のボリュメトリック散乱の強さ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideFog` が `true` のときだけ使う。 |
-| `ShouldOverrideSkylight` | `var ShouldOverrideSkylight<public>:logic = external {}` | device の *Override Skylight* オプションに対応する。`true` の場合、この device のスカイライトの設定が適用される。 |
-| `IsSkylightEnabled` | `var IsSkylightEnabled<public>:logic = external {}` | device の *Enable Skylight Component* オプションに対応する。`true` の場合、この device の skylight component が有効になる。`ShouldOverrideSkylight` が `true` のときだけ使う。 |
-| `SkylightIntensity` | `var SkylightIntensity<public>:float = external {}` | device の *Skylight Intensity* オプションに対応する。単位を持たないスカイライトの強さの倍率で、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSkylight` が `true` のときだけ使う。 |
-| `SkylightColor` | `var SkylightColor<public>:color = external {}` | device の *Skylight Color* オプションに対応する。スカイライトの色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSkylight` が `true` のときだけ使う。 |
-| `ShouldOverrideSky` | `var ShouldOverrideSky<public>:logic = external {}` | device の *Override Sky* オプションに対応する。`true` の場合、この device の空の設定が適用される。 |
-| `IsSkyAtmosphereEnabled` | `var IsSkyAtmosphereEnabled<public>:logic = external {}` | device の *Enable Sky Atmosphere Component* オプションに対応する。`true` の場合、この device の sky atmosphere component が有効になる。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `IsSkyboxEnabled` | `var IsSkyboxEnabled<public>:logic = external {}` | device の *Enable Skybox Component* オプションに対応する。`true` の場合、この device の skybox component が有効になる。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SkyGradientBlend` | `var SkyGradientBlend<public>:float = external {}` | device の *Sky Gradient Blend* オプションに対応する。空のグラデーション色を空にどれだけ強くブレンドするかで、`0.0` から `5.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SkyGradientLowColor` | `var SkyGradientLowColor<public>:color = external {}` | device の *Sky Gradient Low Color* オプションに対応する。地平線付近の空のグラデーションの色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SkyGradientMidColor` | `var SkyGradientMidColor<public>:color = external {}` | device の *Sky Gradient Mid Color* オプションに対応する。地平線と天頂の間の空のグラデーションの色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SkyGradientHighColor` | `var SkyGradientHighColor<public>:color = external {}` | device の *Sky Gradient High Color* オプションに対応する。天頂の空のグラデーションの色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SunSize` | `var SunSize<public>:float = external {}` | device の *Sun Size* オプションに対応する。空の太陽の円盤の大きさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SunIntensity` | `var SunIntensity<public>:float = external {}` | device の *Sun Intensity* オプションに対応する。空の太陽の円盤の明るさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `SunColor` | `var SunColor<public>:color = external {}` | device の *Sun Color* オプションに対応する。空の太陽の円盤の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `CustomSunColorBlend` | `var CustomSunColorBlend<public>:float = external {}` | device の *Custom Sun Color Blend* オプションに対応する。太陽の円盤の既定の色と `SunColor` のブレンド量で、`0.0` 以上。`1.0` で既定の色を完全に置き換える。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `MoonSize` | `var MoonSize<public>:float = external {}` | device の *Moon Size* オプションに対応する。単位を持たない空の月の大きさで、`0.0` から `1.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `MoonIntensity` | `var MoonIntensity<public>:float = external {}` | device の *Moon Intensity* オプションに対応する。空の月の明るさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `MoonColor` | `var MoonColor<public>:color = external {}` | device の *Moon Color* オプションに対応する。空の月の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `MoonHaloSize` | `var MoonHaloSize<public>:float = external {}` | device の *Moon Halo Size* オプションに対応する。月の周りの暈の大きさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `MoonHaloIntensity` | `var MoonHaloIntensity<public>:float = external {}` | device の *Moon Halo Intensity* オプションに対応する。月の周りの暈の明るさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `StarBrightness` | `var StarBrightness<public>:float = external {}` | device の *Star Brightness* オプションに対応する。単位を持たない星の明るさで、`0.0` から `20.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideSky` が `true` のときだけ使う。 |
-| `ShouldOverrideCloud` | `var ShouldOverrideCloud<public>:logic = external {}` | device の *Override Clouds* オプションに対応する。`true` の場合、この device の雲の設定が適用される。 |
-| `CloudLightColor` | `var CloudLightColor<public>:color = external {}` | device の *Cloud Light Color* オプションに対応する。雲の光が当たる側の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudShadowColor` | `var CloudShadowColor<public>:color = external {}` | device の *Cloud Shadow Color* オプションに対応する。雲の影になる側の色。`NaN`、`Inf`、`-Inf` のチャンネルを持つ色は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudLightingBrightness` | `var CloudLightingBrightness<public>:float = external {}` | device の *Cloud Lighting Brightness* オプションに対応する。雲のライティングの明るさ。単位を持たず、`0.0` 以上。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudCoverage` | `var CloudCoverage<public>:float = external {}` | device の *Cloud Coverage* オプションに対応する。雲の量で、`0.0`（雲なし）から `1.0`（全面を覆う）まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudSize` | `var CloudSize<public>:float = external {}` | device の *Cloud Size* オプションに対応する。単位を持たない雲の形の大きさの倍率で、`0.2` から `5.0` まで。`1.0` が device の既定値。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudOpacity` | `var CloudOpacity<public>:float = external {}` | device の *Cloud Opacity* オプションに対応する。雲の不透明度で、`0.0` から `1.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudSpeed` | `var CloudSpeed<public>:float = external {}` | device の *Cloud Speed* オプションに対応する。雲の動きの速度倍率。単位を持たず、`0.0` 以上で、`1.0` が device の既定値。`0.0` 未満の値は `0.0` にクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudDirectionX` | `var CloudDirectionX<public>:float = external {}` | device の *Cloud Direction X* オプションに対応する。雲が動く向きの X 成分で、`-1.0` から `1.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
-| `CloudDirectionY` | `var CloudDirectionY<public>:float = external {}` | device の *Cloud Direction Y* オプションに対応する。雲が動く向きの Y 成分で、`-1.0` から `1.0` まで。範囲外の値はクランプされる。`NaN`、`Inf`、`-Inf` の設定は無視される。`ShouldOverrideCloud` が `true` のときだけ使う。 |
+| `DayNightCycleMode` | `var day_night_cycle_mode` | 時刻をどう決めるか（[day_night_cycle_mode](../day_night_cycle_mode/README.md)）。 |
+| `DayNightCycleTime` | `var float` | 時刻（0.0〜24.0）。`FixedTime`・`StartAtSpecifiedTime`・`LocalFixedTime`のときに使う。 |
+| `Priority` | `var int` | ほかのDay Sequenceデバイスに対する優先度。大きい方の設定が上に重なる。 |
+| `FadeSpeed` | `var float` | フェードの速さの倍率。`1.0`が元の速さで、`0.0`は途中で止める。 |
+| `IsVolumeEnabled` | `var logic` | `true`なら、箱の中だけに効かせる。 |
+| `BlendMode` | `var day_sequence_blend_mode` | 箱の境目でのなじませ方。`IsVolumeEnabled`が`true`のときだけ使う（[day_sequence_blend_mode](../day_sequence_blend_mode/README.md)）。 |
+| `BlendDistance` | `var float` | なじませる幅（cm、0.0〜1000000.0）。`BlendMode`が`Volume`のときだけ使う。 |
+| `BlendTime` | `var float` | なじませる秒数（0.0〜1000000.0）。`BlendMode`が`Volume`か`Time`のときだけ使う。 |
+| `VolumeExtent` | `var (/Verse.org/SpatialMath:)vector3` | 箱の大きさ（cm）。詳細パネルではメートル。0.0の軸は5cmになる。 |
+| `ShouldOverrideSunlight` | `var logic` | `true`なら、このデバイスの太陽光の設定を使う。 |
+| `IsSunEnabled` | `var logic` | `true`なら、太陽を出す。 |
+| `SunlightIntensity` | `var float` | 太陽光の強さ（ルクス）で、`0.0`以上。 |
+| `SunlightColor` | `var color` | 太陽光の色。 |
+| `IsSunFlareEnabled` | `var logic` | `true`なら、太陽のレンズフレアを出す。 |
+| `SunlightRotationZ` | `var float` | Z軸まわりの太陽光の回転（度）。0.0〜360.0の外の値は、一周して範囲内に戻る。 |
+| `SunlightRotationX` | `var float` | X軸まわりの太陽光の回転（度）。0.0〜360.0の外の値は、一周して範囲内に戻る。 |
+| `ShouldOverrideFog` | `var logic` | `true`なら、このデバイスの霧の設定を使う。 |
+| `IsFogEnabled` | `var logic` | `true`なら、霧を出す。 |
+| `FogDensity` | `var float` | 霧の濃さで、`0.0`から`10.0`まで。 |
+| `FogColor` | `var color` | 霧の色。 |
+| `FogHeightFalloff` | `var float` | 高さに応じて霧の濃さが薄れていく度合い。`0.0`から`2.0`まで。 |
+| `FogDirectionalInscatteringColor` | `var color` | 太陽の方向を見たときに、霧に散った光の色。 |
+| `FogMaxOpacity` | `var float` | 霧の最大不透明度で、`0.0`から`1.0`まで。 |
+| `SecondaryFogDensity` | `var float` | 2層目の霧の濃さで、`0.0`から`10.0`まで。 |
+| `SecondaryFogFalloff` | `var float` | 高さに応じて2層目の霧の濃さが薄れていく度合い。`0.0`から`2.0`まで。 |
+| `SecondaryFogOffset` | `var float` | デバイスを基準にした、2層目の霧の高さのオフセット（センチメートル）。 |
+| `SunlightVolumetricScattering` | `var float` | 霧の中で太陽光が散って見える強さ。`0.0`以上。 |
+| `ShouldOverrideSkylight` | `var logic` | `true`なら、このデバイスのスカイライトの設定を使う。 |
+| `IsSkylightEnabled` | `var logic` | `true`なら、スカイライトを使う。 |
+| `SkylightIntensity` | `var float` | スカイライトの強さの倍率で、`0.0`以上。 |
+| `SkylightColor` | `var color` | スカイライトの色。 |
+| `ShouldOverrideSky` | `var logic` | `true`なら、このデバイスの空の設定を使う。 |
+| `IsSkyAtmosphereEnabled` | `var logic` | `true`なら、大気（Sky Atmosphere）を使う。 |
+| `IsSkyboxEnabled` | `var logic` | `true`なら、スカイボックスを使う。 |
+| `SkyGradientBlend` | `var float` | 空にグラデーションの色を混ぜる強さで、`0.0`から`5.0`まで。 |
+| `SkyGradientLowColor` | `var color` | 地平線付近の空のグラデーションの色。 |
+| `SkyGradientMidColor` | `var color` | 地平線と天頂の間の空のグラデーションの色。 |
+| `SkyGradientHighColor` | `var color` | 天頂の空のグラデーションの色。 |
+| `SunSize` | `var float` | 空に見える太陽の大きさ。`0.0`以上。 |
+| `SunIntensity` | `var float` | 空に見える太陽の明るさ。`0.0`以上。 |
+| `SunColor` | `var color` | 空に見える太陽の色。 |
+| `CustomSunColorBlend` | `var float` | 太陽の元の色に`SunColor`を混ぜる量で、`0.0`以上。`1.0`で`SunColor`だけになる。 |
+| `MoonSize` | `var float` | 空の月の大きさで、`0.0`から`1.0`まで。 |
+| `MoonIntensity` | `var float` | 空の月の明るさ。`0.0`以上。 |
+| `MoonColor` | `var color` | 空の月の色。 |
+| `MoonHaloSize` | `var float` | 月のまわりの光の輪（ハロー）の大きさ。`0.0`以上。 |
+| `MoonHaloIntensity` | `var float` | 月のまわりの光の輪（ハロー）の明るさ。`0.0`以上。 |
+| `StarBrightness` | `var float` | 星の明るさで、`0.0`から`20.0`まで。 |
+| `ShouldOverrideCloud` | `var logic` | `true`なら、このデバイスの雲の設定を使う。 |
+| `CloudLightColor` | `var color` | 雲の光が当たる側の色。 |
+| `CloudShadowColor` | `var color` | 雲の影になる側の色。 |
+| `CloudLightingBrightness` | `var float` | 雲のライティングの明るさ。`0.0`以上。 |
+| `CloudCoverage` | `var float` | 雲の量で、`0.0`（雲なし）から`1.0`（全面を覆う）まで。 |
+| `CloudSize` | `var float` | 雲の形の大きさの倍率で、`0.2`から`5.0`まで。`1.0`が元の値。 |
+| `CloudOpacity` | `var float` | 雲の不透明度で、`0.0`から`1.0`まで。 |
+| `CloudSpeed` | `var float` | 雲が動く速さの倍率。`0.0`以上で、`1.0`が元の値。 |
+| `CloudDirectionX` | `var float` | 雲が動く向きのX成分で、`-1.0`から`1.0`まで。 |
+| `CloudDirectionY` | `var float` | 雲が動く向きのY成分で、`-1.0`から`1.0`まで。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [Enable](Enable.md) | このデバイスを有効にする。 |
-| [Disable](Disable.md) | このデバイスを無効にする。 |
-| [IsEnabled](IsEnabled.md) | 有効なら成功し、無効なら失敗する（`<decides>`）。 |
-| [FadeIn](FadeIn.md) | `FadeSpeed` の速度でこのデバイスの視覚効果をフェードインする。 |
-| [FadeOut](FadeOut.md) | `FadeSpeed` の速度でこのデバイスの視覚効果をフェードアウトする。 |
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `IsEnabled` | 有効なら成功し、無効なら失敗する。 |
+| `FadeIn` | 効果を`FadeSpeed`の速さで付ける。 |
+| `FadeOut` | 効果を`FadeSpeed`の速さで消す。 |
+
+## 関連
+- [暗闇と懐中電灯](../../../uefn/03_UI_Presentation/DarknessAndFlashlight.md)
+- [ライティング](../../../uefn/03_UI_Presentation/LightingAndNonLumen.md)

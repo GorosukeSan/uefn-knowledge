@@ -27,7 +27,7 @@ finalのメソッドとモジュール関数は、次の変更ができます。
 ### 3. クラスの指定子
 | 変更 | 可否 |
 |---|---|
-| 非final → final、非unique → unique、abstract → 非abstract | 可 |
+| final → 非final、非unique → unique、abstract → 非abstract | 可 |
 | その逆 | 不可 |
 | `<castable>`を付ける・外す | 不可（サブクラスにも引き継がれる） |
 | `<final_super>`を外す、親を変える | 不可 |

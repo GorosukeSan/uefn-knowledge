@@ -1,7 +1,9 @@
 # map_shape
-
-> Summary: Shape of the minimap panel.
+> Summary: Chooses the shape of the minimap panel. Goes into `Shape` of [map_appearance](../map_appearance/README.md).
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/UI/Map`
+
+## When to use it
+In a v44.00 session the minimap stayed square with `Circular` and looked the same as with `Square`. If your screen needs a round map, you can cut a texture map with `MaskedMaterial` of [map_appearance](../map_appearance/README.md).
 
 ## Declaration
 ```verse
@@ -19,5 +21,9 @@ map_shape<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4400}` (usable in projects uploaded with v44.00 or later)
 
-## Behavior in the editor
-- v44.00: with Square and Circular, the minimap screen showed the same square (visual check only).
+## Values
+| Value | Description |
+| --- | --- |
+| `Default` | Follows the player's setting. |
+| `Square` | Square. |
+| `Circular` | Circle. |

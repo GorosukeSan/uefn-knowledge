@@ -1,7 +1,54 @@
 # pulse_trigger_device
 
-> 要約: 衝突したプレイヤーにダメージを与えるデバイス。他のデバイスを作動させるトリガーとしても使える。
+> 要約: 床を進む波（パルス）を出して、当たった人にダメージを与えるデバイスです。波が通ったことを合図に、別の仕掛けを動かすこともできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+音楽に合わせて波を跳んで避けるゲームや、ボスの衝撃波に使います。ダメージを0にすれば、決まった間隔で仕掛けを順番に動かす合図としても使えます。
+
+置いたままだとダメージは0です（v44.00）。罠にするなら、詳細パネルかコードで値を入れます。
+
+## 使い方
+波を1回ずつ出しながら、だんだん速くしていきます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+wave_dodge_device := class(creative_device):
+
+    @editable
+    StartButton:button_device = button_device{}
+
+    @editable
+    Pulse:pulse_trigger_device = pulse_trigger_device{}
+
+    # 波を出す間隔
+    @editable
+    IntervalSeconds:float = 6.0
+
+    OnBegin<override>()<suspends>:void =
+        Pulse.SetDamage(25.0)
+        Pulse.SetLoopCount(1)
+        StartButton.InteractedWithEvent.Await()
+        for (Wave := 1..10):
+            Pulse.SetWaveSpeed(6.0 + 1.5 * Wave)
+            Pulse.Begin()
+            Sleep(IntervalSeconds)
+```
+
+速さの単位はメートル毎秒です。元の値は約9.4でした（v44.00）。
+
+### 繰り返しと一時停止
+`SetLoopCount`で波を出す回数を決めます。元の値は1回で（v44.00）、`0`にすると、止めるまで続きます。
+
+`End`で止めた後、`ResumePulse`なら止めた位置から、`Begin`なら始めから動きます。`ResumeSequence`は同じ働きの古い名前で、非推奨です。
+
+### ダメージを切り替える
+`SetDamage`に入れられるのは0〜100000です。0かどうかで波の見た目が変わるので、「安全な波」と「痛い波」を見分けさせる遊びにも使えます。
+
+波が当たったことを知らせるイベントは、このデバイスにはありません（v44.10）。当たった人を知りたいなら、ダメージを受けた側のイベントで見ます。
 
 ## 宣言
 ```verse
@@ -49,21 +96,17 @@ pulse_trigger_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスを有効にする。 |
-| `Disable` | このデバイスを無効にする。 |
-| [Begin](Begin.md) | ダメージパルスを開始する。 |
-| `End` | ダメージパルスを停止する。 |
-| [ResumeSequence](ResumeSequence.md) | 最後に停止した位置からダメージシーケンスを再開する。 |
-| `ResumePulse` | 停止した位置からダメージパルスを再開する。 |
-| [SetDamage](SetDamage.md) | 有効なパルスが当たった対象に与えるダメージを設定する。値は `0 <= GetDamage <= 100000` の範囲に制限され、パルスの見た目はダメージを与えるかどうかに合わせて変わる。 |
-| [GetDamage](GetDamage.md) | 有効なパルスが当たった対象に与えるダメージを返す。値は `0 <= GetDamage <= 100000` の範囲に制限される。 |
-| [SetLoopCount](SetLoopCount.md) | パルスが終了するまでに完了する合計回数を設定する。`LoopCount = 0` で無期限に続く。 |
-| [GetLoopCount](GetLoopCount.md) | パルスが終了するまでに完了する合計回数を返す。`0` は無期限に続くことを表す。 |
-| [SetWaveSpeed](SetWaveSpeed.md) | このパルストリガーが生成するパルスの進む速度（メートル毎秒）を設定する。 |
-| [GetWaveSpeed](GetWaveSpeed.md) | このパルストリガーが生成するパルスの進む速度（メートル毎秒）を返す。 |
-
-## 実機での挙動
-- v44.00: `置いたままのダメージ・ループ回数・波の速さ` → `damage=0.000000 loops=1 speed=9.386667`
-<!-- CHK:BEGIN -->
+| `Enable` | 有効にする。 |
+| `Disable` | 無効にする。 |
+| `Begin` | 波を始める。 |
+| `End` | 波を止める。 |
+| `ResumeSequence` | 非推奨。`ResumePulse`を使う。 |
+| `ResumePulse` | 止めた位置から波を再開する。 |
+| `SetDamage` | 当たった人に与えるダメージを決める（0〜100000）。 |
+| `GetDamage` | 当たった人に与えるダメージを返す。 |
+| `SetLoopCount` | 波を繰り返す回数を決める。`0`なら止めるまで続く。 |
+| `GetLoopCount` | 波を繰り返す回数を返す。 |
+| `SetWaveSpeed` | 波の速さ（メートル毎秒）を決める。 |
+| `GetWaveSpeed` | 波の速さ（メートル毎秒）を返す。 |

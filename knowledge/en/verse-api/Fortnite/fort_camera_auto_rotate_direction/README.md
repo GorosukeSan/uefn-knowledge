@@ -1,7 +1,20 @@
 # fort_camera_auto_rotate_direction
 
-> Summary: fort_camera_auto_rotate_direction
+> Summary: Which way the camera turns when it turns back automatically.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+Set it as `Direction` of [fort_auto_rotate_camera_modifier_settings](../fort_auto_rotate_camera_modifier_settings/README.md). The digest does not describe the individual values.
+
+| Value | Direction the name refers to |
+| --- | --- |
+| `Facing` | The way the body faces (default) |
+| `Movement` | The way it is moving |
+| `MovementOrFacing` | The way it is moving, or the way it faces |
+| `GlobalForward` | World forward |
+
+## Behavior and notes
+- In v44.00, none of the four made the camera turn with a running character ([what was tried](../fort_auto_rotate_camera_modifier_settings/README.md)).
 
 ## Declaration
 ```verse
@@ -15,6 +28,6 @@ fort_camera_auto_rotate_direction<native><public> := enum<open>:
 
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
-## Behavior in the editor
-- v44.00: `Name the 4 values of fort_camera_auto_rotate_direction with case and compare with =` → `facing=Facing movement=Movement both=MovementOrFacing global=GlobalForward eq=f`
-- v44.00: for all 4 types, the boom arm view did not rotate with respect to a running character (input was ApplyInput).
+## Related
+- [fort_auto_rotate_camera_modifier_settings](../fort_auto_rotate_camera_modifier_settings/README.md)
+- [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)

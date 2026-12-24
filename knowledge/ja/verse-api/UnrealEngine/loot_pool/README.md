@@ -1,7 +1,20 @@
 # loot_pool
 
-> 要約: ルートを生成するクラスすべての基底クラス（抽象）。
+> 要約: 抽選プールの元になる型です。何が出るかは、派生クラスが決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/LootPools`
+
+## 使いどころ
+ふだんは派生の[weighted_loot_pool](../weighted_loot_pool/README.md)を使います。ランダムに選ばないプールがほしいときに、この型から自分で作ります。いつも決まった1つを返すプールは、次のように書けます。
+
+```verse
+guaranteed_pool := class(loot_pool):
+    Reward:castable_concrete_subtype(entity)
+
+    SelectLoot<override>(Context:loot_context)<transacts><decides>:[]entity =
+        array{Reward{}}
+```
+
+作ったプールは、`AddLootPool`にも、[weighted_loot_entry_pool](../weighted_loot_entry_pool/README.md)の中にも入れられます。`@experimental`なので、公開する島では使えません（v44.10時点）。
 
 ## 宣言
 ```verse
@@ -18,9 +31,6 @@ loot_pool<native><public> := class<abstract><unique>:
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SelectLoot](SelectLoot.md) | プールから抽選した entity の配列を返す（派生クラスで決める）。 |
-
-## 注意点
-- 実験的（`@experimental`）な機能。
+| `SelectLoot` | 出す物のentityを返します。出せないときは失敗します。 |

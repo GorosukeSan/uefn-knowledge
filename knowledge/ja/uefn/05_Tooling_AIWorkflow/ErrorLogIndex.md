@@ -75,7 +75,7 @@ Callstack follows:
 | `Accessed None trying to read Class` | 作り直されて捨てられたクラスを、古いアイテムが読んだ | Push Changesの前に配ったアイテムが、持ち物に残っています。`OnEndSimulation`で、自分の配ったアイテムを外します | [CustomItemRetentionAndDrop](../04_Gameplay_Platform/CustomItemRetentionAndDrop.md)の1 |
 | `not valid (pending kill)` | 消えたcomponentやentityに触った | `OnBeginSimulation`から`spawn`したループが、終了後も動いています。ループは`OnSimulate`で回します | [InitializationAndSelfHealing](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の4 |
 | `LogEntity: Error` | componentを、作ったときと別のentityに付け替えた（v44.00） | 動作は止まりませんが、将来は禁止されると告知されています。付け先ごとに新しく作ります | [OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md) |
-| `(Rolling Back)` | その`Print`を含む処理が、巻き戻された | エラーではありません。値が変わらないときは、`if`の条件や`not`の中で書き換えていないかを見ます。`Err()`で止まる直前の`Print`にも付きます（v44.10） | [FailableRollback](../01_VerseLanguage/FailableRollback.md) |
+| `(Rolling Back)` | その`Print`を含む処理が、ロールバックされた | エラーではありません。値が変わらないときは、`if`の条件や`not`の中で書き換えていないかを見ます。`Err()`で止まる直前の`Print`にも付きます（v44.10） | [FailableRollback](../01_VerseLanguage/FailableRollback.md) |
 
 退出したプレイヤーをキーにセーブを読み書きした場合も、実行時エラーになります。先に`Player.IsActive[]`を確かめてください（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)の1）。
 
@@ -86,7 +86,7 @@ Callstack follows:
 | ログに出る文 | 意味 | 原因と直し方 | 詳細 |
 |---|---|---|---|
 | `FlowStep_RunLocalValidation(): … 検証に失敗しました` | アップロード前の検証に落ちた | 原因は別の行にあります。`UEFNValidation: Error`で検索すると、どのアセットのどの項目かが分かります | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1 |
-| `ValkyrieValidator_Properties` | UEFNで変えられない項目を、変えている | その項目を既定値に戻します。Content Browserの`Asset Actions > Fix Validation Issues`でも直せます | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1 |
+| `ValkyrieValidator_Properties` | UEFNで変えられない項目を、変えている | その項目をデフォルト値に戻します。Content Browserの`Asset Actions > Fix Validation Issues`でも直せます | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1 |
 | `AssetCheck: Error: 未初期化のプロパティ:「…」` | 必須の`@editable`に、値が入っていない | 同じ行に、欄の名前とcomponent名が出ます。0でよいときも、別の値を入れてから0に戻します | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1.1 |
 | `Disallowed reference`（`AssetValidator_AssetReferenceRestrictions`、`FortValidator_FortExposedAssets`） | 使えないアセットやクラスを参照している | 参照を外します。使っていないテスト用レベルや、消したデバイスへの参照も対象です | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1 |
 | `cook_failure`、`Failed import for entity` | 消したentityを、ほかのパッケージが参照している | 参照を外して保存し直します | [SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)の1 |
@@ -111,8 +111,8 @@ Callstack follows:
 | 「実験的機能です。削除してから公開してください」 | 公開できない実験的機能を使っている | カメラなら、カメラデバイスに置き換えます | [CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md) |
 | `Autosave disabled due to Verse build errors` | Verseのエラーで、自動保存が止まっている | エラーを直してビルドします | [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md) |
 | `Failed to load the Verse class for this device` | デバイスのVerseクラスが見つからない | コードを戻してビルドします。わざと改名した場合は、`Tools > Data Recovery`でReplaceします | [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md) |
-| `Rollback failed. Continuing to work in editor may result in data loss.` | ビルド後の巻き戻しに失敗した | もう一度ビルドするとクラッシュします。ビルドを重ねずに、UEFNを再起動します | [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の2 |
-| `Rollback unavailable. Continuing to work in editor may result in data loss.` | ビルドに失敗して、巻き戻しも使えない | 先にビルドのエラーを直します。新しくクローンした直後なら、古いコードを取ってきていないかも確かめます | [RevisionControlLoreNotes](RevisionControlLoreNotes.md)の9 |
+| `Rollback failed. Continuing to work in editor may result in data loss.` | ビルド後のロールバックに失敗した | もう一度ビルドするとクラッシュします。ビルドを重ねずに、UEFNを再起動します | [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の2 |
+| `Rollback unavailable. Continuing to work in editor may result in data loss.` | ビルドに失敗して、ロールバックも使えない | 先にビルドのエラーを直します。新しくクローンした直後なら、古いコードを取ってきていないかも確かめます | [RevisionControlLoreNotes](RevisionControlLoreNotes.md)の9 |
 | `Illegal reference to private object: 'Devices_creative_prop_asset …'` | `creative_prop_asset`の欄を持つPrefabを、レベルに置いている | レベルには置かず、実行時にVerseから生成します | [CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)の2 |
 | 「チェックアウトできません」 | 他の人がロックしているか、まだ登録されていない新しいファイル | ロック中なら、保存を止めて相手に知らせます。新しいファイルなら、保存した後に「追加」します | [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md) |
 | 「他のユーザーによるチェックアウトをクリアする必要があります」 | 他の人のチェックアウトが残っていて、チェックインできない | 検証エラーを減らしても消えません。誰のロックかを確かめます | [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)の1 |

@@ -28,7 +28,7 @@ Third PersonテンプレートにVerse用プラグインと、`Print`用の小�
 | プラグイン | 要否 | 用途 |
 |---|---|---|
 | `Solaris`、`Verse`、`VerseEngine` | 必須 | Verseのコンパイラ、ライブラリ、エンジン側API |
-| `EntityFramework` | 必須 | Scene Graph本体（Beta・既定無効） |
+| `EntityFramework` | 必須 | Scene Graph本体（Beta・デフォルト無効） |
 | 自作のVerse用プラグイン | 必須 | |
 | 自作のPrint用プラグイン | ほぼ必須 | 無いと`Print`が見えない |
 | `ModelContextProtocol`、`ToolsetRegistry`、`EditorToolset`、`PythonScriptPlugin` | MCPを使うなら | |

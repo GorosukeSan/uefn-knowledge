@@ -1,7 +1,32 @@
 # fort_vehicle_seat
 
-> 要約: `fort_vehicle` の座席を表す。
+> 要約: 乗り物の席1つ分です。座っている人を調べたり、席を選んで座らせたりできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Vehicles`
+
+## 使い方
+[fort_vehicle](../fort_vehicle/README.md)の`GetSeats()`で受け取ります。次の例は、運転席以外の空いている席に座らせます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Vehicles }
+using { /Verse.org/Simulation }
+
+# 空いている助手席が無ければ失敗する
+SeatAsPassenger(Vehicle:fort_vehicle, Agent:agent)<transacts><decides>:void =
+    FreeSeats := for:
+        Seat : Vehicle.GetSeats()
+        not Seat.IsDriverSeat[]
+        not Seat.Occupant?
+    do:
+        Seat
+    FreeSeats[0].SetOccupant[option{Agent}]
+```
+
+`AddAgent[]`は席を選べません。運転させたくない人を助手席に乗せたいときは、こちらを使います。
+
+## 動きと注意点
+- 同じ乗り物の別の席に座っている人を、そのまま`SetOccupant[]`で移すことはできませんでした（v44.00）。先に`SetOccupant[false]`か`RemoveAgent[]`で降ろします。
+- `SetOccupant[false]`は、座っている人を降ろします。空いている席に呼ぶと失敗しました（v44.00）。
 
 ## 宣言
 ```verse
@@ -21,16 +46,16 @@ fort_vehicle_seat<native><public> := class<unique><epic_internal>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Occupant` | `var<private> Occupant<public>:?agent` | この座席に今座っている`agent`（いる場合）。 |
-| `Vehicle` | `var<private> Vehicle<public>:fort_vehicle` | この座席が属する`fort_vehicle`。 |
+| `Occupant` | `?agent` | 座っている人。空いていれば`false` |
+| `Vehicle` | `fort_vehicle` | この席がある乗り物 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [IsDriverSeat](IsDriverSeat.md) | このシートが運転席なら成功する（`<decides>`）。 |
-| [SetOccupant](SetOccupant.md) | `Agent`をこのシートに座らせようとする。座席が埋まっている、または座れない場合は失敗する（`<decides>`）。`false`を渡すと座っている`agent`を降ろす。 |
+| `IsDriverSeat` | 運転席なら成功する |
+| `SetOccupant` | 座らせる、または`false`で降ろす。人がいる席などでは失敗する |
 
-## 注意点
-- `epic_internal` のため、ユーザーコードから継承・生成はできない。
+## 関連
+- [fort_vehicle](../fort_vehicle/README.md)

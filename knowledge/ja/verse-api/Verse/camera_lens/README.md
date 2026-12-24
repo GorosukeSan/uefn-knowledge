@@ -1,7 +1,28 @@
 # camera_lens
 
-> 要約: 物理カメラのレンズ（焦点距離 mm・F 値・スクイーズ・絞り羽根の数）。@experimental。
+> 要約: 実物のカメラのレンズにあたる設定です。写る広さとぼけ方を決めます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+[physical_camera_component](../physical_camera_component/README.md)の`Lens`に入れるか、自作のモディファイアで[camera_state](../camera_state/README.md)の`Lens`として返します。`perspective_camera_component`の画角は`FieldOfView`で決めるので、こちらは使いません。
+
+## 使い方
+使う物だけを書けば、残りはデフォルトになります。ピントを合わせたい距離を`FocusDistance`に入れると、その前後がぼけます。
+
+```verse
+# 人物を大きく写し、3 m先にピントを合わせる
+set Camera.Lens = camera_lens:
+    FocalLengthMillimeters := 85.0
+    FStop := 1.8
+    FocusDistance := option{300.0}
+```
+
+今のレンズの一部だけを変える例は、[physical_camera_component](../physical_camera_component/README.md)にあります。
+
+## 動きと注意点
+- ぼかすには`FocusDistance`が要ります。未設定なら、F値を小さくしてもぼけません。
+- デフォルトは、焦点距離12 mm、F値2.8、スクイーズ1.0、絞り羽根0枚、ピントは未設定です（v44.00）。
+- 負の焦点距離やF値0もエラーにならず、そのまま入ります（v44.00）。
 
 ## 宣言
 ```verse
@@ -27,18 +48,13 @@ camera_lens<native><public> := class<computes>:
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `FocalLengthMillimeters` | `FocalLengthMillimeters<native><public>:float = external {}` | レンズの焦点距離（ミリメートル）。 |
-| `FStop` | `FStop<native><public>:float = external {}` | レンズの絞り（FStop）。 |
-| `SqueezeFactor` | `SqueezeFactor<native><public>:float = external {}` | アナモルフィックレンズのスクイーズ係数。 |
-| `BladeCount` | `BladeCount<native><public>:int = external {}` | 絞り羽根の枚数。 |
-| `FocusDistance` | `FocusDistance<native><public>:?float = external {}` | ピント距離（センチメートル）。未設定の場合、被写界深度は無効になる。 |
+| `FocalLengthMillimeters` | `float` | 焦点距離（mm）。長いほど狭く、大きく写る。 |
+| `FStop` | `float` | 絞り（F値）。 |
+| `SqueezeFactor` | `float` | アナモルフィックレンズの、横の圧縮率。 |
+| `BladeCount` | `int` | 絞り羽根の枚数。 |
+| `FocusDistance` | `?float` | ピントを合わせる距離（cm）。`false`ならぼかさない。 |
 
-## 挙動のまとめ
-- 既定値: 焦点距離 12 mm・F 値 2.8・スクイーズ 1・羽根 0・FocusDistance は未設定（v44.00）。
-
-## 実機での挙動
-- v44.00: `camera_lens{} の既定値` → `focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0`
-- v44.00: `camera_lens の全フィールドを指定して読む・FocusDistance の既定` → `focal=35.000000 fstop=1.200000 squeeze=2.000000 blades=7 focus=250.000000 defaultFocus=none`
-- v44.00: `camera_lens に負の焦点距離・F 値 0・羽根 -1 を入れて読む・Clone` → `negativeFocal=-10.000000 fstop0=0.000000 bladesMinus1=-1 clone=-10.000000/-1`
+## 関連
+- [camera_body](../camera_body/README.md)

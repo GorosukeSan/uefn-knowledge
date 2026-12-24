@@ -106,6 +106,8 @@ sequence_wait_component<public> := class<final_super>(component):
         Print("Sequence finished")
 ```
 
+If no sequence is assigned, or the device's Visibility is not Everyone, playback never starts and `Await()` does not return.
+
 ### 4. Switch a Data Layer with two sequences, one for loading and one for Unload
 - Verse handles only the sequence's Play/Stop, and the Data Layer state is set on the sequence's Data Layer Track (avoids duplicated responsibility).
 - To remove it, prepare a separate sequence that sets it to Unloaded and Play it. Give the load and Unload sequences the same location tag and distinguish them with role tags (→ [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)).

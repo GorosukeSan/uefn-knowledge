@@ -1,7 +1,34 @@
 # widget_message
-
-> Summary: Parameters for `event`s signalled by a `widget`.
+> Summary: The value UI events pass to your function. It holds who acted (`Player`) and which widget they acted on (`Source`).
 > Applies to: UEFN v44.10 | Module: `/UnrealEngine.com/Temporary/UI`
+
+## When to use it
+It is the parameter of functions subscribed to events such as `button.OnClick()` and `slider_regular.OnValueChanged()`. If you wait with `Await()` instead, you get it as the return value.
+
+`Player` helps when everyone sees the same screen: only the player who clicked buys the item, or only their screen closes.
+
+`Source` has the type `widget`, so you cannot read a number or a price from it. For a screen with a row of buttons, create one object per button that holds its number or price, and subscribe a function of that object.
+
+## How to use it
+This example adds a point only for the player who clicked.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/UI }
+using { /UnrealEngine.com/Temporary/UI }
+using { /Verse.org/Simulation }
+
+click_score := class:
+    var Scores:[player]int = map{}
+
+    # Call this for each player's button when you show the screen
+    Watch(Button:button_loud):cancelable =
+        Button.OnClick().Subscribe(OnClicked)
+
+    OnClicked(Message:widget_message):void =
+        Current := Scores[Message.Player] or 0
+        if (set Scores[Message.Player] = Current + 1) {}
+```
 
 ## Declaration
 ```verse
@@ -15,11 +42,10 @@ widget_message<native><public> := struct:
 ```
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Player` | `Player<native><public>:player` | The `player` that triggered the `event`. |
-| `Source` | `Source<native><public>:widget` | The `widget` that triggered the `event`. |
+| `Player` | `player` | The player who acted. |
+| `Source` | `widget` | The widget they acted on. |
 
-## Specification (declarations)
-- `widget_message<native><public> := struct`. There are only two fields: `Player:player` (the player who caused the event) and `Source:widget` (the widget that caused it).
-- With `Player`, even when everyone is shown the same UI, you can handle only the one who pressed (keep per-player state in a map of `[player]...`).
+## Related
+- [Choice menu](../../../uefn/06_Samples/ChoiceMenu.md)

@@ -1,41 +1,36 @@
 # entity_handle.GetEntity
 
-> 要約: handle が指す entity を返す。値が入っていない handle では失敗する。v43.12 の実機では、相手をシーンから外した後でも成功した（「アクセスできなければ失敗」の判定はまだ実装されていない）。
+> 要約: 参照が指している`entity`を返します。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph/entity_handle`
+
+## 使い方
+検索の結果や視覚や聴覚のイベントを受け取ったら、まずこれで`entity`にします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+# 進む先で最初に当たる、今もシーンにいる相手
+FindFirstAhead(Mover:entity, Displacement:vector3)<transacts><decides>:entity =
+    Others := for:
+        Hit : Mover.FindSweepHits(Displacement)
+        Other := Hit.TargetMeshHandle.GetEntity[]
+        Other.IsInScene[]
+    do:
+        Other
+    Others[0]
+```
+
+キャラクターに当たった場合は、キャラクターの`entity`が返ります。`fort_character`の`GetEntity[]`で取れる物と同じです。
+
+## 動きと注意点
+シーンから外した相手でも成功します（v43.12とv44.00）。成功したことと、まだそこにいることは別なので、触る前に`IsInScene[]`を確かめます。
+
+`collision_sphere`などの形を渡して検索したとき、`SourceMeshHandle`から取れるのは、呼んだ`entity`ではなくシミュレーションの`entity`でした（v43.12）。「自分」が必要なら、参照からではなく、呼ぶ側で持っている`entity`を使います。
 
 ## 宣言
 ```verse
 # /Verse.org/SceneGraph/entity_handle
 GetEntity<public>()<decides><reads>:entity = external {}
-```
-
-## 引数・戻り値
-- 引数なし。
-- 戻り値: `entity`。
-
-## 失敗・効果
-- `<decides>`: `if` などの失敗コンテキストで `H.GetEntity[]` と呼ぶ。
-- `<reads>`: `<computes>` の関数からは呼べない（v43.12）。`<transacts>` からは呼べる。
-- 失敗するとき（実機で見たもの）: v43.12 では見ていない。Source / Target のどちら側でも、体積クエリの Source 側でも何かしらの entity が返った。
-
-## 実機での挙動（v43.12）
-| 場合 | 状況 | 返った entity |
-|---|---|---|
-| - | entity 同士の Overlap / Sweep の `SourceMeshHandle` | クエリを呼んだ entity |
-| — | 同 `TargetMeshHandle` | 当たった相手の entity |
-| — | 体積（`collision_sphere`）を渡した Overlap の `SourceMeshHandle` | **simulation entity**（呼んだ entity が A でも B でも simulation entity でも同じ） |
-| 点 | 点（`collision_point`）の Sweep の `SourceMeshHandle` | 呼んだ entity ではない何か |
-| 親から | 親 P（メッシュ付き）から Sweep して子 Q に当たった | Source = P、Target = Q |
-| 外した後 | 相手をシーンから外した後の `TargetMeshHandle` | 外した entity がそのまま返る（同じフレームでも 0.5 秒後でも） |
-| キャラクター | キャラクターに当たった `TargetMeshHandle` | キャラクターの entity（`fort_character.GetEntity[]` と同じ） |
-
-## 注意点
-- 外した相手でも返るので、使う前に `E.IsInScene[]` などで確かめる。
-- 体積クエリの Source 側は simulation entity になる。「自分」として扱わない。
-
-## 例
-```verse
-for (Hit : Self.Entity.FindSweepHits(Displacement)):
-    if (Other := Hit.TargetMeshHandle.GetEntity[], Other.IsInScene[]):
-        HandleHit(Other)
 ```

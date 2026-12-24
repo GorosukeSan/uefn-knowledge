@@ -1,17 +1,36 @@
 # Devices (module-level functions and values)
 
-> Summary: Devices (module-level functions and values)
+> Summary: The functions and values in `/Fortnite.com/Devices` that belong to no device: spawning props and searching by tag.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
-## Values
-| Name | Declaration | Description (digest) |
-| --- | --- | --- |
-| `DefaultCreativePropAsset` | `DefaultCreativePropAsset<public>:creative_prop_asset = external {}` | A default asset to be used when creating an editor-specified `creative_prop_asset` variable. |
-
-## Functions
-| Function | Description (digest) |
+## When to use it
+| What you want | Use |
 | --- | --- |
-| [SpawnProp](SpawnProp.md) | Spawns a `creative_prop` at the specified `Position` and `Rotation`. `Position` and `Rotation` units are in cm. The rela |
-| [GetCreativeObjectsWithTag](GetCreativeObjectsWithTag.md) | DEPRECATED - use `FindCreativeObjectsWithTag` instead. Returns an array containing all creative objects which have been |
-| [GetCreativeObjectsWithTags](GetCreativeObjectsWithTags.md) | DEPRECATED - use `FindCreativeObjectsWithTag` instead. Returns an array containing creative objects which have tag(s) ma |
-| [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) | Generates a `creative_object_interface` for every creative object that has any tag of type `tag_type`. Will not find any |
+| Spawn a prop from code | [SpawnProp](SpawnProp.md) |
+| Give a prop asset field an initial value | `DefaultCreativePropAsset` ([creative_prop_asset](../creative_prop_asset/README.md)) |
+| Find tagged devices and props from a Scene Graph component | [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md) |
+| Find them from inside a device you wrote | [creative_device.FindCreativeObjectsWithTag](../creative_device/FindCreativeObjectsWithTag.md) |
+
+## Behavior and notes
+`GetCreativeObjectsWithTag` and `GetCreativeObjectsWithTags` are deprecated. Use `FindCreativeObjectsWithTag` in new code.
+
+The second one could combine required and excluded tags. To replace it, filter the results with `ContainsTag`.
+
+```verse
+# Only gates that may open and are not locked
+for (Object : FindCreativeObjectsWithTag(gate_tag), not Object.ContainsTag[locked_tag]):
+    OpenGate(Object)
+```
+
+## Declaration
+```verse
+@deprecated {Message := "Use `FindCreativeObjectsWithTag` instead."}
+# DEPRECATED - use `FindCreativeObjectsWithTag` instead.
+# Returns an array containing all creative objects which have been marked with the specified `Tag`.
+GetCreativeObjectsWithTag<native><public>(Tag:tag)<transacts>:[]creative_object_interface
+
+@deprecated {Message := "Use `FindCreativeObjectsWithTag` instead."}
+# DEPRECATED - use `FindCreativeObjectsWithTag` instead.
+# Returns an array containing creative objects which have tag(s) matching the specified `SearchCriteria`.
+GetCreativeObjectsWithTags<native><public>(SearchCriteria:tag_search_criteria)<transacts>:[]creative_object_interface
+```

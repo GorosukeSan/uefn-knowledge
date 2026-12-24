@@ -88,7 +88,7 @@ round_rewarder<public> := class:
 
     # When only matching elements should be processed: filter in the condition instead of continue
     RewardTopPlayers<public>(Players:[]player):void =
-        for (P : Players, P.IsActive[], Score := Scores[P], Score > 100):
+        for (P : Players, Score := Scores[P], Score > 100):
             Reward(P)   # elements that fail do not run the body and are not in the result. Side effects go in the body
 
     # When you want an array of the matching elements: for is an expression that returns an array

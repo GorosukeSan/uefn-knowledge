@@ -1,4 +1,4 @@
-# アクセス指定子（既定は internal・読み書きの分離・経路全体の可視性）
+# アクセス指定子（デフォルトは internal・読み書きの分離・経路全体の可視性）
 
 > 要約: 別のモジュールから呼ぶとエラーになるときや、外から勝手に書き換えられたくないフィールドがあるときに読む、公開範囲の決め方を紹介します。
 > 対象: UEFN v43.00
@@ -13,7 +13,7 @@
 
 ## 公開範囲の決め方
 
-### 1. 既定はinternal
+### 1. デフォルトはinternal
 
 指定子を書かなかったものは、クラスのメンバーも含めてinternal（同じモジュール内だけ）になります。privateではありません。他のモジュールから使うものには、`<public>`を付けてあげましょう。
 
@@ -104,7 +104,7 @@ task_user_component<public> := class<final_super>(component):
 
 task_runnerは型としては外に見えるので、戻り値や引数の型に使えます。でも、利用者が`task_runner{}`と書いて作ることはできません。作るのはライブラリ側のStartRunnerだけです。「実行時にだけライブラリ側が用意するクラス」に向いています。
 
-このとき、フィールドの公開範囲はコンストラクターより狭くできません。`class<internal>`のフィールドに`<private>`を付けると、3593の「Data member … less accessible than the constructor」が出ます。ただし、既定値のあるフィールドなら狭くできます。
+このとき、フィールドの公開範囲はコンストラクターより狭くできません。`class<internal>`のフィールドに`<private>`を付けると、3593の「Data member … less accessible than the constructor」が出ます。ただし、デフォルト値のあるフィールドなら狭くできます。
 
 読み取りだけ公開したい場合は、`var<private> X<public>`ではなく`var<internal> X<public>`のように、コンストラクター以上の範囲にしてあげてください。
 

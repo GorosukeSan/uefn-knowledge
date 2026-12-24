@@ -1,7 +1,48 @@
 # reboot_van_device
 
-> 要約: 倒された味方をゲームに復帰させるリブートバンのデバイス。再充電完了（`RechargeCompleteEvent`）、リブート（`RebootEvent`）、カード購入のイベントや、再充電時間・進行減衰などの設定を持つ。
+> 要約: 倒された仲間をゲームに戻せるリブートバンです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+チーム戦で、倒された仲間を助ける手段を残したいときに使います。待たせずに全員を自動で戻すなら、島の設定のリスポーンで足ります。乗って動かせるリブートバンは[vehicle_spawner_drivable_reboot_van_device](../vehicle_spawner_drivable_reboot_van_device/README.md)で、操作は共通の[reboot_van_interface](../reboot_van_interface/README.md)にまとまっています。
+
+## 使い方
+次の例は、試合が終盤に入ると、使った後の待ち時間を長くし、最後の1分は使えなくします。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+reboot_van_schedule_device := class(creative_device):
+
+    @editable
+    RebootVans:[]reboot_van_device = array{}
+
+    @editable
+    EarlySeconds:float = 300.0
+
+    @editable
+    LateSeconds:float = 240.0
+
+    OnBegin<override>()<suspends>:void =
+        Sleep(EarlySeconds)
+        for (RebootVan : RebootVans):
+            set RebootVan.RechargeTimerLength = 120.0
+        Sleep(LateSeconds)
+        # ここから先は、倒されたら戻れない
+        for (RebootVan : RebootVans):
+            RebootVan.DisableReboot()
+```
+
+`RechargeTimerLength`は次からの待ち時間の長さ、`RechargeTimer`は今の残り時間です。今待っている分も短くしたい場合は、両方を変えます。待っていないときに`RechargeTimer`を変えても、何も起きません。
+
+### 仲間を戻しやすくする
+- 途中で手を離したときに進み具合がどう減るかは、`RebootProgressDecay`で決めます。値は[reboot_progress_decay_behavior](../reboot_progress_decay_behavior/README.md)にあります。
+- 落としたカードを拾わなくても戻せるようにするなら、`CanPurchaseRebootCard`を`true`にし、値段を[reboot_card_purchase_options](../reboot_card_purchase_options/README.md)で決めます。
+
+## 動きと注意点
+- `RebootEvent`が渡すのは、リブートを始めた人です。戻ってきた人ではありません。
 
 ## 宣言
 ```verse
@@ -52,21 +93,21 @@ reboot_van_device<public> := class<concrete><final>(creative_device_base, reboot
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `RechargeCompleteEvent` | `RechargeCompleteEvent<override>:listenable(?agent) = external {}` | Reboot Van のリチャージが終わったときに発生する。`agent` は最後に操作したプレイヤー。 |
-| `RebootEvent` | `RebootEvent<override>:listenable(agent) = external {}` | Reboot Van が一組のプレイヤーのリブートを終えたときに発生する。`agent` はリブートを開始したプレイヤー。 |
-| `RechargeTimerLength` | `var RechargeTimerLength<override>:float = external {}` | タイマーの現在の状態に関係ない、リチャージタイマーの長さ（秒）。`0.0` から `3600.0` の範囲に収められる。 |
-| `RechargeTimer` | `var RechargeTimer<override>:float = external {}` | リチャージタイマーの残り時間（秒）。`0.0` から `3600.0` の範囲に収められる。動作中のタイマーがない場合、取得すると `0.0` が返り、設定しても何も起こらない。 |
-| `RebootProgressDecay` | `var RebootProgressDecay<override>:reboot_progress_decay_behavior = external {}` | Reboot Van を誰も操作していないときに、リブートの進行度が減る速さ。Custom Decay は減少率に独自の倍率を設定する。Instant Reset は進行度を即座に 0 に戻す。Battle Royale は Battle Royale の減少率を使う。 |
-| `DecayRateMultiplier` | `var DecayRateMultiplier<override>:?float = external {}` | リブートの進行度の減少率にかける倍率。`0.1` から `2.0` の範囲に収められる。`RebootProgressDecay` が `Custom Decay` の場合にのみ使われる。 |
-| `RebootCardPurchaseEvent` | `RebootCardPurchaseEvent<override>:listenable(agent) = external {}` | プレイヤーが Reboot Card を購入したときに発生する。`agent` は Reboot Card を購入したプレイヤー。 |
-| `CanPurchaseRebootCard` | `var CanPurchaseRebootCard<override>:logic = external {}` | 脱落したプレイヤーの reboot card をプレイヤーが購入できるかどうかを決める。 |
-| `PurchaseRebootCardOptions` | `var PurchaseRebootCardOptions<override>:?reboot_card_purchase_options = external {}` | reboot card の購入設定。`CanPurchaseRebootCard` が `true` の場合にのみ使われる。 |
+| `RechargeCompleteEvent` | `listenable(?agent)` | 待ち時間が終わり、また使えるようになったときに届く。最後に使った人がいれば渡す。 |
+| `RebootEvent` | `listenable(agent)` | 仲間を戻し終えたときに、リブートを始めた人を渡す。 |
+| `RechargeTimerLength` | `float` | 使った後の待ち時間の長さ（0〜3600秒）。 |
+| `RechargeTimer` | `float` | 待ち時間の残り（0〜3600秒）。待っていなければ`0.0`。 |
+| `RebootProgressDecay` | `reboot_progress_decay_behavior` | 誰も触っていないとき、進み具合がどう減るか。 |
+| `DecayRateMultiplier` | `?float` | 進み具合が減る速さの倍率（0.1〜2.0）。`CustomDecay`のときだけ使われる。 |
+| `RebootCardPurchaseEvent` | `listenable(agent)` | リブートカードを買った人を渡す。 |
+| `CanPurchaseRebootCard` | `logic` | 倒された人のカードを買えるようにするか。 |
+| `PurchaseRebootCardOptions` | `?reboot_card_purchase_options` | カードを買うときの値段など。`CanPurchaseRebootCard`が`true`のときだけ使われる。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `EnableReboot` | デバイスを有効にする。 |
-| `DisableReboot` | デバイスを無効にする。 |
-| `IsEnabledReboot` | デバイスが有効なら成功し、無効なら失敗する。失敗することがある（`<decides>`）。 |
+| `EnableReboot` | 使えるようにする。 |
+| `DisableReboot` | 使えないようにする。 |
+| `IsEnabledReboot` | 使える状態なら成功する。 |

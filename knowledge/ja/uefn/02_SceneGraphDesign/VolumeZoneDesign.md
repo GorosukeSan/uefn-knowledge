@@ -98,7 +98,7 @@ IsInsideArea(Pos:vector3)<transacts>:logic =
 
 EnterとLeaveでは、「プレイヤーごとに中にいるか（`[player]logic`）」と人数を持っておきます。変化したときだけイベントを出すので、重複しません。`fort_character.GetTransform()`はUE座標（X前・Y右・Z上、cm）です。
 
-忘れやすいのが高さの余裕（HeightMargin）で、`@editable`にします（既定100）。床板のような薄いボリューム（Scale.Zが小さい）では、キャラクターの中心が箱の上に出るので、300くらい要ります。判定は`Pos.Z >= Z - HeightMargin`と`Pos.Z <= Z + 100 * Scale.Z + HeightMargin`です。
+忘れやすいのが高さの余裕（HeightMargin）で、`@editable`にします（デフォルト100）。床板のような薄いボリューム（Scale.Zが小さい）では、キャラクターの中心が箱の上に出るので、300くらい要ります。判定は`Pos.Z >= Z - HeightMargin`と`Pos.Z <= Z + 100 * Scale.Z + HeightMargin`です。
 
 円柱のメッシュなら、水平方向は`DeltaX² + DeltaY² <= HalfX * HalfY`で見ます。回転は見ていません。
 
@@ -198,7 +198,7 @@ v43.00では、重なりイベントだけだと誰が入ったのか分かり�
 
 検知の基底を継承して機能ごとの派生を作っても、エディターでは、同じentityに2つ目の派生を付けられません。共有componentとscene_eventにしましょう。
 
-薄い床板でHeightMarginを既定値のまま使うと、乗っても「入った」になりません。それから、対象外のときはポーリングを回さず、ラウンド終了のときは中にいる人のexitedを送ってください。
+薄い床板でHeightMarginをデフォルト値のまま使うと、乗っても「入った」になりません。それから、対象外のときはポーリングを回さず、ラウンド終了のときは中にいる人のexitedを送ってください。
 
 ## 関連
 - [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)

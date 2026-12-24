@@ -1,7 +1,35 @@
 # collision_hit
 
-> 要約: 物理エンジンでの衝突の結果。has_collision::GetCollisionEvent() を参照。
+> 要約: 物理で物どうしがぶつかった結果です。だれとだれが、どの点で当たったかが入っています。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使い方
+触覚の検出で届く[touch_data](../touch_data/README.md)の`Hit`から受け取ります。自分では作れません。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# touch_detector_component をサブスクライブして、受け取り先にした entity に付ける
+bump_reporter_component<public> := class<final_super>(component):
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if:
+            Touch := touch_detection_event[SceneEvent]
+            Hit := Touch.TouchData.Hit
+            Other := Hit.TargetMeshHandle.GetEntity[]
+            Other.IsInScene[]
+        then:
+            Print("接触点: {Hit.ContactPoints.Length}")
+        false
+```
+
+`Source`がイベントを出した側、`Target`が相手です。どちらも[mesh_part_handle](../mesh_part_handle/README.md)なので、`GetEntity[]`で`entity`にしてから使います。
+
+## 動きと注意点
+- キャラクターとの接触では届きませんでした（v43.12）。プレイヤーが触れたことを知りたいなら、[mesh_component](../mesh_component/README.md)の`EntityEnteredEvent`を使います。
+- `@experimental`なので、公開する島では使えません。
 
 ## 宣言
 ```verse
@@ -21,54 +49,13 @@ collision_hit<native><public> := struct<epic_internal>:
     ContactPoints<native><public>:[]contact_point
 ```
 
-- `@available {MinUploadedAtFNVersion := 4300}`（v43.00 以降にアップロードしたプロジェクトで使える）
-- `@experimental`: 実験的機能。公開する島では使えない
-
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `SourceMeshHandle` | `SourceMeshHandle<public>:mesh_part_handle` | ヒットの source 側のメッシュ部位へのハンドル。 |
-| `TargetMeshHandle` | `TargetMeshHandle<public>:mesh_part_handle` | ヒットの target 側のメッシュ部位へのハンドル。 |
-| `ContactPoints` | `ContactPoints<native><public>:[]contact_point` | 2 つの mesh/mesh_part が物理的に接触している点の配列。 |
-
-## 宣言
-```verse
-# /Verse.org/SceneGraph
-@available {MinUploadedAtFNVersion := 4300}
-@experimental
-# The result of a collision in the physics engine. See has_collision::GetCollisionEvent()
-collision_hit<native><public> := struct<epic_internal>:
-    @available {MinUploadedAtFNVersion := 4300}
-    SourceMeshHandle<public>:mesh_part_handle
-    @available {MinUploadedAtFNVersion := 4300}
-    TargetMeshHandle<public>:mesh_part_handle
-    # Array of physical contact points between the two meshes/mesh_parts.
-    ContactPoints<native><public>:[]contact_point
-```
-- `@experimental`: 実験的機能を許可したプロジェクトでだけ使える（公開する島では使えない）。
-
-## フィールド
-| フィールド | 内容 |
-|---|---|
-| `SourceMeshHandle` | 衝突イベントを出した側（touch では検知側の mesh） |
-| `TargetMeshHandle` | 相手側（touch では emitter を持つ entity かその子孫の mesh） |
-| `ContactPoints` | [contact_point](../contact_point/README.md) の配列 |
-
-## どこで手に入るか
-- [touch_detection_event](../touch_detection_event/README.md)の`TouchData.Hit`と、イベントの`Detector`で呼ぶ[GetCurrentTouchData](../touch_detector_handle/GetCurrentTouchData.md)の`Hit`。
-
-## 実機での挙動（v43.12）
-- 値を受け取れていない。キャラクター × 検知側の床・壁では衝突イベントが来なかった。詳しくは [touch_detector_component](../touch_detector_component/README.md)。
+| `SourceMeshHandle` | `mesh_part_handle` | イベントを出した側のメッシュ |
+| `TargetMeshHandle` | `mesh_part_handle` | 相手のメッシュ |
+| `ContactPoints` | `[]contact_point` | 触れた点の一覧 |
 
 ## 関連
-- [contact_point](../contact_point/README.md) / [touch_data](../touch_data/README.md) / `MeshPartHandle`
-
-## 例
-```verse
-using { /Verse.org/SceneGraph }
-using { /Verse.org/SpatialMath }
-
-# 衝突相手の entity（取れなければ失敗）
-TargetOf(H:collision_hit)<reads><decides>:entity =
-    H.TargetMeshHandle.GetEntity[]
-```
+- [contact_point](../contact_point/README.md)
+- [touch_detector_component](../touch_detector_component/README.md)

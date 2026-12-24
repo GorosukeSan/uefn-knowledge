@@ -13,11 +13,11 @@ CompileWidgetBlueprintがtrueでBuildAllの診断が0件でも、保存時やセ
 
 | バリデータ / 症状 | 原因の例 | 直し方 |
 |---|---|---|
-| `ValkyrieValidator_Properties`（不正なプロパティのオーバーライド） | ActionWidgetの`DesignTimeKey` / `InputActions`、UniformGridPanelの`MinDesiredSlotWidth/Height`、ボタンの高さ上書き、StaticMesh BodySetupの`WalkableSlopeOverride`、ScrollBoxの`AllowOverscroll` = False（既定True） | `reset_properties`等で既定値に戻します。大きさはSizeBox・padding・Canvasスロットで出します（paddingは検証に掛かりません） |
+| `ValkyrieValidator_Properties`（不正なプロパティのオーバーライド） | ActionWidgetの`DesignTimeKey` / `InputActions`、UniformGridPanelの`MinDesiredSlotWidth/Height`、ボタンの高さ上書き、StaticMesh BodySetupの`WalkableSlopeOverride`、ScrollBoxの`AllowOverscroll` = False（デフォルトTrue） | `reset_properties`等でデフォルト値に戻します。大きさはSizeBox・padding・Canvasスロットで出します（paddingは検証に掛かりません） |
 | `AssetValidator_AssetReferenceRestrictions` / `FortValidator_FortExposedAssets`（Disallowed reference） | UI入力アクション（決定・戻る）、`GenericInputActionDataTable`、`/Script/Engine.TargetPoint` | 参照を外します。目印アクタは素の`Actor`に置き換えます。パッドのBで閉じるUIは作れないので、Esc / ビューボタンを使います |
 | 同上（テスト用レベル） | 未使用のテスト用レベルのアクタが、削除・移動済みアセットをハード参照しています | アクタを再保存すると参照がnullになって解消します（メッシュ等の参照も外れます）。不要なテストレベルは消します |
 | 同上（消したデバイスをVerseデバイスが参照） | Verseデバイスの`@editable`に入れていたデバイスをレベルから消し、消えたアクタをハード参照したままです | Verseデバイスのアクターを`modify()`してパッケージを保存し直し、レベルも保存します。参照は空になります |
-| ウィジェット置換後の残骸 | 置き換え前のクラス固有プロパティ（効果音等）が残っています | 置換後に既定値へリセットし、保存後の検証まで確認します |
+| ウィジェット置換後の残骸 | 置き換え前のクラス固有プロパティ（効果音等）が残っています | 置換後にデフォルト値へリセットし、保存後の検証まで確認します |
 | `cook_failure`（Failed import for entity） | 削除したentityを他のパッケージが参照したままです | 参照を外して保存し直します。`.uasset`に削除済みの名前が残っていないかgrepします |
 | `invalid class export ... BlueprintGeneratedClass` | `EP_*`（Fort Exposed Asset）prefabを汎用AssetToolsで複製・移動しました | EP prefabは汎用ツールで複製しません。3D UMGはWidget BPから生成される`*_entity`クラスを直接使います |
 | 「実験的機能です。削除してから公開してください」 | Scene Graphカメラ等のexperimental機能です | カメラデバイスへ置き換えます（[CameraDevicesForPublishing](CameraDevicesForPublishing.md)） |
@@ -38,7 +38,7 @@ MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD
 
 | 状態 | エディタの見え方 | 起きること | 直し方 |
 |---|---|---|---|
-| 必須の`@editable`（既定値なし）に値が入っていない | 数値は0に見えます（MCPの読み取りも0） | 検証で「未初期化のプロパティ」と出て、セッションが始まりません。BuildAllは通ります | 0でよいときも一度入力します。0から0への書き込みは保存データに残らなかったので、別の値を入れてから0に戻します |
+| 必須の`@editable`（デフォルト値なし）に値が入っていない | 数値は0に見えます（MCPの読み取りも0） | 検証で「未初期化のプロパティ」と出て、セッションが始まりません。BuildAllは通ります | 0でよいときも一度入力します。0から0への書き込みは保存データに残らなかったので、別の値を入れてから0に戻します |
 | 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、Verseが止まります（止まる範囲は[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10） | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
 | ゲームが動いている間に、必須の欄を持つcomponentをエディタで足した | 足せます | 値を入れる前の空の状態が動いているゲームに伝わり、`Attempt to read a NULL value`でVerseが止まります | 足す前にゲームを止めます（MCPなら`StopGame`） |
 

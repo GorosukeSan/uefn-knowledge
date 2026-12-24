@@ -134,7 +134,7 @@ switch_light_component<public> := class<final_super>(component):
         false
 ```
 
-スイッチは`SucceededEvent`を受けて、子孫へ`SendDown`するだけです。反応させたい物は、子entityに受け側のcomponentとライトを付ければつながります。購読はcomponentの終了で解除しています。
+スイッチは`SucceededEvent`を受けて、子孫へ`SendDown`するだけです。反応させたい物は、子entityに受け側のcomponentとライトを付ければつながります。サブスクライブはcomponentの終了で解除しています。
 
 ### 5. デバイスイベントを @editableで選べるようにする
 
@@ -166,7 +166,7 @@ v43.10では、input_actionのMoveの値は、前がForward成分 = +1で、**�
 
 ActionWidgetの絵は`IA_Interact`ですが、入力トリガーデバイスの「クリエイティブ入力 カスタム6（インタラクト）」は別のアクションです。そのため、ユーザーのキー設定によっては標準のキーと違うことがあります。入力トリガーの「標準アクション」で選べるのは射撃・照準・しゃがむ・ダッシュ・ジャンプだけで、インタラクトはありません。
 
-Verseの`(/Fortnite.com/Input:)Character`には、Reload / WeaponPrimary / WeaponSecondary / Crouch / Sprint / Jump / Interact / Moveがあります。Interact・InteractMapping・Moveは`@experimental`が外れています。カスタム6を`Character.Interact`の購読に置き換えると、案内の絵と一致します。
+Verseの`(/Fortnite.com/Input:)Character`には、Reload / WeaponPrimary / WeaponSecondary / Crouch / Sprint / Jump / Interact / Moveがあります。Interact・InteractMapping・Moveは`@experimental`が外れています。カスタム6を`Character.Interact`のサブスクライブに置き換えると、案内の絵と一致します。
 
 ただし、Enhanced Input版は入力の消費ができず、持ったアイテムの使用や照準も同時に出ます。カスタム1・2のように消費が要る所は、置き換えないでください。
 

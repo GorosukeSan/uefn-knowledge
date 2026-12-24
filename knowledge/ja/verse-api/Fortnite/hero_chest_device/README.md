@@ -1,7 +1,81 @@
 # hero_chest_device
 
-> 要約: 施錠・解錠できる壊せないチェスト。`enableable` を実装する。
+> 要約: 壊せない宝箱です。鍵を全員分でも1人分でも掛け外しでき、ランクで中身が変わります。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+条件を満たした人だけが開けられる、ごほうびの宝箱に使います。宝箱のように中から物が出るデバイスは、開け方で選びます。
+
+| 場面 | 使うデバイス |
+| --- | --- |
+| 条件を満たした人だけに開けさせる | `hero_chest_device` |
+| 壊して開ける。中から仲間が出てくる | [hive_stash_device](../hive_stash_device/README.md) |
+| 地面に置いて、誰でも拾える | [item_spawner_device](../item_spawner_device/README.md) |
+| 決まった人へ直接渡す | [item_granter_device](../item_granter_device/README.md) |
+
+## 使い方
+次の例は、番人を倒した人だけに開けられる宝箱です。開いてから60秒後に閉じ、中身を入れ直します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+guardian_reward_device := class(creative_device):
+
+    @editable
+    Guardian:creature_placer_device = creature_placer_device{}
+
+    @editable
+    Chest:hero_chest_device = hero_chest_device{}
+
+    # 開けられるのを待つ長さの上限
+    @editable
+    MaxOpenWaitSeconds:float = 120.0
+
+    @editable
+    RefillSeconds:float = 60.0
+
+    OnBegin<override>()<suspends>:void =
+        Chest.LockForAll()
+        loop:
+            MaybeWinner := Guardian.EliminatedEvent.Await()
+            # 乗り物などで倒れたときは、番人を出し直す
+            if (Winner := MaybeWinner?):
+                Chest.Unlock(Winner)
+                # 開けずに島を抜けた人を、いつまでも待たない
+                race:
+                    Chest.OpenEvent.Await()
+                    Sleep(MaxOpenWaitSeconds)
+                Sleep(RefillSeconds)
+                Chest.Reset()
+            Guardian.Spawn()
+```
+
+最初の番人は、[creature_placer_device](../creature_placer_device/README.md)のデフォルトの設定のまま、人が近づくと現れます。コードから出すのは2体目からです。人が離れても番人が消えないように、「デスポーンタイプ」（*Despawn Type*）は「デスポーンしない」（*Do Not Despawn*）にしておきます。
+
+鍵には「全員のデフォルト」と「その人だけの状態」の2つがあります。`LockForAll`でデフォルトを閉めておき、条件を満たした人にだけ`Unlock(Agent)`を呼ぶのが基本の形です。
+
+`Reset`は、宝箱を閉じて中身を入れ直し、全員の鍵をデフォルトに戻します。例ではデフォルトが「閉」なので、前に開けた人も、次は番人を倒し直すことになります。
+
+### 開かない理由を伝える
+鍵が掛かっているときの文は、3つに分かれています。何をすれば開くのかを`LockedDescription`に書いておくと、遊ぶ人が迷いません。
+
+```verse
+# クラスの中
+HintText<localizes>:message = "広場の番人を倒すと開きます。"
+
+# OnBegin の中
+set Chest.LockedDescription = HintText
+```
+
+### 中身の良さを変える
+`ChestRank`に[hero_chest_rank](../hero_chest_rank/README.md)を入れると、中身と、上に浮かぶランクの表示が変わります。開けるまでランクを隠すなら、`ShowHologram`を`false`にします。
+
+## 動きと注意点
+- 開いている宝箱に`Lock(Agent)`や`Unlock(Agent)`を呼んでも、何も起きません。閉めてから掛け直すなら`Reset`を使います。
+- `Open()`はコードから開ける関数です。開けた人を渡せないので、`OpenEvent`の`?agent`は空のことがあると考えて受けます。
+- `IsLockedForAll[]`が調べるのはデフォルトの状態だけです。その人が開けられるかは`IsLocked[Agent]`で調べます。
 
 ## 宣言
 ```verse
@@ -72,28 +146,28 @@ hero_chest_device<public> := class<concrete><final>(creative_device_base, enable
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `OpenEvent` | `OpenEvent<public>:listenable(?agent) = external {}` | 宝箱が開けられるたびに発生し、該当する場合は開けた`agent`を返す。 |
-| `ChestRank` | `var ChestRank<public>:hero_chest_rank = external {}` | 宝箱の上に出るホログラムと、宝箱に入っている戦利品を決める。* ランクは低い順にC、B、A、S。 |
-| `ShowHologram` | `var ShowHologram<public>:logic = external {}` | 宝箱が閉じている間、ランクのホログラムを表示するかどうか。 |
-| `LockedLabel` | `var LockedLabel<public>:message = external {}` | 宝箱がロックされているときにインタラクトすると表示されるメインの文字。* 標準では'Rank X Chest'（Xは*Rank*の値）。 |
-| `LockedSublabel` | `var LockedSublabel<public>:message = external {}` | 宝箱がロックされているときにインタラクトすると表示される追加の文字。* 標準では'Unable to open'。 |
-| `LockedDescription` | `var LockedDescription<public>:message = external {}` | 宝箱がロックされているときにインタラクトすると表示される説明の文字。* 標準では'You cannot open this right now.'。 |
+| `OpenEvent` | `listenable(?agent)` | 開いたときに届く。開けた人が分かれば渡す。 |
+| `ChestRank` | `hero_chest_rank` | ランク。中身と、上に浮かぶ表示が変わる。 |
+| `ShowHologram` | `logic` | 閉じている間もランクを浮かべて見せるか。 |
+| `LockedLabel` | `message` | 鍵が掛かっているときに出る主な文。デフォルトは`Rank X Chest`。 |
+| `LockedSublabel` | `message` | 鍵が掛かっているときに出る補足の文。デフォルトは`Unable to open`。 |
+| `LockedDescription` | `message` | 鍵が掛かっているときに出る説明の文。デフォルトは`You cannot open this right now.`。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | デバイスを有効にし、操作できるようにする。 |
-| `Disable` | デバイスを無効にする。無効の間はチェストを操作できない。 |
-| `IsEnabled` | デバイスが有効なら成功し、無効なら失敗する（`<decides>`）。 |
-| `Open` | チェストを開く。 |
-| `IsOpen` | チェストが現在開いていれば成功し、閉じていれば失敗する（`<decides>`）。 |
-| `LockForAll` | チェストをすべての人に対してロックし、既定のロック状態をロックにする。 |
-| `UnlockForAll` | チェストをすべての人に対してアンロックし、既定のロック状態をアンロックにする。 |
-| `IsLockedForAll` | チェストの既定のロック状態がロックなら成功する（`<decides>`）。 |
-| `Lock` | チェストを`Agent`に対してロックする。チェストが開いている場合は効果がない。 |
-| `Unlock` | チェストを`Agent`に対してアンロックする。チェストが開いている場合は効果がない。 |
-| `IsLocked` | チェストが`Agent`に対してロックされていれば成功する（`<decides>`）。 |
-| `Reset` | チェストを閉じ、中身を再抽選し、すべての人に対して既定のロック状態に戻す。 |
-| `GetRankAsString` | チェストのランクを`string`で返す。 |
+| `Enable` | 操作できるようにする。 |
+| `Disable` | 操作できないようにする。 |
+| `IsEnabled` | 有効なら成功する。 |
+| `Open` | 宝箱を開ける。 |
+| `IsOpen` | 開いていれば成功する。 |
+| `LockForAll` | 全員の鍵を閉め、デフォルトも「閉」にする。 |
+| `UnlockForAll` | 全員の鍵を開け、デフォルトも「開」にする。 |
+| `IsLockedForAll` | デフォルトが「閉」なら成功する。最初のデフォルトは設定*Start Locked*。 |
+| `Lock` | その人の鍵を閉める。開いている間は効かない。 |
+| `Unlock` | その人の鍵を開ける。開いている間は効かない。 |
+| `IsLocked` | その人の鍵が閉まっていれば成功する。 |
+| `Reset` | 閉じて中身を入れ直し、全員の鍵をデフォルトに戻す。 |
+| `GetRankAsString` | ランクを`string`で返す。 |

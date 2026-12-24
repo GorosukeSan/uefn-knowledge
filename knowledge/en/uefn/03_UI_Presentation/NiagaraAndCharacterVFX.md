@@ -106,7 +106,7 @@ For an effect whose User Parameters you do not write, passing an `@editable` ass
 
 ### 7. Niagara User values written by the server every frame become stepped over the network
 - An effect's size change, written to `Scale` from Verse every frame, stutters (it is smooth in the sequencer). The server value reaches each client in steps.
-- Fix: have Verse write only "the value (only when it changed by at least a threshold)" and "a signal (setting `Pop` to 1)", and leave following and burst interpolation to Niagara. To move every frame you can use a `branch` with a `Sleep(0.0)` loop (the normal Tick is every 0.2 seconds and coarse), but it increases traffic, so limit how much you write.
+- Fix: have Verse write only "the value (only when it changed by at least a threshold)" and "a signal (setting `Pop` to 1)", and leave following and burst interpolation to Niagara. To move every frame you can run a `Sleep(0.0)` loop with `spawn`, or with `branch` inside a function that keeps waiting (the normal Tick is every 0.2 seconds and coarse), but it increases traffic, so limit how much you write.
 
 ### 8. UEFN cannot use custom Niagara HLSL: build with dynamic inputs and built-in nodes
 - Build with dynamic inputs (Multiply / Subtract / Clamp / OneMinus / Lerp_Vector / MakeVector and so on). Example: `Scale = User.Scale × clamp(User.VisibleCount − index of the item, 0, 1)`.

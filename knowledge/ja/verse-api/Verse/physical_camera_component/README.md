@@ -1,7 +1,42 @@
 # physical_camera_component
 
-> 要約: 物理カメラ（Body と Lens を持つ）。
+> 要約: 実物のカメラのように、センサーの大きさとレンズの焦点距離で写り方を決めるカメラです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
+
+## 使いどころ
+「35 mmのレンズで撮った感じ」のように、写真や映像の言葉で画を決めたいときや、手前をぼかしたいときに使います。画角の数字だけで足りるなら、[perspective_camera_component](../perspective_camera_component/README.md)のほうが簡単です。
+
+## 使い方
+`Lens`と`Body`は、中の値を一つずつ書き換えるのではなく、丸ごと入れ替えます。今の値を残したまま一部だけ変えるなら、`CloneCameraLens`で写します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# 元のレンズを写して、焦点距離とピントだけ変える
+MakePortraitLens<constructor>(Source:camera_lens, FocusCentimeters:float)<computes> := camera_lens:
+    FocalLengthMillimeters := 85.0
+    FocusDistance := option{FocusCentimeters}
+    CloneCameraLens<constructor>(Source)
+
+# physical_camera_componentと同じentityに付ける
+portrait_lens_component<public> := class<final_super>(component):
+    @editable
+    FocusCentimeters<public>:float = 300.0
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Camera := Entity.GetComponent[physical_camera_component]):
+            set Camera.Lens = MakePortraitLens(Camera.Lens, FocusCentimeters)
+```
+
+焦点距離は、長いほど狭く、大きく写ります。同じ焦点距離でも、センサーの幅が大きいほど広く写ります。
+
+## 動きと注意点
+- 足した直後は、焦点距離12 mm、F値2.8、センサーの幅24 mmです（v44.00）。かなり広く写る組み合わせなので、レンズは最初に決めておきます。
+- ピントの距離は最初は未設定で、そのままではぼけません（[camera_lens](../camera_lens/README.md)）。
+- `Lens`と`Body`には`@editable`が付いていないので、コードから入れます。
 
 ## 宣言
 ```verse
@@ -19,12 +54,13 @@ physical_camera_component<native><public> := class<final_super>(camera_component
 - `@available {MinUploadedAtFNVersion := 4110}`（v41.10 以降にアップロードしたプロジェクトで使える）
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Body` | `var Body<public>:camera_body = external {}` | カメラ本体の設定。フィルムやデジタルカメラのセンサー、シャッタースピードなど、センサーの設定を含む。 |
-| `Lens` | `var Lens<public>:camera_lens = external {}` | カメラのレンズ。 |
+| `Body` | `camera_body` | センサーの大きさ、ISO、シャッターの秒数。 |
+| `Lens` | `camera_lens` | 焦点距離、F値、ピントの距離。 |
 
-## 実機での挙動
-- v44.00: `physical_camera_component を entity に足したときの Lens・Body` → `lens=(focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0) sensorWidth=24.000000`
-- v44.00: `physical_camera_component の Lens・Body に set して読み返す（entity に足す前）` → `beforeAdd lens=85.000000 body=36.000000`
-- v44.00: `シーンにある physical の Lens を set して読み返す` → `inScene lens=85.000000/4.000000 body=24.000000 transitionFromPersp=linear/0.200000`
+## 関連
+- [camera_body](../camera_body/README.md)
+- [camera_lens](../camera_lens/README.md)
+- [camera_component](../camera_component/README.md)
+- [レンズで決めるカメラ（learn.gorosuke.net）](https://learn.gorosuke.net/component-docs/camera/physical-camera-component/)

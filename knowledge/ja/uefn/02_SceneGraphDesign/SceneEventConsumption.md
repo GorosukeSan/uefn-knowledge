@@ -25,7 +25,7 @@
 
 ## 揃えておきたい決まり
 
-### 1. 既定はfalse（通過）
+### 1. デフォルトはfalse（通過）
 
 ```verse
 OnReceive<override>(SceneEvent:scene_event):logic =

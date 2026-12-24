@@ -18,9 +18,9 @@
 | 順序付きリストや文字列などの一覧 | 子entity＋要素component（＋`Order`）（[ChildEntitiesAsData](ChildEntitiesAsData.md)） | `[]class` / `[]string` |
 | 選択肢 | enum / logic / `concrete_subtype(base)` | Verseクラスのインスタンス |
 | 種類ごとに違う設定を持つ選択肢 | 派生componentの付け替え（下の7） | 継承クラスのインスタンス`@editable`（MCPで自動化したい場合） |
-| 既定の入力定義など | コードの既定値としてVerseに書き、`@editable`側があればそちらを優先 | MCPで配列を組む |
+| デフォルトの入力定義など | コードのデフォルト値としてVerseに書き、`@editable`側があればそちらを優先 | MCPで配列を組む |
 
-既存のインスタンスのサブオブジェクトは、ハッシュ付きのプロパティ名（`__verse_0x<hash>_<Name>`）で直接読み書きできる場合があります。ハッシュは.uassetから探しますが、既定値から変えたフィールドにしか現れません。
+既存のインスタンスのサブオブジェクトは、ハッシュ付きのプロパティ名（`__verse_0x<hash>_<Name>`）で直接読み書きできる場合があります。ハッシュは.uassetから探しますが、デフォルト値から変えたフィールドにしか現れません。
 
 入れ子の設定クラスには、2つのcomponentで設定の定義を共有できる利点があります。その代わりMCPでは触れず、エディターでの作業になるので、採用するときはクラス頭のコメントに書いておいてください。
 
@@ -31,7 +31,7 @@
 event_key<public> := class<abstract><castable>:
     @editable
     RequiredStates<public>:[]state_reference = array{}
-unassigned_key<public> := class<final>(event_key){}   # 何にも一致しない既定値
+unassigned_key<public> := class<final>(event_key){}   # 何にも一致しないデフォルト値
 
 route<public> := class<final>:
     @editable
@@ -75,7 +75,7 @@ spawner_finder_device<public> := class(creative_device):
 v43のリリースノートでは、「オプション型の`@editable`にデバイスを入れるとクラッシュする」「プレハブのインスタンス間でeditableを共有する」「デバイスを貼り付けると参照を共有する」という不具合の修正が告知されています。
 
 ### 4. ToolTip・カテゴリ・範囲・単位を付ける
-`@editable_number`では、`MinValue` / `MaxValue`を必ず付けてください。ToolTipには、単位・0の意味・既定値・関係する設定・落とし穴を書いてあげます（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
+`@editable_number`では、`MinValue` / `MaxValue`を必ず付けてください。ToolTipには、単位・0の意味・デフォルト値・関係する設定・落とし穴を書いてあげます（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
 
 大きさはスケールではなく、cmの`@editable`で持ちます（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。
 
@@ -87,7 +87,7 @@ UIは「スロット番号」だけを出して、番号と商品などの対応
 ### 6. アセット参照はoptionの@editable
 テクスチャなどは`?texture`の`@editable`にして、ハードコードしないでください。internalフォルダのアセットはVerseから参照できず、ビルドが通りません。
 
-必ず設定してほしいアセットは、componentなら`Icon:texture`のように、optionにせず既定値も書かない形にもできます。コード側で未設定のチェックがいりません。
+必ず設定してほしいアセットは、componentなら`Icon:texture`のように、optionにせずデフォルト値も書かない形にもできます。コード側で未設定のチェックがいりません。
 
 ### 7. 種類ごとの設定は、人向けとMCP向けで書き分ける
 人がエディターで操作するだけなら、抽象クラスの派生を`@editable`に置く方法があります。詳細パネルのドロップダウンで種類を選べて、種類ごとに別の`@editable`を持てます。
@@ -133,14 +133,14 @@ Run(Node:entity):void =
 
 値は末尾に足してください。もし途中に足した場合は、配置済みの値をMCPで全部読み返して直します。値の削除や並べ替えでも、同じ影響が出ると考えてください。
 
-ちなみに、コードの既定値を変えても、置いたcomponentの値は変わりません（[04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)の3）。
+ちなみに、コードのデフォルト値を変えても、置いたcomponentの値は変わりません（[04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)の3）。
 
-### 10. optionは「未設定＝オフや既定」のときだけ
+### 10. optionは「未設定＝オフやデフォルト」のときだけ
 10と11の操作に使う`SetComponentProperty` / `ActorToolset` / `ObjectToolset`は、UEFNを操作するMCPのツール名です。版によって名前が違い、`ObjectToolset`はv44.00では`EditorToolset.ObjectToolset`、v43.12までは`ObjectTools`でした。使う版のツール一覧で確かめてください。
 
-v43.00では、optionの具体型参照もMCPから書けます。そのため「optionは禁止」とせず、意味で選びます。optionにするのは、未設定が「自分」や「既定」を意味する場合だけです。未設定はPrintで知らせましょう。
+v43.00では、optionの具体型参照もMCPから書けます。そのため「optionは禁止」とせず、意味で選びます。optionにするのは、未設定が「自分」や「デフォルト」を意味する場合だけです。未設定はPrintで知らせましょう。
 
-空の参照がすべて設定し忘れとは限りません。空＝既定の挙動という、任意の設定もあります。optionに変えるのは「未設定＝自分や既定」のものだけで、Verseクラスの配列は子entityに持たせます（[ChildEntitiesAsData](ChildEntitiesAsData.md)）。
+空の参照がすべて設定し忘れとは限りません。空＝デフォルトの挙動という、任意の設定もあります。optionに変えるのは「未設定＝自分やデフォルト」のものだけで、Verseクラスの配列は子entityに持たせます（[ChildEntitiesAsData](ChildEntitiesAsData.md)）。
 
 v43より前の版では、デバイス参照をoptionにしないでください。optionの`@editable`にデバイスを入れるとクラッシュする不具合があり、3のとおりv43で修正が告知されています。
 

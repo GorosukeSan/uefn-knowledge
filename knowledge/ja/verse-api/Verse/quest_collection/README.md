@@ -1,7 +1,45 @@
 # quest_collection
-
-> 要約: クエスト参加の唯一の情報源。スコープごとに1つのコレクションにクエストを置く。参加・離脱・完了のイベントと、クエスト・参加者の一覧を持つ。
+> 要約: クエストを入れておく集まりです。だれがどのクエストに参加しているかは、ここにまとまっています。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Progression`
+
+## 使いどころ
+すべてのクエストは、必ずどれか1つのコレクションに属します。1人に1つ作れば個人のクエスト一覧に、チームに1つ作ればチームの任務になります。全員で1つを使えば、島全体の目標です。
+
+Fortniteのクエスト画面に出したいときは、派生クラスの`fort_quest_collection`を使います。
+
+## 使い方
+どのクエストが終わっても1か所で受け取り、終えた数を数えるクラスです。クエストを足すたびにサブスクライブし直す必要がありません。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Progression }
+using { /Verse.org/Simulation }
+
+quest_counter := class:
+    Collection:quest_collection
+    var SucceededCount:int = 0
+    var Subscription:?cancelable = false
+
+    Start():void =
+        Stop()
+        set Subscription = option{Collection.CompleteEvent.Subscribe(OnQuestCompleted)}
+
+    Stop():void =
+        if (Active := Subscription?):
+            Active.Cancel()
+        set Subscription = false
+
+    OnQuestCompleted(Data:quest_complete_event_data):void =
+        if (succeed_objective_reason[Data.Reason]):
+            set SucceededCount += 1
+```
+
+## 動きと注意点
+`Quests`はクエストから、`Participants`は参加者から、参加の記録を引く`map`です。クエストを作った時点で、`Quests`には空の配列で入ります。
+
+全員が抜けても`Quests`の項目は残りますが、`Participants`の項目は消えます（v44.00）。`Participants[だれか]`は、1つも参加していない人では失敗します。
+
+`OnComplete`と`CompleteEvent`は、クエスト1つにつき1回です。参加者が何人いても、1人もいなくても変わりません。人ごとに受け取りたいときは、[quest_participant](../quest_participant/README.md)の`CompleteEvent`を使います。
 
 ## 宣言
 ```verse
@@ -38,21 +76,21 @@ quest_collection<native><public> := class<unique>:
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `JoinEvent` | `JoinEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの collection 内のいずれかの quest に参加したときに通知する。新しい `quest_membership` を送る。 |
-| `AbandonEvent` | `AbandonEvent<native><final><public>:listenable(quest_membership) = external {}` | participant がこの collection 内のいずれかの quest を放棄したときに通知する。取り除かれた `quest_membership` を送る。 |
-| `CompleteEvent` | `CompleteEvent<native><final><public>:listenable(quest_complete_event_data) = external {}` | この collection 内の quest が達成されたときに 1 回通知する。 |
-| `Quests` | `var<private> Quests<native><public>:[quest][]quest_membership = external {}` | quest をキーにした、すべての membership。 |
-| `Participants` | `var<private> Participants<native><public>:[quest_participant][]quest_membership = external {}` | participant をキーにした、すべての membership。 |
+| `Quests` | `[quest][]quest_membership` | クエストごとの参加の記録。 |
+| `Participants` | `[quest_participant][]quest_membership` | 参加者ごとの参加の記録。 |
+| `JoinEvent` | `listenable(quest_membership)` | どれかのクエストに参加があったときに届く。 |
+| `AbandonEvent` | `listenable(quest_membership)` | どれかのクエストから抜けたときに届く。 |
+| `CompleteEvent` | `listenable(quest_complete_event_data)` | どれかのクエストが終わったときに、クエストと理由を届ける。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [OnJoin](OnJoin.md) | このコレクション内のクエストに参加者が参加したときに呼ばれる。`SetCollection` でクエストが移されてきたときは呼ばれない。 |
-| [OnAbandon](OnAbandon.md) | このコレクション内のクエストを参加者が放棄したときに呼ばれる。`SetCollection` でクエストが外へ移されたときは呼ばれない。 |
-| [OnComplete](OnComplete.md) | このコレクション内のクエストが完了したときに一度呼ばれる。 |
+| `OnJoin`、`OnAbandon` | 中のクエストで参加や放棄があったときに呼ばれる。`SetCollection`で移したときは呼ばれない。 |
+| `OnComplete` | 中のクエストが終わったときに1回呼ばれる。 |
 
-## 仕様（宣言）
-- 実機の記録: quest を作ると `Quests` に空の配列で載る（`coll.quests=1(this=0)`）。Abandon すると `Participants` のキーは消えるが `Quests` のキーは残る。
-- 実機の記録: `SetCollection` で移した quest は旧 collection の `Quests` から消え、新しい collection の `Quests` に載る。`OnJoin`・`OnAbandon` は呼ばれない。
+## 関連
+- [quest](../quest/README.md)
+- [quest_complete_event_data](../quest_complete_event_data/README.md)
+- [quest_membership](../quest_membership/README.md)

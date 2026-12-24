@@ -1,7 +1,30 @@
 # Verse.Clamp
 
-> 要約: `Val` の値を `A` と `B` の間に収める。引数の順序が違っても正しく処理する。`Val`、`A`、`B` の中央値を返し、`NaN` との比較は `NaN > +Inf` であるかのように扱う。
+> 要約: 値を、決めた範囲の中に収めます。`int`用と`float`用があります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
+
+## 使い方
+体力を0〜最大値に収める、割合を0〜1に収める、といった場面で使います。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Simulation }
+
+shield_gauge := class:
+    MaxShield:float = 100.0
+    var Shield:float = 50.0
+
+    # 回復は正、ダメージは負の値で渡す
+    Add(Amount:float):void =
+        set Shield = Clamp(Shield + Amount, 0.0, MaxShield)
+
+    GetRatio()<transacts>:float =
+        Clamp(Shield / MaxShield, 0.0, 1.0)
+```
+
+## 動きと注意点
+- 範囲の2つの値は、逆の順で渡しても同じ結果です。`Clamp(5, 3, 0)`は`3`です。
+- `NaN`を範囲の中に戻す用途には頼らないでください。0で割るなどして`NaN`になる可能性がある値は、先に`IsFinite[]`で確かめます。
 
 ## 宣言
 ```verse
@@ -15,29 +38,6 @@ Clamp<public>(Val:float, A:float, B:float)<computes><predicts>:float = external 
 Clamp<native><public>(Val:int, A:int, B:int)<computes><predicts>:int
 ```
 
-- オーバーロード: 2 個
-
-## 性質（宣言から）
-- `<computes>`: 純粋な計算
-
-## 実機での挙動
-- v44.00: `Clamp(5,0,3), Clamp(-1.0,0.0,1.0), Clamp(5,3,0)` → `int=3 float=0.000000 reversed=3`
-
-## 仕様
-```verse
-Clamp<public>(Val:float, A:float, B:float)<computes><predicts>:float :=
-	Lo := Min(A, B)
-	Hi := Max(A, B)
-	return Min(Max(Val, Lo), Hi)
-```
-- どちらも `<computes>`。
-
-## 注意点
-- A > B でも「B 側に寄る」のではなく、範囲を並べ替えてから収める（`Clamp(-1, 3, 0) = 0`）。
-- NaN を「範囲の端に寄せる」用途には使えない。NaN が来うるときは先に `X.IsFinite[]` で弾く（→ [IsFinite](../float/IsFinite.md)）。
-
-## 例
-```verse
-SafeAsin(X:float)<reads>:float = ArcSin(Clamp(X, -1.0, 1.0))
-Smooth(From:float, To:float, T:float)<reads>:float = Lerp(From, To, Clamp(T, 0.0, 1.0))
-```
+## 関連
+- [Lerp](Lerp.md)
+- [float](../float/README.md)

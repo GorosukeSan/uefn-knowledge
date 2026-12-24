@@ -8,8 +8,8 @@ StateTreeは階層型のステートマシンです。状態を木に並べて�
 | プラグイン | 中身 |
 |---|---|
 | StateTree | 本体とエディタ |
-| GameplayStateTree | `UStateTreeComponent` / AI用コンポーネント、Move Toなどのタスク（既定で無効） |
-| StateTreeToolset | AIツール（Experimental、エディタ専用、既定で無効） |
+| GameplayStateTree | `UStateTreeComponent` / AI用コンポーネント、Move Toなどのタスク（デフォルトで無効） |
+| StateTreeToolset | AIツール（Experimental、エディタ専用、デフォルトで無効） |
 
 使える場所とノードは**スキーマ**が決めます。アクタ用のComponent、AI Component、Massエンティティ用のMass Behaviorがあります。AI Componentは`AIController`も使え、Move Toが使えるのはここだけです。Mass Behaviorのスキーマは、BPノードを許可していません。
 
@@ -65,7 +65,7 @@ result = unreal.get_editor_subsystem(unreal.StateTreeEditingSubsystem).compile_w
 
 Tickは、タスクの更新、遷移の処理の順に進みます。遷移の再選択は1回のTickで最大5回です。遷移は優先度順で、同じTickなら葉から根へ評価します。完了の遷移は、完了した状態から上へ探していきます。
 
-状態の選び方は、子を順に試す（既定）、ランダム、Utility最高、Utilityの重み付き抽選、遷移に従う、などから選べます。Componentスキーマは、Tickの間引き（スリープ）が既定で有効です。
+状態の選び方は、子を順に試す（デフォルト）、ランダム、Utility最高、Utilityの重み付き抽選、遷移に従う、などから選べます。Componentスキーマは、Tickの間引き（スリープ）がデフォルトで有効です。
 
 PIEでは、2つの状態をDelayと完了の遷移で往復できました。クライアント構成では、サーバーとクライアントの両方で開始して動きます。`stop_logic`のあとの状態は`Unset`です。
 

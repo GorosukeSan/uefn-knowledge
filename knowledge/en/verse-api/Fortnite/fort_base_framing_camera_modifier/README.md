@@ -1,7 +1,37 @@
 # fort_base_framing_camera_modifier
 
-> Summary: Base class for camera modifiers that frame a target.
+> Summary: The settings shared by the camera parts that keep a moving target at a set place on screen.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/SceneGraphCameras`
+
+## When to use it
+This type is `abstract`, so you add one of these two.
+
+| How it frames | Part |
+| --- | --- |
+| Stays in place and turns | [fort_panning_framing_camera_modifier](../fort_panning_framing_camera_modifier/README.md) |
+| Keeps its direction and slides | [fort_dolly_framing_camera_modifier](../fort_dolly_framing_camera_modifier/README.md) |
+
+## How to use it
+Put the targets in `TargetEntities` as pairs of an entity and a weight. For one target, use `1.0`. With several, the weights decide the center, so a boss at `2.0` and a player at `1.0` gives a framing closer to the boss.
+
+```verse
+# You can also change targets while the camera is shown
+set Framing.TargetEntities = map{BossEntity => 2.0, PlayerEntity => 1.0}
+```
+
+### Three areas of the screen
+What the camera does depends on where the target is on screen.
+
+- **Dead zone** (around the ideal position): the camera does not move even if the target does. A small one makes the camera chase the center with constant small movements.
+- **Outside it**: the camera brings the target back at the speed set by `ReframeDampingFactor`.
+- **Beyond the soft zone** (the screen edges): the camera pulls the target back at once so it does not leave the view.
+
+Sizes are fractions of the screen, so `0.2` is 20%. Widen the dead zone for a calmer picture, and raise `ReframeDampingFactor` to keep up with a fast target. To lead the target, set `TargetMovementAnticipationTimeSeconds` to how many seconds ahead to look.
+
+## Behavior and notes
+- By default the target is held at the center (`0.5`, `0.5`), the dead zone is `0.2` on each side, the soft zone is `0.05` from the screen edges and `ReframeDampingFactor` is `10.0`. Speeding up and slowing down at the edge of the dead zone take 1 second each, and there is no anticipation (v44.00).
+- With `ShouldInitializeWithIdealFraming` set to `true` (the default), the first frame already has the ideal framing. With `false`, the camera starts from its own direction and moves to find the target.
+- An empty `TargetEntities` leaves nothing to frame. To choose targets in the editor, use `WeightedTargets`.
 
 ## Declaration
 ```verse
@@ -87,31 +117,20 @@ fort_base_framing_camera_modifier<native><public> := class<abstract>(camera_modi
 - `@available {MinUploadedAtFNVersion := 4300}` (usable in projects uploaded with v43.00 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `TargetEntities` | `var TargetEntities<public>:[entity]float = external {}` | Targets to frame, mapping each target entity to the weight it contributes to the framing calculation. |
-| `WeightedTargets` `@editable` | `var WeightedTargets<native><protected>:[]fort_weighted_target_entity = external {}` |  |
-| `ShouldInitializeWithIdealFraming` `@editable` | `ShouldInitializeWithIdealFraming<native><public>:logic = external {}` | Whether to frame the target with the ideal framing immediately on the first frame. |
-| `IdealFramingLocationScreenSpaceLeft` `@editable` | `var IdealFramingLocationScreenSpaceLeft<native><public>:float = external {}` | The ideal horizontal screen-space position of the target. |
-| `IdealFramingLocationScreenSpaceUp` `@editable` | `var IdealFramingLocationScreenSpaceUp<native><public>:float = external {}` | The ideal vertical screen-space position of the target. |
-| `ReframeDampingFactor` `@editable` | `var ReframeDampingFactor<native><public>:float = external {}` | The damping factor for how fast the framing recenters on the target. |
-| `LowReframeDampingFactor` `@editable` | `var LowReframeDampingFactor<native><public>:?float = external {}` | If valid, the recentering damping factor will interpolate between LowReframeDampingFactor and ReframeDampingFactor as the target moves between the ideal target |
-| `ReengageTimeSeconds` `@editable` | `var ReengageTimeSeconds<native><public>:float = external {}` | The time spent ramping up the reframing after exiting the dead zone. If set to zero or a negative value, reframing will immediately restart once the target has |
-| `DisengageTimeSeconds` `@editable` | `var DisengageTimeSeconds<native><public>:float = external {}` | The time spent ramping down the reframing after entering the dead zone. If set to zero or a negative value, reframing will immediately stop once the target has |
-| `TargetMovementAnticipationTimeSeconds` `@editable` | `var TargetMovementAnticipationTimeSeconds<native><public>:float = external {}` | How far ahead to look in time when attempting to anticipate the movement of the target. |
-| `DeadZoneScreenSpaceLeft` `@editable` | `var DeadZoneScreenSpaceLeft<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceRight` `@editable` | `var DeadZoneScreenSpaceRight<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceTop` `@editable` | `var DeadZoneScreenSpaceTop<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `DeadZoneScreenSpaceBottom` `@editable` | `var DeadZoneScreenSpaceBottom<native><public>:float = external {}` | The size of the dead zone, i.e. the zone inside which the target can freely move. Sizes are expressed screen percentages around the desired framing location. |
-| `SoftZoneScreenSpaceLeft` `@editable` | `var SoftZoneScreenSpaceLeft<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceRight` `@editable` | `var SoftZoneScreenSpaceRight<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceTop` `@editable` | `var SoftZoneScreenSpaceTop<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
-| `SoftZoneScreenSpaceBottom` `@editable` | `var SoftZoneScreenSpaceBottom<native><public>:float = external {}` | The margins of the soft zone, i.e. the zone inside which the reframing will engage, in order to bring the target back towards the ideal framing position. If the |
+| `TargetEntities` | `[entity]float` | The targets and their weights. |
+| `WeightedTargets` `@editable` | `[]fort_weighted_target_entity` | Targets and weights chosen in the editor. |
+| `ShouldInitializeWithIdealFraming` `@editable` | `logic` | Whether to start with the ideal framing. |
+| `IdealFramingLocationScreenSpaceLeft` / `…Up` `@editable` | `float` | Where on screen to hold the target (horizontal / vertical). |
+| `ReframeDampingFactor` `@editable` | `float` | How fast the target is brought back to the ideal position. |
+| `LowReframeDampingFactor` `@editable` | `?float` | If set, the speed moves toward this value near the ideal position. `false` turns it off. |
+| `ReengageTimeSeconds` `@editable` | `float` | Seconds to reach full speed after leaving the dead zone. 0 or less is immediate. |
+| `DisengageTimeSeconds` `@editable` | `float` | Seconds to stop after entering the dead zone. 0 or less is immediate. |
+| `TargetMovementAnticipationTimeSeconds` `@editable` | `float` | How many seconds ahead to anticipate the target's movement. |
+| `DeadZoneScreenSpaceLeft` / `Right` / `Top` / `Bottom` `@editable` | `float` | The area where the target moves freely (fraction of the screen from the ideal position). |
+| `SoftZoneScreenSpaceLeft` / `Right` / `Top` / `Bottom` `@editable` | `float` | The area that pulls the target back at once (fraction of the screen from the edges). |
 
-## Behavior summary
-- Defaults (common to dolly and panning): ShouldInitializeWithIdealFraming true, ideal position (0.5, 0.5), ReframeDampingFactor 10, LowReframeDampingFactor unset, Reengage / Disengage 1 second, look-ahead 0 seconds, dead zone 0.2 per side, soft zone 0.05 per side, 0 TargetEntities (v44.00, the same for dolly and panning).
-- When `Evaluate` is called from Verse, the input camera_state is returned unchanged (v44.00, no fort_* modifier had any effect in 2 ways, calling it directly and calling it stacked on the generic `modifier_stack(camera_state)`).
-
-## Behavior in the editor
-- v44.00: `Defaults of fort_dolly_framing_camera_modifier{} (including the fields of the base framing)` → `dolly init=t ideal=(0.500000,0.500000) damp=10.000000 low=none reengage=1.000000 disengage=1.000000 anticip=0.000000 dead=(0.200000,0.200000,0.200000,0.200000) soft=(0.050000,0.050000,0.050000,0.050000) targets=0 h=t v=t`
-- v44.00: `The view when a camera (yaw 90) with no modifiers is shown: GetGlobalViewTransform, GetViewLocation / GetViewRotation, and after removing it` → `before=(-3000,-2000,3800)y0p0 series= (-3000,-2000,3800)y0p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 (-3000,-2000,3800)y90p0 settled=(0,0,0)y90p0 cancel0.1=(245,-1829,204)y90p0 cancel1.1=(245,-1829,204)y90p0`
+## Related
+- [fort_weighted_target_entity](../fort_weighted_target_entity/README.md)
+- [camera_modifier](../../Verse/camera_modifier/README.md)

@@ -46,7 +46,7 @@ gate_timer_device := class(creative_device):
         Gate.Enable()
 ```
 
-The subscription comes before `Sleep`, so the button already works during the 10 seconds before the gate opens. In the opposite order, presses during the wait would be lost. `OnEnd` cancels the subscription so that an old one does not react a second time if `OnBegin` runs again ([subscription lifetime](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
+The subscription comes before `Sleep`, so presses during the 10 seconds before the gate opens are received too. In the opposite order they would be lost. The handler only closes the gate, though, so it still opens after 10 seconds even if someone pressed the button during the wait. `OnEnd` cancels the subscription so that an old one does not react a second time if `OnBegin` runs again ([subscription lifetime](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ### Working with players
 `OnBegin` does not hand you a player. Get the participants with `GetPlayspace().GetPlayers()` (this needs `using { /Fortnite.com/Playspaces }`). It contains only the players on the island at that moment. To treat late joiners the same way, also subscribe to `GetPlayspace().PlayerAddedEvent()` ([players and rounds](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).

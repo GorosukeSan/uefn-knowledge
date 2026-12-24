@@ -1,7 +1,23 @@
 # ease_cubic_bezier_easing_function
 
-> Summary: `Ease` animations start slowly, speed up, then end slowly. The speed of the animation is slightly slower at the end than the start.
+> Summary: The curve that gets going quickly and slows down over a longer stretch.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph/KeyframedMovement`
+
+## When to use it
+It suits things that move in response to a player. It covers 80% of the way in half the time, so it feels immediate, yet stops softly. It is the same curve as `ease` in CSS.
+
+## How to use it
+```verse
+# A lever that drops when the button is pressed
+Step := keyframed_movement_delta:
+    Transform := transform{Translation := vector3{Up := -20.0}, Scale := vector3{}}
+    Duration := 0.3
+    Easing := ease_cubic_bezier_easing_function{}
+```
+
+## Behavior and notes
+- The similarly named [ease_in_out_cubic_bezier_easing_function](../ease_in_out_cubic_bezier_easing_function/README.md) is symmetric. This one starts faster, so going and returning look different. Use the symmetric one for movement back and forth.
+- Progress at a quarter, half and three quarters of the time was 0.41, 0.80 and 0.96 (v44.00).
 
 ## Declaration
 ```verse
@@ -16,20 +32,5 @@ ease_cubic_bezier_easing_function<native><public> := class<final><concrete><comp
     Y1<override>:float = external {}
 ```
 
-## Fields
-| Field | Declaration | Description (digest) |
-| --- | --- | --- |
-| `X0` | `X0<override>:float = external {}` |  |
-| `Y0` | `Y0<override>:float = external {}` |  |
-| `X1` | `X1<override>:float = external {}` |  |
-| `Y1` | `Y1<override>:float = external {}` |  |
-
-## Behavior in the editor
-- v44.00: `Control points and evaluated values of ease_cubic_bezier_easing_function{}` → `X0=0.250000 Y0=0.100000 X1=0.250000 Y1=1.000000 @0.25=0.408511 @0.5=0.802403 @0.75=0.960459`
-
-## Example
-```verse
-using { /Verse.org/SceneGraph/KeyframedMovement }
-
-Soft():easing_function = ease_cubic_bezier_easing_function{}
-```
+## Related
+- [Choosing a curve](../Easing/README.md)

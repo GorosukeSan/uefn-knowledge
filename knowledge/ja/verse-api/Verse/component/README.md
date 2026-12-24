@@ -11,7 +11,7 @@
 同じ基底の仲間は、1つの`entity`に1つまでです。エディタでは2つ目を付けられず（v43.00）、コードで足しても2つ目は動きません（v44.00）。`light_component`から派生した明かりを2つ置きたければ、`entity`を2つに分けます（[同じ基底のcomponentは1つだけ](../../../uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。
 
 ## 使い方
-重なった人を合図に、明かりを点滅させる警報の例です。購読、待ちとループ、片付けを、それぞれの関数に分けています。
+重なった人を合図に、明かりを点滅させる警報の例です。サブスクライブ、待ちとループ、片付けを、それぞれの関数に分けています。
 
 （型チェック済み・v44.10）
 ```verse
@@ -63,9 +63,9 @@ alarm_component<public> := class<final_super>(component):
             Sleep(BlinkSeconds)
 ```
 
-書く場所は、待つかどうかで決めます。すぐ終わる準備や購読は[OnBeginSimulation](OnBeginSimulation.md)、`Sleep`や`Await`を使う処理は[OnSimulate](OnSimulate.md)、購読の解除は[OnEndSimulation](OnEndSimulation.md)です。購読した関数の中では待てないので、`AlarmRequested.Signal()`で`OnSimulate`へ渡しています。
+書く場所は、待つかどうかで決めます。すぐ終わる準備やサブスクライブは[OnBeginSimulation](OnBeginSimulation.md)、`Sleep`や`Await`を使う処理は[OnSimulate](OnSimulate.md)、サブスクライブの解除は[OnEndSimulation](OnEndSimulation.md)です。サブスクライブした関数の中では待てないので、`AlarmRequested.Signal()`で`OnSimulate`へ渡しています。
 
-ほかの`component`からの知らせは、[OnReceive](OnReceive.md)で受け取れます。毎フレームの処理が物理の前後どちらかに決まっている場合は、`TickEvents.PrePhysics`か`TickEvents.PostPhysics`を購読します。渡される値は前回からの秒数です。
+ほかの`component`からの知らせは、[OnReceive](OnReceive.md)で受け取れます。毎フレームの処理が物理の前後どちらかに決まっている場合は、`TickEvents.PrePhysics`か`TickEvents.PostPhysics`をサブスクライブします。渡される値は前回からの秒数です。
 
 ## 呼ばれる順番
 1. `OnAddedToScene`: シーンに入ったとき
@@ -205,7 +205,7 @@ component<native><public> := class<abstract><unique><castable><final_super_base>
 | 関数 | 説明 |
 | --- | --- |
 | `OnAddedToScene` | シーンに入ったときに呼ばれます |
-| [OnBeginSimulation](OnBeginSimulation.md) | 動き始めるときに呼ばれます。準備と購読を書きます |
+| [OnBeginSimulation](OnBeginSimulation.md) | 動き始めるときに呼ばれます。準備とサブスクライブを書きます |
 | [OnSimulate](OnSimulate.md) | 続けて呼ばれる、待てる関数です。ループを書きます |
 | [OnEndSimulation](OnEndSimulation.md) | 動き終わるときに呼ばれます。解除と片付けを書きます |
 | `OnRemovingFromScene` | シーンから外れる直前に呼ばれます |

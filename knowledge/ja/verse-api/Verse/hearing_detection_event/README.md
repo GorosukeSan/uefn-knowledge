@@ -1,7 +1,39 @@
 # hearing_detection_event
-
-> 要約: 聴覚の知覚イベント（`sense_detection_event` を継承）。発生源・検出者・検出状態・聴覚データを持つ。
+> 要約: 音が聞こえた、聞こえなくなった、を知らせるイベントです。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Perception`
+
+## 使いどころ
+[hearing_detector_component](../hearing_detector_component/README.md)の`Subscribe`で受け手にしたentityの、`OnReceive`に届きます。`hearing_detection_event[SceneEvent]`でキャストして使います。
+
+どこで鳴ったかは`HearingData.Position`でわかります。だれの音かが要るときは、`DetectedEntity.GetEntity[]`です。
+
+## 使い方
+最後に音がした場所を覚えて、NPCの行き先に使うための部品です。
+
+（型チェック済み・v44.10）
+```verse
+using { /Verse.org/Perception }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/SpatialMath }
+
+noise_memory_component<public> := class<final_super>(component):
+    var LastNoise<public>:?vector3 = false
+
+    OnReceive<override>(SceneEvent:scene_event):logic =
+        if:
+            Heard := hearing_detection_event[SceneEvent]
+            Heard.DetectionState <> sense_detection_state.Inactive
+        then:
+            set LastNoise = option{Heard.HearingData.Position}
+        false
+```
+
+## 動きと注意点
+`DetectionState`は音の出し方で変わります。`Emit`の1回だけの音では、`Instant`が1件だけ届きました（v44.00）。鳴り続ける音は、digestの説明では`Active`か`Inactive`です。
+
+鳴り続ける音を使うときは、音を出す側の`PassiveEmissionEnabled`をVerseから`true`にします。初期値は`false`で、`false`のまま検出箱の中に置いてもイベントは届きませんでした（v44.00）。
+
+この型はexperimentalなので、使った島は公開できません。
 
 ## 宣言
 ```verse
@@ -27,12 +59,15 @@ hearing_detection_event<public> := class(sense_detection_event):
 - `@experimental`: 実験的機能。公開する島では使えない
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Emitter` | `Emitter<public>:component_handle(hearing_emitter_component)` | この検知を発生させた `hearing_emitter_component`。 |
-| `Detector` | `Detector<public>:hearing_detector_handle` | この検知を観測した `hearing_detector_component`。 |
-| `DetectionState` | `DetectionState<override>:sense_detection_state` | 受動的に聞こえ続ける音源では Active または Inactive。Emit で発した単発のパルスでは Instant。 |
-| `HearingData` | `HearingData<public>:hearing_data` | イベント発生時点の hearing_data のスナップショット。 |
+| `Emitter` | `component_handle(hearing_emitter_component)` | 音を出した側のcomponentのhandle。 |
+| `Detector` | `hearing_detector_handle` | 聞いた側のcomponentのhandle。 |
+| `DetectionState` | `sense_detection_state` | 1回だけの音は`Instant`、鳴り続ける音は`Active`と`Inactive`。 |
+| `HearingData` | `hearing_data` | その瞬間の音の情報。 |
 
-## 注意点
-- 実験的（`@experimental`）な機能。
+## 関連
+- [hearing_detector_component](../hearing_detector_component/README.md)
+- [hearing_filter](../hearing_filter/README.md)
+- [hearing_data](../hearing_data/README.md)
+- [Perception API](../../../uefn/02_SceneGraphDesign/PerceptionApi.md)

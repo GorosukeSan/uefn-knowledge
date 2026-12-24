@@ -1,7 +1,38 @@
 # camera_body
 
-> Summary: Camera body settings, e.g. sensor/film settings, shutter speed, etc.
+> Summary: The settings of a real camera's body: sensor size, ISO and shutter speed.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Set it as `Body` of a [physical_camera_component](../physical_camera_component/README.md). The lens settings are in [camera_lens](../camera_lens/README.md). If you only want a different field of view, changing the focal length of the lens is simpler than changing `Body`.
+
+## How to use it
+This example raises the ISO and keeps the shutter open longer for a brighter picture in a dark place.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Copy the current settings and change only the ISO and shutter
+MakeLowLightBody<constructor>(Source:camera_body)<computes> := camera_body:
+    ISO := 1600.0
+    ShutterSpeed := 1.0 / 30.0
+    CloneCameraBody<constructor>(Source)
+
+# Put this on the same entity as physical_camera_component
+low_light_body_component<public> := class<final_super>(component):
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Camera := Entity.GetComponent[physical_camera_component]):
+            set Camera.Body = MakeLowLightBody(Camera.Body)
+```
+
+The fields cannot be changed later, so make a new `camera_body` and replace the whole value. With `CloneCameraBody`, the fields you leave out keep the source values.
+
+## Behavior and notes
+- `ISO` and `ShutterSpeed` affect brightness only while `PhysicalCameraWeight` of the [camera_state](../camera_state/README.md) is above `0.5`.
+- The defaults are a 24 × 13.5 mm sensor, no offset, ISO 100 and a shutter of about 0.0167 seconds (1/60) (v44.00).
 
 ## Declaration
 ```verse
@@ -30,19 +61,15 @@ camera_body<native><public> := class<computes>:
 - `@available {MinUploadedAtFNVersion := 4110}` (usable in projects uploaded with v41.10 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `SensorWidthMillimeters` | `SensorWidthMillimeters<native><public>:float = external {}` | Width of camera sensor in millimeters. |
-| `SensorHeightMillimeters` | `SensorHeightMillimeters<native><public>:float = external {}` | Height of camera sensor in millimeters. |
-| `SensorHorizontalOffsetMillimeters` | `SensorHorizontalOffsetMillimeters<native><public>:float = external {}` | Horizontal offset of camera sensor. |
-| `SensorVerticalOffsetMillimeters` | `SensorVerticalOffsetMillimeters<native><public>:float = external {}` | Vertical offset of camera sensor. |
-| `ISO` | `ISO<native><public>:float = external {}` | The camera sensor sensitivity to light (ISO value, unitless). Only affects exposure while the camera state's `PhysicalCameraWeight` is above `0.5`. |
-| `ShutterSpeed` | `ShutterSpeed<native><public>:float = external {}` | Camera shutter speed, as the time in seconds the shutter stays open for each frame. Only affects exposure while the camera state's `PhysicalCameraWeight` is abo |
+| `SensorWidthMillimeters` | `float` | Width of the sensor (mm). A larger one shows a wider view. |
+| `SensorHeightMillimeters` | `float` | Height of the sensor (mm). |
+| `SensorHorizontalOffsetMillimeters` | `float` | Horizontal shift of the sensor (mm). |
+| `SensorVerticalOffsetMillimeters` | `float` | Vertical shift of the sensor (mm). |
+| `ISO` | `float` | Sensitivity to light. |
+| `ShutterSpeed` | `float` | How long the shutter stays open (seconds). 1/500 is `0.002`. |
 
-## Behavior summary
-- Defaults: sensor 24 × 13.5 mm, offset (0, 0), ISO 100, shutter 0.016667 seconds (1/60) (v44.00).
-- A copy made with all fields specified and `CloneCameraBody` has the same values (36 × 24, ISO 800, 1/500 seconds) (v44.00).
-
-## Behavior in the editor
-- v44.00: `Default values of camera_body{}` → `sensor=24.000000x13.500000 offset=(0.000000,0.000000) iso=100.000000 shutter=0.016667`
-- v44.00: `Specify all fields of camera_body and read, CloneCameraBody` → `set=(36.000000x24.000000 off=1.500000,-2.000000 iso=800.000000 shutter=0.002000) clone=(36.000000x24.000000 iso=800.000000 shutter=0.002000)`
+## Related
+- [physical_camera_component](../physical_camera_component/README.md)
+- [camera_lens](../camera_lens/README.md)

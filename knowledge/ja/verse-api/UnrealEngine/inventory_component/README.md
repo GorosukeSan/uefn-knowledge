@@ -1,6 +1,6 @@
 # inventory_component
 
-> 要約: アイテムを入れる入れ物のcomponentです。プレイヤーの武器や素材も、自作の宝箱やカバンの中身も、この型を通して出し入れします。
+> 要約: アイテムをしまっておくインベントリのcomponentです。プレイヤーの武器や素材も、自作の宝箱やカバンの中身も、この型を通して出し入れします。
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Itemization`
 
 ## 使いどころ
@@ -44,18 +44,18 @@ pistol_stand_device := class(creative_device):
             Print("ピストルを渡せなかった")
 ```
 
-プレイヤーの持ち物は1つの入れ物ではなく、武器、建築、素材などに分かれて、プレイヤーの子孫に付いています。武器を渡すときは[fort_inventory_weapon_hotbar_component](../../Fortnite/fort_inventory_weapon_hotbar_component/README.md)を探して、そこへ`AddItem`します。
+プレイヤーの持ち物は1つのインベントリにまとまっているのではなく、武器、建築、素材などに分かれて、プレイヤーの子孫に付いています。武器を渡すときは[fort_inventory_weapon_hotbar_component](../../Fortnite/fort_inventory_weapon_hotbar_component/README.md)を探して、そこへ`AddItem`します。
 
 `AddItem`や`RemoveItem`は`result`を返す関数です。いっぱいのときなどはエラーが返るので、変数で受けてから`GetSuccess[]`で確かめます。
 
 ## 入れる
 ### AddItemとAddItemDistribute
-`AddItem`は、呼んだ入れ物だけに入れます。`AddItemDistribute`は、中にある入れ物も候補にして入れ先を決めます。
+`AddItem`は、呼んだインベントリだけに入れます。`AddItemDistribute`は、中にあるインベントリも候補にして入れ先を決めます。
 
-v44.00では、中に入れ物があっても、何もしなければ`AddItemDistribute`は呼んだ入れ物自身に入れました。中の入れ物に入れたいときは、その入れ物側のcomponentで[find_inventory_event](../find_inventory_event/README.md)を受けて、自分を選びます。また、プレイヤーの一番上の入れ物に武器を渡すとエラーになりました。入れ先が決まっているなら、その入れ物を探して`AddItem`する方が確実です。
+v44.00では、中にインベントリがあっても、何もしなければ`AddItemDistribute`は呼んだインベントリ自身に入れました。中のインベントリに入れたいときは、そのインベントリ側のcomponentで[find_inventory_event](../find_inventory_event/README.md)を受けて、自分を選びます。一方、プレイヤーの一番上のインベントリに武器を渡すと、武器ホットバーへ入りました（v44.00）。入れ先が決まっているなら、そのインベントリを探して`AddItem`する方が確実です。
 
-### 別の入れ物から移す
-ほかの入れ物に入っているアイテムを`AddItem`すると、移動になります。元の入れ物では`RemoveItemEvent`、先では`AddItemEvent`が届くので、先に外す必要はありません。すでに入っている物を同じ入れ物へもう一度`AddItem`しても成功しますが、数は増えず、イベントも届きません（v44.00）。
+### 別のインベントリから移す
+ほかのインベントリに入っているアイテムを`AddItem`すると、移動になります。元のインベントリでは`RemoveItemEvent`、先では`AddItemEvent`が届くので、先に外す必要はありません。すでに入っている物を同じインベントリへもう一度`AddItem`しても成功しますが、数は増えず、イベントも届きません（v44.00）。
 
 ### 1つにまとめる
 `?AllowMergeItems`は、重ねられるアイテムを今ある山に足してよいかです。配った分だけ後で回収したいときは`false`にします。山に混ざると、どれが配った物か分からなくなるためです。
@@ -64,9 +64,9 @@ v44.00では、中に入れ物があっても、何もしなければ`AddItemDis
 | したいこと | すぐ下だけ | 入れ子の中も |
 | --- | --- | --- |
 | アイテムを並べる | `GetItems` | `FindItems` |
-| 入れ物を並べる | `GetInventories` | `FindInventories` |
+| インベントリを並べる | `GetInventories` | `FindInventories` |
 
-カバンのように「アイテムでもある入れ物」は、それ自体もアイテム1つに数えます。カバンの中に1つ入っていれば、外から見た`FindItems`は2つです。種類で絞るときは、取り出したentityに目印のcomponentがあるかを見ます。
+カバンのように「アイテムでもあるインベントリ」は、それ自体もアイテム1つに数えます。カバンの中に1つ入っていれば、外から見た`FindItems`は2つです。種類で絞るときは、取り出したentityに目印のcomponentがあるかを見ます。
 
 ## 外す
 回収するときは[RemoveItem](RemoveItem.md)を使います。`RemoveFromParent`でentityを外すだけでは、`GetItems`に残ったままになります。
@@ -130,22 +130,22 @@ inventory_component<native><public> := class<final_super>(component):
 ## フィールド
 | フィールド | 説明 |
 | --- | --- |
-| `AddItemEvent` | アイテムが入ったときに知らせる。外側の入れ物にも順に届く。 |
-| `RemoveItemEvent` | アイテムが出たときに知らせる。外側の入れ物にも順に届く。 |
-| `EquipItemEvent` | 中のアイテムが装備されたときに知らせる。外側の入れ物にも順に届く。 |
-| `UnequipItemEvent` | 中のアイテムの装備が外れたときに知らせる。外側の入れ物にも順に届く。 |
+| `AddItemEvent` | アイテムが入ったときに知らせる。外側のインベントリにも順に届く。 |
+| `RemoveItemEvent` | アイテムが出たときに知らせる。外側のインベントリにも順に届く。 |
+| `EquipItemEvent` | 中のアイテムが装備されたときに知らせる。外側のインベントリにも順に届く。 |
+| `UnequipItemEvent` | 中のアイテムの装備が外れたときに知らせる。外側のインベントリにも順に届く。 |
 
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
 | `OnReceive` | シーンのイベントを受けたときにエンジンが呼ぶ。自分では呼ばない。 |
-| `AddItem` | この入れ物だけに入れる。 |
-| `AddItemDistribute` | 中にある入れ物も候補にして入れる。 |
-| [RemoveItem](RemoveItem.md) | この入れ物か、中の入れ物からアイテムを外す。 |
+| `AddItem` | このインベントリだけに入れる。 |
+| `AddItemDistribute` | 中にあるインベントリも候補にして入れる。 |
+| [RemoveItem](RemoveItem.md) | このインベントリか、中のインベントリからアイテムを外す。 |
 | `GetItems` | すぐ下のアイテムを返す。 |
 | `FindItems` | 入れ子の中も含めてアイテムを返す。 |
-| `GetInventories` | すぐ下の入れ物を返す。 |
-| `FindInventories` | 入れ子の中も含めて入れ物を返す。 |
+| `GetInventories` | すぐ下のインベントリを返す。 |
+| `FindInventories` | 入れ子の中も含めてインベントリを返す。 |
 | `GetEquippedItems` | 装備中のアイテムを返す。2つ以上のこともある。 |
 | `CanAddItem`（拡張） | `AddItem`できるかを調べるだけで、入れはしない。 |
 | `CanAddItemDistribute`（拡張） | `AddItemDistribute`できるかを調べるだけで、入れはしない。 |

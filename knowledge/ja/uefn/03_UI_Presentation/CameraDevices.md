@@ -136,7 +136,7 @@ camera_switch_device<public> := class(creative_device):
         New.AddTo(Player)
 ```
 
-テスト用の機能は、`@editable Enabled:logic = false`を既定にして残しておきます。
+テスト用の機能は、`@editable Enabled:logic = false`をデフォルトにして残しておきます。
 
 ### 6. Orbitデバイスの細部
 

@@ -1,7 +1,42 @@
 # physical_camera_component
 
-> Summary: Camera that is physically based, determining its view properties in a manner more consistent with a physical camera
+> Summary: A camera whose view is set like a real one, by sensor size and lens focal length.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/SceneGraph`
+
+## When to use it
+Use it to work in the terms of photography, such as "the look of a 35 mm lens", or to blur the foreground. If a field of view is all you need, [perspective_camera_component](../perspective_camera_component/README.md) is simpler.
+
+## How to use it
+You replace `Lens` and `Body` as a whole rather than setting one value inside. To change only some values, copy the rest with `CloneCameraLens`.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+# Copies a lens and changes only the focal length and focus
+MakePortraitLens<constructor>(Source:camera_lens, FocusCentimeters:float)<computes> := camera_lens:
+    FocalLengthMillimeters := 85.0
+    FocusDistance := option{FocusCentimeters}
+    CloneCameraLens<constructor>(Source)
+
+# Put it on the same entity as physical_camera_component
+portrait_lens_component<public> := class<final_super>(component):
+    @editable
+    FocusCentimeters<public>:float = 300.0
+
+    OnBeginSimulation<override>():void =
+        (super:)OnBeginSimulation()
+        if (Camera := Entity.GetComponent[physical_camera_component]):
+            set Camera.Lens = MakePortraitLens(Camera.Lens, FocusCentimeters)
+```
+
+A longer focal length gives a narrower, more magnified view. At the same focal length, a wider sensor sees more.
+
+## Behavior and notes
+- Right after adding it, the focal length is 12 mm, the F-stop 2.8 and the sensor width 24 mm (v44.00). That is a very wide view, so choose a lens first.
+- The focus distance starts unset, and nothing is blurred until you set it ([camera_lens](../camera_lens/README.md)).
+- `Lens` and `Body` are not `@editable`, so set them from code.
 
 ## Declaration
 ```verse
@@ -19,12 +54,13 @@ physical_camera_component<native><public> := class<final_super>(camera_component
 - `@available {MinUploadedAtFNVersion := 4110}` (usable in projects uploaded with v41.10 or later)
 
 ## Fields
-| Field | Declaration | Description (digest) |
+| Field | Type | Description |
 | --- | --- | --- |
-| `Body` | `var Body<public>:camera_body = external {}` | Camera’s body settings. This contains sensor settings, e.g. film or digital camera sensor, shutter speed, etc |
-| `Lens` | `var Lens<public>:camera_lens = external {}` | Lens of the camera |
+| `Body` | `camera_body` | Sensor size, ISO and shutter time. |
+| `Lens` | `camera_lens` | Focal length, F-stop and focus distance. |
 
-## Behavior in the editor
-- v44.00: `Lens and Body when a physical_camera_component is added to an entity` → `lens=(focal=12.000000 fstop=2.800000 squeeze=1.000000 blades=0) sensorWidth=24.000000`
-- v44.00: `set Lens and Body of physical_camera_component and read back (before adding to an entity)` → `beforeAdd lens=85.000000 body=36.000000`
-- v44.00: `set Lens of a physical camera in the scene and read back` → `inScene lens=85.000000/4.000000 body=24.000000 transitionFromPersp=linear/0.200000`
+## Related
+- [camera_body](../camera_body/README.md)
+- [camera_lens](../camera_lens/README.md)
+- [camera_component](../camera_component/README.md)
+- [learn: physical camera](https://learn.gorosuke.net/en/component-docs/camera/physical-camera-component/)

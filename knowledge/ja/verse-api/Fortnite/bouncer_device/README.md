@@ -1,7 +1,65 @@
 # bouncer_device
 
-> 要約: プレイヤーや乗り物などを、任意の演出つきで空中へ打ち上げるバウンサーを作るデバイス。
+> 要約: 触れた人や乗り物を空中へ跳ね上げるデバイスです。跳ねた人をVerseで受け取れます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
+
+## 使いどころ
+トランポリンやジャンプ台に使います。人や乗り物を動かすデバイスはいくつかあるので、動かし方で選びます。
+
+| 動かし方 | 使うデバイス |
+| --- | --- |
+| 触れたら跳ね上げる。跳ねた人も知りたい | `bouncer_device` |
+| コードから作動させて、上へ押し上げる | [air_vent_device](../air_vent_device/README.md) |
+| リングを通ったら加速し、ニトロを与える | [nitro_hoop_device](../nitro_hoop_device/README.md) |
+| 線に沿って滑らせる | [grind_rail_device](../grind_rail_device/README.md) |
+| 離れた場所へ移す | [teleporter_device](../teleporter_device/README.md) |
+
+## 使い方
+跳ねるだけなら、置いて設定すれば動きます。Verseが要るのは、跳ねたことを得点や報酬につなげるときです。次の例は、10回跳ねた人にごほうびを渡します。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/Devices }
+using { /Verse.org/Simulation }
+
+bounce_challenge_device := class(creative_device):
+
+    @editable
+    Bouncer:bouncer_device = bouncer_device{}
+
+    @editable
+    RewardGranter:item_granter_device = item_granter_device{}
+
+    @editable
+    GoalCount:int = 10
+
+    var BounceCounts:[agent]int = map{}
+
+    OnBegin<override>()<suspends>:void =
+        loop:
+            MaybeAgent := Bouncer.BouncedEvent.Await()
+            # 運転手のいない乗り物などは数えない
+            if (Agent := MaybeAgent?):
+                CountBounce(Agent)
+
+    CountBounce(Agent:agent):void =
+        Count := (BounceCounts[Agent] or 0) + 1
+        if (set BounceCounts[Agent] = Count) {}
+        # ちょうど 10 回目だけ渡すので、11 回目以降に重ねて渡さない
+        if (Count = GoalCount):
+            RewardGranter.GrantItem(Agent)
+```
+
+`BouncedEvent`が渡すのは`?agent`です。乗り物なら運転している人、弾なら撃った人が入り、運転手のいない乗り物などでは空になります。人に何かを渡す処理は、例のように`MaybeAgent?`で取り出してから書きます。
+
+回数を人ごとに分けているのは、イベントが「誰かが跳ねた」としか言わないためです。一つの`int`で数えると、全員の合計になります。
+
+### 回復もさせるとき
+「プレイヤーを回復させる」（*Heals Player*）で回復の効果を付けたバウンサーでは、効き始めに`HealStartEvent`、終わりに`HealStopEvent`が届きます。「回復中」の表示を出すなら、この2つで出し入れします。
+
+## 動きと注意点
+- `BouncedEvent`が届くのは、「『跳ねた時』のトリガー」（*On Bounced Trigger*）の条件に合ったときだけです。デフォルトは「プレイヤーのみ」（*Players Only*）です。乗り物や物が跳ねたことも受けるなら、「跳ねたもの全て」（*All Bounced*）に変えます。
+- `Disable`を呼ぶと、跳ねなくなるのと一緒に、見た目と音の効果も止まります。
 
 ## 宣言
 ```verse
@@ -26,14 +84,14 @@ bouncer_device<public> := class<concrete><final>(creative_device_base):
 ```
 
 ## フィールド
-| フィールド | 宣言 | digest の説明 |
+| フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `BouncedEvent` | `BouncedEvent<public>:listenable(?agent) = external {}` | *On Bounced Trigger* オプションの条件を満たし、誰かまたは何かが打ち出されたときに通知する。跳ねた `agent` を渡す。乗り物が跳ねた場合は運転者を、発射物が跳ねた場合はそれを撃った側を渡す。運転者のいない乗り物を含め、それ以外の物が跳ねた場合は `false` を渡す。 |
-| `HealStartEvent` | `HealStartEvent<public>:listenable(agent) = external {}` | `agent` への回復効果が始まったときに通知する。 |
-| `HealStopEvent` | `HealStopEvent<public>:listenable(agent) = external {}` | `agent` への回復効果が止まったときに通知する。 |
+| `BouncedEvent` | `listenable(?agent)` | 設定の条件に合って打ち上げたときに届く。跳ねた人を渡し、人がいなければ空。 |
+| `HealStartEvent` | `listenable(agent)` | 回復の効果が始まった人を渡す。 |
+| `HealStopEvent` | `listenable(agent)` | 回復の効果が終わった人を渡す。 |
 
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| `Enable` | このデバイスのバウンスと視覚・音響効果を有効にする。 |
-| `Disable` | このデバイスのバウンスと視覚・音響効果を無効にする。 |
+| `Enable` | 跳ねるようにし、見た目と音の効果も出す。 |
+| `Disable` | 跳ねないようにし、見た目と音の効果も止める。 |

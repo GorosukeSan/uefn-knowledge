@@ -1,7 +1,25 @@
 # Verse.IsAlmostEqual
 
-> Summary: Succeeds if `Val1` and `Val2` are within `AbsoluteTolerance` of each other.
+> Summary: Succeeds when two `float`s differ by no more than a given amount.
 > Applies to: UEFN v44.10 | Module: `/Verse.org/Verse`
+
+## How to use it
+A computed `float` may look the same and still not match with `=`; `0.1 + 0.2` does not equal `0.3`. Pass how much difference you accept as the third argument.
+
+(type-checked, v44.10)
+```verse
+using { /Verse.org/Simulation }
+
+# Whether the door counts as closed: within 0.5 degrees
+IsDoorClosed(CurrentDegrees:float, ClosedDegrees:float)<computes><decides>:void =
+    IsAlmostEqual[CurrentDegrees, ClosedDegrees, 0.5]
+```
+
+## Behavior and notes
+- There is no default for the tolerance. Choose one that suits the size of the values: about `1.0` (1 cm) for positions, `0.001` for ratios.
+- Leave some room in the tolerance. `IsAlmostEqual[1.0, 1.01, 0.01]` looks like a difference of exactly `0.01`, but rounding error makes it fail.
+- It fails if either value is `NaN`, and also for two `Inf` values.
+- To check only for near zero, `X.IsAlmostZero[0.001]` is shorter ([float](../float/README.md)).
 
 ## Declaration
 ```verse
@@ -9,26 +27,6 @@
 IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<computes><decides><predicts>:void = external {}
 ```
 
-## Properties (from the declaration)
-- Can fail (call it with `[]`, and use it in a failure context such as `if`)
-- `<computes>`: pure computation
-
-## Behavior in the editor
-- v44.00: `(1.0, 1.005) / (1.0, 1.1) with a tolerance of 0.01` → `ok fail`
-
-## Specification
-```verse
-IsAlmostEqual<public>(Val1:float, Val2:float, AbsoluteTolerance:float)<decides><computes><predicts>:void=
-    Abs(Val1 - Val2) <= AbsoluteTolerance
-```
-- There is no default tolerance (pass it every time). A negative tolerance always fails. A tolerance of 0 is the same as "exactly equal". A tolerance of Inf succeeds for everything except NaN.
-- Between large values, the difference easily exceeds the tolerance (`1.0e10` and `1.0e10 + 1.0` fail at 0.01). Choose the tolerance to match the magnitude of the values.
-
-## Notes
-- A value on the exact boundary falls outside if the decimal number you wrote cannot be represented in float (`1.0` and `1.01` fail at 0.01). Leave some margin in the tolerance.
-- `Inf` are not considered equal to each other (with `=`, `Inf = Inf` holds).
-
-## Example
-```verse
-Near(A:float, B:float)<computes><decides>:void = IsAlmostEqual[A, B, 0.001]
-```
+## Related
+- [float](../float/README.md)
+- [Pitfalls in comparison, numbers and strings](../../../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

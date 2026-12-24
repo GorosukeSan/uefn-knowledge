@@ -1,7 +1,21 @@
 # sidekick_reaction
 
-> Summary: The set of available reactions that can be played on the Sidekick
+> Summary: The reactions you can ask a Sidekick to play.
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/AI`
+
+## How to use it
+Pass one to `PlayReaction[]` on [sidekick_component](../sidekick_component/README.md). It fails for a reaction that Sidekick cannot do. This falls back to a happy one if dancing is not possible.
+
+(type-checked, v44.10)
+```verse
+using { /Fortnite.com/AI }
+
+Celebrate(Sidekick:sidekick_component)<transacts><decides>:void =
+    Sidekick.PlayReaction[sidekick_reaction.Dance] or Sidekick.PlayReaction[sidekick_reaction.Happy]
+```
+
+## Behavior and notes
+More values may be added to this enum, so include a `_` branch in `case`.
 
 ## Declaration
 ```verse
@@ -19,4 +33,18 @@ sidekick_reaction<native><public> := enum<open>:
     Eat
 ```
 
-- `@available {MinUploadedAtFNVersion := 3800}` (usable in projects uploaded with v38.00 or later)
+## Values
+| Value | Meaning |
+| --- | --- |
+| `Happy` | Happy |
+| `Dance` | Dance |
+| `Emote` | Emote |
+| `Angry` | Angry |
+| `Worried` | Worried |
+| `Attack` | Attack |
+| `HitReact` | React to being hit |
+| `Sleeping` | Sleep |
+| `Eat` | Eat |
+
+## Related
+- [sidekick_component](../sidekick_component/README.md)

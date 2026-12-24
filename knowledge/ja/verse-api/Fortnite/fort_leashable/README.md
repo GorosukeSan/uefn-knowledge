@@ -1,7 +1,39 @@
 # fort_leashable
 
-> 要約: リーシュ（引き綱）できるオブジェクト用のインターフェース。
+> 要約: ガードのNPCを、決めた場所や人の近くから離れないようにする型です。非推奨なので、新しく書くときは`guard_actions_component`の`Tether`を使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
+
+## 置き換え方
+| 今までの書き方 | これからの書き方 |
+| --- | --- |
+| `SetLeashPosition(位置, 内側, 外側)` | `Tether(位置, 半径)` |
+| `SetLeashAgent(人, 内側, 外側)` | `Tether(entity, 半径)` |
+| `ClearLeash()` | `Untether()` |
+
+次の例は、[guard_actions_component](../guard_actions_component/README.md)で、出てきた場所から10m以内にとどめます。
+
+（型チェック済み・v44.10）
+```verse
+using { /Fortnite.com/AI }
+using { /Verse.org/SceneGraph }
+using { /Verse.org/Simulation }
+
+stay_near_behavior := class(npc_behavior):
+    # 離れてよい距離（cm）
+    @editable
+    Radius:float = 1000.0
+
+    OnBegin<override>()<suspends>:void =
+        if (Npc := GetAgent[], Actions := Npc.GetComponent[guard_actions_component]):
+            Actions.Tether(Npc.GetGlobalTransform().Translation, Radius)
+            Actions.RoamAround()
+```
+
+このクラスは、NPCのキャラクター定義に指定します。`guard_actions_component`はガード種のNPC専用で、Custom種では何も起きません。
+
+## 動きと注意点
+- 半径は2つともcmで、0〜20000です。外側は内側以上にします。
+- `Character.GetFortLeashable[]`は失敗することがあります。デフォルトの設定のAIスポナーから出したNPCでは取れませんでした（v44.00）。
 
 ## 宣言
 ```verse
@@ -24,14 +56,12 @@ fort_leashable<public> := interface<epic_internal>:
     ClearLeash<public>():void
 ```
 
-- `@deprecated {Message := "Use `guard_actions_component` instead."}`: 非推奨
-
 ## 関数
-| 関数 | digest の説明 |
+| 関数 | 説明 |
 | --- | --- |
-| [SetLeashPosition](SetLeashPosition.md) | リーシュの中心を任意の位置に設定する。`InnerRadius` は 0.0〜20000.0（cm）、`OuterRadius` は 0.0〜20000.0（cm）で `InnerRadius` 以上。 |
-| [SetLeashAgent](SetLeashAgent.md) | `Agent` をリーシュの新しい中心にする。`InnerRadius` は 0.0〜20000.0（cm）、`OuterRadius` は 0.0〜20000.0（cm）で `InnerRadius` 以上。 |
-| [ClearLeash](ClearLeash.md) | 現在のリーシュ（係留）を解除する。 |
+| `SetLeashPosition` | 位置を中心につなぐ |
+| `SetLeashAgent` | 人を中心につなぐ |
+| `ClearLeash` | つなぐのをやめる |
 
-## 注意点
-- 非推奨: `guard_actions_component` を使う。
+## 関連
+- [guard_actions_component](../guard_actions_component/README.md)
