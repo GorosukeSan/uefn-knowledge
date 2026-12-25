@@ -36,13 +36,13 @@
 
 ### 4. The editor's non-Lumen view cannot be used to judge brightness
 - Inside a fixed-exposure post process volume, the editor's GI Medium blows out regardless of sky and sun values, while a live session with the same values is dark (v43.00).
-- `SceneCaptureToolset.Capture` has post-process exposure different from the screen and cannot be used for measuring. Tune brightness by "change values, Push, and look in a live session". While a person cannot check, do not rely only on values an AI can measure (pixel values); the person's judgment is final ([PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)).
+- `SceneCaptureToolset.Capture` has post-process exposure different from the screen and cannot be used for measuring. Tune brightness by "change values, Push, and look in a live session". While a person cannot check, do not rely only on values an AI can measure (pixel values); the person's judgment is final ([Post process and screen effects](PostProcessAndScreenEffects.md)).
 - With fixed-exposure post processing, the extra brightness given to non-Lumen lights directly becomes blown-out highlights.
 
 ### 5. Lights, sky, exposure and fog are one per map and shared by everyone. Restore them after changing in a sequence
 - The sun, sky light, sky sphere (display, multiplier) and exponential fog density, when changed in a sequence, also affect people who are not watching. If there is no key restoring the original at the end of a section, or the next section lacks the same key, the screens of people who are not watching also go dark or white.
 - Check: list whether show sequences **write map-wide lights, fog or sky**. Confine local ones to a scoped post process volume or a `LocalFogVolume` (it does not affect things outside the box). Attach the density key to `LocalFogVolumeComponent`; a key attached to the actor itself has no effect.
-- For how to restore at the end, see [SequencerSessionBehavior](SequencerSessionBehavior.md).
+- For how to restore at the end, see [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md).
 
 ## Anti-patterns
 - Deciding brightness only from the editor's non-Lumen view or from pixel values.
@@ -51,7 +51,7 @@
 - Assuming that a material's per-quality switch can separate Low / Medium (it has no effect in the editor).
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)

@@ -1,7 +1,7 @@
 # Fortnite (`/Fortnite.com`) API index
 
 > Summary: Verse types and functions specific to Fortnite: characters, devices, items, UI and more, listed by module under `/Fortnite.com`.
-> Applies to: UEFN v44.10 | Module:
+> Applies to: UEFN v44.10
 
 ## `/Fortnite.com/Input`
 

@@ -98,5 +98,5 @@ wide_shake_device<public> := class(creative_device):
 キャラクターの位置に小さい半径で出しても、固定カメラや遠景カメラを使っている人は、カメラが半径の外にあるので揺れません。
 
 ## 関連
-- [CameraDevices](CameraDevices.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
+- [カメラデバイスでの演出](CameraDevices.md)
+- [Cinematic Sequenceデバイス](CinematicSequenceDevice.md)

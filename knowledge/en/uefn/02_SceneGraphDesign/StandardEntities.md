@@ -146,12 +146,12 @@ The NPC templates are `@experimental`, so an island that uses them cannot be pub
 Damage, FireRate and similar values of the weapon templates are readable as Verse `var`s.
 
 ## Anti-patterns
-- Looking for players under the simulation entity taken from a device. Components and child entities do not attach to a player entity either (tags do); see [PlayerEntity](PlayerEntity.md).
+- Looking for players under the simulation entity taken from a device. Components and child entities do not attach to a player entity either (tags do); see [Attaching things to a player](PlayerEntity.md).
 - Moving an NPC immediately after adding it. Its body is ready a little later.
 
 ## Related
-- [PlayerEntity](PlayerEntity.md)
-- [CallOrder](CallOrder.md)
-- [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [Attaching things to a player](PlayerEntity.md)
+- [The order in which component and inventory callbacks run](CallOrder.md)
+- [NPC spawners and controlling NPCs](../04_Gameplay_Platform/NpcSpawnerDevices.md)
 - [guard_template](../../verse-api/Fortnite/README.md)
 - [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

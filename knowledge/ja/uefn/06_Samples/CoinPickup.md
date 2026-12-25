@@ -152,11 +152,11 @@ Entity.RemoveFromParent()
 ```
 
 ### 枚数をほかの仕掛けから読みたい
-同じ親の下のcomponentから`Bank.GetCoins(Agent)`を呼びます。支払いに使う場合は、足りるか調べて減らす処理を銀行役に足します（[ItemShop](ItemShop.md)の`TrySpend`と同じ形です）。
+同じ親の下のcomponentから`Bank.GetCoins(Agent)`を呼びます。支払いに使う場合は、足りるか調べて減らす処理を銀行役に足します（[コインを払ってアイテムを買う](ItemShop.md)の`TrySpend`と同じ形です）。
 
 ## 気をつけること
-- 標準のcubeを範囲に使うと、入った人が押し出されます。すり抜けて取れるコインにするなら、重なりのメッシュを使いましょう（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
-- 枚数は保存していません。セッションをまたいで残したい場合は[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)を見てください。
+- 標準のcubeを範囲に使うと、入った人が押し出されます。すり抜けて取れるコインにするなら、重なりのメッシュを使いましょう（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
+- 枚数は保存していません。セッションをまたいで残したい場合は[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)を見てください。
 
 ## 関連
 - [範囲検知の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)

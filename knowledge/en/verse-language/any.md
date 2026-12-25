@@ -44,4 +44,4 @@ any_demo_device := class(creative_device):
 - Using `any` as a map key.
 
 ## Related
-[comparable](comparable.md) / [void](void.md) / [where](where.md) / [subtype](subtype.md) / [EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)
+[comparable](comparable.md) / [void](void.md) / [where](where.md) / [subtype](subtype.md) / [Pitfalls in comparison, numbers and strings](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

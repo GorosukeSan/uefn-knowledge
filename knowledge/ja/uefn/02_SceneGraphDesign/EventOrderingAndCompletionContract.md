@@ -124,6 +124,6 @@ Verse全体が止まる原因は、次の形を探せば機械的に確かめら
 - 待つ側に、発火しない終わり方を残す。
 
 ## 関連
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [非同期処理の防御パターン](ConcurrencyGuards.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)

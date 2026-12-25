@@ -33,7 +33,7 @@ The name of the error does not prove that the start point is the problem. In tha
 
 A path describes the moment it was found. It does not change when a wall appears later, so check `IsStale[]` and search again.
 
-It is marked `@experimental`, so it cannot be used in a published island. [NavigationFindPath](../../../uefn/02_SceneGraphDesign/NavigationFindPath.md) shows how to move along a path.
+It is marked `@experimental`, so it cannot be used in a published island. [Scene Graph Navigation pathfinding](../../../uefn/02_SceneGraphDesign/NavigationFindPath.md) shows how to move along a path.
 
 ## Declaration
 ```verse

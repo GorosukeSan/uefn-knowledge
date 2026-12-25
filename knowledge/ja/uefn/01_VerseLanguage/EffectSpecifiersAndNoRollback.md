@@ -8,7 +8,7 @@
 ## どんなときに出るのか
 エフェクトは、関数を呼んだ側にも伝わっていきます。中でno_rollbackの処理を1つでも呼んでいる関数は、その関数自体もno_rollbackになります。
 
-3512が出やすいのは、こんな場面です。デバイスや管理クラスの`Activate`や`ChangeClass`のような状態を書き換える関数を、ifの条件で呼んだときです。引数付きの`<localizes>`メッセージ関数を、`<transacts>`や`<decides>`の関数の中、`option{}`の中で呼んだときも出ます（→ [LocalizedMessages](LocalizedMessages.md)）。
+3512が出やすいのは、こんな場面です。デバイスや管理クラスの`Activate`や`ChangeClass`のような状態を書き換える関数を、ifの条件で呼んだときです。引数付きの`<localizes>`メッセージ関数を、`<transacts>`や`<decides>`の関数の中、`option{}`の中で呼んだときも出ます（→ [`<localizes>`メッセージの作り方と制約](LocalizedMessages.md)）。
 
 通貨を消費するようなno_rollbackのAPIを、`<transacts>`のイベントハンドラから呼んだ場合もそうです。例えば`interactable_component.OnStarted`は、v43のdigestでは`OnStarted(Agent:agent)<transacts><decides>:void`なので、本体がそのまま失敗コンテキストになります。`<suspends>`の関数をifの条件で呼んでも出ます。
 
@@ -116,7 +116,7 @@ mapper_demo<public> := class:
 
 `<converges>`はネイティブ関数、抽象メソッド、型シグネチャ専用です。自作の関数の実装には付けられないので、digestに出てくる`<converges>`は真似しないようにしましょう。
 
-deferの中では、suspendsや失敗する式、`return`が使えません（→ [DeferCleanup](DeferCleanup.md)）。公開した関数のエフェクトを後から変えるときの規則は、[PublishCompatibilityRules](PublishCompatibilityRules.md)を見てください。
+deferの中では、suspendsや失敗する式、`return`が使えません（→ [deferによる後片付けの一元化](DeferCleanup.md)）。公開した関数のエフェクトを後から変えるときの規則は、[公開後の互換性の規則](PublishCompatibilityRules.md)を見てください。
 
 ### 6. 指定子のない関数はno_rollback
 指定子を付けていない自作関数をifの条件から呼ぶと、3512「no_rollbackの効果を持つ関数を呼んでいる」になります。同じ場所でも、`<transacts>`を付けた関数や`<decides><transacts>`の関数なら通ります。つまり、指定子なしはno_rollbackです。

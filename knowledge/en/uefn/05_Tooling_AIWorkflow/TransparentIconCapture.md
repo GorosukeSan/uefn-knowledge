@@ -39,7 +39,7 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
 |---|---|---|---|
 | Game view | Scene capture (off-screen capture) | What players see | Editor-only displays (such as a spawner's humanoid hologram) are not captured |
 | Editor view | Viewport capture (`CaptureEditorViewport`) | Editor-only displays are captured too | FOV fixed at 90 degrees. Resolution is capped at the viewport's vertical pixel count (for example 912px). To capture larger, enlarge the viewport |
-- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UefnPythonBasics](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (2 on v43.00). This makes the 4 images match in brightness. In the code below, replace `read_cvar` and `write_cvar` with your own functions that read and write a console variable.
+- For viewport capture, stop auto exposure only while capturing: in in-editor Python (MCP `execute_python`, [UEFN Python basics and constraints](UefnPythonBasics.md)) set the console variable `r.EyeAdaptationQuality` to 0, and after capturing, restore the original value you read beforehand (2 on v43.00). This makes the 4 images match in brightness. In the code below, replace `read_cvar` and `write_cvar` with your own functions that read and write a console variable.
 
 ```python
 # `read_cvar` / `write_cvar` are your own functions that read and write a console variable
@@ -64,5 +64,5 @@ finally:
 - Capturing with a camera at the raw bounds and exporting with the subject still small.
 
 ## Related
-- [VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md) (6: how scene capture behaves)
-- [UefnPythonBasics](UefnPythonBasics.md) (in-editor Python from MCP)
+- [Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md) (6: how scene capture behaves)
+- [UEFN Python basics and constraints](UefnPythonBasics.md) (in-editor Python from MCP)

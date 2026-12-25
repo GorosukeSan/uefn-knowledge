@@ -69,15 +69,15 @@ progress_manager<public> := class:
 - `set A[I] = V` fails when out of range, so it needs a failure context (`if (set A[I] = V) {}`). Append with `set A += array{V}`.
 - Methods that can fail (called with `[]`): `Find`, `RemoveFirstElement`, `Remove`, `ReplaceFirstElement`, `ReplaceElement`, `Insert`, `Slice`. Methods that cannot fail: `RemoveAllElements`, `ReplaceAllElements`, `ReplaceAll`, `Concatenate`. All return a new array and leave the original unchanged.
 - `Slice[Start, End)` excludes End. It fails on negative values, out-of-range values, or Start > End; Start = End gives an empty array.
-- `Last[]` (fails if empty) and `Last[OffsetFromLast]` (fails if `Length <= OffsetFromLast` or negative), which take from the end, were added in v43.00 (they did not exist up to v42). `[1,2,3].Last[]` = 3, `Last[1]` = 2, and an empty array and `Last[3]` fail (for name-collision cautions see [NameResolutionAndModules](NameResolutionAndModules.md)). `Insert[]` and `Concatenate(Arrays:[][]t)` (a module function) are also in the v43 digest.
-- For sorting, use the standard `SortBy(Array, Less)` (stable sort, `/UnrealEngine.com/Temporary`). `Less` is `<computes><decides>` and succeeds "if Left should come first". Shuffling is `Shuffle(Input)<transacts>`. To pick just one random element from an array, use `A[GetRandomInt(0, A.Length - 1)]` rather than `Shuffle(A)[0]` (which reorders everything and builds a new array each time). Removing one key from a map with `ConcatenateMaps` inside a loop is O(n²) (for a single removal, rebuild once with the for form in [FailableIdioms](FailableIdioms.md), section 4).
+- `Last[]` (fails if empty) and `Last[OffsetFromLast]` (fails if `Length <= OffsetFromLast` or negative), which take from the end, were added in v43.00 (they did not exist up to v42). `[1,2,3].Last[]` = 3, `Last[1]` = 2, and an empty array and `Last[3]` fail (for name-collision cautions see [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)). `Insert[]` and `Concatenate(Arrays:[][]t)` (a module function) are also in the v43 digest.
+- For sorting, use the standard `SortBy(Array, Less)` (stable sort, `/UnrealEngine.com/Temporary`). `Less` is `<computes><decides>` and succeeds "if Left should come first". Shuffling is `Shuffle(Input)<transacts>`. To pick just one random element from an array, use `A[GetRandomInt(0, A.Length - 1)]` rather than `Shuffle(A)[0]` (which reorders everything and builds a new array each time). Removing one key from a map with `ConcatenateMaps` inside a loop is O(n²) (for a single removal, rebuild once with the for form in [Small idioms for failable expressions](FailableIdioms.md), section 4).
 - An empty `array{}` / `map{}` takes its element type from the type annotation, so without an annotation the type cannot be determined.
 - A `generator(...)` (returned by `FindCreativeObjectsWithTag` and others) has neither `Length` nor indexing (3506). To count, count inside a for, or turn it into an array first with `for (X : G) do X`. You also cannot pass an array as a `generator`.
 - A module-level constant cannot be `array{ some_struct{...} }` (3512). Build the struct array inside a function and return it. Call that function outside for clauses and failure contexts, and use the result after receiving it into a local.
 
 ### 5. Maps
 - `set M[K] = V` adds the key if absent and updates in place, keeping position, if present. `set M[K] += V` fails if the key is absent. Merely reading does not add a key. A nested `set M[A][B] = 1` fails as a whole if an intermediate key is missing.
-- There is no API to remove a single key, even in the v44.10 digest. Build a new map with `for (K -> V : M, K <> Target)` (→ [FailableIdioms](FailableIdioms.md), section 4).
+- There is no API to remove a single key, even in the v44.10 digest. Build a new map with `for (K -> V : M, K <> Target)` (→ [Small idioms for failable expressions](FailableIdioms.md), section 4).
 - Iteration is in insertion order. Maps with the same keys and values but a different order are not equal under `=`. In `ConcatenateMaps(A, B)`, B's values win.
 - Types usable as keys: comparable types. Plain classes / interfaces are not allowed (with `<unique>` they work by identity). Arrays and maps cannot be keys (string is the exception). Structs (all fields valid key types), tuples, enums and options are allowed.
 - Maps are covariant, so a `[dog]int` can be treated as an `[animal]int`, but you cannot `set` with a supertype key. If you hold players as `agent`, you cannot write into a `[player]` map. Cast first, then write.
@@ -117,7 +117,7 @@ queue_board<public> := class:
 
 ### 6. weak_map
 - `Length`, iteration with `for` and `ConcatenateMaps` are all compile errors. Only single-key lookup and update. Keep data you need to loop over for everyone in a separate array or map.
-- For module-scope `var weak_map` see [WeakMapScopes](WeakMapScopes.md) and [PersistableTypeRules](PersistableTypeRules.md).
+- For module-scope `var weak_map` see [Choosing a weak_map key](WeakMapScopes.md) and [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md).
 
 ### 7. option and tuple
 - `option{F[]}` turns a failure into an empty option (`false`), and `X?` turns an option into an expression that can fail.
@@ -134,7 +134,7 @@ queue_board<public> := class:
 - Doing `set` on a `[player]` map with an `agent`-typed value as the key.
 
 ## Related
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [FailableIdioms](FailableIdioms.md)
-- [WeakMapScopes](WeakMapScopes.md)
-- [PersistableTypeRules](PersistableTypeRules.md)
+- [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)
+- [Small idioms for failable expressions](FailableIdioms.md)
+- [Choosing a weak_map key](WeakMapScopes.md)
+- [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)

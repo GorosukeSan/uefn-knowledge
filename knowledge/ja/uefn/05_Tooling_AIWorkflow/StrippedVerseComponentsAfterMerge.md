@@ -10,14 +10,14 @@
 
 やっかいなのは、エディタが古い版をメモリに持ったまま動き続けることです。エディタのセッションでは正常に動くのに、アップロードはディスクの版（アップロード用の一時フォルダ）を使うので、プライベートバージョンだけ動きません。「手元では動くのに公開版だけ動かない」ときは、原因の候補に入れてみてください。
 
-Verseクラスを読めない状態でentityを保存すると、componentが外れます。コンパイル失敗の直後や、Verseを含むリビジョンをUEFNを開いたまま取得した直後などです（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の1・6）。
+Verseクラスを読めない状態でentityを保存すると、componentが外れます。コンパイル失敗の直後や、Verseを含むリビジョンをUEFNを開いたまま取得した直後などです（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)の1・6）。
 
 Verseの検証警告ダイアログで「続行」したあと、警告に出ていたentityが自動バックアップで保存されて、componentが消えることもあります。
 
 ## 見つけ方と戻し方
 
 ### 1. 検出: バイト数と`VerseCode-`の数を、リビジョンごとに比べる
-各リビジョンの`.uasset`を取り出して（[RevisionControlLoreNotes](RevisionControlLoreNotes.md)の14）、次の3つを比べます。
+各リビジョンの`.uasset`を取り出して（[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)の14）、次の3つを比べます。
 
 - バイト数
 - 文字列`VerseCode-`の出現数
@@ -52,5 +52,5 @@ Verseの修正中にコンパイルエラーが出ている間は、保存しな
 - 同期の直後、ビルド前にレベルを保存する。
 
 ## 関連
-- [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)（ビルド失敗中の保存でcomponentが外れる件。正本です）
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md)（旧版の取り出し14・同期の競合16）
+- [Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)（ビルド失敗中の保存でcomponentが外れる件。正本です）
+- [リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)（旧版の取り出し14・同期の競合16）

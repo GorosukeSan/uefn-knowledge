@@ -70,7 +70,7 @@ zoneに入った回数を数えるコードです。0から1になったとき�
 
 ID componentが、直近の親entityのID componentを`.`でつないで、`Group.Item`のようなIDを作ります。間にID componentの無いentityを挟むと、前置きが消えてしまいます。
 
-配置を複製した場合は、必ずIDを変えてください。参照する側は、entity参照で持ちます（[EditableDesign](EditableDesign.md)）。
+配置を複製した場合は、必ずIDを変えてください。参照する側は、entity参照で持ちます（[@editableの設計](EditableDesign.md)）。
 
 ### 5. 変化は差分で報告する
 
@@ -78,11 +78,11 @@ ID componentが、直近の親entityのID componentを`.`でつないで、`Grou
 
 ### 6. 配信はscene_eventと公開eventの二経路
 
-タグ付きのentityをキャッシュして送るscene_eventは、実行時に生成したentityには届きません。そのため、公開の`event(tuple(player, []string))`も一緒に用意します（[SceneEventRouting](SceneEventRouting.md)）。
+タグ付きのentityをキャッシュして送るscene_eventは、実行時に生成したentityには届きません。そのため、公開の`event(tuple(player, []string))`も一緒に用意します（[scene_eventのルーティング](SceneEventRouting.md)）。
 
 ### 7. 別解: enumの状態 ＋ 変更イベント
 
-プレイヤーごとのコントローラーに、`player_state`のenumと`StateChangedEvent`を持たせる方法もあります。同時に複数の状態は持てませんが、シンプルです（[PerPlayerEntityPattern](PerPlayerEntityPattern.md)）。
+プレイヤーごとのコントローラーに、`player_state`のenumと`StateChangedEvent`を持たせる方法もあります。同時に複数の状態は持てませんが、シンプルです（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)）。
 
 ### 8. agentに付けたtagはリスポーンで消えない
 
@@ -130,6 +130,6 @@ shop_state_component := class<final_super>(component):
 Volumeごとに状態IDを直接付け外ししたり、複数の活動で同じ汎用IDを共有したりすると、制限が意図せず外れます。退出やリスポーンの経路で、状態IDを外し忘れるのも避けましょう。
 
 ## 関連
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
-- [SceneEventRouting](SceneEventRouting.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
+- [scene_eventのルーティング](SceneEventRouting.md)
+- [範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)

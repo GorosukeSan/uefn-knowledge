@@ -5,11 +5,11 @@
 
 MCPで値を流し込む前提のVerse componentやデバイスは、`@editable`の型を「MCPで書ける形」に寄せておくのがオススメです。どうしても書けない型を使う場合は、エディタ作業として残す手順を最初から用意しておきます。
 
-このページの`SetComponentProperty`はv43.xの手順です。v44.00の一覧には無く、componentを`ObjectToolset`の`instance`に渡して書きます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+このページの`SetComponentProperty`はv43.xの手順です。v44.00の一覧には無く、componentを`ObjectToolset`の`instance`に渡して書きます（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
 ## 書きにくい型
 
-v43.00で書けない、または書き方に注意が要る`@editable`は次の通りです。型ごとの一覧は[McpEditableTypeMatrix](McpEditableTypeMatrix.md)にまとめています。
+v43.00で書けない、または書き方に注意が要る`@editable`は次の通りです。型ごとの一覧は[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)にまとめています。
 
 - 配列: アセットの配列（`[]material` / `[]texture`）、デバイスの配列（`[]audio_player_device`）、Verseクラスインスタンスの配列（`[]some_verse_class`）は1要素も入りません。entityの配列（`[]entity`）は書けます。
 - 抽象型のデバイス参照（`?creative_device_base`）: 「holds no instance」となって書けません。`?audio_player_device`のような具体型なら、optionでも書けます。
@@ -65,7 +65,7 @@ my_component<public> := class<final_super>(component):
 | IDの列挙 | 文字列（`id_component.ID`など） |
 | 順番のあるリスト | 子entity＋component（1要素 = 1 entity、`Order`フィールド） |
 | 色・数値のリスト | 1値ずつの`@editable`を並べる |
-| 数値設定一式 | double / bool / intに寄せる、またはJSON文字列の`@editable`（[CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)） |
+| 数値設定一式 | double / bool / intに寄せる、またはJSON文字列の`@editable`（[スプレッドシート（CSV）→ JSON → レベル反映パイプライン](CsvToLevelDataPipeline.md)） |
 
 ### 4. コードデフォルト値 ＋ @editableのマージ（エディタ優先）
 
@@ -115,6 +115,6 @@ Verseクラスの配列を持つ設定の塊を別の場所にもう1つ作り�
 `SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスは黙って無視されます。また、コードのデフォルト値だけにして、エディタで差し替える口を消さないようにしましょう。
 
 ## 関連
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)
-- [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)
+- [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)
+- [スプレッドシート（CSV）→ JSON → レベル反映パイプライン](CsvToLevelDataPipeline.md)
+- [レベルに置いた`@editable`の実値を棚卸しして、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)

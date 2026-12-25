@@ -48,7 +48,7 @@ elimination_score_device := class(creative_device):
 ## Subscribe once per person
 The `fort_character` and its subscriptions survive a respawn. If you add a subscription on every spawn, one elimination calls your function several times. If your design subscribes on spawn, `Cancel` the previous `cancelable` first.
 
-The example watches only those present at the start. Add later arrivals through `PlayerAddedEvent` on [fort_playspace](../fort_playspace/README.md). [EliminationStreak](../../../uefn/06_Samples/EliminationStreak.md) is a complete version with joining and leaving.
+The example watches only those present at the start. Add later arrivals through `PlayerAddedEvent` on [fort_playspace](../fort_playspace/README.md). [Bonus points for an elimination streak](../../../uefn/06_Samples/EliminationStreak.md) is a complete version with joining and leaving.
 
 ## Leave the eliminated body alone
 After the event `IsActive[]` fails, and most operations on the body silently have no effect. Heal or move the player after the respawn ([how to wait](IsActive.md)). In a v44.00 test the player was back within 6 seconds.

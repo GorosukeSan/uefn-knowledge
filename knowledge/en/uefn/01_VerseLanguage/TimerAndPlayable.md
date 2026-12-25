@@ -37,7 +37,7 @@ countdown_runner<public> := class:
             _ => {}   # enum<open>, so _ is needed for values added later
 ```
 (type-checked, v44.00)
-- `SecondsSinceEpochClock.GetSeconds()` returns the same value as `GetSecondsSinceEpoch()` (-> [FrameTimingAndSleep](FrameTimingAndSleep.md)).
+- `SecondsSinceEpochClock.GetSeconds()` returns the same value as `GetSecondsSinceEpoch()` (-> [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)).
 
 ### 2. Behavior
 | Operation | Result |
@@ -87,7 +87,7 @@ pausable_countdown_component<public> := class<final_super>(component):
 
 ### 3. Handling `@experimental`
 - In v43.00, BuildAll with timer code produces no warning 2304, and it runs in an editing session.
-- However, the digest still marks it `@experimental`. The v44.00 release notes say `timer` / `playable` remain experimental and cannot be published. For an island you will publish, prepare non-experimental alternatives (differences of `GetSimulationElapsedTime()`, `timer_device`) (-> [ApiBehaviorGotchas](ApiBehaviorGotchas.md)).
+- However, the digest still marks it `@experimental`. The v44.00 release notes say `timer` / `playable` remain experimental and cannot be published. For an island you will publish, prepare non-experimental alternatives (differences of `GetSimulationElapsedTime()`, `timer_device`) (-> [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md)).
 - Do not use it for real-time scheduling. Compute real time from `GetSecondsSinceEpoch()` each time (-> [02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)). A timer suits "time inside a round that you pause or speed up".
 
 ### 4. Implement `playable` in your own class
@@ -116,8 +116,8 @@ my_playable<public> := class(playable):
 ```
 (type-checked, v44.00)
 - When it ends naturally, `SignalableStopEvent.Signal(playable_stop_reason.Finished)`.
-- The "protected event + public listenable" shape is a model for your own public events (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
-- The four methods have no specifiers (`:void`). They cannot be called from a `<transacts>` function or a failure context (-> [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- The "protected event + public listenable" shape is a model for your own public events (-> [Waiting on your own events](CustomEventsAndAwaitLoops.md)).
+- The four methods have no specifiers (`:void`). They cannot be called from a `<transacts>` function or a failure context (-> [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 
 ### 5. `timeline_element.Order` (added in v43)
 `timeline_element` in `/Verse.org/Timeline` gained `@editable Order:rational`. For elements on the same timeline, Begin / Update are called in ascending Order and End in descending order, so elements that start later end earlier, in nested order (the order of adding does not matter). You can write an `int` for `Order` directly (`Order := 2`). `2/1` is a failable division and gives 3512.
@@ -182,7 +182,7 @@ How it behaves with a 0 → 6 timer and a 5 → 0 countdown:
 - Delivery is on the frame after the time passes (about 0.03 seconds late). The value is the event's own time, so use the value passed in for display and checks.
 
 ### 7. The `timeline` class (`/Verse.org/Timeline`; `@experimental`)
-A `timeline` class for handling time-ordered elements. Assume it cannot be used on an island you publish (→ [PublishCompatibilityRules](PublishCompatibilityRules.md)).
+A `timeline` class for handling time-ordered elements. Assume it cannot be used on an island you publish (→ [Compatibility rules after publishing](PublishCompatibilityRules.md)).
 - `AddElement` (`<decides>`; call it as `AddElement[...]`), `GetElements`, `Update(Range)` (returns `result(void, ?timeline_update_interrupt)`), `End(Reason)`.
 - It does not advance on its own. Call `Update` from your own loop or tick, passing `timeline_update_range{PreviousTime, CurrentTime}`.
 - A point is a `timeline_element_point` (`Time` is required, 3600 if not initialized; override `Update()`), a span is a `timeline_element_span` (override `Begin` / `Update(Range)` / `End(Reason)`).
@@ -222,8 +222,8 @@ Run():void =
 - Depending on timer with no alternative on an island you plan to publish.
 
 ## Related
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
-- [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
+- [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)
+- [Waiting on your own events](CustomEventsAndAwaitLoops.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md)
 - [02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)

@@ -1,6 +1,6 @@
 # Retaining, holding and drop control for custom items
 
-> Summary: Causes and fixes for custom items made in Verse that "multiply", "disappear", "get their remaining amount reset" or "get dropped" across Push Changes, team changes, entering and leaving a zone, and drops. The runtime error `Accessed None trying to read Class` is covered here too. Use it when designing how items are handed out, held, or made undroppable. For the basics of granting and removing see [ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md).
+> Summary: Causes and fixes for custom items made in Verse that "multiply", "disappear", "get their remaining amount reset" or "get dropped" across Push Changes, team changes, entering and leaving a zone, and drops. The runtime error `Accessed None trying to read Class` is covered here too. Use it when designing how items are handed out, held, or made undroppable. For the basics of granting and removing see [Granting items, inventory, class setup and equipment VFX](ItemsInventoryAndClassSetup.md).
 > Applies to: UEFN v43.12
 
 ## Problem / Background
@@ -22,7 +22,7 @@
 - Avoid building it by adding an error to `remove_item_query_event` to refuse removal. After Push, an item left running old logic refused removal and the new side could not remove it. Because the notification does not include the reason for removal, it even refuses the code's own `RemoveItem` (swapping or collecting).
 - The removal procedure on the distributor side: call the removal permission first, then `RemoveItem` → if it fails `Unequip` → if that also fails `RemoveFromParent`. Calling `RemoveItem` / `Unequip` inside an if or not condition rolls the removal back on failure, so receive the result in a variable and then inspect it ([01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)).
 - **Undroppable items**: a drop by player action does not go through an override of Verse's `Drop`. Choose one of these:
-  1. Use the class designer's "Allow Item Drop (`bAllowItemDrop`)" (before the change it is "do not override"; for reading it back see section 2 of [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)). Verse has no API that decides "can it be dropped" as of v43.12.
+  1. Use the class designer's "Allow Item Drop (`bAllowItemDrop`)" (before the change it is "do not override"; for reading it back see section 2 of [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)). Verse has no API that decides "can it be dropped" as of v43.12.
   2. Watch the inventory movement notification (`ChangeInventoryEvent`), and when an undroppable item appears in the world, pick it back up to the original owner on the next frame (remember the owner as the first person to hold it, and return it if it goes to someone else). If it cannot be picked up, write `RemoveFromParent` and then `AddItemDistribute`. Things removed with `RemoveItem` during cleanup do not remain in the world, so they are not returned.
 - For prefabs with a parent (such as a weapon template), do not replace `item_component` with another component. It leaves the shape of the template's children and causes a validation error. Add an extension component (the mark that makes it undroppable) next to the standard `item_component`.
 - "Cannot buy if you already hold the same item (except stackable)": judge same kind by type, and skip the check if the item being granted has a `stackable_component`.
@@ -76,7 +76,7 @@ Call `Remember` right after granting an item. Add your own removal permission ca
 ### 3. Deleting and recreating inventory on zone entry/exit resets partially used amounts
 - If you delete the inventory on every entry and recreate it from saved counts, the remaining amount returns to full (a half-used consumable item).
 - Hold the entities removed with `RemoveItem` (the entity is not destroyed) per person (discard those of people who left), and on exit return "only those not in any inventory" (again if removed after respawn). Add only the shortfall from the saved counts. If the remaining amount is held in the component, it comes back with the same entity.
-- When a player leaves the island and rejoins, items are recreated from the saved count, so they are full. To save the remaining amount too, the shape of the save data has to change (add only; [SaveDataOperations](SaveDataOperations.md)).
+- When a player leaves the island and rejoins, items are recreated from the saved count, so they are full. To save the remaining amount too, the shape of the save data has to change (add only; [Save data operations](SaveDataOperations.md)).
 - Runtime error patterns found with the holding approach:
   1. The shrinking logic still touches a placed object after it expired from its lifetime → check `IsInScene` after waits and every frame.
   2. A spawned task still touches the component list after the item was removed → set an end flag in `OnEndSimulation` and race the task against "wait for end".
@@ -89,7 +89,7 @@ Call `Remember` right after granting an item. Add your own removal permission ca
 - Wrap "move the item to the owner → `AddItemDistribute` → `RemoveFromParent` if it does not go in" into a single function (an entry point that grants near the owner) and route every path through it.
 
 ### 5. Inventory disappears on team change
-- Changing teams can make custom items disappear from the inventory → section 5 of [TeamsAsIsolationZones](TeamsAsIsolationZones.md).
+- Changing teams can make custom items disappear from the inventory → section 5 of [Using teams as places and isolation units](TeamsAsIsolationZones.md).
 
 ### 6. Do not give one field a different meaning
 - If you use a stack count for another meaning, such as remaining time units, the prefab default and the `Count` set on another grant path easily end up with different values.
@@ -107,7 +107,7 @@ Call `Remember` right after granting an item. Add your own removal permission ca
 - Reusing the stack count for a meaning other than quantity (such as time).
 
 ## Related
-- [ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [SaveDataOperations](SaveDataOperations.md)
+- [Granting items, inventory, class setup and equipment VFX](ItemsInventoryAndClassSetup.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)
+- [Using teams as places and isolation units](TeamsAsIsolationZones.md)
+- [Save data operations](SaveDataOperations.md)

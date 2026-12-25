@@ -61,7 +61,7 @@ PythonでTransformセクションの範囲を読む場合は、範囲を持た�
 
 シーケンサーを開いたままだと、値を読んでもプレビュー値になります。Sequencer経由で変更した場合は、保存の前にシーケンサーを閉じてください。画質設定もEpicに戻します（Low / Mediumでは出るものが切り替わります）。
 
-なお、Gameplay EventとCan BlendはPythonで触れません（[SequencerSessionBehavior](SequencerSessionBehavior.md)）。親が変わると、ワールド座標のキーは相対で読まれます。
+なお、Gameplay EventとCan BlendはPythonで触れません（[シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)）。親が変わると、ワールド座標のキーは相対で読まれます。
 
 ### v43.00での変更
 
@@ -72,6 +72,6 @@ MCPに、Sequencer / IKリターゲッター / Exec Pythonのツールセット�
 トランザクションなしでシーケンスをまとめて変更すると、Ctrl+Zで戻せません。シーケンサーを開いたままスクリプトを流して、プレビュー値を本当の値として書き戻すことになるので、これも避けてください。
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
+- [キャラクターのアニメ再生](CharacterAnimationPlayback.md)
+- [Cinematic Sequenceデバイス](CinematicSequenceDevice.md)

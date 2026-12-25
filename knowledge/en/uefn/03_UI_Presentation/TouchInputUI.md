@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.00
 
 ## Problem / Background
-- Fortnite's mobile controls have no permanent interact button. ActionWidget (the key icon) does not appear on touch devices ([ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)).
+- Fortnite's mobile controls have no permanent interact button. ActionWidget (the key icon) does not appear on touch devices ([Showing Key Icons with ActionWidget](ActionWidgetKeyIcons.md)).
 - The standard touch UI (the interact button) appears only "while looking at something interactable".
 
 ## Solution
@@ -107,6 +107,6 @@ touch_ui_device<public> := class(creative_device):
 - Detecting whether a PC has a keyboard with `AvailableInputDevices.Keyboard` / `Mouse` (always true on desktop; digest (v44.00)).
 
 ## Related
-- [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
+- [Showing Key Icons with ActionWidget](ActionWidgetKeyIcons.md)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)
+- [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md)

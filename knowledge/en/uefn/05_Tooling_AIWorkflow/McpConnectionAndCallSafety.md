@@ -35,10 +35,10 @@
 ### Reinterpreting plain-UE procedures
 | Plain UE | UEFN |
 |---|---|
-| C++ LiveCoding / rebuild | `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` (success = no Error in the diagnostics array. Item 0 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)) |
+| C++ LiveCoding / rebuild | `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` (success = no Error in the diagnostics array. Item 0 of [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)) |
 | PIE | `SessionToolset` (`StartSession` / `GetGameState` / `GetSessionStatus`; push changes with `PushChanges(bVerseOnly=false)`. See "Play sessions" below) |
 | AgentSkillToolset | Registered (`ListSkills` / `GetSkills` / `CreateSkill` / `UpdateSkill`). On v44.00 the descriptions of tools such as `CanvasToolset` ask you to read the procedure skill with this tool before using them |
-| PIE input | `InputToolset.ApplyInput` (v44.00. Press or hold keys and Enhanced Input actions. The description says it does not reach clients in another process, but in v44.00 it reached the client of a UEFN play session → [McpCapabilityMatrix](McpCapabilityMatrix.md)) |
+| PIE input | `InputToolset.ApplyInput` (v44.00. Press or hold keys and Enhanced Input actions. The description says it does not reach clients in another process, but in v44.00 it reached the client of a UEFN play session → [What MCP can and cannot do](McpCapabilityMatrix.md)) |
 | Open / create a project | `ValkyrieEditor.ValkyrieProjectManager` (v44.00. The description says it proceeds without showing a confirmation dialog. Do not call it in an editor a human is working in) |
 | Generating `.uproject` / ini / `.mcp.json` | Not needed |
 
@@ -53,7 +53,7 @@ You can start a play session through MCP alone and check runtime behavior with V
 | `PushChanges(bVerseOnly=false)` during a match | Failed at times with "Timed out attempting to stop game before pushing!". Midway through the failure the round restarted with the **old code** and the automatic probe ran again. The session dropped right after | If it fails, treat the output after that as coming from the old code and discard it. Restart with `StopSession` → `StartSession` (about 2 minutes). Wild animals spawned right after sometimes got no AI (Agent), so do not trust results right after a round restart |
 | `StopGame` | May show a timeout. After a second `StopGame`, the connection to the server dropped and stayed Reconnecting | If it does not recover, restart with `StopSession` → `StartSession`. A restart has also failed through a beacon connection timeout. In that case run `StartSession` again |
 | `GetVerseOutput` | Can read Verse `Print`. Passing `cursor` / `runId` reads only what is newer than last time (paging; runs up to the previous one are skipped) | Give Print a fixed prefix (for example `[R07]`) and filter with a regular expression. It can also be used to wait for launch completion (below) |
-| `SceneCaptureToolset.CaptureGameViewport` | Passing `client_id` returns the Fortnite client's screen as a PNG | Pass the client id from `SessionToolset.ListClients` (`BeaconClientsToolset.ListClients` in v43.x. [VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)) |
+| `SceneCaptureToolset.CaptureGameViewport` | Passing `client_id` returns the Fortnite client's screen as a PNG | Pass the client id from `SessionToolset.ListClients` (`BeaconClientsToolset.ListClients` in v43.x. [Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)) |
 | `FortPlayerToolset.GetLocalPlayerState` | Needs `client_id`. Without it: "No game viewport world" | Pass the client id from `SessionToolset.ListClients` as `client_id` |
 - A long operation (StartSession, PushChanges, StopGame) is not "timeout = failure". Always query the state before the next operation. Do not stack the same call without looking at the state.
 - When waiting through the editor log (`<UEFN Saved>/Logs/UnrealEditorFortnite.log`), count `Complete Activity: LoadingNewContent` before the operation, and treat an increase in the count as completion. Failures show up in lines such as `Channel State: .*<failed-word>` (the failure word depends on the editor's display language) or "could not connect to the beacon", so watch for them in the same loop and exit. Do the waiting with a background shell loop (about every 5 seconds) and do not hammer MCP.
@@ -66,7 +66,7 @@ You can start a play session through MCP alone and check runtime behavior with V
 - **Wait on a log marker**: use the first Print of the probe (for example `[P01]`) as a marker, call `GetVerseOutput` every few tens of seconds, and treat the appearance of the marker line as launch completion. You can wait with MCP alone, ignoring the StartSession timeout and without looking at the editor log. To avoid mixing with lines from a previous run, look only after the `cursor` read before launching.
 - If Reconnecting does not finish after 5 minutes, restart with `StopSession` → `StartSession`.
 - How to check runtime behavior: write a small function per item to check, and attach to one entity unrelated to any zone a component that runs them in order automatically at session start and logs the results. Read the results with `GetVerseOutput`. No human operation is needed and it can be repeated under the same conditions.
-- Move players with Verse (`TeleportTo` and so on). In v43.x, synthetic keyboard input did not reach the Fortnite client ([VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)). In v44.00, `InputToolset.ApplyInput` with client_id lets you move, jump, crouch and select the hotbar on the client of a UEFN play session ([McpCapabilityMatrix](McpCapabilityMatrix.md)). It cannot rotate the view, so set the facing with Verse `TeleportTo`. Do not send Escape (ApplyInput cannot close the menu it opens, and later input stops working).
+- Move players with Verse (`TeleportTo` and so on). In v43.x, synthetic keyboard input did not reach the Fortnite client ([Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)). In v44.00, `InputToolset.ApplyInput` with client_id lets you move, jump, crouch and select the hotbar on the client of a UEFN play session ([What MCP can and cannot do](McpCapabilityMatrix.md)). It cannot rotate the view, so set the facing with Verse `TeleportTo`. Do not send Escape (ApplyInput cannot close the menu it opens, and later input stops working).
 
 ### Extra quirks of pushing changes into a play session
 These supplement the table above. The behavior was seen in live sessions on v43.00-v43.10.
@@ -83,7 +83,7 @@ These supplement the table above. The behavior was seen in live sessions on v43.
 - MCP went down right after a validation failure and did not come back even with a client-side reconnect, but came back a little later. Do not immediately resend the work; look at the editor dialogs (call safety rule 7) and the log.
 - The session `toolset_name` is `ValkyrieFortniteToolset.SessionToolset`.
 - Measurements of session operation (v42.40, v43.00): `StartSession` does not respond until completion, so send it on another thread and follow the progress with `GetSessionStatus` / `GetGameState` and the editor log. `session=Connected` appears twice (right after the beacon connects, and when the client joins), so the marker for the client joining is `game=Running` (`StartGame` is unnecessary). `PushChanges(bVerseOnly=true)` pushes in 22-24 seconds and the simulation restarts (`OnBeginSimulation` runs again). `StopGame` often returns `not currently available`, so disconnect with `StopSession`. If no client connects for 5 minutes the server shuts down (this happens when the first download is long). `Print` in the game appears in `LogVerse` of the editor log (`GetClientLogEntries` gives `No client log was found`).
-- The inbox approach that drives in-game Verse through MCP, the matter of the live-editing route stopping, and the matter of logs from non-public builds not being visible from the editor are in [McpInboxForRunningSession](McpInboxForRunningSession.md). Quirks of MCP reads and writes (`GetProperties`, `_Override`, dead bindings) are in [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md).
+- The inbox approach that drives in-game Verse through MCP, the matter of the live-editing route stopping, and the matter of logs from non-public builds not being visible from the editor are in [Driving a running session over MCP with an inbox, and the levels of verification](McpInboxForRunningSession.md). Quirks of MCP reads and writes (`GetProperties`, `_Override`, dead bindings) are in [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md).
 
 ### Judging runtime checks automatically
 This method was used in live sessions on v43.00.
@@ -124,7 +124,7 @@ This method was used in live sessions on v43.00.
   5. Look at `failed`
 
 ### Minimal client (JSON-RPC over HTTP)
-- The entry-point tools are `list_toolsets` / `describe_toolsets` (an array of names and `include_schemas`) / `describe_tools` / `call_tool`. The v43.x `describe_toolset` (singular) does not exist in v44.00 ([ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)).
+- The entry-point tools are `list_toolsets` / `describe_toolsets` (an array of names and `include_schemas`) / `describe_tools` / `call_tool`. The v43.x `describe_toolset` (singular) does not exist in v44.00 ([Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md)).
 - Attach the `Mcp-Session-Id` from the `initialize` response header to later requests. `Accept: application/json, text/event-stream`.
 - Call a toolset's tools by wrapping `{toolset_name, tool_name, arguments}` in `name:"call_tool"` of `tools/call`.
 - Pass `toolset_name` as the full registered name (v44.00 examples: `EntityEditor.SceneGraphEditorSubsystem`, `EditorToolset.ObjectToolset`, `SolarisEditor.VerseSourceEditorSubsystem`, `ValkyrieFortniteToolset.SessionToolset`). For abbreviations in the text, confirm the full name with `list_toolsets` or the schema record.
@@ -133,7 +133,7 @@ This method was used in live sessions on v43.00.
   {"toolset_name": "EditorToolset.MaterialToolset", "tool_name": "CreateMaterial",
    "arguments": {"folderPath": "/<Proj>/<folder>", "assetName": "M_Test"}}
   ```
-- The argument of the tool that takes Python (`PythonScriptingTools.execute_python`) is `{"script": {"language": "Python", "content": "…"}}`. The key `code` fails. In v44.00 the value of the last expression goes into the result, and `print` goes to the Output Log ([UefnPythonBasics](UefnPythonBasics.md)).
+- The argument of the tool that takes Python (`PythonScriptingTools.execute_python`) is `{"script": {"language": "Python", "content": "…"}}`. The key `code` fails. In v44.00 the value of the last expression goes into the result, and `print` goes to the Output Log ([UEFN Python basics and constraints](UefnPythonBasics.md)).
 - The result is JSON in `content[].text`, and inside it `{"returnValue": ...}`. The value can itself be a JSON string, so unwrap in two steps. Always look at `isError`.
 
 ```python
@@ -160,7 +160,7 @@ def call_tool(session_id, n, toolset, tool, args):
 3. **Set aside a backup before destructive operations**: `VerseSourceEditorSubsystem.WriteFile / Replace / Delete / Move`, `SceneGraphEditorSubsystem.DeleteEntity / RemoveComponent / ReplaceEntity / ApplyPrefabEdits` and `AssetToolset.Delete` have no Undo guarantee. `ValkyrieProjectManager.CloseProject` closes without saving unsaved changes (description) → commit to revision control before working, or back up the target.
 4. **A timeout is not necessarily a failure**: StartSession / PushChanges / StopGame keep processing even after returning "Request timed out". Query the state before moving on.
 5. **When it hangs**, suspect that a build, level load, session update or modal dialog is in progress. While a dialog (check-out confirmation, delete confirmation) is showing, the whole MCP does not respond. Wait, or have a human close the dialog, and then retry.
-6. **Read back after writing** ([McpWriteVerification](McpWriteVerification.md)).
+6. **Read back after writing** ([Verifying MCP writes](McpWriteVerification.md)).
 7. **How to recognize and close a stop caused by a dialog**: enumerating the visible windows of the editor process by title shows the modal dialog as a title (for example "an asset that cannot be edited") (`EnumWindows` / `GetWindowText` from PowerShell). The cause shows at the end of the editor log (`SourceControl: Error: … is checked out` and `Undo …`). With the user's permission, sending `WM_CLOSE` (`PostMessage(h, 0x0010, 0, 0)`) to that window closes it and MCP returns (treated as cancel. The cancelled changes do not come back). A desktop-automation tool may not find the editor by app name, so keep the Win32 way of closing it on hand.
    - **When MCP suddenly times out and then becomes unavailable, suspect a dialog first**. Examples: "an asset that cannot be edited" (not synced to the latest revision), a validation failure, and "Verse build errors" at startup (MCP does not connect while it is open. Ask a human to press "Rebuild and validate"). Make a table of the dialog's text and the work done so far (such as components that were removed and not yet attached), send it to a human, and resume after they close it. Editor buttons sometimes did not respond to background clicks (sending messages to the window), and real cursor operation was needed.
    - **A human closes it**: AI closes a dialog (sending `WM_CLOSE` and so on) only when the user has allowed it. If not allowed, tell a human with the dialog title and the cause at the end of the log attached, and have them close it (the same when MCP stopped on the runtime-error dialog "An unrecoverable Verse runtime error occurred!").
@@ -168,14 +168,14 @@ def call_tool(session_id, n, toolset, tool, args):
 ## Anti-patterns
 - Throwing several tools in parallel.
 - Treating a timeout of StartSession and the like as a failure and calling the same operation again and again.
-- Calling MCP's HTTP synchronously from in-UEFN Python (main thread) → deadlock ([PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)). If you call other tools from inside `execute_python`, await `call_tool` (v44.00 description. On v43.x, awaiting `toolset_registry.execute_tool` does not deadlock).
+- Calling MCP's HTTP synchronously from in-UEFN Python (main thread) → deadlock ([Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)). If you call other tools from inside `execute_python`, await `call_tool` (v44.00 description. On v43.x, awaiting `toolset_registry.execute_tool` does not deadlock).
 - Tallying logs that appeared after a PushChanges failure during a match as results of the new code.
 - Injecting instructions like "prefer the C++/UObject style" from an external plugin into a UEFN project as they are.
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
-- [McpInboxForRunningSession](McpInboxForRunningSession.md)
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)
-- [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)
-- [McpWriteVerification](McpWriteVerification.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md)
+- [Quirks of MCP entity / actor / asset operations](McpEntityAndActorQuirks.md)
+- [Driving a running session over MCP with an inbox, and the levels of verification](McpInboxForRunningSession.md)
+- [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md)
+- [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)
+- [Verifying MCP writes](McpWriteVerification.md)

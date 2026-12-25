@@ -188,13 +188,13 @@ Advance():void =
 ## 気をつけること
 `switch_sequence_component`は、スイッチの親か、それより上のentityに付けてください。`SendUp`は祖先へ届くので、並びの違う所に置くと受け取れません。
 
-扉は`Visible` / `Collidable` / `Queryable`の3つを切っています。v44.10では、`Collidable = false`だけだと人はまだ止まります（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
+扉は`Visible` / `Collidable` / `Queryable`の3つを切っています。v44.10では、`Collidable = false`だけだと人はまだ止まります（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 
 `Number`が重なったり抜けたりすると、解けなくなります。
 
 ## 関連
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)
-- [SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)
-- [SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
-- [PressurePlates](PressurePlates.md)
-- [KeyAndDoor](KeyAndDoor.md)
+- [scene_eventのルーティング](../02_SceneGraphDesign/SceneEventRouting.md)
+- [Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [全部の床に同時に乗ると開く扉](PressurePlates.md)
+- [鍵を取った人だけが開けられるドア](KeyAndDoor.md)

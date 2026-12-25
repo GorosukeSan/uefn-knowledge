@@ -113,8 +113,8 @@ sphere_census_component<public> := class<final_super>(component):
 - `Queryable = false`にすると検知も止まります。
 
 ## 関連
-- [Raycast](Raycast.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
-- [MeshPartHandle](MeshPartHandle.md)
+- [レイキャストを飛ばす](Raycast.md)
+- [範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)
+- [当たった相手が誰かをhandleから調べる](MeshPartHandle.md)
 - [mesh_component](../../verse-api/Verse/mesh_component/README.md)
 - [FindOverlapHits](../../verse-api/Verse/entity/FindOverlapHits.md)

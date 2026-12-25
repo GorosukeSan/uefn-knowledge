@@ -124,5 +124,5 @@ v44.10時点では、次のことができません。
 
 ## 関連
 - [02_SceneGraphDesign/LogicVisualSeparation](../02_SceneGraphDesign/LogicVisualSeparation.md)（ロジックと見た目を分ける一般原則）
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)（PCGの可否の早見表）、[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)（PCGの可否の早見表）、[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)
 - v44.10時点の公式ドキュメントでは、PCGにVerseのAPIはなく、エディタだけで動かします（https://dev.epicgames.com/documentation/fortnite/procedural-content-generation-overview-for-uefn）

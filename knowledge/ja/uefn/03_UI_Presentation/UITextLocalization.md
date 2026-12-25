@@ -133,7 +133,7 @@ UEは元のアセットを削除すると、`L10N/<言語>/`の同じパスに�
 
 差し替えるときは、同じアセットへの再インポート（同名の上書き）にして、後で`L10N/<言語>/`側が残っているか確認してください。削除するとウィジェットのブラシ参照もnullになってdirtyになります。リダイレクタの保存失敗にも注意してください。
 
-新しい名前で取り込むと、WBPと、entityのVerse参照（texture欄はMCPから書けません）を付け替えることになります。置き場と名前は変えず、`L10N/<言語>/...`の同じ位置に同じ名前で置きましょう。LODグループはUIにしておきます（[MobileRenderingChecklist](MobileRenderingChecklist.md)の1）。
+新しい名前で取り込むと、WBPと、entityのVerse参照（texture欄はMCPから書けません）を付け替えることになります。置き場と名前は変えず、`L10N/<言語>/...`の同じ位置に同じ名前で置きましょう。LODグループはUIにしておきます（[モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)の1）。
 
 ### 5. poに入るもの・Export Localizationの運用
 
@@ -164,10 +164,10 @@ WBPのテキストのデフォルト値は、英語にしておきます。日�
 ## やってしまいがちなこと
 
 - `if (X := option{LocalizedMsg(Arg)})`のように、optionの中で引数付きmessageは作れません
-- 空文字のmessageで表示を消すのは避けてください（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の3）
+- 空文字のmessageで表示を消すのは避けてください（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の3）
 - 英語版を作り直すために元画像を削除して改名すると、日本語版を失います
 
 ## 関連
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)
 - [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)

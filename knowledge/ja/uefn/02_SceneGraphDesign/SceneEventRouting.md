@@ -92,7 +92,7 @@ NotifySelf():void =
 | 状況 | 手段 |
 |---|---|
 | 送り手が受け手を知らない、または受け手が増える可能性がある（Volumeの入退場、結果を報酬・リザルト・分析が受ける、価格変化を価格表示が受ける） | scene_eventをSendUp / SendDownします（受け手は消費しません） |
-| 受け手が1つに決まっていて、関数を呼ぶだけ | 祖先探索やワールド探索で辿って直接呼びます（[ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)） |
+| 受け手が1つに決まっていて、関数を呼ぶだけ | 祖先探索やワールド探索で辿って直接呼びます（[Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)） |
 | 同じ親の下に同種の受け手が複数あり、特定の1つだけ動かしたい（Widgetが2つある等） | 起動時に`FindDescendantComponents`で集めて直接呼びます（SendDownだと両方開きます。2つが別々の子entityにあると、閉じる通知は先に受けた方が消費してしまいます。同じentityのcomponent同士なら、消費しても両方に届きます） |
 | 局所的な1対1（Widget → 対象機能等） | 通常の`event(tuple(player, ...))`を使います |
 | 実行時生成のentityも含めて誰でもサブスクライブしたい | 管理componentに公開`event(T)`を持たせて、scene_eventと**二本立て**にします |
@@ -109,7 +109,7 @@ player_registry_component<public> := class<final_super>(component):
 
 v43.00からは、自前の`event(t)`も`Subscribe`できます。cancelableが返り、実行時にコールバックが呼ばれて、Cancelした後は呼ばれません。v42までは3506になってできず、Awaitで受けるしかありませんでした。
 
-サブスクライブする場合は、cancelableを寿命ごとに管理してください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
+サブスクライブする場合は、cancelableを寿命ごとに管理してください（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)）。
 
 ### 6. 誤受信防止に送り元を持たせる
 
@@ -123,7 +123,7 @@ v43.00からは、自前の`event(t)`も`Subscribe`できます。cancelableが�
 
 ボリュームの出入りのような子entityの汎用イベントを、親では「エリアの出入り」のような意味のあるイベントに変えたいことがあります。この場合は、子のcomponentが`OnReceive`で受けて、**別の型にしてSendUpし直します**（消費はしません）。
 
-例として、各エリアの床entityに、共有の検知component（[VolumeZoneDesign](VolumeZoneDesign.md)の3）と、「エリア名」を持つcomponentを置きます。
+例として、各エリアの床entityに、共有の検知component（[範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)の3）と、「エリア名」を持つcomponentを置きます。
 
 ```verse
 OnReceive<override>(SceneEvent:scene_event):logic =
@@ -149,7 +149,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 武器などの所有者を、OnSimulateの冒頭で1回だけ解決するのも危険です。祖先を辿ってagentを探す自前ヘルパーなどは、インベントリに入る前だと失敗して、ずっと無効になります。イベントのたびに解決し直してください。
 
 ## 関連
-- [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)
 - [03_UI_Presentation/FortniteHUDControl](../03_UI_Presentation/FortniteHUDControl.md)

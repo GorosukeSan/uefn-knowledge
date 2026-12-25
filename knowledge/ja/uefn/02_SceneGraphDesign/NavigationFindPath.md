@@ -69,7 +69,7 @@ path_follower_component<public> := class<final_super>(component):
 
 経路を求めて、線分の終点を順番にたどっていくコードです。途中で経路が古くなったらfalseを返すので、呼び出し側のloopでもう一度求め直します。MoveToは待つだけの仮の中身なので、自分の移動処理に置き換えてください。
 
-ちなみに、`mesh_component.CanAffectNavigation`をfalseにしたメッシュは、ナビゲーションに効きません（[SceneGraphApiConstraints](SceneGraphApiConstraints.md)の11）。経路がメッシュを素通りする場合は、この値を疑ってみてください。
+ちなみに、`mesh_component.CanAffectNavigation`をfalseにしたメッシュは、ナビゲーションに効きません（[Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)の11）。経路がメッシュを素通りする場合は、この値を疑ってみてください。
 
 ## やりがちな失敗
 
@@ -78,5 +78,5 @@ path_follower_component<public> := class<final_super>(component):
 一度求めた経路を、`IsStale`を見ずに使い続けるのも避けたい所です。`StaleEvent`のAwaitを、経路を求めてしばらく後から始めるのも同じで、先に発火していると届きません。
 
 ## 関連
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)
+- [非同期処理の防御パターン](ConcurrencyGuards.md)

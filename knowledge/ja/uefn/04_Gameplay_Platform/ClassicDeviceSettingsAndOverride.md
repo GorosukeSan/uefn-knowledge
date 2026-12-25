@@ -9,7 +9,7 @@
 
 Pythonの`set_editor_property`で値だけを書くと、`_Override`が付きません。見た目は設定済みなのに効かない、という跡が残ってしまいます。
 
-MCPやPythonで設定を書く前と後や、デフォルトでオンの設定を疑うときに読んでください。なお、v44.00で`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`などに入れ替わりました（[ApiVersionMigration](ApiVersionMigration.md)）。このページの手順は、v43.xの名前で書いています。
+MCPやPythonで設定を書く前と後や、デフォルトでオンの設定を疑うときに読んでください。なお、v44.00で`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`などに入れ替わりました（[UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)）。このページの手順は、v43.xの名前で書いています。
 
 ## 読み書きの手順
 
@@ -56,7 +56,7 @@ v43.12で、ゼロ重力系のゾーンの開始時設定を書いたら、重�
 
 Third Person Controlsも、デフォルトで`AddToPlayersOnStart`がオンです。使う場面だけ付けたい場合は、オフにしてあげます。
 
-他の用途で作ったカメラデバイスを流用するときは、プレイヤーを隠すなどの設定が残っていないか洗い直しましょう（[CameraDevicesForPublishing](CameraDevicesForPublishing.md)の「共有のカメラ制御デバイス」）。
+他の用途で作ったカメラデバイスを流用するときは、プレイヤーを隠すなどの設定が残っていないか洗い直しましょう（[カメラの公開可否](CameraDevicesForPublishing.md)の「共有のカメラ制御デバイス」）。
 
 ## Verseから変えられないもの
 
@@ -66,7 +66,7 @@ Third Person Controlsも、デフォルトで`AddToPlayersOnStart`がオンで�
 
 名前の設定は、ツールチップから「名前を見られる側」のクラスで効くと読めます。最大距離は10 m刻みで選びます。隣のスタンドとの距離をMCPで読んだ位置から計算して、隣が入らない値にします。
 
-アイテムのドロップ許可（`bAllowItemDrop`）はクラスデザイナーにあります。一方、v43.12時点のVerseには「落とせるか」を決めるAPIがありません（[CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)の2）。
+アイテムのドロップ許可（`bAllowItemDrop`）はクラスデザイナーにあります。一方、v43.12時点のVerseには「落とせるか」を決めるAPIがありません（[自作アイテムの保持・預かり・ドロップ制御](CustomItemRetentionAndDrop.md)の2）。
 
 ## 個別のデバイス
 
@@ -113,7 +113,7 @@ v44.10では、`AddToSceneFromAsset`がエラーを返しても、アクター�
 置いて消すだけでも、途中で自動保存が走ることがあります。すると、消した物の外部アクターのパッケージが「削除待ち」で未保存に残ります。最後に未保存の一覧を見て、自分が置いた物だけならレベルを保存して片付けましょう。
 
 ## 関連
-- [CameraDevicesForPublishing](CameraDevicesForPublishing.md)
-- [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [カメラの公開可否](CameraDevicesForPublishing.md)
+- [自作アイテムの保持・預かり・ドロップ制御](CustomItemRetentionAndDrop.md)
+- [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)

@@ -34,14 +34,14 @@ wait_step_component<public> := class<final_super>(step_base_component):
 ```
 (type-checked, v44.00)
 - Typical holes: build a view / build a widget / return the input mode / return the footprint of a spawned object / create and place a spawned object / decide the holder / run while equipped / run a step / wait for failure / decide the target / assemble the body / move / handle a player entering.
-- `<final_super>` on the derived side may or may not be added. At runtime in v43.00, two derived components of the same base were attached to one entity regardless of it. "One derived component per entity" is not guaranteed by the type, so protect it with a comment on the base and with how the level is assembled (section 2b of [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)).
+- `<final_super>` on the derived side may or may not be added. At runtime in v43.00, two derived components of the same base were attached to one entity regardless of it. "One derived component per entity" is not guaranteed by the type, so protect it with a comment on the base and with how the level is assembled (section 2b of [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)).
 - Define a **contract** for each hole: "waiting for failure does not return until it fails", "a move does not return until it arrives", "if target selection fails, there is no target". The contract keeps the central loop simple.
 
 ### 2. Express differences by swapping components and by the shape of the entity tree, not by an enum
 - The difference between "triggered by an item" and "always active" is whether you attach the item Kit's component or the player Kit's component.
 - To change behavior by condition, place components with different settings on each node.
 - To add a mode, just add the mode's entity, node and transition; no Verse is rewritten.
-- If you build through MCP / Python, this component-swapping approach is easier to automate than an editor-only "instance of an inherited class as @editable" (section 7 of [EditableDesign](EditableDesign.md)).
+- If you build through MCP / Python, this component-swapping approach is easier to automate than an editor-only "instance of an inherited class as @editable" (section 7 of [@editable design](EditableDesign.md)).
 
 ### 3. Combine with a two-axis Kit
 The central component knows nothing about the contents and delegates to abstract components on the same entity.
@@ -53,7 +53,7 @@ The central component knows nothing about the contents and delegates to abstract
 Make cooperation between different features work just by attaching components (for example, attach a marker component to a path's body and the aiming feature follows it).
 
 ### 4. Add actions by composition with child components
-Create one "origin" for interact, purchase, schedule and similar, and have the actual work call the descendants' action base components. A new action is added just by adding a child component ([EventHubAndActionPlugins](EventHubAndActionPlugins.md)).
+Create one "origin" for interact, purchase, schedule and similar, and have the actual work call the descendants' action base components. A new action is added just by adding a child component ([Plugin-style extension with a root component plus descendant Actions / public events](EventHubAndActionPlugins.md)).
 
 ### 5. Add kinds with an interface and a factory (when not using components)
 When you want to separate kinds with runtime objects rather than components, define `Show(P)` / `AwaitFinished(P)<suspends>` and so on in an `interface`, and return the implementation from a `case` in `Create...(Type)`. State in a comment that "a new kind is added by adding a class that implements this interface".
@@ -74,7 +74,7 @@ When the same behavior (such as one player's operation) is used from two compone
 ### 8. Inheritance only one level deep. Split "what" from "when / for whom" into separate components (composition)
 The one level abstract base to concrete is used in section 1. Avoid more levels (abstract to abstract to concrete), and avoid putting the flow in the base and making derived classes fill several protected hooks; replace them with the following.
 - **Behavior component + grant component**: for abilities, the ability component's derived class holds only `RunFor(Agent:agent)<suspends>:void`. "To everyone at start", "to the item's holder" and "while a condition holds" are each decided by a grant component placed on the same entity. The behavior component does not know how it is granted. Do not split modes by inheriting an "item base" or an "input base".
-- **A per-player view is a field, not a base class**: a component that creates a view entity per player does not inherit an abstract attachment base; it holds a part that manages views as a field and creates ordinary-component views under the slot (see [PerPlayerEntityPattern](PerPlayerEntityPattern.md) approach C).
+- **A per-player view is a field, not a base class**: a component that creates a view entity per player does not inherit an abstract attachment base; it holds a part that manages views as a field and creates ordinary-component views under the slot (see [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md) approach C).
 - **Do not make receivers implement a listener interface**: pass a callback (a function value) or a `listenable` rather than having the receiver implement an interface and register. For public events use "a private `event` + a public `MakeProxyListenable`" (see section 3 of [01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)).
 - The runner in section 6 follows the same idea: move the contents out of the component and call them from a component that can be attached and detached.
 - The abstract base in section 1 is only for when you make people write exactly one piece of content. If there are two or more differences, split components per axis (the two-axis Kit of section 3).
@@ -99,10 +99,10 @@ The one level abstract base to concrete is used in section 1. Avoid more levels 
 - Writing `<private>` meaning to override, which mismatches the base's `<public>` and becomes a different method (no error, and it is never called).
 
 ## Related
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [EditableDesign](EditableDesign.md)
-- [EventHubAndActionPlugins](EventHubAndActionPlugins.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [@editable design](EditableDesign.md)
+- [Plugin-style extension with a root component plus descendant Actions / public events](EventHubAndActionPlugins.md)
+- [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)
 - [01_VerseLanguage/AccessSpecifiers](../01_VerseLanguage/AccessSpecifiers.md)
 - [01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)

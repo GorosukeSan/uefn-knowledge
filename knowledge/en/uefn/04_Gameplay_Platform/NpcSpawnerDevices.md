@@ -32,7 +32,7 @@
 - Verse has no dedicated raycast (as of v43.00). Sweep `FindSweepHits` in several directions (`FindOverlapHits` also returns the floor).
 
 ### 6. Spawn at round start with `SpawnAt` on a tag-found spawner
-- To spawn an NPC at "my own entity's position" from a Scene Graph component, do not hold the spawner as an `@editable` device reference. Instead, find spawners that carry a **Verse tag** (`class(tag){}`) with `FindCreativeObjectsWithTag(spawner_tag)` then `npc_spawner_device[Object]`, and use the nearest one within SearchRadius (there are cases where device references cannot be set from MCP or are not saved; [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)).
+- To spawn an NPC at "my own entity's position" from a Scene Graph component, do not hold the spawner as an `@editable` device reference. Instead, find spawners that carry a **Verse tag** (`class(tag){}`) with `FindCreativeObjectsWithTag(spawner_tag)` then `npc_spawner_device[Object]`, and use the nearest one within SearchRadius (there are cases where device references cannot be set from MCP or are not saved; [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)).
 - Do not let the device spawn automatically: "Enabled at game start" off, "Spawn on enable" off, "Spawn on timer" off, spawn limit 1. Spawn only with Verse `Spawner.SpawnAt(position)` (returns `?agent`).
 - Spawn at round start (`fort_round_manager.SubscribeRoundStarted`), and do not respawn if the previous round's NPC is still `GetFortCharacter[].IsActive[]` (no double spawn). To clean up accompanying settings (such as a conversation channel), do it separately at round end (`SubscribeRoundEnded`) and do not clear the NPC reference.
 - A complete sample that goes as far as the caller of `SpawnAt` (type-checked, v44.00).
@@ -95,14 +95,14 @@ npc_round_spawn_component<public> := class<final_super>(component):
         Best?
 ```
 - Watch the position types: `SpawnAt` and `Entity.GetGlobalTransform()` use `/Verse.org/SpatialMath`, while `Object.GetTransform()` uses `/UnrealEngine.com/Temporary/SpatialMath`. Both are in cm, but they express the axes differently. Mixing them in `Distance` is an error, so align them with `FromVector3` before measuring. `SpawnerSearchRadius` in the sample is 1000.0, so it looks for spawners within 10 m.
-- Read the spawned NPC's components (`persona_component`, `npc_actions_component`, `guard_actions_component`) with `NpcAgent.GetComponent[...]`, or the first result of `FindDescendantComponents` if that fails. For AI-conversation NPCs see [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md).
+- Read the spawned NPC's components (`persona_component`, `npc_actions_component`, `guard_actions_component`) with `NpcAgent.GetComponent[...]`, or the first result of `FindDescendantComponents` if that fails. For AI-conversation NPCs see [AI NPCs and conversations](ConversationsAndPersonaNpc.md).
 - **If the NPC definition has no Verse `npc_behavior` specified, all of these `GetComponent` calls fail**. Even for an NPC that needs no behavior, create an empty behavior that only does `Sleep(Inf)` in `OnBegin` and specify it in the definition.
 - Choosing between 1 and 6: use 1 (Enable / Disable) to spawn and remove everything in bulk at game start/end; use 6 (SpawnAt) to decide the position per pedestal and spawn one at a time.
 
 ### 7. Animals can be spawned without a spawner
-- Boars, wolves, chickens and raptors appear with AI if you create `boar_template{}` etc. in Verse and `AddEntities` them. Humanoid NPCs still use spawners. Details in [WildlifeEntities](WildlifeEntities.md).
+- Boars, wolves, chickens and raptors appear with AI if you create `boar_template{}` etc. in Verse and `AddEntities` them. Humanoid NPCs still use spawners. Details in [Spawning wildlife from Verse](WildlifeEntities.md).
 - The v44.00 digest contains a humanoid `guard_template` (an entity prefab of a guard whose look creators can change), but it is `@experimental`. Outfits on NPCs are also experimental and cannot be published (digest and release notes, v44.00). The animal `*_template` types also remain `@experimental` in v44.00. In a v44.10 live session, `guard_template{}` spawned from Verse walked with `NavigateTo`, but it cannot be published.
-- A known HealthPipeline limitation stated in the v44.00 release notes: Fortnite health (`fort_health`, etc.) works only on NPC-template entities. For your own entities, keep health in your own pool (→ [HealthPipeline](HealthPipeline.md)).
+- A known HealthPipeline limitation stated in the v44.00 release notes: Fortnite health (`fort_health`, etc.) works only on NPC-template entities. For your own entities, keep health in your own pool (→ [Health pipeline](HealthPipeline.md)).
 - The v44.00 digest exposes `npc_actions_component.DefaultMovementType` (`var<private>`, `<protected>`). It can only be read from derived classes and cannot be changed from outside.
 
 ### 8. Paths that stall NPC spawning, and safety nets
@@ -111,7 +111,7 @@ npc_round_spawn_component<public> := class<final_super>(component):
 - Separately from the list, add a watchdog that counts actual characters every second, and when 0 lasts longer than "spawn interval plus margin", stop and restart the spawn process (re-fetch spawners, clean up stranded NPCs).
 
 ### 9. Mix-ups in NPC size and definitions
-- **Multiplying an entity's scale from Verse at spawn shifted the feet, and the NPC looked like it was floating.** The safer policy is to decide NPC size with the Scale modifier in the NPC character definition and not change it from Verse. The engine-side modifier and the Verse multiplier multiply together (→ [ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md), item 5).
+- **Multiplying an entity's scale from Verse at spawn shifted the feet, and the NPC looked like it was floating.** The safer policy is to decide NPC size with the Scale modifier in the NPC character definition and not change it from Verse. The engine-side modifier and the Verse multiplier multiply together (→ [Granting items, inventory, class setup and equipment VFX](ItemsInventoryAndClassSetup.md), item 5).
 - To check whether a value such as size has two sources, cross-check four places: the code, the data (CSV, etc.), the modifier on the NPC definition asset together with the Verse Behavior's value, and the prefab.
 - An NPC definition (`npc_character_definition`) cannot be compared for equality in Verse (comparing the type is a build error). To count by kind, use another clue such as a key name on the data side. You may also give the definition an enum that represents the kind.
 - NPC variants that look identical mislead observation. Show the kind name from the log on screen too, to tell them apart. Even if the data (CSV, JSON, level settings) all match, the Behavior class on the NPC definition asset may be misconfigured. Read several definitions at once with Python and compare them.
@@ -137,12 +137,12 @@ npc_round_spawn_component<public> := class<final_super>(component):
 - Falling back to `MoveInRangeToAttack` when `Attack` fails (there is no target, so it fails the same way; get close with `NavigateTo` first).
 - `RoamAround` without a Tether (the NPC goes anywhere).
 - A component that directly inherits a base class is never picked up by `FindDescendantComponents(specific base)` and never runs (check which type you are searching for).
-- Placing an NPC spawner on a teleport landing point (→ [TeleportAndStasis](TeleportAndStasis.md)).
+- Placing an NPC spawner on a teleport landing point (→ [Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
 - Handling an NPC definition with no behavior specified from Verse (every `GetComponent` fails; specify an empty `npc_behavior`).
 
 ## Related
-- [WildlifeEntities](WildlifeEntities.md)
-- [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)
-- [HealthPipeline](HealthPipeline.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [TeleportAndStasis](TeleportAndStasis.md)
+- [Spawning wildlife from Verse](WildlifeEntities.md)
+- [AI NPCs and conversations](ConversationsAndPersonaNpc.md)
+- [Health pipeline](HealthPipeline.md)
+- [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)
+- [Player teleport, rotation changes and stasis](TeleportAndStasis.md)

@@ -100,5 +100,5 @@ MCPで配置済みのVerse componentの数値欄を全部読み、コードの�
 本番のデバッグ機能をコメントアウトで止めるだけにしたり、不明な配置物をその場で削除したりするのは避けましょう。
 
 ## 関連
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [IslandAndProjectSettings](IslandAndProjectSettings.md)
+- [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)
+- [島設定・プロジェクト設定・@editableの実値](IslandAndProjectSettings.md)

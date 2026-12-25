@@ -12,8 +12,8 @@
 
 ### 1. Confirm from three directions (one alone is not enough)
 1. **Read the current values in the level through MCP**: `FindEntities` (recursive) → `GetComponents` → `GetComponentProperty`. List every entity that has a component with the target field.
-2. **Scan `.uasset` / `.umap`**: fields equal to their default are not saved, so the saved fields are the "changes from the default". An MCP scan misses Verse instances placed nested inside an `@editable` (such as array elements of input keys). Switch to scanning every object with editor Python (item 5 of [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)).
-3. **Check the routes that write values from outside**: fields written by CSV / JSON / Python may not appear in the `.uasset` for a while, or may appear only in the CSV / JSON. Also confirm they are not switched on there ([CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)).
+2. **Scan `.uasset` / `.umap`**: fields equal to their default are not saved, so the saved fields are the "changes from the default". An MCP scan misses Verse instances placed nested inside an `@editable` (such as array elements of input keys). Switch to scanning every object with editor Python (item 5 of [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)).
+3. **Check the routes that write values from outside**: fields written by CSV / JSON / Python may not appear in the `.uasset` for a while, or may appear only in the CSV / JSON. Also confirm they are not switched on there ([Spreadsheet (CSV) → JSON → level pipeline](CsvToLevelDataPipeline.md)).
 - Placed Verse classes can be listed by grepping `.uasset` / `.umap` for the string `VerseCode-<Module>-<class>` (useful for finding classes that are not placed; the count changes if you widen the target to all classes).
 - Also check whether the same component is attached to prefabs spawned at runtime (prefabs outside the level).
 - Classify the results as A (whole component is off), B (part of the feature is off), B' (switching between approaches), C (for debugging).
@@ -21,7 +21,7 @@
 ### 2. Compare placed values with the code defaults
 - Compare the numeric fields of every placed Verse part with the code defaults, and sort the differences into "intended tuning" and "leftover test values". Return leftover test values to their original values.
 - Likewise, list every empty reference field and sort them into "forgotten settings" and "optional settings where empty = default behavior".
-- Among empty-reference `option` fields, change the type only for those where "unset = self / default". Use "an option is used only when unset = off, and unset is reported with `Print`" (from v43.00, references of concrete option types can also be written through MCP. Keep device references non-option. [McpEditableTypeMatrix](McpEditableTypeMatrix.md)).
+- Among empty-reference `option` fields, change the type only for those where "unset = self / default". Use "an option is used only when unset = off, and unset is reported with `Print`" (from v43.00, references of concrete option types can also be written through MCP. Keep device references non-option. [MCP write support per @editable type](McpEditableTypeMatrix.md)).
 
 ### 3. Order of removal: level → save → class
 - Deleting only the class of a component that is attached to an entity with `Enabled = false` breaks the placement. First remove the component from the level's entity through MCP, save, and then delete the class.
@@ -45,6 +45,6 @@
 - Trusting setting values written in past records (the actual level can differ).
 
 ## Related
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
-- [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
-- [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)
+- [Designing @editable fields that MCP can set](McpFriendlyEditableDesign.md)
+- [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)
+- [Procedure to remove experimental / deprecated APIs from code and the level](ExperimentalApiRemovalProcedure.md)

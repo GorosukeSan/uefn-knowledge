@@ -16,7 +16,7 @@
 - In v44.10, whether called from `OnBeginSimulation` or at the top of `OnSimulate`, `SpawnAt` returned `false`, the event of `Trigger` never arrived, and the position read (0, 0, 0). `Trigger` started working after about 1 second and `SpawnAt` after about 2 to 3 seconds. Inside the round-start function, `SpawnAt` worked on the first call.
 - Subscribing to events is fine at the top of `OnSimulate`.
 - If you start a round subscription in `OnBeginSimulation` (`SubscribeRoundStarted` runs immediately if already started), its callback runs with the devices uninitialized. Start the subscription itself in `OnSimulate`; you can then call devices inside the function you pass.
-- For when to fetch things other than devices (other entities, the Playspace), see item 1 of [InitializationAndSelfHealing](../02_SceneGraphDesign/InitializationAndSelfHealing.md).
+- For when to fetch things other than devices (other entities, the Playspace), see item 1 of [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](../02_SceneGraphDesign/InitializationAndSelfHealing.md).
 
 ### 1. Tag search + short-interval retry (inside suspends)
 - Use an empty class derived from `tag` as the tag, and write an extension function that retries `FindCreativeObjectsWithTag` every 0.1 s for up to 2 s. Put the waiting code inside a suspends context such as `OnSimulate`. Subscribe after it succeeds.
@@ -76,7 +76,7 @@ zone_user_device := class(creative_device):
 - For duplicated mechanisms, cross-check the `@editable` targets in a list.
 
 ### 5. Procedure to place and configure devices with MCP
-- `DeviceToolset.PlaceDevice` → `set_device_values` on the returned Actor with settings copied from a sample device → set the label and folder → read back the values and confirm they match. If it fails midway, remove it with `remove_from_scene` and run again. In v44.00 the toolset names were replaced ([ApiVersionMigration](ApiVersionMigration.md)).
+- `DeviceToolset.PlaceDevice` → `set_device_values` on the returned Actor with settings copied from a sample device → set the label and folder → read back the values and confirm they match. If it fails midway, remove it with `remove_from_scene` and run again. In v44.00 the toolset names were replaced ([API migration when updating UEFN versions](ApiVersionMigration.md)).
 
 ### 6. Adding and removing tags on devices and props from Verse (v43.00)
 - v43.00 added `AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept` to `creative_device` / `creative_object`. All behave as described.
@@ -120,6 +120,6 @@ busy_marker_device := class(creative_device):
 - The release notes say that "putting a device into an optional-typed `@editable` crashes", "`@editable` is shared between instances of a prefab" and "pasting a device shares the reference" were fixed in v43. The tag approach itself is still useful for waiting on initialization, so it stays.
 
 ## Related
-- [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [Separating debug features and pre-publish safeguards](DebugFeaturesAndPublishSafety.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)

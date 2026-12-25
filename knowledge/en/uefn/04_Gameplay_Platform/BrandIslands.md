@@ -28,7 +28,7 @@
 ### 3. Star Wars islands
 - Templates: the Learning and Environment starter islands are UEFN-only. The grid starter islands exist in both Creative and UEFN. Flat Grid and Flat Grid XL are in the Star Wars section of Brand Templates. There are four Environments: Hoth, Nevarro, Space and Tatooine.
 - Spawning characters: in the Character device, NPC Spawner or Guard Spawner, choose a character from **Character Cosmetic** in Details. For the NPC Spawner, assign it with the **Character Cosmetic NPC Modifier** of the character definition. Assets are under Star Wars Content > Characters. Used with the Guard Spawner, they speak context-appropriate lines. There are more than 100 citizen characters, also usable as Disguise device transformations.
-- The Hero device turns a player into a specific character with gear and abilities ([ClassicDeviceBehaviorNotes](ClassicDeviceBehaviorNotes.md), section 5).
+- The Hero device turns a player into a specific character with gear and abilities ([Notes on how classic devices behave](ClassicDeviceBehaviorNotes.md), section 5).
 - Vehicles and turrets (Content > Devices > Vehicle) use the standard vehicle and device mechanics. The **rideable Tauntaun** works by placing the prepared definition; to change behaviour or looks, create an NPC character definition in UEFN and apply modifiers. Llamataun (a hiding prop), music (one device per track) and more than 230 sound effects are UEFN-only assets.
 - Items: Mandalorian jetpack (weapons and healing usable in the air), an upgraded version (hover and fast-flight modes, lands automatically when out of fuel), thermal imploder (thrown, delayed explosion, damages and knocks back structures), disguise kit (50+ looks, cancelled by attacking or taking damage), air strike. Give them with Item Granter, Item Placer, chests and so on.
 - Follow the brand rules when using music and sound effects.
@@ -39,5 +39,5 @@
 - Switching LEGO, Fall Guys or Rocket Racing islands with the normal steps only (the settings blueprint must be replaced).
 
 ## Related
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md) (publishing and revenue)
+- [Publishing flow, Discover ranking and revenue](PublishDiscoverAndPayouts.md) (publishing and revenue)
 - Official documentation (as of 2026-12-17): [Accessing brand content](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite), [Converting your island into a brand island](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite), [Working with Star Wars islands](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)

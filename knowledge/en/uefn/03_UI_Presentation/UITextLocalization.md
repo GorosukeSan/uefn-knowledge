@@ -124,7 +124,7 @@ my_countdown_component<public> := class<final_super>(component):
 - When UE deletes the source asset, it also deletes the localized version at the same path under `L10N/<language>/`.
 - Swap by re-importing over the same asset (overwrite with the same name), and afterwards check that the `L10N/<language>/` side remains.
 - Deleting also nulls the widget's brush reference and makes it dirty. Watch for redirector save failures too.
-- Importing under a new name forces you to re-link the Verse references of the WBP and entities (a texture field cannot be written from MCP). Do not change the location or name; place it with the same name at the same position under `L10N/<language>/...`. Set the LOD group to UI (1 in [MobileRenderingChecklist](MobileRenderingChecklist.md)).
+- Importing under a new name forces you to re-link the Verse references of the WBP and entities (a texture field cannot be written from MCP). Do not change the location or name; place it with the same name at the same position under `L10N/<language>/...`. Set the LOD group to UI (1 in [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)).
 
 ### 5. What goes into the po, and running Export Localization
 - **Text assembled and shown with a Verse `string` does not go into the po and stays in English in every language.** Item names, mode names, bot names and so on should also be `message` (`<localizes>`) if you want them translated. If you do not change the English source, corrected translations carry over.
@@ -147,10 +147,10 @@ Calling `ValkyrieLocalizationToolset.ExportLocalization {project:{refPath:<Valky
 
 ## Anti-patterns
 - Creating a message with parameters inside option, as in `if (X := option{LocalizedMsg(Arg)})`.
-- Hiding a display with an empty message (3 in [UMGVerseFieldBinding](UMGVerseFieldBinding.md)).
+- Hiding a display with an empty message (3 in [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)).
 - Deleting and renaming the source image to rebuild the English version, and losing the Japanese version.
 
 ## Related
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)
 - [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)

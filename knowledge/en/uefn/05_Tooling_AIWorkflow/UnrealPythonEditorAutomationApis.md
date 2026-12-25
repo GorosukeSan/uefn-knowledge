@@ -1,6 +1,6 @@
 # Unreal Python editor automation APIs (subsystems, asset registry, AssetTools, Undo, progress, async) and pitfalls with threads / GC / saving
 
-> Summary: The APIs mainly used to drive the editor from Python (`EditorActorSubsystem`, `EditorAssetSubsystem`, `LevelEditorSubsystem`, `AssetRegistry`, `AssetTools`, `EditorLoadingAndSavingUtils`), the replacements for the old `EditorLevelLibrary`, `ScopedEditorTransaction` / `ScopedSlowTask`, how to write long work without freezing the editor (`await asyncio.sleep(0)`, tick callbacks), and how saving and dirty work. In UEFN the cooked Fortnite assets appear as about 85,000 `BlueprintGeneratedClass` entries. For the pattern of change scripts (preview/apply, single transaction) see [PythonEditScriptPattern](PythonEditScriptPattern.md).
+> Summary: The APIs mainly used to drive the editor from Python (`EditorActorSubsystem`, `EditorAssetSubsystem`, `LevelEditorSubsystem`, `AssetRegistry`, `AssetTools`, `EditorLoadingAndSavingUtils`), the replacements for the old `EditorLevelLibrary`, `ScopedEditorTransaction` / `ScopedSlowTask`, how to write long work without freezing the editor (`await asyncio.sleep(0)`, tick callbacks), and how saving and dirty work. In UEFN the cooked Fortnite assets appear as about 85,000 `BlueprintGeneratedClass` entries. For the pattern of change scripts (preview/apply, single transaction) see [A pattern for Python scripts that change a level](PythonEditScriptPattern.md).
 > Applies to: UEFN v44.10
 
 ## Problem / Background
@@ -22,7 +22,7 @@
   | `EditorLoadingAndSavingUtils` | `get_dirty_map_packages` / `get_dirty_content_packages`, `is_package_dirty`, `save_packages(pkgs, only_dirty)`, `save_dirty_packages(map, content)`, `unload_packages`, `reload_packages` |
   | `AssetToolsHelpers.get_asset_tools()` | `create_asset(name, path, class, factory)`, `import_asset_tasks`, `duplicate_asset`, `rename_assets`, `export_assets` |
   | `EditorUtilityLibrary` | Content Browser selection (`get_selected_assets`, `get_selected_asset_data`, `get_current_content_browser_path`) |
-- In UEFN, some things listed above are **rejected or disabled by the allow list / Validation** (changes to content outside the project, some Fortnite classes). For what MCP can do see [McpCapabilityMatrix](McpCapabilityMatrix.md); for real examples of Python filling gaps see [UefnPythonBasics](UefnPythonBasics.md).
+- In UEFN, some things listed above are **rejected or disabled by the allow list / Validation** (changes to content outside the project, some Fortnite classes). For what MCP can do see [What MCP can and cannot do](McpCapabilityMatrix.md); for real examples of Python filling gaps see [UEFN Python basics and constraints](UefnPythonBasics.md).
 
 ### 2. Replacements for the deprecated `EditorLevelLibrary`
 The `deprecated:` lines in UEFN v43.12 stubs:
@@ -49,7 +49,7 @@ for d in ar.get_assets(f):
   - `BlueprintGeneratedClass`: 63,344 by exact class match alone, 84,933 with `recursive_classes=True` (by root, `/Game` about 27,000 and cosmetic GameFeatures about 16,800). It returns in about 0.1 seconds.
   - Assets of class `Blueprint`: only 77. Fortnite assets are cooked (`AssetData.is_cooked()` is True), have no Blueprint body, and appear as BPGC.
   - The parent class can be found from the BPGC `NativeParentClass` / `ParentClass` tags (the `GeneratedClass` tag is None). When searching for props and devices, narrow by path or class first and then look at tags.
-- To search by class hierarchy you can also use MCP's `ObjectToolset.SearchSubclasses` ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- To search by class hierarchy you can also use MCP's `ObjectToolset.SearchSubclasses` ([What MCP can and cannot do](McpCapabilityMatrix.md)).
 
 ### 4. Undo (transactions)
 ```python
@@ -60,7 +60,7 @@ with unreal.ScopedEditorTransaction("Apply layout") as t:
     # to abort midway: t.cancel()
 ```
 - One `with` is one Undo step. `cancel()` also exists in UEFN v43.12.
-- For the design that gathers work into a single transaction see section 5 of [PythonEditScriptPattern](PythonEditScriptPattern.md).
+- For the design that gathers work into a single transaction see section 5 of [A pattern for Python scripts that change a level](PythonEditScriptPattern.md).
 
 ### 5. Progress display and cancel
 ```python
@@ -79,10 +79,10 @@ with unreal.ScopedSlowTask(len(items), "Processing...") as task:
 ### 6. Not freezing the editor on long work
 - Python runs on the game thread, and until it returns, editor rendering, input and MCP responses stop.
 - In MCP's `execute_python`, put `await asyncio.sleep(0)` inside loops to return control. Rather than one heavy call, split the work into several calls.
-- `time.sleep` is rejected before running in `execute_python` ([UefnPythonBasics](UefnPythonBasics.md)). To wait, use `await asyncio.sleep(seconds)`.
+- `time.sleep` is rejected before running in `execute_python` ([UEFN Python basics and constraints](UefnPythonBasics.md)). To wait, use `await asyncio.sleep(seconds)`.
 - For scripts a human runs with `py`:
-  - `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback` exist in UEFN v43.12 (checked with `hasattr`). An example of advancing a little each frame is shown below. Also check with `hasattr` first that the function that removes the registration exists. For driving Tkinter this way see [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md).
-  - To wait on `toolset_registry.execute_tool`, put it on the editor's event loop with `asyncio.run_coroutine_threadsafe` ([ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)).
+  - `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback` exist in UEFN v43.12 (checked with `hasattr`). An example of advancing a little each frame is shown below. Also check with `hasattr` first that the function that removes the registration exists. For driving Tkinter this way see [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md).
+  - To wait on `toolset_registry.execute_tool`, put it on the editor's event loop with `asyncio.run_coroutine_threadsafe` ([Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md)).
 - When you register a tick callback or delegate, save the handle and always remove it, both when finished and when the script stops with an error.
 
 ```python
@@ -109,17 +109,17 @@ handle = unreal.register_slate_post_tick_callback(on_tick)
 ```
 
 ### 7. Threads
-- What may run on another thread is pure computation that does not use `unreal`, file reads and writes, and HTTP (an MCP client outside UEFN). Receive results through a queue and return to the game thread with a tick callback or the event loop ([PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)).
+- What may run on another thread is pure computation that does not use `unreal`, file reads and writes, and HTTP (an MCP client outside UEFN). Receive results through a queue and return to the game thread with a tick callback or the event loop ([Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)).
 
 ### 8. GC and object lifetime
-- When unloading a package, release the Python-side reference with `del asset` and then `unload_packages` ([UefnPythonBasics](UefnPythonBasics.md)).
+- When unloading a package, release the Python-side reference with `del asset` and then `unload_packages` ([UEFN Python basics and constraints](UefnPythonBasics.md)).
 - Manual `unreal.collect_garbage()` and `unreal.purge_object_references(obj)` also exist in UEFN. Do not call them in an editor with other work in progress.
 
 ### 9. Saving and dirty
-- Look at what is dirty first: `EditorLoadingAndSavingUtils.get_dirty_map_packages()` and `get_dirty_content_packages()`. **Only when the list contains just your own changes**, `save_packages(pkgs, True)` (see "saving entity packages" in [McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- Look at what is dirty first: `EditorLoadingAndSavingUtils.get_dirty_map_packages()` and `get_dirty_content_packages()`. **Only when the list contains just your own changes**, `save_packages(pkgs, True)` (see "saving entity packages" in [What MCP can and cannot do](McpCapabilityMatrix.md)).
 - For a single asset, `EditorAssetSubsystem.save_asset(path, only_if_is_dirty=True)`.
-- For how a change made by directly rewriting the return value of `get_editor_property` is treated, see section 4 of [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md).
-- Change scripts do not save (a human checks and saves; [PythonEditScriptPattern](PythonEditScriptPattern.md)). Saving in a state that cannot build drops components ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- For how a change made by directly rewriting the return value of `get_editor_property` is treated, see section 4 of [How Unreal Python maps reflection](UnrealPythonReflectionModel.md).
+- Change scripts do not save (a human checks and saves; [A pattern for Python scripts that change a level](PythonEditScriptPattern.md)). Saving in a state that cannot build drops components ([Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 
 ### 10. Importing an OBJ to make a small mesh
 - On v44.00, an import (`AssetImportTask`) can create, besides the mesh, a prefab with the same name plus a trailing 1. Compare the asset list before and after importing.
@@ -160,4 +160,4 @@ if obj:
 - Running `save_dirty_packages(True, True)` without looking at the dirty list.
 
 ## Related
-- [UefnPythonBasics](UefnPythonBasics.md), [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md), [UnrealPythonPluginInternals](UnrealPythonPluginInternals.md), [PythonEditScriptPattern](PythonEditScriptPattern.md)
+- [UEFN Python basics and constraints](UefnPythonBasics.md), [How Unreal Python maps reflection](UnrealPythonReflectionModel.md), [UEFN's Python environment](UnrealPythonPluginInternals.md), [A pattern for Python scripts that change a level](PythonEditScriptPattern.md)

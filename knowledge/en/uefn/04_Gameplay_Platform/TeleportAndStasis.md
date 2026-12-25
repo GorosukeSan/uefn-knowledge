@@ -16,11 +16,11 @@ Choose by target and distance.
 
 | Target / situation | Method |
 |---|---|
-| Physics prop (any distance) | `SetGlobalTransform`. `TeleportTo` sometimes does not move it even when it returns success (→ item 3 of [PhysicsPropControl](PhysicsPropControl.md)) |
+| Physics prop (any distance) | `SetGlobalTransform`. `TeleportTo` sometimes does not move it even when it returns success (→ item 3 of [Moving physics creative_props from Verse](PhysicsPropControl.md)) |
 | Player character, short distance | Do `FortCharacter.TeleportTo[Pos, Rot]` (failable) first and verify by position difference; only on failure, `SetGlobalTransform` on the character's entity |
 | Player character, long distance (entering a distant zone, end of a sequence, between zones, returning a downed player) | Try `TeleportTo` first. Another way is to write the position first with the entity's `SetGlobalTransform`, and 0.3 seconds later move again with `TeleportTo` if still 150 cm or more away |
 | Lowering in steps during stasis, or `TeleportTo` does not change the height | Write `SetGlobalTransform` to the character's entity in a few steps, and check the height reached |
-| While spectating (no character) | `Agent.Respawn(Pos, Rot)`; from v44.00 `Agent.Respawn(Transform)` (`/Verse.org/SpatialMath`) also works (→ [EliminationRespawnAndEndCondition](EliminationRespawnAndEndCondition.md)) |
+| While spectating (no character) | `Agent.Respawn(Pos, Rot)`; from v44.00 `Agent.Respawn(Transform)` (`/Verse.org/SpatialMath`) also works (→ [Elimination, respawn, spectating and end conditions](EliminationRespawnAndEndCondition.md)) |
 | Change only the facing (body and camera) | `TeleportTo[CurrentPos, NewRot]` to the current position (the view also rotates; → item 9 (a)) |
 | Move only the position (do not change the view) | Pass the current view (`GetViewRotation()`; from v44.00 also `GetGlobalViewTransform().Rotation`) as the `TeleportTo` rotation (→ item 9 (a)) |
 - There are cases where the entity position and the character body position diverge, and in some scenes rewriting the entity alone did not move the character (explained after the sample below). Whichever method you use, check the position after arrival in the log.
@@ -106,7 +106,7 @@ EnterStage<public>(Agent:agent, Targets:[]transform)<suspends>:void =
 - Calling `TeleportTo` right after `PutInStasis`, with the stasis still applied, fails (see item 9 (c)). To change facing during stasis, use the form "release, `TeleportTo`, immediately re-fix" in the same frame.
 - An animation played in the same frame becomes Interrupted, so play it 0.1 seconds later.
 - Choose `stasis_args` by purpose: for filming and fixed views `{AllowTurning:=false, AllowFalling:=false, AllowEmotes:=false}` (`AllowTurning:=false` also stops the camera), and allow rotation and emotes while spectating.
-- Even during stasis, the `input_action` Move / Jump / Crouch events reach Verse. You can build a setup that freezes and hides the character with stasis and moves a prop (vehicle, drone) with input ([PhysicsPropControl](PhysicsPropControl.md)). However, while a UI that receives input (a WBP with buttons) was shown, input events did not arrive (0 events). `GetViewRotation` stays constant unless the camera has been switched.
+- Even during stasis, the `input_action` Move / Jump / Crouch events reach Verse. You can build a setup that freezes and hides the character with stasis and moves a prop (vehicle, drone) with input ([Moving physics creative_props from Verse](PhysicsPropControl.md)). However, while a UI that receives input (a WBP with buttons) was shown, input events did not arrive (0 events). `GetViewRotation` stays constant unless the camera has been switched.
 
 ### 6. Lift before moving by velocity
 - `SetLinearVelocity` works only on islands where physics is enabled in the island settings. With physics off, lifting the character first does not help.
@@ -177,7 +177,7 @@ preview_stand_component<public> := class<final_super>(component):
 - (c) **A `TeleportTo` right after `PutInStasis` fails**. Even when the second call succeeded, the height stayed as before. Move first and then `PutInStasis`. If, after landing, the difference from the target height is 50 cm or more, put the player back at the standing position.
 - (d) **Specifying who to move**: with a setting to "move only people inside the target zone's Volume", nobody is sent when the Volume check finds 0 people. A setting that targets everyone is safer.
 - (e) **If you return "accepted", you must finish the move**: an entry that returns success while only "remembering the plan" is dangerous. If another process runs before execution, the plan is discarded and the person is left behind. Have the caller choose "as is / land at the destination / drop off at the destination", and write the promise "once accepted, always finish moving" in the entry's comment. Also route places that teleport directly through the entry.
-- (f) Stepped movement with `TeleportTo` stutters. For smooth movement see item 3 of [CharacterMovementWorkarounds](CharacterMovementWorkarounds.md).
+- (f) Stepped movement with `TeleportTo` stutters. For smooth movement see item 3 of [Workarounds for flying, jump limits and smooth character movement](CharacterMovementWorkarounds.md).
 
 ### 10. Moving with the teleporter device (`teleporter_device`)
 - `Teleport(Agent)` means "move to this device", and `Activate(Agent)` means "move to the target group, as if they had entered this device". Both return `void`, so failure cannot be detected. On v44.00, `Teleport` on a disabled device and `Activate` with no linked destination did not move the player.
@@ -192,7 +192,7 @@ preview_stand_component<public> := class<final_super>(component):
 - Leaving presentation mesh collision as QueryOnly (it counts as a wall for character movement and pushes the player off the arrival point; use `NoCollision`).
 
 ## Related
-- [PhysicsPropControl](PhysicsPropControl.md)
-- [CharacterMovementWorkarounds](CharacterMovementWorkarounds.md)
-- [EliminationRespawnAndEndCondition](EliminationRespawnAndEndCondition.md)
-- [NpcSpawnerDevices](NpcSpawnerDevices.md)
+- [Moving physics creative_props from Verse](PhysicsPropControl.md)
+- [Workarounds for flying, jump limits and smooth character movement](CharacterMovementWorkarounds.md)
+- [Elimination, respawn, spectating and end conditions](EliminationRespawnAndEndCondition.md)
+- [NPC spawners and controlling NPCs](NpcSpawnerDevices.md)

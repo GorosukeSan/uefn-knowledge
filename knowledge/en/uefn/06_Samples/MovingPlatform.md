@@ -85,7 +85,7 @@ No `Sleep` is needed for the pauses: a keyframe with zero movement is the pause.
             Translation := Move
             Scale := vector3{Forward := 0.0, Left := 0.0, Up := 0.0}
 ```
-`Scale` in a delta is the amount added. The default `Scale` of `transform{}` is 1, so leaving it out asks for extra size on every segment (section 6 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)). `MakeStep` exists so that you cannot forget it in one of four places.
+`Scale` in a delta is the amount added. The default `Scale` of `transform{}` is 1, so leaving it out asks for extra size on every segment (section 6 of [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md)). `MakeStep` exists so that you cannot forget it in one of four places.
 
 #### Passing the path does not start it
 `SetKeyframes` only sets the path; nothing moves until `Play()`. It also takes the current position as the new base. Calling it again during playback would make the platform travel from wherever it happened to be, so it is called once, at the start of `OnSimulate`.
@@ -129,8 +129,8 @@ Mover.Pause()
 
 ## Anti-patterns
 
-- In a v44.10 session with one player on it, the platform carried the player along on a one-way 600 cm move ([DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)).
-- See also [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) for platforms with collision.
+- In a v44.10 session with one player on it, the platform carried the player along on a one-way 600 cm move ([Replacing devices with Scene Graph and Verse](../04_Gameplay_Platform/DeviceReplacement.md)).
+- See also [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md) for platforms with collision.
 
 ## Related
-[keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) / [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) / [FallReset](FallReset.md)
+[keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) / [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md) / [Return to the last standing spot after falling](FallReset.md)

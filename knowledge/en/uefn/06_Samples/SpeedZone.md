@@ -94,7 +94,7 @@ Restoring a fixed number would wipe out speed changes made by other mechanics, s
 ```verse
     var Records:[entity]speed_record = map{}
 ```
-A player eliminated inside the area respawns as a different character entity with the default speed ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). Keyed by person, the old record would remain whenever the exit event did not come, and the next entry would be skipped as "already recorded". Keyed by body, a new body gets a new record.
+A player eliminated inside the area respawns as a different character entity with the default speed ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)). Keyed by person, the old record would remain whenever the exit event did not come, and the next entry would be skipped as "already recorded". Keyed by body, a new body gets a new record.
 
 #### Never multiply twice, and record before changing
 ```verse
@@ -154,8 +154,8 @@ if (Agent := Other.GetComponent[possessable_component].Agent?):
 
 - Sprint speed is `SprintSpeed` on `fort_sprint_component` and is not changed by this code.
 - If two areas overlap, the second records the already changed value as the original. Do not overlap them.
-- A player who spawns inside the area gets no enter event. See [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md), which also covers overlap settings.
+- A player who spawns inside the area gets no enter event. See [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md), which also covers overlap settings.
 - In a v44.10 session, player characters had this component. On v43.12 they did not ([fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md)).
 
 ## Related
-[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) / [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) / [JumpPad](JumpPad.md)
+[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) / [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md) / [A jump pad that launches players](JumpPad.md)

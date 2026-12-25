@@ -16,11 +16,11 @@ If you design without knowing the constraints of standard components, you find o
 - `fort_trace_weapon_component` and similar are `class<internal>` with `var<private>` values, so they cannot be overridden. Write weapon performance at runtime with the public Set functions, and restore the items you do not write to the defaults captured at start.
 - `fort_projectile_component` can be inherited, but the inherited defaults (Speed etc.) cannot be changed from Verse, so set them in the prefab.
 - `GetInstigator[]` of `fort_projectile_component` may fail when called at the top of a subclass's `OnSimulate` because the value is not set yet. Reading after a `Sleep` works.
-- Do not call non-rollbackable APIs (`AddComponents`, attaching/detaching rarity components, etc.) inside a `<transacts>` failure context. Pass to `AddComponents` only components created for that entity (reattaching to another entity is unsupported in v44.00; [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md), item 6).
+- Do not call non-rollbackable APIs (`AddComponents`, attaching/detaching rarity components, etc.) inside a `<transacts>` failure context. Pass to `AddComponents` only components created for that entity (reattaching to another entity is unsupported in v44.00; [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md), item 6).
 - `SetPresentableToPlayers` also has no effect specifier, so it cannot be called inside `<transacts>` / a failure context (the declaration is `(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`).
 
 ### 3. Substitute FindSweepHits (sweeping a point) for raycasts
-Which settings work and how to filter targets are covered in [Raycast](Raycast.md). This section has a ground search example and finer points about the checks.
+Which settings work and how to filter targets are covered in [Casting a ray](Raycast.md). This section has a ground search example and finer points about the checks.
 
 ```verse
 # Own helper (not an official API): succeeds if E or one of its ancestors is a character or a player. Used to identify characters and their held items
@@ -60,7 +60,7 @@ do:
   - Measured (sweep the center from above the floor downward; center height − floor height at the moment of touching the floor): R40·L100 → 50, R20·L100 → 50, R40·L0 → 40, R40·L200 → 100, R10·L0 → 10.
   - To make a body of height H and radius R from the feet, use `Length = Max(H, 2R)` with the center at feet + H/2. With `Length = H − 2R` the lower end is R above the feet, and the body sinks into the floor by R minus the margin.
 - `FindOverlapHits` also returns the floor as an overlap, so it is unsuitable for checking a destination. A ray at foot height misdetects a step as a wall, so raise it.
-- The v43 release notes state that an Overlap / Sweep in the same frame **right after moving a placed entity** reflects the new position. An entity **added in the same frame** is a different case ([RuntimeEntityConstruction](RuntimeEntityConstruction.md), item 4).
+- The v43 release notes state that an Overlap / Sweep in the same frame **right after moving a placed entity** reflects the new position. An entity **added in the same frame** is a different case ([Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md), item 4).
 - Do not wait for physics results (coming to rest, no longer touching) with a fixed Sleep; use "poll the condition and return false on timeout". A Sleep alone may not line up physics and Verse timing.
 ```verse
 AwaitUntil(Check:type{_()<transacts>:logic}, MaxSeconds:float)<suspends>:logic =
@@ -137,7 +137,7 @@ Make the orbit (Forward/Left), vertical (Up) and rotation separate components; e
 With `GetComponent[light_component]` you can operate the `ColorFilter` of every kind because `GetComponent` on a base type returns the attached derived component. `Intensity` and `AttenuationRadius` (option types) require naming a derived type such as `sphere_light_component`; on other kinds nothing happens.
 
 ### 8. Conditioning interact
-- In a derived class, add a condition to `CanInteract<override>(Agent)<decides><reads>`. If you make CanInteract fail, the "Cannot Interact" text itself is not shown (the default text can still appear; to hide it reliably per player, see [RuntimeEntityConstruction](RuntimeEntityConstruction.md), item 3).
+- In a derived class, add a condition to `CanInteract<override>(Agent)<decides><reads>`. If you make CanInteract fail, the "Cannot Interact" text itself is not shown (the default text can still appear; to hide it reliably per player, see [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md), item 3).
 - To switch the prompt by state, use `InteractMessage<override>(Agent)<reads><decides>:message`.
 - Per-agent cooldown is read and written with `GetRemainingDurationForAgent(Agent)` / `SetRemainingDurationForAgent(Agent, seconds)` of `interactable_cooldown_per_agent` (v43; both are `<transacts>`). It can be set for someone who has not interacted, decreases with time, and writing 0 releases it immediately (in v43.00: set 0 → 5, 4 after one second, set 0 → 0). The old `RemainingDuration` (`[agent]float`) is deprecated. According to the digest, starting a cooldown cancels that person's interact in progress.
 
@@ -146,13 +146,13 @@ The engine's built-in basic-shape meshes have no concrete Verse class and their 
 
 ### 10. Collision cannot be changed per person
 For a one-way footing ("pass through from below and stand on top"), keep the mesh solid and move a player who is rising from directly below onto the top surface with `fort_character.TeleportTo[]`. Pass the current view (`GetGlobalViewTransform().Rotation`) as the rotation so the camera direction does not change.
-- `TeleportTo[]` can fail, so check where the player arrived. `SetGlobalTransform` on the character's entity moves the player too. With either one, a destination above the floor can pull the player back (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
+- `TeleportTo[]` can fail, so check where the player arrived. `SetGlobalTransform` on the character's entity moves the player too. With either one, a destination above the floor can pull the player back (item 1 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
 - If you do write to the entity, the camera direction turns with it (v44.00 release notes). Keep the Rotation from `GetGlobalTransform()` and pass a transform with only Translation changed.
 ### 11. Whether a mesh is included in NPC navigation (`CanAffectNavigation`, v43)
 - `mesh_component.CanAffectNavigation` (`var`, logic). The default is true; writing false at runtime and reading back gives false (v43.00).
 - Digest description: the collision of a true mesh affects AI navigation (a collision that stops the pawn is also required). NPCs do not route around a false mesh. It is a server-side value and is not replicated.
 - Set it to false on things NPCs do not need to avoid, such as decorative props.
-- v44.00 added `(entity).FindPath` (`/Verse.org/Navigation`, `@experimental`), which computes the route itself in Verse. See [NavigationFindPath](NavigationFindPath.md).
+- v44.00 added `(entity).FindPath` (`/Verse.org/Navigation`, `@experimental`), which computes the route itself in Verse. See [Scene Graph Navigation pathfinding](NavigationFindPath.md).
 
 ### 12. Custom collision queries do not pick up level StaticMeshes
 - When moving with a Scene Graph collision query such as `FindSweepHits`, it hits entities and creative_props, but in v43.10 it passes straight through StaticMesh actors placed in the level.
@@ -170,7 +170,7 @@ For a one-way footing ("pass through from below and stand on top"), keep the mes
 - If you attach a label to every entity, the level's external files are re-saved in large numbers and show up in the change list.
 
 ### 14. Notes from the official docs and release notes
-- **Interactable fixes (v44.00)**: usable from too far, never enabled after being disabled before start, not usable when added at runtime ([InteractableComponentFixes](InteractableComponentFixes.md)).
+- **Interactable fixes (v44.00)**: usable from too far, never enabled after being disabled before start, not usable when added at runtime ([interactable_component fixes and cautions](InteractableComponentFixes.md)).
 - **Pawn entity origin**: v44.00 added an island setting for the origin (Ground or Center). New islands default to Ground (feet), existing islands to Center. Formulas that derive the feet from the character entity position change with this setting.
 - **Component classes from assets** are generated only after importing the asset and building Verse (the build needs at least one Verse component). They appear in `Assets.digest.verse`.
 - **Entity prefabs (Create Prefab on import)**: when enabled for glTF / USD / FBX / OBJ import (on by default), a prefab keeping the hierarchy is created. **Entity prefabs cannot be re-imported.** If only meshes or textures changed, re-import those assets; if the hierarchy changed, import again to make a new prefab.
@@ -183,9 +183,9 @@ For a one-way footing ("pass through from below and stand on top"), keep the mes
 - Designing on the assumption of deriving from a standard component that cannot be inherited.
 
 ## Related
-- [Raycast](Raycast.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
-- [NavigationFindPath](NavigationFindPath.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
+- [Casting a ray](Raycast.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [Designing area detection](VolumeZoneDesign.md)
+- [Scene Graph Navigation pathfinding](NavigationFindPath.md)
+- [Component lifecycle](ComponentLifecycle.md)

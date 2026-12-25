@@ -25,7 +25,7 @@
 
 ### 3. After a respawn, re-establish what was attached to the entity and references to it
 - In `RespawnedEvent`, re-establish the camera's follow target, whatever you attached to the character entity, and that entity's subscriptions on the new entity. 
-- Do not re-subscribe to `fort_character` events (such as `EliminatedEvent`) on every respawn: in v44.10 the subscription keeps working, so one elimination would then notify you twice. Remember the `fort_character` you subscribed to, and only when a different one comes back, `Cancel` the old subscription and subscribe again. There is then always exactly one subscription, whether or not the object changes ([EliminationStreak](../06_Samples/EliminationStreak.md)).
+- Do not re-subscribe to `fort_character` events (such as `EliminatedEvent`) on every respawn: in v44.10 the subscription keeps working, so one elimination would then notify you twice. Remember the `fort_character` you subscribed to, and only when a different one comes back, `Cancel` the old subscription and subscribe again. There is then always exactly one subscription, whether or not the object changes ([Bonus points for an elimination streak](../06_Samples/EliminationStreak.md)).
 - Comparing whether `fort_character` differs from before does not detect the return, because the same value comes back (v44.10). Check whether `IsActive[]` failed once.
 - A new character may not be valid immediately, so obtain it with a finite retry such as up to 10 times at 0.1 s intervals.
 - If you treat the global "respawn notification" as leaving, you also remove players who merely came back from an elimination. Judge membership with each feature's own membership list, and do not remove membership on a respawn notification. Keep a player who was eliminated and respawned in the membership, and do not change the denominator of the wipe-out judgement.
@@ -146,13 +146,13 @@ planned_respawn_tracker := class:
 
 ### 11. Check the settings that produce "notifications that look like eliminations" against the actual values in the level
 - With one player left, check that your setup does not chain like this: the round's adjustment logic switches to the "last one" class → the class selector's "respawn player on switch" is on → an elimination notification → the elimination record also deactivates the last player → 0 active players, game over. The grace of about 3.5 seconds right after entry cannot prevent this.
-- Read device settings as actual values from the level (section 2 of [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)).
-- If several components hold "eliminated players" under separate conditions, the counts drift apart. Consolidate the judgement in one place (section 7 of [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)).
+- Read device settings as actual values from the level (section 2 of [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)).
+- If several components hold "eliminated players" under separate conditions, the counts drift apart. Consolidate the judgement in one place (section 7 of [Managing player state tags and area membership](PlayerStateAndZoneMembership.md)).
 - Two respawns on entry (the class change for initialization and a delayed Respawn) arriving as elimination notifications, causing a solo player to get game over right after starting, is the same pattern.
 
 ### 12. Do not use Respawn to move survivors. Change the Class Selector's "respawn on switch" and the code's expectation together
 - `agent.Respawn` fires the respawn notification, which reaches subscribers as "elimination" or "abort" and spreads into treating players as having left.
-- The fix (apply four things together): (1) move survivors with Teleport (through the common movement entry point; if they are sitting in a chair, get them out first → [TeleportAndStasis](TeleportAndStasis.md)), (2) Respawn only people who have no character (section 4), (3) turn the Class Selector's "respawn on switch" OFF on the device side too, (4) remove the code-side "will respawn after this" mark (section 8). **Always change device settings and code as a set.** With only one, people in combat are treated as having left, or a mark for a respawn that never happens remains.
+- The fix (apply four things together): (1) move survivors with Teleport (through the common movement entry point; if they are sitting in a chair, get them out first → [Player teleport, rotation changes and stasis](TeleportAndStasis.md)), (2) Respawn only people who have no character (section 4), (3) turn the Class Selector's "respawn on switch" OFF on the device side too, (4) remove the code-side "will respawn after this" mark (section 8). **Always change device settings and code as a set.** With only one, people in combat are treated as having left, or a mark for a respawn that never happens remains.
 - If you set a mark for a respawn that does not happen, the mark's validity period (for example 20 seconds) puts you in "waiting for respawn", and a real elimination in between is mistaken. Match the mark to the device's actual setting (the real value in the level, as in section 11).
 - A design that closes the UI on `OnRespawned` (such as a loading screen) changes when it closes once you reduce Respawn. Make it close by display time, and lengthen the screen by about "spawn wait + 1 second" so the moment of movement does not overlap the end of the screen.
 
@@ -170,7 +170,7 @@ planned_respawn_tracker := class:
 - Deciding the confirmation of an elimination notification by a fixed wait time (short: a class change is misjudged; long: it never ends on an island with auto-revive).
 
 ## Related
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [Player teleport, rotation changes and stasis](TeleportAndStasis.md)
+- [Managing player state tags and area membership](PlayerStateAndZoneMembership.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)
 - [02_SceneGraphDesign/ConcurrencyGuards](../02_SceneGraphDesign/ConcurrencyGuards.md)

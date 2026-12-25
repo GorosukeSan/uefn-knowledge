@@ -123,5 +123,5 @@ To stop an unfinished feature, put an `@editable Enabled` at the single origin o
 
 ## Related
 - [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [The Step pattern for game loops](GameLoopStepPattern.md)
+- [Routing scene_event](SceneEventRouting.md)

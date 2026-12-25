@@ -17,7 +17,7 @@
 - In v43.x there was no API to raise movement speed (`MovementSpeedMultiplier` is for NPCs, and `SetLinearVelocity` does nothing with physics disabled), so acceleration (boost) was done by stepping with `TeleportTo`. In v44.00 consider the options in section 4 first (movement components and the Movement Modulator Verse API).
 - Ground following: find the ground directly below with a point sweep and clamp the platform height to "ground + minimum clearance to maximum clearance". If the feet are 40 cm or more below the platform surface, bring them back with `TeleportTo`.
 - Integrate periodic work by the time that actually elapsed. When investigating jitter, also remove writes of the same value every time and repeated `MoveTo` calls while stopped.
-- Set decorative meshes such as the vehicle's base to `NoCollision` so that the boarding `TeleportTo` does not fail on collision around the platform or camera (section 9 of [TeleportAndStasis](TeleportAndStasis.md)).
+- Set decorative meshes such as the vehicle's base to `NoCollision` so that the boarding `TeleportTo` does not fail on collision around the platform or camera (section 9 of [Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
 - Using `chair_device` as a map key or in comparisons (for example, to reserve chairs) gives a type error (a non-comparable type). Identify chairs by something else, such as position.
 
 ### 2. To stop jumping, use a small invisible ceiling above the head
@@ -43,7 +43,7 @@
   | `fort_strafe_component` (new, 44.00) | `SetTargetLock(?entity)`. Faces the camera direction (or a fixed target). When removed, faces the movement direction |
   | `fort_glide_component` / `fort_swim_component` / `fort_down_but_not_out_component` | Gliding, swimming, downed state |
 - **Stopping jumps**: call `Disable()` on `fort_jump_component`. The official docs say that disabling a movement component removes that movement. Use it before the small ceiling in section 2. To stop running, crouching or mantling, `Disable()` the corresponding component.
-- **These components are on `fort_player_character`** (the entity prefab of your own player character; it has `LocomotionComponent` / `SprintComponent` / `JumpComponent` / `CrouchComponent` / `SlideComponent` / `MantleComponent` / `SkydiveComponent` / `StrafeComponent` / `CosmeticLoadoutComponent` and so on as fields). The v44.00 release notes say Custom Player Character (Fort Player Template + Cosmetic API) is a regular feature. In v43.00 the default player character entity had no `fort_locomotion_component`. In v44.10, the entity of a playing player also had `fort_locomotion_component` and others ([WildlifeEntities](WildlifeEntities.md), section 5). Check whether they exist, for example with `FindDescendantComponents(fort_sprint_component)` on the player's entity, before using them.
+- **These components are on `fort_player_character`** (the entity prefab of your own player character; it has `LocomotionComponent` / `SprintComponent` / `JumpComponent` / `CrouchComponent` / `SlideComponent` / `MantleComponent` / `SkydiveComponent` / `StrafeComponent` / `CosmeticLoadoutComponent` and so on as fields). The v44.00 release notes say Custom Player Character (Fort Player Template + Cosmetic API) is a regular feature. In v43.00 the default player character entity had no `fort_locomotion_component`. In v44.10, the entity of a playing player also had `fort_locomotion_component` and others ([Spawning wildlife from Verse](WildlifeEntities.md), section 5). Check whether they exist, for example with `FindDescendantComponents(fort_sprint_component)` on the player's entity, before using them.
 - **Verse API of the Movement Modulator device** (added in v44.00): `ApplyMovementSpeed(Agent, movement_modulator_speed{SpeedMultiplier, Duration})` / `ClearMovementSpeed(Agent)` (removes only the speed effect, not momentum or impulse), `Activate` / `Deactivate` / `DeactivateForAll`, `var Speed:?movement_modulator_speed`, `var Impulse:?movement_modulator_impulse` (only forward and up take effect; `ShouldUseInstigatorForward`), `ResetDelay`, `ShouldAffectPlayers` / `ShouldAffectNPCs`, and visual settings. With one device you can apply an acceleration with a per-person multiplier and duration from Verse.
 
 Boost (type-checked, v44.00). A device that holds `boost_example` references a Movement Modulator and applies 1.5x for 3 seconds.
@@ -65,7 +65,7 @@ boost_example := class(creative_device):
     StopBoost(Agent : agent) : void =
         Modulator.ClearMovementSpeed(Agent)
 ```
-- An overload of `fort_character.TeleportTo` taking `/Verse.org/SpatialMath` types was added ([TeleportAndStasis](TeleportAndStasis.md)).
+- An overload of `fort_character.TeleportTo` taking `/Verse.org/SpatialMath` types was added ([Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
 
 ### 4-2. Movement changes listed in the v44.10 release notes
 - A Fortnite character entity no longer starts freefall or deploys the glider while the skydive component is disabled. Call `Disable()` on `fort_skydive_component` when you want to keep the glider from opening.
@@ -80,7 +80,7 @@ boost_example := class(creative_device):
 - **Pawn Selection** (project settings > Character Template Class): with physics disabled you can choose Default / None (a light camera-only pawn with no body) / your own character template / `fort_player_character`. With physics (Enable Physics (Beta)) enabled you can choose Physics Character and None. Changing physics changes the selection, so decide physics in Island Settings first. Neither the physics setting nor this dropdown can be changed during PIE or while an edit session is connected.
 - Your own character template is an entity prefab and applies only to the Default pawn (None and NewtonPawn ignore it). It is applied when a player gets a pawn (spawn or respawn), and the player's entity is carried over rather than recreated on respawn. It is also applied, once the island settings arrive, to players who joined before that.
 - How to make one: choose `fort_player_character` as the parent of an entity prefab, put the outfit in `CosmeticLoadout` of `fort_cosmetic_loadout_component` under `OutfitCosmeticCategory`, and select it in the project settings. You can also place the prefab directly in the level.
-- Star Wars Force powers are entities that can be handled as hotbar items (item 12 of [ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)).
+- Star Wars Force powers are entities that can be handled as hotbar items (item 12 of [Granting items, inventory, class setup and equipment VFX](ItemsInventoryAndClassSetup.md)).
 
 ### 5. How to hold a platform that has collision
 - When generating a platform during an animation, collision that always travels with it keeps colliding. While deploying, keep it directly under the world (collision on); after deploying, make it a child of the character with collision off; when the character gets off, return it to the world and leave it as a platform, and delete it outside the volume. Before deleting, move it to the world and then play the stow animation.
@@ -95,7 +95,7 @@ boost_example := class(creative_device):
   - The direction depends on `ShouldUseInstigatorForward` of `movement_modulator_impulse`: true is relative to the player's forward, false to the device's forward. To launch away from the attacker, set it to false, rotate the device toward the desired direction and then `Activate`.
   - Since v44.00 the strength can be changed from Verse through `var Impulse`, so one device whose value you rewrite replaces several devices with different strengths.
 - **On an island with physics enabled**, use `ApplyLinearImpulse` (N·s) / `ApplyForce` (N) of `fort_character`. Nothing happens with physics disabled.
-  - When tried in August 2026, `ApplyForce` had no effect while grounded; lifting the character with a Movement Modulator `Activate`, then `Sleep(0.1)`, then `ApplyForce` launched them. Lifting before giving velocity is the same point as item 6 of [TeleportAndStasis](TeleportAndStasis.md).
+  - When tried in August 2026, `ApplyForce` had no effect while grounded; lifting the character with a Movement Modulator `Activate`, then `Sleep(0.1)`, then `ApplyForce` launched them. Lifting before giving velocity is the same point as item 6 of [Player teleport, rotation changes and stasis](TeleportAndStasis.md).
 
 ### 8. A person carried on a chair looks different to them and to others
 - When you move someone seated on a `chair_device` with `MoveTo`, it looks lag-free to the seated player. When tried in March 2024, it was slightly delayed on other players' screens. For looks such as riding on another character's back, check a third person's screen too.
@@ -107,6 +107,6 @@ boost_example := class(creative_device):
 - Keeping a bouncer with a raised multiplier active in the air without checking how the height changes.
 
 ## Related
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [Player teleport, rotation changes and stasis](TeleportAndStasis.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)

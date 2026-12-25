@@ -159,6 +159,6 @@ checked_animation_player := class:
 もう一つ、再生直後のInterruptedを失敗とみなして、やり直さないようにしてください。
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
+- [Cinematic Sequenceデバイス](CinematicSequenceDevice.md)
+- [Pythonでのアニメ生成・リターゲットとLevel Sequenceのキー編集](AnimationAndSequencerPython.md)

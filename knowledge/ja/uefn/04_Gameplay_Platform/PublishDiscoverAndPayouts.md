@@ -29,7 +29,7 @@ Visibilityは3つあります。Listedはプロフィールに載って、Discov
 
 審査は、メタデータとアセット、島内のゲームプレイの2段階です。メタデータの違反は、理由がポータルとメールで届くので、直して再提出できます。
 
-提出時にジャンルの推奨が出ることがあります。自分の選択のままにしても、Epicが後で内容に合わせて変えることがあります。その場合はReleasesタブに通知が出て、次のリリースで「Set by Epic」と表示されます。ジャンルを変えると30日の待ちがあります。島ごとに1回だけ飛ばせます（[PublishingMetadataAndThumbnails](PublishingMetadataAndThumbnails.md)）。
+提出時にジャンルの推奨が出ることがあります。自分の選択のままにしても、Epicが後で内容に合わせて変えることがあります。その場合はReleasesタブに通知が出て、次のリリースで「Set by Epic」と表示されます。ジャンルを変えると30日の待ちがあります。島ごとに1回だけ飛ばせます（[公開時のメタデータ・サムネイル・動画の規格](PublishingMetadataAndThumbnails.md)）。
 
 状態はListed、Unlisted、Unpublishedです。1つの島コードで公開中にできるリリースは1つだけで、置き換えた古い版はUnpublishedになります。
 
@@ -58,7 +58,7 @@ Playtestsタブでは、非公開版のテスト用の島コードを作って�
 
 行には、Epicの編集枠（By Epic、Epic's Picks）、90日のRecently Played、For You、Sponsored、ジャンルの行、コレクションがあります。行と並びは年齢区分、機種、地域、個人化の許可で変わり、実験も常に行われています。
 
-サムネイルは自動で検査されます。避けるのは、無地やグラデーションの背景、手を入れていないスクリーンショットです。文脈なしに貼った武器やアイテムのアイコン、Epicのバッジを真似たものも同じです。島の中身を正しく表して、背景が実際の見た目に沿うものが良いです。文字やキャラクターで個性を出して、武器は使われている場面で見せましょう（[PublishingMetadataAndThumbnails](PublishingMetadataAndThumbnails.md)）。
+サムネイルは自動で検査されます。避けるのは、無地やグラデーションの背景、手を入れていないスクリーンショットです。文脈なしに貼った武器やアイテムのアイコン、Epicのバッジを真似たものも同じです。島の中身を正しく表して、背景が実際の見た目に沿うものが良いです。文字やキャラクターで個性を出して、武器は使われている場面で見せましょう（[公開時のメタデータ・サムネイル・動画の規格](PublishingMetadataAndThumbnails.md)）。
 
 検索は、キーワード一致と意味の近さの併用です。並びは、意味の近さ、一致、その時点のCCU、最近の検索回数などで決まります。
 
@@ -108,7 +108,7 @@ Overview、Engagement、In-Island Transactionsの3タブがあります。日次
 
 1日の予算と、1,000表示あたりの最大入札額を決めます。提出は希望開始日の2暦日前までです。入札は開始前日の23:59 UTCまで変えられて、オークションは毎日00:00 UTCに行われます。支払いは出た表示の分だけで、成果の保証はありません。
 
-表示先は、PlayStation、Xbox、PC、Android、iOS、iPadOSです。Nintendo Switch、クラウド配信、Fortnite.comには出ず、18歳未満にも出ません。上限やオークション、更新との関係は[SponsoredRowCampaigns](SponsoredRowCampaigns.md)にあります。
+表示先は、PlayStation、Xbox、PC、Android、iOS、iPadOSです。Nintendo Switch、クラウド配信、Fortnite.comには出ず、18歳未満にも出ません。上限やオークション、更新との関係は[スポンサー枠（Sponsored Row）のキャンペーン運用](SponsoredRowCampaigns.md)にあります。
 
 ## やってしまいがちなこと
 
@@ -117,5 +117,5 @@ Overview、Engagement、In-Island Transactionsの3タブがあります。日次
 自作アウトフィットを追加したり広げたりする前には、エンゲージメント報酬への影響を調べてください。ポータルの推定額は、確定額ではありません。
 
 ## 関連
-- [PublishingMetadataAndThumbnails](PublishingMetadataAndThumbnails.md)、[SponsoredRowCampaigns](SponsoredRowCampaigns.md)、[EntitlementsAndOffers](EntitlementsAndOffers.md)、[MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)
+- [公開時のメタデータ・サムネイル・動画の規格](PublishingMetadataAndThumbnails.md)、[スポンサー枠（Sponsored Row）のキャンペーン運用](SponsoredRowCampaigns.md)、[島内取引](EntitlementsAndOffers.md)、[島内取引のガイドライン照合とローカライズの公開条件](MonetizationGuidelineChecks.md)
 - 公式ドキュメント（2026-12-17時点）: [開発者プログラムFAQ](https://dev.epicgames.com/documentation/fortnite/fortnite-developer-program-faqs-in-fortnite)、[税務プロファイル](https://dev.epicgames.com/documentation/fortnite/tax-profile-setup-in-fortnite-creative)、[Creator Portalからの公開](https://dev.epicgames.com/documentation/fortnite/publishing-from-the-creator-portal-in-fortnite-creative)、[Discoverの仕組み](https://dev.epicgames.com/documentation/fortnite/how-discover-works-in-fortnite)、[エンゲージメント報酬](https://dev.epicgames.com/documentation/fortnite/engagement-payout-in-fortnite-creative)、[開発者ウォレット](https://dev.epicgames.com/documentation/fortnite/developer-wallet-in-fortnite)、[公開ページの機能](https://dev.epicgames.com/documentation/fortnite/publishing-page-features-in-fortnite-creative)、[アカウント単位の収益](https://dev.epicgames.com/documentation/fortnite/account-level-monetization-in-fortnite)、[スポンサー枠](https://dev.epicgames.com/documentation/fortnite/sponsored-campaigns-overview-in-fortnite)

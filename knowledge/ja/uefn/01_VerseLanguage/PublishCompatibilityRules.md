@@ -37,7 +37,7 @@ enumのclosed / openは、公開後に変えられない前提で選びます。
 
 closedは、列挙子の追加・削除・並べ替え・改名・open化がどれもできません。openは追加と並べ替えができて、削除と改名はできません。
 
-ただし、`@editable`のenumは、openでも途中への追加や並べ替えをせず、末尾に足してください。途中に足すと、レベルに置いた値がずれます（[02_SceneGraphDesign/EditableDesign](../02_SceneGraphDesign/EditableDesign.md)の9）。persistableの規則は[PersistableTypeRules](PersistableTypeRules.md)にまとめています。
+ただし、`@editable`のenumは、openでも途中への追加や並べ替えをせず、末尾に足してください。途中に足すと、レベルに置いた値がずれます（[02_SceneGraphDesign/EditableDesign](../02_SceneGraphDesign/EditableDesign.md)の9）。persistableの規則は[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)にまとめています。
 
 ### 4. アクセス
 アクセスは広げることはできますが、狭めることはできません。コンストラクタのアクセスも同じです。
@@ -84,15 +84,15 @@ v44.00のリリースノートとdigestでは、公開できるモノとまだ�
 | 公開できる | Scene Graphカメラ・camera modifier・modifier stack、Health / Damageパイプライン、Custom Player Character（Fort Player TemplateとCosmetic API）、移動のcomponent（`fort_locomotion`など`@experimental`が外れたもの） |
 | experimentalのまま（公開できない） | Scene Graph Input、Scene Graph Navigation、NPCへのoutfit（`guard_template`）、LootPools、FOVのcamera modifier（`fort_field_of_view_camera_modifier`）、`timer` / `playable`、`classifiable_subset` |
 
-`@experimental`が付いているかは、版ごとにdigestで確かめてください（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)の8）。
+`@experimental`が付いているかは、版ごとにdigestで確かめてください（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)の8）。
 
-v44.10でも変わったモノがあります。まず、新しい`timeline`クラス（`/Verse.org/Timeline`）は`@experimental`です。公開する島では使えない前提にしましょう（[TimerAndPlayable](TimerAndPlayable.md)の7）。
+v44.10でも変わったモノがあります。まず、新しい`timeline`クラス（`/Verse.org/Timeline`）は`@experimental`です。公開する島では使えない前提にしましょう（[timerとplayable](TimerAndPlayable.md)の7）。
 
-次に、永続データの読み込みに失敗すると、プレイヤーの参加も失敗するようになりました（[PersistableTypeRules](PersistableTypeRules.md)の6）。
+次に、永続データの読み込みに失敗すると、プレイヤーの参加も失敗するようになりました（[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)の6）。
 
 NPC動作のドライバーの`navigable`（digestの名前は`navigatable`）・`focus_interface`・`fort_leashable`は廃止されました。ただ、v44.10のdigestには宣言が残っています。v43.00で`@deprecated`だったので、非推奨から廃止へ順に進んだ例です。
 
-また、`/UnrealEngine.com/Temporary/SpatialMath`はexperimentalではありません。そのため、いきなり消さずに、非推奨の告知から段階的に移す運用です（[SpatialMathTypes](SpatialMathTypes.md)の5）。新しい名前の追加には`@available {MinUploadedAtFNVersion := ...}`を使います。その版以降にアップロードした島だけに見せるガードです（[NameResolutionAndModules](NameResolutionAndModules.md)）。
+また、`/UnrealEngine.com/Temporary/SpatialMath`はexperimentalではありません。そのため、いきなり消さずに、非推奨の告知から段階的に移す運用です（[2系統のSpatialMath](SpatialMathTypes.md)の5）。新しい名前の追加には`@available {MinUploadedAtFNVersion := ...}`を使います。その版以降にアップロードした島だけに見せるガードです（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
 
 ### 6. 言語バージョンでの非推奨
 非推奨の書き方は、まず保存したときの警告として出て、言語バージョンを上げるとエラーになります。古いサンプルを移植するときに、つまずきやすいところです。
@@ -134,7 +134,7 @@ old_effect_component<public> := class<final_super>(component):
 公開APIをabstract・非final・publicで始めると、後から狭めたくなっても戻せません。型を値として扱うつもりが無いのに`<castable>`を付けるのも、外せなくなるので避けましょう。
 
 ## 関連
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
-- [SpatialMathTypes](SpatialMathTypes.md)
-- [NameResolutionAndModules](NameResolutionAndModules.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
+- [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)
+- [2系統のSpatialMath](SpatialMathTypes.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)

@@ -184,7 +184,7 @@ set Layer.Priority = 10.0
 
 v44.00の`map_appearance`には、ミニマップを画面のどこに置くかの項目がありません。画面の下などに出したい場合は、自作のUIでレーダーを描いて、標準のミニマップと役割を分けましょう。
 
-`map_capture_source`は実際の景色を写します。暗い画面での扱いは[DarknessAndFlashlight](DarknessAndFlashlight.md)を見てください。
+`map_capture_source`は実際の景色を写します。暗い画面での扱いは[真っ暗な画面を作り、揺らぐ懐中電灯だけで照らす](DarknessAndFlashlight.md)を見てください。
 
 ## やりがちな失敗
 
@@ -193,5 +193,5 @@ v44.00の`map_appearance`には、ミニマップを画面のどこに置くか�
 - レイヤーを足すときは、Map Controllerデバイスの優先度も考えてください。
 
 ## 関連
-- [FortniteHUDControl](FortniteHUDControl.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Fortnite標準HUDの表示制御](FortniteHUDControl.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)

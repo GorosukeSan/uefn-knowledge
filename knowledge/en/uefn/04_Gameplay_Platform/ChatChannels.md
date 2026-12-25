@@ -95,5 +95,5 @@ room_chat_component<public> := class<final_super>(component):
 - Assuming the channel is connected without checking the `AddChatChannel` result.
 
 ## Related
-- [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md) (voice_channel for talking to AI NPCs)
+- [AI NPCs and conversations](ConversationsAndPersonaNpc.md) (voice_channel for talking to AI NPCs)
 - Official documentation (as of 2026-12-17): [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)

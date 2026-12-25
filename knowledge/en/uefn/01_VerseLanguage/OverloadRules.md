@@ -1,6 +1,6 @@
 # Overload rules (combinations of types that cannot be told apart)
 
-> Summary: Parameter types that "can receive the same value" cannot be overloaded under one name. Differences in effects only, in the order of named arguments only, or in the presence of default values only are also not allowed. An overloaded name cannot be passed as a function value. Only five operators can be defined, as functions named `operator'+'` and so on. Refer to this when adding functions with the same name or giving your own type operators. An ambiguous overload gives 3518 (→ [CompileErrorCodes](CompileErrorCodes.md)).
+> Summary: Parameter types that "can receive the same value" cannot be overloaded under one name. Differences in effects only, in the order of named arguments only, or in the presence of default values only are also not allowed. An overloaded name cannot be passed as a function value. Only five operators can be defined, as functions named `operator'+'` and so on. Refer to this when adding functions with the same name or giving your own type operators. An ambiguous overload gives 3518 (→ [Compile error numbers and workarounds](CompileErrorCodes.md)).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
@@ -82,7 +82,7 @@ abs_demo<public> := class:
 - Defining only `+` does not give you `set X += Y`. Write `set X = X + Y`.
 - Equality cannot be defined, but a struct whose fields are all comparable can be compared with `=` automatically.
 - The effects of an operator are those of the function. An operator marked `<decides>` can only be used in a failure context.
-- Your own operator is a function call, so it cannot be used in a field initializer (→ [ClassInitialization](ClassInitialization.md)).
+- Your own operator is a function call, so it cannot be used in a field initializer (→ [Class initialization](ClassInitialization.md)).
 - It must be visible where it is used. If you give an exported type operators, make the operators `<public>` too.
 - **Define them as functions directly in a module.** An `operator'+'` written as a class method or an extension method compiles but is not chosen by `A + B`. The number of parameters is not checked either, so use one for prefix and two for binary (the official docs say both points may change).
 ```verse
@@ -118,6 +118,6 @@ walker<public> := class:
 - Defining an operator as a class method and assuming `A + B` will call it.
 
 ## Related
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [InheritanceAndOverride](InheritanceAndOverride.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)
+- [Rules for inheritance, override, super and shadowing](InheritanceAndOverride.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

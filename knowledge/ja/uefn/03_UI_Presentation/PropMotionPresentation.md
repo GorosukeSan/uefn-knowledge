@@ -109,7 +109,7 @@ v43.12までは`DeltaTransform`が無く、`DeltaLocation` / `DeltaRotation`（`
 
 壊れた瞬間にエフェクトを出すだけなら、Verseは要りません。propのBlueprintで「Can Be Damaged」をYesにして、Blueprint Class Editorで「effects」を検索し、「Death Particles」にエフェクトを選びます。同じ所で音（Death Sound）も選べます（公式ドキュメント）。
 
-propの耐久力は、Prop Manipulatorデバイスの「Modify Prop Health」をYesにして、「Prop Health」に値を入れて決めます。デバイスは対象のpropに触れるように置くか、ゾーンの範囲で指定してください。ゾーンで指定すると範囲内のほかのpropも対象になるので、気を付けましょう（[SequencerSessionBehavior](SequencerSessionBehavior.md)の3）。
+propの耐久力は、Prop Manipulatorデバイスの「Modify Prop Health」をYesにして、「Prop Health」に値を入れて決めます。デバイスは対象のpropに触れるように置くか、ゾーンの範囲で指定してください。ゾーンで指定すると範囲内のほかのpropも対象になるので、気を付けましょう（[シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)の3）。
 
 ### 4. 動く床・回る障害物でプレイヤーを押したいなら、小道具移動装置
 
@@ -123,5 +123,5 @@ propの耐久力は、Prop Manipulatorデバイスの「Modify Prop Health」を
 - 浮遊を、Verseの毎フレーム`MoveTo`で作るのは避けましょう
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

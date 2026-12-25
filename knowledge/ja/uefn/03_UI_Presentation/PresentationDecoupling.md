@@ -66,5 +66,5 @@ UIの構造に依存する呼び出しは、`SetCountdownLocked(Player, Locked)`
 - 値が変わるたびに、毎回塗り直しています
 
 ## 関連
-- [UIStateSynchronization](UIStateSynchronization.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [UIとゲーム状態の同期](UIStateSynchronization.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)

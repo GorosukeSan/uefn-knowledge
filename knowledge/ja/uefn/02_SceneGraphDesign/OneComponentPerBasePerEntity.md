@@ -134,5 +134,5 @@ marker_installer_component<public> := class<final_super>(component):
 条件の基底を、action基底の派生として作るのも避けます。外したcomponentを別のentityへ付け直す前提の作り方も、44.00ではエラーログが出て、将来は禁止されます。
 
 ## 関連
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
+- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/CsvToLevelDataPipeline](../05_Tooling_AIWorkflow/CsvToLevelDataPipeline.md)

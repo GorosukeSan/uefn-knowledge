@@ -42,4 +42,4 @@
 - Judging looks or performance with `-dx11` left on.
 
 ## Related
-- [EditorLaunchAndMigration](EditorLaunchAndMigration.md), [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)
+- [Editor launch parameters and migrating assets between UE and UEFN](EditorLaunchAndMigration.md), [Why a check-in stops](CheckinBlockersAndValidation.md)

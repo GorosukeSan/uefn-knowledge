@@ -208,7 +208,7 @@ v44.00では、次の順で置きます。
 
 組み込みデバイスの設定は`CreativeDeviceSubsystem.SetClassicDeviceOption`を使います（値は`ListClassicDeviceOptions`のAllowedValuesから選びます）。テレポーターのグループと行き先グループは、`Knob_TeleporterGroup` / `Knob_TargetTeleporterGroup`で設定できました。
 
-アセットを選ぶオプションは、AllowedValuesが空で返って選べないことがあります（シネマティックシーケンスデバイスのSequence）。その場合も、Pythonの`actor.set_editor_property("sequence", level_sequence)`なら入ります（[SequencerAndAnimationPython](SequencerAndAnimationPython.md)）。
+アセットを選ぶオプションは、AllowedValuesが空で返って選べないことがあります（シネマティックシーケンスデバイスのSequence）。その場合も、Pythonの`actor.set_editor_property("sequence", level_sequence)`なら入ります（[PythonでSequencerとアニメーションを扱うときの制約と手順](SequencerAndAnimationPython.md)）。
 
 **Verse製デバイスの`@editable`は、`ObjectToolset.SetProperties`で書きます**（valuesはJSON文字列）。設定はデバイスの`Script`サブオブジェクトにあるので、`GetProperties(device, ["Script"])`でパスを得るか、`SetProperties(device, {"Script": {...}})`でデバイス越しに書きます。
 
@@ -226,7 +226,7 @@ v43.10では、`ActorToolset.AddComponent`にクラスのフルパス（`/Script
 
 Scene Graph componentの`?texture`のようなアセット参照も、v43.xでは`SetComponentProperty`に`{"refPath": "<アセット>"}`のJSONで渡します。パスの文字列だけだと拒否されます。
 
-`npc_spawner_device`型の`@editable`に、配置済みデバイスをv43.xの`SetComponentProperty {"refPath": actorPath}`で入れたら、「is not valid npc_spawner_device for property」で拒否されることがあります。一方、型ごとの実測（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）では具体型デバイスは書けています（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。拒否されたときは、Verseタグで探す書き方にします。
+`npc_spawner_device`型の`@editable`に、配置済みデバイスをv43.xの`SetComponentProperty {"refPath": actorPath}`で入れたら、「is not valid npc_spawner_device for property」で拒否されることがあります。一方、型ごとの実測（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)）では具体型デバイスは書けています（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。拒否されたときは、Verseタグで探す書き方にします。
 
 ## アセット複製
 
@@ -238,7 +238,7 @@ v42系では、`AssetTools.duplicate/move`で`EP_*`のprefabを複製・改名�
 
 ## PCGの生成物
 
-詳しくは[PcgAndSceneGraph](PcgAndSceneGraph.md)にあるので、ここでは要点だけです。
+詳しくは[PCGとScene Graph](PcgAndSceneGraph.md)にあるので、ここでは要点だけです。
 
 生成されたアクタやentityは、ボリュームのアウトライナーフォルダに入らず、ルートに出ます。フォルダ分けは生成のたびにやり直します。
 
@@ -269,8 +269,8 @@ v43.00の`SessionToolset.StartSession`は、起動前にダーティなパッケ
 - 小道具BPを`AddToSceneFromClass` / `AddToSceneFromAsset`で置こうとして時間を使う（Pythonの`spawn_actor_from_class`を使います）。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
-- [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)
-- [PcgAndSceneGraph](PcgAndSceneGraph.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)
+- [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)
+- [チェックインが止まる原因](CheckinBlockersAndValidation.md)
+- [PCGとScene Graph](PcgAndSceneGraph.md)

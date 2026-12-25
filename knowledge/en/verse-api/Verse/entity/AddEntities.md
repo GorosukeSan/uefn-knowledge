@@ -34,7 +34,7 @@ Choose the parent by lifetime. Children leave the scene together with their pare
 
 A child that already has a parent is detached from it and attached to the new one, and its own children move along. The components that moved end once and start over (v44.10). If they subscribe or create things in `OnBeginSimulation`, clean up in `OnEndSimulation`, or the number grows with every move.
 
-There is no error when the attachment does not happen. Passing the entity itself, or passing a parent to its own child, left the hierarchy unchanged (v44.00). Adding children to a `player` or `agent` is ignored too (v44.10). To make sure, check `Item.GetParent[] = Entity` as in the sample. To attach something to a person, add it to the character's entity ([PlayerEntity](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
+There is no error when the attachment does not happen. Passing the entity itself, or passing a parent to its own child, left the hierarchy unchanged (v44.00). Adding children to a `player` or `agent` is ignored too (v44.10). To make sure, check `Item.GetParent[] = Entity` as in the sample. To attach something to a person, add it to the character's entity ([Attaching things to a player](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
 
 For something only one person should see, call [SetPresentableToPlayers](SetPresentableToPlayers.md) before `AddEntities`.
 

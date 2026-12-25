@@ -37,7 +37,7 @@
 - Passing large arrays by value every time, or returning them by appending elements.
 
 ## Related
-- [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md)
-- [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
+- [Choosing among template islands and Feature Examples, and the flashing rules](FeatureExamplesAndTemplates.md)
+- [creative_prop assets, SpawnProp and swapping appearance](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/MutabilityAndContainers](../01_VerseLanguage/MutabilityAndContainers.md)
 - Official documentation (as of 2026-12-17): [Procedural Building template](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)

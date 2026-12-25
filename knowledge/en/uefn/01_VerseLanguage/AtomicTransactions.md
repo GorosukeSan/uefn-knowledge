@@ -44,13 +44,13 @@ shop_component<public> := class<final_super>(component):
             Print("could not purchase")
 ```
 (type-checked, v44.00)
-- Key point: an API that returns a `result` type can be converted to a failable expression, "fail if there is an error", with `R.GetSuccess[]`. Avoid double negatives such as `not R.GetError[]`. See also section 2-1 of [VersionMigration](VersionMigration.md).
+- Key point: an API that returns a `result` type can be converted to a failable expression, "fail if there is an error", with `R.GetSuccess[]`. Avoid double negatives such as `not R.GetError[]`. See also section 2-1 of [Verse API migration when updating UEFN versions](VersionMigration.md).
 
 ### 2. If no_rollback is mixed in, write "pre-check, consume, refund on failure" by hand
 Example: if spending currency is no_rollback, write the compensation steps: first check that the grant is possible, then consume, then refund if the grant fails.
 
 ### 3. Collapse persistent data into "one write"
-Do not save the coin subtraction and the unlock flag separately. Put both in a new save record and do `set SaveData[Player] = NewData` exactly once (see [SaveDataPatterns](SaveDataPatterns.md)). If a later step (such as auto-equip) fails, do not cancel the purchase itself; express it with a result enum (a value such as "purchased, equip failed").
+Do not save the coin subtraction and the unlock flag separately. Put both in a new save record and do `set SaveData[Player] = NewData` exactly once (see [Reading, writing and changing the schema of save data](SaveDataPatterns.md)). If a later step (such as auto-equip) fails, do not cancel the purchase itself; express it with a result enum (a value such as "purchased, equip failed").
 
 ### 4. A failure undoes `set` too
 - If a `<decides><transacts>` function fails after a `set`, all earlier `set`s are undone. Writing "subtract first, then check balance >= 0" needs no manual rollback.
@@ -74,8 +74,8 @@ wallet<public> := class:
             Print("not enough gold (have {Gold})")
 ```
 (type-checked, v44.00)
-- Conversely, a record you want to keep even on failure (such as an attempt counter) disappears if you put it inside the failure context (see [FailableRollback](FailableRollback.md)).
-- An expression containing `set` can only be used in a `<transacts>` context. State `<transacts>` explicitly on functions that change state. A function with no specifier is no_rollback (see section 6 of [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- Conversely, a record you want to keep even on failure (such as an attempt counter) disappears if you put it inside the failure context (see [Rollback in failure contexts](FailableRollback.md)).
+- An expression containing `set` can only be used in a `<transacts>` context. State `<transacts>` explicitly on functions that change state. A function with no specifier is no_rollback (see section 6 of [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 - Subscribe / Cancel also take part in transactions. `subscribable.Subscribe` (implemented by `event`, `proxy_listenable` and device listenables) and `cancelable.Cancel` are both `<transacts>` (rollback-capable), can be called inside a failure context, and are rolled back on failure. In v44.10 sessions, a Subscribe inside a failed condition was not registered, and a Cancel inside a failed condition left the subscription in place. It reads better to store subscriptions and cancelables outside the failure context.
 
 ## Anti-patterns
@@ -83,8 +83,8 @@ wallet<public> := class:
 - Trying to put a no_rollback operation in a `<decides><transacts>` function (the build fails with 3512).
 
 ## Related
-- [FailableRollback](FailableRollback.md)
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [SubscriptionLifecycle](SubscriptionLifecycle.md)
+- [Rollback in failure contexts](FailableRollback.md)
+- [Reading, writing and changing the schema of save data](SaveDataPatterns.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Managing the cancelable from Subscribe](SubscriptionLifecycle.md)
 - [`SceneGraphItemPatterns.md`](../02_SceneGraphDesign/SceneGraphItemPatterns.md)

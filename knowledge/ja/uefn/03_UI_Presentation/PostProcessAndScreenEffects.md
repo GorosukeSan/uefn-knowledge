@@ -35,7 +35,7 @@ PPマテリアルで、`SilhouetteStencilIndex`と同じCustom Depth Stencilの�
 
 親マテリアルがコレクション参照になるので、MIの値はもう効きません。PPのオンとオフは、これまでどおりPPボリュームの重みで切り替えます。
 
-UMGのマテリアルでも、MIの静的スイッチ（MPCを使う / 使わない）がfalseだとMPCの値を読まず、アニメが画面に効きません。また、v44.00の時点ではVerseからMPCを書くAPIが無いので、シーケンス側で打ちます（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）。
+UMGのマテリアルでも、MIの静的スイッチ（MPCを使う / 使わない）がfalseだとMPCの値を読まず、アニメが画面に効きません。また、v44.00の時点ではVerseからMPCを書くAPIが無いので、シーケンス側で打ちます（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）。
 
 ### 4. PPはAIの画像取得に写らない。確認の手段を変える
 
@@ -62,5 +62,5 @@ UMGのマテリアルでも、MIの静的スイッチ（MPCを使う / 使わな
 - 区画の間でメンバーを複製したら、Stencilの番号を確認してください。
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)

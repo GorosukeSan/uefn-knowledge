@@ -23,7 +23,7 @@ if (First := Items[0], Second := Items[1]):   # with commas both are usable
 ### 2. Evaluation of `and` / `or` / `not`
 - `and` does not evaluate the right side if the left fails, and `or` does not evaluate the right side if the left succeeds. Put expensive checks on the right. `and` binds tighter than `or`.
 - Unlike unary `-`, `not` binds more loosely than comparisons and more tightly than `and` / `or`. `not A = B` is `not (A = B)`, and `not A = B and C = D` is `(not (A = B)) and (C = D)`. To avoid misreading, writing `not (A = B)` with parentheses is recommended.
-- Side effects inside `not` do not remain whether the inside succeeds or fails (-> [FailableRollback](FailableRollback.md)).
+- Side effects inside `not` do not remain whether the inside succeeds or fails (-> [Rollback in failure contexts](FailableRollback.md)).
 
 ### 3. case
 - The usable types are only int, logic, char, string and enum (and refinement types). It cannot be used with float, objects or tuples.
@@ -77,7 +77,7 @@ phase_presenter<public> := class:
 (type-checked, v44.00)
 
 ### 4. Division of roles between for and loop
-- `break` is only inside `loop`. You cannot leave a for midway. If you want only the first match, `return` or use `first` (see section 5 of [FailableIdioms](FailableIdioms.md)).
+- `break` is only inside `loop`. You cannot leave a for midway. If you want only the first match, `return` or use `first` (see section 5 of [Small idioms for failable expressions](FailableIdioms.md)).
 - There is no `continue`. Write a filter in the for header.
 ```verse
 using { /Verse.org/Simulation }
@@ -120,7 +120,7 @@ round_rewarder<public> := class:
 - `for (Index -> Element : array)` takes position and element together, and for a map, key and value.
 
 ### 5. `return` only in tail position
-`return` can be placed only where it is the last operation leaving the scope. An early return inside an if is possible, but it cannot be embedded in the middle of an expression. It cannot be written inside branch (3556; see section 5 of [ConcurrencyRules](ConcurrencyRules.md)), defer (see [DeferCleanup](DeferCleanup.md)) or a class block (see section 3 of [ClassInitialization](ClassInitialization.md)). A `return` inside a spawn gives 3551.
+`return` can be placed only where it is the last operation leaving the scope. An early return inside an if is possible, but it cannot be embedded in the middle of an expression. It cannot be written inside branch (3556; see section 5 of [Concurrency rules](ConcurrencyRules.md)), defer (see [Centralizing cleanup with defer](DeferCleanup.md)) or a class block (see section 3 of [Class initialization](ClassInitialization.md)). A `return` inside a spawn gives 3551.
 
 ### 6. Semicolons and commas
 `(1; 2)` evaluates in order and yields the last value; `(1, 2)` is a tuple. Writing `F(Log(); 42)` in function arguments becomes `F(42)` after Log. Mixing commas and semicolons in a for header or `array{}` is an error.

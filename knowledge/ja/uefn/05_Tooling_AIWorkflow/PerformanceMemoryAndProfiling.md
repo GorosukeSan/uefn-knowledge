@@ -51,7 +51,7 @@ MCPの`ValkyrieFortniteToolset.MemoryCalculationToolset`は、計算済みの結
 
 自作アセットはLODを下げて、同じアセットを使い回します（木を100本置くなら、5種類を複製します）。HLODは遠くから見える物だけにして、分けて表示する構成にはデータレイヤーを使います。
 
-自作メッシュの複雑さは、メッシュエディタのNanite SettingsにあるKeep Triangle Percentで下げます。静的メッシュの頂点数の警告には従ってください（[EditorLaunchAndMigration](EditorLaunchAndMigration.md)）。
+自作メッシュの複雑さは、メッシュエディタのNanite SettingsにあるKeep Triangle Percentで下げます。静的メッシュの頂点数の警告には従ってください（[エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)）。
 
 ### 4. Memory Snapshot（実行中のメモリの内訳）
 実行中の内訳を見るときは、Spatial ProfilerのMemory Usageを選んで、Take Snapshotします。使うには、Launch SessionのメニューのMonitor Performanceをオン（デフォルト）にして、セッションを始める前に有効にしておいてください。
@@ -99,7 +99,7 @@ Timing Insightsは、実行中の島を記録してフレームごとに分解�
 
 Verseはサーバーで動くので、Verse Insightsで記録する前に、対象をServerにしてください。サーバーのVerseが重いと、フレームレートは落ちないまま「ドアが遅れて開く」ような反応の遅れになります。
 
-Verse Insightsは、起動オプションのUse Verse VMをオンにして始めます（項目がない版では、何もしなくても使えます。[UseVerseVmOption](UseVerseVmOption.md)）。広くてスタックの下にあるイベントを選んで、TimersのIncl / Excl、Calleesの順で見ましょう。
+Verse Insightsは、起動オプションのUse Verse VMをオンにして始めます（項目がない版では、何もしなくても使えます。[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](UseVerseVmOption.md)）。広くてスタックの下にあるイベントを選んで、TimersのIncl / Excl、Calleesの順で見ましょう。
 
 熱い経路の終点が組み込み関数でも、普通は呼びすぎている呼び出し元の方に問題があります。1回の仕事を減らすか、毎フレームではなく1秒に数回にします。直したら、同じ条件で記録し直してください。
 
@@ -158,7 +158,7 @@ HLODは、遠くのアクターの塊を1つのメッシュにまとめる仕組
 
 データレイヤーは、アクターを層に分けて、実行中に読み込み・有効化・解放する仕組みです。SequencerのData Layerトラックからも制御できます。
 
-大量の静的な景色をScene GraphとPCGで作るときは、packed meshでentity数を抑えましょう（[PcgAndSceneGraph](PcgAndSceneGraph.md)）。
+大量の静的な景色をScene GraphとPCGで作るときは、packed meshでentity数を抑えましょう（[PCGとScene Graph](PcgAndSceneGraph.md)）。
 
 ### 8. 描画呼び出し（Draw Call）
 数えるには、Spatial ProfilerのDraw Call Countを選んでRecordします。プラットフォームやNaniteで大きく変わるので、編集モードではなくプレイ中に取ってください。ゲーム内のSettings > Game UIにあるRuntime Performance Statsでも出せます。
@@ -200,5 +200,5 @@ AIの作業でエディタが固まって、測定が乱れることがありま
 - 1回の記録で出た、熱い経路の終点の組み込み関数を疑う（直すのは呼び出し元です）。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)、[PcgAndSceneGraph](PcgAndSceneGraph.md)、[UseVerseVmOption](UseVerseVmOption.md)、[EditorLaunchAndMigration](EditorLaunchAndMigration.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)、[PCGとScene Graph](PcgAndSceneGraph.md)、[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](UseVerseVmOption.md)、[エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)
 - 公式ドキュメント（2026-12-17時点）: [メモリ管理](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite)、[Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite)、[Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite)、[ストリーミングとHLOD](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite)、[Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)、[描画呼び出しを減らす](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)

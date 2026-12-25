@@ -37,7 +37,7 @@ PaintMesh(E:entity, Tint:color, Glow:float):void =
 
 生成クラスでは、スカラーは`var X:float`、ベクトルは`var X:color`、テクスチャは`var X:texture`になります。どれも`@editable`にはなりません。MIの生成クラスは親Mのクラスを継承していて、パラメータはMの側に出ます。
 
-ピースごとに新しいMIを作って全パラメータを詰める方式は、多数のインスタンスを実行時に毎回作っても、問題なく動きました（[MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)）。
+ピースごとに新しいMIを作って全パラメータを詰める方式は、多数のインスタンスを実行時に毎回作っても、問題なく動きました（[マテリアルの平面クリップでメッシュを疑似的に切る](MeshSlicingWithMaterialClip.md)）。
 
 割り当て済みのインスタンスのvarを後から書き換えた場合も、実行時エラーにはならず、見た目に反映されます（v43.00のセッションで、空の球の色を昼、夕方、夜と切り替えたとき）。これは`mesh_component`の素材スロットに入れた場合の話です。`creative_prop.SetMaterial`では、同じインスタンスを書き換えても変わりません（7）。
 
@@ -100,7 +100,7 @@ WPOでは、メッシュの中にたたんだ形を入れておき、一瞬だ�
 
 箱の表面を外向きにだけふくらませる、凸凹のグリッチも作れます。各面を細かく分けた箱（例10 × 10）を用意し、頂点を中心から外の向きに、sinの積の和の正の部分で動かします。量が世界の位置だけで決まるので、面の境目の頂点もそろって動き、割れ目ができません。WPOでは法線が変わらず陰影で凸凹が見えないため、輪郭が動く大きさ（箱の半分くらいの幅・高さ）にして、ふくらんだ所を少し光らせます。軸を斜めに混ぜないと、格子の水玉模様に見えます。
 
-平面クリップ（Masked + Opacity Mask）と裏面の塗りで、メッシュを切ったように見せる方法は[MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)にまとめています。
+平面クリップ（Masked + Opacity Mask）と裏面の塗りで、メッシュを切ったように見せる方法は[マテリアルの平面クリップでメッシュを疑似的に切る](MeshSlicingWithMaterialClip.md)にまとめています。
 
 レベルを大きく移動した場合は、ワールド座標の定数（中心座標など）を持つマテリアルや、露出・ポストプロセスボリュームも追従させてください。忘れると、移動後に真っ暗になったり、ポストプロセスが一部効かなくなったりします。
 
@@ -180,7 +180,7 @@ prop_material_device := class(creative_device):
 
 ### 8. パラメータをシーケンスで打つ（MPC）と、MCPでのマテリアル生成の癖
 
-ポストプロセスのパラメータをシーケンスで打つ場合は、MPCに置き換えてMPCトラックにキーを打ちます（手順は[PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)）。UMGのマテリアルでも、MIの静的スイッチ（MPCを使う）がfalseだと、MPCの値を読みません。
+ポストプロセスのパラメータをシーケンスで打つ場合は、MPCに置き換えてMPCトラックにキーを打ちます（手順は[ポストプロセスと画面効果](PostProcessAndScreenEffects.md)）。UMGのマテリアルでも、MIの静的スイッチ（MPCを使う）がfalseだと、MPCの値を読みません。
 
 MCPでの生成には次の癖があります。
 
@@ -188,7 +188,7 @@ MCPでの生成には次の癖があります。
 - `CaptureAssetImage`のサムネイルは、本物のレンダとは限りません（テクスチャが素のまま出ました）。`GetStatistics`でコンパイルを確認して、render targetに描いて書き出します。floatのrender targetはEXRになって読めないので、8bitにしてください。
 - UMGのVerseフィールドにcolorやmaterial型を足すと、ウィジェットを作る所で初期値が無いため3600になります。作る所で初期化してください。アイコンはmaterialのテクスチャパラメータにすると、円形クリップもmaterial側でできます。
 
-空や板などの自発光の暗さと、Blend_Overlayのクランプは[LightingAndNonLumen](LightingAndNonLumen.md)を見てください。
+空や板などの自発光の暗さと、Blend_Overlayのクランプは[ライティング・露出・画質別の出し分け](LightingAndNonLumen.md)を見てください。
 
 ### 9. パラメータ名・既製マテリアルの流用・リプレイ
 
@@ -209,7 +209,7 @@ MCPでの生成には次の癖があります。
 - 色だけ入れた新しいインスタンスに差し替えると、他のパラメータがデフォルト値に戻ります。
 
 ## 関連
-- [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
+- [マテリアルの平面クリップでメッシュを疑似的に切る](MeshSlicingWithMaterialClip.md)
+- [ライティング・露出・画質別の出し分け](LightingAndNonLumen.md)
+- [Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)
+- [ポストプロセスと画面効果](PostProcessAndScreenEffects.md)

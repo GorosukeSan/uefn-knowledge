@@ -96,7 +96,7 @@ DisposeLater(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable)
 
 退出したときとOnEndSimulationでそのeventをSignalすれば、まとめて解除できます。
 
-別の方法として、プレイヤー単位のオブジェクトにCancelablesとDisposedEventを持たせることもできます。他のcomponentは`race: Controller.DisposedEvent.Await() / loop: ...`と書きます（[PerPlayerEntityPattern](PerPlayerEntityPattern.md)）。
+別の方法として、プレイヤー単位のオブジェクトにCancelablesとDisposedEventを持たせることもできます。他のcomponentは`race: Controller.DisposedEvent.Await() / loop: ...`と書きます（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)）。
 
 ### 4. 参加の通知は「既存プレイヤーを先に流してから」サブスクライブする
 
@@ -167,5 +167,5 @@ interfaceに、eventの初期値とOnRoundEndedの中身まで書いています
 
 ## 関連
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)

@@ -179,7 +179,7 @@ sequence_prop_visibility_device := class(creative_device):
 
 短い表示切り替えは、画面に出ないこともあります。数フレームだけの表示や、ごく短い時間の拡大縮小が見えなかったことがあります。
 
-NiagaraのUser値も同じです（[NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)の7）。
+NiagaraのUser値も同じです（[Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)の7）。
 
 ### 6. 「プレイヤーによる起動」がオンのトリガーはシーケンス以外でも動く
 
@@ -197,7 +197,7 @@ NiagaraのUser値も同じです（[NiagaraAndCharacterVFX](NiagaraAndCharacterV
 - 毎フレーム位置を書き込んでも、滑らかな動きにはなりません
 
 ## 関連
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [ポストプロセスと画面効果](PostProcessAndScreenEffects.md)
+- [Pythonでのアニメ生成・リターゲットとLevel Sequenceのキー編集](AnimationAndSequencerPython.md)
+- [キャラクターのアニメ再生](CharacterAnimationPlayback.md)
+- [Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)

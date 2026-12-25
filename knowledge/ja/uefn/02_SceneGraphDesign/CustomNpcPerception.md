@@ -101,7 +101,7 @@ enumに「倒れた」を足して、頭脳の`race`に倒れるイベントを�
 追跡中・調査中・警戒中の`logic`を並べてしまうことです。見た目のcomponentが状態を書き換えるのも避けてください。見つけた瞬間に切り替えて、見えなくなった瞬間に見失う作りも、挙動が落ち着きません。
 
 ## 関連
-- [PerceptionApi](PerceptionApi.md)
-- [NavigationFindPath](NavigationFindPath.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Perception API](PerceptionApi.md)
+- [Scene Graph Navigationの経路探索](NavigationFindPath.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)
 - [03_UI_Presentation/LightingAndNonLumen](../03_UI_Presentation/LightingAndNonLumen.md)

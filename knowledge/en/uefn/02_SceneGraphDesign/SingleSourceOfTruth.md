@@ -93,6 +93,6 @@ Open and press both go through the same `CanUse`. When the condition changes, fi
 - Reusing one field for values in different units.
 
 ## Related
-- [DataDrivenSettings](DataDrivenSettings.md)
-- [EditableDesign](EditableDesign.md)
-- [PlayerStateTags](PlayerStateTags.md)
+- [Data-driven settings](DataDrivenSettings.md)
+- [@editable design](EditableDesign.md)
+- [Player state tags](PlayerStateTags.md)

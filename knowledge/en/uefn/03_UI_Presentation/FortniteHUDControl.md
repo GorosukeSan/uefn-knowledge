@@ -71,11 +71,11 @@ hud_demo_device<public> := class(creative_device):
 - If the elements to hide are converted from a group of `@editable` logic values (checkboxes) into a `hud_element_identifier` array, they can be chosen in the level.
 - Identifiers with spelling variants exist in **both** forms in the digest (`creative_hud_identifier_shileds` and `creative_hud_identifier_shields`, `creative_hud_identifier_mimimap` and `creative_hud_identifier_minimap`). In a v43.00 session, hiding worked with the correct spellings (`shields` / `minimap`) alone. Do not use the misspelled ones.
 - A standard set for guidance: health (`health` / `health_numbers` / `shields` / `shield_numbers`), minimap (`minimap` / `map_prompts`), building (`build_menu` / `crafting_resources`), team info (`team_info` / `player_count` / `elimination_counter`), round (`round_info` / `round_timer` / `storm_timer` / `storm_notifications`), experience (`experience_level` / `experience_supercharged` / `experience_ui`) and pickups (`pickup_stream`), chosen with a group of `@editable` logic values. After hiding for all existing players, hide for players who arrive via `Playspace.PlayerAddedEvent().Await()` too.
-- To show a small per-player label at the bottom right (such as the current area name), keep one `canvas` + `text_block` per player with `canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}` and rewrite it with `SetText` (the anchor of [VerseOnlyUI](VerseOnlyUI.md) set to (1,1); for an area-name delivery example see [02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)).
+- To show a small per-player label at the bottom right (such as the current area name), keep one `canvas` + `text_block` per player with `canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}` and rewrite it with `SetText` (the anchor of [UI without a WBP](VerseOnlyUI.md) set to (1,1); for an area-name delivery example see [02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)).
 
 ### 4. When moving between places: "restore the previous → hide the new"
 - In the reverse order it is restored right after being hidden.
-- If another process restores in the same frame, re-check after `Sleep(0.0)` that the player is still active and in the target area, and hide again ([UIStateSynchronization](UIStateSynchronization.md)). Showing for one frame is acceptable.
+- If another process restores in the same frame, re-check after `Sleep(0.0)` that the player is still active and in the target area, and hide again ([Synchronizing UI with game state](UIStateSynchronization.md)). Showing for one frame is acceptable.
 - A forced teleport or applying a device can bring the HUD back. Keep re-hiding until it settles (landing, apply finished).
 
 (type-checked, v44.00)
@@ -114,7 +114,7 @@ hud_move_device<public> := class(creative_device):
 
 ### 6. A hide is dropped by the HUD rebuild right after joining: re-apply after things settle
 - When you hide the status displays but keep the hotbar right after joining (at the same time as the respawn notification), the minimap can come back. The client log then shows "Tried to Add an already active Scene: UIScene_BRGameUI_Minimap". Re-apply only the HUD after the appearance settles (0.5 seconds). If you manage the reasons for hiding by Key and let the same Key replace itself, applying it repeatedly does not stack.
-- Re-applying audio (Audio Mixer) fades other people who hear the same mix, so keep it separate ([AudioDevices](AudioDevices.md)).
+- Re-applying audio (Audio Mixer) fades other people who hear the same mix, so keep it separate ([Audio Devices](AudioDevices.md)).
 
 ### 7. The nameplate above other players' heads is not a HUD element
 - The standard player name above the head stays even if you hide the standard HUD. Verse has no switch API (and `hud_element_identifier` has none either; v43.00 digest). The setting is in island settings and the class designer. The class designer's name setting takes effect on the class of the person "whose name is being seen" (according to its tooltip).
@@ -138,7 +138,7 @@ hud_move_device<public> := class(creative_device):
 - Hiding everything at once with `creative_hud_identifier_all` and losing the interact prompt.
 
 ## Related
-- [UIStateSynchronization](UIStateSynchronization.md)
-- [AudioDevices](AudioDevices.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
-- [VerseOnlyUI](VerseOnlyUI.md)
+- [Synchronizing UI with game state](UIStateSynchronization.md)
+- [Audio Devices](AudioDevices.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)
+- [UI without a WBP](VerseOnlyUI.md)

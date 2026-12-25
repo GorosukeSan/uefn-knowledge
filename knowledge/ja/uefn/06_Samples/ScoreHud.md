@@ -149,7 +149,7 @@ mapへの書き込みは失敗する可能性がある式なので、`if`など�
         set Scores = map{}
         set Labels = map{}
 ```
-ゲームが終わって始め直されると、`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Labels`に前の分が残っていると「作ってある」と見なされ、得点が出ません。`Scores`が残っていると、前のゲームの点から始まります。
+ゲームが終わって始め直されると、`OnBegin`がもう一度走ることがあります（[エフェクト指定子とno_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Labels`に前の分が残っていると「作ってある」と見なされ、得点が出ません。`Scores`が残っていると、前のゲームの点から始まります。
 
 ## 置き方
 1. レベルに`score_hud_device`を置きます。

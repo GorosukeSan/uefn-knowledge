@@ -59,5 +59,5 @@ life_visual_component<public> := class<final_super>(component):
 - Repainting every time the value changes.
 
 ## Related
-- [UIStateSynchronization](UIStateSynchronization.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Synchronizing UI with game state](UIStateSynchronization.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)

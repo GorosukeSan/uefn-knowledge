@@ -35,7 +35,7 @@ relocator_component<public> := class<final_super>(component):
 ## 使い分け
 親からのずれで考えるなら`SetLocalTransform`が楽です。時間をかけてなめらかに動かすなら、毎フレームこの関数を呼ぶより、[keyframed_movement_component](../keyframed_movement_component/README.md)に動きを渡す方が簡単です。
 
-人の位置もこの関数で移せますが、移せなかったことが失敗として分かる`TeleportTo[]`を先に使います。どちらも、行き先が床から浮いていると、出発した側へ引き戻されることがあります。行き先は床の高さに合わせ、着いた位置を確かめてください（[TeleportAndStasis](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)の1）。
+人の位置もこの関数で移せますが、移せなかったことが失敗として分かる`TeleportTo[]`を先に使います。どちらも、行き先が床から浮いていると、出発した側へ引き戻されることがあります。行き先は床の高さに合わせ、着いた位置を確かめてください（[プレイヤーのテレポート・向き変更・スタシス](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)の1）。
 
 ## 動きと注意点
 キャラクターの`entity`に書くと、視点の向きも一緒に変わります（v44.00のリリースノート）。

@@ -1,10 +1,10 @@
 # MCP write support per @editable type (measured on v43.00)
 
-> Summary: The master list of results from writing a Verse component's @editable fields per type through MCP (EntityToolset / ObjectToolset) and reading them back. It covers materials, meshes, textures, Niagara, entities, components, devices, class references, nested classes and arrays. Check it before deciding the types of components that will be filled automatically. Design guidance is in [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md).
+> Summary: The master list of results from writing a Verse component's @editable fields per type through MCP (EntityToolset / ObjectToolset) and reading them back. It covers materials, meshes, textures, Niagara, entities, components, devices, class references, nested classes and arrays. Check it before deciding the types of components that will be filled automatically. Design guidance is in [Designing @editable fields that MCP can set](McpFriendlyEditableDesign.md).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- The results on this page are for `SetComponentProperty` on v43.00. The v44.00 tool list does not have it; pass the component as `instance` to `ObjectToolset` instead ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- The results on this page are for `SetComponentProperty` on v43.00. The v44.00 tool list does not have it; pass the component as `instance` to `ObjectToolset` instead ([What MCP can and cannot do](McpCapabilityMatrix.md)).
 - On v42, unset asset references and device references could not be created through MCP and needed human editor work. Behavior changed in v43.00, so every type was measured again.
 - `SetComponentProperty` may return no error even when the write failed (nested classes). You do not notice the failure unless you read it back.
 
@@ -82,6 +82,6 @@ call("EditorToolset.ObjectToolset", "GetProperties", {"instance": w["counter90"]
 - Making an abstract-type @editable such as `?creative_device_base` a target of automatic filling.
 
 ## Related
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [Designing @editable fields that MCP can set](McpFriendlyEditableDesign.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md)
 - [04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)

@@ -1,7 +1,7 @@
 # Fortnite（`/Fortnite.com`）の API 目次
 
 > 要約: キャラクター、デバイス、アイテム、画面など、Fortniteに固有のVerseの型と関数の一覧です。`/Fortnite.com`の中を、モジュールごとに並べています。
-> 対象: UEFN v44.10 ／ モジュール:
+> 対象: UEFN v44.10
 
 ## `/Fortnite.com/Input`
 

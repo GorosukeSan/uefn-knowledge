@@ -11,17 +11,17 @@ Problem-solving notes for UEFN and Verse. One topic per file; each category's `_
 | Task or symptom | Read first |
 |---|---|
 | I want a sample I can use as is | [06 Samples](uefn/06_Samples/_Index.md) |
-| Writing Verse in general | [CodingConventions](uefn/01_VerseLanguage/CodingConventions.md) → [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) → [EffectSpecifiersAndNoRollback](uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md) → [ConcurrencyRules](uefn/01_VerseLanguage/ConcurrencyRules.md) |
-| Look up a compile error number | [CompileErrorCodes](uefn/01_VerseLanguage/CompileErrorCodes.md) |
-| Look up an error message from a log | [ErrorLogIndex](uefn/05_Tooling_AIWorkflow/ErrorLogIndex.md) |
-| No error, but it does not behave as expected | [RuntimeSymptoms](uefn/01_VerseLanguage/RuntimeSymptoms.md) |
-| "It reports success, but the value or position does not change" | [FailableRollback](uefn/01_VerseLanguage/FailableRollback.md) |
-| Make "consume + grant" all-or-nothing | [AtomicTransactions](uefn/01_VerseLanguage/AtomicTransactions.md) |
-| Events, subscriptions, ending tasks | [EventAndTaskSemantics](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [SubscriptionLifecycle](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [RaceSyncBranch](uefn/01_VerseLanguage/RaceSyncBranch.md) |
-| Designing save data (persistence) | [SaveDataPatterns](uefn/01_VerseLanguage/SaveDataPatterns.md) → [PersistableTypeRules](uefn/01_VerseLanguage/PersistableTypeRules.md) → [WeakMapScopes](uefn/01_VerseLanguage/WeakMapScopes.md) |
-| Changing code of an island that is already published | [PublishCompatibilityRules](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
-| Porting code from an older UEFN version | [VersionMigration](uefn/01_VerseLanguage/VersionMigration.md) |
-| Decide how to build entities and components | [ComponentLifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [OneComponentPerBasePerEntity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [SceneEventRouting](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
+| Writing Verse in general | [Verse coding conventions](uefn/01_VerseLanguage/CodingConventions.md) → [Rollback in failure contexts](uefn/01_VerseLanguage/FailableRollback.md) → [Effect specifiers and no_rollback](uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md) → [Concurrency rules](uefn/01_VerseLanguage/ConcurrencyRules.md) |
+| Look up a compile error number | [Compile error numbers and workarounds](uefn/01_VerseLanguage/CompileErrorCodes.md) |
+| Look up an error message from a log | [Where to see error logs, and an index by log message](uefn/05_Tooling_AIWorkflow/ErrorLogIndex.md) |
+| No error, but it does not behave as expected | [Runtime symptoms and their causes](uefn/01_VerseLanguage/RuntimeSymptoms.md) |
+| "It reports success, but the value or position does not change" | [Rollback in failure contexts](uefn/01_VerseLanguage/FailableRollback.md) |
+| Make "consume + grant" all-or-nothing | [Atomic updates with transactions](uefn/01_VerseLanguage/AtomicTransactions.md) |
+| Events, subscriptions, ending tasks | [Semantics of event and task](uefn/01_VerseLanguage/EventAndTaskSemantics.md) → [Managing the cancelable from Subscribe](uefn/01_VerseLanguage/SubscriptionLifecycle.md) → [Using race / sync / branch and where they bite](uefn/01_VerseLanguage/RaceSyncBranch.md) |
+| Designing save data (persistence) | [Reading, writing and changing the schema of save data](uefn/01_VerseLanguage/SaveDataPatterns.md) → [Requirements for persistable types and rules for schema changes](uefn/01_VerseLanguage/PersistableTypeRules.md) → [Choosing a weak_map key](uefn/01_VerseLanguage/WeakMapScopes.md) |
+| Changing code of an island that is already published | [Compatibility rules after publishing](uefn/01_VerseLanguage/PublishCompatibilityRules.md) |
+| Porting code from an older UEFN version | [Verse API migration when updating UEFN versions](uefn/01_VerseLanguage/VersionMigration.md) |
+| Decide how to build entities and components | [Component lifecycle](uefn/02_SceneGraphDesign/ComponentLifecycle.md) → [Attaching several components of the same base to one entity](uefn/02_SceneGraphDesign/OneComponentPerBasePerEntity.md) → [Routing scene_event](uefn/02_SceneGraphDesign/SceneEventRouting.md) |
 | Look up one API: when to use it, when it fails, how it behaves | [Verse API reference](verse-api/README.md) |
 
 ## Categories

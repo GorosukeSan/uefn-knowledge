@@ -10,7 +10,7 @@ v44.10にも、同じ働きをする代わりのモディファイアはあり�
 
 動きの急な変化を和らげたいだけなら、[fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)の`BoomLengthInterpolationSettings`や、[fort_collision_push_camera_modifier](../fort_collision_push_camera_modifier/README.md)の`PushInterpolationSettings`が使えます。腕の長さや壁から押し出す動きに、[臨界減衰](../fort_critical_damper_camera_value_interpolation_settings/README.md)の補間を掛けられます。ただし、カメラの回転そのものをなめらかにする設定ではありません。
 
-カメラ全体の組み立て方は[SceneGraphCamera](../../../uefn/03_UI_Presentation/SceneGraphCamera.md)にまとめています。
+カメラ全体の組み立て方は[Scene Graphカメラ](../../../uefn/03_UI_Presentation/SceneGraphCamera.md)にまとめています。
 
 ## 宣言（v43.12まで）
 ```verse

@@ -125,7 +125,7 @@ Conditionの実行先に`UserWidget.PlaySound`を使うと、コンパイルで�
 ### 7. MCPで扱えないUMG要素
 v43では、UMGアニメーションのトラックとキーは扱えません。Render Transformのキーは、読むこともできません。
 
-WBPの画像は、`CaptureAssetImage`では取れません。`SemanticSearchToolset.RenderToolset.RenderAsset`にWBPを渡すと画像で返ります（v43.xで実測。[McpCapabilityMatrix](McpCapabilityMatrix.md)、[03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。デザイナー画面などWBP以外の見た目は、ウィンドウキャプチャで取ります（[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)）。
+WBPの画像は、`CaptureAssetImage`では取れません。`SemanticSearchToolset.RenderToolset.RenderAsset`にWBPを渡すと画像で返ります（v43.xで実測。[MCPでできること / できないこと](McpCapabilityMatrix.md)、[03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。デザイナー画面などWBP以外の見た目は、ウィンドウキャプチャで取ります（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)）。
 
 ### 8. MCPで作ったWBPとVerseフィールド（v43.10〜v43.12で復旧できた手順）
 MCPで作ったWBPは、エディタで開いてコンパイルし、再保存しないと`VerseClassFields`が`.uasset`に書かれません。そのときのビルドはエディタのメモリ上の情報で通るので、気づきにくいんです。この状態の`.uasset`には`VerseClassSettings`も`VerseClassFields`もありません。
@@ -152,7 +152,7 @@ path = "/Game/MyProject/UI/WBP_Example"  # 自分の WBP のパスに置き換�
 unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 ```
 
-`EditorAssetLibrary`は旧ライブラリで、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)では非推奨とされています。ここでは、UEFNで動かした形のまま使っています。
+`EditorAssetLibrary`は旧ライブラリで、[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)では非推奨とされています。ここでは、UEFNで動かした形のまま使っています。
 
 WBPのクラスデフォルト値（`bIsFocusable`や`desiredFocusWidget`など）を変えるときは、`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で設定して、Compileと保存をします。
 
@@ -175,4 +175,4 @@ WBPからは、`<名前>`と`<名前>_entity`の2つのVerseクラスが生成�
 - `RemoveVerseField`だけでフィールドを外して、View Bindingを残す。
 
 ## 関連
-- [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)、[03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)、[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)
+- [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)、[03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)、[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)

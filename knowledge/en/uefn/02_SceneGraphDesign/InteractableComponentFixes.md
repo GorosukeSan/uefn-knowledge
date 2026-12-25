@@ -40,12 +40,12 @@ gated_interactable_component<public> := class<final_super>(basic_interactable_co
 ### 3. A component added at runtime did not respond if a mesh was already there (fixed in v44.00)
 - Adding an `interactable_component` at runtime to an entity that already had a mesh left players unable to interact.
 - On v43.12 and earlier, add the interactable before the mesh, or build an entity that already has both (prefab or `entity{}` construction) and add it with `AddEntities`.
-- For showing the standard interaction prompt with an invisible box created at runtime, see section 12 of [RuntimeEntityConstruction](RuntimeEntityConstruction.md).
+- For showing the standard interaction prompt with an invisible box created at runtime, see section 12 of [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md).
 
 ## Anti-patterns
 - Deciding that "no response" is a bug in your own logic before checking these three.
 
 ## Related
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)
 - [interactable_component API](../../verse-api/Verse/interactable_component/README.md)

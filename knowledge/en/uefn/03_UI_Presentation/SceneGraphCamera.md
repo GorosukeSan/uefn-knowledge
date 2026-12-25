@@ -206,5 +206,5 @@ set Camera.NearClippingPlaneDistance = option{10.0}
 - Using `fort_field_of_view_camera_modifier` on a published island (experimental as of v44.00).
 
 ## Related
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md)
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

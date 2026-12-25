@@ -83,7 +83,7 @@ Attach the two components to the same entity and you can follow the flow as is. 
 If you need an order such as "show the HUD after the main component is ready", do not make receivers compete for the same event. After processing, the main component sends a **separate dedicated event** (for setup / cleanup) with SendDown.
 
 ### 4. Do not wait inside OnReceive
-`OnReceive` is not suspends. Only check conditions and call `event.Signal()`, and do the waiting on the `OnSimulate` side ([ComponentLifecycle](ComponentLifecycle.md)).
+`OnReceive` is not suspends. Only check conditions and call `event.Signal()`, and do the waiting on the `OnSimulate` side ([Component lifecycle](ComponentLifecycle.md)).
 
 ## Anti-patterns
 - Returning `true` for an event broadcast to everyone because "I handled it".
@@ -92,6 +92,6 @@ If you need an order such as "show the HUD after the main component is ready", d
 - Letting events pass straight through while a child Volume is closed (disabled), so the parent's range check reacts wrongly.
 
 ## Related
-- [SceneEventRouting](SceneEventRouting.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
+- [Routing scene_event](SceneEventRouting.md)
+- [Component lifecycle](ComponentLifecycle.md)
+- [Event ordering and the "if accepted, it must complete" contract](EventOrderingAndCompletionContract.md)

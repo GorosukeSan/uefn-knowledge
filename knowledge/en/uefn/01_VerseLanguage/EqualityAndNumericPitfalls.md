@@ -67,7 +67,7 @@ if (Q := Total / Count):        # fails if Count = 0
 ### 4. The range of int differs by runtime
 On BPVM an int has 64 bits, and a calculation that overflows is a runtime error at that point. On VerseVM an int has arbitrary precision, so the calculation itself does not stop (v44.00 sessions). However, formatting a value beyond 64 bits or passing it to `Mod` is a runtime error there ([verse-language/int](../../verse-language/int.md)).
 
-An int beyond 64 bits cannot be persisted either (-> [PersistableTypeRules](PersistableTypeRules.md)). Keep accumulated values within 64 bits. To tell which VM is running, see [UseVerseVmOption](../05_Tooling_AIWorkflow/UseVerseVmOption.md).
+An int beyond 64 bits cannot be persisted either (-> [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)). Keep accumulated values within 64 bits. To tell which VM is running, see [Switching "Use Verse VM" and checking which VM ran](../05_Tooling_AIWorkflow/UseVerseVmOption.md).
 ```verse
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))
 ```
@@ -127,8 +127,8 @@ score_math<public> := class:
 ### 7. Types that are not comparable cannot be used with `=` or as map keys
 - Asset-definition types (such as character definitions) and standard devices such as `chair_device` are not `comparable`. Comparing with `=`, using as a map key, and passing to `Find` are all type errors.
 - Fix: put a value that represents the kind (an enum, a small struct for an ID, a class reference) into the definition data and compare that. For a type with no handle such as a device, identify it by another comparable value such as its position. Comparing kinds by string is a last resort (a sign the design should be reconsidered).
-- A custom class can be compared by identity if you add `<unique>` (-> [InheritanceAndOverride](InheritanceAndOverride.md)). You cannot add it to a standard type.
-- The result of `/` between integers is a `rational` and cannot be assigned to an int. For a custom decimal formatter and the like, use `Quotient[]` / `Mod[]` (-> [FailableIdioms](FailableIdioms.md)).
+- A custom class can be compared by identity if you add `<unique>` (-> [Rules for inheritance, override, super and shadowing](InheritanceAndOverride.md)). You cannot add it to a standard type.
+- The result of `/` between integers is a `rational` and cannot be assigned to an int. For a custom decimal formatter and the like, use `Quotient[]` / `Mod[]` (-> [Small idioms for failable expressions](FailableIdioms.md)).
 
 ## Anti-patterns
 - Comparing an int counter and a float threshold with `=`.
@@ -136,6 +136,6 @@ score_math<public> := class:
 - Treating a string's `Length` as a character count.
 
 ## Related
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [InheritanceAndOverride](InheritanceAndOverride.md)
-- [FailableIdioms](FailableIdioms.md)
+- [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)
+- [Rules for inheritance, override, super and shadowing](InheritanceAndOverride.md)
+- [Small idioms for failable expressions](FailableIdioms.md)

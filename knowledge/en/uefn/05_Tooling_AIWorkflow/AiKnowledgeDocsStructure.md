@@ -66,7 +66,7 @@ If **everyone appends to shared lists** of pending decisions, handovers and lock
 
 | Kind | Content | Editing existing files |
 |---|---|---|
-| Rules | Conventions, decisions, procedures (entry SKILL.md, rule docs, README, policy docs) | Only when the user says so. Check locks and unchecked-in changes first ([RevisionControlLoreNotes](RevisionControlLoreNotes.md)) |
+| Rules | Conventions, decisions, procedures (entry SKILL.md, rule docs, README, policy docs) | Only when the user says so. Check locks and unchecked-in changes first ([Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)) |
 | Notes | Records, pending decisions, handovers, requests, inspection memos | **Only files created in this session.** Do not rewrite past records or shared lists; write in a section of your own record. Move into shared lists during periodic cleanup |
 | Generated | Indexes, lint results, dependency lists, toolset schemas | Never edit by hand; regenerate with scripts |
 
@@ -85,4 +85,4 @@ If **everyone appends to shared lists** of pending decisions, handovers and lock
 - Mixing change explanations or temporarily disabled settings into pending decisions so real questions get buried.
 
 ## Related
-- [AiWorkRecordFormat](AiWorkRecordFormat.md), [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md), [AiProjectHealthAudit](AiProjectHealthAudit.md)
+- [Standard AI work records](AiWorkRecordFormat.md), [Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md), [Health audit of an AI-assisted project](AiProjectHealthAudit.md)

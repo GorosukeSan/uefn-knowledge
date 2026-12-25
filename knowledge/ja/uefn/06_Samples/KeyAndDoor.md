@@ -163,7 +163,7 @@ Take<public>(Agent:agent):void =
 `defer`のブロックと`Sleep`を消し、`loop`の代わりに1回だけ`Await`します。`defer`を残すと、開けた直後に閉まります。
 
 ## 気をつけること
-- v43.12以前では、`interactable_component`に反応しない不具合がありました（[InteractableComponentFixes](../02_SceneGraphDesign/InteractableComponentFixes.md)）。
+- v43.12以前では、`interactable_component`に反応しない不具合がありました（[interactable_componentの修正点と注意](../02_SceneGraphDesign/InteractableComponentFixes.md)）。
 - 親は1つ上しか探していません。鍵やドアを別のentityの下に入れると、何も起きなくなります。
 
 ## 関連

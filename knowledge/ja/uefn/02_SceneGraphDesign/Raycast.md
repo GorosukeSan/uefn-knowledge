@@ -113,7 +113,7 @@ UEFNには、レイキャスト専用の関数がありません（v44.10）。�
 | 相手の`Visible` | falseでも当たります |
 | 相手の`CollisionProfile` | すべてを無視する設定でも当たります |
 
-レイから外したい物は、`Queryable`をfalseにしてください。ただし、人もその物をすり抜けるようになり、入退場のイベントも届かなくなります（[MeshCollision](MeshCollision.md)）。
+レイから外したい物は、`Queryable`をfalseにしてください。ただし、人もその物をすり抜けるようになり、入退場のイベントも届かなくなります（[見えない壁を作る](MeshCollision.md)）。
 
 ## 相手を絞る
 「キャラクターだけ無視する」「自分だけ無視する」といった設定は無いので、結果を`for`の条件で除きます。
@@ -183,7 +183,7 @@ entityの正面へ飛ばしたい場合は、このように`Rotation.GetForward
 ## 気をつけること
 - **結果には、道のりで当たった物がすべて入ります。** 最初の壁では止まりません。始点に近い順に並ぶので、手前の1つだけが欲しいときは、条件で絞ってから先頭を取ります。
 - **始点が物の中にあると、その物は距離0で返ります。** このときの`ContactNormal`は面の向きではなく、飛ばした向きの逆です。サンプルの`Raycast`は、`MinDistance`に0.0を渡せば距離0の物を除きます。始点が壁に埋まっているときに「さえぎられた」としたいなら、`MinDistance`に-1.0を渡してください。
-- **レベルに直接置いたスタティックメッシュは素通りします**（v43.10）。壁や床に当てたい場合は、entityかcreative_propで作ります。島に最初から置いてあるグリッドの床にも当たりませんでした（v44.10）。置き換えられないときの方法は、[SceneGraphApiConstraints](SceneGraphApiConstraints.md)の12にあります。
+- **レベルに直接置いたスタティックメッシュは素通りします**（v43.10）。壁や床に当てたい場合は、entityかcreative_propで作ります。島に最初から置いてあるグリッドの床にも当たりませんでした（v44.10）。置き換えられないときの方法は、[Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)の12にあります。
 - **重さは、飛ばす本数と、当たる件数で変わります。** 編集セッションに1人で入って約20mの線を飛ばすと、当たりが1件の線は、1フレームに300本でもフレームの間隔がほぼ変わりませんでした（33.4→34.7ミリ秒）。8件当たる線では、100本で約43ミリ秒に延びました（v44.10。数字はPCの速さで変わります）。
 - **形を渡さない`FindSweepHits(移動量)`は、別の動きをします。** 自分のメッシュを動かして、最初に止められる相手までを返します。奥の物まで調べたいときは、必ず形を渡してください。
 - 球を渡したときの`SourceHitDistance`は、球の中心が進んだ距離です。正面から当たった場合は、面までの距離より半径の分だけ短くなります。
@@ -193,7 +193,7 @@ entityの正面へ飛ばしたい場合は、このように`Rotation.GetForward
 - [sweep_hit](../../verse-api/Verse/sweep_hit/README.md)
 - [collision_point](../../verse-api/Verse/collision_point/README.md)
 - [collision_profile](../../verse-api/Verse/collision_profile/README.md)
-- [MeshCollision](MeshCollision.md)
-- [MeshPartHandle](MeshPartHandle.md)
-- [CustomNpcPerception](CustomNpcPerception.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [見えない壁を作る](MeshCollision.md)
+- [当たった相手が誰かをhandleから調べる](MeshPartHandle.md)
+- [npc_behaviorを使わないNPCの目・耳・足・頭脳](CustomNpcPerception.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)

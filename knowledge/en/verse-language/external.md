@@ -12,7 +12,7 @@ var name<native><public>:type = external {}
 
 ## Rules
 - It is V3558 anywhere: constants, function bodies, class methods.
-- A digest's `external {}` tells you neither the implementation nor the default value; `message` field defaults are shown this way too ([LocalizedMessages](../uefn/01_VerseLanguage/LocalizedMessages.md)).
+- A digest's `external {}` tells you neither the implementation nor the default value; `message` field defaults are shown this way too ([How to build `<localizes>` messages and their constraints](../uefn/01_VerseLanguage/LocalizedMessages.md)).
 - `external` cannot be used as a definition name (V3514).
 
 ## Samples

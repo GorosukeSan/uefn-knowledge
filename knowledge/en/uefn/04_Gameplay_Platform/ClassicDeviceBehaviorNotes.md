@@ -115,13 +115,13 @@ This turns the recreate steps in section 4 into one function. Only when `Telepor
 - Selecting the gallery places the various chests together. After placing, **the contents of the same chest are random every time** (duplicating does not give identical contents). Keep what you need and delete the rest. With the phone tool, duplicate by left-click drag, move by right-click drag, delete with X.
 - Typical contents: Ammo Case (ammo, Med Kit, shields), Big Ammo Case (resources, ammo, shields, bandages, random-rarity weapons), Cooler and Produce Box (food), Elemental Chest (high-rank weapons and consumables), God Power Faction (Olympus or Underworld weapons and healing; the look is decided 50/50 on placement, contents are the same), Heist Bag (uncommon/rare weapon, two items, heist tools), Wooden Chest (resources, bandages, grenades, small shields, uncommon weapon), Treasure Chest (resources, launch pad, shields, legendary/epic weapon), Oathbound Chest (resources, unique weapon, healing, throwables).
 - **Only the Hero Chest** can be assigned a rank level, with a custom message telling whether it can be opened and a beacon marking its location.
-- Drop inventory items by opening it with Tab and right-click dragging or pressing X. Dropped items stay on the ground and do not disappear. Leaving the island boundary removes all inventory items. Star Wars chests behave the same, only the look differs ([BrandIslands](BrandIslands.md)).
+- Drop inventory items by opening it with Tab and right-click dragging or pressing X. Dropped items stay on the ground and do not disappear. Leaving the island boundary removes all inventory items. Star Wars chests behave the same, only the look differs ([Brand islands](BrandIslands.md)).
 
 ## Anti-patterns
 - Changing only the beacon's Team Visibility while leaving Friendly Team neutral.
 - Assuming that moving a storm device also moved the current storm's center.
 
 ## Related
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md) (settings that do not take effect, side effects of writes)
-- [DeviceEventBindingPatterns](DeviceEventBindingPatterns.md) (wiring signals)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md) (settings that do not take effect, side effects of writes)
+- [Event binding between devices and passing the instigator](DeviceEventBindingPatterns.md) (wiring signals)
 - Official documentation (as of 2026-12-17): [Hero device](https://dev.epicgames.com/documentation/fortnite/using-hero-devices-in-fortnite), [Chest and ammo gallery devices](https://dev.epicgames.com/documentation/fortnite/using-chest-and-ammo-gallery-devices-in-fortnite-creative)

@@ -115,4 +115,4 @@ PatchBuilderの片は、少なくしすぎると伸びます。`recompute_mesh_u
 外部へ送るカードの`RunCard`は、自動で再試行しないでください。複製したメッシュを`Transfer Textures`の`SourceMesh`にすると、色が写りません。生成AIを使ったかを、生成物の印だけで判断するのも避けましょう。
 
 ## 関連
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)、[McpWriteVerification](McpWriteVerification.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)、[MCP書き込みの検証](McpWriteVerification.md)

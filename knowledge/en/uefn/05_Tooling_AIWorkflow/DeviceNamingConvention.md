@@ -21,7 +21,7 @@
 - Example: `DEV_E_Teleporter_Exit` (the prefix is an arbitrary fixed string that shows the device is referenced from Verse).
 - Put them in any Outliner folder.
 - When the reference method changes, change the name too. Do not apply this to actors that are not devices.
-- Check other people's locks before renaming ([RevisionControlLoreNotes](RevisionControlLoreNotes.md)).
+- Check other people's locks before renaming ([Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)).
 - Changing a label does not break @editable references or tags, but settings of scripts that search by label need updating.
 
 ### 2. Mechanical detection of the reference method
@@ -36,5 +36,5 @@
 - Removing only one side of a device that is referenced by both tag and @editable.
 
 ## Related
-- [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md)
+- [Quirks of MCP entity / actor / asset operations](McpEntityAndActorQuirks.md)
+- [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)

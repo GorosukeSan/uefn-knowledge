@@ -95,7 +95,7 @@ This is a menu built with Verse only, without a WBP. After `AddWidget` it waits 
 
 ### 3. Always keep at least one focus target
 - Even when a list has 0 items, **show one dummy tile** such as "No items".
-- Do not Collapse empty slots; keep them visible, lower `RenderOpacity` and make pressing do nothing; this keeps the grid from collapsing and keeps focus reachable ([UMGVerseFieldBinding](UMGVerseFieldBinding.md)).
+- Do not Collapse empty slots; keep them visible, lower `RenderOpacity` and make pressing do nothing; this keeps the grid from collapsing and keeps focus reachable ([UMG Verse fields and View Binding](UMGVerseFieldBinding.md)).
 
 ### 4. Directional movement goes to a button within "the current button's width extended in that direction"
 - For a down input, the candidates are buttons that overlap a band made by extending the current button's width straight down. A button outside the band cannot be reached.
@@ -106,7 +106,7 @@ This is a menu built with Verse only, without a WBP. After `AddWidget` it waits 
 - If a card at the edge disappears in a tab with few products, the route is cut. On screens where the item count changes, check reachability "at the minimum count".
 
 ### 5. Keep focus from escaping to the menu under an overlapping dialog
-- Occlusion stops only the mouse. While a dialog is shown, use `SetEnabled(false)` on the menu beneath ([WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)).
+- Occlusion stops only the mouse. While a dialog is shown, use `SetEnabled(false)` on the menu beneath ([Layered display and visibility switching](WidgetLayeringAndVisibility.md)).
 
 ### 6. Two causes of the gamepad confirm not working: no default focus, and the button is hidden at SetFocus time
 - (1) The class defaults are still `bIsFocusable = false` / `desiredFocusWidget = None`. Set `true` / the button name with `ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)` → Compile → save (re-read after saving to check that the values from 1 do not revert).
@@ -114,9 +114,9 @@ This is a menu built with Verse only, without a WBP. After `AddWidget` it waits 
 - The first focus is decided by the WBP class default `desiredFocusWidget`. Verse's `SetFocus` only points at the WBP, and which button is left to the WBP (Verse is not needed to change the initial focus).
 
 ### 7. Choosing the focused button from Verse
-- Per-button destination settings (`navigation`) do not appear in `ListProperties`, and `GetProperties` says "could not be read", so MCP cannot read or write them. The B button cannot be used ([MenuInputMapping](MenuInputMapping.md)).
+- Per-button destination settings (`navigation`) do not appear in `ListProperties`, and `GetProperties` says "could not be read", so MCP cannot read or write them. The B button cannot be used ([Input While a Menu Is Shown](MenuInputMapping.md)).
 - There is no way to give focus directly to a button inside UMG from Verse (as of v43.00). Pass destinationContext = the widget's button and `SetFocus` as the execution target of `AddViewCondition`, and build it as an argument-less function (assign signals, such as int `SpotlightFocusRequest` 1000–1999 → each button).
-- However, the moment you switch from mouse to gamepad, CommonUI re-applies focus to the default button with `Focused desired target <WBP>`. Check `PreferredInputMethod` every 0.25 seconds and move focus again when it changes to gamepad (Verse has no notification for input-method changes; [TouchInputUI](TouchInputUI.md)).
+- However, the moment you switch from mouse to gamepad, CommonUI re-applies focus to the default button with `Focused desired target <WBP>`. Check `PreferredInputMethod` every 0.25 seconds and move focus again when it changes to gamepad (Verse has no notification for input-method changes; [UI and input for touch devices](TouchInputUI.md)).
 
 ### 8. Do not disable the purchase button even when the player cannot afford it
 - Disabling a button drops gamepad focus. Keep the button always enabled, decide whether the player can pay at the moment it is pressed, and play an error sound (it also works if the player's balance increases during the dialog).
@@ -128,8 +128,8 @@ This is a menu built with Verse only, without a WBP. After `AddWidget` it waits 
 - Showing nothing for a 0-item list (focus is lost and even closing becomes impossible).
 
 ## Related
-- [MenuInputMapping](MenuInputMapping.md)
-- [TouchInputUI](TouchInputUI.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Input While a Menu Is Shown](MenuInputMapping.md)
+- [UI and input for touch devices](TouchInputUI.md)
+- [Layered display and visibility switching](WidgetLayeringAndVisibility.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)

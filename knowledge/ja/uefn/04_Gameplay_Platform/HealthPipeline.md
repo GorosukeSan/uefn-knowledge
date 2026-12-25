@@ -196,7 +196,7 @@ v43.00では、参加から十数秒たった後は体力が減りました。�
 
 ### 6. 野生動物
 
-野生動物（`wildlife_template`の派生）は、`HealthComponent`にhealthプールを1つ持っています（[WildlifeEntities](WildlifeEntities.md)）。
+野生動物（`wildlife_template`の派生）は、`HealthComponent`にhealthプールを1つ持っています（[野生動物をVerseから出す](WildlifeEntities.md)）。
 
 damage_eventを`SendDown`で送ると、consumedがfalseなのに体力が減った回と、trueなのに減らなかった回がありました。consumedは当てにならないので、プールの`CurrentValue`の前後差で見てください。
 
@@ -296,6 +296,6 @@ trap_demo_device := class(creative_device):
 配置済みentityのプールは、v44.00ではDetailsで設定できません。保存されていた値も捨てられます。
 
 ## 関連
-- [WildlifeEntities](WildlifeEntities.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [野生動物をVerseから出す](WildlifeEntities.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)
 - [01_VerseLanguage/ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)

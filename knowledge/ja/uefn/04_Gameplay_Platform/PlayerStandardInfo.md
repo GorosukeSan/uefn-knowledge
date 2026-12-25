@@ -95,7 +95,7 @@ playerとキャラクターは別の木にいます。キャラクターのentit
 if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetComponent[fort_locomotion_component]):
     Locomotion.SetRunSpeed(700.0)
 ```
-変えた値は、復帰すると元に戻ります。キャラクターのentityが別の物になるので、復帰のたびに付け直してください（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+変えた値は、復帰すると元に戻ります。キャラクターのentityが別の物になるので、復帰のたびに付け直してください（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 ## 気をつけること
 - digestに載っていない型のcomponentもあります。`ToDiagnostic`で名前は分かりますが、Verseからは指定できません。
@@ -103,6 +103,6 @@ if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetCompone
 - v43.12では、移動のcomponentはキャラクターのentityに付いていませんでした。版で変わる所なので、更新したら確かめ直すのがオススメです。
 
 ## 関連
-- [PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)
-- [StandardEntities](../02_SceneGraphDesign/StandardEntities.md)
-- [InventorySlots](InventorySlots.md)
+- [人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)
+- [最初から用意されているentityを使う](../02_SceneGraphDesign/StandardEntities.md)
+- [武器ホットバーの枠を増やしたい](InventorySlots.md)

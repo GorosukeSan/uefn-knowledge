@@ -5,7 +5,7 @@
 
 ## Problem / Background
 - There are three things to prepare (the prefab, the Verse class, the component setting), and the look does not change if any is missing.
-- Player outfits are released. Applying them to NPCs (`guard_template`) is `@experimental`, and using it blocks publishing (v44.00 release notes; [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)).
+- Player outfits are released. Applying them to NPCs (`guard_template`) is `@experimental`, and using it blocks publishing (v44.00 release notes; [NPC spawners and controlling NPCs](../04_Gameplay_Platform/NpcSpawnerDevices.md)).
 
 ## Solution
 
@@ -66,8 +66,8 @@ wear_outfit_component<public> := class<final_super>(component):
 - Changing outfits does not affect the player's locker. Verse cannot read the locker contents or owned outfits. Epic outfits cannot be produced through the Verse API (only `creative_mannequin_outfit` is available), though the NPC device can set them. Read the current setting from the component's `CosmeticLoadout`.
 - Not usable on islands whose character template is turned off (LEGO, Fall Guys, Rocket Racing).
 - Outfits change only the appearance layer; back bling, pickaxe, emotes and wraps are not included. The Disguise device switches to Epic outfits, the Changing Booth opens the player's own locker, and Prop-O-Matic turns players into props.
-- **Publishing conditions**: do not recreate Item Shop cosmetics, do not sell outfits through in-island transactions, and do not base them on real people or other people's characters. Islands that replace the player's outfit with a custom one must declare it in Game Details in the Creator Portal (even if only for some players). Such islands are not eligible for engagement payouts while that release is published. Islands published before 2026-12-02 have a grace period until 2027-03-31 ([PublishDiscoverAndPayouts](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)). Island settings that merely hide other cosmetics, such as Hide Back Bling or Start with Pickaxe, are not affected.
-- Only body bones are matched, so motion-captured facial animation has no effect on custom outfits ([MetaHumanAnimatorCapture](MetaHumanAnimatorCapture.md)).
+- **Publishing conditions**: do not recreate Item Shop cosmetics, do not sell outfits through in-island transactions, and do not base them on real people or other people's characters. Islands that replace the player's outfit with a custom one must declare it in Game Details in the Creator Portal (even if only for some players). Such islands are not eligible for engagement payouts while that release is published. Islands published before 2026-12-02 have a grace period until 2027-03-31 ([Publishing flow, Discover ranking and revenue](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)). Island settings that merely hide other cosmetics, such as Hide Back Bling or Start with Pickaxe, are not affected.
+- Only body bones are matched, so motion-captured facial animation has no effect on custom outfits ([Create face and body animation from captured video](MetaHumanAnimatorCapture.md)).
 
 ## Anti-patterns
 - Trying to add a mesh component while the template's placeholder mesh is still there.
@@ -75,7 +75,7 @@ wear_outfit_component<public> := class<final_super>(component):
 - Dressing NPC `guard_template` characters on an island you will publish (`@experimental` as of v44.00).
 
 ## Related
-- [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)
-- [PublishDiscoverAndPayouts](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)
-- [MetaHumanAnimatorCapture](MetaHumanAnimatorCapture.md)
+- [NPC spawners and controlling NPCs](../04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [Publishing flow, Discover ranking and revenue](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)
+- [Create face and body animation from captured video](MetaHumanAnimatorCapture.md)
 - Official: [custom-fortnite-outfits](https://dev.epicgames.com/documentation/fortnite/custom-fortnite-outfits-in-fortnite), [cosmetic-loadout-components](https://dev.epicgames.com/documentation/fortnite/cosmetic-loadout-components-in-fortnite)

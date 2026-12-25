@@ -14,7 +14,7 @@ Scene Graphのcomponentは、すぐ済む設定やサブスクライブを`OnBeg
 ### 0. 呼ばれる順番
 `OnAddedToScene` → `OnBeginSimulation` → `OnSimulate<suspends>` → `OnEndSimulation` → `OnRemovingFromScene`の順です。
 
-`OnSimulate`のタスクは、`OnEndSimulation`の前にキャンセルされます。そのため、冒頭の`defer`が先、`OnEndSimulation`が後です。両方で後始末するなら「deferが先」と覚えておきましょう。ただし、Verse VMを使わないセッションでは、`OnSimulate`に直接書いた`race`などで待っている間に止められると、その`defer`は実行されません（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+`OnSimulate`のタスクは、`OnEndSimulation`の前にキャンセルされます。そのため、冒頭の`defer`が先、`OnEndSimulation`が後です。両方で後始末するなら「deferが先」と覚えておきましょう。ただし、Verse VMを使わないセッションでは、`OnSimulate`に直接書いた`race`などで待っている間に止められると、その`defer`は実行されません（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 `OnEndSimulation`は`OnBeginSimulation`を済ませたcomponentにだけ呼ばれます。`OnRemovingFromScene`は`OnAddedToScene`を済ませたcomponentにだけ呼ばれます。通った段階の逆のフックだけが呼ばれるわけです。また、`OnAddedToScene`が終わったあとなら、シーン内のcomponentをクエリできます。
 
@@ -133,16 +133,16 @@ digestでは、シミュレーションが終わる条件は「エクスペリ�
 ラウンド寿命のものはラウンド終了で片付けましょう。シミュレーション寿命のものは、`OnEndSimulation`と`defer`の両方で、何度実行しても大丈夫な形で片付けます。Beginの前に外れる可能性があるcomponentは、後始末を`OnRemovingFromScene`側にも置いてあげてください。
 
 ### 6. componentは作ったentityから動かさない
-componentを別のentityへ移すことは、v44.00ではサポート外です。今はエラーログが出るだけですが、将来のバージョンで禁止されると告知されています（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の6）。v43.12までは、この移動に制限の記述はありませんでした。
+componentを別のentityへ移すことは、v44.00ではサポート外です。今はエラーログが出るだけですが、将来のバージョンで禁止されると告知されています（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の6）。v43.12までは、この移動に制限の記述はありませんでした。
 
 `AddEntities`で別の親へ移すような、entityの親の付け替えは、これとは別の話です。
 
 ### 7. 初期化で取ってよいものと、古い参照
 `OnBeginSimulation`や`OnSimulate`で取るのは自分のentityと子孫だけにして、ほかは開始後に取りましょう。`OnBeginSimulation`からspawnしたループは、componentが終了しても動き続けて "not valid (pending kill)" になります。ループは`OnSimulate`で回してください。
 
-作り直しで古くなる参照や定期的な見張りは、[InitializationAndSelfHealing](InitializationAndSelfHealing.md)を見てください。
+作り直しで古くなる参照や定期的な見張りは、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)を見てください。
 
-すでに外れたcomponentの一覧をあとから触るタスクは、`IsInScene`の確認と終了の印で止めます（[InitializationAndSelfHealing](InitializationAndSelfHealing.md)の4）。v44.00にはentity版の`(entity).IsInScene[]`もあります（`@available{4400}`）。entityへの参照を持ち続けるタスクは、自分や祖先ごとシーンから外れたかをこれで確かめられます。v43.12までは、componentの`IsInScene`で確かめていました。
+すでに外れたcomponentの一覧をあとから触るタスクは、`IsInScene`の確認と終了の印で止めます（[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)の4）。v44.00にはentity版の`(entity).IsInScene[]`もあります（`@available{4400}`）。entityへの参照を持ち続けるタスクは、自分や祖先ごとシーンから外れたかをこれで確かめられます。v43.12までは、componentの`IsInScene`で確かめていました。
 
 ### 8. 作り直しに備えて、初期値は一度だけ覚える
 `OnSimulate`はもう一度実行されることがあるので、冒頭で覚える初期位置などは、上書きしないようにします。
@@ -184,6 +184,6 @@ componentのロジックは、エディタで編集している間もプレイ�
 - `(super:)`の呼び出しを忘れる。
 
 ## 関連
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)

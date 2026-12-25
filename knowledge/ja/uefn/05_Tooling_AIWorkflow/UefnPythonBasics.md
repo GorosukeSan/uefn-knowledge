@@ -33,18 +33,18 @@ v44.00の実行の決まりは、次の通りです。
 
 他のツールは、スクリプトの中から`call_tool`で呼べます。依存する呼び出しをつないで、大きな結果を絞ってから返す用途です。書き方は`read_me`で確かめてください。
 
-v43.xで`execute_python`を実際に使った例もあります。撮影中だけ`r.EyeAdaptationQuality`を0にして戻す（[TransparentIconCapture](TransparentIconCapture.md)）、prefabの親を`unreal.BlueprintEditorLibrary.reparent_blueprint`で差し替える（[McpCapabilityMatrix](McpCapabilityMatrix.md)）などです。
+v43.xで`execute_python`を実際に使った例もあります。撮影中だけ`r.EyeAdaptationQuality`を0にして戻す（[背景透過のアイコンをMCPの撮影で作る](TransparentIconCapture.md)）、prefabの親を`unreal.BlueprintEditorLibrary.reparent_blueprint`で差し替える（[MCPでできること / できないこと](McpCapabilityMatrix.md)）などです。
 
 長いスクリプトを回すなら、ファイルを読んで`content`に入れて呼ぶだけの、小さなラッパーを作っておくと楽です。
 
-なお、v44.00時点のUEFN同梱Pythonには、PySideがありません。Tkinterは使えます（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)の方式で）。
+なお、v44.00時点のUEFN同梱Pythonには、PySideがありません。Tkinterは使えます（[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)の方式で）。
 
 ### よく使うAPI
 仕組み・型の対応・編集APIの詳しい話は、次のページにまとめています。
 
-- [UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)（起動・sys.path・`execute_python`の検査）
-- [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)（`get_editor_property`の戻り値の構造体は持ち主への参照で、書き換えると実物が変わります）
-- [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)（サブシステム・アセットレジストリ・保存）
+- [UEFNのPython実行環境](UnrealPythonPluginInternals.md)（起動・sys.path・`execute_python`の検査）
+- [Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)（`get_editor_property`の戻り値の構造体は持ち主への参照で、書き換えると実物が変わります）
+- [Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)（サブシステム・アセットレジストリ・保存）
 
 よく使うのは、次のものです。実際のAPIは、`dir(unreal)`などで現物を確認してください。
 
@@ -54,11 +54,11 @@ v43.xで`execute_python`を実際に使った例もあります。撮影中だ�
 
 MCPで届かないところを、Pythonで埋めた例もあります。
 
-- Fortniteの小道具BPを配置するには、`unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP のパス>_C"), unreal.Vector(...), unreal.Rotator(...))`を使います。MCPの`AddToSceneFromClass`は拒否されます（[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)）。
+- Fortniteの小道具BPを配置するには、`unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP のパス>_C"), unreal.Vector(...), unreal.Rotator(...))`を使います。MCPの`AddToSceneFromClass`は拒否されます（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)）。
 - 組み込みデバイスのアセット参照は、`actor.set_editor_property("sequence", level_sequence)`で設定できます（シネマティックシーケンスのSequenceは、`SetClassicDeviceOption`では選べません）。
-- レベルシーケンスは、`unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())`で作って、`seq.set_playback_end_seconds(秒)`で長さを決めます（[SequencerAndAnimationPython](SequencerAndAnimationPython.md)）。
+- レベルシーケンスは、`unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())`で作って、`seq.set_playback_end_seconds(秒)`で長さを決めます（[PythonでSequencerとアニメーションを扱うときの制約と手順](SequencerAndAnimationPython.md)）。
 
-Verseフィールドは`get_editor_property`では読めないので、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.ListProperties / GetProperties`に渡します（ツールの説明文より。[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)）。
+Verseフィールドは`get_editor_property`では読めないので、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.ListProperties / GetProperties`に渡します（ツールの説明文より。[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)）。
 
 コンテナの演算には、次のクセがあります。
 
@@ -78,7 +78,7 @@ MCPのツールを引数なしで呼ぶと、スキーマが返ることがあ�
 
 エラーが出た後は、何が適用されたかを読んで確かめてから再試行します。
 
-Verseだけの反映（`push`）がBuildAllの後で使えない場合は、`StopSession` → `StartSession`でセッションを立て直します。v44.00のビルドは、`SolarisEditor.VerseSourceEditorSubsystem.BuildAll`です（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+Verseだけの反映（`push`）がBuildAllの後で使えない場合は、`StopSession` → `StartSession`でセッションを立て直します。v44.00のビルドは、`SolarisEditor.VerseSourceEditorSubsystem.BuildAll`です（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 
 v43.xまでは、`ProgrammaticToolset.execute_tool_script`（サンドボックス）で複数のツール呼び出しをまとめていました。`unreal`はimportできず、使えるモジュールは`time` / `json` / `math` / `re` / `copy` / `datetime`だけで、`async def run()`はdictを返す必要がありました。v44.00の一覧に、このツールはありません。
 
@@ -96,7 +96,7 @@ shutil.copyfile(src_uasset, dst_uasset)   # 旧版の取り出しは RevisionCon
 ```
 
 ### プロジェクト内の全オブジェクトのクラスを数える
-`unreal.ObjectIterator()`で、パスがプロジェクト配下のオブジェクトのクラス名を数えます（v43.10）。entityに付いたcomponentだけでなく、`@editable`の中に入れ子で置かれたVerseのインスタンスまで拾えるのが便利です。削除の前後で数を比べると、欠落がわかります（[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)の5）。
+`unreal.ObjectIterator()`で、パスがプロジェクト配下のオブジェクトのクラス名を数えます（v43.10）。entityに付いたcomponentだけでなく、`@editable`の中に入れ子で置かれたVerseのインスタンスまで拾えるのが便利です。削除の前後で数を比べると、欠落がわかります（[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)の5）。
 
 ```python
 import unreal, collections
@@ -163,4 +163,4 @@ Execute Pythonでは、先に`read_me`を呼びます。待つ呼び出しやブ
 - PySide前提のGUIを書く。
 
 ## 関連
-- [PythonEditScriptPattern](PythonEditScriptPattern.md)、[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)、[McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)、[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)、[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)、[MCPでできること / できないこと](McpCapabilityMatrix.md)

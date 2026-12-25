@@ -13,7 +13,7 @@
 ### 1. The red banner has two causes
 1. Files AI rewrote **without checking them out** (documents, Verse, scripts). md and py files are also subject to Lore locks yet can be written locally.
 2. An entity package checked out by another user was also changed on our side (saved while it said "cannot check out").
-- When AI writes a file directly, check it out first. Or confirm CLEAN with the equivalent of `lore_check` (item 10 of [RevisionControlLoreNotes](RevisionControlLoreNotes.md)) before writing.
+- When AI writes a file directly, check it out first. Or confirm CLEAN with the equivalent of `lore_check` (item 10 of [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)) before writing.
 - A lock in your own name (`LOCKED by <you>`) is the normal state right after editing and saving through MCP. Read it separately from other people's locks.
 
 ### 2. World Partition validation (`WorldPartitionChangelistValidator`) validates the whole level
@@ -39,8 +39,8 @@
 ### 5. If a level is rewritten by a bridge script while connected to Lore, Lore checks it out and saves automatically
 - Disconnect Lore before running a script that rewrites things. What is saved while disconnected does not appear in `lore status`, so confirm with the change record or `lore status --scan`.
 - On v43.00, `lore reset --dry-run` **actually wrote files back** even in dry-run. Do not use it for checking.
-- `StartSession` auto-saves every dirty package. Before launching, check `lore status` and the list of unsaved packages (end of [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)).
-- While the build does not pass, do not save levels, entities or prefabs. After saving, check whether the component class names remain inside the `.uasset` ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- `StartSession` auto-saves every dirty package. Before launching, check `lore status` and the list of unsaved packages (end of [Quirks of MCP entity / actor / asset operations](McpEntityAndActorQuirks.md)).
+- While the build does not pass, do not save levels, entities or prefabs. After saving, check whether the component class names remain inside the `.uasset` ([Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 
 ### 6. UEFN validation and Fix-Up
 - Validation runs twice: before upload and on Epic's servers. If it fails you can neither start a session nor publish, and what it checks changes between versions. It looks at: target platforms (mobile has less memory than consoles), allowed types and assets, total texture size and usage, properties (changing properties that UEFN cannot edit is not allowed), references (Fortnite content only through public stable APIs), compatibility with Fortnite's implementation (for example, lighting is dynamic so baking is not allowed), cooking and memory.
@@ -57,5 +57,5 @@
 - Creating an entity only for checking (creating it dirties the umap through auto-save; deleting it changes the level).
 
 ## Related
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md) (lock check 10, concentration into external files 15, conflicts 16)
-- [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)
+- [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md) (lock check 10, concentration into external files 15, conflicts 16)
+- [Detecting and recovering from entities that arrive with all Verse components gone after sync or merge](StrippedVerseComponentsAfterMerge.md)

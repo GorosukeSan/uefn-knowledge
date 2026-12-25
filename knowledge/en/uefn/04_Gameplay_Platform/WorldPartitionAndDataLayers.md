@@ -18,7 +18,7 @@ The findings that appear just from changing an entity fall into 3 types. Putting
 | Verse references a spatially-loaded-ON object | Next most | The `Is Spatially Loaded` of an actor that Verse references with `@editable` is ON | **Turn `Is Spatially Loaded` off for things Verse references** |
 | A quality-switch mechanism and its targets are in different layers | A few | The manager actor that switches by quality and the lights it references are in different data layers | Put them in the same layer |
 - The umap cannot be included if it is checked out by another user.
-- The MapCheck warning "references a spatially loaded actor" does not stop publishing (→ [SessionValidationErrors](SessionValidationErrors.md), item 1). It is separate from the check-in validation findings, and the latter stop the check-in.
+- The MapCheck warning "references a spatially loaded actor" does not stop publishing (→ [Validation errors at session start and save, and asset corruption](SessionValidationErrors.md), item 1). It is separate from the check-in validation findings, and the latter stop the check-in.
 - A mismatch of spatial-loading settings between parent and child causes a validation error (such as a prop and its attachments). Keep parent and child aligned.
 
 ### 2. Always load actors that a presentation shows and hides
@@ -105,7 +105,7 @@ This plays the loading sequence for the player and moves them after 3 seconds. I
 - Asserting that the presentation "leftovers" are fixed just by turning spatial loading off.
 
 ## Related
-- [SessionValidationErrors](SessionValidationErrors.md)
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
+- [Validation errors at session start and save, and asset corruption](SessionValidationErrors.md)
+- [Playback targets of sequence, audio and player-reference devices](SequenceAndAudioDevices.md)
 - [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)

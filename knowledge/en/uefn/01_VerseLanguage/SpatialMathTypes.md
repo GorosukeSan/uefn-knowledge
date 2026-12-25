@@ -74,7 +74,7 @@ Do not rely on ambiguous extension functions; for example, compute yaw from the 
 ### 5. Move toward `/Verse.org/SpatialMath`
 - The conversion functions are overloaded in both directions, and the argument type decides the direction. `FromVector3` flips the sign of Left, so **use `FromScalarVector3`, which does not, for Scale**.
 - `/Verse.org/SpatialMath` has `DistanceForwardLeft` (horizontal distance), `ReflectVector`, `MakeShortestRotationBetween`, `Slerp`, `GetYawPitchRollDegrees` and more.
-- Migration policy: `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00, and v44.00 accepts both types. Base new code on `/Verse.org/SpatialMath` and convert old types at the boundary. If save data holds an old-type vector3, do not change its type as of v44.10 (→ [PersistableTypeRules](PersistableTypeRules.md)).
+- Migration policy: `/UnrealEngine.com/Temporary/SpatialMath` was announced as deprecated in v44.00, and v44.00 accepts both types. Base new code on `/Verse.org/SpatialMath` and convert old types at the boundary. If save data holds an old-type vector3, do not change its type as of v44.10 (→ [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)).
 
 ### 6. The positive direction of yaw is opposite to ArcTan(Left, Forward)
 - `ArcTan(V.Left, V.Forward)` gives an angle where "forward = 0, turning left is positive" (LUF is right-handed, so counter-clockwise from above is positive).
@@ -149,4 +149,4 @@ From the official "SpatialMath migration guide" (as of 2026-12).
 - Passing an `ArcTan(Left, Forward)` angle to the yaw of `MakeRotationFromYawPitchRollDegrees` without checking the sign, and judging it "correct" after moving only forward/back.
 
 ## Related
-- [PersistableTypeRules](PersistableTypeRules.md)
+- [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)

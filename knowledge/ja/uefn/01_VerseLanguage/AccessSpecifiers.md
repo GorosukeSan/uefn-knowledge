@@ -61,7 +61,7 @@ walletのBalanceは、`var<private> Balance<public>`と書いてあります。�
 
 `Game.Systems.MaxPlayers`を外から使いたい場合は、Systemsモジュールにも`<public>`が必要です。メンバーにだけ付けて、モジュールに付け忘れないようにしてください。
 
-アセットフォルダのモジュールを公開宣言するときも同じで、親から子まで全部の段に付けます（[NameResolutionAndModules](NameResolutionAndModules.md)の4）。
+アセットフォルダのモジュールを公開宣言するときも同じで、親から子まで全部の段に付けます（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の4）。
 
 ### 4. 使える場所・付けられる指定子
 
@@ -73,7 +73,7 @@ walletのBalanceは、`var<private> Balance<public>`と書いてあります。�
 
 ### 5. 公開範囲は狭く始める
 
-公開範囲は、後から広げることはできても狭めることはできません。publicをprivateに変えると互換性が壊れます。まずはinternalで作って、形が固まってからpublicにするのがオススメです（[PublishCompatibilityRules](PublishCompatibilityRules.md)）。
+公開範囲は、後から広げることはできても狭めることはできません。publicをprivateに変えると互換性が壊れます。まずはinternalで作って、形が固まってからpublicにするのがオススメです（[公開後の互換性の規則](PublishCompatibilityRules.md)）。
 
 ### 6. `class<unique><internal>`はコンストラクターだけ内部にする
 
@@ -111,6 +111,6 @@ task_runnerは型としては外に見えるので、戻り値や引数の型に
 ちなみに、`<internal>`のメンバーは同じSystemモジュールのKitサブモジュール（サブフォルダ）からも見えます。System内の補助関数や内部イベントは`<internal>`で大丈夫で、Kitのために`<public>`にする必要はありません。
 
 ## 関連
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [PublishCompatibilityRules](PublishCompatibilityRules.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)
+- [公開後の互換性の規則](PublishCompatibilityRules.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

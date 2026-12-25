@@ -28,7 +28,7 @@
 - The setting persists in the editor. Forgetting it was on records VerseVM results as BPVM.
 - Right after switching, session start sometimes fails repeatedly with `match.session_unavailable.402`. After a while it starts with the same setting.
 - Verse Debugger (alpha) works only with this setting on (official, v44.00 release notes).
-- Turn it on before Verse Insights if the item exists (official, [PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)).
+- Turn it on before Verse Insights if the item exists (official, [Island memory budget, profilers, streaming and draw calls](PerformanceMemoryAndProfiling.md)).
 
 ### 4. v44.10 changes (from the release notes)
 - The timing profiler shows CPU captures when connected to a Verse VM server.
@@ -38,5 +38,5 @@
 - Comparing performance measurements without stating the VM.
 
 ## Related
-- [PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)
+- [Island memory budget, profilers, streaming and draw calls](PerformanceMemoryAndProfiling.md)
 - Official documentation: [Verse Insights in UEFN](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)

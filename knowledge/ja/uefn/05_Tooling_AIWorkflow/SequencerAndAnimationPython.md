@@ -4,7 +4,7 @@
 > 対象: UEFN v43.12
 
 ## 先にMCPで済むか確認
-v43.00のMCPには、SequencerのToolset（`animation_toolset.*`）があります。トラックやキーの基本操作はそちらでできるので、先に確認してみましょう（[McpCapabilityMatrix](McpCapabilityMatrix.md)の「Sequencerの編集」）。IKリターゲッターのToolsetは、v43.00の一覧にはありません。
+v43.00のMCPには、SequencerのToolset（`animation_toolset.*`）があります。トラックやキーの基本操作はそちらでできるので、先に確認してみましょう（[MCPでできること / できないこと](McpCapabilityMatrix.md)の「Sequencerの編集」）。IKリターゲッターのToolsetは、v43.00の一覧にはありません。
 
 Pythonでやる場合は、次のようなところでつまずきやすいです。
 
@@ -31,7 +31,7 @@ Pythonでやる場合は、次のようなところでつまずきやすいで�
 
 シネマティックシーケンスデバイスのSequenceは、MCPの`SetClassicDeviceOption`では選べません（許可値が空で返ります）。Pythonの`set_editor_property("sequence", …)`なら入ります。実行時の`GetSequenceLength()`は、`set_playback_end_seconds`で決めた長さ（秒）を返しました（3.5秒で3.5です）。
 
-`EditorAssetLibrary`は旧ライブラリで、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)では非推奨とされています。ここではUEFNで動かした形のまま使います。
+`EditorAssetLibrary`は旧ライブラリで、[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)では非推奨とされています。ここではUEFNで動かした形のまま使います。
 
 手順は定型にしておきます。変更内容を表示するだけの試行、対象アセットのバックアップ、本実行、読み戻し、の順です。本実行は`ScopedEditorTransaction`で包んであげます。包まないと、Ctrl+Zで戻せません。
 
@@ -59,7 +59,7 @@ def frame_to_tick(frame):
 
 画質設定で出し分ける物（Low / Mediumだけ出る物）がある場合は、画質設定をEpic（最高）に戻します。「置いたままの値と比べる下調べ」も、別のシーケンスを開いているとプレビュー値を読んでしまいます。
 
-Pythonから読めないもの（Gameplay Eventキーの時刻など）は、[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の6にまとめています。表示切り替えのキーは、エディタで効いても実機のセッションで効かないことがあります。表示を切り替える作りは、実機のセッションで確認できて初めて完了としてください。
+Pythonから読めないもの（Gameplay Eventキーの時刻など）は、[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の6にまとめています。表示切り替えのキーは、エディタで効いても実機のセッションで効かないことがあります。表示を切り替える作りは、実機のセッションで確認できて初めて完了としてください。
 
 キーを持たない区間の範囲を読むと、例外になります（`Section does not have a start frame`）。範囲を持たないセクションは、tryで除外して読みます。
 
@@ -95,4 +95,4 @@ Verseから手のボーン位置は取れないので、スクリプトで計測
 - シーケンサーを開いたまま前提値を読む。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)、[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)、[McpWriteVerification](McpWriteVerification.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)、[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)、[MCP書き込みの検証](McpWriteVerification.md)

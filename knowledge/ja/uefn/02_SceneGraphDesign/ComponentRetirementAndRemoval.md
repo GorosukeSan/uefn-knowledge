@@ -74,7 +74,7 @@ entityを消すときは、そのentityを指す参照がレベルの別の場�
 
 基底を抽象にして派生を作る設計変更では、entityを作り直すことになります。子entityを削除して再作成し、参照を書き直して読み戻してから、umapが汚れていないか確認してください。
 
-配置する前に設計を決めておくほうが、ずっと楽です。手順は[AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)の9と、[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の6を見てください。
+配置する前に設計を決めておくほうが、ずっと楽です。手順は[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の9と、[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の6を見てください。
 
 ### 4. 未使用かどうかは3方向で確かめる
 `@editable ...:logic = 既定`のようなトグルが「どこでもオフ」と言えるのは、次の3つがそろったときだけです。
@@ -120,6 +120,6 @@ prefabに埋め込まれたアセット（アニメーションなど）は、MC
 - prefabから来たentityを、レベル側で1つずつ消す。
 
 ## 関連
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
+- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)

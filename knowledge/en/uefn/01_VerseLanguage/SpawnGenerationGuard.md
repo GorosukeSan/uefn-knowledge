@@ -126,9 +126,9 @@ For an API that does not return until the screen closes, such as `BuyOffer`, als
 ### 5. Additional notes from the official documentation
 - The body of a spawn must be a call to a `<suspends>` function. Spawning a `<decides>` function directly gives 3511 and 3538. Handle failure inside a suspends wrapper.
 - You cannot write `return` inside a spawn (3551).
-- `Err()` inside a spawned task does not end only that task. In v44.10 sessions, the caller and another task spawned earlier from the same device stopped too (→ [ConcurrencyRules](ConcurrencyRules.md), section 10). Do not exit with `Err` thinking only the task stops.
+- `Err()` inside a spawned task does not end only that task. In v44.10 sessions, the caller and another task spawned earlier from the same device stopped too (→ [Concurrency rules](ConcurrencyRules.md), section 10). Do not exit with `Err` thinking only the task stops.
 - Do not assume that waiting spawned tasks or defers still run after a runtime error (such as overflow) occurs.
-- User code cannot directly cancel a spawned task. Calling `task.Cancel` gives 3593 in v43.00, and 3506 in v44.10 because the digest does not have it. Cancel with a generation number, or by racing against a stop event inside the spawned body (→ [RaceSyncBranch](RaceSyncBranch.md)).
+- User code cannot directly cancel a spawned task. Calling `task.Cancel` gives 3593 in v43.00, and 3506 in v44.10 because the digest does not have it. Cancel with a generation number, or by racing against a stop event inside the spawned body (→ [Using race / sync / branch and where they bite](RaceSyncBranch.md)).
 
 ### 6. Spawned tasks keep running even after their owner is gone
 - A common cause of runtime errors: spawned asynchronous work keeps running after a component or entity is destroyed and touches the destroyed object (shrinking an effect that disappears at end of life, tracking a flight, a redraw loop for a debug screen, etc.). Give it a check, tied to the component's own end (inside `OnSimulate`, `IsInScene`), that stops it.
@@ -142,6 +142,6 @@ For an API that does not return until the screen closes, such as `BuyOffer`, als
 - Resetting the re-entry flag by hand (it is forgotten on exceptional paths; use defer).
 
 ## Related
-- [OutcomeTypes](OutcomeTypes.md)
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [Returning success and reason](OutcomeTypes.md)
+- [Using race / sync / branch and where they bite](RaceSyncBranch.md)
+- [Semantics of event and task](EventAndTaskSemantics.md)

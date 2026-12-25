@@ -89,4 +89,4 @@ branch:
 もし結果が必要な場合は、`spawn`して`Await()`するか、[sync](sync.md)を使いましょう。
 
 ## 関連
-[spawn](spawn.md) ／ [race](race.md) ／ [rush](rush.md) ／ [sync](sync.md) ／ [suspends](suspends.md) ／ [defer](defer.md) ／ [RaceSyncBranch](../uefn/01_VerseLanguage/RaceSyncBranch.md)
+[spawn](spawn.md) ／ [race](race.md) ／ [rush](rush.md) ／ [sync](sync.md) ／ [suspends](suspends.md) ／ [defer](defer.md) ／ [race / sync / branchの使い方とハマりどころ](../uefn/01_VerseLanguage/RaceSyncBranch.md)

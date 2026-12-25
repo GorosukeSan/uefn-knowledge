@@ -1,6 +1,6 @@
 # Constraints and procedures when handling Sequencer and animation with Python
 
-> Summary: Cautions when using in-UEFN Python for Sequencer key editing that MCP cannot do, and for generating animations and poses across different skeletons. On v43.00 MCP has Sequencer Toolsets (`animation_toolset.*`) and basic track and key operations can be done there (see "Sequencer editing" in [McpCapabilityMatrix](McpCapabilityMatrix.md)). Check first whether that is enough. The v43.00 list has no IK Retargeter Toolset.
+> Summary: Cautions when using in-UEFN Python for Sequencer key editing that MCP cannot do, and for generating animations and poses across different skeletons. On v43.00 MCP has Sequencer Toolsets (`animation_toolset.*`) and basic track and key operations can be done there (see "Sequencer editing" in [What MCP can and cannot do](McpCapabilityMatrix.md)). Check first whether that is enough. The v43.00 list has no IK Retargeter Toolset.
 > Applies to: UEFN v43.12
 
 ## Problem / Background
@@ -25,7 +25,7 @@
   ```
   - The Sequence of a cinematic sequence device cannot be chosen with MCP `SetClassicDeviceOption` (the allowed values come back empty). Python `set_editor_property("sequence", ...)` works.
   - At runtime `GetSequenceLength()` returned the length (seconds) set by `set_playback_end_seconds` (3.5 for 3.5 seconds).
-  - `EditorAssetLibrary` is an old library and is listed as deprecated in [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md). It is used here in the form that was run in UEFN.
+  - `EditorAssetLibrary` is an old library and is listed as deprecated in [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md). It is used here in the form that was run in UEFN.
 - Standardise the procedure: a trial run that only shows what would change -> back up the target asset -> real run -> read back.
 - Wrap the real run in `ScopedEditorTransaction` (without it, Ctrl+Z cannot undo).
 - Check the level's precondition values before running, and stop if the sequencer is open and the values are preview values.
@@ -48,7 +48,7 @@ def frame_to_tick(frame):
 - **If you rewrite only the values, recompute the curve tangents too.** Even with the tangent mode on Auto they are not recomputed, and the tangents from the old trajectory remain. The curve then overshoots and returns between keys, the per-frame speed swings, and the bones jitter. Re-enter tangents from the difference of neighbouring keys, and check the speed swing by tracing the curve every half frame.
 - **Changing the parent makes world-coordinate keys be read as relative and jump.** After moving an object under a different parent, the world coordinates in the Transform key are read as relative and the object flies far away. Even without keys, the initial value of the transform track can decide the position. Measure by "measuring the offset from the parent in the sequencer".
 - **If left open in the sequencer**, the colour and visibility of actors read from Python are that sequence's preview values. After making changes through Sequencer, close the sequencer before saving. Things shown by quality setting (shown only on Low / Medium) should be returned by setting the quality level back to Epic (the highest). A "pre-check comparing against the placed values" also reads the preview values if a different sequence is open.
-- For things Python cannot read (such as Gameplay Event key times) see section 6 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md). Visibility-toggle keys can work in the editor but not in a device session. For setups that toggle visibility, make confirmation in a device session part of the definition of done.
+- For things Python cannot read (such as Gameplay Event key times) see section 6 of [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md). Visibility-toggle keys can work in the editor but not in a device session. For setups that toggle visibility, make confirmation in a device session part of the definition of done.
 - Reading the range of a section with no keys raises an exception (`Section does not have a start frame`). Exclude sections without a range with try when reading.
 
 ### Generating animation (do not change the source asset)
@@ -82,4 +82,4 @@ unreal.EditorAssetLibrary.save_asset(anim.get_path_name())
 - Reading precondition values with the sequencer left open.
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md), [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md), [McpWriteVerification](McpWriteVerification.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md), [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md), [Verifying MCP writes](McpWriteVerification.md)

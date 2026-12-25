@@ -232,14 +232,14 @@ In `Check`, use `IsEnough[Pressed]` as the condition instead of `Pressed = Plate
 
 Once open, the door stays open. To close it when players step off, use the variation above.
 
-A blocking detection mesh pushes players out. On v44.10, `Queryable = false` also stops the events ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
+A blocking detection mesh pushes players out. On v44.10, `Queryable = false` also stops the events ([Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 
 Someone already inside at start gets no enter event (item 9 of the same page).
 
 An eliminated rider is removed on `EliminatedEvent`, without waiting for an exit event. Keep plates far enough apart that one player cannot cover two.
 
 ## Related
-- [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [PlayerLeaveCleanup](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
-- [SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)
-- [SwitchSequence](SwitchSequence.md)
+- [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)
+- [Cleanup when a player leaves or drops out midway](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [Routing scene_event](../02_SceneGraphDesign/SceneEventRouting.md)
+- [A door that opens when switches are pressed in order](SwitchSequence.md)

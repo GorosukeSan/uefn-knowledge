@@ -64,7 +64,7 @@ patchwork_switch_device<public> := class(creative_device):
 | digestに説明が無いもの | `cable_splitter_device` | 名前のほかに、役割の説明は無い |
 | digestに説明が無いもの | `song_sync_device` | 名前のほかに、役割の説明は無い |
 
-自作の音を楽器として使う手順は[AudioDevices](../../../uefn/03_UI_Presentation/AudioDevices.md)にあります。
+自作の音を楽器として使う手順は[Audioデバイス](../../../uefn/03_UI_Presentation/AudioDevices.md)にあります。
 
 ## 宣言
 ```verse

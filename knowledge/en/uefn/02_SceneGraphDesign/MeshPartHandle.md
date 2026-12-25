@@ -123,12 +123,12 @@ You can store it in a `?mesh_part_handle` variable. It stays readable after the 
 ## Anti-patterns
 - Expecting a hit from a target with `Queryable` false or under `Disable()`. A target with `Collidable` false is still hit.
 - Expecting a child entity's mesh to act as your side in a query from the parent. A parent without a mesh got no hits.
-- Relying on `touch_detector_component` (`@experimental`) for characters. It gives handles through `collision_hit`, but in v43.12 no event arrived when a character stood on or next to it. The official documentation says that player and NPC characters do not raise Scene Graph collision events (section 6 of [PerceptionApi](PerceptionApi.md)).
+- Relying on `touch_detector_component` (`@experimental`) for characters. It gives handles through `collision_hit`, but in v43.12 no event arrived when a character stood on or next to it. The official documentation says that player and NPC characters do not raise Scene Graph collision events (section 6 of [Perception API](PerceptionApi.md)).
 
 ## Related
-- [MeshCollision](MeshCollision.md)
-- [PlayerEntity](PlayerEntity.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Making an invisible wall](MeshCollision.md)
+- [Attaching things to a player](PlayerEntity.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)
 - [mesh_part_handle](../../verse-api/Verse/mesh_part_handle/README.md)
 - [overlap_hit](../../verse-api/Verse/overlap_hit/README.md)
 - [sweep_hit](../../verse-api/Verse/sweep_hit/README.md)

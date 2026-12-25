@@ -85,7 +85,7 @@ vanishing_floor_component<public> := class<final_super>(component):
 | 体力・シールドの増減 | できる | `SetMaxHealth`・`SetHealth`・`SetShield`・`Damage` |
 | チームの変更 | できる | `AddToTeam` |
 | 見ている物を調べる | できる | 目線から`FindSweepHits` |
-| NPCスポナー | できる（公開できない） | `guard_template{}`を置いて`NavigateTo`。ひな形が`@experimental`です（[StandardEntities](../02_SceneGraphDesign/StandardEntities.md)） |
+| NPCスポナー | できる（公開できない） | `guard_template{}`を置いて`NavigateTo`。ひな形が`@experimental`です（[最初から用意されているentityを使う](../02_SceneGraphDesign/StandardEntities.md)） |
 | アイテムを渡す | できる | 標準のアイテムを作って`AddItem` |
 | 跳ね台 | 一部だけ | 床を0.3秒で400cm押し上げると、450cmまで上がりました |
 | 速度を与える打ち上げ | できない | 物理を無効にした島では、`SetLinearVelocity`と`ApplyLinearImpulse`が効きません |
@@ -115,12 +115,12 @@ if (Character := Player.GetFortCharacter[]):
 
 ## 気をつけること
 - 標準のcubeをボリュームに使うと、`Collidable = false`でも人は中にいられず、入った直後に押し出されます。当たりのプロファイルが重なり（Overlap）のメッシュか、`FindOverlapHits`を使ってください（[範囲検知](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
-- 当たりの決まり方は[MeshCollision](../02_SceneGraphDesign/MeshCollision.md)にまとめています。
+- 当たりの決まり方は[見えない壁を作る](../02_SceneGraphDesign/MeshCollision.md)にまとめています。
 - 椅子の代わりは、位置を毎フレーム合わせるか`PutInStasis`で止める形になります。座る見た目は付きません。
 - 座る見た目、マッチメイキング、島の設定、弾や武器の細かい調整は、仕掛けを使ったほうが良いです。Verse側に同じ働きのAPIが見つかりませんでした（v44.10時点）。
 - 打ち上げは`movement_modulator_device`の`Impulse`か、島の物理を有効にする方法を使います。
 
 ## 関連
 - [範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [MeshCollision](../02_SceneGraphDesign/MeshCollision.md)
-- [StandardEntities](../02_SceneGraphDesign/StandardEntities.md)
+- [見えない壁を作る](../02_SceneGraphDesign/MeshCollision.md)
+- [最初から用意されているentityを使う](../02_SceneGraphDesign/StandardEntities.md)

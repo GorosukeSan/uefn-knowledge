@@ -133,7 +133,7 @@ The code does not wait on the side of the player who scores. `EliminatedEvent` a
             Stop()
             set Character = option{NewCharacter}
 ```
-After a respawn the character's entity is a different one, but the `fort_character` stays the same and the `EliminatedEvent` subscription continues ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). Subscribing again on every respawn would therefore deliver one elimination twice.
+After a respawn the character's entity is a different one, but the `fort_character` stays the same and the `EliminatedEvent` subscription continues ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)). Subscribing again on every respawn would therefore deliver one elimination twice.
 
 So nothing happens while the `fort_character` is the same. If a different one comes back, `Stop` cancels the old subscription before the new one is made. Either way there is exactly one subscription per player.
 
@@ -260,14 +260,14 @@ Add `using { /Fortnite.com/Teams }` and one more line to the condition in `Credi
         for (Streak : Streaks):
             set Streak.Count = 0
 ```
-For how to receive the start of a round, see [PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
+For how to receive the start of a round, see [Player join and round-boundary lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
 
 ## Anti-patterns
-- Changing classes in the middle of play. Class changes and manual respawns can arrive as eliminations, which ends the streak ([EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md), section 8).
+- Changing classes in the middle of play. Class changes and manual respawns can arrive as eliminations, which ends the streak ([Elimination, respawn, spectating and end conditions](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md), section 8).
 - Expecting both players of a mutual elimination to end at zero. The one who falls first is reset and then extended by one, so they keep a 1.
-- Expecting NPCs to count. Only eliminated players do. To include NPCs, subscribe to the spawner's `EliminatedEvent` as in [WaveSpawner](WaveSpawner.md).
+- Expecting NPCs to count. Only eliminated players do. To include NPCs, subscribe to the spawner's `EliminatedEvent` as in [Spawn enemies in waves and advance when a wave is cleared](WaveSpawner.md).
 
-Once a player's character is available, it can take `CheckSeconds` until the subscription starts, and an elimination in that gap is not counted. If the winner should be the first to reach a set score rather than the one with the longest streak, use [RoundScore](RoundScore.md).
+Once a player's character is available, it can take `CheckSeconds` until the subscription starts, and an elimination in that gap is not counted. If the winner should be the first to reach a set score rather than the one with the longest streak, use [First player to reach the target score wins](RoundScore.md).
 
 ## Related
 - [Elimination, respawn, spectating and end conditions](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)

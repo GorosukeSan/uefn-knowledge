@@ -164,7 +164,7 @@ Print("Need: {Next.Cost} / Have: {Current.Points}")
 `Print` is for checking only; use UI or a message device in the real game.
 
 #### Keep levels between sessions
-Make `upgrade_progress` a `class<final><persistable>` and store it in `weak_map(player, upgrade_progress)`. Get the key with `player[Agent]` and delete `Forget`, because a persistent `weak_map` cannot be iterated or replaced as a whole. Use the entry functions in [SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md).
+Make `upgrade_progress` a `class<final><persistable>` and store it in `weak_map(player, upgrade_progress)`. Get the key with `player[Agent]` and delete `Forget`, because a persistent `weak_map` cannot be iterated or replaced as a whole. Use the entry functions in [Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md).
 
 ## Anti-patterns
 - Whether a granter replaces or adds items depends on its settings.

@@ -131,8 +131,8 @@ Attach it to a parent and a child entity with different Labels and follow the lo
 - Not cleaning up in `OnEndSimulation` what you made in `OnBeginSimulation`. Every reparent calls both, so things pile up.
 
 ## Related
-- [PlayerEntity](PlayerEntity.md)
-- [StandardEntities](StandardEntities.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
+- [Attaching things to a player](PlayerEntity.md)
+- [Using the ready-made entities](StandardEntities.md)
+- [Component lifecycle](ComponentLifecycle.md)
 - [Equip](../../verse-api/UnrealEngine/item_component/Equip.md)
 - [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

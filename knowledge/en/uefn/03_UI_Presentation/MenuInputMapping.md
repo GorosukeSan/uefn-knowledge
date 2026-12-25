@@ -70,7 +70,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 - If you attach and never remove on close, `MenuNavigationMapping` (inactive by default) stays active from the first screen you show. In a v43.10 session, Esc was taken as UI Back and E as NextTab, and neither the Fortnite menu nor interaction worked. Removing it when no screen uses it (reference count) is the right form.
 - Watch for a missed attach. If the Mapping is attached only when the count goes 0 → 1, once an attach is missed it is never attached. Do not add it before the character appears either (section 7).
 - **Default to the reference count in 1 (remove only when it reaches 0)**. As a measure against a missed attach, not only at 0 → 1 but also on a trigger such as the character appearing (`respawned` and so on), re-check "it should be attached" and re-attach. A periodic re-Add breaks input (7), so on each trigger, Add only when "it has not been added to this same character yet".
-- For what to do when the input action of the opening key is in the list that MCP cannot rewrite, see [TouchInputUI](TouchInputUI.md).
+- For what to do when the input action of the opening key is in the list that MCP cannot rewrite, see [UI and input for touch devices](TouchInputUI.md).
 
 ### 6. Scene Graph Input in v44.00 (`@experimental`; cannot be published)
 The following is what the digest declarations and the v44.00 release notes describe.
@@ -83,7 +83,7 @@ The following is what the digest declarations and the v44.00 release notes descr
 
 ### 7. Do not Add the same Mapping repeatedly in a loop. Once per character
 - Avoid a periodic loop that redoes a `race` waiting for a press at a fixed interval and calls `AddInputMapping(RangedWeaponMapping)` on every cycle. In a v43.10 session, the input that opens the menu (WeaponSecondary) was contained in the same Mapping, and after the state changed (for example after getting off a vehicle) the menu would not open. **The assumption "Add does not increase however many times you call it (idempotent)" is wrong.** The corrupted state did not recover for the rest of that session.
-- Form: Add only once to the same `fort_character`, and Add again only when a different `fort_character` comes back. Do not Add before the character appears. In v44.10 the `fort_character` stays the same after a respawn ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)), so calling `Ensure` on respawn does not Add again; it only attaches the Mapping for players who did not have it yet. An added Mapping survives a respawn: in v44.10, `TraversalMapping` stayed added, or stayed removed, after the player came back. Keep the record in a session-lifetime owner (a module-level `weak_map(player, …)` becomes save data; [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)), and delete the rows of players who left.
+- Form: Add only once to the same `fort_character`, and Add again only when a different `fort_character` comes back. Do not Add before the character appears. In v44.10 the `fort_character` stays the same after a respawn ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)), so calling `Ensure` on respawn does not Add again; it only attaches the Mapping for players who did not have it yet. An added Mapping survives a respawn: in v44.10, `TraversalMapping` stayed added, or stayed removed, after the player came back. Keep the record in a session-lifetime owner (a module-level `weak_map(player, …)` becomes save data; [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)), and delete the rows of players who left.
 
 ```verse
 using { /Fortnite.com/Characters }
@@ -164,8 +164,8 @@ key_button_device<public> := class(creative_device):
 - Judging `IA_UI_PrimaryBack` as OK because the build passed (it fails on save).
 
 ## Related
-- [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [TouchInputUI](TouchInputUI.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Showing Key Icons with ActionWidget](ActionWidgetKeyIcons.md)
+- [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md)
+- [UI and input for touch devices](TouchInputUI.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

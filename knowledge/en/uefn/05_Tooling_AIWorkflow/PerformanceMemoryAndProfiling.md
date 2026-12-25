@@ -33,7 +33,7 @@
 - Spread content across the island (concentrated content never streams out).
 - Reduce devices (expensive among actors; extra copies of the same device cost little). Check heavy items on disk in Project > Project Size.
 - Lower LODs of custom assets. Reuse assets (for 100 trees, duplicate 5 kinds). Use HLOD only for things seen from far. Use data layers for separately shown setups.
-- For custom mesh complexity lower Keep Triangle Percent in Nanite Settings of the mesh editor. Heed static mesh vertex warnings ([EditorLaunchAndMigration](EditorLaunchAndMigration.md)).
+- For custom mesh complexity lower Keep Triangle Percent in Nanite Settings of the mesh editor. Heed static mesh vertex warnings ([Editor launch parameters and migrating assets between UE and UEFN](EditorLaunchAndMigration.md)).
 
 ### 4. Memory Snapshot (runtime memory breakdown)
 - Select Memory Usage in Spatial Profiler and Take Snapshot. Using Spatial Profiler and Memory Snapshot requires **Monitor Performance** on (default) in the Launch Session menu, set before the session starts.
@@ -55,7 +55,7 @@
 - One heavy frame: pick the tall bar in Frames → pick a wide event in Timing View and press Enter to narrow → sort Timers and Callees by Incl (`GarbageCollection` can be the cause).
 - Sustained load: set Timers Mode to Game Frame, select several frames and look at C.Avg and I.Avg. Large Incl with small Excl means the callees; large Excl means that timer itself. Callers show who causes the cost.
 - **Verse Insights**: Verse runs on the server, so choose **Server** before recording. Heavy server Verse does not drop frame rate but shows as delayed reactions, such as doors opening late.
-- Start Verse Insights with the Use Verse VM launch option on (if there is no such item, it works without it, [UseVerseVmOption](UseVerseVmOption.md)). Look at wide, low-in-the-stack events → Incl / Excl in Timers → Callees.
+- Start Verse Insights with the Use Verse VM launch option on (if there is no such item, it works without it, [Switching "Use Verse VM" and checking which VM ran](UseVerseVmOption.md)). Look at wide, low-in-the-stack events → Incl / Excl in Timers → Callees.
 - When the end of a hot path is a built-in function, the caller calling it too often is usually at fault. Reduce work per call, or run a few times per second instead of every frame. Re-record under the same conditions.
 
 (type-checked, v44.10)
@@ -106,7 +106,7 @@ An example of calling less often. Counting descendants runs 4 times a second ins
 - Pushing back the loading range (World Partition Setup > Runtime Settings > Grids) reduces size.
 - To lighten editor work on large islands, uncheck "Disable Loading in Editor" under World Partition in Editor Preferences, reopen the project, and load and unload regions from the minimap. Build > Build World Partition Editor Minimap makes the minimap sharper.
 - Data layers split actors into layers that are loaded, activated and unloaded at runtime, also controllable from Sequencer's Data Layer track.
-- For large static scenery built with Scene Graph and PCG, keep entity counts down with packed mesh ([PcgAndSceneGraph](PcgAndSceneGraph.md)).
+- For large static scenery built with Scene Graph and PCG, keep entity counts down with packed mesh ([PCG and Scene Graph](PcgAndSceneGraph.md)).
 
 ### 8. Draw calls
 - Count: select Draw Call Count in Spatial Profiler and Record during play, not edit mode (varies greatly with platform and Nanite). Also shown in game via Runtime Performance Stats under Settings > Game UI.
@@ -137,5 +137,5 @@ An example of calling less often. Counting descendants runs 4 times a second ins
 - Suspecting the built-in function at the end of a hot path (fix the caller).
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md), [PcgAndSceneGraph](PcgAndSceneGraph.md), [UseVerseVmOption](UseVerseVmOption.md), [EditorLaunchAndMigration](EditorLaunchAndMigration.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md), [PCG and Scene Graph](PcgAndSceneGraph.md), [Switching "Use Verse VM" and checking which VM ran](UseVerseVmOption.md), [Editor launch parameters and migrating assets between UE and UEFN](EditorLaunchAndMigration.md)
 - Official documentation (as of 2026-12-17): [Memory management](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite), [Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite), [Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite), [Streaming and HLODs](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite), [Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn), [Reducing draw calls](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)

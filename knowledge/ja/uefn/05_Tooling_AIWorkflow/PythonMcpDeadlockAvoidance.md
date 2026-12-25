@@ -27,7 +27,7 @@ r = await toolset_registry.execute_tool("<ツールセット>", "<ツール名>"
 r  # 最後の式が MCP の結果になる
 ```
 
-人が`py`やExecute Python Scriptで動かすスクリプトでは、`asyncio.run_coroutine_threadsafe`でエディタのイベントループに載せます（[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)。v43.xの実測）。
+人が`py`やExecute Python Scriptで動かすスクリプトでは、`asyncio.run_coroutine_threadsafe`でエディタのイベントループに載せます（[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)。v43.xの実測）。
 
 UEFNの中から`urllib`で`127.0.0.1:8000/mcp`を同期で叩く形は、使わないでください。GUIやHTTPクライアントをUEFN内で動かしたいときは、次の1の方式です。
 
@@ -87,4 +87,4 @@ else:
 - ワーカースレッドでTkの値を読む。
 
 ## 関連
-- [PythonEditScriptPattern](PythonEditScriptPattern.md)、[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)、[UefnPythonBasics](UefnPythonBasics.md)
+- [レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)、[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)、[UEFN Pythonの基本と制約](UefnPythonBasics.md)

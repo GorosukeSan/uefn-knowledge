@@ -50,4 +50,4 @@
 - Restoring whole lines to the original version without reading the error (this also reverts other specifier changes).
 
 ## Related
-- [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md), [AccessSpecifiers](../01_VerseLanguage/AccessSpecifiers.md), [PublishCompatibilityRules](../01_VerseLanguage/PublishCompatibilityRules.md) (after publishing you can only narrow)
+- [Effect specifiers and no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md), [Access specifiers](../01_VerseLanguage/AccessSpecifiers.md), [Compatibility rules after publishing](../01_VerseLanguage/PublishCompatibilityRules.md) (after publishing you can only narrow)

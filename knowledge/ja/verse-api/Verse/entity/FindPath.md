@@ -33,7 +33,7 @@ path_planner_component<public> := class<final_super>(component):
 
 経路は探した時点のものです。途中に壁ができても中身は変わらないので、`IsStale[]`を見て探し直します。
 
-`@experimental`が付いているので、公開する島では使えません。経路をたどって動かす書き方は[NavigationFindPath](../../../uefn/02_SceneGraphDesign/NavigationFindPath.md)にあります。
+`@experimental`が付いているので、公開する島では使えません。経路をたどって動かす書き方は[Scene Graph Navigationの経路探索](../../../uefn/02_SceneGraphDesign/NavigationFindPath.md)にあります。
 
 ## 宣言
 ```verse

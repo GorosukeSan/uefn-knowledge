@@ -160,7 +160,7 @@ dialog_box_device := class(creative_device):
 ```
 ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`は最初に終わった分岐で決まり、残りを取り消すので、終わり方を分岐として並べるだけで済みます（[race](../../verse-language/race.md)）。
 
-`race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+`race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 ### 退出は、本人の分が来るまで待ち直す
 ```verse

@@ -168,7 +168,7 @@ Crumble()<suspends>:void =
 `Sleep`は指定の時間が過ぎた後の更新で戻るので、長く動かすと遅れがたまり、床どうしの間隔がずれることがあります。
 
 ## 関連
-- [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)
-- [FallReset](FallReset.md)
-- [MovingPlatform](MovingPlatform.md)
+- [範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)
+- [deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)
+- [落ちたら最後に立っていた場所へ戻す](FallReset.md)
+- [往復する足場](MovingPlatform.md)

@@ -46,7 +46,7 @@ targets_component<public> := class<final_super>(component):
 
 ### 5. When judging "unused", count nested Verse instances too
 - Do not judge something unused by counting only "components attached to an entity". Verse classes placed as elements of a component's array field are not found that way. On v43.10, deleting them caused reference errors in the level (restoring the files fixes it).
-- Count the classes of all objects with editor Python ([UefnPythonBasics](UefnPythonBasics.md)) and compare before and after the deletion. You are done when the number of placed Verse classes dropped only by the intended amount and there are 0 missing components.
+- Count the classes of all objects with editor Python ([UEFN Python basics and constraints](UefnPythonBasics.md)) and compare before and after the deletion. You are done when the number of placed Verse classes dropped only by the intended amount and there are 0 missing components.
 
 ### 6. Procedure to replace a component that holds values with a different class
 This is the procedure used in the v43.10 editor.
@@ -67,14 +67,14 @@ This is the procedure used in the v43.10 editor.
 ### 8. Order for moving a device's event connections (bindings) to Verse
 - The order is "list → decide where to move → user confirmation → write Verse → build → remove the connections". First group all connections by sender, and decide the placement by referring to existing components of the same kind. Remove them only after the build passes.
 - Also check the settings of each moved device (trigger limits, team conditions, enabled at start, HUD target). Settings such as "show per area" and "show during the game" are easy to miss. For connections that were only removed because there was no place to move them, leave a record that the intent was confirmed.
-- Dead connections whose sender does not exist or whose event name is `None` cannot be removed with `RemoveEventBinding` on v43.12 (item 4 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)).
+- Dead connections whose sender does not exist or whose event name is `None` cannot be removed with `RemoveEventBinding` on v43.12 (item 4 of [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md)).
 
 ### 9. When the same value or definition exists in two places
-- Check first which one is used, and do not fix only one side and end up with "it has no effect" (item 4 of [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)).
+- Check first which one is used, and do not fix only one side and end up with "it has no effect" (item 4 of [Survey the real values of `@editable` fields placed in the level and remove unused settings and features](EditableValueSurveyAndRemoval.md)).
 
 ### 10. Related procedures
-- The procedure for removing experimental or deprecated APIs (keep the class and `@editable`, back up assets outside Content) is [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md).
-- The inventory before removing unused settings or features is [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md).
+- The procedure for removing experimental or deprecated APIs (keep the class and `@editable`, back up assets outside Content) is [Procedure to remove experimental / deprecated APIs from code and the level](ExperimentalApiRemovalProcedure.md).
+- The inventory before removing unused settings or features is [Survey the real values of `@editable` fields placed in the level and remove unused settings and features](EditableValueSurveyAndRemoval.md).
 
 ### 11. How to verify a mass deletion (debug features, unused mechanisms)
 - **Do not decide "for testing" by name.** A component with Test in its name can still be essential in production. If it is deleted by a bulk instruction such as "delete all debug features", the level-side entity settings (enabled, start number, device connections) also have to be rebuilt. Before deleting, take a backup (section 4) and cross-check past work records (does it affect production?) and the actual values in the level.
@@ -85,7 +85,7 @@ This is the procedure used in the v43.10 editor.
 ### 12. Do not delete and restore a Verse folder while UEFN is open
 - On v44.10, if you delete a whole folder and copy it back while the editor is open, the folder's module drops out of the build even though the files are identical, and other files that use the folder report "Unknown identifier `<folder name>`". Updating file timestamps (touch) does not bring it back.
 - Fix: with the Move of MCP's Verse source editing, move the folder to another name and back to the original name, then BuildAll.
-- When handing work to an AI, always write "do not delete or recreate folders; restore file by file" in the instructions (a worker running in parallel can restore a folder from a backup and cause this). Related: section 8 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md).
+- When handing work to an AI, always write "do not delete or recreate folders; restore file by file" in the instructions (a worker running in parallel can restore a folder from a backup and cause this). Related: section 8 of [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md).
 
 ## Anti-patterns
 - Deciding something does not affect production by name alone (Test, Debug, etc.) and deleting it.
@@ -94,5 +94,5 @@ This is the procedure used in the v43.10 editor.
 - Temporary removal without a backup or dump.
 
 ## Related
-- [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)
-- [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)
+- [Procedure to remove experimental / deprecated APIs from code and the level](ExperimentalApiRemovalProcedure.md)
+- [Survey the real values of `@editable` fields placed in the level and remove unused settings and features](EditableValueSurveyAndRemoval.md)

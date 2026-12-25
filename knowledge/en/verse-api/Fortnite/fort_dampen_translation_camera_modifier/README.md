@@ -10,7 +10,7 @@ Each axis was separate, so a camera could smooth out vertical bumps while tracki
 
 If you only want to soften sudden changes, `BoomLengthInterpolationSettings` of [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md) and `PushInterpolationSettings` of [fort_collision_push_camera_modifier](../fort_collision_push_camera_modifier/README.md) can help. They apply [critically damped](../fort_critical_damper_camera_value_interpolation_settings/README.md) interpolation to the boom length and to being pushed out of walls. They do not smooth the camera's movement itself.
 
-See [SceneGraphCamera](../../../uefn/03_UI_Presentation/SceneGraphCamera.md) for how to put a whole camera together.
+See [Scene Graph cameras](../../../uefn/03_UI_Presentation/SceneGraphCamera.md) for how to put a whole camera together.
 
 ## Declaration up to v43.12
 ```verse

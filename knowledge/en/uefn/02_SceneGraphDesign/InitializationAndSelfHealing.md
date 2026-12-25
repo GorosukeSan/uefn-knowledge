@@ -4,7 +4,7 @@
 > Applies to: UEFN v43.12
 
 ## Problem / Background
-- A component's `OnBeginSimulation` does not wait for siblings or other entities to be ready (step 3 of [ComponentLifecycle](ComponentLifecycle.md)). Components that look up other entities at initialization, fail, and silently stop appear.
+- A component's `OnBeginSimulation` does not wait for siblings or other entities to be ready (step 3 of [Component lifecycle](ComponentLifecycle.md)). Components that look up other entities at initialization, fail, and silently stop appear.
 - If a session-lifetime store or a module variable keeps holding components or widgets, then when a Push or round restart rebuilds the simulation, they use references that no longer exist and fail with a NULL error.
 - Missed joins and leaves cannot be fully covered.
 
@@ -12,9 +12,9 @@
 
 ### 1. At initialization, fetch only your own entity and its descendants
 - In `OnBeginSimulation` / `OnSimulate`, the only thing you should do is take information from your own entity (and its descendants). Wait for the round-start event before Find-style calls, the parent and the Playspace.
-- Start calling device functions at round start. In `OnBeginSimulation` and at the top of `OnSimulate`, right as the game starts, devices are not ready yet. Subscribe with `SubscribeRoundStarted` in `OnSimulate` and call them inside the function you pass. Subscribing to device events is fine at the top of `OnSimulate` (item 0 of [DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
+- Start calling device functions at round start. In `OnBeginSimulation` and at the top of `OnSimulate`, right as the game starts, devices are not ready yet. Subscribe with `SubscribeRoundStarted` in `OnSimulate` and call them inside the function you pass. Subscribing to device events is fine at the top of `OnSimulate` (item 0 of [Referencing creative devices from Verse and managing placement](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
 - Keep "already fetched?" for anything taken from another entity in an option, and check before use. If it is not there yet, fetch again or leave a log line.
-- Make this rule a review checklist item, and move the affected components to wait for round start. The general form of waiting is step 4 of [ComponentLifecycle](ComponentLifecycle.md).
+- Make this rule a review checklist item, and move the affected components to wait for round start. The general form of waiting is step 4 of [Component lifecycle](ComponentLifecycle.md).
 
 ### 2. A shared helper that waits and records failures in a list
 - Provide shared helpers: a function that waits until a dependency component is found and logs while it waits (for example, your own `AwaitWorldComponent`), and a function that records a failure in a list (for example, your own `ReportInitFailure`). Add a tool that reads the list through MCP.
@@ -77,6 +77,6 @@ Each repair is logged, which gives you a lead for finding the original miss. Pla
 - A spawned loop that touches a component after its owner has ended.
 
 ## Related
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
+- [Component lifecycle](ComponentLifecycle.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [Defensive patterns for asynchronous work](ConcurrencyGuards.md)

@@ -120,7 +120,7 @@ player_round_component<public> := class<final_super>(component):
 
 ### 6. Assume your own global events are "re-sent every round"
 - If the design re-sends your own join notification (for example `player_joined_event`) to existing players at round start, logic that grants rewards or items on that notification grants twice. Keep a separate record of "already granted in this session" for granting logic.
-- Likewise, if the design sends your own leave notification (for example `player_left_event`) to everyone at round end, using it to delimit "time spent" restarts the count every round. Take real leaves from `Playspace.PlayerRemovedEvent()` (→ [PlayerLeaveCleanup](PlayerLeaveCleanup.md)).
+- Likewise, if the design sends your own leave notification (for example `player_left_event`) to everyone at round end, using it to delimit "time spent" restarts the count every round. Take real leaves from `Playspace.PlayerRemovedEvent()` (→ [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)).
 
 ### 7. Split initialization right after joining into two stages
 - When "registering" and broadcasting the "joined" notification happened at the same moment, the notification sometimes arrived before the receivers were ready. Split it into two stages: register immediately, then move to the entrance and notify one frame later.
@@ -129,8 +129,8 @@ player_round_component<public> := class<final_super>(component):
 ### 8. You cannot cover every miss, so use a periodic watchdog to restore the "desired state"
 - Misses on join and leave remain even after you fix every notification path. Add a watchdog that, every 2 seconds during a round, compares the "desired state" with the actual state and fixes it. Examples: on the island but not registered, registered but absent, HUD not shown, re-applying the input mapping at the character's first appearance, and cleaning the `[player]` map of leavers.
 - Log whenever it fixes something, as a clue to find the original miss. Keep a round generation number and stop when the round changes.
-- A periodic re-Add of the input mapping may disturb input, so do it only on triggers such as the character appearing. For the policy on adding and removing mappings, see item 2 of [InputAndInteractionDevices](InputAndInteractionDevices.md).
-- To isolate a miss in the state right after joining, check whether an error log exists on the reading side and whether "someone on the same server is normal" (→ [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md), item 7).
+- A periodic re-Add of the input mapping may disturb input, so do it only on triggers such as the character appearing. For the policy on adding and removing mappings, see item 2 of [Input and interaction devices and components](InputAndInteractionDevices.md).
+- To isolate a miss in the state right after joining, check whether an error log exists on the reading side and whether "someone on the same server is normal" (→ [Live-session verification and how to take logs](PlaytestVerificationAndLogging.md), item 7).
 
 ### 9. For "start when everyone has finished loading", use the moment the server closes the screen as a substitute, and always add an upper limit
 - As of v43.10, no way has been found to learn from Verse that a client has finished loading (the device is ready). If the server shows the loading screen for "the expected number of seconds loading takes" and then closes it, treat "everyone's screen has closed" as the end of loading.
@@ -163,9 +163,9 @@ GetRoundNumber(Owner:entity)<transacts><decides>:int =
 - **The pattern of spawning from a Subscribe handler is still needed in v43**: the digest's `subscribable(t).Subscribe(Callback:type {_(:t):void})<transacts>:cancelable` does not allow `<suspends>` on the callback. Spawn inside the handler for logic that waits, or write it as an `Await` loop instead of `Subscribe` ([01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ## Related
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [InputAndInteractionDevices](InputAndInteractionDevices.md)
-- [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md)
+- [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)
+- [Managing player state tags and area membership](PlayerStateAndZoneMembership.md)
+- [Input and interaction devices and components](InputAndInteractionDevices.md)
+- [Live-session verification and how to take logs](PlaytestVerificationAndLogging.md)
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)

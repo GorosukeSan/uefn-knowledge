@@ -145,6 +145,6 @@ checked_animation_player := class:
 - Treating an Interrupted right after starting as failure and retrying.
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)

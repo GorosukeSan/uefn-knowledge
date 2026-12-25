@@ -23,7 +23,7 @@
 - Reports（複数の島の分析をCSVでまとめて出す）
 - Community
 
-Campaignsは、スポンサー枠のキャンペーンです（[SponsoredRowCampaigns](SponsoredRowCampaigns.md)）。
+Campaignsは、スポンサー枠のキャンペーンです（[スポンサー枠（Sponsored Row）のキャンペーン運用](SponsoredRowCampaigns.md)）。
 
 ### 2. Account Analytics（アカウント全体の分析）
 
@@ -77,5 +77,5 @@ Fortniteが対応する絵文字は少ないので、プレビューで確かめ
 島の所有を移すと、その島はそれまでのチャンネルにリンクできなくなります。チャンネル自体は残るので、新しい所有者が新しいチャンネルを作ります。
 
 ## 関連
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
+- [公開の流れ・Discoverの評価・収益の仕組み](PublishDiscoverAndPayouts.md)
 - 公式ドキュメント（2026-12-17時点）: [Creator Portalの概要](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative)、[Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite)、[コミュニティの分析](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite)、[コミュニティの投稿](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)

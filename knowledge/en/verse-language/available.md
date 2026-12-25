@@ -36,4 +36,4 @@ version_demo_device := class(creative_device):
 - Trying to use it to version your own API.
 
 ## Related
-[experimental](experimental.md) / [deprecated](deprecated.md) / [NameResolutionAndModules](../uefn/01_VerseLanguage/NameResolutionAndModules.md)
+[experimental](experimental.md) / [deprecated](deprecated.md) / [Name collisions, module visibility, and unique file names](../uefn/01_VerseLanguage/NameResolutionAndModules.md)

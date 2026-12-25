@@ -22,7 +22,7 @@
 | Structure | Cycles between Systems, bidirectional dependency pairs | build System edges from `grep -rh "^using {" --include=*.verse` | foundation does not depend upward | UI in Managers, notification events in the wrong place |
 | Structure | Files over 500 lines and their marker blocks | `wc -l`, Begin count per file | a few dozen at most | several responsibilities in one file; block review impossible |
 | Structure | Adoption vs bypass of shared entry points | grep the shared function name and the raw API it replaces | bypasses do not grow | convention not documented, or without a reason |
-| Bugs | Count per mandatory-check type | turn [CodingConventions](../01_VerseLanguage/CodingConventions.md) items into grep (discarded `Subscribe` results, side effects inside `if(not ...[])`, `Sleep` without a generation check, `[player]` maps and leave handling, option `@editable`) | no increase from baseline | the AI is drifting toward generic Verse style |
+| Bugs | Count per mandatory-check type | turn [Verse coding conventions](../01_VerseLanguage/CodingConventions.md) items into grep (discarded `Subscribe` results, side effects inside `if(not ...[])`, `Sleep` without a generation check, `[player]` maps and leave handling, option `@editable`) | no increase from baseline | the AI is drifting toward generic Verse style |
 
 ### 2. How to read
 - **Look at ratios and trends.** Absolute numbers depend on size. If the share of files with markers or the growth of unanswered items does not fall, the process is not running.
@@ -35,11 +35,11 @@
 ### 3. Remedies
 | Worsening metric | First step |
 |---|---|
-| Zero approvals and rejections | Draw a baseline, propose per-System bulk approval, then review only increments ([AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)) |
+| Zero approvals and rejections | Draw a baseline, propose per-System bulk approval, then review only increments ([Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md)) |
 | Unanswered items grow | Sort into "needs a decision / time-limited handover / change explanation" and add answer fields to a decision sheet |
-| Instruction docs bloat | Split files per layer and replace general knowledge with pointers ([AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)) |
-| Cyclic dependencies | Move global notification events to a shared layer, pull UI out of Managers. Proceed in an order that does not break placement: split within a folder → rewire dependencies without changing classes or folders → change placements ([SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md), [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)) |
-| Mandatory checks grow | Make them a read-only lint that fails only on increases ([AutomationToolSecurity](AutomationToolSecurity.md), [PythonEditScriptPattern](PythonEditScriptPattern.md)) |
+| Instruction docs bloat | Split files per layer and replace general knowledge with pointers ([Structuring project documents for AI](AiKnowledgeDocsStructure.md)) |
+| Cyclic dependencies | Move global notification events to a shared layer, pull UI out of Managers. Proceed in an order that does not break placement: split within a folder → rewire dependencies without changing classes or folders → change placements ([System / Kit folder and module convention](../02_SceneGraphDesign/SystemKitFolderConvention.md), [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)) |
+| Mandatory checks grow | Make them a read-only lint that fails only on increases ([Safety rules for building automation tools and GUIs](AutomationToolSecurity.md), [A pattern for Python scripts that change a level](PythonEditScriptPattern.md)) |
 
 ### 4. Running the audit
 - Read only; do not change code. Split results into "problems (with measurements)", "proposals (with impact)" and "where to resume", stored outside the project.
@@ -58,4 +58,4 @@
 - Starting to change code in the middle of an audit.
 
 ## Related
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md), [AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md), [AiWorkRecordFormat](AiWorkRecordFormat.md)
+- [Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md), [Structuring project documents for AI](AiKnowledgeDocsStructure.md), [Standard AI work records](AiWorkRecordFormat.md)

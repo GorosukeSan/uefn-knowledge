@@ -24,7 +24,7 @@ def write_and_verify(set_fn, get_fn, expected):
     if get_fn() != expected:
         raise RuntimeError("reverted: someone may have it checked out. Close the dialog and check")
 ```
-- This code is for an MCP client outside UEFN (ordinary Python). Synchronous waits such as `time.sleep` are rejected before execution inside `execute_python`, so do not use them there ([PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)).
+- This code is for an MCP client outside UEFN (ordinary Python). Synchronous waits such as `time.sleep` are rejected before execution inside `execute_python`, so do not use them there ([Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)).
 - Note that a revert cannot be told apart when writing the same value. Also check whether the log shows "cannot check out" or "Undo ...".
 
 ### 2. Load before reading
@@ -64,7 +64,7 @@ unreal.EditorLoadingAndSavingUtils.save_packages(to_save, True)
 - If you did not save, write "unsaved / saved / read back" in the work record and leave saving the level as a human task.
 
 ### 5. Full cross-check of placements
-- After placing, read back the Transform, setting values and reference wiring for all items, and finish only after confirming 0 mismatches. Verify coordinates through another route too, such as `SceneTools.trace_world` or a capture ([VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)).
+- After placing, read back the Transform, setting values and reference wiring for all items, and finish only after confirming 0 mismatches. Verify coordinates through another route too, such as `SceneTools.trace_world` or a capture ([Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)).
 
 ### 6. Check references before deleting
 - `AssetTools.delete` on an asset that still has referencers stops at a modal. Order: save all -> `get_referencers` is empty -> delete.
@@ -81,7 +81,7 @@ unreal.EditorLoadingAndSavingUtils.save_packages(to_save, True)
 - **If a prefab's save is read-only (someone else's lock), changes silently revert.** MCP's save returns success even then. Always re-read after saving (do not rely on the success response). Re-running after the lock is released saves them.
 - When the MCP connection drops, sometimes only writes fail and added parts are missing. After writing, read back the number and values of parts and compare.
 - Do not write to assets locked by someone else. Note the changes in the record (a waiting-for-lock section), and after the lock is released and the state is confirmed clean, proceed in the order write -> read back -> save.
-- When a script inserts runtime keys (frames, ticks), read back and compare the numbers before saving ([SequencerAndAnimationPython](SequencerAndAnimationPython.md)).
+- When a script inserts runtime keys (frames, ticks), read back and compare the numbers before saving ([Constraints and procedures when handling Sequencer and animation with Python](SequencerAndAnimationPython.md)).
 - Repeating heavy work in one editor session (many captures, repeated material rebuilds, ...) can crash it with `D3D12BindlessDescriptors.cpp: Hit D3D12 device limits on descriptors`. Restart the editor midway.
 
 ## Anti-patterns
@@ -91,4 +91,4 @@ unreal.EditorLoadingAndSavingUtils.save_packages(to_save, True)
 - Running BuildAll or changes while the user has unsaved changes.
 
 ## Related
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md), [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md), [VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)
+- [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md), [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md), [Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)

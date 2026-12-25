@@ -64,7 +64,7 @@ Verse has no function to change the tempo or volume. To change a value during pl
 | No description in the digest | `cable_splitter_device` | Nothing but the name describes it |
 | No description in the digest | `song_sync_device` | Nothing but the name describes it |
 
-See [AudioDevices](../../../uefn/03_UI_Presentation/AudioDevices.md) for how to use your own sound as an instrument.
+See [Audio Devices](../../../uefn/03_UI_Presentation/AudioDevices.md) for how to use your own sound as an instrument.
 
 ## Declaration
 ```verse

@@ -24,7 +24,7 @@ r = await toolset_registry.execute_tool("<toolset>", "<tool name>", {})
 r  # the last expression becomes the MCP result
 ```
 
-- For scripts a human runs with `py` / Execute Python Script, put the coroutine on the editor's event loop with `asyncio.run_coroutine_threadsafe` ([ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md); measured on v43.x).
+- For scripts a human runs with `py` / Execute Python Script, put the coroutine on the editor's event loop with `asyncio.run_coroutine_threadsafe` ([Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md); measured on v43.x).
 - Do not use the form that hits HTTP (`urllib` to `127.0.0.1:8000/mcp`) synchronously from inside UEFN (1 below are the approach for running a GUI or HTTP client inside UEFN).
 
 ### 1. Running Tk inside UEFN (MCP calls on a separate thread, results to the UI through a queue, `root.update()` on the slate post tick instead of mainloop)
@@ -81,4 +81,4 @@ else:
 - Reading Tk values on a worker thread.
 
 ## Related
-- [PythonEditScriptPattern](PythonEditScriptPattern.md), [ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md), [UefnPythonBasics](UefnPythonBasics.md)
+- [A pattern for Python scripts that change a level](PythonEditScriptPattern.md), [Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md), [UEFN Python basics and constraints](UefnPythonBasics.md)

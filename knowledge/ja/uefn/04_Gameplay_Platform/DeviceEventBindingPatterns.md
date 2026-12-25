@@ -67,12 +67,12 @@ relay_device := class(creative_device):
 
 ラウンド設定デバイスの「ラウンド」に番号を入れると、その番号のラウンドのときだけ`RoundBeginEvent`が出ます（2023年8月に試した内容です）。ラウンドの数だけ置けば、ラウンドごとに別の処理へ分けられます。
 
-Verseで分けたい場合は、ラウンド番号を読みます（[PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)）。
+Verseで分けたい場合は、ラウンド番号を読みます（[プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)）。
 
 ## やってしまいがちなこと
 
 agentの無い信号を、「誰に」が要る機能につないでしまうことです。反応しないときは、まず信号がagentを持っているかを確認してみてください。
 
 ## 関連
-- [ClassicDeviceBehaviorNotes](ClassicDeviceBehaviorNotes.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [従来デバイスの動きのメモ](ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)

@@ -116,5 +116,5 @@ V-Bucksのオファーがある島では、messageの訳が全言語で空でな
 表示の文言を組み立てる関数に`<transacts>`を付けてしまうと、3512になります。`XxxMessage(Text:string)`のような汎用の関数で文字列を組み立てて表示するのも、文が翻訳の対象にならないのでオススメしません。
 
 ## 関連
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

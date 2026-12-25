@@ -14,7 +14,7 @@
 | Goal | Recommended | Avoid |
 |---|---|---|
 | Three colors | Scalars `Color1` `Color2` `Color3` | `[]color` |
-| Ordered list / list of strings, etc. | Child entities + element components (+ `Order`) ([ChildEntitiesAsData](ChildEntitiesAsData.md)) | `[]class` / `[]string` |
+| Ordered list / list of strings, etc. | Child entities + element components (+ `Order`) ([Using child entities as configuration data](ChildEntitiesAsData.md)) | `[]class` / `[]string` |
 | Choice | enum / logic / `concrete_subtype(base)` | Verse class instance |
 | A choice where each kind has different settings | Swap derived components (section 7 below) | An @editable instance of an inherited class (when MCP automation is needed) |
 | Default input definitions, etc. | Write them in Verse as code defaults, and prefer the @editable side if present | Building arrays through MCP |
@@ -68,8 +68,8 @@ spawner_finder_device<public> := class(creative_device):
 
 ### 4. ToolTip, category, range, unit
 - Always add `MinValue` / `MaxValue` with `@editable_number`.
-- In the ToolTip, write the unit, what 0 means, the default, related settings and pitfalls ([SystemKitFolderConvention](SystemKitFolderConvention.md)).
-- Hold sizes as an @editable in cm, not as scale ([RuntimeEntityConstruction](RuntimeEntityConstruction.md)).
+- In the ToolTip, write the unit, what 0 means, the default, related settings and pitfalls ([System / Kit folder and module convention](SystemKitFolderConvention.md)).
+- Hold sizes as an @editable in cm, not as scale ([Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)).
 
 ### 5. Prefer entity references to hand-typed string IDs
 Provide an abstract `id_ref` class that refers to an entity holding the ID (an entity-reference version and a string version), so it follows renames. The UI shows only a "slot number", and the mapping from number to product and so on is held by a `[]id_ref` on the Scene Graph side (do not manage a UI ID and a persistent ID separately).
@@ -104,8 +104,8 @@ Run(Node:entity):void =
             Reset()
 ```
 - `GetComponent[flow_action_component]` on the base type returns the attached derived component.
-- With a single base for the family, "one kind per entity" is guaranteed in the editor and MCP. With `AddComponents` at runtime, two derived components of the same base can both be attached (regardless of `<final_super>` on the derived side; v43.00; see [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)), so when attaching from Verse, check with `GetComponent[base]` before attaching.
-- Moreover, if per-kind processing becomes an abstract method of the base, the cast branches are no longer needed ([AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)).
+- With a single base for the family, "one kind per entity" is guaranteed in the editor and MCP. With `AddComponents` at runtime, two derived components of the same base can both be attached (regardless of `<final_super>` on the derived side; v43.00; see [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)), so when attaching from Verse, check with `GetComponent[base]` before attaching.
+- Moreover, if per-kind processing becomes an abstract method of the base, the cast branches are no longer needed ([Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md)).
 
 ### 8. After swapping an entity that an @editable references, check the referencing components
 After you replace an entity in the editor, check the components that referenced it through an @editable and confirm the references are not broken.
@@ -118,11 +118,11 @@ After you replace an entity in the editor, check the components that referenced 
 ### 10. Use an option @editable only when "unset = off / default"
 - `SetComponentProperty`, `ActorToolset` and `ObjectToolset` below are tool names of an MCP that drives UEFN. Tool names differ between versions (in v44.00 `ObjectToolset` is `EditorToolset.ObjectToolset`; up to v43.12 it was `ObjectTools`). Confirm names against the tool list of the version you use.
 - In v43.00, an option's concrete-type reference can also be written from MCP. So choose by meaning, and use an option only when unset means "self / default". Report unset with Print.
-- Not every empty reference is a forgotten setting; some are optional settings where empty means default behavior. Change only those where "unset = self / default" to an option. Hold arrays of Verse classes as child entities ([ChildEntitiesAsData](ChildEntitiesAsData.md)).
+- Not every empty reference is a forgotten setting; some are optional settings where empty means default behavior. Change only those where "unset = self / default" to an option. Hold arrays of Verse classes as child entities ([Using child entities as configuration data](ChildEntitiesAsData.md)).
 - In versions before v43, do not make a device reference an option. Putting a device in an option @editable crashed the editor, and v43 announces the fix (section 3).
 
 ### 11. Absorb what MCP cannot write on the component side
-- MCP in v43.x cannot write a tag (`tag_component`) on an entity: have the component `AddTag` itself in `OnBeginSimulation` (section 6 of [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)).
+- MCP in v43.x cannot write a tag (`tag_component`) on an entity: have the component `AddTag` itself in `OnBeginSimulation` (section 6 of [Loosely coupled discovery with tags and interface casts](TagAndInterfaceDiscovery.md)).
 - Cannot change an enum: separate cases by inheritance (derived components) (section 7).
 - In v43.x a prefab's `Categories` sometimes could not be written and was saved empty (it went away after switching versions).
 - When a classic device has no `VerseTagMarkup`, attach it with `ActorToolset`'s `AddComponent` (`VerseTagMarkupComponent`) and write with `ObjectToolset`'s `SetProperties` in the order "empty list, then full list". For tag settings, initialize with an empty list once and then write the whole.
@@ -161,10 +161,10 @@ table_component := class<final_super>(component):
 - Shipping device @editable assignments to production without confirming they were saved.
 
 ## Related
-- [ChildEntitiesAsData](ChildEntitiesAsData.md)
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)
+- [Using child entities as configuration data](ChildEntitiesAsData.md)
+- [Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [System / Kit folder and module convention](SystemKitFolderConvention.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)
+- [Loosely coupled discovery with tags and interface casts](TagAndInterfaceDiscovery.md)
 - [04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)

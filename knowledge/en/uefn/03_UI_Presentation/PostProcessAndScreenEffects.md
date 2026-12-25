@@ -25,7 +25,7 @@
 ### 3. To key PP parameters in a sequence, move them into an MPC
 - Replace the PP material's parameters (strength, period, probability and so on) with collection parameters of a Material Parameter Collection (MPC), then add an MPC track to the sequence and key it. The parent material now references the collection, so MI values no longer take effect. Turning PP on and off is still the PP volume's weight.
 - Even for UMG materials, if the MI's static switch (use MPC / do not use MPC) is false, the MPC value is not read and the animation has no effect on screen.
-- As of v44.00, there is no API to write an MPC from Verse ([MaterialParametersFromVerse](MaterialParametersFromVerse.md)). Key it on the sequence side.
+- As of v44.00, there is no API to write an MPC from Verse ([Writing Material Parameters from Verse](MaterialParametersFromVerse.md)). Key it on the sequence side.
 
 ### 4. PP does not appear in AI image capture. Change how you check
 - `SceneCaptureToolset.Capture` does not render a blendable PP material (the picture is identical even with the effect at 1). The player's base mesh is not rendered either. `AutomationLibrary.take_high_res_screenshot` and the console `HighResShot` produce no image.
@@ -40,5 +40,5 @@
 - Duplicating members between zones without checking the Stencil number.
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)

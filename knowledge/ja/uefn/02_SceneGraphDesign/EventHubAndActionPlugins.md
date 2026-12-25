@@ -16,7 +16,7 @@
 
 毎ティックの更新が必要なActionには`ReceiveUpdate`も送ります。テレポート・シーケンス再生・HUD・ミュート・看板の表示は、Actionを子に付けるだけで増やせます。親スケジュールの参照（`?entity`）で時刻を引き継いで、前倒しで開始することもできます。
 
-ループはスケジュールごとに持たせないでください。世界に1つの時計componentが整数秒の境目に合わせて起き、全スケジュールを`Evaluate(T)`で評価して、状態が変わったものだけに知らせます（詳しくは[RealTimeClockAndSchedule](RealTimeClockAndSchedule.md)）。
+ループはスケジュールごとに持たせないでください。世界に1つの時計componentが整数秒の境目に合わせて起き、全スケジュールを`Evaluate(T)`で評価して、状態が変わったものだけに知らせます（詳しくは[実時刻スケジュールの設計](RealTimeClockAndSchedule.md)）。
 
 スケジュールごとの`Sleep(1.0)`ループと、開始の乱数ずらしは避けましょう。スケジュールの数だけ起きる回数が増えて、並べた数字が同じ秒に切り替わらなくなります。
 
@@ -70,7 +70,7 @@ reward_root_component<public> := class<final_super>(component):
 起点は「成功した」を配るだけで、何をするかは知りません。演出を足すときは、子entityを作って`reward_action_base`の派生を付けるだけです。
 
 ### 3. 出来事の受け口を1つにする（ハブ）
-各機能は、「何が起きたか」を`<castable>`キー（[EditableDesign](EditableDesign.md)の2）で受け口に報告するだけです。
+各機能は、「何が起きたか」を`<castable>`キー（[@editableの設計](EditableDesign.md)の2）で受け口に報告するだけです。
 
 受け口はワールドに1つ置きます。子孫のルールentity（キー・送り元の前方一致・Required / Disallowedの状態・スコープ付きカウンタ・回数のしきい値）で判定して、同じentityの効果componentを動かします。
 
@@ -89,6 +89,6 @@ reward_root_component<public> := class<final_super>(component):
 各機能が、報酬・分析・ミッションを直接呼んでしまうことです。状態が変わっていないのに、毎ティック全部のActionへ状態変化を送るのも避けてください。
 
 ## 関連
-- [RealTimeClockAndSchedule](RealTimeClockAndSchedule.md)
-- [EditableDesign](EditableDesign.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [実時刻スケジュールの設計](RealTimeClockAndSchedule.md)
+- [@editableの設計](EditableDesign.md)
+- [scene_eventのルーティング](SceneEventRouting.md)

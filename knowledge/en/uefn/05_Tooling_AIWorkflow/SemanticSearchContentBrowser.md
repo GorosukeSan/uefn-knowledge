@@ -31,5 +31,5 @@
 - Looking for brand assets with AI search (search by name).
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md)
 - Official documentation (as of 2026-12-17): [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)

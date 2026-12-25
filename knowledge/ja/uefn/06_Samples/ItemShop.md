@@ -183,7 +183,7 @@ if (not Bought[Agent]?, TrySpend[Agent, Price], set Bought[Agent] = true):
 
 ## 気をつけること
 - アイテムを1つも登録していないgranterで`GrantItem`を呼んでも、何も渡りません。コインだけ減るので、登録を忘れないでください。
-- 残高はセッションの間だけです。次に遊ぶときも残したい場合は、セーブデータにします（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)）。
+- 残高はセッションの間だけです。次に遊ぶときも残したい場合は、セーブデータにします（[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)）。
 
 ## 関連
 - [アイテムとインベントリ](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

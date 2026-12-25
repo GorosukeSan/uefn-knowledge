@@ -11,7 +11,7 @@ v43.00から、自前の`event(t)`は`listenable(t)`になり、`Subscribe`で�
 
 digestでは`event(t) := class(signalable(t), awaitable(t), listenable(t))`となっています。`Subscribe(Callback(:t):void)<transacts>:cancelable`も持っています。`event(int)`に登録した関数へ`Signal(7)`の値が届き、`Cancel()`の後の`Signal(8)`は届きません。`event()`のSubscribeや、`event(int)`を`listenable(int)`型に代入する書き方もビルドが通ります。
 
-ただし、`@available{MinUploadedAtFNVersion := 4300}`が付いているので、v43より前にアップロードした島では見えません（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。v42までの`event(t)`は`signalable`と`awaitable`だけで、`MyEvent.Subscribe(Handler)`は3506でした。
+ただし、`@available{MinUploadedAtFNVersion := 4300}`が付いているので、v43より前にアップロードした島では見えません（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)）。v42までの`event(t)`は`signalable`と`awaitable`だけで、`MyEvent.Subscribe(Handler)`は3506でした。
 
 ## 待ち方とつなぎ方
 
@@ -102,11 +102,11 @@ score_board_component<public> := class<final_super>(component):
         Print("点数: {NewScore}")
 ```
 
-「来たら関数を呼ぶ」だけでいいときや、component以外で受けたいときはこちらです。`OnBeginSimulation`でサブスクライブして、`OnEndSimulation`で解除してあげましょう。戻り値の`cancelable`は必ず持っておいて、終了時に`Cancel()`します。捨ててしまうと二重サブスクライブの原因になります（[SubscriptionLifecycle](SubscriptionLifecycle.md)）。
+「来たら関数を呼ぶ」だけでいいときや、component以外で受けたいときはこちらです。`OnBeginSimulation`でサブスクライブして、`OnEndSimulation`で解除してあげましょう。戻り値の`cancelable`は必ず持っておいて、終了時に`Cancel()`します。捨ててしまうと二重サブスクライブの原因になります（[Subscribeのcancelable管理](SubscriptionLifecycle.md)）。
 
 `Signal`は、Subscribeしたコールバックをその場で呼び出します（`signalable.Signal`の説明の通りです）。コールバックは`<suspends>`にできないので、待ちが要る処理はコールバックから`spawn`するか、1のAwaitループにしてください。
 
-`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶとロールバックの対象になります（[AtomicTransactions](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
+`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶとロールバックの対象になります（[トランザクションによる原子的な更新](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
 
 ### 3. 公開するイベントは`MakeProxyListenable`でSignalできない形にする
 
@@ -144,9 +144,9 @@ door_alarm_component<public> := class<final_super>(component):
 
 元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接のサブスクライブの両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`から起きた直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の`Await`の枝が勝って、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
 
-想定される書き方は「非公開の`event`フィールド＋公開の`listenable`フィールド」です。`MakeProxyListenable`は`<converges>`なので初期化式で呼べます。前に宣言した`<final>`で非`@editable`のフィールドを参照できる決まりは、主にここで使います（[ClassInitialization](ClassInitialization.md)）。標準の`playable`インターフェースも同じ形です（[TimerAndPlayable](TimerAndPlayable.md)の4）。
+想定される書き方は「非公開の`event`フィールド＋公開の`listenable`フィールド」です。`MakeProxyListenable`は`<converges>`なので初期化式で呼べます。前に宣言した`<final>`で非`@editable`のフィールドを参照できる決まりは、主にここで使います（[クラスの初期化](ClassInitialization.md)）。標準の`playable`インターフェースも同じ形です（[timerとplayable](TimerAndPlayable.md)の4）。
 
-受け取る側の引数を`listenable(t)`にしておくと、自前のeventでもデバイスのイベントでも渡せます。`Await`だけでよければ`awaitable(t)`で大丈夫です（[EventAndTaskSemantics](EventAndTaskSemantics.md)の3）。
+受け取る側の引数を`listenable(t)`にしておくと、自前のeventでもデバイスのイベントでも渡せます。`Await`だけでよければ`awaitable(t)`で大丈夫です（[eventとtaskの意味](EventAndTaskSemantics.md)の3）。
 
 ### 4. 非suspendsの入口ではSignalだけ、本処理は待機側
 
@@ -161,7 +161,7 @@ OnSimulate<override>()<suspends>:void =
         RunGame(Agent)                        # 実行中に来た要求は自然に無視される
 ```
 
-`OnReceive`では`Signal`するだけにして、時間のかかる処理は`OnSimulate`のloopで行います。1人ずつ順番に処理する形も、自然に書けます。1回だけの長い処理なら`spawn{}`を使ってください（[SpawnGenerationGuard](SpawnGenerationGuard.md)）。
+`OnReceive`では`Signal`するだけにして、時間のかかる処理は`OnSimulate`のloopで行います。1人ずつ順番に処理する形も、自然に書けます。1回だけの長い処理なら`spawn{}`を使ってください（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)）。
 
 ### 5. OnReceiveの戻り値trueは伝播を止める
 
@@ -183,7 +183,7 @@ has_round_end := interface:
 
 待っている側がいないときの`Signal`は捨てられます。Awaitループが処理中で、次の`Await`に戻る前に来た`Signal`も失われます。4で「実行中に来た要求は無視される」のは、この性質のためです。取りこぼせない通知は、状態に記録してから`Signal`してください。
 
-また、`Signal`の最中に新しく`Await`したタスクは、その回では起きず、次の`Signal`まで待ちます。逆に、それまでに`Await`していたタスクは、1回の`Signal`で全員が待った順に再開します。1の`RoundEndedEvent`や6のmixinを共有すれば、1回で全員が止まるわけです。詳しくは[EventAndTaskSemantics](EventAndTaskSemantics.md)にあります。
+また、`Signal`の最中に新しく`Await`したタスクは、その回では起きず、次の`Signal`まで待ちます。逆に、それまでに`Await`していたタスクは、1回の`Signal`で全員が待った順に再開します。1の`RoundEndedEvent`や6のmixinを共有すれば、1回で全員が止まるわけです。詳しくは[eventとtaskの意味](EventAndTaskSemantics.md)にあります。
 
 ### 8. `event(tuple(int))`にはVerseからSignalできない
 
@@ -201,11 +201,11 @@ SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 `Subscribe`した`cancelable`を捨てる、生の`event`を公開する、`OnReceive`で長い処理をその場でやろうとする、`scene_event`をとりあえず`true`にする。どれも後で困るので、気を付けてください。
 
 ## 関連
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
-- [SubscriptionLifecycle](SubscriptionLifecycle.md)
-- [AtomicTransactions](AtomicTransactions.md)
-- [ClassInitialization](ClassInitialization.md)
-- [TimerAndPlayable](TimerAndPlayable.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)
+- [Subscribeのcancelable管理](SubscriptionLifecycle.md)
+- [トランザクションによる原子的な更新](AtomicTransactions.md)
+- [クラスの初期化](ClassInitialization.md)
+- [timerとplayable](TimerAndPlayable.md)
+- [eventとtaskの意味](EventAndTaskSemantics.md)
 - [02_SceneGraphDesign/SceneEventConsumption](../02_SceneGraphDesign/SceneEventConsumption.md)
-- [SpawnGenerationGuard](SpawnGenerationGuard.md)
+- [spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)

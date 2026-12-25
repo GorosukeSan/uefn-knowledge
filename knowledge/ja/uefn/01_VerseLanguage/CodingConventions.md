@@ -28,7 +28,7 @@ logic化の書き方、指定子の順、usingの順、アクセス指定子の�
 
 componentを直接継承するクラスには`<final_super>`を付け、基底は`<abstract><final_super>`にします。付け忘れると3680になります。その派生には、付けても付けなくても大丈夫です。
 
-`Log`という名前は使わないでください。`/Verse.org/Verse`のLog関数とぶつかって、3588や3532になります（[NameResolutionAndModules](NameResolutionAndModules.md)）。
+`Log`という名前は使わないでください。`/Verse.org/Verse`のLog関数とぶつかって、3588や3532になります（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
 
 ### ファイル・モジュール
 
@@ -44,15 +44,15 @@ Printには`[component名]`の接頭辞を付けます。どこから出たロ�
 
 ここは不具合に直結しやすい所です。順番に見ていきましょう。
 
-- 副作用のある関数を、ifの条件や`not`の中で呼んでいないか（[FailableRollback](FailableRollback.md)）
-- Subscribeの戻り値を捨てていないか（[SubscriptionLifecycle](SubscriptionLifecycle.md)）
-- raceの枝で待つ関数に、すぐreturnする経路が無いか（[RaceSyncBranch](RaceSyncBranch.md)）
-- spawnした遅延処理に、世代のチェックがあるか（[SpawnGenerationGuard](SpawnGenerationGuard.md)）
-- 永続weak_mapに、入口の関数以外から触っていないか（[SaveDataPatterns](SaveDataPatterns.md)）
-- scene_eventを`true`で消費していないか（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）
-- intとfloat、optionと中身のように、型の違う値を`=`で比べていないか（[EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)）
-- 複数の待ち手がいるeventを、1回のSignalで1人だけ起こす仕事の列として使っていないか。Awaitしていた全員が起きます（[EventAndTaskSemantics](EventAndTaskSemantics.md)）
-- 外から書き換えられたくないvarを、`var<private> X<public>`にしているか（[AccessSpecifiers](AccessSpecifiers.md)）
+- 副作用のある関数を、ifの条件や`not`の中で呼んでいないか（[失敗コンテキストでのロールバック](FailableRollback.md)）
+- Subscribeの戻り値を捨てていないか（[Subscribeのcancelable管理](SubscriptionLifecycle.md)）
+- raceの枝で待つ関数に、すぐreturnする経路が無いか（[race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)）
+- spawnした遅延処理に、世代のチェックがあるか（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)）
+- 永続weak_mapに、入口の関数以外から触っていないか（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)）
+- scene_eventを`true`で消費していないか（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）
+- intとfloat、optionと中身のように、型の違う値を`=`で比べていないか（[比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)）
+- 複数の待ち手がいるeventを、1回のSignalで1人だけ起こす仕事の列として使っていないか。Awaitしていた全員が起きます（[eventとtaskの意味](EventAndTaskSemantics.md)）
+- 外から書き換えられたくないvarを、`var<private> X<public>`にしているか（[アクセス指定子](AccessSpecifiers.md)）
 
 ### 設計の書き方
 
@@ -60,7 +60,7 @@ Printには`[component名]`の接頭辞を付けます。どこから出たロ�
 
 **二重否定は書かないでください。** 成功の判定は`X.GetSuccess[]`で、`not X.GetError[]`は使いません。エラーを捕まえたい場合の`if (X.GetError[])`は大丈夫です。自作の関数名やフラグも、否定形を重ねないようにします。
 
-**返し方は「ロールバックされたくないか」で決めます。** ロールバックされたくない副作用があるなら`result`、副作用が無ければ`<decides>`です。非同期やno_rollbackを含むならresultか`logic`にします。`<suspends>`は`<decides>`にできません（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)）。
+**返し方は「ロールバックされたくないか」で決めます。** ロールバックされたくない副作用があるなら`result`、副作用が無ければ`<decides>`です。非同期やno_rollbackを含むならresultか`logic`にします。`<suspends>`は`<decides>`にできません（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)）。
 
 **一緒に増減するmapは1つにまとめます。** 同じキーで同時に追加・削除するmapがいくつもあるなら、structに束ねて1本にします。varを持つ（持つ可能性がある）場合はclassです。
 
@@ -136,7 +136,7 @@ reward_door_component<public> := class<final_super>(component):
 
 静的チェックのスクリプトは、初回の結果を基準線として保存します。そして、基準線から増えた指摘だけを失敗（終了コード1）にするのがオススメです。既存の指摘を一度に直さなくても、書くたびに同じ型の再発を止められます。精度の低い項目は「候補」と明記して基準線に入れ、基準線の更新は人が承認します。
 
-外部の型チェッカーでOKが出ても、最後はUEFNのBuildAllで確かめてください（[CompileErrorCodes](CompileErrorCodes.md)の8）。
+外部の型チェッカーでOKが出ても、最後はUEFNのBuildAllで確かめてください（[コンパイルエラー番号と回避策](CompileErrorCodes.md)の8）。
 
 ### 公式の命名・書式
 
@@ -155,8 +155,8 @@ Book of Verseのシンタックス確認用ページにある「実例」コー�
 根拠を確かめずに「自分の好み」で統一するのは避けましょう。また、logicのフラグを何本も並べて状態を表すと、組み合わせの優先順位をあちこちで判定することになります。
 
 ## 関連
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [FailableRollback](FailableRollback.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [AccessSpecifiers](AccessSpecifiers.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)
+- [失敗コンテキストでのロールバック](FailableRollback.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [アクセス指定子](AccessSpecifiers.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

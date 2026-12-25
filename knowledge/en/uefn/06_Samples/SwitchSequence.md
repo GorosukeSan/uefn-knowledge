@@ -197,13 +197,13 @@ Call `Advance()` in both places in `Press` that move `Expected` forward: when th
 
 Keep the parent **above** the switches in the hierarchy. `SendUp` travels to ancestors only.
 
-The door turns off `Visible`, `Collidable` and `Queryable`. On v44.10, `Collidable = false` alone still blocks players ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
+The door turns off `Visible`, `Collidable` and `Queryable`. On v44.10, `Collidable = false` alone still blocks players ([Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 
 Duplicate or missing numbers make the puzzle unsolvable.
 
 ## Related
 - [interactable_component](../../verse-api/Verse/interactable_component/README.md)
-- [SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)
-- [SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
-- [PressurePlates](PressurePlates.md)
-- [KeyAndDoor](KeyAndDoor.md)
+- [Routing scene_event](../02_SceneGraphDesign/SceneEventRouting.md)
+- [Managing the cancelable from Subscribe](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [A door that opens when every plate is stood on](PressurePlates.md)
+- [A door only key holders can open](KeyAndDoor.md)

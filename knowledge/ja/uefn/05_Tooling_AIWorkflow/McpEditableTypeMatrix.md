@@ -3,11 +3,11 @@
 > 要約: MCPで`@editable`に値を入れたのに「エラーは出ないのに反映されていない」とならないように、型ごとに書けるかどうかと値の渡し方をまとめました。
 > 対象: UEFN v43.00
 
-自動で値を入れるcomponentを作るなら、型を決める前にここを見ておくのがオススメです。調べた型は、マテリアル・メッシュ・テクスチャ・Niagara・entity・component・デバイス・クラス参照・入れ子クラス・配列です。設計の考え方は[McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)にまとめています。
+自動で値を入れるcomponentを作るなら、型を決める前にここを見ておくのがオススメです。調べた型は、マテリアル・メッシュ・テクスチャ・Niagara・entity・component・デバイス・クラス参照・入れ子クラス・配列です。設計の考え方は[MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)にまとめています。
 
 v42系では、未設定のアセット参照やデバイス参照はMCPから作れず、人がエディタで設定する必要がありました。v43.00で挙動が変わったので、型ごとに測り直しています。
 
-注意したいのは、`SetComponentProperty`は書けなかったときもエラーを返さない場合があることです（入れ子クラス）。読み戻さないと失敗に気付けません。また、このページの結果はv43.00の`SetComponentProperty`のものです。v44.00の一覧にはこのツールが無く、componentを`ObjectToolset`の`instance`に渡して書きます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+注意したいのは、`SetComponentProperty`は書けなかったときもエラーを返さない場合があることです（入れ子クラス）。読み戻さないと失敗に気付けません。また、このページの結果はv43.00の`SetComponentProperty`のものです。v44.00の一覧にはこのツールが無く、componentを`ObjectToolset`の`instance`に渡して書きます（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
 ## 1. 書き込み方（共通）
 
@@ -103,6 +103,6 @@ BPを直接渡すと型が合わず、デフォルトオブジェクトは「ass
 アセットやデバイスを配列の`@editable`にすると、MCPでは1要素も入りません。個別のフィールドを並べるか、entityの配列にします。また、`?creative_device_base`のような抽象型の`@editable`は、自動で値を入れる対象にしないでください。
 
 ## 関連
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)
 - [04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)

@@ -29,7 +29,7 @@ def write_and_verify(set_fn, get_fn, expected):
         raise RuntimeError("取り消された: 他者がチェックアウト中の可能性。ダイアログを閉じて確認")
 ```
 
-このコードは、UEFNの外のMCPクライアント（普通のPython）用です。`execute_python`の中では、`time.sleep`のような同期の待ちは実行前に拒否されるので使わないでください（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)）。
+このコードは、UEFNの外のMCPクライアント（普通のPython）用です。`execute_python`の中では、`time.sleep`のような同期の待ちは実行前に拒否されるので使わないでください（[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)）。
 
 同じ値を書いた場合は、取り消されても区別できません。ログに「チェックアウトできません」や「Undo ...」が出ていないかも見ましょう。
 
@@ -79,7 +79,7 @@ MCPの変更でdirtyの印が付かず、「未保存の一覧が空」になる
 保存しなかった場合は、作業記録に「未保存 / 保存済み / 読み戻し済み」をはっきり書いて、レベルの保存を人の作業として残します。
 
 ### 5. 配置の全数照合
-何かを配置したら、Transform・設定値・参照の結線を全部読み戻します。不一致が0件になったら完了です。座標は、`SceneTools.trace_world`や撮影など、別の方法でも確かめましょう（[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)）。
+何かを配置したら、Transform・設定値・参照の結線を全部読み戻します。不一致が0件になったら完了です。座標は、`SceneTools.trace_world`や撮影など、別の方法でも確かめましょう（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)）。
 
 ### 6. 削除前の参照確認
 参照元が残っているアセットを`AssetTools.delete`すると、モーダルで止まります。全部保存して、`get_referencers`が空になったのを見てから削除してください。
@@ -108,7 +108,7 @@ MCPの接続が切れて書き込みだけ落ち、部品の追加が抜ける�
 
 他の人がロック中のアセットには、書かないでください。変更内容は記録（ロック待ちの節）に控えておきます。ロックが解けて状態がクリーンになったのを確認してから、書く → 読み戻し → 保存の順に進めます。
 
-スクリプトで実行時間のキー（フレーム・tick）を入れたときも、保存の前に読み戻して数値で比べてください（[SequencerAndAnimationPython](SequencerAndAnimationPython.md)）。
+スクリプトで実行時間のキー（フレーム・tick）を入れたときも、保存の前に読み戻して数値で比べてください（[PythonでSequencerとアニメーションを扱うときの制約と手順](SequencerAndAnimationPython.md)）。
 
 エディタの操作では、1回の起動で重い処理（多数の撮影、マテリアル再構築の繰り返しなど）を繰り返すと落ちることがあります。`D3D12BindlessDescriptors.cpp: Hit D3D12 device limits on descriptors`が出ます。途中でエディタを再起動しましょう。
 
@@ -119,4 +119,4 @@ MCPの接続が切れて書き込みだけ落ち、部品の追加が抜ける�
 - ユーザーの未保存の変更がある状態で、BuildAllや変更をする。
 
 ## 関連
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)、[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)、[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)
+- [MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)、[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)、[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)

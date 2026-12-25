@@ -1,6 +1,6 @@
 # 島内取引のガイドライン照合とローカライズの公開条件
 
-> 要約: V-Bucksで売る島を公開しようとして「翻訳が足りない」で止まった、商品名が禁止語に当たらないか不安、というときの点検の手順を紹介します。商品の定義と購入の書き方は[EntitlementsAndOffers](EntitlementsAndOffers.md)にあります。
+> 要約: V-Bucksで売る島を公開しようとして「翻訳が足りない」で止まった、商品名が禁止語に当たらないか不安、というときの点検の手順を紹介します。商品の定義と購入の書き方は[島内取引](EntitlementsAndOffers.md)にあります。
 > 対象: UEFN v43.12
 
 ## 公開前に気をつけたいこと
@@ -19,7 +19,7 @@
 
 翻訳データ（PO）の全文言を禁止語と突き合わせる前にこの分類を入れると、独自コイン商品やNPCのせりふの誤検出を除けます。
 
-見た目専用の商品でも、グライダーやコントレイルなど、アイテムストアにある種類に当たる名前・説明は使えません。効果がある商品は、定義で`ConsequentialToGameplay=true`にして、説明にも効果を書いてください（[EntitlementsAndOffers](EntitlementsAndOffers.md)の1）。
+見た目専用の商品でも、グライダーやコントレイルなど、アイテムストアにある種類に当たる名前・説明は使えません。効果がある商品は、定義で`ConsequentialToGameplay=true`にして、説明にも効果を書いてください（[島内取引](EntitlementsAndOffers.md)の1）。
 
 点検するときは禁止語のリストを持っておき、商品の名前を全言語で通します。実在の語に当たった場合は、名前を変えます。
 
@@ -43,7 +43,7 @@ Content側のPOが取り込まれるのは、作業用より更新が新しい�
 
 装備品などの`description_component`の名前・説明（`message`型）は、v43.12でもMCPやPythonから読み書きできません。エディタの詳細パネルで手入力します。
 
-ローカライズ版のある画像は、同じパス・同じ名前のまま中身だけ差し替えます（[SessionValidationErrors](SessionValidationErrors.md)の3）。
+ローカライズ版のある画像は、同じパス・同じ名前のまま中身だけ差し替えます（[セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)の3）。
 
 ### 4. 外部の更新で改名がロールバックされる
 
@@ -55,7 +55,7 @@ Content側のPOが取り込まれるのは、作業用より更新が新しい�
 
 ここまでの他に、島内取引の年齢条件、開発者プログラムの登録、年齢区分（IARC）の回答も確認します。
 
-V-Bucks購入は、編集セッションと非公開のプレイテストでも試せます。V-Bucksは減らず、買った権利はセッションの終わりに消えます。実際に課金されるのは、公開した島だけです（[EntitlementsAndOffers](EntitlementsAndOffers.md)）。
+V-Bucks購入は、編集セッションと非公開のプレイテストでも試せます。V-Bucksは減らず、買った権利はセッションの終わりに消えます。実際に課金されるのは、公開した島だけです（[島内取引](EntitlementsAndOffers.md)）。
 
 もう一つ、島の中にSNSのリンクやアカウント名の表記は置かず、クリエイタープロフィールの仕掛けから公式ページ経由で案内します。公開前に最新の規約を読んでおきましょう。
 
@@ -66,5 +66,5 @@ V-Bucks購入は、編集セッションと非公開のプレイテストでも�
 ContentのPOを直しても、アップロードに載る作業用POと同じとは限りません。翻訳データは、アセットと同じチェックインに入れましょう。
 
 ## 関連
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
-- [SessionValidationErrors](SessionValidationErrors.md)
+- [島内取引](EntitlementsAndOffers.md)
+- [セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)

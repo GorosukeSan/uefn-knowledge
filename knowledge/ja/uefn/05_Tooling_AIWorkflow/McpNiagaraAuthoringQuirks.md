@@ -58,7 +58,7 @@ def advance_to(niagara_component, seconds):
 
 MCPの`AddModule`は、`moduleName`に指定したモジュールの後ろに挿入されます（v43.10）。順番が見た目に効く場合は、期待する位置に合わせてモジュール名を指定してください。
 
-また、PythonでNiagaraのエミッターを変えると、変更済みの印が付かないことがあります。`modify()`してから保存しましょう（[McpWriteVerification](McpWriteVerification.md)の8）。
+また、PythonでNiagaraのエミッターを変えると、変更済みの印が付かないことがあります。`modify()`してから保存しましょう（[MCP書き込みの検証](McpWriteVerification.md)の8）。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)（Niagara系ツールの可否）
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)（Niagara系ツールの可否）

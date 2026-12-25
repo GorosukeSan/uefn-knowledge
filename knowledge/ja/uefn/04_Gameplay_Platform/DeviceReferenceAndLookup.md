@@ -25,7 +25,7 @@ v44.10で試すと、`OnBeginSimulation`から呼んでも`OnSimulate`の先頭�
 
 特にラウンドサブスクライブは注意が必要です。`SubscribeRoundStarted`は、開始済みならすぐに実行されます。`OnBeginSimulation`でサブスクライブすると、デバイスが未初期化のままコールバックが走ってしまいます。`OnSimulate`でサブスクライブすれば、渡した関数の中でデバイスを呼べます。
 
-デバイス以外の、ほかのentityやPlayspaceを取る時点は、[InitializationAndSelfHealing](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の1を見てください。
+デバイス以外の、ほかのentityやPlayspaceを取る時点は、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の1を見てください。
 
 ### 1. タグ検索＋短い間隔のリトライ（suspendsの中で）
 
@@ -112,7 +112,7 @@ zone_user_device := class(creative_device):
 3. ラベルとフォルダを設定する。
 4. 値を読み戻して、一致を確認する。
 
-途中で失敗した場合は、`remove_from_scene`で消してから再実行します。v44.00ではツールセットの名前が入れ替わっています（[ApiVersionMigration](ApiVersionMigration.md)）。
+途中で失敗した場合は、`remove_from_scene`で消してから再実行します。v44.00ではツールセットの名前が入れ替わっています（[UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)）。
 
 ### 6. Verseからデバイス・プロップにタグを付け外しする（v43.00）
 
@@ -167,6 +167,6 @@ busy_marker_device := class(creative_device):
 タグで探す方式は初期化待ちの面でも有効なので、引き続きオススメです。
 
 ## 関連
-- [DebugFeaturesAndPublishSafety](DebugFeaturesAndPublishSafety.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [デバッグ機能の出し分けと公開前の安全策](DebugFeaturesAndPublishSafety.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)

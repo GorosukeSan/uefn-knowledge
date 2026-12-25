@@ -56,7 +56,7 @@ PlayAgain():void =
 - Even if it can be created through MCP, making `UserWidget.PlaySound` the target of a Condition fails compilation with "could not generate the condition" (the wording in a Japanese-language editor, translated). Play sound effects with an Audio Player.
 - Overlapping animations (the next card is swapped in during a 1.5-second clear effect and transparency remains): add `QueueStopAnimation` to the Condition of the same cue, set `bRestoreState` to false, and unify to "stop -> the reset animation writes the initial look". Make the play cue alternate 1 / 2 instead of +1, and let the Condition catch "=1" and "=2" (the point in 1 of this page that "Equal does not hold" applies when the value keeps increasing; with alternation, a match condition is fine).
 - On the Verse side, swap with a margin of effect length + 0.1 seconds, and send the swap cue once per slot, gathered at the next frame. An int change right after adding a Condition may not be caught, so raise it after waiting 0.1 seconds.
-- For moving pad focus with a Condition, see 7 in [GamepadFocusNavigation](GamepadFocusNavigation.md).
+- For moving pad focus with a Condition, see 7 in [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md).
 
 ## Anti-patterns
 - Making the Condition "Equal 1" and keep incrementing a counter.
@@ -64,6 +64,6 @@ PlayAgain():void =
 - Calling RemoveWidget mid-animation so the look is cut off.
 
 ## Related
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md)
+- [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md)

@@ -28,21 +28,21 @@
     | `await` | Usable at top level (return control with await for long work) |
 
   - Other tools can be called from inside the script with `call_tool` (from the toolset description; it chains dependent calls and narrows large results before returning them). Check the syntax with `read_me`.
-  - Examples (v43.x): turn `r.EyeAdaptationQuality` to 0 only while capturing and restore it ([TransparentIconCapture](TransparentIconCapture.md)), and replace a prefab's parent with `unreal.BlueprintEditorLibrary.reparent_blueprint` ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
+  - Examples (v43.x): turn `r.EyeAdaptationQuality` to 0 only while capturing and restore it ([Making transparent-background icons by capturing through MCP](TransparentIconCapture.md)), and replace a prefab's parent with `unreal.BlueprintEditorLibrary.reparent_blueprint` ([What MCP can and cannot do](McpCapabilityMatrix.md)).
   - A small wrapper that sends a local file for execution (just reads the file, puts it in `content` and calls) makes long scripts easier to run.
-- As of v44.00, UEFN's bundled Python has no PySide. Tkinter is usable (with the approach in [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)).
+- As of v44.00, UEFN's bundled Python has no PySide. Tkinter is usable (with the approach in [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)).
 
 ### Frequently used APIs
-- For mechanics, type correspondence and editing API details see [UnrealPythonPluginInternals](UnrealPythonPluginInternals.md) (startup, sys.path, the `execute_python` check), [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md) (a struct returned by `get_editor_property` is a reference to its owner; rewriting it changes the real thing), and [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md) (subsystems, asset registry, saving).
+- For mechanics, type correspondence and editing API details see [UEFN's Python environment](UnrealPythonPluginInternals.md) (startup, sys.path, the `execute_python` check), [How Unreal Python maps reflection](UnrealPythonReflectionModel.md) (a struct returned by `get_editor_property` is a reference to its owner; rewriting it changes the real thing), and [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md) (subsystems, asset registry, saving).
 - `unreal.EditorActorSubsystem.get_all_level_actors()` (handle Preview/PIE actors by excluding them)
 - `get/set_actor_label`, `get/set_folder_path`, `get/set_editor_property`
 - `unreal.ScopedEditorTransaction` (makes it undoable), `unreal.log*`
 - Check real APIs against the actual thing with `dir(unreal)` and similar.
 - Examples where Python filled in what MCP could not reach (v43.00):
-  - Placing a Fortnite prop BP: `unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP path>_C"), unreal.Vector(...), unreal.Rotator(...))` (MCP `AddToSceneFromClass` is rejected; [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)).
+  - Placing a Fortnite prop BP: `unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP path>_C"), unreal.Vector(...), unreal.Rotator(...))` (MCP `AddToSceneFromClass` is rejected; [Quirks of MCP entity / actor / asset operations](McpEntityAndActorQuirks.md)).
   - Asset-reference options of built-in devices: `actor.set_editor_property("sequence", level_sequence)` (the Sequence of a cinematic sequence; it cannot be chosen with `SetClassicDeviceOption`).
-  - Creating a level sequence: `unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())` -> `seq.set_playback_end_seconds(seconds)` ([SequencerAndAnimationPython](SequencerAndAnimationPython.md)).
-- Verse fields cannot be read with `get_editor_property` -> read them through tools. On v44.00, pass the `Script` sub-object of the component or device to `ObjectToolset.ListProperties / GetProperties` (from the tool description; [ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)).
+  - Creating a level sequence: `unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())` -> `seq.set_playback_end_seconds(seconds)` ([Constraints and procedures when handling Sequencer and animation with Python](SequencerAndAnimationPython.md)).
+- Verse fields cannot be read with `get_editor_property` -> read them through tools. On v44.00, pass the `Script` sub-object of the component or device to `ObjectToolset.ListProperties / GetProperties` (from the tool description; [Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md)).
 - Container operations:
 
   | Expression | Result on v43.00 |
@@ -58,7 +58,7 @@
 - Loading another file with `exec(compile(...))` gives `'await' outside function` (v43.x). Embed the file's contents directly in `script.content`.
 - Line endings of scripts passed to MCP must be LF (CRLF fails; v43.x).
 - After an error, read back what was applied before retrying.
-- When Verse-only reflection (`push`) is unavailable after BuildAll, rebuild the session with `StopSession` -> `StartSession`. On v44.00 the build is `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- When Verse-only reflection (`push`) is unavailable after BuildAll, rebuild the session with `StopSession` -> `StartSession`. On v44.00 the build is `SolarisEditor.VerseSourceEditorSubsystem.BuildAll` ([Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 - Up to v43.x, multiple tool calls were bundled with `ProgrammaticToolset.execute_tool_script` (a sandbox). `unreal` could not be imported, the only allowed modules were `time` / `json` / `math` / `re` / `copy` / `datetime`, and `async def run()` had to return a dict. This tool is not in the v44.00 list.
 
 ### Replacing an asset the editor has open
@@ -74,7 +74,7 @@ shutil.copyfile(src_uasset, dst_uasset)   # for extracting an old version see se
 ```
 
 ### Counting the classes of all objects in the project
-- Counting class names of objects whose path is under the project with `unreal.ObjectIterator()` (v43.10) picks up not only components attached to entities but also Verse instances nested inside `@editable`. Comparing counts before and after a deletion reveals what is missing (section 5 of [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)).
+- Counting class names of objects whose path is under the project with `unreal.ObjectIterator()` (v43.10) picks up not only components attached to entities but also Verse instances nested inside `@editable`. Comparing counts before and after a deletion reveals what is missing (section 5 of [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)).
 ```python
 import unreal, collections
 # `VERSE_PREFIX` is the prefix string described in the comment below; output the counted `cnt` in the caller
@@ -134,4 +134,4 @@ The official documentation (https://dev.epicgames.com/documentation/fortnite/pyt
 - Writing a GUI that assumes PySide.
 
 ## Related
-- [PythonEditScriptPattern](PythonEditScriptPattern.md), [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md), [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md), [McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [A pattern for Python scripts that change a level](PythonEditScriptPattern.md), [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md), [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md), [What MCP can and cannot do](McpCapabilityMatrix.md)

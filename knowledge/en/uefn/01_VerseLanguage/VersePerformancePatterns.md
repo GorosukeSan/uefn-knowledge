@@ -20,7 +20,7 @@
 
 Differences you can ignore: `for` versus indexing (VerseVM), `<computes>` versus `<transacts>`, `case` versus `if` on an `enum`, a succeeding versus a failing if.
 
-Things whose rank changes with the VM: creating a `class` (VerseVM 881 ns / BPVM 9,707 ns), `spawn` (1,417 / 11,191), string comparison (507 / 7,080). On BPVM avoid doing these many times every frame (→ [VerseVmAndBpvm](VerseVmAndBpvm.md)).
+Things whose rank changes with the VM: creating a `class` (VerseVM 881 ns / BPVM 9,707 ns), `spawn` (1,417 / 11,191), string comparison (507 / 7,080). On BPVM avoid doing these many times every frame (→ [BPVM and VerseVM](VerseVmAndBpvm.md)).
 
 An example putting together items 1, 2 and 4:
 ```verse
@@ -249,6 +249,6 @@ The numbers are per iteration and include the empty loop (VerseVM 196 ns, BPVM 4
 - Assuming the server of a published island gives the same numbers.
 
 ## Related
-- [VerseVmAndBpvm](VerseVmAndBpvm.md)
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
+- [BPVM and VerseVM](VerseVmAndBpvm.md)
+- [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)
 - [profile](../../verse-language/profile.md)

@@ -169,5 +169,5 @@ play_session_component<public> := class<final_super>(component):
 
 ## 関連
 - [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [ゲームループのStep方式](GameLoopStepPattern.md)
+- [scene_eventのルーティング](SceneEventRouting.md)

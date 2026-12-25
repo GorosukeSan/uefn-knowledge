@@ -5,7 +5,7 @@
 
 プレイヤー・保存・テレポート・参加状況のようなゲーム内の状態を調べるには、クライアント画面の操作が要ります。ところが、MCPからはクライアント画面のボタンを押せません。
 
-また、ビルドが通ることと、ゲームの中で正しく動くことは別の話です（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の3）。そこで、ゲーム内で動くVerseに、人が操作しなくても命令を渡せるようにしたのが受け箱方式です。
+また、ビルドが通ることと、ゲームの中で正しく動くことは別の話です（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)の3）。そこで、ゲーム内で動くVerseに、人が操作しなくても命令を渡せるようにしたのが受け箱方式です。
 
 ## 1. 受け箱の作り方
 
@@ -37,11 +37,11 @@
 
 ## 4. エディタから見えないもの
 
-エディタのログ（`Saved/Logs`）や`GetVerseOutput`で見えるのは、**UEFNセッションのものだけ**です。**公開前の非公開版（Private）のサーバーの`Print`やVerseの実行時エラーは、手元のエディタからは読めません**（v43.12時点）。実行時エラーは、Creator Portalの`Technical`にある**Verse Errors**タブで見られます（[ErrorLogIndex](ErrorLogIndex.md)）。
+エディタのログ（`Saved/Logs`）や`GetVerseOutput`で見えるのは、**UEFNセッションのものだけ**です。**公開前の非公開版（Private）のサーバーの`Print`やVerseの実行時エラーは、手元のエディタからは読めません**（v43.12時点）。実行時エラーは、Creator Portalの`Technical`にある**Verse Errors**タブで見られます（[エラーログの見る場所と文から引く一覧](ErrorLogIndex.md)）。
 
 切り分けるときは、同じサーバーで正常な人がいたかを見ます。個別の状態が壊れたのか、Verse全体が止まったのかが分かります。もしVerseが止まった場合は、そのサーバーの全員が影響を受けます。あわせて、公開版・非公開版・UEFNセッションのどれで起きたかも確認します。
 
-「手元では動くのにプライベートだけ動かない」ときは、ディスクの版と、エディタのメモリの版が違っていないかも疑いましょう（[StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)）。
+「手元では動くのにプライベートだけ動かない」ときは、ディスクの版と、エディタのメモリの版が違っていないかも疑いましょう（[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)）。
 
 セッション後は、クライアントログで多発しているエラーをgrepするのが有効です。たとえば、`LogMovieScene: Refusing to update an unobservable sequence!`が毎フレーム出続けることがあります。UEFN側の別のエラーは、切り分けて無視します。
 
@@ -63,11 +63,11 @@
 
 人が確認できない時間帯は、変更内容を表示するだけのdry-runのスクリプトまでで止めてください。シーケンスや`.uasset`のチェックアウトが絡む作業は、人が実行します。バックアップ先と戻し方（スクリプトのrevertモード）も、同じ記録に書いておきます。
 
-記録にある過去の設定値は、古くなっていることがあります。デバイス設定は、いつもレベルから実際の値を読みましょう（[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の9）。
+記録にある過去の設定値は、古くなっていることがあります。デバイス設定は、いつもレベルから実際の値を読みましょう（[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の9）。
 
 ## やりがちな失敗
 
 受け箱の入力を本番と違う経路で通すと、確認の意味がなくなってしまいます。また、ライブ編集が届いていないのを、コードの不具合だと思い続けないようにします。届いた命令の数をログで確認しましょう。非公開版の不具合を、手元のエディタのログだけで「再現しない」と結論するのも危険です。
 
 ## 関連
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)（プレイセッションの起動・反映・ログ取得）、[LogicVerificationWithoutPlaytest](LogicVerificationWithoutPlaytest.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)（プレイセッションの起動・反映・ログ取得）、[実機を使わない検証](LogicVerificationWithoutPlaytest.md)

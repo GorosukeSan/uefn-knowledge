@@ -3,9 +3,9 @@
 > 要約: MCPが「成功」を返したのに反映されていない、使っているアセットが0件と出る、`GetProperties`がまるごと失敗する、というときの原因と避け方をまとめました。
 > 対象: UEFN v44.10
 
-MCPの応答が「成功」でも、実際には見えていない、書けていない、副作用がある、ということがあります。呼び出しが成功したかと、読み戻した結果は、別々に確かめてください（[McpWriteVerification](McpWriteVerification.md)）。
+MCPの応答が「成功」でも、実際には見えていない、書けていない、副作用がある、ということがあります。呼び出しが成功したかと、読み戻した結果は、別々に確かめてください（[MCP書き込みの検証](McpWriteVerification.md)）。
 
-このページは、[McpCapabilityMatrix](McpCapabilityMatrix.md)の表を補うものです。1〜9はv43.00〜v43.12のエディタと実機で起きたこと、10はv44.10での変更です。
+このページは、[MCPでできること / できないこと](McpCapabilityMatrix.md)の表を補うものです。1〜9はv43.00〜v43.12のエディタと実機で起きたこと、10はv44.10での変更です。
 
 ## 1. アセットレジストリ系の読み取りはv43.00で当てにならない
 
@@ -62,14 +62,14 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 
 そのほか、次の点にも注意してください。
 
-- device型の`@editable`参照は、サブオブジェクトの`savedActor`に書きます（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)の5）。
-- experimental機能をオフにしたプロジェクトでは、該当するcomponentの`RemoveComponent`が`excluded by the project's class filter`で拒否されます。editor Pythonで除去して`ApplyPrefabEdits`し、配置先を保存してください（[ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)）。
+- device型の`@editable`参照は、サブオブジェクトの`savedActor`に書きます（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)の5）。
+- experimental機能をオフにしたプロジェクトでは、該当するcomponentの`RemoveComponent`が`excluded by the project's class filter`で拒否されます。editor Pythonで除去して`ApplyPrefabEdits`し、配置先を保存してください（[experimental / 廃止APIをコードとレベルから外す手順](ExperimentalApiRemovalProcedure.md)）。
 - 素のentityの型は`/EntityFramework/_Verse/VNI/Entity.entity`です（`BaseEntity`はclass filterで使えません）。
 - 新しいタグのクラスをデバイスのInternalTagに指定するには、先にVerseへそのクラスを足してビルドしておきます（ビルド前は`not valid Class`になります）。
 
 ## 6. 書けない・読めないもの（追加。人に頼む一覧に載せる）
 
-[McpCapabilityMatrix](McpCapabilityMatrix.md)に載っていないものや、結果が変わったものです。書けないものは、最初から人への依頼として台帳に載せておきましょう。
+[MCPでできること / できないこと](McpCapabilityMatrix.md)に載っていないものや、結果が変わったものです。書けないものは、最初から人への依頼として台帳に載せておきましょう。
 
 | 対象 | 状態 | 備考 |
 |---|---|---|
@@ -102,7 +102,7 @@ entityを作り直して参照を書き直し、読み戻して、umapが汚れ�
 
 エディタのオフスクリーン俯瞰撮影中に、シェーダーコンパイルでゲームスレッドが数分以上止まって、MCPが`Request timed out` / `Server unavailable`を返し続けることがあります。ログのフレームが進むのを待てば復帰します。復帰したら、編集済みの内容を読み直してください。
 
-「プレイできません」「検証失敗」「応答なし」のダイアログが出ている間も、MCPは不通です。ダイアログは人が閉じます（[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)の安全則7）。
+「プレイできません」「検証失敗」「応答なし」のダイアログが出ている間も、MCPは不通です。ダイアログは人が閉じます（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)の安全則7）。
 
 大量のprefab・アセット編集のあと、BuildAllが`*.assets.verse`（自動生成のダイジェスト）に3580エラーを大量に出して、ログに`Rollback failed`が出ることがあります。繰り返しても同じなので、エディタ操作を止めて**再起動**してください。作ったものは残ります。
 
@@ -151,7 +151,7 @@ v43の記録を読むときは、v44.10の次の変化も知っておくと安�
 - 新しく`WidgetExecutor.WidgetExecutorSubsystem`（UIの操作とスクリーンショット）、`EditorAppToolset.ShowObject`、`LevelToolset.SaveCurrentLevel`があります。
 - `ObjectToolset.SetProperties`に`bOverrideUnchangedValues`が付いています。
 
-全体の一覧は[McpCapabilityMatrix](McpCapabilityMatrix.md)の「v44.10の追加と移動」を見てください。
+全体の一覧は[MCPでできること / できないこと](McpCapabilityMatrix.md)の「v44.10の追加と移動」を見てください。
 
 公式ドキュメント（v44.10のリリースノート）には、次の修正も書かれています。
 
@@ -168,4 +168,4 @@ v43の記録を読むときは、v44.10の次の変化も知っておくと安�
 Pythonの`set_editor_property`でデバイスの値だけを書いて、`_Override`を確かめないのも避けましょう。死んだバインディングは、`RemoveEventBinding`を繰り返しても消えません。また、`description_component`の書き込みに失敗したまま放置してBuildAllを呼ぶと、保存ダイアログでMCPが止まります。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)（早見表）、[McpEditableTypeMatrix](McpEditableTypeMatrix.md)、[McpWriteVerification](McpWriteVerification.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)（早見表）、[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)、[MCP書き込みの検証](McpWriteVerification.md)

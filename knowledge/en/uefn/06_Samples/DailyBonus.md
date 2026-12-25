@@ -127,12 +127,12 @@ JstOffsetSeconds:float = 14400.0
 ```
 
 #### Count consecutive days
-Add `Streak:int = 0` to `daily_bonus_data`. Add 1 if the last day was `Today - 1`, otherwise reset to 1. The current write rebuilds the value as `daily_bonus_data{LastClaimDay := Today}`, which would reset `Streak` to its default, so set `Streak` there too. Fields with default values can be added after publishing ([PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)).
+Add `Streak:int = 0` to `daily_bonus_data`. Add 1 if the last day was `Today - 1`, otherwise reset to 1. The current write rebuilds the value as `daily_bonus_data{LastClaimDay := Today}`, which would reset `Streak` to its default, so set `Streak` there too. Fields with default values can be added after publishing ([Requirements for persistable types and rules for schema changes](../01_VerseLanguage/PersistableTypeRules.md)).
 
 ## Anti-patterns
 - `GetSecondsSinceEpoch` returns the same value within one frame or transaction, which is enough for a day check.
 - After publishing you cannot freely change the saved type, so choose the fields carefully.
-- The number of persistent `weak_map`s is limited. Merge with other save data into one ([SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)).
+- The number of persistent `weak_map`s is limited. Merge with other save data into one ([Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md)).
 
 ## Related
 - [GetSecondsSinceEpoch API](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)

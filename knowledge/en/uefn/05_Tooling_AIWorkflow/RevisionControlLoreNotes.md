@@ -6,7 +6,7 @@
 ## Problem / Background
 - If you write through MCP to a package someone else has checked out, the editor reverts the write a little later (`Undo Set Property`) and stops at a dialog. MCP as a whole does not respond meanwhile.
 - If you save locally after a failed checkout, your changes are lost when sync resolves the conflict.
-- Saving right after sync and before building can strip all Verse components from entities ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- Saving right after sync and before building can strip all Verse components from entities ([Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 - MCP's destructive tools have no Undo guarantee.
 
 ## Solution
@@ -19,7 +19,7 @@
 - Before touching UMG and the like through MCP, confirm `is_dirty=false` and move the `.uasset` to a folder outside revision control.
 
 ### 2. While changing
-- Detect checkout reverts by reading back immediately plus reading again after 1.5-2 seconds ([McpWriteVerification](McpWriteVerification.md)).
+- Detect checkout reverts by reading back immediately plus reading again after 1.5-2 seconds ([Verifying MCP writes](McpWriteVerification.md)).
 - If the log says "cannot check out", do not save; tell a human.
 
 ### 3. After sync
@@ -80,7 +80,7 @@ lore.exe --repository <clone> -P push
 - Notes:
   - sync / merge swap the working tree, so **close UEFN first**. If it is open, the editor that is reading the old state creates **another new personal branch** by auto-backup (a `[Auto-backup] 2 changes` revision that contains only the old `.uplugin` / `.uefnproject`). If one gets made, check its contents with `revision info <branch>@LATEST` and archive it.
   - Even if `status` right after sync says "Local branch is behind remote", if the revision number and differences match, it is only that the local branch record has not caught up. It goes away when opened in UEFN or at the next sync.
-  - After reopening, **confirm the build passes before saving** (this avoids writing out entities matched to old code; [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+  - After reopening, **confirm the build passes before saving** (this avoids writing out entities matched to old code; [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 
 ### 10. Check locks and uncommitted changes before editing documents and scripts too
 - md and py files are also lockable in Lore and can still be written locally. Check before fixing past records, shared lists and rules.
@@ -106,7 +106,7 @@ lore.exe --repository <clone> -P push
   - `reset <directory> --revision` with a directory does not restore files ("Reset 24 directories, 0 files"). List the files (`--targets <file list>` also works).
   - Written-back files do not appear in a plain `status`. Check `M` / `A` / `D` with `status --scan <path>`.
   - `stage` sometimes does not pick up a rewrite of the same length. When it does not, mark it with `dirty <path>` and then stage.
-  - Restore `.uasset` / `.umap` **after closing UEFN**. If it stays open, the old state held by the editor overwrites them on save or auto-backup. `.verse` can be restored while open, but after restoring, confirm the build passes before saving ([VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+  - Restore `.uasset` / `.umap` **after closing UEFN**. If it stays open, the old state held by the editor overwrites them on save or auto-backup. `.verse` can be restored while open, but after restoring, confirm the build passes before saving ([Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
   - With `--offline`, resolving a numbered reference (`<branch>@<number>`) and stage do not work (a clone without the metadata cache).
 - A script that bundles list -> check -> write back is fast: "list files with `revision diff`, drop directory lines (parents of other lines), filter by path, show only by default, `reset --revision` with `--apply`, and stop after checking for a UEFN process when `.uasset` / `.umap` are included".
 
@@ -128,7 +128,7 @@ When the setting is off:
 
 ### 14. Extracting a file from an old revision
 - While the editor is open, `lore reset --revision` does not return. Find the address with `lore file history <file>` and extract with `lore file write --address <addr> --output <path>`.
-- To overwrite an open asset, detach the package first ([UefnPythonBasics](UefnPythonBasics.md)). When the latest checked-in version is broken (for example a broken mesh), swap in the old version locally and restore it at the end of the work or by asking the owner.
+- To overwrite an open asset, detach the package first ([UEFN Python basics and constraints](UefnPythonBasics.md)). When the latest checked-in version is broken (for example a broken mesh), swap in the old version locally and restore it at the end of the work or by asking the owner.
 - How a test value got in can also be traced by comparing file history and old versions.
 
 ### 15. When entities gather in one external file, every touch mixes into the check-in
@@ -155,8 +155,8 @@ grep -rl "^<<<<<<< \|^>>>>>>> " Content --include=*.verse --include=*.md
 - Mass deletion of comments and markers keeps colliding on the same lines in files others are editing. For such files, leave them in place and do not delete.
 - Conflict markers (`<<<<<<< ours` / `>>>>>>> theirs`) left in a file make the build impossible. If there is a version (theirs) where the other side also fixed the callers, take it and your fix can be dropped. Keep a copy of the conflict as a backup (trust the server history for the original). When designs collide, ask the user and decide, and move the part you added to a separate backup record.
 - Do not write to files someone else has locked. Write the changes in the record's "waiting for lock" section. Do not fix files a parallel session is editing; report them.
-- For causes that stall a check-in (someone else's checkout, World Partition validation, unregistered files) see [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md). For the incident where an entity arrives with its components entirely gone, see [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md).
-- When a UEFN asset's save destination is read-only because of someone else's lock, MCP's save returns success but the change silently reverts (section 8 of [McpWriteVerification](McpWriteVerification.md)).
+- For causes that stall a check-in (someone else's checkout, World Partition validation, unregistered files) see [Why a check-in stops](CheckinBlockersAndValidation.md). For the incident where an entity arrives with its components entirely gone, see [Detecting and recovering from entities that arrive with all Verse components gone after sync or merge](StrippedVerseComponentsAfterMerge.md).
+- When a UEFN asset's save destination is read-only because of someone else's lock, MCP's save returns success but the change silently reverts (section 8 of [Verifying MCP writes](McpWriteVerification.md)).
 
 ### 19. Isolating a crash at startup with "Serial size mismatch" (only on someone else's machine)
 - Symptom: a Fatal error in `LinkerLoad.cpp`, `<entity in level>: <class name>_C ...: Serial size mismatch: Got N, Expected N+4`. When reading a prefab instance (including Verse components), the length in the file does not match the length readable with the current definition.
@@ -188,4 +188,4 @@ grep -rl "^<<<<<<< \|^>>>>>>> " Content --include=*.verse --include=*.md
 - Letting an AI delete files in a project that is not under revision control.
 
 ## Related
-- [McpWriteVerification](McpWriteVerification.md), [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md), [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md), [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)
+- [Verifying MCP writes](McpWriteVerification.md), [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md), [Why a check-in stops](CheckinBlockersAndValidation.md), [Detecting and recovering from entities that arrive with all Verse components gone after sync or merge](StrippedVerseComponentsAfterMerge.md)

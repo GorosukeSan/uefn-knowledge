@@ -225,6 +225,6 @@ SetPresentableToPlayersが効くのは見た目（メッシュ・VFX）だけで
 ミキサーの`DeactivateMix` / `ActivateMix`を同じフレームで呼ぶと、掛け直しが反映されません。
 
 ## 関連
-- [FortniteHUDControl](FortniteHUDControl.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [Fortnite標準HUDの表示制御](FortniteHUDControl.md)
+- [Cinematic Sequenceデバイス](CinematicSequenceDevice.md)
+- [Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)

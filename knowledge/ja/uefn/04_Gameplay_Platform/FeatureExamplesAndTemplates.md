@@ -5,7 +5,7 @@
 
 ## 見本を知らないと遠回りになる
 
-どのテンプレートが何の手本になるかを知らないと、ゼロから作り直すことになってしまいます。ただ、テンプレートは仕組みの見本で、そのまま公開する前提のモノではありません。似た島はDiscoverで表示が減ります（[PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)）。
+どのテンプレートが何の手本になるかを知らないと、ゼロから作り直すことになってしまいます。ただ、テンプレートは仕組みの見本で、そのまま公開する前提のモノではありません。似た島はDiscoverで表示が減ります（[公開の流れ・Discoverの評価・収益の仕組み](PublishDiscoverAndPayouts.md)）。
 
 ## 見本の探し方
 
@@ -13,7 +13,7 @@
 
 Creativeの場合は、黄金のリフトのUse Console → Game Creationの+ Create New → Select Typeにある**Template Islands**タブから選びます。ゾーン戦・ボックスファイト・脱出島などの型があり、一部はチュートリアル付きです。
 
-UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Game Examplesがゲームの見本です。ブランドの素材つきのスターターは[BrandIslands](BrandIslands.md)にあります。
+UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Game Examplesがゲームの見本です。ブランドの素材つきのスターターは[ブランド島（ブランドのアセットで作る島）の始め方・切り替え・公開](BrandIslands.md)にあります。
 
 ### 2. Feature Examples（機能の見本）
 
@@ -42,7 +42,7 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 | Talisman: Environment | 高精細な環境の作り方 |
 | Triad Infiltration | 3チームで目的物を争う非対称の戦い |
 | Village Starter | 独自のゲームモードの作り方 |
-| Verse - Procedural Building | Verseだけの建築システム（[ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md)） |
+| Verse - Procedural Building | Verseだけの建築システム（[Verseだけで作る建築システム](ProceduralBuildingVoxelTemplate.md)） |
 
 ### 4. 光過敏性への配慮
 

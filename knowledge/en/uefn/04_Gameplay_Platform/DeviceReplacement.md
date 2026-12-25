@@ -90,7 +90,7 @@ Measured with a cube placed high in the air and one player.
 | Health and shield changes | Yes | `SetMaxHealth`, `SetHealth`, `SetShield`, `Damage` |
 | Team change | Yes | `AddToTeam` |
 | What the player looks at | Yes | `FindSweepHits` from the view |
-| NPC spawner | Yes (cannot publish) | Add `guard_template{}` and `NavigateTo`. The template is `@experimental` ([StandardEntities](../02_SceneGraphDesign/StandardEntities.md)) |
+| NPC spawner | Yes (cannot publish) | Add `guard_template{}` and `NavigateTo`. The template is `@experimental` ([Using the ready-made entities](../02_SceneGraphDesign/StandardEntities.md)) |
 | Item granter | Yes | Create a standard item and `AddItem` |
 | Bounce pad | Partly | Raising a floor 400 cm in 0.3 seconds sent the player up to 450 cm |
 | Launch by velocity | No | On an island with physics disabled, `SetLinearVelocity` and `ApplyLinearImpulse` do nothing |
@@ -119,12 +119,12 @@ if (Character := Player.GetFortCharacter[]):
 `SetHealth` below 1 becomes 1 and does not eliminate. Use `Damage` to eliminate.
 
 ## Anti-patterns
-- Using the standard cube as a volume: even with `Collidable = false`, people are pushed out right after entering. Use a mesh with an overlap collision profile, or `FindOverlapHits` ([area detection](../02_SceneGraphDesign/VolumeZoneDesign.md), [MeshCollision](../02_SceneGraphDesign/MeshCollision.md)).
+- Using the standard cube as a volume: even with `Collidable = false`, people are pushed out right after entering. Use a mesh with an overlap collision profile, or `FindOverlapHits` ([area detection](../02_SceneGraphDesign/VolumeZoneDesign.md), [Making an invisible wall](../02_SceneGraphDesign/MeshCollision.md)).
 - Expecting a seat: you can only match the position every frame or freeze the player with `PutInStasis`, with no sitting pose.
 - Rebuilding sitting visuals, matchmaking, island settings or fine weapon tuning in Verse: no equivalent API was found (as of v44.10), so use devices.
 - For launching, `movement_modulator_device`'s `Impulse` or enabling island physics are the options.
 
 ## Related
 - [Area detection (Volume / zone)](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [MeshCollision](../02_SceneGraphDesign/MeshCollision.md)
-- [StandardEntities](../02_SceneGraphDesign/StandardEntities.md)
+- [Making an invisible wall](../02_SceneGraphDesign/MeshCollision.md)
+- [Using the ready-made entities](../02_SceneGraphDesign/StandardEntities.md)

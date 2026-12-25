@@ -9,7 +9,7 @@ NPCの「見る・聞く・触れる」を自前の距離計算で書くと、�
 
 `/Verse.org/Perception`は、「感じられる側のemitter component」と「感じる側のdetector component」の組でできています。そこにフィルター付きのサブスクライブと、共通のイベント`sense_detection_event`が加わります。標準で視覚・聴覚・触覚があります。
 
-v43.10で新しく追加された、experimentalの機能です。同じ範囲を自分で実装する方法は、[CustomNpcPerception](CustomNpcPerception.md)にあります。
+v43.10で新しく追加された、experimentalの機能です。同じ範囲を自分で実装する方法は、[npc_behaviorを使わないNPCの目・耳・足・頭脳](CustomNpcPerception.md)にあります。
 
 ## 使い方
 
@@ -137,5 +137,5 @@ emitterの`GetRepresentedEntity`は`entity_handle`を返します。オーバー
 もう一つ、v43.xの書き方のままv44.00に上げるのも危険です。`DetectedEntity`をそのままentityとして使う書き方や、detectorのcomponentに現在のデータを聞く書き方が当てはまります。
 
 ## 関連
-- [CustomNpcPerception](CustomNpcPerception.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [npc_behaviorを使わないNPCの目・耳・足・頭脳](CustomNpcPerception.md)
+- [scene_eventのルーティング](SceneEventRouting.md)

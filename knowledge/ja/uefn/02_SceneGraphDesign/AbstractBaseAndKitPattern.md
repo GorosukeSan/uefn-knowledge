@@ -45,7 +45,7 @@ wait_step_component<public> := class<final_super>(step_base_component):
 
 派生側の`<final_super>`は、付けても付けなくても大丈夫です。v43.00では、有無にかかわらず、同じ基底の派生2つが1つのentityに付きました。
 
-そのため「派生どうしは1entityに1つ」は、型では保証されません。基底のコメントと、レベルの組み方で守ってあげます（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の2b）。
+そのため「派生どうしは1entityに1つ」は、型では保証されません。基底のコメントと、レベルの組み方で守ってあげます（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の2b）。
 
 また、穴には約束を決めておきましょう。「失敗待ちは失敗するまで戻らない」「移動は着くまで戻らない」「狙い決定が失敗したら対象なし」といったものです。約束があると、中心側のループを単純にできます。
 
@@ -54,7 +54,7 @@ wait_step_component<public> := class<final_super>(step_base_component):
 
 条件で振る舞いを変えたいときは、ノードごとに設定の違うcomponentを置きます。モードを足すのも、モードのentity・ノード・遷移を足すだけで、Verseは書き換えません。
 
-MCPやPythonで組むなら、エディター専用の「継承クラスのインスタンス@editable」より、この差し替え方式のほうが自動化しやすいです（[EditableDesign](EditableDesign.md)の7）。
+MCPやPythonで組むなら、エディター専用の「継承クラスのインスタンス@editable」より、この差し替え方式のほうが自動化しやすいです（[@editableの設計](EditableDesign.md)の7）。
 
 ### 3. 2軸のKitで組み合わせる
 | 中心 | 軸1（1つ） | 軸2 |
@@ -69,7 +69,7 @@ MCPやPythonで組むなら、エディター専用の「継承クラスのイ�
 ### 4. アクションは子componentを足して増やす
 インタラクト、購入、スケジュールなどの「起点」を1つ作ります。実際の処理は、子孫にあるactionの基底componentたちを呼びます。
 
-新しいアクションは、子のcomponentを足すだけです（[EventHubAndActionPlugins](EventHubAndActionPlugins.md)）。
+新しいアクションは、子のcomponentを足すだけです（[起点component ＋ 子孫Action / 公開イベントによるプラグイン型拡張](EventHubAndActionPlugins.md)）。
 
 ### 5. componentにしない場合はinterfaceとfactory
 componentではなく、ランタイムのオブジェクトで種類を分けたいこともあります。その場合は`interface`に`Show(P)`や`AwaitFinished(P)<suspends>`などを定義して、`Create...(Type)`の`case`で実装を返します。
@@ -96,7 +96,7 @@ componentではなく、ランタイムのオブジェクトで種類を分け�
 
 能力の場合、能力のcomponentの派生が持つのは`RunFor(Agent:agent)<suspends>:void`だけです。「全員に開始時」「アイテムの持ち主に」「条件を満たす間」は、同じentityに置く付与componentがそれぞれ決めます。中身の側は付与の仕方を知らないので、「アイテム基底」「入力基底」を継承してモードを分ける必要はありません。
 
-プレイヤーごとのview entityを作るcomponentは、抽象のattachment基底を継承しません。代わりに、viewを管理する部品をフィールドで持って、slotの下に普通のcomponentのviewを作ります（[PerPlayerEntityPattern](PerPlayerEntityPattern.md)の方式C）。
+プレイヤーごとのview entityを作るcomponentは、抽象のattachment基底を継承しません。代わりに、viewを管理する部品をフィールドで持って、slotの下に普通のcomponentのviewを作ります（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)の方式C）。
 
 受け取り側にlistenerのinterfaceを実装させて登録するより、コールバック（関数値）か`listenable`を渡しましょう。公開するイベントは「privateの`event`とpublicの`MakeProxyListenable`」にします（[01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)の3）。
 
@@ -138,10 +138,10 @@ componentではなく、ランタイムのオブジェクトで種類を分け�
 もう1つは、overrideのつもりで`<private>`を付けて、基底の`<public>`と食い違うことです。別のメソッドになってしまい、エラーも出ないまま呼ばれません。
 
 ## 関連
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [EditableDesign](EditableDesign.md)
-- [EventHubAndActionPlugins](EventHubAndActionPlugins.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [@editableの設計](EditableDesign.md)
+- [起点component ＋ 子孫Action / 公開イベントによるプラグイン型拡張](EventHubAndActionPlugins.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
 - [01_VerseLanguage/AccessSpecifiers](../01_VerseLanguage/AccessSpecifiers.md)
 - [01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)

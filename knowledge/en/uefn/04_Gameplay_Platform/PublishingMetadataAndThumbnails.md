@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.10
 
 ## Problem / Background
-- Wrong sizes or formats block submission, and similar content gets less Discover exposure after publishing. For the whole flow see [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md).
+- Wrong sizes or formats block submission, and similar content gets less Discover exposure after publishing. For the whole flow see [Publishing flow, Discover ranking and revenue](PublishDiscoverAndPayouts.md).
 
 ## Solution
 

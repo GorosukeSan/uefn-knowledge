@@ -51,8 +51,8 @@
 - Repeating the same request while a long process is running.
 
 ## Related
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
-- [CustomOutfitCosmetics](CustomOutfitCosmetics.md)
+- [Character Animation Playback](CharacterAnimationPlayback.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)
+- [Dress players in your own look](CustomOutfitCosmetics.md)
 - Official: [MetaHuman Animator with the assistant](https://dev.epicgames.com/documentation/fortnite/metahuman-animator-with-the-assistant-in-unreal-editor-for-fortnite), [mono video capture](https://dev.epicgames.com/documentation/fortnite/character-animation-from-mono-video-capture-in-unreal-engine-and-unreal-editor-for-fortnite)

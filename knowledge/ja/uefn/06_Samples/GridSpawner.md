@@ -175,7 +175,7 @@ cubeの大きさに対して`Spacing`が小さいと、重なります。
 `CellPrefab`は、このサンプルのようにクラスのフィールドに持ってください。関数の引数で受けた型に`T{}`と書くと、v43.00のエディタのビルドではV3545になります（[クラスと型の設計](../01_VerseLanguage/ClassAndTypeDesign.md)の6）。
 
 ## 関連
-- [RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
-- [OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
-- [PerformanceMemoryAndProfiling](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
-- [ObjectPool](ObjectPool.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
+- [島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
+- [置いた小道具を使い回して何度も出す](ObjectPool.md)

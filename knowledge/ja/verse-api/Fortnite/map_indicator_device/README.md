@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ
-お店や拠点のように、動かない場所を地図に載せたいときに使います。島の中で見える光の柱や、人に付ける目印との選び方は、[beacon_device](../beacon_device/README.md)の表にまとめています。地図の表示そのものをVerseで作るなら[MapVerseApi](../../../uefn/03_UI_Presentation/MapVerseApi.md)です。
+お店や拠点のように、動かない場所を地図に載せたいときに使います。島の中で見える光の柱や、人に付ける目印との選び方は、[beacon_device](../beacon_device/README.md)の表にまとめています。地図の表示そのものをVerseで作るなら[Map Verse API](../../../uefn/03_UI_Presentation/MapVerseApi.md)です。
 
 ## 使い方
 `Enable`と`Disable`は、目印を全員に対して出し入れします。1人だけに道を教えたいときは、`ActivateObjectivePulse(Agent)`で、その人の位置からデバイスの方向を指すパルスを出します。次の例は、案内板を調べた人に10秒だけお店の方向を示します。

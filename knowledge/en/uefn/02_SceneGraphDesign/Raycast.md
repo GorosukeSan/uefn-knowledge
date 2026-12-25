@@ -116,7 +116,7 @@ No length limit was found. A cube 2000 m away was still hit.
 | `Visible` on the target | Still hit when false |
 | `CollisionProfile` on the target | Still hit even when it ignores everything |
 
-To keep something out of your rays, set its `Queryable` to false. People then pass through it too, and its enter and exit events stop ([MeshCollision](MeshCollision.md)).
+To keep something out of your rays, set its `Queryable` to false. People then pass through it too, and its enter and exit events stop ([Making an invisible wall](MeshCollision.md)).
 
 ### Filtering what you hit
 There is no setting for "ignore characters" or "ignore myself", so filter the results with conditions in the `for`.
@@ -186,7 +186,7 @@ The ray starts at the entity's origin, so pass a `Gap` slightly larger than the 
 ## Anti-patterns
 - **Assuming the ray stops at the first wall.** The results contain everything along the way, nearest first. If you only want the nearest, filter first and then take the first one.
 - **Forgetting about a start point inside something.** That object is returned with distance 0, and its `ContactNormal` is the reverse of the cast direction, not the direction of a surface. Pass 0.0 as `MinDistance` to the sample's `Raycast` to skip it. Pass -1.0 if a start buried in a wall should count as blocked.
-- **Expecting to hit static meshes placed directly in the level.** The ray passes through them (v43.10). The grid floor that comes with the island was not hit either (v44.10). Build walls and floors you need to hit as entities or creative_props. If you cannot replace them, see item 12 of [SceneGraphApiConstraints](SceneGraphApiConstraints.md).
+- **Expecting to hit static meshes placed directly in the level.** The ray passes through them (v43.10). The grid floor that comes with the island was not hit either (v44.10). Build walls and floors you need to hit as entities or creative_props. If you cannot replace them, see item 12 of [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md).
 - **Casting many rays without checking the cost.** It depends on both the number of rays and how many things each one hits. In an edit session with one player and lines about 20 m long, 300 rays per frame that each hit one thing barely changed the frame interval (33.4 to 34.7 ms). With eight hits per ray, 100 rays stretched it to about 43 ms (v44.10; the numbers depend on the PC).
 - **Leaving out the shape.** `FindSweepHits(displacement)` moves the entity's own mesh and returns results only up to the first thing that blocks it. Pass a shape to check farther back.
 - **Reading a sphere's `SourceHitDistance` as the distance to the surface.** It is how far the center of the sphere traveled, so on a head-on hit it is shorter by the radius.
@@ -196,7 +196,7 @@ The ray starts at the entity's origin, so pass a `Gap` slightly larger than the 
 - [sweep_hit](../../verse-api/Verse/sweep_hit/README.md)
 - [collision_point](../../verse-api/Verse/collision_point/README.md)
 - [collision_profile](../../verse-api/Verse/collision_profile/README.md)
-- [MeshCollision](MeshCollision.md)
-- [MeshPartHandle](MeshPartHandle.md)
-- [CustomNpcPerception](CustomNpcPerception.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Making an invisible wall](MeshCollision.md)
+- [Finding out who was hit through a handle](MeshPartHandle.md)
+- [Eyes, ears, legs and brain for an NPC without npc_behavior](CustomNpcPerception.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)

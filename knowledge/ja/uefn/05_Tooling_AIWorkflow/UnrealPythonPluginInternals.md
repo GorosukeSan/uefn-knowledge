@@ -10,7 +10,7 @@ Unrealの一般の資料には、「プロジェクトの`Content/Python/init_un
 
 また、MCPの`execute_python`は、エディタ内のPythonに文字列を渡すだけのものではありません。トップレベル`await`や、座標を変換する`luf`、ブロッキング呼び出しの検査などが足されているので、素の`py`とは動きが違います。
 
-使い方の基本は[UefnPythonBasics](UefnPythonBasics.md)、型の対応は[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)、編集APIは[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)にあります。
+使い方の基本は[UEFN Pythonの基本と制約](UefnPythonBasics.md)、型の対応は[Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)、編集APIは[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)にあります。
 
 ## 実行環境の中身
 
@@ -24,7 +24,7 @@ Unrealの一般の資料には、「プロジェクトの`Content/Python/init_un
 ### 2. sys.pathに入るもの
 `sys.path`に入っているのは、同梱Pythonの標準ライブラリ類と、エンジンのプラグインの`Content/Python`だけでした。プラグインはPythonScriptPlugin、ToolsetRegistry、EditorToolset、AnimationAssistantToolset、MetaSoundToolset、GeometryToolsetです。
 
-プロジェクトの`Content/Python`も、ユーザーフォルダの`Python`も入っていません。自作モジュールをimportしたい場合は、自分で`sys.path`に足してあげます（[UefnPythonBasics](UefnPythonBasics.md)のモジュールキャッシュ対策）。
+プロジェクトの`Content/Python`も、ユーザーフォルダの`Python`も入っていません。自作モジュールをimportしたい場合は、自分で`sys.path`に足してあげます（[UEFN Pythonの基本と制約](UefnPythonBasics.md)のモジュールキャッシュ対策）。
 
 ### 3. 起動スクリプト
 上の2のとおり、プロジェクトのフォルダは`sys.path`にありません。そのため、プロジェクトに`init_unreal.py`を置いても起動時には走らない、という前提で組みます。
@@ -34,7 +34,7 @@ Unrealの一般の資料には、「プロジェクトの`Content/Python/init_un
 ### 4. コードを渡す経路
 | 経路 | UEFN |
 |---|---|
-| Output Log / コンソールの`py <コード または ファイル.py 引数>` | 使えます（[UefnPythonBasics](UefnPythonBasics.md)） |
+| Output Log / コンソールの`py <コード または ファイル.py 引数>` | 使えます（[UEFN Pythonの基本と制約](UefnPythonBasics.md)） |
 | `unreal.PythonScriptLibrary`（`execute_python_command`・`execute_python_command_ex`・`add_additional_path`など） | あります（`dir`で確認） |
 | MCPの`PythonScriptingTools.execute_python` | 主な経路です |
 
@@ -59,11 +59,11 @@ Unrealの一般の資料には、「プロジェクトの`Content/Python/init_un
 それと、実行前にコードが検査されます。次のものが含まれていると、1行も実行されずに拒否されます。
 
 - トップレベル以外のimportと、`from x import *`。関数の中だけでなく、`try:`の中のimportも「imports must be at the top level of the script」で拒否されます。
-- `time.sleep`。`if False:`の中の呼ばれない行でも、「Rejected: line 3, 'time.sleep(...)' blocks …」で拒否されます。v44.00では`subprocess.run`や`requests.get`なども拒否されます（[UefnPythonBasics](UefnPythonBasics.md)）。代わりは`await asyncio.sleep(...)`や`await toolset_registry.execute_tool(...)`です。
+- `time.sleep`。`if False:`の中の呼ばれない行でも、「Rejected: line 3, 'time.sleep(...)' blocks …」で拒否されます。v44.00では`subprocess.run`や`requests.get`なども拒否されます（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）。代わりは`await asyncio.sleep(...)`や`await toolset_registry.execute_tool(...)`です。
 
 戻り値は、スクリプトの最後の式の値です。`x = 40`の次に`x + 2`と書くと`"42"`が返ります。`print`の出力も合わせて返ってきます。
 
-なお、`ProgrammaticToolset.execute_tool_script`はこれとは別物で、`unreal`をimportできないサンドボックスです（[UefnPythonBasics](UefnPythonBasics.md)）。
+なお、`ProgrammaticToolset.execute_tool_script`はこれとは別物で、`unreal`をimportできないサンドボックスです（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）。
 
 ### 6. スタブ（unreal.py）とAPIの探し方
 UEFNにもスタブがあって、v43.12では約2,790,000行、約150 MBです。今の版と合っているかは`unreal.is_stub_file_current()`、書き直しは`generate_stub_file`です。重い書き込みになります。
@@ -79,7 +79,7 @@ APIを探すときは、MCPの`PythonScriptingTools`にある読み取りツー�
 - `grep_stubs {pattern: "..."}` … スタブ全体の行をgrepします（`deprecated:`の確認に便利です）。
 - `read_me` … `execute_python`の使い方です（上の5）。
 
-スタブの`deprecated:`の行は、Python側の警告と同じ情報源です。`EditorLevelLibrary`などの古いAPIは、置き換え先がここに書いてあります（[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)の2）。UEFNでは、公開されている汎用のUnrealのPythonドキュメントより、スタブのほうを正としてください。
+スタブの`deprecated:`の行は、Python側の警告と同じ情報源です。`EditorLevelLibrary`などの古いAPIは、置き換え先がここに書いてあります（[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)の2）。UEFNでは、公開されている汎用のUnrealのPythonドキュメントより、スタブのほうを正としてください。
 
 ### 7. unrealモジュールにあるもの・無いもの
 v43.12で、`hasattr`で見た結果です。
@@ -97,4 +97,4 @@ v43.12で、`hasattr`で見た結果です。
 - 公開ドキュメントだけを見て、スタブで有無を確かめずにAPIを使う。
 
 ## 関連
-- [UefnPythonBasics](UefnPythonBasics.md)、[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)
+- [UEFN Pythonの基本と制約](UefnPythonBasics.md)、[Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)、[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)

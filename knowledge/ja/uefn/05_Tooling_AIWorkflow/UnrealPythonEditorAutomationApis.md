@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10
 
 ## はじめに
-エディタをPythonで操作するときによく使うのは、`EditorActorSubsystem`、`EditorAssetSubsystem`、`LevelEditorSubsystem`、`AssetRegistry`、`AssetTools`、`EditorLoadingAndSavingUtils`あたりです。変更系スクリプトの形（preview/apply、単一トランザクション）は[PythonEditScriptPattern](PythonEditScriptPattern.md)にまとめています。
+エディタをPythonで操作するときによく使うのは、`EditorActorSubsystem`、`EditorAssetSubsystem`、`LevelEditorSubsystem`、`AssetRegistry`、`AssetTools`、`EditorLoadingAndSavingUtils`あたりです。変更系スクリプトの形（preview/apply、単一トランザクション）は[レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)にまとめています。
 
 気を付けたいことが3つあります。古い資料にある`unreal.EditorLevelLibrary`や`EditorAssetLibrary`（Editor Scripting Utilities）は非推奨で、UEFNのスタブにも`deprecated:`が付いています。動きますが、置き換え先があります。
 
@@ -29,7 +29,7 @@
 | `AssetToolsHelpers.get_asset_tools()` | `create_asset(name, path, class, factory)`・`import_asset_tasks`・`duplicate_asset`・`rename_assets`・`export_assets` |
 | `EditorUtilityLibrary` | Content Browserの選択（`get_selected_assets`・`get_selected_asset_data`・`get_current_content_browser_path`） |
 
-ただし、UEFNでは表にあっても、許可リストやValidationで拒否・無効化されるものがあります。プロジェクト外のコンテンツの変更や、Fortniteのクラスの一部です。MCPでできるかどうかは[McpCapabilityMatrix](McpCapabilityMatrix.md)、Pythonで埋めた実例は[UefnPythonBasics](UefnPythonBasics.md)にあります。
+ただし、UEFNでは表にあっても、許可リストやValidationで拒否・無効化されるものがあります。プロジェクト外のコンテンツの変更や、Fortniteのクラスの一部です。MCPでできるかどうかは[MCPでできること / できないこと](McpCapabilityMatrix.md)、Pythonで埋めた実例は[UEFN Pythonの基本と制約](UefnPythonBasics.md)にあります。
 
 ### 2. 非推奨の`EditorLevelLibrary`からの置き換え
 スタブの`deprecated:`の行をもとにした、置き換え先の対応表です。
@@ -63,7 +63,7 @@ UEFN v43.12で数えると、次のような規模です。
 - `Blueprint`クラスのアセットは77件だけです。Fortniteのアセットはクック済み（`AssetData.is_cooked()`がTrue）なので、Blueprint本体は無くBPGCとして見えます。
 - 親クラスは、BPGCの`NativeParentClass` / `ParentClass`タグで分かります（`GeneratedClass`タグはNone）。小道具やデバイスを探すときは、先にパスやクラスで絞ってからタグを見ましょう。
 
-クラス階層から探したい場合は、MCPの`ObjectToolset.SearchSubclasses`も使えます（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+クラス階層から探したい場合は、MCPの`ObjectToolset.SearchSubclasses`も使えます（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
 ### 4. Undo（トランザクション）
 ```python
@@ -76,7 +76,7 @@ with unreal.ScopedEditorTransaction("Apply layout") as t:
 
 `ScopedEditorTransaction`の`with`1回分が、Undoの1段になります。`cancel()`というメソッドもあります。
 
-全部を単一トランザクションにまとめる設計は、[PythonEditScriptPattern](PythonEditScriptPattern.md)の5にあります。
+全部を単一トランザクションにまとめる設計は、[レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)の5にあります。
 
 ### 5. 進捗表示とキャンセル
 ```python
@@ -95,12 +95,12 @@ with unreal.ScopedSlowTask(len(items), "Processing...") as task:
 ### 6. 長い処理でエディタを止めない
 Pythonはゲームスレッドで動くので、処理が戻るまでエディタの描画も入力もMCPの応答も止まります。MCPの`execute_python`では、ループの中で`await asyncio.sleep(0)`を入れて制御を返してあげます。重い呼び出しを1回するより、何回かに分けたほうが安全です。
 
-待ちたいときに`time.sleep`を書くと、`execute_python`では実行前に拒否されます（[UefnPythonBasics](UefnPythonBasics.md)）。`await asyncio.sleep(秒)`を使いましょう。
+待ちたいときに`time.sleep`を書くと、`execute_python`では実行前に拒否されます（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）。`await asyncio.sleep(秒)`を使いましょう。
 
 人が`py`で動かすスクリプトの場合は、次の方法があります。
 
-- `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback`が、v43.12にあります（`hasattr`で確認）。毎フレーム少しずつ進める例を下に置きました。登録を外す関数があるかも、先に`hasattr`で見てください。Tkinterをこれで回す方法は[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)にあります。
-- `toolset_registry.execute_tool`を待つなら、エディタのイベントループに`asyncio.run_coroutine_threadsafe`で載せます（[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)）。
+- `unreal.register_slate_pre_tick_callback` / `register_slate_post_tick_callback`が、v43.12にあります（`hasattr`で確認）。毎フレーム少しずつ進める例を下に置きました。登録を外す関数があるかも、先に`hasattr`で見てください。Tkinterをこれで回す方法は[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)にあります。
+- `toolset_registry.execute_tool`を待つなら、エディタのイベントループに`asyncio.run_coroutine_threadsafe`で載せます（[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)）。
 
 tickコールバックやデリゲートを登録したら、ハンドルを保存して、使い終わったときもエラーで止まったときも必ず外してください。
 
@@ -128,19 +128,19 @@ handle = unreal.register_slate_post_tick_callback(on_tick)
 ```
 
 ### 7. スレッド
-別スレッドに出していいのは、`unreal`を使わない処理です。純粋な計算、ファイルの読み書き、HTTP（UEFN外のMCPクライアント）などですね。結果はキューで受けて、tickコールバックかイベントループでゲームスレッドに戻します（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)）。
+別スレッドに出していいのは、`unreal`を使わない処理です。純粋な計算、ファイルの読み書き、HTTP（UEFN外のMCPクライアント）などですね。結果はキューで受けて、tickコールバックかイベントループでゲームスレッドに戻します（[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)）。
 
 ### 8. GCとオブジェクトの寿命
-パッケージをアンロードするときは、先に`del asset`でPython側の参照を外してから`unload_packages`します（[UefnPythonBasics](UefnPythonBasics.md)）。
+パッケージをアンロードするときは、先に`del asset`でPython側の参照を外してから`unload_packages`します（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）。
 
 手動で呼ぶ`unreal.collect_garbage()`や`unreal.purge_object_references(obj)`もあります。他の作業中のエディタでは呼ばないでください。
 
 ### 9. 保存とdirty
-保存する前に、`EditorLoadingAndSavingUtils.get_dirty_map_packages()`と`get_dirty_content_packages()`で何がdirtyかを見ます。`save_packages(pkgs, True)`するのは、一覧が自分の変更分だけのときだけです（[McpCapabilityMatrix](McpCapabilityMatrix.md)の「entityパッケージの保存」）。アセット1つなら、`EditorAssetSubsystem.save_asset(path, only_if_is_dirty=True)`で足ります。
+保存する前に、`EditorLoadingAndSavingUtils.get_dirty_map_packages()`と`get_dirty_content_packages()`で何がdirtyかを見ます。`save_packages(pkgs, True)`するのは、一覧が自分の変更分だけのときだけです（[MCPでできること / できないこと](McpCapabilityMatrix.md)の「entityパッケージの保存」）。アセット1つなら、`EditorAssetSubsystem.save_asset(path, only_if_is_dirty=True)`で足ります。
 
-`get_editor_property`の戻り値を直接書き換えた場合の扱いは、[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)の4にあります。
+`get_editor_property`の戻り値を直接書き換えた場合の扱いは、[Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)の4にあります。
 
-変更系スクリプトは保存まではせず、人が確認してから保存します（[PythonEditScriptPattern](PythonEditScriptPattern.md)）。ビルドできない状態で保存すると、componentが消えてしまいます（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+変更系スクリプトは保存まではせず、人が確認してから保存します（[レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)）。ビルドできない状態で保存すると、componentが消えてしまいます（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 
 ### 10. OBJを取り込んで小さなメッシュを作る
 v44.00では、`AssetImportTask`で取り込むと、メッシュとは別に、同じ名前の末尾に1の付いたprefabができることがあります。取り込みの前後で一覧を比べてみてください。
@@ -186,4 +186,4 @@ if obj:
 - dirtyの一覧を見ずに`save_dirty_packages(True, True)`する。
 
 ## 関連
-- [UefnPythonBasics](UefnPythonBasics.md)、[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)、[UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)、[PythonEditScriptPattern](PythonEditScriptPattern.md)
+- [UEFN Pythonの基本と制約](UefnPythonBasics.md)、[Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)、[UEFNのPython実行環境](UnrealPythonPluginInternals.md)、[レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)

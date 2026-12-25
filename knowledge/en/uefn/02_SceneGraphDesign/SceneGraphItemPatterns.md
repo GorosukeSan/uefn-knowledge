@@ -11,7 +11,7 @@
 ## Solution
 
 ### 1. Minimal pickable item
-Just AddComponents a mesh, `item_component` and `fort_item_pickup_interactable_component` to an `entity{}`. Create each component against that `entity{}` (do not move it from another entity; see section 6 of [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)). Put it in the world with `item_component.Drop[transform]`; on failure, AddEntities it as a child of the pedestal. To tell whether it was picked up, check whether a current inventory exists after `ChangeInventoryEvent.Await()`.
+Just AddComponents a mesh, `item_component` and `fort_item_pickup_interactable_component` to an `entity{}`. Create each component against that `entity{}` (do not move it from another entity; see section 6 of [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)). Put it in the world with `item_component.Drop[transform]`; on failure, AddEntities it as a child of the pedestal. To tell whether it was picked up, check whether a current inventory exists after `ChangeInventoryEvent.Await()`.
 - From v43 you can also subclass `held_item_template` in Verse (`my_held_item := class<concrete>(held_item_template){}`). In v43.00, spawning it with `AddEntities` automatically attaches about 10 components, including `item_component` and `fort_item_owner_pose_modifier_component` (for the holder's pose). The pose component is attached to this item, not to the player's character entity. See section 6 of [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md).
 
 ### 2. Put holder tracking in a base class
@@ -42,7 +42,7 @@ OnSimulate<override>()<suspends>:void =
 ```
 - `GetPlayerInput` takes a `player` (`/Verse.org/Input`, `<transacts><decides>`). You cannot pass an agent as is. `FindOwnerAgent` is your own helper.
 - For input, use `AddInputMapping` plus `GetInputEvents(Action).BeginDetectEvent.Await()`. While the key is held, race Begin and End. Up to v43.12 these two subscriptions were the only input mechanism.
-- v44.00 added two more: subscribing the item entity with `player_input.Subscribe(Entity, InputPriorities.Game)` and receiving in the component's `OnReceive`, and `AddMapping`, which holds one mapping per call (a cancelable removes only your own; suited to enabling input only while equipped). Both are `@experimental`, so they cannot be used on an island you publish. See [SceneGraphInputSubscription](SceneGraphInputSubscription.md).
+- v44.00 added two more: subscribing the item entity with `player_input.Subscribe(Entity, InputPriorities.Game)` and receiving in the component's `OnReceive`, and `AddMapping`, which holds one mapping per call (a cancelable removes only your own; suited to enabling input only while equipped). Both are `@experimental`, so they cannot be used on an island you publish. See [Scene Graph Input](SceneGraphInputSubscription.md).
 - For effects, `Use` the ability of the `fort_item_ability_component` on the same entity against the character entity. To stop it, try `Cancel[]`, and if that fails, `RemoveFromParent`.
 
 ### 4. Order of consumption
@@ -74,7 +74,7 @@ Read icon, rarity and description from the standard components.
 ### 10. A removed item's entity does not disappear; keeping it and returning it preserves component state (remaining amount)
 - If you delete the inventory and recreate it from the saved counts, a half-used remaining amount returns to full. Keep entities removed with `RemoveItem` (the entity is not destroyed) per person (discard those of people who left), and when giving them back return only those "not in any inventory". If one was removed after a respawn, return it again. Add from the saved counts only for the shortfall.
 - If the remaining amount is held in a component, returning the same entity restores it. When a player leaves the island and re-enters, items are recreated from the saved count, so they come back full (to save the remaining amount, change the shape of the save data).
-- For the kinds of runtime errors that occur while items are being held aside, see section 4 of [InitializationAndSelfHealing](InitializationAndSelfHealing.md) (logic that shrinks after the lifetime ended, logic that touches the component list after removal).
+- For the kinds of runtime errors that occur while items are being held aside, see section 4 of [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md) (logic that shrinks after the lifetime ended, logic that touches the component list after removal).
 
 ### 11. Granting a custom item far from the origin reverts its icon and name to the default
 - When a runtime-created item is given with `AddItemDistribute` farther than 15000cm from the origin, its icon and so on can become the default generic weapon.
@@ -126,9 +126,9 @@ item_counter_component := class<final_super>(component):
 - Consuming first and then having the following steps stop.
 
 ## Related
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SceneGraphInputSubscription](SceneGraphInputSubscription.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [Scene Graph Input](SceneGraphInputSubscription.md)
+- [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md)
 - [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)
 - [01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)
 - [01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)

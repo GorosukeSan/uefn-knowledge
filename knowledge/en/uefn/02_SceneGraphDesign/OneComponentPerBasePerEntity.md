@@ -97,5 +97,5 @@ It checks for an existing component of the same base before adding and verifies 
 - Designing around re-attaching a removed component to another entity (error log in 44.00, prohibited later).
 
 ## Related
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
+- [Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/CsvToLevelDataPipeline](../05_Tooling_AIWorkflow/CsvToLevelDataPipeline.md)

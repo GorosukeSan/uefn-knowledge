@@ -37,4 +37,4 @@ experimentalのAPIは予告なく削除や改名がされることがあり、�
 experimentalに頼る部分は、あとで外せるように分けておくのがオススメです（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
 
 ## 関連
-[available](available.md) ／ [deprecated](deprecated.md) ／ [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)
+[available](available.md) ／ [deprecated](deprecated.md) ／ [公開後の互換性の規則](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

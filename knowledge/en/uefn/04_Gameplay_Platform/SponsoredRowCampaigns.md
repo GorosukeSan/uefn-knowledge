@@ -50,5 +50,5 @@
 - Running a campaign again for an island removed for poor performance without fixing it.
 
 ## Related
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
+- [Publishing flow, Discover ranking and revenue](PublishDiscoverAndPayouts.md)
 - Official documentation (as of 2026-12-17): [Campaign FAQs](https://dev.epicgames.com/documentation/fortnite/campaign-faqs-in-fortnite)

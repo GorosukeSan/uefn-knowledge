@@ -110,6 +110,6 @@ menu_state_component := class<final_super>(component):
 数を名前やキーに埋め込むことや、1つのフィールドを単位の違う値に使い回すことも、後で困る原因になります。
 
 ## 関連
-- [DataDrivenSettings](DataDrivenSettings.md)
-- [EditableDesign](EditableDesign.md)
-- [PlayerStateTags](PlayerStateTags.md)
+- [データ駆動の設定](DataDrivenSettings.md)
+- [@editableの設計](EditableDesign.md)
+- [プレイヤー状態タグ](PlayerStateTags.md)

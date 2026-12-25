@@ -83,9 +83,9 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 手に持つ小道具のように、装備の外から直接`Pickup`するモノにも注意が必要です。装備側の見た目を置き換えてしまい、しまっても元に戻りません。出す前に重なる装備の見た目を外して、しまったら着け直してあげます。
 
-従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いてもデフォルトのまま動きます（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)）。
+従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いてもデフォルトのまま動きます（[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)）。
 
-保存データ・チーム移動・ドロップ・預かりなど、配った後の自作アイテムの扱いは[CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)にまとめています。
+保存データ・チーム移動・ドロップ・預かりなど、配った後の自作アイテムの扱いは[自作アイテムの保持・預かり・ドロップ制御](CustomItemRetentionAndDrop.md)にまとめています。
 
 ### 9. レアリティ・見た目の設定（v43.00〜v43.12）
 
@@ -101,7 +101,7 @@ Fortniteのアイテムのレアリティは、`rarity_component`の`Rarity`に`
 
 武器のホットバーに入るかどうかには、`item_component.Categories`が関わります。`WorldItem`カテゴリの無いアイテムは、ほかに空きが無いときだけ武器のホットバーに入ります。もし「ホットバーに出ない」場合は、カテゴリを確かめてみましょう。
 
-ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します（[InventorySlots](InventorySlots.md)）。
+ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します（[武器ホットバーの枠を増やしたい](InventorySlots.md)）。
 
 ### 11. テンプレート能力（`fort_template_ability`）をアイテムに載せる
 
@@ -204,6 +204,6 @@ starting_item_component<public> := class<final_super>(component):
 両手など複数の部位を占める装備には`ExtraSockets`を設定し、配るときは`AllowMergeItems`をデフォルトのままにしないようにしましょう。
 
 ## 関連
-- [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [自作アイテムの保持・預かり・ドロップ制御](CustomItemRetentionAndDrop.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)

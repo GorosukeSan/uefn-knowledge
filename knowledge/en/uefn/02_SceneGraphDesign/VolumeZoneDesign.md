@@ -56,7 +56,7 @@ zone_event_component<public> := class<final_super>(component):
 ### 1. Detection method: polling positions
 - Every 0.25 seconds, compare the character positions of all players in the playspace against the zone's box extent.
 - In v43.00, "entered" and "left" are each obtained once, 0.1 to 0.2 seconds after a teleport. Movement by respawn is also detected.
-- Get the box extent by converting the box entity's `GetGlobalTransform()` to UE coordinates with `FromTransform`, and computing from the mesh size × Scale (this uses `/UnrealEngine.com/Temporary/SpatialMath`. Temporary is deprecated in v44.00, so write new code with `/Verse.org/SpatialMath`; see item 1 of [CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)).
+- Get the box extent by converting the box entity's `GetGlobalTransform()` to UE coordinates with `FromTransform`, and computing from the mesh size × Scale (this uses `/UnrealEngine.com/Temporary/SpatialMath`. Temporary is deprecated in v44.00, so write new code with `/Verse.org/SpatialMath`; see item 1 of [Coordinate mapping and converting a BP Actor to entities](CoordinatesAndBpConversion.md)).
 ```verse
 @editable
 HeightMargin<public>:float = 100.0
@@ -104,7 +104,7 @@ IsInsideArea(Pos:vector3)<transacts>:logic =
 - Keep the return value of Subscribe and Cancel it in OnEndSimulation.
 
 ### 3. Detection is one shared component per entity (has-a + scene_event, not inheritance)
-- Put one `zone_detector_component` on the volume entity. Only it holds detection (polling, overlap, `[player]fort_character`); **other components do not inherit it** and instead receive from the same entity or an ancestor (so the constraint of [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md) does not apply either).
+- Put one `zone_detector_component` on the volume entity. Only it holds detection (polling, overlap, `[player]fort_character`); **other components do not inherit it** and instead receive from the same entity or an ancestor (so the constraint of [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md) does not apply either).
 - There are two ways to receive.
   - Receive `zone_entered_event` / `zone_exited_event` in `OnReceive` (SendUp; they carry `Player`, `Character:fort_character`, and the sender `Volume:entity`; not consumed). The receiver tells whether it is its own volume with `Entered.Volume = Entity`.
   - Get it with `Entity.GetComponent[zone_detector_component]` and Await / Subscribe to `PlayerEnteredEvent` / `PlayerExitedEvent` (`listenable(player)`; `MakeProxyListenable` blocks Signal from outside), or call `GetPlayersInside()` / `IsInside[Player]` / `InsideCount()` / `FindCharacterEntity[Player]` / `WaitUntilLeft(Player)`.
@@ -140,10 +140,10 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 - `entity` has no `GetAgent` (`GetAgent` is a method of `fort_character`). The reverse, `GetEntity`, is on `fort_character`.
 
 ### 5. Sensors SendUp because the receiver is unknown
-A zone does not know who receives its notification. So send enter/exit up to the parent with SendUp (with information such as which wall). A nested child zone consumes the event only when it does not want the parent to pick it up ([SceneEventConsumption](SceneEventConsumption.md)).
+A zone does not know who receives its notification. So send enter/exit up to the parent with SendUp (with information such as which wall). A nested child zone consumes the event only when it does not want the parent to pick it up ([Consuming a scene_event](SceneEventConsumption.md)).
 
 ### 6. Measures against overlaps and repeated reactions
-- When zones with the same meaning overlap, use a reference count ([PlayerStateTags](PlayerStateTags.md)).
+- When zones with the same meaning overlap, use a reference count ([Player state tags](PlayerStateTags.md)).
 - For repeated reactions at corners and the like, add a per-player cooldown (for example 1.2 seconds).
 - With polling, leaving a gap between zones (such as a passage) makes back-and-forth at the boundary less likely.
 
@@ -151,12 +151,12 @@ A zone does not know who receives its notification. So send enter/exit up to the
 Overlay a hidden box mesh, 30 cm larger on each face, at the same position and orientation. Entering it counts as "touched the wall". In v43.00, detect it with the position check in item 1 or with a box configured as in item 2.
 
 ### 8. Showing selectively
-"Do not show it to people inside" is item 3 of [RuntimeEntityConstruction](RuntimeEntityConstruction.md) (SetPresentableToPlayers).
+"Do not show it to people inside" is item 3 of [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md) (SetPresentableToPlayers).
 
 ### 9. A player who spawns inside the range from the start gets no enter event: supplement with a position check
 - For a range that assigns a state ID from the mesh's enter event, if a player spawner is inside the range (the player is inside from the start), no enter event arrives and the state is not applied.
 - Fix (a common change to the range component): at each trigger for checking (everyone at round start, late join, respawn, forced movement), wait briefly before the first check, then for a fixed time at short intervals compute whether the character's position is inside the box. The box is a basic-shape mesh (a cube from -50 to 50 × scale, including rotation).
-- A player added by position gets no exit event, so remove them when they are a little away from the box. Cut the check off with a generation number ([ConcurrencyGuards](ConcurrencyGuards.md), item 1).
+- A player added by position gets no exit event, so remove them when they are a little away from the box. Cut the check off with a generation number ([Defensive patterns for asynchronous work](ConcurrencyGuards.md), item 1).
 
 ## Anti-patterns
 - In v43.00, taking player entry and exit only from overlap events (who entered was unknown).
@@ -168,9 +168,9 @@ Overlay a hidden box mesh, 30 cm larger on each face, at the same position and o
 - Running the polling when out of scope too, or not sending exited for people inside when the round ends.
 
 ## Related
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
-- [PlayerStateTags](PlayerStateTags.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [Consuming a scene_event](SceneEventConsumption.md)
+- [Player state tags](PlayerStateTags.md)
+- [Defensive patterns for asynchronous work](ConcurrencyGuards.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)

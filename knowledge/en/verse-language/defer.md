@@ -27,7 +27,7 @@ defer:
 - They run when their own block is left: inner blocks first, and once per iteration in `loop` / `for` bodies.
 - The `return` value is determined before `defer` runs (changing data in `defer` does not change it).
 - If you `return` before reaching the `defer` line, it was never scheduled and does not run.
-- The `defer` of a side cancelled by losing a `race` runs. In sessions that do not use the Verse VM, it does not run if the side was waiting in a `race`, `sync` or `rush` written in the same function as the `defer` (v44.10). Move that `race` into its own function (section 4 of [DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)).
+- The `defer` of a side cancelled by losing a `race` runs. In sessions that do not use the Verse VM, it does not run if the side was waiting in a `race`, `sync` or `rush` written in the same function as the `defer` (v44.10). Move that `race` into its own function (section 4 of [Centralizing cleanup with defer](../uefn/01_VerseLanguage/DeferCleanup.md)).
 
 ## Observed behaviour
 - v44.10: the `return` value is fixed before `defer`; in a `for` it runs each iteration, last written first.
@@ -65,4 +65,4 @@ defer_demo_device := class(creative_device):
 - Placing `defer` after an early `return`.
 
 ## Related
-[return](return.md) / [race](race.md) / [spawn](spawn.md) / [branch](branch.md) / [suspends](suspends.md) / [DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)
+[return](return.md) / [race](race.md) / [spawn](spawn.md) / [branch](branch.md) / [suspends](suspends.md) / [Centralizing cleanup with defer](../uefn/01_VerseLanguage/DeferCleanup.md)

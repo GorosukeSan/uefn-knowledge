@@ -11,7 +11,7 @@
 
 ### 1. 拡張は任意にし、状態はコード内に持つ
 
-状態はすべて、ソースのマーカー（[AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)）にあります。拡張が無くても、人が2行消せば承認と同じ結果になるので、拡張の導入は必須にしないでおきます。
+状態はすべて、ソースのマーカー（[AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)）にあります。拡張が無くても、人が2行消せば承認と同じ結果になるので、拡張の導入は必須にしないでおきます。
 
 ### 2. マーカーのレビュー画面
 
@@ -42,4 +42,4 @@ AI側の「曖昧なものは一度ユーザーに返す」というルールと
 レビューの状態を拡張のDBや設定ファイルにだけ持つと、拡張が無い環境では失われます。履歴から機械的にマーカーを入れる場合も、一致が曖昧な所には書き込まないでください。
 
 ## 関連
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)、[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)、[RevisionControlLoreNotes](RevisionControlLoreNotes.md)
+- [AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)、[AI向けプロジェクト文書の構成](AiKnowledgeDocsStructure.md)、[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)

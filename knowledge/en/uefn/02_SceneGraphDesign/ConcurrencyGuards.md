@@ -99,7 +99,7 @@ AwaitSessionEnd(P:player)<suspends>:void =
 ```
 Whichever path ends it, Cleanup runs (releasing the freeze, stopping the sequence, hiding the HUD, re-enabling buttons). Release a slot lock that prevents multiple starts in defer as well.
 
-If the `race` is written directly in `RunSession`, the `defer` does not run when `RunSession` is stopped midway in a session that does not use the Verse VM (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+If the `race` is written directly in `RunSession`, the `defer` does not run when `RunSession` is stopped midway in a session that does not use the Verse VM (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 ### 6. Avoid checks that assume "the state returns to normal"
 A check such as "show only while not started" breaks from the second time onward. Looking at the actual playback state is more robust.
@@ -117,5 +117,5 @@ For a value that races with another component's addition, read it one tick later
 
 ## Related
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [Event ordering and the "if accepted, it must complete" contract](EventOrderingAndCompletionContract.md)
+- [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md)

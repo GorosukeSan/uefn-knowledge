@@ -127,7 +127,7 @@ digestのAPIには、使えるようになる版を示す`@available {MinUploade
 
 v44.00の時点で`@experimental`なのは、例えば次のようなものです。編集セッションでは動きます。
 
-- `/Verse.org/Verse`のtimer / playable（[TimerAndPlayable](TimerAndPlayable.md)）
+- `/Verse.org/Verse`のtimer / playable（[timerとplayable](TimerAndPlayable.md)）
 - classifiable_subset、`/Verse.org/Navigation`、MakeEntityHandle
 - Scene Graph Input（`player_input.Subscribe` / AddMapping、input_event）
 - `fort_field_of_view_camera_modifier`、LootPools、guard_template

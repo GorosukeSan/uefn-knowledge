@@ -134,13 +134,13 @@ It ends by itself, so you do not have to stop it.
 The ability has no way to pass User Parameters (public API as of v44.10). Add `NS_Foo{}` to a child entity of the character and write to the class's `var` instead. That version only attaches at the character root.
 
 ## Anti-patterns
-- Not calling `Use` again on the new character entity after respawn ([PlayerEntity](PlayerEntity.md)).
+- Not calling `Use` again on the new character entity after respawn ([Attaching things to a player](PlayerEntity.md)).
 - Particle direction follows the bone. An effect that goes up flew sideways when put on the head, so adjust the direction in the asset.
 - A subclass of `fort_ability_point` or `fort_ability_span` also needs `Cancel<override>()<transacts>:void`, or it fails to compile (V3591).
-- `fort_template_ability` cannot be passed to `AddItemAbility` of `fort_item_ability_component` (V3509). To tie it to an item, call `Use` and `Cancel` from the item's `ChangeEquippedEvent` ([CallOrder](CallOrder.md)).
+- `fort_template_ability` cannot be passed to `AddItemAbility` of `fort_item_ability_component` (V3509). To tie it to an item, call `Use` and `Cancel` from the item's `ChangeEquippedEvent` ([The order in which component and inventory callbacks run](CallOrder.md)).
 - A custom ability that derives from `ability` can be passed to `AddItemAbility`, but in v44.10 it did not start by itself on equip.
 
 ## Related
-- [PlayerEntity](PlayerEntity.md)
-- [CallOrder](CallOrder.md)
+- [Attaching things to a player](PlayerEntity.md)
+- [The order in which component and inventory callbacks run](CallOrder.md)
 - [fort_ability_particle_system_element_span](../../verse-api/Fortnite/fort_ability_particle_system_element_span/README.md)

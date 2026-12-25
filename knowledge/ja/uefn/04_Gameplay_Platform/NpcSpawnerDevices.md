@@ -108,7 +108,7 @@ npc_round_spawn_component<public> := class<final_super>(component):
 
 `SpawnAt`を呼ぶ側まで書いた、完全なサンプルです。
 
-Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場合は、スポナーを`@editable`のデバイス参照で持たないでください。デバイス参照はMCPから設定できない・保存されないことがあるためです（[DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)）。
+Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場合は、スポナーを`@editable`のデバイス参照で持たないでください。デバイス参照はMCPから設定できない・保存されないことがあるためです（[Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)）。
 
 代わりに、**Verseタグ**（`class(tag){}`）を付けたスポナーを`FindCreativeObjectsWithTag(spawner_tag)` → `npc_spawner_device[Object]`で探し、SearchRadius内の最寄りを使います。
 
@@ -127,7 +127,7 @@ Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場
 
 位置の型には注意が必要です。`SpawnAt`と`Entity.GetGlobalTransform()`は`/Verse.org/SpatialMath`、`Object.GetTransform()`は`/UnrealEngine.com/Temporary/SpatialMath`の型です。単位はどちらもcmですが、軸の表し方が違います。`Distance`に混ぜるとエラーになるので、`FromVector3`でそろえてから測ります。サンプルの`SpawnerSearchRadius`は1000.0なので、10m以内のスポナーを探します。
 
-出てきたNPCの`persona_component`、`npc_actions_component`、`guard_actions_component`は、`NpcAgent.GetComponent[...]`で読みます。無ければ`FindDescendantComponents`の先頭で読みます。AI会話のNPCは[ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)にあります。
+出てきたNPCの`persona_component`、`npc_actions_component`、`guard_actions_component`は、`NpcAgent.GetComponent[...]`で読みます。無ければ`FindDescendantComponents`の先頭で読みます。AI会話のNPCは[AIのNPCと会話](ConversationsAndPersonaNpc.md)にあります。
 
 **NPC定義にVerseの`npc_behavior`が指定されていないと、これらの`GetComponent`は全部失敗します**。動きが要らないNPCでも、`OnBegin`で`Sleep(Inf)`するだけの空の振る舞いを作って、定義に指定してあげてください。
 
@@ -135,13 +135,13 @@ Scene Graphのcomponentから、NPCを自分のentityの位置に出したい場
 
 ### 7. 動物ならスポナーなしで出せる
 
-イノシシ・オオカミ・ニワトリ・ラプトルは、`boar_template{}`などをVerseで作って`AddEntities`すれば、AI付きで出ます。人型のNPCは従来どおりスポナーを使います。詳しくは[WildlifeEntities](WildlifeEntities.md)を見てください。
+イノシシ・オオカミ・ニワトリ・ラプトルは、`boar_template{}`などをVerseで作って`AddEntities`すれば、AI付きで出ます。人型のNPCは従来どおりスポナーを使います。詳しくは[野生動物をVerseから出す](WildlifeEntities.md)を見てください。
 
 v44.00のdigestには、人型の`guard_template`も入っています。作り手が見た目を変えられるガードのentity prefabですが、`@experimental`です。NPCへのoutfitもexperimentalで、公開できません。動物の`*_template`も`@experimental`のままです。
 
 v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩きました。ただし公開はできません。
 
-また、HealthPipelineには既知の制限があります。`fort_health`などのFortniteの体力が効くのは、NPCテンプレートのentityだけです。自作のentityの体力は、自前のプールで持ちます（[HealthPipeline](HealthPipeline.md)）。
+また、HealthPipelineには既知の制限があります。`fort_health`などのFortniteの体力が効くのは、NPCテンプレートのentityだけです。自作のentityの体力は、自前のプールで持ちます（[ヘルスパイプライン](HealthPipeline.md)）。
 
 ほかに、v44.00のdigestでは`npc_actions_component.DefaultMovementType`（`var<private>`、`<protected>`）が見えます。派生から読むだけで、外からは変えられません。
 
@@ -161,7 +161,7 @@ v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩
 
 **スポーン時にVerseからentityのスケールへ倍率を掛けると、足元がずれて浮いて見えました**。
 
-NPCの大きさは、NPCキャラクター定義のScaleモディファイアで決めて、Verseでは変えないのが安全です。エンジン側のモディファイアとVerseの倍率は掛け算になります（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)の5）。
+NPCの大きさは、NPCキャラクター定義のScaleモディファイアで決めて、Verseでは変えないのが安全です。エンジン側のモディファイアとVerseの倍率は掛け算になります（[アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)の5）。
 
 大きさのような値は、設定元が2重になっていないか、次の4方向から照合します。
 
@@ -219,13 +219,13 @@ Sidekickは、Custom定義のCosmeticモディファイアで選び、Sidekick A
 
 `Attack`が失敗したときに`MoveInRangeToAttack`へ逃げても、標的が無いので同じく失敗します。先に`NavigateTo`で近づきましょう。Tether無しの`RoamAround`は、どこまでも行ってしまいます。
 
-基底クラスを直接継承したcomponentが一度も動かない場合は、`FindDescendantComponents(特定の基底)`で検索している型を確認してください。テレポートの着地点にNPCスポナーを重ねるのも避けます（[TeleportAndStasis](TeleportAndStasis.md)）。
+基底クラスを直接継承したcomponentが一度も動かない場合は、`FindDescendantComponents(特定の基底)`で検索している型を確認してください。テレポートの着地点にNPCスポナーを重ねるのも避けます（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)）。
 
 振る舞いを指定していないNPC定義は、Verseから扱うと`GetComponent`が全部失敗します。空の`npc_behavior`を指定してください。
 
 ## 関連
-- [WildlifeEntities](WildlifeEntities.md)
-- [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)
-- [HealthPipeline](HealthPipeline.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [TeleportAndStasis](TeleportAndStasis.md)
+- [野生動物をVerseから出す](WildlifeEntities.md)
+- [AIのNPCと会話](ConversationsAndPersonaNpc.md)
+- [ヘルスパイプライン](HealthPipeline.md)
+- [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)
+- [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)

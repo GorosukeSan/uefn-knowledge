@@ -164,11 +164,11 @@ Do not duplicate the same lookup function per system.
 ### 9. Additional notes from the official documentation
 - Failure is not an exception but "no value produced". Rather than range-checking and then accessing, make the access itself the condition (`if (Item := Items[I])`).
 - Failable expressions can only be written in a failure context (an if condition, a for header, the body of a `<decides>` function, etc.). Writing a bare `X := Find[Name]` in a function without `<decides>` gives 3512. If you give a default with `or`, you do not need an if.
-- `A? or B? or Default` tries from the left and returns the first value that succeeds. It can also serve as a cast fallback (`type_a[X] or type_b[X]`). If the left and right types are unrelated, the result is `any` (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md), section 6).
+- `A? or B? or Default` tries from the left and returns the first value that succeeds. It can also serve as a cast fallback (`type_a[X] or type_b[X]`). If the left and right types are unrelated, the result is `any` (→ [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md), section 6).
 - `MaybeObj?.Field` / `MaybeObj?.Method()` fails the whole expression when empty, and the method is not called. It chains as `A?.B?.C`. For an option of a tuple, `Pair?(0)` unwraps and accesses the element at once.
 - Combining `<decides>` with a `?t` return value can express three outcomes: "processing failed", "succeeded with no match (empty option)" and "succeeded with a value".
 - A `logic{}` whose content cannot fail (`logic{0}`) or is empty is a compile error. When returning success or failure, failing with `<decides>` is considered the more Verse-like style than a logic.
-- `Floor` / `Round` and similar float → int functions fail on NaN and Inf, so call them with `[]`. `Round` rounds to even (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)).
+- `Floor` / `Round` and similar float → int functions fail on NaN and Inf, so call them with `[]`. `Round` rounds to even (→ [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)).
 - As of v43.00 there is no API to remove one map entry; rebuilding with a for is the official way.
 
 ## Anti-patterns
@@ -176,5 +176,5 @@ Do not duplicate the same lookup function per system.
 - Distorting the structure to allow deletion, such as keeping a map as an array of options.
 
 ## Related
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [FailableRollback](FailableRollback.md)
+- [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)
+- [Rollback in failure contexts](FailableRollback.md)

@@ -73,11 +73,11 @@ varを読むには`<reads>`、`set`するには`<reads><writes>`（実質`<trans
 
 `Slice[開始, 終了)`は終了を含みません。負の数や範囲外、開始が終了より大きい場合は失敗し、開始と終了が同じなら空の配列です。
 
-末尾から取り出すには、`Last[]`（空なら失敗）と`Last[OffsetFromLast]`が使えます。後者は、`Length <= OffsetFromLast`か負の値だと失敗します。`[1,2,3].Last[]`は3、`Last[1]`は2で、空の配列と`Last[3]`は失敗します（名前の衝突には注意してください。→ [NameResolutionAndModules](NameResolutionAndModules.md)）。これはv43.00で追加されたもので（v42まではありませんでした）、`Insert[]`とモジュール関数の`Concatenate(Arrays:[][]t)`もv43のdigestにあります。
+末尾から取り出すには、`Last[]`（空なら失敗）と`Last[OffsetFromLast]`が使えます。後者は、`Length <= OffsetFromLast`か負の値だと失敗します。`[1,2,3].Last[]`は3、`Last[1]`は2で、空の配列と`Last[3]`は失敗します（名前の衝突には注意してください。→ [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。これはv43.00で追加されたもので（v42まではありませんでした）、`Insert[]`とモジュール関数の`Concatenate(Arrays:[][]t)`もv43のdigestにあります。
 
 並べ替えは標準の`SortBy(Array, Less)`です（安定ソート、`/UnrealEngine.com/Temporary`）。`Less`は`<computes><decides>`で、「Leftを先に置くなら成功」にします。シャッフルは`Shuffle(Input)<transacts>`です。
 
-配列から1つ無作為に選ぶだけなら、毎回全体を並べ替える`Shuffle(A)[0]`ではなく、`A[GetRandomInt(0, A.Length - 1)]`を使いましょう。また、mapから1キー消す処理をループの中で`ConcatenateMaps`で書くとO(n²)になります。1件の削除は、[FailableIdioms](FailableIdioms.md)の4のforで作り直す形を1回だけにします。
+配列から1つ無作為に選ぶだけなら、毎回全体を並べ替える`Shuffle(A)[0]`ではなく、`A[GetRandomInt(0, A.Length - 1)]`を使いましょう。また、mapから1キー消す処理をループの中で`ConcatenateMaps`で書くとO(n²)になります。1件の削除は、[失敗式の小さなイディオム](FailableIdioms.md)の4のforで作り直す形を1回だけにします。
 
 空の`array{}`や`map{}`は型注釈から要素の型を決めるので、注釈が無いと型が決まりません。
 
@@ -88,7 +88,7 @@ varを読むには`<reads>`、`set`するには`<reads><writes>`（実質`<trans
 ### 5. map
 `set M[K] = V`は、無いキーなら追加、あるキーなら位置を変えずに更新します。`set M[K] += V`はキーが無いと失敗します。参照しただけではキーは追加されません。`set M[A][B] = 1`のような入れ子は、途中のキーが無いと全体が失敗します。
 
-キーを1つ消すAPIは、v44.10のdigestにもありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [FailableIdioms](FailableIdioms.md)の4）。
+キーを1つ消すAPIは、v44.10のdigestにもありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [失敗式の小さなイディオム](FailableIdioms.md)の4）。
 
 繰り返しは挿入した順です。キーと値が同じでも、順番が違うmapは`=`で一致しません。`ConcatenateMaps(A, B)`は、Bの値が優先されます。
 
@@ -129,7 +129,7 @@ queue_board<public> := class:
 （型チェック済み・v44.00）
 
 ### 6. weak_map
-`Length`、`for`での繰り返し、`ConcatenateMaps`はどれもコンパイルエラーです。できるのは1つのキーの参照と更新だけです。全員分を回したいデータは、別に配列やmapで持ちましょう。モジュールスコープの`var weak_map`は、[WeakMapScopes](WeakMapScopes.md)と[PersistableTypeRules](PersistableTypeRules.md)を見てください。
+`Length`、`for`での繰り返し、`ConcatenateMaps`はどれもコンパイルエラーです。できるのは1つのキーの参照と更新だけです。全員分を回したいデータは、別に配列やmapで持ちましょう。モジュールスコープの`var weak_map`は、[weak_mapのキー選び](WeakMapScopes.md)と[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)を見てください。
 
 ### 7. optionとタプル
 `option{F[]}`は失敗を空のoption（`false`）にして、`X?`はoptionを失敗する可能性がある式に変えます。
@@ -147,7 +147,7 @@ queue_board<public> := class:
 配列やmapを引数で受け取って中で書き換えて、呼び出し元にも反映されると思ってしまう。structの配列の要素を取り出して書き換えて、配列が変わったと思ってしまう。`agent`型の値をそのまま`[player]`のmapのキーにして`set`してしまう。どれもよくある形です。
 
 ## 関連
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [FailableIdioms](FailableIdioms.md)
-- [WeakMapScopes](WeakMapScopes.md)
-- [PersistableTypeRules](PersistableTypeRules.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)
+- [失敗式の小さなイディオム](FailableIdioms.md)
+- [weak_mapのキー選び](WeakMapScopes.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)

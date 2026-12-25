@@ -17,7 +17,7 @@
 
 ### 1. 拾えるアイテムの最小構成
 
-`entity{}`に、メッシュ、`item_component`、`fort_item_pickup_interactable_component`をAddComponentsするだけです。componentは、その`entity{}`を指定して作ってください（別のentityから移さないでください。[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の6）。
+`entity{}`に、メッシュ、`item_component`、`fort_item_pickup_interactable_component`をAddComponentsするだけです。componentは、その`entity{}`を指定して作ってください（別のentityから移さないでください。[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の6）。
 
 ワールドへは`item_component.Drop[transform]`で出します。失敗した場合は、台座の子としてAddEntitiesします。拾われたかどうかは、`ChangeInventoryEvent.Await()`の後に、インベントリに入っているかで判定します。
 
@@ -66,7 +66,7 @@ OnSimulate<override>()<suspends>:void =
 
 v44.00では別の受け方も入りました。アイテムのentityを`player_input.Subscribe(Entity, InputPriorities.Game)`でサブスクライブさせて、`OnReceive`で受ける形です。
 
-装備中だけ有効にするのに向いた`AddMapping`も入りました。呼ぶたびに1つ保持して、cancelableで自分の分だけ外せます。ただ、どちらも`@experimental`なので、公開する島では使えません（[SceneGraphInputSubscription](SceneGraphInputSubscription.md)）。
+装備中だけ有効にするのに向いた`AddMapping`も入りました。呼ぶたびに1つ保持して、cancelableで自分の分だけ外せます。ただ、どちらも`@experimental`なので、公開する島では使えません（[Scene Graph Input](SceneGraphInputSubscription.md)）。
 
 演出は、同じentityの`fort_item_ability_component`の能力を、キャラクターのentityに`Use`します。停止は`Cancel[]`を試して、だめなら`RemoveFromParent`してください。
 
@@ -134,7 +134,7 @@ prefabがテンプレートの子の場合は、`item_component`を自作compone
 
 残量をcomponentに持たせておけば、同じentityが戻ると残量も戻ります。ただし、島を出て入り直すと保存した本数から作り直すので、満タンになります。残量も保存したい場合は、保存データの形を変えてください。
 
-預けている間に起きた実行時エラーの型は、[InitializationAndSelfHealing](InitializationAndSelfHealing.md)の4を見てください。寿命で消えた後も縮める処理や、外れた後もcomponentの一覧を触る処理の話です。
+預けている間に起きた実行時エラーの型は、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)の4を見てください。寿命で消えた後も縮める処理や、外れた後もcomponentの一覧を触る処理の話です。
 
 ### 11. 原点から遠い場所でカスタムアイテムを付与すると、アイコン・名前がデフォルトに戻る
 
@@ -199,9 +199,9 @@ agentの子のインベントリを回って、指定した型の数を数える
 所有者を`OnSimulate`の冒頭で1回だけ調べる作りは避けましょう。消費を先にして、後の処理が止まってしまうのもよくある失敗です。
 
 ## 関連
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SceneGraphInputSubscription](SceneGraphInputSubscription.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [Scene Graph Input](SceneGraphInputSubscription.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
 - [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)
 - [01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)
 - [01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)

@@ -52,8 +52,8 @@ prop_steering_component<public> := class<final_super>(component):
 
 ### 3. Teleport a physics prop with `SetGlobalTransform`
 - `TeleportTo` sometimes did not move the prop even when it returned success. Touching velocity or toggling physics just before or after it canceled the move, and the prop stayed stuck even without touching them. "Stop, 0.1 s, TeleportTo, 0.3 s" did not fix it either.
-- Switching to `SetGlobalTransform` (on `creative_object`, using a transform from `/Verse.org/SpatialMath`) moved it reliably. Check the position before and after the move in the log (same idea as item 3 of [TeleportAndStasis](TeleportAndStasis.md)).
-- A complete sample that returns the prop to its start transform (type-checked, v44.00). Use `SetGlobalTransform` to move a physics prop (same policy as [TeleportAndStasis](TeleportAndStasis.md)).
+- Switching to `SetGlobalTransform` (on `creative_object`, using a transform from `/Verse.org/SpatialMath`) moved it reliably. Check the position before and after the move in the log (same idea as item 3 of [Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
+- A complete sample that returns the prop to its start transform (type-checked, v44.00). Use `SetGlobalTransform` to move a physics prop (same policy as [Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
 ```verse
 using { /Fortnite.com/Devices }
 using { /Verse.org/Simulation }
@@ -104,7 +104,7 @@ prop_reset_component<public> := class<final_super>(component):
 - Do not create a state where it "stopped but cannot do the next move". Do not stop when the next move is not yet available.
 
 ### 7. When reusing a placed prop
-- When reusing a placed prop by hiding and showing it, also stop physics while it is hidden (`SetDynamic(false)`, etc.). How to store the reference is in item 1 of [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md).
+- When reusing a placed prop by hiding and showing it, also stop physics while it is hidden (`SetDynamic(false)`, etc.). How to store the reference is in item 1 of [creative_prop assets, SpawnProp and swapping appearance](CreativePropAssetsAndSpawn.md).
 
 ## Anti-patterns
 - Adding the whole gap from the target velocity as an impulse every frame. Reading the vertical velocity and writing it back every frame.
@@ -113,6 +113,6 @@ prop_reset_component<public> := class<final_super>(component):
 - Judging grounded or collision by a one-frame velocity (difference).
 
 ## Related
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
+- [Player teleport, rotation changes and stasis](TeleportAndStasis.md)
+- [creative_prop assets, SpawnProp and swapping appearance](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)

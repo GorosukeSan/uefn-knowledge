@@ -105,11 +105,11 @@ coin_rewarder<public> := class:
 
 フィールドを追加したら、コピー用コンストラクタにも必ず追記してください。漏れると、ほかの更新のたびに、その値がデフォルト値に戻ってしまいます。
 
-委譲の前に書いた`Coins`はそのまま残り、コピー用コンストラクタの`Coins := Src.Coins`では上書きされません。公式ドキュメントには「委譲より前の初期化は無視される」とありますが、v43.00の実機ではこう動きます（[ClassInitialization](ClassInitialization.md)）。
+委譲の前に書いた`Coins`はそのまま残り、コピー用コンストラクタの`Coins := Src.Coins`では上書きされません。公式ドキュメントには「委譲より前の初期化は無視される」とありますが、v43.00の実機ではこう動きます（[クラスの初期化](ClassInitialization.md)）。
 
-また、関数の引数にインデントのアーキタイプを直接書く形は、UEFNのビルドでエラーになった書き方と同じです（[CodingConventions](CodingConventions.md)の「式の書き方」）。`SetSaveData[Player, save_data:`の後で改行してフィールドを並べる形ではなく、上の例のようにローカルに作ってから渡してください。
+また、関数の引数にインデントのアーキタイプを直接書く形は、UEFNのビルドでエラーになった書き方と同じです（[Verseコーディング規約](CodingConventions.md)の「式の書き方」）。`SetSaveData[Player, save_data:`の後で改行してフィールドを並べる形ではなく、上の例のようにローカルに作ってから渡してください。
 
-通貨と解放フラグのような関連する値は、1回のSetにまとめて原子的にしましょう（[AtomicTransactions](AtomicTransactions.md)）。
+通貨と解放フラグのような関連する値は、1回のSetにまとめて原子的にしましょう（[トランザクションによる原子的な更新](AtomicTransactions.md)）。
 
 ### 3. 初期化は参加時に1か所で
 途中参加の通知と、開始時にいるプレイヤーの走査の両方から初期化します。すでにあるレコードは上書きしないでください。参加の通知は開始時からいるプレイヤーにも届くことがあるので、二重に処理しないよう注意が必要です。
@@ -127,12 +127,12 @@ coin_rewarder<public> := class:
 ### 6. 復元が終わるまで保存しない
 参加した直後は、インベントリなどがまだ空です。そのまま定期保存すると空で上書きしてしまうので、復元が完了するまで定期保存は止めておきます。
 
-復元中に次の入退場が来たら、世代番号で古い処理を止めます（[SpawnGenerationGuard](SpawnGenerationGuard.md)）。なお、退出後は書き込めないため、定期保存の間に抜けた分は失われます。
+復元中に次の入退場が来たら、世代番号で古い処理を止めます（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)）。なお、退出後は書き込めないため、定期保存の間に抜けた分は失われます。
 
 ### 7. ストア購入はセーブに書かない
 entitlementの所有は、Epic側の情報が正しいモノです。セッション開始時と途中参加時に`/UnrealEngine.com/Marketplace`の`GetPurchasedEntitlements(Player, 具象の entitlement 型)<suspends>`で確認します。解放するのは、そのセッションの間だけです。
 
-`/Fortnite.com/Marketplace`の方は`@deprecated`です。基底の`entitlement`を渡すと、永久に返ってこないので注意してください（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
+`/Fortnite.com/Marketplace`の方は`@deprecated`です。基底の`entitlement`を渡すと、永久に返ってこないので注意してください（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)）。
 
 参加直後の装備の復元は所有確認より先に走るので、確認が終わった後にもう一度復元してあげましょう。
 
@@ -141,14 +141,14 @@ entitlementの所有は、Epic側の情報が正しいモノです。セッシ�
 
 更新はvarフィールドを書き換えるのではなく、値ごと作り直して`set`します。また、intは保存時に64ビットまでで、範囲外は実行時エラーになるので、累積値は範囲を確認しましょう。
 
-型の要件と公開後に変えられることは[PersistableTypeRules](PersistableTypeRules.md)、上限は[WeakMapScopes](WeakMapScopes.md)にまとめています。
+型の要件と公開後に変えられることは[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)、上限は[weak_mapのキー選び](WeakMapScopes.md)にまとめています。
 
 ### 9. 読み込みに失敗すると参加も失敗します
 v44.10からは、保存済みレコードのデシリアライズに失敗すると、読み込み失敗として扱われて、プレイヤーの参加も失敗します。
 
 v44.00までは、失敗しても成功扱いで何も読まずに始まり、次の保存で元のレコードを上書きしていました。
 
-対策は、5のとおり公開後に型を壊さないことです（[PersistableTypeRules](PersistableTypeRules.md)の6）。読み込みの失敗を試すときは検証用の島だけで行い、公開中の島では試さないでください。
+対策は、5のとおり公開後に型を壊さないことです（[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)の6）。読み込みの失敗を試すときは検証用の島だけで行い、公開中の島では試さないでください。
 
 ### 10. VerseVMの永続化の修正
 v44.00で、`void`値の永続化がVerseVMで直り、BPVMとVerseVMで互換になりました。
@@ -158,13 +158,13 @@ v44.00で、`void`値の永続化がVerseVMで直り、BPVMとVerseVMで互換�
 ## やりがちな失敗
 あちこちで`SaveData[Player]`を直接読み書きすると、チェックが漏れてしまいます。`if (Player.IsValid[])`も書きがちですが、存在しません。
 
-「無ければ作る」をセーブ以外の実行時の状態にまで広げると、設定漏れが見えなくなります（[OutcomeTypes](OutcomeTypes.md)）。初回に作るのは、セーブのGetだけの例外にしておきましょう。
+「無ければ作る」をセーブ以外の実行時の状態にまで広げると、設定漏れが見えなくなります（[成否と理由の返し方](OutcomeTypes.md)）。初回に作るのは、セーブのGetだけの例外にしておきましょう。
 
 ## 関連
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [WeakMapScopes](WeakMapScopes.md)
-- [OutcomeTypes](OutcomeTypes.md)
-- [AtomicTransactions](AtomicTransactions.md)
-- [ClassInitialization](ClassInitialization.md)
-- [SpawnGenerationGuard](SpawnGenerationGuard.md)
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
+- [weak_mapのキー選び](WeakMapScopes.md)
+- [成否と理由の返し方](OutcomeTypes.md)
+- [トランザクションによる原子的な更新](AtomicTransactions.md)
+- [クラスの初期化](ClassInitialization.md)
+- [spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)
+- [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)

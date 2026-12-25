@@ -90,7 +90,7 @@ EnsureSave<public>(Player:player)<decides><transacts>:void =
 ```
 
 ### 2. Initialize on join through two paths
-- Initialize both in "the scan of existing players at start" and in "the late-join event" (→ [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)). Make it idempotent to prevent double initialization.
+- Initialize both in "the scan of existing players at start" and in "the late-join event" (→ [Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)). Make it idempotent to prevent double initialization.
 
 ### 3. Do not save until restoration finishes (restore guard plus generation number)
 - Stop periodic saving from join until restoration (re-granting items, etc.) finishes.
@@ -167,7 +167,7 @@ restore_guard_component<public> := class<final_super>(component):
 - Write related values together in one update (for example put coin spending and unlocking in the same update). Do not create a state where only one succeeds. Even if a later step (such as auto-equip) fails, do not cancel the purchase; return the result as an enum (purchased / already owned / insufficient balance / save failed / purchased but equip failed ...) and show the reason in the UI.
 
 ### 5. What not to write to the save
-- Treat Epic's entitlement as the source of truth for ownership of things bought with V-Bucks, and do not write it to the save (→ [EntitlementsAndOffers](EntitlementsAndOffers.md)).
+- Treat Epic's entitlement as the source of truth for ownership of things bought with V-Bucks, and do not write it to the save (→ [In-island transactions](EntitlementsAndOffers.md)).
 - Put in-session shared state and change-notification events in `weak_map(session, …)`. UI and analytics can subscribe to those events without depending on the save process.
 - If you hold an in-game currency with the save as the source of truth and sync it with the Fortnite item count, run both directions, Verse to Fortnite (setting the granted amount) and Fortnite to Verse (detecting changes), and decide which is authoritative.
 
@@ -201,7 +201,7 @@ You cannot change the save's shape after publishing, so check the following befo
 - Consequence: bundle the save into one persistable class and extend it by adding fields. Splitting modules does not raise the limit, so do not "split to avoid the limit". If you are near the limit, consider consolidating (same policy as item 5 of [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)).
 
 ## Related
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)
+- [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)
+- [In-island transactions](EntitlementsAndOffers.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

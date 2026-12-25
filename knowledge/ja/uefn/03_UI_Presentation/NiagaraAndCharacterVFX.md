@@ -144,9 +144,9 @@ v43.12の時点では、PythonからNiagara値トラックの「どの値か」�
 
 ### 9. Niagaraの保存と編集の癖
 
-`SetEmitterData`は変更済みの印を付けないので、Pythonで`modify()`してから保存してください（[AnimationAndSequencerPython](AnimationAndSequencerPython.md)）。
+`SetEmitterData`は変更済みの印を付けないので、Pythonで`modify()`してから保存してください（[Pythonでのアニメ生成・リターゲットとLevel Sequenceのキー編集](AnimationAndSequencerPython.md)）。
 
-MCPの`AddModule`は、`moduleName`に指定したモジュールの後ろに入ります。また、エミッターのPlatformsがモバイルで出さない設定になっていることがあります（[MobileRenderingChecklist](MobileRenderingChecklist.md)）。
+MCPの`AddModule`は、`moduleName`に指定したモジュールの後ろに入ります。また、エミッターのPlatformsがモバイルで出さない設定になっていることがあります（[モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)）。
 
 ### 10. AutoPlayのparticleを付け替えると二重に再生されうる
 
@@ -187,8 +187,8 @@ Niagaraのメッシュパーティクルに付けるマテリアルは、詳細�
 - プレビューの値は、NSアセットに残したまま保存しないでください。
 
 ## 関連
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
-- [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
-- [AudioDevices](AudioDevices.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)
+- [マテリアルの平面クリップでメッシュを疑似的に切る](MeshSlicingWithMaterialClip.md)
+- [モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)
+- [Pythonでのアニメ生成・リターゲットとLevel Sequenceのキー編集](AnimationAndSequencerPython.md)
+- [Audioデバイス](AudioDevices.md)

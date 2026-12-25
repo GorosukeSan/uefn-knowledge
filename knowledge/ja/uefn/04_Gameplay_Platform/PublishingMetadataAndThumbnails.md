@@ -5,7 +5,7 @@
 
 ## 先に知っておくこと
 
-寸法や形式が合わないと、リリースは提出できません。内容が他の島と似ていると、公開後のDiscoverの表示が減ります。提出の流れ全体は[PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)にあります。
+寸法や形式が合わないと、リリースは提出できません。内容が他の島と似ていると、公開後のDiscoverの表示が減ります。提出の流れ全体は[公開の流れ・Discoverの評価・収益の仕組み](PublishDiscoverAndPayouts.md)にあります。
 
 ### 1. Game Details画面
 

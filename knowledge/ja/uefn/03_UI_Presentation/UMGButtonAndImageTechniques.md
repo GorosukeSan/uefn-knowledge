@@ -27,7 +27,7 @@ Loudの子WBPに子ウィジェットを足すと、親のツリーが置き換�
 
 これで、文字色はTextBlock側で自由に決められます。表示を切り替えるバインドは、ボタンだけでなく背景と文字のVisibilityにも張ってください。
 
-LoudからLoud派生への`ReplaceWidgetWithTemplate`なら、名前・スロット・view event・バインド・DesiredFocusWidgetの参照を保ったまま置き換えられます（[UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)）。Custom Buttonへ置き換える場合は配線を作り直すことになり、手間が大きいです。
+LoudからLoud派生への`ReplaceWidgetWithTemplate`なら、名前・スロット・view event・バインド・DesiredFocusWidgetの参照を保ったまま置き換えられます（[MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)）。Custom Buttonへ置き換える場合は配線を作り直すことになり、手間が大きいです。
 
 ### 3. 画像の差し替え
 
@@ -85,15 +85,15 @@ Top / Bottomが0の素材は、表示の高さを原寸のYにそろえます。
 
 透明の余白が左右46px・上下19pxある素材をそのまま並べると、透明な部分どうしが重なって、隣のボタンを押してしまいます。透明ボタンのスロット余白を46 / 19 / 46 / 19にして、押せる範囲を見える部分だけにしましょう。隣との間は、負の余白で詰めます。補足の帯は、別のImageをPanel直下に固定で置きます（枠より上、文字より下です）。
 
-セッションで枠が大きく描かれる例は、[UMGHitTestAndLayout](UMGHitTestAndLayout.md)の6にあります。
+セッションで枠が大きく描かれる例は、[UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)の6にあります。
 
 ### 9. プレイヤーのキャラクターのアイコンをVerseで取る
 
 `fort_character`の`GetEntity[]`でキャラクターのentityを取り、`FindDescendantComponents(icon_component)`でアイコンの部品を探して、`Icon`（texture）を読みます。`fort_player_character`は`icon_component`を持っています（digest）。
 
-これをWBPのtextureフィールドに渡せば、「アイコン + 名前」の一覧が作れます（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。`icon_component`はアイテムのentityにも付く部品なので、見つかった部品がどのentityのものかを確かめてから使ってください。
+これをWBPのtextureフィールドに渡せば、「アイコン + 名前」の一覧が作れます（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の12）。`icon_component`はアイテムのentityにも付く部品なので、見つかった部品がどのentityのものかを確かめてから使ってください。
 
 ## 関連
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
+- [MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)
+- [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)

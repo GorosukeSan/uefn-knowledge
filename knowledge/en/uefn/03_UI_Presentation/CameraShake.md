@@ -89,5 +89,5 @@ wide_shake_device<public> := class(creative_device):
 - Spawning with a small radius at the character's position and expecting players on a fixed or far camera to shake too. Their camera is outside the radius, so it does not shake.
 
 ## Related
-- [CameraDevices](CameraDevices.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
+- [Camera Direction with Camera Devices](CameraDevices.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md)

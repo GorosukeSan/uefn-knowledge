@@ -106,7 +106,7 @@ prop_reset_component<public> := class<final_super>(component):
 
 TeleportToは、成功を返しても動かないことがありました。直前直後に速度や物理のオン・オフを触ると取り消され、触らなくても動かない状態が続きました。「止める → 0.1秒 → TeleportTo → 0.3秒」でも直りませんでした。
 
-SetGlobalTransformに替えると、確実に移りました。移動の前後の位置はログで確かめておきましょう。[TeleportAndStasis](TeleportAndStasis.md)の3と同じ考え方です。
+SetGlobalTransformに替えると、確実に移りました。移動の前後の位置はログで確かめておきましょう。[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)の3と同じ考え方です。
 
 ### 4. 接地は「ほぼ動かない状態が続いた時間」で決め、足場との関係はenumで持つ
 
@@ -130,7 +130,7 @@ SetGlobalTransformに替えると、確実に移りました。移動の前後�
 
 ### 7. 置いたpropを使い回すとき
 
-置いておいたpropを隠したり出したりして使い回すときは、隠している間は`SetDynamic(false)`などで物理も止めます。参照の保存のしかたは、[CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)の1にあります。
+置いておいたpropを隠したり出したりして使い回すときは、隠している間は`SetDynamic(false)`などで物理も止めます。参照の保存のしかたは、[creative_propのアセット・SpawnProp・見た目の付け替え](CreativePropAssetsAndSpawn.md)の1にあります。
 
 ## やってしまいがちな書き方
 
@@ -139,6 +139,6 @@ SetGlobalTransformに替えると、確実に移りました。移動の前後�
 物理propをTeleportToで移して戻り値だけで成功とみなすのも危険です。接地や衝突を1フレームの速度（差）で判定するのも避けましょう。
 
 ## 関連
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
+- [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)
+- [creative_propのアセット・SpawnProp・見た目の付け替え](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)

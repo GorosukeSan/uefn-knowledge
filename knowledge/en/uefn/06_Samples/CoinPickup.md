@@ -156,11 +156,11 @@ Entity.RemoveFromParent()
 ```
 
 #### Read the count from another mechanism
-Call `Bank.GetCoins(Agent)` from a component under the same parent. To pay with coins, add a check-and-subtract function to the bank (same shape as `TrySpend` in [ItemShop](ItemShop.md)).
+Call `Bank.GetCoins(Agent)` from a component under the same parent. To pay with coins, add a check-and-subtract function to the bank (same shape as `TrySpend` in [Buy an item with coins](ItemShop.md)).
 
 ## Anti-patterns
-- Using the standard cube as a pickup area pushes players out. Use an overlap mesh ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
-- The count is not saved. For persistence, see [SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md).
+- Using the standard cube as a pickup area pushes players out. Use an overlap mesh ([Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)).
+- The count is not saved. For persistence, see [Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md).
 
 ## Related
 - [Volume and zone design](../02_SceneGraphDesign/VolumeZoneDesign.md)

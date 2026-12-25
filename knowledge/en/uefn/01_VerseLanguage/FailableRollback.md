@@ -70,7 +70,7 @@ player_mover<public> := class:
 (type-checked, v44.00)
 
 ### 3. Things you want committed only on success may, conversely, go inside the condition
-For work using `<decides><transacts>` that aims at "commit if everything succeeds, undo everything if anything fails", calling it inside the condition is the correct use (→ [AtomicTransactions](AtomicTransactions.md)).
+For work using `<decides><transacts>` that aims at "commit if everything succeeds, undo everything if anything fails", calling it inside the condition is the correct use (→ [Atomic updates with transactions](AtomicTransactions.md)).
 Rule of thumb: **is it a side effect you want to keep even on failure?** If so, put it outside the condition; if you want it kept only on success, put it inside.
 
 ### 4. Anything called inside `not` is rolled back even on success
@@ -102,9 +102,9 @@ if (Process[]) {} else:
 - Calling an "update and return a boolean" function in a condition, as in `if (Manager.UpdateAndCheck(X)?)`.
 - Writing failure handling as `if (not Inventory.AddItem[...])` (the grant is undone even on success). In the v43 digest, `inventory_component.AddItemDistribute` / `RemoveItem` do not fail and return a `result`, so receive `R := Inv.AddItemDistribute(Item)` outside the condition and then test with `if (R.GetError[])`.
 - Calling state-changing functions in a for filter clause or inside `option{}`.
-- Assuming "it built, so it is fine". Rollback is not a compile error (only a no_rollback function stops it, with 3512 → [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- Assuming "it built, so it is fine". Rollback is not a compile error (only a no_rollback function stops it, with 3512 → [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 - Blaming physics, stasis or timing for "success is returned but nothing moves" and escaping to another implementation. First grep for `if\(not .*\[` and for `set` / movement inside condition clauses.
 
 ## Related
-- [AtomicTransactions](AtomicTransactions.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
+- [Atomic updates with transactions](AtomicTransactions.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)

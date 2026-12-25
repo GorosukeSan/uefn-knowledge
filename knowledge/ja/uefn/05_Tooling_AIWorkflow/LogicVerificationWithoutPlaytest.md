@@ -38,7 +38,7 @@ entityの親子は、refPath（`…LevelEntity.LevelEntity.<親>.<子>`）から
 
 実機のログは、Printに固定の接頭辞を付けておきます。`SessionToolset.GetVerseOutput`で`cursor` / `runId`を使って差分を読み、接頭辞で絞ります。`GetClientLogEntries`もcomponent名の正規表現で絞れます。ただし、`GetSessionStatus`がDisconnectedの間は取れません。
 
-順序や言語仕様の疑問は、componentにまとめるのがオススメです。確かめたい項目ごとに小さな関数を作り、セッション開始時に順に実行してログに出します。人が操作しなくても、同じ条件を何度でも試せます（[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)の「プレイセッション」）。
+順序や言語仕様の疑問は、componentにまとめるのがオススメです。確かめたい項目ごとに小さな関数を作り、セッション開始時に順に実行してログに出します。人が操作しなくても、同じ条件を何度でも試せます（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)の「プレイセッション」）。
 
 （型チェック済み・v44.10）
 ```verse
@@ -83,4 +83,4 @@ order_probe_component<public> := class<final_super>(component):
 コードを読んだだけで「正しく動く」と結論したり、レベルの配置数を確かめず1台の前提で順序を考えたりしないようにします。親子や登録に意味を持たせた設計は、配置のチェックも一緒に運用してください。置き間違いが、無言で「動かない」になります。
 
 ## 関連
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)

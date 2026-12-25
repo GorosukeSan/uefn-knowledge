@@ -47,7 +47,7 @@ According to the digest, the reaction is the weaker of the two sides' settings. 
 
 The eight ready-made profiles use only `stationary`, `dynamic` and `visibility` as their own channel (v44.00).
 
-To make a wall that stops people, use a mesh instead ([MeshCollision](../../../uefn/02_SceneGraphDesign/MeshCollision.md)). Shapes such as `collision_sphere` are ranges for queries and do not become walls.
+To make a wall that stops people, use a mesh instead ([Making an invisible wall](../../../uefn/02_SceneGraphDesign/MeshCollision.md)). Shapes such as `collision_sphere` are ranges for queries and do not become walls.
 
 ## Declaration
 ```verse

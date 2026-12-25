@@ -48,7 +48,7 @@ MoveToTeamは`<decides>`なので、呼ぶ側は`if`の条件に入れて失敗�
 
 ### 3. チーム単位の機能と組み合わせて隔離する
 
-シーケンスを「Instigator's Team」の再生にして、参加者を専用チームへ移すと、その参加者だけに曲を聞かせられます（[SequenceAndAudioDevices](SequenceAndAudioDevices.md)）。なお、Team Attitudeを設定していないと、NPCと味方扱いになることがあります。
+シーケンスを「Instigator's Team」の再生にして、参加者を専用チームへ移すと、その参加者だけに曲を聞かせられます（[シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)）。なお、Team Attitudeを設定していないと、NPCと味方扱いになることがあります。
 
 ### 4. チームの変更をVerseで拾うにはplayer_counter_deviceを使う
 
@@ -68,7 +68,7 @@ v43.10の時点のVerseには、チームが変わったことを知らせるイ
 
 もう1つ、AddToTeamで直接移す経路は、自作の「チームを割り当てる関数」を通りません。その関数から出す「チーム変更前」の通知も発火しないので、通知を1か所に集めるなら、直接移す経路が無いか確かめてください。
 
-それと、参加者を別チームへ移した後で、前のチーム宛てにカメラや曲の停止を出しても止まりません。デバイスの「発信者のチームだけに流す」の対象から外れるためです（[SequenceAndAudioDevices](SequenceAndAudioDevices.md)の7）。
+それと、参加者を別チームへ移した後で、前のチーム宛てにカメラや曲の停止を出しても止まりません。デバイスの「発信者のチームだけに流す」の対象から外れるためです（[シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)の7）。
 
 ### 6. 一緒に来たパーティを同じチームに入れるなら`GetLocalParty`
 
@@ -119,6 +119,6 @@ team_teleport_device := class(creative_device):
 表示の番号をそのまま`GetTeams()[N]`に使う、島設定のチーム数を増やさずに大きいインデックスを使う、元のチームを記録して戻す。この3つは避けましょう。
 
 ## 関連
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [SaveDataOperations](SaveDataOperations.md)
+- [シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)
+- [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
+- [セーブデータの運用設計](SaveDataOperations.md)

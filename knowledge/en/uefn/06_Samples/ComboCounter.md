@@ -142,7 +142,7 @@ combo_button_component<public> := class<final_super>(component):
 
 `combo_counter_component` only decides how many in a row and what multiplier. What counts as a success and how many points it gives belong to the caller. Eliminating an enemy, taking a coin or hitting a target all work the same way: call `AddSuccess`.
 
-If you want players to wait after using something, pick the opposite mechanism, [CooldownPerPlayer](CooldownPerPlayer.md).
+If you want players to wait after using something, pick the opposite mechanism, [Give each player their own cooldown on a button](CooldownPerPlayer.md).
 
 ### Explanation
 #### Each success only moves the deadline
@@ -166,7 +166,7 @@ Spawning a "break in 4 seconds" task on every success would let the first task e
 ```
 If there was a success during the sleep, the deadline is further away by the time the task wakes. It subtracts again and sleeps only for the rest. If nothing moved, the remainder is zero or less and the loop ends.
 
-You could also send an `event` on each success and `race` it against `Sleep`. Storing a time has the advantage that a success arriving while nobody awaits is not lost, because `Signal` is not queued ([EventAndTaskSemantics](../01_VerseLanguage/EventAndTaskSemantics.md)).
+You could also send an `event` on each success and `race` it against `Sleep`. Storing a time has the advantage that a success arriving while nobody awaits is not lost, because `Signal` is not queued ([Semantics of event and task](../01_VerseLanguage/EventAndTaskSemantics.md)).
 
 #### Check that it is still the same combo before breaking it
 ```verse
@@ -262,8 +262,8 @@ Calling it for a player without a combo does nothing and sends no signal.
 Call `RecordBest(Player, State.Count)` before `Forget(Player)` in `BreakCombo`. `Forget` runs every time a combo breaks, so do not clear the record there. Subscribe a separate function to `PlayerRemovedEvent` to drop the record of a player who left.
 
 ## Anti-patterns
-- Expecting the points on screen. This sample only logs them; pass them to an entry point such as `AddScore` in [ScoreHud](ScoreHud.md).
-- Relying on the exact moment of the break. `Sleep` returns on the update after the time has passed, so the combo ends slightly after the deadline ([FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
+- Expecting the points on screen. This sample only logs them; pass them to an entry point such as `AddScore` in [Show each player their score on screen](ScoreHud.md).
+- Relying on the exact moment of the break. `Sleep` returns on the update after the time has passed, so the combo ends slightly after the deadline ([Same-frame processing order and when to use Sleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
 - Assuming `Round[]` always rounds a half up. It rounds exactly 0.5 to the even side ([Round](../../verse-api/Verse/Verse/Round.md)).
 - Carrying combos into the next round by accident. Call `BreakCombo` for everyone when the round changes if each round should start from zero.
 

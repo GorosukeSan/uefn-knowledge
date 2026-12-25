@@ -9,7 +9,7 @@ Pages per specifier: [effects](../../verse-language/effects.md) / [suspends](../
 - Effects propagate through call chains. A function that calls even one no_rollback function internally becomes no_rollback itself.
 - Typical causes of 3512:
   - Calling a state-changing function of a device or manager class, such as `Activate` / `ChangeClass`, in an `if` condition.
-  - Calling a `<localizes>` message function that has parameters inside a `<transacts>` / `<decides>` function or inside `option{}` (-> [LocalizedMessages](LocalizedMessages.md)).
+  - Calling a `<localizes>` message function that has parameters inside a `<transacts>` / `<decides>` function or inside `option{}` (-> [How to build `<localizes>` messages and their constraints](LocalizedMessages.md)).
   - Calling a no_rollback API such as currency consumption from a `<transacts>` event handler (for example `interactable_component.OnStarted`; in the v43 digest it is `OnStarted(Agent:agent)<transacts><decides>:void`, so its body is a failure context).
   - Calling a `<suspends>` function in an if condition.
 
@@ -102,8 +102,8 @@ mapper_demo<public> := class:
 ```
 (type-checked, v44.00)
 - `<converges>` is only for native functions, abstract methods and type signatures, and cannot be put on the implementation of your own function. Do not imitate the `<converges>` that appears in the digest.
-- Inside `defer`, suspends, failable expressions and `return` cannot be used (-> [DeferCleanup](DeferCleanup.md)).
-- Rules for changing the effects of a published function -> [PublishCompatibilityRules](PublishCompatibilityRules.md).
+- Inside `defer`, suspends, failable expressions and `return` cannot be used (-> [Centralizing cleanup with defer](DeferCleanup.md)).
+- Rules for changing the effects of a published function -> [Compatibility rules after publishing](PublishCompatibilityRules.md).
 
 ### 6. The default effect of a function without a specifier is no_rollback
 - Calling your own function that has no specifier from an if condition (a failure context) gives 3512 "calls a function with the no_rollback effect". A function with `<transacts>` and a `<decides><transacts>` function pass when called in the same place. **No specifier = no_rollback**.

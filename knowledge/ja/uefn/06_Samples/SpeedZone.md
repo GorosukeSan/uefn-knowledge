@@ -88,7 +88,7 @@ speed_record := struct:
 ```verse
     var Records:[entity]speed_record = map{}
 ```
-範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。人で覚えると、退出イベントが来なかったときに前の体の記録が残り、次に入ったときに「もう覚えている」と飛ばされます。体を鍵にすれば、新しい体は新しい記録になります。
+範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。人で覚えると、退出イベントが来なかったときに前の体の記録が残り、次に入ったときに「もう覚えている」と飛ばされます。体を鍵にすれば、新しい体は新しい記録になります。
 
 ### 二重に掛けないことと、記録してから掛けること
 ```verse
@@ -148,8 +148,8 @@ if (Agent := Other.GetComponent[possessable_component].Agent?):
 
 - ダッシュ（スプリント）の速さは`fort_sprint_component`の`SprintSpeed`で、このコードでは変わりません。
 - 2つの範囲が重なると、後の範囲は変えた後の値を「元の速さ」として覚えます。範囲は重ねないでください。
-- 範囲の中にスポーンした人には、入場イベントが来ません。重なりの設定と合わせて[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)を見てください。
+- 範囲の中にスポーンした人には、入場イベントが来ません。重なりの設定と合わせて[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)を見てください。
 - v44.10のセッションでは、プレイヤーのキャラクターにこのcomponentが付いていました。v43.12では付いていませんでした（[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md)）。
 
 ## 関連
-[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) ／ [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [JumpPad](JumpPad.md)
+[fort_locomotion_component](../../verse-api/Fortnite/fort_locomotion_component/README.md) ／ [範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [踏んだら打ち上げるジャンプ台](JumpPad.md)

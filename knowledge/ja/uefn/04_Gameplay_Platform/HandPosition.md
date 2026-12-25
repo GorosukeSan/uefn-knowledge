@@ -78,7 +78,7 @@ hand_marker_component<public> := class<final_super>(component):
 | 骨やソケットのAPI | 骨の位置を読む公開APIはありません |
 | 子entityをたどる | キャラクターに、骨やソケットを表すentityはありません |
 
-手に何かを見せたいだけなら、座標を取らずに[AbilityParticles](../02_SceneGraphDesign/AbilityParticles.md)の方法で部位に付けられます。
+手に何かを見せたいだけなら、座標を取らずに[Niagaraの素材をVerseだけで手や頭に付ける](../02_SceneGraphDesign/AbilityParticles.md)の方法で部位に付けられます。
 
 ## 「こうしたい」のとき
 
@@ -98,6 +98,6 @@ if (Character := Player.GetFortCharacter[]):
 - ずれの値はv44.00の`held_item_template`で測った物です。ほかの持ち物で使うときは、測り直してください。
 
 ## 関連
-- [MeshPartHandle](../02_SceneGraphDesign/MeshPartHandle.md)
-- [AbilityParticles](../02_SceneGraphDesign/AbilityParticles.md)
+- [当たった相手が誰かをhandleから調べる](../02_SceneGraphDesign/MeshPartHandle.md)
+- [Niagaraの素材をVerseだけで手や頭に付ける](../02_SceneGraphDesign/AbilityParticles.md)
 - [held_item_template](../../verse-api/Fortnite/held_item_template/README.md)

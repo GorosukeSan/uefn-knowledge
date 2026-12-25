@@ -82,6 +82,6 @@ nodeは、Enterのあとに`defer: Exit(Reason)`を置いて、出るときの�
 機能の側が「今どの段階か」をenumで問い合わせて、自分で判断してしまうことです。条件を毎フレームポーリングするのも避けましょう。
 
 ## 関連
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
+- [ゲームループのStep方式](GameLoopStepPattern.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)
+- [System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)

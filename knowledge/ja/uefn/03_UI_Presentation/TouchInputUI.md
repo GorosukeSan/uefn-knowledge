@@ -5,7 +5,7 @@
 
 ## スマホで何が困るのか
 
-Fortniteのスマホ操作には、インタラクトの常設ボタンがありません。標準のタッチUIのインタラクトボタンは、インタラクトできる物を見ているときにしか出ません。また、ActionWidget（キーの絵）はタッチ端末では表示されません（[ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)）。
+Fortniteのスマホ操作には、インタラクトの常設ボタンがありません。標準のタッチUIのインタラクトボタンは、インタラクトできる物を見ているときにしか出ません。また、ActionWidget（キーの絵）はタッチ端末では表示されません（[ActionWidgetでキーのアイコンを出す](ActionWidgetKeyIcons.md)）。
 
 PCでキーを押してもらう前提のまま作ると、ここで詰まります。
 
@@ -138,6 +138,6 @@ v43.12まで、digestの`available_input_devices`の説明は「`Keyboard`と`Mo
 - `AvailableInputDevices.Keyboard` / `Mouse`では、PCのキーボードの有無は判定できません（デスクトップでは常にtrueです）
 
 ## 関連
-- [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
+- [ActionWidgetでキーのアイコンを出す](ActionWidgetKeyIcons.md)
+- [モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)
+- [ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)

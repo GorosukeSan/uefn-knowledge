@@ -13,7 +13,7 @@
 
 1つ目は、AIがチェックアウトせずに書き換えた文書・Verse・スクリプトです。mdやpyもLoreのロック対象ですが、ローカルでは書けてしまいます。2つ目は、別のユーザーがチェックアウトしているentityパッケージを、こちらでも変更して「チェックアウトできません」のまま保存した場合です。
 
-AIが直接ファイルを書くときは、先にチェックアウトします。または、`lore_check`相当（[RevisionControlLoreNotes](RevisionControlLoreNotes.md)の10）でCLEANを確認してから書きましょう。
+AIが直接ファイルを書くときは、先にチェックアウトします。または、`lore_check`相当（[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)の10）でCLEANを確認してから書きましょう。
 
 ちなみに、自分の名義のロック（`LOCKED by <自分>`）は、MCPで編集・保存した直後に出る正常な状態です。他人のロックとは区別して読んでください。
 
@@ -55,9 +55,9 @@ umapは、他の人がチェックアウト中だと入れられません。チ�
 
 `lore reset --dry-run`は、v43.00ではdry-runでも実際にファイルを書き戻しました。確認用には使わないでください。
 
-`StartSession`は、ダーティなパッケージを全部自動保存します。起動前に`lore status`と未保存の一覧を確認しましょう（[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)の末尾）。
+`StartSession`は、ダーティなパッケージを全部自動保存します。起動前に`lore status`と未保存の一覧を確認しましょう（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)の末尾）。
 
-ビルドが通らない間は、レベル・entity・prefabを保存しないでください。保存した後は、`.uasset`の中にcomponentのクラス名が残っているか確認します（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+ビルドが通らない間は、レベル・entity・prefabを保存しないでください。保存した後は、`.uasset`の中にcomponentのクラス名が残っているか確認します（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 
 ### 6. UEFNの検証とFix-Up
 
@@ -96,5 +96,5 @@ Fix-Upで消えない検証エラーもあります。静的メッシュやテ�
 確認のためだけにentityを作るのもオススメしません。自動保存でumapが汚れて、消すとレベルが変わります。
 
 ## 関連
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md)（ロック確認10・外部ファイルへの集中15・競合16）
-- [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)
+- [リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)（ロック確認10・外部ファイルへの集中15・競合16）
+- [同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)

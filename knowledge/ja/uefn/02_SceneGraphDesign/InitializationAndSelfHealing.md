@@ -3,7 +3,7 @@
 > 要約: 初期化で他のentityを探したら見つからず黙って止まる、Pushのあとに参照が消えてNULLエラーになる、という困りごとの対処をまとめます。
 > 対象: UEFN v43.12
 
-componentの`OnBeginSimulation`は、兄弟や他のentityの準備を待ちません（[ComponentLifecycle](ComponentLifecycle.md)の3）。そのため、初期化のときに他のentityを探して失敗し、黙って止まるcomponentが出ます。
+componentの`OnBeginSimulation`は、兄弟や他のentityの準備を待ちません（[componentのライフサイクル](ComponentLifecycle.md)の3）。そのため、初期化のときに他のentityを探して失敗し、黙って止まるcomponentが出ます。
 
 また、セッション寿命のストアやモジュール変数がcomponentやwidgetを持ち続けると困ることがあります。Pushやラウンド再開でsimulationが作り直されると、消えた参照を使ってNULLのエラーになります。参加や退出の取りこぼしも、全部は防ぎきれません。
 
@@ -12,11 +12,11 @@ componentの`OnBeginSimulation`は、兄弟や他のentityの準備を待ちま�
 ### 1. 初期化で取ってよいのは自分のentityと子孫だけ
 `OnBeginSimulation`や`OnSimulate`で情報を取ってよいのは、自分のentityと子孫からだけです。Find系、親、Playspaceは、ラウンド開始のイベントまで待ちましょう。
 
-デバイスの関数を呼び始めるのは、ラウンド開始からです。ゲームが始まった直後の`OnBeginSimulation`や`OnSimulate`の先頭では、デバイスの準備が終わっていません。`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼んでください。イベントのサブスクライブだけなら、`OnSimulate`の先頭で構いません（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
+デバイスの関数を呼び始めるのは、ラウンド開始からです。ゲームが始まった直後の`OnBeginSimulation`や`OnSimulate`の先頭では、デバイスの準備が終わっていません。`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼んでください。イベントのサブスクライブだけなら、`OnSimulate`の先頭で構いません（[Verseからクリエイティブデバイスを参照する方法と配置の管理](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
 
 他のentityから取ったものは「取得済みか」をoptionで持って、使う前に確認します。まだの場合は取り直すか、ログを残してあげてください。
 
-これをレビューの点検項目にして、当てはまるcomponentはラウンド開始待ちへ移しましょう。待ち方の一般的な形は、[ComponentLifecycle](ComponentLifecycle.md)の4を見てください。
+これをレビューの点検項目にして、当てはまるcomponentはラウンド開始待ちへ移しましょう。待ち方の一般的な形は、[componentのライフサイクル](ComponentLifecycle.md)の4を見てください。
 
 ### 2. 待ちながら失敗を一覧に残す共通の部品
 依存先のcomponentが見つかるまで待ちながら、その間ログを出す関数（たとえば自作の`AwaitWorldComponent`）を共通の場所に置きます。失敗を一覧に残す関数（自作の`ReportInitFailure`など）と、MCPから一覧を読む道具も付けておきます。
@@ -94,6 +94,6 @@ player_watchdog_component<public> := class<final_super>(component):
 - spawnしたループが、ownerの終了後もcomponentを触る。
 
 ## 関連
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
+- [componentのライフサイクル](ComponentLifecycle.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [非同期処理の防御パターン](ConcurrencyGuards.md)

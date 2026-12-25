@@ -58,4 +58,4 @@
 - 誤りの行を見ずに、行全体を元の版に戻す（別の指定子の変更まで戻ります）。
 
 ## 関連
-- [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)、[AccessSpecifiers](../01_VerseLanguage/AccessSpecifiers.md)、[PublishCompatibilityRules](../01_VerseLanguage/PublishCompatibilityRules.md)（公開後は狭める方向にしか変えられません）
+- [エフェクト指定子とno_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)、[アクセス指定子](../01_VerseLanguage/AccessSpecifiers.md)、[公開後の互換性の規則](../01_VerseLanguage/PublishCompatibilityRules.md)（公開後は狭める方向にしか変えられません）

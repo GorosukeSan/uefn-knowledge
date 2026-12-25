@@ -117,4 +117,4 @@ The sender gets the character entity and calls `SendDown(activate_heal_event{Ins
 
 ## Related
 - [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [Routing scene_event](SceneEventRouting.md)

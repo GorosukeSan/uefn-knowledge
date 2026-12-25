@@ -168,7 +168,7 @@ objective_hud_device := class(creative_device):
 
 進みは`OnBegin`の`for`が1本で持っています。「今は何番目か」を変数にしていないので、番号の進め忘れがありません。目標を増やすときは、配列に足すだけです。
 
-一度見せれば終わりの知らせには、[ToastQueue](ToastQueue.md)を使ってください。このサンプルは、終わるまで出し続ける文のためのものです。
+一度見せれば終わりの知らせには、[通知を1件ずつ順番に出す](ToastQueue.md)を使ってください。このサンプルは、終わるまで出し続ける文のためのものです。
 
 ## 解説
 ### 目標は、文とトリガーの組にする
@@ -181,7 +181,7 @@ objective_step := class<concrete>:
     @editable
     DoneTrigger:trigger_device = trigger_device{}
 ```
-「何を出すか」と「何で終わるか」は必ず組になるので、1つの`class<concrete>`にして配列で並べます。文は`message`なので、`SetText`にそのまま渡せます（[LocalizedMessages](../01_VerseLanguage/LocalizedMessages.md)）。
+「何を出すか」と「何で終わるか」は必ず組になるので、1つの`class<concrete>`にして配列で並べます。文は`message`なので、`SetText`にそのまま渡せます（[`<localizes>`メッセージの作り方と制約](../01_VerseLanguage/LocalizedMessages.md)）。
 
 鍵を取る、扉が開く、敵を倒し切るなど、終わり方は目標ごとに違います。どれも最後にトリガーを鳴らす形にそろえると、こちら側のコードは1つで済みます。
 
@@ -191,7 +191,7 @@ objective_step := class<concrete>:
         if (set Completed[Index] = true) {}
         CompletedSignal.Signal()
 ```
-`DoneTrigger.TriggeredEvent.Await()`を順番に待つだけだと、「達成！」を見せている間に次のトリガーが鳴ったとき、誰も待っていないので失われます。目標は二度と終わりません（[EventAndTaskSemantics](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+`DoneTrigger.TriggeredEvent.Await()`を順番に待つだけだと、「達成！」を見せている間に次のトリガーが鳴ったとき、誰も待っていないので失われます。目標は二度と終わりません（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 そこで、全部のトリガーを最初からサブスクライブして、鳴ったことを`Completed`に残します。イベントは「何か変わった」と起こすためだけに使います。
 
@@ -212,7 +212,7 @@ objective_listener := class:
     Owner:objective_hud_device
     Index:int
 ```
-`TriggeredEvent`が渡すのは、鳴らした人（`?agent`）だけです。番号を持つobjectを目標の数だけ作り、そのメソッドをサブスクライブすると、どの目標のことか分かります。[VoteSelect](VoteSelect.md)のボタンと同じ形です。
+`TriggeredEvent`が渡すのは、鳴らした人（`?agent`）だけです。番号を持つobjectを目標の数だけ作り、そのメソッドをサブスクライブすると、どの目標のことか分かります。[投票でステージやルールを決める](VoteSelect.md)のボタンと同じ形です。
 
 進みは全員で1つなので、誰が鳴らしたかは見ていません。仕掛けから鳴らして`agent`が空の場合も、同じように達成になります。
 
@@ -242,7 +242,7 @@ objective_listener := class:
 キーは`player`です。復帰して体が替わっても、同じキーで引けます。
 
 ### 開始時に、前の記録を空にする
-`OnBegin`の先頭で、`Completed`と`Views`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Completed`に前の記録が残っていると、終わった目標が飛ばされます。`Views`が残っていると、画面を作ってあると見なされ、目標が出ません。
+`OnBegin`の先頭で、`Completed`と`Views`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[エフェクト指定子とno_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Completed`に前の記録が残っていると、終わった目標が飛ばされます。`Views`が残っていると、画面を作ってあると見なされ、目標が出ません。
 
 ## 置き方
 1. レベルに`objective_hud_device`を置きます。
@@ -294,7 +294,7 @@ objective_listener := class:
 ## 気をつけること
 - `DoneTrigger`を入れ忘れた目標は達成にならず、そこから先へ進みません。
 - 文は折り返さずに1行で出します。長い文は枠がそのまま横に伸びるので、短くまとめてください。翻訳すると長くなる言語もあります。
-- 画面の左上を使います。ほかのHUDと重なる場合は、`ScreenLeft`と`ScreenTop`を変えてください（[WidgetLayeringAndVisibility](../03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
+- 画面の左上を使います。ほかのHUDと重なる場合は、`ScreenLeft`と`ScreenTop`を変えてください（[重ね表示と表示切替](../03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
 - 進みは全員で1つです。人ごとに違う目標を進める場合は、このサンプルではなく、`player`をキーにして進みを持つ形にします。
 
 ## 関連

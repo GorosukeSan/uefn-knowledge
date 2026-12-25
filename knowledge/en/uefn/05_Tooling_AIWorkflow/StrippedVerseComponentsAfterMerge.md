@@ -7,12 +7,12 @@
 - After another member's check-in or a sync, a version can arrive in which entity packages nobody changed directly have lost all their Verse components. Child entities remain; only components and references vanish. It was not an intended change.
 - Symptoms: "many components report \"not found\" at startup", "a feature does not work because the component it refers to is missing".
 - **The editor keeps running with the old version in memory**, so it works normally in an editor session. Uploading, on the other hand, uses the on-disk version (an upload temp folder), so only the private version does not work. Put it among the candidate causes for "works locally but only the published version does not".
-- Saving an entity while the Verse classes cannot be read strips its components: right after a compile failure, or right after fetching a revision containing Verse with UEFN open (1 and 6 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)). After clicking "continue" in the Verse validation warning dialog, the entities named in the warning can also be saved by auto-backup and lose their components.
+- Saving an entity while the Verse classes cannot be read strips its components: right after a compile failure, or right after fetching a revision containing Verse with UEFN open (1 and 6 of [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)). After clicking "continue" in the Verse validation warning dialog, the entities named in the warning can also be saved by auto-backup and lose their components.
 
 ## Solution
 
 ### 1. Detection: compare byte size and the `VerseCode-` count across revisions
-- Extract each revision's `.uasset` (section 14 of [RevisionControlLoreNotes](RevisionControlLoreNotes.md)) and compare (a) byte size, (b) the number of occurrences of the string `VerseCode-`, (c) the difference in printable strings.
+- Extract each revision's `.uasset` (section 14 of [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)) and compare (a) byte size, (b) the number of occurrences of the string `VerseCode-`, (c) the difference in printable strings.
   - In a broken version, the byte size shrinks greatly and the number of `VerseCode-` occurrences goes to 0.
   - If the difference is "only strings that disappeared, with no strings added", it is not a version whose contents were changed on purpose.
 - Other entities in the same check-in are often fine. Only the packages that were "saved" are broken.
@@ -38,5 +38,5 @@
 - Saving the level right after sync and before building.
 
 ## Related
-- [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md) (components dropping off when saving during a failed build; the primary page)
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md) (extracting old versions 14, sync conflicts 16)
+- [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md) (components dropping off when saving during a failed build; the primary page)
+- [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md) (extracting old versions 14, sync conflicts 16)

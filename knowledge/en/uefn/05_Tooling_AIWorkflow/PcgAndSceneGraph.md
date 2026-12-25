@@ -83,5 +83,5 @@ graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)
 
 ## Related
 - [02_SceneGraphDesign/LogicVisualSeparation](../02_SceneGraphDesign/LogicVisualSeparation.md) (the general principle of separating logic and visuals)
-- [McpCapabilityMatrix](McpCapabilityMatrix.md) (quick reference of what PCG can do), [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md) (quick reference of what PCG can do), [Quirks of MCP entity / actor / asset operations](McpEntityAndActorQuirks.md)
 - According to the official documentation as of v44.10, PCG has no Verse API and runs only in the editor (https://dev.epicgames.com/documentation/fortnite/procedural-content-generation-overview-for-uefn)

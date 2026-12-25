@@ -48,11 +48,11 @@ relay_device := class(creative_device):
 
 ### 4. Different logic per round
 - Enter a number in the Round field of the round settings device and `RoundBeginEvent` fires only in that round (tried in August 2023). Place one per round to split the logic.
-- To split in Verse, read the round number ([PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)).
+- To split in Verse, read the round number ([Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)).
 
 ## Anti-patterns
 - Wiring a signal without an agent to a feature that needs "who".
 
 ## Related
-- [ClassicDeviceBehaviorNotes](ClassicDeviceBehaviorNotes.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [Notes on how classic devices behave](ClassicDeviceBehaviorNotes.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)

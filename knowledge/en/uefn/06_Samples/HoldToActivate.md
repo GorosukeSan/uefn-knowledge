@@ -130,7 +130,7 @@ hold_to_activate_component<public> := class<final_super>(component):
 3. When progress is full, `HoldUntilFull` returns that player and `ActivatedEvent` announces it.
 4. It rests for `RestSeconds` and starts again from 0.
 
-[CaptureZone](CaptureZone.md) is a contest between teams: progress stops while two teams are inside, and the zone keeps an owner afterwards. This one is activated by a single player. It has no opponents and no owner; it announces the activation once and is done.
+[Capture a zone by staying inside it](CaptureZone.md) is a contest between teams: progress stops while two teams are inside, and the zone keeps an owner afterwards. This one is activated by a single player. It has no opponents and no owner; it announces the activation once and is done.
 
 ### Explanation
 #### Write "fill, announce, rest" from top to bottom
@@ -178,7 +178,7 @@ Starting over happens only when the player changes, while adding happens every t
         Character.GetEntity[] = Body
         Player
 ```
-`IsActive[]` fails while the player is eliminated, and after a respawn the body is a different entity, so both count as "not inside". Someone eliminated in the area who respawned far away does not keep filling it ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). The body of a player who left is dropped by `IsInScene[]` at the start of `Step`.
+`IsActive[]` fails while the player is eliminated, and after a respawn the body is a different entity, so both count as "not inside". Someone eliminated in the area who respawned far away does not keep filling it ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)). The body of a player who left is dropped by `IsInScene[]` at the start of `Step`.
 
 #### Add the time that passed
 ```verse
@@ -228,7 +228,7 @@ However many walls you place, the code of the area stays the same.
 There is no `loop`, so it ends after one announcement.
 
 #### Show progress to the player filling it
-Remove the demo `OnSimulate` from `progress_bar_hud_component` in [ProgressBarHud](ProgressBarHud.md) and add that component to the same entity. Replace `Restart`, and call `ShowProgress()` at the end of `Step`.
+Remove the demo `OnSimulate` from `progress_bar_hud_component` in [Show progress as a bar](ProgressBarHud.md) and add that component to the same entity. Replace `Restart`, and call `ShowProgress()` at the end of `Step`.
 
 ```verse
     # Empty the previous player's bar, then switch to the next player
@@ -244,12 +244,12 @@ Remove the demo `OnSimulate` from `progress_bar_hud_component` in [ProgressBarHu
 `Restart` draws 0 first so that a half-filled bar is not left on the previous player's screen when the player changes.
 
 #### Require two or more players
-If they stand in separate places at the same time, use the shape of [PressurePlates](PressurePlates.md).
+If they stand in separate places at the same time, use the shape of [A door that opens when every plate is stood on](PressurePlates.md).
 
 ## Anti-patterns
-- Placing spawn points inside the area. Players who are inside from the start produce no enter event ([VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)).
+- Placing spawn points inside the area. Players who are inside from the start produce no enter event ([Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)).
 - Expecting the player to step off first. Someone still standing there when the rest ends starts filling it again right away.
-- Carrying progress into the next round. To prevent it, call `Restart(false)` from a `SubscribeRoundEnded` handler ([PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
+- Carrying progress into the next round. To prevent it, call `Restart(false)` from a `SubscribeRoundEnded` handler ([Player join and round-boundary lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)).
 
 ## Related
 - [Capture a zone by staying inside it](CaptureZone.md)

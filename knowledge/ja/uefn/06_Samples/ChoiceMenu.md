@@ -203,7 +203,7 @@ menu_click_relay := class:
 ### 閉じる理由を2つ並べる
 `AwaitPick`の`race`には、ボタン待ちと本人の退出を並べています。どちらかが終わると、もう一方は取り消されます（[race](../../verse-language/race.md)）。ボタンだけを待つと、選ぶ前に抜けた人のタスクが残ります。
 
-`race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+`race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 2枚目を防ぐ条件は、[会話の窓](DialogBox.md)と同じ「確認と印付けを1つの`if`」です。
 

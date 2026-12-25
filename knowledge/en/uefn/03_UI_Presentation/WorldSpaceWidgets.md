@@ -12,7 +12,7 @@
 ### 1. Decide the size with the entity's scale
 - The size of 3D UMG is decided by the entity's scale (for example a speech bubble is too small at 1, and a list board is about 10). Hold the creation-time scale in an `@editable`.
 - Rule of thumb: **a 1200x700 WBP is about 31 cm x 18 cm at scale 1** (the widget's bounds; about 5.0 m x 2.9 m at scale 16). **The origin is the top-right corner**, so shift the position when you want it centered.
-- You can also build the speech bubble not with UMG but with a mesh (a board mesh + a generated material instance) ([MaterialParametersFromVerse](MaterialParametersFromVerse.md)).
+- You can also build the speech bubble not with UMG but with a mesh (a board mesh + a generated material instance) ([Writing Material Parameters from Verse](MaterialParametersFromVerse.md)).
 
 ### 2. For per-player display, make "create -> SetPresentableToPlayers -> AddEntities" the default
 - Create the entity at runtime per audience, and make it the default to call `SetPresentableToPlayers(option{array{Player}})` **before adding to the parent**.
@@ -95,13 +95,13 @@ Once you know which WBP to use, subclass this and return `<WBPName>_entity{}` fr
 - Horizontal billboard: drop the vertical component of the direction vector toward the camera (player), build a rotation with `MakeShortestRotationBetween`, and set it every frame. No code sample is included (how to get the direction vector varies by case).
 
 ### 4b. When a Verse field does not appear in the generated class
-- The procedure is consolidated into 7b of [UMGVerseFieldBinding](UMGVerseFieldBinding.md) (open the WBP in the asset editor, then Compile -> save -> BuildAll).
+- The procedure is consolidated into 7b of [UMG Verse fields and View Binding](UMGVerseFieldBinding.md) (open the WBP in the asset editor, then Compile -> save -> BuildAll).
 
 ### 5. If only the text differs per placement, split the WBP and burn the text in
 - For something like a sign where "only the fixed text and color differ per placement", do not write to the WBP's Verse fields from Verse. Make one base WBP with the Verse fields and View Bindings removed, duplicate it, and set the TextBlock's Text and color directly on the WBP side. Place each sign entity with its own `<WBP name>_entity`.
-- Reason: in v43.00, Verse fields given to a WBP in order to write to them from Verse can disappear from the generated classes (both `<WBP name>` and `<WBP name>_entity`) after reopening the project, and the code that writes to them gives 3506 (Unknown member). Compiling the WBP, saving, `EditVerseField`, `AddVerseField` and reopening do not restore it (8 in [UMGVerseFieldBinding](UMGVerseFieldBinding.md)). The procedure in 4b (open the WBP in the asset editor, then build) restores the fields. If 4b is enough for you, burning the text in is not required.
+- Reason: in v43.00, Verse fields given to a WBP in order to write to them from Verse can disappear from the generated classes (both `<WBP name>` and `<WBP name>_entity`) after reopening the project, and the code that writes to them gives 3506 (Unknown member). Compiling the WBP, saving, `EditVerseField`, `AddVerseField` and reopening do not restore it (8 in [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)). The procedure in 4b (open the WBP in the asset editor, then build) restores the fields. If 4b is enough for you, burning the text in is not required.
 - An entity of a WBP's `_entity` class has no way to write text in the editor (it appears neither in EntityToolset's component properties nor in ObjectToolset). Message-type field defaults also cannot be set from MCP. On this point too, it is easier to keep the text on the WBP side.
-- For displays whose text must change at runtime (score, remaining time and so on), first consider 2D UI (player_ui) or a mesh plus material ([MaterialParametersFromVerse](MaterialParametersFromVerse.md)).
+- For displays whose text must change at runtime (score, remaining time and so on), first consider 2D UI (player_ui) or a mesh plus material ([Writing Material Parameters from Verse](MaterialParametersFromVerse.md)).
 - The burned-in 3D UMG sign shows its text during play. However, a long title is cut off at the right edge, and body lines that overflow the sign are cut off. Decide the text size and WBP size by checking with the longest text.
 - The editor's scene capture does not show 3D UMG, so check the look during play ([05_Tooling_AIWorkflow/VisualReviewWithMcpCapture](../05_Tooling_AIWorkflow/VisualReviewWithMcpCapture.md)).
 
@@ -109,7 +109,7 @@ Once you know which WBP to use, subclass this and return `<WBPName>_entity{}` fr
 - If the Verse build right after opening the project fails, entities that use those types are loaded with a placeholder type and appear with shifted position, rotation and scale. Do not save in this state. Reopening without saving restores them ([05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)).
 
 ### 6. Do not give it event fields
-- Make 3D WBPs display-only and do not add button events. You can check in the digest whether `<WBP name>_entity` was generated (see "Differences in v44.10" in [McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)).
+- Make 3D WBPs display-only and do not add button events. You can check in the digest whether `<WBP name>_entity` was generated (see "Differences in v44.10" in [Building a Widget Blueprint (UMG) through MCP: procedure and pitfalls](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)).
 
 ## Anti-patterns
 - Calling `SetPresentableToPlayers` after `AddEntities` for no reason (it can be visible to everyone for one frame).
@@ -118,6 +118,6 @@ Once you know which WBP to use, subclass this and return `<WBPName>_entity{}` fr
 
 ## Related
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)

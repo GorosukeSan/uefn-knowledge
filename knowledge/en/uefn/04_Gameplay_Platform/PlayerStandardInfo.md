@@ -93,7 +93,7 @@ There are also `fort_hurdle_component`, `fort_strafe_component`, `health_compone
 if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetComponent[fort_locomotion_component]):
     Locomotion.SetRunSpeed(700.0)
 ```
-The value resets on respawn because the character entity is replaced, so apply it again each time ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
+The value resets on respawn because the character entity is replaced, so apply it again each time ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)).
 
 ## Anti-patterns
 - Trying to reference component types that are not in the digest: `ToDiagnostic` shows their names, but Verse cannot name them.
@@ -101,6 +101,6 @@ The value resets on respawn because the character entity is replaced, so apply i
 - Assuming the layout is fixed across versions: in v43.12 the movement components were not on the character entity, so check again after updates.
 
 ## Related
-- [PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)
-- [StandardEntities](../02_SceneGraphDesign/StandardEntities.md)
-- [InventorySlots](InventorySlots.md)
+- [Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)
+- [Using the ready-made entities](../02_SceneGraphDesign/StandardEntities.md)
+- [Adding more weapon hotbar slots](InventorySlots.md)

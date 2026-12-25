@@ -54,7 +54,7 @@ Epic標準の画質出し分けactor（`BP_LightingScalabilityManager`）には�
 
 固定露出のポストプロセスボリュームの中では、エディタのGI Mediumは、空や太陽の値に関係なく白飛びします。同じ値でも、実機では暗くなります（v43.00）。固定露出のままノンルーメンのライトを明るくすると、その分がそのまま白飛びになります。
 
-`SceneCaptureToolset.Capture`はポストプロセスの露出が画面と違うので、測定には使えません。「値を変えてPush → 実機で見る」で進めてください。AIに任せている場合も、測れる画素値だけに頼らず、最後は人の判定にします（[PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)）。
+`SceneCaptureToolset.Capture`はポストプロセスの露出が画面と違うので、測定には使えません。「値を変えてPush → 実機で見る」で進めてください。AIに任せている場合も、測れる画素値だけに頼らず、最後は人の判定にします（[ポストプロセスと画面効果](PostProcessAndScreenEffects.md)）。
 
 ### 5. ライト・空・露出・フォグはマップに1つで全員共通。シーケンスで変えたら戻す
 
@@ -62,7 +62,7 @@ Epic標準の画質出し分けactor（`BP_LightingScalabilityManager`）には�
 
 演出シーケンスがマップ全体に効くライト・フォグ・空を書き換えていないかは、一覧にして点検します。一部だけに効かせたいモノは、範囲付きのポストプロセスボリュームや`LocalFogVolume`に閉じ込めます（箱の外には効きません）。
 
-濃さのキーは`LocalFogVolumeComponent`に付けてください。アクター本体に付けても効きません。終端の戻し方は[SequencerSessionBehavior](SequencerSessionBehavior.md)にまとめています。
+濃さのキーは`LocalFogVolumeComponent`に付けてください。アクター本体に付けても効きません。終端の戻し方は[シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)にまとめています。
 
 ## やりがちな失敗
 
@@ -72,7 +72,7 @@ Epic標準の画質出し分けactor（`BP_LightingScalabilityManager`）には�
 - マテリアルの品質別スイッチでLow / Mediumを出し分けられると思い込まないでください（エディタでは効きません）。
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
+- [ポストプロセスと画面効果](PostProcessAndScreenEffects.md)
+- [モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)

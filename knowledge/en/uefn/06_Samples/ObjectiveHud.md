@@ -172,7 +172,7 @@ objective_hud_device := class(creative_device):
 
 The single `for` in `OnBegin` holds the progress. There is no "current index" variable to forget to advance, and adding an objective only means adding an array element.
 
-For a notice that is over once it has been seen, use [ToastQueue](ToastQueue.md). This sample is for text that stays until the task is done.
+For a notice that is over once it has been seen, use [Show notifications one at a time](ToastQueue.md). This sample is for text that stays until the task is done.
 
 ### Explanation
 #### Pair each text with its trigger
@@ -185,7 +185,7 @@ objective_step := class<concrete>:
     @editable
     DoneTrigger:trigger_device = trigger_device{}
 ```
-"What to show" and "what ends it" always belong together, so they form one `class<concrete>` listed in an array. The text is a `message` and goes straight to `SetText` ([LocalizedMessages](../01_VerseLanguage/LocalizedMessages.md)).
+"What to show" and "what ends it" always belong together, so they form one `class<concrete>` listed in an array. The text is a `message` and goes straight to `SetText` ([How to build `<localizes>` messages and their constraints](../01_VerseLanguage/LocalizedMessages.md)).
 
 Taking a key, opening a door and clearing enemies all end differently. If each of them fires a trigger at the end, the code here stays the same for all.
 
@@ -195,7 +195,7 @@ Taking a key, opening a door and clearing enemies all end differently. If each o
         if (set Completed[Index] = true) {}
         CompletedSignal.Signal()
 ```
-With only `DoneTrigger.TriggeredEvent.Await()` in sequence, a trigger that fires while "Done!" is showing has nobody awaiting it and is lost. That objective would never end ([EventAndTaskSemantics](../01_VerseLanguage/EventAndTaskSemantics.md)).
+With only `DoneTrigger.TriggeredEvent.Await()` in sequence, a trigger that fires while "Done!" is showing has nobody awaiting it and is lost. That objective would never end ([Semantics of event and task](../01_VerseLanguage/EventAndTaskSemantics.md)).
 
 So every trigger is subscribed from the start and its firing is kept in `Completed`. The event is only used to say "something changed".
 
@@ -216,7 +216,7 @@ objective_listener := class:
     Owner:objective_hud_device
     Index:int
 ```
-`TriggeredEvent` only passes who fired it (`?agent`). One object per objective, each holding its index, tells you which objective it was. It is the same shape as the buttons in [VoteSelect](VoteSelect.md).
+`TriggeredEvent` only passes who fired it (`?agent`). One object per objective, each holding its index, tells you which objective it was. It is the same shape as the buttons in [Let players vote on the stage or rules](VoteSelect.md).
 
 Progress is shared by everyone, so who fired it is ignored. A trigger fired by another device, with an empty `agent`, completes the objective just the same.
 
@@ -246,7 +246,7 @@ A player whose `GetPlayerUI` failed right after joining comes through here again
 The key is `player`, so it still matches after a respawn gives the player a new body.
 
 #### Empty the old records at the start
-`OnBegin` first empties `Completed` and `Views`. When a game ends and starts again, `OnBegin` of a device can run a second time (section 9-4 of [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry in `Completed` would make it skip objectives that were finished before, and an old entry in `Views` would make it think the widget exists and show nothing.
+`OnBegin` first empties `Completed` and `Views`. When a game ends and starts again, `OnBegin` of a device can run a second time (section 9-4 of [Effect specifiers and no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry in `Completed` would make it skip objectives that were finished before, and an old entry in `Views` would make it think the widget exists and show nothing.
 
 ### How to place it
 1. Place an `objective_hud_device` in the level.
@@ -298,7 +298,7 @@ Wire the door or other mechanism to `FinishTrigger`.
 ## Anti-patterns
 - Leaving a `DoneTrigger` unset. That objective never completes and nothing after it appears.
 - Writing long objectives. The text stays on one line without wrapping, so the box just grows sideways, and some translations are longer than the original.
-- Letting it overlap other HUD parts. It uses the upper left; adjust `ScreenLeft` and `ScreenTop` if needed ([WidgetLayeringAndVisibility](../03_UI_Presentation/WidgetLayeringAndVisibility.md)).
+- Letting it overlap other HUD parts. It uses the upper left; adjust `ScreenLeft` and `ScreenTop` if needed ([Layered display and visibility switching](../03_UI_Presentation/WidgetLayeringAndVisibility.md)).
 - Using it for per-player objectives. Progress is shared here; for separate progress, keep it in a map keyed by `player` instead.
 
 ## Related

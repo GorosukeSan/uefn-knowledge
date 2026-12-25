@@ -117,7 +117,7 @@ Verseだけの反映は、全体の反映の直後に1回しか通らないこ�
 
 試験用の変更はロールバックする前提で別に持ち、残す修正だけを外に記録してから戻します（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の7）。効かなかった試しは、変更履歴に1行だけ残すと、同じことを繰り返さずに済みます。
 
-試験用のアイテムは、ラウンド開始の後に配ってください。ラウンドの開始で持ち物がリセットされるので、島への参加直後に配ると消えます（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)の14）。「渡されない」ときは、まずログの時刻で付与が成功したかを確かめましょう。
+試験用のアイテムは、ラウンド開始の後に配ってください。ラウンドの開始で持ち物がリセットされるので、島への参加直後に配ると消えます（[アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)の14）。「渡されない」ときは、まずログの時刻で付与が成功したかを確かめましょう。
 
 ### 10. Escのサイドバーとゲームメニューで試験を楽にする
 
@@ -132,6 +132,6 @@ Verseだけの反映は、全体の反映の直後に1回しか通らないこ�
 ## 関連
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [島内取引](EntitlementsAndOffers.md)
 - [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

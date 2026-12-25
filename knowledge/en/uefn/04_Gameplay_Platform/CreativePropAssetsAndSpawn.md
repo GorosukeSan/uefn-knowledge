@@ -6,7 +6,7 @@
 ## Problem / Background
 - `creative_prop_asset` is an `<epic_internal>` type and cannot be created from Verse. You can only receive the value through an `@editable`, and that field cannot be saved from MCP (section 1).
 - A prop's look in the editor and its look in the game can differ (section 5). You cannot judge from the editor display.
-- For how to move physics props see [PhysicsPropControl](PhysicsPropControl.md).
+- For how to move physics props see [Moving physics creative_props from Verse](PhysicsPropControl.md).
 
 ## Solution
 
@@ -149,6 +149,6 @@ An example of the swap in section 8. After `SetMesh`, it reapplies the listed ma
 - Building a floor for physics props to rest on out of static mesh actors.
 
 ## Related
-- [PhysicsPropControl](PhysicsPropControl.md)
+- [Moving physics creative_props from Verse](PhysicsPropControl.md)
 - [05_Tooling_AIWorkflow/McpEditableTypeMatrix](../05_Tooling_AIWorkflow/McpEditableTypeMatrix.md)
 - [03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)

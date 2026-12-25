@@ -154,7 +154,7 @@ damage_surface := class:
         Character.GetEntity[] = Body
         Character
 ```
-倒れている間は`IsActive[]`が失敗します。復帰するとキャラクターは別のentityになり、倒れた体は数秒間シーンに残ります。その間に古い体の分で遠くの本人へダメージが届かないように、`GetEntity[] = Body`で「覚えた体が、今の体か」を確かめています（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+倒れている間は`IsActive[]`が失敗します。復帰するとキャラクターは別のentityになり、倒れた体は数秒間シーンに残ります。その間に古い体の分で遠くの本人へダメージが届かないように、`GetEntity[] = Body`で「覚えた体が、今の体か」を確かめています（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 `if`の条件や`for`の条件から呼べるように、`<transacts><decides>`を付けています。
 
@@ -216,7 +216,7 @@ damage_surface := class:
 - 島の設定が元の値のとき、復帰してから約5秒は、床の上にいても体力が減りませんでした（v44.10）。その間も`DamagedEvent`は量0で届きます。
 - `Damage`は、シールドがあればシールドから減ります（[Damage](../../verse-api/Fortnite/damageable/README.md)）。量だけを渡す形なので、与えた人の情報は付きません。
 - `Sleep`は指定した時間の後の更新で戻るため、間隔は`IntervalSeconds`より少し長くなります。
-- 開始した時点で床の中にいる人には、入場イベントが来ません。スポーン地点は床の外に置いてください（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
+- 開始した時点で床の中にいる人には、入場イベントが来ません。スポーン地点は床の外に置いてください（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 - メッシュを集めるのは開始時の1回だけです。後から足したメッシュは範囲に入りません。
 
 ## 関連

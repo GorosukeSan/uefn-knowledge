@@ -192,7 +192,7 @@ Getting the head is the test for "more to show". Waiting cannot go in a conditio
 #### Leave no window behind when stopped
 `ShowPending` races `State.CloseEvent.Await()` against the display loop. If the leave or end signal comes first, the loop is cancelled even in the middle of a `Sleep`, and the `defer` in `ShowOne` removes the widget ([race](../../verse-language/race.md), [defer](../../verse-language/defer.md)).
 
-The `race` is kept apart from `Drain` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+The `race` is kept apart from `Drain` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 Removing `State` from the map does not end the running task, which keeps its own reference. That is why `Signal` comes before removal.
 

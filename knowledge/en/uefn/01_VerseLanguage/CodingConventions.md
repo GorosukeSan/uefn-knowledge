@@ -19,7 +19,7 @@ When style varies a lot (how logic is produced, specifier order, using order, om
 - The effect-specifier order is `<decides><transacts>` (a convention following the widely used style). Order does not change the meaning, and the standard API in the v43 digest is written in the order `<transacts><decides>` (for example `interactable_component.Start`). There is no need to reorder declarations copied from the digest.
 - Mark public members `<public>` explicitly. Use `<internal>` for helpers inside a system, `<protected>` for hooks for derived classes, and `<private>` for state.
 - Components use `<final_super>` (direct inheritance from component). A base class is `<abstract><final_super>`. A class that inherits component directly without `<final_super>` gives 3680. Its derived classes may or may not have it.
-- Do not use the name `Log` (it clashes with the `Log` function in `/Verse.org/Verse`, giving 3588 / 3532; see [NameResolutionAndModules](NameResolutionAndModules.md)).
+- Do not use the name `Log` (it clashes with the `Log` function in `/Verse.org/Verse`, giving 3588 / 3532; see [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)).
 
 ### Files and modules
 - Order `using` as "engine standard, then your own project, then assets", separated by blank lines.
@@ -31,19 +31,19 @@ When style varies a lot (how logic is produced, specifier order, using order, om
 - Do not write logs after a wait (`Sleep(Inf)` and the like); they are never reached.
 
 ### Must-check items (directly tied to bugs)
-- Is a function with side effects called inside an if condition or a `not`? (see [FailableRollback](FailableRollback.md))
-- Is the return value of `Subscribe` being discarded? (see [SubscriptionLifecycle](SubscriptionLifecycle.md))
-- Does a wait function in a race branch have a path that returns immediately? (see [RaceSyncBranch](RaceSyncBranch.md))
-- Does a spawned delayed task have a generation check? (see [SpawnGenerationGuard](SpawnGenerationGuard.md))
-- Is a persistent weak_map touched from anywhere other than its entry functions? (see [SaveDataPatterns](SaveDataPatterns.md))
-- Is a scene_event being consumed with `true`? (see [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md))
-- Are values of different types (int and float, an option and its contents) compared with `=`? (see [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md))
-- Is an event with several waiters being used as a work queue where one Signal wakes only one waiter? (Everyone who has Awaited so far wakes up; see [EventAndTaskSemantics](EventAndTaskSemantics.md))
-- Is a var that should not be overwritten from outside written as `var<private> X<public>`? (see [AccessSpecifiers](AccessSpecifiers.md))
+- Is a function with side effects called inside an if condition or a `not`? (see [Rollback in failure contexts](FailableRollback.md))
+- Is the return value of `Subscribe` being discarded? (see [Managing the cancelable from Subscribe](SubscriptionLifecycle.md))
+- Does a wait function in a race branch have a path that returns immediately? (see [Using race / sync / branch and where they bite](RaceSyncBranch.md))
+- Does a spawned delayed task have a generation check? (see [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md))
+- Is a persistent weak_map touched from anywhere other than its entry functions? (see [Reading, writing and changing the schema of save data](SaveDataPatterns.md))
+- Is a scene_event being consumed with `true`? (see [Waiting on your own events](CustomEventsAndAwaitLoops.md))
+- Are values of different types (int and float, an option and its contents) compared with `=`? (see [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md))
+- Is an event with several waiters being used as a work queue where one Signal wakes only one waiter? (Everyone who has Awaited so far wakes up; see [Semantics of event and task](EventAndTaskSemantics.md))
+- Is a var that should not be overwritten from outside written as `var<private> X<public>`? (see [Access specifiers](AccessSpecifiers.md))
 
 ### Design style
 - **Do not write double negatives.** Test success with `X.GetSuccess[]`. Do not use `not X.GetError[]`. `if (X.GetError[])`, where the intent is to catch the error, is fine. Do not stack negations in your own function names and flags either.
-- **Choose the return shape by "must this not be rolled back?"**: if there is a side effect that must not be rolled back, use `result`; if there are no side effects, `<decides>`; if async or no_rollback is involved, `result` or `logic` (`<suspends>` cannot be made `<decides>`; see [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- **Choose the return shape by "must this not be rolled back?"**: if there is a side effect that must not be rolled back, use `result`; if there are no side effects, `<decides>`; if async or no_rollback is involved, `result` or `logic` (`<suspends>` cannot be made `<decides>`; see [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 - **Bundle maps that grow and shrink together into one**: a group of maps that are added to and removed from together with the same key becomes a struct, held in a single map. If it has (or may get) a `var`, make it a class.
 - **Do not line up mutually exclusive logics**: flags where priority picks exactly one become a single enum (strength order can be expressed by the enum values too). Rather than switching a mode with a setting, make subclasses that represent the state itself, so no `@editable` is needed (sections 10 and 11 of [`AbstractBaseAndKitPattern.md`](../02_SceneGraphDesign/AbstractBaseAndKitPattern.md)).
 - **Do not compare strings**: kinds become an enum; empty string = unset becomes an option (turn an `@editable` string into an option once, at the point you read it); hand-typed string IDs become a direct reference or a constant in one place; numeric sentinels (-1 = invalid and so on) also become an option. Strings are for tags, communication protocols, save keys and display text only.
@@ -104,7 +104,7 @@ reward_door_component<public> := class<final_super>(component):
 
 ### Running static checks
 - Rollbacks, missing generation checks after `Sleep`, discarded subscription return values, lowercase local names and so on can be listed as candidates with grep. Save the first result of a static-check script as a baseline and make only findings that grow beyond the baseline a failure (exit code 1). This stops recurring patterns every time you write code without forcing all existing findings to be fixed at once. Label low-precision items "candidate" and put them in the baseline. A person approves updates to the baseline.
-- Even when an external type checker says OK, confirm with UEFN's BuildAll in the end (see section 8 of [CompileErrorCodes](CompileErrorCodes.md)).
+- Even when an external type checker says OK, confirm with UEFN's BuildAll in the end (see section 8 of [Compile error numbers and workarounds](CompileErrorCodes.md)).
 
 ### Official naming and format
 - Variables, constants, functions, fields, methods and modules (every segment of a path too) are PascalCase; class / struct / enum and their enumerators are snake_case; type parameters are a single lowercase letter or a short name. Indent with 4 spaces.
@@ -120,8 +120,8 @@ reward_door_component<public> := class<final_super>(component):
 - Representing state with a row of logic flags and re-deciding their combined priority in many places.
 
 ## Related
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [FailableRollback](FailableRollback.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [AccessSpecifiers](AccessSpecifiers.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)
+- [Rollback in failure contexts](FailableRollback.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Access specifiers](AccessSpecifiers.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

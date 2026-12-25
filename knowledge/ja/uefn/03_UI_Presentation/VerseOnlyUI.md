@@ -5,7 +5,7 @@
 
 ## どんなときに使うのか
 
-WBPはMCPで作ろうとすると制約が多く（[UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)）、デバッグUIを量産するには重いです。そんなときは、Verseの`canvas` / `text_block` / `button_loud`などだけで組む方法があります。
+WBPはMCPで作ろうとすると制約が多く（[MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)）、デバッグUIを量産するには重いです。そんなときは、Verseの`canvas` / `text_block` / `button_loud`などだけで組む方法があります。
 
 ### 1. canvasにcanvas_slotを1つずつ足す
 
@@ -234,9 +234,9 @@ per_player_label_device<public> := class(creative_device):
 
 ### 10. 小技
 
-WBPのアニメを使わずに文字を上下させたい場合は、`stack_box`に空の`color_block`と`text_block`を入れて、`color_block`の`SetDesiredSize`を0.1秒ほどの間隔で変えます。滑らかさが要る動きは、WBPのアニメで作ります（[UMGAnimationTrigger](UMGAnimationTrigger.md)）。
+WBPのアニメを使わずに文字を上下させたい場合は、`stack_box`に空の`color_block`と`text_block`を入れて、`color_block`の`SetDesiredSize`を0.1秒ほどの間隔で変えます。滑らかさが要る動きは、WBPのアニメで作ります（[VerseからUMGアニメを再生する](UMGAnimationTrigger.md)）。
 
-画像を出すだけなら`texture_block`、マテリアルに通すならWBPのtextureフィールドを使います（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の12）。
+画像を出すだけなら`texture_block`、マテリアルに通すならWBPのtextureフィールドを使います（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の12）。
 
 ### 11. `SetText`で変える折り返しの文字は、slotを`Fill`にする
 
@@ -264,6 +264,6 @@ v43.12まで、`vector2` / `vector2i`の実体は`/UnrealEngine.com/Temporary/Sp
 - UIのファイルで`/UnrealEngine.com/Temporary/UI`と`/UnrealEngine.com/Temporary/SpatialMath`を両方usingしてvector2の計算を書くと、3518になります
 
 ## 関連
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)
+- [重ね表示と表示切替](WidgetLayeringAndVisibility.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)

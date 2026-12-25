@@ -4,7 +4,7 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- As of v43.00, an @editable array of Verse class instances cannot have elements added through MCP ([EditableDesign](EditableDesign.md)).
+- As of v43.00, an @editable array of Verse class instances cannot have elements added through MCP ([@editable design](EditableDesign.md)).
 - Array @editable is awkward to reorder and duplicate in the editor.
 - What MCP / Python can do reliably is "place entities as a tree", "attach and detach components" and "set scalar @editable on components". Element operations on arrays get in the way of automation.
 
@@ -43,7 +43,7 @@ List (allowed_id_list_component)
 ### 3. Use an explicit `Order:int` for ordering
 - You can either treat "child order = candidate order" or make the order explicit with an `Order` field.
 - Order guarantees: `FindDescendant*` / `FindAncestor*` / tag search return results in an unspecified order that may change in the future (stated in the digest). The order of `GetEntities()` is not described, so treat it as not guaranteed. If you use the collection order as an Index, the result changes when you reorder in the editor.
-- **If order matters, give elements an `Order` and traverse independently of the stored order** (FindNextStep in [GameLoopStepPattern](GameLoopStepPattern.md)).
+- **If order matters, give elements an `Order` and traverse independently of the stored order** (FindNextStep in [The Step pattern for game loops](GameLoopStepPattern.md)).
 - Do not assume that an editor array or the order of children is ascending (traverse milestone tables and the like independently of order as well).
 
 #### Sample: reading the children in Order
@@ -81,7 +81,7 @@ step_list_component<public> := class<final_super>(component):
 Put child entities under the entity with `step_list_component`, add `step_item_component` to each, and set `Order` and `Label`. Reordering in the Outliner does not matter because `Order` decides the sequence.
 
 ### 4. Express the "kind" of an element with component derivatives too
-When elements should behave differently (next / reset / abort / finish, for example), split the component attached to the element entity into derivatives. From MCP you choose the kind by "which derivative to attach" (see 7 in [EditableDesign](EditableDesign.md)).
+When elements should behave differently (next / reset / abort / finish, for example), split the component attached to the element entity into derivatives. From MCP you choose the kind by "which derivative to attach" (see 7 in [@editable design](EditableDesign.md)).
 
 ### 5. The parent assigns waypoints
 Keep waypoint components as pure markers; the parent collects the waypoints among its descendants, assigns "one waypoint per player" and moves each player exactly once. If every waypoint handles everyone on the same event, each player is moved / respawned once per waypoint and the final position depends on the order events arrive in. Also decide the overflow behavior, such as leaving players beyond the number of waypoints where they are.
@@ -100,7 +100,7 @@ Line up buttons and labels as components on child entities, and have the parent 
 - Example targets: menu tabs, menu categories, introduction pages, dialogue nodes (choices are grandchild entities).
 
 ### 9. When an array and child entities coexist, check which one is used first; do not stuff everything into one big package
-- If you keep the old array as a fallback for compatibility, fixing the array may not change the display (if child entities exist, only the children are used). Write which side takes priority in a comment, and confirm by reading the level with MCP (see 4 in [SingleSourceOfTruth](SingleSourceOfTruth.md)).
+- If you keep the old array as a fallback for compatibility, fixing the array may not change the display (if child entities exist, only the children are used). Write which side takes priority in a comment, and confirm by reading the level with MCP (see 4 in [One place for entry points, decisions and settings](SingleSourceOfTruth.md)).
 - Even among child-entity settings, some references cannot be written through MCP (asset references and the like). An NPC's character-definition asset reference could not be set through MCP in v43.00 in the formats we tried and had to be done by hand in the editor. Put these in the migration plan as "items to ask for in the editor".
 - Putting a large number of entities and components into one entity package means touching anything changes it, and moving test values back and forth, or re-saving just because a Verse field was added, gets mixed into unrelated changes. Split child entities into separate files and change test values outside the level.
 
@@ -111,7 +111,7 @@ Line up buttons and labels as components on child entities, and have the parent 
 - Using `FindDescendantComponents` meaning "children only" and also picking up components on your own entity.
 
 ## Related
-- [EditableDesign](EditableDesign.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SingleSourceOfTruth](SingleSourceOfTruth.md)
+- [@editable design](EditableDesign.md)
+- [The Step pattern for game loops](GameLoopStepPattern.md)
+- [One place for entry points, decisions and settings](SingleSourceOfTruth.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)

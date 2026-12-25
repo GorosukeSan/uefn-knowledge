@@ -99,7 +99,7 @@ v42までは、`Enable()`するとAutoPlayがオフのサウンドやパーテ�
 
 ### 4. デバイスもタグで探す
 
-デバイスは、`FindCreativeObjectsWithTag(tag)`で探してデバイス型へキャストし、距離が一番近いものを選ぶ、といった使い方をします（[EditableDesign](EditableDesign.md)の3）。
+デバイスは、`FindCreativeObjectsWithTag(tag)`で探してデバイス型へキャストし、距離が一番近いものを選ぶ、といった使い方をします（[@editableの設計](EditableDesign.md)の3）。
 
 v43では、creative_device / creative_objectにもタグ関数が入りました。AddTag / ContainsTag / ContainsAnyTag / ContainsAllTags / RemoveTag / RemoveAllTags / RemoveAllTagsExceptです。
 
@@ -141,13 +141,13 @@ v43でtag_viewは非推奨になりました。v42まではtag_view / GetTagsが
 
 送る側は、OnBeginSimulationの順番に依存しないようにします。最初のイベントが来たときに、タグ付きのentityを集めてキャッシュする形です。エディタのタグと自己登録が重なっても1回だけ送り、OnEndSimulationでキャッシュを捨てます。起動ログで、送り先の数と受け手の数が合っているかを確かめてください。
 
-v44.00時点（確認はv43.12）では、MCPからentityにタグ（tag_component）を書けません。componentが自分にAddTagする形なら、配置の設定も要らなくなります（[EditableDesign](EditableDesign.md)の11）。
+v44.00時点（確認はv43.12）では、MCPからentityにタグ（tag_component）を書けません。componentが自分にAddTagする形なら、配置の設定も要らなくなります（[@editableの設計](EditableDesign.md)の11）。
 
 ## やってしまいがちなこと
 
 付けたタグは、OnEndSimulationで外してください。また、一斉操作の対象をコードに列挙すると、対象を足すたびに直すことになります。
 
 ## 関連
-- [EditableDesign](EditableDesign.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
+- [@editableの設計](EditableDesign.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [ゲームループのStep方式](GameLoopStepPattern.md)

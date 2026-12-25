@@ -45,4 +45,4 @@ Messageは任意です。ただし、廃止する版（DiscontinuedAtFNVersion�
 また、コンパイラーのソースでは、非推奨の指定をoverrideで変えるとV3706を出す作りになっています。
 
 ## 関連
-[experimental](experimental.md) ／ [available](available.md) ／ [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)
+[experimental](experimental.md) ／ [available](available.md) ／ [公開後の互換性の規則](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

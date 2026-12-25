@@ -12,7 +12,7 @@
 
 ### 0. Order and guarantees of the public hooks
 The order is `OnAddedToScene` → `OnBeginSimulation` → `OnSimulate<suspends>` → `OnEndSimulation` → `OnRemovingFromScene`.
-- **The OnSimulate task is cancelled before OnEndSimulation.** That is, the `defer` at the top of OnSimulate runs first and OnEndSimulation after. If you clean up in both, remember "the defer runs first". In sessions that do not use the Verse VM, however, that `defer` does not run if `OnSimulate` is stopped while waiting in a `race`, `sync` or `rush` written directly in it (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+- **The OnSimulate task is cancelled before OnEndSimulation.** That is, the `defer` at the top of OnSimulate runs first and OnEndSimulation after. If you clean up in both, remember "the defer runs first". In sessions that do not use the Verse VM, however, that `defer` does not run if `OnSimulate` is stopped while waiting in a `race`, `sync` or `rush` written directly in it (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 - OnEndSimulation is called only for components that completed OnBeginSimulation, and OnRemovingFromScene only for components that completed OnAddedToScene (only the reverse hooks of the phases passed are called).
 - After OnAddedToScene has finished, it is fine to query components in the scene (from the digest).
 - The order above, "OnSimulate is cancelled before OnEndSimulation", and "only the reverse hooks of the phases passed are called" are written in the comments on `component` in the digest.
@@ -116,12 +116,12 @@ Do `Sleep(0.0)` at the start of `OnSimulate`, then begin SendDown / movement. If
 - Clean up "round-lifetime things at round end, and simulation-lifetime things in both OnEndSimulation and the defer" (make it idempotent). For components that can be removed before Begin, also put the cleanup on the OnRemovingFromScene side.
 
 ### 6. Do not move a component away from the entity it was created for
-- Moving a component to another entity is stated as unsupported in v44.00 (digest (v44.00)); in v44.00 it only produces an error log, and the v44.00 release notes announce that it will be prohibited in a future version ([OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md), item 6). Do not move a component away from the entity it was created for. Up to v43.12 there was no documented restriction on moving a component between entities.
+- Moving a component to another entity is stated as unsupported in v44.00 (digest (v44.00)); in v44.00 it only produces an error log, and the v44.00 release notes announce that it will be prohibited in a future version ([Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md), item 6). Do not move a component away from the entity it was created for. Up to v43.12 there was no documented restriction on moving a component between entities.
 - Reparenting an entity (`AddEntities` to a different parent) is a separate matter.
 
 ### 7. What may be fetched at initialization, the lifetime of spawned tasks, and stale references after a rebuild
-- In `OnBeginSimulation` / `OnSimulate`, fetch only your own entity and its descendants; fetch anything else after start. A loop spawned from `OnBeginSimulation` keeps running after the component ends and hits "not valid (pending kill)", so run it in `OnSimulate`. For references that go stale on rebuild and for periodic watching, see [InitializationAndSelfHealing](InitializationAndSelfHealing.md).
-- A task that later touches a list of already-removed components should be stopped with an `IsInScene` check and an end flag ([InitializationAndSelfHealing](InitializationAndSelfHealing.md), item 4). v44.00 also added an entity version, `(entity).IsInScene[]` (`@available{4400}`; digest (v44.00)). A task that keeps a reference to an entity can use it to check whether the entity, or an ancestor along with it, has left the scene. Up to v43.12 this was checked with the component's `IsInScene`.
+- In `OnBeginSimulation` / `OnSimulate`, fetch only your own entity and its descendants; fetch anything else after start. A loop spawned from `OnBeginSimulation` keeps running after the component ends and hits "not valid (pending kill)", so run it in `OnSimulate`. For references that go stale on rebuild and for periodic watching, see [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md).
+- A task that later touches a list of already-removed components should be stopped with an `IsInScene` check and an end flag ([What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md), item 4). v44.00 also added an entity version, `(entity).IsInScene[]` (`@available{4400}`; digest (v44.00)). A task that keeps a reference to an entity can use it to check whether the entity, or an ancestor along with it, has left the scene. Up to v43.12 this was checked with the component's `IsInScene`.
 
 ### 8. Remember initial values only once, in case of a re-run
 Do not let a re-run overwrite values remembered at the top of `OnSimulate` (such as the home position).
@@ -160,6 +160,6 @@ home_component<public> := class<final_super>(component):
 - Forgetting the `(super:)` call.
 
 ## Related
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)

@@ -48,4 +48,4 @@ SumFirstTwoのように、取り出した値を本体で使いたい場合は、
 ほかの言語の癖で`&&`と書くと、V3100になります。また、andは定義の名前にも使えません（V3514）。
 
 ## 関連
-[or](or.md) ／ [not](not.md) ／ [logic](logic.md) ／ [if](if.md) ／ [failure](failure.md) ／ [ControlFlowPitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)
+[or](or.md) ／ [not](not.md) ／ [logic](logic.md) ／ [if](if.md) ／ [failure](failure.md) ／ [制御構文の落とし穴](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

@@ -23,7 +23,7 @@ Audio PlayerをInstigator Onlyにして、`Play(Player)` / `Stop(Player)`でプ�
 
 Instigator Onlyのシーケンスは、最大人数分のデバイスを並べてプールし、1人に1台割り当てます。
 
-集団に流す曲は、Instigator's Teamの再生にして、参加者を専用チームへ移します（[TeamsAsIsolationZones](TeamsAsIsolationZones.md)）。そして、参加者1人を起点に`Play(Agent)`します。入退場のたびに「Stop、参加者1人を起点にPlay、演出側シーケンスの`GetPlaybackTime`に`SetPlaybackTime`で同期」します。`GetPlaybackTime`は`NaN`を返すことがあるので、渡す前に確かめてください（[CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)の2）。
+集団に流す曲は、Instigator's Teamの再生にして、参加者を専用チームへ移します（[チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)）。そして、参加者1人を起点に`Play(Agent)`します。入退場のたびに「Stop、参加者1人を起点にPlay、演出側シーケンスの`GetPlaybackTime`に`SetPlaybackTime`で同期」します。`GetPlaybackTime`は`NaN`を返すことがあるので、渡す前に確かめてください（[Cinematic Sequenceデバイス](../03_UI_Presentation/CinematicSequenceDevice.md)の2）。
 
 ### 3. 自前のStopと外部のStopを時間窓で区別
 
@@ -121,7 +121,7 @@ sequence_wait_component<public> := class<final_super>(component):
 
 VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状態は、シーケンスのData Layer Trackで設定して、役割が二重にならないようにします。
 
-消すときは、UnloadedにするシーケンスをPlayするように、別に1本用意します。読み込み用とUnload用に同じ場所タグを付けて、役割タグで区別します（[DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)）。
+消すときは、UnloadedにするシーケンスをPlayするように、別に1本用意します。読み込み用とUnload用に同じ場所タグを付けて、役割タグで区別します（[Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)）。
 
 ### 5. Player Reference Deviceのマネキンへのバインド
 
@@ -141,7 +141,7 @@ VerseはシーケンスのPlay/Stopだけを担当します。Data Layerの状�
 
 ### 7. チーム再生・離脱の順序の落とし穴
 
-「発信者のチームだけに流す」デバイスのカメラや曲は、対象の人を別のチームへ移した後に止めても止まりません。対象から外れているためです。離脱の通知を先に送ってから移してください（[PlayerLeaveCleanup](PlayerLeaveCleanup.md)の6）。
+「発信者のチームだけに流す」デバイスのカメラや曲は、対象の人を別のチームへ移した後に止めても止まりません。対象から外れているためです。離脱の通知を先に送ってから移してください（[プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)の6）。
 
 別のシーケンス装置で流すカメラと本編が数フレームずれる話は、[03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)にあります。
 
@@ -152,8 +152,8 @@ Instigator Onlyのシーケンス1台を全員に使い回すと、一部の人�
 再生中のAudio PlayerにRegisterしても鳴りませんし、StopだけではData Layerも元に戻らないので気を付けてください。
 
 ## 関連
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
+- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
+- [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)
 - [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)

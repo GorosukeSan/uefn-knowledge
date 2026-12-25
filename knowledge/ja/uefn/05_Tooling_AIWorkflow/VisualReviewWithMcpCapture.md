@@ -8,7 +8,7 @@
 
 ここでは、`SceneCaptureToolset.CaptureEditorViewport`とビューモードの切り替え、`SceneTools.trace_world`を使って、固定した条件で撮り比べる方法を紹介します。MCPでレベルを組んだ後の確認や、見た目改善を頼まれたときに使ってください。
 
-シーンキャプチャToolset（オフスクリーン撮影）の性質は6にまとめています。背景透過のアイコンを撮りたい場合は[TransparentIconCapture](TransparentIconCapture.md)を見てください。
+シーンキャプチャToolset（オフスクリーン撮影）の性質は6にまとめています。背景透過のアイコンを撮りたい場合は[背景透過のアイコンをMCPの撮影で作る](TransparentIconCapture.md)を見てください。
 
 ## 撮り方とレビューの進め方
 
@@ -46,7 +46,7 @@
 ### 3. MCPで撮れないもの
 エディタのシーンキャプチャ（SceneCaptureToolsetのCapture）には、3D UMGの看板（WBPの`_entity`）が写りません。看板の見た目は、プレイ中のクライアントのスクリーンショットで確かめます（下の5）。撮るまでは、レビューの記録で「未検証」に分けておいてください。
 
-`CaptureAssetImage`は256pxの固定角で、Widget BPには対応していません。WBPの画像がほしい場合は、`RenderToolset.RenderAsset`にWBPを渡すと得られます（[McpCapabilityMatrix](McpCapabilityMatrix.md)、[03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。UMGデザイナーの画面などは、ウィンドウキャプチャで代わりにします（規約は[AutomationToolSecurity](AutomationToolSecurity.md)）。
+`CaptureAssetImage`は256pxの固定角で、Widget BPには対応していません。WBPの画像がほしい場合は、`RenderToolset.RenderAsset`にWBPを渡すと得られます（[MCPでできること / できないこと](McpCapabilityMatrix.md)、[03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。UMGデザイナーの画面などは、ウィンドウキャプチャで代わりにします（規約は[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)）。
 
 ### 4. レビューの書き方
 最初に「読ませたいもの3つ・避けたい読まれ方3つ」と、視聴距離と端末を確認します。問題は、位置 / 形 / つながり / 密度 / 材質 / 光 / カメラ / UIに分類して、「どこの何がどうなっているか」で書きます。
@@ -56,11 +56,11 @@
 変更は1回に1つにして、同じカメラ値で撮り直します。ライティングで形は直りません。また、ポリゴン数やビルド成功を見た目の合否と読み替えないでください。最終判断はユーザーです。
 
 ### 5. プレイ中のクライアントを撮る
-MCPでプレイセッションを起動すると（[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)の「プレイセッション」）、FortniteクライアントはOS側の画面キャプチャで撮れます。ウィンドウ単位のスクリーンショットのツールを使えば、3D UMGの看板の文字も確かめられます。
+MCPでプレイセッションを起動すると（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)の「プレイセッション」）、FortniteクライアントはOS側の画面キャプチャで撮れます。ウィンドウ単位のスクリーンショットのツールを使えば、3D UMGの看板の文字も確かめられます。
 
 キャプチャのツールに許可を出すときは、アプリ名に`FortniteClient-Win64-Shipping.exe`を指定してください。`Fortnite`では見つかりません。
 
-キャラクターを動かすには`InputToolset.ApplyInput`を使います。`SessionToolset.ListClients`のclientIdを渡すと、プレイセッションのクライアントにキーが届きます（SpaceBarでジャンプ、Wで前進）。位置は`FortPlayerToolset.GetLocalPlayerState`で読めます。詳しくは[McpCapabilityMatrix](McpCapabilityMatrix.md)の「プレイヤーの入力」にあります。v43.xまではOSの合成キー入力（ウィンドウへのキー送信）がクライアントに届きません。その版ではVerseの`TeleportTo`で動かします。
+キャラクターを動かすには`InputToolset.ApplyInput`を使います。`SessionToolset.ListClients`のclientIdを渡すと、プレイセッションのクライアントにキーが届きます（SpaceBarでジャンプ、Wで前進）。位置は`FortPlayerToolset.GetLocalPlayerState`で読めます。詳しくは[MCPでできること / できないこと](McpCapabilityMatrix.md)の「プレイヤーの入力」にあります。v43.xまではOSの合成キー入力（ウィンドウへのキー送信）がクライアントに届きません。その版ではVerseの`TeleportTo`で動かします。
 
 決まった場所から撮りたい場合は、Verseの`TeleportTo`でプレイヤーを動かすほうが再現しやすいです。「一定間隔で各地点へテレポートしてログを出す」componentを一時的に置いて、ログの時刻に合わせて撮ります。撮り終えたら外してください。
 
@@ -69,7 +69,7 @@ MCPでプレイセッションを起動すると（[McpConnectionAndCallSafety](
 ### 6. シーンキャプチャ（オフスクリーン撮影）の性質
 v43.00の`SceneCaptureToolset`は、ビューポートを動かさずに撮れます。Lit / BaseColor / HDRは使えますが、ShaderComplexityは空の画像になります。マテリアルの負荷は、`MaterialToolset.GetStatistics`の命令数で見てください。
 
-写るのはゲーム表示です。スポナーの人型ホログラムやデバイスのアイコンのようなエディタ専用の表示と、3D UMGの看板は写りません。エディタ表示が要る場合は、ビューポート撮影（`CaptureEditorViewport`）に切り替えます（[TransparentIconCapture](TransparentIconCapture.md)）。
+写るのはゲーム表示です。スポナーの人型ホログラムやデバイスのアイコンのようなエディタ専用の表示と、3D UMGの看板は写りません。エディタ表示が要る場合は、ビューポート撮影（`CaptureEditorViewport`）に切り替えます（[背景透過のアイコンをMCPの撮影で作る](TransparentIconCapture.md)）。
 
 同じカメラで続けて撮っても、雲や露出の揺れで画面全体に小さな差分が出ます。明滅やアニメーションを数値で比べるときは、被写体の範囲だけを切り出して比べます。
 
@@ -119,4 +119,4 @@ v43.00〜v43.12の`SceneCaptureToolset.Capture`は、ブレンダブルのポス
 - OSの合成キー入力でキャラクターを動かそうとする（v43.xまでは届きません。`InputToolset.ApplyInput`かVerseの`TeleportTo`を使います）。
 
 ## 関連
-- [TransparentIconCapture](TransparentIconCapture.md)、[McpCapabilityMatrix](McpCapabilityMatrix.md)、[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
+- [背景透過のアイコンをMCPの撮影で作る](TransparentIconCapture.md)、[MCPでできること / できないこと](McpCapabilityMatrix.md)、[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)

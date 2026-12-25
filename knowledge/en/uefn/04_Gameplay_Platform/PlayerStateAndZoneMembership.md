@@ -122,7 +122,7 @@ roster_component<public> := class<final_super>(component):
 - Holding states with overlapping meaning (such as a defeated list and a last-one flag) in separate variables and rewriting them from separate places.
 
 ## Related
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
+- [Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)
+- [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)
 - [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
 - [02_SceneGraphDesign/AbstractBaseAndKitPattern](../02_SceneGraphDesign/AbstractBaseAndKitPattern.md)

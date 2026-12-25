@@ -37,7 +37,7 @@ lap_counter_component<public> := class<final_super>(component):
             Print("best lap: {LapSeconds}")
 ```
 
-関数の引数は、`event(int)`なら`int`が1つ、`event()`なら無しです。番号などを足して渡したい場合は、その値を持つクラスを1つ作り、メソッドを登録します（[SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
+関数の引数は、`event(int)`なら`int`が1つ、`event()`なら無しです。番号などを足して渡したい場合は、その値を持つクラスを1つ作り、メソッドを登録します（[Subscribeのcancelable管理](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 動きと注意点
 戻り値は捨てないで、変数に入れておきます。捨てると外す方法が無くなり、ラウンドのたびに登録し直す作りでは、処理が2回、3回と重なります。

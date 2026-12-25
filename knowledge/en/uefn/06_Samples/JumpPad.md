@@ -143,4 +143,4 @@ Modulator.ApplyMovementSpeed(Agent, Boost)
 - The force device also applies its effect when stepped on, so place it where players cannot touch it.
 
 ## Related
-[movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) / [CharacterMovementWorkarounds](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) / [SpeedZone](SpeedZone.md)
+[movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) / [Workarounds for flying, jump limits and smooth character movement](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) / [Run faster only while inside an area](SpeedZone.md)

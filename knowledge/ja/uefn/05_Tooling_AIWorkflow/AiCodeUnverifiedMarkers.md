@@ -42,25 +42,25 @@ AIが書いた・改変したブロックだけを、このように囲みます
 
 ### 4. 整合性の監査
 
-BeginとEndの数が合うか、不正な入れ子が無いかは、ビルドと並べて機械的に検査しましょう。完了の条件は、「未検証の一覧が、コードの検索と作業記録の検索で一致する」ことにします（[AiWorkRecordFormat](AiWorkRecordFormat.md)）。
+BeginとEndの数が合うか、不正な入れ子が無いかは、ビルドと並べて機械的に検査しましょう。完了の条件は、「未検証の一覧が、コードの検索と作業記録の検索で一致する」ことにします（[AI作業記録の定型](AiWorkRecordFormat.md)）。
 
 コードごと置き換わってマーカーが消えた「置換済み」や、口頭の「承諾」は、記録の側でID単位の状態として扱います。粒度の粗い既存のマーカーは、人がまだ確かめていないので削除せず、その機能を改修するときに分割してください。AIが自動生成するファイルにも、マーカーを付けます。
 
 ### 5. 運用が止まっていたときの立て直し
 
-人が承認・却下する経路が動かないと、短期間で大半のファイルに未検証ブロックが残り、却下は0のままになります。こうなると、マーカーは「未検証」ではなく「AIが触った」印です。BeginとEndの対応が守られていても、目的は果たせていません（[AiProjectHealthAudit](AiProjectHealthAudit.md)）。
+人が承認・却下する経路が動かないと、短期間で大半のファイルに未検証ブロックが残り、却下は0のままになります。こうなると、マーカーは「未検証」ではなく「AIが触った」印です。BeginとEndの対応が守られていても、目的は果たせていません（[AI協働プロジェクトの健全性監査](AiProjectHealthAudit.md)）。
 
 大量のブロックを1つずつ承認するのは現実的ではないので、人に次の3択から決めてもらいます。
 
 - (a) **System単位の一括承認**: 静的チェックを通して、プレイテストでしばらく動いているSystemを、人が単位ごとに承認してマーカーを外します。直近の分だけ残します。オススメです。
-- (b) 「未検証」をデフォルトの状態と認めて、レビューをリビジョン管理の差分ベースに切り替えます（[AiReviewVsCodeExtension](AiReviewVsCodeExtension.md)）。
+- (b) 「未検証」をデフォルトの状態と認めて、レビューをリビジョン管理の差分ベースに切り替えます（[VS Code拡張でマーカーと判断待ちをレビュー画面にする](AiReviewVsCodeExtension.md)）。
 - (c) 現状維持。
 
 どれを選んでも、**マーカーを外す操作は人だけが行います**。AIは、System、ブロック数、静的チェックの結果、最終変更日を並べた「承認候補の一覧」を出すところまでです。
 
-あわせて、必須チェック（[CodingConventions](../01_VerseLanguage/CodingConventions.md)）を読み取り専用のlintにします。初回の結果を基準線にして、以後は増えた分だけ失敗にします。全件を直させると、既存コードの一括変更になって、配置やレビューが壊れてしまいます。
+あわせて、必須チェック（[Verseコーディング規約](../01_VerseLanguage/CodingConventions.md)）を読み取り専用のlintにします。初回の結果を基準線にして、以後は増えた分だけ失敗にします。全件を直させると、既存コードの一括変更になって、配置やレビューが壊れてしまいます。
 
-入れ子が深いファイルは、ブロック単位の差分が読めません。承認の単位を「ファイル」か「System」に上げるか、先に同じフォルダ内でファイルを分けましょう。クラスパスは変わりません（[SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md)）。
+入れ子が深いファイルは、ブロック単位の差分が読めません。承認の単位を「ファイル」か「System」に上げるか、先に同じフォルダ内でファイルを分けましょう。クラスパスは変わりません（[System / Kitのフォルダ・モジュール規約](../02_SceneGraphDesign/SystemKitFolderConvention.md)）。
 
 ### 6. マーカーをやめる運用
 
@@ -75,4 +75,4 @@ BeginとEndの数が合うか、不正な入れ子が無いかは、ビルドと
 それと、BeginとEndがそろっていても、レビューが機能しているとは限りません。承認・却下の件数を見てください。
 
 ## 関連
-- [AiWorkRecordFormat](AiWorkRecordFormat.md)、[AiProjectHealthAudit](AiProjectHealthAudit.md)、[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
+- [AI作業記録の定型](AiWorkRecordFormat.md)、[AI協働プロジェクトの健全性監査](AiProjectHealthAudit.md)、[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)

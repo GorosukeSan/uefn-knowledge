@@ -258,7 +258,7 @@ quiz_floor_component<public> := class<final_super>(component):
 
 床は「自分の範囲にこの位置が入っているか」だけを答え、問題も正解も知りません。出題する側は床の大きさを知りません。床の形を変えても、クイズの進め方には触らずに済みます。
 
-選ぶのがボタンでよい場合は、[VoteSelect](VoteSelect.md)の形が合います。このサンプルは、時間切れまで何度でも移動して迷えるクイズ向けです。
+選ぶのがボタンでよい場合は、[投票でステージやルールを決める](VoteSelect.md)の形が合います。このサンプルは、時間切れまで何度でも移動して迷えるクイズ向けです。
 
 ## 解説
 ### 問題は、文と答えの組を配列にする
@@ -270,7 +270,7 @@ quiz_question := class<concrete>:
     @editable
     Answer:quiz_answer = quiz_answer.Circle
 ```
-文の配列と答えの配列を別々に持つと、片方だけ並べ替えたときにずれます。1つの`class<concrete>`にまとめれば、編集画面で1問ずつ足せます。文は`message`なので、そのまま`SetText`に渡せて、翻訳の対象にもなります（[LocalizedMessages](../01_VerseLanguage/LocalizedMessages.md)）。
+文の配列と答えの配列を別々に持つと、片方だけ並べ替えたときにずれます。1つの`class<concrete>`にまとめれば、編集画面で1問ずつ足せます。文は`message`なので、そのまま`SetText`に渡せて、翻訳の対象にもなります（[`<localizes>`メッセージの作り方と制約](../01_VerseLanguage/LocalizedMessages.md)）。
 
 答えは`logic`ではなく`enum`にしています。編集画面に`Circle`と`Cross`で出るので、`true`がどちらの床かを覚えておく必要がありません。
 
@@ -280,7 +280,7 @@ quiz_question := class<concrete>:
         Judge(Question.Answer)
         Sleep(RevealSeconds)
 ```
-答えが決まるのは時間切れの瞬間だけです。入退場のイベントで「今どちらにいるか」を覚え続ける方法だと、最初から床の上にいた人や、乗ったまま倒れた人の扱いが別に要ります（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)の9）。必要なときに位置を見れば、覚えておくものがありません。
+答えが決まるのは時間切れの瞬間だけです。入退場のイベントで「今どちらにいるか」を覚え続ける方法だと、最初から床の上にいた人や、乗ったまま倒れた人の扱いが別に要ります（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)の9）。必要なときに位置を見れば、覚えておくものがありません。
 
 `Judge`は待たない関数なので、全員を同じ瞬間の位置で判定できます。
 
@@ -307,7 +307,7 @@ quiz_question := class<concrete>:
         Choices.Length = 1
         Choices[0]
 ```
-体は復帰すると別のentityになるので、取っておかずに毎回たどります。`IsActive[]`は、倒れている間の古い体で判定しないための条件です（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+体は復帰すると別のentityになるので、取っておかずに毎回たどります。`IsActive[]`は、倒れている間の古い体で判定しないための条件です（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 `for`の条件に`Contains`を置いているので、乗っていない床は結果の配列に入りません。`FindDescendantComponents`が返す順番は決まっていないため、範囲が重なって2枚とも当てはまったときに先頭を選ぶと、答えが定まりません。そこで`Choices.Length = 1`にして、ちょうど1枚のときだけ成功させています。
 
@@ -334,10 +334,10 @@ quiz_question := class<concrete>:
 ```verse
                     SizeToContent := false
 ```
-問題の長さで枠が伸び縮みすると、1問ごとに画面が動いて見えます。枠を固定し、問題文は`AutoWrap`で折り返します。折り返す文字を`SetText`で替えるときは、slotの`HorizontalAlignment`を`Fill`にしてください。前の短い文の幅に縛られるのを防げます（[VerseOnlyUI](../03_UI_Presentation/VerseOnlyUI.md)の11）。
+問題の長さで枠が伸び縮みすると、1問ごとに画面が動いて見えます。枠を固定し、問題文は`AutoWrap`で折り返します。折り返す文字を`SetText`で替えるときは、slotの`HorizontalAlignment`を`Fill`にしてください。前の短い文の幅に縛られるのを防げます（[WBPを使わないUI](../03_UI_Presentation/VerseOnlyUI.md)の11）。
 
 ### 片付けは、終了と退出の両方で行う
-`OnSimulate`の待ちはcomponentと一緒に止まりますが、画面の部品とサブスクライブは残ります。`OnEndSimulation`で`ClosePanels`と`Cancel`を呼び、正解数も空にします（[SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)）。途中で抜けた人の分は、`OnPlayerRemoved`が残す人だけでmapを作り直して消します。
+`OnSimulate`の待ちはcomponentと一緒に止まりますが、画面の部品とサブスクライブは残ります。`OnEndSimulation`で`ClosePanels`と`Cancel`を呼び、正解数も空にします（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。途中で抜けた人の分は、`OnPlayerRemoved`が残す人だけでmapを作り直して消します。
 
 ## 置き方
 1. 親のentityを作り、`quiz_floor_component`を付けます。
@@ -376,7 +376,7 @@ quiz_question := class<concrete>:
             set Mesh.Collidable = Solid
             set Mesh.Queryable = Solid
 ```
-正解の床とメッシュの無い床には何もしないので、どちらも`for`の条件で外しています。戻す処理を`defer`に入れると、見せている途中でcomponentが終わっても床が消えたまま残りません。落ちた人を戻すには[FallReset](FallReset.md)を組み合わせます。
+正解の床とメッシュの無い床には何もしないので、どちらも`for`の条件で外しています。戻す処理を`defer`に入れると、見せている途中でcomponentが終わっても床が消えたまま残りません。落ちた人を戻すには[落ちたら最後に立っていた場所へ戻す](FallReset.md)を組み合わせます。
 
 ### 全問正解の人にごほうびを渡したい
 ```verse
@@ -394,10 +394,10 @@ quiz_question := class<concrete>:
 渡す処理は、`PerfectEvent`をサブスクライブする別のcomponentに書きます。
 
 ## 気をつけること
-- `Sleep(1.0)`を並べて数えるので、実際の時間は`AnswerSeconds`より数フレーム長くなります（[FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。
+- `Sleep(1.0)`を並べて数えるので、実際の時間は`AnswerSeconds`より数フレーム長くなります（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 - 床のメッシュを拡大しても、判定の範囲は変わりません。`HalfForward`と`HalfLeft`も直してください。
 - 途中から入った人の正解数は、入った後の問題だけです。結果の分母は全問の数になります。
-- 出題はcomponentが動き始めてから1回だけです。ラウンドごとに出す場合は[PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の形で、ラウンドの開始から始めてください。
+- 出題はcomponentが動き始めてから1回だけです。ラウンドごとに出す場合は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の形で、ラウンドの開始から始めてください。
 
 ## 関連
 - [投票でステージやルールを決める](VoteSelect.md)

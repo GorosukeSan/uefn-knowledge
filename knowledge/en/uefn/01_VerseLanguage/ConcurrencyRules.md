@@ -1,6 +1,6 @@
 # Concurrency rules (race / rush / sync / branch / spawn and cancellation)
 
-> Summary: `race` does not start branches that have not started once it is decided. `rush` does not cancel the losing branches. `branch` is cancelled when the task that started it ends or is cancelled, and whether it also stops when its function ends depends on "Use Verse VM"; `spawn` survives in every case. Cancellation only takes effect at a suspension point. Refer to this when choosing a concurrency structure, or when writing early returns or cleanup after cancellation (implementation patterns are in [RaceSyncBranch](RaceSyncBranch.md)).
+> Summary: `race` does not start branches that have not started once it is decided. `rush` does not cancel the losing branches. `branch` is cancelled when the task that started it ends or is cancelled, and whether it also stops when its function ends depends on "Use Verse VM"; `spawn` survives in every case. Cancellation only takes effect at a suspension point. Refer to this when choosing a concurrency structure, or when writing early returns or cleanup after cancellation (implementation patterns are in [Using race / sync / branch and where they bite](RaceSyncBranch.md)).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
@@ -23,7 +23,7 @@
 ### 2. How a race is decided
 - Branches start in order from the top. When a branch completes without suspending, the race is decided on the spot and not one line of the later branches runs. A branch that was running at the time of the decision advances to its next suspension point and is then cancelled.
 - In the Blueprint VM (BPVM), later branches ran up to their first suspension point, but now they are not started in either the Verse VM or the Blueprint VM. Do not write code that assumes "the start of every branch always runs".
-- The accident where a wait function that completes immediately ends the whole race immediately comes from this property (fix: section 1 of [RaceSyncBranch](RaceSyncBranch.md)).
+- The accident where a wait function that completes immediately ends the whole race immediately comes from this property (fix: section 1 of [Using race / sync / branch and where they bite](RaceSyncBranch.md)).
 
 ### 3. The result type of a race
 If the branch types differ, the type becomes the most specific common supertype. If on timeout one side returns `option{V}` and the other returns `false`, then without a written type it widens to `comparable` and can no longer be unwrapped with `?` ("No overload of operator'?'"). Write the return type explicitly as `?t`.
@@ -70,7 +70,7 @@ Use `spawn` for work that must outlast the function, and `branch` for work that 
 - To get the same behaviour with both settings, rely neither on it stopping at the end of the function nor on it continuing. To stop it at a set point, put the whole function that contains the branch in a `race`. Start work that must run to completion, such as saving or sending, with `spawn`.
 - `spawn` can also be written inside an immediate function, a constructor and module initialization. The body must, however, be a call to a `<suspends>` function. Spawning a `<decides>` function directly gives 3511 and 3538. Handle failure with an `if` inside a suspends wrapper, then spawn that.
 - spawn absorbs suspends, and an if condition absorbs failure. This is why async work can be started from an immediate function. Writing `Sleep` / `Await` / `race` / `branch` and the like directly in an immediate context gives 3512 with the v44.10 type checker.
-- A spawn body runs on the spot up to its first wait and then returns to the caller (see section 4 of [SpawnGenerationGuard](SpawnGenerationGuard.md)).
+- A spawn body runs on the spot up to its first wait and then returns to the caller (see section 4 of [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md)).
 - According to the release notes, a bug that occurred when a parametric `<suspends>` function (one taking type parameters) was called with `spawn` was fixed in v44.00.
 - Writing `return` / `break` in the body of a `branch` gives 3556. Do not touch outer control flow from inside a branch.
 
@@ -86,7 +86,7 @@ The build results differ by kind of branch.
 | an expression after a `return` in a `sync` branch | warning 2000 (unreachable code) |
 | `return` / `break` inside a `branch` | 3556 `return and break are disallowed in branch` |
 | a `break` written in a `race` branch inside a `loop` | 3581 `break is not in a breakable context` (a branch of a concurrent expression is treated as outside the loop) |
-- Runtime meaning: a `return` written directly in a branch abandons the concurrent expression and returns from the enclosing function. The defers of branches that have started run (for the exception in sessions without the Verse VM, see section 4 of [DeferCleanup](DeferCleanup.md)), branches not yet started are skipped, and the code after the concurrent expression does not run either. Returning from a race branch in a Verse runtime outside UEFN behaved exactly this way.
+- Runtime meaning: a `return` written directly in a branch abandons the concurrent expression and returns from the enclosing function. The defers of branches that have started run (for the exception in sessions without the Verse VM, see section 4 of [Centralizing cleanup with defer](DeferCleanup.md)), branches not yet started are skipped, and the code after the concurrent expression does not run either. Returning from a race branch in a Verse runtime outside UEFN behaved exactly this way.
 - A `return` inside a **function called from** a branch only returns from that function, and the concurrent expression continues.
 - You cannot exit a loop from a branch of a concurrent expression. For an iteration you want to leave, take the branch's result value (such as the race winner's value) and `break` **outside** the concurrent expression.
 - Recommended: do not write `return` / `break` in the branches of a concurrent expression; take the branch result value and branch outside. This avoids 3534 / 3581 and reads better too.
@@ -117,8 +117,8 @@ ticker_component<public> := class<final_super>(component):
 
 ### 8. Cancellation is cooperative
 - Cancellation is checked only at suspension points (`Sleep`, calls to suspends functions, entering and leaving structured concurrent expressions, while waiting in `Await`). A for loop with no suspension point runs to the end even if cancelled. Put `Sleep(0.0)` inside a long loop (it also yields execution to other tasks).
-- Cancellation cascades from parent to child. Even a cancelled branch runs its defer (see [DeferCleanup](DeferCleanup.md)).
-- `Sleep(0.0)` waits until the next tick (see [FrameTimingAndSleep](FrameTimingAndSleep.md)).
+- Cancellation cascades from parent to child. Even a cancelled branch runs its defer (see [Centralizing cleanup with defer](DeferCleanup.md)).
+- `Sleep(0.0)` waits until the next tick (see [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)).
 - A `loop` needs at least one wait or `break` / `return`; without one it is 3579 (infinite immediate loop).
 
 ### 9. A failure context and suspends cannot be mixed
@@ -128,9 +128,9 @@ ticker_component<public> := class<final_super>(component):
 ### 10. `Err()` is an unrecoverable runtime error
 `Err("msg")` is not a failure but an unrecoverable runtime error, and the v43 digest describes it as "Halts the Verse runtime". Inside a spawned task it does not affect only that task. In v44.10 sessions, calling `Err()` in a spawned task also stopped the code that spawned it and another task spawned earlier from the same device, without running their `defer`. Loops in another component and another device kept running until the error window was closed. Choosing Yes in that window ends the game.
 
-How much stops on a runtime error depends on the case. The [official documentation](https://dev.epicgames.com/documentation/fortnite/technical-performance-in-fortnite) says that Verse stops for the device where the error occurred, that other devices may keep running, and that this may change. On the other hand, when a type that is not allowed was passed to a conversation AI in v43.12, all Verse in the session stopped ([ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)). Do not rely on other devices continuing to run.
+How much stops on a runtime error depends on the case. The [official documentation](https://dev.epicgames.com/documentation/fortnite/technical-performance-in-fortnite) says that Verse stops for the device where the error occurred, that other devices may keep running, and that this may change. On the other hand, when a type that is not allowed was passed to a conversation AI in v43.12, all Verse in the session stopped ([AI NPCs and conversations](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)). Do not rely on other devices continuing to run.
 
-Design so that it is not used in production, and if you do use it, make the cause traceable from the message (see section 5 of [OutcomeTypes](OutcomeTypes.md)).
+Design so that it is not used in production, and if you do use it, make the cause traceable from the message (see section 5 of [Returning success and reason](OutcomeTypes.md)).
 
 ## Anti-patterns
 - Putting a task that never ends in a rush branch.
@@ -140,10 +140,10 @@ Design so that it is not used in production, and if you do use it, make the caus
 - Trying to leave a loop with `break` in a race branch inside the loop (3581).
 
 ## Related
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [SpawnGenerationGuard](SpawnGenerationGuard.md)
-- [DeferCleanup](DeferCleanup.md)
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [OutcomeTypes](OutcomeTypes.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Using race / sync / branch and where they bite](RaceSyncBranch.md)
+- [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md)
+- [Centralizing cleanup with defer](DeferCleanup.md)
+- [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Returning success and reason](OutcomeTypes.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

@@ -143,12 +143,12 @@ NPCのひな形は`@experimental`なので、これを使った島はv44.10の�
 武器のひな形のDamageやFireRateは、Verseの`var`として読めます。
 
 ## 気をつけること
-- 仕掛けから取ったsimulation entityの下にplayerはいません。playerのentityに、componentと子entityは付きません（tagは付きます）。くわしくは[PlayerEntity](PlayerEntity.md)を見てください。
+- 仕掛けから取ったsimulation entityの下にplayerはいません。playerのentityに、componentと子entityは付きません（tagは付きます）。くわしくは[人に物をくっつける](PlayerEntity.md)を見てください。
 - NPCは、入れた直後には体の準備ができていません。少し待ってから動かします。
 
 ## 関連
-- [PlayerEntity](PlayerEntity.md)
-- [CallOrder](CallOrder.md)
-- [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [人に物をくっつける](PlayerEntity.md)
+- [componentとインベントリはどの順で呼ばれるか](CallOrder.md)
+- [NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)
 - [guard_template](../../verse-api/Fortnite/README.md)
 - [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

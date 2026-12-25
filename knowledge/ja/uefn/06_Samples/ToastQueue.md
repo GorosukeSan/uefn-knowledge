@@ -188,7 +188,7 @@ toast_queue_state := class:
 ### 途中で止めても、窓を残さない
 `ShowPending`は`State.CloseEvent.Await()`と表示のループを`race`にしています。退出や終了の合図が先に来ると、`Sleep`の途中でもループが取り消され、`ShowOne`の`defer`が部品を外します（[race](../../verse-language/race.md)、[defer](../../verse-language/defer.md)）。
 
-`race`を`Drain`と分けているのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+`race`を`Drain`と分けているのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 mapから`State`を消しても、走っているタスクは自分の`State`を持ち続けます。そのため、消す前に`Signal`が要ります。
 

@@ -177,7 +177,7 @@ The floor mesh must be on the same entity as the component; child meshes do not 
 `Sleep` returns on the update after the given time has passed, so delays add up and floors can drift apart over a long session.
 
 ## Related
-- [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)
-- [FallReset](FallReset.md)
-- [MovingPlatform](MovingPlatform.md)
+- [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)
+- [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)
+- [Return to the last standing spot after falling](FallReset.md)
+- [A platform that moves back and forth](MovingPlatform.md)

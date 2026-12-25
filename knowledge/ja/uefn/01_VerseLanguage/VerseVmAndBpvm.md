@@ -24,11 +24,11 @@ UEFNのVerseは、同じコードをBPVMとVerseVMのどちらでも動かせま
 ### 2. 違い
 | 項目 | BPVM | VerseVM |
 |---|---|---|
-| 速さ（v44.00の実機の`profile`。→ [VersePerformancePatterns](VersePerformancePatterns.md)） | 空ループ440 ns、classの生成9,707 ns、`spawn` 11,191 ns、文字列の比較7,080 ns | 196 ns、881 ns、1,417 ns、507 ns |
-| intの範囲（→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)） | 64ビット。あふれると実行時エラー | 任意精度 |
+| 速さ（v44.00の実機の`profile`。→ [Verseの書き方ごとの処理時間](VersePerformancePatterns.md)） | 空ループ440 ns、classの生成9,707 ns、`spawn` 11,191 ns、文字列の比較7,080 ns | 196 ns、881 ns、1,417 ns、507 ns |
+| intの範囲（→ [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)） | 64ビット。あふれると実行時エラー | 任意精度 |
 | raceでキャンセルされた枝の、関数スコープの`defer` | 同じ関数に書いた`race`・`sync`・`rush`で待っている間に止められると、実行されない（v44.10）。それ以外は実行される | 実行される。順は勝った枝 → 負けた枝（後に書いたものから） |
-| raceの負けた枝の開始（→ [ConcurrencyRules](ConcurrencyRules.md)） | 開始されない | 開始されない |
-| `branch`を書いた関数が、呼び出し元のタスクより先に終わったとき（v44.10。→ [ConcurrencyRules](ConcurrencyRules.md)の5） | `branch`の処理は関数の終わりで止まる | 呼び出し元のタスクが続く間は動き続ける |
+| raceの負けた枝の開始（→ [並行処理の規則](ConcurrencyRules.md)） | 開始されない | 開始されない |
+| `branch`を書いた関数が、呼び出し元のタスクより先に終わったとき（v44.10。→ [並行処理の規則](ConcurrencyRules.md)の5） | `branch`の処理は関数の終わりで止まる | 呼び出し元のタスクが続く間は動き続ける |
 | `Await`していた`race`の枝が`Signal`で勝ち、raceを抜けた直後に読んだ、Subscribeした関数の結果（v44.10） | まだ呼ばれていない | 呼ばれた後 |
 | `color_alpha{}`のデフォルトの`A`（v44.10） | 0.0 | 1.0 |
 | Verseデバッガー（alpha） | 使えない | 使える |
@@ -41,7 +41,7 @@ intは64ビットの範囲に収めましょう。上限を`Min`で抑えてお�
 
 関数の終わりより長く続けたい処理は、`branch`ではなく`spawn`で始めます。`branch`は関数の中だけで並べたい処理に使い、関数の終わりで止まる前提にも、続く前提にも頼らないようにします。
 
-`defer`を書いた関数には、`race`・`sync`・`rush`を直接書かないようにしましょう。別の関数に分けて呼べば、途中で止められても、どちらのVMでも`defer`が実行されます。後片付けをraceの後ろに置く形もあります（[DeferCleanup](DeferCleanup.md)、[RaceSyncBranch](RaceSyncBranch.md)）。
+`defer`を書いた関数には、`race`・`sync`・`rush`を直接書かないようにしましょう。別の関数に分けて呼べば、途中で止められても、どちらのVMでも`defer`が実行されます。後片付けをraceの後ろに置く形もあります（[deferによる後片付けの一元化](DeferCleanup.md)、[race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)）。
 
 ```verse
 using { /Verse.org/Simulation }
@@ -73,7 +73,7 @@ capture_component<public> := class<final_super>(component):
 実機の検証結果には、「v44.00、VerseVM」のように必ずVMを書いてください。「Verse VMを使用」がオンのまま、BPVMの結果として記録してしまうことがあります。速さの比較も、片方のVMだけで結論にしないでください。
 
 ## 関連
-- [VersePerformancePatterns](VersePerformancePatterns.md)
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [DeferCleanup](DeferCleanup.md)
-- [SaveDataPatterns](SaveDataPatterns.md)
+- [Verseの書き方ごとの処理時間](VersePerformancePatterns.md)
+- [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)
+- [deferによる後片付けの一元化](DeferCleanup.md)
+- [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)

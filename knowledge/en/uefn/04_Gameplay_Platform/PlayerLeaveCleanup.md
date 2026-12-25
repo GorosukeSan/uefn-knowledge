@@ -111,7 +111,7 @@ team_challenge_component<public> := class<final_super>(component):
 - Remove the state tag that expresses membership (a state ID, etc.) "after" sending the play-ended notification.
 
 ### 4. Do not write to a player who has left
-- After leaving you cannot write to the save. Pass through an entry point that checks `Player.IsActive[]` before granting rewards, purchases or equipment (→ [SaveDataOperations](SaveDataOperations.md)).
+- After leaving you cannot write to the save. Pass through an entry point that checks `Player.IsActive[]` before granting rewards, purchases or equipment (→ [Save data operations](SaveDataOperations.md)).
 - Design on the assumption that anything between periodic saves is lost when the player leaves.
 
 ### 5. What to stop on leave
@@ -133,6 +133,6 @@ team_challenge_component<public> := class<final_super>(component):
 - Implementing only the receiving side of a leave event and not checking the sender (statically search for events that have 0 senders).
 
 ## Related
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [SaveDataOperations](SaveDataOperations.md)
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
+- [Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)
+- [Save data operations](SaveDataOperations.md)
+- [Playback targets of sequence, audio and player-reference devices](SequenceAndAudioDevices.md)

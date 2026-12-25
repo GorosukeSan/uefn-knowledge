@@ -4,7 +4,7 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- Entering many setting values into @editable fields one by one is laborious even through MCP, and arrays of Verse classes cannot be written through MCP ([McpEditableTypeMatrix](McpEditableTypeMatrix.md)).
+- Entering many setting values into @editable fields one by one is laborious even through MCP, and arrays of Verse classes cannot be written through MCP ([MCP write support per @editable type](McpEditableTypeMatrix.md)).
 - If validation is loose, out-of-range values and duplicate IDs get into the level, and a failure halfway leaves a half-finished state.
 - The CSV and the level values drift apart because they can be changed directly in the editor.
 
@@ -55,7 +55,7 @@ settings_user_component<public> := class<final_super>(component):
 - Read allowed values from the Verse source (such as enum definitions) wherever possible, and do not keep them as duplicated constants in Python. If Verse changes, the validation follows.
 
 ### 4. Writing
-- Write only the items that change. After each write, read back plus a delayed re-read ([McpWriteVerification](McpWriteVerification.md)).
+- Write only the items that change. After each write, read back plus a delayed re-read ([Verifying MCP writes](McpWriteVerification.md)).
 - On a failure halfway, put the writes made so far back to their original values in reverse order and delete the half-built entities / actors. Deletion cannot be undone, so run it last and tell the user how far Ctrl+Z can bring things back.
 - Confirm idempotence: the second run reports "no changes".
 - List values MCP cannot write as an "editor work list", and confirm on the next run that they are satisfied.
@@ -84,7 +84,7 @@ This is the form for running on CSV from the start rather than retrofitting. The
 - **Generate column names automatically from the prefab structure**: `<child entity name>/<component class>.<field>` (`.` for the root). Types are also read from the prefab with `ListComponentProperties`, so the Python side does not hold a duplicate schema. Rebuild the template when the prefab changes.
 - **Show only your own components in the sheet** (judged by the module prefix). Including engine and Fortnite components makes over 20 columns from mesh rendering settings alone.
 - **An empty cell = leave the prefab default** (do not write). `Info:` columns are not applied.
-- Limit values to types MCP can write (numbers, bool, strings, enum) ([McpEditableTypeMatrix](McpEditableTypeMatrix.md)). Asset references, messages and arrays are looked up from a key column.
+- Limit values to types MCP can write (numbers, bool, strings, enum) ([MCP write support per @editable type](McpEditableTypeMatrix.md)). Asset references, messages and arrays are looked up from a key column.
 - Express the unit of data as a child entity (for example one ability = one child entity). The child entity name becomes a column name, so treat renaming as a "column name migration".
 - A full round check: template → validation (report duplicate Ids, type mismatches and columns missing from the prefab together, write nothing) → apply and read back → second run has 0 changes → write back from the level to CSV and match.
 - Decide first: the prefix of your own components, naming of child entities, which types go into the CSV, and how to handle row deletion (an instance that disappeared from the CSV).
@@ -96,6 +96,6 @@ This is the form for running on CSV from the start rather than retrofitting. The
 - Overwriting everything from the CSV without looking at the level's current values.
 
 ## Related
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [McpWriteVerification](McpWriteVerification.md)
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
+- [MCP write support per @editable type](McpEditableTypeMatrix.md)
+- [Verifying MCP writes](McpWriteVerification.md)
+- [Designing @editable fields that MCP can set](McpFriendlyEditableDesign.md)

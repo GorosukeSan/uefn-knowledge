@@ -71,14 +71,14 @@ lap_demo<public> := class:
 
 うっかりやりがちなのが、varに代入するつもりで`Count := 1`と書くことです。正しくは`set Count = 1`です。
 
-名前がかぶってしまう場合に向けて、`(local:)`という修飾子があります。v43のdigestでも、`(local:)Red:float`や`(local:)Prompt:message`のように、引数名が関数やフィールドの名前と重なる所で使われています。なお、識別子の`local`は言語バージョン1で非推奨になりました（→ [VersionMigration](VersionMigration.md)）。
+名前がかぶってしまう場合に向けて、`(local:)`という修飾子があります。v43のdigestでも、`(local:)Red:float`や`(local:)Prompt:message`のように、引数名が関数やフィールドの名前と重なる所で使われています。なお、識別子の`local`は言語バージョン1で非推奨になりました（→ [UEFNバージョン更新時のVerse API移行](VersionMigration.md)）。
 
 ```verse
 SetRespawn((local:)Respawn:logic):void =   # 同名のメソッド Respawn があっても衝突しない
     set RespawnEnabled = (local:)Respawn   # 本体で使うときも修飾する
 ```
 
-とはいえ自分のコードでは、まず名前を具体的にする方が読みやすいです（→ [NameResolutionAndModules](NameResolutionAndModules.md)の1）。
+とはいえ自分のコードでは、まず名前を具体的にする方が読みやすいです（→ [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の1）。
 
 ### 5. `<final>` / `<unique>` / interfaceの性質
 `<final>`はクラス（継承の禁止）、メソッド（以後overrideの禁止）、フィールド（アーキタイプで上書きできない。デフォルト値が必須）に付けられます。
@@ -106,7 +106,7 @@ item_name_description := class(description_component):
         set Name = ItemDisplayName      # message の定数（localizes）
 ```
 
-派生に足したフィールド名が既存の名前とぶつかるエラーも、UEFNのBuildAllでだけ出ることがあります。一般的すぎる名前は避けておきましょう（[NameResolutionAndModules](NameResolutionAndModules.md)の1）。
+派生に足したフィールド名が既存の名前とぶつかるエラーも、UEFNのBuildAllでだけ出ることがあります。一般的すぎる名前は避けておきましょう（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の1）。
 
 ### 8. 継承できない標準componentの値は`<override>`で調整できない
 武器のトレースのcomponentのように、継承もできず値も書き換えられない型（`class<internal>`、`private var`）は、`<override>`で挙動を変えられません。代わりに、prefabの初期値を覚えて、条件が変わったときに値を適用する専用のcomponentを作り、標準のcomponentの隣に付けてあげます。
@@ -123,5 +123,5 @@ item_name_description := class(description_component):
 親の実装を呼ぶつもりで`super{}.Method()`と書いてしまう。overrideのエラーを消そうとエフェクトを足して、かえってoverrideでなくなる。修飾付きの名前でメソッドを定義して、知らないうちに同名のメソッドが2つになる。この3つはよくやりがちです。
 
 ## 関連
-- [VersionMigration](VersionMigration.md)
-- [NameResolutionAndModules](NameResolutionAndModules.md)
+- [UEFNバージョン更新時のVerse API移行](VersionMigration.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)

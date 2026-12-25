@@ -4,9 +4,9 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- The `SetComponentProperty` descriptions on this page are the v43.x procedure. The v44.00 tool list does not have it; pass the component as `instance` to `ObjectToolset` instead ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- The `SetComponentProperty` descriptions on this page are the v43.x procedure. The v44.00 tool list does not have it; pass the component as `instance` to `ObjectToolset` instead ([What MCP can and cannot do](McpCapabilityMatrix.md)).
 
-@editable fields that MCP (v43.00) cannot write, or whose writing needs care (the master list per type is [McpEditableTypeMatrix](McpEditableTypeMatrix.md)):
+@editable fields that MCP (v43.00) cannot write, or whose writing needs care (the master list per type is [MCP write support per @editable type](McpEditableTypeMatrix.md)):
 - Arrays: arrays of assets (`[]material` / `[]texture`), arrays of devices (`[]audio_player_device`) and arrays of Verse class instances (`[]some_verse_class`) accept not even one element. An array of entities (`[]entity`) can be written.
 - Abstract device references (`?creative_device_base`): cannot be written ("holds no instance"). A concrete type (such as `?audio_player_device`) can be written even as an option.
 - Nested @editable settings classes: `SetComponentProperty` silently ignores them. Use `ObjectToolset.SetProperties` on the sub-object.
@@ -53,7 +53,7 @@ my_component<public> := class<final_super>(component):
 | A list of IDs | strings (such as `id_component.ID`) |
 | An ordered list | child entities + components (1 element = 1 entity, an `Order` field) |
 | A list of colors or numbers | line up @editable scalars, one value each |
-| A full set of numeric settings | reduce to double / bool / int, or an @editable JSON string ([CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)) |
+| A full set of numeric settings | reduce to double / bool / int, or an @editable JSON string ([Spreadsheet (CSV) → JSON → level pipeline](CsvToLevelDataPipeline.md)) |
 
 ### 4. Merge code defaults + @editable (editor wins)
 Write arrays MCP cannot set (such as input actions) as defaults in Verse code, and if the same key exists on the @editable side, prefer that one. The editor can still replace them.
@@ -91,6 +91,6 @@ GetActions()<transacts>:[]input_action =
 - Keeping only code defaults and removing the way to replace them in the editor.
 
 ## Related
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)
-- [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)
+- [MCP write support per @editable type](McpEditableTypeMatrix.md)
+- [Spreadsheet (CSV) → JSON → level pipeline](CsvToLevelDataPipeline.md)
+- [Survey the real values of `@editable` fields placed in the level and remove unused settings and features](EditableValueSurveyAndRemoval.md)

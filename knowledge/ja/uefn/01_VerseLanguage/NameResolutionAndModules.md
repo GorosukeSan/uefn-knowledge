@@ -117,16 +117,16 @@ ScoreSystem<public> := module:
 
 usingした2つのモジュールに同じ名前があると、修飾なしの参照は3588 / 3532になります。注意したいのは、標準ライブラリに後から追加された名前ともぶつかることです。自作の配列拡張の`Last`と標準の`Last`がその例で、UEFNの更新で突然ビルドが壊れる典型的な原因です。ぶつかったら`MyModule.(MyModule:)Last(X)`のように修飾します。
 
-外のモジュールと同じ名前のローカル変数や引数でも、`(local:)X`と修飾して宣言し、使う所でも`(local:)X`と書けば衝突しません。v43のdigest自体も引数名に使っている修飾子です（→ [InheritanceAndOverride](InheritanceAndOverride.md)の4）。ただ、読みやすさを考えると、まずは1の具体的な名前で避けるのがオススメです。
+外のモジュールと同じ名前のローカル変数や引数でも、`(local:)X`と修飾して宣言し、使う所でも`(local:)X`と書けば衝突しません。v43のdigest自体も引数名に使っている修飾子です（→ [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)の4）。ただ、読みやすさを考えると、まずは1の具体的な名前で避けるのがオススメです。
 
-エラー番号で見分けると、3532（AmbiguousDefinition）は定義する側の衝突、3588（AmbiguousIdentifier）は使う側の曖昧さです。アクセス指定子のルールは[AccessSpecifiers](AccessSpecifiers.md)を見てください。
+エラー番号で見分けると、3532（AmbiguousDefinition）は定義する側の衝突、3588（AmbiguousIdentifier）は使う側の曖昧さです。アクセス指定子のルールは[アクセス指定子](AccessSpecifiers.md)を見てください。
 
 ### 8. ぶつかりやすい例
 共有するライブラリの関数に`Character`というローカル変数があると、取り込み先のプロジェクトに`Character`モジュールがあったときに3532 / 3588になります。配る側のコードでは、`FortCharacter`のように具体的な名前にしましょう。ライブラリ単体の検査では出ないので、取り込み先と合わせて検査してください。
 
 enumの値の名前も、標準関数と同じ名前は使えません。例えば`Floor`は標準の`Floor()`と重なって3532になります。
 
-派生クラスに足したフィールド名が既存の名前とぶつかるエラーは、外部の型チェッカーでは出ず、UEFNのBuildAllでだけ出ることがあります。詳しくは次の2つを見てください（[InheritanceAndOverride](InheritanceAndOverride.md)の7、[05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)の5）。
+派生クラスに足したフィールド名が既存の名前とぶつかるエラーは、外部の型チェッカーでは出ず、UEFNのBuildAllでだけ出ることがあります。詳しくは次の2つを見てください（[継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)の7、[05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)の5）。
 
 関数の引数名`Sound`も、アセットのモジュール`/<Project>/Sound`があるとぶつかって3588 / 3532になります。`CompleteSound`のような名前にしましょう。組み込みの`Join`はenumの値の名前や変数名に使えません（3532）。1つのclassの中の、同じ名前のフィールドと関数もぶつかります。
 
@@ -148,7 +148,7 @@ using { Parent.UI.Sub }     # 親モジュールから書けば 1 つに決ま�
 
 `/Fortnite.com/UI/Map`のような名前でも同じことが起こります。自分で`Map`を定義していて`/Fortnite.com/UI`をusingするファイルでは、`Map`が3588になります。`UI`や`Map`のような一般的な名前のフォルダを使うなら、usingは親から書く習慣にしておくのがオススメです。
 
-また、v44.00では、型を定義したモジュールと、その型の別名を定義したモジュールを両方usingしたファイルで出ていた`Ambiguous identifier`が直りました。別名と元の型は1つの型として扱われて、元の型が優先されます。直ったのは型の曖昧さだけです。関数や演算子の曖昧さ（3518。→ [SpatialMathTypes](SpatialMathTypes.md)の8）は別の問題として残っています。
+また、v44.00では、型を定義したモジュールと、その型の別名を定義したモジュールを両方usingしたファイルで出ていた`Ambiguous identifier`が直りました。別名と元の型は1つの型として扱われて、元の型が優先されます。直ったのは型の曖昧さだけです。関数や演算子の曖昧さ（3518。→ [2系統のSpatialMath](SpatialMathTypes.md)の8）は別の問題として残っています。
 
 ### 10. v43で変わった可視性と追加された名前
 v43で、リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるようになりました。そのため、アセットフォルダの名前がほかのファイルの名前とぶつかることがあります。衝突したら修飾子を付けるか、usingを見直しましょう。

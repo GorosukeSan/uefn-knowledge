@@ -83,11 +83,11 @@ realtime_clock_component<public> := class<final_super>(component):
 - Sending `Hide()` every second to all players outside the event period.
 - "Remembering" state and remaining time in saves or vars instead of recomputing from T (it drifts on mid-way joins and restarts).
 - Adding days back with "month = 30 days". Passing epoch seconds to a single-precision material parameter.
-- Waiting for another Manager to be ready with `Sleep(0.1)` (it does not guarantee order. Wait for a ready event; see [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)).
+- Waiting for another Manager to be ready with `Sleep(0.1)` (it does not guarantee order. Wait for a ready event; see [Finding a Manager / Registry and declaring dependencies](ManagerAndRegistryLookup.md)).
 
 ## Related
-- [EventHubAndActionPlugins](EventHubAndActionPlugins.md)
-- [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)
+- [Plugin-style extension with a root component plus descendant Actions / public events](EventHubAndActionPlugins.md)
+- [Finding a Manager / Registry and declaring dependencies](ManagerAndRegistryLookup.md)
 - [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)
 - [01_VerseLanguage/TimerAndPlayable](../01_VerseLanguage/TimerAndPlayable.md)
 - [01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)

@@ -148,7 +148,7 @@ It does not read the position with `GetPlaybackTime()`, because it returns `NaN`
 ### 5. Positions and Niagara values written every frame from Verse become steps. Keep smoothness on the client side
 - Values that Verse on the server writes every frame reach each client only at the network interval. Avoid moving an object from a sequence to Verse and writing its position every frame. Leave position movement to the Sequencer (interpolated on each client) and keep Verse to discrete operations such as turning visibility on and off.
 - A visibility toggle of only a few frames, or a very short scale change, may not reach the screen.
-- Niagara User values behave the same (7 in [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)).
+- Niagara User values behave the same (7 in [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)).
 
 ### 6. A trigger with "triggered by player" on also fires outside the sequence
 - If a trigger that shows and hides objects on a signal from the sequence is placed on a floor where players walk, stepping on it also fires it, because "triggered by player / by vehicle / by water" are on by default. This causes objects that should be hidden to appear again. For a trigger driven only by sequence signals, turn off the three triggers (the sequence's signals still work).
@@ -161,7 +161,7 @@ It does not read the position with `GetPlaybackTime()`, because it returns `NaN`
 - Trying to make smooth motion by writing positions every frame.
 
 ## Related
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)
+- [Character Animation Playback](CharacterAnimationPlayback.md)
+- [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)

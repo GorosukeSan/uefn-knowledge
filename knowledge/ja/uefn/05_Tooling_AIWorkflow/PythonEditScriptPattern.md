@@ -90,7 +90,7 @@ report = {"mode": MODE, "resolved": len(resolved), "unresolved": unresolved, "ch
 report                       # 最後の式 = MCP の結果
 ```
 
-ちなみに、`time.sleep`のような同期の待ちは、実行前にはじかれます。待ちが要る処理は`await`で書いてください（[PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)）。
+ちなみに、`time.sleep`のような同期の待ちは、実行前にはじかれます。待ちが要る処理は`await`で書いてください（[UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)）。
 
 ## やりがちな失敗
 - ラベルだけで対象を決める。
@@ -99,4 +99,4 @@ report                       # 最後の式 = MCP の結果
 - 変更スクリプトの中で、保存まで行う。
 
 ## 関連
-- [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)、[UefnPythonBasics](UefnPythonBasics.md)、[McpWriteVerification](McpWriteVerification.md)
+- [UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)、[UEFN Pythonの基本と制約](UefnPythonBasics.md)、[MCP書き込みの検証](McpWriteVerification.md)

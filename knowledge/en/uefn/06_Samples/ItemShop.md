@@ -187,7 +187,7 @@ Merging is deliberate here: if any one of them fails, neither the payment nor th
 
 ## Anti-patterns
 - A granter with no item registered grants nothing, so the player only loses coins.
-- The balance lasts for the session only. To keep it, use save data ([SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)).
+- The balance lasts for the session only. To keep it, use save data ([Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md)).
 
 ## Related
 - [Items and inventory](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)

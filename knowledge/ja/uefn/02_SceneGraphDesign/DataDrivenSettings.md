@@ -74,12 +74,12 @@ IDが重複した場合は両方とも登録から外します（無関係な正
 数え方は「初回 / 2回目以降」「再入場」のような時期ごとに変わります。時期の表を作ってから設計するのがオススメです。
 
 ### 6. 数ではなく「出来事」で発火させる
-実績・分析・報酬のルールは、「達成した」という出来事で発火させて、数の条件は持たせません。目標値を持つのは1つの`@editable`だけにして、ルールの名前にも数字を入れないでおきます（[SingleSourceOfTruth](SingleSourceOfTruth.md)の5）。
+実績・分析・報酬のルールは、「達成した」という出来事で発火させて、数の条件は持たせません。目標値を持つのは1つの`@editable`だけにして、ルールの名前にも数字を入れないでおきます（[入口・判定・設定値を1か所にする](SingleSourceOfTruth.md)の5）。
 
 ## やりがちな失敗
 一部の項目だけを設定entityから読んで、残りを各componentから読むことです。どこの値が効いているのか分からなくなります。範囲チェックを、Verseと外部ツールで別々に持つのも避けましょう。
 
 ## 関連
-- [SingleSourceOfTruth](SingleSourceOfTruth.md)
-- [EditableDesign](EditableDesign.md)
-- [ChildEntitiesAsData](ChildEntitiesAsData.md)
+- [入口・判定・設定値を1か所にする](SingleSourceOfTruth.md)
+- [@editableの設計](EditableDesign.md)
+- [子entityを設定データとして使う](ChildEntitiesAsData.md)

@@ -87,7 +87,7 @@ enable_all_component<public> := class<final_super>(component):
 - Up to v42, calling `Enable()` also played sounds and particles whose AutoPlay was off. The v43.00 release notes (breaking changes) state that this was fixed. Check that no code depends on the old behaviour.
 
 ### 4. Find devices by tag too
-`FindCreativeObjectsWithTag(tag)` → cast to the device type → take the nearest one, and so on (step 3 of [EditableDesign](EditableDesign.md)).
+`FindCreativeObjectsWithTag(tag)` → cast to the device type → take the nearest one, and so on (step 3 of [@editable design](EditableDesign.md)).
 - In v43, `creative_device` and `creative_object` also gained tag functions (`AddTag` / `ContainsTag` / `ContainsAnyTag` / `ContainsAllTags` / `RemoveTag` / `RemoveAllTags` / `RemoveAllTagsExcept`). In v43.00, a tag added from Verse is found by `FindCreativeObjectsWithTag` and is no longer found after `RemoveTag`. You can swap the role of a device or prop at runtime and pick it up with the same search.
 
 Giving tag classes a parent-child relation lets you search everything by the parent tag and a part by the child tag (for example, reset the whole stage by the parent, operate per section by the child). In v44.00, `ContainsTag` with the base type also succeeds on an entity that has a derived tag.
@@ -120,13 +120,13 @@ stage_query_component<public> := class<final_super>(component):
 ### 6. The receiving component tags itself
 - If you forget to add the tag in the editor, events such as input never arrive. The receiving component calls `Entity.AddTag(...)` at the top of `OnBeginSimulation` (in v43 an entity implements `has_tags`).
 - So that the sender does not depend on the order of `OnBeginSimulation`, it "collects the tagged entities when the first event arrives and caches them". It removes duplicates between editor tags and self-registered tags, sends once, and discards the cache in `OnEndSimulation`. Check in the startup log that the "number of destinations" equals the number of receivers.
-- As of v44.00 (checked in v43.12), MCP cannot write a tag (`tag_component`) to an entity. If the component calls `AddTag` on itself, no placement setting is needed (step 11 of [EditableDesign](EditableDesign.md)).
+- As of v44.00 (checked in v43.12), MCP cannot write a tag (`tag_component`) to an entity. If the component calls `AddTag` on itself, no placement setting is needed (step 11 of [@editable design](EditableDesign.md)).
 
 ## Anti-patterns
 - Not removing an added tag in OnEndSimulation.
 - Listing the targets of a bulk operation in code.
 
 ## Related
-- [EditableDesign](EditableDesign.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
+- [@editable design](EditableDesign.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [The Step pattern for game loops](GameLoopStepPattern.md)

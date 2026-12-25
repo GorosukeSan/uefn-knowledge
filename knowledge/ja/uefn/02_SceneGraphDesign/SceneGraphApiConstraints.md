@@ -27,13 +27,13 @@ digestは、ローカルのVerseプロジェクトの`Digests`配下や、`*.dig
 
 `AddComponents`やrarity componentの付け外しのようなロールバックできないAPIは、`<transacts>`の失敗コンテキストの中で呼ばないでください。
 
-`AddComponents`に渡すのは、そのentityを指定して作ったcomponentだけです。別のentityへの付け替えは、v44.00でサポート外です（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の6）。
+`AddComponents`に渡すのは、そのentityを指定して作ったcomponentだけです。別のentityへの付け替えは、v44.00でサポート外です（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の6）。
 
 `SetPresentableToPlayers`もエフェクト指定子が無いので、`<transacts>`や失敗コンテキストの中では呼べません。宣言は`(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`です。
 
 ### 3. レイキャストはFindSweepHits（点の掃引）で代用
 
-設定の効き方や相手の絞り方は、[Raycast](Raycast.md)にまとめています。ここでは、地面を探す例と、判定の細かい注意を紹介します。
+設定の効き方や相手の絞り方は、[レイキャストを飛ばす](Raycast.md)にまとめています。ここでは、地面を探す例と、判定の細かい注意を紹介します。
 
 ```verse
 # 自前ヘルパー（公式 API ではない）: E かその祖先が、キャラクターかプレイヤーなら成功する。キャラクターと持ち物の判定に使う
@@ -89,7 +89,7 @@ do:
 
 `FindOverlapHits`は床も重なりとして返すので、移動先の判定には向きません。足元の高さのレイは段差を壁と誤検出するので、高さを上げてください。
 
-v43のリリースノートでは、置いてあるentityを**動かした直後**は、同じフレームのOverlapやSweepに新しい位置が反映されるとされています。**同じフレームに追加した**entityの扱いは別です（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の4）。
+v43のリリースノートでは、置いてあるentityを**動かした直後**は、同じフレームのOverlapやSweepに新しい位置が反映されるとされています。**同じフレームに追加した**entityの扱いは別です（[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)の4）。
 
 静止する、当たらなくなる、といった物理の結果は、Sleepの秒数で待たないようにします。Sleepだけでは、物理とVerseのタイミングが揃わないことがあるからです。「条件をポーリングして、タイムアウトしたらfalse」の形にしましょう。
 
@@ -181,7 +181,7 @@ snap_to_ground_component := class<final_super>(component):
 
 派生で`CanInteract<override>(Agent)<decides><reads>`に条件を足します。`InteractMessage`もCanInteractで失敗させれば、「Cannot Interact」の文言自体が出ません。
 
-ただ、デフォルトの文字が出ることもあります。プレイヤー単位で確実に隠したい場合は、[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の3を見てください。状態でプロンプトを切り替えるなら、`InteractMessage<override>(Agent)<reads><decides>:message`を使います。
+ただ、デフォルトの文字が出ることもあります。プレイヤー単位で確実に隠したい場合は、[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)の3を見てください。状態でプロンプトを切り替えるなら、`InteractMessage<override>(Agent)<reads><decides>:message`を使います。
 
 人ごとのクールダウンは、`interactable_cooldown_per_agent`の`GetRemainingDurationForAgent(Agent)`と`SetRemainingDurationForAgent(Agent, 秒)`で読み書きします。どちらもv43の`<transacts>`の関数です。
 
@@ -199,7 +199,7 @@ snap_to_ground_component := class<final_super>(component):
 
 「下からすり抜けて上に乗れる」足場を作りたい場面があるかと思います。この場合は、メッシュは固いままにします。そして真下から上昇中のプレイヤーを、`fort_character.TeleportTo[]`で上面へ移してあげましょう。向きには今の視点（`GetGlobalViewTransform().Rotation`）を渡すと、カメラの向きが変わりません。
 
-`TeleportTo[]`は失敗することもあるので、着いた位置を確かめてください。キャラクターのentityに`SetGlobalTransform`を書いても移せます。どちらも、行き先が床から浮いていると引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。entityに書く場合は、カメラの向きも一緒に回ります（v44.00のリリースノート）。`GetGlobalTransform()`のRotationを残し、Translationだけ変えたtransformを渡しましょう。
+`TeleportTo[]`は失敗することもあるので、着いた位置を確かめてください。キャラクターのentityに`SetGlobalTransform`を書いても移せます。どちらも、行き先が床から浮いていると引き戻されることがあります（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。entityに書く場合は、カメラの向きも一緒に回ります（v44.00のリリースノート）。`GetGlobalTransform()`のRotationを残し、Translationだけ変えたtransformを渡しましょう。
 
 ### 11. メッシュをNPCのナビに含めるか（`CanAffectNavigation`、v43）
 
@@ -209,7 +209,7 @@ digestの説明では、trueのメッシュのコリジョンがAIのナビに�
 
 見た目だけの小物のように、NPCに避けさせなくてよい物でfalseにします。
 
-v44.00では、経路そのものをVerseで求める`(entity).FindPath`（`/Verse.org/Navigation`、`@experimental`）も入りました。詳しくは[NavigationFindPath](NavigationFindPath.md)です。
+v44.00では、経路そのものをVerseで求める`(entity).FindPath`（`/Verse.org/Navigation`、`@experimental`）も入りました。詳しくは[Scene Graph Navigationの経路探索](NavigationFindPath.md)です。
 
 ### 12. 自前の当たり判定はレベルのStaticMeshを拾わない
 
@@ -243,7 +243,7 @@ v44.00から、新しく作るentityやprefabの名前はVerseの識別子の規
 
 ### 14. 公式ドキュメント・リリースノートの補足
 
-- **interactableの修正（v44.00）**: 距離の外から使える、開始前に無効にすると有効にならない、実行時に足すと使えない、の3件です（[InteractableComponentFixes](InteractableComponentFixes.md)）。
+- **interactableの修正（v44.00）**: 距離の外から使える、開始前に無効にすると有効にならない、実行時に足すと使えない、の3件です（[interactable_componentの修正点と注意](InteractableComponentFixes.md)）。
 - **ポーンのentityの原点**: v44.00で、島の設定に原点（GroundかCenter）が足されました。新しい島はGround（足元）、既存の島はCenter（中心）がデフォルトです。キャラクターの位置から足元を出す式は、この設定で変わります。
 - **アセット由来のcomponentのクラス**は、アセットを取り込んだ後にVerseをビルドすると生成されます。ビルドにはVerseのcomponentが最低1つ必要です。クラスは`Assets.digest.verse`に出ます。
 - **entity prefab（インポート時のCreate Prefab）**: glTF / USD / FBX / OBJの取り込みで有効にすると（デフォルトでON）、階層を保ったprefabができます。**entity prefabは再インポートできません**。メッシュやテクスチャだけの変更は、そのアセットだけ再インポートしてください。階層が変わった場合は、取り込み直して新しいprefabを作ります。
@@ -256,9 +256,9 @@ v44.00から、新しく作るentityやprefabの名前はVerseの識別子の規
 標準componentと同じ役割のcomponentを自作することと、継承できない標準componentの派生を前提に設計することは、避けましょう。
 
 ## 関連
-- [Raycast](Raycast.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
-- [NavigationFindPath](NavigationFindPath.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
+- [レイキャストを飛ばす](Raycast.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)
+- [Scene Graph Navigationの経路探索](NavigationFindPath.md)
+- [componentのライフサイクル](ComponentLifecycle.md)

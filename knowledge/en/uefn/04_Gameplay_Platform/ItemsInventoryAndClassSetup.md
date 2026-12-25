@@ -50,8 +50,8 @@
 - **For equipment that occupies several slots (such as both hands), set `ExtraSockets`.** If it is empty, using the right hand does not enter the exclusivity check, it can be worn together with right-hand equipment, and one silently comes off. The fix is to put the right hand in `ExtraSockets`. Equipment spanning two slots needs both the extra slot and the powerup device (for the extra part), and if only one is empty only one hand gets it (this also happens when an unsaved reference comes back).
 - How to check: build, in one batch with MCP, a table comparing the `Socket` / `ExclusivityIndex` of all equipment with the device settings.
 - Things you `Pickup` directly from outside the equipment system (such as a held prop) replace the equipment-side appearance and do not come back when stowed. Before bringing it out, remove the overlapping equipment's appearance, and reattach it when stowed.
-- Classic device settings come as "a value and `<name>_Override`", and if `_Override` stays off, writing the value still leaves the default ([ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)).
-- For handling custom items after handing them out, such as save data, team changes, drops and holding → [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md).
+- Classic device settings come as "a value and `<name>_Override`", and if `_Override` stays off, writing the value still leaves the default ([Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)).
+- For handling custom items after handing them out, such as save data, team changes, drops and holding → [Retaining, holding and drop control for custom items](CustomItemRetentionAndDrop.md).
 
 ### 9. Rarity and appearance settings (v43.00 to v43.12)
 - Set the rarity of a Fortnite item by putting a value such as `FortniteRarities.Epic` into `Rarity` of its `rarity_component`. Prefer these over the `/Verse.org/SceneGraph` classes such as `epic_rarity{}`.
@@ -61,7 +61,7 @@
 ### 10. `AddItem` vs `AddItemDistribute`, and the number of hotbar slots
 - `inventory_component.AddItem` puts the item only into that inventory and does not look at child inventories. `AddItemDistribute` searches child inventories too for a place. A player's inventory is split into child inventories such as weapons, building and harvesting tools.
 - Whether it goes into the weapon hotbar is affected by `item_component.Categories`. An item without the `WorldItem` category goes into the weapon hotbar only when there is no other room. If it "does not show in the hotbar", check the categories.
-- The number of hotbar slots can be changed with `fort_inventory_weapon_hotbar_component.SetMaxSlots(count)`. Find the component with `FindDescendantComponents` as in 2 ([InventorySlots](InventorySlots.md)).
+- The number of hotbar slots can be changed with `fort_inventory_weapon_hotbar_component.SetMaxSlots(count)`. Find the component with `FindDescendantComponents` as in 2 ([Adding more weapon hotbar slots](InventorySlots.md)).
 
 ### 11. Putting a template ability (`fort_template_ability`) on an item
 - The official docs give these steps in the editor. Enable Scene Graph and Custom Items and Inventory in the project settings.
@@ -136,6 +136,6 @@ starting_item_component<public> := class<final_super>(component):
 - Handing out items while leaving `AllowMergeItems` at its default.
 
 ## Related
-- [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [Retaining, holding and drop control for custom items](CustomItemRetentionAndDrop.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)

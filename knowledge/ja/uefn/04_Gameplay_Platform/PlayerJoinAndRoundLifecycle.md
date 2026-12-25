@@ -134,7 +134,7 @@ Scene Graphなら、player_managerがプレイヤーごとにslot entityを作�
 
 ラウンド開始で、既存プレイヤーに`player_joined_event`のような自前の参加通知を再送する設計があります。この場合、通知を受けて報酬やアイテムを渡す処理は二重付与になります。「このセッションで付与済みか」は別に持っておきましょう。
 
-同じように、ラウンド終了で全員に`player_left_event`のような退出通知を送ると、それで区切った滞在時間などはラウンドごとに数え直しになります。本当の退出は`Playspace.PlayerRemovedEvent()`で取ります（[PlayerLeaveCleanup](PlayerLeaveCleanup.md)）。
+同じように、ラウンド終了で全員に`player_left_event`のような退出通知を送ると、それで区切った滞在時間などはラウンドごとに数え直しになります。本当の退出は`Playspace.PlayerRemovedEvent()`で取ります（[プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)）。
 
 ### 7. 参加直後の初期化を2段に分ける
 
@@ -155,7 +155,7 @@ Scene Graphなら、player_managerがプレイヤーごとにslot entityを作�
 
 直したときはログを残して、元の取りこぼしを探す手がかりにします。
 
-周期的な再Addは入力を乱すおそれがあるので、キャラクターの出現などのきっかけでだけ行います。Mappingの付け外しの方針は、[InputAndInteractionDevices](InputAndInteractionDevices.md)の2にあります。参加直後の状態の取りこぼしは、読み取る側にエラーログがあるかと、同じサーバーで正常な人がいるかで切り分けます（[PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md)の7）。
+周期的な再Addは入力を乱すおそれがあるので、キャラクターの出現などのきっかけでだけ行います。Mappingの付け外しの方針は、[入力・インタラクトのデバイスとcomponent](InputAndInteractionDevices.md)の2にあります。参加直後の状態の取りこぼしは、読み取る側にエラーログがあるかと、同じサーバーで正常な人がいるかで切り分けます（[実機検証とログの取り方](PlaytestVerificationAndLogging.md)の7）。
 
 ### 9. 「全員のロードが終わったら始める」は、サーバーで画面を閉じた時点を代わりにし、必ず上限を付ける
 
@@ -198,9 +198,9 @@ digestの説明では、`fort_round_manager.RoundNumber`は、最初のラウン
 `GetPlayers()`の走査だけでサブスクライブしないと、途中参加者が無視されます。逆に、サブスクライブだけして既存プレイヤーを走査しないのも抜けになります。後始末をOnEndSimulationにだけ書いたり、参加直後に一度だけ`GetPlayerInput[]`やCharacterを取って失敗したら諦めたり、という書き方にも気を付けてください。
 
 ## 関連
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [InputAndInteractionDevices](InputAndInteractionDevices.md)
-- [PlaytestVerificationAndLogging](PlaytestVerificationAndLogging.md)
+- [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
+- [プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)
+- [入力・インタラクトのデバイスとcomponent](InputAndInteractionDevices.md)
+- [実機検証とログの取り方](PlaytestVerificationAndLogging.md)
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)

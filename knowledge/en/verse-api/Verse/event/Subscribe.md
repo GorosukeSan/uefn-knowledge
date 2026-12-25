@@ -37,7 +37,7 @@ lap_counter_component<public> := class<final_super>(component):
             Print("best lap: {LapSeconds}")
 ```
 
-The function takes one `int` for `event(int)` and nothing for `event()`. To pass something extra such as an index, make a small class that holds the value and register its method ([SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
+The function takes one `int` for `event(int)` and nothing for `event()`. To pass something extra such as an index, make a small class that holds the value and register its method ([Managing the cancelable from Subscribe](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ## Behavior and notes
 Do not discard the return value; keep it in a variable. Without it there is no way to unregister, and if you subscribe again every round, the function runs two, three times and more.

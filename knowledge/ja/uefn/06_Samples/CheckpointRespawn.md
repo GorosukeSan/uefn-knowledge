@@ -96,7 +96,7 @@ stage_listener := class:
 `Key <> Player`は`for`の条件に置いています。外れた要素にすることが何も無いからです。mapへの`set`は失敗することがある式なので、本体で`if`に包みます。条件は選ぶだけ、書き換えは本体、という分け方です。
 
 ### 人を鍵にする
-記録の鍵は`player`で、キャラクターではありません。復帰するとキャラクターのentityは別の物に替わりますが、`player`は同じままなので、倒れた後も続きの区間から数えられます（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。セーブはしていないため、記録はそのセッションの中だけです。
+記録の鍵は`player`で、キャラクターではありません。復帰するとキャラクターのentityは別の物に替わりますが、`player`は同じままなので、倒れた後も続きの区間から数えられます（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。セーブはしていないため、記録はそのセッションの中だけです。
 
 ## 置き方
 
@@ -127,7 +127,7 @@ if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
 
 ### 倒さずに、落ちたらすぐ戻したい
 
-倒れる前に位置を移す形は[FallReset](FallReset.md)を使ってください。
+倒れる前に位置を移す形は[落ちたら最後に立っていた場所へ戻す](FallReset.md)を使ってください。
 
 ## 気をつけること
 
@@ -136,4 +136,4 @@ if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
 - デバイスが無効の間の`Register`は無視されます（[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md)）。
 
 ## 関連
-[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) ／ [FallReset](FallReset.md) ／ [TeleportGate](TeleportGate.md)
+[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) ／ [落ちたら最後に立っていた場所へ戻す](FallReset.md) ／ [行き来できるワープゲート](TeleportGate.md)

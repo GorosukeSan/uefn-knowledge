@@ -1,7 +1,7 @@
 # UnrealEngine（`/UnrealEngine.com`）の API 目次
 
 > 要約: 画面の部品、体力、アイテム、会話など、Verseの型と関数の一覧です。`/UnrealEngine.com`の中を、モジュールごとに並べています。
-> 対象: UEFN v44.10 ／ モジュール:
+> 対象: UEFN v44.10
 
 ## `/UnrealEngine.com/Progression`
 - [entitlement_quest_reward](entitlement_quest_reward/README.md)（class、関数 1） — クエストの報酬として、entitlementを渡します。

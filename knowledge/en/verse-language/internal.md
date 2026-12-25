@@ -52,4 +52,4 @@ internal_demo_device := class(creative_device):
 - Making fields of a `class<internal>` `<private>`.
 
 ## Related
-[public](public.md) / [private](private.md) / [protected](protected.md) / [scoped](scoped.md) / [AccessSpecifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md)
+[public](public.md) / [private](private.md) / [protected](protected.md) / [scoped](scoped.md) / [Access specifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md)

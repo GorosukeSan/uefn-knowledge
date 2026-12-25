@@ -1,7 +1,7 @@
 # UnrealEngine (`/UnrealEngine.com`) API index
 
 > Summary: Verse types and functions for widgets, health, items, conversations and more, listed by module under `/UnrealEngine.com`.
-> Applies to: UEFN v44.10 | Module:
+> Applies to: UEFN v44.10
 
 ## `/UnrealEngine.com/Progression`
 - [entitlement_quest_reward](entitlement_quest_reward/README.md) (class, 1 function) — Gives an entitlement as a quest reward. The giving is already written; you only choose what and how many.

@@ -80,7 +80,7 @@ def set_size_box(size_box, width, height):
 
 ### 7. UMG elements MCP cannot handle
 - Tracks and keys of UMG animations (Render Transform keys cannot even be read), as of v43.
-- Getting an image of a WBP: `CaptureAssetImage` does not support WBPs. Passing a WBP to `SemanticSearchToolset.RenderToolset.RenderAsset` returns an image (measured on v43.x; [McpCapabilityMatrix](McpCapabilityMatrix.md), [03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)). For things other than WBPs, such as the designer screen, use window capture ([VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)).
+- Getting an image of a WBP: `CaptureAssetImage` does not support WBPs. Passing a WBP to `SemanticSearchToolset.RenderToolset.RenderAsset` returns an image (measured on v43.x; [What MCP can and cannot do](McpCapabilityMatrix.md), [03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)). For things other than WBPs, such as the designer screen, use window capture ([Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)).
 
 ### 8. WBPs created through MCP and Verse fields (procedure that recovered on v43.10-v43.12)
 - **For a WBP created through MCP, `VerseClassFields` is not written into the `.uasset` unless you open it in the editor, compile and re-save.** The build passes then because of the class information in editor memory, but the `.uasset` has no `VerseClassSettings` / `VerseClassFields`. After restarting UEFN, the startup compile fails with `3506 Unknown member <field> in <WBP>`. The level then loads with the Verse class still a placeholder, and UEFN can crash with `Serial size mismatch` on a different entity. A compile is not treated as "unsaved" and is not a save target.
@@ -95,7 +95,7 @@ path = "/Game/MyProject/UI/WBP_Example"  # replace with your own WBP path
 unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 ```
 
-`EditorAssetLibrary` is an old library and is listed as deprecated in [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md). It is used here in the form that was run in UEFN.
+`EditorAssetLibrary` is an old library and is listed as deprecated in [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md). It is used here in the form that was run in UEFN.
 
 - **Changing WBP class defaults** (`bIsFocusable` / `desiredFocusWidget` and so on): set them with `ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`, then Compile -> save.
 - **When adding a Verse field, new fields of types such as `color` / `material` need an initial value where the widget is constructed** (otherwise 3600 on the construction side). If you make an icon a texture parameter of a material, circular clipping can also be done on the material side.
@@ -114,4 +114,4 @@ unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 - Removing a field with only `RemoveVerseField` and leaving its View Binding.
 
 ## Related
-- [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md), [03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md), [VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)
+- [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md), [03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md), [Verifying placement and appearance with MCP image capture](VisualReviewWithMcpCapture.md)

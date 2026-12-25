@@ -88,7 +88,7 @@ This device prints the position with one prefix from arrival to a few seconds la
 - For a bug that code reading cannot pin down, prepare variants with features removed step by step (by rarity, for items) all at once from the start and try them in turn. Reject a hypothesis when it disagrees with the result table, and narrow down the cause (→ [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md), item 7).
 - For a bug where the broken state does not recover within a session, use a fresh session for each try and try the variant expected not to break first.
 - Keep trial changes separate on the assumption that they will be rolled back, and record only the fixes to keep externally before reverting (→ [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md), item 7). Leave one line in the change history for a trial that did not work, to prevent retrying it.
-- **Hand out test items after the round starts**. Inventory is reset at round start, so items handed out right after joining the island disappear ([ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md), item 14). For "it was not given", first check whether the grant succeeded from the log timestamps.
+- **Hand out test items after the round starts**. Inventory is reset at round start, so items handed out right after joining the island disappear ([Granting items, inventory, class setup and equipment VFX](ItemsInventoryAndClassSetup.md), item 14). For "it was not given", first check whether the grant succeeded from the log timestamps.
 
 ### 10. Use the Esc sidebar and game menu to make testing easier
 - According to the official docs, Esc opens the sidebar. The game menu on an island (Create mode) has **Team Select** (choose your own team; in team-battle tests you can put yourself on another team and try it in Play mode), **Respawn**, **Island Settings**, **Back to Hub** and **Start Game**.
@@ -101,6 +101,6 @@ This device prints the position with one prefix from arrival to a few seconds la
 ## Related
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [Player join and round-boundary lifecycle](PlayerJoinAndRoundLifecycle.md)
+- [In-island transactions](EntitlementsAndOffers.md)
 - [05_Tooling_AIWorkflow/ErrorLogIndex](../05_Tooling_AIWorkflow/ErrorLogIndex.md)

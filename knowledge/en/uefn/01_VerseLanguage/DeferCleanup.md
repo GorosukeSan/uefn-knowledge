@@ -117,6 +117,6 @@ RunRound()<suspends>:void =
 - Writing cleanup only at the end of the normal path.
 
 ## Related
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
+- [Using race / sync / branch and where they bite](RaceSyncBranch.md)
+- [Concurrency rules](ConcurrencyRules.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)

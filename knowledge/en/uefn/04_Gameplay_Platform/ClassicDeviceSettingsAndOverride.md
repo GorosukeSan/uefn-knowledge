@@ -8,7 +8,7 @@
 - Writing only the value with Python's `set_editor_property` leaves no `_Override`, so the field looks set but has no effect.
 - Tools that write device settings may reject some fields with "allowed values are empty", or change fields other than the one written.
 - A setting that is "on by default for the device" affects unintended targets just by placing the device in the level.
-- Tool names change between versions (in v44.00 `DeviceToolset` was replaced by `CreativeDeviceTools.CreativeDeviceSubsystem` and others; [ApiVersionMigration](ApiVersionMigration.md)). The procedures on this page use the v43.x names.
+- Tool names change between versions (in v44.00 `DeviceToolset` was replaced by `CreativeDeviceTools.CreativeDeviceSubsystem` and others; [API migration when updating UEFN versions](ApiVersionMigration.md)). The procedures on this page use the v43.x names.
 
 ## Solution
 
@@ -40,11 +40,11 @@
 ### 5. Suspect settings that are on by default
 - **A trigger's "Triggered by Player / by Vehicle / by Water" are on by default**. A trigger meant to run only on a signal from a sequence (for example, bringing props in and out) also fires when a passing player steps on it if it sits on the floor in the middle of the area. For triggers driven only by sequence signals, turn off all three activation options.
 - **Third Person Controls has `AddToPlayersOnStart` on by default** and unintentionally applies to everyone. If you only want it during certain scenes, turn it off.
-- When reusing a camera device made for another purpose, recheck for settings specific to the original purpose (such as hide player) ("shared camera-control devices" in [CameraDevicesForPublishing](CameraDevicesForPublishing.md)).
+- When reusing a camera device made for another purpose, recheck for settings specific to the original purpose (such as hide player) ("shared camera-control devices" in [Can you publish it?](CameraDevicesForPublishing.md)).
 
 ### 6. Things that can only be changed in the class designer or island settings
 - **Nameplate distance above other players' heads**: as of v43.12 there is no switching API in Verse (not in `hud_element_identifier` either). It remains even if you hide the standard HUD (it is not a HUD element). It is set in island settings and the class designer, and according to the tooltip the name setting takes effect on the class of the "player being seen". The maximum selectable distance is in 10 m steps. Compute the distance to the neighboring stand from positions read via MCP and pick a value that does not include the neighbor.
-- **Item drop permission (`bAllowItemDrop`)**: it exists in the class designer, but as of v43.12 Verse has no API that decides "can it be dropped" → section 2 of [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md).
+- **Item drop permission (`bAllowItemDrop`)**: it exists in the class designer, but as of v43.12 Verse has no API that decides "can it be dropped" → section 2 of [Retaining, holding and drop control for custom items](CustomItemRetentionAndDrop.md).
 
 ### 7. Notes on individual devices
 - **Shape of grind rails**: the `Spline` visible in the editor is for display; what is sent to the game is the actor's `SplinePoints` (an array of `SplinePoint_Serializable`, relative to the actor; initially a straight line of two points from 0 to 1000 cm). Editing the spline with Python left it straight in a live session. Rewrite `SplinePoints` including point count and tangents (custom tangent = section angle × radius).
@@ -75,7 +75,7 @@
 - Placing a trigger meant to be driven only by sequence signals where it can be stepped on with its activation options still on.
 
 ## Related
-- [CameraDevicesForPublishing](CameraDevicesForPublishing.md)
-- [CustomItemRetentionAndDrop](CustomItemRetentionAndDrop.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [Can you publish it?](CameraDevicesForPublishing.md)
+- [Retaining, holding and drop control for custom items](CustomItemRetentionAndDrop.md)
+- [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)

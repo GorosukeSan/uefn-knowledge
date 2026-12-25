@@ -52,16 +52,16 @@ zone_state_component<public> := class<final_super>(component):
 - Adding and removing input mappings for UI follows the same reference-counting scheme.
 
 ### 4. Hierarchical IDs
-An ID component joins the ID component of the nearest parent entity with `.` to make an ID such as `Group.Item`. If you put an entity without an ID component in between, the prefix is lost. Always change the ID of a duplicated placement. Hold references on the referencing side as entity references ([EditableDesign](EditableDesign.md)).
+An ID component joins the ID component of the nearest parent entity with `.` to make an ID such as `Group.Item`. If you put an entity without an ID component in between, the prefix is lost. Always change the ID of a duplicated placement. Hold references on the referencing side as entity references ([@editable design](EditableDesign.md)).
 
 ### 5. Report changes as differences
 A reporter that receives a state-update event sends the difference from the previous set as entered / exited. Even if one notification is missed, the next one brings it back to consistency.
 
 ### 6. Delivery goes through two routes, scene_event and a public event
-A scene_event that is cached on tagged entities and sent does not reach runtime-created entities, so provide a public `event(tuple(player, []string))` alongside it ([SceneEventRouting](SceneEventRouting.md)).
+A scene_event that is cached on tagged entities and sent does not reach runtime-created entities, so provide a public `event(tuple(player, []string))` alongside it ([Routing scene_event](SceneEventRouting.md)).
 
 ### 7. Alternative: an enum state plus a change event
-Another approach is to give each per-player controller a `player_state` enum and a `StateChangedEvent`. It cannot hold several states at once, but it is simple ([PerPlayerEntityPattern](PerPlayerEntityPattern.md)).
+Another approach is to give each per-player controller a `player_state` enum and a `StateChangedEvent`. It cannot hold several states at once, but it is simple ([Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)).
 
 ### 8. A tag on the agent survives respawn
 - In v44.10, the character entity (`Agent.GetFortCharacter[].GetEntity[]`) is replaced by another entity on respawn and its tags do not carry over. The tag on the agent stays. Put state that must survive respawn on the agent, and state of the current body on the character.
@@ -104,6 +104,6 @@ shop_state_component := class<final_super>(component):
 - Forgetting to remove a state ID on the leave and respawn paths.
 
 ## Related
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
-- [SceneEventRouting](SceneEventRouting.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)
+- [Routing scene_event](SceneEventRouting.md)
+- [Designing area detection](VolumeZoneDesign.md)

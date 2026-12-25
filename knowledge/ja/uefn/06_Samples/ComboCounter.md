@@ -138,7 +138,7 @@ combo_button_component<public> := class<final_super>(component):
 
 `combo_counter_component`は「何回続いているか」と「何倍か」だけを決めます。何を成功とみなすか、何点入れるかは呼ぶ側の仕事です。敵を倒す、コインを取る、的に当てる、のどれでも`AddSuccess`を呼べば使えます。
 
-使った後に待たせたい場合は、反対の仕組みの[CooldownPerPlayer](CooldownPerPlayer.md)を選んでください。
+使った後に待たせたい場合は、反対の仕組みの[ボタンを押した人ごとに待ち時間を付ける](CooldownPerPlayer.md)を選んでください。
 
 ## 解説
 ### 成功のたびに、切れる時刻だけを書き換える
@@ -162,7 +162,7 @@ combo_button_component<public> := class<final_super>(component):
 ```
 眠っている間に成功があると、起きた時点で期限が先に延びています。残りを引き直して、その分だけもう一度眠ります。延びていなければ残りは0以下なので、ループを抜けます。
 
-成功の合図を`event`で送り、`race`で`Sleep`と競わせる書き方でも作れます。時刻を持つ書き方なら、合図を待っていない瞬間に来た成功も落としません。`Signal`はためておかれないためです（[EventAndTaskSemantics](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+成功の合図を`event`で送り、`race`で`Sleep`と競わせる書き方でも作れます。時刻を持つ書き方なら、合図を待っていない瞬間に来た成功も落としません。`Signal`はためておかれないためです（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ### 切る前に、自分のコンボかを確かめる
 ```verse
@@ -258,8 +258,8 @@ mapのキーは`player`なので、復帰で体が替わってもコンボは続
 `BreakCombo`の`Forget(Player)`の前で`RecordBest(Player, State.Count)`を呼びます。`Forget`はコンボが切れるたびに通るので、最高記録はそこでは消しません。抜けた人の記録は、`PlayerRemovedEvent`に別の関数をサブスクライブして消してください。
 
 ## 気をつけること
-- このサンプルの得点は、ログに出すだけです。画面に出す場合は[ScoreHud](ScoreHud.md)の`AddScore`のような入口に渡してください。
-- `Sleep`は指定の時間が過ぎた後の更新で戻るので、切れるのは期限のちょうどその瞬間より少し後です（[FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。
+- このサンプルの得点は、ログに出すだけです。画面に出す場合は[プレイヤーごとの得点を画面に出す](ScoreHud.md)の`AddScore`のような入口に渡してください。
+- `Sleep`は指定の時間が過ぎた後の更新で戻るので、切れるのは期限のちょうどその瞬間より少し後です（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 - `Round[]`は、ちょうど0.5のとき偶数の側に丸めます。必ず切り上げたい場合は[Round](../../verse-api/Verse/Verse/Round.md)を見てください。
 - ラウンドが変わるときに0から始めたい場合は、全員に`BreakCombo`を呼びます。
 

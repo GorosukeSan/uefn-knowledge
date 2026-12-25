@@ -92,4 +92,4 @@ failure_demo_device := class(creative_device):
 UEFNのPrintは`<transacts>`なので、`if`の条件に書けます。
 
 ## 関連
-[decides](decides.md) ／ [if](if.md) ／ [logic](logic.md) ／ [option](option.md) ／ [effects](effects.md) ／ [FailableRollback](../uefn/01_VerseLanguage/FailableRollback.md) ／ [FailableIdioms](../uefn/01_VerseLanguage/FailableIdioms.md)
+[decides](decides.md) ／ [if](if.md) ／ [logic](logic.md) ／ [option](option.md) ／ [effects](effects.md) ／ [失敗コンテキストでのロールバック](../uefn/01_VerseLanguage/FailableRollback.md) ／ [失敗式の小さなイディオム](../uefn/01_VerseLanguage/FailableIdioms.md)

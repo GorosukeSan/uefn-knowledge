@@ -7,7 +7,7 @@
 
 raceとrushはキーワード1つの違いですが、負けた枝の扱いが逆です。また、branchで始めた保存処理は、branchを書いた関数や呼び出し元のタスクが終わったときに、途中でキャンセルされることがあります。
 
-中断点の無い長いループは、キャンセルしても最後まで走ります。並行式の枝に書いた`return`が、その枝だけでなく関数全体から戻ることもあります。実装の形は[RaceSyncBranch](RaceSyncBranch.md)にまとめています。
+中断点の無い長いループは、キャンセルしても最後まで走ります。並行式の枝に書いた`return`が、その枝だけでなく関数全体から戻ることもあります。実装の形は[race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)にまとめています。
 
 ## 規則
 
@@ -27,7 +27,7 @@ raceとrushはキーワード1つの違いですが、負けた枝の扱いが�
 
 BPVMでは後ろの枝も最初の中断点まで走っていましたが、今はVerse VMでもBlueprint VMでも開始されません。「全部の枝の冒頭は必ず走る」という前提でコードを書かないようにしてください。
 
-待つはずの関数がすぐ終わって、race全体が一瞬で終わる事故はこれが原因です（対策は[RaceSyncBranch](RaceSyncBranch.md)の1）。
+待つはずの関数がすぐ終わって、race全体が一瞬で終わる事故はこれが原因です（対策は[race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)の1）。
 
 ### 3. raceの結果型
 
@@ -82,7 +82,7 @@ answer_wait_component<public> := class<final_super>(component):
 
 spawnはsuspendsを、ifの条件は失敗を吸収してくれます。即時関数から非同期処理を始められるのはこのためです。即時の文脈に`Sleep` / `Await` / `race` / `branch`などを直接書くと、v44.10の型チェッカーでは3512になります。
 
-ちなみに、spawnの本体は、最初の待機まではその場で走ってから呼び出し元に戻ります（[SpawnGenerationGuard](SpawnGenerationGuard.md)の4）。
+ちなみに、spawnの本体は、最初の待機まではその場で走ってから呼び出し元に戻ります（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)の4）。
 
 パラメトリックな（型パラメータを取る）`<suspends>`関数を`spawn`で呼んだときの不具合は、リリースノートによるとv44.00で修正されています。
 
@@ -104,7 +104,7 @@ branchの本体に`return`や`break`を書くと3556になります。branchの�
 | `branch`の中の`return` / `break` | 3556の`return and break are disallowed in branch` |
 | `loop`の中の`race`の枝に書いた`break` | 3581の`break is not in a breakable context`（並行式の枝はloopの外扱いです） |
 
-枝に直接書いた`return`は、並行式を放り出して、囲んでいる関数から戻ります。始まっていた枝のdeferは実行され（Verse VMを使わないセッションでの例外は[DeferCleanup](DeferCleanup.md)の4）、未開始の枝は飛ばされ、並行式より後ろのコードも実行されません。UEFNの外のVerse実行環境でraceの枝から`return`すると、この通りの動きになりました。
+枝に直接書いた`return`は、並行式を放り出して、囲んでいる関数から戻ります。始まっていた枝のdeferは実行され（Verse VMを使わないセッションでの例外は[deferによる後片付けの一元化](DeferCleanup.md)の4）、未開始の枝は飛ばされ、並行式より後ろのコードも実行されません。UEFNの外のVerse実行環境でraceの枝から`return`すると、この通りの動きになりました。
 
 一方、枝から呼んだ関数の中の`return`は、その関数から戻るだけで、並行式はそのまま続きます。
 
@@ -141,9 +141,9 @@ loopの中でraceの結果を見て抜ける形です。枝の中ではbreakせ�
 
 キャンセルが確認されるのは、中断点（`Sleep`、suspends関数の呼び出し、構造化並行式への出入り、`Await`で待っている間）だけです。中断点の無いforループは、キャンセルされても最後まで走ります。長い処理はループの中に`Sleep(0.0)`を入れてあげましょう。他のタスクに実行を譲る意味もあります。
 
-キャンセルは親から子へ伝わっていきます。キャンセルされた枝でもdeferは実行されます。ただし、Verse VMを使わないセッションでは、同じ関数の`race`・`sync`・`rush`で待っている間に止められると実行されません（[DeferCleanup](DeferCleanup.md)の4）。
+キャンセルは親から子へ伝わっていきます。キャンセルされた枝でもdeferは実行されます。ただし、Verse VMを使わないセッションでは、同じ関数の`race`・`sync`・`rush`で待っている間に止められると実行されません（[deferによる後片付けの一元化](DeferCleanup.md)の4）。
 
-`Sleep(0.0)`は次のtickまで待ちます（[FrameTimingAndSleep](FrameTimingAndSleep.md)）。また、`loop`には待機か`break` / `return`が1つは必要で、無いと3579（無限の即時ループ）になります。
+`Sleep(0.0)`は次のtickまで待ちます（[同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)）。また、`loop`には待機か`break` / `return`が1つは必要で、無いと3579（無限の即時ループ）になります。
 
 ### 9. 失敗コンテキストとsuspendsは混ぜられない
 
@@ -157,11 +157,11 @@ loopの中でraceの結果を見て抜ける形です。枝の中ではbreakせ�
 
 v44.10のセッションで、spawnしたタスクの中で`Err()`を呼ぶと、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも、`defer`を実行せずに止まりました。別のcomponentと別のデバイスのループは、エラーの窓を閉じるまで動いていました。窓で［はい］を押すと、ゲームが終わります。
 
-実行時エラーで止まる範囲は、場合によって違います。公式ドキュメントでは、止まるのはエラーが起きたデバイスのVerseで、ほかのデバイスは動き続けることがあり、この動きは今後変わる可能性がある、と説明されています。一方、v43.12で会話のAIに使えない型を渡したときは、セッションのVerseがすべて止まりました（[ConversationsAndPersonaNpc](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)）。ほかのデバイスが動き続ける前提では書かないようにしましょう。
+実行時エラーで止まる範囲は、場合によって違います。公式ドキュメントでは、止まるのはエラーが起きたデバイスのVerseで、ほかのデバイスは動き続けることがあり、この動きは今後変わる可能性がある、と説明されています。一方、v43.12で会話のAIに使えない型を渡したときは、セッションのVerseがすべて止まりました（[AIのNPCと会話](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md)）。ほかのデバイスが動き続ける前提では書かないようにしましょう。
 
 出典: https://dev.epicgames.com/documentation/fortnite/technical-performance-in-fortnite
 
-本番では使わない設計にして、使う場合はメッセージで原因を追えるようにしておきましょう（[OutcomeTypes](OutcomeTypes.md)の5）。
+本番では使わない設計にして、使う場合はメッセージで原因を追えるようにしておきましょう（[成否と理由の返し方](OutcomeTypes.md)の5）。
 
 ## やってしまいがちな書き方
 
@@ -170,10 +170,10 @@ v44.10のセッションで、spawnしたタスクの中で`Err()`を呼ぶと�
 枝の中の`return`で「その枝だけ終わる」と思ってしまうことや、loopの中のraceの枝で`break`してloopを抜けようとすること（3581）にも気を付けてください。
 
 ## 関連
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [SpawnGenerationGuard](SpawnGenerationGuard.md)
-- [DeferCleanup](DeferCleanup.md)
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [OutcomeTypes](OutcomeTypes.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)
+- [spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)
+- [deferによる後片付けの一元化](DeferCleanup.md)
+- [同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [成否と理由の返し方](OutcomeTypes.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

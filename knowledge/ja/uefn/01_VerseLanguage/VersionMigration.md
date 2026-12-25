@@ -25,20 +25,20 @@ v42.40 → v43.00のdigestの差分とリリースノート、実機での結果
 #### 2-1. 汎用APIと言語
 | 変更 | 内容 | 対応 |
 |---|---|---|
-| `event`のサブスクライブ | `event(t)`が`listenable(t)`を継承し、`Subscribe(Callback(:t):void)<transacts>:cancelable`を追加（`@available{MinUploadedAtFNVersion := 4300}`）。`event(int)` / `event()`でSubscribeでき、`listenable(int)`へも代入できる。Cancel後はコールバックが呼ばれない | Awaitループはそのまま使用可能。サブスクライブするならcancelableを保持（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)、[SubscriptionLifecycle](SubscriptionLifecycle.md)） |
-| `MakeProxyListenable` / `proxy_listenable` | `MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`。中身を隠してSignalさせない形。proxyのAwait / Subscribeは、元への直接のサブスクライブと同じタイミングで値を受け取る | 公開イベントは「非公開event ＋ 公開listenable」（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の3） |
+| `event`のサブスクライブ | `event(t)`が`listenable(t)`を継承し、`Subscribe(Callback(:t):void)<transacts>:cancelable`を追加（`@available{MinUploadedAtFNVersion := 4300}`）。`event(int)` / `event()`でSubscribeでき、`listenable(int)`へも代入できる。Cancel後はコールバックが呼ばれない | Awaitループはそのまま使用可能。サブスクライブするならcancelableを保持（→ [自前eventの待ち方](CustomEventsAndAwaitLoops.md)、[Subscribeのcancelable管理](SubscriptionLifecycle.md)） |
+| `MakeProxyListenable` / `proxy_listenable` | `MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`。中身を隠してSignalさせない形。proxyのAwait / Subscribeは、元への直接のサブスクライブと同じタイミングで値を受け取る | 公開イベントは「非公開event ＋ 公開listenable」（→ [自前eventの待ち方](CustomEventsAndAwaitLoops.md)の3） |
 | `agent_group.AddMember` / `RemoveMember` | 戻り値が`result(comparable, …_error)` → `result(void, …_error)`。リリースノートに記載なし | **戻り値を変数に受けるだけ、または`GetSuccess[]`で成否を見るだけなら直さなくて大丈夫**。成功値を`comparable`として使っていた場合だけ修正 |
 | `tag_view` / `GetTags` | `tag_view`と`creative_object_interface.GetTags()`に`@deprecated`（移行先は`has_tags`）。`tag_search_criteria`も非推奨 | 警告が出る。entity / creative objectの`has_tags`（`ContainsTag[型]`など）か`FindCreativeObjectsWithTag(型)`へ |
-| 配列の`Last[]` | `(Input:[]t).Last()<computes><decides>:t`（空なら失敗）と`Last(OffsetFromLast:int)`（`Length <= OffsetFromLast`か負で失敗）。`@available{4300}`。`[1,2,3].Last[]`=3、`Last[1]`=2、空配列と`Last[3]`は失敗 | 自作の`Last[]`拡張は3532 / 3518で衝突するので、名前を変える（→ [NameResolutionAndModules](NameResolutionAndModules.md)） |
+| 配列の`Last[]` | `(Input:[]t).Last()<computes><decides>:t`（空なら失敗）と`Last(OffsetFromLast:int)`（`Length <= OffsetFromLast`か負で失敗）。`@available{4300}`。`[1,2,3].Last[]`=3、`Last[1]`=2、空配列と`Last[3]`は失敗 | 自作の`Last[]`拡張は3532 / 3518で衝突するので、名前を変える（→ [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)） |
 | `clock` / `SecondsSinceEpochClock` | `clock := interface<computes><epic_internal>`、メソッドは`GetSeconds()<reads>:float`だけ。`SecondsSinceEpochClock:clock`はUnix秒で、`GetSecondsSinceEpoch()`と同じ値 | clockは`<epic_internal>`なので自作できない（3593）。経過時間は`GetSimulationElapsedTime()` |
-| `timer`（`@experimental`） | `timer := class(clock, playable)`。`@editable ReferenceClock:clock`、`@editable var PlayRate / StartSeconds / EndSeconds:float`、`SetSeconds(NewSeconds:float):void`、`GetSeconds<override><final>()<reads>:float`。`ReferenceClock := SecondsSinceEpochClock`で作成でき、終点で`StopEvent(Finished)`、Stopで開始値に戻る | 使い方は[TimerAndPlayable](TimerAndPlayable.md)。BuildAllで2304は出ないが、`@experimental`なので公開する島では使わない |
-| `playable`（`@experimental`） | `Play()` / `Pause()` / `Resume()` / `Stop()`（すべて`:void`、指定子なし）、`var<protected> IsPlaying<public>` / `IsPaused<public>:logic`、`PlayEvent` / `PauseEvent` / `ResumeEvent:listenable()`、`StopEvent:listenable(playable_stop_reason)`。実装側は`<protected>`の`SignalablePlayEvent`などをSignal。自作クラスで実装でき、サブスクライブ側に届く | `playable_stop_reason`は`enum<open>`（Explicit / Finished）なのでcaseに`_`が必要（→ [TimerAndPlayable](TimerAndPlayable.md)の4） |
+| `timer`（`@experimental`） | `timer := class(clock, playable)`。`@editable ReferenceClock:clock`、`@editable var PlayRate / StartSeconds / EndSeconds:float`、`SetSeconds(NewSeconds:float):void`、`GetSeconds<override><final>()<reads>:float`。`ReferenceClock := SecondsSinceEpochClock`で作成でき、終点で`StopEvent(Finished)`、Stopで開始値に戻る | 使い方は[timerとplayable](TimerAndPlayable.md)。BuildAllで2304は出ないが、`@experimental`なので公開する島では使わない |
+| `playable`（`@experimental`） | `Play()` / `Pause()` / `Resume()` / `Stop()`（すべて`:void`、指定子なし）、`var<protected> IsPlaying<public>` / `IsPaused<public>:logic`、`PlayEvent` / `PauseEvent` / `ResumeEvent:listenable()`、`StopEvent:listenable(playable_stop_reason)`。実装側は`<protected>`の`SignalablePlayEvent`などをSignal。自作クラスで実装でき、サブスクライブ側に届く | `playable_stop_reason`は`enum<open>`（Explicit / Finished）なのでcaseに`_`が必要（→ [timerとplayable](TimerAndPlayable.md)の4） |
 | `awaitable` | `<native>`が外れただけ（使い方は同じ） | なし |
-| `timeline_element.Order` | `/Verse.org/Timeline`の要素に`@editable Order:rational`。Begin / Updateは昇順、Endは降順 | → [TimerAndPlayable](TimerAndPlayable.md)の5 |
+| `timeline_element.Order` | `/Verse.org/Timeline`の要素に`@editable Order:rational`。Begin / Updateは昇順、Endは降順 | → [timerとplayable](TimerAndPlayable.md)の5 |
 | `Diagnostics.export_metadata` | `<epic_internal>`のattribute。自作コードに`@export_metadata`を書くと3593 | 使わない |
-| Items / Weaponsのentityクラス | 既存の約1400クラスから`<final>`が外れた（新規追加ではない）。Verseで継承して`AddEntities`が可能 | 継承しても武器のcomponentが付くとは限らない（→ [ClassAndTypeDesign](ClassAndTypeDesign.md)の6） |
-| フィールド初期化での参照 | 前に宣言した`<final>`で非`@editable`のフィールドを初期化式で参照可能 | → [ClassInitialization](ClassInitialization.md) |
-| persistent varの上限 | **プロジェクト全体で6個**、クラス以外の値のweak_mapは3個まで（3502）。リリースノートの「1モジュールあたり4 → 6」はモジュール単位に読めて誤解しやすい | → [WeakMapScopes](WeakMapScopes.md)の5 |
+| Items / Weaponsのentityクラス | 既存の約1400クラスから`<final>`が外れた（新規追加ではない）。Verseで継承して`AddEntities`が可能 | 継承しても武器のcomponentが付くとは限らない（→ [クラス・型の設計](ClassAndTypeDesign.md)の6） |
+| フィールド初期化での参照 | 前に宣言した`<final>`で非`@editable`のフィールドを初期化式で参照可能 | → [クラスの初期化](ClassInitialization.md) |
+| persistent varの上限 | **プロジェクト全体で6個**、クラス以外の値のweak_mapは3個まで（3502）。リリースノートの「1モジュールあたり4 → 6」はモジュール単位に読めて誤解しやすい | → [weak_mapのキー選び](WeakMapScopes.md)の5 |
 
 ##### 使用例: eventのサブスクライブと配列のLast
 
@@ -91,7 +91,7 @@ Progressionは、APIが再設計されました。`quest`が`objective`のサブ
 | クエスト生成時に`Collection`の初期化が必要 | 3600 |
 | `set Quest.Rewards` | 3509 |
 
-entitlement報酬の生成は通ります。questのJoin系は`result(void, []quest_error)`を返します（[OutcomeTypes](OutcomeTypes.md)）。
+entitlement報酬の生成は通ります。questのJoin系は`result(void, []quest_error)`を返します（[成否と理由の返し方](OutcomeTypes.md)）。
 
 実機では、`objective.Complete`は2回目もokを返して`OnComplete`がもう一度呼ばれます（冪等ではありません）。Activateしていなくても通ります。`progress_objective`も、ActivateしていなくてもRequiredProgressに届くとCompleteになります。完了の処理は、自分で1回に絞ってください。クエストの設計は04_Gameplay_Platformのページで紹介しています。
 
@@ -103,10 +103,10 @@ AIは、`navigatable` / `focus_interface` / `fort_leashable`が非推奨にな�
 
 interactableは、`OnStarted`が長押しの開始時に呼ばれるようになった破壊的変更があります。完了したときの処理は`SucceededEvent`へ移してください。`interactable_duration`の`InteractDuration` / `MaxSimultaneousInteractors`からは`@editable`が外れました。
 
-名前解決では、リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるようになりました。また、Verseマテリアルの継承で、修飾付きのメンバーアクセスがunknown memberになったり、同じ名前の拡張メソッドが衝突したりします。どちらもリリースノートで破壊的変更とされています（[NameResolutionAndModules](NameResolutionAndModules.md)）。
+名前解決では、リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるようになりました。また、Verseマテリアルの継承で、修飾付きのメンバーアクセスがunknown memberになったり、同じ名前の拡張メソッドが衝突したりします。どちらもリリースノートで破壊的変更とされています（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
 
 ### 3. 言語バージョンでの非推奨
-非推奨の書き方は、保存したときの警告として出て、言語バージョンを上げるとエラーになります。Version 1で非推奨になったのは、`set`の中の失敗する可能性がある式、区切りを混ぜた暗黙のブロック、識別子の`local`です（[PublishCompatibilityRules](PublishCompatibilityRules.md)）。
+非推奨の書き方は、保存したときの警告として出て、言語バージョンを上げるとエラーになります。Version 1で非推奨になったのは、`set`の中の失敗する可能性がある式、区切りを混ぜた暗黙のブロック、識別子の`local`です（[公開後の互換性の規則](PublishCompatibilityRules.md)）。
 
 標準ライブラリに名前が追加されただけでも、今あるコードが名前の衝突でビルドできなくなることがあります。
 
@@ -128,16 +128,16 @@ digestはローカルにあるので、公開リポジトリの更新を待た�
 3. ソースごと保存します。
 4. プロジェクトから削除して再ビルドし、エラーが0件に戻ったことを確かめます。
 
-この方法で、weak_mapの上限がリリースノートの記述（モジュール単位）と違い、プロジェクト全体で数えられることが分かりました（[WeakMapScopes](WeakMapScopes.md)の5）。v43.12まで、Verseファイルの書き込みとビルドのMCPツールセットは`VerseToolset.VerseToolset`（WriteFile / BuildAll）でした。
+この方法で、weak_mapの上限がリリースノートの記述（モジュール単位）と違い、プロジェクト全体で数えられることが分かりました（[weak_mapのキー選び](WeakMapScopes.md)の5）。v43.12まで、Verseファイルの書き込みとビルドのMCPツールセットは`VerseToolset.VerseToolset`（WriteFile / BuildAll）でした。
 
-最初のビルドでは、構文エラー1件がほかのエラーを隠すことがあります。直して再ビルドし、全部のエラーを見てから結論を出してください（[CompileErrorCodes](CompileErrorCodes.md)）。確認用フォルダの名前は英字で始めます。数字で始めると3005になります（[NameResolutionAndModules](NameResolutionAndModules.md)の7）。
+最初のビルドでは、構文エラー1件がほかのエラーを隠すことがあります。直して再ビルドし、全部のエラーを見てから結論を出してください（[コンパイルエラー番号と回避策](CompileErrorCodes.md)）。確認用フォルダの名前は英字で始めます。数字で始めると3005になります（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の7）。
 
 ### 5. v43.10〜v43.12で影響したもの
 Scene Graphのカメラ部品の`fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier`が`epic_internal`になりました（3593）。`AddModifier`の引数も`modifier(camera_state)`1つに変わっています（3509）。カメラ側の対応は[`SceneGraphCamera.md`](../03_UI_Presentation/SceneGraphCamera.md)などを見てください。
 
 実験的なAPIが一括で使えなくなったので、次の手順で移行します。
 1. digestの`@experimental`の宣言（230件）を機械的に拾い、全`.verse`と突き合わせて使用箇所を洗い出します（同じ名前の自作変数の誤検出は除きます）。
-2. 配置済みのcomponentが保存時に外れないように、クラス・`@editable`・enumは残して中身だけコメントアウトします（[PublishCompatibilityRules](PublishCompatibilityRules.md)の7）。
+2. 配置済みのcomponentが保存時に外れないように、クラス・`@editable`・enumは残して中身だけコメントアウトします（[公開後の互換性の規則](PublishCompatibilityRules.md)の7）。
 3. レベルとprefabの全entityで該当するcomponentが0件なのを読んで確かめ、BuildAllのエラーが0件になるのを確かめます。
 
 また、v43.00以降は、競合マーカー（`<<<<<<<` / `>>>>>>>`）がファイルに残るとビルドできません。元の版は、リビジョン管理の履歴で確かめましょう。
@@ -148,8 +148,8 @@ Scene Graphのカメラ部品の`fort_orbit_camera_modifier` / `fort_fixed_point
 #### 6-1. ビルドが壊れるもの
 | 変更 | 症状 | 対応 |
 |---|---|---|
-| `/Verse.org/SceneGraph`に`UI`モジュールが追加 | 自分の`UI`フォルダ（モジュール）を参照するファイルで`using { /Verse.org/SceneGraph }`もしていると3588（v43.12までは出ない） | `using { Parent.UI.Sub }`のように親から書くか完全修飾（→ [NameResolutionAndModules](NameResolutionAndModules.md)の9） |
-| `vector2` / `vector2i`が`/UnrealEngine.com/Temporary/UI`へ移動 | UIと`Temporary/SpatialMath`を両方usingしたファイルでvector2の関数・演算子が3518（v43.12までは出ない） | 片方のusingを外すか修飾（→ [SpatialMathTypes](SpatialMathTypes.md)の8） |
+| `/Verse.org/SceneGraph`に`UI`モジュールが追加 | 自分の`UI`フォルダ（モジュール）を参照するファイルで`using { /Verse.org/SceneGraph }`もしていると3588（v43.12までは出ない） | `using { Parent.UI.Sub }`のように親から書くか完全修飾（→ [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の9） |
+| `vector2` / `vector2i`が`/UnrealEngine.com/Temporary/UI`へ移動 | UIと`Temporary/SpatialMath`を両方usingしたファイルでvector2の関数・演算子が3518（v43.12までは出ない） | 片方のusingを外すか修飾（→ [2系統のSpatialMath](SpatialMathTypes.md)の8） |
 | 削除: `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier` | 3506 | v44.00時点では代わりなし |
 | 削除: `fort_skydive_component`の`TerminalVelocity` / `MaxLateralSpeed` / `LateralFriction`（とSet） | 3506（Unknown member） | `FreeFall*`と`Diving*`の2系統（例`FreeFallTerminalVelocity`、`DivingMaxLateralSpeed`）へ |
 | 削除: `weighted_loot_pool.Options` | 3506 | `AddOption` / `GetOptions` / `RemoveOption` |
@@ -168,12 +168,12 @@ v44.00のdigestの宣言に出ている変更です。
 | `basic_lootable_component.SourceLootPools`削除 | `AddLootPool` / `GetLootPools` / `RemoveLootPool` | 同上 |
 | Perception | `Get{Current}{Sight,Hearing,Touch}Data`削除。イベントの`Detector` / `DetectedEntity`などはhandle型（`entity_handle`など） | handleから`GetEntity[]`で取得。`MakeEntityHandle(entity)`を追加（`@experimental`） |
 | カメラ | `FarClippingPlaneDistance`削除、`NearClippingPlaneDistance`は`?float` | [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)を参照 |
-| `@experimental`が外れたもの | Scene Graphカメラ一式、HealthPipeline一式、`fort_locomotion` / `crouch` / `jump` / `glide` / `skydive` / `swim` / `down_but_not_out_component`、`modifier` / `modifier_stack` | 公開可能（リリースノート）→ [PublishCompatibilityRules](PublishCompatibilityRules.md) |
-| `/Verse.org/SpatialMath`版の多重定義 | `TeleportTo`、`agent.Respawn(transform)`、`GetGlobalViewTransform`、`keyframe_delta.DeltaTransform` | 変換せずに渡せる（→ [SpatialMathTypes](SpatialMathTypes.md)の1） |
+| `@experimental`が外れたもの | Scene Graphカメラ一式、HealthPipeline一式、`fort_locomotion` / `crouch` / `jump` / `glide` / `skydive` / `swim` / `down_but_not_out_component`、`modifier` / `modifier_stack` | 公開可能（リリースノート）→ [公開後の互換性の規則](PublishCompatibilityRules.md) |
+| `/Verse.org/SpatialMath`版の多重定義 | `TeleportTo`、`agent.Respawn(transform)`、`GetGlobalViewTransform`、`keyframe_delta.DeltaTransform` | 変換せずに渡せる（→ [2系統のSpatialMath](SpatialMathTypes.md)の1） |
 | `entity`が`origin`を実装、`(entity).IsInScene[]` | `@available{4400}` | → [`RuntimeEntityConstruction.md`](../02_SceneGraphDesign/RuntimeEntityConstruction.md) |
 
 #### 6-3. リリースノートだけのもの
-`/UnrealEngine.com/Temporary/SpatialMath`は非推奨です。永続化したvector3の型と`@editable`のvector3は、移行の前に[SpatialMathTypes](SpatialMathTypes.md)の9を読んでください。
+`/UnrealEngine.com/Temporary/SpatialMath`は非推奨です。永続化したvector3の型と`@editable`のvector3は、移行の前に[2系統のSpatialMath](SpatialMathTypes.md)の9を読んでください。
 
 componentの付け替え（構築したentity以外への`AddComponents`、entity間の移動）は、44.00ではエラーログ（`LogEntity: Error`）が出るだけです。リリースノートには、将来は禁止すると書かれています（[`OneComponentPerBasePerEntity.md`](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。
 
@@ -194,10 +194,10 @@ v44.10のdigestとリリースノートの内容です。
 
 | 変更 | 内容 | 対応 |
 |---|---|---|
-| `<predicts>`が使用可能 | メンバー関数に付けるとクライアントで即時に動き、サーバーが同じ関数を動かして確定。公平さに関わる処理は`dictate:`ブロック。`creative_device`には`@predicts_compatible`を追加 | 書き方と3512 → [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md) |
-| `timeline`クラス（`@experimental`） | `AddElement` / `Update` / `End`。要素は点と区間 | → [TimerAndPlayable](TimerAndPlayable.md)の7。公開する島では使えない前提 |
-| `timer`の追加 | `GetRemainingSeconds()`、`MakeSecondsEvent` / `MakeIntervalEvent`（後の2つは`@experimental`） | → [TimerAndPlayable](TimerAndPlayable.md)の6 |
-| 永続データの読み込み失敗 | 保存済みレコードのデシリアライズに失敗すると、プレイヤーの参加も失敗 | 型を壊す変更をしない（→ [SaveDataPatterns](SaveDataPatterns.md)の9） |
+| `<predicts>`が使用可能 | メンバー関数に付けるとクライアントで即時に動き、サーバーが同じ関数を動かして確定。公平さに関わる処理は`dictate:`ブロック。`creative_device`には`@predicts_compatible`を追加 | 書き方と3512 → [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md) |
+| `timeline`クラス（`@experimental`） | `AddElement` / `Update` / `End`。要素は点と区間 | → [timerとplayable](TimerAndPlayable.md)の7。公開する島では使えない前提 |
+| `timer`の追加 | `GetRemainingSeconds()`、`MakeSecondsEvent` / `MakeIntervalEvent`（後の2つは`@experimental`） | → [timerとplayable](TimerAndPlayable.md)の6 |
+| 永続データの読み込み失敗 | 保存済みレコードのデシリアライズに失敗すると、プレイヤーの参加も失敗 | 型を壊す変更をしない（→ [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)の9） |
 | NPC動作API | `npc_actions_component`を通してNPCをScene Graphの一部として扱う形。`navigable`（digestの名前は`navigatable`）・`focus_interface`・`fort_leashable`のドライバーは廃止（digestには宣言が残存） | → [04_Gameplay_Platform/NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md) |
 | 省略可能な`<override>` | falseにして外したcomponentがentityに残り、2つ目のインスタンスを置くとクラッシュする不具合を修正 | 回避策を入れていれば見直す |
 | `Array.find`など | 一致する要素を全部集めるのをやめ、最初の1件だけ取る形になって高速化 | 挙動は同じ |
@@ -212,10 +212,10 @@ v44.10のdigestとリリースノートの内容です。
 旧いバージョン向けの回避策（option型`@editable`の回避など）を、そのまま残し続けないようにしてください。
 
 ## 関連
-- [CompileErrorCodes](CompileErrorCodes.md)
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [PublishCompatibilityRules](PublishCompatibilityRules.md)
-- [SpatialMathTypes](SpatialMathTypes.md)
-- [WeakMapScopes](WeakMapScopes.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)
+- [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)
+- [公開後の互換性の規則](PublishCompatibilityRules.md)
+- [2系統のSpatialMath](SpatialMathTypes.md)
+- [weak_mapのキー選び](WeakMapScopes.md)
 - [`SceneGraphCamera.md`](../03_UI_Presentation/SceneGraphCamera.md)
 - [`OneComponentPerBasePerEntity.md`](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)

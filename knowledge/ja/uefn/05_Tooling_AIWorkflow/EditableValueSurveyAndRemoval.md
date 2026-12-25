@@ -15,9 +15,9 @@
 
 1. **MCPでレベルの現在値を読みます**。`FindEntities`（再帰）→ `GetComponents` → `GetComponentProperty`の順で、対象の欄を持つcomponentが付いたentityを全部出します。
 2. **`.uasset` / `.umap`を走査します**。デフォルト値と同じ欄は保存されないので、保存されている欄が「デフォルト値からの変更」です。
-3. **外から値を書く経路を調べます**。CSV / JSON / Pythonが書く欄は、`.uasset`に出ない時期があったり、CSV・JSONにだけ現れたりします。ここでオンにされていないかも確かめましょう（[CsvToLevelDataPipeline](CsvToLevelDataPipeline.md)）。
+3. **外から値を書く経路を調べます**。CSV / JSON / Pythonが書く欄は、`.uasset`に出ない時期があったり、CSV・JSONにだけ現れたりします。ここでオンにされていないかも確かめましょう（[スプレッドシート（CSV）→ JSON → レベル反映パイプライン](CsvToLevelDataPipeline.md)）。
 
-MCPの走査は、`@editable`の中に入れ子で置かれたVerseインスタンス（入力キーの配列要素など）を見落とします。そのため、エディタPythonで全オブジェクトを走査する方式に変えます（[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)の5）。
+MCPの走査は、`@editable`の中に入れ子で置かれたVerseインスタンス（入力キーの配列要素など）を見落とします。そのため、エディタPythonで全オブジェクトを走査する方式に変えます（[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)の5）。
 
 配置済みのVerseクラスは、`.uasset` / `.umap`の`VerseCode-<Module>-<class>`という文字列をgrepすれば列挙できます。未配置のクラスの洗い出しにも使えます（対象を全クラスに広げると件数は変わります）。実行時に出すレベル外のprefabに、同じcomponentが付いていないかも確認してください。
 
@@ -29,7 +29,7 @@ MCPの走査は、`@editable`の中に入れ子で置かれたVerseインスタ�
 
 参照欄の空も同じように全部洗い出して、「設定し忘れ」と「空のままでデフォルトの挙動になる任意設定」に分けます。
 
-空の参照になっている`option`の欄のうち、型を変えるのは「未設定 = 自分 / デフォルト」の意味のものだけです。「optionは未設定 = オフのときだけ使い、未設定なら`Print`で知らせる」という決まりにします。v43.00以降はoptionの具体型の参照もMCPで書けます。デバイス参照は非optionのままにしておきます（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）。
+空の参照になっている`option`の欄のうち、型を変えるのは「未設定 = 自分 / デフォルト」の意味のものだけです。「optionは未設定 = オフのときだけ使い、未設定なら`Print`で知らせる」という決まりにします。v43.00以降はoptionの具体型の参照もMCPで書けます。デバイス参照は非optionのままにしておきます（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)）。
 
 ### 3. 外す順序: レベル → 保存 → クラス
 
@@ -70,6 +70,6 @@ MCPの走査は、`@editable`の中に入れ子で置かれたVerseインスタ�
 MCPの現在値だけで「どこでもオフ」と判断すると、保存値やCSV / Pythonを見落とします。componentを付けたまま、クラスだけを消すのも避けてください。過去の記録の設定値は、実際のレベルと違うことがあるので、そのまま信じないようにします。
 
 ## 関連
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
-- [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
-- [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)
+- [MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)
+- [移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)
+- [experimental / 廃止APIをコードとレベルから外す手順](ExperimentalApiRemovalProcedure.md)

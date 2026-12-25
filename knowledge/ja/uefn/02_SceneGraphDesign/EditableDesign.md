@@ -15,7 +15,7 @@
 | やりたいこと | オススメ | 避けたい形 |
 |---|---|---|
 | 色を3つ | `Color1` `Color2` `Color3`のスカラー | `[]color` |
-| 順序付きリストや文字列などの一覧 | 子entity＋要素component（＋`Order`）（[ChildEntitiesAsData](ChildEntitiesAsData.md)） | `[]class` / `[]string` |
+| 順序付きリストや文字列などの一覧 | 子entity＋要素component（＋`Order`）（[子entityを設定データとして使う](ChildEntitiesAsData.md)） | `[]class` / `[]string` |
 | 選択肢 | enum / logic / `concrete_subtype(base)` | Verseクラスのインスタンス |
 | 種類ごとに違う設定を持つ選択肢 | 派生componentの付け替え（下の7） | 継承クラスのインスタンス`@editable`（MCPで自動化したい場合） |
 | デフォルトの入力定義など | コードのデフォルト値としてVerseに書き、`@editable`側があればそちらを優先 | MCPで配列を組む |
@@ -75,9 +75,9 @@ spawner_finder_device<public> := class(creative_device):
 v43のリリースノートでは、「オプション型の`@editable`にデバイスを入れるとクラッシュする」「プレハブのインスタンス間でeditableを共有する」「デバイスを貼り付けると参照を共有する」という不具合の修正が告知されています。
 
 ### 4. ToolTip・カテゴリ・範囲・単位を付ける
-`@editable_number`では、`MinValue` / `MaxValue`を必ず付けてください。ToolTipには、単位・0の意味・デフォルト値・関係する設定・落とし穴を書いてあげます（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
+`@editable_number`では、`MinValue` / `MaxValue`を必ず付けてください。ToolTipには、単位・0の意味・デフォルト値・関係する設定・落とし穴を書いてあげます（[System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)）。
 
-大きさはスケールではなく、cmの`@editable`で持ちます（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。
+大きさはスケールではなく、cmの`@editable`で持ちます（[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)）。
 
 ### 5. IDは文字列の直打ちよりentity参照
 IDを持つentityを参照する`id_ref`の抽象クラス（entity参照版と文字列版）を用意すると、改名にも追従できます。
@@ -121,9 +121,9 @@ Run(Node:entity):void =
 
 基底の型で`GetComponent[flow_action_component]`を引くと、付いている派生が返ります。
 
-系統の基底を1つにしておくと、エディターとMCPでは「1entityに種類は1つ」が保証されます。一方で実行時の`AddComponents`では、派生側の`<final_super>`の有無にかかわらず、同じ基底の派生が2つ付きます（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)）。Verseから付けるときは、先に`GetComponent[基底]`で確かめてください。
+系統の基底を1つにしておくと、エディターとMCPでは「1entityに種類は1つ」が保証されます。一方で実行時の`AddComponents`では、派生側の`<final_super>`の有無にかかわらず、同じ基底の派生が2つ付きます（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)）。Verseから付けるときは、先に`GetComponent[基底]`で確かめてください。
 
-種類ごとの処理を基底の抽象メソッドにすれば、キャストの分岐もいらなくなります（[AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)）。
+種類ごとの処理を基底の抽象メソッドにすれば、キャストの分岐もいらなくなります（[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)）。
 
 ### 8. 参照されているentityを差し替えたら、参照元を点検する
 エディターでentityを置き換えたあとは、そのentityを`@editable`で参照していたcomponentを点検します。参照が切れていないか確かめてあげましょう。
@@ -140,12 +140,12 @@ Run(Node:entity):void =
 
 v43.00では、optionの具体型参照もMCPから書けます。そのため「optionは禁止」とせず、意味で選びます。optionにするのは、未設定が「自分」や「デフォルト」を意味する場合だけです。未設定はPrintで知らせましょう。
 
-空の参照がすべて設定し忘れとは限りません。空＝デフォルトの挙動という、任意の設定もあります。optionに変えるのは「未設定＝自分やデフォルト」のものだけで、Verseクラスの配列は子entityに持たせます（[ChildEntitiesAsData](ChildEntitiesAsData.md)）。
+空の参照がすべて設定し忘れとは限りません。空＝デフォルトの挙動という、任意の設定もあります。optionに変えるのは「未設定＝自分やデフォルト」のものだけで、Verseクラスの配列は子entityに持たせます（[子entityを設定データとして使う](ChildEntitiesAsData.md)）。
 
 v43より前の版では、デバイス参照をoptionにしないでください。optionの`@editable`にデバイスを入れるとクラッシュする不具合があり、3のとおりv43で修正が告知されています。
 
 ### 11. MCPから書けないものはcomponent側で吸収する
-- v43.xのMCPではentityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)の6）。
+- v43.xのMCPではentityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)の6）。
 - enumを変更できないときは、派生componentで置き分けます（7）。
 - v43.xで、prefabの`Categories`が書き込めず、空で保存されたことがあります。版を戻すと解消しました。
 - クラシックデバイスに`VerseTagMarkup`がないときは、`ActorToolset`の`AddComponent`（`VerseTagMarkupComponent`）で付けます。そして`ObjectToolset`の`SetProperties`で、「空リスト → 全リスト」の順に書いてください。一度空にしてから全体を書く形です。
@@ -183,10 +183,10 @@ v44.00のリリースノート（エディタの節）には「[Verse] Added all
 MCPで自動化するつもりなのに、Verseクラス配列の`@editable`を作ってしまうことです。文字列キーの一致で振り分けるのも避けたいところです。デバイスの`@editable`の割り当ては、保存を確認せずに本番へ出さないでください。
 
 ## 関連
-- [ChildEntitiesAsData](ChildEntitiesAsData.md)
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)
+- [子entityを設定データとして使う](ChildEntitiesAsData.md)
+- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)
+- [タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)
 - [04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)

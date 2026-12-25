@@ -103,7 +103,7 @@ patrol_route_component<public> := class<final_super>(component):
 3. It builds the list of stops for one lap according to `EndMode`.
 4. It turns the differences between stops into keyframes with waits in between, and plays them in a loop.
 
-[MovingPlatform](MovingPlatform.md) goes back and forth between two places from a single offset. This one takes any number of points, and you position them by eye in the editor. Choose MovingPlatform when two places are enough, and this one when the route has corners.
+[A platform that moves back and forth](MovingPlatform.md) goes back and forth between two places from a single offset. This one takes any number of points, and you position them by eye in the editor. Choose MovingPlatform when two places are enough, and this one when the route has corners.
 
 ### Explanation
 #### Put the points beside the mover, not under it
@@ -116,7 +116,7 @@ Route (patrol_route_component)
 ```
 Points placed under the mover would move along with it. As siblings under the same parent, they stay where they are. `GetLocalTransform()` is relative to the parent for both, so the positions can be subtracted directly.
 
-The points are child entities rather than an `@editable` array so that you can fix the route just by moving or duplicating them in the editor ([ChildEntitiesAsData](../02_SceneGraphDesign/ChildEntitiesAsData.md)).
+The points are child entities rather than an `@editable` array so that you can fix the route just by moving or duplicating them in the editor ([Using child entities as configuration data](../02_SceneGraphDesign/ChildEntitiesAsData.md)).
 
 #### Decide the order with Order
 ```verse
@@ -157,7 +157,7 @@ Each stop produces two keyframes, a move and a wait, so the `for` returns an arr
 The lower limit on `Speed` avoids dividing by zero when `MoveSpeed` is 0.
 
 #### Write zero for Scale
-`Scale` in a keyframe is the amount added. The default in `transform` is 1, so leaving it out makes the mover grow on every segment. `MakeStep` keeps this in one place (section 6 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
+`Scale` in a keyframe is the amount added. The default in `transform` is 1, so leaving it out makes the mover grow on every segment. `MakeStep` keeps this in one place (section 6 of [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
 
 ### How to place it
 1. Create an empty entity (for example `Route`) and add `patrol_route_component`. You can rotate it, but leave its scale at 1. At a scale of 2 the mover also goes twice as fast.
@@ -188,7 +188,7 @@ Add this to `patrol_route_component` and call it from outside. `Play()` after `P
 The inner `if` is separate so that `else` only means "pause". Merged into one, a missing mover would also reach the `else`.
 
 #### Chase a player when one is found
-The chasing movement is in [ChasePlayer](ChasePlayer.md). Do not run `keyframed_movement_component` playback and `SetGlobalTransform` on the same entity at the same time; switch which one moves it.
+The chasing movement is in [Chase the nearest player](ChasePlayer.md). Do not run `keyframed_movement_component` playback and `SetGlobalTransform` on the same entity at the same time; switch which one moves it.
 
 ## Accuracy
 The mover stops within about the distance it covers in 1/30 of a second from each point (about 20 cm when `MoveSpeed` is 600).
@@ -197,7 +197,7 @@ The mover stops within about the distance it covers in 1/30 of a second from eac
 - Moving the points during play: they are read once at the start, so the route does not change.
 - Putting two movers under one route: only the first one found directly under it moves. Duplicate the whole `Route` instead.
 - Leaving out a point at a corner: movement is a straight line between stops, does not turn the mover, and does not avoid walls.
-- Detecting hits through collision events: in v43.10 / v44.00, an entity moved by keyframes does not raise them ([PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)).
+- Detecting hits through collision events: in v43.10 / v44.00, an entity moved by keyframes does not raise them ([Perception API](../02_SceneGraphDesign/PerceptionApi.md)).
 
 The route keeps nothing per player, so joining, leaving and respawning need no handling.
 

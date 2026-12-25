@@ -177,7 +177,7 @@ JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を
 
 失敗する可能性がある式は、ifの条件、forのヘッダ、`<decides>`関数の本体といった失敗コンテキストにしか書けません。`<decides>`の無い関数で`X := Find[Name]`とそのまま書くと3512になります。`or`でデフォルト値を付ければ、ifは要りません。
 
-`A? or B? or Default`は左から試して、最初に成功した値を返します。キャストがダメだったときの代わり（`type_a[X] or type_b[X]`）にも使えます。左右の型に関係がないと結果が`any`になるので気を付けてください（→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)の6）。
+`A? or B? or Default`は左から試して、最初に成功した値を返します。キャストがダメだったときの代わり（`type_a[X] or type_b[X]`）にも使えます。左右の型に関係がないと結果が`any`になるので気を付けてください（→ [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)の6）。
 
 `MaybeObj?.Field`や`MaybeObj?.Method()`は、空なら式全体が失敗して、メソッドも呼ばれません。`A?.B?.C`とつなげることもできます。optionのタプルは、`Pair?(0)`で取り出しと要素のアクセスを一度にできます。
 
@@ -185,7 +185,7 @@ JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を
 
 `logic{}`の中身が、失敗する可能性のない式（`logic{0}`など）や空だと、コンパイルエラーになります。成否を返したいなら、logicよりも`<decides>`で失敗させる方がVerseらしい書き方とされています。
 
-floatからintの`Floor`や`Round`はNaNやInfで失敗するので、`[]`で呼びます。`Round`は偶数丸めです（→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)）。
+floatからintの`Floor`や`Round`はNaNやInfで失敗するので、`[]`で呼びます。`Round`は偶数丸めです（→ [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)）。
 
 v43.00の時点ではmapから1件削除するAPIが無いので、4のようにforで作り直すのが公式の書き方です。
 
@@ -193,5 +193,5 @@ v43.00の時点ではmapから1件削除するAPIが無いので、4のように
 失敗式の結果を使うために毎回`if ... else`を書いているなら、`or`で足ります。削除したいからと、mapをoptionの配列で持つような形にすると、構造が無理なものになってしまいます。
 
 ## 関連
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [FailableRollback](FailableRollback.md)
+- [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)
+- [失敗コンテキストでのロールバック](FailableRollback.md)

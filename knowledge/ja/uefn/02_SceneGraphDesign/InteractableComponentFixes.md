@@ -53,13 +53,13 @@ Disableを使わずに、Openがfalseの間は`CanInteract`が失敗するよう
 
 v43.12以前では、interactableを足してからメッシュを足します。または、両方を持ったentityをprefabか`entity{}`の組み立てで先に作って、`AddEntities`で出します。
 
-ちなみに、実行時に作る見えない箱で標準のインタラクト表示を出す話は、[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の12にあります。
+ちなみに、実行時に作る見えない箱で標準のインタラクト表示を出す話は、[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)の12にあります。
 
 ## 決めつけないように
 
 反応しないときに、すぐ自作のロジックが悪いと決めつけないようにしましょう。先に、この3件に当てはまらないかを確かめてみてください。
 
 ## 関連
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)
 - [interactable_componentのAPI](../../verse-api/Verse/interactable_component/README.md)

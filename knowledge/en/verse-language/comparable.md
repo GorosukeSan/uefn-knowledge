@@ -45,4 +45,4 @@ comparable_demo_device := class(creative_device):
 - Comparing an option with its contents; write `Opt? = 42`.
 
 ## Related
-[comparison](comparison.md) / [map](map.md) / [where](where.md) / [any](any.md) / [unique](unique.md) / [OverloadRules](../uefn/01_VerseLanguage/OverloadRules.md)
+[comparison](comparison.md) / [map](map.md) / [where](where.md) / [any](any.md) / [unique](unique.md) / [Overload rules](../uefn/01_VerseLanguage/OverloadRules.md)

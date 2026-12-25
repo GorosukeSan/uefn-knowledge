@@ -10,7 +10,7 @@ moduleスコープに`var X:weak_map(player, T)`と書くと、永続データ�
 ## キーの使い分け
 
 ### 1. 永続データは`weak_map(player, persistable_class)`
-ここにはセーブデータだけを置きます。詳しくは[SaveDataPatterns](SaveDataPatterns.md)を見てください。
+ここにはセーブデータだけを置きます。詳しくは[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)を見てください。
 
 ### 2. セッション全体で共有する受け口は`weak_map(session, T)`
 ```verse
@@ -100,14 +100,14 @@ v43.00のリリースノートには「weak_mapの上限1モジュールあた�
 
 もし、上限を避けるために1つのクラスへ詰めていた設計を分ける場合は、合計6個を超えないようにします。すでにあるセーブとの互換にも注意してください。
 
-ちなみに3502は「未実装の言語機能」をまとめて表す番号で、この上限を超えたときにも使われます（[CompileErrorCodes](CompileErrorCodes.md)）。
+ちなみに3502は「未実装の言語機能」をまとめて表す番号で、この上限を超えたときにも使われます（[コンパイルエラー番号と回避策](CompileErrorCodes.md)）。
 
 ### 6. そのほかの決まりごと
 moduleスコープの`var`は、単純な型では書けません。たとえば`var Score:int = 0`は3502です。書けるのは、キーの型が`player`・`persistent_key`・セッションのキーの`weak_map`だけです。
 
 また、moduleスコープの`weak_map`は、1エントリずつしか読み書きできません。全体の読み取り、`set M = map{}`での丸ごと置き換え、Length、反復は使えないため、全員分を回したい場合はプレイヤーの一覧を別に持っておきます。
 
-`weak_map`の値の更新は、失敗したときのロールバックの対象にもなります。永続化できる型の条件は[PersistableTypeRules](PersistableTypeRules.md)にまとめています。
+`weak_map`の値の更新は、失敗したときのロールバックの対象にもなります。永続化できる型の条件は[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)にまとめています。
 
 ## やりがちな失敗
 一時的なプレイヤーの状態を、moduleの`weak_map(player, …)`に置いてしまうことです。3502になるか、思っていなかったのに永続化されてしまいます。
@@ -115,6 +115,6 @@ moduleスコープの`var`は、単純な型では書けません。たとえば
 もう1つは、退出したプレイヤーをキーにして永続の`weak_map`を触ってしまうことです。ランタイムエラーになるので、先に`Player.IsActive[]`で確認してあげましょう。
 
 ## 関連
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

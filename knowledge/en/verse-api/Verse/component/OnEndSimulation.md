@@ -52,7 +52,7 @@ It is called when the entity leaves the scene, including together with its paren
 
 It is not called for a component that never reached `OnBeginSimulation`. If the component may be removed before that and creates something in `OnAddedToScene`, put the cleanup in `OnRemovingFromScene`.
 
-If you subscribed to something on another entity or a device and do not cancel, your function may keep being called after the component is gone ([SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
+If you subscribed to something on another entity or a device and do not cancel, your function may keep being called after the component is gone ([Managing the cancelable from Subscribe](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)).
 
 ## Declaration
 ```verse

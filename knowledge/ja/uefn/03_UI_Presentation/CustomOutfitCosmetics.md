@@ -7,7 +7,7 @@
 
 自作のメッシュをアウトフィットにするには、まず体型テンプレートからprefabを作ります。次にVerseで`fort_outfit_cosmetic`を継承したクラスを定義して、ロードアウトのcomponentに`SetCosmetic`します（v44.00で入った仕組みです）。どれか1つでも抜けると、見た目が変わりません。
 
-プレイヤー向けは正式版です。一方、NPCへの適用（guard_template）は`@experimental`で、使うと公開できません（[NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)）。
+プレイヤー向けは正式版です。一方、NPCへの適用（guard_template）は`@experimental`で、使うと公開できません（[NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)）。
 
 ## やり方
 
@@ -91,10 +91,10 @@ wear_outfit_component<public> := class<final_super>(component):
 - 島内取引で売ることもできません。
 - 実在の人物や、他人のキャラクターを元にしないでください。
 - プレイヤーのアウトフィットを自作に置き換える島は、公開時にCreator PortalのGame Detailsで宣言します（一部のプレイヤーだけでも必要です）。
-- 置き換える島は、そのリリースが公開されている間、エンゲージメント報酬の対象外です。2026-12-02より前に公開した島は、2027-03-31まで猶予があります（[PublishDiscoverAndPayouts](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)）。
+- 置き換える島は、そのリリースが公開されている間、エンゲージメント報酬の対象外です。2026-12-02より前に公開した島は、2027-03-31まで猶予があります（[公開の流れ・Discoverの評価・収益の仕組み](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)）。
 - Hide Back BlingやStart with Pickaxeのような、ほかのコスメを隠す島設定は対象外です。
 
-合わせるのは体の骨だけなので、モーションキャプチャの顔アニメーションは、自作のアウトフィットには効きません（[MetaHumanAnimatorCapture](MetaHumanAnimatorCapture.md)）。
+合わせるのは体の骨だけなので、モーションキャプチャの顔アニメーションは、自作のアウトフィットには効きません（[撮影した映像から顔と体のアニメーションを作る](MetaHumanAnimatorCapture.md)）。
 
 ## やってしまいがちなこと
 
@@ -103,7 +103,7 @@ wear_outfit_component<public> := class<final_super>(component):
 また、NPCのguard_templateに着せる機能は、v44.00時点では`@experimental`なので、公開する島では使えません。
 
 ## 関連
-- [NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)
-- [PublishDiscoverAndPayouts](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)
-- [MetaHumanAnimatorCapture](MetaHumanAnimatorCapture.md)
+- [NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)
+- [公開の流れ・Discoverの評価・収益の仕組み](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md)
+- [撮影した映像から顔と体のアニメーションを作る](MetaHumanAnimatorCapture.md)
 - 公式: [custom-fortnite-outfits](https://dev.epicgames.com/documentation/fortnite/custom-fortnite-outfits-in-fortnite)、[cosmetic-loadout-components](https://dev.epicgames.com/documentation/fortnite/cosmetic-loadout-components-in-fortnite)

@@ -99,12 +99,12 @@ unreal.EditorLoadingAndSavingUtils.save_packages(dirty, True)
   - Find prop classes by passing `baseClass: /Script/FortniteGame.BuildingProp` to `ObjectToolset.SearchSubclasses`.
 - For some kinds of devices, the placement tool returns an exception even though the device was placed (`PlaceDevice` in v43.x). The old version (V1) of the vehicle spawner returned an access error but the actor was placed. V2 could be placed without trouble → use the newer version, and on an error also check whether it was placed before calling `RemoveFromScene`.
 - Settings of built-in devices go through `CreativeDeviceSubsystem.SetClassicDeviceOption` (choose the value from AllowedValues in `ListClassicDeviceOptions`). The teleporter group and destination group could be set with `Knob_TeleporterGroup` / `Knob_TargetTeleporterGroup`.
-  - Options that choose an asset return empty AllowedValues and may not be selectable (the Sequence of a cinematic sequence device). Python's `actor.set_editor_property("sequence", level_sequence)` works ([SequencerAndAnimationPython](SequencerAndAnimationPython.md)).
+  - Options that choose an asset return empty AllowedValues and may not be selectable (the Sequence of a cinematic sequence device). Python's `actor.set_editor_property("sequence", level_sequence)` works ([Constraints and procedures when handling Sequencer and animation with Python](SequencerAndAnimationPython.md)).
 - **Write the @editable of a Verse-made device with `ObjectToolset.SetProperties` (values is a JSON string)**. From the tool description: the settings live in the device's `Script` sub-object; get its path with `GetProperties(device, ["Script"])` or write through the device with `SetProperties(device, {"Script": {...}})`. The declared range is enforced when writing. If `Script` is null, Verse has not been built. With the v43.x `SetDeviceProperty`, references to teleporters, props, vehicle spawners and cinematic sequence devices passed in the form `{"refPath": "<path of the placed actor>"}`.
 - When writing device options directly with `ObjectToolset.SetProperties {instance, values:json}` (measured on v43.x. On an NPC spawner, `spawnOnEnabled` / `spawnOnTimer` / `totalSpawnLimit` / `allowInfiniteSpawn` / `enabledAtGameStart` could be written. `spawnCharacterAtGameStart` could not). Read back after writing. For built-in devices prefer `SetClassicDeviceOption` (v44.00 description: raw writes can put in values that show as Invalid in Details).
 - **Verse tags on actors are `VerseTagsEditorSubsystem.AddActorTags` in v44.00** (adds to the first editable Verse Tag Markup, creating one if none; from the tool description). In v43.10, the full class path (`/Script/VerseTags.VerseTagMarkupComponent`) was passed to `ActorToolset.AddComponent` to attach it, and `internalTags` was written in the order empty list → full list. Verse tags do not appear in `GameplayTagsToolset.ListTags` (use `VerseTagsEditorSubsystem.ListTags`).
 - Asset references in @editable of a Scene Graph component (such as `?texture`) are also passed in v43.x to `SetComponentProperty` as JSON `{"refPath": "<asset>"}`. Passing only a path string is rejected.
-- Putting a placed device into a device-reference @editable of a Scene Graph component (type `npc_spawner_device`) with v43.x `SetComponentProperty {"refPath": actorPath}` can be rejected with "is not valid npc_spawner_device for property". The per-type measurements ([McpEditableTypeMatrix](McpEditableTypeMatrix.md)) could write concrete device types (see [McpCapabilityMatrix](McpCapabilityMatrix.md)). When it is rejected, find the device by Verse tag instead.
+- Putting a placed device into a device-reference @editable of a Scene Graph component (type `npc_spawner_device`) with v43.x `SetComponentProperty {"refPath": actorPath}` can be rejected with "is not valid npc_spawner_device for property". The per-type measurements ([MCP write support per @editable type](McpEditableTypeMatrix.md)) could write concrete device types (see [What MCP can and cannot do](McpCapabilityMatrix.md)). When it is rejected, find the device by Verse tag instead.
 
 ### Asset duplication
 - In the v42 era, duplicating and renaming an `EP_*` prefab with `AssetTools.duplicate/move` produced `has invalid class export ... BlueprintGeneratedClass` in Validation. Success of `AssetToolset` does not guarantee passing Validation.
@@ -112,7 +112,7 @@ unreal.EditorLoadingAndSavingUtils.save_packages(dirty, True)
 - To delete invalid generated assets: "confirm there are no references with `get_referencers` → detach the entity → delete the asset last".
 - `/Engine/BasicShapes` is outside the project and cannot be duplicated → generate an OBJ, import it with `StaticMeshToolset.ImportFile`, and match the material slot names. The X/Y/Z of the OBJ become X/-Y/Z in UE.
 
-### PCG output (key points; the master is [PcgAndSceneGraph](PcgAndSceneGraph.md))
+### PCG output (key points; the master is [PCG and Scene Graph](PcgAndSceneGraph.md))
 - Generated actors and entities do not go into the volume's Outliner folder (they appear at the root). Redo the foldering at every generation.
 - Deleting a PCG volume deletes its output. Regenerate (re-running `ExecuteGraphInstance`) rebuilds all entities with new IDs, and components and @editable values added by hand with `AddComponent` and so on disappear.
 
@@ -136,8 +136,8 @@ unreal.EditorLoadingAndSavingUtils.save_packages(dirty, True)
 - Spending time trying to place a prop BP with `AddToSceneFromClass` / `AddToSceneFromAsset` (use Python's `spawn_actor_from_class`).
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
-- [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)
-- [PcgAndSceneGraph](PcgAndSceneGraph.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md)
+- [MCP write support per @editable type](McpEditableTypeMatrix.md)
+- [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)
+- [Why a check-in stops](CheckinBlockersAndValidation.md)
+- [PCG and Scene Graph](PcgAndSceneGraph.md)

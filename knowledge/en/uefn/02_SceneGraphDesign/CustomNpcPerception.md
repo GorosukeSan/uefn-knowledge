@@ -92,7 +92,7 @@ If nothing is left after dropping your own body and the target's body and held i
 - Switching the instant it spots, and losing the instant it cannot see.
 
 ## Related
-- [PerceptionApi](PerceptionApi.md)
-- [NavigationFindPath](NavigationFindPath.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [Perception API](PerceptionApi.md)
+- [Scene Graph Navigation pathfinding](NavigationFindPath.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)
 - [03_UI_Presentation/LightingAndNonLumen](../03_UI_Presentation/LightingAndNonLumen.md)

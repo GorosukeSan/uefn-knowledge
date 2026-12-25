@@ -61,11 +61,11 @@ ItemA<public> := module:
 
 ### 4. Checklist items
 - Mechanically check that Offers and Entitlements correspond one to one (for example, grep that the module name of the offer matches the module name of its `EntitlementType`).
-- `/Fortnite.com/Marketplace` is deprecated (warning 2009). Use `/UnrealEngine.com/Marketplace` ([ApiVersionMigration](ApiVersionMigration.md)). In the v43.00 digest, the whole `/Fortnite.com/Marketplace` module is a `@deprecated` alias of `/UnrealEngine.com/Marketplace` (17 entries including `ConsumeEntitlement`).
+- `/Fortnite.com/Marketplace` is deprecated (warning 2009). Use `/UnrealEngine.com/Marketplace` ([API migration when updating UEFN versions](ApiVersionMigration.md)). In the v43.00 digest, the whole `/Fortnite.com/Marketplace` module is a `@deprecated` alias of `/UnrealEngine.com/Marketplace` (17 entries including `ConsumeEntitlement`).
 - **Before building your own interaction that sells an offer, check whether the standard `offer_interactable_component` (`/UnrealEngine.com/Marketplace`, a subclass of `interactable_component`; `@editable var Offer:offer`) is enough**. The standard side handles the already-purchased check and showing the purchase UI.
 
 ### 5. Quests (the v43 Progression API) and rewards
-- The Progression API was redesigned in v43.00 (`/Verse.org/Progression`, `/UnrealEngine.com/Progression`, `/Fortnite.com/Progression`, `@available {MinUploadedAtFNVersion := 4300}`). The v42 way of writing is a compile error (section 2 of [ApiVersionMigration](ApiVersionMigration.md)).
+- The Progression API was redesigned in v43.00 (`/Verse.org/Progression`, `/UnrealEngine.com/Progression`, `/Fortnite.com/Progression`, `@available {MinUploadedAtFNVersion := 4300}`). The v42 way of writing is a compile error (section 2 of [API migration when updating UEFN versions](ApiVersionMigration.md)).
 - Structure:
   - `quest` is a subclass of `objective`. `basic_quest` is `quest` + `has_objective` + `has_quest_rewards`; it completes automatically when its `Objective` completes, and grants `Rewards` only when it ended successfully.
   - A quest always belongs to exactly one `quest_collection` (specify `Collection` in the archetype; without it you get 3600). To show it on Fortnite's quest screen, put it in a `fort_quest_collection`.
@@ -137,7 +137,7 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 - **Abandoning**: allowed both in progress and after completion. `CanAbandon` returns a result, so you can attach a reason to a refusal. Write cleanup in one place, `AbandonEvent` (voluntary abandoning and removal from code go the same way). With an objective implementing `has_objective_contributors`, also call `RemoveContributor(Agent)` yourself. According to the digest, `OnAbandon` of `basic_quest` withdraws the contributor, but a call for someone who has no entry does nothing, so calling it is safe either way.
 - **Participants**: one `quest_participant` per person (reuse it during the session). If you make two participants for the same agent, the second is refused. Changing `Contribute` in `quest_participant_info` later with `SetContribute` turns an observer into a contributor without rejoining. `Observe` is whether it shows on the quest screen.
 - **Progress models**: four kinds, Personal (one per person, per-person progress), Assisted (one per person, anyone's action spreads to all participants), Shared (one for everyone; session only and cannot be saved per person) and Co-op (one per person, behind the scenes with `Contribute := true, Observe := false, Receive := false`). Make per-person ones by creating a quest per person. Progress lives on the quest (objective) instance, not on the participant.
-- **Saving**: quest progress is not saved automatically. Build the saving yourself ([SaveDataOperations](SaveDataOperations.md)).
+- **Saving**: quest progress is not saved automatically. Build the saving yourself ([Save data operations](SaveDataOperations.md)).
 - **Notifications**: implementing `has_quest_presentation` shows a notification every time progress or state changes. Setting `ShowNotification` to false suppresses it, but the value is not read until the quest screen's next update, so set the final value before the call that changes progress. A quest cannot change its own flag on completion, so the side advancing progress manages it by computing `NewProgress >= RequiredProgress` first.
 - **Nesting**: `SetObjective(InObjective)` can put another quest in a quest's objective (build a form where completing A advances B yourself). `basic_quest` has only one objective. A quest can belong to only one `quest_collection`, but you can make any number of collections.
 
@@ -152,10 +152,10 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 
 ### 8. Purchase screen icon, price and purchasability (v43.00 to v43.12)
 - **The icon on the purchase screen (Offer) cannot be set from the editor.** The `Icon` of an `entitlement` is a default value on the Verse class, and since `entitlement` is passed as a type (`concrete_subtype`) it cannot be swapped at runtime. Put textures that Verse references in an asset module (such as `VerseAsset/Texture`). While the texture does not appear in the digest, do `BuildAll` (empty array) without changing Verse, confirm it appears in the digest, and then add the Verse.
-- If you hold a display price in an `@editable`, it drifts from Epic's actual price. Treat the `Price` inside the Offer as the truth: cast it with `price_vbucks[Item.Price]` and show the amount read with `GetPriceVBucks` (example in section 5 of [ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)).
+- If you hold a display price in an `@editable`, it drifts from Epic's actual price. Treat the `Price` inside the Offer as the truth: cast it with `price_vbucks[Item.Price]` and show the amount read with `GetPriceVBucks` (example in section 5 of [Gotchas in the behaviour of APIs called from Verse](../01_VerseLanguage/ApiBehaviorGotchas.md)).
 - **The V-Bucks balance cannot be read from Verse** (as of v43.12). Whether the player can afford it is judged by Epic's purchase screen. What the UI can implement is to always show the buy button for V-Bucks products and gray out only in-game currency products with "not enough".
 - Set `ConsequentialToGameplay` to true for products that affect gameplay (such as obtaining gear with a multiplier) (a declaration). Giving a product a condition slot such as "cannot be purchased until the saved progress flag is set" lets you display a product in preparation without selling it.
-- Pre-publish checks (banned words in names, translations for all languages) → [MonetizationGuidelineChecks](MonetizationGuidelineChecks.md).
+- Pre-publish checks (banned words in names, translations for all languages) → [Checking in-island purchases against the guidelines, and when localization blocks publishing](MonetizationGuidelineChecks.md).
 
 ### 9. For "buy once, keep forever" products, regrant from the purchase record every time
 - For `Consumable=false` products, grant them if they are not in the inventory on entry, on checking purchase status, and on leaving an area. Do not put them in save data; only the purchase record remains.
@@ -167,6 +167,6 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 - Waiting synchronously on `BuyOffer` and blocking the handler / allowing spamming.
 
 ## Related
-- [ApiVersionMigration](ApiVersionMigration.md)
-- [MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)
+- [Checking in-island purchases against the guidelines, and when localization blocks publishing](MonetizationGuidelineChecks.md)
 - [01_VerseLanguage/ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)

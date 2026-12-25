@@ -106,5 +106,5 @@ For strings that contain literal braces, such as JSON, escape them as `\{` and `
 - Writing a generic function that turns a string straight into a message (`XxxMessage(Text:string)`) and displaying strings you assembled (the sentence is not a translation target; define a `<localizes>` per sentence).
 
 ## Related
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

@@ -83,7 +83,7 @@ menu_layers<public> := class:
 
 | 対象 | オススメの方法 |
 |---|---|
-| WBP内部の部品 | logicのVerseフィールド → View BindingでVisibility（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)） |
+| WBP内部の部品 | logicのVerseフィールド → View BindingでVisibility（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)） |
 | Verse製widget（canvas / text_block等）の部品 | `SetVisibility(Visible / Collapsed)` |
 | WBP全体（入力モードNoneのHUD） | `canvas.AddWidget` / `RemoveWidget`で出し入れ。表示状態は自前で保持 |
 | WBP全体（入力モードAllのメニュー） | 付け外しせず、1枚の中でページを出し分け |
@@ -110,7 +110,7 @@ interrupt_view<public> := class:
             Sleep(Seconds)
 ```
 
-カットインや通知のような、一瞬だけ出したい表示です。メインのHUDには混ぜず、`player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}`で毎回作ります。消すのは`defer`にまかせています（[PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)の5）。
+カットインや通知のような、一瞬だけ出したい表示です。メインのHUDには混ぜず、`player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}`で毎回作ります。消すのは`defer`にまかせています（[プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)の5）。
 
 置き場所は、ミニマップなどのFortnite標準HUDと重ならない位置にしましょう。
 
@@ -123,6 +123,6 @@ interrupt_view<public> := class:
 v43.00でUMGにセーフゾーンウィジェットが追加されました。コンソールやモバイルで、自作のUIを画面の安全な範囲に収めるための物です（リリースノート（v43.00））。画面の端に置くUIで使ってみてください。
 
 ## 関連
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)

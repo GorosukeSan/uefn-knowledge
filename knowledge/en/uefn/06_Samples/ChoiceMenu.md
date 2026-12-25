@@ -207,7 +207,7 @@ A `Signal` is not stored, so one that fires before `Picked.Await()` is reached i
 #### List the two reasons to close
 The `race` in `AwaitPick` holds the button wait and the player leaving. When one finishes the other is cancelled ([race](../../verse-language/race.md)). Waiting only for the button would leave a task behind when a player leaves without choosing.
 
-The `race` is not written directly in `Ask` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+The `race` is not written directly in `Ask` because, in sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 The guard against a second menu is the same "check and mark in one `if`" as in the [dialog window](DialogBox.md).
 

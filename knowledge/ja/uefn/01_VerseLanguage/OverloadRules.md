@@ -4,7 +4,7 @@
 > 対象: UEFN v43.00
 
 ## ぶつかりやすい形
-int用とrational用、`?t`用とlogic用のように並べると、曖昧エラーになります（→ [CompileErrorCodes](CompileErrorCodes.md)）。タプルと複数の引数、配列の引数は自動で変換されるので、見た目が違うシグネチャでもぶつかります。uniqueなクラスはcomparableのサブタイプなので、`comparable`を受ける関数ともぶつかります。
+int用とrational用、`?t`用とlogic用のように並べると、曖昧エラーになります（→ [コンパイルエラー番号と回避策](CompileErrorCodes.md)）。タプルと複数の引数、配列の引数は自動で変換されるので、見た目が違うシグネチャでもぶつかります。uniqueなクラスはcomparableのサブタイプなので、`comparable`を受ける関数ともぶつかります。
 
 ### 1. オーバーロードできない組み合わせ
 | 組み合わせ | 理由 |
@@ -86,7 +86,7 @@ abs_demo<public> := class:
 
 `+`を定義しても`set X += Y`は使えないので、`set X = X + Y`と書いてください。等価比較は定義できませんが、全フィールドがcomparableなstructは自動で`=`で比べられます。
 
-演算子のエフェクトは、定義した関数のものになります。`<decides>`を付けた演算子は、失敗コンテキストの中でしか使えません。また、自作の演算子は関数の呼び出しなので、フィールドの初期化式では使えません（→ [ClassInitialization](ClassInitialization.md)）。
+演算子のエフェクトは、定義した関数のものになります。`<decides>`を付けた演算子は、失敗コンテキストの中でしか使えません。また、自作の演算子は関数の呼び出しなので、フィールドの初期化式では使えません（→ [クラスの初期化](ClassInitialization.md)）。
 
 演算子は、使う場所から見えている必要があります。公開する型に付けるなら、演算子も`<public>`にしましょう。
 
@@ -124,6 +124,6 @@ walker<public> := class:
 オーバーロードした関数はコールバックとして渡せません。演算子をclassのメソッドにしても、`A + B`では呼ばれないので注意してください。
 
 ## 関連
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [InheritanceAndOverride](InheritanceAndOverride.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)
+- [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

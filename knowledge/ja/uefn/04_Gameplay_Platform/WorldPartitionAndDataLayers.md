@@ -21,7 +21,7 @@ entityを変えただけで出る指摘は、次の3つに分かれます。自�
 
 umapを別のユーザーがチェックアウトしていると、チェックインに入れられません。
 
-MapCheckの「空間ロードされたactorを参照」の警告は、公開を止めません（→ [SessionValidationErrors](SessionValidationErrors.md)の1）。チェックイン時の検証の指摘はこれとは別物で、こちらはチェックインを止めます。
+MapCheckの「空間ロードされたactorを参照」の警告は、公開を止めません（→ [セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)の1）。チェックイン時の検証の指摘はこれとは別物で、こちらはチェックインを止めます。
 
 小道具と付属物のように、親子で空間ロードの設定が食い違っても検証エラーになります。親子はそろえてあげましょう。
 
@@ -128,7 +128,7 @@ area_travel_device := class(creative_device):
 「開始地点へ移してからロード」にすることや、1人の退出のたびにデータレイヤーを外すことも失敗の元です。また、空間ロードをオフにしただけで、演出の「残り」が直ったと断定しないようにします。
 
 ## 関連
-- [SessionValidationErrors](SessionValidationErrors.md)
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
+- [セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)
+- [シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)
 - [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)

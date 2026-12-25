@@ -85,7 +85,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 そこで、1の参照カウント（0になったときだけ外す）を基本にして、`respawned`などのキャラクター出現のタイミングで確かめて付け直します。ただし周期的な再Addは入力を壊すので（7）、「同じキャラクターにまだ付けていない」ときだけAddしてあげましょう。
 
-開くキーの入力アクションがMCPから書き換えられない一覧にある場合は、[TouchInputUI](TouchInputUI.md)を見てください。
+開くキーの入力アクションがMCPから書き換えられない一覧にある場合は、[タッチ端末向けのUI・入力](TouchInputUI.md)を見てください。
 
 ### 6. v44.00のScene Graph Input（`@experimental`。公開できない）
 
@@ -145,7 +145,7 @@ mapping_once := class:
 
 同じ`fort_character`には1回だけAddして、違う`fort_character`が返ったときだけもう一度Addするコードです。キャラクターが出る前はAddしません。
 
-v44.10では、復帰しても`fort_character`は同じ物のままです（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のきっかけで`Ensure`を呼んでもAddは増えません。まだ付いていなかった人には、そこで付きます。
+v44.10では、復帰しても`fort_character`は同じ物のままです（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のきっかけで`Ensure`を呼んでもAddは増えません。まだ付いていなかった人には、そこで付きます。
 
 足したMappingは、復帰しても残ります。v44.10で`TraversalMapping`を使って確かめると、足した状態も外した状態も、復帰したあとまで続きました。復帰のたびにAddし直す必要はありません。
 
@@ -217,8 +217,8 @@ key_button_device<public> := class(creative_device):
 - `IA_UI_PrimaryBack`はビルドが通っても使えないので、それだけで大丈夫と判断しないでください。
 
 ## 関連
-- [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [TouchInputUI](TouchInputUI.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [ActionWidgetでキーのアイコンを出す](ActionWidgetKeyIcons.md)
+- [ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)
+- [タッチ端末向けのUI・入力](TouchInputUI.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

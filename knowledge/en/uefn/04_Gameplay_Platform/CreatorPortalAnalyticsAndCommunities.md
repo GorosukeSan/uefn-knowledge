@@ -12,7 +12,7 @@
 ### 1. Layout of Creator Portal
 - The content area shows the project list by default. Switch teams (or "no team (just you)") to choose the projects to view. Selecting a project opens its publishing page and project menu.
 - Account-wide menu: developer profile, Analytics (up to 10 islands), Monetization, Reports (export analytics for several islands as CSV), Community.
-- Campaigns are Sponsored Row campaigns ([SponsoredRowCampaigns](SponsoredRowCampaigns.md)).
+- Campaigns are Sponsored Row campaigns ([Running Sponsored Row campaigns](SponsoredRowCampaigns.md)).
 
 ### 2. Account Analytics
 - Visible to **Owner, Administrator and Publisher**. Collaborators and Playtesters cannot see it. Up to 10 islands at a time, sortable by last publish date and current CCU.
@@ -40,5 +40,5 @@
 - Casually editing a live community post (it disappears from Fortnite while being re-reviewed).
 
 ## Related
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
+- [Publishing flow, Discover ranking and revenue](PublishDiscoverAndPayouts.md)
 - Official documentation (as of 2026-12-17): [Creator Portal overview](https://dev.epicgames.com/documentation/fortnite/creator-portal-overview-in-fortnite-creative), [Account Analytics](https://dev.epicgames.com/documentation/fortnite/account-analytics-overview-in-fortnite), [Communities analytics](https://dev.epicgames.com/documentation/fortnite/communities-analytics-in-fortnite), [Creating content for communities](https://dev.epicgames.com/documentation/fortnite/creating-content-for-communities-in-fortnite)

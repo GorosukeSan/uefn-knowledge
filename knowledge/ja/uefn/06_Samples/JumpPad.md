@@ -137,4 +137,4 @@ Modulator.ApplyMovementSpeed(Agent, Boost)
 - 力を出すデバイスは、踏まれた場合にも自分の効果を出します。プレイヤーが触れない場所に置いてください。
 
 ## 関連
-[movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) ／ [CharacterMovementWorkarounds](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) ／ [SpeedZone](SpeedZone.md)
+[movement_modulator_device](../../verse-api/Fortnite/movement_modulator_device/README.md) ／ [キャラの飛行・ジャンプ制限・滑らかな移動の回避策](../04_Gameplay_Platform/CharacterMovementWorkarounds.md) ／ [範囲に入っている間だけ速くする](SpeedZone.md)

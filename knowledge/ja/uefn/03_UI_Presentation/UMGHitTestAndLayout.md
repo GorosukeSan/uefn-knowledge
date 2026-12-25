@@ -31,7 +31,7 @@
 
 こうならないように、メニューの層はZOrderの帯（1〜40）で決めておくのがオススメです。暗幕のようなオーバーレイは100にして、「100以上の部品は暗幕の上に出る」と明記します。タイトルやタブが暗幕より手前に出て明るいままになるときも、ZOrderを見てください。
 
-全画面の暗幕画像をbool → Visibilityのバインドで出すと、Visibleになってクリックを受けます。列挙型引数の`HitTestInvisible`はMCPで書けないので、大きさ0のCanvasPanelで包みます。包みのVisibilityをバインドして、画像はHitTestInvisibleに固定してください（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の4）。
+全画面の暗幕画像をbool → Visibilityのバインドで出すと、Visibleになってクリックを受けます。列挙型引数の`HitTestInvisible`はMCPで書けないので、大きさ0のCanvasPanelで包みます。包みのVisibilityをバインドして、画像はHitTestInvisibleに固定してください（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の4）。
 
 包みの方もHitTestInvisibleにします。
 
@@ -75,7 +75,7 @@ UEの名前（FName）は、大文字小文字を区別しません。
 
 ### 9. 隠れた（Collapsedな）ウィジェットでは戻しのアニメが効かず、値が戻らないことがある
 
-[UMGAnimationTrigger](UMGAnimationTrigger.md)の5にあります。
+[VerseからUMGアニメを再生する](UMGAnimationTrigger.md)の5にあります。
 
 ### 10. 配置の基本: 親クラス・アンカー・Overlay・Stack Box
 
@@ -96,7 +96,7 @@ Stack Boxは子を並べます。向きは親のOrientationで決まります。
 - 大文字小文字だけ綴りが違うイベント名を、別のWBPに作らないでください
 
 ## 関連
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [UMGAnimationTrigger](UMGAnimationTrigger.md)
-- [UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [VerseからUMGアニメを再生する](UMGAnimationTrigger.md)
+- [UMGのボタンと画像の見た目](UMGButtonAndImageTechniques.md)
+- [重ね表示と表示切替](WidgetLayeringAndVisibility.md)

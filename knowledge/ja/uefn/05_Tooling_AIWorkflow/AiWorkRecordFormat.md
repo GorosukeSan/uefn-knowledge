@@ -37,7 +37,7 @@ MCPで変更したときは、「未保存 / 保存済み / 読み戻し済み�
 
 依頼と違う実装にした理由、副作用、未確認の事項は必ず出します。方針が不明のまま進めた点、エディタ作業の残り、未保存の状態も同じです。
 
-実装はできたけれど方針に合うか分からないものは、指示文書の「判断待ち」の節にも要約を積みます（[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)）。
+実装はできたけれど方針に合うか分からないものは、指示文書の「判断待ち」の節にも要約を積みます（[AI向けプロジェクト文書の構成](AiKnowledgeDocsStructure.md)）。
 
 ### 3. 状態は機能IDの単位で持つ
 
@@ -79,4 +79,4 @@ IDごとに、未検証 / 承認 / 却下 / 削除済み / 置換済み（後続
 記録の`status`だけを見て、「未検証はもう無い」と判断しないようにします。差し戻すときも記録ファイルは削除せず、「実装しました」で終える前に判断待ちを書いてください。
 
 ## 関連
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)、[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)、[AiProjectHealthAudit](AiProjectHealthAudit.md)
+- [AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)、[AI向けプロジェクト文書の構成](AiKnowledgeDocsStructure.md)、[AI協働プロジェクトの健全性監査](AiProjectHealthAudit.md)

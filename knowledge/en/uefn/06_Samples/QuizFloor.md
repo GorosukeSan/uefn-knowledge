@@ -262,7 +262,7 @@ quiz_floor_component<public> := class<final_super>(component):
 
 A floor only answers "is this position inside my area". It knows nothing about questions, and the quiz knows nothing about floor sizes, so you can reshape the floors without touching the quiz.
 
-If a button press is enough as an answer, use the shape in [VoteSelect](VoteSelect.md). This sample is for quizzes where players can keep changing their mind by moving until time is up.
+If a button press is enough as an answer, use the shape in [Let players vote on the stage or rules](VoteSelect.md). This sample is for quizzes where players can keep changing their mind by moving until time is up.
 
 ### Explanation
 #### Keep the text and its answer together in one array
@@ -274,7 +274,7 @@ quiz_question := class<concrete>:
     @editable
     Answer:quiz_answer = quiz_answer.Circle
 ```
-Separate arrays for texts and answers drift apart when you reorder one of them. With a single `class<concrete>` you add questions one by one in the editor. The text is a `message`, so it goes straight to `SetText` and can be translated ([LocalizedMessages](../01_VerseLanguage/LocalizedMessages.md)).
+Separate arrays for texts and answers drift apart when you reorder one of them. With a single `class<concrete>` you add questions one by one in the editor. The text is a `message`, so it goes straight to `SetText` and can be translated ([How to build `<localizes>` messages and their constraints](../01_VerseLanguage/LocalizedMessages.md)).
 
 The answer is an `enum`, not a `logic`. The editor shows `Circle` and `Cross`, so nobody has to remember which floor `true` means.
 
@@ -284,7 +284,7 @@ The answer is an `enum`, not a `logic`. The editor shows `Circle` and `Cross`, s
         Judge(Question.Answer)
         Sleep(RevealSeconds)
 ```
-The answer only matters at the moment time runs out. Tracking enter and exit events would need separate handling for players who were on the floor from the start or were eliminated on it (section 9 of [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)). Reading positions when needed leaves nothing to remember.
+The answer only matters at the moment time runs out. Tracking enter and exit events would need separate handling for players who were on the floor from the start or were eliminated on it (section 9 of [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md)). Reading positions when needed leaves nothing to remember.
 
 `Judge` does not suspend, so everyone is judged by their position at the same moment.
 
@@ -311,7 +311,7 @@ The floor entity and a character are never at exactly the same height, so `Heigh
         Choices.Length = 1
         Choices[0]
 ```
-The body is a different entity after a respawn, so it is looked up every time instead of being stored. `IsActive[]` keeps an old body from being judged while the player is down ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
+The body is a different entity after a respawn, so it is looked up every time instead of being stored. `IsActive[]` keeps an old body from being judged while the player is down ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)).
 
 `Contains` is in the `for` clause, so floors the player is not on never enter the resulting array. The order of `FindDescendantComponents` is unspecified, so taking the first match when two areas overlap would give an arbitrary answer. `Choices.Length = 1` succeeds only when there is exactly one.
 
@@ -338,10 +338,10 @@ The `set` that adds a correct answer sits in the inner body. Conditions only che
 ```verse
                     SizeToContent := false
 ```
-If the panel resized to each question, the screen would shift every time. The panel is fixed and the question wraps with `AutoWrap`. When you change wrapped text with `SetText`, set the slot's `HorizontalAlignment` to `Fill`, or the new text can be held to the width of the shorter previous one (section 11 of [VerseOnlyUI](../03_UI_Presentation/VerseOnlyUI.md)).
+If the panel resized to each question, the screen would shift every time. The panel is fixed and the question wraps with `AutoWrap`. When you change wrapped text with `SetText`, set the slot's `HorizontalAlignment` to `Fill`, or the new text can be held to the width of the shorter previous one (section 11 of [UI without a WBP](../03_UI_Presentation/VerseOnlyUI.md)).
 
 #### Clean up both at the end and on leave
-The waits in `OnSimulate` stop with the component, but widgets and subscriptions stay. `OnEndSimulation` calls `ClosePanels` and `Cancel`, and empties the counts ([SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)). `OnPlayerRemoved` drops a leaver by rebuilding the maps from those who stay.
+The waits in `OnSimulate` stop with the component, but widgets and subscriptions stay. `OnEndSimulation` calls `ClosePanels` and `Cancel`, and empties the counts ([Managing the cancelable from Subscribe](../01_VerseLanguage/SubscriptionLifecycle.md)). `OnPlayerRemoved` drops a leaver by rebuilding the maps from those who stay.
 
 ### How to place it
 1. Create a parent entity and add `quiz_floor_component`.
@@ -380,7 +380,7 @@ The first question waits until someone interacts.
             set Mesh.Collidable = Solid
             set Mesh.Queryable = Solid
 ```
-Nothing happens to the right floor or to a floor without a mesh, so both are filtered in the `for` clause. With the restore in a `defer`, the floor is not left missing if the component ends during the reveal. To bring fallen players back, combine this with [FallReset](FallReset.md).
+Nothing happens to the right floor or to a floor without a mesh, so both are filtered in the `for` clause. With the restore in a `defer`, the floor is not left missing if the component ends during the reveal. To bring fallen players back, combine this with [Return to the last standing spot after falling](FallReset.md).
 
 #### Reward players who got everything right
 ```verse
@@ -398,10 +398,10 @@ Nothing happens to the right floor or to a floor without a mesh, so both are fil
 Put the reward itself in another component that subscribes to `PerfectEvent`.
 
 ## Anti-patterns
-- Expecting an exact countdown. It is made of repeated `Sleep(1.0)` calls, so it takes a few frames longer than `AnswerSeconds` ([FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
+- Expecting an exact countdown. It is made of repeated `Sleep(1.0)` calls, so it takes a few frames longer than `AnswerSeconds` ([Same-frame processing order and when to use Sleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
 - Scaling the floor mesh and forgetting the area. Update `HalfForward` and `HalfLeft` as well.
 - Comparing late joiners with everyone else. Their count only covers questions asked after they joined, while the total is still all questions.
-- Expecting it to run again each round. The questions run once after the component starts. For one run per round, start it from the round start as in [PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
+- Expecting it to run again each round. The questions run once after the component starts. For one run per round, start it from the round start as in [Player join and round-boundary lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md).
 
 ## Related
 - [Vote for a stage or rule](VoteSelect.md)

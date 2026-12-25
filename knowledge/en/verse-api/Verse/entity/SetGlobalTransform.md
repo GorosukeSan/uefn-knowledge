@@ -35,7 +35,7 @@ Passing a newly built `transform` also resets rotation and scale. Reading the cu
 ## Choosing between similar functions
 If you think in offsets from the parent, `SetLocalTransform` is easier. For smooth movement over time, giving the motion to a [keyframed_movement_component](../keyframed_movement_component/README.md) is simpler than calling this every frame.
 
-This function can move a person too, but use `TeleportTo[]` first, because it fails when the move is not possible. With either one, a destination above the floor can pull the character back toward the start. Match the destination to the floor height and check where they arrived (item 1 of [TeleportAndStasis](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)).
+This function can move a person too, but use `TeleportTo[]` first, because it fails when the move is not possible. With either one, a destination above the floor can pull the character back toward the start. Match the destination to the floor height and check where they arrived (item 1 of [Player teleport, rotation changes and stasis](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)).
 
 ## Behavior and notes
 Writing to a character's entity also turns the player's view (v44.00 release notes).

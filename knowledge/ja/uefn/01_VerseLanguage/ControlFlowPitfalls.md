@@ -26,7 +26,7 @@ if (First := Items[0], Second := Items[1]):   # カンマなら両方使える
 
 `not`は、単項の`-`と違って比較より弱く結合します（`and` / `or`よりは強いです）。`not A = B`は`not (A = B)`で、`not A = B and C = D`は`(not (A = B)) and (C = D)`になります。読み違いを防ぐために、`not (A = B)`と括弧を付けて書くのがオススメです。
 
-ちなみに、`not`の中の副作用は、中身が成功しても失敗しても残りません（[FailableRollback](FailableRollback.md)）。
+ちなみに、`not`の中の副作用は、中身が成功しても失敗しても残りません（[失敗コンテキストでのロールバック](FailableRollback.md)）。
 
 ### 3. case
 
@@ -119,7 +119,7 @@ round_rewarder<public> := class:
             Reward(Winner)
 ```
 
-`break`が使えるのは`loop`の中だけで、forから途中で抜けることはできません。最初の1件だけ欲しい場合は`return`するか、firstを使ってください（[FailableIdioms](FailableIdioms.md)の5）。`continue`も無いので、条件はforのヘッダにフィルタとして書きます。
+`break`が使えるのは`loop`の中だけで、forから途中で抜けることはできません。最初の1件だけ欲しい場合は`return`するか、firstを使ってください（[失敗式の小さなイディオム](FailableIdioms.md)の5）。`continue`も無いので、条件はforのヘッダにフィルタとして書きます。
 
 forのヘッダでは`var`を宣言できません。生成子を並べると直積（ネストしたループ）になり、生成子の無い`for (Opt?) {...}`は0回か1回だけ回ります。`for (Index -> Element : 配列)`のように書けば、位置と要素を同時に取れます（mapならキーと値です）。
 
@@ -129,7 +129,7 @@ forのヘッダでは`var`を宣言できません。生成子を並べると直
 
 `return`は、スコープを抜ける最後の操作になる位置にしか置けません。ifの中で早めにreturnすることはできますが、式の途中には埋め込めません。
 
-branch（3556。[ConcurrencyRules](ConcurrencyRules.md)の5）、defer（[DeferCleanup](DeferCleanup.md)）、classのblock（[ClassInitialization](ClassInitialization.md)の3）の中にも書けません。spawnの中に`return`を書いた場合は、3551になります。
+branch（3556。[並行処理の規則](ConcurrencyRules.md)の5）、defer（[deferによる後片付けの一元化](DeferCleanup.md)）、classのblock（[クラスの初期化](ClassInitialization.md)の3）の中にも書けません。spawnの中に`return`を書いた場合は、3551になります。
 
 ### 6. セミコロンとカンマ
 

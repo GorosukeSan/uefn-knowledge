@@ -4,7 +4,7 @@
 > Applies to: UEFN v43.00
 
 ## Problem / Background
-- In the v43.00 digest, `event(t) := class(signalable(t), awaitable(t), listenable(t))`, and the `listenable(t)` inheritance carries `@available{MinUploadedAtFNVersion := 4300}`. `Subscribe(Callback(:t):void)<transacts>:cancelable` was added. Subscribing to `event(int)` / `event()`, calling `Cancel()` on the return value, and assigning an `event(int)` to a `listenable(int)` all compile. At runtime, a function subscribed to an `event(int)` received the value from `Signal(7)`, and the `Signal(8)` after `Cancel()` did not arrive. **Islands uploaded before v43 cannot see it** (what `@available` means → [ApiBehaviorGotchas](ApiBehaviorGotchas.md)).
+- In the v43.00 digest, `event(t) := class(signalable(t), awaitable(t), listenable(t))`, and the `listenable(t)` inheritance carries `@available{MinUploadedAtFNVersion := 4300}`. `Subscribe(Callback(:t):void)<transacts>:cancelable` was added. Subscribing to `event(int)` / `event()`, calling `Cancel()` on the return value, and assigning an `event(int)` to a `listenable(int)` all compile. At runtime, a function subscribed to an `event(int)` received the value from `Signal(7)`, and the `Signal(8)` after `Cancel()` did not arrive. **Islands uploaded before v43 cannot see it** (what `@available` means → [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md)).
 - Up to v42, `event(t)` was only `signalable` + `awaitable`, and `MyEvent.Subscribe(Handler)` gave 3506. Only `listenable`s such as devices could be subscribed to; your own events had to be waited on with an Await loop.
 - What v43 added is **Subscribe on `event` itself**, not a separate type to subscribe through.
 - `OnReceive` (receiving a scene_event) and event handlers are not `<suspends>`, so they cannot wait in place.
@@ -63,9 +63,9 @@ state_view_component<public> := class<final_super>(component):
 (type-checked, v44.00)
 
 ### 2. v43 and later: Subscribe to your own event
-- Always keep the returned `cancelable` and `Cancel()` it when done (dropping it leads to double subscription → [SubscriptionLifecycle](SubscriptionLifecycle.md)).
+- Always keep the returned `cancelable` and `Cancel()` it when done (dropping it leads to double subscription → [Managing the cancelable from Subscribe](SubscriptionLifecycle.md)).
 - `Signal` calls subscribed callbacks **synchronously** (as the description of `signalable.Signal` says). Callbacks cannot be `<suspends>`, so work that needs to wait should be spawned from the callback or moved into the Await loop of 1.
-- `Subscribe` and `Cancel` are `<transacts>`. Calling them inside a failure context makes them subject to rollback (→ [AtomicTransactions](AtomicTransactions.md)).
+- `Subscribe` and `Cancel` are `<transacts>`. Calling them inside a failure context makes them subject to rollback (→ [Atomic updates with transactions](AtomicTransactions.md)).
 - If you wrote your own `Subscribe` extension method for `event(t)` up to v42, delete it and use the standard `Subscribe` (which returns a `cancelable`).
 
 #### When you subscribe and keep the cancelable
@@ -102,9 +102,9 @@ score_board_component<public> := class<final_super>(component):
 - `MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)` returns a wrapper that hides the inner listenable. Subscribe / Await are forwarded to the inner one, and the wrapper cannot be cast back to the original `event`, so outsiders cannot `Signal` it. Up to v42 there was no `MakeProxyListenable`, and no standard way to expose an event that cannot be signalled.
 - After `Signal(5)` on the original event, the proxy's Await received 5, and a callback subscribed to the proxy also received 5. Right after `Signal(7)`, both a Subscribe through the proxy and a direct Subscribe on the original had received 7 (delivered synchronously within the same Signal). Hiding the original event does not change what receivers see.
 - If you read the result right after waking from `Await`, the subscribed function may not have been called yet. In sessions that do not use the Verse VM, the same holds right after leaving a `race` whose `Await` arm won (v44.10). Read Subscribe-side results on the line after the `Signal`.
-- The intended pattern is "a private `event` field plus a public `listenable` field". The v43 rule that lets an initializer refer to an earlier `<final>` non-`@editable` field exists mainly for this (→ [ClassInitialization](ClassInitialization.md)). `MakeProxyListenable` is `<converges>`, so it can be called in an initializer.
-- The standard `playable` interface is built the same way: a protected event plus a public listenable (→ [TimerAndPlayable](TimerAndPlayable.md), section 4).
-- If the receiving parameter is typed `listenable(t)`, both your own events and device events can be passed. If Await is all you need, use `awaitable(t)` (→ [EventAndTaskSemantics](EventAndTaskSemantics.md), section 3).
+- The intended pattern is "a private `event` field plus a public `listenable` field". The v43 rule that lets an initializer refer to an earlier `<final>` non-`@editable` field exists mainly for this (→ [Class initialization](ClassInitialization.md)). `MakeProxyListenable` is `<converges>`, so it can be called in an initializer.
+- The standard `playable` interface is built the same way: a protected event plus a public listenable (→ [timer and playable](TimerAndPlayable.md), section 4).
+- If the receiving parameter is typed `listenable(t)`, both your own events and device events can be passed. If Await is all you need, use `awaitable(t)` (→ [Semantics of event and task](EventAndTaskSemantics.md), section 3).
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -144,7 +144,7 @@ OnSimulate<override>()<suspends>:void =
         Agent := JoinEvent.Await()
         RunGame(Agent)                        # requests arriving meanwhile are naturally ignored
 ```
-This shape also makes "process one at a time, in order" natural. For a one-off long-running job, use `spawn{}` (→ [SpawnGenerationGuard](SpawnGenerationGuard.md)).
+This shape also makes "process one at a time, in order" natural. For a one-off long-running job, use `spawn{}` (→ [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md)).
 
 ### 5. Returning true from OnReceive stops propagation
 When `OnReceive` returns `true`, propagation to the next entity in `SendDown` / `SendUp` stops. The remaining components on the same entity still receive it (→ [02_SceneGraphDesign/SceneEventConsumption](../02_SceneGraphDesign/SceneEventConsumption.md)). If the first component to receive a global notification (player join/leave, forced move, etc.) returns `true`, entities later in traversal order (those added later tend to come later) never get it.
@@ -162,7 +162,7 @@ An implementer only needs `race: AwaitStart() / RoundEndedEvent.Await()` to stop
 ### 7. What Signal means
 - A Signal with nobody awaiting is discarded. A Signal arriving while an Await loop is still processing (before it returns to the next Await) is also lost. The "requests arriving meanwhile are naturally ignored" in 4 relies on this. For notifications you must not miss, record the state first and then Signal.
 - A task that starts to `Await` during a `Signal` is not woken by that Signal; it waits for the next one.
-- One Signal resumes **all** tasks that were awaiting at that point, in the order they started waiting. If the `RoundEndedEvent` of 1 or the mixin of 6 is shared by several waiters, one Signal stops them all. In v43.00, three tasks awaiting an `event()` all resumed on a single Signal. Details → [EventAndTaskSemantics](EventAndTaskSemantics.md).
+- One Signal resumes **all** tasks that were awaiting at that point, in the order they started waiting. If the `RoundEndedEvent` of 1 or the mixin of 6 is shared by several waiters, one Signal stops them all. In v43.00, three tasks awaiting an `event()` all resumed on a single Signal. Details → [Semantics of event and task](EventAndTaskSemantics.md).
 
 ### 8. You cannot Signal an `event(tuple(int))` from Verse
 - UMG buttons have two `event` types: `event(tuple())` (no arguments) and `event(tuple(int))`. Passing any of `Signal(1)`, `Signal((19))`, `T:tuple(int)=(19)`, `array{19}` or `(19,)` to the latter gives 3509 or a syntax error. Parentheses are just parentheses and a one-element tuple cannot be built (only the UI side can Signal it, when the button is actually pressed).
@@ -179,11 +179,11 @@ SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 - Doing long work synchronously in `OnReceive` / consuming every scene_event with `true` just in case.
 
 ## Related
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
-- [SubscriptionLifecycle](SubscriptionLifecycle.md)
-- [AtomicTransactions](AtomicTransactions.md)
-- [ClassInitialization](ClassInitialization.md)
-- [TimerAndPlayable](TimerAndPlayable.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md)
+- [Managing the cancelable from Subscribe](SubscriptionLifecycle.md)
+- [Atomic updates with transactions](AtomicTransactions.md)
+- [Class initialization](ClassInitialization.md)
+- [timer and playable](TimerAndPlayable.md)
+- [Semantics of event and task](EventAndTaskSemantics.md)
 - [02_SceneGraphDesign/SceneEventConsumption](../02_SceneGraphDesign/SceneEventConsumption.md)
-- [SpawnGenerationGuard](SpawnGenerationGuard.md)
+- [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md)

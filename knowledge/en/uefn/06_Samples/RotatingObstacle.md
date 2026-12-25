@@ -87,7 +87,7 @@ Both the angle and the duration come from `StepsPerTurn`. With separate constant
 ```verse
                     Scale := vector3{}
 ```
-A keyframe transform is a delta from the previous pose, and scale is added. Leaving `Scale` out gives the `transform` default of 1, which asks for the entity to grow on every segment. To keep the size, write the zero `vector3{}` (item 6 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
+A keyframe transform is a delta from the previous pose, and scale is added. Leaving `Scale` out gives the `transform` default of 1, which asks for the entity to grow on every segment. To keep the size, write the zero `vector3{}` (item 6 of [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md)).
 
 #### Build identical keyframes from the value of `for`
 ```verse
@@ -154,12 +154,12 @@ One keyframe played with `pingpong_keyframed_movement_playback_mode` goes back a
 
 ## Anti-patterns
 
-This sample does not detect hits. On v43.10 / v44.00, entities moved by keyframes raise no collision events, so touch components cannot detect them ([PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)).
+This sample does not detect hits. On v43.10 / v44.00, entities moved by keyframes raise no collision events, so touch components cannot detect them ([Perception API](../02_SceneGraphDesign/PerceptionApi.md)).
 
-To push players with a rotating object, use the prop mover device ([PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md), item 4).
+To push players with a rotating object, use the prop mover device ([Motion for appearing, disappearing and floating](../03_UI_Presentation/PropMotionPresentation.md), item 4).
 
 ## Related
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)
-- [PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md)
-- [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)
-- [MovingPlatform](MovingPlatform.md)
+- [Motion for appearing, disappearing and floating](../03_UI_Presentation/PropMotionPresentation.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md)
+- [A platform that moves back and forth](MovingPlatform.md)

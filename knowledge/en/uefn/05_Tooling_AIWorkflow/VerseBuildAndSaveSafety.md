@@ -22,7 +22,7 @@
 ### 1. Never save in a state where the build does not pass
 - After sync (fetching from Lore, resolving conflicts), first build Verse and save only after it succeeds.
 - After saving, check that the component-name strings remain in the entity package's `.uasset` (grep) and that the size has not suddenly shrunk.
-- Recovery: close UEFN, restore the Autosaves version by copying, and re-enter later settings through MCP (the JSON dump in [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md) helps).
+- Recovery: close UEFN, restore the Autosaves version by copying, and re-enter later settings through MCP (the JSON dump in [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md) helps).
 - On v43.00, if the build right after opening the project fails, entities that use those Verse classes are loaded with a placeholder type. Position, rotation and scale then all look shifted. **Do not save in this state.** Reopening without saving and getting a passing build restores the original transform.
 - The release notes say that in v43.00's "Data Recovery" (Tools > Data Recovery), saving now stops in the placeholder state. On v43.10, however, an **autosave** during a build error can save a level in which Verse components have come off (6). Do not assume saving stops.
 
@@ -39,7 +39,7 @@
 | Reviewed by a human | A human checked the content |
 - To check that a new .verse file is part of the build, run a build with a deliberate error.
 - When assets are newly created or changed, a Verse-only reflection (`bVerseOnly`) is not enough. You need a Push Changes that includes assets, where the log shows `Validating asset` / `Cooking`.
-- With v43.00's MCP, `SessionToolset.PushChanges(bVerseOnly=true)` during a session is unusable ("Refresh command is not currently available"). `bVerseOnly=false` works and the game resumes automatically ([McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)).
+- With v43.00's MCP, `SessionToolset.PushChanges(bVerseOnly=true)` during a session is unusable ("Refresh command is not currently available"). `bVerseOnly=false` works and the game resumes automatically ([Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)).
 - However, calling `PushChanges(bVerseOnly=false)` while a match is in progress can fail with "Timed out attempting to stop game before pushing!", and the round resumes with the **old code as is**. The execution result then is not from the new code. Do not treat "pushed" as "ran with the new code"; check whether the output has a line only the new code emits (such as a version marker). Rebuild with `StopSession` -> `StartSession`.
 
 ### 4. Conflicts in parallel work
@@ -129,5 +129,5 @@ confirm_example_device := class(creative_device):
 - Running rm -rf on a Verse folder with the editor open and restoring from a copy.
 
 ## Related
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md), [RevisionControlLoreNotes](RevisionControlLoreNotes.md), [StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md), [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
+- [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md), [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md), [Detecting and recovering from entities that arrive with all Verse components gone after sync or merge](StrippedVerseComponentsAfterMerge.md), [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)
 - [04_Gameplay_Platform/SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md), [04_Gameplay_Platform/PlaytestVerificationAndLogging](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md) (key points and references only)

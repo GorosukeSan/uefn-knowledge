@@ -80,7 +80,7 @@ hud_hider<public> := class:
 
 ### 4. Decide multi-cause visibility with an OR in one place
 - Collect a flag per cause and decide in `RefreshVisible()`: "hide if any one cause says to hide". Do not call SetVisible directly per cause.
-- Count "the number of open UIs" in the base and use it in conditions such as "show the main HUD entry only when other UIs number 0" (6 in [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)).
+- Count "the number of open UIs" in the base and use it in conditions such as "show the main HUD entry only when other UIs number 0" (6 in [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)).
 
 (type-checked, v44.00)
 ```verse
@@ -116,5 +116,5 @@ hud_visibility<public> := class:
 - Hiding after `Sleep(0.0)` without re-checking (hiding the HUD of someone who has already left the place).
 
 ## Related
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
-- [PresentationDecoupling](PresentationDecoupling.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)
+- [Decoupling logic from presentation](PresentationDecoupling.md)

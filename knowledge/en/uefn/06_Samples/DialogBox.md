@@ -164,7 +164,7 @@ The `defer` that removes the window comes right after `AddWidget`. A `defer` is 
 ```
 Waiting only for the button would leave a task behind when the player leaves mid-way. A `race` is decided by the first branch to finish and cancels the rest, so each way of ending is just one more branch ([race](../../verse-language/race.md)).
 
-The `race` is in `WaitForClose`, not directly in `Talk`. In sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+The `race` is in `WaitForClose`, not directly in `Talk`. In sessions that do not use the Verse VM, a `defer` does not run if the task is stopped while waiting in a `race` in the same function (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 #### Keep waiting until the leaver is this player
 ```verse

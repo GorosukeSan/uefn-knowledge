@@ -153,7 +153,7 @@ The maps here have no key removal, so the entries to keep are copied into a new 
         set Scores = map{}
         set Labels = map{}
 ```
-When a game ends and starts again, `OnBegin` can run a second time (section 9-4 of [EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry left in `Labels` would make it think the HUD exists and show nothing, and an old entry in `Scores` would carry points over from the previous game.
+When a game ends and starts again, `OnBegin` can run a second time (section 9-4 of [Effect specifiers and no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)). An old entry left in `Labels` would make it think the HUD exists and show nothing, and an old entry in `Scores` would carry points over from the previous game.
 
 ### How to place it
 1. Place a `score_hud_device` in the level.

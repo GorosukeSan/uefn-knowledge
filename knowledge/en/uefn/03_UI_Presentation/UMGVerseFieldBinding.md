@@ -92,7 +92,7 @@ set Root.ShowHint = false
 
 ### 7. Binding to a nested WBP
 - In a nested WBP, bind the parent's field directly to a part inside the child (the child's Condition-driven animation cue then needs another means).
-- Check in the digest, for each WBP, that the `_entity` class for 3D UMG is there before using it (see "Differences in v44.10" in [McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)).
+- Check in the digest, for each WBP, that the `_entity` class for 3D UMG is there before using it (see "Differences in v44.10" in [Building a Widget Blueprint (UMG) through MCP: procedure and pitfalls](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)).
 
 ### 7b. When a Verse field does not appear in the generated class, open the WBP, then Compile -> save -> BuildAll
 - The procedure for readers is consolidated here (the symptom is in 8). With MCP: `EditorAppToolset.OpenEditorForAsset` -> `UMGToolSet.CompileWidgetBlueprint` -> save -> `VerseToolset.BuildAll`.
@@ -102,7 +102,7 @@ set Root.ShowHint = false
 - After reopening the project, the WBP's Verse fields can disappear from the generated Verse classes (both `<WBP name>` and `<WBP name>_entity`), and code that writes the fields gives 3506 (`Unknown member ... in <WBP name>_entity`). In `ListVerseFields` the fields still appear to remain.
 - These operations do not restore it: compiling the WBP, saving, `EditVerseField`, `AddVerseField` of a new field, and reopening in a state where the build passes. A duplicated WBP also gets an `_entity` type, but the fields do not appear.
 - The log shows `ClassSuper path '/verse.org/SceneGraph/UI/umg_widget' that is not registered. Nulling out.` every time, but it also appears before reopening, so it does not tell you whether the fields disappeared.
-- The procedure to restore it is in 7b. To work around it, for text that does not need to change at runtime, do not use a Verse field and write it directly into the WBP (3D UMG signs -> 5 in [WorldSpaceWidgets](WorldSpaceWidgets.md)). For a WBP that uses Verse fields, first check that BuildAll passes after reopening.
+- The procedure to restore it is in 7b. To work around it, for text that does not need to change at runtime, do not use a Verse field and write it directly into the WBP (3D UMG signs -> 5 in [World-space widgets](WorldSpaceWidgets.md)). For a WBP that uses Verse fields, first check that BuildAll passes after reopening.
 - When removing a Verse field, `RemoveVerseField` alone leaves the View Binding and the WBP compile fails with "property path ... None is invalid". Find it with MVVMToolset's `ListWidgetViewBindings` and remove it with `RemoveWidgetViewBinding` ([05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)).
 
 ### 9. The event type when pressing a button from outside (MCP, tests)
@@ -126,16 +126,16 @@ set Root.ShowHint = false
 | Type | How to bind |
 |---|---|
 | logic | Enable or disable a button, or toggle visibility with "To Visibility (Boolean)" (side effects in section 4) |
-| int | Turn into text with "To Text (Integer)". A Condition is evaluated the moment the value changes, so you can play an animation per value ([UMGAnimationTrigger](UMGAnimationTrigger.md)) |
+| int | Turn into text with "To Text (Integer)". A Condition is evaluated the moment the value changes, so you can play an animation per value ([Playing UMG animations from Verse](UMGAnimationTrigger.md)) |
 | float | Drive a UI material scalar with "Set Scalar Parameter" (gauges and so on) |
-| message | Text. string cannot be used, so build it with `<localizes>` ([UITextLocalization](UITextLocalization.md)) |
+| message | Text. string cannot be used, so build it with `<localizes>` ([UI text and localization](UITextLocalization.md)) |
 | event | Button clicks and so on. Wait with `Await`. Since v43.00 you can also `Subscribe` |
 | color / color_alpha | Colors. To pass one to a material, use "Set Vector Parameter" |
 | texture | To show it as is, make it the Image brush with `MVVMK2Node_MakeBrushFromSoftTexture`. To pass it to a material, use the conversion function for texture parameters and enter the parameter name |
-| material | Put it into the Image brush. Write parameters on the Verse side before passing it ([MaterialParametersFromVerse](MaterialParametersFromVerse.md), section 2) |
+| material | Put it into the Image brush. Write parameters on the Verse side before passing it ([Writing Material Parameters from Verse](MaterialParametersFromVerse.md), section 2) |
 
 - A material parameter is not found if its name differs by even one character. Open the material instance and check the name before entering it (official documentation).
-- Round icons: a texture field plus a material that cuts out the shape. Besides making your own ([UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md), section 6), you can create a material instance of `M_UI_Texture_Mask` under Fortnite, UI, Materials and change Shape (official documentation).
+- Round icons: a texture field plus a material that cuts out the shape. Besides making your own ([UMG button and image looks](UMGButtonAndImageTechniques.md), section 6), you can create a material instance of `M_UI_Texture_Mask` under Fortnite, UI, Materials and change Shape (official documentation).
 
 ### 13. Group fields into categories as they grow
 - Add `@editable` to Attributes in the Verse field's edit panel and enter a name in `Category`; the list is then split by category (for example, separate state values from events).
@@ -148,8 +148,8 @@ set Root.ShowHint = false
 - Removing a Verse field with only `RemoveVerseField` and leaving the View Binding (compilation fails).
 
 ## Related
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [UMGAnimationTrigger](UMGAnimationTrigger.md)
-- [WorldSpaceWidgets](WorldSpaceWidgets.md)
+- [Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)
+- [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md)
+- [Playing UMG animations from Verse](UMGAnimationTrigger.md)
+- [World-space widgets](WorldSpaceWidgets.md)
 - [05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)

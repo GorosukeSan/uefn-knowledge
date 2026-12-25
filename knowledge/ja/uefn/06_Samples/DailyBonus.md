@@ -123,12 +123,12 @@ JstOffsetSeconds:float = 14400.0
 ```
 
 ### 連続で受け取った日数を数えたい
-`daily_bonus_data`に`Streak:int = 0`を足します。前回が`Today - 1`なら1増やし、それ以外は1に戻します。今の保存の行は`daily_bonus_data{LastClaimDay := Today}`で作り直すので、そのままでは`Streak`がデフォルト値に戻ります。`Streak`も指定して作ってください。公開後でも、デフォルト値のあるフィールドは後から足せます（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
+`daily_bonus_data`に`Streak:int = 0`を足します。前回が`Today - 1`なら1増やし、それ以外は1に戻します。今の保存の行は`daily_bonus_data{LastClaimDay := Today}`で作り直すので、そのままでは`Streak`がデフォルト値に戻ります。`Streak`も指定して作ってください。公開後でも、デフォルト値のあるフィールドは後から足せます（[persistable型の要件とスキーマ変更の規則](../01_VerseLanguage/PersistableTypeRules.md)）。
 
 ## 気をつけること
 - `GetSecondsSinceEpoch`は、同じフレーム・同じトランザクションの中では同じ値を返します。日の判定にはそれで十分です。
 - 公開した後は、保存する型の形を自由に変えられません。項目は最初によく考えて決めましょう。
-- セーブの`weak_map`は、数に上限があります。ほかのセーブがある場合は1つにまとめます（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)）。
+- セーブの`weak_map`は、数に上限があります。ほかのセーブがある場合は1つにまとめます（[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)）。
 
 ## 関連
 - [GetSecondsSinceEpochのAPI](../../verse-api/Verse/Verse/GetSecondsSinceEpoch.md)

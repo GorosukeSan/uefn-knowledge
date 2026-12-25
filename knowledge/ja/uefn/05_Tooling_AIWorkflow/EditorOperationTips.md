@@ -55,4 +55,4 @@
 `-dx11`を入れたままだと、見た目や負荷を正しく判断できません。切り分けが終わったら外しましょう。
 
 ## 関連
-- [EditorLaunchAndMigration](EditorLaunchAndMigration.md)、[CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)
+- [エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)、[チェックインが止まる原因](CheckinBlockersAndValidation.md)

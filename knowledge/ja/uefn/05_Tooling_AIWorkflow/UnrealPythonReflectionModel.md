@@ -17,7 +17,7 @@ Unrealの型は`unreal.<名前>`として見えます。Blueprintのクラスは
 
 UENUMの値は大文字のスネークケースです。たとえば`unreal.ComponentMobility.MOVABLE`は、`.value` = 2、`.name` = "MOVABLE"です。
 
-UEFNでは、Pythonから見えていても、許可リストで書き込みを拒否されるものがあります（[UefnPythonBasics](UefnPythonBasics.md)の「触らないもの」）。
+UEFNでは、Pythonから見えていても、許可リストで書き込みを拒否されるものがあります（[UEFN Pythonの基本と制約](UefnPythonBasics.md)の「触らないもの」）。
 
 ### 2. 名前・文字列の型
 `unreal.Name`は大文字小文字を区別せずに比較するので、`unreal.Name('Abc') == 'abc'`はTrueになります。`str`は文字列としてそのまま渡せます。
@@ -27,7 +27,7 @@ UEFNでは、Pythonから見えていても、許可リストで書き込みを�
 ### 3. プロパティの読み書き: `set_editor_property`を使う
 エディタのデータを変えるときは、`obj.foo = v`のような属性代入ではなく、`set_editor_property`を使います。通知やUndoが付くとは考えずに、`ScopedEditorTransaction`で包んで、書いたあとは読み戻して確かめてください。
 
-Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get_editor_property`では読めません。`toolset_registry.execute_tool`で`EntityToolset`を使います（[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)）。
+Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get_editor_property`では読めません。`toolset_registry.execute_tool`で`EntityToolset`を使います（[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)）。
 
 ### 4. 構造体とコンテナは「持ち主への参照」で返る
 `relative_location`のような構造体を`get_editor_property`で取ると、持ち主のメモリを指すラッパーが返ってきます。戻り値を書き換えると、持ち主が直接変わります。
@@ -54,7 +54,7 @@ Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get
 ### 5. コンテナ
 `unreal.Array(型)`、`unreal.Set(型)`、`unreal.Map(キー型, 値型)`があります。引数にはPythonのlist / set / dictをそのまま渡せば、変換してくれます。
 
-要素の型は固定で、違う型を入れると変換エラーになります。`+=`はArrayのまま、Setの`+=`はTypeError、大小比較は不可、といった演算の癖は[UefnPythonBasics](UefnPythonBasics.md)の表にあります（v43.00）。
+要素の型は固定で、違う型を入れると変換エラーになります。`+=`はArrayのまま、Setの`+=`はTypeError、大小比較は不可、といった演算の癖は[UEFN Pythonの基本と制約](UefnPythonBasics.md)の表にあります（v43.00）。
 
 プロパティから取ったArrayを変えたいときは、`list(a)`で写しを作って直し、`set_editor_property`で書き戻してください。
 
@@ -69,7 +69,7 @@ Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get
 
 BlueprintクラスのPython型は、`unreal.get_blueprint_generated_types([".../BP.BP_C"])`で取れます。
 
-Fortnite側のアセットは、クック済みの`BlueprintGeneratedClass`です（`AssetData.is_cooked()`がTrue）。`Blueprint`クラスのアセットは77件だけで、ほぼ全部がBPGCとして見えます（[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)の3）。
+Fortnite側のアセットは、クック済みの`BlueprintGeneratedClass`です（`AssetData.is_cooked()`がTrue）。`Blueprint`クラスのアセットは77件だけで、ほぼ全部がBPGCとして見えます（[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)の3）。
 
 ### 7. デリゲート
 `on_*`という名前のデリゲートは、`dir`で探せます。`LevelEditorSubsystem`なら`on_map_opened`や`on_pre_save_world`などがあります。
@@ -77,12 +77,12 @@ Fortnite側のアセットは、クック済みの`BlueprintGeneratedClass`で�
 登録するときは、ハンドルや関数への参照をモジュールに持っておきます。MCPの`execute_python`は呼ぶたびに名前空間が変わるので、参照が無いと、あとから外せません。
 
 ### 8. Pythonで型を作る（`@unreal.uclass`など）
-`uclass`などのデコレータ、`unreal.ToolsetDefinition`、`toolset_registry.tool_call`、`registration.Registration`は、v43.12にあります。v42系では、PythonでToolsetを自作できませんでした（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+`uclass`などのデコレータ、`unreal.ToolsetDefinition`、`toolset_registry.tool_call`、`registration.Registration`は、v43.12にあります。v42系では、PythonでToolsetを自作できませんでした（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
-プロジェクトの起動スクリプトは当てにできないので（[UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)の3）、Pythonで定義した型は、エディタを開くたびに定義し直す前提で考えてください。
+プロジェクトの起動スクリプトは当てにできないので（[UEFNのPython実行環境](UnrealPythonPluginInternals.md)の3）、Pythonで定義した型は、エディタを開くたびに定義し直す前提で考えてください。
 
 ## やりがちな失敗
 読むだけのつもりで、`get_editor_property`の戻り値の構造体や配列を書き換えてしまうことです。通知も無いまま、実物が変わります。
 
 ## 関連
-- [UefnPythonBasics](UefnPythonBasics.md)、[UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)、[UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)
+- [UEFN Pythonの基本と制約](UefnPythonBasics.md)、[Unreal Pythonのエディタ自動化API](UnrealPythonEditorAutomationApis.md)、[UEFNのPython実行環境](UnrealPythonPluginInternals.md)

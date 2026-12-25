@@ -106,7 +106,7 @@ falseをHiddenにする変換ピンは、MCPでは書けません。
 
 入れ子のWBPでは、親のフィールドを、子の中の部品へ直接バインドします。ただし、子のConditionを使った演出の合図には、別の手段が必要です。
 
-3D UMGで使う`_entity`クラスは、WBPごとに、digestに出ているかを確かめてから使ってください（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
+3D UMGで使う`_entity`クラスは、WBPごとに、digestに出ているかを確かめてから使ってください（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
 
 ### 7b. Verseフィールドが生成クラスに出ないときは、WBPを開いてからCompile → 保存 → BuildAll
 
@@ -125,7 +125,7 @@ v43.00のセッションでは、開かずにAddVerseField / Compile / 保存 / 
 
 WBPのコンパイル、保存、`EditVerseField`、新しいフィールドの`AddVerseField`、ビルドが通る状態での開き直しでは、戻りません。複製したWBPにも`_entity`型は作られるものの、フィールドは出ません。ログには`ClassSuper path '/verse.org/SceneGraph/UI/umg_widget' that is not registered. Nulling out.`が毎回出ますが、開き直す前にも出るので、消えたかどうかの目印にはなりません。
 
-戻す手順は節7bです。回避したい場合、実行時に値を変えない文言は、Verseフィールドを使わずWBPに直接書きます（3D UMGの看板は[WorldSpaceWidgets](WorldSpaceWidgets.md)の5）。Verseフィールドを使うWBPは、開き直した後、最初にBuildAllが通るか確かめてください。
+戻す手順は節7bです。回避したい場合、実行時に値を変えない文言は、Verseフィールドを使わずWBPに直接書きます（3D UMGの看板は[ワールド空間のウィジェット](WorldSpaceWidgets.md)の5）。Verseフィールドを使うWBPは、開き直した後、最初にBuildAllが通るか確かめてください。
 
 Verseフィールドを外すときは、`RemoveVerseField`だけだとView Bindingが残ります。WBPのコンパイルは「プロパティ パス … Noneが無効」で失敗します。そこで、MVVMToolsetの`ListWidgetViewBindings`で探して、`RemoveWidgetViewBinding`で外します（[05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)）。
 
@@ -170,17 +170,17 @@ UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <
 | 型 | バインドのしかた |
 |---|---|
 | logic | ボタンの有効 / 無効や、「To Visibility (Boolean)」での表示切替に使います（副作用は節4） |
-| int | 「To Text (Integer)」で文字にします。値が変わった瞬間にConditionが調べられるので、値ごとにアニメを再生できます（[UMGAnimationTrigger](UMGAnimationTrigger.md)） |
+| int | 「To Text (Integer)」で文字にします。値が変わった瞬間にConditionが調べられるので、値ごとにアニメを再生できます（[VerseからUMGアニメを再生する](UMGAnimationTrigger.md)） |
 | float | 「Set Scalar Parameter」でUIマテリアルのスカラーを動かします（ゲージなど） |
-| message | 文字です。stringは使えないので`<localizes>`で作ります（[UITextLocalization](UITextLocalization.md)） |
+| message | 文字です。stringは使えないので`<localizes>`で作ります（[UIの文言とローカライズ](UITextLocalization.md)） |
 | event | ボタンのクリックなどです。`Await`で待ちます。v43.00からは`Subscribe`もできます |
 | color / color_alpha | 色です。マテリアルに渡すときは「Set Vector Parameter」です |
 | texture | そのまま出すなら、`MVVMK2Node_MakeBrushFromSoftTexture`でImageのブラシにします。マテリアルに渡すなら、テクスチャパラメータ用の変換関数にパラメータ名を入れます |
-| material | Imageのブラシに入れます。パラメータはVerse側で書いてから渡します（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)の2） |
+| material | Imageのブラシに入れます。パラメータはVerse側で書いてから渡します（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)の2） |
 
 マテリアルのパラメータ名は、1文字でも違うと見つかりません。マテリアルインスタンスを開いて、名前を確かめて入れてください（公式ドキュメント）。
 
-丸いアイコンを作るには、textureフィールドと、形で抜くマテリアルを使います。自作する方法は[UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md)の6にあります。ほかに、Fortnite → UI → Materialsの`M_UI_Texture_Mask`からマテリアルインスタンスを作って、Shapeを変える方法もあります（公式ドキュメント）。
+丸いアイコンを作るには、textureフィールドと、形で抜くマテリアルを使います。自作する方法は[UMGのボタンと画像の見た目](UMGButtonAndImageTechniques.md)の6にあります。ほかに、Fortnite → UI → Materialsの`M_UI_Texture_Mask`からマテリアルインスタンスを作って、Shapeを変える方法もあります（公式ドキュメント）。
 
 ### 13. フィールドが増えたらカテゴリで分ける
 
@@ -195,8 +195,8 @@ Verseフィールドの編集欄のAttributesに`@editable`を足して、`Categ
 - `RemoveVerseField`だけでフィールドを外すとView Bindingが残り、コンパイルが失敗します
 
 ## 関連
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [UMGAnimationTrigger](UMGAnimationTrigger.md)
-- [WorldSpaceWidgets](WorldSpaceWidgets.md)
+- [MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)
+- [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)
+- [VerseからUMGアニメを再生する](UMGAnimationTrigger.md)
+- [ワールド空間のウィジェット](WorldSpaceWidgets.md)
 - [05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)

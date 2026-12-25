@@ -60,7 +60,7 @@ Parkのボクセルは「表面だけ」なのでレイを遮らず、固体の�
 `creative_prop_asset`を代理と対応表なしで参照しようとするのはつまずきの元です。大きな配列を毎回値で渡して、要素を足しながら返すのも避けましょう。
 
 ## 関連
-- [FeatureExamplesAndTemplates](FeatureExamplesAndTemplates.md)
-- [CreativePropAssetsAndSpawn](CreativePropAssetsAndSpawn.md)
+- [テンプレート島・Feature Examplesの使い分けと、点滅の規則](FeatureExamplesAndTemplates.md)
+- [creative_propのアセット・SpawnProp・見た目の付け替え](CreativePropAssetsAndSpawn.md)
 - [01_VerseLanguage/MutabilityAndContainers](../01_VerseLanguage/MutabilityAndContainers.md)
 - 公式ドキュメント（2026-12-17時点）: [Procedural Buildingテンプレート](https://dev.epicgames.com/documentation/fortnite/procedural-building-template-in-unreal-editor-for-fortnite)

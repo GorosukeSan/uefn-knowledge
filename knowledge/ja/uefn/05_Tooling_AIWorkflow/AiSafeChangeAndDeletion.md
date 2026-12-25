@@ -51,7 +51,7 @@ targets_component<public> := class<final_super>(component):
 
 「entityに付いたcomponent」だけを数えて、未使用と判断しないでください。componentの配列欄の要素として置かれたVerseクラスは、その数え方では見つかりません。消すと、v43.10ではレベルで参照エラーになりました（ファイルを戻すと直ります）。
 
-エディタのPythonで全オブジェクトのクラスを数えて（[UefnPythonBasics](UefnPythonBasics.md)）、削除の前後で比べます。置かれたVerseクラスの数が意図した分だけ減り、componentの欠落が0なら完了です。
+エディタのPythonで全オブジェクトのクラスを数えて（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）、削除の前後で比べます。置かれたVerseクラスの数が意図した分だけ減り、componentの欠落が0なら完了です。
 
 ### 6. 値の入ったcomponentを別のクラスへ差し替える手順
 
@@ -81,15 +81,15 @@ targets_component<public> := class<final_super>(component):
 
 移した各デバイスの設定も確かめましょう。トリガーの制限、チーム条件、開始時有効、HUDの宛先です。「エリアごとの出し分け」や「ゲーム中に表示」のような設定は、取りこぼしやすい所です。移し先が無くて外しただけの接続は、意図の確認を記録に残します。
 
-ちなみに、送り元が存在しない接続や、イベント名が`None`の死んだ接続は、v43.12の`RemoveEventBinding`では消えません（[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の4）。
+ちなみに、送り元が存在しない接続や、イベント名が`None`の死んだ接続は、v43.12の`RemoveEventBinding`では消えません（[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の4）。
 
 ### 9. 同じ値・同じ定義が2か所にあるとき
 
-どちらが使われているかを先に確かめてください。片方だけ直しても「効かない」ということになりかねません（[EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)の4）。
+どちらが使われているかを先に確かめてください。片方だけ直しても「効かない」ということになりかねません（[レベルに置いた`@editable`の実値を棚卸しして、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)の4）。
 
 ### 10. 関連する手順
 
-experimentalや廃止APIを外すときは、クラスと`@editable`を残し、アセットはContentの外へバックアップします（[ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)）。使われない設定や機能を外す前の棚卸しは、[EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)にまとめています。
+experimentalや廃止APIを外すときは、クラスと`@editable`を残し、アセットはContentの外へバックアップします（[experimental / 廃止APIをコードとレベルから外す手順](ExperimentalApiRemovalProcedure.md)）。使われない設定や機能を外す前の棚卸しは、[レベルに置いた`@editable`の実値を棚卸しして、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)にまとめています。
 
 ### 11. 大量削除（デバッグ機能・使われない仕掛け）の確かめ方
 
@@ -109,7 +109,7 @@ v44.10では、開いている間にフォルダを丸ごと消して写し直�
 
 戻すには、MCPのVerseソース編集のMoveで、そのフォルダを別名に移してから元の名前に戻し、BuildAllします。
 
-AIに作業を任せるときは、「フォルダを消さない・作り直さない。戻すのはファイル単位」と必ず指示に書いてください。並行で動く作業者がバックアップからフォルダを戻して、起きることがあります。関連: [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の8。
+AIに作業を任せるときは、「フォルダを消さない・作り直さない。戻すのはファイル単位」と必ず指示に書いてください。並行で動く作業者がバックアップからフォルダを戻して、起きることがあります。関連: [Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)の8。
 
 ## やってしまいがちなこと
 
@@ -118,5 +118,5 @@ TestやDebugといった名前だけで、本番に影響しないと決めて�
 目的が分からない配置物を「不要そう」で削除したり、バックアップやダンプなしで一時撤去したりもしないでください。
 
 ## 関連
-- [ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)
-- [EditableValueSurveyAndRemoval](EditableValueSurveyAndRemoval.md)
+- [experimental / 廃止APIをコードとレベルから外す手順](ExperimentalApiRemovalProcedure.md)
+- [レベルに置いた`@editable`の実値を棚卸しして、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)

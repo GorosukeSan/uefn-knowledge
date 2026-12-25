@@ -73,7 +73,7 @@ UMGアニメは、終了時の値がそのまま残ります。再利用する�
 
 Verse側は演出の長さに0.1秒の余裕を持たせて入れ替え、入れ替えの合図は1枠1回にして、次のフレームでまとめて出します。Conditionを足した直後のintの変更は拾わないことがあるので、ここでも0.1秒待ってから値を上げます。
 
-Conditionでパッドのフォーカスを移す方法は、[GamepadFocusNavigation](GamepadFocusNavigation.md)の7にあります。
+Conditionでパッドのフォーカスを移す方法は、[ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)の7にあります。
 
 ## やってしまいがちなこと
 
@@ -82,6 +82,6 @@ Conditionでパッドのフォーカスを移す方法は、[GamepadFocusNavigat
 - アニメの途中でRemoveWidgetするのは避けましょう
 
 ## 関連
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)
+- [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)

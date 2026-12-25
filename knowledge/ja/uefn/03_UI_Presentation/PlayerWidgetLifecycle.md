@@ -50,7 +50,7 @@ player_widget_base := class<abstract>:
 
 二重表示は自前のフラグではなく、表示中のWidgetを持っているか（optionや、プレイヤーからWidgetへのmap）で判定します。
 
-このコードは複数の実装を合わせた最小の形です。`SetFocus`を呼ぶタイミングは、`AddWidget`の直後ではなく、表示後の自作の`OnShown`のような処理の後が確実です（[GamepadFocusNavigation](GamepadFocusNavigation.md)）。
+このコードは複数の実装を合わせた最小の形です。`SetFocus`を呼ぶタイミングは、`AddWidget`の直後ではなく、表示後の自作の`OnShown`のような処理の後が確実です（[ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)）。
 
 ### 2. 入力モードは派生2種で固定する
 
@@ -224,10 +224,10 @@ ShowCutIn(Player:player)<suspends>:void =
 - `Hide()`の先頭で`GetPlayerUI[]`に失敗してreturnすると、HiddenEventがSignalされず待機がリークします。
 - 二重表示のチェックに、独立したboolのフラグは使わないでください。
 - 「倒されたら閉じる」を、表示中のUIごとに毎フレーム`IsActive[]`を確かめるループで作るのは避けます。同時に開く人数分の30 Hzループになるためです。`EliminatedEvent()`や退出、状態変化のイベントをraceで待ちましょう（5）。
-- 上のManagerから`Controllers[P].HudWidget.Panel.UpdateX(...)`のようにUIの中身を直接たどるのも避けます。UIの構造を変えるとあちこちが壊れるので、controllerのメソッドかイベントに寄せてあげます（[PresentationDecoupling](PresentationDecoupling.md)）。
+- 上のManagerから`Controllers[P].HudWidget.Panel.UpdateX(...)`のようにUIの中身を直接たどるのも避けます。UIの構造を変えるとあちこちが壊れるので、controllerのメソッドかイベントに寄せてあげます（[ロジックと見た目の分離](PresentationDecoupling.md)）。
 
 ## 関連
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [MenuInputMapping](MenuInputMapping.md)
-- [PresentationDecoupling](PresentationDecoupling.md)
-- [FortniteHUDControl](FortniteHUDControl.md)
+- [ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)
+- [メニュー表示中の入力](MenuInputMapping.md)
+- [ロジックと見た目の分離](PresentationDecoupling.md)
+- [Fortnite標準HUDの表示制御](FortniteHUDControl.md)

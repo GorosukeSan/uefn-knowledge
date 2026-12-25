@@ -75,7 +75,7 @@ import unreal, json          # imports at top level only (not inside functions)
 report = {"mode": MODE, "resolved": len(resolved), "unresolved": unresolved, "changed": changed}
 report                       # last expression = the MCP result
 ```
-- Synchronous waits (`time.sleep` and so on) are rejected before execution. Write anything that must wait with `await` ([PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)).
+- Synchronous waits (`time.sleep` and so on) are rejected before execution. Write anything that must wait with `await` ([Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md)).
 
 ## Anti-patterns
 - Deciding targets by label alone.
@@ -84,4 +84,4 @@ report                       # last expression = the MCP result
 - Saving inside the change script.
 
 ## Related
-- [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md), [UefnPythonBasics](UefnPythonBasics.md), [McpWriteVerification](McpWriteVerification.md)
+- [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md), [UEFN Python basics and constraints](UefnPythonBasics.md), [Verifying MCP writes](McpWriteVerification.md)

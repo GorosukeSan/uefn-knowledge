@@ -8,7 +8,7 @@ In Scene Graph, a light, a door, a coin and a zone are all entities. Code touche
 
 A class derived from `entity` is called a prefab and is normally authored in the editor. The digest recommends keeping logic and data in components rather than in the derived class, so that you can restructure a prefab later without a large refactor.
 
-To attach something to a person, target the character's entity, not the `player` ([PlayerEntity](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
+To attach something to a person, target the character's entity, not the `player` ([Attaching things to a player](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)).
 
 ## How to use it
 This sample finds tagged spawn points, puts an object on each empty one, and removes the object after a while.
@@ -93,7 +93,7 @@ The `tag_key` returned by `AddTag` removes exactly that one instance through `Re
 - The same tag type can be added many times. After adding it twice, `ContainsTag[]` still succeeds when one is removed. `RemoveTag[]` fails for a key that was already used or that belongs to another entity.
 - With an empty array, `ContainsAllTags` succeeds and `ContainsAnyTag` fails. If the list comes from an `@editable` field, this decides what happens when it is left unset.
 - `RemoveAllTags` and `RemoveAllTagsExcept` fail when there was nothing to remove. If you only need the tags to be gone, wrap the call in `if` and ignore the failure.
-- Chat channels are registered on the simulation, not on each entity. `AddChatChannel` returns an error `result` when the group is over the limit (80 for voice, 100 for text) ([ChatChannels](../../../uefn/04_Gameplay_Platform/ChatChannels.md)).
+- Chat channels are registered on the simulation, not on each entity. `AddChatChannel` returns an error `result` when the group is over the limit (80 for voice, 100 for text) ([Creating text and voice chat channels from Verse](../../../uefn/04_Gameplay_Platform/ChatChannels.md)).
 
 ## Declaration
 ```verse

@@ -30,7 +30,7 @@
 | Adding an inheritance relation | Only for non-abstract classes (abstract and interface are fixed) |
 - Choose `enum` closed / open on the assumption that it cannot change after publishing. Use open for things that may grow (weapon kinds, enemy kinds) and closed for things that will not (compass directions, basic states).
 - Changing an enum after publishing: for a closed enum, adding, removing, reordering, renaming enumerators and making it open are all disallowed. An open enum allows adding and reordering, but not removing or renaming. However, for an `@editable` enum, do not insert or reorder even if it is open; append at the end. Inserting in the middle shifts the values placed in the level (→ [02_SceneGraphDesign/EditableDesign](../02_SceneGraphDesign/EditableDesign.md), section 9).
-- Persistable rules → [PersistableTypeRules](PersistableTypeRules.md).
+- Persistable rules → [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md).
 
 ### 4. Access
 It can be widened but not narrowed. The same applies to constructor access.
@@ -55,13 +55,13 @@ score_rules<public> := module:
 - What can and cannot be published, according to the v44.00 release notes and digest:
   - Publishable: Scene Graph cameras, camera modifiers and modifier stacks, the Health / Damage pipeline, Custom Player Character (Fort Player Template and the Cosmetic API), and movement components (`fort_locomotion` and others; those that lost `@experimental` in the digest).
   - Still experimental (cannot be published): Scene Graph Input, Scene Graph Navigation, outfits for NPCs (`guard_template`), LootPools, the FOV camera modifier (`fort_field_of_view_camera_modifier`), `timer` / `playable`, `classifiable_subset`.
-  - Check for `@experimental` in the digest for each version (→ [ApiBehaviorGotchas](ApiBehaviorGotchas.md), section 8).
+  - Check for `@experimental` in the digest for each version (→ [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md), section 8).
 - What changed in v44.10:
-  - The new `timeline` class (`/Verse.org/Timeline`) is `@experimental`. Assume it cannot be used on an island you publish (→ [TimerAndPlayable](TimerAndPlayable.md), section 7).
-  - When loading persistent data fails, the player also fails to join (→ [PersistableTypeRules](PersistableTypeRules.md), section 6).
+  - The new `timeline` class (`/Verse.org/Timeline`) is `@experimental`. Assume it cannot be used on an island you publish (→ [timer and playable](TimerAndPlayable.md), section 7).
+  - When loading persistent data fails, the player also fails to join (→ [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md), section 6).
   - The NPC behaviour drivers `navigable` (`navigatable` in the digest), `focus_interface` and `fort_leashable` are removed (the v44.10 digest still declares them). They were `@deprecated` in v43.00: an example of deprecation followed by removal.
-- `/UnrealEngine.com/Temporary/SpatialMath` is not experimental, so it is migrated in stages starting with a deprecation notice rather than removed outright (→ [SpatialMathTypes](SpatialMathTypes.md), section 5).
-- New names are added with an `@available {MinUploadedAtFNVersion := ...}` guard that "shows them only to islands uploaded at or after that version" (→ [NameResolutionAndModules](NameResolutionAndModules.md)).
+- `/UnrealEngine.com/Temporary/SpatialMath` is not experimental, so it is migrated in stages starting with a deprecation notice rather than removed outright (→ [Converting between the two SpatialMath families](SpatialMathTypes.md), section 5).
+- New names are added with an `@available {MinUploadedAtFNVersion := ...}` guard that "shows them only to islands uploaded at or after that version" (→ [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)).
 
 ### 6. Deprecation by language version
 A deprecated form first appears as a warning on save, and becomes an error when you raise the language version. Deprecated in version 1: putting a failable expression inside `set` (explicit handling is needed), implicit blocks that mix separators such as newlines and commas, and using `local` as an ordinary identifier. These tend to trip you up when porting old samples.
@@ -92,7 +92,7 @@ old_effect_component<public> := class<final_super>(component):
 - Adding `<castable>` with no plan to treat the type as a value (it can never be removed).
 
 ## Related
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
-- [SpatialMathTypes](SpatialMathTypes.md)
-- [NameResolutionAndModules](NameResolutionAndModules.md)
+- [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)
+- [Gotchas in the behaviour of APIs called from Verse](ApiBehaviorGotchas.md)
+- [Converting between the two SpatialMath families](SpatialMathTypes.md)
+- [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)

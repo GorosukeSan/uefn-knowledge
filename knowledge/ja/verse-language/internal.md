@@ -53,4 +53,4 @@ tokenは型が`<public>`で、`class<internal>`なので、モジュールの外
 publicな関数の戻り値をinternalの型にするとV3593です。型の別名に付けられるのは、`<public>`か`<internal>`だけです。
 
 ## 関連
-[public](public.md) ／ [private](private.md) ／ [protected](protected.md) ／ [scoped](scoped.md) ／ [AccessSpecifiers](../uefn/01_VerseLanguage/AccessSpecifiers.md)
+[public](public.md) ／ [private](private.md) ／ [protected](protected.md) ／ [scoped](scoped.md) ／ [アクセス指定子](../uefn/01_VerseLanguage/AccessSpecifiers.md)

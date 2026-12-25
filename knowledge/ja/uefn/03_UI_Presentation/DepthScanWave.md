@@ -141,6 +141,6 @@ scan_wave_component := class<abstract><final_super>(component):
 - `AddEntities`の後で見せる相手を絞ると、絞るまでの間は全員に見える状態になります。
 
 ## 関連
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [ポストプロセスと画面効果](PostProcessAndScreenEffects.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

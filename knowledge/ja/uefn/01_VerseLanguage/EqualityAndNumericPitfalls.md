@@ -69,7 +69,7 @@ if (Q := Total / Count):        # Count = 0 なら失敗
 ### 4. intの範囲は実行環境で違う
 BPVMのintは64ビットで、計算があふれた時点で実行時エラーになります。VerseVMのintは任意精度なので、計算では止まりません（v44.00のセッション）。ただし、64ビットを超えた値を文字列にしたり`Mod`に渡したりすると、そこで実行時エラーになります（[verse-language/int](../../verse-language/int.md)）。
 
-64ビットを超えるintは永続化もできないので（→ [PersistableTypeRules](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。どちらのVMで動いているかの見分け方は、[UseVerseVmOption](../05_Tooling_AIWorkflow/UseVerseVmOption.md)にあります。
+64ビットを超えるintは永続化もできないので（→ [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。どちらのVMで動いているかの見分け方は、[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](../05_Tooling_AIWorkflow/UseVerseVmOption.md)にあります。
 
 ```verse
 AddScore(Current:int, Delta:int):int = Max(0, Min(Current + Delta, 1000000000))
@@ -137,14 +137,14 @@ ifの分岐や配列の要素、`A? or B`の左右の型に関係がないと、
 
 この場合は、種類を表す値（enum、id用の小さな構造体、クラス参照）を定義側のデータに持たせて、それを比べます。デバイスのように手がかりが無い型は、位置などの比較できる別の値で見分けてください。文字列で種類を比べるのは最後の手段で、そうなったら設計を見直した方がいいかもしれません。
 
-自作クラスは`<unique>`を付けると、同一性で比べられます（→ [InheritanceAndOverride](InheritanceAndOverride.md)）。標準の型には付けられません。
+自作クラスは`<unique>`を付けると、同一性で比べられます（→ [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)）。標準の型には付けられません。
 
-整数どうしの`/`の結果は`rational`でintに代入できないので、小数表示の自作フォーマッタなどでは`Quotient[]`や`Mod[]`を使ってください（→ [FailableIdioms](FailableIdioms.md)）。
+整数どうしの`/`の結果は`rational`でintに代入できないので、小数表示の自作フォーマッタなどでは`Quotient[]`や`Mod[]`を使ってください（→ [失敗式の小さなイディオム](FailableIdioms.md)）。
 
 ## やりがちな失敗
 intのカウンタとfloatのしきい値を`=`で比べる、optionの変数を中身の値と直接比べる、文字列の`Length`を文字数として扱う。この3つはエラーが出ないので、特に気を付けてください。
 
 ## 関連
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [InheritanceAndOverride](InheritanceAndOverride.md)
-- [FailableIdioms](FailableIdioms.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
+- [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)
+- [失敗式の小さなイディオム](FailableIdioms.md)

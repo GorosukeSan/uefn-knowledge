@@ -106,6 +106,6 @@ When `TryStart` returns, `IsPlaying[]` already succeeds. Even if `Skip` cuts pla
 - Leaving an exit path on which the waiter never fires.
 
 ## Related
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [Defensive patterns for asynchronous work](ConcurrencyGuards.md)
+- [Consuming a scene_event](SceneEventConsumption.md)

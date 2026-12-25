@@ -15,7 +15,7 @@
 - `X:int = 1.0` or `1e3` is V3510.
 
 ### Large values
-- On VerseVM, `+ - *` stay exact beyond int64, including calculations that exceed it midway. On BPVM an int has 64 bits, and overflow is a runtime error at that point ([EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md), section 4).
+- On VerseVM, `+ - *` stay exact beyond int64, including calculations that exceed it midway. On BPVM an int has 64 bits, and overflow is a runtime error at that point ([Pitfalls in comparison, numbers and strings](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md), section 4).
 - These fail with a runtime error outside int64 (`Value exceeds the range of a 64 bit integer.`): formatting, `Mod` / `Quotient` / `Clamp`. Even inside `if` it stops rather than fails.
 - As an array index a large value fails; it works as a map key.
 - Beyond about a million bits the process crashes (in a Verse runtime outside UEFN).

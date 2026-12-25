@@ -80,7 +80,7 @@ fall_reset_component<public> := class<final_super>(component):
 ```
 3つとも、そろわなければ位置を読む意味がありません。どれが外れても同じく何もしないので、段にせず1つの`if:`に並べます。後ろの行は前で束縛した`Character`を使っています。
 
-`IsActive[]`を入れるのは、倒れている間の古い体を調べないためです。`GetFortCharacter[]`と`GetEntity[]`は、その間も成功することがあります（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+`IsActive[]`を入れるのは、倒れている間の古い体を調べないためです。`GetFortCharacter[]`と`GetEntity[]`は、その間も成功することがあります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 ### 落ちた処理と覚える処理は、分けて書く
 ```verse
@@ -130,13 +130,13 @@ if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotat
 
 ### 区間ごとの決まった場所へ戻したい
 
-倒れたあとの復帰は[CheckpointRespawn](CheckpointRespawn.md)の形が向いています。
+倒れたあとの復帰は[触れた所から復帰する](CheckpointRespawn.md)の形が向いています。
 
 ## 気をつけること
 
 - 覚えるのは「最後に地面にいた場所」なので、足場の端ぎりぎりや、動く足場の上が残ることがあります。戻った直後にまた落ちる場合は、決まった場所へ戻す形にしてください。
-- 落ちている勢いが残ると、戻した先で流されることがあります。[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスで止められます。
+- 落ちている勢いが残ると、戻した先で流されることがあります。[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスで止められます。
 - `TeleportTo`は失敗することがあります。失敗した人は、次の確認でもう一度戻します。
 
 ## 関連
-[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [CheckpointRespawn](CheckpointRespawn.md) ／ [MovingPlatform](MovingPlatform.md)
+[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [触れた所から復帰する](CheckpointRespawn.md) ／ [往復する足場](MovingPlatform.md)

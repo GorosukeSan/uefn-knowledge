@@ -1,6 +1,6 @@
 # Semantics of event and task (Signal is not queued)
 
-> Summary: A basic `event(t)` is a rendezvous, not a mailbox. A Signal sent when nobody is awaiting is lost. If you wait for a reply, set up the wait before the Signal (spawn runs in place up to its first suspension). A `task(t)` is obtained only through spawn, and Await caches the result; do not Await a task that may be cancelled directly. Refer to this when building notifications with your own events (for Await loops and v43 Subscribe see [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
+> Summary: A basic `event(t)` is a rendezvous, not a mailbox. A Signal sent when nobody is awaiting is lost. If you wait for a reply, set up the wait before the Signal (spawn runs in place up to its first suspension). A `task(t)` is obtained only through spawn, and Await caches the result; do not Await a task that may be cancelled directly. Refer to this when building notifications with your own events (for Await loops and v43 Subscribe see [Waiting on your own events](CustomEventsAndAwaitLoops.md)).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
@@ -12,7 +12,7 @@
 
 ### 1. Signal is not queued
 - A Signal sent when nobody is awaiting is discarded.
-- A Signal that arrives while an Await loop is processing is lost. For notifications that must not be missed, record the state (a variable) before Signal and have the waiter read the state when it wakes (-> "requests that arrive while running are naturally ignored" in step 4 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md) relies on this property).
+- A Signal that arrives while an Await loop is processing is lost. For notifications that must not be missed, record the state (a variable) before Signal and have the waiter read the state when it wakes (-> "requests that arrive while running are naturally ignored" in step 4 of [Waiting on your own events](CustomEventsAndAwaitLoops.md) relies on this property).
 - A task that newly `Await`s during a `Signal` is not woken by that Signal and waits for the next one.
 - From v43, callbacks registered with Subscribe are also called **synchronously** inside `Signal`. Right after `Signal`, the value written by the callback is visible.
 - According to the digest, one Signal resumes **all tasks that Awaited before that Signal**, concurrently, in the order they started waiting. Each task runs until its next wait and then yields to the next.
@@ -49,7 +49,7 @@ price_query_component<public> := class<final_super>(component):
             ReplyEvent.Signal(Count * 100)
 ```
 (type-checked, v44.00)
-- What looks like "the spawned processing runs later than the caller" is the part after the first wait of the spawned processing (-> step 4 of [SpawnGenerationGuard](SpawnGenerationGuard.md)). The part before the first wait runs synchronously.
+- What looks like "the spawned processing runs later than the caller" is the part after the first wait of the spawned processing (-> step 4 of [Invalidating spawned delayed work with a generation number](SpawnGenerationGuard.md)). The part before the first wait runs synchronously.
 
 ### 3. Separate producer and consumer authority by type
 `event(t)` implements `awaitable(t)` and `signalable(t)` (and, from v43, `listenable(t)`). Passing it as `awaitable(t)` / `listenable(t)` to the consumer and as `signalable(t)` to the producer turns a wrong operation (Signal from the consumer side) into 3506. All of these exist in standard modules, so declaring the same names yourself gives an ambiguity error.
@@ -79,7 +79,7 @@ counter_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - `awaitable` lives in `/Verse.org/Concurrency`, so that using is required.
-To make an event you expose externally impossible to Signal, use `MakeProxyListenable` (v43; -> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). The proxy's Await / Subscribe receive values at the same timing as the original event.
+To make an event you expose externally impossible to Signal, use `MakeProxyListenable` (v43; -> step 3 of [Waiting on your own events](CustomEventsAndAwaitLoops.md)). The proxy's Await / Subscribe receive values at the same timing as the original event.
 
 ### 4. `task(t)`
 - A `task(t)` can be obtained only through `spawn` (`T:task(int) = spawn{Compute()}`).
@@ -120,7 +120,7 @@ job_component<public> := class<final_super>(component):
 (type-checked, v44.10)
 
 ### 5. Sharing and subscribing to state
-- From v43 you can register several handlers with `Subscribe` on `event` itself (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). The Book of Verse's `subscribable_event` is `<epic_internal>` and unusable.
+- From v43 you can register several handlers with `Subscribe` on `event` itself (-> [Waiting on your own events](CustomEventsAndAwaitLoops.md)). The Book of Verse's `subscribable_event` is `<epic_internal>` and unusable.
 - An event that returns immediately to waiters arriving after it was Signalled once (a sticky type) is not in the v43.00 digest. For now build one yourself with `var Done:logic` + `event`.
 
 ### 6. Check that the `Await` side has no "exit path that sends no notification"
@@ -128,7 +128,7 @@ job_component<public> := class<final_super>(component):
 
 ### 7. When several processes run on the same signal, the order depends on subscription order
 - Suppose an entry point returns "done" after only scheduling the work. If another subscriber that switches the state runs first on the same signal, the scheduled work is dropped without being carried out. State "once accepted it always completes" as the contract of the entry point (write it in the interface comment). If there are several methods, let the caller choose one with a parameter, and keep the "in progress" state inside the entry point.
-- Put a state mark meant to be exclusive (such as "event in progress") in the first call that happens, before entering a wait. If you put it after `Sleep(0.0)`, another flow can slip through the check during that one frame (-> step 8 of [FrameTimingAndSleep](FrameTimingAndSleep.md)).
+- Put a state mark meant to be exclusive (such as "event in progress") in the first call that happens, before entering a wait. If you put it after `Sleep(0.0)`, another flow can slip through the check during that one frame (-> step 8 of [Same-frame processing order and when to use Sleep](FrameTimingAndSleep.md)).
 
 ### 8. When one Signal causes several changes, receive them with `Subscribe` and push them into your own queue
 - Sometimes one process changes state many times in succession. If the loop goes straight from one `Await` to the next, three Signals sent in a row all arrived in a v44.10 session. But if reporting includes another wait such as `Sleep`, Signals sent during it are missed (-> 1).

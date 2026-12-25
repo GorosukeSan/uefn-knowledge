@@ -183,7 +183,7 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<フォ�
 
 データレイヤートラックには、「2回目以降のオンで数フレーム見えて消える」不具合があります（FORT-1167009。v43.12の時点で未修正です）。
 
-また、キャラのFortniteアニメは、エディタでは止まって見えても、セッションでは動くものがあります（[SequencerSessionBehavior](SequencerSessionBehavior.md)）。
+また、キャラのFortniteアニメは、エディタでは止まって見えても、セッションでは動くものがあります（[シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)）。
 
 ### 13. 物の動きは全員用のシーケンス、視点はカメラデバイスで人ごとに切り替える
 
@@ -196,7 +196,7 @@ InstigatorOnlyのデバイスに引数なしの`Play()`を呼んでも、効き�
 ループ再生のシーケンスはStoppedEventが来ないので、終了をそれで待たないでください。
 
 ## 関連
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CameraDevices](CameraDevices.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
+- [シーケンサー演出がセッションで崩れる原因](SequencerSessionBehavior.md)
+- [カメラデバイスでの演出](CameraDevices.md)
+- [キャラクターのアニメ再生](CharacterAnimationPlayback.md)
+- [Pythonでのアニメ生成・リターゲットとLevel Sequenceのキー編集](AnimationAndSequencerPython.md)

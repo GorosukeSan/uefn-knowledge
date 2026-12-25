@@ -50,5 +50,5 @@ Windows標準機能だけのPowerShellで、1ウィンドウだけを撮りま�
 「便利だから」と設定JSONにPython式を書けるようにしたり、任意のパスへの書き出しを許したりしないでください。キャプチャ用のスクリプトをリポジトリに置いて、黙って実行するのも避けましょう。
 
 ## 関連
-- [AutomationDecisionPolicy](AutomationDecisionPolicy.md)
-- [PythonEditScriptPattern](PythonEditScriptPattern.md)
+- [自動化の判断順](AutomationDecisionPolicy.md)
+- [レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)

@@ -183,10 +183,10 @@ Keep one bag per player, and remove the bag of a player who leaves with `Forget`
 
 With only two items the result simply alternates. Duplicate strings in `Topics` can appear back to back.
 
-For different probabilities such as rarity, use a weighted draw ([WeightedLoot](WeightedLoot.md)).
+For different probabilities such as rarity, use a weighted draw ([Weighted loot lottery](WeightedLoot.md)).
 
 ## Related
 - [Shuffle](../../verse-api/Verse/Random/README.md)
 - [GetRandomInt](../../verse-api/Verse/Random/README.md)
-- [WeightedLoot](WeightedLoot.md)
-- [VoteSelect](VoteSelect.md)
+- [Weighted loot lottery](WeightedLoot.md)
+- [Let players vote on the stage or rules](VoteSelect.md)

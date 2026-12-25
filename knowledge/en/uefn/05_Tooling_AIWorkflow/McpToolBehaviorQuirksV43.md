@@ -1,10 +1,10 @@
 # MCP tool read/write behaviours that are easy to misread (additions for v43.00-v43.12)
 
-> Summary: Quirks and workarounds: asset-registry tools returning 0 results, `GetProperties` failing as a whole because of one unreadable property, classic device settings being a pair of "value" and "`<name>_Override`", dead event bindings that `RemoveEventBinding` cannot delete, components marked `abstract` that cannot be removed, and more. Supplements the tables in [McpCapabilityMatrix](McpCapabilityMatrix.md).
+> Summary: Quirks and workarounds: asset-registry tools returning 0 results, `GetProperties` failing as a whole because of one unreadable property, classic device settings being a pair of "value" and "`<name>_Override`", dead event bindings that `RemoveEventBinding` cannot delete, components marked `abstract` that cannot be removed, and more. Supplements the tables in [What MCP can and cannot do](McpCapabilityMatrix.md).
 > Applies to: UEFN v44.10
 
 ## Problem / Background
-An MCP response can say "success" while the thing is not visible, not written, or has side effects. Verify the call's success separately from the value you read back ([McpWriteVerification](McpWriteVerification.md)). Sections 1-9 are what happened in the editor and on devices on v43.00-v43.12; section 10 covers the changes in v44.10.
+An MCP response can say "success" while the thing is not visible, not written, or has side effects. Verify the call's success separately from the value you read back ([Verifying MCP writes](McpWriteVerification.md)). Sections 1-9 are what happened in the editor and on devices on v43.00-v43.12; section 10 covers the changes in v44.10.
 
 ## Solution
 
@@ -35,13 +35,13 @@ An MCP response can say "success" while the thing is not visible, not written, o
 ### 5. Placing components
 - **A component marked `abstract` cannot be removed from an entity via MCP** (`The component class ... is abstract`). When changing the design to make a base `<abstract>` and split into derived classes, fix the placements first (recreate the entity, rewrite references, read back, and check that the umap is not dirtied). Deciding the design before placing is cheaper.
 - When placing, the component class name has the form `/<project>/_Verse.VerseCode-<Module>-<class name>`. A short name fails with `no component class ...` (search with `nameFilter` of `ListComponentClasses`).
-- Device-typed `@editable` references are written to the sub-object's `savedActor` (section 5 of [McpEditableTypeMatrix](McpEditableTypeMatrix.md)).
-- In a project with experimental features turned off, `RemoveComponent` of the relevant component is rejected with `excluded by the project's class filter`. Remove it with editor Python, `ApplyPrefabEdits`, and save the placement target ([ExperimentalApiRemovalProcedure](ExperimentalApiRemovalProcedure.md)).
+- Device-typed `@editable` references are written to the sub-object's `savedActor` (section 5 of [MCP write support per @editable type](McpEditableTypeMatrix.md)).
+- In a project with experimental features turned off, `RemoveComponent` of the relevant component is rejected with `excluded by the project's class filter`. Remove it with editor Python, `ApplyPrefabEdits`, and save the placement target ([Procedure to remove experimental / deprecated APIs from code and the level](ExperimentalApiRemovalProcedure.md)).
 - The type of a plain entity is `/EntityFramework/_Verse/VNI/Entity.entity` (`BaseEntity` is blocked by the class filter).
 - To specify a class for a new tag as a device's InternalTag, first add the class in Verse and build (before that: `not valid Class`).
 
 ### 6. What cannot be written or read (additions; add to the list of things to ask a human)
-Items missing from [McpCapabilityMatrix](McpCapabilityMatrix.md) or whose result changed.
+Items missing from [What MCP can and cannot do](McpCapabilityMatrix.md) or whose result changed.
 | Target | Status | Notes |
 |---|---|---|
 | Name and description of `description_component` (`message` type; internal name `__verse_0x…_DefaultText`) | x cannot read or write (same on v43.00, v43.10, v43.12) | `SetComponentProperty` gives `is not a valid object path`, `ObjectToolset.SetProperties` gives `not marked for Blueprint or editor access`, and Python `get_editor_property` says `protected`. **Even a failed write dirties the package**, and BuildAll then shows a save dialog and MCP stops. Save again with `EditorLoadingAndSavingUtils.save_packages` (only the binary layout and hash change, so you may leave it out of the check-in and revert). The value can only be read from strings in the saved `.uasset`. Writing is manual work in the editor |
@@ -64,7 +64,7 @@ Items missing from [McpCapabilityMatrix](McpCapabilityMatrix.md) or whose result
 
 ### 8. How MCP stops depending on the situation
 - During off-screen overhead capture in the editor, shader compilation can stall the game thread for minutes, and MCP keeps returning `Request timed out` / `Server unavailable`. It recovers once log frames advance. After recovery, re-read the edited content.
-- While a "cannot play", "validation failed" or "not responding" dialog is up, MCP is unreachable (a human closes the dialog; safety rule 7 in [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)).
+- While a "cannot play", "validation failed" or "not responding" dialog is up, MCP is unreachable (a human closes the dialog; safety rule 7 in [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)).
 - After a large number of prefab and asset edits, BuildAll can produce a large number of 3580 errors in `*.assets.verse` (auto-generated digests) with `Rollback failed` in the log. Repeating gives the same result, so stop editor operations and **restart** (what you made remains). If the same error reproduces 3 times, do not repeat; read the log and ask for a restart.
 - Each material recompile can mix in unrelated animation BP warnings in the log and no result comes back. Call one at a time and check progress by reading back.
 - When MCP cannot connect, get the diagnostics from the editor log (`VerseBuild: Error` lines in `Saved/Logs/`). When Verse output comes back as JSON (an entries array), parse it instead of grepping lines.
@@ -82,7 +82,7 @@ In the v44.10 editor and MCP:
 - Classic device settings in section 3: `ListClassicDeviceOptions` returns `defaultValue` and `bIsDefault`. Numbers round-trip: `currentValue` can be passed straight to `SetClassicDeviceOption`. Asset references do not round-trip (passing the `currentValue` read after setting it with `ObjectToolset.SetProperties` is still refused). The Sequence of a cinematic sequence device and a self-made SoundWave of an Audio Player are still refused by `SetClassicDeviceOption` on v44.10. Keep cross-checking read-backs on v44.10 too ([04_Gameplay_Platform/ClassicDeviceSettingsAndOverride](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)).
 - Localization can be exported over MCP (`ValkyrieLocalizationToolset.ExportLocalization`; [03_UI_Presentation/UITextLocalization](../03_UI_Presentation/UITextLocalization.md)).
 - Moved tools (seen in the list): `ConsoleToolset.LogsToolset` → `Engine.LogSubsystem` (`GetLogEntries {logCategory, pattern, maxEntries, maxCharsPerEntry}` read the editor log), `WidgetAnimationToolset` → `WidgetBlueprintEditorSubsystem`. Read the names in the sections above and in old procedures accordingly.
-- New tools (seen in the list): `WidgetExecutor.WidgetExecutorSubsystem` (UI operation and screenshots), `EditorAppToolset.ShowObject`, `LevelToolset.SaveCurrentLevel`. `ObjectToolset.SetProperties` gained `bOverrideUnchangedValues`. The list is under "Additions and moves in v44.10" in [McpCapabilityMatrix](McpCapabilityMatrix.md).
+- New tools (seen in the list): `WidgetExecutor.WidgetExecutorSubsystem` (UI operation and screenshots), `EditorAppToolset.ShowObject`, `LevelToolset.SaveCurrentLevel`. `ObjectToolset.SetProperties` gained `bOverrideUnchangedValues`. The list is under "Additions and moves in v44.10" in [What MCP can and cannot do](McpCapabilityMatrix.md).
 
 Official docs (v44.10 release notes):
 - Fixed: user options that a device stores in components could not be listed, read or set.
@@ -99,4 +99,4 @@ Official docs (v44.10 release notes):
 - Calling BuildAll while a failed `description_component` write is left as is (the save dialog stops MCP).
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md) (quick reference), [McpEditableTypeMatrix](McpEditableTypeMatrix.md), [McpWriteVerification](McpWriteVerification.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md) (quick reference), [MCP write support per @editable type](McpEditableTypeMatrix.md), [Verifying MCP writes](McpWriteVerification.md)

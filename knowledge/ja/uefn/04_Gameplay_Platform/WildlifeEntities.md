@@ -55,7 +55,7 @@ v43.00のセッションで、ラウンドが始まり直した直後に出し�
 
 ### 4. 体力とダメージ
 
-`HealthComponent`はヘルスパイプラインの`health_component`なので、damage_eventを送ると体力が減ります（→ [HealthPipeline](HealthPipeline.md)）。
+`HealthComponent`はヘルスパイプラインの`health_component`なので、damage_eventを送ると体力が減ります（→ [ヘルスパイプライン](HealthPipeline.md)）。
 
 野生動物では`AddHealthPool` / `RemoveHealthPool`が効かず、シールドがダメージを吸収しないという既知の制限が、v44.00のリリースノートに載っています。体力の量を変えたくても、自作のプールを足す方法は使えません。
 
@@ -71,13 +71,13 @@ v43.00のセッションで、ラウンドが始まり直した直後に出し�
 
 野生動物の速度を変える前に、`FindDescendantComponents(fort_sprint_component)`などで`fort_sprint_component`の有無を確かめましょう。
 
-プレイヤー側では、v44.10の時点で、遊んでいるプレイヤーのキャラクターentityにも`fort_locomotion_component`などが付いています。v43.00では付いていませんでした。v44.00では、自作のプレイヤーキャラクターのprefabである`fort_player_character`が`LocomotionComponent` / `SprintComponent`などを持ちます。Custom Player Characterは正式版になっています（→ [CharacterMovementWorkarounds](CharacterMovementWorkarounds.md)）。
+プレイヤー側では、v44.10の時点で、遊んでいるプレイヤーのキャラクターentityにも`fort_locomotion_component`などが付いています。v43.00では付いていませんでした。v44.00では、自作のプレイヤーキャラクターのprefabである`fort_player_character`が`LocomotionComponent` / `SprintComponent`などを持ちます。Custom Player Characterは正式版になっています（→ [キャラの飛行・ジャンプ制限・滑らかな移動の回避策](CharacterMovementWorkarounds.md)）。
 
 ## やってしまいがちなこと
 
 出しただけで動くと決めつけず、Agentが付いたか確かめてください。v44.00では`SetSprintSpeed`が`fort_sprint_component`へ移ったので、`fort_locomotion_component`からは呼べません。野生動物への当たり判定を、damage_eventのconsumedでするのも避けましょう。
 
 ## 関連
-- [NpcSpawnerDevices](NpcSpawnerDevices.md)
-- [HealthPipeline](HealthPipeline.md)
-- [CharacterMovementWorkarounds](CharacterMovementWorkarounds.md)
+- [NPCスポナーとNPCの制御](NpcSpawnerDevices.md)
+- [ヘルスパイプライン](HealthPipeline.md)
+- [キャラの飛行・ジャンプ制限・滑らかな移動の回避策](CharacterMovementWorkarounds.md)

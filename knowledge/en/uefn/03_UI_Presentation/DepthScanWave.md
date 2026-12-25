@@ -125,6 +125,6 @@ The sphere mesh is a generated class, so write `MakeFilm` in a subclass (in the 
 - Restricting the audience after `AddEntities` (it is visible to everyone until you restrict it).
 
 ## Related
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

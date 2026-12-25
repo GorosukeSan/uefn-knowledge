@@ -110,10 +110,10 @@ for (Hotbar : Player.FindDescendantComponents(fort_inventory_weapon_hotbar_compo
 
 ## 気をつけること
 - `SetMaxSlots`があるのは`fort_inventory_weapon_hotbar_component`だけです。ほかの種類のインベントリでは呼べません（V3506）。
-- ホットバーはplayerのentityそのものではなく、その子孫にあります（[PlayerStandardInfo](PlayerStandardInfo.md)）。
+- ホットバーはplayerのentityそのものではなく、その子孫にあります（[プレイヤーに最初から付いているentityとcomponent](PlayerStandardInfo.md)）。
 - `GetMaxSlots`は失敗する可能性がある関数なので、`GetMaxSlots[]`と呼びます（`()`だとV3511）。
 - 枠を減らすと、入りきらない分は地面に落ちます。
 
 ## 関連
-- [PlayerStandardInfo](PlayerStandardInfo.md)
+- [プレイヤーに最初から付いているentityとcomponent](PlayerStandardInfo.md)
 - [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/README.md)

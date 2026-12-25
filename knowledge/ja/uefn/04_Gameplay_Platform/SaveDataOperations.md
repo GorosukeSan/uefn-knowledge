@@ -97,7 +97,7 @@ EnsureSave<public>(Player:player)<decides><transacts>:void =
 
 ### 2. 参加時の初期化は2経路
 
-初期化は、開始時の既存プレイヤーの走査と、途中参加のイベントの両方で行います（[PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)）。何度呼んでも同じになる冪等な作りにして、二重初期化を防ぎます。
+初期化は、開始時の既存プレイヤーの走査と、途中参加のイベントの両方で行います（[プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)）。何度呼んでも同じになる冪等な作りにして、二重初期化を防ぎます。
 
 ### 3. 復元が終わるまで保存しない（復元ガード＋世代番号）
 
@@ -179,7 +179,7 @@ restore_guard_component<public> := class<final_super>(component):
 
 ### 5. セーブに書かないもの
 
-V-Bucksで買ったものの所有は、Epicのentitlementが正です。セーブには書きません（[EntitlementsAndOffers](EntitlementsAndOffers.md)）。
+V-Bucksで買ったものの所有は、Epicのentitlementが正です。セーブには書きません（[島内取引](EntitlementsAndOffers.md)）。
 
 セッション内だけの共有状態や変更通知のイベントは、`weak_map(session, …)`に置きます。UIや分析は、保存処理に依存せずにそのイベントをサブスクライブできます。
 
@@ -225,7 +225,7 @@ intのようなクラス以外の値のweak_mapは、3個までです（3502で�
 そのため、セーブは1つのpersistableクラスにまとめて、フィールドを足して広げるのが基本です。モジュールを分けても上限は増えないので、上限を避けるための分割はしません。上限に近い場合は、まとめることを検討してください（[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)の5と同じ方針）。
 
 ## 関連
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
+- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
+- [島内取引](EntitlementsAndOffers.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

@@ -101,7 +101,7 @@ tag_game_component<public> := class<final_super>(component):
             Gap := Distance(TaggerSpot, Spot)
             Gap <= NearestDistance
 ```
-The positions of two character entities are compared, and close enough counts as a touch. You could attach a collision mesh to the tagger instead, but a respawn gives the player a different body entity, so it would have to be attached again each time ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). With a distance, you only fetch the current body on every check.
+The positions of two character entities are compared, and close enough counts as a touch. You could attach a collision mesh to the tagger instead, but a respawn gives the player a different body entity, so it would have to be attached again each time ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)). With a distance, you only fetch the current body on every check.
 
 `NearestDistance` starts at `TouchDistance` and shrinks whenever a closer player is found. One comparison covers both "within reach" and "closest so far". Even when two players are within reach, only the closer one becomes the tagger.
 
@@ -176,7 +176,7 @@ tagger_notice_component<public> := class<final_super>(component):
     OnTaggerChanged<private>(Tagger:player):void =
         MessageDevice.Show(Tagger, TaggerText, ?DisplayTime := 3.0)
 ```
-To let everyone else see the tagger, you can put a light above their head. Anything attached to the body is lost on respawn, so start from the sample in [PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md), which attaches it again.
+To let everyone else see the tagger, you can put a light above their head. Anything attached to the body is lost on respawn, so start from the sample in [Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md), which attaches it again.
 
 #### The tagger loses when time runs out
 Replace `OnSimulate` and add the rest.
@@ -250,9 +250,9 @@ Add `using { /Fortnite.com/Game }` and replace `OnSimulate`.
 A function passed to `SubscribeRoundStarted` is stopped when the round ends, so the `loop` needs no exit condition of its own.
 
 ## Anti-patterns
-- Starting with one player. That player becomes the tagger and has nobody to catch. To wait for enough players, combine this with [CountdownStart](CountdownStart.md).
+- Starting with one player. That player becomes the tagger and has nobody to catch. To wait for enough players, combine this with [Start with a countdown once enough players have joined](CountdownStart.md).
 - Making `CheckSeconds` long. Players who pass each other between two checks are missed.
-- Ignoring spectators. `GetPlayers()` includes players who joined as spectators; a spectating player has no character, so if one is picked nobody gets caught. On islands with spectators, narrow `Players` down to those who are playing ([PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md), section 11).
+- Ignoring spectators. `GetPlayers()` includes players who joined as spectators; a spectating player has no character, so if one is picked nobody gets caught. On islands with spectators, narrow `Players` down to those who are playing ([Player join and round-boundary lifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md), section 11).
 
 A late joiner becomes a runner from the next check on.
 

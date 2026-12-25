@@ -66,13 +66,13 @@ At initialization, accumulate a `validation_error(Entity, Kind)` for every defec
 - The way things are counted changes with the period ("first time / later times", "re-entering"), so make a table of periods before designing.
 
 ### 6. Fire on "events", not numbers, and keep digits out of names
-- Achievement, analytics and reward rules fire on the event "achieved" and hold no numeric condition. A target value is held by a single `@editable` only (step 5 of [SingleSourceOfTruth](SingleSourceOfTruth.md)).
+- Achievement, analytics and reward rules fire on the event "achieved" and hold no numeric condition. A target value is held by a single `@editable` only (step 5 of [One place for entry points, decisions and settings](SingleSourceOfTruth.md)).
 
 ## Anti-patterns
 - Reading only some items from the settings entity and the rest from each component (you cannot tell which one takes effect).
 - Keeping range checks separately in Verse and in the external tool.
 
 ## Related
-- [SingleSourceOfTruth](SingleSourceOfTruth.md)
-- [EditableDesign](EditableDesign.md)
-- [ChildEntitiesAsData](ChildEntitiesAsData.md)
+- [One place for entry points, decisions and settings](SingleSourceOfTruth.md)
+- [@editable design](EditableDesign.md)
+- [Using child entities as configuration data](ChildEntitiesAsData.md)

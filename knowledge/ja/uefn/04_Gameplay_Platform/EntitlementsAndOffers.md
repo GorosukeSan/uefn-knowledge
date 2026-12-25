@@ -81,13 +81,13 @@ offerに渡すのはentitlementの値ではなく型（`concrete_subtype`）で�
 
 OfferとEntitlementが1対1で対応しているかは、機械的に確認します。例えば、offerのmodule名と`EntitlementType`のmodule名が一致するかをgrepで検査します。
 
-`/Fortnite.com/Marketplace`は非推奨で、警告2009が出ます。`/UnrealEngine.com/Marketplace`を使ってください（[ApiVersionMigration](ApiVersionMigration.md)）。v43.00のdigestでは、前者のモジュール全体が後者への`@deprecated`の別名になっています（`ConsumeEntitlement`を含む17件）。
+`/Fortnite.com/Marketplace`は非推奨で、警告2009が出ます。`/UnrealEngine.com/Marketplace`を使ってください（[UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)）。v43.00のdigestでは、前者のモジュール全体が後者への`@deprecated`の別名になっています（`ConsumeEntitlement`を含む17件）。
 
 もし購入用のインタラクトを自前で作ろうとしている場合は、先に標準の`offer_interactable_component`で足りるか確かめましょう。`/UnrealEngine.com/Marketplace`にある`interactable_component`の派生で、`@editable var Offer:offer`を持っています。購入済みの判定や購入UIの表示まで、標準側がやってくれます。
 
 ### 5. クエスト（v43のProgression API）と報酬
 
-v43.00でProgression APIが作り直されました。`/Verse.org/Progression`・`/UnrealEngine.com/Progression`・`/Fortnite.com/Progression`で、`@available {MinUploadedAtFNVersion := 4300}`が付きます。v42の書き方はコンパイルエラーになります（[ApiVersionMigration](ApiVersionMigration.md)の2）。
+v43.00でProgression APIが作り直されました。`/Verse.org/Progression`・`/UnrealEngine.com/Progression`・`/Fortnite.com/Progression`で、`@available {MinUploadedAtFNVersion := 4300}`が付きます。v42の書き方はコンパイルエラーになります（[UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)の2）。
 
 構成は次のとおりです。
 
@@ -189,7 +189,7 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 
 個人用は、人ごとにquestを作って実現します。進捗はquest（objective）のインスタンスの上にあり、参加者の上にはありません。
 
-**保存**: questの進捗は自動では保存されません。保存は自分で作ります（[SaveDataOperations](SaveDataOperations.md)）。
+**保存**: questの進捗は自動では保存されません。保存は自分で作ります（[セーブデータの運用設計](SaveDataOperations.md)）。
 
 **通知**: `has_quest_presentation`を実装すると、進捗や状態が変わるたびに通知が出ます。`ShowNotification`をfalseにすれば抑えられますが、値はquest画面の次の更新まで読まれません。進捗を変える呼び出しの前に、最終的な値にしておきましょう。また、quest自身は完了時に自分のフラグを変えられません。進める側が`NewProgress >= RequiredProgress`を先に計算して管理します。
 
@@ -217,13 +217,13 @@ Epicの`bundle_offer`（複数のofferの束）は、中身の一部をすでに
 
 Verseが参照するテクスチャは、アセットのモジュール（`VerseAsset/Texture`など）に置きます。テクスチャがdigestに出ない間は、Verseを変えずに`BuildAll`（空配列）します。digestに出たのを確かめてから、Verseを追加してください。
 
-表示用の金額を`@editable`で持つと、Epic側の実際の値段とずれます。Offerの中の`Price`を正として、`price_vbucks[Item.Price]`でキャストし、`GetPriceVBucks`で読んだ金額を表示します（例は[ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)の5）。
+表示用の金額を`@editable`で持つと、Epic側の実際の値段とずれます。Offerの中の`Price`を正として、`price_vbucks[Item.Price]`でキャストし、`GetPriceVBucks`で読んだ金額を表示します（例は[Verseから呼ぶAPIの挙動のハマりどころ](../01_VerseLanguage/ApiBehaviorGotchas.md)の5）。
 
 また、**V-Bucksの残高はVerseから読めません**（v43.12時点）。買えるかどうかはEpicの購入画面が判定します。UIで実装できるのは、V-Bucks商品は常に購入ボタンを出し、ゲーム内通貨の商品だけ「足りない」でグレーにする、というところまでです。
 
 倍率のある装備が手に入るなど、ゲームプレイに影響する商品は、`ConsequentialToGameplay`をtrueにして申告します。「保存済みの進行フラグが立つまで購入不可」という条件口を持たせると、準備中の商品を表示だけして売らないこともできます。
 
-公開前の点検（名前の禁止語、全言語の翻訳）は、[MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)にまとめています。
+公開前の点検（名前の禁止語、全言語の翻訳）は、[島内取引のガイドライン照合とローカライズの公開条件](MonetizationGuidelineChecks.md)にまとめています。
 
 ### 9. 一度買えば持ち続ける商品は、購入記録から毎回配り直す
 
@@ -236,6 +236,6 @@ MCPの付与ツールで付けたモノは購入記録ではないので保存�
 基底の`entitlement`を所有確認に渡したり、V-Bucks商品の所有をセーブに書いたりするのは避けましょう。`BuyOffer`を同期的に待つとハンドラが塞がります。連打を受け付けないようにもしてください。
 
 ## 関連
-- [ApiVersionMigration](ApiVersionMigration.md)
-- [MonetizationGuidelineChecks](MonetizationGuidelineChecks.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)
+- [島内取引のガイドライン照合とローカライズの公開条件](MonetizationGuidelineChecks.md)
 - [01_VerseLanguage/ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)

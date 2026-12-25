@@ -11,7 +11,7 @@
 ## Solution
 
 ### 1. Make the extension optional and keep state in code
-- All state is in source markers ([AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)). Without the extension, deleting two lines equals approval. Do not make the extension mandatory.
+- All state is in source markers ([Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md)). Without the extension, deleting two lines equals approval. Do not make the extension mandatory.
 
 ### 2. Marker review screen
 - Show open IDs as a tree.
@@ -38,4 +38,4 @@
 - Inserting markers mechanically from history and writing where the match is ambiguous.
 
 ## Related
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md), [AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md), [RevisionControlLoreNotes](RevisionControlLoreNotes.md)
+- [Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md), [Structuring project documents for AI](AiKnowledgeDocsStructure.md), [Revision control (Lore) and cautions for AI work](RevisionControlLoreNotes.md)

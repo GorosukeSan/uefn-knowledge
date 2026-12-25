@@ -4,7 +4,7 @@
 > 対象: UEFN v44.00
 
 ## 名前や引数は版で変わります
-Toolsetの顔ぶれや引数は、バージョンで変わります。v43.10からv44.00では、ツールを持つツールセットが62から97になりました。ツールは854から1429（追加940、削除365、引数変更22）で、主なツールセットの名前も変わっています（[McpCapabilityMatrix](McpCapabilityMatrix.md)の「ツールセットの地図」）。
+Toolsetの顔ぶれや引数は、バージョンで変わります。v43.10からv44.00では、ツールを持つツールセットが62から97になりました。ツールは854から1429（追加940、削除365、引数変更22）で、主なツールセットの名前も変わっています（[MCPでできること / できないこと](McpCapabilityMatrix.md)の「ツールセットの地図」）。
 
 そのため、AIがTool名や引数を推測して書くと動きません。それと、VerseフィールドはPythonの`get_editor_property`では読めないので、こちらも注意してください。
 
@@ -76,7 +76,7 @@ v43.xでは、`execute_python`の中で`r = await toolset_registry.execute_tool(
 
 v43.00で見えた新しいToolsetは、次のようなものでした。`PCGToolset` / `PCGSpatialToolset`、SpatialProfiler / Insights、`animation_toolset.*`（Sequencer）、`MetaSoundAuthoringToolset`、`SceneCaptureToolset`、カーブアトラス、`FortPlayerToolset`、`PrefabToolset`です。IKリターゲッターのToolsetは、v43.00の一覧にありません。
 
-Verseフィールドを読みたいときは、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.GetProperties`に渡します（[McpCapabilityMatrix](McpCapabilityMatrix.md)）。
+Verseフィールドを読みたいときは、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.GetProperties`に渡します（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
 また、ツールの実行は、中身を変更することがあります。一覧を表示するだけのGUIでは、使わないでください。
 
@@ -86,4 +86,4 @@ Verseフィールドを読みたいときは、ツールを経由します。v44
 - 入口のツール名（`describe_toolset`など）を古い版のまま固定したクライアントを使い続ける。
 
 ## 関連
-- [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md)、[McpCapabilityMatrix](McpCapabilityMatrix.md)、[AutomationToolSecurity](AutomationToolSecurity.md)
+- [UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)、[MCPでできること / できないこと](McpCapabilityMatrix.md)、[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)

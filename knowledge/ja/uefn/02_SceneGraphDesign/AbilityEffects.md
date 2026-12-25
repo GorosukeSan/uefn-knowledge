@@ -128,4 +128,4 @@ ability_tracker_component := class<final_super>(component):
 
 ## 関連
 - [04_Gameplay_Platform/ItemsInventoryAndClassSetup](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [scene_eventのルーティング](SceneEventRouting.md)

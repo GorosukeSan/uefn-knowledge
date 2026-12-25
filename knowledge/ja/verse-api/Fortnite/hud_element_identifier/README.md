@@ -67,7 +67,7 @@ clean_view_device<public> := class(creative_device):
 
 `mimimap`と`shileds`は、つづりを間違えた名前が残っているものです。v43.00では、正しいつづりの`minimap`と`shields`だけで隠せました。
 
-頭の上に出るプレイヤー名は、この一覧にありません。詳しい使い方は[FortniteHUDControl](../../../uefn/03_UI_Presentation/FortniteHUDControl.md)にまとめています。
+頭の上に出るプレイヤー名は、この一覧にありません。詳しい使い方は[Fortnite標準HUDの表示制御](../../../uefn/03_UI_Presentation/FortniteHUDControl.md)にまとめています。
 
 ## 宣言
 ```verse

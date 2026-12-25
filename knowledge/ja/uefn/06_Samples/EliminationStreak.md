@@ -129,7 +129,7 @@ elimination_streak_component<public> := class<final_super>(component):
             Stop()
             set Character = option{NewCharacter}
 ```
-復帰すると、キャラクターのentityは別の物になります。一方、`fort_character`は同じ物のままで、`EliminatedEvent`のサブスクライブも続きます（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のたびにサブスクライブし直すと、1回倒されただけで通知が2回届きます。
+復帰すると、キャラクターのentityは別の物になります。一方、`fort_character`は同じ物のままで、`EliminatedEvent`のサブスクライブも続きます（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。そのため、復帰のたびにサブスクライブし直すと、1回倒されただけで通知が2回届きます。
 
 そこで、前と同じ`fort_character`なら何もしません。違う物が返ってきたときは、`Stop`で古いサブスクライブを解除してから新しい方をサブスクライブします。どちらの場合も、サブスクライブはいつも1人に1つです。
 
@@ -256,14 +256,14 @@ streak_notice_component<public> := class<final_super>(component):
         for (Streak : Streaks):
             set Streak.Count = 0
 ```
-ラウンド開始の受け取り方は[PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を見てください。
+ラウンド開始の受け取り方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を見てください。
 
 ## 気をつけること
-- クラスの変更や手動のリスポーンが、撃破として届くことがあります。遊んでいる途中でクラスを変える島では、連続がそこで切れます（[EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の8）。
+- クラスの変更や手動のリスポーンが、撃破として届くことがあります。遊んでいる途中でクラスを変える島では、連続がそこで切れます（[撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の8）。
 - 2人が相打ちになると、先に倒れた人は0に戻った後で1つ伸びるので、1が残ります。
 - キャラクターが取れるようになってからサブスクライブが始まるまでに、`CheckSeconds`ぶんの間があくことがあります。その間に倒された分は数えません。
-- 数えるのは、プレイヤーを倒したときだけです。NPCを倒した数も入れたい場合は、[WaveSpawner](WaveSpawner.md)のようにスポナーの`EliminatedEvent`をサブスクライブします。
-- 続けて倒した数ではなく、決めた点に先に届いた人を勝ちにするなら[RoundScore](RoundScore.md)を使ってください。
+- 数えるのは、プレイヤーを倒したときだけです。NPCを倒した数も入れたい場合は、[敵をウェーブごとに出し、倒し切ったら次へ進む](WaveSpawner.md)のようにスポナーの`EliminatedEvent`をサブスクライブします。
+- 続けて倒した数ではなく、決めた点に先に届いた人を勝ちにするなら[先に決めた点を取った人の勝ちにする](RoundScore.md)を使ってください。
 
 ## 関連
 - [撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)

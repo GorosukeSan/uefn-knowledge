@@ -99,14 +99,14 @@ Before creating a file, search all of Content case-insensitively. When renaming,
 - `Alias := import(/Path)` creates an alias for a module (module scope only).
 - The `(M:)F` qualifier only selects one of the F that are already in scope, so without a using it is an unknown identifier. Dot-separated `Top.M.F()` needs no using.
 - If two used modules contain the same name, an unqualified reference gives 3588 / 3532. **It can also collide with names added later to the standard library** (for example your own array extension `Last` versus the standard `Last`). This is a typical cause of a build suddenly breaking after a UEFN update. When it collides, qualify it, as in `MyModule.(MyModule:)Last(X)`.
-- A local variable or parameter with the same name as something in an external module does not collide if you declare it as `(local:)X` and also write `(local:)X` where you use it. The v43 digest itself uses this qualifier on parameter names (-> step 4 of [InheritanceAndOverride](InheritanceAndOverride.md)). For readability, first prefer avoiding the collision with specific names (1).
+- A local variable or parameter with the same name as something in an external module does not collide if you declare it as `(local:)X` and also write `(local:)X` where you use it. The v43 digest itself uses this qualifier on parameter names (-> step 4 of [Rules for inheritance, override, super and shadowing](InheritanceAndOverride.md)). For readability, first prefer avoiding the collision with specific names (1).
 - 3532 (AmbiguousDefinition) is a collision on the **defining** side; 3588 (AmbiguousIdentifier) is ambiguity on the **using** side.
-- Rules for access specifiers -> [AccessSpecifiers](AccessSpecifiers.md).
+- Rules for access specifiers -> [Access specifiers](AccessSpecifiers.md).
 
 ### 8. Names that collide easily
 - If a function in a shared library has a local variable named `Character`, it gives 3532 / 3588 when the importing project has a `Character` module. In code you distribute, avoid generic nouns as local names and use specific ones such as `FortCharacter`. It does not appear when the library is checked alone, so check it together with the importing project.
 - Enum value names cannot equal standard function names either. For example, `Floor` overlaps the standard `Floor()` and gives 3532.
-- An error where a field newly added to a derived class collides with an existing name can appear only in UEFN BuildAll and not in the external type checker (see step 7 of [InheritanceAndOverride](InheritanceAndOverride.md) and step 5 of [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)).
+- An error where a field newly added to a derived class collides with an existing name can appear only in UEFN BuildAll and not in the external type checker (see step 7 of [Rules for inheritance, override, super and shadowing](InheritanceAndOverride.md) and step 5 of [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)).
 - A function parameter named `Sound` collides with an asset module `/<Project>/Sound` and gives 3588 / 3532. Rename it to something specific such as `CompleteSound`. The built-in `Join` cannot be used as an enum value or variable name (3532), and a field and a function with the same name in one class also collide.
 - Keep names of parameters, variables, fields and functions away from both asset module names (`Sound`, `Texture`, `Animations`, ...) and built-in function names. The collision surfaces as an error on the caller's side, so it is easy to miss that the cause is a definition in another file.
 
@@ -121,7 +121,7 @@ using { Parent.UI.Sub }     # writing from the parent module resolves to one
 ```
 - Empty modules are not listed in the digest, so an external type checker that only reads the digest cannot detect this. Confirm with UEFN BuildAll.
 - The same happens with names such as `/Fortnite.com/UI/Map`: in a file where you define your own `Map` and also use `/Fortnite.com/UI`, `Map` gives 3588. If you use generic folder names such as `UI` or `Map`, make it a habit to write usings from the parent.
-- In v44.00, the `Ambiguous identifier` that appeared in a file using both "the module that defines a type" and "the module that defines an alias of that type" was fixed. The alias and the original are treated as one type, with the original taking priority. What was fixed is the ambiguity of types; ambiguity of functions and operators (3518 → section 8 of [SpatialMathTypes](SpatialMathTypes.md)) remains a separate problem.
+- In v44.00, the `Ambiguous identifier` that appeared in a file using both "the module that defines a type" and "the module that defines an alias of that type" was fixed. The alias and the original are treated as one type, with the original taking priority. What was fixed is the ambiguity of types; ambiguity of functions and operators (3518 → section 8 of [Converting between the two SpatialMath families](SpatialMathTypes.md)) remains a separate problem.
 
 ### 10. Visibility changes and names added in v43
 - In v43, modules that own reflected assets became visible across the whole project, so an asset folder's name can collide with names in other files. If a collision occurs, add a qualifier or review the usings.

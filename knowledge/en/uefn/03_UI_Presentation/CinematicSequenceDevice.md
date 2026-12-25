@@ -157,7 +157,7 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<folder>/
 - `cinematic_sequence_device.GetSequenceLength()` was added in 43.00. When adding Data Layer loading to the loading-screen length, add the loading sequence's length to the loading-screen length. The device is Instigator only (only the target's screen loads), `FinishCompletionStateOverride = ForceKeepState`. Assign a free device per person and free it when the length has passed. When a player leaves, unload the Data Layer only after the result screen is finished.
 - A character device cannot be put into a Data Layer (as of v43). An asset put in a Data Layer whose initial state is Unloaded does not appear in game unless something loads it.
 - The Data Layer track has a bug where, from the second activation on, it shows for a few frames and then disappears (FORT-1167009, unfixed as of v43.12).
-- Some Fortnite character animations look frozen in the editor but move in a session (a difference between editor and session; [SequencerSessionBehavior](SequencerSessionBehavior.md)).
+- Some Fortnite character animations look frozen in the editor but move in a session (a difference between editor and session; [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)).
 
 ### 13. Run object motion as a shared sequence and switch the view per player with camera devices
 - Play the sequence that moves the objects for Everyone, and switch only the view with `AddTo(Player)` / `RemoveFrom(Player)` on a fixed point camera device.
@@ -169,7 +169,7 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<folder>/
 - Waiting for the end of a looping sequence with `StoppedEvent`.
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CameraDevices](CameraDevices.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Camera Direction with Camera Devices](CameraDevices.md)
+- [Character Animation Playback](CharacterAnimationPlayback.md)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)

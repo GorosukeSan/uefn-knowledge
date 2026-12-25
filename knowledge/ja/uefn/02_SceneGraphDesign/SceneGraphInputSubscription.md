@@ -65,7 +65,7 @@ menu_input_component<public> := class<final_super>(component):
 
 メニューを開くときにサブスクライブしてmappingを取り、閉じるときに両方cancelする例です。押されたら`OnReceive`がtrueを返してconsumeするので、下の優先度には届きません。
 
-サブスクライブと`AddMapping`はcancelableを返すので、開いている間だけ持っておきます。閉じるときや終了のときにCancelしてください（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)と同じ扱いです）。
+サブスクライブと`AddMapping`はcancelableを返すので、開いている間だけ持っておきます。閉じるときや終了のときにCancelしてください（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)と同じ扱いです）。
 
 `AddMapping`は参照カウントなので、複数の画面が同じmappingを使っても大丈夫です。先に閉じた側が、相手の分まで外すことはありません。これまでの`AddInputMapping` / `RemoveInputMapping`とは混ぜないでください。
 
@@ -110,6 +110,6 @@ Fortniteの標準操作でだけ有効なアクションは、そのアクショ
 入力アクションを`=`で比べて振り分けるのは避けてください。`AddMapping`のcancelableを捨てて、`RemoveInputMapping`で外そうとしても、保持は外れません。
 
 ## 関連
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)

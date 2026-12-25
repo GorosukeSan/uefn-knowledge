@@ -72,5 +72,5 @@ debug_gate_device := class(creative_device):
 - Deleting placed objects of unknown purpose on the spot.
 
 ## Related
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
-- [IslandAndProjectSettings](IslandAndProjectSettings.md)
+- [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)
+- [Island settings, project settings and actual `@editable` values](IslandAndProjectSettings.md)

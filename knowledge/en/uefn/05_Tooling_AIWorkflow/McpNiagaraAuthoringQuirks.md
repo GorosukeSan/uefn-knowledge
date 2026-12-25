@@ -43,7 +43,7 @@ def advance_to(niagara_component, seconds):
 - Editor Python crashed the editor once during a call (v43.00, null reference, when called right after a restart). Keep capture-helper Python minimal and make sure the stage (backdrop, camera) can be rebuilt from saved data.
 
 ### MCP `AddModule` inserts "after" the module you specify
-- On v43.10, it inserts after the module given in `moduleName`. When order affects the look, specify the module name at the position you want. When changing a Niagara emitter from Python, the modified flag may not be set, so call `modify()` before saving (section 8 of [McpWriteVerification](McpWriteVerification.md)).
+- On v43.10, it inserts after the module given in `moduleName`. When order affects the look, specify the module name at the position you want. When changing a Niagara emitter from Python, the modified flag may not be set, so call `modify()` before saving (section 8 of [Verifying MCP writes](McpWriteVerification.md)).
 
 ## Anti-patterns
 - Creating from DefaultSystem and adding particles as is (the Fountain's white particles get mixed in).
@@ -53,4 +53,4 @@ def advance_to(niagara_component, seconds):
 - Writing enum values by display name.
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md) (which Niagara tools are available)
+- [What MCP can and cannot do](McpCapabilityMatrix.md) (which Niagara tools are available)

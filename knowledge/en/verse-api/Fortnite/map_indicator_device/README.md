@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.10 | Module: `/Fortnite.com/Devices`
 
 ## When to use it
-Use it to put fixed places such as shops or bases on the map. The page of [beacon_device](../beacon_device/README.md) has a table for choosing between this, a visible beam in the world and a marker on a player. To build the map display itself in Verse, see [MapVerseApi](../../../uefn/03_UI_Presentation/MapVerseApi.md).
+Use it to put fixed places such as shops or bases on the map. The page of [beacon_device](../beacon_device/README.md) has a table for choosing between this, a visible beam in the world and a marker on a player. To build the map display itself in Verse, see [Map Verse API](../../../uefn/03_UI_Presentation/MapVerseApi.md).
 
 ## How to use it
 `Enable` and `Disable` show and hide the marker for everyone. To guide a single player, `ActivateObjectivePulse(Agent)` starts a pulse at that player's location pointing toward the device. This example points the player who reads a sign toward the shop for ten seconds.

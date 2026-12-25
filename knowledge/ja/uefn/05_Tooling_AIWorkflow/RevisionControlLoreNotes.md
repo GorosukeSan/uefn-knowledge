@@ -6,7 +6,7 @@
 ## こんな事故が起きます
 他の人がチェックアウト中のパッケージにMCPで書くと、エディタが少し後に書き込みを取り消して（`Undo Set Property`）、ダイアログで止まります。その間は、MCP全体が応答しません。
 
-チェックアウトに失敗したままローカルに保存すると、同期の競合解決でこちらの変更が消えます。同期の直後やビルド前の保存で、entityのVerse componentが全部外れる事故もあります（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+チェックアウトに失敗したままローカルに保存すると、同期の競合解決でこちらの変更が消えます。同期の直後やビルド前の保存で、entityのVerse componentが全部外れる事故もあります（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 
 それと、MCPの破壊系ツールには、Undoの保証がありません。
 
@@ -26,7 +26,7 @@ CLIは、Fortniteのインストール先の`FortniteGame\Binaries\Win64\lore.ex
 UMGなどをMCPで触る前は、`is_dirty=false`を確認して、`.uasset`をリビジョン管理外のフォルダへ退避してください。
 
 ### 2. 変更中
-書き込んだらすぐ読み戻して、1.5〜2秒後にもう一度読み戻します。これでチェックアウトの取り消しに気づけます（[McpWriteVerification](McpWriteVerification.md)）。ログに「チェックアウトできません」が出たら、保存せずに人に知らせてください。
+書き込んだらすぐ読み戻して、1.5〜2秒後にもう一度読み戻します。これでチェックアウトの取り消しに気づけます（[MCP書き込みの検証](McpWriteVerification.md)）。ログに「チェックアウトできません」が出たら、保存せずに人に知らせてください。
 
 ### 3. 同期後
 同期したら、Verseをビルドして、成功してから保存します。競合解決で自分の変更が消えた場合は、最新版に同じ変更を付け直して、両方入った版をすぐチェックインしましょう。
@@ -113,7 +113,7 @@ lore.exe --repository <クローン> -P push
 
 - syncやmergeは作業ツリーを入れ替えるので、UEFNは閉じてから実行してください。開いたままだと、古い状態を読んでいるエディターが、自動バックアップで新しいpersonalブランチをもう1本作ります（古い`.uplugin` / `.uefnproject`だけが入った`[自動バックアップ] 2 変更`のリビジョンです）。できてしまったら、`revision info <branch>@LATEST`で中身を確かめてarchiveします。
 - sync直後の`status`に「Local branch is behind remote」と出ても、リビジョン番号と差分が一致していれば大丈夫です。ローカルのブランチ記録が追いついていないだけで、UEFNで開くか次のsyncで消えます。
-- 開き直したら、ビルドが通るのを確かめてから保存してください。古いコードに合わせたentityを書き出す事故を防ぐためです（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+- 開き直したら、ビルドが通るのを確かめてから保存してください。古いコードに合わせたentityを書き出す事故を防ぐためです（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 
 ### 10. 文書・スクリプトを編集する前にもロックと未チェックイン変更を確かめる
 mdやpyもLoreのロック対象ですが、ローカルでは書けてしまいます。過去の記録・共有一覧・ルールを直す前に、確かめましょう。
@@ -157,7 +157,7 @@ mdやpyもLoreのロック対象ですが、ローカルでは書けてしまい
 - `reset <ディレクトリ> --revision`はファイルを戻しません（「Reset 24 directories, 0 files」）。ファイルを列挙して渡します（`--targets <ファイル一覧>`も使えます）。
 - 書き戻したファイルは、素の`status`に出ません。`status --scan <パス>`で`M` / `A` / `D`を確かめます。
 - 中身が同じ長さの書き換えを、`stage`が拾わないことがあります。そのときは`dirty <パス>`で印を付けてからstageします。
-- `.uasset` / `.umap`はUEFNを閉じてから戻してください。開いたままだと、エディタが持つ古い状態の保存や自動バックアップで上書きされます。`.verse`は開いたままでも戻せますが、ビルドが通るのを確かめてから保存します（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)）。
+- `.uasset` / `.umap`はUEFNを閉じてから戻してください。開いたままだと、エディタが持つ古い状態の保存や自動バックアップで上書きされます。`.verse`は開いたままでも戻せますが、ビルドが通るのを確かめてから保存します（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)）。
 - `--offline`では、番号指定（`<branch>@<番号>`）の解決やstageができません（メタデータのキャッシュがないクローンの場合です）。
 
 一覧、確認、書き戻しを1本のスクリプトにしておくと速いです。`revision diff`でファイルを列挙して、ディレクトリ行（他の行の親）を外し、パスで絞ります。デフォルトは表示だけにして、`--apply`で`reset --revision`し、`.uasset` / `.umap`を含むときはUEFNのプロセスを調べて止める、という形です。
@@ -189,7 +189,7 @@ mdやpyもLoreのロック対象ですが、ローカルでは書けてしまい
 ### 14. 旧リビジョンのファイルを取り出す
 エディタを開いたままだと、`lore reset --revision`は返ってきません。`lore file history <ファイル>`でアドレスを調べて、`lore file write --address <addr> --output <パス>`で取り出してください。
 
-開いているアセットへの上書きは、パッケージを外してから行います（[UefnPythonBasics](UefnPythonBasics.md)）。チェックイン済みの最新版が壊れていたとき（メッシュの破損など）は、旧版をローカルで差し替えます。作業の終わりか、担当への依頼で元に戻してください。
+開いているアセットへの上書きは、パッケージを外してから行います（[UEFN Pythonの基本と制約](UefnPythonBasics.md)）。チェックイン済みの最新版が壊れていたとき（メッシュの破損など）は、旧版をローカルで差し替えます。作業の終わりか、担当への依頼で元に戻してください。
 
 テスト値が入った経緯も、ファイル履歴と旧版の比較で追えます。
 
@@ -242,9 +242,9 @@ UEFNのResolve Conflictsの画面は、.md / .jsonを選んだ側で丸ごと上
 
 他の人がロック中のファイルには書かないで、変更内容を記録の「ロック待ち」の節に書いておきます。並行セッションが編集中のファイルは、直さずに報告します。
 
-チェックインが止まる原因（他の人のチェックアウト、World Partitionの検証、未登録ファイル）は、[CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)を見てください。componentが丸ごと消えたentityが届く事故は、[StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)にあります。
+チェックインが止まる原因（他の人のチェックアウト、World Partitionの検証、未登録ファイル）は、[チェックインが止まる原因](CheckinBlockersAndValidation.md)を見てください。componentが丸ごと消えたentityが届く事故は、[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)にあります。
 
-UEFNのアセットの保存先が他の人のロックで読み取り専用だと、MCPの保存が成功を返しても、変更は黙って元に戻ります（[McpWriteVerification](McpWriteVerification.md)の8）。
+UEFNのアセットの保存先が他の人のロックで読み取り専用だと、MCPの保存が成功を返しても、変更は黙って元に戻ります（[MCP書き込みの検証](McpWriteVerification.md)の8）。
 
 ### 19. 起動時の「Serial size mismatch」で落ちる（他の人の環境だけ）の切り分け
 他の人の環境だけ、`LinkerLoad.cpp`のFatal errorで落ちることがあります。`<レベル内 entity>: <クラス名>_C ...: Serial size mismatch: Got N, Expected N+4`という内容です。prefabのインスタンス（Verse componentを含む）を読むときに、ファイル上の長さと、今の定義で読める長さが合っていません。
@@ -305,4 +305,4 @@ Loreが履歴を持つのはUE形式のファイルだけで、BlenderやPhotosh
 - リビジョン管理されていないプロジェクトで、AIにファイル削除をさせる。
 
 ## 関連
-- [McpWriteVerification](McpWriteVerification.md)、[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)、[CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)、[StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)
+- [MCP書き込みの検証](McpWriteVerification.md)、[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)、[チェックインが止まる原因](CheckinBlockersAndValidation.md)、[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)

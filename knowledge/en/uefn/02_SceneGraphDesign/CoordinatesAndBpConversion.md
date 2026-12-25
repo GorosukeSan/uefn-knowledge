@@ -79,7 +79,7 @@ We calculated expected values ourselves from UE's rotation matrix (FRotationMatr
 | Prefab contents (200,0,0) → instance placed at yaw 180 | Contents are relative to the prefab root, and the instance's rotation applies |
 - Conclusion: the parent/child coordinate math itself follows the same rules as UE's actor hierarchy. What is easy to mix up is "which API is parent-relative" (the transform at creation is parent-relative, `SetEntityTransform` / `GetEntityTransform` are world, `LocalTransform` is parent-relative in LUF).
 - In running Verse, `SetGlobalTransform` is also world and `LocalTransform` is parent-relative. In a v44.00 session, placing a child of a parent at (100,2000,0) at global (150,2000,30) gave local (50,0,30).
-- `LocalTransform` is relative to "the parent, or the origin specified with `SetOrigin`". In the v44.00 digest the entity itself implements `origin`, so when another entity is used as the origin, it is relative to that entity's global transform (→ 4 in [RuntimeEntityConstruction](RuntimeEntityConstruction.md)). Up to v43.12, making an entity the origin of another required `entity_origin{Entity := X}`.
+- `LocalTransform` is relative to "the parent, or the origin specified with `SetOrigin`". In the v44.00 digest the entity itself implements `origin`, so when another entity is used as the origin, it is relative to that entity's global transform (→ 4 in [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)). Up to v43.12, making an entity the origin of another required `entity_origin{Entity := X}`.
 
 ### 5. Reading a prefab's child with `GetEntityTransform` returns (0,0,0)
 - The position of a child inside a prefab looks like 0 with `GetEntityTransform`. Read the actual relative position from `LocalTransform` of `transform_component`. Checking on the placed instance is the surest way.
@@ -93,4 +93,4 @@ We calculated expected values ourselves from UE's rotation matrix (FRotationMatr
 ## Related
 - [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)

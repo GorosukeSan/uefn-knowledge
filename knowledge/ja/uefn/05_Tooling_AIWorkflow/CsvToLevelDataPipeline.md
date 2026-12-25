@@ -5,7 +5,7 @@
 
 ## はじめに
 
-大量の設定値を@editableに1つずつ入れるのは、MCPを使っても手間です。しかも、Verseクラスの配列はMCPで書けません（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）。
+大量の設定値を@editableに1つずつ入れるのは、MCPを使っても手間です。しかも、Verseクラスの配列はMCPで書けません（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)）。
 
 とはいえ、流し込みの検査が甘いと、範囲外の値や重複IDがレベルに入ります。途中で失敗すると中途半端な状態が残りますし、CSVとレベルの値はエディタで直接変えられてずれていきます。順番に作り方を見ていきましょう。
 
@@ -60,7 +60,7 @@ JSONは、標準の`/UnrealEngine.com/JSON`で読みます。v43.00の時点で�
 
 ### 4. 書き込み
 
-書くのは変わる項目だけで、書くたびに読み戻しと、時間をおいた再読み戻しをします（[McpWriteVerification](McpWriteVerification.md)）。
+書くのは変わる項目だけで、書くたびに読み戻しと、時間をおいた再読み戻しをします（[MCP書き込みの検証](McpWriteVerification.md)）。
 
 途中で失敗した場合は、それまでの書き込みを逆順に元の値へ戻して、作りかけのentityやアクタを消します。削除は戻せないので最後に実行して、Ctrl+Zで戻せる範囲を案内します。
 
@@ -95,7 +95,7 @@ def read_csv_text(path):
 - **列名はprefabの構造から自動生成します**。形は`<子 entity 名>/<component クラス>.<フィールド>`で、ルートは`.`です。型も`ListComponentProperties`でprefabから読むので、Python側にスキーマを持たなくて済みます。prefabを変えたら雛形を作り直してください。
 - **シートに出すのは自作componentだけです**（モジュールの接頭辞で判定）。エンジンやFortniteのcomponentを含めると、メッシュの描画設定だけで20列以上になります。
 - **空セルは書かず、prefabのデフォルト値のままです**。`Info:`列は反映しません。
-- 値はMCPで書ける型（数値・bool・文字列・enum）だけです（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）。アセット参照、message、配列は、キー列から引く方式にします。
+- 値はMCPで書ける型（数値・bool・文字列・enum）だけです（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)）。アセット参照、message、配列は、キー列から引く方式にします。
 - データの単位は子entityで表します（例: 1能力 = 1子entity）。子entityの名前は列名になるので、改名は「列名の移行」として扱います。
 
 一巡の確認は、次の順で行います。
@@ -113,6 +113,6 @@ def read_csv_text(path):
 問題のある行だけ飛ばして残りを書いたり、範囲チェックをVerseと別の値で持ったりしないでください。書いた後に読み戻さず、ロールバックも用意しないのは危険です。レベルの現在値を見ないまま、CSVで全部上書きするのも避けましょう。
 
 ## 関連
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [McpWriteVerification](McpWriteVerification.md)
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
+- [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)
+- [MCP書き込みの検証](McpWriteVerification.md)
+- [MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)

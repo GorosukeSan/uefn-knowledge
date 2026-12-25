@@ -1,6 +1,6 @@
 # Requirements for persistable types and rules for schema changes
 
-> Summary: A persisted type is `class<final><persistable>` (or a persistable struct / enum); var fields, a parent class, interfaces, unique and parametric types are all disallowed. An int is limited to 64 bits. After publishing you cannot delete or change types; the only additions allowed are "fields with defaults on a class" and "values on an open enum". Refer to this when designing a save-data type (the read/write entry points are in [SaveDataPatterns](SaveDataPatterns.md)).
+> Summary: A persisted type is `class<final><persistable>` (or a persistable struct / enum); var fields, a parent class, interfaces, unique and parametric types are all disallowed. An int is limited to 64 bits. After publishing you cannot delete or change types; the only additions allowed are "fields with defaults on a class" and "values on an open enum". Refer to this when designing a save-data type (the read/write entry points are in [Reading, writing and changing the schema of save data](SaveDataPatterns.md)).
 > Applies to: UEFN v43.00
 
 ## Problem / Background
@@ -27,7 +27,7 @@ profile_data := class<final><persistable>:
 
 ### 2. Types usable for fields
 - Usable: logic, int, float, string, char, char32, arrays / maps / options / tuples of those, and user-defined classes / structs / enums marked `<persistable>`.
-- Not usable (all errors; 3662 when you put in an `entity`): any, comparable, type, rational, function types, weak_map, interface types, and enums / classes / structs without `<persistable>`. References to player or entity cannot be saved either, so replace them with something like an ID string (-> [SaveDataPatterns](SaveDataPatterns.md)).
+- Not usable (all errors; 3662 when you put in an `entity`): any, comparable, type, rational, function types, weak_map, interface types, and enums / classes / structs without `<persistable>`. References to player or entity cannot be saved either, so replace them with something like an ID string (-> [Reading, writing and changing the schema of save data](SaveDataPatterns.md)).
 
 ### 3. int is limited to 64 bits
 A Verse int is arbitrary precision, but is a signed 64-bit value when saved. Serializing an out-of-range value is a runtime error. It tends not to appear in tests and to crash in production, so check the range of accumulated values before saving or clamp them.
@@ -35,7 +35,7 @@ A Verse int is arbitrary precision, but is a signed 64-bit value when saved. Ser
 ### 4. Updates rebuild the whole value
 Since there are no var fields, build a new instance with only some parts changed and replace it with `set Map[Key] = New`. The replacement happens once. `set Map[K] = V` can fail, so write it inside a `<decides>` function or as `if (set ...) {}`. Updates take part in rollback on failure. If the value is an array, element-level updates such as `set Map[K][0] = ...` are possible.
 
-An example combining 1 to 4 (for how to build the read/write entry points, see [SaveDataPatterns](SaveDataPatterns.md)):
+An example combining 1 to 4 (for how to build the read/write entry points, see [Reading, writing and changing the schema of save data](SaveDataPatterns.md)):
 ```verse
 using { /Verse.org/Simulation }
 
@@ -83,7 +83,7 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 - To cover players with no saved data, always read as "use it if present, otherwise the default".
 - Data for all players is loaded at join, so keep the data per player small.
 - A persistent weak_map cannot be read as a whole or replaced entirely with `set M = map{}` (one entry at a time).
-- Count limit: 6 persistent vars per project, of which weak_maps with a non-class value are limited to 3. Exceeding it gives 3502 (-> [WeakMapScopes](WeakMapScopes.md)). Do not split simple values into separate weak_maps; hold them as fields of one persistable class.
+- Count limit: 6 persistent vars per project, of which weak_maps with a non-class value are limited to 3. Exceeding it gives 3502 (-> [Choosing a weak_map key](WeakMapScopes.md)). Do not split simple values into separate weak_maps; hold them as fields of one persistable class.
 
 ### 6. What can and cannot change after publishing
 | Kind | Can | Cannot |
@@ -96,7 +96,7 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 | persistent variable (module weak_map) | add | delete or change type |
 | type alias / module alias | add / delete | — |
 - Design data that is expected to grow with a class (not a struct), a version field and open enums.
-- From v44.10, when loading (deserializing) a saved record fails, that player also fails to join. If a change from the "cannot" column after publishing makes records unreadable, players who have records can no longer join (→ [SaveDataPatterns](SaveDataPatterns.md), section 9).
+- From v44.10, when loading (deserializing) a saved record fails, that player also fails to join. If a change from the "cannot" column after publishing makes records unreadable, players who have records can no longer join (→ [Reading, writing and changing the schema of save data](SaveDataPatterns.md), section 9).
 - The rules in the table come from the official docs. Design on the assumption that you will not make any of the "cannot" changes.
 
 ## Anti-patterns
@@ -106,6 +106,6 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 - Making something persistable "for now" and planning to remove it later.
 
 ## Related
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [WeakMapScopes](WeakMapScopes.md)
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
+- [Reading, writing and changing the schema of save data](SaveDataPatterns.md)
+- [Choosing a weak_map key](WeakMapScopes.md)
+- [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)

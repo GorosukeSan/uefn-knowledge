@@ -65,7 +65,7 @@ v42系までは、Collidable=false / Queryable=trueにした検知ゾーンで�
 
 0.25秒ごとに、プレイスペースの全プレイヤーのキャラクター位置を、ゾーンの箱の範囲と比べる方法です。v43.00では、テレポートの0.1〜0.2秒後に「入った」「出た」が1回ずつ取れます。リスポーンでの移動も取れます。
 
-箱の範囲は、箱のentityの`GetGlobalTransform()`を`FromTransform`でUE座標に直して、メッシュの大きさ×Scaleから出します。`/UnrealEngine.com/Temporary/SpatialMath`を使う書き方でも動きますが、Temporaryはv44.00で非推奨とされています。新しく書くなら`/Verse.org/SpatialMath`を使ってください（[CoordinatesAndBpConversion](CoordinatesAndBpConversion.md)の1）。
+箱の範囲は、箱のentityの`GetGlobalTransform()`を`FromTransform`でUE座標に直して、メッシュの大きさ×Scaleから出します。`/UnrealEngine.com/Temporary/SpatialMath`を使う書き方でも動きますが、Temporaryはv44.00で非推奨とされています。新しく書くなら`/Verse.org/SpatialMath`を使ってください（[座標系の対応とBP Actor → entity変換](CoordinatesAndBpConversion.md)の1）。
 
 ```verse
 @editable
@@ -118,7 +118,7 @@ OverlapAllにしておけば、プレイヤーの移動やテレポートを止�
 
 ### 3. 検知は1 entityに1つの共有component（継承ではなくhas-a ＋ scene_event）
 
-ボリュームのentityに、zone_detector_componentを1つ置きます。ポーリング・重なり・`[player]fort_character`を持つのは、ここだけです。**ほかのcomponentは継承せず**、同じentityか祖先に置いて受け取ります。こうすれば[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の制約にも掛かりません。
+ボリュームのentityに、zone_detector_componentを1つ置きます。ポーリング・重なり・`[player]fort_character`を持つのは、ここだけです。**ほかのcomponentは継承せず**、同じentityか祖先に置いて受け取ります。こうすれば[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の制約にも掛かりません。
 
 受け取り方は2通りあります。1つは、OnReceiveでzone_entered_event / zone_exited_eventを受ける方法です。SendUpで届き、Player・`Character:fort_character`・送り元の`Volume:entity`を持っていて、消費はしません。受け手は`Entered.Volume = Entity`で自分のボリュームかを見分けます。
 
@@ -168,11 +168,11 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 ### 5. 受け手が不明なのでセンサーはSendUp
 
-ゾーンは、通知を誰が受けるのかを知りません。そのため、どの壁かなどの情報を付けて、入退場を親へSendUpします。入れ子の子ゾーンは、親に拾わせたくないときだけ消費してください（[SceneEventConsumption](SceneEventConsumption.md)）。
+ゾーンは、通知を誰が受けるのかを知りません。そのため、どの壁かなどの情報を付けて、入退場を親へSendUpします。入れ子の子ゾーンは、親に拾わせたくないときだけ消費してください（[scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)）。
 
 ### 6. 重なり・連続反応の対策
 
-同じ意味のゾーンが重なる場合は、参照カウントにします（[PlayerStateTags](PlayerStateTags.md)）。角などで何度も反応する場合は、プレイヤーごとのクールダウン（例: 1.2秒）を入れましょう。ポーリングなら、ゾーンの間に通路などの隙間を空けておくと、境界での行き来が起きにくくなります。
+同じ意味のゾーンが重なる場合は、参照カウントにします（[プレイヤー状態タグ](PlayerStateTags.md)）。角などで何度も反応する場合は、プレイヤーごとのクールダウン（例: 1.2秒）を入れましょう。ポーリングなら、ゾーンの間に通路などの隙間を空けておくと、境界での行き来が起きにくくなります。
 
 ### 7. Blocking Volumeの接触検知
 
@@ -180,7 +180,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 ### 8. 見え方の出し分け
 
-「中にいる人には見せない」というやり方は、[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の3（SetPresentableToPlayers）を見てください。
+「中にいる人には見せない」というやり方は、[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)の3（SetPresentableToPlayers）を見てください。
 
 ### 9. 最初から範囲内にスポーンした人には、入場イベントが来ない: 位置判定で補う
 
@@ -188,7 +188,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 直し方は、範囲のcomponent側でまとめて対応します。ラウンド開始時の全員、途中参加、リスポーン、強制移動をきっかけに、少し待ってから確認します。短い間隔で一定時間、キャラの位置が箱の中かを計算で判定してください。箱は基本形状メッシュ（-50〜50の立方体×スケール、回転込み）です。
 
-位置で入れた人には退出イベントが来ないので、箱から少し離れたら外してあげます。確認は世代番号で打ち切ります（[ConcurrencyGuards](ConcurrencyGuards.md)の1）。
+位置で入れた人には退出イベントが来ないので、箱から少し離れたら外してあげます。確認は世代番号で打ち切ります（[非同期処理の防御パターン](ConcurrencyGuards.md)の1）。
 
 ## やってしまいがちなこと
 
@@ -201,9 +201,9 @@ v43.00では、重なりイベントだけだと誰が入ったのか分かり�
 薄い床板でHeightMarginをデフォルト値のまま使うと、乗っても「入った」になりません。それから、対象外のときはポーリングを回さず、ラウンド終了のときは中にいる人のexitedを送ってください。
 
 ## 関連
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
-- [PlayerStateTags](PlayerStateTags.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)
+- [プレイヤー状態タグ](PlayerStateTags.md)
+- [非同期処理の防御パターン](ConcurrencyGuards.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)

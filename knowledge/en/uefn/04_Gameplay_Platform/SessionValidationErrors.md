@@ -20,20 +20,20 @@
 | Leftovers after widget replacement | Class-specific properties from before the replacement (sound effects, etc.) remain | Reset to defaults after replacing, and check through post-save validation |
 | `cook_failure` (Failed import for entity) | Another package still references a deleted entity | Remove the reference and save again. grep the `.uasset` for the deleted name |
 | `invalid class export ... BlueprintGeneratedClass` | An `EP_*` (Fort Exposed Asset) prefab was duplicated or moved with generic AssetTools | Do not duplicate EP prefabs with generic tools. For 3D UMG, use the `*_entity` class generated from the Widget BP directly |
-| "This is an experimental feature. Remove it before publishing" | An experimental feature such as a Scene Graph camera | Replace it with a camera device (→ [CameraDevicesForPublishing](CameraDevicesForPublishing.md)) |
+| "This is an experimental feature. Remove it before publishing" | An experimental feature such as a Scene Graph camera | Replace it with a camera device (→ [Can you publish it?](CameraDevicesForPublishing.md)) |
 - After saving, check `LogValkyrieValidation: Error` in the output log, and make it a practice to grep the `.uasset` for the offending reference string.
 - If PushChanges stops with "validation failed", searching the editor log (`<UEFN Saved>/Logs/UnrealEditorFortnite.log`) for `UEFNValidation: Error` immediately shows which property of which widget.
   ```bash
   tail -n 3000 "$LOG" | grep -a "UEFNValidation: Error\|failed to update\|UploadEnd" | tail -5
   ```
 - A session cook failure (cook_failure) can be found by filtering `LogsToolset.GetLogEntries` (`Engine.LogSubsystem.GetLogEntries` in v44.10) with `LogValkyrieSummary: (Server Summary|Failed)|cook_failure|Script error|Session -> Fail`. Success is "Successfully activated content on all platforms". For an example where the editor's BuildAll passes but only the cook gives 3506, see item 10 of [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md).
-- MapCheck warnings such as "world references a spatially loaded actor" and missing LOD do not stop publishing. However, the World Partition validation at check-in (references outside the data layer, spatially loaded references) is a separate thing that stops the check-in → [WorldPartitionAndDataLayers](WorldPartitionAndDataLayers.md).
+- MapCheck warnings such as "world references a spatially loaded actor" and missing LOD do not stop publishing. However, the World Partition validation at check-in (references outside the data layer, spatially loaded references) is a separate thing that stops the check-in → [World Partition, data layers and spatial loading](WorldPartitionAndDataLayers.md).
 
 ### 1.1 "Unset" and "empty reference" in placed settings
 | State | How the editor looks | What happens | Fix |
 |---|---|---|---|
 | A required `@editable` (no default) has no value | A number looks like 0 (MCP also reads 0) | Validation reports an uninitialized property and the session does not start. BuildAll passes | Enter it once even if 0 is fine. Writing 0 over 0 did not remain in the saved data, so enter another value and then set it back to 0 |
-| The class pointed to by a type reference (such as `castable_concrete_subtype`) was deleted | It becomes empty. **Both validation and build pass** | When that type is instantiated in game you get `Attempted to instantiate a null class` and Verse stops (for how much stops, see section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)) | Enter the value again or remove the part. Before deleting a class, find the placements that use it |
+| The class pointed to by a type reference (such as `castable_concrete_subtype`) was deleted | It becomes empty. **Both validation and build pass** | When that type is instantiated in game you get `Attempted to instantiate a null class` and Verse stops (for how much stops, see section 10 of [Concurrency rules](../01_VerseLanguage/ConcurrencyRules.md)) | Enter the value again or remove the part. Before deleting a class, find the placements that use it |
 | A component with required fields was added in the editor while the game is running | It can be added | The empty state before values are entered reaches the running game and Verse stops with `Attempt to read a NULL value` | Stop the game before adding (`StopGame` via MCP) |
 
 - The first two can be seen by reading the `.uasset`: an unset field is absent from the saved data including its name, and an empty reference has the name with a content of 0. You can check mechanically after saving.
@@ -90,8 +90,8 @@
 - Saving while there are build errors.
 
 ## Related
-- [WorldPartitionAndDataLayers](WorldPartitionAndDataLayers.md)
-- [CameraDevicesForPublishing](CameraDevicesForPublishing.md)
+- [World Partition, data layers and spatial loading](WorldPartitionAndDataLayers.md)
+- [Can you publish it?](CameraDevicesForPublishing.md)
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)

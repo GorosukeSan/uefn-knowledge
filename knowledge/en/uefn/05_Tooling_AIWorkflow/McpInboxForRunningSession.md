@@ -5,7 +5,7 @@
 
 ## Problem / Background
 - Inspecting in-game state (players, saves, teleports, participation, ...) normally needs input on the client screen. MCP cannot press buttons on the client screen.
-- A passing build is not the same as correct behaviour in the game (see section 3 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- A passing build is not the same as correct behaviour in the game (see section 3 of [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 
 ## Solution
 
@@ -26,16 +26,16 @@
 - When the log alone does not show the position, capture the window with a per-window recording / screenshot tool.
 
 ### 4. What the editor cannot see
-- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12). Runtime errors can be seen in the **Verse Errors** tab under `Technical` in the Creator Portal ([ErrorLogIndex](ErrorLogIndex.md)).
+- The editor log (`Saved/Logs`) and `GetVerseOutput` show only **the UEFN session**. **`Print` output and Verse runtime errors from a pre-release private (Private) server cannot be read from your local editor** (as of v43.12). Runtime errors can be seen in the **Verse Errors** tab under `Technical` in the Creator Portal ([Where to see error logs, and an index by log message](ErrorLogIndex.md)).
 - Isolate by asking "was anyone on the same server behaving normally (corrupted individual state, or Verse stopped as a whole)" and "is it the public version, the private version, or the UEFN session". If Verse stops, everyone on that server is affected.
-- When "it works locally but not in private", also suspect the difference between the on-disk version and the editor's in-memory version ([StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)).
+- When "it works locally but not in private", also suspect the difference between the on-disk version and the editor's in-memory version ([Detecting and recovering from entities that arrive with all Verse components gone after sync or merge](StrippedVerseComponentsAfterMerge.md)).
 - Grepping the client log after a session for frequent errors works well (example: `LogMovieScene: Refusing to update an unobservable sequence!` can appear every frame). Separate out unrelated UEFN-side errors and ignore them.
 - Grants made via MCP are not saved (as of v43.12).
 
 ### 5. Report the level of verification
 - Three levels: **build** / **in-game MCP** (the AI drove it through the inbox and saw log or recording) / **device** (a human operated it and looked). In a summary legend, use "device" only for what a human operated and saw.
 - Mark provisional defaults (values chosen temporarily because the real value could not be obtained) as "provisional" at the top of the record and in the pending decisions, and add a check column to the per-feature table. When no human can verify, stop at a dry-run script that only prints what it would change; anything involving sequences or checking out `.uasset` files is run by a human. Put the backup location and the way to revert (a revert mode in the script) in the same record.
-- Values in records and past checks can be stale. Always read device settings from the level (section 9 of [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)).
+- Values in records and past checks can be stale. Always read device settings from the level (section 9 of [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md)).
 
 ## Anti-patterns
 - Feeding inbox input through a path that differs from production.
@@ -43,4 +43,4 @@
 - Concluding "does not reproduce" for a private-version bug from the local editor log alone.
 
 ## Related
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md) (starting play sessions, reflecting changes, getting logs), [LogicVerificationWithoutPlaytest](LogicVerificationWithoutPlaytest.md)
+- [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md) (starting play sessions, reflecting changes, getting logs), [Verification without a live session](LogicVerificationWithoutPlaytest.md)

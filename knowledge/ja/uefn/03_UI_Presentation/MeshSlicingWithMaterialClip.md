@@ -7,7 +7,7 @@
 
 v43.00の時点では、Verseから頂点やメッシュを作るAPIがありません。そこで、マテリアルで平面の片側を捨てて（Masked + Opacity Mask）、切れたように見せます。切るたびにピースを実行時entityで置き換えれば、何回でも切れて、前の切り口も残ります。
 
-ただし、当たり判定・物理・オーバーラップは元のメッシュ全体のままです。また、UEFNのマテリアルではCustomノードが使えないので、平面の判定も断面の計算も通常のノードで組みます（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）。
+ただし、当たり判定・物理・オーバーラップは元のメッシュ全体のままです。また、UEFNのマテリアルではCustomノードが使えないので、平面の判定も断面の計算も通常のノードで組みます（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）。
 
 ## 作り方
 
@@ -161,7 +161,7 @@ MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh
 
 ### 5. 火花などの演出
 
-色を変えないなら、`SpawnParticleSystem(アセット, 位置, ?Rotation := 法線に合わせた回転)`で足ります。色や数をVerseで変えたい場合は、生成された`particle_system_component`サブクラスのUserパラメータを書いてからentityに付けます（[NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)）。
+色を変えないなら、`SpawnParticleSystem(アセット, 位置, ?Rotation := 法線に合わせた回転)`で足ります。色や数をVerseで変えたい場合は、生成された`particle_system_component`サブクラスのUserパラメータを書いてからentityに付けます（[Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)）。
 
 ## やりがちな失敗
 
@@ -172,6 +172,6 @@ MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh
 - 断面をシーンの光で照らすと、殻の影で暗いくぼみに見えます。
 
 ## 関連
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)
+- [Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)
 - [02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)

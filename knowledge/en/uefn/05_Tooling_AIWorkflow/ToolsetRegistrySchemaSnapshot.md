@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.00
 
 ## Problem / Background
-- The lineup and arguments of Toolsets change by version. From v43.10 to v44.00, toolsets that have tools went from 62 to 97 and tools from 854 to 1429 (940 added, 365 removed, 22 with changed arguments), and the names of the main toolsets changed too (see "map of toolsets" in [McpCapabilityMatrix](McpCapabilityMatrix.md)). If an AI guesses tool names or arguments, it does not work.
+- The lineup and arguments of Toolsets change by version. From v43.10 to v44.00, toolsets that have tools went from 62 to 97 and tools from 854 to 1429 (940 added, 365 removed, 22 with changed arguments), and the names of the main toolsets changed too (see "map of toolsets" in [What MCP can and cannot do](McpCapabilityMatrix.md)). If an AI guesses tool names or arguments, it does not work.
 - Verse fields cannot be read with Python `get_editor_property`.
 
 ## Solution
@@ -61,7 +61,7 @@ asyncio.run_coroutine_threadsafe(read_props(path), EditorEventLoopManager.get_or
 - If the import fails, check that MCP Toolsets and Python Editor Scripting are enabled. They are internal modules with underscores, so check their location again after a UEFN update.
 - On v43.x, inside `execute_python` you could write `r = await toolset_registry.execute_tool(<toolset>, <tool>, <dict>)` at top level, and mutating tools such as `DeviceToolset.SetDeviceProperty` also went through without deadlocking.
 - The new Toolsets visible on v43.00 were `PCGToolset` / `PCGSpatialToolset`, SpatialProfiler / Insights, `animation_toolset.*` (Sequencer), `MetaSoundAuthoringToolset`, `SceneCaptureToolset`, the curve atlas, `FortPlayerToolset` and `PrefabToolset`. The v43.00 list has no IK Retargeter Toolset.
-- Read Verse fields through tools (on v44.00, pass the `Script` sub-object of the component or device to `ObjectToolset.GetProperties`; see [McpCapabilityMatrix](McpCapabilityMatrix.md)).
+- Read Verse fields through tools (on v44.00, pass the `Script` sub-object of the component or device to `ObjectToolset.GetProperties`; see [What MCP can and cannot do](McpCapabilityMatrix.md)).
 - Running a tool can make changes. Do not use it in a GUI that only displays a list.
 
 ## Anti-patterns
@@ -70,4 +70,4 @@ asyncio.run_coroutine_threadsafe(read_props(path), EditorEventLoopManager.get_or
 - Continuing to use a client that has the entry tool names (such as `describe_toolset`) fixed at an old version.
 
 ## Related
-- [PythonMcpDeadlockAvoidance](PythonMcpDeadlockAvoidance.md), [McpCapabilityMatrix](McpCapabilityMatrix.md), [AutomationToolSecurity](AutomationToolSecurity.md)
+- [Avoiding deadlocks between in-UEFN Python and MCP](PythonMcpDeadlockAvoidance.md), [What MCP can and cannot do](McpCapabilityMatrix.md), [Safety rules for building automation tools and GUIs](AutomationToolSecurity.md)

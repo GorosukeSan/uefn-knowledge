@@ -148,10 +148,10 @@ light_mode<public> := enum:
 ```
 明るさを変える前に今の値を覚え、`defer`で戻します。暗い瞬間に取り消されても、componentが外されても、暗いままにはなりません。戻し終わってから次の`Blink`が始まるので、次に読む`Light.Intensity`も元の明るさです。
 
-`defer`と`race`は、わざと別の関数に置いています。同じ関数に書くと、Verse VMを使わないセッションでは、外から止められたときに`defer`が実行されません（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)）。
+`defer`と`race`は、わざと別の関数に置いています。同じ関数に書くと、Verse VMを使わないセッションでは、外から止められたときに`defer`が実行されません（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)）。
 
 ### 点滅は1秒に3回まで
-公式のGame Examplesのページに、どの要素も1秒に3回を超えて点滅させない、という規則があります（[FeatureExamplesAndTemplates](../04_Gameplay_Platform/FeatureExamplesAndTemplates.md)の4）。明るい時間と暗い時間をどちらも0.17秒以上にすると、1秒に3回を超えません。`@editable`にどんな値が入っても守られるように、`Max`で下限を付けました。
+公式のGame Examplesのページに、どの要素も1秒に3回を超えて点滅させない、という規則があります（[テンプレート島・Feature Examplesの使い分けと、点滅の規則](../04_Gameplay_Platform/FeatureExamplesAndTemplates.md)の4）。明るい時間と暗い時間をどちらも0.17秒以上にすると、1秒に3回を超えません。`@editable`にどんな値が入っても守られるように、`Max`で下限を付けました。
 
 この下限には、もう1つ役目があります。`Sleep`に負の値を渡すと待たずに終わるので、`loop`が止まらなくなります。
 
@@ -199,7 +199,7 @@ light_mode<public> := enum:
 ## 気をつけること
 - 警告の間に押されたスイッチは無視されます。`Sleep`の間は、`SucceededEvent`を待っていないためです。
 - `Blink`が動いている間に、ほかのcomponentから`Intensity`を書かないでください。次に明暗が替わるときに上書きされます。明るさを変えたい場合は、`Steady`の間に書きます。
-- 明かりは全員に共通で、人ごとには変えられません（[LightingAndNonLumen](../03_UI_Presentation/LightingAndNonLumen.md)）。人ごとの記録も無いので、途中参加や退出、復帰のための処理は要りません。
+- 明かりは全員に共通で、人ごとには変えられません（[ライティング・露出・画質別の出し分け](../03_UI_Presentation/LightingAndNonLumen.md)）。人ごとの記録も無いので、途中参加や退出、復帰のための処理は要りません。
 - シミュレーションが終わると`OnSimulate`ごと取り消され、`defer`が明るさを戻します。
 
 ## 関連

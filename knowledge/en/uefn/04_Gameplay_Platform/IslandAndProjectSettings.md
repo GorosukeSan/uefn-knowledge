@@ -14,7 +14,7 @@
 - For movement and stamina, set `locomotionPreset` to Custom, align the other values to the BR equivalents, and then change individual values.
 - As of v44.00, Verse has no API to manipulate stamina directly (you can only receive `SprintedEvent`).
 - When a device starts unintentionally, check the Trigger-type "reacts when stepped on" and `EnabledOnPhase` (Gameplay Only, etc.).
-- If you use teams for different purposes, increase the number of teams in the island settings first ([TeamsAsIsolationZones](TeamsAsIsolationZones.md)).
+- If you use teams for different purposes, increase the number of teams in the island settings first ([Using teams as places and isolation units](TeamsAsIsolationZones.md)).
 
 ### 2. Project settings (.uefnproject / .uplugin)
 - Experimental settings for using Scene Graph, custom inventory, Python and Toolsets: `sceneGraph.bIsSceneGraphSystemAllowed`, `sceneGraphExperimentalFeatures`, `inventory.bIsCustomInventoryAllowed`, `pythonExperimental.bEnablePythonForProject`, `toolsets.bEnableToolsetsForProject`.
@@ -51,6 +51,6 @@
 - A setting that reflects asset redirectors into Verse (`Reflect UE Redirectors into Verse Manifest`) was added, and modules that hold reflected assets became visible project-wide (beware of name collisions).
 
 ## Related
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [Using teams as places and isolation units](TeamsAsIsolationZones.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)
+- [Classic device and class designer settings](ClassicDeviceSettingsAndOverride.md)

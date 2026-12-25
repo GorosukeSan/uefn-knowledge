@@ -42,7 +42,7 @@ def solve_alpha(Ib, Iw, Pb, Pw, eps=1e-4):
 | ゲーム表示 | シーンキャプチャ（オフスクリーン撮影） | 遊ぶ人に見える姿 | エディタ専用の表示（スポナーの人型ホログラムなど）は写りません |
 | エディタ表示 | ビューポート撮影（`CaptureEditorViewport`） | エディタ専用の表示も写ります | FOV 90° 固定です。解像度はビューポートの縦の画素数が上限（例912px）で、大きく撮るならビューポートを広げます |
 
-ビューポート撮影では、撮影中だけ自動露出を止めてあげます。エディタ内Python（MCPの`execute_python`、[UefnPythonBasics](UefnPythonBasics.md)）で、コンソール変数`r.EyeAdaptationQuality`を0にします。撮り終えたら、撮影前に読んでおいた元の値（v43.00では2）に戻します。これで4枚の明るさがそろいます。
+ビューポート撮影では、撮影中だけ自動露出を止めてあげます。エディタ内Python（MCPの`execute_python`、[UEFN Pythonの基本と制約](UefnPythonBasics.md)）で、コンソール変数`r.EyeAdaptationQuality`を0にします。撮り終えたら、撮影前に読んでおいた元の値（v43.00では2）に戻します。これで4枚の明るさがそろいます。
 
 下はその流れを書いたコードです。`read_cvar`と`write_cvar`は、コンソール変数を読み書きする自分の関数に置き換えてください。
 
@@ -71,5 +71,5 @@ finally:
 - boundsそのままのカメラで撮って、被写体が小さいまま書き出す。
 
 ## 関連
-- [VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)（6: シーンキャプチャの性質）
-- [UefnPythonBasics](UefnPythonBasics.md)（MCPからのエディタ内Python）
+- [MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)（6: シーンキャプチャの性質）
+- [UEFN Pythonの基本と制約](UefnPythonBasics.md)（MCPからのエディタ内Python）

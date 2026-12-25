@@ -97,7 +97,7 @@ HUD制御は薄いactionにして、セットアップでHide、クリーンア�
 
 今いる全員に隠した後で入ってきた人は、`Playspace.PlayerAddedEvent().Await()`で待って同じように隠します。
 
-プレイヤーごとに今いるエリア名などを右下に出したい場合は、`canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}`を使います。プレイヤーごとに`canvas`と`text_block`を1つ持ち、`SetText`で書き換える形です。[VerseOnlyUI](VerseOnlyUI.md)のアンカーを(1,1)にしたもので、エリア名の配送例は[02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)にあります。
+プレイヤーごとに今いるエリア名などを右下に出したい場合は、`canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}`を使います。プレイヤーごとに`canvas`と`text_block`を1つ持ち、`SetText`で書き換える形です。[WBPを使わないUI](VerseOnlyUI.md)のアンカーを(1,1)にしたもので、エリア名の配送例は[02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)にあります。
 
 ### 4. 場所の移動は「前を戻す → 新しく隠す」の順
 
@@ -134,7 +134,7 @@ hud_move_device<public> := class(creative_device):
 
 エリアに入ったら、前の非表示を戻してから新しく隠すコードです。順番が逆だと、隠した直後に戻されます。
 
-同じフレームで他の処理がHUDを戻すこともあるので、`Sleep(0.0)`の後に、プレイヤーがまだ島にいて、エリアの中にいるかを確かめて隠し直しています（[UIStateSynchronization](UIStateSynchronization.md)）。1フレームだけ見えるのは許容します。
+同じフレームで他の処理がHUDを戻すこともあるので、`Sleep(0.0)`の後に、プレイヤーがまだ島にいて、エリアの中にいるかを確かめて隠し直しています（[UIとゲーム状態の同期](UIStateSynchronization.md)）。1フレームだけ見えるのは許容します。
 
 強制テレポートやデバイスの適用でHUDが戻る場合もあります。着地や適用が終わって固定されるまで、隠し直してください。
 
@@ -146,7 +146,7 @@ hud_move_device<public> := class(creative_device):
 
 参加直後（リスポーンの通知と同時）に「状態表示を隠してホットバーは残す」制御をかけると、ミニマップが出てくることがあります。このとき、クライアントログには「Tried to Add an already active Scene: UIScene_BRGameUI_Minimap」と出ます。
 
-対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。非表示の理由をKeyで管理して、同じKeyは置き換える作りにしておくと、何度掛けても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[AudioDevices](AudioDevices.md)）。
+対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。非表示の理由をKeyで管理して、同じKeyは置き換える作りにしておくと、何度掛けても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[Audioデバイス](AudioDevices.md)）。
 
 ### 7. 他プレイヤーの頭上のネームプレートはHUD要素ではない
 
@@ -192,7 +192,7 @@ HUDの見た目を自分のWBPにしたい場合は、Verseは要りません。
 - `creative_hud_identifier_all`で一括非表示にすると、インタラクト案内まで消えます。
 
 ## 関連
-- [UIStateSynchronization](UIStateSynchronization.md)
-- [AudioDevices](AudioDevices.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
-- [VerseOnlyUI](VerseOnlyUI.md)
+- [UIとゲーム状態の同期](UIStateSynchronization.md)
+- [Audioデバイス](AudioDevices.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [WBPを使わないUI](VerseOnlyUI.md)

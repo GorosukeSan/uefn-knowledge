@@ -61,4 +61,4 @@ score_math_device := class(creative_device):
 - Writing `+=` without `set`.
 
 ## Related
-[rational](rational.md) / [comparison](comparison.md) / [int](int.md) / [float](float.md) / [set](set.md) / [OverloadRules](../uefn/01_VerseLanguage/OverloadRules.md)
+[rational](rational.md) / [comparison](comparison.md) / [int](int.md) / [float](float.md) / [set](set.md) / [Overload rules](../uefn/01_VerseLanguage/OverloadRules.md)

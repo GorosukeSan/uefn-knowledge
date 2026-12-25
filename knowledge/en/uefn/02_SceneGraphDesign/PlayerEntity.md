@@ -96,7 +96,7 @@ These are the results in a v44.10 session with one player.
 | `AddTag` / `ContainsTag` / `RemoveTag` | Works | Works |
 | `FindDescendantEntitiesWithTag` (from the simulation entity) | Not found | Found |
 | `GetGlobalTransform` | Always the origin | The character's position |
-| `SetGlobalTransform` | The value changes but the character does not move | The character moves. If the destination is above the floor, it can be pulled back, as with `TeleportTo` (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)) |
+| `SetGlobalTransform` | The value changes but the character does not move | The character moves. If the destination is above the floor, it can be pulled back, as with `TeleportTo` (item 1 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md)) |
 | After respawn | Same object, tags remain | A different entity without the tags, children or components |
 
 Go from player to character with `GetFortCharacter[].GetEntity[]`. Go back with `Agent?` on the character entity's `possessable_component`. A child you attached reaches the same value with `FindAncestorComponents(possessable_component)`.
@@ -106,7 +106,7 @@ The player is not under the simulation entity, so searching downward or `SendDow
 ### What happens on respawn
 1. Right after elimination the old entity is still in the scene. `IsActive[]` fails.
 2. The player returns in about 3.5 to 3.8 seconds. The `fort_character` stays the same, but `GetEntity[]` returns a new entity.
-3. Subscriptions to `fort_character` events keep working without re-subscribing. If you subscribe again on every respawn, the same notification arrives twice (item 3 of [EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)).
+3. Subscriptions to `fort_character` events keep working without re-subscribing. If you subscribe again on every respawn, the same notification arrives twice (item 3 of [Elimination, respawn, spectating and end conditions](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)).
 4. The old entity stays for about 6 seconds after the respawn, and its components keep running.
 
 Calling `agent.Respawn(transform)` on a player who is not down is different: the entity does not change, and children and tags stay.
@@ -116,7 +116,7 @@ Calling `agent.Respawn(transform)` on a player who is not down is different: the
 |---|---|
 | A mark that survives respawn | A tag on the player |
 | A mark or visual for this body only | The character entity, re-attached after each respawn |
-| Per-player logic and data | An entity you create per player ([PerPlayerEntityPattern](PerPlayerEntityPattern.md)) |
+| Per-player logic and data | An entity you create per player ([Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)) |
 
 ### Variations
 
@@ -164,8 +164,8 @@ Comparing `fort_character` with the previous one does not work. Check whether `I
 - Storing the character entity. Get it with `GetEntity[]` each time.
 
 ## Related
-- [CallOrder](CallOrder.md)
-- [StandardEntities](StandardEntities.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [The order in which component and inventory callbacks run](CallOrder.md)
+- [Using the ready-made entities](StandardEntities.md)
+- [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)
 - [AddEntities](../../verse-api/Verse/entity/AddEntities.md)
 - [fort_character.GetEntity](../../verse-api/Fortnite/fort_character/GetEntity.md)

@@ -19,7 +19,7 @@
 
 ちなみに、v44.00の時点ではVerseにスタミナを直接操作するAPIはありません。`SprintedEvent`を受けられるだけです。
 
-デバイスが意図せず起動するときは、Trigger系の「踏むと反応」や`EnabledOnPhase`（Gameplay Onlyなど）を確認してください。チームを用途別に使う場合は、島設定のチーム数を先に増やしておきましょう（[TeamsAsIsolationZones](TeamsAsIsolationZones.md)）。
+デバイスが意図せず起動するときは、Trigger系の「踏むと反応」や`EnabledOnPhase`（Gameplay Onlyなど）を確認してください。チームを用途別に使う場合は、島設定のチーム数を先に増やしておきましょう（[チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)）。
 
 ### 2. プロジェクト設定（.uefnproject / .uplugin）
 
@@ -100,6 +100,6 @@ MCPとPythonの設定は、プロジェクト設定からエディタ設定へ�
 アセットリダイレクタをVerseに反映する設定（`Reflect UE Redirectors into Verse Manifest`）も追加されています。リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるので、名前の衝突に注意してください。
 
 ## 関連
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)

@@ -16,7 +16,7 @@
 ## Solution
 
 ### 1. Spawn the NPC and "read" the persona
-- Spawn the NPC with `npc_spawner_device.SpawnAt(position)` (set the spawner not to spawn on its own: disabled at game start, spawn off on enable, timer off, limit 1). Find the spawner **by Verse tag**, not by an `@editable` device reference (`FindCreativeObjectsWithTag` → cast to `npc_spawner_device[]` → nearest within a radius; section 6 of [NpcSpawnerDevices](NpcSpawnerDevices.md)).
+- Spawn the NPC with `npc_spawner_device.SpawnAt(position)` (set the spawner not to spawn on its own: disabled at game start, spawn off on enable, timer off, limit 1). Find the spawner **by Verse tag**, not by an `@editable` device reference (`FindCreativeObjectsWithTag` → cast to `npc_spawner_device[]` → nearest within a radius; section 6 of [NPC spawners and controlling NPCs](NpcSpawnerDevices.md)).
 - **Do the persona retrieval and conversation wiring on the NPC behavior (`npc_behavior`) side** (the shape of the official sample). Reading `GetEntity[].GetComponent[persona_component]` inside `OnBegin` reliably gets it. Reading it from outside with `NpcAgent.GetComponent[persona_component]` from the pedestal component tends to fail depending on timing and on whether a behavior exists (on v43.00, no component could be read from outside on an NPC without a behavior).
 - Division of roles: pedestal component = settings such as `Spawner` / `TalkRadius`, `SpawnAt` at round start, remembering the spawned agent, hooks that derived classes override (ready, approached, left). Behavior = obtaining the persona, `ApplyTo` for the pedestal entity's personality / voice / interruption components, creating the agent_group / voice_channel and `AddChatChannel`, watching TalkRadius, calling the hooks, and cleaning up when it disappears (`defer`).
 - How the behavior finds the pedestal that spawned it: from `GetEntity[].GetSimulationEntity[].FindDescendantComponents(pedestal type)`, take the one whose remembered agent matches `GetAgent[]` (`Owns[agent]`). `OnBegin` can start before `SpawnAt` returns, so wait briefly in 0.1 s steps until it is found.
@@ -173,7 +173,7 @@ else if (Error := Result.GetError[]):
     Print("The AI could not answer")
 ```
 - The types allowed in the response struct are **only numbers, `message`, `logic`, enums, `agent`, and structs / arrays of those** (`string` is not allowed). The same applies to the output type of `RegisterAction`.
-- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`). In v43.12, passing `string` to `Prompt` and an ordinary class to `RegisterAction` stopped all Verse in the session. How much stops differs by error (section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)).
+- **Passing any other type still passes the type check.** At the call it becomes an unrecoverable runtime error (`ErrRuntime_Internal … Structured data request failed - Disallowed type`). In v43.12, passing `string` to `Prompt` and an ordinary class to `RegisterAction` stopped all Verse in the session. How much stops differs by error (section 10 of [Concurrency rules](../01_VerseLanguage/ConcurrencyRules.md)).
 - `Prompt` is suspends. `spawn` it from the handler and avoid asking twice with an in-progress flag plus `defer`.
 
 ### 6. Summary of limits
@@ -202,6 +202,6 @@ else if (Error := Result.GetError[]):
 - Making "which voice" a string `@editable` (a typo goes unnoticed; use a derived component, or an enum mapped with `case`).
 
 ## Related
-- [NpcSpawnerDevices](NpcSpawnerDevices.md)
+- [NPC spawners and controlling NPCs](NpcSpawnerDevices.md)
 - [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)

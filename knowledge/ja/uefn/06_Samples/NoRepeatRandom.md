@@ -176,10 +176,10 @@ Forget(Gone:player):void =
 
 `Topics`に同じ文字が2つ入っていると、続けて出る可能性があります。
 
-レアリティのように出る確率を変えたい場合は、重み付きの抽選（[WeightedLoot](WeightedLoot.md)）を使ってください。
+レアリティのように出る確率を変えたい場合は、重み付きの抽選（[重みを付けてアイテムを抽選する](WeightedLoot.md)）を使ってください。
 
 ## 関連
 - [Shuffle](../../verse-api/Verse/Random/README.md)
 - [GetRandomInt](../../verse-api/Verse/Random/README.md)
-- [WeightedLoot](WeightedLoot.md)
-- [VoteSelect](VoteSelect.md)
+- [重みを付けてアイテムを抽選する](WeightedLoot.md)
+- [投票でステージやルールを決める](VoteSelect.md)

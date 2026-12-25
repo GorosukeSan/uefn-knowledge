@@ -11,7 +11,7 @@
 
 ## 選ぶ順番
 
-1. **まずスキーマを最新化します**。Toolset Registryのスキーマ記録を取り直してください（UEFN更新後は必須です）。[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)
+1. **まずスキーマを最新化します**。Toolset Registryのスキーマ記録を取り直してください（UEFN更新後は必須です）。[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)
 2. **MCPに型付きツールがあれば、それを使います**。影響範囲がはっきりしているからです。
 3. **MCPに無い操作、繰り返しの確認、一括読み取り、Outliner整理、制作支援GUIは、UEFN内Python**を使います。
 4. **実装する前に**、スキーマやDetailsパネルの表示、公式資料で対象のプロパティを確認します。
@@ -33,5 +33,5 @@
 分からない挙動を、推測で変更スクリプトにするのは避けましょう。「MCPにツールが無い」からと、すぐ`.uasset`をファイルとして直接編集するのも同じです。MCPで済む操作にPythonを使うと、Undoや影響範囲が見えにくくなります。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- [AutomationToolSecurity](AutomationToolSecurity.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)
+- [自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)

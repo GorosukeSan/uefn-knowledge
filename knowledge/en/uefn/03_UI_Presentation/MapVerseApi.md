@@ -169,7 +169,7 @@ set Layer.Priority = 10.0
 ```
 - Keep states such as normal, searching and focused in an enum, and build and assign a `map_appearance` only when the state changes.
 - As of v44.00, `map_appearance` has no field for where on screen the minimap goes. To show it at the bottom of the screen or elsewhere, draw your own radar UI and give it a different role from the built-in minimap.
-- `map_capture_source` renders the actual scenery. For dark scenes see [DarknessAndFlashlight](DarknessAndFlashlight.md).
+- `map_capture_source` renders the actual scenery. For dark scenes see [Make a pitch-dark scene lit only by a flickering flashlight](DarknessAndFlashlight.md).
 
 ## Anti-patterns
 - Calling `AddMapLayer` only once in the first round and not noticing that the map is back from the second round on.
@@ -177,5 +177,5 @@ set Layer.Priority = 10.0
 - Adding layers without considering the Map Controller device's priority.
 
 ## Related
-- [FortniteHUDControl](FortniteHUDControl.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Controlling the Standard Fortnite HUD](FortniteHUDControl.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)

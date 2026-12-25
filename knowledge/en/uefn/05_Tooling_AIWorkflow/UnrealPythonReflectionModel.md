@@ -12,7 +12,7 @@
 ### 1. How types and properties appear
 - Unreal types appear as `unreal.<name>`. Get Blueprint classes with `unreal.load_class(None, ".../X.X_C")` and the like.
 - UENUM values are upper snake case (example `unreal.ComponentMobility.MOVABLE`, `.value` = 2, `.name` = "MOVABLE").
-- In UEFN, some things visible from Python are **rejected for writing by the allow list** ("what not to touch" in [UefnPythonBasics](UefnPythonBasics.md)).
+- In UEFN, some things visible from Python are **rejected for writing by the allow list** ("what not to touch" in [UEFN Python basics and constraints](UefnPythonBasics.md)).
 
 ### 2. Name and string types
 - `unreal.Name`: case-insensitive comparison (`unreal.Name('Abc') == 'abc'` is True).
@@ -21,7 +21,7 @@
 
 ### 3. Reading and writing properties: use `set_editor_property`
 - Use `set_editor_property` to change editor data, not attribute assignment (`obj.foo = v`). Do not assume that notification or Undo is recorded; wrap the change in `ScopedEditorTransaction` and read back after writing.
-- Verse fields (such as @editable on a Scene Graph component) cannot be read with `get_editor_property`. Use `EntityToolset` through `toolset_registry.execute_tool` ([ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)).
+- Verse fields (such as @editable on a Scene Graph component) cannot be read with `get_editor_property`. Use `EntityToolset` through `toolset_registry.execute_tool` ([Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md)).
 
 ### 4. Structs and containers are returned as "references to the owner"
 - A struct (such as `relative_location`) fetched with `get_editor_property` comes back as a wrapper pointing at the owner's memory. **Rewriting the return value changes the owner directly**.
@@ -42,25 +42,25 @@
 
 ### 5. Containers
 - `unreal.Array(type)`, `unreal.Set(type)`, `unreal.Map(key type, value type)`. Passing Python list / set / dict directly as an argument converts them.
-- The operator quirks (`+=` stays an Array, `+=` on a Set is a TypeError, ordering comparisons are not allowed) are in the table of [UefnPythonBasics](UefnPythonBasics.md) (v43.00).
+- The operator quirks (`+=` stays an Array, `+=` on a Set is a TypeError, ordering comparisons are not allowed) are in the table of [UEFN Python basics and constraints](UefnPythonBasics.md) (v43.00).
 - Element types are fixed. Putting in a different type gives a conversion error.
 - To change an Array fetched from a property, make a copy with `list(a)`, edit it, and write it back with `set_editor_property`.
 
 ### 6. Getting objects and classes
 - `unreal.load_object(None, "/Path/Asset.Asset")`, `unreal.load_class(None, "/Path/BP.BP_C")`, `unreal.find_object(None, "<full path>")` (only already-loaded ones), `unreal.load_asset("/Path/Asset")`, `unreal.new_object(type, outer=None, name=None)`. All of them exist in UEFN.
 - Python types of Blueprint classes: `unreal.get_blueprint_generated_types([".../BP.BP_C"])` (exists in UEFN).
-- Fortnite-side assets in UEFN are cooked `BlueprintGeneratedClass` (`AssetData.is_cooked()` is True). Assets of class `Blueprint` number only 77, and almost everything appears as BPGC (section 3 of [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)).
+- Fortnite-side assets in UEFN are cooked `BlueprintGeneratedClass` (`AssetData.is_cooked()` is True). Assets of class `Blueprint` number only 77, and almost everything appears as BPGC (section 3 of [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md)).
 
 ### 7. Delegates
 - Search for delegates named `on_*` with `dir` (the `LevelEditorSubsystem` on UEFN v43.12 has `on_map_opened`, `on_pre_save_world`, and others).
 - When registering, keep a way to remove it (a handle or a reference to the function) in a module. MCP's `execute_python` uses a new namespace per call, so without that reference you cannot remove it later.
 
 ### 8. Making types in Python (`@unreal.uclass` and so on)
-- UEFN v43.12: the decorators such as `uclass`, `unreal.ToolsetDefinition`, and `toolset_registry.tool_call` / `registration.Registration` **exist**. In the v42 era you could not make your own Toolset in Python ([McpCapabilityMatrix](McpCapabilityMatrix.md)).
-- You cannot rely on a project startup script (section 3 of [UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)), so plan on redefining Python-made types every time you open the editor.
+- UEFN v43.12: the decorators such as `uclass`, `unreal.ToolsetDefinition`, and `toolset_registry.tool_call` / `registration.Registration` **exist**. In the v42 era you could not make your own Toolset in Python ([What MCP can and cannot do](McpCapabilityMatrix.md)).
+- You cannot rely on a project startup script (section 3 of [UEFN's Python environment](UnrealPythonPluginInternals.md)), so plan on redefining Python-made types every time you open the editor.
 
 ## Anti-patterns
 - Rewriting the struct or array returned by `get_editor_property`, meaning only to read (the real object changes without notification).
 
 ## Related
-- [UefnPythonBasics](UefnPythonBasics.md), [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md), [UnrealPythonPluginInternals](UnrealPythonPluginInternals.md)
+- [UEFN Python basics and constraints](UefnPythonBasics.md), [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md), [UEFN's Python environment](UnrealPythonPluginInternals.md)

@@ -197,6 +197,6 @@ To play a sample only at its original pitch, set Min, Root and Max in the Fusion
 - Calling the mixer's `DeactivateMix` / `ActivateMix` in the same frame.
 
 ## Related
-- [FortniteHUDControl](FortniteHUDControl.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [Controlling the Standard Fortnite HUD](FortniteHUDControl.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md)
+- [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)

@@ -55,13 +55,13 @@ Calling `RemoveFromParent` on the grouping entity in `OnEndSimulation` deletes t
 Separate the effect component from the visuals (glow and so on), and confirm that the effect still works with the visuals removed.
 
 ### 5. Two layers: shared and specific
-The shared layer only sends "changed", and the specific layer's visual components / Widgets / VFX Kits receive it. References point only from the specific layer to the shared layer ([SystemKitFolderConvention](SystemKitFolderConvention.md)).
+The shared layer only sends "changed", and the specific layer's visual components / Widgets / VFX Kits receive it. References point only from the specific layer to the shared layer ([System / Kit folder and module convention](SystemKitFolderConvention.md)).
 
 ## Anti-patterns
 - A logic component calling GetComponent on `mesh_component` or a material directly and rewriting it.
 - Rewriting the material unconditionally every frame.
 
 ## Related
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [System / Kit folder and module convention](SystemKitFolderConvention.md)
+- [Consuming a scene_event](SceneEventConsumption.md)
 - [05_Tooling_AIWorkflow/PcgAndSceneGraph](../05_Tooling_AIWorkflow/PcgAndSceneGraph.md)

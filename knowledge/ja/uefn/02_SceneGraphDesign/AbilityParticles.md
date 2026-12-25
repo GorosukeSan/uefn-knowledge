@@ -133,13 +133,13 @@ EndTime := 6.0
 アビリティには、User Parameterを渡す口がありません（v44.10時点の公開API）。値を動かしたい場合は、`NS_Foo{}`をキャラクターの子entityに付けて、クラスの`var`を書き換えます。ただし、この方法で付くのはキャラクターの根だけで、骨には付いてきません。
 
 ## 気をつけること
-- 復帰のたびに、新しいキャラクターのentityへ`Use`し直します（[PlayerEntity](PlayerEntity.md)）。
+- 復帰のたびに、新しいキャラクターのentityへ`Use`し直します（[人に物をくっつける](PlayerEntity.md)）。
 - 粒の向きは部位の骨の向きになります。上へ出る素材を頭に付けると横へ飛んだので、素材の側で向きを合わせてください。
 - `fort_ability_point`や`fort_ability_span`を継承する場合は、`Cancel<override>()<transacts>:void`も書かないとコンパイルが通りません（V3591）。
-- `fort_item_ability_component`の`AddItemAbility`に`fort_template_ability`は渡せません（V3509）。アイテムと連動させるなら、itemの`ChangeEquippedEvent`で`Use`と`Cancel`を呼びます（[CallOrder](CallOrder.md)）。
+- `fort_item_ability_component`の`AddItemAbility`に`fort_template_ability`は渡せません（V3509）。アイテムと連動させるなら、itemの`ChangeEquippedEvent`で`Use`と`Cancel`を呼びます（[componentとインベントリはどの順で呼ばれるか](CallOrder.md)）。
 - `ability`を直接継承した自作アビリティは`AddItemAbility`に渡せますが、v44.10では装備しても自動では始まりませんでした。
 
 ## 関連
-- [PlayerEntity](PlayerEntity.md)
-- [CallOrder](CallOrder.md)
+- [人に物をくっつける](PlayerEntity.md)
+- [componentとインベントリはどの順で呼ばれるか](CallOrder.md)
 - [fort_ability_particle_system_element_span](../../verse-api/Fortnite/fort_ability_particle_system_element_span/README.md)

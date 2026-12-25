@@ -6,7 +6,7 @@
 ## Problem / Background
 - Even with the sun off, the scene is not dark if the sky, skylight or fog remain.
 - With auto exposure the dark picture is brightened to compensate.
-- Lights, sky and exposure are shared by everyone and cannot differ per player ([LightingAndNonLumen](LightingAndNonLumen.md), section 5).
+- Lights, sky and exposure are shared by everyone and cannot differ per player ([Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md), section 5).
 
 ## Solution
 
@@ -85,6 +85,6 @@ flashlight_component<public> := class<final_super>(component):
 - Flickering every flashlight with the same formula and phase.
 
 ## Related
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [MapVerseApi](MapVerseApi.md)
-- [DepthScanWave](DepthScanWave.md)
+- [Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md)
+- [Map Verse API](MapVerseApi.md)
+- [A scan wave that runs along floors and walls](DepthScanWave.md)

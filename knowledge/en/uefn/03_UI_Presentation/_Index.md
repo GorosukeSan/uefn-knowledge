@@ -1,55 +1,55 @@
 # 03 UI and presentation — index
 
-UMG, Verse-only UI and input, cameras, animation and Sequencer, audio, VFX, materials and lighting. For separating visuals from logic, start with [PresentationDecoupling](PresentationDecoupling.md).
+UMG, Verse-only UI and input, cameras, animation and Sequencer, audio, VFX, materials and lighting. For separating visuals from logic, start with [Decoupling logic from presentation](PresentationDecoupling.md).
 
 ## Design
-- [PresentationDecoupling](PresentationDecoupling.md) — Decoupling logic from presentation (telling "it changed" with scene_event)
-- [UIStateSynchronization](UIStateSynchronization.md) — Synchronizing UI with game state (missed updates, same-frame overwrites, multi-cause visibility)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md) — Base Design for Per-Player Widgets (Show, Wait, Auto-Close)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md) — Layered display and visibility switching (menus, dialogs, interrupt displays)
+- [Decoupling logic from presentation](PresentationDecoupling.md) (telling "it changed" with scene_event)
+- [Synchronizing UI with game state](UIStateSynchronization.md) (missed updates, same-frame overwrites, multi-cause visibility)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md) (Show, Wait, Auto-Close)
+- [Layered display and visibility switching](WidgetLayeringAndVisibility.md) (menus, dialogs, interrupt displays)
 
 ## UMG (Widget Blueprints)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md) — UMG Verse fields and View Binding (linking a WBP with Verse data)
-- [UMGAnimationTrigger](UMGAnimationTrigger.md) — Playing UMG animations from Verse (View Binding Condition)
-- [UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md) — UMG button and image looks (transparent buttons, texture fit, 9-slice)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md) — Why UMG cannot be pressed, drifts or blurs
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md) — Authoring a Widget Blueprint via MCP
-- [WorldSpaceWidgets](WorldSpaceWidgets.md) — World-space widgets (3D UMG, per-player display)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md) (linking a WBP with Verse data)
+- [Playing UMG animations from Verse](UMGAnimationTrigger.md) (View Binding Condition)
+- [UMG button and image looks](UMGButtonAndImageTechniques.md) (transparent buttons, texture fit, 9-slice)
+- [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md)
+- [Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)
+- [World-space widgets](WorldSpaceWidgets.md) (3D UMG, per-player display)
 
 ## Verse-only UI, text and HUD
-- [VerseOnlyUI](VerseOnlyUI.md) — UI without a WBP (built with Verse only)
-- [UITextLocalization](UITextLocalization.md) — UI text and localization (message and `<localizes>`)
-- [FortniteHUDControl](FortniteHUDControl.md) — Controlling the Standard Fortnite HUD (fort_hud_controller)
-- [MapVerseApi](MapVerseApi.md) — Map Verse API (Replacing the Minimap / Full Map with map_layer)
+- [UI without a WBP](VerseOnlyUI.md) (built with Verse only)
+- [UI text and localization](UITextLocalization.md) (message and `<localizes>`)
+- [Controlling the Standard Fortnite HUD](FortniteHUDControl.md) (fort_hud_controller)
+- [Map Verse API](MapVerseApi.md) (Replacing the Minimap / Full Map with map_layer)
 
 ## Input
-- [MenuInputMapping](MenuInputMapping.md) — Input While a Menu Is Shown (Input Mapping Attach/Detach, Press Events, Unusable Input Actions)
-- [GamepadFocusNavigation](GamepadFocusNavigation.md) — Gamepad Focus and Directional Navigation
-- [ActionWidgetKeyIcons](ActionWidgetKeyIcons.md) — Showing Key Icons with ActionWidget
-- [TouchInputUI](TouchInputUI.md) — UI and input for touch devices
+- [Input While a Menu Is Shown](MenuInputMapping.md) (Input Mapping Attach/Detach, Press Events, Unusable Input Actions)
+- [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md)
+- [Showing Key Icons with ActionWidget](ActionWidgetKeyIcons.md)
+- [UI and input for touch devices](TouchInputUI.md)
 
 ## Cameras
-- [SceneGraphCamera](SceneGraphCamera.md) — Scene Graph cameras (camera_director / perspective_camera / modifiers)
-- [CameraDevices](CameraDevices.md) — Camera Direction with Camera Devices (Fixed Point, Orbit, Third Person Controls)
-- [CameraShake](CameraShake.md) — Camera Shake (Spawning and Removing a Prop with a CameraShakeSource)
+- [Scene Graph cameras](SceneGraphCamera.md) (camera_director / perspective_camera / modifiers)
+- [Camera Direction with Camera Devices](CameraDevices.md) (Fixed Point, Orbit, Third Person Controls)
+- [Camera Shake](CameraShake.md) (Spawning and Removing a Prop with a CameraShakeSource)
 
 ## Animation, Sequencer and audio
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md) — Character Animation Playback (play_animation_controller)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md) — Generating and Retargeting Animations with Python, and Editing Level Sequence Keys
-- [CinematicSequenceDevice](CinematicSequenceDevice.md) — Cinematic Sequence Device (Playback Target, Late-Joiner Sync, Per-Player Playback)
-- [SequencerSessionBehavior](SequencerSessionBehavior.md) — Why sequencer cutscenes break in a session
-- [AudioDevices](AudioDevices.md) — Audio Devices (Per-Player BGM, Sound Effects and Mixer)
-- [PropMotionPresentation](PropMotionPresentation.md) — Motion for appearing, disappearing and floating
+- [Character Animation Playback](CharacterAnimationPlayback.md) (play_animation_controller)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md) (Playback Target, Late-Joiner Sync, Per-Player Playback)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Audio Devices](AudioDevices.md) (Per-Player BGM, Sound Effects and Mixer)
+- [Motion for appearing, disappearing and floating](PropMotionPresentation.md)
 
 ## VFX, materials and rendering
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md) — Niagara and Character-Following VFX (User Parameters, Ribbons, Following)
-- [DepthScanWave](DepthScanWave.md) — A scan wave that runs along floors and walls (a depth-reading sphere film)
-- [DarknessAndFlashlight](DarknessAndFlashlight.md) — Make a pitch-dark scene lit only by a flickering flashlight
-- [ScannedEnvironmentMemoryBudgetTechniques](ScannedEnvironmentMemoryBudgetTechniques.md) — Fit an island of scanned assets within the memory budget (techniques from a sample template)
-- [CustomOutfitCosmetics](CustomOutfitCosmetics.md) — Dress players in your own look (custom outfits)
-- [MetaHumanAnimatorCapture](MetaHumanAnimatorCapture.md) — Create face and body animation from captured video (MetaHuman Animator)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md) — Writing Material Parameters from Verse (Asset Reflection and MI Concrete Classes)
-- [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md) — Faking a Mesh Cut with a Material Plane Clip
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md) — Post process and screen effects (camera-cut flicker, silhouettes, keying parameters in a sequence)
-- [LightingAndNonLumen](LightingAndNonLumen.md) — Lighting, Exposure and Per-Quality Switching (Non-Lumen and Lumen)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md) — Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile
+- [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md) (User Parameters, Ribbons, Following)
+- [A scan wave that runs along floors and walls](DepthScanWave.md) (a depth-reading sphere film)
+- [Make a pitch-dark scene lit only by a flickering flashlight](DarknessAndFlashlight.md)
+- [Fit an island of scanned assets within the memory budget](ScannedEnvironmentMemoryBudgetTechniques.md) (techniques from a sample template)
+- [Dress players in your own look](CustomOutfitCosmetics.md) (custom outfits)
+- [Create face and body animation from captured video](MetaHumanAnimatorCapture.md) (MetaHuman Animator)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md) (Asset Reflection and MI Concrete Classes)
+- [Faking a Mesh Cut with a Material Plane Clip](MeshSlicingWithMaterialClip.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md) (camera-cut flicker, silhouettes, keying parameters in a sequence)
+- [Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md) (Non-Lumen and Lumen)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)

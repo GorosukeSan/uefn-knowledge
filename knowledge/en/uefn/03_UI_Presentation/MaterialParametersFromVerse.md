@@ -30,7 +30,7 @@ PaintMesh(E:entity, Tint:color, Glow:float):void =
 - Create **the concrete class of the MI, not the parent material M**. Creating M loses the look overridden in the MI.
 - Even if a message arrives earlier than `OnBeginSimulation`, writing to the MI first makes it reflected at assignment.
 - Types of generated classes (digest declarations): scalar → `var X:float`, vector → `var X:color`, texture → `var X:texture` (**not `@editable`**). The MI's generated class inherits the parent M's class and has no vars of its own (the parameters appear on the M side).
-- Creating a new MI, filling all parameters and putting it into each piece's material slot worked without problems even when created every time at runtime (many instances in a v43.00 session; [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)).
+- Creating a new MI, filling all parameters and putting it into each piece's material slot worked without problems even when created every time at runtime (many instances in a v43.00 session; [Faking a Mesh Cut with a Material Plane Clip](MeshSlicingWithMaterialClip.md)).
 - Rewriting a var of an already assigned instance later causes no runtime error and is also reflected visually (in a v43.00 session, switching a sky sphere's color from day → evening → night). This applies to a `mesh_component` material slot. With `creative_prop.SetMaterial`, rewriting the same instance changes nothing (section 7).
 - **When the entity is far from the player, runtime material swaps and value writes do not show on screen.** In a v43.00 session, a huge sphere placed in the level whose reference point was about 700 m from the player kept being drawn with the asset's default values. Rewriting at the same position, moving by 1 cm, Disable → Enable of the mesh, and swapping in `OnBeginSimulation` do not fix it; moving the reference point far toward the player made it appear (and it stayed even after returning to the original position). For things whose look does not depend on position (such as a sky sphere), move the reference point near the player periodically.
 - A cast such as `M_X[Mesh.Slot]` on a generated material type to retrieve, at runtime, the asset put into the slot in the editor fails (treated as a generic material). To write values, create `M_X{}` and put it in.
@@ -77,7 +77,7 @@ counter_display := class:
 - **A camera-facing billboard can be built with WPO alone**: take the vertex position without shader offsets (`WorldPosition` with `WorldPositionShaderOffset = WPT_ExcludeAllShaderOffsets`), convert it back with `TransformPosition` (World → Local) to get the board coordinates (u, v), and use (re-placed position − original position) with right = normalize(cross(V, up)) and up' = cross(right, V) (V = center → camera) as the WPO. The same (u, v) is available on the pixel side, so it can be used directly as texture UVs (a mesh without UVs is fine).
 - **Put a "folded shape" inside the mesh and extend it for an instant with WPO** (spike/protrusion glitches and so on): put several thin cones at the center and move only the tip vertices (told apart from the base by distance from the center) outward. If the timing is decided only by a random number made from `ObjectPositionWS` and the time, neither Verse nor a runtime entity is needed. The collision can stay a simple box.
 - **Bulge a box surface outward only (bumpy glitch)**: use a box whose faces are finely subdivided (for example 10 × 10) and move vertices in the "center to outward" direction by an amount decided only by world position (the positive part of a sum of sin products). Since the amount depends only on position, vertices at the borders between faces move together and no cracks open. WPO does not change normals, so shading does not show the bumps; **make the outline move visibly (about half the box width/height)** and make the bulges glow slightly. Without mixing the axes diagonally it looks like a polka-dot grid.
-- For making a mesh look cut with a plane clip (Masked + Opacity Mask) and back-face painting, see [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md).
+- For making a mesh look cut with a plane clip (Masked + Opacity Mask) and back-face painting, see [Faking a Mesh Cut with a Material Plane Clip](MeshSlicingWithMaterialClip.md).
 - Materials that hold world-coordinate constants (such as center coordinates), and exposure / post process volumes, **must follow when the level is moved far** (otherwise the scene can go completely dark or post processing can partly stop working after the move). Put it on the move checklist.
 
 ### 7. Changing a creative_prop's material from Verse (v43.10)
@@ -146,11 +146,11 @@ prop_material_device := class(creative_device):
 This example does not use a generated MI class: it applies materials received through `@editable` with `creative_prop.SetMaterial`. It remembers the current state and writes only when it differs.
 
 ### 8. Driving parameters from a sequence (MPC) and quirks of generating materials with MCP
-- For the procedure to drive post-process parameters from a sequence, see [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md) (replace with an MPC and key the MPC track). Even in a UMG material, if the MI's static switch (which uses the MPC) is false, the MPC value is not read.
+- For the procedure to drive post-process parameters from a sequence, see [Post process and screen effects](PostProcessAndScreenEffects.md) (replace with an MPC and key the MPC track). Even in a UMG material, if the MI's static switch (which uses the MPC) is false, the MPC value is not read.
 - When adding and connecting expressions with `MaterialToolset`, the connection can fail with a source output name of "" (for example Subtract → ComponentMask). Check the node's output and input names and rebuild another way. `Recompile` also needs the `materialOrFunction` argument.
 - A `CaptureAssetImage` thumbnail is not necessarily the real render (the texture came out raw). Check compilation with `GetStatistics`, and draw to a render target and export. A float render target becomes EXR and cannot be read, so use 8 bit.
 - Adding a color / material-typed Verse field to UMG gives error 3600 because the place that builds the widget has no initial value. Initialize it at the construction site. If you make the icon a texture parameter of a material, the circular clip can also be done on the material side.
-- For the darkness of self-lit things such as skies and boards and the clamping of Blend_Overlay, see [LightingAndNonLumen](LightingAndNonLumen.md).
+- For the darkness of self-lit things such as skies and boards and the clamping of Blend_Overlay, see [Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md).
 
 ### 9. Parameter names, reusing built-in materials, and replays
 - Material parameters become variables of the generated class (`Assets.digest.verse`). **Give them names that are valid Verse identifiers** (letters, digits and underscores; no spaces or symbols). The official documentation also says that a name that causes an error as an identifier in Verse code is likely to cause an error as the name of an asset or folder. If you cannot find the parameter you want to write, check its name first.
@@ -168,7 +168,7 @@ This example does not use a generated MI class: it applies materials received th
 - Swapping in a new instance with only the color set, so other parameters revert to defaults.
 
 ## Related
-- [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
-- [PostProcessAndScreenEffects](PostProcessAndScreenEffects.md)
+- [Faking a Mesh Cut with a Material Plane Clip](MeshSlicingWithMaterialClip.md)
+- [Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md)
+- [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)
+- [Post process and screen effects](PostProcessAndScreenEffects.md)

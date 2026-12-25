@@ -126,7 +126,7 @@ hold_to_activate_component<public> := class<final_super>(component):
 3. たまり切ったら`HoldUntilFull`がその人を返し、`ActivatedEvent`で知らせます。
 4. `RestSeconds`だけ休んで、また0からため始めます。
 
-[CaptureZone](CaptureZone.md)はチームの取り合いで、2チームがいると進みが止まり、取った後は持ち主が残ります。こちらは1人で作動させる物です。相手や持ち主の考えは無く、作動したことを1回知らせて終わります。
+[範囲に居続けたチームが陣地を取る](CaptureZone.md)はチームの取り合いで、2チームがいると進みが止まり、取った後は持ち主が残ります。こちらは1人で作動させる物です。相手や持ち主の考えは無く、作動したことを1回知らせて終わります。
 
 ## 解説
 ### 「たまる → 知らせる → 休む」を上から書く
@@ -174,7 +174,7 @@ hold_to_activate_component<public> := class<final_super>(component):
         Character.GetEntity[] = Body
         Player
 ```
-倒れている間は`IsActive[]`が失敗し、復帰した後は体が別のentityになるので、どちらも「中にいない」になります。範囲の中で倒されて遠くで復帰した人の分が、たまり続けることはありません（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。抜けた人の体は、`Step`の最初の`IsInScene[]`で外れます。
+倒れている間は`IsActive[]`が失敗し、復帰した後は体が別のentityになるので、どちらも「中にいない」になります。範囲の中で倒されて遠くで復帰した人の分が、たまり続けることはありません（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。抜けた人の体は、`Step`の最初の`IsInScene[]`で外れます。
 
 ### たった時間を足す
 ```verse
@@ -224,7 +224,7 @@ hold_wall_component<public> := class<final_super>(component):
 `loop`が無いので、1回知らせたら終わります。
 
 ### ためている人に進みを見せたい
-[ProgressBarHud](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。`Restart`を差し替え、`Step`の最後で`ShowProgress()`を呼びます。
+[進み具合をバーで出す](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。`Restart`を差し替え、`Step`の最後で`ShowProgress()`を呼びます。
 
 ```verse
     # 前の人のバーを空にしてから、次の人に替える
@@ -240,12 +240,12 @@ hold_wall_component<public> := class<final_super>(component):
 `Restart`で先に0を描くのは、人が替わったときに、前の人の画面へ途中のバーを残さないためです。
 
 ### 2人以上で乗らせたい
-同時に乗る場所を分けるなら、[PressurePlates](PressurePlates.md)の形が合っています。
+同時に乗る場所を分けるなら、[全部の床に同時に乗ると開く扉](PressurePlates.md)の形が合っています。
 
 ## 気をつけること
-- 開始した時点で範囲の中にいる人には、入場イベントが来ません。スポーン地点は範囲の外に置いてください（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
+- 開始した時点で範囲の中にいる人には、入場イベントが来ません。スポーン地点は範囲の外に置いてください（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 - 休みが終わったときにまだ立っていると、そのまま次の分がたまり始めます。
-- ラウンドが変わっても進みを残したくない場合は、`SubscribeRoundEnded`のハンドラで`Restart(false)`を呼びます（[PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+- ラウンドが変わっても進みを残したくない場合は、`SubscribeRoundEnded`のハンドラで`Restart(false)`を呼びます（[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 ## 関連
 - [範囲に居続けたチームが陣地を取る](CaptureZone.md)

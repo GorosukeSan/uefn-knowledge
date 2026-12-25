@@ -80,7 +80,7 @@ Weapons without a `transform_component` (such as the assault rifle or the torch)
 | Skeleton, bone or socket API | No public API reads bone positions |
 | Walking child entities | The character has no entity for bones or sockets |
 
-If you only need something visible on the hand, attach it to the body part instead ([AbilityParticles](../02_SceneGraphDesign/AbilityParticles.md)).
+If you only need something visible on the hand, attach it to the body part instead ([Attach a Niagara effect to hands or head with Verse only](../02_SceneGraphDesign/AbilityParticles.md)).
 
 ### Variations
 
@@ -100,6 +100,6 @@ The view is often a better reference than the hand for aiming.
 - Assuming the offset holds for every version or item. It was measured with `held_item_template` on v44.00, so measure again for other items.
 
 ## Related
-- [MeshPartHandle](../02_SceneGraphDesign/MeshPartHandle.md)
-- [AbilityParticles](../02_SceneGraphDesign/AbilityParticles.md)
+- [Finding out who was hit through a handle](../02_SceneGraphDesign/MeshPartHandle.md)
+- [Attach a Niagara effect to hands or head with Verse only](../02_SceneGraphDesign/AbilityParticles.md)
 - [held_item_template](../../verse-api/Fortnite/held_item_template/README.md)

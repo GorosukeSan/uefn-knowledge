@@ -90,9 +90,9 @@ countdown_display_component<public> := class<final_super>(component):
 
 そのため、同じトランザクションの中で2回呼んでも処理時間は測れません。クールダウンの判定を2回すると、2回目は必ず拒否されます。使うには`using { /Verse.org/Verse }`が必要です。
 
-経過時間は`GetSimulationElapsedTime()`で測ってください。一時停止や倍速が必要なラウンド内の時間は、v43の`timer`でも数えられます（`@experimental`。→ [TimerAndPlayable](TimerAndPlayable.md)）。処理時間を測りたい場合は、`profile("タグ"):`で式を囲みます。式の値はそのまま返り、実行時間がログに出ます。
+経過時間は`GetSimulationElapsedTime()`で測ってください。一時停止や倍速が必要なラウンド内の時間は、v43の`timer`でも数えられます（`@experimental`。→ [timerとplayable](TimerAndPlayable.md)）。処理時間を測りたい場合は、`profile("タグ"):`で式を囲みます。式の値はそのまま返り、実行時間がログに出ます。
 
-また、キャンセルはsuspension pointでしか効きません。長いループには`Sleep(0.0)`を挟んであげましょう（→ [ConcurrencyRules](ConcurrencyRules.md)の8）。
+また、キャンセルはsuspension pointでしか効きません。長いループには`Sleep(0.0)`を挟んであげましょう（→ [並行処理の規則](ConcurrencyRules.md)の8）。
 
 ### 6. 毎フレームの処理を軽くする形
 毎フレーム動く処理が重くなってきたら、次の形を試してみてください。
@@ -114,7 +114,7 @@ countdown_display_component<public> := class<final_super>(component):
 ### 8. 排他にしたい状態の印は`Sleep(0.0)`の前に付ける
 ある処理が`spawn`して`Sleep(0.0)`で1フレーム待ってから「再生中」の印を付けるとします。その間に、同じ呼び出しの中の別の処理が「再生中じゃない」と判定して動くと、両方が重なってしまいます。
 
-条件によっては重ならないので、見つけにくいです。印は、最初に起きる呼び出しの中で、待つ前に付けてください（→ [EventAndTaskSemantics](EventAndTaskSemantics.md)の7）。
+条件によっては重ならないので、見つけにくいです。印は、最初に起きる呼び出しの中で、待つ前に付けてください（→ [eventとtaskの意味](EventAndTaskSemantics.md)の7）。
 
 ### 9. `Sleep`と`GetSimulationElapsedTime`はシーケンサーの時間拡張に影響される
 シーケンサーで時間の進み方を変えていると、`Sleep()`の待ち時間も`GetSimulationElapsedTime()`の進み方も変わることがあります。2024年9月の計測では、0.5秒ごとの更新が、ログの上では1.0秒ごとに記録されました。
@@ -125,8 +125,8 @@ countdown_display_component<public> := class<final_super>(component):
 「たまたま動いている」処理順に頼るのはやめておきましょう。受け取る順番は固定ではありません。`Sleep(0.0)`の後に状態を確かめ直さないと、その間に起きた退出や状態の変化を見落とします。
 
 ## 関連
-- [TimerAndPlayable](TimerAndPlayable.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [timerとplayable](TimerAndPlayable.md)
+- [並行処理の規則](ConcurrencyRules.md)
+- [eventとtaskの意味](EventAndTaskSemantics.md)
 - [03_UI_Presentation/UIStateSynchronization](../03_UI_Presentation/UIStateSynchronization.md)
 - [03_UI_Presentation/NiagaraAndCharacterVFX](../03_UI_Presentation/NiagaraAndCharacterVFX.md)

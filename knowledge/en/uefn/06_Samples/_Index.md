@@ -3,61 +3,61 @@
 Verse samples you can copy as one file. The main sample on each page passes the type check on v44.10.
 
 ## Players and movement
-- [CheckpointRespawn](CheckpointRespawn.md) — Respawn where you got to (checkpoints)
-- [JumpPad](JumpPad.md) — A jump pad that launches players
-- [MovingPlatform](MovingPlatform.md) — A platform that moves back and forth
-- [SpeedZone](SpeedZone.md) — Run faster only while inside an area
-- [TeleportGate](TeleportGate.md) — A two-way warp gate
-- [FallReset](FallReset.md) — Return to the last standing spot after falling
+- [Respawn where you got to](CheckpointRespawn.md) (checkpoints)
+- [A jump pad that launches players](JumpPad.md)
+- [A platform that moves back and forth](MovingPlatform.md)
+- [Run faster only while inside an area](SpeedZone.md)
+- [A two-way warp gate](TeleportGate.md)
+- [Return to the last standing spot after falling](FallReset.md)
 
 ## Coins and items
-- [CoinPickup](CoinPickup.md) — Collect coins on touch and respawn them
-- [ItemShop](ItemShop.md) — Buy an item with coins
-- [KeyAndDoor](KeyAndDoor.md) — A door only key holders can open
-- [WeightedLoot](WeightedLoot.md) — Weighted loot lottery
-- [DailyBonus](DailyBonus.md) — Once-a-day login bonus (Japan time)
-- [UpgradeStation](UpgradeStation.md) — Staged upgrades paid with points
+- [Collect coins on touch and respawn them](CoinPickup.md)
+- [Buy an item with coins](ItemShop.md)
+- [A door only key holders can open](KeyAndDoor.md)
+- [Weighted loot lottery](WeightedLoot.md)
+- [Once-a-day login bonus](DailyBonus.md) (Japan time)
+- [Staged upgrades paid with points](UpgradeStation.md)
 
 ## Game flow
-- [CountdownStart](CountdownStart.md) — Start with a countdown once enough players have joined
-- [WaveSpawner](WaveSpawner.md) — Spawn enemies in waves and advance when a wave is cleared
-- [RoundScore](RoundScore.md) — First player to reach the target score wins
-- [CaptureZone](CaptureZone.md) — Capture a zone by staying inside it
-- [TimeAttack](TimeAttack.md) — Time a run and keep each player's personal best
-- [VoteSelect](VoteSelect.md) — Let players vote on the stage or rules
-- [TeamBalance](TeamBalance.md) — Split players into teams of equal size
-- [TagGame](TagGame.md) — A tag game where a touch passes the role
-- [EliminationStreak](EliminationStreak.md) — Bonus points for an elimination streak
-- [CollectAll](CollectAll.md) — Open the goal when everything is collected
-- [QuizFloor](QuizFloor.md) — Decide a true-or-false quiz by the floor players stand on
+- [Start with a countdown once enough players have joined](CountdownStart.md)
+- [Spawn enemies in waves and advance when a wave is cleared](WaveSpawner.md)
+- [First player to reach the target score wins](RoundScore.md)
+- [Capture a zone by staying inside it](CaptureZone.md)
+- [Time a run and keep each player's personal best](TimeAttack.md)
+- [Let players vote on the stage or rules](VoteSelect.md)
+- [Split players into teams of equal size](TeamBalance.md)
+- [A tag game where a touch passes the role](TagGame.md)
+- [Bonus points for an elimination streak](EliminationStreak.md)
+- [Open the goal when everything is collected](CollectAll.md)
+- [Decide a true-or-false quiz by the floor players stand on](QuizFloor.md)
 
 ## Gimmicks
-- [RotatingObstacle](RotatingObstacle.md) — Make an obstacle that keeps spinning
-- [SwitchSequence](SwitchSequence.md) — A door that opens when switches are pressed in order
-- [PressurePlates](PressurePlates.md) — A door that opens when every plate is stood on
-- [TimedPlatforms](TimedPlatforms.md) — A floor that vanishes and comes back
-- [GridSpawner](GridSpawner.md) — Spawn entities in a grid
-- [NoRepeatRandom](NoRepeatRandom.md) — Random picks that never repeat back to back
-- [DamageZone](DamageZone.md) — A floor that keeps dealing damage while you stand on it
-- [HoldToActivate](HoldToActivate.md) — A trigger that activates when you stay on it
-- [ChasePlayer](ChasePlayer.md) — Chase the nearest player
-- [PatrolRoute](PatrolRoute.md) — Patrol a route of points
-- [BlinkingLight](BlinkingLight.md) — Switch a blinking light to a danger signal
+- [Make an obstacle that keeps spinning](RotatingObstacle.md)
+- [A door that opens when switches are pressed in order](SwitchSequence.md)
+- [A door that opens when every plate is stood on](PressurePlates.md)
+- [A floor that vanishes and comes back](TimedPlatforms.md)
+- [Spawn entities in a grid](GridSpawner.md)
+- [Random picks that never repeat back to back](NoRepeatRandom.md)
+- [A floor that keeps dealing damage while you stand on it](DamageZone.md)
+- [A trigger that activates when you stay on it](HoldToActivate.md)
+- [Chase the nearest player](ChasePlayer.md)
+- [Patrol a route of points](PatrolRoute.md)
+- [Switch a blinking light to a danger signal](BlinkingLight.md)
 
 ## On-screen UI
-- [ScoreHud](ScoreHud.md) — Show each player their score on screen
-- [CountdownHud](CountdownHud.md) — Show the remaining time at the top of the screen
-- [DialogBox](DialogBox.md) — A dialog window you advance with Next
-- [ToastQueue](ToastQueue.md) — Show notifications one at a time
-- [ChoiceMenu](ChoiceMenu.md) — Show a choice menu and receive the result
-- [ProgressBarHud](ProgressBarHud.md) — Show progress as a bar
-- [ObjectiveHud](ObjectiveHud.md) — Show the current objective in one line and move on when it is done
+- [Show each player their score on screen](ScoreHud.md)
+- [Show the remaining time at the top of the screen](CountdownHud.md)
+- [A dialog window you advance with Next](DialogBox.md)
+- [Show notifications one at a time](ToastQueue.md)
+- [Show a choice menu and receive the result](ChoiceMenu.md)
+- [Show progress as a bar](ProgressBarHud.md)
+- [Show the current objective in one line and move on when it is done](ObjectiveHud.md)
 
 ## Reusable parts
-- [CooldownPerPlayer](CooldownPerPlayer.md) — Give each player their own cooldown on a button
-- [ComboCounter](ComboCounter.md) — Count combos and break them after a pause
-- [StateMachine](StateMachine.md) — Switch cleanly between waiting, playing and result
-- [ObjectPool](ObjectPool.md) — Reuse placed props instead of creating new ones
-- [LeaderboardSort](LeaderboardSort.md) — Show a leaderboard ordered by score
-- [SaveProgress](SaveProgress.md) — Keep how far a player got until next time
-- [TweenMove](TweenMove.md) — Move doors and platforms smoothly
+- [Give each player their own cooldown on a button](CooldownPerPlayer.md)
+- [Count combos and break them after a pause](ComboCounter.md)
+- [Switch cleanly between waiting, playing and result](StateMachine.md)
+- [Reuse placed props instead of creating new ones](ObjectPool.md)
+- [Show a leaderboard ordered by score](LeaderboardSort.md)
+- [Keep how far a player got until next time](SaveProgress.md)
+- [Move doors and platforms smoothly](TweenMove.md)

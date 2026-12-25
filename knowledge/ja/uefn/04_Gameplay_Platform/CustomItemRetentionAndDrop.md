@@ -5,7 +5,7 @@
 
 ## なぜ起きるのか
 
-アイテムを配る、預かる、落とせなくする設計をするときに読んでください。付与と回収の基本は[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)にあります。
+アイテムを配る、預かる、落とせなくする設計をするときに読んでください。付与と回収の基本は[アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)にあります。
 
 まず、プレイヤーの持ち物は、Push Changesやゲームのリセットをまたいで残ります。一方でVerseのクラスはPushで作り直されるので、古いクラスのアイテムが持ち物に残ります。
 
@@ -41,7 +41,7 @@ Pushのログに`Verse path '…' has ClassSuper path '…' that is not register
 
 落とせないアイテムを作りたい場合は、方法が2つあります。
 
-1つ目は、クラスデザイナーの「アイテムドロップを許可（`bAllowItemDrop`）」です。変更前は「上書きしない」になっています（読み戻しは[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の2）。v43.12時点のVerseには、「落とせるか」を決めるAPIがありません。
+1つ目は、クラスデザイナーの「アイテムドロップを許可（`bAllowItemDrop`）」です。変更前は「上書きしない」になっています（読み戻しは[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)の2）。v43.12時点のVerseには、「落とせるか」を決めるAPIがありません。
 
 2つ目は、持ち物の移動の通知`ChangeInventoryEvent`を見る方法です。落とせないアイテムがワールドに出たら、次のフレームで元の持ち主へ拾い直してあげます。持ち主は最初に持った人として覚えて、別の人に渡ったら戻します。
 
@@ -105,7 +105,7 @@ given_item_remover_component<public> := class<final_super>(component):
 
 足りない分だけは、保存した個数から足します。残量をcomponentに持たせておけば、同じentityが戻ると残量も戻るというわけです。
 
-ただし、島を出て入り直したときは、保存した本数から作り直すので満タンになります。残量まで保存する場合は、保存データの形を変える必要があります（追加のみ。[SaveDataOperations](SaveDataOperations.md)）。
+ただし、島を出て入り直したときは、保存した本数から作り直すので満タンになります。残量まで保存する場合は、保存データの形を変える必要があります（追加のみ。[セーブデータの運用設計](SaveDataOperations.md)）。
 
 預かる方式では、次の実行時エラーが見つかりました。
 
@@ -127,7 +127,7 @@ given_item_remover_component<public> := class<final_super>(component):
 
 ### 5. チーム移動で持ち物が消える
 
-チームを移すと、カスタムアイテムが持ち物から消えることがあります（[TeamsAsIsolationZones](TeamsAsIsolationZones.md)の5）。
+チームを移すと、カスタムアイテムが持ち物から消えることがあります（[チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)の5）。
 
 ### 6. 1つのフィールドに別の意味を持たせない
 
@@ -142,7 +142,7 @@ given_item_remover_component<public> := class<final_super>(component):
 `Drop`をやめて、`AddEntities`と位置指定でシーンに置く方式にすると、5個とも残って見えます。上に乗れば、標準の拾い処理で拾えました。
 
 ## 関連
-- [ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [SaveDataOperations](SaveDataOperations.md)
+- [アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
+- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [セーブデータの運用設計](SaveDataOperations.md)

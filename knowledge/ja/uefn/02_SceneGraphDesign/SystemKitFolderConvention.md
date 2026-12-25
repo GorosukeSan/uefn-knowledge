@@ -122,4 +122,4 @@ v42まではアセットモジュールがデフォルトでinternalだったの
 ## 関連
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
+- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)

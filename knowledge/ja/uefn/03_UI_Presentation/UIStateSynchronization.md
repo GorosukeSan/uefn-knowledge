@@ -118,8 +118,8 @@ hud_visibility<public> := class:
 
 要因ごとのフラグを集めておいて、`RefreshVisible()`で「どれか1つでも隠す理由があれば隠す」と判定します。要因ごとに直接SetVisibleを呼ぶと、ある理由が終わったときに、まだ隠したい別の理由まで解除されます。
 
-「開いているUIの数」を基底で数えておくと、「他のUIが0のときだけメインHUDの入口を出す」のような条件にも使えます（[PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)の6）。
+「開いているUIの数」を基底で数えておくと、「他のUIが0のときだけメインHUDの入口を出す」のような条件にも使えます（[プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)の6）。
 
 ## 関連
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
-- [PresentationDecoupling](PresentationDecoupling.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [ロジックと見た目の分離](PresentationDecoupling.md)

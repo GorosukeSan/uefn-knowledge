@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.6 (2026-12-25)
+
+- Links between pages show the page title instead of the file name. File names and addresses are unchanged.
+- Removed the empty module field from the API lists.
+
 ## v0.9.5 (2026-12-24)
 
 - The footer links to Gorosuke Report.

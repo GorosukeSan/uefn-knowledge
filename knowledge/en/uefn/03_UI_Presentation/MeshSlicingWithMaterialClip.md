@@ -6,7 +6,7 @@
 ## Problem / Background
 - Verse has no API to create vertices or meshes (as of v43.00). You cannot actually create a cut surface.
 - Collision, physics and overlaps stay those of the whole original mesh and cannot be changed.
-- UEFN materials cannot use Custom nodes, so plane tests and cross-section calculations are all built from ordinary nodes ([MaterialParametersFromVerse](MaterialParametersFromVerse.md)).
+- UEFN materials cannot use Custom nodes, so plane tests and cross-section calculations are all built from ordinary nodes ([Writing Material Parameters from Verse](MaterialParametersFromVerse.md)).
 
 ## Solution
 
@@ -148,7 +148,7 @@ MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh
 
 ### 5. Effects such as sparks
 - If you do not change the color, `SpawnParticleSystem(asset, position, ?Rotation := rotation matched to the normal)` is enough.
-- If you change color or count from Verse, write the User parameters of the generated `particle_system_component` subclass before attaching it to an entity ([NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)).
+- If you change color or count from Verse, write the User parameters of the generated `particle_system_component` subclass before attaching it to an entity ([Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)).
 
 ## Anti-patterns
 - Passing planes in world coordinates and then moving the piece (the cut is left behind).
@@ -158,6 +158,6 @@ MakeSameMesh<internal>(Template:mesh_component, Owner:entity, Mat:MI_Clip):?mesh
 - Lighting the cross-section with scene light (it looks like a dark dent in the shell's shadow).
 
 ## Related
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
-- [NiagaraAndCharacterVFX](NiagaraAndCharacterVFX.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)
+- [Niagara and Character-Following VFX](NiagaraAndCharacterVFX.md)
 - [02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)

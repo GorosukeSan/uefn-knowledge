@@ -43,7 +43,7 @@ DRY_RUN → backup (dedicated folder) → real run → read-back check.
 - Material-parameter key times passed as frame numbers were treated as ticks, so keys at later frames shrank to 1/800 of their time and were saved near the start. Re-entering with ×800 and reading back confirmed the original key times. A script can also stop midway, so that only the values go in while the sequence does not change. Always add a step that reads back and compares times and values numerically before saving.
 - Reading the range of a Transform section from Python raises RuntimeError `Section does not have a start frame` for sections without a range. Exclude them with try.
 - While the sequencer is open, reads also return preview values. After applying changes through Sequencer, close the sequencer before saving and set the quality setting (the switch for things shown at Low / Medium) back to Epic.
-- Gameplay Event and Can Blend cannot be touched from Python ([SequencerSessionBehavior](SequencerSessionBehavior.md)). When the parent changes, world-space keys are read as relative.
+- Gameplay Event and Can Blend cannot be touched from Python ([Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)). When the parent changes, world-space keys are read as relative.
 
 ### Change in v43.00
 - v43.00 added Sequencer / IK retargeter / Exec Python toolsets to MCP.
@@ -53,6 +53,6 @@ DRY_RUN → backup (dedicated folder) → real run → read-back check.
 - Running a script with the sequencer open and writing preview values back as real values.
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
-- [CharacterAnimationPlayback](CharacterAnimationPlayback.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
+- [Character Animation Playback](CharacterAnimationPlayback.md)
+- [Cinematic Sequence Device](CinematicSequenceDevice.md)

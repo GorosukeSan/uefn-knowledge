@@ -125,7 +125,7 @@ collect_goal_component<public> := class<final_super>(basic_interactable_componen
 
 記録は1人ずつです。ほかの人が先に取っても自分の分は減らないので、集める物は消さずに置いたままにします。
 
-[CoinPickup](CoinPickup.md)は枚数を増やす物で、同じコインを何度でも数えます。こちらは「どれを取ったか」を覚えて、全部そろったかを見ます。
+[触れるとコインが増えて、少し後に復活する](CoinPickup.md)は枚数を増やす物で、同じコインを何度でも数えます。こちらは「どれを取ったか」を覚えて、全部そろったかを見ます。
 
 ## 解説
 ### 数ではなく、取った物を覚える
@@ -182,7 +182,7 @@ collect_count<public> := struct<computes>:
 ```verse
             set Subscriptions = array{Mesh.EntityEnteredEvent.Subscribe(OnEntered)}
 ```
-[CoinPickup](CoinPickup.md)は、取られた後の重なりを無視したいので`Await`のループでした。こちらは2人が続けて触れたら、2人とも記録します。1件ごとに処理が終わって待ち時間も無いので、`Subscribe`が合っています。その代わり、解除を`OnEndSimulation`に書きます。
+[触れるとコインが増えて、少し後に復活する](CoinPickup.md)は、取られた後の重なりを無視したいので`Await`のループでした。こちらは2人が続けて触れたら、2人とも記録します。1件ごとに処理が終わって待ち時間も無いので、`Subscribe`が合っています。その代わり、解除を`OnEndSimulation`に書きます。
 
 ### 抜けた人の分を消す
 `PlayerRemovedEvent`を受けて、残す人だけでmapを作り直します。入り直した人は最初からです。途中から入った人には記録がまだ無いので、`or array{}`で空から始まります。
@@ -226,7 +226,7 @@ collect_count<public> := struct<computes>:
 記録が人ごとではないので、`Forget`と`PlayerRemovedEvent`のサブスクライブは消します。`OnEndSimulation`は`set Taken = array{}`に変えます。抜けた人が取った分も残るので、途中で人が減ってもゴールできなくなることはありません。集める物とゴールのcomponentは、そのまま使えます。
 
 ### 残りの数をバーで出したい
-[ProgressBarHud](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。
+[進み具合をバーで出す](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。
 
 ```verse
 # collect_tracker_component・progress_bar_hud_component と同じ entity に付ける
@@ -288,8 +288,8 @@ collect_hud_component<public> := class<final_super>(component):
 ## 気をつけること
 - 数えるのは直接の子だけです。別のentityの下に入れた物は、数にも入らず、取っても記録されません。
 - 集める物は開始時に1回だけ数えます。途中で消した物は残りの数に入ったままなので、集め終わらなくなります。
-- 取った物は、取った人の画面にも残ります。取った人にだけ消して見せたい場合は、見た目のentityを実行時に作って`SetPresentableToPlayers`で出し分けます（[RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の3）。
-- 記録はセッションの間だけです。次に遊ぶときも残したい場合は[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)を見てください。
+- 取った物は、取った人の画面にも残ります。取った人にだけ消して見せたい場合は、見た目のentityを実行時に作って`SetPresentableToPlayers`で出し分けます（[実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の3）。
+- 記録はセッションの間だけです。次に遊ぶときも残したい場合は[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)を見てください。
 
 ## 関連
 - [鍵を取った人だけが開けられるドア](KeyAndDoor.md)

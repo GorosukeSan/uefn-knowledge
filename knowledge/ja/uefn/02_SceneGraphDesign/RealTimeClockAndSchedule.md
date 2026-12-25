@@ -122,11 +122,11 @@ Action（Kit）は、状態変化をサブスクライブするほかに**`Apply
 
 状態や残り時間をセーブやvarに「覚えて」おいて、Tから計算し直さないと、途中参加や再起動でずれます。「月 = 30日」で日数を足し戻すことや、エポック秒を単精度のマテリアルパラメータに渡すことも避けましょう。
 
-もう一つ、他のManagerの準備を`Sleep(0.1)`で待つのはやめてください。順番は保証されないので、準備完了のイベントを待ちます（[ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)）。
+もう一つ、他のManagerの準備を`Sleep(0.1)`で待つのはやめてください。順番は保証されないので、準備完了のイベントを待ちます（[Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)）。
 
 ## 関連
-- [EventHubAndActionPlugins](EventHubAndActionPlugins.md)
-- [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)
+- [起点component ＋ 子孫Action / 公開イベントによるプラグイン型拡張](EventHubAndActionPlugins.md)
+- [Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)
 - [01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)
 - [01_VerseLanguage/TimerAndPlayable](../01_VerseLanguage/TimerAndPlayable.md)
 - [01_VerseLanguage/CustomEventsAndAwaitLoops](../01_VerseLanguage/CustomEventsAndAwaitLoops.md)

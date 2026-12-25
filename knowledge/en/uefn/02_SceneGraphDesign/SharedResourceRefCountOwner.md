@@ -5,7 +5,7 @@
 
 ## Problem / Background
 - Example: suppose two systems share one third-person control device. A `RemoveFrom` on one side removes the other side's share too. In the v44.10 digest, `gameplay_controls_device` has only `AddTo`, `AddToAll`, `RemoveFrom` and `RemoveFromAll` besides `Enable` and `Disable`. No function reads how many times it was applied. `RemoveFromAll` removes it from everyone.
-- A last-write-wins shared setting, such as a global mix, is also overwritten depending on order, for example because a re-apply runs on the side whose registration was removed (step 3 of [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)).
+- A last-write-wins shared setting, such as a global mix, is also overwritten depending on order, for example because a re-apply runs on the side whose registration was removed (step 3 of [Event ordering and the "if accepted, it must complete" contract](EventOrderingAndCompletionContract.md)).
 
 ## Solution
 
@@ -65,6 +65,6 @@ zone_user_component<public> := class<final_super>(component):
 - Several systems applying and removing a shared device directly.
 
 ## Related
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
+- [Event ordering and the "if accepted, it must complete" contract](EventOrderingAndCompletionContract.md)
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)
-- [PlayerStateTags](PlayerStateTags.md)
+- [Player state tags](PlayerStateTags.md)

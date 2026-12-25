@@ -49,5 +49,5 @@ def safe_write(rel, text):
 - Putting a capture script in the repository and running it silently.
 
 ## Related
-- [AutomationDecisionPolicy](AutomationDecisionPolicy.md)
-- [PythonEditScriptPattern](PythonEditScriptPattern.md)
+- [Order for deciding how to automate](AutomationDecisionPolicy.md)
+- [A pattern for Python scripts that change a level](PythonEditScriptPattern.md)

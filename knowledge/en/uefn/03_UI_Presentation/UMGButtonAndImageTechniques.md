@@ -19,7 +19,7 @@
 - Duplicate Loud and make a "transparent button" with the background / border materials set to a transparent MI (Tint A = 0).
 - Put the transparent button at the top of an Overlay with Fill, and lay a background Image and a TextBlock (HitTestInvisible) beneath it. The text color can be decided freely on the TextBlock side.
 - Attach the visibility-switching binding not only to the button but also to the Visibility of the background and text.
-- `ReplaceWidgetWithTemplate` from Loud to a Loud-derived class can replace while keeping the name, slot, view events, bindings and DesiredFocusWidget references ([UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)). Replacing with a Custom Button requires rebuilding the wiring and is costly.
+- `ReplaceWidgetWithTemplate` from Loud to a Loud-derived class can replace while keeping the name, slot, view events, bindings and DesiredFocusWidget references ([Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)). Replacing with a Custom Button requires rebuilding the wiring and is costly.
 
 ### 3. Swapping images
 - Bind a texture-type Verse field -> `MVVMK2Node_MakeBrushFromSoftTexture` -> Image.Brush (no pin input needed).
@@ -46,11 +46,11 @@
 ### 8. Dimensions for 9-slice (Box drawing)
 - Margin is a ratio from 0 to 1. A dialog outer frame of 512x512 uses Margin 0.45 x 4 (230 px fixed left, right, top and bottom); a button frame of 512x128 uses Margin 0.46 / 0 / 0.46 / 0 (stretches only horizontally, height fixed; for art with Top / Bottom = 0, match the display height to the original Y).
 - If you line up art with transparent margins of 46 px left and right and 19 px top and bottom as is, the transparent parts overlap and you press the neighboring button -> set the transparent button's slot margin to 46 / 19 / 46 / 19 so that only the visible part is pressable, and close the gap to the neighbor with negative margins. Place a supplementary band as a separate Image fixed directly under the Panel (above the frame, below the text).
-- For an example where the frame is drawn larger in a session, see 6 in [UMGHitTestAndLayout](UMGHitTestAndLayout.md).
+- For an example where the frame is drawn larger in a session, see 6 in [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md).
 
 ### 9. Get the icon of a player's character from Verse
 - Get the character's entity with `GetEntity[]` of `fort_character`, find the icon component with `FindDescendantComponents(icon_component)` and read `Icon` (a texture). `fort_player_character` has an `icon_component` (digest).
-- Pass it to a texture field of a WBP to build an "icon + name" list (see [UMGVerseFieldBinding](UMGVerseFieldBinding.md), section 12).  Item entities can have an `icon_component` too, so check which entity a found component belongs to before using it.
+- Pass it to a texture field of a WBP to build an "icon + name" list (see [UMG Verse fields and View Binding](UMGVerseFieldBinding.md), section 12).  Item entities can have an `icon_component` too, so check which entity a found component belongs to before using it.
 
 ## Anti-patterns
 - Adding a child widget to a Loud-inheriting WBP.
@@ -58,6 +58,6 @@
 - Pasting a texture with transparent margins into an Image as is and adjusting by size.
 
 ## Related
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
+- [Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)
+- [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)

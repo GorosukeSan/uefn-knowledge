@@ -105,7 +105,7 @@ SubscribeとCancelは、トランザクションに参加します。失敗し�
 
 v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちらも`<transacts>`です。デバイスのlistenableも自前の`event`も同じ`subscribable`を実装しているので、全部に当てはまります。v44.10のセッションでは、自前の`event`でも`trigger_device`でも、失敗した条件の中のSubscribeは登録されず、Cancelしたサブスクライブは残りました。サブスクライブとcancelableの保存は失敗コンテキストの外で行ってください。
 
-自前の`event(t)`もSubscribeできて、戻り値は同じ`cancelable`です。コールバックはちゃんと呼ばれ、`Cancel()`の後は呼ばれません。1の`cancelable_set`などの管理がそのまま使えます（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。v42までは、デバイスなどのlistenableだけがSubscribeの対象でした。
+自前の`event(t)`もSubscribeできて、戻り値は同じ`cancelable`です。コールバックはちゃんと呼ばれ、`Cancel()`の後は呼ばれません。1の`cancelable_set`などの管理がそのまま使えます（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。v42までは、デバイスなどのlistenableだけがSubscribeの対象でした。
 
 標準APIも、`modifier_stack.AddModifier`などは「登録すると`cancelable`が返る」形です。自分で登録APIを作る場合も同じ形にそろえておくと、管理を使い回せるのでオススメです。
 
@@ -122,6 +122,6 @@ v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちら�
 ただし、一括で破棄する直し方には副作用があります。登録した直後に一括破棄を呼ぶと、自分のサブスクライブまで消えてしまいます。「自分のsimulationの終了時に自分の登録だけを外し、新しいモノが開始時に上書きする」という外し方にしましょう。
 
 ## 関連
-- [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
+- [自前eventの待ち方](CustomEventsAndAwaitLoops.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [並行処理の規則](ConcurrencyRules.md)

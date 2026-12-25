@@ -40,4 +40,4 @@ deprecated_demo_device := class(creative_device):
 - Ignoring the warning until the definition is discontinued.
 
 ## Related
-[experimental](experimental.md) / [available](available.md) / [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)
+[experimental](experimental.md) / [available](available.md) / [Compatibility rules after publishing](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

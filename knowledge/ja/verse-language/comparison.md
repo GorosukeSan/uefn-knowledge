@@ -70,4 +70,4 @@ floatの`=`は、`NaN = NaN`も`-0.0 = 0.0`も成功します（[NaN](NaN.md)、
 `<`は、`vector3`・string・char・rationalにはありません。`operator'<'`を自分で定義することもできません（V3514）。
 
 ## 関連
-[comparable](comparable.md) ／ [logic](logic.md) ／ [failure](failure.md) ／ [if](if.md) ／ [EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)
+[comparable](comparable.md) ／ [logic](logic.md) ／ [failure](failure.md) ／ [if](if.md) ／ [比較・数値・文字列の落とし穴](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

@@ -82,9 +82,9 @@ countdown_display_component<public> := class<final_super>(component):
 Write logging and cleanup before the wait.
 
 ### 5. Additional notes from the official documentation
-- `GetSecondsSinceEpoch()` is a fixed value within one transaction. `SecondsSinceEpochClock.GetSeconds()`, added in v43, returns the same value (difference 0 within the same function, and about 0.5 more after a `Sleep(0.5)`). Measure elapsed time with `GetSimulationElapsedTime()`. For in-round time that needs pause and speed-up, the v43 `timer` can also count it (`@experimental`; → [TimerAndPlayable](TimerAndPlayable.md)). Calling it twice in one transaction gives a difference of 0, so it cannot measure processing time, and doing a cooldown check twice in one transaction always rejects the second. `using { /Verse.org/Verse }` is required.
+- `GetSecondsSinceEpoch()` is a fixed value within one transaction. `SecondsSinceEpochClock.GetSeconds()`, added in v43, returns the same value (difference 0 within the same function, and about 0.5 more after a `Sleep(0.5)`). Measure elapsed time with `GetSimulationElapsedTime()`. For in-round time that needs pause and speed-up, the v43 `timer` can also count it (`@experimental`; → [timer and playable](TimerAndPlayable.md)). Calling it twice in one transaction gives a difference of 0, so it cannot measure processing time, and doing a cooldown check twice in one transaction always rejects the second. `using { /Verse.org/Verse }` is required.
 - To measure processing time, wrap the expression in `profile("tag"):`. The expression's value is returned as is, and the run time appears in the log.
-- Cancellation only takes effect at suspension points. Put `Sleep(0.0)` in long loops (→ [ConcurrencyRules](ConcurrencyRules.md), section 8).
+- Cancellation only takes effect at suspension points. Put `Sleep(0.0)` in long loops (→ [Concurrency rules](ConcurrencyRules.md), section 8).
 
 ### 6. Patterns to lighten per-frame work
 - Re-reading the positions of many objects every frame, per player, and rebuilding an array → read once at the start of the frame, reuse it, and narrow by radius first.
@@ -99,7 +99,7 @@ Write logging and cleanup before the wait.
 - When investigating jitter, also remove writes of the same value every time and repeated move commands while stopped.
 
 ### 8. Set the mark for a state that must be exclusive before `Sleep(0.0)`
-- Suppose one handler does `spawn` and sets the "playing" mark only after waiting a frame with `Sleep(0.0)`. If another handler in the same call judges "not playing" and runs meanwhile, the two overlap. Under some conditions they do not overlap, which makes it hard to find. Set the mark inside the first call that occurs, before waiting (→ [EventAndTaskSemantics](EventAndTaskSemantics.md), section 7).
+- Suppose one handler does `spawn` and sets the "playing" mark only after waiting a frame with `Sleep(0.0)`. If another handler in the same call judges "not playing" and runs meanwhile, the two overlap. Under some conditions they do not overlap, which makes it hard to find. Set the mark inside the first call that occurs, before waiting (→ [Semantics of event and task](EventAndTaskSemantics.md), section 7).
 
 ### 9. `Sleep` and `GetSimulationElapsedTime` are affected by Sequencer time dilation
 - While Sequencer changes the rate at which time passes, both the wait of `Sleep()` and the advance of `GetSimulationElapsedTime()` can change too. In a measurement from September 2024, an update meant to run every 0.5 seconds was logged every 1.0 seconds.
@@ -110,8 +110,8 @@ Write logging and cleanup before the wait.
 - Not re-checking the target's state after `Sleep(0.0)` (they may have left or changed state in the meantime).
 
 ## Related
-- [TimerAndPlayable](TimerAndPlayable.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [timer and playable](TimerAndPlayable.md)
+- [Concurrency rules](ConcurrencyRules.md)
+- [Semantics of event and task](EventAndTaskSemantics.md)
 - [03_UI_Presentation/UIStateSynchronization](../03_UI_Presentation/UIStateSynchronization.md)
 - [03_UI_Presentation/NiagaraAndCharacterVFX](../03_UI_Presentation/NiagaraAndCharacterVFX.md)

@@ -10,7 +10,7 @@
 
 ## Solution
 ### 1. Persistent data = `weak_map(player, persistable_class)`
-Put only save data there. Details in [SaveDataPatterns](SaveDataPatterns.md).
+Put only save data there. Details in [Reading, writing and changing the schema of save data](SaveDataPatterns.md).
 
 ### 2. A session-wide global entry point = `weak_map(session, T)`
 ```verse
@@ -91,19 +91,19 @@ ComponentsOf<public>(Player:player)<transacts>:[]component =
 - The v43.00 release note "weak_map limit per module 4 -> 6" **can be read as per module, which is misleading**. It is actually counted per project (up to v42 the notes said "4 per module").
 - Gather save data into one `<persistable>` class (or a few) and extend it by adding fields. Do not split simple values such as ints into separate weak_maps (you hit the cap at 3 and cannot extend later).
 - When splitting a design that had been packed into one class to dodge the limit, stay within 6 in total and watch compatibility with existing saves.
-- 3502 is also used for exceeding this limit (a catch-all number for "unimplemented language feature"; -> [CompileErrorCodes](CompileErrorCodes.md)).
+- 3502 is also used for exceeding this limit (a catch-all number for "unimplemented language feature"; -> [Compile error numbers and workarounds](CompileErrorCodes.md)).
 
 ### 6. Other rules
 - A module-scope `var` cannot be written with a simple type (`var Score:int = 0` is 3502). Only weak_maps whose key type is `player`, `persistent_key` or a session key can be written.
 - A module-scope weak_map can only be read and written one entry at a time. You cannot read the whole map, replace it with `set M = map{}`, take Length, or iterate. To loop over everyone, keep a separate list of players.
 - Updating a weak_map value takes part in rollback on failure.
-- Requirements for persisted types -> [PersistableTypeRules](PersistableTypeRules.md).
+- Requirements for persisted types -> [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md).
 
 ## Anti-patterns
 - Putting temporary player state in a module `weak_map(player, ...)` (3502, or unintended persistence).
 - Touching a persistent weak_map with a player who has already left as the key (a runtime error; check with `Player.IsActive[]`).
 
 ## Related
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [PersistableTypeRules](PersistableTypeRules.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Reading, writing and changing the schema of save data](SaveDataPatterns.md)
+- [Requirements for persistable types and rules for schema changes](PersistableTypeRules.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

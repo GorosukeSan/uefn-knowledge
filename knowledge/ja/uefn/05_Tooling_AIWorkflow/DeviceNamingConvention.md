@@ -24,7 +24,7 @@
 
 参照方法を変えた場合は、名前も変えてあげましょう。デバイス以外のアクタには付けません。
 
-名前を変える前に、他の人のロックを確認してください（[RevisionControlLoreNotes](RevisionControlLoreNotes.md)）。ラベルを変えても`@editable`参照やタグは切れませんが、ラベルで探すスクリプトの設定は更新が必要です。
+名前を変える前に、他の人のロックを確認してください（[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)）。ラベルを変えても`@editable`参照やタグは切れませんが、ラベルで探すスクリプトの設定は更新が必要です。
 
 ## 2. どの参照か調べるとき
 
@@ -39,5 +39,5 @@ v43.00のMCPの`CreateEntity`は、名前の末尾の数字を削ります。`A_
 `Teleporter3`のような用途だけの名前では、参照方法が分かりません。タグと`@editable`の両方で参照しているデバイスは、片方だけを外さないでください。
 
 ## 関連
-- [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
-- [RevisionControlLoreNotes](RevisionControlLoreNotes.md)
+- [MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)
+- [リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)

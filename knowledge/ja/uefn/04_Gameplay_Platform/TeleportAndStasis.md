@@ -17,11 +17,11 @@ TeleportToは、成功を返しても高さが変わらない、NPCと重なっ�
 
 | 対象・状況 | 方法 |
 |---|---|
-| 物理prop（距離を問わない） | `SetGlobalTransform`。`TeleportTo`は成功を返しても動かないことがあります（[PhysicsPropControl](PhysicsPropControl.md)の3） |
+| 物理prop（距離を問わない） | `SetGlobalTransform`。`TeleportTo`は成功を返しても動かないことがあります（[物理creative_propをVerseで動かす](PhysicsPropControl.md)の3） |
 | プレイヤーのキャラ・近距離 | 先に`FortCharacter.TeleportTo[Pos, Rot]`（failable）を呼んで位置差で検証し、失敗したときだけキャラのentityに`SetGlobalTransform` |
 | プレイヤーのキャラ・遠距離（遠い区画への入場・演出の終わり・区画間・倒れた人の復帰） | まず`TeleportTo`を試します。entityの`SetGlobalTransform`で位置を先に書き、0.3秒後に150cm以上離れたままなら`TeleportTo`で移し直す方法もあります |
 | スタシス中に段階的に落とす・`TeleportTo`で高さが変わらない | キャラのentityに`SetGlobalTransform`を数ステップ書き込み、着いた高さを確かめます |
-| 観戦中（キャラ無し） | `Agent.Respawn(Pos, Rot)`。v44.00からは`/Verse.org/SpatialMath`の`Agent.Respawn(Transform)`も使えます（[EliminationRespawnAndEndCondition](EliminationRespawnAndEndCondition.md)） |
+| 観戦中（キャラ無し） | `Agent.Respawn(Pos, Rot)`。v44.00からは`/Verse.org/SpatialMath`の`Agent.Respawn(Transform)`も使えます（[撃破・リスポーン・観戦と終了判定](EliminationRespawnAndEndCondition.md)） |
 | 向きだけ変える（体とカメラ） | 今の位置へ`TeleportTo[CurrentPos, NewRot]`。視点も回ります（9の(a)） |
 | 位置だけ移す（視点は変えない） | `TeleportTo`の向きに今の視点を渡します（`GetViewRotation()`、v44.00からは`GetGlobalViewTransform().Rotation`も。9の(a)） |
 
@@ -137,7 +137,7 @@ EnterStage<public>(Agent:agent, Targets:[]transform)<suspends>:void =
 
 `stasis_args`は用途で使い分けます。撮影や固定視点の最中は、`{AllowTurning:=false, AllowFalling:=false, AllowEmotes:=false}`にします（`AllowTurning:=false`ならカメラも止まります）。見学中は、回転とエモートを許可します。
 
-スタシス中でも、`input_action`のMove / Jump / CrouchのイベントはVerseに届きます。そのため、キャラクターをスタシスで止めて隠し、入力で乗り物やドローンのpropを動かせます（[PhysicsPropControl](PhysicsPropControl.md)）。
+スタシス中でも、`input_action`のMove / Jump / CrouchのイベントはVerseに届きます。そのため、キャラクターをスタシスで止めて隠し、入力で乗り物やドローンのpropを動かせます（[物理creative_propをVerseで動かす](PhysicsPropControl.md)）。
 
 ただ、ボタンのあるWBPのような入力を受け取るUIを出している間は、入力イベントが届きませんでした（0件）。また、カメラが切り替わっていないと、GetViewRotationはずっと同じ値です。
 
@@ -227,7 +227,7 @@ preview_stand_component<public> := class<final_super>(component):
 
 呼ぶ側が「そのまま / 目的地で着地 / 目的地で降ろす」を選び、受け付けたら必ず移し終えます。この約束を入口のコメントに書いて、直接テレポートしている箇所も入口経由にします。
 
-(f) TeleportToで少しずつ動かすとカクつきます。滑らかな移動は[CharacterMovementWorkarounds](CharacterMovementWorkarounds.md)の3を見てください。
+(f) TeleportToで少しずつ動かすとカクつきます。滑らかな移動は[キャラの飛行・ジャンプ制限・滑らかな移動の回避策](CharacterMovementWorkarounds.md)の3を見てください。
 
 ### 10. テレポーターデバイス（`teleporter_device`）で移すとき
 
@@ -244,7 +244,7 @@ preview_stand_component<public> := class<final_super>(component):
 演出用メッシュのコリジョンをQueryOnlyにしておくのも避けましょう。キャラの移動では壁扱いになって到着点から弾き出されるので、NoCollisionにします。
 
 ## 関連
-- [PhysicsPropControl](PhysicsPropControl.md)
-- [CharacterMovementWorkarounds](CharacterMovementWorkarounds.md)
-- [EliminationRespawnAndEndCondition](EliminationRespawnAndEndCondition.md)
-- [NpcSpawnerDevices](NpcSpawnerDevices.md)
+- [物理creative_propをVerseで動かす](PhysicsPropControl.md)
+- [キャラの飛行・ジャンプ制限・滑らかな移動の回避策](CharacterMovementWorkarounds.md)
+- [撃破・リスポーン・観戦と終了判定](EliminationRespawnAndEndCondition.md)
+- [NPCスポナーとNPCの制御](NpcSpawnerDevices.md)

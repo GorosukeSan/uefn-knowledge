@@ -102,7 +102,7 @@ AwaitSessionEnd(P:player)<suspends>:void =
 
 撃破、退出、終了ボタンのどれで終わっても、Cleanup（停止の解除・シーケンス停止・HUDを隠す・ボタンの再有効化）が実行されます。多重開始を防ぐスロットのロックも、`defer`で解放してあげましょう。
 
-`race`を`RunSession`に直接書くと、Verse VMを使わないセッションでは、`RunSession`が途中で止められたときに`defer`が実行されません（[DeferCleanup](../01_VerseLanguage/DeferCleanup.md)の4）。
+`race`を`RunSession`に直接書くと、Verse VMを使わないセッションでは、`RunSession`が途中で止められたときに`defer`が実行されません（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 ### 6. 「状態が戻らない」前提の判定は避ける
 「まだ開始していない間だけ表示する」のような判定は、2回目以降に壊れます。実際の再生状態を見るほうが安全です。
@@ -118,5 +118,5 @@ spawnした遅延処理が、何も確かめずに状態を書き換えてしま
 
 ## 関連
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)

@@ -71,13 +71,13 @@ node_visual_component<public> := class<final_super>(component):
 
 ### 5. 共有層 / 固有層の二層
 
-共有層は「変わった」を送るだけです。受けるのは、固有層の見た目component、Widget、VFX用のKitになります。参照の向きは、固有層から共有層への一方向だけにします（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
+共有層は「変わった」を送るだけです。受けるのは、固有層の見た目component、Widget、VFX用のKitになります。参照の向きは、固有層から共有層への一方向だけにします（[System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)）。
 
 ## やりがちな失敗
 
 ロジックのcomponentが`mesh_component`やマテリアルを直接GetComponentして書き換えるのは、避けたい形です。毎フレーム無条件にマテリアルを書き換えるのも同様です。
 
 ## 関連
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)
 - [05_Tooling_AIWorkflow/PcgAndSceneGraph](../05_Tooling_AIWorkflow/PcgAndSceneGraph.md)

@@ -102,4 +102,4 @@ One tool was rebuilt with these steps.
 - Judging generative AI use only from the markers.
 
 ## Related
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md), [McpWriteVerification](McpWriteVerification.md)
+- [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md), [Verifying MCP writes](McpWriteVerification.md)

@@ -7,7 +7,7 @@
 
 ホラーや潜入の画面を作ろうとして太陽だけを切っても、空・スカイライト・霧が残っていると真っ暗になりません。さらに自動露出のままだと、暗い画面に合わせて明るく補正されます。
 
-そこで、Day Sequenceデバイスで太陽・空・霧を切り、露出をManualに固定して、`spot_light_component`を懐中電灯にします。なお、ライト・空・露出は全員共通なので、人ごとには変えられません（[LightingAndNonLumen](LightingAndNonLumen.md)の5）。
+そこで、Day Sequenceデバイスで太陽・空・霧を切り、露出をManualに固定して、`spot_light_component`を懐中電灯にします。なお、ライト・空・露出は全員共通なので、人ごとには変えられません（[ライティング・露出・画質別の出し分け](LightingAndNonLumen.md)の5）。
 
 ## やり方
 
@@ -99,6 +99,6 @@ map_capture_sourceは実際の景色を写します。暗闇にする島では�
 懐中電灯を全部同じ式・同じ位相で揺らすと、作り物に見えてしまいます。
 
 ## 関連
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [MapVerseApi](MapVerseApi.md)
-- [DepthScanWave](DepthScanWave.md)
+- [ライティング・露出・画質別の出し分け](LightingAndNonLumen.md)
+- [Map Verse API](MapVerseApi.md)
+- [床と壁に沿って走るスキャンの波](DepthScanWave.md)

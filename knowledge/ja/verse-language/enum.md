@@ -61,4 +61,4 @@ enumに数値は割り当てられず、`enum{A = 1}`はV3546になります。`
 予約語や外の名前とぶつかる列挙子は、`enum{(direction:)Start, B}`のように修飾して定義できます。
 
 ## 関連
-[case](case.md) ／ [open_closed](open_closed.md) ／ [comparable](comparable.md) ／ [false_true](false_true.md) ／ [ControlFlowPitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)
+[case](case.md) ／ [open_closed](open_closed.md) ／ [comparable](comparable.md) ／ [false_true](false_true.md) ／ [制御構文の落とし穴](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

@@ -124,7 +124,7 @@ team_challenge_component<public> := class<final_super>(component):
 
 ### 4. 退出済みプレイヤーに書き込まない
 
-退出した後は、セーブに書けません。報酬、購入、装備の付与の前には、`Player.IsActive[]`を確認する入口を通してください（[SaveDataOperations](SaveDataOperations.md)）。
+退出した後は、セーブに書けません。報酬、購入、装備の付与の前には、`Player.IsActive[]`を確認する入口を通してください（[セーブデータの運用設計](SaveDataOperations.md)）。
 
 定期保存の場合は、次の保存までの間に抜けた分は失われる、という前提で設計します。
 
@@ -153,6 +153,6 @@ Eliminatedなどのプレイヤーごとのサブスクライブは、`[player]c
 順番では、退出処理より先に終了判定をしたり、親が外してから子に知らせたりしないようにします。退出イベントは受ける側だけ作って満足せず、送る側も確認してください。送信が0件のイベントは、検索して静的に確認できます。
 
 ## 関連
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [SaveDataOperations](SaveDataOperations.md)
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
+- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [セーブデータの運用設計](SaveDataOperations.md)
+- [シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)

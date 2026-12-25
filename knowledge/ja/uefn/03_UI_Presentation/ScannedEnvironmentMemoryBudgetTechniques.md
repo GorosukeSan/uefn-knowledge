@@ -79,6 +79,6 @@
 - 雨を島全体のパーティクルで降らせる必要はなく、プレイヤーの周りだけで足ります
 
 ## 関連
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
+- [ライティング・露出・画質別の出し分け](LightingAndNonLumen.md)
+- [モバイルで消える・粗くなる・暗くなる物のチェックリスト](MobileRenderingChecklist.md)
 - 公式: [Shadows of the Abbey](https://dev.epicgames.com/documentation/fortnite/shadows-of-the-abbey-island-in-fortnite)

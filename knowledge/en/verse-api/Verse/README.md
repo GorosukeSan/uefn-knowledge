@@ -1,7 +1,7 @@
 # Verse (`/Verse.org`) API index
 
 > Summary: The core Verse types and functions: entities, components, events, math, collision and more, listed by module under `/Verse.org`.
-> Applies to: UEFN v44.10 | Module:
+> Applies to: UEFN v44.10
 
 ## `/Verse.org/Progression`
 - [quest_participant_info](quest_participant_info/README.md) (class, 3 functions) — Three switches that describe how someone takes part: whether they advance the quest, observe it, and receive its rewards.

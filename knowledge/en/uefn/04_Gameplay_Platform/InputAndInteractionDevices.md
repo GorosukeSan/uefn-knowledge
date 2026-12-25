@@ -60,12 +60,12 @@ Section 1 as a single device. It calls `Register` when a player enters and `Unre
 - A design that attaches only on 0 → 1 never attaches again for a player whose attach was missed. Cover missed attaches by reattaching on a trigger such as character spawn (section 5 of [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)). Only adding and never using `RemoveInputMapping` is not recommended: in a never-remove version the Esc menu stopped appearing.
 
 ### 3. Build "being near" for interaction with a range volume
-- Place a range volume about the outline of the target plus 3 m left/right and 1 m up/down, and while a player is inside, grant a state ID (for example, key lockout for other features) ([PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)).
+- Place a range volume about the outline of the target plus 3 m left/right and 1 m up/down, and while a player is inside, grant a state ID (for example, key lockout for other features) ([Managing player state tags and area membership](PlayerStateAndZoneMembership.md)).
 - Substitute an input trigger, not `basic_interactable_component`, for "can be pressed from anywhere within the range".
 
 ### 4. Reactions from an interaction go to descendants with SendDown
 - Attach a switch component to the same entity as `basic_interactable_component`, toggle it on `SucceededEvent`, and SendDown `switch_changed_event{On}`. Reaction sides such as lights, enabling and animations connect just by being attached to child entities (the switch holds no references).
-- A purchase-locked interaction: subclass `interactable_component`, run `BuyOffer` for non-purchasers and a descendant action component for purchasers. Override `InteractMessage` to switch the prompt text by purchase state ([EntitlementsAndOffers](EntitlementsAndOffers.md)).
+- A purchase-locked interaction: subclass `interactable_component`, run `BuyOffer` for non-purchasers and a descendant action component for purchasers. Override `InteractMessage` to switch the prompt text by purchase state ([In-island transactions](EntitlementsAndOffers.md)).
 
 (type-checked, v44.10)
 ```verse
@@ -129,7 +129,7 @@ The switch only receives `SucceededEvent` and calls `SendDown`. To make somethin
 
 ### 7. Print to check the direction of Move (2-axis) values
 - On v43.10, for an input_action Move, forward was Forward component = +1 and **right was Left component = +1** (opposite to the name). To match the screen's left and right, flip the sign of Left.
-- Move / Jump / Crouch events arrive even during stasis. They do not arrive while a UI that takes input is shown (section 5 of [TeleportAndStasis](TeleportAndStasis.md)).
+- Move / Jump / Crouch events arrive even during stasis. They do not arrive while a UI that takes input is shown (section 5 of [Player teleport, rotation changes and stasis](TeleportAndStasis.md)).
 
 ### 8. The standard interaction display (the mobile interact button) appears only while an interactable is being looked at
 - A custom input of "start with E anywhere inside the volume, whichever way you face" could not start on phones, because the touch interact button appears only "while looking at something interactable". To show the standard display, create at runtime an invisible box (a cube mesh) derived from `basic_interactable_component` and narrow who sees it with `SetPresentableToPlayers` (it does not work on entities placed in the level).
@@ -142,7 +142,7 @@ The switch only receives `SucceededEvent` and calls `SendDown`. To make somethin
 
 ## Anti-patterns
 - Removing a shared Mapping when a feature ends.
-- Trying to show an icon by overwriting the ActionWidget's `InputActions` / `DesignTimeKey` (causes a validation error; [SessionValidationErrors](SessionValidationErrors.md)).
+- Trying to show an icon by overwriting the ActionWidget's `InputActions` / `DesignTimeKey` (causes a validation error; [Validation errors at session start and save, and asset corruption](SessionValidationErrors.md)).
 
 ## Changes in v43
 - `OnStarted` of `basic_interactable` is now called at the "start" of a long press. If you used `StartedEvent` / `OnStarted` for completion handling (purchase, toggle), move it to `SucceededEvent`. Cooldown handling was also fixed, so check it if you added a workaround.
@@ -150,6 +150,6 @@ The switch only receives `SucceededEvent` and calls `SendDown`. To make somethin
 
 ## Related
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
-- [TeleportAndStasis](TeleportAndStasis.md)
+- [Managing player state tags and area membership](PlayerStateAndZoneMembership.md)
+- [In-island transactions](EntitlementsAndOffers.md)
+- [Player teleport, rotation changes and stasis](TeleportAndStasis.md)

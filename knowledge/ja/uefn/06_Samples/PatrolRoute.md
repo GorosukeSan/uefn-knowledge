@@ -99,7 +99,7 @@ patrol_route_component<public> := class<final_super>(component):
 3. `EndMode`に合わせて、1周で通る点の列を作ります。
 4. 点と点の差を移動量に直し、待ちを挟んだキーフレームにして、繰り返し再生します。
 
-[MovingPlatform](MovingPlatform.md)は、移動量を1つ入れるだけの2点の往復です。こちらは点がいくつでもよく、点の場所をエディターで見ながら決められます。2点で足りるならMovingPlatform、曲がり角があるならこちらを選んでください。
+[往復する足場](MovingPlatform.md)は、移動量を1つ入れるだけの2点の往復です。こちらは点がいくつでもよく、点の場所をエディターで見ながら決められます。2点で足りるならMovingPlatform、曲がり角があるならこちらを選んでください。
 
 ## 解説
 ### 点は、動く物の子ではなく隣に置く
@@ -112,7 +112,7 @@ Route (patrol_route_component)
 ```
 点を動く物の子にすると、動く物と一緒に点も動いてしまいます。同じ親の直下に並べれば、点はその場に残ります。`GetLocalTransform()`はどちらも親から見た位置なので、そのまま引き算できます。
 
-点を配列の`@editable`ではなく子entityにしているのは、エディターで動かしたり複製したりするだけで道順を直せるからです（[ChildEntitiesAsData](../02_SceneGraphDesign/ChildEntitiesAsData.md)）。
+点を配列の`@editable`ではなく子entityにしているのは、エディターで動かしたり複製したりするだけで道順を直せるからです（[子entityを設定データとして使う](../02_SceneGraphDesign/ChildEntitiesAsData.md)）。
 
 ### 順番はOrderで決める
 ```verse
@@ -153,7 +153,7 @@ Route (patrol_route_component)
 `Speed`の下限は、`MoveSpeed`に0が入ったときに0で割らないためのものです。
 
 ### 差分のScaleは0にする
-キーフレームの`Scale`は「増える分」です。`transform`のデフォルト値は1なので、省くと区間ごとに大きくなります。書く所を`MakeStep`の1か所にまとめています（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
+キーフレームの`Scale`は「増える分」です。`transform`のデフォルト値は1なので、省くと区間ごとに大きくなります。書く所を`MakeStep`の1か所にまとめています（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ## 置き方
 1. 空のentityを作り（名前は`Route`など）、`patrol_route_component`を付けます。向きは回してもかまいません。拡大は1のままにします。2倍にすると、進む速さも2倍になります。
@@ -184,7 +184,7 @@ Route (patrol_route_component)
 内側の`if`を分けているのは、`else`を「止める」の意味だけにするためです。1つにまとめると、動く物が見つからないときにも`else`へ進みます。
 
 ### プレイヤーを見つけたら追わせたい
-追いかける動きは[ChasePlayer](ChasePlayer.md)の形です。`keyframed_movement_component`の再生と`SetGlobalTransform`を同じentityに同時に使わず、どちらが動かすかを切り替えてください。
+追いかける動きは[一番近いプレイヤーを追いかける](ChasePlayer.md)の形です。`keyframed_movement_component`の再生と`SetGlobalTransform`を同じentityに同時に使わず、どちらが動かすかを切り替えてください。
 
 ## 気をつけること
 - 止まる位置は、点から最大で30分の1秒に進む距離くらいずれます（`MoveSpeed`が600なら約20cm）。
@@ -192,7 +192,7 @@ Route (patrol_route_component)
 - 動く物は、直下で最初に見つかった1つだけです。2つ動かしたい場合は、`Route`ごと複製します。
 - 移動は点と点を結ぶ直線で、向きは変わりません。間に壁があっても避けないので、曲がり角にも点を置きます。
 - 人ごとの記録は持っていないので、途中参加や退出、復帰のための処理は要りません。
-- v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出しません（[PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)）。
+- v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出しません（[Perception API](../02_SceneGraphDesign/PerceptionApi.md)）。
 
 ## 関連
 - [往復する足場](MovingPlatform.md)

@@ -107,7 +107,7 @@ The enter and exit events pass only the entity that moved, not the mesh that not
 ```
 In a two-way link, arriving also enters the other gate. A cooldown of a few seconds would help, but a player who steps out and back in during it is ignored, and no further enter event comes while they stand there. With "has left once" as the signal, stepping straight back in works.
 
-The key is the character entity. Respawning gives a new one, so a player eliminated at the exit does not block the next body ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
+The key is the character entity. Respawning gives a new one, so a player eliminated at the exit does not block the next body ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)).
 
 #### Put the record and the move in one condition
 ```verse
@@ -169,10 +169,10 @@ for (Index -> Gate : Gates):
 
 ## Anti-patterns
 
-- If the arrival point is inside a colliding box, the player is pushed out right after arriving (section 9 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)). Raise the point out of the mesh with `ArrivalHeight` or place a separate child entity as the arrival point.
+- If the arrival point is inside a colliding box, the player is pushed out right after arriving (section 9 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md)). Raise the point out of the mesh with `ArrivalHeight` or place a separate child entity as the arrival point.
 - The rotation passed to `TeleportTo` also turns the view.
 - The `TeleportTo` overload taking `/Verse.org/SpatialMath` types is available to projects uploaded on v44.00 or later.
-- Momentum can carry over. If it matters, add the short stasis in section 2 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md).
+- Momentum can carry over. If it matters, add the short stasis in section 2 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md).
 
 ## Related
-[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) / [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)
+[Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [Designing area detection](../02_SceneGraphDesign/VolumeZoneDesign.md) / [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)

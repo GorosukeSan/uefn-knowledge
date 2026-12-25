@@ -71,7 +71,7 @@ menu_layers<public> := class:
 ### 3. Choose the visibility-switching method by target
 | Target | Recommended method |
 |---|---|
-| A part inside a WBP | a logic Verse field -> View Binding to Visibility ([UMGVerseFieldBinding](UMGVerseFieldBinding.md)) |
+| A part inside a WBP | a logic Verse field -> View Binding to Visibility ([UMG Verse fields and View Binding](UMGVerseFieldBinding.md)) |
 | A part of a Verse-made widget (canvas / text_block and so on) | `SetVisibility(Visible / Collapsed)` |
 | A whole WBP (an input-mode None HUD) | add and remove with `canvas.AddWidget` / `RemoveWidget`. Keep the display state yourself |
 | A whole WBP (an input-mode All menu) | do not attach or detach; switch pages within one |
@@ -79,7 +79,7 @@ menu_layers<public> := class:
 Switch a whole WBP with the methods in this table, not with `SetVisibility`. Layers of Verse-made widgets can be switched with `SetVisibility`.
 
 ### 4. An interrupt display that does not steal input: a separate Widget + high ZOrder + InputMode None
-- Do not keep cut-ins and notifications in the main HUD; create them each time with `player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}` and remove them with `defer` (5 in [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)).
+- Do not keep cut-ins and notifications in the main HUD; create them each time with `player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}` and remove them with `defer` (5 in [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)).
 
 (type-checked, v44.00)
 ```verse
@@ -113,6 +113,6 @@ interrupt_view<public> := class:
 - Keeping two WBPs resident and switching the whole WBP with SetVisibility.
 
 ## Related
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Why UMG cannot be pressed, drifts or blurs](UMGHitTestAndLayout.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)

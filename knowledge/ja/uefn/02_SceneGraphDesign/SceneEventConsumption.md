@@ -104,7 +104,7 @@ door_sender_component := class<final_super>(component):
 
 ### 4. OnReceiveでは待たない
 
-`OnReceive`はsuspendsではありません。ここでは条件を確かめて`event.Signal()`するだけにして、待つ処理は`OnSimulate`側に書きます（[ComponentLifecycle](ComponentLifecycle.md)）。
+`OnReceive`はsuspendsではありません。ここでは条件を確かめて`event.Signal()`するだけにして、待つ処理は`OnSimulate`側に書きます（[componentのライフサイクル](ComponentLifecycle.md)）。
 
 ## やりがちな失敗
 
@@ -113,6 +113,6 @@ door_sender_component := class<final_super>(component):
 同じentityに複数の受け手を置いて、componentの評価順に期待するのも危険です。もう一つ、子Volumeが閉じている（無効な）間にイベントを素通しすると、親の範囲判定が誤って反応してしまいます。
 
 ## 関連
-- [SceneEventRouting](SceneEventRouting.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
+- [scene_eventのルーティング](SceneEventRouting.md)
+- [componentのライフサイクル](ComponentLifecycle.md)
+- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)

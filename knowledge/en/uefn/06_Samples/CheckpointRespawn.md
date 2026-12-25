@@ -102,7 +102,7 @@ The map available here has no way to delete a single key, so the entries to keep
 `Key <> Player` is a filter in the `for` because there is nothing to do for the entry it rejects. Writing to a map can fail, so it is wrapped in an `if` in the body: the filter only selects, the body does the writing.
 
 #### Key by the person
-The record is keyed by `player`, not by character. Respawning gives a new character entity while the `player` stays the same, so the count continues after elimination ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)). Nothing is saved; progress lasts for the session only.
+The record is keyed by `player`, not by character. Respawning gives a new character entity while the `player` stays the same, so the count continues after elimination ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)). Nothing is saved; progress lasts for the session only.
 
 ### How to place it
 
@@ -133,7 +133,7 @@ if (Index = Best + 1, Stage := Stages[Index], set Progress[Player] = Index):
 
 #### Return on falling without elimination
 
-Use [FallReset](FallReset.md), which moves the player before they are eliminated.
+Use [Return to the last standing spot after falling](FallReset.md), which moves the player before they are eliminated.
 
 ## Anti-patterns
 
@@ -142,4 +142,4 @@ Use [FallReset](FallReset.md), which moves the player before they are eliminated
 - `Register` is ignored while the device is disabled ([Register](../../verse-api/Fortnite/player_checkpoint_device/README.md)).
 
 ## Related
-[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) / [FallReset](FallReset.md) / [TeleportGate](TeleportGate.md)
+[Register](../../verse-api/Fortnite/player_checkpoint_device/README.md) / [Return to the last standing spot after falling](FallReset.md) / [A two-way warp gate](TeleportGate.md)

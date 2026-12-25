@@ -102,7 +102,7 @@ chase_player_component<public> := class<final_super>(component):
 
 「誰を追うか」と「どう近づくか」を分けています。選ぶのは`FindNearest`だけ、動かすのは`StepToward`だけなので、選び方を変えても動きのコードは触らずに済みます。
 
-NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateTo`を使います（[NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)）。こちらは、メッシュを付けたentityをそのまま動かしたいときの形です。
+NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateTo`を使います（[NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)）。こちらは、メッシュを付けたentityをそのまま動かしたいときの形です。
 
 ## 解説
 ### 1秒あたりの速さに、経った時間を掛ける
@@ -112,7 +112,7 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
             DeltaSeconds := Now - LastTime
             set LastTime = Now
 ```
-`Sleep(0.0)`は次のtickまで待ちます。1回に進む距離は`MoveSpeed * DeltaSeconds`です。「1回に10cm」のように決めてしまうと、tickの間隔が変わったときに速さも変わります。経った時間を掛けておけば、`MoveSpeed`はいつも「1秒に何cm」の意味になります（[FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。
+`Sleep(0.0)`は次のtickまで待ちます。1回に進む距離は`MoveSpeed * DeltaSeconds`です。「1回に10cm」のように決めてしまうと、tickの間隔が変わったときに速さも変わります。経った時間を掛けておけば、`MoveSpeed`はいつも「1秒に何cm」の意味になります（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 
 `LastTime`は`Chase`に入るたびに今の時刻から始まります。探していた間の時間が、最初の1歩に足されることはありません。
 
@@ -127,7 +127,7 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 ```
 抜けた人と倒れた人は`Character.IsActive[]`、離れた人は距離の行で失敗します。追う側にとってはどれも「もう追えない」で同じ扱いなので、1つの関数に並べました。選ぶときも追うときも同じ関数を使うので、違うのは渡す距離だけです。条件を足すときも、片方だけ直し忘れることがありません。
 
-覚えておくのはキャラクターではなく`player`です。体のentityは復帰すると別の物になるため、位置は毎回`GetFortCharacter[]`からたどり直します（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+覚えておくのはキャラクターではなく`player`です。体のentityは復帰すると別の物になるため、位置は毎回`GetFortCharacter[]`からたどり直します（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 ### 一番近い人は、範囲を狭めながら探す
 ```verse
@@ -199,7 +199,7 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 動き出す前の姿勢を覚えておき、`Chase`から戻ったところで書き戻します。この形は一瞬で戻ります。
 
 ## 気をつけること
-- 壁や段差は調べていません。障害物を避けさせたい場合は、[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の4の`FindSweepHits`で先に当たりを調べます。経路を求める[FindPath](../02_SceneGraphDesign/NavigationFindPath.md)もありますが、v44.00では`@experimental`です。
+- 壁や段差は調べていません。障害物を避けさせたい場合は、[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の4の`FindSweepHits`で先に当たりを調べます。経路を求める[FindPath](../02_SceneGraphDesign/NavigationFindPath.md)もありますが、v44.00では`@experimental`です。
 - 高さは追いません。距離も高さを除いて測るので、真上や真下の階にいる人も「近い人」になります。
 - 途中参加の人は、次に探すときから候補に入ります。`GetPlayers()`を毎回呼んでいるので、参加の通知をサブスクライブする必要はありません。
 - `loop`は`OnSimulate`から呼ばれているため、componentのシミュレーションが終わると一緒に止まります。

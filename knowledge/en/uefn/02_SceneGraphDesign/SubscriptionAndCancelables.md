@@ -82,7 +82,7 @@ DisposeLater(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable)
     C.Cancel()
 ```
 - Tracking is a function that waits for a per-player "leave" event. Signal that event on leave and in OnEndSimulation to cancel everything at once.
-- Alternative: give the per-player object `Cancelables` and a `DisposedEvent`, and other components write `race: Controller.DisposedEvent.Await() / loop: ...` ([PerPlayerEntityPattern](PerPlayerEntityPattern.md)).
+- Alternative: give the per-player object `Cancelables` and a `DisposedEvent`, and other components write `race: Controller.DisposedEvent.Await() / loop: ...` ([Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)).
 
 ### 4. Subscribe to participation only after handling the existing players
 Do not discard the return values (cancelables) of the subscriptions; return them in an array. The caller cancels them to match the lifetime (steps 2 and 3 above).
@@ -145,5 +145,5 @@ The implementing side only needs to write `race: AwaitStart() / RoundEndedEvent.
 
 ## Related
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
-- [InitializationAndSelfHealing](InitializationAndSelfHealing.md)
+- [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)
+- [What you may fetch at initialization, references that go stale on rebuild, and periodic watchdogs](InitializationAndSelfHealing.md)

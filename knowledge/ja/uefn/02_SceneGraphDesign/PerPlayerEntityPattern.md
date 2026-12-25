@@ -136,16 +136,16 @@ hud_component<public> := class<final_super>(component):
 
 この例では、既存プレイヤー、途中参加、退出時の削除を、部品がまとめて担当しています。
 
-方式Aの「1つのentityに派生は1つ」という制約が無くなり、1つのcomponentが複数種類のviewを持てます。継承の段も増えないので、componentは`class<final_super>(component)`の具象のままで大丈夫です（[AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)の8）。
+方式Aの「1つのentityに派生は1つ」という制約が無くなり、1つのcomponentが複数種類のviewを持てます。継承の段も増えないので、componentは`class<final_super>(component)`の具象のままで大丈夫です（[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の8）。
 
 ### 共通の原則
 
 どの方式でも、次の5つは共通です。
 
-1. 生成は「既存プレイヤーを先に処理 → PlayerAddedをサブスクライブ」の順にします（[SubscriptionAndCancelables](SubscriptionAndCancelables.md)）。
+1. 生成は「既存プレイヤーを先に処理 → PlayerAddedをサブスクライブ」の順にします（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)）。
 2. 退出でも停止でも、viewや付属物が消えるようにします。detachイベントかDisposeを使います。
 3. 依存する側のManagerは、コントローラーの生成後に引く必要があります。固定の`Sleep`で待たず、「準備完了event」をAwaitします。
-4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)）。
+4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)）。
 5. プレイヤー単位の通知は、全体イベントで送らないでください。1人の達成が全員に効いてしまうので、プレイヤーを特定するイベントか状態にします。
 
 ## やりがちな失敗
@@ -153,6 +153,6 @@ hud_component<public> := class<final_super>(component):
 機能ごとに`[player]`のmapを持って、退出時の掃除をそれぞれに任せると、漏れが出やすくなります。1つのentityにattachmentの派生を複数付けるのも避けてください。
 
 ## 関連
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [PlayerStateTags](PlayerStateTags.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [プレイヤー状態タグ](PlayerStateTags.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)

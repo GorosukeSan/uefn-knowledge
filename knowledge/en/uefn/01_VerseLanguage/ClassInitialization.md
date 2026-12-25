@@ -27,8 +27,8 @@
 | What is allowed | Only standard `<converges>` functions | Only fields that meet the three conditions: declared earlier, `<final>`, non-`@editable` |
 
 - A `<final>` field cannot be overridden in an archetype (`foo{X := 1}`) and requires a default value. So its value is fixed at declaration. A non-`<final>` field can be overwritten at construction, an `@editable` field receives the editor value later, and a supertype field can be overridden by a subclass. These three still cannot be referenced in an initializer in v43 and later.
-- The only functions you can call in an initializer are standard ones marked `<converges>` in the digest, such as `MakeProxyListenable`. With the v44.10 type checker, `MakeColorFromHex` and `MakeRotationFromYawPitchRollDegrees` pass, while `Sqrt` and `ToString`, which have no `<converges>`, give 3582. `<converges>` cannot be put on your own functions, so **passing a referenced value to your own function is still 3582 in v43 and later**. You can pass it to `MakeProxyListenable` (-> step 3 of [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)).
-- Operators: built-in operators (`+` `*` on int, float and so on) can be used in an initializer. Operators you define on your own types (`operator'+'` and so on; see [OverloadRules](OverloadRules.md)) count as function calls and give 3582. With the v44.10 type checker, `+` on vector3 also gives 3582, while operators marked `<converges>` in the digest, such as `*` on color, can be used.
+- The only functions you can call in an initializer are standard ones marked `<converges>` in the digest, such as `MakeProxyListenable`. With the v44.10 type checker, `MakeColorFromHex` and `MakeRotationFromYawPitchRollDegrees` pass, while `Sqrt` and `ToString`, which have no `<converges>`, give 3582. `<converges>` cannot be put on your own functions, so **passing a referenced value to your own function is still 3582 in v43 and later**. You can pass it to `MakeProxyListenable` (-> step 3 of [Waiting on your own events](CustomEventsAndAwaitLoops.md)).
+- Operators: built-in operators (`+` `*` on int, float and so on) can be used in an initializer. Operators you define on your own types (`operator'+'` and so on; see [Overload rules](OverloadRules.md)) count as function calls and give 3582. With the v44.10 type checker, `+` on vector3 also gives 3582, while operators marked `<converges>` in the digest, such as `*` on color, can be used.
 ```verse
 grid := class:
     Columns<final>:int = 8
@@ -36,7 +36,7 @@ grid := class:
     Cells:int = Columns * Rows          # Allowed from v43 (built-in operator)
     # Area:int = Multiply(Columns, Rows) # function call not allowed (3582)
 ```
-- Values obtained at runtime (such as `GetComponent[...]`) still cannot be obtained in an initializer in v43 and later. A dummy initialization plus `set` in `block:` / `OnBegin` is still needed (-> step 5 of [OutcomeTypes](OutcomeTypes.md)).
+- Values obtained at runtime (such as `GetComponent[...]`) still cannot be obtained in an initializer in v43 and later. A dummy initialization plus `set` in `block:` / `OnBegin` is still needed (-> step 5 of [Returning success and reason](OutcomeTypes.md)).
 
 ### 3. Put values that need computation in `block:`
 ```verse
@@ -70,7 +70,7 @@ level_display<public> := class:
 ```
 (type-checked, v44.00)
 - Inside a block you can write neither failable expressions nor `<suspends>` calls (`defer` is allowed). `return` is not allowed either.
-- Make functions called from a block `<transacts>`. Without a specifier they are treated as no_rollback and give an error (-> step 6 of [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)).
+- Make functions called from a block `<transacts>`. Without a specifier they are treated as no_rollback and give an error (-> step 6 of [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 - Only a class can have a block (not an interface, struct or module).
 - A block cannot exceed the effects declared on the class. Writing `set` in the block of a `class<computes>` is an error. To set state, make the class unspecified or `<transacts>`.
 - With inheritance, the superclass block ran first in v44.10 sessions, both with and without the Verse VM. The official docs, however, say the Verse VM runs the subclass block first. **Do not write code that depends on the execution order of blocks.**
@@ -122,7 +122,7 @@ MakeQ<constructor>(X:int) := probe_data:
     MakeP<constructor>(X)
 # Result of MakeQ(1): A = 1, B = 99 (B is not overwritten by the delegate's 1)
 ```
-- So the save-data pattern of "delegate to a copy constructor while overwriting only some fields" (-> step 2 of [SaveDataPatterns](SaveDataPatterns.md)) can be used as is.
+- So the save-data pattern of "delegate to a copy constructor while overwriting only some fields" (-> step 2 of [Reading, writing and changing the schema of save data](SaveDataPatterns.md)) can be used as is.
 - This also works with the standard clone constructors. v43's `CloneCameraLens` / `CloneCameraBody` / `CloneCameraState` (copies of camera values) give a copy with the same values as the original when called as is. Writing only the fields you want to change before the delegation produced a copy that differs only there (in the example below only the focal length is 85mm and the rest, such as the aperture, keep the original values). For camera usage see `../03_UI_Presentation`.
 ```verse
 MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
@@ -140,7 +140,7 @@ When you inherit a field without a default value from an interface, you must wri
 
 ### 8. In a component's `OnBeginSimulation` / `OnSimulate`, fetch only "your own entity and its descendants"
 - Processing that fetches from other entities, such as `Find`-style calls, the parent and `Playspace`, waits until after the round has started (start event), when everyone's initialization is finished. Hold what you fetched from elsewhere as an `option` of "already fetched?", check it before use, and re-fetch or leave a log if not yet.
-- Start calling device functions inside the function you pass to `SubscribeRoundStarted`, subscribed in `OnSimulate` (item 0 of [DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
+- Start calling device functions inside the function you pass to `SubscribeRoundStarted`, subscribed in `OnSimulate` (item 0 of [Referencing creative devices from Verse and managing placement](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
 - Put the pre-check tooling first as shared parts: a function that waits until the dependency component is found while logging, and a function that records failures in an "initialization failures" list. Reading that list prevents silent stalls, and in an end-to-end test 0 entries can be the pass criterion.
 - The transform of an entity that joins the scene later (for example right after spawning a prefab) is the origin. For nearby searches and position-dependent initialization, retry and delay until it is found.
 

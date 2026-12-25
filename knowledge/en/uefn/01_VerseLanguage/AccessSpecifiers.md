@@ -48,7 +48,7 @@ wallet_hud<public> := class:
 The write scope must be no wider than the read scope. Make public mutable state take this shape by default. Examples of `var<protected> X<public>` / `var<internal> X<public>` also appear in the v43.00 digest of the standard API.
 
 ### 3. Every step of the path must be visible
-To use `Game.Systems.MaxPlayers` from outside, the `Systems` module also needs `<public>`. When declaring an asset-folder module as public (see section 4 of [NameResolutionAndModules](NameResolutionAndModules.md)), put `<public>` on every level from parent to child.
+To use `Game.Systems.MaxPlayers` from outside, the `Systems` module also needs `<public>`. When declaring an asset-folder module as public (see section 4 of [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)), put `<public>` on every level from parent to child.
 
 ### 4. Where specifiers can be used
 - `<protected>` / `<private>` only mean something inside a class / interface. Putting protected on a module-scope definition is an error.
@@ -56,7 +56,7 @@ To use `Game.Systems.MaxPlayers` from outside, the `Systems` module also needs `
 - To expose something to specific modules only, write `<scoped{M1, M2}>`. With the v44.10 type checker this works for your own modules, and touching it from a module that is not listed gives 3593.
 
 ### 5. Start with a narrow scope
-Visibility can be widened but not narrowed (public to private breaks compatibility). Start with internal, and make things public once the API has settled (see [PublishCompatibilityRules](PublishCompatibilityRules.md)).
+Visibility can be widened but not narrowed (public to private breaks compatibility). Start with internal, and make things public once the API has settled (see [Compatibility rules after publishing](PublishCompatibilityRules.md)).
 
 ### 6. `class<unique><internal>` makes only the constructor internal
 ```verse
@@ -93,6 +93,6 @@ task_user_component<public> := class<final_super>(component):
 - Making a field with no default narrower than the class constructor (such as making a field of a `class<internal>` `<private>`; 3593).
 
 ## Related
-- [NameResolutionAndModules](NameResolutionAndModules.md)
-- [PublishCompatibilityRules](PublishCompatibilityRules.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)
+- [Compatibility rules after publishing](PublishCompatibilityRules.md)
+- [Compile error numbers and workarounds](CompileErrorCodes.md)

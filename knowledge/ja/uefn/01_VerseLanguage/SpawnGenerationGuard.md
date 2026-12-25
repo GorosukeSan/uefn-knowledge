@@ -134,11 +134,11 @@ spawnの本体は、最初の中断点（`Sleep`、`Await`、suspends関数の�
 ### 5. spawnの制限
 spawnの本体は、`<suspends>`の呼び出しでなければいけません。`<decides>`関数を直接spawnすると3511と3538になるので、失敗はsuspendsのラッパーの中で処理してください。また、spawnの中には`return`を書けません（3551）。
 
-spawnしたタスクの中の`Err()`は、そのタスクだけでは済みません。v44.10のセッションでは、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも止まりました（[ConcurrencyRules](ConcurrencyRules.md)の10）。タスクだけが止まるつもりで、`Err`で抜けないようにしましょう。
+spawnしたタスクの中の`Err()`は、そのタスクだけでは済みません。v44.10のセッションでは、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも止まりました（[並行処理の規則](ConcurrencyRules.md)の10）。タスクだけが止まるつもりで、`Err`で抜けないようにしましょう。
 
 オーバーフローなどの実行時エラーの後に、待っているタスクやdeferが動く前提にしないでください。
 
-また、spawnしたtaskは自分のコードから直接キャンセルできません。`task.Cancel`を呼ぶと、v43.00では3593、v44.10ではdigestに無いため3506になります。取り消したいときは、世代番号か、spawn先で停止eventとraceさせます（[RaceSyncBranch](RaceSyncBranch.md)）。
+また、spawnしたtaskは自分のコードから直接キャンセルできません。`task.Cancel`を呼ぶと、v43.00では3593、v44.10ではdigestに無いため3506になります。取り消したいときは、世代番号か、spawn先で停止eventとraceさせます（[race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)）。
 
 ### 6. ownerが消えてもタスクは動き続ける
 spawnした非同期処理は、componentやentityが破棄された後も走り続けて、破棄済みのモノに触ることがあります。寿命で消える演出の縮小、飛行の追跡、デバッグ画面の再描画ループなどで起きる、実行時エラーの共通の原因です。
@@ -151,6 +151,6 @@ spawnした非同期処理は、componentやentityが破棄された後も走り
 見る対象は、島にいるのに未登録、登録はあるのに不在、HUD未表示、キャラ再出現時の入力設定の付け直し、退出者の`[player]`mapの掃除です。直したらログを残して、元の取りこぼしを探す手がかりにしましょう。この見張りは、1の世代番号（ラウンドごと）で止めます。
 
 ## 関連
-- [OutcomeTypes](OutcomeTypes.md)
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [EventAndTaskSemantics](EventAndTaskSemantics.md)
+- [成否と理由の返し方](OutcomeTypes.md)
+- [race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)
+- [eventとtaskの意味](EventAndTaskSemantics.md)

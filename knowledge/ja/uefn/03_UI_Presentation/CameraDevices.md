@@ -5,7 +5,7 @@
 
 ## どのカメラを使うか
 
-v44.00で、Scene Graphのカメラ（camera_component一式と部品モディファイア）が正式版になって、公開する島でも使えるようになりました。そのためカメラデバイスは、「必須の代替」から「選択肢の1つ」になっています。選び方は[04_Gameplay_Platform/CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md)、Scene GraphカメラのAPIは[SceneGraphCamera](SceneGraphCamera.md)を見てください。
+v44.00で、Scene Graphのカメラ（camera_component一式と部品モディファイア）が正式版になって、公開する島でも使えるようになりました。そのためカメラデバイスは、「必須の代替」から「選択肢の1つ」になっています。選び方は[04_Gameplay_Platform/CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md)、Scene GraphカメラのAPIは[Scene Graphカメラ](SceneGraphCamera.md)を見てください。
 
 デバイス版はFOVや回転中心など、Verseから変えられる項目が少なめです。ただ、エディタの設定だけで組めて、すでに動いている島はそのまま使えます。
 
@@ -19,7 +19,7 @@ Third Person Controls / Side Scroller Controlsデバイスは、Scene Graphカ�
 
 注意点は、gameplay_camera_deviceがabstractで、`@editable`の型にできないことです。固定点やOrbitなど、具象型ごとに`@editable`を用意してください。
 
-Component側へ移す場合は、先に確かめておきたい点があります。v44.00で消えたdampenモディファイアとFar clippingを使っていないか。それから、experimentalのまま残った`fort_field_of_view_camera_modifier`を使っていないか、です（[SceneGraphCamera](SceneGraphCamera.md)）。
+Component側へ移す場合は、先に確かめておきたい点があります。v44.00で消えたdampenモディファイアとFar clippingを使っていないか。それから、experimentalのまま残った`fort_field_of_view_camera_modifier`を使っていないか、です（[Scene Graphカメラ](SceneGraphCamera.md)）。
 
 ### 2. 付与・解除の順序
 
@@ -86,7 +86,7 @@ camera_spot_device<public> := class(creative_device):
 
 新しく置くThird Person Controlsは、`addToPlayersOnStart = false`にします。ほかのシステムが共有タグで探している場合は、そのタグを付けないでください。意図せず拾われてしまいます。
 
-別の方法として、カメラを反対側に置いてyawを+180するか、Cinematic SequenceのCineCameraで撮る手もあります（[CinematicSequenceDevice](CinematicSequenceDevice.md)）。CineCameraは最後のフレームの後で通常カメラに戻るので、最後のカットを長めにします。
+別の方法として、カメラを反対側に置いてyawを+180するか、Cinematic SequenceのCineCameraで撮る手もあります（[Cinematic Sequenceデバイス](CinematicSequenceDevice.md)）。CineCameraは最後のフレームの後で通常カメラに戻るので、最後のカットを長めにします。
 
 正面カメラを毎フレーム置き直すと、サーバー同期の間隔でカクつきます。閾値（例: 移動30 cm / 回転10度）を超えたときだけ置き直しましょう。
 
@@ -100,7 +100,7 @@ gameplay_camera_orbit_deviceのVerse APIは、`AddTo` / `RemoveFrom`系だけで
 
 ### 5. カメラデバイスのFOVは実行時にVerseから変えられない
 
-v44.00時点では、カメラデバイスのFOVは実行時にVerseから変えられません（Scene Graphカメラは[SceneGraphCamera](SceneGraphCamera.md)の7です）。なので、FOVを段階的に変えたデバイスを何台か並べて、入力で`Old.RemoveFrom(Player)` → `New.AddTo(Player)`します。
+v44.00時点では、カメラデバイスのFOVは実行時にVerseから変えられません（Scene Graphカメラは[Scene Graphカメラ](SceneGraphCamera.md)の7です）。なので、FOVを段階的に変えたデバイスを何台か並べて、入力で`Old.RemoveFrom(Player)` → `New.AddTo(Player)`します。
 
 （型チェック済み・v44.00）
 ```verse
@@ -168,7 +168,7 @@ Verseから呼べるのは`AddTo(agent)`と`RemoveFrom`だけで、追う対象�
 
 Third Person Controls1台を2つの機能で使うと、片方の`RemoveFrom`でもう片方の分まで外れます。`RemoveFrom(Agent)`で指定できるのは人だけで、どの機能が付けた分かは区別できません。`RemoveFromAll`は全員の分を外すだけです（v44.10のdigestの宣言）。
 
-そこで、人ごとに`Acquire` / `Release` / `ForceRelease`を数える持ち主を作り、全Systemがそれ経由で付け外ししましょう（[MenuInputMapping](MenuInputMapping.md)の参照カウントと同じ形です）。
+そこで、人ごとに`Acquire` / `Release` / `ForceRelease`を数える持ち主を作り、全Systemがそれ経由で付け外ししましょう（[メニュー表示中の入力](MenuInputMapping.md)の参照カウントと同じ形です）。
 
 ほかにも食い違いがあります。リスポーンでカメラデバイスが外れると、「記録は一人称なのに画面は三人称」になるので、リスポーンの通知で記録も戻してください。切り替え用のカメラ制御は、終了処理が無いと途中停止で固定カメラが残ります。専用のOrbit Cameraは1台を付け外しするだけにして、タグで見つからなければ通常カメラのまま動かします。
 
@@ -191,7 +191,7 @@ Side Scroller Controlsの「動きの制限」をオンにすると、デバイ�
 それから、公開する島では`@experimental`のカメラ部品（v44.00時点では`fort_field_of_view_camera_modifier`）を本番の経路にしないでください。
 
 ## 関連
-- [SceneGraphCamera](SceneGraphCamera.md)
-- [CinematicSequenceDevice](CinematicSequenceDevice.md)
-- [MenuInputMapping](MenuInputMapping.md)
+- [Scene Graphカメラ](SceneGraphCamera.md)
+- [Cinematic Sequenceデバイス](CinematicSequenceDevice.md)
+- [メニュー表示中の入力](MenuInputMapping.md)
 - [04_Gameplay_Platform/CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md)

@@ -59,7 +59,7 @@ The class name, enum and `@editable` fields stay as before, and only the part th
 
 ### 3. A class made `abstract` cannot be removed from placed entities through MCP
 - After you change a placed component class to `abstract`, the `EntityToolset` of v43.12 and earlier refuses with "The component class ... is abstract". For a design change that makes a base abstract and adds derivatives, recreate the entities (delete and recreate the child entities, rewrite the references and read them back; check that the umap does not become dirty).
-- Deciding the design before placement is cheaper. For the procedure see 9 of [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md) and 6 of [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md).
+- Deciding the design before placement is cheaper. For the procedure see 9 of [Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md) and 6 of [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md).
 
 ### 4. Check whether something is unused from three directions (inventory of `@editable` toggles)
 You can say a toggle such as `@editable ...:logic = default` is "off everywhere" only when all three of these agree.
@@ -88,6 +88,6 @@ Before removing, tabulate per component: the paths of the entities it is attache
 - Deleting a prefab-derived entity individually on the level side.
 
 ## Related
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
+- [Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)

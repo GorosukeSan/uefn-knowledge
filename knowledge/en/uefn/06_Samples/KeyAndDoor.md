@@ -167,7 +167,7 @@ In the door's `OnSimulate`, receive `Agent := SucceededEvent.Await()`, unwrap `M
 Remove the `defer` block and the `Sleep`, and `Await` once instead of looping. If the `defer` stays, the door closes right after opening.
 
 ## Anti-patterns
-- Up to v43.12, `interactable_component` had bugs that made it unresponsive ([InteractableComponentFixes](../02_SceneGraphDesign/InteractableComponentFixes.md)).
+- Up to v43.12, `interactable_component` had bugs that made it unresponsive ([interactable_component fixes and cautions](../02_SceneGraphDesign/InteractableComponentFixes.md)).
 - The code looks only one level up for the parent. Putting the key or door under another entity makes nothing happen.
 
 ## Related

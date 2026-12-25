@@ -114,9 +114,9 @@ For an effect whose User Parameters you do not write, passing an `@editable` ass
 - A refraction material (Unlit, two-sided, pixel-normal offset) is not visible inside a sphere with Fresnel only, and scatters like sand when wobbled with noise. Wobble it with a world-position sine wave. When Niagara distortion does not show in editor play, a sphere mesh + refraction material + a scale key is more reliable.
 
 ### 9. Quirks of saving and editing Niagara
-- `SetEmitterData` does not mark the asset as changed. Call `modify()` from Python, then save ([AnimationAndSequencerPython](AnimationAndSequencerPython.md)).
+- `SetEmitterData` does not mark the asset as changed. Call `modify()` from Python, then save ([Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)).
 - MCP's `AddModule` inserts "after" the module specified in `moduleName`.
-- An emitter's Platforms can be set not to show on mobile ([MobileRenderingChecklist](MobileRenderingChecklist.md)).
+- An emitter's Platforms can be set not to show on mobile ([Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)).
 
 ### 10. Swapping an AutoPlay particle can make it play twice
 - A one-shot (Loop=Once) Niagara can appear twice although Verse has no play call. `AutoPlay` on `particle_system_component` plays "when added to the scene or when enabled from disabled" (digest (v44.00) explanation). Check whether the prefab has AutoPlay=true and is re-attached after being added, for character following (changing parent/origin).
@@ -144,8 +144,8 @@ For an effect whose User Parameters you do not write, passing an `@editable` ass
 - Saving with preview values left in the NS asset.
 
 ## Related
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
-- [MeshSlicingWithMaterialClip](MeshSlicingWithMaterialClip.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
-- [AnimationAndSequencerPython](AnimationAndSequencerPython.md)
-- [AudioDevices](AudioDevices.md)
+- [Writing Material Parameters from Verse](MaterialParametersFromVerse.md)
+- [Faking a Mesh Cut with a Material Plane Clip](MeshSlicingWithMaterialClip.md)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)
+- [Generating and Retargeting Animations with Python, and Editing Level Sequence Keys](AnimationAndSequencerPython.md)
+- [Audio Devices](AudioDevices.md)

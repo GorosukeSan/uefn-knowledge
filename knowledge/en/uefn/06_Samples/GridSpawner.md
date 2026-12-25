@@ -182,7 +182,7 @@ Remove the old holder before rebuilding, which is why `Build` calls `Clear` firs
 Keep `CellPrefab` in a class field, as this sample does. Writing `T{}` on a type received as a function parameter gives V3545 in the v43.00 editor build (step 6 of [Class and type design](../01_VerseLanguage/ClassAndTypeDesign.md)).
 
 ## Related
-- [RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
-- [OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
-- [PerformanceMemoryAndProfiling](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
-- [ObjectPool](ObjectPool.md)
+- [Runtime entity construction, prefabs, following, and cleanup](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
+- [Attaching several components of the same base to one entity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
+- [Island memory budget, profilers, streaming and draw calls](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
+- [Reuse placed props instead of creating new ones](ObjectPool.md)

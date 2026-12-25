@@ -62,5 +62,5 @@ DiscoverでのCTRが低いなど、成績の悪い島は外される可能性が
 有効なキャンペーンがある島の所有移転は、計画しないようにしましょう。成績不良で外された島を、直さずにもう一度キャンペーンにかけるのも避けたいところです。
 
 ## 関連
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)
+- [公開の流れ・Discoverの評価・収益の仕組み](PublishDiscoverAndPayouts.md)
 - 公式ドキュメント（2026-12-17時点）: [キャンペーンFAQ](https://dev.epicgames.com/documentation/fortnite/campaign-faqs-in-fortnite)

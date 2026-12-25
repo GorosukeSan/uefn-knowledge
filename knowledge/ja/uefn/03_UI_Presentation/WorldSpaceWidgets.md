@@ -17,7 +17,7 @@ WBPを作ると、3D用のentityクラス`<WBP名>_entity`が生成されます�
 
 目安として、1200×700のWBPはスケール1で約31cm × 18cmです。これはウィジェットのboundsで、スケール16なら約5.0m × 2.9mになります。原点は右上の角なので、中央に置きたい場合は位置をずらしてあげます。
 
-吹き出しはUMGではなく、板メッシュと生成したマテリアルインスタンスで作ることもできます（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）。
+吹き出しはUMGではなく、板メッシュと生成したマテリアルインスタンスで作ることもできます（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）。
 
 ### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」をデフォルトにする
 
@@ -113,19 +113,19 @@ UE5のWidget Componentは、全員が同じ見た目と向きになります。�
 
 ### 4b. Verseフィールドが生成クラスに出ないとき
 
-WBPをアセットエディタで開いてから、Compile → 保存 → BuildAllの順に実行します。詳しい手順は[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の7bを見てください。
+WBPをアセットエディタで開いてから、Compile → 保存 → BuildAllの順に実行します。詳しい手順は[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の7bを見てください。
 
 ### 5. 配置ごとに文言が違うだけなら、WBPを分けて文言を焼き込む
 
 看板のように、置く場所ごとに固定の文言や色が違うだけであれば、Verseから書き込まない方法がオススメです。VerseフィールドとView Bindingを外した土台のWBPを1つ作って複製し、TextBlockのTextと色をWBP側で直接設定します。看板のentityは、それぞれの`<WBP名>_entity`で置きます。
 
-というのも、書き込み用に持たせたVerseフィールドが、プロジェクトを開き直すと消えたことがあります。`<WBP名>`と`<WBP名>_entity`の両方の生成クラスから消えて、書き込むコードは3506（Unknown member）になります。WBPのコンパイル・保存・`EditVerseField`・`AddVerseField`・開き直しのどれでも戻りません（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の8）。
+というのも、書き込み用に持たせたVerseフィールドが、プロジェクトを開き直すと消えたことがあります。`<WBP名>`と`<WBP名>_entity`の両方の生成クラスから消えて、書き込むコードは3506（Unknown member）になります。WBPのコンパイル・保存・`EditVerseField`・`AddVerseField`・開き直しのどれでも戻りません（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の8）。
 
 消えたフィールドは、4bの手順（WBPをアセットエディタで開いてからビルド）で戻せます。4bで済むなら、焼き込みは必須ではないです。
 
 また、`_entity`クラスのentityには、エディタで文言を書く場所がありません。EntityToolsetのcomponentプロパティにもObjectToolsetにも出ず、message型フィールドのデフォルト値もMCPからは入りません。この点でも、文言はWBP側に持たせる方が扱いやすいです。
 
-スコアや残り時間のように実行中に変わる表示は、2DのUI（player_ui）を先に検討してみてください。メッシュ＋マテリアル（[MaterialParametersFromVerse](MaterialParametersFromVerse.md)）という方法もあります。
+スコアや残り時間のように実行中に変わる表示は、2DのUI（player_ui）を先に検討してみてください。メッシュ＋マテリアル（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）という方法もあります。
 
 焼き込んだ看板は、プレイ中に文字まで表示されます。ただ、長いタイトルは右端で切れ、本文も看板からはみ出した行は切れます。文字サイズとWBPの大きさは、一番長い文言で確かめて決めましょう。
 
@@ -139,10 +139,10 @@ WBPをアセットエディタで開いてから、Compile → 保存 → BuildA
 
 3D用のWBPは表示専用にして、ボタンイベントは足さないでおきましょう。
 
-`<WBP名>_entity`が生成されているかは、digestで確かめられます（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
+`<WBP名>_entity`が生成されているかは、digestで確かめられます（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の「v44.10での違い」）。
 
 ## 関連
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [MaterialParametersFromVerse](MaterialParametersFromVerse.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)

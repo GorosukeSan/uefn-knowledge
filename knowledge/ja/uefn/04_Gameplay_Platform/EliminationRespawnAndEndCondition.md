@@ -41,7 +41,7 @@
 
 一方、`fort_character`のイベント（`EliminatedEvent`など）のサブスクライブは、v44.10では復帰しても続くので、張り直しません。復帰のたびにサブスクライブし直すと、1回倒されただけで通知が2回届きます。
 
-サブスクライブしたときの`fort_character`を覚えておき、違う物が返ったときだけ、古い方を`Cancel`してからサブスクライブし直してください。この形なら、同じ物が返っても替わっても、サブスクライブはいつも1つです（[EliminationStreak](../06_Samples/EliminationStreak.md)）。
+サブスクライブしたときの`fort_character`を覚えておき、違う物が返ったときだけ、古い方を`Cancel`してからサブスクライブし直してください。この形なら、同じ物が返っても替わっても、サブスクライブはいつも1つです（[倒した数の連続ボーナス](../06_Samples/EliminationStreak.md)）。
 
 もし復帰したかどうかを「`fort_character`が前と違うか」で比べると、同じ値が返るので気づけません（v44.10）。`IsActive[]`が一度失敗したかで見ます。
 
@@ -200,9 +200,9 @@ planned_respawn_tracker := class:
 3. 撃破の記録が、最後の1人も非アクティブにする。
 4. アクティブ0人でゲームオーバーになる。
 
-入場直後の約3.5秒の猶予だけでは、これは防げません。デバイス設定は、レベルから実値を読んでください（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の2）。
+入場直後の約3.5秒の猶予だけでは、これは防げません。デバイス設定は、レベルから実値を読んでください（[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)の2）。
 
-また、「撃破された人」を複数のcomponentが別々の条件で持つと、ずれが出ます。判定は1か所にまとめましょう（[PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)の7）。
+また、「撃破された人」を複数のcomponentが別々の条件で持つと、ずれが出ます。判定は1か所にまとめましょう（[プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)の7）。
 
 入場時の2回のリスポーン（初期化のクラス変更と遅延Respawn）が撃破通知になり、1人プレイが開始直後に終わる例も同じ型です。
 
@@ -212,7 +212,7 @@ planned_respawn_tracker := class:
 
 直すときは、次の4点を同時に入れます。
 
-1. 生存者はTeleportで移す。共通の移動入口を通し、椅子に座っていれば先に降ろす（[TeleportAndStasis](TeleportAndStasis.md)）。
+1. 生存者はTeleportで移す。共通の移動入口を通し、椅子に座っていれば先に降ろす（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)）。
 2. キャラクターが無い人だけRespawnする（4）。
 3. Class Selectorの「切り替えでリスポーン」を、デバイス側でもOFFにする。
 4. コード側の「この後リスポーンする」印（8）を外す。
@@ -242,7 +242,7 @@ Class Selectorの「切り替えでリスポーン」とコードの「リスポ
 撃破通知の確定を固定の待ち時間で決めると、短ければクラス変更で誤判定し、長ければ自動復帰の島で終わりません。
 
 ## 関連
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)
+- [プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
 - [02_SceneGraphDesign/ConcurrencyGuards](../02_SceneGraphDesign/ConcurrencyGuards.md)

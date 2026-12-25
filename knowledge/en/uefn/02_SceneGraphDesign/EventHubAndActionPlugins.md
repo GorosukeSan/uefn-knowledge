@@ -14,7 +14,7 @@ The function and part names below, such as `ReceiveStateChanged`, `ReceiveUpdate
 - An abstract schedule base (derived classes: one-shot / repeat at an interval / repeat from a start date) computes a state (NotStarted / Ongoing / WaitingForNext / Ended) at a fixed interval and sends `ReceiveStateChanged(Old, New, Schedule)` to the descendant Action base components **only when it changes**. For Actions that need an update every tick, it also sends `ReceiveUpdate`.
 - Teleport, sequence playback, HUD, mute and signboard display can all be added just by attaching an Action as a child.
 - A parent-schedule reference (`?entity`) inherits the time, and allows an early start.
-- **Do not give each schedule its own loop.** One clock component in the world wakes at the boundary of whole seconds, evaluates every schedule with `Evaluate(T)` and notifies only those whose state changed (the canonical page is [RealTimeClockAndSchedule](RealTimeClockAndSchedule.md)). Avoid a per-schedule `Sleep(1.0)` loop with a random start offset, because the number of wake-ups grows with the number of schedules and displayed numbers lined up side by side no longer switch in the same second.
+- **Do not give each schedule its own loop.** One clock component in the world wakes at the boundary of whole seconds, evaluates every schedule with `Evaluate(T)` and notifies only those whose state changed (the canonical page is [Real-time schedule design](RealTimeClockAndSchedule.md)). Avoid a per-schedule `Sleep(1.0)` loop with a random start offset, because the number of wake-ups grows with the number of schedules and displayed numbers lined up side by side no longer switch in the same second.
 - Even on a server that players join midway, play the sequence from the middle with a start notification that carries the elapsed time (Elapsed). Besides the entry point for state changes, give each Action an idempotent `ApplyCurrent(Snapshot)` for mid-game joins and time jumps. Devices return to their initial state at a round boundary, so forget the state and make it be re-sent.
 - The debug time offset (an API like "make it N minutes before the start") is held in one place by the clock component (if each schedule holds one, things displayed side by side drift apart).
 
@@ -63,7 +63,7 @@ reward_root_component<public> := class<final_super>(component):
 The root only forwards "succeeded" and does not know what happens next. To add an effect, create a child entity and give it a subclass of `reward_action_base`.
 
 ### 3. A single intake for happenings (a hub)
-- A feature only reports "what happened" to the intake with a `<castable>` key (step 2 of [EditableDesign](EditableDesign.md)).
+- A feature only reports "what happened" to the intake with a `<castable>` key (step 2 of [@editable design](EditableDesign.md)).
 - Place one intake in the world; it judges with descendant rule entities (key, prefix match on the sender, Required/Disallowed states, scoped counters, count thresholds) and runs the effect components on the same entity.
 - Chains triggered during a report are protected against re-entry with a Queue plus a Dispatching flag, and an endless chain is cut off by a maximum number of items processed per report.
 - Analytics submission has the same shape: a feature only calls `SubmitAnalytics(Agent, Key)`, and a Router on the same entity picks the destination by whether the key can be cast (the sender entity prevents wrong receipt).
@@ -77,6 +77,6 @@ The root only forwards "succeeded" and does not know what happens next. To add a
 - Sending a state change to every Action each tick even though the state has not changed.
 
 ## Related
-- [RealTimeClockAndSchedule](RealTimeClockAndSchedule.md)
-- [EditableDesign](EditableDesign.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [Real-time schedule design](RealTimeClockAndSchedule.md)
+- [@editable design](EditableDesign.md)
+- [Routing scene_event](SceneEventRouting.md)

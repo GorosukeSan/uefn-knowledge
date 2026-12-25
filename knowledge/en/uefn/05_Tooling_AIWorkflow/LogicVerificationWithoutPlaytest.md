@@ -26,7 +26,7 @@
 - State plainly that "a successful build does not prove in-game order", and design the on-device procedure and the logs needed (time, anonymous player number, zone ID, team, count, position).
 - If there is no normal-path log, add diagnostic code and then verify.
 - For on-device logs, give Print a fixed prefix, read with `SessionToolset.GetVerseOutput` (differences via `cursor` / `runId`), and filter by the prefix. `GetClientLogEntries` can also be filtered with a regular expression on the component name. Nothing can be read while `GetSessionStatus` is Disconnected.
-- For questions about order or language specification, bundle a small function per item you want to check into a component that runs them in order automatically at session start and writes them to the log; then the same conditions can be tried any number of times without human operation (the "play session" section of [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)).
+- For questions about order or language specification, bundle a small function per item you want to check into a component that runs them in order automatically at session start and writes them to the log; then the same conditions can be tried any number of times without human operation (the "play session" section of [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)).
 
 (type-checked, v44.10)
 ```verse
@@ -72,4 +72,4 @@ One small function per question, run in order at session start. The order of the
 - Operating a design that gives meaning through parent/child or registration without placement checks (a misplacement silently becomes "does not work").
 
 ## Related
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
+- [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)

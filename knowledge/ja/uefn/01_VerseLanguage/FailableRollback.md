@@ -80,7 +80,7 @@ player_mover<public> := class:
 テレポートに成功した場合の移動が、ちゃんと残るようになります。
 
 ### 3. 「成功したときだけ確定させたい」ものは条件の中でOK
-`<decides><transacts>`で「全部成功したら確定、どこかで失敗したら全部取り消し」にしたい処理は、条件の中で呼ぶのが正しい使い方です（→ [AtomicTransactions](AtomicTransactions.md)）。
+`<decides><transacts>`で「全部成功したら確定、どこかで失敗したら全部取り消し」にしたい処理は、条件の中で呼ぶのが正しい使い方です（→ [トランザクションによる原子的な更新](AtomicTransactions.md)）。
 
 迷ったときは、失敗したときにも残したい書き換えかどうかで判断します。残したいなら条件の外、成功したときだけ残したいなら条件の中です。
 
@@ -122,10 +122,10 @@ if (Process[]) {} else:
 
 `if (not Inventory.AddItem[...])`で失敗時の処理を書くと、成功しても付与が取り消されます。v43のdigestの`inventory_component.AddItemDistribute`と`RemoveItem`は失敗せずに`result`を返す形です。そのため`R := Inv.AddItemDistribute(Item)`を条件の外で受けてから、`if (R.GetError[])`で判定します。
 
-ビルドが通ったから大丈夫、とは考えないでください。ロールバックはコンパイルエラーになりません（3512で止まるのはno_rollbackの関数の場合だけです → [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)）。
+ビルドが通ったから大丈夫、とは考えないでください。ロールバックはコンパイルエラーになりません（3512で止まるのはno_rollbackの関数の場合だけです → [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)）。
 
 「成功が返るのに動かない」のを物理やスタシス、タイミングのせいにして別の実装へ逃げる前に、`if\(not .*\[`と「条件の中の`set`や移動」をgrepしてみましょう。
 
 ## 関連
-- [AtomicTransactions](AtomicTransactions.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
+- [トランザクションによる原子的な更新](AtomicTransactions.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)

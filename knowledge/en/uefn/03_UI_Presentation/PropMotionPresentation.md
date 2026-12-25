@@ -97,7 +97,7 @@ Up := keyframe_delta:
 
 ### 3. Use a prop's Death Particles for the effect at the moment it breaks
 - No Verse is needed to play an effect at the moment a prop breaks. In the prop's Blueprint, set "Can Be Damaged" to Yes, search for "effects" in the Blueprint Class Editor, and choose an effect for "Death Particles". A sound (Death Sound) can be chosen in the same place (official documentation).
-- To set the prop's health, set "Modify Prop Health" on a Prop Manipulator device to Yes and enter "Prop Health", then place the device touching the target prop or cover it with a zone. A zone also affects other props inside it (see [SequencerSessionBehavior](SequencerSessionBehavior.md), section 3).
+- To set the prop's health, set "Modify Prop Health" on a Prop Manipulator device to Yes and enter "Prop Health", then place the device touching the target prop or cover it with a zone. A zone also affects other props inside it (see [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md), section 3).
 
 ### 4. For moving floors and rotating obstacles that should push players, use the prop mover
 - To push players with a moving object, use `prop_mover_device`. "On Player Collision Behavior" chooses what happens on contact: Continue (keep going), Stop, Reverse or Push (force the player out of the way). "Player Damage On Collision" is 10 by default, so set it to 0 if you only want to push (official documentation).
@@ -108,5 +108,5 @@ Up := keyframe_delta:
 - Implementing floating with a per-frame `MoveTo` in Verse.
 
 ## Related
-- [SequencerSessionBehavior](SequencerSessionBehavior.md)
+- [Why sequencer cutscenes break in a session](SequencerSessionBehavior.md)
 - [02_SceneGraphDesign/RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

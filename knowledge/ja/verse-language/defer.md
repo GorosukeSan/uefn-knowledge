@@ -49,7 +49,7 @@ defer:
 
 複数書いた場合は、後に書いたものから順番に実行されます。片付けは、出したときと逆の順番になるというわけです。
 
-`race`で負けて止められた場合も、始まっていた関数やブロックの`defer`は実行されます。ただし、Verse VMを使わないセッションでは、`defer`と同じ関数に書いた`race`・`sync`・`rush`で待っている間に止められると、実行されません（v44.10）。その場合は、`race`を別の関数に分けてください（[DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)の4）。
+`race`で負けて止められた場合も、始まっていた関数やブロックの`defer`は実行されます。ただし、Verse VMを使わないセッションでは、`defer`と同じ関数に書いた`race`・`sync`・`rush`で待っている間に止められると、実行されません（v44.10）。その場合は、`race`を別の関数に分けてください（[deferによる後片付けの一元化](../uefn/01_VerseLanguage/DeferCleanup.md)の4）。
 
 また、`return`の値は`defer`より先に決まります。`defer`の中で変数を書き換えても、返す値は変わりません。
 
@@ -70,4 +70,4 @@ defer:
 `spawn`や、`defer`の中の`defer`は書けます。
 
 ## 関連
-[return](return.md) ／ [race](race.md) ／ [spawn](spawn.md) ／ [branch](branch.md) ／ [suspends](suspends.md) ／ [DeferCleanup](../uefn/01_VerseLanguage/DeferCleanup.md)
+[return](return.md) ／ [race](race.md) ／ [spawn](spawn.md) ／ [branch](branch.md) ／ [suspends](suspends.md) ／ [deferによる後片付けの一元化](../uefn/01_VerseLanguage/DeferCleanup.md)

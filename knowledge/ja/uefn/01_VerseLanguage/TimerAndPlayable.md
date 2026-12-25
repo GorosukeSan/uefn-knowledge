@@ -40,7 +40,7 @@ countdown_runner<public> := class:
 ```
 （型チェック済み・v44.00）
 
-10秒から0秒へ数えて、終わるまで待っています。戻り値の`playable_stop_reason`を見ると、「時間切れ」と「止められた」を分けられます。`SecondsSinceEpochClock.GetSeconds()`は、`GetSecondsSinceEpoch()`と同じ値です（[FrameTimingAndSleep](FrameTimingAndSleep.md)）。
+10秒から0秒へ数えて、終わるまで待っています。戻り値の`playable_stop_reason`を見ると、「時間切れ」と「止められた」を分けられます。`SecondsSinceEpochClock.GetSeconds()`は、`GetSecondsSinceEpoch()`と同じ値です（[同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)）。
 
 ### 2. 実際の動き
 | 操作 | 結果 |
@@ -93,7 +93,7 @@ pausable_countdown_component<public> := class<final_super>(component):
 ### 3. `@experimental`に注意
 v43.00では、timerを使ったコードをBuildAllしても警告2304は出ず、編集セッションでも動きます。ただ、digestでは`@experimental`のままです。
 
-v44.00のリリースノートでも`timer` / `playable`はexperimentalで、公開できないと書かれています。公開する島では、`GetSimulationElapsedTime()`の差や`timer_device`を代わりに用意しておきましょう（[ApiBehaviorGotchas](ApiBehaviorGotchas.md)）。
+v44.00のリリースノートでも`timer` / `playable`はexperimentalで、公開できないと書かれています。公開する島では、`GetSimulationElapsedTime()`の差や`timer_device`を代わりに用意しておきましょう（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)）。
 
 また、実時刻のスケジュールには使わないでください。実時刻は`GetSecondsSinceEpoch()`から毎回計算します（[02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)）。timerが向いているのは、「ラウンドの中で止めたり倍速にしたりする時間」です。
 
@@ -126,9 +126,9 @@ my_playable<public> := class(playable):
 
 状態の`var<protected> IsPlaying` / `IsPaused`は自分で書き換えて、`<protected>`の`Signalable*Event`をSignalして知らせます。使う側は、publicの`PlayEvent` / `StopEvent`などをAwaitかSubscribeします。自作クラスでSignalした`PlayEvent`と`StopEvent(Explicit)`は、ちゃんと届きます。
 
-自然に終わった場合は、`SignalableStopEvent.Signal(playable_stop_reason.Finished)`してあげます。「protectedのevent＋publicのlistenable」の形は、自分で公開イベントを作るときのお手本にもなります（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。
+自然に終わった場合は、`SignalableStopEvent.Signal(playable_stop_reason.Finished)`してあげます。「protectedのevent＋publicのlistenable」の形は、自分で公開イベントを作るときのお手本にもなります（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。
 
-4つのメソッドは指定子なし（`:void`）なので、`<transacts>`の関数や失敗コンテキストからは呼べません（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)）。
+4つのメソッドは指定子なし（`:void`）なので、`<transacts>`の関数や失敗コンテキストからは呼べません（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)）。
 
 ### 5. `timeline_element.Order`で順番を決める
 `/Verse.org/Timeline`の`timeline_element`には、v43で`@editable Order:rational`が入りました。同じタイムライン上の要素は、BeginとUpdateがOrderの昇順、Endが降順で呼ばれます。後から始まる要素ほど先に終わる、入れ子の順です。足した順は関係ありません。
@@ -199,7 +199,7 @@ round_timer_component<public> := class<final_super>(component):
 届くのは、時刻を過ぎた次のフレームです（約0.03秒遅れ）。渡される値はeventの時刻そのものなので、表示や判定にはその値を使いましょう。
 
 ### 7. `timeline`クラス
-`/Verse.org/Timeline`の`timeline`は、時系列を扱うクラスです。`@experimental`なので、公開する島では使えない前提にしてください（[PublishCompatibilityRules](PublishCompatibilityRules.md)）。
+`/Verse.org/Timeline`の`timeline`は、時系列を扱うクラスです。`@experimental`なので、公開する島では使えない前提にしてください（[公開後の互換性の規則](PublishCompatibilityRules.md)）。
 
 使う関数は`AddElement`（`<decides>`なので`AddElement[...]`で呼びます）、`GetElements`、`Update(Range)`（`result(void, ?timeline_update_interrupt)`を返します）、`End(Reason)`です。
 
@@ -242,8 +242,8 @@ Run():void =
 `StopEvent`のcaseを`Explicit` / `Finished`だけで閉じるのも失敗のもとです。これから公開する島で、代わりを用意せずにtimerに頼るのも避けてください。
 
 ## 関連
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
-- [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [ApiBehaviorGotchas](ApiBehaviorGotchas.md)
+- [同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)
+- [自前eventの待ち方](CustomEventsAndAwaitLoops.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)
 - [02_SceneGraphDesign/RealTimeClockAndSchedule](../02_SceneGraphDesign/RealTimeClockAndSchedule.md)

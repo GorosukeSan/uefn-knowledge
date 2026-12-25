@@ -58,7 +58,7 @@ Buildで子のentityとcomponentを作り、`AddEntities`で足してから位�
 
 シミュレーション中の親に足した子は、親の状態に揃うまでライフサイクルが進みます。
 
-componentは、**作ったときのentityにだけ**`AddComponents`してください。別のentityへの付け替えやentity間の移動は、v44.00ではログに`LogEntity: Error`が出るだけです。ただ、将来のバージョンで禁止されると告知されているので、付け先ごとに新しく作ります（[OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)の6）。
+componentは、**作ったときのentityにだけ**`AddComponents`してください。別のentityへの付け替えやentity間の移動は、v44.00ではログに`LogEntity: Error`が出るだけです。ただ、将来のバージョンで禁止されると告知されているので、付け先ごとに新しく作ります（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の6）。
 
 参考までに、v43.00では`RemoveFromEntity()`で外したcomponentを別のentityに付けられて、ログも出ませんでした。v43のリリースノートでは、別のentityに付いているcomponentへの`AddComponents`に、警告が出るようになりました。
 
@@ -68,7 +68,7 @@ transform_componentが無いentityに`SetGlobalTransform`や`SetLocalTransform`�
 
 また、クライアントの`<predicts>`からはtransform_componentを足せません（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9）。
 
-v44.00のリリースノートによると、プレイヤーキャラクターのentityに`SetGlobalTransform`すると、カメラの向きも一緒に回ります。向きを変えたくない場合は、Translationだけ変えたtransformを渡してあげましょう。行き先は床の高さに合わせてください。浮いた場所へ移すと、`TeleportTo`でも`SetGlobalTransform`でも引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。
+v44.00のリリースノートによると、プレイヤーキャラクターのentityに`SetGlobalTransform`すると、カメラの向きも一緒に回ります。向きを変えたくない場合は、Translationだけ変えたtransformを渡してあげましょう。行き先は床の高さに合わせてください。浮いた場所へ移すと、`TeleportTo`でも`SetGlobalTransform`でも引き戻されることがあります（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。
 
 ### 2. プレハブは`?concrete_subtype(entity)`の @editableで受ける
 
@@ -212,10 +212,10 @@ vehicleに付けたentity（`entity_origin`経由を含む）が消えたりカ�
 配置済みの判定メッシュを残したまま実行時の判定を足すと、視線を遮ってしまいます。実行時に作ったentityで、AddEntitiesする前に`GetSimulationEntity[]`を使うと、必ず失敗します。
 
 ## 関連
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
+- [componentのライフサイクル](ComponentLifecycle.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)
+- [範囲検知（Volume / ゾーン）の設計](VolumeZoneDesign.md)
 - [03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)
 - [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)
 - [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)

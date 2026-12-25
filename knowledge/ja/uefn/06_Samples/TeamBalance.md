@@ -200,10 +200,10 @@ team_balance_component<public> := class<final_super>(component):
 遊んでいる途中でチームが変わると、移された人は戸惑います。人数の差が勝敗に響くルールのときだけ使うのがオススメです。
 
 ## 気をつけること
-- `GetTeams()`の番号は0から始まり、画面に出るチーム番号は1から始まります（[TeamsAsIsolationZones](../04_Gameplay_Platform/TeamsAsIsolationZones.md)）。
+- `GetTeams()`の番号は0から始まり、画面に出るチーム番号は1から始まります（[チームを「場所・隔離単位」として使う](../04_Gameplay_Platform/TeamsAsIsolationZones.md)）。
 - チームに入れる相手は`agent`で、キャラクターではありません。復帰に合わせた処理は、このサンプルには入れていません。
 - ほかの仕掛けでもチームを変える場合は、変える場所を1つにまとめてください。後から変えた方のチームになります。
-- 区画ごとに音や演出を分ける目的でチームを使うなら、人数ではなく番号で決める[TeamsAsIsolationZones](../04_Gameplay_Platform/TeamsAsIsolationZones.md)の形を選んでください。
+- 区画ごとに音や演出を分ける目的でチームを使うなら、人数ではなく番号で決める[チームを「場所・隔離単位」として使う](../04_Gameplay_Platform/TeamsAsIsolationZones.md)の形を選んでください。
 
 ## 関連
 - [範囲に居続けたチームが陣地を取る](CaptureZone.md)

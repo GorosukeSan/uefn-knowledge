@@ -5,7 +5,7 @@
 
 ## Problem / Background
 - Experimental features block publishing (a Scene Graph camera in a production path prevents publishing). In v43.10, the Scene Graph camera's `fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier` became `epic_internal` (3593), and the argument of `AddModifier` changed to a single `modifier(camera_state)` (3509).
-- If you delete the class body, components placed in the level drop out of the placement on save (item 1 of [VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)).
+- If you delete the class body, components placed in the level drop out of the placement on save (item 1 of [Safe procedures for Verse build, save and sync](VerseBuildAndSaveSafety.md)).
 
 ## Solution
 
@@ -43,6 +43,6 @@
 - Assuming "rolling back the code brings everything back" without backing up asset changes.
 
 ## Related
-- [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md) (general principles for migration and deletion)
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md) (class filter)
+- [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md) (general principles for migration and deletion)
+- [MCP tool read/write behaviours that are easy to misread](McpToolBehaviorQuirksV43.md) (class filter)
 - [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md) (the 43.10 camera API change itself)

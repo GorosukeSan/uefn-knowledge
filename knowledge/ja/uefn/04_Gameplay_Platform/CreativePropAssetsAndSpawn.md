@@ -9,7 +9,7 @@ propのBlueprint（`creative_prop_asset`）を作り、Verseから出したり�
 
 `creative_prop_asset`は`<epic_internal>`の型なので、Verseからは作れません。値は`@editable`で受け取るしかなく、その欄はMCPから保存できません。
 
-また、propはエディタの見た目とゲームの見た目が食い違うことがあります。エディタの表示だけで判断しないようにしましょう。物理で動かすpropの話は[PhysicsPropControl](PhysicsPropControl.md)にあります。
+また、propはエディタの見た目とゲームの見た目が食い違うことがあります。エディタの表示だけで判断しないようにしましょう。物理で動かすpropの話は[物理creative_propをVerseで動かす](PhysicsPropControl.md)にあります。
 
 ## アセットの欄と出し方
 
@@ -177,6 +177,6 @@ v43.10の結果は21,743クラスでした。内訳はBuildingPropが19,938、Bu
 欄は1の通り人が詳細パネルで入れて、この一覧は「どれを入れるか」を渡す表として使いましょう。
 
 ## 関連
-- [PhysicsPropControl](PhysicsPropControl.md)
+- [物理creative_propをVerseで動かす](PhysicsPropControl.md)
 - [05_Tooling_AIWorkflow/McpEditableTypeMatrix](../05_Tooling_AIWorkflow/McpEditableTypeMatrix.md)
 - [03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)

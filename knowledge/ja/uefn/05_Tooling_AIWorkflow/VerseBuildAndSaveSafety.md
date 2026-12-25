@@ -40,7 +40,7 @@ v43.xでは`VerseToolset.VerseToolset.BuildAll`でした。`Delete`は`bRecursiv
 ### 1. ビルドが通らない状態では絶対に保存しない
 Loreの取得や競合解決で同期した後は、まずVerseをビルドして、成功してから保存します。保存したら、entityパッケージの`.uasset`にcomponent名の文字列が残っているかをgrepして、サイズが急に縮んでいないかも見ておきましょう。
 
-もし外れた版を保存してしまった場合は、UEFNを閉じてAutosavesの版をコピーで戻します。それ以降の設定はMCPで入れ直します。[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)のJSONダンプがあると役立ちます。
+もし外れた版を保存してしまった場合は、UEFNを閉じてAutosavesの版をコピーで戻します。それ以降の設定はMCPで入れ直します。[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)のJSONダンプがあると役立ちます。
 
 プロジェクトを開いた直後のビルドが失敗すると、そのVerseクラスを使うentityは仮の型（プレースホルダー）で読み込まれます。このとき、位置・回転・スケールがまとめてずれて見えます。**この状態で保存しないでください。** 保存せずに開き直してビルドが通ると、元のtransformに戻ります（v43.00）。
 
@@ -64,7 +64,7 @@ v43.00の「データ復元」（Tools > Data Recovery）で、プレースホ�
 
 また、アセットを新規作成・変更したときは、Verseのみの反映（`bVerseOnly`）では足りません。ログに`Validating asset`や`Cooking`が出る、アセット込みのPush Changesが必要です。
 
-v43.00のMCPでは、セッション中の`SessionToolset.PushChanges(bVerseOnly=true)`が「Refresh command is not currently available」で使えません。`bVerseOnly=false`は使えて、ゲームは自動で再開します（[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)）。
+v43.00のMCPでは、セッション中の`SessionToolset.PushChanges(bVerseOnly=true)`が「Refresh command is not currently available」で使えません。`bVerseOnly=false`は使えて、ゲームは自動で再開します（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)）。
 
 ただし、試合の進行中に`PushChanges(bVerseOnly=false)`を呼んで「Timed out attempting to stop game before pushing!」で失敗することがあります。このとき、ラウンドは古いコードのまま再開します。その実行結果は、新しいコードのものではありません。
 
@@ -186,5 +186,5 @@ Verseのクラスが改名・移動・削除された、またはコンパイル
 - エディタを開いたままVerseのフォルダをrm -rfして、写しから戻す。
 
 ## 関連
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)、[RevisionControlLoreNotes](RevisionControlLoreNotes.md)、[StrippedVerseComponentsAfterMerge](StrippedVerseComponentsAfterMerge.md)、[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)、[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)、[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)、[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)
 - [04_Gameplay_Platform/SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)、[04_Gameplay_Platform/PlaytestVerificationAndLogging](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)（要点と参照のみ）

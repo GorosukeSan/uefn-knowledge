@@ -45,7 +45,7 @@ zone_team_component<public> := class<final_super>(component):
 - When returning from a team you moved the player into, return to the fixed default team index, not to the "original team".
 
 ### 3. Isolate by combining with team-based features
-- Playing a sequence with "Instigator's Team" and moving participants into a dedicated team lets only those participants hear the song (→ [SequenceAndAudioDevices](SequenceAndAudioDevices.md)).
+- Playing a sequence with "Instigator's Team" and moving participants into a dedicated team lets only those participants hear the song (→ [Playback targets of sequence, audio and player-reference devices](SequenceAndAudioDevices.md)).
 - If you do not set Team Attitude, they may be treated as allies of NPCs.
 
 ### 4. Use player_counter_device to pick up team changes in Verse
@@ -58,7 +58,7 @@ zone_team_component<public> := class<final_super>(component):
 - Moving a player with `fort_team_collection.AddToTeam` can remove custom items from the inventory (v43.10). A `TeleportTo` to another area alone does not remove them.
 - Impact: a paid consumable item is overwritten by periodic saving as "0 after it disappeared", and is effectively lost. The countermeasure is a guard that **saves before moving the team and restores after moving**. Log when a restore succeeds, to check that it is working.
 - A path that moves the team directly with `AddToTeam` does not pass through your own "assign team function", so the "before team change" notification emitted from that function does not fire. If you centralize the team-change notification in one place, check that no path moves teams directly.
-- If you send a stop addressed to the previous team (the camera or song stop notification) after moving a participant to another team, the player is already out of the device's "send only to the sender's team" target and it does not stop → [SequenceAndAudioDevices](SequenceAndAudioDevices.md), item 7.
+- If you send a stop addressed to the previous team (the camera or song stop notification) after moving a participant to another team, the player is already out of the device's "send only to the sender's team" target and it does not stop → [Playback targets of sequence, audio and player-reference devices](SequenceAndAudioDevices.md), item 7.
 
 ### 6. To put a party that came together on the same team, use `GetLocalParty`
 - `Player.GetLocalParty()` of `/UnrealEngine.com/Social` returns the party as `agent_group_interface(party_member_info)`. It is separate from the team (`GetTeamCollection()`), and a solo player is also in a party of their own.
@@ -107,6 +107,6 @@ team_teleport_device := class(creative_device):
 - Recording the original team and returning to it.
 
 ## Related
-- [SequenceAndAudioDevices](SequenceAndAudioDevices.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [SaveDataOperations](SaveDataOperations.md)
+- [Playback targets of sequence, audio and player-reference devices](SequenceAndAudioDevices.md)
+- [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)
+- [Save data operations](SaveDataOperations.md)

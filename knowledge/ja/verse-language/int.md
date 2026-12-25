@@ -32,7 +32,7 @@ int_demo_device := class(creative_device):
         Print(SafeText(Big))
 ```
 
-VerseVMでは、int64の最大値に1を足しても、値は折り返しません（v44.00のセッション）。`+ - *`はint64を超えても正確で、途中で超えて最後に範囲へ戻る計算も正しくなります。BPVMのintは64ビットなので、あふれた時点で実行時エラーになります（[EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)の4）。
+VerseVMでは、int64の最大値に1を足しても、値は折り返しません（v44.00のセッション）。`+ - *`はint64を超えても正確で、途中で超えて最後に範囲へ戻る計算も正しくなります。BPVMのintは64ビットなので、あふれた時点で実行時エラーになります（[比較・数値・文字列の落とし穴](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)の4）。
 
 困るのは、超えた値を使うときです。文字列化や`Mod`、Quotient、Clampに渡すと、`Value exceeds the range of a 64 bit integer.`という実行時エラーになります。`if`の中でも失敗ではなく、そのまま停止します。
 

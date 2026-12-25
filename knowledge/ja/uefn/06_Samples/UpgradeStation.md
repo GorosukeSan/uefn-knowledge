@@ -139,7 +139,7 @@ upgrade_progress := struct:
 足りなければ比較の行で失敗し、書き込みまで進みません。最後の`set Progress[Agent] = NewProgress`は失敗する可能性がある式ですが、`<decides>`の本体はもともと失敗コンテキストなので、`if`で包まずに書けます。呼ぶ側の条件の後ろに何かを足して失敗させた場合も、支払いと段階は一緒に戻ります（[decides](../../verse-language/decides.md)）。
 
 ### 値段を読んでから払うまで、間を空けない
-`OnUpgrade`は`<suspends>`ではないので、途中で待つことがありません。`Next`を読んだ段階と、`TryLevelUp`が上げる段階がずれないのはそのためです。演出の`Sleep`を間に入れる形に変えるなら、待っている間にもう1回押される前提で、段階を取り直すか、処理中の人を覚えて断る必要があります（[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)）。
+`OnUpgrade`は`<suspends>`ではないので、途中で待つことがありません。`Next`を読んだ段階と、`TryLevelUp`が上げる段階がずれないのはそのためです。演出の`Sleep`を間に入れる形に変えるなら、待っている間にもう1回押される前提で、段階を取り直すか、処理中の人を覚えて断る必要があります（[並行処理の規則](../01_VerseLanguage/ConcurrencyRules.md)）。
 
 ## 置き方
 1. `upgrade_station_device`をレベルに置きます。
@@ -160,7 +160,7 @@ Print("必要: {Next.Cost} / 所持: {Current.Points}")
 `Print`は確認用なので、本番ではUIやメッセージの仕掛けに置き換えてください。
 
 ### 段階を次の回も残したい
-`upgrade_progress`を`class<final><persistable>`にして、`weak_map(player, upgrade_progress)`に保存します。キーは`player[Agent]`で取り、`Forget`は消します（保存用の`weak_map`は列挙も丸ごとの置き換えもできません）。退出の確認を含む入口は[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)の形が使えます。
+`upgrade_progress`を`class<final><persistable>`にして、`weak_map(player, upgrade_progress)`に保存します。キーは`player[Agent]`で取り、`Forget`は消します（保存用の`weak_map`は列挙も丸ごとの置き換えもできません）。退出の確認を含む入口は[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)の形が使えます。
 
 ## 気をつけること
 - granterがアイテムを置き換えるのか追加するのかは、granterの設定しだいです。

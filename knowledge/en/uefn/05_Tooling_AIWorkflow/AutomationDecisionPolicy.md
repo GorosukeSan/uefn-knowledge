@@ -10,7 +10,7 @@
 ## Solution
 
 ### Decision order
-1. **Refresh the schema**: take the Toolset Registry schema record again (mandatory after a UEFN update). [ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)
+1. **Refresh the schema**: take the Toolset Registry schema record again (mandatory after a UEFN update). [Save the Toolset Registry schema instead of guessing tool names and arguments](ToolsetRegistrySchemaSnapshot.md)
 2. **If MCP has a typed tool, use it** (its scope of impact is clear).
 3. **Operations MCP lacks, repeated checks, bulk reads, Outliner tidying and authoring-support GUIs go to in-UEFN Python.**
 4. **Before implementing**, confirm the target property in the schema / Details panel / official documents.
@@ -31,5 +31,5 @@
 - Using Python for operations MCP can handle, which hides Undo and the scope of impact.
 
 ## Related
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
-- [AutomationToolSecurity](AutomationToolSecurity.md)
+- [What MCP can and cannot do](McpCapabilityMatrix.md)
+- [Safety rules for building automation tools and GUIs](AutomationToolSecurity.md)

@@ -86,7 +86,7 @@ The position is checked before elimination can happen. Remembering and returning
 ```
 Unless all three succeed there is no point reading a position, and every failure means the same thing: do nothing. So they are listed in one `if:` rather than nested. The later lines use `Character` bound by the first.
 
-`IsActive[]` keeps out the old body of an eliminated player. `GetFortCharacter[]` and `GetEntity[]` can still succeed during that time ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
+`IsActive[]` keeps out the old body of an eliminated player. `GetFortCharacter[]` and `GetEntity[]` can still succeed during that time ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)).
 
 #### Keep the fall case and the record case apart
 ```verse
@@ -136,13 +136,13 @@ if (Spot := SafeSpots[Player], Character.TeleportTo[Spot.Translation, Spot.Rotat
 
 #### Return to a fixed point per section
 
-For respawning after elimination, use [CheckpointRespawn](CheckpointRespawn.md).
+For respawning after elimination, use [Respawn where you got to](CheckpointRespawn.md).
 
 ## Anti-patterns
 
 - The recorded place is the last ground contact, so it can be the very edge of a platform or the top of a moving one. If players fall again right away, return them to a fixed point.
-- Falling momentum can carry over. The short stasis in section 2 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) stops it.
+- Falling momentum can carry over. The short stasis in section 2 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md) stops it.
 - `TeleportTo` can fail. The player is tried again at the next check.
 
 ## Related
-[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [CheckpointRespawn](CheckpointRespawn.md) / [MovingPlatform](MovingPlatform.md)
+[Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md) / [Respawn where you got to](CheckpointRespawn.md) / [A platform that moves back and forth](MovingPlatform.md)

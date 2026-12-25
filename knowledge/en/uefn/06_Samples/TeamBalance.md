@@ -204,9 +204,9 @@ Moving someone when the difference is one only swaps which team is larger, so th
 Changing teams in the middle of play is confusing for the player who is moved. Use this only when an uneven head count decides the match.
 
 ## Anti-patterns
-- Mixing up team numbers. `GetTeams()` is indexed from 0, while the team numbers shown on screen start at 1 ([TeamsAsIsolationZones](../04_Gameplay_Platform/TeamsAsIsolationZones.md)).
+- Mixing up team numbers. `GetTeams()` is indexed from 0, while the team numbers shown on screen start at 1 ([Using teams as places and isolation units](../04_Gameplay_Platform/TeamsAsIsolationZones.md)).
 - Changing teams from several mechanics. The last change wins, so keep it in one place.
-- Using this to separate audio or effects per area. For that, pick teams by number instead of head count, as in [TeamsAsIsolationZones](../04_Gameplay_Platform/TeamsAsIsolationZones.md).
+- Using this to separate audio or effects per area. For that, pick teams by number instead of head count, as in [Using teams as places and isolation units](../04_Gameplay_Platform/TeamsAsIsolationZones.md).
 
 Teams are assigned to an `agent`, not a character. This sample contains no handling for respawns.
 

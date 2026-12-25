@@ -72,7 +72,7 @@ Forget(Agent:agent):void =
 Make new mechanisms behave "as before if not placed" (the old slot if no category is placed, immediate finish if no results screen is placed, and so on). Keep the direction so that higher-level features call lower-level functions and common parts do not depend on higher-level features.
 
 ### 8. You can also declare a mandatory dependency with a dummy initial value + Err
-Initialize with `var M:manager_component = manager_component{Entity := entity{}}` and at startup do `set M = Entity.GetComponent[...] or Err("... is missing")`. You notice a configuration mistake at once, but avoid it in production, because `Err` is an unrecoverable runtime error that also stops other work started from the same device (section 10 of [ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)).
+Initialize with `var M:manager_component = manager_component{Entity := entity{}}` and at startup do `set M = Entity.GetComponent[...] or Err("... is missing")`. You notice a configuration mistake at once, but avoid it in production, because `Err` is an unrecoverable runtime error that also stops other work started from the same device (section 10 of [Concurrency rules](../01_VerseLanguage/ConcurrencyRules.md)).
 
 ### 9. Do not silence failure branches
 Always put a Print in an empty failure branch (zero items collected, lookup failure).
@@ -81,9 +81,9 @@ Always put a Print in an empty failure branch (zero items collected, lookup fail
 - Calling `FindDescendantComponents` over the whole world and picking up components of the same kind that were placed elsewhere.
 - Using the traversal order of descendants as an Index (the result changes when you reorder in the editor).
 - Not caching lookup results and doing a full search every frame.
-- Waiting with `Sleep(0.1)` because you want to run after another Manager's `OnBeginSimulation` / `OnSimulate` initialization (this does not guarantee order). Have the other side emit a "ready" event and Await it (→ common principle 3 in [PerPlayerEntityPattern](PerPlayerEntityPattern.md), and the retry in [04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
+- Waiting with `Sleep(0.1)` because you want to run after another Manager's `OnBeginSimulation` / `OnSimulate` initialization (this does not guarantee order). Have the other side emit a "ready" event and Await it (→ common principle 3 in [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md), and the retry in [04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)).
 
 ## Related
-- [SceneEventRouting](SceneEventRouting.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [Routing scene_event](SceneEventRouting.md)
+- [Patterns for creating per-player entities / objects](PerPlayerEntityPattern.md)
 - [04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)

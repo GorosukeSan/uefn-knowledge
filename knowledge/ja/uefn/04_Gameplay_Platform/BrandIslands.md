@@ -56,7 +56,7 @@ Rocket Racingは、Fortnite 42.30以降、ブランド島として非対応で�
 
 キャラクターを出すには、Characterデバイス・NPCスポナー・ガードスポナーのDetailsで、Character Cosmeticから選びます。NPCスポナーは、キャラクター定義のCharacter Cosmetic NPC Modifierで割り当てます。素材はStar Wars Content > Charactersにあります。
 
-ガードスポナーで使うと、状況に合ったセリフを話してくれます。市民のキャラクターは100種以上あって、Disguiseデバイスの変身にも使えます。特定のキャラクターに装備と能力つきで変身させたい場合は、Heroデバイスを使います（[ClassicDeviceBehaviorNotes](ClassicDeviceBehaviorNotes.md)の5）。
+ガードスポナーで使うと、状況に合ったセリフを話してくれます。市民のキャラクターは100種以上あって、Disguiseデバイスの変身にも使えます。特定のキャラクターに装備と能力つきで変身させたい場合は、Heroデバイスを使います（[従来デバイスの動きのメモ](ClassicDeviceBehaviorNotes.md)の5）。
 
 乗り物と砲台（Content > Devices > Vehicle）は、標準のビークル・デバイスの仕組みです。乗れるトーントーンは、準備済みの定義を置くだけで動きます。動きや見た目を変えるときは、UEFNでNPCキャラクター定義を作ってモディファイアを当てます。
 
@@ -71,5 +71,5 @@ UEFNだけの素材は、隠れる小道具のLlamataun、音楽（1曲につき
 - エアストライク
 
 ## 関連
-- [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)（公開と収益の仕組み）
+- [公開の流れ・Discoverの評価・収益の仕組み](PublishDiscoverAndPayouts.md)（公開と収益の仕組み）
 - 公式ドキュメント（2026-12-17時点）: [ブランドの素材を使う](https://dev.epicgames.com/documentation/fortnite/accessing-brand-content-in-fortnite)、[ブランド島への変換](https://dev.epicgames.com/documentation/fortnite/converting-your-island-into-a-brand-island-in-fortnite)、[Star Warsの島](https://dev.epicgames.com/documentation/fortnite/working-with-star-wars-islands-in-fortnite)

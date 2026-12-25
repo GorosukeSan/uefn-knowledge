@@ -81,7 +81,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ```
 ふつうの変数やcomponentのmapは、セッションが終われば消えます。`weak_map(player, ...)`は保存データとして扱われ、値の型は`<persistable>`でなければいけません。数や一覧の取得はできないので、「自分の記録を読む」使い方に向いています（[weak_map](../../verse-language/weak_map.md)）。
 
-保存の型を`int`ではなくclassにしてあるのは、後から項目を足せるようにするためです（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
+保存の型を`int`ではなくclassにしてあるのは、後から項目を足せるようにするためです（[persistable型の要件とスキーマ変更の規則](../01_VerseLanguage/PersistableTypeRules.md)）。
 
 ### 読み書きの先頭でIsActiveを確かめる
 ```verse
@@ -93,7 +93,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ```
 抜けた人を鍵にして永続のmapに触ると実行時エラーになります。`<decides>`の関数の先頭に置くと、抜けた人では関数全体が失敗し、呼ぶ側は`if`で受けるしかありません。
 
-記録がないのは失敗ではなく0として返します。失敗は「読んではいけない」だけに使う、という分け方です。そのため、初めての人がボタンを押すと「ステージ 0」と出ます（[SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)）。
+記録がないのは失敗ではなく0として返します。失敗は「読んではいけない」だけに使う、という分け方です。そのため、初めての人がボタンを押すと「ステージ 0」と出ます（[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)）。
 
 ### 「伸びたときだけ」を条件の行にする
 ```verse
@@ -139,9 +139,9 @@ AddClear(Player:player)<decides><transacts>:void =
 復帰地点をステージの順に並べた配列を用意して、`LoadBestStage[Player] - 1`番目へ移動させます。配列は0番から始まるので、1を引きます。記録がない人は-1番になり、配列を引く所で失敗するので、最初の地点のままにしておけます。移動の書き方は[テレポートとステイシス](../04_Gameplay_Platform/TeleportAndStasis.md)を参照してください。
 
 ## 気をつけること
-公開した後は、保存の型のフィールドを消したり、名前や型を変えたりできません。名前は公開前に決めてください（[PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)）。
+公開した後は、保存の型のフィールドを消したり、名前や型を変えたりできません。名前は公開前に決めてください（[persistable型の要件とスキーマ変更の規則](../01_VerseLanguage/PersistableTypeRules.md)）。
 
-永続のweak_mapには、プロジェクト全体で個数の上限があります。項目ごとにmapを増やさず、1つのクラスにまとめましょう（[WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。
+永続のweak_mapには、プロジェクト全体で個数の上限があります。項目ごとにmapを増やさず、1つのクラスにまとめましょう（[weak_mapのキー選び](../01_VerseLanguage/WeakMapScopes.md)）。
 
 ## 関連
 - [セーブデータの読み書き](../01_VerseLanguage/SaveDataPatterns.md)

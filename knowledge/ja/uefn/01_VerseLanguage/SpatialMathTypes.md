@@ -86,7 +86,7 @@ FromXYZ<internal>(XYZ:tuple(float, float, float))<computes>:vector3 =
 
 `/Verse.org/SpatialMath`には、`DistanceForwardLeft`（水平距離）、`ReflectVector`、`MakeShortestRotationBetween`、`Slerp`、`GetYawPitchRollDegrees`などがあります。
 
-新しいコードは新しい方を基本にして、旧い型は境界で変換しましょう。保存データに旧い型のvector3を持っている場合は、v44.10の時点では型を変えないでください（[PersistableTypeRules](PersistableTypeRules.md)）。
+新しいコードは新しい方を基本にして、旧い型は境界で変換しましょう。保存データに旧い型のvector3を持っている場合は、v44.10の時点では型を変えないでください（[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)）。
 
 ### 6. ヨーの正の向きは`ArcTan(Left, Forward)`と逆
 `ArcTan(V.Left, V.Forward)`は、「前 = 0、左へ回ると正」の角度になります。LUFは右手系なので、上から見て反時計回りが正です。
@@ -173,4 +173,4 @@ rotation / transformはもともとpersistableではなく、vector2 / vector2i�
 新しいプロジェクトなら、3Dは`/Verse.org/SpatialMath`、UI用の2Dは`/UnrealEngine.com/Temporary/UI`だけを使うのがオススメです。
 
 ## 関連
-- [PersistableTypeRules](PersistableTypeRules.md)
+- [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)

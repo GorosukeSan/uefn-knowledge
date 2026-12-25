@@ -117,8 +117,8 @@ Set `Queryable` to false.
 - Expecting detection from a mesh with `Queryable = false`.
 
 ## Related
-- [Raycast](Raycast.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
-- [MeshPartHandle](MeshPartHandle.md)
+- [Casting a ray](Raycast.md)
+- [Designing area detection](VolumeZoneDesign.md)
+- [Finding out who was hit through a handle](MeshPartHandle.md)
 - [mesh_component](../../verse-api/Verse/mesh_component/README.md)
 - [FindOverlapHits](../../verse-api/Verse/entity/FindOverlapHits.md)

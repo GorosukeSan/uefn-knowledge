@@ -27,7 +27,7 @@ v43.xには移動速度を上げるAPIが無かったので、加速（ブース
 
 一定間隔の処理は、実際に経過した時間で積分してください。ガタつきを調べるときは、同じ値の毎回書き込みや、止まっている間の`MoveTo`の繰り返しも取り除きます。
 
-乗り込みの`TeleportTo`が足場やカメラ周りの当たりで失敗しないように、乗り物の台などの装飾メッシュは`NoCollision`にします（[TeleportAndStasis](TeleportAndStasis.md)の9）。
+乗り込みの`TeleportTo`が足場やカメラ周りの当たりで失敗しないように、乗り物の台などの装飾メッシュは`NoCollision`にします（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)の9）。
 
 また、椅子の予約などで`chair_device`をmapのキーや比較に使うと、比較できない型なのでエラーになります。位置など、別の手がかりで見分けてください。
 
@@ -68,7 +68,7 @@ v43.xのままの`Locomotion.SetSprintSpeed` / `Crouch.SetCrouchSpeed` / `Skydiv
 
 これらのcomponentが付いているのは`fort_player_character`です。自作のプレイヤーキャラクターのentity prefabで、`LocomotionComponent` / `SprintComponent` / `JumpComponent` / `CrouchComponent` / `SlideComponent` / `MantleComponent` / `SkydiveComponent` / `StrafeComponent` / `CosmeticLoadoutComponent`などをフィールドで持っています。Custom Player Character（Fort Player Template + Cosmetic API）は、v44.00のリリースノートでは正式版です。
 
-デフォルトのプレイヤーのentityには、v43.00では`fort_locomotion_component`がありませんでした。v44.10では、遊んでいるプレイヤーのentityにも付いていました（[WildlifeEntities](WildlifeEntities.md)の5）。使う前に、`FindDescendantComponents(fort_sprint_component)`などで有無を確かめてください。
+デフォルトのプレイヤーのentityには、v43.00では`fort_locomotion_component`がありませんでした。v44.10では、遊んでいるプレイヤーのentityにも付いていました（[野生動物をVerseから出す](WildlifeEntities.md)の5）。使う前に、`FindDescendantComponents(fort_sprint_component)`などで有無を確かめてください。
 
 また、v44.00でMovement ModulatorデバイスにVerse APIが追加されました。デバイス1台で、人ごとに倍率と時間を変えた加速を掛けられます。
 
@@ -103,7 +103,7 @@ boost_example := class(creative_device):
 
 `boost_example`を置いたデバイスがMovement Modulatorを参照して、3秒だけ1.5倍の速度にします。`ClearMovementSpeed`を呼べば、途中で速度の効果だけを外せます。
 
-なお、`fort_character.TeleportTo`には`/Verse.org/SpatialMath`版の多重定義が入りました（[TeleportAndStasis](TeleportAndStasis.md)）。
+なお、`fort_character.TeleportTo`には`/Verse.org/SpatialMath`版の多重定義が入りました（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)）。
 
 ### 4-2. v44.10のリリースノートに載った移動まわり
 
@@ -136,7 +136,7 @@ pawnは、プロジェクト設定 > Character Template ClassのPawn Selection�
 
 作り方は、entity prefabの親に`fort_player_character`を選び、`fort_cosmetic_loadout_component`の`CosmeticLoadout`に`OutfitCosmeticCategory`で使うアウトフィットを入れます。あとはプロジェクト設定で選ぶだけです。レベルにそのprefabを直接置く手もあります。
 
-ちなみに、Star Warsのフォース パワーは、ホットバーのアイテムとして扱えるentityです（[ItemsInventoryAndClassSetup](ItemsInventoryAndClassSetup.md)の12）。
+ちなみに、Star Warsのフォース パワーは、ホットバーのアイテムとして扱えるentityです（[アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)の12）。
 
 ### 5. 当たり判定付きの足場の持ち方
 
@@ -167,13 +167,13 @@ Movement Modulatorを使う場合は、デバイスを見えない場所に置�
 
 物理を有効にした島であれば、`fort_character`の`ApplyLinearImpulse`（N・s）/ `ApplyForce`（N）を使います。物理が無効だと何も起きません。
 
-2026年8月に試したときは、接地したままだと`ApplyForce`が効きませんでした。先にMovement Modulatorを`Activate`して浮かせ、`Sleep(0.1)`の後に`ApplyForce`すると飛びました。浮かせてから速度を与える点は、[TeleportAndStasis](TeleportAndStasis.md)の6と同じです。
+2026年8月に試したときは、接地したままだと`ApplyForce`が効きませんでした。先にMovement Modulatorを`Activate`して浮かせ、`Sleep(0.1)`の後に`ApplyForce`すると飛びました。浮かせてから速度を与える点は、[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)の6と同じです。
 
 ### 8. 椅子で運ばれる人と、見ている人では見え方が違う
 
 `chair_device`に座った人を`MoveTo`で動かすと、座っている本人には遅れなく見えます。2024年3月に試したときは、ほかの人の画面では少し遅れました。別のキャラの背中に乗せるような見た目は、第三者の画面でも見てください。
 
 ## 関連
-- [TeleportAndStasis](TeleportAndStasis.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)

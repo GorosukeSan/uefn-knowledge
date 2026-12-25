@@ -45,6 +45,6 @@
 - Raining particles over the whole island (around the player is enough).
 
 ## Related
-- [LightingAndNonLumen](LightingAndNonLumen.md)
-- [MobileRenderingChecklist](MobileRenderingChecklist.md)
+- [Lighting, Exposure and Per-Quality Switching](LightingAndNonLumen.md)
+- [Checklist for Things That Disappear, Get Coarse or Go Dark on Mobile](MobileRenderingChecklist.md)
 - Official: [Shadows of the Abbey](https://dev.epicgames.com/documentation/fortnite/shadows-of-the-abbey-island-in-fortnite)

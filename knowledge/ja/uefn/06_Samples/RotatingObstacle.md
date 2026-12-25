@@ -80,7 +80,7 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ```verse
                     Scale := vector3{}
 ```
-キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`のデフォルト値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
+キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`のデフォルト値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ### 同じ形のキーフレームは、forの戻り値で作る
 ```verse
@@ -145,12 +145,12 @@ Swing<public>():void =
 キーフレーム1個を`pingpong_keyframed_movement_playback_mode`で渡すと、行って戻るを繰り返します。`ease_in_out`にすると端でゆっくりになります。
 
 ## 気をつけること
-当たったら倒す、という判定はこのサンプルには入っていません。v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出さず、触覚のcomponentでは検出できません（[PerceptionApi](../02_SceneGraphDesign/PerceptionApi.md)）。
+当たったら倒す、という判定はこのサンプルには入っていません。v43.10 / v44.00では、keyframeで動かしたentityは衝突イベントを出さず、触覚のcomponentでは検出できません（[Perception API](../02_SceneGraphDesign/PerceptionApi.md)）。
 
-回る物でプレイヤーを押したい場合は、小道具移動装置を使います（[PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md)の4）。
+回る物でプレイヤーを押したい場合は、小道具移動装置を使います（[出現・消滅・浮遊の動きの演出](../03_UI_Presentation/PropMotionPresentation.md)の4）。
 
 ## 関連
 - [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md)
-- [PropMotionPresentation](../03_UI_Presentation/PropMotionPresentation.md)
-- [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)
-- [MovingPlatform](MovingPlatform.md)
+- [出現・消滅・浮遊の動きの演出](../03_UI_Presentation/PropMotionPresentation.md)
+- [Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)
+- [往復する足場](MovingPlatform.md)

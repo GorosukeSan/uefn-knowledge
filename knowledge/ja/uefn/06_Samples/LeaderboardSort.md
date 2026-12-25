@@ -151,7 +151,7 @@ SortByは`/UnrealEngine.com/Temporary`のモジュールにあります。名前
 
 同点のときの「元の順番」はmapに入った順、つまり最初の1点を取った順です。今の点に届いた順とは限りません。先に到達した人を上にしたい場合は、到達した時刻をscore_entryに持たせてください。
 
-プレイヤー名は、stringに変換せず、`LineText`に`agent`をそのまま渡します（[UITextLocalization](../03_UI_Presentation/UITextLocalization.md)の1）。
+プレイヤー名は、stringに変換せず、`LineText`に`agent`をそのまま渡します（[UIの文言とローカライズ](../03_UI_Presentation/UITextLocalization.md)の1）。
 
 ## 関連
 - [SortBy](../../verse-api/UnrealEngine/Temporary/README.md)

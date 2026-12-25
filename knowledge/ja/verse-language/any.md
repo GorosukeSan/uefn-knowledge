@@ -49,4 +49,4 @@ intとstringを混ぜた配列は`[]comparable`に推論されます。こちら
 ちなみに、anyは定義の名前に使えません（V3514）。
 
 ## 関連
-[comparable](comparable.md) ／ [void](void.md) ／ [where](where.md) ／ [subtype](subtype.md) ／ [EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)
+[comparable](comparable.md) ／ [void](void.md) ／ [where](where.md) ／ [subtype](subtype.md) ／ [比較・数値・文字列の落とし穴](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

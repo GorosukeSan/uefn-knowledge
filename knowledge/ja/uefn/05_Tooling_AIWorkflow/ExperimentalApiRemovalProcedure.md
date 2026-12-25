@@ -7,7 +7,7 @@
 
 experimentalの機能は、公開をブロックします。たとえば、本番の経路にScene Graphカメラがあると公開できません。v43.10では`fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier`が`epic_internal`（3593）になり、`AddModifier`の引数も`modifier(camera_state)`1つに変わりました（3509）。
 
-だからといってクラス本体を消すと、レベルに置いたcomponentが保存時に配置から外れてしまいます（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)の1）。順番に外していきましょう。
+だからといってクラス本体を消すと、レベルに置いたcomponentが保存時に配置から外れてしまいます（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)の1）。順番に外していきましょう。
 
 ### 1. 使用箇所はdigestから機械的に洗い出す
 
@@ -56,6 +56,6 @@ experimentalをオフにすると、該当クラスの`RemoveComponent`は`exclu
 使えなくなったクラスや`@editable`を、まとめて削除しないでください。experimentalの排除と無関係な修正は、同じロールバックの範囲に入れないようにします。「コードをロールバックできば戻る」と考えて、アセットをバックアップしないのも危険です。
 
 ## 関連
-- [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)（移行・削除の一般原則）
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)（class filter）
+- [移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)（移行・削除の一般原則）
+- [MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)（class filter）
 - [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)（43.10のカメラAPIの変更そのもの）

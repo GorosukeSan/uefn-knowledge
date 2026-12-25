@@ -85,7 +85,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
 ```
 Ordinary variables and maps in a component disappear when the session ends. A `weak_map(player, ...)` is treated as save data, and its value type must be `<persistable>`. It cannot be counted or enumerated, so it suits "read my own record" ([weak_map](../../verse-language/weak_map.md)).
 
-The saved type is a class rather than an `int` so fields can be added later ([PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md)).
+The saved type is a class rather than an `int` so fields can be added later ([Requirements for persistable types and rules for schema changes](../01_VerseLanguage/PersistableTypeRules.md)).
 
 #### Check IsActive first in every read and write
 ```verse
@@ -97,7 +97,7 @@ The saved type is a class rather than an `int` so fields can be added later ([Pe
 ```
 Touching a persistent map with a departed player as the key is a runtime error. With the check at the top of a `<decides>` function, the whole function fails for a departed player and callers have to handle it in an `if`.
 
-No record is not a failure; it returns 0. Failure is reserved for "you must not read this". So a first-time player pressing the button sees stage 0 ([SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md)).
+No record is not a failure; it returns 0. Failure is reserved for "you must not read this". So a first-time player pressing the button sees stage 0 ([Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md)).
 
 #### Make "only if further" a condition line
 ```verse
@@ -143,8 +143,8 @@ With defaults, existing saves can still be read. A field you forget to copy goes
 Keep an array of spawn points in stage order and move the player to index `LoadBestStage[Player] - 1`; arrays start at 0. A player with no record gets -1, so the array lookup fails and they can simply stay at the first spawn point. See [Teleport and stasis](../04_Gameplay_Platform/TeleportAndStasis.md).
 
 ## Anti-patterns
-- Removing, renaming or retyping saved fields after publishing. See [PersistableTypeRules](../01_VerseLanguage/PersistableTypeRules.md).
-- Adding one weak_map per value. The number of persistent maps is limited per project; put the values into one class. See [WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md).
+- Removing, renaming or retyping saved fields after publishing. See [Requirements for persistable types and rules for schema changes](../01_VerseLanguage/PersistableTypeRules.md).
+- Adding one weak_map per value. The number of persistent maps is limited per project; put the values into one class. See [Choosing a weak_map key](../01_VerseLanguage/WeakMapScopes.md).
 
 ## Related
 - [Reading and writing save data](../01_VerseLanguage/SaveDataPatterns.md)

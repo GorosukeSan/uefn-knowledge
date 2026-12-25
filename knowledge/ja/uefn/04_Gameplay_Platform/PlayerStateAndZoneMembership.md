@@ -153,7 +153,7 @@ Volumeごとに直接状態を付け外しすると、重なりで外れます�
 また、テストプレイヤーはダメージを受けず、playerでもありません。撃破・ダウン・チームをそれで確かめて「動いた」としないでください。撃破済み一覧と最後の1人フラグのような重なる状態を、別々の変数で持って別々の場所から書き換えるのも食い違いの元です。
 
 ## 関連
-- [PlayerJoinAndRoundLifecycle](PlayerJoinAndRoundLifecycle.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
+- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
 - [02_SceneGraphDesign/VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
 - [02_SceneGraphDesign/AbstractBaseAndKitPattern](../02_SceneGraphDesign/AbstractBaseAndKitPattern.md)

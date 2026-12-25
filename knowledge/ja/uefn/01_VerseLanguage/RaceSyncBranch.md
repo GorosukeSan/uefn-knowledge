@@ -161,7 +161,7 @@ OnSimulate<override>()<suspends>:void =
 ### 5. branchで裏に流す
 `branch:`は、関数の中だけで並べたい処理に使います。「N秒後に案内文を消す」のような段階内のサブタイマーに使うと、本体は待機を続けられます。呼び出し元のタスクが終わるかキャンセルされると、自動でキャンセルされます。
 
-branchを書いた関数が先に終わると、「Verse VMを使用」がオフのセッションではそこで止まり、オンのセッションでは呼び出し元のタスクが続く間は動き続けます（v44.10）。サブタイマーが終わる前に関数が戻る可能性がある場合は、`spawn`で始めてください（[ConcurrencyRules](ConcurrencyRules.md)の5）。
+branchを書いた関数が先に終わると、「Verse VMを使用」がオフのセッションではそこで止まり、オンのセッションでは呼び出し元のタスクが続く間は動き続けます（v44.10）。サブタイマーが終わる前に関数が戻る可能性がある場合は、`spawn`で始めてください（[並行処理の規則](ConcurrencyRules.md)の5）。
 
 ### 6. 長さが決まらない配列のどれか1つを待つ
 Verseのraceは書いた式しか並べられないので、配列の要素数ぶんのraceは直接書けません。そこで、配列を半分に分けながら再帰でraceします。
@@ -197,7 +197,7 @@ raceは、枝を上から順に開始します。ある枝が中断せずに終�
 
 syncには、中断する可能性がある枝が2つ以上必要です（3538）。4の書き方は両方がsuspendsなので大丈夫です。
 
-枝に直接書いた`return`は、関数全体から戻ります。次の書き方はビルドでエラーになります（[ConcurrencyRules](ConcurrencyRules.md)）。
+枝に直接書いた`return`は、関数全体から戻ります。次の書き方はビルドでエラーになります（[並行処理の規則](ConcurrencyRules.md)）。
 
 | 書き方 | エラー |
 |---|---|
@@ -205,12 +205,12 @@ syncには、中断する可能性がある枝が2つ以上必要です（3538�
 | loopの中のraceの枝の`break` | 3581 |
 | branchの中のreturn / break | 3556 |
 
-枝には書かずに、勝者の値を受け取って外で分岐しましょう。詳しくは[ConcurrencyRules](ConcurrencyRules.md)にまとめています。
+枝には書かずに、勝者の値を受け取って外で分岐しましょう。詳しくは[並行処理の規則](ConcurrencyRules.md)にまとめています。
 
 ## やりがちな失敗
 待機関数の失敗側を空にすると、raceがすぐ終わってしまいます。枝の中でHideやSignalをして、ほかの枝の完了条件を満たしてしまうのもよくある失敗です。後始末はraceの外で行ってください（2）。
 
 ## 関連
-- [ConcurrencyRules](ConcurrencyRules.md)
-- [DeferCleanup](DeferCleanup.md)
-- [CompileErrorCodes](CompileErrorCodes.md)
+- [並行処理の規則](ConcurrencyRules.md)
+- [deferによる後片付けの一元化](DeferCleanup.md)
+- [コンパイルエラー番号と回避策](CompileErrorCodes.md)

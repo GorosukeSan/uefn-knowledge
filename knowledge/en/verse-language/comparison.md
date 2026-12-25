@@ -68,4 +68,4 @@ compare_demo_device := class(creative_device):
 - Ordering strings (not available).
 
 ## Related
-[comparable](comparable.md) / [logic](logic.md) / [failure](failure.md) / [if](if.md) / [EqualityAndNumericPitfalls](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)
+[comparable](comparable.md) / [logic](logic.md) / [failure](failure.md) / [if](if.md) / [Pitfalls in comparison, numbers and strings](../uefn/01_VerseLanguage/EqualityAndNumericPitfalls.md)

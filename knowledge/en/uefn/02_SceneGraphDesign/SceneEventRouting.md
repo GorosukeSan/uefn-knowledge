@@ -79,7 +79,7 @@ NotifySelf():void =
 | Situation | Mechanism |
 |---|---|
 | The sender does not know the receiver, or receivers may grow (volume enter/exit, a result received by rewards, results screen and analytics, a price change received by a price display) | scene_event with SendUp / SendDown (receivers do not consume it) |
-| Exactly one receiver, and you only call a function | Walk ancestors / search the world and call directly ([ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)) |
+| Exactly one receiver, and you only call a function | Walk ancestors / search the world and call directly ([Finding a Manager / Registry and declaring dependencies](ManagerAndRegistryLookup.md)) |
 | Several receivers of the same kind under one parent, and only one specific one should act (for example two Widgets) | Collect them at startup with `FindDescendantComponents` and call directly (SendDown opens both; if the two live on different child entities, the close notification is consumed by whichever receives it first. For components on the same entity, both receive it even when one consumes it) |
 | Local one-to-one (Widget → target feature, and so on) | Plain `event(tuple(player, ...))` |
 | Anyone should be able to subscribe, including runtime-created entities | Give the manager component a public `event(T)` and use it **together with** the scene_event |
@@ -90,7 +90,7 @@ player_registry_component<public> := class<final_super>(component):
     StateChangedEvent<public>:event(tuple(player, []string)) = event(tuple(player, []string)){}
     # the scene_event goes to tagged entities; anyone can Await the event
 ```
-The receiver does `loop: Payload := Registry.StateChangedEvent.Await() ...` in `OnSimulate`. Since v43.00 your own `event(t)` can also be `Subscribe`d (a cancelable is returned; the callback is called at runtime and not after Cancel). Up to v42 this was impossible (3506) and you could only Await. When you subscribe, manage the cancelable by lifetime ([SubscriptionAndCancelables](SubscriptionAndCancelables.md)).
+The receiver does `loop: Payload := Registry.StateChangedEvent.Await() ...` in `OnSimulate`. Since v43.00 your own `event(t)` can also be `Subscribe`d (a cancelable is returned; the callback is called at runtime and not after Cancel). Up to v42 this was impossible (3506) and you could only Await. When you subscribe, manage the cancelable by lifetime ([Managing subscriptions and cancelables](SubscriptionAndCancelables.md)).
 
 ### 6. Carry the source to avoid receiving the wrong event
 If a Router that receives the same event type also exists among descendants, give the event a `SourceEntity` and handle it only when `Event.SourceEntity = Entity`.
@@ -99,7 +99,7 @@ If a Router that receives the same event type also exists among descendants, giv
 Collect them in one file per feature and comment each type with "direction (SendUp / SendDown), sender, receiver, whether it may be consumed".
 
 ### 8. A child rephrases and SendUps again (generic event → meaningful event)
-When you want the parent to see a meaningful event (area enter/exit) instead of a child entity's generic one (volume enter/exit), have the child component receive it in `OnReceive` and **SendUp it again as a different type** (without consuming it). Example: place a shared detection component ([VolumeZoneDesign](VolumeZoneDesign.md), 3) and a component holding the "area name" on each area's floor entity, rephrase `zone_entered_event` (only for its own volume) as `named_area_entered_event{Player, AreaName, Area}` and SendUp. The HUD component on the root entity that has all the floors as children receives it and shows the area name at the lower right for each player (see 3 in [03_UI_Presentation/FortniteHUDControl](../03_UI_Presentation/FortniteHUDControl.md)).
+When you want the parent to see a meaningful event (area enter/exit) instead of a child entity's generic one (volume enter/exit), have the child component receive it in `OnReceive` and **SendUp it again as a different type** (without consuming it). Example: place a shared detection component ([Designing area detection](VolumeZoneDesign.md), 3) and a component holding the "area name" on each area's floor entity, rephrase `zone_entered_event` (only for its own volume) as `named_area_entered_event{Player, AreaName, Area}` and SendUp. The HUD component on the root entity that has all the floors as children receives it and shows the area name at the lower right for each player (see 3 in [03_UI_Presentation/FortniteHUDControl](../03_UI_Presentation/FortniteHUDControl.md)).
 
 ```verse
 OnReceive<override>(SceneEvent:scene_event):logic =
@@ -120,7 +120,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 - Resolving the owner of a weapon or similar (a custom helper that walks ancestors to find the agent) only once at the top of OnSimulate (it fails before the item enters the inventory and stays dead). Resolve it again on every event.
 
 ## Related
-- [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [Finding a Manager / Registry and declaring dependencies](ManagerAndRegistryLookup.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [Designing area detection](VolumeZoneDesign.md)
 - [03_UI_Presentation/FortniteHUDControl](../03_UI_Presentation/FortniteHUDControl.md)

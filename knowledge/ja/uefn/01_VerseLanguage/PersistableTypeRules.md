@@ -6,7 +6,7 @@
 ## 最初に形がほぼ決まります
 永続データの型は、`class<final><persistable>`か、persistableなstruct / enumで作ります。セーブデータの形は公開した後に戻せないので、最初のリリースでほぼ確定してしまいます。
 
-条件は1つ外れるだけでもエラーになり、何を外したかでエラーの出方も変わります。entityやplayer、interfaceのような保存できない型を入れたくなることもあるので、型を作る前に一通り見ておきましょう。読み書きの入口の作り方は[SaveDataPatterns](SaveDataPatterns.md)で紹介しています。
+条件は1つ外れるだけでもエラーになり、何を外したかでエラーの出方も変わります。entityやplayer、interfaceのような保存できない型を入れたくなることもあるので、型を作る前に一通り見ておきましょう。読み書きの入口の作り方は[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)で紹介しています。
 
 ### 1. persistable classの要件
 | 要件 | 違反したとき |
@@ -30,7 +30,7 @@ profile_data := class<final><persistable>:
 ### 2. フィールドに使える型
 使えるのは、logic・int・float・string・char・char32と、それらのarray / map / option / tupleです。`<persistable>`の付いた自分のclass / struct / enumも入れられます。
 
-逆に、any・comparable・type・rational・関数型・weak_map・interface型は使えません。`<persistable>`の無いenum / class / structも同じで、すべてエラーです（`entity`を入れた場合は3662）。playerやentityへの参照も保存できないので、IDの文字列などに置き換えてあげてください（[SaveDataPatterns](SaveDataPatterns.md)）。
+逆に、any・comparable・type・rational・関数型・weak_map・interface型は使えません。`<persistable>`の無いenum / class / structも同じで、すべてエラーです（`entity`を入れた場合は3662）。playerやentityへの参照も保存できないので、IDの文字列などに置き換えてあげてください（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)）。
 
 ### 3. intは64ビットまで
 Verseのintは任意精度ですが、保存するときは64ビット符号付きになります。範囲外の値をシリアライズすると、実行時エラーになります。
@@ -91,7 +91,7 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 
 初めて来たプレイヤーには保存データが無いので、読むときは必ず「あれば使う、無ければデフォルト値」にしてください。全プレイヤー分が参加時に読み込まれるため、1人あたりのデータ量は抑えておきましょう。また、永続weak_mapは全体の読み取りや`set M = map{}`での全置換ができず、1エントリずつ扱います。
 
-persistent varの数は、プロジェクト全体で6個が上限です。そのうちクラス以外の値のweak_mapは3個までで、超えると3502になります（[WeakMapScopes](WeakMapScopes.md)）。単純な値をweak_mapごとに分けず、persistableクラス1つのフィールドとしてまとめて持つのがオススメです。
+persistent varの数は、プロジェクト全体で6個が上限です。そのうちクラス以外の値のweak_mapは3個までで、超えると3502になります（[weak_mapのキー選び](WeakMapScopes.md)）。単純な値をweak_mapごとに分けず、persistableクラス1つのフィールドとしてまとめて持つのがオススメです。
 
 ### 6. 公開後に変えられること・変えられないこと
 | 種類 | できる | できない |
@@ -106,7 +106,7 @@ persistent varの数は、プロジェクト全体で6個が上限です。そ�
 
 もし将来増える前提のデータなら、structではなくclassにして、バージョン用のフィールドとopen enumを用意しておくのがオススメです。足せる場所を最初に作っておくというわけです。
 
-v44.10からは、保存済みレコードの読み込み（デシリアライズ）に失敗すると、そのプレイヤーは参加にも失敗します。公開後に表の「できない」変更をして読み込めなくなると、レコードを持っている人が参加できなくなります（[SaveDataPatterns](SaveDataPatterns.md)の9）。
+v44.10からは、保存済みレコードの読み込み（デシリアライズ）に失敗すると、そのプレイヤーは参加にも失敗します。公開後に表の「できない」変更をして読み込めなくなると、レコードを持っている人が参加できなくなります（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)の9）。
 
 表の規則は公式ドキュメントに書かれているものです。「できない」変更はしない前提で設計してください。
 
@@ -116,6 +116,6 @@ v44.10からは、保存済みレコードの読み込み（デシリアライ�
 他にも、累積スコアを上限チェックなしで保存したり、「とりあえず」persistableにして後から外すつもりでいたりすると危ないです。
 
 ## 関連
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [WeakMapScopes](WeakMapScopes.md)
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
+- [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)
+- [weak_mapのキー選び](WeakMapScopes.md)
+- [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)

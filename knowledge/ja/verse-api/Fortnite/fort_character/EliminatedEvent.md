@@ -48,7 +48,7 @@ elimination_score_device := class(creative_device):
 ## サブスクライブは1人に1回
 復帰しても`fort_character`は同じ物で、サブスクライブも続きます。スポーンのたびにサブスクライブを足すと、1回倒されただけで関数が何回も呼ばれます。スポーンでサブスクライブする作りにするなら、前の`cancelable`を`Cancel`してから付け直してください。
 
-上の例が見ているのは、始まったときにいた人だけです。後から来た人は[fort_playspace](../fort_playspace/README.md)の`PlayerAddedEvent`で足します。入退場まで含めた完成形は[EliminationStreak](../../../uefn/06_Samples/EliminationStreak.md)にあります。
+上の例が見ているのは、始まったときにいた人だけです。後から来た人は[fort_playspace](../fort_playspace/README.md)の`PlayerAddedEvent`で足します。入退場まで含めた完成形は[倒した数の連続ボーナス](../../../uefn/06_Samples/EliminationStreak.md)にあります。
 
 ## 倒された体には触らない
 届いた後は`IsActive[]`が失敗し、体への操作の多くは、エラーも出ずに効きません。回復や移動は復帰してから行います（[復帰の待ち方](IsActive.md)）。v44.00で試したときは、6秒後には復帰していました。

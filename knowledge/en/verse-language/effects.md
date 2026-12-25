@@ -89,4 +89,4 @@ effects_demo_device := class(creative_device):
 - Writing only `<decides>`.
 
 ## Related
-[computes](computes.md) / [reads](reads.md) / [writes](writes.md) / [allocates](allocates.md) / [transacts](transacts.md) / [converges](converges.md) / [decides](decides.md) / [suspends](suspends.md) / [predicts](predicts.md) / [failure](failure.md) / [EffectSpecifiersAndNoRollback](../uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md)
+[computes](computes.md) / [reads](reads.md) / [writes](writes.md) / [allocates](allocates.md) / [transacts](transacts.md) / [converges](converges.md) / [decides](decides.md) / [suspends](suspends.md) / [predicts](predicts.md) / [failure](failure.md) / [Effect specifiers and no_rollback](../uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md)

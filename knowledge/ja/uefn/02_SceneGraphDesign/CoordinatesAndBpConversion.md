@@ -91,7 +91,7 @@ MCPで読んだ座標をそのまま入れられるようにして、Yの符号�
 
 実行中のVerseでも、`SetGlobalTransform`はワールド、`LocalTransform`は親相対です。v44.00のセッションで、親(100,2000,0)の子をGlobalの(150,2000,30)に置くと、Localは(50,0,30)になりました。
 
-また、`LocalTransform`は「親、または`SetOrigin`で指定したorigin」が基準です。entity自身が`origin`を実装しているので、別のentityをoriginにできます。その場合は、そのentityのglobal transformからの相対になります（[RuntimeEntityConstruction](RuntimeEntityConstruction.md)の4）。v43.12までは、`entity_origin{Entity := X}`が必要でした。
+また、`LocalTransform`は「親、または`SetOrigin`で指定したorigin」が基準です。entity自身が`origin`を実装しているので、別のentityをoriginにできます。その場合は、そのentityのglobal transformからの相対になります（[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)の4）。v43.12までは、`entity_origin{Entity := X}`が必要でした。
 
 ### 5. prefabの子は`GetEntityTransform`で(0,0,0)になる
 prefab内の子の位置は、`GetEntityTransform`では0に見えます。実際の相対位置は、`transform_component`の`LocalTransform`で読んでください。配置したインスタンス側で確かめるのが確実です。
@@ -106,4 +106,4 @@ prefab内の子の位置は、`GetEntityTransform`では0に見えます。実�
 ## 関連
 - [01_VerseLanguage/SpatialMathTypes](../01_VerseLanguage/SpatialMathTypes.md)
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)

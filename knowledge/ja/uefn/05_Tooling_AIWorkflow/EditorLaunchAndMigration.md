@@ -40,7 +40,7 @@
 
 マテリアルのテクスチャのような参照先も一緒に移るので、Reference Viewerで確かめましょう。Asset Reportでチェックを外すと、壊れたコンテンツになる可能性があります（移行先に同じものがあれば、外してよいことが多いです）。
 
-UEFNが認識しない型を持ち込むと「未対応のアセットの型」として残り、セッションのテストができないことがあります。その場合は消してください。移行が終わったら、UEFNの検証を通します（[CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)）。
+UEFNが認識しない型を持ち込むと「未対応のアセットの型」として残り、セッションのテストができないことがあります。その場合は消してください。移行が終わったら、UEFNの検証を通します（[チェックインが止まる原因](CheckinBlockersAndValidation.md)）。
 
 ## やってしまいがちなこと
 
@@ -49,5 +49,5 @@ UEFNが認識しない型を持ち込むと「未対応のアセットの型」�
 起動の引数では、`-ABSLOG`の拡張子は`.log`か`.txt`にします。スクリプトから`-unattended`なしで起動すると、ダイアログで止まります。
 
 ## 関連
-- [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)、[AutomationToolSecurity](AutomationToolSecurity.md)、[PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)
+- [チェックインが止まる原因](CheckinBlockersAndValidation.md)、[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)、[島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](PerformanceMemoryAndProfiling.md)
 - 公式ドキュメント（2026-12-17時点）: [起動パラメータ](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite)、[アセットの移行](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)

@@ -39,4 +39,4 @@ version_demo_device := class(creative_device):
 コンパイラーのソースでは、抽象関数やoverrideの版指定が型や親と矛盾すると、V3700 / V3703を出す作りになっています。
 
 ## 関連
-[experimental](experimental.md) ／ [deprecated](deprecated.md) ／ [NameResolutionAndModules](../uefn/01_VerseLanguage/NameResolutionAndModules.md)
+[experimental](experimental.md) ／ [deprecated](deprecated.md) ／ [名前衝突・モジュール公開・ファイル名の一意性](../uefn/01_VerseLanguage/NameResolutionAndModules.md)

@@ -37,5 +37,5 @@ Fortniteのアセットは、読み取り専用の索引がUEFNに入ってい�
 - ブランドのアセットをAI検索で探そうとする（名前で探してください）。
 
 ## 関連
-- [McpCapabilityMatrix](McpCapabilityMatrix.md)
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)
 - 公式ドキュメント（2026-12-17時点）: [Semantic Search](https://dev.epicgames.com/documentation/fortnite/semantic-search-in-fortnite)

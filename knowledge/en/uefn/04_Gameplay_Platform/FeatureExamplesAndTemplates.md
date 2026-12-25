@@ -4,13 +4,13 @@
 > Applies to: UEFN v44.10
 
 ## Problem / Background
-- If you do not know which template demonstrates what, you rebuild from scratch. Templates show mechanics and are not meant to be published as they are (similar islands get less exposure in Discover, see [PublishDiscoverAndPayouts](PublishDiscoverAndPayouts.md)).
+- If you do not know which template demonstrates what, you rebuild from scratch. Templates show mechanics and are not meant to be published as they are (similar islands get less exposure in Discover, see [Publishing flow, Discover ranking and revenue](PublishDiscoverAndPayouts.md)).
 
 ## Solution
 
 ### 1. Entry points
 - **Creative**: Use Console at the golden rift → + Create New under Game Creation → the **Template Islands** tab of Select Type. Types such as zone wars, box fight and escape islands; some come with tutorials.
-- **UEFN**: **Feature Examples** (features) and Game Examples (games) in the Project Browser. For starters with brand assets see [BrandIslands](BrandIslands.md).
+- **UEFN**: **Feature Examples** (features) and Game Examples (games) in the Project Browser. For starters with brand assets see [Brand islands](BrandIslands.md).
 
 ### 2. Feature Examples
 Intro to UEFN (asset museum), Animation (Animated Mesh device, Control Rig, Sequencer), Creative Playset, Day Sequence, Lighting, Scene Graph, Shadows of the Abbey (high-fidelity, memory-efficient environment), Talisman MetaHuman (MetaHuman import and Marvelous Designer clothing), User Interfaces, Verse Device (Verse Commander), VFX (Lava Cave), Modeling, Materials, Landscape, Greyboxing 101, Character, Cameras and NPCs.
@@ -29,7 +29,7 @@ Intro to UEFN (asset museum), Animation (Animated Mesh device, Control Rig, Sequ
 | Talisman: Environment | How to build a high-fidelity environment |
 | Triad Infiltration | Asymmetric three-team fight over an objective |
 | Village Starter | How to build your own game mode |
-| Verse - Procedural Building | A building system written entirely in Verse ([ProceduralBuildingVoxelTemplate](ProceduralBuildingVoxelTemplate.md)) |
+| Verse - Procedural Building | A building system written entirely in Verse ([A building system written only in Verse](ProceduralBuildingVoxelTemplate.md)) |
 
 ### 4. Photosensitivity
 - The official Game Examples page sets this rule: no element may **flash more than 3 times per second** (up to 6 light/dark changes per second).

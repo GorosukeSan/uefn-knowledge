@@ -21,11 +21,11 @@ Where to switch: the three-dot icon to the right of "Launch Session" on the tool
 ### 2. Differences
 | Item | BPVM | VerseVM |
 |---|---|---|
-| Speed (`profile` in a v44.00 live session; → [VersePerformancePatterns](VersePerformancePatterns.md)) | Empty loop 440 ns, creating a class 9,707 ns, `spawn` 11,191 ns, string comparison 7,080 ns | 196 ns, 881 ns, 1,417 ns, 507 ns |
-| Range of int (→ [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)) | 64-bit; overflow is a runtime error | Arbitrary precision |
+| Speed (`profile` in a v44.00 live session; → [Processing time by way of writing in Verse](VersePerformancePatterns.md)) | Empty loop 440 ns, creating a class 9,707 ns, `spawn` 11,191 ns, string comparison 7,080 ns | 196 ns, 881 ns, 1,417 ns, 507 ns |
+| Range of int (→ [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)) | 64-bit; overflow is a runtime error | Arbitrary precision |
 | Function-scope `defer` in an arm cancelled by race | Does not run if stopped while waiting in a `race`, `sync` or `rush` written in the same function (v44.10). Otherwise runs | Runs. Order is winning arm → losing arm (last written first) |
-| Starting of losing race arms (→ [ConcurrencyRules](ConcurrencyRules.md)) | Not started | Not started |
-| The function containing a `branch` ends before the caller's task (v44.10; → section 5 of [ConcurrencyRules](ConcurrencyRules.md)) | The `branch` work stops when the function ends | It keeps running while the caller's task continues |
+| Starting of losing race arms (→ [Concurrency rules](ConcurrencyRules.md)) | Not started | Not started |
+| The function containing a `branch` ends before the caller's task (v44.10; → section 5 of [Concurrency rules](ConcurrencyRules.md)) | The `branch` work stops when the function ends | It keeps running while the caller's task continues |
 | Result of a subscribed function, read right after leaving a `race` whose `Await` arm won through `Signal` (v44.10) | Not called yet | Already called |
 | Default `A` of `color_alpha{}` (v44.10) | 0.0 | 1.0 |
 | Verse debugger (alpha) | Not available | Available |
@@ -34,7 +34,7 @@ Where to switch: the three-dot icon to the right of "Launch Session" on the tool
 ### 3. Writing code that gives the same result on both VMs
 - Keep ints within the 64-bit range (cap them with `Min`).
 - Start work that must outlast the function with `spawn`, not `branch`. Use `branch` for work that only runs alongside the rest of the function, and rely neither on it stopping at the end of the function nor on it continuing.
-- Do not write `race`, `sync` or `rush` directly in a function that has a `defer`. Move it into its own function and call that, and the `defer` runs on either VM even when stopped midway. Putting the cleanup after the race is another option (→ [DeferCleanup](DeferCleanup.md), [RaceSyncBranch](RaceSyncBranch.md)).
+- Do not write `race`, `sync` or `rush` directly in a function that has a `defer`. Move it into its own function and call that, and the `defer` runs on either VM even when stopped midway. Putting the cleanup after the race is another option (→ [Centralizing cleanup with defer](DeferCleanup.md), [Using race / sync / branch and where they bite](RaceSyncBranch.md)).
 - Estimate cost with the BPVM numbers (match the slower one). Do not create classes, `spawn` or compare strings many times every frame.
 - Always record the VM with a live-session result (for example "v44.00, VerseVM").
 
@@ -66,7 +66,7 @@ capture_component<public> := class<final_super>(component):
 - Drawing a conclusion about speed from measurements on only one VM.
 
 ## Related
-- [VersePerformancePatterns](VersePerformancePatterns.md)
-- [EqualityAndNumericPitfalls](EqualityAndNumericPitfalls.md)
-- [DeferCleanup](DeferCleanup.md)
-- [SaveDataPatterns](SaveDataPatterns.md)
+- [Processing time by way of writing in Verse](VersePerformancePatterns.md)
+- [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)
+- [Centralizing cleanup with defer](DeferCleanup.md)
+- [Reading, writing and changing the schema of save data](SaveDataPatterns.md)

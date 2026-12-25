@@ -67,7 +67,7 @@ Hiding everything with `creative_hud_identifier_all` also removes interaction pr
 
 `mimimap` and `shileds` are misspelled names that were left in. On v43.00, the correctly spelled `minimap` and `shields` were enough to hide those parts.
 
-Player names above heads are not in this list. See [FortniteHUDControl](../../../uefn/03_UI_Presentation/FortniteHUDControl.md) for detailed usage.
+Player names above heads are not in this list. See [Controlling the Standard Fortnite HUD](../../../uefn/03_UI_Presentation/FortniteHUDControl.md) for detailed usage.
 
 ## Declaration
 ```verse

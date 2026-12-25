@@ -157,7 +157,7 @@ death_watch_component<public> := class<final_super>(component):
 - Known limitations (v44.00 release notes): Fortnite health (`fort_health` etc.) does not work on entities other than NPC templates. Some weapons do not damage entities. Damage over time (DoT) hits only once, when it is applied.
 
 ### 6. Wildlife
-- Wildlife (subclasses of `wildlife_template`) has one health pool in `HealthComponent` ([WildlifeEntities](WildlifeEntities.md)).
+- Wildlife (subclasses of `wildlife_template`) has one health pool in `HealthComponent` ([Spawning wildlife from Verse](WildlifeEntities.md)).
 - When a damage_event was sent with `SendDown`, there were times when health decreased though consumed was false, and times when it did not decrease though consumed was true. Do not rely on consumed. Judge by the before/after difference of the pool's `CurrentValue`.
 - Known limitations (v44.00 release notes): `AddHealthPool` / `RemoveHealthPool` do not work on wildlife, and shields do not absorb damage. For wildlife, only read the pool values.
 
@@ -222,6 +222,6 @@ trap_demo_device := class(creative_device):
 - Setting pools of placed entities in Details (cannot be set in v44.00, and saved values are discarded).
 
 ## Related
-- [WildlifeEntities](WildlifeEntities.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
+- [Spawning wildlife from Verse](WildlifeEntities.md)
+- [API migration when updating UEFN versions](ApiVersionMigration.md)
 - [01_VerseLanguage/ApiBehaviorGotchas](../01_VerseLanguage/ApiBehaviorGotchas.md)

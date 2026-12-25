@@ -1,6 +1,6 @@
 # event と task の意味（Signal はキューされない）
 
-> 要約: Signalしたはずなのに相手が起きない、というときのページです。`event(t)`は通知をためておく箱ではないので、誰もAwaitしていないときのSignalは消えます。応答を待つ書き方と、`task(t)`をAwaitするときの注意を紹介します（AwaitループとSubscribeは[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。
+> 要約: Signalしたはずなのに相手が起きない、というときのページです。`event(t)`は通知をためておく箱ではないので、誰もAwaitしていないときのSignalは消えます。応答を待つ書き方と、`task(t)`をAwaitするときの注意を紹介します（AwaitループとSubscribeは[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。
 > 対象: UEFN v43.00
 
 ## よくある困りごと
@@ -9,7 +9,7 @@
 また、1回のSignalでは、それまでにAwaitしていた全員が起きます。「1人だけ起こす」という使い方はできません。
 
 ### 1. Signalはためておかれない
-誰もAwaitしていないときのSignalは捨てられます。取りこぼしてはいけない通知は、状態（変数）に記録してからSignalして、待つ側は起きたときに状態を読むようにしましょう。[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の4にある「実行中に来た要求は自然に無視される」は、この性質を利用しています。
+誰もAwaitしていないときのSignalは捨てられます。取りこぼしてはいけない通知は、状態（変数）に記録してからSignalして、待つ側は起きたときに状態を読むようにしましょう。[自前eventの待ち方](CustomEventsAndAwaitLoops.md)の4にある「実行中に来た要求は自然に無視される」は、この性質を利用しています。
 
 `Signal`の最中に新しく`Await`したタスクは、そのSignalでは起きず、次のSignalまで待ちます。v43以降は、Subscribeしたコールバックも`signalable.Signal`の中で同期的に呼ばれるので、`Signal`の直後にはコールバックが書いた値が見えます。
 
@@ -50,7 +50,7 @@ price_query_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-「spawnした処理が呼び出し元より遅れて走る」ように見えるのは、最初の待機より後の部分の話です（→ [SpawnGenerationGuard](SpawnGenerationGuard.md)の4）。最初の待機より前は、同期的に走ります。
+「spawnした処理が呼び出し元より遅れて走る」ように見えるのは、最初の待機より後の部分の話です（→ [spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)の4）。最初の待機より前は、同期的に走ります。
 
 ### 3. 送る側と受ける側の権限を型で分ける
 `event(t)`は`awaitable(t)`と`signalable(t)`（v43以降は`listenable(t)`も）を実装しています。受ける側には`awaitable(t)`か`listenable(t)`、送る側には`signalable(t)`として渡してあげると、受ける側からSignalするような間違いは3506になります。どれも標準モジュールにある型なので、同じ名前を自分で宣言すると曖昧エラーになります。
@@ -83,7 +83,7 @@ counter_component<public> := class<final_super>(component):
 
 `awaitable`は`/Verse.org/Concurrency`にあるので、そのusingが必要です。
 
-外に公開するイベントを、外からSignalできないようにしたいときは`MakeProxyListenable`を使います（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の3）。proxyのAwaitやSubscribeは、元のeventと同じタイミングで値を受け取ります。
+外に公開するイベントを、外からSignalできないようにしたいときは`MakeProxyListenable`を使います（→ [自前eventの待ち方](CustomEventsAndAwaitLoops.md)の3）。proxyのAwaitやSubscribeは、元のeventと同じタイミングで値を受け取ります。
 
 ### 4. `task(t)`
 `task(t)`は`spawn`からしか手に入りません（`T:task(int) = spawn{Compute()}`）。1つのtaskは複数の場所からAwaitでき、完了すると先に待った順に再開します。完了した後のtaskにAwaitしても同じ値がすぐ返るので、何度呼んでも大丈夫です。
@@ -129,7 +129,7 @@ job_component<public> := class<final_super>(component):
 （型チェック済み・v44.10）
 
 ### 5. 状態の共有とサブスクライブ
-複数のハンドラを登録したいときは、v43から`event`の`Subscribe`が使えます（→ [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。Book of Verseに出てくる`subscribable_event`は`<epic_internal>`なので使えません。
+複数のハンドラを登録したいときは、v43から`event`の`Subscribe`が使えます（→ [自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。Book of Verseに出てくる`subscribable_event`は`<epic_internal>`なので使えません。
 
 一度Signalしたら、後から来た待ち手もすぐに返すイベント（sticky型）は、v43.00のdigestにはありません。今は`var Done:logic`と`event`を組み合わせて自作します。
 
@@ -143,7 +143,7 @@ job_component<public> := class<final_super>(component):
 
 入口には「受け付けたら必ず完了する」という約束を、インターフェースのコメントに書いておきましょう。方式がいくつかあるなら呼ぶ側に引数で選んでもらい、入口の内側に「途中」の状態を持たせます。
 
-また、イベント中のように排他にしたい状態の印は、最初の呼び出しの中で、待ちに入る前に付けてください。`Sleep(0.0)`の後に付けると、その1フレームの間に別の流れが判定を通り抜けます（→ [FrameTimingAndSleep](FrameTimingAndSleep.md)の8）。
+また、イベント中のように排他にしたい状態の印は、最初の呼び出しの中で、待ちに入る前に付けてください。`Sleep(0.0)`の後に付けると、その1フレームの間に別の流れが判定を通り抜けます（→ [同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)の8）。
 
 ### 8. 続けて何度も変化するときは、`Subscribe`で受けて列に積む
 1つの処理の中で、状態が何度も続けて変わることがあります。`Await`からすぐ次の`Await`へ戻るだけのループなら、v44.10のセッションでは、続けて3回Signalしても3回とも届きました。ただ、報告の途中に`Sleep`などの別の待ちが入ると、その間のSignalを取りこぼします（→ 1）。

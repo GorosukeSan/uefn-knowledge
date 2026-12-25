@@ -20,7 +20,7 @@ CompileWidgetBlueprintがtrueでBuildAllの診断が0件でも、保存時やセ
 | ウィジェット置換後の残骸 | 置き換え前のクラス固有プロパティ（効果音等）が残っています | 置換後にデフォルト値へリセットし、保存後の検証まで確認します |
 | `cook_failure`（Failed import for entity） | 削除したentityを他のパッケージが参照したままです | 参照を外して保存し直します。`.uasset`に削除済みの名前が残っていないかgrepします |
 | `invalid class export ... BlueprintGeneratedClass` | `EP_*`（Fort Exposed Asset）prefabを汎用AssetToolsで複製・移動しました | EP prefabは汎用ツールで複製しません。3D UMGはWidget BPから生成される`*_entity`クラスを直接使います |
-| 「実験的機能です。削除してから公開してください」 | Scene Graphカメラ等のexperimental機能です | カメラデバイスへ置き換えます（[CameraDevicesForPublishing](CameraDevicesForPublishing.md)） |
+| 「実験的機能です。削除してから公開してください」 | Scene Graphカメラ等のexperimental機能です | カメラデバイスへ置き換えます（[カメラの公開可否](CameraDevicesForPublishing.md)） |
 
 保存したら、出力ログの`LogValkyrieValidation: Error`を確認します。問題の参照文字列が`.uasset`に残っていないかも、grepしておきましょう。
 
@@ -32,14 +32,14 @@ PushChangesが「検証に失敗しました」で止まったら、エディタ
 
 セッションのクックの失敗（cook_failure）は、`LogsToolset.GetLogEntries`を使います（v44.10では`Engine.LogSubsystem.GetLogEntries`）。`LogValkyrieSummary: (Server Summary|Failed)|cook_failure|Script error|Session -> Fail`で絞ると見つかります。成功は"Successfully activated content on all platforms"です。エディタのBuildAllは通るのにクックだけ3506になる例は、[03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)の10にあります。
 
-MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD不足の警告は、公開を止めません。ただし、チェックイン時のWorld Partition検証（データレイヤー外参照・空間ロード参照）は別物で、チェックインが止まります（[WorldPartitionAndDataLayers](WorldPartitionAndDataLayers.md)）。
+MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD不足の警告は、公開を止めません。ただし、チェックイン時のWorld Partition検証（データレイヤー外参照・空間ロード参照）は別物で、チェックインが止まります（[World Partition・データレイヤー・空間ロード](WorldPartitionAndDataLayers.md)）。
 
 ### 1.1配置した設定の「未設定」と「空の参照」
 
 | 状態 | エディタの見え方 | 起きること | 直し方 |
 |---|---|---|---|
 | 必須の`@editable`（デフォルト値なし）に値が入っていない | 数値は0に見えます（MCPの読み取りも0） | 検証で「未初期化のプロパティ」と出て、セッションが始まりません。BuildAllは通ります | 0でよいときも一度入力します。0から0への書き込みは保存データに残らなかったので、別の値を入れてから0に戻します |
-| 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、Verseが止まります（止まる範囲は[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10） | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
+| 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、Verseが止まります（止まる範囲は[並行処理の規則](../01_VerseLanguage/ConcurrencyRules.md)の10） | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
 | ゲームが動いている間に、必須の欄を持つcomponentをエディタで足した | 足せます | 値を入れる前の空の状態が動いているゲームに伝わり、`Attempt to read a NULL value`でVerseが止まります | 足す前にゲームを止めます（MCPなら`StopGame`） |
 
 前の2つは、`.uasset`を読めば分かります。未設定の欄は保存データに欄の名前ごと無く、空の参照は名前があって中身が0です。保存の後に機械で点検できます。
@@ -119,8 +119,8 @@ Verseを作り直すと、ロック中のentityの部品が、古いクラスの
 「BuildAllが0件」で公開できると判断する、使っていないテストレベルを放置する、ビルドエラーのまま保存する。どれも上で紹介したトラブルにつながります。
 
 ## 関連
-- [WorldPartitionAndDataLayers](WorldPartitionAndDataLayers.md)
-- [CameraDevicesForPublishing](CameraDevicesForPublishing.md)
+- [World Partition・データレイヤー・空間ロード](WorldPartitionAndDataLayers.md)
+- [カメラの公開可否](CameraDevicesForPublishing.md)
 - [05_Tooling_AIWorkflow/VerseBuildAndSaveSafety](../05_Tooling_AIWorkflow/VerseBuildAndSaveSafety.md)
 - [05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)
 - [05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)

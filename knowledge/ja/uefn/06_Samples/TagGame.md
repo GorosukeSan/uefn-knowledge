@@ -97,7 +97,7 @@ tag_game_component<public> := class<final_super>(component):
             Gap := Distance(TaggerSpot, Spot)
             Gap <= NearestDistance
 ```
-2人のキャラクターのentityの位置を比べて、近ければ触れたとみなします。鬼に当たり判定のメッシュを付ける方法もありますが、復帰すると体のentityが別の物になるので、そのたびに付け直しが要ります（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。距離なら、毎回今の体を取り直すだけです。
+2人のキャラクターのentityの位置を比べて、近ければ触れたとみなします。鬼に当たり判定のメッシュを付ける方法もありますが、復帰すると体のentityが別の物になるので、そのたびに付け直しが要ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。距離なら、毎回今の体を取り直すだけです。
 
 `NearestDistance`は`TouchDistance`から始まり、近い人が見つかるたびに縮みます。「届く距離か」と「今までで一番近いか」を、1つの比較で済ませています。2人が同時に届いていても、近い方の1人だけが鬼になります。
 
@@ -172,7 +172,7 @@ tagger_notice_component<public> := class<final_super>(component):
     OnTaggerChanged<private>(Tagger:player):void =
         MessageDevice.Show(Tagger, TaggerText, ?DisplayTime := 3.0)
 ```
-ほかの人からも鬼が分かるようにする場合は、鬼の頭上に明かりを付ける形が使えます。体に付けた物は復帰で外れるので、付け直しまで入った[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)のサンプルを元にしてください。
+ほかの人からも鬼が分かるようにする場合は、鬼の頭上に明かりを付ける形が使えます。体に付けた物は復帰で外れるので、付け直しまで入った[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)のサンプルを元にしてください。
 
 ### 時間が来たら、鬼だった人の負けにしたい
 `OnSimulate`を差し替えて、残りを足します。
@@ -246,10 +246,10 @@ tagger_notice_component<public> := class<final_super>(component):
 `SubscribeRoundStarted`に渡した関数は、ラウンドが終わると止められます。`loop`を抜ける条件を自分で書く必要はありません。
 
 ## 気をつけること
-- 1人だけのときは、その人が鬼になって、誰も捕まえられないまま続きます。人数がそろってから始めるなら[CountdownStart](CountdownStart.md)と組み合わせてください。
+- 1人だけのときは、その人が鬼になって、誰も捕まえられないまま続きます。人数がそろってから始めるなら[人数がそろったらカウントダウンして開始する](CountdownStart.md)と組み合わせてください。
 - 途中参加の人は、次の確認から逃げる側に入ります。
 - `CheckSeconds`を長くすると、確認と確認の間にすれ違った人を取りこぼします。
-- `GetPlayers()`には、観戦で入った人も含まれます。観戦中の人はキャラクターを持たないので、鬼に選ばれると誰も捕まりません。観戦のある島では、`Players`を遊んでいる人だけに絞ってください（[PlayerJoinAndRoundLifecycle](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の11）。
+- `GetPlayers()`には、観戦で入った人も含まれます。観戦中の人はキャラクターを持たないので、鬼に選ばれると誰も捕まりません。観戦のある島では、`Players`を遊んでいる人だけに絞ってください（[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の11）。
 
 ## 関連
 - [人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)

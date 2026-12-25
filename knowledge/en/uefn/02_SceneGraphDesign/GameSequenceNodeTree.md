@@ -79,6 +79,6 @@ The mode-selection component holds no input; a UI button calls `Select(Mode:enti
 - Polling conditions every frame.
 
 ## Related
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
+- [The Step pattern for game loops](GameLoopStepPattern.md)
+- [Consuming a scene_event](SceneEventConsumption.md)
+- [System / Kit folder and module convention](SystemKitFolderConvention.md)

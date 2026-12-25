@@ -1,6 +1,6 @@
 # UEFN's Python environment (sys.path, startup scripts, ways to pass code, stubs, what the unreal module has)
 
-> Summary: What in-editor Python in UEFN puts on `sys.path`, whether it reads the project's `Content/Python` and `init_unreal.py`, which routes (the `py` command, MCP's `execute_python`) receive code, and how to look up API names (query the huge stub with MCP's search tools). The project's `Content/Python` is not on `sys.path`, so you cannot plan on an `init_unreal.py` running at startup. For basic usage see [UefnPythonBasics](UefnPythonBasics.md), for type correspondence [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md), and for editing APIs [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md).
+> Summary: What in-editor Python in UEFN puts on `sys.path`, whether it reads the project's `Content/Python` and `init_unreal.py`, which routes (the `py` command, MCP's `execute_python`) receive code, and how to look up API names (query the huge stub with MCP's search tools). The project's `Content/Python` is not on `sys.path`, so you cannot plan on an `init_unreal.py` running at startup. For basic usage see [UEFN Python basics and constraints](UefnPythonBasics.md), for type correspondence [How Unreal Python maps reflection](UnrealPythonReflectionModel.md), and for editing APIs [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md).
 > Applies to: UEFN v43.12
 
 ## Problem / Background
@@ -17,7 +17,7 @@
 
 ### 2. What goes on sys.path
 - `sys.path` holds only the bundled Python's standard library and the engine plugins' `Content/Python` (PythonScriptPlugin, ToolsetRegistry, EditorToolset, AnimationAssistantToolset, MetaSoundToolset, GeometryToolset). **Neither the project's `Content/Python` nor the user folder's `Python` is on it.**
-- To import your own modules, add to `sys.path` yourself (the module-cache countermeasure in [UefnPythonBasics](UefnPythonBasics.md)).
+- To import your own modules, add to `sys.path` yourself (the module-cache countermeasure in [UEFN Python basics and constraints](UefnPythonBasics.md)).
 
 ### 3. Startup scripts
 - Since the project's folder is not on `sys.path` (2 above), plan on the basis that **an `init_unreal.py` placed in the project does not run at startup**.
@@ -26,7 +26,7 @@
 ### 4. Ways to pass code
 | Route | UEFN |
 |---|---|
-| `py <code or file.py args>` in the Output Log / console | Works ([UefnPythonBasics](UefnPythonBasics.md)) |
+| `py <code or file.py args>` in the Output Log / console | Works ([UEFN Python basics and constraints](UefnPythonBasics.md)) |
 | `unreal.PythonScriptLibrary` (`execute_python_command`, `execute_python_command_ex`, `add_additional_path`, ...) | Exists |
 | MCP `PythonScriptingTools.execute_python` | The main route |
 - The command-line `-ExecutePythonScript` and remote execution are not used, because the worker does not control UEFN's launch and the settings are not visible from Python. Use MCP's `execute_python`.
@@ -39,9 +39,9 @@ From the body of `read_me` on UEFN v43.12 and results of running code in the edi
 - When the editor shows LUF, `luf` is in the namespace. `unreal.Vector` / `Rotator` / `Transform` **always stay in the engine's FRU (forward, right, up)**, with no automatic conversion. Convert coordinates shown to people or matched with Verse using `luf.vector_from_luf(left, up, forward)`, `luf.vector_as_luf(v)` (return value x=Left, y=Up, z=Forward), `luf.rotator_from_luf(...)` and `luf.rotator_as_luf(r)`. For scale use `is_scale=True` (do not flip signs).
 - It checks the code before running and **rejects without running a single line** if it contains any of the following:
   - Imports not at top level (not only inside functions: an import inside `try:` is also rejected with "imports must be at the top level of the script"), and `from x import *`.
-  - `time.sleep` (even on a line that is never run, inside `if False:`, it is rejected with "Rejected: line 3, 'time.sleep(...)' blocks ..."). On v44.00, `subprocess.run`, `requests.get` and the like are also rejected before running ([UefnPythonBasics](UefnPythonBasics.md)). Use `await asyncio.sleep(...)` and `await toolset_registry.execute_tool(...)` instead.
+  - `time.sleep` (even on a line that is never run, inside `if False:`, it is rejected with "Rejected: line 3, 'time.sleep(...)' blocks ..."). On v44.00, `subprocess.run`, `requests.get` and the like are also rejected before running ([UEFN Python basics and constraints](UefnPythonBasics.md)). Use `await asyncio.sleep(...)` and `await toolset_registry.execute_tool(...)` instead.
 - **The value of the last expression** of the script becomes the return value (`x = 40` / `x + 2` gives `"42"`). It is returned together with `print` output.
-- `ProgrammaticToolset.execute_tool_script` is a different thing: a sandbox that cannot import `unreal` ([UefnPythonBasics](UefnPythonBasics.md)).
+- `ProgrammaticToolset.execute_tool_script` is a different thing: a sandbox that cannot import `unreal` ([UEFN Python basics and constraints](UefnPythonBasics.md)).
 
 ### 6. The stub (unreal.py) and how to find APIs
 - UEFN has a stub too (about 2,790,000 lines, about 150 MB on v43.12). `unreal.is_stub_file_current()` tells whether it matches the current version, and `generate_stub_file` rewrites it (a heavy write).
@@ -52,7 +52,7 @@ From the body of `read_me` on UEFN v43.12 and results of running code in the edi
   - `get_symbol {name: "<class name etc.>"}` ... returns the definition with method lists per base class.
   - `grep_stubs {pattern: "..."}` ... line grep over the whole stub (handy for checking `deprecated:`).
   - `read_me` ... how to use `execute_python` (5 above).
-- The stub's `deprecated:` lines are the same information source as Python-side warnings. They list replacements for old APIs (such as `EditorLevelLibrary`) (section 2 of [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)).
+- The stub's `deprecated:` lines are the same information source as Python-side warnings. They list replacements for old APIs (such as `EditorLevelLibrary`) (section 2 of [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md)).
 - **In UEFN, treat the stub as authoritative over generic public Unreal Python documentation.**
 
 ### 7. What the unreal module has and does not have
@@ -67,4 +67,4 @@ From the body of `read_me` on UEFN v43.12 and results of running code in the edi
 - Using an API after looking only at public documentation, without confirming its existence in the stub.
 
 ## Related
-- [UefnPythonBasics](UefnPythonBasics.md), [UnrealPythonReflectionModel](UnrealPythonReflectionModel.md), [UnrealPythonEditorAutomationApis](UnrealPythonEditorAutomationApis.md)
+- [UEFN Python basics and constraints](UefnPythonBasics.md), [How Unreal Python maps reflection](UnrealPythonReflectionModel.md), [Unreal Python editor automation APIs](UnrealPythonEditorAutomationApis.md)

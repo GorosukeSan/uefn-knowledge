@@ -116,19 +116,19 @@ game_loop_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.10)
 
-If the `race` is written directly in `RunGame`, the `defer` does not run when the component is removed in a session that does not use the Verse VM (section 4 of [DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+If the `race` is written directly in `RunGame`, the `defer` does not run when the component is removed in a session that does not use the Verse VM (section 4 of [Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 ### 4. A failure condition is a suspends method where "returning means failure"
 `AwaitFail(Loop)<suspends>` is a contract that does not return until failure. When its prerequisites (character, playspace) cannot be obtained, return `Sleep(Inf)`, meaning "never fails", so the other side of the race wins. If there is no failure condition, omit the race itself.
 
 ### 5. A challenger lock, one player at a time
-Check `not Challenger?` in OnReceive and call `JoinEvent.Signal(Agent)`, then process sequentially with `loop: A := JoinEvent.Await(); RunGame(A)` in OnSimulate ([ComponentLifecycle](ComponentLifecycle.md)).
+Check `not Challenger?` in OnReceive and call `JoinEvent.Signal(Agent)`, then process sequentially with `loop: A := JoinEvent.Await(); RunGame(A)` in OnSimulate ([Component lifecycle](ComponentLifecycle.md)).
 
 ### 6. State between phases is held by the loop; phases read and write through the Loop argument
 Hold it as "public read, private write", like `var<private> ClearSeconds<public>:float`, and write through `SetClearSeconds`. A phase uses things such as the Loop's display functions through the Loop passed to `RunStep(Loop)`.
 
 ### 7. Cooperate with outside parties that cannot hold references (such as NPCs) through tags
-For things that cannot hold an editor reference, such as an NPC's behaviour, the phase component adds a tag to its own entity in OnBeginSimulation, and the NPC side finds the phase by tag and notifies it. Ignore it if the phase is not running ([TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)).
+For things that cannot hold an editor reference, such as an NPC's behaviour, the phase component adds a tag to its own entity in OnBeginSimulation, and the NPC side finds the phase by tag and notifies it. Ignore it if the phase is not running ([Loosely coupled discovery with tags and interface casts](TagAndInterfaceDiscovery.md)).
 
 ### 8. Direction of events
 Child (entrance) → parent (loop) uses SendUp; parent → descendants (HUD, grant, spawner) uses SendDown. The sender does not reference the receiver.
@@ -138,6 +138,6 @@ Child (entrance) → parent (loop) uses SendUp; parent → descendants (HUD, gra
 - A suspends failure condition that returns immediately when its prerequisites cannot be obtained (the race immediately treats it as "failed").
 
 ## Related
-- [GameSequenceNodeTree](GameSequenceNodeTree.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
-- [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)
+- [A state machine built from an entity tree](GameSequenceNodeTree.md)
+- [Defensive patterns for asynchronous work](ConcurrencyGuards.md)
+- [Loosely coupled discovery with tags and interface casts](TagAndInterfaceDiscovery.md)

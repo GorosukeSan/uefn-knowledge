@@ -6,7 +6,7 @@
 ## Problem / Background
 - Writing an NPC's seeing, hearing and touching with your own distance math means redoing it per sense. The Perception API gives every sense the same shape (emitter / detector / subscription / event), and custom senses follow it too.
 - Added in v43.10 (experimental).
-- For a hand-made implementation of the same scope see [CustomNpcPerception](CustomNpcPerception.md).
+- For a hand-made implementation of the same scope see [Eyes, ears, legs and brain for an NPC without npc_behavior](CustomNpcPerception.md).
 
 ## Solution
 
@@ -96,5 +96,5 @@ watcher_component<public> := class<final_super>(component):
 - Upgrading to v44.00 with v43.x code (using `DetectedEntity` directly as an entity, asking the detector component for current data).
 
 ## Related
-- [CustomNpcPerception](CustomNpcPerception.md)
-- [SceneEventRouting](SceneEventRouting.md)
+- [Eyes, ears, legs and brain for an NPC without npc_behavior](CustomNpcPerception.md)
+- [Routing scene_event](SceneEventRouting.md)

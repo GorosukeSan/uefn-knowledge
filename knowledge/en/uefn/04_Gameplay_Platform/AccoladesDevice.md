@@ -11,7 +11,7 @@
 
 ### 1. One device per action
 - Place a separate `accolades_device` for each action. Do not trigger the same device from different actions.
-- Place the device in the level and call `Award(Agent)` from Verse (if your setup does not inherit `creative_device`, find it by tag; [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)).
+- Place the device in the level and call `Award(Agent)` from Verse (if your setup does not inherit `creative_device`, find it by tag; [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)).
 
 ### 2. Frequency guidelines
 - The official docs give these guidelines: do not award more often than once per second. About once every 2 to 10 minutes on average is the guideline.
@@ -74,5 +74,5 @@ This calls `Award` every N eliminations instead of on each one. The accolade dev
 - Awarding for every small per-second or per-occurrence action.
 
 ## Related
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
+- [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)

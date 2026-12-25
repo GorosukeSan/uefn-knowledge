@@ -96,4 +96,4 @@ TryUseは`<decides>`も付いているので、在庫が足りなくて失敗す
 | `<no_rollback>` | 書けません（V3506）。指定子を書かないと付きます |
 
 ## 関連
-[computes](computes.md) ／ [reads](reads.md) ／ [writes](writes.md) ／ [allocates](allocates.md) ／ [transacts](transacts.md) ／ [converges](converges.md) ／ [decides](decides.md) ／ [suspends](suspends.md) ／ [predicts](predicts.md) ／ [failure](failure.md) ／ [EffectSpecifiersAndNoRollback](../uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md)
+[computes](computes.md) ／ [reads](reads.md) ／ [writes](writes.md) ／ [allocates](allocates.md) ／ [transacts](transacts.md) ／ [converges](converges.md) ／ [decides](decides.md) ／ [suspends](suspends.md) ／ [predicts](predicts.md) ／ [failure](failure.md) ／ [エフェクト指定子とno_rollback](../uefn/01_VerseLanguage/EffectSpecifiersAndNoRollback.md)

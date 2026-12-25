@@ -47,10 +47,10 @@ builder_component<public> := class<final_super>(component):
 - Create one holder entity and hang everything under it, so everything can be removed at once (the comment on `GetParent` in the digest says: "the parent manages the lifetime of its children; when the parent leaves the scene, child entities and components leave together").
 - `RemoveFromParent()` does not delete; it takes the entity out of the scene. A removed entity can be put back with `AddEntities`, and the lifecycle hooks are called again at that point (comment on `RemoveFromParent` in the digest).
 - A child added to a parent that is already simulating catches up to the parent's phase (comment on `AddEntities` in the digest: "advances the lifecycle until it matches the parent's state").
-- Call `AddComponents` only on the **entity the component was created for** (description in the v44.00 digest). Reattaching a component to another entity, or moving it between entities, only logs `LogEntity: Error` in v44.00, and the v44.00 release notes announce that it will be prohibited in a future version. Create a new component per target ([OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md), item 6).
+- Call `AddComponents` only on the **entity the component was created for** (description in the v44.00 digest). Reattaching a component to another entity, or moving it between entities, only logs `LogEntity: Error` in v44.00, and the v44.00 release notes announce that it will be prohibited in a future version. Create a new component per target ([Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md), item 6).
   - For reference: in v43.00, a component removed with `RemoveFromEntity()` could be attached to another entity with `AddComponents` and no log appeared. The v43 release notes added a warning when `AddComponents` is used on a component already attached to another entity.
 - `SetGlobalTransform` / `SetLocalTransform` on an entity without a transform_component adds one automatically and then sets the value. A GlobalTransform given at construction is overwritten by the value computed from LocalTransform, so to set a position at construction, set LocalTransform (comments on `SetGlobalTransform` / `transform_component.GlobalTransform` in the digest). However, a client `<predicts>` function cannot add a transform_component (digest (v44.00) → [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md), item 9).
-- According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you do not want the direction to change, pass a transform with only Translation changed. Match the destination to the floor height. Moving to a spot above the floor can pull the character back, with `TeleportTo` as well as `SetGlobalTransform` (item 1 of [TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
+- According to the v44.00 release notes, calling `SetGlobalTransform` on a player character's entity also turns the view (camera direction). If you do not want the direction to change, pass a transform with only Translation changed. Match the destination to the floor height. Moving to a spot above the floor can pull the character back, with `TeleportTo` as well as `SetGlobalTransform` (item 1 of [Player teleport, rotation changes and stasis](../04_Gameplay_Platform/TeleportAndStasis.md)).
 ### 2. Receive prefabs with an @editable `?concrete_subtype(entity)`
 ```verse
 @editable
@@ -136,10 +136,10 @@ When using a basic-shape mesh (100 cm cube centered on the origin) for detection
 - Using `GetSimulationEntity[]` on something created at runtime before `AddEntities` (always fails).
 
 ## Related
-- [OneComponentPerBasePerEntity](OneComponentPerBasePerEntity.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
-- [VolumeZoneDesign](VolumeZoneDesign.md)
+- [Attaching several components of the same base to one entity](OneComponentPerBasePerEntity.md)
+- [Component lifecycle](ComponentLifecycle.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)
+- [Designing area detection](VolumeZoneDesign.md)
 - [03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)
 - [01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)
 - [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)

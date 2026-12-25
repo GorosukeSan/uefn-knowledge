@@ -8,7 +8,7 @@ Scene Graphでは、明かり、扉、コイン、ゾーンのどれも`entity`�
 
 `entity`を継承したクラスはプレハブと呼ばれ、普通はエディタで作ります。digestは、継承したクラスにコードを直接書かず、処理もデータも`component`に置くことを勧めています。あとからプレハブの構成を組み替えても、クラスを大きく直さずに済むためです。
 
-人に何かを付けたい場合は、`player`ではなくキャラクターの`entity`が相手になります（[PlayerEntity](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)）。
+人に何かを付けたい場合は、`player`ではなくキャラクターの`entity`が相手になります（[人に物をくっつける](../../../uefn/02_SceneGraphDesign/PlayerEntity.md)）。
 
 ## 使い方
 印の付いた置き場所を探して、空いている所に物を出し、時間がたったら片付ける例です。
@@ -93,7 +93,7 @@ spawner_component<public> := class<final_super>(component):
 - 同じ型のtagは何個でも付きます。2回付けたら、片方を外しても`ContainsTag[]`は成功したままです。使い終わった鍵や、別の`entity`の鍵を渡すと`RemoveTag[]`は失敗します。
 - 空の配列では、`ContainsAllTags`は成功し、`ContainsAnyTag`は失敗します。条件の一覧を`@editable`で受けるときは、未設定の場合の結果がここで分かれます。
 - `RemoveAllTags`と`RemoveAllTagsExcept`は、1つも外す物が無いと失敗します。残っていなければよいだけなら、`if`で受けて何もしなくて大丈夫です。
-- チャットのチャンネルは、`entity`ごとではなくシミュレーションに登録されます。`AddChatChannel`は、グループの人数が上限（ボイス80人、テキスト100人）を超えているとエラーの`result`を返します（[ChatChannels](../../../uefn/04_Gameplay_Platform/ChatChannels.md)）。
+- チャットのチャンネルは、`entity`ごとではなくシミュレーションに登録されます。`AddChatChannel`は、グループの人数が上限（ボイス80人、テキスト100人）を超えているとエラーの`result`を返します（[テキストチャット・ボイスチャットのチャンネルをVerseから作る](../../../uefn/04_Gameplay_Platform/ChatChannels.md)）。
 
 ## 宣言
 ```verse

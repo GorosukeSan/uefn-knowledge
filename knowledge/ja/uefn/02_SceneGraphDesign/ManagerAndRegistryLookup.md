@@ -111,7 +111,7 @@ Forget(Agent:agent):void =
 
 `var M:manager_component = manager_component{Entity := entity{}}`でいったん初期化しておきます。そして開始時に、`set M = Entity.GetComponent[...] or Err("…がありません")`を実行します。
 
-構成のミスにすぐ気付けますが、本番では避けます。`Err`は回復できない実行時エラーで、同じデバイスから始めたほかの処理も止まるためです（[ConcurrencyRules](../01_VerseLanguage/ConcurrencyRules.md)の10）。
+構成のミスにすぐ気付けますが、本番では避けます。`Err`は回復できない実行時エラーで、同じデバイスから始めたほかの処理も止まるためです（[並行処理の規則](../01_VerseLanguage/ConcurrencyRules.md)の10）。
 
 ### 9. 失敗分岐は黙らせない
 
@@ -123,9 +123,9 @@ Forget(Agent:agent):void =
 
 他のManagerの`OnBeginSimulation`や`OnSimulate`の初期化より後に動かしたくて、`Sleep(0.1)`で待つ書き方もあります。これでは順番は保証されません。
 
-この場合は、相手に「準備できた」イベントを出してもらって、こちらはそれをAwaitします。[PerPlayerEntityPattern](PerPlayerEntityPattern.md)の共通の原則3と、[04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)のリトライも参考になります。
+この場合は、相手に「準備できた」イベントを出してもらって、こちらはそれをAwaitします。[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)の共通の原則3と、[04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)のリトライも参考になります。
 
 ## 関連
-- [SceneEventRouting](SceneEventRouting.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [scene_eventのルーティング](SceneEventRouting.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
 - [04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)

@@ -33,7 +33,7 @@ ids: [SHOP-CLOSE-BUTTON-v1]
 
 ### 2. What must go into "pending decisions"
 - Why it differs from the request, side effects, unverified points, things done with unclear policy, remaining editor work, unsaved state.
-- If it works but may not fit policy, also add a summary to the instruction document's pending section ([AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)).
+- If it works but may not fit policy, also add a summary to the instruction document's pending section ([Structuring project documents for AI](AiKnowledgeDocsStructure.md)).
 
 ### 3. Track state per feature ID
 - Each ID is unverified / approved / rejected / deleted / replaced (with the successor ID).
@@ -66,4 +66,4 @@ ids: [SHOP-CLOSE-BUTTON-v1]
 - Ending with "implemented" without pending decisions.
 
 ## Related
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md), [AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md), [AiProjectHealthAudit](AiProjectHealthAudit.md)
+- [Operating "unverified" markers for AI-generated code](AiCodeUnverifiedMarkers.md), [Structuring project documents for AI](AiKnowledgeDocsStructure.md), [Health audit of an AI-assisted project](AiProjectHealthAudit.md)

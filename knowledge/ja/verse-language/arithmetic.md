@@ -71,4 +71,4 @@ intはオーバーフローしません（[int](int.md)）。floatは、あふ�
 自作の型にも、`operator'+'`や`prefix'-'`をモジュール直下の関数として定義できます。ただ、`+`を定義しても`set X += Y`は使えません（V3509）。比較の演算子は定義できないので、書くとV3514です（[オーバーロードの規則](../uefn/01_VerseLanguage/OverloadRules.md)）。
 
 ## 関連
-[rational](rational.md) ／ [comparison](comparison.md) ／ [int](int.md) ／ [float](float.md) ／ [set](set.md) ／ [OverloadRules](../uefn/01_VerseLanguage/OverloadRules.md)
+[rational](rational.md) ／ [comparison](comparison.md) ／ [int](int.md) ／ [float](float.md) ／ [set](set.md) ／ [オーバーロードの規則](../uefn/01_VerseLanguage/OverloadRules.md)

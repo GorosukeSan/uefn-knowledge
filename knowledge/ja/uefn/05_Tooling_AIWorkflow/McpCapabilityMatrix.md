@@ -25,9 +25,9 @@ Scene GraphのあるUEFNプロジェクトでは、v44.10からMCP側の指示�
 
 ### 判定の手順
 
-1. 作業前にスキーマを確かめます。v44.00の入口のツールは、`list_toolsets` / `describe_toolsets`（名前の配列と`include_schemas`）/ `describe_tools` / `call_tool`です。`unreal`のAPIやツールの説明は、`PythonScriptingTools.get_symbol` / `search_symbols`でも引けます。ツール名や引数は推測しないでください（[ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)）。
-2. 下の表で「不可」の操作は、最初からエディタ作業リストに載せます（[AutomationDecisionPolicy](AutomationDecisionPolicy.md)）。
-3. 「可」でも、書き込みは必ず読み戻してください（[McpWriteVerification](McpWriteVerification.md)）。
+1. 作業前にスキーマを確かめます。v44.00の入口のツールは、`list_toolsets` / `describe_toolsets`（名前の配列と`include_schemas`）/ `describe_tools` / `call_tool`です。`unreal`のAPIやツールの説明は、`PythonScriptingTools.get_symbol` / `search_symbols`でも引けます。ツール名や引数は推測しないでください（[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)）。
+2. 下の表で「不可」の操作は、最初からエディタ作業リストに載せます（[自動化の判断順](AutomationDecisionPolicy.md)）。
+3. 「可」でも、書き込みは必ず読み戻してください（[MCP書き込みの検証](McpWriteVerification.md)）。
 
 ### ツールセットの地図（v44.00）
 
@@ -112,11 +112,11 @@ v44.00とv44.10のツール一覧の差分です。
 
 | 操作 | 可否 | 方法・条件 | 根拠 |
 |---|---|---|---|
-| Verseのビルドと診断取得 | ○ | `SolarisEditor.VerseSourceEditorSubsystem.BuildAll`。戻り値は診断の配列（severity / code / message / filePath / span）。Errorの項目が無ければ成功。直前のビルドの診断は`GetLastBuildDiagnostics`でも読めます（[VerseBuildAndSaveSafety](VerseBuildAndSaveSafety.md)） | v44.00実行 |
-| Verseファイルの書き込み/置換/削除 | ○ | `VerseSourceEditorSubsystem.WriteFile / Replace / Delete`。パスはVerseの仮想パス（`/<project>/Sub/Foo.verse`。ルートは`""`）。Undo保証なし → 事前にコミット。`Delete`は「.verseだけを含むフォルダ」を消せます。.verse以外（README.mdなど）があるフォルダは先にそれを消します。moduleフォルダをディスク上で改名するとエディタに古いファイルの項目が残り3000が出続ける → 古いファイルを一度作り直して`Delete`で消す（[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)。v43.00の実測） | v44.00実行（Delete）／ 改名の件はv43.xの実測 |
-| セッションの状態取得・変更反映 | △ | `SessionToolset.GetGameState / GetSessionStatus / PushChanges`。v43.xでは`bVerseOnly:true`が「Refresh command is not currently available」で断られることが多く、試合中の`PushChanges(bVerseOnly=false)`が「Timed out attempting to stop game before pushing!」で失敗したことがある → `StopSession` → `StartSession`（[McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)の「プレイセッション」） | 一覧のみ（挙動はv43.xの実測） |
+| Verseのビルドと診断取得 | ○ | `SolarisEditor.VerseSourceEditorSubsystem.BuildAll`。戻り値は診断の配列（severity / code / message / filePath / span）。Errorの項目が無ければ成功。直前のビルドの診断は`GetLastBuildDiagnostics`でも読めます（[Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)） | v44.00実行 |
+| Verseファイルの書き込み/置換/削除 | ○ | `VerseSourceEditorSubsystem.WriteFile / Replace / Delete`。パスはVerseの仮想パス（`/<project>/Sub/Foo.verse`。ルートは`""`）。Undo保証なし → 事前にコミット。`Delete`は「.verseだけを含むフォルダ」を消せます。.verse以外（README.mdなど）があるフォルダは先にそれを消します。moduleフォルダをディスク上で改名するとエディタに古いファイルの項目が残り3000が出続ける → 古いファイルを一度作り直して`Delete`で消す（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)。v43.00の実測） | v44.00実行（Delete）／ 改名の件はv43.xの実測 |
+| セッションの状態取得・変更反映 | △ | `SessionToolset.GetGameState / GetSessionStatus / PushChanges`。v43.xでは`bVerseOnly:true`が「Refresh command is not currently available」で断られることが多く、試合中の`PushChanges(bVerseOnly=false)`が「Timed out attempting to stop game before pushing!」で失敗したことがある → `StopSession` → `StartSession`（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)の「プレイセッション」） | 一覧のみ（挙動はv43.xの実測） |
 | セッション開始（StartSession）でのゲーム内検証 | ○ | `StartSession`はタイムアウトを返すが起動は続き、約2分でゲームが自動で始まります。`GetSessionStatus`でConnectedを待ちます。VerseのPrintは`GetVerseOutput`（`cursor` / `runId`で差分）で読みます | 一覧のみ（挙動はv43.xの実測） |
-| クライアント画面の撮影 | ○ | `SceneCaptureToolset.CaptureGameViewport`に`SessionToolset.ListClients`のclient_idを渡します（v43.xは`BeaconClientsToolset.ListClients`）。フォーカスを奪わずPNGが返ります（[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)）。v44.00で`RecordViewport` / `StartViewportRecording`など録画のツールが増えました（→ 下のビューポート録画の行） | 一覧のみ |
+| クライアント画面の撮影 | ○ | `SceneCaptureToolset.CaptureGameViewport`に`SessionToolset.ListClients`のclient_idを渡します（v43.xは`BeaconClientsToolset.ListClients`）。フォーカスを奪わずPNGが返ります（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)）。v44.00で`RecordViewport` / `StartViewportRecording`など録画のツールが増えました（→ 下のビューポート録画の行） | 一覧のみ |
 | ローカルプレイヤーの状態取得 | ○ | `FortPlayerToolset.GetLocalPlayerState`に`SessionToolset.ListClients`のclientIdを渡します（無いと「No game viewport world is running.」）。返り値はpawn・location・rotation・velocity・controlRotation・worldTimeSeconds（UE座標） | v44.00実行 |
 | プレイヤーの入力（キーを押す・押し続ける） | ○ | `InputToolset.ApplyInput`にclient_idと`request:{entries:[{key:{keyName:"SpaceBar"}, value:{x:1,y:0,z:0}}], durationSeconds}`を渡す（キーかアクションのどちらかです。値は0以外。通常の押下はx=1）。v44.00ではUEFNのプレイセッションのクライアントに届いた: SpaceBar 0.2秒でジャンプし（`GetLocalPlayerState`のzが約200上がった）、W 1秒で前へ歩きました。返り値の`mappedTo`に、そのキーが割り当たっている入力アクションの一覧が入ります。しゃがみ・ホットバー（1〜6・ホイール）・アクションの直接指定も効きます。視点の回転（MouseX / MouseY・右スティック）は効かず、Escapeで開いたメニューは閉じられません。ウィンドウのフォーカスは要りません。UIのクリックは対象外（説明文） | v44.00実行 |
 | 実機ログ取得 | △ | `SessionToolset.GetClientLogEntries`を正規表現（大文字小文字を区別しない）で絞ります。クライアント側のエンジン・ゲームのログで、Verseの`Print`とVerseの実行時エラーはサーバー側なので入りません（Verseの出力は`GetVerseOutput`）。`GetSessionStatus`がDisconnectedの間は取れません。エディタのログは下の行 | v44.00実行 |
@@ -135,13 +135,13 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | entityの改名・親の付け替え | ○ | `RenameEntity` / `ReparentEntity`。v43.xではどちらもentityのオブジェクトパスが変わり、返り値の新しい参照を使う必要がありました。`ReparentEntity`はワールドtransformを保ちました | 一覧のみ（挙動はv43.xの実測） |
 | entityの作り直し（別クラス・別prefabに） | ○ | `ReplaceEntity`。削除＋追加で、新しいentityは別の名前（クラス名＋番号、例`entity3_…`）になり、元の名前は引き継ぎません。ワールドのtransformは保たれました。子・component・上書きは捨てられ、参照は付け直しが要ります（説明文）。元のrefPathはその後どのツールでも「not valid BaseEntity」になります | v44.00実行 |
 | 置いてあるentityをprefab化 | ○ | `CreatePrefabFromEntities`に兄弟のルートentityを渡します。v43.xではインスタンス名が`Group_entityN`になり、中身はワールド位置を保ち、インスタンスのルートはグループの重心 | 一覧のみ（挙動はv43.xの実測） |
-| entityパッケージの保存 | × → Python | v43.xでは`AssetToolset.SaveAsset` / `IsDirty`、`LevelToolset.SaveActor`はどれも「Asset does not exist」。`execute_python`で`get_dirty_content_packages() + get_dirty_map_packages()` → 自分の変更分だけか確かめて`save_packages(dirty, True)`（[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)） | v43.xの実測 |
+| entityパッケージの保存 | × → Python | v43.xでは`AssetToolset.SaveAsset` / `IsDirty`、`LevelToolset.SaveActor`はどれも「Asset does not exist」。`execute_python`で`get_dirty_content_packages() + get_dirty_map_packages()` → 自分の変更分だけか確かめて`save_packages(dirty, True)`（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)） | v43.xの実測 |
 | prefabインスタンスの上書きの取り消し | △ | `ResetPrefabInstance`。v43.xでは後から足した子entityも消えました。`GetPrefabOverrides`で事前に確認します | 一覧のみ（挙動はv43.xの実測） |
 | 構造の読み取り（まとめて） | ○ | `DescribeWorld` / `DescribePrefab`（entity・component・上書き・プロパティを1回で）、`DescribeArchetypeChain`（オブジェクトの元テンプレートの連なり）、`DescribePrefabPackingContext`（prefabの派生・参照元）、`GetEntityBounds` | 説明文のみ |
 | entityのアウトライナーのフォルダ移動 | × | v44.00の一覧にもentity用のフォルダのツールはありません | 一覧のみ |
 | transform設定 | △ | `SetEntityTransform`はワールド（transform componentが無ければ足す、と説明文）。v44.00でもtranslationだけ渡すと回転は0、スケールは1に戻った → 全部渡します。読み取りは`GetEntityTransform` | v44.00実行 |
 | component追加/削除 | ○ | `AddComponent` / `RemoveComponent`。メッシュを見せるときは素の`mesh_component`ではなく、メッシュのアセット名で生成されたcomponentクラス（`ListComponentClasses`で名前検索）を付けます（説明文）。同じ`<final_super>`基底の派生2つ目は「Could not attach component」（[02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。v44.00のリリースノートで、componentの付け替え（作ったentity以外への追加・entity間の移動）はv44.00ではエラーログで、今後禁止されると告知されています | 一覧のみ |
-| componentの @editable（数値・bool・文字列・enum・アセット参照・デバイス参照など） | △ | v44.00の一覧に`SetComponentProperty`はありません。componentを`ObjectToolset.ListProperties / GetProperties / SetProperties`のinstanceに渡します（`GetComponents`でcomponentを得る）。型ごとの書き方はv43.xの表（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)）にあります | 説明文のみ |
+| componentの @editable（数値・bool・文字列・enum・アセット参照・デバイス参照など） | △ | v44.00の一覧に`SetComponentProperty`はありません。componentを`ObjectToolset.ListProperties / GetProperties / SetProperties`のinstanceに渡します（`GetComponents`でcomponentを得る）。型ごとの書き方はv43.xの表（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)）にあります | 説明文のみ |
 | @editableのデバイス参照（具体型） | △ | v43.xでは`SetComponentProperty`に`{"refPath":<アクタ>}`が通った例と「is not valid … for property」で拒否された例がありました。`ObjectToolset.SetProperties`で欄に直接アクタを入れると拒否、`<field>.savedActor`に書くと通りました（v43.10）。どちらでも壊れない書き方: デバイスは **Verseタグで探す**（[04_Gameplay_Platform/DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)） | v43.xの実測 |
 | @editableのデバイス参照（抽象型 / 配列） | × | 抽象型は「holds no instance」、配列は「not valid」。具体型の個別フィールドにします | v43.xの実測 |
 | Verseクラスインスタンスの配列（`[]some_verse_class`）の要素追加 | × | 長さだけ増えて要素はnull | v43.xの実測 |
@@ -155,16 +155,16 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | 操作 | 可否 | 方法・条件 | 根拠 |
 |---|---|---|---|
 | デバイス配置 | ○ | `CreativeDeviceSubsystem.ListDeviceAssets`でAssetPathを探し、`LevelToolset.AddToSceneFromAsset`（assetPathは文字列、`name`は必須、xformはtranslation / rotation / scale3D）。旧版の乗り物スポナー（スポーツカーのV1のアセット）はv44.00では「Could not load asset」。`AddToSceneFromClass`はプロジェクトのクラスフィルタで隠れたクラスを拒否します。`ListDeviceAssets`はエディタを開いた直後（アセットレジストリの読み込み中）は例外になるので、少し待ってやり直します（説明文） | v44.00実行 |
-| Fortniteの小道具BP（`*_C`）の配置 | × → Python | v43.xでは`AddToSceneFromClass`は「excluded by the project's class filter」、`AddToSceneFromAsset`はBPのアセットを読めませんでした。`execute_python`で`EditorActorSubsystem.spawn_actor_from_class(unreal.load_class(None, "<パス>_C"), 位置, 回転)`なら置けました（[McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)）。v44.00の`AddToSceneFromClass`の説明文は「そのクラスを出すアセットがあればAddToSceneFromAssetで置けることがある」 | v43.xの実測 |
+| Fortniteの小道具BP（`*_C`）の配置 | × → Python | v43.xでは`AddToSceneFromClass`は「excluded by the project's class filter」、`AddToSceneFromAsset`はBPのアセットを読めませんでした。`execute_python`で`EditorActorSubsystem.spawn_actor_from_class(unreal.load_class(None, "<パス>_C"), 位置, 回転)`なら置けました（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)）。v44.00の`AddToSceneFromClass`の説明文は「そのクラスを出すアセットがあればAddToSceneFromAssetで置けることがある」 | v43.xの実測 |
 | Verseデバイスの @editable | ○ | `ObjectToolset.SetProperties`（valuesはJSON文字列）。説明文: 設定はデバイスの`Script`サブオブジェクトにあり、`GetProperties(device, ["Script"])`でそのパスを得て読み書きするか、`SetProperties(device, {"Script": {...}})`でデバイス越しに書きます。宣言した範囲は書き込み時に強制されます。`Script`がnullならVerseが未ビルド（Scriptを作らずビルドする）。v44.00実行: 小文字で始まる名前ではなく、Verseで書いた名前どおり（大文字小文字を区別）に書きます。アクタに直接書くと「no such property」。デバイス参照は`{"refPath": <置いたデバイスのアクタ>}`で入りました | v44.00実行 |
 | 組み込みデバイスのオプション | ○ | `CreativeDeviceSubsystem.ListClassicDeviceOptions`（v44.00でnameFilter / categoryFilterが付いた）/ `SetClassicDeviceOption`（AllowedValuesの値）/ `GetClassicDeviceOptionValues`。説明文: 生のプロパティ書き込みより、こちらを使います（DetailsにInvalidと出る値が入ることがある）。v43.xではテレポーターの`Knob_TeleporterGroup`が書けました。v44.10: `ListClassicDeviceOptions`が各オプションに`defaultValue`と`bIsDefault`を返します。数値は`currentValue`をそのまま`SetClassicDeviceOption`に渡して通ります。アセット参照はこの往復ができません。v44.10のリリースノートでは、仕掛けがコンポーネントに保存するユーザーオプションも一覧・読み取り・設定できます | v44.10実行（一部） |
 | デバイスのオプション（ObjectToolsetで直接） | △ | v43.xではNPCスポナーの`spawnOnEnabled`などは書けたが`spawnCharacterAtGameStart`は書けませんでした。組み込みデバイスは上のツールを優先します | v43.xの実測 |
 | イベント配線 | ○ | `CreativeDeviceSubsystem.GetBindingOptions`（sourceEvents / targetFunctionsを、詳細パネルの表示名で返します。例 スイッチ「On Turned On」、タイマー「Start」）→ `AddEventBinding`（同じ組を2回足してもエラーなし・1つのままです。無い名前は「has no bindable event named …」）→ `ListEventBindings`（**受け側**のデバイスに渡すと出ます。送り側に渡すと空）→ `RemoveEventBinding` | v44.00実行 |
-| アクタにVerseタグを付ける | ○ | v44.00: `VerseTagsEditorSubsystem.AddActorTags`（最初の編集できるVerse Tag Markupに足し、無ければ作る、と説明文）/ `GetActorTags` / `FindActorsWithTags`。v43.10にはこのツールが無く、`ActorToolset.AddComponent`で`/Script/VerseTags.VerseTagMarkupComponent`を付け、`internalTags`を空 → 全リストの順に書きます（[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の6） | 説明文のみ |
+| アクタにVerseタグを付ける | ○ | v44.00: `VerseTagsEditorSubsystem.AddActorTags`（最初の編集できるVerse Tag Markupに足し、無ければ作る、と説明文）/ `GetActorTags` / `FindActorsWithTags`。v43.10にはこのツールが無く、`ActorToolset.AddComponent`で`/Script/VerseTags.VerseTagMarkupComponent`を付け、`internalTags`を空 → 全リストの順に書きます（[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の6） | 説明文のみ |
 | 組み込みデバイスのアセットを選ぶオプション | △ ObjectToolset / Python | v43.xではシネマティックシーケンスデバイスのSequenceは`SetClassicDeviceOption`のAllowedValuesが空で選べず、`ObjectToolset.SetProperties`でアクタの`sequence`に`{"refPath": ...}`を書くと通りました。`execute_python`の`actor.set_editor_property("sequence", level_sequence)`でも入りました。v44.10でも`SetClassicDeviceOption`は拒否（「not an allowed value」）で、`ObjectToolset.SetProperties`は通ります | v43.xの実測（拒否とSetPropertiesはv44.10実行も） |
 | Island Settingsの読み書き | ○ | `ListClassicDeviceOptions` / `SetClassicDeviceOption`に`<レベル>:PersistentLevel.IslandSettings_0`を渡します。値はエディタの表示言語のラベル（[04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)の4） | v43.xの実測（ツールはCreativeDeviceSubsystemに移動） |
 | Audio Playerの音に自作のSoundWaveを入れる | × → Python | `SetClassicDeviceOption`は既製の音しか受け付けません（v44.10でも同じで、保存後も「not an allowed value」）。`execute_python`で`set_editor_property('Audio', sound_wave)`なら入りました（[03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の7） | v43.xの実測 |
-| `creative_prop_asset`の @editable | × 人が設定 | どの経路で書いても読み戻せるのに保存されませんでした。詳細パネルで人が入れる（[04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)の1。[McpEditableTypeMatrix](McpEditableTypeMatrix.md)の6） | v43.xの実測 |
+| `creative_prop_asset`の @editable | × 人が設定 | どの経路で書いても読み戻せるのに保存されませんでした。詳細パネルで人が入れる（[04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)の1。[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)の6） | v43.xの実測 |
 | 乗り物スポナーの配置 | △ | v43.xでは旧版（V1）の配置がアクセスエラーを返しました（アクタは置かれる）。V2を使います | v43.xの実測 |
 | アクタのラベル・アウトライナーフォルダ | ○ | `ActorToolset.SetLabel` / `GetLabel`（日本語も可。空白だけは「アクタ名を空にすることはできません」）、`LevelToolset.SetActorFolder`（`A/B`で入れ子、無ければ作ります。`""`でルートへ）/ `RenameFolder` / `DeleteFolder` | v44.00実行（SetLabel・GetLabel・SetActorFolder） |
 | 任意クラスのアクタ配置 | △ | v43.xでは`AddToSceneFromClass`が禁止クラス（例`TargetPoint`）でも置けてしまい、Validationで初めて落ちました | v43.xの実測 |
@@ -190,13 +190,13 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | 操作 | 可否 | 方法・条件 | 根拠 |
 |---|---|---|---|
 | Verseフィールド追加 | △ | `VerseFieldsToolset.AddVerseField` → `WidgetBlueprintEditorSubsystem.CompileWidgetBlueprint` → `BuildAll`でdigestに反映。新規WBPは開いてCompile / 保存しないと再起動後に消えました | 一覧のみ（挙動はv43.xの実測） |
-| ウィジェット追加 | △ | `WidgetBlueprintEditorSubsystem.CreateAndAddWidget`（v43.xの`AddWidget`）。v43.xでは`UEFN_TextBlock`などBP派生は追加できず、Imageを置いて`ReplaceWidgetWithTemplate`（`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`）にしました。HorizontalBoxは候補に出ずStackBox(Orient_Horizontal)（[McpUmgWidgetWorkflow](McpUmgWidgetWorkflow.md)） | 一覧のみ（挙動はv43.xの実測） |
+| ウィジェット追加 | △ | `WidgetBlueprintEditorSubsystem.CreateAndAddWidget`（v43.xの`AddWidget`）。v43.xでは`UEFN_TextBlock`などBP派生は追加できず、Imageを置いて`ReplaceWidgetWithTemplate`（`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`）にしました。HorizontalBoxは候補に出ずStackBox(Orient_Horizontal)（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](McpUmgWidgetWorkflow.md)） | 一覧のみ（挙動はv43.xの実測） |
 | SizeBoxのWidthOverride / HeightOverride | × → Python | `ObjectToolset.SetProperties`は許可リストで拒否。UEFN Pythonの`set_width_override()` / `set_height_override()`で設定できました | v43.xの実測 |
 | message型Verseフィールドのデフォルト値 | × | `AddVerseField` / `EditVerseField`のdefaultValueを渡しても空のままです。実行時にVerseから書き込みます | v43.xの実測 |
-| `description_component`の名前・説明（`message`型） | × 読めず書けない | v43.00〜v43.12で同じです。失敗した書き込みでもパッケージがdirtyになります（[McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)の6） | v43.xの実測 |
+| `description_component`の名前・説明（`message`型） | × 読めず書けない | v43.00〜v43.12で同じです。失敗した書き込みでもパッケージがdirtyになります（[MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の6） | v43.xの実測 |
 | プロパティバインド（変換付き含む） | ○ | `MVVMToolset.CreateViewBinding`。`conversionName`はクラス名/関数名だけで指定（フルパスだと変換なしで作られる）。v44.00で引数の順が変わり、`sourceContext` / `destinationContext`が後ろに回りました（名前で渡せば影響なし） | 一覧のみ（挙動はv43.xの実測） |
 | 変換関数のピン（反転など）の値 | × | Verse側に反転済みboolを用意 | v43.xの実測 |
-| ボタン → Verse event配線（引数なし） | △ | `CreateViewEventBinding`に`destinationContext=null`・`destinationPropertyPath=<event名>`を渡します（[McpUmgWidgetWorkflow](McpUmgWidgetWorkflow.md)） | v43.xの実測 |
+| ボタン → Verse event配線（引数なし） | △ | `CreateViewEventBinding`に`destinationContext=null`・`destinationPropertyPath=<event名>`を渡します（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](McpUmgWidgetWorkflow.md)） | v43.xの実測 |
 | event引数値（savedPins）の設定 | × | 人が配線したWBPを`AssetToolset.Duplicate`で複製 | v43.xの実測 |
 | UMGアニメーションのトラック・キー | ○ | `WidgetAnimationToolset`（v44.10では`WidgetBlueprintEditorSubsystem`へ移動）でアニメとバインドを作り、キーは`SequencerScripting.*`（`MovieSceneBindingExtensions.AddTrack` → `MovieSceneTrackExtensions`でセクション → `MovieSceneSectionExtensions.AddFloatKey`など）で打ちます（説明文: Widgetアニメにもそのまま効く）。v43.xでは`animation_toolset`の`add_track_to_binding` → `add_section` → `add_key_float`で打てました | 一覧のみ |
 | WBPの画像取得 | ○ | `SemanticSearchToolset.RenderToolset.RenderAsset`にWBPを渡すと、コンパイル済みのウィジェットが画像（最大1024px）で返ります。コンパイルするまで編集は映りません | v43.xの実測 |
@@ -210,12 +210,12 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 | ビューポート録画 | ○ | `SceneCaptureToolset.RecordViewport`（`options.source`は`EditorViewport`か`GameViewport`。GameViewportは`ListWorlds`のworldが要ります。`maxResolution` / `frameRate`、`durationSeconds`）。終わるとmp4のパス・解像度・フレーム数・実際のフレームレートを返します。エディタのビューポート2秒・10fps指定で、実際は約5.5fpsだった / `StartViewportRecording` / `StopViewportRecording` | v44.00実行（RecordViewport・EditorViewport） |
 | ビューモード変更 | ○ | `EditorAppToolset.SetViewportViewMode`（`VMI_Unlit` / `VMI_Lit`など。不正な値はエラーに有効な値の一覧が入る）。取得ツールは無いので最後に`VMI_Lit`に戻します | v44.00実行 |
 | アセットエディタを開く | ○ | `EditorAppToolset.OpenEditorForAsset` | 一覧のみ |
-| Sequencerの編集 | ○ | v44.00: 作成は`LevelSequenceEditorBlueprintLibrary.CreateLevelSequence`、開くのは`LevelSequenceEditorSubsystem.OpenLevelSequenceAsync`、アクタは`AddActors`、トラック・セクション・キーは`SequencerScripting.*`、Control Rigは`ControlRigSequencerEditorLibrary`。v43.xの`animation_toolset`での実測（開いていないと多くがerror、EventTrack・条件・カスタムバインディング・spawnableはクラスフィルタで不可、Control Rigはアセットが無く不可）は、v44.00のツールの結果ではありません（[SequencerAndAnimationPython](SequencerAndAnimationPython.md)） | 一覧のみ |
-| PCGグラフの作成・ボリューム配置・生成 | ○ | v44.00は`PCGEditor.PCGEditorSubsystem`と`PCGToolset.PCGToolset`が並びます。`ExecuteGraphInstance`の引数は`executionSource`（v43.xは`pCGVolume`）で、予約して直ちに返る → `WaitForGraphInstance`をawait（説明文）。v43.xの実測: 「ポイントを作成」の座標はデフォルトでワールド基準 → `coordinateSpace: LocalComponent`、生成物はボリュームのアウトライナーフォルダに入らない、ボリュームを消すと生成物も消える（[PcgAndSceneGraph](PcgAndSceneGraph.md)） | 一覧のみ |
-| PCGでentityを作る | △ | v43.xでは「スタティックメッシュエンティティを追加」はプロジェクトに読み込んだメッシュだけです。組み込みメッシュは何も作られません（[PcgAndSceneGraph](PcgAndSceneGraph.md)）。v44.10ではこのノードが`Spawn Static Mesh Entities`に置き換わりました | v43.xの実測 |
+| Sequencerの編集 | ○ | v44.00: 作成は`LevelSequenceEditorBlueprintLibrary.CreateLevelSequence`、開くのは`LevelSequenceEditorSubsystem.OpenLevelSequenceAsync`、アクタは`AddActors`、トラック・セクション・キーは`SequencerScripting.*`、Control Rigは`ControlRigSequencerEditorLibrary`。v43.xの`animation_toolset`での実測（開いていないと多くがerror、EventTrack・条件・カスタムバインディング・spawnableはクラスフィルタで不可、Control Rigはアセットが無く不可）は、v44.00のツールの結果ではありません（[PythonでSequencerとアニメーションを扱うときの制約と手順](SequencerAndAnimationPython.md)） | 一覧のみ |
+| PCGグラフの作成・ボリューム配置・生成 | ○ | v44.00は`PCGEditor.PCGEditorSubsystem`と`PCGToolset.PCGToolset`が並びます。`ExecuteGraphInstance`の引数は`executionSource`（v43.xは`pCGVolume`）で、予約して直ちに返る → `WaitForGraphInstance`をawait（説明文）。v43.xの実測: 「ポイントを作成」の座標はデフォルトでワールド基準 → `coordinateSpace: LocalComponent`、生成物はボリュームのアウトライナーフォルダに入らない、ボリュームを消すと生成物も消える（[PCGとScene Graph](PcgAndSceneGraph.md)） | 一覧のみ |
+| PCGでentityを作る | △ | v43.xでは「スタティックメッシュエンティティを追加」はプロジェクトに読み込んだメッシュだけです。組み込みメッシュは何も作られません（[PCGとScene Graph](PcgAndSceneGraph.md)）。v44.10ではこのノードが`Spawn Static Mesh Entities`に置き換わりました | v43.xの実測 |
 | PCGの生成物に手でcomponent・@editableを足す | △ | 付けられるが、Regenerateでentityは全部作り直され、手で足したものは消える → 生成物には手を足しません | v43.xの実測 |
-| シーンキャプチャ（オフスクリーン撮影） | △ | `SceneCaptureToolset.Capture`。v43.xではLit / BaseColor / HDRは撮れ、ShaderComplexityは空の画像。エディタ専用の表示や3D UMGの看板は写りません（[VisualReviewWithMcpCapture](VisualReviewWithMcpCapture.md)、[TransparentIconCapture](TransparentIconCapture.md)） | v43.xの実測 |
-| PCGのネイティブノードの一覧・指定 | △ | `ListNativeNodes`はエディタの表示言語の名前を返しました（日本語エディタで「ウェイト」等）。ノード名はハードコードせず一覧から取ります（[PcgAndSceneGraph](PcgAndSceneGraph.md)の4） | v43.xの実測 |
+| シーンキャプチャ（オフスクリーン撮影） | △ | `SceneCaptureToolset.Capture`。v43.xではLit / BaseColor / HDRは撮れ、ShaderComplexityは空の画像。エディタ専用の表示や3D UMGの看板は写りません（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)、[背景透過のアイコンをMCPの撮影で作る](TransparentIconCapture.md)） | v43.xの実測 |
+| PCGのネイティブノードの一覧・指定 | △ | `ListNativeNodes`はエディタの表示言語の名前を返しました（日本語エディタで「ウェイト」等）。ノード名はハードコードせず一覧から取ります（[PCGとScene Graph](PcgAndSceneGraph.md)の4） | v43.xの実測 |
 | ゲームプレイタグの一覧 | △ | `GameplayTagsToolset.ListTags`は`parentTag:""`だと大量（数万件）が返り、ルート付近の名前が崩れました。親を指定して辿ります。Verseのタグは`VerseTagsEditorSubsystem.ListTags` | v43.xの実測 |
 | MetaSound / カーブアトラス / プレイヤーステート | △ | カーブアトラスは ○。MetaSoundは組み込みソースのプリセット作成・デフォルト値設定まで ○、`BuildToAsset`は失敗 | v43.xの実測 |
 | GeometryTools（DynamicMeshに形状を足す） | × | 対象のDynamicMeshComponent / DynamicMeshActorがクラスフィルタで作れません | v43.xの実測 |
@@ -225,16 +225,16 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 
 | 操作 | 可否 | 方法・条件 | 根拠 |
 |---|---|---|---|
-| MCPから`unreal`モジュールを使うPythonを実行 | ○ | `PythonScriptingTools.execute_python`。引数は`{"script":{"language":"Python","content":…}}`。v44.00では**最後の式の値が返る**（文字列はそのまま、それ以外はJSON）。`print`はOutput Log（LogPython）に行き結果に入りません。`import`は最上位だけです。`time.sleep` / `subprocess.run` / `requests.get`などの同期の待ちは実行前にはじかれます。`await`は最上位で使えます。会話ごとに最初に`read_me`を読む決まりです（[UefnPythonBasics](UefnPythonBasics.md)） | v44.00実行 |
+| MCPから`unreal`モジュールを使うPythonを実行 | ○ | `PythonScriptingTools.execute_python`。引数は`{"script":{"language":"Python","content":…}}`。v44.00では**最後の式の値が返る**（文字列はそのまま、それ以外はJSON）。`print`はOutput Log（LogPython）に行き結果に入りません。`import`は最上位だけです。`time.sleep` / `subprocess.run` / `requests.get`などの同期の待ちは実行前にはじかれます。`await`は最上位で使えます。会話ごとに最初に`read_me`を読む決まりです（[UEFN Pythonの基本と制約](UefnPythonBasics.md)） | v44.00実行 |
 | 複数のツール呼び出しを1回にまとめる | ○ | v44.00では`execute_python`の中から`call_tool`で他のツールを呼びます（ツールセットの説明文）。v43.xの`ProgrammaticToolset.execute_tool_script`はv44.00の一覧にありません | 説明文のみ |
 | `unreal` API・ツールの説明を調べる | ○ | `get_symbol`（ツールセット・ツール・型・メンバーの説明）/ `search_symbols`（v44.00で`match` / `kinds` / `accepts` / `returns`で絞れるようになった）。v43.xの`grep_stubs`はありません | 一覧のみ |
 | プロジェクトのPythonを有効にする | △ | `ValkyriePythonToolset.EnablePythonForMainProject`。説明文: 確認なしで有効になり、起動スクリプトを含むプロジェクトのPythonが走る → ユーザーがはっきり求めたときだけ呼びます | 説明文のみ |
-| PythonでToolsetを自作 | ×（v42系） | v42系には経路がありません。v43.12には、部品の`unreal.ToolsetDefinition`・`toolset_registry.tool_call`・`@unreal.uclass`があります（[UnrealPythonReflectionModel](UnrealPythonReflectionModel.md)の8） | v42系の記録とv43.12の一覧 |
+| PythonでToolsetを自作 | ×（v42系） | v42系には経路がありません。v43.12には、部品の`unreal.ToolsetDefinition`・`toolset_registry.tool_call`・`@unreal.uclass`があります（[Unreal Pythonのリフレクションの対応](UnrealPythonReflectionModel.md)の8） | v42系の記録とv43.12の一覧 |
 | AgentSkillToolset | ○ | `ListSkills` / `GetSkills` / `CreateSkill` / `UpdateSkill`。プロジェクト内のアセットとして作られます。作成・更新はユーザーの許可を得てからです。v44.00では`CanvasToolset`の説明文が、このツールで手順のスキルを読んでから使うよう求めています | 一覧のみ（挙動はv43.xの実測） |
 
 ### 「不可」を前提にした設計
 
-`@editable`は、MCPで書ける型に寄せておくのがオススメです。数値・bool・文字列・enum・構造体・アセット参照・entity / component参照・具体型デバイスです。配列は、entity以外には使わないようにします（[McpEditableTypeMatrix](McpEditableTypeMatrix.md)、[McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)）。
+`@editable`は、MCPで書ける型に寄せておくのがオススメです。数値・bool・文字列・enum・構造体・アセット参照・entity / component参照・具体型デバイスです。配列は、entity以外には使わないようにします（[@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)、[MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)）。
 
 書けない値は、スクリプトが「エディタ作業リスト」として出して、再実行で埋まったかを確認します。
 
@@ -245,9 +245,9 @@ v44.00の`SceneGraphEditorSubsystem`は「ハンドル」を受け取ります�
 「ツールが成功を返した」を「設定された」と読み替えるのも避けましょう。古い「できない」メモを根拠に、新しいツールセットを確かめず手作業へ回すのも同じです（逆もあります）。
 
 ## 関連
-- [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
-- [McpEntityAndActorQuirks](McpEntityAndActorQuirks.md)
-- [McpEditableTypeMatrix](McpEditableTypeMatrix.md)
-- [McpFriendlyEditableDesign](McpFriendlyEditableDesign.md)
-- [ToolsetRegistrySchemaSnapshot](ToolsetRegistrySchemaSnapshot.md)
-- [McpToolBehaviorQuirksV43](McpToolBehaviorQuirksV43.md)
+- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)
+- [MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)
+- [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)
+- [MCPで設定できる@editableの設計](McpFriendlyEditableDesign.md)
+- [Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)
+- [MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)

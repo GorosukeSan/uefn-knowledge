@@ -36,4 +36,4 @@ experimental_demo_device := class(creative_device):
 - Assuming a successful type check means the island can be published.
 
 ## Related
-[available](available.md) / [deprecated](deprecated.md) / [PublishCompatibilityRules](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)
+[available](available.md) / [deprecated](deprecated.md) / [Compatibility rules after publishing](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)

@@ -5,7 +5,7 @@
 
 候補リスト、順序付きリスト、分岐ツリーといった設定は、配列の`@editable`の代わりに「子entity＋component」で表せます。エディターで複製や並べ替えをするだけで設定でき、1要素 = 1entityなのでMCPやPythonでも編集・自動生成できます。
 
-Verseクラスのインスタンス配列の`@editable`は、v43.00時点ではMCPから要素を追加できません（[EditableDesign](EditableDesign.md)）。エディターでの並べ替えや複製もしにくいです。
+Verseクラスのインスタンス配列の`@editable`は、v43.00時点ではMCPから要素を追加できません（[@editableの設計](EditableDesign.md)）。エディターでの並べ替えや複製もしにくいです。
 
 MCPやPythonで確実にできるのは、entityをツリーとして配置する、componentを付け外しする、componentのスカラー`@editable`を設定する、の3つです。配列の要素をいじる操作があると、そこで自動化が止まってしまいます。
 
@@ -54,7 +54,7 @@ List (allowed_id_list_component)
 
 `FindDescendant*`・`FindAncestor*`・タグ検索は、返す順番が決まっておらず、将来変わる可能性があるとdigestに書かれています。`GetEntities()`の順番については何も書かれていないので、こちらも保証なしと考えます。集めた順をIndexにすると、エディターで並べ替えたときに結果が変わります。
 
-順番に意味があるなら`Order`を持たせて、並び順に頼らず走査しましょう（[GameLoopStepPattern](GameLoopStepPattern.md)のFindNextStep）。エディター上の配列や子の並びが昇順だ、とも思わないでください。節目テーブルなども、順番に依存しない形で走査します。
+順番に意味があるなら`Order`を持たせて、並び順に頼らず走査しましょう（[ゲームループのStep方式](GameLoopStepPattern.md)のFindNextStep）。エディター上の配列や子の並びが昇順だ、とも思わないでください。節目テーブルなども、順番に依存しない形で走査します。
 
 #### 使用例: Orderの順に子を読む
 
@@ -91,7 +91,7 @@ step_list_component<public> := class<final_super>(component):
 親の`step_list_component`に子entityを並べ、それぞれに`step_item_component`を付けて`Order`と`Label`を入れます。アウトライナーで並べ替えても、実行する順番は`Order`で決まります。
 
 ### 4. 要素の「種類」もcomponentの派生で表す
-「次へ」「リセット」「中断」「終了」のように要素ごとに振る舞いを変えたい場合は、要素のentityに付けるcomponentを派生で分けます。MCPからは、どの派生を付けるかで種類を選べます（[EditableDesign](EditableDesign.md)の7）。
+「次へ」「リセット」「中断」「終了」のように要素ごとに振る舞いを変えたい場合は、要素のentityに付けるcomponentを派生で分けます。MCPからは、どの派生を付けるかで種類を選べます（[@editableの設計](EditableDesign.md)の7）。
 
 ### 5. 地点の割り当ては親が行う
 地点のcomponentは目印に徹します。親が子孫の地点を集めて、「1人1地点」を割り当てて1回だけ移動させます。
@@ -118,7 +118,7 @@ step_list_component<public> := class<final_super>(component):
 対象になるのは、メニューのタブやカテゴリ、紹介ページ、会話ノード（選択肢は孫entity）などです。
 
 ### 9. 配列と子entityが両方あるときと、パッケージの分け方
-互換のために旧配列を予備で残すと、配列を直しても表示が変わらないことがあります。子entityがあれば、子だけが使われるからです。どちらが優先されるかをコメントに書いて、レベル側はMCPで読んで確かめましょう（[SingleSourceOfTruth](SingleSourceOfTruth.md)の4）。
+互換のために旧配列を予備で残すと、配列を直しても表示が変わらないことがあります。子entityがあれば、子だけが使われるからです。どちらが優先されるかをコメントに書いて、レベル側はMCPで読んで確かめましょう（[入口・判定・設定値を1か所にする](SingleSourceOfTruth.md)の4）。
 
 また、子entityにしても、アセット参照のようにMCPから書けない欄が残ることがあります。NPCのキャラクター定義アセットの参照は、試した書式ではv43.00時点のMCPで設定できず、手作業になりました。移行の計画には「エディタでお願いする項目」として入れておきましょう。
 
@@ -131,7 +131,7 @@ step_list_component<public> := class<final_super>(component):
 - 「子だけ」のつもりで`FindDescendantComponents`を使い、自分のentityのcomponentまで拾う。
 
 ## 関連
-- [EditableDesign](EditableDesign.md)
-- [GameLoopStepPattern](GameLoopStepPattern.md)
-- [SingleSourceOfTruth](SingleSourceOfTruth.md)
+- [@editableの設計](EditableDesign.md)
+- [ゲームループのStep方式](GameLoopStepPattern.md)
+- [入口・判定・設定値を1か所にする](SingleSourceOfTruth.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)

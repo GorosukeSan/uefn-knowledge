@@ -69,8 +69,8 @@ lap_demo<public> := class:
 ### 4. Shadowing is banned entirely
 - A declaration with the same name as one in an outer scope is an error (3532) regardless of nesting depth or definition order. This covers local variables and fields, methods and module-level functions, nested modules and outer names, and redeclaration inside if / for.
 - Watch for writing `Count := 1` when you meant to assign to an existing var (the correct form is `set Count = 1`).
-- The `(local:)` qualifier exists. The v43 digest itself uses it for parameters, such as `(local:)Red:float` and `(local:)Prompt:message` (where a parameter name overlaps a function or field name in the same scope). The identifier `local` was deprecated in language version 1 (→ [VersionMigration](VersionMigration.md)).
-- Use it when a parameter or local variable would end up with the same name as an outer definition. In your own code, though, making the name more specific is more readable (→ [NameResolutionAndModules](NameResolutionAndModules.md), section 1).
+- The `(local:)` qualifier exists. The v43 digest itself uses it for parameters, such as `(local:)Red:float` and `(local:)Prompt:message` (where a parameter name overlaps a function or field name in the same scope). The identifier `local` was deprecated in language version 1 (→ [Verse API migration when updating UEFN versions](VersionMigration.md)).
+- Use it when a parameter or local variable would end up with the same name as an outer definition. In your own code, though, making the name more specific is more readable (→ [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md), section 1).
 ```verse
 SetRespawn((local:)Respawn:logic):void =   # no collision even if a method named Respawn exists
     set RespawnEnabled = (local:)Respawn   # qualify it in the body too
@@ -93,7 +93,7 @@ item_name_description := class(description_component):
         (super:)OnAddedToScene()
         set Name = ItemDisplayName      # a message constant (localizes)
 ```
-- An error where a field name added to the derivative collides with an existing name can also appear only in UEFN's BuildAll (avoid generic names; [NameResolutionAndModules](NameResolutionAndModules.md), section 1).
+- An error where a field name added to the derivative collides with an existing name can also appear only in UEFN's BuildAll (avoid generic names; [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md), section 1).
 
 ### 8. Values of non-inheritable standard components cannot be tuned with `<override>`
 - For types that cannot be inherited and whose values cannot be rewritten, such as a weapon trace component (`class<internal>`, `private var`), changing behaviour via `<override>` is not possible. Instead, write your own component that remembers the prefab's initial values and applies values when conditions change, and attach it next to the standard component.
@@ -111,5 +111,5 @@ item_name_description := class(description_component):
 - Defining a method with a qualified name and unknowingly ending up with two methods of the same name.
 
 ## Related
-- [VersionMigration](VersionMigration.md)
-- [NameResolutionAndModules](NameResolutionAndModules.md)
+- [Verse API migration when updating UEFN versions](VersionMigration.md)
+- [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)

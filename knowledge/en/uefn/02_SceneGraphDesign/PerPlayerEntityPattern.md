@@ -119,13 +119,13 @@ hud_component<public> := class<final_super>(component):
     MakeHudView<private>(Player:player):component = hud_view_component{Player := Player}
 ```
 - The restriction of Method A, that only one attachment-derived component can be on an entity, disappears, and one component can hold several kinds of views.
-- Inheritance gets no deeper, so a component can stay a concrete `class<final_super>(component)` (step 8 of [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)).
+- Inheritance gets no deeper, so a component can stay a concrete `class<final_super>(component)` (step 8 of [Abstract base component + Kit (derived) pattern](AbstractBaseAndKitPattern.md)).
 
 ### Common principles
-1. Create on "handle existing players first, then subscribe to PlayerAdded" ([SubscriptionAndCancelables](SubscriptionAndCancelables.md)).
+1. Create on "handle existing players first, then subscribe to PlayerAdded" ([Managing subscriptions and cancelables](SubscriptionAndCancelables.md)).
 2. Views and attachments must disappear on both the leave and the shutdown paths (a detach event or Dispose).
 3. A dependent Manager has to fetch the controller after it is created, so Await a "ready event" (do not wait with a fixed `Sleep`).
-4. For things only that player should see, create the entity at runtime and use `SetPresentableToPlayers` ([RuntimeEntityConstruction](RuntimeEntityConstruction.md)).
+4. For things only that player should see, create the entity at runtime and use `SetPresentableToPlayers` ([Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)).
 5. Do not send a per-player notification as a global event (one player's achievement would then affect everyone). Use an event or state that identifies the player.
 
 ## Anti-patterns
@@ -133,6 +133,6 @@ hud_component<public> := class<final_super>(component):
 - Attaching several attachment-derived components to one entity.
 
 ## Related
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [PlayerStateTags](PlayerStateTags.md)
-- [RuntimeEntityConstruction](RuntimeEntityConstruction.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [Player state tags](PlayerStateTags.md)
+- [Runtime entity construction, prefabs, following, and cleanup](RuntimeEntityConstruction.md)

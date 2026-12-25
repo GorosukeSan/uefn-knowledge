@@ -101,7 +101,7 @@ gate_listener := class:
 ```
 両方向につなぐと、着いた先のゲートにもすぐ「入った」ことになり、そのままでは行ったり来たりします。数秒の待ち時間でも防げますが、その間に出口を出て入り直した人の入場は無視され、中に立ったままでは次の入場イベントも来ません。一度出たことを合図にすれば、すぐ入り直しても移れます。
 
-記録の鍵はキャラクターのentityです。復帰すると別のentityになるので、出口で倒れた人の記録が次の体を止めることはありません（[PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)）。
+記録の鍵はキャラクターのentityです。復帰すると別のentityになるので、出口で倒れた人の記録が次の体を止めることはありません（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 ### 記録と移動を1つの条件に並べる
 ```verse
@@ -163,10 +163,10 @@ for (Index -> Gate : Gates):
 
 ## 気をつけること
 
-- 到着点が当たりのある箱の中だと、着いた人はすぐ外へ押し出されます（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
+- 到着点が当たりのある箱の中だと、着いた人はすぐ外へ押し出されます（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
 - `TeleportTo`の向きは視点にも適用されます。
 - `/Verse.org/SpatialMath`の型を渡す`TeleportTo`は、v44.00以降にアップロードするプロジェクトで使えます。
-- 到着前の勢いは残ることがあります。気になる場合は、[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスを足してください。
+- 到着前の勢いは残ることがあります。気になる場合は、[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスを足してください。
 
 ## 関連
-[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)
+[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md) ／ [範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md) ／ [TeleportTo](../../verse-api/Fortnite/fort_character/TeleportTo.md)

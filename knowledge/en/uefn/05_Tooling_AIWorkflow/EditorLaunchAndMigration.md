@@ -28,7 +28,7 @@
 - Requirements: the source is a UEFN or UE project from UE 5.1 or later. The destination is the latest Fortnite UEFN, or UE 5.1 or later, and must be the project's `Content` folder.
 - The tool **does not validate**; it copies without checking usability at the destination. UEFN cannot handle every UE asset type, and those it can have performance limits (for example 20,000 vertices for a static mesh).
 - References (such as a material's textures) move too; check with the Reference Viewer. Unchecking items in the Asset Report can leave broken content (usually fine to uncheck if the destination already has the same).
-- Types UEFN does not recognize remain as "unsupported asset type" and may block session testing, so delete them. Run UEFN validation after migrating ([CheckinBlockersAndValidation](CheckinBlockersAndValidation.md)).
+- Types UEFN does not recognize remain as "unsupported asset type" and may block session testing, so delete them. Run UEFN validation after migrating ([Why a check-in stops](CheckinBlockersAndValidation.md)).
 
 ## Anti-patterns
 - Moving assets made in a newer UEFN into an older project.
@@ -37,5 +37,5 @@
 - Launching from a script without `-unattended` and stalling on a dialog.
 
 ## Related
-- [CheckinBlockersAndValidation](CheckinBlockersAndValidation.md), [AutomationToolSecurity](AutomationToolSecurity.md), [PerformanceMemoryAndProfiling](PerformanceMemoryAndProfiling.md)
+- [Why a check-in stops](CheckinBlockersAndValidation.md), [Safety rules for building automation tools and GUIs](AutomationToolSecurity.md), [Island memory budget, profilers, streaming and draw calls](PerformanceMemoryAndProfiling.md)
 - Official documentation (as of 2026-12-17): [Editor launch parameters](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite), [Migrating assets](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)

@@ -4,7 +4,7 @@
 > Applies to: UEFN v44.00
 
 ## Problem / Background
-- WBPs have many constraints when created through MCP ([UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)) and are heavy for debug UIs you want to mass-produce.
+- WBPs have many constraints when created through MCP ([Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)) and are heavy for debug UIs you want to mass-produce.
 - The `widget` type cannot be `@editable`.
 
 ## Solution
@@ -211,8 +211,8 @@ per_player_label_device<public> := class(creative_device):
 ```
 
 ### 10. Small tricks
-- To move text up and down without a WBP animation, put an empty `color_block` and a `text_block` into a `stack_box` and change `SetDesiredSize` of the `color_block` about every 0.1 seconds. For motion that needs to be smooth, use a WBP animation ([UMGAnimationTrigger](UMGAnimationTrigger.md)).
-- For a plain image use `texture_block`; to go through a material use a texture field of a WBP ([UMGVerseFieldBinding](UMGVerseFieldBinding.md), section 12).
+- To move text up and down without a WBP animation, put an empty `color_block` and a `text_block` into a `stack_box` and change `SetDesiredSize` of the `color_block` about every 0.1 seconds. For motion that needs to be smooth, use a WBP animation ([Playing UMG animations from Verse](UMGAnimationTrigger.md)).
+- For a plain image use `texture_block`; to go through a material use a texture field of a WBP ([UMG Verse fields and View Binding](UMGVerseFieldBinding.md), section 12).
 
 ### 11. Put wrapping text that changes with `SetText` in a `Fill` slot
 - A `text_block` with `AutoWrap := true` wraps at **the width it received in the previous frame**. If `HorizontalAlignment` is `Left`, `Center` or `Right` (for example in a `stack_box_slot`), the width it receives is the text's desired width, so replacing it with longer text via `SetText` stays **bound to the width of the earlier short text**. Neither the panel width nor `WrapWidth` helps; the text is squeezed into a narrow strip and overflows downward.
@@ -236,6 +236,6 @@ stack_box_slot{Widget := StateText, HorizontalAlignment := horizontal_alignment.
 - Using both `/UnrealEngine.com/Temporary/UI` and `/UnrealEngine.com/Temporary/SpatialMath` in a UI file and writing vector2 math (3518 since v44.00).
 
 ## Related
-- [UMGAuthoringViaMCP](UMGAuthoringViaMCP.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [Authoring a Widget Blueprint via MCP](UMGAuthoringViaMCP.md)
+- [Layered display and visibility switching](WidgetLayeringAndVisibility.md)
+- [Base Design for Per-Player Widgets](PlayerWidgetLifecycle.md)

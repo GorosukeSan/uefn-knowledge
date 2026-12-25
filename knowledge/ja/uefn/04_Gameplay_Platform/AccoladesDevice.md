@@ -15,7 +15,7 @@ Verseから触れるのは、`Award(Agent)`・`Enable()`・`Disable()`と`TestAw
 
 行動ごとに、別の`accolades_device`を置いてください。敵を倒したときと宝箱を開けたときであれば、2台に分けるという感じです。
 
-デバイスはレベルに置いて、Verseから`Award(Agent)`を呼びます。`creative_device`を継承しない構成の場合は、タグで見つけます（[DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)）。
+デバイスはレベルに置いて、Verseから`Award(Agent)`を呼びます。`creative_device`を継承しない構成の場合は、タグで見つけます（[Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)）。
 
 ### 2. 頻度の目安
 
@@ -77,5 +77,5 @@ XP Awardは、Very SmallからVery Largeまでの段階で選びます。実際�
 Enabled During PhaseはGameplay Onlyで、XPは本人だけに入ります。鳴らすと標準の効果音も一緒に鳴り、この音は個別に下げられません（[03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の6）。
 
 ## 関連
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
+- [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)

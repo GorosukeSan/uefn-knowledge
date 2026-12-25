@@ -152,10 +152,10 @@ If the blink checked for a change on each pass, it would not switch until its `S
 ```
 It remembers the value before changing it and restores it in `defer`. The light is not left dim when it is canceled in a dark moment or when the component is removed. The restore finishes before the next `Blink` starts, so the next `Light.Intensity` it reads is the original brightness again.
 
-The `defer` and the `race` are in different functions on purpose. In a session without Verse VM, a `defer` in the same function as the `race` does not run when it is stopped from outside ([DeferCleanup](../01_VerseLanguage/DeferCleanup.md)).
+The `defer` and the `race` are in different functions on purpose. In a session without Verse VM, a `defer` in the same function as the `race` does not run when it is stopped from outside ([Centralizing cleanup with defer](../01_VerseLanguage/DeferCleanup.md)).
 
 #### At most three flashes per second
-The official Game Examples page has a rule that no element should flash more than three times per second (section 4 of [FeatureExamplesAndTemplates](../04_Gameplay_Platform/FeatureExamplesAndTemplates.md)). Keeping both the bright and the dim time at 0.17 seconds or longer stays within three per second. `Max` sets that lower limit so the rule holds whatever value is typed into the `@editable`.
+The official Game Examples page has a rule that no element should flash more than three times per second (section 4 of [Choosing among template islands and Feature Examples, and the flashing rules](../04_Gameplay_Platform/FeatureExamplesAndTemplates.md)). Keeping both the bright and the dim time at 0.17 seconds or longer stays within three per second. `Max` sets that lower limit so the rule holds whatever value is typed into the `@editable`.
 
 The limit has a second purpose: `Sleep` with a negative value returns without waiting, so the `loop` would never pause.
 
@@ -203,7 +203,7 @@ Set `Mode` on the lights to `Steady`, and also change the value `alarm_switch_co
 ## Anti-patterns
 - Expecting a second press during the alarm to count: nothing is waiting for `SucceededEvent` during the `Sleep`, so it is ignored.
 - Writing `Intensity` from another component while `Blink` runs: the next bright or dim step overwrites it. Write it during `Steady` instead.
-- Trying to change the light per player: lights are shared by everyone ([LightingAndNonLumen](../03_UI_Presentation/LightingAndNonLumen.md)).
+- Trying to change the light per player: lights are shared by everyone ([Lighting, Exposure and Per-Quality Switching](../03_UI_Presentation/LightingAndNonLumen.md)).
 
 Nothing is kept per player, so joining, leaving and respawning need no handling. When the simulation ends, `OnSimulate` is canceled and the `defer` restores the brightness.
 

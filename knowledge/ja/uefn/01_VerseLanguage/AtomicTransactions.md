@@ -64,7 +64,7 @@ BuyはTradeCostをifの条件で呼んでいます。もし付与に失敗した
 
 ### 3. 永続データは「1回の書き込み」にまとめる
 
-コインを減らすのと解放フラグを立てるのを、別々に保存しないでください。新しいセーブレコードに両方を入れて、`set SaveData[Player] = NewData`を1回だけ行います（[SaveDataPatterns](SaveDataPatterns.md)）。
+コインを減らすのと解放フラグを立てるのを、別々に保存しないでください。新しいセーブレコードに両方を入れて、`set SaveData[Player] = NewData`を1回だけ行います（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)）。
 
 購入のあとの自動装備などが失敗しても、購入自体は取り消さないようにします。「購入済み・装備は失敗」のような値を持つ結果のenumで表すと分かりやすいです。
 
@@ -93,9 +93,9 @@ wallet<public> := class:
 
 TryPayは、先にGoldを引いてから、残高が0以上かを確認しています。足りなければ関数が失敗するので、引き算もなかったことになります。`<decides><transacts>`の中の`set`は、失敗すればすべて取り消されるため、手で戻す処理は要りません。
 
-逆に、試行回数のカウンタのような「失敗しても残したい記録」は、失敗コンテキストの中に置くと一緒に消えてしまいます（[FailableRollback](FailableRollback.md)）。
+逆に、試行回数のカウンタのような「失敗しても残したい記録」は、失敗コンテキストの中に置くと一緒に消えてしまいます（[失敗コンテキストでのロールバック](FailableRollback.md)）。
 
-`set`を含む式は、`<transacts>`の文脈でしか使えません。関数に指定子を付けないとno_rollbackになるので、状態を書き換える関数には`<transacts>`を明示してください（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)の6）。
+`set`を含む式は、`<transacts>`の文脈でしか使えません。関数に指定子を付けないとno_rollbackになるので、状態を書き換える関数には`<transacts>`を明示してください（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)の6）。
 
 SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すればロールバックされます。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelはサブスクライブが残ったままでした。読みやすさを考えると、サブスクライブとcancelableの保存は失敗コンテキストの外で行う方がオススメです。
 
@@ -104,8 +104,8 @@ SubscribeとCancelもトランザクションに参加します。Subscribeはev
 消費と付与を別々の`if`で行って、付与に失敗したら手で戻す形は、戻し忘れや二重付与の原因になります。また、no_rollbackな操作を`<decides><transacts>`関数に入れようとすると、3512でビルドが通りません。
 
 ## 関連
-- [FailableRollback](FailableRollback.md)
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [SubscriptionLifecycle](SubscriptionLifecycle.md)
+- [失敗コンテキストでのロールバック](FailableRollback.md)
+- [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)
+- [Subscribeのcancelable管理](SubscriptionLifecycle.md)
 - [`SceneGraphItemPatterns.md`](../02_SceneGraphDesign/SceneGraphItemPatterns.md)

@@ -7,7 +7,7 @@
 - When AI code mixes with human code, you cannot tell what is unreviewed.
 - Wrapping a whole file in one pair makes review too coarse to approve.
 - Tracking state only in documents drifts from the code (approved, replaced).
-- If the path for people to approve or reject does not run, unverified blocks remain in most files after a short while (zero rejections), and the marker means "AI touched this" instead of "unverified". The format (matching Begin / End) holds while the purpose is not met ([AiProjectHealthAudit](AiProjectHealthAudit.md)).
+- If the path for people to approve or reject does not run, unverified blocks remain in most files after a short while (zero rejections), and the marker means "AI touched this" instead of "unverified". The format (matching Begin / End) holds while the purpose is not met ([Health audit of an AI-assisted project](AiProjectHealthAudit.md)).
 
 ## Solution
 
@@ -41,18 +41,18 @@ GrantItem(Agent:agent):void =
 
 ### 4. Consistency audit
 - Mechanically check, next to the build, that Begin and End counts match and nesting is valid.
-- Make "the unverified list matches between code search and work record search" a completion condition ([AiWorkRecordFormat](AiWorkRecordFormat.md)).
+- Make "the unverified list matches between code search and work record search" a completion condition ([Standard AI work records](AiWorkRecordFormat.md)).
 - Treat "replaced" (marker gone because code was replaced) and verbal "approval" as per-ID states in the records.
 - Do not delete coarse existing markers before a person has checked them; split them when you modify the feature. Also mark AI-generated files produced by scripts.
 
 ### 5. Recovering when the process has stalled
 - Approving a large number of blocks one by one is unrealistic. Offer the person three choices.
   - (a) **Bulk approval per System**: after static checks, a person approves Systems that have run in playtests for some time, removing their markers; keep only recent ones. Recommended.
-  - (b) Accept "unverified" as the default and switch review to revision-control diffs ([AiReviewVsCodeExtension](AiReviewVsCodeExtension.md)).
+  - (b) Accept "unverified" as the default and switch review to revision-control diffs ([Turning markers and pending decisions into a review UI with a VS Code extension](AiReviewVsCodeExtension.md)).
   - (c) Keep things as they are.
 - In every case **only a person removes markers**. The AI stops at producing an approval candidate list (System, block count, static check result, last change date).
-- At the same time make the mandatory checks ([CodingConventions](../01_VerseLanguage/CodingConventions.md)) a read-only lint, take the first result as baseline, and fail only on increases. Forcing all findings to be fixed means a mass change that breaks placements and review.
-- Block-level diffs cannot be read in deeply nested files. Raise the approval unit to file or System, or first split the file within the same folder (class paths do not change, [SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md)).
+- At the same time make the mandatory checks ([Verse coding conventions](../01_VerseLanguage/CodingConventions.md)) a read-only lint, take the first result as baseline, and fail only on increases. Forcing all findings to be fixed means a mass change that breaks placements and review.
+- Block-level diffs cannot be read in deeply nested files. Raise the approval unit to file or System, or first split the file within the same folder (class paths do not change, [System / Kit folder and module convention](../02_SceneGraphDesign/SystemKitFolderConvention.md)).
 
 ### 6. Dropping markers
 - When markers have lost their meaning, delete them all, move feature IDs and verification status (live session or type check) into a per-System changelog, and record commented-out code with reasons in a separate document. Make lint warn on leftovers and stop generator scripts from writing markers.
@@ -65,4 +65,4 @@ GrantItem(Agent:agent):void =
 - Reading matching Begin / End as "review works". Look at approval and rejection counts.
 
 ## Related
-- [AiWorkRecordFormat](AiWorkRecordFormat.md), [AiProjectHealthAudit](AiProjectHealthAudit.md), [AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)
+- [Standard AI work records](AiWorkRecordFormat.md), [Health audit of an AI-assisted project](AiProjectHealthAudit.md), [Safety principles for migration, deletion and rollback](AiSafeChangeAndDeletion.md)

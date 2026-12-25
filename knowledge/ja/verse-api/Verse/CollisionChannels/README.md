@@ -47,7 +47,7 @@ digestの説明では、当たり方は両方の設定の弱い方で決まり�
 
 できあいの8つの設定が自分のチャンネルに使っているのは、`stationary`・`dynamic`・`visibility`だけでした（v44.00）。
 
-人が止まる壁を作りたい場合は、これではなくmeshを使います（[MeshCollision](../../../uefn/02_SceneGraphDesign/MeshCollision.md)）。`collision_sphere`などの形は、調べるときの範囲で、壁にはなりません。
+人が止まる壁を作りたい場合は、これではなくmeshを使います（[見えない壁を作る](../../../uefn/02_SceneGraphDesign/MeshCollision.md)）。`collision_sphere`などの形は、調べるときの範囲で、壁にはなりません。
 
 ## 宣言
 ```verse

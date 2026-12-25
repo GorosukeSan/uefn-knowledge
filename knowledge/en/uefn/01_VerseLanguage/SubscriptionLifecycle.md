@@ -90,7 +90,7 @@ Required when one handler receives events from several devices of the same kind.
 
 ### 5. Transactions and your own events
 - Subscribe and Cancel take part in transactions. A Subscribe done inside a failure context that fails is undone, and a Cancel is also rolled back so the subscription remains. In the v43 digest both `subscribable.Subscribe` and `cancelable.Cancel` are `<transacts>`, and device listenables and your own `event` (v43 onward) implement the same `subscribable`, so this applies to all of them. In v44.10 sessions, with both your own `event` and a `trigger_device`, a Subscribe inside a failed condition was not registered, and a subscription Cancelled there remained. Do the Subscribe and store the cancelable outside a failure context.
-- From v43 you can also Subscribe to your own `event(t)`, and the return value is the same `cancelable`. The callback is called, and not called after `Cancel()`. Management such as the `cancelable_set` in 1 works unchanged (-> [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)). Up to v42 only listenables such as devices could be subscribed to.
+- From v43 you can also Subscribe to your own `event(t)`, and the return value is the same `cancelable`. The callback is called, and not called after `Cancel()`. Management such as the `cancelable_set` in 1 works unchanged (-> [Waiting on your own events](CustomEventsAndAwaitLoops.md)). Up to v42 only listenables such as devices could be subscribed to.
 - Standard APIs also unify "register -> unregister" by returning a `cancelable` (`modifier_stack.AddModifier` and others). If your own registration APIs also return a `cancelable`, the same management works.
 
 ### 6. Notifying everyone on every leave/join notice grows with the square of the player count
@@ -106,6 +106,6 @@ Required when one handler receives events from several devices of the same kind.
 - Leaving per-player subscriptions in place without storing them in a map (hold them as `[agent]cancelable` and Cancel on leave).
 
 ## Related
-- [CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
+- [Waiting on your own events](CustomEventsAndAwaitLoops.md)
+- [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)
+- [Concurrency rules](ConcurrencyRules.md)

@@ -9,7 +9,7 @@
 
 v44.10のdigestで`gameplay_controls_device`にあるのは、`Enable`と`Disable`のほかは、`AddTo`、`AddToAll`、`RemoveFrom`、`RemoveFromAll`だけです。付けた回数を読む関数はありません。`RemoveFromAll`は、全員の分を外します。
 
-全体に効くミックスのような、後勝ちの共有設定も同じで、順番しだいで上書きされます。登録を外した側に掛け直しが走ることもあるので、詳しくは[EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)の3を見てください。
+全体に効くミックスのような、後勝ちの共有設定も同じで、順番しだいで上書きされます。登録を外した側に掛け直しが走ることもあるので、詳しくは[通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)の3を見てください。
 
 ## やり方
 
@@ -77,6 +77,6 @@ UIの入力対応付け（input_mapping）も、表示している間だけ参�
 共有デバイスを複数のsystemが直接付け外しすると、片方がもう片方の分まで外してしまいます。付け外しは、必ず持ち主を通してください。
 
 ## 関連
-- [EventOrderingAndCompletionContract](EventOrderingAndCompletionContract.md)
+- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)
-- [PlayerStateTags](PlayerStateTags.md)
+- [プレイヤー状態タグ](PlayerStateTags.md)

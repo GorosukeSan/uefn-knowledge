@@ -87,7 +87,7 @@ v44.10のセッションで、プレイヤー1人で見た結果です。
 | `AddTag` / `ContainsTag` / `RemoveTag` | 使えます | 使えます |
 | `FindDescendantEntitiesWithTag`（simulation entityから） | 見つかりません | 見つかります |
 | `GetGlobalTransform` | いつも原点 | キャラクターの位置 |
-| `SetGlobalTransform` | 値は変わるけれど、キャラクターは動きません | キャラクターが移ります。行き先が床から浮いていると、`TeleportTo`と同じように引き戻されることがあります（[TeleportAndStasis](../04_Gameplay_Platform/TeleportAndStasis.md)の1） |
+| `SetGlobalTransform` | 値は変わるけれど、キャラクターは動きません | キャラクターが移ります。行き先が床から浮いていると、`TeleportTo`と同じように引き戻されることがあります（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の1） |
 | リスポーンの後 | 同じ物のまま。tagも残ります | 別のentity。tag・子・componentは付いていません |
 
 playerからキャラクターへは`GetFortCharacter[].GetEntity[]`で進みます。逆は、キャラクターのentityの`possessable_component`にある`Agent?`です。キャラクターに付けた子からは、`FindAncestorComponents(possessable_component)`で同じ所に届きます。
@@ -97,7 +97,7 @@ player本人はsimulation entityの下にいません。そのため、下へ探
 ### リスポーンで起きること
 1. 倒れた直後は、古いentityがまだシーンにいます。`IsActive[]`は失敗します。
 2. 約3.5〜3.8秒で復帰します。`fort_character`は同じ物のままで、`GetEntity[]`が新しいentityを返します。
-3. `fort_character`のイベントのサブスクライブは、張り直さなくても続きます。復帰のたびにサブスクライブし直すと、同じ通知が2回届きます（[EliminationRespawnAndEndCondition](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の3）。
+3. `fort_character`のイベントのサブスクライブは、張り直さなくても続きます。復帰のたびにサブスクライブし直すと、同じ通知が2回届きます（[撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の3）。
 4. 古いentityは、復帰から約6秒間残ります。その間は、付けたcomponentも動き続けます。
 
 倒れていない人に`agent.Respawn(transform)`を呼んだ場合は別です。entityは替わらず、付けた子もtagも残ります。
@@ -107,7 +107,7 @@ player本人はsimulation entityの下にいません。そのため、下へ探
 |---|---|
 | リスポーンをまたぐ印 | playerのtag |
 | その体だけの印・見た目 | キャラクターのentity。復帰のたびに付け直す |
-| 人ごとの処理やデータ | 人ごとに自分で作ったentity（[PerPlayerEntityPattern](PerPlayerEntityPattern.md)） |
+| 人ごとの処理やデータ | 人ごとに自分で作ったentity（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)） |
 
 ## 置き方
 1. entityを1つシーンに置きます。
@@ -160,8 +160,8 @@ playerのentityに付けられるのはtagだけですが、そのぶんリス�
 - entityは取っておかず、使うたびに`GetEntity[]`で取り直します。
 
 ## 関連
-- [CallOrder](CallOrder.md)
-- [StandardEntities](StandardEntities.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
+- [componentとインベントリはどの順で呼ばれるか](CallOrder.md)
+- [最初から用意されているentityを使う](StandardEntities.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
 - [AddEntities](../../verse-api/Verse/entity/AddEntities.md)
 - [fort_character.GetEntity](../../verse-api/Fortnite/fort_character/GetEntity.md)

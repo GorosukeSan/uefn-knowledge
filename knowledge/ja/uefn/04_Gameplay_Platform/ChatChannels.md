@@ -112,5 +112,5 @@ Verseのチャンネルは、パーティーチャット、ささやき、プレ
 途中参加にも気を付けます。脱落を拾うサブスクライブは、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
 
 ## 関連
-- [ConversationsAndPersonaNpc](ConversationsAndPersonaNpc.md)（AIのNPCと話すためのvoice_channel）
+- [AIのNPCと会話](ConversationsAndPersonaNpc.md)（AIのNPCと話すためのvoice_channel）
 - 公式ドキュメント（2026-12-17時点）: [Text Channels](https://dev.epicgames.com/documentation/fortnite/text-channels)

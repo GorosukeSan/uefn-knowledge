@@ -54,7 +54,7 @@ menu_input_component<public> := class<final_super>(component):
         set Subs = array{}
 ```
 (type-checked, v44.00)
-- The subscription and `AddMapping` return cancelables, so keep them only while open and Cancel them on close or at the end (handled the same way as in [SubscriptionAndCancelables](SubscriptionAndCancelables.md)).
+- The subscription and `AddMapping` return cancelables, so keep them only while open and Cancel them on close or at the end (handled the same way as in [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)).
 - `AddMapping` is reference-counted, so even when several screens use the same mapping, the one that closes first does not remove the other's hold. Do not mix it with the existing `AddInputMapping` / `RemoveInputMapping`.
 
 ### 3. Known limitations (release notes (v44.00))
@@ -83,6 +83,6 @@ menu_input_component<public> := class<final_super>(component):
 - Discarding the cancelable of `AddMapping` and trying to release it with `RemoveInputMapping` (the hold is not released).
 
 ## Related
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
+- [Managing subscriptions and cancelables](SubscriptionAndCancelables.md)
+- [Consuming a scene_event](SceneEventConsumption.md)
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)

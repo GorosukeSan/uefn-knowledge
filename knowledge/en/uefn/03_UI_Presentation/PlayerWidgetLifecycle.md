@@ -47,7 +47,7 @@ player_widget_base := class<abstract>:
 ```
 (type-checked, v44.00)
 
-The code above is a minimal form combined from several implementations. For when to call `SetFocus`, see [GamepadFocusNavigation](GamepadFocusNavigation.md) (after your own `OnShown`-style step, called once displayed, is reliable; not right after `AddWidget`).
+The code above is a minimal form combined from several implementations. For when to call `SetFocus`, see [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md) (after your own `OnShown`-style step, called once displayed, is reliable; not right after `AddWidget`).
 
 ### 2. Fix the input mode with two derived kinds
 - Display-only HUD: `ui_input_mode.None` (does not steal movement or camera control).
@@ -215,10 +215,10 @@ ShowCutIn(Player:player)<suspends>:void =
 - Returning early when `GetPlayerUI[]` fails at the start of `Hide()` and not Signaling HiddenEvent (the wait leaks).
 - Checking double display with an independent bool flag.
 - Building "close when defeated" as a loop that checks `IsActive[]` every frame for each shown UI (it becomes a 30 Hz loop per simultaneously open person). Wait on `EliminatedEvent()` / leave / state-change events in a race (5).
-- Walking into the UI's internal structure directly from an upper Manager, such as `Controllers[P].HudWidget.Panel.UpdateX(...)` (changing the UI structure breaks many places). Move it to a controller method or event ([PresentationDecoupling](PresentationDecoupling.md)).
+- Walking into the UI's internal structure directly from an upper Manager, such as `Controllers[P].HudWidget.Panel.UpdateX(...)` (changing the UI structure breaks many places). Move it to a controller method or event ([Decoupling logic from presentation](PresentationDecoupling.md)).
 
 ## Related
-- [GamepadFocusNavigation](GamepadFocusNavigation.md)
-- [MenuInputMapping](MenuInputMapping.md)
-- [PresentationDecoupling](PresentationDecoupling.md)
-- [FortniteHUDControl](FortniteHUDControl.md)
+- [Gamepad Focus and Directional Navigation](GamepadFocusNavigation.md)
+- [Input While a Menu Is Shown](MenuInputMapping.md)
+- [Decoupling logic from presentation](PresentationDecoupling.md)
+- [Controlling the Standard Fortnite HUD](FortniteHUDControl.md)

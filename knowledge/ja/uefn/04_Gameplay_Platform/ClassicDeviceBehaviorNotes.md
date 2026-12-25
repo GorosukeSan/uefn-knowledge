@@ -163,9 +163,9 @@ Disguiseデバイスは、見た目だけを変えます。全員の見た目を
 
 ランクのレベルを割り当てられるのは、Hero Chestだけです。Hero Chestは、開けられるかを伝える自作のメッセージと、位置を知らせるビーコンも持っています。
 
-持ち物を捨てるときは、Tabで開いて、右クリックのドラッグかXです。捨てた物は地面に残り、消えません。島の境界の外へ出ると、持ち物がすべて消えます。Star Wars用のチェストは同じ動きで、見た目だけが違います（[BrandIslands](BrandIslands.md)）。
+持ち物を捨てるときは、Tabで開いて、右クリックのドラッグかXです。捨てた物は地面に残り、消えません。島の境界の外へ出ると、持ち物がすべて消えます。Star Wars用のチェストは同じ動きで、見た目だけが違います（[ブランド島（ブランドのアセットで作る島）の始め方・切り替え・公開](BrandIslands.md)）。
 
 ## 関連
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)（設定が効かない・書き込みの副作用）
-- [DeviceEventBindingPatterns](DeviceEventBindingPatterns.md)（信号のつなぎ方）
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)（設定が効かない・書き込みの副作用）
+- [デバイス同士のイベントバインディングと発信者（agent）の受け渡し](DeviceEventBindingPatterns.md)（信号のつなぎ方）
 - 公式ドキュメント（2026-12-17時点）: [Hero device](https://dev.epicgames.com/documentation/fortnite/using-hero-devices-in-fortnite)、[チェストと弾薬のギャラリー](https://dev.epicgames.com/documentation/fortnite/using-chest-and-ammo-gallery-devices-in-fortnite-creative)

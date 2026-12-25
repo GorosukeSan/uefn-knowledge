@@ -38,11 +38,11 @@ grid := class:
     # Area:int = Multiply(Columns, Rows) # 関数呼び出しは不可（3582）
 ```
 
-このように、組み込みの演算子で前のフィールドから値を作れます。自作の型に定義した演算子（[OverloadRules](OverloadRules.md)）は関数呼び出しに数えられて3582になります。v44.10の型チェッカーでは、vector3の`+`も同じ3582です。一方、colorの`*`のようにdigestで`<converges>`が付いている演算子は使えます。
+このように、組み込みの演算子で前のフィールドから値を作れます。自作の型に定義した演算子（[オーバーロードの規則](OverloadRules.md)）は関数呼び出しに数えられて3582になります。v44.10の型チェッカーでは、vector3の`+`も同じ3582です。一方、colorの`*`のようにdigestで`<converges>`が付いている演算子は使えます。
 
-初期化式で呼べるのは、`MakeProxyListenable`のように、digestで`<converges>`が付いている標準の関数だけです。v44.10の型チェッカーでは、`MakeColorFromHex`や`MakeRotationFromYawPitchRollDegrees`は通り、`<converges>`の無い`Sqrt`や`ToString`は3582になりました。`<converges>`は自作の関数には付けられないので、参照した値を自作関数に渡す書き方は、v43以降も3582です。`MakeProxyListenable`には渡せます（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)の3）。
+初期化式で呼べるのは、`MakeProxyListenable`のように、digestで`<converges>`が付いている標準の関数だけです。v44.10の型チェッカーでは、`MakeColorFromHex`や`MakeRotationFromYawPitchRollDegrees`は通り、`<converges>`の無い`Sqrt`や`ToString`は3582になりました。`<converges>`は自作の関数には付けられないので、参照した値を自作関数に渡す書き方は、v43以降も3582です。`MakeProxyListenable`には渡せます（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)の3）。
 
-`GetComponent[...]`のように実行時に取る値は、v43以降も初期化式では取れません。ダミーで初期化しておいて、`block:`やOnBeginで`set`してあげましょう（[OutcomeTypes](OutcomeTypes.md)の5）。
+`GetComponent[...]`のように実行時に取る値は、v43以降も初期化式では取れません。ダミーで初期化しておいて、`block:`やOnBeginで`set`してあげましょう（[成否と理由の返し方](OutcomeTypes.md)の5）。
 
 ### 3. 計算が必要な値は`block:`で入れる
 
@@ -82,7 +82,7 @@ level_display<public> := class:
 blockの中には、次の決まりがあります。
 
 - 失敗する式、`<suspends>`の呼び出し、`return`は書けません（deferは書けます）。
-- blockから呼ぶ関数は`<transacts>`にします。指定子なしのままだとno_rollback扱いになってエラーになります（[EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)の6）。
+- blockから呼ぶ関数は`<transacts>`にします。指定子なしのままだとno_rollback扱いになってエラーになります（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)の6）。
 - blockを書けるのはclassだけです（interface・struct・moduleには書けません）。
 - クラスに宣言したエフェクトは超えられません。`class<computes>`のblockに`set`を書くとエラーなので、指定なしか`<transacts>`にしてください。
 
@@ -142,7 +142,7 @@ MakeQ<constructor>(X:int) := probe_data:
 # MakeQ(1) の結果: A = 1, B = 99（B は委譲先の 1 で上書きされない）
 ```
 
-この動きのおかげで、セーブデータの「コピー用コンストラクタへ委譲しつつ、一部だけ上書きする」書き方がそのまま使えます（[SaveDataPatterns](SaveDataPatterns.md)の2）。
+この動きのおかげで、セーブデータの「コピー用コンストラクタへ委譲しつつ、一部だけ上書きする」書き方がそのまま使えます（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)の2）。
 
 標準の複製コンストラクタでも使えます。v43のCloneCameraLens / CloneCameraBody / CloneCameraStateは、そのまま呼ぶと元と同じ値の複製になります。下のように委譲の前に焦点距離だけ85mmと書くと、そこだけ違う複製ができます。絞りなど他の値は元のままです。カメラ側の使い方は`../03_UI_Presentation`を参照してください。
 
@@ -166,7 +166,7 @@ interfaceからデフォルト値の無いフィールドを継承した場合�
 
 Find系や親、Playspaceなど、他のentityから取る処理は、ラウンド開始後（開始イベント）まで待ちましょう。その前だと、相手の初期化がまだ終わっていないことがあります。取ったものは「取得済みか」をoptionで持って、使う前に確かめ、まだなら取り直すかログを残してください。
 
-デバイスの関数は、`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼び始めます（[DeviceReferenceAndLookup](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
+デバイスの関数は、`OnSimulate`で`SubscribeRoundStarted`をサブスクライブして、渡した関数の中で呼び始めます（[Verseからクリエイティブデバイスを参照する方法と配置の管理](../04_Gameplay_Platform/DeviceReferenceAndLookup.md)の0）。
 
 事前検査の道具を、先に共通部品として置いておくのがオススメです。依存先のcomponentが見つかるまでログを出しながら待つ関数と、失敗を「初期化失敗」の一覧に残す関数です。一覧を見れば黙って止まるのを防げて、通しテストでは0件を合格の基準にできます。
 

@@ -51,4 +51,4 @@ range_demo_device := class(creative_device):
 - Writing `&&` (V3100).
 
 ## Related
-[or](or.md) / [not](not.md) / [logic](logic.md) / [if](if.md) / [failure](failure.md) / [ControlFlowPitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)
+[or](or.md) / [not](not.md) / [logic](logic.md) / [if](if.md) / [failure](failure.md) / [Control-flow pitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

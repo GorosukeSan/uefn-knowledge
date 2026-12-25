@@ -137,6 +137,6 @@ RunRound()<suspends>:void =
 `defer`をraceの後ろに書くと、raceの途中でキャンセルされたときに登録されません。登録は待つ処理より前にしてください。後片付けを正常終了の末尾にだけ書くのも、ほかの終わり方で漏れます。
 
 ## 関連
-- [RaceSyncBranch](RaceSyncBranch.md)
-- [ConcurrencyRules](ConcurrencyRules.md)
-- [EffectSpecifiersAndNoRollback](EffectSpecifiersAndNoRollback.md)
+- [race / sync / branchの使い方とハマりどころ](RaceSyncBranch.md)
+- [並行処理の規則](ConcurrencyRules.md)
+- [エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)

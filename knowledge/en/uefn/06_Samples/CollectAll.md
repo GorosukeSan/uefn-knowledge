@@ -129,7 +129,7 @@ collect_goal_component<public> := class<final_super>(basic_interactable_componen
 
 Records are per player. Someone else taking an item first does not use yours up, so the items stay in place.
 
-[CoinPickup](CoinPickup.md) increases a count and counts the same coin again and again. This sample remembers which items were taken and checks whether the set is complete.
+[Collect coins on touch and respawn them](CoinPickup.md) increases a count and counts the same coin again and again. This sample remembers which items were taken and checks whether the set is complete.
 
 ### Explanation
 #### Remember the items, not a number
@@ -186,7 +186,7 @@ collect_count<public> := struct<computes>:
 ```verse
             set Subscriptions = array{Mesh.EntityEnteredEvent.Subscribe(OnEntered)}
 ```
-[CoinPickup](CoinPickup.md) uses an `Await` loop because it wants to ignore overlaps after the coin is taken. Here, two players touching one after the other must both be recorded. Each touch is handled at once with no waiting, so `Subscribe` fits. In exchange, `OnEndSimulation` has to cancel it.
+[Collect coins on touch and respawn them](CoinPickup.md) uses an `Await` loop because it wants to ignore overlaps after the coin is taken. Here, two players touching one after the other must both be recorded. Each touch is handled at once with no waiting, so `Subscribe` fits. In exchange, `OnEndSimulation` has to cancel it.
 
 #### Remove players who left
 On `PlayerRemovedEvent`, the map is rebuilt from the players who stay. Someone who rejoins starts over. A player who joins midway has no record yet, and `or array{}` makes them start empty.
@@ -230,7 +230,7 @@ Everyone shares one array of taken items. Each item lowers the number left for e
 The record is no longer per player, so remove `Forget` and the `PlayerRemovedEvent` subscription, and change `OnEndSimulation` to `set Taken = array{}`. What a leaver collected stays, so losing players midway never makes the goal unreachable. The item and goal components are used as they are.
 
 #### Show progress as a bar
-Remove the demo `OnSimulate` from `progress_bar_hud_component` in [ProgressBarHud](ProgressBarHud.md) and add that component to the same entity.
+Remove the demo `OnSimulate` from `progress_bar_hud_component` in [Show progress as a bar](ProgressBarHud.md) and add that component to the same entity.
 
 ```verse
 # Attach to the same entity as collect_tracker_component and progress_bar_hud_component
@@ -292,8 +292,8 @@ In the group version, write `array{}` instead of `map{}`, and set `Visible` and 
 ## Anti-patterns
 - Putting items under another entity. Only direct children are counted, and items elsewhere are not recorded when touched.
 - Removing an item midway. Items are counted once at the start, so a removed one still counts as left and the set can never be completed.
-- Expecting a taken item to disappear. It stays visible to the player who took it. To hide it only from them, create the visual entity at runtime and use `SetPresentableToPlayers` (item 3 of [RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)).
-- Expecting the record to be saved. It lasts for the session; for persistence, see [SaveDataPatterns](../01_VerseLanguage/SaveDataPatterns.md).
+- Expecting a taken item to disappear. It stays visible to the player who took it. To hide it only from them, create the visual entity at runtime and use `SetPresentableToPlayers` (item 3 of [Runtime entity construction, prefabs, following, and cleanup](../02_SceneGraphDesign/RuntimeEntityConstruction.md)).
+- Expecting the record to be saved. It lasts for the session; for persistence, see [Reading, writing and changing the schema of save data](../01_VerseLanguage/SaveDataPatterns.md).
 
 ## Related
 - [A door only key holders can open](KeyAndDoor.md)

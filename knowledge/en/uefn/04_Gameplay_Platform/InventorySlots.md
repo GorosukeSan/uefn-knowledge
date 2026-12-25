@@ -111,10 +111,10 @@ Items you cannot select normally must be equipped from Verse, and you need your 
 
 ## Anti-patterns
 - Calling `SetMaxSlots` on other inventory types: only the weapon hotbar has it (V3506).
-- Looking for the hotbar on the player entity itself: it is on a descendant ([PlayerStandardInfo](PlayerStandardInfo.md)).
+- Looking for the hotbar on the player entity itself: it is on a descendant ([Entities and components a player has by default](PlayerStandardInfo.md)).
 - Writing `GetMaxSlots()`: it can fail, so call `GetMaxSlots[]` (V3511 otherwise).
 - Shrinking slots without expecting drops: the overflow falls to the ground.
 
 ## Related
-- [PlayerStandardInfo](PlayerStandardInfo.md)
+- [Entities and components a player has by default](PlayerStandardInfo.md)
 - [SetMaxSlots](../../verse-api/Fortnite/fort_inventory_weapon_hotbar_component/README.md)

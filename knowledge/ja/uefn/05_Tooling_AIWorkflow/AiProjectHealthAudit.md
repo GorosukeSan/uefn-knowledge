@@ -23,7 +23,7 @@
 | 構造 | System間の循環、双方向の依存の組数 | `grep -rh "^using {" --include=*.verse`からSystem間の辺を作る | 土台は上位に依存しない | ManagerにUIが入った、通知イベントの置き場が悪い |
 | 構造 | 500行超のファイル数と、そのマーカーのブロック数 | `wc -l`、ファイルごとのBegin数 | 上位でも数十 | 1ファイルに複数の責務。ブロック単位のレビューができない |
 | 構造 | 共通の入口の採用数と迂回数 | 共通関数名のgrepと、代わりの生APIのgrep | 迂回が増えない | 規約が文書に無い、または理由が無い |
-| 不具合 | 必須チェックの型ごとの件数 | [CodingConventions](../01_VerseLanguage/CodingConventions.md)の項目をgrepにする（`Subscribe`の戻り値の捨て、`if(not ...[])`の中の副作用、`Sleep`後の世代チェック無し、`[player]`のmapと退出処理の有無、option型の`@editable`） | 基準線から増えない | AIが一般的なVerseの書き方に流れている |
+| 不具合 | 必須チェックの型ごとの件数 | [Verseコーディング規約](../01_VerseLanguage/CodingConventions.md)の項目をgrepにする（`Subscribe`の戻り値の捨て、`if(not ...[])`の中の副作用、`Sleep`後の世代チェック無し、`[player]`のmapと退出処理の有無、option型の`@editable`） | 基準線から増えない | AIが一般的なVerseの書き方に流れている |
 
 ### 2. 読み取り方
 
@@ -46,11 +46,11 @@
 
 | 指標の悪化 | 最初にやること |
 |---|---|
-| 承認0・却下0 | 基準線を引き、System単位の一括承認を人に提案して、以後は増分だけをレビュー（[AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)） |
+| 承認0・却下0 | 基準線を引き、System単位の一括承認を人に提案して、以後は増分だけをレビュー（[AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)） |
 | 判断待ちの未回答が増える | 「人の決定が要る / 期限付きの申し送り / 変更の説明」に仕分け、決定シートに回答欄を付ける |
-| 指示文書が肥大 | 層ごとにファイルを分け、一般知見はノウハウ集へのポインタにする（[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)） |
-| 循環依存 | 全体通知のイベントを共通層へ、ManagerからUIを抜く。配置を壊さない順（同じフォルダ内の分割 → クラス・フォルダを変えない依存の付け替え → 配置の付け替え）で進める（[SystemKitFolderConvention](../02_SceneGraphDesign/SystemKitFolderConvention.md)、[AiSafeChangeAndDeletion](AiSafeChangeAndDeletion.md)） |
-| 必須チェックの件数が増える | 読み取り専用のlintにし、増えた分だけ失敗にする（[AutomationToolSecurity](AutomationToolSecurity.md)、[PythonEditScriptPattern](PythonEditScriptPattern.md)） |
+| 指示文書が肥大 | 層ごとにファイルを分け、一般知見はノウハウ集へのポインタにする（[AI向けプロジェクト文書の構成](AiKnowledgeDocsStructure.md)） |
+| 循環依存 | 全体通知のイベントを共通層へ、ManagerからUIを抜く。配置を壊さない順（同じフォルダ内の分割 → クラス・フォルダを変えない依存の付け替え → 配置の付け替え）で進める（[System / Kitのフォルダ・モジュール規約](../02_SceneGraphDesign/SystemKitFolderConvention.md)、[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)） |
+| 必須チェックの件数が増える | 読み取り専用のlintにし、増えた分だけ失敗にする（[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)、[レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)） |
 
 ### 4. 監査の進め方
 
@@ -78,4 +78,4 @@ lintの決まりが規約の変更に追いついていない場合は、今回�
 BeginとEndがそろっているだけで、「レビューが機能している」と読まないようにしてください。指標を取らずに症状から手を付けたり、監査の途中でコードを直し始めたりするのも避けましょう。
 
 ## 関連
-- [AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)、[AiKnowledgeDocsStructure](AiKnowledgeDocsStructure.md)、[AiWorkRecordFormat](AiWorkRecordFormat.md)
+- [AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)、[AI向けプロジェクト文書の構成](AiKnowledgeDocsStructure.md)、[AI作業記録の定型](AiWorkRecordFormat.md)

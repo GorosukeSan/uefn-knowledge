@@ -21,7 +21,7 @@ SizeBoxなどで包むのは、置き換えた後にしてください。包ん�
 
 Widget名とVerseフィールド名は同じ名前空間なので、同じ名前にしないでください。
 
-`UEFN_TextBlock`のクラスパスは`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`です。ListWidgetClassesにもFindAssetsにも出ないので、直接指定します。詳しくは[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の2にあります。
+`UEFN_TextBlock`のクラスパスは`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`です。ListWidgetClassesにもFindAssetsにも出ないので、直接指定します。詳しくは[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の2にあります。
 
 ### 2. プロパティ設定
 
@@ -51,9 +51,9 @@ Verseフィールドを足した直後はdigestが古いままなので、Verse�
 
 BuildAllを挟まずに古いdigestを見ると、`AddVerseField`の成功が返っても反映されていない（3506で落ちる）ように見えます。Compile → 保存 → BuildAllの後、digestにフィールドが出たことを確認してから、Verse側を書いてください。
 
-それでも生成クラスやdigestに出ないときは、[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の7b（WBPをアセットエディタで開いてからCompile → 保存 → BuildAll）の手順です。新規に作ったWBPには、`OpenEditorForAsset`を含む追加の手順が要ります（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の1）。
+それでも生成クラスやdigestに出ないときは、[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の7b（WBPをアセットエディタで開いてからCompile → 保存 → BuildAll）の手順です。新規に作ったWBPには、`OpenEditorForAsset`を含む追加の手順が要ります（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の1）。
 
-フィールドのデフォルト値は型で扱いが違います。texture型は`EditVerseField(newDefaultValue)`で入れます。message型は、MCPから入れても空のままです（v43.00）。配置ごとに固定の文言を出すなら、WBPを複製してTextBlockに直接書きます（[WorldSpaceWidgets](WorldSpaceWidgets.md)の5）。また、v43.00では開き直した後にVerseフィールドが生成クラスから消えて、3506になったことがあります（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の8）。
+フィールドのデフォルト値は型で扱いが違います。texture型は`EditVerseField(newDefaultValue)`で入れます。message型は、MCPから入れても空のままです（v43.00）。配置ごとに固定の文言を出すなら、WBPを複製してTextBlockに直接書きます（[ワールド空間のウィジェット](WorldSpaceWidgets.md)の5）。また、v43.00では開き直した後にVerseフィールドが生成クラスから消えて、3506になったことがあります（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の8）。
 
 Verseフィールドを外すときは、`RemoveVerseField`の前後に`ListWidgetViewBindings` / `RemoveWidgetViewBinding`でView Bindingも外してください。残っていると「プロパティ パス … Noneが無効」（日本語表示のエディタでの文言）でコンパイルに失敗します。
 
@@ -66,14 +66,14 @@ Verseフィールドを外すときは、`RemoveVerseField`の前後に`ListWidg
 ボタンから引数なしのVerseイベントへつなぐ手順は、次のとおりです。
 
 1. `AddVerseField(type=event)`でイベントを足します
-2. `CreateViewEventBinding(eventPropertyPath="OnButtonBaseClicked", destinationContext=null, destinationPropertyPath="<eventのフィールド名そのもの>")`を呼びます。Custom Buttonのときは`"OnButtonClicked"`にします（[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4）
+2. `CreateViewEventBinding(eventPropertyPath="OnButtonBaseClicked", destinationContext=null, destinationPropertyPath="<eventのフィールド名そのもの>")`を呼びます。Custom Buttonのときは`"OnButtonClicked"`にします（[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4）
 3. Compileします
 
 これで、エディタで配線したときと同じFunction形（SelfContext）になります。実行先に内部変数名の`VerseFieldInternalVariable_<名>`を渡すとProperty扱いになり、ボタンが反応しません。
 
 引数付きeventの引数の値は、MCPから書けません。毎回手で作らず、配線済みのWidgetを`AssetTools.duplicate`すると、view eventとピンのデフォルト値ごと引き継がれます。`RenameWidget`にも追従します。
 
-すでにある配線は、BlueprintViewの`events`要素を`get_properties(["eventPath","destinationPath","savedPins"])`で読めます。`ListWidgetViewEvents`の方は、張れる候補の一覧です。作り直しや削除の手順は、[McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4・5にあります。
+すでにある配線は、BlueprintViewの`events`要素を`get_properties(["eventPath","destinationPath","savedPins"])`で読めます。`ListWidgetViewEvents`の方は、張れる候補の一覧です。作り直しや削除の手順は、[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4・5にあります。
 
 ### 5. MCPでできないこと（v43.00前後の記録。項目ごとに版を書く）
 
@@ -93,9 +93,9 @@ v44.00のMCPにはSequencerScriptingの各ツールセット（`MovieSceneSequen
 
 UIのentityに出るのはmessageの欄だけで、floatの欄は出ません。ちらつきは「文を空にする」ことで作ります。スロットの位置はVerseの欄でバインドできないので、タッチ用の余白は、透明な詰め物を出し入れしてStackBoxの並びで押し出します。
 
-MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと、`VerseClassFields`が.uassetに書かれません（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)の11）。押せない、ずれる、綴りが食い違うといった話は、[UMGHitTestAndLayout](UMGHitTestAndLayout.md)にあります。
+MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと、`VerseClassFields`が.uassetに書かれません（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の11）。押せない、ずれる、綴りが食い違うといった話は、[UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)にあります。
 
 ## 関連
 - [05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [UMGHitTestAndLayout](UMGHitTestAndLayout.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)

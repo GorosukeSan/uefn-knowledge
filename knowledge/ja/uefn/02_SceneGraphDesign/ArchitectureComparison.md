@@ -8,34 +8,34 @@
 ## 共通する考え方
 
 ### 1. 機能はcomponent、差分は派生の付け替え
-「抽象基底のcomponentが流れを持ち、派生が穴を埋める」形にします。モードや種類の違いは`enum`を使わず、どの派生を付けるか、entityの木をどう組むかで表します（[AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)）。
+「抽象基底のcomponentが流れを持ち、派生が穴を埋める」形にします。モードや種類の違いは`enum`を使わず、どの派生を付けるか、entityの木をどう組むかで表します（[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)）。
 
 ### 2. 送り手は受け手を知らない
 通知はscene_eventのSendUp / SendDownか、公開eventで行います。受け手を足すたびに送り手を直さなくて済むようにするためです。
 
-scene_eventは兄弟には届かないので、全体への通知はSimulationEntityから送ります。全体配信は消費しません（[SceneEventRouting](SceneEventRouting.md) / [SceneEventConsumption](SceneEventConsumption.md)）。
+scene_eventは兄弟には届かないので、全体への通知はSimulationEntityから送ります。全体配信は消費しません（[scene_eventのルーティング](SceneEventRouting.md) / [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)）。
 
 ### 3. 1機能 = 1モジュール、依存は一方向
-機能ごとにフォルダとmoduleを分けて、アクセス指定子で公開する範囲を絞ります。依存は、共通基盤から上の機能への一方向です（[SystemKitFolderConvention](SystemKitFolderConvention.md)）。
+機能ごとにフォルダとmoduleを分けて、アクセス指定子で公開する範囲を絞ります。依存は、共通基盤から上の機能への一方向です（[System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)）。
 
 ### 4. 寿命をはっきりさせて、後片付けは1か所に
 サブスクライブのcancelableは寿命ごとに持ちます。そして`OnEndSimulation`、`defer`、終端イベントのどれかで必ず片付けます。
 
-途中で打ち切る経路は`race`に集めます。後始末は`defer`か「必ず通る1本の終端」に置きましょう（[SubscriptionAndCancelables](SubscriptionAndCancelables.md) / [ComponentLifecycle](ComponentLifecycle.md) / [LifecycleLayersAndSingleTermination](LifecycleLayersAndSingleTermination.md)）。
+途中で打ち切る経路は`race`に集めます。後始末は`defer`か「必ず通る1本の終端」に置きましょう（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md) / [componentのライフサイクル](ComponentLifecycle.md) / [ライフサイクルの層分けと「必ず通る1本の終端」](LifecycleLayersAndSingleTermination.md)）。
 
 ### 5. プレイヤーごとの状態は1か所に集める
 状態IDの集合、slot entity、コントローラーオブジェクトなど、どの形にしても「プレイヤーごとの状態と退出時の掃除」は1か所で持ちます。
 
-途中参加に備えて、今いるプレイヤーを先に処理してからサブスクライブします（[PerPlayerEntityPattern](PerPlayerEntityPattern.md) / [PlayerStateTags](PlayerStateTags.md)）。
+途中参加に備えて、今いるプレイヤーを先に処理してからサブスクライブします（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md) / [プレイヤー状態タグ](PlayerStateTags.md)）。
 
 ### 6. 配置で組み替えられるようにする
-子entityを設定データにする、Order付きの子entityを並べる、Actionを子に足すだけで増える、タグを付けるだけで対象に入る、といった形です。Verseを書き換えずに、エディターやMCPのレベル構成で組める範囲を広げます（[ChildEntitiesAsData](ChildEntitiesAsData.md) / [EventHubAndActionPlugins](EventHubAndActionPlugins.md) / [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)）。
+子entityを設定データにする、Order付きの子entityを並べる、Actionを子に足すだけで増える、タグを付けるだけで対象に入る、といった形です。Verseを書き換えずに、エディターやMCPのレベル構成で組める範囲を広げます（[子entityを設定データとして使う](ChildEntitiesAsData.md) / [起点component ＋ 子孫Action / 公開イベントによるプラグイン型拡張](EventHubAndActionPlugins.md) / [タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)）。
 
 ### 7. 参照を持てない相手はタグとinterface
 NPCの振る舞い、デバイス、いろいろな所をまとめて操作する処理は、参照で直接つなぎません。タグ検索とinterfaceキャストで、ゆるくつなぎます。
 
 ### 8. 「世界に1つ」の前提は書いておく
-プレイヤー管理、レジストリ、グリッドなどは、世界に1つ置く前提で探します。クラス頭のコメントや設計ドキュメントに「世界に1つ必要」と書いておいてあげましょう（[ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)）。
+プレイヤー管理、レジストリ、グリッドなどは、世界に1つ置く前提で探します。クラス頭のコメントや設計ドキュメントに「世界に1つ必要」と書いておいてあげましょう（[Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)）。
 
 ## 分かれたところはどう選ぶか
 | 論点 | 選択肢 | 判断の目安 |
@@ -46,7 +46,7 @@ NPCの振る舞い、デバイス、いろいろな所をまとめて操作す�
 | 進行制御 | 3層のフック / ノード木 / Step方式 | 一本道の段階ならStep、分岐やモード選択があるならノード木、ラウンド反復と複数アクションの組み合わせなら3層 |
 | 多態の設定 | `@editable`の多態配列 / 子entity / 1entityに1Action | MCPで編集したいなら子entity。エディター専用なら多態配列でも大丈夫です |
 | 子の順序 | 並び順 / `Order`フィールド | `Order`を使い、Find系やGetEntitiesが返す順番には頼りません |
-| `OnEndSimulation`への依存 | 予備の扱い / 主な後始末 | 片方に頼らず、両方で何度呼ばれても大丈夫なように片付けます（[ComponentLifecycle](ComponentLifecycle.md)） |
+| `OnEndSimulation`への依存 | 予備の扱い / 主な後始末 | 片方に頼らず、両方で何度呼ばれても大丈夫なように片付けます（[componentのライフサイクル](ComponentLifecycle.md)） |
 
 ## 追加・削除のしやすさを比べる
 同じ題材を4つの実装案で1回ずつ書いて比べてみました。題材は「ラウンド制・プレイヤーごとのスコア・取ると消えるコイン・中にいると加点のゾーン・HUD」です。v43.00でビルドとエディターの配置まで行い、プレイはしていない1回ずつの試算なので、行数や回数は目安にして、傾向だけ読んでください。
@@ -71,7 +71,7 @@ NPCの振る舞い、デバイス、いろいろな所をまとめて操作す�
 
 ノード木やゲームルートのように親子に意味を持たせる方式は、配置の手間が少なくなります。その代わり、置き間違いを見つける仕組みがいります。自動の配置チェックを入れるか、「親が無い」ことをログに出しましょう。
 
-また、MCPで組むなら、タグ検索に頼らずcomponentの型や祖先探索で見つけてください。v43.xでは、MCPから`tag_component`にタグを書けませんでした（[EditableDesign](EditableDesign.md)の11）。
+また、MCPで組むなら、タグ検索に頼らずcomponentの型や祖先探索で見つけてください。v43.xでは、MCPから`tag_component`にタグを書けませんでした（[@editableの設計](EditableDesign.md)の11）。
 
 「世界に1つ」をワールド全体の探索で見つける形だと、同じ題材を2区画に置いたときに混ざってしまいます。ゲームのルートから祖先探索で見つければ、区画ごとに独立します。
 
@@ -83,16 +83,16 @@ NPCの振る舞い、デバイス、いろいろな所をまとめて操作す�
 - 1つのentityに、同じ基底のcomponentを2つ付けてしまう。
 
 ## 関連
-- [AbstractBaseAndKitPattern](AbstractBaseAndKitPattern.md)
-- [SceneEventRouting](SceneEventRouting.md)
-- [SceneEventConsumption](SceneEventConsumption.md)
-- [SystemKitFolderConvention](SystemKitFolderConvention.md)
-- [SubscriptionAndCancelables](SubscriptionAndCancelables.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
-- [LifecycleLayersAndSingleTermination](LifecycleLayersAndSingleTermination.md)
-- [PerPlayerEntityPattern](PerPlayerEntityPattern.md)
-- [PlayerStateTags](PlayerStateTags.md)
-- [ChildEntitiesAsData](ChildEntitiesAsData.md)
-- [EventHubAndActionPlugins](EventHubAndActionPlugins.md)
-- [TagAndInterfaceDiscovery](TagAndInterfaceDiscovery.md)
-- [ManagerAndRegistryLookup](ManagerAndRegistryLookup.md)
+- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
+- [scene_eventのルーティング](SceneEventRouting.md)
+- [scene_eventの消費（OnReceiveの戻り値）規約](SceneEventConsumption.md)
+- [System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)
+- [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)
+- [componentのライフサイクル](ComponentLifecycle.md)
+- [ライフサイクルの層分けと「必ず通る1本の終端」](LifecycleLayersAndSingleTermination.md)
+- [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
+- [プレイヤー状態タグ](PlayerStateTags.md)
+- [子entityを設定データとして使う](ChildEntitiesAsData.md)
+- [起点component ＋ 子孫Action / 公開イベントによるプラグイン型拡張](EventHubAndActionPlugins.md)
+- [タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)
+- [Manager / Registryの探し方と依存の表明](ManagerAndRegistryLookup.md)

@@ -102,7 +102,7 @@ stage_starter<public> := class:
 
 ### 5. interfaceをmixinとして使う
 
-interfaceには、初期値付きのフィールド（event）とデフォルト実装を持たせられます（[CustomEventsAndAwaitLoops](CustomEventsAndAwaitLoops.md)）。`runnable.Run()`に`Sleep(Inf)`のデフォルトを持たせる、といった使い方もあります。
+interfaceには、初期値付きのフィールド（event）とデフォルト実装を持たせられます（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。`runnable.Run()`に`Sleep(Inf)`のデフォルトを持たせる、といった使い方もあります。
 
 ### 6. 標準componentの値は公開Setterで実行時に書く
 
@@ -118,7 +118,7 @@ Verseだけで「テンプレート」を作ることもできます。`*_templa
 
 componentは、生成したあとにAddComponentsで足してあげます（`<transacts>`の中では呼べません）。
 
-クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、v43.00のエディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[RuntimeEntityConstruction](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。引数で雛形を渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、ネイティブがハンドルから生成する所には、Verseの派生クラスも渡せます。
+クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、v43.00のエディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。引数で雛形を渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、ネイティブがハンドルから生成する所には、Verseの派生クラスも渡せます。
 
 ### 7. 実行時に生成するcomponentの置き場所
 
@@ -161,7 +161,7 @@ coin_entitlement := class<concrete>(entitlement):
 - 変性は型パラメータの使われ方で決まります。戻り値だけなら共変、引数だけなら反変、両方なら不変です。`var X:t`を持つクラスはtについて不変になり、パラメトリック関数から返せません。
 - 再帰は、同じ型パラメータでの自己参照（`?list_node(t)`）だけができます。
 
-override・super・final・uniqueの決まりは[InheritanceAndOverride](InheritanceAndOverride.md)、初期化は[ClassInitialization](ClassInitialization.md)にあります。
+override・super・final・uniqueの決まりは[継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)、初期化は[クラスの初期化](ClassInitialization.md)にあります。
 
 ## やってしまいがちな書き方
 

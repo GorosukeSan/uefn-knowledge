@@ -120,12 +120,12 @@ forward_probe_component<public> := class<final_super>(component):
 ## 気をつけること
 - 相手の`Queryable`がfalseだったり、`Disable()`中だったりすると当たりません。`Collidable`がfalseでも当たります。
 - 子entityのメッシュは、親から呼んだ当たり判定の自分側には使われません。メッシュのない親から呼んでも0件でした。
-- `touch_detector_component`（`@experimental`）も`collision_hit`でhandleをくれます。ただ、v43.12でキャラクターを乗せたり隣に置いたりしても、イベントは来ませんでした。公式ドキュメントでは、プレイヤーとNPCのキャラクターはScene Graphの衝突イベントを出さないとされています（[PerceptionApi](PerceptionApi.md)の6）。
+- `touch_detector_component`（`@experimental`）も`collision_hit`でhandleをくれます。ただ、v43.12でキャラクターを乗せたり隣に置いたりしても、イベントは来ませんでした。公式ドキュメントでは、プレイヤーとNPCのキャラクターはScene Graphの衝突イベントを出さないとされています（[Perception API](PerceptionApi.md)の6）。
 
 ## 関連
-- [MeshCollision](MeshCollision.md)
-- [PlayerEntity](PlayerEntity.md)
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
+- [見えない壁を作る](MeshCollision.md)
+- [人に物をくっつける](PlayerEntity.md)
+- [Scene Graph標準component / APIの制約と回避](SceneGraphApiConstraints.md)
 - [mesh_part_handle](../../verse-api/Verse/mesh_part_handle/README.md)
 - [overlap_hit](../../verse-api/Verse/overlap_hit/README.md)
 - [sweep_hit](../../verse-api/Verse/sweep_hit/README.md)

@@ -56,4 +56,4 @@ enum_demo_device := class(creative_device):
 - Trying to convert an enum to a string or number directly.
 
 ## Related
-[case](case.md) / [open_closed](open_closed.md) / [comparable](comparable.md) / [false_true](false_true.md) / [ControlFlowPitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)
+[case](case.md) / [open_closed](open_closed.md) / [comparable](comparable.md) / [false_true](false_true.md) / [Control-flow pitfalls](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

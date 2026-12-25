@@ -56,7 +56,7 @@ path_follower_component<public> := class<final_super>(component):
                 Sleep(0.5)
 ```
 (type-checked, v44.00)
-- A mesh whose `mesh_component.CanAffectNavigation` is false has no effect on navigation (step 11 of [SceneGraphApiConstraints](SceneGraphApiConstraints.md)). If a path goes straight through a mesh, suspect this value.
+- A mesh whose `mesh_component.CanAffectNavigation` is false has no effect on navigation (step 11 of [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)). If a path goes straight through a mesh, suspect this value.
 
 ## Anti-patterns
 - Building movement on `FindPath` in a published island (experimental in v44.00).
@@ -64,5 +64,5 @@ path_follower_component<public> := class<final_super>(component):
 - Starting to Await `StaleEvent` some time after the path was computed (it will not arrive if it already fired).
 
 ## Related
-- [SceneGraphApiConstraints](SceneGraphApiConstraints.md)
-- [ConcurrencyGuards](ConcurrencyGuards.md)
+- [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md)
+- [Defensive patterns for asynchronous work](ConcurrencyGuards.md)

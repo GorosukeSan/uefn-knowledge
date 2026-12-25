@@ -78,4 +78,4 @@ failure_demo_device := class(creative_device):
 - Expecting a failing inner `if` to undo the outer one. Put the conditions together or use a `<decides>` function.
 
 ## Related
-[decides](decides.md) / [if](if.md) / [logic](logic.md) / [option](option.md) / [effects](effects.md) / [FailableRollback](../uefn/01_VerseLanguage/FailableRollback.md) / [FailableIdioms](../uefn/01_VerseLanguage/FailableIdioms.md)
+[decides](decides.md) / [if](if.md) / [logic](logic.md) / [option](option.md) / [effects](effects.md) / [Rollback in failure contexts](../uefn/01_VerseLanguage/FailableRollback.md) / [Small idioms for failable expressions](../uefn/01_VerseLanguage/FailableIdioms.md)

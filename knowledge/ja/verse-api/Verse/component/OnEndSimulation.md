@@ -52,7 +52,7 @@ player_lights_component<public> := class<final_super>(component):
 
 `OnBeginSimulation`まで進まなかった`component`では呼ばれません。その前に外される可能性があり、`OnAddedToScene`で何かを作っているなら、片付けは`OnRemovingFromScene`に書きます。
 
-ほかの`entity`やデバイスのイベントをサブスクライブしているときは、特に忘れないでください。解除しないと、自分が外れたあとも関数が呼ばれ続けることがあります（[SubscriptionLifecycle](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
+ほかの`entity`やデバイスのイベントをサブスクライブしているときは、特に忘れないでください。解除しないと、自分が外れたあとも関数が呼ばれ続けることがあります（[Subscribeのcancelable管理](../../../uefn/01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 宣言
 ```verse

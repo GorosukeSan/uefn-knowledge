@@ -11,7 +11,7 @@ v44.00で、Scene Graphカメラの`@experimental`が外れました。`camera_c
 
 v44.00のリリースノートには「正式版で、島を公開できる」とあります。
 
-まだ公開できないのは、v44.00で追加された`fort_field_of_view_camera_modifier`です。こちらは`@experimental`のままで、使うと保存時に「実験的機能です。削除してから公開してください」が出ます（[SessionValidationErrors](SessionValidationErrors.md)）。
+まだ公開できないのは、v44.00で追加された`fort_field_of_view_camera_modifier`です。こちらは`@experimental`のままで、使うと保存時に「実験的機能です。削除してから公開してください」が出ます（[セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)）。
 
 v44.00で消えたものは、`fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier`と`FarClippingPlaneDistance`です。`fort_orbit_camera_modifier` / `fort_fixed_point_camera_modifier`は、v43.10から`<epic_internal>`（3593）のままです。
 
@@ -23,16 +23,16 @@ v44.00で消えたものは、`fort_dampen_rotation_camera_modifier` / `fort_dam
 
 | やりたいこと | 選ぶもの |
 |---|---|
-| コードで構図を細かく作る（対象を画面の位置に収める、肩越し、壁押し出し、実行時にFOVを変える） | Scene Graphカメラ（[SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)） |
-| エディタの設定だけで済む固定点・Orbit・シネマティック | カメラデバイス（[CameraDevices](../03_UI_Presentation/CameraDevices.md)） |
+| コードで構図を細かく作る（対象を画面の位置に収める、肩越し、壁押し出し、実行時にFOVを変える） | Scene Graphカメラ（[Scene Graphカメラ](../03_UI_Presentation/SceneGraphCamera.md)） |
+| エディタの設定だけで済む固定点・Orbit・シネマティック | カメラデバイス（[カメラデバイスでの演出](../03_UI_Presentation/CameraDevices.md)） |
 | すでにデバイスで動いている公開済みの島 | そのまま（理由が無ければ移さない） |
 | 見下ろし・横スクロールで操作の向きを合わせたい | どちらでもThird Person Controls / Side Scroller Controlsデバイスを併用 |
 
 v43までは「Scene Graphカメラは公開できない」という前提でしたが、今はデバイスで無理に構図を作らなくて大丈夫です。ただ、向きとインタラクト距離がずれる場合は、表の最後の行のデバイスを併用してあげましょう。
 
-実行時にFOVを変えたい場合、Scene Graphカメラなら`perspective_camera_component.FieldOfView`（ラジアン）を書き換えます。デバイスの場合は、FOV違いのデバイスを並べて付け替えます（[CameraDevices](../03_UI_Presentation/CameraDevices.md)の5）。
+実行時にFOVを変えたい場合、Scene Graphカメラなら`perspective_camera_component.FieldOfView`（ラジアン）を書き換えます。デバイスの場合は、FOV違いのデバイスを並べて付け替えます（[カメラデバイスでの演出](../03_UI_Presentation/CameraDevices.md)の5）。
 
-v43.10でScene Graphカメラとカメラデバイスを併用したときは、Scene Graphが優先されました（[CameraDevices](../03_UI_Presentation/CameraDevices.md)の8）。
+v43.10でScene Graphカメラとカメラデバイスを併用したときは、Scene Graphが優先されました（[カメラデバイスでの演出](../03_UI_Presentation/CameraDevices.md)の8）。
 
 ### 2. 公開前の確認
 
@@ -62,10 +62,10 @@ v44.00でカメラ系に残るのはFOVモディファイアくらいですが�
 
 借り物のカメラは、元の用途の設定を引き継ぎます。別の用途で作ったOrbit Cameraを「プレイヤーを隠す」がオンのまま借りると、プレイヤーの姿が消えます。流用するときは、元の用途だけの設定を洗い直してください。
 
-Third Person Controlsは、デフォルトで`AddToPlayersOnStart`がオンです。気づかないうちに全員に付くので注意してください（[ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)の5）。
+Third Person Controlsは、デフォルトで`AddToPlayersOnStart`がオンです。気づかないうちに全員に付くので注意してください（[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)の5）。
 
 ## 関連
 - [03_UI_Presentation/CameraDevices](../03_UI_Presentation/CameraDevices.md)
 - [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)
-- [ApiVersionMigration](ApiVersionMigration.md)
-- [ClassicDeviceSettingsAndOverride](ClassicDeviceSettingsAndOverride.md)
+- [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)
+- [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)

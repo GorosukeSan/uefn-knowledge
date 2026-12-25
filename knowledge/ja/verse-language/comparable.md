@@ -51,4 +51,4 @@ G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 intとfloatを比べると、いつも失敗側に進みます。optionの中身と比べたい場合は、直接比べずに`Opt? = 42`と書いてあげましょう。
 
 ## 関連
-[comparison](comparison.md) ／ [map](map.md) ／ [where](where.md) ／ [any](any.md) ／ [unique](unique.md) ／ [OverloadRules](../uefn/01_VerseLanguage/OverloadRules.md)
+[comparison](comparison.md) ／ [map](map.md) ／ [where](where.md) ／ [any](any.md) ／ [unique](unique.md) ／ [オーバーロードの規則](../uefn/01_VerseLanguage/OverloadRules.md)

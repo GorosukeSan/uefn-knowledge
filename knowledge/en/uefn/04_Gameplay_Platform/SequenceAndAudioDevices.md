@@ -18,7 +18,7 @@
 
 ### 2. A sequence for several people: a "pool" or "team playback"
 - For an Instigator Only sequence, line up as many devices as the maximum headcount as a pool and assign one per person.
-- For a song played to a group, use Instigator's Team playback and move the participants into a dedicated team (→ [TeamsAsIsolationZones](TeamsAsIsolationZones.md)). Call `Play(Agent)` starting from one participant, and on every entry or exit do "Stop, then Play starting from one participant, then sync with `SetPlaybackTime` to the `GetPlaybackTime` of the presentation-side sequence". `GetPlaybackTime` can return `NaN`, so check the value before passing it on (item 2 of [CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)).
+- For a song played to a group, use Instigator's Team playback and move the participants into a dedicated team (→ [Using teams as places and isolation units](TeamsAsIsolationZones.md)). Call `Play(Agent)` starting from one participant, and on every entry or exit do "Stop, then Play starting from one participant, then sync with `SetPlaybackTime` to the `GetPlaybackTime` of the presentation-side sequence". `GetPlaybackTime` can return `NaN`, so check the value before passing it on (item 2 of [Cinematic Sequence Device](../03_UI_Presentation/CinematicSequenceDevice.md)).
 
 ### 3. Tell your own Stop from an external Stop with a time window
 - Put your own stopping in one function, record the Stop time (`GetSimulationElapsedTime()`), and ignore a `StoppedEvent` that arrives within 0.5 seconds as self-caused.
@@ -110,7 +110,7 @@ If no sequence is assigned, or the device's Visibility is not Everyone, playback
 
 ### 4. Switch a Data Layer with two sequences, one for loading and one for Unload
 - Verse handles only the sequence's Play/Stop, and the Data Layer state is set on the sequence's Data Layer Track (avoids duplicated responsibility).
-- To remove it, prepare a separate sequence that sets it to Unloaded and Play it. Give the load and Unload sequences the same location tag and distinguish them with role tags (→ [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)).
+- To remove it, prepare a separate sequence that sets it to Unloaded and Play it. Give the load and Unload sequences the same location tag and distinguish them with role tags (→ [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)).
 
 ### 5. Binding a Player Reference Device to a mannequin
 - If you bind directly to the mannequin's name (`Creative_Mannequin_C_N`) in the sequence, the number in the name changes each time the editor is opened, so only one person moves or no one does.
@@ -123,7 +123,7 @@ If no sequence is assigned, or the device's Visibility is not Everyone, playback
 - To wait for the end of a presentation, you do not need to hold the length in an `@editable` or a constant. Even when no `StoppedEvent` arrives with loop playback, you can delimit with `Sleep(Sequence.GetSequenceLength())`.
 
 ### 7. Pitfalls in team playback and the order of leaving
-- If you send the stop for a device that "plays only to the instigator's team" (camera, song) after moving the player to another team, the player is already out of the target and it does not stop. Send the leave notification first and then move (→ [PlayerLeaveCleanup](PlayerLeaveCleanup.md), item 6).
+- If you send the stop for a device that "plays only to the instigator's team" (camera, song) after moving the player to another team, the player is already out of the target and it does not stop. Send the leave notification first and then move (→ [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md), item 6).
 - "A camera played by a separate sequence device drifts a few frames from the main one" belongs to [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md).
 
 ## Anti-patterns
@@ -133,8 +133,8 @@ If no sequence is assigned, or the device's Visibility is not Everyone, playback
 - Expecting the Data Layer to return with Stop alone.
 
 ## Related
-- [TeamsAsIsolationZones](TeamsAsIsolationZones.md)
-- [PlayerLeaveCleanup](PlayerLeaveCleanup.md)
-- [DeviceReferenceAndLookup](DeviceReferenceAndLookup.md)
+- [Using teams as places and isolation units](TeamsAsIsolationZones.md)
+- [Cleanup when a player leaves or drops out midway](PlayerLeaveCleanup.md)
+- [Referencing creative devices from Verse and managing placement](DeviceReferenceAndLookup.md)
 - [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)
 - [03_UI_Presentation/CinematicSequenceDevice](../03_UI_Presentation/CinematicSequenceDevice.md)

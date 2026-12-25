@@ -1,7 +1,7 @@
 # Verse（`/Verse.org`）の API 目次
 
 > 要約: entityとcomponent、イベント、計算、当たり判定など、Verseの土台になる型と関数の一覧です。`/Verse.org`の中を、モジュールごとに並べています。
-> 対象: UEFN v44.10 ／ モジュール:
+> 対象: UEFN v44.10
 
 ## `/Verse.org/Progression`
 - [quest_participant_info](quest_participant_info/README.md)（class、関数 3） — 参加のしかたを表す3つのスイッチです。進める人か、見る人か、報酬を受け取る人かを、参加ごとに決めます。

@@ -106,7 +106,7 @@ chase_player_component<public> := class<final_super>(component):
 
 "Whom to chase" and "how to approach" are separate. Only `FindNearest` chooses and only `StepToward` moves, so you can change the choice without touching the movement.
 
-To make an NPC walk, use a spawner and `npc_actions_component.NavigateTo` instead ([NpcSpawnerDevices](../04_Gameplay_Platform/NpcSpawnerDevices.md)). This sample is for moving an entity with a mesh directly.
+To make an NPC walk, use a spawner and `npc_actions_component.NavigateTo` instead ([NPC spawners and controlling NPCs](../04_Gameplay_Platform/NpcSpawnerDevices.md)). This sample is for moving an entity with a mesh directly.
 
 ### Explanation
 #### Multiply the speed per second by the elapsed time
@@ -116,7 +116,7 @@ To make an NPC walk, use a spawner and `npc_actions_component.NavigateTo` instea
             DeltaSeconds := Now - LastTime
             set LastTime = Now
 ```
-`Sleep(0.0)` waits until the next tick, and each step is `MoveSpeed * DeltaSeconds` long. With a fixed "10 cm per step", the speed would change whenever the tick interval changes. Multiplying by the elapsed time keeps `MoveSpeed` meaning "cm per second" ([FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
+`Sleep(0.0)` waits until the next tick, and each step is `MoveSpeed * DeltaSeconds` long. With a fixed "10 cm per step", the speed would change whenever the tick interval changes. Multiplying by the elapsed time keeps `MoveSpeed` meaning "cm per second" ([Same-frame processing order and when to use Sleep](../01_VerseLanguage/FrameTimingAndSleep.md)).
 
 `LastTime` starts from the current time on every `Chase`, so the time spent searching is not added to the first step.
 
@@ -131,7 +131,7 @@ To make an NPC walk, use a spawner and `npc_actions_component.NavigateTo` instea
 ```
 A player who left or was eliminated fails at `Character.IsActive[]`, and one who is too far fails at the distance line. For the chaser they all mean the same thing, "cannot chase any more", so they are listed in one function. Choosing and chasing both use it and differ only in the distance they pass, so a condition you add later applies to both.
 
-What it remembers is the `player`, not the character. The body entity is a different one after a respawn, so the position is looked up from `GetFortCharacter[]` every time ([PlayerEntity](../02_SceneGraphDesign/PlayerEntity.md)).
+What it remembers is the `player`, not the character. The body entity is a different one after a respawn, so the position is looked up from `GetFortCharacter[]` every time ([Attaching things to a player](../02_SceneGraphDesign/PlayerEntity.md)).
 
 #### Find the nearest by shrinking the range
 ```verse
@@ -203,7 +203,7 @@ Add it to the condition in `Chase`. The chase then also ends when switching is b
 It remembers the transform before moving and writes it back when `Chase` returns. This version goes back instantly.
 
 ## Anti-patterns
-- Expecting it to avoid walls or steps: the code does not check for them. To handle obstacles, test the move first with `FindSweepHits` (section 4 of [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)). There is also [FindPath](../02_SceneGraphDesign/NavigationFindPath.md), which is `@experimental` in v44.00.
+- Expecting it to avoid walls or steps: the code does not check for them. To handle obstacles, test the move first with `FindSweepHits` (section 4 of [Constraints and workarounds of standard Scene Graph components / APIs](../02_SceneGraphDesign/SceneGraphApiConstraints.md)). There is also [FindPath](../02_SceneGraphDesign/NavigationFindPath.md), which is `@experimental` in v44.00.
 - Using it as is on stacked floors: it does not follow height, and distances ignore height, so someone on the floor right above or below counts as near.
 - Expecting something to happen on contact: the sample contains no effect for catching the target.
 

@@ -130,8 +130,8 @@ hook_log_component<public> := class<final_super>(component):
 - `OnBeginSimulation`で作った物は`OnEndSimulation`で片付けます。親を移すたびに両方呼ばれるので、片付けないと増えます。
 
 ## 関連
-- [PlayerEntity](PlayerEntity.md)
-- [StandardEntities](StandardEntities.md)
-- [ComponentLifecycle](ComponentLifecycle.md)
+- [人に物をくっつける](PlayerEntity.md)
+- [最初から用意されているentityを使う](StandardEntities.md)
+- [componentのライフサイクル](ComponentLifecycle.md)
 - [Equip](../../verse-api/UnrealEngine/item_component/Equip.md)
 - [AddItem](../../verse-api/UnrealEngine/inventory_component/README.md)

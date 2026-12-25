@@ -223,7 +223,7 @@ IsEnough(Pressed:int)<decides><transacts>:void =
 ## 気をつけること
 このサンプルは、一度開いたら開いたままです。離れたら閉じたい場合は、上の「離れたら閉じたい」を使ってください。
 
-検知用のメッシュが当たり（Block）のままだと、乗ろうとした人が押し出されます。v44.10では、`Queryable = false`にするとイベントも止まります（[VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
+検知用のメッシュが当たり（Block）のままだと、乗ろうとした人が押し出されます。v44.10では、`Queryable = false`にするとイベントも止まります（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 
 開始した時点で中にいる人には、入場イベントが来ません（同じページの9）。
 
@@ -232,7 +232,7 @@ IsEnough(Pressed:int)<decides><transacts>:void =
 1人が2枚のプレートにまたがれる近さだと、1人で開いてしまいます。離して置いてください。
 
 ## 関連
-- [VolumeZoneDesign](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [PlayerLeaveCleanup](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
-- [SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)
-- [SwitchSequence](SwitchSequence.md)
+- [範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)
+- [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [scene_eventのルーティング](../02_SceneGraphDesign/SceneEventRouting.md)
+- [スイッチを正しい順番で押すと開く扉](SwitchSequence.md)

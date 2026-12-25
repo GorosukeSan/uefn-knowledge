@@ -23,7 +23,7 @@
 
 逆に、`for`とインデックス（VerseVM）、`<computes>`と`<transacts>`、`enum`の`case`と`if`、ifの成功と失敗の差は、気にしなくて大丈夫です。
 
-VMで順位が変わるモノもあります。`class`を作る（VerseVM 881 ns / BPVM 9,707 ns）、`spawn`（1,417 / 11,191）、文字列の比較（507 / 7,080）です。BPVMでは毎フレーム何度もするのは避けましょう（[VerseVmAndBpvm](VerseVmAndBpvm.md)）。
+VMで順位が変わるモノもあります。`class`を作る（VerseVM 881 ns / BPVM 9,707 ns）、`spawn`（1,417 / 11,191）、文字列の比較（507 / 7,080）です。BPVMでは毎フレーム何度もするのは避けましょう（[BPVMとVerseVM](VerseVmAndBpvm.md)）。
 
 ```verse
 using { /Verse.org/Simulation }
@@ -256,6 +256,6 @@ BPVMでは、ローカルへの`+=`は件数に比例しました。フィール
 公開した島のサーバーでも同じ数字になる、とは考えないでください。
 
 ## 関連
-- [VerseVmAndBpvm](VerseVmAndBpvm.md)
-- [FrameTimingAndSleep](FrameTimingAndSleep.md)
+- [BPVMとVerseVM](VerseVmAndBpvm.md)
+- [同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)
 - [profile](../../verse-language/profile.md)

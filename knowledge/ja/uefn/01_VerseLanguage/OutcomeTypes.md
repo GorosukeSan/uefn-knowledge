@@ -105,7 +105,7 @@ round_setup<public> := class:
 
 `result(s, e)`は`<internal>`のinterfaceなので、自分で実装することはできません。値は`MakeSuccess(X)`（型は`result(s, false)`）と`MakeError(E)`（`result(false, e)`）で作ります。
 
-標準APIにもresultを返すものが増えています。v43では、`agent_group.AddMember` / `RemoveMember`の戻り値が`result(void, …)`に変わりました。以前は`result(comparable, …)`で、受けるだけの書き方なら直す必要はありません（→ [VersionMigration](VersionMigration.md)）。成功の値が要らない操作は、`result(void, エラー型)`にそろえましょう。
+標準APIにもresultを返すものが増えています。v43では、`agent_group.AddMember` / `RemoveMember`の戻り値が`result(void, …)`に変わりました。以前は`result(comparable, …)`で、受けるだけの書き方なら直す必要はありません（→ [UEFNバージョン更新時のVerse API移行](VersionMigration.md)）。成功の値が要らない操作は、`result(void, エラー型)`にそろえましょう。
 
 ### 3. 未設定はoption
 `var Limit:?int = false`のようにします。0や-1のような特別な値は使いません。
@@ -122,9 +122,9 @@ OnBegin():void =
 
 この形だと、使うたびにoptionを外す手間が省けます。ただし`Err`は失敗とは違って、ロールバックすることも捕まえることもできない実行時エラーです（digestの説明は「Verseランタイムを止める」）。本番では慎重に使って、使う場合はメッセージで原因を追えるようにしておきましょう。
 
-spawnしたタスクの中で呼んでも、そのタスクだけでは済みません。v44.10のセッションでは、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも、`defer`を実行せずに止まりました（[ConcurrencyRules](ConcurrencyRules.md)の10）。
+spawnしたタスクの中で呼んでも、そのタスクだけでは済みません。v44.10のセッションでは、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも、`defer`を実行せずに止まりました（[並行処理の規則](ConcurrencyRules.md)の10）。
 
-v43では、前に宣言した`<final>`で`@editable`でないフィールドを、初期化式で参照できるようになりました。ただ、初期化式で呼べる関数は`<converges>`のものだけで、`GetComponent[...]`のような実行時の取得は書けません。そのため、このダミー初期化はv43でも必要です（→ [ClassInitialization](ClassInitialization.md)）。
+v43では、前に宣言した`<final>`で`@editable`でないフィールドを、初期化式で参照できるようになりました。ただ、初期化式で呼べる関数は`<converges>`のものだけで、`GetComponent[...]`のような実行時の取得は書けません。そのため、このダミー初期化はv43でも必要です（→ [クラスの初期化](ClassInitialization.md)）。
 
 ### 6. 3通りの結果は`<decides>`と`?t`
 `F()<decides>:?t`にすると、「入力が不正などで失敗」「処理は終わったが該当なし（空のoption）」「値あり」を区別できます。enumを作るほどではないときに便利です。
@@ -170,10 +170,10 @@ round_rules<public> := class:
 （型チェック済み・v44.00）
 
 ## やりがちな失敗
-「成功か失敗か」の2つだけをlogicで返して、UI側で理由を推測するのはやめておきましょう。参照の関数の中で「無ければ作る」のも避けます（例外はセーブデータのGetです → [SaveDataPatterns](SaveDataPatterns.md)）。
+「成功か失敗か」の2つだけをlogicで返して、UI側で理由を推測するのはやめておきましょう。参照の関数の中で「無ければ作る」のも避けます（例外はセーブデータのGetです → [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)）。
 
 ## 関連
-- [SaveDataPatterns](SaveDataPatterns.md)
-- [ClassInitialization](ClassInitialization.md)
-- [VersionMigration](VersionMigration.md)
-- [FailableIdioms](FailableIdioms.md)
+- [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)
+- [クラスの初期化](ClassInitialization.md)
+- [UEFNバージョン更新時のVerse API移行](VersionMigration.md)
+- [失敗式の小さなイディオム](FailableIdioms.md)

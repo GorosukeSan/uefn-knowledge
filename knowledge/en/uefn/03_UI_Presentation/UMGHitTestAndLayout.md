@@ -23,7 +23,7 @@
 ### 3. Design layers with ZOrder bands
 - A large background image can steal clicks even from a distant button through a ZOrder inversion. For example, if a card background (256x512, ZOrder 1) extends to near the bottom edge of the panel, it comes in front of the close button there (ZOrder 0). Raising the close button's ZOrder fixes it.
 - Decide the menu layers with ZOrder bands (1 to 40), set overlays such as a dimming curtain to 100, and state clearly that "parts at 100 or above appear above the curtain". When a title or tab comes out in front of the curtain and stays bright, check ZOrder too.
-- Showing a full-screen curtain image through a bool -> Visibility binding makes it Visible (it receives clicks). The enum argument `HitTestInvisible` cannot be written through MCP, so wrap it in a zero-size CanvasPanel, bind the wrapper's Visibility, and fix the image at HitTestInvisible (4 in [UMGVerseFieldBinding](UMGVerseFieldBinding.md)). Make the wrapper HitTestInvisible too.
+- Showing a full-screen curtain image through a bool -> Visibility binding makes it Visible (it receives clicks). The enum argument `HitTestInvisible` cannot be written through MCP, so wrap it in a zero-size CanvasPanel, bind the wrapper's Visibility, and fix the image at HitTestInvisible (4 in [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)). Make the wrapper HitTestInvisible too.
 
 ### 4. Drift on tall devices (iPad and so on) -> align parents and anchors
 - If the menu frame is center-anchored while only labels, tabs and the pager are top-edge (Y=0) anchored, on a screen taller than 1080 units (an iPad of about 2263x1560 units) they drift 240 units upward. If parts in the HUD have different parents ("a 1920x1080 box placed at screen center", "a 1920x1080 box placed at the screen top" or "full screen"), they line up only when H=1080.
@@ -46,7 +46,7 @@
 - Build and editor both pass, and an unrelated-looking change (adding another screen) triggers it. When a press does not reach Verse, **search the digest's event names for duplicates ignoring case.** Do not spend time first suspecting an Image stealing clicks (1 to 3).
 
 ### 9. In a hidden (Collapsed) widget the reset animation may not take effect and the value may not return
-- See 5 in [UMGAnimationTrigger](UMGAnimationTrigger.md).
+- See 5 in [Playing UMG animations from Verse](UMGAnimationTrigger.md).
 
 ### 10. Layout basics: parent class, anchors, Overlay, Stack Box
 - The parent of a WBP is Modal Dialog Variant when it is shown by a Pop-Up Dialog device and User Widget otherwise. The button functions of the Modal Dialog Variant work only with the Pop-Up Dialog device (official documentation). A wrong choice can be fixed with "File, Reparent Blueprint".
@@ -62,7 +62,7 @@
 - Creating event names that differ only in letter case in another WBP.
 
 ## Related
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [UMGAnimationTrigger](UMGAnimationTrigger.md)
-- [UMGButtonAndImageTechniques](UMGButtonAndImageTechniques.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
+- [UMG Verse fields and View Binding](UMGVerseFieldBinding.md)
+- [Playing UMG animations from Verse](UMGAnimationTrigger.md)
+- [UMG button and image looks](UMGButtonAndImageTechniques.md)
+- [Layered display and visibility switching](WidgetLayeringAndVisibility.md)

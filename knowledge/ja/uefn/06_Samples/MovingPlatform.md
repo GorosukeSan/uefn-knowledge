@@ -79,7 +79,7 @@ moving_platform_component<public> := class<final_super>(component):
             Translation := Move
             Scale := vector3{Forward := 0.0, Left := 0.0, Up := 0.0}
 ```
-差分の`Scale`は「増える分」です。`transform{}`のデフォルトの`Scale`は1なので、省くと区間ごとに大きさを足す指定になってしまいます（[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。4か所で同じ書き忘れをしないように、`MakeStep`にまとめています。
+差分の`Scale`は「増える分」です。`transform{}`のデフォルトの`Scale`は1なので、省くと区間ごとに大きさを足す指定になってしまいます（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。4か所で同じ書き忘れをしないように、`MakeStep`にまとめています。
 
 ### 渡すだけでは動かない
 `SetKeyframes`は経路を設定するだけで、`Play()`を呼ぶまで始まりません。また、呼んだ時点の位置が新しい基準になります。再生の途中でもう一度呼ぶと、途中の場所を起点に往復するようになるので、呼ぶのは`OnSimulate`の最初の1回だけにしています。
@@ -123,8 +123,8 @@ Mover.Pause()
 
 ## 気をつけること
 
-- v44.10のセッションで1人が乗ったとき、片道600cmの移動では足場と一緒に運ばれました（[DeviceReplacement](../04_Gameplay_Platform/DeviceReplacement.md)）。
-- 当たりのある足場の扱いは[SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)も見てください。
+- v44.10のセッションで1人が乗ったとき、片道600cmの移動では足場と一緒に運ばれました（[仕掛けをScene GraphとVerseで置き換える](../04_Gameplay_Platform/DeviceReplacement.md)）。
+- 当たりのある足場の扱いは[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)も見てください。
 
 ## 関連
-[keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) ／ [SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md) ／ [FallReset](FallReset.md)
+[keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) ／ [Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md) ／ [落ちたら最後に立っていた場所へ戻す](FallReset.md)

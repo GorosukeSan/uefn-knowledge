@@ -104,7 +104,7 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 一覧が0件のときに何も出さないと、フォーカスの行き場がなくなり、閉じる操作もできなくなります。「アイテムがありません」などのダミータイルを1枚出してあげましょう。
 
-空き枠はCollapsedにせず、表示したまま`RenderOpacity`を下げて、押しても何もしない形がオススメです。グリッドが崩れず、フォーカスもちゃんと届きます（[UMGVerseFieldBinding](UMGVerseFieldBinding.md)）。
+空き枠はCollapsedにせず、表示したまま`RenderOpacity`を下げて、押しても何もしない形がオススメです。グリッドが崩れず、フォーカスもちゃんと届きます（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)）。
 
 ### 4. 方向移動は「今のボタンの幅をその方向へ伸ばした範囲」にあるボタンへ移る
 
@@ -120,7 +120,7 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 ### 5. 重なったダイアログの下にフォーカスが逃げないようにする
 
-ダイアログで下のメニューを覆っても、止まるのはマウスだけです。ダイアログを出している間は、下のメニューを`SetEnabled(false)`にします（[WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)）。
+ダイアログで下のメニューを覆っても、止まるのはマウスだけです。ダイアログを出している間は、下のメニューを`SetEnabled(false)`にします（[重ね表示と表示切替](WidgetLayeringAndVisibility.md)）。
 
 ### 6. パッドで決定が効かない2つの原因: デフォルトフォーカスが無い、SetFocusの時点でボタンが非表示
 
@@ -132,11 +132,11 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 ### 7. Verseからフォーカスするボタンを指定する
 
-VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43.00の時点ではありません。ボタンごとの移動先指定（`navigation`）も`ListProperties`に出ず、`GetProperties`は「could not be read」になるので、MCPから読み書きできません。Bボタンも使えません（[MenuInputMapping](MenuInputMapping.md)）。
+VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43.00の時点ではありません。ボタンごとの移動先指定（`navigation`）も`ListProperties`に出ず、`GetProperties`は「could not be read」になるので、MCPから読み書きできません。Bボタンも使えません（[メニュー表示中の入力](MenuInputMapping.md)）。
 
 代わりに、`AddViewCondition`の実行先に、destinationContextとしてウィジェットのボタンと`SetFocus`を渡し、引数なしの関数として作ります。intの`SpotlightFocusRequest`の1000〜1999を各ボタンに割り当てる、のように合図を決めます。
 
-ただ、マウスからパッドに持ち替えた瞬間に、CommonUIが`Focused desired target <WBP>`でデフォルトボタンへ当て直します。入力方法が変わった通知はVerseに無いので、`PreferredInputMethod`を0.25秒ごとに見て、パッドに変わったらもう一度フォーカスを移します（[TouchInputUI](TouchInputUI.md)）。
+ただ、マウスからパッドに持ち替えた瞬間に、CommonUIが`Focused desired target <WBP>`でデフォルトボタンへ当て直します。入力方法が変わった通知はVerseに無いので、`PreferredInputMethod`を0.25秒ごとに見て、パッドに変わったらもう一度フォーカスを移します（[タッチ端末向けのUI・入力](TouchInputUI.md)）。
 
 ### 8. 買えないときも購入ボタンを無効にしない
 
@@ -153,8 +153,8 @@ VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43
 - 0件の一覧で何も出さないと、閉じることもできなくなります。
 
 ## 関連
-- [MenuInputMapping](MenuInputMapping.md)
-- [TouchInputUI](TouchInputUI.md)
-- [WidgetLayeringAndVisibility](WidgetLayeringAndVisibility.md)
-- [UMGVerseFieldBinding](UMGVerseFieldBinding.md)
-- [PlayerWidgetLifecycle](PlayerWidgetLifecycle.md)
+- [メニュー表示中の入力](MenuInputMapping.md)
+- [タッチ端末向けのUI・入力](TouchInputUI.md)
+- [重ね表示と表示切替](WidgetLayeringAndVisibility.md)
+- [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
+- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)

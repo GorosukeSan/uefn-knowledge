@@ -153,7 +153,7 @@ Compute the rank from the number of players with a higher score instead of the p
 ## Anti-patterns
 - Treating the "original order" of ties as the order in which players reached that score. It is the order in the map, that is, the order of their first point. Store the time in score_entry if the first to reach a score should win.
 - Note that SortBy lives in `/UnrealEngine.com/Temporary`, so its location may change.
-- Converting the player's name to a string. Pass the `agent` to `LineText` as is (item 1 of [UITextLocalization](../03_UI_Presentation/UITextLocalization.md)).
+- Converting the player's name to a string. Pass the `agent` to `LineText` as is (item 1 of [UI text and localization](../03_UI_Presentation/UITextLocalization.md)).
 
 ## Related
 - [SortBy](../../verse-api/UnrealEngine/Temporary/README.md)

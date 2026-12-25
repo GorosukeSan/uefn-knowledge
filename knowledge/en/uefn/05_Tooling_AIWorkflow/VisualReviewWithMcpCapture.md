@@ -1,6 +1,6 @@
 # Verifying placement and appearance with MCP image capture
 
-> Summary: How to compare placement and appearance under fixed conditions using `SceneCaptureToolset.CaptureEditorViewport`, view-mode switching and `SceneTools.trace_world`, and write reviews based on facts. Use it to check after building a level through MCP and for requests to improve appearance. Section 6 covers how the scene-capture Toolset (off-screen capture) added in v43.00 behaves. For capturing transparent-background icons see [TransparentIconCapture](TransparentIconCapture.md).
+> Summary: How to compare placement and appearance under fixed conditions using `SceneCaptureToolset.CaptureEditorViewport`, view-mode switching and `SceneTools.trace_world`, and write reviews based on facts. Use it to check after building a level through MCP and for requests to improve appearance. Section 6 covers how the scene-capture Toolset (off-screen capture) added in v43.00 behaves. For capturing transparent-background icons see [Making transparent-background icons by capturing through MCP](TransparentIconCapture.md).
 > Applies to: UEFN v44.00
 
 ## Problem / Background
@@ -34,7 +34,7 @@
 
 ### 3. What MCP cannot capture
 - The editor's scene capture (Capture in SceneCaptureToolset) **does not show 3D UMG signs (the `_entity` of a WBP)** (v43.00). Check the look of signs with a screenshot of the client during play (5 below). Until captured, mark them "unverified" in the review record.
-- `CaptureAssetImage` is a fixed 256px angle and does not support Widget BPs. To get an image of a WBP, pass it to `RenderToolset.RenderAsset` (measured on v43.x; [McpCapabilityMatrix](McpCapabilityMatrix.md), [03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)). Substitute window capture for the UMG designer screen and the like (for the rules see [AutomationToolSecurity](AutomationToolSecurity.md)).
+- `CaptureAssetImage` is a fixed 256px angle and does not support Widget BPs. To get an image of a WBP, pass it to `RenderToolset.RenderAsset` (measured on v43.x; [What MCP can and cannot do](McpCapabilityMatrix.md), [03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)). Substitute window capture for the UMG designer screen and the like (for the rules see [Safety rules for building automation tools and GUIs](AutomationToolSecurity.md)).
 
 ### 4. How to write a review
 - First confirm "3 things to show and 3 ways you do not want it read" and the viewing distance and device.
@@ -45,15 +45,15 @@
 - Do not paste images into the record; leave camera values, view mode and results in text (so it can be reproduced).
 
 ### 5. Capturing the client during play
-- After starting a play session through MCP ("play session" in [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)), the Fortnite client's screen can be captured with an OS-level screen capture (a per-window screenshot tool). The text on 3D UMG signs can also be read this way.
+- After starting a play session through MCP ("play session" in [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)), the Fortnite client's screen can be captured with an OS-level screen capture (a per-window screenshot tool). The text on 3D UMG signs can also be read this way.
 - To get permission in the screen-capture tool, specify the app name `FortniteClient-Win64-Shipping.exe` (`Fortnite` is not found).
-- To move the character, use `InputToolset.ApplyInput`. Passing the clientId from `SessionToolset.ListClients` delivers keys to the play session's client (SpaceBar to jump, W to move forward; the position can be checked with `FortPlayerToolset.GetLocalPlayerState`). For details see "player input" in [McpCapabilityMatrix](McpCapabilityMatrix.md). Up to v43.x, OS-synthesised key input (sending keys to the window) does not reach the client; on those versions, move the player with Verse `TeleportTo`.
+- To move the character, use `InputToolset.ApplyInput`. Passing the clientId from `SessionToolset.ListClients` delivers keys to the play session's client (SpaceBar to jump, W to move forward; the position can be checked with `FortPlayerToolset.GetLocalPlayerState`). For details see "player input" in [What MCP can and cannot do](McpCapabilityMatrix.md). Up to v43.x, OS-synthesised key input (sending keys to the window) does not reach the client; on those versions, move the player with Verse `TeleportTo`.
 - When capturing from fixed places, moving the player with Verse `TeleportTo` is easier to reproduce. Temporarily place a component for capture that "teleports to each point at fixed intervals and logs", and capture in time with the log. Remove it when done.
 - `SceneCaptureToolset.CaptureGameViewport` cannot be routed to the client, and `BeaconClientsToolset.ListClients` returns 0 clients (v43.00). Capture the in-play screen with the screen capture above.
 
 ### 6. How scene capture (off-screen capture) behaves
 - On v43.00, `SceneCaptureToolset` captures without moving the viewport. Lit / BaseColor / HDR work, but **ShaderComplexity gives an empty image**. Look at material cost through the numbers from `MaterialToolset.GetStatistics` (instruction counts).
-- What is captured is the **game view**. Editor-only displays (the spawner's humanoid hologram, device icons and the like) and 3D UMG signs are not captured. When you need the editor view, switch to viewport capture (`CaptureEditorViewport`) ([TransparentIconCapture](TransparentIconCapture.md)).
+- What is captured is the **game view**. Editor-only displays (the spawner's humanoid hologram, device icons and the like) and 3D UMG signs are not captured. When you need the editor view, switch to viewport capture (`CaptureEditorViewport`) ([Making transparent-background icons by capturing through MCP](TransparentIconCapture.md)).
 - Even when capturing repeatedly with the same camera, clouds and exposure wobble produce **small differences across the whole image**. When comparing change over time (blinking, animation) numerically, crop only the subject's range and compare.
 - If the subject is not captured, first suspect it is outside the field of view. Compute the camera position from the target's bounds. A Niagara's bounds can include old particles, so use the actor's position as the reference.
 - The loop "make -> place -> capture -> look at numbers" for materials and Niagara can be run with MCP alone. Capturing 4 conditions, dark and light background x near and far, with the same camera values makes it hard to miss differences in how it looks depending on the background.
@@ -81,4 +81,4 @@
 - Trying to move the character with OS-synthesised key input (sending keys to the window) (it does not reach the client up to v43.x; use `InputToolset.ApplyInput` or Verse `TeleportTo`).
 
 ## Related
-- [TransparentIconCapture](TransparentIconCapture.md), [McpCapabilityMatrix](McpCapabilityMatrix.md), [McpConnectionAndCallSafety](McpConnectionAndCallSafety.md)
+- [Making transparent-background icons by capturing through MCP](TransparentIconCapture.md), [What MCP can and cannot do](McpCapabilityMatrix.md), [Connection and call safety rules for UEFN MCP](McpConnectionAndCallSafety.md)

@@ -82,7 +82,7 @@ Systemの直下はREADMEだけにして、変更履歴・未確認一覧・索�
 
 | 種類 | 中身 | 既存ファイルの編集 |
 |---|---|---|
-| ルール | 規約・決定・手順（入口のSKILL.md、ルール文書、README、方針文書） | ユーザーが明示したときだけです。編集前にロックと未チェックインの変更を確かめる（[RevisionControlLoreNotes](RevisionControlLoreNotes.md)） |
+| ルール | 規約・決定・手順（入口のSKILL.md、ルール文書、README、方針文書） | ユーザーが明示したときだけです。編集前にロックと未チェックインの変更を確かめる（[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)） |
 | 記述 | 記録・判断待ち・申し送り・お願い・点検メモ | **そのセッションで作ったファイルだけ**です。過去の記録と共有一覧は書き換えず、自分の記録の節に書く。共有一覧へ移すのは棚卸しのとき |
 | 生成物 | 索引・lintの結果・依存の一覧・toolsetのスキーマ | 手で編集しない。スクリプトで作り直す |
 
@@ -107,4 +107,4 @@ AIが人間の節を書き換えたり、推測や実測レポートを規範と
 判断待ちに「変更の説明」や「一時的に外した設定」を混ぜると、人の決定が要る問いが埋もれてしまいます。
 
 ## 関連
-- [AiWorkRecordFormat](AiWorkRecordFormat.md)、[AiCodeUnverifiedMarkers](AiCodeUnverifiedMarkers.md)、[AiProjectHealthAudit](AiProjectHealthAudit.md)
+- [AI作業記録の定型](AiWorkRecordFormat.md)、[AI生成コードの未検証マーカー運用](AiCodeUnverifiedMarkers.md)、[AI協働プロジェクトの健全性監査](AiProjectHealthAudit.md)

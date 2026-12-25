@@ -68,7 +68,7 @@ section_input_device := class(creative_device):
 
 ### 3. インタラクトの「近くにいる」は範囲Volumeで作る
 
-対象の外形に、左右3m・上下1m程度を足した範囲Volumeを置きます。入っている間は、状態ID（例えば他の機能のキー禁止）を付けます（[PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)）。
+対象の外形に、左右3m・上下1m程度を足した範囲Volumeを置きます。入っている間は、状態ID（例えば他の機能のキー禁止）を付けます（[プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)）。
 
 「範囲内ならどこからでも押せる」を作りたい場合は、`basic_interactable_component`の代わりに入力トリガーを使います。
 
@@ -76,7 +76,7 @@ section_input_device := class(creative_device):
 
 `basic_interactable_component`と同じentityにスイッチcomponentを付けます。`SucceededEvent`でトグルして、`switch_changed_event{On}`をSendDownします。ライト・有効化・アニメなどの反応側は、子entityに付けるだけでつながります。スイッチは参照を持ちません。
 
-購入ロック付きのインタラクトを作る場合は、`interactable_component`を継承します。未購入の人には`BuyOffer`、購入した人には子孫のアクションcomponentを実行します。`InteractMessage`をoverrideすれば、プロンプト文を購入状態で切り替えられます（[EntitlementsAndOffers](EntitlementsAndOffers.md)）。
+購入ロック付きのインタラクトを作る場合は、`interactable_component`を継承します。未購入の人には`BuyOffer`、購入した人には子孫のアクションcomponentを実行します。`InteractMessage`をoverrideすれば、プロンプト文を購入状態で切り替えられます（[島内取引](EntitlementsAndOffers.md)）。
 
 （型チェック済み・v44.10）
 ```verse
@@ -147,7 +147,7 @@ switch_light_component<public> := class<final_super>(component):
 
 v43.10では、input_actionのMoveの値は、前がForward成分 = +1で、**右がLeft成分 = +1**でした。名前と逆なので、画面の左右に合わせる場合はLeftの符号を反転してください。
 
-ちなみに、スタシス中でもMove / Jump / Crouchのイベントは届きます。入力を受け取るUIを出している間は届きません（[TeleportAndStasis](TeleportAndStasis.md)の5）。
+ちなみに、スタシス中でもMove / Jump / Crouchのイベントは届きます。入力を受け取るUIを出している間は届きません（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)の5）。
 
 ### 8. 標準のインタラクト表示（モバイルのインタラクトボタン）は、見ているインタラクタブルがあるときだけ出る
 
@@ -167,7 +167,7 @@ Verseの`(/Fortnite.com/Input:)Character`には、Reload / WeaponPrimary / Weapo
 
 ## やってしまいがちなこと
 
-共有のMappingは、機能の終了時に外さないでください。ActionWidgetの`InputActions` / `DesignTimeKey`を上書きしてアイコンを出そうとすると、検証エラーになります（[SessionValidationErrors](SessionValidationErrors.md)）。
+共有のMappingは、機能の終了時に外さないでください。ActionWidgetの`InputActions` / `DesignTimeKey`を上書きしてアイコンを出そうとすると、検証エラーになります（[セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)）。
 
 ## v43での変更
 
@@ -183,6 +183,6 @@ v44.00より前の版で反応しないときは、この3つを先に疑って�
 
 ## 関連
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)
-- [PlayerStateAndZoneMembership](PlayerStateAndZoneMembership.md)
-- [EntitlementsAndOffers](EntitlementsAndOffers.md)
-- [TeleportAndStasis](TeleportAndStasis.md)
+- [プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)
+- [島内取引](EntitlementsAndOffers.md)
+- [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)
