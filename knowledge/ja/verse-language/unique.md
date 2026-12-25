@@ -29,7 +29,9 @@ c := class<unique>:
 i := interface<unique>:
 ```
 
-付けられるのはclassとinterfaceです。structに付けるとV3596になります。`agent`、`player`、`fort_character`などには、最初から付いています。
+付けられるのはclassとinterfaceです。structとenumに付けるとV3596になります。`box(t:type) := class<unique>:`のように、型を受け取るclassにも付けられます。
+
+`agent`、`player`、`fort_character`などには、最初から付いています。`entity`と`component`も比べられます。`creative_device`には付いていないので、デバイスどうしを`=`で比べるとV3509です。
 
 値が同じなら同じものとして扱いたいデータは、structにする方が合っています。
 
@@ -39,8 +41,14 @@ i := interface<unique>:
 |---|---|
 | uniqueでないclassの`A = B`、mapのキー | V3509 |
 | `<unique>`なinterfaceを実装したclass | 比較できる |
+| `<unique>`の無い親と、`<unique>`を付けた子 | 子の型では比較できる。親の型の変数に入れてから比べるとV3509 |
+| `?token`どうしの`=` | 比較できる |
 | `<persistable>`との併用 | V3664 |
-| `<computes>`の関数で生成する | V3512（生成には`<allocates>`が必要） |
+| `<computes>`の関数で生成する | V3512。`<transacts>`の関数で生成します。`class<unique><allocates>`なら`<allocates>`の関数でも生成できます |
+| `class<unique><computes>` | V3512。`class<unique><computes><allocates>`と書く |
+| モジュール直下の定数`Main:token = token{}` | 指定子が`<unique>`だけだとV3512、`class<unique><allocates>`なら通る |
+
+生成するたびに「ほかと区別できる物」が1つ増えるので、同じ引数なら同じ結果になる`<computes>`とは両立しない、というわけです。
 
 子クラスもuniqueを引き継ぎます。フィールドのデフォルト値にuniqueなインスタンスを書いた場合も、生成したオブジェクトごとに別のインスタンスになります。
 

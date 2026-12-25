@@ -13,7 +13,7 @@
 | Code | Result |
 |---|---|
 | `if (L)` | V3513 (write `L?`) |
-| `L?` outside a failure context | V3512 |
+| `L?` outside a [failure context](failure.md) such as an `if` condition | V3512 |
 | `N?` on an int | V3509 (`?` takes logic and option only) |
 | `L:logic = 1 > 0` | V3512 + V3509 (write `logic{1 > 0}`) |
 | `logic{1}` (nothing that can fail) | V3513 |
@@ -21,12 +21,14 @@
 | `L < false` (ordering) | V3509 |
 | `"{L}"`, `ToString(L)` | V3509 (the v44.00 digest has no conversion to string) |
 | `I:int = L` | V3509 |
-| `case (L)` with only `true` and `false` | V3512 (`_ =>` is required) |
+| `case (L)` with only `true` and `false`, outside a failure context | V3512 (`_ =>` is required) |
 
 - The result of `and` / `or` / `not` is success or failure, so it is itself an expression that can fail. If the right side cannot fail (`X or value`), the whole cannot fail either.
 - Binding strength: comparison > `not` > `and` > `or`. `not 1 > 2` is `not (1 > 2)` ([precedence table in The Book of Verse](https://verselang.github.io/book/04_operators/#precedence)).
 - Evaluation short-circuits. `,` and `and` skip the right side when the left fails; `or` skips it when the left succeeds.
+- The left side of `and` / `or` and the operand of `not` must be able to fail. The right side does not have to.
 - The value of `X and Y` is the right value; the value of `X or Y` is the successful one. Different types join to a common type.
+- The value of a comparison is its left operand (`3 > 2` gives 3). The value of `not X` is `false` even when it succeeds ([not](not.md)).
 - When the left of `or` fails, its writes are rolled back before the right side runs.
 - Writes inside `not X` never remain, whether X succeeds or fails. `logic{X}` keeps writes on success and rolls them back on failure.
 - logic is comparable: `=` / `<>` work and it can be a map key.

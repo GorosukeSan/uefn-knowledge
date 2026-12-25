@@ -13,7 +13,7 @@ Pages per specifier: [public](../../verse-language/public.md) / [internal](../..
 ## Solution
 
 ### 1. The default is internal
-This includes class members: no specifier means internal (not private). Mark anything used from other modules with `<public>` explicitly. Using an unmarked (internal) member from outside gives 3593, "Invalid access of internal data", with the v44.10 type checker. Using a class's `<private>` / `<protected>` members from outside also gives "Invalid access of private / protected data" (3593).
+This includes class members: no specifier means internal (not private). The exceptions are struct fields and enum values, which are usable wherever the struct or enum is visible. Mark anything used from other modules with `<public>` explicitly. Using an unmarked (internal) member from outside gives 3593, "Invalid access of internal data", with the v44.10 type checker. Using a class's `<private>` / `<protected>` members from outside also gives "Invalid access of private / protected data" (3593).
 
 ### 2. Separate reading from writing
 ```verse
@@ -45,14 +45,14 @@ wallet_hud<public> := class:
             Refresh()
 ```
 (type-checked, v44.00)
-The write scope must be no wider than the read scope. Make public mutable state take this shape by default. Examples of `var<protected> X<public>` / `var<internal> X<public>` also appear in the v43.00 digest of the standard API.
+Keep the write scope no wider than the read scope. A wider one such as `var<public> X<internal>` type-checks, but code that cannot read the field cannot write it either (3593). Make public mutable state take this shape by default. Examples of `var<protected> X<public>` / `var<internal> X<public>` also appear in the v43.00 digest of the standard API.
 
 ### 3. Every step of the path must be visible
 To use `Game.Systems.MaxPlayers` from outside, the `Systems` module also needs `<public>`. When declaring an asset-folder module as public (see section 4 of [Name collisions, module visibility, and unique file names](NameResolutionAndModules.md)), put `<public>` on every level from parent to child.
 
 ### 4. Where specifiers can be used
-- `<protected>` / `<private>` only mean something inside a class / interface. Putting protected on a module-scope definition is an error.
-- A type alias can only take `<public>` and `<internal>` (`<protected>` cannot be used). You cannot make a public alias of an internal type.
+- `<protected>` / `<private>` go on members of a class / interface. Putting them on a module-scope definition is an error. The constructor of a class can be protected, though: `c := class<protected>:`.
+- A type alias can take `<public>`, `<internal>` and `<scoped{...}>` (not `<protected>` or `<private>`). You cannot make a public alias of an internal type.
 - To expose something to specific modules only, write `<scoped{M1, M2}>`. With the v44.10 type checker this works for your own modules, and touching it from a module that is not listed gives 3593.
 
 ### 5. Start with a narrow scope
@@ -67,7 +67,7 @@ using { /Verse.org/SceneGraph }
 tasks<public> := module:
     # The type is visible from outside (usable as a return, parameter or field type), but task_runner{} cannot be created from outside
     task_runner<public> := class<unique><internal>:
-        Owner<public>:entity          # a field cannot be narrower than the constructor
+        Owner<public>:entity          # a field with no default cannot be narrower than the constructor
 
         Run<public>()<suspends>:void =
             Sleep(1.0)
@@ -84,8 +84,9 @@ task_user_component<public> := class<final_super>(component):
 ```
 (type-checked, v44.00)
 - Use this for "classes only the library creates at run time". Users can receive the type but cannot construct it.
-- **A field's visibility cannot be narrower than the constructor's** (3593, "Data member … less accessible than the constructor"). It appears when you put `<private>` on a field of a `class<internal>`. A field that has a default value can be narrower, though. To expose read-only access, use a scope at least as wide as the constructor, such as `var<internal> X<public>`, instead of `var<private> X<public>`.
-- `<internal>` members are **also visible from the Kit submodules (subfolders) of the same System module**. Helper functions and internal events inside a System can stay `<internal>`; there is no need to make them `<public>` for the Kits.
+- **A field with no default cannot be narrower than the constructor** (3593, "Data member … less accessible than the constructor"), because the creator could not supply it. `X<private>:int` in a `class<internal>` gives this error; `X<private>:int = 0` passes.
+- Only the read scope is compared. `var<private> X<public>:int` passes even with no default: the creator supplies the first value with `task_runner{X := 1}`, and only the class can change it later.
+- `<internal>` members are **also visible from submodules (subfolders) of the same module**. Helper functions and events used only inside the module can stay `<internal>`; there is no need to make them `<public>` for the submodules.
 
 ## Anti-patterns
 - Making a field `var X<public>` when outsiders only need to read it.

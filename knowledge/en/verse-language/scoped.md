@@ -11,7 +11,9 @@ S<public> := scoped {b}
 ```
 
 ## Where it can be used
-- Class members, class type names, module-level definitions.
+- Class and interface members, module-level definitions (constants, functions, types, modules).
+- `class<scoped {b}>` for construction, `var<scoped {b}> X<public>` for write access.
+- Not on struct fields (V3594).
 
 ## Rules
 | Referencing from | Result |
@@ -21,8 +23,31 @@ S<public> := scoped {b}
 | The defining module | Passes |
 | Any other module | V3593 |
 
-- You can name it first, `S := scoped {b}`, then write `X<S>`.
-- The v44.10 digest has no `<scoped` declarations.
+| Code | Result |
+|---|---|
+| Unknown module `<scoped {nope}>` | V3506 |
+| Something that is not a module `<scoped {some_class}>` | V3614 |
+| Empty `<scoped {}>` | V3544 |
+| `<public><scoped {b}>` together | V3543 |
+| An internal module inside another module, `<scoped {b.c}>` | V3593 (`c` needs `<public>`) |
+| `S := scoped {b}` inside a class | V3502 |
+| On a definition inside a function | V3661 |
+
+- You can name it first at module level, `S := scoped {b}`, then write `X<S>`. `S` is internal like any other definition, so mark it `S<public>` to use it from another module.
+- It applies only to the definition it is written on. Members inside, and the modules around it, keep their own access.
+
+```verse
+# NG: V3593. Name is still internal
+vault := module:
+    item<scoped {auditor}> := class:
+        Name:string = "key"
+
+auditor := module:
+    Read(Item:vault.item):string =
+        Item.Name
+```
+
+- The v44.10 digest has no `<scoped` declarations, so the standard API offers no examples.
 - Use it to show internals only to particular modules (tests or another feature).
 
 ## Observed behaviour

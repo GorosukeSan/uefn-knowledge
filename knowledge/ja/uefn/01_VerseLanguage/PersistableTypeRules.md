@@ -100,7 +100,7 @@ persistent varの数は、プロジェクト全体で6個が上限です。そ�
 | persistable struct | — | フィールドの追加・削除 |
 | `enum<open><persistable>` | 値の追加 | 値の削除 |
 | `enum<persistable>`（closed） | — | 値の追加、openへの変更 |
-| `<persistable>`指定子 | — | 公開済みの型に後から付ける・外す |
+| `<persistable>`指定子 | まだ保存に使っていない型に付ける | 保存に使っている型から外す |
 | 永続変数（モジュールのweak_map） | 追加 | 削除・型の変更 |
 | 型エイリアス・モジュールエイリアス | 追加・削除 | — |
 

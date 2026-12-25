@@ -13,11 +13,14 @@ health_component := class<final_super>(component):
 |---|---|
 | A class with a parent class, or implementing an interface | Yes |
 | A class with neither | No (V3679) |
-| struct | No (V3596) |
+| struct, interface | No (V3596) |
+| On the name (`a<final_super> := class(component):`) | No (V3596). Write `class<final_super>` |
 
 ## Rules
-- A class deriving directly from `component` requires `<final_super>`.
-- Deriving further from it compiles; the child may carry the specifier again.
+- A class deriving directly from `component` requires `<final_super>`, including an `<abstract>` one. Classes deriving from `entity` or `tag` do not.
+- Deriving further from it compiles; the child may omit the specifier or carry it again.
+- It combines with `<abstract>` and `<final>`. For a component that must not be derived further, write `class<final_super><final>(component):`.
+- A component that takes a type (`my_component(t:type) := class<final_super>(component):`) is V3678. The cause is `<castable>` on `component`, not `<final_super>`. See [castable](castable.md) for ways around it.
 - It also works on your own base class or interface.
 - It cannot be removed after publishing, and the parent cannot be changed.
 - It underlies the Scene Graph rule that an entity holds one component per family ([inheritance and override rules](../uefn/01_VerseLanguage/InheritanceAndOverride.md)).

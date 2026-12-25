@@ -103,7 +103,7 @@ Run()<suspends>:void =
 - The same applies when it loses an outer `race` and when `OnSimulate` is stopped because the entity left the scene. If it is stopped at a `Sleep` after the `race` has finished, the defer runs.
 - For cleanup you cannot afford to miss (releasing an input assignment, detaching a camera, restoring a flag), do not write the `race` directly in the function that has the `defer`. Move only the `race` into its own function and call it from there, as in the sample in section 1.
 - **If the enclosing failure context fails and rolls back, the defer registration itself is undone and it does not run.** Do not put a cleanup defer inside an if condition or a `<decides>` function.
-- Inside a defer you cannot write suspends calls (such as Sleep; 3512), failable expressions, `return` or break, and an empty defer is an error. `<transacts>` work and `spawn` are allowed, so do asynchronous cleanup by spawning from inside the defer.
+- Inside a defer you cannot write suspends calls (such as Sleep; 3512), failable expressions, `return` or break. An empty defer is only a warning (2001) and still builds, so watch for a body that is missing its indentation. `<transacts>` work and `spawn` are allowed, so do asynchronous cleanup by spawning from inside the defer.
 - Do not rely on defer for cleanup when processing is aborted by a runtime error (such as overflow).
 ```verse
 RunRound()<suspends>:void =

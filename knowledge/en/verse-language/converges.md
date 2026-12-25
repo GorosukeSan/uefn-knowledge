@@ -14,14 +14,28 @@ Use(G()<converges>:int):int        # function type
 | Place | Allowed |
 |---|---|
 | Abstract interface method, function type, native declaration in a digest | Yes |
-| Your own function body, or an override implementing a `<converges>` method | No (V3565) |
-| Your own class | No (V3565) |
+| Your own function body, or an override implementing a `<converges>` method | No (V3565). Changing the override to `<computes>` is V3532 / V3523 |
+| Your own class, struct or interface | No (V3565) |
 
 ## Rules
 - The effect set is empty (no `var` reads, no non-termination).
-- A `<computes>` function cannot be passed where a `<converges>` function type is expected (V3509).
+- A `<computes>` function may not terminate (recursion, for example), so it cannot be passed where a `<converges>` function type is expected (V3509).
 - Combining with `<computes>` or `<transacts>` is V3565.
 - Functions callable in constant and field initializers are `<converges>` ones such as `MakeColorFromHex`. Your own function cannot be called there even if `<computes>` (V3582).
+
+| Field initializer | Result |
+|---|---|
+| `1 + 2 * 3`, `if`, `for`, `logic{}` | Allowed |
+| `(array{1})[0] or 0` | Allowed |
+| `(array{1})[0]` | V3512 (it can fail) |
+| `if (X := (array{1})[0]) then X else 0` | V3512 (a failable result cannot be bound to a name here, even in a condition; use `or`) |
+| Creating your own class `d{}`, `event(int){}` | Allowed |
+| Your own function or `<constructor>` | V3582 |
+| `Sqrt(2.0)`, `"{1}"` | V3582 |
+
+- The table is for class fields. In a module-level constant, creating a class with no specifier or an `event(int){}` is V3512 (a `class<computes>` is allowed).
+- To initialize a field with your own function, make it a `var` and `set` it in the class `block:`, which can call `<transacts>` functions.
+- Local variable initializers and parameter defaults do not have this limit. In a parameter default, a function with no specifier is V3512.
 
 ## Samples
 (type-checked, v44.10)

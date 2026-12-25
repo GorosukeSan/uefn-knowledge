@@ -9,7 +9,7 @@ X<internal>:int = 1
 token<public> := class<internal>:      # 型は見えるが、外では生成できない
 ```
 
-`<internal>`は、同じモジュールとその子モジュールの中だけで使えるアクセス指定子です。何も書かないときは、これになります。
+`<internal>`は、同じモジュールとその子モジュールの中だけで使えるアクセス指定子です。モジュール直下の定義と、classやinterfaceのメンバーは、何も書かないとこれになります。
 
 ## 型は見せるけれど作らせない
 （型チェック済み・v44.10）
@@ -46,11 +46,15 @@ tokenは型が`<public>`で、`class<internal>`なので、モジュールの外
 
 ## 付けられる場所
 
-モジュール直下の定義、classやinterfaceのメンバー、`var`の読み書き、`class<...>`（生成の範囲）に付けられます。
+モジュール直下の定義、classやinterfaceのメンバー、`var`の読み書き、`class<...>`・`struct<...>`・`interface<...>`（生成や継承の範囲）に付けられます。structのフィールドには付けられません（V3594）。structのフィールドは、何も書かなければpublicです。
+
+`class<internal>`のclassは、別のモジュールでは継承もできません。`interface<internal>`も、別のモジュールでは実装できません（どちらもV3593）。
 
 `var<internal> X<public>`とすると、外から読むことはできますが、`set`はV3509になります。
 
-publicな関数の戻り値をinternalの型にするとV3593です。型の別名に付けられるのは、`<public>`か`<internal>`だけです。
+別のモジュールの子クラスから、親のinternalのメンバーをoverrideしようとするとV3593です。実装の無いinternalのメソッドを持つinterfaceは、別のモジュールでは実装できません。外で実装してもらうメソッドには`<public>`か`<protected>`を付けてください。
+
+publicな関数の戻り値をinternalの型にするとV3593です。型の別名`a := c`に付けられるのは、`<public>`、`<internal>`、`<scoped {...}>`です。`<protected>`と`<private>`はV3594になります。
 
 ## 関連
 [public](public.md) ／ [private](private.md) ／ [protected](protected.md) ／ [scoped](scoped.md) ／ [アクセス指定子](../uefn/01_VerseLanguage/AccessSpecifiers.md)

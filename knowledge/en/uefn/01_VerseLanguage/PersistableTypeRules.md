@@ -92,7 +92,7 @@ SaveReward<public>(Player:player, Kind:reward_kind, Amount:int)<decides><transac
 | persistable struct | — | add or delete fields |
 | `enum<open><persistable>` | add values | delete values |
 | `enum<persistable>` (closed) | — | add values, or change to open |
-| `<persistable>` attribute | — | add or remove on an already-published type |
+| `<persistable>` specifier | add it to a type that is not used for saving yet | remove it from a type that is used for saving |
 | persistent variable (module weak_map) | add | delete or change type |
 | type alias / module alias | add / delete | — |
 - Design data that is expected to grow with a class (not a struct), a version field and open enums.

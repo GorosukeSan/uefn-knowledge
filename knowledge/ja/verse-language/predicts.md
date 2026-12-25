@@ -31,13 +31,29 @@ predicts_device := class(creative_device):
             set Score += 1
 ```
 
-`var X<predicts>`にしたLocalは、クライアントですぐに書き換わります。普通のvarであるScoreは、`dictate:`の中で書いています。
+`var X<predicts>`にしたLocalは、クライアントですぐに書き換わります。普通のvarであるScoreは、`dictate:`の中で書いています。`dictate:`の中は端末側では動かず、サーバーだけで実行されます。
 
 移動や見た目のように、入力への反応を端末側で早く見せたいときに使います。報酬やダメージのような公平さに関わる処理は、`dictate:`に入れてください。
 
 ## dictateの外でできないこと
 
-`dictate:`の外では、普通のvarを読むことも`set`することもできません（V3512）。指定子の無い関数や`<transacts>`の関数を呼んでもV3512です。
+`dictate:`の外では、普通のvarを読むことも`set`することもできません（V3512）。`<predicts>`の付いていない自作の関数を呼んでもV3512です。`<transacts>`だけでなく、`<reads>`や`<computes>`の関数でも同じなので、呼ばれる側にも`<predicts>`を付けます。
+
+| `<predicts>`の関数の中 | dictateの外 |
+|---|---|
+| ローカルの`var`、引数、モジュールの定数 | 使えます |
+| `Print`、`Floor`などの数学関数、`GetComponent` | 呼べます |
+| `struct<predicts>`の生成 | できます |
+| 自分のclass、普通のstruct、`entity{}`の生成 | V3512 |
+| `Sleep`、`spawn`、`GetSimulationElapsedTime` | V3512 |
+
+どれも`dictate:`の中なら書けます。`<suspends>`の無い関数で`Sleep`を使いたいときは、`dictate:`の中で`spawn`します。`dictate:`は値を返しません。`X:int = dictate:`と受けるとV3509、`:int`の関数の戻り値にするとV3510です。
+
+## 端末側で動く呼び出し元
+
+`<predicts>`を付けただけでは、先に実行されません。端末側で動くのは、入力イベントや`TickEvents.PrePhysics`・`PostPhysics`にサブスクライブした`<predicts>`の関数です。
+
+サーバーのループや、仕掛けのイベントから呼んだ場合は、サーバーだけで動きます。
 
 ## 何度も実行されます
 
@@ -49,7 +65,8 @@ predicts_device := class(creative_device):
 | 関数（モジュール直下・メンバー・interface） | 可 |
 | `struct<predicts>` | 可 |
 | `class<predicts>` / `interface<predicts>` | 不可（V3565） |
-| class・structのメンバーのvar | 可 |
+| classのメンバーのvar | 可 |
+| structのフィールド`X<predicts>:int` | 可。structに`var`は書けません（V3607） |
 | モジュール直下のvar、ローカル変数 | 不可（V3604） |
 | パラメトリックなstruct・関数・フィールド | 不可（V3502） |
 
@@ -59,7 +76,7 @@ predicts_device := class(creative_device):
 
 overrideで`<predicts>`を足すことはできますが、外すとV3532やV3523になります。
 
-`<predicts>`だけの関数はno_rollbackです。`if`から呼びたい自作の関数には、`<transacts>`も付けてあげましょう。
+`<predicts>`だけの関数はno_rollback（失敗しても元に戻せない扱い）なので、`if`の条件から呼ぶとV3512です。`if`から呼びたい自作の関数には、`<transacts>`も付けてあげましょう。
 
 digest v44.10では167か所にあり、Print、Floorなどの数学関数、transformの読み書きが含まれます。
 

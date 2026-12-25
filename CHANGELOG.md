@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.11.0 (2026-12-25)
+
+- Search finds functions by name (`Last関数`, `array.Last[]`) and can be narrowed by place (titles, headings, names), by match (as typed, whole words) and by category. `tools/search.py` has the same options (`--in`, `--exact`).
+- Expanded the Verse language pages: what can be written where, how specifiers combine, inheritance, parametric types, and the error for each case, in both languages.
+- Corrected mistakes in the language pages, including the order of duplicate map keys, failure inside `for`, duplicate enum cases, where `defer` can be written, inheritance of `<concrete>`, and implementing a parametric interface twice.
+
 ## v0.10.0 (2026-12-25)
 
 - Added a tip of the day to the top page: one know-how or language page per day.

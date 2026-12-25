@@ -18,14 +18,16 @@ branch:
 | One `<suspends>` call, or several statements containing an async expression | Compiles |
 | `X := branch: ...` | Compiles (type `any`; no useful value) |
 | Only an immediate expression | V3538 |
-| `branch` inside `for` or `loop` | V3552 |
-| `return` inside | V3556 |
+| Empty body | V3539 |
+| `branch` inside `for` or `loop` | V3552, even with a `block` or `race` in between |
+| `return` inside, or `break` outside any loop written inside | V3556 |
+| `break` out of a `loop` written inside | Compiles |
 | In a non-`<suspends>` function | V3512 |
 
 - The body runs immediately up to its first wait, then execution continues after the `branch`.
 - When the task ends or is stopped (for example by losing a `race`), the body is cancelled and its `defer` runs.
 - When the enclosing function ends before the task does, the result depends on "Use Verse VM" (see [When it stops](#when-it-stops)).
-- Failure is not allowed in the body. A bare failable expression such as `A[3]` is V3512.
+- Failure is not allowed in the body. A bare failable expression such as `A[3]` is V3512; put it in an `if` condition.
 - Unlike [spawn](spawn.md) (not stopped by the caller's cancellation, a single call only), `branch` is a child of the current task and can contain a block.
 - If you need the result, `spawn` and `Await()`, or use [sync](sync.md).
 

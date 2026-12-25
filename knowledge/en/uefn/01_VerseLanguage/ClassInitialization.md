@@ -136,7 +136,7 @@ MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
 - A class that inherits `interface<transacts>` needs at least `<transacts>` (`class<computes>(that_interface)` is an error).
 
 ### 7. `<concrete>` requires a default value for every field
-When you inherit a field without a default value from an interface, you must write the value as well, such as `Field<override>:int = 0`, otherwise 3519. The same applies to var and function-typed fields. A subclass of a concrete class need not be concrete.
+When you inherit a field without a default value from an interface, you must write the value as well, such as `Field<override>:int = 0`, otherwise 3519. The same applies to var and function-typed fields. `<concrete>` is inherited, so fields added by a subclass need defaults even if the subclass is not marked `<concrete>` (3519). Devices deriving from `creative_device` are the same. See [concrete](../../verse-language/concrete.md).
 
 ### 8. In a component's `OnBeginSimulation` / `OnSimulate`, fetch only "your own entity and its descendants"
 - Processing that fetches from other entities, such as `Find`-style calls, the parent and `Playspace`, waits until after the round has started (start event), when everyone's initialization is finished. Hold what you fetched from elsewhere as an `option` of "already fetched?", check it before use, and re-fetch or leave a log if not yet.

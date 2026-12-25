@@ -42,7 +42,7 @@ continue_demo_device := class(creative_device):
 
 ## 名前にも使えません
 
-`continue := 1`のように名前に使ってもV3101になります。同じように予約されている語には`yield`があります。
+`continue:int = 1`のように名前に使ってもV3101になります。同じように予約されている語には`yield`があります。
 
 また、代わりに`return`を使うと、関数全体が終わってしまうので注意してください。
 

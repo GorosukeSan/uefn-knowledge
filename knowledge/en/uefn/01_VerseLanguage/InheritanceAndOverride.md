@@ -31,13 +31,13 @@ unit_roster<public> := class:
             Print(Unit.Describe())   # the override of the actual type is called
 ```
 (type-checked, v44.00)
-- `super{}` creates an instance, so it needs `<transacts>`. If the parent method is `<reads>` or lower, the override cannot widen the effect, so it is no longer seen as an override.
+- `super{}` is treated like creating the parent with `parent{}`. If the parent class has no effect specifier, it works only in a method with no specifier or with `<transacts>`; in a `<computes>` or `<reads>` method it is 3512. Changing that method to `<transacts>` widens the effect when the parent method is `<reads>` or lower, so it is no longer seen as an override (3523). See [super](../../verse-language/super.md).
 - Methods called from a parent method are virtually dispatched. Even inside the parent's implementation reached via `(super:)`, the child's override is called.
 
 ### 2. Override rules
 - Single inheritance only (multiple interfaces are allowed).
 - `<override>` needs an identical signature. The return type may only be narrowed to a subtype. Effects cannot be widened.
-- A subclass cannot declare a field with the same name as the parent's.
+- A subclass cannot declare a field with the same name as the parent's without `<override>` (3532).
 - Declaring a method without a body in a non-abstract class gives 3591.
 - Classes can only be defined at module scope (a class inside a class or function gives 3502). Use modules to nest.
 

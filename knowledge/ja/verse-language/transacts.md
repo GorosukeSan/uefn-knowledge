@@ -21,7 +21,7 @@ counter := class:
         Total >= 0
 ```
 
-`<transacts>`は、状態の読み書きや、`var`・classの生成をまとめて許可するエフェクト指定子です。失敗したときにロールバックできる（no_rollbackでない）ことも表します。
+`<transacts>`は、状態の読み書きや、`var`・classの生成をまとめて許可するエフェクト指定子です。失敗したときにロールバックできる（書き換えを元に戻せる）ことも表します。
 
 TrySpendは、先に`Total`から引いてから、0以上かを調べています。判定に失敗すると引き算ごと取り消されるので、残高がマイナスのまま残ることはありません。
 
@@ -31,11 +31,11 @@ Name()<transacts>:int
 c := class<transacts>:
 ```
 
-関数やメソッド、class・interface、関数の型に付けられます。classとinterfaceは、指定が無くても`<transacts>`扱いです。
+関数やメソッド、class・struct・interface、関数の型に付けられます。class・struct・interfaceは、指定が無くても`<transacts>`扱いです。
 
 ## 付けないとどうなるのか
 
-指定子を何も書かない関数は、「`<transacts>` + no_rollback」という状態です。`<transacts>`と書いてあげると、no_rollbackが外れます。
+指定子を何も書かない関数は、「`<transacts>` + no_rollback」という状態です。no_rollbackは「失敗しても元に戻せない」という印で、付いている関数は`if`の条件のような[失敗コンテキスト](failure.md)から呼べません。`<transacts>`と書いてあげると、no_rollbackが外れます。
 
 `if`の条件やclassの`block:`から呼ぶ関数には、`<transacts>`（か`<reads>` / `<computes>`）が必要です。状態を変える補助関数に付け忘れると、呼ぶ側でV3512になります。ちなみに、指定子の無い関数から`<transacts>`の関数を呼ぶのは大丈夫です。
 
@@ -45,13 +45,18 @@ c := class<transacts>:
 
 | 項目 | 内容 |
 |---|---|
-| できること | `var`の定義と読み出し、`set`、classの生成、`Print`、`<transacts>` / `<reads>` / `<computes>`の関数の呼び出し |
+| できること | `var`の定義と読み出し、`set`、classの生成、`Print`、`<transacts>` / `<reads>` / `<computes>`の関数の呼び出し（`Subscribe`、`GetTransform`、`TeleportTo`、`GetRandomInt`など） |
 | できないこと | 指定子の無い関数（no_rollback）の呼び出し、`spawn{}`、`<suspends>`の関数の直接呼び出し |
+| no_rollbackの例 | eventの`Signal`、`button_device`の`Enable`、引数付きの`<localizes>`メッセージ |
 | `<computes>` `<reads>` `<writes>` `<allocates>` `<converges>`との併用 | V3565 |
 | `<transacts><transacts>` | V3565 |
 | override | 親が`<transacts>`ならエフェクトを減らせる。親が`<computes>`の子に付けるとV3532 / V3523 |
 
 `<reads><transacts>`のように重ねて書くこともできません。
+
+`<transacts>`の関数の中でイベントを知らせたくなったら、`Signal`だけを外に出します。関数は結果を返すところまでにして、呼んだ側の指定子の無い関数で`Signal`を呼んであげましょう。
+
+`<transacts><suspends>`と書いた関数の中では、`Sleep`、eventの`Await`、`branch`がV3512になります。どれもno_rollbackだからです。待つ関数には、普通は`<suspends>`だけを書きます。
 
 ## 関連
 - [effects](effects.md) / [reads](reads.md) / [writes](writes.md) / [allocates](allocates.md) / [computes](computes.md) / [decides](decides.md) / [failure](failure.md)

@@ -23,7 +23,7 @@ Base folder: `${CLAUDE_PLUGIN_ROOT}` (below, `knowledge/...` and `tools/...` are
 ## How to answer
 1. **Use the user's language**: `knowledge/ja/` for Japanese, otherwise `knowledge/en/`.
 2. **Find pages** (pick one):
-   - Search: `python "${CLAUDE_PLUGIN_ROOT}/tools/search.py" --lang en "3512 suspends"` (or `python3`). Options: `--lang ja`, `--api` (API reference only), `--no-api` (know-how only), `-n 20`, `--json`. Only the Python standard library is needed.
+   - Search: `python "${CLAUDE_PLUGIN_ROOT}/tools/search.py" --lang en "3512 suspends"` (or `python3`). Options: `--lang ja`, `--api` (API reference only), `--no-api` (know-how only), `--in title` / `--in head` / `--in name` (titles only, titles and headings, function names), `--exact` (whole words only), `-n 20`, `--json`. Only the Python standard library is needed.
    - Or grep: `grep -ril "3512" "${CLAUDE_PLUGIN_ROOT}/knowledge/en/uefn"`.
    - Or browse: `knowledge/en/README.md` ("where to start" table) and each category's `_Index.md`.
    - One API: `knowledge/en/verse-api/<package>/<type>/README.md`, e.g. `knowledge/en/verse-api/Verse/entity/README.md`. Functions with more to say have their own page in the same folder; the rest are in the table on the type page.

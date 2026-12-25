@@ -12,11 +12,15 @@ F((local:)X:int):int = (local:)X
 ## Rules
 | Item | Result |
 |---|---|
-| Where it goes | Parameters and local definitions inside a function (also inside `block`) |
+| Where it goes | Parameters and local definitions inside a function (also inside `block`), `var (local:)X:int = 1`, `for ((local:)I := 0..3)` |
+| Clash with a class field or a module-level constant | `(local:)` resolves it |
+| Clash with a local of an outer block in the same function | Still V3532; rename it |
+| Declared `(local:)X`, then written as plain `X` | V3588 when the name clashes (qualify each use too). Passes when nothing clashes |
+| On a named parameter, `?(local:)X:int` | V3552 |
 | On a class field | V3612 "You can only use (local:) in a function" |
 | Parameter with a field's name, without `(local:)` | V3588 / V3532 |
 | Referring to each | `(local:)X` and `Self.X` |
-| `local := 1` | V3514 (reserved word) and V3672 |
+| `local := 1` | V3514 (reserved word). Using that `local` afterwards adds V3672 |
 
 Parameter names in the digest use `(local:)` too. The official documentation presents it as a way to avoid clashing with names added to the standard library later. Prefer a more specific name first, and use this when you cannot.
 

@@ -55,22 +55,25 @@ Sleepを呼ぶので、Runには`<suspends>`が必要です。loop自体には�
 | `loop:` + `spawn{G()}`だけ | V3579（spawnは待つ処理に数えません） |
 | `if (break) then {}` | V3658（失敗コンテキストでは使えません） |
 | loopの中の`defer { break }` | V3566 |
-| loopの中の`branch` | V3552 |
+| loopの中の`branch`、`rush` | V3552（`race`と`sync`は書けます） |
+| 内側のloopにだけ`break`がある、外側のloop | V3579（外側にも`break`か待つ処理が要ります） |
 | `race`の処理の中の`break` | V3581（外のloopは抜けられません） |
 
-`break`や`return`が書いてあるかどうかしか調べないので、条件が成り立たない`break`だけのloopはコンパイルが通り、実行すると止まりません。
+`break`や`return`が書いてあるかどうかしか調べないので、条件が成り立たない`break`だけのloopはコンパイルが通り、実行すると止まりません。待つ処理も同じで、`if`の中にだけ`Sleep`があると、条件が外れた回は待たずに次の回へ進みます。
 
 ## 抜けるときの決まり
 
 `break`は一番内側のloopだけを抜けます。`if`、`case`の`=>`の右側、`for`の本体からも使えて、`for`の中の`break`は外側のloopを抜けます。`return`はloopごと関数を抜けます。
 
-loopの値は`void`です（`X := loop: break`は通ります）。値を持ち出したいときは、外の`var`に`set`してから`break`します。
+loopの値は`void`です（`X := loop { break }`は通ります）。値を持ち出したいときは、外の`var`に`set`してから`break`します。`:int`の関数の最後が`break`で抜けるloopだと、返す値が無いのでV3510です。loopの後ろに値を書いてください。
+
+`return`でしか抜けないloopなら、後ろの値は要りません。書いても実行されないので、警告V2000が出ます。
 
 ## 本体の注意
 
 本体は失敗コンテキストではありません。`<decides>`の関数の中でも、本体に`A[I]`を直接書くとV3512なので、`if`の条件に書きましょう。
 
-本体の`defer`は、毎回その回の終わりに実行されます。`race`で別の処理が先に終わると、待っているloopはキャンセルされます。このとき本体に`defer`があると、各回の分に加えて、キャンセル時の回のdeferも実行されます。
+本体の`defer`は、毎回その回の終わりに実行されます。`race`で別の処理が先に終わると、待っているloopはキャンセルされます。このとき、途中で止められた回の`defer`も実行されます。
 
 ## 関連
 - [for](for.md) / [break](break.md) / [continue](continue.md) / [race](race.md) / [defer](defer.md) / [failure](failure.md)

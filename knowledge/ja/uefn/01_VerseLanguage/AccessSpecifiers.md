@@ -15,7 +15,7 @@
 
 ### 1. デフォルトはinternal
 
-指定子を書かなかったものは、クラスのメンバーも含めてinternal（同じモジュール内だけ）になります。privateではありません。他のモジュールから使うものには、`<public>`を付けてあげましょう。
+指定子を書かなかったものは、クラスのメンバーも含めてinternal（同じモジュール内だけ）になります。privateではありません。他のモジュールから使うものには、`<public>`を付けてあげましょう。例外はstructのフィールドとenumの値で、何も書かなくても、structやenumが見える所ならどこからでも使えます。
 
 指定子なしのものを外から使うと、v44.10の型チェッカーでは3593の「Invalid access of internal data」になります。
 
@@ -55,7 +55,7 @@ wallet_hud<public> := class:
 
 walletのBalanceは、`var<private> Balance<public>`と書いてあります。これで「外から読めるけれど書けない」フィールドになります。wallet_hud側では所持金を表示できますが、直接引き算することはできません。お金を減らしたいときは、公開してあるTrySpendを呼びます。
 
-書き込みの範囲は、読み取りの範囲以下にしないといけません。外から読みたいだけなのに`var X<public>`にすると、書き換えまで許してしまいます。外に見せる値であとから変わるものは、基本的にこの形にしておきましょう。`var<protected> X<public>`や`var<internal> X<public>`といった組み合わせは、v43.00の標準APIのdigestでも使われています。
+書き込みの範囲は、読み取りの範囲以下にします。`var<public> X<internal>`のように広くしても型チェックは通りますが、読めない所からは書き換えもできません（3593）。外から読みたいだけなのに`var X<public>`にすると、書き換えまで許してしまいます。外に見せる値であとから変わるものは、基本的にこの形にしておきましょう。`var<protected> X<public>`や`var<internal> X<public>`といった組み合わせは、v43.00の標準APIのdigestでも使われています。
 
 ### 3. 途中のモジュールもすべて公開する
 
@@ -65,9 +65,9 @@ walletのBalanceは、`var<private> Balance<public>`と書いてあります。�
 
 ### 4. 使える場所・付けられる指定子
 
-`<protected>`と`<private>`が意味を持つのは、クラスやinterfaceの中だけです。モジュール直下の定義にprotectedを付けるとエラーになります。
+`<protected>`と`<private>`を付けられるのは、クラスやinterfaceのメンバーです。モジュール直下の定義に付けるとエラーになります。ただし、`c := class<protected>:`のように、クラスを作れる範囲をprotectedにすることはできます。
 
-型エイリアスに付けられるのは`<public>`と`<internal>`だけです。また、internalの型をpublicなエイリアスにすることはできません。
+型エイリアスに付けられるのは`<public>`、`<internal>`、`<scoped{...}>`です。また、internalの型をpublicなエイリアスにすることはできません。
 
 特定のモジュールにだけ公開したい場合は、`<scoped{M1, M2}>`のように書きます。v44.10の型チェッカーでは、自分で作ったモジュールにも使えて、書いていないモジュールから触ると3593になります。
 
@@ -86,7 +86,7 @@ using { /Verse.org/SceneGraph }
 tasks<public> := module:
     # 型は外から見える（戻り値・引数・フィールドの型に使える）が、外から task_runner{} で作れない
     task_runner<public> := class<unique><internal>:
-        Owner<public>:entity          # フィールドはコンストラクターより狭くできない
+        Owner<public>:entity          # デフォルト値の無いフィールドは、コンストラクターより狭くできない
 
         Run<public>()<suspends>:void =
             Sleep(1.0)
@@ -104,9 +104,9 @@ task_user_component<public> := class<final_super>(component):
 
 task_runnerは型としては外に見えるので、戻り値や引数の型に使えます。でも、利用者が`task_runner{}`と書いて作ることはできません。作るのはライブラリ側のStartRunnerだけです。「実行時にだけライブラリ側が用意するクラス」に向いています。
 
-このとき、フィールドの公開範囲はコンストラクターより狭くできません。`class<internal>`のフィールドに`<private>`を付けると、3593の「Data member … less accessible than the constructor」が出ます。ただし、デフォルト値のあるフィールドなら狭くできます。
+このとき、デフォルト値の無いフィールドの公開範囲は、コンストラクターより狭くできません。`class<internal>`に`X<private>:int`と書くと、3593の「Data member … less accessible than the constructor」が出ます。作る側が値を渡せないからです。`X<private>:int = 0`のように、デフォルト値があれば通ります。
 
-読み取りだけ公開したい場合は、`var<private> X<public>`ではなく`var<internal> X<public>`のように、コンストラクター以上の範囲にしてあげてください。
+比べられるのは読み取りの範囲だけです。`var<private> X<public>:int`なら、デフォルト値が無くても通ります。`task_runner{X := 1}`と最初の値を渡せて、後から書き換えられるのはclassの中だけです。
 
 ちなみに、`<internal>`のメンバーは、同じモジュールの中にあるサブモジュール（サブフォルダ）からも見えます。モジュールの中だけで使う補助関数やイベントは`<internal>`で大丈夫で、サブモジュールのために`<public>`にする必要はありません。
 

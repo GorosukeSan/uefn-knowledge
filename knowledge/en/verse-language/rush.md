@@ -7,16 +7,19 @@
 | Form | Result |
 |---|---|
 | `X := rush:` with two or more async expressions below | OK |
+| Only one arm | V3539 |
 | An immediate expression as an arm | V3538 |
-| `return` in an arm | OK |
-| Iteration form `rush(I := 2..4): W(I)` | V3552 |
+| `rush` inside `for` or `loop` | V3552; move it into a `<suspends>` function and call that |
+| `return` in an arm | OK; V3534 when the rush is the function's return value ([return](return.md)) |
+| `break` in an arm | V3581; leaving a loop written inside the arm is fine |
+| Iteration form `rush(I := 2..4) { W(I) }` | V3552 |
 | In a non-`<suspends>` function | V3512 |
 
 ## Rules
 - The result type is the common type of the arms (only [sync](sync.md) gives a tuple).
 - The value comes from the first arm to finish. In a Verse runtime outside UEFN, when arms finished on the same tick the one written first was returned.
 - Every arm is always started, even when the first finishes without waiting.
-- The remaining arms run to the end alongside the statements after rush, and their defers run normally.
+- The remaining arms keep running alongside the statements after rush, and their defers run normally when they finish.
 - The remaining arms are children of the current task.
   - In a session with "Use Verse VM" on, they keep running after the function containing rush returns, while the same task continues. For work that must outlast the function, use [spawn](spawn.md), which does not depend on the setting.
   - Outer cancellation (such as losing a race) stops them and runs their defers.

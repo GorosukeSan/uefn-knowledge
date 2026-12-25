@@ -26,22 +26,23 @@ Name()<writes>:void
 Name2()<reads><writes><allocates>:void
 ```
 
-付けられるのは、関数・メソッド、class・interface、関数の型です。
+付けられるのは、関数・メソッド、class・struct・interface、関数の型です。
 
 ## 指定ごとの結果
 
-classのvarを`set`する関数を、指定を変えて書いた結果です。
+classのvarを`set`する関数を、指定を変えて書いた結果です。ローカルの`var`でも変わりません。
 
 | 指定 | 結果 |
 |---|---|
-| `<writes>` | V3512（readsが無い） |
+| `<writes>` | V3512（readsとallocatesが無い） |
 | `<reads><writes>` | V3512（allocatesが無い） |
+| `<writes><allocates>` | V3512（readsが無い） |
 | `<reads><writes><allocates>` / `<transacts>` | 通る |
 | `<allocates>` / `<reads>` | V3512 |
 
 ## 呼び出しと併用の決まり
 
-`<writes>`の関数は、varを読むことができません。`<transacts>`の関数からは呼べますが、`<computes>`の関数から呼ぶとV3512です。
+`<writes>`の関数は、varを読むことができません。`<transacts>`の関数からは呼べますが、`<computes>`の関数から呼ぶとV3512です。`<reads><writes><allocates>`と3つ並べた関数は`<transacts>`と同じ範囲なので、`<transacts>`の関数と互いに呼び合えます。
 
 `<writes><writes>`と、`<transacts>`との併用はV3565になります。`<computes><writes>`は書けます。
 

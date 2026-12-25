@@ -16,14 +16,32 @@ Alias := import(/Verse.org/Simulation)
 |---|---|
 | Nonexistent path / module name | V3587 / V3506 |
 | `using` inside a class body | V3537 |
-| A path inside a function | V3669 (local variables only) |
+| Two modules in one `using { /A, /B }` | V3544 (one per `using`) |
+| A path or module inside a function | V3669 (local variables only) |
+| `Alias := import(...)` inside a function | V3502 (module level only) |
+| `import(Util)`, not a path | V3509 |
 | `using` of an unused module | No error |
 | Two modules with the same name | V3588 where used, V3532 where defined |
-| A child module written before its parent | V3506 (`using { P.C }` at once also works) |
+| `using { C }` for a child module before `using { P }` for its parent | V3506 (put the parent first, or write `using { P.C }`) |
 | `using` as a definition name | V3514 |
 
+### Inside a function, `using{S}`
+It works from that line on, within the same block. Besides reading fields, you can `set` a `var` field of S and call its methods by name alone. S may be a class, interface or struct value.
+
+| Code | Result |
+|---|---|
+| Using a field name before the `using{S}` line | V3506 |
+| `using{S}` in a `block:`, used after the block | V3506 |
+| `using{D.S}`, anything but a variable name | V3669 (take `S := D.S` first) |
+| `using` a variable declared with `var S` | V3669 (only variables without `var`, or parameters) |
+| `using` the same variable twice | V3666 |
+| `using` a value of the same class, or a parent class, inside a method | V3667 (it would clash with the object's own fields) |
+| Two values with a field of the same name | V3588 where used (`S.A` works) |
+| Defining a local with the same name | V3532 |
+
+### In a file
 - `using` applies only to its file; repeat it in each file.
-- An `import` alias is used like `Alias.Sleep(1.0)`.
+- An `import` alias is used like `Alias.Sleep(1.0)`. `using { Alias }` also works.
 - `Sleep` needs `/Verse.org/Simulation`; the type name `task` needs `/Verse.org/Concurrency`.
 
 ## Samples

@@ -23,10 +23,20 @@ Run(Callback()<suspends>:void)<suspends>:void
 | Combined with `<decides>` | V3656 |
 | Called in an `if` condition | V3512 |
 | `spawn{F()}` in a function with no specifier | Passes (V3512 inside a `<transacts>` function) |
-| `Sleep` in a `<suspends><transacts>` function | V3512 (`Sleep` is no_rollback) |
+| `Sleep`, `Await` on an event or `branch` in a `<suspends><transacts>` function | V3512 (all are no_rollback, "cannot be undone on failure") |
 | Adding `<suspends>` in an override | V3532 / V3523 (removing it passes) |
 | `sync` / `race` outside `<suspends>` | V3512 |
 
+Places inside a `<suspends>` function:
+| Place | Calling a `<suspends>` function |
+|---|---|
+| `then` / `else` of `if`, `for` body, `loop` body | Allowed |
+| Right side of `A[0] or W()` | Allowed |
+| `if` condition, `for (...)` parentheses, left of `or`, `not`, `logic{}`, `option{}` | V3512 |
+| `defer` body, `profile` body | V3512 |
+
+- `for (X : W())` is not allowed. Bind `Items := W()` first, then `for (X : Items)`.
+- A call starts running immediately and continues to its first wait. If it never waits, it returns right away like an ordinary function. `spawn{}` also runs to the first wait before the next line.
 - It only adds: other effects remain. A `<suspends>` function with nothing else is still no_rollback.
 - `<computes><suspends>` is allowed.
 - Use it for waiting, awaiting events or animations. To report success after waiting, return `logic` or `?t`.

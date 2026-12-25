@@ -23,10 +23,17 @@ var<private> Y:int = 1
 | `O.X` from a function outside the class | V3593 |
 | Use from a subclass | V3593 |
 | `c{X := 2}` at construction | V3593 |
-| Subclass declaring a field named like the parent's private one | Passes |
+| `O.X` on a value of the parent type, inside a subclass method | V3593 |
+| `B.X` inside an extension method `(B:b).Get()` | V3593 (it is outside the class) |
+| `X<private>:int` with no default | V3593 (callers could not supply it). `<protected>` is the same |
+| Subclass declaring a field, or a method of the same shape, named like the parent's private one | V3593 (also with `<override>`) |
+| Subclass declaring a method with that name but different parameter types | Passes |
+| `c{X := 5}` for `var<private> X<public>` from outside | Passes |
 | `set` of `var<private> X<public>` from outside | V3509 |
 | Reading `var<private> X:int` (no read specifier) from the same module | Passes (read is internal) |
-| Overriding an interface's `<private>` method in the implementer | V3593 |
+| Implementing an interface with an unimplemented `F<private>():int` | V3593 (it cannot be overridden) |
+
+In the UE6 development compiler, a subclass may reuse the name of a private parent member, as long as it does not write `<override>`.
 
 Use `<protected>` to share with subclasses, and no specifier to share within the module.
 
@@ -51,7 +58,7 @@ Read(Account:bank_account)<reads>:int =
 
 ## Common mistakes
 - Using `<private>` for something a subclass should use.
-- Making writes wider than reads, as in `var<public> X<private>`.
+- Making writes wider than reads, as in `var<public> X<private>`. Code that cannot read the field cannot write it either (V3593).
 
 ## Related
 - [protected](protected.md) / [public](public.md) / [internal](internal.md) / [var](var.md)

@@ -14,6 +14,14 @@ F at 1          # same as F[1]
 - A definition named `at` (`at := 1`) passes the type checker.
 - The parenthesis-call counterpart is [of](of.md).
 - Ordinary code uses square brackets.
+- Everything after `at`, including `+`, comparisons and `or`, becomes the argument.
+
+| Code | Meaning |
+|---|---|
+| `A at 0 + 1` | `A[0 + 1]` |
+| `if (A at 0 = 10)` | `A[0 = 10]`, with no error |
+| `A at 0 or 5` | `A[0 or 5]`, V3513 |
+| `(A at 0) or 5` | `A[0] or 5` |
 
 ## Observed behaviour
 - v44.10: `A at 0` on an array builds in UEFN.

@@ -34,6 +34,22 @@ computes_demo_device := class(creative_device):
 
 「必ず終わる」という指定ではないので、Factorialのような再帰も書けます。
 
+## できること
+
+四則演算、比較、配列の連結、`for`、`if`、`logic{}`、`option{}`は、そのまま使えます。`var`でないフィールドも読めます。
+
+標準の関数は、ものによって違います。`Min`、`Max`、`Clamp`、`Mod`、`Find`、intの`ToString`は呼べますが、floatを丸める`Floor`や、floatの`ToString`は`<reads>`なので呼べません。
+
+ローカルの`var`も使えないので、合計のように値をためる計算は再帰で書きます。難しければ`<transacts>`にして大丈夫です。
+
+```verse
+Sum(Values:[]int, Index:int)<computes>:int =
+    if (Value := Values[Index]):
+        Value + Sum(Values, Index + 1)
+    else:
+        0
+```
+
 ## 書き方
 ```verse
 名前(引数)<computes>:戻り値型
@@ -46,11 +62,12 @@ point := struct<computes>:
 ## できないこと
 | 項目 | 結果 |
 |---|---|
-| `var`の定義・読み出し | V3512 |
+| `var`の定義・読み出し（ローカル変数も） | V3512 |
 | 指定の無いclass / structの生成 | V3512（`class<computes>` / `struct<computes>`なら作れます） |
-| `Sqrt`、`Print`の呼び出し | V3512 |
+| `Sqrt`、`Floor`、`Lerp`、`Print`の呼び出し | V3512 |
+| floatの文字列化（`ToString(X)`、`"{X}"`） | V3512。intなら書けます |
 | `class<computes>`の親 | 親のclass・interfaceにも`<computes>`が要ります |
-| `class<computes>`の`var`フィールド | V3512 |
+| `class<computes>`の`var`フィールド | V3512（`<transacts>`のメソッドは書けます） |
 | 関数の型 | `<computes>`の関数は`<transacts>`の引数に渡せます。逆はV3509 |
 | `<transacts>` `<converges>`との併用、`<computes><computes>` | V3565 |
 | 定数・フィールドの初期値で自作の`<computes>`関数を呼ぶ | V3582 |

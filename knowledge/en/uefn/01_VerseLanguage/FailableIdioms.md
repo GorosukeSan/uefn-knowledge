@@ -110,7 +110,7 @@ child_scanner_component<public> := class<final_super>(component):
         for (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
 
-    # When you want only the first one: write first in block form. If nothing matches, first itself fails
+    # When you want only the first one: use first. If nothing matches, first itself fails
     FindFirstMeshChild<public>()<decides><transacts>:entity =
         first (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
@@ -121,7 +121,7 @@ child_scanner_component<public> := class<final_super>(component):
             Target.Disable()
 ```
 (type-checked, v44.00)
-Elements whose condition fails are skipped, because a for header is a failure context for each iteration. Use `first` when you want only the first one. `first` works in UEFN, but **it can only be written in block form (`C` on the line after `first (C : Candidates):`)**. The one-line form `first (C : Candidates): C` is read as a function definition and gives 3514. The return value is the element type itself (not `?int`). If no element succeeds, `first` itself fails, so use it inside a failure context or `option{}`.
+Elements whose condition fails are skipped, because a for header is a failure context for each iteration. Use `first` when you want only the first one. Put `C` on the line after `first (C : Candidates):`, or on one line write `first (C : Candidates) { C }` or `first (C : Candidates) do C`. Continuing after the colon, as in `first (C : Candidates): C`, is read as a function definition and gives 3514. The return value is the element type itself (not `?int`). If no element succeeds, `first` itself fails, so use it inside a failure context or `option{}`.
 
 - **Elements that fail in a filter disappear silently**, so do not put a failable expression that reads unneeded information in a filter. For example, if you put a custom `<decides>` function that reads the orientation in the filter, as in `for (Bot : Bots, T := Bot.GetFacing[])`, it fails for bots with no orientation, and only those bots vanish from the list. If you only use the position, read only the position (`GetPosition[]`). Put only the information you truly need in a filter, and log when the count is lower than expected.
 ```verse

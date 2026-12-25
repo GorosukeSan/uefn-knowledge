@@ -12,7 +12,7 @@ for (X : Values, X > 0):
 
 ## Rules
 - `continue` in the body of `for` or `loop` is V3101.
-- Using it as a name (`continue := 1`) is also V3101. `yield` is reserved in the same way.
+- Using it as a name (`continue:int = 1`) is also V3101. `yield` is reserved in the same way.
 - An element for which a failable expression in the `for` parentheses fails is skipped and left out of the result ([for](for.md)).
 - To skip partway through a body, put the rest inside an `if`; in a `loop` this proceeds to the next iteration.
 

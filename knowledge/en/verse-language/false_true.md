@@ -14,9 +14,9 @@ A:[]false = array{}     # false as a type
 - Using a `logic` directly as an `if` condition is V3513; write `X?`.
 - `not true` is V3513 / V3512. Negate with `logic{not B?}`.
 - `logic{X > 0}` turns the success of a failable expression into a value.
-- `true + 1` is V3509, `0` is not a `logic` (V3510), `"{true}"` is V3509.
-- When branching on a `logic` with `case`, include `_`; without it outside a failure context it is V3512 ([case](case.md)).
-- Nothing can be assigned to type `false` (V3510). `MakeSuccess` returns `result(t, false)`, meaning the error side holds no value.
+- `true + 1` is V3509, `0` is not a `logic` (`L:logic = 0` is V3509), `"{true}"` is V3509.
+- When branching on a `logic` with `case`, include `_`; without it, outside a [failure context](failure.md), it is V3512 ([case](case.md)).
+- No value can be given to a variable or parameter of type `false` (V3509). Returning a value from a function whose return type is `false` is V3510. `MakeSuccess` returns `result(t, false)`, meaning the error side holds no value.
 - `true` / `false` cannot be used as definition names (V3514).
 - With three or more exclusive states use an [enum](enum.md) instead of several `logic`s.
 

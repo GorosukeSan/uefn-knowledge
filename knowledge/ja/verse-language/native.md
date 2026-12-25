@@ -6,7 +6,7 @@
 ## digestに出てくる形
 ```verse
 Sleep<native><public>(Seconds:float)<suspends>:void
-player<native><public> := class<unique><epic_internal>(agent):
+agent<native><public> := class<unique><epic_internal>(entity):
 ```
 
 `<native>`は、本体がエンジン側（C++）にある宣言の印です。ユーザーのコードには付けられないので、digestを読むときの目印になります。
@@ -27,7 +27,7 @@ Sleepもnativeの関数です。`<native>`は「中身がC++」という意味�
 
 ただし、Verseの本体は読めません。挙動は実際に動かして確かめましょう。
 
-digest v44.10では、指定子の中で最も多く使われています（1,885か所）。
+digest v44.10では、`<public>`の次に多く使われている指定子です（1,885か所）。
 
 ## 自分で書いた場合
 | 書いたもの | 結果 |
@@ -40,9 +40,14 @@ digestの宣言を写すときは、`<native>`ごと持ってこないように�
 
 ## そのほかの制約
 
-コンパイラーのソースには、digestを書く側の制約もあります。本体のあるnative関数はV3597、nativeのclassの親がnativeでないとV3562です。
+ユーザーのコードに`<native>`を書くと、上のV3593やV3553と一緒に、次のエラーも出ることがあります。どれも`<native>`を外せば消えるので、一つずつ直す必要はありません。
 
-nativeのclassにnativeでないstructのメンバーがあるとV3563、nativeの関数の引数や戻り値のstructがnativeでないとV3564です。ユーザーのコードには`<native>`を書けないので、目にする場面はありません。
+| 書いたもの | 一緒に出るエラー |
+|---|---|
+| `F<native>():int = 1`と本体を書く | V3597 |
+| nativeでないclassを継承する | V3562 |
+| classのメンバーに、nativeでないstructを使う | V3563 |
+| 関数の引数や戻り値に、nativeでないstructを使う | V3564 |
 
 ## 関連
 - [native_callable](native_callable.md) / [epic_internal](epic_internal.md) / [external](external.md)

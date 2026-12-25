@@ -10,7 +10,7 @@ Problem-solving notes for **UEFN (Unreal Editor for Fortnite)** and the **Verse*
 
 | You want to… | Go to |
 |---|---|
-| Search by keyword, error number or API name (typos are tolerated) | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/), or the **offline zip** (unzip, then double-click `index.html`; no server or network needed). In a clone, `search.html` finds the know-how pages offline; opening Verse API pages needs `python -m http.server` |
+| Search by keyword, error number or API name (typos are tolerated; the results can be narrowed to titles, headings or function names, and to exact matches) | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/), or the **offline zip** (unzip, then double-click `index.html`; no server or network needed). In a clone, `search.html` finds the know-how pages offline; opening Verse API pages needs `python -m http.server` |
 | Browse by topic | [knowledge/en/README.md](knowledge/en/README.md) (日本語: [knowledge/ja/README.md](knowledge/ja/README.md)) |
 | Understand the page format | [CONVENTIONS.md](CONVENTIONS.md) |
 | Let an AI assistant solve problems with it | [Use with AI](#use-with-ai) (Claude Code plugin, claude.ai skill, or [AGENTS.md](AGENTS.md) for any agent) |
@@ -38,7 +38,7 @@ Problem-solving notes for **UEFN (Unreal Editor for Fortnite)** and the **Verse*
   /plugin install uefn-knowledge@uefn-knowledge
   ```
 - **claude.ai / Claude Desktop**: download [uefn-knowledge-skill-en.zip](https://knowledge.gorosuke.net/downloads/uefn-knowledge-skill-en.zip) (Japanese: `-ja`) and upload it under Settings → Capabilities → Skills.
-- **Any other agent**: clone the repository and point it at [AGENTS.md](AGENTS.md). `python tools/search.py "3512 suspends"` (`--lang ja`, `--api`, `--json`) gives ranked page paths with only the Python standard library.
+- **Any other agent**: clone the repository and point it at [AGENTS.md](AGENTS.md). `python tools/search.py "3512 suspends"` (`--lang ja`, `--api`, `--in title`, `--exact`, `--json`) gives ranked page paths with only the Python standard library.
 
 ## Repository layout
 

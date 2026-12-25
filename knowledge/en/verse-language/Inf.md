@@ -11,7 +11,7 @@ Worst:float = -Inf
 
 ## Rules
 - `1.0 / 0.0` or `1.0e308 * 10.0` also give Inf (no error).
-- `X:int = Inf` is V3510. The constant and arithmetic work in `<computes>`.
+- `X:int = Inf` is V3509. The constant and arithmetic work in `<computes>`.
 - `Inf = Inf` and `Inf > 1.7976931348623157e308` succeed; `Inf < NaN` fails.
 - `Inf + 1.0` is Inf, `1.0 / Inf` is 0.0. `Inf - Inf`, `Inf * 0.0`, `Inf / Inf` and `0 * Inf` are NaN ([NaN](NaN.md)).
 - `Int[]` `Floor[]` `Ceil[]` `Round[]` fail on Inf (not a runtime error; a too large finite value is a runtime error).

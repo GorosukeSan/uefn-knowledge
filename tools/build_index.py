@@ -7,8 +7,8 @@ The index embeds each page's full Markdown so that search.html works when it is
 opened directly from disk (file://), with no server and no network access.
 
 The Verse API reference (knowledge/*/verse-api/) has thousands of pages, so it goes
-into a separate, lighter file (search-index-api.js): title, summary, headings and the
-declaration only. search.html fetches such a page when it is opened (this needs http,
+into a separate, lighter file (search-index-api.js): title, summary, headings, the names in
+the declaration and the text without code. search.html fetches such a page when it is opened (this needs http,
 e.g. GitHub Pages or `python -m http.server`).
 """
 from __future__ import annotations
@@ -24,6 +24,9 @@ OUT = ROOT / "search-index.js"
 OUT_API = ROOT / "search-index-api.js"
 DECL = re.compile(r"^## (?:宣言|Declaration)\n```verse\n(.*?)```", re.M | re.S)
 
+# a member in a declaration: `Name<public>(`, `var Name<public>:`, `(Input:[]t where t:type).Name<public>(`, `(/Path:)Name<public>(`
+MEMBER = re.compile(r"^\s*(?:\(.*\)\.|\([^()\s]*:\))?(?:var(?:<[^>]*>)*\s+)?([A-Za-z_]\w*)<")
+
 SUMMARY = re.compile(r"^>\s*(?:要約|Summary)\s*[:：]\s*(.+)$", re.M)
 APPLIES = re.compile(r"^>\s*(?:対象|Applies to)\s*[:：]\s*(.+)$", re.M)
 
@@ -31,6 +34,18 @@ APPLIES = re.compile(r"^>\s*(?:対象|Applies to)\s*[:：]\s*(.+)$", re.M)
 def listed() -> list[Path]:
     """Every page except knowledge/<lang>/extra/: those have an address but no entry in the search index or the contents."""
     return [p for p in sorted(KNOWLEDGE.rglob("*.md")) if p.relative_to(KNOWLEDGE).parts[1] != "extra"]
+
+
+def member_names(code: list[str]) -> list[str]:
+    return list(dict.fromkeys(m.group(1) for m in map(MEMBER.match, code) if m))
+
+
+def prose(text: str) -> str:
+    """The words of a page: no code blocks, no title and summary (they are separate fields), no Markdown signs."""
+    text = re.sub(r"^```.*?^```", "", text, flags=re.M | re.S)
+    text = re.sub(r"^(?:# |>|\|[\s:|-]+$).*$", "", text, flags=re.M)
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
+    return " ".join(re.sub(r"[#*`|]+", " ", text).split())
 
 
 def page(path: Path) -> dict:
@@ -53,7 +68,8 @@ def page(path: Path) -> dict:
             "summary": summary_m.group(1).strip() if summary_m else "",
             "applies": applies_m.group(1).strip() if applies_m else "",
             "headings": headings,
-            "text": "\n".join(code[:3]),
+            "names": member_names(code),
+            "text": prose(text) + "\n" + "\n".join(code[:3]),
         }
     return {
         "path": rel,

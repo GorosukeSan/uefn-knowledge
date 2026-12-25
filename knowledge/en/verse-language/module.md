@@ -24,11 +24,28 @@ Users either write `using { Name }` ([using](using.md)) or `Name.Definition` wit
 | Definition without a specifier | internal; referencing from outside is V3593 |
 | Dotted access without using | Passes |
 | Only the `(M:)F` qualifier | V3506 without using |
+| Aliasing with `n := m` | V3502 (use `Alias := import(/path)`, see [using](using.md)) |
+| The same module name twice in one file, or a name inside that is also defined outside | V3532 |
+
+Right-hand side of a module-level constant:
+
+| Code | Result |
+|---|---|
+| Literals, arithmetic `1.0 * 2.0`, arrays, maps, options | Passes |
+| A constant written earlier, `B:int = A + 1` | Passes |
+| A constant written later | V3502 |
+| A function call, `A:int = F()` or `Sqrt(4.0)` | V3582 (also for `<computes>` functions) |
+| A string with interpolation, `"a{1}"` | V3582 (`"a" + "b"` passes) |
+| An instance of a `class<computes>` or `struct<computes>`, `A:c = c{}` | Passes |
+| An instance of a class or struct with no effect specifier | V3512 |
+| A failable expression, `A[0]`, or int division `1 / 2` | V3512 |
+
+If a value has to be computed by a function, make it a function and call it where needed.
 
 - The folder holding `.verse` files names the module; files in one folder need no import.
-- A folder name starting with a digit gives V3005 (v43.00).
+- A folder name starting with a digit gives V3005.
 - Two modules that `using` each other passed the type check, but the official documentation forbids circular imports. Do not assume UEFN accepts it.
-- v44.00 added a `UI` submodule to `/Verse.org/SceneGraph`, which makes your own `UI` folder ambiguous (V3588 in a v44.00 build).
+- The standard API has several modules named `UI`. In a file with `using { /Verse.org/Input }` or `using { /UnrealEngine.com/Temporary }`, your own `UI` is ambiguous (V3588). `using { /Verse.org/SceneGraph }` gives the same error in a UEFN build. Write it from the parent module, `using { Parent.UI }` ([Name resolution and modules](../uefn/01_VerseLanguage/NameResolutionAndModules.md)).
 
 ## Samples
 (type-checked, v44.10)
@@ -52,7 +69,7 @@ Run()<transacts>:int =
 ## Common mistakes
 - A data definition without a type (V3547).
 - Forgetting `<public>` (V3593).
-- Naming a module after a standard name such as `Round` or `UI` (V3588 / V3532).
+- Naming a module after a standard function such as `Round` (V3532), or `UI` (V3588 where it is used).
 
 ## Related
 - [using](using.md) / [external](external.md) / [public](public.md) / [internal](internal.md)

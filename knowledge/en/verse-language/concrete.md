@@ -16,13 +16,35 @@ settings := struct<concrete>:
 | interface | No (V3596) |
 
 ## Rules
-- A field without a default is V3519, including fields inherited from interfaces.
-- Subclasses need not be concrete.
-- Combining with `<abstract>` is V3632.
-- `T{}` from a `concrete_subtype(c)` value works when `T` is a class field. A `T` received as a function parameter is V3545 in the UEFN build.
-- A class without `<concrete>` does not fit `concrete_subtype(c)` even if all fields have defaults (V3509 in the UEFN build). The type checker outside UEFN lets both cases through.
-- `creative_device` is `<concrete>`. In the v43 type checker, a field without a default in a derived class is V3519, so write a default.
+- A field without a default is V3519, including fields inherited from the parent or interfaces. Give an inherited field a value with `X<override>:int = 0`.
+- Passing values at creation, as in `enemy{Health := 50}`, still works.
+- `<concrete>` is inherited. Fields added by a subclass need defaults even if the subclass is not marked (see below).
+- `T{}` cannot pass field values (`T{Health := 50}` is V3552). Change `var` fields after creating it.
+- To create from a `concrete_subtype(c)` value, hold `T` in a class field and write `T{}`. Written directly on a `T` received as a function parameter, it is V3545 in the UEFN build.
+- A class where neither it nor a parent is `<concrete>` does not fit `concrete_subtype(c)` even if all fields have defaults (V3509 in the UEFN build). The UE6 development compiler accepts both this and `T{}` on a function parameter.
+- `creative_device` is `<concrete>`, so every field of your device needs a default, including `@editable` ones (V3519). `component` is not `<concrete>`, so a class deriving from `component` can omit them.
 - Make a struct `<concrete>` to edit it with `@editable`.
+
+## Subclasses inherit it
+```verse
+# NG: V3519
+enemy := class<concrete>:
+    Health:int = 100
+
+boss := class(enemy):
+    Phase:int
+```
+
+| Code | Result |
+|---|---|
+| Adding a field without a default to a subclass of a `<concrete>` class | V3519 |
+| Making a subclass of a `<concrete>` class `<abstract>` | V3632 |
+| Passing an unmarked subclass as `concrete_subtype(enemy)` | Compiles |
+| A `<concrete>` subclass of an `<abstract>` parent | Compiles |
+| Both `<abstract>` and `<concrete>` on one class | V3632 |
+| `Value:t` in `box(t:type) := class<concrete>:` | V3519. `Value:?t = false` compiles |
+
+For a base class whose subclasses are swapped, make the base `<abstract>` and put `<concrete>` only on the subclasses you create. In the UE6 development compiler `<concrete>` is no longer inherited, and the first two rows compile.
 
 ## Observed behaviour
 - v44.10: `T{}` creates an instance from a type held in a field.

@@ -33,16 +33,17 @@ Check(Board:score_board)<transacts>:void =
 
 点数を持つclassです。GetPointsは点数を返すだけ、HasAtLeastは目標に届いているかを調べるだけなので、どちらも`<reads>`にしています。
 
-`<reads>`はno_rollbackを持たないので、`Board.HasAtLeast[5]`のように`if`の条件から呼べます。
+`<reads>`の関数は、`Board.HasAtLeast[5]`のように`if`の条件から呼べます。指定子を何も書かない関数は「失敗しても元に戻せない」（no_rollback）という扱いなので、`if`の条件からは呼べません（[effects](effects.md)）。
 
 ## できること、できないこと
 | 項目 | 内容 |
 |---|---|
-| できること | varの読み出し、`<computes>` / `<reads>`の関数の呼び出し、`Sqrt` |
+| できること | varの読み出し、`<computes>` / `<reads>`の関数の呼び出し（`Sqrt`、`Floor`、`Lerp`、floatの`ToString`、`GetComponent`など） |
 | `set` | V3512 |
 | ローカルの`var`の定義 | V3512 |
-| 普通のclassの生成 | V3512（`class<reads>`のclassは作れます） |
+| 普通のclassの生成 | V3512（`class<reads>`や`class<computes>`のclassは作れます） |
 | `<transacts>`の関数の呼び出し、`Print` | V3512 |
+| キャラクターの`GetTransform`、`GetSimulationElapsedTime` | V3512（読むだけに見えますが`<transacts>`です） |
 | `<transacts>`との併用 | V3565 |
 | 親が`<computes>`のoverrideを`<reads>`にする | V3532 / V3523 |
 
@@ -50,7 +51,7 @@ Check(Board:score_board)<transacts>:void =
 
 状態を読むだけのgetterや判定に使います。公開APIは後からエフェクトを増やせません。今は読んでいなくても、将来状態を読むかもしれない関数は、`<computes>`ではなく`<reads>`にしておきましょう。
 
-付けられるのは関数、メソッド、class、interface、関数の型で、`<computes><reads>`と重ねて書くこともできます。digest v44.10では279か所にあり、`player.IsActive`のような、状態を読むだけの関数に付いています。
+付けられるのは関数、メソッド、class、struct、interface、関数の型で、`<computes><reads>`と重ねて書くこともできます（`<reads>`だけと同じ意味です）。digest v44.10では279か所にあり、`player.IsActive`のような、状態を読むだけの関数に付いています。
 
 ## 関連
 - [effects](effects.md) / [computes](computes.md) / [writes](writes.md) / [transacts](transacts.md)

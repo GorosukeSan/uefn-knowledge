@@ -10,13 +10,25 @@ G(A:t, B:t where t:subtype(comparable))<computes><decides>:void = A = B
 ```
 
 ## Rules
-- int, float, logic, char, string and enums are comparable. Tuples, arrays, maps and options are comparable when their contents are.
-- A struct is comparable when all fields are; a class field makes it V3509.
-- A class is comparable only when [unique](unique.md). Values of a `<unique>` interface are comparable too.
-- Functions, `message` and `event` are not comparable (V3509).
+Some comparable types still cannot be map keys.
+
+| Type | Compare with `=` | Map key |
+|---|---|---|
+| int, float, rational, logic, char, char32, string, enum | Yes | Yes |
+| `comparable` | Yes | Yes |
+| A [unique](unique.md) class and its subclasses | Yes | Yes |
+| A `<unique>` interface and classes implementing it | Yes | Yes |
+| `agent`, `player`, `entity`, `component`, `team` | Yes | Yes |
+| option, tuple, struct | When everything inside is comparable | When everything inside can be a key |
+| Arrays (other than string), maps | When everything inside is comparable | V3502 |
+| Plain classes and interfaces, `any`, `weak_map` | V3509 | V3509 |
+| Functions, types, `message`, `event`, devices | V3509 | V3509 |
+
+- One plain class field makes a struct V3509. A `<unique>` class field is fine.
+- A value held as `comparable` can only be compared or used as a key. `int[C]`, a cast to a unique class and `"{C}"` are all V3509. Elements of a mixed array such as `array{1, "a"}` are `comparable` too.
 - You cannot derive from it (`class(comparable)` is V3590).
-- With `comparable` parameters the two sides may have different types (`F[1, "a"]` compiles and fails at run time). Use a type parameter to require one type.
-- Overloads on comparable and a unique class are ambiguous ([overload rules](../uefn/01_VerseLanguage/OverloadRules.md)).
+- With `comparable` parameters the two sides may have different types (`F[1, "a"]` compiles and fails at run time). A type parameter does not prevent this: in `G[1, "a"]`, `t` becomes `comparable`. To make a type mismatch a compile error, use a concrete parameter type such as `int`.
+- A function taking `comparable` cannot be overloaded with one taking a comparable type such as int, string or a unique class (V3532). A plain class is fine ([overload rules](../uefn/01_VerseLanguage/OverloadRules.md)).
 
 ## Observed behaviour
 - v44.10: `1/2 = 0.5`, `option{1} = 1` and `true = 1` compile and always fail.
@@ -29,7 +41,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 comparable_demo_device := class(creative_device):
-    # Both arguments share one comparable type
+    # t can be any comparable type
     CountOf(Values:[]t, Target:t where t:subtype(comparable))<transacts>:int =
         Found := for (X : Values, X = Target):
             X

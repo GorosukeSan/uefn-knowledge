@@ -10,9 +10,9 @@ if (A = B, A <> C, 0 < X <= 100):
 
 ## Rules
 - Outside a failure context it is V3512. `==` and `!=` are V3100.
-- Ordering int against float (`1 < 1.5`) is V3509, as is ordering strings, chars, arrays, structs, enums or logic.
+- Ordering int against float (`1 < 1.5`) is V3509, as is ordering strings, chars, rationals, arrays, structs (such as `vector3`), enums or logic. You cannot define `operator'<'` (V3514).
 - On success the value is the left operand (`(3 < 5)` is 3). `A < B < C` requires both and yields A.
-- Operands are evaluated left to right; on failure any `set` inside them is rolled back.
+- Operands are evaluated left to right, once each. The left value is fixed before the right side runs, so a `set` in the right side does not change it; on failure any `set` inside them is rolled back.
 - Arrays compare elements and order, structs compare fields, `class<unique>` compares identity, maps also compare insertion order.
 - For float, `NaN = NaN` succeeds and so does `-0.0 = 0.0` ([NaN](NaN.md), [float](float.md)).
 
@@ -28,6 +28,7 @@ All of these compile (v44.10).
 | `'a'` | `"a"` / `"a"[0]` | Fails / succeeds |
 | `option{1}` | `1` | Fails |
 | empty `?int` | `false`, empty `?float` | Succeeds |
+| `false` | `()`, `""`, an empty array, an empty map | Succeeds |
 | `true` | `1` | Fails |
 | same name in another enum, same contents in another struct | | Fails |
 | `map{1 => 2, 3 => 4}` | `map{3 => 4, 1 => 2}` | Fails |
@@ -37,9 +38,8 @@ All of these compile (v44.10).
 ### Standard types
 These are the results of a v44.10 UEFN build.
 
-- Comparable: `entity`, `component`, `agent` and `player`, `fort_character`, `team`, `vector3`, `rotation`, `transform`, `color`, `<unique>` interfaces.
-- Not comparable (V3509): plain classes and interfaces, structs holding a class, `any`, functions, types, `message`, `tag`, `task`, `event`, devices such as `trigger_device`.
-- `vector3`, string, char and rational have no `<`. You cannot define `operator'<'` (V3514).
+- Comparable: `entity`, `component`, `agent` and `player`, `fort_character`, `team`, `vector3`, `rotation` and `transform` of `/Verse.org/SpatialMath`, `color`, `<unique>` interfaces.
+- Not comparable (V3509): plain classes and interfaces, structs holding a plain class, `weak_map`, `any`, functions, types, `message`, `tag`, `task`, `event`, devices such as `trigger_device`, `rotation` and `transform` of `/UnrealEngine.com/Temporary/SpatialMath`.
 
 ## Observed behaviour
 - v44.10: `A < B < C` evaluates each operand once from the left; the value of `=` keeps the left operand's type.

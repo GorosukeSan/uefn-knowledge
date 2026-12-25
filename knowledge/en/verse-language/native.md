@@ -8,7 +8,7 @@ This is how it appears in digests. User code cannot write it.
 
 ```verse
 Sleep<native><public>(Seconds:float)<suspends>:void
-player<native><public> := class<unique><epic_internal>(agent):
+agent<native><public> := class<unique><epic_internal>(entity):
 ```
 
 ## Where it can be used
@@ -21,10 +21,17 @@ player<native><public> := class<unique><epic_internal>(agent):
 | `class<native>` | V3593 / V3596 / V3553 |
 | Overriding a method of a native class | Override without writing the specifier |
 
-The compiler source also has constraints for the side that writes the digest: a native function with a body (V3597), a native class whose parent is not native (V3562), a non-native struct member in a native class (V3563), a non-native struct in a native function's parameters or return (V3564). User code cannot write `<native>`, so you never meet them.
+Depending on the definition, more errors appear together with these. All of them go away when you remove `<native>`.
+
+| Code | Additional error |
+|---|---|
+| A body, `F<native>():int = 1` | V3597 |
+| Deriving from a non-native class | V3562 |
+| A non-native struct as a class member | V3563 |
+| A non-native struct as a function's parameter or return type | V3564 |
 
 - `<native>` only means "implemented in C++". Whether you can call it depends on the access specifier.
-- It is the most frequent specifier in the v44.10 digest (1,885 places).
+- It is the most frequent specifier in the v44.10 digest after `<public>` (1,885 places).
 - You cannot read the Verse body of a native function, so confirm its behaviour by running it.
 
 ## Samples

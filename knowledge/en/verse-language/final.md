@@ -15,7 +15,7 @@ limits := class<final>:       # cannot be derived
 |---|---|
 | `class<final>` | Yes |
 | Class and interface methods | Yes (a body is required) |
-| Class fields, `var` | Yes (a default is required) |
+| Class, interface and struct fields, `var` | Yes (a default is required) |
 | The struct or interface type itself, `a<final> := class:` | No (V3596) |
 | Module-level definitions and functions | No (V3674) |
 
@@ -24,9 +24,18 @@ limits := class<final>:       # cannot be derived
 - Overriding a `<final>` method is V3568 (interface methods too).
 - Overwriting a `<final>` field in an archetype or subclass is V3568.
 - A `<final>` field without a default, or a `<final>` function without a body, is V3673.
-- A field initializer may refer to a previously declared `<final>` field (V3502 if it is not final).
-- A `<persistable>` class must be `<final>` (V3663 in the UEFN build; the type checker outside UEFN lets it through).
+- A field initializer may refer to a previously declared `<final>` field (V3502 if it is not final, is declared later, belongs to the parent or is `@editable`).
+- A `<persistable>` class must be `<final>` (V3663). The UE6 development compiler accepts it without `<final>`.
 - After publishing, `<final>` can be removed but not added.
+
+| Code | Result |
+|---|---|
+| Changing `var X<final>:int = 1` with `set X = 2` | Compiles. Only overwriting at creation or in a subclass is forbidden |
+| `F<override><final>():int = 2` (override here, forbid it further down) | Compiles. Overriding it in a grandchild is V3568 |
+| `X<override><final>:int = 2` | Compiles. `b{X := 3}` is V3568 |
+| Overriding a parent method in `class<final>(parent):` | Compiles. Only deriving from this class is forbidden |
+| A method without a body in a `class<final>` | V3591 |
+| Deriving `class(box(int))` from `box(t:type) := class<final>:` | V3569 |
 
 ## Samples
 (type-checked, v44.10)

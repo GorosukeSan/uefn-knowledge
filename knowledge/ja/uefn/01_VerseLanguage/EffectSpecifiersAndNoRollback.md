@@ -219,7 +219,7 @@ overrideは、`<predicts>`でない親の関数を`<predicts>`の子でoverride�
 
 ifから呼ぶ自作の`<predicts>`関数には、`<transacts>`を付けてください。`<predicts>`のみや`<predicts><decides>`だとno_rollback扱いで、ifの条件から呼ぶと3512「has the 'no_rollback' effect」になります。`<predicts><decides><transacts>`を`if (F[])`で、`<predicts><transacts>:logic`を`if (F()?)`で呼ぶのは通ります。状態を変えない判定でも`<transacts>`が必要です。標準APIの`Floor[]`などは、そのままifの中で使えます。
 
-`dictate:`は、ifの中、ネストした中、波かっこの`dictate { … }`の形、ifの条件の中にも書けます。中では`spawn`も普通のvarの書き込みもできます。ただし値は返さないので、`X := dictate: …`は3510です。抜けた後に普通のvarを読むと3512、`<computes>`の関数の中に書いても3512になります。
+`dictate:`は、ifの中、ネストした中、波かっこの`dictate { … }`の形、ifの条件の中にも書けます。中では`spawn`も普通のvarの書き込みもできます。ただし値は返しません。`X:int = dictate: …`は3509、`:int`の関数の戻り値にすると3510です。抜けた後に普通のvarを読むと3512、`<computes>`の関数の中に書いても3512になります。
 
 入力は、`GetInputEvents(Action).BeginDetectEvent.Subscribe(Handler)`に`<predicts>`のハンドラ（`(Payload:tuple(player, logic))<predicts>:void`）を直接渡せます。`input_events`のイベントがv44.10で`<predicts>`になっているためです。
 

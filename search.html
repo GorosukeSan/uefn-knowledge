@@ -179,8 +179,11 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 /* 検索結果 */
 .searchhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1.5rem}
 .searchhead h1{margin:0;font-size:1.45rem}
-.searchhead select{width:17rem;max-width:100%;height:2.5rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);font-size:.9rem}
 .status{margin:0 0 1rem;color:var(--muted);font-size:.88rem}
+.filters{display:flex;flex-wrap:wrap;gap:.75rem 1rem;margin-bottom:1rem}
+.filters label{flex:1 1 9rem;max-width:17rem;color:var(--muted);font-size:.8rem}
+.filters select{display:block;width:100%;height:2.5rem;margin-top:.25rem;padding:0 .6rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);color:var(--text);font-size:.9rem}
+.filters button{align-self:flex-end;height:2.5rem;padding:0 .9rem;border:1px solid var(--line-strong);border-radius:6px;background:var(--bg);color:var(--text);font-size:.9rem;cursor:pointer}
 .result{display:block;max-width:48rem;padding:1.25rem .9rem;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .result:hover,.result.on{background:var(--surface)}
 .result h2{margin:.15rem 0;color:var(--accent);font-size:1.12rem}
@@ -331,8 +334,9 @@ const ROOT_DOCS = new Set(["README.md","README.ja.md","AGENTS.md","CONVENTIONS.m
 const UI = {
   ja:{ph:"エラー番号・API・症状で探す",lead:"UEFN と Verse で「何が起きるか・なぜか・どう直すか」を引けるノートです。",
       today:"今日の知識",notes:"ノウハウ",api:"Verse リファレンス",ue6:"UE6（開発版）",tasks:"困りごとから探す",toc:"このページの内容",chapters:"目次",menu:"目次を開く",close:"目次を閉じる",skip:"本文へ移動",
-      result:"検索結果",allCat:"すべての分類",count:n=>`${n} ページ`,found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,
-      none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",
+      result:"検索結果",allCat:"すべての分類",cat:"分類",scope:"探す所",scopes:{"":"全部（本文も含む）",head:"タイトルと見出し",title:"タイトルだけ",name:"関数・変数の名前"},
+      match:"合わせ方",matches:{"":"近い言葉も含む",part:"言葉をそのまま含む",exact:"完全一致（単語の途中は除く）"},reset:"条件を戻す",names:"名前: ",count:n=>`${n} ページ`,found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,
+      none:"見つかりません。言葉を短くするか、別の言い方で試してください。",noneHere:"この条件では見つかりません。「条件を戻す」を押すと、全体から探します。",more:"さらに表示",
       loading:"読み込んでいます…",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
       missing:"まだ公開されていないページ",prev:"前のページ",next:"次のページ",rest:"そのほか",overview:"概要",
       copy:"コピー",checked:"型チェック",copied:"コピー済み",failed:"失敗",source:"このページの Markdown",library:"完成したコードを見る（Verse Library）",noPage:"ページが見つかりません。",
@@ -340,8 +344,9 @@ const UI = {
       conv:"書き方の決まり",unofficial:"非公式のノートです。Epic Games とは関係がなく、承認も受けていません。"},
   en:{ph:"Search by error number, API or symptom",lead:"Notes on what happens in UEFN and Verse, why it happens, and how to fix it.",
       today:"Tip of the day",notes:"Know-how",api:"Verse reference",ue6:"UE6 (development branch)",tasks:"Start from your problem",toc:"On this page",chapters:"Contents",menu:"Open contents",close:"Close contents",skip:"Skip to content",
-      result:"Search results",allCat:"All categories",count:n=>`${n} pages`,found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,
-      none:"No results. Try fewer or different words.",more:"Show more",
+      result:"Search results",allCat:"All categories",cat:"Category",scope:"Search in",scopes:{"":"Everything (with text)",head:"Titles and headings",title:"Titles only",name:"Function and variable names"},
+      match:"Match",matches:{"":"Similar words too",part:"Contains the words as typed",exact:"Exact (whole words)"},reset:"Reset filters",names:"Names: ",count:n=>`${n} pages`,found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,
+      none:"No results. Try fewer or different words.",noneHere:"No results with these filters. Press Reset filters to search everything.",more:"Show more",
       loading:"Loading…",noIndex:"search-index.js is missing. Run tools/build_index.py.",
       missing:"Not published yet",prev:"Previous",next:"Next",rest:"More",overview:"Overview",
       copy:"Copy",checked:"Type-checked",copied:"Copied",failed:"Failed",source:"Markdown of this page",library:"See finished code (Verse Library)",noPage:"Page not found.",
@@ -417,7 +422,7 @@ function addPages(list){
   for (const p of list || []){
     p.md = p.lines ? p.lines.join("\n") : null;      // API pages carry only a short text and are fetched when opened
     const i = PAGES.length, raw = plain(p.md ?? p.text ?? "");
-    const d = {i, p, raw, title:norm(p.title), summary:norm(p.summary || ""), heads:norm((p.headings || []).join(" \n ")), body:norm(raw)};
+    const d = {i, p, raw, title:norm(p.title), summary:norm(p.summary || ""), names:(p.names || []).map(norm), heads:norm((p.headings || []).join(" \n ")), body:norm(raw)};
     lazy(d,"bTitle",()=>bigrams(d.title)); lazy(d,"bHeads",()=>bigrams(d.heads));
     lazy(d,"bSummary",()=>bigrams(d.summary)); lazy(d,"bBody",()=>bigrams(d.body));
     PAGES.push(p); DOCS.push(d); BY_PATH.set(p.path, i);
@@ -426,7 +431,7 @@ function addPages(list){
 function fillVocab(){
   for (; vocabDone < DOCS.length; vocabDone++){
     const d = DOCS[vocabDone];
-    for (const w of (d.title+" "+d.heads+" "+d.summary+" "+d.body).match(/[a-z][a-z0-9_]{2,}/g) || []){
+    for (const w of (d.title+" "+d.heads+" "+d.summary+" "+d.names.join(" ")+" "+d.body).match(/[a-z][a-z0-9_]{2,}/g) || []){
       if (!VOCAB.has(w)) VOCAB.set(w,new Set()); VOCAB.get(w).add(d.i);
     }
   }
@@ -445,22 +450,37 @@ function loadSearch(){
 
 // ---------- search
 function countOcc(hay, n){ let c = 0, k = 0; while ((k = hay.indexOf(n,k)) !== -1 && c < 6){ c++; k += n.length; } return c; }
+// 1 when the text has the term as a word of its own ("timer" in timer_device), .5 inside a longer word ("last" in blast), 0 when it is not there
+const LETTER = /[a-z0-9]/, WORD = /[a-z0-9_]/;
+function wordly(hay, t, whole){
+  if (!hay.includes(t)) return 0;
+  const edge = whole ? WORD : LETTER, l = edge.test(t[0]), r = edge.test(t[t.length-1]);
+  for (let k = hay.indexOf(t); k !== -1; k = hay.indexOf(t, k+1))
+    if (!(l && k && edge.test(hay[k-1])) && !(r && edge.test(hay[k+t.length] || ""))) return 1;
+  return whole ? 0 : .5;
+}
 function scoreTerm(d, t, fuzzyWords){
   let s = 0;
-  if (d.title.includes(t)) s += 10;
+  const whole = match === "exact", at = hay => wordly(hay, t, whole);
+  if (scope !== "name"){
+    s += 10*at(d.title);
+    if (scope !== "title") s += 6*at(d.heads);
+    if (!scope){ s += 5*at(d.summary); if (at(d.body)) s += 1 + countOcc(d.body, t)*0.4; }
+  }
   if (d.title === t || d.title.endsWith("." + t)) s += 15;   // an API page named exactly after the term
-  if (d.heads.includes(t)) s += 6;
-  if (d.summary.includes(t)) s += 5;
-  const c = countOcc(d.body, t); if (c) s += 1 + c*0.4;
+  if (!scope || scope === "name") s += d.names.includes(t) ? 22 : !whole && t.length > 2 ? 5*Math.max(0, ...d.names.map(n => n.startsWith(t) ? 1 : n.includes(t) ? .5 : 0)) : 0;
   if (s) return {s, fuzzy:false};
+  if (match) return null;
+  if (scope === "name"){ for (const w of fuzzyWords || []) if (d.names.includes(w)) return {s:12, fuzzy:true}; return null; }
   // fuzzy 1: bigram coverage (works for Japanese and for typos inside long words)
   // (only for terms with non-ASCII characters: numbers and ASCII words use edit distance below)
   const bg = /[^\x00-\x7f]/.test(t) ? bigrams(t) : new Set();
   if (bg.size >= 2){
     const cover = set => { let n = 0; bg.forEach(b => { if (set.has(b)) n++; }); return n / bg.size; };
-    const f = Math.max(cover(d.bTitle)*6, cover(d.bHeads)*4, cover(d.bSummary)*3, cover(d.bBody)*1.5);
+    const c = [cover(d.bTitle), scope === "title" ? 0 : cover(d.bHeads), scope ? 0 : cover(d.bSummary), scope ? 0 : cover(d.bBody)];
+    const f = Math.max(c[0]*6, c[1]*4, c[2]*3, c[3]*1.5);
     const need = bg.size >= 4 ? 0.7 : 0.99;
-    const best = Math.max(cover(d.bTitle), cover(d.bHeads), cover(d.bSummary), cover(d.bBody));
+    const best = Math.max(...c);
     if (best >= need) s = f*0.6;
   }
   // fuzzy 2: words of the vocabulary within a small edit distance, scored like exact matches
@@ -472,14 +492,35 @@ function scoreTerm(d, t, fuzzyWords){
   return s ? {s, fuzzy:true} : null;
 }
 function fuzzyVocab(t){
-  if (!/^[a-z][a-z0-9_]{3,}$/.test(t)) return null;
+  if (match || !/^[a-z][a-z0-9_]{3,}$/.test(t)) return null;
   fillVocab();
   const max = t.length <= 6 ? 1 : 2, words = [];
   for (const w of VOCAB.keys()){ if (w !== t && lev(t,w,max) <= max) words.push(w); }
   return words;
 }
+// "Last関数" -> last + 関数, "array.Last[]" -> array + last. Words for the kind of thing (関数, 使い方, function...) only help the order, unless nothing else was typed.
+// "in quotes" keeps the words as they were typed
+const JA = "\\u3041-\\u309f\\u30a0-\\u30ff\\u3400-\\u9fff々", PIECE = new RegExp(`[${JA}]+|[^${JA}]+`, "g");
+const KIND = new Set("関数 メソッド メンバー 変数 定数 型 クラス 構造体 文 一覧 api function functions method methods member variable".split(" ").map(norm));
+const FILLER = new Set("使い方 書き方 やり方 方法 とは 意味 説明 について usage how to use what is the a an of in with".split(" ").map(norm));
+const HEAD = /^(?:(?:から|まで|で|に|と)[はのも](?=[ァ-ヶ一-鿿]|$)|から|まで|って|を|は|が|で|に|と|も|の)/, TAIL = /(?<=[ァ-ヶー一-鿿々])(?:から|を|は|が|で|に|と|も|の)$/;
+function parse(q){
+  const whole = [];
+  const rest = q.normalize("NFKC").toLowerCase().replace(/"([^"]*)"/g, (all, s) => { if (s.trim()) whole.push(norm(s.trim())); return " "; }).replace(/"/g," ").split(/\s+/).filter(Boolean);
+  const words = rest.flatMap(w => {
+    let parts = w.match(PIECE);
+    if (parts.length > 1 && parts.some(x => /[a-z]{2}|\d{4}/.test(x)))         // one particle next to a Latin word: 配列のLast, Verseでできること
+      parts = parts.map((x, i) => /^[\x00-\x7f]/.test(x) ? x : (i && x !== "とは" ? x.replace(HEAD,"") : x).replace(i < parts.length-1 ? TAIL : /$^/,""));
+    else parts = [w];
+    parts = parts.flatMap(x => /^[\x00-\x7f]/.test(x) ? x : x.split("を"));          // ボタンを押したとき -> ボタン + 押したとき
+    return parts.flatMap(x => { const y = x.replace(/[[({][\])}]*$/,"") || x; return /^[a-z_]\w*(\.[a-z_]\w*)+$/.test(y) ? y.split(".") : y; });
+  }).map(norm).filter(Boolean);
+  const main = words.filter(w => !KIND.has(w) && !FILLER.has(w)), kind = words.filter(w => !FILLER.has(w));
+  const terms = [...new Set([...whole, ...(main.length || whole.length ? main : kind.length ? kind : words)])];
+  return {terms, extra:words.filter(w => !terms.includes(w))};
+}
 function search(q){
-  const terms = norm(q).split(/[\s　]+/).filter(Boolean);
+  const {terms, extra} = parse(q);
   if (!terms.length) return null;
   const fv = terms.map(fuzzyVocab);
   const res = [];
@@ -488,11 +529,12 @@ function search(q){
     let total = 0, matched = 0, fuzzy = false;
     terms.forEach((t,k) => { const r = scoreTerm(d,t,fv[k]); if (r){ total += r.s; matched++; fuzzy ||= r.fuzzy; } });
     if (!matched) continue;
+    for (const t of extra) total += Math.min(2, (scoreTerm(d, t, null) || {s:0}).s);
     if (d.p.index) total *= 0.6;              // tables of contents rank below topic pages
     res.push({d, score: total * (matched === terms.length ? 1 : 0.25*matched/terms.length), all: matched === terms.length, fuzzy});
   }
   const full = res.filter(r=>r.all);
-  const out = (full.length >= 3 ? full : res).sort((a,b)=>b.score-a.score);
+  const out = (match || full.length >= 3 ? full : res).sort((a,b)=>b.score-a.score);
   return {terms, hits: out.slice(0,200), fuzzy: out.some(r=>r.fuzzy)};
 }
 
@@ -500,7 +542,7 @@ function search(q){
 // ---------- state
 let lang = SITE ? document.documentElement.lang : (() => { let v = null; try { v = localStorage.getItem("ks.lang"); } catch (e) {}
   return v === "ja" || v === "en" ? v : (navigator.language.startsWith("ja") ? "ja" : "en"); })();
-let cat = "", view = "", current = null, selected = -1, lastY = 0, routed = null;
+let cat = "", scope = "", match = "", view = "", current = null, selected = -1, lastY = 0, routed = null;
 let first404 = null, first = true;                                    // the first page after loading
 const scrolls = new Map();
 const bookOf = p => BOOKS.find(b => p.path.startsWith(p.lang + "/" + b.id + "/"));
@@ -571,6 +613,8 @@ async function fillToday(){
 
 // ---------- search results
 function snippet(d, terms){
+  const about = bare(d.p.summary || "");
+  if (about && (d.names.some(n => terms.includes(n)) || terms.some(t => norm(about).includes(t)))) return highlight(about.length > 170 ? about.slice(0, 170) + "…" : about, terms);
   const low = norm(d.raw); let at = -1, len = 0;
   for (const t of terms){ const k = low.indexOf(t); if (k !== -1 && (at === -1 || k < at)){ at = k; len = t.length; } }
   if (at === -1) return esc(d.p.summary || d.raw.slice(0,160));
@@ -586,23 +630,33 @@ function highlight(text, terms){
 }
 
 let shown = 30, found = null;
+const searchHash = q => "#q=" + encodeURIComponent(q) + (cat ? "&c=" + encodeURIComponent(cat) : "") + (scope ? "&in=" + scope : "") + (match ? "&m=" + match : "");
 function renderSearch(q){
   setView("search"); current = null; selected = -1;
   const t = UI[lang]; document.title = q + " | UEFN Knowledge";
   if (!searchReady){ loadSearch().then(ok => { if (ok) route(); else if (view === "search") $(".status").textContent = t.failed; }); found = null; } else found = search(q);
-  $("#main").innerHTML = `<div class="searchhead"><h1>${t.result}</h1><select id="cat" aria-label="${t.allCat}"><option value="">${t.allCat}</option>
-    ${BOOKS.map(b => `<option value="${b.id}">${esc(bookName(b))}</option>`).join("")}</select></div>
-    <p class="status" role="status">${apiReady && searchReady ? (found && found.hits.length ? t.found(found.hits.length, found.fuzzy) : t.none) : t.loading}</p><div id="list"></div>`;
-  $("#cat").value = cat;
-  $("#cat").onchange = e => { cat = e.target.value; shown = 30; renderSearch(q); $("#cat").focus(); };
+  const pick = (id, label, list, now) => `<label>${label}<select id="${id}">${list.map(([v, s]) => `<option value="${v}"${v === now ? " selected" : ""}>${esc(s)}</option>`).join("")}</select></label>`;
+  $("#main").innerHTML = `<div class="searchhead"><h1>${t.result}</h1></div>
+    <div class="filters">${pick("scope", t.scope, Object.entries(t.scopes), scope)}${pick("match", t.match, Object.entries(t.matches), match)}
+    ${pick("cat", t.cat, [["", t.allCat], ...BOOKS.map(b => [b.id, bookName(b)])], cat)}${scope || match || cat ? `<button id="reset" type="button">${t.reset}</button>` : ""}</div>
+    <p class="status" role="status">${apiReady && searchReady ? (found && found.hits.length ? t.found(found.hits.length, found.fuzzy) : cat || scope || match ? t.noneHere : t.none) : t.loading}</p><div id="list"></div>`;
+  const change = id => { routed = location.pathname + searchHash(q); history.replaceState({seen:1}, "", searchHash(q)); shown = 30; renderSearch(q); $(id).focus(); };
+  $("#cat").onchange = e => { cat = e.target.value; change("#cat"); };
+  $("#scope").onchange = e => { scope = e.target.value; change("#scope"); };
+  $("#match").onchange = e => { match = e.target.value; change("#match"); };
+  if ($("#reset")) $("#reset").onclick = () => { cat = scope = match = ""; change("#scope"); };
   renderHits(q);
 }
 function renderHits(q){
   if (!found) return;
   const t = UI[lang];
   $("#list").innerHTML = found.hits.slice(0, shown).map(h => { const p = h.d.p, b = bookOf(p);
-    return `<a class="result" href="${SITE ? url(p.path) + "#q=" + encodeURIComponent(q) : "#q=" + encodeURIComponent(q) + "&p=" + encodeURIComponent(p.path)}"><p class="where">${esc(b ? bookName(b) : t.overview)}</p>
-      <h2>${highlight(bare(p.title), found.terms)}</h2><p>${snippet(h.d, found.terms)}</p></a>`; }).join("")
+    // functions and variables with that name: exact ones first
+    const names = (p.names || []).map((name, i) => ({name, on:found.terms.some(x => h.d.names[i] === x) ? 2 : found.terms.some(x => x.length > 2 && h.d.names[i].includes(x)) ? 1 : 0}))
+      .filter(n => n.on && norm(n.name) !== h.d.title).sort((a, b) => b.on - a.on);
+    const to = SITE ? url(p.path) + "#q=" + encodeURIComponent(q) : "#q=" + encodeURIComponent(q) + "&p=" + encodeURIComponent(p.path);
+    return `<a class="result" href="${to}"><p class="where">${esc(b ? bookName(b) : t.overview)}</p>
+      <h2>${highlight(bare(p.title), found.terms)}</h2>${names.length ? `<p>${t.names}${names.slice(0, 5).map(n => `<code>${highlight(n.name, found.terms)}</code>`).join(" ")}</p>` : ""}<p>${snippet(h.d, found.terms)}</p></a>`; }).join("")
     + (found.hits.length > shown ? `<button class="more" id="more" type="button">${t.more}</button>` : "");
   const more = $("#more");
   if (more) more.onclick = () => { const at = shown; shown += 30; renderHits(q); document.querySelectorAll(".result")[at]?.focus({preventScroll:true}); };
@@ -1479,7 +1533,9 @@ async function renderDoc(path, heading, q, restore){
 }
 function settle(heading, q, restore){
   showCurrent();
-  const mark = markText($(".entry"), norm(q).split(/[\s　]+/).filter(Boolean));
+  const firstMark = markText($(".entry"), parse(q).terms);
+  // a table row about exactly that name (the list of functions on an API page) is a better place to land than the first mention
+  const mark = [...document.querySelectorAll(".entry td:first-child code mark")].find(m => m.textContent === m.closest("code").textContent) || firstMark;
   const h = heading && document.getElementById(slug(heading));
   if (h && h.matches("tr,.code a")) h.classList.add("here");
   if (restore !== null) scrollTo(0, restore);
@@ -1529,7 +1585,10 @@ function route(){
   if (p){ renderDoc(p, heading, q, y); first = false; return; }
   if (SITE && first && !q){ setView("home"); first = false; fillToday(); return; }
   first = false; shown = 30;
-  if (q) renderSearch(q); else renderHome();
+  if (q){
+    cat = BOOKS.some(b => b.id === h.get("c")) ? h.get("c") : ""; scope = Object.hasOwn(UI.ja.scopes, h.get("in")) ? h.get("in") : ""; match = Object.hasOwn(UI.ja.matches, h.get("m")) ? h.get("m") : "";
+    renderSearch(q);
+  } else { if (document.activeElement !== $("#q")) cat = scope = match = ""; renderHome(); }        // emptying the box to type another word keeps the filters
   scrollTo(0, y ?? 0);
 }
 function go(to){ if (SITE){ lastY = scrollY; history.pushState(null, "", to); route(); } else location.hash = to; }
@@ -1542,7 +1601,7 @@ if (SITE) document.addEventListener("click", e => {
 });
 let timer = 0;
 $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => {
-  const v = $("#q").value, next = v.trim() ? (SITE ? homeUrl() : "") + "#q=" + encodeURIComponent(v) : SITE ? homeUrl() : location.pathname + location.search;
+  const v = $("#q").value, next = v.trim() ? (SITE ? homeUrl() : "") + searchHash(v) : SITE ? homeUrl() : location.pathname + location.search;
   if (view === "doc" && !v.trim()) return;           // clearing the box does not close the page being read
   history[view === "search" ? "replaceState" : "pushState"](null, "", next); route();
 }, 120); });

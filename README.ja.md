@@ -10,7 +10,7 @@
 
 | したいこと | 開くもの |
 |---|---|
-| キーワード・エラー番号・API 名で探す（多少の打ち間違い・表記ゆれも拾う） | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/)、または**オフライン版 zip**（展開して `index.html` をダブルクリック。サーバーもネットも不要）。clone した場合、`search.html` でノウハウはオフラインで探せる。Verse API のページを開くには `python -m http.server` が要る |
+| キーワード・エラー番号・API 名で探す（多少の打ち間違い・表記ゆれも拾う。結果はタイトルだけ・見出しまで・関数の名前だけや、完全一致に絞れる） | [knowledge.gorosuke.net](https://knowledge.gorosuke.net/)、または**オフライン版 zip**（展開して `index.html` をダブルクリック。サーバーもネットも不要）。clone した場合、`search.html` でノウハウはオフラインで探せる。Verse API のページを開くには `python -m http.server` が要る |
 | 分野から辿る | [knowledge/ja/README.md](knowledge/ja/README.md)（English: [knowledge/en/README.md](knowledge/en/README.md)） |
 | ページの形と書き方 | [CONVENTIONS.ja.md](CONVENTIONS.ja.md) |
 | AI に解決を手伝わせる | [AI で使う](#ai-で使う)（Claude Code のプラグイン、claude.ai の Skill、ほかのエージェントには [AGENTS.md](AGENTS.md)） |
@@ -38,7 +38,7 @@
   /plugin install uefn-knowledge@uefn-knowledge
   ```
 - **claude.ai / Claude Desktop**: [uefn-knowledge-skill-ja.zip](https://knowledge.gorosuke.net/downloads/uefn-knowledge-skill-ja.zip)（英語版は `-en`）を取り、設定 → 機能 → Skills からアップロードする。
-- **ほかのエージェント**: リポジトリを clone して [AGENTS.md](AGENTS.md) を読ませる。`python tools/search.py --lang ja "失敗 ロールバック"`（`--api`、`--json` も可）で、Python の標準ライブラリだけでページのパスを順位つきで返す。
+- **ほかのエージェント**: リポジトリを clone して [AGENTS.md](AGENTS.md) を読ませる。`python tools/search.py --lang ja "失敗 ロールバック"`（`--api`、`--in title`、`--exact`、`--json` も可）で、Python の標準ライブラリだけでページのパスを順位つきで返す。
 
 ## フォルダの構成
 

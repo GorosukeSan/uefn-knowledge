@@ -160,7 +160,7 @@ MakeTeleLens<constructor>(Src:camera_lens) := camera_lens:
 
 ### 7. `<concrete>`はすべてのフィールドにデフォルト値を要求する
 
-interfaceからデフォルト値の無いフィールドを継承した場合は、`Field<override>:int = 0`のように値まで書かないと3519になります。varや関数型のフィールドも同じです。ちなみに、concreteクラスのサブクラスは、concreteでなくて大丈夫です。
+interfaceからデフォルト値の無いフィールドを継承した場合は、`Field<override>:int = 0`のように値まで書かないと3519になります。varや関数型のフィールドも同じです。`<concrete>`はサブクラスにも引き継がれるので、サブクラスに`<concrete>`と書いていなくても、足したフィールドにはデフォルト値が要ります（3519）。`creative_device`を継承したデバイスも同じです。くわしくは[concrete](../../verse-language/concrete.md)にまとめています。
 
 ### 8. componentの`OnBeginSimulation` / `OnSimulate`で取得してよいのは「自分のentityと子孫」だけ
 

@@ -11,7 +11,27 @@ profile("find enemies"):
 
 The name may contain interpolation (`profile("search {Count}")`). Bindings made inside are visible only inside the block.
 
+It is an expression, so you can keep the last value of the block:
+
+```verse
+Result := profile("sum"):
+    SumAll(Items)
+```
+
 ## Rules
+| Code | Result |
+|---|---|
+| `profile:` without a name | Passes |
+| A `string` variable or interpolation as the name | Passes |
+| A number or a `message` as the name | V3540 |
+| Empty block | V3544 |
+| In a `<computes>` function | Passes |
+| `return` or `break` inside | Passes |
+| A failable expression inside | Passes in a `<decides>` function |
+| `profile` alone as an `if` condition | V3513 |
+| In a field default | V3675 (functions only) |
+| Calling a `<suspends>` function inside | V3512 |
+
 - The log channel is `VerseProfile`, one line per pass, in both VerseVM and BPVM sessions.
 - Seven runs of the same code gave medians within 10% across sessions for most items.
 - One iteration takes a few hundred ns, so wrap a `for` of several thousand iterations and divide. An empty loop already cost 196 ns (VerseVM) / 440 ns (BPVM) per iteration.

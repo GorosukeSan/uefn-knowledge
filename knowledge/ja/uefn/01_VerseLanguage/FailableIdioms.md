@@ -112,7 +112,7 @@ child_scanner_component<public> := class<final_super>(component):
         for (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
 
-    # 最初の 1 つだけ欲しい場合: first はブロック形で書く。1 件も無ければ first ごと失敗する
+    # 最初の 1 つだけ欲しい場合: first を使う。1 件も無ければ first ごと失敗する
     FindFirstMeshChild<public>()<decides><transacts>:entity =
         first (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
@@ -126,7 +126,7 @@ child_scanner_component<public> := class<final_super>(component):
 
 条件に失敗した要素は飛ばされます。forの条件は、くり返しの1回ごとに失敗コンテキストとして扱われるためです。
 
-最初の1つだけ欲しいときは`first`を使います。ただし、書けるのはブロック形（`first (C : Candidates):`の次の行に`C`）だけです。1行で`first (C : Candidates): C`と書くと、関数定義として読まれて3514になります。戻り値は`?int`のようなoptionではなく、要素の型そのものです。1件も成功しないと`first`自体が失敗するので、失敗コンテキストか`option{}`の中で使ってください。
+最初の1つだけ欲しいときは`first`を使います。`first (C : Candidates):`の次の行に`C`と書くか、1行なら`first (C : Candidates) { C }`か`first (C : Candidates) do C`と書きます。`first (C : Candidates): C`のように`:`の後ろへ続けると、関数定義として読まれて3514になります。戻り値は`?int`のようなoptionではなく、要素の型そのものです。1件も成功しないと`first`自体が失敗するので、失敗コンテキストか`option{}`の中で使ってください。
 
 もう1つ注意したいのが、フィルターで失敗した要素はエラーも出ずに消えることです。そのため、使わない情報を読むだけの式は、失敗する可能性があるならフィルターに置かないでください。
 

@@ -46,17 +46,48 @@ settings := struct<concrete>:
 | interface | 付けられません（V3596） |
 
 ## 守ること
-デフォルト値の無いフィールドがあるとV3519です。interfaceから継承したフィールドにもデフォルト値が要ります。なお、子classはconcreteでなくても大丈夫です。`<abstract>`と一緒に付けるとV3632になります。
+デフォルト値の無いフィールドがあるとV3519です。自分で書いたフィールドだけでなく、親やinterfaceから継承したフィールドにもデフォルト値が要ります。継承したフィールドは、`X<override>:int = 0`のように値を決めれば通ります。
 
-生成するときに必ず値を渡させたいclassには、付けないでおきましょう。
+生成するときに必ず値を渡させたいclassには、付けないでおきましょう。なお、`enemy{Health := 50}`のように、作るときに値を渡すのは普通にできます。
+
+## 子にも引き継がれる
+`<concrete>`は子に引き継がれます。子に`<concrete>`と書いていなくても、子で足したフィールドにはデフォルト値が必要です。
+
+```verse
+# NG: V3519
+enemy := class<concrete>:
+    Health:int = 100
+
+boss := class(enemy):
+    Phase:int
+```
+
+| 書いたもの | 結果 |
+|---|---|
+| `<concrete>`の子に、デフォルト値の無いフィールドを足す | V3519 |
+| `<concrete>`の子を`<abstract>`にする | V3632 |
+| `<concrete>`と書いていない子を`concrete_subtype(enemy)`に渡す | 通ります |
+| `<abstract>`な親から、`<concrete>`な子を作る | 通ります |
+| 自分に`<abstract>`と`<concrete>`を両方付ける | V3632 |
+| `box(t:type) := class<concrete>:`に`Value:t` | V3519。`Value:?t = false`なら通ります |
+
+型を差し替えて使う基底classは、`<concrete>`ではなく`<abstract>`にしておいて、実際に生成する子にだけ`<concrete>`を付けると、この決まりに引っかかりません。
+
+開発中のUE6のコンパイラでは、子への引き継ぎが無くなっていて、表の1行目と2行目が通ります。
 
 ## concrete_subtypeから生成するとき
-`concrete_subtype(c)`の値`T`から`T{}`で作れるのは、`T`がclassのフィールドにあるときです。関数の引数で受けた`T`は、UEFNのビルドでV3545になります。
+`concrete_subtype(c)`の値`T`は、上のspawn_tableのようにclassのフィールドに持たせて、`T{}`で生成します。関数の引数で受けた`T`に直接書くと、UEFNのビルドでV3545になります。
 
-また、`<concrete>`の無いclassは、全フィールドにデフォルト値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。UEFNの外の型チェッカーは、この2つを通すので気を付けてください。
+`T{}`にフィールドの値は渡せません（`T{Health := 50}`はV3552）。値を変えたい場合は、作った後に`var`のフィールドを書き換えます。
+
+また、`<concrete>`が自分にも親にも無いclassは、全フィールドにデフォルト値があっても`concrete_subtype(c)`に入りません（UEFNのビルドでV3509）。
+
+開発中のUE6のコンパイラでは、引数の`T{}`も、`<concrete>`の無いclassも通ります。
 
 ## デバイスや@editableとの関係
-`creative_device`は`<concrete>`です。v43系の型チェッカーでは、派生classにデフォルト値の無いフィールドがあるとV3519になります。デフォルト値を書いておきましょう。`@editable`で編集するstructも`<concrete>`にしておきましょう。
+`creative_device`は`<concrete>`です。そのため、自作のデバイスのフィールドには、`@editable`を付けた物も含めてデフォルト値が要ります（V3519）。`component`は`<concrete>`ではないので、`component`を継承したclassでは省けます。
+
+`@editable`で編集するstructも`<concrete>`にしておきましょう。
 
 ## 関連
 [abstract](abstract.md) ／ [castable](castable.md) ／ [editable](editable.md) ／ [subtype](subtype.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

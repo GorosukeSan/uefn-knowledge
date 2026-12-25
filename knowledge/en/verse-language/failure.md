@@ -18,28 +18,37 @@ if (Y := F[X]):                            # called with square brackets
 | `not X`, `logic{}`, `option{}`, both sides of `and` | Allowed |
 | `for (...)` parentheses | Allowed (failing elements are skipped) |
 | Body of a `<decides>` function, `block{}` in an `if` condition | Allowed |
-| Bodies of `for` / `loop`, `case` arms | Not allowed (V3512) |
-| `defer` and `spawn:` bodies, field defaults, class `block:` | Not allowed (V3512) |
+| `then` / `else` of `if`, `for` body, `case` arms, `block{}`, `profile` | Same as outside: allowed in a `<decides>` function, otherwise V3512 |
+| Bodies of `loop`, `defer`, `spawn`, `branch` | Not allowed (V3512), even in a `<decides>` function |
+| Field and constant initializers, class `block:`, parameter defaults | Not allowed (V3512) |
 | Argument outside a failure context, `H(A[0])` | Not allowed (V3512) |
 
+- Where it is not allowed, a nested `if (X := A[0]):` or `A[0] or 0` still works. The exception is field and constant initializers: binding a failable result to a name (`X := A[0]`) is V3512 there, even in an `if` condition. Forms without a name, `A[0] or 0` or `if (A[0])`, compile.
+- In a `<decides>` function, a failure in the parentheses of a `for` skips the element, while a failure in its body fails the whole `for` and the function.
 - Calling a `<decides>` function as `F(X)` is V3511. `F[X]`, `A[I]`, `M[K]`, `X > 1` or `X?` outside a failure context is V3512.
-- `if (true)` and `if (set N = 1)` are V3513.
+- `if (true)` and `if (set N = 1)` are V3513, because nothing in the condition can fail.
 - `<suspends>` and `<decides>` cannot be combined (V3656).
-- `set X = A[5]` (failable right side) is not allowed (V3502); bind first.
-- `return` inside an `if` condition is V3535.
+- `set X = A[5]` (failable right side) is not allowed (V3502); bind first, or make it unable to fail: `set X = A[5] or 0`.
+- `set A[0] = 2` on an array or map element can itself fail. Write `if (set A[0] = 2) {}`.
+- `return` inside an `if` condition is V3535, and `break` is V3658. For `return` in a `<decides>` function, see [decides](decides.md).
 
 ### Rollback
 - Rolled back: local vars, class var fields, array elements and appends, map inserts and updates, replacing an object held in a var.
 - Not rolled back: elapsed time and log output. Output from a failed condition may be prefixed `(Rolling Back)`.
 - Moving a character with `TeleportTo`, or moving an entity, is undone in the same way ([rollback in failure contexts](../uefn/01_VerseLanguage/FailableRollback.md)).
+- Writes made by the `block:` of an object created in the condition are undone too.
 - However deep the call chain, all writes along the way are undone on failure.
+- A `defer` registered before the failure does not run.
+- Until the failure, the new values are visible: `N = 5` succeeds right after `set N = 5`.
 - Only that failure context is undone. A failing inner `if` leaves the successful writes of the outer one.
 - Writes inside `for` parentheses are rolled back per element.
 - A runtime error (`Err()`, converting an oversized value) is not a failure: the program stops instead of taking `else`.
 
 ### Relation to effects
-- A function with only `<decides>` is still no_rollback and cannot be called from `if` (V3512). Add `<computes>`, `<reads>` or `<transacts>` ([effects](effects.md)).
+- A function with only `<decides>` is still no_rollback ("cannot be undone on failure") and cannot be called from `if` (V3512). Add `<computes>`, `<reads>` or `<transacts>` ([effects](effects.md)).
 - Functions with no specifier, `spawn` and `<suspends>` functions cannot be called in a failure context; get the result first, then test it.
+- `GetTargets()` in `for (X : GetTargets())` is in a failure context too. If it has no specifier, bind `Targets := GetTargets()` first.
+- `then` / `else`, the body of a `for` and the right side of `or` are not part of the failure context, so they can call whatever the outside can.
 - UEFN's `Print` is `<transacts>`, so it can appear in an `if` condition.
 
 ## Observed behaviour

@@ -78,7 +78,7 @@ answer_wait_component<public> := class<final_super>(component):
 
 どちらでも同じに動くように、関数の終わりで止まる前提にも、続く前提にも頼らないでください。決まったところで止めたい場合は、branchを書いた関数ごと`race`に入れます。セーブや送信のように最後までやり切りたい処理は、`spawn`で始めます。
 
-`spawn`は、`<suspends>`の付いていない関数やコンストラクタ、モジュールの初期化の中にも書けます。ただし、本体は`<suspends>`の呼び出しでないといけません。`<decides>`の関数を直接spawnすると3511と3538になるので、suspendsのラッパーの中で`if`で処理してから、そのラッパーをspawnします。
+`spawn`は、`<suspends>`の付いていない関数や、指定子の無いコンストラクタの中にも書けます。`<transacts>`の関数や、モジュール直下の定数の初期値（`T:task(void) = spawn{W()}`）では3512です（[spawn](../../verse-language/spawn.md)）。本体は`<suspends>`の呼び出しでないといけません。`<decides>`の関数を直接spawnすると3511と3538になるので、suspendsのラッパーの中で`if`で処理してから、そのラッパーをspawnします。
 
 `<suspends>`の付いていない関数からも、spawnを使えば非同期処理を始められます。失敗する可能性がある式を、ifの条件に書けば使えるのと同じです。spawnを使わずに`Sleep` / `Await` / `race` / `branch`などを直接書くと、v44.10の型チェッカーでは3512になります。
 

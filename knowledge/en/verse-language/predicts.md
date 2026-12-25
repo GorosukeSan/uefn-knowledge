@@ -17,19 +17,36 @@ item := struct<predicts>:
 | Functions (module-level, member, interface) | Yes |
 | `struct<predicts>` | Yes |
 | `class<predicts>` / `interface<predicts>` | No (V3565) |
-| Member vars of a class or struct | Yes |
+| Member vars of a class | Yes |
+| Struct fields, `X<predicts>:int` | Yes. A struct cannot have a `var` (V3607) |
 | Module-level vars, local variables | No (V3604) |
 | Parametric structs, functions, fields | No (V3502) |
 
 ## Rules
 - v43-series compilers reject it (V3593).
-- Calling a function with no specifier, or a `<transacts>` one, from a `<predicts>` function is V3512.
+- Outside `dictate:`, a `<predicts>` function cannot call your own functions that lack `<predicts>` (V3512). This includes `<transacts>`, `<reads>` and `<computes>` ones, so add `<predicts>` to the callee.
 - Outside `dictate:` a normal var can neither be read nor `set` (V3512).
+- Code inside `dictate:` runs only on the server, not on the client.
+- `dictate:` returns no value. `X:int = dictate:` is V3509, and using it as the result of an `:int` function is V3510.
 - An override may add `<predicts>`; removing it is V3532 / V3523.
-- A function with only `<predicts>` is no_rollback. Add `<transacts>` to call it from `if`.
+- A function with only `<predicts>` is no_rollback ("cannot be undone on failure"), so calling it in an `if` condition is V3512. Add `<transacts>` to call it from `if`.
 - `var X<predicts>` can be int, float, logic, enum, option, vector3, transform, class reference or struct. Arrays, maps and strings are V3502.
 - 167 places in the v44.10 digest, including `Print`, math functions such as `Floor`, and transform reads and writes.
 - Predicted code runs several times for one input. Put counting work in `dictate:`.
+
+| In a `<predicts>` function | Outside `dictate:` |
+|---|---|
+| Local `var`s, parameters, module constants | Allowed |
+| `Print`, math functions such as `Floor`, `GetComponent` | Allowed |
+| Creating a `struct<predicts>` | Allowed |
+| Creating your own class, an ordinary struct or `entity{}` | V3512 |
+| `Sleep`, `spawn`, `GetSimulationElapsedTime` | V3512 |
+
+All of them are allowed inside `dictate:`. In a function without `<suspends>`, `spawn` the `Sleep` there.
+
+### Where prediction starts
+- `<predicts>` functions run on the client when they are subscribed to an input event or to `TickEvents.PrePhysics` / `PostPhysics`.
+- Called from a server loop or a device event, they run only on the server.
 
 Use it to show the reaction to input early on the device (movement, visuals). Keep fairness-relevant work such as rewards and damage inside `dictate:`.
 

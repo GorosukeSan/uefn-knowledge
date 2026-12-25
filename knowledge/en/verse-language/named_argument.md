@@ -18,13 +18,30 @@ F(1, ?C := 10)
 | Omitting `?B:int` that has no default | V3509 |
 | Default on a parameter without `?`, `F(B:int = 1)` | V3625 |
 | Same name twice / unknown name | V3628 / V3509 |
-| Overloads differing only in `?B` vs `?C` | V3532 |
+| No value, `F(?B)` | V3509, plus V3506 (V3630 when a variable has that name). Write `?B := B` even then |
+| `?A := 5` for a parameter without `?` | V3509 (`A := 5` passes, but the name is not checked) |
 | Storing `(1, ?B := 3)` in a variable and passing it | V3640 |
+| A tuple for two parameters plus a name, `F(T, ?C := 4)` | V3509 (`F(T)` alone passes; otherwise `F(T(0), T(1), ?C := 4)`) |
+
+Overloads must not both match the same call. Some pairs are only reported at the call:
+
+| Pair | Result |
+|---|---|
+| `F(?B:int)` and `F(?C:int)` | Passes (both required, so the name tells them apart) |
+| `F(?B:int = 1)` and `F(?C:int)` | Passes |
+| `F(?B:int = 1)` and `F(?C:int = 1)` | V3532 (`F()` matches both) |
+| `F()` and `F(?B:int = 1)` | V3532 |
+| `F(A:int)` and `F(A:int, ?B:int = 1)` | The declarations pass, but calling `F(1)` is V3518 (`F(1, ?B := 2)` passes) |
+| `F(?B:int)` and `F(B:int)` | Passes |
+| `F(?B:int)` and `F(?B:string)` | Passes |
+| `F(?B:int, ?C:int)` and `F(?C:int, ?B:int)` | V3532 (order does not count) |
 
 - A default expression may refer to earlier parameters (`?B:int = A * 2`, then `F(4)` gives 8).
-- Omitted defaults are evaluated in declaration order; passed arguments in the order written at the call.
-- `<decides>` functions take them too: `F[1, ?B := 2]`.
-- A named default can be changed by an override.
+- Passed arguments are evaluated first, in the order written at the call. The defaults of omitted ones follow, in declaration order.
+- In a method, a default may also use the instance's fields. It cannot refer to later parameters (V3502). It cannot call `<suspends>` or `<decides>` functions, even when the function itself is `<suspends>` or `<decides>`, nor a function with no specifier, nor a `<transacts>` function when the function is `<computes>` (V3512). Give the called function `<transacts>` or `<computes>`.
+- `<decides>` functions take them too: `F[1, ?B := 2]`. So do `<constructor>` functions and extension methods.
+- An override can change the default value. The actual instance's class decides which default is used, even through a variable of the parent type.
+- An override cannot rename or remove a named parameter, or remove its default (V3523 etc.). It can add one that has a default.
 
 ## Observed behaviour
 - Omitting, partly passing, reordering, and evaluation in call-site order behave the same in a UEFN live session (v44.10).

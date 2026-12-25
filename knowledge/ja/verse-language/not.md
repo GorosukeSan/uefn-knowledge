@@ -29,6 +29,14 @@ RequireNewは、名前の配列にまだ同じ名前が無いときだけ成功�
 
 Toggleのように、logicを反転した値が欲しい場合は`logic{not A?}`の形で書きます。`not Flag`と`?`を抜かして書くことはできません。
 
+`not`が成功したときの値は、`true`ではなく`false`です。次の関数は型チェックを通りますが、Flagが`false`のときに`false`を返します。`logic{}`で包むのを忘れないでください。
+
+```verse
+# 成功しても、返る値はいつもfalse
+IsOff(Flag:logic)<computes><decides>:logic =
+    not Flag?
+```
+
 ## 中でしたことは残りません
 
 `not`の中の`set`は、中が成功しても失敗しても残りません。中で定義した名前も外では使えず、V3506になります。
@@ -39,12 +47,14 @@ Toggleのように、logicを反転した値が欲しい場合は`logic{not A?}`
 | 書いたもの | 結果 |
 |---|---|
 | `not 1`、`not A`（`A:logic`） | V3513（`not A?`と書きます） |
-| 失敗コンテキストの外の`not` | V3512 |
+| [失敗コンテキスト](failure.md)（`if`の条件など）の外の`not` | V3512 |
 | `not`の中で`<suspends>`の関数 | V3512 |
 | `!` | V3100（`and` `or` `not`を使います） |
-| `not`を定義の名前にする | V3100 |
+| `not:int = 1`のように、`not`を定義の名前にする | V3100 |
 
-`not not A?`は書けます。
+`not not A?`は書けます。`A?`と同じときに成功しますが、中の`set`は残りません。書き換えずに「できるかどうか」だけを試したいときに使えます。
+
+`not`が反転するのは、すぐ右の1つだけです。`not A? and B?`は`(not A?) and B?`の意味になるので、全体を反転したいときは`not (A? and B?)`と括弧で囲みます。
 
 ## 関連
 - [and](and.md) / [or](or.md) / [logic](logic.md) / [failure](failure.md)

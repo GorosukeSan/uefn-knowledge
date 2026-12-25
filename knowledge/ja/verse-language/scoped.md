@@ -30,7 +30,9 @@ S<public> := scoped {b}
 
 モジュールは複数指定することもできます。また、`S := scoped {b}`のように名前を付けておけば、`X<S>`と書けます。
 
-付けられるのは、classのメンバー、classの型名、モジュール直下の定義です。
+付けられるのは、classやinterfaceのメンバー、モジュール直下の定義（定数、関数、型、モジュール）、`class<scoped {b}>`のような生成の範囲、`var<scoped {b}> X<public>`のような書き込みの範囲です。structのフィールドには付けられません（V3594）。
+
+`S := scoped {b}`は、モジュール直下にだけ書けます。Sも普通の定義と同じようにinternalになるので、別のモジュールで`<S>`と書いて使う場合は`S<public>`にします。
 
 ## どこから参照できるのか
 
@@ -41,9 +43,36 @@ S<public> := scoped {b}
 | 定義した側のモジュール | 通る |
 | 指定していないモジュール | V3593 |
 
+## 中身まで見えるとは限りません
+`<scoped>`が効くのは、付けた定義そのものだけです。中のメンバーや、外側のモジュールの公開範囲は変わりません。
+
+```verse
+# NG: V3593。Nameはinternalのまま
+vault := module:
+    item<scoped {auditor}> := class:
+        Name:string = "key"
+
+auditor := module:
+    Read(Item:vault.item):string =
+        Item.Name
+```
+
+この場合は、`Name<public>`か`Name<scoped {auditor}>`にします。入れ子のモジュールの中の定義に付けたときも、途中のモジュールが相手から見えないとV3593になります。
+
+## よく出るエラー
+| 書いたもの | 結果 |
+|---|---|
+| 無いモジュール`<scoped {nope}>` | V3506 |
+| モジュールではないもの`<scoped {some_class}>` | V3614 |
+| 空の`<scoped {}>` | V3544 |
+| `<public><scoped {b}>`と並べる | V3543 |
+| 相手のモジュールの中のinternalなモジュール`<scoped {b.c}>` | V3593（cに`<public>`が必要） |
+| classの中で`S := scoped {b}` | V3502 |
+| 関数の中の定義に付ける | V3661 |
+
 ## 公開するコードに使う前に
 
-`<scoped>`を付けた宣言は、v44.10の型チェックとUEFNのビルドを通ります。v44.10のdigestには`<scoped`の宣言がありません。
+`<scoped>`を付けた宣言は、UEFNのビルドを通ります。ただ、v44.10のdigestには`<scoped`の宣言が無いので、標準のAPIから使用例を探すことはできません。
 
 ## 関連
 - [public](public.md) / [internal](internal.md) / [private](private.md)

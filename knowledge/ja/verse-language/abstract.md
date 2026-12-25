@@ -57,9 +57,34 @@ shape := class<abstract>:
 
 abstractでないclassに本体の無いメソッドを書くとV3591です。親の抽象メソッドを実装し忘れた、abstractでない子も、同じV3591になります。子も`<abstract>`にする場合は、実装しなくて大丈夫です。
 
-`<concrete>`との併用はV3632です。`<final>`とは一緒に書けますが、継承も生成もできないclassになります。
+| 書いたもの | 結果 |
+|---|---|
+| 実装側に`<override>`を付け忘れる | V3523 |
+| 実装側でエフェクトを減らす（`<transacts>`→`<computes>`） | 通ります |
+| 実装側でエフェクトを増やす（`<computes>`→`<transacts>`） | V3523、V3532、V3591が同時に出ます |
+| 本体の無い親のメソッドを`(super:)F()`で呼ぶ | V3612 |
+| `<abstract>`なclassを作る`<constructor>`関数 | V3571。子のclassの方に書きます |
+
+## ほかの指定子との組み合わせ
+`<abstract>`は子に引き継がれません。何も付けない子は、抽象メソッドを全部実装していれば、そのまま生成できます。
+
+| 組み合わせ | 結果 |
+|---|---|
+| `<castable>`、`<unique>` | 付けられます |
+| `<final>` | 付けられますが、継承も生成もできないclassになります |
+| `<concrete>` | V3632 |
+| `<concrete>`なclassを継承した子に付ける | V3632 |
+| `component`を直接継承したclassに付ける | `<final_super>`も必要です（V3680） |
+
+4行目で困りやすいのが`creative_device`と`entity`です。どちらも`<concrete>`なので、`class<abstract>(creative_device)`とは書けません。デバイスの共通部分は、interfaceか、デバイスがフィールドに持つ`<abstract>`なclassに分けてあげましょう。
+
+開発中のUE6のコンパイラでは、4行目は通るように変わっています。
 
 ## ほかに知っておくこと
+`<abstract>`なclassにも、デフォルト値の無いフィールドを置けます。値は、子を`square{Color := 1}`のように作るときに渡すか、子の側で`<override>`して決めます。
+
+型としては普通に使えるので、引数や配列の型、`subtype(shape)`や`concrete_subtype(shape)`にも書けます。ただ、`concrete_subtype(shape)`に`shape`自身を入れるとV3509です。
+
 親に本体があるメソッドは、子のoverrideから`(super:)F()`で呼べます。
 
 公開した後に`<abstract>`を外しても互換性は保たれますが、付けると互換性がなくなります（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。

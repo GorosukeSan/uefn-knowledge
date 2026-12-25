@@ -12,16 +12,15 @@ X:void = 2
 ## Rules
 | Code | Result |
 |---|---|
-| `F():void = 1` | Passes (the value is discarded) |
-| `"a"` or `1` to a `void` parameter | Passes |
 | Mixed types in `[]void` | Passes |
-| Putting a `void` value in a variable of another type | V3509 |
+| Putting a `void` value in a variable of another type / returning it | V3509 / V3510 |
+| Putting a `void` value in an `any` variable | Passes |
 | An `int->int` function into `type{_(:int):void}` | Passes |
 | `G():void = F()` where `F` returns `tuple()` | Passes |
 | `void` as a definition name | V3514 |
 
-- Because `void` accepts anything, it cannot be overloaded against other types.
-- An `if` without `else` has the value void.
+- Because `void` accepts anything, a function with a `void` parameter cannot be overloaded with one taking another type (V3532).
+- An `if` without `else` has the value void, so X in `X := if (A?) then 1` is not an int. Write the `else` when you need the value.
 - Use it for procedures, callback types whose result is unused, and `<decides>` functions that need no value.
 
 ## Observed behaviour

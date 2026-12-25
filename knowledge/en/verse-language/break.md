@@ -15,9 +15,19 @@ loop:
 - `break 1` (with a value) is V3508.
 - `break` in the condition itself (failure context) is V3658. It is fine in the `if` body.
 - In nested loops only the inner `loop` is left. `break` in a `case` arm or `block` leaves the enclosing `loop`.
-- Inside `defer` it is V3566, inside `spawn` V3551. A `race` arm cannot break out of an outer `loop` (V3581).
-- The current iteration's `defer` still runs.
-- A `loop` without a wait, `break` or `return` is V3579. `break` cannot be used as a definition name (V3514).
+- Inside `defer` it is V3566, inside `spawn` V3551, inside `branch` V3556. An arm of `race` or `sync` cannot break out of an outer `loop` (V3581). `branch` and `rush` cannot be written in a `loop` at all (V3552).
+- A `loop` written inside a `defer`, `branch`, `race`, `sync` or `rush` can be left with its own `break`.
+- The current iteration's `defer` still runs, except one written after the `break`, which was never scheduled.
+- `break` yields no value, so it can be the else side of a value-producing `if`:
+
+```verse
+loop:
+    X := if (Y := Values[I]) then Y else break
+    set Sum += X
+    set I += 1
+```
+
+- A `loop` without a wait, `break` or `return` is V3579.
 
 ## Observed behaviour
 - v44.10: only the inner loop is left, and `defer` runs.
@@ -45,7 +55,7 @@ break_demo_device := class(creative_device):
 ```
 
 ## Common mistakes
-- Writing `break` in a `for`. Move the condition into the `for` parentheses, or split into a function and [return](return.md).
+- Writing `break` in a `for`. Move the condition into the `for` parentheses, or split into a function and [return](return.md). For just the first match, use [first](for.md#only-the-first-match-first).
 - Trying to return a value with `break`; store it in a `var` first.
 
 ## Related

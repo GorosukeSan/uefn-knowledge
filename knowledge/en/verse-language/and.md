@@ -9,12 +9,12 @@ ExprA and ExprB
 ```
 
 ## Rules
-- Both sides must be failable expressions. `1 and 2` is V3513. For `A:logic`, write `A? and B?`, not `A and B`.
+- The left side must be a failable expression. `1 and 2` and `2 and A[0]` are V3513. The right side may be infallible: `A[0] = 1 and 2` gives 2 when the left succeeds. For `A:logic`, write `A? and B?`, not `A and B`.
 - On success the value is that of the right operand.
 - If the left side fails, the right side is not evaluated.
 - It binds tighter than `or`. Three or more operands can be chained.
-- Names bound inside `and` cannot be used in the body (V3506). Use the comma form `if (A, B):` when you need them.
-- The whole expression is failable, so outside a failure context it is V3512.
+- A name bound on the left can be used on the right: `(X := A[0]) and X > 0`. Names bound inside `and` cannot be used in the body (V3506). Use the comma form `if (A, B):` when you need them.
+- The whole expression is failable, so outside a [failure context](failure.md) such as an `if` condition it is V3512. With a fallback, `(L? and 1) or 2`, it is allowed there.
 - `&&` does not exist (V3100). `and` cannot be used as a definition name (V3514).
 
 ## Observed behaviour

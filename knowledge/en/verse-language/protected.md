@@ -22,8 +22,11 @@ c := class<protected>:
 | Code | Result |
 |---|---|
 | Subclass reading a parent's `<protected>` | Passes |
-| `O.X` from outside, or `b{X := 2}` at construction | V3593 |
-| `c{}` of a `class<protected>` from outside | V3593 (constructing a subclass passes) |
+| Subclass reading `O.X` on another instance of the parent type | Passes |
+| `O.X` from outside, or `b{X := 2}` at construction | V3593 (also inside the same module) |
+| `X<protected>:int` with no default | V3593 (callers could not supply it) |
+| `c{}` of a `class<protected>` from outside | V3593, also inside the same module (constructing a subclass passes) |
+| `struct<protected>`, `interface<protected>` | V3594 |
 | Restating the specifier on an override | V3650 |
 
 - An overridden member stays protected in the subclass.

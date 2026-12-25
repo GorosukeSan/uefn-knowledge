@@ -143,16 +143,16 @@ coin_entitlement := class<concrete>(entitlement):
 |---|---|
 | `type` | 何でも |
 | `subtype(c)` | cの派生 |
-| `castable_subtype(c)` | キャストできる派生（基底は`<castable>`） |
+| `castable_subtype(c)` | `<castable>`の付いた派生（親から引き継いだものも含む。cに付いていなくてもよい） |
 | `castable_concrete_subtype(c)` | キャストできて、concreteな派生 |
 
 エディタで選ばせる場合は名前にconcreteが付く型、実行時の型の判定には名前にcastableが付く型、という使い分けになります。
 
 型引数を取るclass / interface / struct（`holder(t:type) := class:`）も定義できます。interface1(int)とinterface1(float)は別の型です。型引数を取らない型に渡すとエラーになります。
 
-丸括弧の`T(x)`はアップキャスト専用で、ダウンキャストに使うとエラーです。`T[x]`が使えるのはクラスとinterfaceだけで、int・struct・配列には使えません。`container(string)[X]`のようなパラメトリック型はキャスト先にできず、`class<castable>`をパラメトリックにすることもできません。必要なら`int_container := class<castable>(container(int))`のような具体的なサブクラスを作りましょう。
+丸括弧の`T(x)`はアップキャスト専用で、ダウンキャストに使うとエラーです。`T[x]`が使えるのはクラスとinterfaceだけで、int・struct・配列には使えません。`container(string)[X]`のようなパラメトリック型はキャスト先にできず、`class<castable>`をパラメトリックにすることもできません（3678）。`component`のような`<castable>`の付いたクラスを継承して、`my_component(t:type)`の形にするのも同じエラーです（[castable](../../verse-language/castable.md)）。必要なら`int_container := class<castable>(container(int))`のような具体的なサブクラスを作りましょう。
 
-`concrete_subtype`や`castable_concrete_subtype`で持った型から`T{}`で生成できるのは、その型がクラスのフィールドにあるときだけです。引数で受けた型に書くと「is not a macro」になります。作れるのはデフォルト値のままのものだけで、`T{Health := 150}`のような指定はできません。abstractクラスはconcrete_subtypeに入れられず、`subtype([]int)`のような複合型はエイリアスを付けてから使います。
+`concrete_subtype`や`castable_concrete_subtype`で持った型から`T{}`で生成するときは、その型をクラスのフィールドに持たせます。引数で受けた型に直接書くと「is not a macro」になります。作れるのはデフォルト値のままのものだけで、`T{Health := 150}`のような指定はできません。abstractクラスはconcrete_subtypeに入れられず、`K:subtype([]int) = []int`のように、フィールドのデフォルト値へ`[]int`を直接書くと3549になるので、`ints := []int`とエイリアスを付けてから使います。
 
 型パラメータまわりの決まりは次の通りです。
 

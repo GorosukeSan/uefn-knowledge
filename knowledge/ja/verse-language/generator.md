@@ -35,13 +35,32 @@ FindDescendantEntitiesの結果を、`for`で配列に集めてから数えて�
 
 数える、インデックスで取る、何度も使う、のどれかをしたい場合は、先にこうしておきましょう。
 
+要素の型ごとに関数を書きたくない場合は、型を引数から決める形にします。
+
+```verse
+ToArray(Source:generator(t) where t:type):[]t =
+    for (Item : Source) { Item }
+```
+
+最初の1つだけ欲しいときは、配列にしなくても[first](for.md#最初の1つだけ欲しいとき)で取り出せます。
+
 ## そのままではできないこと
 
 `.Length`はV3506、インデックスの`G[0]`はV3509です。配列を`generator`の引数に渡して代用することもできません（V3509）。
 
 自分でgeneratorを作る式もなく、`generator(int){}`はV3506になります。
 
-型の別名は付けられますが、定義の名前には使えません（V3514）。型ごとのくわしい内容は[Verseのgenerator](../verse-api/Verse/generator/README.md)にまとめています。
+| 書いたもの | 結果 |
+|---|---|
+| `for (X : Source, X > 1)` | OK。絞り込みは配列と同じ |
+| `for (I -> X : Source)` | 通るが、Iはインデックスではなく、Xと同じ要素になる |
+| `Items:[]int = Source` | V3509。`for`で集める |
+| `generator(player)`を`generator(agent)`として渡す | OK。逆はできない（V3510など） |
+| `var`、classのフィールド、`?generator(int)` | OK |
+| `@editable`のフィールド | V3604 |
+| `Source1 = Source2`の比較 | V3509 |
+
+`ints := generator(int)`のように、型の別名も付けられます。型ごとのくわしい内容は[Verseのgenerator](../verse-api/Verse/generator/README.md)にまとめています。
 
 ## 関連
 [for](for.md) ／ [array](array.md) ／ [Verseのgenerator](../verse-api/Verse/generator/README.md)

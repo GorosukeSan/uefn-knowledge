@@ -11,11 +11,14 @@
 | Only one expression | V3539 |
 | Fewer than two async expressions | V3538 |
 | In a non-`<suspends>` function | V3512 |
-| Iteration form `sync(I := 1..3): W(I)` | V3552 |
-| `return` in an arm | OK |
+| Iteration form `sync(I := 1..3) { W(I) }` | V3552 |
+| `sync` inside `for` or `loop` | OK |
+| `return` in an arm | OK; V3534 when the sync is the function's return value ([return](return.md)) |
+| `break` in an arm (with an outer loop) | V3581 |
 
 ## Rules
-- The result is a tuple of the arm types (they may differ). If `void` is required it is `void`.
+- The result is a tuple of the arm types (they may differ). As the last expression of a void function it is `void`.
+- When all arms have the same type it can be received as an array, `Results:[]int = sync:`. With mixed types that is V3509 (V3510 as a function's return value).
 - With at least two async arms you may mix in immediate expressions; their values are included.
 - Arms start in written order, each running to its first wait before the next starts.
 - Nothing continues until all arms finish. Results follow written order, not finishing order.

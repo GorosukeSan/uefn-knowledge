@@ -36,7 +36,7 @@ ticketは`<unique>`が付いているので、1枚1枚が別のモノとして�
 ticket := class<unique><allocates>:
 ```
 
-関数・メソッド、class・interface、関数の型に付けられます。
+関数・メソッド、class・struct・interface、関数の型に付けられます。
 
 通常の生成関数なら`<transacts>`で大丈夫です。「新しく作るだけで、既にある状態は読み書きしない関数です」と示したい場合に`<allocates>`を使ってあげます。
 
@@ -44,17 +44,20 @@ ticket := class<unique><allocates>:
 | 書いたもの | 結果 |
 |---|---|
 | `<allocates>`の関数で`var X:int = 0` | 通ります |
-| `<computes>`の関数で`var`の定義 | V3512（'allocates'） |
+| `<allocates>`の関数で、その`var`を読む | V3512（readsがありません） |
+| `<computes>`の関数で`var`の定義 | V3512（allocatesがありません） |
 | `<allocates>`の関数で`set` | V3512（reads・writesがありません） |
 | `class<unique><allocates>`を`<allocates>`の関数で生成 | 通ります |
 | `class<unique><allocates>`を`<computes>`の関数で生成 | V3512 |
-| 指定子の無い`class<unique>`を`<allocates>`の関数で生成 | V3512（classが`<transacts>`扱いになります） |
+| 指定子の無いclass・struct・`class<unique>`を`<allocates>`の関数で生成 | V3512（`<transacts>`扱いになります） |
 | `class<unique><computes>` | V3512（uniqueなclassの生成にはallocatesが必要です） |
 | uniqueでない`class<computes>`を`<allocates>`の関数で生成 | 通ります |
 | `<computes><allocates>` | 書けます |
 | `<transacts>`との併用 | V3565 |
 
 意外なのが`event(int){}`の生成で、`<allocates>`の関数ではV3512になります。eventが`<transacts>`扱いになっているためです。
+
+ローカルの`var`を定義して、書き換えて、読む、という普通の関数には、結局`<transacts>`が必要です。`<allocates>`だけで足りるのは、作ったものをそのまま返す関数くらいです。
 
 間違えやすいのは、`class<unique><computes>`と書いてしまうのと、`<allocates>`があれば`set`もできると考えてしまうことです。
 
