@@ -119,7 +119,7 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 .entry pre mark{color:#fff;background:#6b5710}
 .code__copy{position:absolute;top:.5rem;right:.5rem;width:6rem;height:1.9rem;border:1px solid #3a465c;border-radius:5px;background:#1a2436;color:#cbd5e4;font-size:.75rem;cursor:pointer;opacity:0}
 .code:hover .code__copy,.code__copy:focus-visible{opacity:1}
-@media (hover:none){.code__copy{opacity:1}}
+@media screen and (hover:none){.code{overflow:hidden;padding-top:2.4rem;border-radius:8px;background:#1a2436}.entry .code pre{border-top:1px solid #3a465c;border-radius:0}.code__copy{top:0;right:0;height:2.4rem;border-width:0 0 0 1px;border-radius:0;opacity:1}.code__copy:focus-visible{outline-offset:-3px}}
 .code:has(.code__note) pre{padding-bottom:.35rem;border-radius:8px 8px 0 0}
 .code__note{display:block;padding:0 1.25rem .55rem;border-radius:0 0 8px 8px;background:var(--code-bg);color:#8593a8;font:.7rem/1.4 var(--mono);text-align:right}
 /* verse-color:begin */

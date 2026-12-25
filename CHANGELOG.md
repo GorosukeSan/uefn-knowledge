@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.8 (2026-12-25)
+
+- On touch screens, the copy button has its own bar and no longer covers the first line of code.
+
 ## v0.9.7 (2026-12-25)
 
 - Added icon menus in the header for switching sites and languages.
