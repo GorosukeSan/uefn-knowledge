@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.10.0 (2026-12-25)
+
+- Added a tip of the day to the top page: one know-how or language page per day.
+
 ## v0.9.10 (2026-12-25)
 
 - Rewrote literal translations and unclear terms across the Japanese pages.

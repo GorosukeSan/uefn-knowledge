@@ -165,6 +165,12 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 .cat__title{font-size:1.08rem;font-weight:700;line-height:1.5}
 .cat__count{min-width:4.5rem;color:var(--muted);font-size:.8rem;text-align:right}
 .cat__note{grid-column:2/-1;color:var(--muted);font-size:.88rem;line-height:1.7}
+.today{display:block;height:9.2rem;margin:0 0 3rem;padding:1.1rem 1.25rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;text-decoration:none}
+.today[href]:hover{border-color:var(--accent)}
+.today span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.today__label{color:var(--accent);font-size:.8rem;font-weight:700}
+.today__title{margin:.2rem 0 .3rem;font-size:1.1rem;font-weight:700;line-height:1.6;-webkit-line-clamp:1}
+.today__note{color:var(--muted);font-size:.88rem;line-height:1.7;-webkit-line-clamp:2}
 .section{margin:3.5rem 0 1rem;font-size:1.3rem}
 .section:first-of-type{margin-top:0}
 .tasks a{white-space:normal}
@@ -211,6 +217,7 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
   .searchbox input{padding-right:.5rem;font-size:1rem}
   .searchbox kbd{display:none}
   .cats{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .today{height:12.4rem;margin-bottom:2.25rem}.today__title{-webkit-line-clamp:2}.today__note{-webkit-line-clamp:3}
   .tasks td:first-child{min-width:10em}
   .pager{grid-template-columns:1fr}.pager__next{grid-column:1}
 }
@@ -323,7 +330,7 @@ const REPO = "https://github.com/GorosukeSan/uefn-knowledge";
 const ROOT_DOCS = new Set(["README.md","README.ja.md","AGENTS.md","CONVENTIONS.md","CONVENTIONS.ja.md","CHANGELOG.md","LICENSE"]);
 const UI = {
   ja:{ph:"エラー番号・API・症状で探す",lead:"UEFN と Verse で「何が起きるか・なぜか・どう直すか」を引けるノートです。",
-      notes:"ノウハウ",api:"Verse リファレンス",ue6:"UE6（開発版）",tasks:"困りごとから探す",toc:"このページの内容",chapters:"目次",menu:"目次を開く",close:"目次を閉じる",skip:"本文へ移動",
+      today:"今日の知識",notes:"ノウハウ",api:"Verse リファレンス",ue6:"UE6（開発版）",tasks:"困りごとから探す",toc:"このページの内容",chapters:"目次",menu:"目次を開く",close:"目次を閉じる",skip:"本文へ移動",
       result:"検索結果",allCat:"すべての分類",count:n=>`${n} ページ`,found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,
       none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",
       loading:"読み込んでいます…",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
@@ -332,7 +339,7 @@ const UI = {
       fetchFail:"このページを読み込めませんでした。ファイルを直接開いているときは、zip 版（API ページの .js 入り）を使うか、<code>python -m http.server</code> で開いてください。",
       conv:"書き方の決まり",unofficial:"非公式のノートです。Epic Games とは関係がなく、承認も受けていません。"},
   en:{ph:"Search by error number, API or symptom",lead:"Notes on what happens in UEFN and Verse, why it happens, and how to fix it.",
-      notes:"Know-how",api:"Verse reference",ue6:"UE6 (development branch)",tasks:"Start from your problem",toc:"On this page",chapters:"Contents",menu:"Open contents",close:"Close contents",skip:"Skip to content",
+      today:"Tip of the day",notes:"Know-how",api:"Verse reference",ue6:"UE6 (development branch)",tasks:"Start from your problem",toc:"On this page",chapters:"Contents",menu:"Open contents",close:"Close contents",skip:"Skip to content",
       result:"Search results",allCat:"All categories",count:n=>`${n} pages`,found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,
       none:"No results. Try fewer or different words.",more:"Show more",
       loading:"Loading…",noIndex:"search-index.js is missing. Run tools/build_index.py.",
@@ -342,7 +349,7 @@ const UI = {
       conv:"Writing conventions",unofficial:"Unofficial notes, not affiliated with or endorsed by Epic Games."},
 };
 const BOOKS = [
-  {id:"uefn/01_VerseLanguage",home:"_Index.md",cover:"#1f5fae",ja:["Verse 言語","失敗と巻き戻し、エフェクト指定子、並行処理、イベント、永続化、型の設計、エラー番号。"],en:["Verse language","Failure and rollback, effect specifiers, concurrency, events, persistence, type design, error codes."]},
+  {id:"uefn/01_VerseLanguage",home:"_Index.md",cover:"#1f5fae",ja:["Verse 言語","失敗とロールバック、エフェクト指定子、並行処理、イベント、永続化、型の設計、エラー番号。"],en:["Verse language","Failure and rollback, effect specifiers, concurrency, events, persistence, type design, error codes."]},
   {id:"uefn/02_SceneGraphDesign",home:"_Index.md",cover:"#2b6e53",ja:["Scene Graph の設計","entity と component の組み方、ライフサイクル、イベントの届け方、実行時の生成。"],en:["Scene Graph design","Structuring entities and components, lifecycle, event routing, runtime spawning."]},
   {id:"uefn/03_UI_Presentation",home:"_Index.md",cover:"#8a3b52",ja:["UI と演出","UMG、Verse だけの UI、入力、カメラ、アニメーション、音、VFX。"],en:["UI and presentation","UMG, Verse-only UI, input, cameras, animation, audio, VFX."]},
   {id:"uefn/04_Gameplay_Platform",home:"_Index.md",cover:"#5a4a9c",ja:["ゲームプレイ","プレイヤーとラウンド、体力、アイテム、仕掛け、NPC、セーブ、公開。"],en:["Gameplay and platform","Players and rounds, health, items, devices, NPCs, saving, publishing."]},
@@ -529,7 +536,7 @@ function setView(name){
 
 // ---------- top page
 function renderHome(){
-  setView("home"); current = null; document.title = "UEFN Knowledge"; $("#main").innerHTML = homeHtml();
+  setView("home"); current = null; document.title = "UEFN Knowledge"; $("#main").innerHTML = homeHtml(); fillToday();
 }
 function homeHtml(){
   const t = UI[lang], counts = new Map();
@@ -537,10 +544,29 @@ function homeHtml(){
   const top = BY_PATH.get(lang + "/README.md");
   const table = top === undefined ? "" : (md2html(PAGES[top].md, PAGES[top].path).match(/<div class="table">[\s\S]*?<\/div>/) || [""])[0];
   return `<h1 class="sr-only">UEFN Knowledge</h1>
+    <a class="today" id="today"><span class="today__label">${t.today}</span><span class="today__title"></span><span class="today__note"></span></a>
     ${[[["uefn/"], t.notes], [["verse-"], t.api], [["ue6/"], t.ue6]].map(([head, name]) => `<h2 class="section">${name}</h2><ul class="cats">${BOOKS.filter(b => b.id.startsWith(head[0])).map(b => `<li><a class="cat" style="--cover:${b.cover}" href="${url(lang + "/" + b.id + "/" + b.home)}">
       <span class="cat__title">${esc(b[lang][0])}</span><span class="cat__count">${counts.has(b.id) ? t.count(counts.get(b.id)) : ""}</span>
       <span class="cat__note">${esc(b[lang][1])}</span></a></li>`).join("")}</ul>`).join("")}
     ${table ? `<h2 class="section">${t.tasks}</h2><div class="tasks">${table}</div>` : ""}`;
+}
+
+// One know-how or language page a day, the same one for everybody on that date. The step visits every page once before any comes back
+function todayPage(){
+  const list = PAGES.filter(p => p.lang === lang && !p.index && /^..\/(uefn|verse-language)\//.test(p.path)).sort((a, b) => a.path < b.path ? -1 : 1), n = list.length;
+  if (!n) return null;
+  const now = new Date(), day = Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5), gcd = (a, b) => b ? gcd(b, a % b) : a;
+  let step = Math.max(1, Math.round(n * .618)); while (gcd(step, n) > 1) step++;
+  return list[day * step % n];
+}
+async function fillToday(){
+  const box = $("#today"), p = box && todayPage(); if (!p) return;
+  const note = box.querySelector(".today__note");
+  box.href = url(p.path); box.querySelector(".today__title").textContent = bare(p.title); note.textContent = bare(p.summary || "");
+  if (SITE && !p.summary) try {          // the hosted site loads titles only, so the summary comes from the page itself
+    const page = new DOMParser().parseFromString(await (await fetch(box.href)).text(), "text/html");
+    p.summary = page.querySelector('meta[name="description"]')?.content || ""; note.textContent = p.summary;
+  } catch (e) {}
 }
 
 // ---------- search results
@@ -1501,7 +1527,7 @@ function route(){
   if (document.activeElement !== $("#q")) $("#q").value = h.get("q") || "";
   if (!PAGES.length){ setView("home"); $("#main").innerHTML = `<p class="empty">${UI[lang].noIndex}</p>`; return; }
   if (p){ renderDoc(p, heading, q, y); first = false; return; }
-  if (SITE && first && !q){ setView("home"); first = false; return; }
+  if (SITE && first && !q){ setView("home"); first = false; fillToday(); return; }
   first = false; shown = 30;
   if (q) renderSearch(q); else renderHome();
   scrollTo(0, y ?? 0);
