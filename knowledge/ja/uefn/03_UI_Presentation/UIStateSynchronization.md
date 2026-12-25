@@ -38,7 +38,7 @@ coin_source<public> := class:
 CoinMessage<localizes>(Amount:int):message = "Coins: {Amount}"
 CoinsNone<localizes>:message = "Coins: 0"
 
-# 画面側: 取り直す → 表示 → 通知を待つ。閉じた知らせと race で競わせる
+# 画面側: 取り直す → 表示 → 通知を待つ。閉じた知らせも race で一緒に待つ
 coin_view<public> := class:
     var Text<public>:message = CoinsNone
 
@@ -51,11 +51,11 @@ coin_view<public> := class:
                 Source.Changed.Await()                 # 知らせの中身は使わない
 ```
 
-持ち主のcoin_sourceが値と「変わった」の知らせを持っていて、画面側のcoin_viewがそれを待っています。大事なのは、通知に載った値をそのまま表示しないことです。通知を受けたら、大元の値を読み直して表示します。
+持ち主のcoin_sourceが値と「変わった」の知らせを持っていて、画面側のcoin_viewがそれを待っています。大事なのは、通知に載った値をそのまま表示しないことです。通知を受けたら、持ち主の値を読み直して表示します。
 
 ループは「取り直す → 表示 → 通知を待つ」の順にして、待機の直前で必ず取り直します。通知をそのまま表示していると、途中の通知を1つ落としただけで、表示がずれたままになります。
 
-通知待ちは、ラウンド単位の`race`で止めます。例ではClosedの知らせと競わせているので、閉じている画面は通知を受けても開きません。
+通知待ちは、ラウンド単位の`race`で止めます。例ではClosedの知らせも一緒に待っているので、閉じている画面は通知を受けても開きません。
 
 ### 2. 順序: 「表示イベント」→「状態通知」
 
@@ -63,14 +63,14 @@ coin_view<public> := class:
 
 場所に入ったときなどの入場イベントには、現在の状態も載せてあげましょう。途中の通知を取りこぼしていても、正しく表示されます。
 
-### 3. 同フレームの「戻し」に勝つには1フレーム遅らせる
+### 3. 同じフレームで元に戻されるときは、1フレーム遅らせる
 
 （型チェック済み・v44.00）
 ```verse
 using { /Fortnite.com/Playspaces }
 using { /Verse.org/Simulation }
 
-# 同フレームの「戻し」に勝つ: 1 フレーム待ち、まだ対象かを再確認してから隠す
+# 同じフレームで元に戻されるのを避ける: 1 フレーム待ち、まだ対象かを再確認してから隠す
 hud_hider<public> := class:
     var HudVisible<public>:logic = true
     var IsInArea<public>:logic = true   # 場所にいる間は true。出たら false にする
@@ -118,8 +118,8 @@ hud_visibility<public> := class:
 
 要因ごとのフラグを集めておいて、`RefreshVisible()`で「どれか1つでも隠す理由があれば隠す」と判定します。要因ごとに直接SetVisibleを呼ぶと、ある理由が終わったときに、まだ隠したい別の理由まで解除されます。
 
-「開いているUIの数」を基底で数えておくと、「他のUIが0のときだけメインHUDの入口を出す」のような条件にも使えます（[プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)の6）。
+「開いているUIの数」を基底クラスで数えておくと、「他のUIが0のときだけメインHUDの入口を出す」のような条件にも使えます（[プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)の6）。
 
 ## 関連
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)
 - [ロジックと見た目の分離](PresentationDecoupling.md)

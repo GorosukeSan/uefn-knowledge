@@ -19,7 +19,7 @@ Wait(S:settings)<suspends>:int =
     Count
 ```
 
-先頭の`using { /Verse.org/Simulation }`で、モジュールの名前を修飾なしで書けるようになります。ここでは`Sleep`を使うために必要です。型名の`task`を書きたい場合は、`/Verse.org/Concurrency`の方を足します。
+先頭の`using { /Verse.org/Simulation }`で、モジュールの中の名前を、前にモジュール名を付けずに書けるようになります。ここでは`Sleep`を使うために必要です。型名の`task`を書きたい場合は、`/Verse.org/Concurrency`の方を足します。
 
 Waitの中の`using{S}`は、関数の中でローカルの値を指定する書き方です。こうすると、`Delay`と`Count`を`S.`なしで読めます。
 
@@ -49,7 +49,7 @@ Alias := import(/Verse.org/Simulation)
 | 子モジュールを親より先に書く | V3506（`using { P.C }`とまとめて書いてもよい） |
 | 定義の名前に`using` | V3514 |
 
-名前が衝突する場合は、無理に`using`せず、修飾して書くのがオススメです。
+名前が衝突する場合は、無理に`using`せず、前にモジュール名を付けて書くのがオススメです。
 
 ## 関連
 - [module](module.md) / [local](local.md)

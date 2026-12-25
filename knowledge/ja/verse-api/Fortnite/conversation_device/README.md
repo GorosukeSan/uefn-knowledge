@@ -38,7 +38,7 @@ quest_villager_device := class(creative_device):
             _ => {}
 ```
 
-グラフの作り方と、最初につまずきやすい所は[従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)にあります。
+グラフの作り方と、最初につまずきやすい所は[クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)にあります。
 
 ### コードから話しかけさせる
 `InitiateConversation(Agent)`を呼ぶと、インタラクトを待たずに会話が始まります。始められない状態の人には何も起きないので、始まらなかったときに別のことをしたい場合は、先に`CanInitiateConversation[Agent]`で調べます。

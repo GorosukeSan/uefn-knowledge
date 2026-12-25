@@ -5,7 +5,7 @@
 
 ## デバイス参照でつまずく所
 
-`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが確率的に取れません。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、黙って失敗しました（v43.00）。componentの`OnSimulate`の先頭から呼んでも同じでした（v44.10、4回）。直接呼んでも、開始済みラウンドのサブスクライブで即時に呼んでも起きます。
+`OnBeginSimulation`がデバイスの初期化より先に走ると、DBNOデバイスなどが取れないことがあります。`@editable`で持ったデバイス参照も同じです。`OnBeginSimulation`から呼んだ`npc_spawner_device.SpawnAt`が、エラーも出ずに失敗しました（v43.00）。componentの`OnSimulate`の先頭から呼んでも同じでした（v44.10、4回）。直接呼んでも、開始済みラウンドのサブスクライブで即時に呼んでも起きます。
 
 Scene Graphのcomponentでは、`@editable`でレベルのデバイスを選べない、割り当てが保存されない、ということがありました。MCPで書けるデバイス参照も、非オプション型の`@editable`だけです。
 
@@ -23,9 +23,9 @@ v44.10で試すと、`OnBeginSimulation`から呼んでも`OnSimulate`の先頭�
 
 イベントのSubscribeだけなら、`OnSimulate`の先頭で構いません。
 
-特にラウンドサブスクライブは注意が必要です。`SubscribeRoundStarted`は、開始済みならすぐに実行されます。`OnBeginSimulation`でサブスクライブすると、デバイスが未初期化のままコールバックが走ってしまいます。`OnSimulate`でサブスクライブすれば、渡した関数の中でデバイスを呼べます。
+特にラウンド開始のサブスクライブは注意が必要です。`SubscribeRoundStarted`は、開始済みならすぐに実行されます。`OnBeginSimulation`でサブスクライブすると、デバイスが未初期化のままコールバックが走ってしまいます。`OnSimulate`でサブスクライブすれば、渡した関数の中でデバイスを呼べます。
 
-デバイス以外の、ほかのentityやPlayspaceを取る時点は、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の1を見てください。
+デバイス以外の、ほかのentityやPlayspaceを取る時点は、[初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の1を見てください。
 
 ### 1. タグ検索＋短い間隔のリトライ（suspendsの中で）
 
@@ -57,7 +57,7 @@ zone_device_tag := class(tag){}
 
 zone_user_device := class(creative_device):
 
-    # 呼び出し側: suspends の文脈（例: creative_device の OnBegin）で待ち、成功してから使う
+    # 呼び出し側: <suspends> の関数の中（例: creative_device の OnBegin）で待ち、成功してから使う
     OnBegin<override>()<suspends>:void =
         Result := Self.FindDeviceWithRetry(zone_device_tag)
         if (Device := Result.GetSuccess[]):
@@ -95,7 +95,7 @@ zone_user_device := class(creative_device):
 | `V` | Verse製デバイス |
 | `N` | 直接の参照は無いが、Verseの仕組みと組で動く |
 
-アウトライナーでは`System/<機能>`フォルダに集めます。参照方法を変えたら名前も変えましょう。デバイスではないアクタには付けません。
+アウトライナーでは`System/<機能>`フォルダに集めます。参照方法を変えたら名前も変えましょう。デバイスではないアクターには付けません。
 
 ### 4. 「必須エディタ設定の表」と読み取り専用の確認
 
@@ -108,7 +108,7 @@ zone_user_device := class(creative_device):
 ### 5. MCPでデバイスを置いて設定する手順
 
 1. `DeviceToolset.PlaceDevice`でデバイスを置く。
-2. 返ったActorに、見本デバイスから写した設定を`set_device_values`で入れる。
+2. 返ったActorに、見本デバイスからコピーした設定を`set_device_values`で入れる。
 3. ラベルとフォルダを設定する。
 4. 値を読み戻して、一致を確認する。
 
@@ -152,7 +152,7 @@ busy_marker_device := class(creative_device):
 
 ## やってしまいがちなこと
 
-`OnBeginSimulation`で一度だけ探すと、失敗したときに無言で機能が止まります。そこや、そこで始めたラウンドサブスクライブから`@editable`のデバイスを呼ぶと、初期化前で失敗するので、`OnSimulate`で始めたラウンドサブスクライブの関数へ移してください。
+`OnBeginSimulation`で一度だけ探すと、失敗したときにエラーも出ずに機能が止まります。そこや、そこで始めたラウンド開始のサブスクライブから`@editable`のデバイスを呼ぶと、初期化前で失敗するので、`OnSimulate`で始めたサブスクライブの関数へ移してください。
 
 「ビルドが通った」ことは、配置や設定が正しい根拠になりません。仕組みを複製した後は、参照先の確認も忘れないようにしましょう。
 

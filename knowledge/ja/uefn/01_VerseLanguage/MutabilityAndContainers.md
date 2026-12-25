@@ -9,7 +9,7 @@
 ### 1. 値型と参照型
 | 種類 | 代入・引数・格納 | 例 |
 |---|---|---|
-| struct・配列・map・タプル | コピー（以後独立） | `Y := X[0]`で取り出したmapは、後で`set X[0][K] = ...`しても変わらない |
+| struct・配列・map・タプル | コピー（以後は別々の値） | `Y := X[0]`で取り出したmapは、後で`set X[0][K] = ...`しても変わらない |
 | class | 参照を共有 | `array{C, C}`の片方のvarフィールドを変えると両方に見える |
 
 `set A[0] = 3`は、内部では新しい配列を作っています。プレイヤーごとの進行のような共有したい状態はclass、スナップショットとして渡したい値はstructにしましょう。
@@ -48,12 +48,12 @@ progress_manager<public> := class:
 ```
 （型チェック済み・v44.00）
 
-### 2. 更新できるかは「経路のすべて」で決まる
+### 2. `set`できるかは、途中の変数やフィールドの`var`でも決まる
 classのフィールドを変えられるかは、クラス定義の`var`で決まります。var変数に入れても、varでないフィールドは`set`できません。逆に、varでない変数でもvarフィールドは変えられます。
 
 `set A.B.C = 1`のような入れ子の更新は、途中の変数やフィールドが全部varでないとエラーになります。
 
-`var S:my_struct`のフィールドを`set S.X = ...`するには、structに`<computes>`が必要です（効果付きのstructはエラーになります）。varのstructは深いところまで可変なので、入れ子のstructや配列のフィールドも`set`できます。
+`var S:my_struct`のフィールドを`set S.X = ...`するには、structに`<computes>`が必要です（エフェクト付きのstructはエラーになります）。varのstructは中身もすべて書き換えられるので、入れ子のstructや配列のフィールドも`set`できます。
 
 タプルの要素は`set`できないので、`set T = (70, T(1))`のように丸ごと置き換えます。よく更新するなら、タプルよりstructがオススメです。
 
@@ -71,30 +71,30 @@ varを読むには`<reads>`、`set`するには`<reads><writes>`（実質`<trans
 
 `Find`、`RemoveFirstElement`、`Remove`、`ReplaceFirstElement`、`ReplaceElement`、`Insert`、`Slice`は失敗する可能性があるので`[]`で呼びます。`RemoveAllElements`、`ReplaceAllElements`、`ReplaceAll`、`Concatenate`は失敗しません。どれも新しい配列を返して、元の配列は変わりません。
 
-`Slice[開始, 終了)`は終了を含みません。負の数や範囲外、開始が終了より大きい場合は失敗し、開始と終了が同じなら空の配列です。
+`Slice[開始, 終了]`の結果に、終了のインデックスの要素は含まれません。負の数や範囲外、開始が終了より大きい場合は失敗し、開始と終了が同じなら空の配列です。
 
 末尾から取り出すには、`Last[]`（空なら失敗）と`Last[OffsetFromLast]`が使えます。後者は、`Length <= OffsetFromLast`か負の値だと失敗します。`[1,2,3].Last[]`は3、`Last[1]`は2で、空の配列と`Last[3]`は失敗します（名前の衝突には注意してください。→ [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。これはv43.00で追加されたもので（v42まではありませんでした）、`Insert[]`とモジュール関数の`Concatenate(Arrays:[][]t)`もv43のdigestにあります。
 
 並べ替えは標準の`SortBy(Array, Less)`です（安定ソート、`/UnrealEngine.com/Temporary`）。`Less`は`<computes><decides>`で、「Leftを先に置くなら成功」にします。シャッフルは`Shuffle(Input)<transacts>`です。
 
-配列から1つ無作為に選ぶだけなら、毎回全体を並べ替える`Shuffle(A)[0]`ではなく、`A[GetRandomInt(0, A.Length - 1)]`を使いましょう。また、mapから1キー消す処理をループの中で`ConcatenateMaps`で書くとO(n²)になります。1件の削除は、[失敗式の小さなイディオム](FailableIdioms.md)の4のforで作り直す形を1回だけにします。
+配列からランダムに1つ選ぶだけなら、毎回全体を並べ替える`Shuffle(A)[0]`ではなく、`A[GetRandomInt(0, A.Length - 1)]`を使いましょう。また、mapから1キー消す処理をループの中で`ConcatenateMaps`で書くとO(n²)になります。1件の削除は、[失敗する可能性がある式の定番の書き方](FailableIdioms.md)の4のforで作り直す形を1回だけにします。
 
 空の`array{}`や`map{}`は型注釈から要素の型を決めるので、注釈が無いと型が決まりません。
 
 `FindCreativeObjectsWithTag`などが返す`generator(...)`には、`Length`もインデックスもありません（3506）。数えるときはforの中で数えるか、`for (X : G) do X`で配列にしてから使います。配列を`generator`として渡すこともできません。
 
-モジュール直下の定数に`array{ some_struct{...} }`は書けません（3512）。structの配列は関数の中で組み立てて返してあげます。その関数はforの節や失敗コンテキストの外で呼んで、結果をローカルに受けてから使ってください。
+モジュール直下の定数に`array{ some_struct{...} }`は書けません（3512）。structの配列は関数の中で組み立てて返してあげます。その関数はforの条件や失敗コンテキストの外で呼んで、結果をローカルに受けてから使ってください。
 
 ### 5. map
 `set M[K] = V`は、無いキーなら追加、あるキーなら位置を変えずに更新します。`set M[K] += V`はキーが無いと失敗します。参照しただけではキーは追加されません。`set M[A][B] = 1`のような入れ子は、途中のキーが無いと全体が失敗します。
 
-キーを1つ消すAPIは、v44.10のdigestにもありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [失敗式の小さなイディオム](FailableIdioms.md)の4）。
+キーを1つ消すAPIは、v44.10のdigestにもありません。`for (K -> V : M, K <> Target)`で新しいmapを作りましょう（→ [失敗する可能性がある式の定番の書き方](FailableIdioms.md)の4）。
 
 繰り返しは挿入した順です。キーと値が同じでも、順番が違うmapは`=`で一致しません。`ConcatenateMaps(A, B)`は、Bの値が優先されます。
 
-キーにできるのはcomparableな型です。普通のclassやinterfaceはキーにできませんが、`<unique>`を付ければ同一性で使えます。配列とmapは、string以外キーにできません。struct（全フィールドが使えるキー型）、タプル、enum、optionは指定できます。
+キーにできるのはcomparableな型です。普通のclassやinterfaceはキーにできませんが、`<unique>`を付ければ使えます（同じインスタンスかどうかで比べられます）。配列とmapは、string以外キーにできません。struct（全フィールドが使えるキー型）、タプル、enum、optionは指定できます。
 
-mapは共変なので`[dog]int`を`[animal]int`として扱えますが、上位の型のキーで`set`はできません。プレイヤーを`agent`型で持っていると`[player]`のmapに書き込めないので、キャストしてから書いてあげます。
+`[dog]int`のmapは`[animal]int`としても扱えますが（共変）、親の型のキーで`set`はできません。プレイヤーを`agent`型で持っていると`[player]`のmapに書き込めないので、キャストしてから書いてあげます。
 
 ```verse
 using { /Verse.org/Simulation }
@@ -108,7 +108,7 @@ queue_board<public> := class:
     Join<public>(ID:int):void =
         set Queue += array{ID}
 
-    # 範囲外があり得る書き換えは if で受ける
+    # 範囲外になる可能性がある書き換えは if で受ける
     Replace<public>(Index:int, ID:int):void =
         if (set Queue[Index] = ID) {}
 
@@ -138,7 +138,7 @@ queue_board<public> := class:
 
 引数が複数ある関数にタプルを1つ渡すと、展開されます。`[]t`を1つ取る関数は`Sum(1, 2, 3)`のように呼べます。
 
-`<allocates>`が必要になるのは、`<unique>`なクラスやvarフィールドを含む値（同一性を持つ値）を作るときです。同じ引数で2回作っても`=`で一致しません。
+`<allocates>`が必要になるのは、`<unique>`なクラスやvarフィールドを含む値（作るたびに別物になる値）を作るときです。同じ引数で2回作っても`=`で一致しません。
 
 ### 8. 範囲`..`
 `1..5`は5を含み、`5..1`は0回です。範囲はintだけで、`for`のような繰り返しの中でしか使えません。変数に入れたり引数で渡したりするとエラーになります。
@@ -148,6 +148,6 @@ queue_board<public> := class:
 
 ## 関連
 - [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)
-- [失敗式の小さなイディオム](FailableIdioms.md)
+- [失敗する可能性がある式の定番の書き方](FailableIdioms.md)
 - [weak_mapのキー選び](WeakMapScopes.md)
 - [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)

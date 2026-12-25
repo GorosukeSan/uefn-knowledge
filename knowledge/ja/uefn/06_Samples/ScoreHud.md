@@ -15,7 +15,7 @@ using { /Verse.org/Simulation }
 # 画面の右上に、自分の得点を出す
 score_hud_device := class(creative_device):
 
-    # 鳴るたびに、鳴らした人へ 1 回分の点を足す
+    # 作動するたびに、作動させた人へ 1 回分の点を足す
     @editable
     ScoreTrigger:trigger_device = trigger_device{}
 
@@ -96,8 +96,8 @@ score_hud_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. 参加・退出・triggerの3つをサブスクライブし、すでにいる人にも画面を作ります。
-2. triggerが鳴ると、鳴らした人の`Scores`に点を足します。
+1. 参加・退出・トリガーの3つをサブスクライブし、すでにいる人にも画面を作ります。
+2. トリガーが作動すると、作動させた人の`Scores`に点を足します。
 3. 足した後、その人の文字だけを`SetText`で書き換えます。
 4. 抜けた人の分は、2つのmapから外します。
 
@@ -109,7 +109,7 @@ score_hud_device := class(creative_device):
     var Scores:[player]int = map{}
     var Labels:[player]text_block = map{}
 ```
-1つの`text_block`を全員で使い回すと、誰かの点が全員の画面に出ます。部品は親を1つしか持てないので、下地ごと人数分作ります。キーが`player`なのは、相手が体ではなく「画面の持ち主」だからです。リスポーンしても同じキーで引けます。
+1つの`text_block`を全員で使い回すと、誰かの点が全員の画面に出ます。部品は親を1つしか持てないので、下地ごと人数分作ります。キーが`player`なのは、相手がキャラクターではなく「画面の持ち主」だからです。リスポーンしても同じキーで取り出せます。
 
 画面に足すのは`Label`を包んだ外側の`canvas`なので、中の`Label`を覚えておかないと後で文字を書き換えられません。`SetText`で済むので、部品は作り直しません。
 
@@ -117,9 +117,9 @@ score_hud_device := class(creative_device):
 ```verse
         if (not Labels[Player], PlayerUI := GetPlayerUI[Player]):
 ```
-`OnPlayerAdded`は、参加の知らせと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加の知らせが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Labels[Player]`で受け止めます。サブスクライブと`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+`OnPlayerAdded`は、参加のイベントと、`OnBegin`で今いる人を回す`for`の両方から呼ばれます。参加のイベントが同じ人で2回届いた例もあるので、何度呼ばれても1つしか作らないように`not Labels[Player]`で防ぎます。サブスクライブと`for`の間に待ちが無ければ、どちらを先に書いても取りこぼしは起きません（[参加とラウンド](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
-「もう作ってある」と「画面が取れない」は、どちらも何もしないので、同じ条件に並べています。作った後の`AddScore(Player, 0)`は、0点を足して表示を通すためのものです。点を先に持っていた人にはその値が出ます。
+「もう作ってある」と「画面のUIを取得できない」は、どちらも何もしないので、同じ条件に並べています。作った後の`AddScore(Player, 0)`は、0点を足して表示を通すためのものです。点を先に持っていた人にはその値が出ます。
 
 ### 点の記録と表示は、条件を分ける
 ```verse
@@ -185,14 +185,14 @@ mapへの書き込みは失敗する可能性がある式なので、`if`など�
 超えた瞬間の1回だけ知らせます。勝敗の処理は、このイベントを受ける側に置きます。
 
 ## 気をつけること
-triggerをデバイスから直接鳴らすと、鳴らした人がいないことがあります。そのときは点を足しません。
+ほかの仕掛けからトリガーを直接作動させると、作動させた人がいないことがあります。そのときは点を足しません。
 
 得点はこのセッションの中だけです。次のセッションに残すには、セーブが必要です。
 
-同じ画面にほかのHUDも出す場合は、場所が重ならないようにしてください（[Widgetの重なりと表示](../03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
+同じ画面にほかのHUDも出す場合は、場所が重ならないようにしてください（[重ね表示と表示切替](../03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
 
 参加した直後に`GetPlayerUI`が失敗すると、その人には得点が出ません。出ないことがあるなら、少し待ってから`OnPlayerAdded`をもう一度呼んでください。
 
 ## 関連
-- [プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)
-- [残り時間の表示](CountdownHud.md)
+- [プレイヤー単位Widgetの基底クラス](../03_UI_Presentation/PlayerWidgetLifecycle.md)
+- [残り時間を画面の上に出す](CountdownHud.md)

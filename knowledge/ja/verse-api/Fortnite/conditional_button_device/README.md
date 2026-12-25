@@ -150,5 +150,5 @@ conditional_button_device<public> := class<concrete><final>(creative_device_base
 | `IsHoldingItem` | `Agent`が登録したアイテムを手に持っていれば成功する。番号を渡すと、その品だけを調べる。 |
 
 ## 関連
-- [従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
 - [条件付きボタンのショップ（learn.gorosuke.net）](https://learn.gorosuke.net/device/signal/conditional-button/)

@@ -1,21 +1,21 @@
 # Verse APIの変更履歴
 
-> 要約: UEFN v43.00からv44.10までに、digest（Epicが公開しているAPIの宣言）で増えた物・消えた物・変わった物を版ごとにまとめる。
+> 要約: UEFN v43.00からv44.10までに、digest（Epicが公開しているAPIの宣言）で増えた物・消えた物・変わった物をバージョンごとにまとめる。
 > 対象: UEFN v43.00〜v44.10
 
 ## 使いどころ
-版を上げてビルドが通らなくなったら、上げた先の版の「消えた宣言」と「変わった宣言」を見ます。名前が消えたのか、引数や型が変わったのかが分かります。
+バージョンを上げてビルドが通らなくなったら、新しいバージョンの「消えた宣言」と「変わった宣言」を見ます。名前が消えたのか、引数や型が変わったのかが分かります。
 
-新しい版で作れるようになった物を探すときは、「増えた宣言」を見てください。「実験的」と書いた物は`@experimental`が付いていて、公開する島では使えません。
+新しいバージョンで作れるようになった物を探すときは、「増えた宣言」を見てください。「実験的」と書いた物は`@experimental`が付いていて、公開する島では使えません。
 
 コードの直し方は、[Verse APIの移行](../uefn/01_VerseLanguage/VersionMigration.md)と[ゲームプレイAPIの移行](../uefn/04_Gameplay_Platform/ApiVersionMigration.md)で説明しています。ここには載せていない言語側の変更も、そちらにあります。
 
-| 版 | 大きな変更 | 消えた宣言 |
+| バージョン | 大きな変更 | 消えた宣言 |
 | --- | --- | --- |
 | [v44.10](#v4410) | `timer`の残り時間とイベント、`timeline`、`<predicts>`の追加 | なし |
-| [v44.00](#v4400) | カメラとHealthPipelineが正式版、移動の部品とコスメ、ハンドル型 | あり |
+| [v44.00](#v4400) | カメラとHealthPipelineが正式版、移動のcomponentとコスメティック、ハンドル型 | あり |
 | [v43.12](#v4312) | 宣言の変更なし | なし |
-| [v43.10](#v4310) | Perception、LootPools、カメラの部品 | あり |
+| [v43.10](#v4310) | Perception、LootPools、カメラモディファイア | あり |
 | [v43.00](#v4300) | `event`のサブスクライブ、`timer`、クエストの作り直し | あり |
 
 ## v44.10
@@ -50,7 +50,7 @@
 [`creative_device`](Fortnite/creative_device/README.md)には`@predicts_compatible`が付きました。
 
 ## v44.00
-カメラ、体力、移動まわりで名前が変わった物が多い版です。上げる前に「消えた宣言」を見ておくと、直す量の見当がつきます。
+カメラ、体力、移動まわりで名前が変わった物が多いバージョンです。上げる前に「消えた宣言」を見ておくと、直す量の見当がつきます。
 
 ### 消えた宣言
 | 消えた宣言 | 代わり |
@@ -80,7 +80,7 @@
 
 次の物は`@experimental`が外れて、公開する島でも使えるようになりました。
 
-- Scene Graphのカメラ: [`camera_component`](Verse/camera_component/README.md)、[`camera_director_component`](Verse/camera_director_component/README.md)と、`fort_`で始まるカメラの部品
+- Scene Graphのカメラ: [`camera_component`](Verse/camera_component/README.md)、[`camera_director_component`](Verse/camera_director_component/README.md)と、`fort_`で始まるカメラモディファイア
 - 体力: [`health_component`](UnrealEngine/health_component/README.md)をはじめとする`HealthPipeline`と`FortHealthPipeline`
 - 移動: [`fort_locomotion_component`](Fortnite/fort_locomotion_component/README.md)、[`fort_crouch_component`](Fortnite/fort_crouch_component/README.md)、[`fort_jump_component`](Fortnite/fort_jump_component/README.md)、[`fort_glide_component`](Fortnite/fort_glide_component/README.md)、[`fort_skydive_component`](Fortnite/fort_skydive_component/README.md)、[`fort_swim_component`](Fortnite/fort_swim_component/README.md)、[`fort_down_but_not_out_component`](Fortnite/fort_down_but_not_out_component/README.md)
 - [`modifier`](Verse/modifier/README.md)と[`modifier_stack`](Verse/modifier_stack/README.md)
@@ -101,7 +101,7 @@
 | `MakeEntityHandle`（実験的） | entityからハンドルを作る |
 | [`input_event`](Verse/input_event/README.md)、[`InputPriorities`](Verse/InputPriorities/README.md)、[`player_input`](Verse/player_input/README.md)の`Subscribe`、`AddMapping`（実験的） | Scene Graphの入力 |
 | `/Verse.org/Navigation`（実験的） | 経路を探す |
-| `guard_template`、[`fort_field_of_view_camera_modifier`](Fortnite/fort_field_of_view_camera_modifier/README.md)（実験的） | 警備員のひな形、視野角を変えるカメラの部品 |
+| `guard_template`、[`fort_field_of_view_camera_modifier`](Fortnite/fort_field_of_view_camera_modifier/README.md)（実験的） | ガードのテンプレート、視野角を変えるカメラモディファイア |
 
 [`/Fortnite.com/Weapons`](Fortnite/Weapons/README.md)には、`BonerattlerSMG`と`FrenzyAutoShotgun`の系統、合わせて11のclassが加わりました。
 
@@ -109,14 +109,14 @@
 v43.10と比べて、宣言の変更はありません。
 
 ## v43.10
-カメラの組み立て方が変わった版です。1つで完結する部品が消えて、小さな部品を重ねる形になりました。
+カメラの組み立て方が変わったバージョンです。1つで完結するモディファイアが消えて、小さなモディファイアを重ねる形になりました。
 
 ### 消えた宣言
 | 消えた宣言 | 代わり |
 | --- | --- |
-| `fort_orbit_camera_modifier`、`fort_fixed_angle_camera_modifier`、`fort_fixed_point_camera_modifier` | [`fort_boom_arm_camera_modifier`](Fortnite/fort_boom_arm_camera_modifier/README.md)などの部品を組み合わせる |
+| `fort_orbit_camera_modifier`、`fort_fixed_angle_camera_modifier`、`fort_fixed_point_camera_modifier` | [`fort_boom_arm_camera_modifier`](Fortnite/fort_boom_arm_camera_modifier/README.md)などを組み合わせる |
 | [`modifier_stack`](Verse/modifier_stack/README.md)の`FirstPosition`、`LastPosition` | なし |
-| `wildlife_template`、`wildlife_cosmetic_template`と、野生動物のテンプレートで上書きしていたフィールド | なし |
+| `wildlife_template`、`wildlife_cosmetic_template`と、野生動物のテンプレートでオーバーライドしていたフィールド | なし |
 
 ### 変わった宣言
 | 宣言 | 変わった所 |
@@ -131,18 +131,18 @@ v43.10と比べて、宣言の変更はありません。
 | --- | --- |
 | [`sight_detector_component`](Verse/sight_detector_component/README.md)、[`hearing_detector_component`](Verse/hearing_detector_component/README.md)、[`touch_detector_component`](Verse/touch_detector_component/README.md)など（実験的） | 見る・聞く・触るを検知する`Perception`モジュール |
 | [`basic_lootable_component`](UnrealEngine/basic_lootable_component/README.md)、[`weighted_loot_pool`](UnrealEngine/weighted_loot_pool/README.md)など（実験的） | 重みを付けて報酬を選ぶ`LootPools`モジュール |
-| [`fort_attach_to_entity_camera_modifier`](Fortnite/fort_attach_to_entity_camera_modifier/README.md)、[`fort_boom_arm_camera_modifier`](Fortnite/fort_boom_arm_camera_modifier/README.md)、[`fort_collision_push_camera_modifier`](Fortnite/fort_collision_push_camera_modifier/README.md)、[`fort_offset_camera_modifier`](Fortnite/fort_offset_camera_modifier/README.md) | 追いかける、離す、壁を避ける、ずらすためのカメラの部品 |
-| [`fort_dolly_framing_camera_modifier`](Fortnite/fort_dolly_framing_camera_modifier/README.md)、[`fort_panning_framing_camera_modifier`](Fortnite/fort_panning_framing_camera_modifier/README.md) | 対象を画面の決めた範囲に収めるカメラの部品 |
-| [`fort_set_translation_camera_modifier`](Fortnite/fort_set_translation_camera_modifier/README.md)、[`fort_set_rotation_camera_modifier`](Fortnite/fort_set_rotation_camera_modifier/README.md) | カメラの位置と向きを決める部品 |
-| [`fort_dampen_rotation_camera_modifier`](Fortnite/fort_dampen_rotation_camera_modifier/README.md)、[`fort_dampen_translation_camera_modifier`](Fortnite/fort_dampen_translation_camera_modifier/README.md) | カメラの動きを滑らかにする部品。v44.00で消えた |
-| [`day_sequence_device`](Fortnite/day_sequence_device/README.md) | 1日の流れを扱う仕掛け |
+| [`fort_attach_to_entity_camera_modifier`](Fortnite/fort_attach_to_entity_camera_modifier/README.md)、[`fort_boom_arm_camera_modifier`](Fortnite/fort_boom_arm_camera_modifier/README.md)、[`fort_collision_push_camera_modifier`](Fortnite/fort_collision_push_camera_modifier/README.md)、[`fort_offset_camera_modifier`](Fortnite/fort_offset_camera_modifier/README.md) | 追いかける、離す、壁を避ける、ずらすためのカメラモディファイア |
+| [`fort_dolly_framing_camera_modifier`](Fortnite/fort_dolly_framing_camera_modifier/README.md)、[`fort_panning_framing_camera_modifier`](Fortnite/fort_panning_framing_camera_modifier/README.md) | 対象を画面の決めた範囲に収めるカメラモディファイア |
+| [`fort_set_translation_camera_modifier`](Fortnite/fort_set_translation_camera_modifier/README.md)、[`fort_set_rotation_camera_modifier`](Fortnite/fort_set_rotation_camera_modifier/README.md) | 位置と向きを決めるカメラモディファイア |
+| [`fort_dampen_rotation_camera_modifier`](Fortnite/fort_dampen_rotation_camera_modifier/README.md)、[`fort_dampen_translation_camera_modifier`](Fortnite/fort_dampen_translation_camera_modifier/README.md) | 動きを滑らかにするカメラモディファイア。v44.00で消えた |
+| [`day_sequence_device`](Fortnite/day_sequence_device/README.md) | 1日の流れを扱うデバイス |
 | [`fort_crouch_component`](Fortnite/fort_crouch_component/README.md)、[`fort_jump_component`](Fortnite/fort_jump_component/README.md)、[`fort_glide_component`](Fortnite/fort_glide_component/README.md)、[`fort_skydive_component`](Fortnite/fort_skydive_component/README.md)、[`fort_swim_component`](Fortnite/fort_swim_component/README.md)、[`fort_down_but_not_out_component`](Fortnite/fort_down_but_not_out_component/README.md) | 動きごとの設定 |
 | [`collision_hit`](Verse/collision_hit/README.md)、[`contact_point`](Verse/contact_point/README.md)、`/Verse.org/Input/UI`の`PointerRotate`（実験的） | 衝突の結果、当たった点、ポインターでの回転の入力 |
 
-カメラの部品と移動の部品は、この版では実験的で、v44.00で正式版になりました。
+カメラモディファイアと移動のcomponentは、このバージョンでは実験的で、v44.00で正式版になりました。
 
 ## v43.00
-イベントと時計の土台が入った版です。クエストのAPIは作り直されて、古い名前の多くが消えました。
+イベントと時計の基本になるAPIが入ったバージョンです。クエストのAPIは作り直されて、古い名前の多くが消えました。
 
 ### 消えた宣言
 | 消えた宣言 | 代わり |
@@ -162,7 +162,7 @@ v43.10と比べて、宣言の変更はありません。
 | [`event`](Verse/event/README.md) | `listenable`になり、`Subscribe`でサブスクライブできる |
 | [`agent_group`](Verse/agent_group/README.md)の`AddMember`、`RemoveMember` | 戻り値の`result`の、成功したときの値が`void`になる |
 | [`timeline_element`](Verse/timeline_element/README.md) | `<abstract>`になり、`Order`が増える |
-| `/Fortnite.com/Items`と`/Fortnite.com/Weapons`のclass、武器のひな形 | `<final>`が外れて、継承できる |
+| `/Fortnite.com/Items`と`/Fortnite.com/Weapons`のclass、武器のテンプレート | `<final>`が外れて、継承できる |
 | `navigatable`、`focus_interface`、`fort_leashable` | 非推奨になる |
 | `tag_view`、`tag_search_criteria`、`GetTags` | 非推奨になる。`creative_device`と`creative_object`には`AddTag`や`ContainsTag`が付く |
 | クエストのAPI | `@experimental`が外れる |
@@ -171,9 +171,9 @@ v43.10と比べて、宣言の変更はありません。
 | 宣言 | できること |
 | --- | --- |
 | [`clock`](Verse/clock/README.md)、`SecondsSinceEpochClock` | 時刻を読むための共通の形と、エポック秒の時計 |
-| [`timer`](Verse/timer/README.md)、[`playable`](Verse/playable/README.md)（実験的） | 始める、止める、最初に戻すができる秒数計 |
+| [`timer`](Verse/timer/README.md)、[`playable`](Verse/playable/README.md)（実験的） | 開始・停止・リセットができるタイマー |
 | 配列の`Last` | 最後の要素を取り出す |
-| `MakeProxyListenable`、[`proxy_listenable`](Verse/proxy_listenable/README.md) | 別の`listenable`を元にしたサブスクライブの口を作る |
+| `MakeProxyListenable`、[`proxy_listenable`](Verse/proxy_listenable/README.md) | 別の`listenable`を包んで、`Subscribe`と`Await`だけを外へ渡す |
 | [`health_component`](UnrealEngine/health_component/README.md)など（実験的） | 体力とダメージを扱う`HealthPipeline`モジュール |
 | [`entity_handle`](Verse/entity_handle/README.md)、[`component_handle`](Verse/component_handle/README.md)、[`mesh_part_handle`](Verse/mesh_part_handle/README.md) | entity、component、メッシュの一部を指す値 |
 | [`overlap_hit`](Verse/overlap_hit/README.md)と[`sweep_hit`](Verse/sweep_hit/README.md)の`SourceMeshHandle`、`TargetMeshHandle` | 当たったメッシュを調べる |

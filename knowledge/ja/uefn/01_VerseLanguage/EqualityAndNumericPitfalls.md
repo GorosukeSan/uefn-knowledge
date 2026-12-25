@@ -4,7 +4,7 @@
 > 対象: UEFN v43.00（1 の例外は v44.10）
 
 ## コンパイルは通ってしまう
-比較の左右で型が合っていなくてもエラーにはならず、条件が黙って不成立になります。intとfloatが混ざる計算や代入はほとんどエラーになりますが、`*`だけは混ぜられるので気づきにくいです。日本語の文字数を`Length`で数えると、約3倍になってしまいます。
+比較の左右で型が合っていなくてもエラーにはならず、条件が成り立たなくなるだけです。intとfloatが混ざる計算や代入はほとんどエラーになりますが、`*`だけは混ぜられるので気づきにくいです。日本語の文字数を`Length`で数えると、約3倍になってしまいます。
 
 ### 1. いつも失敗する比較
 | 式 | 結果 | 正しい書き方 |
@@ -20,12 +20,12 @@
 
 逆に、中身が同じでも入れた順番が違うmapは失敗します。一覧は[comparison](../../verse-language/comparison.md)、rationalの大小は[rational](../../verse-language/rational.md)にまとめています。
 
-optionと中身を比べる場合と、自作クラスを同一性で比べる場合は、こう書きます。
+optionと中身を比べる場合と、自作クラスを「同じインスタンスか」で比べる場合は、こう書きます。
 
 ```verse
 using { /Verse.org/Simulation }
 
-# 同一性で比べたい自作クラスには <unique> を付ける
+# 同じインスタンスかどうかで比べたい自作クラスには <unique> を付ける
 squad<public> := class<unique>:
     Size<public>:int = 4
 
@@ -59,15 +59,15 @@ floatからintにする`Floor` / `Ceil` / `Round` / `Int`は、NaNやInfだと�
 
 intどうしの`/`は0で割ると失敗し、成功したときの型は`rational`なので、そのままintには代入できません。intに戻すには、rational版の`Floor(Q)`や`Ceil(Q)`を使います（失敗しないので丸括弧です）。`Floor`は負の方向へ丸めるので、`Floor(-5/2)`は-3になります。また、`set X /= 2`はintでは使えません。
 
-floatを0で割っても失敗はせず、Infになります。`Sqrt(-1.0)`はNaN、`ArcSin(2.0)`は範囲内に丸め込まれます。入力をチェックしたいときは`X.IsFinite[]`を使いましょう。VerseのNaNは、mapのキーにできるように`NaN = NaN`が成功します。
+floatを0で割っても失敗はせず、Infになります。`Sqrt(-1.0)`はNaN、`ArcSin(2.0)`は引数を範囲内の値に直して計算されます。入力をチェックしたいときは`X.IsFinite[]`を使いましょう。VerseのNaNは、mapのキーにできるように`NaN = NaN`が成功します。
 
 ```verse
 if (Q := Total / Count):        # Count = 0 なら失敗
     PerPlayer:int = Floor(Q)    # rational → int
 ```
 
-### 4. intの範囲は実行環境で違う
-BPVMのintは64ビットで、計算があふれた時点で実行時エラーになります。VerseVMのintは任意精度なので、計算では止まりません（v44.00のセッション）。ただし、64ビットを超えた値を文字列にしたり`Mod`に渡したりすると、そこで実行時エラーになります（[verse-language/int](../../verse-language/int.md)）。
+### 4. 実行環境によるintの範囲の違い
+BPVM（Verse VMを使わない場合の実行環境）のintは64ビットで、計算があふれた時点で実行時エラーになります。VerseVMのintは任意精度なので、計算では止まりません（v44.00のセッション）。ただし、64ビットを超えた値を文字列にしたり`Mod`に渡したりすると、そこで実行時エラーになります（[verse-language/int](../../verse-language/int.md)）。
 
 64ビットを超えるintは永続化もできないので（→ [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)）、累積していく値は64ビットの範囲に収めてください。どちらのVMで動いているかの見分け方は、[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](../05_Tooling_AIWorkflow/UseVerseVmOption.md)にあります。
 
@@ -100,11 +100,11 @@ score_math<public> := class:
         else:
             0
 
-    # float → int は失敗しうるので [] で呼び、or でデフォルト値を付ける
+    # float → int は失敗する可能性があるので [] で呼び、or でデフォルト値を付ける
     ToWhole<public>(Value:float):int =
         Floor[Value] or 0
 
-    # 呼んだ側
+    # 呼ぶ側
     Summarize<public>(Total:int, Count:int, Ratio:float, Goal:float):void =
         PerPlayer := Average(Total, Count)
         Percent := ToWhole(Ratio * 100.0)   # <transacts> の無い関数は条件や or の左の外で呼ぶ
@@ -137,9 +137,9 @@ ifの分岐や配列の要素、`A? or B`の左右の型に関係がないと、
 
 この場合は、種類を表す値（enum、id用の小さな構造体、クラス参照）を定義側のデータに持たせて、それを比べます。デバイスのように手がかりが無い型は、位置などの比較できる別の値で見分けてください。文字列で種類を比べるのは最後の手段で、そうなったら設計を見直した方がいいかもしれません。
 
-自作クラスは`<unique>`を付けると、同一性で比べられます（→ [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)）。標準の型には付けられません。
+自作クラスは`<unique>`を付けると、同じインスタンスかどうかで比べられます（→ [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)）。標準の型には付けられません。
 
-整数どうしの`/`の結果は`rational`でintに代入できないので、小数表示の自作フォーマッタなどでは`Quotient[]`や`Mod[]`を使ってください（→ [失敗式の小さなイディオム](FailableIdioms.md)）。
+整数どうしの`/`の結果は`rational`でintに代入できないので、小数表示の自作フォーマッタなどでは`Quotient[]`や`Mod[]`を使ってください（→ [失敗する可能性がある式の定番の書き方](FailableIdioms.md)）。
 
 ## やりがちな失敗
 intのカウンタとfloatのしきい値を`=`で比べる、optionの変数を中身の値と直接比べる、文字列の`Length`を文字数として扱う。この3つはエラーが出ないので、特に気を付けてください。
@@ -147,4 +147,4 @@ intのカウンタとfloatのしきい値を`=`で比べる、optionの変数を
 ## 関連
 - [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
 - [継承・override・super・シャドーイングの規則](InheritanceAndOverride.md)
-- [失敗式の小さなイディオム](FailableIdioms.md)
+- [失敗する可能性がある式の定番の書き方](FailableIdioms.md)

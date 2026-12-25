@@ -3,17 +3,17 @@
 > 要約: UE6でMassを使って大量のキャラや弾を動かしたい人向けです。ECS本体が`MassCore`に分かれてC++の直しが必要になったことと、設定アセットの保存忘れなどのハマりどころをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-Massは、群衆や弾、車のような数百〜数万体を動かすための仕組みです。アクタを使わずに、「データの塊」と「毎フレームの処理」で動かします。
+Massは、群衆や弾、車のような数百〜数万体を動かすための仕組みです。アクターを使わずに、「データの塊」と「毎フレームの処理」で動かします。
 
 | 用語 | 意味 |
 |---|---|
 | エンティティ | ハンドル（番号と世代）だけを持つ1体 |
-| フラグメント / タグ | 1体ごとのデータ / データの無い印 |
+| フラグメント / タグ | 1体ごとのデータ / データを持たない目印 |
 | 共有・定数共有フラグメント | 複数体で1個を共有するデータ（設定値など） |
 | アーキタイプ | 同じ構成のエンティティの集まり |
-| プロセッサ / クエリ | 毎フレーム走る処理 / 必要なデータを宣言して回す仕組み |
+| プロセッサ / クエリ | 毎フレーム動く処理 / 必要なデータを指定して、当てはまるエンティティを順に処理する仕組み |
 | オブザーバ | 追加・削除・作成・破棄に反応する処理 |
-| トレイト / 設定アセット | フラグメントの詰め合わせ / それを並べたスポーン用の雛形 |
+| トレイト / 設定アセット | フラグメントをまとめたもの / トレイトを並べたスポーン用のテンプレート |
 
 中身は3層に分かれています。ECS本体の`MassCore`（Engineに依存しない）、ワールドと結び付ける`MassEntity`、スポーン・LOD・表示・移動などのゲーム向け機能を持つ`MassGameplay`（Experimental）です。AIは`MassAI`、群衆は`MassCrowd`が担当します。
 
@@ -28,7 +28,7 @@ Scene Graphのエンティティも、シーンに入ると内部でMassエン�
 1. 設定アセット（`MassEntityConfigAsset`）に移動・速度・デバッグ表示のトレイトを足して**保存**します。専用のファクトリは無いので、`DataAssetFactory`で作ります。
 2. ZoneGraphを使う場合は、レーンプロファイルを作ります。デフォルトは0個で、プロジェクトの`Config/DefaultPlugins.ini`の`[/Script/ZoneGraph.ZoneGraphSettings]`に書いて再起動します。`DefaultZoneGraph.ini`に書いても読まれません。
 3. `ZoneShape`を置いて、LaneProfileを設定します。
-4. `MassSpawner`を置いて数と生成器を指定し、PIEを始めます。生成器が無いと何も出ません。
+4. `MassSpawner`を置いて数とSpawn Data Generatorを指定し、PIEを始めます。Spawn Data Generatorが無いと何も出ません。
 
 ## C++でプロセッサを書く
 
@@ -76,13 +76,13 @@ protected:
 
 ポイントは、タグを直接付けずに`Defer()`で後回しにしている所です。`Execute`の中でエンティティの構造を直接変えてはいけないので、必ず`Context.Defer()`を使ってあげます。
 
-フラグメントは、トリビアルコピーできる型にする必要があります。`TArray`などを入れるとコンパイルで弾かれます。逆に、要件の宣言漏れはコンパイルエラーにならず、データ競合になるので注意してください。
+フラグメントは、トリビアルコピーできる型にする必要があります。`TArray`などを入れるとコンパイルエラーになります。逆に、クエリの要件の書き忘れはコンパイルエラーにならず、データ競合になるので注意してください。
 
 イベントのように反応させたい場合は、`UMassSignalSubsystem`でシグナルを送り、`UMassSignalProcessorBase`の派生で受けます。処理されるのは送った瞬間ではなく、次の実行です。
 
 ## AIツールから設定アセットを編集する
 
-`MassGameplayToolset`（Experimental、エディタ専用）を使うと、トレイトの取得・追加・削除、親設定の指定、不足の検証（`ValidateConfig`）ができます。
+`MassGameplayToolset`（Experimental、エディタ専用）を使うと、トレイトの取得・追加・削除、親設定の指定、足りないものの確認（`ValidateConfig`）ができます。
 
 `AddTrait`は、すでに同じトレイトがあればそれを返すだけです。親から継承した分も含みます。また、**保存はしてくれません**。
 
@@ -94,30 +94,30 @@ protected:
 
 順番はグループと前後の指定（iniで上書き可）に加えて、クエリの読み書きの要件から決まります。同じフラグメントを書く2つのプロセッサは、並列になりません。
 
-ネットモードごとに動かすかどうかは`ExecutionFlags`で決めます。合うアーキタイプが無いプロセッサは間引かれます。並列化のCVarは`mass.FullyParallel`、チャンク単位で並列に回すのは`ParallelForEachEntityChunk`です。UObjectや描画に触る処理は、ゲームスレッドを要求します。
+ネットモードごとに動かすかどうかは`ExecutionFlags`で決めます。合うアーキタイプが無いプロセッサは実行されません。並列化のCVarは`mass.FullyParallel`、チャンク単位で並列に処理するのは`ParallelForEachEntityChunk`です。UObjectや描画に触る処理は、ゲームスレッドを要求します。
 
 ## UE5のコードを移すとき
 
-ECS本体が`MassCore`に移り、旧ヘッダは非推奨警告付きの転送ヘッダになりました。インクルードとBuild.csの更新が必要です。`FMassProcessingPhaseManager`も、多くの関数が非推奨か、何もしない空実装になっています。
+ECS本体が`MassCore`に移り、旧ヘッダは非推奨の警告を出して新しいヘッダを読み込むだけになりました。インクルードとBuild.csの更新が必要です。`FMassProcessingPhaseManager`も、多くの関数が非推奨か、何もしない空の関数になっています。
 
-動的にプロセッサを登録する場合は`RegisterDynamicProcessor`を使います。有効になるのは次のフェーズ境界からです。
+動的にプロセッサを登録する場合は`RegisterDynamicProcessor`を使います。有効になるのは次にフェーズが切り替わるときからです。
 
 サブシステムの宣言は`UE_DECLARE_MASS_SUBSYSTEM_WRAPPER`と`UE_DEFINE_MASS_SUBSYSTEM_WRAPPER`で、定義は.cppに置きます。オブザーバは`ObservedTypes`と`ObservedOperations`（`AddElement` `RemoveElement` `CreateEntity` `DestroyEntity`）で指定します。
 
-ほかにも、スパース要素、エンティティ間のリレーション、アクタ無しの描画・物理（`MassEngine`）、Iris用の複製プラグインが追加されています。
+ほかにも、スパース要素、エンティティ間のリレーション、アクター無しの描画・物理（`MassEngine`）、Iris用のレプリケーションプラグインが追加されています。
 
 ## 動かないときに見る所
 
-プロセッサが走らない場合は、`ExecutionFlags`、自動登録の設定、合うアーキタイプの有無、プラグインの有効化を順に確かめてみましょう。
+プロセッサが動かない場合は、`ExecutionFlags`、自動登録の設定、合うアーキタイプの有無、プラグインの有効化を順に確かめてみましょう。
 
 ほかにハマりやすいのは次の4つです。
 
-- ナビ系の固定容量フラグメントは、上限を超えた分を黙って捨てます。
+- ナビゲーション用の、容量が決まっているフラグメントは、上限を超えた分をエラーも出ずに捨てます。
 - `MassEngine`の描画は、Transformを書き換えて変更シグナルを出さないと更新されません。
 - テンプレートはワールドごとなので、PIE中に設定アセットを変えても反映されません。
 - `MassSimpleMovementProcessor`の実行グループは、Movementではなく`Avoidance`です。
 
-デバッグには、PIEのワールドで`mass.LogArchetypes exclude`（構成と体数）や`mass.PrintEntityFragments <番号>`が使えます。`mass.debug.PrintArchetypes`はエディタ側の大量の分も出るので、少し読みにくいです。
+デバッグには、PIEのワールドで`mass.LogArchetypes exclude`（構成と体数）や`mass.PrintEntityFragments <番号>`が使えます。`mass.debug.PrintArchetypes`はエディタ側のアーキタイプも大量に出るので、少し読みにくいです。
 
 ## 関連
 - [SmartObjects](SmartObjects.md)

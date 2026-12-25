@@ -5,7 +5,7 @@
 
 ## どんなときに使うのか
 
-WBPはMCPで作ろうとすると制約が多く（[MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)）、デバッグUIを量産するには重いです。そんなときは、Verseの`canvas` / `text_block` / `button_loud`などだけで組む方法があります。
+WBPはMCPで作ろうとすると制約が多く（[MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)）、デバッグUIを量産するには手間がかかります。そんなときは、Verseの`canvas` / `text_block` / `button_loud`などだけで組む方法があります。
 
 ### 1. canvasにcanvas_slotを1つずつ足す
 
@@ -94,7 +94,7 @@ button_example_component<public> := class<final_super>(component):
 
 インタラクト対象のメッシュと同じentityにパネルのcomponentを置くと、押しても閉じずに連続で操作できます。項目の一覧は子entityのcomponentから自動で作れば、配列への登録が要らず、MCPからも追加できます。
 
-ラウンドスキップのようなデバッグ操作は、状態を直接書き換えず、本番と同じ終了の経路を通してください。公開前には、フラグかentityごとの削除で外します。
+ラウンドスキップのようなデバッグ操作は、状態を直接書き換えず、本番と同じ終了処理を通してください。公開前には、フラグかentityごとの削除で外します。
 
 ### 4. @editableでWidgetを選ばせる「referencerクラス」
 
@@ -107,7 +107,7 @@ using { /UnrealEngine.com/Temporary/UI }
 widget_referencer<public> := class<concrete>:
     Widget<public>:widget = canvas{}
 
-# WBP ごとにサブクラスで上書きする（ここでは canvas で代用。実際は W_PopupA{} のような WBP を返す）
+# WBP ごとにサブクラスでオーバーライドする（ここでは canvas で代用。実際は W_PopupA{} のような WBP を返す）
 popup_a_referencer<public> := class<concrete>(widget_referencer):
     Widget<override>:widget = canvas{}
 
@@ -119,7 +119,7 @@ popup_component<public> := class<final_super>(component):
     MakePopup<public>():widget = Popup{}.Widget
 ```
 
-`widget`型は`@editable`にできません。そこで、Widgetを返すだけの具象クラスを作って、WBPごとにサブクラスで上書きします。`@editable`には`concrete_subtype(...)`を置き、実行時にインスタンス化して取り出します。
+`widget`型は`@editable`にできません。そこで、Widgetを返すだけの具象クラスを作って、WBPごとにサブクラスでオーバーライドします。`@editable`には`concrete_subtype(...)`を置き、実行時にインスタンス化して取り出します。
 
 「エディタでWBPを選びたい」だけなら、`concrete_subtype(widget)`を直接`@editable`にする形でも使えます。
 
@@ -131,9 +131,9 @@ Verse UIの`texture_block`は画像が必須なので、アイコンがあると
 
 `/UnrealEngine.com/Temporary/UI`の`button`は、`button_slot`にoverlayなどを入れて、中身を自由に作れます。ただ、これで作ったカードは`button_regular`などと違って、マウスが乗ってもパッドのフォーカスが来ても見た目が変わりません。どれが選ばれているのか分からなくなります。
 
-そこで、`button.HighlightEvent()` / `UnhighlightEvent()`を待って、枠の色や地の濃さを変えます。枠の色は、後ろに1枚大きい`color_block`を敷いて変えられます。表示が消えたら待ちを終えるように、`race`で閉じた知らせと並べてください。
+そこで、`button.HighlightEvent()` / `UnhighlightEvent()`を待って、枠の色や下地の濃さを変えます。枠の色は、後ろに1枚大きい`color_block`を敷いて変えられます。表示が消えたら待ちを終えるように、`race`で閉じた知らせと並べてください。
 
-カード1枚の大きさは、地の`color_block`に`DefaultDesiredSize`を入れて固定にしておきましょう。あとで当たりの範囲を計算できます。`text_base`の`DefaultTextColor` / `DefaultTextSize`は`SetTextColor` / `SetTextSize`で変えられるので、見出しやタイマーの色と大きさは1か所（テーマ）に集めて渡します。2行のHUDにしたいときは、`<localizes>`の文字列で`\n`の改行が使えます。
+カード1枚の大きさは、下地の`color_block`に`DefaultDesiredSize`を入れて固定にしておきましょう。あとで、どこを押せばカードに当たるかを計算できます。`text_base`の`DefaultTextColor` / `DefaultTextSize`は`SetTextColor` / `SetTextSize`で変えられるので、見出しやタイマーの色と大きさは1か所（テーマ）に集めて渡します。2行のHUDにしたいときは、`<localizes>`の文字列で`\n`の改行が使えます。
 
 ### 7. Virtual Pointer（TouchMapping）とUIをつなぐ
 
@@ -153,7 +153,7 @@ Verse UIの`texture_block`は画像が必須なので、アイコンがあると
 `vector2` / `vector2i`の実体は、v44.00で`/UnrealEngine.com/Temporary/UI`に移りました。`/UnrealEngine.com/Temporary/SpatialMath`の`vector2`は、その別名です。UIのファイルは、`using { /UnrealEngine.com/Temporary/UI }`だけでvector2を作れます。
 
 ```verse
-# NG: UI と Temporary/SpatialMath を両方 using して Lerp を呼ぶと、UEFN の BuildAll で 3518（overload が 2 つ当たる）
+# NG: UI と Temporary/SpatialMath を両方 using して Lerp を呼ぶと、UEFN の BuildAll で 3518（当てはまる overload が 2 つある）
 using { /UnrealEngine.com/Temporary/UI }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 
@@ -161,7 +161,7 @@ HalfWayBad(A:vector2, B:vector2):vector2 =
     Lerp(A, B, 0.5)
 ```
 
-困るのは、関数と演算子が両方のモジュールに定義されていることです。そのため、1つのファイルで両方をusingすると、vector2 / vector2iを引数に取る`Distance` `DistanceSquared` `DotProduct` `Lerp` `ReflectVector` `ToString` `ToVector2` / `ToVector2i` `IsAlmostEqual` `Equals`、`+` `-` `*` `/`、単項`-`が、すべて3518（overloadが2つ当たる）になります。
+困るのは、関数と演算子が両方のモジュールに定義されていることです。そのため、1つのファイルで両方をusingすると、vector2 / vector2iを引数に取る`Distance` `DistanceSquared` `DotProduct` `Lerp` `ReflectVector` `ToString` `ToVector2` / `ToVector2i` `IsAlmostEqual` `Equals`、`+` `-` `*` `/`、単項`-`が、すべて3518（当てはまるoverloadが2つある）になります。
 
 `vector2{X := …}`で作るだけ、`.X` / `.Y`を読むだけ、vector3版の関数を使うだけなら問題ありません。節1のMakeSlotのように、アンカーやAlignmentを作るだけのコードはそのまま通ります。
 
@@ -170,13 +170,13 @@ using { /UnrealEngine.com/Temporary/UI }
 # using { /UnrealEngine.com/Temporary/SpatialMath }   # 同じファイルで併用しない
 
 HalfWay(A:vector2, B:vector2):vector2 =
-    (/UnrealEngine.com/Temporary/UI:)Lerp(A, B, 0.5)   # 併用せざるを得ないときは修飾する
+    (/UnrealEngine.com/Temporary/UI:)Lerp(A, B, 0.5)   # 併用せざるを得ないときは関数名の前にモジュールを付ける
 ```
 
 直し方は2つです。
 
 1. UIのファイルから`Temporary/SpatialMath`のusingを外します（vector3の計算が要る処理は別のファイルへ移します）
-2. `(/UnrealEngine.com/Temporary/UI:)Distance(A, B)`のように修飾します
+2. `(/UnrealEngine.com/Temporary/UI:)Distance(A, B)`のように、関数名の前にモジュールを付けます
 
 型チェックが通っても、最後はUEFNのBuildAllで確かめてください。なお、`Temporary/SpatialMath`自体はv44.00のリリースノートで非推奨とされていて、45.00から警告が出ると告知されています。3Dの計算は`/Verse.org/SpatialMath`に移していきましょう。
 
@@ -245,11 +245,11 @@ WBPのアニメを使わずに文字を上下させたい場合は、`stack_box`
 stack_box_slot{Widget := StateText, HorizontalAlignment := horizontal_alignment.Fill}
 ```
 
-`AutoWrap := true`の`text_block`は、前のフレームでもらった幅で折り返します。`stack_box_slot`などで`HorizontalAlignment`を`Left`・`Center`・`Right`にしていると、もらう幅は文字の欲しい幅になります。そのため、`SetText`で長い文字に替えても、前の短い文字の幅に縛られます。パネルの幅や`WrapWidth`は効かず、細い帯に詰まって下へはみ出します。
+`AutoWrap := true`の`text_block`は、前のフレームで割り当てられた幅で折り返します。`stack_box_slot`などで`HorizontalAlignment`を`Left`・`Center`・`Right`にしていると、割り当てられる幅は、文字の表示に必要な幅になります。そのため、`SetText`で長い文字に替えても、前の短い文字の幅で折り返されます。パネルの幅や`WrapWidth`は効かず、細い帯に詰まって下へはみ出します。
 
-縛られた幅より長い、英字や数字の続きのような「切れない語」があると、その語の幅まで広がって止まります。仮名だけなら、短い文字の幅のままです。一度空の文字（`""`）にすると縛りは外れますし、最初から長い文字で作った場合も縛られません。
+その幅より長い、英字や数字の続きのような「切れない語」があると、その語の幅まで広がって止まります。仮名だけなら、短い文字の幅のままです。一度空の文字（`""`）にするとこの問題は起きませんし、最初から長い文字で作った場合も起きません。
 
-直し方は、その文字のslotの`HorizontalAlignment`を`Fill`にすることです。もらう幅が毎回枠の幅になるので、縛られなくなります。`WrapWidth`を枠より狭くしている場合は、そちらが効きます。
+直し方は、その文字のslotの`HorizontalAlignment`を`Fill`にすることです。割り当てられる幅が毎回枠の幅になるので、前の文字の幅に左右されなくなります。`WrapWidth`を枠より狭くしている場合は、そちらが効きます。
 
 ## 版による違い
 
@@ -266,4 +266,4 @@ v43.12まで、`vector2` / `vector2i`の実体は`/UnrealEngine.com/Temporary/Sp
 ## 関連
 - [MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)
 - [重ね表示と表示切替](WidgetLayeringAndVisibility.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)

@@ -42,7 +42,7 @@ timed_platform_component<public> := class<final_super>(component):
             SetSolid(false)
             Sleep(Max(GoneSeconds, MinSeconds))
 
-    # 見た目だけを点滅させる。当たりは残る
+    # 見た目だけを点滅させる。当たり判定は残る
     Blink()<suspends>:void =
         var Elapsed:float = 0.0
         var Shown:logic = true
@@ -89,7 +89,7 @@ timed_platform_component<public> := class<final_super>(component):
 ```
 `loop`は自分では終わらないので、後ろに「戻す処理」を書いても実行されません。`defer`はブロックを抜けるときに動きます。その行まで来て初めて予約されるので、どの`Sleep`よりも前に書きます（[defer](../../verse-language/defer.md)）。
 
-### ずらしは、loopの外で1回だけ
+### 開始のずれは、loopの外で1回だけ付ける
 `Sleep(StartDelay)`はloopの前にあるので、最初の周期だけが遅れ、その後は同じ間隔で進みます。床ごとに違う値を入れると、ずれたまま順番に消えていきます。
 
 ### 秒数に下限をつける
@@ -97,15 +97,15 @@ timed_platform_component<public> := class<final_super>(component):
     BlinkSeconds:float = 0.2
     MinSeconds:float = 0.1
 ```
-`Sleep`に負の値を渡すと、譲らずにすぐ戻ります。編集画面で負の秒数が入ると、`loop`が一度も待たずに回り続けることになりかねません。`Max(SolidSeconds, MinSeconds)`で、必ず時間を進めるようにしています（[Sleepの値](../01_VerseLanguage/FrameTimingAndSleep.md)）。
+`Sleep`に負の値を渡すと、待たずにすぐ戻ります。エディタで負の秒数が入ると、`loop`が一度も待たずに回り続けることになりかねません。`Max(SolidSeconds, MinSeconds)`で、必ず時間を進めるようにしています（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 
-### 点滅は見た目だけ、消すときは当たりも
+### 点滅は見た目だけ、消すときは当たり判定も
 ```verse
             set Shown = if (Shown?) then false else true
             for (Item : Entity.GetComponents(), Mesh := mesh_component[Item]):
                 set Mesh.Visible = Shown
 ```
-点滅は予告なので、乗れる状態は変えません。当たりまで切ると、点滅の間に足がすり抜けます。`for`の条件でメッシュだけに絞り、ほかのcomponentには何もしないで次へ進みます。
+点滅は予告なので、乗れる状態は変えません。当たり判定まで消すと、点滅の間に足がすり抜けます。`for`の条件でメッシュだけに絞り、ほかのcomponentには何もしないで次へ進みます。
 
 `SetSolid`は3つの値をまとめて書きます。呼ぶ側は`true`か`false`を渡すだけなので、戻し忘れる値が出ません。
 
@@ -122,7 +122,7 @@ timed_platform_component<public> := class<final_super>(component):
             Sleep(BlinkSeconds)
             set Elapsed += BlinkSeconds
 ```
-`Elapsed`は実際にたった時間ではなく、頼んだ秒数の合計です。`Sleep`は指定した時間の後の更新で戻るので、点滅は`WarningSeconds`より少し長くなることがあります。演出の回数をそろえるにはこれで足ります。複数の床や音楽と正確に合わせたい場合は、`GetSimulationElapsedTime`で実際の時間を測る形にします。
+`Elapsed`は実際にたった時間ではなく、指定した秒数の合計です。`Sleep`は指定した時間の後の更新で戻るので、点滅は`WarningSeconds`より少し長くなることがあります。演出の回数をそろえるにはこれで足ります。複数の床や音楽と正確に合わせたい場合は、`GetSimulationElapsedTime`で実際の時間を測る形にします。
 
 ## 置き方
 1. 床のentity（メッシュ付き）に`timed_platform_component`を付けます。
@@ -154,14 +154,14 @@ Crumble()<suspends>:void =
         Sleep(Max(GoneSeconds, MinSeconds))
 ```
 
-子に重なり用の検知メッシュを置きます。`OnSimulate`の`defer`は残し、`Sleep(StartDelay)`と`loop`を`Crumble()`の呼び出しに置き換えます。`defer`まで消すと、消えている間に止められた床が戻りません。検知メッシュは床より少し上に出して置くのがポイントです。
+子に重なり用の検知メッシュを置きます。`OnSimulate`の`defer`は残し、`Sleep(StartDelay)`と`loop`を`Crumble()`の呼び出しに置き換えます。`defer`まで消すと、消えている間に止められた床が戻りません。検知メッシュは床より少し上に出して置いてください。
 
 ### 順番に消したい
 
 コードはそのままで、床ごとに`StartDelay`を0、0.5、1.0のように入れます。全部の秒数の合計をそろえないと、ずれていきます。
 
 ## 気をつけること
-消すときは`Visible`、`Collidable`、`Queryable`の3つを切っています。v44.10では、`Collidable = false`だけだと人はまだ乗れて、見えない床の上に立ててしまいます。
+消すときは`Visible`、`Collidable`、`Queryable`の3つをオフにしています。v44.10では、`Collidable = false`だけだと人はまだ乗れて、見えない床の上に立ててしまいます。
 
 床のメッシュは、componentと同じentityに付けてください。子のentityのメッシュは消えません。
 

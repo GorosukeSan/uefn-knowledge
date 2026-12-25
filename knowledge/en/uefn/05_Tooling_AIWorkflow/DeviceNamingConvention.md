@@ -29,7 +29,7 @@
 - @editable reference: grep whether the package of the referencing side (an entity / device with a Verse component) contains the target actor's external actor package path as a string.
 
 ### 3. Names of entities created through MCP
-- Trailing digits are stripped → put digits first or end the name with a letter (`A_Item`, `01_Item`). There is no rename tool, so decide from the start.
+- Trailing digits are stripped → put digits first or end the name with a letter (`A_Item`, `01_Item`). Renaming later with `RenameEntity` changes the entity's object path, so it is best to decide the name from the start.
 
 ## Anti-patterns
 - A purpose-only name (`Teleporter3`) that does not show the reference method.

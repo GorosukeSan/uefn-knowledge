@@ -21,7 +21,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 inf_demo_device := class(creative_device):
-    # Inf を番兵にして最小値を探す。空なら Inf のまま
+    # 初期値を Inf にして最小値を探す。空なら Inf のまま
     MinOf(Values:[]float)<transacts>:float =
         var Best:float = Inf
         for (X : Values):

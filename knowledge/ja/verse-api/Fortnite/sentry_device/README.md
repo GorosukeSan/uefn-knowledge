@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ
-入口の番兵や、ハッキングして味方にできる砲台のような仕掛けに使います。歩き回って探す敵にするなら[guard_spawner_device](../guard_spawner_device/README.md)です（[敵を出すデバイスの選び方](../creature_spawner_device/README.md)）。
+入口の見張りや、ハッキングして味方にできる砲台のような仕掛けに使います。歩き回って探す敵にするなら[guard_spawner_device](../guard_spawner_device/README.md)です（[敵を出すデバイスの選び方](../creature_spawner_device/README.md)）。
 
 ## 使い方
 次の例は、端末を長押しすると、20秒だけ自分のチームの味方になるセントリーです。

@@ -27,9 +27,9 @@ v44.00の実行の決まりは、次の通りです。
 |---|---|
 | 結果 | **最後の式の値**が返ります。文字列はそのまま、それ以外はJSONです |
 | `print` | Output Log（`LogPython`）に出るだけで、結果には入りません。返したい値はスクリプトの最後の式にします |
-| `import` | 最上位にしか書けません（関数の中は不可です） |
+| `import` | トップレベルにしか書けません（関数の中は不可です） |
 | 同期の待ち | `time.sleep`、`subprocess.run`、`requests.get`などは**実行前にはじかれます** |
-| `await` | 最上位で使えます（長い処理はawaitで制御を返します） |
+| `await` | トップレベルで使えます（長い処理はawaitで制御を返します） |
 
 他のツールは、スクリプトの中から`call_tool`で呼べます。依存する呼び出しをつないで、大きな結果を絞ってから返す用途です。書き方は`read_me`で確かめてください。
 
@@ -48,13 +48,13 @@ v43.xで`execute_python`を実際に使った例もあります。撮影中だ�
 
 よく使うのは、次のものです。実際のAPIは、`dir(unreal)`などで現物を確認してください。
 
-- `unreal.EditorActorSubsystem.get_all_level_actors()`（Preview/PIEのアクタは除外して扱います）
+- `unreal.EditorActorSubsystem.get_all_level_actors()`（Preview/PIEのアクターは除外して扱います）
 - `get/set_actor_label`、`get/set_folder_path`、`get/set_editor_property`
 - `unreal.ScopedEditorTransaction`（Undoできるようにします）、`unreal.log*`
 
 MCPで届かないところを、Pythonで埋めた例もあります。
 
-- Fortniteの小道具BPを配置するには、`unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP のパス>_C"), unreal.Vector(...), unreal.Rotator(...))`を使います。MCPの`AddToSceneFromClass`は拒否されます（[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)）。
+- Fortniteの小道具BPを配置するには、`unreal.get_editor_subsystem(unreal.EditorActorSubsystem).spawn_actor_from_class(unreal.load_class(None, "<BP のパス>_C"), unreal.Vector(...), unreal.Rotator(...))`を使います。MCPの`AddToSceneFromClass`は拒否されます（[MCPのentity / アクター / アセット操作の癖](McpEntityAndActorQuirks.md)）。
 - 組み込みデバイスのアセット参照は、`actor.set_editor_property("sequence", level_sequence)`で設定できます（シネマティックシーケンスのSequenceは、`SetClassicDeviceOption`では選べません）。
 - レベルシーケンスは、`unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, unreal.LevelSequence, unreal.LevelSequenceFactoryNew())`で作って、`seq.set_playback_end_seconds(秒)`で長さを決めます（[PythonでSequencerとアニメーションを扱うときの制約と手順](SequencerAndAnimationPython.md)）。
 
@@ -83,7 +83,7 @@ Verseだけの反映（`push`）がBuildAllの後で使えない場合は、`Sto
 v43.xまでは、`ProgrammaticToolset.execute_tool_script`（サンドボックス）で複数のツール呼び出しをまとめていました。`unreal`はimportできず、使えるモジュールは`time` / `json` / `math` / `re` / `copy` / `datetime`だけで、`async def run()`はdictを返す必要がありました。v44.00の一覧に、このツールはありません。
 
 ### エディタが開いているアセットを差し替える
-エディタが読み込んでいる`.uasset`は、ファイルコピーで上書きできません（v43.10では「Device or resource busy」になります）。パッケージを外してからコピーして、読み直します。
+エディタが読み込んでいる`.uasset`は、ファイルコピーで上書きできません（v43.10では「Device or resource busy」になります）。パッケージをアンロードしてからコピーして、読み直します。
 
 ```python
 # `src_uasset` / `dst_uasset` は差し替え元・先のファイルパス
@@ -92,11 +92,11 @@ asset = unreal.load_asset("/<Proj>/<Folder>/SM_X")
 pkg = asset.get_package()
 del asset
 unreal.EditorLoadingAndSavingUtils.unload_packages([pkg])
-shutil.copyfile(src_uasset, dst_uasset)   # 旧版の取り出しは RevisionControlLoreNotes の 14
+shutil.copyfile(src_uasset, dst_uasset)   # 古いバージョンの取り出しは RevisionControlLoreNotes の 14
 ```
 
 ### プロジェクト内の全オブジェクトのクラスを数える
-`unreal.ObjectIterator()`で、パスがプロジェクト配下のオブジェクトのクラス名を数えます（v43.10）。entityに付いたcomponentだけでなく、`@editable`の中に入れ子で置かれたVerseのインスタンスまで拾えるのが便利です。削除の前後で数を比べると、欠落がわかります（[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)の5）。
+`unreal.ObjectIterator()`で、パスがプロジェクト配下のオブジェクトのクラス名を数えます（v43.10）。entityに付いたcomponentだけでなく、`@editable`の中に入れ子で置かれたVerseのインスタンスまで拾えるのが便利です。削除の前後で数を比べると、欠落がわかります（[移行・削除・取り消しの安全原則](AiSafeChangeAndDeletion.md)の5）。
 
 ```python
 import unreal, collections
@@ -114,7 +114,7 @@ for o in unreal.ObjectIterator():
 ```
 
 ### 触らないもの
-Detailsに表示されないプロパティ、許可リストにない変更、プロジェクト外のコンテンツへの変更はしないでください。Validationが失敗する原因になります。`.uasset`や外部アクタも、ファイルとして直接編集しないでください。
+Detailsに表示されないプロパティ、許可リストにない変更、プロジェクト外のコンテンツへの変更はしないでください。Validationが失敗する原因になります。`.uasset`や外部アクターも、ファイルとして直接編集しないでください。
 
 ### モジュールキャッシュ対策
 冒頭で触れた、モジュールキャッシュの対策です。エントリースクリプトで、同じフォルダの自作モジュールを`sys.modules`から外してからimportします。スクリプトのディレクトリは、`sys.path`にも足してあげます。
@@ -136,7 +136,7 @@ if __name__ == "__main__":
 実行結果は、固定のプレフィックスを付けてOutput Logに出して、txtやJSONにも書き出します。AIはそのファイルを読んで、次の判断をします。
 
 ### 公式ドキュメントの2つの実行方式
-公式ドキュメント（https://dev.epicgames.com/documentation/fortnite/python-scripting-with-uefn-mcp）では、MCPからのPythonを「programmatic（プログラム的）スクリプト」と「Execute Python」に分けていて、Beta扱いです。
+公式ドキュメント（https://dev.epicgames.com/documentation/fortnite/python-scripting-with-uefn-mcp）では、MCPからのPythonを「programmaticスクリプト」と「Execute Python」に分けていて、Beta扱いです。
 
 | 方式 | 安全性・速さ | 実行中のエディタ | 向く量 |
 |---|---|---|---|
@@ -151,11 +151,11 @@ Execute Pythonでは、先に`read_me`を呼びます。待つ呼び出しやブ
 
 使う前提として、Project SettingsのEnable Project Python Scriptsをオンにします。プロジェクトを開くときにPythonの許可を聞かれます（ToolsメニューのPythonで変えられます）。大きな変更の前には、Loreなどで戻せるようにしておきましょう。
 
-1000個の立方体を置く目安は、ツール1回ずつで約200秒、programmaticで約25秒、Execute Pythonで約5〜14秒です。版・PC・レベルで変わります。
+1000個の立方体を置く目安は、ツール1回ずつで約200秒、programmaticで約25秒、Execute Pythonで約5〜14秒です。バージョン・PC・レベルで変わります。
 
 使うときは、まず10個で試して、頼む内容は絞ります。UEFNの画面で変えられないプロパティは変えないでください（検証に落ちて公開できません）。プロジェクト外のコンテンツも変えません。UEFNを更新するたびに、テストし直してください。
 
-ちなみに、Execute Pythonの名前空間にある座標変換`luf`は、文書化されておらず、版で変わることがあります。変換後の位置は、レベルで確かめてください。
+ちなみに、Execute Pythonの名前空間にある座標変換`luf`は、文書化されておらず、バージョンで変わることがあります。変換後の位置は、レベルで確かめてください。
 
 ## やりがちな失敗
 - MCPのフラグだけを見て、Pythonが使えるかどうかを判断する。

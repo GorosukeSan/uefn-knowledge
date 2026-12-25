@@ -27,7 +27,7 @@ health_adjustment_modifier_stack<public> := class(modifier_stack(health_adjustme
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `AddModifier` | 最後に積む。返り値の`Cancel`で外せる。 |
+| `AddModifier` | 最後に積む。戻り値の`Cancel`で外せる。 |
 | `PreEvaluate` | 計算の前に、積んだ全部へ誰が・誰に・どのプールかを渡す。 |
 | `PostEvaluate` | 計算の後に、渡した値を全部から消す。 |
 

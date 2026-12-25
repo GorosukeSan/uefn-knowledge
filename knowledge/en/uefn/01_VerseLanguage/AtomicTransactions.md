@@ -75,7 +75,7 @@ wallet<public> := class:
 ```
 (type-checked, v44.00)
 - Conversely, a record you want to keep even on failure (such as an attempt counter) disappears if you put it inside the failure context (see [Rollback in failure contexts](FailableRollback.md)).
-- An expression containing `set` can only be used in a `<transacts>` context. State `<transacts>` explicitly on functions that change state. A function with no specifier is no_rollback (see section 6 of [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
+- A function that uses `set` needs `<transacts>` to be called from a failure context. A function with no specifier is no_rollback and cannot be called there, so state `<transacts>` explicitly on functions that change state (see section 6 of [Effect specifiers and no_rollback](EffectSpecifiersAndNoRollback.md)).
 - Subscribe / Cancel also take part in transactions. `subscribable.Subscribe` (implemented by `event`, `proxy_listenable` and device listenables) and `cancelable.Cancel` are both `<transacts>` (rollback-capable), can be called inside a failure context, and are rolled back on failure. In v44.10 sessions, a Subscribe inside a failed condition was not registered, and a Cancel inside a failed condition left the subscription in place. It reads better to store subscriptions and cancelables outside the failure context.
 
 ## Anti-patterns

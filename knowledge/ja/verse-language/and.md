@@ -16,7 +16,7 @@ range_demo_device := class(creative_device):
         Value >= 0 and Value <= 100
 
     SumFirstTwo(Values:[]int):int =
-        # カンマ区切りなら束縛を本体で使える
+        # カンマ区切りなら、取り出した値を本体で使える
         if (X := Values[0], Y := Values[1]):
             X + Y
         else:
@@ -31,7 +31,7 @@ InRangeは、0以上と100以下の両方が成り立つときだけ成功する
 
 左が失敗した時点で、右は評価されません。
 
-SumFirstTwoのように、取り出した値を本体で使いたい場合は、`and`ではなく`if (A, B):`のようにカンマで並べます。`and`の中で束縛した名前は本体で使えず、`(X := A[0]) and (Y := A[1])`と書いてXやYを使うとV3506になります。
+SumFirstTwoのように、取り出した値を本体で使いたい場合は、`and`ではなく`if (A, B):`のようにカンマで並べます。`and`の中で定義した名前は本体で使えず、`(X := A[0]) and (Y := A[1])`と書いてXやYを使うとV3506になります。
 
 ## 書き方
 ```verse

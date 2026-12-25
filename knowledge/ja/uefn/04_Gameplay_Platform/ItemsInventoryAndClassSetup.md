@@ -1,11 +1,11 @@
 # アイテム付与・インベントリ・クラス設定・装備 VFX
 
-> 要約: アイテムが二重に配られる、クラスを掛け直すと持ち物が消える、装備のエフェクトが片方だけ外れる、というときのためのまとめです。配り方と回収、装備VFX、レアリティの設定も扱います。
+> 要約: アイテムが二重に配られる、クラスを設定し直すと持ち物が消える、装備のエフェクトが片方だけ外れる、というときのためのまとめです。配り方と回収、装備VFX、レアリティの設定も扱います。
 > 対象: UEFN v44.10
 
 ## よくあるつまずき
 
-クラスデザイナーの開始アイテムとVerseの付与を両方使うと、二重に配られます。ラウンドごとにクラスを掛け直せば、インベントリが消えてしまいます。
+クラスデザイナーの開始アイテムとVerseの付与を両方使うと、二重に配られます。ラウンドごとにクラスを設定し直すと、インベントリが消えてしまいます。
 
 また、配ったモノが既存のスタックにマージされると、配った分だけを回収できません。
 
@@ -13,9 +13,9 @@
 
 ## 直し方
 
-### 1. クラスとアイテムの責務分担
+### 1. クラスとアイテムの役割分担
 
-クラスの切り替えは、開始時の1回だけにします。初期武器はVerseから配り、`bGrantItemsOnRespawn=false`にします。クラスセレクターは`clearItemsOnSwitch=false`と`bRespawnPlayerOnSwitch=false`にして、裏方として置きます。
+クラスの切り替えは、開始時の1回だけにします。初期武器はVerseから配り、`bGrantItemsOnRespawn=false`にします。クラスセレクターは`clearItemsOnSwitch=false`と`bRespawnPlayerOnSwitch=false`にして、プレイヤーの目に触れない所に置きます。
 
 コインで付与する場合は、次の順です。失敗したら返金します。
 
@@ -37,21 +37,21 @@
 
 拾われたかどうかは、`ChangeInventoryEvent.Await()`の結果で判定します。`CurrentInventory`に値があればインベントリに入った、`false`ならワールドへ出た、ということです。
 
-「1人1つまで」にしたい場合は、`add_item_query_event`を受けて`Query.AddError(...)`を返します。拾いと付与の両方に効きます。単純な場合は`MaxStackSize = 1`でも大丈夫です。
+「1人1つまで」にしたい場合は、`add_item_query_event`を受けて`Query.AddError(...)`を返します。拾ったときにも付与したときにも効きます。単純な場合は`MaxStackSize = 1`でも大丈夫です。
 
-装備とインベントリの変化を調べる処理は、継承元のクラスにまとめます。`race(ChangeEquippedEvent, ChangeInventoryEvent)`を待ち、変わったときだけ付け外しを呼びます。
+装備とインベントリの変化を調べる処理は、継承元のクラスにまとめます。`race(ChangeEquippedEvent, ChangeInventoryEvent)`を待ち、変わったときだけ付け外しの関数を呼びます。
 
 ### 4. キャラに追従するVFXはVisual Effect Powerup Device
 
 自作のNiagaraをソケットに付けるVisual Effect Powerupを使います。走っても追従し、全員に見えます。外すときは`Clear`です（41.20以降）。
 
-custom Effect Exclusivity Indexが同じだと、後から付けた方に置き換わります。デフォルト値どうしは全部排他になるので、部位ごとに番号を分けてください。1つのPowerupデバイスは1か所でしか使えません。
+custom Effect Exclusivity Indexが同じだと、後から付けた方に置き換わります。番号がデフォルト値のままだと、すべて同じ番号として置き換わってしまうので、部位ごとに番号を分けてください。1つのPowerupデバイスは1か所でしか使えません。
 
 ちなみに、VerseではNiagaraを`particle_system_component`（アセットごとのサブクラス）として扱います。
 
 ### 5. 継承できない標準componentは公開Setterを実行時に呼ぶ
 
-prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き込みます。表に無い項目は、開始時に捕まえておいたデフォルト値へ戻します。
+prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き込みます。設定の表に無い項目は、開始時に取っておいたデフォルト値へ戻します。
 
 エンジン側のモディファイア（NPC定義のスケール・体力）とVerseの倍率は、掛け算になります。どちらか一方にまとめてください。
 
@@ -75,15 +75,15 @@ prefabに設定用のcomponentを付けて、公開の`Set〜()`で値を書き�
 
 番号は0〜4の5つだけです。同じ番号のVFXは後から付けた方で置き換わり、前のモノは戻りません。
 
-**両手など複数の部位を占める装備は、`ExtraSockets`を設定してください**。空だと右手を使うことが排他判定に入りません。右手の装備と同時に着けられて、片方が黙って外れてしまいます。
+**両手など複数の部位を占める装備は、`ExtraSockets`を設定してください**。空だと右手を使うことが排他判定に入りません。右手の装備と同時に着けられて、片方がエラーも出ずに外れてしまいます。
 
-直すには、`ExtraSockets`に右手を入れます。2部位にまたがる装備は、追加の部位と追加分のパワーアップデバイスの両方が要ります。片方だけ空だと、片手だけ付かなくなります。未保存の参照が戻る形でも起きます。
+直すには、`ExtraSockets`に右手を入れます。2部位にまたがる装備は、追加の部位と追加分のパワーアップデバイスの両方が要ります。片方だけ空だと、片手だけ付かなくなります。保存していない参照が元の値に戻ったときにも起きます。
 
 確認するときは、全装備の`Socket`と`ExclusivityIndex`をデバイス設定と突き合わせる表を、MCPで一括して作ります。
 
 手に持つ小道具のように、装備の外から直接`Pickup`するモノにも注意が必要です。装備側の見た目を置き換えてしまい、しまっても元に戻りません。出す前に重なる装備の見た目を外して、しまったら着け直してあげます。
 
-従来デバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いてもデフォルトのまま動きます（[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)）。
+クラシックデバイスの設定は、値と`<名前>_Override`の2本立てです。`_Override`がオフのままだと、値を書いてもデフォルトのまま動きます（[クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)）。
 
 保存データ・チーム移動・ドロップ・預かりなど、配った後の自作アイテムの扱いは[自作アイテムの保持・預かり・ドロップ制御](CustomItemRetentionAndDrop.md)にまとめています。
 
@@ -93,7 +93,7 @@ Fortniteのアイテムのレアリティは、`rarity_component`の`Rarity`に`
 
 アイテムprefabのレアリティはサブオブジェクトで、デフォルトは`RarityPrivate`です。エンジンのレアリティのクラスのサブオブジェクトに差し替えると、設定できました。標準のレアリティ（Common）の参照は、プロジェクトのアセット参照ポリシーで拒否されることがあります。
 
-`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承もオーバーライドもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行います。5の延長です。
+`fort_trace_weapon_component`などの標準の武器componentは、Verseから継承もオーバーライドもできません。そのため調整は、prefabの初期値を記憶して、レアリティの変化で値を適用する専用のcomponentで行います。5と同じ考え方です。
 
 ### 10. `AddItem`と`AddItemDistribute`、ホットバーの枠数
 
@@ -103,7 +103,7 @@ Fortniteのアイテムのレアリティは、`rarity_component`の`Rarity`に`
 
 ホットバーの枠数は、`fort_inventory_weapon_hotbar_component.SetMaxSlots(枠数)`で変えられます。componentは2と同じく`FindDescendantComponents`で探します（[武器ホットバーの枠を増やしたい](InventorySlots.md)）。
 
-### 11. テンプレート能力（`fort_template_ability`）をアイテムに載せる
+### 11. テンプレート能力（`fort_template_ability`）をアイテムに付ける
 
 公式ドキュメントでは、エディタで次の順に設定します。
 
@@ -118,7 +118,7 @@ Fortniteのアイテムのレアリティは、`rarity_component`の`Rarity`に`
 
 Verseの`AddItemAbility`に`fort_template_ability`を渡すと、型が合わずV3509になります。Verseだけで作るなら、装備の変化に合わせて`Use`と`Cancel`を呼びます（[fort_item_ability_component](../../verse-api/Fortnite/fort_item_ability_component/README.md)に例があります）。
 
-ちなみに、アイテムもエディタの設定も使わず、Verseだけで粒を体の部位に付ける方法もあります。`fort_template_ability`に`fort_ability_particle_system_element_span`を入れて、キャラクターのentityへ`Use`します。
+ちなみに、アイテムもエディタの設定も使わず、Verseだけでパーティクルを体の部位に付ける方法もあります。`fort_template_ability`に`fort_ability_particle_system_element_span`を入れて、キャラクターのentityへ`Use`します。
 
 ### 12. Star Warsのフォース パワー
 
@@ -131,11 +131,11 @@ Verseの`AddItemAbility`に`fort_template_ability`を渡すと、型が合わず
 
 どちらも`force_power_item_component`（`item_component`の派生）と`force_power_<名前>_component`を持ちます。
 
-パワーは、lightning / push / pull / throw / shield / heal / training / awareness / distraction / saber_throwです。trainingは受動で二段ジャンプと速いダッシュで、アイテムはありません。値は`Damage`、`BuildingDamage`、`Duration`、`Cooldown`などです。シールドとヒールは`Energy` / `DrainRate` / `RechargeRate` / `RechargeDelay`などになります。
+パワーは、lightning / push / pull / throw / shield / heal / training / awareness / distraction / saber_throwです。trainingはパッシブの能力で、二段ジャンプと速いダッシュが使えます。アイテムはありません。値は`Damage`、`BuildingDamage`、`Duration`、`Cooldown`などです。シールドとヒールは`Energy` / `DrainRate` / `RechargeRate` / `RechargeDelay`などになります。
 
 拡張（augment）は、同時に1つだけ装備するのが公式の推奨です。ヒールは敵味方を問わず、全キャラクターを回復します。
 
-公式ドキュメントには、v44.10時点の既知の問題があります。awarenessの拡張は1回しか発動せず、ライトセーバーを持ち直す必要があります。saber_throwはクールダウンの値を守りません。Verseで付与したhealとshieldの拡張は、エネルギー0から始まります。
+公式ドキュメントには、v44.10時点の既知の問題があります。awarenessの拡張は1回しか発動せず、ライトセーバーを持ち直す必要があります。saber_throwは設定したクールダウンの値どおりに動きません。Verseで付与したhealとshieldの拡張は、エネルギー0から始まります。
 
 使えるのはStar Wars用のプロジェクトだけです。
 
@@ -191,7 +191,7 @@ starting_item_component<public> := class<final_super>(component):
 
 ラウンドの開始で全員に配る例です。途中参加の処理は省略しています。
 
-ここで気をつけたいのは、ラウンドの開始で持ち物がリセットされることです。`OnSimulate`や`PlayerAddedEvent`ですぐ配ると、`AddItem`は成功と返り、ホットバーにあると読めます。ところが、ラウンドが始まると消えてしまいます。
+ここで気をつけたいのは、ラウンドの開始で持ち物がリセットされることです。`OnSimulate`や`PlayerAddedEvent`ですぐ配ると、`AddItem`は成功と返り、ホットバーを調べても入っています。ところが、ラウンドが始まると消えてしまいます。
 
 そのため、`Entity.GetFortRoundManager[]`の`SubscribeRoundStarted`に渡した関数の中で配ります。ラウンドが既に始まっていれば、すぐに呼ばれます。途中から入った人には`PlayerAddedEvent`で（ラウンド中のときだけ）配り、「配った人」の記録はラウンドの開始で空にします。
 

@@ -1,11 +1,11 @@
-# 島設定・プロジェクト設定・@editable の実値
+# 島設定・プロジェクト設定・@editable の実際の値
 
-> 要約: 設定を変えたのに反映されない、コードのデフォルト値を直したのに挙動が変わらない、というときに疑う所をまとめました。上位プリセット、`@editable`の実値、v44.00のSkeletal Meshの設定（3509）とentity名の規則を扱います。
+> 要約: 設定を変えたのに反映されない、コードのデフォルト値を直したのに挙動が変わらない、というときに疑う所をまとめました。上位プリセット、`@editable`の実際の値、v44.00のSkeletal Meshの設定（3509）とentity名の規則を扱います。
 > 対象: UEFN v44.00
 
 ## 効かない設定が出る理由
 
-島設定の移動プリセットが「Current BR」だと、個別の設定が保存されていても全部無視されます。スプリントやジャンプのスタミナ消費、クラスデザイナーの移動系の上書きも同じです。
+島設定の移動プリセットが「Current BR」だと、個別の設定が保存されていても全部無視されます。スプリントやジャンプのスタミナ消費、クラスデザイナーで上書きした移動の設定も同じです。
 
 もう一つよくあるのが`@editable`です。コードのデフォルト値を変えても、レベル上で上書きされた値が優先されます。
 
@@ -15,11 +15,11 @@
 
 ### 1. 設定が効かないときは「上位のプリセット / ロック」を最初に疑う
 
-移動・スタミナ系は`locomotionPreset`をCustomにします。他の値をBR相当にそろえてから、個別の値を変えてください。
+移動やスタミナの設定は、`locomotionPreset`をCustomにします。他の値をBR相当にそろえてから、個別の値を変えてください。
 
 ちなみに、v44.00の時点ではVerseにスタミナを直接操作するAPIはありません。`SprintedEvent`を受けられるだけです。
 
-デバイスが意図せず起動するときは、Trigger系の「踏むと反応」や`EnabledOnPhase`（Gameplay Onlyなど）を確認してください。チームを用途別に使う場合は、島設定のチーム数を先に増やしておきましょう（[チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)）。
+デバイスが意図せず起動するときは、トリガーなどの「踏むと反応」や`EnabledOnPhase`（Gameplay Onlyなど）を確認してください。チームを用途別に使う場合は、島設定のチーム数を先に増やしておきましょう（[チームで、場所ごとに対象のプレイヤーを分ける](TeamsAsIsolationZones.md)）。
 
 ### 2. プロジェクト設定（.uefnproject / .uplugin）
 
@@ -33,7 +33,7 @@ Scene Graph、カスタムインベントリ、Python、Toolsetsを使う場合�
 
 `.uplugin`側は`EnableSceneGraph`と`EnableVerseAssetReflection`です。バージョン管理では、除外設定でIntermediate・Savedと生成物を外しておきます。
 
-### 3. `@editable`の実値はレベルから読む
+### 3. `@editable`の実際の値はレベルから読む
 
 仕様確認やバグ調査では、コードのデフォルト値を根拠にせず、MCPなどで読んだレベル上の値を使ってください。公開前チェックにも「本番値の確定」を入れておきます。
 
@@ -41,9 +41,9 @@ Scene Graph、カスタムインベントリ、Python、Toolsetsを使う場合�
 
 名前や型を変える前には、アセットの中身から古い値を控えて、入れ直しを作業項目に残しましょう。フィールドを削除すると、レベルに残った値は読み込み時に無視され、次の保存で消えます。
 
-新しいフィールドはレベルに値が無いので、デフォルト値が効きます。デフォルト値を無効などの安全側にしておけば、レベル作業なしで入れられます。
+新しいフィールドはレベルに値が無いので、デフォルト値が効きます。デフォルト値を、無効など今の動きに影響しない値にしておけば、レベル作業なしで入れられます。
 
-裏返すと、**新しい`@editable`のデフォルト値は既存のすべての配置に効きます**。そのため、デフォルト値は今までの挙動（0・無効）にします。要件でデフォルト値が決まっている場合は、どの配置の挙動が変わるかを調べて報告に書いてください。
+逆にいうと、**新しい`@editable`のデフォルト値は既存のすべての配置に効きます**。そのため、デフォルト値は今までの挙動（0・無効）にします。要件でデフォルト値が決まっている場合は、どの配置の挙動が変わるかを調べて報告に書いてください。
 
 数値のコードのデフォルト値を変えても、レベルに置いたcomponentには、エディタで保存された前の値が残っていました。数値を変えるときは、MCPでレベル側の値も読んで合わせます。コードのデフォルト値もそろえてあげましょう。
 
@@ -52,7 +52,7 @@ Scene Graph、カスタムインベントリ、Python、Toolsetsを使う場合�
 | 対象 | ツール |
 |---|---|
 | Entity / Prefab（v43.10） | `EntityToolset.GetComponentProperty` / `SetComponentProperty` |
-| Entity / Prefab（v44.00） | `EntityEditor.SceneGraphEditorSubsystem`に移りました。個々のツール名は[05_Tooling_AIWorkflow](../05_Tooling_AIWorkflow/_Index.md)側です |
+| Entity / Prefab（v44.00） | `EntityEditor.SceneGraphEditorSubsystem`に移りました。個々のツール名は[05_Tooling_AIWorkflow](../05_Tooling_AIWorkflow/_Index.md)にあります |
 | Verseデバイスの`@editable` | `EditorToolset.ObjectToolset.SetProperties`（valuesはJSON文字列） |
 
 ### 4. 待機とプレイを1ラウンドの中でくり返す島のIsland Settings
@@ -93,13 +93,13 @@ ONにすると、Skeletal MeshのassetのVerse名が`SK_X_asset`になります�
 
 v43では、次の3つが変わりました。
 
-`SprintedEvent`の発火タイミングが修正されています。ダッシュの判定に使っていれば見直してください。
+`SprintedEvent`が呼ばれるタイミングが修正されています。ダッシュの判定に使っていれば見直してください。
 
 MCPとPythonの設定は、プロジェクト設定からエディタ設定へ移りました。
 
-アセットリダイレクタをVerseに反映する設定（`Reflect UE Redirectors into Verse Manifest`）も追加されています。リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるので、名前の衝突に注意してください。
+アセットリダイレクタをVerseに反映する設定（`Reflect UE Redirectors into Verse Manifest`）も追加されています。Verseに反映されたアセットを持つモジュールがプロジェクト全体から見えるので、名前の衝突に注意してください。
 
 ## 関連
-- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [チームで、場所ごとに対象のプレイヤーを分ける](TeamsAsIsolationZones.md)
 - [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)
 - [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)

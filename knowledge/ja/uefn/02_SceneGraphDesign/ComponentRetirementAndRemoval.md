@@ -1,4 +1,4 @@
-# component の廃止・撤去・未使用判定（クラスを残す、外す順序、棚卸し）
+# component の廃止・撤去・未使用判定（クラスを残す、外す順序、未使用の洗い出し）
 
 > 要約: いらなくなったcomponentのクラスを消したらレベルの配置まで外れた、とならないように、残し方と消す順番、未使用の確かめ方をまとめます。
 > 対象: UEFN v44.00
@@ -25,7 +25,7 @@ experimentalの洗い出しは、digestの`@experimental`宣言と、全部の`.
 
 ちなみに、experimentalを切った状態では、MCPの`RemoveComponent`が該当クラスを「class filterで除外」と拒否しました。このときはエディタ内Pythonで取り除いて、`ApplyPrefabEdits`とパッケージの保存まで行いました。
 
-戻す前提で一時的に外す場合は、prefabなどアセット側の変更がVerseのロールバックでは戻らないことに注意してください。Contentの外にバックアップを置いておきます（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)）。
+戻す前提で一時的に外す場合は、Verseのコードを元に戻しても、prefabなどアセット側の変更は戻らないことに注意してください。Contentの外にバックアップを置いておきます（[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)）。
 
 #### 使用例: 中身だけ止めたcomponent
 
@@ -63,21 +63,21 @@ camera_damping_component := class<final_super>(component):
 
 `Enabled=false`のまま付いているcomponentのクラスだけを消すと、配置が壊れます。
 
-prefabから来たentityは、レベル上で1つずつ消しても戻ってきます。prefab本体から消して、配置先へ反映してください。インスタンスだけの上書きは消えてしまうので、先にprefab本体へ寄せておきます。
+prefabから来たentityは、レベル上で1つずつ消しても戻ってきます。prefab本体から消して、配置先へ反映してください。インスタンスだけの上書きは消えてしまうので、先にprefab本体へ移しておきます。
 
 entityを消すときは、そのentityを指す参照がレベルの別の場所に残っていないか、全体を調べましょう。たとえば、消した親entityのVolumeを指すcomponentが、別のentityに残っていることがあります。この場合は、見つけたcomponentだけを外します。
 
-ルートのentityを削除すると、自身のパッケージとレベル側の両方がdirtyになります。両方を保存して、更新時刻と内容で確かめてください。テストで汚した受け箱のentityは保存しません。
+ルートのentityを削除すると、自身のパッケージとレベル側の両方が未保存の変更あり（dirty）になります。両方を保存して、更新時刻と内容で確かめてください。テストで変更した、イベントを受け取る側のentityは保存しません。
 
 ### 3. abstractにしたクラスはMCPで外せない
 配置済みのcomponentクラスを`abstract`に変えると、v43.12までの`EntityToolset`では「The component class ... is abstract」と拒否されます。
 
-基底を抽象にして派生を作る設計変更では、entityを作り直すことになります。子entityを削除して再作成し、参照を書き直して読み戻してから、umapが汚れていないか確認してください。
+基底を抽象にして派生を作る設計変更では、entityを作り直すことになります。子entityを削除して再作成し、参照を書き直して読み戻してから、umapに未保存の変更が残っていないか確認してください。
 
-配置する前に設計を決めておくほうが、ずっと楽です。手順は[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の9と、[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の6を見てください。
+配置する前に設計を決めておくほうが、ずっと楽です。手順は[抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の9と、[05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)の6を見てください。
 
-### 4. 未使用かどうかは3方向で確かめる
-`@editable ...:logic = 既定`のようなトグルが「どこでもオフ」と言えるのは、次の3つがそろったときだけです。
+### 4. 未使用かどうかは3つの方法で確かめる
+`@editable ...:logic = デフォルト値`のようなトグルが「どこでもオフ」と言えるのは、次の3つがそろったときだけです。
 
 1. レベル上の全entityの現在値をMCPで読みます（entityを再帰で列挙 → componentの一覧 → プロパティの読み取り）。
 2. `.uasset` / `.umap`を調べます。`__verse_0x<hash>_<名前>`は、デフォルト値から変えた欄にだけ現れます。上書きのない`@editable`は、消しても名前を変えても失われるものがありません。
@@ -120,6 +120,6 @@ prefabに埋め込まれたアセット（アニメーションなど）は、MC
 - prefabから来たentityを、レベル側で1つずつ消す。
 
 ## 関連
-- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
+- [抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/AiSafeChangeAndDeletion](../05_Tooling_AIWorkflow/AiSafeChangeAndDeletion.md)
 - [05_Tooling_AIWorkflow/McpEntityAndActorQuirks](../05_Tooling_AIWorkflow/McpEntityAndActorQuirks.md)

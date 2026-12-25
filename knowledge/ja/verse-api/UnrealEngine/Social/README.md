@@ -30,4 +30,4 @@ IsSameParty(A:player, B:player)<reads><decides>:void =
 ## 関連
 - [party_member_info](../party_member_info/README.md)
 - [agent_group_interface](../../Verse/agent_group_interface/README.md)
-- [チームを「場所・隔離単位」として使う](../../../uefn/04_Gameplay_Platform/TeamsAsIsolationZones.md)
+- [チームで、場所ごとに対象のプレイヤーを分ける](../../../uefn/04_Gameplay_Platform/TeamsAsIsolationZones.md)

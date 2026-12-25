@@ -55,14 +55,14 @@ shape := class<abstract>:
 ## エラーになる所
 `shape{}`のように`<abstract>`のclassをそのまま生成すると、V3571になります。
 
-abstractでないclassに本体の無いメソッドを書くとV3591です。親の抽象メソッドを実装し忘れた非abstractの子も、同じV3591になります。子も`<abstract>`にする場合は、実装しなくて大丈夫です。
+abstractでないclassに本体の無いメソッドを書くとV3591です。親の抽象メソッドを実装し忘れた、abstractでない子も、同じV3591になります。子も`<abstract>`にする場合は、実装しなくて大丈夫です。
 
-`<concrete>`との併用はV3632です。`<final>`との併用は書けますが、継承も生成もできないclassになります。
+`<concrete>`との併用はV3632です。`<final>`とは一緒に書けますが、継承も生成もできないclassになります。
 
 ## ほかに知っておくこと
 親に本体があるメソッドは、子のoverrideから`(super:)F()`で呼べます。
 
-公開した後に`<abstract>`を外すのは互換ですが、付けるのは非互換です（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
+公開した後に`<abstract>`を外しても互換性は保たれますが、付けると互換性がなくなります（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
 
 ## 関連
 [final](final.md) ／ [concrete](concrete.md) ／ [castable](castable.md) ／ [override](override.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

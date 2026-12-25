@@ -5,7 +5,7 @@
 
 ## まず知っておくこと
 
-版が上がると、モジュールパスの変更や非推奨化、指定子の要求の追加、イベントの発火タイミングの修正が入ります。古いプロジェクトを新しいエディタで開いたときや、v43 / v44へ更新するときに読んでください。
+バージョンが上がると、モジュールパスの変更や非推奨化、必要な指定子の追加、イベントが呼ばれるタイミングの修正が入ります。古いプロジェクトを新しいエディタで開いたときや、v43 / v44へ更新するときに読んでください。
 
 厄介なのは、エラーにならずに動きだけが変わるものです。イベントのタイミングや不具合修正は、grepで使っている場所を探す必要があります。
 
@@ -38,12 +38,12 @@ Scene Graphカメラでは、`FieldOfViewDegrees`が3506（Unknown member）、`
 
 agent_groupの`AddMember` / `RemoveMember`は、戻り値が`result(void, …)`になりました。戻り値を受けるだけの書き方はビルドが通るので、直さなくて大丈夫です。
 
-自前の`event`は`Subscribe`できるようになりました。実行時にコールバックが呼ばれ、Cancelした後は呼ばれません（[プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)）。
+自前の`event`は`Subscribe`できるようになりました。実行時にコールバックが呼ばれ、Cancelした後は呼ばれません（[プレイヤーの参加と、ラウンドの開始・終了の処理](PlayerJoinAndRoundLifecycle.md)）。
 
 v43.00のリリースノートには、エラーにならずに動きだけが変わる修正が3つあります。
 
 - `basic_interactable`の`OnStarted`が長押しの開始時に呼ばれるようになりました。完了時の処理は`SucceededEvent`へ移してください（[入力・インタラクトのデバイスとcomponent](InputAndInteractionDevices.md)）。
-- `SprintedEvent`の発火タイミングが修正されました。ダッシュ判定に使っている場合は判定が変わらないか見直してください。
+- `SprintedEvent`が呼ばれるタイミングが修正されました。ダッシュ判定に使っている場合は判定が変わらないか見直してください。
 - `Enable()`でAutoPlayオフのサウンドやパーティクルが再生される不具合が直りました。この動きを前提にしたコードは直します。
 
 componentは、`RemoveFromEntity()`で外してから別のentityに`AddComponents`でき、警告も出ませんでした。外さずに別のentityへ付けると警告（将来はエラー）になる、とリリースノートにあります。付け先ごとに新しく作るのがオススメです（[02_SceneGraphDesign/OneComponentPerBasePerEntity](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)）。
@@ -54,16 +54,16 @@ componentは、`RemoveFromEntity()`で外してから別のentityに`AddComponen
 - 野生動物のentity（`boar_template`などを`AddEntities`）。`fort_locomotion_component`はv43.00時点では野生動物にだけ付き、プレイヤーにはありませんでした（[野生動物をVerseから出す](WildlifeEntities.md)。v44.00の`fort_player_character`は3を見てください）。
 - `creative_device` / `creative_object`のタグ関数（`AddTag`など）（[Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)の6）。
 
-リフレクトされたアセットを持つモジュールの全体公開や、`tag_view`の非推奨などは、[01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)にまとめています。
+Verseに反映されたアセットを持つモジュールがプロジェクト全体から見えるようになったことや、`tag_view`の非推奨などは、[01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)にまとめています。
 
-### 3. v43.12 → v44.00の変更（ゲームプレイ・UIに関係するもの。言語・名前解決側は[01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)）
+### 3. v43.12 → v44.00の変更（ゲームプレイ・UIに関係するもの。言語と名前解決の変更は[01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)）
 
-#### ビルドが壊れるもの
+#### ビルドが通らなくなるもの
 
 | 旧 | 新 | 詳細 |
 |---|---|---|
-| 自分の`UI`モジュール（フォルダ）を参照するファイルで`using { /Verse.org/SceneGraph }`もしている | 3588 Ambiguous identifier。親モジュールから書く（`using { Parent.UI.Sub }`）か完全修飾 | — |
-| `/UnrealEngine.com/Temporary/UI`と`/UnrealEngine.com/Temporary/SpatialMath`を同じファイルでusingしてvector2 / vector2iの関数・演算子を使う | 3518。片方のusingを外すか修飾 | [03_UI_Presentation/VerseOnlyUI](../03_UI_Presentation/VerseOnlyUI.md)の8 |
+| 自分の`UI`モジュール（フォルダ）を参照するファイルで`using { /Verse.org/SceneGraph }`もしている | 3588 Ambiguous identifier。親モジュールから書く（`using { Parent.UI.Sub }`）か、モジュールのパスを省略せずに書く | — |
+| `/UnrealEngine.com/Temporary/UI`と`/UnrealEngine.com/Temporary/SpatialMath`を同じファイルでusingしてvector2 / vector2iの関数・演算子を使う | 3518。片方のusingを外すか、モジュールのパスを付けて書く | [03_UI_Presentation/VerseOnlyUI](../03_UI_Presentation/VerseOnlyUI.md)の8 |
 | `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier` | 削除。v44.00時点では代わりは無い | [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md) |
 | `camera_component.FarClippingPlaneDistance`、`NearClippingPlaneDistance:float` | Farは削除、Nearは`?float` | 同上 |
 | `fort_locomotion_component.SprintSpeed` / `SetSprintSpeed` | `fort_sprint_component`へ | [キャラの飛行・ジャンプ制限・滑らかな移動の回避策](CharacterMovementWorkarounds.md)の4 |
@@ -72,8 +72,8 @@ componentは、`RemoveFromEntity()`で外してから別のentityに`AddComponen
 | `health_component.HealthPools`（`@editable` var） | 削除。`AddHealthPool`などのコードで設定。配置済みentityに保存されていた値は捨てられる | [ヘルスパイプライン](HealthPipeline.md) |
 | `health_adjustment_context.Contributors` | `Participants` | 同上 |
 | `weighted_loot_pool.Options`、`basic_lootable_component.SourceLootPools` | `AddOption` / `GetOptions` / `RemoveOption`、`AddLootPool` / `GetLootPools` / `RemoveLootPool`。`loot_pool` / `weighted_loot_entry`は`<unique>`に。LootPoolsはv44.00でもexperimental | — |
-| Perceptionの`Get{Current}{Sight,Hearing,Touch}Data` | 削除。イベントの`Detector` / `Emitter` / `DetectedEntity`などがhandle型（`entity_handle`、`*_detector_handle`）に。`MakeEntityHandle(entity)`が追加 | [02_SceneGraphDesign](../02_SceneGraphDesign/_Index.md)側 |
-| Project Settings > VerseのSkeletal Meshをmesh componentにする設定をONにする | asset名が`SK_X_asset`になり、`SK_X`を渡すコードは3509。一度ONにすると戻せない | [島設定・プロジェクト設定・@editableの実値](IslandAndProjectSettings.md) |
+| Perceptionの`Get{Current}{Sight,Hearing,Touch}Data` | 削除。イベントの`Detector` / `Emitter` / `DetectedEntity`などがhandle型（`entity_handle`、`*_detector_handle`）に。`MakeEntityHandle(entity)`が追加 | [02_SceneGraphDesign](../02_SceneGraphDesign/_Index.md) |
+| Project Settings > VerseのSkeletal Meshをmesh componentにする設定をONにする | asset名が`SK_X_asset`になり、`SK_X`を渡すコードは3509。一度ONにすると戻せない | [島設定・プロジェクト設定・@editableの実際の値](IslandAndProjectSettings.md) |
 
 特に最後の設定は、後から戻せないので注意してください。
 
@@ -94,7 +94,7 @@ componentを作ったときと別のentityへ`AddComponents`したり、entity�
 - `fort_locomotion_component.RunSpeed`は、「スプリントしていないときの速度」から「走っているときの（デフォルトでは前進の）速度」という意味に変わりました。
 - `/UnrealEngine.com/Temporary/SpatialMath`は非推奨です。`TeleportTo` / `Respawn` / `keyframe_delta.DeltaTransform` / `GetGlobalViewTransform`には`/Verse.org/SpatialMath`版が入りました。
 - Conversationsのデフォルトモデルが変わりました（[AIのNPCと会話](ConversationsAndPersonaNpc.md)）。
-- MCPのツールセットが大きく入れ替わりました。`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`に、`PlaceDevice`は`LevelToolset.AddToSceneFromAsset`に、Verseのビルドは`SolarisEditor.VerseSourceEditorSubsystem.BuildAll`になりました（[05_Tooling_AIWorkflow](../05_Tooling_AIWorkflow/_Index.md)側）。
+- MCPのツールセットが大きく入れ替わりました。`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`に、`PlaceDevice`は`LevelToolset.AddToSceneFromAsset`に、Verseのビルドは`SolarisEditor.VerseSourceEditorSubsystem.BuildAll`になりました（[05_Tooling_AIWorkflow](../05_Tooling_AIWorkflow/_Index.md)）。
 
 #### 置き換えに使える新しいAPI
 
@@ -109,7 +109,7 @@ componentを作ったときと別のentityへ`AddComponents`したり、entity�
 
 動きが変わるものは、そのイベントやAPIを使っている箇所をgrepして、実機で確認します。ビルドが通っただけでは分かりません。
 
-空のモジュールによる名前の衝突（3588）や、両方のモジュールに定義があるoverloadの曖昧さ（3518）は、UEFNのビルドで初めて出ます。digestを読むだけの型チェッカーでは見つかりません。最後は必ずUEFNのBuildAllで確認してください。
+空のモジュールによる名前の衝突（3588）や、両方のモジュールに定義があってoverloadを選べないエラー（3518）は、UEFNのビルドで初めて出ます。digestを読むだけの型チェッカーでは見つかりません。最後は必ずUEFNのBuildAllで確認してください。
 
 ## 関連
 - [01_VerseLanguage/VersionMigration](../01_VerseLanguage/VersionMigration.md)

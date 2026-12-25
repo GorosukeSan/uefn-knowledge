@@ -36,7 +36,7 @@ drop_rate_component<public> := class<final_super>(component):
 `SliderExponent`は、目盛りの付き方を曲げる値です。digestでは1〜20がよく使う範囲とされています。10〜10000のように幅が広い値で、片側を細かく動かしたいときに試してください。
 
 ## 動きと注意点
-- 型の書き方、`option{}`で包む点、範囲がエディターの入力だけに効く点は、`editable_number`と同じです。
+- 型の書き方、`option{}`で包む点、範囲がエディタの入力だけに効く点は、`editable_number`と同じです。
 - `MouseLinearDeltaSensitivity`は、マウスで動かしたときの値の変わりやすさです。初期値のままで困ったときだけ変えます。
 
 ## 宣言

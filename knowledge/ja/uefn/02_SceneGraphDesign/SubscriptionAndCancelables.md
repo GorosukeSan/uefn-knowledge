@@ -5,7 +5,7 @@
 
 ## cancelableを捨てると何が起きるか
 
-Subscribeの戻り値のcancelableは、捨ててもビルドが通ります。ただ、サブスクライブを張り直すたびに前のサブスクライブが残るので、ラウンドをまたぐと開始や終了のハンドラが二重に呼ばれることがあります。
+Subscribeの戻り値のcancelableは、捨ててもビルドが通ります。ただ、サブスクライブし直すたびに前のサブスクライブが残るので、ラウンドをまたぐと開始や終了のハンドラが二重に呼ばれることがあります。
 
 また、途中で抜けた1人の分だけ外したい場合は、まとめて解除する仕組みでは足りません。PlayerAddedだけをサブスクライブして、もういるプレイヤーを処理しないと、取りこぼしも出ます。
 
@@ -40,7 +40,7 @@ round_subscriber<public> := interface(round_handler, cancelable_holder):
         Ended := Manager.SubscribeRoundEnded(Target.OnRoundEnded)
         Target.AddCancelables(array{Started, Ended})
 
-# 呼ぶ側: OnSimulate でサブスクライブを張り、OnEndSimulation で全部 Cancel する
+# 呼ぶ側: OnSimulate でサブスクライブし、OnEndSimulation で全部 Cancel する
 round_feature_component<public> := class<final_super>(component, round_subscriber):
     var Cancelables:[]cancelable = array{}
 
@@ -71,14 +71,14 @@ SubscribeRoundStartedは、ラウンドの進行中にサブスクライブす�
 
 公式ドキュメントによると、Scene Graphのcomponentは、ゲーム開始前の編集セッションでもOnBeginSimulationやOnSimulateが動きます。UIの表示のように、ゲーム中だけやりたい処理は、OnRoundStarted側に書いてください。
 
-cancelableの束ね方（cancelable_setなど）やラウンド状態のリセットは、[01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)と重なります。このページの中心は、寿命の分け方（2・3）と、ラウンドサブスクライブを型で強制する所です。
+cancelableの束ね方（cancelable_setなど）やラウンド状態のリセットは、[01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)と重なります。このページの中心は、寿命の分け方（2・3）と、ラウンドのサブスクライブとcancelableの登録を、型で必ずセットにする所です。
 
 ### 2. 寿命を分ける
 
 | 系統 | 期間 | クリアのタイミング |
 |---|---|---|
 | シミュレーション寿命 | OnBeginSimulation〜OnEndSimulation | OnEndSimulation |
-| ラウンド寿命（デバイスのTriggeredEventなど毎ラウンド張り直すもの） | ラウンド開始〜終了 | **ラウンド開始の先頭で必ずClearしてからサブスクライブ**、ラウンド終了でもClear |
+| ラウンド寿命（デバイスのTriggeredEventなど毎ラウンドサブスクライブし直すもの） | ラウンド開始〜終了 | **ラウンド開始の先頭で必ずClearしてからサブスクライブ**、ラウンド終了でもClear |
 | プレイヤー単位（入力など） | そのプレイヤーの参加中 | 退出時（下記3） |
 
 ### 3. プレイヤー単位: 破棄のきっかけ（Tracking関数）と組で登録
@@ -98,7 +98,7 @@ DisposeLater(Agent:agent, Tracking:type{_(:agent)<suspends>:void}, C:cancelable)
 
 別の方法として、プレイヤー単位のオブジェクトにCancelablesとDisposedEventを持たせることもできます。他のcomponentは`race: Controller.DisposedEvent.Await() / loop: ...`と書きます（[プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)）。
 
-### 4. 参加の通知は「既存プレイヤーを先に流してから」サブスクライブする
+### 4. 参加の通知は「既存プレイヤーを先に処理してから」サブスクライブする
 
 （型チェック済み・v44.10）
 ```verse
@@ -153,19 +153,19 @@ round_handler<public> := interface:
 
 interfaceに、eventの初期値とOnRoundEndedの中身まで書いています。実装する側は`race: AwaitStart() / RoundEndedEvent.Await()`と書くだけで、ラウンドが終わったときに待機を止められます。
 
-### 6. 標準の初期化手順（Manager系）
+### 6. Managerの標準の初期化手順
 
-1. OnSimulateで、ラウンドサブスクライブをバインドします。
-2. `OnRoundStarted<suspends>`で本処理を始めます（ラウンド寿命のサブスクライブはここで張ります）。
+1. OnSimulateで、ラウンドの開始と終了をサブスクライブします。
+2. `OnRoundStarted<suspends>`で本処理を始めます（ラウンド寿命のサブスクライブはここで行います）。
 3. 必要なら、参加と退出のサブスクライブをします（4.）。
 
 ## やってしまいがちなこと
 
-`Subscribe(...)`の戻り値を捨てたり、ラウンド開始でClearせずにサブスクライブを張り直したりすると、前のサブスクライブが残ります。
+`Subscribe(...)`の戻り値を捨てたり、ラウンド開始でClearせずにサブスクライブし直したりすると、前のサブスクライブが残ります。
 
 もう一つ、ラウンドの境目でデバイスは初期状態に戻ります。それを忘れて、前のラウンドの状態を前提にしないようにしましょう。
 
 ## 関連
 - [01_VerseLanguage/SubscriptionLifecycle](../01_VerseLanguage/SubscriptionLifecycle.md)
 - [プレイヤーごとのentity / オブジェクト生成パターン](PerPlayerEntityPattern.md)
-- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)

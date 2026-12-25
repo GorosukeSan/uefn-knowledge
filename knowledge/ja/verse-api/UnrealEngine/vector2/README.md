@@ -11,7 +11,7 @@
 | 位置・大きさ | 1920×1080を基準にした長さ。Xは右、Yは下が正 |
 | `anchors`の`Minimum`・`Maximum` | 画面の割合（0〜1） |
 | `Alignment` | ウィジェットの中の割合（0〜1） |
-| `texture_block`などの`DefaultDesiredSize` | ほしい大きさ |
+| `texture_block`などの`DefaultDesiredSize` | 希望の大きさ |
 
 ## 使い方
 マス目の位置を計算して、四角を3列に並べるデバイスです。

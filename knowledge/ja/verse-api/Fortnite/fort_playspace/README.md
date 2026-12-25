@@ -58,7 +58,7 @@ ready_check_device := class(creative_device):
             ExitBarrier.Disable()
 ```
 
-`PlayerAddedEvent`は、サブスクライブした後に来た人しか知らせません。先にいた人は`GetPlayers`で取り出して、同じ`OnJoined`へ渡します。サブスクライブと`GetPlayers`の間に`Sleep`などの待ちを入れると、その間に来た人を落とすので、続けて書きます。
+`PlayerAddedEvent`は、サブスクライブした後に来た人しか知らせません。先にいた人は`GetPlayers`で取り出して、同じ`OnJoined`へ渡します。サブスクライブと`GetPlayers`の間に`Sleep`などの待ちを入れると、その間に来た人を取りこぼすので、続けて書きます。
 
 `OnJoined`の`not Members[Player]`は、同じ人で2回呼ばれたときに、準備済みを消さないための確認です。
 

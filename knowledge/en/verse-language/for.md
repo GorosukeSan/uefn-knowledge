@@ -27,7 +27,7 @@ for (X : A, Y : B):                # nested (left is outer)
 ### In the parentheses (failure context)
 - A failing element is skipped and its `set` operations are rolled back.
 - Bound names are usable in later conditions and the body (V3506 after the `for`).
-- `<suspends>` functions cannot be called (V3512). A `set` requires the function to be `<transacts>`.
+- `<suspends>` functions cannot be called (V3512). A `set` requires the function to have the `<transacts>` effect; a function with no specifier has it by default.
 - A `for (cond)` without a generator is allowed: one element on success, none on failure.
 
 ### Body

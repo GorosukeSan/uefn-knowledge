@@ -18,7 +18,7 @@ CountTo3()<transacts>:int =
 
 `loop`は本体を繰り返す式で、`break`か`return`で抜けます。上の例は、Iを1ずつ増やして、3になったら抜けています。
 
-抜け道も、待つ処理（suspendする式）も無いloopは、コンパイルエラーのV3579になります。
+`break`や`return`も、待つ処理（suspendする式）も無いloopは、コンパイルエラーのV3579になります。
 
 ## 毎フレーム処理したいとき
 （型チェック済み・v44.00）
@@ -49,20 +49,20 @@ Sleepを呼ぶので、Runには`<suspends>`が必要です。loop自体には�
 | `loop:` + インデントした本体、`loop { break }` | OK |
 | loopの外の`break` | V3581 |
 | `break 1`（値つき） | V3508 |
-| 抜け道もasyncな式も無いloop | V3579 |
+| `break`や`return`も、待つ処理も無いloop | V3579 |
 | `loop:` + `Sleep(1.0)`だけ（`<suspends>`の関数の中） | OK（breakが無くても通ります） |
 | `loop:` + `E.Await()`だけ | OK |
-| `loop:` + `spawn{G()}`だけ | V3579（spawnは待ちに数えません） |
+| `loop:` + `spawn{G()}`だけ | V3579（spawnは待つ処理に数えません） |
 | `if (break) then {}` | V3658（失敗コンテキストでは使えません） |
 | loopの中の`defer { break }` | V3566 |
 | loopの中の`branch` | V3552 |
-| `race`の腕の中の`break` | V3581（外のloopに届きません） |
+| `race`の処理の中の`break` | V3581（外のloopは抜けられません） |
 
-抜け道があるかどうかしか見ないので、条件が成り立たない`break`だけのloopはコンパイルが通り、実行すると止まりません。
+`break`や`return`が書いてあるかどうかしか調べないので、条件が成り立たない`break`だけのloopはコンパイルが通り、実行すると止まりません。
 
 ## 抜けるときの決まり
 
-`break`は一番内側のloopだけを抜けます。`if`、`case`の腕、`for`の本体からも使えて、`for`の中の`break`は外側のloopを抜けます。`return`はloopごと関数を抜けます。
+`break`は一番内側のloopだけを抜けます。`if`、`case`の`=>`の右側、`for`の本体からも使えて、`for`の中の`break`は外側のloopを抜けます。`return`はloopごと関数を抜けます。
 
 loopの値は`void`です（`X := loop: break`は通ります）。値を持ち出したいときは、外の`var`に`set`してから`break`します。
 
@@ -70,7 +70,7 @@ loopの値は`void`です（`X := loop: break`は通ります）。値を持ち�
 
 本体は失敗コンテキストではありません。`<decides>`の関数の中でも、本体に`A[I]`を直接書くとV3512なので、`if`の条件に書きましょう。
 
-本体の`defer`は、毎回その回の終わりに実行されます。`race`で別の腕が先に終わると、待っているloopはキャンセルされます。このとき本体に`defer`があると、各回の分に加えて、キャンセル時の回のdeferも実行されます。
+本体の`defer`は、毎回その回の終わりに実行されます。`race`で別の処理が先に終わると、待っているloopはキャンセルされます。このとき本体に`defer`があると、各回の分に加えて、キャンセル時の回のdeferも実行されます。
 
 ## 関連
 - [for](for.md) / [break](break.md) / [continue](continue.md) / [race](race.md) / [defer](defer.md) / [failure](failure.md)

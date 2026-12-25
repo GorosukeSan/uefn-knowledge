@@ -81,5 +81,5 @@ beacon_device<public> := class<concrete><final>(creative_device_base):
 | `RemoveAllFromShowList` | 見せる人の一覧を空にする。 |
 
 ## 関連
-- [従来デバイスの動きのメモ（表示・見え方）](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ（表示・見え方）](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
 - [点滅するビーコンの課題（learn.gorosuke.net）](https://learn.gorosuke.net/gorosuke-juku/time/blink-beacon/)

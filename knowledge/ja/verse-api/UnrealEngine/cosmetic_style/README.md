@@ -4,14 +4,14 @@
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/Characters/Cosmetics`
 
 ## 使い方
-`cosmetic`の`Styles`で、prefabと結び付ける鍵として使います。
+`cosmetic`の`Styles`で、プレハブと結び付けるキーとして使います。
 
 （型チェック済み・v44.10）
 ```verse
 using { /Fortnite.com/Characters }
 using { /UnrealEngine.com/Characters/Cosmetics }
 
-# エディタで作ったprefabのクラスの代わり
+# エディタで作ったプレハブのクラスの代わり
 ranger_prefab := class(feminine_medium_outfit_template){}
 
 ranger_outfit := class<concrete>(fort_outfit_cosmetic):
@@ -19,7 +19,7 @@ ranger_outfit := class<concrete>(fort_outfit_cosmetic):
         map{DefaultCosmeticStyle => ranger_prefab}
 ```
 
-`DefaultCosmeticStyle`に入れたprefabは、名前とアイコンの元にもなります。必ず1つ入れておきます。
+`DefaultCosmeticStyle`に入れたプレハブは、名前とアイコンの元にもなります。必ず1つ入れておきます。
 
 ## 動きと注意点
 新しいスタイルは自分では作れません。

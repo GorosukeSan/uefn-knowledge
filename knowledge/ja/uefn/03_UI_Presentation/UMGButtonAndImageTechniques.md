@@ -25,7 +25,7 @@ Loudの子WBPに子ウィジェットを足すと、親のツリーが置き換�
 2. Overlayの一番上に、透明ボタンをFillで置きます
 3. その下に、背景のImageとTextBlock（HitTestInvisible）を敷きます
 
-これで、文字色はTextBlock側で自由に決められます。表示を切り替えるバインドは、ボタンだけでなく背景と文字のVisibilityにも張ってください。
+これで、文字色はTextBlock側で自由に決められます。表示を切り替えるバインドは、ボタンだけでなく背景と文字のVisibilityにも設定してください。
 
 LoudからLoud派生への`ReplaceWidgetWithTemplate`なら、名前・スロット・view event・バインド・DesiredFocusWidgetの参照を保ったまま置き換えられます（[MCPでWidget Blueprintを組む](UMGAuthoringViaMCP.md)）。Custom Buttonへ置き換える場合は配線を作り直すことになり、手間が大きいです。
 
@@ -49,14 +49,14 @@ texture型のVerseフィールドを、`MVVMK2Node_MakeBrushFromSoftTexture`を�
 
 はまりやすい所は次のとおりです。
 
-- ComponentMaskのデフォルトはRGの両方なので、片軸のマスクになりません
+- ComponentMaskのデフォルトはRGの両方なので、1軸だけのマスクになりません
 - オフセットは、拡大する前に引きます
 - 作成直後の`CaptureAssetImage`は、シェーダーが未コンパイルで透明に写ります
 - Verseの`color`にはAが無いので、透明度は別のパラメータにします
 
 ### 6. 丸アイコン・斜めの帯
 
-アイコンを丸く切り抜くには、UIドメイン・Translucentのマテリアルで、UVの中心からの距離を使って、外を透明、縁を白、中をアイコンにします。Verseで生成したマテリアルインスタンスにIcon（texture）とHasIconを入れ、`material_block.SetImage`に渡します。アイコンの出所は、entity（とその子孫）の`icon_component.Icon`です。
+アイコンを丸く切り抜くには、UIドメイン・Translucentのマテリアルで、UVの中心からの距離を使って、外を透明、縁を白、中をアイコンにします。Verseで生成したマテリアルインスタンスにIcon（texture）とHasIconを入れ、`material_block.SetImage`に渡します。アイコンの取得元は、entity（とその子孫）の`icon_component.Icon`です。
 
 斜めの帯はImageのshear（例: −12）、イタリック風の文字はTextBlockのskewAmountを使います。
 

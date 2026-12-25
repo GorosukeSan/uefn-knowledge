@@ -5,9 +5,9 @@
 
 ## 何をするものか
 
-**Chooser Table**は、速度や状態タグなどの入力で行を絞って、行の結果（アセット、クラス、別の表）を返します。**Proxy Table / Proxy Asset**は、「リロード用アニメ」のような抽象キーを、武器ごとなどの表で実体に置き換える仕組みです。
+**Chooser Table**は、速度や状態タグなどの入力で行を絞って、行の結果（アセット、クラス、別の表）を返します。**Proxy Table / Proxy Asset**は、「リロード用アニメ」のような抽象的なキーを、武器ごとなどに用意した表で実際のアセットに置き換える仕組みです。
 
-**PoseSearch**は、アニメの特徴（軌跡、足の位置と速度など）を索引にして、いまの姿勢に最も近いポーズを探します。これがMotion Matchingです。
+**PoseSearch**は、アニメの特徴（軌跡、足の位置と速度など）からインデックスを作り、いまの姿勢に最も近いポーズを探します。これがMotion Matchingです。
 
 どちらも正式版です（一部の機能はExperimental）。有効にしていないつもりでも、Moverの依存で有効になっていることがあります。
 
@@ -37,12 +37,12 @@ unreal.log(result)    # どの行も通らなければ None
 3. 上から順に結果を作り、最初に成功した行を返します（全件モードならすべて返します）
 4. 何も通らなければFallbackの結果です。未設定ならnullになります
 
-列は左から順に評価されるので、トランジションの重いものは右に置きます。また、Float Range列は両端を含みます。境界の値は複数の行に当たるので、最初の1件は上の行になります。
+列は左から順に評価されるので、処理の重い列は右に置きます。また、Float Range列は両端を含みます。境界の値は複数の行に当たるので、最初の1件は上の行になります。
 
 ### Motion Matchingでロコモーションを作る
 
-1. Pose Search Schemaを作ります。スケルトンを指定して、TrajectoryチャンネルとPoseチャンネルを足します（Poseのデフォルトの骨は`foot_l` / `foot_r`。違うスケルトンでは直します）。
-2. Pose Search Databaseを作り、Schemaを指定してアニメを追加し、索引の作成が終わるのを待ちます。
+1. Pose Search Schemaを作ります。スケルトンを指定して、TrajectoryチャンネルとPoseチャンネルを足します（Poseのデフォルトのボーンは`foot_l` / `foot_r`。違うスケルトンでは直します）。
+2. Pose Search Databaseを作り、Schemaを指定してアニメを追加し、インデックスの作成が終わるのを待ちます。
 3. AnimGraphで`Motion Matching` → `Pose History` → Output Poseとつなぎます。慣性ブレンドを使うなら、Inertializationノードが必要です。
 4. CharacterMovementの軌跡は`PoseSearchGenerateTransformTrajectory`で作り、Pose Historyの`TransformTrajectory`に渡します。Moverは`UMoverTrajectoryPredictor`を使います（[Mover](Mover.md)）。
 5. 条件でDatabaseを切り替えるときは、Chooserの結果型を`PoseSearchDatabase`にしてAllResultsで評価し、`SetDatabasesToSearch`に渡します。
@@ -63,7 +63,7 @@ unreal.log(result)    # どの行も通らなければ None
 
 ## 仕組み
 
-Databaseはエディタで非同期に索引を作り、DDCに保存します。索引の作成中に検索すると、無効な結果になります。そのことはWarningではなく通常のログとして出るだけなので、見落とさないようにしてください。
+Databaseはエディタで非同期にインデックスを作り、DDCに保存します。インデックスの作成中に検索すると、無効な結果になります。そのことはWarningではなく通常のログとして出るだけなので、見落とさないようにしてください。
 
 総コストは、特徴の重みつき二乗差に、Notifyや継続のバイアスを足したものです。内訳はRewind DebuggerのPose Search Debuggerで見られます。
 

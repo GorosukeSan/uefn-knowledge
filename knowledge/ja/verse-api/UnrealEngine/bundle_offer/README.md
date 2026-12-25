@@ -51,7 +51,7 @@ bundle_offer<native><public> := class<castable>(offer):
 ## フィールド
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
-| `Offers` | `[]tuple(offer, int)` | 中に入れる商品と個数の組。 |
+| `Offers` | `[]tuple(offer, int)` | 中に入れる商品と個数のタプル。 |
 
 ## 関連
 - [entitlement_offer（1つの権利を売る）](../entitlement_offer/README.md)

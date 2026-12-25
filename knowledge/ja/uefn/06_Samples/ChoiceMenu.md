@@ -93,7 +93,7 @@ choice_menu_device := class(creative_device):
             WaitUntilLeft(Player)
         Result
 
-    # 開いている印を消す
+    # メニューを開いている記録を消す
     Forget(Player:player):void =
         var NewOpened:[player]logic = map{}
         for (Key -> Value : Opened, Key <> Player):
@@ -142,14 +142,14 @@ choice_menu_device := class(creative_device):
 
 ## 全体の流れ
 1. ボタンの仕掛けが使われたら、まだ開いていない人の`Run`を`spawn`します。
-2. `Ask`が`Choices`の数だけボタンを作り、番号を覚えた受け口をサブスクライブします。
+2. `Ask`が`Choices`の数だけボタンを作り、番号を持たせた`menu_click_relay`でクリックをサブスクライブします。
 3. 押されるか、本人が抜けるまで待って`?int`を返します。
 4. 番号があれば、`Run`が`ChosenSignal`で知らせます。
 
-「聞いて答えを返す」`Ask`と、「答えをどうするか」を決める`Run`を分けています。画面の後片付けは`Ask`の中で終わるので、結果を使う側は窓のことを気にしません。
+「聞いて答えを返す」`Ask`と、「答えをどうするか」を決める`Run`を分けています。画面の後片付けは`Ask`の中で終わるので、結果を使う側はメニューを閉じる処理を気にせずに済みます。
 
 ## 解説
-### ボタンに番号を持たせる受け口を作る
+### ボタンごとの番号は、受け取る側のclassに持たせる
 ```verse
 menu_click_relay := class:
     Index:int
@@ -158,9 +158,9 @@ menu_click_relay := class:
     OnClicked(Message:widget_message):void =
         Picked.Signal(Index)
 ```
-`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つobjectをボタンごとに作り、そのメソッドをサブスクライブします。ラムダやネスト関数で番号を閉じ込める書き方は、v44.10の時点では使えません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`OnClick`が渡すのは`widget_message`で、何番目のボタンかは入っていません。ボタンの数は実行するまで決まらないので、番号を持つオブジェクトをボタンごとに作り、そのメソッドをサブスクライブします。ラムダやネストした関数に番号を覚えさせる書き方は、v44.10の時点では使えません（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
-全部の受け口が同じ`Picked`に流すので、待つ側は1か所です。
+どの`menu_click_relay`も同じ`Picked`に知らせるので、待つ場所は1つで済みます。
 
 ### forで配列を作り、次のforでサブスクライブする
 ```verse
@@ -176,7 +176,7 @@ menu_click_relay := class:
 ```
 「選ばれなかった」がある処理ですが、待つ関数に`<decides>`は付けられません（V3656）。そこで失敗ではなくoptionで表します。`Ask`も同じ型のまま返し、`Run`が`if (Index := Answer?):`で受けます（[decides](../../verse-language/decides.md)）。
 
-`Result`に入れるのは、ボタンが選ばれた分岐だけです。本人が先に抜けた場合は`false`のまま返ります。
+`Result`に入れるのは、ボタンが押されたときだけです。本人が先に抜けた場合は`false`のまま返ります。
 
 ### 後片付けは、追加した直後のdeferにまとめる
 ```verse
@@ -185,9 +185,9 @@ menu_click_relay := class:
                 for (Click : Clicks):
                     Click.Cancel()
 ```
-`defer`は、書いたブロックを抜けるときに実行されます。ここでは`if`の中なので、`Result`を返すより前に窓とサブスクライブが片付きます。`ChosenSignal`を受けた側が処理を始めるときには、メニューは残っていません（[defer](../../verse-language/defer.md)）。
+`defer`は、書いたブロックを抜けるときに実行されます。ここでは`if`の中なので、`Result`を返すより前にメニューとサブスクライブが片付きます。`ChosenSignal`を受けた側が処理を始めるときには、メニューは残っていません（[defer](../../verse-language/defer.md)）。
 
-開いている印の`defer`は`Run`の先頭にあり、知らせ終わってから下ろします。
+「開いている」という記録を消す`defer`は`Run`の先頭にあり、結果を知らせ終わってから実行されます。
 
 ### 待つ前に、1回分の更新を入れている
 ```verse
@@ -196,16 +196,16 @@ menu_click_relay := class:
                     PlayerUI.SetFocus(First)
                 Index := Picked.Await()
 ```
-窓を足した直後ではなく、次の更新の後でフォーカスを当てています。`Choices.Length > 0`は確認済みですが、配列の取り出しは失敗する式なので`if`が要ります。
+メニューを画面に足した直後ではなく、次の更新の後でフォーカスを当てています。`Choices.Length > 0`は先に調べていますが、配列の取り出しは失敗する可能性がある式なので`if`が要ります。
 
-`Signal`はためておかれないので、`Picked.Await()`に着く前に鳴った分は受け取れません。`Await`の前の待ちは、これ以上増やさないでください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+`Signal`はためておかれないので、`Picked.Await()`に進む前に押された分は受け取れません。`Await`の前の待ちは、これ以上増やさないでください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ### 閉じる理由を2つ並べる
 `AwaitPick`の`race`には、ボタン待ちと本人の退出を並べています。どちらかが終わると、もう一方は取り消されます（[race](../../verse-language/race.md)）。ボタンだけを待つと、選ぶ前に抜けた人のタスクが残ります。
 
 `race`を`Ask`に直接書かないのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
-2枚目を防ぐ条件は、[会話の窓](DialogBox.md)と同じ「確認と印付けを1つの`if`」です。
+メニューが2つ開くのを防ぐ条件は、[会話ウィンドウ](DialogBox.md)と同じく、確認と記録を1つの`if`に並べる書き方です。
 
 ### 外にはlistenableを見せる
 ```verse
@@ -259,4 +259,4 @@ menu_click_relay := class:
 
 ## 関連
 - [メニューの入力](../03_UI_Presentation/MenuInputMapping.md)
-- [会話の窓](DialogBox.md)
+- [会話ウィンドウ](DialogBox.md)

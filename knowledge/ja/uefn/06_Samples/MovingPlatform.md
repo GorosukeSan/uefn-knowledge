@@ -51,16 +51,16 @@ moving_platform_component<public> := class<final_super>(component):
 2. 行き・待ち・帰り・待ちの4つの相対キーフレームを作ります。
 3. 繰り返し再生を指定して`SetKeyframes`に渡し、`Play()`します。
 
-「どう動くか」を最初に全部渡して、動かすのは`keyframed_movement_component`に任せます。このcomponentは設定を組み立てる係なので、毎フレームの位置の計算も、時間を測る変数も持ちません。
+「どう動くか」を最初に全部渡して、動かすのは`keyframed_movement_component`に任せます。このcomponentは設定を組み立てるだけなので、毎フレームの位置の計算も、時間を測る変数も持ちません。
 
 ## 解説
-### 動かす役が無いときは、elseで知らせる
+### 動かすcomponentが無いときは、elseで知らせる
 ```verse
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
 ```
-`GetComponent`は、付いていなければ失敗します。足し忘れは置くときに起きやすいので、黙って終わらせず`else`で`Print`しています。外れた場合にすることがあるので、`if`と`else`の形です。
+`GetComponent`は、付いていなければ失敗します。足し忘れは置くときに起きやすいので、何も出さずに終わらせるのではなく、`else`で`Print`しています。外れた場合にすることがあるので、`if`と`else`の形です。
 
-`SetKeyframes`と`Play`は条件に並べず、本体で呼びます。効果指定の無い関数はロールバックできないため、失敗コンテキストでは呼べません（[SetKeyframes](../../verse-api/Verse/keyframed_movement_component/SetKeyframes.md)）。
+`SetKeyframes`と`Play`は条件に並べず、本体で呼びます。エフェクト指定子の無い関数はロールバックできないため、失敗コンテキストでは呼べません（[SetKeyframes](../../verse-api/Verse/keyframed_movement_component/SetKeyframes.md)）。
 
 ### 行き先ではなく、移動量を並べる
 ```verse
@@ -69,11 +69,11 @@ moving_platform_component<public> := class<final_super>(component):
                 MakeStep(-Offset, MoveSeconds)
                 MakeStep(vector3{}, WaitSeconds)
 ```
-`keyframed_movement_delta`は「前の位置からどれだけ変えるか」です。世界座標を書かないので、entityをどこに置いても同じコードが使えます。帰りは`-Offset`で、4つを足すと0になるため、繰り返しても元の場所に戻る組み立てです。
+`keyframed_movement_delta`は「前の位置からどれだけ変えるか」です。ワールド座標を書かないので、entityをどこに置いても同じコードが使えます。帰りは`-Offset`で、4つを足すと0になるため、繰り返しても元の場所に戻ります。
 
 待ちのための`Sleep`は要りません。移動量ゼロのキーフレームが、そのまま停止時間になります。動きと待ちが1本の配列に並ぶので、片方だけがずれることがありません。
 
-### Scaleはゼロを書く
+### Scaleには0を書く
 ```verse
         Delta := transform:
             Translation := Move
@@ -124,7 +124,7 @@ Mover.Pause()
 ## 気をつけること
 
 - v44.10のセッションで1人が乗ったとき、片道600cmの移動では足場と一緒に運ばれました（[仕掛けをScene GraphとVerseで置き換える](../04_Gameplay_Platform/DeviceReplacement.md)）。
-- 当たりのある足場の扱いは[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)も見てください。
+- 当たり判定のある足場の扱いは[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)も見てください。
 
 ## 関連
 [keyframed_movement_component](../../verse-api/Verse/keyframed_movement_component/README.md) ／ [Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md) ／ [落ちたら最後に立っていた場所へ戻す](FallReset.md)

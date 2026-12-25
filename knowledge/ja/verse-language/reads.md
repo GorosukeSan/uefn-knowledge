@@ -9,7 +9,7 @@ Name()<reads>:int
 Name()<reads><decides>:void
 ```
 
-`<reads>`は、varのような変わる可能性がある状態を読むことを許すエフェクト指定子です。書き込みと確保はできません。
+`<reads>`は、varのような変わる可能性がある状態を読むことを許すエフェクト指定子です。書き込みや、`var`の定義はできません。
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -46,11 +46,11 @@ Check(Board:score_board)<transacts>:void =
 | `<transacts>`との併用 | V3565 |
 | 親が`<computes>`のoverrideを`<reads>`にする | V3532 / V3523 |
 
-## 公開APIは広めに指定する
+## 公開APIのエフェクト
 
-状態を読むだけのgetterや判定に使います。公開APIは後から効果を増やせません。今は読んでいなくても、将来状態を読むかもしれない関数は、`<computes>`より広い指定にしておきましょう。
+状態を読むだけのgetterや判定に使います。公開APIは後からエフェクトを増やせません。今は読んでいなくても、将来状態を読むかもしれない関数は、`<computes>`ではなく`<reads>`にしておきましょう。
 
-付けられるのは関数、メソッド、class、interface、関数の型で、`<computes><reads>`と重ねて書くこともできます。digest v44.10では279か所にあり、`player.IsActive`などの読み出し系に付いています。
+付けられるのは関数、メソッド、class、interface、関数の型で、`<computes><reads>`と重ねて書くこともできます。digest v44.10では279か所にあり、`player.IsActive`のような、状態を読むだけの関数に付いています。
 
 ## 関連
 - [effects](effects.md) / [computes](computes.md) / [writes](writes.md) / [transacts](transacts.md)

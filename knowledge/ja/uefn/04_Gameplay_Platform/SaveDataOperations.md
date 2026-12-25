@@ -46,7 +46,7 @@ GetCoins<public>(Player:player):int =
     else:
         0
 
-# 入口 2: 書き込み。未登録ならデフォルト値から始め、全項目を写して書く
+# 入口 2: 書き込み。未登録ならデフォルト値から始め、全項目をコピーして書く
 AddCoins<public>(Player:player, Amount:int)<decides><transacts>:void =
     Player.IsActive[]
     Old := if (Existing := SaveData[Player]) then Existing else player_save{}
@@ -97,7 +97,7 @@ EnsureSave<public>(Player:player)<decides><transacts>:void =
 
 ### 2. 参加時の初期化は2経路
 
-初期化は、開始時の既存プレイヤーの走査と、途中参加のイベントの両方で行います（[プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)）。何度呼んでも同じになる冪等な作りにして、二重初期化を防ぎます。
+初期化は、開始時の既存プレイヤーの走査と、途中参加のイベントの両方で行います（[プレイヤーの参加と、ラウンドの開始・終了の処理](PlayerJoinAndRoundLifecycle.md)）。何回呼んでも同じ結果になる作りにして、二重初期化を防ぎます。
 
 ### 3. 復元が終わるまで保存しない（復元ガード＋世代番号）
 
@@ -131,11 +131,11 @@ restore_guard_component<public> := class<final_super>(component):
     OnPlayerAdded(Player:player):void =
         spawn{ Restore(Player) }
 
-    # 退出: 連番を進めて進行中の復元を無効にし、Restoring を下ろす（下ろし忘れを残さない）
+    # 退出: 連番を進めて進行中の復元を無効にし、Restoring を false に戻す（true のまま残さない）
     OnPlayerRemoved(Player:player):void =
         if (NextSerial[Player], set Restoring[Player] = false) {}
 
-    # 入退場のたびに連番を +1 する。失敗しうる map の set は if の条件の中に置く
+    # 入退場のたびに連番を +1 する。失敗する可能性がある map の set は if の条件の中に置く
     NextSerial(Player:player)<decides><transacts>:int =
         Old := if (Existing := Serials[Player]) then Existing else 0
         Serial := Old + 1
@@ -165,7 +165,7 @@ restore_guard_component<public> := class<final_super>(component):
 
 参加してから、アイテムの再付与などの復元が終わるまで、定期保存を止めるサンプルです。復元中に同じプレイヤーの次の入退場が来たら、プレイヤーごとの連番を進めます。古い復元は、連番が変わっていたら中断します。
 
-退出のときは、OnPlayerRemovedでRestoringも下ろします。Restoringと連番は保存しない実行時の状態なので、`weak_map(player, …)`のpersistent varにせず、componentの`var`に置きます。
+退出のときは、OnPlayerRemovedでRestoringもfalseに戻します。Restoringと連番は保存しない実行時の状態なので、`weak_map(player, …)`のpersistent varにせず、componentの`var`に置きます。
 
 ### 4. 書くタイミングと失われる範囲
 
@@ -183,7 +183,7 @@ V-Bucksで買ったものの所有は、Epicのentitlementが正です。セー�
 
 セッション内だけの共有状態や変更通知のイベントは、`weak_map(session, …)`に置きます。UIや分析は、保存処理に依存せずにそのイベントをサブスクライブできます。
 
-ゲーム内通貨をセーブ側で正として持ち、Fortniteのアイテム所持数と同期する場合は、どちらが正かを決めておきましょう。そのうえで、VerseからFortnite（付与数の設定）と、FortniteからVerse（変化の検知）の両方向を回します。
+ゲーム内通貨をセーブ側で正として持ち、Fortniteのアイテム所持数と同期する場合は、どちらが正かを決めておきましょう。そのうえで、VerseからFortnite（付与数の設定）と、FortniteからVerse（変化の検知）の両方向で同期します。
 
 ### 6. スキーマ変更のルール
 
@@ -208,7 +208,7 @@ Verseではプレイヤーの安定IDを取れません（v43.00の時点）。�
 - 項目はすべてデフォルト値付きで、足すだけで広げられるようにします。structは公開後にフィールドを足せないので、増えそうなものには使いません。値を足せないenumも同じです（6）。
 - 見た目の所持やモード別のベストスコアのように種類が増えていくものは、文字列キーで持ちます。知らないキーは「無い」扱いです。
 - DataVersionを持ちます（6）。
-- 読み書きの入口は取得と書き込みの2つに絞り、書くときは全項目を写してから書きます（1・6）。EnsureSaveは初期化専用で、同じくIsActiveを確認します。
+- 読み書きの入口は取得と書き込みの2つに絞り、書くときは全項目をコピーしてから書きます（1・6）。EnsureSaveは初期化専用で、同じくIsActiveを確認します。
 - 公開後は、項目の削除・改名・型の変更、キーの文字列の変更をしないでください。
 - 入り直しての持ち越しは編集セッションでは確かめられないので、非公開版で確かめます。
 
@@ -225,7 +225,7 @@ intのようなクラス以外の値のweak_mapは、3個までです（3502で�
 そのため、セーブは1つのpersistableクラスにまとめて、フィールドを足して広げるのが基本です。モジュールを分けても上限は増えないので、上限を避けるための分割はしません。上限に近い場合は、まとめることを検討してください（[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)の5と同じ方針）。
 
 ## 関連
-- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [プレイヤーの参加と、ラウンドの開始・終了の処理](PlayerJoinAndRoundLifecycle.md)
 - [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
 - [島内取引](EntitlementsAndOffers.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

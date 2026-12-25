@@ -134,7 +134,7 @@ collect_goal_component<public> := class<final_super>(basic_interactable_componen
 ```
 数だけを足していくと、同じ物に2回触れただけで2個になります。取った物のentityを覚えておけば、`Find`で「もう取ったか」が分かり、残りの数もそこから出せます。
 
-鍵は体ではなく`player`です。復帰すると体は別のentityになりますが、`player`は同じなので、倒されても集めた分は残ります。
+mapのキーは体ではなく`player`です。復帰すると体は別のentityになりますが、`player`は同じなので、倒されても集めた分は残ります。
 
 ### 「まだ取っていない」と「記録できた」を1つの条件にする
 ```verse
@@ -150,7 +150,7 @@ collect_goal_component<public> := class<final_super>(basic_interactable_componen
             Item
         Rest.Length
 ```
-残りの数を変数で持つと、取った物の記録と2か所に同じ事実ができて、片方の直し忘れでずれます。`for`は条件を通った物だけの配列を返すので、その長さが残りの数です。
+残りの数を変数で持つと、取った物の記録と合わせて同じ情報を2か所に持つことになり、片方を直し忘れるとずれます。`for`は条件を通った物だけの配列を返すので、その長さが残りの数です。
 
 ### 0個のときは、集め終わりにしない
 ```verse
@@ -176,7 +176,7 @@ collect_count<public> := struct<computes>:
     Remaining<public>:int
     Total<public>:int
 ```
-「誰の・残りいくつ・全部でいくつ」を1つにして渡すので、受ける側は引き直さずに描けます。`<computes>`が無いと、`<reads>`の`GetCount`の中でこの`struct`を作る所がV3512になります（[struct](../../verse-language/struct.md)）。
+「誰の・残りいくつ・全部でいくつ」を1つにして渡すので、受ける側は値を取得し直さずに表示できます。`<computes>`が無いと、`<reads>`の`GetCount`の中でこの`struct`を作る所がV3512になります（[struct](../../verse-language/struct.md)）。
 
 ### 取りこぼせないので、Subscribeで受ける
 ```verse
@@ -221,7 +221,7 @@ collect_count<public> := struct<computes>:
             Item
         Rest.Length
 ```
-取った物を全員で1つの配列にします。1つ取るごとに全員の残りが減るので、知らせも全員分を出します。取った物はもう誰にも要らないため、`Hide`で見た目と当たりを消します。
+取った物を全員で1つの配列にします。1つ取るごとに全員の残りが減るので、知らせも全員分を出します。取った物はもう誰にも要らないため、`Hide`で見た目と当たり判定を消します。
 
 記録が人ごとではないので、`Forget`と`PlayerRemovedEvent`のサブスクライブは消します。`OnEndSimulation`は`set Taken = array{}`に変えます。抜けた人が取った分も残るので、途中で人が減ってもゴールできなくなることはありません。集める物とゴールのcomponentは、そのまま使えます。
 
@@ -294,4 +294,4 @@ collect_hud_component<public> := class<final_super>(component):
 ## 関連
 - [鍵を取った人だけが開けられるドア](KeyAndDoor.md)
 - [進み具合をバーで出す](ProgressBarHud.md)
-- [退出時の後片付け](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)

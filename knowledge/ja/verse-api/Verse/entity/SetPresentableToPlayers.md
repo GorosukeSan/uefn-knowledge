@@ -29,7 +29,7 @@ private_marker_component<public> := class<final_super>(component):
 
 親に設定しても、子の`GetPresentableToPlayers()`は`false`のままでした（v44.00）。読み返した値だけでは、親の設定が子の見え方に効いているかは分かりません。
 
-見せる相手を絞っても、当たりは残ります。v44.10では、だれにも見せない設定の床に人が乗れました。すり抜けさせたいなら、[mesh_component](../mesh_component/README.md)の`Queryable`も切ります。
+見せる相手を絞っても、当たり判定は残ります。v44.10では、だれにも見せない設定の床に人が乗れました。すり抜けさせたいなら、[mesh_component](../mesh_component/README.md)の`Queryable`も切ります。
 
 `<transacts>`が付いていないので、`if`の条件の中からは呼べません。相手を選ぶ判定を先に済ませて、結果を渡します。
 

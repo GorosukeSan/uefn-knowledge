@@ -84,11 +84,11 @@ start_countdown_device := class(creative_device):
 | --- | --- |
 | 文字が見えない | 何も書かないと黒い文字になる。`DefaultTextColor`を書く（[text_block](../../Fortnite/text_block/README.md)） |
 | 絵や四角が小さい | 大きさを書かないと32×32になる。`DefaultDesiredSize`を書く（[texture_block](../texture_block/README.md)） |
-| 文字の下地が広がらない | 下地のslotの横と縦を`Fill`にする（[overlay](../overlay/README.md)） |
+| 文字の背景が広がらない | 背景のスロットの横と縦を`Fill`にする（[overlay](../overlay/README.md)） |
 | `canvas_slot`に書いた幅と高さが効かない | `SizeToContent := false`にする（[canvas_slot](../canvas_slot/README.md)） |
 | 中央や右端に置いたのにずれる | `Anchors`だけでなく`Alignment`も合わせる（[canvas_slot](../canvas_slot/README.md)） |
-| 一覧の左端や右端がそろわない | slotの整列は、省くと中央になる。`Left`や`Fill`を書く（[stack_box_slot](../stack_box_slot/README.md)） |
-| `SetText`の後に細く折り返される | slotの`HorizontalAlignment`を`Fill`にする（[text_block](../../Fortnite/text_block/README.md)） |
+| 一覧の左端や右端がそろわない | スロットの整列は、省くと中央になる。`Left`や`Fill`を書く（[stack_box_slot](../stack_box_slot/README.md)） |
+| `SetText`の後に細く折り返される | スロットの`HorizontalAlignment`を`Fill`にする（[text_block](../../Fortnite/text_block/README.md)） |
 | ボタンが押せない | `InputMode`を`All`にする（[player_ui_slot](../player_ui_slot/README.md)） |
 | コントローラーで選べない | 出した後に、中のボタンを`SetFocus`する（[player_ui](../player_ui/README.md)） |
 | ほかの画面の裏に隠れる | `player_ui_slot`の`ZOrder`を大きくする |
@@ -97,14 +97,14 @@ start_countdown_device := class(creative_device):
 
 ## 動きと注意点
 ### vector2の計算
-`+`、`-`、`*`、`/`は成分ごとの計算です。`Lerp`の割合は0〜1に収められないので、2を渡すと行き先を通り過ぎ、-1を渡すと反対側へ出ます。動きの割合を渡すときは、先に`Clamp`しておきます。
+`+`、`-`、`*`、`/`は成分ごとの計算です。`Lerp`の割合は0〜1に制限されないので、2を渡すと行き先を通り過ぎ、-1を渡すと反対側へ出ます。動きの割合を渡すときは、先に`Clamp`しておきます。
 
 `V / 0.0`は失敗せず、成分が`Inf`になります。計算した値で割る場合は、割る前に0でないことを確かめてください。
 
 `ReflectVector[]`は、面の向き（`SurfaceNormal`）の長さが0だと失敗します。長さは1でなくても構いません。`(0, 2)`を渡しても、`(0, 1)`と同じ結果でした（v44.00）。
 
 ### 小数から整数へ直すとき
-`ToVector2i[]`は小数を0の方へ切り捨てます。2.7は2、-2.7は-2です。`NaN`なら失敗で受けられますが、`int`に収まらない大きな値（1e30）では失敗にならず、`ErrRuntime_IntegerBoundsExceeded`でセッションが止まりました（v44.00）。計算で出した値は、`Clamp`で範囲に収めてから渡します。
+`ToVector2i[]`は小数を0の方へ切り捨てます。2.7は2、-2.7は-2です。`NaN`なら失敗として扱えますが、`int`に収まらない大きな値（1e30）では失敗にならず、`ErrRuntime_IntegerBoundsExceeded`でセッションが止まりました（v44.00）。計算で出した値は、`Clamp`で範囲に収めてから渡します。
 
 ### 同じ値かを調べるとき
 マス目の番号のような`vector2i`は`Equals[A, B]`で比べられます。小数の`vector2`は`IsAlmostEqual[A, B, 0.01]`のように、許す差を渡して比べます。差がちょうど許した値のときも成功します。

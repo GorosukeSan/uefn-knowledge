@@ -9,13 +9,13 @@ WBPにVerseフィールドを持たせて、View Bindingで見た目に反映す
 
 - Verseフィールドにデフォルト値が無いと、Verseで`W_X{}`を生成した瞬間にエラー3600になります
 - texture型のフィールドは「未設定」に戻せません
-- bool → Visibilityの自動変換は、falseがCollapsed（大きさ0）、trueがVisibleです。レイアウト崩れやクリックの奪取はここから起こります
+- bool → Visibilityの自動変換は、falseがCollapsed（大きさ0）、trueがVisibleです。レイアウト崩れや、ボタンのクリックを奪う問題はここから起こります
 
 ### 1. WBPはVerseのクラスとしてそのまま使う
 
 ```verse
 # W_ExampleMenu は WBP 由来の型なので型チェックできない。edit_choice は自作の enum（TakePhoto / Close）。
-# <suspends> の関数の中で AddWidget した直後に書く（呼び出し元は spawn か suspends の文脈）
+# <suspends> の関数の中で AddWidget した直後に書く（呼び出し元は spawn か、ほかの <suspends> の関数）
 Root := W_ExampleMenu{Title := TitleText, ShowHint := true}
 set Root.Thumbnail = NewTexture            # フィールドを直接書く
 Choice := race:
@@ -58,7 +58,7 @@ AwaitSlot(Clicked:event(tuple(int)), Injected:event(int))<suspends>:int =
         Injected.Await()
 ```
 
-WBPの型に依存しないように、eventだけを引数で受ける形にしました。`AwaitChoice`は押されたボタンをenumにして返し、`AwaitSlot`は9で触れる番号付きボタン向けです。どちらもsuspendsの文脈から呼びます。
+WBPの型に依存しないように、eventだけを引数で受ける形にしました。`AwaitChoice`は押されたボタンをenumにして返し、`AwaitSlot`は9で触れる番号付きボタン向けです。どちらも`<suspends>`の関数の中から呼びます。
 
 ### 2. フィールドのデフォルト値は必ず入れる
 
@@ -86,7 +86,7 @@ set Root.ShowHint = false
 
 falseをHiddenにする変換ピンは、MCPでは書けません。
 
-2つ目は、クリックの奪取です。trueになると`Visible`になり、親で設定した`HitTestInvisible`を上書きしてボタンのクリックを奪います。ボタンより手前の装飾画像は、VisibilityをHitTestInvisibleに固定して、RenderOpacity（0 / 1）で出し分けましょう。
+2つ目は、クリックを奪ってしまうことです。trueになると`Visible`になり、親で設定した`HitTestInvisible`を上書きしてボタンのクリックを奪います。ボタンより手前の装飾画像は、VisibilityをHitTestInvisibleに固定して、RenderOpacity（0 / 1）で出し分けましょう。
 
 数字テクスチャは、0〜9のImageを並べてboolで出し分けます。画像を選ぶのはWBP側で、Verseはboolを渡すだけです。
 
@@ -147,7 +147,7 @@ UMGのボタンのeventは、`event(tuple())`と`event(tuple(int))`の2種類で
 - WBPを読み込み直すと、ボタンのクリックの配線が外れることがあります。Verseフィールドのパネルでフィールドを一度編集 → コンパイル → 保存で戻ります
 - texture型のフィールドはデフォルト値が必須なので、小さな透明PNGを`TextureToolset.ImportFile`で取り込んで入れます
 
-### 11. MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと再起動後にVerseが壊れうる
+### 11. MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと再起動後にVerseが壊れることがある
 
 節10の「新しいWBPのdigestが空になる」の続きです。ビルドは、そのときエディタのメモリ上にあったクラス情報で通っていましたが、.uassetには`VerseClassSettings` / `VerseClassFields`がありませんでした。
 

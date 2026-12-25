@@ -48,7 +48,7 @@ Positiveは、falseを返す代わりに失敗する関数です。`Value > 0`�
 
 `<decides>`だけを付けた関数は、no_rollbackのままです。その状態で`if (F[])`と呼ぶと、V3512になってしまいます。
 
-`<computes>`か`<transacts>`（または`<reads>`）を、一緒に書いてあげましょう。`<suspends><decides>`のように、待つ効果と一緒には書けません（V3656）。
+`<computes>`か`<transacts>`（または`<reads>`）を、一緒に書いてあげましょう。`<suspends><decides>`のように、待つ関数の指定子と一緒には書けません（V3656）。
 
 ## 呼び方の間違い
 

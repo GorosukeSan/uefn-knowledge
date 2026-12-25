@@ -1,12 +1,12 @@
 # 04 ゲームプレイとプラットフォーム — 目次
 
-プレイヤーの出入り、ヘルス・撃破、アイテム、デバイス、NPC、セーブ、島内取引、公開と版の移行。版を上げたときは [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md) から。
+プレイヤーの出入り、ヘルス・撃破、アイテム、デバイス、NPC、セーブ、島内取引、公開とバージョンの移行。バージョンを上げたときは [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md) から。
 
 ## プレイヤーとラウンド
-- [プレイヤー参加とラウンド境界のライフサイクル](PlayerJoinAndRoundLifecycle.md)
+- [プレイヤーの参加と、ラウンドの開始・終了の処理](PlayerJoinAndRoundLifecycle.md)
 - [プレイヤー退出・途中退出の後始末](PlayerLeaveCleanup.md)
 - [プレイヤーの状態タグとエリア所属の管理](PlayerStateAndZoneMembership.md)
-- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [チームで、場所ごとに対象のプレイヤーを分ける](TeamsAsIsolationZones.md)
 - [プレイヤーに最初から付いているentityとcomponent](PlayerStandardInfo.md)
 - [プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)
 - [撃破・リスポーン・観戦と終了判定](EliminationRespawnAndEndCondition.md)
@@ -30,7 +30,7 @@
 - [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)（値と _Override、書き込みの副作用）
 - [シーケンス・オーディオ・プレイヤー参照デバイスの再生対象](SequenceAndAudioDevices.md)
 - [アコレード（XP）デバイスの設計](AccoladesDevice.md)
-- [従来デバイスの動きのメモ](ClassicDeviceBehaviorNotes.md)（デバイス別）
+- [クラシックデバイスの動きのメモ](ClassicDeviceBehaviorNotes.md)（デバイス別）
 - [デバイス同士のイベントバインディングと発信者（agent）の受け渡し](DeviceEventBindingPatterns.md)
 - [テキストチャット・ボイスチャットのチャンネルをVerseから作る](ChatChannels.md)
 - [カメラの公開可否](CameraDevicesForPublishing.md)（Scene Graph カメラとカメラデバイスの選び方）
@@ -46,12 +46,12 @@
 - [島内取引のガイドライン照合とローカライズの公開条件](MonetizationGuidelineChecks.md)
 
 ## 島・ワールド・ファイル
-- [島設定・プロジェクト設定・@editableの実値](IslandAndProjectSettings.md)
+- [島設定・プロジェクト設定・@editableの実際の値](IslandAndProjectSettings.md)
 - [World Partition・データレイヤー・空間ロード](WorldPartitionAndDataLayers.md)（チェックイン検証と「見えない・残る」問題）
 - [.verseファイル名の一意性とアセットモジュールの公開](VerseFileNamingAndAssetModules.md)
 - [セッション開始・保存時の検証エラーとアセット破損](SessionValidationErrors.md)
 
-## 検証・公開・版の移行
+## 検証・公開・バージョンの移行
 - [実機検証とログの取り方](PlaytestVerificationAndLogging.md)
 - [デバッグ機能の出し分けと公開前の安全策](DebugFeaturesAndPublishSafety.md)
 - [Verseだけで作る建築システム](ProceduralBuildingVoxelTemplate.md)（Procedural Building テンプレートの設計）

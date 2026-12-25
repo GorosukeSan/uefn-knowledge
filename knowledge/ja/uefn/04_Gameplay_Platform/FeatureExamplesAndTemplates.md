@@ -11,7 +11,7 @@
 
 ### 1. 入口
 
-Creativeの場合は、黄金のリフトのUse Console → Game Creationの+ Create New → Select Typeにある**Template Islands**タブから選びます。ゾーン戦・ボックスファイト・脱出島などの型があり、一部はチュートリアル付きです。
+Creativeの場合は、黄金のリフトのUse Console → Game Creationの+ Create New → Select Typeにある**Template Islands**タブから選びます。ゾーン戦・ボックスファイト・脱出島などの種類があり、一部はチュートリアル付きです。
 
 UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Game Examplesがゲームの見本です。ブランドの素材つきのスターターは[ブランド島（ブランドのアセットで作る島）の始め方・切り替え・公開](BrandIslands.md)にあります。
 
@@ -19,7 +19,7 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 
 機能ごとの見本は、次のモノがあります。
 
-- Intro to UEFN（資産の美術館）
+- Intro to UEFN（アセットの展示）
 - Animation（Animated Meshデバイス・Control Rig・Sequencer）
 - Creative Playset、Day Sequence、Lighting、Scene Graph
 - Shadows of the Abbey（高精細でメモリ効率の良い環境）
@@ -35,12 +35,12 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 | Detonation / Elimination | 爆弾の設置と解除 / 撃破戦。Verse |
 | Gunfight | 2V2のFPS。小さなレベルを1つの島に多数置く構成、アウトライナーの整理、参加・途中参加・再参加のVerse |
 | My First Island | 島づくり・プレイテスト・Verseの基本 |
-| Parkour / Prop Hunt | パルクール / Prop-O-Maticによる隠れ（止まりすぎると心音で位置が漏れます） |
-| Speedway Race with Verse Persistence | 走行前の順位表と並びで学ぶVerseの永続化 |
+| Parkour / Prop Hunt | パルクール / Prop-O-Maticによるかくれんぼ（止まりすぎると心音で位置が知られます） |
+| Speedway Race with Verse Persistence | Verseの永続化（走行前に出す順位表と、スタートの並び順に使う） |
 | Stand Up | Character・Chair・Input Triggerのデバイスで作る観客の前のNPC |
 | Stronghold | AIのNPCが敷地を守る仕組み |
 | Talisman: Environment | 高精細な環境の作り方 |
-| Triad Infiltration | 3チームで目的物を争う非対称の戦い |
+| Triad Infiltration | 3チームで目標物を奪い合う非対称の対戦 |
 | Village Starter | 独自のゲームモードの作り方 |
 | Verse - Procedural Building | Verseだけの建築システム（[Verseだけで作る建築システム](ProceduralBuildingVoxelTemplate.md)） |
 
@@ -50,11 +50,11 @@ UEFNの場合は、Project Browserの**Feature Examples**が機能の見本、Ga
 
 点滅する領域も小さくします。目安は、視野10度の四角の4分の1以下の合計面積です。この四角は、1024×768の15〜17インチを22〜26インチ離れて見たときの341×256ピクセルにあたります。
 
-点滅・ストロボ・脈動する部分があるなら、オンラインの測定の道具で確かめましょう。
+点滅・ストロボ・脈動する部分があるなら、オンラインの測定ツールで確かめましょう。
 
 ## やってしまいがちなこと
 
-見本を丸ごと複製して、題やサムネイルもそのまま公開すると、類似の警告が出ます。演出（Niagara・ライト・UI）の点滅は、速さを測ってから入れるようにしましょう。
+見本を丸ごと複製して、タイトルやサムネイルもそのまま公開すると、類似の警告が出ます。演出（Niagara・ライト・UI）の点滅は、速さを測ってから入れるようにしましょう。
 
 ## 関連
 - 公式ドキュメント（2026-12-17時点）: [テンプレート島](https://dev.epicgames.com/documentation/fortnite/template-islands-in-fortnite-creative)、[Feature Examples](https://dev.epicgames.com/documentation/fortnite/unreal-editor-for-fortnite-feature-examples)、[ゲームの見本](https://dev.epicgames.com/documentation/fortnite/build-a-game-in-unreal-editor-for-fortnite)

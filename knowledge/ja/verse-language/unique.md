@@ -40,7 +40,7 @@ i := interface<unique>:
 | uniqueでないclassの`A = B`、mapのキー | V3509 |
 | `<unique>`なinterfaceを実装したclass | 比較できる |
 | `<persistable>`との併用 | V3664 |
-| `<computes>`の関数で生成する | V3512（生成が確保になる） |
+| `<computes>`の関数で生成する | V3512（生成には`<allocates>`が必要） |
 
 子クラスもuniqueを引き継ぎます。フィールドのデフォルト値にuniqueなインスタンスを書いた場合も、生成したオブジェクトごとに別のインスタンスになります。
 

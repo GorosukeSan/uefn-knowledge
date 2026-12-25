@@ -82,7 +82,7 @@ elimination_streak_component<public> := class<final_super>(component):
         set Streaks = map{}
         (super:)OnEndSimulation()
 
-    # 今いる人の行だけを残し、体が取れた人からサブスクライブする
+    # 今いる人の分だけを残し、体が取れた人からサブスクライブする
     Refresh<private>(Players:[]player):void =
         var Next:[player]player_streak = map{}
         for (Player : Players):
@@ -133,9 +133,9 @@ elimination_streak_component<public> := class<final_super>(component):
 
 そこで、前と同じ`fort_character`なら何もしません。違う物が返ってきたときは、`Stop`で古いサブスクライブを解除してから新しい方をサブスクライブします。どちらの場合も、サブスクライブはいつも1人に1つです。
 
-まだサブスクライブしていないときは`Character?`が失敗するので、`not`の中が外れて、初めてのサブスクライブに進みます。
+まだサブスクライブしていないときは`Character?`が失敗するので、`not`の条件が成り立ち、初めてのサブスクライブに進みます。
 
-### 参加した直後の空振りを、次の確認で拾う
+### 参加した直後に取れなかった人は、次の確認で調べ直す
 ```verse
             if (Character := Player.GetFortCharacter[]):
                 Streak.Watch(Character)
@@ -256,7 +256,7 @@ streak_notice_component<public> := class<final_super>(component):
         for (Streak : Streaks):
             set Streak.Count = 0
 ```
-ラウンド開始の受け取り方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を見てください。
+ラウンド開始の受け取り方は[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を見てください。
 
 ## 気をつけること
 - クラスの変更や手動のリスポーンが、撃破として届くことがあります。遊んでいる途中でクラスを変える島では、連続がそこで切れます（[撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の8）。
@@ -268,4 +268,4 @@ streak_notice_component<public> := class<final_super>(component):
 ## 関連
 - [撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)
 - [EliminatedEvent](../../verse-api/Fortnite/fort_character/EliminatedEvent.md)
-- [サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)

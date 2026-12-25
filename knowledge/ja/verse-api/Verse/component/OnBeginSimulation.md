@@ -41,9 +41,9 @@ area_occupancy_component<public> := class<final_super>(component):
 最初の行の`(super:)OnBeginSimulation()`は、継承元の準備を先に済ませるためのものです。自作の基底クラスや`basic_interactable_component`を継承したときに、書き忘れると親の側の準備が抜けます。
 
 ## 動きと注意点
-ほかの部品の準備が済んでいる、とは考えないでください。同じ段階の中でどの部品が先に呼ばれるかは決まっていません。隣の部品を`GetComponent[]`で取って設定を読む程度にとどめ、相手が動いている前提の処理は`OnSimulate`の`Sleep(0.0)`のあとに回します。
+ほかの`component`の準備が済んでいる、とは考えないでください。同じ段階の中でどの`component`が先に呼ばれるかは決まっていません。同じ`entity`の`component`を`GetComponent[]`で取って設定を読む程度にとどめ、相手が動いている前提の処理は`OnSimulate`の`Sleep(0.0)`のあとに回します。
 
-実行中に作ったプレハブを、この中で動かすのも避けます。根の`component`から`SetGlobalTransform`で動かすと、子の`entity`が元の場所に残りました（v43.00）。
+実行中に作ったプレハブを、この中で動かすのも避けます。ルートの`component`から`SetGlobalTransform`で動かすと、子の`entity`が元の場所に残りました（v43.00）。
 
 `entity`を別の親に移したときや、アイテムを`AddItem`でインベントリに入れたときは、もう一度呼ばれます（v44.10）。サブスクライブはサンプルのように`OnEndSimulation`で解除して、呼ばれた回数だけ増えないようにします。
 

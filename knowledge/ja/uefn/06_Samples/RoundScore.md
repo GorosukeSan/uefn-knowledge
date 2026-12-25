@@ -12,7 +12,7 @@ using { /Verse.org/Simulation }
 
 round_score_device := class(creative_device):
 
-    # 鳴らした人に 1 点入るトリガー
+    # 作動させた人に 1 点入るトリガー
     @editable
     ScoreTrigger:trigger_device = trigger_device{}
 
@@ -60,19 +60,19 @@ round_score_device := class(creative_device):
 
 ## 全体の流れ
 1. 開始時に、得点のトリガーと退出のイベントをサブスクライブします。
-2. トリガーが鳴ると`AddScore`が点を1つ足して、本人の画面に出します。
-3. 目標に届いたら`Finished`を立てて、終了の仕掛けを動かします。
+2. トリガーが作動すると`AddScore`が点を1つ足して、本人の画面に出します。
+3. 目標に届いたら`Finished`を`true`にして、終了の仕掛けを動かします。
 
 「誰のきっかけで点が入るか」と「点の入れ方」を分けているのは、きっかけを差し替えやすくするためです。`AddScore`は`agent`を受け取るだけなので、撃破で点を入れる形に変えても、そのまま使えます。
 
 ## 解説
-### `?agent`は入口で外す
+### `?agent`の中身は、最初に取り出す
 ```verse
     OnTriggered(MaybeAgent:?agent):void =
         if (Agent := MaybeAgent?):
             AddScore(Agent)
 ```
-`TriggeredEvent`は`listenable(?agent)`で、誰にも起動されなかったときは`false`が届きます。`?agent`を外すのは受け口の仕事にして、`AddScore`には必ずいる人だけを渡します。
+`TriggeredEvent`は`listenable(?agent)`で、人以外が作動させたときは`false`が届きます。中身を取り出すのはイベントを受ける関数で済ませて、`AddScore`には必ずいる人だけを渡します。
 
 ### 無視する条件は、1つの`if`にまとめる
 ```verse
@@ -80,7 +80,7 @@ round_score_device := class(creative_device):
 ```
 勝ちが決まった後と、人間でない`agent`は、どちらも「何もしない」です。外れたときの扱いが同じなので、ネストせずに並べています。
 
-`Finished`が無いと、勝った人がもう一度トリガーを鳴らしたり、別の人が続けて目標に届いたりしたときに、終了の処理がもう一度走ります。
+`Finished`が無いと、勝った人がもう一度トリガーを作動させたり、別の人が続けて目標に届いたりしたときに、終了の処理がもう一度走ります。
 
 ### 初めての1点も、同じ式で足す
 ```verse
@@ -88,7 +88,7 @@ round_score_device := class(creative_device):
 ```
 まだ点の無い人の`Scores[Player]`は失敗し、`or`の右の0が使われます。右が失敗しない値なので、式全体も失敗せず、`if`の外にそのまま書けます（[or](../../verse-language/or.md)）。
 
-括弧は省けません。`or`は`+`より後に結びつくので、`Scores[Player] or 0 + 1`は「記録があればその値、無ければ1」になります。エラーは出ないまま、点が1から増えなくなります。
+括弧は省けません。`or`は`+`より優先順位が低いので、`Scores[Player] or 0 + 1`は「記録があればその値、無ければ1」になります。エラーは出ないまま、点が1から増えなくなります。
 
 ### 書き込みと勝ちの判定は、まとめない
 ```verse
@@ -100,19 +100,19 @@ round_score_device := class(creative_device):
 
 表示のほうは、書けたときだけ出すので内側に置いています。
 
-### 終了の仕掛けは、旗を立ててから呼ぶ
+### 終了の仕掛けは、`Finished`を`true`にしてから呼ぶ
 ```verse
                 set Finished = true
                 EndGameDevice.Activate(Player)
 ```
-`Activate`は効果指定の無い関数で、失敗コンテキストの中では呼べません。そのため条件には並べず、`then`の中で呼びます。先に`Finished`を立てておけば、呼んだ後に何かが届いても、点は増えません（[end_game_device.Activate](../../verse-api/Fortnite/end_game_device/README.md)）。
+`Activate`はエフェクト指定子の無い関数で、失敗コンテキストの中では呼べません。そのため条件には並べず、`then`の中で呼びます。先に`Finished`を`true`にしておけば、呼んだ後に何かが届いても、点は増えません（[end_game_device.Activate](../../verse-api/Fortnite/end_game_device/README.md)）。
 
 ### 抜けた人は、残す分で作り直して外す
 ```verse
         for (Key -> Value : Scores, Key <> Player):
             if (set Remaining[Key] = Value) {}
 ```
-抜けた人の点が増えることはもう無いので、残しても勝敗は変わりません。それでも消すのは、入れ替わりの多い島で、いない人のキーがmapにたまり続けるのを避けるためです。キーを1つだけ消す書き方は無いので、残す人を条件で選んで写します（[map](../../verse-language/map.md)）。
+抜けた人の点が増えることはもう無いので、残しても勝敗は変わりません。それでも消すのは、入れ替わりの多い島で、いない人のキーがmapにたまり続けるのを避けるためです。キーを1つだけ消す書き方は無いので、残す人を条件で選んで新しいmapに入れます（[map](../../verse-language/map.md)）。
 
 ## 置き方
 1. このdeviceをレベルに置きます。
@@ -152,10 +152,10 @@ round_score_device := class(creative_device):
 点を持つキーを人からチームに変えただけです。`OnBegin`の先頭で`Scores`を戻している行も、`set TeamScores = map{}`に変えてください。
 
 ## 気をつけること
-途中参加の直後は、キャラクターがまだ取れないことがあります。倒した数で得点にする場合は、[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)も読んでおいてください。
+途中参加の直後は、キャラクターがまだ取れないことがあります。倒した数で得点にする場合は、[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)も読んでおいてください。
 
 点と`Finished`は`OnBegin`の先頭で戻しています。ラウンドをまたいで点を持ち越したい場合は、`Scores`を戻す行を外してください。
 
 ## 関連
 - [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
-- [人数がそろったら開始](CountdownStart.md)
+- [人数がそろったらカウントダウンして開始する](CountdownStart.md)

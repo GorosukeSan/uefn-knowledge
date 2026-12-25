@@ -46,7 +46,7 @@ enum_demo_device := class(creative_device):
 
 何も付けないclosedのenumは、`case`で全部の値を書けば`_`がいりません。書き足りないとV3512になります（`<decides>`の中なら通ります）。全部書いたうえで`_`を足すと、警告V2302が出ます。
 
-一方`enum<open>`は、全部の値を書いても`_`か`<decides>`が必要です。公開後に値を足せる型なので、知らない値が来たときの行き先がいるというわけです。
+一方`enum<open>`は、全部の値を書いても`_`か`<decides>`が必要です。公開後に値を足せる型なので、知らない値が来たときの処理が必要というわけです。
 
 ## 数値としては使えません
 
@@ -58,7 +58,7 @@ enumに数値は割り当てられず、`enum{A = 1}`はV3546になります。`
 
 同じ名前を2回並べるとV3532になります。値の無い`enum{}`は定義できます。
 
-予約語や外の名前とぶつかる列挙子は、`enum{(direction:)Start, B}`のように修飾して定義できます。
+予約語や外の名前とぶつかる値は、`enum{(direction:)Start, B}`のように、前に`(型名:)`を付けて定義できます。
 
 ## 関連
 [case](case.md) ／ [open_closed](open_closed.md) ／ [comparable](comparable.md) ／ [false_true](false_true.md) ／ [制御構文の落とし穴](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

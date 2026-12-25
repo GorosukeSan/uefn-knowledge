@@ -25,15 +25,15 @@
 
 また、Collapsedの親は子を隠します。CustomButtonは、中身のImageがCollapsedだと見えません。ボタンが出ないときは、親のCanvasPanelと中のImageのVisibilityを見てください。
 
-### 3. 層はZOrderの帯で設計する
+### 3. 層ごとにZOrderの範囲を決めておく
 
 大きな背景画像は、ZOrderの逆転で、離れた所のボタンのクリックまで奪うことがあります。たとえばカードの背景（256×512、ZOrder 1）がパネルの下端近くまで伸びていると、下にある閉じるボタン（ZOrder 0）より手前に来ます。閉じるボタンのZOrderを上げれば直ります。
 
-こうならないように、メニューの層はZOrderの帯（1〜40）で決めておくのがオススメです。暗幕のようなオーバーレイは100にして、「100以上の部品は暗幕の上に出る」と明記します。タイトルやタブが暗幕より手前に出て明るいままになるときも、ZOrderを見てください。
+こうならないように、メニューの層はZOrderの範囲（1〜40）を決めておくのがオススメです。暗幕のようなオーバーレイは100にして、「100以上の部品は暗幕の上に出る」と明記します。タイトルやタブが暗幕より手前に出て明るいままになるときも、ZOrderを見てください。
 
-全画面の暗幕画像をbool → Visibilityのバインドで出すと、Visibleになってクリックを受けます。列挙型引数の`HitTestInvisible`はMCPで書けないので、大きさ0のCanvasPanelで包みます。包みのVisibilityをバインドして、画像はHitTestInvisibleに固定してください（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の4）。
+全画面の暗幕画像をbool → Visibilityのバインドで出すと、Visibleになってクリックを受けます。列挙型引数の`HitTestInvisible`はMCPで書けないので、大きさ0のCanvasPanelで包みます。そのCanvasPanelのVisibilityをバインドして、画像はHitTestInvisibleに固定してください（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の4）。
 
-包みの方もHitTestInvisibleにします。
+包んだCanvasPanelの方も、HitTestInvisibleにします。
 
 ### 4. 縦長の端末（iPad等）でずれる → 親・アンカーをそろえる
 

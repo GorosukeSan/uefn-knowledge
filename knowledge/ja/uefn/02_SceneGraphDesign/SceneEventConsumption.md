@@ -44,7 +44,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 ### 2b. 型を確かめてから消費する
 
-種類を見ずに`true`を返すと、自分が知らない種類のイベントまで飲み込んでしまいます。`true`を返すのは、自分が宛先のイベント型にキャストできたときだけにしてください。
+種類を見ずに`true`を返すと、自分が知らない種類のイベントまで止めてしまいます。`true`を返すのは、自分が宛先のイベント型にキャストできたときだけにしてください。
 
 ### 2c. 「誰も処理しなかった」を送り手が検知する
 
@@ -108,11 +108,11 @@ door_sender_component := class<final_super>(component):
 
 ## やりがちな失敗
 
-「自分が処理したから」という理由で、全体に配るイベントへ`true`を返さないようにしましょう。型を確かめずに`true`を返すのも、知らない種類のイベントを飲み込みます。
+「自分が処理したから」という理由で、全体に配るイベントへ`true`を返さないようにしましょう。型を確かめずに`true`を返すのも、知らない種類のイベントを止めてしまいます。
 
-同じentityに複数の受け手を置いて、componentの評価順に期待するのも危険です。もう一つ、子Volumeが閉じている（無効な）間にイベントを素通しすると、親の範囲判定が誤って反応してしまいます。
+同じentityに複数の受け手を置いて、componentが呼ばれる順番を前提にするのも危険です。もう一つ、子Volumeが閉じている（無効な）間にイベントを素通しすると、親の範囲判定が誤って反応してしまいます。
 
 ## 関連
 - [scene_eventのルーティング](SceneEventRouting.md)
 - [componentのライフサイクル](ComponentLifecycle.md)
-- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)
+- [通知の順序と「受け付けたら完了する」決まり](EventOrderingAndCompletionContract.md)

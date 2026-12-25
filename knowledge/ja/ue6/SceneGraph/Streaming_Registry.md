@@ -3,7 +3,7 @@
 > 要約: UE6で子孫や祖先を探したら「自分自身まで返ってきた」「順番がバラバラだった」という人向けに、Find系の関数の範囲と、ストリーミングの動きをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-木の中からentityやコンポーネントを探す仕組みがEntityRegistryで、レベルのentityをセル単位で読み込む仕組みがEntityStreamingです。
+ツリーの中からentityやコンポーネントを探す仕組みがEntityRegistryで、レベルのentityをセル単位で読み込む仕組みがEntityStreamingです。
 
 ## 子孫を数える
 
@@ -44,7 +44,7 @@ child_counter_component<public> := class<final_super>(component):
 
 ## 検索の速さ
 
-サーバー側では、simulation_entityごとに型別の索引が作られて、検索と`SendDown`が速くなります。クライアントには索引が作られず、木を順に全部辿る作りになっています。
+サーバー側では、simulation_entityごとに型別のインデックスが作られて、検索と`SendDown`が速くなります。クライアントにはインデックスが作られず、ツリーを順にすべて辿る作りになっています。
 
 ## ストリーミング
 
@@ -52,7 +52,7 @@ child_counter_component<public> := class<final_super>(component):
 
 `streaming_component`は実験的でepic_internalなので、ユーザーのVerseからは使えません。設定できるのは、読み込み方（Spatial / NonSpatial / Persistent）、子の扱い（Atomic / Discrete）、距離（m）です。
 
-クック時には専用のコンパイラがエンティティをセルに詰めて、ワールドがセルのパッケージに分かれます。実行時のセルはUnloaded → Loading → Loaded → 初期化 → Initializedと進み、時間の上限を決めて少しずつentityを足していきます。
+クック時には専用のコンパイラがエンティティをセルに振り分けて、ワールドがセルのパッケージに分かれます。実行時のセルはUnloaded → Loading → Loaded → 初期化 → Initializedと進み、時間の上限を決めて少しずつentityを足していきます。
 
 読み込まれたentityも、`AddEntities`と同じ経路でInitialize → AddedToScene → BeginSimulationを通ります。ただ、セルの追加は時間の上限で区切って進むので、複数のフレームに分かれることがあります。「開始時に全部そろっている」という前提にはしないでください。
 

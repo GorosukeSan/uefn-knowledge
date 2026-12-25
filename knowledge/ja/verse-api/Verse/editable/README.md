@@ -1,6 +1,6 @@
 # editable
 
-> 要約: フィールドの値を、エディターの詳細パネルから変えられるようにする属性です。速さや参照先を、コードを直さず、置いた物ごとに決められます。
+> 要約: フィールドの値を、エディタの詳細パネルから変えられるようにする属性です。速さや参照先を、コードを直さず、置いた物ごとに決められます。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 使いどころ
@@ -68,7 +68,7 @@ time_limit_device := class(creative_device):
 ## 動きと注意点
 - 付けられるのは、クラスや構造体のフィールドと、モジュール直下の定数です。関数に付けるとエラー3596になります。
 - コードの初期値をあとで変えても、すでに置いてある物の値は変わりません。
-- フィールドの名前や型を変えると、エディターで設定した値は引き継がれません。先に値を控えておき、入れ直します。
+- フィールドの名前や型を変えると、エディタで設定した値は引き継がれません。先に値を控えておき、入れ直します。
 - `enum`に値を足すときは末尾に足します。途中に足すと、置いてある物の設定が別の値へずれました（v43.10）。
 - 自分で作った構造体を並べて編集したいなら、`struct<concrete>`にして、中のフィールドにも`@editable`を付けます。
 - 参照先が未設定でも動かしたい項目だけ、`?texture`のような`option`にします。必ず設定してほしい項目まで`option`にすると、設定し忘れに気づきにくくなります。componentでは、`Icon:texture`のように初期値を書かないフィールドにすると、設定するまでセッションを始められません。
@@ -90,4 +90,4 @@ editable<public> := class<computes>(attribute):
 ## 関連
 - [@editableの設計](../../../uefn/02_SceneGraphDesign/EditableDesign.md)
 - [言語としての@editable](../../../verse-language/editable.md)
-- [learn: エディターから設定する](https://learn.gorosuke.net/verse-docs/attribute/editable/)
+- [learn: エディタから設定する](https://learn.gorosuke.net/verse-docs/attribute/editable/)

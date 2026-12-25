@@ -62,14 +62,14 @@ cooldown_component := class<final_super>(component):
 3. 時刻が来ていなければ残り秒数を出し、来ていれば次の時刻を書いて`GrantedEvent`で知らせます。
 4. 抜けた人の記録は`OnPlayerRemoved`で消します。
 
-このcomponentが決めるのは「今使ってよいか」だけで、使った結果は`GrantedEvent`を受ける側に任せています。回復でも宝箱でも、待ち時間の決まりは同じだからです。
+このcomponentが決めるのは「今使ってよいか」だけで、使った結果は`GrantedEvent`を受ける側に任せています。回復でも宝箱でも、待ち時間のルールは同じだからです。
 
 ## 解説
-### 待ち時間は、playerを鍵にしたmapで持つ
+### 待ち時間は、playerをキーにしたmapで持つ
 ```verse
     var ReadyTimes:[player]float = map{}
 ```
-変数1つに持つと、誰かが使うたびに全員が待つことになります。鍵を`player`にすれば人ごとに分かれ、復帰して体が替わっても記録は残るので、倒されて待ち時間を消すこともできません。
+変数1つに持つと、誰かが使うたびに全員が待つことになります。キーを`player`にすれば人ごとに分かれ、復帰して体が替わっても記録は残るので、倒されて待ち時間を消すこともできません。
 
 一方、イベントが渡してくるのは`agent`で、NPCも含みます。`player[Agent]`は失敗する型変換なので、`if`で受けて、プレイヤーでない相手はそこで終わりにしています。
 
@@ -98,7 +98,7 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 順番は、記録してから通知です。`Signal`で受け取った側の処理が走ったときには、もう待ち時間が始まっています。先に通知すると、受けた側からもう一度ここへ来た場合に、待ち時間を素通りします。
 
 ### プレイヤーかどうかは、外側のifに分ける
-`if (Player := player[Agent], ReadyTime := ReadyTimes[Player], Now < ReadyTime):`とまとめると、プレイヤーでない相手まで`else`、つまり「使ってよい」側へ進みます。そのうえ条件で束縛した`Player`は`else`では使えないので、記録も書けません（V3506）。`else`を「待ちが明けた人」だけに対応させるために、外側と内側を分けています。
+`if (Player := player[Agent], ReadyTime := ReadyTimes[Player], Now < ReadyTime):`とまとめると、プレイヤーでない相手まで`else`、つまり「使ってよい」側へ進みます。そのうえ条件の中で定義した`Player`は`else`では使えないので、記録も書けません（V3506）。`else`を「待ちが明けた人」だけに対応させるために、外側と内側を分けています。
 
 ### 退出した人は、残す分で作り直して消す
 ```verse
@@ -110,7 +110,7 @@ mapへの`set`は失敗コンテキストにしか書けないので、`if`が�
 放っておいても動きは変わりませんが、出入りが多い島では使われない記録が増え続けます。
 
 ### サブスクライブは終了時に外し、外へはlistenableで渡す
-2つのサブスクライブの`cancelable`は配列に集め、`OnEndSimulation`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。外へ見せる`GrantedEvent`は`listenable`なので、受ける側から勝手に`Signal`されません。通知はためておかれないので、受ける側がAwaitしていない間の通知は失われます（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+2つのサブスクライブの`cancelable`は配列に集め、`OnEndSimulation`で解除します（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。外へ見せる`GrantedEvent`は`listenable`なので、受ける側から勝手に`Signal`されません。通知はためておかれないので、受ける側がAwaitしていない間の通知は失われます（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ## 置き方
 1. 押される物のentityに、basic_interactable_componentを付けます。

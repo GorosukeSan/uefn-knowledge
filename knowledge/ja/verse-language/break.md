@@ -41,18 +41,18 @@ loop:
 `for`を途中でやめたい場合は、条件を`for`の括弧に移すか、関数に分けて[return](return.md)してあげましょう。
 
 ## 書く場所で変わること
-入れ子のときは、内側の`loop`だけを抜けます。`case`の腕や`block`の中の`break`は、外の`loop`を抜けます。
+入れ子のときは、内側の`loop`だけを抜けます。`case`の`=>`の右側や`block`の中の`break`は、外の`loop`を抜けます。
 
 | 書いた場所 | 結果 |
 |---|---|
 | 条件そのもの（失敗コンテキスト）の中 | V3658（`if`の本体には書けます） |
 | `defer`の中 | V3566 |
 | `spawn`の中 | V3551 |
-| `race`の腕から外の`loop`を抜ける | V3581 |
+| `race`の中の処理から外の`loop`を抜ける | V3581 |
 
-抜けるときも、その周の`defer`はちゃんと実行されます。
+抜けるときも、その回の`defer`はちゃんと実行されます。
 
-また、待ちも`break`も`return`も無い`loop`はV3579になります。`break`は定義の名前にも使えません（V3514）。
+また、待つ処理も`break`も`return`も無い`loop`はV3579になります。`break`は定義の名前にも使えません（V3514）。
 
 ## 関連
 [loop](loop.md) ／ [for](for.md) ／ [return](return.md) ／ [defer](defer.md) ／ [continue](continue.md)

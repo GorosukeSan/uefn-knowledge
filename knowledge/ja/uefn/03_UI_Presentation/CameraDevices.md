@@ -5,7 +5,7 @@
 
 ## どのカメラを使うか
 
-v44.00で、Scene Graphのカメラ（camera_component一式と部品モディファイア）が正式版になって、公開する島でも使えるようになりました。そのためカメラデバイスは、「必須の代替」から「選択肢の1つ」になっています。選び方は[04_Gameplay_Platform/CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md)、Scene GraphカメラのAPIは[Scene Graphカメラ](SceneGraphCamera.md)を見てください。
+v44.00で、Scene Graphのカメラ（camera_componentとモディファイア）が正式版になって、公開する島でも使えるようになりました。そのため、公開する島でも、カメラデバイスとScene Graphカメラのどちらかを選べます。選び方は[04_Gameplay_Platform/CameraDevicesForPublishing](../04_Gameplay_Platform/CameraDevicesForPublishing.md)、Scene GraphカメラのAPIは[Scene Graphカメラ](SceneGraphCamera.md)を見てください。
 
 デバイス版はFOVや回転中心など、Verseから変えられる項目が少なめです。ただ、エディタの設定だけで組めて、すでに動いている島はそのまま使えます。
 
@@ -17,15 +17,15 @@ Third Person Controls / Side Scroller Controlsデバイスは、Scene Graphカ�
 
 固定点（`gameplay_camera_fixed_point_device`）・Orbit（`gameplay_camera_orbit_device`）・`cinematic_sequence_device`のデバイスとScene Graph版は、切り替えられるようにしておくのがオススメです。`camera_mode := enum{Device, Component}`のような形にすると、片方に不具合が出たときに戻せます。v44.00では、Component側も公開できます。
 
-注意点は、gameplay_camera_deviceがabstractで、`@editable`の型にできないことです。固定点やOrbitなど、具象型ごとに`@editable`を用意してください。
+注意点は、gameplay_camera_deviceがabstractで、`@editable`の型にできないことです。固定点やOrbitなど、実際に置くデバイスの型ごとに`@editable`を用意してください。
 
-Component側へ移す場合は、先に確かめておきたい点があります。v44.00で消えたdampenモディファイアとFar clippingを使っていないか。それから、experimentalのまま残った`fort_field_of_view_camera_modifier`を使っていないか、です（[Scene Graphカメラ](SceneGraphCamera.md)）。
+Component側へ移す場合は、先に確かめておきたい点があります。v44.00で消えたdampenモディファイアとFar clippingを使っていないか。それから、experimentalの`fort_field_of_view_camera_modifier`を使っていないか、です（[Scene Graphカメラ](SceneGraphCamera.md)）。
 
 ### 2. 付与・解除の順序
 
 カメラを切り替えるときは、「前のカメラを`RemoveFrom` → プレイヤーを立ち位置へテレポート → 次のカメラを`AddTo`」の順にします。**テレポートはカメラの付与より必ず先**にしてください。後にすると、カメラが元の位置から追いかけて見えます。
 
-カメラの解除は、終了処理の1か所にまとめておくと、途中退出やラウンド終了で取り残しません。途中参加の人にも付けるなら、PlayerAddedEventで付けてあげましょう。
+カメラの解除は、終了処理の1か所にまとめておくと、途中退出やラウンド終了のときも、カメラが付いたまま残りません。途中参加の人にも付けるなら、PlayerAddedEventで付けてあげましょう。
 
 ### 付与の順序を守るサンプル（途中参加者にも付ける）
 
@@ -78,13 +78,13 @@ camera_spot_device<public> := class(creative_device):
 
 ゾーンの出入りで付け替える形です。入るときだけテレポートして、出るときは付け替えだけにしたいので、MoveToStandで分けています。
 
-### 3. 固定点カメラは体をカメラの向きへ引っ張る: Third Person Controlsで向きを固定する
+### 3. 固定点カメラを付けると体がカメラと同じ向きになる: Third Person Controlsで向きを固定する
 
 固定点カメラを付けると、キャラクターがカメラと同じ向きを向きます。正面から撮りたいのに、後ろ姿になってしまうわけです。
 
 そこで`gameplay_controls_third_person_device`も一緒に`AddTo`して、`facingDirection = Fixed`と`fixedFacingAngle`で体の向きを決めます。範囲の出入りで付け外ししてください。
 
-新しく置くThird Person Controlsは、`addToPlayersOnStart = false`にします。ほかのシステムが共有タグで探している場合は、そのタグを付けないでください。意図せず拾われてしまいます。
+新しく置くThird Person Controlsは、`addToPlayersOnStart = false`にします。ほかのシステムが共有タグで探している場合は、そのタグを付けないでください。意図せず使われてしまいます。
 
 別の方法として、カメラを反対側に置いてyawを+180するか、Cinematic SequenceのCineCameraで撮る手もあります（[Cinematic Sequenceデバイス](CinematicSequenceDevice.md)）。CineCameraは最後のフレームの後で通常カメラに戻るので、最後のカットを長めにします。
 
@@ -94,7 +94,7 @@ camera_spot_device<public> := class(creative_device):
 
 gameplay_camera_orbit_deviceのVerse APIは、`AddTo` / `RemoveFrom`系だけです。回転の中心をentityにするAPIはありません（v44.00時点）。
 
-中心を別のアクタにしたい場合は、デバイスのアクタ設定focusTargetOverrideを使います。Verseの`@editable`ではなくアクタのプロパティなので、MCPの`ObjectTools.set_properties`で書けます。
+中心を別のアクターにしたい場合は、デバイスのアクター設定focusTargetOverrideを使います。Verseの`@editable`ではなくアクターのプロパティなので、MCPの`ObjectTools.set_properties`で書けます。
 
 デバイス1台を複数の地点で使い回すと、最後に同期した位置だけが残ります。**地点ごとに1台**置いてください。
 
@@ -132,21 +132,21 @@ camera_switch_device<public> := class(creative_device):
 
 ### 6. Orbitデバイスの細部
 
-**FocusTargetOverrideに指定できるのはアクタだけ**で、Scene Graphのentityは指定できません（v43.10時点）。v43.10のセッションでは、フォーカス先をデバイス自身にして毎フレーム動かしても、画面は動き始めた場所のままでした。
+**FocusTargetOverrideに指定できるのはアクターだけ**で、Scene Graphのentityは指定できません（v43.10時点）。v43.10のセッションでは、フォーカス先をデバイス自身にして毎フレーム動かしても、画面は動き始めた場所のままでした。
 
-スタシスで止めて隠したキャラクターを毎フレーム移す形は、v43.10のセッションで追従はしましたが、がたつきました。小道具を追わせる形は、次の節7にまとめています。
+スタシスで止めて隠したキャラクターを毎フレーム移す形は、v43.10のセッションで追従はしましたが、がたつきました。カメラに小道具を追わせる方法は、次の節7にまとめています。
 
-左右の回転制限（ClampHorizontalMode）は、制限の基準をPlayerRelative・DeviceRelative・WorldRelativeから選びます。DeviceRelativeの場合は、**±の範囲の中心がデバイス自身のyaw**になります。注視先が180度の方向なのにデバイスが0度を向いていると、注視先は範囲の外です。注視先とデバイスの位置から必要なyawを計算して、アクタの回転を合わせてください。PlayerRelativeなら、デバイスの向きは関係ありません。
+左右の回転制限（ClampHorizontalMode）は、制限の基準をPlayerRelative・DeviceRelative・WorldRelativeから選びます。DeviceRelativeの場合は、**±の範囲の中心がデバイス自身のyaw**になります。注視先が180度の方向なのにデバイスが0度を向いていると、注視先は範囲の外です。注視先とデバイスの位置から必要なyawを計算して、アクターの回転を合わせてください。PlayerRelativeなら、デバイスの向きは関係ありません。
 
 「撃破時に削除」は、プレイヤーが撃破されたときにカメラを外す設定です。Trueだとカメラだけ外れて、コード側は付けたつもりのままになります。コードで付け外しを管理するカメラは、Falseにしてください。
 
-デバイスをプールして貸し借りする場合は、返すときに「今の借り手が自分か」を確かめましょう。確かめないと、ラウンド終了で全部返した後に元の人が降りたとき、同じ枠を借り直した別の人のカメラを外してしまいます。
+複数のデバイスをプールして使い回す場合は、返すときに「今そのデバイスを使っているのが自分か」を確かめましょう。確かめないと、ラウンド終了で全部返した後に元の人が降りたとき、同じデバイスを次に使っている別の人のカメラを外してしまいます。
 
-### 7. Orbitデバイスでprop（乗り物・ドローン）を追わせる
+### 7. Orbitカメラに小道具（乗り物・ドローンなどのprop）を追わせる
 
-Verseから呼べるのは`AddTo(agent)`と`RemoveFrom`だけで、追う対象はアクタ設定の「フォーカスターゲットの上書き」1つです。プレイヤーごとに別の小道具を追わせるなら、「置いた小道具1個＋カメラ1台」の組を人数分置いてください。
+Verseから呼べるのは`AddTo(agent)`と`RemoveFrom`だけで、追う対象はアクター設定の「フォーカスターゲットの上書き」1つです。プレイヤーごとに別の小道具をカメラに追わせるなら、「置いた小道具1個＋カメラ1台」の組を人数分置いてください。
 
-上書きに小道具を入れても、「起動時にフォーカスターゲットを注視」がオフだと見てくれません。オンにすると追います。なお、FocusOnTargetなどの関数はデバイスのイベント配線（エディタ）専用で、Verseからは呼べません（v44.00時点）。
+上書きに小道具を入れても、「起動時にフォーカスターゲットを注視」がオフだと見てくれません。オンにすると追います。なお、FocusOnTargetなどの関数はエディタでデバイスのイベントにつなぐ専用で、Verseからは呼べません（v44.00時点）。
 
 構成の例としては、固定カメラ（優先度0）を全員に付けておき、プレイ中だけOrbit（優先度10）を重ねます。
 
@@ -156,7 +156,7 @@ Verseから呼べるのは`AddTo(agent)`と`RemoveFrom`だけで、追う対象�
 
 ### 8. 全員に付けた基本カメラが他のカメラを上書きする
 
-全員にFOV固定の基本カメラ（優先度は最低）を付ける仕組みを入れると、プレビューや固定視点の固定カメラが覆われてしまうことがあります。場面専用の肩越しカメラを入れる場合は、次を決めておきましょう。
+全員にFOV固定の基本カメラ（優先度は最低）を付ける仕組みを入れると、プレビューや固定視点の固定カメラが上書きされてしまうことがあります。場面専用の肩越しカメラを入れる場合は、次を決めておきましょう。
 
 1. 基本カメラを一時的に外すAPI（人ごとの`SuspendFor` / `ResumeFor`）を用意します。
 2. 優先度は「基本カメラ < 肩越し < 寄り」の順に段階を決めます。
@@ -164,17 +164,17 @@ Verseから呼べるのは`AddTo(agent)`と`RemoveFrom`だけで、追う対象�
 
 ちなみに、Scene Graphカメラとカメラデバイスを併用すると、Scene Graphが優先します。カメラが期待どおりに効かないときは、まず基本カメラの上書きと優先度の決め方を確認してください。
 
-### 9. 共有のカメラ制御デバイスは付けた回数を数えない: 人ごとの参照カウントを持つ持ち主を作る
+### 9. 共有のカメラ制御デバイスは付けた回数を数えない: 人ごとに数えるクラスを1つ作る
 
 Third Person Controls1台を2つの機能で使うと、片方の`RemoveFrom`でもう片方の分まで外れます。`RemoveFrom(Agent)`で指定できるのは人だけで、どの機能が付けた分かは区別できません。`RemoveFromAll`は全員の分を外すだけです（v44.10のdigestの宣言）。
 
-そこで、人ごとに`Acquire` / `Release` / `ForceRelease`を数える持ち主を作り、全Systemがそれ経由で付け外ししましょう（[メニュー表示中の入力](MenuInputMapping.md)の参照カウントと同じ形です）。
+そこで、人ごとに`Acquire` / `Release` / `ForceRelease`を数えるクラスを1つ作り、どの機能もそのクラスを通して付け外ししましょう（[メニュー表示中の入力](MenuInputMapping.md)の参照カウントと同じ形です）。
 
-ほかにも食い違いがあります。リスポーンでカメラデバイスが外れると、「記録は一人称なのに画面は三人称」になるので、リスポーンの通知で記録も戻してください。切り替え用のカメラ制御は、終了処理が無いと途中停止で固定カメラが残ります。専用のOrbit Cameraは1台を付け外しするだけにして、タグで見つからなければ通常カメラのまま動かします。
+ほかにも、記録と実際のカメラがずれることがあります。リスポーンでカメラデバイスが外れると、「記録は一人称なのに画面は三人称」になるので、リスポーンの通知で記録も戻してください。切り替え用のカメラ制御は、終了処理が無いと途中停止で固定カメラが残ります。専用のOrbit Cameraは1台を付け外しするだけにして、タグで見つからなければ通常カメラのまま動かします。
 
-### 10. 借り物のカメラは元の用途の設定を引き継ぐ
+### 10. 流用したカメラには、元の用途の設定が残っている
 
-別の用途で作ったOrbit Cameraを借りると、「プレイヤーを隠す」（HidePlayerCharacter）のような設定もそのまま付いてきます。オンのままだと、プレイヤーの姿が消えます。流用するときは、元の用途だけの設定を洗い直してください。
+別の用途で作ったOrbit Cameraを流用すると、「プレイヤーを隠す」（HidePlayerCharacter）のような設定もそのまま残っています。オンのままだと、プレイヤーの姿が消えます。元の用途のためだけの設定が残っていないか、見直してください。
 
 ### 12. 向き・移動の制限・正投影の設定
 
@@ -188,7 +188,7 @@ Side Scroller Controlsの「動きの制限」をオンにすると、デバイ�
 
 カメラを付与した後にテレポートすると、元の位置から追いかけて見えます。Orbitデバイス1台を複数の固定視点で使い回すのも避けてください。
 
-それから、公開する島では`@experimental`のカメラ部品（v44.00時点では`fort_field_of_view_camera_modifier`）を本番の経路にしないでください。
+それから、公開する島では`@experimental`のカメラモディファイア（v44.00時点では`fort_field_of_view_camera_modifier`）を使わないでください。
 
 ## 関連
 - [Scene Graphカメラ](SceneGraphCamera.md)

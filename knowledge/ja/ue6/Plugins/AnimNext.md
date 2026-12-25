@@ -11,13 +11,13 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 
 関連するプラグインはすべてExperimentalで、デフォルトは無効です。ただしEntityFrameworkを有効にすると、依存としてUAF系も一緒に有効になります。
 
-ランタイムは2つあります。旧来のTrait（トレイトスタック）は非推奨に向かっていて、新しいノードはAnimNode / AnimOp側に作ります。モーションマッチングのように、両方にノードがある機能もあります。
+ランタイムは2つあります。以前からあるTrait（Trait Stack）は、今後非推奨になる方向で、新しいノードはAnimNode / AnimOp側に作ります。モーションマッチングのように、両方にノードがある機能もあります。
 
 | 主なアセット・クラス | 役割 |
 |---|---|
 | `UUAFSystem`（旧AnimNextModule） | 実行の起点。イベント（Initialize / PrePhysics / PostPhysics）を持つ |
 | `UUAFAnimGraph` | Trait系のアニメグラフ |
-| `UUAFAnimTree` | AnimNode系の木 |
+| `UUAFAnimTree` | AnimNode系のツリー |
 | `UUAFSharedVariables` | 共有変数 |
 | `UUAFComponent` | アクターに付け、Systemを実行する |
 
@@ -27,18 +27,18 @@ RigVMのグラフでアニメーションを組み、ワーカースレッドで
 
 ### テンプレートからキャラクターを動かす
 
-1. `UAF`と`UAF Anim Graph`を有効にします（新ノード系なら`UAF Anim Node`も）。
+1. `UAF`と`UAF Anim Graph`を有効にします（新しいAnimNode側のノードを使うなら`UAF Anim Node`も）。
 2. ウィザードで基本テンプレートを作ります（`/UAFAnimGraph/Templates/BasicCharacter/`）。
 3. アクターに`UAF Component`を足し、`AssetData`でSystemを指定します。`OutputComponent`が空なら、最初のSkeletal Meshに書きます。
 4. **そのSkeletal Meshの`bEnableAnimation`をfalseにします**。
-5. アニメを足します。テンプレートのグラフは出力ノードだけなので、そのままでは参照ポーズになります。Trait StackにSequencePlayerを載せて出力につなぐと、PIEでボーンが動きました。
+5. アニメを足します。テンプレートのグラフは出力ノードだけなので、そのままではリファレンスポーズになります。Trait StackにSequencePlayerを載せて出力につなぐと、PIEでボーンが動きました。
 6. ゲーム側からは、`SetVariable`（入力変数）で速度などを渡します。
 
-いきなり全部を置き換える必要はありません。既存のAnimBlueprintに`AnimNext Graph`ノードを置いて、一部だけUAFにする移行のためのノードもあります。CVar `a.AnimNextForceAnimBP`を0以外にすると、そのノードは入力ポーズを素通しするので、比較に使えます。
+いきなり全部を置き換える必要はありません。既存のAnimBlueprintに`AnimNext Graph`ノードを置いて、一部だけUAFにする移行のためのノードもあります。CVar `a.AnimNextForceAnimBP`を0以外にすると、そのノードは入力ポーズをそのまま出力するので、比較に使えます。
 
 ### Pythonから触る
 
-グラフは、`<アセット>:EditorData.RigVMGraph_Controller`のコントローラーで編集できます。`add_trait_by_name`や`add_link`などが使えます。内部向けのAPIなので、版が変わると壊れる可能性があります。
+グラフは、`<アセット>:EditorData.RigVMGraph_Controller`のコントローラーで編集できます。`add_trait_by_name`や`add_link`などが使えます。内部向けのAPIなので、バージョンが変わると壊れる可能性があります。
 
 一方、コンポーネントの`SetVariable`系は、Pythonから呼べません。
 
@@ -66,15 +66,15 @@ Verseから使えるのは、`skeletal_animation`と`PlaySkeletalAnimation`、`e
 
 ## 落とし穴
 
-`bEnableAnimation`がtrueのままだと、UAFは何も書かず、毎フレーム警告が出ます。実行中に切り替えると参照ポーズの不一致の警告が出るので、最初からfalseにしておきましょう。
+`bEnableAnimation`がtrueのままだと、UAFは何も書かず、毎フレーム警告が出ます。実行中に切り替えるとリファレンスポーズが合わないという警告が出るので、最初からfalseにしておきましょう。
 
 `InitMethod`のデフォルト`InitializeAndPauseInEditor`は、エディタでは1回評価して止まります。PIEでは動くので、壊れているわけではありません。
 
 SequencePlayerの`LoopMode`は、デフォルトの`Auto`だとアニメ側の`bLoop`に従います。繰り返したい場合は`ForceLoop`にしてあげます。
 
-ワーカースレッドで動くので、ゲームスレッドのオブジェクトは直接読まず、変数にコピーして渡します。名前で指定する`SetVariable`は非推奨なので、変数参照を取る版を使いましょう。
+ワーカースレッドで動くので、ゲームスレッドのオブジェクトは直接読まず、変数にコピーして渡します。名前で指定する`SetVariable`は非推奨なので、変数の参照を受け取る関数を使いましょう。
 
-ChooserのSignatureアセットは、UAFでは使えません。また、複数の部分的な作り直しが進行中のExperimental機能なので、APIは変わる可能性があります。UAF専用のMCPツールはありません。
+ChooserのSignatureアセットは、UAFでは使えません。また、Experimentalで、作り直しの途中の部分も多いので、APIは変わる可能性があります。UAF専用のMCPツールはありません。
 
 ## 関連
 

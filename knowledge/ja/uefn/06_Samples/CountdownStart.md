@@ -15,7 +15,7 @@ countdown_start_device := class(creative_device):
     @editable
     MessageDevice:hud_message_device = hud_message_device{}
 
-    # カウントが 0 になったら鳴らすトリガー
+    # カウントが 0 になったら作動させるトリガー
     @editable
     StartTrigger:trigger_device = trigger_device{}
 
@@ -63,7 +63,7 @@ countdown_start_device := class(creative_device):
 ## 全体の流れ
 1. `WaitForPlayers`が、人数がそろうまで1秒ごとに調べます。
 2. `RunCountdown`が、1秒ずつ数えながら人数を見直し、数え切れたかを`logic`で返します。
-3. 割れていたら`OnBegin`の`loop`で1に戻り、数え切れたら`StartTrigger`を鳴らします。
+3. 人数が足りなくなっていたら`OnBegin`の`loop`で1に戻り、数え切れたら`StartTrigger`を作動させます。
 
 「待つ」と「数える」を別の関数にしたのは、やり直しを1か所で書くためです。`OnBegin`の`loop`を読めば、開始の条件が全部わかります。
 
@@ -100,15 +100,15 @@ countdown_start_device := class(creative_device):
 ```
 `if (RunCountdown()?)`と1行にはできません。`if`の条件は失敗コンテキストで、待つ関数（`<suspends>`）は呼べず、V3512になります。先に本体で呼んで、`logic`を受けてから`?`で調べます（[suspends](../../verse-language/suspends.md)）。
 
-`WaitForPlayers`のほうは戻り値がいりません。戻ってきたこと自体が「そろった」の合図です。
+`WaitForPlayers`のほうは戻り値がいりません。戻ってきたこと自体が「そろった」という意味になります。
 
 ### 数えている間も、毎秒確かめる
 人数の確認を最初の1回だけにすると、数えている間に誰かが抜けても、そのまま始まります。`RunCountdown`が数え直しではなく`false`を返して終わるので、次は「待つ」からやり直しになり、待っている表示も自然に戻ります。
 
-抜けた瞬間を退出イベントで受ける手もありますが、その場合はイベントと数える処理の間で、中止の合図を受け渡すことになります。1秒ごとの表示がすでにあるので、そのついでに調べるほうが短く済みます。
+抜けた瞬間を退出イベントで受ける手もありますが、その場合はイベントと数える処理の間で、中止の通知を受け渡すことになります。1秒ごとの表示がすでにあるので、そのついでに調べるほうが短く済みます。
 
 ### 秒数はぴったりではない
-`Sleep(1.0)`は、1秒が過ぎた後の更新で戻ります。10回重ねると、`Sleep(10.0)`を1回呼ぶより少し長くなります（[同フレームの処理順とSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。画面の数字を1つずつ減らすカウントダウンなら困りませんが、同じ秒数の`Sleep`と競わせる場合は、どちらが先に終わるかに気をつけてください。
+`Sleep(1.0)`は、1秒が過ぎた後の更新で戻ります。10回重ねると、`Sleep(10.0)`を1回呼ぶより少し長くなります（[同フレームの処理順とSleep](../01_VerseLanguage/FrameTimingAndSleep.md)）。画面の数字を1つずつ減らすカウントダウンなら困りませんが、同じ秒数の`Sleep`と`race`に並べる場合は、どちらが先に終わるかに気をつけてください。
 
 ## 置き方
 1. このdeviceをレベルに1つ置きます。
@@ -133,7 +133,7 @@ countdown_start_device := class(creative_device):
             Sleep(MaxWaitSeconds)
         StartTrigger.Trigger()
 ```
-`race`で「そろって数え終わる」と「上限の時間」を競わせています。先に終わった方が勝ち、もう片方は次に待つ所で止まります（[race](../../verse-language/race.md)）。上限は`OnBegin`からの時間なので、数えている途中でも、時間が来れば人数に関係なく始まります。
+`race`で「そろって数え終わる」と「上限の時間」を並べています。どちらかが先に終わると、もう片方は次に待つ所で止まります（[race](../../verse-language/race.md)）。上限は`OnBegin`からの時間なので、数えている途中でも、時間が来れば人数に関係なく始まります。
 
 ### 数え始めたら止めたくない
 ```verse
@@ -150,10 +150,10 @@ countdown_start_device := class(creative_device):
 人数の確認を外しただけです。抜けても困らないゲームなら、こちらが分かりやすいです。
 
 ## 気をつけること
-`OnBegin`の時点では、まだ全員がそろっていないことがあります。そのため、最初の1回だけ人数を調べて終わりにせず、繰り返し調べています。参加の拾い方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)にまとめています。
+`OnBegin`の時点では、まだ全員がそろっていないことがあります。そのため、最初の1回だけ人数を調べて終わりにせず、繰り返し調べています。参加の受け取り方は[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)にまとめています。
 
 仕掛けの`@editable`に何も入れないと、呼んでも何も起きません。置き方の2と3は忘れずに確認してください。
 
 ## 関連
-- [先取点で勝ち](RoundScore.md)
-- [プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)
+- [先に決めた点を取った人の勝ちにする](RoundScore.md)
+- [プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)

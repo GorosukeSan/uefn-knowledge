@@ -186,5 +186,5 @@ stat_creator_device<public> := class<concrete><final>(creative_device_base):
 | `GetName` | このデバイスが作る数値の名前を返す。 |
 
 ## 関連
-- [従来デバイスの動きのメモ（数値・進行）](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ（数値・進行）](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
 - [目標をHUDに出すtracker_device](../tracker_device/README.md)

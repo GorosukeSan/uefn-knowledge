@@ -101,7 +101,7 @@ upgrade_station_device := class(creative_device):
         Current := GetProgress(Agent)
         if (Next := Levels[Current.Level]):
 ```
-`Level`は「済んだ段数」です。0なら`Levels[0]`が次の段になり、全部終えるとインデックスが範囲外になって`Levels[...]`が失敗します。配列のアクセスが失敗する式なので、最大かどうかの比較を別に書く必要がありません（[array](../../verse-language/array.md)）。
+`Level`は「済んだ段数」です。0なら`Levels[0]`が次の段になり、全部終えるとインデックスが範囲外になって`Levels[...]`が失敗します。配列のアクセスは失敗する可能性がある式なので、最大かどうかの比較を別に書く必要がありません（[array](../../verse-language/array.md)）。
 
 ### ポイントと段階は、1つのstructにする
 ```verse
@@ -116,7 +116,7 @@ upgrade_progress := struct:
     GetProgress(Agent:agent)<transacts>:upgrade_progress =
         Progress[Agent] or upgrade_progress{}
 ```
-行が無い人には、全部デフォルト値の`upgrade_progress{}`を返します。稼ぐときも払うときも、同じ初期値から始まります。
+まだ記録が無い人には、全部デフォルト値の`upgrade_progress{}`を返します。稼ぐときも払うときも、同じ初期値から始まります。
 
 ### 最大と不足は、別のelseに分ける
 ```verse
@@ -130,15 +130,15 @@ upgrade_progress := struct:
 ```
 `if (Next := …, TryLevelUp[…]):`とまとめると書くのは短くなりますが、`else`が1つになり、最大なのか不足なのかが分かりません。出すメッセージが違うのでネストします。`GrantItem`を本体に置いているのは、条件の中にはロールバックできない呼び出しを書けないためです。
 
-### 払うと上がるは、失敗する関数の中で1組にする
+### 支払いと強化は、1つの`<decides>`の関数にまとめる
 ```verse
     TryLevelUp(Agent:agent, Cost:int)<decides><transacts>:void =
         Current := GetProgress(Agent)
         Current.Points >= Cost
 ```
-足りなければ比較の行で失敗し、書き込みまで進みません。最後の`set Progress[Agent] = NewProgress`は失敗する可能性がある式ですが、`<decides>`の本体はもともと失敗コンテキストなので、`if`で包まずに書けます。呼ぶ側の条件の後ろに何かを足して失敗させた場合も、支払いと段階は一緒に戻ります（[decides](../../verse-language/decides.md)）。
+足りなければ比較の行で失敗し、書き込みまで進みません。最後の`set Progress[Agent] = NewProgress`は失敗する可能性がある式ですが、`<decides>`の本体はもともと失敗コンテキストなので、`if`で包まずに書けます。呼ぶ側の条件の後ろに何かを足して失敗させた場合も、支払いと段階は一緒にロールバックされます（[decides](../../verse-language/decides.md)）。
 
-### 値段を読んでから払うまで、間を空けない
+### 値段を読んでから払うまで、間に待ちを入れない
 `OnUpgrade`は`<suspends>`ではないので、途中で待つことがありません。`Next`を読んだ段階と、`TryLevelUp`が上げる段階がずれないのはそのためです。演出の`Sleep`を間に入れる形に変えるなら、待っている間にもう1回押される前提で、段階を取り直すか、処理中の人を覚えて断る必要があります（[並行処理の規則](../01_VerseLanguage/ConcurrencyRules.md)）。
 
 ## 置き方
@@ -159,8 +159,8 @@ Print("必要: {Next.Cost} / 所持: {Current.Points}")
 
 `Print`は確認用なので、本番ではUIやメッセージの仕掛けに置き換えてください。
 
-### 段階を次の回も残したい
-`upgrade_progress`を`class<final><persistable>`にして、`weak_map(player, upgrade_progress)`に保存します。キーは`player[Agent]`で取り、`Forget`は消します（保存用の`weak_map`は列挙も丸ごとの置き換えもできません）。退出の確認を含む入口は[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)の形が使えます。
+### 段階を次に遊ぶときも残したい
+`upgrade_progress`を`class<final><persistable>`にして、`weak_map(player, upgrade_progress)`に保存します。キーは`player[Agent]`で取り、`Forget`は消します（保存用の`weak_map`は列挙も丸ごとの置き換えもできません）。退出の確認を含む読み書きの関数は[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)の形が使えます。
 
 ## 気をつけること
 - granterがアイテムを置き換えるのか追加するのかは、granterの設定しだいです。
@@ -168,6 +168,6 @@ Print("必要: {Next.Cost} / 所持: {Current.Points}")
 - ポイントと段階はセッションの間だけです。
 
 ## 関連
-- [コインで買う](ItemShop.md)
+- [コインを払ってアイテムを買う](ItemShop.md)
 - [配列とmapの扱い](../01_VerseLanguage/MutabilityAndContainers.md)
-- [退出時の後片付け](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)

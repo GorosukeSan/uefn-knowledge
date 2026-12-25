@@ -1,9 +1,9 @@
-# @editable の設計（型・キー・デバイス参照・MCP 編集性）
+# @editable の設計（型・キー・デバイス参照・MCP での編集しやすさ）
 
 > 要約: `@editable`の配列がMCPから追加できない、enumに値を足したら配置済みの値がずれた、という場合に備えて、型の選び方と気を付ける所をまとめます。
 > 対象: UEFN v43.00
 
-`@editable`は、エディターでもMCPやAIからでも安全に設定できる形にしておきたいものです。文字列キーより`<castable>`クラス、配列よりスカラーや子entity、デバイス参照よりタグ検索を優先して、ToolTip・範囲・単位は必ず付けましょう。
+`@editable`は、エディタでもMCPやAIからでも安全に設定できる形にしておきたいものです。文字列キーより`<castable>`クラス、配列よりスカラーや子entity、デバイス参照よりタグ検索を優先して、ToolTip・範囲・単位は必ず付けましょう。
 
 特に困るのは、Verseクラスのインスタンス配列（`[]some_class`）です。v43.00の時点ではMCPから要素を追加できません。入れ子の設定クラス（`class<concrete>`の`@editable`）の中身も、MCPの汎用プロパティ設定では書けません（"could not be set"）。Entity用ツールでも読めません（`is not valid BaseComponent`）。
 
@@ -22,9 +22,9 @@
 
 既存のインスタンスのサブオブジェクトは、ハッシュ付きのプロパティ名（`__verse_0x<hash>_<Name>`）で直接読み書きできる場合があります。ハッシュは.uassetから探しますが、デフォルト値から変えたフィールドにしか現れません。
 
-入れ子の設定クラスには、2つのcomponentで設定の定義を共有できる利点があります。その代わりMCPでは触れず、エディターでの作業になるので、採用するときはクラス頭のコメントに書いておいてください。
+入れ子の設定クラスには、2つのcomponentで設定の定義を共有できる利点があります。その代わりMCPでは触れず、エディタでの作業になるので、採用するときはクラスの先頭のコメントに書いておいてください。
 
-エディター専用でよければ、`@editable Items:[]abstract_base`のように、エディター上で種類を選んで並べるリストも人間には便利です。MCPから編集しないと割り切れる場合にだけ使いましょう。
+エディタ専用でよければ、`@editable Items:[]abstract_base`のように、エディタ上で種類を選んで並べるリストも人間には便利です。MCPから編集しないと割り切れる場合にだけ使いましょう。
 
 ### 2. キーは`<castable>`クラスで選ばせる
 ```verse
@@ -37,10 +37,10 @@ route<public> := class<final>:
     @editable
     Key<public>:concrete_subtype(event_key) = unassigned_key
     Matches<public>(Target:event_key)<decides><transacts>:void =
-        Key[Target]        # キャスト成否で照合
+        Key[Target]        # キャストできるかどうかで照合
 ```
 
-打ち間違いがなくなり、エディターではドロップダウンで選べるようになります。同じキーのRouteが複数あれば、全部処理します。
+打ち間違いがなくなり、エディタではドロップダウンで選べるようになります。同じキーのRouteが複数あれば、全部処理します。
 
 ### 3. デバイス参照はタグ検索も使う
 `creative_device`を継承したクラスの中では、`FindCreativeObjectsWithTag(タグの型)`と書くだけで呼べます。componentでは`Entity.FindCreativeObjectsWithTag(タグの型)`と、`entity`から呼びます。シーンに入っていない`entity`からでは、何も見つかりません。`spawner_tag{}`のように値を渡す古い形は非推奨です。
@@ -90,7 +90,7 @@ UIは「スロット番号」だけを出して、番号と商品などの対応
 必ず設定してほしいアセットは、componentなら`Icon:texture`のように、optionにせずデフォルト値も書かない形にもできます。コード側で未設定のチェックがいりません。
 
 ### 7. 種類ごとの設定は、人向けとMCP向けで書き分ける
-人がエディターで操作するだけなら、抽象クラスの派生を`@editable`に置く方法があります。詳細パネルのドロップダウンで種類を選べて、種類ごとに別の`@editable`を持てます。
+人がエディタで操作するだけなら、抽象クラスの派生を`@editable`に置く方法があります。詳細パネルのドロップダウンで種類を選べて、種類ごとに別の`@editable`を持てます。
 
 ```verse
 flow_action<public> := class<abstract>{}
@@ -104,7 +104,7 @@ flow_finish<public> := class(flow_action){}
 ただ、v43.00の時点のMCPでは、この入れ子のインスタンスは操作しにくいです（上の1の制約）。MCPやPythonで組みたい場合は、同じ形をcomponentの派生で書いて、どの派生componentを付けるかで種類を選びます。
 
 ```verse
-flow_action_component<public> := class<abstract><final_super>(component){}   # 系統の基底
+flow_action_component<public> := class<abstract><final_super>(component){}   # 種類ごとの派生に共通の基底
 flow_next_component<public> := class(flow_action_component):                # 派生に <final_super> は付けない
     @editable
     Target<public>:?entity = false
@@ -119,17 +119,17 @@ Run(Node:entity):void =
             Reset()
 ```
 
-基底の型で`GetComponent[flow_action_component]`を引くと、付いている派生が返ります。
+基底の型で`GetComponent[flow_action_component]`で取ると、付いている派生が返ります。
 
-系統の基底を1つにしておくと、エディターとMCPでは「1entityに種類は1つ」が保証されます。一方で実行時の`AddComponents`では、派生側の`<final_super>`の有無にかかわらず、同じ基底の派生が2つ付きます（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)）。Verseから付けるときは、先に`GetComponent[基底]`で確かめてください。
+派生に共通の基底を1つにしておくと、エディタとMCPでは「1entityに種類は1つ」が保証されます。一方で実行時の`AddComponents`では、派生側の`<final_super>`の有無にかかわらず、同じ基底の派生が2つ付きます（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)）。Verseから付けるときは、先に`GetComponent[基底]`で確かめてください。
 
-種類ごとの処理を基底の抽象メソッドにすれば、キャストの分岐もいらなくなります（[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)）。
+種類ごとの処理を基底の抽象メソッドにすれば、キャストの分岐もいらなくなります（[抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)）。
 
 ### 8. 参照されているentityを差し替えたら、参照元を点検する
-エディターでentityを置き換えたあとは、そのentityを`@editable`で参照していたcomponentを点検します。参照が切れていないか確かめてあげましょう。
+エディタでentityを置き換えたあとは、そのentityを`@editable`で参照していたcomponentを点検します。参照が切れていないか確かめてあげましょう。
 
 ### 9. enumに値を足すのは末尾だけ
-`@editable`のenumの途中に値を足したら、v43.10のエディターでは、レベルに置いたcomponentの保存値がずれました。3つの値が、それぞれ足した2つの値と`<enum>_MAX`に化けています。
+`@editable`のenumの途中に値を足したら、v43.10のエディタでは、レベルに置いたcomponentの保存値がずれました。3つの値が、それぞれ足した2つの値と`<enum>_MAX`に化けています。
 
 値は末尾に足してください。もし途中に足した場合は、配置済みの値をMCPで全部読み返して直します。値の削除や並べ替えでも、同じ影響が出ると考えてください。
 
@@ -144,10 +144,10 @@ v43.00では、optionの具体型参照もMCPから書けます。そのため�
 
 v43より前の版では、デバイス参照をoptionにしないでください。optionの`@editable`にデバイスを入れるとクラッシュする不具合があり、3のとおりv43で修正が告知されています。
 
-### 11. MCPから書けないものはcomponent側で吸収する
-- v43.xのMCPではentityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)の6）。
-- enumを変更できないときは、派生componentで置き分けます（7）。
-- v43.xで、prefabの`Categories`が書き込めず、空で保存されたことがあります。版を戻すと解消しました。
+### 11. MCPから書けないものはcomponent側で対応する
+- v43.xのMCPではentityにタグ（`tag_component`）を書けないので、componentが`OnBeginSimulation`で自分に`AddTag`します（[タグとinterfaceキャストで相手を探す](TagAndInterfaceDiscovery.md)の6）。
+- enumを変更できないときは、派生componentを使い分けます（7）。
+- v43.xで、prefabの`Categories`が書き込めず、空で保存されたことがあります。バージョンを戻すと解消しました。
 - クラシックデバイスに`VerseTagMarkup`がないときは、`ActorToolset`の`AddComponent`（`VerseTagMarkupComponent`）で付けます。そして`ObjectToolset`の`SetProperties`で、「空リスト → 全リスト」の順に書いてください。一度空にしてから全体を書く形です。
 
 ### 12. 構造体を@editableにするならstruct<concrete>
@@ -184,9 +184,9 @@ MCPで自動化するつもりなのに、Verseクラス配列の`@editable`を�
 
 ## 関連
 - [子entityを設定データとして使う](ChildEntitiesAsData.md)
-- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
+- [抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
 - [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
 - [System / Kitのフォルダ・モジュール規約](SystemKitFolderConvention.md)
 - [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)
-- [タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)
+- [タグとinterfaceキャストで相手を探す](TagAndInterfaceDiscovery.md)
 - [04_Gameplay_Platform/IslandAndProjectSettings](../04_Gameplay_Platform/IslandAndProjectSettings.md)

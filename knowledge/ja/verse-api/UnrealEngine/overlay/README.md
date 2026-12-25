@@ -104,4 +104,4 @@ overlay<native><public> := class<final>(widget):
 ## 関連
 - [overlay_slot](../overlay_slot/README.md)
 - [color_block](../color_block/README.md)
-- [会話の枠のサンプル](../../../uefn/06_Samples/DialogBox.md)
+- [会話ウィンドウのサンプル](../../../uefn/06_Samples/DialogBox.md)

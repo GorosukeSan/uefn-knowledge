@@ -1,6 +1,6 @@
-# entity の木で作るステートマシン（sequence → node → transition → condition）と起動合図
+# entityのツリーで作るステートマシン（sequence → node → transition → condition）と起動合図
 
-> 要約: ゲームの段階ごとにスポナーやHUDを入り切りしたいけれど、各機能に段階を知らせたくない、という場合の、entityの木で作るステートマシンです。
+> 要約: ゲームの段階ごとにスポナーやHUDを入り切りしたいけれど、各機能に段階を知らせたくない、という場合の、entityのツリーで作るステートマシンです。
 > 対象: UEFN v43.00
 
 スポナー、カウントダウン、HUD、入力といった機能は、ゲームの段階に合わせて入り切りしたくなります。ただ、各機能が段階を知ってしまうと、結び付きが強くなります。条件を毎フレーム評価するのも無駄が多いです。
@@ -53,7 +53,7 @@ node_component<public> := class<final_super>(component):
 
 カウントダウンのような機能は、起動の合図を待って動き始め、停止の合図が来たらraceで止まります。
 
-### 2. 木の形
+### 2. ツリーの形
 ```
 Sequence (sequence_component)          ← ラウンド開始で RunSequence、終了で停止
 ├─ Node_Lobby (node_component)
@@ -73,7 +73,7 @@ nodeは、Enterのあとに`defer: Exit(Reason)`を置いて、出るときの�
 
 具体的な条件は、判定の材料を持っている機能の条件用Kitに置きます。やることは、関係するイベントを`OnReceive`で受けて、`NotifyChanged`を呼ぶだけです。
 
-### 4. モード選択も木で表す
+### 4. モード選択もツリーで表す
 モード選択のcomponentは入力を持たず、UIのボタンが`Select(Mode:entity)`を呼びます。起動していないときや、もう決まっているときは無視してあげます。
 
 決まったらmode_changedを全体に知らせて、停止のときに選択を消します。分岐は、遷移の下に置く「モード選択済み条件（Mode := entity）」で行います。モードを増やしたい場合は、entityを足すだけです。

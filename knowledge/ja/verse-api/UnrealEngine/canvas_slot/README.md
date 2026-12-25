@@ -91,7 +91,7 @@ corner_hud_device := class(creative_device):
 位置と大きさを左上から数えるだけでよければ、[MakeCanvasSlot](../UI/MakeCanvasSlot.md)の方が短く書けます。画面の右や下に付けたい物だけ、`canvas_slot`を直接書くのがオススメです。
 
 ## 大きさの決め方
-`SizeToContent`が`true`なら、文字や画像がほしい大きさのまま出ます。`false`なら`Offsets`の`Right`を幅、`Bottom`を高さとして使います。名前から「右端の座標」と読みがちですが、基準が1点のときは大きさです。
+`SizeToContent`が`true`なら、文字や画像が元の大きさのまま出ます。`false`なら`Offsets`の`Right`を幅、`Bottom`を高さとして使います。名前から「右端の座標」と読みがちですが、基準が1点のときは大きさです。
 
 省くと`true`になります。大きさを書いたのに変わらないときは、`SizeToContent := false`を忘れていないか確かめてください。
 

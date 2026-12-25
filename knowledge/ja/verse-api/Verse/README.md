@@ -53,7 +53,7 @@
 - [transform_component](transform_component/README.md)（class） — `entity`の位置・向き・大きさを持つ部品です。
 - [camera_body](camera_body/README.md)（class） — 実物のカメラの本体にあたる設定です。センサーの大きさ、ISO感度、シャッタースピードをまとめて持ちます。
 - [camera_component](camera_component/README.md)（class、関数 2） — Scene Graphのカメラすべての基底クラスです。
-- [camera_director_component](camera_director_component/README.md)（class、関数 1） — どのカメラを画面に出すかを、優先度で決める係です。
+- [camera_director_component](camera_director_component/README.md)（class、関数 1） — どのカメラを画面に出すかを、優先度で決めるcomponentです。
 - [camera_lens](camera_lens/README.md)（class） — 実物のカメラのレンズにあたる設定です。写る広さとぼけ方を決めます。
 - [camera_modifier_stack](camera_modifier_stack/README.md)（class、関数 1） — カメラのモディファイアを順番に並べておく、スタックの型です。
 - [camera_modifier](camera_modifier/README.md)（class、関数 1） — カメラの見え方を途中で書き換えるモディファイアの基底クラスです。
@@ -62,17 +62,17 @@
 - [camera_transition_initial_orientation](camera_transition_initial_orientation/README.md)（enum） — 切り替わった先のカメラが、最初にどちらを向くかを表す列挙型です。
 - [camera_transition](camera_transition/README.md)（class） — カメラが切り替わるときの、ブレンドのしかたと秒数の組です。
 - [camera_mode_blend](camera_mode_blend/README.md)（class） — カメラが切り替わるときのブレンドのしかたを表す、基底クラスです。
-- `camera_mode_blend_pop`（class） — 対象のカメラモードへ即座に切り替える `camera_mode_blend`。補間は行わない。
+- `camera_mode_blend_pop`（class） — 次のカメラモードへ一瞬で切り替える `camera_mode_blend`。間はつながない。
 - [camera_mode_blend_linear](camera_mode_blend_linear/README.md)（class） — 二つのカメラの間を、始めから終わりまで同じ速さで動かすブレンドです。
-- `camera_mode_blend_smoothstep`（class） — smoothstep 関数で2つのカメラモード間をブレンドする `camera_mode_blend`。
-- `camera_mode_blend_smootherstep`（class） — smootherstep 関数で2つのカメラモード間をブレンドする `camera_mode_blend`。
+- `camera_mode_blend_smoothstep`（class） — 2つのカメラモードの間を smoothstep でなめらかにつなぐ `camera_mode_blend`。
+- `camera_mode_blend_smootherstep`（class） — 2つのカメラモードの間を smootherstep でなめらかにつなぐ `camera_mode_blend`。
 - [camera_mode_blend_orbit](camera_mode_blend_orbit/README.md)（class） — カメラの中心となる点の周りを、回り込むように切り替えるブレンドです。
 - [orthographic_camera_component](orthographic_camera_component/README.md)（class） — 遠近を付けずに写すカメラです。近くの物も遠くの物も、同じ大きさに見えます。
 - [perspective_camera_component](perspective_camera_component/README.md)（class） — 遠くの物ほど小さく写る、普通のカメラです。`FieldOfView`で写る広さを変えられます。
 - [physical_camera_component](physical_camera_component/README.md)（class） — 実物のカメラのように、センサーの大きさとレンズの焦点距離で写り方を決めるカメラです。
 - [skeletal_animation](skeletal_animation/README.md)（class、関数 1） — キャラクターなどのスケルトンを動かす、アニメーションのアセットを表す型です。
 - [play_skeletal_animation_result](play_skeletal_animation_result/README.md)（struct） — `PlaySkeletalAnimation[]`の戻り値です。
-- [skeleton](skeleton/README.md)（class） — キャラクターなどの骨組み（スケルトン）を表す型です。
+- [skeleton](skeleton/README.md)（class） — キャラクターなどのスケルトンを表す型です。
 - [basic_interactable_component](basic_interactable_component/README.md)（class、関数 4） — interactable_componentに、長押し、クールダウン、回数制限の設定を足した物です。
 - [interactable_component](interactable_component/README.md)（class、関数 10） — 近づいた人に操作の表示を出し、インタラクトを受け付けます。
 - [interactable_cooldown](interactable_cooldown/README.md)（class） — basic_interactable_componentに付ける、全員共通のクールダウンです。
@@ -90,10 +90,10 @@
 - [collision_hit](collision_hit/README.md)（struct） — 物理で物どうしがぶつかった結果です。だれとだれが、どの点で当たったかが入っています。
 - [collision_volume](collision_volume/README.md)（class、関数 2） — 当たり判定の形すべての基底クラスです。
 - [collision_element](collision_element/README.md)（class） — 球や箱など、一つの形をまとめて扱うための型です。
-- [collision_capsule](collision_capsule/README.md)（class） — 当たりを調べるときに渡す、縦長で両端の丸い形です。
-- [collision_sphere](collision_sphere/README.md)（class） — 当たりを調べるときに渡す、球の形です。向きを気にせず「半径いくつ以内」で調べられます。
-- [collision_point](collision_point/README.md)（class） — 当たりを調べるときに渡す、大きさの無い点です。
-- [collision_box](collision_box/README.md)（class） — 当たりを調べるときに渡す、箱の形です。部屋やマス目のように、縦横高さの違う範囲を調べられます。
+- [collision_capsule](collision_capsule/README.md)（class） — 当たり判定を調べるときに渡す、縦長で両端の丸い形です。
+- [collision_sphere](collision_sphere/README.md)（class） — 当たり判定を調べるときに渡す、球の形です。向きを気にせず「半径いくつ以内」で調べられます。
+- [collision_point](collision_point/README.md)（class） — 当たり判定を調べるときに渡す、大きさの無い点です。
+- [collision_box](collision_box/README.md)（class） — 当たり判定を調べるときに渡す、箱の形です。部屋やマス目のように、縦横高さの違う範囲を調べられます。
 - [component_handle](component_handle/README.md)（class、関数 2） — 「どの`component`か」を指す参照です。
 - [directional_light_component](directional_light_component/README.md)（class） — 太陽や月のように、どこにいても同じ向きから届く明かりです。
 - [light_component](light_component/README.md)（class、関数 3） — Scene Graphの明かりすべての基底クラスです。
@@ -139,13 +139,13 @@
 - [session_environment](session_environment/README.md)（enum） — 今動いているのが、制作中のセッション・プレイテスト・公開版のどれかを表す値です。
 - [agent](agent/README.md)（class、関数 2） — ゲームに参加している者を表します。人（player）もNPCも`agent`です。
 - [player](player/README.md)（class、関数 3） — 人が操作している参加者です。agentの一種で、NPCは含みません。
-- [editable](editable/README.md)（class） — フィールドの値を、エディターの詳細パネルから変えられるようにする属性です。
+- [editable](editable/README.md)（class） — フィールドの値を、エディタの詳細パネルから変えられるようにする属性です。
 - [editable_text_box](editable_text_box/README.md)（class） — 文字列の項目を、複数行で書ける入力欄にする属性です。
 - [editable_slider](editable_slider/README.md)（class、関数 1） — 数値の項目を、スライダーで動かせるようにする属性です。
 - [editable_number](editable_number/README.md)（class、関数 1） — 数値の項目に、入力できる範囲と刻みを付ける属性です。
 - [editable_vector_slider](editable_vector_slider/README.md)（class、関数 1） — `vector3`などの成分を、それぞれスライダーで動かせるようにする属性です。
 - [editable_vector_number](editable_vector_number/README.md)（class、関数 1） — `vector3`などの項目に、成分ごとの範囲と刻みを付ける属性です。
-- [editable_container](editable_container/README.md)（class） — 配列の項目で、エディターから要素を並べ替えられるかどうかを決める属性です。
+- [editable_container](editable_container/README.md)（class） — 配列の項目で、エディタから要素を並べ替えられるかどうかを決める属性です。
 
 ## `/Verse.org/Simulation/Tags`
 - [has_tags](has_tags/README.md)（interface、関数 7） — tagを付ける・外す・調べる関数をまとめたinterfaceです。
@@ -164,14 +164,14 @@
 ## `/Verse.org/Concurrency`
 - [モジュール直下](Concurrency/README.md)（関数 1、値 0） — 終わるのを待てる物（`awaitable`と`task`）のモジュールです。
 - [awaitable](awaitable/README.md)（interface、関数 2） — `Await()`で待てる物の共通の型です。
-- [task](task/README.md)（class、関数 3） — `spawn`で走らせた処理を表します。`Await()`で終わるのを待ち、結果を受け取れます。
+- [task](task/README.md)（class、関数 3） — `spawn`で始めた処理を表します。`Await()`で終わるのを待ち、結果を受け取れます。
 
 ## `/Verse.org/Diagnostics`
 - [export_metadata](export_metadata/README.md)（class） — digestの宣言に、エディタや公開の仕組みへ渡す情報を付けるための属性です。
 
 ## `/Verse.org/Verse`
 - [モジュール直下](Verse/README.md)（関数 48、値 2） — 計算、文字列、時刻、イベントなど、Verseでいちばんよく使う関数のモジュールです。
-- [cancelable](cancelable/README.md)（interface、関数 1） — 始めたことを途中でやめるための取っ手です。いちばんよく出会うのは`Subscribe`の戻り値で、`Cancel()`を呼ぶと、登録した関数が呼ばれなくなります。
+- [cancelable](cancelable/README.md)（interface、関数 1） — 始めたことを、途中でやめるための値です。いちばんよく出会うのは`Subscribe`の戻り値で、`Cancel()`を呼ぶと、登録した関数が呼ばれなくなります。
 - [classifiable_subset](classifiable_subset/README.md)（class、関数 6） — いろいろな型の物をまとめて入れておき、「この型の物は入っているか」と型で聞ける集合です。
 - [clock](clock/README.md)（interface、関数 1） — 「いまの時刻」を秒で答える物のインターフェースです。
 - [diagnostic](diagnostic/README.md)（class） — ログに出すためだけの文です。どんな値でもToDiagnosticで作れますが、中身をコードから読むことはできません。
@@ -255,9 +255,9 @@
 - [input_events](input_events/README.md)（class、関数 1） — 1つの操作の「押し始め」「押している途中」「離した」などのイベントをまとめた物です。
 - [input_evaluation_phase](input_evaluation_phase/README.md)（enum） — 1回の入力が、押し始めてから離すまでのどの段階にあるかを表します。
 - [input_event](input_event/README.md)（class、関数 1） — プレイヤーの入力を、`component`の`OnReceive`で受け取るためのイベントです。
-- `logic_input_event`（class） — ボタンを押すなど、logic 値の input_action が生成する input_event。
-- `float_input_event`（class） — アナログトリガーなど、float 値の input_action が生成する input_event。
-- `vector_input_event`（class） — 移動軸など、vector3 値の input_action が生成する input_event。
+- `logic_input_event`（class） — ボタンを押すなど、logic 値の `input_action` から届く `input_event`。
+- `float_input_event`（class） — アナログトリガーなど、float 値の `input_action` から届く `input_event`。
+- `vector_input_event`（class） — 移動軸など、vector3 値の `input_action` から届く `input_event`。
 - [player_input](player_input/README.md)（class、関数 5） — プレイヤー1人分の操作を受け取る窓口です。ジャンプやしゃがみなどの操作のイベントを取り出し、メニュー用のキー操作の有効・無効を切り替えます。
 - [deproject_results](deproject_results/README.md)（struct） — 画面の1点を、ワールドの中を奥へ伸びる線に直した結果です。
 

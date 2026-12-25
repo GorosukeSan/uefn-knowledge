@@ -52,7 +52,7 @@ gate_timer_device := class(creative_device):
 ### タグで目印を付ける
 `AddTag`を使うと、「使用中」や「開封済み」のような目印を実行中に付けられます。付けたタグは`ContainsTag[]`で調べたり、[FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md)で探したりできます。
 
-同じ型のタグを、1台に2個以上付けることもできます。`AddTag`が返す`tag_key`は「今付けた1個」を指す札です。その1個だけを外すなら`RemoveTag[Key]`、型でまとめて外すなら`RemoveAllTags[]`を使います。どちらも、外すものが無ければ失敗します。
+同じ型のタグを、1台に2個以上付けることもできます。`AddTag`が返す`tag_key`は「今付けた1個」を指す値です。その1個だけを外すなら`RemoveTag[Key]`、型でまとめて外すなら`RemoveAllTags[]`を使います。どちらも、外すものが無ければ失敗します。
 
 ## 動きと注意点
 - `@editable`の相手をつなぎ忘れても、ビルドは通ります。何も反応しないときは、まず詳細パネルの設定を見てください。
@@ -142,8 +142,8 @@ creative_device<native><public> := class<concrete>(creative_object_interface):
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `OnBegin` | ゲームが始まると呼ばれる。上書きして開始時の処理を書く。中で待てる。 |
-| `OnEnd` | ゲームが終わると呼ばれる。終了時に独自の処理をしたいときに上書きする。 |
+| `OnBegin` | ゲームが始まると呼ばれる。オーバーライドして開始時の処理を書く。中で待てる。 |
+| `OnEnd` | ゲームが終わると呼ばれる。終了時に独自の処理をしたいときにオーバーライドする。 |
 | `GetTransform` | 位置・回転・スケールを返す（単位はcm、`Temporary/SpatialMath`の型）。 |
 | `TeleportTo` | 指定した位置と回転へすぐに移す。移せなければ失敗する。 |
 | [MoveTo](MoveTo.md) | 指定した秒数をかけて移動する。着くまで待つ。 |
@@ -158,7 +158,7 @@ creative_device<native><public> := class<concrete>(creative_object_interface):
 | `ContainsTag` | 指定した型のタグが付いていれば成功する。 |
 | `ContainsAllTags` | 渡した型のタグが全部付いていれば成功する。 |
 | `ContainsAnyTag` | 渡した型のタグがどれか1つでも付いていれば成功する。 |
-| `GetSimulationEntity`（拡張） | 体験の一番上にあるentityを返す。無い文脈では失敗する。 |
+| `GetSimulationEntity`（拡張） | シーンの一番上にあるentityを返す。取れない場所では失敗する。 |
 | [FindCreativeObjectsWithTag](FindCreativeObjectsWithTag.md)（拡張） | 指定した型のタグが付いたオブジェクトを順に返す。 |
 
 ## 関連

@@ -1,23 +1,23 @@
-# AActor と Scene Graph の橋渡し（SimulationEntity / LevelEntity / ActorEntity、UE6）
+# AActor と Scene Graph の連携（SimulationEntity / LevelEntity / ActorEntity、UE6）
 
-> 要約: UE6で、ふだんのアクターとScene Graphのentityを一緒に使いたい人向けです。どこが根になるのか、アクターの何がentity側へ渡るのか、なぜ`GetParent[]`が失敗するのかをまとめています。
+> 要約: UE6で、ふだんのアクターとScene Graphのentityを一緒に使いたい人向けです。どこがルートになるのか、アクターの何がentity側へ渡るのか、なぜ`GetParent[]`が失敗するのかをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-通常のUnrealのアクターと、Scene Graphのentityは、同じワールドで併用できます。そのための橋渡しの層があります。
+通常のUnrealのアクターと、Scene Graphのentityは、同じワールドで併用できます。2つをつなぐための仕組みが用意されています。
 
 ```
 UWorld
- ├─ simulation_entity を抱えるアクター（根）
+ ├─ simulation_entity を持つアクター（ルート）
  │     ├─ level_entity（レベルごとに 1 つ）→ 配置した entity
  │     └─ アクター連携で作られた entity
  └─ 通常のアクター
 ```
 
-大事なのは、entityはAActorではないという所です。アクターのほうがentityの木の根を抱えています。根のsimulation_entityの下には、レベルごとにlevel_entityが1つ入ります。
+大事なのは、entityはAActorではないという所です。アクターのほうがentityのツリーのルートを持っています。ルートのsimulation_entityの下には、レベルごとにlevel_entityが1つ入ります。
 
 アクターに`ActorEntityComponent`を使う連携を設定すると、対応するentityが作られて、既存のアクターをentity側から扱えるようになります。連携のルールが無いアクターや、「しない」設定のアクターは対象外です。
 
-## 根をたどる
+## ルートの取得
 
 ```verse
 using { /Verse.org/Verse }
@@ -34,7 +34,7 @@ census_component<public> := class<final_super>(component):
             Print("entities: {Count}")
 ```
 
-根の下にいるentityを全部数える例です。Verseからは`Entity.GetSimulationEntity[]`で自分の根を取れます。シーンに入っていない場合は失敗します。
+ルートの下にいるentityをすべて数える例です。Verseからは`Entity.GetSimulationEntity[]`で自分のルートを取れます。シーンに入っていない場合は失敗します。
 
 C++の場合は、`UActorEntitySubsystem::FindEntityForActor`でアクターに対応するentityを探せます。ゲーム側で独自のブリッジを登録することもできます。
 
@@ -51,7 +51,7 @@ C++の場合は、`UActorEntitySubsystem::FindEntityForActor`でアクターに�
 
 ## 何がentity側へ渡るのか
 
-アクター側のコンポーネントは、次のようにentityのコンポーネントとして橋渡しされます。
+アクター側のコンポーネントは、次のようにentityのコンポーネントとして扱えます。
 
 | アクター側 | 対応 |
 |---|---|
@@ -59,10 +59,10 @@ C++の場合は、`UActorEntitySubsystem::FindEntityForActor`でアクターに�
 | Static Meshコンポーネント | メッシュ |
 | Audioコンポーネント | 音 |
 | パーティクル系コンポーネント | パーティクル |
-| Pawn | 乗り移り（サーバーのみ） |
+| Pawn | プレイヤーやAIによる操作（Possess）。サーバーのみ |
 | ランドスケープのコリジョン | ランドスケープ |
 
-一般のプリミティブの物理は橋渡しされません。この版のソースでは無効化されています。
+通常のプリミティブコンポーネントの物理は、entity側へは渡りません。このバージョンのソースでは無効化されています。
 
 ## transformの同期
 
@@ -74,7 +74,7 @@ transformは双方向に同期します。アクター側を動かすと、す�
 
 `GetParent[]`は、simulation_entityでは必ず失敗します。コンソール変数の`entity.fortnite.BlockSimulationEntityParentGetter`が、デフォルトで有効になっているためです。
 
-クライアント側の連携は、設定や複製に依存します。entityはサーバーから届くまで存在しないので、最初からあるものと思わないようにしましょう。
+クライアント側の連携は、設定やレプリケーションに依存します。entityはサーバーから届くまで存在しないので、最初からあるものと思わないようにしましょう。
 
 ## 関連
 

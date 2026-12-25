@@ -86,7 +86,7 @@ boost_example := class(creative_device):
 - When generating a platform during an animation, collision that always travels with it keeps colliding. While deploying, keep it directly under the world (collision on); after deploying, make it a child of the character with collision off; when the character gets off, return it to the world and leave it as a platform, and delete it outside the volume. Before deleting, move it to the world and then play the stow animation.
 
 ### 6. While temporarily taking someone off a vehicle to emote, lay a wide invisible floor
-- While temporarily taking a character off a vehicle (chair) in mid-air to emote, if the only collision is the small prop that stopped the platform (about 1 m × 0.7 m), the character slips off from the bounce of dismounting, position drift or animation movement and falls to the ground.
+- While temporarily taking a character off a vehicle (chair) in mid-air to emote, if the only thing to stand on is the collision of the small prop you stopped in place (about 1 m × 0.7 m), the character slips off from the bounce of dismounting, position drift or animation movement and falls to the ground.
 - Before dismounting, lay a wide invisible floor (for example 4 m × 4 m, configurable) at foot height (standing position − foot offset − 2 cm), and always delete it in one function that every path that ends the sequence passes through (re-board / finish / item disappears).
 - The small prop does not work as a platform while it is mid-deploy animation (combine with the section 5 approach of "collision on while deploying").
 

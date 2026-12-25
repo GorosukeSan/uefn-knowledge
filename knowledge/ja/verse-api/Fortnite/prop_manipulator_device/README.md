@@ -40,7 +40,7 @@ hidden_bridge_device := class(creative_device):
 対象を範囲（ゾーン）で指定すると、近くのほかのプロップまで一緒に消えます。消したい物だけを登録する方が安全です（[シーケンスと標準プレハブ](../../../uefn/03_UI_Presentation/SequencerSessionBehavior.md)の3）。
 
 ### 資源を採らせる
-好きなプロップを素材の採れる物にするには、詳細パネルの「素材を上書きする」（*Override Resources*）をオンにします。採れる素材は、`ExhaustResources`で空に、`RestockResources`で補充できます。採集されると`HarvestingEvent`、採り尽くすと`ResourceDepletionEvent`が、採った人を渡して届きます。採り尽くした後は、デフォルトでは15秒で自動的に補充されます。補充の時機をコードで決めるときは、「素材ノード枯渇モード」（*Resource Node Depletion Mode*）を*Stay Empty*にします。「採り尽くしたら30秒後に復活」なら、`ResourceDepletionEvent`を待って、`Sleep`のあとに`RestockResources`を呼びます。
+好きなプロップを素材の採れる物にするには、詳細パネルの「素材を上書きする」（*Override Resources*）をオンにします。採れる素材は、`ExhaustResources`で空に、`RestockResources`で補充できます。採集されると`HarvestingEvent`、採り尽くすと`ResourceDepletionEvent`が、採った人を渡して届きます。採り尽くした後は、デフォルトでは15秒で自動的に補充されます。補充のタイミングをコードで決めるときは、「素材ノード枯渇モード」（*Resource Node Depletion Mode*）を*Stay Empty*にします。「採り尽くしたら30秒後に復活」なら、`ResourceDepletionEvent`を待って、`Sleep`のあとに`RestockResources`を呼びます。
 
 ラウンドの始めに元どおりにしたいときは、`RestoreHealth`で耐久力を戻します。耐久力の値は、詳細パネルの「小道具の耐久力調整」（*Modify Prop Health*）をオンにして、「小道具の耐久力」（*Prop Health*）で決めます。
 

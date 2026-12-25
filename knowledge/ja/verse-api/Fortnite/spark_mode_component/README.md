@@ -1,6 +1,6 @@
 # spark_mode_component
 
-> 要約: Sidekick（相棒）が「宙に浮くスパーク」の姿に変わる仕組みを調べたり、固定したりするcomponentです。
+> 要約: サイドキック（Sidekick）が「宙に浮くスパーク」の姿に変わる仕組みを調べたり、固定したりするcomponentです。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/AI`
 
 ## 使いどころ

@@ -32,7 +32,7 @@ experimentalのAPIを使うコードは型チェックを通りますが、exper
 
 ## 形が変わることがあります
 
-experimentalのAPIは予告なく削除や改名がされることがあり、正式版で形が変わることも多いです。版ごとに印の有無も変わるので、使う版のdigestで確かめましょう。
+experimentalのAPIは予告なく削除や改名がされることがあり、正式版で形が変わることも多いです。バージョンごとに印の有無も変わるので、使うバージョンのdigestで確かめましょう。
 
 experimentalに頼る部分は、あとで外せるように分けておくのがオススメです（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
 

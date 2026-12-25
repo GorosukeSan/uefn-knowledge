@@ -5,7 +5,7 @@
 
 ## このページの使い方
 
-UMGToolSet、ObjectTools、VerseFieldsToolset、MVVMToolsetなどを使って、WBPを作ったり配線したりするときの話です。ここには、UIを実装している最中に最低限守ることだけを置いています。詳しい手順や失敗したときの対処は、[05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)が正しい情報です。
+UMGToolSet、ObjectTools、VerseFieldsToolset、MVVMToolsetなどを使って、WBPを作ったり配線したりするときの話です。ここには、UIを実装している最中に最低限守ることだけを書いています。詳しい手順や失敗したときの対処は、[05_Tooling_AIWorkflow/McpUmgWidgetWorkflow](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)にまとめています。
 
 ### 1. BP派生ウィジェットは「Imageで置いて差し替え」
 
@@ -15,7 +15,7 @@ v43.12時点では、MCPの`AddWidget`はBP派生ウィジェット（UEFN_TextB
 2. `ReplaceWidgetWithTemplate`で、目的のBP（UEFN_TextBlock、Loud派生ボタンなど）に置き換えます
 3. `RenameWidget(newDisplayName)`で名前を付けます
 
-SizeBoxなどで包むのは、置き換えた後にしてください。包んだ後に置き換えると、一時オブジェクトに掛かってツリーが壊れます。
+SizeBoxなどで包むのは、置き換えた後にしてください。包んだ後に置き換えると、一時オブジェクトの方が置き換えの対象になり、ツリーが壊れます。
 
 ツールが親処理の警告でエラーを返しても、置き換えは完了していることがあるので、読み返して確認します。壊してしまった場合は、`AssetTools.reload_asset`で未保存の変更を捨てれば戻せます。
 
@@ -41,7 +41,7 @@ falseを見落とすと、設定できたつもりで先へ進んでしまうの
 
 `UEFN_TextBlock_C`のスクロールは、詳細パネルの表示では`scroll_enabled`ですが、`ObjectToolset.SetProperties`では`bScrollEnabled`です（`ScrollEnabled`はno such propertyになります）。Pythonの`WidgetBlueprint.widget_tree`は取れないので、`<WBP>:WidgetTree.<ウィジェット名>`のrefPathにObjectToolsetで書きます。文字を枠で切り取ってスクロールさせる場合は、文字と親の箱をFill（横いっぱい）にします。
 
-Pythonで`widget_style.get_editor_property('normal')`のように取ったブラシは、参照で共有されています。同じstyleに別の値を書くと一緒に変わるので、元の値を退避するならstyleを取り直してください。
+Pythonで`widget_style.get_editor_property('normal')`のように取ったブラシは、参照で共有されています。同じstyleに別の値を書くと一緒に変わるので、元の値を残しておきたい場合は、styleを取り直してください。
 
 見た目を変えたら、その見た目のために入れていた補正も外しましょう。ボタンの影を消しても、影の分だけ文字を下げていた余白（上6〜12）と文字の影（2px）が残っていると、文字が約8.5px下にずれます。
 
@@ -73,25 +73,25 @@ Verseフィールドを外すときは、`RemoveVerseField`の前後に`ListWidg
 
 引数付きeventの引数の値は、MCPから書けません。毎回手で作らず、配線済みのWidgetを`AssetTools.duplicate`すると、view eventとピンのデフォルト値ごと引き継がれます。`RenameWidget`にも追従します。
 
-すでにある配線は、BlueprintViewの`events`要素を`get_properties(["eventPath","destinationPath","savedPins"])`で読めます。`ListWidgetViewEvents`の方は、張れる候補の一覧です。作り直しや削除の手順は、[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4・5にあります。
+すでにある配線は、BlueprintViewの`events`要素を`get_properties(["eventPath","destinationPath","savedPins"])`で読めます。`ListWidgetViewEvents`の方は、つなげる候補の一覧です。作り直しや削除の手順は、[MCPでWidget Blueprint（UMG）を組む手順と落とし穴](../05_Tooling_AIWorkflow/McpUmgWidgetWorkflow.md)の4・5にあります。
 
-### 5. MCPでできないこと（v43.00前後の記録。項目ごとに版を書く）
+### 5. MCPでできないこと（v43.00前後の記録）
 
 - bool → Visibilityの、false = Hiddenにする変換ピン（v42の記録）
 - Widgetアニメーションのトラック編集（WidgetAnimationToolsetにSequencer系がありません。v42の記録）
 - Widget Blueprintの`CaptureAssetImage`（v43.10では`RenderToolset.RenderAsset`でWBPを画像にできます。[05_Tooling_AIWorkflow/McpCapabilityMatrix](../05_Tooling_AIWorkflow/McpCapabilityMatrix.md)のUMG）
 
-v43.00でSequencerツールセットや画像を返すツールなどが追加されています。古い版の記録の項目は、使っている版で試してみてください。
+v43.00でSequencerツールセットや画像を返すツールなどが追加されています。古いバージョンの記録の項目は、使っているバージョンで試してみてください。
 
 v44.00のMCPにはSequencerScriptingの各ツールセット（`MovieSceneSequenceExtensions`・`MovieSceneTrackExtensions`・`MovieScenePropertyTrackExtensions`など）があります。v44.10では、ウィジェットアニメーション一式が`WidgetBlueprintEditorSubsystem`へ移動しました。
 
-### 6. UMGをMCPで組むときの追加の癖
+### 6. UMGをMCPで組むときのそのほかの注意点
 
 `AddWidget`は`UEFN_TextBlock`を直接受け付けません。Imageを足してから、`ReplaceWidgetWithTemplate(/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C)` → `RenameWidget`の順に置き換えます。
 
-色のVerseフィールドを`ColorAndOpacity`につなぐのは、ゲッターがあるためパスを作れず失敗します。つないだ後にフィールドを消すと、つなぎが残ってコンパイルが通らないので、`RemoveWidgetViewBinding`で外してください。
+色のVerseフィールドを`ColorAndOpacity`につなごうとすると、ゲッターがあるためパスを作れず失敗します。つないだ後にフィールドを消すと、バインディングが残ってコンパイルが通らないので、`RemoveWidgetViewBinding`で外してください。
 
-UIのentityに出るのはmessageの欄だけで、floatの欄は出ません。ちらつきは「文を空にする」ことで作ります。スロットの位置はVerseの欄でバインドできないので、タッチ用の余白は、透明な詰め物を出し入れしてStackBoxの並びで押し出します。
+UIのentityに出るのはmessageのフィールドだけで、floatのフィールドは出ません。点滅させたいときは、文を空にしたり戻したりします。スロットの位置はVerseフィールドでバインドできないので、タッチ用の余白は、余白用の透明なウィジェットを出し入れしてStackBoxの並びで押し出します。
 
 MCPで作ったWBPは、エディタで開いてコンパイル・再保存しないと、`VerseClassFields`が.uassetに書かれません（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の11）。押せない、ずれる、綴りが食い違うといった話は、[UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)にあります。
 

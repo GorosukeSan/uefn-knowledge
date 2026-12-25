@@ -1,11 +1,11 @@
 # Sequencer / Movie Render: Python・MCP で組んで書き出し、Verse を呼ぶ
 
-> 要約: UE6でシーケンスの作成から書き出しまでをPythonやMCPで自動化したい人向けです。フレーム番号の単位の混ざりや、Verseイベントがサーバーでしか呼ばれないことに注意が必要です。
+> 要約: UE6でシーケンスの作成から書き出しまでをPythonやMCPで自動化したい人向けです。フレーム番号の単位が混ざりやすいことや、Verseイベントがサーバーでしか呼ばれないことに注意が必要です。
 > 対象: UE6 開発版（main、2026-11）
 
 Sequencerはタイムライン編集の機能で、アセットはLevel Sequenceです。書き出しには、連番画像や動画を出すMovie Render Queue（MRQ）と、書き出し設定をノードグラフで書くMovie Render Graph（MRG）があります。EntitySequencerは、Scene Graphのエンティティをバインドして、Verseの関数を呼ぶトラックを足してくれます。
 
-何を動かすかの指定は3系統あります。レベルのものを借りるPossessable、再生中だけ出すSpawnable、紐付け方を決めるCustom Bindingです。
+何を動かすかの指定は3種類あります。レベルのものを借りるPossessable、再生中だけ出すSpawnable、紐付け方を決めるCustom Bindingです。
 
 ## MCPとPythonでシーケンスを組む
 
@@ -57,9 +57,9 @@ MovieRenderPipelineToolset（Experimental、デフォルトで無効）は、専
 
 1. エンティティかコンポーネントに、引数も戻り値も無いメソッドを書きます。
 2. Sequencerにエンティティをバインドして、Verseイベントトラックを足します。
-3. キーに呼び先を指定します。MCPなら`GetVerseEndpoints`で候補を確かめて、`AddVerseEventKey`を呼びます。
+3. キーに、呼び出す関数を指定します。MCPなら`GetVerseEndpoints`で候補を確かめて、`AddVerseEventKey`を呼びます。
 
-呼ばれるのは**サーバーだけ**で、エディタのスクラブでは呼ばれません。バインドしたものが別のクラスのときは黙って飛ばされます。「呼ばれない」というときは、ログの`LogEntitySequencer`をVerboseにして調べましょう。
+呼ばれるのは**サーバーだけ**で、エディタのスクラブでは呼ばれません。バインドしたものが別のクラスのときはエラーも出ずに飛ばされます。「呼ばれない」というときは、ログの`LogEntitySequencer`をVerboseにして調べましょう。
 
 ## フレーム番号の単位
 
@@ -71,11 +71,11 @@ MovieRenderPipelineToolset（Experimental、デフォルトで無効）は、専
 
 サブシステム系の操作は、先にシーケンスを開いてから使います。Pythonで作ったベクタトラックはチャンネル数が0なので、`SetNumChannelsUsed`を先に呼んでください。
 
-MRGは、`override_*`を立ててから値を入れます（Python名では、boolの先頭の`b`が外れます）。アクター型クエリは完全一致なので、派生クラスは当たりません。何も当たらなくてもエラーにならないので、気づきにくいです。`add_labeled_edge`の戻り値は成否ではなく、既存の接続を切ったかどうかです。
+MRGは、`override_*`をTrueにしてから値を入れます（Python名では、boolの先頭の`b`が外れます）。アクター型クエリは完全一致なので、派生クラスは対象になりません。何も一致しなくてもエラーにならないので、気づきにくいです。`add_labeled_edge`の戻り値は成否ではなく、既存の接続を切ったかどうかです。
 
 MRQのキューは一時的なものです。残したい場合は、別アセットへコピーして保存します。書き出しを待つときは`time.sleep`を使わず、短い呼び出しで`is_rendering()`を確かめてください。
 
-Verseイベントのキーは時刻順の番号で指します。キーを足し引きすると番号がずれるので、気を付けましょう。
+Verseイベントのキーは時刻順の番号で指定します。キーを足し引きすると番号がずれるので、気を付けましょう。
 
 ## 関連
 - [MetaSound](MetaSound.md)

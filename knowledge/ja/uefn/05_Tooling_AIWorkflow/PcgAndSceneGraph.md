@@ -8,22 +8,22 @@ v43でUEFNにPCG（プロシージャル生成）が入って、レベルの見�
 
 というのも、PCGの生成物は作り直し（Regenerate）のたびに全部消えて、作り直されるからです。手で足したcomponentや@editableの値は残りません。
 
-ほかにも、「アクタ」と「entity」で作れる条件が違っていて、Fortniteの組み込みメッシュではentityを作れません。ノードの座標はデフォルトでワールド基準なので、ボリュームを動かしても生成物が付いてきません。PCGグラフをMCPやエディタで組む前に、この辺りを知っておきましょう。
+ほかにも、「アクター」と「entity」で作れる条件が違っていて、Fortniteの組み込みメッシュではentityを作れません。ノードの座標はデフォルトでワールド基準なので、ボリュームを動かしても生成物が付いてきません。PCGグラフをMCPやエディタで組む前に、この辺りを知っておきましょう。
 
 ## 組み合わせ方
 
 ### 1. PCGでentityを作れるのは「プロジェクトに読み込んだメッシュ」だけ
-「スタティックメッシュエンティティを追加」を使うと、レベル直下にentityと`transform_component`、メッシュcomponentができます。v44.10では、このノードが`Spawn Static Mesh Entities`に置き換わりました（4）。ここから下の1〜5は、版を書いていない所はv43.00で見た結果です。
+「スタティックメッシュエンティティを追加」を使うと、レベル直下にentityと`transform_component`、メッシュcomponentができます。v44.10では、このノードが`Spawn Static Mesh Entities`に置き換わりました（4）。ここから下の1〜5は、バージョンを書いていない所はv43.00で見た結果です。
 
 使えるのは、プロジェクトに読み込んだメッシュ（Assets digestに`mesh_component`のクラスが生成されるもの）だけです。Fortniteに最初から入っているメッシュを指定すると、「メッシュに対応するVerseクラスがありません」という警告が出て、何も作られません。エラーではないので、見落としやすいです。
 
-Fortniteのプロップ（GrayBoxなど）を置きたいなら、「アクタをスポーン」でクラスを直接指定できます。ただし置かれるのはアクタなので、Scene Graphの探索やcomponentの対象にはなりません。
+Fortniteのプロップ（GrayBoxなど）を置きたいなら、「アクターをスポーン」でクラスを直接指定できます。ただし置かれるのはアクターなので、Scene Graphの探索やcomponentの対象にはなりません。
 
 | 置きたいもの | ノード | 結果 |
 |---|---|---|
 | 読み込んだメッシュのentity | スタティックメッシュエンティティを追加 | entityができます |
 | Fortnite組み込みメッシュのentity | スタティックメッシュエンティティを追加 | 警告だけで何もできません |
-| Fortniteのプロップ | アクタをスポーン | アクタができます（entityではありません） |
+| Fortniteのプロップ | アクターをスポーン | アクターができます（entityではありません） |
 
 ### 2. 生成物に手で何かを足さない
 PCGが作ったentityにも、エディタ上ではEntityToolset.AddComponentで自作のVerse componentを付けて、@editableの値を書き込めます。ただ、Regenerate（ExecuteGraphInstanceの再実行）をすると、entityは全部消えて新しいIDで作り直されます。せっかく付けたcomponentも値も残りません。
@@ -67,7 +67,7 @@ graph.add_node_of_type(unreal.PCGSpawnStaticMeshEntitiesSettings)
 作ったPCGグラフをValidateAssetsにかけたところ、警告もエラーも0件でした（v43.00）。公開する島で使う場合は、早めに一度、公開の検証を通してください。
 
 ### 6. Packed Mesh（Add Packed Mesh Entitiesノード）
-Packed Meshは、1つのentity（名前は`PackedMeshEntity`。`transform_component`と`mesh_component`を持ちます）に、静的メッシュのインスタンスを何千個も入れる仕組みです。同じメッシュ・マテリアル・設定のものは1つのバッチにまとまり、バッチごとに1つのインスタンス描画になります。木・岩・小物・草のような、遊びの中で変わらない大量の景色にぴったりです。
+Packed Meshは、1つのentity（名前は`PackedMeshEntity`。`transform_component`と`mesh_component`を持ちます）に、スタティックメッシュのインスタンスを何千個も入れる仕組みです。同じメッシュ・マテリアル・設定のものは1つのバッチにまとまり、バッチごとに1つのインスタンス描画になります。木・岩・小物・草のような、遊びの中で変わらない大量の景色にぴったりです。
 
 作るときは、PCGグラフでAdd Packed Mesh Entities（Spawnerのカテゴリ）にポイントをつなぎ、Mesh Selectorを決めてGenerateします。SimpleはMeshesのリストからランダムに、By Attributeはポイントの属性で選びます。作り直しはGenerate、消すのはCleanupです。専用のアセットにはならないので、Content Browserには出ません。
 
@@ -75,39 +75,39 @@ Packed Meshは、1つのentity（名前は`PackedMeshEntity`。`transform_compon
 
 カスタムのマテリアルは、UsageのUsed with Instanced Static Meshesをオンにしないと、デフォルトのマテリアルで描かれます。
 
-Verseの`Enable()` / `Disable()` / `Visible` / `Collidable` / `Queryable` / `CanAffectNavigation`は全体に効きます（Disableすると描画も当たりも消えます）。1つのentityなのでまるごと読み込まれて、World Partitionではストリーミングされません。
+Verseの`Enable()` / `Disable()` / `Visible` / `Collidable` / `Queryable` / `CanAffectNavigation`は全体に効きます（Disableすると描画も当たり判定も消えます）。1つのentityなのでまるごと読み込まれて、World Partitionではストリーミングされません。
 
 v44.10時点では、次のことができません。
 
 - 中の1個だけを選択・移動・追加・削除すること（グラフを変えて作り直します）。
-- 当たりの結果から個々のメッシュを知ること（指すのはpacked meshのentityです）。
-- packed mesh自身の`EntityEnteredEvent` / `EntityExitedEvent`を受け取ること（発火しません）。
+- ヒットの結果から個々のメッシュを知ること（指すのはpacked meshのentityです）。
+- packed mesh自身の`EntityEnteredEvent` / `EntityExitedEvent`を受け取ること（イベントが呼ばれません）。
 - 実行中に動かすこと（全バッチを作り直すので、動かさないでください）。
 - ゲーム中に走るPCGで作ること（生成できるのは編集中だけです）。
 - 1ノードで2つ以上作ること（PCGコンポーネントのIs Partitionedがオンなら、パーティションごとに1つです）。
 
-当たりは、デフォルトでは当たりを持つメッシュ全部に付きます。メモリは1個ごとに使うので、草や花はCollidableとQueryableをオフにしましょう（この2つは当たりを消すだけで、足すことはできません）。ナビゲーションへの影響は、デフォルトでオフです。なお、Visibleをオフにしても当たりは残ります。
+当たり判定は、デフォルトではコリジョンを持つメッシュすべてに付きます。メモリは1個ごとに使うので、草や花はCollidableとQueryableをオフにしましょう（この2つは当たり判定を消すだけで、足すことはできません）。ナビゲーションへの影響は、デフォルトでオフです。なお、Visibleをオフにしても当たり判定は残ります。
 
 既知の問題もあります。packed meshのentityがレベルで唯一のentityだと保存されないので、保存前に別の空のentityを足してください。組み込みの球・円柱・円錐を使うと、レベルの検証が`/Engine/EngineMaterials/DefaultMaterial`の参照で落ちます。立方体か自作のメッシュを使いましょう。
 
 出典: https://dev.epicgames.com/documentation/fortnite/packed-meshes
 
-### 7. LLMでPCGを組む運用
+### 7. LLMでPCGを組む進め方
 セッションの最初に、LLMへPCGのスキル`Skill_PCGGraphGeneration`を読ませてください。スキルはプロジェクトのアセットで、`ToolsetRegistry.AgentSkillToolset`の`ListSkills` / `GetSkills`で読みます。読ませないと、PCGの概念の誤解や複雑化、ノードやパラメータの誤用が起きると、公式に書かれています。
 
 必要に応じて、次のスキルも足します。
 
 | スキル | 使う場面 |
 |---|---|
-| `Skill_PCGShapeGrammarDefinition` | ファサードなど、規則で並ぶモジュール列 |
+| `Skill_PCGShapeGrammarDefinition` | ファサードなど、決まった規則でモジュールを並べるとき |
 | `Skill_PCGMeshPartition` | メッシュ地形へPCGで書くとき |
-| `Skill_PCGInstancingOnMeshActor` | メッシュの表面に細部を撒くとき |
+| `Skill_PCGInstancingOnMeshActor` | メッシュの表面に細かい物を散らすとき |
 | `Skill_PCGBiomeCore` | バイオームの新規作成 |
 | `Skill_PCGBiomeCoreRefinement` | 何も生成されないときの点検 |
 | `Skill_PCGAssetZoo` | アセットを格子に並べて見るとき |
-| `Skill_InstantLevelOperations` | グラフを持たない1回限りの一括操作 |
+| `Skill_InstantLevelOperations` | グラフを作らずに行う、1回限りの一括操作 |
 
-進め方としては、例のグラフ（`Epic > PCG > SampleContent`と`Epic > PCG > Primitives > Examples`）を参照させて、近いものを複製して直します。使うアセットやアクタは、先に選んでから頼みましょう。実行前に計画とノード一覧を出させて、少しずつ実行しながら途中で止めます。
+進め方としては、例のグラフ（`Epic > PCG > SampleContent`と`Epic > PCG > Primitives > Examples`）を参照させて、近いものを複製して直します。使うアセットやアクターは、先に選んでから頼みましょう。実行前に計画とノード一覧を出させて、少しずつ実行しながら途中で止めます。
 
 大きなグラフ・大量のデータ・広いアセット調査のような重い操作は、1グラフずつ、点の属性は名前と範囲を指定して頼みます。
 
@@ -118,11 +118,11 @@ v44.10時点では、次のことができません。
 ## やりがちな失敗
 - PCGの生成物のentityに手でVerse componentを付けて、そこにゲームのロジックを置く（Regenerateで消えます）。
 - Fortnite組み込みメッシュで「スタティックメッシュエンティティを追加」を使い、何もできていないのに気付かない（警告だけです）。
-- 「アクタをスポーン」で置いた物をentityだと思って、Scene Graphの探索で見つけようとする。
+- 「アクターをスポーン」で置いた物をentityだと思って、Scene Graphの探索で見つけようとする。
 - 座標空間をWorldのままにして、ボリュームを動かせば生成物も動くと思う。
 - 生成物のIDや名前を、設定や記録に書き残す。
 
 ## 関連
-- [02_SceneGraphDesign/LogicVisualSeparation](../02_SceneGraphDesign/LogicVisualSeparation.md)（ロジックと見た目を分ける一般原則）
-- [MCPでできること / できないこと](McpCapabilityMatrix.md)（PCGの可否の早見表）、[MCPのentity / アクタ / アセット操作の癖](McpEntityAndActorQuirks.md)
+- [ロジックと見た目の分離](../02_SceneGraphDesign/LogicVisualSeparation.md)（PCGに限らない、分け方の原則）
+- [MCPでできること / できないこと](McpCapabilityMatrix.md)（PCGの可否の早見表）、[MCPのentity / アクター / アセット操作の癖](McpEntityAndActorQuirks.md)
 - v44.10時点の公式ドキュメントでは、PCGにVerseのAPIはなく、エディタだけで動かします（https://dev.epicgames.com/documentation/fortnite/procedural-content-generation-overview-for-uefn）

@@ -41,7 +41,7 @@ life_visual_component<public> := class<final_super>(component):
 
 ロジック側のlife_logic_componentは、`life_changed_event{Remaining, Visible}`を自分のentityへ流しているだけです。メッシュもマテリアルも知りません。色を変えたり目印を出したりするのは、同じentityに付けた見た目のcomponent（`*_visual_component`）の仕事です。
 
-見た目の側は、毎回塗り直さずに間引いています。塗り直すのは値が一定以上（例では5%）変わったときだけ、見え隠れは切り替わったときだけにするのがオススメです。見た目側で作った目印があれば、1つのまとめ役entityの下に置いて、`OnEndSimulation`でまとめて消します。
+見た目の側は、毎回塗り直さずに間引いています。塗り直すのは値が一定以上（例では5%）変わったときだけ、見え隠れは切り替わったときだけにするのがオススメです。見た目側で作った目印があれば、まとめて消すための親entityを1つ作り、その下に置いて、`OnEndSimulation`で一度に消します。
 
 `scene_event`はinterfaceなので、イベントはclassで作ります。structでは継承できません。受け手が複数いる場合は、`OnReceive`で`false`を返します。`true`を返すとイベントが消費されて、そこで伝わるのが止まります（digestの説明）。
 
@@ -67,4 +67,4 @@ UIの構造に依存する呼び出しは、`SetCountdownLocked(Player, Locked)`
 
 ## 関連
 - [UIとゲーム状態の同期](UIStateSynchronization.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)

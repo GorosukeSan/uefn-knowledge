@@ -6,7 +6,7 @@
 ## 使いどころ
 [fort_boom_arm_camera_modifier](../fort_boom_arm_camera_modifier/README.md)の`AutoRotateSettings`に入れます。digestによると、`WaitTime`の秒数だけ操作が無いと、`Direction`の向きへ戻し始めます。
 
-ただし、v44.00で試したときは、有効にしてもカメラが回りませんでした。これを前提に操作を決める前に、使う版で動くか確かめてください。
+ただし、v44.00で試したときは、有効にしてもカメラが回りませんでした。これを前提に操作を決める前に、使うバージョンで動くか確かめてください。
 
 ## 使い方
 ```verse

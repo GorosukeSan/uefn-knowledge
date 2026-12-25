@@ -1,19 +1,19 @@
 # クラシックデバイス・クラスデザイナーの設定（値と _Override、書き込みの副作用）
 
-> 要約: 従来デバイスの設定を書いたのに効かない、読んだら空、書いたら別の欄が変わった。そんなときの原因と、読み戻し・退避の手順をまとめます。
+> 要約: クラシックデバイスの設定を書いたのに効かない、読んだら空、書いたら別の欄が変わった。そんなときの原因と、読み戻しや値の控えの手順をまとめます。
 > 対象: UEFN v44.10
 
 ## まず、なぜ効かないのか
 
-従来デバイスの設定欄の多くは、値そのものと、別のbool（`<名前>_Override`）の2本立てになっています。`_Override`がfalseのままだと、値を書いてもデフォルトのまま動きます。
+クラシックデバイス（レベルに置いて、詳細パネルで設定する仕掛け）の設定欄の多くは、値そのものと、別のbool（`<名前>_Override`）の2本立てになっています。`_Override`がfalseのままだと、値を書いてもデフォルトのまま動きます。
 
-Pythonの`set_editor_property`で値だけを書くと、`_Override`が付きません。見た目は設定済みなのに効かない、という跡が残ってしまいます。
+Pythonの`set_editor_property`で値だけを書くと、`_Override`がオンになりません。見た目は設定済みなのに効かない、という状態になってしまいます。
 
 MCPやPythonで設定を書く前と後や、デフォルトでオンの設定を疑うときに読んでください。なお、v44.00で`DeviceToolset`は`CreativeDeviceTools.CreativeDeviceSubsystem`などに入れ替わりました（[UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)）。このページの手順は、v43.xの名前で書いています。
 
 ## 読み書きの手順
 
-### 1. 書き込みは専用の経路で行い、`_Override`ごと立てる
+### 1. 書き込みは専用のツールで行い、`_Override`もオンにする
 
 値を書くときは、`DeviceToolset.SetClassicDeviceOption`を使ってください。ツールの説明にも「`_Override`を立てて書く」とあります。`set_editor_property`で値だけを書いても反映されません。
 
@@ -21,7 +21,7 @@ MCPやPythonで設定を書く前と後や、デフォルトでオンの設定�
 
 ### 2. 読み戻しは`ListClassicDeviceOptions`（`GetProperties`では読めない欄がある）
 
-`ListClassicDeviceOptions`は、`_Override`がfalseの欄を「空」として返します。値が入っていても空に見えるので、そのまま未設定とは読まないでください。保存データ（T3D書き出し等）と突き合わせると、ずれを見つけられます。
+`ListClassicDeviceOptions`は、`_Override`がfalseの欄を「空」として返します。値が入っていても空に見えるので、未設定だと決めつけないでください。保存データ（T3D書き出し等）と突き合わせると、ずれを見つけられます。
 
 `bAllowItemDrop_Override`のような欄は、`ObjectToolset.GetProperties`で直接読むと「読めない」で失敗します。`ListClassicDeviceOptions`なら、値と上書き状態（「上書きしない」→「はい」）の両方が見えます。
 
@@ -31,18 +31,18 @@ MCPやPythonで設定を書く前と後や、デフォルトでオンの設定�
 
 外部アクターは、MCPで書いた時点で自分のアカウントのロックになります。保存後に「LOCKED by自分」と出るのは正常なので、他人のロックと区別して読んでください。
 
-### 3. 書き込みが他の欄を副作用で変える
+### 3. 書き込みで他の欄まで変わることがある
 
-v43.12で、ゼロ重力系のゾーンの開始時設定を書いたら、重力の上書き値が-500000000から100倍に変わったことがあります。
+v43.12で、ゼロ重力のゾーンの開始時設定を書いたら、重力の上書き値が-500000000から100倍に変わったことがあります。
 
 そのため、書く前に全部の欄を控えておきます。書いた直後と保存後に比べて、意図しない変更は戻してください。欄の名前は推測せず、`ListClassicDeviceOptions`で確かめます。`ngravityOverride`のような誤った名前だと、読めずに失敗します。
 
-### 4. `SetClassicDeviceOption`が受け付けない欄の回避
+### 4. `SetClassicDeviceOption`が受け付けない欄の回避策
 
 | 欄 | 症状 | 回避 |
 |---|---|---|
 | Cinematic Sequence Deviceの「シーケンス」 | 「許可値にない（Allowed valuesが空）」で拒否。参照の形を変えても同じ | `ObjectToolset.SetProperties`で`Sequence`に参照を書く。他の設定（視認性・完了状態）は`SetClassicDeviceOption`で書ける（v43.00〜v43.12、複数回） |
-| 依存設定が無効な欄（ターゲットのロックオンなど） | 変更不可 | 先に依存するオプションを変える |
+| 前提の設定が無効な欄（ターゲットのロックオンなど） | 変更不可 | 先に、前提になるオプションを変える |
 | デバイスの`InternalTag`に新しいタグclass | 「not valid Class」 | Verseにclassを追加してビルドしてから指定する |
 | Audio Playerの自作SoundWave | 許可値ではない | [03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の7 |
 
@@ -50,7 +50,7 @@ v43.12で、ゼロ重力系のゾーンの開始時設定を書いたら、重�
 
 ### 5. デフォルトでオンの設定を疑う
 
-トリガー装置の「プレイヤーによる起動 / 乗り物による起動 / 水による起動」は、デフォルトでオンです。置いただけで、意図しない相手にも反応します。
+トリガーデバイスの「プレイヤーによる起動 / 乗り物による起動 / 水による起動」は、デフォルトでオンです。置いただけで、意図しない相手にも反応します。
 
 たとえば、シーケンスからの合図だけで動かすトリガーをエリア中央の床に置くと、通りかかったプレイヤーが踏んでも作動します。合図だけで動かすトリガーは、3つの起動をオフにしてください。
 
@@ -72,17 +72,17 @@ Third Person Controlsも、デフォルトで`AddToPlayersOnStart`がオンで�
 
 ### 7. 個別デバイスのメモ
 
-グラインドレールの形は、エディタで見える`Spline`が表示用、という点に注意です。ゲームへ送られるのは、アクターの`SplinePoints`（`SplinePoint_Serializable`の配列、アクター相対）です。初期値は0→1000cmの2点の直線です。
+グラインドレールの形は、エディタで見える`Spline`が表示用、という点に注意です。ゲームへ送られるのは、アクターの`SplinePoints`（`SplinePoint_Serializable`の配列、アクターからの相対位置）です。初期値は0→1000cmの2点の直線です。
 
 Pythonでスプラインを編集しても、実機では直線のままでした。`SplinePoints`を、点数と接線（カスタム接線 = 区間角度 × 半径）込みで書き換えてください。
 
-Verseから使えるのは、`Enable` / `Disable` / `SetRailColor` / `Hide` / `Show` / `StartedGrindingEvent` / `EndedGrindingEvent`だけです（v43.00〜v43.10）。乗せる、速度を変える、横に移動する命令はありません。
+Verseから使えるのは、`Enable` / `Disable` / `SetRailColor` / `Hide` / `Show` / `StartedGrindingEvent` / `EndedGrindingEvent`だけです（v43.00〜v43.10）。乗せる、速度を変える、横に移動する関数はありません。
 
 `PlaceDevice`は「レールのメッシュcomponentを読めない」エラーを返しますが、アクターは作られます。2重配置に注意してください。グラインド中はアニメが止まることがあるため、止まっていたら流し直します。
 
-分析（Analytics）デバイスは、送信してもログを残しません。送る側（効果componentなど）で「送信: <ルール>（プレイヤー番号）」をPrintして、テストプレイで確認しましょう。プレイヤー名は取れないので、`Playspace.GetPlayers()`の番号を出します。報酬ルール全体のログはXPを含む全発火が出るので、計測だけ見たいときは分析の効果側に出してください。
+分析（Analytics）デバイスは、送信してもログを残しません。送る側（効果componentなど）で「送信: <ルール>（プレイヤー番号）」をPrintして、テストプレイで確認しましょう。プレイヤー名は取れないので、`Playspace.GetPlayers()`の番号を出します。報酬ルール全体のログは、XPも含めてルールが動くたびに出ます。計測だけ見たいときは、分析の効果componentのほうでログを出してください。
 
-送り元が削除済み、またはイベント名が`None`のイベントバインディングは、`RemoveEventBinding`で消せませんでした。バインディングは送り先アクタの`CachedGameplayEventBindings`に保存されます。メモリ上は、送り先の関数プロパティ（トリガーなど）の`EventSubscriptions`として見えます。
+送り元が削除済み、またはイベント名が`None`のイベントバインディングは、`RemoveEventBinding`で消せませんでした。バインディングは送り先アクターの`CachedGameplayEventBindings`に保存されます。メモリ上は、送り先の関数プロパティ（トリガーなど）の`EventSubscriptions`として見えます。
 
 消すものだけが入っていることを確認してから、そのプロパティを空にして外します。その後、全デバイスを再列挙して0本になったかを見てください。
 
@@ -94,7 +94,7 @@ v44.10では、`ListClassicDeviceOptions`が、各オプションに`defaultValu
 
 数値は、`currentValue`（例: "1.000000"）をそのまま`SetClassicDeviceOption`に渡して通りました。
 
-ただし、アセット参照は往復できません。シネマティックのSequenceに`ObjectToolset.SetProperties`で入れた後、`currentValue`（`/Script/LevelSequence.LevelSequence'…'`の形）を渡しても拒否されます。許容値は空の1件のままです。
+ただし、アセット参照は、読んだ値をそのまま書き戻せません。シネマティックのSequenceに`ObjectToolset.SetProperties`で入れた後、`currentValue`（`/Script/LevelSequence.LevelSequence'…'`の形）を渡しても拒否されます。許容値は空の1件のままです。
 
 4の拒否される欄は、v44.10でも直っていません。Sequenceは「not an allowed value」になり、Audio Playerの自作SoundWaveは保存後も許容値に入りません。回避策（`ObjectToolset.SetProperties`で`sequence`に`{"refPath"}`、`execute_python`）は通ります。
 
@@ -104,7 +104,7 @@ v44.10では、`ListClassicDeviceOptions`が、各オプションに`defaultValu
 
 ### 9. 仕掛けをMCPで一括で置いて読むときの注意
 
-v44.10では、`AddToSceneFromAsset`がエラーを返しても、アクターは置かれていることがあります。レース、セーブポイント、投票、グラインドレールのように、ミニゲームやGameStateを構築スクリプトで読む仕掛けは、「プロパティの読み取りを試行するためのアクセスはありません」を返します。それでもオプションは読めるので、付けたラベルで探し直してください。
+v44.10では、`AddToSceneFromAsset`がエラーを返しても、アクターは置かれていることがあります。レース、セーブポイント、投票、グラインドレールのように、ミニゲームやGameStateをコンストラクションスクリプトで読む仕掛けは、「プロパティの読み取りを試行するためのアクセスはありません」を返します。それでもオプションは読めるので、付けたラベルで探し直してください。
 
 エディタが自動保存などの重い処理をしている間は、呼び出しが「the Unreal Editor is running a slow task」で断られます。少し待って呼び直せば大丈夫です。
 

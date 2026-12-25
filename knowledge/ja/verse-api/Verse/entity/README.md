@@ -60,7 +60,7 @@ spawner_component<public> := class<final_super>(component):
         Spawned.SetLocalTransform(Offset)
 ```
 
-`FindDescendantEntitiesWithTag`で見つけた置き場所は、いったん配列に受けています。子を足して木の形を変えるのは、探し終わってからにするためです。見た目を付けるときは、`AddComponents`に渡す配列へメッシュの`component`を足します。
+`FindDescendantEntitiesWithTag`で見つけた置き場所は、いったん配列に受けています。子を足して階層を変えるのは、探し終わってからにするためです。見た目を付けるときは、`AddComponents`に渡す配列へメッシュの`component`を足します。
 
 ### 探す
 同じ`entity`に付いた物は`GetComponent[型]`、1つ上は`GetParent[]`、直下の子は`GetEntities()`です。何段も先を探すなら`Find`で始まる関数を使います。
@@ -70,7 +70,7 @@ spawner_component<public> := class<final_super>(component):
 返る順番は決まっていません。「最初の1つがいちばん近い」とは考えず、近さが大事なら`GetParent[]`で1段ずつたどります。
 
 ### 組み立てる・片付ける
-`entity{}`で作り、[AddComponents](AddComponents.md)で中身を付け、[AddEntities](AddEntities.md)でシーンにいる`entity`の子にすると動き出します。外すのは[RemoveFromParent](RemoveFromParent.md)です。シーンの根に付けたいなら、`GetSimulationEntity[]`で取れます。
+`entity{}`で作り、[AddComponents](AddComponents.md)で中身を付け、[AddEntities](AddEntities.md)でシーンにいる`entity`の子にすると動き出します。外すのは[RemoveFromParent](RemoveFromParent.md)です。シーンのルートに付けたいなら、`GetSimulationEntity[]`で取れます。
 
 参照を持ち続けている`entity`がまだシーンにいるかは、`IsInScene[]`で確かめます。親ごと外されたときも失敗するので、`GetParent[]`が成功するかを見るより確実です。
 
@@ -80,17 +80,17 @@ spawner_component<public> := class<final_super>(component):
 ### イベントを送る
 `scene_event`を[SendDown](SendDown.md)で下へ、`SendUp`で上へ送り、各`component`が`OnReceive`で受けます。どちらも自分の`component`から始まり、だれかが`true`を返すと、その先の`entity`には届きません。
 
-下の仕掛け全部に「始まったよ」と知らせるなら`SendDown`、部品が親のまとめ役に「押されたよ」と伝えるなら`SendUp`が合います。どちらも戻り値で、だれかが引き受けたかを確かめられます。
+下の仕掛け全部に「始まったよ」と知らせるなら`SendDown`、部品が親の`component`に「押されたよ」と伝えるなら`SendUp`が合います。どちらも戻り値で、だれかが引き受けたかを確かめられます。
 
 ### 印を付ける
 `AddTag`で付けて、`ContainsTag[型]`で調べます。派生したtagは基底の型でも見つかるので、「罠全部」と「トゲだけ」を1つの仕組みで分けられます。
 
-`AddTag`が返す`tag_key`は、その1個だけを`RemoveTag`で外すための鍵です。ほかの仕組みが付けた同じ型のtagを巻き込みたくないときは、鍵を持っておいて外します。種類ごとまとめて外してよいなら`RemoveAllTags`で足ります。
+`AddTag`が返す`tag_key`は、その1個だけを`RemoveTag`で外すための値です。ほかの仕組みが付けた同じ型のtagを巻き込みたくないときは、`tag_key`を持っておいて外します。種類ごとまとめて外してよいなら`RemoveAllTags`で足ります。
 
 ## 動きと注意点
-- `GetParent[]`は、シーンの根と、まだどこにも足していない`entity`で失敗します。上へたどるループは、この失敗で終わらせられます。
+- `GetParent[]`は、シーンのルートと、まだどこにも足していない`entity`で失敗します。上へたどるループは、この失敗で終わらせられます。
 - `entity{}`で作っただけの物には`component`が1つも無く、位置を読むと原点が返ります。位置を書いた時点で`transform_component`が自動で付きます（v44.00）。
-- 同じ型のtagは何個でも付きます。2回付けたら、片方を外しても`ContainsTag[]`は成功したままです。使い終わった鍵や、別の`entity`の鍵を渡すと`RemoveTag[]`は失敗します。
+- 同じ型のtagは何個でも付きます。2回付けたら、片方を外しても`ContainsTag[]`は成功したままです。使い終わった`tag_key`や、別の`entity`の`tag_key`を渡すと`RemoveTag[]`は失敗します。
 - 空の配列では、`ContainsAllTags`は成功し、`ContainsAnyTag`は失敗します。条件の一覧を`@editable`で受けるときは、未設定の場合の結果がここで分かれます。
 - `RemoveAllTags`と`RemoveAllTagsExcept`は、1つも外す物が無いと失敗します。残っていなければよいだけなら、`if`で受けて何もしなくて大丈夫です。
 - チャットのチャンネルは、`entity`ごとではなくシミュレーションに登録されます。`AddChatChannel`は、グループの人数が上限（ボイス80人、テキスト100人）を超えているとエラーの`result`を返します（[テキストチャット・ボイスチャットのチャンネルをVerseから作る](../../../uefn/04_Gameplay_Platform/ChatChannels.md)）。
@@ -197,12 +197,12 @@ entity<native><public> := class<concrete><unique><transacts><castable>(has_tags,
 | `GetComponents` | 付いている`component`を全部返します |
 | `GetParent` | 親を返します。親がいなければ失敗します |
 | `GetEntities` | 直下の子を返します。孫は入りません。v44.00では足した順に並んでいました |
-| `GetSimulationEntity`（拡張） | シーンの根を返します。シーンにいない`entity`では失敗します |
+| `GetSimulationEntity`（拡張） | シーンのルートを返します。シーンにいない`entity`では失敗します |
 | `FindDescendantEntities`（拡張） | 自分と子孫から、指定した`entity`の型を探します |
 | `FindDescendantEntitiesWithComponent`（拡張） | 自分と子孫から、指定した`component`を持つ`entity`を探します |
 | [FindDescendantEntitiesWithTag](FindDescendantEntitiesWithTag.md)（拡張） | 自分と子孫から、指定したtagの付いた`entity`を探します |
 | [FindDescendantComponents](FindDescendantComponents.md)（拡張） | 自分と子孫に付いている、指定した型の`component`を集めます |
-| `FindAncestorEntities`（拡張） | 祖先から、指定した`entity`の型を探します。`entity`で探すと根まで入ります |
+| `FindAncestorEntities`（拡張） | 祖先から、指定した`entity`の型を探します。`entity`で探すとルートまで入ります |
 | `FindAncestorEntitiesWithComponent`（拡張） | 祖先から、指定した`component`を持つ`entity`を探します |
 | `FindAncestorEntitiesWithTag`（拡張） | 祖先から、指定したtagの付いた`entity`を探します |
 | `FindAncestorComponents`（拡張） | 祖先に付いている、指定した型の`component`を集めます |

@@ -1,18 +1,18 @@
-# 非同期処理の防御パターン（世代番号・冪等な入口・集約点・race / defer）
+# 非同期処理の防御パターン（世代番号・何度呼んでもよい入口・1 か所への集約・race / defer）
 
 > 要約: 「N秒後に閉じる」処理が開き直した画面まで閉じる、通知が二重に来る、といった非同期の困りごとを防ぐ形をまとめました。
 > 対象: UEFN v43.00
 
 非同期の処理は、思わぬ順番で動いて状態を壊すことがあります。
 
-たとえば「N秒後に閉じる」をspawnした直後にHideしてShowすると、古いSleepが明けて新しい表示を閉じてしまいます。撃破の検知が2経路あれば通知は二重になりますし、SignalがAwaitより先に来れば取りこぼします。
+たとえば「N秒後に閉じる」をspawnした直後にHideしてShowすると、古いSleepが終わったときに新しい表示を閉じてしまいます。撃破を検知する場所が2つあれば通知は二重になりますし、SignalがAwaitより先に来れば取りこぼします。
 
 ## 防ぎ方
 
 ### 1. 世代番号で古い遅延処理を無効にする
-開始のたびに番号を進めて、起きたときに番号が一致する場合だけ実行します。書き方は[01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)を見てください。
+開始のたびに番号を進めて、待ちが終わったときに番号が一致する場合だけ実行します。書き方は[01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)を見てください。
 
-自動で閉じるUI、入場直後の猶予の解除、アニメ終了後の姿勢戻し、演出entityのプールの上書きも同じ形です。作業中のフラグは、`logic`の代わりに`?int`（世代番号）にします。
+自動で閉じるUI、入場直後の猶予の解除、アニメーションが終わったあとに姿勢を戻す処理、使い回している演出entityの上書きも同じ形です。作業中のフラグは、`logic`の代わりに`?int`（世代番号）にします。
 
 #### 使用例: 開き直しに強い自動クローズ
 
@@ -57,17 +57,17 @@ auto_close_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.10）
 
-`Hide`して`Show`し直すと番号が進むので、最初の`CloseLater`は起きても何もせず終わります。番号を見ないと、古いタイマーが新しい表示を閉じてしまいます。
+`Hide`して`Show`し直すと番号が進むので、最初の`CloseLater`は待ちが終わっても何もせず終わります。番号を見ないと、古いタイマーが新しい表示を閉じてしまいます。
 
-### 2. 1回だけを保証する集約点を作る
+### 2. 1回だけ動かす処理は1つの関数に集める
 検知の経路が複数ある場合は、`RecordElimination(Agent)`のような1つの関数に集めて、登録済みなら無視します。二重の開始や終了は、状態のenum（Idle / Running）で防ぎます。
 
-終了処理は、1つの関数と「終わった扱い」のフラグにします。開始の条件が成り立ったままでも、終了後にもう一度動かないようにするためです。フラグを解除するのは、状態を手で戻したときだけです。
+終了処理は、1つの関数と「終了済み」のフラグにします。開始の条件が成り立ったままでも、終了後にもう一度動かないようにするためです。フラグを解除するのは、状態を手で戻したときだけです。
 
 ### 3. 何度呼んでも同じ結果になる入口にする
 状態タグ、チーム、音、HUDのような共有の状態は、1つのcomponentがまとめて管理します。自作の`Enter` / `Leave`のような出入り口は、何度呼んでも同じ結果にしてください。
 
-連れ出す機能はLeaveを呼び、戻すときはEnterを呼ぶだけです。戻り先は覚えておかず、いつもデフォルトの状態へそろえ直します。管理するcomponentが置かれていない場合の逃げ道（チームだけ戻す）も持っておきましょう。
+プレイヤーを別の場所へ連れ出す機能はLeaveを呼び、戻すときはEnterを呼ぶだけです。戻り先は覚えておかず、いつもデフォルトの状態へそろえ直します。管理するcomponentが置かれていない場合の代わりの処理（チームだけ戻す）も用意しておきましょう。
 
 ### 4. Awaitの前に今の状態を確認する
 ```verse
@@ -82,7 +82,7 @@ AwaitReady()<suspends>:void =
 
 ### 5. raceとdeferで終わり方を1つにまとめる
 ```verse
-# Setup・Cleanup・Await 系は呼ぶ側の component が持つ。RunSession は spawn か suspends の文脈から呼ぶ
+# Setup・Cleanup・Await 系は呼ぶ側の component が持つ。RunSession は spawn か suspends の関数から呼ぶ
 RunSession(P:player)<suspends>:void =
     Setup(P)
     defer:
@@ -114,9 +114,9 @@ AwaitSessionEnd(P:player)<suspends>:void =
 別のcomponentが加算する値を、その前後で読みたいときがあります。その場合は`Sleep(0.0)`で1ティック待ってから読みましょう（[01_VerseLanguage/FrameTimingAndSleep](../01_VerseLanguage/FrameTimingAndSleep.md)の1）。
 
 ## やりがちな失敗
-spawnした遅延処理が、何も確かめずに状態を書き換えてしまうことです。重複チェックを受け手がそれぞれ実装するのも避けて、集約点を作りましょう。SignalをAwaitするだけで、今の状態を見ないのも危ないです。
+spawnした遅延処理が、何も確かめずに状態を書き換えてしまうことです。重複チェックを受け手がそれぞれ実装するのも避けて、1つの関数に集めましょう。SignalをAwaitするだけで、今の状態を見ないのも危ないです。
 
 ## 関連
 - [01_VerseLanguage/SpawnGenerationGuard](../01_VerseLanguage/SpawnGenerationGuard.md)
-- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)
-- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
+- [通知の順序と「受け付けたら完了する」決まり](EventOrderingAndCompletionContract.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)

@@ -1,6 +1,6 @@
 # 敵をウェーブごとに出し、倒し切ったら次へ進む
 
-> 要約: 防衛戦のように「全部倒したら次の波」を作りたいときに使います。NPCスポナーで決めた数を出し、生き残りを数えて次へ進みます。
+> 要約: 防衛戦のように「全部倒したら次のウェーブ」を作りたいときに使います。NPCスポナーで決めた数を出し、生き残りを数えて次へ進みます。
 > 対象: UEFN v44.10
 
 ## サンプル
@@ -18,7 +18,7 @@ wave_spawner_device := class(creative_device):
     @editable
     MessageDevice:hud_message_device = hud_message_device{}
 
-    # 全ウェーブを倒し切ったら鳴らすトリガー
+    # 全ウェーブを倒し切ったら作動させるトリガー
     @editable
     ClearTrigger:trigger_device = trigger_device{}
 
@@ -72,7 +72,7 @@ wave_spawner_device := class(creative_device):
 ## 全体の流れ
 1. 出現と撃破のイベントをサブスクライブして、スポナーを有効にします。
 2. ウェーブごとに、休憩してから決めた数を1体ずつ出します。
-3. 生存数が0になるまで見張り、全部終わったら`ClearTrigger`を鳴らします。
+3. 生存数が0になるまで一定の間隔で確認し、全部終わったら`ClearTrigger`を作動させます。
 
 生存数を増減するのはイベント側、待つのは`RunWave`側と分けています。`RunWave`は`AliveCount`を見るだけなので、敵がどう倒されたかを知る必要がありません。
 
@@ -93,9 +93,9 @@ wave_spawner_device := class(creative_device):
         for (WaveIndex -> Size : WaveSizes):
             RunWave(WaveIndex + 1, Size)
 ```
-`for`の本体からは`<suspends>`の関数を呼べます。`RunWave`が戻るまで次の要素に進まないので、「前の波が終わったら次」が、状態の管理なしで書けます。インデックスは0から始まるため、表示には1を足しています（[for](../../verse-language/for.md)）。
+`for`の本体からは`<suspends>`の関数を呼べます。`RunWave`が戻るまで次の要素に進まないので、「前のウェーブが終わったら次」が、状態の管理なしで書けます。インデックスは0から始まるため、表示には1を足しています（[for](../../verse-language/for.md)）。
 
-`RunWave`の中の`for (Index := 1..Size)`は両端を含むので、ちょうど`Size`回になります。休憩を波の先頭に置いているのは、1波目の前にも準備の時間を取るためです。
+`RunWave`の中の`for (Index := 1..Size)`は両端を含むので、ちょうど`Size`回になります。休憩をウェーブの先頭に置いているのは、1つ目のウェーブの前にも準備の時間を取るためです。
 
 ### 全滅は、イベントを待たずに状態で調べる
 ```verse
@@ -104,7 +104,7 @@ wave_spawner_device := class(creative_device):
                 break
             Sleep(CheckIntervalSeconds)
 ```
-`EliminatedEvent.Await()`で待つ形にすると、待ち始める前に全部倒されていた場合、次の知らせは来ません。イベントはためておかれないためです（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。今の数を見て確かめれば、いつ倒されていても同じように進めます。
+`EliminatedEvent.Await()`で待つ形にすると、待ち始める前に全部倒されていた場合、次のイベントは来ません。待っていないときに起きたイベントは記録されないためです（[eventとtask](../01_VerseLanguage/EventAndTaskSemantics.md)）。今の数を見て確かめれば、いつ倒されていても同じように進めます。
 
 比較を`= 0`ではなく`<= 0`にしているのは、想定より多く撃破が届いて負になっても、止まらないようにするためです。
 
@@ -112,14 +112,14 @@ wave_spawner_device := class(creative_device):
 ```verse
         Sleep(SettleSeconds)
 ```
-`Spawn`を呼んだ直後は、まだ出現が済んでおらず、生存数が0のことがあります。そのまま見張りに入ると、1体も出ないうちに次の波へ進みます。`SpawnIntervalSeconds`で間を空けていても、最後の1体には猶予が要るので、少し待ってから調べ始めます。
+`Spawn`を呼んだ直後は、まだ出現が済んでおらず、生存数が0のことがあります。そのまま確認を始めると、1体も出ないうちに次のウェーブへ進みます。`SpawnIntervalSeconds`で間を空けていても、最後の1体には猶予が要るので、少し待ってから調べ始めます。
 
-時間は保証ではなく余裕です。出現が遅い環境では値を大きくしてください。
+この待ち時間は余裕を持たせるためのもので、出現が済んだことは保証しません。出現が遅い環境では値を大きくしてください。
 
-### サブスクライブの関数は、数を変えるだけにする
+### イベントで呼ばれる関数は、数を変えるだけにする
 `OnSpawned`と`OnEliminated`は引数を使っていません。`Subscribe`に渡す関数は、イベントの型に合わせて引数を受ける必要があるためです。
 
-中で待ったり次の波を始めたりせず、数を1つ変えて終わりにします。進行は`OnBegin`から始まる1本の流れだけになり、同時に2つの波が走ることがありません。
+中で待ったり次のウェーブを始めたりせず、数を1つ変えて終わりにします。進行は`OnBegin`から始まる1本の流れだけになり、同時に2つのウェーブが進むことがありません。
 
 ## 置き方
 1. NPCスポナーを置いて`Spawner`に入れます。スポナー側の自動出現はオフにして、総数の上限はウェーブの合計より大きくします。
@@ -148,7 +148,7 @@ wave_spawner_device := class(creative_device):
                 Sleep(CheckIntervalSeconds)
             Sleep(WaveLimitSeconds)
 ```
-「全滅」と「時間切れ」を`race`で競わせています。残った敵はそのまま次のウェーブに混ざります。
+「全滅」と「時間切れ」を`race`で同時に待っています。残った敵はそのまま次のウェーブに混ざります。
 
 ### 終わりのないウェーブにしたい
 ```verse
@@ -168,10 +168,10 @@ wave_spawner_device := class(creative_device):
 ウェーブが進むほど1体ずつ増えていきます。同時に出る数の上限は、スポナーの設定も確認してください。
 
 ## 気をつけること
-敵が落下などで取り残されると、生存数が減らずに止まって見えます。時間切れの変え方を入れておくと安心です。
+敵が落下などで取り残されると、生存数が減らずに止まって見えます。上の「倒し切れなくても時間で次へ進めたい」の形にしておくと安心です。
 
 スポナーの準備や、出た直後のNPCの扱いは[NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)を参照してください。
 
 ## 関連
 - [NPCスポナーとNPCの制御](../04_Gameplay_Platform/NpcSpawnerDevices.md)
-- [先取点で勝ち](RoundScore.md)
+- [先に決めた点を取った人の勝ちにする](RoundScore.md)

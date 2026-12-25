@@ -83,4 +83,4 @@ barrier_device<public> := class<concrete><final>(creative_device_base):
 | `RemoveAllFromIgnoreList` | 通れるようにした人を全員外す。 |
 
 ## 関連
-- [従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)

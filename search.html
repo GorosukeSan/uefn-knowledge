@@ -882,8 +882,8 @@ function figure(name, code) {
   const lines = code.replace(/\r\n?/g, "\n").split("\n");
   const fail = (at, message) => { throw Object.assign(new FigureError(at + 1, message, (lines[at] || "").trim()), {code}); };
   const ja = (code.match(/^\s*lang\s+(ja|en)\s*$/m) || [, /[\u3040-\u30ff\u4e00-\u9fff]/.test(code) ? "ja" : "en"])[1] === "ja";
-  // タブは幅が決まらず、字下げの深さを読み違える
-  lines.forEach((l, i) => { if (/^\s*\t/.test(l)) fail(i, "字下げは空白で書く（タブは使えない）"); });
+  // タブは幅が決まらず、インデントの深さを読み違える
+  lines.forEach((l, i) => { if (/^\s*\t/.test(l)) fail(i, "インデントは空白で書く（タブは使えない）"); });
   const html = name === "nodes" ? graph(lines, fail, ja) : stack(lines, fail, ja);
   return `<figure class="ng" lang="${ja ? "ja" : "en"}" translate="no">${html}</figure>`;
 }
@@ -944,7 +944,7 @@ function parseGraph(lines, fail) {
       if (!(m = l.match(/^(\w+)(?:\s*:\s*(.+))?$/)) || !Object.hasOwn(KIND, m[1])) fail(i, `1 行目は ${Object.keys(KIND).join("・")} のどれか（続けて「: 題」）`);
       g.kind = m[1]; g.title = m[2] || "";
     } else if (/^\s/.test(raw)) {
-      if (!node) fail(i, "字下げした行の上にノードが無い");
+      if (!node) fail(i, "インデントした行の上にノードが無い");
       if ((m = l.match(/^!\s*(.+)$/))) { node.notes.push(m[1]); return; }
       if (node.reroute || !(m = l.match(/^([<>])\s*(.*)$/))) fail(i, "ノードの中に書けるのは「< 入力」「> 出力」「! 注釈」");
       const eq = m[2].match(/^(.*?)\s*(?:^|\s)=\s*(.*)$/), typed = (eq ? eq[1] : m[2]).match(/^(.*?)\s*:\s*([\w]+)(\[\])?$/);
@@ -1230,7 +1230,7 @@ function describe(g, ja) {
 
 const STAGES = ["System Spawn", "System Update", "Emitter Spawn", "Emitter Update", "Particle Spawn", "Particle Update", "Event Handler", "Simulation Stage", "Render"];
 
-/** 字下げの深さで、入れ子の木にする。 */
+/** インデントの深さで、入れ子の木にする。 */
 function tree(lines, fail) {
   const root = {kids:[], depth:-1}, path = [root];
   lines.forEach((raw, i) => {
@@ -1238,7 +1238,7 @@ function tree(lines, fail) {
     const depth = raw.search(/\S/);
     while (path[path.length - 1].depth >= depth) path.pop();
     const up = path[path.length - 1], text = raw.trim();
-    if (up.kids.length && up.kids[0].depth !== depth) fail(i, "字下げの深さが、同じ段の上の行とそろっていない");
+    if (up.kids.length && up.kids[0].depth !== depth) fail(i, "インデントの深さが、同じ段の上の行とそろっていない");
     const it = {text, line:i, depth, kids:[]};
     up.kids.push(it); path.push(it);
   });
@@ -1315,7 +1315,7 @@ function stack(lines, fail, ja) {
   const names = [];
   tree(lines, fail).forEach((it, i) => {
     const m = it.text.match(/^(system|emitter)\s+(.+)$/);
-    if (!m) fail(it.line, "字下げの無い行は「system 名前」か「emitter 名前: cpu」");
+    if (!m) fail(it.line, "インデントの無い行は「system 名前」か「emitter 名前: cpu」");
     if (m[1] === "system") {
       if (i) fail(it.line, "system は 1 行目に 1 つだけ");
       title = m[2];

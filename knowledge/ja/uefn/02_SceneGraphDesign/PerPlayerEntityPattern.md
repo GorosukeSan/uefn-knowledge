@@ -15,7 +15,7 @@
 
 ここに出てくる`player_registry_component`、`player_added_event`、`player_view_set`、`player_controller`などは、この説明のために書いた自作の名前です。公式の型ではありません。
 
-### 方式A: player_registry → slot → attachment → view（entity木）
+### 方式A: player_registry → slot → attachment → view（entityの階層）
 
 ```
 SimulationEntity
@@ -28,9 +28,9 @@ SimulationEntity
 
 registryが参加者ごとにslot entityを子に作り、`player_added_event` / `player_removed_event`を全体へ送ります。
 
-attachmentの基底componentは抽象で、`CreateView`を派生が実装します。起動すると全slotの下にviewを作り、途中参加者にはaddedイベントを受けて作ります。停止するときは`detach_event{Source}`を送って、viewに自分を消させます。
+attachmentの基底componentは抽象クラスで、`CreateView`は派生クラスが実装します。起動すると全slotの下にviewを作り、途中参加者にはaddedイベントを受けて作ります。停止するときは`detach_event{Source}`を送って、viewに自分を消させます。
 
-元のcomponentからの知らせは、forwardイベントでviewへ送ります。同じ人のview同士は、slotからSendDownする`player_event`でやりとりします（SendToPlayer）。
+元のcomponentからの知らせは、転送用のイベントでviewへ送ります。同じ人のview同士は、slotからSendDownする`player_event`でやりとりします（SendToPlayer）。
 
 attachmentの派生は、1つのentityに1つまでです。同じ親の下に別のentityを作って、1つずつ付けてあげます。
 
@@ -123,7 +123,7 @@ player_session_component<public> := class<final_super>(component):
 
 ### 方式C: viewを作る部品をフィールドで持つ（attachment基底を継承しない）
 
-方式Aの抽象基底を継承する代わりに、`player_view_set`のような部品を**フィールド**で持つ形です。viewを作る関数値（コールバック）を渡してあげます。これが`CreateView`に当たります。
+方式Aの抽象クラスを継承する代わりに、`player_view_set`のような部品を**フィールド**で持つ形です。viewを作る関数（コールバック）を渡してあげます。これが`CreateView`に当たります。
 
 ```verse
 # player_view_set・hud_view_component は自作の部品
@@ -136,7 +136,7 @@ hud_component<public> := class<final_super>(component):
 
 この例では、既存プレイヤー、途中参加、退出時の削除を、部品がまとめて担当しています。
 
-方式Aの「1つのentityに派生は1つ」という制約が無くなり、1つのcomponentが複数種類のviewを持てます。継承の段も増えないので、componentは`class<final_super>(component)`の具象のままで大丈夫です（[抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の8）。
+方式Aの「1つのentityに派生は1つ」という制約が無くなり、1つのcomponentが複数種類のviewを持てます。継承も深くならないので、componentは`class<final_super>(component)`のまま、抽象クラスにしなくて大丈夫です（[抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)の8）。
 
 ### 共通の原則
 
@@ -144,7 +144,7 @@ hud_component<public> := class<final_super>(component):
 
 1. 生成は「既存プレイヤーを先に処理 → PlayerAddedをサブスクライブ」の順にします（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)）。
 2. 退出でも停止でも、viewや付属物が消えるようにします。detachイベントかDisposeを使います。
-3. 依存する側のManagerは、コントローラーの生成後に引く必要があります。固定の`Sleep`で待たず、「準備完了event」をAwaitします。
+3. 依存する側のManagerは、コントローラーの生成後に取得する必要があります。固定の`Sleep`で待たず、「準備完了event」をAwaitします。
 4. 自分にだけ見せたい物は、実行時にentityを作って`SetPresentableToPlayers`します（[実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)）。
 5. プレイヤー単位の通知は、全体イベントで送らないでください。1人の達成が全員に効いてしまうので、プレイヤーを特定するイベントか状態にします。
 

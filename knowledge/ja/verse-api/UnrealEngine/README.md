@@ -8,7 +8,7 @@
 - [progress_objective](progress_objective/README.md)（class、関数 3） — 「10個集める」のように、数で進む目標です。
 - [basic_quest](basic_quest/README.md)（class、関数 10） — 「目標を達成したら報酬がもらえる」という、よくある形のクエストです。
 - [has_quest_rewards](has_quest_rewards/README.md)（interface、関数 4） — 報酬の一覧を持つクエストのインターフェースです。
-- `quest_reward_error`（class） — 報酬を付与できないときに返されるエラー（抽象クラス）。
+- `quest_reward_error`（class） — 報酬を渡せないときに返されるエラー（抽象クラス）。
 - [quest_reward_grant_event_data](quest_reward_grant_event_data/README.md)（struct） — 報酬を渡したときに届く情報です。どの報酬を、だれが受け取ったかが入っています。
 - [quest_reward](quest_reward/README.md)（class、関数 5） — クエストの報酬1つ分です。継承して、渡す処理を`OnGrant`に書きます。
 - [quest_category](quest_category/README.md)（class） — クエスト画面で、クエストをまとめる見出しです。
@@ -81,7 +81,7 @@
 
 ## `/UnrealEngine.com/WebAPI`
 - [モジュール直下](WebAPI/README.md)（関数 1、値 0） — 島から自分たちのサーバーへ問い合わせるためのモジュールです。
-- `client_id`（class） — ライセンスされたユーザーが自分のモジュールで派生版を作って使う抽象クラス `client_id`。
+- `client_id`（class） — ライセンスを受けた人が、自分のモジュールで継承して使う抽象クラス。
 - [client](client/README.md)（class、関数 1） — 自分たちのサーバーへ問い合わせるための窓口です。
 - [body_response](body_response/README.md)（class、関数 1） — サーバーから届いた返事のうち、本文があるものです。
 
@@ -116,7 +116,7 @@
 - [health_adjustment_tag](health_adjustment_tag/README.md)（class） — 体力の増減を分類するタグの、元になる型です。
 - [damage_tag](damage_tag/README.md)（class） — 体力の変化のうち、「ダメージ」だという印になるタグです。
 - [healing_tag](healing_tag/README.md)（class） — 体力の変化のうち、「回復」だという印になるタグです。
-- [health_pool_tag](health_pool_tag/README.md)（class） — 体力のプールに付ける名札です。種類ごとに派生クラスを1つ作ります。
+- [health_pool_tag](health_pool_tag/README.md)（class） — 体力のプールに付けるタグです。種類ごとに派生クラスを1つ作ります。
 - [health_adjustment_context](health_adjustment_context/README.md)（class） — ダメージや回復が「誰によるものか」を入れて送るデータです。
 - [health_adjustment_entry](health_adjustment_entry/README.md)（class） — 体力を変える量と、その種類のタグを組にした物です。
 - [health_adjustment_result_entry](health_adjustment_result_entry/README.md)（class） — 1つのプールに効いた分の結果です。health_adjustment_resultの`Results`に、プールごとに入っています。
@@ -139,7 +139,7 @@
 - [cosmetic_style](cosmetic_style/README.md)（class） — 同じアウトフィットを、遊ぶ島の種類に合わせて違う形で見せるための区分です。
 - [cosmetic](cosmetic/README.md)（class、関数 4） — アウトフィットなど、キャラクターの見た目を変えるアイテム1つを表すクラスです。
 - [cosmetic_loadout_component](cosmetic_loadout_component/README.md)（class、関数 2） — キャラクターが今着けている見た目のアイテムを持っているcomponentです。
-- `cosmetic_component`（class） — entity が cosmetic であることを示す。cosmetic_prefab では、cosmetic の見せ方を担う icon_component と description_component と組み合わせる。
+- `cosmetic_component`（class） — entity がコスメティックだと示す component。`cosmetic_prefab` では、アイコンの`icon_component`と説明の`description_component`と組み合わせる。
 - [cosmetic_prefab](cosmetic_prefab/README.md)（class） — 見た目のアイテムの中身になるprefabです。
 
 ## `/UnrealEngine.com/Characters/Cosmetics/Outfits`
@@ -149,7 +149,7 @@
 - [ability_context](ability_context/README.md)（class） — 能力を1回使うときの「誰が、誰と、誰に」をまとめて渡すデータです。
 - [ability_effect](ability_effect/README.md)（class） — 能力を1回使うたびに作られる、効果のentityです。
 - [ability](ability/README.md)（class、関数 5） — 「発動できるか」「何を渡すか」「どんな効果を出すか」をまとめた、能力の設計図になる型です。
-- `cancel_reason`（class） — エフェクトが終了した理由を示す軽量なタグ（抽象クラス）。
+- `cancel_reason`（class） — エフェクトが終了した理由を表すタグ（抽象クラス）。
 - [ability_effect_component](ability_effect_component/README.md)（class、関数 5） — 効果のentityに付いて、始まり・終わり・取り消しを受け持つcomponentです。
 
 ## `/UnrealEngine.com/Temporary`
@@ -185,7 +185,7 @@
 - [texture_block](texture_block/README.md)（class、関数 8） — テクスチャ（画像）を画面に出す部品です。アイコン、地図、絵のカードに使います。
 - [material_block](material_block/README.md)（class、関数 6） — マテリアルを画面に出す部品です。円形のゲージや光る枠のように、画像1枚では作れない見た目に使います。
 - [overlay](overlay/README.md)（class、関数 2） — 部品を同じ場所に重ねる入れ物です。文字に背景を付ける、ゲージの上に数字を載せる、枠を付ける、といった組み立てに使います。
-- [overlay_slot](overlay_slot/README.md)（struct） — overlayに重ねる1枚分の設定です。下地を敷いて、その上に文字を置くときの余白とそろえ方を決めます。
+- [overlay_slot](overlay_slot/README.md)（struct） — overlayに重ねる1枚分の設定です。背景を敷いて、その上に文字を置くときの余白とそろえ方を決めます。
 - [stack_box](stack_box/README.md)（class、関数 2） — 部品を縦か横に一列に並べる入れ物です。メニューのボタン、得点表の行、名前と値段の組など、並べ物はこれで作ります。
 - [stack_box_slot](stack_box_slot/README.md)（struct） — stack_boxに並べる1つ分の設定です。
 - [text_justification](text_justification/README.md)（enum） — 複数行の文字の、行の揃え方を選ぶ値です。`text_block`の`DefaultJustification`か`SetJustification`に渡します。

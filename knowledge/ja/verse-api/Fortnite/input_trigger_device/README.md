@@ -6,7 +6,7 @@
 ## 使いどころ
 必殺技、合図、長押しでの帰還のように、近くに物が無くてもキー1つで起こしたい操作に使います。どの入力に反応するかはエディタの*Creative Input*で選び（元の設定では「カスタム6(インタラクト)」、*Custom 6 (Interact)*）、Verseからは変えられません。操作の種類だけデバイスを置きます。
 
-決まった場所で押してもらう操作なら、[button_device](../button_device/README.md)のほうが案内も一緒に出ます。ジャンプやしゃがむのような操作を横から見るだけなら、デバイスを置かずに[player_input](../../Verse/player_input/README.md)で受け取れます。元の操作を止めたいときは、こちらのデバイスで「入力を消費」（*Consume Input*）をオンにします。
+決まった場所で押してもらう操作なら、[button_device](../button_device/README.md)のほうが案内も一緒に出ます。ジャンプやしゃがみのような操作を、元の動きを止めずに知りたいだけなら、デバイスを置かなくても[player_input](../../Verse/player_input/README.md)で受け取れます。元の操作を止めたいときは、こちらのデバイスで「入力を消費」（*Consume Input*）をオンにします。
 
 ## 使い方
 押した瞬間は`PressedEvent`、離した瞬間は`ReleasedEvent`で届きます。次の例は、キーを3秒押し続けると拠点へ戻るデバイスです。途中で離すと取り消しになります。
@@ -53,7 +53,7 @@ return_to_base_device := class(creative_device):
                 break
 ```
 
-「3秒たつ」と「本人が離す」を`race`で競わせて、先に終わったほうの`logic`を受け取っています。`ReleasedEvent`はほかの人が離したときにも届くので、`loop`の中で本人かどうかを比べています。
+「3秒たつ」と「本人が離す」を`race`で同時に待って、先に終わったほうの`logic`を受け取っています。`ReleasedEvent`はほかの人が離したときにも届くので、`loop`の中で本人かどうかを比べています。
 
 離した後に技の強さを決めるだけなら、待つ処理は要りません。`ReleasedEvent`が押していた秒数を渡してくれるので、受け取る関数を`OnReleased(Agent:agent, HeldSeconds:float):void`と書いて、秒数で分けます。
 

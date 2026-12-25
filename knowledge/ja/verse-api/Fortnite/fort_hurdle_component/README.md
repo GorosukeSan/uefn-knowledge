@@ -25,11 +25,11 @@ RunHurdleRace<public>(Body:entity, Goal:int)<suspends>:void =
             Hurdle.HurdleEvent.Await()
 ```
 
-時間切れでキャンセルしたいなら、`race`で`Sleep`と競わせます。途中で止められても、`defer`があるので設定は戻ります。
+時間切れでキャンセルしたいなら、`Sleep`と一緒に`race`に並べます。途中で止められても、`defer`があるので設定は戻ります。
 
 ## 動きと注意点
 - 標準のキャラクターは、`AutoHurdle`も`HurdleOverJumpableObjects`も`false`でした（v44.00）。普通に跳んで越えられる高さの物も飛び越える動きにしたいときに、`HurdleOverJumpableObjects`を`true`にします。
-- 走っている人が倒されると、リスポーンしたあとは別の`entity`です。上の例は前の体のイベントを待ち続けるので、リスポーンと競わせてキャンセルします。
+- 走っている人が倒されると、リスポーンしたあとは別の`entity`です。上の例は前の体のイベントを待ち続けるので、リスポーンの待ちと一緒に`race`に並べて、キャンセルされるようにします。
 
 ## 宣言
 ```verse

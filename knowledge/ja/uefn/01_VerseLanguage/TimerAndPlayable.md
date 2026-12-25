@@ -19,7 +19,7 @@ using { /Verse.org/Simulation }
 
 # 10 秒から 0 秒へ数えるタイマーを作り、終わるまで待つ
 countdown_runner<public> := class:
-    # suspends の文脈（例: component の OnSimulate）から呼ぶ
+    # suspends の関数（例: component の OnSimulate）から呼ぶ
     RunCountdown<public>()<suspends>:playable_stop_reason =
         Countdown := timer:
             ReferenceClock := SecondsSinceEpochClock
@@ -75,8 +75,8 @@ pausable_countdown_component<public> := class<final_super>(component):
             PlayRate := 1.0
         Countdown.Play()
         race:
-            Countdown.StopEvent.Await()        # 終点に届くか Stop() されると、この枝が勝つ
-            HandlePauseRequests(Countdown)     # 終わらないループ。負けるとキャンセルされる
+            Countdown.StopEvent.Await()        # 終点に届くか Stop() されると、こちらが先に終わる
+            HandlePauseRequests(Countdown)     # 終わらないループ。上が先に終わるとキャンセルされる
         Print("カウントダウン終了")
 
     HandlePauseRequests(Countdown:timer)<suspends>:void =
@@ -88,7 +88,7 @@ pausable_countdown_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-終わりを待つ枝と、一時停止の要求を待つループの枝をraceさせます。終点に届くとStopEventの枝が勝って、ループの枝はキャンセルされます。
+終わりを待つ処理と、一時停止の要求を待つループをraceさせます。終点に届くとStopEventを待つ処理が先に終わって、ループはキャンセルされます。
 
 ### 3. `@experimental`に注意
 v43.00では、timerを使ったコードをBuildAllしても警告2304は出ず、編集セッションでも動きます。ただ、digestでは`@experimental`のままです。
@@ -126,7 +126,7 @@ my_playable<public> := class(playable):
 
 状態の`var<protected> IsPlaying` / `IsPaused`は自分で書き換えて、`<protected>`の`Signalable*Event`をSignalして知らせます。使う側は、publicの`PlayEvent` / `StopEvent`などをAwaitかSubscribeします。自作クラスでSignalした`PlayEvent`と`StopEvent(Explicit)`は、ちゃんと届きます。
 
-自然に終わった場合は、`SignalableStopEvent.Signal(playable_stop_reason.Finished)`してあげます。「protectedのevent＋publicのlistenable」の形は、自分で公開イベントを作るときのお手本にもなります（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。
+最後まで再生して終わった場合は、`SignalableStopEvent.Signal(playable_stop_reason.Finished)`してあげます。「protectedのevent＋publicのlistenable」の形は、自分で公開イベントを作るときのお手本にもなります（[自前eventの待ち方](CustomEventsAndAwaitLoops.md)）。
 
 4つのメソッドは指定子なし（`:void`）なので、`<transacts>`の関数や失敗コンテキストからは呼べません（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)）。
 
@@ -189,7 +189,7 @@ round_timer_component<public> := class<final_super>(component):
 | `MakeSecondsEvent(2.0)`をSubscribe | 再生2.0秒後のフレームで届く。渡される値は`2.0`（その時刻ちょうど） |
 | `MakeIntervalEvent(?Interval := 1.0)` | 0・1・2・3… と届く。再生を始めた直後（0）にも1回届き、終点（6）でも届く |
 | `Play()`の後で`Cancel()`したevent | 届かない |
-| 3.5で`SetSeconds(5.0)` | 間の4.0・4.5のeventは届かない。着地した5.0のeventは次のフレームで届く |
+| 3.5で`SetSeconds(5.0)` | 間の4.0・4.5のeventは届かない。移動先の5.0のeventは次のフレームで届く |
 | `MakeSecondsEvent(1.0, FromTimerEnd)`（0 → 6） | 5.0で届く |
 | 5 → 0で`MakeSecondsEvent(1.0, FromTimerStart)` | 値4.0（再生1秒後）で届く |
 | 5 → 0で`MakeSecondsEvent(1.0)`（Absolute） | 値1.0（再生4秒後）で届く |
@@ -239,7 +239,7 @@ Run():void =
 ## やりがちな失敗
 `ReferenceClock`に渡すclockは自作できません。timerの値を毎フレーム読んで「終点に着いたか」を比べるのではなく、`StopEvent`を待ちましょう。
 
-`StopEvent`のcaseを`Explicit` / `Finished`だけで閉じるのも失敗のもとです。これから公開する島で、代わりを用意せずにtimerに頼るのも避けてください。
+`StopEvent`のcaseに`Explicit` / `Finished`だけを書いて、`_`を付けないのも失敗のもとです。これから公開する島で、代わりを用意せずにtimerに頼るのも避けてください。
 
 ## 関連
 - [同フレームの処理順とSleepの使い分け](FrameTimingAndSleep.md)

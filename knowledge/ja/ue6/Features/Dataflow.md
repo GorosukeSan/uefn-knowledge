@@ -1,6 +1,6 @@
 # UE6 の Dataflow: アセットをノードで組み立てる・Python / MCP から操作する
 
-> 要約: DataflowのグラフをPythonやMCPで組んだのに中身が空になる、という場合の原因と、静的メッシュをVoronoi破壊する手順を紹介します。
+> 要約: DataflowのグラフをPythonやMCPで組んだのに中身が空になる、という場合の原因と、スタティックメッシュをVoronoi破壊する手順を紹介します。
 > 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
@@ -40,7 +40,7 @@ Skeletal Meshなどには、グラフを後付けする形で使えます。
 
 ノードの型はstruct名（`FVoronoiFractureDataflowNode_v2`など）で、`Variable/<名前>`や`SubGraph/<名前>`も使えます。値はUnrealのテキスト形式で、`"1.5"`、`"(X=1.0,Y=0.0,Z=0.0)"`のように書き、アセットは`"/Game/...X.X"`で指定します。
 
-### テンプレートで静的メッシュを破壊する
+### テンプレートでスタティックメッシュを破壊する
 
 ```python
 import unreal
@@ -51,7 +51,7 @@ unreal.DataflowBlueprintLibrary.regenerate_asset_from_dataflow(gc, False)
 unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Rock", only_if_is_dirty=False)
 ```
 
-テンプレートからGeometry Collectionを作り、再生成してから保存する流れです。中身は、静的メッシュ（デフォルトはCube）→ コレクション化 → UniformFracture → 終端、という構成になっています。
+テンプレートからGeometry Collectionを作り、再生成してから保存する流れです。中身は、スタティックメッシュ（デフォルトはCube）→ コレクション化 → UniformFracture → 終端ノード、という構成になっています。
 
 まず壊れ方を見たいだけなら、このテンプレートが手軽でオススメです。
 
@@ -94,7 +94,7 @@ unreal.DataflowBlueprintLibrary.regenerate_asset_from_dataflow(gc, False)
 unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=False)
 ```
 
-ノードを追加して、プロパティを設定し、ピンをつないで、終端を指定する順番です。上から順に見ていくと、最後に再生成と保存を呼んでいます。
+ノードを追加して、プロパティを設定し、ピンをつないで、終端ノードを指定する順番です。上から順に見ていくと、最後に再生成と保存を呼んでいます。
 
 破片の数は、保存後にアセットの`NumTransforms`タグで確かめられます。
 
@@ -106,7 +106,7 @@ unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=Fals
 
 評価は、出力から必要な分だけ逆にたどって進みます。再計算されるのは、キャッシュが古いノードだけです。
 
-プロパティやリンクを変えると、そのノードと下流が無効になります。ただし**Freeze**した出力は固定されるので、上流を変えても更新されません。
+プロパティやリンクを変えると、そのノードと、その先につながるノードの結果が無効になります。ただし**Freeze**した出力は固定されるので、上流を変えても更新されません。
 
 任意型のピンは、つないだ相手の型に決まります。型が合わない接続には、変換ノードが自動で入ります。
 
@@ -116,13 +116,13 @@ unreal.EditorAssetLibrary.save_asset("/Game/GC/GC_Custom", only_if_is_dirty=Fals
 
 一番はまりやすいのは、スクリプトのAPIが**評価も保存もしない**ことです。`regenerate_asset_from_dataflow`を呼ぶまで、結果は空のままになります。終端ノードは`set_dataflow_terminal`で指定してあげましょう。
 
-ノードには、同じ表示名で旧版と`_v2`があるものがあります。`get_node_type_info`の非推奨の印を見て選んでください。`FBoundingBoxDataflowNode`と`FCollectionTransformSelectionAllDataflowNode`は、5.8で非推奨です。
+ノードには、同じ表示名で、古いバージョンと`_v2`の両方があるものがあります。`get_node_type_info`の非推奨の表示を見て選んでください。`FBoundingBoxDataflowNode`と`FCollectionTransformSelectionAllDataflowNode`は、5.8で非推奨です。
 
 ピン名を間違えた場合は、エラー文にそのノードのピン一覧が出ます。任意型の未接続の出力はデフォルトの型になるので、先に`set_pin_type`で決めておくと安心です。
 
 もしノードが一覧に出ない場合は、対象のプラグインが有効か確かめます。
 
-また、評価は同期でゲームスレッドを止めます。重いグラフを何度も再生成すると、エディタがしばらく固まります。
+また、評価は同期処理なので、終わるまでゲームスレッドが止まります。重いグラフを何度も再生成すると、エディタがしばらく固まります。
 
 Dataflowはエディタ機能で、UEFNのVerse（v44.10のdigest）には出てきません。
 

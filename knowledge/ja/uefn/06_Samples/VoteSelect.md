@@ -24,7 +24,7 @@ vote_select_device := class(creative_device):
     @editable
     VoteButtons:[]button_device = array{}
 
-    # 選ばれたら鳴らす。ボタンと同じ順に並べる
+    # 選ばれたら作動させる。ボタンと同じ順に並べる
     @editable
     ResultTriggers:[]trigger_device = array{}
 
@@ -54,7 +54,7 @@ vote_select_device := class(creative_device):
         Close()
         Decide()
 
-    # 締め切り。以後の押下は受け付けない
+    # 締め切り。この後に押された分は受け付けない
     Close():void =
         for (Subscription : Subscriptions):
             Subscription.Cancel()
@@ -98,7 +98,7 @@ vote_select_device := class(creative_device):
 1. ボタンごとに`vote_listener`を作ってサブスクライブし、番号を覚えさせます。
 2. 締め切りまでの間、押した人の票を`Votes`に書きます。
 3. 締め切ってサブスクライブとボタンを止め、票を数えます。
-4. 一番多い番号（同じ票数ならくじ）の`ResultTriggers`を鳴らします。
+4. 一番多い番号（同じ票数ならくじ）の`ResultTriggers`を作動させます。
 
 票は「人ごとに1つ」で持ち、番号ごとの合計は持ちません。合計は締め切りのときに数えれば足りるためです。
 
@@ -109,7 +109,7 @@ vote_listener := class:
     Owner:vote_select_device
     ChoiceIndex:int
 ```
-`InteractedWithEvent`が渡すのは押した`agent`だけで、どのボタンかは分かりません。番号を持つobjectをボタンの数だけ作り、そのメソッドをサブスクライブすると、ボタンが何個あっても受ける関数は1つで済みます。`for (Index -> Button : VoteButtons)`のインデックスが、そのまま番号です。
+`InteractedWithEvent`が渡すのは押した`agent`だけで、どのボタンかは分かりません。番号を持つオブジェクトをボタンの数だけ作り、そのメソッドをサブスクライブすると、ボタンが何個あっても受ける関数は1つで済みます。`for (Index -> Button : VoteButtons)`のインデックスが、そのまま番号です。
 
 ### 1人1票は、mapの上書きで作る
 ```verse
@@ -130,7 +130,7 @@ vote_listener := class:
             Subscription.Cancel()
         set Subscriptions = array{}
 ```
-`cancelable`を配列に集めておくのは、締め切った後に押された分や、退出した人の分で票が変わらないようにするためです。解除したら配列を空にして、次の投票に古い分を持ち越しません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`cancelable`を配列に集めておくのは、締め切った後に押された分や、退出した人の分で票が変わらないようにするためです。解除したら配列を空にして、次の投票に古い分を持ち越しません。`Close`と`Decide`はどちらも待たない関数なので、締め切ってから数え終わるまでの間に票が変わることもありません（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 同票は、候補を集めてから引く
 ```verse
@@ -142,14 +142,14 @@ vote_listener := class:
 ```
 「多ければ置き換え、同じなら足す」で、最多の番号が全部`Winners`に残ります。`BestCount`を`-1`から始めるので、最初の番号は0票でも必ず候補になります。先に並んだ方を勝ちにすると、同票のときに1番が有利になってしまいます。
 
-### 当選と仕掛けを、1つの条件で取る
+### 当選した番号とトリガーを、1つの条件で取る
 ```verse
         if (Winner := Winners[GetRandomInt(0, Winners.Length - 1)], Trigger := ResultTriggers[Winner]):
 ```
 配列の読み取りは失敗する可能性があるので、番号とトリガーの両方が取れたときだけ進みます。番号が対応するトリガーが無ければ、表示も仕掛けも動きません。`GetRandomInt`は両端を含むので、上限は`Length - 1`です。`<transacts>`なので、条件の中でも呼べます（[GetRandomInt](../../verse-api/Verse/Random/README.md)）。
 
 ### 抜けた人の票は、残す分で作り直して消す
-消さないと、もういない人の票で結果が決まることがあります。`OnPlayerRemoved`は、退出した人以外の票を新しいmapに写して入れ替えます。合計を別に持っていないので、直すのは票の一覧だけで済みます（[map](../../verse-language/map.md)）。
+消さないと、もういない人の票で結果が決まることがあります。`OnPlayerRemoved`は、退出した人以外の票を新しいmapに入れて、元のmapと入れ替えます。合計を別に持っていないので、直すのは票の一覧だけで済みます（[map](../../verse-language/map.md)）。
 
 ## 置き方
 1. 選択肢の数だけボタンを置き、`VoteButtons`に順番に入れます。
@@ -172,7 +172,7 @@ vote_listener := class:
                 if (Players.Length > 0, Voted.Length = Players.Length):
                     break
 ```
-「時間切れ」と「全員投票済み」を`race`で競わせています。`for`の条件に`Votes[Player]`を置いているので、まだ投票していない人は`Voted`に入りません。配列の長さが、そのまま投票した人数です。
+「時間切れ」と「全員投票済み」を`race`で同時に待っています。`for`の条件に`Votes[Player]`を置いているので、まだ投票していない人は`Voted`に入りません。配列の長さが、そのまま投票した人数です。
 
 ### 誰も投票しなかったら決まったものにしたい
 ```verse
@@ -184,10 +184,10 @@ vote_listener := class:
 何もしない場合は、全部が0票の同点としてくじ引きになります。
 
 ## 気をつけること
-`ResultTriggers`の数がボタンより少ないと、その番号が勝ったときは何も起こりません。数と順番をそろえてください。
+`ResultTriggers`の数がボタンより少ないと、その番号が選ばれたときは何も起こりません。数と順番をそろえてください。
 
-`OnBegin`の先頭で`Votes`を空にし、ボタンを`Enable`しているのは、前回の票と、締め切りで無効にしたボタンを残さないためです。1回のゲームの中で何度も投票する場合も、同じように戻してからサブスクライブし直します。仕掛けを使い回すときの考え方は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を参照してください。
+`OnBegin`の先頭で`Votes`を空にし、ボタンを`Enable`しているのは、前回の票と、締め切りで無効にしたボタンを残さないためです。1回のゲームの中で何度も投票する場合も、同じように戻してからサブスクライブし直します。仕掛けを使い回すときの考え方は[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)を参照してください。
 
 ## 関連
-- [人数がそろったら開始](CountdownStart.md)
+- [人数がそろったらカウントダウンして開始する](CountdownStart.md)
 - [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)

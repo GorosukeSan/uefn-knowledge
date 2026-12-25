@@ -176,9 +176,9 @@ countdown_hud_component<public> := class<final_super>(component):
     FinishedEvent<public>():listenable(tuple()) =
         FinishedSignal
 ```
-値の無い`event()`は、`listenable(tuple())`として公開できます。外は待つかサブスクライブするだけで、勝手に時間切れにはできません。
+値の無い`event()`は、`listenable(tuple())`として公開できます。外側のコードは待つかサブスクライブするだけで、勝手に時間切れを知らせることはできません。
 
-`Signal`はためておかれないので、待つ側は時間切れより前に待ち始めてください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。直後の`break`で、2回目は鳴りません。
+`Signal`はためておかれないので、待つ側は時間切れより前に待ち始めてください（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。直後の`break`で、2回目の通知は出ません。
 
 ### 画面の片付けは、componentの終了で行う
 ```verse
@@ -222,5 +222,5 @@ countdown_hud_component<public> := class<final_super>(component):
 時間切れのあとは`0:00`の表示が残り、後から参加した人には出ません。
 
 ## 関連
-- [画面の文字の翻訳](../03_UI_Presentation/UITextLocalization.md)
-- [得点の表示](ScoreHud.md)
+- [UIの文言とローカライズ](../03_UI_Presentation/UITextLocalization.md)
+- [プレイヤーごとの得点を画面に出す](ScoreHud.md)

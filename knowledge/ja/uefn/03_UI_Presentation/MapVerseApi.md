@@ -16,7 +16,7 @@
 | 項目 | 内容 |
 |---|---|
 | `Group:agent_group_interface(member_info)` | 誰に見せるか（`/Verse.org/AgentGroup`）。`member_info`は`has_map_member_info`を実装する型で、メンバーごとに`Appearance:?map_appearance`を上書きできます（未設定ならレイヤーの見た目です）。 |
-| `var View:map_source` | 何を映すか。`map_capture_source`（ワールドを実時間で撮る）、`map_texture_source`（`Image:texture`）、`map_material_source`（`Material:material`）があります。共通で`Center:vector3`（ワールド座標）と`Width`（正方形の一辺、cm、0より大きい）を持ちます。 |
+| `var View:map_source` | 何を映すか。`map_capture_source`（ワールドをリアルタイムで撮る）、`map_texture_source`（`Image:texture`）、`map_material_source`（`Material:material`）があります。共通で`Center:vector3`（ワールド座標）と`Width`（正方形の一辺、cm、0より大きい）を持ちます。 |
 | `var Appearance:map_appearance` | `Zoom`（`map_zoom_fixed{Factor}` / `map_zoom_full_frame`）、`Shape`（Default / Square / Circular）、`RotationMode`（Default / On / Off）、`Opacity`（0〜1）、`WalkingOpacity:?float`、`ShowInfoPanel`、`MaskedMaterial:?material`（ライブキャプチャには効きません）。 |
 | `var Priority:float` | どのレイヤーを見せるかの優先度です。 |
 
@@ -24,13 +24,13 @@
 
 `NaN`や`Inf`、0以下の幅や倍率を入れた設定は無視されます。エラーにはならず前の値のままなので、値を計算で作るときは範囲を確かめてから入れてください（digestの説明）。
 
-### 2. どのレイヤーが見えるか（優先度の規則）
+### 2. どのレイヤーが見えるか（優先度のルール）
 
 レイヤーは重なりません。見えるのは1人につき1枚で、有効（Enable）で、そのプレイヤーを含むグループを持つレイヤーのうち、`Priority`が最大のものです。
 
-同じ優先度の場合は、そのプレイヤーにとって最後に有効になったものが勝ちます。登録・Enable・グループへの参加が後のもの、という意味です（digestの説明）。
+同じ優先度の場合は、そのプレイヤーにとって最後に有効になったものが表示されます。登録・Enable・グループへの参加が後のもの、という意味です（digestの説明）。
 
-Map Controllerデバイスも同じ順位付けに入るので、併用するならデバイスの優先度と数値をそろえて決めます。今そのレイヤーが見えているかは`Layer.IsActiveFor[Agent]`で調べます。見た目は、勝ったレイヤーの`map_appearance`が丸ごと使われて、項目ごとには混ざりません。
+Map Controllerデバイスも同じ順位付けに入るので、併用するならデバイスの優先度と数値をそろえて決めます。今そのレイヤーが見えているかは`Layer.IsActiveFor[Agent]`で調べます。見た目は、選ばれたレイヤーの`map_appearance`が丸ごと使われて、項目ごとには混ざりません。
 
 ### 3. ラウンドごとに登録し直す
 
@@ -165,11 +165,11 @@ map_layer_component<public> := class<final_super>(component):
         Current.IsActiveFor[Agent]
 ```
 
-`IsActiveFor[Agent]`は失敗する式なので、`if`などの条件の中で呼びます。上のコードでは`IsShownTo`として包んでいて、別のソースや島のマップが見えていれば失敗します。
+`IsActiveFor[Agent]`は失敗する可能性がある式なので、`if`などの条件の中で呼びます。上のコードでは`IsShownTo`として包んでいて、別のソースや島のマップが見えていれば失敗します。
 
 ### 4. 名前の衝突に注意
 
-`/Fortnite.com/UI`をusingすると、自分で作った`Map`という名前のモジュールや関数は、`Map`と書いた所でV3588（Ambiguous identifier）になります。関数の場合は、定義の側もV3532になります（v44.10のdigestでの型チェック）。自分の側の名前を変えるか、親モジュールから書くか、完全修飾にしてください。
+`/Fortnite.com/UI`をusingすると、自分で作った`Map`という名前のモジュールや関数は、`Map`と書いた所でV3588（Ambiguous identifier）になります。関数の場合は、定義の側もV3532になります（v44.10のdigestでの型チェック）。自分の側の名前を変えるか、親モジュールから書くか、前にモジュールのパスを付けて書いてください。
 
 ### 5. 場面ごとに見た目を丸ごと入れ替える
 
@@ -194,4 +194,4 @@ v44.00の`map_appearance`には、ミニマップを画面のどこに置くか�
 
 ## 関連
 - [Fortnite標準HUDの表示制御](FortniteHUDControl.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)

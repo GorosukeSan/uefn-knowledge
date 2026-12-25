@@ -65,7 +65,7 @@ snap_to_floor_component<public> := class<final_super>(component):
 # encountered before the first block. Hits are sorted by hit distance, so the blocking hit will be last.
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3)<transacts>:generator(sweep_hit) = external {}
 
-# 同上（GlobalTransform から動かす）
+# 上と同じ動き（GlobalTransform から動かす）
 (Entity:entity).FindSweepHits<public>(Displacement:(/Verse.org/SpatialMath:)vector3, StartGlobalTransform:(/Verse.org/SpatialMath:)transform)<transacts>:generator(sweep_hit) = external {}
 
 # Find all objects in the scene that would intersect Volume if they were swept from GlobalTransform along the Displacement vector

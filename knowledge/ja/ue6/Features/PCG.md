@@ -35,12 +35,12 @@ Get Landscape Data → Surface Sampler → Transform Points → Static Mesh Spaw
 | Surface Sampler | `PointsPerSquaredMeter` 0.1、`PointExtents` 50、`Looseness` 1 | 下の「仕組み」の密度の上限 |
 | Spline Sampler | 線上か内部か、分割・距離・個数 | 閉じたスプラインの内側も埋められる |
 | Create Points Grid | `CellSize` 100、座標はWorld | Worldのままだとボリュームを動かしても点が動かない |
-| Density Filter | 0.5〜1.0 | 密度ノイズと組で間引く |
+| Density Filter | 0.5〜1.0 | 密度のノイズと組み合わせて間引く |
 | Self Pruning | 大きい方を残す | 点のBoundsの重なりで判定 |
 | Difference | | 「道の上に置かない」に使う |
 | Transform Points | 回転0、スケール1、一様スケール | 乱数は点のSeedから |
 | Static Mesh Spawner | 単一・重み付き・属性指定 | |
-| Spawn Actor | 畳む / PCGのみ / そのまま | 畳むとアクタとして残らない |
+| Spawn Actor | Collapse（まとめる） / PCGだけまとめる / まとめない | Collapseだとアクターとして残らない |
 | Subgraph / Loop / Branch | | 条件はグラフパラメータで |
 
 急な斜面を外したい場合は、Normal To Density → Density Filterを使います。ムラを出すなら、Spatial NoiseかAttribute Noiseです。
@@ -69,7 +69,7 @@ Get Landscape Data → Surface Sampler → Transform Points → Static Mesh Spaw
 
 | ノード | すること |
 |---|---|
-| Create Target Entity | entityを1つ作り、親（指定 → 実行ターゲット → レベルentityの順）にぶら下げる |
+| Create Target Entity | entityを1つ作り、親の子にする（親は、指定したもの → 実行ターゲット → `level_entity`の順に決まる） |
 | Add Static Mesh Entities | 点ごとにentityとメッシュのコンポーネントを作る |
 | Get Entity Data | entityをPCGの点や参照にする。Verseタグやコンポーネント型で絞れる |
 
@@ -79,7 +79,7 @@ Add Static Mesh Entitiesが使えるのは、**Verseのアセットリフレク�
 
 ## 仕組み
 
-グラフはフレーム予算つきで非同期に実行されます。予算は`pcg.FrameTime`（ゲーム、5 ms）と`pcg.EditorFrameTime`（エディタ、15 ms）です。同じ入力と設定の結果は、キャッシュされます。
+グラフは、1フレームに使える時間の上限を決めて、非同期に実行されます。上限は`pcg.FrameTime`（ゲーム、5 ms）と`pcg.EditorFrameTime`（エディタ、15 ms）です。同じ入力と設定の結果は、キャッシュされます。
 
 結果は、ノードのSeedとコンポーネントのSeed（デフォルト42）の組で決まります。多くのサンプラは位置から点のSeedを作るので、ボリュームを動かすと結果も変わります。
 
@@ -107,9 +107,9 @@ node, settings = graph.add_node_of_type(unreal.PCGAddVerseStaticMeshComponent)
 
 `ExecuteGraphInstance`はすぐ返りますが、エディタがTickしないと処理は進みません。
 
-再生成すると、生成したISM・アクタ・entityは消して作り直されます。手で足したコンポーネントや値は残らず、entityの名前（ID）も変わります。ロジックは生成物に付けず、別のentity側に置いてあげましょう。
+再生成すると、生成したISM・アクター・entityは消して作り直されます。手で足したコンポーネントや値は残らず、entityの名前（ID）も変わります。ロジックは生成物に付けず、別のentity側に置いてあげましょう。
 
-`SpawnGraphInstance`のボリュームの実寸は、200 cm × Scaleです。(25, 25, 10)なら、50 m × 50 m × 20 mになります。
+`SpawnGraphInstance`のボリュームの実際の大きさは、200 cm × Scaleです。(25, 25, 10)なら、50 m × 50 m × 20 mになります。
 
 `SetGraphAutomaticRegenerationPaused`で自動再生成を止めた場合は、途中で失敗しても元に戻してください。
 

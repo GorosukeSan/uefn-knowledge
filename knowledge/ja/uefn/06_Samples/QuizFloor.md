@@ -270,9 +270,9 @@ quiz_question := class<concrete>:
     @editable
     Answer:quiz_answer = quiz_answer.Circle
 ```
-文の配列と答えの配列を別々に持つと、片方だけ並べ替えたときにずれます。1つの`class<concrete>`にまとめれば、編集画面で1問ずつ足せます。文は`message`なので、そのまま`SetText`に渡せて、翻訳の対象にもなります（[`<localizes>`メッセージの作り方と制約](../01_VerseLanguage/LocalizedMessages.md)）。
+文の配列と答えの配列を別々に持つと、片方だけ並べ替えたときにずれます。1つの`class<concrete>`にまとめれば、エディタで1問ずつ足せます。文は`message`なので、そのまま`SetText`に渡せて、翻訳の対象にもなります（[`<localizes>`メッセージの作り方と制約](../01_VerseLanguage/LocalizedMessages.md)）。
 
-答えは`logic`ではなく`enum`にしています。編集画面に`Circle`と`Cross`で出るので、`true`がどちらの床かを覚えておく必要がありません。
+答えは`logic`ではなく`enum`にしています。エディタに`Circle`と`Cross`で出るので、`true`がどちらの床かを覚えておく必要がありません。
 
 ### 乗り降りは覚えず、時間切れに1回だけ調べる
 ```verse
@@ -297,7 +297,7 @@ quiz_question := class<concrete>:
 
 床のentityとキャラクターの位置は高さがぴったり同じにはならないので、`HeightMargin`で余裕を持たせています。
 
-### 今の体が取れた人だけ、床を探す
+### 今のキャラクターが取れた人だけ、床を探す
 ```verse
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
@@ -307,7 +307,7 @@ quiz_question := class<concrete>:
         Choices.Length = 1
         Choices[0]
 ```
-体は復帰すると別のentityになるので、取っておかずに毎回たどります。`IsActive[]`は、倒れている間の古い体で判定しないための条件です（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
+キャラクターは復帰すると別のentityになるので、取っておかずに毎回たどります。`IsActive[]`は、倒れている間の古いキャラクターで判定しないための条件です（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 `for`の条件に`Contains`を置いているので、乗っていない床は結果の配列に入りません。`FindDescendantComponents`が返す順番は決まっていないため、範囲が重なって2枚とも当てはまったときに先頭を選ぶと、答えが定まりません。そこで`Choices.Length = 1`にして、ちょうど1枚のときだけ成功させています。
 
@@ -326,7 +326,7 @@ quiz_question := class<concrete>:
         if (Text := CurrentText?):
             ShowQuestion(Player, Text)
 ```
-`CurrentText`は`?message`で、出題していない間は空です。「出題中か」の印を別に持たなくても、中身があるかどうかで分かります。残り秒数のほうは、次の1秒で`CountDown`が全員分を書くときに入ります。
+`CurrentText`は`?message`で、出題していない間は空です。「出題中か」のフラグを別に持たなくても、中身があるかどうかで分かります。残り秒数のほうは、次の1秒で`CountDown`が全員分を書くときに入ります。
 
 `ShowQuestion`は、画面が無い人には作ってから文を替えます。参加した直後に`GetPlayerUI`が失敗した人にも、次の問題で画面ができます。
 
@@ -397,7 +397,7 @@ quiz_question := class<concrete>:
 - `Sleep(1.0)`を並べて数えるので、実際の時間は`AnswerSeconds`より数フレーム長くなります（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 - 床のメッシュを拡大しても、判定の範囲は変わりません。`HalfForward`と`HalfLeft`も直してください。
 - 途中から入った人の正解数は、入った後の問題だけです。結果の分母は全問の数になります。
-- 出題はcomponentが動き始めてから1回だけです。ラウンドごとに出す場合は[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の形で、ラウンドの開始から始めてください。
+- 出題はcomponentが動き始めてから1回だけです。ラウンドごとに出す場合は[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の形で、ラウンドの開始から始めてください。
 
 ## 関連
 - [投票でステージやルールを決める](VoteSelect.md)

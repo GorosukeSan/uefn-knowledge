@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ
-エディターで置いたpropを`@editable`で受け取るか、`SpawnProp`でゲーム中に出して使います。Scene Graphのentityで作った物には使えません。そちらはentityの位置を直接動かします。
+エディタで置いたpropを`@editable`で受け取るか、`SpawnProp`でゲーム中に出して使います。Scene Graphのentityで作った物には使えません。そちらはentityの位置を直接動かします。
 
 位置を動かす、消すだけなら物理は要りません。押すと転がるような動きには、島の物理の設定と、物理に対応したpropの両方が必要です。
 

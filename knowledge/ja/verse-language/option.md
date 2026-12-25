@@ -33,11 +33,11 @@ Run()<transacts>:int =
 
 `option{式}`の中で式が失敗すると、結果は`false`になります。範囲外の`option{A[5]}`は`false`で、中で行った`set`も戻ります。
 
-`<decides>`の関数は、`option{F[1]}`で値に変えられます。ただし、包む側の関数に指定子が無いとV3512になるので、`<computes><decides>`などを付けましょう。
+`<decides>`の関数は、`option{F[1]}`で値に変えられます。ただし、`option{F[1]}`を書く側の関数に指定子が無いとV3512になるので、`<computes><decides>`などを付けましょう。
 
 ## falseを変数に入れるときの注意
 
-`Z := option{false}`は、型を書かないと`?logic`になります。`F := false`のように一度名前に束縛するとlogic型になって、`?string`には入りません。`false`は直接書くか、型を注釈してください。
+`Z := option{false}`は、型を書かないと`?logic`になります。`F := false`のように一度変数に入れるとlogic型になって、`?string`には入りません。`false`は直接書くか、型を注釈してください。
 
 `if … then option{1} else false`を型の注釈なしで受けると`comparable`になり、`?`が使えません。`X:?int = ...`と型を書いてあげましょう。
 

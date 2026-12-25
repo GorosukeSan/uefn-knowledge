@@ -4,7 +4,7 @@ UE6 開発版（main）に入っているプラグインの使い方・仕組み
 
 ## ゲームプレイ
 - [GameplayAbilities](GameplayAbilities.md) — GameplayAbilities（GAS）: アビリティ・効果・属性（UE6）
-- [EnhancedInput](EnhancedInput.md) — EnhancedInput: トリガー・優先度・入力の注入（UE6）
+- [EnhancedInput](EnhancedInput.md) — EnhancedInput: トリガー・優先度・コードからの入力（UE6）
 - [GameplayCameras](GameplayCameras.md) — GameplayCameras: データ駆動のカメラ（リグ・ノード・トランジション）（UE6）
 - [StateTree](StateTree.md) — StateTree: 階層ステートマシンの仕組みと Python での組み立て
 - [SmartObjects](SmartObjects.md) — SmartObjects: AI が予約して使う場所を定義する
@@ -35,7 +35,7 @@ UE6 開発版（main）に入っているプラグインの使い方・仕組み
 - [WorldPartition](WorldPartition.md) — World Partition: 自動ストリーミング・Data Layer・HLOD の UE6 のデフォルト値と注意点
 - [Landscape](Landscape.md) — Landscape: 編集レイヤー・Nanite・Python からの操作（UE6）
 - [ModelingTools](ModelingTools.md) — Modeling Mode / Geometry Script: エディタでメッシュを作る・スクリプトで作る
-- [Interchange](Interchange.md) — Interchange: FBX・glTF などの新しいインポート経路（UE6）
+- [Interchange](Interchange.md) — Interchange: FBX・glTF などの新しいインポートの仕組み（UE6）
 
 ## ネットワーク・そのほか
 - [Iris](Iris.md) — Iris: 新しいレプリケーションの有効化と従来方式との違い（UE6）

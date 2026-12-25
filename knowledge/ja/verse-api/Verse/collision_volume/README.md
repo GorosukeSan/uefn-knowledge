@@ -6,10 +6,10 @@
 ## 使いどころ
 `FindOverlapHits`と`FindSweepHits`が受け取る形の型で、結果の`SourceVolume`もこの型です。実際に作って渡すのは[collision_sphere](../collision_sphere/README.md)や[collision_box](../collision_box/README.md)で、この型を直接作ることはありません。
 
-ここにある`Collidable`と`Queryable`は、形ごとの切り替えです。壁を通れるようにするといった、置いてあるメッシュの当たりを変えたいときは、[mesh_component](../mesh_component/README.md)の同じ名前のフィールドを使います。
+ここにある`Collidable`と`Queryable`は、形ごとの切り替えです。壁を通れるようにするといった、置いてあるメッシュの当たり判定を変えたいときは、[mesh_component](../mesh_component/README.md)の同じ名前のフィールドを使います。
 
 ## 動きと注意点
-- 当たりの結果から取った形を書き換えても、相手は変わりません。結果はコピーです（v44.10）。
+- 衝突の結果から取った形を書き換えても、相手は変わりません。結果はコピーです（v44.10）。
 - 自分で作った形は、`Collidable`も`Queryable`も`true`で始まります。`Queryable`を`false`にした球を`FindOverlapHits`に渡しても、結果は変わりませんでした（v44.00）。
 
 ## 宣言

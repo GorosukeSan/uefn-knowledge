@@ -1,6 +1,6 @@
 # その場にとどまると作動する仕掛け
 
-> 要約: 印の上に3秒立つと扉が開く、のように、1人が一定時間とどまったら作動させたいときに使います。離れたときに進みが少しずつ戻るか、すぐ0になるかを選べます。
+> 要約: 印の上に3秒立つと扉が開く、のように、1人が一定時間とどまったら作動させたいときに使います。離れたときに進み具合が少しずつ戻るか、すぐ0になるかを選べます。
 > 対象: UEFN v44.10
 
 ## サンプル
@@ -10,7 +10,7 @@ using { /Fortnite.com/Characters }
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 離れたときの進みの扱い
+# 離れたときの、進み具合の扱い
 hold_leave_rule<public> := enum:
     # 少しずつ戻る
     Drain
@@ -122,11 +122,11 @@ hold_to_activate_component<public> := class<final_super>(component):
 
 ## 全体の流れ
 1. 範囲のメッシュの入退場で、中にいる体（キャラクターのentity）を`Occupants`に覚えます。
-2. 0.1秒ごとに`Step`が動き、先に入った人の分だけ進みを足します。誰もいなければ`LeaveRule`のとおりに減らします。
+2. 0.1秒ごとに`Step`が動き、先に入った人の分だけ進み具合を足します。誰もいなければ`LeaveRule`のとおりに減らします。
 3. たまり切ったら`HoldUntilFull`がその人を返し、`ActivatedEvent`で知らせます。
 4. `RestSeconds`だけ休んで、また0からため始めます。
 
-[範囲に居続けたチームが陣地を取る](CaptureZone.md)はチームの取り合いで、2チームがいると進みが止まり、取った後は持ち主が残ります。こちらは1人で作動させる物です。相手や持ち主の考えは無く、作動したことを1回知らせて終わります。
+[範囲に居続けたチームが陣地を取る](CaptureZone.md)はチームの取り合いで、2チームがいると占領が止まり、取った後は持ち主が残ります。こちらは1人で作動させる物です。取り合う相手も持ち主も無く、作動したことを1回知らせて終わります。
 
 ## 解説
 ### 「たまる → 知らせる → 休む」を上から書く
@@ -136,7 +136,7 @@ hold_to_activate_component<public> := class<final_super>(component):
             ActivatedSignal.Signal(Player)
             Sleep(Max(RestSeconds, TickSeconds))
 ```
-`HoldUntilFull`は、たまり切るまで戻らない`<suspends>`の関数です。戻り値が作動させた人なので、次の行でそのまま知らせに使えます。「ためている途中か」「休み中か」という印を変数で持たなくても、今どの段階かは実行中の行が表します。
+`HoldUntilFull`は、たまり切るまで戻らない`<suspends>`の関数です。戻り値が作動させた人なので、次の行でそのまま知らせに使えます。「ためている途中か」「休み中か」というフラグを変数で持たなくても、今どの段階かは実行中の行が表します。
 
 休みの間は`Step`が動かないので、立ち続けていても進みません。入退場は`Subscribe`で受けているため、休みの間に出入りした人も正しく覚えています。
 
@@ -150,13 +150,13 @@ hold_to_activate_component<public> := class<final_super>(component):
 
 `Drain`は、たまるときと同じ速さで戻します。`Max(0.0, …)`は、0より下がらないようにするためです。
 
-### 進みは1つ、ためている人も1人
+### 進み具合は1つ、ためている人も1人
 ```verse
             if (not Holder? = Player):
                 Restart(option{Player})
             set Progress += Change
 ```
-後から別の人が入っても、先に入った人がいる間は進みが速くなりません。先の人が離れて別の人の番になったら、0から始めます。`Drain`で戻っている途中に同じ人が帰ってきたときは、続きからです。
+後から別の人が入っても、先に入った人がいる間は、たまる速さは変わりません。先の人が離れて別の人の番になったら、0から始めます。`Drain`で戻っている途中に同じ人が帰ってきたときは、続きからです。
 
 最初からにするのは人が替わったときだけ、足すのは毎回です。1つの条件にまとめると、足す処理まで替わったときだけになるので、`if`の外に置いています。
 
@@ -223,7 +223,7 @@ hold_wall_component<public> := class<final_super>(component):
 ```
 `loop`が無いので、1回知らせたら終わります。
 
-### ためている人に進みを見せたい
+### ためている人に進み具合を見せたい
 [進み具合をバーで出す](ProgressBarHud.md)の`progress_bar_hud_component`から見本の`OnSimulate`を消して、同じentityに付けます。`Restart`を差し替え、`Step`の最後で`ShowProgress()`を呼びます。
 
 ```verse
@@ -245,7 +245,7 @@ hold_wall_component<public> := class<final_super>(component):
 ## 気をつけること
 - 開始した時点で範囲の中にいる人には、入場イベントが来ません。スポーン地点は範囲の外に置いてください（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
 - 休みが終わったときにまだ立っていると、そのまま次の分がたまり始めます。
-- ラウンドが変わっても進みを残したくない場合は、`SubscribeRoundEnded`のハンドラで`Restart(false)`を呼びます（[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
+- ラウンドが変わったら進み具合を最初に戻したい場合は、`SubscribeRoundEnded`のハンドラで`Restart(false)`を呼びます（[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 
 ## 関連
 - [範囲に居続けたチームが陣地を取る](CaptureZone.md)

@@ -59,7 +59,7 @@ fill_tank_device := class(creative_device):
 ## 動きと注意点
 - `CurrentProgress`は、0から`ProgressTarget`までに収められます。目標を今の値より下げると、今の値も目標まで下がります。
 - `ProgressChangeEvent`は値が変わるたびに届きます。段階が変わったときだけ演出を出すなら、メッシュが切り替わったときの`ProgressThresholdCrossEvent`を使います。
-- 切り替えるのではなく、一つのメッシュで液体が増えるように見せる方法もあります。マテリアルに`FillAmount`というパラメータを作ると、進み具合が0〜1で入ります（[従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)）。
+- 切り替えるのではなく、一つのメッシュで液体が増えるように見せる方法もあります。マテリアルに`FillAmount`というパラメータを作ると、進み具合が0〜1で入ります（[クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)）。
 
 ## 宣言
 ```verse

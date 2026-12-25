@@ -5,7 +5,7 @@
 
 ## 書き方
 ```verse
-F(X:int)<computes><decides>:int = ...      # 失敗しうる関数
+F(X:int)<computes><decides>:int = ...      # 失敗する可能性がある関数
 if (Y := F[X]):                            # 呼び出しは角かっこ
 ```
 
@@ -43,15 +43,15 @@ failure_demo_device := class(creative_device):
 
 所持金は150なので、剣は買えます。盾はお金が足りずに失敗するため、追加したアイテムも引いたゴールドも元に戻ります。「お金だけ減った」という状態にならないので、戻す処理を自分で書く必要がありません。
 
-## 失敗する式を書ける場所
+## 失敗する可能性がある式を書ける場所
 | 場所 | 失敗する可能性がある式 |
 |---|---|
 | `if (...)`の条件（`if:`形式も） | 書けます（1つ以上必須。無いとV3513） |
-| `X or Y`の左 | 書けます（右は外側の扱い） |
+| `X or Y`の左 | 書けます（右を書けるかは、`or`を書いた場所で決まります） |
 | `not X`、`logic{}`、`option{}`、`and`の両辺 | 書けます |
 | `for (...)`の括弧 | 書けます（失敗した要素は飛ばします） |
 | `<decides>`の関数の本体、`if`の条件の中の`block{}` | 書けます |
-| `for` / `loop`の本体、`case`の腕 | 書けません（V3512） |
+| `for` / `loop`の本体、`case`の`=>`の右側 | 書けません（V3512） |
 | `defer`・`spawn:`の本体、フィールドのデフォルト値、classの`block:` | 書けません（V3512） |
 | 失敗コンテキスト外の引数`H(A[0])` | 書けません（V3512） |
 
@@ -61,7 +61,7 @@ failure_demo_device := class(creative_device):
 
 `if (true)`や`if (set N = 1)`はV3513です。`<suspends>`と`<decides>`は併用できません（V3656）。
 
-`set X = A[5]`のように、右辺に失敗する可能性がある式は書けません（V3502）。先に束縛してあげましょう。
+`set X = A[5]`のように、右辺に失敗する可能性がある式は書けません（V3502）。先に変数に入れてあげましょう。
 
 `if`の条件の中では`return`も使えません（V3535）。
 
@@ -92,4 +92,4 @@ failure_demo_device := class(creative_device):
 UEFNのPrintは`<transacts>`なので、`if`の条件に書けます。
 
 ## 関連
-[decides](decides.md) ／ [if](if.md) ／ [logic](logic.md) ／ [option](option.md) ／ [effects](effects.md) ／ [失敗コンテキストでのロールバック](../uefn/01_VerseLanguage/FailableRollback.md) ／ [失敗式の小さなイディオム](../uefn/01_VerseLanguage/FailableIdioms.md)
+[decides](decides.md) ／ [if](if.md) ／ [logic](logic.md) ／ [option](option.md) ／ [effects](effects.md) ／ [失敗コンテキストでのロールバック](../uefn/01_VerseLanguage/FailableRollback.md) ／ [失敗する可能性がある式の定番の書き方](../uefn/01_VerseLanguage/FailableIdioms.md)

@@ -1,6 +1,6 @@
 # SpatialMath.MakeRotationFromYawPitchRollDegrees
 
-> 要約: 左右（yaw）・上下（pitch）・傾き（roll）の3つの角度から向きを作る関数。角度をエディターで決めたいときや、視点の角度を扱うときに使います。
+> 要約: 左右（yaw）・上下（pitch）・傾き（roll）の3つの角度から向きを作る関数。角度をエディタで決めたいときや、視点の角度を扱うときに使います。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SpatialMath`
 
 ## 使いどころ

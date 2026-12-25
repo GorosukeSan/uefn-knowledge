@@ -5,7 +5,7 @@ UMG・Verse だけの UI・入力、カメラ、アニメ・シーケンサー�
 ## 設計の考え方
 - [ロジックと見た目の分離](PresentationDecoupling.md)（scene_event で「変わった」を伝える）
 - [UIとゲーム状態の同期](UIStateSynchronization.md)（取りこぼし・同フレームの上書き・複数要因の表示条件）
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)（表示・待機・自動クローズ）
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)（表示・待機・自動クローズ）
 - [重ね表示と表示切替](WidgetLayeringAndVisibility.md)（メニュー・ダイアログ・割り込み表示）
 
 ## UMG（Widget Blueprint）
@@ -43,7 +43,7 @@ UMG・Verse だけの UI・入力、カメラ、アニメ・シーケンサー�
 
 ## VFX・マテリアル・画質
 - [Niagaraとキャラクター追従VFX](NiagaraAndCharacterVFX.md)（User パラメータ・リボン・追従）
-- [床と壁に沿って走るスキャンの波](DepthScanWave.md)（深度を読む球の膜）
+- [床と壁に沿って走るスキャンの波](DepthScanWave.md)（深度を読む半透明の球）
 - [真っ暗な画面を作り、揺らぐ懐中電灯だけで照らす](DarknessAndFlashlight.md)
 - [スキャン素材の島をメモリ予算内に収める](ScannedEnvironmentMemoryBudgetTechniques.md)（見本テンプレートの手法）
 - [自作の見た目をプレイヤーに着せる](CustomOutfitCosmetics.md)（カスタムアウトフィット）

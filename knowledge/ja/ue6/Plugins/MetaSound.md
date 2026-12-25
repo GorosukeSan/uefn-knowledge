@@ -1,6 +1,6 @@
 # MetaSound: 音をノードグラフで作る（Builder・MCP・Verse の sound_component）
 
-> 要約: UE6でMetaSoundを組んでいて「音が止まらない」「繋いだ線が消えた」「Stopした音が鳴り直せない」と困る人向けに、原因と書き方をまとめています。
+> 要約: UE6でMetaSoundを組んでいて「音が止まらない」「つないだ線が消えた」「Stopした音が鳴り直せない」と困る人向けに、原因と書き方をまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
 MetaSoundは、音をDSPグラフで作る仕組みです。UE6でもデフォルトで有効になっています。
@@ -15,22 +15,22 @@ MetaSoundは、音をDSPグラフで作る仕組みです。UE6でもデフォ�
 
 ## ワンショットの音が残り続ける
 
-**ワンショットかどうかは`UE.Source.OneShot`インターフェイスの有無だけで決まります。** 音の長さで勝手に止まることはなく、`OnFinished`が発火して初めて止まります。
+**ワンショットかどうかは`UE.Source.OneShot`インターフェイスの有無だけで決まります。** 音の長さで勝手に止まることはなく、`OnFinished`がトリガーされて初めて止まります。
 
-そのため、ワンショットで`OnFinished`を繋ぎ忘れると、ボイスが残り続けます。ループ音の場合は、このインターフェイスを外します。OneShotを残したままだと、AudioComponentが無いときはリークします。
+そのため、ワンショットで`OnFinished`をつなぎ忘れると、ボイスが残り続けます。ループ音の場合は、このインターフェイスを外します。OneShotを残したままだと、AudioComponentが無いときはリークします。
 
 ## 外から値を入れる
 
 グラフ入力の名前が、そのままパラメータ名になります。AudioComponentの`Set Float Parameter`、`Set Parameters`、`Execute Trigger Parameter`などで送ります。
 
-注意したいのは、名前や型が合わないパラメータが黙って捨てられることです。「送っているのに効かない」という場合は、`au.MetaSound.Parameter.EnableWarningOnIgnoredParameter 1`で警告を出してみましょう。
+注意したいのは、名前や型が合わないパラメータがエラーも出ずに捨てられることです。「送っているのに効かない」という場合は、`au.MetaSound.Parameter.EnableWarningOnIgnoredParameter 1`で警告を出してみましょう。
 
 コンストラクタ入力は、音を作るときに1回だけ読まれるので、再生中に変えても効きません。次回以降のデフォルト値は、iniかコンソールの`au.MetaSound.AddDefaultOverride <アセット> <入力> <値>`で上書きできます。再生中の音だけ変えたい場合は`au.MetaSound.SetInputParameter`です。
 
 ## よく使う組み方
 
-- **ランダムな一発音**: `OnPlay` → `Random (Float)` → Wave Playerの`Pitch Shift`。Wave Playerの`On Finished` → `OnFinished`。
-- **合成のビープ**: `Sine`と`AD Envelope`を掛けて出力し、`On Done` → `OnFinished`。
+- **ランダムな単発の音**: `OnPlay` → `Random (Float)` → Wave Playerの`Pitch Shift`。Wave Playerの`On Finished` → `OnFinished`。
+- **合成したビープ音**: `Sine`と`AD Envelope`を掛けて出力し、`On Done` → `OnFinished`。
 - **距離でこもらせる**: `UE.Attenuation`インターフェイスの`Distance`を`Map Range`に通し、ローパスのカットオフへ。
 - **テンポに合わせる**: `BPM To Seconds` → `Trigger Repeat`の`Period`。
 
@@ -71,13 +71,13 @@ unreal.EditorAssetLibrary.save_loaded_asset(asset)
 
 **開いているアセットにAttachしたbuilderへ`BuildToAsset`すると、複製ができてしまいます。** 元のアセットを直したいときは`CommitBuilderToAsset`を使ってください。プリセットのbuilderでは構造を変えられず、変えられるのはデフォルト値だけです。
 
-## 繋ぐときの注意
+## つなぐときの注意
 
-**入力ピンに繋げる線は1本だけです。** 2本目を繋いでもエラーにはならず、前の接続と置き換わります。複数のTriggerをまとめたい場合は、`Trigger Any`などを使います。
+**入力ピンにつなげる線は1本だけです。** 2本目をつないでもエラーにはならず、前の接続と置き換わります。複数のTriggerをまとめたい場合は、`Trigger Any`などを使います。
 
 ほかに引っかかりやすいのは次の4つです。
 
-- 閉路は接続できても、ビルドで失敗します。Delayed Getで切ります。
+- ループになる接続は、つなぐことはできても、ビルドで失敗します。途中にDelayed Getを入れて避けます。
 - Timeとfloatは直接つなげません（変換ノードが要ります）。
 - MCPの`Connect`は向きを型でしか見ないので、逆向きでも通ることがあります。
 - `Trigger Repeat`の`Num Repeats`は0が無限です。
@@ -99,7 +99,7 @@ unreal.EditorAssetLibrary.save_loaded_asset(asset)
 
 ## 調整と移行のメモ
 
-Print LogノードはShippingでも消えません。AudioComponentの音量を0にすると、グラフが回りませんでした。音を消して確かめたい場合は`au.MuteAudio 1`を使いましょう。
+Print LogノードはShippingでも消えません。AudioComponentの音量を0にすると、グラフが実行されませんでした。音を消して確かめたい場合は`au.MuteAudio 1`を使いましょう。
 
 性能面ではWave Playerのデコードが重いので、聞こえない音は止めるのがオススメです。使わないノードも実行されるので、消しておきます。CPUは`UMetasoundGeneratorHandle`で測れます。
 

@@ -6,7 +6,7 @@
 ## 書き方
 ```verse
 for (X := 1..3) do X * 2          # 1 行
-for:                              # 節を分ける
+for:                              # for: と do: に分ける
     X := 1..3
     X <> 2
 do:
@@ -25,7 +25,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 
 do_demo_device := class(creative_device):
-    # 条件が多いときは節を分ける
+    # 条件が多いときは for: と do: に分ける
     EvenDoubled()<transacts>:[]int =
         for:
             X := 1..10
@@ -37,7 +37,7 @@ do_demo_device := class(creative_device):
         Print("count={EvenDoubled().Length}")
 ```
 
-`for:`の形では、生成とフィルタを1行ずつ書いて、`do:`の下に本体を書きます。条件が増えてきたら、こちらの形にすると1行に1つずつ並べられます。
+`for:`の形では、要素の取り出しと絞り込みの条件を1行ずつ書いて、`do:`の下に本体を書きます。条件が増えてきたら、こちらの形にすると1行に1つずつ並べられます。
 
 `do:`を書き忘れやすいので注意してください。
 

@@ -13,7 +13,7 @@ UEFNの中からMCPのHTTPエンドポイントを同期で呼んでも、同じ
 ## 動かし方
 
 ### 0. MCPのexecute_pythonの中ではawaitで待つ
-v44.00の`execute_python`は、`time.sleep`、`subprocess.run`、`requests.get`などの同期の待ちを、実行前にはじきます。`await`は最上位で使えるので、ビルドやPCGの生成、セッションのような待ちが要る処理は、ツールの結果を`await`してください。
+v44.00の`execute_python`は、`time.sleep`、`subprocess.run`、`requests.get`などの同期の待ちを、実行前にはじきます。`await`はトップレベルで使えるので、ビルドやPCGの生成、セッションのような待ちが要る処理は、ツールの結果を`await`してください。
 
 他のツールを呼ぶのは`call_tool`です（ツールセットの説明文。書き方は`read_me`で見ます）。v43.xでは`r = await toolset_registry.execute_tool(...)`をトップレベルに書けて、変更系を呼んでもデッドロックしませんでした。
 
@@ -21,15 +21,15 @@ v44.00の`execute_python`は、`time.sleep`、`subprocess.run`、`requests.get`�
 
 ```python
 # v43.x で使った書き方
-# MCP の execute_python の最上位で、ツールの結果を await する
-import toolset_registry   # 最上位に書く（関数の中は不可）
+# MCP の execute_python のトップレベルで、ツールの結果を await する
+import toolset_registry   # トップレベルに書く（関数の中は不可）
 r = await toolset_registry.execute_tool("<ツールセット>", "<ツール名>", {})
 r  # 最後の式が MCP の結果になる
 ```
 
 人が`py`やExecute Python Scriptで動かすスクリプトでは、`asyncio.run_coroutine_threadsafe`でエディタのイベントループに載せます（[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)。v43.xの実測）。
 
-UEFNの中から`urllib`で`127.0.0.1:8000/mcp`を同期で叩く形は、使わないでください。GUIやHTTPクライアントをUEFN内で動かしたいときは、次の1の方式です。
+UEFNの中から`urllib`で`127.0.0.1:8000/mcp`を同期で呼び出す形は、使わないでください。GUIやHTTPクライアントをUEFN内で動かしたいときは、次の1の方式です。
 
 ### 1. TkをUEFN内で動かす（MCP呼び出しは別スレッド、結果はキューでUIへ。mainloopの代わりにslate post tickで`root.update()`）
 やり方は、MCPの呼び出しを別スレッドに出して、結果をキューでUIに渡します。`mainloop()`の代わりに、slate post tickのたびに`root.update()`を呼んであげる形です。
@@ -76,7 +76,7 @@ else:
     root.mainloop()               # 通常の Windows Python ではこちら
 ```
 
-`Entry.get()`のようなUIの値は、処理を始める前にメインスレッドで読んでから、ワーカーへ渡します。`root.after`やTkウィジェットの操作は、ワーカーから直接呼ばずにキューを経由してください。
+`Entry.get()`のようなUIの値は、処理を始める前にメインスレッドで読んでから、別スレッドへ渡します。`root.after`やTkウィジェットの操作は、別スレッドから直接呼ばずにキューを経由してください。
 
 ウィンドウを閉じたら、tickのコールバックは必ずunregisterします。ちなみに、同じコードは普通のWindows Python（UEFNの外）でも動くので、MCPだけを使うツールなら両方の環境に対応できます。
 
@@ -84,7 +84,7 @@ else:
 - UEFN内のPythonから`urllib`でMCPを同期呼び出しする（ツールを呼ぶだけなら`execute_python`の中でawaitします）。
 - MCP経由のスクリプトで`time.sleep`のビジーウェイトを書く（v44.00でははじかれます。ビルドなどのティックも止めます）。
 - UEFN内で`root.mainloop()`を呼ぶ。
-- ワーカースレッドでTkの値を読む。
+- 別スレッドでTkの値を読む。
 
 ## 関連
 - [レベルを変更するPythonスクリプトの型](PythonEditScriptPattern.md)、[Toolset Registryのスキーマを保存してTool名・引数を推測しない](ToolsetRegistrySchemaSnapshot.md)、[UEFN Pythonの基本と制約](UefnPythonBasics.md)

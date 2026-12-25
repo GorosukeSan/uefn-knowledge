@@ -30,7 +30,7 @@
 
 切り替えた直後に、セッションの開始が`match.session_unavailable.402`で続けて失敗することがあります。時間をおくと、同じ設定のまま始まります。
 
-Verse Debugger（アルファ版）は、この設定がオンのときだけ使えます。Verse Insightsを使う場合も、この項目があればオンにしてから始めてください（[島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](PerformanceMemoryAndProfiling.md)）。
+Verse Debugger（アルファ版）は、この設定がオンのときだけ使えます。Verse Insightsを使う場合も、この項目があればオンにしてから始めてください（[島のメモリ予算・プロファイラ・ストリーミング・ドローコール](PerformanceMemoryAndProfiling.md)）。
 
 ### 4. v44.10の変更
 v44.10のリリースノートに書かれている変更です。
@@ -43,5 +43,5 @@ v44.10のリリースノートに書かれている変更です。
 どちらのVMかを書かずに、性能の測定結果を比べてしまうことです。
 
 ## 関連
-- [島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](PerformanceMemoryAndProfiling.md)
+- [島のメモリ予算・プロファイラ・ストリーミング・ドローコール](PerformanceMemoryAndProfiling.md)
 - 公式ドキュメント: [Verse Insights in UEFN](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)

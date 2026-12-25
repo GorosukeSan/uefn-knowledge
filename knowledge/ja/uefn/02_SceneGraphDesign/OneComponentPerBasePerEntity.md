@@ -21,7 +21,7 @@
 
 基底のクラスは`class<final_super>(component)`にする必要があります。componentを直接継承するクラスに`<final_super>`が無いと、3680になります。
 
-`GetComponent[基底]`で引くと、付いている派生が返ります。同じ系統が2つあっても引けるのは1つだけなので、どちらが返るかに頼ったコードになってしまいます。
+`GetComponent[基底]`で取ると、付いている派生が返ります。同じ系統が2つあっても取れるのは1つだけなので、どちらが返るかに頼ったコードになってしまいます。
 
 メッシュも、1つのentityに1つで考えます。インタラクトの判定はメッシュの衝突になるので、判定用のメッシュと見た目のメッシュを同じentityに置かないでください。
 
@@ -31,7 +31,7 @@ Verseは多重継承ができないので、「条件」と「移動」の両方
 
 ## 作り方
 
-### 1. 1 entity = 1 Action（Kitをentity単位で積む）
+### 1. 1 entity = 1 Action（Kitはentityごとに分ける）
 
 ```
 Feature (feature_component)
@@ -42,7 +42,7 @@ Feature (feature_component)
 
 Featureの下に、Actionを1つずつ子のentityとして並べる形です。親は`Entity.FindDescendantComponents(action_base_component)`で集めて呼びます。音のミキサーやBGMを重ねたい場合も、子のentityを分けます。
 
-実行時なら同じentityに2つ付けられますが、この形は崩さないでください。エディタで同じ構成を置けないのと、基底型の`GetComponent`で1つしか引けないためです。
+実行時なら同じentityに2つ付けられますが、この形は崩さないでください。エディタで同じ構成を置けないのと、基底型の`GetComponent`で1つしか取れないためです。
 
 能力の仕組みを例にします。能力の基底`ability_component<abstract><final_super>(component)`から、dash、heal、spawn_fxを派生させます。1つのアイテムentityに、2つ目をMCPのAddComponentで付けると「Could not attach component」になります。
 
@@ -62,11 +62,11 @@ Featureの下に、Actionを1つずつ子のentityとして並べる形です。
 
 `<final_super>`が要るのは、componentを直接継承する基底だけです（無いと3680）。派生には、付けても付けなくても大丈夫です。「1つのentityに1つ」を守らせたい場合は、型に頼らず、3のコメントと5の確認で守ります。
 
-### 3. 「1 entityに1つまで」をクラス頭コメントに書く
+### 3. 「1 entityに1つまで」をクラスの先頭のコメントに書く
 
 プレイヤーに付くviewの派生、移動体の派生、ターゲットの派生、アイテムを持っているか判定する派生などは、位置や状態を取り合う系統です。基底のコメントに、「派生どうしは1 entityに1つまで」とはっきり書いておきましょう。
 
-レベルの木を組む人の置き間違いを防ぐためです。実行時には止まらないので、このコメントが唯一の歯止めになります。
+レベルでentityの親子を組む人の置き間違いを防ぐためです。実行時には止まらないので、このコメントが唯一の歯止めになります。
 
 ### 4. メッシュは1 entity 1つ
 
@@ -74,7 +74,7 @@ Featureの下に、Actionを1つずつ子のentityとして並べる形です。
 
 ### 5. 追加したら付いたかを確かめる
 
-黙ってスキップされる可能性があるので、`AddComponents`の後に`GetComponent[T]`で確認して、失敗ならPrintします。同じ系統を2つ付けない前提なら、付ける前に`GetComponent[基底]`が失敗することも確かめておきます。
+エラーも出ずにスキップされる可能性があるので、`AddComponents`の後に`GetComponent[T]`で確認して、失敗ならPrintします。同じ系統を2つ付けない前提なら、付ける前に`GetComponent[基底]`が失敗することも確かめておきます。
 
 ### 6. componentは作ったときのentityにだけ足す（別のentityへ移さない）
 
@@ -119,7 +119,7 @@ marker_installer_component<public> := class<final_super>(component):
         else:
             NewMarker := marker_component{Entity := Target}
             Target.AddComponents(array{NewMarker})
-            # 黙ってスキップされるので、付いたかを見る
+            # エラーも出ずにスキップされるので、付いたかを見る
             if (not Target.GetComponent[marker_component]):
                 Print("add failed")
 ```
@@ -134,5 +134,5 @@ marker_installer_component<public> := class<final_super>(component):
 条件の基底を、action基底の派生として作るのも避けます。外したcomponentを別のentityへ付け直す前提の作り方も、44.00ではエラーログが出て、将来は禁止されます。
 
 ## 関連
-- [抽象基底component ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
+- [抽象クラスのcomponent ＋ Kit（派生）パターン](AbstractBaseAndKitPattern.md)
 - [05_Tooling_AIWorkflow/CsvToLevelDataPipeline](../05_Tooling_AIWorkflow/CsvToLevelDataPipeline.md)

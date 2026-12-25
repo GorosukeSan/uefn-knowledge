@@ -1,11 +1,11 @@
-# EnhancedInput: トリガー・優先度・入力の注入（UE6）
+# EnhancedInput: トリガー・優先度・コードからの入力（UE6）
 
 > 要約: 長押しを途中で離すと`Completed`が来ない、同じキーの片方が反応しない、といったEnhancedInputのはまり所と使い方を紹介します。
 > 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
 
-UE6でも標準の入力システムです。「ジャンプ」などの論理的な操作を**InputAction**（値の型はbool / float / Vector2D / Vector）として作ります。キーとの割り当ての束は**InputMappingContext**（IMC）にまとめます。IMCは優先度をつけて足し引きできます。
+UE6でも標準の入力システムです。「ジャンプ」などの論理的な操作を**InputAction**（値の型はbool / float / Vector2D / Vector）として作ります。キーとの割り当ては**InputMappingContext**（IMC）にまとめます。IMCは優先度を付けて追加したり外したりできます。
 
 いつ成立とするか（押した瞬間、長押し、タップなど）は**トリガー**で決めます。値の加工（デッドゾーン、反転、軸の入れ替えなど）は**モディファイア**の役目です。
 
@@ -61,7 +61,7 @@ Holdを閾値0.5秒で試すと、0.2秒で離した場合はStarted 1、Cancele
 
 ### テスト・自動化で入力を流す
 
-コンソールでは、アクションなら`Input.+action IA_Move X=0 Y=1`と`Input.-action IA_Move`です。キーなら`Input.+key SpaceBar`と`Input.-key SpaceBar`が使えます。2Dの値は`X= Y=`の形で書いてください。`0 1`と書くとfalse扱いになって発火しません。
+コンソールでは、アクションなら`Input.+action IA_Move X=0 Y=1`と`Input.-action IA_Move`です。キーなら`Input.+key SpaceBar`と`Input.-key SpaceBar`が使えます。2Dの値は`X= Y=`の形で書いてください。`0 1`と書くとfalseとして扱われ、イベントが発生しません。
 
 コンソールは最初のPlayerControllerを使うので、PIEのワールドで実行します。MCPの`ConsoleToolset.RunConsoleCommand`はエディタのワールドで実行されるので、効きません。
 
@@ -69,7 +69,7 @@ C++なら、1フレームだけは`InjectInputForAction`、継続させるなら
 
 MCPの場合は、ExperimentalのInputToolsetを有効にすると、`ApplyInput`でアクションかキーを指定の秒数だけ押せます。PIEかスタンドアロンの実行中だけ使えます。Hold系は秒数を閾値以上にしてあげましょう。
 
-なお、Pythonの`inject_input_for_action`は値が作れないため、発火しません。
+なお、Pythonの`inject_input_for_action`は値が作れないため、イベントが発生しません。
 
 ## 仕組み
 
@@ -77,7 +77,7 @@ MCPの場合は、ExperimentalのInputToolsetを有効にすると、`ApplyInput
 
 追加したIMCが反映されるのは、次のフレームからです（`bForceImmediately`で即時）。モディファイアは「キー割り当て側 → アクション側」の順に掛かります。
 
-アクションに直接注入した値には、キー割り当て側のモディファイアは掛かりません。アクション側のトリガーは効きます。
+コードからアクションに直接送った値には、キー割り当て側のモディファイアは掛かりません。アクション側のトリガーは効きます。
 
 リマップしたい場合は、アクションに`PlayerMappableKeySettings`（重複しない`Name`）を設定して、IMCを`UEnhancedInputUserSettings`に登録します。`MapPlayerKey`のあとは`SaveSettings`してください。
 
@@ -85,12 +85,12 @@ MCPの場合は、ExperimentalのInputToolsetを有効にすると、`ApplyInput
 
 ### UE6での非推奨
 
-| 版 | 対象 | 代わり |
+| バージョン | 対象 | 代わり |
 |---|---|---|
 | 5.7 | `UInputMappingContext::Mappings` | `DefaultKeyMappings` |
 | 5.8 | Comboトリガー一式 | 組み合わせかゲーム側の状態管理で作る |
 | 5.9 | `bShouldBeIgnored` | `AddIgnoredKey` / `IsKeyIgnored` |
-| 6.0 | `InitalizeUserSettings`（綴り誤り） | `InitializeUserSettings` |
+| 6.0 | `InitalizeUserSettings`（つづりの間違い） | `InitializeUserSettings` |
 
 ## 落とし穴
 

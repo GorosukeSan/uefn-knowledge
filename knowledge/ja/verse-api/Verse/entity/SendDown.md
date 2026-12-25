@@ -41,9 +41,9 @@ round_listener_component<public> := class<final_super>(component):
 ## 動きと注意点
 自分と同じ`entity`の`component`にも届きます。受け取る`component`が送り主と同じ場所にいると、自分の送ったイベントを自分で受けることになります。
 
-受け手が`true`を返すと、そこから先の`entity`には届かず、戻り値も`true`になります。宛先が1人だけの依頼なら、「引き受けた相手がいたか」の確認に使えます。全員に配りたい知らせで`true`を返す受け手が混ざると、そのあとに回るはずだった`entity`が反応しなくなります。受け手の下だけでなく、隣の枝にも届かないことがあります（[消費の決まり](../../../uefn/02_SceneGraphDesign/SceneEventConsumption.md)）。
+受け手が`true`を返すと、そこから先の`entity`には届かず、戻り値も`true`になります。宛先が1人だけの依頼なら、「引き受けた相手がいたか」の確認に使えます。全員に配りたい知らせで`true`を返す受け手が混ざると、そのあとに回るはずだった`entity`が反応しなくなります。受け手の子孫だけでなく、隣に並んだ`entity`とその子孫にも届かないことがあります（[消費の決まり](../../../uefn/02_SceneGraphDesign/SceneEventConsumption.md)）。
 
-シーンの外にいる`component`には届きません。`player`もシミュレーションの根の下にいないので、根から送っても届きません。
+シーンの外にいる`component`には届きません。`player`もシーンのルートの下にいないので、ルートから送っても届きません。
 
 `component`にも同じ名前の`SendDown`がありますが、そちらはその`component`1つだけに渡す関数です。`component`の中で`Entity.`を付けずに`SendDown(…)`と書くと、子孫には届きません。
 

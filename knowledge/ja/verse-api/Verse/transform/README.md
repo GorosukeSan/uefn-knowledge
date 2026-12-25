@@ -78,8 +78,8 @@ face_to_face_device := class(creative_device):
 `StandOffset * Base.Rotation`で、装置がどちらを向いていても「装置から見た前」になります。回さずに足すと、装置の向きに関係なく、いつもワールドの前方向へ2mずれます。
 
 ## 動きと注意点
-- `Offset * Base`のように`vector3`へ`transform`を丸ごと掛けると、大きさ → 回転 → 移動の順に当たります。相手が2倍に拡大されていると、2mのずれも4mになります。大きさの影響を受けたくない場合は、上の例のように`Rotation`と`Translation`を別々に使います。
-- `transform`どうしを掛ける演算子は、v44.10のdigestにはありません。2段重ねるときは`(Offset * Inner) * Outer`と、内側から順に当てます。
+- `Offset * Base`のように`vector3`へ`transform`を丸ごと掛けると、大きさ → 回転 → 移動の順に適用されます。相手が2倍に拡大されていると、2mのずれも4mになります。大きさの影響を受けたくない場合は、上の例のように`Rotation`と`Translation`を別々に使います。
+- `transform`どうしを掛ける演算子は、v44.10のdigestにはありません。2つ重ねるときは`(Offset * Inner) * Outer`と、内側から順に適用します。
 - `transform`はセーブデータに直接入れられません。位置を保存したいなら、保存できる`vector3`で持ちます。
 - `/UnrealEngine.com/Temporary/SpatialMath`にも同じ名前の型があります。`GetTransform()`が返すのはそちらなので、この型が欲しいときは`GetGlobalTransform()`を呼びます（[2つのSpatialMathの違い](../../UnrealEngine/SpatialMath/README.md)）。
 

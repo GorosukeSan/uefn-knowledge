@@ -80,7 +80,7 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ```verse
                     Scale := vector3{}
 ```
-キーフレームのTransformは前の姿勢からの差分で、拡大は足し算です。`Scale`を省くと`transform`のデフォルト値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
+キーフレームのTransformは前の姿勢からの差分で、スケールは足し算です。`Scale`を省くと`transform`のデフォルト値の1が入り、区間ごとに大きくする指定になってしまいます。大きさを変えないときは、ゼロの`vector3{}`を書きます（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ### 同じ形のキーフレームは、forの戻り値で作る
 ```verse
@@ -95,7 +95,7 @@ rotating_obstacle_component<public> := class<final_super>(component):
 ```
 `@editable`の値は、置く人が何でも入れられます。0や負の秒数は再生時間として意味が無いので、`Max`で下限をつけています。逆回転は負の秒数ではなく`Reverse`で切り替えます。秒数と向きを分けておくと、下限の処理が向きに影響しません。
 
-### componentが無いときは、黙らずに知らせる
+### componentが無いときは、ログで知らせる
 ```verse
         if (Mover := Entity.GetComponent[keyframed_movement_component]):
             Mover.SetKeyframes(MakeTurn(), loop_keyframed_movement_playback_mode{})

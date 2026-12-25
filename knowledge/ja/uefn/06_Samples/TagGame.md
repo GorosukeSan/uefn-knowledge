@@ -73,7 +73,7 @@ tag_game_component<public> := class<final_super>(component):
             set NearestDistance = Gap
         Nearest?
 
-    # 動ける体の位置。倒れている間は失敗する
+    # 動けるキャラクターの位置。倒れている間は失敗する
     GetSpot<private>(Player:player)<transacts><decides>:vector3 =
         Character := Player.GetFortCharacter[]
         Character.IsActive[]
@@ -89,7 +89,7 @@ tag_game_component<public> := class<final_super>(component):
 3. 鬼がいれば、`TouchDistance`より近くにいる人を探し、いちばん近い人を次の鬼にします。
 4. 鬼が替わったら`TaggerChangedEvent`で知らせ、`GraceSeconds`だけ待ってから1に戻ります。
 
-鬼を決める所は`ChangeTagger`の1か所だけです。最初の1人も、触れられた人も、抜けた鬼の代わりも、同じ関数を通ります。そのため、知らせと待ち時間が付け忘れになりません。
+鬼を決める所は`ChangeTagger`の1か所だけです。最初の1人も、触れられた人も、抜けた鬼の代わりも、同じ関数を通ります。そのため、通知や待ち時間の入れ忘れがありません。
 
 ## 解説
 ### 「触れた」は距離で決める
@@ -97,7 +97,7 @@ tag_game_component<public> := class<final_super>(component):
             Gap := Distance(TaggerSpot, Spot)
             Gap <= NearestDistance
 ```
-2人のキャラクターのentityの位置を比べて、近ければ触れたとみなします。鬼に当たり判定のメッシュを付ける方法もありますが、復帰すると体のentityが別の物になるので、そのたびに付け直しが要ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。距離なら、毎回今の体を取り直すだけです。
+2人のキャラクターのentityの位置を比べて、近ければ触れたとみなします。鬼に当たり判定のメッシュを付ける方法もありますが、復帰するとキャラクターのentityが別の物になるので、そのたびに付け直しが要ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。距離なら、毎回今のキャラクターを取り直すだけです。
 
 `NearestDistance`は`TouchDistance`から始まり、近い人が見つかるたびに縮みます。「届く距離か」と「今までで一番近いか」を、1つの比較で済ませています。2人が同時に届いていても、近い方の1人だけが鬼になります。
 
@@ -109,7 +109,7 @@ tag_game_component<public> := class<final_super>(component):
         Character.IsActive[]
         Character.GetEntity[].GetGlobalTransform().Translation
 ```
-倒れている間も`GetFortCharacter[]`と`GetEntity[]`は成功して、古い体を返します。`IsActive[]`を挟まないと、倒れた場所に触れて鬼が替わってしまいます。
+倒れている間も`GetFortCharacter[]`と`GetEntity[]`は成功して、古いキャラクターを返します。`IsActive[]`を挟まないと、倒れた場所に触れて鬼が替わってしまいます。
 
 この関数は鬼にも逃げる人にも使います。逃げる人が倒れていれば`for`の条件が外れ、その人を飛ばすだけです。鬼が倒れていれば`TaggerSpot`の行で`FindTouched`ごと失敗して、誰も捕まりません。鬼は`player`で覚えているので、復帰した後も鬼のままです。
 
@@ -128,7 +128,7 @@ tag_game_component<public> := class<final_super>(component):
 ```verse
         Sleep(GraceSeconds)
 ```
-触れた2人はまだ隣にいるので、何もしないと次の確認で鬼が戻ってしまいます。`ChangeTagger`の終わりで待つと、呼んだ`loop`もそこで止まり、その間は誰も捕まりません。「今は無敵か」という印を変数で持たないので、戻し忘れもありません。
+触れた2人はまだ隣にいるので、何もしないと次の確認で鬼が戻ってしまいます。`ChangeTagger`の終わりで待つと、呼んだ`loop`もそこで止まり、その間は誰も捕まりません。「今は無敵か」というフラグを変数で持たないので、戻し忘れもありません。
 
 この待ちの間に鬼が抜けた場合は、待ち終わった次の確認で選び直します。
 
@@ -172,7 +172,7 @@ tagger_notice_component<public> := class<final_super>(component):
     OnTaggerChanged<private>(Tagger:player):void =
         MessageDevice.Show(Tagger, TaggerText, ?DisplayTime := 3.0)
 ```
-ほかの人からも鬼が分かるようにする場合は、鬼の頭上に明かりを付ける形が使えます。体に付けた物は復帰で外れるので、付け直しまで入った[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)のサンプルを元にしてください。
+ほかの人からも鬼が分かるようにする場合は、鬼の頭上に明かりを付ける形が使えます。キャラクターに付けた物は復帰で外れるので、付け直しまで入った[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)のサンプルを元にしてください。
 
 ### 時間が来たら、鬼だった人の負けにしたい
 `OnSimulate`を差し替えて、残りを足します。
@@ -198,7 +198,7 @@ tagger_notice_component<public> := class<final_super>(component):
             PlayTag()
             Sleep(GameSeconds)
 ```
-`PlayTag`は自分では終わらないので、先に終わるのはいつも`Sleep`です。`race`に負けた`PlayTag`は、逃げる時間を待っている途中でも止まります（[race](../../verse-language/race.md)）。鬼が抜けて、選び直す前に時間が来た場合は、`Loser.IsActive[]`が失敗して、誰の負けにもなりません。
+`PlayTag`は自分では終わらないので、先に終わるのはいつも`Sleep`です。そのとき`PlayTag`は`race`に取り消されるので、逃げる時間を待っている途中でも止まります（[race](../../verse-language/race.md)）。鬼が抜けて、選び直す前に時間が来た場合は、`Loser.IsActive[]`が失敗して、誰の負けにもなりません。
 
 ### 直前の鬼だけを守りたい
 元のコードは、交代した直後は誰も捕まりません。取り返しだけを防ぎ、ほかの人はすぐ捕まえられるようにする場合は、待つ代わりに「守る人」と「いつまで」を持ちます。
@@ -249,7 +249,7 @@ tagger_notice_component<public> := class<final_super>(component):
 - 1人だけのときは、その人が鬼になって、誰も捕まえられないまま続きます。人数がそろってから始めるなら[人数がそろったらカウントダウンして開始する](CountdownStart.md)と組み合わせてください。
 - 途中参加の人は、次の確認から逃げる側に入ります。
 - `CheckSeconds`を長くすると、確認と確認の間にすれ違った人を取りこぼします。
-- `GetPlayers()`には、観戦で入った人も含まれます。観戦中の人はキャラクターを持たないので、鬼に選ばれると誰も捕まりません。観戦のある島では、`Players`を遊んでいる人だけに絞ってください（[プレイヤー参加とラウンド境界のライフサイクル](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の11）。
+- `GetPlayers()`には、観戦で入った人も含まれます。観戦中の人はキャラクターを持たないので、鬼に選ばれると誰も捕まりません。観戦のある島では、`Players`を遊んでいる人だけに絞ってください（[プレイヤーの参加と、ラウンドの開始・終了の処理](../04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)の11）。
 
 ## 関連
 - [人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)

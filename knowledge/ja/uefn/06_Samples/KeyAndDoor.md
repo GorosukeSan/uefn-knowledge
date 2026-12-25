@@ -91,25 +91,25 @@ door_component<public> := class<final_super>(basic_interactable_component):
 
 ## 全体の流れ
 1. 鍵を操作すると、親の`keyring_component`が「その人は鍵を持っている」と記録します。
-2. ドアは開始時に、親の`keyring_component`を探して覚えます。
+2. ドアは開始時に、親の`keyring_component`を探して`MaybeKeyring`に入れます。
 3. ドアを操作できるかは`CanInteract`が決め、鍵の無い人はここで断ります。
 4. 操作が成功したらドアを上げ、`OpenSeconds`後に戻します。
 
-鍵とドアは互いを知りません。どちらも親にある記録係だけを見ているので、鍵を2つ置く、ドアを増やす、といった変更はentityを足すだけで済みます。抜けた人の後始末も、記録係の1か所にまとまります。
+鍵とドアは互いを知りません。どちらも親の`keyring_component`だけを見ているので、鍵を2つ置く、ドアを増やす、といった変更はentityを足すだけで済みます。抜けた人の後片付けも、`keyring_component`の1か所にまとまります。
 
 ## 解説
 ### 持ち主の記録は、鍵でもドアでもない場所に置く
 ```verse
     var Holders<private>:[agent]logic = map{}
 ```
-記録を鍵のcomponentに持たせると、ドアは「どの鍵か」を知る必要があります。親に1つ置けば、鍵は書くだけ、ドアは読むだけです。`private`にして`Give`と`HasKey`だけを公開しているので、記録の形を変えても使う側は直さずに済みます。鍵は`agent`にしているので、復帰して体が替わっても持ったままです。
+記録を鍵のcomponentに持たせると、ドアは「どの鍵か」を知る必要があります。親に1つ置けば、鍵は書くだけ、ドアは読むだけです。`private`にして`Give`と`HasKey`だけを公開しているので、記録の形を変えても使う側は直さずに済みます。mapのキーは`agent`にしているので、復帰して体が替わっても持ったままです。
 
-### 「持っている」は、行があるかではなく値で調べる
+### 「持っている」は、キーがあるかではなく値で調べる
 ```verse
     HasKey<public>(Agent:agent)<decides><reads>:void =
         Holders[Agent]?
 ```
-この1行には失敗の場所が2つあります。mapに行が無ければ`Holders[Agent]`が失敗し、値が`false`なら`?`が失敗します（[logic](../../verse-language/logic.md)）。`?`を落とすと「行があるか」だけになり、鍵を取り上げて`false`を入れた人も通ってしまいます。
+この1行には失敗する所が2つあります。mapにキーが無ければ`Holders[Agent]`が失敗し、値が`false`なら`?`が失敗します（[logic](../../verse-language/logic.md)）。`?`を省くと「キーがあるか」だけを調べることになり、鍵を取り上げて`false`を入れた人も通ってしまいます。
 
 `logic`を返さず`<decides>`にしているのは、呼ぶ側が`CanInteract`という失敗する関数だからです。そのまま1行の条件として並べられます。読むだけなので、指定子は`<reads>`です。
 
@@ -123,11 +123,11 @@ door_component<public> := class<final_super>(basic_interactable_component):
 
 `SucceededEvent`を受けてから鍵を調べる作りもできますが、その場合は操作が一度成功してから何も起きない、という見え方になります。`CanInteract`なら、操作が始まる前に断れます。
 
-### 記録係が見つからないドアは、開かないドアになる
+### keyring_componentが見つからないドアは、開かないドアになる
 ```verse
     var MaybeKeyring<private>:?keyring_component = false
 ```
-親をたどる処理は開始時の1回だけにして、結果をoptionで持ちます。見つからなければ空のままで、`MaybeKeyring?`が失敗するため、誰も開けられません。置き方を間違えたときに、鍵なしで開く側へ倒れない形です。鍵の側は`OnSimulate`の中だけで使うので、フィールドにせず`if:`で取り出してそのまま`loop`に入ります。`Parent`と`Keyring`はどちらが欠けても同じ扱いなので、1つの`if`に並べています。
+親をたどる処理は開始時の1回だけにして、結果をoptionで持ちます。見つからなければ空のままで、`MaybeKeyring?`が失敗するため、誰も開けられません。置き方を間違えても、鍵なしで開いてしまうことはありません。鍵の側は`OnSimulate`の中だけで使うので、フィールドにせず`if:`で取り出してそのまま`loop`に入ります。`Parent`と`Keyring`はどちらが欠けても同じ扱いなので、1つの`if`に並べています。
 
 ### 閉じた位置は、動かす前に1回だけ覚える
 ```verse
@@ -135,10 +135,10 @@ door_component<public> := class<final_super>(basic_interactable_component):
         Opened := transform:
             Translation := Closed.Translation + vector3{Up := OpenHeight}
 ```
-閉じるたびに「今の位置から下げる」と、ずれが積み重なることがあります。開始時の`Closed`に戻す形なら、何回開いても同じ場所です。Localの値なので、親ごと動かしてもドアの相対位置は保たれます（[SetLocalTransform](../../verse-api/Verse/entity/README.md)）。この書き換えは補間をせず、指定した値に置き換えるものです。
+閉じるたびに「今の位置から下げる」と、ずれが積み重なることがあります。開始時の`Closed`に戻す形なら、何回開いても同じ場所です。ローカルの値なので、親ごと動かしてもドアの相対位置は保たれます（[SetLocalTransform](../../verse-api/Verse/entity/README.md)）。この書き換えは補間をせず、指定した値に置き換えるものです。
 
-### 開いている間の操作は、待っていないので拾わない
-`loop`は「待つ → 開ける → 眠る → 閉める」を順に進みます。`Sleep`の間は`SucceededEvent.Await()`にいないため、その間の操作で閉まる時刻が延びることはありません。閉じる行を`defer`に入れているのは、`Sleep`の途中で止められても、開いたままのドアを残さないためです（[defer](../../verse-language/defer.md)）。延長したい場合は、`Sleep`と次の操作待ちを`race`させる形に変えます（[race](../../verse-language/race.md)）。
+### 開いている間の操作は、待っていないので無視される
+`loop`は「操作を待つ → 開ける → 時間を待つ → 閉める」を順に進みます。`Sleep`の間は`SucceededEvent.Await()`で待っていないため、その間の操作で閉まる時刻が延びることはありません。閉じる行を`defer`に入れているのは、`Sleep`の途中で止められても、開いたままのドアを残さないためです（[defer](../../verse-language/defer.md)）。延長したい場合は、`Sleep`と次の操作待ちを`race`に並べる形に変えます（[race](../../verse-language/race.md)）。
 
 ## 置き方
 1. 空のentityを作り、`keyring_component`を付けます。
@@ -169,4 +169,4 @@ Take<public>(Agent:agent):void =
 ## 関連
 - [interactable_componentのAPI](../../verse-api/Verse/interactable_component/README.md)
 - [interactableの修正点と注意](../02_SceneGraphDesign/InteractableComponentFixes.md)
-- [退出時の後片付け](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)

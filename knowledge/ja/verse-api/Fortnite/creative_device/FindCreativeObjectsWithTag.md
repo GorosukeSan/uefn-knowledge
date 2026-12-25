@@ -37,7 +37,7 @@ gate_tag_device := class(creative_device):
 キャストは`for`の条件に書いています。同じタグが小道具などに付いていても、バリアではない物は飛ばされるだけで、残りの処理は続きます。開いた数を数えているのは、0のときに「タグの付け忘れ」だと分かるようにするためです。タグを付け忘れてもビルドは通るので、実行して初めて気付くことになります。
 
 ## 動きと注意点
-- 返り値は`generator`で、`Length`もインデックスもありません。数や先頭の1つが欲しい場合は、`for`で配列にしてから使います（[配列とgenerator](../../../uefn/01_VerseLanguage/MutabilityAndContainers.md)）。
+- 戻り値は`generator`で、`Length`もインデックスもありません。数や先頭の1つが欲しい場合は、`for`で配列にしてから使います（[配列とgenerator](../../../uefn/01_VerseLanguage/MutabilityAndContainers.md)）。
 - 実行中に`AddTag`で付けたタグも見つかりました（v44.00）。
 - 呼べるのは、レベルに置かれて動いているデバイスからです。`gate_tag_device{}`のようにコードで作っただけのオブジェクトから呼んでも、何も見つかりません。
 - 引数には、タグの型（`gate_tag`）を渡します。値（`gate_tag{}`）を渡す形は非推奨です。

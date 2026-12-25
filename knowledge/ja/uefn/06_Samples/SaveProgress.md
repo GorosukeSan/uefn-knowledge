@@ -28,7 +28,7 @@ SaveBestStage(Player:player, Stage:int)<decides><transacts>:void =
     Stage > LoadBestStage[Player]
     set ProgressMap[Player] = progress_data{BestStage := Stage}
 
-# 何番目のトリガーかを本体へ伝える係
+# 何番目のトリガーかを本体へ伝える
 stage_listener := class:
     Owner:progress_device
     Stage:int
@@ -72,7 +72,7 @@ progress_device := class(creative_device):
 3. ボタンを押すと`OnShow`が`LoadBestStage`で読み、本人に表示します。
 4. 保存先は`ProgressMap`1つで、触るのは読み書きの2つの関数だけです。
 
-入口を2つに絞るのは、「抜けた人を鍵にしない」「記録を下げない」という決まりを、呼ぶ側に任せないためです。
+入口を2つに絞るのは、「抜けた人をキーにしない」「記録を下げない」という決まりを、呼ぶ側に任せないためです。
 
 ## 解説
 ### 保存したい値はモジュール直下のweak_mapに置く
@@ -91,7 +91,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
     else:
         0
 ```
-抜けた人を鍵にして永続のmapに触ると実行時エラーになります。`<decides>`の関数の先頭に置くと、抜けた人では関数全体が失敗し、呼ぶ側は`if`で受けるしかありません。
+抜けた人をキーにして永続のmapを読み書きすると実行時エラーになります。`<decides>`の関数の先頭に置くと、抜けた人では関数全体が失敗し、呼ぶ側は`if`で受けるしかありません。
 
 記録がないのは失敗ではなく0として返します。失敗は「読んではいけない」だけに使う、という分け方です。そのため、初めての人がボタンを押すと「ステージ 0」と出ます（[セーブデータ（persistable）の読み書きとスキーマ変更](../01_VerseLanguage/SaveDataPatterns.md)）。
 
@@ -108,7 +108,7 @@ var ProgressMap:weak_map(player, progress_data) = map{}
         if (Player := player[Agent], SaveBestStage[Player, Stage]):
             MessageDevice.Show(Agent, BestText(Stage))
 ```
-プレイヤーでない、抜けた、記録が伸びていない。どれでも何も出さないので、1つの条件に並べています。`SaveBestStage`が`logic`ではなく失敗で答えるから、こう書けます。外れた理由ごとに文を変えたくなった場合は、比較を呼ぶ側に出して`if`を分けます。
+プレイヤーでない、抜けた、記録が伸びていない。どれでも何も出さないので、1つの条件に並べています。`SaveBestStage`が`logic`を返すのではなく失敗する形なので、こう書けます。外れた理由ごとに文を変えたくなった場合は、比較を呼ぶ側に出して`if`を分けます。
 
 ### ステージ番号はlistenerに持たせる
 `TriggeredEvent`が渡すのは`?agent`だけで、どのトリガーかは分かりません。そこで1つごとに`stage_listener`を作り、そのメソッドをサブスクライブします。番号は`Index + 1`なので、配列に並べた順がそのままステージ順です。
@@ -136,7 +136,7 @@ AddClear(Player:player)<decides><transacts>:void =
 デフォルト値があれば、今までのセーブもそのまま読めます。書くときに写し忘れたフィールドは、デフォルト値に戻ってしまいます。SaveBestStageの側も同じように直してください。
 
 ### 続きから始めたい
-復帰地点をステージの順に並べた配列を用意して、`LoadBestStage[Player] - 1`番目へ移動させます。配列は0番から始まるので、1を引きます。記録がない人は-1番になり、配列を引く所で失敗するので、最初の地点のままにしておけます。移動の書き方は[テレポートとステイシス](../04_Gameplay_Platform/TeleportAndStasis.md)を参照してください。
+復帰地点をステージの順に並べた配列を用意して、`LoadBestStage[Player] - 1`番目へ移動させます。配列は0番から始まるので、1を引きます。記録がない人は-1番になり、配列から取り出す所で失敗するので、最初の地点のままにしておけます。移動の書き方は[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)を参照してください。
 
 ## 気をつけること
 公開した後は、保存の型のフィールドを消したり、名前や型を変えたりできません。名前は公開前に決めてください（[persistable型の要件とスキーマ変更の規則](../01_VerseLanguage/PersistableTypeRules.md)）。

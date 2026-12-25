@@ -40,7 +40,7 @@ shutdown_order_component<public> := class<final_super>(component):
 ### 1. 各フックでやること
 | フック | やること |
 |---|---|
-| `OnBeginSimulation` | 先頭で`(super:)OnBeginSimulation()`を呼びます。サブスクライブ・マテリアル設定・タグ付け・entity生成などの同期処理と、裏で動く物のような外部リソースの生成もここです |
+| `OnBeginSimulation` | 先頭で`(super:)OnBeginSimulation()`を呼びます。サブスクライブ・マテリアル設定・タグ付け・entity生成など、待たずに終わる処理をここで行います。裏で動き続ける物のような外部リソースも、ここで作ります |
 | `OnSimulate<suspends>` | 待ちとループ。冒頭の`defer:`を後始末のフックとして使います |
 | `OnReceive` | 条件のチェックと`event.Signal()`だけにします。戻り値は原則`false`です |
 | `OnEndSimulation` | `Cancel()` / `RemoveFromParent()` / `RemoveTag`をして、最後に`(super:)OnEndSimulation()`を呼びます。`OnBeginSimulation`で作った外部リソースもここで解放します |
@@ -99,20 +99,20 @@ session_component<public> := class<final_super>(component):
 `OnBeginSimulation`でサブスクライブして、`OnSimulate`で待ち、`OnEndSimulation`で解除する一通りの形です。`OnReceive`は条件を見てSignalするだけなので、時間のかかる処理は`OnSimulate`側のRunSessionに任せます。
 
 ### 2. 子孫への送信や動き出しは1フレーム待つ
-`OnSimulate`の最初で`Sleep(0.0)`してから、SendDownや移動を始めます。同じentityの見た目のcomponentなどがそろう前に送ると、最初の知らせを取りこぼします。
+`OnSimulate`の最初で`Sleep(0.0)`してから、SendDownや移動を始めます。同じentityの見た目のcomponentなどがそろう前に送ると、最初のイベントを取りこぼします。
 
-特に、実行時に作ったentity（プレハブなど）を`OnBeginSimulation`の中で`SetGlobalTransform`で動かさないでください。v43.00のセッションで、プレハブから作ったentityを、根のcomponentの`OnBeginSimulation`で遠くへ動かすと、子のentity（見た目のメッシュ）は作られた場所に残り、そのずれを保ったまま付いてきました。
+特に、実行時に作ったentity（プレハブなど）を`OnBeginSimulation`の中で`SetGlobalTransform`で動かさないでください。v43.00のセッションで、プレハブから作ったentityを、ルートのcomponentの`OnBeginSimulation`で遠くへ動かすと、子のentity（見た目のメッシュ）は作られた場所に残り、そのずれを保ったまま付いてきました。
 
 移動を`OnSimulate`の`Sleep(0.0)`の後（1フレーム後）にしたら、子は正しく付いてきました。
 
 また、子の`GetGlobalTransform`は、親を動かしたのと同じフレームでは古い値を返します（0.5秒後には新しい値になっていました）。動かした直後に子の位置を確かめたい場合は、1フレーム以上待ってください。
 
-### 3. 同時に追加したcomponentの足並み
-1回の`AddComponents`や`AddEntities`に入れたものは、フェーズごとに足並みをそろえて進みます。全員の初期化、全員の`OnAddedToScene`、全員の`OnBeginSimulation`の順です。C1の`OnBeginSimulation`の中では、C2は少なくとも`OnAddedToScene`まで済んでいます。
+### 3. 同時に追加したcomponentが進む順番
+1回の`AddComponents`や`AddEntities`に入れたものは、1つのフェーズを全員が終えてから、次のフェーズへ進みます。全員の初期化、全員の`OnAddedToScene`、全員の`OnBeginSimulation`の順です。C1の`OnBeginSimulation`の中では、C2は少なくとも`OnAddedToScene`まで済んでいます。
 
 保証されないのは、同じフェーズ内で呼ばれる順番です。そのため、フックの中で`GetComponent[T]`した相手が、同じフェーズまで進んでいるとは限りません。
 
-同じ`AddComponents`の配列で尋ねる側を先に並べると、`OnBeginSimulation`の中で取った相手はv43.00では`IsSimulating[]`が失敗し、まだ開始前でした。相手を先に並べると開始済みになります。
+同じ`AddComponents`の配列で取得する側を先に並べると、`OnBeginSimulation`の中で取った相手はv43.00では`IsSimulating[]`が失敗し、まだ開始前でした。相手を先に並べると開始済みになります。
 
 digestの`GetComponent`には「AddedToScene / BeginSimulationのフェーズ中に呼ぶと、相手を同じフェーズまで進めてから返す」と書いてあります。v43.00のセッションでは、上のように並び順で結果が変わりました。
 
@@ -121,16 +121,16 @@ digestの`GetComponent`には「AddedToScene / BeginSimulationのフェーズ中
 ### 4. 依存先の初期化は「準備完了イベントをAwait」で待つ
 依存先のManagerが初期化されないとプレイヤー別のデータを引けない場合に、`Sleep(0.1)`を挟んで順番を作る実装はよくあります。実用的ですが、タイミング頼みです。
 
-より堅いのは、依存先が公開する「プレイヤー準備完了」の`event`をAwaitすることです。新しく作るならこちらにしましょう。
+より確実なのは、依存先が公開する「プレイヤー準備完了」の`event`をAwaitすることです。新しく作るならこちらにしましょう。
 
-依存が複数あるときは、まとめ役を1つ置きます。依存ごとの完了eventを登録して、全部をAwaitし、カウンタが0になったらReadyをSignalする役です。あとからAwaitしても取りこぼさないように、Readyは「済んだかどうか」のvarと組で持ちます。
+依存が複数あるときは、完了をまとめて待つcomponentを1つ置きます。依存ごとの完了eventを登録して、全部をAwaitし、カウンタが0になったらReadyをSignalします。あとからAwaitしても取りこぼさないように、Readyは「済んだかどうか」のvarと組で持ちます。
 
 ### 5. OnEndSimulationが呼ばれない場合の扱い
 `OnEndSimulation`が呼ばれるのは、`OnBeginSimulation`を済ませたcomponentだけです。Beginまで届かずに外れたcomponentでは呼ばれません。
 
 digestでは、シミュレーションが終わる条件は「エクスペリエンスのリセット」と「親entityがシーンから外されたとき」です。
 
-ラウンド寿命のものはラウンド終了で片付けましょう。シミュレーション寿命のものは、`OnEndSimulation`と`defer`の両方で、何度実行しても大丈夫な形で片付けます。Beginの前に外れる可能性があるcomponentは、後始末を`OnRemovingFromScene`側にも置いてあげてください。
+ラウンドの間だけ使うものはラウンド終了で片付けましょう。シミュレーションの間ずっと使うものは、`OnEndSimulation`と`defer`の両方で、何度実行しても大丈夫な形で片付けます。Beginの前に外れる可能性があるcomponentは、後始末を`OnRemovingFromScene`側にも置いてあげてください。
 
 ### 6. componentは作ったentityから動かさない
 componentを別のentityへ移すことは、v44.00ではサポート外です。今はエラーログが出るだけですが、将来のバージョンで禁止されると告知されています（[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の6）。v43.12までは、この移動に制限の記述はありませんでした。
@@ -140,9 +140,9 @@ componentを別のentityへ移すことは、v44.00ではサポート外です�
 ### 7. 初期化で取ってよいものと、古い参照
 `OnBeginSimulation`や`OnSimulate`で取るのは自分のentityと子孫だけにして、ほかは開始後に取りましょう。`OnBeginSimulation`からspawnしたループは、componentが終了しても動き続けて "not valid (pending kill)" になります。ループは`OnSimulate`で回してください。
 
-作り直しで古くなる参照や定期的な見張りは、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)を見てください。
+作り直しで古くなる参照や定期的な確認は、[初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)を見てください。
 
-すでに外れたcomponentの一覧をあとから触るタスクは、`IsInScene`の確認と終了の印で止めます（[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)の4）。v44.00にはentity版の`(entity).IsInScene[]`もあります（`@available{4400}`）。entityへの参照を持ち続けるタスクは、自分や祖先ごとシーンから外れたかをこれで確かめられます。v43.12までは、componentの`IsInScene`で確かめていました。
+すでに外れたcomponentの一覧をあとから触るタスクは、`IsInScene`の確認と終了フラグで止めます（[初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)の4）。v44.00にはentity版の`(entity).IsInScene[]`もあります（`@available{4400}`）。entityへの参照を持ち続けるタスクは、自分や祖先ごとシーンから外れたかをこれで確かめられます。v43.12までは、componentの`IsInScene`で確かめていました。
 
 ### 8. 作り直しに備えて、初期値は一度だけ覚える
 `OnSimulate`はもう一度実行されることがあるので、冒頭で覚える初期位置などは、上書きしないようにします。
@@ -175,15 +175,15 @@ componentのロジックは、エディタで編集している間もプレイ�
 
 また、ほかのcomponentに依存するcomponentは、原則として同じentityに置きます。
 
-`FindEntitiesWithComponent`・`FindDescendantComponents`・`FindComponents`が、ライフタイム関数の中で追加・削除されたcomponentを返さないことがある不具合がありました。こちらはv43.00で修正が告知されています。古い版では、次のフックかフレームで検索し直してください。
+`FindEntitiesWithComponent`・`FindDescendantComponents`・`FindComponents`が、ライフサイクルの関数の中で追加・削除されたcomponentを返さないことがある不具合がありました。こちらはv43.00で修正が告知されています。古いバージョンでは、次のフックかフレームで検索し直してください。
 
 ## やりがちな失敗
 - `OnReceive`の中で`Sleep`や`Await`をしようとする（できません）。
-- `OnBeginSimulation`で、依存先のcomponentがもう初期化済みだと思い込む。同じバッチの相手が、まだ開始前で返ることがあります。
+- `OnBeginSimulation`で、依存先のcomponentがもう初期化済みだと思い込む。同時に追加した相手が、まだ開始前で返ることがあります。
 - `OnEndSimulation`の中で「deferはまだ走っていない」と考える（deferが先です）。
 - `(super:)`の呼び出しを忘れる。
 
 ## 関連
 - [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
-- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)
 - [実行時のentity生成・プレハブ・追従・後片付け](RuntimeEntityConstruction.md)

@@ -81,7 +81,7 @@ SetRespawn((local:)Respawn:logic):void =   # no collision even if a method named
 - An interface can have fields with defaults, methods with bodies, and `var`. If two interfaces have fields with the same name, they are separate entities (distinguish with `(iface_a:)Power`). Diamond inheritance is possible, but writing the same interface directly twice, as in `class(i, i)`, gives 3592.
 
 ### 6. `<final_super>` fixes the "lineage"
-`<final_super>` does not forbid inheritance; it guarantees that "no intermediate class can be inserted between this class and its descendants". `GetCastableFinalSuperClass[base, Instance]` returns the `<final_super>` class that directly inherits base (the representative of the lineage), or fails if there is none. It is the basis of how a Scene Graph component decides "one per kind".
+`<final_super>` does not forbid inheritance; it guarantees that "this class is a direct child of its base, and no class can later be inserted between them". `GetCastableFinalSuperClass[base, Instance]` returns the `<final_super>` class that directly inherits base (the representative of the lineage), or fails if there is none. It is the basis of how a Scene Graph component decides "one per kind".
 
 ### 7. Do not override a message field's default in a `description_component` derivative
 - Creating a `description_component` derivative per item and giving it a name with `var Name<override>:message = constant` passes a standalone Verse type checker run outside UEFN but produces an error in UEFN's BuildAll (v43.10; the digest declares `var Name<override>:message = external {}`).
@@ -99,7 +99,7 @@ item_name_description := class(description_component):
 - For types that cannot be inherited and whose values cannot be rewritten, such as a weapon trace component (`class<internal>`, `private var`), changing behaviour via `<override>` is not possible. Instead, write your own component that remembers the prefab's initial values and applies values when conditions change, and attach it next to the standard component.
 
 ### 9. `(super:)` can only be called inside the same function (3612)
-- Calling `(super:)Drop(…)` from a different function (e.g. `PlaceInWorld`) gives 3612. To use the parent's behaviour, call it from the body of the overriding function. If you need another entry point, add a small private function on the parent side that calls the parent's logic.
+- Calling `(super:)Drop(…)` from a different function (e.g. `PlaceInWorld`) gives 3612. To use the parent's behaviour, call it from the body of the overriding function. If you need another entry point, add a small `<protected>` function on the parent side that calls the parent's logic.
 
 ### 10. Viewpoints for reviewing base classes
 - How to spot work a parent must not hold: (a) the base branches on the child's kind via casts, (b) the base branches on a value the child decides (e.g. whether to keep something on respawn), (c) every child overrides it, so the base body is never used, (d) the same logic is duplicated in base and derived. A base should hold only the "flow" and the "gaps" (declarations the children fill).

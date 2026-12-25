@@ -13,7 +13,7 @@
 ## 動きと注意点
 `TouchData`は、状態が変わった瞬間の値で固定されます。触れている間の新しい値は、`Detector.GetCurrentTouchData[Emitter]`で聞きます。
 
-v43.12までは、`Emitter`と`Detector`がcomponent、`DetectedEntity`が`entity`でした。v44.00からはどれもhandleなので、前の版のコードには`GetComponent[]`や`GetEntity[]`を足します。
+v43.12までは、`Emitter`と`Detector`がcomponent、`DetectedEntity`が`entity`でした。v44.00からはどれもhandleなので、前のバージョンのコードには`GetComponent[]`や`GetEntity[]`を足します。
 
 ## 宣言
 ```verse

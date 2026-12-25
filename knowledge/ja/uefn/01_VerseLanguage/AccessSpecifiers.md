@@ -1,4 +1,4 @@
-# アクセス指定子（デフォルトは internal・読み書きの分離・経路全体の可視性）
+# アクセス指定子（デフォルトは internal・読み書きの分離・途中のモジュールの公開）
 
 > 要約: 別のモジュールから呼ぶとエラーになるときや、外から勝手に書き換えられたくないフィールドがあるときに読む、公開範囲の決め方を紹介します。
 > 対象: UEFN v43.00
@@ -27,9 +27,9 @@ classの`<private>`や`<protected>`を外から使った場合も、「Invalid a
 ```verse
 using { /Verse.org/Simulation }
 
-# 経路上のモジュールにも <public> を付ける（3）
+# 途中のモジュールにも <public> を付ける（3）
 economy<public> := module:
-    # 外からは読めるが書けないフィールド。書き込みは Deposit / TrySpend の入口だけ
+    # 外からは読めるが書けないフィールド。書き込めるのは Deposit / TrySpend からだけ
     wallet<public> := class:
         var<private> Balance<public>:int = 0
 
@@ -48,20 +48,20 @@ wallet_hud<public> := class:
         Print("所持金 {Wallet.Balance}")   # 読むことはできる
 
     Buy<public>(Price:int):void =
-        # set Wallet.Balance -= Price は書けない（型エラー）。公開した入口を呼ぶ
+        # set Wallet.Balance -= Price は書けない（型エラー）。公開した関数を呼ぶ
         if (Wallet.TrySpend[Price]):
             Refresh()
 ```
 
-walletのBalanceは、`var<private> Balance<public>`と書いてあります。これで「外から読めるけれど書けない」フィールドになります。wallet_hud側では所持金を表示できますが、直接引き算することはできません。お金を減らしたいときは、TrySpendという公開した入口を呼びます。
+walletのBalanceは、`var<private> Balance<public>`と書いてあります。これで「外から読めるけれど書けない」フィールドになります。wallet_hud側では所持金を表示できますが、直接引き算することはできません。お金を減らしたいときは、公開してあるTrySpendを呼びます。
 
 書き込みの範囲は、読み取りの範囲以下にしないといけません。外から読みたいだけなのに`var X<public>`にすると、書き換えまで許してしまいます。外に見せる値であとから変わるものは、基本的にこの形にしておきましょう。`var<protected> X<public>`や`var<internal> X<public>`といった組み合わせは、v43.00の標準APIのdigestでも使われています。
 
-### 3. 経路のすべてが見える必要がある
+### 3. 途中のモジュールもすべて公開する
 
 `Game.Systems.MaxPlayers`を外から使いたい場合は、Systemsモジュールにも`<public>`が必要です。メンバーにだけ付けて、モジュールに付け忘れないようにしてください。
 
-アセットフォルダのモジュールを公開宣言するときも同じで、親から子まで全部の段に付けます（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の4）。
+アセットフォルダのモジュールを公開宣言するときも同じで、親から子まで、途中のモジュールすべてに付けます（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)の4）。
 
 ### 4. 使える場所・付けられる指定子
 
@@ -75,7 +75,7 @@ walletのBalanceは、`var<private> Balance<public>`と書いてあります。�
 
 公開範囲は、後から広げることはできても狭めることはできません。publicをprivateに変えると互換性が壊れます。まずはinternalで作って、形が固まってからpublicにするのがオススメです（[公開後の互換性の規則](PublishCompatibilityRules.md)）。
 
-### 6. `class<unique><internal>`はコンストラクターだけ内部にする
+### 6. `class<unique><internal>`はコンストラクターだけをinternalにする
 
 （型チェック済み・v44.00）
 ```verse
@@ -108,7 +108,7 @@ task_runnerは型としては外に見えるので、戻り値や引数の型に
 
 読み取りだけ公開したい場合は、`var<private> X<public>`ではなく`var<internal> X<public>`のように、コンストラクター以上の範囲にしてあげてください。
 
-ちなみに、`<internal>`のメンバーは同じSystemモジュールのKitサブモジュール（サブフォルダ）からも見えます。System内の補助関数や内部イベントは`<internal>`で大丈夫で、Kitのために`<public>`にする必要はありません。
+ちなみに、`<internal>`のメンバーは、同じモジュールの中にあるサブモジュール（サブフォルダ）からも見えます。モジュールの中だけで使う補助関数やイベントは`<internal>`で大丈夫で、サブモジュールのために`<public>`にする必要はありません。
 
 ## 関連
 - [名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)

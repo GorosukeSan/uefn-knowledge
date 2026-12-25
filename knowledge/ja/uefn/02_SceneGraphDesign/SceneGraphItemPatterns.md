@@ -1,4 +1,4 @@
-# Scene Graph アイテムの設計パターン（持ち手・装備中処理・消費・ドロップ）
+# Scene Graph アイテムの設計パターン（持ち主・装備中の処理・消費・ドロップ）
 
 > 要約: 自作アイテムで、持ち主を追えなくなる、最後の1個を使うと処理が止まる、ドロップするとまとまってしまう、といった困りごとを持つ人向けに、item_componentの作り方と注意点を紹介します。
 > 対象: UEFN v44.00
@@ -11,7 +11,7 @@
 
 持ち主は、拾う、手放す、装備を替える、消える、のたびに変わります。最初に1回だけ調べる作りでは、追いかけられません。
 
-このページでは、持ち主の追跡、装備中だけ動く処理、消費の順番、ドロップと後片付け、交換の原子化を順に見ていきます。使うのは、`ChangeInventoryEvent`、`ChangeEquippedEvent`、`Drop[transform]`、`AddItemDistribute`、`RemoveItem`などです。
+このページでは、持ち主の追跡、装備中だけ動く処理、消費の順番、ドロップと後片付け、途中の状態が残らない交換の書き方を順に見ていきます。使うのは、`ChangeInventoryEvent`、`ChangeEquippedEvent`、`Drop[transform]`、`AddItemDistribute`、`RemoveItem`などです。
 
 ## 作り方
 
@@ -25,7 +25,7 @@ v43からは、`held_item_template`をVerseで継承する方法もあります�
 
 この中には`item_component`と、持ち主のポーズ用の`fort_item_owner_pose_modifier_component`も含まれます。ポーズのcomponentは、キャラクター側ではなくアイテム側に付きます。詳しくは[01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)の6を見てください。
 
-### 2. 持ち手（holder）の追跡を基底化
+### 2. 持ち主（holder）の追跡を基底クラスにまとめる
 
 ```verse
 holder_tracker_component<public> := class<abstract><final_super>(component):
@@ -43,7 +43,7 @@ holder_tracker_component<public> := class<abstract><final_super>(component):
 
 v44.00のリリースノートでは、インベントリの削除イベントが、削除の完了後に届くように直ったと告知されています。届いた時点で、アイテムはもう元のインベントリに無い前提で読んでください。
 
-v43.12までは、削除の完了前に届くことがありました。以前の版向けの「1フレーム待ってから持ち主を読み直す」処理は、上の`Sleep(0.0)`のように残しておいても害はありません。
+v43.12までは、削除の完了前に届くことがありました。以前のバージョン向けの「1フレーム待ってから持ち主を読み直す」処理は、上の`Sleep(0.0)`のように残しておいても害はありません。
 
 ### 3. 装備中だけ動く
 
@@ -66,7 +66,7 @@ OnSimulate<override>()<suspends>:void =
 
 v44.00では別の受け方も入りました。アイテムのentityを`player_input.Subscribe(Entity, InputPriorities.Game)`でサブスクライブさせて、`OnReceive`で受ける形です。
 
-装備中だけ有効にするのに向いた`AddMapping`も入りました。呼ぶたびに1つ保持して、cancelableで自分の分だけ外せます。ただ、どちらも`@experimental`なので、公開する島では使えません（[Scene Graph Input](SceneGraphInputSubscription.md)）。
+装備中だけ有効にするのに向いた`AddMapping`も入りました。呼んだ分だけ登録され、返ってきたcancelableで自分の分だけ外せます。ただ、どちらも`@experimental`なので、公開する島では使えません（[Scene Graph Input](SceneGraphInputSubscription.md)）。
 
 演出は、同じentityの`fort_item_ability_component`の能力を、キャラクターのentityに`Use`します。停止は`Cancel[]`を試して、だめなら`RemoveFromParent`してください。
 
@@ -74,13 +74,13 @@ v44.00では別の受け方も入りました。アイテムのentityを`player_
 
 順番は、「効果 → 演出 → 消費」にしましょう。消費は、stackableならStackSize-1です。最後の1個なら、RemoveItemしてからRemoveFromParentします。
 
-演出の停止や設置物の削除のような後始末の待ちは、componentの外の関数をspawnして行います。こうすると、自分が止まっても走ります。
+演出の停止や設置物の削除のような後始末を待つ処理は、componentの外の関数をspawnして行います。こうすると、自分が止まっても最後まで動きます。
 
 連打を防ぐ`UseInterval`と、解除や消滅のときに呼ぶ`OnUnequipped`フックは、基底に用意しておくのがオススメです。
 
-### 5. 交換・強化は`<decides><transacts>` 1関数で原子化
+### 5. 交換・強化は`<decides><transacts>`の1つの関数にまとめる
 
-`RemoveItem`と`AddItemDistribute`を1つの関数に並べて、resultは`GetSuccess[]`で失敗するようにします。書き方と、ロールバックできない通貨払いの手動の補償は、[01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)を見てください。
+途中の状態が残らないように、`RemoveItem`と`AddItemDistribute`を1つの関数に並べて、resultは`GetSuccess[]`で失敗するようにします。書き方と、ロールバックできない通貨の支払いを自分で元に戻す方法は、[01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)を見てください。
 
 呼び出し側で`not SwapAndAdd[...]`と書くと、成功してもロールバックされてしまいます（[01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)）。
 
@@ -88,7 +88,7 @@ v44.00では別の受け方も入りました。アイテムのentityを`player_
 
 ### 6. ドロップと後片付け
 
-プレハブを生成して`item_component.Drop[transform]`で出し、出したものを記録しておきます。終了時には、「インベントリに入っていない」ものだけ`RemoveFromParent`してください。確率がある場合は、要素ごとの独立抽選と一括抽選をはっきり分けます。
+プレハブを生成して`item_component.Drop[transform]`で出し、出したものを記録しておきます。終了時には、「インベントリに入っていない」ものだけ`RemoveFromParent`してください。確率がある場合は、要素ごとに抽選するのか、全体で1回だけ抽選するのかをはっきり分けます。
 
 ここで引っかかりやすいのが、**`Drop[transform]`のピックアップは、近くの同じアイテムとスタックがまとまる**ことです。v43.10では、続けて落とすと見かけが1個にまとまり、位置もずれます。
 
@@ -102,13 +102,13 @@ v44.00では別の受け方も入りました。アイテムのentityを`player_
 
 Push Changesのログに`Verse path '…' has ClassSuper path '…' that is not registered. Nulling out.`が出ると、カスタムアイテムや配布componentのクラスが作り直されています。プレイヤーの持ち物はPushやゲームリセットをまたいで残るので、次の2つが起きます。
 
-1つ目は、アイテムが増えることです。新しい配布側は新クラスのcomponentで数えるので、古いアイテムを数えずに「もう1つ配る」ことになります。
+1つ目は、アイテムが増えることです。新しくなった配る側のコードは、新しいクラスのcomponentで数えるので、古いアイテムを数えずに「もう1つ配る」ことになります。
 
 2つ目は実行時エラーです。古いアイテムの`OnSimulate`が捨てられたクラスを読もうとして、`Accessed None trying to read Class`になります。
 
 新しいコードからは、古いアイテムをVerseの型で見分けられません。そこで、入れ替わる前の古いコードが、ゲームリセットで呼ばれる`OnEndSimulation`で、自分の配ったアイテムを外します。取りこぼした分は、`description_component.Name`のようなPushで作り直されないエンジン側の値を目印にして、次の確認のときに外してください。
 
-このとき、**「取り外しを断る」実装にはしないでください**。`remove_item_query_event`にerrorを足して「外せない」を作ると、古い処理のまま残ったアイテムが、新しい側の取り外しまで断ります。
+このとき、**「取り外しを断る」実装にはしないでください**。`remove_item_query_event`にerrorを足して外せないようにすると、古い処理のまま残ったアイテムが、新しいコードからの取り外しまで断ります。
 
 クエリのイベントには「外す理由」が入っていないので、コードの`RemoveItem`（入れ替えや回収）まで拒否してしまいます。代わりに、`ChangeInventoryEvent`で持ち物の外へ出たのを見て、自分のentityを消します。配る側が外すときは、先に`AllowRemoval`を呼んで、消されないようにしてください。
 
@@ -120,9 +120,9 @@ Push Changesのログに`Verse path '…' has ClassSuper path '…' that is not 
 
 アイテムごとに変えたい場合は、インベントリの移動通知（`ChangeInventoryEvent`）を見ます。落とせないアイテムがワールドに出たら、次のフレームで`PickUp`して元のインベントリに拾い直してください。拒否されたら、`RemoveFromParent`して`AddItemDistribute`します。
 
-持ち主は最初に持った人を覚えておいて、別の人に渡ったら戻します。クリーンアップで`RemoveItem`した物は世界に残らないので、戻りません。
+持ち主は最初に持った人を覚えておいて、別の人に渡ったら戻します。クリーンアップで`RemoveItem`した物はワールドに残らないので、戻りません。
 
-prefabがテンプレートの子の場合は、`item_component`を自作componentに置き換えないでください。テンプレートの形から外れて、検証エラーになります。標準の`item_component`の横に、落とせない印のcomponentを足すだけにします。継承元のあるprefabは、置換せずに追加で拡張してください。
+prefabがテンプレートの子の場合は、`item_component`を自作componentに置き換えないでください。テンプレートの形から外れて、検証エラーになります。標準の`item_component`の横に、落とせない印のcomponentを足すだけにします。継承元のあるprefabは、今あるcomponentを置き換えずに、新しいcomponentを足して拡張してください。
 
 ### 10. 外したアイテムのentityは消えない。預かって戻すとcomponentの状態（残量）が保たれる
 
@@ -132,23 +132,23 @@ prefabがテンプレートの子の場合は、`item_component`を自作compone
 
 リスポーンの後に外れていた場合は、もう一度戻します。足りない分だけ、保存した個数から足します。
 
-残量をcomponentに持たせておけば、同じentityが戻ると残量も戻ります。ただし、島を出て入り直すと保存した本数から作り直すので、満タンになります。残量も保存したい場合は、保存データの形を変えてください。
+残量をcomponentに持たせておけば、同じentityが戻ると残量も戻ります。ただし、島を出て入り直すと保存した個数から作り直すので、満タンになります。残量も保存したい場合は、保存データの形を変えてください。
 
-預けている間に起きた実行時エラーの型は、[初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)の4を見てください。寿命で消えた後も縮める処理や、外れた後もcomponentの一覧を触る処理の話です。
+預けている間に起きた実行時エラーのパターンは、[初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)の4を見てください。時間切れで消えた後もentityを縮め続ける処理や、外れた後もcomponentの一覧を触る処理の話です。
 
 ### 11. 原点から遠い場所でカスタムアイテムを付与すると、アイコン・名前がデフォルトに戻る
 
 原点から15000cmより遠い所で、実行時に作ったアイテムを`AddItemDistribute`すると、アイコンなどがデフォルトの汎用武器になることがあります。
 
-この条件を避けるには、`PlaceInWorldAt`で`item_component`を持ち主のキャラの近くへ置いてから、`AddItemDistribute`します。入らなければ、`RemoveFromParent`で世界から外してください。
+この条件を避けるには、`PlaceInWorldAt`で`item_component`を持ち主のキャラの近くへ置いてから、`AddItemDistribute`します。入らなければ、`RemoveFromParent`でワールドから外してください。
 
 ```verse
-# 手順の骨組みだけ。本体は書いていない
+# 手順の流れだけ。本体は書いていない
 (Inventory:inventory_component).AddItemNearHolder(NewItem:item_component):void =
     # 位置を持ち主の近くへ → AddItemDistribute → 入らなければ RemoveFromParent
 ```
 
-手順の骨組みだけを書いたもので、本体は省いています。
+手順の流れだけを書いたもので、本体は省いています。
 
 ### 12. 2つ目のアイテムは、動いているprefabを複製して中身だけ差し替える
 
@@ -158,11 +158,11 @@ prefabがテンプレートの子の場合は、`item_component`を自作compone
 2. MCPの`RemoveComponent`と`AddComponent`で、`Default__<prefab>_C`のメッシュを差し替えます。引数はcomponentの実体ではなく、`entity`と`componentClass`です。
 3. アイコンは`ObjectToolset.SetProperties`で`icon_component`の`icon`に入ります。名前はmessageなのでMCPでは入らないため、配るときにVerseで`description_component.Name`へ入れてあげましょう。
 
-アイテムを見分けるには、配るときに目印のcomponentを足して、`GetComponent`で調べます。だれが持っても働きます。
+アイテムを見分けるには、配るときに目印のcomponentを足して、`GetComponent`で調べます。だれが持っていても見分けられます。
 
 ### 13. 所持数を数える: agentの子のインベントリから`FindItems(型)`
 
-持ち物は、entityの親子でできています。agent、根の`inventory_component`、種類ごとの`inventory_component`、アイテムのentity（`item_component`）という形です。
+持ち物は、entityの親子でできています。agent、ルートの`inventory_component`、種類ごとの`inventory_component`、アイテムのentity（`item_component`）という形です。
 
 `FindItems`は子孫のインベントリまで探し、`GetItems`はそのインベントリだけを見ます。スタックするアイテムはentity1つで複数個なので、entityの数ではなく`StackSize`を足してください。
 
@@ -201,7 +201,7 @@ agentの子のインベントリを回って、指定した型の数を数える
 ## 関連
 - [同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)
 - [Scene Graph Input](SceneGraphInputSubscription.md)
-- [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](InitializationAndSelfHealing.md)
+- [初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](InitializationAndSelfHealing.md)
 - [01_VerseLanguage/ClassAndTypeDesign](../01_VerseLanguage/ClassAndTypeDesign.md)
 - [01_VerseLanguage/AtomicTransactions](../01_VerseLanguage/AtomicTransactions.md)
 - [01_VerseLanguage/FailableRollback](../01_VerseLanguage/FailableRollback.md)

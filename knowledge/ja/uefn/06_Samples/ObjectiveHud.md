@@ -20,7 +20,7 @@ objective_step := class<concrete>:
     @editable
     Text:message = DefaultObjectiveText
 
-    # 鳴ったら達成にする
+    # 作動したら達成にする
     @editable
     DoneTrigger:trigger_device = trigger_device{}
 
@@ -37,7 +37,7 @@ objective_listener := class:
     OnTriggered(MaybeAgent:?agent):void =
         Owner.Complete(Index)
 
-# 今の目標を 1 行で出し、達成したら次へ進む。進みは全員で 1 つ
+# 今の目標を 1 行で出し、達成したら次へ進む。進み具合は全員で共通
 objective_hud_device := class(creative_device):
 
     @editable
@@ -76,7 +76,7 @@ objective_hud_device := class(creative_device):
             Sleep(DoneSeconds)
         CloseAll()
 
-    # 達成を記録してから、待っている流れを起こす
+    # 達成を記録してから、待っている処理を再開させる
     Complete<public>(Index:int):void =
         if (set Completed[Index] = true) {}
         CompletedSignal.Signal()
@@ -162,11 +162,11 @@ objective_hud_device := class(creative_device):
 ## 全体の流れ
 1. 参加と退出、全部の目標のトリガーをサブスクライブします。
 2. `Objectives`の先頭から、文を全員に出し、その目標が達成されるまで待ちます。
-3. トリガーが鳴ると`Complete`が達成を記録し、待っている流れを起こします。
+3. トリガーが作動すると`Complete`が達成を記録し、待っている処理を再開させます。
 4. 「達成！」を`DoneSeconds`だけ見せて、次の目標へ進みます。
 5. 全部終わったら、画面を片付けます。
 
-進みは`OnBegin`の`for`が1本で持っています。「今は何番目か」を変数にしていないので、番号の進め忘れがありません。目標を増やすときは、配列に足すだけです。
+どこまで進んだかは、`OnBegin`の`for`1つで管理しています。「今は何番目か」を変数にしていないので、番号の進め忘れがありません。目標を増やすときは、配列に足すだけです。
 
 一度見せれば終わりの知らせには、[通知を1件ずつ順番に出す](ToastQueue.md)を使ってください。このサンプルは、終わるまで出し続ける文のためのものです。
 
@@ -177,13 +177,13 @@ objective_step := class<concrete>:
     @editable
     Text:message = DefaultObjectiveText
 
-    # 鳴ったら達成にする
+    # 作動したら達成にする
     @editable
     DoneTrigger:trigger_device = trigger_device{}
 ```
 「何を出すか」と「何で終わるか」は必ず組になるので、1つの`class<concrete>`にして配列で並べます。文は`message`なので、`SetText`にそのまま渡せます（[`<localizes>`メッセージの作り方と制約](../01_VerseLanguage/LocalizedMessages.md)）。
 
-鍵を取る、扉が開く、敵を倒し切るなど、終わり方は目標ごとに違います。どれも最後にトリガーを鳴らす形にそろえると、こちら側のコードは1つで済みます。
+鍵を取る、扉が開く、敵を倒し切るなど、終わり方は目標ごとに違います。どれも最後にトリガーを作動させる形にそろえると、こちら側のコードは1つで済みます。
 
 ### 達成は、記録してから知らせる
 ```verse
@@ -191,9 +191,9 @@ objective_step := class<concrete>:
         if (set Completed[Index] = true) {}
         CompletedSignal.Signal()
 ```
-`DoneTrigger.TriggeredEvent.Await()`を順番に待つだけだと、「達成！」を見せている間に次のトリガーが鳴ったとき、誰も待っていないので失われます。目標は二度と終わりません（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+`DoneTrigger.TriggeredEvent.Await()`を順番に待つだけだと、「達成！」を見せている間に次のトリガーが作動したとき、どの処理も待っていないので、そのイベントは受け取れません。その目標は終わらないままになります（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
-そこで、全部のトリガーを最初からサブスクライブして、鳴ったことを`Completed`に残します。イベントは「何か変わった」と起こすためだけに使います。
+そこで、全部のトリガーを最初からサブスクライブして、作動したことを`Completed`に残します。イベントは、「何か変わった」と待っている処理に知らせるためだけに使います。
 
 ### 待つ側は、記録を見てから待つ
 ```verse
@@ -202,19 +202,19 @@ objective_step := class<concrete>:
                 break
             CompletedSignal.Await()
 ```
-先に記録を見るので、もう達成していた目標は待たずに終わります。別の目標のトリガーで起こされたときは、自分の番号がまだなので、もう一度待ちます。
+先に記録を見るので、もう達成していた目標は待たずに終わります。別の目標のトリガーで処理が再開したときは、自分の番号がまだ達成されていないので、もう一度待ちます。
 
 `Completed[Index]?`は、記録が無いときも値が`false`のときも失敗します。`Completed[Index]`だけだと、キーがあるかどうかしか見ません（[map](../../verse-language/map.md)）。
 
-### どのトリガーが鳴ったかは、受ける側が覚える
+### どのトリガーが作動したかは、受ける側が覚える
 ```verse
 objective_listener := class:
     Owner:objective_hud_device
     Index:int
 ```
-`TriggeredEvent`が渡すのは、鳴らした人（`?agent`）だけです。番号を持つobjectを目標の数だけ作り、そのメソッドをサブスクライブすると、どの目標のことか分かります。[投票でステージやルールを決める](VoteSelect.md)のボタンと同じ形です。
+`TriggeredEvent`が渡すのは、作動させた人（`?agent`）だけです。番号を持つオブジェクトを目標の数だけ作り、そのメソッドをサブスクライブすると、どの目標のことか分かります。[投票でステージやルールを決める](VoteSelect.md)のボタンと同じ形です。
 
-進みは全員で1つなので、誰が鳴らしたかは見ていません。仕掛けから鳴らして`agent`が空の場合も、同じように達成になります。
+進み具合は全員で共通なので、誰が作動させたかは見ていません。仕掛けから作動させて`agent`が空の場合も、同じように達成になります。
 
 ### 今の文を1つ持ち、途中参加の人にも出す
 ```verse
@@ -224,7 +224,7 @@ objective_listener := class:
 ```
 `ShowAll`は、全員に出す前に`CurrentText`へ文を残します。途中から入った人は、それを見て同じ文を出します。「達成！」の間に入った人には「達成！」が出て、次の目標からはほかの人と一緒に替わります。
 
-全部終わった後は`CurrentText`が空なので、後から入った人には何も出ません。「終わったか」の印を別に持つ必要はありません。
+全部終わった後は`CurrentText`が空なので、後から入った人には何も出ません。「終わったか」のフラグを別に持つ必要はありません。
 
 ### 画面が無ければ作り、あれば文だけ替える
 ```verse
@@ -235,23 +235,23 @@ objective_listener := class:
         if (View := Views[Player]):
             View.Label.SetText(Text)
 ```
-1つ目の`if`は「まだ無くて、画面が取れる」ときだけ作ります。2つ目は、今作った人にも前からある人にも同じように文を入れます。`else`でつなぐと、作った人に文を入れる行が別に要ります。
+1つ目の`if`は「まだ無くて、画面のUIを取得できる」ときだけ作ります。2つ目は、今作った人にも前からある人にも同じように文を入れます。`else`でつなぐと、作った人に文を入れる行が別に要ります。
 
 参加した直後に`GetPlayerUI`が失敗した人は、次に文が替わるときにもう一度ここを通り、そのとき画面ができます。
 
-キーは`player`です。復帰して体が替わっても、同じキーで引けます。
+キーは`player`です。復帰してキャラクターが替わっても、同じキーで取り出せます。
 
 ### 開始時に、前の記録を空にする
-`OnBegin`の先頭で、`Completed`と`Views`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[エフェクト指定子とno_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Completed`に前の記録が残っていると、終わった目標が飛ばされます。`Views`が残っていると、画面を作ってあると見なされ、目標が出ません。
+`OnBegin`の先頭で、`Completed`と`Views`を空にします。ゲームが終わって始め直されると、仕掛けの`OnBegin`がもう一度走ることがあります（[エフェクト指定子とno_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の9-4）。`Completed`に前の記録が残っていると、終わった目標が飛ばされます。`Views`が残っていると、画面をもう作ったと見なされ、目標が出ません。
 
 ## 置き方
 1. レベルに`objective_hud_device`を置きます。
-2. 目標の数だけトリガーを置き、達成したときに鳴るように仕掛けをつなぎます。
+2. 目標の数だけトリガーを置き、達成したときに作動するように仕掛けをつなぎます。
 3. `Objectives`に、出したい順番で文とトリガーを足します。
 4. `DoneSeconds`に「達成！」を見せる秒数を入れます。
 
 ## 「こうしたい」のとき
-### 3回鳴ったら達成にしたい
+### 3回作動したら達成にしたい
 ```verse
 # objective_step に足す
     @editable
@@ -270,14 +270,14 @@ objective_listener := class:
         if (Count >= RequiredCount):
             Owner.Complete(Index)
 ```
-`OnBegin`で`objective_listener`を作る所に、`RequiredCount := Objective.RequiredCount`を足します。必要な数を超えて鳴っても、同じ記録を書き直すだけです。
+`OnBegin`で`objective_listener`を作る所に、`RequiredCount := Objective.RequiredCount`を足します。必要な数を超えて作動しても、同じ記録を書き直すだけです。
 
 ### 順番が来る前の達成は数えたくない
 ```verse
 # OnBegin の ShowAll(Objective.Text) の前に置く
             if (set Completed[Index] = false) {}
 ```
-目標を出す直前に記録を消すので、出した後に鳴った分だけが達成になります。一度しか鳴らない仕掛けで使うと、先に鳴らしてしまったときに進めなくなります。何度でも鳴らせる仕掛けで使ってください。
+目標を出す直前に記録を消すので、出した後に作動した分だけが達成になります。一度しか作動しない仕掛けで使うと、先に作動させてしまったときに進めなくなります。何度でも作動させられる仕掛けで使ってください。
 
 ### 全部終わったら扉を開けたい
 ```verse
@@ -295,9 +295,9 @@ objective_listener := class:
 - `DoneTrigger`を入れ忘れた目標は達成にならず、そこから先へ進みません。
 - 文は折り返さずに1行で出します。長い文は枠がそのまま横に伸びるので、短くまとめてください。翻訳すると長くなる言語もあります。
 - 画面の左上を使います。ほかのHUDと重なる場合は、`ScreenLeft`と`ScreenTop`を変えてください（[重ね表示と表示切替](../03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
-- 進みは全員で1つです。人ごとに違う目標を進める場合は、このサンプルではなく、`player`をキーにして進みを持つ形にします。
+- 進み具合は全員で共通です。人ごとに違う目標を進める場合は、このサンプルではなく、`player`をキーにして進み具合を持つ形にします。
 
 ## 関連
 - [通知を1件ずつ順番に出す](ToastQueue.md)
 - [スイッチを正しい順番で押すと開く扉](SwitchSequence.md)
-- [画面の文字の翻訳](../03_UI_Presentation/UITextLocalization.md)
+- [UIの文言とローカライズ](../03_UI_Presentation/UITextLocalization.md)

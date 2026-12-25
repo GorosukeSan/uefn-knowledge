@@ -1,4 +1,4 @@
-# トランザクションによる原子的な更新（消費＋付与を一括で確定）
+# トランザクションによる一括更新（消費と付与をまとめて確定）
 
 > 要約: 代金だけ取られてアイテムが届かない、片方だけ保存された、ということが起きないように、支払いと付与をまとめて確定する書き方を紹介します。
 > 対象: UEFN v43.00
@@ -11,7 +11,7 @@ Verseには、失敗したら書き換えをロールバックするトランザ
 
 戻せないno_rollbackな操作には、一部の通貨消費API、引数付きの`<localizes>`メッセージ生成、デバイスのActivate類などがあります。これらは失敗コンテキストの中では呼べず、3512になります。
 
-原子化の書き方は、このページにまとめています。[02_SceneGraphDesign/SceneGraphItemPatterns](../02_SceneGraphDesign/SceneGraphItemPatterns.md)の5には、アイテムならではの注意だけを書いています。
+消費と付与をまとめて確定する書き方は、このページにまとめています。[02_SceneGraphDesign/SceneGraphItemPatterns](../02_SceneGraphDesign/SceneGraphItemPatterns.md)の5には、アイテムならではの注意だけを書いています。
 
 ## まとめて確定する書き方
 
@@ -33,7 +33,7 @@ shop_component<public> := class<final_super>(component):
     # 代金のアイテムを全部外す。1 つでも外せなければ関数ごと失敗する
     ConsumeCostItems<private>(Inv:inventory_component, CostItems:[]entity)<decides><transacts>:void =
         for (Item : CostItems):
-            Inv.RemoveItem(Item).GetSuccess[]     # result 型 → 失敗式に変換
+            Inv.RemoveItem(Item).GetSuccess[]     # result 型を、エラーなら失敗する式に変える
 
     # 入れ替える物があれば外し、新しいアイテムを入れる
     SwapAndAdd<private>(Inv:inventory_component, Swap:?entity, NewItem:entity)<decides><transacts>:void =
@@ -66,7 +66,7 @@ BuyはTradeCostをifの条件で呼んでいます。もし付与に失敗した
 
 コインを減らすのと解放フラグを立てるのを、別々に保存しないでください。新しいセーブレコードに両方を入れて、`set SaveData[Player] = NewData`を1回だけ行います（[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)）。
 
-購入のあとの自動装備などが失敗しても、購入自体は取り消さないようにします。「購入済み・装備は失敗」のような値を持つ結果のenumで表すと分かりやすいです。
+購入のあとの自動装備などが失敗しても、購入自体は取り消さないようにします。「購入済み・装備は失敗」のような値を持つenumで結果を表すと分かりやすいです。
 
 ### 4. 失敗すると`set`も取り消される
 
@@ -95,9 +95,9 @@ TryPayは、先にGoldを引いてから、残高が0以上かを確認してい
 
 逆に、試行回数のカウンタのような「失敗しても残したい記録」は、失敗コンテキストの中に置くと一緒に消えてしまいます（[失敗コンテキストでのロールバック](FailableRollback.md)）。
 
-`set`を含む式は、`<transacts>`の文脈でしか使えません。関数に指定子を付けないとno_rollbackになるので、状態を書き換える関数には`<transacts>`を明示してください（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)の6）。
+失敗コンテキストの中から呼ぶ関数で`set`を使うには、`<transacts>`が必要です。指定子を付けない関数はno_rollbackになり、失敗コンテキストから呼べません。状態を書き換える関数には`<transacts>`を明示してください（[エフェクト指定子とno_rollback](EffectSpecifiersAndNoRollback.md)の6）。
 
-SubscribeとCancelもトランザクションに参加します。Subscribeはeventやproxy_listenable、デバイスのlistenableが実装しているものです。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すればロールバックされます。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelはサブスクライブが残ったままでした。読みやすさを考えると、サブスクライブとcancelableの保存は失敗コンテキストの外で行う方がオススメです。
+SubscribeとCancelもトランザクションの対象です。eventやproxy_listenable、デバイスのイベントのSubscribeがこれに当たります。`subscribable.Subscribe`も`cancelable.Cancel`も`<transacts>`なので、失敗コンテキストの中で呼べて、失敗すればロールバックされます。v44.10のセッションでは、失敗した条件の中のSubscribeは登録されず、失敗した条件の中のCancelはサブスクライブが残ったままでした。読みやすさを考えると、サブスクライブとcancelableの保存は失敗コンテキストの外で行う方がオススメです。
 
 ## やってしまいがちな書き方
 

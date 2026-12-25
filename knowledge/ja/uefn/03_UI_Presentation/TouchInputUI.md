@@ -12,24 +12,24 @@ PCでキーを押してもらう前提のまま作ると、ここで詰まりま
 ## 作り方
 ### 1. タッチかどうかの判定は「何を知りたいか」で選ぶ
 
-判定に使うものは2つあって、知りたいことで使い分けます。`PreferredInputMethod`は、キーボード/マウス・パッド・タッチを切り替えると更新される、今優先の入力方法です。`AvailableInputDevices`の方は機器の接続や切断で実行中に更新されますが、`Touch`はプラットフォームの能力なのでセッション中は変わりません。
+判定に使うものは2つあって、知りたいことで使い分けます。`PreferredInputMethod`は、キーボード/マウス・パッド・タッチを切り替えると更新される、今優先の入力方法です。`AvailableInputDevices`の方は機器の接続や切断で実行中に更新されますが、`Touch`はプラットフォームが対応しているかを表すので、セッション中は変わりません。
 
 | 知りたいこと | 使う物 | 根拠 |
 |---|---|---|
-| 今どの入力で操作しているか（HUDの配置、ボタンの要不要） | `GetPlayerInput[Player].PreferredInputMethod`（`/Verse.org/Input`の`input_method`: KeyboardAndMouse / Gamepad / Touch）。変更通知が無いので周期で読みます | digestの宣言 |
-| 端末がタッチ対応か（セッション中は変わらない能力） | `player_input.AvailableInputDevices.Touch` | digestの宣言 |
+| 今どの入力で操作しているか（HUDの配置、ボタンの要不要） | `GetPlayerInput[Player].PreferredInputMethod`（`/Verse.org/Input`の`input_method`: KeyboardAndMouse / Gamepad / Touch）。変更通知が無いので、一定の間隔で読みます | digestの宣言 |
+| 端末がタッチ対応か（セッション中は変わりません） | `player_input.AvailableInputDevices.Touch` | digestの宣言 |
 
-デスクトップでは`Keyboard`と`Mouse`はプラットフォームの能力を返すので、常にtrueです（digest（v44.00））。そのため、「キーボードがつながっているか」の判定には使えません。
+デスクトップでは`Keyboard`と`Mouse`はプラットフォームが対応しているかを返すので、常にtrueです（digest（v44.00））。そのため、「キーボードがつながっているか」の判定には使えません。
 
 `PreferredInputMethod`は使っている入力で変わるので、モバイルでもコントローラーで操作していれば`Gamepad`になります。HUDはパッド配置にしましょう。
 
-`PreferredInputMethod`の変更を知らせるイベントは、v44.00時点のdigestにありません。表示する瞬間に1回読むか、Verseの`Sleep`ループで0.25秒ごとなど、周期で読みます。「依頼が変わるときだけ読み直す」作りだと、途中でタッチとパッドを切り替えても追従しません。
+`PreferredInputMethod`の変更を知らせるイベントは、v44.00時点のdigestにありません。表示する瞬間に1回読むか、Verseの`Sleep`ループで0.25秒ごとなど、一定の間隔で読みます。「表示の依頼が変わるときだけ読み直す」作りだと、途中でタッチとパッドを切り替えても追従しません。
 
 UMGだけで入力方法を判定する部品もv44.00時点では無いので、Verseで判定して、Verseフィールド（logic）でWBPのVisibilityに渡します。FeatureLevelSwitchやNiagara品質のような描画系の判定は、入力方法を表す物ではないので、代わりに使わないでください。
 
 標準HUDの位置はVerseから取れません。`PreferredInputMethod`ごとに画面割合を仮置きして、実機で調整します。仮置きの値であることは、記録に書いておきましょう。
 
-#### 1回だけ読む場合と、周期で読む場合
+#### 1回だけ読む場合と、一定の間隔で読む場合
 
 （型チェック済み・v44.00）
 ```verse
@@ -52,7 +52,7 @@ touch_ui_device<public> := class(creative_device):
         else:
             Print("default layout")
 
-    # 周期で読む: 変わったときだけ UI を更新する。Player が抜けたら終わる
+    # 一定の間隔で読む: 変わったときだけ UI を更新する。Player が抜けたら終わる
     WatchInput(Player:player)<suspends>:void =
         var WasTouch:logic = logic{IsTouch[Player]}
         loop:
@@ -84,7 +84,7 @@ HotbarMappingは、人ごとの参照数を数えて付け外しします。二�
 
 ### 3. 案内の文言はタッチ用に別にする
 
-ActionWidgetと枠画像をVisibilityバインドで隠すのは前提です。ただ、文言が「キーで拍手」のようにキー前提だと、絵だけが消えて頭の欠けた文が出ます。そのため、文は「Tap to clap!」のように別のキーで持ちます。
+ActionWidgetと枠画像をVisibilityバインドで隠しておきます。ただ、文言が「キーで拍手」のようにキー前提だと、絵だけが消えて頭の欠けた文が出ます。そのため、文は「Tap to clap!」のように別の文言として用意します。
 
 インタラクトの常設ボタンが無いので、案内の札そのものを透明ボタンで覆ってタップ領域にします。「タップで〜」だけでは札が押せることが伝わらないので、どこを押すのかまで書きます。
 
@@ -127,14 +127,14 @@ mapping単位でまとめて隠すなら`player_input.RemoveInputMapping`、戻�
 
 ## 版による違い
 
-v43.12まで、digestの`available_input_devices`の説明は「`Keyboard`と`Mouse`はエンジンが1つの能力としてまとめているので常に同じ値」でした。デスクトップで常にtrueとは書かれていませんでした。
+v43.12まで、digestの`available_input_devices`の説明は「`Keyboard`と`Mouse`はエンジンが1つの機能としてまとめているので常に同じ値」でした。デスクトップで常にtrueとは書かれていませんでした。
 
 ## やってしまいがちなこと
 
 - キーの絵を隠すだけでなく、文言もタッチ用に変えてください
 - 文やコメントに、ボタンの位置を書かないでください
 - 途中の切り替えに追従したい場合、入力方式を1回だけ読んで固定してはいけません
-- `AvailableInputDevices.Touch`で出し分けると、タッチ対応の端末をパッドで遊ぶ人にもタッチ用UIが出ます（`Touch`はプラットフォームの能力です）
+- `AvailableInputDevices.Touch`で出し分けると、タッチ対応の端末をパッドで遊ぶ人にもタッチ用UIが出ます（`Touch`が表すのは、プラットフォームが対応しているかです）
 - `AvailableInputDevices.Keyboard` / `Mouse`では、PCのキーボードの有無は判定できません（デスクトップでは常にtrueです）
 
 ## 関連

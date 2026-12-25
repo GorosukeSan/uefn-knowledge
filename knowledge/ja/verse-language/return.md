@@ -32,15 +32,15 @@ FirstNegative(A:[]int)<transacts>:int =
 | `if`の条件や`for`の括弧の中 | V3535 |
 | `spawn { return 1 }` / `branch:`の中 / `defer`の中 | V3551 / V3556 / V3566 |
 
-`spawn`、`branch`、`defer`の中からは、外側の関数を抜けられません。また、`race`と`sync`の腕の中で`return`した場合も関数を抜けて、他の腕はキャンセルされます。
+`spawn`、`branch`、`defer`の中からは、外側の関数を抜けられません。また、`race`と`sync`の中の処理で`return`した場合も関数を抜けて、ほかの処理はキャンセルされます。
 
 ## decidesの関数は末尾だけ
 
-`<decides>`の関数は本体が失敗コンテキストなので、`return`は末尾の位置でしか書けません。末尾にある`case`の腕の中は大丈夫です。
+`<decides>`の関数は本体が失敗コンテキストなので、`return`は末尾の位置でしか書けません。末尾にある`case`の、`=>`の右側は大丈夫です。
 
 途中の`if`で`return`するとV3535になります。途中から返したい場合は、`if … then … else …`を最後の式にしてあげましょう。`<decides>`ではない`<computes>`の関数なら、途中でも書けます。
 
-また、失敗を返したいときは`return`ではなく、失敗する式を書きます。詳しくは[failure](failure.md)を見てください。
+また、失敗を返したいときは`return`ではなく、`false?`のように必ず失敗する式を書きます。詳しくは[failure](failure.md)を見てください。
 
 ## deferより先に値が決まる
 

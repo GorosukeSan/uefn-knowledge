@@ -1,6 +1,6 @@
 # collision_element
 
-> 要約: 球や箱など、一つの形をまとめて扱うための型です。当たりの結果の`TargetVolume`で受け取ります。
+> 要約: 球や箱など、一つの形をまとめて扱うための型です。衝突の結果の`TargetVolume`で受け取ります。
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/SceneGraph`
 
 ## 使いどころ

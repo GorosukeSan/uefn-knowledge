@@ -8,7 +8,7 @@ SmartObjectは、ベンチや見張り台に**スロット**（使う位置）�
 | プラグイン | 役割 | 状態 |
 |---|---|---|
 | SmartObjects | 本体 | Experimental・Betaの表示なし |
-| GameplayBehaviors | 使い捨ての振る舞い | Beta |
+| GameplayBehaviors | 始めたら終わるまで任せておく振る舞い | Beta |
 | GameplayBehaviorSmartObjects | スロットでGameplayBehaviorを実行 | Experimental |
 | GameplayInteractions | スロットでStateTreeを実行 | Experimental |
 
@@ -17,9 +17,9 @@ Mass用のタスクもあります（[Mass](Mass.md)）。専用のMCPツール�
 ## AIを座らせる
 
 1. SmartObjectsとGameplayBehaviorSmartObjectsを有効にします。
-2. SmartObject Definitionを作り、スロットを足して位置と向きを座面に合わせます。立つ位置は、入口の注釈（Entrance）で置きます。
+2. SmartObject Definitionを作り、スロットを足して位置と向きを座面に合わせます。立つ位置は、入口のアノテーション（Entrance）で置きます。
 3. BehaviorDefinitionにGameplayBehaviorの定義を足して、座るモンタージュと`ActivityTags`を設定します。
-4. アクタに`SmartObjectComponent`を付けて、定義を指定します。
+4. アクターに`SmartObjectComponent`を付けて、定義を指定します。
 5. AI側は、検索 → `MarkSlotAsClaimed` → `Move To And Use Smart Object With Gameplay Behavior`の順に呼びます。
 
 StateTreeで書きたい場合は、GameplayInteractionsを有効にします。スキーマ"Gameplay Interactions"の[StateTree](StateTree.md)を作って、定義に指定してあげます。
@@ -56,7 +56,7 @@ BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約
 
 ## World Partitionで遠くのものも見つける
 
-コンポーネントの`bCanBePartOfCollection`（デフォルトfalse）をtrueにします。常時ロードの場所に`SmartObjectPersistentCollection`を置いて、コレクションのビルダーを実行してください。こうすると、アクタがアンロードされても予約状態が残ります。
+コンポーネントの`bCanBePartOfCollection`（デフォルトfalse）をtrueにします。常時ロードの場所に`SmartObjectPersistentCollection`を置いて、コレクションのビルダーを実行してください。こうすると、アクターがアンロードされても予約状態が残ります。
 
 ## 予約したのに奪われる
 
@@ -68,9 +68,9 @@ BP関数ライブラリのPython名は`unreal.SmartObjectLibrary`です。予約
 
 **クライアントにはSubsystemがありません。** サーバーで決めて、結果をレプリケートしてあげます。また、**BehaviorDefinitionの無いスロットは、予約できても使用中にできません。**
 
-タグの合成方針は、デフォルトがOverrideです。スロットに1つでもタグを入れると、定義側のタグは無視されます。両方使いたい場合はCombineにしてください。プロジェクト設定を変えても、既存アセットは変わりません。
+タグのまとめ方（ポリシー）は、デフォルトがOverrideです。スロットに1つでもタグを入れると、定義側のタグは無視されます。両方使いたい場合はCombineにしてください。プロジェクト設定を変えても、既存アセットは変わりません。
 
-登録されないときは、次の所を見てみましょう。定義の検証に失敗したオブジェクトは黙って登録されないので、ログの`LogSmartObject`を確認します。`ai.smartobject.DisableRuntime`が有効な場合も、何も登録されません。
+登録されないときは、次の所を見てみましょう。定義の検証に失敗したオブジェクトはエラーも出ずに登録されないので、ログの`LogSmartObject`を確認します。`ai.smartobject.DisableRuntime`が有効な場合も、何も登録されません。
 
 ほかに、`CanBeClaimed`は事前条件を評価しません。検証フィルタはCDOの値が使われるので、派生クラスを作って設定します。UE4・UE5初期の名前のClaim / Use / Releaseは、`MarkSlotAsClaimed` / `MarkSlotAsOccupied` / `MarkSlotAsFree`になっています。
 

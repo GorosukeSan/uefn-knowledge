@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Verse`
 
 ## 使い方
-v44.10のFortniteでは、乗り物の[fort_vehicle](../../Fortnite/fort_vehicle/README.md)と、相棒の[equipped_sidekick_component](../../Fortnite/equipped_sidekick_component/README.md)が実装しています。関数ではなく変数なので、`set`で書き換えます。
+v44.10のFortniteでは、乗り物の[fort_vehicle](../../Fortnite/fort_vehicle/README.md)と、サイドキックの[equipped_sidekick_component](../../Fortnite/equipped_sidekick_component/README.md)が実装しています。関数ではなく変数なので、`set`で書き換えます。
 
 （型チェック済み・v44.10）
 ```verse

@@ -46,7 +46,7 @@ player_count_component<public> := class<final_super>(component):
             Print("参加中: {Playspace.GetPlayers().Length}")
 ```
 
-サブスクライブしてから`ShowCount()`を呼んでいるのは、`PlayerAddedEvent`が、サブスクライブする前から居た人の分は来ないためです。最初から居る人は`GetPlayers()`で拾い、後から来る人はイベントで拾います。この2つの間に`Sleep`などの待ちを挟むと、その間に入った人を落とします。
+サブスクライブしてから`ShowCount()`を呼んでいるのは、`PlayerAddedEvent`は、サブスクライブする前から居た人の分が届かないためです。最初から居る人は`GetPlayers()`で拾い、後から来る人はイベントで拾います。この2つの間に`Sleep`などの待ちを挟むと、その間に入った人を取りこぼします。
 
 ラウンドのある島では、`fort_playspace`を変数に入れてラウンドをまたいで使い続けず、ラウンドが始まるたびに取り直してください（[参加とラウンド](../../../uefn/04_Gameplay_Platform/PlayerJoinAndRoundLifecycle.md)）。
 

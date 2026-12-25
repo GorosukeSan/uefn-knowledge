@@ -116,5 +116,5 @@ text_button_base<native><public> := class<abstract><epic_internal>(widget):
 | `GetText` | 今の文字を`string`で返す。 |
 
 ## 関連
-- [確認の画面](../../../uefn/06_Samples/DialogBox.md)
+- [会話ウィンドウのサンプル](../../../uefn/06_Samples/DialogBox.md)
 - [player_ui（メニューを出して閉じる）](../../UnrealEngine/player_ui/README.md)

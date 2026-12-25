@@ -27,7 +27,7 @@ if (ActivateResult?):
 ```verse
 using { /Verse.org/Simulation }
 
-# 起動を受け付ける class。ボタンの処理から OnPressed、ラウンドの処理（suspends の文脈）から WaitForReady を呼ぶ
+# 起動を受け付ける class。ボタンの処理から OnPressed、ラウンドの処理（suspends の関数）から WaitForReady を呼ぶ
 activation_manager<public> := class:
     ReadyEvent<public>:event(logic) = event(logic){}
 
@@ -61,9 +61,9 @@ activation_manager<public> := class:
 こういう関数を`if (T := Entity.QueryX(Agent)?)`のように呼ぶと3512になります。`Result := Entity.QueryX(Agent)`と通常の文で受けてから、`if (T := Result?)`にしましょう。
 
 ### 2. no_rollbackを含む処理は「成功イベント」側で行う
-開始時のハンドラのように`<transacts>`を求められるコールバックでは、判定だけにします。ロールバックできない本処理は、`SucceededEvent`のような成功・完了イベントをサブスクライブした側で行ってあげましょう。
+開始時のハンドラのように`<transacts>`を求められるコールバックでは、判定だけにします。ロールバックできない処理の本体は、`SucceededEvent`のような成功・完了イベントをサブスクライブした側で行ってあげましょう。
 
-`interactable_component`には、始まったときの`StartedEvent`と、完了したときの`SucceededEvent`があります。長押し（InteractDurationが0より大きい設定）では、この2つは別のタイミングで発火します。完了時の処理は、`OnStarted`や`StartedEvent`ではなく`SucceededEvent`に置いてください。
+`interactable_component`には、始まったときの`StartedEvent`と、完了したときの`SucceededEvent`があります。長押し（InteractDurationが0より大きい設定）では、この2つは別のタイミングで呼ばれます。完了時の処理は、`OnStarted`や`StartedEvent`ではなく`SucceededEvent`に置いてください。
 
 ### 3. 指定子の組み合わせ
 `<suspends>`と`<decides>`は一緒に付けられません（3656）。待ってから成否を返したい関数は、logicや`?T`、resultを返してあげます。`if (X := Event.Await())`のように、`<suspends>`の呼び出しをifの条件に書くのも3512なので、先にローカルに受けてから判定します。並べる順番は`<decides><transacts>`が慣例です。
@@ -72,9 +72,9 @@ activation_manager<public> := class:
 
 失敗コンテキストの中で装備中のitemを見たい場合は、`FindItems(item_component)`で集めたentityから`GetComponent[item_component]`を取り、`IsEquipped[]`で絞ります。`FindItems`も`IsEquipped`も`<reads>`なので、条件の中で呼べます。`player.IsActive`のような、`<reads><decides>`の読み取り専用の失敗関数もあります。
 
-`do:`ブロックの中には失敗する式を書けないので、forのジェネレータ節やifへ移してあげましょう。
+`do:`ブロックの中には失敗する可能性がある式を書けないので、forの条件やifの条件へ移してあげましょう。
 
-### 4. 生成する処理は非decidesの関数にして、optionで返す
+### 4. 生成する処理は`<decides>`を付けない関数にして、optionで返す
 `AddEntities`でのエンティティ追加や、`Use`でのアビリティ使用は取り消せません。条件に置くのは`CanUse[...]`のような判定だけにして、本体は条件の外で呼びます。何かを作る関数は`SpawnItem():?item_component`のように、decidesを付けずにoptionを返す形がオススメです。
 
 ### 5. 公式ドキュメント（Book of Verse）による補足
@@ -86,16 +86,16 @@ activation_manager<public> := class:
 
 varを読むには`<reads>`、setするには`<reads><writes>`（実質`<transacts>`）が必要です。`<computes>`の関数からはvarを読めません。エフェクトが足りないというエラーは、まずここを疑ってみましょう。
 
-失敗はifの条件が、suspendsは`spawn{}`が吸収してくれます。`option{}`は失敗を値に変えます。
+失敗する可能性がある式はifの条件に、`<suspends>`の呼び出しは`spawn{}`の中に書けば、`<decides>`や`<suspends>`の付いていない関数からも使えます。`option{}`は、失敗したかどうかを値に変えます。
 
 関数型は、エフェクトが少ない方がサブタイプになります。`<computes>`の関数は`<transacts>`や`<computes><decides>`の型に代入できますが、逆は3509です。条件で関数の値を選ぶとエフェクトは両方を合わせたものになるので、片方が`<decides>`なら呼び出しに`[]`が要ります。コールバックの引数を`<transacts><decides>`と広めに宣言しておくと、純粋な関数も失敗する関数も渡せます。
 
 ```verse
 using { /Verse.org/Simulation }
 
-# 関数を受け取り、失敗した要素を落として変換する（module 直下に置く）
+# 関数を受け取り、失敗した要素を除いて変換する（module 直下に置く）
 KeepMapped<public>(Values:[]int, Fn(:int)<transacts><decides>:int):[]int =
-    for (V : Values, R := Fn[V]) do R      # 失敗した要素は結果から落ちる
+    for (V : Values, R := Fn[V]) do R      # 失敗した要素は結果に入らない
 
 # 偶数なら半分にする。奇数では失敗する
 HalfIfEven<public>(V:int)<computes><decides>:int =
@@ -116,14 +116,14 @@ mapper_demo<public> := class:
 
 `<converges>`はネイティブ関数、抽象メソッド、型シグネチャ専用です。自作の関数の実装には付けられないので、digestに出てくる`<converges>`は真似しないようにしましょう。
 
-deferの中では、suspendsや失敗する式、`return`が使えません（→ [deferによる後片付けの一元化](DeferCleanup.md)）。公開した関数のエフェクトを後から変えるときの規則は、[公開後の互換性の規則](PublishCompatibilityRules.md)を見てください。
+deferの中では、suspendsの呼び出しや失敗する可能性がある式、`return`が使えません（→ [deferによる後片付けの一元化](DeferCleanup.md)）。公開した関数のエフェクトを後から変えるときの規則は、[公開後の互換性の規則](PublishCompatibilityRules.md)を見てください。
 
 ### 6. 指定子のない関数はno_rollback
-指定子を付けていない自作関数をifの条件から呼ぶと、3512「no_rollbackの効果を持つ関数を呼んでいる」になります。同じ場所でも、`<transacts>`を付けた関数や`<decides><transacts>`の関数なら通ります。つまり、指定子なしはno_rollbackです。
+指定子を付けていない自作関数をifの条件から呼ぶと、3512（no_rollbackのエフェクトを持つ関数を呼んでいる、というエラー）になります。同じ場所でも、`<transacts>`を付けた関数や`<decides><transacts>`の関数なら通ります。つまり、指定子なしはno_rollbackです。
 
-そのため、失敗コンテキストやclassの`block:`から呼ぶ関数には、`<transacts>`をはっきり書いておきましょう。`event.Signal`や`playable.Play`のような指定子なしの標準APIも、`<transacts>`の関数や失敗コンテキストの中では呼ばない前提で組みます。
+そのため、失敗コンテキストやclassの`block:`から呼ぶ関数には、`<transacts>`をはっきり書いておきましょう。`event.Signal`や`playable.Play`のような指定子なしの標準APIも、`<transacts>`の関数や失敗コンテキストの中では呼ばないように書きます。
 
-指定子を付けると、同じ系統の部分だけが置き換わります。例えば`<reads>`を付けると、writesとallocatesは外れます。
+指定子を付けると、デフォルトのエフェクトのうち、その指定子に関係する部分だけが置き換わります。例えば`<reads>`を付けると、writesとallocatesは外れます。
 
 Book of Verseには、指定子なしを`<transacts>`相当（失敗しない）とする記述もあります。ただ、v43.00のビルドではno_rollback扱いで3512になります。`<transacts>`は省略しないでください。
 
@@ -158,7 +158,7 @@ energy_state<public> := class:
 （型チェック済み・v44.00）
 
 ### 8. componentの付与（`AddComponents`）もno_rollback
-強化の処理で`if (Entity.AddComponents(…))`のように付与を条件に入れると、エラーになります。普通の分岐に組み替えて、失敗してもいい判定は別の変数で行ってください。状態を変える処理は、失敗する可能性がある条件の中に置かないようにします。
+強化の処理で`if (Entity.AddComponents(…))`のように付与を条件に入れると、エラーになります。条件の外で付与してから分岐する形に直して、失敗してもいい判定は別の変数で行ってください。状態を変える処理は、失敗する可能性がある条件の中に置かないようにします。
 
 結果を返す自作のヘルパーがno_rollbackになっている場合も、ifの条件で呼ぶと3512です。先に結果を変数で受けてから判定しましょう。
 
@@ -215,20 +215,20 @@ overrideは、`<predicts>`でない親の関数を`<predicts>`の子でoverride�
 
 `var X<predicts>`にできる型は、int、float、logic、enum、`?T`、`vector3`、`transform`、`?entity`、自分のクラス（`class<computes>`を含む）への参照、structです。クラスの参照を同期しても、参照先の`<predicts>`でないフィールドまでは同期されません。`[]T`、`[K]V`、stringは3502「not supported yet」になります。
 
-`<predicts>`の関数の中では、普通のvarは書くだけでなく読むこともできません。`Sleep`、`GetSimulationElapsedTime`、`spawn`、`entity.AddComponents`、`(super:)OnBeginSimulation()`も3512です。`entity{}`や自分のclass、普通のstructの生成も同じです（`struct<predicts>`は生成できます）。普通のvarに触る処理は`dictate:`の中に入れてください。
+`<predicts>`の関数の中では、普通のvarは書くだけでなく読むこともできません。`Sleep`、`GetSimulationElapsedTime`、`spawn`、`entity.AddComponents`、`(super:)OnBeginSimulation()`も3512です。`entity{}`や自分のclass、普通のstructの生成も同じです（`struct<predicts>`は生成できます）。普通のvarを読み書きする処理は`dictate:`の中に入れてください。
 
 ifから呼ぶ自作の`<predicts>`関数には、`<transacts>`を付けてください。`<predicts>`のみや`<predicts><decides>`だとno_rollback扱いで、ifの条件から呼ぶと3512「has the 'no_rollback' effect」になります。`<predicts><decides><transacts>`を`if (F[])`で、`<predicts><transacts>:logic`を`if (F()?)`で呼ぶのは通ります。状態を変えない判定でも`<transacts>`が必要です。標準APIの`Floor[]`などは、そのままifの中で使えます。
 
-`dictate:`は、ifの中、入れ子、波かっこの`dictate { … }`の形、ifの条件の中にも書けます。中では`spawn`も普通のvarの書き込みもできます。ただし値は返さないので、`X := dictate: …`は3510です。抜けた後に普通のvarを読むと3512、`<computes>`の関数の中に書いても3512になります。
+`dictate:`は、ifの中、ネストした中、波かっこの`dictate { … }`の形、ifの条件の中にも書けます。中では`spawn`も普通のvarの書き込みもできます。ただし値は返さないので、`X := dictate: …`は3510です。抜けた後に普通のvarを読むと3512、`<computes>`の関数の中に書いても3512になります。
 
 入力は、`GetInputEvents(Action).BeginDetectEvent.Subscribe(Handler)`に`<predicts>`のハンドラ（`(Payload:tuple(player, logic))<predicts>:void`）を直接渡せます。`input_events`のイベントがv44.10で`<predicts>`になっているためです。
 
 #### 9-3. 予測される範囲と書き方
 予測されるのは、`/Verse.org/Input`の入力イベントと、`TickEvents.PrePhysics`や`PostPhysics`にSubscribeした`<predicts>`のメンバー関数です。サーバーのループから呼んだ`<predicts>`関数は、クライアントでは動きません。
 
-メッシュのオーバーラップ、仕掛けのイベント、仕掛けの操作はサーバーだけで動きます。仕掛けの参照は普通のフィールドに置いて、`dictate:`の中で使ってください。v44.10の時点では、カスタム入力アクションと予測カメラは使えません。島のEnable Physics (Beta)がOnだと、`<predicts>`は無効になります。
+メッシュのオーバーラップ、デバイスのイベント、デバイスの操作はサーバーだけで動きます。デバイスの参照は普通のフィールドに置いて、`dictate:`の中で使ってください。v44.10の時点では、カスタム入力アクションと予測カメラは使えません。島のEnable Physics (Beta)がOnだと、`<predicts>`は無効になります。
 
-transformは、Fortniteキャラクターのルートと、ほかの物に追従するentityは読むだけです。`keyframed_movement_component`を持つentityと、アクターや仕掛けに追従するものは、読むことも書くこともできません。
+transformは、Fortniteキャラクターのルートと、ほかの物に追従するentityは読むだけです。`keyframed_movement_component`を持つentityと、アクターやデバイスに追従するものは、読むことも書くこともできません。
 
 できない操作をすると、クライアントはその行で止まってログにエラーが出ます。同期していないentityの場合は、エラーも出ずに止まります。どちらもサーバー側は動くので、「予測が効いていない」ように見えます。
 
@@ -251,7 +251,7 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 #### 9-4. 実行時の動き
 まず、クライアントが1つの場合です。クライアントで動くのは、入力イベントと`TickEvents.PrePhysics`にSubscribeした`<predicts>`関数です。サーバーのループなどから呼んだ`<predicts>`関数、`dictate:`の中、そこから`spawn`した処理は、クライアントでは動きません。
 
-サーバーとクライアントが同じ`<predicts>`のvarを書き合うと、普通の実行順どおりサーバーの値が確定して、クライアントはそれに置き換わります。予測で書いた値が後から上書きされることはあっても、サーバー側の値が予測の値にロールバックされることはありません。
+サーバーとクライアントの両方が同じ`<predicts>`のvarに書くと、サーバーでの実行順どおりに値が確定して、クライアントはそれに置き換わります。予測で書いた値が後から上書きされることはあっても、サーバー側の値が予測の値に置き換わることはありません。
 
 予測で`+= 1`、サーバーだけで`+= 10`のように重ねても、予測の分が二重に足されることはありません。クライアントには「サーバーで確定した値＋まだ確定していない自分の入力」が表示されます。
 
@@ -259,20 +259,20 @@ transformは、Fortniteキャラクターのルートと、ほかの物に追従
 
 入力がある間は、tickの予測コードもくり返し走ります。そのため、回数を数える処理やログを予測コードに置くと、クライアント側では数が合わなくなります。数に意味があるものは`dictate:`の中に置いてください。
 
-次は、PCとSwitch 2の2人の場合です。自分の端末では、他のプレイヤーの入力のハンドラも動きます。他人の入力はサーバー経由で届き、届いたフレームから実行し直して反映するので、自分の入力より遅れて出ます（このときは約60 msでした）。
+次は、PCとSwitch 2の2人の場合です。自分の端末では、他のプレイヤーの入力のハンドラも動きます。他人の入力はサーバー経由で届き、届いたフレームから実行し直すので、自分の入力より遅れて反映されます（このときは約60 msでした）。
 
 2人が同じ`<predicts>`のvarに同時に足しても、数え落としや二重の加算はありませんでした。見た目は、自分の操作が早く反応して、相手の操作はスムージングがかかったように動きます。
 
-ゲームが終わって始め直されると（2人目が観戦画面から入り直したときに起きました）、仕掛けの`OnBegin`はもう一度走りますが、componentの`OnBeginSimulation`は走り直しませんでした。同じプレイヤーの`PlayerAddedEvent`が2回届いて、入力が二重につながることもありました。入力をつなぐときは、プレイヤーごとに「つないだかどうか」を覚えておきましょう。
+ゲームが終わって始め直されると（2人目が観戦画面から入り直したときに起きました）、デバイスの`OnBegin`はもう一度走りますが、componentの`OnBeginSimulation`は走り直しませんでした。同じプレイヤーの`PlayerAddedEvent`が2回届いて、入力が二重につながることもありました。入力をつなぐときは、プレイヤーごとに「つないだかどうか」を覚えておきましょう。
 
-設計するときは、プレイヤーごとに違う値をクライアントだけに残す書き方は無い、と考えてください。公式ドキュメントでは、サーバーは、サブスクライブした物と`<predicts>`フィールドでたどれる物のうち、そのプレイヤーの範囲にある物を同期するとされています。プレイヤーごとに違う位置にしたいものは、プレイヤーごとに別のentity（や値）をサーバー側で持ちます。
+設計するときは、プレイヤーごとに違う値を、クライアントだけに持たせる書き方は無いと考えてください。公式ドキュメントでは、サーバーは、サブスクライブした物と`<predicts>`フィールドでたどれる物のうち、そのプレイヤーの範囲にある物を同期するとされています。プレイヤーごとに違う位置にしたいものは、プレイヤーごとに別のentity（や値）をサーバー側で持ちます。
 
 #### 9-5. 予測側からtransformを読み書きするときの規則
 v44.10のdigestでは、`GetGlobalTransform`と`SetGlobalTransform`の説明に、`<predicts>`のコードからクライアントで呼んだときの規則が書かれています。
 
 クライアントの`<predicts>`からは、transform_componentを新しく足せません。予測で動かすentityには、サーバーで組み立てるときなど、`<predicts>`の外でtransform_componentを付けておきましょう。
 
-クライアントで`SetGlobalTransform`を呼ぶと手元のコピーだけが動き、後から複製された値で確定か補正がされます。キャラクターの移動のようにScene Graphの外が動かしているtransformは、クライアントから書いても受け付けられません（digestの説明、v44.10）。
+クライアントで`SetGlobalTransform`を呼ぶと手元のコピーだけが動き、その後、サーバーからレプリケートされた値で確定するか、補正されます。キャラクターの移動のようにScene Graphの外が動かしているtransformは、クライアントから書いても受け付けられません（digestの説明、v44.10）。
 
 自分か祖先がentity以外のoriginに従っているtransformは、`<predicts>`からの読み書きを拒否されます。再シミュレーションで、そのoriginをロールバックできないためです。
 

@@ -14,7 +14,7 @@ using { /Verse.org/Simulation }
 elimination_score := class:
     var Points:[agent]int = map{}
 
-    # 返り値は、要らなくなったら Cancel する
+    # 戻り値は、要らなくなったら Cancel する
     Watch(Character:fort_character):cancelable =
         Character.EliminatedEvent().Subscribe(OnEliminated)
 

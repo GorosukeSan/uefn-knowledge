@@ -273,7 +273,7 @@ wildlife_spawner_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | `Enable` | 有効にする。 |
 | `Disable` | 無効にする。無効の間の`Spawn`は何も出さない（v44.00）。 |
-| `Reset` | *Total Spawn Count*（出した数の合計）の数えを戻す。 |
+| `Reset` | *Total Spawn Count*（出した数の合計）のカウントを0に戻す。 |
 | `Spawn` | 動物を1頭出す。上限を超えるときは、いちばん古い動物が倒される。 |
 | `Despawn` | 出ている動物を消す。渡した人が倒したことになる。 |
 | `DestroySpawner` | デバイスそのものを壊す。渡した人が壊したことになる。 |

@@ -11,7 +11,7 @@ Verseには似た働きの`event`もあります。違いは「だれに届く�
 | | `scene_event` | [event](../event/README.md) |
 | --- | --- | --- |
 | 届く相手 | 階層で上か下にいるcomponent全部 | そのeventを知っていて、`Await`か`Subscribe`をした相手 |
-| 受け取り方 | `OnReceive`を上書きする | `Await()`で待つか、`Subscribe()`で関数を登録する |
+| 受け取り方 | `OnReceive`をオーバーライドする | `Await()`で待つか、`Subscribe()`で関数を登録する |
 | 途中で止める | `true`を返すと、その先の`entity`へ進まない | できない |
 | 送った結果 | だれかが引き受けたかが`logic`で返る | 返らない |
 
@@ -76,8 +76,8 @@ coin_box_component<public> := class<final_super>(component):
 ## 送り方の選び方
 | 送り方 | 届く範囲 | 向いている知らせ |
 | --- | --- | --- |
-| [entity.SendUp](../entity/README.md) | 自分の`entity`、親、その親 … | 部品から、まとめ役への報告 |
-| [entity.SendDown](../entity/SendDown.md) | 自分の`entity`と、子孫すべて | まとめ役から、部品への合図 |
+| [entity.SendUp](../entity/README.md) | 自分の`entity`、親、その親 … | 部品から、親への報告 |
+| [entity.SendDown](../entity/SendDown.md) | 自分の`entity`と、子孫すべて | 親から、部品への合図 |
 | [component.SendDown](../component/README.md) | そのcomponentだけ | 相手が決まっている依頼 |
 
 `SendDirect`という名前の関数は、v44.10のdigestにはありません。1つの相手へ直接渡したいときは、`component.SendDown`を使います。

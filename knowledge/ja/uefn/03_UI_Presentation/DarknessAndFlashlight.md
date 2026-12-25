@@ -22,7 +22,7 @@
 
 ### 2. エディタで暗闇を確かめるには、仮の空を一時的に隠す
 
-エディタの太陽と空は、レベルに保存されない仮の`DaySequenceActor`が持っていて、アクタの一覧には出てきません。Pythonの`unreal.ObjectIterator(unreal.SceneComponent)`でその中の部品を探し、`set_visibility(False, False)`にして撮ります。撮り終わったら戻してください。
+エディタの太陽と空は、レベルに保存されない仮の`DaySequenceActor`が持っていて、アクターの一覧には出てきません。Pythonの`unreal.ObjectIterator(unreal.SceneComponent)`でその中の部品を探し、`set_visibility(False, False)`にして撮ります。撮り終わったら戻してください。
 
 明るさは、本番と同じカンデラと角度のスポットライトを仮に置いて、撮り比べます。**仮のライトは保存前に必ず消してください**。`CaptureEditorViewport`では、露出の補正値0と2の違いが画像に出ました。
 

@@ -16,7 +16,7 @@ purchase_result := enum:
     InsufficientFunds
     InvalidItem
     SaveFailed
-    PurchasedButNotApplied      # 後段だけ失敗しても購入は取り消さない
+    PurchasedButNotApplied      # 後の処理だけ失敗しても購入は取り消さない
 ```
 
 終了の理由も、`finish_reason := enum{Completed, Aborted}`のようにします。
@@ -31,7 +31,7 @@ purchase_result<public> := enum:
     Purchased
     AlreadyOwned
     InsufficientFunds
-    PurchasedButNotApplied      # 後段だけ失敗しても購入は取り消さない
+    PurchasedButNotApplied      # 後の処理だけ失敗しても購入は取り消さない
 
 # 購入を受け付ける class。購入ボタンの処理から OnBuyPressed を呼ぶ
 shop<public> := class:
@@ -51,7 +51,7 @@ shop<public> := class:
         else:
             purchase_result.PurchasedButNotApplied
 
-    # 後段の処理（装備など）。ここでは成否だけを返す
+    # 購入した後の処理（装備など）。ここでは成否だけを返す
     TryApply<public>(ItemID:int)<decides><transacts>:void =
         ItemID >= 0
 
@@ -110,17 +110,17 @@ round_setup<public> := class:
 ### 3. 未設定はoption
 `var Limit:?int = false`のようにします。0や-1のような特別な値は使いません。
 
-### 4. プレイヤーごとの状態は参加時に作り、参照は失敗式にする
+### 4. プレイヤーごとの状態は参加時に作り、参照は失敗する可能性がある式にする
 状態を作るのは、参加したときの1か所だけにします。参照は`State[Player]`で失敗させて、呼ぶ側で扱ってもらいます。参照するたびにデフォルト値を作るのは避けてください。
 
-### 5. 必須の依存はダミーで初期化して`or Err()`で表明する（任意）
+### 5. 必須のcomponentはダミーで初期化して、取れなければ`or Err()`で止める（任意）
 ```verse
 var Manager:manager_component = manager_component{Entity := entity{}}
 OnBegin():void =
     set Manager = Entity.GetComponent[manager_component] or Err("manager_component is missing")
 ```
 
-この形だと、使うたびにoptionを外す手間が省けます。ただし`Err`は失敗とは違って、ロールバックすることも捕まえることもできない実行時エラーです（digestの説明は「Verseランタイムを止める」）。本番では慎重に使って、使う場合はメッセージで原因を追えるようにしておきましょう。
+この形だと、使うたびにoptionを外す手間が省けます。ただし`Err`は失敗とは違って、ロールバックすることも、受け止めて処理を続けることもできない実行時エラーです（digestの説明は「Verseランタイムを止める」）。本番では慎重に使って、使う場合はメッセージで原因を追えるようにしておきましょう。
 
 spawnしたタスクの中で呼んでも、そのタスクだけでは済みません。v44.10のセッションでは、呼び出し元と、同じデバイスから先にspawnしていた別のタスクも、`defer`を実行せずに止まりました（[並行処理の規則](ConcurrencyRules.md)の10）。
 
@@ -176,4 +176,4 @@ round_rules<public> := class:
 - [セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)
 - [クラスの初期化](ClassInitialization.md)
 - [UEFNバージョン更新時のVerse API移行](VersionMigration.md)
-- [失敗式の小さなイディオム](FailableIdioms.md)
+- [失敗する可能性がある式の定番の書き方](FailableIdioms.md)

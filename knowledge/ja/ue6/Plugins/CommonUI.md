@@ -5,7 +5,7 @@
 
 ## 何をするものか
 
-CommonUIは、「活性化ウィジェット」の階層で入力・フォーカス・戻る操作を管理します。**活性化ウィジェット**（`UCommonActivatableWidget`）は画面やポップアップの単位で、活性化している所だけが入力を受けます。
+CommonUIは、「Activatable Widget」の階層で入力・フォーカス・戻る操作を管理します。**Activatable Widget**（`UCommonActivatableWidget`）は画面やポップアップの単位で、アクティブになっている所だけが入力を受けます。
 
 画面はスタックに積んだり、キューで順番に出したりできます。そして入力ルーターが、戻るボタンやショートカットを、いま前面にある画面に届けてくれます。
 
@@ -21,7 +21,7 @@ CommonUIは、「活性化ウィジェット」の階層で入力・フォーカ
 2. プロジェクト設定のGame Viewport Client Classを`CommonGameViewportClient`（か派生）にします。
 3. Common Input Settingsの`InputData`に`UCommonUIInputData`派生（決定と戻るのアクション）を、`PlatformInput`にキーアイコンの`ControllerData`を設定します。
 4. Enhanced Inputで動かすなら、`bEnableEnhancedInputSupport`をtrueにして再起動します。
-5. HUDのルートになる活性化ウィジェット（`bAutoActivate`をtrue）に`UCommonActivatableWidgetStack`を置き、画面はそこへ追加します。
+5. HUDのルートになるActivatable Widget（`bAutoActivate`をtrue）に`UCommonActivatableWidgetStack`を置き、画面はそこへ追加します。
 
 ### メニューを開いて、閉じたら元に戻す（C++）
 
@@ -42,47 +42,47 @@ MenuStack->AddWidget<UPauseMenu>(PauseMenuClass);
 
 ポーズメニューをスタックに積んで開く例です。`GetDesiredInputConfig`でUIだけの入力モードを指定して、フォーカスの行き先はResumeButtonにしています。
 
-`bIsBackHandler`をtrueにしておくと、戻る操作で自分を非活性化します。スタックから外れて、前の入力設定に戻るというわけです。
+`bIsBackHandler`をtrueにしておくと、戻る操作で自分を非アクティブにします。スタックから外れて、前の入力設定に戻るというわけです。
 
 ### よく使う設定
 
 | 項目 | デフォルト | 使い方 |
 |---|---|---|
-| `bAutoActivate` | false | 構築時に活性化する |
+| `bAutoActivate` | false | 構築時にアクティブにする |
 | `bIsBackHandler` | false | 戻る操作を受ける |
 | `bIsModal` | false | 親の操作を止めるモーダル |
 | `bAutoRestoreFocus` | false | 戻ったとき前のフォーカスを復元 |
-| `InputMapping` | なし | 活性化中だけEIのIMCを足す（EI連携が有効なとき） |
+| `InputMapping` | なし | アクティブな間だけEnhanced InputのIMCを足す（Enhanced Inputとの連携が有効なとき） |
 
 `FUIInputConfig`のデフォルトは、UIのみ（Menu）です。
 
-アクションバーに画面固有の操作を出したい場合は、`RegisterUIActionBinding`で登録して`UCommonBoundActionBar`を置きます。表示されるのは、活性化している階層上の登録だけです。
+アクションバーに画面固有の操作を出したい場合は、`RegisterUIActionBinding`で登録して`UCommonBoundActionBar`を置きます。表示されるのは、アクティブな階層上の登録だけです。
 
 ### 入力の種類で表示を切り替える
 
-`UCommonInputSubsystem`の`GetCurrentInputType`と`OnInputMethodChanged`を使います。高速な切り替えは保護されていて、デフォルトで3秒に30回を超えると1秒の冷却が入ります。
+`UCommonInputSubsystem`の`GetCurrentInputType`と`OnInputMethodChanged`を使います。短い時間に切り替わりすぎないように制限があり、デフォルトでは3秒に30回を超えると1秒のクールダウンが入ります。
 
 ### 調べる道具
 
-ExperimentalのCommonUIToolset（エディタ専用）を有効にすると、MCPからPIE中の活性化の階層・フォーカス・有効なバインドを読めます。イベントの記録や、画面に枠線を重ねる表示もあります。
+ExperimentalのCommonUIToolset（エディタ専用）を有効にすると、MCPからPIE中のActivatable Widgetの階層・フォーカス・有効なバインドを読めます。イベントの記録や、画面に枠線を重ねる表示もあります。
 
 コンソールでは`CommonUI.DumpActivatableTree`と`CommonUI.DumpInputConfig`です。
 
 ## 仕組み
 
-ルーターは、ビューポートに出ている活性化ウィジェットの中で、最も手前にあるものをルートにします。非常駐（`bIsPersistent`がfalse）の操作は、ルートから最も深い活性化ウィジェットまでの経路上にあるものだけが反応します。
+ルーターは、ビューポートに出ているActivatable Widgetの中で、最も手前にあるものをルートにします。`bIsPersistent`がfalseの操作は、ルートから最も深いActivatable Widgetまでの経路上にあるものだけが反応します。
 
-`GetDesiredInputConfig`を返す画面は、活性化中だけ入力モードが適用されます。返さない画面では、入力モードは変わりません。なお、ウィジェットコンポーネントの画面空間に置いた場合も、活性化階層のルートになります。
+`GetDesiredInputConfig`を返す画面は、アクティブな間だけ入力モードが適用されます。返さない画面では、入力モードは変わりません。なお、ウィジェットコンポーネントの画面空間に置いた場合も、Activatable Widgetの階層のルートになります。
 
-スタックの最上段が非活性化すると自動で取り除かれて、下の画面が活性になります。
+スタックの一番上の画面が非アクティブになると自動で取り除かれて、下の画面がアクティブになります。
 
 ボタンのAcceptキーの扱いは`CommonButtonAcceptKeyHandling`で決まります。C++のデフォルトは`Ignore`です。一方、Blankテンプレートから新規作成したプロジェクトには`TriggerClick`が書かれます。移行したプロジェクトでは、挙動が違うことがあります。
 
 ## 落とし穴
 
-ビューポートクライアントが未設定だと、「CommonGameViewportClientを使っていない」というエラーがPIEのたびに出ます。この状態ではUIの入力が正しく届きません。CVar `CommonUI.Debug.CheckGameViewportClientValid=0`で黙らせても直らないので、設定の方を直してください。
+ビューポートクライアントが未設定だと、「CommonGameViewportClientを使っていない」というエラーがPIEのたびに出ます。この状態ではUIの入力が正しく届きません。CVar `CommonUI.Debug.CheckGameViewportClientValid=0`でエラーを出ないようにしても直らないので、設定の方を直してください。
 
-活性化ウィジェットは、デフォルトでは非活性です。ビューポートに追加しただけでは活性化しないので、`ActivateWidget`を呼ぶか、スタックに積みます。
+Activatable Widgetは、デフォルトでは非アクティブです。ビューポートに追加しただけではアクティブにならないので、`ActivateWidget`を呼ぶか、スタックに積みます。
 
 `Menu`モード中は、ゲーム側の入力が止まります。操作が効かなくなったら入力設定を疑いましょう。
 

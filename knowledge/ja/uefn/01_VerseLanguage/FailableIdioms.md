@@ -1,13 +1,13 @@
-# 失敗式の小さなイディオム（logic 化・デフォルト値・map 操作・変化検知）
+# 失敗する可能性がある式の定番の書き方（logic 化・デフォルト値・map 操作・変化検知）
 
 > 要約: 失敗する可能性がある式の結果をlogicにしたい、失敗したらデフォルト値にしたい、mapから1件だけ消したい、値が変わったときだけ通知したい。そんなときの書き方をまとめています。
 > 対象: UEFN v43.00
 
-Verseでは、整数の除算や剰余、丸め（`Quotient[]`、`Mod[]`、`Floor[]`、`Round[]`）、mapの参照や代入が失敗式です。そのままでは値として使えないので、よく使う受け方を順番に見ていきましょう。
+Verseでは、整数の除算や剰余、丸め（`Quotient[]`、`Mod[]`、`Floor[]`、`Round[]`）、mapの参照や代入が、失敗する可能性がある式です。そのままでは値として使えないので、よく使う受け方を順番に見ていきましょう。
 
 また、v43.00の時点では、mapから1件だけ削除するAPIはありません。
 
-## 1. 失敗式をlogicにするときは`logic{}`
+## 1. 失敗する可能性がある式をlogicにするときは`logic{}`
 ```verse
 Moved := logic{Character.TeleportTo[Pos, Rot]}
 Unchanged := logic{Previous = Current}
@@ -17,7 +17,7 @@ if (not Unchanged?):
 
 `if (式) then true else false`とは書きません。logicの判定は`X?`か`not X?`で、`X = false`とも書きません。等しくないことは`X <> Y`です。
 
-## 2. 失敗式にデフォルト値を付けるのは`or`
+## 2. 失敗する可能性がある式にデフォルト値を付けるのは`or`
 ```verse
 Minutes := Floor[Seconds / 60.0] or 0
 Rest := Mod[Total, 60] or 0
@@ -34,7 +34,7 @@ using { /Verse.org/Simulation }
 
 # 残り時間の表示文字列を作る class。UI を更新する処理から呼ぶ
 time_text_builder<public> := class:
-    # 失敗しうる計算（Floor / Mod / Round / Quotient）に or でデフォルト値を付ける。if は要らない
+    # 失敗する可能性がある計算（Floor / Mod / Round / Quotient）に or でデフォルト値を付ける。if は要らない
     BuildText<public>(Seconds:float):string =
         Minutes := Floor[Seconds / 60.0] or 0
         Rest := Mod[Floor[Seconds] or 0, 60] or 0
@@ -54,11 +54,11 @@ time_text_builder<public> := class:
 ```verse
 using { /Verse.org/Simulation }
 
-# map から 1 件消す汎用関数（module 直下に置く）。消したいキー以外を詰め直した新しい map を返す
+# map から 1 件消す汎用関数（module 直下に置く）。消したいキー以外を入れ直した新しい map を返す
 RemoveKey<public>(M:[k]v, Key:k where k:subtype(comparable), v:type):[k]v =
     var Kept:[k]v = map{}
     for (K -> V : M, K <> Key):
-        if (set Kept[K] = V) {}  # map への書き込みは失敗しうる式なので if で受ける
+        if (set Kept[K] = V) {}  # map への書き込みは失敗する可能性がある式なので if で受ける
     Kept
 
 # プレイヤーごとのサブスクライブを持つ class。参加の処理から Track、退出の処理から Untrack を呼ぶ
@@ -76,7 +76,7 @@ per_player_subscriptions<public> := class:
 ```
 （型チェック済み・v44.00）
 
-消したいキー以外を詰め直して、新しいmapに置き換えています。プレイヤーごとのcancelableは`[agent]cancelable`で持っておき、退出時にCancelしてから、この形で削除します。
+消したいキー以外を入れ直して、新しいmapに置き換えています。プレイヤーごとのcancelableは`[agent]cancelable`で持っておき、退出時にCancelしてから、この形で削除します。
 
 ### mapへの書き込みが効かないとき・logicのmapを読むとき
 `if (set M[K] = V) {}`は書き込み、`if (M[K] = V) {}`は比較です。`set`を書き忘れると値を比べるだけになり、何も書き込まれません。
@@ -89,7 +89,7 @@ if (Done[Agent]?):      # 値が true のときだけ
     Reward(Agent)
 ```
 
-## 5. forの失敗フィルター
+## 5. forの条件でのフィルター
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
@@ -107,7 +107,7 @@ child_scanner_component<public> := class<final_super>(component):
         DisableAll()
 
     # 条件を満たす要素を全部集める場合: for は配列を返す式。
-    # 条件節の GetComponent が失敗した子は飛ばされるだけ
+    # 条件の GetComponent が失敗した子は飛ばされるだけ
     FindMeshChildren<public>():[]entity =
         for (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
@@ -117,18 +117,18 @@ child_scanner_component<public> := class<final_super>(component):
         first (Child : Entity.GetEntities(), Child.GetComponent[mesh_component]):
             Child
 
-    # 条件節はフィルターだけ。Disable（副作用）は本体で呼ぶ
+    # 条件はフィルターだけ。Disable（副作用）は本体で呼ぶ
     DisableAll<public>():void =
         for (C : Entity.GetComponents(), Target := enableable[C]):
             Target.Disable()
 ```
 （型チェック済み・v44.00）
 
-条件に失敗した要素は飛ばされます。forのヘッダは、1回分ごとが失敗コンテキストになっているためです。
+条件に失敗した要素は飛ばされます。forの条件は、くり返しの1回ごとに失敗コンテキストとして扱われるためです。
 
 最初の1つだけ欲しいときは`first`を使います。ただし、書けるのはブロック形（`first (C : Candidates):`の次の行に`C`）だけです。1行で`first (C : Candidates): C`と書くと、関数定義として読まれて3514になります。戻り値は`?int`のようなoptionではなく、要素の型そのものです。1件も成功しないと`first`自体が失敗するので、失敗コンテキストか`option{}`の中で使ってください。
 
-もう1つ注意したいのが、フィルターで失敗した要素は黙って消えることです。そのため、要らない情報を読む失敗式はフィルターに置かないでください。
+もう1つ注意したいのが、フィルターで失敗した要素はエラーも出ずに消えることです。そのため、使わない情報を読むだけの式は、失敗する可能性があるならフィルターに置かないでください。
 
 例えば、`for (Bot : Bots, T := Bot.GetFacing[])`のように、向きを読む自作の`<decides>`関数をフィルターに置いた場合です。向きを持たないボットではこの関数が失敗するので、そのボットだけが一覧から消えてしまいます。
 
@@ -158,7 +158,7 @@ grab_watcher := class:                       # module 直下に var は置けな
 
 前回の値を覚えておいて、違うときだけSignalしています。`?agent`どうしが同じかどうかは、`logic{A? = B? or (not A?, not B?)}`で調べます。状態をリセットしたいときは、`LastState`をfalseに戻すと、もう一度送られます。
 
-## 7. 失敗式をつなげてデータを読む
+## 7. 失敗する可能性がある式をつなげてデータを読む
 JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を1つのifの条件につなげます。どこかで失敗すればelseに流れるので、エラー処理が1か所で済みます。数値がintで入っている場合に備えて、`AsFloat[] or 1.0 * AsInt[]`のように書いておくと安心です。
 
 ## 8. 汎用の検索の拡張関数
@@ -173,7 +173,7 @@ JSONなどは、`Parse[S]` → `AsObject[]` → `Fields[Key]` → `AsFloat[]`を
 代入の右辺に置くforは、`{ }`の形かブロック形で書いてください。これを1つ用意しておけば、システムごとに同じ検索の関数を複製しなくて済みます。
 
 ## 9. 公式ドキュメントによる補足
-失敗は例外ではなく、「値が出ない」ことです。範囲をチェックしてからアクセスするのではなく、`if (Item := Items[I])`のようにアクセス自体を条件にします。
+失敗は例外ではなく、「値が得られない」ことです。範囲をチェックしてからアクセスするのではなく、`if (Item := Items[I])`のようにアクセス自体を条件にします。
 
 失敗する可能性がある式は、ifの条件、forのヘッダ、`<decides>`関数の本体といった失敗コンテキストにしか書けません。`<decides>`の無い関数で`X := Find[Name]`とそのまま書くと3512になります。`or`でデフォルト値を付ければ、ifは要りません。
 
@@ -190,7 +190,7 @@ floatからintの`Floor`や`Round`はNaNやInfで失敗するので、`[]`で呼
 v43.00の時点ではmapから1件削除するAPIが無いので、4のようにforで作り直すのが公式の書き方です。
 
 ## やりがちな失敗
-失敗式の結果を使うために毎回`if ... else`を書いているなら、`or`で足ります。削除したいからと、mapをoptionの配列で持つような形にすると、構造が無理なものになってしまいます。
+失敗する可能性がある式の結果を使うために毎回`if ... else`を書いているなら、`or`で足ります。削除したいからと、mapをoptionの配列で持つような形にすると、無理のある構造になってしまいます。
 
 ## 関連
 - [比較・数値・文字列の落とし穴](EqualityAndNumericPitfalls.md)

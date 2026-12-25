@@ -56,7 +56,7 @@ start_line_device := class(creative_device):
 `PutInStasis`の直後の`TeleportTo[]`は失敗するので、移してから止めます。止めたまま向きを変えたいときは、解除、`TeleportTo[]`、もう一度固定、を同じフレームで続けて呼びます。
 
 ## 複数の仕掛けから止めるとき
-スタシスは重なりません。メニューと演出が同じ人を止めていると、先に終わった方の`ReleaseFromStasis`で、もう片方の固定まで解けます。止める理由を数える持ち主を1つ作り、理由が0になったときだけ放しましょう（[持ち主の書き方](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)の8）。
+スタシスは重なりません。メニューと演出が同じ人を止めていると、先に終わった方の`ReleaseFromStasis`で、もう片方の固定まで解けます。止める理由を数えるクラスを1つ作り、理由が0になったときだけ放しましょう（[クラスの書き方](../../../uefn/04_Gameplay_Platform/TeleportAndStasis.md)の8）。
 
 ## 関連
 - [stasis_args](../stasis_args/README.md)

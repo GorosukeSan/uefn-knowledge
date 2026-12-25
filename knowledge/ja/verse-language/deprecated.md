@@ -34,9 +34,9 @@ deprecated_demo_device := class(creative_device):
 
 ## 放っておくとエラーになる場合
 
-Messageは任意です。ただし、廃止する版（DiscontinuedAtFNVersion）が指定されたものは、その版以降エラーになります。この場合、Messageは必須です。
+Messageは任意です。ただし、廃止するバージョン（DiscontinuedAtFNVersion）が指定されたものは、そのバージョン以降はエラーになります。この場合、Messageは必須です。
 
-警告のまま放置していると、廃止された版で急にビルドが通らなくなるので注意してください。
+警告のまま放置していると、廃止されたバージョンで急にビルドが通らなくなるので注意してください。
 
 ## 付いている場所
 

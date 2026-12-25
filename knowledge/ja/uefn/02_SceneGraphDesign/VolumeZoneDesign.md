@@ -43,13 +43,13 @@ zone_event_component<public> := class<final_super>(component):
 
 `Collidable = false`でも、入退場イベントは届きました。ただ、人はまだ止まります（床に乗れます）。すり抜けさせたい場合は`Queryable = false`ですが、そうするとEntityEnteredEventとFindOverlapHitsも効かなくなります。
 
-そのため、押し出されずに検知もしたい範囲には、当たりのプロファイルが重なり（Overlap）のメッシュを使いましょう。標準のcubeを範囲に使うと、入った人は押し出されます。
+そのため、押し出されずに検知もしたい範囲には、コリジョンプロファイルがOverlap（重なりの検知だけ）のメッシュを使いましょう。標準のcubeを範囲に使うと、入った人は押し出されます。
 
-v43.00の時点ではプレイヤーを取り出せず、位置のポーリングを使っていました。この方法は今も有効です。検知は1entityに1つの共有componentにして（has-a＋scene_event）、ラウンドでゲートします。
+v43.00の時点ではプレイヤーを取り出せず、位置のポーリングを使っていました。この方法は今も有効です。検知は1entityに1つの共有componentにして、scene_eventで知らせます。動かすのはラウンド中だけにします。
 
 ## v43.00で分かったこと
 
-`mesh_component.EntityEnteredEvent`は、別のentityが重なり始めたときに来ます。来るには、メッシュに**単純コリジョン**があって、コリジョンのプロファイルが重なりを通すもの（OverlapAllなど）で、**Collidable=true**であることが必要です。どれかが欠けると、1回も来ません。
+`mesh_component.EntityEnteredEvent`は、別のentityが重なり始めたときに来ます。来るには、メッシュに**単純コリジョン**があって、コリジョンのプロファイルが重なりを許すもの（OverlapAllなど）で、**Collidable=true**であることが必要です。どれかが欠けると、1回も来ません。
 
 digestの説明は「Queryableを切ると入退場イベントも止まる」だけです。
 
@@ -116,13 +116,13 @@ EnterとLeaveでは、「プレイヤーごとに中にいるか（`[player]logi
 
 OverlapAllにしておけば、プレイヤーの移動やテレポートを止めません。v43.00では、重なりイベントは「何かが入った」の合図（ログ、件数）にだけ使い、プレイヤーの特定には使いませんでした。Subscribeの戻り値は保持して、OnEndSimulationでCancelしてください。
 
-### 3. 検知は1 entityに1つの共有component（継承ではなくhas-a ＋ scene_event）
+### 3. 検知は1 entityに1つの共有component（継承せず、scene_eventで知らせる）
 
 ボリュームのentityに、zone_detector_componentを1つ置きます。ポーリング・重なり・`[player]fort_character`を持つのは、ここだけです。**ほかのcomponentは継承せず**、同じentityか祖先に置いて受け取ります。こうすれば[同じ基底のcomponentを1つのentityに複数付けるとき](OneComponentPerBasePerEntity.md)の制約にも掛かりません。
 
 受け取り方は2通りあります。1つは、OnReceiveでzone_entered_event / zone_exited_eventを受ける方法です。SendUpで届き、Player・`Character:fort_character`・送り元の`Volume:entity`を持っていて、消費はしません。受け手は`Entered.Volume = Entity`で自分のボリュームかを見分けます。
 
-もう1つは、`Entity.GetComponent[zone_detector_component]`で取る方法です。PlayerEnteredEvent / PlayerExitedEvent（`listenable(player)`。MakeProxyListenableでSignalを外から封じます）をAwaitかSubscribeします。`GetPlayersInside()` / `IsInside[Player]` / `InsideCount()` / `FindCharacterEntity[Player]` / `WaitUntilLeft(Player)`を呼んでも大丈夫です。
+もう1つは、`Entity.GetComponent[zone_detector_component]`で取る方法です。PlayerEnteredEvent / PlayerExitedEvent（`listenable(player)`。MakeProxyListenableで、外からSignalできないようにします）をAwaitかSubscribeします。`GetPlayersInside()` / `IsInside[Player]` / `InsideCount()` / `FindCharacterEntity[Player]` / `WaitUntilLeft(Player)`を呼んでも大丈夫です。
 
 ```verse
 zone_entered_event<public> := class(scene_event):
@@ -139,7 +139,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 検知側を置き忘れたときに気付けるように、受け手はOnBeginSimulationでzone_detector_componentが無ければPrintしておきましょう。開始時には、Verseから`Mesh.Collidable = true`と`Mesh.Queryable = true`を入れます。重なりを取るためで、OverlapAllのメッシュならプレイヤーは止まりません。
 
-次に、**ラウンドでゲートします**。
+次に、**ラウンド中だけ動くようにします**。
 
 ```verse
 (Owner:entity).SubscribeRounds<public>(Body:type{_()<suspends>:void}):?cancelable =
@@ -156,7 +156,7 @@ OnReceive<override>(SceneEvent:scene_event):logic =
 
 「無人から有人」「有人から無人」は、受け手がInsideCount()の変化を見て判断します。呼ぶのは出来事があったときだけです。
 
-基底のcomponentを継承して、派生でOnPlayerEntered / OnPlayerExitedをオーバーライドする書き方だと、エディターでは同じentityに2つ目の派生を付けられません。共有componentとscene_eventなら、受け手をいくつでも足せます。
+基底のcomponentを継承して、派生でOnPlayerEntered / OnPlayerExitedをオーバーライドする書き方だと、エディタでは同じentityに2つ目の派生を付けられません。共有componentとscene_eventなら、受け手をいくつでも足せます。
 
 ### 4. player ⇄ entityの行き来
 
@@ -196,7 +196,7 @@ v43.00では、重なりイベントだけだと誰が入ったのか分かり�
 
 判定を止めたいのにVisibleだけを切ったり、見た目だけ消したいのにQueryableを切ったりするのも避けてください。撃破・リスポーン・強制テレポートでは、退出の処理を忘れないようにします。ポーリングなら、キャラクターが無いときにLeaveしてください。
 
-検知の基底を継承して機能ごとの派生を作っても、エディターでは、同じentityに2つ目の派生を付けられません。共有componentとscene_eventにしましょう。
+検知の基底を継承して機能ごとの派生を作っても、エディタでは、同じentityに2つ目の派生を付けられません。共有componentとscene_eventにしましょう。
 
 薄い床板でHeightMarginをデフォルト値のまま使うと、乗っても「入った」になりません。それから、対象外のときはポーリングを回さず、ラウンド終了のときは中にいる人のexitedを送ってください。
 

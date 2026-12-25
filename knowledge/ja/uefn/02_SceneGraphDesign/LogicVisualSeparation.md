@@ -61,9 +61,9 @@ node_visual_component<public> := class<final_super>(component):
 
 どのくらいの頻度で描き直すかは、受ける側で間引きます。たとえば「5%以上変わったときだけ塗り直す」「見え隠れは切り替わったときだけ」といった具合です。
 
-### 3. 見た目で作った目印は1つのまとめ役entityの下に置く
+### 3. 見た目で作った目印は1つの親entityの下にまとめる
 
-まとめ役を作っておけば、`OnEndSimulation`でそのentityを`RemoveFromParent`するだけで、まとめて消せます。
+目印をまとめる親entityを作っておけば、`OnEndSimulation`でそのentityを`RemoveFromParent`するだけで、まとめて消せます。
 
 ### 4. 検証手順に「見た目を外しても効果が残る」を含める
 

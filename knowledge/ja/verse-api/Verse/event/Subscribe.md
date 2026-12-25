@@ -8,7 +8,7 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 周回の記録係。いちばん速い周を覚える
+# 周回を記録して、いちばん速い周を覚える
 lap_counter_component<public> := class<final_super>(component):
     # 1 周するたびに、周回を見張る側が Signal する
     LapCompleted<public>:event(float) = event(float){}
@@ -46,7 +46,7 @@ lap_counter_component<public> := class<final_super>(component):
 
 登録した関数の中では待てません。待つ処理は、そこから`spawn`するか、[Await](Await.md)のループで受けます。
 
-失敗する可能性がある条件の中では登録しません。`Subscribe`はロールバックできる関数なので、条件が外れると登録も無かったことになります。
+失敗する可能性がある条件の中では登録しません。`Subscribe`はロールバックできる関数なので、条件が失敗すると、登録も取り消されます。
 
 ## 宣言
 ```verse

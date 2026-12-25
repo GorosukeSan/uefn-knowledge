@@ -60,9 +60,9 @@ classはinterfaceをいくつでも実装できます。interfaceどうしは`in
 
 ## 同じ名前のメンバーがあるとき
 
-2つのinterfaceに同じ名前のメンバーがある場合は、`(iface_a:)Run<override>`のように修飾して、別々に実装します（[継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)）。
+2つのinterfaceに同じ名前のメンバーがある場合は、`(iface_a:)Run<override>`のように、前にinterfaceの名前を付けて別々に実装します（[継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)）。
 
-この`(i:)F()`の形は、親の実装を呼ぶ書き方ではありません（警告V2003）。親の実装は`(super:)`で呼びます。
+この`(i:)F()`の形で呼び出しても、親の実装は呼ばれません（警告V2003）。親の実装は`(super:)`で呼びます。
 
 ## 関連
 [class](class.md) ／ [super](super.md) ／ [override](override.md) ／ [subtype](subtype.md) ／ [comparable](comparable.md)

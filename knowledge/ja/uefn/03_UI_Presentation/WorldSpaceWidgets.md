@@ -19,7 +19,7 @@ WBPを作ると、3D用のentityクラス`<WBP名>_entity`が生成されます�
 
 吹き出しはUMGではなく、板メッシュと生成したマテリアルインスタンスで作ることもできます（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）。
 
-### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」をデフォルトにする
+### 2. プレイヤー別表示は「生成 → SetPresentableToPlayers → AddEntities」の順にする
 
 ```verse
 ShowSignFor(Player:player, Parent:entity):void =
@@ -97,7 +97,7 @@ per_player_sign_component := class<abstract><final_super>(component):
         set Signs = Rest
 ```
 
-使うWBPが決まったら、このクラスを継承して`MakeSign`で`<WBP名>_entity{}`を返します。最初からいる人と途中参加の人に1枚ずつ作り、親に加える前に見せる相手を決めます。抜けた人の分は消して、表からも外します。
+使うWBPが決まったら、このクラスを継承して`MakeSign`で`<WBP名>_entity{}`を返します。最初からいる人と途中参加の人に1枚ずつ作り、親に加える前に見せる相手を決めます。抜けた人の分は消して、mapからも外します。
 
 ### 3. レベル配置のentity
 
@@ -115,19 +115,19 @@ UE5のWidget Componentは、全員が同じ見た目と向きになります。�
 
 WBPをアセットエディタで開いてから、Compile → 保存 → BuildAllの順に実行します。詳しい手順は[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の7bを見てください。
 
-### 5. 配置ごとに文言が違うだけなら、WBPを分けて文言を焼き込む
+### 5. 配置ごとに文言が違うだけなら、WBPを分けて文言を直接書く
 
 看板のように、置く場所ごとに固定の文言や色が違うだけであれば、Verseから書き込まない方法がオススメです。VerseフィールドとView Bindingを外した土台のWBPを1つ作って複製し、TextBlockのTextと色をWBP側で直接設定します。看板のentityは、それぞれの`<WBP名>_entity`で置きます。
 
 というのも、書き込み用に持たせたVerseフィールドが、プロジェクトを開き直すと消えたことがあります。`<WBP名>`と`<WBP名>_entity`の両方の生成クラスから消えて、書き込むコードは3506（Unknown member）になります。WBPのコンパイル・保存・`EditVerseField`・`AddVerseField`・開き直しのどれでも戻りません（[UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)の8）。
 
-消えたフィールドは、4bの手順（WBPをアセットエディタで開いてからビルド）で戻せます。4bで済むなら、焼き込みは必須ではないです。
+消えたフィールドは、4bの手順（WBPをアセットエディタで開いてからビルド）で戻せます。4bで済むなら、文言をWBPに直接書かなくても大丈夫です。
 
 また、`_entity`クラスのentityには、エディタで文言を書く場所がありません。EntityToolsetのcomponentプロパティにもObjectToolsetにも出ず、message型フィールドのデフォルト値もMCPからは入りません。この点でも、文言はWBP側に持たせる方が扱いやすいです。
 
 スコアや残り時間のように実行中に変わる表示は、2DのUI（player_ui）を先に検討してみてください。メッシュ＋マテリアル（[Verseからマテリアルのパラメータを書く](MaterialParametersFromVerse.md)）という方法もあります。
 
-焼き込んだ看板は、プレイ中に文字まで表示されます。ただ、長いタイトルは右端で切れ、本文も看板からはみ出した行は切れます。文字サイズとWBPの大きさは、一番長い文言で確かめて決めましょう。
+WBPに文言を書いた看板は、プレイ中に文字まで表示されます。ただ、長いタイトルは右端で切れ、本文も看板からはみ出した行は切れます。文字サイズとWBPの大きさは、一番長い文言で確かめて決めましょう。
 
 なお、エディタのシーンキャプチャには3D UMGが写りません。見た目はプレイ中に確認します（[05_Tooling_AIWorkflow/VisualReviewWithMcpCapture](../05_Tooling_AIWorkflow/VisualReviewWithMcpCapture.md)）。
 

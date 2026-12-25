@@ -3,7 +3,7 @@
 > 要約: UE6のNiagaraで「やり直したのに前の粒子が残る」「サーバーで起動しない」と困る人向けに、再生と停止の呼び分けを、C++とVerseの両方でまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-NiagaraはUE6でもデフォルトで有効です。System（アセット）の中にエミッタを並べて、モジュールで粒子を作ります。エミッタはCPUかGPUで動きますが、SystemとEmitterのスクリプトは常にCPUです。GPUに移るのはParticleスクリプトだけです。
+NiagaraはUE6でもデフォルトで有効です。System（アセット）の中にエミッターを並べて、モジュールで粒子を作ります。エミッターはCPUかGPUで動きますが、SystemとEmitterのスクリプトは常にCPUです。GPUに移るのはParticleスクリプトだけです。
 
 ## コードから出して止める
 
@@ -46,13 +46,13 @@ Aura->ReleaseToPool();
 | `Disable()` | すぐ消える |
 | `Enable()` | `AutoPlay`がtrueなら再生する |
 
-すぐに消したいときは`Stop()`ではなく`Disable()`です。ただし、アクタ側から来たコンポーネント（ブリッジ）の場合は、`Stop()`でもすぐ消えます。
+すぐに消したいときは`Stop()`ではなく`Disable()`です。ただし、アクター側から来たコンポーネント（ブリッジ）の場合は、`Stop()`でもすぐ消えます。
 
 Userパラメータは、派生クラスのフィールドに値を入れて設定します。Verseのintはint32に切り詰められ、floatは単精度になるので、大きな値は精度が落ちます。
 
-## エミッタまわりの用語
+## エミッターまわりの用語
 
-- **Stateless（Lightweight）エミッタ**: 固定のモジュールだけを使う軽量版で、境界も固定のみです。大量に置く単純な環境エフェクト向けです。
+- **Stateless（Lightweight）エミッター**: 固定のモジュールだけを使う軽量版で、バウンズも固定のみです。大量に置く単純な環境エフェクト向けです。
 - **Effect Type**: 複数のSystemで共有するカリング方針です（距離、同時数、見えないときの扱い、品質レベル別）。
 - **Userパラメータ**: 外から設定する値です。コードからは`User.`を省いた名前でも指定できます。
 
@@ -67,17 +67,17 @@ EventsはCPUが必要で、GPU専用のData InterfaceとSimulation StageはGPU�
 3. `SetStackInputData`で変えます。
 4. `GetStackIssues`で確認します。
 
-コンパイル中の確認系は完了を待ちます。待ち時間はCVarの`NiagaraToolset.CompileWaitTimeoutSeconds`で、デフォルトは120秒です。
+コンパイル中に確認用のツールを呼ぶと、完了まで待ちます。待ち時間はCVarの`NiagaraToolset.CompileWaitTimeoutSeconds`で、デフォルトは120秒です。
 
 ## 数を確かめる
 
-PIEのワールドで`fx.Niagara.DumpComponents`を実行すると、エミッタごとの粒子数がログに出ます。GPUエミッタは数が出ますが、**Statelessは行が出ないので数えられません**。`fx.Niagara.Debug.Hud`を引数なしで実行すると、指定できるキーが一覧で出ます。
+PIEのワールドで`fx.Niagara.DumpComponents`を実行すると、エミッターごとの粒子数がログに出ます。GPUエミッターは数が出ますが、**Statelessは行が出ないので数えられません**。`fx.Niagara.Debug.Hud`を引数なしで実行すると、指定できるキーが一覧で出ます。
 
 アセットのコンパイル中やPSOが未準備のときは、整ってから起動します。最初の1回が遅れることがあります。
 
 ## そのほかの落とし穴
 
-GPUエミッタではDynamic Boundsが使えず、スタックに警告が出ます。FixedかProgrammableにしてください。
+GPUエミッターではDynamic Boundsが使えず、スタックに警告が出ます。FixedかProgrammableにしてください。
 
 - `bFixedTickDelta`はゲームスレッドで同期実行になり、多用すると重くなります。`bAlwaysRender`はカリングを止めます。
 - Sequencerで正確に再現したい場合は、`bDeterminism`と固定の乱数シードがオススメです。

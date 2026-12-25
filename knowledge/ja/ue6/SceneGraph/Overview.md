@@ -16,10 +16,10 @@ Verseの公開APIも、このプラグインが持っています。依存する
 | モジュール | 役割 |
 |---|---|
 | Execution | 実行フェーズとTickの土台 |
-| Entity | `entity`、`component`、`transform_component`、タグ、プレハブ、ネット複製、Mass連携 |
+| Entity | `entity`、`component`、`transform_component`、タグ、プレハブ、レプリケーション、Mass連携 |
 | EntitySimulation | Verseの`agent` / `player` |
 | Component | 標準コンポーネント（メッシュ、ライト、当たり判定、音、キーフレーム移動など） |
-| ActorEntity | AActorとの橋渡し |
+| ActorEntity | AActorとの連携 |
 | EntityLevel | レベルごとのエンティティの入れ物 |
 | EntityStreaming | セル単位のストリーミング |
 | EntityRegistry | 子孫・祖先の検索 |
@@ -41,9 +41,9 @@ v44.00以降の条件では、`entity`自身が`origin`を実装しています�
 1. [Entity](Entity.md) — ライフサイクル、親子、シーンイベント
 2. [Component](Component.md) — 通知の順、キー型、Tick
 3. [BuiltinComponents](BuiltinComponents.md) — 標準コンポーネント
-4. [ActorBridge](ActorBridge.md) — AActorとの橋渡し
+4. [ActorBridge](ActorBridge.md) — AActorとの連携
 5. [Prefab](Prefab.md)
-6. [Execution_Simulation](Execution_Simulation.md) — 実行順序、Mass、複製
+6. [Execution_Simulation](Execution_Simulation.md) — 実行順序、Mass、レプリケーション
 7. [Streaming_Registry](Streaming_Registry.md)
 8. [EditorSubsystem_MCP](EditorSubsystem_MCP.md) — MCP / Pythonからの操作
 9. [UEFN_Diff](UEFN_Diff.md) — UEFNとの違い

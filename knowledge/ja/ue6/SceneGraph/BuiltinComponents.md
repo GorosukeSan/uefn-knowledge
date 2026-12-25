@@ -15,7 +15,7 @@
 
 | クラス | 備考 |
 |---|---|
-| `transform_component` | 位置・回転・拡大 |
+| `transform_component` | 位置・回転・スケール |
 | `mesh_component` | 型はepic_internal。実際に使うのはメッシュアセットから作られる派生クラス（[ProjectSetup](ProjectSetup.md)） |
 | `light_component`の派生 | spot / rect / sphere / capsule / directional。1エンティティに1つ |
 | `keyframed_movement_component` | キーフレームでの移動 |
@@ -36,7 +36,7 @@ transform_componentが無いエンティティで`GetGlobalTransform`を呼ぶ�
 
 `Collidable` / `Queryable` / `Visible` / `CanAffectNavigation`を持っています。`EntityEnteredEvent` / `EntityExitedEvent`もありますが、`Queryable`をfalseにすると止まります。当たり判定については[Collision](Collision.md)で説明しています。
 
-`collision_component`というコンポーネントはありません。当たり判定を担当するのは、`mesh_component`と問い合わせ用の形（`collision_volume`）です。
+`collision_component`というコンポーネントはありません。当たり判定を担当するのは、`mesh_component`とクエリ用の形（`collision_volume`）です。
 
 ## keyframed_movement
 

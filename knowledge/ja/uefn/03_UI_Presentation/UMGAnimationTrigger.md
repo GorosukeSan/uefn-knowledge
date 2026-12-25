@@ -19,7 +19,7 @@ ShowCutIn(PlayerUI:player_ui)<suspends>:void =
     PlayerUI.AddWidget(W, player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None})
     defer:
         PlayerUI.RemoveWidget(W)
-    Sleep(0.1)                 # 追加直後の変更は初期値扱いで Condition が発火しない
+    Sleep(0.1)                 # 追加直後の変更は初期値扱いになり、Condition が成立しない
     set W.PlayInTrigger = 1
     Sleep(CutInSeconds)
 ```
@@ -43,7 +43,7 @@ PlayAgain():void =
 
 ### 2. Widget追加直後の値変更は待ってから
 
-`AddWidget`の直後に値を変えると、初期値として扱われてConditionが発火しないことがあります。0.1秒ほど待ってから書いてください。
+`AddWidget`の直後に値を変えると、初期値として扱われてConditionが成立しないことがあります。0.1秒ほど待ってから書いてください。
 
 ### 3. ConditionのbCompileを確認する
 
@@ -59,15 +59,15 @@ UMGアニメは、終了時の値がそのまま残ります。再利用する�
 
 ### 5. 隠れた（Collapsedな）ウィジェットでは戻しのアニメが効かず、値が戻らないことがある
 
-「クリア演出 → 枠が空く（Collapsed）→ 次のカードが同じ枠に入る」という流れで、戻しをConditionのアニメで予約する作りにすると、次のカードが不透明度0のまま見えなくなることがあります。
+「クリア演出 → 枠が空く（Collapsed）→ 次のカードが同じ枠に入る」という流れで、見た目を元に戻す処理をConditionのアニメに任せると、次のカードが不透明度0のまま見えなくなることがあります。
 
-戻しをアニメに頼らず、値（RenderOpacityなど）のバインドで書く形も選べます。どの形でも、同じ枠に次のカードが入る流れをセッションで見ておきましょう。
+アニメに頼らず、値（RenderOpacityなど）のバインドで元に戻す形も選べます。どの形でも、同じ枠に次のカードが入る流れをセッションで見ておきましょう。
 
-### 6. Conditionの落とし穴: `UserWidget.PlaySound`は使えない・アニメ重なりはStopを足し、合図は1 / 2の交互
+### 6. Conditionの落とし穴: `UserWidget.PlaySound`は使えない・アニメが重なるときはStopを足し、合図は1 / 2の交互
 
 `UserWidget.PlaySound`は、MCPではConditionの実行先に作れても、コンパイルで「条件を生成できませんでした」（日本語表示のエディタでの文言）になります。SEはAudio Playerで鳴らしましょう。
 
-アニメが重なると、クリア演出1.5秒の最中に次のカードへ差し替わって、透明が残ることがあります。`QueueStopAnimation`を同じ合図のConditionに足して、`bRestoreState`をfalseにし、「止める → リセットのアニメが初期の見た目を書く」という形にそろえます。
+アニメが重なると、クリア演出1.5秒の最中に次のカードへ差し替わって、透明のまま残ることがあります。`QueueStopAnimation`を同じ合図のConditionに足して、`bRestoreState`をfalseにし、「止める → リセットのアニメが初期の見た目を書く」という形にそろえます。
 
 再生の合図は+1ではなく、1 / 2の交互にして、Conditionで「=1」「=2」を拾います。節1の「Equalだと成立しない」は値が増え続ける場合の話なので、交互にするなら一致条件で大丈夫です。
 

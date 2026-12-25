@@ -7,13 +7,13 @@
 
 固定の時間ステップで動く、ネットワーク物理の仕組みです（Experimental、デフォルトで無効）。ゲームスレッドとChaosの物理をまとめてロールバックして、再シミュレーションするクライアント予測のプラグインです。
 
-サーバーの状態と予測した状態を比べて、ずれていれば巻き戻してやり直します。これは物理とゲームプレイの両方が対象です。Enhanced Inputの入力もフレームごとに記録して複製し、やり直すときに再生します。さらに、クライアントのティックのずれを合わせるために、時間の進みを少し伸び縮みさせます。
+サーバーの状態と予測した状態を比べて、ずれていればロールバックしてやり直します。これは物理とゲームプレイの両方が対象です。Enhanced Inputの入力もフレームごとに記録してレプリケートし、やり直すときに再生します。さらに、クライアントのティックのずれを合わせるために、時間の進む速さを少し変えます。
 
 | プラグイン | 役割 | 有効化 |
 |---|---|---|
-| Cadence | 本体 | 有効にできた |
+| Cadence | 本体 | 有効にできる |
 | CadenceInput | 入力の記録と再生。Cadenceの依存で一緒に有効になる | 同上 |
-| CadenceSceneGraph | Scene GraphのentityとVerseの`<predicts>`変数の複製・補正 | ソースからビルドした環境では、依存を解決できず有効にできなかった |
+| CadenceSceneGraph | Scene GraphのentityとVerseの`<predicts>`変数のレプリケーションと補正 | ソースからビルドした環境では、依存を解決できず有効にできない |
 
 ## 使い方
 
@@ -42,7 +42,7 @@ cadence.Enable=1
 | 値 | 名前 | 動き |
 |---|---|---|
 | 1（デフォルト） | VariableFrame | エンジンの1フレームで`World->Tick`を1回。物理は非同期の固定ステップ |
-| 0 | FixedSubTick | 1フレームで固定dtの`World->Tick`をN回回し、物理の1ステップと1対1にする。`MaxPhysicsDeltaTime`は固定dt以上が必要 |
+| 0 | FixedSubTick | 1フレームで固定dtの`World->Tick`をN回実行し、物理の1ステップと1対1にする。`MaxPhysicsDeltaTime`は固定dt以上が必要 |
 
 サーバーと全クライアントで、同じ値にそろえてください。
 
@@ -57,11 +57,11 @@ cadence.Enable=1
 | `cadence.VariableFrame.ResimAlways` | 1 | サーバーの状態が届くたびにロールバックする。0はしきい値を超えたときだけ |
 | `CadenceInput.EnableRecording` | 1 | 入力の記録 |
 
-見た目のなめらかさは`cadence.RenderSmoothing.*`で調整します。ずれ合わせは`cadence.TickOffset.*`と`cadence.TimeDilation.*`、差のしきい値は`cadence.StateCache.*ThresholdCm`などです。
+見た目のなめらかさは`cadence.RenderSmoothing.*`で調整します。ティックのずれの調整は`cadence.TickOffset.*`と`cadence.TimeDilation.*`、差のしきい値は`cadence.StateCache.*ThresholdCm`などです。
 
 ## 仕組み
 
-エンジンには「ワールドのTickを誰が回すか」の差し込み口があり、そこにCadenceの駆動役が入ります。有効なフレームだけ、通常のTickの代わりに自分で回します。
+エンジンには、ワールドのTickを実行する処理を差し替える仕組みがあり、Cadenceはこれを使います。Cadenceが有効なフレームだけ、通常のTickの代わりにCadenceがTickを実行します。
 
 再シミュレーションはゲームスレッドの1か所から指示します。ゲームプレイと物理ソルバーを、同じフレーム番号にロールバックします。
 
@@ -75,7 +75,7 @@ cadence.Enable=1
 
 Pythonの`unreal`には、サブシステムのクラスが出ません。`unreal.load_class(None, '/Script/Cadence.CadenceSubsystem')`で取ります。
 
-StandaloneのPIEでは、ティックのずれが割り当てられず`UNASSIGNED`と表示され、再シミュレーションも起きません。予測を試すときは、Client / ServerのPIEを使います。
+StandaloneのPIEでは、ティックのずれの値が決まらず`UNASSIGNED`と表示され、再シミュレーションも起きません。予測を試すときは、Client / ServerのPIEを使います。
 
 入力の記録の対象は、Enhanced Inputのアクションのデリゲートだけです。値を毎フレーム読む方式や、旧式の軸入力は記録されません。記録を始めたあとのバインドの追加や解除も反映されないので注意してください。
 

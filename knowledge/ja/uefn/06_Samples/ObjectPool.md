@@ -81,7 +81,7 @@ prop_pool_device := class(creative_device):
 ```verse
     var FreeIndexes:[]int = array{}
 ```
-持つのは、`Props`の中の位置です。空きの一覧だけが増減し、`Props`は編集画面で入れたまま変わりません。`Use`にも番号を渡しておくので、返すときに「何番だったか」を探し直さずに済みます。
+持つのは、`Props`の中の位置です。空きの一覧だけが増減し、`Props`はエディタで入れたまま変わりません。`Use`にも番号を渡しておくので、返すときに「何番だったか」を探し直さずに済みます。
 
 ### 壊れている物は最初から並べない
 ```verse
@@ -91,7 +91,7 @@ prop_pool_device := class(creative_device):
 ```
 `IsValid[]`を条件に置くと、無効な小道具は本体が1行も実行されず、次へ進みます。外れた物にすることは無いので、本体で`if`に分けていません。`Index`は元の配列の位置のままなので、途中を飛ばしても番号はずれません（[for](../../verse-language/for.md)）。
 
-### 抜けたことが確かになってから使う
+### 一覧から抜いた後に使う
 ```verse
         if:
             Index := FreeIndexes[0]
@@ -106,7 +106,7 @@ prop_pool_device := class(creative_device):
 ### 待つ処理はspawnで切り離す
 `OnPressed`はイベントのハンドラで、`<suspends>`ではありません。`Sleep`する`Use`は`spawn`で別のタスクにします。押すたびに1つずつ動くので、何個か同時に出ていても互いに待ちません（[spawn](../../verse-language/spawn.md)）。
 
-### 移動できなくても、返す処理は通る
+### 移動できなくても、番号は返す
 ```verse
         # 出せなくても返す。壊された物だけは一覧に戻さない
         if (Prop.IsValid[]):
@@ -117,7 +117,7 @@ prop_pool_device := class(creative_device):
 
 返す前にもう一度`IsValid[]`を見るのは、待っている間に壊されることがあるからです。壊れた物を戻すと、その番が来るたびに「押したのに何も出ない」回ができます。
 
-### 目印からは位置と向きだけを借りる
+### 目印からは位置と向きだけを使う
 `GetTransform`で得たtransformには大きさも入っています。丸ごと渡すと小道具の大きさが目印と同じになるので、`TeleportTo[Marker.Translation, Marker.Rotation]`の形を選んでいます。
 
 ## 置き方
@@ -158,14 +158,14 @@ prop_pool_device := class(creative_device):
 ボタンの代わりに時間で出します。空きがない回は何もしません。
 
 ## 気をつけること
-[Hide](../../verse-api/Fortnite/creative_prop/README.md)は見た目と当たりを消すだけです。物理で動く小道具のために、出すときに速度と回転を0にしています。
+[Hide](../../verse-api/Fortnite/creative_prop/README.md)は見た目と当たり判定を消すだけです。物理で動く小道具のために、出すときに速度と回転を0にしています。
 
 小道具に付けた色や材質などを途中で変えた場合は、出すときに自分で元へ戻してください。
 
 Propsの小道具に同じ物を2回入れると、1つを2人で使うことになります。登録するときに重なりがないか見てください。
 
-Scene Graphのentityを実行中に増やしたい場合は、作り方が別です。[実行時に entity を作る](../02_SceneGraphDesign/RuntimeEntityConstruction.md)を参照してください。
+Scene Graphのentityを実行中に増やしたい場合は、作り方が別です。[実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)を参照してください。
 
 ## 関連
 - [creative_prop.TeleportTo](../../verse-api/Fortnite/creative_prop/README.md)
-- [実行時に entity を作る](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
+- [実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)

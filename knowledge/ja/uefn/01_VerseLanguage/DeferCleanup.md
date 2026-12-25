@@ -7,7 +7,7 @@
 
 クリア、失敗、離脱、セッション終了、componentを外す、と終わり方ごとに後片付けを書くと、どこかで漏れます。`OnSimulate`はcomponentが外されたりセッションが終わるとキャンセルされますが、終了時の処理を明示的に書かないと、レーザーが消えなかったり、点滅で消えたままになったりします。
 
-`defer:`は、スコープを抜けるときに実行されます。正常終了でも、raceで負けたキャンセルでも、componentの除去やセッション終了でも同じです。ゲームループの終了処理や多重起動フラグの解除、表示を戻す処理を、1か所にまとめられます。
+`defer:`は、スコープを抜けるときに実行されます。正常終了でも、`race`で別の処理が先に終わってキャンセルされたときでも、componentの除去やセッション終了でも同じです。ゲームループの終了処理や多重起動フラグの解除、表示を戻す処理を、1か所にまとめられます。
 
 ただし、Verse VMを使わないセッションでは、`defer`と同じ関数の中の`race`・`sync`・`rush`で待っている間に外から止められると、その`defer`は実行されません。`race`は別の関数に分けてください（4で説明します）。
 
@@ -35,7 +35,7 @@ challenge_component<public> := class<final_super>(component):
 
     RunGame(Agent:agent)<suspends>:void =
         set Challenger = option{Agent}
-        defer:                          # 待つ前に登録する。クリア・離脱・キャンセルのどれで抜けても走る
+        defer:                          # 待つ前に登録する。クリア・離脱・キャンセルのどれで抜けても実行される
             ShowStatus("")
             set Challenger = false
         ShowStatus("挑戦中")
@@ -60,9 +60,9 @@ challenge_component<public> := class<final_super>(component):
         Print(Text)
 ```
 
-挑戦中の表示を出して、クリアか離脱のどちらかを待つcomponentです。どちらの道で抜けても、`defer`が表示を消して`Challenger`を空に戻します。`race`を`AwaitGameEnd`に分けているのは、componentが外されて途中で止められたときにも、`RunGame`の`defer`が実行されるようにするためです。
+挑戦中の表示を出して、クリアか離脱のどちらかを待つcomponentです。どちらで終わっても、`defer`が表示を消して`Challenger`を空に戻します。`race`を`AwaitGameEnd`に分けているのは、componentが外されて途中で止められたときにも、`RunGame`の`defer`が実行されるようにするためです。
 
-### 2. OnSimulate冒頭のdefer = component除去・セッション終了時のフック
+### 2. OnSimulate冒頭のdefer = component除去・セッション終了時に呼ばれる処理
 
 （型チェック済み・v44.00）
 ```verse
@@ -88,9 +88,9 @@ blink_component<public> := class<final_super>(component):
 
 レーザーのHide、生成したエンティティの`RemoveFromParent`、色を戻す処理などに使えます。確かめるときは、セッション中にcomponentを外してみてください。
 
-### 3. 段階内の状態フラグもdeferで戻す
+### 3. ゲームの段階ごとの状態フラグもdeferで戻す
 
-`set Running = true`のすぐ後に、`defer: set Running = false`を置きます。段階の外から来る通知（NPCの撃破など）は、`Running?`を見て無視できます。
+`set Running = true`のすぐ後に、`defer: set Running = false`を置きます。その段階が終わった後に来る通知（NPCの撃破など）は、`Running?`を見て無視できます。
 
 ### 4. deferの公式ドキュメント上の仕様
 
@@ -103,9 +103,9 @@ Run()<suspends>:void =
     Sleep(1.0)
 ```
 
-`defer`が実行されるのは、関数ではなく直近のスコープを抜けるときです。ifの分岐、forやloopの1回ごと、`block`、raceやspawnの各枝がそれぞれのスコープになります。複数ある場合は、後に書いたものから実行されます。
+`defer`が実行されるのは、関数ではなく直近のスコープを抜けるときです。ifの分岐、forやloopの1回ごと、`block`、raceの中のそれぞれの処理、spawnの中身が、それぞれのスコープになります。複数ある場合は、後に書いたものから実行されます。
 
-returnでも、raceで負けたキャンセルでも、spawnしたタスクのキャンセルでも実行されます。そのため、何かを取得した直後に解放の`defer`を書けば、時間切れ側が勝っても解放されます。
+returnでも、raceで別の処理が先に終わってキャンセルされたときでも、spawnしたタスクのキャンセルでも実行されます。そのため、何かを取得した直後に解放の`defer`を書けば、時間切れの処理が先に終わっても解放されます。
 
 ただし、Verse VMを使わないセッション（BPVM）では、違う動きをします。止められたときに待っていた場所で、`defer`が実行されるかどうかが変わります（v44.10）。
 
@@ -115,9 +115,9 @@ returnでも、raceで負けたキャンセルでも、spawnしたタスクの�
 | 呼び出した別の関数の中 | 実行される | 実行される |
 | `defer`と同じ関数に書いた`race`・`sync`・`rush` | **実行されない** | 実行される |
 
-外側の`race`で負けたときも、entityがシーンから外されて`OnSimulate`が止められたときも同じです。`race`が終わった後の`Sleep`で止められた場合は、実行されます。
+外側の`race`で別の処理が先に終わったときも、entityがシーンから外されて`OnSimulate`が止められたときも同じです。`race`が終わった後の`Sleep`で止められた場合は、実行されます。
 
-入力の割り当ての解除、カメラの外し、フラグの戻しのような外し忘れると困るものは、`defer`を書いた関数に`race`を直接書かないようにしましょう。1のサンプルのように、`race`だけを別の関数に出して、`defer`を書いた関数から呼びます。
+入力の割り当ての解除、カメラの取り外し、フラグを戻す処理のような、忘れると困るものは、`defer`を書いた関数に`race`を直接書かないようにしましょう。1のサンプルのように、`race`だけを別の関数に出して、`defer`を書いた関数から呼びます。
 
 また、囲んでいる失敗コンテキストが失敗してロールバックされると、`defer`の登録そのものが取り消されます。後片付けの`defer`は、ifの条件や`<decides>`の関数の中には置かないでください。
 

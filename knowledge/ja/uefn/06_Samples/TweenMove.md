@@ -53,7 +53,7 @@ sliding_door_component := class<final_super>(component):
 「次が上か下か」を変数に持たず、処理が今どの行にいるかで表しています。2回の`Await`と2回の`Move`を順に書くだけで、交互になります。
 
 ## 解説
-### 2つの部品がそろったときだけ始める
+### 2つのcomponentがそろったときだけ始める
 ```verse
         if:
             Interactable := Entity.GetComponent[interactable_component]
@@ -72,7 +72,7 @@ sliding_door_component := class<final_super>(component):
 ```
 `IsRaised`のようなフラグを持つと、書き換え忘れで扉の位置とずれることがあります。この形なら、上げた次は必ず下げます。途中で向きを変えたい（動いている最中の操作で引き返す）場合は、この形では表せません。
 
-`Move`の間は誰も`SucceededEvent`を待っていないので、その間の操作は拾われません。二重に動き出さない仕組みを足さなくてよいわけです。
+`Move`の間は誰も`SucceededEvent`を待っていないので、その間の操作には反応しません。二重に動き出さない仕組みを足さなくてよいわけです。
 
 ### Moveは「終わるまで待つ」までを1つにする
 ```verse

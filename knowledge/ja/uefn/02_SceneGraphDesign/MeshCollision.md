@@ -59,9 +59,9 @@ blinking_wall_component<public> := class<final_super>(component):
 `cube`・`sphere`・`cylinder`・`cone`・`plane`は、どれも上に落とした人が地面として乗れました。
 
 ### collisionの形は壁になりません
-`collision_box`などは、当たりを調べる関数に渡すための「形」です。作って人の足元に置いても乗れず、落ちてしまいます。別の`FindOverlapHits`で探しても見つかりません。
+`collision_box`などは、当たり判定を調べる関数に渡すための「形」です。作って人の足元に置いても乗れず、落ちてしまいます。別の`FindOverlapHits`で探しても見つかりません。
 
-当たりの結果から取れる`TargetVolume`を書き換えても、元の床は変わりません。調べた結果の写しだと考えてください。
+当たりの結果から取れる`TargetVolume`を書き換えても、元の床は変わりません。調べた結果のコピーだと考えてください。
 
 ## 置き方
 1. `cube`のmeshを持つentityを置いて、壁の大きさに拡大します。
@@ -102,7 +102,7 @@ sphere_census_component<public> := class<final_super>(component):
         People.Length
 ```
 
-`Queryable`を切ったmeshは、`FindOverlapHits`や`EntityEnteredEvent`にも引っかからなくなります。壁を作らずに調べたいときは、球などの形を`FindOverlapHits`に渡すのが手軽です。重なり（Overlap）の当たりプロファイルを持つメッシュを使う方法もあります。
+`Queryable`を切ったmeshは、`FindOverlapHits`や`EntityEnteredEvent`にも引っかからなくなります。壁を作らずに調べたいときは、球などの形を`FindOverlapHits`に渡すのが手軽です。コリジョンプロファイルがOverlap（重なりの検知だけ）のメッシュを使う方法もあります。
 
 ### 見た目だけのmeshにしたい
 `Queryable`をfalseにします。`Collidable`だけをfalseにすると、見た目のつもりの物に人がぶつかります。

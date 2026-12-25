@@ -11,11 +11,11 @@ v42系では、未設定のアセット参照やデバイス参照はMCPから�
 
 ## 1. 書き込み方（共通）
 
-書き込むときは`EntityToolset.SetComponentProperty {component, propertyName: <Verse 名>, value: <JSON 文字列>}`を使います。アセット・entity・component・アクタ・クラスのような参照型は、`value`に`{"refPath": "<パス>"}`をJSON化して渡します。
+書き込むときは`EntityToolset.SetComponentProperty {component, propertyName: <Verse 名>, value: <JSON 文字列>}`を使います。アセット・entity・component・アクター・クラスのような参照型は、`value`に`{"refPath": "<パス>"}`をJSON化して渡します。
 
 読み戻しは`GetComponentProperty`です。アセット型とデバイス型は、ラッパーのサブオブジェクトのrefPathが返ってきます。そのオブジェクトを`ObjectToolset.GetProperties`で読みます（アセットは`assetForEditor`、デバイスは`savedActor`です）。
 
-ラッパーの名前は、デフォルト値のあるアセット型だと`__verse_0x…`、`?texture`のようなoptionのアセット型だと`<component>.Assets_<型>_0`です。差分を取る道具を作るときは、両方の形を実体のパスに直してから比べてください。直さないと、毎回「違う」と判定されてしまいます。
+ラッパーの名前は、デフォルト値のあるアセット型だと`__verse_0x…`、`?texture`のようなoptionのアセット型だと`<component>.Assets_<型>_0`です。差分を取るスクリプトを作るときは、両方の形を実体のパスに直してから比べてください。直さないと、毎回「違う」と判定されてしまいます。
 
 ## 2. 結果一覧
 
@@ -67,9 +67,9 @@ sound_waveは、AssetToolsetのクラスフィルタでSoundWaveの検索が拒�
 
 5と6は、v43.10のエディタで見た結果です。
 
-`ObjectToolset.SetProperties`でデバイス参照を書くときは、欄に直接アクタのパスを入れると「is not valid <デバイス型> for property '__verse_0x…_<Field>'」で失敗します。欄の値はラッパーのオブジェクトで、実体はその中の`savedActor`だからです。
+`ObjectToolset.SetProperties`でデバイス参照を書くときは、欄に直接アクターのパスを入れると「is not valid <デバイス型> for property '__verse_0x…_<Field>'」で失敗します。欄の値はラッパーのオブジェクトで、実体はその中の`savedActor`だからです。
 
-`{"<field>.savedActor": "<アクタのパス>"}`のようなドット付きキーで書くか、ラッパーのrefPathを`instance`にして`savedActor`を書いてください。読み戻すときも、ラッパーの`savedActor`を読みます。`ObjectToolset`の引数名は`object`ではなく、`instance`・`values`（JSON文字列）・`properties`です。
+`{"<field>.savedActor": "<アクターのパス>"}`のようなドット付きキーで書くか、ラッパーのrefPathを`instance`にして`savedActor`を書いてください。読み戻すときも、ラッパーの`savedActor`を読みます。`ObjectToolset`の引数名は`object`ではなく、`instance`・`values`（JSON文字列）・`properties`です。
 
 ```python
 # call(toolset, tool, args) は MCP のツールを呼ぶ自作ヘルパー
@@ -80,25 +80,25 @@ w = call("EditorToolset.ObjectToolset", "GetProperties", {"instance": comp, "pro
 call("EditorToolset.ObjectToolset", "GetProperties", {"instance": w["counter90"], "properties": ["savedActor"]})
 ```
 
-`animation_sequence`の欄には、`/<Proj>/<Folder>/AS_X.AS_X`のようなアセットの素のパスを、`SetComponentProperty`で渡します。Verseが生成する入れ物（`/<Proj>/_Verse/Assets.Default__<Folder>:__verse_0x…_AS_X`）を渡すと、「is the holder … keeps its reference in, not something it can point at」と拒否されます。通れば、componentの中に`Assets_animation_sequence_0`の入れ物が作られます。
+`animation_sequence`の欄には、`/<Proj>/<Folder>/AS_X.AS_X`のようなアセットの素のパスを、`SetComponentProperty`で渡します。Verseが生成するラッパー（`/<Proj>/_Verse/Assets.Default__<Folder>:__verse_0x…_AS_X`）を渡すと、「is the holder … keeps its reference in, not something it can point at」と拒否されます。通れば、componentの中に`Assets_animation_sequence_0`のラッパーが作られます。
 
 `RenameEntity`したあとは、entityとcomponentのパスが変わります。古い参照で呼ぶと「is not valid BaseComponent」になるので、名前を変えたら参照を取り直しましょう。
 
-NPCの定義の中のVerseのbehavior（キャラクターの修飾子の下）は、`EntityToolset`の`Component`引数に渡せず、「not valid BaseComponent」になります。プレハブの中は、`<pkg>.Default__<Name>_C:...`のrefPathで読めます。
+NPCの定義の中のVerseのbehavior（キャラクターのモディファイアの下）は、`EntityToolset`の`Component`引数に渡せず、「not valid BaseComponent」になります。prefabの中は、`<pkg>.Default__<Name>_C:...`のrefPathで読めます。
 
 ## 6. `creative_prop_asset`は書いても保存されない
 
 `@editable P:creative_prop_asset = DefaultCreativePropAsset`の欄は注意が必要です。`SetComponentProperty`や`ObjectToolset`（ラッパー`Devices_creative_prop_asset`の`assetForEditor`にprop BPの`_C`）、Pythonで書くと、エディタ上では読み戻せます。ところが保存したファイルには入らず、読み込み直すとデフォルトのピンクの箱に戻ってしまいます。
 
-BPを直接渡すと型が合わず、デフォルトオブジェクトは「asset reference policy」で拒否されます。8通り以上を試してすべて失敗し、保存されたのは詳細パネルで入れたものだけでした。Prefabの中の同じ欄も同じです。
+BPを直接渡すと型が合わず、デフォルトオブジェクトは「asset reference policy」で拒否されます。8通り以上を試してすべて失敗し、保存されたのは詳細パネルで入れたものだけでした。prefabの中にある欄でも結果は変わりません。
 
-保存されたかどうかは、読み戻しでは判断できません。保存ファイル（.umapや外部アクタの.uasset）のバイナリに、`<BP名>_C`があるかで確かめてください。
+保存されたかどうかは、読み戻しでは判断できません。保存ファイル（.umapや外部アクターの.uasset）のバイナリに、`<BP名>_C`があるかで確かめてください。
 
-一方で、レベルに置いた`creative_prop`への参照（`@editable P:creative_prop`）は、デバイスと同じ`savedActor`のラッパーです。アクタのパスを渡せば、試した範囲ではすべて保存・再読込のあとも残りました。使い分けと運用は[04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)の1を見てください。
+一方で、レベルに置いた`creative_prop`への参照（`@editable P:creative_prop`）は、デバイスと同じ`savedActor`のラッパーです。アクターのパスを渡せば、試した範囲ではすべて保存・再読込のあとも残りました。使い分けと運用は[04_Gameplay_Platform/CreativePropAssetsAndSpawn](../04_Gameplay_Platform/CreativePropAssetsAndSpawn.md)の1を見てください。
 
 ## やりがちな失敗
 
-`SetComponentProperty`がエラーを返さなかっただけで「書けた」と判断しないようにしましょう。入れ子クラスは黙って無視されます。
+`SetComponentProperty`がエラーを返さなかっただけで「書けた」と判断しないようにしましょう。入れ子クラスはエラーも出ずに無視されます。
 
 アセットやデバイスを配列の`@editable`にすると、MCPでは1要素も入りません。個別のフィールドを並べるか、entityの配列にします。また、`?creative_device_base`のような抽象型の`@editable`は、自動で値を入れる対象にしないでください。
 

@@ -5,9 +5,9 @@
 
 ## 1. 同じ名前のファイルは作れない
 
-別々のフォルダに置いても、同じ名前の.verseファイルがあるとコンパイルエラーになります。大文字と小文字の違いは無視されるので、新しく作る前にContent全体を大小文字無視で照合しておきましょう。確認スクリプトを用意しておくのがオススメです。
+別々のフォルダに置いても、同じ名前の.verseファイルがあるとコンパイルエラーになります。大文字と小文字の違いは無視されるので、新しく作る前にContent全体を、大文字と小文字を区別せずに検索しておきましょう。確認スクリプトを用意しておくのがオススメです。
 
-改名する場合は、Verseとドキュメントに旧名の参照が残っていないか全検索してあげます。そのうえで、BuildAllの診断が空になるまで確認してください。
+改名する場合は、Verseとドキュメントに古い名前の参照が残っていないか、全体を検索します。そのうえで、BuildAllの診断が空になるまで確認してください。
 
 ## 2. アセットは移動せずに公開する
 
@@ -20,9 +20,9 @@ ExternalAssets<public> := module:
 
 Verse用フォルダ以外にあるアセットのモジュールは、v42まではデフォルトでinternalでした。そのため`using`すると、エラー3593（Invalid access of internal module）になります。
 
-v43.00のリリースノートでは、リフレクトされたアセットを持つモジュールはプロジェクト全体から見えるとされています。もし3593が出た場合は、上のようにContent直下の公開用の.verseで、module宣言をしてあげましょう（→ [05_Tooling_AIWorkflow/DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)）。必要な階層だけ`X<public> := module:`を入れ子で宣言して、参照元はコメントで残しておきます。
+v43.00のリリースノートでは、Verseに反映されたアセットを持つモジュールはプロジェクト全体から見えるとされています。もし3593が出た場合は、上のようにContent直下の公開用の.verseで、module宣言をしてあげましょう（→ [05_Tooling_AIWorkflow/DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)）。必要な階層だけ`X<public> := module:`を入れ子で宣言して、参照元はコメントで残しておきます。
 
-アセットの移動や複製はしないでください。レベルの参照や、別の場所での更新がずれてしまいます。同じ名前のアセットが別フォルダにある点にも注意して、エンジニアが管理するアセットは1つのフォルダに集約し、公開口は増やさないようにします。
+アセットの移動や複製はしないでください。レベルの参照や、別の場所での更新がずれてしまいます。同じ名前のアセットが別フォルダにある点にも注意して、エンジニアが管理するアセットは1つのフォルダに集約し、公開用のファイルは増やさないようにします。
 
 ### 同じフォルダの中なら宣言はいらない
 
@@ -50,9 +50,9 @@ Verseのコードと同じ名前のフォルダにアセットを置く問題（
 
 ## 自分のプロジェクトは相対パスで参照する
 
-同じプロジェクトの中のモジュールを`using { /<アカウント>@fortnite.com/<プロジェクト>/... }`の絶対パスで参照するのは、設計ミスです。Verseパスにはログイン中のアカウントが入るので、別のアカウントで開くと変わってしまいます（[05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)の7）。
+同じプロジェクトの中のモジュールを`using { /<アカウント>@fortnite.com/<プロジェクト>/... }`の絶対パスで参照するのは避けてください。Verseパスにはログイン中のアカウントが入るので、別のアカウントで開くと変わってしまいます（[05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)の7）。
 
-プロジェクトに収まる範囲は、`using { Lib.Systems.Player }`や`using { Game.Flow }`のように、根からの相対で書きます。`/<プロジェクト>/...`も避けてください。絶対パスが要るのは、`/Verse.org/`・`/Fortnite.com/`・`/UnrealEngine.com/`のエンジン標準モジュールだけです。AIに書かせるときは指示に明記して、書いた後に`@fortnite.com/`をgrepして0件か確かめましょう。
+プロジェクトに収まる範囲は、`using { Lib.Systems.Player }`や`using { Game.Flow }`のように、ルートからの相対パスで書きます。`/<プロジェクト>/...`も避けてください。絶対パスが要るのは、`/Verse.org/`・`/Fortnite.com/`・`/UnrealEngine.com/`のエンジン標準モジュールだけです。AIに書かせるときは指示に明記して、書いた後に`@fortnite.com/`をgrepして0件か確かめましょう。
 
 ## v43での変更
 

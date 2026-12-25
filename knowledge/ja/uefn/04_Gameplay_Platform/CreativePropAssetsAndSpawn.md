@@ -19,9 +19,9 @@ MCP（`SetComponentProperty` / `ObjectToolset`）やPythonで書くと、エデ�
 
 Prefabの中の欄（配列を含む）も同じで、componentを置き直すと空に戻ります。未設定のまま実行するとデフォルトのprop（物理なし）が出るので、物理で動かすつもりの物が動きません。
 
-そこで、アセットの欄だけ人が詳細パネルで入れて、数値・entity・置いたアクタの参照はMCPで入れます。人に頼むときは「欄 / 入れるアセット」の表を渡して、入れるタイミング（componentを置き直した後）もはっきり伝えましょう。
+そこで、アセットの欄だけ人が詳細パネルで入れて、数値・entity・置いたアクターの参照はMCPで入れます。人に頼むときは「欄 / 入れるアセット」の表を渡して、入れるタイミング（componentを置き直した後）もはっきり伝えましょう。
 
-保存されたかは、エディタの読み戻しではなく、保存したファイルで確かめます。.umapや外部アクタの.uassetのバイナリに`<BP名>_C`があるかを見ます。
+保存されたかは、エディタの読み戻しではなく、保存したファイルで確かめます。.umapや外部アクターの.uassetのバイナリに`<BP名>_C`があるかを見ます。
 
 ```python
 data = open(saved_level_or_actor_path, "rb").read()
@@ -29,7 +29,7 @@ for name in [b"PropA_C", b"PropB_C"]:
     print(name, data.find(name))   # -1 なら保存されていない
 ```
 
-一方、レベルに置いた`creative_prop`やデバイスへの参照（`@editable P:creative_prop`）は、MCPからアクタのパスを渡せば、読み込み直した後も残ります。MCPだけで配線を終えたい場合は、置いたpropを隠したり出したりして使い回す方法があります。隠すときは物理も止めます。
+一方、レベルに置いた`creative_prop`やデバイスへの参照（`@editable P:creative_prop`）は、MCPからアクターのパスを渡せば、読み込み直した後も残ります。MCPだけで設定を終えたい場合は、置いたpropを隠したり出したりして使い回す方法があります。隠すときは物理も止めます。
 
 ### 2. `creative_prop_asset`の欄を持つPrefabはレベルに置かない
 
@@ -43,7 +43,7 @@ Prefabを作り直して、レベルには置かず、実行時にVerseから生
 
 位置と回転はcmです（`/UnrealEngine.com/Temporary/SpatialMath`）。上限はscript deviceあたり100、島全体で200で、超えると`spawn_prop_result.TooManyProps`です。
 
-もう1つ、`SpawnProp`自体は`<transacts>`ですが、包んだ自作関数に指定子を付けないと、デフォルトでno_rollbackになります。そのため`if`の条件の中で呼ぶと3512になりました。条件の外で通常の文として受けてから判定してください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の1）。
+もう1つ、`SpawnProp`自体は`<transacts>`ですが、それを呼ぶ自作関数に指定子を付けないと、デフォルトでno_rollbackになります。そのため`if`の条件の中で呼ぶと3512になりました。条件の外で通常の文として受けてから判定してください（[01_VerseLanguage/EffectSpecifiersAndNoRollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)の1）。
 
 ## 見た目と当たり判定
 
@@ -54,7 +54,7 @@ using { /Verse.org/Simulation }
 using { /UnrealEngine.com/Temporary/Diagnostics }
 using { /UnrealEngine.com/Temporary/SpatialMath }
 
-# ボタンを押すと、この装置の位置に prop を出す
+# ボタンを押すと、このデバイスの位置に prop を出す
 prop_spawn_device := class(creative_device):
     # 値は人が詳細パネルで入れる
     @editable
@@ -82,21 +82,21 @@ prop_spawn_device := class(creative_device):
 
 ### 4. prop BPのメッシュの指定は2か所そろえる
 
-propのBlueprintには、アクタ側とコンポーネント側の2か所にメッシュの指定があります。片方だけ直しても見た目が変わりません。両方そろえて、当たり判定も形に合わせます。
+propのBlueprintには、アクター側とコンポーネント側の2か所にメッシュの指定があります。片方だけ直しても見た目が変わりません。両方そろえて、当たり判定も形に合わせます。
 
 ### 5. 配置ごとのマテリアル上書きはゲームで効かない → 色はメッシュに持たせる
 
-レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、全部メッシュデフォルトのマテリアルになりました（v43.12）。
+レベルに置いたpropに`override_materials` / `set_material`で色を付けると、エディタでは正しく見えます。ところがゲームでは、すべてメッシュのデフォルトのマテリアルになりました（v43.12）。
 
-色違いは、「形 × 色」のメッシュ（マテリアル枠のデフォルトを変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。見た目はセッションで見てください。
+色違いは、「形 × 色」のメッシュ（マテリアルスロットのデフォルトを変えた複製）と、それぞれのprop BPを作ります。実行時に色を変える場合は、Verseの`SetMaterial`を使います（[03_UI_Presentation/MaterialParametersFromVerse](../03_UI_Presentation/MaterialParametersFromVerse.md)の7）。見た目はセッションで見てください。
 
 ### 6. 床・壁は当たり判定のあるpropで組む
 
-Pythonで並べた静的メッシュのアクタ（`FortStaticMeshActor`）の床では、当たり判定が効いていませんでした（v43.12）。
+Pythonで並べたスタティックメッシュのアクター（`FortStaticMeshActor`）の床では、当たり判定が効いていませんでした（v43.12）。
 
 物理オフ・当たり判定ありのprop BPに置き換えると、物理のpropが床で止まりました。ちなみに、物理オフのpropは「物理propの数」の警告にも数えられません。
 
-作り直したときに戻らないように、生成スクリプトもpropを置く方式にしておきましょう。Scene Graphの当たり判定（`FindSweepHits`）も、静的メッシュのアクタを素通りします（[02_SceneGraphDesign/SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)）。
+作り直したときに戻らないように、生成スクリプトもpropを置く方式にしておきましょう。Scene Graphの当たり判定（`FindSweepHits`）も、スタティックメッシュのアクターを素通りします（[02_SceneGraphDesign/SceneGraphApiConstraints](../02_SceneGraphDesign/SceneGraphApiConstraints.md)）。
 
 ### 7. 同じアセットへメッシュを再インポートすると当たり判定が自動で付く
 
@@ -110,7 +110,7 @@ Pythonで並べた静的メッシュのアクタ（`FortStaticMeshActor`）の�
 
 何も付けないときは、極小の見えないメッシュ（0.1 cmの三角形など）にします。`Show()`は当たり判定も有効にするので、見せる・隠すには使わないでください。
 
-メッシュを替えても前のマテリアルの上書きが残ります。替えるたびに全部のマテリアル枠を当て直してあげましょう。最後に当てた見た目を覚えておき、変わったときだけ当てます。
+メッシュを替えても前のマテリアルの上書きが残ります。替えるたびに、すべてのマテリアルスロットへマテリアルを当て直してあげましょう。最後に当てた見た目を覚えておき、変わったときだけ当てます。
 
 `creative_prop`にScene Graphのentityを親子付けするAPIは、v43.12時点ではありません。Niagaraなどpropに付いてくる物は、propのBPに入れてレベルで親子付けします（[03_UI_Presentation/NiagaraAndCharacterVFX](../03_UI_Presentation/NiagaraAndCharacterVFX.md)の6）。
 
@@ -125,7 +125,7 @@ prop_look := class<concrete>:
     @editable
     Mesh:?mesh = false
 
-    # マテリアル枠の順に並べる
+    # マテリアルスロットの順に並べる
     @editable
     Materials:[]material = array{}
 
@@ -151,14 +151,14 @@ prop_look_device := class(creative_device):
             NewMesh := Look.Mesh?
         then:
             Target.SetMesh(NewMesh)
-            # 前の上書きが残るので、全部の枠を当て直す
+            # 前の上書きが残るので、すべてのスロットへ当て直す
             for (Index -> NewMaterial : Look.Materials):
                 Target.SetMaterial(NewMaterial, ?Index := Index)
         if (Looks.Length > 0, Next := Mod[LookIndex + 1, Looks.Length]):
             set LookIndex = Next
 ```
 
-節8の付け替えの例です。メッシュを`SetMesh`で替えたあと、並べたマテリアルを全部の枠へ当て直します。メッシュとマテリアルは`@editable`で受け取るので、プロジェクトのアセットを詳細パネルで入れてください。
+8の付け替えの例です。メッシュを`SetMesh`で替えたあと、並べたマテリアルをすべてのスロットへ当て直します。メッシュとマテリアルは`@editable`で受け取るので、プロジェクトのアセットを詳細パネルで入れてください。
 
 ## propの一覧を作る
 
@@ -168,11 +168,11 @@ Verseのdigestには、propのアセットが出てきません。どのプロ�
 
 エディタ上では、欄の型は`/VerseDevices/_Verse/VNI/VerseDevices.Devices_creative_prop_asset`（オブジェクトへの参照）です。そのオブジェクトの`assetForEditor`に、propのBlueprintクラス（`..._C`）が入ります。デフォルト値は`/VerseDevices/_Verse/VNI/VerseDevices.Default__Devices:__verse_0x88F30926_DefaultCreativePropAsset`で、`assetForEditor`は空です。
 
-一覧は、エディタのPythonでアセットレジストリの`BlueprintGeneratedClass`を引いて作ります。タグ`NativeParentClass`がBuildingPropの派生のものに絞ってください。プロジェクトのContentで作ったpropのBlueprintも、同じ条件で入ります。
+一覧は、エディタのPythonでアセットレジストリの`BlueprintGeneratedClass`を調べて作ります。タグ`NativeParentClass`がBuildingPropの派生のものに絞ってください。プロジェクトのContentで作ったpropのBlueprintも、同じ条件で入ります。
 
 v43.10の結果は21,743クラスでした。内訳はBuildingPropが19,938、BuildingPropWallが1,171、FortCreativeDeviceProp（デバイス）が484、ほか少数です。置き場所は`/Game`が約1.2万で、残りはWildEstate・Hera・Hermes・CRG_Propsなどの各プラグインです。
 
-なお、この値はMCPからは入れられません。`SetDeviceProperty`にBlueprintクラスのパスを渡すと「is not valid Devices_creative_prop_asset」になります。`ObjectToolset.SetProperties`で包みのオブジェクトを新しく作っても同じです。値は既にあるオブジェクトへの参照で、メモリ上にはデフォルトの2つしかありませんでした。
+なお、この値はMCPからは入れられません。`SetDeviceProperty`にBlueprintクラスのパスを渡すと「is not valid Devices_creative_prop_asset」になります。`ObjectToolset.SetProperties`でラッパーのオブジェクトを新しく作っても同じです。値は既にあるオブジェクトへの参照で、メモリ上にはデフォルトの2つしかありませんでした。
 
 欄は1の通り人が詳細パネルで入れて、この一覧は「どれを入れるか」を渡す表として使いましょう。
 

@@ -26,7 +26,7 @@ hello_device := class(creative_device):
         Print("begin")
 ```
 
-`OnBegin<override>`と書くだけで、印は引き継がれます。`<public>`や`<native_callable>`を書き足さないでください。アクセス指定子を書き直すと、V3650になります。
+`OnBegin<override>`と書くだけで、`<native_callable>`の指定は引き継がれます。`<public>`や`<native_callable>`を書き足さないでください。アクセス指定子を書き直すと、V3650になります。
 
 ## どこに付いているのか
 

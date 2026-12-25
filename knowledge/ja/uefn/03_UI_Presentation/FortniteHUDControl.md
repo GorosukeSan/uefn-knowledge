@@ -61,9 +61,9 @@ hud_demo_device<public> := class(creative_device):
 
 ボタンを押すとミニマップと体力を隠し、別のボタンで戻すデバイスです。使っているのは`HideElementsForPlayer`と`ResetElementsForPlayer`で、表示したいときは`ShowElementsForPlayer`があります。`fort_playspace`はデバイスなどの`GetPlayspace()`で取れます。
 
-島全体の設定（`ShowElements` / `HideElements` / `ResetElementVisibility`）には触れません。というのも、プレイヤー別の規則は全体の規則より優先されていて、全体リセットでは消えないためです。
+島全体の設定（`ShowElements` / `HideElements` / `ResetElementVisibility`）には触れません。というのも、プレイヤー別の設定は全体の設定より優先されていて、全体リセットでは消えないためです。
 
-HUD制御は薄いactionにして、セットアップでHide、クリーンアップでResetを送る形がオススメです。対象要素の配列が空なら何もしないようにしておくと安全です。
+HUDの制御は、出し入れだけを行う小さなactionにして、セットアップでHide、クリーンアップでResetを送る形がオススメです。対象要素の配列が空なら何もしないようにしておくと安全です。
 
 また、隠すのをゲーム開始時の1回だけにすると、セッションによってはミニマップ・体力・持ち物が出たままになることがあります。v43.10では、ラウンドが始まるたびに隠し直すと、新しいセッションでも隠れたままになりました。
 
@@ -71,7 +71,7 @@ HUD制御は薄いactionにして、セットアップでHide、クリーンア�
 
 上のコードでは、隠したプレイヤーを`Controlled`に記録しています。全体リセットのときはこの人たちだけを戻すので、よそで隠されているプレイヤーには影響しません。自前のHUD制御componentには、この「自分が隠した人だけ戻す」オプションを持たせておきましょう。
 
-メニュー画面のように開閉がはっきりしているUIは、全体配信を受ける常駐componentに任せず、開くときと閉じるときにHUDコントローラーを直接呼びます。
+メニュー画面のように開閉がはっきりしているUIは、全員向けのイベントを受け取る常駐のcomponentに任せず、開くときと閉じるときにHUDコントローラーを直接呼びます。
 
 ### 3. 要素は個別に列挙する
 
@@ -81,7 +81,7 @@ HUD制御は薄いactionにして、セットアップでHide、クリーンア�
 
 隠す要素は、`@editable`のlogic（チェックボックス）を並べて`hud_element_identifier`の配列に変換すると、レベル側で選べるようになります。
 
-識別子には綴り違いが両方あります。`creative_hud_identifier_shileds`と`creative_hud_identifier_shields`、`creative_hud_identifier_mimimap`と`creative_hud_identifier_minimap`です。v43.00のセッションでは、正しい綴り（`shields` / `minimap`）だけで隠せました。誤綴りの方は使いません。
+識別子には、綴りの正しいものと間違ったものが両方あります。`creative_hud_identifier_shileds`と`creative_hud_identifier_shields`、`creative_hud_identifier_mimimap`と`creative_hud_identifier_minimap`です。v43.00のセッションでは、正しい綴り（`shields` / `minimap`）だけで隠せました。間違った綴りの方は使いません。
 
 案内向けによく選ぶ組み合わせは次のとおりです。
 
@@ -93,11 +93,11 @@ HUD制御は薄いactionにして、セットアップでHide、クリーンア�
 | チーム情報 | `team_info` / `player_count` / `elimination_counter` |
 | ラウンド | `round_info` / `round_timer` / `storm_timer` / `storm_notifications` |
 | 経験値 | `experience_level` / `experience_supercharged` / `experience_ui` |
-| 拾得 | `pickup_stream` |
+| 拾ったアイテム | `pickup_stream` |
 
 今いる全員に隠した後で入ってきた人は、`Playspace.PlayerAddedEvent().Await()`で待って同じように隠します。
 
-プレイヤーごとに今いるエリア名などを右下に出したい場合は、`canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}`を使います。プレイヤーごとに`canvas`と`text_block`を1つ持ち、`SetText`で書き換える形です。[WBPを使わないUI](VerseOnlyUI.md)のアンカーを(1,1)にしたもので、エリア名の配送例は[02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)にあります。
+プレイヤーごとに今いるエリア名などを右下に出したい場合は、`canvas_slot{Anchors Min=Max=(1,1), Alignment (1,1), Offsets margin{Left := -M, Top := -M}, SizeToContent := true}`を使います。プレイヤーごとに`canvas`と`text_block`を1つ持ち、`SetText`で書き換える形です。[WBPを使わないUI](VerseOnlyUI.md)のアンカーを(1,1)にしたもので、エリア名をUIに届ける例は[02_SceneGraphDesign/SceneEventRouting](../02_SceneGraphDesign/SceneEventRouting.md)にあります。
 
 ### 4. 場所の移動は「前を戻す → 新しく隠す」の順
 
@@ -142,11 +142,11 @@ hud_move_device<public> := class(creative_device):
 
 イベントを送っているのに、受け手のcomponentがレベルに置かれていないと、何も起きません。HUD制御を追加したら、受け手がちゃんと配置されているかを確認してください。
 
-### 6. 参加直後のHUD再構築でhideが外れる: 落ち着いてから掛け直す
+### 6. 参加直後にHUDが作り直されて、隠した要素がまた出る: 落ち着いてから隠し直す
 
 参加直後（リスポーンの通知と同時）に「状態表示を隠してホットバーは残す」制御をかけると、ミニマップが出てくることがあります。このとき、クライアントログには「Tried to Add an already active Scene: UIScene_BRGameUI_Minimap」と出ます。
 
-対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。非表示の理由をKeyで管理して、同じKeyは置き換える作りにしておくと、何度掛けても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[Audioデバイス](AudioDevices.md)）。
+対策は、出現が落ち着いてから（0.5秒後）HUDの分だけをもう一度適用することです。非表示の理由をKeyで管理して、同じKeyは置き換える作りにしておくと、何度適用しても重なりません。音（Audio Mixer）まで掛け直すと、同じミックスを聞いている他の人にもフェードがかかるので、分けて扱います（[Audioデバイス](AudioDevices.md)）。
 
 ### 7. 他プレイヤーの頭上のネームプレートはHUD要素ではない
 
@@ -187,12 +187,12 @@ HUDの見た目を自分のWBPにしたい場合は、Verseは要りません。
 
 ## 避けたい書き方
 
-- 常駐componentで、全体配信のたびに全員をResetしないでください。
-- 2つの機能がそれぞれResetすると、片方の非表示をもう片方が解除します。HUDを触る所有者は1つにしましょう。
+- 常に動いているcomponentで、全員に配られるイベントが来るたびに全員をResetしないでください。
+- 2つの機能がそれぞれResetすると、片方の非表示をもう片方が解除します。HUDを操作する処理は1か所にまとめましょう。
 - `creative_hud_identifier_all`で一括非表示にすると、インタラクト案内まで消えます。
 
 ## 関連
 - [UIとゲーム状態の同期](UIStateSynchronization.md)
 - [Audioデバイス](AudioDevices.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)
 - [WBPを使わないUI](VerseOnlyUI.md)

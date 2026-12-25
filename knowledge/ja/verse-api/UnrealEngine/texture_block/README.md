@@ -8,7 +8,7 @@
 `DefaultImage`にはデフォルト値が無く、画像なしでは作れません。画像があるときだけ出したい場合は、`?texture`で受けて、中身があるときに作ります。
 
 ## 使い方
-全員の画面の左上にアイコンを出し、ミッションが始まったら絵と色を替える例です。画像は2枚とも、エディターで入れます。
+全員の画面の左上にアイコンを出し、ミッションが始まったら絵と色を替える例です。画像は2枚とも、エディタで入れます。
 
 （型チェック済み・v44.10）
 ```verse
@@ -64,7 +64,7 @@ mission_icon_device := class(creative_device):
 
 ## 動きと注意点
 ### 大きさは画像から決まらない
-何も指定しないと、画像の解像度に関係なく32×32で出ます。`DefaultDesiredSize`は毎回書いておきましょう。効くのは、入れる側が部品の大きさに合わせるとき（`SizeToContent := true`のcanvasなど）で、`Fill`のslotでは枠の大きさになります（[color_blockの説明](../color_block/README.md)）。
+何も指定しないと、画像の解像度に関係なく32×32で出ます。`DefaultDesiredSize`は毎回書いておきましょう。効くのは、入れる側が部品の大きさに合わせるとき（`SizeToContent := true`のcanvasなど）で、`Fill`のスロットでは枠の大きさになります（[color_blockの説明](../color_block/README.md)）。
 
 `SetDesiredSize`は値を丸めません。負の数もそのまま入るので、計算した大きさは先に`Clamp`します。
 
@@ -137,7 +137,7 @@ texture_block<native><public> := class(widget):
 | `SetDesiredSize` | 希望の大きさ（px）を変える。 |
 | `GetDesiredSize` | 希望の大きさを返す。 |
 | `SetTiling` | 枠より小さい画像の埋め方を、横、縦の順で変える。 |
-| `GetTiling` | 埋め方を（横, 縦）の組で返す。 |
+| `GetTiling` | 埋め方を（横, 縦）のタプルで返す。 |
 
 ## 関連
 - [WBPを使わないUI](../../../uefn/03_UI_Presentation/VerseOnlyUI.md)

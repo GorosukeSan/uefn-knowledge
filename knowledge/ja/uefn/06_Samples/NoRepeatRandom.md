@@ -57,7 +57,7 @@ topic_announcer_component<public> := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. `shuffle_bag`が、全部を混ぜた袋を持ちます。
+1. `shuffle_bag`が、全部を混ぜて並べた配列（以下、袋）を持ちます。
 2. `Draw`で先頭を1つ取り出し、空なら`Refill`で混ぜ直します。
 3. componentは、一定の間隔で`Draw`して表示します。
 
@@ -82,11 +82,11 @@ shuffle_bag := class:
 ```
 `Items`が空だと、`Refill`の後も袋は空で、`Bag[0]`が失敗します。`<decides>`が失敗すると、そこまでの`set`は`Refill`の中のぶんも含めて戻るので、中途半端な状態は残りません。呼ぶ側は空文字などの代わりの値を調べる必要がなく、`if (Topic := Deck.Draw[]):`と書くだけです（[decides](../../verse-language/decides.md)）。
 
-### 中で呼ぶ関数にも、ロールバックできる指定が要る
+### 中で呼ぶ関数にも、エフェクト指定子が要る
 ```verse
     Refill()<transacts>:void =
 ```
-`Draw`は`<decides>`なので、中は失敗コンテキストです。指定の無い関数はロールバックできないので、そこからは呼べません（V3512）。`Refill`に`<transacts>`を付けると呼べるようになり、`Refill`の書き換えは`Draw`の失敗と一緒に取り消されます。中で使う`Shuffle`も`<transacts>`です（[transacts](../../verse-language/transacts.md)）。
+`Draw`は`<decides>`なので、中は失敗コンテキストです。エフェクト指定子の無い関数はロールバックできないので、そこからは呼べません（V3512）。`Refill`に`<transacts>`を付けると呼べるようになり、`Refill`の書き換えは`Draw`の失敗と一緒に取り消されます。中で使う`Shuffle`も`<transacts>`です（[transacts](../../verse-language/transacts.md)）。
 
 ### 先頭を取り出すのは、残りを作り直す操作
 ```verse
@@ -96,7 +96,7 @@ shuffle_bag := class:
         set Previous = option{Item}
         Item
 ```
-配列の先頭は、2番目以降を`Slice[1]`で作って入れ直すと外せます。`Item`を先に受け取ってから袋を書き換え、直前の物も同じ場所で覚えます。引く入口が`Draw`の1つだけなので、`Previous`の更新漏れが起きません。
+配列の先頭は、2番目以降を`Slice[1]`で作って入れ直すと外せます。`Item`を先に受け取ってから袋を書き換え、直前の物も同じ場所で覚えます。袋から引く関数が`Draw`の1つだけなので、`Previous`の更新漏れが起きません。
 
 ### 混ぜた結果は、条件の外で先に入れる
 ```verse
@@ -172,7 +172,7 @@ Forget(Gone:player):void =
 袋を人ごとに持ちます。抜けた人の袋は`Forget`で消してください。
 
 ## 気をつけること
-2つだけだと、交互に出るようになります。続かないようにすると、次が読めてしまうわけです。
+2つだけだと、交互に出るようになります。続かないようにすると、次に出る物が分かってしまうわけです。
 
 `Topics`に同じ文字が2つ入っていると、続けて出る可能性があります。
 

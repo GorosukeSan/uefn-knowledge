@@ -82,14 +82,14 @@ combo_counter_component<public> := class<final_super>(component):
             Forget(Player)
             BrokenSignal.Signal((Player, State.Count))
 
-    # 期限まで眠り、起きたときに期限が延びていたら、残りをまた眠る
+    # 期限まで待ち、そのときに期限が延びていたら、残りの時間をまた待つ
     WaitForBreak(Player:player, State:combo_state)<suspends>:void =
         loop:
             Remaining := State.Deadline - GetSimulationElapsedTime()
             if (Remaining <= 0.0):
                 break
             Sleep(Remaining)
-        # 眠っている間に捨てられたコンボなら、何もしない
+        # 待っている間に捨てられたコンボなら、何もしない
         if (Current := States[Player], Current = State):
             BreakCombo(Player)
 
@@ -132,7 +132,7 @@ combo_button_component<public> := class<final_super>(component):
 ## 全体の流れ
 1. ボタンの操作が成功すると、`combo_button_component`が親の`AddSuccess`を呼びます。
 2. `AddSuccess`は回数を1つ増やし、切れる時刻（`Deadline`）を今から`WindowSeconds`後に書き換えます。
-3. コンボの1回目だけ、`WaitForBreak`を`spawn`します。期限まで眠り、延びていればまた眠ります。
+3. コンボの1回目だけ、`WaitForBreak`を`spawn`します。期限まで待ち、延びていれば残りの時間をまた待ちます。
 4. 期限を過ぎたら`BreakCombo`がコンボを捨てて、`BrokenEvent`で知らせます。
 5. 呼んだ側は、増えたあとの回数と`GetMultiplier`の倍率で得点を決めます。
 
@@ -150,9 +150,9 @@ combo_button_component<public> := class<final_super>(component):
 ```
 「4秒後に切る」処理を成功のたびに`spawn`すると、1回目の処理が2回目以降のコンボまで切ってしまいます。ここでは待つ処理を1コンボに1つだけにして、期限の時刻を共有しています。
 
-`combo_state`は`class`なので参照です。mapから取り出した`State`を書き換えれば、眠っている`WaitForBreak`からも新しい期限が見えます。mapに入れ直す必要もありません（[class](../../verse-language/class.md)）。
+`combo_state`は`class`なので参照です。mapから取り出した`State`を書き換えれば、待っている`WaitForBreak`からも新しい期限が見えます。mapに入れ直す必要もありません（[class](../../verse-language/class.md)）。
 
-### 起きたときに、残りを計算し直す
+### 待ち終わったら、残りを計算し直す
 ```verse
         loop:
             Remaining := State.Deadline - GetSimulationElapsedTime()
@@ -160,18 +160,18 @@ combo_button_component<public> := class<final_super>(component):
                 break
             Sleep(Remaining)
 ```
-眠っている間に成功があると、起きた時点で期限が先に延びています。残りを引き直して、その分だけもう一度眠ります。延びていなければ残りは0以下なので、ループを抜けます。
+待っている間に成功があると、`Sleep`が終わった時点で期限が先に延びています。残りを計算し直して、その分だけもう一度待ちます。延びていなければ残りは0以下なので、ループを抜けます。
 
-成功の合図を`event`で送り、`race`で`Sleep`と競わせる書き方でも作れます。時刻を持つ書き方なら、合図を待っていない瞬間に来た成功も落としません。`Signal`はためておかれないためです（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
+成功を`event`で知らせ、`race`で`Sleep`と同時に待つ書き方でも作れます。時刻を持つ書き方なら、通知を待っていない瞬間の成功も取りこぼしません。`Signal`はためておかれないためです（[eventとtaskの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。
 
 ### 切る前に、自分のコンボかを確かめる
 ```verse
         if (Current := States[Player], Current = State):
             BreakCombo(Player)
 ```
-眠っている間に`BreakCombo`で切られ、すぐ次のコンボが始まっていることがあります。`States[Player]`があるかだけを見ると、前のコンボの処理が新しいコンボを切ってしまいます。
+待っている間に`BreakCombo`で切られ、すぐ次のコンボが始まっていることがあります。`States[Player]`があるかだけを見ると、前のコンボの処理が新しいコンボを切ってしまいます。
 
-`combo_state`に`<unique>`を付けているので、`=`で「同じ物か」を比べられます（[unique](../../verse-language/unique.md)）。抜けた人の分と、componentが終わった後の分は、mapに無いのでこの条件で外れます。眠っているタスクを止める合図を、別に用意しなくて済みます。
+`combo_state`に`<unique>`を付けているので、`=`で「同じ物か」を比べられます（[unique](../../verse-language/unique.md)）。抜けた人の分と、componentが終わった後の分は、mapに無いのでこの条件で外れます。待っているタスクを止める仕組みを、別に用意しなくて済みます。
 
 ### 1回目と2回目以降は、elseで分ける
 ```verse
@@ -181,7 +181,7 @@ combo_button_component<public> := class<final_super>(component):
             spawn{WaitForBreak(Player, NewState)}
             1
 ```
-外れる理由が「まだコンボが無い」の1つだけなので、`else`をそのまま1回目の処理にできます。`if`は値を返す式で、どちらの枝も最後の行の回数が`AddSuccess`の戻り値になります。
+外れる理由が「まだコンボが無い」の1つだけなので、`else`をそのまま1回目の処理にできます。`if`は値を返す式で、どちらの分岐でも、最後の行の回数が`AddSuccess`の戻り値になります。
 
 先にmapへ書いてから`spawn`します。`spawn`したタスクは最初の待ちまでその場で進むので、`WindowSeconds`が0でも、登録済みのコンボとして切れます（[spawn](../../verse-language/spawn.md)）。
 
@@ -258,7 +258,7 @@ mapのキーは`player`なので、復帰で体が替わってもコンボは続
 `BreakCombo`の`Forget(Player)`の前で`RecordBest(Player, State.Count)`を呼びます。`Forget`はコンボが切れるたびに通るので、最高記録はそこでは消しません。抜けた人の記録は、`PlayerRemovedEvent`に別の関数をサブスクライブして消してください。
 
 ## 気をつけること
-- このサンプルの得点は、ログに出すだけです。画面に出す場合は[プレイヤーごとの得点を画面に出す](ScoreHud.md)の`AddScore`のような入口に渡してください。
+- このサンプルの得点は、ログに出すだけです。画面に出す場合は[プレイヤーごとの得点を画面に出す](ScoreHud.md)の`AddScore`のような関数に渡してください。
 - `Sleep`は指定の時間が過ぎた後の更新で戻るので、切れるのは期限のちょうどその瞬間より少し後です（[同フレームの処理順とSleepの使い分け](../01_VerseLanguage/FrameTimingAndSleep.md)）。
 - `Round[]`は、ちょうど0.5のとき偶数の側に丸めます。必ず切り上げたい場合は[Round](../../verse-api/Verse/Verse/Round.md)を見てください。
 - ラウンドが変わるときに0から始めたい場合は、全員に`BreakCombo`を呼びます。

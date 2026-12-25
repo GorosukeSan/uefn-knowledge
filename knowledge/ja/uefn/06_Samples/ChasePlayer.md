@@ -141,7 +141,7 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
 ```
 `NearestGap`は`FindDistance`から始まり、近い人が見つかるたびに縮みます。次の人はその距離より近くないと条件を通らないので、最後に残るのが一番近い人です。条件は要素ごとに調べ直されるため、本体で縮めた値が次の人の判定に使われます。
 
-外れた人には何もしないので、判定は`for`の条件に、書き換えは本体に置いています。誰もいなければ`Nearest?`が失敗し、呼んだ側の`if`も外れます。
+外れた人には何もしないので、判定は`for`の条件に、書き換えは本体に置いています。誰もいなければ`Nearest?`が失敗し、呼んだ側の`if`の中へは進みません。
 
 ### 見つける距離より、見失う距離を長くする
 2つが同じ距離だと、境目を出入りする人に対して、見つけると見失うを何度も繰り返します。`LoseDistance`を長くしておくと、少し離れたくらいでは諦めません。
@@ -196,10 +196,10 @@ NPCを歩かせたい場合は、スポナーと`npc_actions_component.NavigateT
                 Entity.SetGlobalTransform(Home)
             Sleep(Max(SearchSeconds, 0.1))
 ```
-動き出す前の姿勢を覚えておき、`Chase`から戻ったところで書き戻します。この形は一瞬で戻ります。
+動き出す前の`transform`を覚えておき、`Chase`から戻ったところで元に戻します。この書き方では一瞬で戻ります。
 
 ## 気をつけること
-- 壁や段差は調べていません。障害物を避けさせたい場合は、[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の4の`FindSweepHits`で先に当たりを調べます。経路を求める[FindPath](../02_SceneGraphDesign/NavigationFindPath.md)もありますが、v44.00では`@experimental`です。
+- 壁や段差は調べていません。障害物を避けさせたい場合は、[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の4の`FindSweepHits`で先に何かに当たるかを調べます。経路を求める[FindPath](../02_SceneGraphDesign/NavigationFindPath.md)もありますが、v44.00では`@experimental`です。
 - 高さは追いません。距離も高さを除いて測るので、真上や真下の階にいる人も「近い人」になります。
 - 途中参加の人は、次に探すときから候補に入ります。`GetPlayers()`を毎回呼んでいるので、参加の通知をサブスクライブする必要はありません。
 - `loop`は`OnSimulate`から呼ばれているため、componentのシミュレーションが終わると一緒に止まります。

@@ -5,7 +5,7 @@
 
 GameModeのような1つのクラスに全段階を書くと、段階の追加や入れ替えのたびにVerseを直すことになります。同じレベルに、独立したゲームを並べることもできません。クリア・失敗・離脱・セッション終了と、終わり方ごとに後片付けを書くと漏れも出ます。
 
-そこで、ゲームループのcomponentを親entityに付けて、直下の子entityに段階（Step）・失敗条件・入口・HUD・付与・スポナーを1つずつ付けます。進行は`race`で「本体vs失敗vs離脱」を競わせて、後片付けは`defer`にまとめます。
+そこで、ゲームループのcomponentを親entityに付けて、直下の子entityに段階（Step）・失敗条件・入口・HUD・付与・スポナーを1つずつ付けます。進行は`race`で、本体・失敗・離脱のどれかが先に終わるまで待って、後片付けは`defer`にまとめます。
 
 ## 組み立て方
 
@@ -122,7 +122,7 @@ game_loop_component<public> := class<final_super>(component):
 クリア、失敗、離脱のどれで抜けても、`defer`で表示の消去と終了の通知が実行されます。挑戦者の枠もここで空きます。`race`を`RunGame`に直接書くと、Verse VMを使わないセッションでは、componentが外されたときに`defer`が実行されません（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 ### 4. 失敗条件は「戻ったら失敗」のsuspendsメソッド
-`AwaitFail(Loop)<suspends>`は、失敗するまで戻らない約束です。キャラクターやプレイスペースといった前提が取れない場合は、`Sleep(Inf)`で「永遠に失敗しない」状態にして、raceの相手を勝たせます。
+`AwaitFail(Loop)<suspends>`は、失敗するまで戻らない決まりです。キャラクターやプレイスペースといった前提が取れない場合は、`Sleep(Inf)`で「永遠に失敗しない」状態にして、raceの相手の処理が先に終わるようにします。
 
 失敗条件がない場合は、race自体を省きます。
 
@@ -133,7 +133,7 @@ game_loop_component<public> := class<final_super>(component):
 `var<private> ClearSeconds<public>:float`のように「読み取りは公開、書き込みは非公開」で持ち、書き込むときは`SetClearSeconds`を通します。段階の側は、`RunStep(Loop)`で受け取ったLoopの表示関数などを使います。
 
 ### 7. 参照を持てない相手とはタグで連携する
-エディター参照を持てないNPCの振る舞いなどは、段階componentが`OnBeginSimulation`で自分のentityにタグを付けます。NPC側はタグで段階を探して通知し、段階が実行中でなければ無視します（[タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)）。
+エディタ参照を持てないNPCの振る舞いなどは、段階componentが`OnBeginSimulation`で自分のentityにタグを付けます。NPC側はタグで段階を探して通知し、段階が実行中でなければ無視します（[タグとinterfaceキャストで相手を探す](TagAndInterfaceDiscovery.md)）。
 
 ### 8. イベントの向き
 子（入口）から親（ループ）へはSendUp、親から子孫（HUD・付与・スポナー）へはSendDownです。送り手は受け手を参照しません。
@@ -142,6 +142,6 @@ game_loop_component<public> := class<final_super>(component):
 終了処理を各段階の末尾に書くと、失敗や離脱で抜けたときに飛ばされます。また、前提が取れないときにすぐreturnする`suspends`の失敗条件は、raceで即「失敗」扱いになってしまいます。
 
 ## 関連
-- [entityの木で作るステートマシン](GameSequenceNodeTree.md)
+- [entityのツリーで作るステートマシン](GameSequenceNodeTree.md)
 - [非同期処理の防御パターン](ConcurrencyGuards.md)
-- [タグとinterfaceキャストによる疎結合な発見](TagAndInterfaceDiscovery.md)
+- [タグとinterfaceキャストで相手を探す](TagAndInterfaceDiscovery.md)

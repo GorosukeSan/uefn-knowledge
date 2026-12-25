@@ -5,11 +5,11 @@
 
 ## つまずきやすい所
 
-`SpawnAt`の直後は、`GetNPCBehavior[]`やCharacterが解決できないことがあります。`Sleep(0.0)`を1回挟むだけでは足りません。撃破した後もBehaviorを引けないことがあります。
+`SpawnAt`の直後は、`GetNPCBehavior[]`やCharacterを取得できないことがあります。`Sleep(0.0)`を1回挟むだけでは足りません。撃破した後もBehaviorを取得できないことがあります。
 
 `guard_actions_component`はガード種のNPC専用です。Custom型のNPCでは、エラーも出ずに動きません。また、`Attack`は相手を検知している前提です。
 
-それから、NPC定義のCSV由来の上書き値は、スポーンの少し後に届きます。OnBeginより後になることもあります。
+それから、CSVから読み込んでNPC定義を上書きする値は、スポーンの少し後に届きます。OnBeginより後になることもあります。
 
 ## 直し方
 
@@ -19,21 +19,21 @@
 
 Verse側でスポナーを呼ぶのは、ラウンド開始の関数の中からにします。ゲームが始まった直後に`Spawn`や`SpawnAt`を呼んでも、NPCは出ません（v44.10）。開始で`Reset()` → `Enable()`、終了で`Disable()` → `DespawnAll(false)`です。
 
-### 2. スポーン直後は有限リトライ、取れたものは覚えておく
+### 2. スポーン直後は回数を決めてリトライし、取れたものは覚えておく
 
 0.1秒間隔で20回程度リトライします。1フレームで失敗と決めてしまうと、以後追跡できなくなります。
 
-追跡を始めたときに取れたBehaviorやCharacterは、保持しておきましょう。撃破後には引けないためです。失敗ログはNPCごとに1回だけにします。
+追跡を始めたときに取れたBehaviorやCharacterは、保持しておきましょう。撃破後には取得できないためです。失敗ログはNPCごとに1回だけにします。
 
 ### 3. 移動は`npc_actions_component.NavigateTo`
 
 移動には、全NPC共通の`npc_actions_component`を使います。攻撃は`StopNavigation` → Damage（InstigatorはNPCのfort_character）→ 待機（最低0.1秒）の順です。
 
-ガード種でガード用APIを使う場合は、先に`NavigateTo(MakeNavigationTarget(Agent), ?ReachRadius := 500.0)`で近づいてから`Attack(Target)`します。`MoveInRangeToAttack()`は「認識している現在の標的」が要るので、`Attack`が失敗したときの代わりには使えません。
+ガード種でガード用APIを使う場合は、先に`NavigateTo(MakeNavigationTarget(Agent), ?ReachRadius := 500.0)`で近づいてから`Attack(Target)`します。`MoveInRangeToAttack()`は「認識している現在のターゲット」が要るので、`Attack`が失敗したときの代わりには使えません。
 
-思考ループは`race { 行動 + Sleep(Interval) / Sleep(Interval*2) }`でタイムアウトを付けて、固まるのを防ぎます。対象がいなければ、**自分の位置に`Tether(位置, 半径)`してから`RoamAround()`** します。digestのコメントのとおりで、Tetherが無いとどこへでも行ってしまいます。
+次の行動を決めるループには、`race { 行動 + Sleep(Interval) / Sleep(Interval*2) }`の形でタイムアウトを付けて、止まったままになるのを防ぎます。対象がいなければ、**自分の位置に`Tether(位置, 半径)`してから`RoamAround()`** します。digestのコメントのとおりで、Tetherが無いとどこへでも行ってしまいます。
 
-追う相手の付け替えは、「今の相手より一定距離以上近いときだけ」にします。移動に失敗した相手は数秒間候補から外し、`NavigateTo`がエラー終了したときだけ選び直します。
+追う相手の切り替えは、「今の相手より一定距離以上近いときだけ」にします。移動に失敗した相手は数秒間候補から外し、`NavigateTo`がエラー終了したときだけ選び直します。
 
 ### 4. 遅れて届くステータス上書きへの対応
 
@@ -41,7 +41,7 @@ Verse側でスポナーを呼ぶのは、ラウンド開始の関数の中から
 
 ### 5. 周囲判定
 
-v43.00の時点では、Verseに専用のレイキャストはありません。`FindSweepHits`を複数の方向に掃引します。`FindOverlapHits`だと床も返ってきます。
+v43.00の時点では、Verseに専用のレイキャストはありません。`FindSweepHits`で複数の方向にスイープします。`FindOverlapHits`だと床も返ってきます。
 
 ### 6. タグで見つけたスポナーの`SpawnAt`でラウンド開始時に出す
 
@@ -145,17 +145,17 @@ v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩
 
 ほかに、v44.00のdigestでは`npc_actions_component.DefaultMovementType`（`var<private>`、`<protected>`）が見えます。派生から読むだけで、外からは変えられません。
 
-### 8. NPCのスポーンが止まる経路と安全網
+### 8. NPCのスポーンが止まる原因と対策
 
-スポーンが止まりうる経路は、次の3つです。
+スポーンが止まる可能性があるのは、次の3つの場合です。
 
-1. 出現直後にキャラクターを取得できず、撃破待ちが成立しないまま一覧に残って上限を埋める。
+1. 出現直後にキャラクターを取得できず、撃破を待つ処理が終わらないまま一覧に残って、上限を埋める。
 2. 出現のawait中にラウンドが打ち切られ、出た敵が記録されずにスポナーの上限を埋める。
 3. Spawnの呼び出しが戻らず、ループが止まる。
 
-対策として、取得は有限リトライします（2）。出現と記録は、打ち切りに巻き込まれない場所でまとめて行います。Spawnの待ちには、例えば10秒のタイムアウトを付けます。
+対策として、取得は回数を決めてリトライします（2）。出現と記録は、打ち切りに巻き込まれない場所でまとめて行います。Spawnの待ちには、例えば10秒のタイムアウトを付けます。
 
-さらに、一覧とは別に実際のキャラクター数を1秒ごとに数える見張りを置くと安心です。0が「出現間隔＋猶予」より長く続いたら、スポーン処理を止めて再起動します。スポナーを取り直し、取り残されたNPCを片付けます。
+さらに、一覧とは別に実際のキャラクター数を1秒ごとに数える処理を足すと安心です。0が「出現間隔＋猶予」より長く続いたら、スポーン処理を止めて再起動します。スポナーを取り直し、取り残されたNPCを片付けます。
 
 ### 9. NPCの大きさ・定義の取り違え
 
@@ -163,7 +163,7 @@ v44.10の実機では、`guard_template{}`をVerseで出して`NavigateTo`で歩
 
 NPCの大きさは、NPCキャラクター定義のScaleモディファイアで決めて、Verseでは変えないのが安全です。エンジン側のモディファイアとVerseの倍率は掛け算になります（[アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)の5）。
 
-大きさのような値は、設定元が2重になっていないか、次の4方向から照合します。
+大きさのような値は、2か所以上で設定していないか、次の4つを見比べて確かめます。
 
 - コード
 - データ（CSVなど）
@@ -172,7 +172,7 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 
 `npc_character_definition`は、Verseで等価比較できません（型の比較がビルドエラーになります）。種類別に数えたい場合は、データ側のキー名などを手がかりにします。種類を表すenumを定義に持たせる設計にしても大丈夫です。
 
-見た目が同じNPCのバリエーションは、観察を誤らせます。ログの種類名を画面にも出して見分けましょう。
+見た目が同じNPCのバリエーションは、画面を見ても区別がつきません。ログの種類名を画面にも出して見分けましょう。
 
 また、CSV → JSON → レベルの設定というデータが一致していても、NPC定義アセット側のBehaviorクラスが誤設定になっている可能性があります。複数の定義をPythonでまとめて読んで、比べてみましょう。
 
@@ -180,11 +180,11 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 
 公式のリリースノートによると、NPC動作APIは、`npc_actions_component`を通して、NPCをScene Graphの一部として扱う形になりました。
 
-`navigable`（digest上の綴りは`navigatable`）・`focus_interface`・`fort_leashable`のドライバーは廃止されました。ただし、digest（v44.10）には3つの宣言が残っています。
+NPCを動かす古いinterfaceの`navigable`（digest上の綴りは`navigatable`）・`focus_interface`・`fort_leashable`は廃止されました。ただし、digest（v44.10）には3つの宣言が残っています。
 
-移行先は`npc_actions_component`で、`guard_actions_component`はガード種用です。古いドライバーを使っていたコードは、digestの差分とビルドで確かめてから書き換えてください。
+移行先は`npc_actions_component`で、`guard_actions_component`はガード種用です。古いinterfaceを使っていたコードは、digestの差分とビルドで確かめてから書き換えてください。
 
-ちなみに、v44.00より前の版では、NPCのactionの実行中にVerseの実行時エラーが起きると、サーバーがクラッシュしました。これはv44.00のリリースノートで修正されていますが、エラー自体は直す対象です。
+ちなみに、v44.00より前のバージョンでは、NPCのactionの実行中にVerseの実行時エラーが起きると、サーバーがクラッシュしました。これはv44.00のリリースノートで修正されていますが、エラー自体は直す対象です。
 
 ### 11. NPCの動かし方とスポナーの設定
 
@@ -203,9 +203,9 @@ NPCの大きさは、NPCキャラクター定義のScaleモディファイアで
 | アイテムを装備して戦う、インベントリのモディファイア | Guardだけ |
 | 見た目の差し替え（Character Cosmetic Retargeting） | GuardとCustomだけ |
 
-VerseのNPC動作クラスを改名・削除すると、使っていたスポナーやNPC定義は、保存値をplaceholderとして持ち続けます。直し方は、公式のData Recovery Systemのページにあります。
+VerseのNPC動作クラスを改名・削除すると、使っていたスポナーやNPC定義には、保存していた値が仮の値（placeholder）として残り続けます。直し方は、公式のData Recovery Systemのページにあります。
 
-**スポナーの設定**: デバイスはBetaで、公開はできますが変更で壊れる可能性があります。`Spawn Count`は同時に出せる数で、1回の有効化では1体ずつ出ます。`Total Spawn Limit`は`Allow Infinite Spawn`がfalseのときの生涯の上限で、`Reset Total Spawn Count`で戻せます。
+**スポナーの設定**: デバイスはBetaで、公開はできますが変更で壊れる可能性があります。`Spawn Count`は同時に出せる数で、1回の有効化では1体ずつ出ます。`Total Spawn Limit`は`Allow Infinite Spawn`がfalseのときに出せる総数の上限で、`Reset Total Spawn Count`で戻せます。
 
 `Spawn Through Walls`のデフォルトはtrue、`Despawn AIs When Disabled`のデフォルトはfalseです。スポナー側の`Additional NPC Character Modifiers`は、定義側のモディファイアを上書きします。`NPC Behavior Script Override`で、定義の振る舞いを差し替えることもできます。
 
@@ -217,7 +217,7 @@ Sidekickは、Custom定義のCosmeticモディファイアで選び、Sidekick A
 
 ## やってしまいがちなこと
 
-`Attack`が失敗したときに`MoveInRangeToAttack`へ逃げても、標的が無いので同じく失敗します。先に`NavigateTo`で近づきましょう。Tether無しの`RoamAround`は、どこまでも行ってしまいます。
+`Attack`が失敗したときに代わりに`MoveInRangeToAttack`を呼んでも、ターゲットが無いので同じく失敗します。先に`NavigateTo`で近づきましょう。Tether無しの`RoamAround`は、どこまでも行ってしまいます。
 
 基底クラスを直接継承したcomponentが一度も動かない場合は、`FindDescendantComponents(特定の基底)`で検索している型を確認してください。テレポートの着地点にNPCスポナーを重ねるのも避けます（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)）。
 

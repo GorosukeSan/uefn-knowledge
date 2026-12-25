@@ -19,7 +19,7 @@ UserWidgetのクラスデフォルト値で、`bIsFocusable = true`と`DesiredFo
 
 エディタ側で保存すると、これらの値が元に戻っていることもあります。保存した後に、値を読み直して確認しましょう。
 
-### 2. SetFocusは表示後（OnShown）に呼び、状態が変わったら掛け直す
+### 2. SetFocusは表示後（OnShown）に呼び、状態が変わったら当て直す
 
 ```verse
 # OnShown は自作の関数（Epic のイベントではない）
@@ -31,7 +31,7 @@ OnShown(PlayerUI:player_ui, Menu:menu_widget):void =
 
 OnShownはEpicのイベント名ではなく、このページで用意した関数の名前です。`AddWidget`した側が、1フレーム待った後などの表示できたと分かるタイミングで呼びます。
 
-ページの切り替えや一覧の作り直しで、フォーカス先がCollapsedになる場合があります。そのときは「開く」処理をもう一度呼びます（表示中なら`SetFocus`の掛け直しだけです）。
+ページの切り替えや一覧の作り直しで、フォーカス先がCollapsedになる場合があります。そのときは「開く」処理をもう一度呼びます（表示中なら`SetFocus`を呼び直すだけです）。
 
 #### 使用例: 表示してからボタンに当てる
 
@@ -114,7 +114,7 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 - Closeなどの当たり判定の幅を広げて、左右どのボタンの真下にも掛かるようにします（絵の幅の約2倍など）。
 - 目的のボタンを上の列と同じStackBoxに入れて、縦位置と横位置を揃えます。どの画面比でも真下で届きます。
-- 絵より大きく当たりを広げて、隣の列に重ねます。絵どおりの大きさでは移れない隣の列のボタンにも、数px重ねると移れます。透明ボタンはフォーカスが見えないので、見える枠を別に出してください。
+- 当たり判定を絵より大きく広げて、隣の列に重ねます。絵どおりの大きさでは移れない隣の列のボタンにも、数px重ねると移れます。透明ボタンはフォーカスが見えないので、見える枠を別に出してください。
 
 商品が少ないタブで端のカードが消えると、移動の経路が切れます。項目数が変わる画面では、件数が一番少ないときにも届くかを確認してください。
 
@@ -134,7 +134,7 @@ WBPを使わず、Verseだけで作ったメニューの例です。`AddWidget`�
 
 VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43.00の時点ではありません。ボタンごとの移動先指定（`navigation`）も`ListProperties`に出ず、`GetProperties`は「could not be read」になるので、MCPから読み書きできません。Bボタンも使えません（[メニュー表示中の入力](MenuInputMapping.md)）。
 
-代わりに、`AddViewCondition`の実行先に、destinationContextとしてウィジェットのボタンと`SetFocus`を渡し、引数なしの関数として作ります。intの`SpotlightFocusRequest`の1000〜1999を各ボタンに割り当てる、のように合図を決めます。
+代わりに、WBPのConditionからフォーカスを移します。MCPの`AddViewCondition`で、`destinationContext`にウィジェットのボタンを、実行する関数に`SetFocus`を指定し、引数なしの関数として作ります。どの値でどのボタンに移すかは、先に決めておきます。たとえば、intのVerseフィールド`SpotlightFocusRequest`の1000〜1999を、各ボタンに割り当てます。
 
 ただ、マウスからパッドに持ち替えた瞬間に、CommonUIが`Focused desired target <WBP>`でデフォルトボタンへ当て直します。入力方法が変わった通知はVerseに無いので、`PreferredInputMethod`を0.25秒ごとに見て、パッドに変わったらもう一度フォーカスを移します（[タッチ端末向けのUI・入力](TouchInputUI.md)）。
 
@@ -142,7 +142,7 @@ VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43
 
 ボタンを無効にすると、パッドのフォーカスが外れてしまいます。購入ボタンは常に有効にしておき、払えるかは押された時点で判定してエラー音を出しましょう。これならダイアログ中に所持金が増えた場合も買えます。
 
-エラー音の`audio_component`を、確定音と同じ経路に置くと、先に受けた側が知らせを消費します。メニューの配下ではなくワールドに1つ置いて、共用してください。
+エラー音の`audio_component`を、確定音と同じ階層に置くと、先に受け取った側でイベントが止まり、もう片方に届きません。メニューの配下ではなくワールドに1つ置いて、共用してください。
 
 音は`UEFN_Expose_CreativeSounds`で公開されているCreativeの音（`Target_Error_Cue`など）から選びます。`SetClassicDeviceOption`で拒否される場合は、`audio`プロパティに直接入れます。
 
@@ -157,4 +157,4 @@ VerseからUMG内のボタンへ直接フォーカスを当てる方法は、v43
 - [タッチ端末向けのUI・入力](TouchInputUI.md)
 - [重ね表示と表示切替](WidgetLayeringAndVisibility.md)
 - [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)

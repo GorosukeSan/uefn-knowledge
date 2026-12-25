@@ -86,7 +86,7 @@ leaderboard_device := class(creative_device):
         Entries := for (Key -> Value : Scores):
             score_entry{Who := Key, Score := Value}
 ```
-`SortBy`が受け取るのは配列です。`for`は本体の値を集めた配列を返すので、mapの「鍵と値」がそのまま1行分のstructになります。2つの値を1つにしておくと、並べ替えた後も名前と点がずれません。
+`SortBy`が受け取るのは配列です。`for`は本体の値を集めた配列を返すので、mapの「キーと値」がそのまま1行分のstructになります。2つの値を1つにしておくと、並べ替えた後も名前と点がずれません。
 
 `score_entry`はstructなので値として扱われ、並べ替えた一覧を書き換えても`Scores`には影響しません。
 
@@ -111,7 +111,7 @@ leaderboard_device := class(creative_device):
 
 行は`message`のまま`Join`でつなぎます。区切りの改行も`message`にする必要があるので、`LineBreak`を用意しています。
 
-### 退出した人は条件で落として作り直す
+### 退出した人は条件で除いて作り直す
 `OnPlayerRemoved`は、抜けた人以外を新しいmapに入れ直します。残す順に入れるので、同点の並びは変わりません。作り直した後に`ShowBoard`を呼ぶのは、いない人の行が次の加点まで画面に残るのを避けるためです。
 
 ## 置き方
@@ -155,4 +155,4 @@ SortByは`/UnrealEngine.com/Temporary`のモジュールにあります。名前
 
 ## 関連
 - [SortBy](../../verse-api/UnrealEngine/Temporary/README.md)
-- [先取点で勝ち](RoundScore.md)
+- [先に決めた点を取った人の勝ちにする](RoundScore.md)

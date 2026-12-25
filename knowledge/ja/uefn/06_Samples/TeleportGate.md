@@ -12,7 +12,7 @@ using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 using { /Verse.org/Verse }
 
-# ゲート 1 つ分の受け口
+# ゲート 1 つ分のイベントを受ける
 gate_listener := class:
     Owner:teleport_gate_component
     Gate:entity
@@ -31,7 +31,7 @@ teleport_gate_component<public> := class<final_super>(component):
     @editable
     ArrivalHeight:float = 100.0
 
-    # 着いた直後の体（キャラクターの entity）と、着いた先のゲート
+    # 着いた直後のキャラクターの entity と、着いた先のゲート
     var Arrived:[entity]entity = map{}
     var Subscriptions:[]cancelable = array{}
 
@@ -68,7 +68,7 @@ teleport_gate_component<public> := class<final_super>(component):
         if (Arrived[Body] = Gate):
             Forget(Body)
 
-    # 倒れたり抜けたりして、もうシーンにいない体の分も一緒に消す
+    # 倒れたり抜けたりして、もうシーンにいないキャラクターの分も一緒に消す
     Forget(Body:entity):void =
         var Kept:[entity]entity = map{}
         for (Key -> Value : Arrived, Key <> Body, Key.IsInScene[]):
@@ -85,14 +85,14 @@ teleport_gate_component<public> := class<final_super>(component):
 ゲート1つは「入る場所」と「行き先」を持つだけで、往復は同じ物を向きを逆にして2つ作っています。送り返しを止める記録は、2つのゲートで共有したいので本体に置きます。
 
 ## 解説
-### どのゲートの出来事かはlistenerが持つ
+### どのゲートのイベントかはlistenerが持つ
 ```verse
 gate_listener := class:
     Owner:teleport_gate_component
     Gate:entity
     Destination:entity
 ```
-入退場イベントが渡すのは、入ってきたentityだけです。どのメッシュのイベントかは分からないので、ゲートごとにobjectを作り、そのメソッドをサブスクライブします。戻り値の`cancelable`は配列に集め、`OnEndSimulation`で解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+入退場イベントが渡すのは、入ってきたentityだけです。どのメッシュのイベントかは分からないので、ゲートごとに`gate_listener`を作り、そのメソッドをサブスクライブします。戻り値の`cancelable`は配列に集め、`OnEndSimulation`で解除します（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ### 往復は、時間ではなく「出たか」で止める
 ```verse
@@ -101,7 +101,7 @@ gate_listener := class:
 ```
 両方向につなぐと、着いた先のゲートにもすぐ「入った」ことになり、そのままでは行ったり来たりします。数秒の待ち時間でも防げますが、その間に出口を出て入り直した人の入場は無視され、中に立ったままでは次の入場イベントも来ません。一度出たことを合図にすれば、すぐ入り直しても移れます。
 
-記録の鍵はキャラクターのentityです。復帰すると別のentityになるので、出口で倒れた人の記録が次の体を止めることはありません（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
+記録のキーはキャラクターのentityです。復帰すると別のentityになるので、出口で倒れたときの記録が、復帰したキャラクターを止めることはありません（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。
 
 ### 記録と移動を1つの条件に並べる
 ```verse
@@ -114,9 +114,9 @@ gate_listener := class:
 順番を入れ替えて、`TeleportTo`の後に記録すると、移った先の入場を先に処理された場合に送り返してしまいます。
 
 ### 出るときは、着いた先のゲートだけを見る
-`Leave`は、出たゲートが記録と同じときだけ消します。出発側のメッシュから出た知らせが、行き先を記録した後に届いた場合、ゲートを比べずに消すと記録が無くなり、送り返しを止められません。
+`Leave`は、出たゲートが記録と同じときだけ消します。出発側のメッシュから出たイベントが、行き先を記録した後に届いた場合、ゲートを比べずに消すと記録が無くなり、送り返しを止められません。
 
-`Forget`は、ここで使えるmapにキーを消す書き方が無いので、残す分で作り直しています。条件の`Key.IsInScene[]`で、倒れたり抜けたりした体の記録も一緒に落とします（[map](../../verse-language/map.md)）。
+`Forget`は、ここで使えるmapにキーを消す書き方が無いので、残す分で作り直しています。条件の`Key.IsInScene[]`で、倒れたり抜けたりしたキャラクターの記録も一緒に消します（[map](../../verse-language/map.md)）。
 
 ## 置き方
 
@@ -163,7 +163,7 @@ for (Index -> Gate : Gates):
 
 ## 気をつけること
 
-- 到着点が当たりのある箱の中だと、着いた人はすぐ外へ押し出されます（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
+- 到着点が当たり判定のある箱の中だと、着いた人はすぐ外へ押し出されます（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の9）。`ArrivalHeight`でメッシュの外へ出すか、到着点用の子entityを別に置いてください。
 - `TeleportTo`の向きは視点にも適用されます。
 - `/Verse.org/SpatialMath`の型を渡す`TeleportTo`は、v44.00以降にアップロードするプロジェクトで使えます。
 - 到着前の勢いは残ることがあります。気になる場合は、[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の2の短いスタシスを足してください。

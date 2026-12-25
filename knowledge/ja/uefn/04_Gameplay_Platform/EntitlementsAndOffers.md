@@ -49,7 +49,7 @@ offerに渡すのはentitlementの値ではなく型（`concrete_subtype`）で�
 
 もしランダムな中身の商品なら`PaidRandomItem`、有料エリアなら`PaidArea`をtrueにして申告します。どちらも`entitlement`のフィールドです。年齢や国による販売制限に関わるので、デフォルトのままにしないでください。
 
-### 2. 購入: spawnして処理中ガード
+### 2. 購入: spawnして、処理中は次を受け付けない
 
 `BuyOffer(Player, offer{})`は選択ごとにspawnします。同じプレイヤーの購入処理中は、次を受け付けないようにします。戻り値は`logic`で、購入されたらtrueです。
 
@@ -63,7 +63,7 @@ offerに渡すのはentitlementの値ではなく型（`concrete_subtype`）で�
 
 所有の正しい情報はEpic側にあります。セーブには書かずに「そのセッションの間だけ解放」として持ち、退出時に破棄します。
 
-ラウンド開始時と途中参加時に、プレイヤー × 具象Entitlement型ごとにspawnして、`GetPurchasedEntitlements(Player, Type)`で確認します。戻り値は配列なので、所有数は`Result[0](1) > 0`のように要素tupleの2番目で判定します。
+ラウンド開始時と途中参加時に、プレイヤー × 具体的なEntitlementの型ごとにspawnして、`GetPurchasedEntitlements(Player, Type)`で確認します。戻り値は配列なので、所有数は`Result[0](1) > 0`のように要素tupleの2番目で判定します。
 
 確認は**参加時に1回だけ**にしてください。型ごとの監視の中で毎回全部の型を確認し直すと、型数Eに対して、1人あたりE²回の`GetPurchasedEntitlements`になります。
 
@@ -174,7 +174,7 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 
 **ロールバックできない呼び出しは`OnGrant`に書かないでください**: `OnGrant`は`<transacts>`なので、`item_granter_device.GrantItem`のようなロールバックできない関数は呼べません。報酬クラスの`GrantEvent`をサブスクライブして、ハンドラで渡します。この場合、`OnGrant`は空にします。
 
-**放棄**: 進行中でも完了後でもできます。`CanAbandon`は結果を返すので、拒否に理由を付けられます。後始末は`AbandonEvent`の1か所に書きましょう。自発的な放棄も、コードからの除外も、同じ道を通ります。`has_objective_contributors`を実装したobjectiveでは、`RemoveContributor(Agent)`も自分で呼びます。digestの説明では`basic_quest`の`OnAbandon`が貢献者から外しますが、もう登録の無い人に呼んでも何も起きないので、呼んでおけばどちらでも困りません。
+**放棄**: 進行中でも完了後でもできます。`CanAbandon`は結果を返すので、拒否に理由を付けられます。後始末は`AbandonEvent`の1か所に書きましょう。自発的な放棄も、コードからの除外も、同じイベントに届きます。`has_objective_contributors`を実装したobjectiveでは、`RemoveContributor(Agent)`も自分で呼びます。digestの説明では`basic_quest`の`OnAbandon`が貢献者から外しますが、もう登録の無い人に呼んでも何も起きないので、呼んでおけばどちらでも困りません。
 
 **参加者**: 1人につき`quest_participant`は1つで、セッション中は使い回します。同じagentの参加者を2つ作ると、2つ目は断られます。`quest_participant_info`の`Contribute`を後から`SetContribute`で変えれば、再参加なしで観戦から貢献者へ変えられます。`Observe`はquest画面に出すかどうかです。
 
@@ -185,7 +185,7 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 | Personal | 人ごとに1つ。進捗も人ごと |
 | Assisted | 人ごとに1つ。誰かの行動が参加者全員へ波及 |
 | Shared | 全員で1つ。セッション限りで、人ごとの保存は不可 |
-| Co-op | 人ごとに1つ。`Contribute := true, Observe := false, Receive := false`の裏方 |
+| Co-op | 人ごとに1つ。`Contribute := true, Observe := false, Receive := false`の、貢献だけする参加者 |
 
 個人用は、人ごとにquestを作って実現します。進捗はquest（objective）のインスタンスの上にあり、参加者の上にはありません。
 
@@ -209,7 +209,7 @@ StartCollectQuest(Participant:quest_participant, Collection:quest_collection, Ic
 
 関係というのは、おまけやセットのことです。関係は`Items:[]entity`（MCPで書ける）で持ち、辿るときは循環しても止まるようにします。
 
-Epicの`bundle_offer`（複数のofferの束）は、中身の一部をすでに持つ人の挙動が文書にありません。
+Epicの`bundle_offer`（複数のofferをまとめたもの）は、中身の一部をすでに持つ人の挙動が文書にありません。
 
 ### 8. 購入画面のアイコン・価格・購入可否（v43.00〜v43.12）
 
@@ -217,11 +217,11 @@ Epicの`bundle_offer`（複数のofferの束）は、中身の一部をすでに
 
 Verseが参照するテクスチャは、アセットのモジュール（`VerseAsset/Texture`など）に置きます。テクスチャがdigestに出ない間は、Verseを変えずに`BuildAll`（空配列）します。digestに出たのを確かめてから、Verseを追加してください。
 
-表示用の金額を`@editable`で持つと、Epic側の実際の値段とずれます。Offerの中の`Price`を正として、`price_vbucks[Item.Price]`でキャストし、`GetPriceVBucks`で読んだ金額を表示します（例は[Verseから呼ぶAPIの挙動のハマりどころ](../01_VerseLanguage/ApiBehaviorGotchas.md)の5）。
+表示用の金額を`@editable`で持つと、Epic側の実際の値段とずれます。Offerの中の`Price`を正しい値として、`price_vbucks[Item.Price]`でキャストし、`GetPriceVBucks`で読んだ金額を表示します（例は[Verseから呼ぶAPIの挙動のハマりどころ](../01_VerseLanguage/ApiBehaviorGotchas.md)の5）。
 
 また、**V-Bucksの残高はVerseから読めません**（v43.12時点）。買えるかどうかはEpicの購入画面が判定します。UIで実装できるのは、V-Bucks商品は常に購入ボタンを出し、ゲーム内通貨の商品だけ「足りない」でグレーにする、というところまでです。
 
-倍率のある装備が手に入るなど、ゲームプレイに影響する商品は、`ConsequentialToGameplay`をtrueにして申告します。「保存済みの進行フラグが立つまで購入不可」という条件口を持たせると、準備中の商品を表示だけして売らないこともできます。
+倍率のある装備が手に入るなど、ゲームプレイに影響する商品は、`ConsequentialToGameplay`をtrueにして申告します。「保存済みの進行フラグが立つまで購入不可」という条件を付けられるようにすると、準備中の商品を表示だけして売らないこともできます。
 
 公開前の点検（名前の禁止語、全言語の翻訳）は、[島内取引のガイドライン照合とローカライズの公開条件](MonetizationGuidelineChecks.md)にまとめています。
 
@@ -233,7 +233,7 @@ MCPの付与ツールで付けたモノは購入記録ではないので保存�
 
 ## やってしまいがちなこと
 
-基底の`entitlement`を所有確認に渡したり、V-Bucks商品の所有をセーブに書いたりするのは避けましょう。`BuyOffer`を同期的に待つとハンドラが塞がります。連打を受け付けないようにもしてください。
+基底の`entitlement`を所有確認に渡したり、V-Bucks商品の所有をセーブに書いたりするのは避けましょう。`BuyOffer`を同期的に待つと、購入画面が閉じるまでハンドラが先へ進みません。連打を受け付けないようにもしてください。
 
 ## 関連
 - [UEFNバージョン更新時のAPI移行](ApiVersionMigration.md)

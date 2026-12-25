@@ -20,9 +20,9 @@ finalのメソッドとモジュール関数は、次の変更ができます。
 
 一方で、finalではないインスタンスメソッドは、引数・戻り値・エフェクトのどれも固定です。オーバーロードの削除もできません。
 
-エフェクトは減らすのは互換ですが、増やすのは破壊的変更になります。将来、状態を読むかもしれない関数は、今は純粋でも`<reads>`を付けておきましょう。
+エフェクトは、減らしても互換性が保たれますが、増やすと互換性がなくなります。将来、状態を読むかもしれない関数は、今は何も読んでいなくても`<reads>`を付けておきましょう。
 
-`<computes>`のような`<reads>`の無い関数は、「同じ入力に同じ出力」を約束したと見なされ、公開後に本体を変更できません。公開APIに安易に`<computes>`を付けないでください。
+`<computes>`のような`<reads>`の無い関数は、「同じ入力なら必ず同じ結果を返す」関数と見なされ、公開後に本体を変更できません。公開APIに安易に`<computes>`を付けないでください。
 
 ### 3. クラスの指定子
 | 変更 | 可否 |
@@ -42,12 +42,12 @@ closedは、列挙子の追加・削除・並べ替え・改名・open化がど�
 ### 4. アクセス
 アクセスは広げることはできますが、狭めることはできません。コンストラクタのアクセスも同じです。
 
-### 5. 標準APIの消え方と真似したい運用
-v42.40からv43.00で消えた標準APIは、v42.40で`@experimental`だったモノか、experimentalな機能の付属物でした。前者は`progress_quest_objective`や`FieldOfViewDegrees`です。後者はScene Graphカメラ用の定数`GlobalModifierPosition`や、v42のProgressionのquestのメンバーで、個々には印がありません。ほかには、アイテムアセットの`<protected>`フィールドが1件です。
+### 5. 標準APIが消えた例と、参考にしたい運用
+v42.40からv43.00で消えた標準APIは、v42.40で`@experimental`だったモノか、experimentalな機能と一緒に使うモノでした。前者は`progress_quest_objective`や`FieldOfViewDegrees`です。後者はScene Graphカメラ用の定数`GlobalModifierPosition`や、v42のProgressionのquestのメンバーで、一つ一つには`@experimental`が付いていません。ほかには、アイテムアセットの`<protected>`フィールドが1件です。
 
-experimentalな機能のAPIは、v43.00・v44.00では予告なく削除・改名されたモノがありました。公開する島で使えないだけでなく、検証用コードでも次の版で壊れる前提で使いましょう。
+experimentalな機能のAPIは、v43.00・v44.00では予告なく削除・改名されたモノがありました。公開する島で使えないだけでなく、検証用コードでも次のバージョンで壊れる前提で使いましょう。
 
-experimentalではないAPIは、消さずに`@deprecated {Message := "Use ... instead."}`を付けて残し、移行先を示す形になっています。`/Fortnite.com/Marketplace`の`GetPurchasedEntitlements` / `price_vbucks`や、v43の`tag_view`などがそうです。自分の公開APIを置き換えるときも、旧名を残して新名へ転送するのがオススメです。
+experimentalではないAPIは、消さずに`@deprecated {Message := "Use ... instead."}`を付けて残し、移行先を示す形になっています。`/Fortnite.com/Marketplace`の`GetPurchasedEntitlements` / `price_vbucks`や、v43の`tag_view`などがそうです。自分の公開APIを置き換えるときも、古い名前を残して、その中から新しい名前の関数を呼ぶ形がオススメです。
 
 ```verse
 using { /Verse.org/Simulation }
@@ -57,13 +57,13 @@ score_rules<public> := module:
     PointsForHits<public>(Hits:int)<reads>:int =
         Hits * 10
 
-    # 旧い名前は消さず、新しい名前へ転送する（引数・戻り値・エフェクトは変えない）
+    # 古い名前は消さず、新しい名前の関数を呼ぶだけにする（引数・戻り値・エフェクトは変えない）
     ScoreForHits<public>(Hits:int)<reads>:int =
         PointsForHits(Hits)
 ```
 （型チェック済み・v44.00）
 
-`PointsForHits`が新しい名前で、`ScoreForHits`は旧い名前を残して中身を転送しているだけです。引数・戻り値・エフェクトは変えていないので、呼び出している側はそのまま動きます。
+`PointsForHits`が新しい名前で、`ScoreForHits`は古い名前を残して、中で`PointsForHits`を呼んでいるだけです。引数・戻り値・エフェクトは変えていないので、呼び出している側はそのまま動きます。
 
 v43.12からv44.00でも同じ運用でした。消えたのは、どれもv43.12で`@experimental`だった機能のAPIです。
 
@@ -75,14 +75,14 @@ v43.12からv44.00でも同じ運用でした。消えたのは、どれもv43.1
 - Perceptionの`GetCurrent*Data`
 - `FarClippingPlaneDistance`
 
-v44.00では、experimentalの機能は、正式版になる版で形が変わってから解除されました。カメラ・移動・Healthは、削除や分割と同時に`@experimental`が外れています。
+v44.00では、experimentalの機能は、正式に使えるようになった版で、形も変わりました。カメラ・移動・Healthは、削除や分割と同時に`@experimental`が外れています。
 
 v44.00のリリースノートとdigestでは、公開できるモノとまだできないモノは次の通りです。
 
 | 状態 | 機能 |
 |---|---|
 | 公開できる | Scene Graphカメラ・camera modifier・modifier stack、Health / Damageパイプライン、Custom Player Character（Fort Player TemplateとCosmetic API）、移動のcomponent（`fort_locomotion`など`@experimental`が外れたもの） |
-| experimentalのまま（公開できない） | Scene Graph Input、Scene Graph Navigation、NPCへのoutfit（`guard_template`）、LootPools、FOVのcamera modifier（`fort_field_of_view_camera_modifier`）、`timer` / `playable`、`classifiable_subset` |
+| experimentalのまま（公開できない） | Scene Graph Input、Scene Graph Navigation、NPCのアウトフィット（`guard_template`）、LootPools、FOVのcamera modifier（`fort_field_of_view_camera_modifier`）、`timer` / `playable`、`classifiable_subset` |
 
 `@experimental`が付いているかは、版ごとにdigestで確かめてください（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)の8）。
 
@@ -92,7 +92,7 @@ v44.10でも変わったモノがあります。まず、新しい`timeline`ク�
 
 NPC動作のドライバーの`navigable`（digestの名前は`navigatable`）・`focus_interface`・`fort_leashable`は廃止されました。ただ、v44.10のdigestには宣言が残っています。v43.00で`@deprecated`だったので、非推奨から廃止へ順に進んだ例です。
 
-また、`/UnrealEngine.com/Temporary/SpatialMath`はexperimentalではありません。そのため、いきなり消さずに、非推奨の告知から段階的に移す運用です（[2系統のSpatialMath](SpatialMathTypes.md)の5）。新しい名前の追加には`@available {MinUploadedAtFNVersion := ...}`を使います。その版以降にアップロードした島だけに見せるガードです（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
+また、`/UnrealEngine.com/Temporary/SpatialMath`はexperimentalではありません。そのため、いきなり消さずに、非推奨の告知から段階的に移す運用です（[2系統のSpatialMath](SpatialMathTypes.md)の5）。新しい名前の追加には`@available {MinUploadedAtFNVersion := ...}`を使います。その版以降にアップロードした島だけに見せる指定です（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
 
 ### 6. 言語バージョンでの非推奨
 非推奨の書き方は、まず保存したときの警告として出て、言語バージョンを上げるとエラーになります。古いサンプルを移植するときに、つまずきやすいところです。

@@ -53,13 +53,13 @@ purchase_desk := class:
 有料のランダムな商品では、`RestrictPaidRandomItems[Player]`も調べます。
 
 ### 所有の確認には自分の型を渡す
-元の型の`entitlement`をそのまま渡しても、持っている物は調べられません。`GetPurchasedEntitlements(Player, entitlement)`は、digestの説明では永久に返りません。v44.00で試したときは1秒以内に0件で返ったので、版や環境で変わる可能性があります。どちらになっても、所有の確認には使えません。
+元の型の`entitlement`をそのまま渡しても、持っている物は調べられません。`GetPurchasedEntitlements(Player, entitlement)`は、digestの説明では永久に返りません。v44.00で試したときは1秒以内に0件で返ったので、バージョンや環境で変わる可能性があります。どちらになっても、所有の確認には使えません。
 
 `GetEntitlementsChangedEvent`に渡すのも、digestでは実行時エラーになるとされています。v44.00ではサブスクライブしただけではエラーも通知も出ず、間違いに気付けませんでした。
 
 商品をまとめて調べたいときは、自分で中間のクラスを1つ作り、商品をすべてそこから派生させて、そのクラスを渡します。派生した型の権利も結果に入ります。
 
-返る配列の要素は（権利, 個数）の組です。個数は`Owned[0](1)`で読みます。持っていなければ配列は空です。
+返る配列の要素は（権利, 個数）のタプルです。個数は`Owned[0](1)`で読みます。持っていなければ配列は空です。
 
 ### 増えるだけでなく、減ることもある
 `GetEntitlementsChangedEvent`は、購入だけでなく、返金や運営の対応による変化でも届きます。`Quantity`が今の総数、`Change`が増減です。`Quantity`が0になったときに効果を外す処理も用意しておきます。
@@ -123,7 +123,7 @@ GetPriceVBucks<native><public>(P:price_vbucks):float
 | --- | --- |
 | `BuyOffer` | 購入画面を出し、閉じるまで待つ。買われたら`true`。 |
 | `ShowOffersDialog` | 渡した商品を並べた店の画面を出し、閉じるまで待つ。`?Title`で見出しを付けられる。 |
-| `GetPurchasedEntitlements` | 持っている権利と個数を、組の配列で返す。 |
+| `GetPurchasedEntitlements` | 持っている権利と個数を、タプルの配列で返す。 |
 | `GetEntitlementsChangedEvent` | 権利の数が変わったときに届くイベントを返す。 |
 | `GrantEntitlement` | 購入なしで渡す。`?Count`で個数を決める。 |
 | `ConsumeEntitlement` | 使い切りの権利を減らす。減らせなければ`false`。 |

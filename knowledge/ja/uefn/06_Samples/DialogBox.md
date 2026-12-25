@@ -1,4 +1,4 @@
-# 「次へ」で読み進める会話の窓
+# 「次へ」で読み進める会話ウィンドウ
 
 > 要約: 案内役の話や操作の説明を、数ページに分けて読ませたいときに使います。ボタンの仕掛けを使うと開き、読み終わると閉じます。
 > 対象: UEFN v44.10
@@ -19,7 +19,7 @@ dialog_line := class<concrete>:
     @editable
     Text:message = DefaultDialogLine
 
-# ボタンの仕掛けを使うと、会話の窓を開く
+# ボタンの仕掛けを使うと、会話ウィンドウを開く
 dialog_box_device := class(creative_device):
 
     @editable
@@ -40,7 +40,7 @@ dialog_box_device := class(creative_device):
         TalkButton.InteractedWithEvent.Subscribe(OnInteracted)
 
     OnInteracted(Agent:agent):void =
-        # 開いている間は、2 枚目を出さない
+        # 開いている間は、2 つ目を出さない
         if (Player := player[Agent], not Talking[Player]?, set Talking[Player] = true):
             spawn{Talk(Player)}
 
@@ -73,7 +73,7 @@ dialog_box_device := class(creative_device):
             Body.SetText(Line.Text)
             NextButton.OnClick().Await()
 
-    # 開いている印を消す
+    # ウィンドウを開いている記録を消す
     Forget(Player:player):void =
         var NewTalking:[player]logic = map{}
         for (Key -> Value : Talking, Key <> Player):
@@ -119,12 +119,12 @@ dialog_box_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. ボタンの仕掛けが使われたら、まだ開いていない人に印を付けて`Talk`を`spawn`します。
-2. `Talk`は窓を作って画面に足し、`WaitForClose`を呼びます。その中の`ShowLines`が1ページずつ本文を替えます。
+1. ボタンの仕掛けが使われたら、まだ開いていない人を「開いている」と記録して`Talk`を`spawn`します。
+2. `Talk`はウィンドウを作って画面に足し、`WaitForClose`を呼びます。その中の`ShowLines`が1ページずつ本文を替えます。
 3. 読み終わるか、本人が抜けると、`race`が終わります。
-4. 抜けるときに`defer`が窓を外し、開いている印を消します。
+4. 抜けるときに`defer`がウィンドウを外し、「開いている」という記録を消します。
 
-1人の会話を1本のタスクにしているので、今どのページかを変数で持つ必要がありません。窓を足す所と外す所は、どちらも`Talk`にあります。
+1人の会話を1本のタスクにしているので、今どのページかを変数で持つ必要がありません。ウィンドウを足す所と外す所は、どちらも`Talk`にあります。
 
 ## 解説
 ### 「開いていないなら開く」を1つの条件で行う
@@ -132,7 +132,7 @@ dialog_box_device := class(creative_device):
         if (Player := player[Agent], not Talking[Player]?, set Talking[Player] = true):
             spawn{Talk(Player)}
 ```
-`Talking[Player]?`は、キーが無いときも失敗するので、`not`を付けると「まだ開いていない」だけが通ります。確認と印付けを同じ条件に並べ、どれかが失敗すれば印も付きません。外れたときにすることは無いので、まとめています。
+`Talking[Player]?`は、キーが無いときも失敗するので、`not`を付けると「まだ開いていない」だけが通ります。確認と記録を同じ条件に並べているので、どれかが失敗すれば記録も残りません。条件に合わないときにすることは無いので、まとめています。
 
 `spawn`は条件に入れられないので（V3512）、本体に置きます（[spawn](../../verse-language/spawn.md)）。
 
@@ -150,15 +150,15 @@ dialog_box_device := class(creative_device):
             Forget(Player)
         if (PlayerUI := GetPlayerUI[Player], Lines.Length > 0):
 ```
-印は`spawn`の前に付いているので、画面が取れない場合や`Lines`が空の場合にも消す必要があります。そこで`Forget`の`defer`は`if`の外に置きます。
+「開いている」という記録は`spawn`の前に付けているので、画面のUIを取得できない場合や`Lines`が空の場合にも消す必要があります。そこで`Forget`の`defer`は`if`の外に置きます。
 
-窓を外す`defer`は、`AddWidget`の直後に置きます。`defer`は、その行まで来て初めて予約されるので、足していない窓を外すことはありません。内側のブロックを先に抜けるので、窓を外してから印が消えます（[defer](../../verse-language/defer.md)）。
+ウィンドウを外す`defer`は、`AddWidget`の直後に置きます。`defer`は、その行まで来て初めて予約されるので、足していないウィンドウを外すことはありません。内側のブロックを先に抜けるので、ウィンドウを外してから記録が消えます（[defer](../../verse-language/defer.md)）。
 
 ### 閉じる理由はraceに並べる
 ```verse
             WaitUntilLeft(Player)
 ```
-ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`は最初に終わった分岐で決まり、残りを取り消すので、終わり方を分岐として並べるだけで済みます（[race](../../verse-language/race.md)）。
+ボタンだけを待つと、読んでいる途中で抜けた人のタスクが残ります。`race`はどれか1つが終わると残りを取り消すので、閉じるきっかけになる処理を並べるだけで済みます（[race](../../verse-language/race.md)）。
 
 `race`は`Talk`に直接書かず、`WaitForClose`に分けています。Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
@@ -168,16 +168,16 @@ dialog_box_device := class(creative_device):
             if (Left = Player):
                 break
 ```
-このイベントは誰が抜けても起きます。そのため`loop`で受け直し、自分の会話の相手のときだけ抜けます。抜けた後に`race`が残りの分岐を止めます。
+このイベントは誰が抜けても起きます。そのため`loop`で受け直し、自分の会話の相手のときだけ抜けます。抜けた後に`race`が残りの処理を止めます。
 
-### 入力を奪う窓は、フォーカスまで面倒を見る
+### 入力を受け取るウィンドウでは、フォーカスも設定する
 ```verse
                 Sleep(0.0)
                 PlayerUI.SetFocus(NextButton)
 ```
-窓は`ui_input_mode.All`で足すので、閉じ忘れると操作を奪ったままになります。上の`defer`が効くのはここです。
+ウィンドウは`ui_input_mode.All`で足すので、閉じ忘れると入力がウィンドウに取られたままになります。それを防いでいるのが上の`defer`です。
 
-`SetFocus`は、足した窓が次の更新を迎えてから呼んでいます（[プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
+`SetFocus`は、ウィンドウを足して、次の更新が来てから呼んでいます（[プレイヤー単位Widgetの基底クラス](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
 
 ## 置き方
 1. レベルにbutton_deviceと`dialog_box_device`を置きます。
@@ -216,10 +216,10 @@ dialog_box_device := class(creative_device):
 ## 気をつけること
 `Lines`が空の場合は何も出ません。
 
-リスポーンやラウンド終了で閉じたい場合は、`race`にそのイベントを待つ行を足してください（[プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
+リスポーンやラウンド終了で閉じたい場合は、`race`にそのイベントを待つ行を足してください（[プレイヤー単位Widgetの基底クラス](../03_UI_Presentation/PlayerWidgetLifecycle.md)）。
 
 ゲームパッドで操作するときの設定は、[ゲームパッドのフォーカス](../03_UI_Presentation/GamepadFocusNavigation.md)にあります。
 
 ## 関連
-- [プレイヤー単位Widgetの基底設計](../03_UI_Presentation/PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](../03_UI_Presentation/PlayerWidgetLifecycle.md)
 - [選択肢のメニュー](ChoiceMenu.md)

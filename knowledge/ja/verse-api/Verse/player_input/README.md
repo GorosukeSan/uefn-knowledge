@@ -8,7 +8,7 @@
 
 受け取るのはキーの名前ではなく、`Jump`や`NextTab`のような操作の名前（[input_action](../input_action/README.md)）です。プレイヤーがキーの設定を変えていても、パッドで遊んでいても、同じコードで受け取れます。
 
-元の操作を止めたいときや、一覧に無いボタンを使いたいときは、レベルに置く[input_trigger_device](../../Fortnite/input_trigger_device/README.md)の方を調べてください。`player_input`のイベントは、操作を横から見るだけで、ジャンプなどの動き自体は止めません。
+元の操作を止めたいときや、一覧に無いボタンを使いたいときは、レベルに置く[input_trigger_device](../../Fortnite/input_trigger_device/README.md)の方を調べてください。`player_input`のイベントは、操作されたことを知らせるだけで、ジャンプなどの動き自体は止めません。
 
 ## 使い方
 しゃがむ操作をするたびに合図を出すデバイスです。途中から入った人にも、同じ処理を始めます。
@@ -58,7 +58,7 @@ crouch_signal_device := class(creative_device):
                 break
 ```
 
-流れは3段です。`GetPlayerInput[Player]`で窓口を取り、`GetInputEvents(Crouch)`でその操作のイベントを取り、押した瞬間を待ちます。
+流れは3つに分かれます。`GetPlayerInput[Player]`で窓口を取り、`GetInputEvents(Crouch)`でその操作のイベントを取り、押した瞬間を待ちます。
 
 `GetPlayerInput[]`は、参加した直後には失敗することがあります。1回であきらめると、その人の操作だけずっと受け取れなくなるので、取れるまで繰り返しています。
 
@@ -79,7 +79,7 @@ crouch_signal_device := class(creative_device):
 - キャラクターの操作のマッピングは外さないでください。`TraversalMapping`を一度加えてから外すと、届いていたイベントが止まるだけでなく、組み込みのジャンプも効かなくなりました（v44.00）。
 - `/UnrealEngine.com/ControlInput`にも同じ名前の型がありますが、非推奨です。`using`は`/Verse.org/Input`にします。
 
-### Subscribe・AddMapping（試験段階）
+### Subscribe・AddMapping（実験的）
 `Subscribe`は、操作を[scene_event](../scene_event/README.md)として`entity`へ届ける新しい受け取り方です。優先度の高い受け手が`true`を返すと、低い受け手には届かないので、メニューとゲーム操作で同じボタンを取り合う場面を整理できます。
 
 届けるには`AddMapping`も必要で、`Subscribe`だけではイベントが来ません。どちらも`cancelable`を返すので、終わるときに`Cancel()`します。v44.10では`@experimental`が付いていて、使った島は公開できません（[使い方と制限](../../../uefn/02_SceneGraphDesign/SceneGraphInputSubscription.md)）。

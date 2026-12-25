@@ -56,7 +56,7 @@ hoop_bonus_time_device := class(creative_device):
 - デフォルトのクールダウンは1〜60秒、遅れは0〜5秒の範囲に収められます。`StartCooldown`の下限は1秒です。
 - 遅れが効くのは、人や乗り物が通って始まるクールダウンだけです。`StartCooldown`と`Disable`では、すぐに使えなくなります。
 - `CooldownStartEvent`は、`Disable`を呼んだときには届きません。`EnabledEvent`の方は、クールダウンが明けたときにも、`Enable`で戻したときにも届きます。
-- 詳細設定の威力に負の値を入れて、一方通行のリングを作る方法もあります（[従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)）。
+- 詳細設定の威力に負の値を入れて、一方通行のリングを作る方法もあります（[クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)）。
 
 ## 宣言
 ```verse

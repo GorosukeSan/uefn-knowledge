@@ -10,7 +10,7 @@ health_component := class<final_super>(component):
 
 `component`を直接継承するclassには、`<final_super>`が必須です。付け忘れるとV3680になります。
 
-`<final_super>`は、「このクラスは基底の直接の子で、間に別のクラスを後から挟まない」ということを固定する指定子です。継承を禁止するものではありません。
+`<final_super>`は、「このクラスは基底の直接の子で、間に別のクラスを後から挟まない」ということを決めておく指定子です。継承を禁止するものではありません。
 
 ## 使用例
 （型チェック済み・v44.10）
@@ -46,7 +46,7 @@ componentに限らず、自作の基底classやinterfaceを基底にした場合
 
 公開した後は、`<final_super>`を外すことも、親を変えることもできません。
 
-これは、Scene Graphの「entityは系統ごとにcomponentを1つ持つ」という判定の土台になっている指定子です（[継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)）。
+これは、Scene Graphの「1つのentityに付けられるのは、`component`を直接継承したclassごとに、派生も含めて1つだけ」という判定に使われる指定子です（[継承・overrideの規則](../uefn/01_VerseLanguage/InheritanceAndOverride.md)）。
 
 ## 関連
 [final](final.md) ／ [castable](castable.md) ／ [abstract](abstract.md) ／ [クラス・型の設計](../uefn/01_VerseLanguage/ClassAndTypeDesign.md)

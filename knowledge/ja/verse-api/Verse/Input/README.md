@@ -17,7 +17,7 @@
 | [input_events](../input_events/README.md) | 1つの操作の、押し始め・離したなどのイベント |
 | [input_method](../input_method/README.md) | 今使っている入力方法。案内の出し分けに使う |
 | [available_input_devices](../available_input_devices/README.md) | つながっている機器 |
-| [input_event](../input_event/README.md)、[input_evaluation_phase](../input_evaluation_phase/README.md)、[InputPriorities](../InputPriorities/README.md) | 試験段階の`Subscribe`で使う |
+| [input_event](../input_event/README.md)、[input_evaluation_phase](../input_evaluation_phase/README.md)、[InputPriorities](../InputPriorities/README.md) | 実験的な`Subscribe`で使う |
 
 操作そのもの（`Jump`や`NextTab`）は別のモジュールにあります（[input_action](../input_action/README.md)）。
 

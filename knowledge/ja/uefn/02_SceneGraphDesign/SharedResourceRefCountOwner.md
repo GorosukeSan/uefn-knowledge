@@ -9,7 +9,7 @@
 
 v44.10のdigestで`gameplay_controls_device`にあるのは、`Enable`と`Disable`のほかは、`AddTo`、`AddToAll`、`RemoveFrom`、`RemoveFromAll`だけです。付けた回数を読む関数はありません。`RemoveFromAll`は、全員の分を外します。
 
-全体に効くミックスのような、後勝ちの共有設定も同じで、順番しだいで上書きされます。登録を外した側に掛け直しが走ることもあるので、詳しくは[通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)の3を見てください。
+全体に効くミックスのような共有設定も同じで、後の値で上書きされるため、結果が順番しだいで変わります。登録を外した側の設定が、もう一度適用されることもあります。詳しくは[通知の順序と「受け付けたら完了する」決まり](EventOrderingAndCompletionContract.md)の3を見てください。
 
 ## やり方
 
@@ -62,7 +62,7 @@ shared_device_ownerが「持ち主」です。0から1になったときだけ�
 
 プレイヤーが退出したりリスポーンしたりする場合は、ForceReleaseで必ず0に戻してあげてください。
 
-### 2. 記録と実際の状態がずれる経路を押さえる
+### 2. 記録と実際の状態がずれる場面に備える
 
 気をつけたいのがリスポーンです。カメラデバイスが外れると、「記録は一人称なのに、画面は三人称」になります。リスポーンのイベントで、記録も戻してあげましょう。
 
@@ -77,6 +77,6 @@ UIの入力対応付け（input_mapping）も、表示している間だけ参�
 共有デバイスを複数のsystemが直接付け外しすると、片方がもう片方の分まで外してしまいます。付け外しは、必ず持ち主を通してください。
 
 ## 関連
-- [通知の順序と「受け付けたら完了する」約束](EventOrderingAndCompletionContract.md)
+- [通知の順序と「受け付けたら完了する」決まり](EventOrderingAndCompletionContract.md)
 - [03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)
 - [プレイヤー状態タグ](PlayerStateTags.md)

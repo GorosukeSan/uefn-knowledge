@@ -50,7 +50,7 @@ post_guard_behavior := class(npc_behavior):
 `RoamAround`には範囲の指定がありません。先に`Tether`で中心と半径（cm）を決めておかないと、どこまでも歩いていきます。
 
 ### 攻撃できるのは、気付いている相手だけ
-`Attack`は、相手をまだ検知していないと失敗します。そのときに`MoveInRangeToAttack`を呼んでも、こちらは「今の標的」へ近づく関数なので、標的がいなければ同じように失敗します。`NavigateTo`で近づいて、気付かせてからにします。
+`Attack`は、相手をまだ検知していないと失敗します。そのときに`MoveInRangeToAttack`を呼んでも、こちらは「今のターゲット」へ近づく関数なので、ターゲットがいなければ同じように失敗します。`NavigateTo`で近づいて、気付かせてからにします。
 
 ### 結果の読み方
 どの動きも`result(void, ai_action_error_type)`を返し、失敗の理由は、実行中の失敗、取り消し、開始できなかった、の3つです。`Crouch`は自分からは終わらないので、`race`で時間を区切るか、`StandUp`で立たせます。
@@ -108,7 +108,7 @@ guard_actions_component<native><public> := class<final_super><epic_internal>(npc
 | `Tether` | 位置かentityの周りに、半径（cm）でつなぐ。 |
 | `Untether` | つなぐのをやめる。 |
 | `Attack` | 気付いている相手を攻撃する。 |
-| `MoveInRangeToAttack` | 今の標的を攻撃できる距離まで近づく。 |
+| `MoveInRangeToAttack` | 今のターゲットを攻撃できる距離まで近づく。 |
 | `Revive` | ダウンした相手を起こす。 |
 | `Crouch` | しゃがむ。割り込まれるまで終わらない。 |
 | `StandUp` | 立ち上がる。 |

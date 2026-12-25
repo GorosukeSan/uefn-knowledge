@@ -66,7 +66,7 @@ menu_input_component<public> := class<final_super>(component):
 
 ### 4. Notes from the official documentation
 - **Consume affects only one event (one phase).** Consuming `TriggerActivation` still lets the other phases of the same press reach lower priorities. To block completely, consume every phase. Consumed events also do not reach `GetInputEvents` delegates (if you keep press/release state, do not consume `EndDetect`).
-- **To react once per press, use `BeginDetect`.** `TriggerActivation` of `Character.Jump` arrives twice, on press (`Value` true) and release (false). The lifecycle starts with `BeginDetect` and ends with `EndDetect` (activated) or `CancelActivation` (not activated).
+- **To react once per press, use `BeginDetect`.** `TriggerActivation` of `Character.Jump` arrives twice, on press (`Value` true) and release (false). The lifecycle starts with `BeginDetect`. Then `TriggerActivation` arrives if the input activates, or `CancelActivation` if it does not. Either way it ends with `EndDetect`.
 - **Cancelling the last hold of `AddMapping` removes the mapping from the player.** The built-in `Character.TraversalMapping` is no exception: remove it and the player cannot move or jump. Keep holds on `Character` module mappings while the player is playing.
 - **Events from unnamed actions in a mapping also arrive.** Always check `Event.Action`. Mapping priority cannot be set.
 - **Subscription lifetime**: after `RemoveFromParent()` the entity stops receiving but the subscription stays; returning it resumes. Calling `cancel` twice, or after the player left, is safe.

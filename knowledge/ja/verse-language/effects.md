@@ -9,7 +9,7 @@ Name()<reads><decides>:int
 c := class<computes>:
 ```
 
-エフェクト指定子は、関数の本体で起きてよいことの範囲を決めるものです。呼び出し側が持っていない効果を使う呼び出しや書き込みは、V3512になります。
+エフェクト指定子は、関数の本体でしてよいことの範囲を決めるものです。自分の指定子で許されていない呼び出しや書き込みをすると、V3512になります。
 
 何も書かない関数は、`<transacts>`にno_rollbackが加わった扱いです。
 
@@ -51,7 +51,7 @@ effects_demo_device := class(creative_device):
 TryUseは`<decides>`も付いているので、在庫が足りなくて失敗すると、引いた分の書き込みは元に戻ります。在庫がマイナスのまま残ることはありません。
 
 ## 指定子の一覧
-| 指定子 | varを読む | `set` | 確保 | 失敗 | 待つ |
+| 指定子 | varを読む | `set` | 新しく作る（`var`など） | 失敗 | 待つ |
 |---|---|---|---|---|---|
 | [computes](computes.md) | 不可 | 不可 | 不可 | 不可 | 不可 |
 | [reads](reads.md) | 可 | 不可 | 不可 | 不可 | 不可 |
@@ -61,7 +61,7 @@ TryUseは`<decides>`も付いているので、在庫が足りなくて失敗す
 | [converges](converges.md) | 不可 | 不可 | 不可 | 不可 | 不可 |
 | 指定なし | 可 | 可 | 可 | 不可 | 不可 |
 
-失敗できるようにする[decides](decides.md)と、待てるようにする[suspends](suspends.md)は、上の指定に足して使います。[predicts](predicts.md)は端末側の予測実行で、書き込めるのは`<predicts>`のvarだけです。
+失敗する可能性があることを表す[decides](decides.md)と、途中で待てることを表す[suspends](suspends.md)は、上の指定に足して使います。[predicts](predicts.md)はプレイヤーの端末で先に実行する予測実行で、書き込めるのは`<predicts>`のvarだけです。
 
 ## どれを書けばいいのか
 | やりたいこと | 書くもの |
@@ -76,13 +76,13 @@ TryUseは`<decides>`も付いているので、在庫が足りなくて失敗す
 
 指定なしの関数からは、`<transacts>`の関数も呼べます。逆に、`<transacts>`の関数や失敗コンテキストから指定なしの関数を呼ぶと、V3512です。`if`の条件で呼んでエラーになるのは、たいていこれです。
 
-`<decides>`や`<suspends>`だけを書いた関数には、no_rollbackが残ります。`<decides>`は`<computes>`、`<reads>`、`<transacts>`のどれかと組にしてあげましょう。
+`<decides>`や`<suspends>`だけを書いた関数には、no_rollbackが残ります。`<decides>`は`<computes>`、`<reads>`、`<transacts>`のどれかと一緒に書いてあげましょう。
 
 `spawn{}`は`<transacts>`の関数の中ではV3512になります。
 
-`<computes>`の関数は`<transacts>`の関数型の引数に渡せますが、逆はV3509です。overrideでは効果を狭められますが、広げることはできません（[override](override.md)）。
+`<computes>`の関数は`<transacts>`の関数型の引数に渡せますが、逆はV3509です。overrideではエフェクトを減らせますが、増やすことはできません（[override](override.md)）。
 
-指定子を書く順番は自由です。効果は型チェックの段階で決まります。
+指定子を書く順番は自由です。エフェクトの過不足は、型チェックの段階で調べられます。
 
 ## 組み合わせられないもの
 | 組み合わせ | 結果 |

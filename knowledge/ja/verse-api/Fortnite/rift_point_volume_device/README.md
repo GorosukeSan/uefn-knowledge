@@ -35,7 +35,7 @@ bomb_match_device := class(creative_device):
                 EndGame.Activate(Planter)
 ```
 
-設置されたら、結果は解除か起爆のどちらかです。`race`で2つを並べると、先に起きた方の枝だけが最後まで進みます。解除した人と設置した人がそれぞれのイベントで届くので、そのまま[end_game_device](../end_game_device/README.md)に渡しています。渡した人のチームを勝ちにするには、`end_game_device`の「勝っているチーム」（*Winning Team*）を「起動するチーム」（*Activating Team*）に変えておきます。
+設置されたら、結果は解除か起爆のどちらかです。`race`で2つを並べると、先に起きた方の処理だけが最後まで進みます。解除した人と設置した人がそれぞれのイベントで届くので、そのまま[end_game_device](../end_game_device/README.md)に渡しています。渡した人のチームを勝ちにするには、`end_game_device`の「勝っているチーム」（*Winning Team*）を「起動するチーム」（*Activating Team*）に変えておきます。
 
 置くときに、設置できるチームと解除できるチームを決めます（「設置チーム」（*Planting Team*）、「解除チーム」（*Defusing Team*））。設置チームが「任意」（*Any*）だと、守る側も設置できてしまいます。時間のデフォルトは、設置4秒・解除7秒・起爆まで45秒です。
 

@@ -7,7 +7,7 @@
 肩越しに少し横へずらす、上から見下ろす位置に上げる、といった微調整に使います。ずらす量ではなく置く場所を決めたいなら、[fort_set_translation_camera_modifier](../fort_set_translation_camera_modifier/README.md)です。
 
 ## 使い方
-どの向きを基準にずらすかを`OffsetSpace`で選びます。右肩越しのように「写している向きから見て横」なら`CameraSpace`、いつも真上へ上げるような「世界の向き」なら`GlobalSpace`です。
+どの向きを基準にずらすかを`OffsetSpace`で選びます。右肩越しのように「写している向きから見て横」なら`CameraSpace`、いつも真上へ上げるような「ワールドの向き」なら`GlobalSpace`です。
 
 ```verse
 # 右肩越し。Leftの負が右

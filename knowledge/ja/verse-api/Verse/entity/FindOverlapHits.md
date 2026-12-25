@@ -56,7 +56,7 @@ blast_component<public> := class<final_super>(component):
 
 **床のように、いつも触れている物も1件に数えられます。** 件数で判定せず、相手の`component`やtagで絞ってください。
 
-**`Queryable`がfalseのメッシュは見つかりません。** 当たりを切った物も数えたいなら、位置の距離で調べます。
+**`Queryable`がfalseのメッシュは見つかりません。** 当たり判定を切った物も数えたいなら、位置の距離で調べます。
 
 **レベルに直接置いたStaticMeshのアクターは見つかりません。** 返るのはScene Graphの`entity`と`creative_prop`です（[Scene Graphの制約](../../../uefn/02_SceneGraphDesign/SceneGraphApiConstraints.md)）。
 

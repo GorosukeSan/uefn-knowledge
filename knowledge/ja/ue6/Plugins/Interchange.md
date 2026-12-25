@@ -1,6 +1,6 @@
-# Interchange: FBX・glTF などの新しいインポート経路（UE6）
+# Interchange: FBX・glTF などの新しいインポートの仕組み（UE6）
 
-> 要約: 同じメッシュを取り込んだのにNaniteやマテリアルの結果が違う、という場合の原因と、Pythonで画面を出さずに取り込む方法を紹介します。
+> 要約: 同じメッシュを取り込んだのにNaniteやマテリアルの結果が違う、という場合の原因と、Pythonでダイアログを出さずに取り込む方法を紹介します。
 > 対象: UE6 開発版（main、2026-11）
 
 ## 何をするものか
@@ -15,17 +15,17 @@
 
 ## 使い方
 
-### どの経路になるか
+### 使われるインポーター
 
-ふつうのドラッグ＆ドロップとImportボタンは、Interchangeを通ります。次の場合は旧経路になります。
+ふつうのドラッグ＆ドロップとImportボタンは、Interchangeを通ります。次の場合は旧インポーターが使われます。
 
-- `AssetImportTask.factory`に`unreal.FbxFactory()`などを指定したとき（FBXもOBJも旧経路）
+- `AssetImportTask.factory`に`unreal.FbxFactory()`などを指定したとき（FBXもOBJも同じ）
 - MCPの`StaticMeshToolset.ImportFile`（FBX / OBJ）と`SkeletalMeshToolset.ImportFile`
-- 音声（Interchangeの音声翻訳器はデフォルトで無効）
+- 音声（Interchangeの音声用Translatorはデフォルトで無効）
 
 ファクトリを明示すると旧FBXインポーターになるのが、特に引っかかりやすい所です。同じメッシュを取り込み直すと、次のように違いました。
 
-| 経路 | Nanite | マテリアル |
+| インポーター | Nanite | マテリアル |
 |---|---|---|
 | Interchange | ON | `MaterialInstanceConstant`など |
 | 旧FBXインポーター | OFF | `Material` |
@@ -54,7 +54,7 @@ manager = unreal.InterchangeManager.get_interchange_manager_scripted()
 source = unreal.InterchangeManager.create_source_data("C:/Import/chair.fbx")
 
 params = unreal.ImportAssetParameters()
-params.is_automated = True          # 画面を出さない
+params.is_automated = True          # ダイアログを出さない
 params.replace_existing = False     # デフォルトは True（上書き）
 params.destination_name = "SM_Chair"
 
@@ -62,7 +62,7 @@ for path in manager.import_asset("/Game/Props", source, params):
     unreal.log(path)                # 同期。作ったオブジェクトのパスが返る
 ```
 
-`InterchangeManager`を使って、画面を出さずにFBXを取り込む例です。`replace_existing`のデフォルトはTrueなので、上書きしたくない場合はこのようにFalseにしてください。
+`InterchangeManager`を使って、ダイアログを出さずにFBXを取り込む例です。`replace_existing`のデフォルトはTrueなので、上書きしたくない場合はこのようにFalseにしてください。
 
 `AssetTools.import_asset_tasks`も、`factory`を空にすればInterchangeを通ります。ただし`AssetImportTask.result`はPythonから読めないので、`imported_object_paths`を使ってください。
 
@@ -70,19 +70,19 @@ for path in manager.import_asset("/Game/Props", source, params):
 
 `params.override_pipelines`に、パイプラインアセットの`SoftObjectPath`を入れます。標準のアセット用は`/Interchange/Pipelines/DefaultAssetsPipeline`です。
 
-Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`を上書きします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。Pythonのパイプラインは一時的なクラスなので、設定のデフォルト値はスクリプトに書いておきましょう。
+Pythonで作る場合は、`unreal.InterchangePythonPipelineBase`を派生して`scripted_execute_pipeline`をオーバーライドします。そして`InterchangePythonPipelineAsset`の`PythonClass`に指定します。Pythonのパイプラインは一時的なクラスなので、設定のデフォルト値はスクリプトに書いておきましょう。
 
 ## 仕組み
 
 インポートは非同期で動きます。続けて使いたい場合は、同期の`import_asset`を使うか、`wait_until_all_tasks_done(False)`で待ちます。
 
-MCPのEditorToolsetには、Interchange専用のツールはありません。`TextureToolset.ImportFile`はInterchangeを使い、法線マップの自動判定を切っています。FBX / OBJのメッシュ取り込みツールは旧経路なので、Interchangeのプリセットやパイプライン設定は効きません。
+MCPのEditorToolsetには、Interchange専用のツールはありません。`TextureToolset.ImportFile`はInterchangeを使い、法線マップの自動判定を切っています。FBX / OBJのメッシュ取り込みツールは旧インポーターを使うので、Interchangeのプリセットやパイプライン設定は効きません。
 
 6.0の非推奨化で、ジョイントのノードは`UInterchangeBoneNode`、メッシュのまとまりは`UInterchangeLODContainerNode`に置き換わりました。自作のパイプラインを移すときは確かめてください。
 
 ## 落とし穴
 
-ファクトリを指定すると旧経路になり、NaniteがOFFになります。これはStaticMeshでの結果です。
+ファクトリを指定すると旧インポーターが使われ、NaniteがOFFになります。これはStaticMeshでの結果です。
 
 逆にInterchangeでは、`bBuildNanite`のデフォルトが有効です。三角形の少ない小物もNaniteになります。
 

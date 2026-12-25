@@ -6,7 +6,7 @@
 ## 使い方
 digestを読んでいて`@export_metadata {Category := …; Key := …; Value := …}`を見かけても、その型の使い方には関係ありません。読み飛ばして大丈夫です。
 
-使ってよいかどうかに関わる属性は、使えるようになった版を示す[@available](../../../verse-language/available.md)と、公開する島では使えないことを示す[@experimental](../../../verse-language/experimental.md)です。
+使ってよいかどうかに関わる属性は、使えるようになったバージョンを示す[@available](../../../verse-language/available.md)と、公開する島では使えないことを示す[@experimental](../../../verse-language/experimental.md)です。
 
 ## 宣言
 ```verse

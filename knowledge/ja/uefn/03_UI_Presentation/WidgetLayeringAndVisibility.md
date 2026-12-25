@@ -7,7 +7,7 @@
 
 先に、決まりを2つ押さえておきます（digestの説明）。
 
-- `ui_input_mode.All`のWidgetは、入力を全部受けます。`None`のWidgetは、入力を受けません。
+- `ui_input_mode.All`のWidgetは、すべての入力を受けます。`None`のWidgetは、入力を受けません。
 - 描画の前後はZOrderで決まり、大きい方が手前です。`player_ui`の中では`player_ui_slot`のZOrder、canvasの中では`canvas_slot`のZOrderを使います。
 
 入力を受ける画面を何枚も重ねたり、同じcanvasの中でZOrderをそろえたままにしたりすると、どれが手前で、どれが入力を受けるのかを管理しきれなくなります。
@@ -22,7 +22,7 @@ using { /Verse.org/Simulation }
 using { /Fortnite.com/UI }
 using { /UnrealEngine.com/Temporary/UI }
 
-# 1 枚の canvas にメニュー・遮蔽・ダイアログをまとめ、開閉する部品
+# 1 枚の canvas にメニュー・暗幕・ダイアログをまとめ、開閉する部品
 menu_layers<public> := class:
     Menu<public>:canvas = canvas{}
     Blocker<public>:color_block = color_block{}
@@ -30,7 +30,7 @@ menu_layers<public> := class:
     MenuButton<public>:button_regular = button_regular{}
     CloseButton<public>:button_regular = button_regular{}
 
-    # 画面を作るとき 1 回だけ呼ぶ。ダイアログと遮蔽は最初は隠しておく
+    # 画面を作るとき 1 回だけ呼ぶ。ダイアログと暗幕は最初は隠しておく
     MakeMenuRoot<public>():canvas =
         Root := canvas{}
         Root.AddWidget(canvas_slot{Widget := Menu, ZOrder := 0})
@@ -52,7 +52,7 @@ menu_layers<public> := class:
 
     # メニューのボタンが押されたときに呼ぶ
     OpenDialog<public>(PlayerUI:player_ui):void =
-        Menu.SetEnabled(false)                     # パッドのフォーカス流出防止
+        Menu.SetEnabled(false)                     # パッドのフォーカスがメニューへ移るのを防ぐ
         Blocker.SetVisibility(widget_visibility.Visible)
         Dialog.SetVisibility(widget_visibility.Visible)
         PlayerUI.SetFocus(CloseButton)                   # 開いたら目的のボタンへ直接フォーカス
@@ -65,9 +65,9 @@ menu_layers<public> := class:
         PlayerUI.SetFocus(MenuButton)                    # 閉じたらメニューのボタンへ戻す
 ```
 
-メニュー・遮蔽・ダイアログを1つのcanvasに入れて、ZOrderで層を分けています。ここではメニューが0、遮蔽が50、ダイアログが100です。入力を受ける画面が1枚で済むので、開け閉めも前後の順番も、このcanvasの中だけで決められます。
+メニュー・暗幕・ダイアログを1つのcanvasに入れて、ZOrderで層を分けています。ここではメニューが0、暗幕が50、ダイアログが100です。入力を受ける画面が1枚で済むので、開け閉めも前後の順番も、このcanvasの中だけで決められます。
 
-遮蔽は、全面に敷く半透明の`color_block`です。ただ、止められるのはマウスだけです。パッドのフォーカスは下のメニューへ移れてしまうので、ダイアログを出している間はメニューを`SetEnabled(false)`にしてあげます。
+暗幕は、全面に敷く半透明の`color_block`です。ただ、止められるのはマウスだけです。パッドのフォーカスは下のメニューへ移れてしまうので、ダイアログを出している間はメニューを`SetEnabled(false)`にしてあげます。
 
 また、canvas自体はフォーカスできません。開け閉めのときは、目的のボタンへ直接`SetFocus`します。
 
@@ -110,7 +110,7 @@ interrupt_view<public> := class:
             Sleep(Seconds)
 ```
 
-カットインや通知のような、一瞬だけ出したい表示です。メインのHUDには混ぜず、`player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}`で毎回作ります。消すのは`defer`にまかせています（[プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)の5）。
+カットインや通知のような、一瞬だけ出したい表示です。メインのHUDには混ぜず、`player_ui_slot{ZOrder := 1000, InputMode := ui_input_mode.None}`で毎回作ります。消すのは`defer`にまかせています（[プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)の5）。
 
 置き場所は、ミニマップなどのFortnite標準HUDと重ならない位置にしましょう。
 
@@ -125,4 +125,4 @@ v43.00でUMGにセーフゾーンウィジェットが追加されました。�
 ## 関連
 - [UMGのVerseフィールドとView Binding](UMGVerseFieldBinding.md)
 - [UMGで押せない・ずれる・にじむ原因](UMGHitTestAndLayout.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)

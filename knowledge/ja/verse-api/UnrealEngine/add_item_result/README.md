@@ -32,7 +32,7 @@ add_item_result<native><public> := class<epic_internal>:
 | フィールド | 型 | 説明 |
 | --- | --- | --- |
 | `AddedItems` | `[]entity` | 新しく入ったアイテムのentity。 |
-| `ModifiedItems` | `[]tuple(entity, int)` | 数が変わったアイテムと、変わる前の数の組。 |
+| `ModifiedItems` | `[]tuple(entity, int)` | 数が変わったアイテムと、変わる前の数のタプル。 |
 
 ## 関連
 - [inventory_component](../inventory_component/README.md)

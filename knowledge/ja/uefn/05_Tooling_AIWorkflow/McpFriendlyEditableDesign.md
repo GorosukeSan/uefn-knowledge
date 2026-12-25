@@ -13,7 +13,7 @@ v43.00で書けない、または書き方に注意が要る`@editable`は次の
 
 - 配列: アセットの配列（`[]material` / `[]texture`）、デバイスの配列（`[]audio_player_device`）、Verseクラスインスタンスの配列（`[]some_verse_class`）は1要素も入りません。entityの配列（`[]entity`）は書けます。
 - 抽象型のデバイス参照（`?creative_device_base`）: 「holds no instance」となって書けません。`?audio_player_device`のような具体型なら、optionでも書けます。
-- 入れ子の`@editable`設定クラス: `SetComponentProperty`は黙って無視します。サブオブジェクトに`ObjectToolset.SetProperties`を使いましょう。
+- 入れ子の`@editable`設定クラス: `SetComponentProperty`はエラーも出ずに無視します。サブオブジェクトに`ObjectToolset.SetProperties`を使いましょう。
 - `tag_component`のタグ。
 
 ちなみに、未設定のアセット参照やデバイス参照は、ラッパーがなくても`SetComponentProperty`にrefPathを渡せば入ります。v42にあった制約は解消されています。
@@ -37,7 +37,7 @@ my_component<public> := class<final_super>(component):
     @editable
     Reference02<public>:audio_player_device = audio_player_device{}
 
-    # 呼ぶ側（OnBeginSimulation など）はこの入口から配列として受け取る
+    # 呼ぶ側（OnBeginSimulation など）はこの関数から配列として受け取る
     GetReferences<public>()<transacts>:[]audio_player_device =
         array{Reference01, Reference02}
 ```
@@ -45,15 +45,15 @@ my_component<public> := class<final_super>(component):
 
 音を鳴らすデバイスを参照するcomponentです。`Target`のように、optionにせずデフォルト値を付けて、1つのフィールドに1台を入れる形にしています。
 
-書き込むときは、`SetComponentProperty`に`{"refPath":"<アクタパス>"}`を渡します。ラッパー（`__verse_0x<hash>_<Field>`または`<型>_0`）が自動で作られて、`savedActor`に入ります。一度もエディタで設定していないフィールドでも書けます。
+書き込むときは、`SetComponentProperty`に`{"refPath":"<アクターパス>"}`を渡します。ラッパー（`__verse_0x<hash>_<Field>`または`<型>_0`）が自動で作られて、`savedActor`に入ります。一度もエディタで設定していないフィールドでも書けます。
 
 `?audio_player_device`のようなoptionの具体型も同じ方法で書けますが、`?creative_device_base`のような抽象型は書けません。
 
 複数台を配列にしないのは、デバイスの配列がMCPで書けないからです。`Reference01`と`Reference02`を別々に並べておいて、呼ぶ側は`GetReferences`から配列として受け取ります。
 
-### 2. デバイスが取れなくてよい設計にする
+### 2. デバイスの参照を設定しなくてよい設計にする
 
-そもそも配線しない方法もあります。デバイスにVerseタグを付けて、実行時にタグで探せば、MCPでもエディタでも配線は要りません。単体のデバイスを1つだけ持つ形にするのも手です。
+そもそも`@editable`で参照しない方法もあります。デバイスにVerseタグを付けて、実行時にタグで探せば、MCPでもエディタでも参照の設定は要りません。デバイスを1つだけ持つ形にするのも手です。
 
 ### 3. インスタンス配列の代わり
 
@@ -84,9 +84,9 @@ GetActions()<transacts>:[]input_action =
     Result
 ```
 
-Verseのコードにデフォルト値を書いておき、同じキーが`@editable`側にあれば、そちらを優先します。こうしておくと、エディタで差し替える口も残ります。`input_action` / `key_type` / `HasKey`は一般的な名前にしているので、キーが同じかの判定はプロジェクトの型に合わせてください。
+Verseのコードにデフォルト値を書いておき、同じキーが`@editable`側にあれば、そちらを優先します。こうしておくと、エディタで差し替えることもできます。`input_action` / `key_type` / `HasKey`は一般的な名前にしているので、キーが同じかの判定はプロジェクトの型に合わせてください。
 
-### 5. 入れ子の設定クラスはサブオブジェクト経由で書く
+### 5. 入れ子の設定クラスはサブオブジェクトから書く
 
 `class<concrete>`の設定クラスを`@editable Settings:my_settings = my_settings{}`で持つと、`SetComponentProperty`では書けず、エラーも出ません。`GetComponentProperty`で得たサブオブジェクトに、`ObjectToolset.SetProperties`を使います。
 
@@ -102,19 +102,19 @@ Verseのコードにデフォルト値を書いておき、同じキーが`@edit
 
 `@editable`を全部洗い出して、MCPで入れにくい欄を拾います。Verseクラスやアセットの配列、デバイスの配列、数値や文字の配列です。方針は「配列は1要素 = 1子entity＋component」「デバイスの配列はタグで探す」で、今の配置値をMCPで読んでから移します。
 
-置いてある値は、配置側ではなくプレハブ側が持っていることがあります。過去の値は、リビジョン管理の古い版から取り出して戻せます。
+置いてある値は、配置側ではなくprefab側が持っていることがあります。過去の値は、古いリビジョンから取り出して戻せます。
 
-Verseクラスの配列を持つ設定の塊を別の場所にもう1つ作りたいときは、値をMCPで写そうとせず、**entityの木ごと複製して位置をずらしましょう**。中の参照は複製側へ付け替わるので、外への参照だけ直せば大丈夫です。ワールド全体からタグで探すデバイスは、場所ごとのタグと番号の欄で分けます。
+Verseクラスの配列を持つ設定一式を別の場所にもう1つ作りたいときは、値をMCPで写そうとせず、**entityを子の階層ごと複製して、位置をずらしましょう**。中の参照は複製側へ付け替わるので、外への参照だけ直せば大丈夫です。ワールド全体からタグで探すデバイスは、場所ごとのタグと番号の欄で分けます。
 
 `@editable`を変えたり消したりする前には、MCPで配置値を読んでください。読まれていない欄や、デフォルト値のままの欄は消して大丈夫です。
 
 ## やりがちな失敗
 
-自動化する前提のcomponentに、`[]my_class`や`?device`の`@editable`を足してしまうことがあります。「`@editable`は非option、配列は子entity」を決まりにして、lintで数えましょう。
+自動化する前提のcomponentに、`[]my_class`や`?device`の`@editable`を足してしまうことがあります。「`@editable`は非option、配列は子entity」をルールにして、lintで数えましょう。
 
-`SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスは黙って無視されます。また、コードのデフォルト値だけにして、エディタで差し替える口を消さないようにしましょう。
+`SetComponentProperty`がエラーを返さなかったことを「書けた」とみなすのも危険です。入れ子クラスはエラーも出ずに無視されます。また、コードのデフォルト値だけにして、エディタで差し替える方法を消さないようにしましょう。
 
 ## 関連
 - [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md)
 - [スプレッドシート（CSV）→ JSON → レベル反映パイプライン](CsvToLevelDataPipeline.md)
-- [レベルに置いた`@editable`の実値を棚卸しして、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)
+- [レベルに置いた`@editable`の実際の値を洗い出して、使われない設定・機能を外す](EditableValueSurveyAndRemoval.md)

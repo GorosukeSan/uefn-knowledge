@@ -45,7 +45,7 @@ unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 
 レベルに直接置きたい場合は、`DynamicMeshActor`をspawnして、`get_dynamic_mesh_component().get_dynamic_mesh()`に形を足します。レベルを保存すれば、メッシュも残ります。一時的なメッシュを使い回すなら、`DynamicMeshPool`の`request_mesh` / `return_all_meshes`があります。
 
-パラメータを変えるたびに作り直すアクタは、Blueprintで`GeneratedDynamicMeshActor`を親にします（エディタ専用）。また、`apply_perlin_noise_to_mesh2`はデフォルトの強さだと数単位しか動かないので、`base_layer`を変えてあげます。
+パラメータを変えるたびに作り直すアクターは、Blueprintで`GeneratedDynamicMeshActor`を親にします（エディタ専用）。また、`apply_perlin_noise_to_mesh2`はデフォルトの強さだと数cmしか動かないので、`base_layer`を変えてあげます。
 
 ## Modeling Modeで作ったものの保存先
 
@@ -61,11 +61,11 @@ GeometryToolsetはExperimentalですが、デフォルトで有効です。`Dyna
 
 プラグインの説明にはspawnやブーリアンもありますが、実際にあるのは形を追加する6関数だけです。それ以外をしたい場合は、Python実行ツールでGeometry Scriptを直接呼びます。
 
-## 中の作りと変更点
+## 仕組みと変更点
 
 Geometry Scriptの関数は、`UDynamicMesh`を受けて同じメッシュを返すので、処理をつなげて書けます。C++では`ProcessMesh`で読み、`EditMesh`か`SetMesh`で書きます。
 
-UE6では、DynamicMeshの付属属性を名前とスコープのキーで引くようになりました。旧関数は常に空を返すので、`GetAllAttachedAttributes()`を使います。また、ツールのメッシュ選択はGPUピッキングに作り直され、CPUレイキャストの選択は削除されました。自作ツールが古い関数を使っていると、警告が出ます。
+UE6では、DynamicMeshに追加した属性（Attached Attributes）を、名前とスコープを組にしたキーで取得するようになりました。旧関数は常に空を返すので、`GetAllAttachedAttributes()`を使います。また、ツールのメッシュ選択はGPUピッキングに作り直され、CPUレイキャストの選択は削除されました。自作ツールが古い関数を使っていると、警告が出ます。
 
 ## アセットにするときの注意
 

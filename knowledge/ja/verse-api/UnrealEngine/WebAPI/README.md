@@ -4,7 +4,7 @@
 > 対象: UEFN v44.10 ／ モジュール: `/UnrealEngine.com/WebAPI`
 
 ## 使い方
-`client_id`を継承したクラスを1つ作り、`MakeClient`に渡します。サーバー側では、このクラスのVerseパスを、つなぐ先を決める鍵として登録します。
+`client_id`を継承したクラスを1つ作り、`MakeClient`に渡します。サーバー側では、このクラスのVerseパスを、つなぐ先を決めるキーとして登録します。
 
 次の例は、お知らせの文章を取りに行きます。
 
@@ -24,7 +24,7 @@ FetchNews()<suspends>:?string =
         false
 ```
 
-`client_id`のクラスは、必ず`<internal>`にします。名前がそのままサーバーへの鍵になるので、`<public>`にしてはいけません。
+`client_id`のクラスは、必ず`<internal>`にします。名前がそのままサーバーへつなぐためのキーになるので、`<public>`にしてはいけません。
 
 ## 動きと注意点
 登録していない`client_id`でも、`MakeClient`と`Get`はエラーになりませんでした。返ってきた`response`に本文が無いだけです（v44.00）。つながらないときは、まず`body_response`への型変換が成功しているかを見ます。

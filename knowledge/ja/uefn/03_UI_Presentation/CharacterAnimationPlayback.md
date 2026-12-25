@@ -41,7 +41,7 @@ animation_starter := class:
 
 以降のサンプルが引数に取るplay_animation_controllerは、`fort_character.GetPlayAnimationController[]`で取ります。`<decides>`なので、リスポーン中などでキャラクターがいないときは失敗します。ifの条件に入れて、取れたときだけ再生してあげてください。
 
-### 2. 再生前に旧instanceをStopし、instanceはプレイヤー別mapで管理する
+### 2. 再生前に今のinstanceをStopし、instanceはプレイヤー別mapで管理する
 
 （型チェック済み・v44.00）
 ```verse
@@ -63,7 +63,7 @@ animation_player := class:
 
 新しく再生する前に、今のinstanceをStopしています。これをしないと、上書きした後に古いinstanceを止める手段がなくなります。
 
-### 3. Stopで姿勢が残るなら「高速1回再生」で流す
+### 3. Stopで姿勢が残るなら、高速で1回再生して終わらせる
 
 （型チェック済み・v44.00）
 ```verse
@@ -79,13 +79,13 @@ pose_flusher := class:
         Controller.Play(Anim, ?PlayRate := 60.0, ?BlendInTime := 0.0)
 ```
 
-同じアニメを`?PlayRate := 60.0`、`?BlendInTime := 0.0`で1回流して、自然に終わらせると、普通のポーズに戻ります。
+同じアニメを`?PlayRate := 60.0`、`?BlendInTime := 0.0`で1回再生して、自然に終わらせると、普通のポーズに戻ります。
 
 ### 4. 状態判定
 
 再生直後の`GetState()`は、Interruptedを返すことがあります。なので、Errorかどうかの判定にだけ使ってください。
 
-### 5. 一時停止は「超低速ループ」
+### 5. 一時停止の代わりに、ごく遅い速度でループさせる
 
 （型チェック済み・v44.00）
 ```verse
@@ -96,7 +96,7 @@ using { /Verse.org/Simulation }
 # 置き場所: 自作のデバイスや component が持つ class
 # 呼び出し側: 姿勢を保ちたいときに HoldPose(Controller, Anim) を呼ぶ。解除は返ってきた instance の Stop()
 pose_holder := class:
-    # 一時停止の API は無いので、超低速の有限ループで姿勢を保つ
+    # 一時停止の API は無いので、ごく遅い速度の有限ループで姿勢を保つ
     HoldPose(Controller:play_animation_controller, Anim:animation_sequence):play_animation_instance =
         Controller.Play(Anim, ?PlayRate := 0.001, ?PlayCount := 1000.0)
 ```
@@ -113,9 +113,9 @@ v44.00時点では一時停止のAPIが無いので、`PlayRate = 0.001`でル�
 
 ### 8. スタシスとの順序
 
-PutInStasisと同じフレームで再生するとInterruptedになるので、ポーズ開始の遅延分だけ待ってから再生してください。逆に演出を終える側は、「1フレーム待ってからスタシス」にすると、ほかのcomponentの片付けと順番が取れます。
+PutInStasisと同じフレームで再生するとInterruptedになるので、ポーズ開始の遅延分だけ待ってから再生してください。逆に演出を終える側は、「1フレーム待ってからスタシス」にすると、ほかのcomponentの後片付けと順番が前後しません。
 
-### 9. Playの直後にErrorならブレンドなしで出し直し、失敗理由をログに出す
+### 9. Playの直後にErrorならブレンドなしで再生し直し、失敗理由をログに出す
 
 （型チェック済み・v44.00）
 ```verse
@@ -134,7 +134,7 @@ checked_animation_player := class:
         Instance := PlayChecked(Controller, Anim)
         if (set Playing[Player] = Instance) {}
 
-    # Play の直後に結果を見る。Error ならブレンドなしで出し直し、ログに出す
+    # Play の直後に結果を見る。Error ならブレンドなしで再生し直し、ログに出す
     PlayChecked(Controller:play_animation_controller, Anim:animation_sequence):play_animation_instance =
         First := Controller.Play(Anim, ?PlayCount := 1000.0, ?BlendInTime := 0.2)
         if (First.GetState() = play_animation_state.Error):

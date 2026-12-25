@@ -1,4 +1,4 @@
-# Scene Graph 標準 component / API の制約と回避（設計に効くもの）
+# Scene Graph 標準 component / API の制約と回避（設計に影響するもの）
 
 > 要約: 作り始めてから「継承できない」「判定が取れない」と気づいて困らないように、設計に影響するScene Graphの制約と回避方法を、レイキャスト、インタラクト、移動、当たり判定などの順にまとめました。
 > 対象: UEFN v44.00
@@ -13,7 +13,7 @@
 
 ### 1. componentを新設する前に標準componentをdigestで探す
 
-表示名と説明は`/Verse.org/Presentation`の`description_component`、アイコンは`/Verse.org/SceneGraph`の`icon_component`です。同じ役割を自作すると、名前が衝突したり、エディターの設定が無視されたりします。
+表示名と説明は`/Verse.org/Presentation`の`description_component`、アイコンは`/Verse.org/SceneGraph`の`icon_component`です。同じ役割を自作すると、名前が衝突したり、エディタの設定が無視されたりします。
 
 digestは、ローカルのVerseプロジェクトの`Digests`配下や、`*.digest.verse`にあります。
 
@@ -31,7 +31,7 @@ digestは、ローカルのVerseプロジェクトの`Digests`配下や、`*.dig
 
 `SetPresentableToPlayers`もエフェクト指定子が無いので、`<transacts>`や失敗コンテキストの中では呼べません。宣言は`(Entity:entity).SetPresentableToPlayers(Players:?[]player):void`です。
 
-### 3. レイキャストはFindSweepHits（点の掃引）で代用
+### 3. レイキャストはFindSweepHits（点のスイープ）で代用
 
 設定の効き方や相手の絞り方は、[レイキャストを飛ばす](Raycast.md)にまとめています。ここでは、地面を探す例と、判定の細かい注意を紹介します。
 
@@ -79,13 +79,13 @@ do:
 
 1つのentityに立方体と球の2つのメッシュを付けて重ねても、v43.00では、ヒットは立方体の1件だけでした。メッシュごとに当たりを分けたい場合は、子entityを分けましょう。
 
-除外するものは、非衝突のVolume、キャラクターとその持ち物、置こうとしている物自身の子孫です。
+除外するものは、当たり判定の無いVolume、キャラクターとその持ち物、置こうとしている物自身の子孫です。
 
-`collision_capsule.Length`にも注意が必要です。v43.00で測ると、**両端の半球を含めた全長です**。中心から上下に届く長さは`max(Length / 2, Radius)`でした。digestのコメントには「両端の半球の中心同士の距離」とあるので食い違いますが、実機の方を正としてください。
+`collision_capsule.Length`にも注意が必要です。v43.00で測ると、**両端の半球を含めた全長です**。中心から上下に届く長さは`max(Length / 2, Radius)`でした。digestのコメントには「両端の半球の中心同士の距離」とあるので食い違いますが、実際に測った方に合わせてください。
 
-中心を床の上から下へ掃引して、床に触れたときの高さを測ると、こうなりました。R40・L100は50、R20・L100は50、R40・L0は40、R40・L200は100、R10・L0は10です。
+中心を床の上から下へスイープして、床に触れたときの高さを測ると、こうなりました。R40・L100は50、R20・L100は50、R40・L0は40、R40・L200は100、R10・L0は10です。
 
-足元から高さH、半径Rの体にする場合は、`Length = Max(H, 2R)`にして、中心を足元 + H/2にします。`Length = H − 2R`にすると下端が足元よりR上になって、体がR − 余白ぶん床にめり込みます。
+足元から高さH、半径Rの体にする場合は、`Length = Max(H, 2R)`にして、中心を足元 + H/2にします。`Length = H − 2R`にすると下端が足元よりR上になって、体が「R − 余白」のぶんだけ床にめり込みます。
 
 `FindOverlapHits`は床も重なりとして返すので、移動先の判定には向きません。足元の高さのレイは段差を壁と誤検出するので、高さを上げてください。
 
@@ -111,7 +111,7 @@ using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/SpatialMath }
 
-# 下に向けて点を掃引して、いちばん近い地面に entity を下ろす
+# 下に向けて点をスイープして、いちばん近い地面に entity を下ろす
 snap_to_ground_component := class<final_super>(component):
     @editable
     SearchLength:float = 2000.0
@@ -151,13 +151,13 @@ snap_to_ground_component := class<final_super>(component):
             IsIgnored[Target.GetParent[]]
 ```
 
-宙に浮かせて置いたentityに付けると、0.5秒後に、entityの原点が真下の地面に来るように下ろします。当たった中からいちばん近い距離を選び、非衝突のVolumeとキャラクターは除いています。点の掃引は自分のメッシュにも当たりうるので、自分とその子も除きます。`Collidable`がfalseの床には人が乗れますが、このサンプルは地面に数えません。移動先はContactPositionではなく、始点と`SourceHitDistance`から出しています。
+宙に浮かせて置いたentityに付けると、0.5秒後に、entityの原点が真下の地面に来るように下ろします。当たった中からいちばん近い距離を選び、当たり判定の無いVolumeとキャラクターは除いています。点のスイープは自分のメッシュにも当たることがあるので、自分とその子も除きます。`Collidable`がfalseの床には人が乗れますが、このサンプルは地面に数えません。移動先はContactPositionではなく、始点と`SourceHitDistance`から出しています。
 
 ### 4. 自前移動は先にSweepで当たりを調べて反射
 
 移動する量を、先に`FindSweepHits(Displacement)`で調べます。当たれば`V - 2(V·N)N`で反射して、当たらなければ`SetGlobalTransform`します。DeltaTimeは`GetSimulationElapsedTime`の差（最小0.001）です。
 
-### 5. 担当軸を分けた移動componentを重ねて合成
+### 5. 軸ごとに分けた移動componentの重ね合わせ
 
 軌道（Forward/Left）、上下（Up）、回転を、それぞれ別のcomponentにします。どれも毎フレーム`GetLocalTransform()`を読んで、自分の担当だけ書き換えて`SetLocalTransform`します。
 
@@ -165,17 +165,17 @@ snap_to_ground_component := class<final_super>(component):
 
 ### 6. keyframed_movement_component
 
-`keyframed_movement_delta{Transform, Duration, Easing}`の配列を、`SetKeyframes(array{...}, pingpong_keyframed_movement_playback_mode{})`で渡します。`loop_`版と`oneshot_`版もあります。
+`keyframed_movement_delta{Transform, Duration, Easing}`の配列を、`SetKeyframes(array{...}, pingpong_keyframed_movement_playback_mode{})`で渡します。名前が`loop_`や`oneshot_`で始まるモードもあります。
 
 デルタのScaleは`vector3{}`（ゼロ）にします。`PlayOnStart=false`にして、別のcomponentから`Play()`や`Pause()`してください。毎フレーム位置を同期しなくても、全員の画面で滑らかに動きます。
 
-動き終わった物は、`SetGlobalTransform`で元の位置へ戻せます。再生中に書いても次のフレームで動きの位置に上書きされるので、先に`Stop`か`Pause`で止めてください。`Stop`は、digestの説明では「初期状態に戻す」ですが、呼ぶだけではその場に残ります（v44.10）。なめらかに戻したい場合は、現在位置から配置位置への差分デルタを、短時間のoneshotで再生します。
+動き終わった物は、`SetGlobalTransform`で元の位置へ戻せます。再生中に書いても次のフレームで動きの位置に上書きされるので、先に`Stop`か`Pause`で止めてください。`Stop`は、digestの説明では「初期状態に戻す」ですが、呼ぶだけではその場に残ります（v44.10）。なめらかに戻したい場合は、現在位置から配置位置までの差をデルタにして、短時間のoneshotで再生します。
 
 ### 7. ライトは基底で取るか派生で取るか
 
-`GetComponent[light_component]`なら、どの種類のライトでも`ColorFilter`を操作できます。基底の型で引くと、付いている派生が返るためです。
+`GetComponent[light_component]`なら、どの種類のライトでも`ColorFilter`を操作できます。基底の型で取ると、付いている派生が返るためです。
 
-`Intensity`やoption型の`AttenuationRadius`は、`sphere_light_component`などの派生を名指しで取る必要があります。他の種類では何も起きません。
+`Intensity`やoption型の`AttenuationRadius`は、`sphere_light_component`などの派生の型を指定して取る必要があります。他の種類では何も起きません。
 
 ### 8. インタラクトの条件付け
 
@@ -197,7 +197,7 @@ snap_to_ground_component := class<final_super>(component):
 
 ### 10. コリジョンは人ごとに変えられない
 
-「下からすり抜けて上に乗れる」足場を作りたい場面があるかと思います。この場合は、メッシュは固いままにします。そして真下から上昇中のプレイヤーを、`fort_character.TeleportTo[]`で上面へ移してあげましょう。向きには今の視点（`GetGlobalViewTransform().Rotation`）を渡すと、カメラの向きが変わりません。
+「下からすり抜けて上に乗れる」足場を作りたい場面があるかと思います。この場合は、メッシュのコリジョンは付けたままにします。そして真下から上昇中のプレイヤーを、`fort_character.TeleportTo[]`で上面へ移してあげましょう。向きには今の視点（`GetGlobalViewTransform().Rotation`）を渡すと、カメラの向きが変わりません。
 
 `TeleportTo[]`は失敗することもあるので、着いた位置を確かめてください。キャラクターのentityに`SetGlobalTransform`を書いても移せます。どちらも、行き先が床から浮いていると引き戻されることがあります（[プレイヤーのテレポート・向き変更・スタシス](../04_Gameplay_Platform/TeleportAndStasis.md)の1）。entityに書く場合は、カメラの向きも一緒に回ります（v44.00のリリースノート）。`GetGlobalTransform()`のRotationを残し、Translationだけ変えたtransformを渡しましょう。
 
@@ -205,7 +205,7 @@ snap_to_ground_component := class<final_super>(component):
 
 `mesh_component.CanAffectNavigation`は`var`のlogicで、デフォルトはtrueです。実行中にfalseを書いて読み返すと、falseになっています（v43.00）。
 
-digestの説明では、trueのメッシュのコリジョンがAIのナビに効きます（ポーンを止めるコリジョンも必要です）。falseのメッシュは、NPCが避けて通りません。サーバー側の値なので、複製されません。
+digestの説明では、trueのメッシュのコリジョンがAIのナビに影響します（ポーンを止めるコリジョンも必要です）。falseのメッシュは、NPCが避けて通りません。サーバー側の値なので、クライアントにはレプリケートされません。
 
 見た目だけの小物のように、NPCに避けさせなくてよい物でfalseにします。
 
@@ -213,7 +213,7 @@ v44.00では、経路そのものをVerseで求める`(entity).FindPath`（`/Ver
 
 ### 12. 自前の当たり判定はレベルのStaticMeshを拾わない
 
-`FindSweepHits`などのScene Graphの判定で動かすと、entityとcreative_propには当たります。ところがv43.10では、レベルに置いたStaticMeshのアクタは素通りしてしまいます。
+`FindSweepHits`などのScene Graphの判定で動かすと、entityとcreative_propには当たります。ところがv43.10では、レベルに置いたStaticMeshのアクターは素通りしてしまいます。
 
 これは設定では直せません。コリジョンプロファイル（BlockAll / OverlapAll / QueryAndPhysics）、bGenerateOverlapEvents、bNotifyRigidBodyCollision、CanCharacterStepUpOn、bUseCCD、Movable、VerseTagMarkupの追加を試しました。
 
@@ -221,13 +221,13 @@ v44.00では、経路そのものをVerseで求める`(entity).FindPath`（`/Ver
 
 全部置き換えるのが大変な場合は、次の手があります。
 
-- 代理を重ねる方法です。判定したいStaticMeshに、同じメッシュのmesh_componentを持つentityを、同じtransformで重ねます（元は残します）。自前インポートのメッシュもVerseのmesh componentとして使えて、当たります（v43.10）。
+- 判定用のentityを重ねる方法です。判定したいStaticMeshに、同じメッシュのmesh_componentを持つentityを、同じtransformで重ねます（元は残します）。自前インポートのメッシュもVerseのmesh componentとして使えて、当たります（v43.10）。
 - 速度を与えるなどして、エンジンのキャラクター移動に任せる方法です。地形にもStaticMeshにも当たります。
-- 動ける範囲をentityの箱（ワールド軸の半分の大きさ）で囲う方法です。毎ステップ行き先を箱の中に収めて、押し当てた方向の速度だけ0にします。箱は重ねて合成してもかまいません。
+- 動ける範囲をentityの箱（ワールドの軸に沿った箱で、大きさは中心から面までの長さで持ちます）で囲う方法です。毎ステップ行き先を箱の中に収めて、押し当てた方向の速度だけ0にします。箱は重ねて合成してもかまいません。
 
 開始時に重なっている物は、**全部**無視してください。1つしか無視しないと、2つ以上あるときに交互に当たり続けて動けなくなります（v43.10）。
 
-ただ、重なりを無視する1歩では、床を抜けることがあります。真下の地面を毎フレーム別に探して、「地面＋すき間」より下へ行かせないようにします。
+ただ、重なりを無視して動かすと、床を抜けることがあります。真下の地面を毎フレーム別に探して、「地面＋すき間」より下へ行かせないようにします。
 
 ちなみに、デフォルト値を変えても、配置やプレハブで上書きされている欄には効きません。
 
@@ -247,8 +247,8 @@ v44.00から、新しく作るentityやprefabの名前はVerseの識別子の規
 - **ポーンのentityの原点**: v44.00で、島の設定に原点（GroundかCenter）が足されました。新しい島はGround（足元）、既存の島はCenter（中心）がデフォルトです。キャラクターの位置から足元を出す式は、この設定で変わります。
 - **アセット由来のcomponentのクラス**は、アセットを取り込んだ後にVerseをビルドすると生成されます。ビルドにはVerseのcomponentが最低1つ必要です。クラスは`Assets.digest.verse`に出ます。
 - **entity prefab（インポート時のCreate Prefab）**: glTF / USD / FBX / OBJの取り込みで有効にすると（デフォルトでON）、階層を保ったprefabができます。**entity prefabは再インポートできません**。メッシュやテクスチャだけの変更は、そのアセットだけ再インポートしてください。階層が変わった場合は、取り込み直して新しいprefabを作ります。
-- skeletal meshをprefabの中のcomponentにするには、「Project Settings > Verse > Use Skeletal Meshes as Mesh Components」をONにします。この場合は基準姿勢のまま動きません。
-- 親子の階層は寿命も表します。祖先を破棄すると、子孫もすべて破棄されます。prefabの階層を回すと、子は親の中心を軸に回ります。
+- skeletal meshをprefabの中のcomponentにするには、「Project Settings > Verse > Use Skeletal Meshes as Mesh Components」をONにします。この場合はリファレンスポーズのまま動きません。
+- 親子の階層は、entityがいつ消えるかにも関わります。祖先を破棄すると、子孫もすべて破棄されます。prefabの階層を回転させると、子は親の中心を軸に回ります。
 - グリッドのスナップは、アセットの大きさに対する相対値です。アセットを512 UUに揃えるとグリッドと合います。揃えない場合は、pivotかグリッドの設定を直してください。
 
 ## やりがちな失敗

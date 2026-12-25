@@ -62,7 +62,7 @@ lift_door_device := class(creative_device):
 `MoveTo`の結果の使い方は[creative_device.MoveTo](../creative_device/MoveTo.md)で説明しています。物理が有効なpropでは、`TeleportTo[]`が成功しても動かないことがあり、`SetGlobalTransform`なら動きます（[物理propの操作](../../../uefn/04_Gameplay_Platform/PhysicsPropControl.md)）。
 
 ### タグを付け外しする
-レベルに置いた後の物にも、コードからタグを付けられます。`AddTag`が返す`tag_key`は、付けたその1個を外すための鍵です。
+レベルに置いた後の物にも、コードからタグを付けられます。`AddTag`が返す`tag_key`は、付けたその1個を外すための値です。
 
 ```verse
 # 調べ終わった宝箱に印を付け、後で外す

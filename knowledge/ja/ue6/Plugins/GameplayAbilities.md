@@ -7,7 +7,7 @@
 
 | 部品 | 役割 |
 |---|---|
-| AbilitySystemComponent（ASC） | 窓口。アビリティの付与と発動、効果の適用、タグ、属性を持つ |
+| AbilitySystemComponent（ASC） | 中心になるコンポーネント。アビリティの付与と発動、効果の適用、タグ、属性を持つ |
 | GameplayAbility | 何をするか。発動条件、コスト、クールダウン |
 | GameplayEffect（GE） | 属性とタグを元に戻せる形で変えるデータ |
 | AttributeSet | floatの属性（BaseValueとCurrentValue） |
@@ -21,7 +21,7 @@
 ### 最小の流れ
 
 1. サーバーで`GiveAbility`で付与します。
-2. `TryActivateAbility`（またはタグ指定の版）で発動します。
+2. `TryActivateAbility`（またはタグで指定する関数）で発動します。
 3. `ActivateAbility`の中で必ず`CommitAbility`を呼び、終わったら`EndAbility`を呼びます。
 
 ```cpp
@@ -30,7 +30,7 @@ void UMyDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
     const FGameplayAbilityActivationInfo ActivationInfo,
     const FGameplayEventData* TriggerEventData)
 {
-    // コストとクールダウンを確定できたかを覚え、EndAbility の出口を 1 か所にする
+    // コストとクールダウンを確定できたかを覚えておき、EndAbility を呼ぶ所を 1 か所にする
     const bool bPaid = CommitAbility(Handle, ActorInfo, ActivationInfo);
     if (bPaid)
     {
@@ -41,11 +41,11 @@ void UMyDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 }
 ```
 
-`CommitAbility`を呼んだところで、コストとクールダウンが掛かります。失敗した場合も`EndAbility`で抜けるように、この例では出口を1か所にまとめています。
+`CommitAbility`を呼んだところで、コストとクールダウンが掛かります。失敗した場合も必ず`EndAbility`が呼ばれるように、この例では呼ぶ所を1か所にまとめています。
 
 もし`CommitAbility`と`EndAbility`を呼ばないと、コストも掛からず、発動したまま残ってしまいます。
 
-プレイヤーのASCは、死亡で消えるPawnではなく、PlayerStateに置くのが勧められています。`InitAbilityActorInfo`で、所有者と見た目のアクターを結びます。
+プレイヤーのASCは、死亡で消えるPawnではなく、PlayerStateに置くのが勧められています。`InitAbilityActorInfo`で、ASCの所有者（Owner）と、実際に動くアクター（Avatar）を設定します。
 
 ### GameplayEffectの作り方
 
@@ -53,7 +53,7 @@ void UMyDashAbility::ActivateAbility(const FGameplayAbilitySpecHandle Handle,
 
 値は固定値・カーブ、属性依存、計算クラス、`SetByCaller`（タグで後から渡す）から選べます。スタックは`AggregateBySource` / `AggregateByTarget`と上限で指定しますが、Instantには効きません。
 
-タグの付与・要件・免疫・追加効果は、GEコンポーネントを足して設定します。古いプロパティに書いても効かないので注意してください。
+タグの付与、適用の条件、効果の無効化（Immunity）、追加効果は、GEコンポーネントを足して設定します。古いプロパティに書いても効かないので注意してください。
 
 Pythonでコンポーネントを足すには、クラスを`load_class`で読み、GEのCDOを`outer`にして`new_object`して、`ge_components`に入れます。新しいGEの旧プロパティに書いても、保存で空に戻ります。
 
@@ -71,17 +71,17 @@ GEを作るツールはありません。書き込み系は、ユーザーの許
 
 ## 仕組み
 
-| 複製モード | 内容 |
+| レプリケーションモード | 内容 |
 |---|---|
 | `Full` | デフォルト |
-| `Mixed` | 所有者に完全、他はタグとCueのみ。プレイヤー向け |
+| `Mixed` | 所有者にはすべて、ほかのクライアントにはタグとCueだけを送る。プレイヤー向け |
 | `Minimal` | AI向け。所有者のあるASCでは使わない |
 
-予測が有効なのは、発動の最初の呼び出しの中だけです。GEの適用、タグ、属性のModifier、Cue、モンタージュは予測されます。Execution、GEの除去、周期効果、メタ属性は予測されません。
+予測が有効なのは、発動の最初の呼び出しの中だけです。GEの適用、タグ、属性のModifier、Cue、モンタージュは予測されます。Execution、GEの除去、周期的な効果、メタ属性は予測されません。
 
-ダメージのような一時値は、複製しないメタ属性に入れて`PostGameplayEffectExecute`で本当の属性に反映します。`PreAttributeChange`のクランプはBaseを直さないので、Execute後にも丸めてください。
+ダメージのような一時的な値は、レプリケートしないメタ属性に入れて`PostGameplayEffectExecute`で本当の属性に反映します。`PreAttributeChange`のクランプはBaseを直さないので、Execute後にも範囲内に収めてください。
 
-5.5以降、`NonInstanced`とアビリティのReplicated変数は非推奨なので、代わりにReliable RPCなどを使います。5.7〜5.9で、ハンドルの作り方やタグの複製の指定などのAPIが変わりました。
+5.5以降、`NonInstanced`とアビリティのReplicated変数は非推奨なので、代わりにReliable RPCなどを使います。5.7〜5.9で、ハンドルの作り方やタグのレプリケーションの指定などのAPIが変わりました。
 
 ## 落とし穴
 
@@ -93,7 +93,7 @@ PythonでBlueprintのCDOを書き換えたら、再コンパイルしてくだ�
 
 InstantのGEのハンドルは、`IsValid()`がfalseになります。成功したかは`WasSuccessfullyApplied()`で見てください。追加効果には、SetByCallerがデフォルトで引き継がれません（`bOnApplicationCopyDataFromOriginalSpec`）。
 
-Cueの開始処理は、OnBecomeRelevant / OnCeaseRelevantに置きましょう。OnBurstは途中参加で抜けることがあります。
+Cueの開始処理は、OnBecomeRelevant / OnCeaseRelevantに置きましょう。OnBurstは、途中から参加したプレイヤーには届かないことがあります。
 
 ## 関連
 

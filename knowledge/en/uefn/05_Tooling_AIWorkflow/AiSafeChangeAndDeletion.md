@@ -38,7 +38,7 @@ targets_component<public> := class<final_super>(component):
 - Check what references an object before deleting it (`get_referencers`, `.uasset` grep).
 
 ### 4. When you really must delete or temporarily remove
-1. Move the Verse files, entity packages and external actors to a folder outside the project.
+1. Back up the Verse files, entity packages and external actors to a folder outside the project.
 2. Dump every Transform, component value and device reference to JSON.
 3. Record how to restore (revert from version control / rebuild through MCP from the JSON) and the sequence keys that must be re-entered.
 - In a project that is not under version control, do not delete files without a backup.

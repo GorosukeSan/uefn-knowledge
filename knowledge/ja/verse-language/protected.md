@@ -32,7 +32,7 @@ Read(Counter:fast_counter)<reads>:int =
 
 base_counterのValueとStepを、子のfast_counterから使っています。Valueは`var<protected> X<public>`の形なので、外からは読むだけで、子クラスは書けます。
 
-子クラスが埋める部分や、子だけが書き換える状態に向いています。子クラスを想定しないのであれば、`<private>`にします。
+子クラスに実装してもらうメソッドや、子だけが書き換える状態に向いています。子クラスを想定しないのであれば、`<private>`にします。
 
 ## overrideしても変わりません
 

@@ -3,7 +3,7 @@
 > 要約: UE6のStateTreeで「勝手にルートから選び直される」「送ったイベントが消える」と困る人向けに、動き方と、Pythonでの組み立て方をまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-StateTreeは階層型のステートマシンです。状態を木に並べて、条件と遷移で切り替えます。AI、ドアなどのギミック、Massのエンティティに使います。
+StateTreeは階層型のステートマシンです。状態をツリー状に並べて、条件と遷移で切り替えます。AI、ドアなどのギミック、Massのエンティティに使います。
 
 | プラグイン | 中身 |
 |---|---|
@@ -11,7 +11,7 @@ StateTreeは階層型のステートマシンです。状態を木に並べて�
 | GameplayStateTree | `UStateTreeComponent` / AI用コンポーネント、Move Toなどのタスク（デフォルトで無効） |
 | StateTreeToolset | AIツール（Experimental、エディタ専用、デフォルトで無効） |
 
-使える場所とノードは**スキーマ**が決めます。アクタ用のComponent、AI Component、Massエンティティ用のMass Behaviorがあります。AI Componentは`AIController`も使え、Move Toが使えるのはここだけです。Mass Behaviorのスキーマは、BPノードを許可していません。
+使える場所とノードは**スキーマ**が決めます。アクター用のComponent、AI Component、Massエンティティ用のMass Behaviorがあります。AI Componentは`AIController`も使え、Move Toが使えるのはここだけです。Mass Behaviorのスキーマは、BPノードを許可していません。
 
 | 部品 | 役割 |
 |---|---|
@@ -63,7 +63,7 @@ result = unreal.get_editor_subsystem(unreal.StateTreeEditingSubsystem).compile_w
 
 ## どの順で動くのか
 
-Tickは、タスクの更新、遷移の処理の順に進みます。遷移の再選択は1回のTickで最大5回です。遷移は優先度順で、同じTickなら葉から根へ評価します。完了の遷移は、完了した状態から上へ探していきます。
+Tickは、タスクの更新、遷移の処理の順に進みます。遷移の再選択は1回のTickで最大5回です。遷移は優先度順で、同じTickなら末端の状態からルートへ向かって評価します。完了の遷移は、完了した状態から上へ探していきます。
 
 状態の選び方は、子を順に試す（デフォルト）、ランダム、Utility最高、Utilityの重み付き抽選、遷移に従う、などから選べます。Componentスキーマは、Tickの間引き（スリープ）がデフォルトで有効です。
 
@@ -71,7 +71,7 @@ PIEでは、2つの状態をDelayと完了の遷移で往復できました。�
 
 ## ルートに戻る・イベントが消える
 
-**完了の遷移が無い葉が完了すると、ルートから選び直します。** 選べなければFailedで止まります。
+**完了の遷移が無い末端の状態が完了すると、ルートから選び直します。** 選べなければFailedで止まります。
 
 もう1つ注意したいのが、**イベントは遷移処理の後に捨てられる**ことです。次のTickには残りません。キューは64件までです。
 
@@ -79,11 +79,11 @@ PIEでは、2つの状態をDelayと完了の遷移で往復できました。�
 
 `StateCompleted`は、条件付きの遷移で抜けたときは呼ばれません。後始末は`ExitState`に書いてください。条件ノードのインスタンスデータは共有なので、書き換えないようにします。
 
-遅延付き遷移は最大25秒で、完了の遷移には付けられません。`SetStateTree`は実行中だと無視されるので、先に`StopLogic`を呼びます。外で値を変えても反映が遅いときは、イベントを送るか、スケジュールTickを拒否にしてみてください。
+遅延付き遷移は最大25秒で、完了の遷移には付けられません。`SetStateTree`は実行中だと無視されるので、先に`StopLogic`を呼びます。外で値を変えても反映が遅いときは、イベントを送るか、スケジュールTickを許可しない設定にしてみてください。
 
 Pythonから「今の状態名」は読めません。ログの`LogStateTree`を`Log`にすると、Enter / Exitが出るので、こちらで追いかけましょう。
 
-UE6のStateTreeの公開ヘッダに、6.0の新しい非推奨は見当たりません。旧挙動に戻したい場合は、CVarの`StateTree.TickGlobalNodesFollowingTreeHierarchy`、`StateTree.GlobalTasksCompleteOwningFrame`、`StateTree.SelectState.*`があります。
+StateTreeの公開ヘッダに、6.0で新しく非推奨になったものは見当たりません。以前の動きに戻したい場合は、CVarの`StateTree.TickGlobalNodesFollowingTreeHierarchy`、`StateTree.GlobalTasksCompleteOwningFrame`、`StateTree.SelectState.*`があります。
 
 ## 関連
 - [SmartObjects](SmartObjects.md)

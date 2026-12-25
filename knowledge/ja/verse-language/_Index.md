@@ -34,7 +34,7 @@ Verse の言語そのもの（型・構文・指定子・演算子）を 1 ペ�
 - [effects](effects.md) — エフェクト指定子
 - [var](var.md) — var
 - [set](set.md) — set
-- [let](let.md) — let（アーキタイプの中の中間値）
+- [let](let.md) — let（アーキタイプの中の一時的な値）
 - [local](local.md) — local（`(local:)` 修飾子）
 
 ## データ型
@@ -48,9 +48,9 @@ Verse の言語そのもの（型・構文・指定子・演算子）を 1 ペ�
 - [tuple](tuple.md) — tuple
 - [generator](generator.md) — generator
 
-## 型の語
+## 型に関する言葉
 - [type](type.md) — type（型を表す型）
-- [subtype](subtype.md) — subtype（型を値として持つ型）
+- [subtype](subtype.md) — subtype（「どの型か」を値として持つ型）
 - [where](where.md) — where
 - [any](any.md) — any
 - [comparable](comparable.md) — comparable

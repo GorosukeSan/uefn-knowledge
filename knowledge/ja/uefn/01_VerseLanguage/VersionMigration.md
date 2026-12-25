@@ -1,14 +1,14 @@
 # UEFN バージョン更新時の Verse API 移行
 
-> 要約: 古いプロジェクトを新しい版で開いたら全ファイルにビルドエラーが出た、という人向けに、Verseで直す所を版ごとにまとめて紹介します。
+> 要約: 古いプロジェクトを新しいバージョンで開いたら全ファイルにビルドエラーが出た、という人向けに、Verseで直す所をバージョンごとにまとめて紹介します。
 > 対象: UEFN v44.10
 
-## バージョンを上げるときのチェックリストです
-モジュールパスが移動したり、クラス修飾子の要求が変わったりすると、全ファイルにビルドエラーが出ます。改行コードもCRLFからLFに変わっていたため、差分を比べると全行が違うように見えます。
+## バージョンを上げたときに起きること
+モジュールパスが移動したり、クラスに必要な指定子が変わったりすると、全ファイルにビルドエラーが出ます。改行コードもCRLFからLFに変わっていたため、差分を比べると全行が違うように見えます。
 
-下の節は版ごとに分けています。v44.00の分は6、v44.10の分は7です。
+下の節はバージョンごとに分けています。v44.00の分は6、v44.10の分は7です。
 
-## 版ごとの変更
+## バージョンごとの変更
 
 ### 1. 37.50 → 42.40で必要だった変更
 | 変更前 | 変更後 |
@@ -93,17 +93,17 @@ Progressionは、APIが再設計されました。`quest`が`objective`のサブ
 
 entitlement報酬の生成は通ります。questのJoin系は`result(void, []quest_error)`を返します（[成否と理由の返し方](OutcomeTypes.md)）。
 
-実機では、`objective.Complete`は2回目もokを返して`OnComplete`がもう一度呼ばれます（冪等ではありません）。Activateしていなくても通ります。`progress_objective`も、ActivateしていなくてもRequiredProgressに届くとCompleteになります。完了の処理は、自分で1回に絞ってください。クエストの設計は04_Gameplay_Platformのページで紹介しています。
+実機では、`objective.Complete`は2回目もokを返して`OnComplete`がもう一度呼ばれます（何回呼んでも同じ結果、にはなりません）。Activateしていなくても通ります。`progress_objective`も、ActivateしていなくてもRequiredProgressに届くとCompleteになります。完了の処理は、自分で1回に絞ってください。クエストの設計は04_Gameplay_Platformのページで紹介しています。
 
 Scene Graphカメラは、`FieldOfViewDegrees`と`GlobalModifierPosition` / `VisualModifierPosition`が3506になります。`FieldOfView`への代入と`Pre/Post/PresentationCameraModifiers`はビルドが通ります。
 
-単位は、v43のdigestの`FieldOfView`のコメントでラジアン（16:9基準の水平画角、Hor+）と明記されているので、度の値はラジアンに直してください。旧い位置定数は、`AddModifier`だけでなく、`AddCamera[Camera, GlobalModifierPosition]`のように優先度の引数に渡していた所も直します。詳しくは[`SceneGraphCamera.md`](../03_UI_Presentation/SceneGraphCamera.md)の4です。
+単位は、v43のdigestの`FieldOfView`のコメントでラジアン（16:9基準の水平画角、Hor+）と明記されているので、度の値はラジアンに直してください。古い位置定数は、`AddModifier`だけでなく、`AddCamera[Camera, GlobalModifierPosition]`のように優先度の引数に渡していた所も直します。詳しくは[`SceneGraphCamera.md`](../03_UI_Presentation/SceneGraphCamera.md)の4です。
 
 AIは、`navigatable` / `focus_interface` / `fort_leashable`が非推奨になりました（移行先は`npc_actions_component` / `guard_actions_component`）。
 
-interactableは、`OnStarted`が長押しの開始時に呼ばれるようになった破壊的変更があります。完了したときの処理は`SucceededEvent`へ移してください。`interactable_duration`の`InteractDuration` / `MaxSimultaneousInteractors`からは`@editable`が外れました。
+interactableは、`OnStarted`が長押しの開始時に呼ばれるように変わり、前のコードのままでは動きが変わります。完了したときの処理は`SucceededEvent`へ移してください。`interactable_duration`の`InteractDuration` / `MaxSimultaneousInteractors`からは`@editable`が外れました。
 
-名前解決では、リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるようになりました。また、Verseマテリアルの継承で、修飾付きのメンバーアクセスがunknown memberになったり、同じ名前の拡張メソッドが衝突したりします。どちらもリリースノートで破壊的変更とされています（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
+名前解決では、Verseに反映されたアセットを持つモジュールがプロジェクト全体から見えるようになりました。また、Verseマテリアルを継承していると、型を付けたメンバーアクセス（`(型:)名前`の形）がunknown memberになったり、同じ名前の拡張メソッドが衝突したりします。どちらもリリースノートで互換性がなくなる変更とされています（[名前衝突・モジュール公開・ファイル名の一意性](NameResolutionAndModules.md)）。
 
 ### 3. 言語バージョンでの非推奨
 非推奨の書き方は、保存したときの警告として出て、言語バージョンを上げるとエラーになります。Version 1で非推奨になったのは、`set`の中の失敗する可能性がある式、区切りを混ぜた暗黙のブロック、識別子の`local`です（[公開後の互換性の規則](PublishCompatibilityRules.md)）。
@@ -112,10 +112,10 @@ interactableは、`OnStarted`が長押しの開始時に呼ばれるようにな
 
 32.00でV1が安定版になり、V2が不安定版として追加されました。40.00の時点では、V2は実験的でUEFNのプロジェクトでは使えないと書かれていました。
 
-### 4. 新しい版のAPI差分を自分で取る
-digestはローカルにあるので、公開リポジトリの更新を待たなくても大丈夫です。`%LOCALAPPDATA%\UnrealEditorFortnite\Saved\VerseProject\<プロジェクト>\Digests\BuiltIn\{Fortnite,UnrealEngine,Verse}`に、そのプロジェクトを最後にビルドした版の`*.digest.verse`が残ります。
+### 4. 新しいバージョンのAPI差分を自分で取る
+digestはローカルにあるので、公開リポジトリの更新を待たなくても大丈夫です。`%LOCALAPPDATA%\UnrealEditorFortnite\Saved\VerseProject\<プロジェクト>\Digests\BuiltIn\{Fortnite,UnrealEngine,Verse}`に、そのプロジェクトを最後にビルドしたバージョンの`*.digest.verse`が残ります。
 
-アップデート後に一度Verseビルドしてからコピーすれば、新版を保存できます。古い版は、まだ新版でビルドしていない別のプロジェクトのキャッシュから拾えます。同じ版かどうかはdigestのハッシュ（`md5sum */Digests/BuiltIn/*/*.digest.verse | sort`）で見分けてあげます。インストール先にあるFortnite側のJSONも一緒に保存しておくと、比較の材料になります。
+アップデート後に一度Verseビルドしてからコピーすれば、新しいバージョンのdigestを保存できます。古いバージョンのdigestは、まだ新しいバージョンでビルドしていない別のプロジェクトのキャッシュから拾えます。同じバージョンかどうかはdigestのハッシュ（`md5sum */Digests/BuiltIn/*/*.digest.verse | sort`）で見分けてあげます。インストール先にあるFortnite側のJSONも一緒に保存しておくと、比較の材料になります。
 
 差分は、行単位ではなく宣言単位で取ってください。digest.verseはプロジェクトごとにクラスの並び順が違うので、行diffだと数千行のノイズになります。(モジュールパス, 名前)をキーにして宣言を比べます。
 
@@ -154,7 +154,7 @@ Scene Graphのカメラ部品の`fort_orbit_camera_modifier` / `fort_fixed_point
 | 削除: `fort_skydive_component`の`TerminalVelocity` / `MaxLateralSpeed` / `LateralFriction`（とSet） | 3506（Unknown member） | `FreeFall*`と`Diving*`の2系統（例`FreeFallTerminalVelocity`、`DivingMaxLateralSpeed`）へ |
 | 削除: `weighted_loot_pool.Options` | 3506 | `AddOption` / `GetOptions` / `RemoveOption` |
 
-このうち3588の`UI`と3518のvector2の衝突は、ダイジェストを読むだけのstandaloneの型チェッカーでは検出できません。新版に上げたら、必ずUEFNのBuildAllで全ファイルをビルドしてください。
+このうち3588の`UI`と3518のvector2の衝突は、ダイジェストを読むだけのスタンドアロンの型チェッカーでは検出できません。新しいバージョンに上げたら、必ずUEFNのBuildAllで全ファイルをビルドしてください。
 
 #### 6-2. digestで見えるもの
 v44.00のdigestの宣言に出ている変更です。
@@ -169,7 +169,7 @@ v44.00のdigestの宣言に出ている変更です。
 | Perception | `Get{Current}{Sight,Hearing,Touch}Data`削除。イベントの`Detector` / `DetectedEntity`などはhandle型（`entity_handle`など） | handleから`GetEntity[]`で取得。`MakeEntityHandle(entity)`を追加（`@experimental`） |
 | カメラ | `FarClippingPlaneDistance`削除、`NearClippingPlaneDistance`は`?float` | [03_UI_Presentation/SceneGraphCamera](../03_UI_Presentation/SceneGraphCamera.md)を参照 |
 | `@experimental`が外れたもの | Scene Graphカメラ一式、HealthPipeline一式、`fort_locomotion` / `crouch` / `jump` / `glide` / `skydive` / `swim` / `down_but_not_out_component`、`modifier` / `modifier_stack` | 公開可能（リリースノート）→ [公開後の互換性の規則](PublishCompatibilityRules.md) |
-| `/Verse.org/SpatialMath`版の多重定義 | `TeleportTo`、`agent.Respawn(transform)`、`GetGlobalViewTransform`、`keyframe_delta.DeltaTransform` | 変換せずに渡せる（→ [2系統のSpatialMath](SpatialMathTypes.md)の1） |
+| `/Verse.org/SpatialMath`版のオーバーロード | `TeleportTo`、`agent.Respawn(transform)`、`GetGlobalViewTransform`、`keyframe_delta.DeltaTransform` | 変換せずに渡せる（→ [2系統のSpatialMath](SpatialMathTypes.md)の1） |
 | `entity`が`origin`を実装、`(entity).IsInScene[]` | `@available{4400}` | → [`RuntimeEntityConstruction.md`](../02_SceneGraphDesign/RuntimeEntityConstruction.md) |
 
 #### 6-3. リリースノートだけのもの
@@ -185,7 +185,7 @@ Skeletal Meshをmesh componentにするプロジェクト設定もあります�
 
 `sight_detector_component.HalfAngle`の上限は、`pi/2`から`pi`になりました。`pi/2`より大きい値を入れていたコンテンツは、以前は丸められていましたが、今はそのまま効いて視野が広がります。`hearing_emitter_component.ParticipatesInBroadphase`は子クラスから見えなくなりました。
 
-Perceptionのイベントの`DetectedEntity`は`entity_handle`なので、`Event.DetectedEntity.GetEntity[]`でentityを取ります。`GetRepresentedEntity`を上書きしている場合は、戻り値を`entity_handle`にして`MakeEntityHandle(Target)`で包んであげます。検出器の`GetCurrentData`は無くなったので、イベントの`Detector`ハンドルに`GetCurrentSightData[Event.Emitter]`のように聞きます。
+Perceptionのイベントの`DetectedEntity`は`entity_handle`なので、`Event.DetectedEntity.GetEntity[]`でentityを取ります。`GetRepresentedEntity`をオーバーライドしている場合は、戻り値を`entity_handle`にして`MakeEntityHandle(Target)`で包んであげます。検出器の`GetCurrentData`は無くなったので、今のデータは、イベントの`Detector`ハンドルから`GetCurrentSightData[Event.Emitter]`のように取ります。
 
 Scene Graph AnimationをONにしていたプロジェクトは、公開するにはOFFにして「Use Skeletal Meshes as Mesh Components」をONにします。
 
@@ -207,9 +207,9 @@ v44.10のdigestとリリースノートの内容です。
 | アニメーションシーケンスのクックエラー | セッション開始に失敗する不具合を修正 | なし |
 
 ## やりがちな失敗
-更新後のエラーを1ファイルずつ手で直すより、パスの置換は一括でやりましょう。standaloneの型チェッカーがOKでも、3588 / 3518は出ないので、「新版で壊れない」とは言えません。
+更新後のエラーを1ファイルずつ手で直すより、パスの置換は一括でやりましょう。スタンドアロンの型チェッカーがOKでも、3588 / 3518は出ないので、「新しいバージョンでも壊れない」とは言えません。
 
-旧いバージョン向けの回避策（option型`@editable`の回避など）を、そのまま残し続けないようにしてください。
+古いバージョン向けの回避策（option型`@editable`の回避など）を、そのまま残し続けないようにしてください。
 
 ## 関連
 - [コンパイルエラー番号と回避策](CompileErrorCodes.md)

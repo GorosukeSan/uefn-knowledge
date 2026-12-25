@@ -9,9 +9,9 @@
 - [モジュール直下](Character/README.md)（関数 0、値 11） — Fortniteがもともと持っている操作（ジャンプ、ダッシュ、射撃など）の入力アクションが入ったモジュールです。
 
 ## `/Fortnite.com/FortHealthPipeline`
-- `fort_overshield_tag`（class） — Fortnite の「オーバーシールド」ヘルスプールを識別するタグ。`health_pool_tag` を継承する。
-- `fort_shield_tag`（class） — Fortnite の「シールド」ヘルスプールを識別するタグ。`health_pool_tag` を継承する。
-- `fort_health_tag`（class） — Fortnite の「体力」ヘルスプールを識別するタグ。`health_pool_tag` を継承する。
+- `fort_overshield_tag`（class） — Fortnite の「オーバーシールド」を表すタグ。`health_pool_tag` を継承する。
+- `fort_shield_tag`（class） — Fortnite の「シールド」を表すタグ。`health_pool_tag` を継承する。
+- `fort_health_tag`（class） — Fortnite の「体力」を表すタグ。`health_pool_tag` を継承する。
 - [fort_overshield](fort_overshield/README.md)（class） — シールドのさらに外側にある「オーバーシールド」のプールです。
 - [fort_shield](fort_shield/README.md)（class） — Fortniteのキャラクターの「シールド」にあたるプールです。
 - [fort_health](fort_health/README.md)（class） — Fortniteのキャラクターの「体力」にあたるプールです。
@@ -55,16 +55,16 @@
 - [fort_strafeable](fort_strafeable/README.md)（interface、関数 2） — 横歩きや後ろ歩きをどれくらい遅くするかを決めるインターフェースです。
 - [fort_swim_component](fort_swim_component/README.md)（class、関数 4） — 泳ぐ速さを決め、水に入ったことと出たことを知らせてくれる`component`です。
 - [fort_player_character](fort_player_character/README.md)（class） — プレイヤーのキャラクターを作り変えるときの、元になるプレハブです。
-- `fort_cosmetic_component`（class） — Fortnite のコスメティック component。entity の cosmetic_component の代わりになる。fort_outfit_cosmetic_component などのサブクラスが、コスメティックの種類ごとのデータを追加する。
-- `fort_cosmetic_loadout_component`（class） — この entity にリンクされた Fortnite キャラクターに、Fortnite のキャラクターカスタマイズ機能をすべて使ってロードアウトのアウトフィットを着せる。プレイヤーは自身のロードアウトの上からその場で着せ替えられ、ロードアウトは変更されない。fort_npc_component が出現させた NPC はその場で着せ替えられ、以後の出現時もそのアウトフィットを着る。この component は Fortnite キャラクターへのリンクが必要。
+- `fort_cosmetic_component`（class） — Fortnite のコスメティックを扱う component。`cosmetic_component` の代わりに使う。`fort_outfit_cosmetic_component` などのサブクラスが、コスメティックの種類ごとのデータを足す。
+- `fort_cosmetic_loadout_component`（class） — この entity に結び付いた Fortnite のキャラクターに、ロードアウトで指定したアウトフィットを着せる。プレイヤーはその場で着替え、本人のロードアウトは変わらない。`fort_npc_component` で出した NPC もその場で着替え、次に出たときも同じアウトフィットになる。Fortnite のキャラクターに結び付いていないと使えない。
 - [fort_cosmetic_prefab](fort_cosmetic_prefab/README.md)（class） — Fortniteのキャラクターに着ける見た目アイテムの、いちばん基本になるプレハブです。
-- `fort_outfit_cosmetic`（class） — Fortnite のアウトフィット。fort_cosmetic_loadout_component が、その entity にリンクされた Fortnite キャラクターにこれを着せる。作るには、サブクラス化して、Styles の DefaultCosmeticStyle に、masculine_medium_outfit_template などの体型テンプレートを基にエディタで作ったプレハブを対応付ける。プレハブの基になったテンプレートが体型を決める。
+- `fort_outfit_cosmetic`（class） — Fortnite のアウトフィット。`fort_cosmetic_loadout_component` が、entity に結び付いた Fortnite のキャラクターに着せる。自作するときはこれを継承し、`Styles` の `DefaultCosmeticStyle` に、`masculine_medium_outfit_template` などを元にエディタで作ったプレハブを入れる。体型は、どのテンプレートを元にしたかで決まる。
 - [creative_mannequin_outfit](creative_mannequin_outfit/README.md)（class） — Fortniteが用意している、マネキンの見た目のアウトフィットです。
 - [masculine_medium_outfit_template](masculine_medium_outfit_template/README.md)（class） — 自作のアウトフィットを作るときの、「男性・標準体型」の土台になるプレハブです。
 - [feminine_medium_outfit_template](feminine_medium_outfit_template/README.md)（class） — 自作のアウトフィットを作るときの、「女性・標準体型」の土台になるプレハブです。
 - [masculine_large_outfit_template](masculine_large_outfit_template/README.md)（class） — 自作のアウトフィットを作るときの、「男性・大柄」の土台になるプレハブです。
 - [feminine_large_outfit_template](feminine_large_outfit_template/README.md)（class） — 自作のアウトフィットを作るときの、「女性・大柄」の土台になるプレハブです。
-- `fort_outfit_cosmetic_component`（class） — アウトフィットの Fortnite コスメティック component。ネイティブコード向けにアウトフィットの顔も保持する。
+- `fort_outfit_cosmetic_component`（class） — アウトフィットを扱うコスメティックの component。エンジンの内部で使う顔の情報も持っている。
 - [fort_outfit_cosmetic_prefab](fort_outfit_cosmetic_prefab/README.md)（class） — Fortniteのアウトフィットのプレハブです。
 - [boar_mesh_component](boar_mesh_component/README.md)（class） — `boar_template`で出したイノシシの見た目のメッシュです。
 - [chicken_mesh_component](chicken_mesh_component/README.md)（class） — `chicken_template`で出したニワトリの見た目のメッシュです。
@@ -82,10 +82,10 @@
 - [fort_range_damage_multiplier](fort_range_damage_multiplier/README.md)（struct） — 「この距離なら威力は何倍」を1つ表すstructです。
 - [fort_trace_weapon_component](fort_trace_weapon_component/README.md)（class、関数 37） — 銃の性能が全部入っているcomponentです。
 - [fort_weapon_component](fort_weapon_component/README.md)（class、関数 1） — 銃の種類によらず共通の部分です。構えているか、しまっているかを調べるときに使います。
-- `pistol_template`（class） — クリエイター側でカスタマイズできるピストルの `entity` プレハブ。
-- `assault_rifle_template`（class） — クリエイター側でカスタマイズできるアサルトライフルの `entity` プレハブ。
-- `sub_machine_gun_template`（class） — クリエイターがカスタマイズできるサブマシンガン用のエンティティプレハブ。
-- `shotgun_template`（class） — クリエイターがカスタマイズできるショットガン用のエンティティプレハブ。
+- `pistol_template`（class） — クリエイターがカスタマイズできるピストルの entity プレハブ。
+- `assault_rifle_template`（class） — クリエイターがカスタマイズできるアサルトライフルの entity プレハブ。
+- `sub_machine_gun_template`（class） — クリエイターがカスタマイズできるサブマシンガンの entity プレハブ。
+- `shotgun_template`（class） — クリエイターがカスタマイズできるショットガンの entity プレハブ。
 - [held_item_template](held_item_template/README.md)（class） — 手に持てる自作アイテムのプレハブの元です。拾う、持つ、見た目、アイテムとしての情報が最初からそろっています。
 
 ## `/Fortnite.com/Itemization`
@@ -124,7 +124,7 @@
 - [healing_args](healing_args/README.md)（struct） — `Heal`に「誰が、何で、どれだけ」をまとめて渡すための構造体です。
 - [healing_result](healing_result/README.md)（struct） — 回復したときに届く、「誰が、誰を、どれだけ」の結果です。
 - [game_action_instigator](game_action_instigator/README.md)（interface、関数 1） — ダメージや回復を起こした本人を表します。damage_resultなどで届くので、`agent`にしてから使います。
-- `game_action_causer`（interface） — ダメージや回復などのゲームアクションイベントに渡せる Fortnite オブジェクト（プレイヤー・乗り物など）が実装するインターフェース。
+- `game_action_causer`（interface） — ダメージや回復などを起こした物として渡せる、プレイヤーや乗り物などが実装しているインターフェース。
 
 ## `/Fortnite.com/Playspaces`
 - [モジュール直下](Playspaces/README.md)（関数 1、値 0） — Scene Graphのentityから、いま遊んでいる人の一覧やチームを持つ`fort_playspace`を取り出すモジュールです。
@@ -141,9 +141,9 @@
 ## `/Fortnite.com/UI`
 - [モジュール直下](UI/README.md)（関数 3、値 0） — Fortniteの見た目の文字・ボタン・スライダーと、標準HUDの要素を指す名前が入ったモジュールです。
 - [text_button_base](text_button_base/README.md)（class、関数 3） — `button_loud`・`button_regular`・`button_quiet`の元になる型です。
-- `button_loud`（class） — 目立つ大きなスタイルを適用したテキストボタン。`text_button_base` を継承する。
-- `button_regular`（class） — 通常のスタイルを適用したテキストボタン。`text_button_base` を継承する。
-- `button_quiet`（class） — 控えめなスタイルを適用したテキストボタン。`text_button_base` を継承する。
+- `button_loud`（class） — 大きくて目立つ見た目のテキストボタン。`text_button_base` を継承する。
+- `button_regular`（class） — 標準の見た目のテキストボタン。`text_button_base` を継承する。
+- `button_quiet`（class） — 控えめな見た目のテキストボタン。`text_button_base` を継承する。
 - [fort_hud_controller](fort_hud_controller/README.md)（interface、関数 6） — 体力バーやミニマップなど、Fortniteがもともと出しているHUDを、隠したり戻したりします。
 - [hud_element_identifier](hud_element_identifier/README.md)（class） — 標準のHUDのうち、どの部分を出し入れするかを指す型。
 - [slider_regular](slider_regular/README.md)（class、関数 9） — つまみを動かして数を選ばせる部品です。今の値が横に数字で出ます。
@@ -167,8 +167,8 @@
 - [map_appearance](map_appearance/README.md)（struct） — 地図の見た目をまとめた物です。拡大の度合い、形、回転、濃さを決めます。
 
 ## `/Fortnite.com/Progression`
-- `fort_quest_category`（class） — Fortnite のクエスト UI 内のカテゴリ。`quest_category` を継承する抽象クラス。
-- `fort_quest_collection`（class） — Fortnite のクエスト UI に表示されるクエストのコレクション。`has_description` を実装したクエストだけが表示される。`quest_collection` を継承する。
+- `fort_quest_category`（class） — Fortnite のクエスト画面でのカテゴリ。`quest_category` を継承する抽象クラス。
+- `fort_quest_collection`（class） — Fortnite のクエスト画面に出るクエストの集まり。`has_description` を実装したクエストだけが表示される。`quest_collection` を継承する。
 
 ## `/Fortnite.com/Devices`
 - [モジュール直下](Devices/README.md)（関数 4、値 1） — `/Fortnite.com/Devices`にある、どのデバイスにも属さない関数と値です。
@@ -222,8 +222,8 @@
 - [skydome_device](skydome_device/README.md)（class、関数 2） — 空・太陽・雲・霧などの見た目を変えるデバイスです。
 - [vfx_creator_device](vfx_creator_device/README.md)（class、関数 14） — 粒子の形や色を詳細パネルで決めて、自分のエフェクトを作るデバイスです。
 - [gameplay_controls_device](gameplay_controls_device/README.md)（class、関数 6） — プレイヤーの操作方法を切り替えるデバイスの、共通の親です。
-- `gameplay_controls_side_scroller_device`（class） — サイドスクローラー向けの操作に適応させるデバイス。`gameplay_controls_device` を継承する。
-- `gameplay_controls_third_person_device`（class） — カメラの視点に合わせて操作を適応させるデバイス。`gameplay_controls_device` を継承する。
+- `gameplay_controls_side_scroller_device`（class） — 操作を横スクロールのゲーム向けに変えるデバイス。`gameplay_controls_device` を継承する。
+- `gameplay_controls_third_person_device`（class） — 操作をカメラの視点に合わせて変えるデバイス。`gameplay_controls_device` を継承する。
 - [barrier_device](barrier_device/README.md)（class、関数 5） — プレイヤーの移動と銃弾を止める壁を作るデバイスです。
 - [damage_volume_device](damage_volume_device/README.md)（class、関数 6） — 範囲の中にいるプレイヤー・乗り物・クリーチャーへ、一定の間隔でダメージを与え続けるデバイスです。
 - [effect_volume_device](effect_volume_device/README.md)（class、関数 2） — 中に入った人や物に効果を与える、範囲型デバイスの共通の親です。
@@ -329,7 +329,7 @@
 - [vehicle_spawner_rocketracing_device](vehicle_spawner_rocketracing_device/README.md)（class） — Rocket Racingの車を出すデバイスです。
 - [vehicle_spawner_armored_transport_device](vehicle_spawner_armored_transport_device/README.md)（class） — 荷台に金庫を積んだ装甲輸送車を出すデバイスです。
 - [hive_stash_style](hive_stash_style/README.md)（enum） — hive_stash_deviceの中に何が見えるかを表す値です。
-- [hive_stash_device](hive_stash_device/README.md)（class、関数 15） — 壊すかインタラクトして開ける、有機的な見た目の入れ物です。
+- [hive_stash_device](hive_stash_device/README.md)（class、関数 15） — 壊すかインタラクトして開ける、生き物を思わせる見た目の入れ物です。
 - [physics_boulder_device](physics_boulder_device/README.md)（class、関数 3） — 台座に載った岩を、転がしてぶつける仕掛けです。
 - [physics_object_base_device](physics_object_base_device/README.md)（class） — 転がる岩や倒れる木など、物理で動く仕掛けに共通する親の型です。
 - [physics_tree_device](physics_tree_device/README.md)（class、関数 3） — 切り倒せる木です。倒れた丸太が、人・乗り物・クリーチャー・建物にダメージを与えます。
@@ -353,7 +353,7 @@
 - [conditional_button_device](conditional_button_device/README.md)（class、関数 16） — 決まったアイテムを必要な数だけ持っている人が押せるボタンです。
 - [damage_amplifier_powerup_device](damage_amplifier_powerup_device/README.md)（class、関数 2） — 拾った人の与えるダメージを、しばらくの間だけ何倍かにするパワーアップです。
 - [elimination_manager_device](elimination_manager_device/README.md)（class） — プレイヤーなどが倒されたときにアイテムを落とし、倒した人と倒された人を別々のイベントで知らせるデバイスです。
-- `experience_settings_device`（class） — ゲームモードの大まかなプロパティをカスタマイズするデバイス。
+- `experience_settings_device`（class） — ゲームモード全体に関わる設定を変えるデバイス。
 - [explosive_device](explosive_device/README.md)（class、関数 4） — 壊されるか、コードから起爆すると爆発し、まわりにダメージを与えるデバイスです。
 - [fuel_pump_device](fuel_pump_device/README.md)（class、関数 4） — 乗り物に燃料を入れる給油機です。燃料が空になったことを知り、入れ直せます。
 - [grind_powerup_device](grind_powerup_device/README.md)（class） — どんな表面でも滑れるようにするパワーアップです。
@@ -390,7 +390,7 @@
 - [tracker_device](tracker_device/README.md)（class、関数 23） — 「薬草を3つ集める」のような目標を人ごとに割り当て、進み具合をHUDに出し、達成を知らせるデバイスです。
 - [trick_tile_device](trick_tile_device/README.md)（class、関数 10） — 触れると、付いている床や壁のタイルが消える罠です。
 - [trigger_base_device](trigger_base_device/README.md)（class、関数 10） — トリガーの仲間に共通する、回数の上限・待ち時間・遅れをまとめた親の型です。
-- [trigger_device](trigger_device/README.md)（class、関数 1） — 人が踏んだとき、またはコードから鳴らしたときに、つないだ相手へ合図を送るデバイスです。
+- [trigger_device](trigger_device/README.md)（class、関数 1） — 人が踏んだとき、またはコードから作動させたときに、つないだ相手へ合図を送るデバイスです。
 - [vending_machine_device](vending_machine_device/README.md)（class、関数 4） — 並べたアイテムを、資源と引き換えに出す自動販売機です。
 - [visual_effect_powerup_device](visual_effect_powerup_device/README.md)（class） — 拾った人の体を光らせたり、輪郭線を付けたりするパワーアップです。
 - [signal_remote_manager_device](signal_remote_manager_device/README.md)（class、関数 2） — 信号リモコン（*Signal Remote*）というアイテムのボタンが押されたことを受け取るデバイスです。
@@ -404,21 +404,21 @@
 - [spawn_prop_result](spawn_prop_result/README.md)（enum） — SpawnPropで小道具を出せたかどうかと、出せなかった理由です。
 - [device_ai_interaction_result](device_ai_interaction_result/README.md)（struct） — ガードや動物を出すデバイスのイベントで届く、「誰が、誰に」の組です。
 - [carryable_spawner_agent_impact_result](carryable_spawner_agent_impact_result/README.md)（struct） — 持ち運べる物が人に当たったときの、当たった人・投げた人・ダメージの組です。
-- [move_to_result](move_to_result/README.md)（enum） — 小物や仕掛けの`MoveTo`が、目的地まで動けたかを表す値です。
+- [move_to_result](move_to_result/README.md)（enum） — 小道具や仕掛けの`MoveTo`が、目的地まで動けたかを表す値です。
 
 ## `/Fortnite.com/Devices/Patchwork`
 - [patchwork_device](patchwork_device/README.md)（class、関数 2） — 音楽を組み立てるPatchworkデバイス16種類の、共通の親クラス。
-- `drum_sequencer_device`（class） — Patchwork デバイス向けのドラムのノートパターンを作るデバイス。`patchwork_device` を継承する。
+- `drum_sequencer_device`（class） — Patchwork デバイスで鳴らすドラムのパターンを作るデバイス。`patchwork_device` を継承する。
 - `lfo_modulator_device`（class） — 他の Patchwork デバイスの設定を、一定の繰り返しパターンで変化させるデバイス。`patchwork_device` を継承する。
-- `speaker_device`（class） — Patchwork のオーディオを出力し、プレイヤーに聞かせるデバイス。`patchwork_device` を継承する。
-- `distortion_effect_device`（class） — Patchwork のオーディオ入力に歪みエフェクトをかけるデバイス。`patchwork_device` を継承する。
+- `speaker_device`（class） — Patchwork の音をプレイヤーに聞こえるように鳴らすデバイス。`patchwork_device` を継承する。
+- `distortion_effect_device`（class） — Patchwork の音を歪ませるデバイス。`patchwork_device` を継承する。
 - `music_manager_device`（class） — Patchwork デバイスが従う共通のテンポ・キー・タイムラインを提供するデバイス。`patchwork_device` を継承する。
 - `instrument_player_device`（class） — Patchwork のノート入力を、楽器のサンプルで音にするデバイス。`patchwork_device` を継承する。
-- `note_sequencer_device`（class） — Patchwork デバイス向けのメロディのノートパターンを作るデバイス。`patchwork_device` を継承する。
+- `note_sequencer_device`（class） — Patchwork デバイス向けのメロディのパターンを作るデバイス。`patchwork_device` を継承する。
 - `note_trigger_device`（class） — Patchwork のノート入力に応じて、他のデバイスへイベントを送るデバイス。`patchwork_device` を継承する。
-- `omega_synthesizer_device`（class） — Patchwork のノート入力を、カスタマイズ可能な音の合成で音にするデバイス。`patchwork_device` を継承する。
-- `value_setter_device`（class） — トリガーされたとき別の Patchwork デバイスの設定値を変更するデバイス。`patchwork_device` を継承する。
-- `echo_effect_device`（class） — Patchwork のオーディオ入力にエコーエフェクトをかけるデバイス。`patchwork_device` を継承する。
+- `omega_synthesizer_device`（class） — Patchwork のノート入力を、音色を調整できるシンセサイザーで音にするデバイス。`patchwork_device` を継承する。
+- `value_setter_device`（class） — 作動したときに、別の Patchwork デバイスの設定値を変えるデバイス。`patchwork_device` を継承する。
+- `echo_effect_device`（class） — Patchwork の音にエコーをかけるデバイス。`patchwork_device` を継承する。
 - `step_modulator_device`（class） — 別の Patchwork デバイスの設定を、時間をかけて段階的に変化させるデバイス。`patchwork_device` を継承する。
 - `drum_player_device`（class） — Patchwork のノート入力を、ドラムのサンプルで音にするデバイス。`patchwork_device` を継承する。
 - `note_progressor_device`（class） — Patchwork のノート入力を、コード進行に従って移調するデバイス。`patchwork_device` を継承する。
@@ -438,17 +438,17 @@
 
 ## `/Fortnite.com/Items`
 - [アイテムの一覧と渡し方](Items/README.md)（class 319 個） — 回復・弾・食べ物・カギなど、武器以外のアイテムのclass 319個の一覧と、プレイヤーに渡す方法。
-- `Bandage_BR_PreSeason_Common`（class） — 旧版（レガシー）の `Bandage_BR_PreSeason_Common` アイテムを表す `entity` プレハブ。
+- `Bandage_BR_PreSeason_Common`（class） — レガシー扱いのアイテム `Bandage_BR_PreSeason_Common` の entity プレハブ。
 - [CeilingZapper_BR_CH4MS1_Rare](CeilingZapper_BR_CH4MS1_Rare/README.md)（class） — 非推奨です。代わりに`CeilingZapper_OG_CH1S1_Rare`を使います。
 - [CeilingZapper_BR_CH1S1_Rare](CeilingZapper_BR_CH1S1_Rare/README.md)（class） — 非推奨です。代わりに`CeilingZapper_OG_CH1S1_Rare`を使います。
-- `ChugJug_BR_CH1S2_Legendary`（class） — 旧版（レガシー）の `ChugJug_BR_CH1S2_Legendary` アイテムを表す `entity` プレハブ。
+- `ChugJug_BR_CH1S2_Legendary`（class） — レガシー扱いのアイテム `ChugJug_BR_CH1S2_Legendary` の entity プレハブ。
 - [Grenade_BR_CH4MS1_Common](Grenade_BR_CH4MS1_Common/README.md)（class） — 非推奨です。代わりに`Grenade_OG_CH1S1_Common`を使います。
-- `MedKit_BR_PreSeason_Uncommon`（class） — 旧版（レガシー）の `MedKit_BR_PreSeason_Uncommon` アイテムを表す `entity` プレハブ。
-- `ShieldPotion_BR_PreSeason_Rare`（class） — アイテム用のエンティティクラス `ShieldPotion_BR_PreSeason_Rare`（`entity` を継承）。レガシー版アイテムのプレハブにあたる。
-- `SmallShieldPotion_BR_CH1S2_Uncommon`（class） — アイテム用のエンティティクラス `SmallShieldPotion_BR_CH1S2_Uncommon`（`entity` を継承）。レガシー版アイテムのプレハブにあたる。
-- `SpeedBoostLow_Creative_V1_Uncommon`（class） — アイテム用のエンティティクラス `SpeedBoostLow_Creative_V1_Uncommon`（`entity` を継承）。レガシー版アイテムのプレハブにあたる。
-- `SpeedBoostMedium_Creative_V1_Rare`（class） — アイテム用のエンティティクラス `SpeedBoostMedium_Creative_V1_Rare`（`entity` を継承）。レガシー版アイテムのプレハブにあたる。
-- `SpeedBoostHigh_Creative_V1_Epic`（class） — アイテム用のエンティティクラス `SpeedBoostHigh_Creative_V1_Epic`（`entity` を継承）。レガシー版アイテムのプレハブにあたる。
+- `MedKit_BR_PreSeason_Uncommon`（class） — レガシー扱いのアイテム `MedKit_BR_PreSeason_Uncommon` の entity プレハブ。
+- `ShieldPotion_BR_PreSeason_Rare`（class） — レガシー扱いのアイテム `ShieldPotion_BR_PreSeason_Rare` の entity プレハブ。
+- `SmallShieldPotion_BR_CH1S2_Uncommon`（class） — レガシー扱いのアイテム `SmallShieldPotion_BR_CH1S2_Uncommon` の entity プレハブ。
+- `SpeedBoostLow_Creative_V1_Uncommon`（class） — レガシー扱いのアイテム `SpeedBoostLow_Creative_V1_Uncommon` の entity プレハブ。
+- `SpeedBoostMedium_Creative_V1_Rare`（class） — レガシー扱いのアイテム `SpeedBoostMedium_Creative_V1_Rare` の entity プレハブ。
+- `SpeedBoostHigh_Creative_V1_Epic`（class） — レガシー扱いのアイテム `SpeedBoostHigh_Creative_V1_Epic` の entity プレハブ。
 - [WallDynamo_BR_CH4MS1_Rare](WallDynamo_BR_CH4MS1_Rare/README.md)（class） — 非推奨です。代わりに`WallDynamo_OG_CH1S1_Rare`を使います。
 - [WallDynamo_BR_CH1S1_Rare](WallDynamo_BR_CH1S1_Rare/README.md)（class） — 非推奨です。代わりに`WallDynamo_OG_CH1S1_Rare`を使います。
 - [telekineticon_hold_point](telekineticon_hold_point/README.md)（enum） — 離れてつかんだ物の、どこを持つかを選ぶ値です。
@@ -462,16 +462,16 @@
 - [BurstAssaultRifle_BR_CH4MS1_Rare](BurstAssaultRifle_BR_CH4MS1_Rare/README.md)（class） — 非推奨です。代わりに`BurstAssaultRifle_OG_CH1S1_Rare`を使います。
 - [BurstAssaultRifle_BR_CH4MS1_Epic](BurstAssaultRifle_BR_CH4MS1_Epic/README.md)（class） — 非推奨です。代わりに`BurstAssaultRifle_OG_CH1S1_Epic`を使います。
 - [BurstAssaultRifle_BR_CH4MS1_Legendary](BurstAssaultRifle_BR_CH4MS1_Legendary/README.md)（class） — 非推奨です。代わりに`BurstAssaultRifle_OG_CH1S1_Legendary`を使います。
-- `DragonsBreathShotgun_BR_CH2S5_Epic`（class） — 旧版（レガシー）の `DragonsBreathShotgun_BR_CH2S5_Epic` アイテムを表す `entity` プレハブ。
-- `DragonsBreathShotgun_BR_CH2S5_Legendary`（class） — 旧版（レガシー）の `DragonsBreathShotgun_BR_CH2S5_Legendary` アイテムを表す `entity` プレハブ。
-- `EightBitShotgun_BR_CH7S4_Common`（class） — 旧版（レガシー）の `EightBitShotgun_BR_CH7S4_Common` 武器を表す `entity` プレハブ。
-- `EightBitShotgun_BR_CH7S4_Uncommon`（class） — 旧版（レガシー）の `EightBitShotgun_BR_CH7S4_Uncommon` 武器を表す `entity` プレハブ。
-- `EightBitShotgun_BR_CH7S4_Rare`（class） — 旧版（レガシー）の `EightBitShotgun_BR_CH7S4_Rare` 武器を表す `entity` プレハブ。
-- `EightBitShotgun_BR_CH7S4_Epic`（class） — 旧版（レガシー）の `EightBitShotgun_BR_CH7S4_Epic` 武器を表す `entity` プレハブ。
-- `EightBitShotgun_BR_CH7S4_Legendary`（class） — 旧版（レガシー）の `EightBitShotgun_BR_CH7S4_Legendary` 武器を表す `entity` プレハブ。
+- `DragonsBreathShotgun_BR_CH2S5_Epic`（class） — レガシー扱いの武器 `DragonsBreathShotgun_BR_CH2S5_Epic` の entity プレハブ。
+- `DragonsBreathShotgun_BR_CH2S5_Legendary`（class） — レガシー扱いの武器 `DragonsBreathShotgun_BR_CH2S5_Legendary` の entity プレハブ。
+- `EightBitShotgun_BR_CH7S4_Common`（class） — レガシー扱いの武器 `EightBitShotgun_BR_CH7S4_Common` の entity プレハブ。
+- `EightBitShotgun_BR_CH7S4_Uncommon`（class） — レガシー扱いの武器 `EightBitShotgun_BR_CH7S4_Uncommon` の entity プレハブ。
+- `EightBitShotgun_BR_CH7S4_Rare`（class） — レガシー扱いの武器 `EightBitShotgun_BR_CH7S4_Rare` の entity プレハブ。
+- `EightBitShotgun_BR_CH7S4_Epic`（class） — レガシー扱いの武器 `EightBitShotgun_BR_CH7S4_Epic` の entity プレハブ。
+- `EightBitShotgun_BR_CH7S4_Legendary`（class） — レガシー扱いの武器 `EightBitShotgun_BR_CH7S4_Legendary` の entity プレハブ。
 - [GuidedMissile_BR_CH4MS1_Epic](GuidedMissile_BR_CH4MS1_Epic/README.md)（class） — 非推奨です。代わりに`GuidedMissile_OG_CH1S3_Epic`を使います。
 - [GuidedMissile_BR_CH4MS1_Legendary](GuidedMissile_BR_CH4MS1_Legendary/README.md)（class） — 非推奨です。代わりに`GuidedMissile_OG_CH1S3_Legendary`を使います。
-- `OverclockedEightBitShotgun_BR_CH7S4_Exotic`（class） — 旧版（レガシー）の `Overclocked8BitShotgun_BR_CH7S4_Exotic` 武器を表す `entity` プレハブ。
+- `OverclockedEightBitShotgun_BR_CH7S4_Exotic`（class） — レガシー扱いの武器 `Overclocked8BitShotgun_BR_CH7S4_Exotic` の entity プレハブ。
 - [PumpShotgun_BR_CH4MS1_Common](PumpShotgun_BR_CH4MS1_Common/README.md)（class） — 非推奨です。代わりに`PumpShotgun_OG_CH1S1_Common`を使います。
 - [PumpShotgun_BR_CH4MS1_Uncommon](PumpShotgun_BR_CH4MS1_Uncommon/README.md)（class） — 非推奨です。代わりに`PumpShotgun_OG_CH1S1_Uncommon`を使います。
 - [PumpShotgun_BR_CH4MS1_Rare](PumpShotgun_BR_CH4MS1_Rare/README.md)（class） — 非推奨です。代わりに`PumpShotgun_OG_CH1S3_Rare`を使います。
@@ -494,12 +494,12 @@
 - [Zapotron_OG_CH1S1_Legendary](Zapotron_OG_CH1S1_Legendary/README.md)（class） — 非推奨です。代わりに`Zapotron_OG_CH1S2_Legendary`を使います。
 
 ## `/Fortnite.com/LootPools`
-- `fort_loot_pool_chest`（class） — 通常の Fortnite チェストのルートを抽選する `loot_pool`。
-- `fort_loot_pool_chest_rare`（class） — 通常チェストが変化する上位版、レアなチェストのルートを抽選する `loot_pool`。
-- `fort_loot_pool_ammo_box`（class） — Fortnite の弾薬ボックスのルートを抽選する `loot_pool`。
-- `fort_loot_pool_ammo_box_rare`（class） — 弾薬ボックスが変化する上位版、レアな弾薬ボックスのルートを抽選する `loot_pool`。
-- `fort_loot_pool_supply_drop`（class） — Fortnite のサプライドロップのルートを抽選する `loot_pool`。
-- `fort_loot_pool_food_box`（class） — Fortnite のフードボックスのルートを抽選する `loot_pool`。
+- `fort_loot_pool_chest`（class） — Fortnite の普通のチェストの中身を抽選する `loot_pool`。
+- `fort_loot_pool_chest_rare`（class） — 普通のチェストから変化した、レアなチェストの中身を抽選する `loot_pool`。
+- `fort_loot_pool_ammo_box`（class） — Fortnite の弾薬ボックスの中身を抽選する `loot_pool`。
+- `fort_loot_pool_ammo_box_rare`（class） — 普通の弾薬ボックスから変化した、レアな弾薬ボックスの中身を抽選する `loot_pool`。
+- `fort_loot_pool_supply_drop`（class） — Fortnite のサプライドロップの中身を抽選する `loot_pool`。
+- `fort_loot_pool_food_box`（class） — Fortnite のフードボックスの中身を抽選する `loot_pool`。
 
 ## `/Fortnite.com/AI`
 - [モジュール直下](AI/README.md)（関数 2、値 0） — NPCを動かすための型と関数が入ったモジュールです。
@@ -523,7 +523,7 @@
 - [sidekick_component](sidekick_component/README.md)（class、関数 2） — サイドキックの気分を決めたり、喜ぶ・踊るなどのリアクションをさせたりするcomponentです。
 - [npc_sidekick_component](npc_sidekick_component/README.md)（class、関数 3） — NPCとして出したサイドキックを操作するcomponentです。
 - [equipped_sidekick_component](equipped_sidekick_component/README.md)（class、関数 3） — プレイヤーが連れているサイドキックを操作するcomponentです。
-- [spark_mode_component](spark_mode_component/README.md)（class） — Sidekick（相棒）が「宙に浮くスパーク」の姿に変わる仕組みを調べたり、固定したりするcomponentです。
+- [spark_mode_component](spark_mode_component/README.md)（class） — サイドキック（Sidekick）が「宙に浮くスパーク」の姿に変わる仕組みを調べたり、固定したりするcomponentです。
 
 ## `/Fortnite.com/AI/movement_types`
 - [モジュール直下](movement_types/README.md)（関数 0、値 2） — NPCの移動の種類を値で持っていた、古いモジュールです。

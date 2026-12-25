@@ -52,7 +52,7 @@ dance_stage_device := class(creative_device):
                 break
 ```
 
-`race`で「3秒たつ」と「踊りをやめる」を競わせて、先に終わった方の値を受け取っています。`AgentEndsEmotingEvent`は全員分が届くので、待っている本人かどうかを比べてから抜けます。踊り終わりの知らせが来る前にゾーンから出た場合に備えて、渡す前に`IsInVolume[]`でも確かめています。
+`race`で「3秒たつ」と「踊りをやめる」を同時に待って、先に終わった方の値を受け取っています。`AgentEndsEmotingEvent`は全員分が届くので、待っている本人かどうかを比べてから抜けます。踊り終わりの知らせが来る前にゾーンから出た場合に備えて、渡す前に`IsInVolume[]`でも確かめています。
 
 ルールを時間で切り替える場合は、親の[effect_volume_device](../effect_volume_device/README.md)にある`Enable`と`Disable`を呼びます。
 

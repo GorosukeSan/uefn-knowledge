@@ -14,7 +14,7 @@ UE6開発版のソースには、MetaHuman一式がプラグインとして入�
 
 実行中に顔を動かしているのはRigLogicで、DNAの中の挙動データを評価しています。毛を担当するのはGroomで、表示方式はStrands・Cards・Meshesの3つです。
 
-ほかにも、衣装や髪を差し替えるCollections（Beta）や、群衆用のMetaHuman Crowd（Experimental）などがあります。VerseのAPIには、MetaHuman・Groom・DNAは見当たりません（2026-11のmain）。
+ほかにも、アウトフィットや髪を差し替えるCollections（Beta）や、群衆用のMetaHuman Crowd（Experimental）などがあります。VerseのAPIには、MetaHuman・Groom・DNAは見当たりません（2026-11のmain）。
 
 ## PythonでCreatorを操作する
 
@@ -37,7 +37,7 @@ if subsystem.try_add_object_to_edit(character):
 
 MCP向けのツールセットは、どれもExperimentalでデフォルトは無効です。`AllMetaHumanToolsets`を使うと、まとめて有効にできます。
 
-- MetaHumanGenerator: 作成、編集セッションの開始と終了、体型・肌・目・毛・衣装の取得と設定ができます。編集が終わったら、終了を呼びます。
+- MetaHumanGenerator: 作成、編集セッションの開始と終了、体型・肌・目・毛・アウトフィットの取得と設定ができます。編集が終わったら、終了を呼びます。
 - MetaHumanAnimatorToolset: 撮影データからIdentityを作り、演技を処理してアニメを書き出します。
 - CaptureManagerToolset: 撮影データを調べます。
 
@@ -59,7 +59,7 @@ Creatorは依存するプラグインが20個以上あります。有効にす�
 
 Animatorのモジュールは多くがエディタ専用で、パッケージに入るのはRuntimeのものだけです。また、毛を別のメッシュに付けたい場合は、Groom Bindingが必要になります。
 
-Scene Graphのスケルタル系から、MetaHumanの顔リグを直接扱うAPIは見当たりません（2026-11のmain）。
+Scene Graphのスケルタルメッシュの機能から、MetaHumanの顔リグを直接扱うAPIは見当たりません（2026-11のmain）。
 
 ## 関連
 - [ModelingTools](ModelingTools.md)

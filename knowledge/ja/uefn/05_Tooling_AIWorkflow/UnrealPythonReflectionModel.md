@@ -6,7 +6,7 @@
 ## はじめに
 `unreal`モジュールの型は、C++のリフレクション情報から実行時に作られます。その中で一番気を付けたいのが、`get_editor_property`で返ってくる構造体です。
 
-これはコピーではなく、持ち主のメモリへの参照です。配置済みアクタのルートコンポーネントから`relative_location`を取って、戻り値の`.x`を書き換えると、アクタ側の値がそのまま変わります（v43.12）。通知もトランザクションもdirtyも無く、ワールド位置も更新されません。
+これはコピーではなく、持ち主のメモリへの参照です。配置済みアクターのルートコンポーネントから`relative_location`を取って、戻り値の`.x`を書き換えると、アクター側の値がそのまま変わります（v43.12）。通知もトランザクションもdirtyも無く、ワールド位置も更新されません。
 
 一般の資料には「構造体は値渡しなので、取り出して直したらsetし直す」とだけ書かれていることが多いです。そのまま信じると、読み取りのつもりのコードがレベルを書き換えてしまいます。
 
@@ -49,14 +49,14 @@ Verseのフィールド（Scene Graphのcomponentの@editableなど）は、`get
       comp.set_editor_property("relative_location", loc)
   ```
 
-アクタを動かす場合は、`set_actor_location`などの関数か、`EditorActorSubsystem.set_actor_transform`を使います。こちらはトランスフォームもちゃんと更新してくれます。
+アクターを動かす場合は、`set_actor_location`などの関数か、`EditorActorSubsystem.set_actor_transform`を使います。こちらはトランスフォームもちゃんと更新してくれます。
 
 ### 5. コンテナ
 `unreal.Array(型)`、`unreal.Set(型)`、`unreal.Map(キー型, 値型)`があります。引数にはPythonのlist / set / dictをそのまま渡せば、変換してくれます。
 
 要素の型は固定で、違う型を入れると変換エラーになります。`+=`はArrayのまま、Setの`+=`はTypeError、大小比較は不可、といった演算の癖は[UEFN Pythonの基本と制約](UefnPythonBasics.md)の表にあります（v43.00）。
 
-プロパティから取ったArrayを変えたいときは、`list(a)`で写しを作って直し、`set_editor_property`で書き戻してください。
+プロパティから取ったArrayを変えたいときは、`list(a)`でコピーを作って直し、`set_editor_property`で書き戻してください。
 
 ### 6. オブジェクト・クラスの取得
 取得に使える関数は次のとおりで、どれもUEFNにあります。

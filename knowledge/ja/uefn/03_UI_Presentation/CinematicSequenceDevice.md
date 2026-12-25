@@ -13,13 +13,13 @@ cinematic_sequence_deviceは、演出・カメラ・照明・音・Data Layerを
 
 ### 1. 再生対象の指定
 
-- VisibilityがInstigatorOnlyの場合、`Play(Agent)`すると、その人だけカメラと映像が切り替わります。
+- Visibility（視認性）がInstigatorOnly（発信者のみ）の場合、`Play(Agent)`すると、その人だけカメラと映像が切り替わります。
 - InstigatingTeamの場合は、チームの1人を渡して`Play(Agent)`すると、そのチームだけに音と映像が出ます。
 - 引数なしの`Play()`は、Everyone設定のときだけです。
 
 ### 2. 途中参加者の同期
 
-実時刻に合わせて進める場合は、経過秒を計算して`Play()` → `SetPlaybackTime(経過秒)`とします。開始が許容時間を過ぎていたら、全体の再生はしない、といったガードも置いておきましょう（許容時間は用途で決めます）。合流のサンプルは3の続きにあります。
+現実の時刻に合わせて進める場合は、経過秒を計算して`Play()` → `SetPlaybackTime(経過秒)`とします。開始が許容時間を過ぎていたら、全体の再生はしない、といった条件も入れておきましょう（許容時間は用途で決めます）。合流のサンプルは3の続きにあります。
 
 再同期するときは、一度Stopしてから流し直すか、「位置を記録 → `GoToEndAndStop` → `Play` → `SetPlaybackFrame`」の順にします。開始後に入った人には、下の3のプレイヤー別プールから1台割り当てて、経過秒に合わせてあげます。
 
@@ -78,7 +78,7 @@ pool_user_device<public> := class(creative_device):
 
 同じシーケンスを参照するデバイス（Affect = Instigator）を、人数分並べます。空いている番号のプールから貸し出して`Play(Player)` / `Stop(Player)`し、退出したら返してもらいます。deferで返却すれば、取りこぼしません。
 
-注意したいのは**StoppedEventの取り違え**です。引数なしのStoppedEventを1つのハンドラで受けて、「最初に見つかった使用中のもの」を解放すると、別の人の分を解放してしまいます。サンプルのようにデバイスごとに待つか、番号を束縛したハンドラを用意してください。
+注意したいのは**StoppedEventの取り違え**です。引数なしのStoppedEventを1つのハンドラで受けて、「最初に見つかった使用中のもの」を解放すると、別の人の分を解放してしまいます。サンプルのようにデバイスごとに待つか、デバイスの番号を持たせたハンドラを用意してください。
 
 ### 3の続き: 途中参加者を経過秒で合流させる
 
@@ -125,9 +125,9 @@ late_join_sync_device<public> := class(creative_device):
 
 自分で止める処理は1つの関数にまとめておきます。停止した直後の短い猶予時間に来たStoppedEventは、無視してください。
 
-### 5. 1本のシーケンスに状態をフレーム別にベイクし、Pauseで固定する
+### 5. 1本のシーケンスにフレームごとの状態を入れておき、Pauseで固定する
 
-区画ごとの照明などは、1本のシーケンスの別々のフレームに焼き込んでおきます。区画に入ったら`Pause(Agent)` → `SetPlaybackFrame(Frame)`で、その人にだけ反映します。
+区画ごとの照明などは、1本のシーケンスの別々のフレームに、それぞれの状態を入れておきます。区画に入ったら`Pause(Agent)` → `SetPlaybackFrame(Frame)`で、その人にだけ反映します。
 
 割り当てるときは、`Stop()`してから`Play(Player)`して、前に使っていた人の状態をリセットします。リスポーン（`player_spawner_device.SpawnedEvent`）ではデフォルトに戻してください。区画の境界が重なる場合、Exitは「今の区画の番号と一致したときだけ」処理します。テストセッションでは、開始時点でもうプレイヤーがいるので、`GetPlayers()`で手動で初期化します。
 
@@ -137,7 +137,7 @@ Desired StateやPrerollは、シーケンスのData Layerトラック側で設�
 
 ForceKeepStateで残ったData Layerを外すには、`desiredState = Unloaded`のシーケンスを別に用意してPlayします。
 
-### 7. カメラカットの終端
+### 7. カメラカットの最後
 
 CineCameraのシーケンスは、最後のフレームの後で通常カメラに戻ります。カメラをそのまま保ちたい場合は、最後のカットを長くしてください。
 
@@ -159,7 +159,7 @@ CineCameraのシーケンスは、最後のフレームの後で通常カメラ�
 
 ### 10. シーケンス欄は`SetClassicDeviceOption`で書けない: ObjectToolsetを使う
 
-SetClassicDeviceOptionでシーケンス欄を指定すると、「not an allowed value（Allowed values空）」で拒否されます（refPathの形式を変えても同じです）。`EditorToolset.ObjectToolset.SetProperties`のSequenceプロパティ（refPath指定）なら直接書けて、既存のデバイスと同じ値で読み戻せます。
+SetClassicDeviceOptionでシーケンス欄を指定すると、「not an allowed value（Allowed values空）」で拒否されます（refPathの形式を変えても同じです）。`EditorToolset.ObjectToolset.SetProperties`のSequenceプロパティ（refPath指定）なら直接書けて、読み直すと既存のデバイスと同じ値になります。
 
 ```text
 SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<フォルダ>/LS_X.LS_X"}}')
@@ -167,7 +167,7 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<フォ�
 
 視認性や完了状態など、ほかの設定はClassicDeviceOptionで書けます。MCPからデバイスの配列を書くと、Sequence型のプロパティで失敗しやすいです。
 
-### 11. 途中参加者・人ごと再生の作り方
+### 11. 途中参加者への対応と、人ごとの再生の作り方
 
 途中で入った人に、すでに終わったシーケンスの最終状態を見せたい場合は、発信者のみのデバイスを1人1台割り当てて、`Play(Player)`の直後に`GoToEndAndStop(Player)`を呼びます。デバイスはタグで集めて人数分のプールにし、退出やラウンドの境目で返します。
 
@@ -175,9 +175,9 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<フォ�
 
 再同期の方式（restart_at_frame / set_frame / set_timeなど）を一定間隔で切り替えて、録画を聞き比べる確かめ方も使えます。
 
-### 12. `GetSequenceLength()`（v43.00で追加）とData Layerトラックの既知の報告
+### 12. `GetSequenceLength()`（v43.00で追加）とData Layerトラックの既知の不具合
 
-`cinematic_sequence_device.GetSequenceLength()`が使えます。Data Layerを読み込むときは、読み込み用シーケンスの長さを、ロード画面の長さに足してください。デバイスはInstigatorのみ（対象の人の画面だけが読み込みます）、`FinishCompletionStateOverride = ForceKeepState`にします。空いているデバイスを人ごとに割り当てて、長さが過ぎたら空けます。人が抜けるときに読み込んだData Layerを外すのは、結果画面を見終えてからにします。
+`cinematic_sequence_device.GetSequenceLength()`が使えます。Data Layerを読み込むときは、読み込み用シーケンスの長さを、ロード画面の長さに足してください。デバイスはInstigatorのみ（対象の人の画面だけが読み込みます）、`FinishCompletionStateOverride = ForceKeepState`にします。空いているデバイスを人ごとに割り当てて、シーケンスの長さだけ時間がたったら、空きに戻します。人が抜けるときに読み込んだData Layerを外すのは、結果画面を見終えてからにします。
 
 キャラクターデバイスはData Layerに入れられません（v43の時点）。初期状態UnloadedのData Layerに入れたアセットは、読み込む仕組みが無いと、ゲーム中は出てきません。
 

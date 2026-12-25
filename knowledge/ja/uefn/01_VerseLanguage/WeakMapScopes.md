@@ -12,7 +12,7 @@ moduleスコープに`var X:weak_map(player, T)`と書くと、永続データ�
 ### 1. 永続データは`weak_map(player, persistable_class)`
 ここにはセーブデータだけを置きます。詳しくは[セーブデータ（persistable）の読み書きとスキーマ変更](SaveDataPatterns.md)を見てください。
 
-### 2. セッション全体で共有する受け口は`weak_map(session, T)`
+### 2. セッション全体で共有するオブジェクトは`weak_map(session, T)`
 ```verse
 using { /Verse.org/Simulation }
 
@@ -28,7 +28,7 @@ event_hub<public> := class:
     Receive<public>(Action:game_action):void =
         ActionEvent.Signal(Action)
 
-# セッション単位のグローバル受け口（module 直下に置く。永続化はされない）
+# セッション全体で共有するハブの置き場所（module 直下に置く。永続化はされない）
 var Hubs:weak_map(session, event_hub) = map{}
 
 # ハブを作る側（ゲームの管理側）が開始時に 1 回呼ぶ
@@ -40,7 +40,7 @@ Report<public>(Action:game_action):void =
     if (Hub := Hubs[GetSession()]):      # 未登録なら何もしない
         Hub.Receive(Action)
 
-# 受け取る側の例。表示の処理（suspends の文脈）から WatchActions を呼ぶ
+# 受け取る側の例。表示の処理（suspends の関数）から WatchActions を呼ぶ
 action_logger<public> := class:
     WatchActions<public>()<suspends>:void =
         if (Hub := Hubs[GetSession()]):
@@ -72,7 +72,7 @@ RememberComponent<public>(Player:player, Added:component):void =
     Owned := Current[Player] or array{}
     var Updated:[player][]component = Current
     if (set Updated[Player] = Owned + array{Added}) {}
-    if (set Runtime[GetSession()] = Updated) {}   # 書き込みは失敗式（4）
+    if (set Runtime[GetSession()] = Updated) {}   # 書き込みは失敗する可能性がある式（4）
 
 # 覚えた component を返す。無ければ空の配列
 ComponentsOf<public>(Player:player)<transacts>:[]component =
@@ -98,14 +98,14 @@ v43.00のリリースノートには「weak_mapの上限1モジュールあた�
 
 保存データは、`<persistable>`クラス1つ（または少数）にまとめて、フィールドを足して広げていくのがオススメです。intのような単純な値を`weak_map`ごとに分けて保存すると、3個で頭打ちになり、後から拡張もできません。
 
-もし、上限を避けるために1つのクラスへ詰めていた設計を分ける場合は、合計6個を超えないようにします。すでにあるセーブとの互換にも注意してください。
+もし、上限を避けるために1つのクラスにまとめていた設計を分ける場合は、合計6個を超えないようにします。すでにあるセーブとの互換にも注意してください。
 
 ちなみに3502は「未実装の言語機能」をまとめて表す番号で、この上限を超えたときにも使われます（[コンパイルエラー番号と回避策](CompileErrorCodes.md)）。
 
 ### 6. そのほかの決まりごと
 moduleスコープの`var`は、単純な型では書けません。たとえば`var Score:int = 0`は3502です。書けるのは、キーの型が`player`・`persistent_key`・セッションのキーの`weak_map`だけです。
 
-また、moduleスコープの`weak_map`は、1エントリずつしか読み書きできません。全体の読み取り、`set M = map{}`での丸ごと置き換え、Length、反復は使えないため、全員分を回したい場合はプレイヤーの一覧を別に持っておきます。
+また、moduleスコープの`weak_map`は、1エントリずつしか読み書きできません。全体の読み取り、`set M = map{}`での丸ごと置き換え、`Length`、`for`での繰り返しは使えないため、全員分を回したい場合はプレイヤーの一覧を別に持っておきます。
 
 `weak_map`の値の更新は、失敗したときのロールバックの対象にもなります。永続化できる型の条件は[persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)にまとめています。
 

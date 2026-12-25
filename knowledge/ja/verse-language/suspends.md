@@ -23,7 +23,7 @@ Start():void =
     spawn{ Caller() }
 ```
 
-`<suspends>`を付けた関数は、時間をまたいで実行できるようになります。CountDownは、指定した秒数だけ待ってから値を返します。
+`<suspends>`を付けた関数は、途中で待ってから続きを実行できるようになります。CountDownは、指定した秒数だけ待ってから値を返します。
 
 Callerのように、`<suspends>`の関数の中からならそのまま呼べます。Startのような普通の関数から始めたい場合は、`spawn{}`を使ってあげます。
 
@@ -59,7 +59,7 @@ Run(Callback()<suspends>:void)<suspends>:void
 | `class<suspends>` | 不可（V3512） |
 | 自分のコンストラクタ（`<constructor>`） | 不可（V3604） |
 
-`<suspends>`は効果を足すだけの指定子で、他の効果は消えません。ほかに何も指定しない`<suspends>`の関数はno_rollbackのままで、`<computes><suspends>`のように並べることもできます。
+`<suspends>`は「待てる」というエフェクトを足すだけの指定子で、ほかのエフェクトは消えません。ほかに何も指定しない`<suspends>`の関数はno_rollbackのままで、`<computes><suspends>`のように並べることもできます。
 
 ## 関連
 - [effects](effects.md) / [decides](decides.md) / [spawn](spawn.md) / [sync](sync.md) / [race](race.md) / [rush](rush.md) / [branch](branch.md)

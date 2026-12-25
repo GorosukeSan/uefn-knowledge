@@ -9,7 +9,7 @@
 
 **IK Rig**は、スケルトンにゴールとソルバー（Full Body IK、Limb IK、Pole Solver、Body Mover、Set Transform、Stretch Limb）を持たせるアセットです。
 
-**IK Retargeter**はアニメを別のスケルトンへ移すもので、処理はOp（操作）の積み重ねになっています。
+**IK Retargeter**はアニメを別のスケルトンへ移すもので、「Op」という処理の単位を順に並べて組みます。
 
 Control Rig、IK Rig、RigVMは正式版で、デフォルトで有効です。Control Rig Modules、Spline、PhysicsはBetaで、こちらもデフォルトで有効です。
 
@@ -42,8 +42,8 @@ UE6の新しいControl Rigは、Blueprintではないアセット（`ControlRigR
 | イベント | 用途 |
 |---|---|
 | Construction / PostConstruction | 階層を作る |
-| Forwards Solve（前後にPre / Post） | 通常の計算（コントロールから骨） |
-| Backwards Solve | 逆計算（骨からコントロール）。焼き込みやレイヤードCRに必要 |
+| Forwards Solve（前後にPre / Post） | 通常の計算（コントロールからボーン） |
+| Backwards Solve | 逆計算（ボーンからコントロール）。ベイクやレイヤードのControl Rigに必要 |
 | Interaction | ビューポート操作中だけ |
 
 ### IK RigとRetargeter
@@ -68,11 +68,11 @@ Sequencerの操作は`ControlRigSequencerLibrary`にまとまっていて、多�
 
 編集用（`ControlRigEditorAsset`）と実行用（`ControlRigRuntimeAsset`）が分かれました。CVar `RigVM.BlueprintIndependentAssets`（デフォルトtrue）が新方式を選びます。旧BPから移す関数もあります。
 
-Retargeterのチェーン対応は、Opごとに持ちます。IKゴールを加工するOp（Blend to Source、Speed Plant、Stride Warp、Floor Constraintなど）は、Run IK Rigの子にしてください。
+Retargeterのチェーンの対応付けは、Opごとに設定します。IKゴールを加工するOp（Blend to Source、Speed Plant、Stride Warp、Floor Constraintなど）は、Run IK Rigの子にしてください。
 
 5.9でControl Rigの階層内部が作り直され、要素ポインタを取るC++の関数は非推奨になりました。要素キーを取る関数は残っています。
 
-物理はControl Rig本体から外れて、Control Rig Physics（Beta）が持つようになりました。
+物理の機能は、Control Rig本体からControl Rig Physics（Beta）に移りました。
 
 ## 落とし穴
 

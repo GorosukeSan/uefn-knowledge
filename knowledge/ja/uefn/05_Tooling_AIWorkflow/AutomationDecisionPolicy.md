@@ -20,7 +20,7 @@
 
 ## 変更するときの手順
 
-1. リビジョン管理（LoreやURC）へチェックイン、または退避します。
+1. リビジョン管理（LoreやURC）へチェックイン、またはバックアップします。
 2. 変更系のスクリプトを実行します。Pythonは、人が`Tools > Execute Python Script`で実行します。
 3. Output Logの固定プレフィックス（例: `[ToolName]`）で結果を確認します。
 4. OutlinerとDetailsを確認して保存します。
@@ -34,4 +34,4 @@
 
 ## 関連
 - [MCPでできること / できないこと](McpCapabilityMatrix.md)
-- [自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)
+- [自動化ツール・GUIを安全に作るためのルール](AutomationToolSecurity.md)

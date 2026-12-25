@@ -4,14 +4,14 @@
 > 対象: UEFN v44.10 ／ モジュール: `/Verse.org/Simulation`
 
 ## 使いどころ
-多くのイベントは、相手を`agent`で渡してきます。UIを出す、入力を受け取る、記録を残すといった、人だけにする処理では`player[Agent]`と書いて`player`に変えます。NPCなら失敗するので、そのまま見分けにも使えます。
+多くのイベントは、相手を`agent`で渡してきます。UIを出す、入力を受け取る、記録を残すといった、人だけにする処理では`player[Agent]`と書いて`player`に変換します。NPCなら失敗するので、そのまま見分けにも使えます。
 
 （型チェック済み・v44.10）
 ```verse
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 島に残る記録。鍵はプレイヤー
+# 島に残る記録。キーはプレイヤー
 var SavedOpenCount:weak_map(player, int) = map{}
 
 # interactable_component と同じ entity に付ける
@@ -33,7 +33,7 @@ open_counter_component<public> := class<final_super>(component):
             Print("opened {NewCount} times")
 ```
 
-記録を`weak_map(player, …)`に残すときは、読み書きのたびに`IsActive[]`を確かめます。抜けた人の`player`を鍵にすると、失敗ではなく実行時エラーになって、処理が止まってしまうためです。待ったあとは、同じ人でも確かめ直します。この`weak_map`は島のセーブデータになり、公開したあとでは消せないので、形を決めてから作ります（[セーブデータの作り方](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)）。
+記録を`weak_map(player, …)`に残すときは、読み書きのたびに`IsActive[]`を確かめます。抜けた人の`player`をキーにすると、失敗ではなく実行時エラーになって、処理が止まってしまうためです。待ったあとは、同じ人でも確かめ直します。この`weak_map`は島のセーブデータになり、公開したあとでは消せないので、形を決めてから作ります（[セーブデータの作り方](../../../uefn/01_VerseLanguage/SaveDataPatterns.md)）。
 
 ## 動きと注意点
 `IsActive[]`は、抜けた瞬間に失敗へ変わるわけではありません。[PlayerRemovedEvent](../../Fortnite/fort_playspace/PlayerRemovedEvent.md)が届いた時点では、抜けた人でもまだ成功します（v44.10）。今いるかどうかは、`GetPlayers()`の一覧に入っているかを`GetPlayers().Find[Player]`で調べます。退出の片付けも、こちらで分けます。
@@ -54,6 +54,6 @@ player<native><public> := class<unique><persistent><module_scoped_var_weak_map_k
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `IsActive` | `weak_map(player, …)`の鍵に使えるときに成功します。抜けた瞬間は、まだ成功します |
+| `IsActive` | `weak_map(player, …)`のキーに使えるときに成功します。抜けた瞬間は、まだ成功します |
 | [ProjectWorldToViewport](ProjectWorldToViewport.md)（拡張） | ワールドの点が画面のどこに見えるかを返します |
 | `DeprojectViewportToWorld`（拡張） | 画面の点から奥へ向かう線の、始点と向きを返します |

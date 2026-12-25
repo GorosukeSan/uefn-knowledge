@@ -58,7 +58,7 @@ notice_device := class(creative_device):
 ## 動きと注意点
 - `ZOrder`は、そのプレイヤーの画面に出ているウィジェットどうしの前後で、大きい方が手前です。`canvas`の中の子どうしの前後は[canvas_slot](../canvas_slot/README.md)の`ZOrder`で決めます。
 - 数字は、点数の表示を0、メニューを100、割り込みのお知らせを1000のように、種類ごとに間を空けて決めておくと、後から足しやすくなります。
-- 入力を受ける画面を何枚も重ねると、どれが操作を受けているのか分かりにくくなります。確認の窓は、メニューと同じ`canvas`の中で手前に出すと1枚で済みます（[重ね方](../../../uefn/03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
+- 入力を受ける画面を何枚も重ねると、どれが操作を受けているのか分かりにくくなります。確認のウィンドウは、メニューと同じ`canvas`の中で手前に出すと1枚で済みます（[重ね方](../../../uefn/03_UI_Presentation/WidgetLayeringAndVisibility.md)）。
 
 ## 宣言
 ```verse

@@ -1,7 +1,7 @@
-# エラーログの見る場所と文から引く一覧
+# エラーログを見る場所と、ログの文から探す一覧
 
 > 要約: エラーが出たけれど、どこを見ればいいのか分からない、ログの英語の意味が分からない、というときに、見る場所と、ログの文（`ErrRuntime_…`、`Accessed None`、`Disallowed reference`など）から原因と直し方を探せる一覧です。
-> 対象: UEFN v44.10（行に版を書いたものは、その版での動き。ほかはv43.00〜v44.10）
+> 対象: UEFN v44.10（行にバージョンを書いたものは、そのバージョンでの動き。ほかはv43.00〜v44.10）
 
 ## この一覧の使い方
 
@@ -21,7 +21,7 @@
 | 遊んでいる最中（公開版・非公開版・プレイテスト） | Creator Portalでプロジェクトを選び、`Technical`の**Verse Errors**タブ。手元のエディタのログには出ません | [実行時エラー](#遊んでいる最中の実行時エラー) |
 | 保存・チェックイン | Output Logの`LogValkyrieValidation: Error`と`SourceControl: Error`、チェックイン画面の赤い帯 | [保存とチェックイン](#保存とチェックイン)、[チェックインが止まる原因](CheckinBlockersAndValidation.md) |
 | 公開 | アップロード前の検証はMessage Log。リリースの検証はCreator Portalの`Publishing > Private Versions` | [公開の流れ・Discoverの評価・収益の仕組み](../04_Gameplay_Platform/PublishDiscoverAndPayouts.md) |
-| MCP・Python | ツールの戻り値（`isError`と`returnValue`）。Pythonの`print`はOutput Logの`LogPython` | [MCPとPython](#mcpとpython)、[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| MCP・Python | ツールの戻り値（`isError`と`returnValue`）。Pythonの`print`はOutput Logの`LogPython` | [MCPとPython](#mcpとpython)、[UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 
 Creator PortalのVerse Errorsには、エラーの番号・説明・起きた回数・最初と最後の時刻が並びます。Live、Playtest、Private Codeで絞ることもできます。公開した島で「急に動かなくなった」と言われたときは、まずここを見てみましょう。
 
@@ -63,17 +63,17 @@ Callstack follows:
 
 | ログに出る文 | 意味 | 原因と直し方 | 詳細 |
 |---|---|---|---|
-| `An unrecoverable Verse runtime error occurred!` | 回復できない実行時エラーで、Verseが止まった（ダイアログの題名） | 本文かログにある`ErrRuntime_…`や`ErrorRequested`の文を、下の行で探します。ダイアログを閉じるまで、MCPも応答しません | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `An unrecoverable Verse runtime error occurred!` | 回復できない実行時エラーで、Verseが止まった（ダイアログの題名） | 本文かログにある`ErrRuntime_…`や`ErrorRequested`の文を、下の行で探します。ダイアログを閉じるまで、MCPも応答しません | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `ErrorRequested: A runtime error was explicitly raised from user code.` | コードの中で`Err()`を呼んだ（v44.10） | `Err("spawn point is missing")`のように書いた行に来ると出ます。渡した文は`(User Message: '…')`に入ります。前提が崩れた理由を直すか、`Err()`をやめて失敗や戻り値で返します | [成否と理由の返し方](../01_VerseLanguage/OutcomeTypes.md)の5 |
 | `ErrRuntime_Internal: An internal runtime error occurred.` | 内部の実行時エラー。これだけでは原因が決まらない | 続く括弧の中の文（`Attempted to instantiate a null class.`など）を、下の行で探します | — |
 | `ErrRuntime_ComputationLimitExceeded` | 1つのtickで、Verseの処理が長すぎた | 大きな処理の途中に`Sleep(0.0)`を入れて、フレームに分けます。1件ずつ配列へ足す形も見直します | [Verseの書き方ごとの処理時間](../01_VerseLanguage/VersePerformancePatterns.md)の4 |
-| `ErrRuntime_IntegerBoundsExceeded` | intの範囲を超えた | 大きすぎるfloatを`Floor[]`などでintにしています。変換の前に範囲を確かめます | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `ErrRuntime_IntegerBoundsExceeded` | intの範囲を超えた | 大きすぎるfloatを`Floor[]`などでintにしています。変換の前に範囲を確かめます | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `Value exceeds the range of a 64 bit integer.` | 64ビットを超えたintを、使おうとした | 文字列化や`Mod`、`Quotient`、`Clamp`に渡す前に、範囲に収まるかを確かめます | [verse-language/int](../../verse-language/int.md) |
 | `ErrRuntime_Internal … Structured data request failed - Disallowed type` | 会話のAIへ渡した応答の型が使えない（v43.12） | `ai_session.Prompt`と`RegisterAction`の型から、`string`や普通のclassを外します。文字は`message`にします | [AIのNPCと会話](../04_Gameplay_Platform/ConversationsAndPersonaNpc.md) |
-| `Attempted to instantiate a null class` | 空の型から、物を作ろうとした | `castable_concrete_subtype`などの欄が指すクラスを消していて、参照が空です。値を入れ直すか、部品を外します | [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)の1.1 |
+| `Attempted to instantiate a null class` | 型が空のまま、インスタンスを作ろうとした | `castable_concrete_subtype`などの欄が指すクラスを消していて、参照が空です。値を入れ直すか、componentを外します | [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)の1.1 |
 | `Attempt to read a NULL value` | 値の入っていない欄を読んだ | ゲームが動いている間に、必須の欄を持つcomponentをエディタで足しています。足す前にゲームを止めます | [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)の1.1 |
 | `Accessed None trying to read Class` | 作り直されて捨てられたクラスを、古いアイテムが読んだ | Push Changesの前に配ったアイテムが、持ち物に残っています。`OnEndSimulation`で、自分の配ったアイテムを外します | [自作アイテムの保持・預かり・ドロップ制御](../04_Gameplay_Platform/CustomItemRetentionAndDrop.md)の1 |
-| `not valid (pending kill)` | 消えたcomponentやentityに触った | `OnBeginSimulation`から`spawn`したループが、終了後も動いています。ループは`OnSimulate`で回します | [初期化で取ってよいもの・再構築で古くなる参照・定期見張り](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の4 |
+| `not valid (pending kill)` | 消えたcomponentやentityに触った | `OnBeginSimulation`から`spawn`したループが、終了後も動いています。ループは`OnSimulate`で回します | [初期化で取ってよいもの・再構築で古くなる参照・定期的な確認](../02_SceneGraphDesign/InitializationAndSelfHealing.md)の4 |
 | `LogEntity: Error` | componentを、作ったときと別のentityに付け替えた（v44.00） | 動作は止まりませんが、将来は禁止されると告知されています。付け先ごとに新しく作ります | [同じ基底のcomponentを1つのentityに複数付けるとき](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md) |
 | `(Rolling Back)` | その`Print`を含む処理が、ロールバックされた | エラーではありません。値が変わらないときは、`if`の条件や`not`の中で書き換えていないかを見ます。`Err()`で止まる直前の`Print`にも付きます（v44.10） | [失敗コンテキストでのロールバック](../01_VerseLanguage/FailableRollback.md) |
 
@@ -96,9 +96,9 @@ Callstack follows:
 | `Failed to stage path …, path is a nested repository`、「一部のアセットはアップロードする前にリビジョンコントロールに保存する必要があります」 | `Saved`の中のフォルダを、リビジョン管理に入れようとした | `.loreignore`に`Saved`の除外がありません。`.urcignore`の中身を写します | [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)の1.2 |
 | `Module version has too many staged files after validation. Count: …, Maximum: 1024.` | ファイルの数が、上限の1024を超えた（v44.10） | 関連する小さい`.verse`を1つのファイルにまとめて、数を減らします | [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)の1.3 |
 | `All assets must be saved before upload.` | 保存できない物があり、アップロードを始められない | Verseのエラーを直してビルドし、保存できる状態に戻します | [Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md) |
-| `Refresh command is not currently available` | Verseだけの反映が使えない | アセット込みのPush Changesに切り替えます。気付かないと、古いコードのまま試すことになります | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `Refresh command is not currently available` | Verseだけの反映が使えない | アセット込みのPush Changesに切り替えます。気付かないと、古いコードのまま試すことになります | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `Timed out attempting to stop game before pushing!` | 試合の進行中で、反映の前にゲームを止められなかった | ゲームは古いコードのまま再開しています。セッションを終了して、始め直します | [Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)の3 |
-| `Failed: canceled by user` | 反映が、エディタ側で取り消された | 新しい変更は送られていません。前の反映が終わってから、もう一度反映します | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `Failed: canceled by user` | 反映が、エディタ側で取り消された | 新しい変更は送られていません。前の反映が終わってから、もう一度反映します | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `Verse path '…' has ClassSuper path '…' that is not registered. Nulling out.` | Push Changesで、Verseのクラスが作り直された | 自作アイテムのクラスなら、古いアイテムが持ち物に残って増えます。`umg_widget`のものは下の「直さなくてよいログ」を見てください | [自作アイテムの保持・預かり・ドロップ制御](../04_Gameplay_Platform/CustomItemRetentionAndDrop.md)の1 |
 
 ### 保存とチェックイン
@@ -125,18 +125,18 @@ Callstack follows:
 
 | 出る文 | 意味 | 原因と直し方 | 詳細 |
 |---|---|---|---|
-| `Request timed out` | 応答の時間内に終わらなかった。失敗とは限らない | `StartSession`や`PushChanges`は、裏で続いています。同じ操作を重ねずに、`GetSessionStatus`で状態を見ます | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `Request timed out` | 応答の時間内に終わらなかった。失敗とは限らない | `StartSession`や`PushChanges`は、裏で続いています。同じ操作を重ねずに、`GetSessionStatus`で状態を見ます | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `Server unavailable` | MCPが応答していない | エディタにダイアログが出ていないかを見て、人が閉じます。シェーダーのコンパイル中なら、終わるまで待ちます | [MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の8 |
 | `the Unreal Editor is running a slow task` | エディタが、自動保存などの重い処理をしている（v44.10） | 少し待って、呼び直します | [クラシックデバイス・クラスデザイナーの設定](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md)の9 |
-| `Tool '…' not found` | ツールの名前の渡し方が違う | `toolset_name`に完全な名前を、`tool_name`に短い名前だけを入れます | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
-| `No connected session to push to` | セッションが切れている | `StartSession`からやり直します | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
-| `not in a startable state` | 接続前か、もうゲームが始まっている | `GetGameState`を見ます。`Running`なら、`StartGame`は要りません | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
-| `No client log was found` | クライアントのログが無い | Verseの`Print`は、`GetVerseOutput`かエディタのログの`LogVerse`で読みます | [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md) |
+| `Tool '…' not found` | ツールの名前の渡し方が違う | `toolset_name`に完全な名前を、`tool_name`に短い名前だけを入れます | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
+| `No connected session to push to` | セッションが切れている | `StartSession`からやり直します | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
+| `not in a startable state` | 接続前か、もうゲームが始まっている | `GetGameState`を見ます。`Running`なら、`StartGame`は要りません | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
+| `No client log was found` | クライアントのログが無い | Verseの`Print`は、`GetVerseOutput`かエディタのログの`LogVerse`で読みます | [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md) |
 | `No game viewport world is running.` | どのクライアントかを渡していない | `ListClients`で取ったidを、`client_id`に渡します | [MCPでできること / できないこと](McpCapabilityMatrix.md) |
 | `Could not attach component` | 同じ基底から派生したcomponentが、もう付いている | 子entityに分けて付けます | [同じ基底のcomponentを1つのentityに複数付けるとき](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md) |
 | `is not valid BaseComponent` | 渡した参照が、componentを指していない | 改名した後なら、参照を取り直します。入れ子の中身は、Entity用のツールでは読めません | [@editableの型ごとのMCP書き込み可否](McpEditableTypeMatrix.md) |
 | `not an allowed value` | デバイスの設定が、その値を受け付けない | シーケンスなどのアセットの欄は、`ObjectToolset.SetProperties`で書きます | [クラシックデバイス・クラスデザイナーの設定](../04_Gameplay_Platform/ClassicDeviceSettingsAndOverride.md) |
-| `Asset does not exist`（保存のとき） | entityや、新しい外部アクタを保存しようとした | entityは`execute_python`で保存します。新しい外部アクタは、エディタで保存します | [MCP書き込みの検証](McpWriteVerification.md)の4 |
+| `Asset does not exist`（保存のとき） | entityや、新しい外部アクターを保存しようとした | entityは`execute_python`で保存します。新しい外部アクターは、エディタで保存します | [MCP書き込みの検証](McpWriteVerification.md)の4 |
 | `paths do not cross object references` | 参照の先の項目を、1回で読もうとした | 先に参照を読み、返ってきたオブジェクトを指定して読み直します | [MCPツールの読み書きで誤解しやすい挙動](McpToolBehaviorQuirksV43.md)の2 |
 | `Rejected: … 'time.sleep(...)' blocks …` | エディタを止める待ち方が、実行前に断られた | `await asyncio.sleep(...)`に替えます | [UEFNのPython実行環境](UnrealPythonPluginInternals.md) |
 | `imports must be at the top level of the script` | 関数や`try:`の中に`import`がある | `import`を、スクリプトの最上位に移します | [UEFNのPython実行環境](UnrealPythonPluginInternals.md) |
@@ -166,4 +166,4 @@ Callstack follows:
 - [実機検証とログの取り方](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)
 - [Verseビルド・保存・同期の安全手順](VerseBuildAndSaveSafety.md)
 - [チェックインが止まる原因](CheckinBlockersAndValidation.md)
-- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)
+- [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md)

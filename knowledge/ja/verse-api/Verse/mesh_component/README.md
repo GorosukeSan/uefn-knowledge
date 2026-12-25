@@ -6,7 +6,7 @@
 ## 使いどころ
 この型そのものを作るのではなく、`cube`や、プロジェクトに入れたメッシュごとに作られる派生の`component`を付けます。コードからは`GetComponent[mesh_component]`で、メッシュの種類を問わずに取り出せます。
 
-見た目と当たりは別々に切り替えられます。目的ごとの組み合わせは次のとおりです。
+見た目と当たり判定は別々に切り替えられます。目的ごとの組み合わせは次のとおりです。
 
 | したいこと | `Visible` | `Queryable` |
 | --- | --- | --- |
@@ -23,7 +23,7 @@
 using { /Verse.org/Simulation }
 using { /Verse.org/SceneGraph }
 
-# 重なり（Overlap）の当たりを持つメッシュと同じ entity に付ける
+# 当たり判定を重なり（Overlap）にしたメッシュと同じ entity に付ける
 touch_target_component<public> := class<final_super>(component):
     @editable
     GoneSeconds:float = 5.0
@@ -53,11 +53,11 @@ touch_target_component<public> := class<final_super>(component):
 ## 動きと注意点
 **人がぶつかるかどうかを決めるのは`Queryable`です。** 名前からは`Collidable`を切りたくなりますが、`Collidable`だけを`false`にしても、人は乗れて、ぶつかります（v44.10）。`Queryable`を切ると、すり抜けると同時に`EntityEnteredEvent`も届かなくなります。
 
-**範囲として使うメッシュは、当たりの設定が重なり（Overlap）の物にします。** 標準の`cube`のままでは、入ろうとした人が押し出されます。取り込んだメッシュに単純コリジョンが無いと、`EntityEnteredEvent`は届きません（v43.00）。最初から中にいた人のぶんも届かないことがあるので、開始時には位置で確かめます（[範囲検知の設計](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)）。
+**範囲として使うメッシュは、当たり判定の設定が重なり（Overlap）の物にします。** 標準の`cube`のままでは、入ろうとした人が押し出されます。取り込んだメッシュに単純コリジョンが無いと、`EntityEnteredEvent`は届きません（v43.00）。最初から中にいた人のぶんも届かないことがあるので、開始時には位置で確かめます（[範囲検知の設計](../../../uefn/02_SceneGraphDesign/VolumeZoneDesign.md)）。
 
-**`Disable()`は、表示も当たりもまとめて止めます。** ただし`Visible`や`Queryable`の値は書き換えません。`Disable()`の間に`Visible`を読むと`true`のままで、`Visible`を`false`にした物は`Enable()`しても見えません（v44.00）。片方の方法に決めて切り替えると、混乱しません。
+**`Disable()`は、表示も当たり判定もまとめて止めます。** ただし`Visible`や`Queryable`の値は書き換えません。`Disable()`の間に`Visible`を読むと`true`のままで、`Visible`を`false`にした物は`Enable()`しても見えません（v44.00）。片方の方法に決めて切り替えると、混乱しません。
 
-`CanAffectNavigation`は、NPCがこのメッシュを避けて歩くかに関わります。digestによると、効くのは人を止める当たりがある場合で、切るとNPCは避けて通らなくなります。
+`CanAffectNavigation`は、NPCがこのメッシュを避けて歩くかに関わります。digestによると、効くのは人を止める当たり判定がある場合で、切るとNPCは避けて通らなくなります。
 
 ## 宣言
 ```verse
@@ -103,15 +103,15 @@ mesh_component<native><public> := class<final_super><epic_internal>(component, e
 | `Collidable` | 物理シミュレーションでほかのメッシュとぶつかるか |
 | `Queryable` | 人がぶつかるか、`FindOverlapHits`などの検索や出入りのイベントの対象になるか |
 | `Visible` | 見えるか |
-| `CanAffectNavigation` | NPCの経路の計算に入れるか。値はクライアントに複製されません |
+| `CanAffectNavigation` | NPCの経路の計算に入れるか。値はサーバーだけが持ち、クライアントにはレプリケートされません |
 | `EntityEnteredEvent` | ほかの`entity`が重なり始めたときに、その`entity`を渡します |
 | `EntityExitedEvent` | ほかの`entity`が離れたときに、その`entity`を渡します |
 
 ## 関数
 | 関数 | 説明 |
 | --- | --- |
-| `Enable` | `Disable()`で止めた表示と当たりを戻します |
-| `Disable` | 表示と当たりをまとめて止めます |
+| `Enable` | `Disable()`で止めた表示と当たり判定を戻します |
+| `Disable` | 表示と当たり判定をまとめて止めます |
 | `IsEnabled` | `Disable()`されていなければ成功します。`Visible`は見ません |
 
 ## 関連

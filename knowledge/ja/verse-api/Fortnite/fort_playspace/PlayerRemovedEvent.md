@@ -57,7 +57,7 @@ solo_challenge_device := class(creative_device):
 公式ドキュメントには、セッションの開始時に、まだいる人の分が届くことがあると書かれています。届いただけで記録を消すと、遊んでいる人の状態まで消えてしまいます。`not Playspace.GetPlayers().Find[Player]`で、一覧に入っていないことを確かめてから片付けましょう。
 
 ## 届いた時点の状態
-抜けた人は、もう`GetPlayers()`の一覧から外れています。渡された`player`は、`map`の鍵としてそのまま使えます。
+抜けた人は、もう`GetPlayers()`の一覧から外れています。渡された`player`は、`map`のキーとしてそのまま使えます。
 
 一方、`Player.IsActive[]`はまだ成功します（v44.10）。片付けを`not Player.IsActive[]`で分けると、抜けた人の分が残ったままになります。
 

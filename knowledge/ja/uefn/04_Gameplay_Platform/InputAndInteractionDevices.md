@@ -52,7 +52,7 @@ section_input_device := class(creative_device):
         Print("区間の中でキーが押された")
 ```
 
-節1の形を装置1つにまとめた例です。区間に入った人を`Register`し、出た人を`Unregister`します。区間の中で倒されて別の場所に復帰した人は、出口のトリガーを通らないので登録が残ります。その場合は、復帰のときにも`Unregister`してください。`Consume Input`などの設定は、入力トリガー側で決めます。
+1の形をデバイス1つにまとめた例です。区間に入った人を`Register`し、出た人を`Unregister`します。区間の中で倒されて別の場所に復帰した人は、出口のトリガーを通らないので登録が残ります。その場合は、復帰のときにも`Unregister`してください。`Consume Input`などの設定は、入力トリガー側で決めます。
 
 ### 2. VerseのInputMappingは「付けた機能が外す」、共有Mappingは外さない
 
@@ -64,7 +64,7 @@ section_input_device := class(creative_device):
 
 メニュー用の`MenuNavigationMapping`は、参照カウントで管理して、使う画面が無くなったら外すのが基本です（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の1・5）。付けっぱなしにすると、Esc・EなどをUIの操作として奪い続けてしまいます。
 
-0から1のときだけ付ける作りだと、一度付け損ねた人には二度と付きません。付け損ねは、キャラクターの出現などをきっかけに付け直して補いましょう（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の5）。`RemoveInputMapping`を使わずAddだけにする方法は勧めません。外さない版で、Escメニューが出なくなったことがあります。
+0から1のときだけ付ける作りだと、一度付け損ねた人には二度と付きません。付け損ねは、キャラクターの出現などをきっかけに付け直して補いましょう（[03_UI_Presentation/MenuInputMapping](../03_UI_Presentation/MenuInputMapping.md)の5）。`RemoveInputMapping`を使わずAddだけにする方法は勧めません。外さない作りにしたら、Escメニューが出なくなったことがあります。
 
 ### 3. インタラクトの「近くにいる」は範囲Volumeで作る
 
@@ -133,9 +133,9 @@ switch_light_component<public> := class<final_super>(component):
 
 ### 5. デバイスイベントを @editableで選べるようにする
 
-`device_event_base := class<abstract>`に`ActivatedEvent()<suspends>:?agent`を定義します。「Volumeに入った」「Volumeを出た」「トリガー発火」は、サブクラスで実装します。
+`device_event_base := class<abstract>`に`ActivatedEvent()<suspends>:?agent`を定義します。「Volumeに入った」「Volumeを出た」「トリガーが起動した」は、サブクラスで実装します。
 
-`@editable Trigger:device_event_base = volume_enter_event{}`と書いておくと、どのデバイスのどのイベントで発火するかをエディタで選べます。
+`@editable Trigger:device_event_base = volume_enter_event{}`と書いておくと、どのデバイスのどのイベントで動かすかをエディタで選べます。
 
 ### 6. デバイスUI・ミニチャレンジでの結果判定
 
@@ -149,15 +149,15 @@ v43.10では、input_actionのMoveの値は、前がForward成分 = +1で、**�
 
 ちなみに、スタシス中でもMove / Jump / Crouchのイベントは届きます。入力を受け取るUIを出している間は届きません（[プレイヤーのテレポート・向き変更・スタシス](TeleportAndStasis.md)の5）。
 
-### 8. 標準のインタラクト表示（モバイルのインタラクトボタン）は、見ているインタラクタブルがあるときだけ出る
+### 8. 標準のインタラクト表示（モバイルのインタラクトボタン）は、インタラクトできるモノを見ているときだけ出る
 
 「Volumeの中ならどこを向いていてもEで始める」独自の入力は、スマホでは始められませんでした。インタラクトのタッチボタンが、インタラクトできるモノを見ているときにしか出ないためです。
 
 標準の表示を出すには、`basic_interactable_component`派生の見えない箱（立方体メッシュ）を実行時に作り、`SetPresentableToPlayers`で見せる相手を絞ります。レベルに置いたentityには効きません。
 
-箱が大きいと、カメラが箱の中に入って表示が出ません。そのため、一回りずつ大きい箱を重ねます（層の数と刻みを持たせます）。
+箱が大きいと、カメラが箱の中に入って表示が出ません。そのため、一回りずつ大きい箱を重ねます（重ねる数と、大きさの差を設定に持たせます）。
 
-### 9. 「Eキー」の受け方が2系統あり、案内の絵と実際に効くキーがずれる
+### 9. 「Eキー」の受け方が2種類あり、案内の絵と実際に効くキーがずれる
 
 ActionWidgetの絵は`IA_Interact`ですが、入力トリガーデバイスの「クリエイティブ入力 カスタム6（インタラクト）」は別のアクションです。そのため、ユーザーのキー設定によっては標準のキーと違うことがあります。入力トリガーの「標準アクション」で選べるのは射撃・照準・しゃがむ・ダッシュ・ジャンプだけで、インタラクトはありません。
 

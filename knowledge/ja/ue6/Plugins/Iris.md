@@ -5,7 +5,7 @@
 
 ## 何をするものか
 
-UEの複製（サーバーからクライアントへの状態の送信）を作り直した仕組みです。値を型ごとの形に量子化して比較・差分送信します。誰に送るかはフィルタで、順番は優先度で決めます。
+UEのレプリケーション（サーバーからクライアントへの状態の送信）を作り直した仕組みです。値は型ごとの形式に量子化して比べ、変わった分だけを送ります。誰に送るかはフィルタで、順番は優先度で決めます。
 
 UPROPERTYと`GetLifetimeReplicatedProps`を使う普通のコードは、ほぼそのまま動きます。
 
@@ -29,16 +29,16 @@ Net.IsPushModelEnabled=1
 
 プラグインだけ、CVarだけでは有効にならないので、両方そろえてください。有効になったかは、ログの`using replication model Iris`で確認できます。
 
-起動引数`-UseIrisReplication=1` / `=0`は、すべてに優先します。GameModeの`GameNetDriverReplicationSystem`で、マップごとに切り替えることもできます。GameNetDriverの許可は、標準の設定に入っています。
+起動引数`-UseIrisReplication=1` / `=0`は、すべてに優先します。GameModeの`GameNetDriverReplicationSystem`で、マップごとに切り替えることもできます。GameNetDriverでIrisを使う許可は、標準の設定に入っています。
 
 ### コードで直す点
 
 | 従来の書き方 | Irisでは |
 |---|---|
 | `Replicated` / `ReplicatedUsing` / `DOREPLIFETIME_CONDITION` | そのまま |
-| `ReplicateSubObjects`の上書き | 使われない。`AddReplicatedSubObject`に移す |
-| 構造体の`NetSerialize` | 自動では使われない。反射で足りれば`SupportsStructNetSerializerList`に追加、量子化したいなら`FNetSerializer`を書く |
-| `IsNetRelevantFor`の上書き | 呼ばれない。フィルタやグループで表す |
+| `ReplicateSubObjects`のオーバーライド | 使われない。`AddReplicatedSubObject`に移す |
+| 構造体の`NetSerialize` | 自動では使われない。リフレクションで足りれば`SupportsStructNetSerializerList`に追加、量子化したいなら`FNetSerializer`を書く |
+| `IsNetRelevantFor`のオーバーライド | 呼ばれない。フィルタやグループで表す |
 | ReplicationGraph | 作られない |
 | `FFastArraySerializer` | そのまま動く。新しく書くなら`FIrisFastArraySerializer` |
 | `ForceNetUpdate` | `net.Iris.EnableForceNetUpdate`はデフォルトfalse |
@@ -62,7 +62,7 @@ Net.IsPushModelEnabled=1
 +DeltaCompressionConfigs=(ClassName=/Script/MyGame.MyCharacter)
 ```
 
-Pollの頻度、フィルタ、差分圧縮を、クラスごとに指定しています。フィルタの`None`は常に関連、`NotRouted`は送らないという意味です。
+Pollの頻度、フィルタ、差分圧縮を、クラスごとに指定しています。フィルタの`None`は常に送信の対象にする（Always Relevant）、`NotRouted`は送らないという意味です。
 
 標準の空間フィルタは`Spatial`で、セルは20000、カリング距離のデフォルトは15000です。差分圧縮のデフォルトの対象は、Pawn、PlayerStateなどに限られます。
 
@@ -70,13 +70,13 @@ Pollの頻度、フィルタ、差分圧縮を、クラスごとに指定して�
 
 ## 仕組み
 
-1つのNetDriverに、1つのReplicationSystemが対応します。処理はPoll、量子化、フィルタ、優先度、送信の順です。フィルタは、所有者と接続 → 除外グループ → 動的フィルタ → 包含グループの順にかかります。
+1つのNetDriverに、1つのReplicationSystemが対応します。処理はPoll、量子化、フィルタ、優先度、送信の順です。フィルタは、所有者と接続 → 除外グループ（Exclusion） → 動的フィルタ → 追加グループ（Inclusion）の順にかかります。
 
-変更は、Push Modelの印か、`NetUpdateFrequency`に応じたPollで見つけます。休眠中はPollしません。
+変更は、Push Modelでの通知か、`NetUpdateFrequency`に応じたPollで見つけます。休眠（Dormancy）中はPollしません。
 
 カリング距離（`NetCullDistanceSquared`）の外へ動かすとクライアントに届かなくなり、戻すと届きます。
 
-Scene Graphのentityは、1つが1つのルートオブジェクトになります。複製はIrisが前提ですが、entityの休眠には対応していません。Massの大量エンティティ向けには、ExperimentalのMassIrisReplicationがあります（[Mass](Mass.md)）。
+Scene Graphのentityは、1つが1つのルートオブジェクトになります。レプリケーションはIrisが前提ですが、entityの休眠（Dormancy）には対応していません。Massの大量エンティティ向けには、ExperimentalのMassIrisReplicationがあります（[Mass](Mass.md)）。
 
 ## 落とし穴
 
@@ -84,11 +84,11 @@ Scene Graphのentityは、1つが1つのルートオブジェクトになりま�
 
 Push Modelのデフォルトは実質オフです（`Net.IsPushModelEnabled`はfalse、`bWithPushModel`はエディタのみ）。宣言しておいて`MARK_PROPERTY_DIRTY`を忘れると、届かないので気をつけてください。
 
-`bAlwaysRelevant`などのアクターの`NetPriority`を1.0未満にすると、ensureになります。配置済みで`DORM_Initial`のアクターは、Flushするまで登録されません。
+`bAlwaysRelevant`などのアクターの`NetPriority`を1.0未満にすると、ensureの警告が出ます。配置済みで`DORM_Initial`のアクターは、Flushするまで登録されません。
 
 TArrayは要素単位で送るので、パケットロス中は配列全体が揃わない瞬間があります。
 
-サーバーとクライアントで、クラスの構成やファクトリ（プラグイン）の集合が違うと、オブジェクトが作られないことがあります。また、リプレイ（DemoNetDriver）はIrisを使いません。
+サーバーとクライアントで、クラスの構成や、有効なプラグイン（ファクトリ）が違うと、オブジェクトが作られないことがあります。また、リプレイ（DemoNetDriver）はIrisを使いません。
 
 ## 関連
 

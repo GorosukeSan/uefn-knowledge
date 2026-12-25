@@ -16,7 +16,7 @@
 
 基準が1点か広げるかで、一緒に書く`Offsets`の意味も変わります。1点なら`Right`と`Bottom`は幅と高さ、広げた向きでは端からのすき間です（[margin](../margin/README.md)）。
 
-広げるときは`canvas_slot`の`SizeToContent`を`false`にします。省くと`true`なので、ウィジェットがほしい大きさのまま出てしまいます。
+広げるときは`canvas_slot`の`SizeToContent`を`false`にします。省くと`true`なので、ウィジェットが元の大きさのまま出てしまいます。
 
 次の部品は、画面の下に高さ80の帯を敷きます。
 

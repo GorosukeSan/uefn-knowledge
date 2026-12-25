@@ -1,10 +1,10 @@
 # Devices.SpawnProp
 
-> 要約: アセットからpropを1個出します。出したpropと、うまくいったかどうかの結果を組で返します。
+> 要約: アセットからpropを1個出します。出したpropと、うまくいったかどうかの結果をタプルで返します。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ
-飛び出すコインや、プレイヤーが置く足場のように、数や場所が遊びの中で決まる物に使います。最初から場所が決まっているなら、レベルに置いた[creative_prop](../creative_prop/README.md)を`Show`と`Hide`で切り替える方が簡単です。
+飛び出すコインや、プレイヤーが置く足場のように、数や場所がゲームの途中で決まる物に使います。最初から場所が決まっているなら、レベルに置いた[creative_prop](../creative_prop/README.md)を`Show`と`Hide`で切り替える方が簡単です。
 
 ## 使い方
 次の例は、ボタンを押すたびに足場を一つ出し、3つを超えたら古い物から消します。
@@ -56,7 +56,7 @@ platform_builder_device := class(creative_device):
             set Platforms = Rest
 ```
 
-返ってくるのは組なので、`SpawnResult(0)`でprop、`SpawnResult(1)`で[spawn_prop_result](../spawn_prop_result/README.md)を取り出します。propは`?creative_prop`なので、出せなかったときのために`?`で確かめます。
+返ってくるのはタプルなので、`SpawnResult(0)`でprop、`SpawnResult(1)`で[spawn_prop_result](../spawn_prop_result/README.md)を取り出します。propは`?creative_prop`なので、出せなかったときのために`?`で確かめます。
 
 `SpawnProp`の呼び出しを`if`の条件に入れず、先に変数で受けているのは、失敗したときに理由を調べられるようにするためです。
 

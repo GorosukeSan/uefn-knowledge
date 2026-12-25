@@ -69,7 +69,7 @@ coin_shop_device := class(creative_device):
 ```
 
 ## 全体の流れ
-1. `OnBegin`で、稼ぐ・買う・抜けるの3つのイベントをサブスクライブして待ち続けます。
+1. `OnBegin`で、稼ぐ・買う・抜けるの3つのイベントをサブスクライブします。
 2. `EarnTrigger`が反応したら、反応させた人の残高を足します。
 3. `BuyButton`が押されたら、`TrySpend`で「足りるか調べて減らす」を一度に行います。
 4. 払えたらアイテムを渡し、払えなければ不足のメッセージを出します。
@@ -98,19 +98,19 @@ coin_shop_device := class(creative_device):
 ```
 `GrantItem`はロールバックできない呼び出しなので、条件の中には書けません（V3512）。そのため、渡せたかどうかで支払いを戻すことはできません。`else`に来るのは`TrySpend`が失敗したときだけ、という形を保っておくと、不足のメッセージがそのまま正しい内容になります。条件を増やす場合は、理由ごとに`if`を分けます。
 
-### 残高が無い人は0として扱う
+### 残高の記録が無い人は0として扱う
 ```verse
     GetCoins(Agent:agent)<transacts>:int =
         Coins[Agent] or 0
 ```
-一度も稼いでいない人はmapに行がなく、`Coins[Agent]`は失敗します。デフォルト値をここで決めておくので、稼ぐ側も払う側も「初めての人」の分岐が要りません。`<transacts>`を付けているのは、`<decides>`の`TrySpend`から呼ぶためです。指定子の無い関数は、そこから呼べません。
+一度も稼いでいない人はmapに記録がなく、`Coins[Agent]`は失敗します。デフォルト値をここで決めておくので、稼ぐ側も払う側も「初めての人」の分岐が要りません。`<transacts>`を付けているのは、`<decides>`の`TrySpend`から呼ぶためです。指定子の無い関数は、そこから呼べません。
 
 ### 人の確認と書き込みは分けて書く
 ```verse
         if (Agent := MaybeAgent?):
             if (set Coins[Agent] = GetCoins(Agent) + CoinsPerEarn) {}
 ```
-`trigger_device`のイベントは`?agent`を渡します。人がきっかけではない反応では空なので、`?`で取り出せたときだけ先へ進みます。内側の`set`は失敗する可能性があるために`if`で受けているだけです。1つの条件にまとめても動きは同じですが、「誰か」を調べる行と書き換える行を分けた方が読めます。ボタンの`InteractedWithEvent`は`agent`を渡すので、`OnBuy`にはこの段がありません。
+`trigger_device`のイベントは`?agent`を渡します。人がきっかけではない反応では空なので、`?`で取り出せたときだけ先へ進みます。内側の`set`は失敗する可能性があるために`if`で受けているだけです。1つの条件にまとめても動きは同じですが、「誰か」を調べる行と書き換える行を分けた方が読めます。ボタンの`InteractedWithEvent`は`agent`を渡すので、`OnBuy`ではこの確認が要りません。
 
 ### OnBeginは、サブスクライブするだけ
 ```verse
@@ -118,10 +118,10 @@ coin_shop_device := class(creative_device):
         BuyButton.InteractedWithEvent.Subscribe(OnBuy)
         GetPlayspace().PlayerRemovedEvent().Subscribe(Forget)
 ```
-`OnBegin`が最後まで進んで終わっても、サブスクライブは残ります。ボタンやトリガーが反応するたびにハンドラが呼ばれるので、待ち続ける行は要りません。ゲームが終わるときの解除も、deviceでは書かなくて大丈夫です（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+`OnBegin`が最後まで進んで終わっても、サブスクライブは残ります。ボタンやトリガーが反応するたびにハンドラが呼ばれるので、待ち続ける行は要りません。ゲームが終わるときの解除も、deviceでは書かなくて大丈夫です（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
-### 財布は人ごと、抜けたら行を消す
-残高の鍵は`agent`なので、復帰で体が替わっても残ります。抜けた人の行は`Forget`が「残す人だけで作り直す」形で消します（[失敗式のイディオム](../01_VerseLanguage/FailableIdioms.md)）。
+### 残高は人ごとに持ち、抜けたら消す
+残高のキーは`agent`なので、復帰で体が替わっても残ります。抜けた人の記録は`Forget`が「残す人だけで作り直す」形で消します（[失敗する可能性がある式の定番の書き方](../01_VerseLanguage/FailableIdioms.md)）。
 
 ## 置き方
 1. このコードの`coin_shop_device`をレベルに置きます。
@@ -188,4 +188,4 @@ if (not Bought[Agent]?, TrySpend[Agent, Price], set Bought[Agent] = true):
 ## 関連
 - [アイテムとインベントリ](../04_Gameplay_Platform/ItemsInventoryAndClassSetup.md)
 - [失敗とロールバック](../01_VerseLanguage/FailableRollback.md)
-- [段階強化](UpgradeStation.md)
+- [ポイントを払って段階的に強化する](UpgradeStation.md)

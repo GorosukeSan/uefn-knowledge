@@ -7,17 +7,17 @@
 
 CompileWidgetBlueprintがtrueでBuildAllの診断が0件でも、保存時やセッション開始時の検証で落ちることがあります。ログには`FlowStep_RunLocalValidation(): 検証に失敗しました`と出ます。
 
-検証は、メインレベルから参照されていないテスト用レベルも対象です。そして、禁止クラスや禁止参照は、置いた時点では何も言われません。MCPの配置APIは、禁止クラスでも置けてしまいます。
+検証は、メインレベルから参照されていないテスト用レベルも対象です。そして、禁止クラスや禁止参照は、置いた時点では警告が出ません。MCPの配置APIは、禁止クラスでも置けてしまいます。
 
 ### 1. エラーの種類と直し方
 
 | バリデータ / 症状 | 原因の例 | 直し方 |
 |---|---|---|
 | `ValkyrieValidator_Properties`（不正なプロパティのオーバーライド） | ActionWidgetの`DesignTimeKey` / `InputActions`、UniformGridPanelの`MinDesiredSlotWidth/Height`、ボタンの高さ上書き、StaticMesh BodySetupの`WalkableSlopeOverride`、ScrollBoxの`AllowOverscroll` = False（デフォルトTrue） | `reset_properties`等でデフォルト値に戻します。大きさはSizeBox・padding・Canvasスロットで出します（paddingは検証に掛かりません） |
-| `AssetValidator_AssetReferenceRestrictions` / `FortValidator_FortExposedAssets`（Disallowed reference） | UI入力アクション（決定・戻る）、`GenericInputActionDataTable`、`/Script/Engine.TargetPoint` | 参照を外します。目印アクタは素の`Actor`に置き換えます。パッドのBで閉じるUIは作れないので、Esc / ビューボタンを使います |
-| 同上（テスト用レベル） | 未使用のテスト用レベルのアクタが、削除・移動済みアセットをハード参照しています | アクタを再保存すると参照がnullになって解消します（メッシュ等の参照も外れます）。不要なテストレベルは消します |
-| 同上（消したデバイスをVerseデバイスが参照） | Verseデバイスの`@editable`に入れていたデバイスをレベルから消し、消えたアクタをハード参照したままです | Verseデバイスのアクターを`modify()`してパッケージを保存し直し、レベルも保存します。参照は空になります |
-| ウィジェット置換後の残骸 | 置き換え前のクラス固有プロパティ（効果音等）が残っています | 置換後にデフォルト値へリセットし、保存後の検証まで確認します |
+| `AssetValidator_AssetReferenceRestrictions` / `FortValidator_FortExposedAssets`（Disallowed reference） | UI入力アクション（決定・戻る）、`GenericInputActionDataTable`、`/Script/Engine.TargetPoint` | 参照を外します。目印アクターは素の`Actor`に置き換えます。パッドのBで閉じるUIは作れないので、Esc / ビューボタンを使います |
+| 同上（テスト用レベル） | 未使用のテスト用レベルのアクターが、削除・移動済みアセットをハード参照しています | アクターを再保存すると参照がnullになって解消します（メッシュ等の参照も外れます）。不要なテストレベルは消します |
+| 同上（消したデバイスをVerseデバイスが参照） | Verseデバイスの`@editable`に入れていたデバイスをレベルから消し、消えたアクターをハード参照したままです | Verseデバイスのアクターを`modify()`してパッケージを保存し直し、レベルも保存します。参照は空になります |
+| ウィジェットを置き換えた後に残った設定 | 置き換え前のクラス固有プロパティ（効果音等）が残っています | 置換後にデフォルト値へリセットし、保存後の検証まで確認します |
 | `cook_failure`（Failed import for entity） | 削除したentityを他のパッケージが参照したままです | 参照を外して保存し直します。`.uasset`に削除済みの名前が残っていないかgrepします |
 | `invalid class export ... BlueprintGeneratedClass` | `EP_*`（Fort Exposed Asset）prefabを汎用AssetToolsで複製・移動しました | EP prefabは汎用ツールで複製しません。3D UMGはWidget BPから生成される`*_entity`クラスを直接使います |
 | 「実験的機能です。削除してから公開してください」 | Scene Graphカメラ等のexperimental機能です | カメラデバイスへ置き換えます（[カメラの公開可否](CameraDevicesForPublishing.md)） |
@@ -32,9 +32,9 @@ PushChangesが「検証に失敗しました」で止まったら、エディタ
 
 セッションのクックの失敗（cook_failure）は、`LogsToolset.GetLogEntries`を使います（v44.10では`Engine.LogSubsystem.GetLogEntries`）。`LogValkyrieSummary: (Server Summary|Failed)|cook_failure|Script error|Session -> Fail`で絞ると見つかります。成功は"Successfully activated content on all platforms"です。エディタのBuildAllは通るのにクックだけ3506になる例は、[03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)の10にあります。
 
-MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD不足の警告は、公開を止めません。ただし、チェックイン時のWorld Partition検証（データレイヤー外参照・空間ロード参照）は別物で、チェックインが止まります（[World Partition・データレイヤー・空間ロード](WorldPartitionAndDataLayers.md)）。
+MapCheckの「ワールドが空間ロードされたアクターを参照」やLOD不足の警告は、公開を止めません。ただし、チェックイン時のWorld Partition検証（データレイヤー外参照・空間ロード参照）は別物で、チェックインが止まります（[World Partition・データレイヤー・空間ロード](WorldPartitionAndDataLayers.md)）。
 
-### 1.1配置した設定の「未設定」と「空の参照」
+### 1.1 配置した設定の「未設定」と「空の参照」
 
 | 状態 | エディタの見え方 | 起きること | 直し方 |
 |---|---|---|---|
@@ -42,7 +42,7 @@ MapCheckの「ワールドが空間ロードされたアクタを参照」やLOD
 | 型の参照（`castable_concrete_subtype`など）が指すクラスを消した | 空になります。検証もビルドも通ります | ゲーム中にその型を作ったところで`Attempted to instantiate a null class`になり、Verseが止まります（止まる範囲は[並行処理の規則](../01_VerseLanguage/ConcurrencyRules.md)の10） | 値を入れ直すか、部品を外します。クラスを消す前に、使っている配置を調べます |
 | ゲームが動いている間に、必須の欄を持つcomponentをエディタで足した | 足せます | 値を入れる前の空の状態が動いているゲームに伝わり、`Attempt to read a NULL value`でVerseが止まります | 足す前にゲームを止めます（MCPなら`StopGame`） |
 
-前の2つは、`.uasset`を読めば分かります。未設定の欄は保存データに欄の名前ごと無く、空の参照は名前があって中身が0です。保存の後に機械で点検できます。
+前の2つは、`.uasset`を読めば分かります。未設定の欄は保存データに欄の名前ごと無く、空の参照は名前があって中身が0です。保存の後にスクリプトで点検できます。
 
 ### 1.2「リビジョンコントロールに保存する必要があります」で始まらない
 
@@ -64,7 +64,7 @@ Module version has too many staged files after validation. Count: 1115, Maximum:
 
 ### 2. Verseクラスが読めない状態で保存しない
 
-ビルドが通らない状態でレベルを保存すると、entityのVerse componentが全部外れた版が保存されます。同期直後の再ビルド前、マージ競合、他人がロック中のパッケージを含むBuildAllなどが当てはまります。保存の後は、`.uasset`にcomponent名の文字列が残っているか確認してください。
+ビルドが通らない状態でレベルを保存すると、entityのVerse componentが全部外れた状態で保存されます。同期直後の再ビルド前、マージ競合、他人がロック中のパッケージを含むBuildAllなどが当てはまります。保存の後は、`.uasset`にcomponent名の文字列が残っているか確認してください。
 
 共有プロジェクトでは、チェックアウトに失敗したままローカル保存しないでください。競合の解決で、片方のentityやcomponentが消えます。
 
@@ -90,7 +90,7 @@ BuildAllが0件でも、起動できるとは限りません。開始時の検�
 
 クックのエラーの原因が分からないときは、Verseデバイスの`@editable`の参照を一通り見ます。2025年7月には、入れてあった参照の一部が空になっていたことがありました。
 
-それと、検証に失敗するとエディタがダイアログで止まり、MCPは「unavailable」になります。ダイアログを閉じるのは人の役目です（[05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)の安全則7）。
+それと、検証に失敗するとエディタがダイアログで止まり、MCPは「unavailable」になります。ダイアログを閉じるのは人の役目です（[05_Tooling_AIWorkflow/McpConnectionAndCallSafety](../05_Tooling_AIWorkflow/McpConnectionAndCallSafety.md)の「呼び出しを安全にするルール」の7）。
 
 ### 6. 別のユーザーのチェックインで、Verseのcomponentが全部消えたentityが届く
 
@@ -98,19 +98,19 @@ BuildAllが0件でも、起動できるとは限りません。開始時の検�
 
 別のユーザーのチェックイン（Contentのentityが1つだけ変わったもの）で入ることがあります。同期直後のビルドや、検証警告のダイアログで「続行」した後の自動バックアップでも入ります。
 
-見分けるには、リビジョンごとに比べます。`.uasset`のバイト数が約半分になり、`VerseCode-`を含む文字列の出現数が0になります。印字できる文字列の差が「消えた文字列だけで、増えた文字列が無い」のも目印です。これは意図した変更ではありません。子のentityは残っていて、componentと参照だけが違います。
+見分けるには、リビジョンごとに比べます。`.uasset`のバイト数が約半分になり、`VerseCode-`を含む文字列の出現数が0になります。ファイル内の読める文字列の差が「消えた文字列だけで、増えた文字列が無い」のも目印です。これは意図した変更ではありません。子のentityは残っていて、componentと参照だけが違います。
 
-エディタは古い版をメモリに持ったまま動き続けますが、アップロードはディスクの版（アップロード用の一時フォルダ）を使います。そのため、エディタのセッションでは動くのに、プライベートバージョンだけ動かない、という症状になります。
+エディタは古いバージョンをメモリに持ったまま動き続けますが、アップロードはディスク上のファイル（アップロード用の一時フォルダ）を使います。そのため、エディタのセッションでは動くのに、プライベートバージョンだけ動かない、という症状になります。
 
-復旧するときは、壊れる前のリビジョンの`.uasset`を取り出し、UEFNを閉じた状態で差し替えます。開いたままだと失敗します（[05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)）。壊れた版は控えを取っておきましょう。`--output`に作業フォルダ内のパスを渡すと拒否されるので、一度フォルダの外へ書いてからコピーします。復旧した後は、MCPでcomponent数が戻ったことを確かめてください。
+復旧するときは、壊れる前のリビジョンの`.uasset`を取り出し、UEFNを閉じた状態で差し替えます。開いたままだと失敗します（[05_Tooling_AIWorkflow/RevisionControlLoreNotes](../05_Tooling_AIWorkflow/RevisionControlLoreNotes.md)）。壊れたファイルも、控えを取っておきましょう。`--output`に作業フォルダ内のパスを渡すと拒否されるので、一度フォルダの外へ書いてからコピーします。復旧した後は、MCPでcomponent数が戻ったことを確かめてください。
 
-予防としては、同期でコードが変わった直後に、トップレベルのentityのVerse component数をMCPで数えます。チェックイン前には、主要なentityのcomponent数を読む検査（`FindEntities`の後に`GetComponents`）を回します。Verseを含むリビジョンを開いたまま取得した直後は、保存しないでください。
+予防としては、同期でコードが変わった直後に、トップレベルのentityのVerse component数をMCPで数えます。チェックイン前には、主要なentityのcomponent数を読む検査（`FindEntities`の後に`GetComponents`）を実行します。Verseを含むリビジョンを開いたまま取得した直後は、保存しないでください。
 
 ### 7. Verseの作り直し後の未保存と、`BuildAll`の保存ダイアログでMCPが止まる
 
 Verseを作り直すと、ロック中のentityの部品が、古いクラスの警告とともに未保存になることがあります。警告は「今は存在しない古いクラスのインスタンス」というものです。
 
-未保存のままBuildAllを呼ぶと、保存ダイアログでMCPが止まります。呼ぶ前に未保存の一覧が空なのを確かめて、止まったらUEFNを保存せずに再起動します（起動時のコンパイルが未保存を自動保存する運用です）。ログに「Rollback failed」が出た場合は、BuildAllを重ねずに再起動してください。
+未保存のままBuildAllを呼ぶと、保存ダイアログでMCPが止まります。呼ぶ前に未保存の一覧が空なのを確かめて、止まったらUEFNを保存せずに再起動します（起動時のコンパイルで、未保存のものは自動保存されます）。ログに「Rollback failed」が出た場合は、BuildAllを重ねずに再起動してください。
 
 大量のprefabやアセットをMCPで編集した後に、BuildAllが3580エラーを大量に出すことがあります。同じエラーが続くときは繰り返さず、ログを見て再起動します。v43.10では、再起動で解消しました。
 

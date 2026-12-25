@@ -5,7 +5,7 @@
 
 ## 最初につまずく所
 
-`text_block.SetText`やWBPのmessageフィールドは、`string`を受け取りません。引数付きの`<localizes>`関数でmessageを作るのですが、この関数は失敗する可能性がある文脈では呼べません。また、ローカライズ版がある画像アセットを削除すると、ローカライズ版も一緒に消えます。
+`text_block.SetText`やWBPのmessageフィールドは、`string`を受け取りません。引数付きの`<localizes>`関数でmessageを作るのですが、この関数は失敗コンテキストの中では呼べません。また、ローカライズ版がある画像アセットを削除すると、ローカライズ版も一緒に消えます。
 
 ### 1. string → messageは引数付き`<localizes>`関数1つで変換
 
@@ -45,12 +45,12 @@ score_label_component<public> := class<final_super>(component):
 引数を差し込むmessage関数はno_rollback扱いなので、`<decides><transacts>`関数の中や`option{}`の中では作れません。次のように書くとエラーになります。
 
 ```verse
-# NG: option{} の中で引数付き message を作っている（失敗しうる文脈の中では作れない）
+# NG: option{} の中で引数付き message を作っている（失敗コンテキストの中では作れない）
 GetLabelBad(Price:int):?message =
     option{PriceMessage(Price)}
 ```
 
-表示内容を返す関数は、`<decides>`をやめて`?T`を返す形にして、文言は失敗する可能性がある文脈の外で先に作ります。
+表示内容を返す関数は、`<decides>`をやめて`?T`を返す形にして、文言は失敗コンテキストの外で先に作ります。
 
 （型チェック済み・v44.00）
 ```verse
@@ -62,7 +62,7 @@ shop_item<public> := class:
 
 PriceMessage<localizes>(Price:int):message = "{Price} coins"
 
-# 文言は失敗しうる文脈（if の条件）の外で先に作る
+# 文言は失敗コンテキスト（if の条件）の外で先に作る
 GetPriceLabel<public>(Item:shop_item):?message =
     Msg := PriceMessage(Item.Price)
     if (Item.IsForSale?):

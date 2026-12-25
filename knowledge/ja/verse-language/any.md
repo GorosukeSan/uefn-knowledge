@@ -22,7 +22,7 @@ any_demo_device := class(creative_device):
 
 anyはすべての型の上位の型なので、数値も文字列もlogicも、まとめて1つの配列に入れられます。CountAllは中身を一切見ずに、個数だけを返しています。
 
-このように、anyは中身を見ずに受け流す場所で使うモノです。型を保ったまま汎用的な処理を書きたい場合は`X:t where t:type`（[where](where.md)）、比較が要る場合は[comparable](comparable.md)を使いましょう。
+このように、anyは中身を見ずにそのまま渡すだけの場所で使うモノです。型を保ったまま汎用的な処理を書きたい場合は`X:t where t:type`（[where](where.md)）、比較が要る場合は[comparable](comparable.md)を使いましょう。
 
 ## 書き方
 ```verse

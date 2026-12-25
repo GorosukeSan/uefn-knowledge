@@ -22,7 +22,7 @@ speed_zone_component<public> := class<final_super>(component):
     @editable
     SpeedMultiplier:float = 1.5
 
-    # 体（キャラクターの entity）ごとの記録。復帰すると体は別の物になる
+    # キャラクターの entity ごとの記録。復帰すると別の entity になる
     var Records:[entity]speed_record = map{}
     var Subscriptions:[]cancelable = array{}
 
@@ -57,7 +57,7 @@ speed_zone_component<public> := class<final_super>(component):
             Record.Locomotion.SetRunSpeed(Record.RunSpeed)
             Remove(Other)
 
-    # 倒れたり抜けたりして、もうシーンにいない体の分も一緒に消す
+    # 倒れたり抜けたりして、もうシーンにいないキャラクターの分も一緒に消す
     Remove(Body:entity):void =
         var Kept:[entity]speed_record = map{}
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
@@ -69,9 +69,9 @@ speed_zone_component<public> := class<final_super>(component):
 1. 範囲のメッシュの入場と退出をサブスクライブします。
 2. 入ったら、今の`RunSpeed`を記録してから倍率を掛けます。
 3. 出たら記録の値に戻し、記録を消します。
-4. componentが終わるときは、中に残っている体の速さも戻します。
+4. componentが終わるときは、中に残っているキャラクターの速さも戻します。
 
-このサンプルは「借りて返す」形です。変える側が元の値を持ち、返す道を全部用意します。返す道は退出イベントと`OnEndSimulation`の2つで、どちらも同じ記録を読みます。
+速さを変える側が元の値を覚え、戻す所まで受け持ちます。戻すきっかけは退出イベントと`OnEndSimulation`の2つで、どちらも同じ記録を読みます。
 
 ## 解説
 ### 元の速さをstructで記録する
@@ -80,15 +80,15 @@ speed_record := struct:
     Locomotion:fort_locomotion_component
     RunSpeed:float
 ```
-戻す値を固定（たとえば550）にすると、ほかの仕掛けで変えた速さが消えてしまいます。入った時点の値を覚えて、それを返します。
+戻す値を固定（たとえば550）にすると、ほかの仕掛けで変えた速さが消えてしまいます。入った時点の値を覚えて、その値に戻します。
 
-`RunSpeed`には入った時点の数値が写るので、後から速さを変えても記録は変わりません。一方`Locomotion`はcomponentへの参照です。`struct`をコピーしても同じcomponentを指すので、mapから取り出した記録でその体を操作できます（[struct](../../verse-language/struct.md)）。
+`RunSpeed`には入った時点の数値がコピーされるので、後から速さを変えても記録は変わりません。一方`Locomotion`はcomponentへの参照です。`struct`をコピーしても同じcomponentを指すので、mapから取り出した記録でそのキャラクターを操作できます（[struct](../../verse-language/struct.md)）。
 
-### 鍵は人ではなく体
+### キーは人ではなくキャラクター
 ```verse
     var Records:[entity]speed_record = map{}
 ```
-範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。人で覚えると、退出イベントが来なかったときに前の体の記録が残り、次に入ったときに「もう覚えている」と飛ばされます。体を鍵にすれば、新しい体は新しい記録になります。
+範囲の中で倒れて復帰すると、キャラクターは別のentityになり、速さも元に戻ります（[人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)）。人をキーにすると、退出イベントが来なかったときに前のキャラクターの記録が残り、次に入ったときに「もう覚えている」と飛ばされます。キャラクターをキーにすれば、復帰した後は新しい記録になります。
 
 ### 二重に掛けないことと、記録してから掛けること
 ```verse
@@ -97,19 +97,19 @@ speed_record := struct:
             not Records[Other]
         then:
 ```
-入場イベントが同じ体で2回来たとき、そのまま処理すると変えた後の値を「元の速さ」として上書きしてしまいます。`not Records[Other]`が、それを防ぐ条件です。
+入場イベントが同じキャラクターで2回来たとき、そのまま処理すると変えた後の値を「元の速さ」として上書きしてしまいます。`not Records[Other]`が、それを防ぐ条件です。
 
 `set Records[Other] = Record`を`then`の中の`if`にしているのは、書けたときだけ速さを変えるためです。記録の無いまま速くなると、戻す手がかりがありません。
 
-### mapの作り直しで、いない体も掃除する
+### mapの作り直しで、もういないキャラクターの記録も消す
 ```verse
         for (Key -> Value : Records, Key <> Body, Key.IsInScene[]):
             if (set Kept[Key] = Value) {}
 ```
-ここで使えるmapにはキーを消す書き方が無いので、残す分だけを新しいmapに入れます（[map](../../verse-language/map.md)）。範囲の中で倒れたとき、v44.10のセッションでは退出イベントが届きました。届かなかった体の記録も残らないように、「シーンにいる」も条件にしています。外れた要素には何もしないため、判定は`for`の条件に置き、mapへの書き込みだけを本体にします。安い比較を先に書いています。
+ここで使えるmapにはキーを消す書き方が無いので、残す分だけを新しいmapに入れます（[map](../../verse-language/map.md)）。範囲の中で倒れたとき、v44.10のセッションでは退出イベントが届きました。届かなかったキャラクターの記録も残らないように、「シーンにいる」も条件にしています。外れた要素には何もしないため、判定は`for`の条件に置き、mapへの書き込みだけを本体にします。処理の軽い比較を先に書いています。
 
-### 終了時にも返す
-`OnEndSimulation`では、サブスクライブを解除してから、シーンに残っている体の速さを戻します。これが無いと、範囲のentityが消えた瞬間に中にいた人は、変わった速さのまま残ります。サブスクライブは自動では外れないので、`cancelable`を持っておいて解除します（[サブスクライブの寿命](../01_VerseLanguage/SubscriptionLifecycle.md)）。
+### 終了時にも戻す
+`OnEndSimulation`では、サブスクライブを解除してから、シーンに残っているキャラクターの速さを戻します。これが無いと、範囲のentityが消えた瞬間に中にいた人は、変わった速さのまま残ります。サブスクライブは自動では外れないので、`cancelable`を持っておいて解除します（[Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)）。
 
 ## 置き方
 

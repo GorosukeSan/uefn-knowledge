@@ -20,9 +20,9 @@ Scene Graph Inputでは、`player_input.Subscribe(entity, 優先度)`でサブ�
 | 宣言 | 内容 |
 |---|---|
 | `player_input.Subscribe<public>(E:entity, Priority:rational)<transacts>:cancelable` | Eにこのプレイヤーの入力の`input_event`を届けます。Priorityの大きい順に配り、同じPriorityはサブスクライブした順です。cancelするまで続きます。Eがシーンの外にいる間は届かず、戻ればサブスクライブし直さなくても届きます |
-| `player_input.AddMapping<public>(InputMapping)<transacts>:cancelable` | input_mappingを有効にします。呼ぶたびに1つ保持して、全部の保持が外れるまで有効のままです。cancelで外れるのは、その呼び出しの分だけです。`RemoveInputMapping`では、この保持は外れません |
+| `player_input.AddMapping<public>(InputMapping)<transacts>:cancelable` | input_mappingを有効にします。呼んだ回数を数えていて、すべてcancelされるまで有効のままです。cancelで外れるのは、その呼び出しの分だけです。`RemoveInputMapping`では、この分は外れません |
 | `input_event(t) := class<epic_internal>(scene_event)` | `Player`、`Action:input_action(t)`、`Value:t`、`Phase:input_evaluation_phase`、`ElapsedSeconds` |
-| `logic_input_event` / `float_input_event` / `vector_input_event` | 受けるときはこの3つにキャストします。総称の`input_event(t)`には直接マッチできません |
+| `logic_input_event` / `float_input_event` / `vector_input_event` | 受けるときはこの3つにキャストします。ジェネリックな`input_event(t)`には、直接キャストできません |
 | `input_evaluation_phase` | `BeginDetect` → `DetectionOngoing` → `TriggerActivation`または`CancelActivation` → `EndDetect`の順です（ほとんどの「押したら」はTriggerActivationです） |
 | `InputPriorities` | `Modal`（確認ダイアログ）> `Menu`（ポーズ・インベントリ等）> `HUD`（ラジアルメニュー・クイックスロット）> `Game`（ゲーム操作。最低）。間が広く取ってあるので、自分の優先度を挟めます |
 
@@ -50,7 +50,7 @@ menu_input_component<public> := class<final_super>(component):
     HandlePress(Player:player):void =
         Close()
 
-    # 呼ぶ側: メニューを開く処理から呼ぶ。サブスクライブと mapping の保持を取る
+    # 呼ぶ側: メニューを開く処理から呼ぶ。サブスクライブして mapping を有効にする
     Open<public>(Player:player):void =
         if (Input := GetPlayerInput[Player], Mapping := MenuMapping?):
             set Subs = array{Input.Subscribe(Entity, InputPriorities.Menu), Input.AddMapping(Mapping)}
@@ -63,7 +63,7 @@ menu_input_component<public> := class<final_super>(component):
 ```
 （型チェック済み・v44.00）
 
-メニューを開くときにサブスクライブしてmappingを取り、閉じるときに両方cancelする例です。押されたら`OnReceive`がtrueを返してconsumeするので、下の優先度には届きません。
+メニューを開くときにサブスクライブしてmappingを有効にし、閉じるときに両方cancelする例です。押されたら`OnReceive`がtrueを返してconsumeするので、下の優先度には届きません。
 
 サブスクライブと`AddMapping`はcancelableを返すので、開いている間だけ持っておきます。閉じるときや終了のときにCancelしてください（[サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)と同じ扱いです）。
 
@@ -81,13 +81,13 @@ consumeしても、移動やジャンプのようなFortnite側の操作は止�
 
 ### 4. 公式ドキュメントの補足
 
-まず**consumeは、1つのイベント（1つのphase）にだけ効きます。** `TriggerActivation`をconsumeしても、同じ押下の他のphaseは下の優先度に届きます。完全に塞ぎたい場合は、全phaseをconsumeしてください。
+まず**consumeは、1つのイベント（1つのphase）にだけ効きます。** `TriggerActivation`をconsumeしても、同じ1回の入力の他のphaseは下の優先度に届きます。完全に止めたい場合は、全phaseをconsumeしてください。
 
 consumeしたイベントは、`GetInputEvents`のdelegateにも届きません。押した・離したで状態を持つ処理がある場合は、`EndDetect`をconsumeしないでください。
 
-**押下1回で1度だけ反応したい場合は、`BeginDetect`です。** `Character.Jump`の`TriggerActivation`は、押したとき（`Value`がtrue）と離したとき（false）の2回来ます。ライフサイクルは`BeginDetect`で始まり、発動した場合は`EndDetect`、しなかった場合は`CancelActivation`で終わります。
+**1回押すごとに1度だけ反応したい場合は、`BeginDetect`です。** `Character.Jump`の`TriggerActivation`は、押したとき（`Value`がtrue）と離したとき（false）の2回来ます。入力は`BeginDetect`で始まり、発動すると`TriggerActivation`、しなければ`CancelActivation`が届きます。どちらの場合も、最後は`EndDetect`で終わります。
 
-**`AddMapping`の最後の保持をcancelすると、そのmappingはプレイヤーから外れます。** 標準の`Character.TraversalMapping`も同じで、外すと移動もジャンプもできなくなります。`Character`モジュールのmappingの保持は、プレイ中は外さないでください。
+**`AddMapping`のcancelableをすべてcancelすると、そのmappingはプレイヤーから外れます。** 標準の`Character.TraversalMapping`も同じで、外すと移動もジャンプもできなくなります。`Character`モジュールのmappingは、プレイ中は外さないでください。
 
 mappingの中の、**名前の無いアクションのイベントも来ます。** 必ず`Event.Action`を確かめて振り分けてください。mappingの優先度は設定できません。
 
@@ -107,7 +107,7 @@ Fortniteの標準操作でだけ有効なアクションは、そのアクショ
 
 公開する島で、Scene Graph Inputを前提にUIの入力を組まないようにしましょう。consumeすればFortniteの操作も止まる、と考えるのも誤りです。
 
-入力アクションを`=`で比べて振り分けるのは避けてください。`AddMapping`のcancelableを捨てて、`RemoveInputMapping`で外そうとしても、保持は外れません。
+入力アクションを`=`で比べて振り分けるのは避けてください。`AddMapping`のcancelableを捨てて、`RemoveInputMapping`で外そうとしても、mappingは有効のままです。
 
 ## 関連
 - [サブスクライブとcancelableの管理](SubscriptionAndCancelables.md)

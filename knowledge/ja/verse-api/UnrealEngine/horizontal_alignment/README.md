@@ -8,7 +8,7 @@
 | `Center` | 中央。スロットで省いたときの値 | 見出し、ボタンの文字 |
 | `Left` | 左端 | 一覧の項目名 |
 | `Right` | 右端 | 数値 |
-| `Fill` | 幅いっぱいに広げる | 下地、一覧の行 |
+| `Fill` | 幅いっぱいに広げる | 背景、一覧の行 |
 
 [stack_box_slot](../stack_box_slot/README.md)・[overlay_slot](../overlay_slot/README.md)・[button_slot](../button_slot/README.md)の`HorizontalAlignment`に渡します。[canvas_slot](../canvas_slot/README.md)では使わず、`Alignment`の数値で決めます。
 

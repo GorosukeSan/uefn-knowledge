@@ -6,7 +6,7 @@
 ## 軸の向きと単位
 位置や距離として使うときの単位はcmです。`vector3{Forward := 300.0}`は「前へ3m」で、書かなかった成分は0になります。右はLeftのマイナス、下はUpのマイナスで表します。
 
-| `/Verse.org`の成分 | エディターや旧来のAPIのX・Y・Z |
+| `/Verse.org`の成分 | エディタや古いAPIのX・Y・Z |
 | --- | --- |
 | `Forward` | X |
 | `Left` | Yの符号を逆にした値 |
@@ -135,7 +135,7 @@ vector3<native><public> := struct<concrete><computes><persistable><uht_comparabl
 | `A + B`、`A - B`、`-A` | 成分ごとの和・差・符号の反転 |
 | `V * 2.0`、`2.0 * V`、`V / 2.0` | 長さを変える |
 | `V * Rotation` | 向きを回す（[operator'*'](../SpatialMath/operator_mul.md)） |
-| `V * Transform` | 大きさ・回転・移動を順に当てる |
+| `V * Transform` | 大きさ・回転・移動を順に適用する |
 | [`V.MakeUnitVector()`](MakeUnitVector.md) | 向きはそのままで、長さを1にする |
 | `V.Length()`、`V.LengthSquared()` | 長さ、長さの2乗 |
 | `V.LengthForwardLeft()`、`V.LengthSquaredForwardLeft()` | 高さを無視した長さ、その2乗 |

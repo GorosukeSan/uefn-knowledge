@@ -3,10 +3,10 @@
 > 要約: AIがMCPのツール名や引数を推測して動かない、という人向けに、スキーマをファイルに保存して、それを読んでから書くやり方を紹介します。
 > 対象: UEFN v44.00
 
-## 名前や引数は版で変わります
-Toolsetの顔ぶれや引数は、バージョンで変わります。v43.10からv44.00では、ツールを持つツールセットが62から97になりました。ツールは854から1429（追加940、削除365、引数変更22）で、主なツールセットの名前も変わっています（[MCPでできること / できないこと](McpCapabilityMatrix.md)の「ツールセットの地図」）。
+## 名前や引数はバージョンで変わります
+ツールセットの種類や引数は、バージョンで変わります。v43.10からv44.00では、ツールを持つツールセットが62から97になりました。ツールは854から1429（追加940、削除365、引数変更22）で、主なツールセットの名前も変わっています（[MCPでできること / できないこと](McpCapabilityMatrix.md)の「役割ごとのツールセット」）。
 
-そのため、AIがTool名や引数を推測して書くと動きません。それと、VerseフィールドはPythonの`get_editor_property`では読めないので、こちらも注意してください。
+そのため、AIがツール名や引数を推測して書くと動きません。それと、VerseフィールドはPythonの`get_editor_property`では読めないので、こちらも注意してください。
 
 ## スキーマを保存して使う
 
@@ -32,23 +32,23 @@ if unreal.ToolsetRegistry.is_available():
     # 固定パスへ一時ファイル経由で保存（保存先の制限は [AutomationToolSecurity](AutomationToolSecurity.md)）
 ```
 
-これはv43.00で使える経路です。v44.00では、MCPの入口のツールで取れます。
+これはv43.00で使える方法です。v44.00では、MCPの入口のツールで取れます。
 
 取得した一覧は、決まったパスのJSONに保存します。自分用の一覧ファイルの例だと、項目はtoolset / tool / access / args / descです。describeの生の応答も、別に残しておきます。
 
-変更系のスクリプトは、必ずこのJSONを読み込んでから実装します。なければ、先にカタログの取得を要求するようにします。
+変更系のスクリプトは、必ずこのJSONを読み込んでから実装します。なければ、先に一覧の取得を求めて止まるようにします。
 
-そしてUEFNを更新するたびに取り直して、前の版との差分（追加・削除・引数の変化）を自分用のメモに出します。差分に出たツール名で手元の資料をgrepして、書き換えてあげてください。
+そしてUEFNを更新するたびに取り直して、前のバージョンとの差分（追加・削除・引数の変化）を自分用のメモに出します。差分に出たツール名で手元の資料をgrepして、書き換えてあげてください。
 
 数えるときは、少し注意です。`list_toolsets`の応答は説明文に箇条書きを含むことがあり、「`- `で始まる行」を数えるとツールセットの数が多めに出ます。ツールを持つツールセットの数で数えましょう。
 
-v44.00で読み方が分かれやすいのは、次の点です。
+v44.00で間違えやすいのは、次の点です。
 
 - `access`はread / write / executeの3種です。executeは、ビルド、セッション、PCGの実行、プロジェクトの開閉などの非同期の処理に多いです。
 - 説明文は、日本語に訳されたものと英語のままのものが混ざります（エディタの表示言語によります）。名前で探して、説明文の言語に頼らないようにします。
 - 説明文で別のツールセット（例は`SlateInspectorToolset`）を案内していても、一覧にそのツールセットがないことがあります。
 
-### UEFN内PythonからToolsetを実行
+### UEFN内Pythonからツールセットを実行
 v44.00では、`execute_python`の中から`call_tool`で他のツールを呼びます（`PythonScriptingTools`の説明文。依存する呼び出しをつないで、大きな結果を返す前に絞る用途です）。書き方の細部は、会話の最初に`read_me`を読んで確かめてください。
 
 v43.xでは、エンジン同梱の`toolset_registry`パッケージの`execute_tool(toolset, tool, arguments)`で呼べます。下は、v43.xで動かした形です。
@@ -74,7 +74,7 @@ importに失敗したら、MCP ToolsetsとPython Editor Scriptingが有効かを
 
 v43.xでは、`execute_python`の中で`r = await toolset_registry.execute_tool(<toolset>, <tool>, <dict>)`をトップレベルに書けました。`DeviceToolset.SetDeviceProperty`などの変更系も通り、デッドロックしませんでした。
 
-v43.00で見えた新しいToolsetは、次のようなものでした。`PCGToolset` / `PCGSpatialToolset`、SpatialProfiler / Insights、`animation_toolset.*`（Sequencer）、`MetaSoundAuthoringToolset`、`SceneCaptureToolset`、カーブアトラス、`FortPlayerToolset`、`PrefabToolset`です。IKリターゲッターのToolsetは、v43.00の一覧にありません。
+v43.00で見えた新しいツールセットは、次のようなものでした。`PCGToolset` / `PCGSpatialToolset`、SpatialProfiler / Insights、`animation_toolset.*`（Sequencer）、`MetaSoundAuthoringToolset`、`SceneCaptureToolset`、カーブアトラス、`FortPlayerToolset`、`PrefabToolset`です。IKリターゲッターのツールセットは、v43.00の一覧にありません。
 
 Verseフィールドを読みたいときは、ツールを経由します。v44.00では、componentやデバイスの`Script`サブオブジェクトを`ObjectToolset.GetProperties`に渡します（[MCPでできること / できないこと](McpCapabilityMatrix.md)）。
 
@@ -83,7 +83,7 @@ Verseフィールドを読みたいときは、ツールを経由します。v44
 ## やりがちな失敗
 - 外部の資料や古いメモのツール名で実装する。
 - スキーマのJSONを更新しないまま、UEFNを更新して使い続ける。
-- 入口のツール名（`describe_toolset`など）を古い版のまま固定したクライアントを使い続ける。
+- 入口のツール名（`describe_toolset`など）を古いバージョンのまま固定したクライアントを使い続ける。
 
 ## 関連
-- [UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)、[MCPでできること / できないこと](McpCapabilityMatrix.md)、[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)
+- [UEFN内PythonとMCPのデッドロック回避](PythonMcpDeadlockAvoidance.md)、[MCPでできること / できないこと](McpCapabilityMatrix.md)、[自動化ツール・GUIを安全に作るためのルール](AutomationToolSecurity.md)

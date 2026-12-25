@@ -25,7 +25,7 @@ then:
 - `if (A > 0)` with no body is V3100. Calling a `<decides>` function as `G(A)` is V3511.
 - `<suspends>` functions cannot be called (V3512); they can in then.
 - A function with only `<decides>` is no_rollback and cannot be called ([decides](decides.md)).
-- A `set` in the condition requires the enclosing function to be `<transacts>`.
+- A `set` in the condition requires the enclosing function to have the `<transacts>` effect. A function with no specifier has it by default; a `<computes>` or `<reads>` function gives V3512.
 
 ### Rollback
 - When the condition fails, every `set` in it (arrays and maps included) is undone.

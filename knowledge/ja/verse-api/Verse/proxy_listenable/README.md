@@ -32,7 +32,7 @@ score_component<public> := class<final_super>(component):
 ## 動きと注意点
 - `Subscribe`が返す`cancelable`で、いつもどおり外せます。外したあとは届きません（v44.00）。
 - 包んだ物をさらに包んでも、元の`Signal`は1回だけ届きました（v44.00）。
-- アップロードの版がv43.00以降の島で使えます。
+- アップロードのバージョンがv43.00以降の島で使えます。
 
 ## 宣言
 ```verse

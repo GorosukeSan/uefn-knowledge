@@ -1,6 +1,6 @@
 # Perception API（Scene Graph の視覚・聴覚・触覚。v44.00 では experimental）
 
-> 要約: NPCの「見る・聞く・触れる」を距離計算で自作している人向けに、Perception APIの使い方と、検出されない条件やv44.00の破壊的な変更を紹介します。experimentalなので、使った島は公開できません。
+> 要約: NPCの「見る・聞く・触れる」を距離計算で自作している人向けに、Perception APIの使い方と、検出されない条件やv44.00で互換性がなくなった書き方を紹介します。experimentalなので、使った島は公開できません。
 > 対象: UEFN v44.00
 
 ## 何ができるのか
@@ -17,11 +17,11 @@ v43.10で新しく追加された、experimentalの機能です。同じ範囲�
 
 まず言葉を整理します。**emitter**は感じられる側のcomponentで、たとえば`sight_emitter_component`です。**detector**は感じる側のcomponentで、**receiver**はdetectorにサブスクライブしたentityです。
 
-**represented entity**は、検出された「本体」を表します。普通はemitter自身のentityです。持っている銃が持ち主として扱われる、のように別のentityも指せます。
+**represented entity**は、検出された「本体」を表します。普通はemitter自身のentityです。銃のemitterが持ち主を指すように、別のentityにもできます。
 
 流れは、「detectorにフィルター付きでサブスクライブする → 検出が起きるとイベントが来る」だけです。detectorはサブスクライブされるまで何もしません。emitterは、そのentityがシーンに入ったときに登録されます。
 
-届くイベントは`sense_detection_event`の派生で、`DetectedEntity`と`DetectionState`を持っています。`DetectionState`は、**Active（検出が始まった）/ Inactive（終わった）/ Instant（一瞬だけ）**の3つです。`sense_detection_state`はopenなenumなので、`case`には`_`の節が必要です。
+届くイベントは`sense_detection_event`の派生で、`DetectedEntity`と`DetectionState`を持っています。`DetectionState`は、**Active（検出が始まった）/ Inactive（終わった）/ Instant（一瞬だけ）**の3つです。`sense_detection_state`はopenなenumなので、`case`には`_`の場合も必要です。
 
 使い方は次の3通りです。
 
@@ -84,19 +84,19 @@ watcher_component<public> := class<final_super>(component):
 
 `HalfAngle`（ラジアン）と`Range`（cm）には**デフォルト値がありません**。Verseで作るときは必ず渡してください。
 
-ActiveからInactiveになる前に足す余裕の`HysteresisAngle`と`HysteresisRange`、内側を検出しない`NearClipRadius`は、デフォルトが0です。
+検出が終わる範囲に余裕を持たせる`HysteresisAngle`と`HysteresisRange`、指定した距離より内側を検出しない`NearClipRadius`は、デフォルトが0です。
 
-`HalfAngle`の上限は、v44.00で`pi/2`から`pi`になりました。`pi/2`を超えると、円錐が検出器の後ろまで回ります。以前は`pi/2`に丸められていたので、大きい値を入れていた場合は視野が広がります。
+`HalfAngle`の上限は、v44.00で`pi/2`から`pi`になりました。`pi/2`を超えると、見える範囲がdetectorの後ろ側まで広がります。以前は`pi/2`に丸められていたので、大きい値を入れていた場合は視野が広がります。
 
 ### 5. 聴覚（`hearing_emitter_component` / `hearing_detector_component`）
 
-聞こえ方は2種類あります。受動は、`PassiveEmissionEnabled`がtrueのemitterが、重なっているdetectorに聞こえ続ける形です。重なり始めでActive、離れるとInactiveになります。
+聞こえ方は2種類あります。1つは、`PassiveEmissionEnabled`がtrueのemitterが、重なっているdetectorにずっと聞こえ続ける形です。重なり始めでActive、離れるとInactiveになります。
 
-パルスは、`Emit(hearing_data)`を呼んだ瞬間に重なっている全detectorへ、Instantを1回送ります。受動がfalseでも使えます。
+もう1つは、`Emit(hearing_data)`を呼んだ瞬間だけ聞こえる形です。そのとき重なっている全detectorへ、Instantを1回送ります。`PassiveEmissionEnabled`がfalseでも使えます。
 
-detectorは`mesh_component`のあるentityに置きます。そのメッシュの形が、そのまま聞こえる範囲です。重なりだけのコリジョンプリセットで足ります。
+detectorは`mesh_component`のあるentityに置きます。そのメッシュの形が、そのまま聞こえる範囲です。コリジョンプリセットは、重なり（Overlap）だけのもので大丈夫です。
 
-`PassiveEmissionLoudness`にはデフォルト値がありません。`PassiveEmissionEnabled`はエディタで編集できず、デフォルトはfalseです。受動で鳴らしたい場合は、作った後にVerseからtrueにしてあげます。
+`PassiveEmissionLoudness`にはデフォルト値がありません。`PassiveEmissionEnabled`はエディタで編集できず、デフォルトはfalseです。ずっと聞こえるようにしたい場合は、作った後にVerseからtrueにしてあげます。
 
 ### 6. 触覚（`touch_emitter_component` / `touch_detector_component`）
 
@@ -104,37 +104,37 @@ detectorのメッシュが、`touch_emitter_component`を持つentityかその�
 
 `Meshes`を空にすると、自分のentityの`mesh_component`を使います。乗り物のように複数のメッシュを見たい場合は、`Meshes`に並べます。
 
-注意点として、公式ドキュメントでは、**v43.10 / v44.00では、プレイヤーとNPCのキャラクターは触覚で検出できません。** Scene Graphの衝突イベントを出さないためです。keyframeで動かしたentityも、衝突イベントを出しません。
+注意点として、**v43.10 / v44.00では、プレイヤーとNPCのキャラクターは触覚で検出できません**（公式ドキュメント）。Scene Graphの衝突イベントを出さないためです。keyframeで動かしたentityも、衝突イベントを出しません。
 
 コインに触れたら取る、という使い方では、コインを消すとInactiveが来ます。これを無視する分岐を書いておきましょう。
 
-### 7. 自作の空間の感覚の規則
+### 7. 空間の感覚を自作するときの決まり
 
-emitterは`OnBeginSimulation`で`RegisterEmitter[]`を呼び、返ってきたcancelableを`OnEndSimulation`でcancelします。detectorは最初にサブスクライブされたときに`RegisterDetector[]`を呼び、最後の1人が解除したらcancelします。
+emitterは`OnBeginSimulation`で`RegisterEmitter[]`を呼び、返ってきたcancelableを`OnEndSimulation`でcancelします。detectorは最初にサブスクライブされたときに`RegisterDetector[]`を呼び、最後のサブスクライブが解除されたらcancelします。
 
-登録が失敗するのは、すでに同じ役で登録済みの場合、実装者がcomponentでない場合、エディタのビューポートのようにゲームが動いていない場合です。成功したときだけ保持して、失敗したら後で再試行できるようにしておきます。
+登録が失敗するのは、すでに同じ役割で登録済みの場合、実装したクラスがcomponentでない場合、エディタのビューポートのようにゲームが動いていない場合です。成功したときだけ保持して、失敗したら後で再試行できるようにしておきます。
 
 detectorは`EmitterType`を宣言します。その型か派生型のemitterを、すべて感じます。
 
-ここで気を付けたいのが、**`OnSpatialChange`はトランザクションの中で走るので、`SendDown`を呼べない**ことです。ここでは記録だけして、detectorの`OnSimulate`のループで配ります。
+ここで気を付けたいのが、**`OnSpatialChange`はトランザクションの中で実行されるので、`SendDown`を呼べない**ことです。ここでは記録だけして、detectorの`OnSimulate`のループで送ります。
 
-登録は、必ず`OnEndSimulation`でcancelしてください。しないと、返すべきInactiveを出す相手がいなくなります。
+登録は、必ず`OnEndSimulation`でcancelしてください。しないと、検出が終わったことを知らせるInactiveが送られないままになります。
 
-### 8. v44.00のhandle化（破壊的）
+### 8. v44.00のhandle化（以前のコードと互換性なし）
 
 v44.00で、イベントが持つentityとcomponentの参照がhandle型になりました。`DetectedEntity`は`entity_handle`なので、`Event.DetectedEntity.GetEntity[]`でentityを取ります。
 
 イベントの`Emitter`は`component_handle`、`Detector`は`sight_detector_handle`などのhandleです。componentは`Event.Emitter.GetComponent[]`で取ります。
 
-検出中のデータは、イベントの`Detector`ハンドルに聞きます。`Event.Detector.GetCurrentSightData[Event.Emitter]`のような形で、検出が終わっていれば失敗します。後で聞きたい場合は、両方のhandleを持っておいてください。
+検出中のデータは、イベントの`Detector`のhandleから読みます。`Event.Detector.GetCurrentSightData[Event.Emitter]`のような形で、検出が終わっていれば失敗します。後で読みたい場合は、両方のhandleを持っておいてください。
 
 emitterの`GetRepresentedEntity`は`entity_handle`を返します。オーバーライドするときは、`MakeEntityHandle(Target)`で包んであげます。
 
 ## やりがちな失敗
 
-メッシュの無いemitterとdetectorは互いを検出しないので、そこを思い込まないようにしましょう。触覚でプレイヤーやNPCの接触を取るのも、v44.00では効きません。`OnSpatialChange`の中で`SendDown`するのも避けてください。
+メッシュの無いemitterとdetectorは、互いを検出しません。触覚でプレイヤーやNPCの接触を取ることも、v44.00ではできません。`OnSpatialChange`の中で`SendDown`するのも避けてください。
 
-もう一つ、v43.xの書き方のままv44.00に上げるのも危険です。`DetectedEntity`をそのままentityとして使う書き方や、detectorのcomponentに現在のデータを聞く書き方が当てはまります。
+もう一つ、v43.xの書き方のままv44.00に上げるのも危険です。`DetectedEntity`をそのままentityとして使う書き方や、detectorのcomponentに現在のデータを問い合わせる書き方が当てはまります。
 
 ## 関連
 - [npc_behaviorを使わないNPCの目・耳・足・頭脳](CustomNpcPerception.md)

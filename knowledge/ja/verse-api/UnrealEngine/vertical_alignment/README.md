@@ -8,7 +8,7 @@
 | `Center` | 中央。スロットで省いたときの値 | アイコンと文字を並べた行 |
 | `Top` | 上端 | 高さの違うカードを並べるとき |
 | `Bottom` | 下端 | 大きい数字の横の単位 |
-| `Fill` | 高さいっぱいに広げる | 下地、縦の区切り線 |
+| `Fill` | 高さいっぱいに広げる | 背景、縦の区切り線 |
 
 使う場所は[horizontal_alignment](../horizontal_alignment/README.md)と同じです。
 

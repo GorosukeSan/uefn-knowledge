@@ -64,7 +64,7 @@ coin_component<public> := class<final_super>(component):
                 if (Agent := Other.GetComponent[possessable_component].Agent?):
                     Total := Bank.Add(Agent, Value)
                     Print("コイン: {Total}")
-                    # 取れない間は、見た目と当たりを消す
+                    # 取れない間は、見た目と当たり判定を消す
                     set Mesh.Visible = false
                     set Mesh.Queryable = false
                     defer:
@@ -75,18 +75,18 @@ coin_component<public> := class<final_super>(component):
 
 ## 全体の流れ
 1. `coin_component`がメッシュへの重なりを`Await`で待ちます。
-2. 重なった相手がプレイヤーの体なら、親の`coin_bank_component`に「この人に足して」と頼みます。
-3. 見た目と当たりを消して`RespawnSeconds`だけ待ち、元に戻して1に戻ります。
-4. 抜けた人の枚数は、銀行役が`PlayerRemovedEvent`で消します。
+2. 重なった相手がプレイヤーの体なら、親の`coin_bank_component`の`Add`を呼んで、その人の枚数を増やします。
+3. 見た目と当たり判定を消して`RespawnSeconds`だけ待ち、元に戻して1に戻ります。
+4. 抜けた人の枚数は、`coin_bank_component`が`PlayerRemovedEvent`で消します。
 
-componentを2つに分けているのは、寿命の違う2つの仕事があるからです。「取られて消えて戻る」はコイン1枚ごとの話で、「誰が何枚持っているか」はコイン全部で1つの話です。枚数をコインの中に持たせると、置いた数だけ別々の帳簿ができて、合計が分からなくなります。
+componentを2つに分けているのは、受け持つ範囲の違う2つの処理があるからです。「取られて消えて戻る」はコイン1枚ごとの話で、「誰が何枚持っているか」はコイン全部で1つの話です。枚数をコインの中に持たせると、置いた数だけ枚数の記録が分かれてしまい、合計が分からなくなります。
 
 ## 解説
-### 枚数の鍵は体ではなく人にする
+### 枚数は、体ではなく人をキーにして持つ
 ```verse
     var Coins<private>:[agent]int = map{}
 ```
-`agent`は「その人」で、キャラクターのentityは「今の体」です。体は復帰すると別の物になるので、体を鍵にすると倒されたあとに0枚から数え直しになります。持ち物や点数のように人に付いていくものは`agent`を鍵にします。重なったentityから`possessable_component`の`Agent?`をたどるのは、そのためです。
+`agent`は「その人」で、キャラクターのentityは「今の体」です。体は復帰すると別の物になるので、体をキーにすると倒されたあとに0枚から数え直しになります。持ち物や点数のように人に付いていくものは`agent`をキーにします。重なったentityから`possessable_component`の`Agent?`をたどるのは、そのためです。
 
 ### 3つの前提は1つのifにまとめる
 ```verse
@@ -96,29 +96,29 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
             Bank := Parent.GetComponent[coin_bank_component]
         then:
 ```
-どれが欠けても「このコインは働かない」で扱いが同じなので、ネストせずに並べています。後ろの行は前の束縛を使えます。裏を返すと、置き方を間違えてもエラーは出ず、ただ反応しないコインになります。原因を分けて知りたい段階では、`if`を分けてそれぞれの`else`で`Print`します。
+どれが欠けても「このコインは反応しない」で扱いが同じなので、ネストせずに並べています。後ろの行では、前の行で定義した変数を使えます。裏を返すと、置き方を間違えてもエラーは出ず、ただ反応しないコインになります。原因を分けて知りたい段階では、`if`を分けてそれぞれの`else`で`Print`します。
 
 ### 取られている間は、待たないことで重複を防ぐ
 ```verse
             loop:
                 Other := Mesh.EntityEnteredEvent.Await()
 ```
-`Subscribe`で受ける書き方だと、「いま取られている最中か」という印を自分で持つことになります。`Await`のループなら、`Sleep`している間は次の重なりを待っている人がいないので、印が要りません。`Await`が返ってから`Sleep`に入るまでに中断する式は無く、その間に別の人のぶんが処理されることもありません。
+`Subscribe`で受ける書き方だと、「いま取られている最中か」というフラグを自分で持つことになります。`Await`のループなら、`Sleep`している間は次の重なりを待っている人がいないので、フラグが要りません。`Await`が返ってから`Sleep`に入るまでに待つ処理は無いので、その間に別の人の分が処理されることもありません。
 
-`Await`は「待ち始めた後の通知」だけを受け取ります（[eventの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。ここでは取りこぼしが都合よく働いていますが、取りこぼせない通知にこの形は使えません。
+`Await`は「待ち始めた後の通知」だけを受け取ります（[eventの意味](../01_VerseLanguage/EventAndTaskSemantics.md)）。ここでは取りこぼしても困りませんが、取りこぼせない通知にこの形は使えません。
 
-`loop`は`OnSimulate`の中にあるので、componentのシミュレーションが終わると一緒に取り消されます。解除のコードが要るのは、`Subscribe`した銀行役の側だけです。
+`loop`は`OnSimulate`の中にあるので、componentのシミュレーションが終わると一緒に取り消されます。解除のコードが要るのは、`Subscribe`した`coin_bank_component`の側だけです。
 
 ### entityは残して、見た目と当たりだけを切る
 ```verse
                     set Mesh.Visible = false
                     set Mesh.Queryable = false
 ```
-復活させたいので、entityはシーンから外しません。外すと、復活を待っているこの`OnSimulate`自身が止まってしまいます。`Visible`だけを切ると、見えないコインに当たりが残ります。`Queryable`を切ると入退場のイベントも止まるので、この2行はいつも組で書きます。
+復活させたいので、entityはシーンから外しません。外すと、復活を待っているこの`OnSimulate`自身が止まってしまいます。`Visible`だけをオフにすると、見えないコインに当たり判定が残ります。`Queryable`をオフにすると入退場のイベントも止まるので、この2行はいつも一緒に書きます。
 
 戻す2行は`defer`に入れています。`Sleep`の途中でシミュレーションが終わっても、消えたままのコインを残さないためです（[defer](../../verse-language/defer.md)）。
 
-### mapの読み書きは、失敗する式として扱う
+### mapの読み書きは、失敗する可能性がある式として扱う
 ```verse
         NewTotal := GetCoins(Agent) + Amount
         if (set Coins[Agent] = NewTotal) {}
@@ -126,21 +126,21 @@ componentを2つに分けているのは、寿命の違う2つの仕事がある
 ```
 `set Coins[Agent] = …`は失敗する可能性がある式なので、`if`のような失敗コンテキストが必要です（外に書くとV3512。[map](../../verse-language/map.md)）。読む側も、持っていない人の`Coins[Agent]`は失敗するので、`GetCoins`の`or 0`でデフォルト値をここ1か所に決めています。
 
-`Add`が増えた後の枚数を返すので、呼んだ側は引き直さずに表示に使えます。`Add`にはエフェクト指定子が無いため、`if`の条件や`<decides>`の関数からは呼べません。「足せたら次へ」のように条件に並べたくなったら、`<transacts>`を付けます。
+`Add`が増えた後の枚数を返すので、呼んだ側は枚数を取得し直さずに表示に使えます。`Add`にはエフェクト指定子が無いため、`if`の条件や`<decides>`の関数からは呼べません。「足せたら次へ」のように条件に並べたくなったら、`<transacts>`を付けます。
 
 ### 抜けた人の分は、残す人だけで作り直す
 ```verse
         for (Agent -> Count : Coins, Agent <> Leaving):
             if (set Rest[Agent] = Count) {}
 ```
-抜けた人の行には何もしないので、条件は`for`の括弧に書きます。イベントが渡す`Leaving`は`player`で、mapの鍵は`agent`ですが、`player`は`agent`の派生なので、変換せずに`<>`で比べられます。
+抜けた人の要素には何もしないので、条件は`for`の括弧に書きます。イベントが渡す`Leaving`は`player`で、mapのキーは`agent`ですが、`player`は`agent`の派生なので、変換せずに`<>`で比べられます。
 
 ## 置き方
 1. 空のentityを作り（名前は`Coins`など）、`coin_bank_component`を付けます。
 2. その子にコインのentityを作り、`mesh_component`と`coin_component`を付けます。
-3. コインのメッシュは、当たりのプロファイルが重なり（Overlap）のものを使います。
+3. コインのメッシュは、コリジョンプロファイルがOverlapのものを使います。
 4. `Value`（1枚の価値）と`RespawnSeconds`（復活までの秒数）を設定します。
-5. コインは銀行役の直接の子にします。コードは`GetParent`で1つ上だけを見ています。
+5. コインは、`coin_bank_component`を付けたentityの直接の子にします。コードは`GetParent`で1つ上だけを見ています。
 
 ## 「こうしたい」のとき
 ### 1回きりのコインにしたい
@@ -152,7 +152,7 @@ Entity.RemoveFromParent()
 ```
 
 ### 枚数をほかの仕掛けから読みたい
-同じ親の下のcomponentから`Bank.GetCoins(Agent)`を呼びます。支払いに使う場合は、足りるか調べて減らす処理を銀行役に足します（[コインを払ってアイテムを買う](ItemShop.md)の`TrySpend`と同じ形です）。
+同じ親の下のcomponentから`Bank.GetCoins(Agent)`を呼びます。支払いに使う場合は、足りるか調べて減らす処理を`coin_bank_component`に足します（[コインを払ってアイテムを買う](ItemShop.md)の`TrySpend`と同じ形です）。
 
 ## 気をつけること
 - 標準のcubeを範囲に使うと、入った人が押し出されます。すり抜けて取れるコインにするなら、重なりのメッシュを使いましょう（[範囲検知（Volume / ゾーン）の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)）。
@@ -160,5 +160,5 @@ Entity.RemoveFromParent()
 
 ## 関連
 - [範囲検知の設計](../02_SceneGraphDesign/VolumeZoneDesign.md)
-- [退出時の後片付け](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
-- [コインで買う](ItemShop.md)
+- [プレイヤー退出・途中退出の後始末](../04_Gameplay_Platform/PlayerLeaveCleanup.md)
+- [コインを払ってアイテムを買う](ItemShop.md)

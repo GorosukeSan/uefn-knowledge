@@ -47,7 +47,7 @@
 ## 画面の表示
 - [プレイヤーごとの得点を画面に出す](ScoreHud.md)
 - [残り時間を画面の上に出す](CountdownHud.md)
-- [「次へ」で読み進める会話の窓](DialogBox.md)
+- [「次へ」で読み進める会話ウィンドウ](DialogBox.md)
 - [通知を1件ずつ順番に出す](ToastQueue.md)
 - [選択肢のメニューを出して結果を受け取る](ChoiceMenu.md)
 - [進み具合をバーで出す](ProgressBarHud.md)

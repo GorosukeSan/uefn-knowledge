@@ -1,6 +1,6 @@
 # MVVM（UMG Viewmodel）: UI の値をバインドで同期する
 
-> 要約: UE6のUMG Viewmodelで「UIが最初の1回しか更新されない」「無効にしたはずのbindingが動く」と困る人向けに、作り方とハマりどころをまとめています。
+> 要約: UE6のUMG Viewmodelで「UIが最初の1回しか更新されない」「無効にしたはずのバインディングが動く」と困る人向けに、作り方とハマりどころをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
 UMG Viewmodelプラグイン（ModelViewViewModel）は、ViewModelの値とWidgetをバインディングでつなぐ仕組みです。値を持つのは`UMVVMViewModelBase`を派生したViewModelで、FieldNotify付きの値が変わると通知します。各UserWidgetに付くView（`UMVVMView`）が、その通知を受けてバインディングと条件を実行します。
@@ -77,11 +77,11 @@ floatとdouble、整数どうし、`FLinearColor`と`FSlateColor`は、変換関
 | Immediate | 値が変わった瞬間に実行 |
 | Delayed | フレームの終わりにまとめて実行 |
 | Tick | 値の変化に関係なく毎フレーム実行 |
-| Auto（デフォルト） | 複数の値から発火するbindingはDelayed、それ以外はImmediate |
+| Auto（デフォルト） | 複数の値の変化で実行されるバインディングはDelayed、それ以外はImmediate |
 
 DelayedやAutoはフレーム末に反映されます。同じフレームの中では、まだ反映されていないものとして処理を書きましょう。
 
-デフォルト値はCVarの`MVVM.DefaultExecutionMode`で、読み取り専用なので変えるには再起動が必要です。bindingごとの上書きもできます。
+デフォルト値はCVarの`MVVM.DefaultExecutionMode`で、読み取り専用なので変えるには再起動が必要です。バインディングごとの上書きもできます。
 
 ## 5. 配列を一覧に出す
 
@@ -89,25 +89,25 @@ ListViewの場合は、エントリWidgetに項目のVMをManualで足します�
 
 ## 6. PythonとAIツールから組む
 
-MVVMToolset（Experimental、エディタ専用、デフォルトで無効）を有効にすると、VMの作成、FieldNotify付き変数の追加、binding・イベント・条件の作成を、AIツールとPythonから実行できます。書き込み系の多くはPIE中は使えません。
+MVVMToolset（Experimental、エディタ専用、デフォルトで無効）を有効にすると、VMの作成、FieldNotify付き変数の追加、バインディング・イベント・条件の作成を、AIツールとPythonから実行できます。書き込み系の多くはPIE中は使えません。
 
-素のPythonでも、VMのBlueprint作成、bindingの追加、PIE中の`set_view_model`はできます。`MVVMEditorSubsystem.add_view_model`も使えますが、Creation TypeはManualになります。
+素のPythonでも、VMのBlueprint作成、バインディングの追加、PIE中の`set_view_model`はできます。`MVVMEditorSubsystem.add_view_model`も使えますが、Creation TypeはManualになります。
 
 ただし、Blueprint変数へのFieldNotifyの付与は素のPythonではできません。MVVMToolsetの`add_view_model_property`を使います。
 
 ## 更新されないときに見る所
 
-セッターが「この値が変わった」と通知すると、Viewはサブスクライブしているフィールドに紐づくbindingと条件を実行します。`A.B.Value`のような長いパスは、途中のオブジェクトが入れ替わると評価し直されます。`SetViewModel`した瞬間には、そのVMの全bindingがすぐ動きます。
+セッターが「この値が変わった」と通知すると、Viewはサブスクライブしているフィールドに紐づくバインディングと条件を実行します。`A.B.Value`のような長いパスは、途中のオブジェクトが入れ替わると評価し直されます。`SetViewModel`した瞬間には、そのVMのすべてのバインディングがすぐ動きます。
 
-1回しか更新されない場合は、**FieldNotifyの付け忘れ**を疑いましょう。コンパイルは通ってInfoメッセージが出るだけなので、気づきにくいです。FieldNotifyの無い変数は通知を送っても届きませんが、`ExecuteViewModelBindings`で全bindingを実行し直せば反映されます。
+1回しか更新されない場合は、**FieldNotifyの付け忘れ**を疑いましょう。コンパイルは通ってInfoメッセージが出るだけなので、気づきにくいです。FieldNotifyの無い変数は通知を送っても届きませんが、`ExecuteViewModelBindings`ですべてのバインディングを実行し直せば反映されます。
 
-**同じインスタンスを再セットしても、bindingは動きません。** VMを使い回すときは、こちらも`ExecuteViewModelBindings`を呼びます。
+**同じインスタンスを再セットしても、バインディングは動きません。** VMを使い回すときは、こちらも`ExecuteViewModelBindings`を呼びます。
 
-Pythonの`set_editor_property`は通知しないので、自分で`broadcast_field_value_changed`を呼んでください。ちなみに、MVVMToolsetでintをTextに結ぶと、変換関数が自動で入りました。
+Pythonの`set_editor_property`は通知しないので、自分で`broadcast_field_value_changed`を呼んでください。ちなみに、MVVMToolsetでintをTextにバインドすると、変換関数が自動で入りました。
 
 ## そのほかの落とし穴
 
-**`bEnabled=false`にしたbindingも動きます。** 止めたい場合は`bCompile=false`にしてください。
+**`bEnabled=false`にしたバインディングも動きます。** 止めたい場合は`bCompile=false`にしてください。
 
 グローバルVMは、クラスと名前の両方が完全一致しないと見つかりません。同じキーで追加しても置き換わらないので、削除してから追加します。`SetViewModelByClass`は、同じ型のVMが2つあると失敗します。
 

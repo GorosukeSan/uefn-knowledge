@@ -9,9 +9,9 @@
 
 personaは、`AddComponent`で付けるものではありません。NPCキャラクター定義にPersona Modifierを付けると、自動で付きます（1定義に1persona）。NPCでない普通のentityに置く構成はサポート外で、動きません。
 
-つまずきやすいのは、NPC定義にVerseの`npc_behavior`を指定していない場合です。出てきたNPCのagentから`GetComponent[persona_component]`が取れず、失敗もせず無反応に見えます。Persona Modifierだけでは足りません。
+つまずきやすいのは、NPC定義にVerseの`npc_behavior`を指定していない場合です。出てきたNPCのagentから`GetComponent[persona_component]`が取れず、エラーも出ないので、ただ無反応に見えます。Persona Modifierだけでは足りません。
 
-また、話せるのは、プレイヤーとNPCのagentが同じvoice_channelにいて、`SetConversationTarget`された状態だけです。どれか1つでも忘れると、無言のまま失敗もしません。性格・声・割り込み規則の最初の値は、Persona Modifierで決められます。1つのNPC定義を使い回して台座ごとに変えるなら、開始時にVerseで入れてあげます。
+また、話せるのは、プレイヤーとNPCのagentが同じvoice_channelにいて、`SetConversationTarget`された状態だけです。どれか1つでも忘れると、エラーも出ないまま無言になります。性格・声・割り込み規則の最初の値は、Persona Modifierで決められます。1つのNPC定義を使い回して、台座（NPCを出す場所に置くentity）ごとに変えるなら、開始時にVerseで入れてあげます。
 
 ボイスチャットが必要で、返答は英語のみです。LLMのセッション（会話の記憶）はラウンドごとに消えます。
 
@@ -22,7 +22,7 @@ personaは、`AddComponent`で付けるものではありません。NPCキャ�
 ### 1. NPCを出し、personaを「読む」
 
 ```verse
-# 振る舞い側の骨格（FindPedestal / ApplyProfile は台座 component 側の自作の関数）
+# 振る舞い側の大まかな形（FindPedestal / ApplyProfile は台座 component 側の自作の関数）
 persona_behavior := class(npc_behavior):
     OnBegin<override>()<suspends>:void =
         if (NpcEntity := GetEntity[], NpcAgent := GetAgent[], Persona := NpcEntity.GetComponent[persona_component], Simulation := NpcEntity.GetSimulationEntity[]):
@@ -36,7 +36,7 @@ NPCは`npc_spawner_device.SpawnAt(位置)`で出します。スポナーは自�
 
 スポナーは`@editable`のデバイス参照ではなく、Verseタグで探してください。`@editable`だと、MCPから設定できない・保存されないことがあります。`FindCreativeObjectsWithTag`で探して`npc_spawner_device[]`にキャストし、半径内の最寄りを選びます（[NPCスポナーとNPCの制御](NpcSpawnerDevices.md)の6）。
 
-personaの取得と会話の配線は、NPCの振る舞い（`npc_behavior`）側でやります。公式サンプルの形で、`OnBegin`の中で`GetEntity[].GetComponent[persona_component]`を読めば確実に取れます。台座のcomponentから`NpcAgent.GetComponent[persona_component]`で外から読むと、タイミングと振る舞いの有無で失敗しやすいです。
+personaの取得と会話をつなぐ処理は、NPCの振る舞い（`npc_behavior`）側でやります。公式サンプルの形で、`OnBegin`の中で`GetEntity[].GetComponent[persona_component]`を読めば確実に取れます。台座のcomponentから`NpcAgent.GetComponent[persona_component]`で外から読むと、タイミングと振る舞いの有無で失敗しやすいです。
 
 役割は、次のように分けます。
 
@@ -55,7 +55,7 @@ NPCを出すのは、ラウンド開始（`fort_round_manager.SubscribeRoundStar
 |---|---|
 | 性格 | `Persona.SetPersonality[TextMessage(文字列)]`。`<decides>`なので失敗したらPrint。文字列は`@editable` |
 | 声 | `Persona.SetVoice[voice_model]`（`<decides>`）。`moxie_voice{}` / `elmira_voice{}` / `orin_voice{}` / `halley_voice{}` / `terns_voice{}`など、digestの`voice_model`派生を渡す |
-| 割り込み | 下の行で設定 |
+| 割り込み | 表の下で説明します |
 
 割り込み規則は`set Persona.PromptInterruptionRule = persona_interruption_rule.IgnoreUntilFinished | InterruptOnPromptStart | InterruptOnResponseStart`のように、3つから1つを入れます。
 
@@ -191,7 +191,7 @@ Subscription := Session.RegisterAction(Binding, false, order, OnFollow)   # canc
 
 AIが発話からactionを選ぶと、そのコールバックが呼ばれます。「ついてきて」の場合は、`StartHearEvent`で覚えた話者を相手にしてあげます。
 
-移動は、全NPC共通の`npc_actions_component.NavigateTo(MakeNavigationTarget(Agent), ?ReachRadius := 250.0)` / `StopNavigation()`を使います。ジャンプやエモートの`guard_actions_component.Jump()` / `PlayRandomEmote()`はガード種専用で、Custom型では動きません。
+移動は、全NPC共通の`npc_actions_component.NavigateTo(MakeNavigationTarget(Agent), ?ReachRadius := 250.0)` / `StopNavigation()`を使います。ジャンプやエモートの`guard_actions_component.Jump()` / `PlayRandomEmote()`はGuardタイプ専用で、Customタイプでは動きません。
 
 移動ループは`race { StopSignal.Await() / loop { NavigateTo … } }`にします。「止まって」と言われたら、`StopSignal.Signal()` → `StopNavigation()`と呼びます。
 
@@ -230,7 +230,7 @@ else if (Error := Result.GetError[]):
 
 公式ドキュメントでは、応答の文章は、Epicがホストする`gemma-4-26b-npc-v1`（GoogleのGemma 4 26B A4BをNPC会話向けにしたもの）が作ります。それをEleven v4 Turboが音声にします。公式ページでは、2027-03-01以降、会話を使うすべての島がこのモデルになると告知されています。
 
-モデルの上には、Fortniteの開発者ルールに沿うための安全層とフィルターがあります。応答は英語のみです。
+モデルには、Fortniteの開発者ルールに沿うための安全対策の仕組みとフィルターが付いています。応答は英語のみです。
 
 プレイヤーがAI機能と話すには、保護者設定でAI機能（音声・文字）の許可が必要です。許可は、メインメニューの保護者設定か、子のEpicアカウント設定から行います。Cabined Accountの子は、先に保護者がアカウント設定を終える必要があります。許可の無いプレイヤーは話せない前提で、島の導線を作りましょう。
 

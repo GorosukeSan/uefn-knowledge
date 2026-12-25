@@ -3,16 +3,16 @@
 > 要約: UE6の宣言を読んでUEFNのコードに生かしたい、またはUEFNのコードをUE6へ持っていきたい人向けです。UE6の宣言にあっても、UEFNで使えるとは限りません。
 > 対象: UE6 開発版（main、2026-11）
 
-型の名前と継承は、UEFNと同じ系統です。ただし、使えるかどうかは`@available`（アップロード時の版）と、クラスの`epic_internal` / `experimental`で決まります。このページの内容は、UE6の宣言とソースを読んだものです。
+型の名前と継承は、UEFNと同じ系統です。ただし、使えるかどうかは`@available`（アップロード時のバージョン）と、クラスの`epic_internal` / `experimental`で決まります。このページの内容は、UE6の宣言とソースを読んだものです。
 
 ## 新しいAPIを使う前に確認すること
 
-1. 宣言の`@available{MinUploadedAtFNVersion := NNNN}`を見ます。数字は版の100倍で、4400はv44.00です。プロジェクトのアップロード時の版がこれ未満なら使えません。
+1. 宣言の`@available{MinUploadedAtFNVersion := NNNN}`を見ます。数字はバージョンの100倍で、4400はv44.00です。プロジェクトのアップロード時のバージョンがこれ未満なら使えません。
 2. クラスの指定を見ます。名前が公開でも、クラスが`epic_internal`なら生成も継承もできません。
 3. `@experimental`かどうかを見ます。
 4. 最後に、UEFNのビルドとdigestで確かめます。
 
-## 版ごとの主な追加
+## バージョンごとの主な追加
 
 | 条件 | 主なもの |
 |---|---|
@@ -27,7 +27,7 @@
 
 v44.00以降の条件では、entity自身がoriginです。従来の`entity_origin`は、それより前の条件のプロジェクト向けに残っている非推奨の型です。`origin`を自分で実装することはできません。
 
-`GetGlobalTransform` / `SetGlobalTransform`は`<predicts>`を持っています。名前に`Predicts`が付く版は非推奨です。公開されているTickのフェーズは、`PrePhysics`と`PostPhysics`だけです。
+`GetGlobalTransform` / `SetGlobalTransform`は`<predicts>`を持っています。名前に`Predicts`が付く関数は非推奨です。公開されているTickのフェーズは、`PrePhysics`と`PostPhysics`だけです。
 
 コンポーネントでは、ライトは1つのエンティティに1つです（`light_component`が`<final_super>`）。`mesh_component`、`sound_component`、`particle_system_component`は型自体がepic_internalで、`text_display_component`は非推奨です。
 

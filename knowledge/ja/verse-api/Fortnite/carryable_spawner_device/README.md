@@ -74,7 +74,7 @@ hot_potato_device := class(creative_device):
 ## 動きと注意点
 - 出せるのは1つだけです。残っている間に`Spawn`を呼んでも増えません。
 - 持っている間に`Despawn`を呼ぶと、手元からも消えます（v44.00）。`Disable`でも、出ている物は消えます。
-- 爆発すると物は無くなります（v44.00）。「自動でリスポーン」がオンなら、デフォルトで5秒後にまた出ます。出す時機をコードで決めるならオフにして、`Spawn`を呼びます。
+- 爆発すると物は無くなります（v44.00）。「自動でリスポーン」がオンなら、デフォルトで5秒後にまた出ます。出すタイミングをコードで決めるならオフにして、`Spawn`を呼びます。
 - `ExplodeEvent`が渡す`?agent`は、`Explode(Agent)`に渡した人か、壊した人です。どちらもいなければ、最後に持っていた人になります。
 - 体力やダメージの変数は、詳細パネルの設定につながっています。名前が違う物もあり、`ImpactDamage`は*Impact Character Damage*、`CanTakeDamage`は*Takes Damage*です。`ImpactDamage`は、ぶつかる勢いで増減してから相手に入ります。
 
@@ -237,4 +237,4 @@ carryable_spawner_device<public> := class<concrete><final>(creative_device_base,
 | `IsEnabled` | 有効なら成功し、無効なら失敗する。 |
 
 ## 関連
-- [従来デバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)

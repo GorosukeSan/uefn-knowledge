@@ -1,4 +1,4 @@
-# 自前 event の待ち方（Await ループと v43 の Subscribe）と非 suspends ハンドラからの橋渡し
+# 自前 event の待ち方（Await ループと v43 の Subscribe）と suspends でないハンドラからのつなぎ方
 
 > 要約: 自分で作ったイベントを待ちたい、待てない場所から処理をつなぎたい、外から勝手にSignalされたくない、というときの書き方を紹介します。
 > 対象: UEFN v43.00
@@ -46,7 +46,7 @@ state_view_component<public> := class<final_super>(component):
             NewState := StateChangedEvent.Await()
             HandleStateChanged(NewState)
 
-    # 別の待ちと競わせる: 先に終わった枝が勝ち、残りの枝はキャンセルされる
+    # ほかのイベントと同時に待つ: 先に終わった方で抜け、残りの処理はキャンセルされる
     WatchUntilRoundEnded()<suspends>:void =
         race:
             RoundEndedEvent.Await()
@@ -66,9 +66,9 @@ state_view_component<public> := class<final_super>(component):
 
 `WatchStates`のように、`loop`の中で`Await()`します。来るたびに同じ処理をしたいときの形です。
 
-#### 別の待ちと競わせる場合（race）
+#### ほかのイベントと同時に待つ場合（race）
 
-ラウンド単位で止めたい場合は、`WatchUntilRoundEnded`のように終了イベントと`race`させます。先に終わった枝が勝つので、ラウンドが終わればloopの枝はキャンセルされます。
+ラウンド単位で止めたい場合は、`WatchUntilRoundEnded`のように終了イベントと一緒に`race`に並べます。どちらかが先に終わると残りはキャンセルされるので、ラウンドが終わればloopの処理も止まります。
 
 ### 2. v43以降: 自前eventをSubscribeする
 
@@ -104,9 +104,9 @@ score_board_component<public> := class<final_super>(component):
 
 「来たら関数を呼ぶ」だけでいいときや、component以外で受けたいときはこちらです。`OnBeginSimulation`でサブスクライブして、`OnEndSimulation`で解除してあげましょう。戻り値の`cancelable`は必ず持っておいて、終了時に`Cancel()`します。捨ててしまうと二重サブスクライブの原因になります（[Subscribeのcancelable管理](SubscriptionLifecycle.md)）。
 
-`Signal`は、Subscribeしたコールバックをその場で呼び出します（`signalable.Signal`の説明の通りです）。コールバックは`<suspends>`にできないので、待ちが要る処理はコールバックから`spawn`するか、1のAwaitループにしてください。
+`Signal`は、Subscribeしたコールバックをその場で呼び出します（`signalable.Signal`の説明の通りです）。コールバックは`<suspends>`にできないので、待つ必要がある処理はコールバックから`spawn`するか、1のAwaitループにしてください。
 
-`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶとロールバックの対象になります（[トランザクションによる原子的な更新](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
+`Subscribe`と`Cancel`は`<transacts>`なので、失敗コンテキストの中で呼ぶとロールバックの対象になります（[トランザクションによる一括更新](AtomicTransactions.md)）。v42までに`event(t)`用のSubscribe拡張メソッドを自作していた場合は、削除して標準の`Subscribe`を使ってください。
 
 ### 3. 公開するイベントは`MakeProxyListenable`でSignalできない形にする
 
@@ -118,7 +118,7 @@ using { /Verse.org/SceneGraph }
 door_component<public> := class<final_super>(component):
     # Signal できるのはこの component の中だけ
     OpenedEventInternal<private><final>:event() = event(){}
-    # 外に見せるのは Await / Subscribe だけできる形
+    # 外に見せるのは Await と Subscribe だけできる形
     OpenedEvent<public><final>:listenable() = MakeProxyListenable(OpenedEventInternal)
 
     # 扉を開ける側（スイッチの処理など）が呼ぶ
@@ -142,19 +142,19 @@ door_alarm_component<public> := class<final_super>(component):
 
 宣言は`MakeProxyListenable(L:listenable(payload))<reads><converges>:proxy_listenable(payload)`です。中身を隠したラッパーを返すので、キャストで元の`event`に戻すこともできません。v42まではこの関数が無く、公開イベントを`Signal`できない形で出す標準の方法がありませんでした。
 
-元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接のサブスクライブの両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`から起きた直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の`Await`の枝が勝って、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
+元の`event`に`Signal(5)`すると、proxyの`Await`が5を受け取り、proxyに登録したコールバックにも5が届きます。`Signal(7)`の直後には、proxy経由と元への直接のサブスクライブの両方に7が入っていました。同じ`Signal`の中で同期的に届きます。ただし、`Await`が終わった直後に読むと、Subscribeした関数はまだ呼ばれていないことがあります。Verse VMを使わないセッションでは、`race`の中の`Await`が先に終わって、raceを抜けた直後でも同じです（v44.10）。Subscribe側の確認は、`Signal`の次の行で読んでください。
 
 想定される書き方は「非公開の`event`フィールド＋公開の`listenable`フィールド」です。`MakeProxyListenable`は`<converges>`なので初期化式で呼べます。前に宣言した`<final>`で非`@editable`のフィールドを参照できる決まりは、主にここで使います（[クラスの初期化](ClassInitialization.md)）。標準の`playable`インターフェースも同じ形です（[timerとplayable](TimerAndPlayable.md)の4）。
 
 受け取る側の引数を`listenable(t)`にしておくと、自前のeventでもデバイスのイベントでも渡せます。`Await`だけでよければ`awaitable(t)`で大丈夫です（[eventとtaskの意味](EventAndTaskSemantics.md)の3）。
 
-### 4. 非suspendsの入口ではSignalだけ、本処理は待機側
+### 4. suspendsでない関数ではSignalだけ、時間のかかる処理は待つ側で
 
 ```verse
 OnReceive<override>(SceneEvent:scene_event):logic =
     if (Join := join_request_event[SceneEvent], not Busy?):
         JoinEvent.Signal(Join.Agent)
-    false                                    # ブロードキャストは消費しない
+    false                                    # 全体への通知は消費しない
 OnSimulate<override>()<suspends>:void =
     loop:
         Agent := JoinEvent.Await()
@@ -163,7 +163,7 @@ OnSimulate<override>()<suspends>:void =
 
 `OnReceive`では`Signal`するだけにして、時間のかかる処理は`OnSimulate`のloopで行います。1人ずつ順番に処理する形も、自然に書けます。1回だけの長い処理なら`spawn{}`を使ってください（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)）。
 
-### 5. OnReceiveの戻り値trueは伝播を止める
+### 5. OnReceiveでtrueを返すと、次のentityに伝わらない
 
 `OnReceive`が`true`を返すと、`SendDown` / `SendUp`で次のentityへ伝わるのが止まります。同じentityの残りのcomponentには届きます（[02_SceneGraphDesign/SceneEventConsumption](../02_SceneGraphDesign/SceneEventConsumption.md)）。
 
@@ -179,11 +179,11 @@ has_round_end := interface:
 
 実装する側は`race: AwaitStart() / RoundEndedEvent.Await()`と書くだけで、ラウンドが終わったときに待ちを止められます。
 
-### 7. eventのSignalの意味
+### 7. 待っている側がいないときのSignal
 
-待っている側がいないときの`Signal`は捨てられます。Awaitループが処理中で、次の`Await`に戻る前に来た`Signal`も失われます。4で「実行中に来た要求は無視される」のは、この性質のためです。取りこぼせない通知は、状態に記録してから`Signal`してください。
+待っている側がいないときの`Signal`は捨てられます。Awaitループが処理中で、次の`Await`に戻る前に来た`Signal`も失われます。4で「実行中に来た要求は無視される」のは、この性質のためです。取りこぼしてはいけない通知は、状態に記録してから`Signal`してください。
 
-また、`Signal`の最中に新しく`Await`したタスクは、その回では起きず、次の`Signal`まで待ちます。逆に、それまでに`Await`していたタスクは、1回の`Signal`で全員が待った順に再開します。1の`RoundEndedEvent`や6のmixinを共有すれば、1回で全員が止まるわけです。詳しくは[eventとtaskの意味](EventAndTaskSemantics.md)にあります。
+また、`Signal`の最中に新しく`Await`したタスクは、その回では再開せず、次の`Signal`まで待ちます。逆に、それまでに`Await`していたタスクは、1回の`Signal`ですべてが待った順に再開します。1の`RoundEndedEvent`や6のmixinを共有すれば、1回ですべての待機を止められるわけです。詳しくは[eventとtaskの意味](EventAndTaskSemantics.md)にあります。
 
 ### 8. `event(tuple(int))`にはVerseからSignalできない
 
@@ -203,7 +203,7 @@ SimulatedMenuButtonEvent<public>:event(int) = event(int){}
 ## 関連
 - [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)
 - [Subscribeのcancelable管理](SubscriptionLifecycle.md)
-- [トランザクションによる原子的な更新](AtomicTransactions.md)
+- [トランザクションによる一括更新](AtomicTransactions.md)
 - [クラスの初期化](ClassInitialization.md)
 - [timerとplayable](TimerAndPlayable.md)
 - [eventとtaskの意味](EventAndTaskSemantics.md)

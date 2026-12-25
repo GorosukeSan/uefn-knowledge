@@ -153,7 +153,7 @@ SetProperties(instance=<device>, values='{"Sequence":{"refPath":"/Game/<folder>/
 - To match music per person, split it into "one animation device for everyone + several sound-only Instigator Only devices": assign one sound-only device to a person who starts watching, align it to the main seconds with `Play(Player)` → `SetPlaybackTime`, and when stopping, end with `GoToEndAndStop(Player)` and return the device.
 - A verification procedure is available: switch the resync method (`restart_at_frame` / `set_frame` / `set_time` and so on) at fixed intervals and compare by listening to a recording.
 
-### 12. `GetSequenceLength()` (added in v43.00) and known reports about the Data Layer track
+### 12. `GetSequenceLength()` (added in v43.00) and a known issue with the Data Layer track
 - `cinematic_sequence_device.GetSequenceLength()` was added in 43.00. When adding Data Layer loading to the loading-screen length, add the loading sequence's length to the loading-screen length. The device is Instigator only (only the target's screen loads), `FinishCompletionStateOverride = ForceKeepState`. Assign a free device per person and free it when the length has passed. When a player leaves, unload the Data Layer only after the result screen is finished.
 - A character device cannot be put into a Data Layer (as of v43). An asset put in a Data Layer whose initial state is Unloaded does not appear in game unless something loads it.
 - The Data Layer track has a bug where, from the second activation on, it shows for a few frames and then disappears (FORT-1167009, unfixed as of v43.12).

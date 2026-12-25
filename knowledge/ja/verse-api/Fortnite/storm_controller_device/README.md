@@ -44,7 +44,7 @@ moving_storm_device := class(creative_device):
 ### ストームの中心を変える
 `TeleportTo`や`MoveTo`でデバイスを動かしても、いま出ているストームは新しい場所へ向かいません。新しい場所が使われるのは、次に作るストームからです。
 
-例の、動かす → `DestroyStorm` → `GenerateStorm`という順番は、2024年11月に試して中心を移せた手順です（[従来デバイスのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)の4）。`Transform`を渡す形は目印の向きと大きさもデバイスに写すので、目印は1倍の大きさで置いておきます。
+例の、動かす → `DestroyStorm` → `GenerateStorm`という順番は、2024年11月に試して中心を移せた手順です（[クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)の4）。`Transform`を渡す形は目印の向きと大きさもデバイスに写すので、目印は1倍の大きさで置いておきます。
 
 ### 縮み終わるのを待つ
 ストームの大きさが変わり終わると`PhaseEndedEvent`が届きます。終わった後の動きを決める詳細パネルの「終了時の挙動」（*On Finish Behavior*）と組み合わせて使います。
@@ -93,4 +93,4 @@ storm_controller_device<public> := class<abstract><epic_internal>(creative_devic
 | `MoveTo` | デバイスを秒数をかけて動かす。出ているストームは動かない。 |
 
 ## 関連
-- [従来デバイスのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)
+- [クラシックデバイスの動きのメモ](../../../uefn/04_Gameplay_Platform/ClassicDeviceBehaviorNotes.md)

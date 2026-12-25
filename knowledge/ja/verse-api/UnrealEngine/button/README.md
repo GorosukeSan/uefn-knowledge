@@ -97,7 +97,7 @@ weapon_choice_device := class(creative_device):
         canvas{Slots := array{RowSlot}}
 ```
 
-カードの見た目は`overlay`にまとめて、`button_slot`の`Widget`に入れています。入れられる部品は1つなので、下地と文字を重ねたいときは、このように先に入れ物へまとめます。
+カードの見た目は`overlay`にまとめて、`button_slot`の`Widget`に入れています。入れられる部品は1つなので、背景と文字を重ねたいときは、このように先に入れ物へまとめます。
 
 カードはいつもどちらか1枚が選ばれている形にしたので、`HighlightEvent`だけで足りています。カーソルが外れたときに色を戻したい画面では、`UnhighlightEvent`も同じように待ちます。
 

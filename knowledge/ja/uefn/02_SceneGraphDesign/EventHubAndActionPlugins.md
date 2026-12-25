@@ -5,29 +5,29 @@
 
 報酬・分析・ミッション・演出のたびに各機能へ呼び出しを足していくと、機能同士のつながりがどんどん増えます。
 
-そこで、スケジュール・インタラクト・報酬ハブ・出来事の受け口といった「起点」を1つ置きます。処理は、子孫のAction componentか、他のManagerの公開イベントをサブスクライブするプラグインに任せる形です。既存の機能を直さずに、演出や報酬やミッションを増やせます。
+そこで、スケジュール・インタラクト・報酬ハブ・出来事の報告先といった「起点」を1つ置きます。処理は、子孫のAction componentか、他のManagerの公開イベントをサブスクライブするプラグインに任せる形です。既存の機能を直さずに、演出や報酬やミッションを増やせます。
 
 なお、`ReceiveStateChanged`・`ReceiveUpdate`・`ApplyCurrent`・`SubmitAnalytics`・Router・Dispatchingフラグといった名前は自作のものです。この形の例として書いています。公式のAPIではありません。
 
 ## 組み立て方
 
 ### 1. 起点から子孫のActionへ（スケジュールの例）
-抽象のスケジュール基底（単発、間隔で繰り返し、開始日基準で繰り返し、の派生）を用意します。一定間隔で状態（NotStarted / Ongoing / WaitingForNext / Ended）を計算します。状態が変わったときだけ、子孫のAction基底componentたちへ`ReceiveStateChanged(Old, New, Schedule)`を送ります。
+抽象のスケジュール基底を用意して、単発、一定間隔の繰り返し、開始日を基準にした繰り返しを派生で作ります。一定間隔で状態（NotStarted / Ongoing / WaitingForNext / Ended）を計算します。状態が変わったときだけ、子孫のAction基底componentたちへ`ReceiveStateChanged(Old, New, Schedule)`を送ります。
 
 毎ティックの更新が必要なActionには`ReceiveUpdate`も送ります。テレポート・シーケンス再生・HUD・ミュート・看板の表示は、Actionを子に付けるだけで増やせます。親スケジュールの参照（`?entity`）で時刻を引き継いで、前倒しで開始することもできます。
 
-ループはスケジュールごとに持たせないでください。世界に1つの時計componentが整数秒の境目に合わせて起き、全スケジュールを`Evaluate(T)`で評価して、状態が変わったものだけに知らせます（詳しくは[実時刻スケジュールの設計](RealTimeClockAndSchedule.md)）。
+ループはスケジュールごとに持たせないでください。ワールドに1つの時計componentが秒が切り替わるタイミングに合わせて動き、全スケジュールを`Evaluate(T)`で評価して、状態が変わったものだけに知らせます（詳しくは[実時刻スケジュールの設計](RealTimeClockAndSchedule.md)）。
 
-スケジュールごとの`Sleep(1.0)`ループと、開始の乱数ずらしは避けましょう。スケジュールの数だけ起きる回数が増えて、並べた数字が同じ秒に切り替わらなくなります。
+スケジュールごとの`Sleep(1.0)`ループと、開始時刻を乱数でずらす作りは避けましょう。スケジュールの数だけ処理が動く回数が増えて、並べた数字が同じ秒に切り替わらなくなります。
 
-途中参加があるサーバーでも、経過時間（Elapsed）付きの開始通知で、シーケンスを途中から再生します。Actionには状態変化の受け口のほかに、途中参加や時刻ジャンプ用の`ApplyCurrent(Snapshot)`を持たせて、何度呼んでも大丈夫にしておきます。
+途中参加があるサーバーでも、経過時間（Elapsed）付きの開始通知で、シーケンスを途中から再生します。Actionには状態変化を受ける関数のほかに、途中参加や時刻を飛ばしたとき用の`ApplyCurrent(Snapshot)`を持たせて、何度呼んでも大丈夫にしておきます。
 
 ラウンドの境目ではデバイスが初期状態に戻るので、覚えている状態をいったん忘れて、送り直させます。デバッグ用の時刻オフセット（「開始N分前にする」API）は、時計componentが1か所で持ってください。スケジュールごとに持つと、横に並ぶものがずれます。
 
 ### 2. 起点から子孫のActionへ（インタラクトや購入の例）
 interactableの派生を起点にします。条件（購入済みかなど）を満たした人に対して、子孫のActionたちの`OnInteract(Agent)`を呼ぶ形です。ActionはPrintやテレポートなどを、子のcomponentとして足すだけです。
 
-気を付けたいのは、v43.00のリリースノートにある破壊的変更です。basic_interactableの`OnStarted` / StartedEventは、v42までは長押しの完了時に呼ばれていました。v43からは長押しの開始時に呼ばれます。完了時の処理をStarted系に書いている場合は、`SucceededEvent`へ移してください。
+気を付けたいのは、v43.00のリリースノートにある互換性のない変更です。basic_interactableの`OnStarted` / StartedEventは、v42までは長押しの完了時に呼ばれていました。v43からは長押しの開始時に呼ばれます。完了時の処理を`OnStarted`やStartedEventに書いている場合は、`SucceededEvent`へ移してください。
 
 #### 使用例: 起点と子孫のAction
 
@@ -69,12 +69,12 @@ reward_root_component<public> := class<final_super>(component):
 
 起点は「成功した」を配るだけで、何をするかは知りません。演出を足すときは、子entityを作って`reward_action_base`の派生を付けるだけです。
 
-### 3. 出来事の受け口を1つにする（ハブ）
-各機能は、「何が起きたか」を`<castable>`キー（[@editableの設計](EditableDesign.md)の2）で受け口に報告するだけです。
+### 3. 出来事の報告先を1つにする（ハブ）
+各機能は、「何が起きたか」を`<castable>`キー（[@editableの設計](EditableDesign.md)の2）で報告先のcomponentに送るだけです。
 
-受け口はワールドに1つ置きます。子孫のルールentity（キー・送り元の前方一致・Required / Disallowedの状態・スコープ付きカウンタ・回数のしきい値）で判定して、同じentityの効果componentを動かします。
+報告先のcomponentはワールドに1つ置きます。子孫のルールentity（キー・送り元の前方一致・Required / Disallowedの状態・スコープ付きカウンタ・回数のしきい値）で判定して、同じentityの効果componentを動かします。
 
-報告の途中で次の報告が連鎖する場合は、QueueとDispatchingフラグで再入を防ぎます。1回の報告で処理する数に上限を付けて、無限の連鎖は打ち切りましょう。
+報告の途中で次の報告が連鎖する場合は、QueueとDispatchingフラグで処理中にもう一度始まるのを防ぎます。1回の報告で処理する数に上限を付けて、無限の連鎖は打ち切りましょう。
 
 分析の送信も同じ形です。機能は`SubmitAnalytics(Agent, Key)`を呼ぶだけで、同じentityのRouterが、キーをキャストできるかで送信先を選びます。送り元のentityを見て、誤って受け取らないようにします。
 

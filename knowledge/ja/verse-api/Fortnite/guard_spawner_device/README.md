@@ -73,7 +73,7 @@ Spawner.Hire(Agent)
 ## 動きと注意点
 - **引数なしの`Spawn`は、上限で止まりません。** `GetSpawnLimit`が1のデバイスで3回呼ぶと、ガードは3体になりました（v44.00）。数を守りたいときは、`GetAgents().Length`を見てから呼びます。
 - 無効の間に`Spawn`を呼んでも、ガードは出ません。`Enable`するとガードが出始めるので、続けて`Spawn`を呼ぶと2体になりました（v44.00）。1体だけ欲しい所で、両方を呼ばないようにします。
-- `Reset`が戻すのは出した数の数えだけで、今いるガードは残ります。片付けるのは`Despawn`です。`Despawn(Agent)`は、渡した人が倒したことになります。
+- `Reset`が0に戻すのは出した数のカウントだけで、今いるガードは残ります。片付けるのは`Despawn`です。`Despawn(Agent)`は、渡した人が倒したことになります。
 - `EliminatedEvent`と`DamagedEvent`の`Source`は攻撃した側、`Target`はガードです。落下などで倒れたときは`Source`が空なので、`?`で取り出してから使います。`AlertedEvent`は逆に、`Source`が気づいたガードです。
 - 距離の単位はcmです。巡回の範囲`PatrolRange`は200〜25000、気づく距離`VisibilityRange`は0〜25000の範囲に収められます。
 
@@ -252,7 +252,7 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 | `Accuracy` | `var guard_spawner_accuracy` | ガードの射撃の正確さ。`Low`・`Moderate`・`High`・`VeryHigh`から選ぶ（[guard_spawner_accuracy](../guard_spawner_accuracy/README.md)）。 |
 | `ShowHealthBar` | `var logic` | `true`なら、ガードの体力をプレイヤーに表示する。 |
 | `DisplayAlertness` | `var logic` | 頭の上に警戒の度合いを表示するかどうか。 |
-| `VisibilityRangeRestriction` | `var guard_spawner_visibility_range_restriction` | `VisibilityRange`を、標的がいない間だけ使うか、常に使うか（[guard_spawner_visibility_range_restriction](../guard_spawner_visibility_range_restriction/README.md)）。 |
+| `VisibilityRangeRestriction` | `var guard_spawner_visibility_range_restriction` | `VisibilityRange`を、ターゲットがいない間だけ使うか、常に使うか（[guard_spawner_visibility_range_restriction](../guard_spawner_visibility_range_restriction/README.md)）。 |
 | `CanBeHired` | `var logic` | `true`なら雇える。`SetGuardsHireable`を呼んでも、この値は変わらなかった（v44.00）。 |
 | `RestoreHealthAndShieldOnHire` | `var logic` | 雇われたときに、体力とシールドを回復するかどうか。 |
 | `DespawnOnDismissal` | `var logic` | 解雇されたときに、ガードを消すかどうか。 |
@@ -273,7 +273,7 @@ guard_spawner_device<public> := class<concrete><final>(creative_device_base):
 | --- | --- |
 | `Enable` | 有効にする。ガードが出始める。 |
 | `Disable` | 無効にする。*Despawn Guards When Disabled*がオンなら、出ているガードも消える。 |
-| `Reset` | 出した数の数えを戻し、また出せるようにする。 |
+| `Reset` | 出した数のカウントを0に戻し、また出せるようにする。 |
 | `Spawn` | デバイスの場所にガードを出す。`Instigator`を渡すと、*Auto Hire When Spawned*が*Triggering Player*のとき、その人に雇われた状態で出る。 |
 | `Despawn` | 出ているガードを消す。`Instigator`を渡すと、その人が倒したことになる。 |
 | `Hire` | 出ているガードを、渡した人のチームに雇わせる。 |

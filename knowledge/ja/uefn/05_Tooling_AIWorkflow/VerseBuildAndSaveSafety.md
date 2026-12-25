@@ -4,11 +4,11 @@
 > 対象: UEFN v44.00
 
 ## はじめに
-AIがVerseを変更して、ビルドと保存まで行うときに読んでほしいページです。componentの消失、成功の段階の書き分け、並行作業の対処については、このページを正本にしています。
+AIがVerseを変更して、ビルドと保存まで行うときに読んでほしいページです。componentの消失、成功の段階の書き分け、並行作業の対処については、このページにまとめています。
 
-Verseクラスが読めない状態でレベルやentityパッケージを保存すると、entityからVerse componentがすべて外れた版が保存されます。ビルド失敗中や、同期直後で再ビルドする前、競合解決でビルドできないときが当てはまります。この場合、パッケージは大きく縮みます。
+Verseクラスが読めない状態でレベルやentityパッケージを保存すると、entityからVerse componentがすべて外れた状態で保存されます。ビルド失敗中や、同期直後で再ビルドする前、競合解決でビルドできないときが当てはまります。この場合、パッケージは大きく縮みます。
 
-他の人がロック中のパッケージを含んだままBuildAllすると、クラスの再生成でcomponentが外れた版が保存されることもあります。
+他の人がロック中のパッケージを含んだままBuildAllすると、クラスの再生成でcomponentが外れた状態で保存されることもあります。
 
 BuildAllの後、ログに`Rollback failed. Continuing to work in editor may result in data loss.`が出ている状態でもう一度BuildAllすると、UEFNがクラッシュします（CDO did not load / ClassDefaultObject != nullptr）。BuildAllがタイムアウトして、そのままUEFNが落ちることもあります。
 
@@ -40,7 +40,7 @@ v43.xでは`VerseToolset.VerseToolset.BuildAll`でした。`Delete`は`bRecursiv
 ### 1. ビルドが通らない状態では絶対に保存しない
 Loreの取得や競合解決で同期した後は、まずVerseをビルドして、成功してから保存します。保存したら、entityパッケージの`.uasset`にcomponent名の文字列が残っているかをgrepして、サイズが急に縮んでいないかも見ておきましょう。
 
-もし外れた版を保存してしまった場合は、UEFNを閉じてAutosavesの版をコピーで戻します。それ以降の設定はMCPで入れ直します。[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)のJSONダンプがあると役立ちます。
+もし外れた状態で保存してしまった場合は、UEFNを閉じてAutosavesのファイルをコピーで戻します。それ以降の設定はMCPで入れ直します。[移行・削除・取り消しの安全原則](AiSafeChangeAndDeletion.md)のJSONダンプがあると役立ちます。
 
 プロジェクトを開いた直後のビルドが失敗すると、そのVerseクラスを使うentityは仮の型（プレースホルダー）で読み込まれます。このとき、位置・回転・スケールがまとめてずれて見えます。**この状態で保存しないでください。** 保存せずに開き直してビルドが通ると、元のtransformに戻ります（v43.00）。
 
@@ -54,7 +54,7 @@ v43.00の「データ復元」（Tools > Data Recovery）で、プレースホ�
 
 | 段階 | 意味 |
 |---|---|
-| BuildAllエラー0 | コンパイルが通った状態です。既存の警告が残っていれば「診断が空配列」は未達と書きます |
+| BuildAllエラー0 | コンパイルが通った状態です。既存の警告が残っていれば「診断が空配列」はまだ満たしていないと書きます |
 | 診断が空配列 | 警告もありません |
 | レベルに配置済み | entity / component / 参照が置かれ、保存された状態です |
 | 実機で確認 | セッションで動作を見た状態です |
@@ -64,35 +64,35 @@ v43.00の「データ復元」（Tools > Data Recovery）で、プレースホ�
 
 また、アセットを新規作成・変更したときは、Verseのみの反映（`bVerseOnly`）では足りません。ログに`Validating asset`や`Cooking`が出る、アセット込みのPush Changesが必要です。
 
-v43.00のMCPでは、セッション中の`SessionToolset.PushChanges(bVerseOnly=true)`が「Refresh command is not currently available」で使えません。`bVerseOnly=false`は使えて、ゲームは自動で再開します（[UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)）。
+v43.00のMCPでは、セッション中の`SessionToolset.PushChanges(bVerseOnly=true)`が「Refresh command is not currently available」で使えません。`bVerseOnly=false`は使えて、ゲームは自動で再開します（[UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md)）。
 
 ただし、試合の進行中に`PushChanges(bVerseOnly=false)`を呼んで「Timed out attempting to stop game before pushing!」で失敗することがあります。このとき、ラウンドは古いコードのまま再開します。その実行結果は、新しいコードのものではありません。
 
-「Pushしたから新しいコードで動いた」とは考えず、新しいコードだけが出す行（版の印など）が出力にあるかを確かめてください。立て直すときは`StopSession` → `StartSession`です。
+「Pushしたから新しいコードで動いた」とは考えず、新しいコードだけが出す行（バージョン番号など）が出力にあるかを確かめてください。立て直すときは`StopSession` → `StartSession`です。
 
-### 4. 並行作業のコンフリクト
-同じパッケージを別の作業と並行して変えると、同期の競合解決でサーバー版が採用されて、こちらで追加したentityやcomponentが消えます。
+### 4. 並行作業の競合
+同じパッケージを別の作業と並行して変えると、同期の競合解決でサーバー側の内容が採用されて、こちらで追加したentityやcomponentが消えます。
 
 発端は、チェックアウトに失敗したまま（ログ「チェックアウトできません」）ローカル保存することです。チェックアウト失敗を見たら、保存を止めて人に知らせます。
 
 子entityを足すと、親entityのパッケージが書き換わります。親を他の人がロックしている場合は子を置けないので、レベル直下に仮置きして記録しておきます。
 
-もし消えてしまったら、最新版に同じ変更を付け直して、両方が入った版をすぐチェックインします。
+もし消えてしまったら、最新版に同じ変更を付け直して、両方が入った状態ですぐチェックインします。
 
 ### 5. UEFNの外の型チェッカーの合格は一次チェック。最終判定はUEFNのBuildAll
 UEFNの外で動くVerse型チェッカーは速くて便利です。ただ、次のものはUEFNのBuildAllでだけエラーになります（v43.10）。
 
 - 「関数を引数で受けて`Subscribe`に渡す」共通ヘルパーは、UEFNで3502になります。サブスクライブは呼び出し側に直接書きます。
-- `description_component`の派生で、messageのデフォルト値を上書きした場合と、足したフィールド名が既存の名前と衝突した場合にもエラーになります（[01_VerseLanguage/InheritanceAndOverride](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
+- `description_component`の派生で、messageのデフォルト値を上書きした場合と、足したフィールド名が既存の名前と衝突した場合にもエラーになります（[継承・override・super・シャドーイングの規則](../01_VerseLanguage/InheritanceAndOverride.md)の7）。
 
 さらに、ダイジェストを読むだけの型チェッカーでは検出できない衝突が2つあります（v44.00）。
 
 - 自分の`UI`モジュール（フォルダ）を参照するファイルで`using { /Verse.org/SceneGraph }`もしていると、3588になります。`/Verse.org/SceneGraph`にある空の`UI`モジュールと曖昧になるためで、空なのでダイジェストには載りません。
 - `/UnrealEngine.com/Temporary/UI`と`/UnrealEngine.com/Temporary/SpatialMath`を同じファイルでusingしてvector2の関数や演算子を使うと、3518になります。
 
-直し方は[01_VerseLanguage](../01_VerseLanguage/)側のページにあります。新しい版に上げたときは、外部チェッカーが合格していてもUEFNでBuildAllを流してください。
+直し方は[Verse言語](../01_VerseLanguage/)側のページにあります。新しいバージョンに上げたときは、外部チェッカーが合格していてもUEFNでBuildAllを流してください。
 
-それと、プロジェクトのパスに日本語などの非ASCII文字があると、.verseを1つも読まずに「OK」を返す外部チェッカーもあります。これでは合格の意味がありません。ASCIIだけのパスに写してから検査して、読んだファイル数も一緒に見ます。
+それと、プロジェクトのパスに日本語などの非ASCII文字があると、.verseを1つも読まずに「OK」を返す外部チェッカーもあります。これでは合格の意味がありません。ASCIIだけのパスにコピーしてから検査して、読んだファイル数も一緒に見ます。
 
 何も読まれていないと、`<suspends>`の関数を`if (...)`の条件や`option{...}`の中で呼ぶ（3512）、`using`の不足、中身が空になった関数のような、チェッカーで見つかるはずのエラーも、UEFNのビルドまで出てきません。シンボルを消すときは、全文grepも併用してください。
 
@@ -136,20 +136,20 @@ Verseのビルドエラー中でクラスが存在しないときにUEFNの自�
 
 大量の並列編集をしている途中で、人の操作や自動でエディタ側のVerseビルドが走ると、クラスが一時的に消えます。編集が終わるまで手動ビルドは控えてもらい、終わってからBuildAllと配置のクラスの確認をします。
 
-### 7. 「データリカバリ」画面ではゴミ箱を押さない
-編集中にビルドが走ってクラスが一時的に消えると、データリカバリ画面に「クラスが見つからない」componentの一覧が参照の数つきで出ます。
+### 7. 「データ復元」画面ではゴミ箱を押さない
+編集中にビルドが走ってクラスが一時的に消えると、データ復元画面に「クラスが見つからない」componentの一覧が参照の数つきで出ます。
 
 ここでゴミ箱を押すのは「参照を消す」操作なので、置いたcomponentが消えます。押さないでください。
 
 直後のBuildAllが通れば、クラスは戻ります。配置のクラスと、未保存の変更が無いことをMCPで確かめます。復元（↺）は押しても害はありませんが、要りません。
 
 ### 8. エディタを開いたままVerseのフォルダを消して戻さない
-Verseのフォルダごと消して写しから戻すと、エディタが一部のモジュールを見失って、BuildAllが失敗することがあります（v43.10）。そうなったら、ファイルを1つずつ作り直して、置いたcomponentの数も数えます。
+Verseのフォルダごと消してコピーから戻すと、エディタが一部のモジュールを見失って、BuildAllが失敗することがあります（v43.10）。そうなったら、ファイルを1つずつ作り直して、置いたcomponentの数も数えます。
 
-戻すときはフォルダごと消さず、ファイル単位で上書きします。写し（スナップショット）は、差分の確認用に取っておくと便利です。もしフォルダを消す必要がある場合は、エディタの`VerseSourceEditorSubsystem.Delete`（.verseだけのフォルダ）を使ってください（0を参照）。
+戻すときはフォルダごと消さず、ファイル単位で上書きします。コピー（スナップショット）は、差分の確認用に取っておくと便利です。もしフォルダを消す必要がある場合は、エディタの`VerseSourceEditorSubsystem.Delete`（.verseだけのフォルダ）を使ってください（0を参照）。
 
 ### データ復元（Data Recovery）の仕組み
-Verseのクラスが改名・移動・削除された、またはコンパイルできなくて見つからない場合、UEFNは物体を捨てません。プレースホルダーで残して、保存済みの値を保ってくれます。対象は、デバイスのVerse部分、Scene Graphのentityとcomponent、Verseクラスの`@editable`に入ったオブジェクト、NPCのVerseの振る舞い、アセットが無くなったprefabです。
+Verseのクラスが改名・移動・削除された、またはコンパイルできなくて見つからない場合、UEFNはオブジェクトを破棄しません。プレースホルダーとして残して、保存済みの値を保ってくれます。対象は、デバイスのVerse部分、Scene Graphのentityとcomponent、Verseクラスの`@editable`に入ったオブジェクト、NPCのVerseの振る舞い、アセットが無くなったprefabです。
 
 起きるのは、次のような場面です。
 
@@ -170,7 +170,7 @@ Verseのクラスが改名・移動・削除された、またはコンパイル
 2. 意図した改名の場合は**Replace**します。候補は、欠けたクラスに一番近い既存の親クラスとその派生です。新旧に共通のプロパティの値だけが残り、ほかは保存時に失われます。
 3. 不要なら**Delete**します。デバイスのVerse部分ならデバイスも消えて、その参照はNoneになります。ReplaceとDeleteは同じクラスの全部に効き、保存すると取り消せません。
 
-もしSkip Rebuildしてしまったときは、ReplaceもDeleteもしないでください。エラーを直してビルドすれば、元の物体に戻ります。「Data Loss Warning」が出たら、Fix Errors Firstでビルドエラーのダイアログへ戻ります。
+もしSkip Rebuildしてしまったときは、ReplaceもDeleteもしないでください。エラーを直してビルドすれば、元のオブジェクトに戻ります。「Data Loss Warning」が出たら、Fix Errors Firstでビルドエラーのダイアログへ戻ります。
 
 出典: https://dev.epicgames.com/documentation/fortnite/data-recovery-system-in-unreal-editor-for-fortnite
 
@@ -182,9 +182,9 @@ Verseのクラスが改名・移動・削除された、またはコンパイル
 - 「ビルドが通った」を「動いた」と報告する。
 - PushChangesが失敗・タイムアウトした直後の実行結果を、新しいコードの結果として扱う。
 - 外部型チェッカーの0件だけで「ビルドが通った」と報告する（UEFNのBuildAllまで流してください）。
-- データリカバリ画面のゴミ箱を押す。
-- エディタを開いたままVerseのフォルダをrm -rfして、写しから戻す。
+- データ復元画面のゴミ箱を押す。
+- エディタを開いたままVerseのフォルダをrm -rfして、コピーから戻す。
 
 ## 関連
-- [UEFN MCPの接続と呼び出しの安全則](McpConnectionAndCallSafety.md)、[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)、[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)、[移行・削除・撤回の安全原則](AiSafeChangeAndDeletion.md)
-- [04_Gameplay_Platform/SessionValidationErrors](../04_Gameplay_Platform/SessionValidationErrors.md)、[04_Gameplay_Platform/PlaytestVerificationAndLogging](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)（要点と参照のみ）
+- [UEFN MCPを安全に使うためのルール](McpConnectionAndCallSafety.md)、[リビジョン管理（Lore）とAI作業の注意点](RevisionControlLoreNotes.md)、[同期・マージで「Verseのcomponentが全部消えたentity」が届く事故の検出と復旧](StrippedVerseComponentsAfterMerge.md)、[移行・削除・取り消しの安全原則](AiSafeChangeAndDeletion.md)
+- [セッション開始・保存時の検証エラーとアセット破損](../04_Gameplay_Platform/SessionValidationErrors.md)、[実機検証とログの取り方](../04_Gameplay_Platform/PlaytestVerificationAndLogging.md)

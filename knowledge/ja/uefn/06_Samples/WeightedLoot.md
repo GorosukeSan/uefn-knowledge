@@ -33,7 +33,7 @@ weighted_loot_device := class(creative_device):
         if (Entry := PickEntry[]):
             Entry.Granter.GrantItem(Agent)
 
-    # 重みの合計の中から 1 つ数を引き、その数が入る候補を返す
+    # 1 から重みの合計までの数を乱数で 1 つ決め、その数が入る候補を返す
     # 候補が無いか、重みの合計が 0 以下なら失敗する
     PickEntry()<decides><transacts>:loot_entry =
         var Total:int = 0
@@ -52,7 +52,7 @@ weighted_loot_device := class(creative_device):
 ## 全体の流れ
 1. ボタンが押されたら、`PickEntry`で候補を1つ選びます。
 2. `PickEntry`は、重みが1以上の候補だけで合計を出します。
-3. 1から合計までの数を1つ引き、候補の重みを順に引いていって、0以下になった所が当たりです。
+3. 1から合計までの数を乱数で1つ決め、そこから候補の重みを順に引いていって、0以下になった所が当たりです。
 4. 選べたときだけ、その候補の`Granter`で渡します。
 
 「選ぶ」と「渡す」を分けています。`PickEntry`はgranterを操作せず候補を返すだけなので、確率の決め方を変えても渡す側は変わらず、結果を画面に出すなどの追加も呼び出し側に書けます。
@@ -83,7 +83,7 @@ loot_entry := class<concrete>:
 
 `Total > 0`は、ここで失敗させて抜けるための行です。digestの説明では`GetRandomInt`は範囲の両端が逆でも受け付けるので、`GetRandomInt(1, 0)`はエラーで知らせてくれません（[GetRandomInt](../../verse-api/Verse/Random/README.md)）。
 
-### 当たりが決まった後も、条件で通り過ぎる
+### 当たりが決まった後は、条件で本体を飛ばす
 ```verse
         for (Entry : Entries, Entry.Weight > 0, Remaining > 0):
             set Remaining -= Entry.Weight
@@ -96,11 +96,11 @@ loot_entry := class<concrete>:
 
 条件で外しても、残りの要素は調べられます。`for`だけを抜ける`break`は無いので、候補がとても多いときは、`return`で抜ける関数の形にします（[for](../../verse-language/for.md)）。
 
-### optionを最後に失敗へ戻す
+### optionが空なら、最後に失敗させる
 ```verse
         var Picked:?loot_entry = false
 ```
-ループの途中の結果はoptionで持ち、最後の行の`Picked?`で取り出します。空なら関数が失敗するので、呼ぶ側には「中身の無いoption」が漏れません。
+ループの途中の結果はoptionで持ち、最後の行の`Picked?`で取り出します。空なら関数が失敗するので、呼ぶ側には「中身の無いoption」が渡りません。
 
 ### 抽選は条件で、受け渡しは本体で
 ```verse
@@ -135,5 +135,5 @@ Message:hud_message_device = hud_message_device{}
 
 ## 関連
 - [GetRandomIntのAPI](../../verse-api/Verse/Random/README.md)
-- [失敗しうる式の書き方](../01_VerseLanguage/FailableIdioms.md)
-- [コインで買う](ItemShop.md)
+- [失敗する可能性がある式の定番の書き方](../01_VerseLanguage/FailableIdioms.md)
+- [コインを払ってアイテムを買う](ItemShop.md)

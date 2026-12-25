@@ -10,7 +10,7 @@
 
 `Log`という名前（変数、フィールド、クラス）も、`/Verse.org/Verse`の`Log`関数とぶつかって3588 / 3532になります。記録用のクラスは`probe_log`や`event_log`のような別の名前にしましょう。また、`/Fortnite.com/Devices`を既存のファイルにusingすると、`Animation`などのメンバーと衝突することがあります。
 
-別フォルダのUMG、VFX、Geometry、TextureをVerseから参照すると、v42までは3593（internal module）になっていました。v43.00のリリースノートでは、リフレクトされたアセットを持つモジュールはプロジェクト全体から見える、と変わっています。
+別フォルダのUMG、VFX、Geometry、TextureをVerseから参照すると、v42までは3593（internal module）になっていました。v43.00のリリースノートでは、Verseに反映されたアセットを持つモジュールはプロジェクト全体から見える、と変わっています。
 
 3593が出ても、アセットは移動や複製をしないでください。moduleの宣言で公開します（→ [05_Tooling_AIWorkflow/DesignerAssetModuleExposure](../05_Tooling_AIWorkflow/DesignerAssetModuleExposure.md)）。
 
@@ -65,7 +65,7 @@ ScoreSystem<public> := module:
         if (Value < 0) then 0 else Value
 
     score_component<public> := class<final_super>(component):
-        # エディターで設定する値は <public> + @editable。クラスの先頭に置く
+        # エディタで設定する値は <public> + @editable。クラスの先頭に置く
         @editable
         StartScore<public>:int = 0
 
@@ -111,7 +111,7 @@ ScoreSystem<public> := module:
 
 モジュールの本体には定義しか書けません（式は3560）。データの定義は型を明示する必要があり、`Limit := 100`は3547です。モジュールは値ではないので、変数や引数にできません。差し替えたい場合は、interfaceとインスタンスにします。
 
-モジュールどうしの循環importは禁止です。1ファイルの中で互いに`using`する2つのモジュールは、v44.10のビルドではエラーになりませんが、これには頼らないでください。共通の型やinterfaceを第3のモジュールに出して、依存を一方向にしましょう。
+モジュールどうしの循環importは禁止です。1ファイルの中で互いに`using`する2つのモジュールは、v44.10のビルドではエラーになりませんが、これには頼らないでください。共通の型やinterfaceを別のモジュールに出して、依存を一方向にしましょう。
 
 `Alias := import(/Path)`で、モジュールの別名を作れます（モジュールスコープのみ）。`(M:)F`の修飾は、すでにスコープにあるFのどれかを指定するだけなので、usingが無いとunknown identifierになります。`Top.M.F()`のようなドット区切りなら、usingは要りません。
 
@@ -151,7 +151,7 @@ using { Parent.UI.Sub }     # 親モジュールから書けば 1 つに決ま�
 また、v44.00では、型を定義したモジュールと、その型の別名を定義したモジュールを両方usingしたファイルで出ていた`Ambiguous identifier`が直りました。別名と元の型は1つの型として扱われて、元の型が優先されます。直ったのは型の曖昧さだけです。関数や演算子の曖昧さ（3518。→ [2系統のSpatialMath](SpatialMathTypes.md)の8）は別の問題として残っています。
 
 ### 10. v43で変わった可視性と追加された名前
-v43で、リフレクトされたアセットを持つモジュールがプロジェクト全体から見えるようになりました。そのため、アセットフォルダの名前がほかのファイルの名前とぶつかることがあります。衝突したら修飾子を付けるか、usingを見直しましょう。
+v43で、Verseに反映されたアセットを持つモジュールがプロジェクト全体から見えるようになりました。そのため、アセットフォルダの名前がほかのファイルの名前とぶつかることがあります。衝突したら修飾子を付けるか、usingを見直しましょう。
 
 v43.00では、配列の`Last[]` / `Last[OffsetFromLast]`が`/Verse.org/Verse`に追加されました（`@available{MinUploadedAtFNVersion := 4300}`）。自作の`Last[]`拡張メソッドがあると、定義する側は3532、呼ぶ側は3518になります。7で話した「後から追加された名前」の実例です。
 

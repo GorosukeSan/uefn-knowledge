@@ -62,7 +62,7 @@ AimToRight(Character:fort_character, Degrees:float):vector3 =
 
 ## 動きと注意点
 ### 角度の読み戻し
-`GetYawPitchRollDegrees()`は`[]float`を返します。取り出しは`Angles[0]`のように失敗することがある書き方になります。新しい方が返すのは組なので、`(0)`で読めます。
+`GetYawPitchRollDegrees()`は`[]float`を返します。取り出しは`Angles[0]`のように失敗することがある書き方になります。新しい方が返すのはタプルなので、`(0)`で読めます。
 
 YawとRollは-180〜180、Pitchは-90〜90に直されて返ります。Yaw 200は-160、Pitch 100は(180, 80, -180)でした（v44.00）。作ったときの数がそのまま返るとは考えないでください。
 

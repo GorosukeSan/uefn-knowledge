@@ -27,7 +27,7 @@ GetSaveData<public>(Player:player)<decides><transacts>:save_data =
     if (Data := SaveData[Player]) then Data
     else:
         New := save_data{}
-        set SaveData[Player] = New   # 失敗を握りつぶさない
+        set SaveData[Player] = New   # 失敗を無視しない
         New
 
 SetSaveData<public>(Player:player, Data:save_data)<decides><transacts>:void =
@@ -35,7 +35,7 @@ SetSaveData<public>(Player:player, Data:save_data)<decides><transacts>:void =
     set SaveData[Player] = Data
 ```
 
-入口が`<decides>`なので、呼び出す側は失敗したときの扱いを書かないとビルドが通りません。そのため、チェック漏れが起きないというわけです。
+入口が`<decides>`なので、呼び出す側は失敗したときの扱いを書かないとビルドが通りません。そのため、チェック漏れが起きません。
 
 `GetCoins`のような公開関数は、失敗時のデフォルト値（0 / false / 空 / 失敗enum）を中で決めてあげると、呼び出し側で確認しなくて済みます。
 
@@ -63,7 +63,7 @@ GetSaveData<public>(Player:player)<decides><transacts>:save_data =
         Data
     else:
         New := save_data{}
-        set SaveData[Player] = New   # 失敗を握りつぶさない
+        set SaveData[Player] = New   # 失敗を無視しない
         New
 
 # 入口 2: 書く。退出済みなら失敗する
@@ -82,7 +82,7 @@ AddCoins<public>(Player:player, Amount:int)<decides><transacts>:void =
     Current := GetSaveData[Player]
     # 関数の引数に直接アーキタイプを書かず、いったんローカルに作る
     Updated := save_data:
-        Coins := Current.Coins + Amount      # 委譲の前に書いた値が残る
+        Coins := Current.Coins + Amount      # コンストラクタの呼び出しより前に書いた値が残る
         MakeSaveData<constructor>(Current)
     SetSaveData[Player, Updated]
 
@@ -105,14 +105,14 @@ coin_rewarder<public> := class:
 
 フィールドを追加したら、コピー用コンストラクタにも必ず追記してください。漏れると、ほかの更新のたびに、その値がデフォルト値に戻ってしまいます。
 
-委譲の前に書いた`Coins`はそのまま残り、コピー用コンストラクタの`Coins := Src.Coins`では上書きされません。公式ドキュメントには「委譲より前の初期化は無視される」とありますが、v43.00の実機ではこう動きます（[クラスの初期化](ClassInitialization.md)）。
+コピー用コンストラクタの呼び出しより前に書いた`Coins`はそのまま残り、その中の`Coins := Src.Coins`では上書きされません。公式ドキュメントには「コンストラクタの呼び出しより前の初期化は無視される」とありますが、v43.00の実機ではこう動きます（[クラスの初期化](ClassInitialization.md)）。
 
-また、関数の引数にインデントのアーキタイプを直接書く形は、UEFNのビルドでエラーになった書き方と同じです（[Verseコーディング規約](CodingConventions.md)の「式の書き方」）。`SetSaveData[Player, save_data:`の後で改行してフィールドを並べる形ではなく、上の例のようにローカルに作ってから渡してください。
+また、関数の引数に、改行とインデントで書いたアーキタイプを直接渡す形は、UEFNのビルドでエラーになった書き方と同じです（[Verseコーディング規約](CodingConventions.md)の「式の書き方」）。`SetSaveData[Player, save_data:`の後で改行してフィールドを並べる形ではなく、上の例のようにローカルに作ってから渡してください。
 
-通貨と解放フラグのような関連する値は、1回のSetにまとめて原子的にしましょう（[トランザクションによる原子的な更新](AtomicTransactions.md)）。
+通貨と解放フラグのような関連する値は、途中の状態が残らないように、1回のSetにまとめましょう（[トランザクションによる一括更新](AtomicTransactions.md)）。
 
 ### 3. 初期化は参加時に1か所で
-途中参加の通知と、開始時にいるプレイヤーの走査の両方から初期化します。すでにあるレコードは上書きしないでください。参加の通知は開始時からいるプレイヤーにも届くことがあるので、二重に処理しないよう注意が必要です。
+途中参加の通知と、開始時にいるプレイヤーの一覧の両方から初期化します。すでにあるレコードは上書きしないでください。参加の通知は開始時からいるプレイヤーにも届くことがあるので、二重に処理しないよう注意が必要です。
 
 ### 4. 入れられる型だけで表現する
 `entity` / `concrete_subtype(entity)`は保存できません（3662）。アイテムなどは「ID文字列 → 個数」の`[string]int`で保存して、復元するときはIDからprefabへの対応表を引いてあげます。
@@ -130,7 +130,7 @@ coin_rewarder<public> := class:
 復元中に次の入退場が来たら、世代番号で古い処理を止めます（[spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)）。なお、退出後は書き込めないため、定期保存の間に抜けた分は失われます。
 
 ### 7. ストア購入はセーブに書かない
-entitlementの所有は、Epic側の情報が正しいモノです。セッション開始時と途中参加時に`/UnrealEngine.com/Marketplace`の`GetPurchasedEntitlements(Player, 具象の entitlement 型)<suspends>`で確認します。解放するのは、そのセッションの間だけです。
+entitlementを持っているかどうかは、Epic側の情報で判断します。セッション開始時と途中参加時に`/UnrealEngine.com/Marketplace`の`GetPurchasedEntitlements(Player, 具体的な entitlement 型)<suspends>`で確認します。解放するのは、そのセッションの間だけです。
 
 `/Fortnite.com/Marketplace`の方は`@deprecated`です。基底の`entitlement`を渡すと、永久に返ってこないので注意してください（[Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)）。
 
@@ -164,7 +164,7 @@ v44.00で、`void`値の永続化がVerseVMで直り、BPVMとVerseVMで互換�
 - [persistable型の要件とスキーマ変更の規則](PersistableTypeRules.md)
 - [weak_mapのキー選び](WeakMapScopes.md)
 - [成否と理由の返し方](OutcomeTypes.md)
-- [トランザクションによる原子的な更新](AtomicTransactions.md)
+- [トランザクションによる一括更新](AtomicTransactions.md)
 - [クラスの初期化](ClassInitialization.md)
 - [spawnした遅延処理を世代番号で無効化する](SpawnGenerationGuard.md)
 - [Verseから呼ぶAPIの挙動のハマりどころ](ApiBehaviorGotchas.md)

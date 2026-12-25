@@ -67,7 +67,7 @@ UEFN v43.12で数えると、次のような規模です。
 
 ### 4. Undo（トランザクション）
 ```python
-# `actors` は変更したいアクタのリスト。各自で用意する
+# `actors` は変更したいアクターのリスト。各自で用意する
 with unreal.ScopedEditorTransaction("Apply layout") as t:
     for a in actors:
         a.set_editor_property(...)
@@ -150,7 +150,7 @@ v44.00では、`AssetImportTask`で取り込むと、メッシュとは別に、
 UVの無いOBJを取り込むと、エンジンのensure（`UVs.IsValidIndex`）がログに残ります。メッシュはできますが、UVを付けておくほうが安全です。
 
 ### 11. 保存は、ほかの作業の未保存も巻き込む
-1つのエディタを複数のAIセッションや人で使っていると、dirtyの一覧に他人の物が混ざります。一覧を見た直後に保存しても、その間に増えた物が入ることがあります。
+1つのエディタを複数のAIセッションや人で使っていると、dirtyの一覧にほかの作業の物が混ざります。一覧を見た直後に保存しても、その間に増えた物が入ることがあります。
 
 そのため、自分のパッケージ名で絞ってから`save_packages`に渡してください。同じプロジェクトの物かどうかを見るだけでは足りません。
 
@@ -174,7 +174,7 @@ if obj:
 
 ### 13. v44.10で使えたGeometry Scriptと物理アセットのAPI
 - **UVの自己重なり**: `GeometryScript_MeshRepair.find_self_overlapping_uv_islands(mesh, uv_channel)`が「自分と重なるUVの島」を返し、`repair_self_overlapping_uv_islands(mesh, uv_channel, GeometryScriptUVOverlapRepairOptions)`で直します。`method`は`SPLIT`（継ぎ目を足して分ける。デフォルト）と`RECOMPUTE`（その部分のUVを作り直す）です。直した後は詰め直されないので、続けてRepackしてください（説明文より）。球を平面に投影して重ねた島1つは、どちらの方法でも直せて、直した後の検出は0になります。違う島どうしの重なりは対象外です。
-- **メッシュの健康診断**: `GeometryScript_MeshQueries.get_mesh_inspection_summary(mesh)`が、頂点と三角形の数、境界、bowtie、縮退三角形、UVチャンネルごとの継ぎ目などを1回で返します。
+- **メッシュの状態の確認**: `GeometryScript_MeshQueries.get_mesh_inspection_summary(mesh)`が、頂点と三角形の数、境界、bowtie、縮退三角形、UVチャンネルごとの継ぎ目などを1回で返します。
 - **XAtlas**: `GeometryScriptXAtlasOptions`には`fix_winding`（デフォルトFalse）があります。UVAtlas方式は`GeometryScript_EditorMeshUVs.auto_generate_uv_atlas_mesh_u_vs`です（エディタ専用）。
 - **物理アセット**: `unreal.get_editor_subsystem(unreal.FortPhysicsAssetEditorSubsystem)`で取ります。エンジン側の`PhysicsAssetEditorSubsystem`はクラスはありますが、取得するとNoneです。テーパーカプセルは`get_tapered_capsule_properties(pa, body, index)`で中心、回転、半径2つ、長さが読めて、凸包は`get_convex_properties`で頂点が読めます。形ごとの数は`get_primitive_count`です。`create_body`などのオプションは`FortPhysicsAssetCreateBodyOptions`です（エンジン側の型を渡すと変換エラー）。`PhysicsAssetFactory`からの新規作成はNoneになり、作れません。
 - `PhysicsAsset`の`skeletal_body_setups`は、Pythonからは読めません（プロパティが無いと言われます）。形の情報は上のSubsystemから読んでください。

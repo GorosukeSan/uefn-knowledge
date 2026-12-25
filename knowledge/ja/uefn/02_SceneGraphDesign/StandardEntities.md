@@ -58,7 +58,7 @@ SimulationEntity（一番上）
       └ VerseでAddEntitiesしたentity
 ```
 
-| 取り方 | 着く段 |
+| 取り方 | 取れるentityの段 |
 |---|---|
 | 仕掛け（`creative_device`）の`GetSimulationEntity[]` | ラウンドの段 |
 | キャラクターのentityの`GetSimulationEntity[]` | ラウンドの段 |
@@ -75,7 +75,7 @@ SimulationEntity（一番上）
 | 仕掛け・エフェクトなどのアクター | `transform_component`と`replication_component`だけ。場所は読めても、meshや中身は見えません |
 | Verseで作った空の`entity{}` | componentは0個 |
 
-### アイテム・武器・弾のひな形
+### アイテム・武器・弾のテンプレート
 | 型 | 中身 |
 |---|---|
 | `pistol_template`・`assault_rifle_template`・`sub_machine_gun_template`・`shotgun_template` | 拾う操作、武器、見た目、アイテムの情報 |
@@ -137,10 +137,10 @@ guard_walk_component<public> := class<final_super>(component):
 
 `guard_template`は、シーンに入れる前に`SetLocalTransform`で場所を決めます。入れた直後に`SetGlobalTransform`しても効かず、原点の近くに出てしまいます。Goalは出した場所からのずれ（cm）です。
 
-NPCのひな形は`@experimental`なので、これを使った島はv44.10の時点では公開できません。
+NPCのテンプレートは`@experimental`なので、これを使った島はv44.10の時点では公開できません。
 
 ### 性能の値を見たい
-武器のひな形のDamageやFireRateは、Verseの`var`として読めます。
+武器のテンプレートのDamageやFireRateは、Verseの`var`として読めます。
 
 ## 気をつけること
 - 仕掛けから取ったsimulation entityの下にplayerはいません。playerのentityに、componentと子entityは付きません（tagは付きます）。くわしくは[人に物をくっつける](PlayerEntity.md)を見てください。

@@ -32,7 +32,7 @@ Use()<transacts>:int =
 
 shopモジュールのwalletを、外のUseから使っています。classだけでなく、BalanceとDepositにもそれぞれ`<public>`を付けています。
 
-classがpublicでも、指定の無いメンバーはinternalのままです。入れ子のモジュールやサブフォルダの場合は、経路上のすべてに`<public>`が必要で、途中で付け忘れるとV3593になります。
+classがpublicでも、指定の無いメンバーはinternalのままです。入れ子のモジュールやサブフォルダの場合は、外側のモジュールから順に、途中のすべてに`<public>`が必要で、途中で付け忘れるとV3593になります。
 
 ## 付けられる場所
 

@@ -30,9 +30,9 @@ computes_demo_device := class(creative_device):
         Print("x={Sum.X} y={Sum.Y} f={Factorial(5)}")
 ```
 
-`<computes>`は、状態の読み書きや確保をしない、同じ入力に同じ結果を返すというエフェクト指定子です。Addは2つの座標を足すだけ、Factorialは階乗を計算するだけなので付けられます。
+`<computes>`は、状態を読み書きせず、`var`のような書き換えられる値も作らないことを表すエフェクト指定子です。同じ入力には、いつも同じ結果を返します。Addは2つの座標を足すだけ、Factorialは階乗を計算するだけなので付けられます。
 
-終わることまでは約束していないので、Factorialのような再帰も書けます。
+「必ず終わる」という指定ではないので、Factorialのような再帰も書けます。
 
 ## 書き方
 ```verse
@@ -55,10 +55,10 @@ point := struct<computes>:
 | `<transacts>` `<converges>`との併用、`<computes><computes>` | V3565 |
 | 定数・フィールドの初期値で自作の`<computes>`関数を呼ぶ | V3582 |
 
-`<suspends>`・`<reads>`・`<writes>`・`<allocates>`との併用は書けます。また、`<localizes>`の引数付き関数は、`<computes>`の中から呼べません（V3512）。
+`<suspends>`・`<reads>`・`<writes>`・`<allocates>`とは一緒に書けます。また、`<localizes>`の引数付き関数は、`<computes>`の中から呼べません（V3512）。
 
 ## 公開する前に
-The Book of Verseでは、`<reads>`の無い関数は「同じ入力に同じ出力」を約束したとみなされ、公開した後に本体を変えられないとされています（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
+The Book of Verseでは、`<reads>`の無い関数は「同じ入力なら必ず同じ出力になる」関数として扱われ、公開した後に本体を変えられないとされています（[公開後の互換性](../uefn/01_VerseLanguage/PublishCompatibilityRules.md)）。
 
 あとで状態を読むようになりそうな公開APIには付けずに、[reads](reads.md)にしておくのがオススメです。
 

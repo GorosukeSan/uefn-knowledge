@@ -10,7 +10,7 @@ O:?int = false          # 空の option
 A:[]false = array{}     # 型としての false
 ```
 
-`true`と`false`は`logic`の値です。`false`は空のoptionにも使います。型の位置に書いた`false`は、値を持たない型を表します。
+`true`と`false`は`logic`の値です。`false`は空のoptionにも使います。型を書く所に置いた`false`は、値を持たない型を表します。
 
 ## ifで調べるときは?を付ける
 （型チェック済み・v44.10）
@@ -54,13 +54,13 @@ logic_demo_device := class(creative_device):
 
 ## 型としてのfalse
 
-型の位置の`false`には、値を代入できません（V3510）。MakeSuccessの戻り値`result(t, false)`は、エラー側が値を持たないことを表しています。
+型として書いた`false`には、値を代入できません（V3510）。MakeSuccessの戻り値`result(t, false)`は、エラーの値が無いことを表しています。
 
 ## 紛らわしいところ
 
 `option{false}`は中身ありのoptionで、`false`は中身なしです。混同しないように気をつけてください。
 
-排他の状態が3つ以上ある場合は、`logic`を並べずに[enum](enum.md)にしましょう。
+同時には成り立たない状態が3つ以上ある場合は、`logic`を並べずに[enum](enum.md)にしましょう。
 
 ## 関連
 [logic](logic.md) ／ [option](option.md) ／ [not](not.md) ／ [case](case.md) ／ [enum](enum.md)

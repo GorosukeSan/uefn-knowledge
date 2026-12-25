@@ -71,14 +71,14 @@ grid_spawner_component<public> := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. 開始時に`Build`が、まとめ役のentityを1つ作ります。
-2. `Rows`×`Columns`ぶんのマスを作り、まとめ役の子にして位置を入れます。
-3. 片付けは、まとめ役を外すだけです。
+1. 開始時に`Build`が、マスをまとめる親のentityを1つ作ります。
+2. `Rows`×`Columns`ぶんのマスを作り、その親の子にして位置を入れます。
+3. 片付けは、その親を外すだけです。
 
 「何を置くか」は`MakeCell`、「どこに置くか」は`CellTransform`、「どのマスに置くか」は`Build`の`for`と分けています。見た目、並び方、間引き方を、それぞれ1か所の差し替えで変えられます。
 
 ## 解説
-### 作った物は、まとめ役の下に置く
+### 作った物は、1つの親の下にまとめる
 ```verse
         Root := entity{}
         Entity.AddEntities(array{Root})
@@ -105,7 +105,7 @@ grid_spawner_component<public> := class<final_super>(component):
 ```verse
     MaxPerSide:int = 20
 ```
-数は縦と横の掛け算で増えるので、1桁の打ち間違いで数千個になります。上限を`@editable`にせず定数にしているのは、置く人が値を入れる段階で越えられないようにするためです。超えた指定はエラーにせず、20に丸めて作ります。
+数は縦と横の掛け算で増えるので、1桁の打ち間違いで数千個になります。上限を`@editable`にせず定数にしているのは、置く人が値を入れる段階で超えられないようにするためです。超えた指定はエラーにせず、20に丸めて作ります。
 
 ### プレハブはoptionで受けて、無くても動くようにする
 ```verse
@@ -116,7 +116,7 @@ grid_spawner_component<public> := class<final_super>(component):
             Cell.AddComponents(array{cube{Entity := Cell}})
             Cell
 ```
-`if`が値を返すので、どちらの枝も`entity`を最後に置きます。`?concrete_subtype(entity)`は「生成できるentityの型」か未設定のどちらかです。`cube`は`Entity := Cell`で付け先を指定して作り、その`Cell`に足します。未設定でもcubeが並ぶので、プレハブを作る前に数と間隔を確かめられます。
+`if`が値を返すので、どちらの分岐でも、最後の行に`entity`を置きます。`?concrete_subtype(entity)`は「生成できるentityの型」か未設定のどちらかです。`cube`は`Entity := Cell`で付けるentityを指定して作り、その`Cell`に足します。未設定でもcubeが並ぶので、プレハブを作る前に数と間隔を確かめられます。
 
 ### 親に足してから、親基準で置く
 ```verse
@@ -124,7 +124,7 @@ grid_spawner_component<public> := class<final_super>(component):
             Root.AddEntities(array{Cell})
             Cell.SetLocalTransform(CellTransform(Row, Column))
 ```
-`SetLocalTransform`は親を基準にした座標です。`CellTransform`は世界のどこに置くかを知らなくてよく、この格子を持つentityを動かしたり回したりしても、並びは保たれます。`SetGlobalTransform`で書く場合は、角の位置と向きを自分で掛け合わせることになります。
+`SetLocalTransform`は親を基準にした座標です。`CellTransform`はワールドのどこに置くかを知らなくてよく、この格子を持つentityを動かしたり回したりしても、並びは保たれます。`SetGlobalTransform`で書く場合は、角の位置と向きを自分で掛け合わせることになります。
 
 ### 位置の計算は、生成と分けておく
 ```verse
@@ -166,7 +166,7 @@ CenteredTransform(Row:int, Column:int)<reads>:transform =
 ## 気をつけること
 数は掛け算で増えます。20×20で400個なので、少ない数から重さを確かめてください。
 
-作り直すときは、古いまとめ役を先に外します。`Build`の最初で`Clear`を呼んでいるのはそのためです。
+作り直すときは、古いマスの親を先に外します。`Build`の最初で`Clear`を呼んでいるのはそのためです。
 
 cubeの大きさに対して`Spacing`が小さいと、重なります。
 
@@ -177,5 +177,5 @@ cubeの大きさに対して`Spacing`が小さいと、重なります。
 ## 関連
 - [実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)
 - [同じ基底のcomponentを1つのentityに複数付けるとき](../02_SceneGraphDesign/OneComponentPerBasePerEntity.md)
-- [島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
+- [島のメモリ予算・プロファイラ・ストリーミング・ドローコール](../05_Tooling_AIWorkflow/PerformanceMemoryAndProfiling.md)
 - [置いた小道具を使い回して何度も出す](ObjectPool.md)

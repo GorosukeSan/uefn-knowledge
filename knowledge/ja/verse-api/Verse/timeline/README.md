@@ -77,7 +77,7 @@ PlayIntro(Length:float)<suspends>:void =
 
 `timeline`を`@editable`にしても、詳細パネルから要素は足せません。要素を1つずつ`@editable`にしておき、始まるときに`AddElement`で足します。
 
-この節と上の2つの節の動きは、v44.10で計ったものです。
+この節と上の2つの節の動きは、v44.10で試した結果です。
 
 ## 宣言
 ```verse

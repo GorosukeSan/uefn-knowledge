@@ -31,7 +31,7 @@ Toggleのように、logicを反転した値が欲しい場合は`logic{not A?}`
 
 ## 中でしたことは残りません
 
-`not`の中の`set`は、中が成功しても失敗しても残りません。束縛した名前も外では使えず、V3506になります。
+`not`の中の`set`は、中が成功しても失敗しても残りません。中で定義した名前も外では使えず、V3506になります。
 
 `not (X := A[0])`の後でXを使いたくなるかもしれませんが、値を後で使いたいときは`if ... else`にしましょう。
 
@@ -48,4 +48,4 @@ Toggleのように、logicを反転した値が欲しい場合は`logic{not A?}`
 
 ## 関連
 - [and](and.md) / [or](or.md) / [logic](logic.md) / [failure](failure.md)
-- [制御フローの落とし穴](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)
+- [制御構文の落とし穴](../uefn/01_VerseLanguage/ControlFlowPitfalls.md)

@@ -5,12 +5,12 @@
 
 ## 今できることと制限
 
-v44.00では、`camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / blend類と、`/Fortnite.com/SceneGraphCameras`の`fort_*_camera_modifier`が正式版になり、`@experimental`が外れて島を公開できるようになりました（digest・リリースノート（v44.00））。
+v44.00では、`camera_component` / `perspective_camera_component` / `orthographic_camera_component` / `physical_camera_component` / `camera_director_component` / `camera_modifier(_stack)` / ブレンド用の型と、`/Fortnite.com/SceneGraphCameras`の`fort_*_camera_modifier`が正式版になり、`@experimental`が外れて島を公開できるようになりました（digest・リリースノート（v44.00））。
 
 一方で、制限もあります。
 
-- `fort_field_of_view_camera_modifier`は`@experimental`のままで、使うと公開できません（digest（v44.00）・リリースノート（v44.00））
-- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier`は削除されて、使うとUnknown identifierになります。同じ役目の代わりはv44.00時点のdigestにありません（リリースノートでは、今後戻る可能性があると案内されています）
+- v44.00で追加された`fort_field_of_view_camera_modifier`は`@experimental`なので、使うと公開できません（digest（v44.00）・リリースノート（v44.00））
+- `fort_dampen_rotation_camera_modifier` / `fort_dampen_translation_camera_modifier`は削除されて、使うとUnknown identifierになります。代わりになるモディファイアは、v44.00時点のdigestにありません（リリースノートでは、今後戻る可能性があると案内されています）
 - Scene Graphカメラで見せている間も、プレイヤーの向きとインタラクトできる距離はFortniteのカメラ基準のままです（リリースノート（v44.00）の既知の制限）
 
 ### 1. カメラの追加はcamera_directorのAddCamera、戻り値のcancelableをプレイヤー別に保持
@@ -164,9 +164,9 @@ floor_limit_modifier := class(camera_modifier):
 
 `fort_*_camera_modifier`の`Evaluate`は、オーバーライドできません。結果を変えたいときは、`camera_modifier`を継承した自作のモディファイアを後ろに積みます。カメラに付ける所までのサンプルは、[camera_modifier](../../verse-api/Verse/camera_modifier/README.md)にあります。
 
-### 4. 部品モディファイアで追従・構図を組む（v44.00で正式版）
+### 4. 用意されているモディファイアで追従・構図を組む（v44.00で正式版）
 
-追従や構図は、部品になっているモディファイアを組み合わせて作れます。次のものは`@experimental`の付かない正式版です（digest（v44.00））。
+追従や構図は、標準で用意されているモディファイアを組み合わせて作れます。次のものは`@experimental`の付かない正式版です（digest（v44.00））。
 
 | モディファイア | できること |
 |---|---|
@@ -177,7 +177,7 @@ floor_limit_modifier := class(camera_modifier):
 | `fort_set_translation_camera_modifier` / `fort_set_rotation_camera_modifier` | グローバルの値で置き換えます |
 | `fort_panning_framing_camera_modifier` / `fort_dolly_framing_camera_modifier` | `TargetEntities:[entity]float`を画面の決まった位置に収めます |
 
-三人称の視点は、attach to entity（対象）→ boom arm（回転と腕の長さ）の順に積みます。肩越しなどにずらすならoffset、壁から押し出すならcollision pushを足します。衝突判定は、ブレンド中に二重に掛からないPostレイヤーに置く使い方がdigestで説明されています。
+三人称の視点は、attach to entity（対象）→ boom arm（回転とアームの長さ）の順に積みます。肩越しなどにずらすならoffset、壁から押し出すならcollision pushを足します。衝突判定は、ブレンド中に二重に掛からないPostレイヤーに置く使い方がdigestで説明されています。
 
 `fort_field_of_view_camera_modifier`だけは`experimental`です。`FieldOfView`はラジアン、16:9基準で、1〜179度に丸められます（digest（v44.00））。公開する島では使わず、カメラ側の`perspective_camera_component.FieldOfView`で決めてください。
 
@@ -187,24 +187,24 @@ floor_limit_modifier := class(camera_modifier):
 
 ### 5. 追従は「閾値を超えたときだけ」置き直す（手動でカメラentityを動かす場合）
 
-カメラのentityを自分で動かす場合、サーバーで毎フレームTransformを置き直すと、サーバーの更新間隔でカクつきます。移動量や回転量が閾値（例: 移動30cm / 回転10°）を超えたときだけ置き直しましょう。角度の差は引き算ではなく、向きベクトルの内積（Cos）で比べると、±180°の回り込みを避けられます。
+カメラのentityを自分で動かす場合、サーバーで毎フレームTransformを置き直すと、サーバーの更新間隔でカクつきます。移動量や回転量が閾値（例: 移動30cm / 回転10°）を超えたときだけ置き直しましょう。角度の差は引き算ではなく、向きベクトルの内積（Cos）で比べると、±180°をまたぐときの計算違いを避けられます。
 
 v43.00のセッションでは、別のentityを中心にしたモディファイアが効かず、カメラのentityをサーバーで毎フレーム対象の後ろへ動かす手動の方式だけが効きました。v44.00のattach to entity + boom armでは、プレイヤー以外のentityも追えます。
 
 見る人のカメラの対象を別のentityにしたいときは、映したいentityのほうにカメラを付けるのではなく、見る人のカメラが追う対象を差し替える形にします。こうすると、見る人の入力とHUDはそのままです。
 
-### 6. 実行時に作ったカメラにモディファイアを積むときの罠
+### 6. 実行時に作ったカメラにモディファイアを積むときの注意点
 
 次の内容は、v43.00のセッションで、独自の物理で動く体をOrbitで追ったときの結果です。
 まず、カメラのentityはシーンに入れてから積みます。入れる前に積んだものは効かず、カメラは追うentityの足元に残って一人称になりました。`AddEntities`でシーンに入れ、`OnSimulate`の`Sleep(0.0)`の後に`AddModifier` → `AddCamera`の順にすると効きました。そもそも`AddCamera`は、シーンに無いentityのカメラでは失敗します（digest（v44.00））。
 
 次に、衝突をオンにすると、接地中だけ一人称になりました。`EnableCollision := false`にすると直ります。
 
-回る中心は、足元に置かないでください。体の根（足元）は、接地中に床へわずかにめり込むことがあります。体の子に「足元からN cm上」のentityを作って、`TargetEntity`にします。
+回る中心は、足元に置かないでください。体のルート（足元）は、接地中に床へわずかにめり込むことがあります。体の子に「足元からN cm上」のentityを作って、`TargetEntity`にします。
 
 `camera_component`のentityのTransformは、モディファイアで動いた後の写す位置を表していません。どこから写っているかは、クライアントの画面で確かめます。
 
-一人称に見えるときは、まずどのカメラが効いているかを切り分けてください。止めて隠した持ち主のFortniteキャラクターの標準カメラが効いていると、何も写っていない一人称に見えます。
+一人称に見えるときは、まずどのカメラが効いているかを確かめてください。止めて隠した持ち主のFortniteキャラクターの標準カメラが効いていると、何も写っていない一人称に見えます。
 
 ### 7. FOV・クリップ面・物理カメラ
 
@@ -215,7 +215,7 @@ v43.00のセッションでは、別のentityを中心にしたモディファ�
 物理カメラの`camera_body.ISO` / `ShutterSpeed`（秒）は、`camera_state.PhysicalCameraWeight`が0.5を超えるときだけ露出に効きます。`camera_lens.FocusDistance:?float`（cm）もあって、未設定なら被写界深度はなしです。
 
 ```verse
-# FOV と近いクリップ面（例）
+# FOV とニアクリップ面（例）
 set Camera.FieldOfView = 90.0 * PiFloat / 180.0
 set Camera.NearClippingPlaneDistance = option{10.0}
 ```
@@ -230,13 +230,13 @@ v43.00のセッションでも、Scene Graphカメラの使用中はインタラ
 
 ### 9. 公開とexperimentalの扱い
 
-v44.00では、カメラcomponent・部品モディファイア・modifier stackを使った島を公開できると、リリースノートで告知されています。
+v44.00では、カメラcomponent・標準のモディファイア・modifier stackを使った島を公開できると、リリースノートで告知されています。
 
 `fort_field_of_view_camera_modifier`を含め、`@experimental`の型を1つでも使うと公開できません。公開前に、`@experimental`の宣言と自分の`.verse`を突き合わせて洗い出しましょう。
 
-experimentalを避けるために、クラス・`@editable`・enumを残してカメラ部品だけコメントアウトしていた島は、v44.00では戻せます。ただし、dampenモディファイアとFar clippingを使っていた行は戻さず、置き換えてください。
+experimentalを避けるために、クラス・`@editable`・enumを残してカメラのコードだけコメントアウトしていた島は、v44.00では戻せます。ただし、dampenモディファイアとFar clippingを使っていた行は戻さず、置き換えてください。
 
-v43.12でのコメントアウト退避の手順は次のとおりです。
+v43.12で、カメラのコードをコメントアウトしておく手順は次のとおりです。
 
 1. クラス・`@editable`・enumは消さずに残します（配置済みcomponentが保存時に外れないようにするためです）
 2. prefab由来のentityは、prefab本体から消します（インスタンスだけ消しても戻ります）
@@ -247,7 +247,7 @@ v43.12でのコメントアウト退避の手順は次のとおりです。
 
 標準のカメラは、0.2秒の線形ブレンドで切り替わります（公式ドキュメント）。ブレンドの種類はPop（瞬時）/ Linear / SmoothStep / SmootherStep / Orbitの5つで、長さは秒で決めます（[選び方](../../verse-api/Verse/camera_transition/README.md)）。実行時に次のブレンドを指定したい場合は、`transition_configurable`インターフェースを実装したブレンド付きカメラを使います（公式サンプルのblended_*_camera_componentがこの形です）。
 
-`trigger_camera_volume_component`は、プレイヤーがボリュームに入っている間だけ、そのプレイヤー自身のディレクターにカメラを優先度つきで足してくれます。優先度のデフォルトは100です。ボリュームが重なると優先度が高い方が勝ち、出ると低い方に戻ります。
+`trigger_camera_volume_component`は、プレイヤーがボリュームに入っている間だけ、そのプレイヤー自身のディレクターにカメラを優先度つきで足してくれます。優先度のデフォルトは100です。ボリュームが重なると優先度が高い方が使われ、出ると低い方に戻ります。
 
 公式サンプルの`VolumeOccupancy`は、リスポーンなどで同じプレイヤーが2回報告されても、enterとexitを1対1に保ちます。ボリュームの出入りでカメラを足し外しするときの参考になります。
 

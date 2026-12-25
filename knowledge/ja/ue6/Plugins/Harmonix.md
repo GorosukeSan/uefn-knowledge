@@ -9,7 +9,7 @@ HarmonixはMetaSoundの上でMIDIを扱うプラグインです。MIDIファイ�
 
 中心になるのがMusic Clockです。`UMusicClockComponent`が、再生中の曲の「いま何小節何拍か」やテンポ、セクションをゲーム側に渡してくれます。
 
-曲に合わせる方法は2つあります。MetaSoundの中だけで拍に合わせてTriggerを出すか、ゲーム側でMusic Clockを読んで、イベントや時刻の問い合わせに使うかです。
+曲に合わせる方法は2つあります。MetaSoundの中だけで拍に合わせてTriggerを出すか、ゲーム側でMusic Clockを読んで、イベントを受けたり時刻を取得したりするかです。
 
 Harmonixと、依存するMusic EnvironmentはどちらもExperimentalで、デフォルトは無効です。`.uproject`で有効にして再起動すれば使えて、MetaSoundも一緒に有効になります。
 
@@ -38,7 +38,7 @@ for actor in unreal.GameplayStatics.get_all_actors_of_class(world, unreal.Actor)
         unreal.log(clock.get_current_beats_per_minute())
 ```
 
-PythonからPIE中の時計を読む例です。`Start`の直後のフレームはまだ停止扱いなので、値は次のフレーム以降に読んでください。
+PythonからPIE中のMusic Clockの値を読む例です。`Start`の直後のフレームはまだ停止中になっているので、値は次のフレーム以降に読んでください。
 
 ### 使い分け
 
@@ -49,22 +49,22 @@ PythonからPIE中の時計を読む例です。`Start`の直後のフレーム�
 | コードだけで作る | `CreateMetasoundDrivenMusicClock` / `CreateWallClockDrivenMusicClock` |
 | マテリアルを拍で光らせる | Music TempometerコンポーネントとMaterial Parameter Collection |
 | 入力の良し悪しを判定する | `GetDistanceToClosestBeat`（時刻の種類は`ExperiencedTime`） |
-| 複数の仕組みで同じ時計を使う | `UMusicClockWorldSubsystem`の`AddTaggedClock` |
+| 複数の仕組みで同じクロックを使う | `UMusicClockWorldSubsystem`の`AddTaggedClock` |
 
 ### 時刻の種類
 
-問い合わせ関数には`Timebase`引数があるので、目的で選びます。
+時刻を取得する関数には`Timebase`引数があるので、目的で選びます。
 
 | 値 | 意味 | 使いどころ |
 |---|---|---|
 | `AudioRenderTime` | いま音を作っている位置 | 次の音楽イベントの予約 |
-| `ExperiencedTime` | プレイヤーがいま聞いて見ている位置（遅延の校正済みなら） | 入力の判定 |
+| `ExperiencedTime` | プレイヤーがいま聞いて見ている位置（遅延をキャリブレーション済みなら） | 入力の判定 |
 | `VideoRenderTime` | 画面に出る時刻。関数と拍イベントのデフォルト | 見た目の同期 |
 | `RawAudioRenderTime` | なめらかにする前の値 | デバッグ |
 
 拍イベントの時刻は、デフォルトで`VideoRenderTime`です。入力の判定には`ExperiencedTime`を使いましょう。
 
-校正をしていない状態では、VideoRender / AudioRender / Experiencedは同じ値になり、Rawだけが10〜40 msずれました。
+キャリブレーションをしていない状態では、VideoRender / AudioRender / Experiencedは同じ値になり、Rawだけが10〜40 msずれました。
 
 ## 仕組み
 
@@ -72,7 +72,7 @@ Music Clockは、MetaSoundの出力`MIDI Clock`の値をゲームスレッドで
 
 音の時刻との小さなずれは、再生速度を0.98〜1.02倍にして吸収します。60 ms（CVar `au.MusicClockComponent.MaxErrorSecondsBeforeJump`）を超えると、一気に飛びます。
 
-Music Environmentは、タグ付きの時計の登録と「全体の基準の時計」をワールドごとに管理します。Music Clockは自分では登録しないので、`AddTaggedClock`か`PushGlobalMusicClockAuthority`を自分で呼んでください。空のタグは登録に失敗します。
+Music Environmentは、タグ付きのクロックの登録と「全体の基準になるクロック」をワールドごとに管理します。Music Clockは自分では登録しないので、`AddTaggedClock`か`PushGlobalMusicClockAuthority`を自分で呼んでください。空のタグは登録に失敗します。
 
 UE6では、エンジン全体の`UMusicClockSourceManager`への登録は非推奨になりました。ワールドごとの`UMusicClockWorldSubsystem`を使います。
 

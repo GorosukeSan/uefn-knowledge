@@ -81,14 +81,14 @@ hand_particle_device := class(creative_device):
         Remove(Player)
 ```
 
-ボタンを押すと右手にパーティクルが出て、もう一度押すと消えるdeviceです。`fort_template_ability`に`fort_ability_particle_system_element_span`を入れて、キャラクターのentityへ`Use`しています。部位は骨に付いてくるので、腕を振っても瞬間移動しても手から出ます。
+ボタンを押すと右手にパーティクルが出て、もう一度押すと消えるdeviceです。`fort_template_ability`に`fort_ability_particle_system_element_span`を入れて、キャラクターのentityへ`Use`しています。エフェクトは指定した部位のボーンに付いてくるので、腕を振っても瞬間移動しても手から出ます。
 
 時間の指定には少し注意が必要です。`EndTime := Inf`にすると、すぐに終わってしまいます。出しっぱなしにしたい場合は、サンプルのように長い時間を入れて、止めたいときに`Cancel`します。
 
 復帰するとキャラクターのentityは別の物になります。そのため、どの体に付けたかを覚えておき、体が変わっていたら付け直しています。抜けた人の分はmapから消します。
 
 ## 置き方
-1. ParticleにしたいNiagaraの素材を、プロジェクトに1つ用意します。粒の動きや色は、Verseでは作れません。
+1. ParticleにしたいNiagaraの素材（Niagaraシステム）を、プロジェクトに1つ用意します。粒の動きや色は、Verseでは作れません。
 2. コードをファイルに保存して、Verseをビルドします。
 3. できたhand_particle_deviceをレベルに置き、ボタンも1つ置きます。
 4. deviceのButtonにボタンを、Particleに素材を指定します。
@@ -130,11 +130,11 @@ EndTime := 6.0
 時間が来ると消えるので、止める処理を呼ばなくても済みます。
 
 ### 値を変えながら出したい
-アビリティには、User Parameterを渡す口がありません（v44.10時点の公開API）。値を動かしたい場合は、`NS_Foo{}`をキャラクターの子entityに付けて、クラスの`var`を書き換えます。ただし、この方法で付くのはキャラクターの根だけで、骨には付いてきません。
+アビリティには、User Parameterを渡す方法がありません（v44.10時点の公開API）。値を動かしたい場合は、`NS_Foo{}`をキャラクターの子entityに付けて、クラスの`var`を書き換えます。ただし、この方法で付くのはキャラクターのルートだけで、ボーンには付いてきません。
 
 ## 気をつけること
 - 復帰のたびに、新しいキャラクターのentityへ`Use`し直します（[人に物をくっつける](PlayerEntity.md)）。
-- 粒の向きは部位の骨の向きになります。上へ出る素材を頭に付けると横へ飛んだので、素材の側で向きを合わせてください。
+- 粒の向きは部位のボーンの向きになります。上へ出る素材を頭に付けると横へ飛んだので、素材の側で向きを合わせてください。
 - `fort_ability_point`や`fort_ability_span`を継承する場合は、`Cancel<override>()<transacts>:void`も書かないとコンパイルが通りません（V3591）。
 - `fort_item_ability_component`の`AddItemAbility`に`fort_template_ability`は渡せません（V3509）。アイテムと連動させるなら、itemの`ChangeEquippedEvent`で`Use`と`Cancel`を呼びます（[componentとインベントリはどの順で呼ばれるか](CallOrder.md)）。
 - `ability`を直接継承した自作アビリティは`AddItemAbility`に渡せますが、v44.10では装備しても自動では始まりませんでした。

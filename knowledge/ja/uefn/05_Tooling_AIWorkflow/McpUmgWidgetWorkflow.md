@@ -12,10 +12,10 @@ MCPでVerseフィールドを足したのにdigestに出ず、Verseビルドが3
 
 ## 手順と注意
 
-### 1. Verseフィールド追加の定型
+### 1. Verseフィールドを追加する手順
 追加するときは、次の順番で進めます。
 
-1. 着手前に、WBPの`is_dirty`がfalseであることを確認します（ユーザーの未保存の変更を巻き込まないためです）。必要なら`.uasset`を退避します。
+1. 着手前に、WBPの`is_dirty`がfalseであることを確認します（ユーザーの未保存の変更を巻き込まないためです）。必要なら`.uasset`をバックアップします。
 2. `AddVerseField`を呼びます。
 3. ウィジェットを追加する場合は、`AddWidget`のあと、必要なら`ReplaceWidgetWithTemplate`を使います。
 4. `BindWidgetPropertyToVerseField`か`CreateViewBinding`でつなぎます。
@@ -32,10 +32,10 @@ BuildAllを挟まずに古いdigestを見ると、「AddVerseFieldは成功し�
 
 message型のフィールドは、`AddVerseField`や`EditVerseField`でdefaultValueを渡しても空のままです（v43.00。`ListVerseFields`で見ると空です）。文言のデフォルト値はMCPでは入りません。
 
-代わりに、TextBlockのTextへ直接書くか、人がエディタで入れます。配置ごとに文言が違うなら、WBPを複製して焼き込みます（[03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)の5）。Verseから実行時に書き込む形は、v43.00で開き直したあとにフィールドが型から消え、3506になることがあります（[03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)の8）。
+代わりに、TextBlockのTextへ直接書くか、人がエディタで入れます。配置ごとに文言が違うなら、WBPを複製して、それぞれに文言を直接書いておきます（[ワールド空間のウィジェット](../03_UI_Presentation/WorldSpaceWidgets.md)の5）。Verseから実行時に書き込む形は、v43.00で開き直したあとにフィールドが型から消え、3506になることがあります（[UMGのVerseフィールドとView Binding](../03_UI_Presentation/UMGVerseFieldBinding.md)の8）。
 
-### 2. ウィジェット追加の回り道
-`UEFN_TextBlock`などのBP派生は`AddWidget`できないので、少し回り道をします。`/Script/UMG.Image`を置いて`ReplaceWidgetWithTemplate(UEFN_TextBlock_C)`で置き換え、`RenameWidget(newDisplayName)`で名前を付けます。
+### 2. ウィジェットを追加する方法
+`UEFN_TextBlock`などのBP派生は`AddWidget`できないので、別の手順を使います。`/Script/UMG.Image`を置いて`ReplaceWidgetWithTemplate(UEFN_TextBlock_C)`で置き換え、`RenameWidget(newDisplayName)`で名前を付けます。
 
 クラスパスは`/Game/Valkyrie/UMG/UEFN_TextBlock.UEFN_TextBlock_C`です。`UMGToolSet.ListWidgetClasses`にも`AssetToolset.FindAssets`にも出てこないので、このパスを直接渡してください。`/Script/UMG.TextBlock`と`CommonTextBlock`も「class filterで除外」と拒否されるので、文字はこの方法で置きます。
 
@@ -58,9 +58,9 @@ ImageのColorAndOpacityは、LinearColorをそのまま書きます（`{"r":1,"g
 
 HorizontalBoxはListWidgetClassesに出ないので、`StackBox`（Orient_Horizontal）を使います。
 
-共通ボタン派生のボタン同士なら、ReplaceWidgetWithTemplateで置き換えても、名前・スロット・view event（引数付きも）・バインド・フォーカス参照が残ります。ツールが親処理の警告でエラーを返しても、置換は完了しています。読み返して確認してください。Custom Buttonへ置き換える場合は、配線の作り直しが必要です。
+共通ボタンから派生したボタン同士なら、ReplaceWidgetWithTemplateで置き換えても、名前・スロット・view event（引数付きも）・バインド・フォーカス参照が残ります。ツールが親側の処理の警告でエラーを返しても、置換は完了しています。読み返して確認してください。Custom Buttonへ置き換える場合は、配線の作り直しが必要です。
 
-順番は「置換してから、SizeBoxで包む」です。逆にすると一時オブジェクトに掛かって、ツリーが壊れます。もし壊してしまったら、`AssetTools.reload_asset`で未保存の変更を捨てましょう。
+順番は「置換してから、SizeBoxで包む」です。逆にすると一時オブジェクトが対象になって、ツリーが壊れます。もし壊してしまったら、`AssetTools.reload_asset`で未保存の変更を捨てましょう。
 
 見た目の小ワザとしては、斜めの帯はImageのshear、斜体っぽい文字はskewAmountで作れます。
 
@@ -77,9 +77,9 @@ HorizontalBoxはListWidgetClassesに出ないので、`StackBox`（Orient_Horizo
 
 変換関数のピン（反転の`FalseVisibility`など）は書けません。Verse側に、反転済みのboolフィールドを用意しておきます。
 
-色の欄を`ColorAndOpacity`につなごうとしても、ゲッターがあるためパスを作れず失敗します。つないだ後に欄を消すと、つなぎが残ってコンパイルが通らなくなるので、RemoveWidgetViewBindingで外してください。
+色のフィールドを`ColorAndOpacity`につなごうとしても、ゲッターがあるためパスを作れず失敗します。つないだ後にフィールドを消すと、バインドが残ってコンパイルが通らなくなるので、RemoveWidgetViewBindingで外してください。
 
-UIのentityに出るのは`message`の欄だけで、floatの欄は出ません。そのため、ちらつきは「文を空にする」形で作ります。スロットの位置もVerseの欄でバインドできないので、タッチ用の余白は、透明な詰め物を出し入れしてStackBoxの並びで押し出します。
+UIのentityに出るのは`message`のフィールドだけで、floatのフィールドは出ません。そのため、ちらつきは「文を空にする」形で作ります。スロットの位置もVerseのフィールドでバインドできないので、タッチ用の余白は、透明なウィジェットをStackBoxに出し入れして、並びをずらして作ります。
 
 ### 4. ボタン → Verse event（view event）
 引数なしのeventは、次の順で配線します。
@@ -100,37 +100,37 @@ UIのentityに出るのは`message`の欄だけで、floatの欄は出ません�
 
 この方式は、ボタン番号をeventのint引数1本にまとめる`ButtonEvent(N)`のような設計と相性が良いです。なお、event型のフィールドは改名できません。
 
-既存の配線を見たいときは、`...MVVMBlueprintView_0`の`events`を`get_properties(["eventPath","destinationPath","savedPins"])`で読みます。`ListWidgetViewEvents`が返すのは張れる候補の一覧で、今の配線ではありません。
+既存の配線を見たいときは、`...MVVMBlueprintView_0`の`events`を`get_properties(["eventPath","destinationPath","savedPins"])`で読みます。`ListWidgetViewEvents`が返すのはつなげられる候補の一覧で、今の配線ではありません。
 
-Conditionの実行先に`UserWidget.PlaySound`を使うと、コンパイルで「条件を生成できませんでした」になります。SEはAudio Playerで鳴らしましょう。また、Conditionを足した直後のintの変更は拾わないことがあるので、0.1秒待ってから値を上げてください。
+Conditionの実行先に`UserWidget.PlaySound`を使うと、コンパイルで「条件を生成できませんでした」になります。SEはAudio Playerで鳴らしましょう。また、Conditionを足した直後のintの変更は検知されないことがあるので、0.1秒待ってから値を上げてください。
 
 ### 5. 削除
 ウィジェットを消してもview eventが残っていると、コンパイルに失敗します。`ObjectTools.set_properties`で、`MVVMBlueprintView_0.events`を残す分だけで書き戻してください。バインドは`RemoveWidgetViewBinding`、フィールドは`RemoveVerseField`で外します。
 
 ここで忘れやすいのが、RemoveVerseFieldではView Bindingが消えないことです。残っていると、WBPのコンパイルが「プロパティ パス … Noneが無効」で失敗します。フィールドを外す前後に`MVVMToolset.ListWidgetViewBindings`で探して、外してください。
 
-配線を壊したくない部品は、削除せずにCollapsedの退避用パネルへ移しておきましょう。
+配線を壊したくない部品は、削除せずにCollapsedにした保管用のパネルへ移しておきましょう。
 
-### 6. Validationでだけ落ちるプロパティ上書き
-保存時のValidationで落ちる上書きは、次のものです。
+### 6. Validationでだけ落ちるプロパティのオーバーライド
+保存時のValidationで落ちるオーバーライドは、次のものです。
 
 - ActionWidgetの`DesignTimeKey` / `InputActions`
 - UniformGridPanelの`MinDesiredSlotWidth/Height`
-- 共通ボタン派生のボタンの`OverrideDefaultHeight` / `ButtonHeight`
+- 共通ボタンから派生したボタンの`OverrideDefaultHeight` / `ButtonHeight`
 
-直すときは`ObjectTools.reset_properties`でデフォルト値へ戻し、大きさはSizeBox・padding・Canvasスロットで出します。paddingは検証に掛かりません。作業が終わったかどうかは、セッション開始（保存時のValidation）まで通して判断してください。
+直すときは`ObjectTools.reset_properties`でデフォルト値へ戻し、大きさはSizeBox・padding・Canvasスロットで調整します。paddingは検証で落ちません。作業が終わったかどうかは、セッション開始（保存時のValidation）まで通して判断してください。
 
-ビルドエラーが「ウィジェットの新しいメンバーが見つからない」のときは、ビルド時刻とログを見ましょう。新しい版が読み込まれる前に、古い定義でビルドしていることがあります。その場合は、後続のビルドが通ります。
+ビルドエラーが「ウィジェットの新しいメンバーが見つからない」のときは、ビルド時刻とログを見ましょう。新しいWBPが読み込まれる前に、古い定義でビルドしていることがあります。その場合は、後続のビルドが通ります。
 
 ### 7. MCPで扱えないUMG要素
 v43では、UMGアニメーションのトラックとキーは扱えません。Render Transformのキーは、読むこともできません。
 
-WBPの画像は、`CaptureAssetImage`では取れません。`SemanticSearchToolset.RenderToolset.RenderAsset`にWBPを渡すと画像で返ります（v43.xで実測。[MCPでできること / できないこと](McpCapabilityMatrix.md)、[03_UI_Presentation/UMGAuthoringViaMCP](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。デザイナー画面などWBP以外の見た目は、ウィンドウキャプチャで取ります（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)）。
+WBPの画像は、`CaptureAssetImage`では取れません。`SemanticSearchToolset.RenderToolset.RenderAsset`にWBPを渡すと画像で返ります（v43.xで実測。[MCPでできること / できないこと](McpCapabilityMatrix.md)、[MCPでWidget Blueprintを組む](../03_UI_Presentation/UMGAuthoringViaMCP.md)）。デザイナー画面などWBP以外の見た目は、ウィンドウキャプチャで取ります（[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)）。
 
 ### 8. MCPで作ったWBPとVerseフィールド（v43.10〜v43.12で復旧できた手順）
 MCPで作ったWBPは、エディタで開いてコンパイルし、再保存しないと`VerseClassFields`が`.uasset`に書かれません。そのときのビルドはエディタのメモリ上の情報で通るので、気づきにくいんです。この状態の`.uasset`には`VerseClassSettings`も`VerseClassFields`もありません。
 
-UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <フィールド> in <WBP>`で失敗します。Verseクラスがplaceholderのままレベルを読み込み、別のentityの`Serial size mismatch`でUEFNが落ちることもあります。しかも、コンパイルしただけでは「未保存」扱いにならず、保存の対象にもなりません。
+UEFNを再起動すると、起動時のコンパイルが`3506 Unknown member <フィールド> in <WBP>`で失敗します。Verseクラスがプレースホルダー（仮の型）のままレベルを読み込み、別のentityの`Serial size mismatch`でUEFNが落ちることもあります。しかも、コンパイルしただけでは「未保存」扱いにならず、保存の対象にもなりません。
 
 こうなったら、次の順で復旧します。
 
@@ -156,14 +156,14 @@ unreal.EditorAssetLibrary.save_asset(path, only_if_is_dirty=False)
 
 WBPのクラスデフォルト値（`bIsFocusable`や`desiredFocusWidget`など）を変えるときは、`ObjectToolset.SetProperties(<WBP>.Default__<WBP>_C)`で設定して、Compileと保存をします。
 
-`color`型や`material`型などのVerseフィールドを新しく足したら、ウィジェットを構築する箇所で初期値を入れてください。入れないと、構築する側で3600になります。ちなみに、アイコンをmaterialのテクスチャパラメータにすると、円形クリップもmaterial側でできます。
+`color`型や`material`型などのVerseフィールドを新しく足したら、ウィジェットを構築する箇所で初期値を入れてください。入れないと、構築する側でエラー3600になります。ちなみに、アイコンをmaterialのテクスチャパラメータにすると、円形クリップもmaterial側でできます。
 
 ## v44.10での違い
 v44.10では、WBPを作る・直すツールが`WidgetBlueprintEditorSubsystem`・`VerseFieldsToolset`・`MVVMToolset`・`WidgetStaticAnalysisToolset`（読み取り専用）に分かれました。上の手順の`UMGToolSet`のツール名は、`list_toolsets`で毎回確かめて読み替えてください。
 
 folderPathのようなフォルダを渡す引数には、プロジェクト名ではなくGUID名のコンテンツルートを使います。プロジェクト名を渡すと、エラーにならずに空の配列が返ります。
 
-WBPからは、`<名前>`と`<名前>_entity`の2つのVerseクラスが生成されます。event型の欄を持つWBPでも、`_entity`があるとは限らず、無いとも限りません。eventを持っていて`_entity`もあるWBPがあるので、使う前にAssets digestで確かめましょう。
+WBPからは、`<名前>`と`<名前>_entity`の2つのVerseクラスが生成されます。event型のフィールドを持つWBPでは、`_entity`がある物と無い物があります。使う前にAssets digestで確かめましょう。
 
 また、v44.10時点の公開digestには、Scene GraphのUI componentがありません。画面はWBPと`player_ui.AddWidget`（ZOrder・InputMode）で出します。
 
@@ -175,4 +175,4 @@ WBPからは、`<名前>`と`<名前>_entity`の2つのVerseクラスが生成�
 - `RemoveVerseField`だけでフィールドを外して、View Bindingを残す。
 
 ## 関連
-- [03_UI_Presentation/UMGVerseFieldBinding](../03_UI_Presentation/UMGVerseFieldBinding.md)、[03_UI_Presentation/WorldSpaceWidgets](../03_UI_Presentation/WorldSpaceWidgets.md)、[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)
+- [UMGのVerseフィールドとView Binding](../03_UI_Presentation/UMGVerseFieldBinding.md)、[ワールド空間のウィジェット](../03_UI_Presentation/WorldSpaceWidgets.md)、[MCPの画像取得で配置と見た目を検証する](VisualReviewWithMcpCapture.md)

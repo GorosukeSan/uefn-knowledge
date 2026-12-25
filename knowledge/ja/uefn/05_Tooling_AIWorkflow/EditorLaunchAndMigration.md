@@ -18,7 +18,7 @@
 | `-ValkyrieProject=<パス>` | 指定した`.uefnproject`を、プロジェクトブラウザを出さずに開く |
 | `-ValkyrieMap=<マップ>` | 開くマップです。名前か、同名が2つあるときはContentフォルダからのパス。`-ValkyrieProject=`と一緒のときだけ有効。見つからないと最後に開いたマップを開き、ログに`LogValkyrie`の警告を出す |
 | `-ABSLOG=<パス>` | ログをデフォルトの`Saved\Logs`でなく指定のフルパスに書く。ファイル名が`.log`か`.txt`でないとデフォルトの場所になる |
-| `-unattended` | 人がいない前提で動く。ポップアップやメッセージボックスを抑止・自動応答して、起動が止まらない |
+| `-unattended` | 人がいない前提で動く。ポップアップやメッセージボックスを出さないか自動で答えて、起動が止まらない |
 
 たとえば、次のように並べて渡します。
 
@@ -32,11 +32,11 @@
 2. 移行先の`Content`フォルダを選びます。
 3. Asset Reportで移す項目を確かめて、OKを押します。未保存のものがあると、保存するか聞かれます。
 
-移せる向きは、UE → UE（同じか新しい版）、UE → UEFN、UEFN → UEFN（同じか新しい版）です。新しい版から古い版へは移せません。Content Browserには出ますが、開いて編集できないので注意してください。ブランドの知的財産のフォルダの内容も移せません。
+移せる向きは、UE → UE（同じか新しいバージョン）、UE → UEFN、UEFN → UEFN（同じか新しいバージョン）です。新しいバージョンから古いバージョンへは移せません。Content Browserには出ますが、開いて編集できないので注意してください。ブランドの知的財産のフォルダの内容も移せません。
 
-元にできるのは、UE 5.1以降の版のUEFNかUEのプロジェクトです。移行先は最新のFortniteのUEFNか、UE 5.1以降のUEで、プロジェクトの`Content`フォルダを指定します。
+元にできるのは、UE 5.1以降のバージョンのUEFNかUEのプロジェクトです。移行先は最新のFortniteのUEFNか、UE 5.1以降のUEで、プロジェクトの`Content`フォルダを指定します。
 
-このツールは検証をせず、移行先で使えるかを調べないままコピーします。UEFNはUEのすべてのアセット型を扱えるわけではありません。扱える型にも性能のための上限があって、たとえば静的メッシュは2万頂点までです。
+このツールは検証をせず、移行先で使えるかを調べないままコピーします。UEFNはUEのすべてのアセット型を扱えるわけではありません。扱える型にも性能のための上限があって、たとえばスタティックメッシュは2万頂点までです。
 
 マテリアルのテクスチャのような参照先も一緒に移るので、Reference Viewerで確かめましょう。Asset Reportでチェックを外すと、壊れたコンテンツになる可能性があります（移行先に同じものがあれば、外してよいことが多いです）。
 
@@ -44,10 +44,10 @@ UEFNが認識しない型を持ち込むと「未対応のアセットの型」�
 
 ## やってしまいがちなこと
 
-新しいUEFNの版で作ったアセットを、古い版のプロジェクトへ移すのは避けましょう。移した後に検証しないと、公開の直前に落ちて気づくことになります。
+新しいバージョンのUEFNで作ったアセットを、古いバージョンのプロジェクトへ移すのは避けましょう。移した後に検証しないと、公開の直前に検証で落ちて気づくことになります。
 
 起動の引数では、`-ABSLOG`の拡張子は`.log`か`.txt`にします。スクリプトから`-unattended`なしで起動すると、ダイアログで止まります。
 
 ## 関連
-- [チェックインが止まる原因](CheckinBlockersAndValidation.md)、[自動化ツール・GUIを作るときの安全規則](AutomationToolSecurity.md)、[島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し](PerformanceMemoryAndProfiling.md)
+- [チェックインが止まる原因](CheckinBlockersAndValidation.md)、[自動化ツール・GUIを安全に作るためのルール](AutomationToolSecurity.md)、[島のメモリ予算・プロファイラ・ストリーミング・ドローコール](PerformanceMemoryAndProfiling.md)
 - 公式ドキュメント（2026-12-17時点）: [起動パラメータ](https://dev.epicgames.com/documentation/fortnite/editor-launch-parameters-in-fortnite)、[アセットの移行](https://dev.epicgames.com/documentation/fortnite/migrating-assets-from-unreal-engine-to-unreal-editor-for-fortnite)

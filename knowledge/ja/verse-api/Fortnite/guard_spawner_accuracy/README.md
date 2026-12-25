@@ -28,9 +28,9 @@ SetGuardAccuracy(Spawner:guard_spawner_device, PlayerCount:int):void =
             guard_spawner_accuracy.High
 ```
 
-後から値が増える可能性のある`enum<open>`なので、`case`で分けるときは`_ =>`の枝も書きます。
+後から値が増える可能性のある`enum<open>`なので、`case`で分けるときは`_ =>`の場合も書きます。
 
-ガードを出して追いかけさせる完全なサンプルは、[guard_spawner_device](../guard_spawner_device/README.md)にあります。
+ガードを出して追いかけさせるサンプルの全体は、[guard_spawner_device](../guard_spawner_device/README.md)にあります。
 
 ## 宣言
 ```verse

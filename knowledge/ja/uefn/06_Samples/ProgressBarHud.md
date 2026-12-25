@@ -123,9 +123,9 @@ progress_bar_hud_component<public> := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. 入口は`SetProgress(Player, Ratio)`です。その人のバーが無ければ作ります。
+1. 外から`SetProgress(Player, Ratio)`を呼びます。その人のバーが無ければ作ります。
 2. 値を0.0〜1.0に収め、前と違うときだけ幅と割合の文字を書き換えます。
-3. `OnSimulate`は、時間で満タンになる見本としてこの入口を呼びます。
+3. `OnSimulate`は、時間で満タンになる見本として`SetProgress`を呼びます。
 4. 抜けた人の分はmapから外し、終了時は部品を画面から外します。
 
 「何の進み具合か」と「どう描くか」を分けています。収集でも占領でも、割合にして渡せば同じバーが使えます。見本の`OnSimulate`を消しても、表示の部分はそのまま残ります。
@@ -140,7 +140,7 @@ progress_bar_view := class:
     # 今出している割合。同じ値なら書き換えない
     var Shown:float = -1.0
 ```
-書き換える部品、外す部品、今の値は、同じ人の同じ寿命です。mapを3つに分けると、消すときも3つになります。classは参照なので、mapから取り出して`set View.Shown`すれば、入れ直さなくても中身が変わります（[class](../../verse-language/class.md)）。
+書き換える部品、外す部品、今の値は、作るときも消すときも一緒です。mapを3つに分けると、消すときも3つになります。classは参照なので、mapから取り出して`set View.Shown`すれば、入れ直さなくても中身が変わります（[class](../../verse-language/class.md)）。
 
 `-1.0`は、範囲に収めた値とは一致しないので、最初の1回が必ず描かれます。
 
@@ -149,7 +149,7 @@ progress_bar_view := class:
         if (not Views[Player]):
             AddView(Player)
 ```
-1つ目で作り、続く`if (View := Views[Player], …)`が、新しい人も前からいる人も同じ形で描きます。`else`で分けると、作った直後の値を入れる処理を別に書くことになります。画面が取れずに作れなかった場合は、次の条件で失敗して何もしません。
+1つ目で作り、続く`if (View := Views[Player], …)`が、新しい人も前からいる人も同じ形で描きます。`else`で分けると、作った直後の値を入れる処理を別に書くことになります。画面のUIを取得できずに作れなかった場合は、次の条件で失敗して何もしません。
 
 ### 描く条件は、1つにまとめる
 ```verse
@@ -163,7 +163,7 @@ progress_bar_view := class:
             set View.Shown = Clamped
             View.Fill.SetDesiredSize(vector2{X := BarWidth * Clamped, Y := BarHeight})
 ```
-この下の`Floor[]`は失敗する可能性がある関数なので、`if`が要ります。これを外側の条件に混ぜると、順番として`Shown`の更新や幅の変更をその条件の後ろへ回すことになり、文字が作れないときはバーまで動かなくなります。バーは先に動かし、文字だけを内側の条件にしています。
+この下の`Floor[]`は失敗する可能性がある関数なので、`if`が要ります。これを外側の条件に加えると、`Shown`の更新や幅の変更もその条件を通った後になり、文字が作れないときはバーまで動かなくなります。バーは先に動かし、文字だけを内側の条件にしています。
 
 `0.001`を足すのは、`0.29 * 100.0`のような計算が29にわずかに届かず、28に切り捨てられるのを防ぐためです。切り捨てなので、99.9%の時点ではまだ100%と出ません。
 
@@ -173,14 +173,14 @@ progress_bar_view := class:
         loop:
             Ratio := (GetSimulationElapsedTime() - StartTime) / Duration
 ```
-`FillSeconds`は編集画面で0にできます。floatの0除算は失敗せず、無限大やNaNになって後の計算に流れるので、下限を付けています。1.0を超える分は`SetProgress`の`Clamp`が収めるので、呼ぶ側では切りません。
+`FillSeconds`はエディタで0にできます。floatの0除算は失敗せず、無限大やNaNになって後の計算に流れるので、下限を付けています。1.0を超える分は`SetProgress`の`Clamp`が収めるので、呼ぶ側で範囲に収める必要はありません。
 
-### 片付けは、画面が取れる人だけ外してからmapを空にする
+### 片付けは、画面のUIを取得できる人だけ外してからmapを空にする
 ```verse
         for (Player -> View : Views, PlayerUI := GetPlayerUI[Player]):
             PlayerUI.RemoveWidget(View.Root)
 ```
-外すのは`Root`だけです。中の`Fill`と`Label`は`Root`の子なので、一緒に画面から消えます。退出した人は`PlayerRemovedEvent`でmapから落とします。1つのclassにまとめてあるので、作り直すmapも1つで済みます（[map](../../verse-language/map.md)）。
+外すのは`Root`だけです。中の`Fill`と`Label`は`Root`の子なので、一緒に画面から消えます。退出した人は`PlayerRemovedEvent`でmapから外します。1つのclassにまとめてあるので、作り直すmapも1つで済みます（[map](../../verse-language/map.md)）。
 
 ## 置き方
 1. entityを作り、`progress_bar_hud_component`を付けます。
@@ -216,4 +216,4 @@ progress_bar_view := class:
 
 ## 関連
 - [UIの状態の同期](../03_UI_Presentation/UIStateSynchronization.md)
-- [残り時間の表示](CountdownHud.md)
+- [残り時間を画面の上に出す](CountdownHud.md)

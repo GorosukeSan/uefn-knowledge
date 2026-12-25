@@ -37,7 +37,7 @@ FindTargetNearAim<public>(Player:player, AimPosition:vector3, Targets:[]entity):
 
 逆向きの変換は`DeprojectViewportToWorld`です。同じ単位の画面の点を渡すと、カメラのそばの始点`Origin`と、奥へ向かう`Direction`が返ります。奥行きは分からないので、当たった場所を知りたいなら[FindSweepHits](../entity/FindSweepHits.md)などで先を調べます。
 
-どちらも、アップロードの版がv41.00以降の島で使えます。
+どちらも、アップロードのバージョンがv41.00以降の島で使えます。
 
 ## 宣言
 ```verse

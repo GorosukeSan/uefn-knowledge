@@ -97,7 +97,7 @@ player本人はsimulation entityの下にいません。そのため、下へ探
 ### リスポーンで起きること
 1. 倒れた直後は、古いentityがまだシーンにいます。`IsActive[]`は失敗します。
 2. 約3.5〜3.8秒で復帰します。`fort_character`は同じ物のままで、`GetEntity[]`が新しいentityを返します。
-3. `fort_character`のイベントのサブスクライブは、張り直さなくても続きます。復帰のたびにサブスクライブし直すと、同じ通知が2回届きます（[撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の3）。
+3. `fort_character`のイベントのサブスクライブは、復帰した後もそのまま続きます。復帰のたびにサブスクライブし直すと、同じ通知が2回届きます（[撃破・リスポーン・観戦と終了判定](../04_Gameplay_Platform/EliminationRespawnAndEndCondition.md)の3）。
 4. 古いentityは、復帰から約6秒間残ります。その間は、付けたcomponentも動き続けます。
 
 倒れていない人に`agent.Respawn(transform)`を呼んだ場合は別です。entityは替わらず、付けた子もtagも残ります。
@@ -141,7 +141,7 @@ vip_marker_component<public> := class<final_super>(component):
         if (Key := Keys[Player], Player.RemoveTag[Key]) {}
         Forget(Player)
 
-    # 抜けた人の行も消す。PlayerRemovedEvent から呼ぶ
+    # 抜けた人の分も消す。PlayerRemovedEvent から呼ぶ
     Forget(Player:player):void =
         var Kept:[player]tag_key = map{}
         for (Other->Key : Keys, Other <> Player):

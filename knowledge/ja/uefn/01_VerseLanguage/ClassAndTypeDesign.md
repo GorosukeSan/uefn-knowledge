@@ -9,9 +9,9 @@
 
 標準の機能にも落とし穴があります。entitlementやentitlement_offerの派生は、`<concrete>`でないと`@editable`やAPIに渡せません。また、武器のトレース系など一部のFortnite標準componentは、`class<internal>`で値が`var<private>`なので、`<override>`でデフォルト値を変えられません。
 
-## 設計の型
+## 設計の書き方
 
-基底のcomponentは`<abstract><final_super>`にして流れを持たせ、派生はprotectedの穴埋めだけにする、というのが土台の考え方です。
+基底のcomponentは`<abstract><final_super>`にして共通の処理の流れを書き、派生クラスはprotectedの関数を実装するだけにする、というのが土台の考え方です。
 
 ### 1. キーは`<abstract><castable>`クラス、@editableはconcrete_subtype
 
@@ -24,16 +24,16 @@ router_component := class<final_super>(component):
     Key:concrete_subtype(route_key) = no_route_key
 
     Matches(Incoming:route_key)<decides><transacts>:void =
-        Key[Incoming]                          # キャストで一致判定（フィールド Key を使うのでクラスの中に置く）
+        Key[Incoming]                          # キャストできるかで一致を判定（フィールド Key を使うのでクラスの中に置く）
 ```
 
 `@editable`のKeyにはconcrete_subtypeを使って、エディタでクラスを選んでもらいます。届いたキーは`Key[Incoming]`とキャストして、一致するかを調べます。クラス名で区別するので、打ち間違いはビルドの時点で分かります。
 
-### 2. 型パラメータは最小にし、具象型へのキャストは呼び出し側で
+### 2. 型パラメータは最小にし、個別の型へのキャストは呼び出し側で
 
-汎用関数がタグの型と具象デバイスの型の2つを取ると、3509になります。汎用側は基底型を返すだけにして、`my_device[Found]`のキャストは呼び出し側でしてあげましょう。
+汎用関数がタグの型と個別のデバイスの型の2つを取ると、3509になります。汎用側は基底型を返すだけにして、`my_device[Found]`のキャストは呼び出し側でしてあげましょう。
 
-### 3. テンプレートメソッド: 基底が流れ、派生はprotectedの穴埋め
+### 3. テンプレートメソッド: 流れは基底クラス、中身は派生クラス
 
 （型チェック済み・v44.00）
 ```verse
@@ -45,7 +45,7 @@ spawner_component<public> := class<abstract><final_super>(component):
     @editable
     Interval<public>:float = 5.0
 
-    # 派生が埋める穴（protected）
+    # 派生クラスが実装する関数（protected）
     CreateSpawned<protected>()<transacts>:entity
     PlaceSpawned<protected>(Spawned:entity):void
 
@@ -56,7 +56,7 @@ spawner_component<public> := class<abstract><final_super>(component):
             PlaceSpawned(Spawned)
             Sleep(Interval)
 
-# 派生: 穴だけを埋める。エンティティに付けて置く
+# 派生: 足りない関数だけを実装する。エンティティに付けて置く
 child_spawner_component<public> := class<final_super>(spawner_component):
     CreateSpawned<override>()<transacts>:entity =
         entity{}
@@ -65,9 +65,9 @@ child_spawner_component<public> := class<final_super>(spawner_component):
         Entity.AddEntities(array{Spawned})
 ```
 
-spawner_componentは「作って、置いて、待つ」という流れだけを持っています。何を作ってどこに置くかは、派生のchild_spawner_componentがprotectedの関数を埋めて決めます。
+spawner_componentは「作って、置いて、待つ」という流れだけを持っています。何を作ってどこに置くかは、派生のchild_spawner_componentがprotectedの関数を実装して決めます。
 
-ライフサイクルやイベントサブスクライブ、後片付けは基底に集めておくと、派生で書き忘れることがなくなります。具象クラスにも`<final_super>`を付けることが多いです。ちなみに、基底の`@editable`のデフォルト値は派生で`<override>`できるので、入力アクションだけ差し替えて別のアイテムを作る、といった使い方もできます。
+ライフサイクルやイベントサブスクライブ、後片付けは基底に集めておくと、派生で書き忘れることがなくなります。実際に配置する派生クラスにも`<final_super>`を付けることが多いです。ちなみに、基底の`@editable`のデフォルト値は派生で`<override>`できるので、入力アクションだけ差し替えて別のアイテムを作る、といった使い方もできます。
 
 ### 4. 引数クラスの継承とダウンキャストでAPIを共通化
 
@@ -91,14 +91,14 @@ stage_starter<public> := class:
         else:
             Print("1 人で開始")
 
-    # 呼ぶ側: 共通の入口に派生の引数をそのまま渡せる
+    # 呼ぶ側: 共通の関数に派生の引数クラスをそのまま渡せる
     StartPair<public>(Player:agent, Companion:agent):void =
         OnBegin(begin_with_companion_args{Player := Player, Companion := Companion})
 ```
 
-`begin_args{Player}`を基底にして、`begin_with_companion_args{Companion}`のように情報を足した派生を作ります。受け口はOnBeginの1つだけで、同行者がいるときは派生の引数クラスを渡します。受け側は`begin_with_companion_args[Args]`とキャストして、場合分けします。
+`begin_args{Player}`を基底にして、`begin_with_companion_args{Companion}`のように情報を足した派生を作ります。呼び出される関数はOnBeginの1つだけで、同行者がいるときは派生の引数クラスを渡します。受け側は`begin_with_companion_args[Args]`とキャストして、場合分けします。
 
-同じ考え方で、報酬などは抽象componentをFindDescendantComponentsで集めて呼ぶようにすると、componentを付けるだけで組み合わせられます。
+同じ考え方で、報酬などは、共通の抽象クラスを継承したcomponentをFindDescendantComponentsで集めて呼ぶようにすると、componentを付けるだけで組み合わせられます。
 
 ### 5. interfaceをmixinとして使う
 
@@ -106,7 +106,7 @@ interfaceには、初期値付きのフィールド（event）とデフォルト
 
 ### 6. 標準componentの値は公開Setterで実行時に書く
 
-継承でデフォルト値を変えられない標準componentは、`SetDamage()`などの公開Setterを実行時に呼びます。発射体系のように継承できるものでも、継承元のデフォルト値はVerseでは変えられないので、prefab側で設定してください。
+継承でデフォルト値を変えられない標準componentは、`SetDamage()`などの公開Setterを実行時に呼びます。発射体のcomponentのように継承できるものでも、継承元のデフォルト値はVerseでは変えられないので、prefab側で設定してください。
 
 v43では、組み込みエンティティクラスの`<final>`が外れました。pistol_template / assault_rifle_template / sub_machine_gun_template / shotgun_template / held_item_templateが対象です。`class<concrete><final>(entity)`から`class<concrete>(entity)`に変わりました。projectile_templateは`<internal>`も外れています。Items（約300）とWeapons（約1100）の個別のentityクラスからも`<final>`が外れています。
 
@@ -118,20 +118,20 @@ Verseだけで「テンプレート」を作ることもできます。`*_templa
 
 componentは、生成したあとにAddComponentsで足してあげます（`<transacts>`の中では呼べません）。
 
-クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、v43.00のエディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。引数で雛形を渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、ネイティブがハンドルから生成する所には、Verseの派生クラスも渡せます。
+クラスハンドル（`concrete_subtype(entity)`）を関数の引数で受けて`T{}`と書くと、v43.00のエディタのビルドでV3545になります。クラスのフィールドに持つ書き方は、[実行時のentity生成・プレハブ・追従・後片付け](../02_SceneGraphDesign/RuntimeEntityConstruction.md)の2にあります。どのentityを作るかを引数で渡したい場合は、生成関数を持つクラスを渡してください。`fort_ability_projectile_point{Projectile := my_projectile}`のように、エンジン側がクラスハンドルから生成する所には、Verseの派生クラスも渡せます。
 
 ### 7. 実行時に生成するcomponentの置き場所
 
 別のシステムから実行時に`xxx_component{}`で作りたいクラスは、外から見えるモジュールに置いてください。エディタ配置用（`@editable`あり）と実行時生成用（`@editable`なし）に分けて、本体の処理は共有の拡張関数に切り出すのがオススメです。
 
-### 8. entitlement系は`<concrete>`必須、基底型を渡さない
+### 8. entitlementの派生は`<concrete>`必須、基底型を渡さない
 
 ```verse
 coin_entitlement := class<concrete>(entitlement):
     Consumable<override>:logic = true
 ```
 
-このように`<concrete>`を付けて、具象型で定義します。基底のentitlement型をGetPurchasedEntitlementsに渡すと、永久に返ってこないので気を付けてください。
+このように`<concrete>`を付けて、entitlementの派生クラスを定義します。基底のentitlement型をGetPurchasedEntitlementsに渡すと、永久に返ってこないので気を付けてください。
 
 ### 9. キャストと型の値の規則
 
@@ -146,7 +146,7 @@ coin_entitlement := class<concrete>(entitlement):
 | `castable_subtype(c)` | キャストできる派生（基底は`<castable>`） |
 | `castable_concrete_subtype(c)` | キャストできて、concreteな派生 |
 
-エディタで選ばせる場合はconcrete系、実行時の型の判定にはcastable系、という使い分けになります。
+エディタで選ばせる場合は名前にconcreteが付く型、実行時の型の判定には名前にcastableが付く型、という使い分けになります。
 
 型引数を取るclass / interface / struct（`holder(t:type) := class:`）も定義できます。interface1(int)とinterface1(float)は別の型です。型引数を取らない型に渡すとエラーになります。
 

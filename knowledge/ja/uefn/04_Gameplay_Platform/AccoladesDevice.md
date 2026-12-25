@@ -1,15 +1,15 @@
 # アコレード（XP）デバイスの設計
 
-> 要約: `accolades_device`で島のXPを出したいけれど、何台置いて、どのくらいの頻度で鳴らせばいいのか迷ったときの目安をまとめます。
+> 要約: `accolades_device`で島のXPを出したいけれど、何台置いて、どのくらいの頻度で出せばいいのか迷ったときの目安をまとめます。
 > 対象: UEFN v43.10
 
 ## Verseからできること
 
-Verseから触れるのは、`Award(Agent)`・`Enable()`・`Disable()`と`TestAwardEvent`だけです。`TestAwardEvent`は、未公開の島でだけ発火するテスト用のイベントです。XPの量や条件は、デバイスの設定で決めます。
+Verseから触れるのは、`Award(Agent)`・`Enable()`・`Disable()`と`TestAwardEvent`だけです。`TestAwardEvent`は、未公開の島でだけ呼ばれるテスト用のイベントです。XPの量や条件は、デバイスの設定で決めます。
 
 アコレードは、公開した後にEpic側でXPの量が調整されます。出しすぎたり、同じデバイスを使い回したりすると、この調整が狂ってしまいます。
 
-## 置き方と鳴らし方
+## 置き方と出し方
 
 ### 1. 1つの行動に1台
 
@@ -68,13 +68,13 @@ elimination_accolade_device := class(creative_device):
         set Counts = Kept
 ```
 
-撃破のたびではなく、決めた回数ごとに`Award`する例です。このアコレード装置は撃破専用にして、ほかの行動では使い回しません。回数は`@editable`なので、ログで頻度を見ながら調整できます。
+撃破のたびではなく、決めた回数ごとに`Award`する例です。このアコレードデバイスは撃破専用にして、ほかの行動では使い回しません。回数は`@editable`なので、ログで頻度を見ながら調整できます。
 
 ### 3. 設定
 
 XP Awardは、Very SmallからVery Largeまでの段階で選びます。実際のXPは公開後の調整で決まり、変える場合は再公開が必要です。
 
-Enabled During PhaseはGameplay Onlyで、XPは本人だけに入ります。鳴らすと標準の効果音も一緒に鳴り、この音は個別に下げられません（[03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の6）。
+Enabled During PhaseはGameplay Onlyで、XPは本人だけに入ります。XPを出すと標準の効果音も一緒に鳴り、この音は個別に下げられません（[03_UI_Presentation/AudioDevices](../03_UI_Presentation/AudioDevices.md)の6）。
 
 ## 関連
 - [Verseからクリエイティブデバイスを参照する方法と配置の管理](DeviceReferenceAndLookup.md)

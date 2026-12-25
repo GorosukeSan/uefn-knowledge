@@ -57,7 +57,7 @@ Pythonの`spawn_actor_from_class(unreal.Landscape, ...)`や、MCPのアクター
 
 ## Naniteを有効にする
 
-プロパティ`bEnableNanite`（Pythonでは`enable_nanite`）は、デフォルトで無効です。ここで注意なのが入れる場所です。World Partitionの分割プロキシに直接入れても変わりません。親の`Landscape`に入れると、全部のプロキシに反映されます。
+プロパティ`bEnableNanite`（Pythonでは`enable_nanite`）は、デフォルトで無効です。注意したいのは、設定する場所です。World Partitionの分割プロキシに直接設定しても変わりません。親の`Landscape`に設定すると、全部のプロキシに反映されます。
 
 また、有効にしただけではNaniteメッシュは作られません。CVarの`landscape.Nanite.LiveRebuildOnModification`を1にしてから、`enable_nanite`をFalse → Trueと切り替えるとビルドが走ります。64プロキシで約70秒かかりました。終わったら0に戻しておきましょう。
 
@@ -84,7 +84,7 @@ World Partitionのマップでは、地形が`ALandscapeStreamingProxy`に分か
 
 ## ほかの機能と一緒に使う
 
-PCGは地形を読む側です。`Get Landscape Data`と`Surface Sampler`を使うと、地形の上に点を打てます。`UPCGComponent`は、デフォルトでは地形が変わると反応して作り直します。地形を書き換えるPCGノードは、2026-11のmainでは見つかりませんでした。
+PCGは地形を読む側です。`Get Landscape Data`と`Surface Sampler`を使うと、地形の上に点を置けます。`UPCGComponent`は、デフォルトでは地形が変わると反応して作り直します。地形を書き換えるPCGノードは、2026-11のmainでは見つかりませんでした。
 
 Waterで地形を削りたい場合は、編集レイヤーを持つ地形と、ブラシの登録が必要です（[Water](Water.md)）。
 

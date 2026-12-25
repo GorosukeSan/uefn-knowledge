@@ -1,6 +1,6 @@
 # hive_stash_device
 
-> 要約: 壊すかインタラクトして開ける、有機的な見た目の入れ物です。中から仲間のガードやNPCを助け出したり、アイテムを出したりできます。
+> 要約: 壊すかインタラクトして開ける、生き物を思わせる見た目の入れ物です。中から仲間のガードやNPCを助け出したり、アイテムを出したりできます。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ
@@ -65,7 +65,7 @@ if (Stash.SetLinkedSpawnerFromAgent[Companion]):
 - `Disable`で止まるのは操作だけです。ダメージで体力が減り、開くことは止まりません。完全に守るなら`CanBeDamaged`も`false`にします。
 - `Reset`は閉じて体力を満タンに戻し、見た目やアイテムの設定も最初の値に戻します。助け出す動きの途中では効きません。
 - `Reset`してもスポナーとの結び付きは残ります。消したいときは`ShouldKeepLinkOnReset`を`false`にしておくか、`ClearSpawnerLink`を呼びます。
-- 降りる動きは、普通のプレイヤーと骨格が違うキャラクターでは崩れることがあります。`ShouldPlayRescuedAnimation`を`false`にすると、動きを省けます。
+- 降りる動きは、普通のプレイヤーとスケルトンが違うキャラクターでは崩れることがあります。`ShouldPlayRescuedAnimation`を`false`にすると、動きを省けます。
 
 ## 宣言
 ```verse

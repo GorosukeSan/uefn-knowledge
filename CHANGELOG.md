@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.10 (2026-12-25)
+
+- Rewrote literal translations and unclear terms across the Japanese pages.
+- Corrected explanations of `<final_super>`, `<transacts>` and `set`, input phases, `TeleportTo`, and renaming entities, in both languages.
+
 ## v0.9.9 (2026-12-25)
 
 - On touch screens, removed the rounded corners between the copy bar and the code.

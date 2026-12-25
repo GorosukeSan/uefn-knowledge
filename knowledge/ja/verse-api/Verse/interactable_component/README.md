@@ -48,7 +48,7 @@ light_switch_component<public> := class<final_super>(component):
             Light.Enable()
 ```
 
-処理は`SucceededEvent`に書きます。`StartedEvent`は始まったときの知らせで、長押しのある派生に替えると、押し始めただけで動いてしまいます。
+処理は`SucceededEvent`に書きます。`StartedEvent`は始まったときの知らせで、長押しのある派生クラスに替えると、押し始めただけで動いてしまいます。
 
 人によって使えるかどうかを変えたい場合は、継承して[CanInteract](CanInteract.md)に条件を足します。表示の文を変えるなら`InteractMessage`を`override`します。何も変えないと、使えるときは「Interact」、`Disable()`の間は「Can't Interact」が返ります（v44.00）。
 

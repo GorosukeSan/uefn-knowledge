@@ -99,7 +99,7 @@ patrol_route_component<public> := class<final_super>(component):
 3. `EndMode`に合わせて、1周で通る点の列を作ります。
 4. 点と点の差を移動量に直し、待ちを挟んだキーフレームにして、繰り返し再生します。
 
-[往復する足場](MovingPlatform.md)は、移動量を1つ入れるだけの2点の往復です。こちらは点がいくつでもよく、点の場所をエディターで見ながら決められます。2点で足りるならMovingPlatform、曲がり角があるならこちらを選んでください。
+[往復する足場](MovingPlatform.md)は、移動量を1つ入れるだけの2点の往復です。こちらは点がいくつでもよく、点の場所をエディタで見ながら決められます。2点で足りるならMovingPlatform、曲がり角があるならこちらを選んでください。
 
 ## 解説
 ### 点は、動く物の子ではなく隣に置く
@@ -112,7 +112,7 @@ Route (patrol_route_component)
 ```
 点を動く物の子にすると、動く物と一緒に点も動いてしまいます。同じ親の直下に並べれば、点はその場に残ります。`GetLocalTransform()`はどちらも親から見た位置なので、そのまま引き算できます。
 
-点を配列の`@editable`ではなく子entityにしているのは、エディターで動かしたり複製したりするだけで道順を直せるからです（[子entityを設定データとして使う](../02_SceneGraphDesign/ChildEntitiesAsData.md)）。
+点を配列の`@editable`ではなく子entityにしているのは、エディタで動かしたり複製したりするだけで道順を直せるからです（[子entityを設定データとして使う](../02_SceneGraphDesign/ChildEntitiesAsData.md)）。
 
 ### 順番はOrderで決める
 ```verse
@@ -148,7 +148,7 @@ Route (patrol_route_component)
 ```
 点の間隔はばらばらなので、秒数を固定すると、遠い区間だけ速くなります。距離を`Speed`で割れば、どの区間も同じ速さです。`Lap[Index + 1]`は最後の点で失敗するため、`or Lap[0]`で先頭につないでいます。
 
-1つの点から「移動」と「待ち」の2つができるので、`for`の結果は配列の配列になります。`Concatenate`でそれを1本につなぎます。全部の移動量を足すと0になるため、周回しても出発点からずれない組み立てです。
+1つの点から「移動」と「待ち」の2つができるので、`for`の結果は配列の配列になります。`Concatenate`でそれを1本につなぎます。全部の移動量を足すと0になるため、何周しても出発点からずれません。
 
 `Speed`の下限は、`MoveSpeed`に0が入ったときに0で割らないためのものです。
 
@@ -156,7 +156,7 @@ Route (patrol_route_component)
 キーフレームの`Scale`は「増える分」です。`transform`のデフォルト値は1なので、省くと区間ごとに大きくなります。書く所を`MakeStep`の1か所にまとめています（[Scene Graph標準component / APIの制約と回避](../02_SceneGraphDesign/SceneGraphApiConstraints.md)の6）。
 
 ## 置き方
-1. 空のentityを作り（名前は`Route`など）、`patrol_route_component`を付けます。向きは回してもかまいません。拡大は1のままにします。2倍にすると、進む速さも2倍になります。
+1. 空のentityを作り（名前は`Route`など）、`patrol_route_component`を付けます。向きは回してもかまいません。スケールは1のままにします。2倍にすると、進む速さも2倍になります。
 2. その直下に動かしたいentityを置き、`mesh_component`と`keyframed_movement_component`を付けます。ここが1つ目の点です。
 3. 同じく直下に、2つ目からの点になる空のentityを置き、`patrol_point_component`を付けます。
 4. 点の`Order`に、通る順の数を入れます。後で間に点を足すなら、10、20、30のように空けておくと楽です。

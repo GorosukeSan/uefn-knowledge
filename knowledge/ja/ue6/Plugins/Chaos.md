@@ -5,7 +5,7 @@
 
 ## 何をするものか
 
-剛体、破壊（Geometry Collection）、布、肉（Flesh）、車両、ネットワーク物理をまとめて持つ物理エンジンです。剛体の中核はエンジン本体にあって、ほかは多くがプラグインになっています。
+剛体、破壊（Geometry Collection）、布、筋肉などの変形体（Flesh）、車両、ネットワーク物理をまとめて扱う物理エンジンです。剛体の中核はエンジン本体にあって、ほかは多くがプラグインになっています。
 
 | 機能 | プラグイン | 状態・デフォルト |
 |---|---|---|
@@ -13,8 +13,8 @@
 | 布（従来型） | Chaos Cloth | デフォルトで有効 |
 | 布（Cloth Asset / Outfit） | ChaosClothAsset / ChaosOutfitAsset | デフォルトで無効（OutfitはBeta） |
 | 車両 | ChaosVehiclesPlugin / ChaosModularVehicle | Experimental、無効 |
-| 肉・変形体 | ChaosFlesh | Experimental、無効 |
-| 物理で姿勢を追従 | PhysicsControl | 正式版 |
+| 筋肉などの変形体 | ChaosFlesh | Experimental、無効 |
+| 目標のポーズに物理の力で追従させる | PhysicsControl | 正式版 |
 | 記録・再生 | ChaosCaching | Experimental、無効 |
 | 物理デバッグ | Chaos Visual Debugger | Beta、有効 |
 
@@ -28,7 +28,7 @@
 | 非同期物理（`bTickPhysicsAsync`） | 無効（固定dtは1/30秒） |
 | サブステップ（`bSubstepping`） | 無効（有効時は1/60秒 × 最大6） |
 | 最大物理dt | 1/30秒 |
-| ソルバー反復 | 位置8、速度2、投影1 |
+| ソルバーの反復回数 | Position 8、Velocity 2、Projection 1 |
 | 物理予測（`bEnablePhysicsPrediction`） | 無効 |
 | `np2.TickOffsetBufferTime` | 90 ms（説明文には60とある） |
 
@@ -45,7 +45,7 @@
 2. 対象アクターの`PhysicsReplicationMode`を`Resimulation`にします。ぶつかり合う物体も同じモードにします。
 3. 入力で動かすポーンには`UNetworkPhysicsComponent`を付けて、C++で入力と状態の構造体を定義します。
 
-モードは`Default` / `PredictiveInterpolation` / `Resimulation`（表示名にWIP）/ `None`の4つです。Moverを使う場合は、[Mover](Mover.md)のChaos側の実装がこの仕組みに乗ります。
+モードは`Default` / `PredictiveInterpolation` / `Resimulation`（表示名にWIP）/ `None`の4つです。Moverを使う場合は、[Mover](Mover.md)のChaos側の実装がこの仕組みを使います。
 
 ### 破壊を使う
 
@@ -64,7 +64,7 @@ gc.on_chaos_break_event.add_callable(on_break)
 
 割れたことを受け取りたい場合は、`bNotifyBreaks`（デフォルトfalse）をtrueにします。そのうえで、割れたときに呼ぶ関数を登録してあげます。
 
-参考までに、1 mの立方体を41片に割ったもの（密度2500）を床に落とすと、次のようになりました。デフォルトのしきい値のまま、約10 m/sの着地で6片、約24 m/sで全部割れています。
+参考までに、1 mの立方体を41片に割ったもの（密度2500）を床に落とすと、次のようになりました。しきい値はデフォルトのままで、約10 m/sの着地では6片、約24 m/sではすべて割れています。
 
 ### Physics AssetをMCPで編集する
 
@@ -78,11 +78,11 @@ ExperimentalのPhysicsToolsetsを有効にすると、`PhysicsAssetToolset`が�
 
 ## 仕組み
 
-ゲームスレッドと物理スレッドは別の表現を持っていて、値は毎ステップ受け渡します。C++で物理スレッド側の処理を足すときは、`TSimCallbackObject`を使います。
+ゲームスレッドと物理スレッドはそれぞれ別にデータを持っていて、値は毎ステップ受け渡します。C++で物理スレッド側の処理を足すときは、`TSimCallbackObject`を使います。
 
 ステップ方式は`VariableSync`、`FixedSync`、`FixedAsync`の3つに整理されました。`SetAsyncDeltaTime`は6.0で非推奨なので、`SetStepMode` / `SetFixedDeltaTime`を使いましょう。
 
-新しい剛体API（`UE::Physics`、RigidPhysicsモジュール）はExperimentalです。通常のビルドではスイッチが切られていて、使えません。
+新しい剛体API（`UE::Physics`、RigidPhysicsモジュール）はExperimentalです。通常のビルドでは無効になっていて、使えません。
 
 ## 落とし穴
 
@@ -90,7 +90,7 @@ ExperimentalのPhysicsToolsetsを有効にすると、`PhysicsAssetToolset`が�
 
 設定画面の`bSubsteppingAsync`は、参照しているコードが見当たりません（2026-11のmain）。`p.Chaos.Solver.Iterations.*`はデフォルトが-1（プロジェクト設定を使う）で、値を入れると全ソルバーを上書きします。
 
-`GeometryCollectionActor`は、破片が落ちてもアクターの位置が変わりません。壊れた先の位置を知りたい場合は、ルートのtransformを`GetRootCurrentTransform`で読みます。
+`GeometryCollectionActor`は、破片が落ちてもアクターの位置が変わりません。壊れたあとの位置を知りたい場合は、ルートのtransformを`GetRootCurrentTransform`で読みます。
 
 PIEを始めた直後は、物理の開始が少し遅れます。
 

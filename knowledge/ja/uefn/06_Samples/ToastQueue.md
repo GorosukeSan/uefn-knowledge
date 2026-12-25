@@ -133,7 +133,7 @@ toast_queue_component<public> := class<final_super>(component):
 ```
 
 ## 全体の流れ
-1. 参加した人の分を受けると、`Push`が本人の列に通知を足します。
+1. 人が参加すると、`Push`が本人の列に通知を足します。
 2. 表示する処理が動いていなければ、`Drain`を1つだけ`spawn`します。
 3. `Drain`が呼ぶ`ShowPending`は、先頭を取り出して出し、列が空になったら終わります。
 4. 抜けた人の分は`CloseEvent`で止めて、mapから外します。
@@ -150,7 +150,7 @@ toast_queue_state := class:
 ```
 `Push`と`Drain`は別のタイミングで同じ列を読み書きします。classは参照なので、`Drain`が持つ`State`に、後から`Push`した分がそのまま見えます。値としてコピーされる形にすると、走っているタスクに追加が届きません（[class](../../verse-language/class.md)）。
 
-列、実行中の印、停止の合図は寿命が同じなので、1つにまとめています。
+列、実行中のフラグ、停止の合図は、作るときも消すときも一緒なので、1つにまとめています。
 
 ### 状態は、参加したときにだけ作る
 ```verse
@@ -158,13 +158,13 @@ toast_queue_state := class:
 ```
 `Push`は、状態がある人にだけ通知を足し、無ければ何もしません。`Push`の中で「無ければ作る」と、抜けた人へ遅れて通知が来たときに、片付けた状態がまたできてしまいます。`Player.IsActive[]`は抜けた瞬間にはまだ成功するので、これでは防げません。
 
-### 印を立ててから、spawnする
+### 実行中のフラグをtrueにしてから、spawnする
 ```verse
             if (not State.Running?):
                 set State.Running = true
                 spawn{Drain(Player, State)}
 ```
-`spawn`したタスクは、その場で最初の待ちまで進みます。今の`Drain`はふつう一度は待ちますが、`MaxPending`が0だと待たずに終わります。そのとき、印を後で立てる順では、`defer`が下ろした後に印が立ちます。すると、その人の通知は二度と始まりません。先に立てておけば、中身に左右されません。下ろすのは`Drain`の`defer`なので、空になって終わっても、止められても同じです（[spawn](../../verse-language/spawn.md)）。
+`spawn`したタスクは、その場で最初の待ちまで進みます。今の`Drain`はふつう一度は待ちますが、`MaxPending`が0だと待たずに終わります。そのとき、フラグを後で`true`にする順では、`defer`が`false`に戻した後に`true`になります。すると、その人の通知は二度と始まりません。先に`true`にしておけば、`Drain`が待たずに終わっても問題ありません。`false`に戻すのは`Drain`の`defer`なので、空になって終わっても、止められても同じです（[spawn](../../verse-language/spawn.md)）。
 
 ### 上限は、古い方から捨てる
 ```verse
@@ -185,20 +185,20 @@ toast_queue_state := class:
 ```
 先頭が取れることが「まだある」の判定です。待つ処理は条件に書けないので、条件で取り出して、本体で出します。待っている間に`Push`が来ても、次の回でその列を読み直します。
 
-### 途中で止めても、窓を残さない
+### 途中で止めても、通知を画面に残さない
 `ShowPending`は`State.CloseEvent.Await()`と表示のループを`race`にしています。退出や終了の合図が先に来ると、`Sleep`の途中でもループが取り消され、`ShowOne`の`defer`が部品を外します（[race](../../verse-language/race.md)、[defer](../../verse-language/defer.md)）。
 
 `race`を`Drain`と分けているのは、Verse VMを使わないセッションでは、`defer`と同じ関数の`race`で待っている間に止められると、その`defer`が実行されないためです（[deferによる後片付けの一元化](../01_VerseLanguage/DeferCleanup.md)の4）。
 
 mapから`State`を消しても、走っているタスクは自分の`State`を持ち続けます。そのため、消す前に`Signal`が要ります。
 
-### 参加の2重通知は、状態の有無で止める
+### 参加のイベントが2回届いても、1回だけ出す
 ```verse
         if (not States[Player], set States[Player] = toast_queue_state{}):
             Push(Player, WelcomeText)
             Push(Player, GoalText)
 ```
-参加の知らせは、同じ人の分が2回届いた例があります（[エフェクト指定子と no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)）。状態が無いことを確かめ、同じ条件で作っているので、2回目は通りません。`Push`は条件ではなく本体に置きます。指定子の無い関数は、失敗コンテキストでは呼べないからです（V3512、[failure](../../verse-language/failure.md)）。
+参加のイベントは、同じ人の分が2回届いた例があります（[エフェクト指定子と no_rollback](../01_VerseLanguage/EffectSpecifiersAndNoRollback.md)）。状態が無いことを確かめ、同じ条件で作っているので、2回目は通りません。`Push`は条件ではなく本体に置きます。指定子の無い関数は、失敗コンテキストでは呼べないからです（V3512、[failure](../../verse-language/failure.md)）。
 
 ## 置き方
 1. entityを作り、`toast_queue_component`を付けます。
@@ -227,12 +227,12 @@ mapから`State`を消しても、走っているタスクは自分の`State`を
 ラウンドが変わるときなど、古い通知が不要になる場面で呼びます。
 
 ## 気をつけること
-渡すのは`message`型です。文は`<localizes>`で宣言してください（[画面の文字の翻訳](../03_UI_Presentation/UITextLocalization.md)）。
+渡すのは`message`型です。文は`<localizes>`で宣言してください（[UIの文言とローカライズ](../03_UI_Presentation/UITextLocalization.md)）。
 
 大事な通知が古いものとして捨てられると困る場合は、別の列か別の表示に分けてください。
 
 見本は、参加した人に2件の通知を出します。実際に使うときは`OnPlayerAdded`の中身を変えてください。
 
 ## 関連
-- [サブスクライブの後始末](../01_VerseLanguage/SubscriptionLifecycle.md)
-- [得点の表示](ScoreHud.md)
+- [Subscribeのcancelable管理](../01_VerseLanguage/SubscriptionLifecycle.md)
+- [プレイヤーごとの得点を画面に出す](ScoreHud.md)

@@ -3,7 +3,7 @@
 > 要約: UE6で「同じ種類のコンポーネントが足せない」「`OnSimulate`が動かない」と困る人向けに、通知の順番と、コードがどこで動くのかをまとめています。
 > 対象: UE6 開発版（main、2026-11）
 
-`component`は、entityに付ける機能の単位です。親のエンティティは`Entity`で参照します。
+`component`は、エンティティに付ける機能の単位です。自分が付いているエンティティは`Entity`で参照します。
 
 ## いつ何が呼ばれるのか
 
@@ -51,15 +51,15 @@ clock_component<public> := class<final_super>(component):
 
 エディタでレベルを開いているだけでは動かないので、確かめるにはPIEが必要です。クライアントでは`OnSimulate`も動きません。
 
-## 状態の問い合わせ
+## 状態の確認
 
-`IsInScene[]`と`IsSimulating[]`は、範囲の判定です。`OnRemovingFromScene`の中でも`IsInScene[]`は成功し、`OnEndSimulation`の中でも`IsSimulating[]`は成功します。「もう終わりかどうか」の判定には使えないので注意してください。
+`IsInScene[]`と`IsSimulating[]`は、その期間の中にいるかどうかの判定です。`OnRemovingFromScene`の中でも`IsInScene[]`は成功し、`OnEndSimulation`の中でも`IsSimulating[]`は成功します。「もう終わりかどうか」の判定には使えないので注意してください。
 
 ## Tickとそのほか
 
 `TickEvents`はコンポーネントごとの登録ではなく、**ワールドで共有するイベント**を返します。公開されているのは`PrePhysics`と`PostPhysics`です。サブスクライブの扱いは[Execution_Simulation](Execution_Simulation.md)で説明しています。
 
-`OnReceive`でtrueを返しても、同じエンティティの他のコンポーネントには届きます。また、ネット対応のコンポーネントが初期化されると、複製用のコンポーネントが自動で付きます。
+`OnReceive`でtrueを返しても、同じエンティティの他のコンポーネントには届きます。また、ネット対応のコンポーネントが初期化されると、レプリケーション用のコンポーネントが自動で付きます。
 
 ## 関連
 

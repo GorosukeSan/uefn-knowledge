@@ -1,5 +1,5 @@
 # move_to_result
-> 要約: 小物や仕掛けの`MoveTo`が、目的地まで動けたかを表す値です。
+> 要約: 小道具や仕掛けの`MoveTo`が、目的地まで動けたかを表す値です。
 > 対象: UEFN v44.10 ／ モジュール: `/Fortnite.com/Devices`
 
 ## 使いどころ

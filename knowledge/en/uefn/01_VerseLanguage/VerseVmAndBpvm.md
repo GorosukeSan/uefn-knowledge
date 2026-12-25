@@ -24,7 +24,7 @@ Where to switch: the three-dot icon to the right of "Launch Session" on the tool
 | Speed (`profile` in a v44.00 live session; → [Processing time by way of writing in Verse](VersePerformancePatterns.md)) | Empty loop 440 ns, creating a class 9,707 ns, `spawn` 11,191 ns, string comparison 7,080 ns | 196 ns, 881 ns, 1,417 ns, 507 ns |
 | Range of int (→ [Pitfalls in comparison, numbers and strings](EqualityAndNumericPitfalls.md)) | 64-bit; overflow is a runtime error | Arbitrary precision |
 | Function-scope `defer` in an arm cancelled by race | Does not run if stopped while waiting in a `race`, `sync` or `rush` written in the same function (v44.10). Otherwise runs | Runs. Order is winning arm → losing arm (last written first) |
-| Starting of losing race arms (→ [Concurrency rules](ConcurrencyRules.md)) | Not started | Not started |
+| In `race`, starting the later expressions when an earlier one finishes without suspending (→ [Concurrency rules](ConcurrencyRules.md)) | Not started | Not started |
 | The function containing a `branch` ends before the caller's task (v44.10; → section 5 of [Concurrency rules](ConcurrencyRules.md)) | The `branch` work stops when the function ends | It keeps running while the caller's task continues |
 | Result of a subscribed function, read right after leaving a `race` whose `Await` arm won through `Signal` (v44.10) | Not called yet | Already called |
 | Default `A` of `color_alpha{}` (v44.10) | 0.0 | 1.0 |

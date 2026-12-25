@@ -11,7 +11,7 @@ using { /Fortnite.com/Playspaces }
 using { /Verse.org/SceneGraph }
 using { /Verse.org/Simulation }
 
-# プレイヤーとキャラクターのentityの木をログに出す
+# プレイヤーとキャラクターのentityの階層をログに出す
 player_dump_component<public> := class<final_super>(component):
 
     # キャラクターが出るまで待つ
@@ -43,7 +43,7 @@ player_dump_component<public> := class<final_super>(component):
             DumpEntity(Child, "{Path}.{Index}")
 ```
 
-playerのentityと、キャラクターのentityの下にある物を、全部ログに出すcomponentです。`ToDiagnostic`は、どんな値でも本当の型名を表示してくれるので、何が付いているかを調べるのに便利です。
+playerのentityと、キャラクターのentityの下にある物を、すべてログに出すcomponentです。`ToDiagnostic`は、どんな値でも本当の型名を表示してくれるので、何が付いているかを調べるのに便利です。
 
 一度にたくさん`Print`すると後の行が捨てられるので、`Sleep`をはさんでいます。500行ほどを1フレームで出したときに起きました。
 
@@ -65,7 +65,7 @@ player（entity）
 └ component 20個、子entity 0個
 ```
 
-playerとキャラクターは別の木にいます。キャラクターのentityから親をたどっても、playerには着きません。`possessable_component`の`Agent?`で戻ります。また、playerのentityには`transform_component`がありません。
+playerとキャラクターは別の階層にあります。キャラクターのentityから親をたどっても、playerには着きません。`possessable_component`の`Agent?`で戻ります。また、playerのentityには`transform_component`がありません。
 
 インベントリは、編集・建築・収集・武器・通貨・資源・弾薬・罠などの種類ごとに、InventoryRootの下に並んでいます。標準のアイテムには`item_component`・`description_component`・`rarity_component`が付いていました。
 
@@ -100,7 +100,7 @@ if (Body := Player.GetFortCharacter[].GetEntity[], Locomotion := Body.GetCompone
 ## 気をつけること
 - digestに載っていない型のcomponentもあります。`ToDiagnostic`で名前は分かりますが、Verseからは指定できません。
 - `ToDiagnostic`の結果は表示専用で、文字列として受け取ることはできません。
-- v43.12では、移動のcomponentはキャラクターのentityに付いていませんでした。版で変わる所なので、更新したら確かめ直すのがオススメです。
+- v43.12では、移動のcomponentはキャラクターのentityに付いていませんでした。バージョンで変わる所なので、更新したら確かめ直すのがオススメです。
 
 ## 関連
 - [人に物をくっつける](../02_SceneGraphDesign/PlayerEntity.md)

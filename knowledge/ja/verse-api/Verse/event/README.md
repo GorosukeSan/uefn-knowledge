@@ -63,7 +63,7 @@ bell_listener_component<public> := class<final_super>(component):
 
 「もう起きたか」をあとから知りたい場合は、変数に残してから`Signal`します。受ける側は、変数を見て、まだなら待つ、という順に書きます。
 
-`Subscribe`は、アップロードの版がv43.00以降の島で使えます。
+`Subscribe`は、アップロードのバージョンがv43.00以降の島で使えます。
 
 ## 宣言
 ```verse

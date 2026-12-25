@@ -81,7 +81,7 @@ ranking_board_device := class(creative_device):
 
 | 書き方 | もらう場所 |
 | --- | --- |
-| 省く（`false`） | ウィジェットがほしい大きさの分だけ |
+| 省く（`false`） | ウィジェットの元の大きさの分だけ |
 | `option{1.0}`が1つ | 残りの全部 |
 | `option{1.0}`と`option{2.0}` | 残りを1対2で分ける |
 

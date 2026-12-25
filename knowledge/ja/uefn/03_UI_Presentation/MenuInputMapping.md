@@ -37,7 +37,7 @@ menu_input_counter := class:
             Input.RemoveInputMapping(MenuNavigationMapping)
         if (set Counts[Player] = Max(N - 1, 0)) {}
 
-# 押した瞬間だけ待つ（入力を取れないプレイヤーでは終わらせない）。呼び出し側は suspends の文脈で呼ぶ
+# 押した瞬間だけ待つ（入力を取れないプレイヤーでは終わらせない）。<suspends> の付いた関数の中から呼ぶ
 AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
     if (Input := GetPlayerInput[Player]):
         Input.GetInputEvents(Action).BeginDetectEvent.Await()
@@ -46,7 +46,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 ```
 （型チェック済み・v44.00）
 
-表示するときに`PlayerInput.AddInputMapping(MenuNavigationMapping)`を呼び、閉じたら外すのが基本です。上の`menu_input_counter`は、メニューのShowで`Acquire`、Hide（defer）で`Release`を呼ぶ部品です。プレイヤーごとの利用数を数えて、0になったときだけ`RemoveInputMapping`します。同じ処理が3か所目に増えそうなら、こうして共通化しましょう。
+表示するときに`PlayerInput.AddInputMapping(MenuNavigationMapping)`を呼び、閉じたら外すのが基本です。上の`menu_input_counter`は、メニューのShowで`Acquire`、Hide（defer）で`Release`を呼ぶクラスです。プレイヤーごとの利用数を数えて、0になったときだけ`RemoveInputMapping`します。同じ処理が3か所目に増えそうなら、こうして共通化しましょう。
 
 `GetPlayerInput`は`/Verse.org/Input`のものを使います（`/UnrealEngine.com/ControlInput`版は非推奨です）。
 
@@ -54,9 +54,9 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 ### 2. 押した瞬間だけ欲しい入力はBeginDetectEventを待つ
 
-タブ送りや決定のような「1回押したら1回」の操作は、上のコードの`AwaitPress`のように`GetInputEvents(Action).BeginDetectEvent.Await()`を使います。`TriggerActivationEvent`は、Backで閉じるような、離しが後から来ても害のない操作にだけ使ってください。
+タブ送りや決定のような「1回押したら1回」の操作は、上のコードの`AwaitPress`のように`GetInputEvents(Action).BeginDetectEvent.Await()`を使います。`TriggerActivationEvent`は、Backで閉じる操作のように、キーを離したときのイベントが後から来ても困らない所にだけ使ってください。
 
-1回の押下では、`BeginDetectEvent`、（`DetectionOngoingEvent`）、`TriggerActivationEvent`、`EndDetectEvent`の順に届きます（digestの説明）。`BeginDetectEvent`と`EndDetectEvent`は必ず1対で発火するので、押下を数えるなら`BeginDetectEvent`が確実です。
+1回の押下では、`BeginDetectEvent`、（`DetectionOngoingEvent`）、`TriggerActivationEvent`、`EndDetectEvent`の順に届きます（digestの説明）。`BeginDetectEvent`と`EndDetectEvent`は必ず1回ずつ対で呼ばれるので、押下を数えるなら`BeginDetectEvent`が確実です。
 
 ### 3. 使えるUI入力とデフォルトキー
 
@@ -74,7 +74,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 
 そのため、v43.xでは、パッドのBボタンで閉じるUIは作れません。戻るにはBack（Esc / ビューボタン）を使いましょう。EscはFortnite側のメニューに取られて届かないこともあるので、武器のセカンダリなど別の入力にも割り当てておくのがオススメです。
 
-### 5. 付け外しの結論: 参照カウントをデフォルトにする
+### 5. 付け外しの結論: 参照カウントを基本にする
 
 閉じるときに外さない形にすると、`MenuNavigationMapping`が、最初に画面を出した時点から有効のままになります。v43.10のセッションでは、EscがUI Backに、EがNextTabに取られて、Fortniteメニューもインタラクトも効かなくなりました。使う画面が無くなったら外すのが正しい形です。
 
@@ -83,7 +83,7 @@ AwaitPress(Player:player, Action:input_action(logic))<suspends>:void =
 - 数が0から1になるときだけMappingを付ける作りだと、一度付け損ねると二度と付きません。
 - キャラクターが出る前に付けないようにします（7）。
 
-そこで、1の参照カウント（0になったときだけ外す）を基本にして、`respawned`などのキャラクター出現のタイミングで確かめて付け直します。ただし周期的な再Addは入力を壊すので（7）、「同じキャラクターにまだ付けていない」ときだけAddしてあげましょう。
+そこで、1の参照カウント（0になったときだけ外す）を基本にして、`respawned`などのキャラクター出現のタイミングで確かめて付け直します。ただし一定間隔でAddし直すと入力が効かなくなるので（7）、「同じキャラクターにまだ付けていない」ときだけAddしてあげましょう。
 
 開くキーの入力アクションがMCPから書き換えられない一覧にある場合は、[タッチ端末向けのUI・入力](TouchInputUI.md)を見てください。
 
@@ -93,9 +93,9 @@ v44.00には新しい入力の仕組みもあります。`@experimental`なの�
 
 `player_input.AddMapping(InputMapping)<transacts>:cancelable`は、呼ぶたびに1つの「hold」になり、すべてのholdがCancelされるまでmappingが有効です。返ってきた`cancelable`のCancelは、その呼び出しの分だけを外します。これなら1の参照カウントを自前で書かなくて済みます。ただ、公開する島では1の`AddInputMapping` / `RemoveInputMapping`と参照カウントを使ってください。`RemoveInputMapping`ではholdが外れないので、両方を混ぜてはいけません。
 
-`player_input.Subscribe(E:entity, Priority:rational)<transacts>:cancelable`を使うと、entityが`input_event`のscene eventを受け取ります。componentの`OnReceive`をoverrideして、`logic_input_event` / `float_input_event` / `vector_input_event`に型で当てて処理します（`input_event(t)`のままでは当てられません）。`true`を返すとconsumeして、優先度の低い方には届きません。entityがシーンに無い間は届かず、戻ればサブスクライブし直さなくても届きます。
+`player_input.Subscribe(E:entity, Priority:rational)<transacts>:cancelable`を使うと、entityが`input_event`のscene eventを受け取ります。componentの`OnReceive`をoverrideして、`logic_input_event` / `float_input_event` / `vector_input_event`のどれかにキャストして処理します（`input_event(t)`のままではキャストできません）。`true`を返すと入力がそこで消費（consume）されて、優先度の低い方には届きません。entityがシーンに無い間は届かず、戻ればサブスクライブし直さなくても届きます。
 
-優先度は`InputPriorities`の帯で、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度ならサブスクライブした順になります。ダイアログを`Modal`、メニューを`Menu`でサブスクライブして、ダイアログの側でconsumeすると、下のメニューには届きません。
+優先度は`InputPriorities`に用意されていて、高い順に`Modal` / `Menu` / `HUD` / `Game`です。間が広く空いているので自分の優先度を挟めて、同じ優先度ならサブスクライブした順になります。ダイアログを`Modal`、メニューを`Menu`でサブスクライブして、ダイアログの側でconsumeすると、下のメニューには届きません。
 
 `input_event`の中身は`Player`、`Action`、`Value`（EndDetectでは0）、`Phase`（`input_evaluation_phase`: BeginDetect / DetectionOngoing / TriggerActivation / CancelActivation / EndDetect）、`ElapsedSeconds`です。押下を1回数える場合は、`Phase = BeginDetect`かTriggerActivationを選びます。
 
@@ -117,7 +117,7 @@ using { /Verse.org/Input }
 using { /Verse.org/Simulation }
 
 # 周期ループからは呼ばない。呼び出し側: 参加や復帰などのきっかけのハンドラ。同じ fort_character なら何もしない。
-# 退出したプレイヤーの行は、退出のハンドラから Forget で消す
+# 退出したプレイヤーの記録は、退出のハンドラから Forget で消す
 mapping_once := class:
     var AddedChar<private>:[player]fort_character = map{}
 
@@ -134,7 +134,7 @@ mapping_once := class:
             Input.AddInputMapping(Mapping)
             if (set AddedChar[Player] = Char) {}
 
-    # 退出したプレイヤーの行を消す
+    # 退出したプレイヤーの記録を消す
     Forget(Player:player):void =
         var Rest:[player]fort_character = map{}
         for (Key -> Value : AddedChar, Key <> Player):
@@ -149,17 +149,17 @@ v44.10では、復帰しても`fort_character`は同じ物のままです（[人
 
 足したMappingは、復帰しても残ります。v44.10で`TraversalMapping`を使って確かめると、足した状態も外した状態も、復帰したあとまで続きました。復帰のたびにAddし直す必要はありません。
 
-避けたいのは、押下を待つ`race`を一定間隔でやり直すループが、毎周`AddInputMapping(RangedWeaponMapping)`を呼ぶ形です。v43.10のセッションでは、メニューを開くWeaponSecondaryも同じMappingに含まれていたため、乗り物から降りた後などにメニューが開かなくなりました。何度Addしても増えない、という前提は誤りです。壊れた状態は、そのセッション中は戻りませんでした。
+避けたいのは、押下を待つ`race`を一定間隔でやり直すループが、毎周`AddInputMapping(RangedWeaponMapping)`を呼ぶ形です。v43.10のセッションでは、メニューを開くWeaponSecondaryも同じMappingに含まれていたため、乗り物から降りた後などにメニューが開かなくなりました。何度Addしても増えない、という前提は誤りです。一度効かなくなると、そのセッション中は元に戻りませんでした。
 
-記録は、セッション寿命の持ち主に置きます。モジュールの`weak_map(player, …)`は保存データになるので注意してください（[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。退出した人の行は消します。
+記録は、セッションの間ずっと残るオブジェクトに持たせます。モジュールの`weak_map(player, …)`は保存データになるので注意してください（[01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)）。退出した人の記録は消します。
 
-壊れた後では、次の対処は効きませんでした。
+いったん効かなくなると、次の対処をしても元に戻りませんでした。
 
 - 降りた後に`MenuNavigationMapping`をAddする
 - 降りた直後に`RangedWeaponMapping`をAddする
 - 乗り物用のカメラや操作デバイスを外す順番を入れ替える
 
-参照カウントの`Release`は`defer`で呼んであげましょう。raceで負けて外から止められると、回数が戻らなくなるためです。
+参照カウントの`Release`は`defer`で呼んであげましょう。`race`でほかの処理が先に終わると、この処理は途中で取り消され、回数が戻らなくなるためです。
 
 ### 8. ボタンにキーを割り当てる: `TriggeringInputAction`
 
@@ -182,7 +182,7 @@ key_button_device<public> := class(creative_device):
 
     Show(Player:player):void =
         Button := button_regular{DefaultText := Label}
-        # InventoryMenuMapping の Use（F）で OnClick が発火する
+        # InventoryMenuMapping の Use（F）で OnClick が呼ばれる
         set Button.TriggeringInputAction = option{Use}
         Button.OnClick().Subscribe(OnClicked)
         if (Input := GetPlayerInput[Player], PlayerUI := GetPlayerUI[Player]):
@@ -194,7 +194,7 @@ key_button_device<public> := class(creative_device):
         Print("Clicked")
 ```
 
-画面のボタンを、Fキーでも押せるようにするデバイスです。`button`（`/UnrealEngine.com/Temporary/UI`）と`button_loud` / `button_regular` / `button_quiet`（`/Fortnite.com/UI`）には`var TriggeringInputAction:?input_action(logic)`があり、入れたアクションで`OnClick`が発火します。
+画面のボタンを、Fキーでも押せるようにするデバイスです。`button`（`/UnrealEngine.com/Temporary/UI`）と`button_loud` / `button_regular` / `button_quiet`（`/Fortnite.com/UI`）には`var TriggeringInputAction:?input_action(logic)`があり、入れたアクションで`OnClick`のイベントが発生します。
 
 大事なのは、そのアクションを含むMappingを、UIを出すときに`AddInputMapping`しておくことです。忘れると入力が届かず、ふつうのボタンのままになります。
 
@@ -211,7 +211,7 @@ key_button_device<public> := class(creative_device):
 
 ## やりがちな失敗
 
-- 「Addは何度呼んでも同じ」ではありません。ループや待ち直しのたびに`AddInputMapping`すると、入力が壊れます。
+- 「Addは何度呼んでも同じ」ではありません。ループや待ち直しのたびに`AddInputMapping`すると、入力が効かなくなります。
 - 閉じるたびに無条件で`RemoveInputMapping`すると、開き直したときに入力が効かなくなります。
 - タブ切り替えに`TriggerActivationEvent`を使うと、1回押しで2タブ進むことがあります。
 - `IA_UI_PrimaryBack`はビルドが通っても使えないので、それだけで大丈夫と判断しないでください。
@@ -220,5 +220,5 @@ key_button_device<public> := class(creative_device):
 - [ActionWidgetでキーのアイコンを出す](ActionWidgetKeyIcons.md)
 - [ゲームパッドのフォーカスと方向移動](GamepadFocusNavigation.md)
 - [タッチ端末向けのUI・入力](TouchInputUI.md)
-- [プレイヤー単位Widgetの基底設計](PlayerWidgetLifecycle.md)
+- [プレイヤー単位Widgetの基底クラス](PlayerWidgetLifecycle.md)
 - [01_VerseLanguage/WeakMapScopes](../01_VerseLanguage/WeakMapScopes.md)

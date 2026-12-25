@@ -1,31 +1,31 @@
-# 島のメモリ予算・プロファイラ・ストリーミング・描画呼び出し
+# 島のメモリ予算・プロファイラ・ストリーミング・ドローコール
 
-> 要約: 島が重い、メモリ予算を超えて公開できない、というときに、どの道具で何を調べて、どう減らすかを紹介します。
+> 要約: 島が重い、メモリ予算を超えて公開できない、というときに、どのツールで何を調べて、どう減らすかを紹介します。
 > 対象: UEFN v44.10
 
 ## まず知っておきたいこと
 島のメモリには2種類の予算があって、数字が一致しません。公開できるかを決めるのは「公開メモリ予算」で、プレイ中の実メモリとは別の指標です。
 
-また、重さの原因はメモリ・フレーム時間・Verse（サーバー）・描画呼び出しのどれかで、それぞれ見る道具が違います。
+また、重さの原因はメモリ・フレーム時間・Verse（サーバー）・ドローコールのどれかで、それぞれ見るツールが違います。
 
 ## 調べ方と減らし方
 
 ### 1. 2つのメモリ予算
-| 予算 | 何を測るか | 見る場所 | 調べる道具 |
+| 予算 | 何を測るか | 見る場所 | 調べるツール |
 |---|---|---|---|
 | 公開メモリ予算（300 MiB） | クック後のデータから計算した値です。超えると公開できません | Game PerformanceレポートとSpatial ProfilerのEditorタブの **Map Memory Budget** | Memory Calculation（アセットごとの内訳） |
 | 実行時のメモリ予算（プラットフォームごと） | プレイ中のクライアントが読み込んでいる量です | Game PerformanceレポートのMemory Usage、Spatial ProfilerのLive | Memory Snapshot |
 
 2つはだいたい相関しますが、一致はしません。なので、Memory Snapshotの値で公開メモリ予算を判定することはできません。
 
-計算は、クックのたび（セッション開始・Push Changes・Refresh Session）にやり直されます。見ているのは島の土台の使用量が予算内かどうかで、実行中のメモリは測りません。同じ版で同じFortniteのビルドなら毎回同じ値になり、Scene Graphも数えます。表示の単位はMiBです。
+計算は、クックのたび（セッション開始・Push Changes・Refresh Session）にやり直されます。見ているのは島の基本の使用量が予算内かどうかで、実行中のメモリは測りません。島のバージョンとFortniteのビルドが同じなら毎回同じ値になり、Scene Graphも数えます。表示の単位はMiBです。
 
 島が参照するアセットは全部数えます。作っている間は超えても大丈夫ですが、公開はできません。超えた島にコンソールで入った共同作業者は、機器のメモリ上限でセッションから外れる可能性があります。
 
 ちなみに、Live Editやスマホのツールで内容を変えても、クックのデータは更新されません。Push Changesを押すか、Refresh Sessionしてください。セッションがないときは、ProjectメニューのLaunch Memory CalculationでUpload Private Versionを使います。
 
 ### 2. Memory Calculationで重いアセットを探す
-開くには、Tools > Memory Calculationを選びます。Spatial ProfilerのEditorタブでメモリの指標を選んで、Open Memory Calculationしても大丈夫です。
+開くには、Tools > Memory Calculationを選びます。Spatial ProfilerのEditorタブでメモリの指標を選んで、Open Memory Calculationを押しても開けます。
 
 内訳のバーを見ると、アセット種別ごとの占有がわかります。種別を選んで一覧を絞り、アセットを選ぶと参照元が出るので、読み込んでいるアクターやデバイスを辿りましょう。
 
@@ -40,18 +40,18 @@ Spatial ProfilerのEditorタブには、2つの表示があります。Map Memor
 
 MCPの`ValkyrieFortniteToolset.MemoryCalculationToolset`は、計算済みの結果を読めます。ただ、計算の開始はできません。
 
-### 3. 予算を超えたときの手
-まず、テクスチャはストリーミングできる形にします（2の冪の寸法で、ミップを生成します）。MipGenSettingsがNo Mipmapsのテクスチャは、検証に落ちます。
+### 3. 予算を超えたときの対処
+まず、テクスチャはストリーミングできる形にします（2のべき乗のサイズで、ミップを生成します）。MipGenSettingsがNo Mipmapsのテクスチャは、検証に落ちます。
 
-次に、World Partitionでストリーミングをオンにします。アクターのIs Spatially Loadedはオンのままにしてください。オフだと常に読み込まれます。地形のストリーミングプロキシは当たりのデータが大きいので、特に注意です。
+次に、World Partitionでストリーミングをオンにします。アクターのIs Spatially Loadedはオンのままにしてください。オフだと常に読み込まれます。地形のストリーミングプロキシはコリジョンのデータが大きいので、特に注意です。
 
-中身は島全体に散らします。一か所に集めると外れず、予算を食ってしまいます。
+コンテンツは島全体に分散させます。一か所に集めるとアンロードされず、予算を使い続けてしまいます。
 
-デバイスの数を減らすのも効きます。アクターの中でも高価だからです（同じデバイスを複数置く追加のコストは低めです）。ディスク上で重い物は、Project > Project Sizeで見られます。
+デバイスの数を減らすのも効きます。アクターの中でも負荷が大きいからです（同じデバイスを複数置く追加のコストは低めです）。ディスク上で重い物は、Project > Project Sizeで見られます。
 
 自作アセットはLODを下げて、同じアセットを使い回します（木を100本置くなら、5種類を複製します）。HLODは遠くから見える物だけにして、分けて表示する構成にはデータレイヤーを使います。
 
-自作メッシュの複雑さは、メッシュエディタのNanite SettingsにあるKeep Triangle Percentで下げます。静的メッシュの頂点数の警告には従ってください（[エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)）。
+自作メッシュの複雑さは、メッシュエディタのNanite SettingsにあるKeep Triangle Percentで下げます。スタティックメッシュの頂点数の警告には従ってください（[エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)）。
 
 ### 4. Memory Snapshot（実行中のメモリの内訳）
 実行中の内訳を見るときは、Spatial ProfilerのMemory Usageを選んで、Take Snapshotします。使うには、Launch SessionのメニューのMonitor Performanceをオン（デフォルト）にして、セッションを始める前に有効にしておいてください。
@@ -72,7 +72,7 @@ MCPの`ValkyrieFortniteToolset.MemoryCalculationToolset`は、計算済みの結
 アセットの変更はすぐには反映されないので、Push Changesで更新します。Verseやデバイスを試すときは、セッションを再起動してから撮ると正確です。
 
 ### 5. Spatial Profiler（場所ごとの指標）
-Spatial Profilerは、位置つきの測定値を2Dのヒートマップで見る道具です。Tools > Profile > Spatial Profilerか、下のツールバーのGame Performanceから開きます。ローカルのセッションで島を歩き回ると実時間で更新されて、閾値を超えるとビューポートに警告が出ます。
+Spatial Profilerは、位置つきの測定値を2Dのヒートマップで見るツールです。Tools > Profile > Spatial Profilerか、下のツールバーのGame Performanceから開きます。ローカルのセッションで島を歩き回るとリアルタイムで更新されて、閾値を超えるとビューポートに警告が出ます。
 
 見られる指標は次の通りです。時間の単位はマイクロ秒です。
 
@@ -95,13 +95,13 @@ Timing Insightsは、実行中の島を記録してフレームごとに分解�
 
 1フレームだけ重いときは、Framesパネルの高い棒を選びます。Timing Viewで広いイベントを選んでEnterで範囲を絞り、TimersとCalleesをInclで並べ替えます。`GarbageCollection`が原因、ということもあります。
 
-ずっと重い場合は、TimersのModeをGame Frameにして複数フレームを選び、C.AvgとI.Avgを見ます。Inclが大きくてExclが小さければ呼び先が原因です。Exclが大きければ、そのタイマー自身が原因です。Callersを見ると、誰がその時間を払わせているかがわかります。
+ずっと重い場合は、TimersのModeをGame Frameにして複数フレームを選び、C.AvgとI.Avgを見ます。Inclが大きくてExclが小さければ呼び出し先が原因です。Exclが大きければ、そのタイマー自身が原因です。Callersを見ると、どの呼び出し元が時間を使わせているかがわかります。
 
 Verseはサーバーで動くので、Verse Insightsで記録する前に、対象をServerにしてください。サーバーのVerseが重いと、フレームレートは落ちないまま「ドアが遅れて開く」ような反応の遅れになります。
 
-Verse Insightsは、起動オプションのUse Verse VMをオンにして始めます（項目がない版では、何もしなくても使えます。[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](UseVerseVmOption.md)）。広くてスタックの下にあるイベントを選んで、TimersのIncl / Excl、Calleesの順で見ましょう。
+Verse Insightsは、起動オプションのUse Verse VMをオンにして始めます（項目がないバージョンでは、何もしなくても使えます。[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](UseVerseVmOption.md)）。広くてスタックの下にあるイベントを選んで、TimersのIncl / Excl、Calleesの順で見ましょう。
 
-熱い経路の終点が組み込み関数でも、普通は呼びすぎている呼び出し元の方に問題があります。1回の仕事を減らすか、毎フレームではなく1秒に数回にします。直したら、同じ条件で記録し直してください。
+ホットパス（時間を多く使う呼び出しの流れ）の末端が組み込み関数でも、普通は呼びすぎている呼び出し元の方に問題があります。1回の仕事を減らすか、毎フレームではなく1秒に数回にします。直したら、同じ条件で記録し直してください。
 
 （型チェック済み・v44.10）
 ```verse
@@ -152,18 +152,18 @@ HLODは、遠くのアクターの塊を1つのメッシュにまとめる仕組
 
 遠くでHLODにならないときは、アクターが親にアタッチされていないかを見てください。プレハブの階層に、遠くへ動かしたアクターがないかも確認します。
 
-読み込み範囲（World Partition Setup > Runtime Settings > Grids）を押し戻すと、容量が減ります。
+読み込み範囲（World Partition Setup > Runtime Settings > Grids）を狭くすると、使用量が減ります。
 
 大きな島でエディタが重いときは、Editor PreferencesのWorld Partitionで「Disable Loading in Editor」を外して、プロジェクトを開き直します。あとはミニマップで範囲を読み込んだり解放したりできます。Build > Build World Partition Editor Minimapで、ミニマップを高精細にすることもできます。
 
 データレイヤーは、アクターを層に分けて、実行中に読み込み・有効化・解放する仕組みです。SequencerのData Layerトラックからも制御できます。
 
-大量の静的な景色をScene GraphとPCGで作るときは、packed meshでentity数を抑えましょう（[PCGとScene Graph](PcgAndSceneGraph.md)）。
+大量の動かない景色をScene GraphとPCGで作るときは、packed meshでentity数を抑えましょう（[PCGとScene Graph](PcgAndSceneGraph.md)）。
 
-### 8. 描画呼び出し（Draw Call）
+### 8. ドローコール（Draw Call）
 数えるには、Spatial ProfilerのDraw Call Countを選んでRecordします。プラットフォームやNaniteで大きく変わるので、編集モードではなくプレイ中に取ってください。ゲーム内のSettings > Game UIにあるRuntime Performance Statsでも出せます。
 
-減らす手は、次の6つです。
+減らす方法は、次の6つです。
 
 1. マテリアルスロットを減らします。メッシュごとに1つが理想です（10メッシュ × 5マテリアル = 50回になります）。同じメッシュ・マテリアルは自動でまとまります。
 2. 外部ツールでメッシュを統合します（配置の種類ごとにメッシュが増えて、メモリを使います）。
@@ -177,19 +177,19 @@ AIにもSpatial Profiler・Timing Insights・Memory Snapshotを使わせて、�
 
 流れとしては、まず症状を伝えて、AIに測らせて原因を報告してもらいます。次に修正案を説明させてから承認して、修正と測り直しのあと、プレイで確かめます。
 
-AIの作業でエディタが固まって、測定が乱れることがあります。おかしな値は、自分で道具を開いて確かめてください。
+AIの作業でエディタが固まって、測定が乱れることがあります。おかしな値は、自分でツールを開いて確かめてください。
 
 公式ドキュメントでは、AIは公開メモリ予算（300 MiB）を確かめられないとされています。一方で、v44.00のMCPには計算済みの結果を読むツールセットがあります（計算の開始はできません）。公開メモリ予算は、人がMap Memory Budgetで確かめましょう。
 
 ### 10. モバイル実機で試す・測る
 端末に公式のFortniteアプリを入れて最新にし、作業用PCと同じEpicアカウントでサインインします。
 
-次に、Launch Sessionの隣の⋮でセッションのオプションのConnect To Platformを入れてLaunch Sessionし、端末でFortniteを起動します。Monitor Performanceがオンのまま端末で遊ぶと、Spatial Profilerが実時間で取ってくれて、Timing InsightsとMemory Snapshotも使えます。
+次に、Launch Sessionの隣の⋮でセッションのオプションのConnect To PlatformをオンにしてLaunch Sessionし、端末でFortniteを起動します。Monitor Performanceがオンのまま端末で遊ぶと、Spatial Profilerがリアルタイムで計測してくれて、Timing InsightsとMemory Snapshotも使えます。
 
 ### 11. Scene Graphの負荷（v43.00で軽くなった。v43.00のリリースノート）
-まとめてスポーンするentityが安くなり、止まっているentityにサーバーが時間を使わなくなりました。動くentityの毎フレームの負荷も下がっていて、コンパイルとPush Changesの再インスタンス化も短くなっています。
+entityをまとめてスポーンする負荷が下がり、止まっているentityにサーバーが時間を使わなくなりました。動くentityの毎フレームの負荷も下がっていて、コンパイルとPush Changesの再インスタンス化も短くなっています。
 
-また、Verseから多くのマテリアルのパラメータやVerseオブジェクトを使う島は、43.00以降で上げ直すとクライアントのメモリが減ります（クックし直しが要ることがあります）。v42以前の計測と比べるときは、この変化を差し引いてください。
+また、Verseから多くのマテリアルのパラメータやVerseオブジェクトを使う島は、43.00以降でアップロードし直すとクライアントのメモリが減ります（クックし直しが要ることがあります）。v42以前の計測と比べるときは、この変化を差し引いてください。
 
 ## やりがちな失敗
 - Memory Snapshotの値で、公開メモリ予算を判定する。
@@ -197,8 +197,8 @@ AIの作業でエディタが固まって、測定が乱れることがありま
 - ストリーミングをオンにせずに島を大きくする、全アクターのIs Spatially Loadedをオフにする。
 - LODのない自作アセットでHLODを作る。
 - Verseの遅れ（サーバー）を、クライアントのフレームレートで調べる。
-- 1回の記録で出た、熱い経路の終点の組み込み関数を疑う（直すのは呼び出し元です）。
+- 1回の記録で出た、ホットパスの末端の組み込み関数を疑う（直すのは呼び出し元です）。
 
 ## 関連
 - [MCPでできること / できないこと](McpCapabilityMatrix.md)、[PCGとScene Graph](PcgAndSceneGraph.md)、[「Verse VMを使用」の切り替えと、どちらのVMで動いたかの確かめ方](UseVerseVmOption.md)、[エディタの起動パラメータと、UE・UEFN間のアセット移行](EditorLaunchAndMigration.md)
-- 公式ドキュメント（2026-12-17時点）: [メモリ管理](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite)、[Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite)、[Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite)、[ストリーミングとHLOD](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite)、[Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)、[描画呼び出しを減らす](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)
+- 公式ドキュメント（2026-12-17時点）: [メモリ管理](https://dev.epicgames.com/documentation/fortnite/memory-management-in-unreal-editor-for-fortnite)、[Memory Snapshot](https://dev.epicgames.com/documentation/fortnite/memory-snapshot-in-unreal-editor-for-fortnite)、[Spatial Profiler](https://dev.epicgames.com/documentation/fortnite/spatial-profiler-in-unreal-editor-for-fortnite)、[ストリーミングとHLOD](https://dev.epicgames.com/documentation/fortnite/streaming-and-hlods-in-unreal-editor-for-fortnite)、[Verse Insights](https://dev.epicgames.com/documentation/fortnite/verse-insights-in-uefn)、[ドローコールを減らす](https://dev.epicgames.com/documentation/fortnite/reducing-draw-calls-in-fortnite)

@@ -21,7 +21,7 @@ counter := class:
         Total >= 0
 ```
 
-`<transacts>`は、状態の読み書きや確保をまとめて許可するエフェクト指定子です。失敗したときにロールバックできる（no_rollbackでない）ことも表します。
+`<transacts>`は、状態の読み書きや、`var`・classの生成をまとめて許可するエフェクト指定子です。失敗したときにロールバックできる（no_rollbackでない）ことも表します。
 
 TrySpendは、先に`Total`から引いてから、0以上かを調べています。判定に失敗すると引き算ごと取り消されるので、残高がマイナスのまま残ることはありません。
 
@@ -39,7 +39,7 @@ c := class<transacts>:
 
 `if`の条件やclassの`block:`から呼ぶ関数には、`<transacts>`（か`<reads>` / `<computes>`）が必要です。状態を変える補助関数に付け忘れると、呼ぶ側でV3512になります。ちなみに、指定子の無い関数から`<transacts>`の関数を呼ぶのは大丈夫です。
 
-状態を書き換える関数には`<transacts>`、読むだけなら`<reads>`、状態に触らないなら`<computes>`を使います。公開APIは後から効果を増やせないので、最初に選んでおきましょう。
+状態を書き換える関数には`<transacts>`、読むだけなら`<reads>`、状態に触らないなら`<computes>`を使います。公開APIは後からエフェクトを増やせないので、最初に選んでおきましょう。
 
 ## できること・できないこと
 
@@ -49,7 +49,7 @@ c := class<transacts>:
 | できないこと | 指定子の無い関数（no_rollback）の呼び出し、`spawn{}`、`<suspends>`の関数の直接呼び出し |
 | `<computes>` `<reads>` `<writes>` `<allocates>` `<converges>`との併用 | V3565 |
 | `<transacts><transacts>` | V3565 |
-| override | 親が`<transacts>`なら狭められる。親が`<computes>`の子に付けるとV3532 / V3523 |
+| override | 親が`<transacts>`ならエフェクトを減らせる。親が`<computes>`の子に付けるとV3532 / V3523 |
 
 `<reads><transacts>`のように重ねて書くこともできません。
 

@@ -45,7 +45,7 @@ invincible_pad_device := class(creative_device):
         Player.ContainsTag[invincible_tag]
 ```
 
-`AddTag`が返す`tag_key`は、今付けた1個を指す札です。`RemoveTag[Key]`でその1個だけを外せるので、別の処理が同じ目印を付けていても巻き込みません。上の例でも、2回続けて触れると目印は2個になり、最後の1個が外れるまで無敵が続きます。
+`AddTag`が返す`tag_key`は、今付けた1個を指す値です。`RemoveTag[Key]`でその1個だけを外せるので、別の処理が同じ目印を付けていても巻き込みません。上の例でも、2回続けて触れると目印は2個になり、最後の1個が外れるまで無敵が続きます。
 
 ## 外し方の選び方
 | 書き方 | 外れる物 |

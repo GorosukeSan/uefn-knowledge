@@ -59,7 +59,7 @@ waiting_line_device := class(creative_device):
             Entrance.Teleport(First)
 ```
 
-`set Waiting = Rest`のように入れ直している所が要点です。`Waiting.RemoveFirstElement[Agent]`だけを書いても、列は短くなりません。
+`set Waiting = Rest`のように入れ直している所が大事です。`Waiting.RemoveFirstElement[Agent]`だけを書いても、列は短くなりません。
 
 ## 番号で外すか、値で外すか
 | やりたいこと | 関数 |

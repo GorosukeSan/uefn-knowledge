@@ -34,13 +34,13 @@ Read(Account:bank_account)<reads>:int =
 
 Richerでは、同じclassの別インスタンスのBalanceを読んでいます。classが同じなら、ほかのインスタンスの`private`も読めます。
 
-`var<private> X:int`のように読みの指定を書かない場合は、読みがinternalになるので、同じモジュールから読めます。
+`var<private> X:int`のように読み取りの指定を書かない場合は、読み取りがinternalになるので、同じモジュールから読めます。
 
 ## 子クラスに使わせたいとき
 
 子クラスから使うつもりで`<private>`にしてしまうと、V3593になります。子クラスに使わせたい場合は`<protected>`、同じモジュールの仲間に使わせたい場合は何も指定しません。
 
-また、`var<public> X<private>`のように、書きを読みより広くするのはやめましょう。
+また、`var<public> X<private>`のように、書き込みの範囲を読み取りより広くするのはやめましょう。
 
 ## 付けられる場所
 | 場所 | 可否 |

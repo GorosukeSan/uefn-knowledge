@@ -65,7 +65,7 @@ room_chat_component<public> := class<final_super>(component):
                 Print("RemoveMember failed")
 ```
 
-チャンネルは`/Verse.org/Chat`の`text_channel` / `voice_channel`です。作っただけでは働かず、メンバーの集まりの`agent_group`、`AddChatChannel`での登録、`Enable`がそろって動きます。メンバー情報は`has_text_member_info` / `has_voice_member_info`というinterfaceなので、実装したクラスを自分で作ります。
+チャンネルは`/Verse.org/Chat`の`text_channel` / `voice_channel`です。作っただけでは働かず、メンバーの集まりの`agent_group`、`AddChatChannel`での登録、`Enable`がそろって初めて動きます。メンバー情報は`has_text_member_info` / `has_voice_member_info`というinterfaceなので、実装したクラスを自分で作ります。
 
 人数の上限は、テキストが100人、ボイスが80人です。`AddChatChannel`は、登録する時点でグループの人数が上限を超えていると失敗し、登録済みのときも失敗します。戻り値は`result`なので、結果を見ずにつながったとみなさず、失敗はログに出しましょう。
 
@@ -79,7 +79,7 @@ room_chat_component<public> := class<final_super>(component):
 
 同じagentに`AddMember`をもう一度呼ぶと、メンバー情報が置き換わります。役割が変わったときや、`CanSend`を変えたいときは、この方法で反映してあげます。
 
-### 3. 誰が話しているかを拾う
+### 3. 誰が話しているかを調べる
 
 `voice_channel`の`BeginBroadcastEvent()` / `EndBroadcastEvent()`は、話し始めと話し終わりのagentを返します。発言可否の変化は`CanBroadcastChangeEvent()`、今話しているかは`IsMemberSpeaking[Agent]`で分かります。
 
@@ -109,7 +109,7 @@ Verseのチャンネルは、パーティーチャット、ささやき、プレ
 
 `RemoveChatChannel`は登録を外す操作で、プレイヤーは島のデフォルトのGame Chatに戻ります。作り直す場合は、先にエージェントグループを空にしてから登録してください。空にしないと、新しいチャンネルが同じグループを使い、全員が元の部屋に戻ってしまいます。
 
-途中参加にも気を付けます。脱落を拾うサブスクライブは、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
+途中参加にも気を付けます。脱落のイベントのサブスクライブは、遅れて入った人にも付けてあげましょう。付けないと、脱落したのにチームのチャットに残ります。
 
 ## 関連
 - [AIのNPCと会話](ConversationsAndPersonaNpc.md)（AIのNPCと話すためのvoice_channel）

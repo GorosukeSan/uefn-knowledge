@@ -60,9 +60,9 @@ componentの中や、途中で解除するサブスクライブでは、`Device.
 ### 2. 解除の忘れを型で防ぐ
 `cancelable_owner`というinterface（`AddCancelables` / `ClearCancelables`）を用意します。ラウンド終了と`OnEndSimulation`で`ClearCancelables`します。
 
-ラウンド管理へのサブスクライブは、`round_subscriber := interface(round_listener, cancelable_owner)`のような合成interfaceと、`Entity.BindRound(Self)`のような専用の関数を通すだけにします。直接Subscribeする書き方は、規約で禁止しておきましょう。
+ラウンド管理へのサブスクライブは、`round_subscriber := interface(round_listener, cancelable_owner)`のように2つをまとめたinterfaceと、`Entity.BindRound(Self)`のような専用の関数を通すだけにします。直接Subscribeする書き方は、規約で禁止しておきましょう。
 
-ただし、ラウンド開始前に外からEnableされるcomponentは注意が必要です。そのサブスクライブを「ラウンド用cancelable」に入れると、開始時の一括解除で消えてしまいます。寿命ごとにcancelableを分けてください。
+ただし、ラウンド開始前に外からEnableされるcomponentは注意が必要です。そのサブスクライブを「ラウンド用cancelable」に入れると、開始時の一括解除で消えてしまいます。解除するタイミングごとにcancelableを分けてください。
 
 ### 3. 状態は開始と終了の両方でリセット
 ラウンド単位の状態を持ったままだと、ラウンドが切り替わってデバイスが初期化されても状態が残ります。`InProgress`のままで再生されない、といった具合です。
@@ -98,10 +98,10 @@ button_panel_device<public> := class(creative_device):
 ```
 （型チェック済み・v44.00）
 
-そこで、データと呼び先を持つクラスを1つ挟んでいます。同じ種類のデバイスを複数まとめて1つのハンドラで受ける場合は、これが必須です。クラスが要るのは、ネスト関数（クロージャ）とラムダがv43.00の時点のUEFNでは使えないためです。
+そこで、データと呼び出す関数を持つクラスを1つ挟んでいます。同じ種類のデバイスを複数まとめて1つのハンドラで受ける場合は、これが必須です。クラスが要るのは、ネストした関数（クロージャ）とラムダがv43.00の時点のUEFNでは使えないためです。
 
 ### 5. トランザクションと自前のevent
-SubscribeとCancelは、トランザクションに参加します。失敗した失敗コンテキストの中でSubscribeすると、無かったことになります。Cancelも取り消されて、サブスクライブが残ります。
+SubscribeとCancelは、ロールバックの対象になります。失敗した失敗コンテキストの中でSubscribeすると、無かったことになります。Cancelも取り消されて、サブスクライブが残ります。
 
 v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちらも`<transacts>`です。デバイスのlistenableも自前の`event`も同じ`subscribable`を実装しているので、全部に当てはまります。v44.10のセッションでは、自前の`event`でも`trigger_device`でも、失敗した条件の中のSubscribeは登録されず、Cancelしたサブスクライブは残りました。サブスクライブとcancelableの保存は失敗コンテキストの外で行ってください。
 
@@ -110,12 +110,12 @@ v43のdigestでは、`subscribable.Subscribe`と`cancelable.Cancel`はどちら�
 標準APIも、`modifier_stack.AddModifier`などは「登録すると`cancelable`が返る」形です。自分で登録APIを作る場合も同じ形にそろえておくと、管理を使い回せるのでオススメです。
 
 ### 6. 全員への通知は人数の2乗で増えます
-退出の知らせのたびに残りの全員へ通知すると、数が一気に増えます。20人が一斉に出ると、残っている人への通知だけで1フレームに190回（19＋18＋…＋1）になる計算です。通知の入口は1回にまとめましょう。
+退出の知らせのたびに残りの全員へ通知すると、数が一気に増えます。20人が一斉に出ると、残っている人への通知だけで1フレームに190回（19＋18＋…＋1）になる計算です。全員への通知は、1回にまとめましょう。
 
 毎秒シーン全体へ`SendDown`して全componentの`OnReceive`を呼ぶ作りも、受け取るcomponentが数種類だけなら要りません。受け手を限定して、直接リスナーにします。
 
-### 7. セッション寿命のストアは作り直しのたびに破棄する
-セッション寿命のストアやモジュール変数がcomponentやwidgetを持ち続けると、pushやラウンドの再開でsimulationが作り直されたときに困ります。消えた参照を使って、NULL参照のエラーになります。
+### 7. セッション中ずっと残るデータは作り直しのたびに破棄する
+セッションをキーにした`weak_map`のように、セッション中ずっと残る変数がcomponentやwidgetを持ち続けると、pushやラウンドの再開でsimulationが作り直されたときに困ります。消えた参照を使って、NULL参照のエラーになります。
 
 小さな共有ヘルパーで作り直しのときに破棄するか、ほかのentityのcomponentはラウンドごとに取り直してください。
 

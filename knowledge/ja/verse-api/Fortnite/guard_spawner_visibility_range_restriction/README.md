@@ -6,7 +6,7 @@
 ## 値の意味
 `guard_spawner_device`の`VisibilityRange`（見える距離、cm）を、いつ使うかが変わります。
 
-| 値 | 標的がいないとき | 標的がいるとき |
+| 値 | ターゲットがいないとき | ターゲットがいるとき |
 | --- | --- | --- |
 | `OnlyWhenUnaware` | `VisibilityRange`まで見える | 距離の制限なしで見える |
 | `Always` | `VisibilityRange`まで見える | `VisibilityRange`まで見える |
@@ -27,7 +27,7 @@ SetUpStealthGuards(Spawner:guard_spawner_device):void =
 
 ここで決まるのは見える距離だけです。範囲の外にいても、音を聞かれると警戒されます。
 
-ガードを出す完全なサンプルは、[guard_spawner_device](../guard_spawner_device/README.md)にあります。
+ガードを出すサンプルの全体は、[guard_spawner_device](../guard_spawner_device/README.md)にあります。
 
 ## 宣言
 ```verse

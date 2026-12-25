@@ -9,7 +9,7 @@
 
 まず、プレイヤーの持ち物は、Push Changesやゲームのリセットをまたいで残ります。一方でVerseのクラスはPushで作り直されるので、古いクラスのアイテムが持ち物に残ります。
 
-さらに、チーム移動や区画の出入りで持ち物が消えたり作り直されたりします。プレイヤーの操作によるドロップは、Verseの`Drop`の上書きも通りません。
+さらに、チーム移動や区画の出入りで持ち物が消えたり作り直されたりします。プレイヤーの操作によるドロップは、Verseで`Drop`をオーバーライドしても、その処理を通りません。
 
 ## 対策
 
@@ -17,7 +17,7 @@
 
 Pushのログに`Verse path '…' has ClassSuper path '…' that is not registered. Nulling out.`が出て、カスタムアイテムや配布componentのクラスが作り直されます。
 
-すると、新しい配布側は新クラスのcomponentで数えるので、古いアイテムを数えずに「もう1つ配る」動きになります。Pushのたびに増えていきます。古いアイテムの`OnSimulate`も、捨てられたクラスを読もうとして`Accessed None trying to read Class`の実行時エラーになります（開始20秒前後）。
+すると、新しいコードの配布側は、新しいクラスのcomponentで数えるので、古いアイテムを数えずに「もう1つ配る」動きになります。Pushのたびに増えていきます。古いアイテムの`OnSimulate`も、捨てられたクラスを読もうとして`Accessed None trying to read Class`の実行時エラーになります（開始20秒前後）。
 
 新しいコードからは、古いアイテムをVerseの型で見分けられません。そこで、次の2つで片付けます。
 
@@ -32,7 +32,7 @@ Pushのログに`Verse path '…' has ClassSuper path '…' that is not register
 
 配る側が外すときは、次の順番です。
 
-1. 取り外しの許可を呼ぶ
+1. 取り外しを許可する処理を呼ぶ
 2. `RemoveItem`
 3. 失敗したら`Unequip`
 4. それでもだめなら`RemoveFromParent`
@@ -45,11 +45,11 @@ Pushのログに`Verse path '…' has ClassSuper path '…' that is not register
 
 2つ目は、持ち物の移動の通知`ChangeInventoryEvent`を見る方法です。落とせないアイテムがワールドに出たら、次のフレームで元の持ち主へ拾い直してあげます。持ち主は最初に持った人として覚えて、別の人に渡ったら戻します。
 
-`RemoveFromParent`してから`AddItemDistribute`する順番で書きます。クリーンアップで`RemoveItem`した物は世界に残らないので、戻りません。
+`RemoveFromParent`してから`AddItemDistribute`する順番で書きます。クリーンアップで`RemoveItem`した物はワールドに残らないので、戻りません。
 
-また、武器のテンプレートのような継承元のあるprefabでは、`item_component`を別のcomponentに置き換えないでください。テンプレートの子の形から外れて、検証エラーになります。標準の`item_component`の横に、落とせなくする印の拡張用componentを足してあげましょう。
+また、武器のテンプレートのような継承元のあるprefabでは、`item_component`を別のcomponentに置き換えないでください。テンプレートの子entityの構成と合わなくなり、検証エラーになります。標準の`item_component`の横に、落とせないことを示す拡張用componentを足してあげましょう。
 
-「同じアイテムを持っていたら買えない（stackableは除く）」という制限は、型で同じ種類かを判定します。付与するアイテムに`stackable_component`が付いていれば、見ません。
+「同じアイテムを持っていたら買えない（stackableは除く）」という制限は、型で同じ種類かを判定します。付与するアイテムに`stackable_component`が付いていれば、この制限はかけません。
 
 （型チェック済み・v44.10）
 ```verse
@@ -93,9 +93,9 @@ given_item_remover_component<public> := class<final_super>(component):
                 Print("[item_remover] RemoveItem が失敗した")
 ```
 
-上の2〜4の順番を書いた例です。ただし、`Unequip`の成功は「取り出せた」の印になりません。v44.00の実機では、装備していないアイテムでも成功しました（[Unequip](../../verse-api/UnrealEngine/item_component/README.md)）。しかも、装備が外れるだけで持ち物には残ります。そのため、`Unequip`のあとに`RemoveItem`をもう一度試し、それでもentityに親が残っていれば`RemoveFromParent`しています。
+上の2〜4の順番を書いた例です。ただし、`Unequip`の成功は「取り出せた」ことを意味しません。v44.00の実機では、装備していないアイテムでも成功しました（[Unequip](../../verse-api/UnrealEngine/item_component/README.md)）。しかも、装備が外れるだけで持ち物には残ります。そのため、`Unequip`のあとに`RemoveItem`をもう一度試し、それでもentityに親が残っていれば`RemoveFromParent`しています。
 
-配る側は、配った直後に`Remember`を呼んでください。取り外しの許可は、自分の作りに合わせて`Remove`の先頭に足してください。
+配る側は、配った直後に`Remember`を呼んでください。1の取り外しを許可する処理は、自分の作りに合わせて`Remove`の先頭に足してください。
 
 ### 3. 区画の出入りで持ち物を消して作り直すと、使いかけの残量が戻る
 
@@ -111,38 +111,38 @@ given_item_remover_component<public> := class<final_super>(component):
 
 | 起きること | 対策 |
 |---|---|
-| 置いた物が寿命で消えた後も、縮める処理が触ってしまう | 待ちの後と毎フレームで`IsInScene`を確認します |
-| アイテムが外れた後も、spawnした処理がcomponentの一覧を触ってしまう | `OnEndSimulation`で終了の印を立て、処理を「終了待ち」とraceします |
-| `OnBeginSimulation`からspawnしたループが、component終了後も動いて"not valid (pending kill)"になる | `OnSimulate`で回します |
+| 置いた物が寿命で消えた後も、縮める処理がその物を操作してしまう | 待ちの後と毎フレームで`IsInScene`を確認します |
+| アイテムが外れた後も、spawnした処理がcomponentの一覧を読もうとしてしまう | `OnEndSimulation`で終了フラグを立て、処理を「終了待ち」とraceします |
+| `OnBeginSimulation`からspawnしたループが、component終了後も動いて"not valid (pending kill)"になる | ループは`OnSimulate`の中で動かします |
 
 ### 4. 実行時に作ったアイテムは、原点から150 mを超えて付与するとアイコン・名前がデフォルトに戻る
 
 原点から15000cmより遠い所で、実行時に生成したアイテムを`AddItemDistribute`すると、アイコンなどがデフォルトの汎用武器になります。Epicの既知の不具合FORT-1163708で、カリング距離と一致しています。
 
-回避するには、持ち主のキャラの近くに`item_component`を置いて（`PlaceInWorldAt`）から`AddItemDistribute`します。入らなければ`RemoveFromParent`で世界から外します。
+回避するには、持ち主のキャラの近くに`item_component`を置いて（`PlaceInWorldAt`）から`AddItemDistribute`します。入らなければ`RemoveFromParent`でワールドから外します。
 
-この手順は、持ち主の近くで付与する1つの関数にまとめて、全部の経路をそこに通しましょう。
+この手順は、持ち主の近くで付与する1つの関数にまとめて、どこから付与するときもその関数を使いましょう。
 
 ちなみに、`icon_component`のテクスチャは遠いと読まれず、途中参加では距離に関係なく読まれません（Epicの既知の不具合FORT-1133046）。
 
 ### 5. チーム移動で持ち物が消える
 
-チームを移すと、カスタムアイテムが持ち物から消えることがあります（[チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)の5）。
+チームを移すと、カスタムアイテムが持ち物から消えることがあります（[チームで、場所ごとに対象のプレイヤーを分ける](TeamsAsIsolationZones.md)の5）。
 
 ### 6. 1つのフィールドに別の意味を持たせない
 
-アイテムのスタック数を「残り時間の単位数」のように別の意味で使うと、プレハブのデフォルトと、別の付与経路の`Count`で値が食い違いやすくなります。
+アイテムのスタック数を「残り時間の単位数」のように別の意味で使うと、プレハブのデフォルトと、別の処理で付与するときの`Count`とで値が食い違いやすくなります。
 
-単位を変えたら、アイテムを付与する全部の経路をgrepして揃えてください。そもそもスタック数を時間などに流用せず、専用の欄を作るのがオススメです。
+単位を変えたら、アイテムを付与する処理をすべてgrepして揃えてください。そもそもスタック数を時間などに流用せず、専用の欄を作るのがオススメです。
 
 ### 7. `Drop()`は近くの同種アイテムを1つにスタックして「消えた」ように見える
 
 同じアイテムを5個`Drop`したら、4個が消えて位置もずれました。実際は、近くの同じアイテムが1個（スタック4）にまとまっていました。
 
-`Drop`をやめて、`AddEntities`と位置指定でシーンに置く方式にすると、5個とも残って見えます。上に乗れば、標準の拾い処理で拾えました。
+`Drop`をやめて、`AddEntities`と位置指定でシーンに置く方式にすると、5個とも残って見えます。上に乗れば、標準の仕組みで拾えました。
 
 ## 関連
 - [アイテム付与・インベントリ・クラス設定・装備VFX](ItemsInventoryAndClassSetup.md)
 - [クラシックデバイス・クラスデザイナーの設定](ClassicDeviceSettingsAndOverride.md)
-- [チームを「場所・隔離単位」として使う](TeamsAsIsolationZones.md)
+- [チームで、場所ごとに対象のプレイヤーを分ける](TeamsAsIsolationZones.md)
 - [セーブデータの運用設計](SaveDataOperations.md)
