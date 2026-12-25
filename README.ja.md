@@ -68,7 +68,7 @@ python tools/check_docs.py       # コミット前にエラー 0 件
 ```
 
 ### 検索画面を GitHub Pages で公開する
-`.github/workflows/pages.yml` が、`main` へのプッシュのたびに索引の作り直し・チェック・サイトの公開を行う（プルリクエストではチェックだけ）。最初に 1 回だけ、リポジトリの **Settings → Pages → Build and deployment → Source を「GitHub Actions」** にする。公開先は https://knowledge.gorosuke.net/ （独自ドメインは Settings → Pages → Custom domain と、DNS の CNAME `knowledge` → `gorosukesan.github.io`）。公開のときに、オフライン版 zip と Skill の zip も `downloads/` に置く。手元で作るには `python tools/build_site.py _site --zip dist/uefn-knowledge-offline.zip` と `python tools/build_skill.py dist`。
+`.github/workflows/pages.yml` が、`main` へのプッシュのたびに索引の作り直し・チェック・サイトの公開を行う（プルリクエストではチェックだけ）。最初に 1 回だけ、リポジトリの **Settings → Pages → Build and deployment → Source を「GitHub Actions」** にする。公開先は https://knowledge.gorosuke.net/ （独自ドメインは Settings → Pages → Custom domain と、DNS の CNAME `knowledge` → `gorosukesan.github.io`）。公開のときに、オフライン版 zip と Skill の zip も `downloads/` に置く。手元で作るには `python tools/build_site.py _site --zip dist/uefn-knowledge-offline.zip` と `python tools/build_skill.py dist`。共有したときに出る画像は、組み立てのときにページごとに作る。手元でも作るなら、最初に 1 回 `npm ci --ignore-scripts --prefix tools/og` を実行する（しないと分類の画像になる）。
 
 版は `vA.B.C`（A: ページの削除・構成変更でリンクが切れる、B: ページの追加、C: 修正）。[CHANGELOG.md](CHANGELOG.md) を参照。
 

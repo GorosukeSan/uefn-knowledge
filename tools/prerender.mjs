@@ -6,6 +6,7 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { drawAll, mark, ready } from "./og/cards.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.resolve(process.argv[2]);
@@ -74,6 +75,16 @@ const json = x => JSON.stringify(x).replace(/</g, "\\u003c");
 const clip = (s, n) => [...s].length > n ? [...s].slice(0, n - 1).join("") + "…" : s;
 const plain = s => bare(s).replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
 const card = (lang, b) => { const f = `assets/og/${lang}-${b ? b.id.replace(/\//g, "-") : "home"}.png`; return fs.existsSync(path.join(ROOT, f)) ? "/" + f : `/assets/og/${lang}-home.png`; };
+// every page has its own share picture, drawn at the end. Without the drawing package (npm ci in tools/og) the picture of the category stands in
+const DRAWS = ready(), ICON = decodeURIComponent(icon.match(/svg\+xml,([^"]*)/)[1]).replace(/^<svg[^>]*>|<\/svg>$/g, ""), pictures = [];
+if (!DRAWS){ if (process.env.CI) throw new Error("tools/og: run npm ci first"); console.warn("tools/og is not installed: share pictures are the ones of the categories"); }
+function picture(p, b, address, summary){
+  if (!DRAWS) return card(p.lang, b);
+  const title = plain(p.title), note = summary === title ? "" : summary;
+  const c = {file:"og" + (address.endsWith("/") ? address + "index" : address) + ".png", label:b && b[p.lang][0] !== title ? b[p.lang][0] : "", title, note, color:b ? b.cover : "#2f8a66", icon:ICON};
+  pictures.push(c);
+  return `/${c.file}?v=${mark(c).slice(0, 8)}`;
+}
 
 // what an API page is, from the first sentence of its summary: the title says it after the name, so a search for the purpose finds the page
 const wide = s => [...s].reduce((n, c) => n + (c < "\u2000" ? 1 : 2), 0);
@@ -188,12 +199,12 @@ for (const p of PAGES){
   const index = !(api && !p.path.endsWith("/README.md") && !/^## (?!宣言|性質|Declaration|Properties)/m.test(p.md)) && !/_Variance(_Inherited)?\.md$/.test(p.path)   // nor the functions only the compiler uses
     && !/^(ja|en)\/README\.md$/.test(p.path);   // nor the list of the repository: the top page has the same one
   const pair = BY_PATH.has(other) ? {[p.lang]:address, [p.lang === "ja" ? "en" : "ja"]:url(other), "x-default":p.lang === "en" ? address : url(other)} : null;
-  const day = CHANGED.get("knowledge/" + p.path);
+  const day = CHANGED.get("knowledge/" + p.path), image = picture(p, b, address, summary);
   const crumbs = [[NAME, p.lang === "en" ? "/en/" : "/"], ...(b && p.path !== `${p.lang}/${b.id}/${b.home}` ? [[b[p.lang][0], url(`${p.lang}/${b.id}/${b.home}`)]] : []), [plain(p.title), address]];
-  const graph = index && [{"@type":"TechArticle", headline:clip(plain(p.title), 110), description:desc, inLanguage:p.lang, url:ORIGIN + address, image:ORIGIN + card(p.lang, b), author:publisher, publisher, ...(day ? {dateModified:day} : {})},
+  const graph = index && [{"@type":"TechArticle", headline:clip(plain(p.title), 110), description:desc, inLanguage:p.lang, url:ORIGIN + address, image:ORIGIN + image, author:publisher, publisher, ...(day ? {dateModified:day} : {})},
     {"@type":"BreadcrumbList", itemListElement:crumbs.map(([name, to], i) => ({"@type":"ListItem", position:i + 1, name, item:ORIGIN + to}))}];
   const file = address.slice(1) + (address.endsWith("/") ? "index.html" : ".html");
-  write(file, page({lang:p.lang, title, suffix, desc, address, pair, index, start:p.path, alone:!pair, image:card(p.lang, b), main:sized(underneath(p, docHtml(p, lists.get(key)))), view:"doc", graph}));
+  write(file, page({lang:p.lang, title, suffix, desc, address, pair, index, start:p.path, alone:!pair, image, main:sized(underneath(p, docHtml(p, lists.get(key)))), view:"doc", graph}));
   if (index) rows.push([address, pair, day]);
   if (api) p.md = null;
   count++;
@@ -225,4 +236,5 @@ write("404.html", page({lang:"ja", title:"ページが見つかりません", de
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.map(([to, pair, day]) =>
   `<url><loc>${esc(ORIGIN + to)}</loc>${day ? `<lastmod>${day}</lastmod>` : ""}${Object.entries(pair || {}).map(([l, x]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${esc(ORIGIN + x)}"/>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 write("robots.txt", `User-agent: *\nAllow: /\nDisallow: /knowledge/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
-console.log(`${count} pages, ${rows.length} in the sitemap`);
+await drawAll(pictures, OUT);
+console.log(`${count} pages, ${rows.length} in the sitemap, ${pictures.length} share pictures`);

@@ -1,10 +1,10 @@
 # string
 
 > 要約: `string`の`Length`やインデックスがバイト単位なことなど、日本語を扱うと戸惑いやすい所と書き方を紹介します。
-> 対象: UEFN v44.00
+> 対象: UEFN v44.10
 
 ## 使用例
-（型チェック済み・v44.00）
+（型チェック済み・v44.10）
 ```verse
 using { /Verse.org/Simulation }
 
@@ -48,13 +48,16 @@ Text:string = "長い説明の前半{
 |---|---|
 | int、string、char | そのまま埋め込めます |
 | float | 小数6桁になります。`<computes>`の関数ではV3512です |
-| `/Verse.org/SpatialMath`の`vector3`・`rotation`・`transform` | `using`を書けば埋め込めます |
+| `/Verse.org/SpatialMath`の`vector3`・`rotation`・`transform` | `using`を書けば埋め込めます。`<computes>`の関数ではV3512です |
+| `/UnrealEngine.com/Temporary/SpatialMath`の`vector2`・`vector3`・`rotation` | 同じく、`using`を書けば埋め込めます。`<computes>`の関数ではV3512です |
 | logic、enum、option、rational | V3509 |
 | 配列、map、タプル、struct、class、`agent`、`message`、`any` | V3509 |
 | `char32`の変数 | V3509（`'あ'`を直接書く場合は通ります） |
-| `"{A[5]}"`のように、失敗する可能性がある式 | V3512 |
+| `"{A[5]}"`のように、失敗する可能性がある式 | 失敗コンテキストの外ではV3512 |
 
 V3509になる型は、先に文字列にしてあげます。logicなら`if (Flag?) then "on" else "off"`、optionなら`Opt? or 0`、`message`なら`Localize(Text)`です。enumやstructは、`ToString(X:my_enum):string`を自分で定義しておくと、そのまま埋め込めるようになります。
+
+失敗する可能性がある式は、`if (S := "{A[5]}"):`のように`if`の条件の中に書くか、関数に`<transacts><decides>`を付けると埋め込めます。要素がなければ、文字列は作られずに失敗します。
 
 `"{2, 3}"`のようにカンマで並べると、`ToString(2, 3)`の呼び出しになります。引数が2つの`ToString`を定義していなければV3509です。
 
@@ -68,8 +71,12 @@ V3509になる型は、先に文字列にしてあげます。logicなら`if (Fl
 
 ## 分割や変換の関数
 
-v44.00のdigestには、Split、Contains、ParseInt、ToUpperはありません。`"12"`をintに変える関数もありません。必要な場合は、`Find`（char 1つ）、`Slice`、`for`を組み合わせて作ります。
+v44.10のdigestには、文字列用のSplit、Contains、ParseInt、ToUpperはありません。`"12"`をintに変える関数もありません。必要な場合は、`Find`（char 1つ）、`Slice`、`for`を組み合わせて作ります。
+
+`Find`で探せるのは、`S.Find['l']`のようなchar 1つだけです。文字列の中から別の文字列を探す使い方はできません。`S.Find["ll"]`と書いてもコンパイルは通るので、エラーでは気づけません。注意してください。
+
+文字列の置き換えは、`S.ReplaceAll(",", " / ")`でできます。`<transacts>`なので、`<computes>`の関数ではV3512になります。
 
 ## 関連
 - [char](char.md) / [array](array.md) / [comparison](comparison.md) / [message](message.md)
-- API: [Slice](../verse-api/Verse/array/README.md) / [Find](../verse-api/Verse/array/README.md) / [ToString](../verse-api/Verse/Verse/ToString.md) / [Join](../verse-api/Verse/Verse/Join.md)
+- API: [Slice](../verse-api/Verse/array/README.md) / [Find](../verse-api/Verse/array/README.md) / [ReplaceAll](../verse-api/Verse/array/README.md) / [ToString](../verse-api/Verse/Verse/ToString.md) / [Join](../verse-api/Verse/Verse/Join.md)

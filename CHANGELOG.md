@@ -1,6 +1,11 @@
 # Changelog
 
-## v0.12.0 (2026-12-26)
+## v0.13.0 (2026-12-26)
+
+- Every page has its own share picture with its category, title and summary.
+- `string`: embedding a failable expression, `ReplaceAll`, and what `Find` cannot search for. Toolset registry: calling tools from `execute_python`, and the tool counts for v44.10.
+
+## v0.12.0 (2026-12-25)
 
 - `/today` and `/en/today` go to the page shown as the tip of the day.
 

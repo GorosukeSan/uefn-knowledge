@@ -68,7 +68,7 @@ python tools/check_docs.py       # must report 0 errors before a commit
 ```
 
 ### Publishing the search GUI on GitHub Pages
-`.github/workflows/pages.yml` rebuilds the index, runs the checks and deploys the site on every push to `main` (pull requests are checked only). One-time setup in the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is https://knowledge.gorosuke.net/ (custom domain: Settings → Pages → Custom domain, plus a DNS CNAME `knowledge` → `gorosukesan.github.io`). The workflow also publishes `downloads/` with the offline zip and the skill zips. To build them locally: `python tools/build_site.py _site --zip dist/uefn-knowledge-offline.zip` and `python tools/build_skill.py dist`.
+`.github/workflows/pages.yml` rebuilds the index, runs the checks and deploys the site on every push to `main` (pull requests are checked only). One-time setup in the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is https://knowledge.gorosuke.net/ (custom domain: Settings → Pages → Custom domain, plus a DNS CNAME `knowledge` → `gorosukesan.github.io`). The workflow also publishes `downloads/` with the offline zip and the skill zips. To build them locally: `python tools/build_site.py _site --zip dist/uefn-knowledge-offline.zip` and `python tools/build_skill.py dist`. Every page has its own share picture, drawn during the build; for a local build with them, run `npm ci --ignore-scripts --prefix tools/og` once (without it the picture of the category is used).
 
 Versioning follows `vA.B.C` (A: pages removed or restructured so links break, B: pages added, C: fixes). See [CHANGELOG.md](CHANGELOG.md).
 

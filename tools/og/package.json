@@ -1,0 +1,9 @@
+{
+  "name": "uefn-knowledge-og",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@expo-google-fonts/noto-sans-jp": "0.4.4",
+    "@resvg/resvg-js": "2.6.2"
+  }
+}

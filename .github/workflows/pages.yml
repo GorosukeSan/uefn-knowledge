@@ -30,6 +30,8 @@ jobs:
         run: python tools/build_index.py
       - name: Mechanical checks
         run: python tools/check_docs.py
+      - name: Install the drawing package for the share pictures
+        run: npm ci --ignore-scripts --prefix tools/og
       - name: Assemble the site
         run: python tools/build_site.py _site
       - name: Offline zip and skill zips (served from downloads/)
