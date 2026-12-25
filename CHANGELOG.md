@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.9.9 (2026-12-25)
+
+- On touch screens, removed the rounded corners between the copy bar and the code.
+
 ## v0.9.8 (2026-12-25)
 
 - On touch screens, the copy button has its own bar and no longer covers the first line of code.
