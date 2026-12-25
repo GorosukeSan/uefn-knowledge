@@ -33,9 +33,9 @@ const nothing = new Proxy(function(){}, {get:(_, k) => k === Symbol.toPrimitive 
 const cut = whole.indexOf("// ---------- start");
 if (cut < 0) throw new Error("search.html: the start section was not found");
 const kit = new Function("window", "document", "location", "history", "localStorage", "navigator", "matchMedia", "addEventListener",
-  whole.slice(0, cut) + "\nreturn {addPages, PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use(l){ lang = l; }};")(
+  whole.slice(0, cut) + "\nreturn {addPages, PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, todayList, todayOf, url, bare, esc, otherLangPath, use(l){ lang = l; }};")(
   {SITE:"/", figureError:message => { throw new Error("diagram: " + message); }}, nothing, nothing, nothing, nothing, {language:"ja"}, () => nothing, () => {});
-const {PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, url, bare, esc, otherLangPath, use} = kit;
+const {PAGES, BY_PATH, BOOKS, UI, bookOf, chapters, docHtml, homeHtml, todayList, todayOf, url, bare, esc, otherLangPath, use} = kit;
 for (const [file, name] of [["search-index.js", "SEARCH_INDEX"], ["search-index-api.js", "SEARCH_INDEX_API"]]){
   const window = {}; new Function("window", read(file))(window); kit.addPages(window[name].pages);
 }
@@ -210,6 +210,9 @@ for (const lang of ["ja", "en"]){
   write(home[lang].slice(1) + "index.html", text);
   if (lang === "ja") write("search.html", text);          // old address
   rows.unshift([home[lang], pair]);
+  // /today and /en/today go to the page the top page shows as the tip of the day. The date is the reader's, so the browser picks it
+  const today = JSON.stringify(todayList().map(p => url(p.path))).replace(/</g, "\\u003c");
+  write((lang === "ja" ? "" : "en/") + "today.html", `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${UI[lang].today} | ${NAME}</title><meta name="robots" content="noindex"><noscript><meta http-equiv="refresh" content="0; url=${home[lang]}"></noscript><script>${todayOf}\nlocation.replace(todayOf(${today}) || "${home[lang]}");</script><a href="${home[lang]}">${NAME}</a></html>\n`);
 }
 use("ja");
 // Unlisted pages: unlisted/<id>.txt is encrypted, and the key is only in the link (/ja/unlisted#<id>.<key>), so nothing here can read it

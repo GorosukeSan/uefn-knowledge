@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.12.0 (2026-12-26)
+
+- `/today` and `/en/today` go to the page shown as the tip of the day.
+
 ## v0.11.0 (2026-12-25)
 
 - Search finds functions by name (`Last関数`, `array.Last[]`) and can be narrowed by place (titles, headings, names), by match (as typed, whole words) and by category. `tools/search.py` has the same options (`--in`, `--exact`).

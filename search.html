@@ -593,16 +593,17 @@ function homeHtml(){
     ${table ? `<h2 class="section">${t.tasks}</h2><div class="tasks">${table}</div>` : ""}`;
 }
 
-// One know-how or language page a day, the same one for everybody on that date. The step visits every page once before any comes back
-function todayPage(){
-  const list = PAGES.filter(p => p.lang === lang && !p.index && /^..\/(uefn|verse-language)\//.test(p.path)).sort((a, b) => a.path < b.path ? -1 : 1), n = list.length;
-  if (!n) return null;
+// One know-how or language page a day, the same one for everybody on that date. The step visits every page once before any comes back.
+// /today and /en/today use the same two functions (tools/prerender.mjs)
+const todayList = () => PAGES.filter(p => p.lang === lang && !p.index && /^..\/(uefn|verse-language)\//.test(p.path)).sort((a, b) => a.path < b.path ? -1 : 1);
+function todayOf(list){
+  const n = list.length; if (!n) return null;
   const now = new Date(), day = Math.floor((now - now.getTimezoneOffset() * 6e4) / 864e5), gcd = (a, b) => b ? gcd(b, a % b) : a;
   let step = Math.max(1, Math.round(n * .618)); while (gcd(step, n) > 1) step++;
   return list[day * step % n];
 }
 async function fillToday(){
-  const box = $("#today"), p = box && todayPage(); if (!p) return;
+  const box = $("#today"), p = box && todayOf(todayList()); if (!p) return;
   const note = box.querySelector(".today__note");
   box.href = url(p.path); box.querySelector(".today__title").textContent = bare(p.title); note.textContent = bare(p.summary || "");
   if (SITE && !p.summary) try {          // the hosted site loads titles only, so the summary comes from the page itself
