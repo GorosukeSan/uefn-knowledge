@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.9.7 (2026-12-25)
+
+- Added icon menus in the header for switching sites and languages.
+- Removed the title and description from the home page.
+
 ## v0.9.6 (2026-12-25)
 
 - Links between pages show the page title instead of the file name. File names and addresses are unchanged.

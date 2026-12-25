@@ -49,7 +49,6 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 /* 上のバー */
 .topbar{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:1rem;height:var(--bar);padding:0 1.25rem;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{display:inline-flex;align-items:center;gap:.6rem;color:inherit;font-weight:700;text-decoration:none;white-space:nowrap}
-.brand svg{width:1.6rem;height:1.6rem;flex:none}
 .iconbtn{display:inline-grid;place-items:center;width:2.5rem;height:2.5rem;flex:none;padding:0;border:0;border-radius:6px;background:none;cursor:pointer}
 .iconbtn:hover{background:var(--surface)}
 .topbar .menu{display:none}
@@ -61,9 +60,6 @@ mark{background:var(--mark);color:inherit;border-radius:2px}
 kbd{padding:0 .4rem;border:1px solid var(--line);border-radius:4px;color:var(--muted);font:.75rem/1.4 var(--mono)}
 .searchbox kbd{position:absolute;right:.6rem;pointer-events:none}
 .searchbox input:focus~kbd,.searchbox input:not(:placeholder-shown)~kbd{display:none}
-.langbtn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;width:6.5rem;height:2.25rem;flex:none;padding:0;border:0;border-radius:6px;background:none;color:var(--muted);font-size:.85rem;cursor:pointer}
-.langbtn:hover{background:var(--surface);color:var(--text)}
-.langbtn .icon{width:1rem;height:1rem}
 
 /* 割り付け */
 .shell--docs{display:grid;grid-template-columns:18rem minmax(0,1fr);max-width:90rem;margin:0 auto}
@@ -157,6 +153,7 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 .pager__next{grid-column:2;text-align:right}
 
 /* トップの一覧 */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .intro{margin:.5rem 0 2.75rem;max-width:44rem}
 .intro h1{margin:0;font-size:clamp(1.6rem,1.2rem + 1.6vw,2.15rem)}
 .intro p{margin:.5rem 0 0;color:var(--muted)}
@@ -209,16 +206,21 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
   .drawer-open{overflow:hidden}
 }
 @media (max-width:40rem){
-  .brand span{display:none}
+  .brand{font-size:.92rem}
   .searchbox{flex:1;width:auto}
   .searchbox input{padding-right:.5rem;font-size:1rem}
   .searchbox kbd{display:none}
-  .langbtn{width:5.2rem}
   .cats{grid-template-columns:minmax(0,1fr);gap:.7rem}
   .tasks td:first-child{min-width:10em}
   .pager{grid-template-columns:1fr}.pager__next{grid-column:1}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.pick{position:fixed;inset:calc(var(--bar) + .4rem) .75rem auto auto;width:min(19rem, calc(100vw - 1.5rem));margin:0;padding:.4rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);box-shadow:0 8px 24px rgb(0 0 0 / .18);list-style:none;}
+#langs{width:11rem}
+.pick a{display:block;padding:.6rem .8rem;border-radius:6px;color:inherit;font-weight:700;text-decoration:none;}
+.pick a:hover{background:var(--surface);}
+.pick a[aria-current]{color:var(--accent);}
+.pick a span{display:block;color:var(--muted);font-size:.82rem;font-weight:400;}
 @media print{.topbar,.drawer,.toc,.pager,.footer,.code__copy{display:none!important}.shell--docs,.shell--docs main{display:block}}
 /* nodes:begin */
 /* ノードグラフと Niagara のスタック。色はサイトの変数に乗せ、変えたいときは --ng-* を上書きする。 */
@@ -295,12 +297,15 @@ tr.here{background:var(--here)}.code a.here{outline:2px solid #9cc4ff;outline-of
 <a class="skip" href="#main" id="skip"></a>
 <header class="topbar">
   <button class="iconbtn menu" id="menu" type="button" aria-controls="drawer" aria-expanded="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-  <a class="brand" id="brand" href="#" aria-label="UEFN Knowledge"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2b6e53"/><path d="M8 9h9M8 14h6M8 19h5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="19.5" cy="18.5" r="4.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="m23 22 3 3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg><span>UEFN Knowledge</span></a>
+  <a class="brand" id="brand" href="#">UEFN Knowledge</a>
   <label class="searchbox">
     <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16 16l4.5 4.5"/></svg>
     <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder=" "><kbd>/</kbd>
   </label>
-  <button class="langbtn" id="lang" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span></span></button>
+  <button class="iconbtn" id="sitesBtn" type="button" popovertarget="sites"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z"/></svg></button>
+  <ul class="pick" id="sites" popover></ul>
+  <button class="iconbtn" id="langBtn" type="button" popovertarget="langs"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+  <ul class="pick" id="langs" popover></ul>
 </header>
 <div class="shell--wide" id="shell">
   <nav class="drawer" id="drawer">
@@ -320,7 +325,7 @@ const UI = {
   ja:{ph:"エラー番号・API・症状で探す",lead:"UEFN と Verse で「何が起きるか・なぜか・どう直すか」を引けるノートです。",
       notes:"ノウハウ",api:"Verse リファレンス",ue6:"UE6（開発版）",tasks:"困りごとから探す",toc:"このページの内容",chapters:"目次",menu:"目次を開く",close:"目次を閉じる",skip:"本文へ移動",
       result:"検索結果",allCat:"すべての分類",count:n=>`${n} ページ`,found:(n,f)=>`${n} 件${f?"（あいまい一致を含む）":""}`,
-      none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",other:"English",
+      none:"見つかりません。言葉を短くするか、別の言い方で試してください。",more:"さらに表示",
       loading:"読み込んでいます…",noIndex:"search-index.js がありません。tools/build_index.py を実行してください。",
       missing:"まだ公開されていないページ",prev:"前のページ",next:"次のページ",rest:"そのほか",overview:"概要",
       copy:"コピー",checked:"型チェック",copied:"コピー済み",failed:"失敗",source:"このページの Markdown",library:"完成したコードを見る（Verse Library）",noPage:"ページが見つかりません。",
@@ -329,7 +334,7 @@ const UI = {
   en:{ph:"Search by error number, API or symptom",lead:"Notes on what happens in UEFN and Verse, why it happens, and how to fix it.",
       notes:"Know-how",api:"Verse reference",ue6:"UE6 (development branch)",tasks:"Start from your problem",toc:"On this page",chapters:"Contents",menu:"Open contents",close:"Close contents",skip:"Skip to content",
       result:"Search results",allCat:"All categories",count:n=>`${n} pages`,found:(n,f)=>`${n} result${n===1?"":"s"}${f?" (including fuzzy matches)":""}`,
-      none:"No results. Try fewer or different words.",more:"Show more",other:"日本語",
+      none:"No results. Try fewer or different words.",more:"Show more",
       loading:"Loading…",noIndex:"search-index.js is missing. Run tools/build_index.py.",
       missing:"Not published yet",prev:"Previous",next:"Next",rest:"More",overview:"Overview",
       copy:"Copy",checked:"Type-checked",copied:"Copied",failed:"Failed",source:"Markdown of this page",library:"See finished code (Verse Library)",noPage:"Page not found.",
@@ -498,13 +503,22 @@ function applyLang(){
   const t = UI[lang];
   document.documentElement.lang = lang;
   $("#q").placeholder = t.ph; $("#q").setAttribute("aria-label", t.ph);
-  $("#lang span").textContent = t.other; $("#lang").lang = lang === "ja" ? "en" : "ja";
   $("#menu").setAttribute("aria-label", t.menu); $("#closeMenu").setAttribute("aria-label", t.close);
   $("#drawer").setAttribute("aria-label", t.chapters); $("#skip").textContent = t.skip;
   $("#brand").href = homeUrl();
+  for (const [id, label] of [["#sitesBtn", lang === "ja" ? "サイトの切り替え" : "Switch site"], ["#langBtn", lang === "ja" ? "言語の切り替え" : "Switch language"]]) { $(id).setAttribute("aria-label", label); $(id).title = label; }
+  $("#langs").innerHTML = Object.entries(LANG_NAMES).map(([id, name]) => `<li><a href="${id === "ja" ? "/ja/" : "/" + id + "/"}" data-lang="${id}" lang="${id}"${id === lang ? ' aria-current="true"' : ""}>${name}</a></li>`).join("");
+  $("#sites").innerHTML = SITES.map(([name, ja, en, note, noteEn]) => `<li><a href="${lang === "en" ? en : ja}"${name === "UEFN Knowledge" ? ' aria-current="true"' : ""}>${name}<span>${lang === "en" ? noteEn : note}</span></a></li>`).join("");
   $("#footer").innerHTML = `<a href="https://learn.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Juku</a><a href="https://library.gorosuke.net/${lang}/">Verse Library</a><a href="https://report.gorosuke.net/${lang === "en" ? "en/" : ""}">Gorosuke Report</a><a href="${REPO}">GitHub</a>
     <a href="${REPO}/blob/main/${lang === "ja" ? "CONVENTIONS.ja.md" : "CONVENTIONS.md"}">${t.conv}</a><p>${t.unofficial}</p>`;
 }
+const LANG_NAMES = {ja:"日本語", en:"English"};
+const SITES = [
+  ["Gorosuke Juku", "https://learn.gorosuke.net/", "https://learn.gorosuke.net/en/", "順番に学ぶ教材", "Step-by-step lessons"],
+  ["Verse Library", "https://library.gorosuke.net/ja/", "https://library.gorosuke.net/en/", "動くコードの見本", "Working code samples"],
+  ["UEFN Knowledge", "https://knowledge.gorosuke.net/ja/", "https://knowledge.gorosuke.net/en/", "ノウハウとAPIの辞書", "Know-how and API reference"],
+  ["Gorosuke Report", "https://report.gorosuke.net/", "https://report.gorosuke.net/en/", "検証と開発の記事", "Test results and development articles"],
+];
 function setLang(l){ lang = l; try { localStorage.setItem("ks.lang", l); } catch (e) {} applyLang(); }
 function setView(name){
   view = name;
@@ -522,7 +536,7 @@ function homeHtml(){
   PAGES.forEach(p => { if (p.lang === lang && !p.index){ const k = bookOf(p)?.id; counts.set(k, (counts.get(k) || 0) + 1); } });
   const top = BY_PATH.get(lang + "/README.md");
   const table = top === undefined ? "" : (md2html(PAGES[top].md, PAGES[top].path).match(/<div class="table">[\s\S]*?<\/div>/) || [""])[0];
-  return `<div class="intro"><h1>UEFN Knowledge</h1><p>${t.lead}</p></div>
+  return `<h1 class="sr-only">UEFN Knowledge</h1>
     ${[[["uefn/"], t.notes], [["verse-"], t.api], [["ue6/"], t.ue6]].map(([head, name]) => `<h2 class="section">${name}</h2><ul class="cats">${BOOKS.filter(b => b.id.startsWith(head[0])).map(b => `<li><a class="cat" style="--cover:${b.cover}" href="${url(lang + "/" + b.id + "/" + b.home)}">
       <span class="cat__title">${esc(b[lang][0])}</span><span class="cat__count">${counts.has(b.id) ? t.count(counts.get(b.id)) : ""}</span>
       <span class="cat__note">${esc(b[lang][1])}</span></a></li>`).join("")}</ul>`).join("")}
@@ -1508,8 +1522,9 @@ $("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeou
 }, 120); });
 addEventListener(SITE ? "popstate" : "hashchange", route);
 addEventListener("scroll", () => { lastY = scrollY; requestAnimationFrame(markToc); }, {passive:true});
-$("#lang").onclick = () => {
-  const other = lang === "ja" ? "en" : "ja", y = scrollY;
+$("#langs").onclick = e => {
+  const other = e.target.closest("a")?.dataset.lang, y = scrollY; if (!other) return;
+  e.preventDefault(); $("#langs").hidePopover(); if (other === lang) return;
   if (SITE){
     try { localStorage.setItem("ks.lang", other); } catch (e) {}
     location.href = view === "doc" && current && !("alone" in document.documentElement.dataset) ? url(otherLangPath(current)) + (/\/unlisted\.md$/.test(current) ? location.hash : "") : (other === "en" ? "/en/" : "/") + location.hash; return;
