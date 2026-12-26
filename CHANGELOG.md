@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.1 (2026-12-26)
+
+- `/today` and `/en/today` have their own share picture.
+
 ## v0.13.0 (2026-12-26)
 
 - Every page has its own share picture with its category, title and summary.

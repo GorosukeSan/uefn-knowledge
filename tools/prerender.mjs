@@ -223,7 +223,11 @@ for (const lang of ["ja", "en"]){
   rows.unshift([home[lang], pair]);
   // /today and /en/today go to the page the top page shows as the tip of the day. The date is the reader's, so the browser picks it
   const today = JSON.stringify(todayList().map(p => url(p.path))).replace(/</g, "\\u003c");
-  write((lang === "ja" ? "" : "en/") + "today.html", `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${UI[lang].today} | ${NAME}</title><meta name="robots" content="noindex"><noscript><meta http-equiv="refresh" content="0; url=${home[lang]}"></noscript><script>${todayOf}\nlocation.replace(todayOf(${today}) || "${home[lang]}");</script><a href="${home[lang]}">${NAME}</a></html>\n`);
+  const to = (lang === "ja" ? "" : "/en") + "/today", name = UI[lang].today, about = lang === "ja" ? "UEFN・Verseのノウハウと文法から、毎日1ページを選んで紹介します。" : "A different page every day from the UEFN and Verse notes.";
+  let image = card(lang);
+  if (DRAWS){ const c = {file:`og${to}.png`, label:lang === "ja" ? "毎日更新" : "Updated daily", title:name, note:about, color:"#e0a030", icon:ICON}; pictures.push(c); image = `/${c.file}?v=${mark(c).slice(0, 8)}`; }
+  const share = [["og:type", "website"], ["og:site_name", NAME], ["og:title", name], ["og:description", about], ["og:url", ORIGIN + to], ["og:image", ORIGIN + image], ["og:image:width", 1200], ["og:image:height", 630], ["og:image:alt", name]];
+  write(to.slice(1) + ".html", `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${name} | ${NAME}</title><meta name="description" content="${esc(about)}"><meta name="robots" content="noindex">${share.map(([k, x]) => `<meta property="${k}" content="${esc(String(x))}">`).join("")}<meta name="twitter:card" content="summary_large_image"><noscript><meta http-equiv="refresh" content="0; url=${home[lang]}"></noscript><script>${todayOf}\nlocation.replace(todayOf(${today}) || "${home[lang]}");</script><a href="${home[lang]}">${NAME}</a></html>\n`);
 }
 use("ja");
 // Unlisted pages: unlisted/<id>.txt is encrypted, and the key is only in the link (/ja/unlisted#<id>.<key>), so nothing here can read it
