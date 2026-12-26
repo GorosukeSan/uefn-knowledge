@@ -176,12 +176,13 @@ To cast straight ahead of an entity, multiply `Rotation.GetForwardAxis()` by the
 An item held in the hand is hit as an entity of its own, separate from the character. Walking up its parents leads to the player's entity, not the character's. To leave out one person together with what they hold, pass both the character and the player to `IsPartOfAny`, as the first sample does.
 
 ### Stopping in front of a wall
-To stop an entity you move yourself in front of a wall, use `MoveAhead` from the sample above. It checks the way ahead first, then moves only as far as `SourceHitDistance` minus `Gap`.
+To stop an entity you move yourself in front of a wall, use `MoveAhead` from the sample above. It checks the way ahead first, then moves only as far as `SourceHitDistance` minus `Gap`. Characters are filtered out, so it does not stop in front of people.
 
 The ray starts at the entity's origin, so pass a `Gap` slightly larger than the length from the origin to the front face. For a cube 100 cm on a side, about 60.0 works.
 
 - If its children have meshes too, replace `Target <> Caster` with `not Target.IsPartOfAny[array{Caster}]`, using the function from the first sample.
-- The line is thin, so it misses a wall that only the edge of the body would touch. For something wide, check with a `collision_sphere` instead.
+- The line is thin, so it misses a wall that only the edge of the body would touch. For something wide, check with a `collision_sphere` instead. `SourceHitDistance` then gets shorter by the radius, so subtract the radius from `Gap` too: about 20.0 for a 100 cm cube with a sphere of radius 40 cm. Keep the radius smaller than the height of the origin above the floor, so the sphere does not touch the floor.
+- If the entity's origin is inside something, such as a mesh used as a detection zone, the hit distance is 0 and `MoveAhead` does not move. To ignore it and move on, add `Hit.SourceHitDistance > 0.0` to the `for` in `FindObstacleAhead`.
 
 ## Anti-patterns
 - **Assuming the ray stops at the first wall.** The results contain everything along the way, nearest first. If you only want the nearest, filter first and then take the first one.
@@ -189,6 +190,7 @@ The ray starts at the entity's origin, so pass a `Gap` slightly larger than the 
 - **Expecting to hit static meshes placed directly in the level.** The ray passes through them (v43.10). The grid floor that comes with the island was not hit either (v44.10). Build walls and floors you need to hit as entities or creative_props. If you cannot replace them, see item 12 of [Constraints and workarounds of standard Scene Graph components / APIs](SceneGraphApiConstraints.md).
 - **Casting many rays without checking the cost.** It depends on both the number of rays and how many things each one hits. In an edit session with one player and lines about 20 m long, 300 rays per frame that each hit one thing barely changed the frame interval (33.4 to 34.7 ms). With eight hits per ray, 100 rays stretched it to about 43 ms (v44.10; the numbers depend on the PC).
 - **Leaving out the shape.** `FindSweepHits(displacement)` moves the entity's own mesh and returns results only up to the first thing that blocks it. Pass a shape to check farther back.
+- **Expecting the visible shape of a character to be hit.** A character is hit as an upright capsule, with a radius of about 32 cm and reaching about 75 cm above and below the center of the capsule (v44.00). A line aimed at the top of the head or an outstretched arm misses. To allow near misses, give the ray thickness with a `collision_sphere`. Depending on the island settings, the position of the character's entity is either the center of the capsule or the feet.
 - **Reading a sphere's `SourceHitDistance` as the distance to the surface.** It is how far the center of the sphere traveled, so on a head-on hit it is shorter by the radius.
 
 ## Related

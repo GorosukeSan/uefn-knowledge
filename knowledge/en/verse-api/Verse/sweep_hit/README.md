@@ -66,7 +66,7 @@ bouncing_ball_component<public> := class<final_super>(component):
 - `SourceHitDistance` is how far the shape itself travels, not its surface. In v44.00, sweeping a sphere of radius 10 cm toward a 100 cm box 300 cm away gave 240 cm: 300 minus half the box and the sphere's radius. Move the center of the sphere by that distance and it just touches. For something it already overlaps at the start, the distance is 0 (v43.10).
 - `SourceComponent` tells you which component hit when you sweep the entity's own meshes. It is empty when you pass a shape.
 - At the edge or corner of a box, `ContactNormal` may not be perpendicular to a face. Use `ContactFaceNormal` when you need the face that was hit.
-- A character is hit as an upright capsule, not by its visible shape. In v44.00 it had a radius of about 32 cm and reached about 75 cm above and below the center. The top of the head and outstretched arms are not hit.
+- A character is hit as an upright capsule, not by its visible shape. In v44.00 it had a radius of about 32 cm and reached about 75 cm above and below the center of the capsule. The top of the head and outstretched arms are not hit.
 
 ## Declaration
 ```verse

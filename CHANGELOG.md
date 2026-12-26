@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.13.2 (2026-12-26)
+
+- Casting a ray: the shape a character is hit as, when `MoveAhead` does not move, that it does not stop for characters, and how `Gap` changes with a sphere.
+
 ## v0.13.1 (2026-12-26)
 
 - `/today` and `/en/today` have their own share picture.
